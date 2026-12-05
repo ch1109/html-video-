@@ -4,24 +4,25 @@
       "id": "AST-s0-texture-01",
       "type": "video",
       "path": "assets/AST-s0-texture-01.mp4",
-      "sha256": "5cb79924f19a0376f4aeaed674bf6962e7e29ae630f68f38dd0b7348cd52d5b2",
+      "sha256": "10705475af35b7759736c401a4096b7187dfe74bcc14bef79fe0bc45366532e1",
       "provider": "procedural",
       "source": "self-generated",
-      "generator": "ffmpeg lavfi color=0x14110E 1080x1920 30fps 13s + noise=alls=10:allf=t+u + vignette=PI/4",
+      "generator": "ffmpeg lavfi color=0x0E1116(ink) 1080x1920 30fps 12s + noise=alls=6:allf=t+u",
       "license": "commercial-ok",
       "meta": {
         "width": 1080,
         "height": 1920,
         "fps": 30,
-        "durationSec": 13.0,
+        "durationSec": 12.0,
         "hasAudio": false
       },
       "tags": [
         "纹理",
-        "暖暗",
+        "ink",
         "背景"
       ],
-      "status": "verified"
+      "status": "verified",
+      "revision": "v2：底色改为色板 ink，去掉暗角（S0 Reviewer：背景不在色板内，scope 含 background）"
     },
     {
       "id": "AST-s0-voice-tts",

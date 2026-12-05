@@ -113,6 +113,22 @@
         "log": "checks/render-v004.log"
       },
       "changes": "与 v003 同一工程；经 tools/render.py 门禁正式渲染",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "8092749db0395ecdcffa15ebb68e821463d0057f1d68475773cb30f4b4f5df6c",
+      "compositionFingerprint": "sha256:7af74b698fb2be40241c2e6a737571eede34b9c3b23e901964664e1ae1c57cb2",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 8.2,
+        "wallSec": 9.35,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "按独立 Reviewer 意见修订（见 statusHistory）",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -230,6 +246,27 @@
       "status": "awaiting_review",
       "at": "2026-12-05T20:30:35",
       "runId": "RUN-20261205-203035-cb0f"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-05T20:39:13",
+      "runId": "RUN-20261205-203913-bc60",
+      "note": "按独立 Reviewer 意见修订：卡片收进安全区、首帧可读、五→5 过渡去叠字、片长 12.5→11.1s（去尾部 2.5s 空白）、背景纹理改 ink 底色"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T20:39:32",
+      "runId": "RUN-20261205-203932-ecce"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-05T20:39:41",
+      "runId": "RUN-20261205-203941-e9d8"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-05T20:39:56",
+      "runId": "RUN-20261205-203956-4a6c"
     }
   ]
 }

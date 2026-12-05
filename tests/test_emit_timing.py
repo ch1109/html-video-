@@ -145,3 +145,25 @@ def test_shot_anchor_drift_and_anchor_text_mismatch():
     assert "ANCHOR_TEXT_MISMATCH" in codes
     with pytest.raises(et.TimingError):
         et.rebase(s, TS)
+
+
+def test_tail_too_long_warns_unless_end_hold_declared():
+    s = sb()
+    s["scenes"][0]["shots"][1]["endFrameExclusive"] = 200   # 口播止于 45，尾留 155 帧
+    got = [i for i in et.validate(s, TS) if i["code"] == "TAIL_TOO_LONG"]
+    assert got and got[0]["severity"] == "warning"
+    s["endHold"] = {"frames": 160, "reason": "落版：品牌标识停留"}
+    assert not [i for i in et.validate(s, TS) if i["code"] == "TAIL_TOO_LONG"]
+
+
+def test_caption_text_must_equal_script():
+    caps = [{"text": "新政"}, {"text": "五类"}]
+    assert et.caption_text_issue(caps, "新政，五类。") is None
+    assert "新政五类" in et.caption_text_issue(caps, "新政策，五类。")["message"]
+
+
+def test_composition_duration_must_match_timing():
+    html = '<div id="main" data-duration="12.5"><video data-duration="12.5"></video></div>'
+    assert et.composition_duration_issue(html, 375, 30) is None
+    bad = et.composition_duration_issue(html, 333, 30)
+    assert bad["code"] == "COMPOSITION_DURATION_MISMATCH" and "11.1" in bad["message"]

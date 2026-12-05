@@ -12,6 +12,7 @@ import argparse
 import json
 import sys
 import logging
+import re
 from pathlib import Path
 
 import jieba
@@ -194,7 +195,36 @@ def validate(sb: dict, ts: dict) -> list[dict]:
     audio_end = max(t["endFrameExclusive"] for t in ts["tokens"]) + offset
     if expect < audio_end:
         issues.append({"code": "AUDIO_NOT_COVERED", "message": f"镜头总长 {expect} < 口播结束 {audio_end}"})
+    hold = sb.get("endHold") or {}
+    allowed = hold.get("frames", round(TAIL_MAX_SEC * sb["fps"]))
+    if expect - audio_end > allowed:
+        issues.append({"code": "TAIL_TOO_LONG", "severity": "warning",
+                       "message": f"口播结束后尾留 {expect - audio_end} 帧 > {allowed} 帧；有意落版请在 endHold 写明 frames 与 reason"})
     return issues
+
+
+TAIL_MAX_SEC = 1.5
+_NON_TEXT = re.compile(r"[\s\u3000，。！？；：、,.!?;:\"'“”‘’（）()《》【】—…·-]")
+
+
+def caption_text_issue(captions: list[dict], script: str) -> dict | None:
+    """屏幕字幕拼接后须与原脚本逐字一致（忽略标点空白）：字幕只断行，不改写。"""
+    got, want = _NON_TEXT.sub("", "".join(c["text"] for c in captions)), _NON_TEXT.sub("", script)
+    if got == want:
+        return None
+    return {"code": "CAPTION_TEXT_MISMATCH", "message": f"字幕「{got}」≠ 脚本「{want}」"}
+
+
+def composition_duration_issue(index_html: str, total_frames: int, fps: float) -> dict | None:
+    """index.html 中手写的 data-duration：根节点须等于时间轴总长，任何子轨不得超出。"""
+    vals = [float(v) for v in re.findall(r'data-duration="([0-9.]+)"', index_html)]
+    want = round(total_frames / fps, 3)
+    if not vals:
+        return None
+    if abs(vals[0] - want) > 1e-3 or any(v > want + 1e-3 for v in vals):
+        return {"code": "COMPOSITION_DURATION_MISMATCH",
+                "message": f"index.html data-duration {sorted(set(vals))} 与时间轴总长 {want}s（{total_frames} 帧）不一致"}
+    return None
 
 
 def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
@@ -236,8 +266,9 @@ def emit(project: str | Path) -> Result:
     sb = json.loads((project / "plan/storyboard.json").read_text(encoding="utf-8"))
     ts = json.loads((project / "plan/audio-timestamps.json").read_text(encoding="utf-8"))
     for i in validate(sb, ts):
-        res.add_issue(i.pop("code"), i.pop("message"), location="plan/storyboard.json", **i)
-    if res.issues:
+        res.add_issue(i.pop("code"), i.pop("message"), severity=i.pop("severity", "blocking"),
+                      location="plan/storyboard.json", **i)
+    if any(i["severity"] == "blocking" for i in res.issues):
         res.nextAction = "按时间戳修正 storyboard 帧区间/cue 后重试"
         return res
     out = project / "composition" / "timing.js"
@@ -246,8 +277,22 @@ def emit(project: str | Path) -> Result:
     max_chars = None
     if tokens_path.exists():
         max_chars = max_caption_chars(json.loads(tokens_path.read_text(encoding="utf-8")))
+    timing = build_timing(sb, ts, max_chars)
+    script_path = project / "inputs" / "script.txt"
+    if script_path.exists():
+        bad = caption_text_issue(timing["captions"], script_path.read_text(encoding="utf-8"))
+        if bad:
+            res.add_issue(bad["code"], bad["message"], location=str(script_path))
+    index = project / "composition" / "index.html"
+    if index.exists():
+        bad = composition_duration_issue(index.read_text(encoding="utf-8"), timing["totalFrames"], timing["fps"])
+        if bad:
+            res.add_issue(bad["code"], bad["message"], location=str(index))
+    if any(i["severity"] == "blocking" for i in res.issues):
+        res.nextAction = "修正字幕/工程时长后重试"
+        return res
     out.write_text(HEADER + "window.TIMING = Object.freeze(" +
-                   json.dumps(build_timing(sb, ts, max_chars), ensure_ascii=False, indent=2) + ");\n", encoding="utf-8")
+                   json.dumps(timing, ensure_ascii=False, indent=2) + ");\n", encoding="utf-8")
     res.artifacts.append(str(out))
     motion = build_motion(sb)
     mpath = project / "composition" / "index.motion.json"

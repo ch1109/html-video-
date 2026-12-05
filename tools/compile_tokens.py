@@ -20,7 +20,7 @@ from jsonschema import Draft202012Validator
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools._contract import Result  # noqa: E402
+from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint  # noqa: E402
 
 SCHEMA = json.loads((Path(__file__).parent / "schemas" / "tokens.schema.json").read_text(encoding="utf-8"))
@@ -244,6 +244,20 @@ def lint(t: dict, composition: str | Path) -> Result:
                               location=str(p), line=no, value=value)
     res.metrics["filesScanned"] = files
     res.metrics["fingerprint"] = composition_fingerprint(comp)
+    # 每条规则一项检查：没有扫描到任何文件时不得判 pass（S0 Reviewer：checks 为空却 pass）
+    rules = {"tokens-css": ("TOKEN_CSS_MISSING",), "font-family": ("TOKEN_FONT_UNAPPROVED",),
+             "color-palette": ("TOKEN_COLOR_OUTSIDE_PALETTE",),
+             "font-size": ("TOKEN_FONT_SIZE_OUT_OF_RANGE", "TOKEN_FONT_SIZE_OFF_SCALE")}
+    res.add_check(Check("files-scanned", "pass" if files else "not-tested", files, "composition 下的 html/css/js 文件数"))
+    for name, codes in rules.items():
+        hit = [i for i in res.issues if i["code"] in codes]
+        if not files and name != "tokens-css":
+            state = "not-tested"
+        elif any(i["severity"] == "blocking" for i in hit):
+            state = "fail"
+        else:
+            state = "needs-review" if hit else "pass"
+        res.add_check(Check(name, state, len(hit)))
     if any(i["severity"] == "blocking" for i in res.issues):
         res.nextAction = "改用 var(--color-*/--font-*/--fs-*)；确需例外则行内标注 tokens-lint: allow + 理由并报用户批准"
     return res

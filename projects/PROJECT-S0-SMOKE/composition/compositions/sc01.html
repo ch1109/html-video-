@@ -8,12 +8,13 @@
       color: var(--color-paper);
     }
     /* ---------- 示例文件（虚构，AP-010：明确标注非真实证据） ---------- */
+    /* 卡片整体落在安全区内：x 120–888，下沿 < 840（TikTok 操作栏收窄线） */
     #sc01-doc {
       position: absolute;
-      left: 96px;
-      top: 330px;
-      width: 816px;
-      padding: var(--space-4);
+      left: var(--safe-left);
+      top: var(--safe-top);
+      width: calc(var(--canvas-w) - var(--safe-left) - var(--safe-right));
+      padding: var(--space-4) var(--space-3);
       background: var(--color-paper);
       color: var(--color-ink);
       border-radius: 6px;
@@ -45,13 +46,17 @@
       opacity: 0.35;
     }
     #sc01-clause {
-      margin: var(--space-2) 0 var(--space-5);
+      margin: var(--space-2) 0 var(--space-3);
       font-size: var(--fs-caption);
       line-height: var(--lh-normal);
       white-space: nowrap;
     }
     #sc01-clause-a {
       font-weight: 900;
+    }
+    #sc01-clause-b {
+      display: inline-block;
+      margin-left: var(--space-2);
     }
     #sc01-hl-wrap {
       position: relative;
@@ -131,17 +136,14 @@
       <div class="sc01-label">示例文件 · 虚构 · 仅供测试</div>
       <div class="sc01-doc-title">关于支持科技企业发展的措施</div>
       <div class="sc01-rule"></div>
-      <div class="sc01-line" style="width: 92%"></div>
-      <div class="sc01-line" style="width: 78%"></div>
+      <div class="sc01-line" style="width: 86%"></div>
       <div id="sc01-clause">
-        <span id="sc01-clause-a">第三条</span><span id="sc01-clause-b">　重点支持<span id="sc01-hl-wrap"
+        <span id="sc01-clause-a">第三条</span><span id="sc01-clause-b">重点支持<span id="sc01-hl-wrap"
             ><span id="sc01-highlight"></span
             ><span id="sc01-hl-text"><span id="sc01-num5-slot">五</span>类科技企业</span></span
           ></span
         >
       </div>
-      <div class="sc01-line" style="width: 96%"></div>
-      <div class="sc01-line" style="width: 64%"></div>
     </div>
 
     <div id="sc01-title" data-hold>
@@ -181,8 +183,8 @@
         const tl = gsap.timeline({ paused: true });
         tl.set("#sc01-num5", { scale: K.scale.caption / K.scale.display }, 0);
 
-        // S001 · 文件推入（视觉节拍）
-        tl.fromTo("#sc01-doc", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: dur.slow, ease: ease.enter }, 0.15);
+        // S001 · 文件推入：首帧即可读（平台封面/首帧预览不黑屏），只做轻微位移与缩放
+        tl.fromTo("#sc01-doc", { y: 24, scale: 0.98 }, { y: 0, scale: 1, duration: dur.slow, ease: ease.enter }, 0);
         // S001 · 条款随口播显现：“第三条”→“重点支持五类科技企业”
         tl.fromTo("#sc01-clause-a", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["clause-reveal"]));
         tl.fromTo("#sc01-clause-b", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["clause-body"]));
@@ -199,8 +201,10 @@
         const t0 = sec(C["extract"]);
         tl.to("#sc01-num5", { x: target.x - slot.x, y: target.y - slot.y, scale: 1, duration: dur.slow, ease: ease.move }, t0);
         tl.to("#sc01-num5", { color: K.palette.accent, duration: dur.base, ease: ease.move }, t0);
-        tl.to("#sc01-num5 .cn", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0 + 0.1);
-        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: dur.fast, ease: ease.enter }, t0 + 0.1);
+        // 数字一离开条款，条款正文与“五”立即让位，避免“5”叠在正文上读成“持5五”
+        tl.to("#sc01-clause-b", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0);
+        tl.to("#sc01-num5 .cn", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0);
+        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: dur.fast, ease: ease.enter }, t0);
         // 文件完成使命后原地收缩淡出（不下沉：避免文字掉入 y≥840 的操作栏收窄区）
         tl.to("#sc01-doc", { scale: 0.94, opacity: 0, transformOrigin: "50% 50%", duration: dur.base, ease: ease.exit }, t0 + 0.1);
         // 标题后半句从数字处向右擦出（无位移，不越出安全区）

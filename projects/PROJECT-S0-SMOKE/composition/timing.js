@@ -2,11 +2,11 @@
 window.TIMING = Object.freeze({
   "fps": 30,
   "audioOffsetFrames": 15,
-  "totalFrames": 375,
+  "totalFrames": 333,
   "scenes": {
     "SC-01": [
       0,
-      375
+      333
     ]
   },
   "shots": {
@@ -16,7 +16,7 @@ window.TIMING = Object.freeze({
     ],
     "S002": [
       173,
-      375
+      333
     ]
   },
   "cues": {

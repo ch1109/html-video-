@@ -89,3 +89,35 @@ def test_expect_from_project(tmp_path):
     (tmp_path / "plan" / "storyboard.json").write_text(json.dumps(sb))
     e = co.expect_from_project(tmp_path)
     assert e == {"width": 1080, "height": 1920, "fps": 30, "frames": 372, "audio": "required"}
+
+
+def _lavfi(path, vsrc, asrc, seconds=3.0):
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"{vsrc}:s=270x480:r=30:d={seconds}",
+                    "-f", "lavfi", "-i", f"{asrc}", "-t", str(seconds), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-ac", "2", "-shortest", str(path)], check=True)
+    return path
+
+
+def _states(res):
+    return {c["name"]: c["state"] for c in res.to_dict()["checks"]}
+
+
+def test_tail_silence_and_blank_first_frame_flagged(tmp_path):
+    v = _lavfi(tmp_path / "t.mp4", "color=c=0x0E1116", "aevalsrc=0.3*sin(2*PI*440*t)*lt(t\\,0.6):s=48000:c=stereo")
+    res = co.inspect(v, {**_expect(), "frames": 90})
+    st = _states(res)
+    assert st["edge-silence"] == "needs-review"
+    assert st["first-frame"] == "needs-review"
+    assert res.metrics["sha256"] and len(res.metrics["sha256"]) == 64
+
+
+def test_edge_silence_pass_when_audio_runs_to_end(tmp_path):
+    v = make_video(tmp_path / "g.mp4", seconds=2.0)
+    st = _states(co.inspect(v, {**_expect(), "frames": 60}))
+    assert st["edge-silence"] == "pass" and st["first-frame"] == "pass"
+
+
+def test_bright_fraction():
+    assert co.bright_fraction(bytes([10] * 100)) == 0
+    assert co.bright_fraction(bytes([10] * 90 + [200] * 10)) == 0.1

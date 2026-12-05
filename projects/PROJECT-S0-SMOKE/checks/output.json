@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261205-203034-69a2",
+  "runId": "RUN-20261205-203956-fc6a",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/output.json"
   ],
@@ -23,9 +23,9 @@
       "name": "duration",
       "state": "pass",
       "value": {
-        "frames": 375
+        "frames": 333
       },
-      "detail": "期望 375 帧（容差 1 帧）"
+      "detail": "期望 333 帧（容差 1 帧）"
     },
     {
       "name": "audio-present",
@@ -44,7 +44,7 @@
       "state": "pass",
       "value": {
         "I": -16.1,
-        "LRA": 3.2,
+        "LRA": 1.1,
         "TP": -4.5
       },
       "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
@@ -61,15 +61,31 @@
       "value": [
         [
           9.960354,
-          12.501333
+          11.114667
         ]
       ],
       "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.0,
+        "tailSec": 1.154
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.1696,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
     }
   ],
   "metrics": {
-    "frames": 375,
-    "durationMs": 452
+    "sha256": "8092749db0395ecdcffa15ebb68e821463d0057f1d68475773cb30f4b4f5df6c",
+    "frames": 333,
+    "durationMs": 580
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

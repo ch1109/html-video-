@@ -1,0 +1,91 @@
+{
+  "tool": "check_output",
+  "status": "pass",
+  "runId": "RUN-20261205-203954-0557",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/output.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1080x1920@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 333
+      },
+      "detail": "期望 333 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "I": -16.1,
+        "LRA": 1.1,
+        "TP": -4.5
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -4.5,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [
+        [
+          9.960354,
+          11.114667
+        ]
+      ],
+      "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.0,
+        "tailSec": 1.154
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.1696,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    }
+  ],
+  "metrics": {
+    "sha256": "8092749db0395ecdcffa15ebb68e821463d0057f1d68475773cb30f4b4f5df6c",
+    "frames": 333,
+    "durationMs": 622
+  },
+  "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
+}

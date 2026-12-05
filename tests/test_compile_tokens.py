@@ -149,3 +149,23 @@ def test_bad_platform_rejected(tmp_path, tokens_dict):
     p.write_text(json.dumps(tokens_dict))
     with pytest.raises(ct.TokenError):
         ct.load_tokens(p)
+
+
+def _cstates(res):
+    return {c.name: c.state for c in res.checks}
+
+
+def test_lint_reports_one_check_per_rule(tmp_path, tokens_file):
+    res = ct.lint(ct.load_tokens(tokens_file), _comp(tmp_path, GOOD))
+    assert _cstates(res) == {"files-scanned": "pass", "tokens-css": "pass", "font-family": "pass",
+                             "color-palette": "pass", "font-size": "pass"}
+    bad = "<template><style>.b{color: #00FF00;} .f{font-size: 70px;}</style></template>"
+    st = _cstates(ct.lint(ct.load_tokens(tokens_file), _comp(tmp_path / "b", GOOD, bad)))
+    assert st["color-palette"] == "fail" and st["font-size"] == "needs-review" and st["font-family"] == "pass"
+
+
+def test_lint_on_empty_dir_is_not_a_pass(tmp_path, tokens_file):
+    (tmp_path / "empty").mkdir()
+    res = ct.lint(ct.load_tokens(tokens_file), tmp_path / "empty")
+    st = _cstates(res)
+    assert st["files-scanned"] == "not-tested" and res.final_status() != "pass"

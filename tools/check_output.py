@@ -17,11 +17,24 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools._contract import Check, Result  # noqa: E402
+from tools._fingerprint import file_sha256  # noqa: E402
 from tools._media import audio_stream, fps_of, frame_count, probe, video_stream  # noqa: E402
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 2.0, -1.0
 SILENCE = "silencedetect=n=-45dB:d=1.0"
 EDGE_TOL = 0.5
+HEAD_SILENCE_MAX, TAIL_SILENCE_MAX = 1.0, 1.5   # 首/尾静音上限（秒）；S0 Reviewer 发现尾部 2.5 s 空白未被拦
+BRIGHT_LUMA, BLANK_FRACTION = 64, 0.005          # 首帧亮像素占比 < 0.5% 视为空白（封面/首帧预览会黑屏）
+
+
+def bright_fraction(gray: bytes, threshold: int = BRIGHT_LUMA) -> float:
+    return sum(b > threshold for b in gray) / len(gray) if gray else 0.0
+
+
+def first_frame_gray(video: str | Path) -> bytes:
+    p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-frames:v", "1",
+                        "-vf", "scale=108:192,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    return p.stdout
 
 
 def parse_ebur128(stderr: str) -> dict:
@@ -117,6 +130,16 @@ def inspect(video: str | Path, expect: dict) -> Result:
         inner = [s for s in sil if s[0] > EDGE_TOL and s[1] < duration - EDGE_TOL]
         res.add_check(Check("silence", "needs-review" if inner else "pass", sil,
                             "中段非预期静音需人工确认" if inner else "无中段长静音"))
+        head = next((s[1] - s[0] for s in sil if s[0] <= EDGE_TOL), 0.0)
+        tail = next((s[1] - s[0] for s in sil if s[1] >= duration - EDGE_TOL), 0.0)
+        edge_bad = head > HEAD_SILENCE_MAX or tail > TAIL_SILENCE_MAX
+        res.add_check(Check("edge-silence", "needs-review" if edge_bad else "pass",
+                            {"headSec": round(head, 3), "tailSec": round(tail, 3)},
+                            f"首 ≤ {HEAD_SILENCE_MAX}s、尾 ≤ {TAIL_SILENCE_MAX}s；有意的落版/静帧须在 storyboard 说明"))
+    frac = bright_fraction(first_frame_gray(video))
+    res.add_check(Check("first-frame", "needs-review" if frac < BLANK_FRACTION else "pass", round(frac, 4),
+                        "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"))
+    res.metrics["sha256"] = file_sha256(Path(video))
     res.metrics["frames"] = frames
     res.nextAction = "全部 pass 后进入人工/Reviewer 审阅" if res.final_status() == "pass" else "按失败项修复后重检"
     return res

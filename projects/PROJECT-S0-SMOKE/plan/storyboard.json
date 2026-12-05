@@ -110,7 +110,7 @@
           "visualMethod": "number-extract-to-title（项目内原创）",
           "displayMode": "motion",
           "startFrame": 173,
-          "endFrameExclusive": 375,
+          "endFrameExclusive": 333,
           "assets": [
             "AST-s0-texture-01"
           ],
@@ -198,5 +198,6 @@
       "withinSelector": "#main",
       "maxStaticSec": 2.5
     }
-  ]
+  ],
+  "tailNote": "末句止于 300 帧；尾留 33 帧，让最后出现的「税收优惠」停留约 2 秒（HyperFrames craft：末行 ≥ 2 s）"
 }
