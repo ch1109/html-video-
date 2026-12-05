@@ -128,3 +128,28 @@ def test_edge_silence_measures_short_head_gap(tmp_path):
     res = co.inspect(v, {**_expect(), "frames": 60})
     val = next(c.value for c in res.checks if c.name == "edge-silence")
     assert 0.4 <= val["headSec"] <= 0.6 and val["tailSec"] < 0.1
+
+
+def test_longest_static_run():
+    # diffs[i] 为第 i+1 帧相对第 i 帧的变化占比；全 0 段 [a,b] 表示 a..b 帧画面不变
+    diffs = [0.1, 0, 0, 0.2, 0, 0, 0, 0]  # 帧 0..8：静止段 1–3（3 帧）与 4–8（5 帧）
+    assert co.longest_static(diffs, fps=30) == {"startFrame": 4, "endFrame": 8, "sec": round(5 / 30, 3)}
+    assert co.longest_static([0.1, 0.2], fps=30)["sec"] == round(1 / 30, 3)
+
+
+def test_static_run_ignores_grain_and_flags_long_freeze(tmp_path):
+    # 3 s 纯色 + 轻噪点（模拟背景颗粒）：freezedetect 检不出，此检查应判为整段静止
+    v = _lavfi(tmp_path / "s.mp4", "color=c=0x0E1116", "sine=frequency=440:sample_rate=48000", seconds=3.0)
+    grain = tmp_path / "g.mp4"
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-vf", "noise=alls=6:allf=t", "-c:a", "copy", str(grain)],
+                   check=True)
+    res = co.inspect(grain, {**_expect(), "frames": 90})
+    val = next(c for c in res.checks if c.name == "static-run")
+    assert val.state == "needs-review" and val.value["sec"] >= 2.9
+
+
+def test_static_run_passes_for_moving_video(tmp_path):
+    v = make_video(tmp_path / "m.mp4", seconds=2.0)
+    st = _states(co.inspect(v, {**_expect(), "frames": 60}))
+    assert st["static-run"] == "pass"

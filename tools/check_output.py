@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""成片媒体终检（三件套 L3）：规格、时长、音轨、完整解码、响度/真峰值、削波、静音。
+"""成片媒体终检（三件套 L3）：规格、时长、音轨、完整解码、响度/真峰值、削波、静音、首帧、画面静止。
 
 期望值来自 project.json 的 delivery 与 plan/storyboard.json 的总帧数。
 S0 暂定响度目标 −16±2 LUFS、TP ≤ −1 dBTP（无批准音频规范，超出记 needs-review）；TP ≥ 0 dBFS 判削波 fail。
@@ -12,6 +12,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -25,6 +26,8 @@ SILENCE = "silencedetect=n=-45dB:d=1.0"
 EDGE_TOL = 0.5
 HEAD_SILENCE_MAX, TAIL_SILENCE_MAX = 1.0, 1.5   # 首/尾静音上限（秒）；S0 Reviewer 发现尾部 2.5 s 空白未被拦
 BRIGHT_LUMA, BLANK_FRACTION = 64, 0.005          # 首帧亮像素占比 < 0.5% 视为空白（封面/首帧预览会黑屏）
+# 画面静止：缩到 270×480 后相邻帧灰度差 > 16 才算变化（颗粒/噪点被滤掉；freezedetect 会被背景颗粒骗过，LC-S0-17）
+STATIC_DIFF_LUMA, STATIC_EPS, STATIC_MAX_SEC = 16, 0.0005, 2.5   # 上限与 motion keepsMoving 一致
 
 
 def bright_fraction(gray: bytes, threshold: int = BRIGHT_LUMA) -> float:
@@ -45,6 +48,28 @@ def first_frame_gray(video: str | Path) -> bytes:
     p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-frames:v", "1",
                         "-vf", "scale=108:192,format=gray", "-f", "rawvideo", "-"], capture_output=True)
     return p.stdout
+
+
+def frame_diffs(video: str | Path) -> list[float]:
+    """相邻帧变化像素占比（长度 = 帧数 − 1）。metadata=print 不支持写 pipe，经临时文件读回。"""
+    with tempfile.TemporaryDirectory() as d:
+        stats = Path(d) / "diff.txt"
+        vf = (f"scale=270:480,format=gray,tblend=all_mode=difference,"
+              f"lutyuv=y='if(gt(val\\,{STATIC_DIFF_LUMA})\\,255\\,0)',signalstats,metadata=print:file={stats}")
+        subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-vf", vf, "-f", "null", "-"],
+                       capture_output=True, text=True)
+        text = stats.read_text(encoding="utf-8") if stats.exists() else ""
+    return [float(m) / 255 for m in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", text)]
+
+
+def longest_static(diffs: list[float], fps: float, eps: float = STATIC_EPS) -> dict:
+    best, start = (0, 0), 0
+    for i, d in enumerate(diffs, start=1):  # diffs[i-1] = 帧 i 相对帧 i-1
+        if d > eps:
+            start = i
+        elif i - start > best[1] - best[0]:
+            best = (start, i)
+    return {"startFrame": best[0], "endFrame": best[1], "sec": round((best[1] - best[0] + 1) / fps, 3)}
 
 
 def parse_ebur128(stderr: str) -> dict:
@@ -148,6 +173,13 @@ def inspect(video: str | Path, expect: dict) -> Result:
     frac = bright_fraction(first_frame_gray(video))
     res.add_check(Check("first-frame", "needs-review" if frac < BLANK_FRACTION else "pass", round(frac, 4),
                         "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"))
+    diffs = frame_diffs(video)
+    if diffs:
+        run = longest_static(diffs, fps_of(v) or expect.get("fps") or 30)
+        res.add_check(Check("static-run", "needs-review" if run["sec"] > STATIC_MAX_SEC else "pass", run,
+                            f"最长画面静止段（排除颗粒）；> {STATIC_MAX_SEC}s 需确认是否有意落版"))
+    else:
+        res.add_check(Check("static-run", "not-tested", None, "帧差统计无输出"))
     res.metrics["sha256"] = file_sha256(Path(video))
     res.metrics["frames"] = frames
     res.nextAction = "全部 pass 后进入人工/Reviewer 审阅" if res.final_status() == "pass" else "按失败项修复后重检"
