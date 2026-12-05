@@ -25,24 +25,19 @@ SECTIONS = ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio")
 PLATFORM_LABEL = {"tiktok": "TikTok", "reels": "Instagram Reels", "shorts": "YouTube Shorts"}
 
 
-SETTLE_FRAMES = 15  # cue 后多少帧视为入场动画结束的稳态（tokens 动效 ≤ 0.5 s）
 MAX_CONTRAST_TIMES = 5  # hyperframes 0.10.15 每次 check 对比度最多采 5 个时刻（源码常量，S0 实测）
 
 
-def steady_times(sb: dict, settle_frames: int = SETTLE_FRAMES) -> list[float]:
-    """稳态采样时刻（秒）：每个 cue 取 min(cue+settle, 下一个 cue−1, 末帧)，外加末帧；按帧号换算。
+def steady_times(sb: dict) -> list[float]:
+    """稳态采样时刻（秒）：每个 cue 的前一帧（上一段动画已收尾、下一次变化尚未开始）+ 末帧，按帧号换算。
 
-    S0 复核：仅靠 --at-transitions 时，对比度的 5 个采样点从过渡采样中均匀抽取，落在退场过渡帧
-    和超出末帧的 11.1 s，稳态画面几乎未覆盖。
+    S0 复核：仅靠 --at-transitions 时，对比度的 5 个采样点落在退场过渡帧和超出末帧的 11.1 s；
+    改用 cue+15 帧后又落在高亮扫过、标题未出现的中途（v007 复核），故取「变化前一帧」。
     """
     fps = sb["fps"]
     shots = [sh for sc in sb["scenes"] for sh in sc["shots"]]
     last = shots[-1]["endFrameExclusive"] - 1
-    cues = sorted(c["frame"] for sh in shots for c in sh.get("cues", []))
-    frames = {last}
-    for i, f in enumerate(cues):
-        nxt = next((g for g in cues[i + 1:] if g > f), last + 1)
-        frames.add(min(f + settle_frames, nxt - 1, last))
+    frames = {c["frame"] - 1 for sh in shots for c in sh.get("cues", []) if 0 < c["frame"] <= last} | {last}
     return [round(f / fps, 3) for f in sorted(frames)]
 
 
@@ -68,7 +63,7 @@ def merge_steady(res: Result, runs: list[dict]) -> None:
                           location=f"{f.get('selector')} @ {f.get('time')}s", section="contrast-steady")
     value = {"sampleTimes": times, "checked": checked, "passed": passed, "warnings": warns, "errors": errs}
     res.add_check(Check("contrast-steady", "fail" if errs else ("pass" if times else "not-tested"), value,
-                        "每个 cue 后的稳态帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"))
+                        "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"))
 
 
 def safe_zone_flag(platforms: list[str]) -> str | None:

@@ -68,16 +68,15 @@ def _sb(cues, total=333, fps=30):
         {"shotId": "S002", "startFrame": 173, "endFrameExclusive": total, "cues": cues[1:]}]}]}
 
 
-def test_steady_times_after_each_cue_by_frame_and_within_last_frame():
-    # cue 后 15 帧为稳态采样点；超出末帧的收到末帧；末帧本身必采；按帧号换算秒，去重排序
+def test_steady_times_are_frame_before_each_cue_plus_last():
+    # 稳态 = 下一次变化开始前一帧（上一段动画已收尾）+ 末帧；v007 复核：cue+15 帧会落在高亮扫过/标题未出现的中途
     sb = _sb([{"name": "a", "frame": 39}, {"name": "b", "frame": 271}, {"name": "c", "frame": 325}])
-    assert hc.steady_times(sb) == [1.8, 9.533, 11.067]
+    assert hc.steady_times(sb) == [1.267, 9.0, 10.8, 11.067]
 
 
-def test_steady_times_stop_before_next_cue():
-    # 稳态点不得落进下一个 cue 的动画：170 号 cue 后 15 帧会进入 179 号 cue 的退场，应收到 178
-    sb = _sb([{"name": "a", "frame": 170}, {"name": "b", "frame": 179}])
-    assert hc.steady_times(sb)[:2] == [5.933, 6.467]
+def test_steady_times_dedupe_and_skip_frame_zero():
+    sb = _sb([{"name": "a", "frame": 0}, {"name": "b", "frame": 170}, {"name": "c", "frame": 179}])
+    assert hc.steady_times(sb) == [5.633, 5.933, 11.067]
 
 
 def test_chunks_respect_contrast_cap():
@@ -95,8 +94,3 @@ def test_contrast_steady_check_merges_runs():
     assert c["state"] == "pass" and c["value"] == {"sampleTimes": [1.8, 3.867, 9.533], "checked": 14, "passed": 13,
                                                    "warnings": 1, "errors": 0}
     assert res.issues[0]["code"] == "low_contrast" and res.issues[0]["section"] == "contrast-steady"
-
-
-def test_steady_times_custom_settle():
-    sb = _sb([{"name": "a", "frame": 0}, {"name": "b", "frame": 200}])
-    assert hc.steady_times(sb, settle_frames=30) == [1.0, 7.667, 11.067]
