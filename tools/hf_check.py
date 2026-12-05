@@ -18,6 +18,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import _hf  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
+from tools._fingerprint import composition_fingerprint  # noqa: E402
 from tools.compile_tokens import caption_zone, load_tokens, zones  # noqa: E402
 
 SECTIONS = ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio")
@@ -70,6 +71,7 @@ def run(project: Path, tokens_path: Path, brand_zones: bool) -> Result:
     t = load_tokens(tokens_path)
     platforms = t["safeArea"].get("platforms", [])
     comp = project / "composition"
+    fingerprint = composition_fingerprint(comp)  # 检查前取指纹：报告只对这一版工程有效
     extra = ["--snapshots", "--at-transitions"]
     flag = safe_zone_flag(platforms)
     if flag:
@@ -92,6 +94,7 @@ def run(project: Path, tokens_path: Path, brand_zones: bool) -> Result:
         if src.exists():
             shutil.copy2(src, snaps / src.name)
     res.metrics["snapshots"] = len(list(snaps.iterdir()))
+    res.metrics["fingerprint"] = fingerprint
     if brand_zones:
         hits = 0
         for z in zones(t):

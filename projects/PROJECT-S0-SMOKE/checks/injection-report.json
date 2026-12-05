@@ -1,0 +1,378 @@
+{
+  "project": "projects/PROJECT-S0-SMOKE",
+  "cases": [
+    {
+      "id": "control",
+      "desc": "对照组：不注入",
+      "tokensLint": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfCheck": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "pass",
+        "issues": []
+      },
+      "render": {
+        "status": "pass",
+        "issues": []
+      },
+      "rendered": true,
+      "ok": true
+    },
+    {
+      "id": "font",
+      "desc": "未批准字体（Comic Sans MS）",
+      "tokensLint": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "TOKEN_FONT_UNAPPROVED",
+            "location": "<workdir>/font/composition/compositions/sc01.html",
+            "line": 7,
+            "message": "Comic Sans MS 违反 TOKENS-S0-SMOKE@0.0.2 Token 约束"
+          }
+        ]
+      },
+      "hfCheck": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "font_family_without_font_face",
+            "location": "[data-composition-id] @ 0s",
+            "line": null,
+            "message": "Font family used without @font-face declaration: comic sans ms. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. "
+          }
+        ]
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/font",
+            "line": null,
+            "message": "[checked] hyperframes check 未通过"
+          },
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/font",
+            "line": null,
+            "message": "[checked] tokens lint 未通过"
+          }
+        ]
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STATE_NOT_CHECKED",
+            "location": "<workdir>/font",
+            "line": null,
+            "message": "当前状态 revising，须先通过 checked 门禁"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    },
+    {
+      "id": "color",
+      "desc": "色板外颜色（#00ff66）",
+      "tokensLint": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "TOKEN_COLOR_OUTSIDE_PALETTE",
+            "location": "<workdir>/color/composition/compositions/sc01.html",
+            "line": 122,
+            "message": "#00ff66 违反 TOKENS-S0-SMOKE@0.0.2 Token 约束"
+          }
+        ]
+      },
+      "hfCheck": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/color",
+            "line": null,
+            "message": "[checked] tokens lint 未通过"
+          }
+        ]
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STATE_NOT_CHECKED",
+            "location": "<workdir>/color",
+            "line": null,
+            "message": "当前状态 revising，须先通过 checked 门禁"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    },
+    {
+      "id": "overflow",
+      "desc": "文字溢出（固定宽度容器内放长文案）",
+      "tokensLint": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfCheck": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "text_box_overflow",
+            "location": "#sc01-tag-fund @ 8.083s",
+            "line": null,
+            "message": "Text extends outside its nearest visual/container box."
+          }
+        ]
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/overflow",
+            "line": null,
+            "message": "[checked] hyperframes check 未通过"
+          }
+        ]
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STATE_NOT_CHECKED",
+            "location": "<workdir>/overflow",
+            "line": null,
+            "message": "当前状态 revising，须先通过 checked 门禁"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    },
+    {
+      "id": "safe-zone",
+      "desc": "安全区越界（要点标签 left 120→40px）",
+      "tokensLint": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfCheck": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "PLATFORM_SAFE_ZONE",
+            "location": "#sc01-tag-fund @ 8.083s",
+            "line": null,
+            "message": "<div> \"专项资金\" is outside the safe area: TikTok (left edge)."
+          }
+        ]
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/safe-zone",
+            "line": null,
+            "message": "[checked] hyperframes check 未通过"
+          }
+        ]
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STATE_NOT_CHECKED",
+            "location": "<workdir>/safe-zone",
+            "line": null,
+            "message": "当前状态 revising，须先通过 checked 门禁"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    },
+    {
+      "id": "missing-video",
+      "desc": "删除背景视频素材",
+      "tokensLint": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfCheck": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "missing_local_asset",
+            "location": "[data-composition-id] @ 0s",
+            "line": null,
+            "message": "<video> element references local file(s) not found in the project: assets/AST-s0-texture-01.mp4. The renderer will silently skip these and produce a video with "
+          },
+          {
+            "code": "http_error",
+            "location": "[data-composition-id] @ 0s",
+            "line": null,
+            "message": "404 loading assets/AST-s0-texture-01.mp4"
+          },
+          {
+            "code": "http_error",
+            "location": "[data-composition-id] @ 0s",
+            "line": null,
+            "message": "404 loading assets/AST-s0-texture-01.mp4"
+          }
+        ]
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/missing-video",
+            "line": null,
+            "message": "[checked] hyperframes check 未通过"
+          }
+        ]
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STATE_NOT_CHECKED",
+            "location": "<workdir>/missing-video",
+            "line": null,
+            "message": "当前状态 revising，须先通过 checked 门禁"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    },
+    {
+      "id": "missing-audio",
+      "desc": "删除口播音频素材",
+      "tokensLint": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfCheck": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "audio_src_not_found",
+            "location": "[data-composition-id] @ 0s",
+            "line": null,
+            "message": "<audio> element references file(s) not found in the project: assets/voice-tts.wav. The rendered video will be silent."
+          },
+          {
+            "code": "http_error",
+            "location": "[data-composition-id] @ 0.5s",
+            "line": null,
+            "message": "404 loading assets/voice-tts.wav"
+          },
+          {
+            "code": "http_error",
+            "location": "[data-composition-id] @ 0.55s",
+            "line": null,
+            "message": "404 loading assets/voice-tts.wav"
+          },
+          {
+            "code": "http_error",
+            "location": "[data-composition-id] @ 0.5s",
+            "line": null,
+            "message": "404 loading assets/voice-tts.wav"
+          },
+          {
+            "code": "http_error",
+            "location": "[data-composition-id] @ 1.375s",
+            "line": null,
+            "message": "404 loading assets/voice-tts.wav"
+          }
+        ]
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "fail",
+        "issues": [
+          {
+            "code": "GATE_NOT_PASSED",
+            "location": "<workdir>/missing-audio",
+            "line": null,
+            "message": "[checked] hyperframes check 未通过"
+          }
+        ]
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STATE_NOT_CHECKED",
+            "location": "<workdir>/missing-audio",
+            "line": null,
+            "message": "当前状态 revising，须先通过 checked 门禁"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    },
+    {
+      "id": "stale",
+      "desc": "检查通过后再改工程（标签色改为 ink）",
+      "tokensLint": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfCheck": {
+        "status": "pass",
+        "issues": []
+      },
+      "hfWarnings": [],
+      "gate": {
+        "status": "pass",
+        "issues": []
+      },
+      "render": {
+        "status": "blocked",
+        "issues": [
+          {
+            "code": "STALE_CHECK",
+            "location": "<workdir>/stale",
+            "line": null,
+            "message": "hyperframes check 报告与当前 composition 不一致（检查后工程被改动），须重跑"
+          },
+          {
+            "code": "STALE_CHECK",
+            "location": "<workdir>/stale",
+            "line": null,
+            "message": "tokens lint 报告与当前 composition 不一致（检查后工程被改动），须重跑"
+          }
+        ]
+      },
+      "rendered": false,
+      "ok": true
+    }
+  ],
+  "allOk": true
+}

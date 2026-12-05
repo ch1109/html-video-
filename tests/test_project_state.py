@@ -65,3 +65,22 @@ def test_side_state_requires_note(tmp_path):
     p = _proj(tmp_path)
     res = ps.advance(p, "revising")
     assert res.final_status() == "fail" and res.issues[0]["code"] == "NOTE_REQUIRED"
+
+
+def _checked_ready(p, fp_hf, fp_tl):
+    for d in ("composition", "checks/snapshots"):
+        (p / d).mkdir(parents=True, exist_ok=True)
+    (p / "composition/index.html").write_text("x")
+    (p / "checks/hf-check.result.json").write_text(json.dumps({"status": "pass", "metrics": {"fingerprint": fp_hf}}))
+    (p / "checks/tokens-lint.json").write_text(json.dumps({"status": "pass", "metrics": {"fingerprint": fp_tl}}))
+
+
+def test_checked_gate_rejects_stale_reports(tmp_path):
+    from tools._fingerprint import composition_fingerprint
+    p = _proj(tmp_path)
+    _checked_ready(p, "sha256:old", "sha256:old")
+    probs = ps._gate(p, "checked", {})
+    assert any(x.startswith("STALE_CHECK") for x in probs)
+    fp = composition_fingerprint(p / "composition")
+    _checked_ready(p, fp, fp)
+    assert ps._gate(p, "checked", {}) == []

@@ -17,6 +17,7 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools._fingerprint import composition_fingerprint  # noqa: E402
 from tools._contract import Result  # noqa: E402
 
 ORDER = ["created", "preflight", "timing_ready", "planned", "assets_ready", "implemented", "previewed",
@@ -73,6 +74,10 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
             out.append("GATE_NOT_PASSED:hyperframes check 未通过")
         if tl.get("status") not in ("pass", "needs-review"):
             out.append("GATE_NOT_PASSED:tokens lint 未通过")
+        cur = composition_fingerprint(p / "composition")
+        for name, rep in (("hyperframes check", hf), ("tokens lint", tl)):
+            if (rep.get("metrics") or {}).get("fingerprint") != cur:
+                out.append(f"STALE_CHECK:{name} 报告与当前 composition 不一致（检查后工程被改动），须重跑")
         return out
     if state == "rendered":
         exports = proj.get("exports") or []

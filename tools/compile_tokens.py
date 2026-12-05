@@ -21,6 +21,7 @@ from jsonschema import Draft202012Validator
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools._contract import Result  # noqa: E402
+from tools._fingerprint import composition_fingerprint  # noqa: E402
 
 SCHEMA = json.loads((Path(__file__).parent / "schemas" / "tokens.schema.json").read_text(encoding="utf-8"))
 HEADER = "/* 自动生成：tools/compile_tokens.py ← {src}（{id}@{ver}）。禁止手改，修改 tokens.json 后重新编译。 */\n"
@@ -242,6 +243,7 @@ def lint(t: dict, composition: str | Path) -> Result:
                 res.add_issue(code, f"{value} 违反 {t['id']}@{t['version']} Token 约束", severity=sev,
                               location=str(p), line=no, value=value)
     res.metrics["filesScanned"] = files
+    res.metrics["fingerprint"] = composition_fingerprint(comp)
     if any(i["severity"] == "blocking" for i in res.issues):
         res.nextAction = "改用 var(--color-*/--font-*/--fs-*)；确需例外则行内标注 tokens-lint: allow + 理由并报用户批准"
     return res
