@@ -25,6 +25,52 @@ SECTIONS = ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio")
 PLATFORM_LABEL = {"tiktok": "TikTok", "reels": "Instagram Reels", "shorts": "YouTube Shorts"}
 
 
+SETTLE_FRAMES = 15  # cue 后多少帧视为入场动画结束的稳态（tokens 动效 ≤ 0.5 s）
+MAX_CONTRAST_TIMES = 5  # hyperframes 0.10.15 每次 check 对比度最多采 5 个时刻（源码常量，S0 实测）
+
+
+def steady_times(sb: dict, settle_frames: int = SETTLE_FRAMES) -> list[float]:
+    """稳态采样时刻（秒）：每个 cue 取 min(cue+settle, 下一个 cue−1, 末帧)，外加末帧；按帧号换算。
+
+    S0 复核：仅靠 --at-transitions 时，对比度的 5 个采样点从过渡采样中均匀抽取，落在退场过渡帧
+    和超出末帧的 11.1 s，稳态画面几乎未覆盖。
+    """
+    fps = sb["fps"]
+    shots = [sh for sc in sb["scenes"] for sh in sc["shots"]]
+    last = shots[-1]["endFrameExclusive"] - 1
+    cues = sorted(c["frame"] for sh in shots for c in sh.get("cues", []))
+    frames = {last}
+    for i, f in enumerate(cues):
+        nxt = next((g for g in cues[i + 1:] if g > f), last + 1)
+        frames.add(min(f + settle_frames, nxt - 1, last))
+    return [round(f / fps, 3) for f in sorted(frames)]
+
+
+def chunks(xs: list, n: int) -> list[list]:
+    return [xs[i:i + n] for i in range(0, len(xs), n)]
+
+
+def merge_steady(res: Result, runs: list[dict]) -> None:
+    """把稳态对比度运行（仅 --at，不含过渡采样）汇总为 contrast-steady 检查项。"""
+    times, checked, passed, warns, errs = [], 0, 0, 0, 0
+    for r in runs:
+        c = r.get("contrast") or {}
+        times += c.get("samples") or []
+        checked += c.get("checked") or 0
+        passed += c.get("passed") or 0
+        for f in c.get("findings", []):
+            if f.get("severity") not in ("error", "warning"):
+                continue
+            errs += f["severity"] == "error"
+            warns += f["severity"] == "warning"
+            res.add_issue(f.get("code", "unknown"), f.get("message", ""),
+                          severity="blocking" if f["severity"] == "error" else "warning",
+                          location=f"{f.get('selector')} @ {f.get('time')}s", section="contrast-steady")
+    value = {"sampleTimes": times, "checked": checked, "passed": passed, "warnings": warns, "errors": errs}
+    res.add_check(Check("contrast-steady", "fail" if errs else ("pass" if times else "not-tested"), value,
+                        "每个 cue 后的稳态帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"))
+
+
 def safe_zone_flag(platforms: list[str]) -> str | None:
     if not platforms:
         return "off"
@@ -93,8 +139,22 @@ def run(project: Path, tokens_path: Path, brand_zones: bool) -> Result:
         src = Path(f) if Path(f).is_absolute() else comp / f
         if src.exists():
             shutil.copy2(src, snaps / src.name)
-    res.metrics["snapshots"] = len(list(snaps.iterdir()))
     res.metrics["fingerprint"] = fingerprint
+    sb_path = project / "plan" / "storyboard.json"
+    steady_runs = []
+    if sb_path.exists():
+        for part in chunks(steady_times(json.loads(sb_path.read_text(encoding="utf-8"))), MAX_CONTRAST_TIMES):
+            r = _run_check(comp, ["--snapshots", "--safe-zone=off", "--at=" + ",".join(f"{x:g}" for x in part)])
+            steady_runs.append(r)
+            for f in (r.get("snapshots") or {}).get("files", []):
+                src = Path(f) if Path(f).is_absolute() else comp / f
+                if src.exists():
+                    shutil.copy2(src, snaps / f"steady-{src.name}")
+        (checks_dir / "hf-check-steady.json").write_text(
+            json.dumps(steady_runs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        res.artifacts.append(str(checks_dir / "hf-check-steady.json"))
+    merge_steady(res, steady_runs)
+    res.metrics["snapshots"] = len(list(snaps.iterdir()))
     if brand_zones:
         hits = 0
         for z in zones(t):
