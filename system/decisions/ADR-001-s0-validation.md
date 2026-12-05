@@ -107,6 +107,11 @@
 - **pyannote（WhisperX 依赖）默认开启 OpenTelemetry**：S0 首次运行 WhisperX 时已向 `otel.pyannote.ai` 建立连接。按其源码，上报字段为模型/管线来源、版本、随机会话 ID、处理时长和说话人数统计，**不含音频或文本内容**。发现后立即终止进程，新增 `tools/_privacy.py` 统一设置 `PYANNOTE_METRICS_ENABLED=0`、`HF_HUB_DISABLE_TELEMETRY=1` 等变量；模型已缓存时默认离线（`HF_HUB_OFFLINE=1`），需要下载时必须显式传 `--allow-download`。
 - transformers 在已有 `pytorch_model.bin` 时仍会再拉一份 1.2 GB 的 `model.safetensors`：离线模式可以阻止。
 - 外部下载一律视为不可信：nltk `punkt_tab` 因本机代理的虚拟 IP（198.18.x）被 nltk 自带的 SSRF 防护拒绝，改为 curl 手动下载，检查包内只有 `.tab/.txt` 纯文本后再安装。
+- **S1 前审计 HyperFrames 子命令（0.10.15）**：
+  - `reverse start` 会向 HeyGen 云端登记会话，并引导 `auth login`；
+  - `audio` 的 describe 会把音轨分离出的各声部上传给 HeyGen 的大模型接口。
+
+  原先的黑名单漏掉了 `reverse`，因此 `_hf.py` 改为本地子命令白名单，未知或新增的子命令默认拒绝。`measure`、`audio`、`diff`、`transcribe`、`beats` 一律在 `sandbox-exec` 断网沙箱中运行，只放行本机回环；实测 curl 被阻断，`transcribe` 和 `measure` 正常。依赖 Chrome 的命令（check、render、snapshot）放进嵌套沙箱会崩溃（SIGTRAP），它们只处理自有工程，靠白名单和关闭遥测约束。
 - ModelScope 在本机网络下载停滞（约 46 kB/s 后中断），FunASR 改走 HuggingFace；但 HF 上的 `funasr/paraformer-zh` 是不带时间戳预测器的普通 Paraformer，因此改用 `fa-zh`。
 
 ## 8. 其他踩坑（已修复）
