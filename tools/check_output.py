@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""成片媒体终检（三件套 L3）：规格、时长、音轨、完整解码、响度/真峰值、削波、静音。
+
+期望值来自 project.json 的 delivery 与 plan/storyboard.json 的总帧数。
+S0 暂定响度目标 −16±2 LUFS、TP ≤ −1 dBTP（无批准音频规范，超出记 needs-review）；TP ≥ 0 dBFS 判削波 fail。
+用法：check_output.py --video exports/v001.mp4 --project projects/PROJECT-xxx
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools._contract import Check, Result  # noqa: E402
+from tools._media import audio_stream, fps_of, frame_count, probe, video_stream  # noqa: E402
+
+TARGET_I, TOL_I, MAX_TP = -16.0, 2.0, -1.0
+SILENCE = "silencedetect=n=-45dB:d=1.0"
+EDGE_TOL = 0.5
+
+
+def parse_ebur128(stderr: str) -> dict:
+    summary = stderr.split("Summary:")[-1]
+    get = lambda pat: float(re.search(pat, summary).group(1))  # noqa: E731
+    return {"I": get(r"I:\s*(-?[\d.]+|-inf) LUFS"), "LRA": get(r"LRA:\s*(-?[\d.]+) LU"),
+            "TP": get(r"Peak:\s*(-?[\d.]+|-inf) dBFS")}
+
+
+def parse_silence(stderr: str, duration: float) -> list[list[float]]:
+    out, start = [], None
+    for m in re.finditer(r"silence_(start|end): (-?[\d.]+)", stderr):
+        if m.group(1) == "start":
+            start = float(m.group(2))
+        elif start is not None:
+            out.append([start, float(m.group(2))])
+            start = None
+    if start is not None:
+        out.append([start, duration])
+    return out
+
+
+def loudness_state(m: dict) -> str:
+    if m["TP"] >= 0:
+        return "fail"
+    if abs(m["I"] - TARGET_I) <= TOL_I and m["TP"] <= MAX_TP:
+        return "pass"
+    return "needs-review"
+
+
+def expect_from_project(project: str | Path) -> dict:
+    project = Path(project)
+    d = json.loads((project / "project.json").read_text(encoding="utf-8"))["delivery"]
+    sb = json.loads((project / "plan" / "storyboard.json").read_text(encoding="utf-8"))
+    frames = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
+    return {"width": d["width"], "height": d["height"], "fps": d["fps"], "frames": frames,
+            "audio": d.get("audio", "required")}
+
+
+def inspect(video: str | Path, expect: dict) -> Result:
+    res = Result(tool="check_output")
+    video = Path(video)
+    try:
+        info = probe(video)
+    except RuntimeError as e:
+        res.add_issue("PROBE_FAILED", str(e), location=str(video))
+        return res
+    v, a = video_stream(info), audio_stream(info)
+    if v is None:
+        res.add_issue("NO_VIDEO_STREAM", "成片没有视频流", location=str(video))
+        return res
+    got = {"width": v["width"], "height": v["height"], "fps": round(fps_of(v), 3), "codec": v.get("codec_name"),
+           "pixFmt": v.get("pix_fmt")}
+    spec_ok = (got["width"], got["height"]) == (expect["width"], expect["height"]) and \
+        abs(got["fps"] - expect["fps"]) < 1e-3
+    res.add_check(Check("spec", "pass" if spec_ok else "fail", got,
+                        f"期望 {expect['width']}x{expect['height']}@{expect['fps']}"))
+    frames = frame_count(info)
+    dur_ok = abs(frames - expect["frames"]) <= 1
+    res.add_check(Check("duration", "pass" if dur_ok else "fail", {"frames": frames},
+                        f"期望 {expect['frames']} 帧（容差 1 帧）"))
+
+    want = expect.get("audio", "required")
+    if want == "none":
+        res.add_check(Check("audio-present", "not-applicable", a is not None, "无声项目"))
+    else:
+        state = "pass" if a is not None else ("fail" if want == "required" else "not-applicable")
+        res.add_check(Check("audio-present", state, a is not None))
+
+    dec = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-f", "null", "-"],
+                         capture_output=True, text=True)
+    res.add_check(Check("decode", "pass" if dec.returncode == 0 and not dec.stderr.strip() else "fail",
+                        None, dec.stderr.strip()[-500:] or "完整解码 0 错误"))
+
+    if a is None or want == "none":
+        for name in ("loudness", "clipping", "silence"):
+            res.add_check(Check(name, "not-applicable"))
+    else:
+        duration = float(info["format"].get("duration", 0))
+        p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-nostdin", "-i", str(video), "-filter_complex",
+                            f"[0:a]ebur128=peak=true,{SILENCE}", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        try:
+            m = parse_ebur128(p.stderr)
+        except (AttributeError, ValueError):
+            res.add_check(Check("loudness", "not-tested", None, "ebur128 输出解析失败"))
+            m = None
+        if m:
+            res.add_check(Check("loudness", loudness_state(m), m,
+                                f"S0 暂定目标 {TARGET_I}±{TOL_I} LUFS，TP ≤ {MAX_TP} dBTP"))
+            res.add_check(Check("clipping", "fail" if m["TP"] >= 0 else "pass", m["TP"], "真峰值 ≥ 0 dBFS 判削波"))
+        sil = parse_silence(p.stderr, duration)
+        inner = [s for s in sil if s[0] > EDGE_TOL and s[1] < duration - EDGE_TOL]
+        res.add_check(Check("silence", "needs-review" if inner else "pass", sil,
+                            "中段非预期静音需人工确认" if inner else "无中段长静音"))
+    res.metrics["frames"] = frames
+    res.nextAction = "全部 pass 后进入人工/Reviewer 审阅" if res.final_status() == "pass" else "按失败项修复后重检"
+    return res
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--project", required=True)
+    a = ap.parse_args(argv)
+    res = inspect(a.video, expect_from_project(a.project))
+    out = Path(a.project) / "checks" / "output.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    res.artifacts.append(str(out))
+    code = res.emit(a.project)
+    out.write_text(json.dumps(res.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

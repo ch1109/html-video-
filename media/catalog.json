@@ -1,0 +1,21 @@
+{
+  "generatedBy": "tools/sync_registry.py",
+  "assets": [
+    {
+      "id": "AST-font-noto-sans-sc-regular",
+      "type": "font",
+      "path": "media/fonts/NotoSansSC-Regular.otf",
+      "license": "commercial-ok",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf",
+      "sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9"
+    },
+    {
+      "id": "AST-font-noto-sans-sc-black",
+      "type": "font",
+      "path": "media/fonts/NotoSansSC-Black.otf",
+      "license": "commercial-ok",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Black.otf",
+      "sha256": "ccb496022356b7dd14d117538a472ae40feff8f6e8f3fe8bffc5616785d2f3f9"
+    }
+  ]
+}

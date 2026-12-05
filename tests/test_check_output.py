@@ -1,0 +1,91 @@
+import json
+
+from tests.media import make_video
+from tools import check_output as co
+
+EBUR = """[Parsed_ebur128_0 @ 0x1]   Summary:
+
+  Integrated loudness:
+    I:         -18.3 LUFS
+    Threshold: -28.4 LUFS
+
+  Loudness range:
+    LRA:         2.1 LU
+    Threshold: -38.4 LUFS
+    LRA low:   -19.6 LUFS
+    LRA high:  -17.5 LUFS
+
+  True peak:
+    Peak:       -3.2 dBFS"""
+
+SIL = """[silencedetect @ 0x1] silence_start: 1.5
+[silencedetect @ 0x1] silence_end: 3.25 | silence_duration: 1.75
+[silencedetect @ 0x1] silence_start: 9.0"""
+
+
+def test_parse_ebur128():
+    assert co.parse_ebur128(EBUR) == {"I": -18.3, "LRA": 2.1, "TP": -3.2}
+
+
+def test_parse_silence_with_open_tail():
+    assert co.parse_silence(SIL, 10.0) == [[1.5, 3.25], [9.0, 10.0]]
+
+
+def test_loudness_states():
+    assert co.loudness_state({"I": -16.0, "TP": -1.5}) == "pass"
+    assert co.loudness_state({"I": -25.0, "TP": -1.5}) == "needs-review"
+    assert co.loudness_state({"I": -16.0, "TP": 0.2}) == "fail"
+
+
+def _expect(**kw):
+    e = {"width": 270, "height": 480, "fps": 30, "frames": 60, "audio": "required"}
+    e.update(kw)
+    return e
+
+
+def test_good_video_passes(tmp_path):
+    v = make_video(tmp_path / "v.mp4")
+    res = co.inspect(v, _expect())
+    states = {c.name: c.state for c in res.checks}
+    assert states["spec"] == "pass" and states["duration"] == "pass" and states["decode"] == "pass"
+    assert states["audio-present"] == "pass"
+    assert "loudness" in states and "clipping" in states
+
+
+def test_wrong_resolution_and_duration_fail(tmp_path):
+    v = make_video(tmp_path / "v.mp4")
+    res = co.inspect(v, _expect(width=1080, frames=90))
+    states = {c.name: c.state for c in res.checks}
+    assert states["spec"] == "fail" and states["duration"] == "fail"
+    assert res.final_status() == "fail"
+
+
+def test_silent_project_marks_audio_not_applicable(tmp_path):
+    v = make_video(tmp_path / "v.mp4", audio=None)
+    res = co.inspect(v, _expect(audio="none"))
+    states = {c.name: c.state for c in res.checks}
+    assert states["audio-present"] == "not-applicable"
+    assert states["loudness"] == "not-applicable"
+
+
+def test_missing_required_audio_fails(tmp_path):
+    v = make_video(tmp_path / "v.mp4", audio=None)
+    res = co.inspect(v, _expect())
+    assert {c.name: c.state for c in res.checks}["audio-present"] == "fail"
+
+
+def test_clipping_detected(tmp_path):
+    v = make_video(tmp_path / "v.mp4", volume=20)
+    res = co.inspect(v, _expect())
+    assert {c.name: c.state for c in res.checks}["clipping"] == "fail"
+
+
+def test_expect_from_project(tmp_path):
+    proj = {"delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "required"}}
+    sb = {"fps": 30, "scenes": [{"shots": [{"startFrame": 0, "endFrameExclusive": 45},
+                                           {"startFrame": 45, "endFrameExclusive": 372}]}]}
+    (tmp_path / "project.json").write_text(json.dumps(proj))
+    (tmp_path / "plan").mkdir()
+    (tmp_path / "plan" / "storyboard.json").write_text(json.dumps(sb))
+    e = co.expect_from_project(tmp_path)
+    assert e == {"width": 1080, "height": 1920, "fps": 30, "frames": 372, "audio": "required"}
