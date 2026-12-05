@@ -1,0 +1,16 @@
+{
+  "tool": "review_packet",
+  "status": "pass",
+  "runId": "RUN-20261206-005656-4445",
+  "artifacts": [
+    "references/REF-001/reproduction/B/local/review-packet-v005"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v005",
+    "sha256": "5c619cd03d601889daae1e7912c9bc5c265baa3f03904896f6baba8c21d132c0",
+    "durationMs": 37
+  },
+  "nextAction": "以干净上下文子代理只读该目录进行复核"
+}

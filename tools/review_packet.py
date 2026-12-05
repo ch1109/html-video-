@@ -4,12 +4,17 @@
 内容：原脚本、tokens、分镜时码（去掉导演意图）、联系表、检查快照、各检查的结果与**覆盖范围**、
 违规注入回归摘要（证明检查能拦截）、成片 sha256、未覆盖范围；可附上一轮复核报告供逐条核实。
 
+复刻模式（--mode repro，S1 R6）：另加原段过程帧条带（缩略）、成对帧、对照度量（去掉模型结论）、候选 design/tokens、
+相关 GEN 摘要。复核包含原片画面，写到对照目录的 local/（不入库）；原片视频本身不交给 Reviewer。
+
 用法：review_packet.py --project P [--previous checks/review-report.md] [--not-covered "..."]...
+      review_packet.py --project P --mode repro --ref references/REF-001 --compare-dir references/REF-001/reproduction/A
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -17,10 +22,15 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import emit_timing as et  # noqa: E402
+from tools.compare_repro import CONCLUSION_MARK  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, file_sha256  # noqa: E402
 
+REPRO_NOT_COVERED = ["运动只按离散帧（过程帧条带、成对帧）和测量值评估，Reviewer 看不到连续运动",
+                     "声音只看响度包络；原片 BGM 与音效无法判断",
+                     "原片视频不在复核包内，只提供缩略过程帧与成对帧",
+                     "复刻口播为 TTS 占位，人名与机构名已替换为虚构称呼"]
 FIXED_NOT_COVERED = ["Reviewer 只能看静态帧与音频包络，无法感知连续运动与听感",
                      "平台安全区按 HyperFrames 内置预设，未在真机 App 叠层核对"]
 
@@ -82,8 +92,70 @@ def hf_coverage(report: dict | None, motion: dict | None = None, result: dict | 
                        "assertions": (motion or {}).get("assertions", [])}}
 
 
+# ---------- 复刻模式（纯函数） ----------
+
+def process_dirs(motion_md: str, shot: int) -> list[str]:
+    """motion.md §9 逐镜表中该镜头「过程帧」列给出的 process/ 目录名。"""
+    for line in motion_md.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) > 5 and cells[0].isdigit() and int(cells[0]) == shot:
+            cell = next((c for c in cells if c.startswith("process/")), "")
+            return [x.strip() for x in re.split(r"[、,，]", cell.removeprefix("process/")) if x.strip()]
+    return []
+
+
+def gen_sections(motion_md: str, ids: list[str]) -> str:
+    """只抽取指定 GEN 段落（### GEN-xxx 到下一个 ### / ## 标题）。"""
+    out, keep = [], False
+    for line in motion_md.splitlines():
+        if line.startswith("#"):
+            keep = line.startswith("### ") and any(line.startswith(f"### {g} ") or line.strip() == f"### {g}" for g in ids)
+        if keep:
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def strip_conclusion(compare_md: str) -> str:
+    """去掉 compare.md 的结论段（模型自评），只留可核验的度量表。"""
+    head = compare_md.split(CONCLUSION_MARK)[0].rstrip()
+    if head.endswith("## 结论"):
+        head = head[: -len("## 结论")].rstrip()
+    return head + "\n"
+
+
+def alignment_result_rel(proj: dict) -> str:
+    engine = ((proj.get("timing") or {}).get("aligner") or {}).get("engine", "funasr")
+    return f"checks/align/{engine}.result.json"
+
+
+def add_repro(p: Path, pj: dict, out: Path, ref: Path, compare_dir: Path) -> dict:
+    rr = pj["referenceRefs"][0]
+    motion = (ref / "motion.md").read_text(encoding="utf-8")
+    strips = out / "reference-process"
+    strips.mkdir()
+    dirs = [d for s in rr["shots"] for d in process_dirs(motion, s)]
+    for d in dirs:
+        src = ref / "process" / d / "strip.jpg"
+        if src.exists():
+            shutil.copy2(src, strips / f"{d}.jpg")
+    pairs = compare_dir / "local" / "pairs.png"
+    if pairs.exists():
+        shutil.copy2(pairs, out / "pairs-ref-vs-repro.png")
+    shutil.copy2(compare_dir / "compare.json", out / "compare.json")
+    (out / "compare-metrics.md").write_text(strip_conclusion((compare_dir / "compare.md").read_text(encoding="utf-8")), encoding="utf-8")
+    tdir = tokens_path(p).parent
+    shutil.copy2(tdir / "design.md", out / "candidate-design.md")
+    (out / "genes.md").write_text(gen_sections(motion, rr.get("genomeRefs", [])), encoding="utf-8")
+    return {"reference": {"ref": rr["ref"], "shots": rr["shots"], "rangeSec": rr["rangeSec"]},
+            "referenceProcessStrips": sorted(f.name for f in strips.iterdir()),
+            "pairs": "pairs-ref-vs-repro.png" if pairs.exists() else None,
+            "genomeRefs": rr.get("genomeRefs", []),
+            "readingGuide": "左原片右复刻；时刻为复刻时间轴，原片按相对时间缩放取帧。素材替代（剪影、SVG 物件、TTS）是已知缺口，请与版式/动效差距分开评判"}
+
+
 def build(project: str | Path, out: Path | None = None, previous: str | None = None,
-          not_covered: list[str] | None = None) -> Result:
+          not_covered: list[str] | None = None, mode: str = "delivery", ref: Path | None = None,
+          compare_dir: Path | None = None) -> Result:
     p = Path(project)
     res = Result(tool="review_packet")
     pj = _j(p / "project.json") or {}
@@ -93,6 +165,12 @@ def build(project: str | Path, out: Path | None = None, previous: str | None = N
         return res
     e = exports[-1]
     video = p / e["path"]
+    if mode == "repro":
+        if not (ref and compare_dir and (compare_dir / "compare.json").exists()):
+            res.add_issue("ARTIFACT_MISSING", "repro 模式需要 --ref 与已生成 compare.json 的 --compare-dir", location=str(compare_dir))
+            return res
+        # 含原片缩略帧：写到对照目录的 local/（.gitignore 已忽略）
+        out = out or compare_dir / "local" / f"review-packet-{e['version']}"
     out = out or p / "checks" / f"review-packet-{e['version']}"
     if out.exists():
         shutil.rmtree(out)
@@ -115,10 +193,13 @@ def build(project: str | Path, out: Path | None = None, previous: str | None = N
             _j(p / "checks/hf-check.json"), motion=_j(p / "composition/index.motion.json"),
             result=_j(p / "checks/hf-check.result.json"))},
         "mediaOutput": _brief(output),
-        "alignment": _brief(_j(p / "checks/align/funasr.result.json")),
+        "alignment": (_brief(_j(p / alignment_result_rel(pj)))
+                      if (p / alignment_result_rel(pj)).exists() else (pj.get("timing") or {}).get("aligner", {"status": "missing"})),
         "timing": timing_summary(p, sb, ts),
-        "notCovered": FIXED_NOT_COVERED + (not_covered or []),
+        "notCovered": FIXED_NOT_COVERED + (REPRO_NOT_COVERED if mode == "repro" else []) + (not_covered or []),
     }
+    if mode == "repro":
+        summary["reproduction"] = add_repro(p, pj, out, ref, compare_dir)
     inj = _j(p / "checks/injection-report.json")
     if inj:
         summary["injectionRegression"] = {
@@ -143,8 +224,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--project", required=True)
     ap.add_argument("--previous")
     ap.add_argument("--not-covered", action="append")
+    ap.add_argument("--mode", choices=("delivery", "repro"), default="delivery")
+    ap.add_argument("--ref")
+    ap.add_argument("--compare-dir")
     a = ap.parse_args(argv)
-    return build(a.project, previous=a.previous, not_covered=a.not_covered).emit(a.project)
+    return build(a.project, previous=a.previous, not_covered=a.not_covered, mode=a.mode,
+                 ref=Path(a.ref) if a.ref else None,
+                 compare_dir=Path(a.compare_dir) if a.compare_dir else None).emit(a.project)
 
 
 if __name__ == "__main__":
