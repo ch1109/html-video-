@@ -96,8 +96,24 @@
         "log": "checks/render-v003.log"
       },
       "changes": "对齐器换为 FunASR fa-zh；cue 与 S002 起点按锚点重推；工程与素材未改",
-      "reviewStatus": "candidate-unreviewed",
-      "note": "技术冒烟样片，非审美验收；口播为 TTS 占位"
+      "reviewStatus": "superseded",
+      "note": "技术冒烟样片，非审美验收；口播为 TTS 占位",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "957ccdfac1cd42fdb1dc4943a90e1ac4f51aa5c7f3dd43ecb104f75116b43c06",
+      "compositionFingerprint": "sha256:edcda7f69f67291426289dcb7c46028763c7787e3ebd52b0458fe6855cd32c9b",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.7,
+        "wallSec": 7.82,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "与 v003 同一工程；经 tools/render.py 门禁正式渲染",
+      "reviewStatus": "candidate-unreviewed"
     }
   ],
   "approval": null,
@@ -193,6 +209,27 @@
       "status": "awaiting_review",
       "at": "2026-12-05T20:24:35",
       "runId": "RUN-20261205-202435-32b5"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-05T20:30:04",
+      "runId": "RUN-20261205-203004-eb25",
+      "note": "引入门禁化渲染入口（tools/render.py）与检查指纹；工程内容不变，按正式流程重出交付版"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T20:30:24",
+      "runId": "RUN-20261205-203024-3f1c"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-05T20:30:32",
+      "runId": "RUN-20261205-203032-7243"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-05T20:30:35",
+      "runId": "RUN-20261205-203035-cb0f"
     }
   ]
 }

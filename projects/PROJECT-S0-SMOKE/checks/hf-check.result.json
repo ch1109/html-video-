@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261205-202331-e809",
+  "runId": "RUN-20261205-203024-b834",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
     "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
@@ -87,7 +87,8 @@
   ],
   "metrics": {
     "snapshots": 5,
-    "durationMs": 2
+    "fingerprint": "sha256:edcda7f69f67291426289dcb7c46028763c7787e3ebd52b0458fe6855cd32c9b",
+    "durationMs": 3
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

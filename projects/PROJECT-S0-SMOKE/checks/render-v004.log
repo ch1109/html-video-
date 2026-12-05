@@ -1,0 +1,83 @@
+
+◆  Rendering composition → /Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/exports/v004.mp4
+   30fps · delivery · auto workers (14 cores usable)
+   GPU: browser GPU (auto-detect)
+
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+@hf-progress {"code":"extract_video","pct":10}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+@hf-progress {"code":"process_audio","pct":20}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Measuring capture speed
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/8 ready)
+@hf-progress {"code":"start_browsers","done":0,"total":8,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (1/8 ready)
+@hf-progress {"code":"start_browsers","done":1,"total":8,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 1/375 (8 workers)
+@hf-progress {"code":"capture","done":1,"total":375,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 3/375 (8 workers)
+@hf-progress {"code":"capture","done":3,"total":375,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 7/375 (8 workers)
+@hf-progress {"code":"capture","done":7,"total":375,"pct":26}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 23/375 (8 workers)
+@hf-progress {"code":"capture","done":23,"total":375,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 30/375 (8 workers)
+@hf-progress {"code":"capture","done":30,"total":375,"pct":29}
+  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 62/375 (8 workers)
+@hf-progress {"code":"capture","done":62,"total":375,"pct":32}
+  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 95/375 (8 workers)
+@hf-progress {"code":"capture","done":95,"total":375,"pct":36}
+  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 129/375 (8 workers)
+@hf-progress {"code":"capture","done":129,"total":375,"pct":40}
+  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 159/375 (8 workers)
+@hf-progress {"code":"capture","done":159,"total":375,"pct":44}
+  ████████████░░░░░░░░░░░░░  48%  Capturing frame 194/375 (8 workers)
+@hf-progress {"code":"capture","done":194,"total":375,"pct":48}
+  █████████████░░░░░░░░░░░░  52%  Capturing frame 229/375 (8 workers)
+@hf-progress {"code":"capture","done":229,"total":375,"pct":52}
+  ██████████████░░░░░░░░░░░  56%  Capturing frame 257/375 (8 workers)
+@hf-progress {"code":"capture","done":257,"total":375,"pct":56}
+  ███████████████░░░░░░░░░░  60%  Capturing frame 288/375 (8 workers)
+@hf-progress {"code":"capture","done":288,"total":375,"pct":60}
+  ███████████████░░░░░░░░░░  63%  Capturing frame 317/375 (8 workers)
+@hf-progress {"code":"capture","done":317,"total":375,"pct":63}
+  ████████████████░░░░░░░░░  67%  Capturing frame 349/375 (8 workers)
+@hf-progress {"code":"capture","done":349,"total":375,"pct":67}
+  █████████████████░░░░░░░░  70%  Capturing frame 374/375 (8 workers)
+@hf-progress {"code":"capture","done":374,"total":375,"pct":70}
+  █████████████████░░░░░░░░  70%  Capturing frame 375/375 (8 workers)
+@hf-progress {"code":"capture","done":375,"total":375,"pct":70}
+  ██████████████████░░░░░░░  75%  Encoding video
+@hf-progress {"code":"encode","done":0,"total":375,"pct":75}
+  ██████████████████████░░░  90%  Encoding frame 371/375
+@hf-progress {"code":"encode","done":371,"total":375,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 375/375
+@hf-progress {"code":"encode","done":375,"total":375,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":12.5,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":12.5,"total":12.5,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/exports/v004.mp4
+   11.6 MB · 12.5s video · rendered in 6.7s
+   screenshot capture · hardware gpu · compile 0.4s · extract 0.0s · audio 1.1s · probe 0.0s · setup 0.9s · capture 4.4s · encode 0.4s · assemble 0.4s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[14,17,22]}}
+
+--- stderr ---
+Checking browser...
+Browser: cache
+[INFO] Extracting frames from video 1/1 {"renderJobId":"15cb5f29-8870-45c5-b9f6-341943b82ef7","sourceType":"local"}
+[WARN] [Compiler] WARNING: Video "main-bg" has sparse keyframes (max interval: 8.3s). Long GOPs can make preview seeking slower; rendering is unaffected. If preview seeking is slow, re-encode with: ffmpeg -i "assets/AST-s0-texture-01.mp4" -c:v libx264 -r 30 -g 30 -keyint_min 30 -movflags +faststart -c:a copy output.mp4
+[INFO] streaming-encode gate {"renderJobId":"15cb5f29-8870-45c5-b9f6-341943b82ef7","enabled":false,"reason":"multi_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":8,"durationSeconds":12.5,"maxDurationSeconds":240}
