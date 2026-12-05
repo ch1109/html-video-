@@ -19,7 +19,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
-from tools._media import audio_stream, fps_of, frame_count, probe, video_stream  # noqa: E402
+from tools._media import audio_stream, decode_errors, fps_of, frame_count, probe, video_stream  # noqa: E402
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 2.0, -1.0
 SILENCE = "silencedetect=n=-45dB:d=1.0"
@@ -139,10 +139,8 @@ def inspect(video: str | Path, expect: dict) -> Result:
         state = "pass" if a is not None else ("fail" if want == "required" else "not-applicable")
         res.add_check(Check("audio-present", state, a is not None))
 
-    dec = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-f", "null", "-"],
-                         capture_output=True, text=True)
-    res.add_check(Check("decode", "pass" if dec.returncode == 0 and not dec.stderr.strip() else "fail",
-                        None, dec.stderr.strip()[-500:] or "完整解码 0 错误"))
+    err = decode_errors(video)
+    res.add_check(Check("decode", "fail" if err else "pass", None, err[-500:] or "完整解码 0 错误"))
 
     if a is None or want == "none":
         for name in ("loudness", "clipping", "silence"):

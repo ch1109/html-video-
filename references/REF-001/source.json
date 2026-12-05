@@ -1,0 +1,51 @@
+{
+  "id": "REF-001",
+  "path": "source/ref.mp4",
+  "originalName": "defe758a847033b7dfa154921587a1c5.mp4",
+  "sha256": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+  "video": {
+    "width": 544,
+    "height": 960,
+    "fps": 23.0,
+    "frames": 8716,
+    "codec": "h264",
+    "duration": 378.957
+  },
+  "audio": {
+    "present": true,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 2
+  },
+  "accessibility": "complete",
+  "license": "study-only",
+  "licenseNote": "仅本地学习：不复用原片画面、真人、物件、角标；含原片画面的对照不对外发布",
+  "origin": "用户本地文件（来源平台与原作者未提供）",
+  "usage": "S1 标杆风格研究：拆解、复刻校准、候选风格",
+  "note": "用户提供的 S1 标杆参考片（2026-12-05 放入 inbox）",
+  "nonOriginal": [
+    {
+      "what": "频道角标「AI闹」（像素风图标 + 字标）",
+      "region": [
+        388,
+        36,
+        504,
+        72
+      ],
+      "coords": "原片像素 x0,y0,x1,y1（544×960）",
+      "time": "全片常驻",
+      "evidence": "人工裁切 0:60、3:20 两帧核对",
+      "handling": "排除出风格特征；复刻不复制，仅保留其占位作为平台/品牌避让区候选"
+    },
+    {
+      "what": "频道片尾卡（角标放大 + 账号信息）",
+      "time": [
+        374.09,
+        378.96
+      ],
+      "evidence": "measure cuts shot 49–50 + 总览帧",
+      "handling": "content-specific，不复刻"
+    }
+  ],
+  "importedAt": "2026-12-05T22:10:07"
+}

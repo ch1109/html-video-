@@ -33,3 +33,10 @@ def frame_count(info: dict) -> int:
         return int(v["nb_frames"])
     dur = float(v.get("duration") or info.get("format", {}).get("duration") or 0)
     return round(dur * fps_of(v))
+
+
+def decode_errors(path: str | Path) -> str:
+    """完整解码一遍，返回 ffmpeg 报告的错误文本（空串表示 0 错误）。"""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return p.stderr.strip() if p.returncode == 0 else (p.stderr.strip() or f"ffmpeg 退出码 {p.returncode}")
