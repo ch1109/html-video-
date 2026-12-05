@@ -29,6 +29,20 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 违规注入回归 | `scripts/s0_injection.py` | 6 类违规 + 对照组 + 检查后改动，8/8 符合预期 |
 | 独立 Reviewer | `tools/review_packet.py` + 干净上下文子代理 | 复核包含覆盖范围、注入反例、运动断言、尾留声明与渲染来源指纹；S0 进行了 4 轮（v004–v007）；只能看静态帧和音频包络，连续运动与听感无法验证 |
 
-尚未实测（不可当作可用）：风格学习 / 参考片逆向、素材检索与生成、配乐与音效、非口播时间驱动、横屏/方屏、多 Scene 长片、`studio.py` 除 doctor 外的子命令。
+## 已实测能力（S1，2026-12-06）
+
+细节见 `system/decisions/ADR-002-s1-benchmark.md`。STYLE-001 仍是**候选**，待用户确认。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 参考片导入 | `tools/ref_import.py` | 原片只在 `references/<ID>/source/` 存一份（不入库），记录 sha256 与授权 |
+| 参考片解析 | `tools/ref_analyze.py` | 镜头切分、事件地图、转写（繁转简、按停顿成句）、响度、逐帧过程帧、定点测量（curve / ink / look）；全部在断网沙箱内，带输入哈希缓存 |
+| 风格 tokens 扩展与证据 | `tools/compile_tokens.py build\|lint\|evidence` | background / elements / layout / rules / audio 节编译为 CSS 变量；每个值须有证据（测量文件或 GEN-xxx），覆盖率检查 |
+| 占位口播 | `tools/tts_preview.py` | macOS say → 48 kHz 立体声 → 两遍 loudnorm（-16 LUFS） |
+| 复刻对照 | `tools/compare_repro.py` | 相对时间缩放对齐；事件窗口按序配对（未配对与连续运动单列）；色调与缓动对照；含原片画面的并排视频与成对帧只留本地 |
+| 复刻复核包 | `tools/review_packet.py --mode repro` | 原段过程帧、成对帧、对照度量（去掉模型自评）、候选 design/tokens、相关 GEN；写到 `local/`（不入库） |
+| 三段复刻 | `projects/PROJECT-S1-REPRO-{A,B,C}` | 人物开场、隐喻物件、组织图谱连续 Scene；全部走完门禁链 |
+
+尚未实测（不可当作可用）：面向新脚本的风格迁移与创新（S2）、素材检索与生成、配乐与音效、非口播时间驱动、横屏/方屏、多 Scene 长片、`studio.py` 除 doctor 外的子命令。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截。

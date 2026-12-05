@@ -4,7 +4,8 @@
 - 渲染：HyperFrames **0.10.15 锁定**，HTML/CSS + 暂停态 GSAP 3.15.0（本地 vendor）；交付渲染只走 `tools/render.py`
 - 媒体：FFmpeg / ffprobe 7.1.1
 - 对齐：FunASR `fa-zh` 强制对齐（默认）+ `hyperframes transcribe` 内容核对；WhisperX 在 `.venv-whisperx` 中作为备选
-- 胶水脚本：Python 3.11（uv 管理 `.venv/`），pytest（121 项）；中文分词 jieba，繁简转换 zhconv
+- 胶水脚本：Python 3.11（uv 管理 `.venv/`），pytest；中文分词 jieba，繁简转换 zhconv
+- 风格实现件（S1）：`styles/STYLE-001/candidates/0.1.0/kit/`（kit.css / kit.js / art.js），由 `scripts/s1_prepare.py` 复制进项目
 - 字体：Noto Sans SC Regular/Black（OFL）
 - 隐私：`tools/_privacy.py` 统一关闭遥测，模型已缓存时默认离线
 
@@ -21,8 +22,12 @@
 - macOS 无 `timeout` 命令；zsh 不会对 `${x:+--a "$b"}` 分词
 - HF 下载走 `hf download` 重试循环；ModelScope 在本机网络下停滞
 - `hyperframes check --caption-zone` 每次只认一个区域；对比度每次最多采 5 个时刻，`--at` 会被 `--at-transitions` 稀释
+- S1：`measure ink` 在彩色/照片背景上失效；`curve` 在转场重叠时被污染；`diff` 只支持固定偏移（ADR-002 §4）
+- S1：`data-duration` 须截断到 3 位小数，否则多渲 1 帧；裁切揭示的容器必须有尺寸（LC-S1-02、06）
+- Python 3.11 的 f-string 不能在表达式里复用同种引号（3.12 才放开）
 
 ## 待办 / 待用户决定
-- S0 已接受（v007，技术冒烟）；S1 spec 编写中，需用户确认后实现
+- S0 已接受（v007，技术冒烟）
+- S1：T1–T7 已实现，三段复刻 A v003 / B v005 / C v005；待用户审看并确认 `motion.md` §12.5 的 4 个问题，再决定 STYLE-001 是否晋升、是否进入 S2
 - S1 配音：TTS 占位（用户 2026-12-05 决定）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）
