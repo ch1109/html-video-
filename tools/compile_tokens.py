@@ -106,13 +106,18 @@ GEN_ID = re.compile(r"^GEN-\d{3,}$")
 
 def check_evidence(tokens_path: str | Path, evidence_path: str | Path, base: str | Path) -> Result:
     """tokens.evidence.json：{"/json/pointer": ["GEN-001", "analysis/measures/x.json", ...]}。
-    文件类证据相对 base（参考档案目录）解析，必须存在；GEN-xxx 由 motion.md 维护。"""
+    文件类证据相对 base（参考档案目录）解析，必须存在；GEN-xxx 须在 base/motion.md 中有同名标题。"""
     res = Result(tool="compile_tokens.evidence")
     t = load_tokens(tokens_path)
     ev = json.loads(Path(evidence_path).read_text(encoding="utf-8"))
+    motion = Path(base) / "motion.md"
+    known = set(re.findall(r"^#+\s*(GEN-\d{3,})\b", motion.read_text(encoding="utf-8"), re.M)) if motion.exists() else None
     for ptr, items in ev.items():
         for it in items:
-            if not GEN_ID.match(it) and not (Path(base) / it).exists():
+            if GEN_ID.match(it):
+                if known is not None and it not in known:
+                    res.add_issue("EVIDENCE_GEN_UNKNOWN", f"{ptr} 引用的 {it} 在 motion.md 中不存在", location=str(evidence_path))
+            elif not (Path(base) / it).exists():
                 res.add_issue("EVIDENCE_FILE_MISSING", f"{ptr} 的证据文件不存在: {it}", location=str(evidence_path))
     missing = evidence_missing(t, ev)
     for m in missing:
@@ -121,8 +126,8 @@ def check_evidence(tokens_path: str | Path, evidence_path: str | Path, base: str
                 if not leaf.startswith(EVIDENCE_EXEMPT))
     res.add_check(Check("evidence-coverage", "fail" if missing else "pass",
                         {"covered": total - len(missing), "total": total}))
-    res.add_check(Check("evidence-files", "fail" if any(i["code"] == "EVIDENCE_FILE_MISSING" for i in res.issues)
-                        else "pass"))
+    res.add_check(Check("evidence-files", "fail" if any(i["code"] in ("EVIDENCE_FILE_MISSING", "EVIDENCE_GEN_UNKNOWN")
+                                                        for i in res.issues) else "pass"))
     return res
 
 

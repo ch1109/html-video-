@@ -247,3 +247,18 @@ def test_evidence_check_fails_on_gaps_and_dangling_files(tmp_path, tokens_dict):
     ep.write_text(json.dumps(ev))
     res = ct.check_evidence(tp, ep, base=tmp_path)
     assert res.final_status() == "fail" and res.issues[0]["code"] == "EVIDENCE_MISSING"
+
+
+def test_evidence_gen_ids_must_exist_in_motion_md(tmp_path, tokens_dict):
+    d = _extended(tokens_dict)
+    tp = _write(tmp_path, d)
+    keys = ("/canvas", "/safeArea", "/typography", "/color", "/spacing", "/motion", "/background",
+            "/elements", "/layout", "/rules", "/audio")
+    ev = {k: ["GEN-001"] for k in keys}
+    ev["/audio"] = ["GEN-099"]
+    ep = tmp_path / "tokens.evidence.json"
+    ep.write_text(json.dumps(ev))
+    (tmp_path / "motion.md").write_text("### GEN-001 某基因\n", encoding="utf-8")
+    res = ct.check_evidence(tp, ep, base=tmp_path)
+    assert [i["code"] for i in res.issues] == ["EVIDENCE_GEN_UNKNOWN"]
+    assert "GEN-099" in res.issues[0]["message"]
