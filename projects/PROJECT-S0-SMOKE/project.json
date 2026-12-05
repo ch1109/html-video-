@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S0-SMOKE",
   "title": "S0 底座技术冒烟",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-05",
   "purpose": "技术冒烟，非审美验收",
   "inputMode": "tts-preview",
@@ -161,10 +161,16 @@
         "log": "checks/render-v007.log"
       },
       "changes": "五→5 先淡出后淡入不交叉；位移 slow→base；标题后半句整行淡入上移（f202 前完整）；标题 appearsBy 断言；稳态对比度 8 帧",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "approved-technical"
     }
   ],
-  "approval": null,
+  "approval": {
+    "approvedBy": "user",
+    "at": "2026-12-05T21:58:00",
+    "version": "v007",
+    "scope": "技术冒烟（非审美验收）",
+    "record": "用户在对话中对「确认 v007 技术上可用（不涉及审美）」答复「可」"
+  },
   "statusHistory": [
     {
       "status": "preflight",
@@ -341,6 +347,11 @@
       "status": "awaiting_review",
       "at": "2026-12-05T21:05:07",
       "runId": "RUN-20261205-210507-aa1c"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-05T21:58:00",
+      "runId": "RUN-20261205-215800-1290"
     }
   ]
 }

@@ -142,7 +142,7 @@
 | 模块 | 首选直接复用方案 | 备选 / 模式借鉴 | 选型理由与边界 |
 |---|---|---|---|
 | **渲染引擎 + 审核工作台** | **HyperFrames**（HeyGen 开源，Apache-2.0） | Remotion（React/TS，需关注企业商用许可） | 纯 HTML+CSS+暂停态 GSAP 确定性逐帧渲染，天然契合 CSS Tokens、中文字体与跨镜连续动画；自带 `check` / `snapshot`、Codex Skills 与Studio（部署及功能以实测为准） |
-| **参考拆解与品牌协议** | HyperFrames `/reverse-any-video` + `motion.md` | OpenMotion（`Motion.md` + `BRANDKIT.md`） | 复用轻量化结构格式沉淀镜头节奏与视觉规范 |
+| **参考拆解与品牌协议** | HyperFrames `reverse-any-video` skill（技能；其 CLI `reverse start` 会向 HeyGen 登记会话，本项目禁用，拆解改用本地 `measure` 等）+ `motion.md` | OpenMotion（`Motion.md` + `BRANDKIT.md`） | 复用轻量化结构格式沉淀镜头节奏与视觉规范 |
 | **导演关卡与质检复盘** | 借鉴 **OpenVideoHarness** 模式 | — | 采用 Sound-First、Contact Sheet 联系表自检、独立上下文 Reviewer 与 `LESSONS.md` 复盘机制 |
 | **私有素材检索与多点校验** | 借鉴 **OpenMontage** 模式 | — | 本地切片元数据 + 关键帧标签 + 可选本地 CLIP 语义检索；`ffprobe` 与 Provider 统一适配器 |
 | **音频对齐与媒体底层** | **FFmpeg / ffprobe** + **WhisperX**（或 `hyperframes transcribe`） | faster-whisper | 媒体探针、过程帧/联系表抽取、词级时间戳对齐、混音与 EBU R128 响度检测 |

@@ -392,7 +392,7 @@ scenes/SCN-001-evidence-to-number/
 
 ### 8.5 V2.2 生产数据与混合剪辑
 
-`project.json` 增加 inputMode、budget、permissions、toolchainRef；Scene 增加 route、recipeRef、params、intensity、sourceMapping；Shot 增加 displayMode、assetEdits。不适用字段省略；保留原分镜帧区间与字幕原义。已粗剪口播底片为默认首期业务路径，源音轨和成片时间轴映射不可丢失。工作流以 `system/workflows/produce-video.md` 为操作入口，详见 `editing-grammar.md`。
+`project.json` 增加 inputMode、budget、permissions、toolchainRef；Scene 增加 route、recipeRef、params、intensity、sourceMapping；Shot 增加 displayMode、assetEdits。不适用字段省略；保留原分镜帧区间与字幕原义。已粗剪口播底片是可选输入模式之一（见下段与 PRD §9.6），不是默认或通用前提；采用该模式时源音轨和成片时间轴映射不可丢失。工作流以 `system/workflows/produce-video.md` 为操作入口，详见 `editing-grammar.md`。
 
 ## 9. 技术契约、工具映射与可恢复状态
 

@@ -23,6 +23,6 @@
 - `hyperframes check --caption-zone` 每次只认一个区域；对比度每次最多采 5 个时刻，`--at` 会被 `--at-transitions` 稀释
 
 ## 待办 / 待用户决定
-- S0 交付 v007 待用户实际播放确认；S1 标杆参考片放入 `inbox/` 后再写 `specs/S1-benchmark/`
-- S1 用真人配音还是 TTS 占位
-- 文档矛盾点（S1 前确认）：DOCUMENTATION §8.5 默认口播路径 vs PRD §9.6；golden-examples「3–5 候选」vs 不设候选数；revise-video「两轮后升级人工」适用范围；PRD §3.2 `/reverse-any-video` 是 skill 不是命令
+- S0 已接受（v007，技术冒烟）；S1 spec 编写中，需用户确认后实现
+- S1 配音：TTS 占位（用户 2026-12-05 决定）
+- 4 处文档矛盾已按建议修正（2026-12-05 用户授权）
