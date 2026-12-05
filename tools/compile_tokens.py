@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""tokens.json → tokens.css / tokens.js 编译、Token 红线静态 lint、安全区 caption-zone 生成。
+
+用法：
+  compile_tokens.py build --tokens T --out COMPOSITION_DIR [--project P]
+  compile_tokens.py lint  --tokens T --composition COMPOSITION_DIR [--project P]
+  compile_tokens.py zones --tokens T
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools._contract import Result  # noqa: E402
+
+SCHEMA = json.loads((Path(__file__).parent / "schemas" / "tokens.schema.json").read_text(encoding="utf-8"))
+HEADER = "/* 自动生成：tools/compile_tokens.py ← {src}（{id}@{ver}）。禁止手改，修改 tokens.json 后重新编译。 */\n"
+SCAN_EXT = {".html", ".css", ".js", ".svg"}
+SKIP_NAMES = {"tokens.css", "tokens.js"}
+SKIP_DIRS = {"assets", "node_modules", ".hyperframes"}
+GENERIC_KEYWORDS = {"inherit", "initial", "unset", "revert"}
+NAMED_COLORS = ("white|black|red|green|blue|yellow|gray|grey|orange|purple|pink|brown|cyan|magenta|"
+                "navy|teal|lime|maroon|olive|silver|gold")
+ALLOW_MARK = "tokens-lint: allow"
+
+
+class TokenError(ValueError):
+    pass
+
+
+# ---------- 加载与校验 ----------
+def load_tokens(path: str | Path) -> dict:
+    path = Path(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    errors = sorted(Draft202012Validator(SCHEMA).iter_errors(data), key=lambda e: list(e.path))
+    if errors:
+        lines = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors]
+        raise TokenError("tokens.json 校验失败:\n" + "\n".join(lines))
+    data["_source"] = str(path)
+    data["_base"] = str(path.parent)
+    return data
+
+
+# ---------- 编译 ----------
+def _px(v: float) -> str:
+    return f"{int(v)}px" if float(v).is_integer() else f"{v}px"
+
+
+def _font_file(entry: dict) -> str:
+    return Path(entry["path"]).name
+
+
+def render_css(t: dict) -> str:
+    c, s, ty = t["canvas"], t["safeArea"], t["typography"]
+    out = [HEADER.format(src=Path(t.get("_source", "tokens.json")).name, id=t["id"], ver=t["version"])]
+    for key in sorted(ty["families"]):
+        fam = ty["families"][key]
+        for f in sorted(fam["files"], key=lambda x: x["weight"]):
+            out.append("@font-face {\n"
+                       f"  font-family: '{fam['name']}';\n"
+                       f"  src: url('assets/fonts/{_font_file(f)}');\n"
+                       f"  font-weight: {f['weight']};\n"
+                       "  font-style: normal;\n  font-display: block;\n}\n")
+    v = [f"--canvas-w: {_px(c['width'])}", f"--canvas-h: {_px(c['height'])}"]
+    v += [f"--safe-{k}: {_px(s[k])}" for k in ("top", "bottom", "left", "right")]
+    if "captionBand" in s:
+        v += [f"--caption-top: {_px(s['captionBand']['top'])}", f"--caption-bottom: {_px(s['captionBand']['bottom'])}"]
+    for key in sorted(ty["families"]):
+        fam = ty["families"][key]
+        stack = [f"'{fam['name']}'"] + [f"'{x}'" if " " in x else x for x in fam.get("fallback", [])]
+        v.append(f"--font-{key}: {', '.join(stack)}")
+    v += [f"--fs-{k}: {_px(val)}" for k, val in sorted(ty["scale"].items())]
+    v.append(f"--fs-min: {_px(ty['minSize'])}")
+    v += [f"--lh-{k}: {val}" for k, val in sorted(ty.get("lineHeight", {}).items())]
+    v += [f"--color-{k}: {val}" for k, val in sorted(t["color"]["palette"].items())]
+    v += [f"--space-{i + 1}: {_px(val)}" for i, val in enumerate(t["spacing"])]
+    v += [f"--dur-{k}: {val}s" for k, val in sorted(t["motion"].get("durations", {}).items())]
+    out.append(":root {\n" + "".join(f"  {x};\n" for x in v) + "}\n")
+    out.append(".safe-box {\n  position: absolute;\n  top: var(--safe-top);\n  bottom: var(--safe-bottom);\n"
+               "  left: var(--safe-left);\n  right: var(--safe-right);\n}\n")
+    if "captionBand" in s:
+        out.append(".caption-band {\n  position: absolute;\n  left: var(--safe-left);\n  right: var(--safe-right);\n"
+                   "  top: var(--caption-top);\n  height: calc(var(--caption-bottom) - var(--caption-top));\n}\n")
+    return "\n".join(out)
+
+
+def render_js(t: dict) -> str:
+    payload = {"id": t["id"], "version": t["version"], "canvas": t["canvas"], "safeArea": t["safeArea"],
+               "motion": t["motion"], "palette": t["color"]["palette"], "scale": t["typography"]["scale"]}
+    head = HEADER.format(src=Path(t.get("_source", "tokens.json")).name, id=t["id"], ver=t["version"])
+    return head + "window.TOKENS = Object.freeze(" + json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + ");\n"
+
+
+def _resolve_font(t: dict, rel: str) -> Path:
+    p = Path(rel)
+    if p.is_absolute():
+        return p
+    base = Path(t["_base"])
+    cand = base / p
+    if cand.exists():
+        return cand
+    root = Path(__file__).resolve().parent.parent
+    return root / p
+
+
+def build(tokens_path: str | Path, out_dir: str | Path) -> Result:
+    res = Result(tool="compile_tokens.build")
+    try:
+        t = load_tokens(tokens_path)
+    except TokenError as e:
+        res.add_issue("TOKENS_INVALID", str(e), location=str(tokens_path))
+        res.nextAction = "按字段路径修正 tokens.json 后重新编译"
+        return res
+    out = Path(out_dir)
+    fonts_dir = out / "assets" / "fonts"
+    fonts_dir.mkdir(parents=True, exist_ok=True)
+    for fam in t["typography"]["families"].values():
+        for f in fam["files"]:
+            src = _resolve_font(t, f["path"])
+            if not src.exists():
+                res.add_issue("FONT_MISSING", f"字体文件不存在: {f['path']}", location=str(src))
+                continue
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()
+            if f.get("sha256") and f["sha256"] != digest:
+                res.add_issue("FONT_SHA_MISMATCH", f"字体摘要不符: {f['path']}", location=str(src),
+                              expected=f["sha256"], actual=digest)
+                continue
+            dst = fonts_dir / src.name
+            shutil.copyfile(src, dst)
+            res.artifacts.append(str(dst))
+    if res.issues:
+        res.nextAction = "补齐或核对字体文件后重新编译"
+        return res
+    (out / "tokens.css").write_text(render_css(t), encoding="utf-8")
+    (out / "tokens.js").write_text(render_js(t), encoding="utf-8")
+    res.artifacts += [str(out / "tokens.css"), str(out / "tokens.js")]
+    res.nextAction = "在 composition 入口引入 tokens.css / tokens.js"
+    return res
+
+
+# ---------- lint ----------
+_HEX = re.compile(r"(?:[:=]\s*[\"']?|[(,\s])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])")
+_FUNC = re.compile(r"\b(rgba?|hsla?)\(([^)]*)\)")
+_NAMED = re.compile(r"\b(?:color|background(?:-color)?|fill|stroke|border(?:-[\w-]+)?)\s*[:=]\s*[\"']?"
+                    rf"(?:[^;\"'}}\n]*?\s)?({NAMED_COLORS})\b", re.I)
+_FAMILY = re.compile(r"(?:font-family|fontFamily)\s*:\s*([^;}\n]+)")
+_SIZE = re.compile(r"(?:font-size\s*:\s*(\d+(?:\.\d+)?)px|fontSize\s*:\s*[\"']?(\d+(?:\.\d+)?)(?:px)?\b)")
+
+
+def _norm_hex(h: str) -> str:
+    h = h.lower()
+    if len(h) in (3, 4):
+        h = "".join(ch * 2 for ch in h[:3])
+    return h[:6]
+
+
+def _families_allowed(t: dict) -> set[str]:
+    allowed = set(GENERIC_KEYWORDS)
+    for fam in t["typography"]["families"].values():
+        allowed.add(fam["name"].lower())
+        allowed.update(x.lower() for x in fam.get("fallback", []))
+    return allowed
+
+
+def _iter_files(comp: Path):
+    for p in sorted(comp.rglob("*")):
+        if not p.is_file() or p.suffix.lower() not in SCAN_EXT or p.name in SKIP_NAMES:
+            continue
+        if any(part in SKIP_DIRS for part in p.relative_to(comp).parts[:-1]):
+            continue
+        yield p
+
+
+def _line_issues(t: dict, line: str, palette: set[str], fams: set[str]) -> list[tuple[str, str, str]]:
+    found: list[tuple[str, str, str]] = []
+    for m in _HEX.finditer(line):
+        if _norm_hex(m.group(1)) not in palette:
+            found.append(("TOKEN_COLOR_OUTSIDE_PALETTE", "blocking", f"#{m.group(1)}"))
+    for m in _FUNC.finditer(line):
+        kind, args = m.group(1).lower(), m.group(2)
+        if args.strip().startswith("var("):
+            continue
+        ok = False
+        if kind.startswith("rgb"):
+            nums = re.findall(r"[\d.]+", args)[:3]
+            if len(nums) == 3:
+                ok = "".join(f"{round(float(n)):02x}" for n in nums) in palette
+        if not ok:
+            found.append(("TOKEN_COLOR_OUTSIDE_PALETTE", "blocking", m.group(0)))
+    for m in _NAMED.finditer(line):
+        found.append(("TOKEN_COLOR_OUTSIDE_PALETTE", "blocking", m.group(1)))
+    for m in _FAMILY.finditer(line):
+        value = re.split(r"[\"']\s*(?:>|/|\w+=|\}|\)|$)", m.group(1).strip())[0]
+        for part in value.split(","):
+            name = part.strip().strip("\"'").strip()
+            if not name or name.startswith("var(--font-"):
+                continue
+            if name.lower() not in fams:
+                found.append(("TOKEN_FONT_UNAPPROVED", "blocking", name))
+    scale = {float(v) for v in t["typography"]["scale"].values()}
+    for m in _SIZE.finditer(line):
+        size = float(m.group(1) or m.group(2))
+        if size < t["typography"]["minSize"]:
+            found.append(("TOKEN_FONT_SIZE_OUT_OF_RANGE", "blocking", f"{size:g}px"))
+        elif size not in scale:
+            found.append(("TOKEN_FONT_SIZE_OFF_SCALE", "warning", f"{size:g}px"))
+    return found
+
+
+def lint(t: dict, composition: str | Path) -> Result:
+    res = Result(tool="compile_tokens.lint")
+    comp = Path(composition)
+    palette = {_norm_hex(v[1:]) for v in t["color"]["palette"].values()}
+    fams = _families_allowed(t)
+    index = comp / "index.html"
+    if not index.exists() or "tokens.css" not in index.read_text(encoding="utf-8"):
+        res.add_issue("TOKEN_CSS_MISSING", "入口 index.html 未引入 tokens.css", location=str(index))
+    files = 0
+    for p in _iter_files(comp):
+        files += 1
+        for no, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            found = _line_issues(t, line, palette, fams)
+            if not found:
+                continue
+            if ALLOW_MARK in line:
+                res.add_issue("TOKEN_EXCEPTION", f"已标注例外: {line.split(ALLOW_MARK, 1)[1].strip(' */-') or '未写理由'}",
+                              severity="info", location=str(p), line=no,
+                              values=[v for _, _, v in found])
+                continue
+            for code, sev, value in found:
+                res.add_issue(code, f"{value} 违反 {t['id']}@{t['version']} Token 约束", severity=sev,
+                              location=str(p), line=no, value=value)
+    res.metrics["filesScanned"] = files
+    if any(i["severity"] == "blocking" for i in res.issues):
+        res.nextAction = "改用 var(--color-*/--font-*/--fs-*)；确需例外则行内标注 tokens-lint: allow + 理由并报用户批准"
+    return res
+
+
+# ---------- 安全区 ----------
+def _f(v: float) -> str:
+    return f"{v:.6f}".rstrip("0").rstrip(".") or "0"
+
+
+def zones(t: dict) -> list[str]:
+    w, h = t["canvas"]["width"], t["canvas"]["height"]
+    s = t["safeArea"]
+    bands = [(0, 0, 1, s["top"] / h), (0, 1 - s["bottom"] / h, 1, 1),
+             (0, 0, s["left"] / w, 1), (1 - s["right"] / w, 0, 1, 1)]
+    return [f"x0={_f(a)};y0={_f(b)};x1={_f(c)};y1={_f(d)};severity=error" for a, b, c, d in bands]
+
+
+# ---------- CLI ----------
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build"); b.add_argument("--tokens", required=True); b.add_argument("--out", required=True)
+    b.add_argument("--project")
+    li = sub.add_parser("lint"); li.add_argument("--tokens", required=True); li.add_argument("--composition", required=True)
+    li.add_argument("--project")
+    z = sub.add_parser("zones"); z.add_argument("--tokens", required=True)
+    a = ap.parse_args(argv)
+    if a.cmd == "build":
+        return build(a.tokens, a.out).emit(a.project)
+    t = load_tokens(a.tokens)
+    if a.cmd == "lint":
+        return lint(t, a.composition).emit(a.project)
+    print(json.dumps(zones(t)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Video Studio tokens.json（S0 最小版）",
+  "type": "object",
+  "required": ["id", "version", "status", "canvas", "safeArea", "typography", "color", "spacing", "motion"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "status": {"enum": ["draft", "experimental", "validated", "approved", "deprecated"]},
+    "canvas": {
+      "type": "object", "required": ["width", "height", "fps"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 16},
+        "height": {"type": "integer", "minimum": 16},
+        "fps": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "safeArea": {
+      "type": "object", "required": ["top", "bottom", "left", "right"],
+      "properties": {
+        "top": {"type": "number", "minimum": 0}, "bottom": {"type": "number", "minimum": 0},
+        "left": {"type": "number", "minimum": 0}, "right": {"type": "number", "minimum": 0},
+        "captionBand": {"type": "object", "required": ["top", "bottom"],
+          "properties": {"top": {"type": "number"}, "bottom": {"type": "number"}}}
+      }
+    },
+    "typography": {
+      "type": "object", "required": ["families", "scale", "minSize"],
+      "properties": {
+        "families": {
+          "type": "object", "minProperties": 1,
+          "additionalProperties": {
+            "type": "object", "required": ["name", "files", "license"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "license": {"type": "string", "minLength": 1},
+              "fallback": {"type": "array", "items": {"type": "string"}},
+              "files": {"type": "array", "minItems": 1, "items": {
+                "type": "object", "required": ["weight", "path"],
+                "properties": {
+                  "weight": {"type": "integer", "minimum": 100, "maximum": 1000},
+                  "path": {"type": "string"},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                }}}
+            }
+          }
+        },
+        "scale": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+        "minSize": {"type": "number", "exclusiveMinimum": 0},
+        "lineHeight": {"type": "object", "additionalProperties": {"type": "number"}}
+      }
+    },
+    "color": {
+      "type": "object", "required": ["palette"],
+      "properties": {
+        "palette": {"type": "object", "minProperties": 1,
+          "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}},
+        "scope": {"type": "object"}
+      }
+    },
+    "spacing": {"type": "array", "items": {"type": "number", "minimum": 0}},
+    "motion": {
+      "type": "object",
+      "properties": {
+        "durations": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "eases": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "rules": {"type": "object"}
+  }
+}
