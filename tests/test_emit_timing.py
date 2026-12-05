@@ -167,3 +167,24 @@ def test_composition_duration_must_match_timing():
     assert et.composition_duration_issue(html, 375, 30) is None
     bad = et.composition_duration_issue(html, 333, 30)
     assert bad["code"] == "COMPOSITION_DURATION_MISMATCH" and "11.1" in bad["message"]
+
+
+def _toks(text, end_punct="。"):
+    toks = [{"text": c, "punct": "", "startFrame": i * 10, "endFrameExclusive": i * 10 + 10} for i, c in enumerate(text)]
+    toks[-1]["punct"] = end_punct
+    return toks
+
+
+def test_caption_words_extend_dictionary():
+    toks = _toks("在大厂某业务线工区的会议室")
+    plain = et.caption_groups({"fps": 30, "tokens": toks}, offset=0, max_chars=12)
+    assert plain[0]["text"] == "在大厂某业务"  # 默认词典把「业务线」拆开
+    caps = et.caption_groups({"fps": 30, "tokens": toks}, offset=0, max_chars=12, words=["业务线", "工区"])
+    assert [c["text"] for c in caps] == ["在大厂某业务线", "工区的会议室"]
+
+
+def test_colon_breaks_caption_group():
+    toks = _toks("问得很细为什么", "？")
+    toks[3]["punct"] = "："
+    caps = et.caption_groups({"fps": 30, "tokens": toks}, offset=0)
+    assert [c["text"] for c in caps] == ["问得很细", "为什么"]

@@ -24,7 +24,7 @@ if __package__ in (None, ""):
 from tools._project import tokens_path  # noqa: E402
 from tools._contract import Result  # noqa: E402
 
-BREAKS = set("，。！？；,.!?;")
+BREAKS = set("，。！？；：,.!?;:")
 HEADER = "/* 自动生成：tools/emit_timing.py ← plan/storyboard.json + plan/audio-timestamps.json。禁止手改。 */\n"
 
 
@@ -36,11 +36,21 @@ def max_caption_chars(tokens: dict, padding: int = 48) -> int:
     return max(1, int(width // tokens["typography"]["scale"]["caption"]))
 
 
-def _word_breaks(group: list[dict]) -> set[int]:
+def _tokenizer(words: list[str] | None):
+    """storyboard.captionWords 补充词（如「业务线」）：用独立分词器，不污染全局词典。"""
+    if not words:
+        return jieba
+    tk = jieba.Tokenizer()
+    for w in words:
+        tk.add_word(w)
+    return tk
+
+
+def _word_breaks(group: list[dict], tk=jieba) -> set[int]:
     """可断点：既是 jieba 词边界又是 token 边界的 token 下标（中文断句按语义，editing-grammar §3）。"""
     text = "".join(t["text"] for t in group)
     ends, pos = set(), 0
-    for w in jieba.cut(text, HMM=False):
+    for w in tk.cut(text, HMM=False):
         pos += len(w)
         ends.add(pos)
     out, pos = set(), 0
@@ -51,12 +61,12 @@ def _word_breaks(group: list[dict]) -> set[int]:
     return out
 
 
-def _chunks(group: list[dict], max_chars: int | None) -> list[list[dict]]:
+def _chunks(group: list[dict], max_chars: int | None, tk=jieba) -> list[list[dict]]:
     lens = [len(t["text"]) for t in group]
     total = sum(lens)
     if not max_chars or total <= max_chars:
         return [group]
-    breaks = _word_breaks(group)
+    breaks = _word_breaks(group, tk)
     out, start = [], 0
     while start < len(group):
         remain = sum(lens[start:])
@@ -83,7 +93,8 @@ def _chunks(group: list[dict], max_chars: int | None) -> list[list[dict]]:
     return out
 
 
-def caption_groups(ts: dict, offset: int, max_chars: int | None = None) -> list[dict]:
+def caption_groups(ts: dict, offset: int, max_chars: int | None = None, words: list[str] | None = None) -> list[dict]:
+    tk = _tokenizer(words)
     sentences, cur = [], []
     toks = ts["tokens"]
     for i, t in enumerate(toks):
@@ -93,7 +104,7 @@ def caption_groups(ts: dict, offset: int, max_chars: int | None = None) -> list[
             cur = []
     groups = []
     for sent in sentences:
-        for chunk in _chunks(sent, max_chars):
+        for chunk in _chunks(sent, max_chars, tk):
             text = "".join(x.get("lead", "") * (k == 0) + x["text"] + x.get("punct", "") for k, x in enumerate(chunk))
             groups.append({"text": text.rstrip("".join(BREAKS)), "startFrame": chunk[0]["startFrame"] + offset,
                            "lastEnd": chunk[-1]["endFrameExclusive"] + offset})
@@ -239,7 +250,7 @@ def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
                    for sc in sb["scenes"]},
         "shots": {sh["shotId"]: [sh["startFrame"], sh["endFrameExclusive"]] for sh in shots},
         "cues": {c["name"]: c["frame"] for sh in shots for c in sh.get("cues", [])},
-        "captions": caption_groups(ts, offset, max_chars),
+        "captions": caption_groups(ts, offset, max_chars, sb.get("captionWords")),
         "captionMaxChars": max_chars,
         "tokens": [{"text": t["text"], "startFrame": t["startFrame"] + offset,
                     "endFrameExclusive": t["endFrameExclusive"] + offset} for t in ts["tokens"]],
