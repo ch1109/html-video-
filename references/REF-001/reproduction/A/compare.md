@@ -1,7 +1,7 @@
 # 复刻对照：A 段
 
 - 原段：REF-001 0.000–20.957 s（20.96 s）
-- 复刻：`projects/PROJECT-S1-REPRO-A/exports/v003.mp4`（21.53 s）；按相对时间线性缩放对齐，时刻均为复刻时间轴
+- 复刻：`projects/PROJECT-S1-REPRO-A/exports/v005.mp4`（21.53 s）；按相对时间线性缩放对齐，时刻均为复刻时间轴
 - 本地对照（含原片画面，**不入库**）：`local/side-by-side.mp4`、`local/pairs.png`
 
 ## 事件配对（measure events --map，4×4 网格窗口）
@@ -9,17 +9,17 @@
 | 原片（缩放后 s） | 复刻 s | 偏差（帧） | 原片变化 | 复刻变化 |
 |---|---|---|---|---|
 | 0.00 | 0.03 | +1 | cut；change r3c2,r3c3 | change r2c1,r2c2,r3c1,r3c2；appear r0c1,r0c2,r1c1,r1c2,r1c3,r |
-| 5.45 | 5.53 | +2 | disappear r0c1,r0c3,r1c1,r1c2,r1c3,r2c1,r2c3 | change r0c0,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c |
-| 8.22 | 8.27 | +1 | appear r0c3,r1c1,r1c3,r2c1,r2c2,r3c2 | change r2c1,r2c2,r3c1,r3c2；change r1c2；cut |
-| 10.99 | 10.80 | -6 | change r1c2,r2c2,r2c3,r3c1,r3c2,r3c3；disappear r2c1 | disappear r2c1；change r2c2,r3c1,r3c2；appear r2c1；change r2c2 |
+| 5.45 | 5.63 | +5 | disappear r0c1,r0c3,r1c1,r1c2,r1c3,r2c1,r2c3 | change r0c0,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c0,r3c |
+| 8.09 | 7.70 | -12 | disappear r2c0 | appear r2c0；change r1c0,r1c1,r1c2,r2c1,r3c1,r3c2；appear r0c0 |
+| 9.56 | 9.10 | -14 | appear r1c1,r1c2 | cut；change r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2 |
 | 12.78 | 12.37 | -12 | appear r2c1,r2c2 | disappear r2c1,r2c2；change r3c1,r3c2 |
-| 13.27 | 13.37 | +3 | disappear r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r2c3；chang | disappear r0c0,r0c1,r0c2,r0c3,r1c0,r2c0,r2c1,r3c0,r3c2,r3c3； |
+| 13.27 | 13.50 | +7 | disappear r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r2c3；chang | change r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2；dis |
 | 15.86 | 16.13 | +8 | disappear r1c3,r2c3,r3c3 | appear r2c1,r2c2；change r3c1,r3c2 |
-| 17.33 | 16.97 | -11 | disappear r0c1,r0c2,r0c3；disappear r2c1,r3c1,r3c2,r3c3；appea | change r2c1；cut；appear r1c2,r2c2,r2c3,r3c3；change r1c3,r2c1, |
-| 19.39 | 19.43 | +1 | appear r2c1 | appear r2c2；change r2c0,r2c1,r3c1,r3c2 |
+| 17.33 | 16.97 | -11 | disappear r0c1,r0c2,r0c3；disappear r2c1,r3c1,r3c2,r3c3；appea | change r2c1；disappear r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0；cha |
+| 19.39 | 19.43 | +1 | appear r2c1 | appear r2c1,r2c2；change r1c0,r3c1,r3c2 |
 
-- 未配对（原片）：0.54, 4.24, 8.09, 9.56, 14.34, 21.13
-- 未配对（复刻）：1.13, 2.17, 3.67, 4.80, 6.83, 8.93, 15.13, 18.30, 20.50
+- 未配对（原片）：0.54, 4.24, 8.22, 10.99, 14.34, 21.13
+- 未配对（复刻）：1.13, 2.17, 3.67, 4.80, 6.83, 10.47, 15.13, 18.30, 20.50
 - 连续运动区间（窗口 > 2 s，不参与配对）：原片 1.0–10.8, 14.3–21.6；复刻 无
 
 ## 节奏
@@ -33,15 +33,15 @@
 
 ## 色调（measure look --compare，复刻 ÷ 原片）
 
-- 亮度比 1.04，对比度比 0.94，饱和度比 0.80，冷暖差 0.2；HyperFrames 判定 same_look = True
+- 亮度比 1.04，对比度比 0.95，饱和度比 0.81，冷暖差 0.3；HyperFrames 判定 same_look = True
 
 ## 缓动（measure curve --compare）
 
 | 名称 | 属性 | 时长（帧，原片 23 fps → 复刻 30 fps） | 缓动 | 过冲 % | 同族 | 曲线 rmse |
 |---|---|---|---|---|---|---|
-| 钴蓝方块滑入（GEN-007） | x | 13 → 23 | power1.out → back.out(0.8) | 0 → 12.5 | False | 0.202 |
-| 钴蓝方块滑入（GEN-007） | w | 20 → 8 | back.out(1.0) → none | 4.6 → 0 | False | 0.297 |
-| 钴蓝方块滑入（GEN-007） | ink | 19 → 8 | back.out(0.7) → none | 3.3 → 0 | False | 0.276 |
+| 钴蓝方块滑入（GEN-007） | x | None | None | None | None | — |
+| 钴蓝方块滑入（GEN-007） | w | 20 → 2 | back.out(1.0) → power2.out | 4.6 → 0 | False | 0.207 |
+| 钴蓝方块滑入（GEN-007） | ink | 19 → 27 | back.out(0.7) → back.out(2.7) | 3.3 → 39.1 | True | 0.195 |
 
 > 注意：ROI 内若有其他运动（转场重叠、模糊），曲线会被污染；rmse 大于 0.2 的行只作参考。
 
@@ -60,3 +60,20 @@
 | 素材差距 | worse | 无真实摄影抠像：人物为无脸剪影，办公实景为示意图，原片 10.8–13.4 s 的讲话视频在复刻中是静态剪影；金属物件无写实质感 |
 
 **迭代记录**：v001 → v002 锚点对齐（会议室标签、X 后即甩、问号放大）；v002 → v003 按对照提前两处转场、问句气泡放大到 tag 档（kit 级修改）。
+
+### 独立复核（T7.2）与复核后迭代
+
+Reviewer 报告全文：`../review-T7.2.md`（干净上下文，只看复核包与复刻 MP4，未接触原片视频）。下表是我对每条结论的核实与处理；修改后的对照数据见上方各表（已按新版本重跑）。
+
+| Reviewer 结论 | 核实 | 处理 |
+|---|---|---|
+| 「拒绝了」与蓝叉完整在屏约 0.1 s，先于口播结束清场 | 属实（v003 抽帧 8.4–8.9 s） | v004：标签在「回去」揭示、X 在「他拒绝了」起笔，转场推到口播后；v005 抽帧标签可读约 1.0 s、X 约 0.6 s |
+| 17.53 s 约 3 帧只剩字幕 | 属实；新增 `check_output` blank-run 后可自动检出（v004 仍有 4 帧） | kit 级：旧画面甩出持续到新画面露头之后（LC-S1-09）；v005 blank-run 通过 |
+| 结尾剪影挤到右缘、色块被裁 | 属实 | 人物与色块左移 100–120 px，完整入画；问句贴近人物 |
+| 「大厂创始人」压在照片下沿；角标只有两个、无网点 | 属实 | 标签与「全球顶级富豪」叠放到照片下方；kit 角标改四角；照片右下加网点 |
+| 齿轮持续旋转（GEN-009 反例） | 原片齿轮是否转动 unverified；按 GEN-009 反例处理 | 齿轮只在入场 0.57 s 内转动，落定静止 |
+| 持麦剪影手臂伸出躯干底边 | 属实（kit `art.person`） | 手臂起笔收进躯干内 |
+| 蓝方块 back.out 过冲 | 曲线 rmse > 0.2，已在上表注明只作参考 | 不改 |
+| 标签复读字幕（「游戏公司创始人」等） | 原片同样如此；属于风格判断 | 列入待用户确认 |
+
+**迭代记录（续）**：v003 → v004 → v005（kit 转场重叠）。静止中位数仍为 0.97 s，原片 0.61 s 的差距未处理，待用户判断是否属于风格。

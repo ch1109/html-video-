@@ -52,10 +52,11 @@
 
 ## T7 独立复核（R6）
 - [x] T7.1 扩展 `review_packet.py --mode repro` 及单测（4 个新单测；复核包写到 `reproduction/<段>/local/`）
-- [ ] T7.2 干净上下文 Reviewer 复核 3 段；核实其结论后决定迭代或交付
+- [x] T7.2 干净上下文 Reviewer 复核 3 段；核实其结论后决定迭代或交付
+  - 结果：采纳除「B 段转场方向」外的全部问题并迭代（A v005 / B v007 / C v009）；报告与处理见 `references/REF-001/reproduction/review-T7.2.md` 与各段 compare.md
 
 ## T8 交付与收尾（R8）
 - [ ] T8.1 交付用户：3 段复刻、并排对照、`motion.md`、候选 design 和 tokens、复核报告、局限、待确认项
 - [ ] T8.2 记录用户反馈并归因；按反馈迭代
-- [ ] T8.3 写 ADR-002（S1 结论：选段、工具能力、帧率、素材缺口、`diff` 可用性）；更新 LESSONS、README、PROJECT.md
+- [x] T8.3 写 ADR-002（S1 结论：选段、工具能力、帧率、素材缺口、`diff` 可用性）；更新 LESSONS、README、PROJECT.md
 - [ ] T8.4 用户认可后，请用户确认是否进入 S2

@@ -7,7 +7,7 @@
 ## 1. 结论
 
 1. **参考片解析链可以在本机断网完成**：`ref_import` → `ref_analyze`（cuts / events --map / transcript / audio / process / measure curve·ink·look）全部经 `tools/_hf.py` 在 `sandbox-exec` 断网沙箱中运行，没有任何上传。产物见 `references/REF-001/analysis/`。
-2. **风格可以用「tokens + kit」稳定复现**：候选 STYLE-001 0.1.0 的 tokens（108 个值，证据覆盖 108/108）加一套 kit（`kit.css` / `kit.js` / `art.js`）支撑了三段不同类型的复刻。经过一轮对照迭代后，三段的版式、动效、节奏、色调由模型判为 equivalent（见 §5，待用户确认）。
+2. **风格可以用「tokens + kit」稳定复现**：候选 STYLE-001 0.1.0 的 tokens（108 个值，证据覆盖 108/108）加一套 kit（`kit.css` / `kit.js` / `art.js`）支撑了三段不同类型的复刻。经过对照迭代和一次独立复核后，三段的色调一致（`same_look` 均为 true），版式和动效的结构与原片过程帧对位；复核指出的可读时长、空帧、构图问题已修正（§6）。最终判断待用户审看。
 3. **最大差距是素材，不是风格语法**：真人抠像、写实金属、讲话视频被原创剪影和 SVG 替代。这是 S1 授权下的已知缺口，在对照中单列，不计入风格结论。
 4. **对照方法定为「相对时间缩放 + 事件窗口配对 + look/curve 对照 + 成对帧」**（`tools/compare_repro.py`）。HyperFrames `diff` 不作复刻主指标（§4）。
 5. **偏差**：spec 中的单个复刻项目拆成三个项目（§3）。
@@ -16,13 +16,13 @@
 
 | 段 | 原片区间 | 复刻 | 帧数 / 时长（原段） | 渲染耗时 | 对齐引擎 |
 |---|---|---|---|---|---|
-| A 人物开场 | shot 00，0.000–20.957 s | `PROJECT-S1-REPRO-A` v003 | 646 / 21.53 s（20.96 s，+2.7%） | 11.6 s | WhisperX（三引擎停顿一致性实测最好：平均 72 ms） |
-| B 隐喻物件 | shot 01，20.957–34.087 s | `PROJECT-S1-REPRO-B` v005 | 420 / 14.00 s（13.13 s，+6.6%） | 9.3 s | FunASR |
-| C 组织图谱 | shot 32，246.652–269.652 s | `PROJECT-S1-REPRO-C` v005 | 710 / 23.67 s（23.00 s，+2.9%） | 13.3 s | FunASR |
+| A 人物开场 | shot 00，0.000–20.957 s | `PROJECT-S1-REPRO-A` v005 | 646 / 21.53 s（20.96 s，+2.7%） | 11.5 s | WhisperX（三引擎停顿一致性实测最好：平均 72 ms） |
+| B 隐喻物件 | shot 01，20.957–34.087 s | `PROJECT-S1-REPRO-B` v007 | 420 / 14.00 s（13.13 s，+6.6%） | 9.1 s | FunASR |
+| C 组织图谱 | shot 32，246.652–269.652 s | `PROJECT-S1-REPRO-C` v009 | 710 / 23.67 s（23.00 s，+2.9%） | 12.9 s | FunASR |
 
 - 画布 1080×1920 @30 fps（原片 23 fps；对照按相对时间缩放）。
 - 口播：macOS `say -v Tingting`，三段语速分别为 285 / 290 / 240，用来贴近原段时长；两遍 loudnorm 到 -16 LUFS。人名和机构名换成虚构称呼。
-- 三段的门禁链全部通过：tokens lint、hyperframes check、render.py、check_output、联系表。check 只剩 warning：container_overflow、escaped_container、panel_out_of_canvas、rotation_pivot_drift、line_unread，都已逐条核对，属于整屏甩出时的出画帧或图谱节点文字。
+- 三段的门禁链全部通过：tokens lint、hyperframes check、render.py、check_output、联系表。check 只剩 warning：container_overflow、escaped_container、rotation_pivot_drift、line_unread，都已逐条核对：前三项出现在整屏甩出或平移出画的过程帧；line_unread 是图谱节点文字（在屏 1.33 s）和 B 段尾编号（段落截断处）。成片检查新增的 blank-run（转场空帧）三段都通过。
 - C 段选 shot 32 而不选 shot 27，理由见 `motion.md` §12.1。
 
 ## 3. 偏差：三个项目而不是一个
@@ -54,7 +54,23 @@ spec T5.1 写的是一个 `PROJECT-S1-REPRO`。实际拆成 A/B/C 三个项目�
 
 ## 6. 独立复核
 
-（待 T7.2 Reviewer 报告回来后填写：结论、采纳与否、据此做的修改。）
+干净上下文的 Reviewer 只看复核包（原段过程帧、成对帧、度量，不含模型自评）和三条复刻 MP4，没有接触原片视频。报告入库于 `references/REF-001/reproduction/review-T7.2.md`（原片真人姓名已脱敏），逐条核实和处理写在各段 `compare.md` 的「独立复核」节。
+
+- **Reviewer 总结论**：能认出原片风格；主要差距在时间组织，不在素材：关键标签在屏太短、B 段转场方向、空帧与段尾静止、C 段人物卡缺少连线、锚点像占位、A 段结尾构图。
+- **采纳并修改**：除下面一条外全部采纳。
+  - kit：转场重叠按「看得见」计，消除空帧（LC-S1-09）；证据照片框改四角角标；修正剪影手臂。
+  - A：可读时长、标签下置、结尾构图、齿轮落定静止。
+  - B：标签提前、纸堆放慢、段尾新增「两条建议」画面。
+  - C：人物卡连线、实心锚点、芯片标签保持 tag 档、按 `process/c32-loop` 重做人群和挂钟顺序。
+- **不采纳**：「B 段转场方向反了」。原片段内这次转场逐帧确认是右推，已在 GEN-007 记为例外。
+- **工具缺口（Reviewer 指出，已补）**：
+  - `check_output` 的静止检测原来把字幕换句算作画面变化，现在遮掉字幕带。
+  - 新增 blank-run：去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧。阈值用三段实测标定。
+- **仍未覆盖的检测**：标签「完整可读多久」、转场方向一致性、标签复读字幕。记为 LC-S1-10，S2 前决定是否做成检查。
+- **复核后的已知差距**：
+  - 三段静止中位数仍比原片长（0.97 / 0.80 / 1.10 s 对 0.61 / — / 0.78 s）。
+  - C 段姓名与公司只有约 1 s，原片 ≥ 1.2 s，受 TTS 语速限制。
+  - 素材差距不变。
 
 ## 7. 已知局限
 

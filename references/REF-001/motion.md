@@ -248,6 +248,7 @@
 - **preferenceBasis**：`user-explicit`（叙事节奏与信息组织）。具体的运动参数属于 inferred。
 - **role**：grammar
 - **invariants**：同一个段落内转场方向一致；新旧画面有短暂重叠，不留空白帧；转场时长 ≤ 0.6 s。
+- **exceptions**（observed）：原片 B 段 27.6–29.1 s（沙漏 → 纸堆）是**右推**，旧画面向右移出、新画面自左入，方向与常规相反。可能是表示「回到过去 / 对比」，机制 unverified。重叠按「看得见」计：新画面滑入约 0.13 s 后内容才露头，旧画面要甩到那之后（复刻 kit `whip`，LC-S1-09）。
 - **adaptable**：方向、模糊强度、是否重叠、时长。
 - **antiExamples**：每次转场换一种花样；转场慢于 0.8 s，拖慢节奏；中间出现空白灰屏。
 - **applicableWhen**：连续口播的长解说。

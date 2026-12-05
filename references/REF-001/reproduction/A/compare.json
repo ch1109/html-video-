@@ -2,7 +2,7 @@
   "segment": "A",
   "inputs": {
     "refSha256": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
-    "reproSha256": "472cbdce94808fe35eddba557ff00ad0806adeb1340fe52790075caf239e6304"
+    "reproSha256": "9759a26e5e315b251728c42a6d1369d3467665a5ab1a3e63ec64d0e64149c4d8"
   },
   "ref": {
     "rangeSec": [
@@ -12,8 +12,8 @@
     "durationSec": 20.957
   },
   "repro": {
-    "path": "projects/PROJECT-S1-REPRO-A/exports/v003.mp4",
-    "version": "v003",
+    "path": "projects/PROJECT-S1-REPRO-A/exports/v005.mp4",
+    "version": "v005",
     "durationSec": 21.533
   },
   "timeScale": 1.0275,
@@ -38,41 +38,44 @@
       },
       {
         "ref": 5.449863922889726,
-        "repro": 5.533,
-        "deltaFrames": 2,
+        "repro": 5.633,
+        "deltaFrames": 5,
         "refWhat": [
           "disappear r0c1,r0c3,r1c1,r1c2,r1c3,r2c1,r2c3"
         ],
         "reproWhat": [
-          "change r0c0,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2"
+          "change r0c0,r0c2,r0c3,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2",
+          "disappear r0c1,r1c0,r1c1,r2c0,r2c1",
+          "disappear r3c3"
         ]
       },
       {
-        "ref": 8.220005916877415,
-        "repro": 8.266,
-        "deltaFrames": 1,
+        "ref": 8.086430820728157,
+        "repro": 7.7,
+        "deltaFrames": -12,
         "refWhat": [
-          "appear r0c3,r1c1,r1c3,r2c1,r2c2,r3c2"
+          "disappear r2c0"
         ],
         "reproWhat": [
-          "change r2c1,r2c2,r3c1,r3c2",
-          "change r1c2",
-          "cut"
+          "appear r2c0",
+          "change r1c0,r1c1,r1c2,r2c1,r3c1,r3c2",
+          "appear r0c0",
+          "appear r1c3,r2c2,r2c3",
+          "change r1c2,r2c1"
         ]
       },
       {
-        "ref": 10.990147910865103,
-        "repro": 10.8,
-        "deltaFrames": -6,
+        "ref": 9.559866881328434,
+        "repro": 9.1,
+        "deltaFrames": -14,
         "refWhat": [
-          "change r1c2,r2c2,r2c3,r3c1,r3c2,r3c3",
-          "disappear r2c1"
+          "appear r1c1,r1c2"
         ],
         "reproWhat": [
-          "disappear r2c1",
-          "change r2c2,r3c1,r3c2",
-          "appear r2c1",
-          "change r2c2"
+          "cut",
+          "change r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1",
+          "appear r3c3",
+          "appear r2c1"
         ]
       },
       {
@@ -89,8 +92,8 @@
       },
       {
         "ref": 13.268117050579757,
-        "repro": 13.366,
-        "deltaFrames": 3,
+        "repro": 13.5,
+        "deltaFrames": 7,
         "refWhat": [
           "disappear r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r2c3",
           "change r0c0,r2c0,r2c1,r3c2",
@@ -98,9 +101,10 @@
           "cut"
         ],
         "reproWhat": [
-          "disappear r0c0,r0c1,r0c2,r0c3,r1c0,r2c0,r2c1,r3c0,r3c2,r3c3",
-          "change r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2",
-          "appear r1c0,r2c1,r3c0",
+          "change r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2",
+          "disappear r0c0,r0c1,r0c2,r0c3,r1c0,r2c0,r3c0",
+          "disappear r3c2,r3c3",
+          "appear r3c0",
           "disappear r2c1,r2c2",
           "change r3c1,r3c2"
         ]
@@ -128,10 +132,10 @@
         ],
         "reproWhat": [
           "change r2c1",
-          "cut",
-          "appear r1c2,r2c2,r2c3,r3c3",
-          "change r1c3,r2c1,r2c2,r3c1,r3c2",
-          "appear r3c0"
+          "disappear r0c0,r0c1,r1c0,r1c1,r2c0,r2c1,r3c0",
+          "change r0c2,r0c3,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2",
+          "appear r2c1,r3c0",
+          "appear r3c3"
         ]
       },
       {
@@ -142,16 +146,16 @@
           "appear r2c1"
         ],
         "reproWhat": [
-          "appear r2c2",
-          "change r2c0,r2c1,r3c1,r3c2"
+          "appear r2c1,r2c2",
+          "change r1c0,r3c1,r3c2"
         ]
       }
     ],
     "unpairedRef": [
       0.5363553860762513,
       4.2435780545879656,
-      8.086430820728157,
-      9.559866881328434,
+      8.220005916877415,
+      10.990147910865103,
       14.33980032199265,
       21.130552710073005
     ],
@@ -161,7 +165,7 @@
       3.666,
       4.8,
       6.833,
-      8.933,
+      10.466,
       15.133,
       18.3,
       20.5
@@ -213,17 +217,17 @@
     },
     "other": {
       "frames": 42,
-      "luma": 164.8,
-      "contrast": 51.8,
-      "saturation": 0.11,
-      "bw_share": 0.02,
-      "warmth": -21.2
+      "luma": 164,
+      "contrast": 52.8,
+      "saturation": 0.111,
+      "bw_share": 0,
+      "warmth": -21.1
     },
     "luma_ratio": 1.04,
-    "contrast_ratio": 0.94,
-    "saturation_ratio": 0.8,
-    "bw_share_diff": 0.02,
-    "warmth_diff": 0.2,
+    "contrast_ratio": 0.95,
+    "saturation_ratio": 0.81,
+    "bw_share_diff": 0,
+    "warmth_diff": 0.3,
     "same_look": true
   },
   "curves": [
@@ -242,7 +246,7 @@
           ]
         },
         "repro": {
-          "from": 8.98,
+          "from": 9.23,
           "roi": [
             200,
             400,
@@ -254,27 +258,27 @@
       "rows": [
         {
           "prop": "x",
-          "frames": "13 → 23",
-          "ease": "power1.out → back.out(0.8)",
-          "overshoot": "0 → 12.5",
-          "sameFamily": false,
-          "rmse": 0.202
+          "frames": null,
+          "ease": null,
+          "overshoot": null,
+          "sameFamily": null,
+          "rmse": null
         },
         {
           "prop": "w",
-          "frames": "20 → 8",
-          "ease": "back.out(1.0) → none",
+          "frames": "20 → 2",
+          "ease": "back.out(1.0) → power2.out",
           "overshoot": "4.6 → 0",
           "sameFamily": false,
-          "rmse": 0.297
+          "rmse": 0.207
         },
         {
           "prop": "ink",
-          "frames": "19 → 8",
-          "ease": "back.out(0.7) → none",
-          "overshoot": "3.3 → 0",
-          "sameFamily": false,
-          "rmse": 0.276
+          "frames": "19 → 27",
+          "ease": "back.out(0.7) → back.out(2.7)",
+          "overshoot": "3.3 → 39.1",
+          "sameFamily": true,
+          "rmse": 0.195
         }
       ],
       "reference": [
@@ -329,99 +333,94 @@
       ],
       "repro": [
         {
-          "prop": "x",
-          "from": 1021.3,
-          "to": 641.8,
-          "start_s": 9.013,
-          "duration_s": 0.767,
-          "frames": 23,
-          "overshoot_pct": 12.5,
-          "anticipation_pct": 0,
-          "ease": "back.out(0.8)",
-          "rmse": 0.073,
-          "next": [
-            "back.out(0.7) 0.074",
-            "back.out(0.9) 0.074"
-          ]
-        },
-        {
-          "prop": "w",
-          "from": 117.3,
-          "to": 689.3,
-          "start_s": 9.013,
-          "duration_s": 0.267,
-          "frames": 8,
-          "overshoot_pct": 0,
-          "anticipation_pct": 0,
-          "ease": "none",
-          "rmse": 0.064,
-          "next": [
-            "sine.out 0.079",
-            "sine.inOut 0.096"
-          ]
-        },
-        {
-          "prop": "ink",
-          "from": 15.4,
-          "to": 109.4,
-          "start_s": 9.013,
-          "duration_s": 0.267,
-          "frames": 8,
-          "overshoot_pct": 0,
-          "anticipation_pct": 0,
-          "ease": "none",
-          "rmse": 0.07,
-          "next": [
-            "sine.out 0.073",
-            "sine.inOut 0.099"
-          ]
-        },
-        {
-          "prop": "w",
-          "from": 685.7,
-          "to": 861.7,
-          "start_s": 9.613,
+          "prop": "y",
+          "from": 724.5,
+          "to": 768.5,
+          "start_s": 9.23,
           "duration_s": 0.167,
           "frames": 5,
           "overshoot_pct": 0,
           "anticipation_pct": 0,
-          "ease": "expo.out",
-          "rmse": 0.048,
+          "ease": "circ.out",
+          "rmse": 0.226,
           "next": [
-            "elastic.out(1,0.2) 0.048",
-            "power4.out 0.07"
+            "expo.out 0.239",
+            "elastic.out(1,0.2) 0.239"
           ]
         },
         {
+          "prop": "h",
+          "pulse": true,
+          "from": 641.7,
+          "peak": 718.7,
+          "start_s": 9.23,
+          "duration_s": 0.167,
+          "frames": 5
+        },
+        {
           "prop": "ink",
-          "from": 109.1,
+          "from": 42.6,
           "to": 101.5,
-          "start_s": 9.613,
-          "duration_s": 0.3,
-          "frames": 9,
-          "overshoot_pct": 0,
-          "anticipation_pct": 195,
-          "ease": "power4.in",
-          "rmse": 0.837,
+          "start_s": 9.23,
+          "duration_s": 0.9,
+          "frames": 27,
+          "overshoot_pct": 39.1,
+          "anticipation_pct": 0,
+          "ease": "back.out(2.7)",
+          "rmse": 0.083,
           "next": [
-            "power3.in 0.847",
-            "power2.in 0.871"
+            "back.out(2.6) 0.083",
+            "back.out(2.8) 0.084"
           ]
+        },
+        {
+          "prop": "x",
+          "pulse": true,
+          "from": 643.7,
+          "peak": 830.7,
+          "start_s": 9.263,
+          "duration_s": 0.5,
+          "frames": 15
+        },
+        {
+          "prop": "w",
+          "pulse": true,
+          "from": 865.3,
+          "peak": 491.3,
+          "start_s": 9.263,
+          "duration_s": 0.5,
+          "frames": 15
         },
         {
           "prop": "h",
           "from": 645.3,
           "to": 685.7,
-          "start_s": 9.68,
-          "duration_s": 0.233,
-          "frames": 7,
+          "start_s": 9.663,
+          "duration_s": 0.167,
+          "frames": 5,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "power1.out",
+          "rmse": 0.058,
+          "next": [
+            "power2.out 0.065",
+            "circ.out 0.083"
+          ]
+        },
+        {
+          "prop": "w",
+          "from": 861.7,
+          "to": 825,
+          "start_s": 9.997,
+          "duration_s": 0.067,
+          "frames": 2,
           "overshoot_pct": 0,
           "anticipation_pct": 0,
           "ease": "power2.out",
-          "rmse": 0.062,
+          "rmse": 0.014,
           "next": [
-            "power1.out 0.07",
-            "circ.out 0.081"
+            "circ.out 0.019",
+            "power3.out 0.022"
           ]
         }
       ]

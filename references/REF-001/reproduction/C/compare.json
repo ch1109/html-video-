@@ -2,7 +2,7 @@
   "segment": "C",
   "inputs": {
     "refSha256": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
-    "reproSha256": "9e00a6cde445a1e4ef5394ad6eba241d8d1f382bd9017133aa6d3472227b82b3"
+    "reproSha256": "48deafc1acf6f5682c826c194e2f6063a8a12a7ef56b2b6577d4fe6d92438c03"
   },
   "ref": {
     "rangeSec": [
@@ -12,31 +12,47 @@
     "durationSec": 23.0
   },
   "repro": {
-    "path": "projects/PROJECT-S1-REPRO-C/exports/v004.mp4",
-    "version": "v004",
-    "durationSec": 23.7
+    "path": "projects/PROJECT-S1-REPRO-C/exports/v009.mp4",
+    "version": "v009",
+    "durationSec": 23.667
   },
-  "timeScale": 1.0304,
+  "timeScale": 1.029,
   "pairTolSec": 0.5,
   "events": {
     "pairs": [
       {
-        "ref": 0.04533913043479409,
-        "repro": 0.066,
-        "deltaFrames": 1,
+        "ref": 0.045275362956533206,
+        "repro": 0.0,
+        "deltaFrames": -1,
         "refWhat": [
           "cut"
         ],
         "reproWhat": [
-          "change r2c0,r2c1,r2c2,r2c3,r3c1,r3c2",
-          "change r1c3,r2c2,r2c3",
-          "change r0c0,r1c0,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3",
-          "appear r1c1",
-          "change r1c0,r1c1"
+          "appear r1c1,r2c0",
+          "change r1c0,r2c1,r2c2,r2c3,r3c1,r3c2",
+          "appear r0c0,r1c0,r1c3,r2c0,r2c1,r2c2,r2c3",
+          "change r1c1,r1c2"
         ]
       },
       {
-        "ref": 10.214700000000011,
+        "ref": 2.2822898872174098,
+        "repro": 2.1,
+        "deltaFrames": -5,
+        "refWhat": [
+          "disappear r2c1,r2c2",
+          "change r3c1,r3c2"
+        ],
+        "reproWhat": [
+          "change r2c0,r2c1,r2c2,r2c3,r3c1,r3c2",
+          "change r0c1,r0c3,r1c0,r1c1,r1c2,r1c3,r2c1,r2c2,r2c3,r3c1,r3c2",
+          "disappear r0c0",
+          "disappear r2c0,r2c1",
+          "appear r2c2",
+          "appear r0c2"
+        ]
+      },
+      {
+        "ref": 10.200333477000012,
         "repro": 9.9,
         "deltaFrames": -9,
         "refWhat": [
@@ -55,20 +71,9 @@
         ]
       },
       {
-        "ref": 13.440991304347866,
-        "repro": 13.2,
-        "deltaFrames": -7,
-        "refWhat": [
-          "appear r0c0"
-        ],
-        "reproWhat": [
-          "change r1c2"
-        ]
-      },
-      {
-        "ref": 14.023186956521776,
+        "ref": 14.003463965347864,
         "repro": 13.9,
-        "deltaFrames": -4,
+        "deltaFrames": -3,
         "refWhat": [
           "change r0c1,r2c1,r2c2,r3c1,r3c2",
           "change r0c1,r1c1",
@@ -83,22 +88,21 @@
         ]
       },
       {
-        "ref": 15.36687391304349,
-        "repro": 15.333,
-        "deltaFrames": -1,
+        "ref": 15.345261085695665,
+        "repro": 15.466,
+        "deltaFrames": 4,
         "refWhat": [
           "disappear r0c1,r1c0,r1c1,r2c0,r2c1",
           "change r0c0,r0c2,r0c3,r1c2,r1c3,r2c2,r2c3,r3c3",
           "change r2c1,r2c2,r3c1"
         ],
         "reproWhat": [
-          "disappear r0c0,r0c1,r1c0,r2c0",
-          "change r0c2,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2",
-          "appear r1c0"
+          "disappear r0c0,r0c1",
+          "change r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2"
         ]
       },
       {
-        "ref": 16.576604347826077,
+        "ref": 16.55329008821738,
         "repro": 16.7,
         "deltaFrames": 4,
         "refWhat": [
@@ -113,7 +117,7 @@
         ]
       },
       {
-        "ref": 17.875982608695665,
+        "ref": 17.850840831130448,
         "repro": 17.666,
         "deltaFrames": -6,
         "refWhat": [
@@ -127,9 +131,9 @@
         ]
       },
       {
-        "ref": 19.354656521739145,
+        "ref": 19.327435054826104,
         "repro": 19.666,
-        "deltaFrames": 9,
+        "deltaFrames": 10,
         "refWhat": [
           "change r1c1",
           "disappear r1c0,r1c1,r1c2,r1c3,r2c1,r2c2",
@@ -145,9 +149,9 @@
         ]
       },
       {
-        "ref": 21.101243478260876,
+        "ref": 21.071565514173923,
         "repro": 21.033,
-        "deltaFrames": -2,
+        "deltaFrames": -1,
         "refWhat": [
           "change r1c1",
           "change r1c3,r2c0,r2c1,r3c0,r3c1,r3c2",
@@ -160,9 +164,9 @@
         ]
       },
       {
-        "ref": 22.714904347826128,
+        "ref": 22.682956841217432,
         "repro": 22.7,
-        "deltaFrames": 0,
+        "deltaFrames": 1,
         "refWhat": [
           "change r0c2,r1c3",
           "change r0c2",
@@ -176,30 +180,30 @@
       }
     ],
     "unpairedRef": [
-      0.6275347826087048,
-      2.2855043478261052,
-      7.21304347826087,
-      8.602069565217406
+      0.6266521827391396,
+      7.202898652173913,
+      8.589971135478274,
+      13.422087145565259
     ],
     "unpairedRepro": [
-      1.633,
-      3.566,
-      7.9,
+      3.733,
+      8.033,
       11.266,
+      11.6,
       18.766,
       21.6
     ],
     "continuousRef": [
       {
-        "start": 3.0913043478260867,
-        "end": 6.406213043478274,
+        "start": 3.0869565652173914,
+        "end": 6.397202988652188,
         "what": [
           "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3"
         ]
       },
       {
-        "start": 11.69337391304349,
-        "end": 14.0674956521739,
+        "start": 11.676927700695666,
+        "end": 14.047710342782594,
         "what": [
           "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2",
           "appear r1c3"
@@ -211,7 +215,7 @@
         "start": 4.766,
         "end": 8.833,
         "what": [
-          "change r0c0,r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2"
+          "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2"
         ]
       }
     ]
@@ -225,7 +229,7 @@
     },
     "repro": {
       "windows": 17,
-      "windowsPerSec": 0.717,
+      "windowsPerSec": 0.718,
       "holdMedianSec": 1.1,
       "holdLongestSec": 2.07
     }
@@ -244,17 +248,17 @@
     },
     "other": {
       "frames": 46,
-      "luma": 182.2,
-      "contrast": 34.5,
-      "saturation": 0.064,
-      "bw_share": 0.43,
-      "warmth": -12.4
+      "luma": 180,
+      "contrast": 37.3,
+      "saturation": 0.071,
+      "bw_share": 0,
+      "warmth": -13.8
     },
-    "luma_ratio": 1.04,
-    "contrast_ratio": 0.94,
-    "saturation_ratio": 0.75,
-    "bw_share_diff": 0.43,
-    "warmth_diff": 3.7,
+    "luma_ratio": 1.03,
+    "contrast_ratio": 1.02,
+    "saturation_ratio": 0.84,
+    "bw_share_diff": 0,
+    "warmth_diff": 2.3,
     "same_look": true
   },
   "curves": [],

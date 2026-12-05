@@ -59,3 +59,6 @@
 | LC-S1-06 | 成片比时间轴多 1 帧（C 段 711 帧） | `data-duration` 四舍五入到 3 位小数后进位，HyperFrames 渲染帧数向上取整 | 时长按 3 位小数截断；校验要求截断值 | `test_composition_duration_truncates_*`、`check_output` duration |
 | LC-S1-07 | 状态机直接抛异常 | project.json 初始状态写成不在状态机内的 `draft` | 当前状态未知时报 `UNKNOWN_STATUS` | `test_unknown_current_status_reported_not_crash` |
 | LC-S1-08 | 同一种 TTS，对齐引擎的精度因段而异（A 段 FunASR 整段偏移 0.33 s） | 强制对齐对 TTS 的连读与语速敏感 | 每条口播跑停顿一致性比较，选最好的引擎，并记在 `project.json` 的 `timing.aligner` | `pause-agreement` |
+| LC-S1-09 | 转场中间 3–5 帧只剩底色或字幕（A 17.53 s、B 7.87 s、C 2.03 s），所有检查都通过 | 重叠按「时间」计：旧画面在新画面开始滑入后 0.1 s 就甩完，但新画面要走约 0.13 s 内容才露头 | kit `whip` 让旧画面甩到新画面露头之后再 overlap 秒 | `check_output` blank-run（`test_blank_run_flags_empty_frames_between_states`） |
+| LC-S1-10 | 关键标签只完整在屏 0.1–0.2 s（A「拒绝了」、C「声屿科技」），appearsBy 断言照样通过 | 断言只查「出现了」，不查「完整可读多久」；TTS 语速快时转场挤压标签 | 关键标签留 ≥ 1 s 完整在屏，转场让位于可读 | 暂无自动检测（候选：storyboard 声明关键标签，检查完整可见区间） |
+| LC-S1-11 | 画面 3.5 s 不变，静止检测只报 1.47 s | 帧差把字幕换句算作画面变化 | 静止检测遮掉字幕带 | `test_static_run_ignores_caption_band_changes` |

@@ -2,7 +2,7 @@
   "segment": "B",
   "inputs": {
     "refSha256": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
-    "reproSha256": "5c619cd03d601889daae1e7912c9bc5c265baa3f03904896f6baba8c21d132c0"
+    "reproSha256": "32d99d98b872d557417152ad0a8d020e019e0217ee71791fdaf8f13ad404668a"
   },
   "ref": {
     "rangeSec": [
@@ -12,31 +12,14 @@
     "durationSec": 13.13
   },
   "repro": {
-    "path": "projects/PROJECT-S1-REPRO-B/exports/v005.mp4",
-    "version": "v005",
+    "path": "projects/PROJECT-S1-REPRO-B/exports/v007.mp4",
+    "version": "v007",
     "durationSec": 14.0
   },
   "timeScale": 1.0663,
   "pairTolSec": 0.5,
   "events": {
     "pairs": [
-      {
-        "ref": 2.6421934501142395,
-        "repro": 3.133,
-        "deltaFrames": 15,
-        "refWhat": [
-          "appear r0c1",
-          "appear r0c3",
-          "change r0c2,r1c0,r1c1,r2c1,r2c2",
-          "change r0c2,r1c0,r1c1,r2c1",
-          "change r0c2,r1c0,r1c1,r2c1"
-        ],
-        "reproWhat": [
-          "disappear r2c1,r2c2",
-          "change r3c1,r3c2",
-          "appear r0c1,r0c2,r0c3"
-        ]
-      },
       {
         "ref": 4.032597105864432,
         "repro": 4.166,
@@ -85,40 +68,38 @@
         "reproWhat": [
           "appear r2c2,r2c3",
           "change r2c1,r2c2,r3c1,r3c2",
-          "disappear r0c1,r0c2,r0c3,r1c0,r1c1",
-          "disappear r2c3,r3c2,r3c3"
+          "disappear r0c1,r0c2,r0c3,r1c0,r1c1,r2c0,r2c1",
+          "disappear r2c3"
         ]
       },
       {
         "ref": 7.926580350342722,
-        "repro": 7.433,
-        "deltaFrames": -15,
+        "repro": 7.566,
+        "deltaFrames": -11,
         "refWhat": [
           "disappear r0c1,r0c2,r0c3,r1c0,r1c1",
           "disappear r3c2"
         ],
         "reproWhat": [
-          "change r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2",
-          "disappear r3c0",
+          "change r1c2,r1c3,r2c0,r2c2,r3c0,r3c1,r3c2,r3c3",
           "appear r0c0,r0c1,r0c2",
-          "appear r3c3",
-          "appear r3c1",
-          "appear r2c2",
-          "change r2c1,r3c1,r3c2",
+          "appear r2c1,r2c2",
+          "change r3c1,r3c2",
           "change r2c0"
         ]
       },
       {
         "ref": 9.780807311500377,
-        "repro": 9.433,
-        "deltaFrames": -10,
+        "repro": 9.733,
+        "deltaFrames": -1,
         "refWhat": [
           "appear r1c1,r1c2"
         ],
         "reproWhat": [
           "change r2c1",
-          "change r0c2,r0c3,r2c2,r3c1,r3c2",
-          "appear r2c1"
+          "change r2c1,r2c2,r3c1,r3c2",
+          "change r2c2",
+          "change r0c2"
         ]
       },
       {
@@ -141,6 +122,7 @@
     "unpairedRef": [
       0.04584920030464505,
       1.343488194973341,
+      2.6421934501142395,
       12.702361005331296
     ],
     "unpairedRepro": [
@@ -169,10 +151,10 @@
       "holdLongestSec": null
     },
     "repro": {
-      "windows": 11,
-      "windowsPerSec": 0.786,
-      "holdMedianSec": 0.87,
-      "holdLongestSec": 1.47
+      "windows": 10,
+      "windowsPerSec": 0.714,
+      "holdMedianSec": 0.8,
+      "holdLongestSec": 1.6
     }
   },
   "look": {
@@ -189,17 +171,17 @@
     },
     "other": {
       "frames": 26,
-      "luma": 176.5,
+      "luma": 176.2,
       "contrast": 44.9,
-      "saturation": 0.098,
+      "saturation": 0.1,
       "bw_share": 0,
-      "warmth": -19.5
+      "warmth": -20
     },
     "luma_ratio": 1.02,
     "contrast_ratio": 0.88,
-    "saturation_ratio": 1.17,
+    "saturation_ratio": 1.19,
     "bw_share_diff": 0,
-    "warmth_diff": -3.2,
+    "warmth_diff": -3.7,
     "same_look": true
   },
   "curves": [
@@ -218,7 +200,7 @@
           ]
         },
         "repro": {
-          "from": 3.15,
+          "from": 2.62,
           "roi": [
             440,
             270,
@@ -356,7 +338,7 @@
           "prop": "w",
           "from": 0,
           "to": 475,
-          "start_s": 3.217,
+          "start_s": 2.653,
           "duration_s": 0.6,
           "frames": 18,
           "overshoot_pct": 0,
@@ -372,7 +354,7 @@
           "prop": "h",
           "from": 0,
           "to": 167.5,
-          "start_s": 3.217,
+          "start_s": 2.653,
           "duration_s": 0.033,
           "frames": 1,
           "overshoot_pct": 0,
@@ -388,7 +370,7 @@
           "prop": "ink",
           "from": 0.1,
           "to": 97.1,
-          "start_s": 3.217,
+          "start_s": 2.653,
           "duration_s": 0.633,
           "frames": 19,
           "overshoot_pct": 0,
@@ -404,7 +386,7 @@
           "prop": "x",
           "from": 495,
           "to": 707.5,
-          "start_s": 3.25,
+          "start_s": 2.687,
           "duration_s": 0.533,
           "frames": 16,
           "overshoot_pct": 0,
