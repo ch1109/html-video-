@@ -1,0 +1,57 @@
+{
+  "inputs": {
+    "ref": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "args": [
+      "look",
+      "--at",
+      "22.1",
+      "--grid",
+      "3x6",
+      "--roi",
+      "81,230,220,435"
+    ]
+  },
+  "ok": true,
+  "video": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/references/REF-001/source/ref.mp4",
+  "at": 22.1,
+  "roi": [
+    81,
+    230,
+    220,
+    435
+  ],
+  "grid": "3x6",
+  "colors": [
+    [
+      "#848586",
+      "#575757",
+      "#818387"
+    ],
+    [
+      "#6973b7",
+      "#2237d3",
+      "#5a65b8"
+    ],
+    [
+      "#9ea1af",
+      "#4f5ece",
+      "#9296b1"
+    ],
+    [
+      "#9fa1a6",
+      "#b2b5c6",
+      "#9598a8"
+    ],
+    [
+      "#aeb0b1",
+      "#babbc9",
+      "#a2a4b2"
+    ],
+    [
+      "#898a8b",
+      "#7d7d7f",
+      "#80818a"
+    ]
+  ],
+  "reading": "rows top to bottom, each cell's mean colour"
+}

@@ -43,7 +43,7 @@
 | 图片处理 | 人物、物件多为灰度或低饱和；人物衬钴蓝偏移块；部分人物卡带网点纹理 | observed |
 | 整体色调 | A 段：亮度 158，对比度 55，饱和度 0.14，冷调 −21；B 段：173 / 51 / 0.08 / −16；C 段（shot 27）：175 / 38 / 0.06 / −10 | observed / `measures/look-a,b,c.json` |
 | 字体 | 粗黑体：标签和字幕都是 Heavy/Black 字重，无衬线。具体字体 unknown；复刻改用 OFL 字体 | inferred |
-| 字号（544×960 实测，×2 换算到 1080×1920） | 大标签框高 96 px（会议室）、85 px（极大的耐心）；字幕墨迹高 41 px（含描边）。约等于大标签字号 ≈ 43 px@960 → 86 px@1920，字幕字号 ≈ 34–37 px@960 → 68–74 px@1920 | inferred / `measures/ink-*.json` |
+| 字号（544×960 实测，×2 换算到 1080×1920） | 大标签框高 96 px（会议室）、85 px（极大的耐心）；字幕墨迹高 41 px（含描边）。约等于大标签字号 ≈ 43 px@960 → 86 px@1920，字幕字号 ≈ 34–37 px@960 → 68–74 px@1920 | inferred / `analysis/measures/manual-grid-readings.json`、`ink-label-huiyishi.json`、`ink-label-naixin.json`、`ink-caption.json` |
 | 字幕 | 白字带黑色描边和柔和投影，居中，固定在 y≈691–732（下三分之一偏上），短语级，每 1–2 s 换一次 | observed / `measures/ink-caption.json` |
 | 留白 | 画面元素通常 2–4 个，主体约占画面上 2/3；底部 1/5 是桌面静物带 | observed |
 
