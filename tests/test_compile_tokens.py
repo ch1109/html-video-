@@ -169,3 +169,81 @@ def test_lint_on_empty_dir_is_not_a_pass(tmp_path, tokens_file):
     res = ct.lint(ct.load_tokens(tokens_file), tmp_path / "empty")
     st = _cstates(res)
     assert st["files-scanned"] == "not-tested" and res.final_status() != "pass"
+
+
+# ---------- S1：schema 扩展（background / elements / layout / rules / audio）与证据覆盖 ----------
+
+def _extended(tokens_dict):
+    d = json.loads(json.dumps(tokens_dict))
+    d["background"] = {"color": "paper", "texture": {"kind": "grain", "strength": 0.04}}
+    d["elements"] = {"label": {"fill": "ink", "text": "paper", "padding": [8, 16], "radius": 0},
+                     "photoBlock": {"fill": "accent", "offset": {"x": 18, "y": 18}, "filter": "grayscale(1)"}}
+    d["layout"] = {"regions": {"floor": {"x": 0, "y": 1640, "w": 1080, "h": 280}}}
+    d["rules"] = {"locked": False, "protectedZones": [{"name": "channel-mark", "x": 760, "y": 70, "w": 230, "h": 80}]}
+    d["audio"] = {"loudnessLufs": -16, "music": {"presence": "unknown"}}
+    return d
+
+
+def _write(tmp_path, d):
+    for f in ("font400.otf", "font900.otf"):
+        (tmp_path / f).write_bytes(b"FAKEFONT" + f.encode())
+    p = tmp_path / "tokens.json"
+    p.write_text(json.dumps(d), encoding="utf-8")
+    return p
+
+
+def test_extended_sections_compile_to_css_vars(tmp_path, tokens_dict):
+    css = ct.render_css(ct.load_tokens(_write(tmp_path, _extended(tokens_dict))))
+    for needle in ["--bg-color: var(--color-paper)", "--bg-texture-strength: 0.04",
+                   "--el-label-fill: var(--color-ink)", "--el-label-text: var(--color-paper)",
+                   "--el-label-padding: 8px 16px", "--el-label-radius: 0px",
+                   "--el-photoBlock-offset-x: 18px", "--el-photoBlock-offset-y: 18px",
+                   "--el-photoBlock-filter: grayscale(1)",
+                   "--region-floor-y: 1640px", "--region-floor-h: 280px"]:
+        assert needle in css, needle
+
+
+def test_element_colors_must_reference_palette_keys(tmp_path, tokens_dict):
+    d = _extended(tokens_dict)
+    d["elements"]["label"]["fill"] = "#123456"   # 元素颜色只能引用色板键名，保证不越出色板
+    with pytest.raises(ct.TokenError) as e:
+        ct.load_tokens(_write(tmp_path, d))
+    assert "elements/label/fill" in str(e.value)
+
+
+def test_s0_tokens_without_new_sections_still_valid(tokens_file):
+    css = ct.render_css(ct.load_tokens(tokens_file))
+    assert "--el-" not in css and "--bg-" not in css
+
+
+def test_evidence_coverage_lists_uncovered_leaves(tokens_dict):
+    d = _extended(tokens_dict)
+    ev = {"/color/palette": ["GEN-001"], "/elements/label": ["measures/label-ink.json"],
+          "/canvas": ["source.json"]}
+    missing = ct.evidence_missing(d, ev)
+    assert "/color/palette/ink" not in missing            # 前缀覆盖
+    assert "/elements/label/padding" not in missing
+    assert "/elements/photoBlock/offset/x" in missing
+    assert "/id" not in missing and "/version" not in missing   # 元数据不要求证据
+    assert all(not m.startswith("/typography/families") for m in missing)  # 字体授权另有登记
+
+
+def test_evidence_check_fails_on_gaps_and_dangling_files(tmp_path, tokens_dict):
+    d = _extended(tokens_dict)
+    tp = _write(tmp_path, d)
+    (tmp_path / "m.json").write_text("{}")
+    ev = {k: ["GEN-001"] for k in ("/canvas", "/safeArea", "/typography", "/color", "/spacing", "/motion",
+                                  "/background", "/layout", "/rules", "/audio")}
+    ev["/elements"] = ["m.json", "missing.json"]
+    ep = tmp_path / "tokens.evidence.json"
+    ep.write_text(json.dumps(ev))
+    res = ct.check_evidence(tp, ep, base=tmp_path)
+    assert res.final_status() == "fail"
+    assert [i["code"] for i in res.issues] == ["EVIDENCE_FILE_MISSING"]
+    ev["/elements"] = ["m.json"]
+    ep.write_text(json.dumps(ev))
+    assert ct.check_evidence(tp, ep, base=tmp_path).final_status() == "pass"
+    del ev["/audio"]
+    ep.write_text(json.dumps(ev))
+    res = ct.check_evidence(tp, ep, base=tmp_path)
+    assert res.final_status() == "fail" and res.issues[0]["code"] == "EVIDENCE_MISSING"

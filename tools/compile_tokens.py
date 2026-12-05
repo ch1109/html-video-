@@ -5,6 +5,7 @@
   compile_tokens.py build --tokens T --out COMPOSITION_DIR [--project P]
   compile_tokens.py lint  --tokens T --composition COMPOSITION_DIR [--project P]
   compile_tokens.py zones --tokens T
+  compile_tokens.py evidence --tokens T --evidence tokens.evidence.json --base references/REF-001
 """
 from __future__ import annotations
 
@@ -46,9 +47,83 @@ def load_tokens(path: str | Path) -> dict:
     if errors:
         lines = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors]
         raise TokenError("tokens.json 校验失败:\n" + "\n".join(lines))
+    semantic = _semantic_errors(data)
+    if semantic:
+        raise TokenError("tokens.json 校验失败:\n" + "\n".join(semantic))
     data["_source"] = str(path)
     data["_base"] = str(path.parent)
     return data
+
+
+COLOR_REF_FIELDS = ("fill", "text", "stroke")
+
+
+def _semantic_errors(d: dict) -> list[str]:
+    """schema 表达不了的交叉引用：元素/背景颜色只能引用色板键名，字号只能引用字号阶梯键名。"""
+    palette, scale = set(d["color"]["palette"]), set(d["typography"]["scale"])
+    errs = []
+    bg = d.get("background")
+    if bg and bg["color"] not in palette:
+        errs.append(f"background/color: {bg['color']!r} 不是色板键名 {sorted(palette)}")
+    for name, el in (d.get("elements") or {}).items():
+        for f in COLOR_REF_FIELDS:
+            if f in el and el[f] not in palette:
+                errs.append(f"elements/{name}/{f}: {el[f]!r} 不是色板键名 {sorted(palette)}")
+        if "fontSize" in el and el["fontSize"] not in scale:
+            errs.append(f"elements/{name}/fontSize: {el['fontSize']!r} 不是字号阶梯键名 {sorted(scale)}")
+    return errs
+
+
+# ---------- 证据覆盖（S1 R5.3：每个 token 值可追溯到 GEN 或测量证据）----------
+EVIDENCE_EXEMPT = ("/id", "/version", "/status", "/note", "/typography/families")
+
+
+def _leaves(node, path: str = ""):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _leaves(v, f"{path}/{k}")
+    elif isinstance(node, list) and any(isinstance(x, (dict, list)) for x in node):
+        for i, v in enumerate(node):
+            yield from _leaves(v, f"{path}/{i}")
+    else:
+        yield path
+
+
+def evidence_missing(tokens: dict, evidence: dict) -> list[str]:
+    """返回没有证据覆盖的叶子路径（JSON Pointer）；证据可挂在任一祖先路径上。"""
+    keys = [k.rstrip("/") for k, v in evidence.items() if v]
+    out = []
+    for leaf in _leaves({k: v for k, v in tokens.items() if not k.startswith("_")}):
+        if leaf.startswith(EVIDENCE_EXEMPT):
+            continue
+        if not any(leaf == k or leaf.startswith(k + "/") for k in keys):
+            out.append(leaf)
+    return out
+
+
+GEN_ID = re.compile(r"^GEN-\d{3,}$")
+
+
+def check_evidence(tokens_path: str | Path, evidence_path: str | Path, base: str | Path) -> Result:
+    """tokens.evidence.json：{"/json/pointer": ["GEN-001", "analysis/measures/x.json", ...]}。
+    文件类证据相对 base（参考档案目录）解析，必须存在；GEN-xxx 由 motion.md 维护。"""
+    res = Result(tool="compile_tokens.evidence")
+    t = load_tokens(tokens_path)
+    ev = json.loads(Path(evidence_path).read_text(encoding="utf-8"))
+    for ptr, items in ev.items():
+        for it in items:
+            if not GEN_ID.match(it) and not (Path(base) / it).exists():
+                res.add_issue("EVIDENCE_FILE_MISSING", f"{ptr} 的证据文件不存在: {it}", location=str(evidence_path))
+    missing = evidence_missing(t, ev)
+    for m in missing:
+        res.add_issue("EVIDENCE_MISSING", f"{m} 没有证据（GEN 或测量文件）", location=str(tokens_path))
+    total = sum(1 for leaf in _leaves({k: v for k, v in t.items() if not k.startswith("_")})
+                if not leaf.startswith(EVIDENCE_EXEMPT))
+    res.add_check(Check("evidence-coverage", "fail" if missing else "pass",
+                        {"covered": total - len(missing), "total": total}))
+    res.add_check(Check("evidence-files", "fail" if any(i["code"] == "EVIDENCE_FILE_MISSING" for i in res.issues)
+                        else "pass"))
+    return res
 
 
 # ---------- 编译 ----------
@@ -87,6 +162,7 @@ def render_css(t: dict) -> str:
     v += [f"--color-{k}: {val}" for k, val in sorted(t["color"]["palette"].items())]
     v += [f"--space-{i + 1}: {_px(val)}" for i, val in enumerate(t["spacing"])]
     v += [f"--dur-{k}: {val}s" for k, val in sorted(t["motion"].get("durations", {}).items())]
+    v += _extended_vars(t)
     out.append(":root {\n" + "".join(f"  {x};\n" for x in v) + "}\n")
     out.append(".safe-box {\n  position: absolute;\n  top: var(--safe-top);\n  bottom: var(--safe-bottom);\n"
                "  left: var(--safe-left);\n  right: var(--safe-right);\n}\n")
@@ -96,9 +172,42 @@ def render_css(t: dict) -> str:
     return "\n".join(out)
 
 
+def _extended_vars(t: dict) -> list[str]:
+    v = []
+    bg = t.get("background")
+    if bg:
+        v.append(f"--bg-color: var(--color-{bg['color']})")
+        tex = bg.get("texture") or {}
+        if "strength" in tex:
+            v.append(f"--bg-texture-strength: {tex['strength']}")
+    for name, el in sorted((t.get("elements") or {}).items()):
+        pre = f"--el-{name}"
+        for f in COLOR_REF_FIELDS:
+            if f in el:
+                v.append(f"{pre}-{f}: var(--color-{el[f]})")
+        if "strokeWidth" in el:
+            v.append(f"{pre}-stroke-width: {_px(el['strokeWidth'])}")
+        if "radius" in el:
+            v.append(f"{pre}-radius: {_px(el['radius'])}")
+        if "padding" in el:
+            v.append(f"{pre}-padding: {' '.join(_px(x) for x in el['padding'])}")
+        if "offset" in el:
+            v += [f"{pre}-offset-x: {_px(el['offset']['x'])}", f"{pre}-offset-y: {_px(el['offset']['y'])}"]
+        if "opacity" in el:
+            v.append(f"{pre}-opacity: {el['opacity']}")
+        if "fontSize" in el:
+            v.append(f"{pre}-font-size: var(--fs-{el['fontSize']})")
+        if "filter" in el:
+            v.append(f"{pre}-filter: {el['filter']}")
+    for name, r in sorted(((t.get("layout") or {}).get("regions") or {}).items()):
+        v += [f"--region-{name}-{k}: {_px(r[k])}" for k in ("x", "y", "w", "h")]
+    return v
+
+
 def render_js(t: dict) -> str:
     payload = {"id": t["id"], "version": t["version"], "canvas": t["canvas"], "safeArea": t["safeArea"],
-               "motion": t["motion"], "palette": t["color"]["palette"], "scale": t["typography"]["scale"]}
+               "motion": t["motion"], "palette": t["color"]["palette"], "scale": t["typography"]["scale"],
+               **{k: t[k] for k in ("background", "elements", "layout", "rules") if k in t}}
     head = HEADER.format(src=Path(t.get("_source", "tokens.json")).name, id=t["id"], ver=t["version"])
     return head + "window.TOKENS = Object.freeze(" + json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + ");\n"
 
@@ -299,7 +408,11 @@ def main(argv: list[str] | None = None) -> int:
     li = sub.add_parser("lint"); li.add_argument("--tokens", required=True); li.add_argument("--composition", required=True)
     li.add_argument("--project")
     z = sub.add_parser("zones"); z.add_argument("--tokens", required=True)
+    e = sub.add_parser("evidence"); e.add_argument("--tokens", required=True); e.add_argument("--evidence", required=True)
+    e.add_argument("--base", required=True, help="证据文件相对路径的基准目录（参考档案）")
     a = ap.parse_args(argv)
+    if a.cmd == "evidence":
+        return check_evidence(a.tokens, a.evidence, a.base).emit()
     if a.cmd == "build":
         return build(a.tokens, a.out).emit(a.project)
     t = load_tokens(a.tokens)
