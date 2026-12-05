@@ -156,6 +156,38 @@
         "log": "checks/render-v005.log"
       },
       "changes": "B 段 v5：手柄在「没做成」翻落、沙漏细长化、蓝柱贴近、街机落在纸堆上",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v006 取代"
+    },
+    {
+      "version": "v006",
+      "path": "exports/v006.mp4",
+      "sha256": "9b05f711d66d17e7b3fad874914acaebdc97c955e1233ac5012ccdba214ed503",
+      "compositionFingerprint": "sha256:08f21e819675ef143d5b063f5585bd083bc3f4c7c716f9ebe0e7962cfd1620f3",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v006.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 8.0,
+        "wallSec": 8.98,
+        "log": "checks/render-v006.log"
+      },
+      "changes": "S1 复核修正：标签提前、纸堆节奏放慢、段尾两条建议画面、等待标签放大、底座收窄、转场重叠",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v007 取代"
+    },
+    {
+      "version": "v007",
+      "path": "exports/v007.mp4",
+      "sha256": "32d99d98b872d557417152ad0a8d020e019e0217ee71791fdaf8f13ad404668a",
+      "compositionFingerprint": "sha256:1c2977f4804af0ffe231e19e367f924278dc66614adac0321d529092f04649c2",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v007.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 8.1,
+        "wallSec": 9.09,
+        "log": "checks/render-v007.log"
+      },
+      "changes": "B：等待标签退回 label 档避免被街机遮挡；建议色块随画面滑入",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -283,6 +315,58 @@
       "status": "rendered",
       "at": "2026-12-06T00:49:35",
       "runId": "RUN-20261206-004935-397e"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:48:24",
+      "runId": "RUN-20261206-044824-99f7",
+      "note": "T7.2 Reviewer 复核问题修正"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:48:25",
+      "runId": "RUN-20261206-044825-06b8"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:49:00",
+      "runId": "RUN-20261206-044900-99bc"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:49:00",
+      "runId": "RUN-20261206-044900-8f93"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:49:09",
+      "runId": "RUN-20261206-044909-4417"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:49:47",
+      "runId": "RUN-20261206-044947-107b",
+      "note": "B v006 抽帧发现遮挡与段尾空帧"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:49:48",
+      "runId": "RUN-20261206-044948-eefe"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:50:23",
+      "runId": "RUN-20261206-045023-40df"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:50:23",
+      "runId": "RUN-20261206-045023-c885"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:50:32",
+      "runId": "RUN-20261206-045032-e6a3"
     }
   ]
 }

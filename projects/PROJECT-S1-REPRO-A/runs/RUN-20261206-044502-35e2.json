@@ -1,0 +1,113 @@
+{
+  "tool": "check_output",
+  "status": "needs-review",
+  "runId": "RUN-20261206-044502-35e2",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-A/checks/output.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1080x1920@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 646
+      },
+      "detail": "期望 646 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "I": -16.0,
+        "LRA": 0.9,
+        "TP": -4.5
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -4.5,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [
+        [
+          20.442604,
+          21.546667
+        ]
+      ],
+      "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.104,
+        "tailSec": 1.104
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.9145,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "static-run",
+      "state": "pass",
+      "value": {
+        "startFrame": 358,
+        "endFrame": 402,
+        "sec": 1.5
+      },
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "needs-review",
+      "value": [
+        {
+          "startFrame": 525,
+          "endFrame": 528,
+          "sec": 0.133
+        }
+      ],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+    }
+  ],
+  "metrics": {
+    "sha256": "55f0de732c99904db4427887677d861237f1ee5a16a54034401233a7f5db3286",
+    "frames": 646,
+    "durationMs": 2209
+  },
+  "nextAction": "按失败项修复后重检"
+}

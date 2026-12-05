@@ -28,7 +28,7 @@
   function person(w, h, pose) {
     const arm =
       pose === "gesture"
-        ? `<path d="M318 520 C326 430 300 392 262 380" fill="none" stroke="${P.steelDark}" stroke-width="54" stroke-linecap="round"/><ellipse cx="252" cy="372" rx="30" ry="36" fill="url(#k-skin)"/>`
+        ? `<path d="M318 488 C326 424 300 392 262 380" fill="none" stroke="${P.steelDark}" stroke-width="54" stroke-linecap="round"/><ellipse cx="252" cy="372" rx="30" ry="36" fill="url(#k-skin)"/>`
         : "";
     return svg(
       "0 0 400 520",

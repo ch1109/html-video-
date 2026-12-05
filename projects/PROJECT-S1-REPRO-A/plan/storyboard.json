@@ -154,20 +154,20 @@
             {
               "name": "a-refuse",
               "anchor": {
+                "token": 43,
+                "edge": "start",
+                "text": "回"
+              },
+              "frame": 235
+            },
+            {
+              "name": "a-cross",
+              "anchor": {
                 "token": 45,
                 "edge": "start",
                 "text": "他"
               },
               "frame": 250
-            },
-            {
-              "name": "a-cross",
-              "anchor": {
-                "token": 46,
-                "edge": "start",
-                "text": "拒"
-              },
-              "frame": 255
             }
           ],
           "startAnchor": {

@@ -16,20 +16,26 @@ window.TIMING = Object.freeze({
     ],
     "S002": [
       219,
+      373
+    ],
+    "S003": [
+      373,
       420
     ]
   },
   "cues": {
     "b-sand": 26,
-    "b-label": 96,
+    "b-label": 80,
     "b-pad": 129,
     "b-fail": 164,
     "b-short": 198,
     "b-wait": 228,
     "b-video": 258,
-    "b-novel": 278,
-    "b-game": 287,
-    "b-arcade": 303
+    "b-novel": 287,
+    "b-game": 303,
+    "b-arcade": 324,
+    "b-adv1": 381,
+    "b-adv2": 386
   },
   "captions": [
     {

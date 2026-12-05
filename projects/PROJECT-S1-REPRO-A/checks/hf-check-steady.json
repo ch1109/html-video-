@@ -22,8 +22,51 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 3,
+      "infoCount": 5,
       "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 2.733,
+          "selector": "#a-s1",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": -1015.62,
+            "top": 0,
+            "right": 64.38,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 1015.62
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -1015.62,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 2.733,
+          "lastSeen": 2.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            2.733
+          ]
+        },
         {
           "code": "container_overflow",
           "severity": "info",
@@ -55,6 +98,47 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": 415,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 2.733,
+          "lastSeen": 2.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            2.733
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 2.733,
+          "selector": "#a-s1",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -1015.62,
+            "top": 0,
+            "right": 64.38,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "text": "会议室",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -1015.62,
             "y": 0,
             "width": 1080,
             "height": 1920
@@ -167,7 +251,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 3,
+      "totalIssueCount": 5,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -226,11 +310,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-00-at-1.1s.png",
-        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-01-at-2.2s.png",
-        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-02-at-2.7s.png",
-        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-03-at-4.1s.png",
-        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-04-at-5.0s.png"
+        ".hyperframes/artifacts/snapshots/13d5f052-9387-4a06-ae95-fade5675fca8/frame-00-at-1.1s.png",
+        ".hyperframes/artifacts/snapshots/13d5f052-9387-4a06-ae95-fade5675fca8/frame-01-at-2.2s.png",
+        ".hyperframes/artifacts/snapshots/13d5f052-9387-4a06-ae95-fade5675fca8/frame-02-at-2.7s.png",
+        ".hyperframes/artifacts/snapshots/13d5f052-9387-4a06-ae95-fade5675fca8/frame-03-at-4.1s.png",
+        ".hyperframes/artifacts/snapshots/13d5f052-9387-4a06-ae95-fade5675fca8/frame-04-at-5.0s.png"
       ],
       "times": [
         1.133,
@@ -242,16 +326,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "6fe71947-bf40-4764-85e3-d1204fddfa72",
-      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/6fe71947-bf40-4764-85e3-d1204fddfa72.json",
+      "id": "ec3b55e1-ad43-4d7b-acf8-1ae215127eed",
+      "revision": "328d932e-6571-4fa9-bee7-f909ec641145",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/ec3b55e1-ad43-4d7b-acf8-1ae215127eed.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -277,7 +361,7 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 6,
+      "infoCount": 8,
       "findings": [
         {
           "code": "canvas_overflow",
@@ -316,12 +400,54 @@
             "height": 185
           },
           "firstSeen": 6,
-          "lastSeen": 8.967,
-          "occurrences": 2,
+          "lastSeen": 6,
+          "occurrences": 1,
           "heldMs": 0,
           "times": [
-            6,
-            8.967
+            6
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 6,
+          "selector": "#a-s2",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 0,
+            "top": -1020.24,
+            "right": 1080,
+            "bottom": 899.76,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 1020.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": -1020.24,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 6,
+          "lastSeen": 6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            6
           ]
         },
         {
@@ -360,30 +486,30 @@
             "height": 1920
           },
           "firstSeen": 6,
-          "lastSeen": 8.967,
-          "occurrences": 2,
+          "lastSeen": 6,
+          "occurrences": 1,
           "heldMs": 0,
           "times": [
-            6,
-            8.967
+            6
           ]
         },
         {
-          "code": "container_overflow",
+          "code": "panel_out_of_canvas",
           "severity": "info",
-          "time": 8.967,
-          "selector": "#a-s4",
-          "message": "Element extends outside a clipping layout container.",
+          "time": 6,
+          "selector": "div.k-card-deep",
+          "message": "Painted panel extends outside the composition canvas.",
           "rect": {
-            "left": 842.14,
-            "top": 0,
-            "right": 1922.14,
-            "bottom": 1920,
-            "width": 1080,
-            "height": 1920
+            "left": 246,
+            "top": -624.24,
+            "right": 964,
+            "bottom": 355.76,
+            "width": 718,
+            "height": 980
           },
-          "containerSelector": "#a-stage",
-          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
             "top": 0,
@@ -393,41 +519,41 @@
             "height": 1920
           },
           "overflow": {
-            "right": 842.14
+            "top": 624.24
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 842.14,
-            "y": 0,
-            "width": 1080,
-            "height": 1920
+            "x": 246,
+            "y": -624.24,
+            "width": 718,
+            "height": 980
           },
-          "firstSeen": 8.967,
-          "lastSeen": 8.967,
+          "firstSeen": 6,
+          "lastSeen": 6,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            8.967
+            6
           ]
         },
         {
-          "code": "escaped_container",
+          "code": "panel_out_of_canvas",
           "severity": "info",
-          "time": 8.967,
-          "selector": "#a-s4",
-          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "time": 6,
+          "selector": "div.k-card-block",
+          "message": "Painted panel extends outside the composition canvas.",
           "rect": {
-            "left": 842.14,
-            "top": 0,
-            "right": 1922.14,
-            "bottom": 1920,
-            "width": 1080,
-            "height": 1920
+            "left": 186,
+            "top": -720.24,
+            "right": 904,
+            "bottom": 259.76,
+            "width": 718,
+            "height": 980
           },
-          "containerSelector": "#a-stage",
-          "text": "全球顶级富豪",
-          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
             "top": 0,
@@ -436,20 +562,23 @@
             "width": 1080,
             "height": 1920
           },
+          "overflow": {
+            "top": 720.24
+          },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 842.14,
-            "y": 0,
-            "width": 1080,
-            "height": 1920
+            "x": 186,
+            "y": -720.24,
+            "width": 718,
+            "height": 980
           },
-          "firstSeen": 8.967,
-          "lastSeen": 8.967,
+          "firstSeen": 6,
+          "lastSeen": 6,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            8.967
+            6
           ]
         },
         {
@@ -538,20 +667,64 @@
           "times": [
             9.767
           ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 9.767,
+          "selector": "div.k-corners",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 626.76,
+            "top": 396,
+            "right": 1534.76,
+            "bottom": 1064,
+            "width": 908,
+            "height": 668
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 454.76
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 626.76,
+            "y": 396,
+            "width": 908,
+            "height": 668
+          },
+          "firstSeen": 9.767,
+          "lastSeen": 9.767,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            9.767
+          ]
         }
       ],
       "duration": 21.533,
       "samples": [
         6,
+        7.8,
         8.3,
-        8.467,
         8.967,
         9.767
       ],
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 6,
+      "totalIssueCount": 8,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -578,13 +751,13 @@
       "enabled": true,
       "samples": [
         6,
+        7.8,
         8.3,
-        8.467,
         8.967,
         9.767
       ],
-      "checked": 9,
-      "passed": 9
+      "checked": 12,
+      "passed": 12
     },
     "craft": {
       "ok": true,
@@ -610,32 +783,32 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-00-at-6.0s.png",
-        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-01-at-8.3s.png",
-        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-02-at-8.5s.png",
-        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-03-at-9.0s.png",
-        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-04-at-9.8s.png"
+        ".hyperframes/artifacts/snapshots/5589cfba-741a-4cab-90c7-b660bc98b268/frame-00-at-6.0s.png",
+        ".hyperframes/artifacts/snapshots/5589cfba-741a-4cab-90c7-b660bc98b268/frame-01-at-7.8s.png",
+        ".hyperframes/artifacts/snapshots/5589cfba-741a-4cab-90c7-b660bc98b268/frame-02-at-8.3s.png",
+        ".hyperframes/artifacts/snapshots/5589cfba-741a-4cab-90c7-b660bc98b268/frame-03-at-9.0s.png",
+        ".hyperframes/artifacts/snapshots/5589cfba-741a-4cab-90c7-b660bc98b268/frame-04-at-9.8s.png"
       ],
       "times": [
         6,
+        7.8,
         8.3,
-        8.467,
         8.967,
         9.767
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "afcb0bc3-34b9-46b3-ab46-0236e513f56f",
-      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/afcb0bc3-34b9-46b3-ab46-0236e513f56f.json",
+      "id": "6b6317ce-b560-4ba7-b6cb-c9abc3a3d139",
+      "revision": "328d932e-6571-4fa9-bee7-f909ec641145",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/6b6317ce-b560-4ba7-b6cb-c9abc3a3d139.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -661,7 +834,7 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 3,
-      "infoCount": 2,
+      "infoCount": 6,
       "findings": [
         {
           "code": "container_overflow",
@@ -699,12 +872,13 @@
             "height": 624
           },
           "firstSeen": 10.133,
-          "lastSeen": 11.167,
-          "occurrences": 2,
+          "lastSeen": 13.867,
+          "occurrences": 3,
           "heldMs": 0,
           "times": [
             10.133,
-            11.167
+            11.167,
+            13.867
           ]
         },
         {
@@ -773,6 +947,49 @@
           "code": "container_overflow",
           "severity": "info",
           "time": 13.867,
+          "selector": "#a-s4",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 0,
+            "top": -1020.24,
+            "right": 1080,
+            "bottom": 899.76,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 1020.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": -1020.24,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 13.867,
+          "lastSeen": 13.867,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            13.867
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 13.867,
           "selector": "#a-s6",
           "message": "Element extends outside a clipping layout container.",
           "rect": {
@@ -803,6 +1020,138 @@
             "y": 0,
             "width": 1080,
             "height": 1920
+          },
+          "firstSeen": 13.867,
+          "lastSeen": 13.867,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            13.867
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 13.867,
+          "selector": "#a-square",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 160,
+            "top": -550.24,
+            "right": 1039.97,
+            "bottom": 89.76,
+            "width": 879.97,
+            "height": 639.99
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 550.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 160,
+            "y": -550.24,
+            "width": 879.97,
+            "height": 639.99
+          },
+          "firstSeen": 13.867,
+          "lastSeen": 13.867,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            13.867
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 13.867,
+          "selector": "#a-photo-inner",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 100,
+            "top": -610.24,
+            "right": 980,
+            "bottom": 29.76,
+            "width": 880,
+            "height": 640
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 610.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 100,
+            "y": -610.24,
+            "width": 880,
+            "height": 640
+          },
+          "firstSeen": 13.867,
+          "lastSeen": 13.867,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            13.867
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 13.867,
+          "selector": "div.k-corners",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 86,
+            "top": -624.24,
+            "right": 994,
+            "bottom": 43.76,
+            "width": 908,
+            "height": 668
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 624.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 86,
+            "y": -624.24,
+            "width": 908,
+            "height": 668
           },
           "firstSeen": 13.867,
           "lastSeen": 13.867,
@@ -868,7 +1217,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 5,
+      "totalIssueCount": 9,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -900,8 +1249,8 @@
         15.133,
         15.733
       ],
-      "checked": 7,
-      "passed": 7
+      "checked": 9,
+      "passed": 9
     },
     "craft": {
       "ok": true,
@@ -927,11 +1276,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-00-at-10.1s.png",
-        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-01-at-11.2s.png",
-        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-02-at-13.9s.png",
-        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-03-at-15.1s.png",
-        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-04-at-15.7s.png"
+        ".hyperframes/artifacts/snapshots/94941309-b89b-4406-bbbf-6dd0f736be9b/frame-00-at-10.1s.png",
+        ".hyperframes/artifacts/snapshots/94941309-b89b-4406-bbbf-6dd0f736be9b/frame-01-at-11.2s.png",
+        ".hyperframes/artifacts/snapshots/94941309-b89b-4406-bbbf-6dd0f736be9b/frame-02-at-13.9s.png",
+        ".hyperframes/artifacts/snapshots/94941309-b89b-4406-bbbf-6dd0f736be9b/frame-03-at-15.1s.png",
+        ".hyperframes/artifacts/snapshots/94941309-b89b-4406-bbbf-6dd0f736be9b/frame-04-at-15.7s.png"
       ],
       "times": [
         10.133,
@@ -943,16 +1292,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "e0cd1aff-2a1b-4ae4-bf5e-078133b8e43c",
-      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/e0cd1aff-2a1b-4ae4-bf5e-078133b8e43c.json",
+      "id": "c17aa0ec-b32f-40b2-bb7c-e1880dc74b9e",
+      "revision": "328d932e-6571-4fa9-bee7-f909ec641145",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/c17aa0ec-b32f-40b2-bb7c-e1880dc74b9e.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -978,8 +1327,183 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 1,
+      "infoCount": 6,
       "findings": [
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 17.6,
+          "selector": "#a-qm1",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": 851.94,
+            "top": -397.74,
+            "right": 898.05,
+            "bottom": -272.74,
+            "width": 46.11,
+            "height": 125
+          },
+          "containerSelector": "#main",
+          "text": "?",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 397.74
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 851.94,
+            "y": -397.74,
+            "width": 46.11,
+            "height": 125
+          },
+          "firstSeen": 17.6,
+          "lastSeen": 17.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            17.6
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 17.6,
+          "selector": "#a-qm2",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": 931.94,
+            "top": -47.74,
+            "right": 978.05,
+            "bottom": 77.26,
+            "width": 46.11,
+            "height": 125
+          },
+          "containerSelector": "#main",
+          "text": "?",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 47.74
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 931.94,
+            "y": -47.74,
+            "width": 46.11,
+            "height": 125
+          },
+          "firstSeen": 17.6,
+          "lastSeen": 17.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            17.6
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 17.6,
+          "selector": "#a-qm3",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": 141.94,
+            "top": -107.74,
+            "right": 188.05,
+            "bottom": 17.26,
+            "width": 46.11,
+            "height": 125
+          },
+          "containerSelector": "#main",
+          "text": "?",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 107.74
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 141.94,
+            "y": -107.74,
+            "width": 46.11,
+            "height": 125
+          },
+          "firstSeen": 17.6,
+          "lastSeen": 17.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            17.6
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 17.6,
+          "selector": "#a-s6",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 0,
+            "top": -1020.24,
+            "right": 1080,
+            "bottom": 899.76,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 1020.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": -1020.24,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 17.6,
+          "lastSeen": 17.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            17.6
+          ]
+        },
         {
           "code": "container_overflow",
           "severity": "info",
@@ -1022,6 +1546,50 @@
           "times": [
             17.6
           ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 17.6,
+          "selector": "#a-clockblock",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 191.17,
+            "top": -419.07,
+            "right": 868.83,
+            "bottom": 258.6,
+            "width": 677.66,
+            "height": 677.66
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 419.07
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 191.17,
+            "y": -419.07,
+            "width": 677.66,
+            "height": 677.66
+          },
+          "firstSeen": 17.6,
+          "lastSeen": 17.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            17.6
+          ]
         }
       ],
       "duration": 21.533,
@@ -1035,7 +1603,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 1,
+      "totalIssueCount": 6,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -1067,8 +1635,8 @@
         19.467,
         21.5
       ],
-      "checked": 8,
-      "passed": 8
+      "checked": 12,
+      "passed": 12
     },
     "craft": {
       "ok": true,
@@ -1094,11 +1662,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-00-at-16.2s.png",
-        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-01-at-17.6s.png",
-        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-02-at-18.3s.png",
-        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-03-at-19.5s.png",
-        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-04-at-21.5s.png"
+        ".hyperframes/artifacts/snapshots/89f9f1c7-3013-4c25-9184-0d78caf2d242/frame-00-at-16.2s.png",
+        ".hyperframes/artifacts/snapshots/89f9f1c7-3013-4c25-9184-0d78caf2d242/frame-01-at-17.6s.png",
+        ".hyperframes/artifacts/snapshots/89f9f1c7-3013-4c25-9184-0d78caf2d242/frame-02-at-18.3s.png",
+        ".hyperframes/artifacts/snapshots/89f9f1c7-3013-4c25-9184-0d78caf2d242/frame-03-at-19.5s.png",
+        ".hyperframes/artifacts/snapshots/89f9f1c7-3013-4c25-9184-0d78caf2d242/frame-04-at-21.5s.png"
       ],
       "times": [
         16.167,
@@ -1110,16 +1678,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "ccd3290e-79fb-42ce-af26-ff0a429de8d9",
-      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/ccd3290e-79fb-42ce-af26-ff0a429de8d9.json",
+      "id": "cdbeabc9-694f-4aa5-a2b0-9d6dc6ee7cf5",
+      "revision": "328d932e-6571-4fa9-bee7-f909ec641145",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/cdbeabc9-694f-4aa5-a2b0-9d6dc6ee7cf5.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   }
 ]

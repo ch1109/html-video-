@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-004856-b35b",
+  "runId": "RUN-20261206-044958-7f77",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-B/checks/hf-check.json",
     "projects/PROJECT-S1-REPRO-B/checks/hf-check-steady.json",
@@ -11,18 +11,42 @@
     {
       "code": "escaped_container",
       "severity": "warning",
-      "location": "#b-s1 @ 7.8s",
+      "location": "#b-s2 @ 7.8s",
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
     },
     {
-      "code": "escaped_container",
+      "code": "container_overflow",
       "severity": "warning",
-      "location": "#b-s2 @ 7.8s",
-      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "location": "#b-s2 @ 12.449s",
+      "message": "Element extends outside a clipping layout container.",
       "retryable": false,
       "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#b-s3 @ 12.449s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#b-adv1 > b:nth-of-type(1) > em:nth-of-type(1) @ 12.641s",
+      "message": "The film's last line \"1\" (1 word) is on screen 1.36 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#b-adv2 > b:nth-of-type(1) > em:nth-of-type(1) @ 12.805s",
+      "message": "The film's last line \"2\" (1 word) is on screen 1.20 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
     }
   ],
   "checks": [
@@ -51,7 +75,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 2,
+        "warnings": 3,
         "escalated": 0
       },
       "detail": null
@@ -81,7 +105,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 0,
+        "warnings": 2,
         "escalated": 0
       },
       "detail": null
@@ -102,19 +126,21 @@
       "value": {
         "sampleTimes": [
           0.833,
-          3.167,
+          2.633,
           4.267,
           5.433,
           6.567,
           7.567,
           8.567,
-          9.233,
           9.533,
           10.067,
+          10.767,
+          12.667,
+          12.833,
           13.967
         ],
-        "checked": 29,
-        "passed": 29,
+        "checked": 32,
+        "passed": 32,
         "warnings": 0,
         "errors": 0
       },
@@ -128,9 +154,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:33eec915adb77ccd86f5051b4d7a0ab092a4bb6ccf60b41a3e09a5371a9b9c03",
-    "snapshots": 16,
-    "durationMs": 28841
+    "fingerprint": "sha256:1c2977f4804af0ffe231e19e367f924278dc66614adac0321d529092f04649c2",
+    "snapshots": 18,
+    "durationMs": 24950
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

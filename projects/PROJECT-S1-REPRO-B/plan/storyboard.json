@@ -68,11 +68,11 @@
                 }
               ],
               "anchor": {
-                "token": 15,
+                "token": 13,
                 "edge": "start",
-                "text": "需"
+                "text": "游"
               },
-              "frame": 96
+              "frame": 80
             },
             {
               "name": "b-pad",
@@ -147,11 +147,11 @@
             {
               "name": "b-novel",
               "anchor": {
-                "token": 49,
+                "token": 51,
                 "edge": "start",
-                "text": "小"
+                "text": "都"
               },
-              "frame": 278
+              "frame": 287
             },
             {
               "name": "b-game",
@@ -163,20 +163,20 @@
                 }
               ],
               "anchor": {
-                "token": 51,
-                "edge": "start",
-                "text": "都"
-              },
-              "frame": 287
-            },
-            {
-              "name": "b-arcade",
-              "anchor": {
                 "token": 53,
                 "edge": "start",
                 "text": "要"
               },
               "frame": 303
+            },
+            {
+              "name": "b-arcade",
+              "anchor": {
+                "token": 58,
+                "edge": "start",
+                "text": "难"
+              },
+              "frame": 324
             }
           ],
           "startAnchor": {
@@ -185,8 +185,42 @@
             "text": "游"
           },
           "startFrame": 219,
+          "endFrameExclusive": 373,
+          "scriptText": "游戏等待的时间，比视频、小说都久，要客观认识难度。结束时，创始人"
+        },
+        {
+          "shotId": "S003",
+          "purpose": "收束到下一话题：两条建议用两块编号色块承接",
+          "visualMethod": "整屏左甩 + 编号色块（原片段尾 33.9 s 左移；新画面内容为复刻设计，原片下一镜头不在本段）",
+          "displayText": "1｜2",
+          "cues": [
+            {
+              "name": "b-adv1",
+              "anchor": {
+                "token": 68,
+                "edge": "start",
+                "text": "两"
+              },
+              "frame": 381
+            },
+            {
+              "name": "b-adv2",
+              "anchor": {
+                "token": 69,
+                "edge": "start",
+                "text": "条"
+              },
+              "frame": 386
+            }
+          ],
+          "startAnchor": {
+            "token": 66,
+            "edge": "start",
+            "text": "给"
+          },
+          "startFrame": 373,
           "endFrameExclusive": 420,
-          "scriptText": "游戏等待的时间，比视频、小说都久，要客观认识难度。结束时，创始人给了两条建议。"
+          "scriptText": "给了两条建议。"
         }
       ]
     }

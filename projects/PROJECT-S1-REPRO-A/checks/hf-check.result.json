@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-004533-4e1a",
+  "runId": "RUN-20261206-044557-2c6c",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-A/checks/hf-check.json",
     "projects/PROJECT-S1-REPRO-A/checks/hf-check-steady.json",
@@ -11,7 +11,7 @@
     {
       "code": "escaped_container",
       "severity": "warning",
-      "location": "#a-s2 @ 2.533s",
+      "location": "#a-s2 @ 2.599s",
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
@@ -27,31 +27,39 @@
     {
       "code": "escaped_container",
       "severity": "warning",
-      "location": "#a-s3 @ 5.883s",
+      "location": "#a-s3 @ 5.933s",
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "panel_out_of_canvas",
+      "severity": "warning",
+      "location": "div.k-card-deep @ 6.049s",
+      "message": "Painted panel extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#a-badge-card @ 6.049s",
+      "message": "Text extends outside the composition canvas.",
       "retryable": false,
       "section": "layout"
     },
     {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#a-s3 @ 5.981s",
+      "location": "#a-s3 @ 6.049s",
       "message": "Element extends outside a clipping layout container.",
       "retryable": false,
       "section": "layout"
     },
     {
-      "code": "escaped_container",
-      "severity": "warning",
-      "location": "#a-s4 @ 8.942s",
-      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
-      "retryable": false,
-      "section": "layout"
-    },
-    {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#a-s4 @ 8.983s",
+      "location": "#a-s4 @ 9.381s",
       "message": "Element extends outside a clipping layout container.",
       "retryable": false,
       "section": "layout"
@@ -59,7 +67,7 @@
     {
       "code": "panel_out_of_canvas",
       "severity": "warning",
-      "location": "#a-square @ 9s",
+      "location": "#a-square @ 9.381s",
       "message": "Painted panel extends outside the composition canvas.",
       "retryable": false,
       "section": "layout"
@@ -75,64 +83,80 @@
     {
       "code": "escaped_container",
       "severity": "warning",
-      "location": "#a-s7 @ 17.483s",
+      "location": "#a-photo @ 9.67s",
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
     },
     {
-      "code": "rotation_pivot_drift",
+      "code": "escaped_container",
       "severity": "warning",
-      "location": "#a-clk-hour @ 17.533s",
-      "message": "Rotating element's bounding-box center drifts 1714px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-      "retryable": false,
-      "section": "layout"
-    },
-    {
-      "code": "rotation_pivot_drift",
-      "severity": "warning",
-      "location": "#a-clk-minute @ 17.533s",
-      "message": "Rotating element's bounding-box center drifts 1714px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "location": "#a-s4 @ 13.9s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
     },
     {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#a-s7 @ 17.944s",
+      "location": "#a-s6 @ 13.9s",
       "message": "Element extends outside a clipping layout container.",
       "retryable": false,
       "section": "layout"
     },
     {
-      "code": "rotation_pivot_drift",
+      "code": "panel_out_of_canvas",
       "severity": "warning",
-      "location": "#a-gears > svg:nth-of-type(1) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "location": "#a-clockblock @ 13.9s",
+      "message": "Painted panel extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s7 @ 17.649s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#a-qm5 @ 17.649s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#a-s6 @ 17.649s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "panel_out_of_canvas",
+      "severity": "warning",
+      "location": "#a-q-block @ 17.649s",
+      "message": "Painted panel extends outside the composition canvas.",
       "retryable": false,
       "section": "layout"
     },
     {
       "code": "rotation_pivot_drift",
       "severity": "warning",
-      "location": "#a-gears > svg:nth-of-type(2) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "location": "#a-clk-hour @ 17.664s",
+      "message": "Rotating element's bounding-box center drifts 1733px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
       "retryable": false,
       "section": "layout"
     },
     {
       "code": "rotation_pivot_drift",
       "severity": "warning",
-      "location": "#a-gears > svg:nth-of-type(3) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-      "retryable": false,
-      "section": "layout"
-    },
-    {
-      "code": "rotation_pivot_drift",
-      "severity": "warning",
-      "location": "#a-gears > svg:nth-of-type(4) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "location": "#a-clk-minute @ 17.664s",
+      "message": "Rotating element's bounding-box center drifts 1733px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
       "retryable": false,
       "section": "layout"
     }
@@ -163,7 +187,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 16,
+        "warnings": 19,
         "escalated": 0
       },
       "detail": null
@@ -219,8 +243,8 @@
           4.1,
           5.033,
           6,
+          7.8,
           8.3,
-          8.467,
           8.967,
           9.767,
           10.133,
@@ -234,8 +258,8 @@
           19.467,
           21.5
         ],
-        "checked": 34,
-        "passed": 34,
+        "checked": 43,
+        "passed": 43,
         "warnings": 0,
         "errors": 0
       },
@@ -249,9 +273,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:017228777701f1d23fd25eb8c87bd7cb59a7aebf62559cc07795fd0ca34d5d3d",
+    "fingerprint": "sha256:44df15f629f65e83d98aba2e2a30b4121e20b7c95ec43bef14a8b79aa6cedc03",
     "snapshots": 25,
-    "durationMs": 35567
+    "durationMs": 35601
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

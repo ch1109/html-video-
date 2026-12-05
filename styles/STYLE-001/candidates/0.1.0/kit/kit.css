@@ -102,26 +102,16 @@
   position: absolute;
   inset: -14px;
   pointer-events: none;
-}
-.k-corners::before,
-.k-corners::after {
-  content: "";
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  border: 0 solid var(--color-ink);
-}
-.k-corners::before {
-  left: 0;
-  top: 0;
-  border-left-width: 3px;
-  border-top-width: 3px;
-}
-.k-corners::after {
-  right: 0;
-  bottom: 0;
-  border-right-width: 3px;
-  border-bottom-width: 3px;
+  --k-c: linear-gradient(var(--color-ink), var(--color-ink));
+  background:
+    var(--k-c) left top / 34px 3px no-repeat,
+    var(--k-c) left top / 3px 34px no-repeat,
+    var(--k-c) right top / 34px 3px no-repeat,
+    var(--k-c) right top / 3px 34px no-repeat,
+    var(--k-c) left bottom / 34px 3px no-repeat,
+    var(--k-c) left bottom / 3px 34px no-repeat,
+    var(--k-c) right bottom / 34px 3px no-repeat,
+    var(--k-c) right bottom / 3px 34px no-repeat;
 }
 
 /* ---------- 气泡（引语、问句）：原片问句气泡字高约 64 px（复刻 A 段对照 19.4 s），用 tag 档 ---------- */

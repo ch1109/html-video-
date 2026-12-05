@@ -46,9 +46,9 @@
       top: 290px;
     }
     #b-base {
-      left: 130px;
+      left: 100px;
       top: 1210px;
-      width: 870px;
+      width: 770px;
       height: 80px;
       background: var(--color-cobalt);
       transform-origin: 0 50%;
@@ -57,30 +57,31 @@
       position: absolute;
       bottom: 710px;
     }
+    /* 纸堆排得更紧、底座只占左侧约 3/4（S1 Reviewer 对照 pairs@11.17） */
     #b-stack-video {
-      left: 160px;
+      left: 130px;
     }
     #b-stack-novel {
-      left: 420px;
+      left: 370px;
     }
     #b-stack-game {
-      left: 690px;
+      left: 610px;
     }
     /* 街机底边落在游戏纸堆顶面（扣除两者 SVG 内留白约 37 px） */
     #b-arcade {
-      left: 708px;
+      left: 628px;
       top: 233px;
     }
     #b-tag-video {
-      left: 190px;
+      left: 160px;
       top: 1100px;
     }
     #b-tag-novel {
-      left: 450px;
+      left: 400px;
       top: 1050px;
     }
     #b-tag-game {
-      left: 720px;
+      left: 640px;
       top: 1000px;
     }
     #b-calendar {
@@ -90,6 +91,43 @@
     #b-watch2 {
       left: 840px;
       top: 1600px;
+    }
+    /* S003 两条建议：两块钴蓝编号块 + 深色错位层（GEN-003 色块语法） */
+    .b-adv {
+      position: absolute;
+      top: 620px;
+      width: 330px;
+      height: 330px;
+    }
+    .b-adv i {
+      position: absolute;
+      inset: 0;
+      background: var(--color-cobaltDeep);
+      transform: translate(26px, 26px);
+    }
+    .b-adv b {
+      position: absolute;
+      inset: 0;
+      background: var(--color-cobalt);
+      color: var(--color-white);
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .b-adv em {
+      font-style: normal;
+    }
+    #b-adv1 {
+      left: 150px;
+    }
+    #b-adv2 {
+      left: 570px;
+    }
+    #b-desk {
+      left: 0;
+      top: 1560px;
     }
   </style>
   <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
@@ -118,6 +156,12 @@
         <div id="b-calendar" class="k-abs"></div>
         <div id="b-watch2" class="k-abs"></div>
       </div>
+      <!-- S003 两条建议 -->
+      <div id="b-s3" class="k-state">
+        <div id="b-adv1" class="b-adv"><i></i><b><em>1</em></b></div>
+        <div id="b-adv2" class="b-adv"><i></i><b><em>2</em></b></div>
+        <div id="b-desk" class="k-abs"></div>
+      </div>
       <img class="k-grain" src="kit/grain.png" alt="" />
     </div>
   </div>
@@ -143,10 +187,12 @@
         put("b-arcade", art.arcade(190, 363).replace("<svg", '<svg style="position:relative"'));
         put("b-calendar", art.calendar(460, 372));
         put("b-watch2", art.stopwatch(200, 217));
+        put("b-desk", art.documents(300, 363));
 
         const tl = gsap.timeline({ paused: true });
         const s1 = shot("S001");
         const s2 = shot("S002");
+        const s3 = shot("S003");
 
         // ---------- S001 沙漏：蓝沙自上泄下，右侧蓝柱等速变矮（GEN-004「量要能看见」） ----------
         show(tl, "#b-s1", 0);
@@ -181,6 +227,15 @@
         rise("#b-stack-game", cue("b-game") - LEAD, D.reveal * 1.4);
         reveal(tl, $("b-tag-game"), cue("b-game") + 0.3);
         enter(tl, "#b-arcade", cue("b-arcade") - LEAD, "down", D.swap);
+
+        // ---------- S003 「两条建议」：整屏左甩（原片段尾 33.9 s 整屏左移），两块编号色块依次弹出 ----------
+        whip(tl, $("b-s2"), $("b-s3"), s3.start - LEAD, "left");
+        ["#b-adv1", "#b-adv2"].forEach((id, i) => {
+          const t = (i ? cue("b-adv2") : cue("b-adv1")) - LEAD;
+          tl.fromTo(id + " em", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: D.block, ease: E.enter }, t);
+          tl.fromTo(id + " i", { x: -26, y: -26 }, { x: 0, y: 0, duration: D.block, ease: E.enter }, t + D.overlap);
+        });
+        enter(tl, "#b-desk", s3.start, "up", D.swap);
 
         window.__timelines["sc01"] = tl;
       }

@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-004935-1bb4",
+  "runId": "RUN-20261206-045032-3499",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-B/checks/output.json"
   ],
@@ -80,17 +80,23 @@
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 359,
-        "endFrame": 402,
-        "sec": 1.467
+        "startFrame": 335,
+        "endFrame": 362,
+        "sec": 0.933
       },
-      "detail": "最长画面静止段（排除颗粒）；> 2.5s 需确认是否有意落版"
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "pass",
+      "value": [],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
     }
   ],
   "metrics": {
-    "sha256": "5c619cd03d601889daae1e7912c9bc5c265baa3f03904896f6baba8c21d132c0",
+    "sha256": "32d99d98b872d557417152ad0a8d020e019e0217ee71791fdaf8f13ad404668a",
     "frames": 420,
-    "durationMs": 1043
+    "durationMs": 1527
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

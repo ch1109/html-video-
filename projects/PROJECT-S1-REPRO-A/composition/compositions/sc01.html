@@ -133,12 +133,18 @@
       bottom: -40px;
     }
     #a-founder-label {
-      left: 230px;
-      top: 1000px;
+      left: 160px;
+      top: 1086px;
     }
     #a-rich-tag {
-      left: 260px;
-      top: 1196px;
+      left: 160px;
+      top: 1222px;
+    }
+    #a-photo-dots {
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      height: 220px;
     }
     #a-bars {
       left: 600px;
@@ -199,23 +205,23 @@
     }
     /* S007 问题 */
     #a-q-block {
-      left: 640px;
+      left: 540px;
       top: 820px;
       width: 440px;
       height: 520px;
       background: var(--color-cobalt);
     }
     #a-q-person {
-      left: 520px;
+      left: 400px;
       top: 620px;
     }
     #a-q1 {
-      left: 100px;
-      top: 600px;
+      left: 72px;
+      top: 560px;
     }
     #a-q2 {
-      left: 100px;
-      top: 880px;
+      left: 72px;
+      top: 860px;
     }
     #a-gears {
       left: 0;
@@ -271,7 +277,7 @@
       <div id="a-s4" class="k-state">
         <div id="a-square" class="k-abs"></div>
         <div id="a-photo" class="k-abs">
-          <div id="a-photo-inner"></div>
+          <div id="a-photo-inner"><div id="a-photo-dots" class="k-dots"></div></div>
           <div class="k-corners"></div>
         </div>
         <div id="a-founder-label" class="k-lbl">大厂创始人</div>
@@ -325,7 +331,7 @@
         put("a-ship", art.ship(1100, 300));
         put("a-docs", art.documents(400, 484));
         put("a-briefcase3", art.briefcase(440, 330));
-        put("a-photo-inner", art.person(480, 624, "gesture"));
+        $("a-photo-inner").insertAdjacentHTML("beforeend", art.person(480, 624, "gesture"));
         put("a-trophy", art.trophy(240, 300));
         put("a-papers", art.newspapers(440, 288));
         put("a-clock", art.clock(640, "a-clk"));
@@ -366,12 +372,13 @@
         whip(tl, $("a-s2"), $("a-s3"), at("a-badge"));
         reveal(tl, $("a-refuse"), cue("a-refuse"));
         enter(tl, "#a-docs", at("a-refuse"), "left", D.swap);
-        // 原片 X 两笔画完后约 0.1 s 即整屏上甩（process/a-bluesq f181–f183）
+        // 原片在「他拒绝了」时标签与 X 已完整在屏（process/a-bluesq f0），之后才整屏上甩：
+        // 标签在「回去」揭示、X 在「他拒绝了」起笔，转场推到口播说完之后，二者都留出可读时间
         draw(tl, $("a-x1"), cue("a-cross"), 0.14, E.enter);
         draw(tl, $("a-x2"), cue("a-cross") + 0.1, 0.14, E.enter);
 
         // ---------- S004 钴蓝方块右滑入（实测 0.565 s power1.out）；奖杯与报纸入底部静物带 ----------
-        whip(tl, $("a-s3"), $("a-s4"), cue("a-square") - 0.1);
+        whip(tl, $("a-s3"), $("a-s4"), cue("a-square") + 0.15);
         hide(tl, "#a-photo", 0);
         hide(tl, "#a-founder-label", 0);
         enter(tl, "#a-trophy", at("a-square") + 0.25, "right", D.swap);
@@ -409,7 +416,7 @@
         reveal(tl, $("a-q1"), cue("a-q1"));
         reveal(tl, $("a-q2"), cue("a-q2"));
         enter(tl, "#a-gears", at("a-asker") + 0.3, "up", D.swap);
-        tl.fromTo("#a-gears svg", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: (i) => (i % 2 ? -50 : 50), transformOrigin: "50% 50%", duration: 3.6, ease: "none" }, at("a-asker") + 0.3);
+        tl.fromTo("#a-gears svg", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: (i) => (i % 2 ? -24 : 24), transformOrigin: "50% 50%", duration: D.swap, ease: E.enter }, at("a-asker") + 0.3);
 
         window.__timelines["sc01"] = tl;
       }

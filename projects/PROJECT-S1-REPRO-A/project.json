@@ -125,6 +125,38 @@
         "log": "checks/render-v003.log"
       },
       "changes": "A 段 v3：人物卡在「他创业后」甩出、提问者在「问得很细」入画、问句气泡放大到 tag 档",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "55f0de732c99904db4427887677d861237f1ee5a16a54034401233a7f5db3286",
+      "compositionFingerprint": "sha256:48fc80231386dc79394756cf4dff55c401fdf6af279546dd11ba84491658aed7",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 10.4,
+        "wallSec": 11.53,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "S1 复核修正：拒绝了与 X 可读时长、照片框四角与标签下置、结尾人物完整入画、齿轮落定静止、剪影手臂",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "9759a26e5e315b251728c42a6d1369d3467665a5ab1a3e63ec64d0e64149c4d8",
+      "compositionFingerprint": "sha256:44df15f629f65e83d98aba2e2a30b4121e20b7c95ec43bef14a8b79aa6cedc03",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 10.4,
+        "wallSec": 11.45,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "kit 转场重叠按可见内容计，消除转场空帧",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -200,6 +232,58 @@
       "status": "rendered",
       "at": "2026-12-06T00:46:20",
       "runId": "RUN-20261206-004620-123f"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:44:02",
+      "runId": "RUN-20261206-044402-c774",
+      "note": "T7.2 Reviewer 复核问题修正"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:44:02",
+      "runId": "RUN-20261206-044402-905c"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:44:51",
+      "runId": "RUN-20261206-044451-8c22"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:44:51",
+      "runId": "RUN-20261206-044451-f1d6"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:45:02",
+      "runId": "RUN-20261206-044502-3dd2"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:45:44",
+      "runId": "RUN-20261206-044544-13fd",
+      "note": "转场空帧修正"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:45:44",
+      "runId": "RUN-20261206-044544-7b04"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:46:32",
+      "runId": "RUN-20261206-044632-f23d"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:46:32",
+      "runId": "RUN-20261206-044632-fb85"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:46:44",
+      "runId": "RUN-20261206-044644-99c6"
     }
   ]
 }

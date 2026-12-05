@@ -27,7 +27,7 @@
       "duration": 14,
       "samples": [
         0.833,
-        3.167,
+        2.633,
         4.267,
         5.433,
         6.567
@@ -62,7 +62,7 @@
       "enabled": true,
       "samples": [
         0.833,
-        3.167,
+        2.633,
         4.267,
         5.433,
         6.567
@@ -73,9 +73,162 @@
     "craft": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 2,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "The film's last line \"1\" (1 word) is on screen 1.36 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "text": "1",
+          "selector": "#b-adv1 > b:nth-of-type(1) > em:nth-of-type(1)",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 299.07,
+            "y": 708.56,
+            "width": 64.42000000000002,
+            "height": 152.88
+          },
+          "time": 12.641,
+          "words": 1,
+          "seconds": 1.363,
+          "floorSeconds": 2,
+          "measured": [
+            {
+              "time": 12.375,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.625,
+              "opacity": 0.44,
+              "heightPx": 81
+            },
+            {
+              "time": 12.75,
+              "opacity": 0.83,
+              "heightPx": 153
+            },
+            {
+              "time": 12.875,
+              "opacity": 0.99,
+              "heightPx": 184
+            },
+            {
+              "time": 13,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.125,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.5,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.625,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.75,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.875,
+              "opacity": 1,
+              "heightPx": 185
+            }
+          ]
+        },
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "The film's last line \"2\" (1 word) is on screen 1.20 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "text": "2",
+          "selector": "#b-adv2 > b:nth-of-type(1) > em:nth-of-type(1)",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 705.76,
+            "y": 715.63,
+            "width": 58.460000000000036,
+            "height": 138.75
+          },
+          "time": 12.805,
+          "words": 1,
+          "seconds": 1.199,
+          "floorSeconds": 2,
+          "measured": [
+            {
+              "time": 12.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.625,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.75,
+              "opacity": 0.31,
+              "heightPx": 57
+            },
+            {
+              "time": 12.875,
+              "opacity": 0.75,
+              "heightPx": 139
+            },
+            {
+              "time": 13,
+              "opacity": 0.97,
+              "heightPx": 180
+            },
+            {
+              "time": 13.125,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.25,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.5,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.625,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.75,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.875,
+              "opacity": 1,
+              "heightPx": 185
+            }
+          ]
+        }
+      ],
       "enabled": true,
       "step": 0.125,
       "samples": 112
@@ -94,15 +247,15 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-00-at-0.8s.png",
-        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-01-at-3.2s.png",
-        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-02-at-4.3s.png",
-        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-03-at-5.4s.png",
-        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-04-at-6.6s.png"
+        ".hyperframes/artifacts/snapshots/d58bc6c1-361d-4857-a27f-3bbd8ffcb70e/frame-00-at-0.8s.png",
+        ".hyperframes/artifacts/snapshots/d58bc6c1-361d-4857-a27f-3bbd8ffcb70e/frame-01-at-2.6s.png",
+        ".hyperframes/artifacts/snapshots/d58bc6c1-361d-4857-a27f-3bbd8ffcb70e/frame-02-at-4.3s.png",
+        ".hyperframes/artifacts/snapshots/d58bc6c1-361d-4857-a27f-3bbd8ffcb70e/frame-03-at-5.4s.png",
+        ".hyperframes/artifacts/snapshots/d58bc6c1-361d-4857-a27f-3bbd8ffcb70e/frame-04-at-6.6s.png"
       ],
       "times": [
         0.833,
-        3.167,
+        2.633,
         4.267,
         5.433,
         6.567
@@ -110,16 +263,292 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "7e71af93-20a9-4dfe-a79b-eb9dc1f137ff",
-      "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/7e71af93-20a9-4dfe-a79b-eb9dc1f137ff.json",
+      "id": "08f254f2-a328-4f43-8a14-300428cbb4b8",
+      "revision": "c34f29c3-c50f-416b-9464-a5430ea9fec7",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/08f254f2-a328-4f43-8a14-300428cbb4b8.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 14,
+      "samples": [
+        7.567,
+        8.567,
+        9.533,
+        10.067,
+        10.767
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/index.motion.json",
+      "samples": 281
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        7.567,
+        8.567,
+        9.533,
+        10.067,
+        10.767
+      ],
+      "checked": 17,
+      "passed": 17
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 2,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "The film's last line \"1\" (1 word) is on screen 1.36 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "text": "1",
+          "selector": "#b-adv1 > b:nth-of-type(1) > em:nth-of-type(1)",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 299.07,
+            "y": 708.56,
+            "width": 64.42000000000002,
+            "height": 152.88
+          },
+          "time": 12.641,
+          "words": 1,
+          "seconds": 1.363,
+          "floorSeconds": 2,
+          "measured": [
+            {
+              "time": 12.375,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.625,
+              "opacity": 0.44,
+              "heightPx": 81
+            },
+            {
+              "time": 12.75,
+              "opacity": 0.83,
+              "heightPx": 153
+            },
+            {
+              "time": 12.875,
+              "opacity": 0.99,
+              "heightPx": 184
+            },
+            {
+              "time": 13,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.125,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.5,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.625,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.75,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.875,
+              "opacity": 1,
+              "heightPx": 185
+            }
+          ]
+        },
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "The film's last line \"2\" (1 word) is on screen 1.20 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "text": "2",
+          "selector": "#b-adv2 > b:nth-of-type(1) > em:nth-of-type(1)",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 705.76,
+            "y": 715.63,
+            "width": 58.460000000000036,
+            "height": 138.75
+          },
+          "time": 12.805,
+          "words": 1,
+          "seconds": 1.199,
+          "floorSeconds": 2,
+          "measured": [
+            {
+              "time": 12.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.625,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.75,
+              "opacity": 0.31,
+              "heightPx": 57
+            },
+            {
+              "time": 12.875,
+              "opacity": 0.75,
+              "heightPx": 139
+            },
+            {
+              "time": 13,
+              "opacity": 0.97,
+              "heightPx": 180
+            },
+            {
+              "time": 13.125,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.25,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.5,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.625,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.75,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.875,
+              "opacity": 1,
+              "heightPx": 185
+            }
+          ]
+        }
+      ],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 112
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/677c4257-ab21-4f0b-8f60-e87f01e48e4e/frame-00-at-7.6s.png",
+        ".hyperframes/artifacts/snapshots/677c4257-ab21-4f0b-8f60-e87f01e48e4e/frame-01-at-8.6s.png",
+        ".hyperframes/artifacts/snapshots/677c4257-ab21-4f0b-8f60-e87f01e48e4e/frame-02-at-9.5s.png",
+        ".hyperframes/artifacts/snapshots/677c4257-ab21-4f0b-8f60-e87f01e48e4e/frame-03-at-10.1s.png",
+        ".hyperframes/artifacts/snapshots/677c4257-ab21-4f0b-8f60-e87f01e48e4e/frame-04-at-10.8s.png"
+      ],
+      "times": [
+        7.567,
+        8.567,
+        9.533,
+        10.067,
+        10.767
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "fab426af-427f-476a-8b3d-19f2c321179d",
+      "revision": "c34f29c3-c50f-416b-9464-a5430ea9fec7",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/fab426af-427f-476a-8b3d-19f2c321179d.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -150,13 +579,13 @@
         {
           "code": "container_overflow",
           "severity": "info",
-          "time": 7.567,
-          "selector": "#b-s1",
+          "time": 12.667,
+          "selector": "#b-s3",
           "message": "Element extends outside a clipping layout container.",
           "rect": {
-            "left": 28.14,
+            "left": 62.09,
             "top": 0,
-            "right": 1108.14,
+            "right": 1142.09,
             "bottom": 1920,
             "width": 1080,
             "height": 1920
@@ -172,32 +601,30 @@
             "height": 1920
           },
           "overflow": {
-            "right": 28.14
+            "right": 62.09
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 28.14,
+            "x": 62.09,
             "y": 0,
             "width": 1080,
             "height": 1920
           },
-          "firstSeen": 7.567,
-          "lastSeen": 7.567,
+          "firstSeen": 12.667,
+          "lastSeen": 12.667,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            7.567
+            12.667
           ]
         }
       ],
       "duration": 14,
       "samples": [
-        7.567,
-        8.567,
-        9.233,
-        9.533,
-        10.067
+        12.667,
+        12.833,
+        13.967
       ],
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
@@ -228,21 +655,172 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        7.567,
-        8.567,
-        9.233,
-        9.533,
-        10.067
+        12.667,
+        12.833,
+        13.967
       ],
-      "checked": 17,
-      "passed": 17
+      "checked": 7,
+      "passed": 7
     },
     "craft": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 2,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "The film's last line \"1\" (1 word) is on screen 1.36 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "text": "1",
+          "selector": "#b-adv1 > b:nth-of-type(1) > em:nth-of-type(1)",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 299.07,
+            "y": 708.56,
+            "width": 64.42000000000002,
+            "height": 152.88
+          },
+          "time": 12.641,
+          "words": 1,
+          "seconds": 1.363,
+          "floorSeconds": 2,
+          "measured": [
+            {
+              "time": 12.375,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.625,
+              "opacity": 0.44,
+              "heightPx": 81
+            },
+            {
+              "time": 12.75,
+              "opacity": 0.83,
+              "heightPx": 153
+            },
+            {
+              "time": 12.875,
+              "opacity": 0.99,
+              "heightPx": 184
+            },
+            {
+              "time": 13,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.125,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.5,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.625,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.75,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.875,
+              "opacity": 1,
+              "heightPx": 185
+            }
+          ]
+        },
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "The film's last line \"2\" (1 word) is on screen 1.20 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "text": "2",
+          "selector": "#b-adv2 > b:nth-of-type(1) > em:nth-of-type(1)",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 705.76,
+            "y": 715.63,
+            "width": 58.460000000000036,
+            "height": 138.75
+          },
+          "time": 12.805,
+          "words": 1,
+          "seconds": 1.199,
+          "floorSeconds": 2,
+          "measured": [
+            {
+              "time": 12.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.625,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 12.75,
+              "opacity": 0.31,
+              "heightPx": 57
+            },
+            {
+              "time": 12.875,
+              "opacity": 0.75,
+              "heightPx": 139
+            },
+            {
+              "time": 13,
+              "opacity": 0.97,
+              "heightPx": 180
+            },
+            {
+              "time": 13.125,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.25,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.5,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.625,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.75,
+              "opacity": 1,
+              "heightPx": 185
+            },
+            {
+              "time": 13.875,
+              "opacity": 1,
+              "heightPx": 185
+            }
+          ]
+        }
+      ],
       "enabled": true,
       "step": 0.125,
       "samples": 112
@@ -261,139 +839,28 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-00-at-7.6s.png",
-        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-01-at-8.6s.png",
-        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-02-at-9.2s.png",
-        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-03-at-9.5s.png",
-        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-04-at-10.1s.png"
+        ".hyperframes/artifacts/snapshots/f4164002-c163-4ee9-b7fc-c3a8e8a4c87a/frame-00-at-12.7s.png",
+        ".hyperframes/artifacts/snapshots/f4164002-c163-4ee9-b7fc-c3a8e8a4c87a/frame-01-at-12.8s.png",
+        ".hyperframes/artifacts/snapshots/f4164002-c163-4ee9-b7fc-c3a8e8a4c87a/frame-02-at-14.0s.png"
       ],
       "times": [
-        7.567,
-        8.567,
-        9.233,
-        9.533,
-        10.067
+        12.667,
+        12.833,
+        13.967
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "1add4f9e-7abf-46a4-9701-68d723436480",
-      "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/1add4f9e-7abf-46a4-9701-68d723436480.json",
+      "id": "1ec0c210-1b53-4c99-9d15-a939d4158499",
+      "revision": "c34f29c3-c50f-416b-9464-a5430ea9fec7",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/1ec0c210-1b53-4c99-9d15-a939d4158499.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
-    }
-  },
-  {
-    "ok": true,
-    "strict": false,
-    "browserSkipped": false,
-    "lint": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": [],
-      "filesScanned": 3
-    },
-    "runtime": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": []
-    },
-    "layout": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": [],
-      "duration": 14,
-      "samples": [
-        13.967
-      ],
-      "transitionSamples": [],
-      "transitionSamplesDropped": 0,
-      "tolerance": 2,
-      "totalIssueCount": 0,
-      "truncated": false,
-      "faceCheck": {
-        "ran": true,
-        "candidates": 0,
-        "faces": 0
-      }
-    },
-    "motion": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": [],
-      "enabled": true,
-      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/index.motion.json",
-      "samples": 281
-    },
-    "contrast": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": [],
-      "enabled": true,
-      "samples": [
-        13.967
-      ],
-      "checked": 4,
-      "passed": 4
-    },
-    "craft": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": [],
-      "enabled": true,
-      "step": 0.125,
-      "samples": 112
-    },
-    "audio": {
-      "ok": true,
-      "errorCount": 0,
-      "warningCount": 0,
-      "infoCount": 0,
-      "findings": []
-    },
-    "hdr": {
-      "autoPromotion": null,
-      "inspection": "available"
-    },
-    "snapshots": {
-      "enabled": true,
-      "files": [
-        ".hyperframes/artifacts/snapshots/d09ec876-d018-41db-8359-3cbf83cb7416/frame-00-at-14.0s.png"
-      ],
-      "times": [
-        13.967
-      ],
-      "findingFiles": []
-    },
-    "saved": {
-      "id": "f0f3db32-e25e-47cf-9bf7-aacafa19622b",
-      "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/f0f3db32-e25e-47cf-9bf7-aacafa19622b.json",
-      "attribution": "recorded-revision"
-    },
-    "_meta": {
-      "version": "0.10.15",
-      "latestVersion": "0.10.15",
-      "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   }
 ]

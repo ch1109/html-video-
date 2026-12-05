@@ -70,12 +70,13 @@
   }
 
   /* GEN-007 单画布连续更替。t = 新画面开始滑入的时刻（通常在关键词前 LEAD 秒）。
-     旧画面在 t 之前 (exit − overlap) 开始整体甩出，新画面滑入；两者重叠 overlap。
+     重叠按「画面上看得见」计：新画面从画外滑入，约走完 swap 的 23%（power1.out 位移约 40%）内容才露头，
+     旧画面的甩出要持续到那之后再 overlap 秒才结束，否则中间只剩底色（S1 Reviewer：A 17.53 s、B 7.87 s、C 2.03 s）。
      out：up（默认，上甩，新画面自右入）| left（左甩，新画面自右入）| right（右推，新画面自左入，原片 B 段 27.6–29.1 s） */
   const LEAD = 0.2;
   function whip(tl, outEl, inEl, t, out) {
     if (outEl) {
-      const t0 = t - D.exit + D.overlap;
+      const t0 = t + D.swap * 0.23 + D.overlap - D.exit;
       const to = out === "left" ? { x: -W * 1.05 } : out === "right" ? { x: W * 1.05 } : { y: -H * 0.9 };
       tl.to(outEl, { ...to, duration: D.exit, ease: E.exit }, t0);
       motionBlur(tl, outEl, t0, D.exit, out === "left" || out === "right" ? "h" : "v", "out");
