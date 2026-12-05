@@ -46,7 +46,9 @@ def timecodes(sb: dict) -> dict:
          "displayText": sh.get("displayText"),
          "cues": [{"name": c["name"], "frame": c["frame"], "anchorText": (c.get("anchor") or {}).get("text")}
                   for c in sh.get("cues", [])]}
-        for sc in sb["scenes"] for sh in sc["shots"]]}
+        for sc in sb["scenes"] for sh in sc["shots"]],
+        # 尾留声明属于可核验的设计约束（非自评），复核员据此判断尾部静帧是否有意
+        **{k: sb[k] for k in ("tailNote", "endHold") if k in sb}}
 
 
 def timing_summary(p: Path, sb: dict, ts: dict) -> dict:
@@ -63,14 +65,20 @@ def timing_summary(p: Path, sb: dict, ts: dict) -> dict:
             "issues": issues, "captions": timing["captions"]}
 
 
-def hf_coverage(report: dict | None) -> dict:
+def hf_coverage(report: dict | None, motion: dict | None = None, result: dict | None = None) -> dict:
     if not report:
         return {}
     c, m = report.get("contrast", {}), report.get("motion", {})
-    return {"contrast": {"standard": "WCAG AA：正文 4.5:1，大字 3:1", "elementsChecked": c.get("checked"),
-                         "passed": c.get("passed"), "sampleTimes": c.get("samples")},
+    warns = [f for f in c.get("findings", []) if f.get("severity") in ("warning", "error")]
+    steady = next((x.get("value") for x in (result or {}).get("checks", []) if x.get("name") == "contrast-steady"), None)
+    return {"contrast": {"standard": "WCAG AA：正文 4.5:1，大字 3:1",
+                         "auto": {"note": "hyperframes 自选 5 个时刻（多落在过渡帧，过渡态 warning 为瞬时）",
+                                  "sampleTimes": c.get("samples"), "checked": c.get("checked"),
+                                  "passed": c.get("passed"), "warnings": len(warns)},
+                         "steady": steady},
             "motion": {"assertionsFile": Path(m["specPath"]).name if m.get("specPath") else None,
-                       "seekSamples": m.get("samples"), "enabled": m.get("enabled")}}
+                       "seekSamples": m.get("samples"), "enabled": m.get("enabled"),
+                       "assertions": (motion or {}).get("assertions", [])}}
 
 
 def build(project: str | Path, out: Path | None = None, previous: str | None = None,
@@ -98,10 +106,13 @@ def build(project: str | Path, out: Path | None = None, previous: str | None = N
     output = _j(p / "checks/output.json")
     summary = {
         "video": {"path": str(video), "version": e["version"], "sha256": sha,
-                  "outputCheckedSameFile": (output or {}).get("metrics", {}).get("sha256") == sha},
+                  "outputCheckedSameFile": (output or {}).get("metrics", {}).get("sha256") == sha,
+                  "renderedFromFingerprint": e.get("compositionFingerprint")},
         "compositionFingerprint": composition_fingerprint(p / "composition"),
         "tokensLint": _brief(_j(p / "checks/tokens-lint.json")),
-        "hyperframesCheck": {**_brief(_j(p / "checks/hf-check.result.json")), "coverage": hf_coverage(_j(p / "checks/hf-check.json"))},
+        "hyperframesCheck": {**_brief(_j(p / "checks/hf-check.result.json")), "coverage": hf_coverage(
+            _j(p / "checks/hf-check.json"), motion=_j(p / "composition/index.motion.json"),
+            result=_j(p / "checks/hf-check.result.json"))},
         "mediaOutput": _brief(output),
         "alignment": _brief(_j(p / "checks/align/funasr.result.json")),
         "timing": timing_summary(p, sb, ts),
