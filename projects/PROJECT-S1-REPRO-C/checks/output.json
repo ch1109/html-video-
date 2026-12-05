@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-005334-54cf",
+  "runId": "RUN-20261206-005957-e795",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-C/checks/output.json"
   ],
@@ -23,7 +23,7 @@
       "name": "duration",
       "state": "pass",
       "value": {
-        "frames": 711
+        "frames": 710
       },
       "detail": "期望 710 帧（容差 1 帧）"
     },
@@ -66,7 +66,7 @@
       "state": "pass",
       "value": {
         "headSec": 0.103,
-        "tailSec": 0.982
+        "tailSec": 0.961
       },
       "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
     },
@@ -88,9 +88,9 @@
     }
   ],
   "metrics": {
-    "sha256": "9e00a6cde445a1e4ef5394ad6eba241d8d1f382bd9017133aa6d3472227b82b3",
-    "frames": 711,
-    "durationMs": 1470
+    "sha256": "cef9b2a25b15eb2f8fbdfb9784dfd3c8c4a59ee5611a3add557d8c881095477b",
+    "frames": 710,
+    "durationMs": 1504
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

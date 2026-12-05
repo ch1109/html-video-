@@ -188,3 +188,13 @@ def test_colon_breaks_caption_group():
     toks[3]["punct"] = "："
     caps = et.caption_groups({"fps": 30, "tokens": toks}, offset=0)
     assert [c["text"] for c in caps] == ["问得很细", "为什么"]
+
+
+def test_composition_duration_truncates_so_render_frame_count_matches():
+    # S1 C 段实测：710 帧写成 23.667 s（四舍五入）→ 710.01 帧，HyperFrames 向上取整渲出 711 帧
+    html = '<div data-duration="{}"></div>'
+    assert et.composition_duration_issue(html.format("23.666"), 710, 30) is None
+    bad = et.composition_duration_issue(html.format("23.667"), 710, 30)
+    assert bad and bad["code"] == "COMPOSITION_DURATION_MISMATCH"
+    assert et.composition_duration_issue(html.format("21.533"), 646, 30) is None
+    assert et.composition_duration_issue(html.format("14.0"), 420, 30) is None

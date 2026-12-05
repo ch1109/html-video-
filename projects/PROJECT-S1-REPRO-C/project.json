@@ -141,6 +141,22 @@
         "log": "checks/render-v004.log"
       },
       "changes": "C 段 v4：缩小后的指南针落在标签下方",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "cef9b2a25b15eb2f8fbdfb9784dfd3c8c4a59ee5611a3add557d8c881095477b",
+      "compositionFingerprint": "sha256:6888d464c4af39b9b49c74f7f7d879ad744531ac1ced07abf0d37af3e92ca8f4",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.1,
+        "wallSec": 13.28,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "C 段 v5：工程时长截断到 23.666 s，成片帧数与时间轴一致（710）",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -242,6 +258,32 @@
       "status": "rendered",
       "at": "2026-12-06T00:53:34",
       "runId": "RUN-20261206-005334-21ac"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T00:58:50",
+      "runId": "RUN-20261206-005850-ea41",
+      "note": "v004 成片 711 帧，比时间轴多 1 帧（data-duration 四舍五入进位）"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:58:50",
+      "runId": "RUN-20261206-005850-b390"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:59:43",
+      "runId": "RUN-20261206-005943-81b0"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:59:43",
+      "runId": "RUN-20261206-005943-c381"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:59:57",
+      "runId": "RUN-20261206-005957-7acd"
     }
   ]
 }

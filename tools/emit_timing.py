@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import logging
 import re
@@ -228,9 +229,10 @@ def caption_text_issue(captions: list[dict], script: str) -> dict | None:
 
 
 def composition_duration_issue(index_html: str, total_frames: int, fps: float) -> dict | None:
-    """index.html 中手写的 data-duration：根节点须等于时间轴总长，任何子轨不得超出。"""
+    """index.html 中手写的 data-duration：根节点须等于时间轴总长，任何子轨不得超出。
+    取 3 位小数时**截断**而非四舍五入：HyperFrames 渲染帧数向上取整，进位会多渲 1 帧（S1 C 段 23.667 s → 711 帧）。"""
     vals = [float(v) for v in re.findall(r'data-duration="([0-9.]+)"', index_html)]
-    want = round(total_frames / fps, 3)
+    want = math.floor(total_frames / fps * 1000 + 1e-6) / 1000
     if not vals:
         return None
     if abs(vals[0] - want) > 1e-3 or any(v > want + 1e-3 for v in vals):
