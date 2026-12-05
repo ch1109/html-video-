@@ -84,7 +84,8 @@
                 "token": 14,
                 "edge": "start",
                 "text": "五"
-              }
+              },
+              "contact": "dense"
             },
             {
               "name": "highlight-end",
@@ -97,7 +98,7 @@
             }
           ],
           "sfxCues": [],
-          "contactSamples": 6,
+          "contactSamples": 3,
           "status": "planned"
         },
         {
@@ -129,7 +130,8 @@
                   "selector": "#sc01-num5 .ar",
                   "slackSec": 0.5
                 }
-              ]
+              ],
+              "contact": "dense"
             },
             {
               "name": "tag-fund",
@@ -165,7 +167,7 @@
             }
           ],
           "sfxCues": [],
-          "contactSamples": 9,
+          "contactSamples": 3,
           "status": "planned"
         }
       ]

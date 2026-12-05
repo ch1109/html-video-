@@ -42,13 +42,27 @@ def timecode(frame: int, fps: float) -> str:
     return f"{whole // 60:02d}:{whole % 60:02d}:{ff:02d}"  # SMPTE MM:SS:FF
 
 
+DENSE_WINDOW_SEC, DENSE_SAMPLES = 1.0, 6
+
+
+def label_font_size(thumb_width: int) -> int:
+    return max(12, round(thumb_width / 14))
+
+
 def plan_samples(sb: dict) -> list[dict]:
+    """均匀采样 + 对标 contact=dense 的 cue 在其后 1 秒窗口内加密采样（转场/连续变形不能只看首尾帧）。"""
+    fps = float(sb.get("fps", 30))
+    step = max(1, round(DENSE_WINDOW_SEC * fps / DENSE_SAMPLES))
     plan = []
     for sc in sb.get("scenes", []):
         default = HIGH_SAMPLES if sc.get("intensity") == "high" else DEFAULT_SAMPLES
         for sh in sc.get("shots", []):
-            n = sh.get("contactSamples", default)
-            for f in sample_frames(sh["startFrame"], sh["endFrameExclusive"], n):
+            lo, hi = sh["startFrame"], sh["endFrameExclusive"]
+            frames = set(sample_frames(lo, hi, sh.get("contactSamples", default)))
+            for cue in sh.get("cues", []):
+                if cue.get("contact") == "dense":
+                    frames |= {min(cue["frame"] + k * step, hi - 1) for k in range(DENSE_SAMPLES)}
+            for f in sorted(x for x in frames if lo <= x < hi):
                 plan.append({"sceneId": sc.get("sceneId"), "shotId": sh.get("shotId"), "frame": f})
     return plan
 
@@ -57,8 +71,10 @@ def _extract(video: Path, frame: int, fps: float, label: str, width: int, out: P
     label_file = tmp / f"{out.stem}.txt"
     label_file.write_text(label, encoding="utf-8")
     font = f"fontfile='{LABEL_FONT}':" if LABEL_FONT.exists() else ""
-    vf = (f"scale={width}:-2,drawbox=x=0:y=ih-36:w=iw:h=36:color=black@0.65:t=fill,"
-          f"drawtext={font}textfile='{label_file}':fontcolor=white:fontsize=20:x=8:y=h-28")
+    fs = label_font_size(width)
+    bar = round(fs * 1.8)
+    vf = (f"scale={width}:-2,drawbox=x=0:y=ih-{bar}:w=iw:h={bar}:color=black@0.65:t=fill,"
+          f"drawtext={font}textfile='{label_file}':fontcolor=white:fontsize={fs}:x=6:y=h-{round(fs * 1.4)}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{frame / fps:.6f}", "-i", str(video),
                     "-frames:v", "1", "-vf", vf, str(out)], check=True)
 
@@ -81,7 +97,7 @@ def make(video: str | Path, storyboard: str | Path, out: str | Path, *, columns:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         for i, p in enumerate(plan):
-            label = f"{p['sceneId']}/{p['shotId']}  f{p['frame']}  {timecode(p['frame'], fps)}"
+            label = f"{p['shotId']} f{p['frame']} {timecode(p['frame'], fps)}"
             _extract(video, p["frame"], fps, label, thumb_width, tmp / f"f_{i:03d}.png", tmp)
         cols = min(columns, len(plan))
         rows = math.ceil(len(plan) / cols)

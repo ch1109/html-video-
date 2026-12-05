@@ -1,0 +1,75 @@
+{
+  "tool": "check_output",
+  "status": "needs-review",
+  "runId": "RUN-20261205-193724-8105",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/output.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1080x1920@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 375
+      },
+      "detail": "期望 375 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "needs-review",
+      "value": {
+        "I": -13.0,
+        "LRA": 3.2,
+        "TP": -1.5
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -1.5,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [
+        [
+          9.964167,
+          12.501333
+        ]
+      ],
+      "detail": "无中段长静音"
+    }
+  ],
+  "metrics": {
+    "frames": 375,
+    "durationMs": 460
+  },
+  "nextAction": "按失败项修复后重检"
+}

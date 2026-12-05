@@ -27,12 +27,13 @@
       "id": "AST-s0-voice-tts",
       "type": "audio",
       "path": "inputs/voice-tts.wav",
-      "sha256": "a0564ee1c19a4c40654a206b6dbd7b58a049e21af73474e6ae8efd07b48ad084",
+      "sha256": "f42a56d69503eb29fbb62e012c37474f8e106783c8543428bc5bc74ebd3667ee",
       "provider": "local-tts",
-      "source": "macOS say -v Tingting -r 165 + ffmpeg loudnorm I=-16:TP=-1.5",
+      "source": "macOS say -v Tingting -r 165 → 48k 立体声（双声道复制）+ 两遍 loudnorm I=-16:TP=-1.5",
       "license": "restricted",
       "licenseNote": "系统 TTS 占位，仅预览，不作正式配音",
-      "status": "verified"
+      "status": "verified",
+      "revision": "v2：按交付声道布局（立体声）归一，修正单声道上混 +3 LU（S0 发现）"
     }
   ]
 }

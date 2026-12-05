@@ -52,3 +52,26 @@ def test_frame_beyond_video_is_reported(tmp_path):
     res = mcs.make(video, sbp, tmp_path / "s.png")
     assert res.final_status() == "fail"
     assert res.issues[0]["code"] == "FRAME_BEYOND_VIDEO"
+
+
+def test_dense_cue_window_adds_transition_samples():
+    sb = {"fps": 30, "scenes": [{"sceneId": "SC-01", "shots": [
+        {"shotId": "S001", "startFrame": 0, "endFrameExclusive": 300, "contactSamples": 3,
+         "cues": [{"name": "x", "frame": 100, "contact": "dense"}, {"name": "y", "frame": 200}]}]}]}
+    frames = [p["frame"] for p in mcs.plan_samples(sb)]
+    assert frames == sorted(frames)
+    assert {100, 105, 110, 115, 120, 125} <= set(frames)   # 1 秒窗口（30 帧）内 6 帧，步长 5
+    assert 200 not in frames                                # 非 dense cue 不加密
+    assert len(frames) == len(set(frames))
+
+
+def test_dense_window_clipped_to_shot():
+    sb = {"fps": 30, "scenes": [{"sceneId": "SC-01", "shots": [
+        {"shotId": "S001", "startFrame": 0, "endFrameExclusive": 110, "contactSamples": 2,
+         "cues": [{"name": "x", "frame": 100, "contact": "dense"}]}]}]}
+    assert max(p["frame"] for p in mcs.plan_samples(sb)) == 109
+
+
+def test_label_font_scales_with_thumb():
+    assert mcs.label_font_size(216) == 15
+    assert mcs.label_font_size(480) == 34

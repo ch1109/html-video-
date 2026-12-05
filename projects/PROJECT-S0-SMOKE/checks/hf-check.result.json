@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261205-193403-5f4f",
+  "runId": "RUN-20261205-193835-e41c",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
     "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
@@ -96,7 +96,7 @@
   ],
   "metrics": {
     "snapshots": 5,
-    "durationMs": 6
+    "durationMs": 2
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }
