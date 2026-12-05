@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261205-204815-356f",
+  "runId": "RUN-20261205-210505-4648",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/output.json"
   ],
@@ -80,12 +80,22 @@
       "state": "pass",
       "value": 0.1696,
       "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "static-run",
+      "state": "pass",
+      "value": {
+        "startFrame": 44,
+        "endFrame": 100,
+        "sec": 1.9
+      },
+      "detail": "最长画面静止段（排除颗粒）；> 2.5s 需确认是否有意落版"
     }
   ],
   "metrics": {
-    "sha256": "ccde25995f2622cc0ddd642813487eb08956fc48a845b39322a8529f49083cce",
+    "sha256": "7fb5057ec4a953a1a89f1cc8e9a561c7929883071784c2ae52f535f2827a75d4",
     "frames": 333,
-    "durationMs": 775
+    "durationMs": 1241
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

@@ -1,61 +1,13 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261205-204804-c8f0",
+  "runId": "RUN-20261205-210145-1724",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
+    "projects/PROJECT-S0-SMOKE/checks/hf-check-steady.json",
     "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
   ],
-  "issues": [
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) @ 6.217s",
-      "message": "Contrast is 2.91:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    },
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2) @ 6.217s",
-      "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    },
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "#sc01-clause-a @ 6.217s",
-      "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    },
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "#sc01-clause-b @ 6.217s",
-      "message": "Contrast is 1.59:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    },
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(1) @ 6.217s",
-      "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    },
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(2) @ 6.217s",
-      "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    }
-  ],
+  "issues": [],
   "checks": [
     {
       "name": "lint",
@@ -102,7 +54,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 6,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null
@@ -128,6 +80,27 @@
       "detail": null
     },
     {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          1.8,
+          3.867,
+          4.8,
+          5.933,
+          6.467,
+          8.333,
+          9.533,
+          11.067
+        ],
+        "checked": 37,
+        "passed": 37,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 后的稳态帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
       "name": "brand-safe-area",
       "state": "not-applicable",
       "value": null,
@@ -135,9 +108,9 @@
     }
   ],
   "metrics": {
-    "snapshots": 5,
-    "fingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
-    "durationMs": 2
+    "fingerprint": "sha256:c58b2d6f8b7c1e96230f1d76f13950c0ff29d16b9ff966db2d64210d45783e96",
+    "snapshots": 13,
+    "durationMs": 29395
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

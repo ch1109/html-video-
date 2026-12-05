@@ -145,6 +145,22 @@
         "log": "checks/render-v006.log"
       },
       "changes": "五→5 过渡先让位再变形；其余同 v005",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v007 取代"
+    },
+    {
+      "version": "v007",
+      "path": "exports/v007.mp4",
+      "sha256": "7fb5057ec4a953a1a89f1cc8e9a561c7929883071784c2ae52f535f2827a75d4",
+      "compositionFingerprint": "sha256:c58b2d6f8b7c1e96230f1d76f13950c0ff29d16b9ff966db2d64210d45783e96",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v007.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 7.3,
+        "wallSec": 8.42,
+        "log": "checks/render-v007.log"
+      },
+      "changes": "五→5 先淡出后淡入不交叉；位移 slow→base；标题后半句整行淡入上移（f202 前完整）；标题 appearsBy 断言；稳态对比度 8 帧",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -304,6 +320,27 @@
       "status": "awaiting_review",
       "at": "2026-12-05T20:51:30",
       "runId": "RUN-20261205-205130-5e61"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-05T21:02:31",
+      "runId": "RUN-20261205-210231-95a1",
+      "note": "v006 第三轮独立复核：f185–f190「5五」交叉淡变重影；标题擦除停在半字且 f216 才完整（晚于口播约 0.37 s）。改为先淡出后淡入、位移缩短到 base、标题整行淡入"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T21:02:31",
+      "runId": "RUN-20261205-210231-a83b"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-05T21:02:45",
+      "runId": "RUN-20261205-210245-ff5b"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-05T21:05:07",
+      "runId": "RUN-20261205-210507-aa1c"
     }
   ]
 }

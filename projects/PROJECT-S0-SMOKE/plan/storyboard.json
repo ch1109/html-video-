@@ -129,6 +129,11 @@
                   "kind": "appearsBy",
                   "selector": "#sc01-num5 .ar",
                   "slackSec": 0.5
+                },
+                {
+                  "kind": "appearsBy",
+                  "selector": "#sc01-title-rest",
+                  "slackSec": 0.85
                 }
               ],
               "contact": "dense"

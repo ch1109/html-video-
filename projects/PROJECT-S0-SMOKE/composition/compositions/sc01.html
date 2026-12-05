@@ -203,16 +203,18 @@
         const tMove = t0 + dur.fast;
         tl.to("#sc01-clause-b", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0);
         tl.to("#sc01-doc", { scale: 0.96, opacity: 0, transformOrigin: "50% 50%", duration: dur.fast, ease: ease.exit }, t0);
-        tl.to("#sc01-num5 .cn", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0 + dur.fast * 0.6);
-        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: dur.fast, ease: ease.enter }, t0 + dur.fast * 0.6);
+        // “五”先淡出、“5”再淡入，二者不交叉（v006 复核：原位交叉淡变出现 6 帧“5五”重影）
+        const swap = dur.fast * 0.5;
+        tl.to("#sc01-num5 .cn", { opacity: 0, duration: swap, ease: ease.exit }, t0);
+        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: swap, ease: ease.enter }, t0 + swap);
         tl.to("#sc01-num5", { color: K.palette.accent, duration: dur.base, ease: ease.move }, t0);
-        tl.to("#sc01-num5", { x: target.x - slot.x, y: target.y - slot.y, scale: 1, duration: dur.slow, ease: ease.move }, tMove);
-        // 标题后半句从数字处向右擦出（无位移，不越出安全区）
+        tl.to("#sc01-num5", { x: target.x - slot.x, y: target.y - slot.y, scale: 1, duration: dur.base, ease: ease.move }, tMove);
+        // 标题后半句整行淡入上移，须在口播“这五类企业”结束前完整（v006 复核：擦除停在半字且晚于口播约 0.37 s）
         tl.fromTo(
           "#sc01-title-rest",
-          { clipPath: "inset(0% 100% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: dur.base, ease: ease.enter },
-          tMove + dur.slow - 0.2,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: dur.fast, ease: ease.enter },
+          tMove + dur.base * 0.5,
         );
 
         // S002 · 两项要点随口播点亮

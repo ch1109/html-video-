@@ -1,6 +1,6 @@
 {
   "project": "projects/PROJECT-S0-SMOKE",
-  "compositionFingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
+  "compositionFingerprint": "sha256:c58b2d6f8b7c1e96230f1d76f13950c0ff29d16b9ff966db2d64210d45783e96",
   "cases": [
     {
       "id": "control",
@@ -13,14 +13,7 @@
         "status": "pass",
         "issues": []
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "pass",
         "issues": []
@@ -40,7 +33,7 @@
         "issues": [
           {
             "code": "TOKEN_FONT_UNAPPROVED",
-            "location": "<workdir>/font/composition/compositions/sc01.html",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/font/composition/compositions/sc01.html",
             "line": 7,
             "message": "Comic Sans MS 违反 TOKENS-S0-SMOKE@0.0.2 Token 约束"
           }
@@ -57,26 +50,19 @@
           }
         ]
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "fail",
         "issues": [
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/font",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/font",
             "line": null,
             "message": "[checked] hyperframes check 未通过"
           },
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/font",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/font",
             "line": null,
             "message": "[checked] tokens lint 未通过"
           }
@@ -87,7 +73,7 @@
         "issues": [
           {
             "code": "STATE_NOT_CHECKED",
-            "location": "<workdir>/font",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/font",
             "line": null,
             "message": "当前状态 revising，须先通过 checked 门禁"
           }
@@ -104,7 +90,7 @@
         "issues": [
           {
             "code": "TOKEN_COLOR_OUTSIDE_PALETTE",
-            "location": "<workdir>/color/composition/compositions/sc01.html",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/color/composition/compositions/sc01.html",
             "line": 127,
             "message": "#00ff66 违反 TOKENS-S0-SMOKE@0.0.2 Token 约束"
           }
@@ -114,20 +100,13 @@
         "status": "pass",
         "issues": []
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "fail",
         "issues": [
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/color",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/color",
             "line": null,
             "message": "[checked] tokens lint 未通过"
           }
@@ -138,7 +117,7 @@
         "issues": [
           {
             "code": "STATE_NOT_CHECKED",
-            "location": "<workdir>/color",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/color",
             "line": null,
             "message": "当前状态 revising，须先通过 checked 门禁"
           }
@@ -165,20 +144,13 @@
           }
         ]
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "fail",
         "issues": [
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/overflow",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/overflow",
             "line": null,
             "message": "[checked] hyperframes check 未通过"
           }
@@ -189,7 +161,7 @@
         "issues": [
           {
             "code": "STATE_NOT_CHECKED",
-            "location": "<workdir>/overflow",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/overflow",
             "line": null,
             "message": "当前状态 revising，须先通过 checked 门禁"
           }
@@ -216,20 +188,13 @@
           }
         ]
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "fail",
         "issues": [
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/safe-zone",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/safe-zone",
             "line": null,
             "message": "[checked] hyperframes check 未通过"
           }
@@ -240,7 +205,7 @@
         "issues": [
           {
             "code": "STATE_NOT_CHECKED",
-            "location": "<workdir>/safe-zone",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/safe-zone",
             "line": null,
             "message": "当前状态 revising，须先通过 checked 门禁"
           }
@@ -279,20 +244,13 @@
           }
         ]
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "fail",
         "issues": [
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/missing-video",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/missing-video",
             "line": null,
             "message": "[checked] hyperframes check 未通过"
           }
@@ -303,7 +261,7 @@
         "issues": [
           {
             "code": "STATE_NOT_CHECKED",
-            "location": "<workdir>/missing-video",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/missing-video",
             "line": null,
             "message": "当前状态 revising，须先通过 checked 门禁"
           }
@@ -354,20 +312,13 @@
           }
         ]
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "fail",
         "issues": [
           {
             "code": "GATE_NOT_PASSED",
-            "location": "<workdir>/missing-audio",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/missing-audio",
             "line": null,
             "message": "[checked] hyperframes check 未通过"
           }
@@ -378,7 +329,7 @@
         "issues": [
           {
             "code": "STATE_NOT_CHECKED",
-            "location": "<workdir>/missing-audio",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/missing-audio",
             "line": null,
             "message": "当前状态 revising，须先通过 checked 门禁"
           }
@@ -398,14 +349,7 @@
         "status": "pass",
         "issues": []
       },
-      "hfWarnings": [
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure",
-        "contrast_aa_failure"
-      ],
+      "hfWarnings": [],
       "gate": {
         "status": "pass",
         "issues": []
@@ -415,13 +359,13 @@
         "issues": [
           {
             "code": "STALE_CHECK",
-            "location": "<workdir>/stale",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/stale",
             "line": null,
             "message": "hyperframes check 报告与当前 composition 不一致（检查后工程被改动），须重跑"
           },
           {
             "code": "STALE_CHECK",
-            "location": "<workdir>/stale",
+            "location": "/private/tmp/claude-501/s/460729800802/scratchpad/inj7/stale",
             "line": null,
             "message": "tokens lint 报告与当前 composition 不一致（检查后工程被改动），须重跑"
           }

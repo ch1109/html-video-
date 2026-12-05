@@ -1,0 +1,64 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 15,
+  "shots": [
+    {
+      "shotId": "S001",
+      "frames": [
+        0,
+        173
+      ],
+      "scriptText": "新政策第三条明确提出，重点支持五类科技企业。",
+      "displayText": "第三条 重点支持五类科技企业",
+      "cues": [
+        {
+          "name": "clause-reveal",
+          "frame": 39,
+          "anchorText": "第"
+        },
+        {
+          "name": "clause-body",
+          "frame": 101,
+          "anchorText": "重"
+        },
+        {
+          "name": "highlight-start",
+          "frame": 129,
+          "anchorText": "五"
+        },
+        {
+          "name": "highlight-end",
+          "frame": 170,
+          "anchorText": "业"
+        }
+      ]
+    },
+    {
+      "shotId": "S002",
+      "frames": [
+        173,
+        333
+      ],
+      "scriptText": "这五类企业，将获得专项资金和税收优惠。",
+      "displayText": "5 类科技企业｜专项资金｜税收优惠",
+      "cues": [
+        {
+          "name": "extract",
+          "frame": 179,
+          "anchorText": "五"
+        },
+        {
+          "name": "tag-fund",
+          "frame": 235,
+          "anchorText": "专"
+        },
+        {
+          "name": "tag-tax",
+          "frame": 271,
+          "anchorText": "税"
+        }
+      ]
+    }
+  ],
+  "tailNote": "末句止于 300 帧；尾留 33 帧，让最后出现的「税收优惠」停留约 2 秒（HyperFrames craft：末行 ≥ 2 s）"
+}

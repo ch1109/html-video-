@@ -1,0 +1,240 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 11.1,
+      "samples": [
+        1.8,
+        3.867,
+        4.8,
+        5.933,
+        6.467
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 24,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/index.motion.json",
+      "samples": 223
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        1.8,
+        3.867,
+        4.8,
+        5.933,
+        6.467
+      ],
+      "checked": 24,
+      "passed": 24
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 89
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-00-at-1.8s.png",
+        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-01-at-3.9s.png",
+        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-02-at-4.8s.png",
+        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-03-at-5.9s.png",
+        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-04-at-6.5s.png"
+      ],
+      "times": [
+        1.8,
+        3.867,
+        4.8,
+        5.933,
+        6.467
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "9061c9e9-fd17-46a0-a23a-bc9f0dd3e6e7",
+      "revision": "6645270e-9b79-4c4b-acdc-6d10600ecc76",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/9061c9e9-fd17-46a0-a23a-bc9f0dd3e6e7.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T13:01:47.785Z"
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 11.1,
+      "samples": [
+        8.333,
+        9.533,
+        11.067
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 13,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/index.motion.json",
+      "samples": 223
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        8.333,
+        9.533,
+        11.067
+      ],
+      "checked": 13,
+      "passed": 13
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 89
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/9eb4b10d-ebda-4616-8624-00dfe7e20b27/frame-00-at-8.3s.png",
+        ".hyperframes/artifacts/snapshots/9eb4b10d-ebda-4616-8624-00dfe7e20b27/frame-01-at-9.5s.png",
+        ".hyperframes/artifacts/snapshots/9eb4b10d-ebda-4616-8624-00dfe7e20b27/frame-02-at-11.1s.png"
+      ],
+      "times": [
+        8.333,
+        9.533,
+        11.067
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "b83f74bf-1575-4764-b493-8aeca6718f6b",
+      "revision": "6645270e-9b79-4c4b-acdc-6d10600ecc76",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/b83f74bf-1575-4764-b493-8aeca6718f6b.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T13:01:47.785Z"
+    }
+  }
+]
