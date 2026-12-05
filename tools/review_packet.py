@@ -17,6 +17,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import emit_timing as et  # noqa: E402
+from tools._project import tokens_path  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, file_sha256  # noqa: E402
 
@@ -96,8 +97,8 @@ def build(project: str | Path, out: Path | None = None, previous: str | None = N
     if out.exists():
         shutil.rmtree(out)
     (out / "snapshots").mkdir(parents=True)
-    for src in ("inputs/script.txt", "style/tokens.json", "previews/contact-sheet.png"):
-        shutil.copy2(p / src, out / Path(src).name)
+    for src in (p / "inputs/script.txt", tokens_path(p), p / "previews/contact-sheet.png"):
+        shutil.copy2(src, out / src.name)
     for f in sorted((p / "checks" / "snapshots").glob("*.png")):
         shutil.copy2(f, out / "snapshots" / f.name)
     sb, ts = _j(p / "plan/storyboard.json"), _j(p / "plan/audio-timestamps.json")

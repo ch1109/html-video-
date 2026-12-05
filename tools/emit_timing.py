@@ -21,6 +21,7 @@ jieba.setLogLevel(logging.WARNING)
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools._project import tokens_path  # noqa: E402
 from tools._contract import Result  # noqa: E402
 
 BREAKS = set("，。！？；,.!?;")
@@ -273,10 +274,10 @@ def emit(project: str | Path) -> Result:
         return res
     out = project / "composition" / "timing.js"
     out.parent.mkdir(parents=True, exist_ok=True)
-    tokens_path = project / "style" / "tokens.json"
+    tp = tokens_path(project)
     max_chars = None
-    if tokens_path.exists():
-        max_chars = max_caption_chars(json.loads(tokens_path.read_text(encoding="utf-8")))
+    if tp.exists():
+        max_chars = max_caption_chars(json.loads(tp.read_text(encoding="utf-8")))
     timing = build_timing(sb, ts, max_chars)
     script_path = project / "inputs" / "script.txt"
     if script_path.exists():

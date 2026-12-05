@@ -4,7 +4,7 @@
 - 保存原始报告 checks/hf-check.json、契约 checks/hf-check.result.json，快照复制到 checks/snapshots/。
 - --caption-zone 每次只接受一个（S0 实测），主运行用于字幕带保留区；
   --brand-zones 时对品牌边距 4 个带逐一追加运行（仅布局，关闭对比度/craft）。
-用法：hf_check.py --project P [--tokens style/tokens.json] [--brand-zones]
+用法：hf_check.py --project P [--tokens T（缺省取 project.json tokensPath 或 style/tokens.json）] [--brand-zones]
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import _hf  # noqa: E402
+from tools._project import tokens_path  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint  # noqa: E402
 from tools.compile_tokens import caption_zone, load_tokens, zones  # noqa: E402
@@ -108,8 +109,8 @@ def _run_check(comp: Path, extra: list[str]) -> dict:
         raise RuntimeError(f"hyperframes check 输出无法解析: {(p.stderr or p.stdout)[-600:]}") from e
 
 
-def run(project: Path, tokens_path: Path, brand_zones: bool) -> Result:
-    t = load_tokens(tokens_path)
+def run(project: Path, tokens_file: Path, brand_zones: bool) -> Result:
+    t = load_tokens(tokens_file)
     platforms = t["safeArea"].get("platforms", [])
     comp = project / "composition"
     fingerprint = composition_fingerprint(comp)  # 检查前取指纹：报告只对这一版工程有效
@@ -177,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--brand-zones", action="store_true")
     a = ap.parse_args(argv)
     project = Path(a.project)
-    return run(project, Path(a.tokens) if a.tokens else project / "style" / "tokens.json", a.brand_zones).emit(project)
+    return run(project, Path(a.tokens) if a.tokens else tokens_path(project), a.brand_zones).emit(project)
 
 
 if __name__ == "__main__":
