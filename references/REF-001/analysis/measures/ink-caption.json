@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "ref": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "args": [
+      "ink",
+      "--at",
+      "22.1",
+      "--roi",
+      "0,680,544,60"
+    ]
+  },
+  "ok": true,
+  "video": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/references/REF-001/source/ref.mp4",
+  "at": 22.1,
+  "roi": [
+    0,
+    680,
+    544,
+    60
+  ],
+  "ink": {
+    "bounds": [
+      126,
+      691,
+      295,
+      41
+    ],
+    "share": 0.2507,
+    "lines": [
+      {
+        "y": 691,
+        "height": 41
+      }
+    ]
+  }
+}
