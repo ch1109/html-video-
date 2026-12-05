@@ -1,0 +1,188 @@
+{
+  "tokensLint": {
+    "status": "pass",
+    "checks": [],
+    "issues": []
+  },
+  "hyperframesCheck": {
+    "status": "pass",
+    "checks": [
+      {
+        "name": "lint",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "runtime",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "layout",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "motion",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "contrast",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "craft",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "audio",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "brand-safe-area",
+        "state": "not-applicable",
+        "value": null,
+        "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+      }
+    ],
+    "issues": []
+  },
+  "mediaOutput": {
+    "status": "pass",
+    "checks": [
+      {
+        "name": "spec",
+        "state": "pass",
+        "value": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        },
+        "detail": "期望 1080x1920@30"
+      },
+      {
+        "name": "duration",
+        "state": "pass",
+        "value": {
+          "frames": 375
+        },
+        "detail": "期望 375 帧（容差 1 帧）"
+      },
+      {
+        "name": "audio-present",
+        "state": "pass",
+        "value": true,
+        "detail": null
+      },
+      {
+        "name": "decode",
+        "state": "pass",
+        "value": null,
+        "detail": "完整解码 0 错误"
+      },
+      {
+        "name": "loudness",
+        "state": "pass",
+        "value": {
+          "I": -16.1,
+          "LRA": 3.2,
+          "TP": -4.5
+        },
+        "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+      },
+      {
+        "name": "clipping",
+        "state": "pass",
+        "value": -4.5,
+        "detail": "真峰值 ≥ 0 dBFS 判削波"
+      },
+      {
+        "name": "silence",
+        "state": "pass",
+        "value": [
+          [
+            9.960354,
+            12.501333
+          ]
+        ],
+        "detail": "无中段长静音"
+      }
+    ],
+    "issues": []
+  },
+  "alignment": {
+    "status": "pass",
+    "checks": [
+      {
+        "name": "coverage",
+        "state": "pass",
+        "value": 1.0,
+        "detail": "0 处转写差异，已以原脚本为准"
+      },
+      {
+        "name": "content-match",
+        "state": "pass",
+        "value": 0,
+        "detail": "whisper-cpp/small 转写与脚本差异数；强制对齐本身无法发现念错"
+      },
+      {
+        "name": "pause-agreement",
+        "state": "pass",
+        "value": 2.4,
+        "detail": "4 处标点停顿；最大边界误差（帧），容差 3 帧"
+      }
+    ],
+    "issues": []
+  },
+  "video": {
+    "path": "projects/PROJECT-S0-SMOKE/exports/v004.mp4",
+    "spec": "1080x1920 @30fps, 375 帧, 12.5s"
+  },
+  "notCovered": [
+    "口播为 macOS TTS 占位（tts-preview），非真人配音",
+    "未做任何审美/风格对照：本项目无参考片、无批准风格，tokens 为项目内临时值",
+    "背景素材为程序生成的噪点纹理",
+    "Reviewer 只能看静态帧，无法感知连续运动与声音"
+  ]
+}

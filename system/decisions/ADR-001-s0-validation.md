@@ -1,0 +1,121 @@
+# ADR-001 S0 底座与环境验证
+
+- 状态：**已实测，待用户确认**（技术通过 ≠ 审美验收；交付样片待用户实际播放）
+- 日期：2026-12-05
+- 关联：`specs/S0-foundation/`、`projects/PROJECT-S0-SMOKE/`、PRD §18 S0 门禁、§22
+
+## 1. 结论
+
+1. **锁定 HyperFrames 0.10.15 为 HTML 路线主渲染底座**（`package.json` 精确版本）。理由：lint/check/render 全部实测可用；check 的布局、平台安全区、对比度、运动断言、缺失素材检测在违规注入中各自命中；渲染约 7 秒/12.5 秒片，且**同一工程两次渲染逐字节一致**（v003 与 v004 的 sha256 相同），可以作为回归基线。升级须另立 ADR，并重跑 `scripts/s0_injection.py` 和冒烟渲染比对。
+2. **默认对齐器：FunASR `fa-zh` 强制对齐，配 `hyperframes transcribe` 做内容核对**。三引擎实测精度见 §4。
+3. **交付渲染一律走 `tools/render.py`**：只有处于 `checked` 状态且检查报告指纹与当前工程一致时才允许渲染。直接调用 `hyperframes render` 会绕过门禁，只能用于预览。
+4. S0 技术门禁全部通过，**可以进入 S1**；前提条件见 §9。
+
+## 2. 环境
+
+| 项 | 版本 / 说明 |
+|---|---|
+| 机器 | Apple M4 Max（14 核），macOS 27.0.1 |
+| Node | 24.9.0 |
+| HyperFrames | 0.10.15（项目内 `node_modules`，遥测已关） |
+| GSAP | 3.15.0，本地 vendor（默认走 CDN，已改） |
+| FFmpeg | 7.1.1（doctor 提示其响度实现以 8.0.1 为参照，跨版本比较 LUFS 时需注意） |
+| Python | 3.11.13（uv，`.venv`）；WhisperX 隔离在 `.venv-whisperx` |
+| FunASR | 1.4.29，torch 2.15.0 |
+| WhisperX | 3.8.6，pyannote.audio 4.2.0，torch 2.8.0 |
+| whisper.cpp | 1.9.6（brew，供 `hyperframes transcribe`） |
+| 字体 | Noto Sans SC Regular / Black，OFL-1.1，sha256 登记于 `media/fonts/fonts.json` |
+
+## 3. 冒烟样片
+
+- 项目：`projects/PROJECT-S0-SMOKE/`；1 个 Scene，2 个 Shot：条款高亮 → 数字「五」脱离条款，放大位移为标题「5」（共享 DOM `#sc01-num5`）。
+- 交付候选：`exports/v004.mp4`。1080×1920，30fps，375 帧，h264/yuv420p，AAC 立体声；-16.1 LUFS，TP -4.5 dBTP。
+- 联系表：`previews/contact-sheet.png`（18 帧，含转场加密采样）。
+- 版本链：v001 响度 -13.0 LUFS（单声道口播被上混为立体声，响度 +3 LU）→ v002 修正口播 → v003 换 FunASR 时间轴 → v004 经门禁化入口重出（与 v003 字节一致）。
+
+| 步骤 | 命令 | 耗时（实测） |
+|---|---|---|
+| Token 编译 / lint | `tools/compile_tokens.py build|lint` | < 1 s |
+| 对齐（FunASR + 内容核对） | `tools/align_audio.py --engine funasr` | 5–6 s |
+| 时间轴 | `tools/emit_timing.py --project P [--rebase]` | < 1 s |
+| check（含快照、平台安全区、字幕带、运动断言） | `tools/hf_check.py --project P` | 约 10 s（首次约 25 s） |
+| 渲染 | `tools/render.py --project P` | 报告 7.3 s / 墙钟 8.5 s；**首次冷启动墙钟 131 s** |
+| 联系表 / 终检 | `make_contact_sheet.py` / `check_output.py` | 数秒 |
+| 违规注入全套（8 例） | `scripts/s0_injection.py` | 2 分 50 秒 |
+| 单元测试 | `.venv/bin/pytest` | 101 项，约 2.3 s |
+
+日志：`projects/PROJECT-S0-SMOKE/runs/`（每次工具运行的契约 JSON）、`checks/render-v00x.log`、`checks/align/*.stderr.log`。
+
+## 4. 对齐器选型（R3.3）
+
+参照基准：音频中标点处的真实停顿（`silencedetect -40dB / 60ms`）。字尾应落在静音起点，下一字的字首应落在静音终点。这个检查与引擎无关，已固化为 `align_audio` 的 `pause-agreement` 检查项。
+
+| 引擎 | 模型 | 停顿边界平均误差 | 最大误差 | 用时 | 结论 |
+|---|---|---|---|---|---|
+| FunASR | `funasr/fa-zh`（强制对齐，38M） | **46 ms** | **2.4 帧** | 5–6 s | 默认 |
+| WhisperX | small + wav2vec2-xlsr-53-zh | 177 ms | 6.4 帧 | 6.1 s | 备选 |
+| hf transcribe | whisper.cpp small | 277 ms | 18.3 帧 | 1.4 s | 只做内容核对 |
+
+- 用旧时间戳（hf transcribe）编排的分镜，换成 FunASR 后 7 个 cue 全部被 `CUE_ANCHOR_DRIFT` 检出，「税」最多偏 19 帧。`emit_timing --rebase` 按锚点重新推导 cue 和镜头边界，并校验锚点文字，防止脚本改动后发生静默错位。
+- **强制对齐的盲区**：它以脚本为输入，录音念错了也照样「覆盖率 1.0」。所以 FunASR 后面固定跟一道 ASR 内容核对：实测把「第三条」念成「第四条」的音频，被核对出 `三→四`，结果为 needs-review。数字念错属于事实错误，不能按比例放行（37 字错 1 字，覆盖率 0.97，旧规则会判 pass，已修正）。
+- 三个引擎都在 macOS `sandbox-exec` 禁止外网的条件下实跑通过，证明离线可用。
+
+## 5. 检查能力实测
+
+| 能力 | 结果 | 备注 |
+|---|---|---|
+| `hyperframes lint` | 可用 | 对 `fontSize` 做动画会报 `gsap_non_transform_motion`，改用 scale |
+| check · 布局 / 溢出 | 命中 | 注入用例 `text_box_overflow` 定位到 `#sc01-tag-fund @ 8.083s` |
+| check · 平台安全区 `--safe-zone` | 只发 warning | 由 `hf_check.py` 升级为阻断 `PLATFORM_SAFE_ZONE`；tokens 安全区取 TikTok/Reels/Shorts 交集（左 120、右 192；y≥840 时右界收窄到 780） |
+| check · `--caption-zone` | **每次只认一个**，多个时最后一个生效 | 字幕带占用这唯一的名额；品牌边距需要时每条单独跑（`--brand-zones`） |
+| check · 运动断言 `*.motion.json` | 可用；没有该文件时 motion 显示为未启用 | 由 storyboard 的 cue `verify` 自动推导 `appearsBy`（秒数 = cue 帧 / fps + 余量） |
+| check · 对比度 | 可用 | 文件退场的过渡帧出现过一次 2.8:1 的瞬时 warning |
+| check · 缺失素材 | 命中 | `missing_local_asset`、`audio_src_not_found` 加 404 |
+| check · 色板 / 未批准字体 | **不覆盖色板** | 色板外颜色只有 `compile_tokens lint` 能拦；未批准字体两者都能拦 |
+| check 未覆盖：字幕孤字折行 | 人工看快照才发现 | 改为按字幕带宽度和 jieba 词边界拆分（「将获得专项资金 / 和税收优惠」） |
+| `transcribe` | 可用 | 输出**繁体**，transcript.json 写在音频同目录（已改为复制到临时目录运行）；stdout 只含整句 |
+| 渲染确定性 | 逐字节一致 | 可做回归比对 |
+
+## 6. 违规注入（R6 / AT-04 子集）
+
+报告：`projects/PROJECT-S0-SMOKE/checks/injection-report.json`。每个用例使用独立副本，8 个用例全部符合预期：
+
+| 用例 | 拦截者 | 定位 | 渲染 |
+|---|---|---|---|
+| 对照组（不注入） | — | — | 正常渲染 |
+| 未批准字体 | tokens lint `TOKEN_FONT_UNAPPROVED`，check `font_family_without_font_face` | `sc01.html:7` | 阻断 |
+| 色板外颜色 | tokens lint `TOKEN_COLOR_OUTSIDE_PALETTE` | `sc01.html:122` | 阻断 |
+| 文字溢出 | check `text_box_overflow` | `#sc01-tag-fund @ 8.083s` | 阻断 |
+| 安全区越界 | check → `PLATFORM_SAFE_ZONE` | `#sc01-tag-fund @ 8.083s` | 阻断 |
+| 删除视频素材 | check `missing_local_asset` / 404 | `<video>` 引用路径 | 阻断 |
+| 删除音频素材 | check `audio_src_not_found` / 404 | `<audio>` 引用路径 | 阻断 |
+| 检查通过后再改工程 | `render.py` `STALE_CHECK` | 工程指纹不一致 | 阻断 |
+
+## 7. 隐私与安全（实测发现）
+
+- HyperFrames：已执行 `telemetry disable`，并经 `tools/_hf.py` 注入 `HYPERFRAMES_NO_TELEMETRY=1`；外传类子命令被拦截（有单测）。
+- **pyannote（WhisperX 依赖）默认开启 OpenTelemetry**：S0 首次运行 WhisperX 时已向 `otel.pyannote.ai` 建立连接。按其源码，上报字段为模型/管线来源、版本、随机会话 ID、处理时长和说话人数统计，**不含音频或文本内容**。发现后立即终止进程，新增 `tools/_privacy.py` 统一设置 `PYANNOTE_METRICS_ENABLED=0`、`HF_HUB_DISABLE_TELEMETRY=1` 等变量；模型已缓存时默认离线（`HF_HUB_OFFLINE=1`），需要下载时必须显式传 `--allow-download`。
+- transformers 在已有 `pytorch_model.bin` 时仍会再拉一份 1.2 GB 的 `model.safetensors`：离线模式可以阻止。
+- 外部下载一律视为不可信：nltk `punkt_tab` 因本机代理的虚拟 IP（198.18.x）被 nltk 自带的 SSRF 防护拒绝，改为 curl 手动下载，检查包内只有 `.tab/.txt` 纯文本后再安装。
+- ModelScope 在本机网络下载停滞（约 46 kB/s 后中断），FunASR 改走 HuggingFace；但 HF 上的 `funasr/paraformer-zh` 是不带时间戳预测器的普通 Paraformer，因此改用 `fa-zh`。
+
+## 8. 其他踩坑（已修复）
+
+- 单声道口播被 HyperFrames 上混为立体声后响度 +3 LU：口播应按交付声道布局（立体声）做两遍 loudnorm。
+- funasr 和 whisperx 向 stdout 打印内容，污染了统一契约 JSON：已改为重定向到 stderr。
+- 状态机曾允许主线静默倒退（awaiting_review → checked）：现在必须经 `revising` 并写明原因（`STATE_BACKWARD` / `NOTE_REQUIRED`）。
+- zsh 不会对 `${x:+--note "$y"}` 分词，导致参数粘连：脚本里不要依赖这种写法。
+
+## 9. 局限与进入 S1 的前提
+
+局限：
+- 口播是 macOS TTS 占位（Tingting），背景是程序生成的纹理，风格 tokens 是项目内临时值。**本片不代表任何审美水准。**
+- 独立 Reviewer 只能看静态帧，无法感知连续运动和声音；运动只由 motion 断言和加密联系表间接验证。
+- FunASR `fa-zh` 只针对普通话训练；中英混读、方言、背景音乐下的精度未测。
+- 平台安全区以 HyperFrames 内置预设为准，未在真机 App 上核对。
+
+进入 S1 的前提（需用户操作或决定）：
+1. 用户实际播放 `exports/v004.mp4`，确认技术冒烟通过（不涉及审美）。
+2. 把 S1 标杆参考片放入 `inbox/`，并说明用途和授权边界。
+3. 对文档中 4 处矛盾做出决定（见 `.claude/PROJECT.md` 待办）。
+4. S1 使用真人配音还是继续 TTS 占位。

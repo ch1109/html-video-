@@ -15,7 +15,7 @@
 - R1–R4 是实现标签，不是成本等级。可直接选择原创、其他工具或混合实现；复用能力以实际效果为依据。HTML 使用适用的 Tokens，非 HTML 采用等价约束与实际验证。HyperFrames / FFmpeg / WhisperX 为候选工具而非唯一技术栈，命令和能力须实测。
 - 确定性工作、依赖、缓存、日志由代码承担；模型保留完整导演、审美、推理、创意和工程探索权限。技术失败有限重试；审美迭代按真实增益和授权决定，不设统一轮数。无进展、达到质量目标、硬约束或需用户决策时交接。
 - 程序校验、实际过程帧、必要动态预览、整片完整媒体终检和独立 Reviewer（不可用则标明并人工替代）。不可验证连续视频/声音时明确局限。按项目类型标不适用；技术通过不等于好看。严禁虚构素材、工具运行、审美评分或用户验收。
-- 隐私红线：HyperFrames 一律经 `tools/_hf.py` 或带 `HYPERFRAMES_NO_TELEMETRY=1` 调用，使用仓库 `package.json` 锁定版本；禁止 `auth/share/publish/cloud/lambda/cloudrun/events/feedback` 等外传或账号绑定子命令，除非用户对具体操作明确授权。
+- 隐私红线：HyperFrames 一律经 `tools/_hf.py` 或带 `HYPERFRAMES_NO_TELEMETRY=1` 调用，其他第三方引擎（对齐/ASR 等）经 `tools/_privacy.py` 关闭遥测且默认离线，使用仓库 `package.json` 锁定版本；禁止 `auth/share/publish/cloud/lambda/cloudrun/events/feedback` 等外传或账号绑定子命令，除非用户对具体操作明确授权。
 - 以同一新脚本的忠实迁移与创新候选的实际动态对照验证改善。用户确认前仅称候选/假设；不保证每次超越。未经批准不得改变共享风格、品牌或历史资产。
 
 ## 交付
