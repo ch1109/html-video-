@@ -46,3 +46,16 @@
 | LC-S0-18 | 原位换字出现「5五」重影 | 新旧字形交叉淡变，两者同时半透明 | 换字先淡出旧字、再淡入新字，不交叉 | 加密联系表 + 独立复核 |
 | LC-S0-19 | 标题擦除停在半个字形，且晚于口播 | clipPath 擦除按像素推进，与字边界无关；擦除接在长位移之后 | 中文标题整行淡入/位移；画面信息须在对应口播结束前完整 | `appearsBy` 断言 |
 | LC-S0-20 | `--at` 指定的时刻没进入对比度采样 | HyperFrames 对比度每次最多 5 个时刻，且从含过渡采样的网格均匀抽取 | 稳态时刻 5 个一组，单独跑不带 `--at-transitions` 的 check | `test_steady_times_*`、`test_chunks_*` |
+
+## 候选（S1 实测，待用户批准晋升）
+
+| ID | 现象 | 根因 | 现行处理 | 回归检测 |
+|---|---|---|---|---|
+| LC-S1-01 | 新画面滑入途中出现约 0.3 s 空白灰屏（B v002） | 新画面的标签、底座、静物都等滑入结束才出现，画面整体先滑进来一块空底 | 新画面带着主要内容一起滑入，只有「信息点」按口播揭示（GEN-007 反例已写明） | 转场加密抽帧 + 成对帧对照 |
+| LC-S1-02 | 元素整个看不见，所有检查都通过（B v001 纸堆） | 子 SVG 绝对定位、容器高度为 0，容器上的 clip-path 把内容全部裁掉 | 需要裁切揭示的容器必须有尺寸（SVG 改为相对定位撑开） | 联系表人工核对；关键元素加 `appearsBy` |
+| LC-S1-03 | 父画面已隐藏，子元素仍然显示 | 子元素 `visibility: visible` 会覆盖父元素的 hidden | kit 的 `show()` 一律用 `inherit`；有逐帧切换的子元素在 0 时刻先给初值 | hyperframes `gsap_nested_visibility` |
+| LC-S1-04 | 转场比原片晚约 1 s，但时间轴校验全部通过 | 锚点选在「名词出现」而不是「话题切换」的字上；校验只能保证锚点不漂移，不能保证锚点选得对 | 复刻时以原片过程帧为准，选话题切换处的字作锚点 | `compare_repro` 事件配对 + 成对帧 |
+| LC-S1-05 | 测出的缓动是 elastic、过冲 440%（A 段方块） | ROI 内同时有旧画面甩出和运动模糊，曲线被污染 | rmse > 0.2 只作参考，不下结论；测量窗口避开转场重叠 | `compare.md` 缓动表注记 |
+| LC-S1-06 | 成片比时间轴多 1 帧（C 段 711 帧） | `data-duration` 四舍五入到 3 位小数后进位，HyperFrames 渲染帧数向上取整 | 时长按 3 位小数截断；校验要求截断值 | `test_composition_duration_truncates_*`、`check_output` duration |
+| LC-S1-07 | 状态机直接抛异常 | project.json 初始状态写成不在状态机内的 `draft` | 当前状态未知时报 `UNKNOWN_STATUS` | `test_unknown_current_status_reported_not_crash` |
+| LC-S1-08 | 同一种 TTS，对齐引擎的精度因段而异（A 段 FunASR 整段偏移 0.33 s） | 强制对齐对 TTS 的连读与语速敏感 | 每条口播跑停顿一致性比较，选最好的引擎，并记在 `project.json` 的 `timing.aligner` | `pause-agreement` |
