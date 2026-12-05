@@ -197,22 +197,22 @@
           sec(C["highlight-start"]),
         );
 
-        // S002 · 同一元素：数字从条款脱离，放大位移为标题数字，“五”转为“5”
+        // S002 · 同一元素：先让位、再变形（S0 复核：数字边移动边与正文/卡片叠字，读成“持5五”“第三5”）
+        // ① 抽离点：条款与整张文件卡快速退场；② “五”原地换成“5”；③ 卡片基本消失后数字才位移放大成标题
         const t0 = sec(C["extract"]);
-        tl.to("#sc01-num5", { x: target.x - slot.x, y: target.y - slot.y, scale: 1, duration: dur.slow, ease: ease.move }, t0);
-        tl.to("#sc01-num5", { color: K.palette.accent, duration: dur.base, ease: ease.move }, t0);
-        // 数字一离开条款，条款正文与“五”立即让位，避免“5”叠在正文上读成“持5五”
+        const tMove = t0 + dur.fast;
         tl.to("#sc01-clause-b", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0);
-        tl.to("#sc01-num5 .cn", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0);
-        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: dur.fast, ease: ease.enter }, t0);
-        // 文件完成使命后原地收缩淡出（不下沉：避免文字掉入 y≥840 的操作栏收窄区）
-        tl.to("#sc01-doc", { scale: 0.94, opacity: 0, transformOrigin: "50% 50%", duration: dur.base, ease: ease.exit }, t0 + 0.1);
+        tl.to("#sc01-doc", { scale: 0.96, opacity: 0, transformOrigin: "50% 50%", duration: dur.fast, ease: ease.exit }, t0);
+        tl.to("#sc01-num5 .cn", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0 + dur.fast * 0.6);
+        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: dur.fast, ease: ease.enter }, t0 + dur.fast * 0.6);
+        tl.to("#sc01-num5", { color: K.palette.accent, duration: dur.base, ease: ease.move }, t0);
+        tl.to("#sc01-num5", { x: target.x - slot.x, y: target.y - slot.y, scale: 1, duration: dur.slow, ease: ease.move }, tMove);
         // 标题后半句从数字处向右擦出（无位移，不越出安全区）
         tl.fromTo(
           "#sc01-title-rest",
           { clipPath: "inset(0% 100% 0% 0%)" },
           { clipPath: "inset(0% 0% 0% 0%)", duration: dur.base, ease: ease.enter },
-          t0 + dur.slow - 0.2,
+          tMove + dur.slow - 0.2,
         );
 
         // S002 · 两项要点随口播点亮

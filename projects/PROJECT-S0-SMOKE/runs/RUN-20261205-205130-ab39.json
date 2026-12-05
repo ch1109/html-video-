@@ -1,0 +1,16 @@
+{
+  "tool": "review_packet",
+  "status": "pass",
+  "runId": "RUN-20261205-205130-ab39",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/review-packet-v006"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v006",
+    "sha256": "ccde25995f2622cc0ddd642813487eb08956fc48a845b39322a8529f49083cce",
+    "durationMs": 27
+  },
+  "nextAction": "以干净上下文子代理只读该目录进行复核"
+}

@@ -1,5 +1,6 @@
 {
   "project": "projects/PROJECT-S0-SMOKE",
+  "compositionFingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
   "cases": [
     {
       "id": "control",
@@ -12,7 +13,14 @@
         "status": "pass",
         "issues": []
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "pass",
         "issues": []
@@ -49,7 +57,14 @@
           }
         ]
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "fail",
         "issues": [
@@ -99,7 +114,14 @@
         "status": "pass",
         "issues": []
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "fail",
         "issues": [
@@ -143,7 +165,14 @@
           }
         ]
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "fail",
         "issues": [
@@ -187,7 +216,14 @@
           }
         ]
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "fail",
         "issues": [
@@ -243,7 +279,14 @@
           }
         ]
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "fail",
         "issues": [
@@ -293,7 +336,7 @@
           },
           {
             "code": "http_error",
-            "location": "[data-composition-id] @ 0.65s",
+            "location": "[data-composition-id] @ 0.6s",
             "line": null,
             "message": "404 loading assets/voice-tts.wav"
           },
@@ -311,7 +354,14 @@
           }
         ]
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "fail",
         "issues": [
@@ -348,7 +398,14 @@
         "status": "pass",
         "issues": []
       },
-      "hfWarnings": [],
+      "hfWarnings": [
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure",
+        "contrast_aa_failure"
+      ],
       "gate": {
         "status": "pass",
         "issues": []

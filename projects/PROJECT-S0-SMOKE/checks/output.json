@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261205-203956-fc6a",
+  "runId": "RUN-20261205-204815-356f",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/output.json"
   ],
@@ -70,7 +70,7 @@
       "name": "edge-silence",
       "state": "pass",
       "value": {
-        "headSec": 0.0,
+        "headSec": 0.511,
         "tailSec": 1.154
       },
       "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
@@ -83,9 +83,9 @@
     }
   ],
   "metrics": {
-    "sha256": "8092749db0395ecdcffa15ebb68e821463d0057f1d68475773cb30f4b4f5df6c",
+    "sha256": "ccde25995f2622cc0ddd642813487eb08956fc48a845b39322a8529f49083cce",
     "frames": 333,
-    "durationMs": 580
+    "durationMs": 775
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

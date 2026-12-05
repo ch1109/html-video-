@@ -1,0 +1,17 @@
+{
+  "tool": "render",
+  "status": "pass",
+  "runId": "RUN-20261205-204804-2178",
+  "artifacts": [
+    "exports/v006.mp4",
+    "projects/PROJECT-S0-SMOKE/checks/render-v006.log"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v006",
+    "wallSec": 8.14,
+    "durationMs": 8171
+  },
+  "nextAction": "make_contact_sheet + check_output，然后推进 awaiting_review"
+}

@@ -1,0 +1,143 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261205-204804-c8f0",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
+    "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) @ 6.217s",
+      "message": "Contrast is 2.91:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2) @ 6.217s",
+      "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "#sc01-clause-a @ 6.217s",
+      "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "#sc01-clause-b @ 6.217s",
+      "message": "Contrast is 1.59:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(1) @ 6.217s",
+      "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(2) @ 6.217s",
+      "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 6,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "snapshots": 5,
+    "fingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
+    "durationMs": 2
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

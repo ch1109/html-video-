@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools._fingerprint import composition_fingerprint  # noqa: E402
 PY = str(ROOT / ".venv" / "bin" / "python")
 SC01 = "composition/compositions/sc01.html"
 
@@ -100,7 +102,8 @@ def main(argv: list[str] | None = None) -> int:
     src, work = Path(a.project).resolve(), Path(a.workdir)
     work.mkdir(parents=True, exist_ok=True)
     rows = [run_case(c, src, work) for c in CASES if not a.only or c["id"] in a.only]
-    report = {"project": str(Path(a.project)), "cases": rows, "allOk": all(r["ok"] for r in rows)}
+    report = {"project": str(Path(a.project)), "compositionFingerprint": composition_fingerprint(src / "composition"),
+              "cases": rows, "allOk": all(r["ok"] for r in rows)}
     text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if a.out:
         Path(a.out).write_text(text, encoding="utf-8")

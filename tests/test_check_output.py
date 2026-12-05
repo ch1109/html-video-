@@ -121,3 +121,10 @@ def test_edge_silence_pass_when_audio_runs_to_end(tmp_path):
 def test_bright_fraction():
     assert co.bright_fraction(bytes([10] * 100)) == 0
     assert co.bright_fraction(bytes([10] * 90 + [200] * 10)) == 0.1
+
+
+def test_edge_silence_measures_short_head_gap(tmp_path):
+    v = _lavfi(tmp_path / "h.mp4", "color=c=0xF4EFE6", "aevalsrc=0.3*sin(2*PI*440*t)*gte(t\\,0.5):s=48000:c=stereo", seconds=2.0)
+    res = co.inspect(v, {**_expect(), "frames": 60})
+    val = next(c.value for c in res.checks if c.name == "edge-silence")
+    assert 0.4 <= val["headSec"] <= 0.6 and val["tailSec"] < 0.1

@@ -53,22 +53,24 @@
       5.767,
       5.867,
       5.967,
-      6.017,
-      6.067,
-      6.142,
+      6.042,
+      6.117,
+      6.167,
       6.217,
-      6.342,
+      6.292,
+      6.367,
+      6.417,
       6.467,
-      6.517,
-      6.567,
-      6.617,
-      6.667,
-      6.767,
+      6.692,
       6.783,
-      6.867,
+      6.917,
       7.017,
+      7.117,
+      7.142,
       7.167,
-      7.5,
+      7.292,
+      7.417,
+      7.625,
       7.77,
       7.833,
       8.017,
@@ -110,21 +112,23 @@
       5.767,
       5.867,
       5.967,
-      6.017,
-      6.067,
-      6.142,
+      6.042,
+      6.117,
+      6.167,
       6.217,
-      6.342,
+      6.292,
+      6.367,
+      6.417,
       6.467,
-      6.517,
-      6.567,
-      6.617,
-      6.667,
-      6.767,
-      6.867,
+      6.692,
+      6.917,
       7.017,
+      7.117,
+      7.142,
       7.167,
-      7.5,
+      7.292,
+      7.417,
+      7.625,
       7.833,
       8.083,
       8.333,
@@ -145,7 +149,7 @@
     "truncated": false,
     "faceCheck": {
       "ran": true,
-      "candidates": 230,
+      "candidates": 228,
       "faces": 0
     }
   },
@@ -162,19 +166,174 @@
   "contrast": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 0,
+    "warningCount": 6,
     "infoCount": 0,
-    "findings": [],
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.91:1; WCAG AA requires 3:1.",
+        "text": "示例文件 · 虚构 · 仅供测试",
+        "fg": "rgb(228,71,43)",
+        "bg": "rgb(52,57,60)",
+        "ratio": 2.91,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(229,76,49)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 155.70001220703125,
+          "y": 334.2623291015625,
+          "width": 696.6000366210938,
+          "height": 61.7235107421875
+        },
+        "time": 6.217,
+        "times": [
+          6.217
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
+        "text": "关于支持科技企业发展的措施",
+        "fg": "rgb(14,17,22)",
+        "bg": "rgb(52,56,60)",
+        "ratio": 1.6,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(127,129,132)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 155.70001220703125,
+          "y": 419.205810546875,
+          "width": 696.6000366210938,
+          "height": 55.32891845703125
+        },
+        "time": 6.217,
+        "times": [
+          6.217
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
+        "text": "第三条",
+        "fg": "rgb(14,17,22)",
+        "bg": "rgb(52,56,60)",
+        "ratio": 1.6,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(127,129,132)",
+        "large": true,
+        "selector": "#sc01-clause-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 155.70001220703125,
+          "y": 610.9522094726562,
+          "width": 150.92999267578125,
+          "height": 72.5625
+        },
+        "time": 6.217,
+        "times": [
+          6.217
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.59:1; WCAG AA requires 3:1.",
+        "text": "重点支持五类科技企业",
+        "fg": "rgb(14,17,22)",
+        "bg": "rgb(51,56,59)",
+        "ratio": 1.59,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(127,129,132)",
+        "large": true,
+        "selector": "#sc01-clause-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 322.1099853515625,
+          "y": 610.9522094726562,
+          "width": 503.0999755859375,
+          "height": 72.9404296875
+        },
+        "time": 6.217,
+        "times": [
+          6.217
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
+        "text": "五",
+        "fg": "rgb(101,39,31)",
+        "bg": "rgb(51,56,59)",
+        "ratio": 1.05,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(158,119,114)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 524,
+          "y": 613.984375,
+          "width": 51.9840087890625,
+          "height": 75.3768310546875
+        },
+        "time": 6.217,
+        "times": [
+          6.217
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
+        "text": "5",
+        "fg": "rgb(101,39,31)",
+        "bg": "rgb(51,56,59)",
+        "ratio": 1.05,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(158,119,114)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-overlap": ""
+        },
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 524,
+          "y": 613.984375,
+          "width": 31.65972900390625,
+          "height": 75.3768310546875
+        },
+        "time": 6.217,
+        "times": [
+          6.217
+        ]
+      }
+    ],
     "enabled": true,
     "samples": [
       0,
       3.617,
-      6.142,
+      6.217,
       7.833,
       11.1
     ],
     "checked": 22,
-    "passed": 22
+    "passed": 16
   },
   "craft": {
     "ok": true,
@@ -200,25 +359,25 @@
   "snapshots": {
     "enabled": true,
     "files": [
-      ".hyperframes/artifacts/snapshots/a9c7dc2a-108c-4ef5-8632-13ab451d0c9b/frame-00-at-0.0s.png",
-      ".hyperframes/artifacts/snapshots/a9c7dc2a-108c-4ef5-8632-13ab451d0c9b/frame-01-at-3.6s.png",
-      ".hyperframes/artifacts/snapshots/a9c7dc2a-108c-4ef5-8632-13ab451d0c9b/frame-02-at-6.1s.png",
-      ".hyperframes/artifacts/snapshots/a9c7dc2a-108c-4ef5-8632-13ab451d0c9b/frame-03-at-7.8s.png",
-      ".hyperframes/artifacts/snapshots/a9c7dc2a-108c-4ef5-8632-13ab451d0c9b/frame-04-at-11.1s.png"
+      ".hyperframes/artifacts/snapshots/2b0483df-ce85-476c-b796-43ae40eb91f8/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/2b0483df-ce85-476c-b796-43ae40eb91f8/frame-01-at-3.6s.png",
+      ".hyperframes/artifacts/snapshots/2b0483df-ce85-476c-b796-43ae40eb91f8/frame-02-at-6.2s.png",
+      ".hyperframes/artifacts/snapshots/2b0483df-ce85-476c-b796-43ae40eb91f8/frame-03-at-7.8s.png",
+      ".hyperframes/artifacts/snapshots/2b0483df-ce85-476c-b796-43ae40eb91f8/frame-04-at-11.1s.png"
     ],
     "times": [
       0,
       3.617,
-      6.142,
+      6.217,
       7.833,
       11.1
     ],
     "findingFiles": []
   },
   "saved": {
-    "id": "940811bf-b65e-46b0-b7e9-b256af8b6041",
-    "revision": "ebcd02fb-96c3-4162-a913-e3f1ca7929c6",
-    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/940811bf-b65e-46b0-b7e9-b256af8b6041.json",
+    "id": "b8bf9cf1-f486-4410-8a6f-359b94a0c429",
+    "revision": "166c0e33-4506-4f4d-b2d6-4a423ba0a943",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/b8bf9cf1-f486-4410-8a6f-359b94a0c429.json",
     "attribution": "recorded-revision"
   },
   "_meta": {

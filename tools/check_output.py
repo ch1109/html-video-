@@ -31,6 +31,16 @@ def bright_fraction(gray: bytes, threshold: int = BRIGHT_LUMA) -> float:
     return sum(b > threshold for b in gray) / len(gray) if gray else 0.0
 
 
+def edge_silences(video: str | Path, duration: float) -> tuple[float, float]:
+    """首尾静音单独以 50 ms 精度测量（S0 复核：d=1.0 的检测把 0.5 s 前导静音报成 0）。"""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-nostdin", "-i", str(video), "-af",
+                        "silencedetect=n=-45dB:d=0.05", "-f", "null", "-"], capture_output=True, text=True)
+    sil = parse_silence(p.stderr, duration)
+    head = next((b - a for a, b in sil if a <= 0.02), 0.0)
+    tail = next((b - a for a, b in sil if b >= duration - 0.02), 0.0)
+    return head, tail
+
+
 def first_frame_gray(video: str | Path) -> bytes:
     p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-frames:v", "1",
                         "-vf", "scale=108:192,format=gray", "-f", "rawvideo", "-"], capture_output=True)
@@ -130,8 +140,7 @@ def inspect(video: str | Path, expect: dict) -> Result:
         inner = [s for s in sil if s[0] > EDGE_TOL and s[1] < duration - EDGE_TOL]
         res.add_check(Check("silence", "needs-review" if inner else "pass", sil,
                             "中段非预期静音需人工确认" if inner else "无中段长静音"))
-        head = next((s[1] - s[0] for s in sil if s[0] <= EDGE_TOL), 0.0)
-        tail = next((s[1] - s[0] for s in sil if s[1] >= duration - EDGE_TOL), 0.0)
+        head, tail = edge_silences(video, duration)
         edge_bad = head > HEAD_SILENCE_MAX or tail > TAIL_SILENCE_MAX
         res.add_check(Check("edge-silence", "needs-review" if edge_bad else "pass",
                             {"headSec": round(head, 3), "tailSec": round(tail, 3)},

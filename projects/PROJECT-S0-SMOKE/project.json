@@ -129,6 +129,22 @@
         "log": "checks/render-v005.log"
       },
       "changes": "按独立 Reviewer 意见修订（见 statusHistory）",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v006 取代"
+    },
+    {
+      "version": "v006",
+      "path": "exports/v006.mp4",
+      "sha256": "ccde25995f2622cc0ddd642813487eb08956fc48a845b39322a8529f49083cce",
+      "compositionFingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v006.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 7.0,
+        "wallSec": 8.14,
+        "log": "checks/render-v006.log"
+      },
+      "changes": "五→5 过渡先让位再变形；其余同 v005",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -267,6 +283,27 @@
       "status": "awaiting_review",
       "at": "2026-12-05T20:39:56",
       "runId": "RUN-20261205-203956-4a6c"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-05T20:47:45",
+      "runId": "RUN-20261205-204745-74db",
+      "note": "按 v005 复核：五→5 改为先让位再变形（卡片 0.25s 退场后数字才位移放大）"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T20:48:04",
+      "runId": "RUN-20261205-204804-2045"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-05T20:48:12",
+      "runId": "RUN-20261205-204812-9dd5"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-05T20:51:30",
+      "runId": "RUN-20261205-205130-5e61"
     }
   ]
 }

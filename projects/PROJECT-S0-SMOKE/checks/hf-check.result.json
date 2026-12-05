@@ -1,12 +1,61 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261205-203932-cafe",
+  "runId": "RUN-20261205-204804-c8f0",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
     "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
   ],
-  "issues": [],
+  "issues": [
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) @ 6.217s",
+      "message": "Contrast is 2.91:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2) @ 6.217s",
+      "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "#sc01-clause-a @ 6.217s",
+      "message": "Contrast is 1.6:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "#sc01-clause-b @ 6.217s",
+      "message": "Contrast is 1.59:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(1) @ 6.217s",
+      "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(2) @ 6.217s",
+      "message": "Contrast is 1.05:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    }
+  ],
   "checks": [
     {
       "name": "lint",
@@ -53,7 +102,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 0,
+        "warnings": 6,
         "escalated": 0
       },
       "detail": null
@@ -87,7 +136,7 @@
   ],
   "metrics": {
     "snapshots": 5,
-    "fingerprint": "sha256:7af74b698fb2be40241c2e6a737571eede34b9c3b23e901964664e1ae1c57cb2",
+    "fingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
     "durationMs": 2
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"

@@ -1,0 +1,434 @@
+{
+  "video": {
+    "path": "projects/PROJECT-S0-SMOKE/exports/v006.mp4",
+    "version": "v006",
+    "sha256": "ccde25995f2622cc0ddd642813487eb08956fc48a845b39322a8529f49083cce",
+    "outputCheckedSameFile": true
+  },
+  "compositionFingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
+  "tokensLint": {
+    "status": "pass",
+    "metrics": {
+      "filesScanned": 4,
+      "fingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19"
+    },
+    "checks": [
+      {
+        "name": "files-scanned",
+        "state": "pass",
+        "value": 4,
+        "detail": "composition 下的 html/css/js 文件数"
+      },
+      {
+        "name": "tokens-css",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-family",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "color-palette",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-size",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      }
+    ],
+    "issues": []
+  },
+  "hyperframesCheck": {
+    "status": "pass",
+    "metrics": {
+      "fingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19"
+    },
+    "checks": [
+      {
+        "name": "lint",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "runtime",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "layout",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "motion",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "contrast",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 6,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "craft",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "audio",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "brand-safe-area",
+        "state": "not-applicable",
+        "value": null,
+        "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+      }
+    ],
+    "issues": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) @ 6.217s",
+        "message": "Contrast is 2.91:1; WCAG AA requires 3:1."
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2) @ 6.217s",
+        "message": "Contrast is 1.6:1; WCAG AA requires 3:1."
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "location": "#sc01-clause-a @ 6.217s",
+        "message": "Contrast is 1.6:1; WCAG AA requires 3:1."
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "location": "#sc01-clause-b @ 6.217s",
+        "message": "Contrast is 1.59:1; WCAG AA requires 3:1."
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(1) @ 6.217s",
+        "message": "Contrast is 1.05:1; WCAG AA requires 3:1."
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "location": "div > div:nth-of-type(1) > div > div:nth-of-type(4) > span:nth-of-type(2) @ 6.217s",
+        "message": "Contrast is 1.05:1; WCAG AA requires 3:1."
+      }
+    ],
+    "coverage": {
+      "contrast": {
+        "standard": "WCAG AA：正文 4.5:1，大字 3:1",
+        "elementsChecked": 22,
+        "passed": 16,
+        "sampleTimes": [
+          0,
+          3.617,
+          6.217,
+          7.833,
+          11.1
+        ]
+      },
+      "motion": {
+        "assertionsFile": "index.motion.json",
+        "seekSamples": 223,
+        "enabled": true
+      }
+    }
+  },
+  "mediaOutput": {
+    "status": "pass",
+    "metrics": {
+      "sha256": "ccde25995f2622cc0ddd642813487eb08956fc48a845b39322a8529f49083cce"
+    },
+    "checks": [
+      {
+        "name": "spec",
+        "state": "pass",
+        "value": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        },
+        "detail": "期望 1080x1920@30"
+      },
+      {
+        "name": "duration",
+        "state": "pass",
+        "value": {
+          "frames": 333
+        },
+        "detail": "期望 333 帧（容差 1 帧）"
+      },
+      {
+        "name": "audio-present",
+        "state": "pass",
+        "value": true,
+        "detail": null
+      },
+      {
+        "name": "decode",
+        "state": "pass",
+        "value": null,
+        "detail": "完整解码 0 错误"
+      },
+      {
+        "name": "loudness",
+        "state": "pass",
+        "value": {
+          "I": -16.1,
+          "LRA": 1.1,
+          "TP": -4.5
+        },
+        "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+      },
+      {
+        "name": "clipping",
+        "state": "pass",
+        "value": -4.5,
+        "detail": "真峰值 ≥ 0 dBFS 判削波"
+      },
+      {
+        "name": "silence",
+        "state": "pass",
+        "value": [
+          [
+            9.960354,
+            11.114667
+          ]
+        ],
+        "detail": "无中段长静音"
+      },
+      {
+        "name": "edge-silence",
+        "state": "pass",
+        "value": {
+          "headSec": 0.511,
+          "tailSec": 1.154
+        },
+        "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+      },
+      {
+        "name": "first-frame",
+        "state": "pass",
+        "value": 0.1696,
+        "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+      }
+    ],
+    "issues": []
+  },
+  "alignment": {
+    "status": "pass",
+    "metrics": {},
+    "checks": [
+      {
+        "name": "coverage",
+        "state": "pass",
+        "value": 1.0,
+        "detail": "0 处转写差异，已以原脚本为准"
+      },
+      {
+        "name": "content-match",
+        "state": "pass",
+        "value": 0,
+        "detail": "whisper-cpp/small 转写与脚本差异数；强制对齐本身无法发现念错"
+      },
+      {
+        "name": "pause-agreement",
+        "state": "pass",
+        "value": 2.4,
+        "detail": "4 处标点停顿；最大边界误差（帧），容差 3 帧"
+      }
+    ],
+    "issues": []
+  },
+  "timing": {
+    "rules": [
+      "镜头连续无缺口/重叠",
+      "cue 与镜头起点锚定对齐 token（漂移即报）",
+      "锚点文字与脚本一致",
+      "字幕拼接与脚本逐字一致",
+      "口播尾留上限",
+      "index.html 时长 = 时间轴总长"
+    ],
+    "issues": [],
+    "captions": [
+      {
+        "text": "新政策第三条明确提出",
+        "startFrame": 18,
+        "endFrameExclusive": 101
+      },
+      {
+        "text": "重点支持五类科技企业",
+        "startFrame": 101,
+        "endFrameExclusive": 173
+      },
+      {
+        "text": "这五类企业",
+        "startFrame": 173,
+        "endFrameExclusive": 215
+      },
+      {
+        "text": "将获得专项资金",
+        "startFrame": 215,
+        "endFrameExclusive": 264
+      },
+      {
+        "text": "和税收优惠",
+        "startFrame": 264,
+        "endFrameExclusive": 300
+      }
+    ]
+  },
+  "notCovered": [
+    "Reviewer 只能看静态帧与音频包络，无法感知连续运动与听感",
+    "平台安全区按 HyperFrames 内置预设，未在真机 App 叠层核对",
+    "口播为 macOS TTS 占位（tts-preview）",
+    "无参考片、无批准风格，tokens 为项目内临时值",
+    "背景为程序生成纹理"
+  ],
+  "injectionRegression": {
+    "purpose": "在工程副本上注入违规，证明各检查确实会拦截并阻断渲染",
+    "compositionFingerprint": "sha256:2f3dd53b827ccf1f67ec1a7d148e959e179835e0bcb44afe078bfaa7e0998e19",
+    "cases": [
+      {
+        "id": "control",
+        "desc": "对照组：不注入",
+        "rendered": true,
+        "asExpected": true,
+        "caughtBy": []
+      },
+      {
+        "id": "font",
+        "desc": "未批准字体（Comic Sans MS）",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "GATE_NOT_PASSED",
+          "STATE_NOT_CHECKED",
+          "TOKEN_FONT_UNAPPROVED",
+          "font_family_without_font_face"
+        ]
+      },
+      {
+        "id": "color",
+        "desc": "色板外颜色（#00ff66）",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "GATE_NOT_PASSED",
+          "STATE_NOT_CHECKED",
+          "TOKEN_COLOR_OUTSIDE_PALETTE"
+        ]
+      },
+      {
+        "id": "overflow",
+        "desc": "文字溢出（固定宽度容器内放长文案）",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "GATE_NOT_PASSED",
+          "STATE_NOT_CHECKED",
+          "text_box_overflow"
+        ]
+      },
+      {
+        "id": "safe-zone",
+        "desc": "安全区越界（要点标签 left 120→40px）",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "GATE_NOT_PASSED",
+          "PLATFORM_SAFE_ZONE",
+          "STATE_NOT_CHECKED"
+        ]
+      },
+      {
+        "id": "missing-video",
+        "desc": "删除背景视频素材",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "GATE_NOT_PASSED",
+          "STATE_NOT_CHECKED",
+          "http_error",
+          "missing_local_asset"
+        ]
+      },
+      {
+        "id": "missing-audio",
+        "desc": "删除口播音频素材",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "GATE_NOT_PASSED",
+          "STATE_NOT_CHECKED",
+          "audio_src_not_found",
+          "http_error"
+        ]
+      },
+      {
+        "id": "stale",
+        "desc": "检查通过后再改工程（标签色改为 ink）",
+        "rendered": false,
+        "asExpected": true,
+        "caughtBy": [
+          "STALE_CHECK"
+        ]
+      }
+    ]
+  }
+}
