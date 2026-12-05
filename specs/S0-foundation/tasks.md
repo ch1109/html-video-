@@ -31,14 +31,14 @@
 - [x] T3.5 写 `plan/storyboard.json`，帧区间取自对齐结果（R4.4、R4.5）
 - [x] T3.6 编写 HyperFrames composition（SC-01 / S001–S002，共享 `sc01-num5`）；跑 `compile_tokens lint` 和 `hyperframes lint`
 - [x] T3.7 `hyperframes check --json`（加 zones），结果为 ok；用 `snapshot` 自查关键帧（R5.1）
-- [x] T3.8 `render --quality delivery`（R5.2）；交付版 v004 经 `tools/render.py` 门禁渲染
+- [x] T3.8 `render --quality delivery`（R5.2）；交付版 v004 经 `tools/render.py` 门禁渲染；按复核意见迭代到 v007
 - [x] T3.9 运行 `make_contact_sheet` 和 `check_output`；按真实产物推进 `project.json` 状态（R5.3、R5.4、R7.2）
 
 ## T4 违规注入（R6）
 - [x] T4.1 在冒烟项目的副本上依次注入：未批准字体、色板外颜色、文字溢出、安全区越界、删除素材；记录每项由哪个检查拦截、给出的定位、渲染是否被阻断
 
 ## T5 独立 Reviewer 试跑（R8）
-- [ ] T5.1 用干净上下文子代理，只输入脚本、tokens、联系表和检查报告；输出写入 `checks/review-report.md`，标注「技术冒烟，非审美验收」
+- [x] T5.1 用干净上下文子代理，只输入脚本、tokens、联系表和检查报告；输出写入 `checks/review-report.md`，标注「技术冒烟，非审美验收」（实际进行 4 轮：review-report.md / -v005 / -v006 / -v007，见 ADR-001 §9）
 
 ## T6 收尾（R9）
 - [x] T6.1 编写 `ADR-001-s0-validation.md`
