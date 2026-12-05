@@ -75,6 +75,22 @@ def clean_transcript(units: list[dict]) -> list[dict]:
             for u in units if u["text"].strip()]
 
 
+LINE_GAP_SEC, LINE_MAX_CHARS = 0.35, 30
+
+
+def group_lines(units: list[dict], gap: float = LINE_GAP_SEC, max_chars: int = LINE_MAX_CHARS) -> list[dict]:
+    """逐字/逐词时间码 → 句级：相邻单元停顿 > gap 或累计超过 max_chars 时断句。"""
+    lines: list[dict] = []
+    for u in units:
+        cur = lines[-1] if lines else None
+        if cur and u["start"] - cur["end"] <= gap and len(cur["text"]) + len(u["text"]) <= max_chars:
+            cur["text"] += u["text"]
+            cur["end"] = u["end"]
+        else:
+            lines.append({"text": u["text"], "start": u["start"], "end": u["end"]})
+    return lines
+
+
 def fresh(path: Path, inputs: dict) -> bool:
     try:
         return json.loads(path.read_text(encoding="utf-8")).get("inputs") == inputs
@@ -169,7 +185,9 @@ class Analyzer:
         return f"{len(secs)} sections"
 
     def transcript(self) -> str:
-        out, inputs = self.an / "transcript.json", {"ref": self.sha, "step": "transcript", "model": TRANSCRIBE_MODEL}
+        out = self.an / "transcript.json"
+        inputs = {"ref": self.sha, "step": "transcript", "model": TRANSCRIBE_MODEL, "gap": LINE_GAP_SEC,
+                  "maxChars": LINE_MAX_CHARS}
         if self._skip(out, inputs):
             return "cached"
         with tempfile.TemporaryDirectory() as tmp:
@@ -183,10 +201,12 @@ class Analyzer:
                 raise RuntimeError(f"transcribe 失败: {(p.stderr or p.stdout)[-600:]}")
             data = json.loads(Path(path).read_text(encoding="utf-8"))
         units = data if isinstance(data, list) else data.get("words", [])
-        lines = clean_transcript(units)
-        write_with_inputs(out, {"engine": f"whisper-cpp/{TRANSCRIBE_MODEL}", "granularity": "整句（中文）",
-                                "note": "转写仅供研究，可能有误；不作事实陈述", "lines": lines}, inputs)
-        return f"{len(lines)} lines"
+        chars = clean_transcript(units)
+        lines = group_lines(chars)
+        write_with_inputs(out, {"engine": f"whisper-cpp/{TRANSCRIBE_MODEL}", "granularity": "逐字（chars）+ 按停顿聚合的句（lines）",
+                                "lineRule": {"gapSec": LINE_GAP_SEC, "maxChars": LINE_MAX_CHARS},
+                                "note": "转写仅供研究，可能有误；不作事实陈述", "chars": chars, "lines": lines}, inputs)
+        return f"{len(chars)} chars / {len(lines)} lines"
 
     def audio(self) -> str:
         out, inputs = self.an / "audio.json", {"ref": self.sha, "step": "audio"}

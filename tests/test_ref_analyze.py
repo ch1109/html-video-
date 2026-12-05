@@ -61,3 +61,13 @@ def test_shots_and_keyframes_on_synthetic_cut(tmp_path):
     assert len(shots) == 2 and abs(shots[1]["start"] - 2.0) < 0.1
     assert shots[1]["startFrame"] == round(shots[1]["start"] * 25)
     assert len(list((ref / "keyframes").glob("shot-*.jpg"))) == 2 and (ref / "keyframes" / "overview.jpg").exists()
+
+
+def test_group_lines_by_pause_and_length():
+    chars = [{"text": c, "start": i * 0.2, "end": i * 0.2 + 0.18} for i, c in enumerate("今年五月")]
+    chars += [{"text": c, "start": 2.0 + i * 0.2, "end": 2.0 + i * 0.2 + 0.18} for i, c in enumerate("他拒绝了")]
+    lines = ra.group_lines(chars, gap=0.35, max_chars=30)
+    assert [ln["text"] for ln in lines] == ["今年五月", "他拒绝了"]
+    assert lines[1]["start"] == 2.0 and abs(lines[1]["end"] - 2.78) < 1e-9
+    long = [{"text": "字", "start": i * 0.1, "end": i * 0.1 + 0.09} for i in range(10)]
+    assert [len(ln["text"]) for ln in ra.group_lines(long, gap=0.35, max_chars=4)] == [4, 4, 2]
