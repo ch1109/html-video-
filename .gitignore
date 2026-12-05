@@ -36,3 +36,8 @@ catalog-cache/
 # 参考原片只存本地一份（仅本地学习授权）
 references/*/source/
 references/*/analysis/.work/
+
+# S1 复刻项目：可由 scripts/s1_prepare.py 与 hf_check 重新生成的副本和快照
+projects/PROJECT-S1-REPRO-*/composition/kit/
+projects/PROJECT-S1-REPRO-*/composition/assets/vendor/
+projects/PROJECT-S1-REPRO-*/checks/snapshots/

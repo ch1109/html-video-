@@ -1,0 +1,2043 @@
+{
+  "engine": "whisperx",
+  "model": "whisperx/small+wav2vec2-zh",
+  "audio": "projects/PROJECT-S1-REPRO-A/inputs/voice-tts.wav",
+  "audioDurationSec": 20.475375,
+  "rawUnits": [
+    {
+      "text": "在",
+      "start": 0.031,
+      "end": 0.151
+    },
+    {
+      "text": "大",
+      "start": 0.151,
+      "end": 0.291
+    },
+    {
+      "text": "厂",
+      "start": 0.291,
+      "end": 0.492
+    },
+    {
+      "text": "某",
+      "start": 0.492,
+      "end": 0.652
+    },
+    {
+      "text": "业",
+      "start": 0.652,
+      "end": 0.772
+    },
+    {
+      "text": "务",
+      "start": 0.772,
+      "end": 0.912
+    },
+    {
+      "text": "县",
+      "start": 0.912,
+      "end": 1.093
+    },
+    {
+      "text": "工",
+      "start": 1.093,
+      "end": 1.253
+    },
+    {
+      "text": "区",
+      "start": 1.253,
+      "end": 1.353
+    },
+    {
+      "text": "的",
+      "start": 1.353,
+      "end": 1.473
+    },
+    {
+      "text": "会",
+      "start": 1.473,
+      "end": 1.593
+    },
+    {
+      "text": "议",
+      "start": 1.593,
+      "end": 1.734
+    },
+    {
+      "text": "室",
+      "start": 1.734,
+      "end": 2.034
+    },
+    {
+      "text": ",",
+      "start": 2.034,
+      "end": 2.134
+    },
+    {
+      "text": "周",
+      "start": 2.134,
+      "end": 2.275
+    },
+    {
+      "text": "园",
+      "start": 2.275,
+      "end": 2.475
+    },
+    {
+      "text": ",",
+      "start": 2.475,
+      "end": 2.695
+    },
+    {
+      "text": "游",
+      "start": 2.695,
+      "end": 2.855
+    },
+    {
+      "text": "戏",
+      "start": 2.855,
+      "end": 2.996
+    },
+    {
+      "text": "公",
+      "start": 2.996,
+      "end": 3.156
+    },
+    {
+      "text": "司",
+      "start": 3.156,
+      "end": 3.316
+    },
+    {
+      "text": "创",
+      "start": 3.316,
+      "end": 3.496
+    },
+    {
+      "text": "始",
+      "start": 3.496,
+      "end": 3.617
+    },
+    {
+      "text": "人",
+      "start": 3.617,
+      "end": 3.797
+    },
+    {
+      "text": ",",
+      "start": 3.797,
+      "end": 4.037
+    },
+    {
+      "text": "曾",
+      "start": 4.037,
+      "end": 4.238
+    },
+    {
+      "text": "在",
+      "start": 4.238,
+      "end": 4.378
+    },
+    {
+      "text": "大",
+      "start": 4.378,
+      "end": 4.518
+    },
+    {
+      "text": "厂",
+      "start": 4.518,
+      "end": 4.738
+    },
+    {
+      "text": "负",
+      "start": 4.738,
+      "end": 4.859
+    },
+    {
+      "text": "责",
+      "start": 4.859,
+      "end": 4.999
+    },
+    {
+      "text": "国",
+      "start": 4.999,
+      "end": 5.159
+    },
+    {
+      "text": "计",
+      "start": 5.159,
+      "end": 5.299
+    },
+    {
+      "text": "划",
+      "start": 5.299,
+      "end": 5.459
+    },
+    {
+      "text": "出",
+      "start": 5.459,
+      "end": 5.6
+    },
+    {
+      "text": "海",
+      "start": 5.6,
+      "end": 5.8
+    },
+    {
+      "text": "。",
+      "start": 5.8,
+      "end": 5.96
+    },
+    {
+      "text": "他",
+      "start": 5.96,
+      "end": 6.121
+    },
+    {
+      "text": "创",
+      "start": 6.121,
+      "end": 6.281
+    },
+    {
+      "text": "业",
+      "start": 6.281,
+      "end": 6.441
+    },
+    {
+      "text": "后",
+      "start": 6.441,
+      "end": 6.601
+    },
+    {
+      "text": ",",
+      "start": 6.601,
+      "end": 6.822
+    },
+    {
+      "text": "老",
+      "start": 6.822,
+      "end": 6.982
+    },
+    {
+      "text": "东",
+      "start": 6.982,
+      "end": 7.102
+    },
+    {
+      "text": "家",
+      "start": 7.102,
+      "end": 7.282
+    },
+    {
+      "text": "想",
+      "start": 7.282,
+      "end": 7.423
+    },
+    {
+      "text": "挖",
+      "start": 7.423,
+      "end": 7.583
+    },
+    {
+      "text": "他",
+      "start": 7.583,
+      "end": 7.743
+    },
+    {
+      "text": "回",
+      "start": 7.743,
+      "end": 7.903
+    },
+    {
+      "text": "去",
+      "start": 7.903,
+      "end": 8.064
+    },
+    {
+      "text": ",",
+      "start": 8.064,
+      "end": 8.264
+    },
+    {
+      "text": "他",
+      "start": 8.264,
+      "end": 8.404
+    },
+    {
+      "text": "拒",
+      "start": 8.404,
+      "end": 8.524
+    },
+    {
+      "text": "绝",
+      "start": 8.524,
+      "end": 8.624
+    },
+    {
+      "text": "了",
+      "start": 8.624,
+      "end": 8.644
+    },
+    {
+      "text": "。",
+      "start": 8.644,
+      "end": 8.905
+    },
+    {
+      "text": "今",
+      "start": 8.905,
+      "end": 9.045
+    },
+    {
+      "text": "年",
+      "start": 9.045,
+      "end": 9.185
+    },
+    {
+      "text": "5",
+      "start": 9.185,
+      "end": 9.326
+    },
+    {
+      "text": "月",
+      "start": 9.326,
+      "end": 9.686
+    },
+    {
+      "text": ",",
+      "start": 9.686,
+      "end": 9.706
+    },
+    {
+      "text": "大",
+      "start": 9.706,
+      "end": 9.846
+    },
+    {
+      "text": "厂",
+      "start": 9.846,
+      "end": 10.067
+    },
+    {
+      "text": "创",
+      "start": 10.067,
+      "end": 10.247
+    },
+    {
+      "text": "始",
+      "start": 10.247,
+      "end": 10.367
+    },
+    {
+      "text": "人",
+      "start": 10.367,
+      "end": 10.547
+    },
+    {
+      "text": ",",
+      "start": 10.547,
+      "end": 10.788
+    },
+    {
+      "text": "这",
+      "start": 10.788,
+      "end": 10.908
+    },
+    {
+      "text": "位",
+      "start": 10.908,
+      "end": 11.108
+    },
+    {
+      "text": "全",
+      "start": 11.108,
+      "end": 11.309
+    },
+    {
+      "text": "球",
+      "start": 11.309,
+      "end": 11.489
+    },
+    {
+      "text": "顶",
+      "start": 11.489,
+      "end": 11.629
+    },
+    {
+      "text": "级",
+      "start": 11.629,
+      "end": 11.829
+    },
+    {
+      "text": "富",
+      "start": 11.829,
+      "end": 11.93
+    },
+    {
+      "text": "豪",
+      "start": 11.93,
+      "end": 12.13
+    },
+    {
+      "text": ",",
+      "start": 12.13,
+      "end": 12.35
+    },
+    {
+      "text": "看",
+      "start": 12.35,
+      "end": 12.49
+    },
+    {
+      "text": "到",
+      "start": 12.49,
+      "end": 12.631
+    },
+    {
+      "text": "了",
+      "start": 12.631,
+      "end": 12.751
+    },
+    {
+      "text": "他",
+      "start": 12.751,
+      "end": 12.871
+    },
+    {
+      "text": "的",
+      "start": 12.871,
+      "end": 12.991
+    },
+    {
+      "text": "创",
+      "start": 12.991,
+      "end": 13.131
+    },
+    {
+      "text": "业",
+      "start": 13.131,
+      "end": 13.292
+    },
+    {
+      "text": "报",
+      "start": 13.292,
+      "end": 13.432
+    },
+    {
+      "text": "道",
+      "start": 13.432,
+      "end": 13.793
+    },
+    {
+      "text": ",",
+      "start": 13.793,
+      "end": 13.813
+    },
+    {
+      "text": "约",
+      "start": 13.813,
+      "end": 13.953
+    },
+    {
+      "text": "他",
+      "start": 13.953,
+      "end": 14.133
+    },
+    {
+      "text": "吃",
+      "start": 14.133,
+      "end": 14.293
+    },
+    {
+      "text": "饭",
+      "start": 14.293,
+      "end": 14.434
+    },
+    {
+      "text": ",",
+      "start": 14.434,
+      "end": 14.654
+    },
+    {
+      "text": "饭",
+      "start": 14.654,
+      "end": 14.814
+    },
+    {
+      "text": "吃",
+      "start": 14.814,
+      "end": 14.954
+    },
+    {
+      "text": "了",
+      "start": 14.954,
+      "end": 15.075
+    },
+    {
+      "text": "两",
+      "start": 15.075,
+      "end": 15.235
+    },
+    {
+      "text": "个",
+      "start": 15.235,
+      "end": 15.355
+    },
+    {
+      "text": "多",
+      "start": 15.355,
+      "end": 15.495
+    },
+    {
+      "text": "小",
+      "start": 15.495,
+      "end": 15.696
+    },
+    {
+      "text": "时",
+      "start": 15.696,
+      "end": 15.836
+    },
+    {
+      "text": ",",
+      "start": 15.836,
+      "end": 16.116
+    },
+    {
+      "text": "基",
+      "start": 16.116,
+      "end": 16.236
+    },
+    {
+      "text": "本",
+      "start": 16.236,
+      "end": 16.377
+    },
+    {
+      "text": "是",
+      "start": 16.377,
+      "end": 16.557
+    },
+    {
+      "text": "创",
+      "start": 16.557,
+      "end": 16.737
+    },
+    {
+      "text": "始",
+      "start": 16.737,
+      "end": 16.837
+    },
+    {
+      "text": "人",
+      "start": 16.837,
+      "end": 17.018
+    },
+    {
+      "text": "在",
+      "start": 17.018,
+      "end": 17.158
+    },
+    {
+      "text": "问",
+      "start": 17.158,
+      "end": 17.318
+    },
+    {
+      "text": ",",
+      "start": 17.318,
+      "end": 17.538
+    },
+    {
+      "text": "问",
+      "start": 17.538,
+      "end": 17.639
+    },
+    {
+      "text": "得",
+      "start": 17.639,
+      "end": 17.739
+    },
+    {
+      "text": "很",
+      "start": 17.739,
+      "end": 17.879
+    },
+    {
+      "text": "细",
+      "start": 17.879,
+      "end": 18.219
+    },
+    {
+      "text": ",",
+      "start": 18.219,
+      "end": 18.28
+    },
+    {
+      "text": "为",
+      "start": 18.28,
+      "end": 18.4
+    },
+    {
+      "text": "什",
+      "start": 18.4,
+      "end": 18.48
+    },
+    {
+      "text": "么",
+      "start": 18.48,
+      "end": 18.6
+    },
+    {
+      "text": "做",
+      "start": 18.6,
+      "end": 18.72
+    },
+    {
+      "text": "而",
+      "start": 18.72,
+      "end": 18.86
+    },
+    {
+      "text": "已",
+      "start": 18.86,
+      "end": 18.921
+    },
+    {
+      "text": "游",
+      "start": 18.921,
+      "end": 19.061
+    },
+    {
+      "text": "戏",
+      "start": 19.061,
+      "end": 19.221
+    },
+    {
+      "text": ",",
+      "start": 19.221,
+      "end": 19.421
+    },
+    {
+      "text": "思",
+      "start": 19.421,
+      "end": 19.542
+    },
+    {
+      "text": "考",
+      "start": 19.542,
+      "end": 19.722
+    },
+    {
+      "text": "路",
+      "start": 19.722,
+      "end": 19.862
+    },
+    {
+      "text": "径",
+      "start": 19.862,
+      "end": 20.002
+    },
+    {
+      "text": "是",
+      "start": 20.002,
+      "end": 20.142
+    },
+    {
+      "text": "什",
+      "start": 20.142,
+      "end": 20.243
+    },
+    {
+      "text": "么",
+      "start": 20.243,
+      "end": 20.443
+    },
+    {
+      "text": "?",
+      "start": 20.443,
+      "end": 20.463
+    }
+  ],
+  "fps": 30.0,
+  "rounding": "startFrame=floor(start*fps); endFrameExclusive=max(ceil(end*fps), startFrame+1)",
+  "tokens": [
+    {
+      "text": "在",
+      "punct": "",
+      "lead": "",
+      "start": 0.031,
+      "end": 0.151,
+      "source": "aligned",
+      "startFrame": 0,
+      "endFrameExclusive": 5
+    },
+    {
+      "text": "大",
+      "punct": "",
+      "lead": "",
+      "start": 0.151,
+      "end": 0.291,
+      "source": "aligned",
+      "startFrame": 4,
+      "endFrameExclusive": 9
+    },
+    {
+      "text": "厂",
+      "punct": "",
+      "lead": "",
+      "start": 0.291,
+      "end": 0.492,
+      "source": "aligned",
+      "startFrame": 8,
+      "endFrameExclusive": 15
+    },
+    {
+      "text": "某",
+      "punct": "",
+      "lead": "",
+      "start": 0.492,
+      "end": 0.652,
+      "source": "aligned",
+      "startFrame": 14,
+      "endFrameExclusive": 20
+    },
+    {
+      "text": "业",
+      "punct": "",
+      "lead": "",
+      "start": 0.652,
+      "end": 0.772,
+      "source": "aligned",
+      "startFrame": 19,
+      "endFrameExclusive": 24
+    },
+    {
+      "text": "务",
+      "punct": "",
+      "lead": "",
+      "start": 0.772,
+      "end": 0.912,
+      "source": "aligned",
+      "startFrame": 23,
+      "endFrameExclusive": 28
+    },
+    {
+      "text": "线",
+      "punct": "",
+      "lead": "",
+      "start": 0.912,
+      "end": 1.093,
+      "source": "interpolated",
+      "startFrame": 27,
+      "endFrameExclusive": 33
+    },
+    {
+      "text": "工",
+      "punct": "",
+      "lead": "",
+      "start": 1.093,
+      "end": 1.253,
+      "source": "aligned",
+      "startFrame": 32,
+      "endFrameExclusive": 38
+    },
+    {
+      "text": "区",
+      "punct": "",
+      "lead": "",
+      "start": 1.253,
+      "end": 1.353,
+      "source": "aligned",
+      "startFrame": 37,
+      "endFrameExclusive": 41
+    },
+    {
+      "text": "的",
+      "punct": "",
+      "lead": "",
+      "start": 1.353,
+      "end": 1.473,
+      "source": "aligned",
+      "startFrame": 40,
+      "endFrameExclusive": 45
+    },
+    {
+      "text": "会",
+      "punct": "",
+      "lead": "",
+      "start": 1.473,
+      "end": 1.593,
+      "source": "aligned",
+      "startFrame": 44,
+      "endFrameExclusive": 48
+    },
+    {
+      "text": "议",
+      "punct": "",
+      "lead": "",
+      "start": 1.593,
+      "end": 1.734,
+      "source": "aligned",
+      "startFrame": 47,
+      "endFrameExclusive": 53
+    },
+    {
+      "text": "室",
+      "punct": "，",
+      "lead": "",
+      "start": 1.734,
+      "end": 2.034,
+      "source": "aligned",
+      "startFrame": 52,
+      "endFrameExclusive": 62
+    },
+    {
+      "text": "周",
+      "punct": "",
+      "lead": "",
+      "start": 2.134,
+      "end": 2.275,
+      "source": "aligned",
+      "startFrame": 64,
+      "endFrameExclusive": 69
+    },
+    {
+      "text": "远",
+      "punct": "，",
+      "lead": "",
+      "start": 2.275,
+      "end": 2.475,
+      "source": "interpolated",
+      "startFrame": 68,
+      "endFrameExclusive": 75
+    },
+    {
+      "text": "游",
+      "punct": "",
+      "lead": "",
+      "start": 2.695,
+      "end": 2.855,
+      "source": "aligned",
+      "startFrame": 80,
+      "endFrameExclusive": 86
+    },
+    {
+      "text": "戏",
+      "punct": "",
+      "lead": "",
+      "start": 2.855,
+      "end": 2.996,
+      "source": "aligned",
+      "startFrame": 85,
+      "endFrameExclusive": 90
+    },
+    {
+      "text": "公",
+      "punct": "",
+      "lead": "",
+      "start": 2.996,
+      "end": 3.156,
+      "source": "aligned",
+      "startFrame": 89,
+      "endFrameExclusive": 95
+    },
+    {
+      "text": "司",
+      "punct": "",
+      "lead": "",
+      "start": 3.156,
+      "end": 3.316,
+      "source": "aligned",
+      "startFrame": 94,
+      "endFrameExclusive": 100
+    },
+    {
+      "text": "创",
+      "punct": "",
+      "lead": "",
+      "start": 3.316,
+      "end": 3.496,
+      "source": "aligned",
+      "startFrame": 99,
+      "endFrameExclusive": 105
+    },
+    {
+      "text": "始",
+      "punct": "",
+      "lead": "",
+      "start": 3.496,
+      "end": 3.617,
+      "source": "aligned",
+      "startFrame": 104,
+      "endFrameExclusive": 109
+    },
+    {
+      "text": "人",
+      "punct": "，",
+      "lead": "",
+      "start": 3.617,
+      "end": 3.797,
+      "source": "aligned",
+      "startFrame": 108,
+      "endFrameExclusive": 114
+    },
+    {
+      "text": "曾",
+      "punct": "",
+      "lead": "",
+      "start": 4.037,
+      "end": 4.238,
+      "source": "aligned",
+      "startFrame": 121,
+      "endFrameExclusive": 128
+    },
+    {
+      "text": "在",
+      "punct": "",
+      "lead": "",
+      "start": 4.238,
+      "end": 4.378,
+      "source": "aligned",
+      "startFrame": 127,
+      "endFrameExclusive": 132
+    },
+    {
+      "text": "大",
+      "punct": "",
+      "lead": "",
+      "start": 4.378,
+      "end": 4.518,
+      "source": "aligned",
+      "startFrame": 131,
+      "endFrameExclusive": 136
+    },
+    {
+      "text": "厂",
+      "punct": "",
+      "lead": "",
+      "start": 4.518,
+      "end": 4.738,
+      "source": "aligned",
+      "startFrame": 135,
+      "endFrameExclusive": 143
+    },
+    {
+      "text": "负",
+      "punct": "",
+      "lead": "",
+      "start": 4.738,
+      "end": 4.859,
+      "source": "aligned",
+      "startFrame": 142,
+      "endFrameExclusive": 146
+    },
+    {
+      "text": "责",
+      "punct": "",
+      "lead": "",
+      "start": 4.859,
+      "end": 4.999,
+      "source": "aligned",
+      "startFrame": 145,
+      "endFrameExclusive": 150
+    },
+    {
+      "text": "国",
+      "punct": "",
+      "lead": "",
+      "start": 4.999,
+      "end": 5.159,
+      "source": "aligned",
+      "startFrame": 149,
+      "endFrameExclusive": 155
+    },
+    {
+      "text": "际",
+      "punct": "",
+      "lead": "",
+      "start": 5.159,
+      "end": 5.308999999999999,
+      "source": "interpolated",
+      "startFrame": 154,
+      "endFrameExclusive": 160
+    },
+    {
+      "text": "化",
+      "punct": "",
+      "lead": "",
+      "start": 5.308999999999999,
+      "end": 5.459,
+      "source": "interpolated",
+      "startFrame": 159,
+      "endFrameExclusive": 164
+    },
+    {
+      "text": "出",
+      "punct": "",
+      "lead": "",
+      "start": 5.459,
+      "end": 5.6,
+      "source": "aligned",
+      "startFrame": 163,
+      "endFrameExclusive": 168
+    },
+    {
+      "text": "海",
+      "punct": "。",
+      "lead": "",
+      "start": 5.6,
+      "end": 5.8,
+      "source": "aligned",
+      "startFrame": 168,
+      "endFrameExclusive": 174
+    },
+    {
+      "text": "他",
+      "punct": "",
+      "lead": "",
+      "start": 5.96,
+      "end": 6.121,
+      "source": "aligned",
+      "startFrame": 178,
+      "endFrameExclusive": 184
+    },
+    {
+      "text": "创",
+      "punct": "",
+      "lead": "",
+      "start": 6.121,
+      "end": 6.281,
+      "source": "aligned",
+      "startFrame": 183,
+      "endFrameExclusive": 189
+    },
+    {
+      "text": "业",
+      "punct": "",
+      "lead": "",
+      "start": 6.281,
+      "end": 6.441,
+      "source": "aligned",
+      "startFrame": 188,
+      "endFrameExclusive": 194
+    },
+    {
+      "text": "后",
+      "punct": "，",
+      "lead": "",
+      "start": 6.441,
+      "end": 6.601,
+      "source": "aligned",
+      "startFrame": 193,
+      "endFrameExclusive": 199
+    },
+    {
+      "text": "老",
+      "punct": "",
+      "lead": "",
+      "start": 6.822,
+      "end": 6.982,
+      "source": "aligned",
+      "startFrame": 204,
+      "endFrameExclusive": 210
+    },
+    {
+      "text": "东",
+      "punct": "",
+      "lead": "",
+      "start": 6.982,
+      "end": 7.102,
+      "source": "aligned",
+      "startFrame": 209,
+      "endFrameExclusive": 214
+    },
+    {
+      "text": "家",
+      "punct": "",
+      "lead": "",
+      "start": 7.102,
+      "end": 7.282,
+      "source": "aligned",
+      "startFrame": 213,
+      "endFrameExclusive": 219
+    },
+    {
+      "text": "想",
+      "punct": "",
+      "lead": "",
+      "start": 7.282,
+      "end": 7.423,
+      "source": "aligned",
+      "startFrame": 218,
+      "endFrameExclusive": 223
+    },
+    {
+      "text": "挖",
+      "punct": "",
+      "lead": "",
+      "start": 7.423,
+      "end": 7.583,
+      "source": "aligned",
+      "startFrame": 222,
+      "endFrameExclusive": 228
+    },
+    {
+      "text": "他",
+      "punct": "",
+      "lead": "",
+      "start": 7.583,
+      "end": 7.743,
+      "source": "aligned",
+      "startFrame": 227,
+      "endFrameExclusive": 233
+    },
+    {
+      "text": "回",
+      "punct": "",
+      "lead": "",
+      "start": 7.743,
+      "end": 7.903,
+      "source": "aligned",
+      "startFrame": 232,
+      "endFrameExclusive": 238
+    },
+    {
+      "text": "去",
+      "punct": "，",
+      "lead": "",
+      "start": 7.903,
+      "end": 8.064,
+      "source": "aligned",
+      "startFrame": 237,
+      "endFrameExclusive": 242
+    },
+    {
+      "text": "他",
+      "punct": "",
+      "lead": "",
+      "start": 8.264,
+      "end": 8.404,
+      "source": "aligned",
+      "startFrame": 247,
+      "endFrameExclusive": 253
+    },
+    {
+      "text": "拒",
+      "punct": "",
+      "lead": "",
+      "start": 8.404,
+      "end": 8.524,
+      "source": "aligned",
+      "startFrame": 252,
+      "endFrameExclusive": 256
+    },
+    {
+      "text": "绝",
+      "punct": "",
+      "lead": "",
+      "start": 8.524,
+      "end": 8.624,
+      "source": "aligned",
+      "startFrame": 255,
+      "endFrameExclusive": 259
+    },
+    {
+      "text": "了",
+      "punct": "。",
+      "lead": "",
+      "start": 8.624,
+      "end": 8.644,
+      "source": "aligned",
+      "startFrame": 258,
+      "endFrameExclusive": 260
+    },
+    {
+      "text": "今",
+      "punct": "",
+      "lead": "",
+      "start": 8.905,
+      "end": 9.045,
+      "source": "aligned",
+      "startFrame": 267,
+      "endFrameExclusive": 272
+    },
+    {
+      "text": "年",
+      "punct": "",
+      "lead": "",
+      "start": 9.045,
+      "end": 9.185,
+      "source": "aligned",
+      "startFrame": 271,
+      "endFrameExclusive": 276
+    },
+    {
+      "text": "五",
+      "punct": "",
+      "lead": "",
+      "start": 9.185,
+      "end": 9.326,
+      "source": "interpolated",
+      "startFrame": 275,
+      "endFrameExclusive": 280
+    },
+    {
+      "text": "月",
+      "punct": "，",
+      "lead": "",
+      "start": 9.326,
+      "end": 9.686,
+      "source": "aligned",
+      "startFrame": 279,
+      "endFrameExclusive": 291
+    },
+    {
+      "text": "大",
+      "punct": "",
+      "lead": "",
+      "start": 9.706,
+      "end": 9.846,
+      "source": "aligned",
+      "startFrame": 291,
+      "endFrameExclusive": 296
+    },
+    {
+      "text": "厂",
+      "punct": "",
+      "lead": "",
+      "start": 9.846,
+      "end": 10.067,
+      "source": "aligned",
+      "startFrame": 295,
+      "endFrameExclusive": 303
+    },
+    {
+      "text": "创",
+      "punct": "",
+      "lead": "",
+      "start": 10.067,
+      "end": 10.247,
+      "source": "aligned",
+      "startFrame": 302,
+      "endFrameExclusive": 308
+    },
+    {
+      "text": "始",
+      "punct": "",
+      "lead": "",
+      "start": 10.247,
+      "end": 10.367,
+      "source": "aligned",
+      "startFrame": 307,
+      "endFrameExclusive": 312
+    },
+    {
+      "text": "人",
+      "punct": "，",
+      "lead": "",
+      "start": 10.367,
+      "end": 10.547,
+      "source": "aligned",
+      "startFrame": 311,
+      "endFrameExclusive": 317
+    },
+    {
+      "text": "这",
+      "punct": "",
+      "lead": "",
+      "start": 10.788,
+      "end": 10.908,
+      "source": "aligned",
+      "startFrame": 323,
+      "endFrameExclusive": 328
+    },
+    {
+      "text": "位",
+      "punct": "",
+      "lead": "",
+      "start": 10.908,
+      "end": 11.108,
+      "source": "aligned",
+      "startFrame": 327,
+      "endFrameExclusive": 334
+    },
+    {
+      "text": "全",
+      "punct": "",
+      "lead": "",
+      "start": 11.108,
+      "end": 11.309,
+      "source": "aligned",
+      "startFrame": 333,
+      "endFrameExclusive": 340
+    },
+    {
+      "text": "球",
+      "punct": "",
+      "lead": "",
+      "start": 11.309,
+      "end": 11.489,
+      "source": "aligned",
+      "startFrame": 339,
+      "endFrameExclusive": 345
+    },
+    {
+      "text": "顶",
+      "punct": "",
+      "lead": "",
+      "start": 11.489,
+      "end": 11.629,
+      "source": "aligned",
+      "startFrame": 344,
+      "endFrameExclusive": 349
+    },
+    {
+      "text": "级",
+      "punct": "",
+      "lead": "",
+      "start": 11.629,
+      "end": 11.829,
+      "source": "aligned",
+      "startFrame": 348,
+      "endFrameExclusive": 355
+    },
+    {
+      "text": "富",
+      "punct": "",
+      "lead": "",
+      "start": 11.829,
+      "end": 11.93,
+      "source": "aligned",
+      "startFrame": 354,
+      "endFrameExclusive": 358
+    },
+    {
+      "text": "豪",
+      "punct": "，",
+      "lead": "",
+      "start": 11.93,
+      "end": 12.13,
+      "source": "aligned",
+      "startFrame": 357,
+      "endFrameExclusive": 364
+    },
+    {
+      "text": "看",
+      "punct": "",
+      "lead": "",
+      "start": 12.35,
+      "end": 12.49,
+      "source": "aligned",
+      "startFrame": 370,
+      "endFrameExclusive": 375
+    },
+    {
+      "text": "到",
+      "punct": "",
+      "lead": "",
+      "start": 12.49,
+      "end": 12.631,
+      "source": "aligned",
+      "startFrame": 374,
+      "endFrameExclusive": 379
+    },
+    {
+      "text": "了",
+      "punct": "",
+      "lead": "",
+      "start": 12.631,
+      "end": 12.751,
+      "source": "aligned",
+      "startFrame": 378,
+      "endFrameExclusive": 383
+    },
+    {
+      "text": "他",
+      "punct": "",
+      "lead": "",
+      "start": 12.751,
+      "end": 12.871,
+      "source": "aligned",
+      "startFrame": 382,
+      "endFrameExclusive": 387
+    },
+    {
+      "text": "的",
+      "punct": "",
+      "lead": "",
+      "start": 12.871,
+      "end": 12.991,
+      "source": "aligned",
+      "startFrame": 386,
+      "endFrameExclusive": 390
+    },
+    {
+      "text": "创",
+      "punct": "",
+      "lead": "",
+      "start": 12.991,
+      "end": 13.131,
+      "source": "aligned",
+      "startFrame": 389,
+      "endFrameExclusive": 394
+    },
+    {
+      "text": "业",
+      "punct": "",
+      "lead": "",
+      "start": 13.131,
+      "end": 13.292,
+      "source": "aligned",
+      "startFrame": 393,
+      "endFrameExclusive": 399
+    },
+    {
+      "text": "报",
+      "punct": "",
+      "lead": "",
+      "start": 13.292,
+      "end": 13.432,
+      "source": "aligned",
+      "startFrame": 398,
+      "endFrameExclusive": 403
+    },
+    {
+      "text": "道",
+      "punct": "，",
+      "lead": "",
+      "start": 13.432,
+      "end": 13.793,
+      "source": "aligned",
+      "startFrame": 402,
+      "endFrameExclusive": 414
+    },
+    {
+      "text": "约",
+      "punct": "",
+      "lead": "",
+      "start": 13.813,
+      "end": 13.953,
+      "source": "aligned",
+      "startFrame": 414,
+      "endFrameExclusive": 419
+    },
+    {
+      "text": "他",
+      "punct": "",
+      "lead": "",
+      "start": 13.953,
+      "end": 14.133,
+      "source": "aligned",
+      "startFrame": 418,
+      "endFrameExclusive": 424
+    },
+    {
+      "text": "吃",
+      "punct": "",
+      "lead": "",
+      "start": 14.133,
+      "end": 14.293,
+      "source": "aligned",
+      "startFrame": 423,
+      "endFrameExclusive": 429
+    },
+    {
+      "text": "饭",
+      "punct": "。",
+      "lead": "",
+      "start": 14.293,
+      "end": 14.434,
+      "source": "aligned",
+      "startFrame": 428,
+      "endFrameExclusive": 434
+    },
+    {
+      "text": "饭",
+      "punct": "",
+      "lead": "",
+      "start": 14.654,
+      "end": 14.814,
+      "source": "aligned",
+      "startFrame": 439,
+      "endFrameExclusive": 445
+    },
+    {
+      "text": "吃",
+      "punct": "",
+      "lead": "",
+      "start": 14.814,
+      "end": 14.954,
+      "source": "aligned",
+      "startFrame": 444,
+      "endFrameExclusive": 449
+    },
+    {
+      "text": "了",
+      "punct": "",
+      "lead": "",
+      "start": 14.954,
+      "end": 15.075,
+      "source": "aligned",
+      "startFrame": 448,
+      "endFrameExclusive": 453
+    },
+    {
+      "text": "两",
+      "punct": "",
+      "lead": "",
+      "start": 15.075,
+      "end": 15.235,
+      "source": "aligned",
+      "startFrame": 452,
+      "endFrameExclusive": 458
+    },
+    {
+      "text": "个",
+      "punct": "",
+      "lead": "",
+      "start": 15.235,
+      "end": 15.355,
+      "source": "aligned",
+      "startFrame": 457,
+      "endFrameExclusive": 461
+    },
+    {
+      "text": "多",
+      "punct": "",
+      "lead": "",
+      "start": 15.355,
+      "end": 15.495,
+      "source": "aligned",
+      "startFrame": 460,
+      "endFrameExclusive": 465
+    },
+    {
+      "text": "小",
+      "punct": "",
+      "lead": "",
+      "start": 15.495,
+      "end": 15.696,
+      "source": "aligned",
+      "startFrame": 464,
+      "endFrameExclusive": 471
+    },
+    {
+      "text": "时",
+      "punct": "，",
+      "lead": "",
+      "start": 15.696,
+      "end": 15.836,
+      "source": "aligned",
+      "startFrame": 470,
+      "endFrameExclusive": 476
+    },
+    {
+      "text": "基",
+      "punct": "",
+      "lead": "",
+      "start": 16.116,
+      "end": 16.236,
+      "source": "aligned",
+      "startFrame": 483,
+      "endFrameExclusive": 488
+    },
+    {
+      "text": "本",
+      "punct": "",
+      "lead": "",
+      "start": 16.236,
+      "end": 16.377,
+      "source": "aligned",
+      "startFrame": 487,
+      "endFrameExclusive": 492
+    },
+    {
+      "text": "是",
+      "punct": "",
+      "lead": "",
+      "start": 16.377,
+      "end": 16.557,
+      "source": "aligned",
+      "startFrame": 491,
+      "endFrameExclusive": 497
+    },
+    {
+      "text": "创",
+      "punct": "",
+      "lead": "",
+      "start": 16.557,
+      "end": 16.737,
+      "source": "aligned",
+      "startFrame": 496,
+      "endFrameExclusive": 503
+    },
+    {
+      "text": "始",
+      "punct": "",
+      "lead": "",
+      "start": 16.737,
+      "end": 16.837,
+      "source": "aligned",
+      "startFrame": 502,
+      "endFrameExclusive": 506
+    },
+    {
+      "text": "人",
+      "punct": "",
+      "lead": "",
+      "start": 16.837,
+      "end": 17.018,
+      "source": "aligned",
+      "startFrame": 505,
+      "endFrameExclusive": 511
+    },
+    {
+      "text": "在",
+      "punct": "",
+      "lead": "",
+      "start": 17.018,
+      "end": 17.158,
+      "source": "aligned",
+      "startFrame": 510,
+      "endFrameExclusive": 515
+    },
+    {
+      "text": "问",
+      "punct": "，",
+      "lead": "",
+      "start": 17.158,
+      "end": 17.318,
+      "source": "aligned",
+      "startFrame": 514,
+      "endFrameExclusive": 520
+    },
+    {
+      "text": "问",
+      "punct": "",
+      "lead": "",
+      "start": 17.538,
+      "end": 17.639,
+      "source": "aligned",
+      "startFrame": 526,
+      "endFrameExclusive": 530
+    },
+    {
+      "text": "得",
+      "punct": "",
+      "lead": "",
+      "start": 17.639,
+      "end": 17.739,
+      "source": "aligned",
+      "startFrame": 529,
+      "endFrameExclusive": 533
+    },
+    {
+      "text": "很",
+      "punct": "",
+      "lead": "",
+      "start": 17.739,
+      "end": 17.879,
+      "source": "aligned",
+      "startFrame": 532,
+      "endFrameExclusive": 537
+    },
+    {
+      "text": "细",
+      "punct": "：",
+      "lead": "",
+      "start": 17.879,
+      "end": 18.219,
+      "source": "aligned",
+      "startFrame": 536,
+      "endFrameExclusive": 547
+    },
+    {
+      "text": "为",
+      "punct": "",
+      "lead": "",
+      "start": 18.28,
+      "end": 18.4,
+      "source": "aligned",
+      "startFrame": 548,
+      "endFrameExclusive": 552
+    },
+    {
+      "text": "什",
+      "punct": "",
+      "lead": "",
+      "start": 18.4,
+      "end": 18.48,
+      "source": "aligned",
+      "startFrame": 552,
+      "endFrameExclusive": 555
+    },
+    {
+      "text": "么",
+      "punct": "",
+      "lead": "",
+      "start": 18.48,
+      "end": 18.6,
+      "source": "aligned",
+      "startFrame": 554,
+      "endFrameExclusive": 558
+    },
+    {
+      "text": "做",
+      "punct": "",
+      "lead": "",
+      "start": 18.6,
+      "end": 18.72,
+      "source": "aligned",
+      "startFrame": 558,
+      "endFrameExclusive": 562
+    },
+    {
+      "text": "AI",
+      "punct": "",
+      "lead": "",
+      "start": 18.72,
+      "end": 18.921,
+      "source": "interpolated",
+      "startFrame": 561,
+      "endFrameExclusive": 568
+    },
+    {
+      "text": "游",
+      "punct": "",
+      "lead": "",
+      "start": 18.921,
+      "end": 19.061,
+      "source": "aligned",
+      "startFrame": 567,
+      "endFrameExclusive": 572
+    },
+    {
+      "text": "戏",
+      "punct": "？",
+      "lead": "",
+      "start": 19.061,
+      "end": 19.221,
+      "source": "aligned",
+      "startFrame": 571,
+      "endFrameExclusive": 577
+    },
+    {
+      "text": "思",
+      "punct": "",
+      "lead": "",
+      "start": 19.421,
+      "end": 19.542,
+      "source": "aligned",
+      "startFrame": 582,
+      "endFrameExclusive": 587
+    },
+    {
+      "text": "考",
+      "punct": "",
+      "lead": "",
+      "start": 19.542,
+      "end": 19.722,
+      "source": "aligned",
+      "startFrame": 586,
+      "endFrameExclusive": 592
+    },
+    {
+      "text": "路",
+      "punct": "",
+      "lead": "",
+      "start": 19.722,
+      "end": 19.862,
+      "source": "aligned",
+      "startFrame": 591,
+      "endFrameExclusive": 596
+    },
+    {
+      "text": "径",
+      "punct": "",
+      "lead": "",
+      "start": 19.862,
+      "end": 20.002,
+      "source": "aligned",
+      "startFrame": 595,
+      "endFrameExclusive": 601
+    },
+    {
+      "text": "是",
+      "punct": "",
+      "lead": "",
+      "start": 20.002,
+      "end": 20.142,
+      "source": "aligned",
+      "startFrame": 600,
+      "endFrameExclusive": 605
+    },
+    {
+      "text": "什",
+      "punct": "",
+      "lead": "",
+      "start": 20.142,
+      "end": 20.243,
+      "source": "aligned",
+      "startFrame": 604,
+      "endFrameExclusive": 608
+    },
+    {
+      "text": "么",
+      "punct": "？",
+      "lead": "",
+      "start": 20.243,
+      "end": 20.443,
+      "source": "aligned",
+      "startFrame": 607,
+      "endFrameExclusive": 614
+    }
+  ],
+  "sentences": [
+    {
+      "text": "在大厂某业务线工区的会议室，周远，游戏公司创始人，曾在大厂负责国际化出海。",
+      "tokenRange": [
+        0,
+        33
+      ],
+      "start": 0.031,
+      "end": 5.8,
+      "startFrame": 0,
+      "endFrameExclusive": 174
+    },
+    {
+      "text": "他创业后，老东家想挖他回去，他拒绝了。",
+      "tokenRange": [
+        33,
+        49
+      ],
+      "start": 5.96,
+      "end": 8.644,
+      "startFrame": 178,
+      "endFrameExclusive": 260
+    },
+    {
+      "text": "今年五月，大厂创始人，这位全球顶级富豪，看到了他的创业报道，约他吃饭。",
+      "tokenRange": [
+        49,
+        79
+      ],
+      "start": 8.905,
+      "end": 14.434,
+      "startFrame": 267,
+      "endFrameExclusive": 434
+    },
+    {
+      "text": "饭吃了两个多小时，基本是创始人在问，问得很细：为什么做AI游戏？",
+      "tokenRange": [
+        79,
+        106
+      ],
+      "start": 14.654,
+      "end": 19.221,
+      "startFrame": 439,
+      "endFrameExclusive": 577
+    },
+    {
+      "text": "思考路径是什么？",
+      "tokenRange": [
+        106,
+        113
+      ],
+      "start": 19.421,
+      "end": 20.443,
+      "startFrame": 582,
+      "endFrameExclusive": 614
+    }
+  ],
+  "diffs": [
+    {
+      "op": "replace",
+      "script": "线",
+      "transcript": "县"
+    },
+    {
+      "op": "replace",
+      "script": "远",
+      "transcript": "园"
+    },
+    {
+      "op": "replace",
+      "script": "际化",
+      "transcript": "计划"
+    },
+    {
+      "op": "replace",
+      "script": "五",
+      "transcript": "5"
+    },
+    {
+      "op": "replace",
+      "script": "AI",
+      "transcript": "而已"
+    }
+  ],
+  "coverage": 0.9469,
+  "pauseAgreement": {
+    "state": "needs-review",
+    "pairs": 17,
+    "maxErrorSec": 0.21062500000000028,
+    "meanErrorSec": 0.07171576470588259,
+    "details": [
+      {
+        "token": 12,
+        "text": "室，",
+        "silence": [
+          1.909479,
+          2.119729
+        ],
+        "errorSec": 0.12452099999999988
+      },
+      {
+        "token": 14,
+        "text": "远，",
+        "silence": [
+          2.475563,
+          2.677083
+        ],
+        "errorSec": 0.01791699999999974
+      },
+      {
+        "token": 21,
+        "text": "人，",
+        "silence": [
+          3.816688,
+          4.022521
+        ],
+        "errorSec": 0.019687999999999928
+      },
+      {
+        "token": 32,
+        "text": "海。",
+        "silence": [
+          5.795812,
+          5.946187
+        ],
+        "errorSec": 0.013812999999999853
+      },
+      {
+        "token": 36,
+        "text": "后，",
+        "silence": [
+          6.593479,
+          6.800542
+        ],
+        "errorSec": 0.021457999999999977
+      },
+      {
+        "token": 44,
+        "text": "去，",
+        "silence": [
+          8.064333,
+          8.251812
+        ],
+        "errorSec": 0.012188000000000088
+      },
+      {
+        "token": 48,
+        "text": "了。",
+        "silence": [
+          8.727042,
+          8.878208
+        ],
+        "errorSec": 0.08304200000000073
+      },
+      {
+        "token": 52,
+        "text": "月，",
+        "silence": [
+          9.475375,
+          9.684208
+        ],
+        "errorSec": 0.21062500000000028
+      },
+      {
+        "token": 57,
+        "text": "人，",
+        "silence": [
+          10.548917,
+          10.761917
+        ],
+        "errorSec": 0.026082999999999856
+      },
+      {
+        "token": 65,
+        "text": "豪，",
+        "silence": [
+          12.112042,
+          12.314875
+        ],
+        "errorSec": 0.03512499999999896
+      },
+      {
+        "token": 74,
+        "text": "道，",
+        "silence": [
+          13.591604,
+          13.785917
+        ],
+        "errorSec": 0.20139599999999902
+      },
+      {
+        "token": 78,
+        "text": "饭。",
+        "silence": [
+          14.423792,
+          14.616417
+        ],
+        "errorSec": 0.0375829999999997
+      },
+      {
+        "token": 86,
+        "text": "时，",
+        "silence": [
+          15.866875,
+          16.076375
+        ],
+        "errorSec": 0.03962500000000091
+      },
+      {
+        "token": 94,
+        "text": "问，",
+        "silence": [
+          17.311917,
+          17.515583
+        ],
+        "errorSec": 0.022417000000000797
+      },
+      {
+        "token": 98,
+        "text": "细：",
+        "silence": [
+          18.034646,
+          18.239979
+        ],
+        "errorSec": 0.18435400000000257
+      },
+      {
+        "token": 105,
+        "text": "戏？",
+        "silence": [
+          19.207583,
+          19.357563
+        ],
+        "errorSec": 0.06343700000000041
+      },
+      {
+        "token": 112,
+        "text": "么？",
+        "silence": [
+          20.337104,
+          20.475375
+        ],
+        "errorSec": 0.10589600000000132
+      }
+    ]
+  }
+}

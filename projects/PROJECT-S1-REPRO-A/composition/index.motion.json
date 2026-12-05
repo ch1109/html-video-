@@ -1,0 +1,45 @@
+{
+  "duration": 21.533,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#a-room-label",
+      "bySec": 1.967
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-name",
+      "bySec": 3.233
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-badge",
+      "bySec": 7.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-square",
+      "bySec": 9.8
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-founder-label",
+      "bySec": 11.067
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-clock",
+      "bySec": 14.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-q1",
+      "bySec": 19.167
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#a-q2",
+      "bySec": 20.3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<template>
+  <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920" class="k-captions">
+    <div id="captions-band" class="caption-band"></div>
+  </div>
+  <script>
+    (function () {
+      // GEN-010：字幕组完全来自 TIMING.captions（对齐结果 + 标点与词边界分组），原文忠实，一次只显示一组
+      const T = window.TIMING;
+      const sec = (f) => f / T.fps;
+      const band = document.getElementById("captions-band");
+      const tl = gsap.timeline({ paused: true });
+      T.captions.forEach((g, i) => {
+        const el = document.createElement("div");
+        el.className = "k-caption-group";
+        el.id = "captions-g" + i;
+        el.textContent = g.text;
+        band.appendChild(el);
+        tl.set(el, { visibility: "visible" }, sec(g.startFrame));
+        tl.set(el, { visibility: "hidden" }, sec(g.endFrameExclusive));
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

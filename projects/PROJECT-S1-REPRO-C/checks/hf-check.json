@@ -1,0 +1,2345 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 20,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.367,
+        "selector": "#c-graph",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 136.07,
+          "top": 420,
+          "right": 1136.07,
+          "bottom": 1240,
+          "width": 1000,
+          "height": 820
+        },
+        "containerSelector": "#c-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 56.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 136.07,
+          "y": 420,
+          "width": 1000,
+          "height": 820
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.423,
+        "occurrences": 10,
+        "heldMs": 455.99999999999994,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242,
+          2.317,
+          2.367,
+          2.37,
+          2.423
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 15.717,
+        "selector": "#c-cp-needle",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 190,
+          "y": -1436,
+          "width": 280,
+          "height": 280
+        },
+        "rect": {
+          "left": 190,
+          "top": -1436,
+          "right": 470,
+          "bottom": -1156,
+          "width": 280,
+          "height": 280
+        },
+        "message": "Rotating element's bounding-box center drifts 2185px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 15.717,
+        "lastSeen": 15.717,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.717
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.742,
+        "selector": "#c-s1",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -5.25,
+          "top": 0,
+          "right": 1074.75,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#c-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 5.25
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": -5.25,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 1.742,
+        "lastSeen": 2.017,
+        "occurrences": 5,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.742,
+          1.817,
+          1.892,
+          1.967,
+          2.017
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 1.892,
+        "selector": "#c-card > div:nth-of-type(1)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -31.75,
+          "top": 760,
+          "right": 448.25,
+          "bottom": 1330,
+          "width": 480,
+          "height": 570
+        },
+        "containerSelector": "#main",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 31.75
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": -31.75,
+          "y": 760,
+          "width": 480,
+          "height": 570
+        },
+        "firstSeen": 1.892,
+        "lastSeen": 1.967,
+        "occurrences": 2,
+        "heldMs": 75.00000000000017,
+        "times": [
+          1.892,
+          1.967
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(3)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 437,
+          "right": 1956,
+          "bottom": 495,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "模型研发",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 437,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(4)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 529,
+          "right": 1956,
+          "bottom": 587,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "增长中台",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 529,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(5)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 621,
+          "right": 1916,
+          "bottom": 679,
+          "width": 120,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "商业化",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 836
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 621,
+          "width": 120,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(6)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 713,
+          "right": 1956,
+          "bottom": 771,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "内容生态",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 713,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(7)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 805,
+          "right": 1956,
+          "bottom": 863,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "创作工具",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 805,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(8)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 897,
+          "right": 1956,
+          "bottom": 955,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "海外业务",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 897,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(9)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 989,
+          "right": 1956,
+          "bottom": 1047,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "数据平台",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 989,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(10)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 1081,
+          "right": 1956,
+          "bottom": 1139,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "用户产品",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 1081,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.967,
+        "selector": "#c-graph > div:nth-of-type(11)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1796,
+          "top": 1173,
+          "right": 1956,
+          "bottom": 1231,
+          "width": 160,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "基础架构",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 876
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1796,
+          "y": 1173,
+          "width": 160,
+          "height": 58
+        },
+        "firstSeen": 1.967,
+        "lastSeen": 2.242,
+        "occurrences": 6,
+        "heldMs": 274.9999999999999,
+        "times": [
+          1.967,
+          2.017,
+          2.067,
+          2.117,
+          2.167,
+          2.242
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.017,
+        "selector": "#c-ghost-node",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -80.25,
+          "top": 981,
+          "right": 39.75,
+          "bottom": 1039,
+          "width": 120,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "映画系",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 80.25
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": -80.25,
+          "y": 981,
+          "width": 120,
+          "height": 58
+        },
+        "firstSeen": 2.017,
+        "lastSeen": 2.017,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.017
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 2.017,
+        "selector": "#c-graph",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 997.38,
+          "top": 420,
+          "right": 1997.38,
+          "bottom": 1240,
+          "width": 1000,
+          "height": 820
+        },
+        "containerSelector": "#c-stage",
+        "text": "北辰系 模型研发 增长中台 商业化 内容生态 创作工具 海外业务 数据平台 用户产品 基础架构",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 997.38,
+          "y": 420,
+          "width": 1000,
+          "height": 820
+        },
+        "firstSeen": 2.017,
+        "lastSeen": 2.017,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.017
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 5.458,
+        "selector": "#c-w3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 1061.8,
+          "top": 930,
+          "right": 1173.8,
+          "bottom": 1230,
+          "width": 112,
+          "height": 300
+        },
+        "containerSelector": "#c-s3",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1061.8,
+          "y": 930,
+          "width": 112,
+          "height": 300
+        },
+        "firstSeen": 5.458,
+        "lastSeen": 5.458,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.458
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7.992,
+        "selector": "#c-s3",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": -8,
+          "right": 1080,
+          "bottom": 1912,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#c-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 8
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 0,
+          "y": -8,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 7.992,
+        "lastSeen": 8.25,
+        "occurrences": 5,
+        "heldMs": 258,
+        "times": [
+          7.992,
+          8.083,
+          8.142,
+          8.2,
+          8.25
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.2,
+        "selector": "#c-s4",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1080,
+          "top": 0,
+          "right": 2160,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#c-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 1080
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1080,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 8.2,
+        "lastSeen": 15.717,
+        "occurrences": 11,
+        "heldMs": 512.9999999999999,
+        "times": [
+          8.2,
+          8.25,
+          8.3,
+          8.35,
+          8.4,
+          8.528,
+          8.656,
+          8.713,
+          15.517,
+          15.667,
+          15.717
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 8.25,
+        "selector": "#c-s4",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 957.38,
+          "top": 0,
+          "right": 2037.38,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#c-stage",
+        "text": "方向一度混乱",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 957.38,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 8.25,
+        "lastSeen": 8.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.25
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.667,
+        "selector": "#c-s6",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1080,
+          "top": 0,
+          "right": 2160,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#c-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 1080
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1080,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 15.667,
+        "lastSeen": 16.18,
+        "occurrences": 8,
+        "heldMs": 512.9999999999999,
+        "times": [
+          15.667,
+          15.717,
+          15.767,
+          15.817,
+          15.867,
+          15.995,
+          16.123,
+          16.18
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 15.717,
+        "selector": "#c-s6",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 957.38,
+          "top": 0,
+          "right": 2037.38,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#c-stage",
+        "text": "1 自研模型",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 957.38,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 15.717,
+        "lastSeen": 15.717,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.717
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 15.717,
+        "selector": "#c-chip-base",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1029.38,
+          "top": 960,
+          "right": 1549.38,
+          "bottom": 1016,
+          "width": 520,
+          "height": 56
+        },
+        "containerSelector": "#main",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 469.38
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1029.38,
+          "y": 960,
+          "width": 520,
+          "height": 56
+        },
+        "firstSeen": 15.717,
+        "lastSeen": 15.817,
+        "occurrences": 3,
+        "heldMs": 99.99999999999964,
+        "times": [
+          15.717,
+          15.767,
+          15.817
+        ]
+      }
+    ],
+    "duration": 23.667,
+    "samples": [
+      0,
+      0.067,
+      0.133,
+      0.267,
+      0.4,
+      0.45,
+      0.5,
+      0.65,
+      0.8,
+      0.834,
+      0.867,
+      0.969,
+      1.07,
+      1.119,
+      1.167,
+      1.315,
+      1.342,
+      1.517,
+      1.592,
+      1.667,
+      1.742,
+      1.817,
+      1.892,
+      1.967,
+      2.017,
+      2.067,
+      2.117,
+      2.167,
+      2.242,
+      2.317,
+      2.367,
+      2.37,
+      2.423,
+      2.48,
+      2.537,
+      2.752,
+      2.967,
+      2.984,
+      3,
+      3.25,
+      3.5,
+      3.55,
+      3.6,
+      3.7,
+      3.8,
+      3.85,
+      3.9,
+      3.945,
+      3.95,
+      4,
+      4.084,
+      4.167,
+      4.409,
+      4.65,
+      4.734,
+      4.817,
+      4.825,
+      4.833,
+      4.917,
+      5,
+      5.017,
+      5.033,
+      5.058,
+      5.083,
+      5.208,
+      5.333,
+      5.458,
+      5.583,
+      5.708,
+      5.833,
+      5.958,
+      6.083,
+      6.208,
+      6.333,
+      6.458,
+      6.574,
+      6.583,
+      6.708,
+      6.833,
+      6.958,
+      7.083,
+      7.1,
+      7.108,
+      7.133,
+      7.233,
+      7.333,
+      7.458,
+      7.583,
+      7.708,
+      7.833,
+      7.867,
+      7.9,
+      7.992,
+      8.083,
+      8.142,
+      8.2,
+      8.25,
+      8.3,
+      8.35,
+      8.4,
+      8.528,
+      8.656,
+      8.713,
+      8.77,
+      9.204,
+      9.369,
+      9.967,
+      10.127,
+      10.287,
+      10.377,
+      10.467,
+      10.792,
+      11.117,
+      11.292,
+      11.467,
+      11.517,
+      11.567,
+      11.617,
+      11.667,
+      11.767,
+      11.834,
+      11.867,
+      12.05,
+      12.233,
+      12.33,
+      12.427,
+      12.43,
+      12.433,
+      12.533,
+      12.633,
+      12.917,
+      13.2,
+      13.241,
+      13.283,
+      13.308,
+      13.333,
+      13.383,
+      13.433,
+      13.467,
+      13.5,
+      13.734,
+      13.967,
+      14.463,
+      14.667,
+      15.367,
+      15.517,
+      15.667,
+      15.717,
+      15.767,
+      15.817,
+      15.867,
+      15.995,
+      16.123,
+      16.18,
+      16.237,
+      16.502,
+      16.567,
+      16.767,
+      17.093,
+      17.234,
+      17.7,
+      18.025,
+      18.35,
+      18.559,
+      18.767,
+      18.867,
+      18.967,
+      19.152,
+      19.337,
+      19.535,
+      19.723,
+      19.733,
+      19.783,
+      19.833,
+      19.983,
+      20.133,
+      20.217,
+      20.3,
+      20.352,
+      20.403,
+      20.735,
+      21.067,
+      21.3,
+      21.367,
+      21.667,
+      21.692,
+      21.717,
+      21.792,
+      21.867,
+      21.992,
+      22.117,
+      22.142,
+      22.167,
+      22.202,
+      22.237,
+      22.352,
+      22.502,
+      22.767,
+      23.217,
+      23.667
+    ],
+    "transitionSamples": [
+      0,
+      0.067,
+      0.133,
+      0.267,
+      0.4,
+      0.45,
+      0.5,
+      0.65,
+      0.8,
+      0.834,
+      0.867,
+      0.969,
+      1.07,
+      1.119,
+      1.167,
+      1.342,
+      1.517,
+      1.592,
+      1.667,
+      1.742,
+      1.817,
+      1.892,
+      1.967,
+      2.017,
+      2.067,
+      2.117,
+      2.167,
+      2.242,
+      2.317,
+      2.37,
+      2.423,
+      2.48,
+      2.537,
+      2.752,
+      2.967,
+      2.984,
+      3,
+      3.25,
+      3.5,
+      3.55,
+      3.6,
+      3.7,
+      3.8,
+      3.85,
+      3.9,
+      3.95,
+      4,
+      4.084,
+      4.167,
+      4.409,
+      4.65,
+      4.734,
+      4.817,
+      4.825,
+      4.833,
+      4.917,
+      5,
+      5.017,
+      5.033,
+      5.058,
+      5.083,
+      5.208,
+      5.333,
+      5.458,
+      5.583,
+      5.708,
+      5.833,
+      5.958,
+      6.083,
+      6.208,
+      6.333,
+      6.458,
+      6.583,
+      6.708,
+      6.833,
+      6.958,
+      7.083,
+      7.108,
+      7.133,
+      7.233,
+      7.333,
+      7.458,
+      7.583,
+      7.708,
+      7.833,
+      7.867,
+      7.9,
+      7.992,
+      8.083,
+      8.142,
+      8.2,
+      8.25,
+      8.3,
+      8.35,
+      8.4,
+      8.528,
+      8.656,
+      8.713,
+      8.77,
+      9.369,
+      9.967,
+      10.127,
+      10.287,
+      10.377,
+      10.467,
+      10.792,
+      11.117,
+      11.292,
+      11.467,
+      11.517,
+      11.567,
+      11.617,
+      11.667,
+      11.767,
+      11.867,
+      12.05,
+      12.233,
+      12.33,
+      12.427,
+      12.43,
+      12.433,
+      12.533,
+      12.633,
+      12.917,
+      13.2,
+      13.241,
+      13.283,
+      13.308,
+      13.333,
+      13.383,
+      13.433,
+      13.467,
+      13.5,
+      13.734,
+      13.967,
+      14.667,
+      15.367,
+      15.517,
+      15.667,
+      15.717,
+      15.767,
+      15.817,
+      15.867,
+      15.995,
+      16.123,
+      16.18,
+      16.237,
+      16.502,
+      16.767,
+      17.234,
+      17.7,
+      18.025,
+      18.35,
+      18.559,
+      18.767,
+      18.867,
+      18.967,
+      19.152,
+      19.337,
+      19.535,
+      19.733,
+      19.783,
+      19.833,
+      19.983,
+      20.133,
+      20.217,
+      20.3,
+      20.352,
+      20.403,
+      20.735,
+      21.067,
+      21.367,
+      21.667,
+      21.692,
+      21.717,
+      21.792,
+      21.867,
+      21.992,
+      22.117,
+      22.142,
+      22.167,
+      22.202,
+      22.237,
+      22.502,
+      22.767,
+      23.217,
+      23.667
+    ],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 22,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0,
+      4,
+      8.4,
+      15.767,
+      23.667
+    ],
+    "checked": 7,
+    "passed": 7
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"模型研发\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "模型研发",
+        "selector": "#c-graph > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 437,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"增长中台\" (3 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "增长中台",
+        "selector": "#c-graph > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 529,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 3,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"商业化\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "商业化",
+        "selector": "#c-graph > div:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 621,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"内容生态\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "内容生态",
+        "selector": "#c-graph > div:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 713,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"创作工具\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "创作工具",
+        "selector": "#c-graph > div:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 805,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"海外业务\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "海外业务",
+        "selector": "#c-graph > div:nth-of-type(8)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 897,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"数据平台\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "数据平台",
+        "selector": "#c-graph > div:nth-of-type(9)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 989,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"用户产品\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "用户产品",
+        "selector": "#c-graph > div:nth-of-type(10)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 1081,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"基础架构\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "基础架构",
+        "selector": "#c-graph > div:nth-of-type(11)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1021.85,
+          "y": 1173,
+          "width": 58.14999999999998,
+          "height": 58
+        },
+        "time": 2.234,
+        "words": 2,
+        "seconds": 1.604,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 1.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.993,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.242,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.367,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.491,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 2.616,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.363,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.488,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 3.612,
+            "opacity": 0.98,
+            "heightPx": 58
+          },
+          {
+            "time": 3.737,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 3.861,
+            "opacity": 0.42,
+            "heightPx": 34
+          },
+          {
+            "time": 3.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.111,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 190
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-01-at-4.0s.png",
+      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-02-at-8.4s.png",
+      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-03-at-15.8s.png",
+      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-04-at-23.7s.png"
+    ],
+    "times": [
+      0,
+      4,
+      8.4,
+      15.767,
+      23.667
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "18ed6ba1-cfc0-4456-a17e-5b7ec672734d",
+    "revision": "98d46948-a872-459f-a332-3029d9de3729",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/18ed6ba1-cfc0-4456-a17e-5b7ec672734d.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}

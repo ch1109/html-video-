@@ -1,0 +1,173 @@
+/* STYLE-001 候选 0.1.0 实现件（kit）：只引用 tokens.css 变量。复制到项目 composition/kit/ 后使用，禁止在项目内手改。
+   基因对应：标签 GEN-002｜人物卡 GEN-003｜金属物件 GEN-004｜图谱与路径线 GEN-005/006｜字幕 GEN-010 */
+
+.k-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg-color);
+}
+.k-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--bg-texture-strength);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* 一个画面状态（GEN-007：整体甩出 / 滑入） */
+.k-state {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.k-abs {
+  position: absolute;
+}
+.k-svg {
+  position: absolute;
+  overflow: visible;
+}
+
+/* ---------- 标签（GEN-002） ---------- */
+.k-lbl,
+.k-lbl-xl,
+.k-tag {
+  position: absolute;
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  clip-path: inset(0 100% 0 0);
+}
+.k-lbl {
+  background: var(--el-label-fill);
+  color: var(--el-label-text);
+  font-size: var(--el-label-font-size);
+  padding: var(--el-label-padding);
+  border-radius: var(--el-label-radius);
+}
+.k-lbl-xl {
+  background: var(--el-labelXL-fill);
+  color: var(--el-labelXL-text);
+  font-size: var(--el-labelXL-font-size);
+  padding: var(--el-labelXL-padding);
+  border-radius: var(--el-labelXL-radius);
+}
+.k-tag {
+  background: var(--el-tag-fill);
+  color: var(--el-tag-text);
+  font-size: var(--el-tag-font-size);
+  padding: var(--el-tag-padding);
+  border-radius: var(--el-tag-radius);
+}
+.k-vert {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.06em;
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- 人物卡（GEN-003）：后层深钴蓝错位、前层钴蓝、人物在最前 ---------- */
+.k-card {
+  position: absolute;
+}
+.k-card-block,
+.k-card-deep {
+  position: absolute;
+  inset: 0;
+}
+.k-card-block {
+  background: var(--el-cardBlock-fill);
+}
+.k-card-deep {
+  background: var(--el-cardBlockDeep-fill);
+  transform: translate(var(--el-cardBlockDeep-offset-x), var(--el-cardBlockDeep-offset-y));
+}
+.k-card-person {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.k-dots {
+  position: absolute;
+  background-image: radial-gradient(var(--el-dotGrid-fill) 26%, transparent 30%);
+  background-size: 18px 18px;
+}
+/* 证据照片框（GEN-012）：四角 L 形细线 */
+.k-corners {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+}
+.k-corners::before,
+.k-corners::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid var(--color-ink);
+}
+.k-corners::before {
+  left: 0;
+  top: 0;
+  border-left-width: 3px;
+  border-top-width: 3px;
+}
+.k-corners::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+}
+
+/* ---------- 气泡（引语、问句） ---------- */
+.k-bubble {
+  position: absolute;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: var(--fs-node);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  padding: var(--space-2) var(--space-3);
+  white-space: nowrap;
+}
+
+/* ---------- 图谱（GEN-005） ---------- */
+.k-node {
+  position: absolute;
+  background: var(--el-node-fill);
+  color: var(--el-node-text);
+  font-size: var(--el-node-font-size);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+
+/* ---------- 字幕（GEN-010）：白字黑描边，短语级，位置固定 ---------- */
+.k-captions {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-sans);
+}
+.k-caption-group {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  visibility: hidden;
+  font-size: var(--el-caption-font-size);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  color: var(--el-caption-text);
+  -webkit-text-stroke: var(--el-caption-stroke-width) var(--el-caption-stroke);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 10px rgba(18, 18, 18, 0.45);
+  white-space: nowrap;
+}

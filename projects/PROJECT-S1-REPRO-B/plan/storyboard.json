@@ -1,0 +1,185 @@
+{
+  "projectId": "PROJECT-S1-REPRO-B",
+  "styleRef": "STYLE-001@0.1.0",
+  "fps": 30,
+  "audioOffsetFrames": 3,
+  "timingSource": "audio-aligned",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "referenceRef": {
+    "ref": "REF-001",
+    "shots": [
+      1
+    ],
+    "rangeSec": [
+      20.957,
+      34.087
+    ]
+  },
+  "tailNote": "口播止于约 406 帧；尾留约 14 帧，使最后一组字幕「创始人给了两条建议」在屏 ≥ 2 s（HyperFrames craft line_unread）",
+  "scenes": [
+    {
+      "sceneId": "SC-01",
+      "concept": "把「耐心」做成可见的量：沙漏蓝沙下落 + 右侧蓝柱等速变矮；整屏左甩后，用纸堆高度对比三种内容的等待时长",
+      "route": "R3",
+      "intensity": "medium",
+      "genomeRefs": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-004",
+        "GEN-007",
+        "GEN-008",
+        "GEN-009",
+        "GEN-011"
+      ],
+      "sharedElements": [
+        "b-stage",
+        "captions"
+      ],
+      "transitionIn": "hard-cut",
+      "implementationRefs": [
+        {
+          "engine": "hyperframes@0.10.15",
+          "entry": "composition/compositions/sc01.html"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S001",
+          "purpose": "沙漏 = 耐心；蓝沙与蓝柱随口播持续减少，「极大的耐心」「耐心不够」两次点题",
+          "visualMethod": "银灰物件 + 蓝色信息点（GEN-004）（原片 0–7.5 s）",
+          "displayText": "极大的耐心｜耐心不够",
+          "cues": [
+            {
+              "name": "b-sand",
+              "anchor": {
+                "token": 3,
+                "edge": "start",
+                "text": "创"
+              },
+              "frame": 26
+            },
+            {
+              "name": "b-label",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#b-label",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 15,
+                "edge": "start",
+                "text": "需"
+              },
+              "frame": 96
+            },
+            {
+              "name": "b-pad",
+              "anchor": {
+                "token": 22,
+                "edge": "start",
+                "text": "大"
+              },
+              "frame": 129
+            },
+            {
+              "name": "b-short",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#b-short",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 35,
+                "edge": "start",
+                "text": "耐"
+              },
+              "frame": 198
+            }
+          ],
+          "startFrame": 0,
+          "endFrameExclusive": 219,
+          "scriptText": "饭桌上，创始人一直在反思：做AI游戏，需要极大的耐心。大厂之前做游戏没做成，本质是耐心不够。"
+        },
+        {
+          "shotId": "S002",
+          "purpose": "等待时长对比：视频、小说、游戏三堆纸依次升起，最高一堆顶着街机",
+          "visualMethod": "数量的物件化（GEN-011）（原片 7.5–13.1 s）",
+          "displayText": "等待的时间｜视频｜小说｜游戏",
+          "cues": [
+            {
+              "name": "b-wait",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#b-wait",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 41,
+                "edge": "start",
+                "text": "等"
+              },
+              "frame": 228
+            },
+            {
+              "name": "b-video",
+              "anchor": {
+                "token": 47,
+                "edge": "start",
+                "text": "视"
+              },
+              "frame": 258
+            },
+            {
+              "name": "b-novel",
+              "anchor": {
+                "token": 49,
+                "edge": "start",
+                "text": "小"
+              },
+              "frame": 278
+            },
+            {
+              "name": "b-game",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#b-tag-game",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 51,
+                "edge": "start",
+                "text": "都"
+              },
+              "frame": 287
+            },
+            {
+              "name": "b-arcade",
+              "anchor": {
+                "token": 53,
+                "edge": "start",
+                "text": "要"
+              },
+              "frame": 303
+            }
+          ],
+          "startAnchor": {
+            "token": 39,
+            "edge": "start",
+            "text": "游"
+          },
+          "startFrame": 219,
+          "endFrameExclusive": 420,
+          "scriptText": "游戏等待的时间，比视频、小说都久，要客观认识难度。结束时，创始人给了两条建议。"
+        }
+      ]
+    }
+  ]
+}

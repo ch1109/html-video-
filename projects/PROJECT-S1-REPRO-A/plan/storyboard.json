@@ -1,0 +1,378 @@
+{
+  "projectId": "PROJECT-S1-REPRO-A",
+  "styleRef": "STYLE-001@0.1.0",
+  "fps": 30,
+  "audioOffsetFrames": 3,
+  "timingSource": "audio-aligned",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "referenceRef": {
+    "ref": "REF-001",
+    "shots": [
+      0
+    ],
+    "rangeSec": [
+      0.0,
+      20.957
+    ]
+  },
+  "tailNote": "口播止于约 617 帧；尾留约 29 帧，使最后一组字幕「思考路径是什么」在屏 ≥ 2 s（HyperFrames craft line_unread）",
+  "scenes": [
+    {
+      "sceneId": "SC-01",
+      "concept": "单画布连续更替（GEN-007）：空间 → 人物卡 → 工牌被否定 → 时间 → 第二人物 → 计时与追问 → 问题，7 个画面状态之间不硬切",
+      "route": "R3",
+      "intensity": "high",
+      "genomeRefs": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "GEN-007",
+        "GEN-008",
+        "GEN-009",
+        "GEN-010"
+      ],
+      "sharedElements": [
+        "a-stage",
+        "captions"
+      ],
+      "transitionIn": "hard-cut",
+      "implementationRefs": [
+        {
+          "engine": "hyperframes@0.10.15",
+          "entry": "composition/compositions/sc01.html"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S001",
+          "purpose": "先建空间：灰度办公区里钴蓝地面标出会议室",
+          "visualMethod": "空间示意 + 钴蓝高亮（原片 0.0–2.4 s）",
+          "displayText": "会议室",
+          "cues": [
+            {
+              "name": "a-room-label",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-room-label",
+                  "slackSec": 0.8
+                }
+              ],
+              "anchor": {
+                "token": 7,
+                "edge": "start",
+                "text": "工"
+              },
+              "frame": 35
+            }
+          ],
+          "startFrame": 0,
+          "endFrameExclusive": 67,
+          "scriptText": "在大厂某业务线工区的会议室，"
+        },
+        {
+          "shotId": "S002",
+          "purpose": "人物卡登场：人 → 色块 → 姓名 → 头衔；出海用船与蓝浪",
+          "visualMethod": "人物卡（GEN-003）（原片 2.4–6.0 s）",
+          "displayText": "周远｜游戏公司创始人",
+          "cues": [
+            {
+              "name": "a-card",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-name",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 13,
+                "edge": "start",
+                "text": "周"
+              },
+              "frame": 67
+            },
+            {
+              "name": "a-title",
+              "anchor": {
+                "token": 15,
+                "edge": "start",
+                "text": "游"
+              },
+              "frame": 83
+            },
+            {
+              "name": "a-glasses",
+              "anchor": {
+                "token": 22,
+                "edge": "start",
+                "text": "曾"
+              },
+              "frame": 124
+            },
+            {
+              "name": "a-ship",
+              "anchor": {
+                "token": 28,
+                "edge": "start",
+                "text": "国"
+              },
+              "frame": 152
+            }
+          ],
+          "startAnchor": {
+            "token": 13,
+            "edge": "start",
+            "text": "周"
+          },
+          "startFrame": 67,
+          "endFrameExclusive": 207,
+          "scriptText": "周远，游戏公司创始人，曾在大厂负责国际化出海。他创业后，"
+        },
+        {
+          "shotId": "S003",
+          "purpose": "老东家想挖他，他拒绝：工牌被钴蓝 X 否定",
+          "visualMethod": "物件 + 竖排标签 + 否定 X（原片 6.0–8.4 s）",
+          "displayText": "拒绝了",
+          "cues": [
+            {
+              "name": "a-badge",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-badge",
+                  "slackSec": 0.8
+                }
+              ],
+              "anchor": {
+                "token": 37,
+                "edge": "start",
+                "text": "老"
+              },
+              "frame": 207
+            },
+            {
+              "name": "a-refuse",
+              "anchor": {
+                "token": 45,
+                "edge": "start",
+                "text": "他"
+              },
+              "frame": 250
+            },
+            {
+              "name": "a-cross",
+              "anchor": {
+                "token": 46,
+                "edge": "start",
+                "text": "拒"
+              },
+              "frame": 255
+            }
+          ],
+          "startAnchor": {
+            "token": 37,
+            "edge": "start",
+            "text": "老"
+          },
+          "startFrame": 207,
+          "endFrameExclusive": 270,
+          "scriptText": "老东家想挖他回去，他拒绝了。"
+        },
+        {
+          "shotId": "S004",
+          "purpose": "时间转场：钴蓝方块右滑入（实测 0.57 s power1.out）",
+          "visualMethod": "色块转场（原片 8.4–9.5 s）",
+          "displayText": "",
+          "cues": [
+            {
+              "name": "a-square",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-square",
+                  "slackSec": 0.8
+                }
+              ],
+              "anchor": {
+                "token": 49,
+                "edge": "start",
+                "text": "今"
+              },
+              "frame": 270
+            }
+          ],
+          "startAnchor": {
+            "token": 49,
+            "edge": "start",
+            "text": "今"
+          },
+          "startFrame": 270,
+          "endFrameExclusive": 294,
+          "scriptText": "今年五月，"
+        },
+        {
+          "shotId": "S005",
+          "purpose": "第二人物：证据照片框 + 身份标签；顶级富豪用上升的柱",
+          "visualMethod": "证据照片框（GEN-012）+ 数量柱（原片 9.5–13.9 s）",
+          "displayText": "大厂创始人｜全球顶级富豪",
+          "cues": [
+            {
+              "name": "a-founder",
+              "anchor": {
+                "token": 53,
+                "edge": "start",
+                "text": "大"
+              },
+              "frame": 294
+            },
+            {
+              "name": "a-founder-label",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-founder-label",
+                  "slackSec": 0.9
+                }
+              ],
+              "anchor": {
+                "token": 55,
+                "edge": "start",
+                "text": "创"
+              },
+              "frame": 305
+            },
+            {
+              "name": "a-rich",
+              "anchor": {
+                "token": 60,
+                "edge": "start",
+                "text": "全"
+              },
+              "frame": 336
+            }
+          ],
+          "startAnchor": {
+            "token": 53,
+            "edge": "start",
+            "text": "大"
+          },
+          "startFrame": 294,
+          "endFrameExclusive": 417,
+          "scriptText": "大厂创始人，这位全球顶级富豪，看到了他的创业报道，"
+        },
+        {
+          "shotId": "S006",
+          "purpose": "吃饭两个多小时：表盘扫出钴蓝扇形；追问用问号气泡",
+          "visualMethod": "金属物件 + 钴蓝信息量（GEN-004）（原片 13.9–17.4 s）",
+          "displayText": "两个多小时",
+          "cues": [
+            {
+              "name": "a-clock",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-clock",
+                  "slackSec": 0.8
+                }
+              ],
+              "anchor": {
+                "token": 75,
+                "edge": "start",
+                "text": "约"
+              },
+              "frame": 417
+            },
+            {
+              "name": "a-hours",
+              "anchor": {
+                "token": 82,
+                "edge": "start",
+                "text": "两"
+              },
+              "frame": 455
+            },
+            {
+              "name": "a-hours-end",
+              "anchor": {
+                "token": 86,
+                "edge": "start",
+                "text": "时"
+              },
+              "frame": 473
+            },
+            {
+              "name": "a-ask",
+              "anchor": {
+                "token": 87,
+                "edge": "start",
+                "text": "基"
+              },
+              "frame": 486
+            }
+          ],
+          "startAnchor": {
+            "token": 75,
+            "edge": "start",
+            "text": "约"
+          },
+          "startFrame": 417,
+          "endFrameExclusive": 551,
+          "scriptText": "约他吃饭。饭吃了两个多小时，基本是创始人在问，问得很细："
+        },
+        {
+          "shotId": "S007",
+          "purpose": "问题本身：人物 + 两个问句气泡逐条弹出",
+          "visualMethod": "人物 + 引语气泡（原片 17.4–21.0 s）",
+          "displayText": "为什么做AI游戏？｜思考路径是什么？",
+          "cues": [
+            {
+              "name": "a-q1",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-q1",
+                  "slackSec": 0.8
+                }
+              ],
+              "anchor": {
+                "token": 99,
+                "edge": "start",
+                "text": "为"
+              },
+              "frame": 551
+            },
+            {
+              "name": "a-q2",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#a-q2",
+                  "slackSec": 0.8
+                }
+              ],
+              "anchor": {
+                "token": 106,
+                "edge": "start",
+                "text": "思"
+              },
+              "frame": 585
+            }
+          ],
+          "startAnchor": {
+            "token": 99,
+            "edge": "start",
+            "text": "为"
+          },
+          "startFrame": 551,
+          "endFrameExclusive": 646,
+          "scriptText": "为什么做AI游戏？思考路径是什么？"
+        }
+      ]
+    }
+  ],
+  "captionWords": [
+    "业务线",
+    "工区"
+  ]
+}

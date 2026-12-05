@@ -1,0 +1,45 @@
+{
+  "tool": "compile_tokens.lint",
+  "status": "pass",
+  "runId": "RUN-20261206-003849-a997",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "files-scanned",
+      "state": "pass",
+      "value": 7,
+      "detail": "composition 下的 html/css/js 文件数"
+    },
+    {
+      "name": "tokens-css",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "font-family",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "color-palette",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "font-size",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    }
+  ],
+  "metrics": {
+    "filesScanned": 7,
+    "fingerprint": "sha256:77981aeb13fa8525198ef3d777e872c6a9fb0edefbaa916c0e02e6028f0b8817",
+    "durationMs": 15
+  },
+  "nextAction": null
+}

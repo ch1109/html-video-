@@ -1,0 +1,40 @@
+{
+  "duration": 23.667,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#c-name",
+      "bySec": 2.633
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#c-graph-title",
+      "bySec": 3.167
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#c-talent",
+      "bySec": 5.167
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#c-chaos",
+      "bySec": 11.467
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#c-loop-label",
+      "bySec": 13.633
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#c-model",
+      "bySec": 18.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#c-zhao",
+      "bySec": 22.067
+    }
+  ]
+}

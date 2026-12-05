@@ -1,0 +1,418 @@
+<template>
+  <style>
+    /* A 段：REF-001 shot 00（0.0–21.0 s）的版式与动效复刻。坐标取自原片 544×960 实测 ×2（见 references/REF-001/analysis/measures/manual-grid-readings.json）。
+       字幕带 y 1360–1490 内不放任何元素；右上角 channel-mark 保护区（x 770–1000、y 72–144）不放内容。 */
+    #sc01 {
+      position: absolute;
+      inset: 0;
+    }
+    .a-full {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* S001 空间 */
+    #a-room-label {
+      left: 123px;
+      top: 1100px;
+    }
+    #a-idcard {
+      left: 30px;
+      top: 1560px;
+    }
+    #a-clip {
+      left: 860px;
+      top: 1716px;
+    }
+    /* S002 人物卡 */
+    #a-card {
+      left: 186px;
+      top: 300px;
+      width: 718px;
+      height: 980px;
+    }
+    #a-name {
+      left: 640px;
+      top: 372px;
+    }
+    #a-title {
+      left: 440px;
+      top: 1040px;
+    }
+    #a-briefcase {
+      left: 0;
+      top: 1640px;
+    }
+    #a-glasses {
+      left: 740px;
+      top: 1780px;
+    }
+    #a-ship {
+      left: -10px;
+      top: 1600px;
+    }
+    /* S003 工牌 */
+    #a-badge {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1340px;
+    }
+    #a-strap {
+      left: 610px;
+      top: 0;
+      width: 96px;
+      height: 600px;
+      background: var(--color-cobalt);
+    }
+    #a-badge-clip {
+      left: 618px;
+      top: 560px;
+      width: 80px;
+      height: 70px;
+      background: var(--color-steel);
+      border-radius: 10px;
+    }
+    #a-badge-card {
+      left: 400px;
+      top: 610px;
+      width: 520px;
+      height: 680px;
+      background: var(--color-white);
+      border: 10px solid var(--color-steelLight);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      color: var(--color-ink);
+      letter-spacing: 0.02em;
+    }
+    #a-cross {
+      left: 400px;
+      top: 610px;
+    }
+    #a-refuse {
+      left: 120px;
+      top: 210px;
+    }
+    #a-docs {
+      left: 10px;
+      top: 700px;
+    }
+    #a-s3 .a-floor-l {
+      left: 0;
+      top: 1640px;
+    }
+    /* S004–S005 方块与证据照片 */
+    #a-square {
+      left: 248px;
+      top: 444px;
+      width: 693px;
+      height: 646px;
+      background: var(--color-cobalt);
+    }
+    #a-photo {
+      left: 100px;
+      top: 410px;
+      width: 880px;
+      height: 640px;
+    }
+    #a-photo-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--color-steel), var(--color-steelDark));
+    }
+    #a-photo-inner svg {
+      position: absolute;
+      left: 220px;
+      bottom: -40px;
+    }
+    #a-founder-label {
+      left: 230px;
+      top: 1000px;
+    }
+    #a-rich-tag {
+      left: 260px;
+      top: 1196px;
+    }
+    #a-bars {
+      left: 600px;
+      top: 1660px;
+      width: 260px;
+      height: 240px;
+    }
+    #a-bars i {
+      position: absolute;
+      bottom: 0;
+      width: 44px;
+      background: var(--color-cobalt);
+      transform-origin: 50% 100%;
+    }
+    #a-trophy {
+      left: 880px;
+      top: 1600px;
+    }
+    #a-papers {
+      left: 10px;
+      top: 1630px;
+    }
+    /* S006 计时 */
+    #a-clockblock {
+      left: 230px;
+      top: 640px;
+      width: 600px;
+      height: 600px;
+      background: var(--color-cobalt);
+      transform: rotate(-8deg);
+    }
+    #a-clock {
+      left: 210px;
+      top: 650px;
+      width: 640px;
+      height: 640px;
+    }
+    #a-hours-label {
+      left: 120px;
+      top: 440px;
+    }
+    .a-qm {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--color-white);
+      color: var(--color-cobalt);
+      font-size: var(--fs-label);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #a-cups {
+      left: 10px;
+      top: 1660px;
+    }
+    /* S007 问题 */
+    #a-q-block {
+      left: 640px;
+      top: 820px;
+      width: 440px;
+      height: 520px;
+      background: var(--color-cobalt);
+    }
+    #a-q-person {
+      left: 520px;
+      top: 620px;
+    }
+    #a-q1 {
+      left: 140px;
+      top: 660px;
+    }
+    #a-q2 {
+      left: 140px;
+      top: 900px;
+    }
+    #a-gears {
+      left: 0;
+      top: 1660px;
+      width: 1080px;
+      height: 260px;
+    }
+    #a-gears svg {
+      position: absolute;
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="a-stage" class="k-stage">
+      <!-- S001 空间：灰度办公区 + 钴蓝会议室地面 -->
+      <div id="a-s1" class="k-state">
+        <div id="a-office" class="a-full"></div>
+        <div id="a-bluefloor" class="a-full"></div>
+        <div id="a-room" class="a-full"></div>
+        <div id="a-table" class="a-full"></div>
+        <div id="a-room-label" class="k-lbl-xl">会议室</div>
+        <div id="a-idcard" class="k-abs"></div>
+        <div id="a-clip" class="k-abs"></div>
+      </div>
+      <!-- S002 人物卡 -->
+      <div id="a-s2" class="k-state">
+        <div id="a-card" class="k-card">
+          <div class="k-card-deep"></div>
+          <div class="k-card-block"></div>
+          <div id="a-person1"></div>
+        </div>
+        <div id="a-name" class="k-lbl-xl">周远</div>
+        <div id="a-title" class="k-tag">游戏公司创始人</div>
+        <div id="a-briefcase" class="k-abs"></div>
+        <div id="a-glasses" class="k-abs"></div>
+        <div id="a-ship" class="k-abs"></div>
+      </div>
+      <!-- S003 工牌被否定 -->
+      <div id="a-s3" class="k-state">
+        <div id="a-badge" class="k-abs">
+          <div id="a-strap" class="k-abs"></div>
+          <div id="a-badge-card" class="k-abs">老东家</div>
+          <div id="a-badge-clip" class="k-abs"></div>
+          <svg id="a-cross" class="k-svg" width="520" height="680" viewBox="0 0 520 680">
+            <path id="a-x1" d="M40 80 L480 600" fill="none" stroke-width="56" stroke-linecap="butt" />
+            <path id="a-x2" d="M480 80 L40 600" fill="none" stroke-width="56" stroke-linecap="butt" />
+          </svg>
+        </div>
+        <div id="a-refuse" class="k-lbl k-vert">拒绝了</div>
+        <div id="a-docs" class="k-abs"></div>
+        <div class="k-abs a-floor-l" id="a-briefcase3"></div>
+      </div>
+      <!-- S004–S005 钴蓝方块 → 证据照片框 -->
+      <div id="a-s4" class="k-state">
+        <div id="a-square" class="k-abs"></div>
+        <div id="a-photo" class="k-abs">
+          <div id="a-photo-inner"></div>
+          <div class="k-corners"></div>
+        </div>
+        <div id="a-founder-label" class="k-lbl">大厂创始人</div>
+        <div id="a-rich-tag" class="k-tag">全球顶级富豪</div>
+        <div id="a-bars" class="k-abs"><i></i><i></i><i></i><i></i></div>
+        <div id="a-trophy" class="k-abs"></div>
+        <div id="a-papers" class="k-abs"></div>
+      </div>
+      <!-- S006 两个多小时 -->
+      <div id="a-s6" class="k-state">
+        <div id="a-clockblock" class="k-abs"></div>
+        <div id="a-clock" class="k-abs"></div>
+        <div id="a-hours-label" class="k-lbl">两个多小时</div>
+        <div class="a-qm" id="a-qm1" style="left: 800px; top: 610px">?</div>
+        <div class="a-qm" id="a-qm2" style="left: 880px; top: 960px">?</div>
+        <div class="a-qm" id="a-qm3" style="left: 90px; top: 900px">?</div>
+        <div class="a-qm" id="a-qm4" style="left: 760px; top: 1210px">?</div>
+        <div class="a-qm" id="a-qm5" style="left: 300px; top: 1220px">?</div>
+        <div id="a-cups" class="k-abs"></div>
+      </div>
+      <!-- S007 问题 -->
+      <div id="a-s7" class="k-state">
+        <div id="a-q-block" class="k-abs"></div>
+        <div id="a-q-person" class="k-abs"></div>
+        <div id="a-q1" class="k-bubble">为什么做<br />AI游戏？</div>
+        <div id="a-q2" class="k-bubble">思考路径<br />是什么？</div>
+        <div id="a-gears" class="k-abs"></div>
+      </div>
+      <img class="k-grain" src="kit/grain.png" alt="" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      function build() {
+        const { K, D, E, LEAD, cue, defs, show, hide, reveal, whip, cardIn, draw, enter, art } = window.KIT;
+        const $ = (id) => document.getElementById(id);
+        const put = (id, html) => ($(id).innerHTML = html);
+        defs($("a-stage"));
+
+        // 占位素材（原创简化造型）
+        put("a-office", art.office());
+        put("a-bluefloor", art.meetingFloor());
+        put("a-room", art.glassRoom());
+        put("a-table", art.meetingTable());
+        put("a-idcard", art.idCard(380, 438));
+        put("a-clip", art.binderClip(130, 186));
+        put("a-person1", art.person(830, 1080, "stand"));
+        $("a-person1").firstChild.classList.add("k-card-person");
+        put("a-briefcase", art.briefcase(440, 330));
+        put("a-glasses", art.glasses(240, 98));
+        put("a-ship", art.ship(1100, 300));
+        put("a-docs", art.documents(400, 484));
+        put("a-briefcase3", art.briefcase(440, 330));
+        put("a-photo-inner", art.person(480, 624, "gesture"));
+        put("a-trophy", art.trophy(240, 300));
+        put("a-papers", art.newspapers(440, 288));
+        put("a-clock", art.clock(640, "a-clk"));
+        put("a-cups", art.cup(300, 230));
+        put("a-q-person", art.person(560, 728, "gesture"));
+        put("a-gears", art.gear(230, 12).replace("<svg", '<svg style="left:40px;top:20px"') + art.gear(300, 14).replace("<svg", '<svg style="left:300px;top:40px"') + art.gear(210, 10).replace("<svg", '<svg style="left:640px;top:30px"') + art.gear(260, 12).replace("<svg", '<svg style="left:860px;top:50px"'));
+        ["a-x1", "a-x2"].forEach((id) => $(id).setAttribute("stroke", K.palette.cobalt));
+        const heights = [70, 120, 180, 240];
+        document.querySelectorAll("#a-bars i").forEach((b, i) => {
+          b.style.left = i * 66 + "px";
+          b.style.height = heights[i] + "px";
+        });
+
+        const tl = gsap.timeline({ paused: true });
+        const at = (name) => cue(name) - LEAD;
+
+        // ---------- S001 空间建立（原片 0.26–1.26 s：地面左→右擦出 0.35 s，玻璃房自上落下 0.3 s，桌椅随后） ----------
+        show(tl, "#a-s1", 0);
+        tl.fromTo("#a-bluefloor", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: E.enter }, 0.25);
+        tl.fromTo("#a-room", { y: -1150 }, { y: 0, duration: 0.3, ease: E.enter }, 0.35);
+        tl.fromTo("#a-table", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: E.enter }, 0.9);
+        enter(tl, "#a-clip", 1.1, "up", 0.3);
+        reveal(tl, $("a-room-label"), cue("a-room-label"));
+
+        // ---------- S002 人物卡：画面左甩出、人物从右滑入 → 色块扩出 → 姓名 → 头衔 ----------
+        // 原片人物卡在说完名字后约 0.3 s 才滑入（process/a-card），这里晚于口播 0.25 s
+        const cardIn0 = cue("a-card") + 0.25;
+        whip(tl, $("a-s1"), $("a-s2"), cardIn0, "left");
+        const landed = cardIn0 + D.swap * 0.7;
+        cardIn(tl, $("a-card"), landed);
+        reveal(tl, $("a-name"), landed + D.block);
+        reveal(tl, $("a-title"), Math.max(cue("a-title"), landed + D.block + D.reveal * 0.6));
+        enter(tl, "#a-glasses", cue("a-glasses"), "up", 0.35);
+        tl.to(["#a-briefcase", "#a-glasses"], { y: 420, duration: D.exit, ease: E.exit }, at("a-ship"));
+        enter(tl, "#a-ship", at("a-ship"), "left", D.swap);
+
+        // ---------- S003 工牌：拒绝（竖排标签 + 文件入画）→ 钴蓝 X 两笔划掉 ----------
+        whip(tl, $("a-s2"), $("a-s3"), at("a-badge"));
+        reveal(tl, $("a-refuse"), cue("a-refuse"));
+        enter(tl, "#a-docs", at("a-refuse"), "left", D.swap);
+        // 原片 X 两笔画完后约 0.1 s 即整屏上甩（process/a-bluesq f181–f183）
+        draw(tl, $("a-x1"), cue("a-cross"), 0.14, E.enter);
+        draw(tl, $("a-x2"), cue("a-cross") + 0.1, 0.14, E.enter);
+
+        // ---------- S004 钴蓝方块右滑入（实测 0.565 s power1.out）；奖杯与报纸入底部静物带 ----------
+        whip(tl, $("a-s3"), $("a-s4"), cue("a-square") - 0.1);
+        hide(tl, "#a-photo", 0);
+        hide(tl, "#a-founder-label", 0);
+        enter(tl, "#a-trophy", at("a-square") + 0.25, "right", D.swap);
+        enter(tl, "#a-papers", at("a-square") + 0.6, "left", D.swap);
+
+        // ---------- S005 证据照片滑入，方块退为后方错位色块；身份标签；富豪 → 上升的柱 ----------
+        show(tl, "#a-photo", at("a-founder"));
+        tl.fromTo("#a-photo", { x: 1080 }, { x: 0, duration: D.swap, ease: E.enter }, at("a-founder"));
+        // 方块退到照片后方成为错位色块：用 transform（left/top 会按整像素跳动）
+        tl.to("#a-square", { x: 160 - 248, y: 470 - 444, scaleX: 880 / 693, scaleY: 640 / 646, transformOrigin: "0 0", duration: D.swap, ease: E.enter }, at("a-founder"));
+        show(tl, "#a-founder-label", cue("a-founder-label"));
+        reveal(tl, $("a-founder-label"), cue("a-founder-label"));
+        reveal(tl, $("a-rich-tag"), cue("a-rich"));
+        tl.fromTo("#a-bars i", { scaleY: 0 }, { scaleY: 1, duration: D.reveal, ease: E.enter, stagger: 0.12 }, cue("a-rich"));
+
+        // ---------- S006 计时：时针扫出钴蓝扇形（两个多小时），问号随追问逐个弹出 ----------
+        whip(tl, $("a-s4"), $("a-s6"), at("a-clock"));
+        enter(tl, "#a-cups", at("a-clock") + 0.3, "up", D.swap);
+        reveal(tl, $("a-hours-label"), cue("a-hours"));
+        const sweep = { deg: 0 };
+        const sector = $("a-clk-sector");
+        const span = Math.max(cue("a-hours-end") - cue("a-hours"), 0.6);
+        tl.to(sweep, { deg: 70, duration: span, ease: "none", onUpdate: () => sector.setAttribute("d", art.sectorPath(sweep.deg)) }, cue("a-hours"));
+        tl.fromTo("#a-clk-hour", { rotation: 0, svgOrigin: "300 300" }, { rotation: 70, svgOrigin: "300 300", duration: span, ease: "none" }, cue("a-hours"));
+        tl.fromTo("#a-clk-minute", { rotation: 0, svgOrigin: "300 300" }, { rotation: 840, svgOrigin: "300 300", duration: span, ease: "none" }, cue("a-hours"));
+        ["#a-qm1", "#a-qm2", "#a-qm3", "#a-qm4", "#a-qm5"].forEach((q, i) => {
+          hide(tl, q, 0);
+          show(tl, q, cue("a-ask") + i * 0.18);
+          tl.fromTo(q, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: E.enter }, cue("a-ask") + i * 0.18);
+        });
+
+        // ---------- S007 问题：人物 + 两个问句气泡逐条揭示；齿轮慢转 ----------
+        whip(tl, $("a-s6"), $("a-s7"), at("a-q1"));
+        reveal(tl, $("a-q1"), cue("a-q1"));
+        reveal(tl, $("a-q2"), cue("a-q2"));
+        enter(tl, "#a-gears", at("a-q1") + 0.3, "up", D.swap);
+        tl.fromTo("#a-gears svg", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: (i) => (i % 2 ? -50 : 50), transformOrigin: "50% 50%", duration: 3.2, ease: "none" }, at("a-q1") + 0.3);
+
+        window.__timelines["sc01"] = tl;
+      }
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

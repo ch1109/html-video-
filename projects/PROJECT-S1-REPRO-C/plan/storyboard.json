@@ -1,0 +1,384 @@
+{
+  "projectId": "PROJECT-S1-REPRO-C",
+  "styleRef": "STYLE-001@0.1.0",
+  "fps": 30,
+  "audioOffsetFrames": 3,
+  "timingSource": "audio-aligned",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "referenceRef": {
+    "ref": "REF-001",
+    "shots": [
+      32
+    ],
+    "rangeSec": [
+      246.652,
+      269.652
+    ]
+  },
+  "tailNote": "口播止于约 686 帧；尾留约 24 帧，使最后一组字幕「带来的高增长」在屏 ≥ 2 s（HyperFrames craft line_unread）",
+  "captionWords": [
+    "产品线",
+    "负责人",
+    "增长中台",
+    "自研模型"
+  ],
+  "scenes": [
+    {
+      "sceneId": "SC-01",
+      "concept": "组织图谱连续 Scene（GEN-005/006）：从映画系甩到北辰系全景，图谱缩成右缘常驻锚点；之后每个子话题（人才外溢、方向混乱、反馈链路、增长来源）都在左侧展开，并用同一种钴蓝路径线接回锚点",
+      "route": "R3",
+      "intensity": "high",
+      "genomeRefs": [
+        "GEN-002",
+        "GEN-003",
+        "GEN-004",
+        "GEN-005",
+        "GEN-006",
+        "GEN-007",
+        "GEN-008"
+      ],
+      "sharedElements": [
+        "c-stage",
+        "c-graph",
+        "c-anchor-tag",
+        "captions"
+      ],
+      "transitionIn": "hard-cut",
+      "implementationRefs": [
+        {
+          "engine": "hyperframes@0.10.15",
+          "entry": "composition/compositions/sc01.html"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S001",
+          "purpose": "上一派系的代表人物：映画系图谱余像 + 人物卡（网点块）+ 公司与姓名标签",
+          "visualMethod": "人物卡（GEN-003）+ 图谱余像（原片 0–3 s）",
+          "displayText": "陈默｜声屿科技",
+          "cues": [
+            {
+              "name": "c-card",
+              "anchor": {
+                "token": 3,
+                "edge": "start",
+                "text": "物"
+              },
+              "frame": 18
+            },
+            {
+              "name": "c-company",
+              "anchor": {
+                "token": 5,
+                "edge": "start",
+                "text": "声"
+              },
+              "frame": 29
+            },
+            {
+              "name": "c-name",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-name",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 9,
+                "edge": "start",
+                "text": "陈"
+              },
+              "frame": 49
+            }
+          ],
+          "startFrame": 0,
+          "endFrameExclusive": 65,
+          "scriptText": "代表人物是声屿科技陈默。"
+        },
+        {
+          "shotId": "S002",
+          "purpose": "章节切换 = 在图谱上移动：甩到北辰系全景，再缩成右缘锚点",
+          "visualMethod": "图谱推移（GEN-005）（原片 3.4–5.4 s）",
+          "displayText": "北辰系",
+          "cues": [
+            {
+              "name": "c-pan",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-graph-title",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 11,
+                "edge": "start",
+                "text": "北"
+              },
+              "frame": 65
+            },
+            {
+              "name": "c-anchor",
+              "anchor": {
+                "token": 18,
+                "edge": "start",
+                "text": "开"
+              },
+              "frame": 114
+            }
+          ],
+          "startAnchor": {
+            "token": 11,
+            "edge": "start",
+            "text": "北"
+          },
+          "startFrame": 65,
+          "endFrameExclusive": 125,
+          "scriptText": "北辰系，今年年初开始"
+        },
+        {
+          "shotId": "S003",
+          "purpose": "人才外溢：路径线从左侧生长、折起接入锚点，离职者沿线行走",
+          "visualMethod": "路径线叙事连接（GEN-006）（原片 5–8.5 s）",
+          "displayText": "人才外溢",
+          "cues": [
+            {
+              "name": "c-talent",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-talent",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 20,
+                "edge": "start",
+                "text": "人"
+              },
+              "frame": 125
+            },
+            {
+              "name": "c-walk",
+              "anchor": {
+                "token": 24,
+                "edge": "start",
+                "text": "几"
+              },
+              "frame": 151
+            }
+          ],
+          "startAnchor": {
+            "token": 20,
+            "edge": "start",
+            "text": "人"
+          },
+          "startFrame": 125,
+          "endFrameExclusive": 252,
+          "scriptText": "人才外溢。几位离职的产品线负责人，说法出奇一致："
+        },
+        {
+          "shotId": "S004",
+          "purpose": "战略重心与方向混乱：指南针摇摆",
+          "visualMethod": "银灰物件隐喻（GEN-004）（原片 9–12 s）",
+          "displayText": "方向一度混乱",
+          "cues": [
+            {
+              "name": "c-compass",
+              "anchor": {
+                "token": 41,
+                "edge": "start",
+                "text": "北"
+              },
+              "frame": 252
+            },
+            {
+              "name": "c-swing",
+              "anchor": {
+                "token": 48,
+                "edge": "start",
+                "text": "但"
+              },
+              "frame": 299
+            },
+            {
+              "name": "c-chaos",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-chaos",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 51,
+                "edge": "start",
+                "text": "方"
+              },
+              "frame": 314
+            }
+          ],
+          "startAnchor": {
+            "token": 41,
+            "edge": "start",
+            "text": "北"
+          },
+          "startFrame": 252,
+          "endFrameExclusive": 350,
+          "scriptText": "北辰是战略重心，但内部方向一度混乱，"
+        },
+        {
+          "shotId": "S005",
+          "purpose": "业务摇摆与反馈链路过长：人群出现，蛇形回路在人群间描出，末端箭头指向挂钟",
+          "visualMethod": "回路描线（GEN-006）（原片 12–15 s）",
+          "displayText": "反馈链路过长",
+          "cues": [
+            {
+              "name": "c-crowd",
+              "anchor": {
+                "token": 57,
+                "edge": "start",
+                "text": "业"
+              },
+              "frame": 350
+            },
+            {
+              "name": "c-loop",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-loop-label",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 61,
+                "edge": "start",
+                "text": "反"
+              },
+              "frame": 379
+            },
+            {
+              "name": "c-clock",
+              "anchor": {
+                "token": 65,
+                "edge": "start",
+                "text": "过"
+              },
+              "frame": 402
+            }
+          ],
+          "startAnchor": {
+            "token": 57,
+            "edge": "start",
+            "text": "业"
+          },
+          "startFrame": 350,
+          "endFrameExclusive": 419,
+          "scriptText": "业务摇摆，反馈链路过长。"
+        },
+        {
+          "shotId": "S006",
+          "purpose": "增长来源其一：芯片 = 自研模型，编号标签",
+          "visualMethod": "物件 + 编号标签（GEN-002/004）（原片 15–19 s）",
+          "displayText": "1 自研模型",
+          "cues": [
+            {
+              "name": "c-chip",
+              "anchor": {
+                "token": 76,
+                "edge": "start",
+                "text": "北"
+              },
+              "frame": 476
+            },
+            {
+              "name": "c-model",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-model",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 85,
+                "edge": "start",
+                "text": "自"
+              },
+              "frame": 531
+            }
+          ],
+          "startAnchor": {
+            "token": 67,
+            "edge": "start",
+            "text": "一"
+          },
+          "startFrame": 419,
+          "endFrameExclusive": 569,
+          "scriptText": "一句大实话流传很广：北辰业绩，第一靠大厂自研模型厉害，"
+        },
+        {
+          "shotId": "S007",
+          "purpose": "增长来源其二：第一条缩到左上保留，第二人物卡登场，上升箭头指向锚点",
+          "visualMethod": "编号清单累加 + 人物卡 + 路径线（GEN-003/006/008）（原片 19–23 s）",
+          "displayText": "2 赵启",
+          "cues": [
+            {
+              "name": "c-second",
+              "anchor": {
+                "token": 91,
+                "edge": "start",
+                "text": "第"
+              },
+              "frame": 569
+            },
+            {
+              "name": "c-card2",
+              "anchor": {
+                "token": 96,
+                "edge": "start",
+                "text": "负"
+              },
+              "frame": 598
+            },
+            {
+              "name": "c-zhao",
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#c-zhao",
+                  "slackSec": 1.0
+                }
+              ],
+              "anchor": {
+                "token": 103,
+                "edge": "start",
+                "text": "赵"
+              },
+              "frame": 632
+            },
+            {
+              "name": "c-arrow",
+              "anchor": {
+                "token": 108,
+                "edge": "start",
+                "text": "高"
+              },
+              "frame": 662
+            }
+          ],
+          "startAnchor": {
+            "token": 91,
+            "edge": "start",
+            "text": "第"
+          },
+          "startFrame": 569,
+          "endFrameExclusive": 710,
+          "scriptText": "第二靠去年负责增长中台的赵启，带来的高增长。"
+        }
+      ]
+    }
+  ]
+}

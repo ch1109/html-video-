@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "id": "AST-s1-art",
+      "type": "code-svg",
+      "path": "composition/kit/art.js",
+      "sha256": "4c13f6226646cb5ec62f38d2d4e2e031e511042d0e4dddea6ded1fed0ede6a5b",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "STYLE-001 kit/art.js：无脸中性人物剪影、简化金属物件、静物与空间示意（SVG，原创）",
+      "license": "commercial-ok",
+      "status": "placeholder",
+      "gap": "无真实摄影抠像与写实金属质感，是复刻的已知素材缺口"
+    },
+    {
+      "id": "AST-s1-grain",
+      "type": "image",
+      "path": "composition/kit/grain.png",
+      "sha256": "4c97f84f953db0650264bc01ed65b04b093d461ec7c713097e471ba645e6eea8",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "ffmpeg geq 随机灰度噪声 540×960",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s1-voice-tts",
+      "type": "audio",
+      "path": "inputs/voice-tts.wav",
+      "sha256": "0c3eaaf2fa36c0ebd7e9fe59b560c4e57ec8d85cee49856ee1beef5a87d8ddf7",
+      "provider": "local-tts",
+      "source": "macOS say -v Tingting -r 285 → tools/tts_preview.py（48 kHz 立体声，两遍 loudnorm I=-16:TP=-1.5）",
+      "license": "restricted",
+      "licenseNote": "系统 TTS 占位，仅预览，不作正式配音",
+      "status": "verified"
+    }
+  ]
+}

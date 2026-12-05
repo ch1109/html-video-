@@ -1,0 +1,25 @@
+{
+  "duration": 14.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#b-label",
+      "bySec": 4.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#b-short",
+      "bySec": 7.6
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#b-wait",
+      "bySec": 8.6
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#b-tag-game",
+      "bySec": 10.567
+    }
+  ]
+}

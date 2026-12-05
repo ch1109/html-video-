@@ -1,0 +1,135 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261206-003350-126c",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-B/checks/hf-check.json",
+    "projects/PROJECT-S1-REPRO-B/checks/hf-check-steady.json",
+    "projects/PROJECT-S1-REPRO-B/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#b-s1 @ 7.8s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#b-s2 @ 7.8s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 2,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.833,
+          3.167,
+          4.267,
+          6.567,
+          7.567,
+          8.567,
+          9.233,
+          9.533,
+          10.067,
+          13.967
+        ],
+        "checked": 27,
+        "passed": 27,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:a2e23c6d9f89d93a5184a2f001aa6ced056b041197bf239f7532838cbc992590",
+    "snapshots": 15,
+    "durationMs": 16824
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

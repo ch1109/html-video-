@@ -1,0 +1,8 @@
+funasr version: 1.4.29.
+2026-12-06 00:06:17,300 [INFO] download models from model hub: hf
+2026-12-06 00:06:17,314 [WARNING] trust_remote_code: False
+2026-12-06 00:06:17,492 [INFO] Loading pretrained params from /Users/chch/.cache/huggingface/hub/models--funasr--fa-zh/snapshots/d7701644d6e336f093501241beca010519c0986f/model.pt
+2026-12-06 00:06:17,496 [INFO] ckpt: /Users/chch/.cache/huggingface/hub/models--funasr--fa-zh/snapshots/d7701644d6e336f093501241beca010519c0986f/model.pt
+2026-12-06 00:06:17,548 [INFO] scope_map: ['module.', 'None']
+2026-12-06 00:06:17,548 [INFO] excludes: None
+2026-12-06 00:06:17,555 [INFO] Loading ckpt: /Users/chch/.cache/huggingface/hub/models--funasr--fa-zh/snapshots/d7701644d6e336f093501241beca010519c0986f/model.pt, status: <All keys matched successfully>

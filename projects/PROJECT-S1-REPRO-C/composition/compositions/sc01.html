@@ -1,0 +1,351 @@
+<template>
+  <style>
+    /* C 段：REF-001 shot 32（246.65–269.65 s）的组织图谱连续 Scene 复刻。坐标取自原片关键帧（544×960 换算到 1080×1920）。
+       图谱 #c-graph 与锚点标签 #c-anchor-tag 是跨镜共享元素，不属于任何画面状态（GEN-005）；左侧内容按画面状态更替。
+       字幕带 y 1360–1490 内不放元素；右上角 channel-mark 保护区（x 770–1000、y 72–144）不放内容。 */
+    #sc01 {
+      position: absolute;
+      inset: 0;
+    }
+    #c-stripes {
+      left: 0;
+      top: 0;
+    }
+    /* 共享图谱：全景时 1000×820 位于 (40,420)；锚点时缩放 0.42 落在右缘 (660,450) */
+    #c-graph {
+      left: 40px;
+      top: 420px;
+      width: 1000px;
+      height: 820px;
+      transform-origin: 0 0;
+    }
+    #c-graph .k-node {
+      left: 660px;
+    }
+    #c-graph-title {
+      left: 0;
+      top: 130px;
+    }
+    #c-anchor-tag {
+      left: 650px;
+      top: 568px;
+    }
+    /* S001 映画系余像 + 人物卡 */
+    #c-ghost {
+      left: 0;
+      top: 0;
+      opacity: var(--el-flowGhost-opacity);
+    }
+    #c-ghost-node {
+      left: 560px;
+      top: 980px;
+    }
+    #c-card {
+      left: 110px;
+      top: 760px;
+      width: 480px;
+      height: 570px;
+    }
+    #c-card .k-dots {
+      inset: 0;
+    }
+    #c-name {
+      left: 110px;
+      top: 380px;
+    }
+    #c-company {
+      left: 110px;
+      top: 590px;
+    }
+    /* S003 人才外溢 */
+    #c-path {
+      left: 0;
+      top: 0;
+    }
+    #c-talent {
+      left: 100px;
+      top: 780px;
+    }
+    .c-walker {
+      position: absolute;
+      top: 930px;
+      width: 112px;
+      height: 300px;
+    }
+    /* S004–S005 指南针 → 反馈回路 */
+    #c-chaos,
+    #c-loop-label {
+      left: 90px;
+      top: 230px;
+    }
+    #c-compass {
+      left: 120px;
+      top: 380px;
+    }
+    #c-loop {
+      left: 0;
+      top: 0;
+    }
+    .c-worker {
+      position: absolute;
+      width: 72px;
+      height: 176px;
+    }
+    #c-clock {
+      left: 500px;
+      top: 470px;
+      width: 150px;
+      height: 150px;
+    }
+    /* S006–S007 增长来源 */
+    #c-chip-group {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1340px;
+      transform-origin: 0 0;
+    }
+    #c-chip {
+      left: 120px;
+      top: 520px;
+    }
+    #c-chip-base {
+      left: 72px;
+      top: 960px;
+      width: 520px;
+      height: 56px;
+      background: var(--color-cobalt);
+    }
+    #c-model {
+      left: 120px;
+      top: 1070px;
+    }
+    #c-card2 {
+      left: 110px;
+      top: 790px;
+      width: 480px;
+      height: 550px;
+    }
+    #c-card2 .k-dots {
+      inset: 0;
+    }
+    #c-zhao {
+      left: 110px;
+      top: 650px;
+    }
+    #c-arrow {
+      left: 0;
+      top: 0;
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="c-stage" class="k-stage">
+      <!-- 背景：右半部图谱清单的淡色余像（原片全程可见） -->
+      <div id="c-stripes" class="k-abs"></div>
+
+      <!-- S001 映画系余像 + 代表人物 -->
+      <div id="c-s1" class="k-state">
+        <div id="c-ghost" class="k-abs"></div>
+        <div id="c-ghost-node" class="k-node">映画系</div>
+        <div id="c-card" class="k-abs">
+          <div class="k-dots"></div>
+          <div id="c-person1" class="k-abs" style="inset: 0"></div>
+        </div>
+        <div id="c-name" class="k-lbl-xl">陈默</div>
+        <div id="c-company" class="k-lbl">声屿科技</div>
+      </div>
+
+      <!-- S003 人才外溢 -->
+      <div id="c-s3" class="k-state">
+        <svg id="c-path" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path id="c-path-line" d="M72 1232 H600 V622 H668" fill="none" stroke-width="10" />
+        </svg>
+        <div id="c-talent" class="k-lbl">人才外溢</div>
+        <div class="c-walker" id="c-w1" style="left: 150px"></div>
+        <div class="c-walker" id="c-w2" style="left: 290px"></div>
+        <div class="c-walker" id="c-w3" style="left: 430px"></div>
+      </div>
+
+      <!-- S004–S005 指南针 → 人群与反馈回路（同一 DOM 演进） -->
+      <div id="c-s4" class="k-state">
+        <div id="c-compass" class="k-abs"></div>
+        <svg id="c-loop" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path id="c-loop-line" d="M100 1236 H500 C580 1236 580 1036 500 1036 H170 C90 1036 90 836 170 836 H520 C556 836 576 816 576 780 V640" fill="none" stroke-width="10" />
+          <path id="c-loop-head" d="M548 668 L576 628 L604 668" fill="none" stroke-width="10" />
+        </svg>
+        <div id="c-workers" class="k-abs" style="inset: 0"></div>
+        <div id="c-clock" class="k-abs"></div>
+        <div id="c-chaos" class="k-lbl">方向一度混乱</div>
+        <div id="c-loop-label" class="k-lbl">反馈链路过长</div>
+      </div>
+
+      <!-- S006–S007 增长来源：芯片（第一条）→ 缩到左上，人物卡（第二条） -->
+      <div id="c-s6" class="k-state">
+        <div id="c-chip-group" class="k-abs">
+          <div id="c-chip-base" class="k-abs"></div>
+          <div id="c-chip" class="k-abs"></div>
+          <div id="c-model" class="k-lbl">1 自研模型</div>
+        </div>
+        <div id="c-card2" class="k-abs">
+          <div class="k-dots"></div>
+          <div id="c-person2" class="k-abs" style="inset: 0"></div>
+        </div>
+        <div id="c-zhao" class="k-lbl">2 赵启</div>
+        <svg id="c-arrow" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path id="c-arrow-line" d="M540 760 L640 650" fill="none" stroke-width="10" />
+          <path id="c-arrow-head" d="M600 646 L644 646 L644 690" fill="none" stroke-width="10" />
+        </svg>
+      </div>
+
+      <!-- 共享图谱（GEN-005）：全景 → 右缘常驻锚点 -->
+      <div id="c-graph" class="k-abs">
+        <div id="c-graph-svg" class="k-abs" style="inset: 0"></div>
+        <div id="c-graph-title" class="k-lbl-xl">北辰系</div>
+      </div>
+      <div id="c-anchor-tag" class="k-tag">北辰系</div>
+
+      <img class="k-grain" src="kit/grain.png" alt="" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      function build() {
+        const { K, D, E, LEAD, cue, defs, show, hide, reveal, whip, draw, enter, art } = window.KIT;
+        const P = K.palette;
+        const $ = (id) => document.getElementById(id);
+        const put = (id, html) => ($(id).innerHTML = html);
+        defs($("c-stage"));
+
+        // ---------- 图谱：节点块 → 9 条流线 → 去向框（去向名称为虚构部门） ----------
+        const DEST = ["模型研发", "增长中台", "商业化", "内容生态", "创作工具", "海外业务", "数据平台", "用户产品", "基础架构"];
+        let g = `<rect x="0" y="300" width="260" height="220" fill="${P.cobalt}"/>`;
+        DEST.forEach((name, i) => {
+          const y0 = 318 + i * 21;
+          const y1 = 46 + i * 92;
+          g += `<path d="M260 ${y0} C450 ${y0} 450 ${y1} 640 ${y1}" fill="none" stroke="${P.cobalt}" stroke-width="18"/>`;
+          g += `<rect x="640" y="${y1 - 30}" width="230" height="60" fill="${P.white}" stroke="${P.steel}" stroke-width="3"/>`;
+        });
+        put("c-graph-svg", `<svg class="k-svg" width="1000" height="820" viewBox="0 0 1000 820">${g}</svg>`);
+        DEST.forEach((name, i) => {
+          const el = document.createElement("div");
+          el.className = "k-node c-dest";
+          el.textContent = name;
+          el.style.top = 46 + i * 92 - 30 + "px";
+          $("c-graph").appendChild(el);
+        });
+
+        // 背景清单余像：右半部的淡色横条
+        let st = "";
+        for (let i = 0; i < 34; i++) st += `<rect x="${760 + ((i * 53) % 40)}" y="${40 + i * 56}" width="${320 - ((i * 53) % 40)}" height="22" fill="${P.steelLight}" opacity="0.5"/>`;
+        put("c-stripes", `<svg class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">${st}</svg>`);
+
+        // 映画系余像（淡色流线）
+        let gh = "";
+        for (let i = 0; i < 7; i++) gh += `<path d="M560 1010 C760 1010 760 ${420 + i * 110} 1080 ${420 + i * 110}" fill="none" stroke="${P.cobalt}" stroke-width="14"/>`;
+        put("c-ghost", `<svg class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">${gh}</svg>`);
+
+        // 占位人物与物件
+        put("c-person1", art.person(440, 560, "stand").replace("<svg", '<svg style="left:20px;bottom:0"'));
+        put("c-person2", art.person(440, 540, "gesture").replace("<svg", '<svg style="left:20px;bottom:0"'));
+        ["c-w1", "c-w2", "c-w3"].forEach((id) => put(id, art.walker(112, 300, 0).replace("<svg", '<svg data-phase="0"') + art.walker(112, 300, 1).replace("<svg", '<svg data-phase="1" style="visibility:hidden"')));
+        put("c-compass", art.compass(420, "c-cp"));
+        put("c-chip", art.chip(400, 400));
+        put("c-clock", art.stopwatch(150, 163));
+        let wk = "";
+        [[1236, [150, 300, 430]], [1036, [180, 320, 450]], [836, [160, 300, 440]]].forEach(([y, xs], r) =>
+          xs.forEach((x, i) => (wk += `<div class="c-worker" style="left:${x}px;top:${y - 186}px">${art.worker(72, 176, (r + i) % 2)}</div>`)),
+        );
+        put("c-workers", wk);
+        ["c-path-line", "c-loop-line", "c-loop-head", "c-arrow-line", "c-arrow-head"].forEach((id) => $(id).setAttribute("stroke", P.cobalt));
+
+        const tl = gsap.timeline({ paused: true });
+        const at = (name) => cue(name) - LEAD;
+
+        // ---------- S001 映画系余像 + 人物卡（网点块先出，人物随后，标签按口播） ----------
+        show(tl, "#c-s1", 0);
+        hide(tl, "#c-graph", 0);
+        hide(tl, "#c-anchor-tag", 0);
+        hide(tl, "#c-card", 0);
+        show(tl, "#c-card", at("c-card"));
+        tl.fromTo("#c-card .k-dots", { scale: 0.5, opacity: 0, transformOrigin: "50% 70%" }, { scale: 1, opacity: 1, duration: D.block, ease: E.enter }, at("c-card"));
+        tl.fromTo("#c-person1", { x: 520 }, { x: 0, duration: D.swap, ease: E.enter }, at("c-card") + D.overlap);
+        // TTS 在本段语速快（S001 仅 2.2 s，原片 3.4 s）：姓名与公司一起随「声屿科技」出现，保证姓名在屏 ≥ 1 s
+        reveal(tl, $("c-name"), cue("c-company") - 0.1);
+        reveal(tl, $("c-company"), cue("c-company") + 0.2);
+
+        // ---------- S002 甩到北辰系全景（左甩 + 水平模糊），停留后缩成右缘锚点（原片：甩 0.35 s，停 0.9 s，缩 0.4 s） ----------
+        whip(tl, $("c-s1"), $("c-graph"), at("c-pan"), "left");
+        reveal(tl, $("c-graph-title"), cue("c-pan") + 0.15);
+        const tA = at("c-anchor");
+        tl.to(["#c-graph .c-dest", "#c-graph-title"], { opacity: 0, duration: D.exit, ease: E.exit }, tA - 0.1);
+        tl.to("#c-graph", { x: 620, y: 30, scale: 0.42, duration: 0.4, ease: "power2.inOut" }, tA);
+        // 锚点标签以可读字号常驻（GEN-013 机会：原片锚点文字随图谱缩小到不可读）
+        show(tl, "#c-anchor-tag", tA + 0.4);
+        reveal(tl, $("c-anchor-tag"), tA + 0.4);
+
+        // ---------- S003 人才外溢：路径线左→右生长并折起接入锚点，离职者沿线走向锚点 ----------
+        show(tl, "#c-s3", tA + 0.2);
+        draw(tl, $("c-path-line"), tA + 0.2, 1.2, E.enter);
+        reveal(tl, $("c-talent"), cue("c-talent"));
+        const walkEnd = at("c-compass");
+        ["#c-w1", "#c-w2", "#c-w3"].forEach((id, i) => {
+          const t0 = at("c-walk") + i * 0.25;
+          hide(tl, id, 0);
+          show(tl, id, t0);
+          tl.fromTo(id, { x: 700 + i * 40 }, { x: 0, duration: 1.0, ease: E.enter }, t0);
+          tl.to(id, { x: 70, duration: walkEnd - t0 - 1.0, ease: "none" }, t0 + 1.0);
+          // 两种步态交替，0.25 s 一步；0 时刻先给出初值，避免预览回拖时内外层可见性不一致
+          tl.set(`${id} [data-phase="0"]`, { visibility: "inherit" }, 0);
+          tl.set(`${id} [data-phase="1"]`, { visibility: "hidden" }, 0);
+          for (let s = t0, k = 0; s < walkEnd; s += 0.25, k++) {
+            tl.set(`${id} [data-phase="0"]`, { visibility: k % 2 ? "hidden" : "inherit" }, s);
+            tl.set(`${id} [data-phase="1"]`, { visibility: k % 2 ? "inherit" : "hidden" }, s);
+          }
+        });
+
+        // ---------- S004 指南针：上甩换画面，指针随「方向混乱」左右摇摆 ----------
+        whip(tl, $("c-s3"), $("c-s4"), at("c-compass"));
+        hide(tl, "#c-workers", 0);
+        hide(tl, "#c-loop", 0);
+        hide(tl, "#c-clock", 0);
+        hide(tl, "#c-loop-label", 0);
+        tl.fromTo("#c-cp-needle", { rotation: 0, svgOrigin: "300 320" }, { rotation: 38, svgOrigin: "300 320", duration: 0.32, ease: "sine.inOut", repeat: 7, yoyo: true }, cue("c-swing"));
+        reveal(tl, $("c-chaos"), cue("c-chaos"));
+
+        // ---------- S005 业务摇摆：指南针上移出画，人群逐个出现；回路在人群间描出，箭头指向挂钟 ----------
+        tl.to("#c-compass", { y: -900, duration: D.exit, ease: E.exit }, at("c-crowd"));
+        show(tl, "#c-workers", at("c-crowd"));
+        tl.fromTo("#c-workers .c-worker", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: E.enter, stagger: 0.07 }, at("c-crowd") + 0.1);
+        show(tl, "#c-loop", at("c-loop"));
+        draw(tl, $("c-loop-line"), at("c-loop"), 0.9, "power1.inOut");
+        draw(tl, $("c-loop-head"), at("c-loop") + 0.85, 0.15, E.enter);
+        tl.to("#c-chaos", { clipPath: "inset(0% 0% 0% 100%)", duration: D.exit, ease: E.exit }, at("c-loop") - 0.2);
+        show(tl, "#c-loop-label", cue("c-loop"));
+        reveal(tl, $("c-loop-label"), cue("c-loop"));
+        show(tl, "#c-clock", at("c-clock"));
+        tl.fromTo("#c-clock", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, at("c-clock"));
+
+        // ---------- S006 增长来源其一：芯片落在钴蓝底座上，编号标签 ----------
+        whip(tl, $("c-s4"), $("c-s6"), at("c-chip"));
+        hide(tl, "#c-card2", 0);
+        hide(tl, "#c-zhao", 0);
+        hide(tl, "#c-arrow", 0);
+        reveal(tl, $("c-model"), cue("c-model"));
+
+        // ---------- S007 第一条缩到左上保留（芯片落在 (72,230)，标签 86×0.55≈47 px 仍可读），第二人物卡登场，上升箭头指向锚点 ----------
+        tl.to("#c-chip-group", { x: 6, y: -56, scale: 0.55, duration: D.swap, ease: "power2.inOut" }, at("c-second"));
+        show(tl, "#c-card2", at("c-card2"));
+        tl.fromTo("#c-card2 .k-dots", { scale: 0.5, opacity: 0, transformOrigin: "50% 70%" }, { scale: 1, opacity: 1, duration: D.block, ease: E.enter }, at("c-card2"));
+        tl.fromTo("#c-person2", { x: 520 }, { x: 0, duration: D.swap, ease: E.enter }, at("c-card2") + D.overlap);
+        show(tl, "#c-zhao", cue("c-zhao"));
+        reveal(tl, $("c-zhao"), cue("c-zhao"));
+        show(tl, "#c-arrow", at("c-arrow"));
+        draw(tl, $("c-arrow-line"), at("c-arrow"), 0.3, E.enter);
+        draw(tl, $("c-arrow-head"), at("c-arrow") + 0.25, 0.12, E.enter);
+
+        window.__timelines["sc01"] = tl;
+      }
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

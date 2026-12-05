@@ -1,0 +1,163 @@
+{
+  "projectId": "PROJECT-S1-REPRO-C",
+  "title": "S1 复刻 C：组织图谱连续 Scene",
+  "status": "rendered",
+  "createdAt": "2026-12-06",
+  "purpose": "S1 标杆复刻（学习校准，非最终作品）",
+  "inputMode": "tts-preview",
+  "creativeMode": "study",
+  "timingDriver": "speech",
+  "styleRef": "STYLE-001@0.1.0（candidate）",
+  "tokensPath": "styles/STYLE-001/candidates/0.1.0/tokens.json",
+  "referenceRefs": [
+    {
+      "ref": "REF-001",
+      "shots": [
+        32
+      ],
+      "rangeSec": [
+        246.652,
+        269.652
+      ],
+      "durationSec": 23.0,
+      "genomeRefs": [
+        "GEN-002",
+        "GEN-003",
+        "GEN-004",
+        "GEN-005",
+        "GEN-006",
+        "GEN-007",
+        "GEN-008"
+      ]
+    }
+  ],
+  "language": "zh-CN",
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4",
+    "subtitles": "burned-in"
+  },
+  "audio": {
+    "voice": "inputs/voice-tts.wav",
+    "kind": "tts-preview",
+    "formal": false,
+    "tts": {
+      "engine": "macOS say",
+      "voice": "Tingting",
+      "rate": 240
+    }
+  },
+  "scriptNote": "文本按原片烧录字幕校正（转写有漏字）；人名、公司名、派系名换成虚构称呼，不指向真实人物或机构",
+  "timing": {
+    "audioOffsetFrames": 3,
+    "timestampsRef": "plan/audio-timestamps.json",
+    "aligner": {
+      "engine": "funasr",
+      "timestampsFrom": "plan/audio-timestamps.json",
+      "selectedBy": "沿用 S0 选型；停顿一致性 平均 72 ms / 最大 106 ms",
+      "contentCheck": "hf-transcribe (whisper-cpp/small)",
+      "contentNote": "内容差异均为 ASR 同音误识；「AI」被识别为「而已／阿裔」，TTS 可能把 AI 读成连读字母音（占位缺口）"
+    }
+  },
+  "toolchainRef": {
+    "hyperframes": "0.10.15",
+    "gsap": "3.15.0",
+    "ffmpeg": "7.1.1",
+    "python": "3.11.13"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "c2511587e22919e6d856eb6f4169481da096c5d5efe6f83f1521e9fe4a45dbdb",
+      "compositionFingerprint": "sha256:702798edb0a9ecc390ef38ce79fe1f0d19dc0b439d08b5404bdae772333593a2",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.5,
+        "wallSec": 13.62,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "C 段首版复刻",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "a5d1beae8ff37542eb9123fae1286b45e458010ac33a11522df54edb85cf83b4",
+      "compositionFingerprint": "sha256:77981aeb13fa8525198ef3d777e872c6a9fb0edefbaa916c0e02e6028f0b8817",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.0,
+        "wallSec": 13.11,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "C 段 v2：人物卡按 cue 出现、姓名提前、步态初值",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "statusHistory": [
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:37:04",
+      "runId": "RUN-20261206-003704-b504"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:37:57",
+      "runId": "RUN-20261206-003757-3722"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:37:57",
+      "runId": "RUN-20261206-003757-a84e"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:38:10",
+      "runId": "RUN-20261206-003810-f9b7"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T00:38:49",
+      "runId": "RUN-20261206-003849-3024",
+      "note": "v001 审看：开场人物先于色块露出；陈默标签只在屏约 0.4 s；嵌套可见性警告"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:38:49",
+      "runId": "RUN-20261206-003849-30b9"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:39:41",
+      "runId": "RUN-20261206-003941-269b"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:39:41",
+      "runId": "RUN-20261206-003941-9a16"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:39:54",
+      "runId": "RUN-20261206-003954-c80e"
+    }
+  ]
+}

@@ -1,0 +1,1113 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 3,
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 2.733,
+          "selector": "#a-s2",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 415,
+            "top": 0,
+            "right": 1495,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 415
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 415,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 2.733,
+          "lastSeen": 2.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            2.733
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 2.733,
+          "selector": "div.k-card-deep",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 840.5,
+            "top": 739,
+            "right": 1199.5,
+            "bottom": 1229,
+            "width": 359,
+            "height": 490
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 119.5
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 840.5,
+            "y": 739,
+            "width": 359,
+            "height": 490
+          },
+          "firstSeen": 2.733,
+          "lastSeen": 2.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            2.733
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 2.733,
+          "selector": "div.k-card-block",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 780.5,
+            "top": 643,
+            "right": 1139.5,
+            "bottom": 1133,
+            "width": 359,
+            "height": 490
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 59.5
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 780.5,
+            "y": 643,
+            "width": 359,
+            "height": 490
+          },
+          "firstSeen": 2.733,
+          "lastSeen": 2.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            2.733
+          ]
+        }
+      ],
+      "duration": 21.533,
+      "samples": [
+        1.133,
+        2.2,
+        2.733,
+        4.1,
+        5.033
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 3,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        1.133,
+        2.2,
+        2.733,
+        4.1,
+        5.033
+      ],
+      "checked": 10,
+      "passed": 10
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.12400000000000233,
+      "samples": 173
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-00-at-1.1s.png",
+        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-01-at-2.2s.png",
+        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-02-at-2.7s.png",
+        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-03-at-4.1s.png",
+        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-04-at-5.0s.png"
+      ],
+      "times": [
+        1.133,
+        2.2,
+        2.733,
+        4.1,
+        5.033
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "27d83ce1-32b8-4c2f-9eaf-c76cc10fe3ae",
+      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/27d83ce1-32b8-4c2f-9eaf-c76cc10fe3ae.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 6,
+      "findings": [
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 6.867,
+          "selector": "#a-badge-card",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": 1004.91,
+            "top": 857.5,
+            "right": 1396.6,
+            "bottom": 1042.5,
+            "width": 391.69,
+            "height": 185
+          },
+          "containerSelector": "#main",
+          "text": "老东家",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 316.6
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 1004.91,
+            "y": 857.5,
+            "width": 391.69,
+            "height": 185
+          },
+          "firstSeen": 6.867,
+          "lastSeen": 8.967,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            6.867,
+            8.967
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 6.867,
+          "selector": "#a-s3",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 540.76,
+            "top": 0,
+            "right": 1620.76,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 540.76
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 540.76,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 6.867,
+          "lastSeen": 8.967,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            6.867,
+            8.967
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 8.967,
+          "selector": "#a-s4",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 842.14,
+            "top": 0,
+            "right": 1922.14,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 842.14
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 842.14,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 8.967,
+          "lastSeen": 8.967,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            8.967
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 8.967,
+          "selector": "#a-s4",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": 842.14,
+            "top": 0,
+            "right": 1922.14,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "text": "全球顶级富豪",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 842.14,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 8.967,
+          "lastSeen": 8.967,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            8.967
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 9.767,
+          "selector": "#a-photo-inner > svg:nth-of-type(1)",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 860.76,
+            "top": 466,
+            "right": 1340.76,
+            "bottom": 1090,
+            "width": 480,
+            "height": 624
+          },
+          "containerSelector": "#a-photo-inner",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 640.76,
+            "top": 410,
+            "right": 1520.76,
+            "bottom": 1050,
+            "width": 880,
+            "height": 640
+          },
+          "overflow": {
+            "bottom": 40
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 860.76,
+            "y": 466,
+            "width": 480,
+            "height": 624
+          },
+          "firstSeen": 9.767,
+          "lastSeen": 9.767,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            9.767
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 9.767,
+          "selector": "#a-photo-inner",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 640.76,
+            "top": 410,
+            "right": 1520.76,
+            "bottom": 1050,
+            "width": 880,
+            "height": 640
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 440.76
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 640.76,
+            "y": 410,
+            "width": 880,
+            "height": 640
+          },
+          "firstSeen": 9.767,
+          "lastSeen": 9.767,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            9.767
+          ]
+        }
+      ],
+      "duration": 21.533,
+      "samples": [
+        6.867,
+        8.3,
+        8.467,
+        8.967,
+        9.767
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 6,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        6.867,
+        8.3,
+        8.467,
+        8.967,
+        9.767
+      ],
+      "checked": 9,
+      "passed": 9
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.12400000000000233,
+      "samples": 173
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-00-at-6.9s.png",
+        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-01-at-8.3s.png",
+        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-02-at-8.5s.png",
+        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-03-at-9.0s.png",
+        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-04-at-9.8s.png"
+      ],
+      "times": [
+        6.867,
+        8.3,
+        8.467,
+        8.967,
+        9.767
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "4d62beff-ed9f-4d34-aabf-0fb778ea8799",
+      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/4d62beff-ed9f-4d34-aabf-0fb778ea8799.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 3,
+      "infoCount": 2,
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 10.133,
+          "selector": "#a-photo-inner > svg:nth-of-type(1)",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 336.29,
+            "top": 466,
+            "right": 816.29,
+            "bottom": 1090,
+            "width": 480,
+            "height": 624
+          },
+          "containerSelector": "#a-photo-inner",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 116.29,
+            "top": 410,
+            "right": 996.29,
+            "bottom": 1050,
+            "width": 880,
+            "height": 640
+          },
+          "overflow": {
+            "bottom": 40
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 336.29,
+            "y": 466,
+            "width": 480,
+            "height": 624
+          },
+          "firstSeen": 10.133,
+          "lastSeen": 11.167,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            10.133,
+            11.167
+          ]
+        },
+        {
+          "code": "rotation_pivot_drift",
+          "severity": "warning",
+          "time": 15.733,
+          "selector": "#a-clk-hour",
+          "dataAttributes": {},
+          "sourceFile": "index.html",
+          "bbox": {
+            "x": 313.87,
+            "y": 753.87,
+            "width": 432.26,
+            "height": 432.26
+          },
+          "rect": {
+            "left": 313.87,
+            "top": 753.87,
+            "right": 746.13,
+            "bottom": 1186.13,
+            "width": 432.26,
+            "height": 432.26
+          },
+          "message": "Rotating element's bounding-box center drifts 541px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+          "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+          "firstSeen": 15.733,
+          "lastSeen": 15.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            15.733
+          ]
+        },
+        {
+          "code": "rotation_pivot_drift",
+          "severity": "warning",
+          "time": 15.733,
+          "selector": "#a-clk-minute",
+          "dataAttributes": {},
+          "sourceFile": "index.html",
+          "bbox": {
+            "x": 220.70499999999998,
+            "y": 660.7049999999999,
+            "width": 618.59,
+            "height": 618.59
+          },
+          "rect": {
+            "left": 220.70499999999998,
+            "top": 660.7049999999999,
+            "right": 839.2950000000001,
+            "bottom": 1279.295,
+            "width": 618.59,
+            "height": 618.59
+          },
+          "message": "Rotating element's bounding-box center drifts 541px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+          "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+          "firstSeen": 15.733,
+          "lastSeen": 15.733,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            15.733
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 13.867,
+          "selector": "#a-s6",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 540.76,
+            "top": 0,
+            "right": 1620.76,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 540.76
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 540.76,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 13.867,
+          "lastSeen": 13.867,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            13.867
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 13.867,
+          "selector": "#a-clockblock",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": 731.92,
+            "top": 601.17,
+            "right": 1409.59,
+            "bottom": 1278.83,
+            "width": 677.66,
+            "height": 677.66
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 329.59
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 731.92,
+            "y": 601.17,
+            "width": 677.66,
+            "height": 677.66
+          },
+          "firstSeen": 13.867,
+          "lastSeen": 13.867,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            13.867
+          ]
+        }
+      ],
+      "duration": 21.533,
+      "samples": [
+        10.133,
+        11.167,
+        13.867,
+        15.133,
+        15.733
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 5,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        10.133,
+        11.167,
+        13.867,
+        15.133,
+        15.733
+      ],
+      "checked": 7,
+      "passed": 7
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.12400000000000233,
+      "samples": 173
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-00-at-10.1s.png",
+        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-01-at-11.2s.png",
+        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-02-at-13.9s.png",
+        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-03-at-15.1s.png",
+        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-04-at-15.7s.png"
+      ],
+      "times": [
+        10.133,
+        11.167,
+        13.867,
+        15.133,
+        15.733
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "400efd53-56fb-4c41-9862-7a349a99db61",
+      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/400efd53-56fb-4c41-9862-7a349a99db61.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 1,
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 18.333,
+          "selector": "#a-s7",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 633.83,
+            "top": 0,
+            "right": 1713.83,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#a-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 633.83
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 633.83,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 18.333,
+          "lastSeen": 18.333,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            18.333
+          ]
+        }
+      ],
+      "duration": 21.533,
+      "samples": [
+        16.167,
+        18.333,
+        19.467,
+        21.5
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 1,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        16.167,
+        18.333,
+        19.467,
+        21.5
+      ],
+      "checked": 7,
+      "passed": 7
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.12400000000000233,
+      "samples": 173
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-00-at-16.2s.png",
+        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-01-at-18.3s.png",
+        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-02-at-19.5s.png",
+        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-03-at-21.5s.png"
+      ],
+      "times": [
+        16.167,
+        18.333,
+        19.467,
+        21.5
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "24b8056d-7ab6-440e-ab37-6276893185ce",
+      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/24b8056d-7ab6-440e-ab37-6276893185ce.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  }
+]

@@ -1,0 +1,280 @@
+{
+  "tool": "hf_check",
+  "status": "fail",
+  "runId": "RUN-20261206-001717-32e9",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-A/checks/hf-check.json",
+    "projects/PROJECT-S1-REPRO-A/checks/hf-check-steady.json",
+    "projects/PROJECT-S1-REPRO-A/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "gsap_non_transform_motion",
+      "severity": "blocking",
+      "location": "#a-square @ 0s",
+      "message": "GSAP tween on \"#a-square\" uses motion that snaps to integer device pixels: left, top. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#a-s2 @ 2.083s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s2 @ 2.217s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s3 @ 8.703s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s4 @ 8.9s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "panel_out_of_canvas",
+      "severity": "warning",
+      "location": "#a-square @ 8.9s",
+      "message": "Painted panel extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-photo-inner > svg:nth-of-type(1) @ 9.6s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s6 @ 17.944s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "panel_out_of_canvas",
+      "severity": "warning",
+      "location": "#a-clockblock @ 18.167s",
+      "message": "Painted panel extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s7 @ 18.167s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#a-s7 @ 18.203s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-clk-hour @ 18.235s",
+      "message": "Rotating element's bounding-box center drifts 1331px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-clk-minute @ 18.235s",
+      "message": "Rotating element's bounding-box center drifts 1377px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#a-gears @ 18.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-gears > svg:nth-of-type(1) @ 21.533s",
+      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-gears > svg:nth-of-type(2) @ 21.533s",
+      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-gears > svg:nth-of-type(3) @ 21.533s",
+      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-gears > svg:nth-of-type(4) @ 21.533s",
+      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "motion_appears_late",
+      "severity": "blocking",
+      "location": "#a-clock @ 14.7s",
+      "message": "never reaches visible opacity but should be visible by 14.7s (check its entrance reveal fires under seek)",
+      "retryable": false,
+      "section": "motion"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "fail",
+      "value": {
+        "errors": 1,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 17,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "fail",
+      "value": {
+        "errors": 1,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          1.533,
+          2.2,
+          2.733,
+          4.1,
+          5.033,
+          6.867,
+          8.3,
+          8.567,
+          8.967,
+          9.767,
+          10.133,
+          11.167,
+          13.867,
+          15.133,
+          15.733,
+          17.2,
+          18.333,
+          19.467,
+          21.5
+        ],
+        "checked": 32,
+        "passed": 32,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:950d544b7939e94ad068d6bd78cfaf6d829d958b0a49632ec47d62bd3d69a986",
+    "snapshots": 24,
+    "durationMs": 35162
+  },
+  "nextAction": "修复阻断项后重跑"
+}

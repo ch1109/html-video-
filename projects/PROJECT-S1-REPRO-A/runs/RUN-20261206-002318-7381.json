@@ -1,0 +1,32 @@
+{
+  "tool": "emit_timing",
+  "status": "pass",
+  "runId": "RUN-20261206-002318-7381",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-A/composition/timing.js",
+    "projects/PROJECT-S1-REPRO-A/composition/index.motion.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "rebaseChanges": [
+      {
+        "field": "cue:a-room-label",
+        "from": 47,
+        "to": 35
+      },
+      {
+        "field": "cue:a-cross",
+        "from": 258,
+        "to": 255
+      },
+      {
+        "field": "cue:a-ask",
+        "from": 517,
+        "to": 486
+      }
+    ],
+    "durationMs": 215
+  },
+  "nextAction": "composition 中以 TIMING.cues / TIMING.shots 帧值 ÷ fps 安排时间轴"
+}
