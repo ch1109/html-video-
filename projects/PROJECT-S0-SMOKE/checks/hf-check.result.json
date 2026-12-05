@@ -1,21 +1,12 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261205-193835-e41c",
+  "runId": "RUN-20261205-202331-e809",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
     "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
   ],
-  "issues": [
-    {
-      "code": "contrast_aa_failure",
-      "severity": "warning",
-      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) @ 6.217s",
-      "message": "Contrast is 2.8:1; WCAG AA requires 3:1.",
-      "retryable": false,
-      "section": "contrast"
-    }
-  ],
+  "issues": [],
   "checks": [
     {
       "name": "lint",
@@ -62,7 +53,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null

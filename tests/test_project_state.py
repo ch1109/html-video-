@@ -49,3 +49,19 @@ def test_check_gate_reads_reports(tmp_path):
     (p / "checks/tokens-lint.json").write_text(json.dumps({"status": "pass"}))
     res = ps.advance(p, "checked")
     assert res.final_status() == "fail" and res.issues[0]["code"] == "GATE_NOT_PASSED"
+
+
+def test_backward_jump_on_main_line_requires_side_state(tmp_path):
+    p = _proj(tmp_path)
+    assert ps.advance(p, "preflight").final_status() == "pass"
+    res = ps.advance(p, "created")
+    assert res.final_status() == "fail" and res.issues[0]["code"] == "STATE_BACKWARD"
+    assert json.loads((p / "project.json").read_text())["status"] == "preflight"
+    assert ps.advance(p, "revising", note="改脚本").final_status() == "pass"
+    assert ps.advance(p, "created").final_status() == "pass"
+
+
+def test_side_state_requires_note(tmp_path):
+    p = _proj(tmp_path)
+    res = ps.advance(p, "revising")
+    assert res.final_status() == "fail" and res.issues[0]["code"] == "NOTE_REQUIRED"

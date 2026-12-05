@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261205-193855-23c8",
+  "runId": "RUN-20261205-202435-587e",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/output.json"
   ],
@@ -69,7 +69,7 @@
   ],
   "metrics": {
     "frames": 375,
-    "durationMs": 491
+    "durationMs": 460
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

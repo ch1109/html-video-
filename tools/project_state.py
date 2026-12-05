@@ -97,8 +97,15 @@ def advance(project: str | Path, target: str, note: str | None = None) -> Result
     if proj is None:
         res.add_issue("ARTIFACT_MISSING", "project.json 不存在或无法解析", location=str(p))
         return res
+    if target in SIDE and not note:
+        res.add_issue("NOTE_REQUIRED", f"进入旁路状态 {target} 须写明原因（--note）", location=str(p))
+        return res
     if target in ORDER:
         cur = proj.get("status", "created")
+        if cur in ORDER and ORDER.index(target) < ORDER.index(cur):
+            # 主线倒退须先进入 revising 等旁路并写明原因，保证审计链完整（S0 实测：曾被静默放行）
+            res.add_issue("STATE_BACKWARD", f"{cur} → {target} 为倒退，先 --to revising --note <原因>", location=str(p))
+            return res
         if cur in SIDE:  # 旁路状态回到主线：从历史中最后一个主线状态继续
             cur = next((h["status"] for h in reversed(proj.get("statusHistory", [])) if h["status"] in ORDER),
                        "created")

@@ -80,6 +80,22 @@
         "log": "checks/render-v002.log"
       },
       "changes": "仅替换口播素材（立体声 + 两遍 loudnorm）；对齐、分镜、工程未重做",
+      "reviewStatus": "superseded",
+      "note": "技术冒烟样片，非审美验收；口播为 TTS 占位",
+      "supersededReason": "时间戳来自 hf-transcribe（停顿边界最大误差 18 帧），见 v003"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "957ccdfac1cd42fdb1dc4943a90e1ac4f51aa5c7f3dd43ecb104f75116b43c06",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 7.3,
+        "wallSec": 8.45,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "对齐器换为 FunASR fa-zh；cue 与 S002 起点按锚点重推；工程与素材未改",
       "reviewStatus": "candidate-unreviewed",
       "note": "技术冒烟样片，非审美验收；口播为 TTS 占位"
     }
@@ -151,6 +167,32 @@
       "status": "awaiting_review",
       "at": "2026-12-05T19:38:55",
       "runId": "RUN-20261205-193855-10bf"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T20:23:31",
+      "runId": "RUN-20261205-202331-54bd"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-05T20:24:23",
+      "runId": "RUN-20261205-202423-3050",
+      "note": "上一条 checked 记录系 awaiting_review 被静默倒退所致（状态机漏洞，已修复）；本次修订：对齐器切换为 FunASR fa-zh，cue 按锚点重推（最大移动 19 帧）"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T20:24:23",
+      "runId": "RUN-20261205-202423-f53e"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-05T20:24:32",
+      "runId": "RUN-20261205-202432-f528"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-05T20:24:35",
+      "runId": "RUN-20261205-202435-32b5"
     }
   ]
 }
