@@ -22,7 +22,7 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 11,
+      "infoCount": 12,
       "findings": [
         {
           "code": "escaped_container",
@@ -68,13 +68,13 @@
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(3)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 437,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 495,
             "width": 160,
             "height": 58
@@ -91,34 +91,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 437,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(4)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 529,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 587,
             "width": 160,
             "height": 58
@@ -135,34 +135,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 529,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(5)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 621,
-            "right": 1469.83,
+            "right": 1376.76,
             "bottom": 679,
             "width": 120,
             "height": 58
@@ -179,34 +179,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 389.83
+            "right": 296.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 621,
             "width": 120,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(6)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 713,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 771,
             "width": 160,
             "height": 58
@@ -223,34 +223,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 713,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(7)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 805,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 863,
             "width": 160,
             "height": 58
@@ -267,34 +267,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 805,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(8)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 897,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 955,
             "width": 160,
             "height": 58
@@ -311,34 +311,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 897,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(9)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 989,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 1047,
             "width": 160,
             "height": 58
@@ -355,34 +355,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 989,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(10)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 1081,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 1139,
             "width": 160,
             "height": 58
@@ -399,34 +399,34 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 1081,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
           "selector": "#c-graph > div:nth-of-type(11)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1349.83,
+            "left": 1256.76,
             "top": 1173,
-            "right": 1509.83,
+            "right": 1416.76,
             "bottom": 1231,
             "width": 160,
             "height": 58
@@ -443,34 +443,77 @@
             "height": 1920
           },
           "overflow": {
-            "right": 429.83
+            "right": 336.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1349.83,
+            "x": 1256.76,
             "y": 1173,
             "width": 160,
             "height": 58
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         },
         {
           "code": "container_overflow",
           "severity": "info",
-          "time": 2.133,
+          "time": 2.567,
+          "selector": "#c-s1",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": -669.53,
+            "top": 0,
+            "right": 410.47,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#c-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 669.53
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -669.53,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            2.567
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 2.567,
           "selector": "#c-graph",
           "message": "Element extends outside a clipping layout container.",
           "rect": {
-            "left": 673.83,
+            "left": 580.76,
             "top": 420,
-            "right": 1673.83,
+            "right": 1580.76,
             "bottom": 1240,
             "width": 1000,
             "height": 820
@@ -486,22 +529,22 @@
             "height": 1920
           },
           "overflow": {
-            "right": 593.83
+            "right": 500.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 673.83,
+            "x": 580.76,
             "y": 420,
             "width": 1000,
             "height": 820
           },
-          "firstSeen": 2.133,
-          "lastSeen": 2.133,
+          "firstSeen": 2.567,
+          "lastSeen": 2.567,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            2.133
+            2.567
           ]
         }
       ],
@@ -510,13 +553,13 @@
         0.567,
         0.933,
         1.6,
-        2.133,
-        3.767
+        2.567,
+        3.933
       ],
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 11,
+      "totalIssueCount": 12,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -545,11 +588,11 @@
         0.567,
         0.933,
         1.6,
-        2.133,
-        3.767
+        2.567,
+        3.933
       ],
-      "checked": 21,
-      "passed": 21
+      "checked": 22,
+      "passed": 22
     },
     "craft": {
       "ok": true,
@@ -560,89 +603,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "模型研发",
           "selector": "#c-graph > div:nth-of-type(3)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 437,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -651,89 +694,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "增长中台",
           "selector": "#c-graph > div:nth-of-type(4)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 529,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 3,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -742,89 +785,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"商业化\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"商业化\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "商业化",
           "selector": "#c-graph > div:nth-of-type(5)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 621,
-            "width": 58.14999999999998,
+            "width": 120,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -833,89 +876,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "内容生态",
           "selector": "#c-graph > div:nth-of-type(6)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 713,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -924,89 +967,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "创作工具",
           "selector": "#c-graph > div:nth-of-type(7)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 805,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1015,89 +1058,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "海外业务",
           "selector": "#c-graph > div:nth-of-type(8)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 897,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1106,89 +1149,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "数据平台",
           "selector": "#c-graph > div:nth-of-type(9)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 989,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1197,89 +1240,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "用户产品",
           "selector": "#c-graph > div:nth-of-type(10)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1081,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1288,89 +1331,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "基础架构",
           "selector": "#c-graph > div:nth-of-type(11)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1173,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1395,32 +1438,32 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/5812ed5d-e08d-49b7-b04a-962e2552e444/frame-00-at-0.6s.png",
-        ".hyperframes/artifacts/snapshots/5812ed5d-e08d-49b7-b04a-962e2552e444/frame-01-at-0.9s.png",
-        ".hyperframes/artifacts/snapshots/5812ed5d-e08d-49b7-b04a-962e2552e444/frame-02-at-1.6s.png",
-        ".hyperframes/artifacts/snapshots/5812ed5d-e08d-49b7-b04a-962e2552e444/frame-03-at-2.1s.png",
-        ".hyperframes/artifacts/snapshots/5812ed5d-e08d-49b7-b04a-962e2552e444/frame-04-at-3.8s.png"
+        ".hyperframes/artifacts/snapshots/8cbb3ae8-0862-40c2-b64f-513ca4accf95/frame-00-at-0.6s.png",
+        ".hyperframes/artifacts/snapshots/8cbb3ae8-0862-40c2-b64f-513ca4accf95/frame-01-at-0.9s.png",
+        ".hyperframes/artifacts/snapshots/8cbb3ae8-0862-40c2-b64f-513ca4accf95/frame-02-at-1.6s.png",
+        ".hyperframes/artifacts/snapshots/8cbb3ae8-0862-40c2-b64f-513ca4accf95/frame-03-at-2.6s.png",
+        ".hyperframes/artifacts/snapshots/8cbb3ae8-0862-40c2-b64f-513ca4accf95/frame-04-at-3.9s.png"
       ],
       "times": [
         0.567,
         0.933,
         1.6,
-        2.133,
-        3.767
+        2.567,
+        3.933
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "6510622b-6a9e-418f-85e1-dc44022fed6f",
-      "revision": "b3264978-ba71-4b8d-a973-dfce6e6141dc",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/6510622b-6a9e-418f-85e1-dc44022fed6f.json",
+      "id": "77064676-9335-492d-a687-393e6e9e302b",
+      "revision": "d088900f-fe39-4242-9d76-5f97150240fd",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/77064676-9335-492d-a687-393e6e9e302b.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -1446,7 +1489,7 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 1,
-      "infoCount": 1,
+      "infoCount": 2,
       "findings": [
         {
           "code": "rotation_pivot_drift",
@@ -1477,6 +1520,49 @@
           "heldMs": 0,
           "times": [
             10.433
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 8.367,
+          "selector": "#c-s3",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 0,
+            "top": -1020.24,
+            "right": 1080,
+            "bottom": 899.76,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#c-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 1020.24
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": -1020.24,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 8.367,
+          "lastSeen": 8.367,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            8.367
           ]
         },
         {
@@ -1534,7 +1620,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 2,
+      "totalIssueCount": 3,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -1566,8 +1652,8 @@
         9.933,
         10.433
       ],
-      "checked": 11,
-      "passed": 11
+      "checked": 10,
+      "passed": 10
     },
     "craft": {
       "ok": true,
@@ -1578,89 +1664,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "模型研发",
           "selector": "#c-graph > div:nth-of-type(3)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 437,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1669,89 +1755,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "增长中台",
           "selector": "#c-graph > div:nth-of-type(4)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 529,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 3,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1760,89 +1846,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"商业化\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"商业化\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "商业化",
           "selector": "#c-graph > div:nth-of-type(5)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 621,
-            "width": 58.14999999999998,
+            "width": 120,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1851,89 +1937,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "内容生态",
           "selector": "#c-graph > div:nth-of-type(6)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 713,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -1942,89 +2028,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "创作工具",
           "selector": "#c-graph > div:nth-of-type(7)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 805,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2033,89 +2119,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "海外业务",
           "selector": "#c-graph > div:nth-of-type(8)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 897,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2124,89 +2210,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "数据平台",
           "selector": "#c-graph > div:nth-of-type(9)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 989,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2215,89 +2301,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "用户产品",
           "selector": "#c-graph > div:nth-of-type(10)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1081,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2306,89 +2392,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "基础架构",
           "selector": "#c-graph > div:nth-of-type(11)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1173,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2413,11 +2499,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/879e9f93-4352-404c-8b08-577a6e3e8994/frame-00-at-4.1s.png",
-        ".hyperframes/artifacts/snapshots/879e9f93-4352-404c-8b08-577a6e3e8994/frame-01-at-5.0s.png",
-        ".hyperframes/artifacts/snapshots/879e9f93-4352-404c-8b08-577a6e3e8994/frame-02-at-8.4s.png",
-        ".hyperframes/artifacts/snapshots/879e9f93-4352-404c-8b08-577a6e3e8994/frame-03-at-9.9s.png",
-        ".hyperframes/artifacts/snapshots/879e9f93-4352-404c-8b08-577a6e3e8994/frame-04-at-10.4s.png"
+        ".hyperframes/artifacts/snapshots/c09c155b-5125-4201-ae88-3fbbff7209c4/frame-00-at-4.1s.png",
+        ".hyperframes/artifacts/snapshots/c09c155b-5125-4201-ae88-3fbbff7209c4/frame-01-at-5.0s.png",
+        ".hyperframes/artifacts/snapshots/c09c155b-5125-4201-ae88-3fbbff7209c4/frame-02-at-8.4s.png",
+        ".hyperframes/artifacts/snapshots/c09c155b-5125-4201-ae88-3fbbff7209c4/frame-03-at-9.9s.png",
+        ".hyperframes/artifacts/snapshots/c09c155b-5125-4201-ae88-3fbbff7209c4/frame-04-at-10.4s.png"
       ],
       "times": [
         4.133,
@@ -2429,16 +2515,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "c988e965-5439-44b4-bc70-aa1b67d37af0",
-      "revision": "b3264978-ba71-4b8d-a973-dfce6e6141dc",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/c988e965-5439-44b4-bc70-aa1b67d37af0.json",
+      "id": "309e7be3-a6a7-4362-99b5-3160ed1b124f",
+      "revision": "d088900f-fe39-4242-9d76-5f97150240fd",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/309e7be3-a6a7-4362-99b5-3160ed1b124f.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -2464,8 +2550,420 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 2,
+      "infoCount": 12,
       "findings": [
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(1)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -213.87,
+            "top": 1050,
+            "right": -141.87,
+            "bottom": 1226,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -213.87,
+            "y": 1050,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(2)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -170.73,
+            "top": 1050,
+            "right": -98.73,
+            "bottom": 1226,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -170.73,
+            "y": 1050,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(3)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -161.33,
+            "top": 1050,
+            "right": -89.33,
+            "bottom": 1226,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -161.33,
+            "y": 1050,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(4)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -440,
+            "top": 850,
+            "right": -368,
+            "bottom": 1026,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -440,
+            "y": 850,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(5)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -300,
+            "top": 850,
+            "right": -228,
+            "bottom": 1026,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -300,
+            "y": 850,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(6)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -170,
+            "top": 850,
+            "right": -98,
+            "bottom": 1026,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -170,
+            "y": 850,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(7)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -460,
+            "top": 650,
+            "right": -388,
+            "bottom": 826,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -460,
+            "y": 650,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(8)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -320,
+            "top": 650,
+            "right": -248,
+            "bottom": 826,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -320,
+            "y": 650,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 11.633,
+          "selector": "#c-workers > div:nth-of-type(9)",
+          "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": -180,
+            "top": 650,
+            "right": -108,
+            "bottom": 826,
+            "width": 72,
+            "height": 176
+          },
+          "containerSelector": "#c-workers",
+          "text": "",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -180,
+            "y": 650,
+            "width": 72,
+            "height": 176
+          },
+          "firstSeen": 11.633,
+          "lastSeen": 11.633,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            11.633
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 15.833,
+          "selector": "#c-s4",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 0,
+            "top": -745.4,
+            "right": 1080,
+            "bottom": 1174.6,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#c-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "top": 745.4
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": -745.4,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 15.833,
+          "lastSeen": 15.833,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            15.833
+          ]
+        },
         {
           "code": "container_overflow",
           "severity": "info",
@@ -2558,14 +3056,14 @@
       "samples": [
         11.633,
         12.6,
-        13.367,
         15.833,
-        17.667
+        17.667,
+        18.933
       ],
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 2,
+      "totalIssueCount": 12,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -2593,9 +3091,9 @@
       "samples": [
         11.633,
         12.6,
-        13.367,
         15.833,
-        17.667
+        17.667,
+        18.933
       ],
       "checked": 13,
       "passed": 13
@@ -2609,89 +3107,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "模型研发",
           "selector": "#c-graph > div:nth-of-type(3)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 437,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2700,89 +3198,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "增长中台",
           "selector": "#c-graph > div:nth-of-type(4)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 529,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 3,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2791,89 +3289,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"商业化\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"商业化\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "商业化",
           "selector": "#c-graph > div:nth-of-type(5)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 621,
-            "width": 58.14999999999998,
+            "width": 120,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2882,89 +3380,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "内容生态",
           "selector": "#c-graph > div:nth-of-type(6)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 713,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -2973,89 +3471,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "创作工具",
           "selector": "#c-graph > div:nth-of-type(7)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 805,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3064,89 +3562,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "海外业务",
           "selector": "#c-graph > div:nth-of-type(8)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 897,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3155,89 +3653,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "数据平台",
           "selector": "#c-graph > div:nth-of-type(9)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 989,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3246,89 +3744,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "用户产品",
           "selector": "#c-graph > div:nth-of-type(10)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1081,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3337,89 +3835,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "基础架构",
           "selector": "#c-graph > div:nth-of-type(11)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1173,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3444,32 +3942,32 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/95349a8b-8147-4b98-962c-b7c9251df6ae/frame-00-at-11.6s.png",
-        ".hyperframes/artifacts/snapshots/95349a8b-8147-4b98-962c-b7c9251df6ae/frame-01-at-12.6s.png",
-        ".hyperframes/artifacts/snapshots/95349a8b-8147-4b98-962c-b7c9251df6ae/frame-02-at-13.4s.png",
-        ".hyperframes/artifacts/snapshots/95349a8b-8147-4b98-962c-b7c9251df6ae/frame-03-at-15.8s.png",
-        ".hyperframes/artifacts/snapshots/95349a8b-8147-4b98-962c-b7c9251df6ae/frame-04-at-17.7s.png"
+        ".hyperframes/artifacts/snapshots/b785749d-3c29-41f2-a556-444b68436e83/frame-00-at-11.6s.png",
+        ".hyperframes/artifacts/snapshots/b785749d-3c29-41f2-a556-444b68436e83/frame-01-at-12.6s.png",
+        ".hyperframes/artifacts/snapshots/b785749d-3c29-41f2-a556-444b68436e83/frame-02-at-15.8s.png",
+        ".hyperframes/artifacts/snapshots/b785749d-3c29-41f2-a556-444b68436e83/frame-03-at-17.7s.png",
+        ".hyperframes/artifacts/snapshots/b785749d-3c29-41f2-a556-444b68436e83/frame-04-at-18.9s.png"
       ],
       "times": [
         11.633,
         12.6,
-        13.367,
         15.833,
-        17.667
+        17.667,
+        18.933
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "3df0c702-096f-4a74-897b-01f194369fe4",
-      "revision": "b3264978-ba71-4b8d-a973-dfce6e6141dc",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/3df0c702-096f-4a74-897b-01f194369fe4.json",
+      "id": "ea22299f-745c-4dc9-9f50-6b97a6072b09",
+      "revision": "d088900f-fe39-4242-9d76-5f97150240fd",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/ea22299f-745c-4dc9-9f50-6b97a6072b09.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   },
   {
@@ -3541,7 +4039,6 @@
       ],
       "duration": 23.666,
       "samples": [
-        18.933,
         19.9,
         21.033,
         22.033,
@@ -3576,14 +4073,13 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        18.933,
         19.9,
         21.033,
         22.033,
         23.633
       ],
-      "checked": 12,
-      "passed": 12
+      "checked": 9,
+      "passed": 9
     },
     "craft": {
       "ok": true,
@@ -3594,89 +4090,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"模型研发\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "模型研发",
           "selector": "#c-graph > div:nth-of-type(3)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 437,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3685,89 +4181,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"增长中台\" (3 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "增长中台",
           "selector": "#c-graph > div:nth-of-type(4)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 529,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 3,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3776,89 +4272,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"商业化\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"商业化\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "商业化",
           "selector": "#c-graph > div:nth-of-type(5)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 621,
-            "width": 58.14999999999998,
+            "width": 120,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3867,89 +4363,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"内容生态\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "内容生态",
           "selector": "#c-graph > div:nth-of-type(6)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 713,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -3958,89 +4454,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"创作工具\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "创作工具",
           "selector": "#c-graph > div:nth-of-type(7)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 805,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -4049,89 +4545,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"海外业务\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "海外业务",
           "selector": "#c-graph > div:nth-of-type(8)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 897,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -4140,89 +4636,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"数据平台\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "数据平台",
           "selector": "#c-graph > div:nth-of-type(9)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 989,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -4231,89 +4727,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"用户产品\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "用户产品",
           "selector": "#c-graph > div:nth-of-type(10)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1081,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -4322,89 +4818,89 @@
         {
           "code": "line_unread",
           "severity": "warning",
-          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+          "message": "The film's last line \"基础架构\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
           "text": "基础架构",
           "selector": "#c-graph > div:nth-of-type(11)",
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1021.85,
+            "x": 902.19,
             "y": 1173,
-            "width": 58.14999999999998,
+            "width": 160,
             "height": 58
           },
-          "time": 2.234,
+          "time": 2.67,
           "words": 2,
-          "seconds": 1.604,
+          "seconds": 1.331,
           "floorSeconds": 2,
           "measured": [
             {
-              "time": 1.868,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 1.993,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.117,
-              "opacity": null,
-              "heightPx": null
-            },
-            {
-              "time": 2.242,
-              "opacity": 1,
-              "heightPx": 58
-            },
-            {
               "time": 2.367,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.491,
-              "opacity": 1,
-              "heightPx": 58
+              "opacity": null,
+              "heightPx": null
             },
             {
               "time": 2.616,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 2.74,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.363,
+              "time": 2.865,
               "opacity": 1,
               "heightPx": 58
             },
             {
-              "time": 3.488,
+              "time": 2.989,
+              "opacity": 1,
+              "heightPx": 58
+            },
+            {
+              "time": 3.114,
               "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.612,
-              "opacity": 0.98,
+              "opacity": 1,
               "heightPx": 58
             },
             {
               "time": 3.737,
-              "opacity": 0.8,
-              "heightPx": 53
+              "opacity": 1,
+              "heightPx": 58
             },
             {
               "time": 3.861,
-              "opacity": 0.42,
-              "heightPx": 34
+              "opacity": 0.93,
+              "heightPx": 57
             },
             {
               "time": 3.986,
+              "opacity": 0.58,
+              "heightPx": 41
+            },
+            {
+              "time": 4.11,
               "opacity": null,
               "heightPx": null
             },
             {
-              "time": 4.11,
+              "time": 4.235,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 4.36,
               "opacity": null,
               "heightPx": null
             }
@@ -4429,14 +4925,12 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/002aa854-e382-46d6-9108-2e76dd40c637/frame-00-at-18.9s.png",
-        ".hyperframes/artifacts/snapshots/002aa854-e382-46d6-9108-2e76dd40c637/frame-01-at-19.9s.png",
-        ".hyperframes/artifacts/snapshots/002aa854-e382-46d6-9108-2e76dd40c637/frame-02-at-21.0s.png",
-        ".hyperframes/artifacts/snapshots/002aa854-e382-46d6-9108-2e76dd40c637/frame-03-at-22.0s.png",
-        ".hyperframes/artifacts/snapshots/002aa854-e382-46d6-9108-2e76dd40c637/frame-04-at-23.6s.png"
+        ".hyperframes/artifacts/snapshots/55b6d902-ec43-4ec5-ade8-4c5c95fcf596/frame-00-at-19.9s.png",
+        ".hyperframes/artifacts/snapshots/55b6d902-ec43-4ec5-ade8-4c5c95fcf596/frame-01-at-21.0s.png",
+        ".hyperframes/artifacts/snapshots/55b6d902-ec43-4ec5-ade8-4c5c95fcf596/frame-02-at-22.0s.png",
+        ".hyperframes/artifacts/snapshots/55b6d902-ec43-4ec5-ade8-4c5c95fcf596/frame-03-at-23.6s.png"
       ],
       "times": [
-        18.933,
         19.9,
         21.033,
         22.033,
@@ -4445,16 +4939,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "78e994f3-ffc2-4968-8002-006be3c5bcc8",
-      "revision": "b3264978-ba71-4b8d-a973-dfce6e6141dc",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/78e994f3-ffc2-4968-8002-006be3c5bcc8.json",
+      "id": "6491b110-62dc-448b-a5b1-f5a0262de7e0",
+      "revision": "d088900f-fe39-4242-9d76-5f97150240fd",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/6491b110-62dc-448b-a5b1-f5a0262de7e0.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
       "latestVersion": "0.10.15",
       "updateAvailable": false,
-      "checkedAt": "2026-12-05T16:45:22.928Z"
+      "checkedAt": "2026-12-05T20:44:05.003Z"
     }
   }
 ]

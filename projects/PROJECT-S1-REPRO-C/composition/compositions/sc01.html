@@ -37,8 +37,12 @@
       opacity: var(--el-flowGhost-opacity);
     }
     #c-ghost-node {
-      left: 560px;
+      left: 700px;
       top: 980px;
+    }
+    #c-link {
+      left: 0;
+      top: 0;
     }
     #c-card {
       left: 110px;
@@ -146,6 +150,9 @@
       <!-- S001 映画系余像 + 代表人物 -->
       <div id="c-s1" class="k-state">
         <div id="c-ghost" class="k-abs"></div>
+        <svg id="c-link" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path id="c-link-line" d="M590 880 H640 V1010 H700" fill="none" stroke-width="10" />
+        </svg>
         <div id="c-ghost-node" class="k-node">映画系</div>
         <div id="c-card" class="k-abs">
           <div class="k-dots"></div>
@@ -184,8 +191,8 @@
         <div id="c-chip-group" class="k-abs">
           <div id="c-chip-base" class="k-abs"></div>
           <div id="c-chip" class="k-abs"></div>
-          <div id="c-model" class="k-tag">1 自研模型</div>
         </div>
+        <div id="c-model" class="k-tag">1 自研模型</div>
         <div id="c-card2" class="k-abs">
           <div class="k-dots"></div>
           <div id="c-person2" class="k-abs" style="inset: 0"></div>
@@ -223,7 +230,7 @@
           const y0 = 318 + i * 21;
           const y1 = 46 + i * 92;
           g += `<path d="M260 ${y0} C450 ${y0} 450 ${y1} 640 ${y1}" fill="none" stroke="${P.cobalt}" stroke-width="30"/>`;
-          g += `<rect x="640" y="${y1 - 30}" width="230" height="60" fill="${P.white}" stroke="${P.steel}" stroke-width="3"/>`;
+          g += `<rect class="c-dest-box" x="640" y="${y1 - 30}" width="230" height="60" fill="${P.white}" stroke="${P.steel}" stroke-width="3"/>`;
         });
         put("c-graph-svg", `<svg class="k-svg" width="1000" height="820" viewBox="0 0 1000 820">${g}</svg>`);
         DEST.forEach((name, i) => {
@@ -241,7 +248,7 @@
 
         // 映画系余像（淡色流线）
         let gh = "";
-        for (let i = 0; i < 7; i++) gh += `<path d="M560 1010 C760 1010 760 ${420 + i * 110} 1080 ${420 + i * 110}" fill="none" stroke="${P.cobalt}" stroke-width="14"/>`;
+        for (let i = 0; i < 7; i++) gh += `<path d="M700 1010 C860 1010 860 ${420 + i * 110} 1080 ${420 + i * 110}" fill="none" stroke="${P.cobalt}" stroke-width="14"/>`;
         put("c-ghost", `<svg class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">${gh}</svg>`);
 
         // 占位人物与物件
@@ -256,7 +263,7 @@
           xs.forEach((x, i) => (wk += `<div class="c-worker" style="left:${x}px;top:${y - 186}px">${art.worker(72, 176, (r + i) % 2)}</div>`)),
         );
         put("c-workers", wk);
-        ["c-path-line", "c-loop-line", "c-loop-head", "c-arrow-line", "c-arrow-head"].forEach((id) => $(id).setAttribute("stroke", P.cobalt));
+        ["c-link-line", "c-path-line", "c-loop-line", "c-loop-head", "c-arrow-line", "c-arrow-head"].forEach((id) => $(id).setAttribute("stroke", P.cobalt));
 
         const tl = gsap.timeline({ paused: true });
         const at = (name) => cue(name) - LEAD;
@@ -266,18 +273,21 @@
         hide(tl, "#c-graph", 0);
         hide(tl, "#c-anchor-tag", 0);
         hide(tl, "#c-card", 0);
-        show(tl, "#c-card", at("c-card"));
-        tl.fromTo("#c-card .k-dots", { scale: 0.5, opacity: 0, transformOrigin: "50% 70%" }, { scale: 1, opacity: 1, duration: D.block, ease: E.enter }, at("c-card"));
+        show(tl, "#c-card", 0);
+        tl.fromTo("#c-card .k-dots", { scale: 0.7, opacity: 0.6, transformOrigin: "50% 70%" }, { scale: 1, opacity: 1, duration: D.block, ease: E.enter }, 0);
         tl.fromTo("#c-person1", { x: 520 }, { x: 0, duration: D.swap, ease: E.enter }, at("c-card") + D.overlap);
-        // TTS 在本段语速快（S001 仅 2.2 s，原片 3.4 s）：姓名与公司一起随「声屿科技」出现，保证姓名在屏 ≥ 1 s
-        reveal(tl, $("c-name"), cue("c-company") - 0.1);
-        reveal(tl, $("c-company"), cue("c-company") + 0.2);
+        // TTS 在本段语速快（S001 仅 2.2 s，原片 3.4 s）：人物落定即揭示姓名，公司随「声屿科技」，
+        // 全景甩入推到「北辰系」的「系」，姓名与公司各完整在屏约 1 s（原片 ≥ 1.2 s，S1 Reviewer）
+        reveal(tl, $("c-name"), at("c-card") + D.overlap + D.swap * 0.6, 0.4);
+        reveal(tl, $("c-company"), cue("c-company"), 0.4);
+        draw(tl, $("c-link-line"), cue("c-company") + 0.2, 0.35, E.enter);
 
         // ---------- S002 甩到北辰系全景（左甩 + 水平模糊），停留后缩成右缘锚点（原片：甩 0.35 s，停 0.9 s，缩 0.4 s） ----------
         whip(tl, $("c-s1"), $("c-graph"), at("c-pan"), "left");
         reveal(tl, $("c-graph-title"), cue("c-pan") + 0.15);
         const tA = at("c-anchor");
         tl.to(["#c-graph .c-dest", "#c-graph-title"], { opacity: 0, duration: D.exit, ease: E.exit }, tA - 0.1);
+        tl.to("#c-graph .c-dest-box", { attr: { fill: P.cobalt, stroke: P.cobaltDeep }, duration: 0.4, ease: "power2.inOut" }, tA);
         tl.to("#c-graph", { x: 620, y: 30, scale: 0.42, duration: 0.4, ease: "power2.inOut" }, tA);
         // 锚点标签以可读字号常驻（GEN-013 机会：原片锚点文字随图谱缩小到不可读）
         show(tl, "#c-anchor-tag", tA + 0.4);
@@ -307,28 +317,33 @@
         whip(tl, $("c-s3"), $("c-s4"), at("c-compass"));
         hide(tl, "#c-workers", 0);
         hide(tl, "#c-loop", 0);
+        show(tl, "#c-compass", 0);
         hide(tl, "#c-clock", 0);
         hide(tl, "#c-loop-label", 0);
         tl.fromTo("#c-cp-needle", { rotation: 0, svgOrigin: "300 320" }, { rotation: 38, svgOrigin: "300 320", duration: 0.32, ease: "sine.inOut", repeat: 7, yoyo: true }, cue("c-swing"));
         reveal(tl, $("c-chaos"), cue("c-chaos"));
 
-        // ---------- S005 业务摇摆：指南针上移出画，人群逐个出现；回路在人群间描出，箭头指向挂钟 ----------
-        // 缩后落在标签下方 (80,350)，约 250 px，与人群第一排（y ≥ 650）不重叠
-        tl.to("#c-compass", { x: -40, y: -30, scale: 0.6, transformOrigin: "0 0", duration: D.swap, ease: "power2.inOut" }, at("c-crowd"));
-        tl.to("#c-compass", { y: -900, duration: D.exit, ease: E.exit }, at("c-loop") - 0.2);
+        // ---------- S005 业务摇摆（process/c32-loop）：人群自下而上逐排从左侧滑入，指南针保持原大，
+        // 人群到齐后向左上甩出；挂钟从上方落下的同时回路在人群间描出，箭头指向挂钟 ----------
         show(tl, "#c-workers", at("c-crowd"));
-        tl.fromTo("#c-workers .c-worker", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: E.enter, stagger: 0.07 }, at("c-crowd") + 0.1);
+        const rows = [0, 1, 2].map((r) => [...document.querySelectorAll("#c-workers .c-worker")].slice(r * 3, r * 3 + 3));
+        rows.forEach((row, r) => tl.fromTo(row, { x: -620 }, { x: 0, duration: D.swap, ease: E.enter, stagger: 0.06 }, at("c-crowd") + r * 0.3));
+        const cpOut = at("c-crowd") + 0.9;
+        tl.to("#c-compass", { x: -520, y: -620, duration: D.exit, ease: E.exit }, cpOut);
+        hide(tl, "#c-compass", cpOut + D.exit);
         show(tl, "#c-loop", at("c-loop"));
-        draw(tl, $("c-loop-line"), at("c-loop"), 0.9, "power1.inOut");
-        draw(tl, $("c-loop-head"), at("c-loop") + 0.85, 0.15, E.enter);
+        draw(tl, $("c-loop-line"), at("c-loop") + 0.05, 0.9, "power1.inOut");
+        draw(tl, $("c-loop-head"), at("c-loop") + 0.9, 0.15, E.enter);
         tl.to("#c-chaos", { clipPath: "inset(0% 0% 0% 100%)", duration: D.exit, ease: E.exit }, at("c-loop") - 0.2);
         show(tl, "#c-loop-label", cue("c-loop"));
         reveal(tl, $("c-loop-label"), cue("c-loop"));
-        show(tl, "#c-clock", at("c-clock"));
-        tl.fromTo("#c-clock", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, at("c-clock"));
+        show(tl, "#c-clock", at("c-clock") - 0.1);
+        tl.fromTo("#c-clock", { y: -560 }, { y: 0, duration: D.swap, ease: E.enter }, at("c-clock") - 0.1);
 
         // ---------- S006 增长来源其一：芯片落在钴蓝底座上，编号标签 ----------
         whip(tl, $("c-s4"), $("c-s6"), at("c-chip"));
+        hide(tl, "#c-model", 0);
+        show(tl, "#c-model", cue("c-model"));
         hide(tl, "#c-card2", 0);
         hide(tl, "#c-zhao", 0);
         hide(tl, "#c-arrow", 0);
@@ -336,6 +351,7 @@
 
         // ---------- S007 第一条缩到左上保留（芯片落在 (72,230)，标签 86×0.55≈47 px 仍可读），第二人物卡登场，上升箭头指向锚点 ----------
         tl.to("#c-chip-group", { x: 6, y: -56, scale: 0.55, duration: D.swap, ease: "power2.inOut" }, at("c-second"));
+        tl.to("#c-model", { x: 320 - 120, y: 300 - 1070, duration: D.swap, ease: "power2.inOut" }, at("c-second"));
         show(tl, "#c-card2", at("c-card2"));
         tl.fromTo("#c-card2 .k-dots", { scale: 0.5, opacity: 0, transformOrigin: "50% 70%" }, { scale: 1, opacity: 1, duration: D.block, ease: E.enter }, at("c-card2"));
         tl.fromTo("#c-person2", { x: 520 }, { x: 0, duration: D.swap, ease: E.enter }, at("c-card2") + D.overlap);

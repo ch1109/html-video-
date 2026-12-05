@@ -12,10 +12,10 @@ window.TIMING = Object.freeze({
   "shots": {
     "S001": [
       0,
-      65
+      78
     ],
     "S002": [
-      65,
+      78,
       125
     ],
     "S003": [
@@ -43,8 +43,8 @@ window.TIMING = Object.freeze({
     "c-card": 18,
     "c-company": 29,
     "c-name": 49,
-    "c-pan": 65,
-    "c-anchor": 114,
+    "c-pan": 78,
+    "c-anchor": 119,
     "c-talent": 125,
     "c-walk": 151,
     "c-compass": 252,
@@ -52,7 +52,7 @@ window.TIMING = Object.freeze({
     "c-chaos": 314,
     "c-crowd": 350,
     "c-loop": 379,
-    "c-clock": 402,
+    "c-clock": 379,
     "c-chip": 476,
     "c-model": 531,
     "c-second": 569,

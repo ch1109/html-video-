@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-005957-e795",
+  "runId": "RUN-20261206-045752-4163",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-C/checks/output.json"
   ],
@@ -73,24 +73,30 @@
     {
       "name": "first-frame",
       "state": "pass",
-      "value": 0.9992,
+      "value": 0.9631,
       "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
     },
     {
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 419,
-        "endFrame": 461,
-        "sec": 1.433
+        "startFrame": 398,
+        "endFrame": 465,
+        "sec": 2.267
       },
-      "detail": "最长画面静止段（排除颗粒）；> 2.5s 需确认是否有意落版"
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "pass",
+      "value": [],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
     }
   ],
   "metrics": {
-    "sha256": "cef9b2a25b15eb2f8fbdfb9784dfd3c8c4a59ee5611a3add557d8c881095477b",
+    "sha256": "48deafc1acf6f5682c826c194e2f6063a8a12a7ef56b2b6577d4fe6d92438c03",
     "frames": 710,
-    "durationMs": 1504
+    "durationMs": 2309
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

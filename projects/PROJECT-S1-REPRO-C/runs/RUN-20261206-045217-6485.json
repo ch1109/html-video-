@@ -1,0 +1,15 @@
+{
+  "tool": "emit_timing",
+  "status": "pass",
+  "runId": "RUN-20261206-045217-6485",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-C/composition/timing.js",
+    "projects/PROJECT-S1-REPRO-C/composition/index.motion.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "durationMs": 210
+  },
+  "nextAction": "composition 中以 TIMING.cues / TIMING.shots 帧值 ÷ fps 安排时间轴"
+}

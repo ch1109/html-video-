@@ -93,8 +93,8 @@
             }
           ],
           "startFrame": 0,
-          "endFrameExclusive": 65,
-          "scriptText": "代表人物是声屿科技陈默。"
+          "endFrameExclusive": 78,
+          "scriptText": "代表人物是声屿科技陈默。北辰"
         },
         {
           "shotId": "S002",
@@ -112,30 +112,30 @@
                 }
               ],
               "anchor": {
-                "token": 11,
+                "token": 13,
                 "edge": "start",
-                "text": "北"
+                "text": "系"
               },
-              "frame": 65
+              "frame": 78
             },
             {
               "name": "c-anchor",
               "anchor": {
-                "token": 18,
+                "token": 19,
                 "edge": "start",
-                "text": "开"
+                "text": "始"
               },
-              "frame": 114
+              "frame": 119
             }
           ],
           "startAnchor": {
-            "token": 11,
+            "token": 13,
             "edge": "start",
-            "text": "北"
+            "text": "系"
           },
-          "startFrame": 65,
+          "startFrame": 78,
           "endFrameExclusive": 125,
-          "scriptText": "北辰系，今年年初开始"
+          "scriptText": "系，今年年初开始"
         },
         {
           "shotId": "S003",
@@ -262,11 +262,11 @@
             {
               "name": "c-clock",
               "anchor": {
-                "token": 65,
+                "token": 61,
                 "edge": "start",
-                "text": "过"
+                "text": "反"
               },
-              "frame": 402
+              "frame": 379
             }
           ],
           "startAnchor": {

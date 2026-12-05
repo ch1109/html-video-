@@ -1,0 +1,320 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261206-045700-5275",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-C/checks/hf-check.json",
+    "projects/PROJECT-S1-REPRO-C/checks/hf-check-steady.json",
+    "projects/PROJECT-S1-REPRO-C/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#c-s3 @ 8.4s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#c-s4 @ 8.4s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-s3 @ 8.4s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(1) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(2) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(3) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(4) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(5) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(6) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(7) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(8) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-workers > div:nth-of-type(9) @ 11.467s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#c-cp-needle @ 12.762s",
+      "message": "Rotating element's bounding-box center drifts 1556px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#c-s6 @ 15.867s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#c-s4 @ 15.867s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(3) @ 2.67s",
+      "message": "The film's last line \"模型研发\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(4) @ 2.67s",
+      "message": "The film's last line \"增长中台\" (3 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(5) @ 2.67s",
+      "message": "The film's last line \"商业化\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(6) @ 2.67s",
+      "message": "The film's last line \"内容生态\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(7) @ 2.67s",
+      "message": "The film's last line \"创作工具\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(8) @ 2.67s",
+      "message": "The film's last line \"海外业务\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(9) @ 2.67s",
+      "message": "The film's last line \"数据平台\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(10) @ 2.67s",
+      "message": "The film's last line \"用户产品\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(11) @ 2.67s",
+      "message": "The film's last line \"基础架构\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 15,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 9,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.567,
+          0.933,
+          1.6,
+          2.567,
+          3.933,
+          4.133,
+          5,
+          8.367,
+          9.933,
+          10.433,
+          11.633,
+          12.6,
+          15.833,
+          17.667,
+          18.933,
+          19.9,
+          21.033,
+          22.033,
+          23.633
+        ],
+        "checked": 54,
+        "passed": 54,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:49613d8b1a347614f5664e3c2816bdc7de61822397ea1726f5ed02fbffc961e6",
+    "snapshots": 24,
+    "durationMs": 38076
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

@@ -157,6 +157,70 @@
         "log": "checks/render-v005.log"
       },
       "changes": "C 段 v5：工程时长截断到 23.666 s，成片帧数与时间轴一致（710）",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v006 取代"
+    },
+    {
+      "version": "v006",
+      "path": "exports/v006.mp4",
+      "sha256": "f61d1ebe28b87aac8d6afb08ec07cf9b757b46805accb850bd107099cb61f228",
+      "compositionFingerprint": "sha256:0a65bfcc54c0c86ea3834420b0c8af3e45c4c362de955e4341abd7e6efc02635",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v006.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.7,
+        "wallSec": 12.76,
+        "log": "checks/render-v006.log"
+      },
+      "changes": "S1 复核修正：人物卡连到节点并延长可读、锚点实心钴蓝、芯片标签保持 tag 档、人群左侧逐排滑入、挂钟先于回路",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v007 取代"
+    },
+    {
+      "version": "v007",
+      "path": "exports/v007.mp4",
+      "sha256": "c51e5fbfa9c80e09a4563db5010a502bde179e2429cfbd450015728251ea5664",
+      "compositionFingerprint": "sha256:e86f7bab541fef3725563a33f9b5a31bb67daf0986084cabf88b72a7f0bb5081",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v007.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.7,
+        "wallSec": 12.78,
+        "log": "checks/render-v007.log"
+      },
+      "changes": "C：首帧网点块即在屏；指南针甩出绕中心旋转",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v008 取代"
+    },
+    {
+      "version": "v008",
+      "path": "exports/v008.mp4",
+      "sha256": "f06ee4e757a020ac2fc7f4640d9d38a8681170500c52077ac6f9633fca7c3e1b",
+      "compositionFingerprint": "sha256:ccde8139fe1e106eb36526a1e26484924d9a4f647456a01c029e00c58264f577",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v008.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.7,
+        "wallSec": 12.76,
+        "log": "checks/render-v008.log"
+      },
+      "changes": "C：指南针甩出后隐藏",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v009 取代"
+    },
+    {
+      "version": "v009",
+      "path": "exports/v009.mp4",
+      "sha256": "48deafc1acf6f5682c826c194e2f6063a8a12a7ef56b2b6577d4fe6d92438c03",
+      "compositionFingerprint": "sha256:49613d8b1a347614f5664e3c2816bdc7de61822397ea1726f5ed02fbffc961e6",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v009.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.8,
+        "wallSec": 12.9,
+        "log": "checks/render-v009.log"
+      },
+      "changes": "C：指南针甩出只平移；0 时刻给出可见性初值",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -284,6 +348,110 @@
       "status": "rendered",
       "at": "2026-12-06T00:59:57",
       "runId": "RUN-20261206-005957-7acd"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:52:17",
+      "runId": "RUN-20261206-045217-c2cb",
+      "note": "T7.2 Reviewer 复核问题修正"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:52:17",
+      "runId": "RUN-20261206-045217-fe01"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:53:09",
+      "runId": "RUN-20261206-045309-ff77"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:53:09",
+      "runId": "RUN-20261206-045309-49ce"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:53:22",
+      "runId": "RUN-20261206-045322-60fa"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:53:45",
+      "runId": "RUN-20261206-045345-3c93",
+      "note": "C v006 首帧空白与旋转轴告警"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:53:45",
+      "runId": "RUN-20261206-045345-b884"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:54:38",
+      "runId": "RUN-20261206-045438-cfe7"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:54:38",
+      "runId": "RUN-20261206-045438-84e4"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:54:50",
+      "runId": "RUN-20261206-045450-3fbd"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:55:22",
+      "runId": "RUN-20261206-045522-f32a",
+      "note": "出画指南针触发旋转轴告警"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:55:22",
+      "runId": "RUN-20261206-045522-3e1f"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:56:15",
+      "runId": "RUN-20261206-045615-87fa"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:56:15",
+      "runId": "RUN-20261206-045615-9c3b"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:56:27",
+      "runId": "RUN-20261206-045627-6078"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T04:56:46",
+      "runId": "RUN-20261206-045646-eb74",
+      "note": "C v008 告警"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T04:56:46",
+      "runId": "RUN-20261206-045646-0afd"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T04:57:39",
+      "runId": "RUN-20261206-045739-9bc8"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T04:57:39",
+      "runId": "RUN-20261206-045739-0bef"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T04:57:52",
+      "runId": "RUN-20261206-045752-0b5a"
     }
   ]
 }
