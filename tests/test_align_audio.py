@@ -70,3 +70,45 @@ def test_parse_hf_transcribe_stdout():
     out = '{"type":"progress"}\n{"type":"words","words":[]}\n{"ok":true,"transcriptPath":"/x/transcript.json"}\n'
     assert aa.parse_hf_transcribe_stdout(out) == "/x/transcript.json"
     assert aa.parse_hf_transcribe_stdout("garbage") is None
+
+
+def test_fa_text_line_has_key_and_units():
+    assert aa.fa_text_line("新政策，支持AI企业。") == "utt 新 政 策 支 持 AI 企 业"
+
+
+def _tok(text, punct, s, e):
+    return {"text": text, "punct": punct, "start": s, "end": e}
+
+
+def test_pause_agreement_measures_boundary_error():
+    T = [_tok("出", "，", 2.0, 2.5), _tok("重", "", 2.8, 3.0), _tok("惠", "。", 3.0, 3.4)]
+    r = aa.pause_agreement(T, [(2.55, 2.85), (3.45, 3.6)], fps=30)
+    assert r["pairs"] == 2
+    assert abs(r["maxErrorSec"] - 0.05) < 1e-9
+    assert r["state"] == "pass"
+
+
+def test_pause_agreement_flags_drift_and_skips_unpaused_commas():
+    T = [_tok("出", "，", 2.0, 3.1), _tok("重", "", 3.3, 3.5), _tok("好", "，", 3.5, 3.6), _tok("的", "", 3.6, 3.7)]
+    r = aa.pause_agreement(T, [(2.5, 2.8)], fps=30)
+    assert r["pairs"] == 1 and r["state"] == "needs-review"   # 0.6s ≈ 18 帧
+    assert aa.pause_agreement(T, [], fps=30)["state"] == "not-tested"
+
+
+def test_content_check_detects_misread_for_forced_aligner():
+    asr = [{"text": "新政策第四条", "start": 0.0, "end": 1.2}]
+    r = aa.content_check("新政策第三条", asr, fps=30)
+    assert r["state"] == "needs-review"
+    assert r["diffs"] == [{"op": "replace", "script": "三", "transcript": "四"}]
+    ok = aa.content_check("新政策第三条", [{"text": "新政策第三條", "start": 0, "end": 1}], fps=30)
+    assert ok["state"] == "pass" and ok["diffs"] == []
+
+
+def test_forced_engines_declared():
+    assert "funasr" in aa.FORCED_ENGINES and "hf-transcribe" not in aa.FORCED_ENGINES
+
+
+def test_content_check_single_char_in_long_script_still_needs_review():
+    script = "新政策第三条明确提出重点支持五类科技企业这五类企业将获得专项资金和税收优惠"
+    said = script.replace("三", "四")
+    assert aa.content_check(script, [{"text": said, "start": 0, "end": 9}], fps=30)["state"] == "needs-review"

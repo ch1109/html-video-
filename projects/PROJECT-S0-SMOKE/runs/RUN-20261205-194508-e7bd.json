@@ -1,0 +1,30 @@
+{
+  "tool": "align_audio.hf-transcribe",
+  "status": "needs-review",
+  "runId": "RUN-20261205-194508-e7bd",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/align/hf-transcribe.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "0 处转写差异，已以原脚本为准"
+    },
+    {
+      "name": "pause-agreement",
+      "state": "needs-review",
+      "value": 18.3,
+      "detail": "4 处标点停顿；最大边界误差（帧），容差 3 帧"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 35,
+    "tokens": 37,
+    "interpolated": 0,
+    "durationMs": 1478
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

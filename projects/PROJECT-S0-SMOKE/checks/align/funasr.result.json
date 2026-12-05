@@ -1,1 +1,36 @@
-funasr version: 1.4.29.
+{
+  "tool": "align_audio.funasr",
+  "status": "pass",
+  "runId": "RUN-20261205-202211-d2f4",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/align/funasr.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "0 处转写差异，已以原脚本为准"
+    },
+    {
+      "name": "content-match",
+      "state": "pass",
+      "value": 0,
+      "detail": "whisper-cpp/small 转写与脚本差异数；强制对齐本身无法发现念错"
+    },
+    {
+      "name": "pause-agreement",
+      "state": "pass",
+      "value": 2.4,
+      "detail": "4 处标点停顿；最大边界误差（帧），容差 3 帧"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 37,
+    "tokens": 37,
+    "interpolated": 0,
+    "durationMs": 6358
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

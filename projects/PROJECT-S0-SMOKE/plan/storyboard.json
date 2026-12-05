@@ -33,7 +33,7 @@
           "visualMethod": "evidence-highlight（项目内原创）",
           "displayMode": "evidence",
           "startFrame": 0,
-          "endFrameExclusive": 174,
+          "endFrameExclusive": 173,
           "assets": [
             "AST-s0-texture-01"
           ],
@@ -47,7 +47,7 @@
           "cues": [
             {
               "name": "clause-reveal",
-              "frame": 49,
+              "frame": 39,
               "anchor": {
                 "token": 3,
                 "edge": "start",
@@ -63,7 +63,7 @@
             },
             {
               "name": "clause-body",
-              "frame": 109,
+              "frame": 101,
               "anchor": {
                 "token": 10,
                 "edge": "start",
@@ -79,7 +79,7 @@
             },
             {
               "name": "highlight-start",
-              "frame": 130,
+              "frame": 129,
               "anchor": {
                 "token": 14,
                 "edge": "start",
@@ -89,7 +89,7 @@
             },
             {
               "name": "highlight-end",
-              "frame": 173,
+              "frame": 170,
               "anchor": {
                 "token": 19,
                 "edge": "end",
@@ -109,7 +109,7 @@
           "purpose": "数字延续为标题，展开两项要点",
           "visualMethod": "number-extract-to-title（项目内原创）",
           "displayMode": "motion",
-          "startFrame": 174,
+          "startFrame": 173,
           "endFrameExclusive": 375,
           "assets": [
             "AST-s0-texture-01"
@@ -118,7 +118,7 @@
           "cues": [
             {
               "name": "extract",
-              "frame": 176,
+              "frame": 179,
               "anchor": {
                 "token": 21,
                 "edge": "start",
@@ -135,7 +135,7 @@
             },
             {
               "name": "tag-fund",
-              "frame": 227,
+              "frame": 235,
               "anchor": {
                 "token": 28,
                 "edge": "start",
@@ -151,7 +151,7 @@
             },
             {
               "name": "tag-tax",
-              "frame": 252,
+              "frame": 271,
               "anchor": {
                 "token": 33,
                 "edge": "start",
@@ -168,7 +168,12 @@
           ],
           "sfxCues": [],
           "contactSamples": 3,
-          "status": "planned"
+          "status": "planned",
+          "startAnchor": {
+            "token": 20,
+            "edge": "start",
+            "text": "这"
+          }
         }
       ]
     }

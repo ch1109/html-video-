@@ -1,0 +1,20 @@
+{
+  "tool": "align_audio.funasr",
+  "status": "blocked",
+  "runId": "RUN-20261205-194006-355b",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "ENGINE_UNAVAILABLE",
+      "severity": "blocking",
+      "location": "funasr",
+      "message": "funasr 时间戳数量(0)与文本单元(37)不一致",
+      "retryable": true
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 16439
+  },
+  "nextAction": "安装/修复该引擎或改用其他 --engine"
+}

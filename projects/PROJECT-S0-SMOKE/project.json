@@ -26,7 +26,13 @@
   "timing": {
     "audioOffsetFrames": 15,
     "timestampsRef": "plan/audio-timestamps.json",
-    "aligner": null
+    "aligner": {
+      "engine": "funasr",
+      "model": "funasr/fa-zh",
+      "contentCheck": "hf-transcribe (whisper-cpp/small)",
+      "selectedBy": "S0 三引擎实测（checks/align/）：停顿边界平均误差 funasr 46ms / whisperx 177ms / hf-transcribe 277ms",
+      "timestampsFrom": "checks/align/funasr.json"
+    }
   },
   "toolchainRef": {
     "hyperframes": "0.10.15",

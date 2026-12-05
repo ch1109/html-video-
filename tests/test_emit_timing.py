@@ -114,3 +114,34 @@ def test_split_falls_back_when_word_longer_than_limit():
     toks = [{"text": c, "punct": "", "startFrame": i, "endFrameExclusive": i + 1} for i, c in enumerate("中华人民共和国")]
     caps = et.caption_groups({"fps": 30, "tokens": toks}, offset=0, max_chars=3)
     assert all(len(c["text"]) <= 3 for c in caps) and "".join(c["text"] for c in caps) == "中华人民共和国"
+
+
+def _moved_ts():
+    ts = json.loads(json.dumps(TS))
+    ts["tokens"][2].update(startFrame=22, endFrameExclusive=29)   # “五”提前 3 帧
+    return ts
+
+
+def test_rebase_moves_cues_and_anchored_shot_boundary():
+    s = sb()
+    s["scenes"][0]["shots"][1]["startAnchor"] = {"token": 2, "edge": "start", "text": "五"}
+    s["scenes"][0]["shots"][1]["cues"][0]["frame"] = 30
+    new, changes = et.rebase(s, _moved_ts())
+    shots = new["scenes"][0]["shots"]
+    assert shots[1]["cues"][0]["frame"] == 27
+    assert shots[1]["startFrame"] == 27 and shots[0]["endFrameExclusive"] == 27
+    assert {c["field"] for c in changes} == {"cue:hl", "shot:S002.startFrame"}
+    assert et.validate(new, _moved_ts()) == []
+    assert s["scenes"][0]["shots"][1]["cues"][0]["frame"] == 30   # 不改原对象
+
+
+def test_shot_anchor_drift_and_anchor_text_mismatch():
+    s = sb()
+    s["scenes"][0]["shots"][1]["startAnchor"] = {"token": 2, "edge": "start", "text": "五"}
+    codes = {i["code"] for i in et.validate(s, _moved_ts())}
+    assert "SHOT_ANCHOR_DRIFT" in codes
+    s["scenes"][0]["shots"][1]["cues"][0]["anchor"]["text"] = "类"
+    codes = {i["code"] for i in et.validate(s, TS)}
+    assert "ANCHOR_TEXT_MISMATCH" in codes
+    with pytest.raises(et.TimingError):
+        et.rebase(s, TS)

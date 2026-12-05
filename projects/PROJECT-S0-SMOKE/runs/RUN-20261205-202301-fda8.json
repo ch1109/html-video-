@@ -1,0 +1,16 @@
+{
+  "tool": "emit_timing",
+  "status": "pass",
+  "runId": "RUN-20261205-202301-fda8",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/composition/timing.js",
+    "projects/PROJECT-S0-SMOKE/composition/index.motion.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "rebaseChanges": [],
+    "durationMs": 197
+  },
+  "nextAction": "composition 中以 TIMING.cues / TIMING.shots 帧值 ÷ fps 安排时间轴"
+}

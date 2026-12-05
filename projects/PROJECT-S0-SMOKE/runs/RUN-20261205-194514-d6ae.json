@@ -1,0 +1,69 @@
+{
+  "tool": "emit_timing",
+  "status": "fail",
+  "runId": "RUN-20261205-194514-d6ae",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue clause-reveal 帧 49 ≠ token「第」39",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue clause-body 帧 109 ≠ token「重」101",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue highlight-start 帧 130 ≠ token「五」129",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue highlight-end 帧 173 ≠ token「业」170",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue extract 帧 176 ≠ token「五」179",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue tag-fund 帧 227 ≠ token「专」235",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue tag-tax 帧 252 ≠ token「税」271",
+      "retryable": false,
+      "shotId": "S002"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "按时间戳修正 storyboard 帧区间/cue 后重试"
+}

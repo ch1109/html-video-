@@ -2,7 +2,7 @@
   "engine": "hf-transcribe",
   "model": "whisper-cpp/small",
   "audio": "projects/PROJECT-S0-SMOKE/inputs/voice-tts.wav",
-  "audioDurationSec": 9.650563,
+  "audioDurationSec": 9.650583,
   "rawUnits": [
     {
       "text": "新",
@@ -579,5 +579,49 @@
     }
   ],
   "diffs": [],
-  "coverage": 1.0
+  "coverage": 1.0,
+  "pauseAgreement": {
+    "state": "needs-review",
+    "pairs": 4,
+    "maxErrorSec": 0.6084580000000002,
+    "meanErrorSec": 0.27651575000000006,
+    "details": [
+      {
+        "token": 9,
+        "text": "出，",
+        "silence": [
+          2.551542,
+          2.864021
+        ],
+        "errorSec": 0.6084580000000002
+      },
+      {
+        "token": 19,
+        "text": "业。",
+        "silence": [
+          5.103833,
+          5.308604
+        ],
+        "errorSec": 0.13616700000000037
+      },
+      {
+        "token": 24,
+        "text": "业，",
+        "silence": [
+          6.348875,
+          6.653521
+        ],
+        "errorSec": 0.3235209999999995
+      },
+      {
+        "token": 36,
+        "text": "惠。",
+        "silence": [
+          9.457917,
+          9.650583
+        ],
+        "errorSec": 0.0379170000000002
+      }
+    ]
+  }
 }

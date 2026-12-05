@@ -105,6 +105,53 @@ def _shots(sb: dict) -> list[dict]:
     return [sh for sc in sb["scenes"] for sh in sc["shots"]]
 
 
+class TimingError(ValueError):
+    pass
+
+
+def anchor_frame(ts: dict, anchor: dict, offset: int) -> int:
+    tok = ts["tokens"][anchor["token"]]
+    return (tok["startFrame"] if anchor.get("edge", "start") == "start" else tok["endFrameExclusive"]) + offset
+
+
+def _anchor_text_issue(ts: dict, anchor: dict, sid: str, what: str) -> dict | None:
+    """锚点记录的文字须与该下标 token 一致：脚本改动后下标失效时宁可报错也不静默移位。"""
+    if anchor["token"] >= len(ts["tokens"]):
+        return {"code": "ANCHOR_TEXT_MISMATCH", "shotId": sid, "message": f"{what} token {anchor['token']} 越界"}
+    tok = ts["tokens"][anchor["token"]]
+    if "text" in anchor and anchor["text"] != tok["text"]:
+        return {"code": "ANCHOR_TEXT_MISMATCH", "shotId": sid,
+                "message": f"{what} 锚点文字「{anchor['text']}」≠ token {anchor['token']}「{tok['text']}」"}
+    return None
+
+
+def rebase(sb: dict, ts: dict) -> tuple[dict, list[dict]]:
+    """重对齐后按锚点重新推导 cue 帧与带 startAnchor 的镜头边界（前镜 end 随之移动）。返回新对象与变更清单。"""
+    new = json.loads(json.dumps(sb))
+    offset = new.get("audioOffsetFrames", 0)
+    shots = _shots(new)
+    changes: list[dict] = []
+    for k, sh in enumerate(shots):
+        sa = sh.get("startAnchor")
+        anchors = ([("shot", sa)] if sa else []) + [("cue", c["anchor"]) for c in sh.get("cues", []) if c.get("anchor")]
+        for what, a in anchors:
+            bad = _anchor_text_issue(ts, a, sh["shotId"], what)
+            if bad:
+                raise TimingError(bad["message"])
+        if sa and k > 0:
+            f = anchor_frame(ts, sa, offset)
+            if f != sh["startFrame"]:
+                changes.append({"field": f"shot:{sh['shotId']}.startFrame", "from": sh["startFrame"], "to": f})
+                sh["startFrame"] = shots[k - 1]["endFrameExclusive"] = f
+        for cue in sh.get("cues", []):
+            if cue.get("anchor"):
+                f = anchor_frame(ts, cue["anchor"], offset)
+                if f != cue["frame"]:
+                    changes.append({"field": f"cue:{cue['name']}", "from": cue["frame"], "to": f})
+                    cue["frame"] = f
+    return new, changes
+
+
 def validate(sb: dict, ts: dict) -> list[dict]:
     issues: list[dict] = []
     if sb["fps"] != ts["fps"]:
@@ -120,13 +167,25 @@ def validate(sb: dict, ts: dict) -> list[dict]:
         elif sh["startFrame"] < expect:
             issues.append({"code": "SHOT_OVERLAP", "shotId": sid, "message": f"与前镜重叠至 {expect}"})
         expect = sh["endFrameExclusive"]
+        sa = sh.get("startAnchor")
+        if sa:
+            bad = _anchor_text_issue(ts, sa, sid, "shot")
+            if bad:
+                issues.append(bad)
+            elif sh["startFrame"] != anchor_frame(ts, sa, offset):
+                issues.append({"code": "SHOT_ANCHOR_DRIFT", "shotId": sid,
+                               "message": f"镜头起点 {sh['startFrame']} ≠ 锚点 {anchor_frame(ts, sa, offset)}"})
         for cue in sh.get("cues", []):
             a = cue.get("anchor")
             if not a:
                 issues.append({"code": "CUE_UNANCHORED", "shotId": sid, "message": f"cue {cue['name']} 未绑定 token"})
                 continue
+            bad = _anchor_text_issue(ts, a, sid, f"cue {cue['name']}")
+            if bad:
+                issues.append(bad)
+                continue
             tok = ts["tokens"][a["token"]]
-            want = (tok["startFrame"] if a.get("edge", "start") == "start" else tok["endFrameExclusive"]) + offset
+            want = anchor_frame(ts, a, offset)
             if cue["frame"] != want:
                 issues.append({"code": "CUE_ANCHOR_DRIFT", "shotId": sid,
                                "message": f"cue {cue['name']} 帧 {cue['frame']} ≠ token「{tok['text']}」{want}"})
@@ -202,7 +261,24 @@ def emit(project: str | Path) -> Result:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", required=True)
+    ap.add_argument("--rebase", action="store_true", help="先按锚点重推 storyboard 帧值（重对齐后使用），变更写入运行日志")
     a = ap.parse_args(argv)
+    if a.rebase:
+        proj = Path(a.project)
+        sbp = proj / "plan" / "storyboard.json"
+        sb = json.loads(sbp.read_text(encoding="utf-8"))
+        ts = json.loads((proj / sb.get("timestampsRef", "plan/audio-timestamps.json")).read_text(encoding="utf-8"))
+        try:
+            new, changes = rebase(sb, ts)
+        except TimingError as e:
+            res = Result(tool="emit_timing.rebase")
+            res.add_issue("ANCHOR_TEXT_MISMATCH", str(e), location=str(sbp))
+            res.nextAction = "脚本已改动：人工重绑锚点后再 rebase"
+            return res.emit(a.project)
+        sbp.write_text(json.dumps(new, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        res = emit(a.project)
+        res.metrics["rebaseChanges"] = changes
+        return res.emit(a.project)
     return emit(a.project).emit(a.project)
 
 

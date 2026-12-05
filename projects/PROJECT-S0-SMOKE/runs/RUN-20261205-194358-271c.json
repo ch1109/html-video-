@@ -1,0 +1,24 @@
+{
+  "tool": "align_audio.funasr",
+  "status": "pass",
+  "runId": "RUN-20261205-194358-271c",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/align/funasr.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "0 处转写差异，已以原脚本为准"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 37,
+    "tokens": 37,
+    "interpolated": 0,
+    "durationMs": 5434
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

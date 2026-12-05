@@ -1,0 +1,20 @@
+{
+  "tool": "align_audio.whisperx",
+  "status": "blocked",
+  "runId": "RUN-20261205-195728-f150",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "ENGINE_UNAVAILABLE",
+      "severity": "blocking",
+      "location": "whisperx",
+      "message": "whisperx 运行失败: ************************************************\n  Resource 'punkt_tab' not found.\n  Please use the NLTK Downloader to obtain the resource:\n\n  >>> import nltk\n  >>> nltk.download('punkt_tab')\n\n  For more information see: https://www.nltk.org/data.html\n\n  Attempted to load 'tokenizers/punkt_tab/english/'\n\n  Searched in:\n    - '/Users/chch/nltk_data'\n    - '/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/.venv-whisperx/nltk_data'\n    - '/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/.venv-whisperx/share/nltk_data'\n    - '/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/.venv-whisperx/lib/nltk_data'\n    - '/usr/share/nltk_data'\n    - '/usr/local/share/nltk_data'\n    - '/usr/lib/nltk_data'\n    - '/usr/local/lib/nltk_data'\n**********************************************************************\n\n",
+      "retryable": true
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 6381
+  },
+  "nextAction": "安装/修复该引擎或改用其他 --engine"
+}

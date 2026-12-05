@@ -1,0 +1,643 @@
+{
+  "engine": "funasr",
+  "model": "funasr/fa-zh",
+  "audio": "projects/PROJECT-S0-SMOKE/inputs/voice-tts.wav",
+  "audioDurationSec": 9.650583,
+  "rawUnits": [
+    {
+      "text": "新",
+      "start": 0.13,
+      "end": 0.35
+    },
+    {
+      "text": "政",
+      "start": 0.35,
+      "end": 0.59
+    },
+    {
+      "text": "策",
+      "start": 0.59,
+      "end": 0.83
+    },
+    {
+      "text": "第",
+      "start": 0.83,
+      "end": 1.07
+    },
+    {
+      "text": "三",
+      "start": 1.07,
+      "end": 1.31
+    },
+    {
+      "text": "条",
+      "start": 1.31,
+      "end": 1.55
+    },
+    {
+      "text": "明",
+      "start": 1.57,
+      "end": 1.81
+    },
+    {
+      "text": "确",
+      "start": 1.85,
+      "end": 2.09
+    },
+    {
+      "text": "提",
+      "start": 2.09,
+      "end": 2.33
+    },
+    {
+      "text": "出",
+      "start": 2.35,
+      "end": 2.59
+    },
+    {
+      "text": "重",
+      "start": 2.89,
+      "end": 3.13
+    },
+    {
+      "text": "点",
+      "start": 3.13,
+      "end": 3.37
+    },
+    {
+      "text": "支",
+      "start": 3.37,
+      "end": 3.59
+    },
+    {
+      "text": "持",
+      "start": 3.59,
+      "end": 3.81
+    },
+    {
+      "text": "五",
+      "start": 3.81,
+      "end": 3.99
+    },
+    {
+      "text": "类",
+      "start": 3.99,
+      "end": 4.23
+    },
+    {
+      "text": "科",
+      "start": 4.23,
+      "end": 4.43
+    },
+    {
+      "text": "技",
+      "start": 4.43,
+      "end": 4.63
+    },
+    {
+      "text": "企",
+      "start": 4.63,
+      "end": 4.87
+    },
+    {
+      "text": "业",
+      "start": 4.91,
+      "end": 5.15
+    },
+    {
+      "text": "这",
+      "start": 5.29,
+      "end": 5.47
+    },
+    {
+      "text": "五",
+      "start": 5.47,
+      "end": 5.69
+    },
+    {
+      "text": "类",
+      "start": 5.69,
+      "end": 5.93
+    },
+    {
+      "text": "企",
+      "start": 5.93,
+      "end": 6.17
+    },
+    {
+      "text": "业",
+      "start": 6.19,
+      "end": 6.43
+    },
+    {
+      "text": "将",
+      "start": 6.67,
+      "end": 6.91
+    },
+    {
+      "text": "获",
+      "start": 6.95,
+      "end": 7.11
+    },
+    {
+      "text": "得",
+      "start": 7.11,
+      "end": 7.35
+    },
+    {
+      "text": "专",
+      "start": 7.35,
+      "end": 7.59
+    },
+    {
+      "text": "项",
+      "start": 7.61,
+      "end": 7.85
+    },
+    {
+      "text": "资",
+      "start": 7.85,
+      "end": 8.09
+    },
+    {
+      "text": "金",
+      "start": 8.09,
+      "end": 8.31
+    },
+    {
+      "text": "和",
+      "start": 8.31,
+      "end": 8.55
+    },
+    {
+      "text": "税",
+      "start": 8.55,
+      "end": 8.77
+    },
+    {
+      "text": "收",
+      "start": 8.77,
+      "end": 8.99
+    },
+    {
+      "text": "优",
+      "start": 8.99,
+      "end": 9.21
+    },
+    {
+      "text": "惠",
+      "start": 9.21,
+      "end": 9.475
+    }
+  ],
+  "fps": 30.0,
+  "rounding": "startFrame=floor(start*fps); endFrameExclusive=max(ceil(end*fps), startFrame+1)",
+  "tokens": [
+    {
+      "text": "新",
+      "punct": "",
+      "lead": "",
+      "start": 0.13,
+      "end": 0.35,
+      "source": "aligned",
+      "startFrame": 3,
+      "endFrameExclusive": 11
+    },
+    {
+      "text": "政",
+      "punct": "",
+      "lead": "",
+      "start": 0.35,
+      "end": 0.59,
+      "source": "aligned",
+      "startFrame": 10,
+      "endFrameExclusive": 18
+    },
+    {
+      "text": "策",
+      "punct": "",
+      "lead": "",
+      "start": 0.59,
+      "end": 0.83,
+      "source": "aligned",
+      "startFrame": 17,
+      "endFrameExclusive": 25
+    },
+    {
+      "text": "第",
+      "punct": "",
+      "lead": "",
+      "start": 0.83,
+      "end": 1.07,
+      "source": "aligned",
+      "startFrame": 24,
+      "endFrameExclusive": 33
+    },
+    {
+      "text": "三",
+      "punct": "",
+      "lead": "",
+      "start": 1.07,
+      "end": 1.31,
+      "source": "aligned",
+      "startFrame": 32,
+      "endFrameExclusive": 40
+    },
+    {
+      "text": "条",
+      "punct": "",
+      "lead": "",
+      "start": 1.31,
+      "end": 1.55,
+      "source": "aligned",
+      "startFrame": 39,
+      "endFrameExclusive": 47
+    },
+    {
+      "text": "明",
+      "punct": "",
+      "lead": "",
+      "start": 1.57,
+      "end": 1.81,
+      "source": "aligned",
+      "startFrame": 47,
+      "endFrameExclusive": 55
+    },
+    {
+      "text": "确",
+      "punct": "",
+      "lead": "",
+      "start": 1.85,
+      "end": 2.09,
+      "source": "aligned",
+      "startFrame": 55,
+      "endFrameExclusive": 63
+    },
+    {
+      "text": "提",
+      "punct": "",
+      "lead": "",
+      "start": 2.09,
+      "end": 2.33,
+      "source": "aligned",
+      "startFrame": 62,
+      "endFrameExclusive": 70
+    },
+    {
+      "text": "出",
+      "punct": "，",
+      "lead": "",
+      "start": 2.35,
+      "end": 2.59,
+      "source": "aligned",
+      "startFrame": 70,
+      "endFrameExclusive": 78
+    },
+    {
+      "text": "重",
+      "punct": "",
+      "lead": "",
+      "start": 2.89,
+      "end": 3.13,
+      "source": "aligned",
+      "startFrame": 86,
+      "endFrameExclusive": 94
+    },
+    {
+      "text": "点",
+      "punct": "",
+      "lead": "",
+      "start": 3.13,
+      "end": 3.37,
+      "source": "aligned",
+      "startFrame": 93,
+      "endFrameExclusive": 102
+    },
+    {
+      "text": "支",
+      "punct": "",
+      "lead": "",
+      "start": 3.37,
+      "end": 3.59,
+      "source": "aligned",
+      "startFrame": 101,
+      "endFrameExclusive": 108
+    },
+    {
+      "text": "持",
+      "punct": "",
+      "lead": "",
+      "start": 3.59,
+      "end": 3.81,
+      "source": "aligned",
+      "startFrame": 107,
+      "endFrameExclusive": 115
+    },
+    {
+      "text": "五",
+      "punct": "",
+      "lead": "",
+      "start": 3.81,
+      "end": 3.99,
+      "source": "aligned",
+      "startFrame": 114,
+      "endFrameExclusive": 120
+    },
+    {
+      "text": "类",
+      "punct": "",
+      "lead": "",
+      "start": 3.99,
+      "end": 4.23,
+      "source": "aligned",
+      "startFrame": 119,
+      "endFrameExclusive": 127
+    },
+    {
+      "text": "科",
+      "punct": "",
+      "lead": "",
+      "start": 4.23,
+      "end": 4.43,
+      "source": "aligned",
+      "startFrame": 126,
+      "endFrameExclusive": 133
+    },
+    {
+      "text": "技",
+      "punct": "",
+      "lead": "",
+      "start": 4.43,
+      "end": 4.63,
+      "source": "aligned",
+      "startFrame": 132,
+      "endFrameExclusive": 139
+    },
+    {
+      "text": "企",
+      "punct": "",
+      "lead": "",
+      "start": 4.63,
+      "end": 4.87,
+      "source": "aligned",
+      "startFrame": 138,
+      "endFrameExclusive": 147
+    },
+    {
+      "text": "业",
+      "punct": "。",
+      "lead": "",
+      "start": 4.91,
+      "end": 5.15,
+      "source": "aligned",
+      "startFrame": 147,
+      "endFrameExclusive": 155
+    },
+    {
+      "text": "这",
+      "punct": "",
+      "lead": "",
+      "start": 5.29,
+      "end": 5.47,
+      "source": "aligned",
+      "startFrame": 158,
+      "endFrameExclusive": 165
+    },
+    {
+      "text": "五",
+      "punct": "",
+      "lead": "",
+      "start": 5.47,
+      "end": 5.69,
+      "source": "aligned",
+      "startFrame": 164,
+      "endFrameExclusive": 171
+    },
+    {
+      "text": "类",
+      "punct": "",
+      "lead": "",
+      "start": 5.69,
+      "end": 5.93,
+      "source": "aligned",
+      "startFrame": 170,
+      "endFrameExclusive": 178
+    },
+    {
+      "text": "企",
+      "punct": "",
+      "lead": "",
+      "start": 5.93,
+      "end": 6.17,
+      "source": "aligned",
+      "startFrame": 177,
+      "endFrameExclusive": 186
+    },
+    {
+      "text": "业",
+      "punct": "，",
+      "lead": "",
+      "start": 6.19,
+      "end": 6.43,
+      "source": "aligned",
+      "startFrame": 185,
+      "endFrameExclusive": 193
+    },
+    {
+      "text": "将",
+      "punct": "",
+      "lead": "",
+      "start": 6.67,
+      "end": 6.91,
+      "source": "aligned",
+      "startFrame": 200,
+      "endFrameExclusive": 208
+    },
+    {
+      "text": "获",
+      "punct": "",
+      "lead": "",
+      "start": 6.95,
+      "end": 7.11,
+      "source": "aligned",
+      "startFrame": 208,
+      "endFrameExclusive": 214
+    },
+    {
+      "text": "得",
+      "punct": "",
+      "lead": "",
+      "start": 7.11,
+      "end": 7.35,
+      "source": "aligned",
+      "startFrame": 213,
+      "endFrameExclusive": 221
+    },
+    {
+      "text": "专",
+      "punct": "",
+      "lead": "",
+      "start": 7.35,
+      "end": 7.59,
+      "source": "aligned",
+      "startFrame": 220,
+      "endFrameExclusive": 228
+    },
+    {
+      "text": "项",
+      "punct": "",
+      "lead": "",
+      "start": 7.61,
+      "end": 7.85,
+      "source": "aligned",
+      "startFrame": 228,
+      "endFrameExclusive": 236
+    },
+    {
+      "text": "资",
+      "punct": "",
+      "lead": "",
+      "start": 7.85,
+      "end": 8.09,
+      "source": "aligned",
+      "startFrame": 235,
+      "endFrameExclusive": 243
+    },
+    {
+      "text": "金",
+      "punct": "",
+      "lead": "",
+      "start": 8.09,
+      "end": 8.31,
+      "source": "aligned",
+      "startFrame": 242,
+      "endFrameExclusive": 250
+    },
+    {
+      "text": "和",
+      "punct": "",
+      "lead": "",
+      "start": 8.31,
+      "end": 8.55,
+      "source": "aligned",
+      "startFrame": 249,
+      "endFrameExclusive": 257
+    },
+    {
+      "text": "税",
+      "punct": "",
+      "lead": "",
+      "start": 8.55,
+      "end": 8.77,
+      "source": "aligned",
+      "startFrame": 256,
+      "endFrameExclusive": 264
+    },
+    {
+      "text": "收",
+      "punct": "",
+      "lead": "",
+      "start": 8.77,
+      "end": 8.99,
+      "source": "aligned",
+      "startFrame": 263,
+      "endFrameExclusive": 270
+    },
+    {
+      "text": "优",
+      "punct": "",
+      "lead": "",
+      "start": 8.99,
+      "end": 9.21,
+      "source": "aligned",
+      "startFrame": 269,
+      "endFrameExclusive": 277
+    },
+    {
+      "text": "惠",
+      "punct": "。",
+      "lead": "",
+      "start": 9.21,
+      "end": 9.475,
+      "source": "aligned",
+      "startFrame": 276,
+      "endFrameExclusive": 285
+    }
+  ],
+  "sentences": [
+    {
+      "text": "新政策第三条明确提出，重点支持五类科技企业。",
+      "tokenRange": [
+        0,
+        20
+      ],
+      "start": 0.13,
+      "end": 5.15,
+      "startFrame": 3,
+      "endFrameExclusive": 155
+    },
+    {
+      "text": "这五类企业，将获得专项资金和税收优惠。",
+      "tokenRange": [
+        20,
+        37
+      ],
+      "start": 5.29,
+      "end": 9.475,
+      "startFrame": 158,
+      "endFrameExclusive": 285
+    }
+  ],
+  "diffs": [],
+  "coverage": 1.0,
+  "contentCheck": {
+    "state": "pass",
+    "coverage": 1.0,
+    "diffs": [],
+    "engine": "whisper-cpp/small"
+  },
+  "pauseAgreement": {
+    "state": "pass",
+    "pairs": 4,
+    "maxErrorSec": 0.08112500000000011,
+    "meanErrorSec": 0.045708250000000006,
+    "details": [
+      {
+        "token": 9,
+        "text": "出，",
+        "silence": [
+          2.551542,
+          2.864021
+        ],
+        "errorSec": 0.03845799999999988
+      },
+      {
+        "token": 19,
+        "text": "业。",
+        "silence": [
+          5.103833,
+          5.308604
+        ],
+        "errorSec": 0.04616700000000051
+      },
+      {
+        "token": 24,
+        "text": "业，",
+        "silence": [
+          6.348875,
+          6.653521
+        ],
+        "errorSec": 0.08112500000000011
+      },
+      {
+        "token": 36,
+        "text": "惠。",
+        "silence": [
+          9.457917,
+          9.650583
+        ],
+        "errorSec": 0.017082999999999515
+      }
+    ]
+  }
+}

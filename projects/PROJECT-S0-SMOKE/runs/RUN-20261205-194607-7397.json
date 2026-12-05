@@ -1,0 +1,57 @@
+{
+  "tool": "emit_timing",
+  "status": "pass",
+  "runId": "RUN-20261205-194607-7397",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/composition/timing.js",
+    "projects/PROJECT-S0-SMOKE/composition/index.motion.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "rebaseChanges": [
+      {
+        "field": "cue:clause-reveal",
+        "from": 49,
+        "to": 39
+      },
+      {
+        "field": "cue:clause-body",
+        "from": 109,
+        "to": 101
+      },
+      {
+        "field": "cue:highlight-start",
+        "from": 130,
+        "to": 129
+      },
+      {
+        "field": "cue:highlight-end",
+        "from": 173,
+        "to": 170
+      },
+      {
+        "field": "shot:S002.startFrame",
+        "from": 174,
+        "to": 173
+      },
+      {
+        "field": "cue:extract",
+        "from": 176,
+        "to": 179
+      },
+      {
+        "field": "cue:tag-fund",
+        "from": 227,
+        "to": 235
+      },
+      {
+        "field": "cue:tag-tax",
+        "from": 252,
+        "to": 271
+      }
+    ],
+    "durationMs": 223
+  },
+  "nextAction": "composition 中以 TIMING.cues / TIMING.shots 帧值 ÷ fps 安排时间轴"
+}

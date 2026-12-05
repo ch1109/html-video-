@@ -1,9 +1,10 @@
 """HyperFrames 调用封装：锁定仓库内版本、关闭遥测、拦截外传类子命令。"""
 from __future__ import annotations
 
-import os
 import subprocess
 from pathlib import Path
+
+from tools._privacy import privacy_env
 
 ROOT = Path(__file__).resolve().parent.parent
 HF_BIN = ROOT / "node_modules" / ".bin" / "hyperframes"
@@ -16,10 +17,8 @@ class ForbiddenCommand(RuntimeError):
 
 
 def hf_env() -> dict[str, str]:
-    env = dict(os.environ)
-    env["HYPERFRAMES_NO_TELEMETRY"] = "1"
-    env["DO_NOT_TRACK"] = "1"
-    return env
+    # HyperFrames 自身需联网拉取浏览器/whisper 模型时由其缓存兜底，这里只关遥测、不强制离线
+    return privacy_env(offline=False)
 
 
 def build_cmd(args: list[str]) -> list[str]:

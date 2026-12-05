@@ -12,47 +12,47 @@ window.TIMING = Object.freeze({
   "shots": {
     "S001": [
       0,
-      174
+      173
     ],
     "S002": [
-      174,
+      173,
       375
     ]
   },
   "cues": {
-    "clause-reveal": 49,
-    "clause-body": 109,
-    "highlight-start": 130,
-    "highlight-end": 173,
-    "extract": 176,
-    "tag-fund": 227,
-    "tag-tax": 252
+    "clause-reveal": 39,
+    "clause-body": 101,
+    "highlight-start": 129,
+    "highlight-end": 170,
+    "extract": 179,
+    "tag-fund": 235,
+    "tag-tax": 271
   },
   "captions": [
     {
       "text": "新政策第三条明确提出",
       "startFrame": 18,
-      "endFrameExclusive": 109
+      "endFrameExclusive": 101
     },
     {
       "text": "重点支持五类科技企业",
-      "startFrame": 109,
-      "endFrameExclusive": 174
+      "startFrame": 101,
+      "endFrameExclusive": 173
     },
     {
       "text": "这五类企业",
-      "startFrame": 174,
-      "endFrameExclusive": 204
+      "startFrame": 173,
+      "endFrameExclusive": 215
     },
     {
       "text": "将获得专项资金",
-      "startFrame": 204,
-      "endFrameExclusive": 247
+      "startFrame": 215,
+      "endFrameExclusive": 264
     },
     {
       "text": "和税收优惠",
-      "startFrame": 247,
-      "endFrameExclusive": 298
+      "startFrame": 264,
+      "endFrameExclusive": 300
     }
   ],
   "captionMaxChars": 11,
@@ -60,187 +60,187 @@ window.TIMING = Object.freeze({
     {
       "text": "新",
       "startFrame": 18,
-      "endFrameExclusive": 22
+      "endFrameExclusive": 26
     },
     {
       "text": "政",
-      "startFrame": 21,
-      "endFrameExclusive": 29
+      "startFrame": 25,
+      "endFrameExclusive": 33
     },
     {
       "text": "策",
-      "startFrame": 28,
-      "endFrameExclusive": 50
+      "startFrame": 32,
+      "endFrameExclusive": 40
     },
     {
       "text": "第",
-      "startFrame": 49,
-      "endFrameExclusive": 57
+      "startFrame": 39,
+      "endFrameExclusive": 48
     },
     {
       "text": "三",
-      "startFrame": 56,
-      "endFrameExclusive": 64
+      "startFrame": 47,
+      "endFrameExclusive": 55
     },
     {
       "text": "条",
-      "startFrame": 63,
-      "endFrameExclusive": 71
+      "startFrame": 54,
+      "endFrameExclusive": 62
     },
     {
       "text": "明",
-      "startFrame": 70,
-      "endFrameExclusive": 75
+      "startFrame": 62,
+      "endFrameExclusive": 70
     },
     {
       "text": "确",
-      "startFrame": 78,
-      "endFrameExclusive": 84
+      "startFrame": 70,
+      "endFrameExclusive": 78
     },
     {
       "text": "提",
-      "startFrame": 85,
-      "endFrameExclusive": 91
+      "startFrame": 77,
+      "endFrameExclusive": 85
     },
     {
       "text": "出",
-      "startFrame": 99,
-      "endFrameExclusive": 110
+      "startFrame": 85,
+      "endFrameExclusive": 93
     },
     {
       "text": "重",
-      "startFrame": 109,
-      "endFrameExclusive": 115
+      "startFrame": 101,
+      "endFrameExclusive": 109
     },
     {
       "text": "点",
-      "startFrame": 115,
-      "endFrameExclusive": 120
+      "startFrame": 108,
+      "endFrameExclusive": 117
     },
     {
       "text": "支",
-      "startFrame": 120,
-      "endFrameExclusive": 126
+      "startFrame": 116,
+      "endFrameExclusive": 123
     },
     {
       "text": "持",
-      "startFrame": 125,
-      "endFrameExclusive": 131
+      "startFrame": 122,
+      "endFrameExclusive": 130
     },
     {
       "text": "五",
-      "startFrame": 130,
-      "endFrameExclusive": 136
+      "startFrame": 129,
+      "endFrameExclusive": 135
     },
     {
       "text": "类",
-      "startFrame": 135,
-      "endFrameExclusive": 139
+      "startFrame": 134,
+      "endFrameExclusive": 142
     },
     {
       "text": "科",
-      "startFrame": 142,
-      "endFrameExclusive": 146
+      "startFrame": 141,
+      "endFrameExclusive": 148
     },
     {
       "text": "技",
-      "startFrame": 145,
-      "endFrameExclusive": 151
+      "startFrame": 147,
+      "endFrameExclusive": 154
     },
     {
       "text": "企",
-      "startFrame": 150,
-      "endFrameExclusive": 166
+      "startFrame": 153,
+      "endFrameExclusive": 162
     },
     {
       "text": "业",
-      "startFrame": 165,
-      "endFrameExclusive": 173
+      "startFrame": 162,
+      "endFrameExclusive": 170
     },
     {
       "text": "这",
-      "startFrame": 174,
-      "endFrameExclusive": 177
+      "startFrame": 173,
+      "endFrameExclusive": 180
     },
     {
       "text": "五",
-      "startFrame": 176,
-      "endFrameExclusive": 181
+      "startFrame": 179,
+      "endFrameExclusive": 186
     },
     {
       "text": "类",
-      "startFrame": 180,
-      "endFrameExclusive": 185
+      "startFrame": 185,
+      "endFrameExclusive": 193
     },
     {
       "text": "企",
-      "startFrame": 184,
-      "endFrameExclusive": 198
+      "startFrame": 192,
+      "endFrameExclusive": 201
     },
     {
       "text": "业",
-      "startFrame": 197,
-      "endFrameExclusive": 205
+      "startFrame": 200,
+      "endFrameExclusive": 208
     },
     {
       "text": "将",
-      "startFrame": 204,
-      "endFrameExclusive": 216
+      "startFrame": 215,
+      "endFrameExclusive": 223
     },
     {
       "text": "获",
-      "startFrame": 215,
-      "endFrameExclusive": 225
+      "startFrame": 223,
+      "endFrameExclusive": 229
     },
     {
       "text": "得",
-      "startFrame": 224,
-      "endFrameExclusive": 228
+      "startFrame": 228,
+      "endFrameExclusive": 236
     },
     {
       "text": "专",
-      "startFrame": 227,
-      "endFrameExclusive": 231
-    },
-    {
-      "text": "项",
-      "startFrame": 230,
-      "endFrameExclusive": 241
-    },
-    {
-      "text": "资",
-      "startFrame": 240,
+      "startFrame": 235,
       "endFrameExclusive": 243
     },
     {
-      "text": "金",
-      "startFrame": 245,
-      "endFrameExclusive": 248
-    },
-    {
-      "text": "和",
-      "startFrame": 247,
+      "text": "项",
+      "startFrame": 243,
       "endFrameExclusive": 251
     },
     {
+      "text": "资",
+      "startFrame": 250,
+      "endFrameExclusive": 258
+    },
+    {
+      "text": "金",
+      "startFrame": 257,
+      "endFrameExclusive": 265
+    },
+    {
+      "text": "和",
+      "startFrame": 264,
+      "endFrameExclusive": 272
+    },
+    {
       "text": "税",
-      "startFrame": 252,
-      "endFrameExclusive": 261
+      "startFrame": 271,
+      "endFrameExclusive": 279
     },
     {
       "text": "收",
-      "startFrame": 261,
-      "endFrameExclusive": 264
+      "startFrame": 278,
+      "endFrameExclusive": 285
     },
     {
       "text": "优",
-      "startFrame": 266,
-      "endFrameExclusive": 275
+      "startFrame": 284,
+      "endFrameExclusive": 292
     },
     {
       "text": "惠",
-      "startFrame": 274,
-      "endFrameExclusive": 298
+      "startFrame": 291,
+      "endFrameExclusive": 300
     }
   ]
 });
