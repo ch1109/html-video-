@@ -1,0 +1,24 @@
+{
+  "tool": "align_audio.hf-transcribe",
+  "status": "pass",
+  "runId": "RUN-20261205-192122-7127",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/align/hf-transcribe.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "0 处转写差异，已以原脚本为准"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 35,
+    "tokens": 37,
+    "interpolated": 0,
+    "durationMs": 1098
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

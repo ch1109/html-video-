@@ -161,8 +161,10 @@ def engine_funasr(audio: Path) -> tuple[list[dict], str]:
         from funasr import AutoModel
     except ImportError as e:  # pragma: no cover - 依赖环境
         raise EngineUnavailable(f"funasr 未安装: {e}") from e
-    model_name = "paraformer-zh"
-    model = AutoModel(model=model_name, vad_model="fsmn-vad", disable_update=True, disable_pbar=True)
+    # 走 HuggingFace 源（S0 实测 ModelScope 下载在本机网络下长期停滞）
+    model_name = "funasr/paraformer-zh"
+    model = AutoModel(model=model_name, vad_model="funasr/fsmn-vad", hub="hf",
+                      disable_update=True, disable_pbar=True)
     res = model.generate(input=str(audio))
     units: list[dict] = []
     for seg in res:
@@ -188,16 +190,29 @@ def engine_whisperx(audio: Path) -> tuple[list[dict], str]:
     return data["units"], data["model"]
 
 
+def parse_hf_transcribe_stdout(stdout: str) -> str | None:
+    """hyperframes transcribe --json 逐行输出 JSON；最后的结果行含 transcriptPath。"""
+    for line in reversed(stdout.strip().splitlines()):
+        try:
+            d = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(d, dict) and d.get("transcriptPath"):
+            return d["transcriptPath"]
+    return None
+
+
 def engine_hf_transcribe(audio: Path) -> tuple[list[dict], str]:
+    """S0 实测：transcript.json 写在音频同目录，故复制到临时目录运行，避免污染项目输入区。"""
     model = "small"
     with tempfile.TemporaryDirectory() as tmp:
-        p = _hf.run(["transcribe", str(audio.resolve()), "--model", model, "--language", "zh", "--json"], cwd=tmp)
-        if p.returncode != 0:
+        local = Path(tmp) / audio.name
+        local.write_bytes(audio.read_bytes())
+        p = _hf.run(["transcribe", str(local), "--model", model, "--language", "zh", "--json"], cwd=tmp)
+        path = parse_hf_transcribe_stdout(p.stdout)
+        if p.returncode != 0 or not path or not Path(path).exists():
             raise EngineUnavailable(f"hyperframes transcribe 失败: {(p.stderr or p.stdout)[-800:]}")
-        files = list(Path(tmp).rglob("transcript.json"))
-        if not files:
-            raise EngineUnavailable("hyperframes transcribe 未产出 transcript.json")
-        data = json.loads(files[0].read_text(encoding="utf-8"))
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
     words = data if isinstance(data, list) else data.get("words", [])
     return [{"text": w["text"], "start": float(w["start"]), "end": float(w["end"])} for w in words], f"whisper-cpp/{model}"
 

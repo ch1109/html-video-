@@ -1,0 +1,20 @@
+{
+  "tool": "align_audio.hf-transcribe",
+  "status": "blocked",
+  "runId": "RUN-20261205-190937-d87b",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "ENGINE_UNAVAILABLE",
+      "severity": "blocking",
+      "location": "hf-transcribe",
+      "message": "hyperframes transcribe 未产出 transcript.json",
+      "retryable": true
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 461308
+  },
+  "nextAction": "安装/修复该引擎或改用其他 --engine"
+}

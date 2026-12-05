@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""项目状态机（PRD §11.3）：只有对应真实产物/检查通过时才允许前进（R7.2）。
+
+主线：created → preflight → timing_ready → planned → assets_ready → implemented → previewed
+      → checked → rendered → awaiting_review → approved
+旁路：blocked / failed / needs_review / revising 任何时候可进入（记录原因）。
+用法：project_state.py --project P --to STATE [--note 文本]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools._contract import Result  # noqa: E402
+
+ORDER = ["created", "preflight", "timing_ready", "planned", "assets_ready", "implemented", "previewed",
+         "checked", "rendered", "awaiting_review", "approved"]
+SIDE = {"blocked", "failed", "needs_review", "revising"}
+
+
+def _json(p: Path) -> dict | None:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _need(p: Path, *rels: str) -> list[str]:
+    return [f"ARTIFACT_MISSING:{r}" for r in rels if not (p / r).exists()]
+
+
+def _gate(p: Path, state: str, proj: dict) -> list[str]:
+    if state == "created":
+        return _need(p, "project.json")
+    if state == "preflight":
+        return _need(p, "project.json", "inputs/script.txt")
+    if state == "timing_ready":
+        return _need(p, "plan/audio-timestamps.json") if proj.get("timingDriver") == "speech" else []
+    if state == "planned":
+        return _need(p, "plan/storyboard.json")
+    if state == "assets_ready":
+        miss = _need(p, "assets/assets.json")
+        if miss:
+            return miss
+        out = []
+        for a in (_json(p / "assets/assets.json") or {}).get("assets", []):
+            f = p / a["path"]
+            if not f.exists():
+                out.append(f"ARTIFACT_MISSING:{a['path']}")
+            elif a.get("sha256") and hashlib.sha256(f.read_bytes()).hexdigest() != a["sha256"]:
+                out.append(f"GATE_NOT_PASSED:{a['id']} sha256 不符")
+            elif a.get("license") not in ("commercial-ok", "restricted"):
+                out.append(f"GATE_NOT_PASSED:{a['id']} 授权为 {a.get('license')}")
+        return out
+    if state == "implemented":
+        return _need(p, "composition/index.html", "composition/tokens.css")
+    if state == "previewed":
+        d = p / "checks/snapshots"
+        return [] if d.is_dir() and any(d.iterdir()) else ["ARTIFACT_MISSING:checks/snapshots/"]
+    if state == "checked":
+        miss = _need(p, "checks/hf-check.json", "checks/tokens-lint.json")
+        if miss:
+            return miss
+        hf, tl = _json(p / "checks/hf-check.json") or {}, _json(p / "checks/tokens-lint.json") or {}
+        out = []
+        if not hf.get("ok") or hf.get("browserSkipped"):
+            out.append("GATE_NOT_PASSED:hyperframes check 未通过")
+        if tl.get("status") not in ("pass", "needs-review"):
+            out.append("GATE_NOT_PASSED:tokens lint 未通过")
+        return out
+    if state == "rendered":
+        exports = proj.get("exports") or []
+        return _need(p, exports[-1]["path"]) if exports else ["ARTIFACT_MISSING:project.json exports[]"]
+    if state == "awaiting_review":
+        miss = _need(p, "checks/output.json", "previews/contact-sheet.png")
+        if miss:
+            return miss
+        st = (_json(p / "checks/output.json") or {}).get("status")
+        return [] if st in ("pass", "needs-review") else [f"GATE_NOT_PASSED:成片终检 {st}"]
+    if state == "approved":
+        return [] if (proj.get("approval") or {}).get("approvedBy") else ["GATE_NOT_PASSED:无用户批准记录"]
+    raise ValueError(state)
+
+
+def advance(project: str | Path, target: str, note: str | None = None) -> Result:
+    if target not in ORDER and target not in SIDE:
+        raise ValueError(f"未知状态: {target}")
+    p = Path(project)
+    res = Result(tool="project_state")
+    proj = _json(p / "project.json")
+    if proj is None:
+        res.add_issue("ARTIFACT_MISSING", "project.json 不存在或无法解析", location=str(p))
+        return res
+    if target in ORDER:
+        cur = proj.get("status", "created")
+        if cur in SIDE:  # 旁路状态回到主线：从历史中最后一个主线状态继续
+            cur = next((h["status"] for h in reversed(proj.get("statusHistory", [])) if h["status"] in ORDER),
+                       "created")
+        lo = ORDER.index(cur) + 1 if ORDER.index(target) > ORDER.index(cur) else ORDER.index(target)
+        for state in ORDER[lo:ORDER.index(target) + 1]:
+            for problem in _gate(p, state, proj):
+                code, msg = problem.split(":", 1)
+                res.add_issue(code, f"[{state}] {msg}", location=str(p))
+        if res.issues:
+            res.nextAction = "先产出缺失产物或通过检查，再推进状态"
+            return res
+    proj["status"] = target
+    proj.setdefault("statusHistory", []).append(
+        {"status": target, "at": datetime.now().isoformat(timespec="seconds"), "runId": res.runId,
+         **({"note": note} if note else {})})
+    (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    res.artifacts.append(str(p / "project.json"))
+    return res
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--project", required=True)
+    ap.add_argument("--to", required=True)
+    ap.add_argument("--note")
+    a = ap.parse_args(argv)
+    return advance(a.project, a.to, a.note).emit(a.project)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

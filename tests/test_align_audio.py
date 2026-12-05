@@ -64,3 +64,9 @@ def test_traditional_simplified_equivalence():
     units = [{"text": c, "start": i * 0.1, "end": i * 0.1 + 0.1} for i, c in enumerate("這五類企業")]
     out = aa.project(script, units, fps=30)
     assert out["coverage"] == 1.0
+
+
+def test_parse_hf_transcribe_stdout():
+    out = '{"type":"progress"}\n{"type":"words","words":[]}\n{"ok":true,"transcriptPath":"/x/transcript.json"}\n'
+    assert aa.parse_hf_transcribe_stdout(out) == "/x/transcript.json"
+    assert aa.parse_hf_transcribe_stdout("garbage") is None

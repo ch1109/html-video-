@@ -1,0 +1,70 @@
+import json
+
+import pytest
+
+from tools import emit_timing as et
+
+TS = {"fps": 30, "tokens": [
+    {"text": "新", "punct": "", "startFrame": 0, "endFrameExclusive": 10},
+    {"text": "政", "punct": "，", "startFrame": 10, "endFrameExclusive": 20},
+    {"text": "五", "punct": "", "startFrame": 25, "endFrameExclusive": 30},
+    {"text": "类", "punct": "。", "startFrame": 30, "endFrameExclusive": 40}]}
+
+
+def sb(**over):
+    d = {"fps": 30, "audioOffsetFrames": 5, "scenes": [{"sceneId": "SC-01", "shots": [
+        {"shotId": "S001", "startFrame": 0, "endFrameExclusive": 25},
+        {"shotId": "S002", "startFrame": 25, "endFrameExclusive": 60,
+         "cues": [{"name": "hl", "frame": 30, "anchor": {"token": 2, "edge": "start"}}]}]}]}
+    d.update(over)
+    return d
+
+
+def test_captions_group_by_punct_and_offset():
+    caps = et.caption_groups(TS, offset=5)
+    assert [c["text"] for c in caps] == ["新政", "五类"]
+    assert caps[0]["startFrame"] == 5 and caps[0]["endFrameExclusive"] == 30
+    assert caps[1]["startFrame"] == 30 and caps[1]["endFrameExclusive"] == 45
+
+
+def test_valid_storyboard_has_no_issues():
+    assert et.validate(sb(), TS) == []
+
+
+def test_gap_overlap_and_short_coverage_detected():
+    bad = sb()
+    bad["scenes"][0]["shots"][1]["startFrame"] = 27
+    bad["scenes"][0]["shots"][1]["endFrameExclusive"] = 40
+    codes = {i["code"] for i in et.validate(bad, TS)}
+    assert {"SHOT_GAP", "AUDIO_NOT_COVERED"} <= codes
+
+
+def test_cue_drift_detected():
+    bad = sb()
+    bad["scenes"][0]["shots"][1]["cues"][0]["frame"] = 33
+    issues = et.validate(bad, TS)
+    assert issues[0]["code"] == "CUE_ANCHOR_DRIFT"
+
+
+def test_fps_mismatch():
+    assert et.validate(sb(fps=25), TS)[0]["code"] == "FPS_MISMATCH"
+
+
+def test_emit_writes_timing_js(tmp_path):
+    (tmp_path / "plan").mkdir()
+    (tmp_path / "composition").mkdir()
+    (tmp_path / "plan/storyboard.json").write_text(json.dumps(sb()))
+    (tmp_path / "plan/audio-timestamps.json").write_text(json.dumps(TS))
+    res = et.emit(tmp_path)
+    assert res.final_status() == "pass", res.issues
+    js = (tmp_path / "composition/timing.js").read_text()
+    assert js.startswith("/* 自动生成") and "window.TIMING" in js
+    data = json.loads(js[js.index("(") + 1: js.rindex(")")])
+    assert data["totalFrames"] == 60 and data["cues"]["hl"] == 30
+    assert data["shots"]["S002"] == [25, 60]
+
+
+def test_cue_outside_shot():
+    bad = sb()
+    bad["scenes"][0]["shots"][0]["cues"] = bad["scenes"][0]["shots"][1].pop("cues")
+    assert et.validate(bad, TS)[0]["code"] == "CUE_OUTSIDE_SHOT"
