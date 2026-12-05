@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261205-210145-1724",
+  "runId": "RUN-20261205-212057-0676",
   "artifacts": [
     "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
     "projects/PROJECT-S0-SMOKE/checks/hf-check-steady.json",
@@ -84,21 +84,21 @@
       "state": "pass",
       "value": {
         "sampleTimes": [
-          1.8,
-          3.867,
-          4.8,
+          1.267,
+          3.333,
+          4.267,
+          5.633,
           5.933,
-          6.467,
-          8.333,
-          9.533,
+          7.8,
+          9,
           11.067
         ],
-        "checked": 37,
-        "passed": 37,
+        "checked": 36,
+        "passed": 36,
         "warnings": 0,
         "errors": 0
       },
-      "detail": "每个 cue 后的稳态帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
     },
     {
       "name": "brand-safe-area",
@@ -110,7 +110,7 @@
   "metrics": {
     "fingerprint": "sha256:c58b2d6f8b7c1e96230f1d76f13950c0ff29d16b9ff966db2d64210d45783e96",
     "snapshots": 13,
-    "durationMs": 29395
+    "durationMs": 29720
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

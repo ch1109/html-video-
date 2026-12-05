@@ -204,5 +204,5 @@
       "maxStaticSec": 2.5
     }
   ],
-  "tailNote": "末句止于 300 帧；尾留 33 帧，让最后出现的「税收优惠」停留约 2 秒（HyperFrames craft：末行 ≥ 2 s）"
+  "tailNote": "口播止于 300 帧，尾留 33 帧（1.1 s）为有意落版：HyperFrames craft `line_unread` 要求片尾最后一行在片子结束前在屏 ≥ 2 s（从可见起算）。「税收优惠」f272 可见 → 末帧 f332，在屏 2.03 s；完全静止后（f283 起）为 1.67 s。"
 }

@@ -26,11 +26,11 @@
       "findings": [],
       "duration": 11.1,
       "samples": [
-        1.8,
-        3.867,
-        4.8,
-        5.933,
-        6.467
+        1.267,
+        3.333,
+        4.267,
+        5.633,
+        5.933
       ],
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
@@ -39,7 +39,7 @@
       "truncated": false,
       "faceCheck": {
         "ran": true,
-        "candidates": 24,
+        "candidates": 25,
         "faces": 0
       }
     },
@@ -61,14 +61,14 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        1.8,
-        3.867,
-        4.8,
-        5.933,
-        6.467
+        1.267,
+        3.333,
+        4.267,
+        5.633,
+        5.933
       ],
-      "checked": 24,
-      "passed": 24
+      "checked": 25,
+      "passed": 25
     },
     "craft": {
       "ok": true,
@@ -94,25 +94,25 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-00-at-1.8s.png",
-        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-01-at-3.9s.png",
-        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-02-at-4.8s.png",
-        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-03-at-5.9s.png",
-        ".hyperframes/artifacts/snapshots/da22538b-13ff-4f5a-89b8-f7c1861f4188/frame-04-at-6.5s.png"
+        ".hyperframes/artifacts/snapshots/e871ddec-9bab-4d67-a113-cde27f09fe0a/frame-00-at-1.3s.png",
+        ".hyperframes/artifacts/snapshots/e871ddec-9bab-4d67-a113-cde27f09fe0a/frame-01-at-3.3s.png",
+        ".hyperframes/artifacts/snapshots/e871ddec-9bab-4d67-a113-cde27f09fe0a/frame-02-at-4.3s.png",
+        ".hyperframes/artifacts/snapshots/e871ddec-9bab-4d67-a113-cde27f09fe0a/frame-03-at-5.6s.png",
+        ".hyperframes/artifacts/snapshots/e871ddec-9bab-4d67-a113-cde27f09fe0a/frame-04-at-5.9s.png"
       ],
       "times": [
-        1.8,
-        3.867,
-        4.8,
-        5.933,
-        6.467
+        1.267,
+        3.333,
+        4.267,
+        5.633,
+        5.933
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "9061c9e9-fd17-46a0-a23a-bc9f0dd3e6e7",
+      "id": "1a8c1884-55a9-46b9-883a-dab91d6f4548",
       "revision": "6645270e-9b79-4c4b-acdc-6d10600ecc76",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/9061c9e9-fd17-46a0-a23a-bc9f0dd3e6e7.json",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/1a8c1884-55a9-46b9-883a-dab91d6f4548.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -149,8 +149,8 @@
       "findings": [],
       "duration": 11.1,
       "samples": [
-        8.333,
-        9.533,
+        7.8,
+        9,
         11.067
       ],
       "transitionSamples": [],
@@ -160,7 +160,7 @@
       "truncated": false,
       "faceCheck": {
         "ran": true,
-        "candidates": 13,
+        "candidates": 11,
         "faces": 0
       }
     },
@@ -182,12 +182,12 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        8.333,
-        9.533,
+        7.8,
+        9,
         11.067
       ],
-      "checked": 13,
-      "passed": 13
+      "checked": 11,
+      "passed": 11
     },
     "craft": {
       "ok": true,
@@ -213,21 +213,21 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/9eb4b10d-ebda-4616-8624-00dfe7e20b27/frame-00-at-8.3s.png",
-        ".hyperframes/artifacts/snapshots/9eb4b10d-ebda-4616-8624-00dfe7e20b27/frame-01-at-9.5s.png",
-        ".hyperframes/artifacts/snapshots/9eb4b10d-ebda-4616-8624-00dfe7e20b27/frame-02-at-11.1s.png"
+        ".hyperframes/artifacts/snapshots/9d12bd88-a0d8-4932-ae20-577aa06cb306/frame-00-at-7.8s.png",
+        ".hyperframes/artifacts/snapshots/9d12bd88-a0d8-4932-ae20-577aa06cb306/frame-01-at-9.0s.png",
+        ".hyperframes/artifacts/snapshots/9d12bd88-a0d8-4932-ae20-577aa06cb306/frame-02-at-11.1s.png"
       ],
       "times": [
-        8.333,
-        9.533,
+        7.8,
+        9,
         11.067
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "b83f74bf-1575-4764-b493-8aeca6718f6b",
+      "id": "a9887278-bc70-421c-9523-6a8b95e8e06e",
       "revision": "6645270e-9b79-4c4b-acdc-6d10600ecc76",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/b83f74bf-1575-4764-b493-8aeca6718f6b.json",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S0-SMOKE/composition/.hyperframes/artifacts/checks/a9887278-bc70-421c-9523-6a8b95e8e06e.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
