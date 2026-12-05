@@ -1,0 +1,9 @@
+{
+  "name": "ai-video-studio",
+  "private": true,
+  "description": "AI Video Studio V2.2 — 本地渲染底座依赖（版本锁定）",
+  "engines": { "node": ">=22.19" },
+  "devDependencies": {
+    "hyperframes": "0.10.15"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "fonts": [
+    {
+      "id": "AST-font-noto-sans-sc-regular",
+      "family": "Noto Sans SC",
+      "weight": 400,
+      "path": "media/fonts/NotoSansSC-Regular.otf",
+      "sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf",
+      "license": "commercial-ok",
+      "licenseName": "OFL-1.1",
+      "licenseFile": "media/fonts/OFL.txt",
+      "retrievedAt": "2026-12-05"
+    },
+    {
+      "id": "AST-font-noto-sans-sc-black",
+      "family": "Noto Sans SC",
+      "weight": 900,
+      "path": "media/fonts/NotoSansSC-Black.otf",
+      "sha256": "ccb496022356b7dd14d117538a472ae40feff8f6e8f3fe8bffc5616785d2f3f9",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Black.otf",
+      "license": "commercial-ok",
+      "licenseName": "OFL-1.1",
+      "licenseFile": "media/fonts/OFL.txt",
+      "retrievedAt": "2026-12-05"
+    }
+  ]
+}

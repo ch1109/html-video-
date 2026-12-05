@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "warnings": [
+    "whisper-cpp",
+    "TTS (Kokoro)",
+    "Docker running"
+  ],
+  "platform": "darwin",
+  "arch": "arm64",
+  "checks": [
+    {
+      "name": "Version",
+      "ok": true,
+      "detail": "0.10.15 (not checked yet)",
+      "optional": true
+    },
+    {
+      "name": "CLI binary",
+      "ok": true,
+      "detail": "project-local install (node_modules) · $HOME/Desktop/视频创作系统/AI_Video_Studio_V2.2/node_modules/hyperframes/bin/hyperframes.mjs"
+    },
+    {
+      "name": "Node.js",
+      "ok": true,
+      "detail": "v24.9.0 (darwin arm64)"
+    },
+    {
+      "name": "CPU",
+      "ok": true,
+      "detail": "14 cores · Apple M4 Max @ 2400MHz"
+    },
+    {
+      "name": "Memory",
+      "ok": true,
+      "detail": "36.0 GB total · 14.3 GB available"
+    },
+    {
+      "name": "Disk",
+      "ok": true,
+      "detail": "457.7 GB free"
+    },
+    {
+      "name": "Frames cache",
+      "ok": true,
+      "detail": "/var/folders/dm/mv5652r11x7cd_59xqhnhww00000gn/T/hyperframes-extract-cache-501 · 457.7 GB free at /var/folders/dm/mv5652r11x7cd_59xqhnhww00000gn/T · default"
+    },
+    {
+      "name": "Archive extractor",
+      "ok": true,
+      "detail": "unzip"
+    },
+    {
+      "name": "Settings lock",
+      "ok": true,
+      "detail": "Not locked"
+    },
+    {
+      "name": "Environment",
+      "ok": true,
+      "detail": "non-TTY"
+    },
+    {
+      "name": "whisper-cpp",
+      "ok": false,
+      "detail": "Not found (optional — needed for transcription)",
+      "hint": "brew install whisper-cpp",
+      "optional": true
+    },
+    {
+      "name": "TTS (Kokoro)",
+      "ok": false,
+      "detail": "Not installed (optional — local voice fallback)",
+      "hint": "pip install kokoro-onnx soundfile",
+      "optional": true
+    },
+    {
+      "name": "BGM (MusicGen)",
+      "ok": true,
+      "detail": "MusicGen deps installed",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-node",
+      "ok": true,
+      "detail": "Not installed (installs on first use)",
+      "optional": true
+    },
+    {
+      "name": "@google/genai",
+      "ok": true,
+      "detail": "Not installed (installs on first use)",
+      "optional": true
+    },
+    {
+      "name": "FFmpeg",
+      "ok": true,
+      "detail": "ffmpeg 7.1.1 at /opt/homebrew/bin/ffmpeg; loudness numbers are only comparable on 8.0.1"
+    },
+    {
+      "name": "FFprobe",
+      "ok": true,
+      "detail": "ffprobe 7.1.1 at /opt/homebrew/bin/ffprobe"
+    },
+    {
+      "name": "Chrome",
+      "ok": true,
+      "detail": "system: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    },
+    {
+      "name": "Docker",
+      "ok": true,
+      "detail": "Docker version 28.3.2, build 578ccf6",
+      "optional": true
+    },
+    {
+      "name": "Docker running",
+      "ok": false,
+      "detail": "Not running",
+      "hint": "Start Docker Desktop or run: sudo systemctl start docker",
+      "optional": true
+    }
+  ],
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}

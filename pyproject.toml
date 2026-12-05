@@ -1,0 +1,18 @@
+[project]
+name = "ai-video-studio-tools"
+version = "0.1.0"
+description = "AI Video Studio V2.2 本地胶水脚本"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "jsonschema>=4.22",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+align = ["funasr>=1.1", "modelscope>=1.15", "torch>=2.3", "torchaudio>=2.3"]
+align-whisperx = ["whisperx>=3.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
