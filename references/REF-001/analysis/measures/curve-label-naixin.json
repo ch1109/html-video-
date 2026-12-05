@@ -1,0 +1,112 @@
+{
+  "inputs": {
+    "ref": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "args": [
+      "curve",
+      "--start",
+      "23.4",
+      "--end",
+      "24.3",
+      "--roi",
+      "200,110,330,130"
+    ]
+  },
+  "ok": true,
+  "video": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/references/REF-001/source/ref.mp4",
+  "start": 23.4,
+  "seconds": 0.9000000000000021,
+  "roi": [
+    200,
+    110,
+    330,
+    130
+  ],
+  "fps": 23,
+  "bg": [
+    195,
+    197,
+    201
+  ],
+  "moves": [
+    {
+      "prop": "x",
+      "from": 233.7,
+      "to": 345.8,
+      "start_s": 23.443,
+      "duration_s": 0.696,
+      "frames": 16,
+      "overshoot_pct": 0,
+      "anticipation_pct": 3.7,
+      "ease": "power2.out",
+      "rmse": 0.073,
+      "next": [
+        "power1.out 0.079",
+        "sine.out 0.104"
+      ]
+    },
+    {
+      "prop": "y",
+      "from": 233.1,
+      "to": 187.7,
+      "start_s": 23.443,
+      "duration_s": 0.043,
+      "frames": 1,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "none",
+      "rmse": 0,
+      "next": [
+        "power1.in 0",
+        "power1.out 0"
+      ]
+    },
+    {
+      "prop": "w",
+      "from": 67.4,
+      "to": 250.3,
+      "start_s": 23.443,
+      "duration_s": 0.652,
+      "frames": 15,
+      "overshoot_pct": 0,
+      "anticipation_pct": 7.5,
+      "ease": "power1.out",
+      "rmse": 0.074,
+      "next": [
+        "sine.out 0.09",
+        "power2.out 0.098"
+      ]
+    },
+    {
+      "prop": "h",
+      "from": 12.4,
+      "to": 103.1,
+      "start_s": 23.443,
+      "duration_s": 0.043,
+      "frames": 1,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "none",
+      "rmse": 0,
+      "next": [
+        "power1.in 0",
+        "power1.out 0"
+      ]
+    },
+    {
+      "prop": "ink",
+      "from": 1.4,
+      "to": 70.4,
+      "start_s": 23.443,
+      "duration_s": 0.652,
+      "frames": 15,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "power2.out",
+      "rmse": 0.03,
+      "next": [
+        "back.out(0.5) 0.061",
+        "back.out(0.6) 0.069"
+      ]
+    }
+  ]
+}

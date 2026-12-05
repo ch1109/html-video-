@@ -1,0 +1,160 @@
+{
+  "inputs": {
+    "ref": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "args": [
+      "curve",
+      "--start",
+      "251.2",
+      "--end",
+      "252.0",
+      "--roi",
+      "20,380,250,110"
+    ]
+  },
+  "ok": true,
+  "video": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/references/REF-001/source/ref.mp4",
+  "start": 251.2,
+  "seconds": 0.8000000000000114,
+  "roi": [
+    20,
+    380,
+    250,
+    110
+  ],
+  "fps": 23,
+  "bg": [
+    185,
+    187,
+    190
+  ],
+  "moves": [
+    {
+      "prop": "y",
+      "from": 435.7,
+      "to": 427.9,
+      "start_s": 251.2,
+      "duration_s": 0.435,
+      "frames": 10,
+      "overshoot_pct": 0,
+      "anticipation_pct": 53.8,
+      "ease": "power2.in",
+      "rmse": 0.266,
+      "next": [
+        "power3.in 0.273",
+        "power4.in 0.289"
+      ]
+    },
+    {
+      "prop": "h",
+      "from": 109.4,
+      "to": 55.2,
+      "start_s": 251.2,
+      "duration_s": 0.174,
+      "frames": 4,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "power4.in",
+      "rmse": 0.061,
+      "next": [
+        "power3.in 0.072",
+        "power2.in 0.107"
+      ]
+    },
+    {
+      "prop": "ink",
+      "from": 43.1,
+      "to": 35.8,
+      "start_s": 251.243,
+      "duration_s": 0.261,
+      "frames": 6,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "power1.inOut",
+      "rmse": 0.104,
+      "next": [
+        "sine.inOut 0.104",
+        "sine.out 0.105"
+      ]
+    },
+    {
+      "prop": "x",
+      "from": 145,
+      "to": 165.8,
+      "start_s": 251.33,
+      "duration_s": 0.652,
+      "frames": 15,
+      "overshoot_pct": 0,
+      "anticipation_pct": 242.8,
+      "ease": "power4.in",
+      "rmse": 1.202,
+      "next": [
+        "power3.in 1.221",
+        "power2.in 1.251"
+      ]
+    },
+    {
+      "prop": "w",
+      "from": 247.9,
+      "to": 135.4,
+      "start_s": 251.33,
+      "duration_s": 0.13,
+      "frames": 3,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "elastic.out(1,0.4)",
+      "rmse": 0.021,
+      "next": [
+        "elastic.out(1,0.25) 0.031",
+        "elastic.out(1,0.5) 0.031"
+      ]
+    },
+    {
+      "prop": "y",
+      "from": 426.9,
+      "to": 438.9,
+      "start_s": 251.765,
+      "duration_s": 0.217,
+      "frames": 5,
+      "overshoot_pct": 34.2,
+      "anticipation_pct": 0,
+      "ease": "power4.in",
+      "rmse": 0.565,
+      "next": [
+        "power3.in 0.575",
+        "power2.in 0.59"
+      ]
+    },
+    {
+      "prop": "w",
+      "from": 134.4,
+      "to": 200,
+      "start_s": 251.765,
+      "duration_s": 0.217,
+      "frames": 5,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "power4.in",
+      "rmse": 0.37,
+      "next": [
+        "power3.in 0.385",
+        "power2.in 0.41"
+      ]
+    },
+    {
+      "prop": "h",
+      "from": 54.2,
+      "to": 78.1,
+      "start_s": 251.765,
+      "duration_s": 0.217,
+      "frames": 5,
+      "overshoot_pct": 35.1,
+      "anticipation_pct": 0,
+      "ease": "power4.in",
+      "rmse": 0.568,
+      "next": [
+        "power3.in 0.578",
+        "power2.in 0.594"
+      ]
+    }
+  ]
+}

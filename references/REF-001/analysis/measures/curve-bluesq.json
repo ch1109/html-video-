@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "ref": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "args": [
+      "curve",
+      "--start",
+      "8.35",
+      "--end",
+      "9.3",
+      "--roi",
+      "100,190,444,380"
+    ]
+  },
+  "ok": true,
+  "video": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/references/REF-001/source/ref.mp4",
+  "start": 8.35,
+  "seconds": 0.9500000000000011,
+  "roi": [
+    100,
+    190,
+    444,
+    380
+  ],
+  "fps": 23,
+  "bg": [
+    193,
+    197,
+    201
+  ],
+  "moves": [
+    {
+      "prop": "x",
+      "from": 528.3,
+      "to": 310,
+      "start_s": 8.393,
+      "duration_s": 0.565,
+      "frames": 13,
+      "overshoot_pct": 0,
+      "anticipation_pct": 0,
+      "ease": "power1.out",
+      "rmse": 0.033,
+      "next": [
+        "sine.out 0.042",
+        "power2.out 0.107"
+      ]
+    },
+    {
+      "prop": "w",
+      "from": 31.5,
+      "to": 395.9,
+      "start_s": 8.393,
+      "duration_s": 0.87,
+      "frames": 20,
+      "overshoot_pct": 4.6,
+      "anticipation_pct": 0,
+      "ease": "back.out(1.0)",
+      "rmse": 0.022,
+      "next": [
+        "back.out(0.9) 0.022",
+        "back.out(1.1) 0.026"
+      ]
+    },
+    {
+      "prop": "ink",
+      "from": 7.4,
+      "to": 124.3,
+      "start_s": 8.393,
+      "duration_s": 0.826,
+      "frames": 19,
+      "overshoot_pct": 3.3,
+      "anticipation_pct": 0,
+      "ease": "back.out(0.7)",
+      "rmse": 0.025,
+      "next": [
+        "back.out(0.6) 0.026",
+        "back.out(0.8) 0.027"
+      ]
+    }
+  ]
+}
