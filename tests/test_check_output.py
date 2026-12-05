@@ -153,3 +153,38 @@ def test_static_run_passes_for_moving_video(tmp_path):
     v = make_video(tmp_path / "m.mp4", seconds=2.0)
     st = _states(co.inspect(v, {**_expect(), "frames": 60}))
     assert st["static-run"] == "pass"
+
+
+def test_blank_runs_pure():
+    vals = [0.1, 0.0, 0.0, 0.0, 0.1, 0.01, 0.1, 0.0, 0.0, 0.0, 0.0]
+    runs = co.blank_runs(vals, fps=30, thr=0.025, min_frames=3)
+    assert runs == [{"startFrame": 1, "endFrame": 3, "sec": 0.1}, {"startFrame": 7, "endFrame": 10, "sec": 0.133}]
+    assert co.blank_runs([0.1, 0.0, 0.0, 0.1], fps=30, thr=0.025, min_frames=3) == []
+
+
+def test_blank_run_flags_empty_frames_between_states(tmp_path):
+    # S1 Reviewer：转场中旧画面已出、新画面未入，只剩底色（A 段 17.53 s），原有检查均未覆盖
+    v = _lavfi(tmp_path / "b.mp4", "color=c=0xC2C5C9", "sine=frequency=440:sample_rate=48000", seconds=2.0)
+    boxed = tmp_path / "bb.mp4"
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-vf",
+                    "drawbox=x=40:y=60:w=180:h=160:color=0x2136D3:t=fill:enable='not(between(t,1,1.3))'",
+                    "-c:a", "copy", str(boxed)], check=True)
+    res = co.inspect(boxed, {**_expect(), "bgLuma": 197, "captionBand": [0.708, 0.776]})
+    chk = next(c for c in res.checks if c.name == "blank-run")
+    assert chk.state == "needs-review"
+    assert 28 <= chk.value[0]["startFrame"] <= 31 and chk.value[0]["sec"] >= 0.2
+
+
+def test_static_run_ignores_caption_band_changes(tmp_path):
+    # S1 Reviewer：B 段尾部 3.5 s 只有字幕换句，static-run 却报 1.47 s（字幕变化被算作画面变化）
+    v = _lavfi(tmp_path / "c.mp4", "color=c=0xC2C5C9", "sine=frequency=440:sample_rate=48000", seconds=3.0)
+    cap = tmp_path / "cc.mp4"
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-vf",
+                    "drawbox=x=40:y=345:w=190:h=24:color=white:t=fill:enable='lt(mod(t\\,1)\\,0.5)',"
+                    "drawbox=x=60:y=60:w=150:h=150:color=0x2136D3:t=fill",
+                    "-c:a", "copy", str(cap)], check=True)
+    masked = _states(co.inspect(cap, {**_expect(), "frames": 90, "bgLuma": 197, "captionBand": [0.708, 0.776]}))
+    unmasked = _states(co.inspect(cap, {**_expect(), "frames": 90}))
+    assert masked["static-run"] == "needs-review" and unmasked["static-run"] == "pass"

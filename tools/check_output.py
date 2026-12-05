@@ -19,6 +19,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
+from tools._project import tokens_path  # noqa: E402
 from tools._media import audio_stream, decode_errors, fps_of, frame_count, probe, video_stream  # noqa: E402
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 2.0, -1.0
@@ -28,6 +29,9 @@ HEAD_SILENCE_MAX, TAIL_SILENCE_MAX = 1.0, 1.5   # 首/尾静音上限（秒）�
 BRIGHT_LUMA, BLANK_FRACTION = 64, 0.005          # 首帧亮像素占比 < 0.5% 视为空白（封面/首帧预览会黑屏）
 # 画面静止：缩到 270×480 后相邻帧灰度差 > 16 才算变化（颗粒/噪点被滤掉；freezedetect 会被背景颗粒骗过，LC-S0-17）
 STATIC_DIFF_LUMA, STATIC_EPS, STATIC_MAX_SEC = 16, 0.0005, 2.5   # 上限与 motion keepsMoving 一致
+# 空帧（S1 Reviewer 发现转场中只剩底色的帧）：去掉字幕带后，与底色亮度差 > 24 的像素占比 < 2.5% 且连续 ≥ 3 帧。
+# 阈值用 S1 三段标定：A 段 17.53 s 真空帧为 0%，B 段只剩底座的帧 1.9–2.6%，正常画面最低约 2.7%
+CONTENT_DIFF_LUMA, BLANK_CONTENT, BLANK_MIN_FRAMES = 24, 0.025, 3
 
 
 def bright_fraction(gray: bytes, threshold: int = BRIGHT_LUMA) -> float:
@@ -50,16 +54,48 @@ def first_frame_gray(video: str | Path) -> bytes:
     return p.stdout
 
 
-def frame_diffs(video: str | Path) -> list[float]:
-    """相邻帧变化像素占比（长度 = 帧数 − 1）。metadata=print 不支持写 pipe，经临时文件读回。"""
+def _band_mask(band: tuple[float, float] | None, luma: int = 0) -> str:
+    """把字幕带（占画高的比例 top,bottom）涂成固定灰度，使字幕换句不计入画面变化或内容。"""
+    if not band:
+        return ""
+    top, bot = band
+    c = f"0x{luma:02x}{luma:02x}{luma:02x}"
+    return f"drawbox=x=0:y=ih*{top:.4f}:w=iw:h=ih*{bot - top:.4f}+1:color={c}:t=fill,"
+
+
+def _yavg_series(video: str | Path, vf_tail: str, pre: str = "") -> list[float]:
+    """逐帧（或逐帧差）的白像素占比。metadata=print 不支持写 pipe，经临时文件读回。"""
     with tempfile.TemporaryDirectory() as d:
-        stats = Path(d) / "diff.txt"
-        vf = (f"scale=270:480,format=gray,tblend=all_mode=difference,"
-              f"lutyuv=y='if(gt(val\\,{STATIC_DIFF_LUMA})\\,255\\,0)',signalstats,metadata=print:file={stats}")
+        stats = Path(d) / "s.txt"
+        vf = f"scale=270:480,format=gray,{pre}{vf_tail},signalstats,metadata=print:file={stats}"
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-vf", vf, "-f", "null", "-"],
                        capture_output=True, text=True)
         text = stats.read_text(encoding="utf-8") if stats.exists() else ""
     return [float(m) / 255 for m in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", text)]
+
+
+def frame_diffs(video: str | Path, band: tuple[float, float] | None = None) -> list[float]:
+    """相邻帧变化像素占比（长度 = 帧数 − 1）；给出字幕带时先遮掉。"""
+    return _yavg_series(video, f"tblend=all_mode=difference,lutyuv=y='if(gt(val\\,{STATIC_DIFF_LUMA})\\,255\\,0)'",
+                        _band_mask(band))
+
+
+def content_fractions(video: str | Path, bg_luma: int, band: tuple[float, float] | None = None) -> list[float]:
+    """每帧与底色亮度差 > CONTENT_DIFF_LUMA 的像素占比（字幕带按底色遮掉）。"""
+    return _yavg_series(video, f"lutyuv=y='if(gt(abs(val-{bg_luma})\\,{CONTENT_DIFF_LUMA})\\,255\\,0)'",
+                        _band_mask(band, bg_luma))
+
+
+def blank_runs(vals: list[float], fps: float, thr: float = BLANK_CONTENT, min_frames: int = BLANK_MIN_FRAMES) -> list[dict]:
+    runs, start = [], None
+    for i, v in enumerate(vals + [1.0]):
+        if v < thr and i < len(vals):
+            start = i if start is None else start
+        elif start is not None:
+            if i - start >= min_frames:
+                runs.append({"startFrame": start, "endFrame": i - 1, "sec": round((i - start) / fps, 3)})
+            start = None
+    return runs
 
 
 def longest_static(diffs: list[float], fps: float, eps: float = STATIC_EPS) -> dict:
@@ -105,8 +141,19 @@ def expect_from_project(project: str | Path) -> dict:
     d = json.loads((project / "project.json").read_text(encoding="utf-8"))["delivery"]
     sb = json.loads((project / "plan" / "storyboard.json").read_text(encoding="utf-8"))
     frames = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
-    return {"width": d["width"], "height": d["height"], "fps": d["fps"], "frames": frames,
-            "audio": d.get("audio", "required")}
+    out = {"width": d["width"], "height": d["height"], "fps": d["fps"], "frames": frames, "audio": d.get("audio", "required")}
+    try:
+        tk = json.loads(tokens_path(project).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return out
+    band = (tk.get("safeArea") or {}).get("captionBand")
+    if band:
+        out["captionBand"] = [band["top"] / d["height"], band["bottom"] / d["height"]]
+    bg = tk.get("palette", {}).get((tk.get("background") or {}).get("color", ""))
+    if bg:
+        r, g, b = (int(bg[i:i + 2], 16) for i in (1, 3, 5))
+        out["bgLuma"] = round(0.299 * r + 0.587 * g + 0.114 * b)
+    return out
 
 
 def inspect(video: str | Path, expect: dict) -> Result:
@@ -171,13 +218,21 @@ def inspect(video: str | Path, expect: dict) -> Result:
     frac = bright_fraction(first_frame_gray(video))
     res.add_check(Check("first-frame", "needs-review" if frac < BLANK_FRACTION else "pass", round(frac, 4),
                         "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"))
-    diffs = frame_diffs(video)
+    band = tuple(expect["captionBand"]) if expect.get("captionBand") else None
+    fps = fps_of(v) or expect.get("fps") or 30
+    diffs = frame_diffs(video, band)
     if diffs:
-        run = longest_static(diffs, fps_of(v) or expect.get("fps") or 30)
+        run = longest_static(diffs, fps)
         res.add_check(Check("static-run", "needs-review" if run["sec"] > STATIC_MAX_SEC else "pass", run,
-                            f"最长画面静止段（排除颗粒）；> {STATIC_MAX_SEC}s 需确认是否有意落版"))
+                            f"最长画面静止段（排除颗粒{'与字幕带' if band else ''}）；> {STATIC_MAX_SEC}s 需确认是否有意落版"))
     else:
         res.add_check(Check("static-run", "not-tested", None, "帧差统计无输出"))
+    if expect.get("bgLuma") is None:
+        res.add_check(Check("blank-run", "not-tested", None, "tokens 未声明 background 底色，无法判定空帧"))
+    else:
+        runs = blank_runs(content_fractions(video, expect["bgLuma"], band), fps)
+        res.add_check(Check("blank-run", "needs-review" if runs else "pass", runs,
+                            f"去掉字幕带后内容像素 < {BLANK_CONTENT:.1%} 且连续 ≥ {BLANK_MIN_FRAMES} 帧（转场空帧，GEN-007 反例）"))
     res.metrics["sha256"] = file_sha256(Path(video))
     res.metrics["frames"] = frames
     res.nextAction = "全部 pass 后进入人工/Reviewer 审阅" if res.final_status() == "pass" else "按失败项修复后重检"
