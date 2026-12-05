@@ -21,7 +21,7 @@
     "ok": true,
     "errorCount": 0,
     "warningCount": 2,
-    "infoCount": 3,
+    "infoCount": 4,
     "findings": [
       {
         "code": "escaped_container",
@@ -154,6 +154,50 @@
         ]
       },
       {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 7.75,
+        "selector": "#b-bar",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 998.02,
+          "top": 1121.59,
+          "right": 1328.02,
+          "bottom": 1320,
+          "width": 330,
+          "height": 198.41
+        },
+        "containerSelector": "#main",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 248.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 998.02,
+          "y": 1121.59,
+          "width": 330,
+          "height": 198.41
+        },
+        "firstSeen": 7.75,
+        "lastSeen": 7.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.75
+        ]
+      },
+      {
         "code": "container_overflow",
         "severity": "info",
         "time": 7.8,
@@ -278,8 +322,12 @@
       4.3,
       4.485,
       4.67,
-      5.385,
+      5.069,
       5.444,
+      5.467,
+      5.767,
+      6.067,
+      6.084,
       6.1,
       6.35,
       6.6,
@@ -371,7 +419,11 @@
       4.3,
       4.485,
       4.67,
-      5.385,
+      5.069,
+      5.467,
+      5.767,
+      6.067,
+      6.084,
       6.1,
       6.35,
       6.6,
@@ -432,7 +484,7 @@
     ],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
-    "totalIssueCount": 5,
+    "totalIssueCount": 6,
     "truncated": false,
     "faceCheck": {
       "ran": true,
@@ -459,13 +511,13 @@
     "enabled": true,
     "samples": [
       0,
-      3.975,
-      8.206,
-      9.867,
+      4.1,
+      7.85,
+      9.792,
       14
     ],
-    "checked": 12,
-    "passed": 12
+    "checked": 11,
+    "passed": 11
   },
   "craft": {
     "ok": true,
@@ -491,29 +543,31 @@
   "snapshots": {
     "enabled": true,
     "files": [
-      ".hyperframes/artifacts/snapshots/7b6d9217-37a6-49f4-bdb4-a2530f938c03/frame-00-at-0.0s.png",
-      ".hyperframes/artifacts/snapshots/7b6d9217-37a6-49f4-bdb4-a2530f938c03/frame-01-at-4.0s.png",
-      ".hyperframes/artifacts/snapshots/7b6d9217-37a6-49f4-bdb4-a2530f938c03/frame-02-at-8.2s.png",
-      ".hyperframes/artifacts/snapshots/7b6d9217-37a6-49f4-bdb4-a2530f938c03/frame-03-at-9.9s.png",
-      ".hyperframes/artifacts/snapshots/7b6d9217-37a6-49f4-bdb4-a2530f938c03/frame-04-at-14.0s.png"
+      ".hyperframes/artifacts/snapshots/b12cfe08-a65b-421e-b19e-fed5bd3ea38d/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/b12cfe08-a65b-421e-b19e-fed5bd3ea38d/frame-01-at-4.1s.png",
+      ".hyperframes/artifacts/snapshots/b12cfe08-a65b-421e-b19e-fed5bd3ea38d/frame-02-at-7.8s.png",
+      ".hyperframes/artifacts/snapshots/b12cfe08-a65b-421e-b19e-fed5bd3ea38d/frame-03-at-9.8s.png",
+      ".hyperframes/artifacts/snapshots/b12cfe08-a65b-421e-b19e-fed5bd3ea38d/frame-04-at-14.0s.png"
     ],
     "times": [
       0,
-      3.975,
-      8.206,
-      9.867,
+      4.1,
+      7.85,
+      9.792,
       14
     ],
     "findingFiles": []
   },
   "saved": {
-    "id": "fec9ac46-1cdc-43e2-aa3b-8744ee82db9e",
-    "revision": "d86ec8bf-30c6-41a2-acea-8518ab8f520d",
-    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/fec9ac46-1cdc-43e2-aa3b-8744ee82db9e.json",
+    "id": "100ebbe1-197b-4a18-8765-b3896fe68642",
+    "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/100ebbe1-197b-4a18-8765-b3896fe68642.json",
     "attribution": "recorded-revision"
   },
   "_meta": {
     "version": "0.10.15",
-    "updateAvailable": false
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-05T16:45:22.928Z"
   }
 }

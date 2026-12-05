@@ -1,0 +1,426 @@
+{
+  "segment": "B",
+  "inputs": {
+    "refSha256": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "reproSha256": "5c619cd03d601889daae1e7912c9bc5c265baa3f03904896f6baba8c21d132c0"
+  },
+  "ref": {
+    "rangeSec": [
+      20.957,
+      34.087
+    ],
+    "durationSec": 13.13
+  },
+  "repro": {
+    "path": "projects/PROJECT-S1-REPRO-B/exports/v005.mp4",
+    "version": "v005",
+    "durationSec": 14.0
+  },
+  "timeScale": 1.0663,
+  "pairTolSec": 0.5,
+  "events": {
+    "pairs": [
+      {
+        "ref": 2.6421934501142395,
+        "repro": 3.133,
+        "deltaFrames": 15,
+        "refWhat": [
+          "appear r0c1",
+          "appear r0c3",
+          "change r0c2,r1c0,r1c1,r2c1,r2c2",
+          "change r0c2,r1c0,r1c1,r2c1",
+          "change r0c2,r1c0,r1c1,r2c1"
+        ],
+        "reproWhat": [
+          "disappear r2c1,r2c2",
+          "change r3c1,r3c2",
+          "appear r0c1,r0c2,r0c3"
+        ]
+      },
+      {
+        "ref": 4.032597105864432,
+        "repro": 4.166,
+        "deltaFrames": 4,
+        "refWhat": [
+          "change r0c2,r1c0,r1c1,r2c1,r2c2,r3c1,r3c2",
+          "change r0c2,r1c0,r1c1,r2c1",
+          "change r0c2,r1c0,r1c1,r2c1",
+          "change r0c2,r1c0,r1c1,r2c1",
+          "change r0c2,r1c0,r1c1,r1c3,r2c1,r2c2,r3c1,r3c2",
+          "appear r1c2",
+          "change r0c2,r1c0,r1c1,r1c2,r2c1"
+        ],
+        "reproWhat": [
+          "appear r1c3,r2c1,r2c2",
+          "change r3c1,r3c2",
+          "change r1c2"
+        ]
+      },
+      {
+        "ref": 5.608530083777605,
+        "repro": 5.466,
+        "deltaFrames": -4,
+        "refWhat": [
+          "change r0c2,r1c0,r1c1,r2c1",
+          "disappear r1c2,r1c3,r2c2",
+          "change r0c2,r1c0,r1c1,r2c1,r2c3,r3c1,r3c2,r3c3"
+        ],
+        "reproWhat": [
+          "disappear r1c3",
+          "change r1c2,r2c2,r2c3,r3c1,r3c2,r3c3",
+          "appear r2c1"
+        ]
+      },
+      {
+        "ref": 6.489261233815687,
+        "repro": 6.566,
+        "deltaFrames": 2,
+        "refWhat": [
+          "change r0c2,r1c0,r1c1,r2c2,r2c3",
+          "change r0c2,r1c0,r1c1,r2c1",
+          "change r0c2,r1c0,r1c1",
+          "change r0c2,r1c0,r1c1",
+          "change r0c2,r1c0,r1c1,r2c1,r2c2,r3c1,r3c2"
+        ],
+        "reproWhat": [
+          "appear r2c2,r2c3",
+          "change r2c1,r2c2,r3c1,r3c2",
+          "disappear r0c1,r0c2,r0c3,r1c0,r1c1",
+          "disappear r2c3,r3c2,r3c3"
+        ]
+      },
+      {
+        "ref": 7.926580350342722,
+        "repro": 7.433,
+        "deltaFrames": -15,
+        "refWhat": [
+          "disappear r0c1,r0c2,r0c3,r1c0,r1c1",
+          "disappear r3c2"
+        ],
+        "reproWhat": [
+          "change r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2",
+          "disappear r3c0",
+          "appear r0c0,r0c1,r0c2",
+          "appear r3c3",
+          "appear r3c1",
+          "appear r2c2",
+          "change r2c1,r3c1,r3c2",
+          "change r2c0"
+        ]
+      },
+      {
+        "ref": 9.780807311500377,
+        "repro": 9.433,
+        "deltaFrames": -10,
+        "refWhat": [
+          "appear r1c1,r1c2"
+        ],
+        "reproWhat": [
+          "change r2c1",
+          "change r0c2,r0c3,r2c2,r3c1,r3c2",
+          "appear r2c1"
+        ]
+      },
+      {
+        "ref": 11.218126428027416,
+        "repro": 11.166,
+        "deltaFrames": -2,
+        "refWhat": [
+          "appear r0c3",
+          "change r0c1,r0c2,r2c1,r2c2",
+          "change r0c1,r0c2,r2c1,r2c2",
+          "change r0c1,r0c2,r2c1,r2c2,r3c1,r3c2",
+          "change r0c1,r0c2,r2c1"
+        ],
+        "reproWhat": [
+          "appear r2c2",
+          "change r2c1,r3c1,r3c2"
+        ]
+      }
+    ],
+    "unpairedRef": [
+      0.04584920030464505,
+      1.343488194973341,
+      12.702361005331296
+    ],
+    "unpairedRepro": [
+      0.8,
+      1.866,
+      11.9,
+      13.366
+    ],
+    "continuousRef": [
+      {
+        "start": 8.01934501142422,
+        "end": 12.006092916984002,
+        "what": [
+          "change r0c0,r0c1,r0c2,r1c0,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3",
+          "appear r0c2,r1c1"
+        ]
+      }
+    ],
+    "continuousRepro": []
+  },
+  "rhythm": {
+    "ref": {
+      "windows": 11,
+      "windowsPerSec": 0.838,
+      "holdMedianSec": null,
+      "holdLongestSec": null
+    },
+    "repro": {
+      "windows": 11,
+      "windowsPerSec": 0.786,
+      "holdMedianSec": 0.87,
+      "holdLongestSec": 1.47
+    }
+  },
+  "look": {
+    "ok": true,
+    "start": 20.957,
+    "end": 34.087,
+    "reference": {
+      "frames": 26,
+      "luma": 173.4,
+      "contrast": 51.3,
+      "saturation": 0.084,
+      "bw_share": 0,
+      "warmth": -16.3
+    },
+    "other": {
+      "frames": 26,
+      "luma": 176.5,
+      "contrast": 44.9,
+      "saturation": 0.098,
+      "bw_share": 0,
+      "warmth": -19.5
+    },
+    "luma_ratio": 1.02,
+    "contrast_ratio": 0.88,
+    "saturation_ratio": 1.17,
+    "bw_share_diff": 0,
+    "warmth_diff": -3.2,
+    "same_look": true
+  },
+  "curves": [
+    {
+      "name": "标签「极大的耐心」揭示（GEN-002）",
+      "spec": {
+        "name": "标签「极大的耐心」揭示（GEN-002）",
+        "ref": {
+          "from": 23.4,
+          "to": 24.3,
+          "roi": [
+            200,
+            110,
+            330,
+            130
+          ]
+        },
+        "repro": {
+          "from": 3.15,
+          "roi": [
+            440,
+            270,
+            600,
+            210
+          ]
+        }
+      },
+      "rows": [
+        {
+          "prop": "x",
+          "frames": "16 → 16",
+          "ease": "power2.out → sine.out",
+          "overshoot": "0 → 0",
+          "sameFamily": false,
+          "rmse": 0.112
+        },
+        {
+          "prop": "y",
+          "frames": null,
+          "ease": null,
+          "overshoot": null,
+          "sameFamily": null,
+          "rmse": null
+        },
+        {
+          "prop": "w",
+          "frames": "15 → 18",
+          "ease": "power1.out → sine.out",
+          "overshoot": "0 → 0",
+          "sameFamily": false,
+          "rmse": 0.099
+        },
+        {
+          "prop": "h",
+          "frames": "1 → 1",
+          "ease": "none → none",
+          "overshoot": "0 → 0",
+          "sameFamily": true,
+          "rmse": 0
+        },
+        {
+          "prop": "ink",
+          "frames": "15 → 19",
+          "ease": "power2.out → power1.out",
+          "overshoot": "0 → 0",
+          "sameFamily": true,
+          "rmse": 0.109
+        }
+      ],
+      "reference": [
+        {
+          "prop": "x",
+          "from": 233.7,
+          "to": 345.8,
+          "start_s": 23.443,
+          "duration_s": 0.696,
+          "frames": 16,
+          "overshoot_pct": 0,
+          "anticipation_pct": 3.7,
+          "ease": "power2.out",
+          "rmse": 0.073,
+          "next": [
+            "power1.out 0.079",
+            "sine.out 0.104"
+          ]
+        },
+        {
+          "prop": "y",
+          "from": 233.1,
+          "to": 187.7,
+          "start_s": 23.443,
+          "duration_s": 0.043,
+          "frames": 1,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "none",
+          "rmse": 0,
+          "next": [
+            "power1.in 0",
+            "power1.out 0"
+          ]
+        },
+        {
+          "prop": "w",
+          "from": 67.4,
+          "to": 250.3,
+          "start_s": 23.443,
+          "duration_s": 0.652,
+          "frames": 15,
+          "overshoot_pct": 0,
+          "anticipation_pct": 7.5,
+          "ease": "power1.out",
+          "rmse": 0.074,
+          "next": [
+            "sine.out 0.09",
+            "power2.out 0.098"
+          ]
+        },
+        {
+          "prop": "h",
+          "from": 12.4,
+          "to": 103.1,
+          "start_s": 23.443,
+          "duration_s": 0.043,
+          "frames": 1,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "none",
+          "rmse": 0,
+          "next": [
+            "power1.in 0",
+            "power1.out 0"
+          ]
+        },
+        {
+          "prop": "ink",
+          "from": 1.4,
+          "to": 70.4,
+          "start_s": 23.443,
+          "duration_s": 0.652,
+          "frames": 15,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "power2.out",
+          "rmse": 0.03,
+          "next": [
+            "back.out(0.5) 0.061",
+            "back.out(0.6) 0.069"
+          ]
+        }
+      ],
+      "repro": [
+        {
+          "prop": "w",
+          "from": 0,
+          "to": 475,
+          "start_s": 3.217,
+          "duration_s": 0.6,
+          "frames": 18,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "sine.out",
+          "rmse": 0.017,
+          "next": [
+            "power1.out 0.026",
+            "power2.out 0.119"
+          ]
+        },
+        {
+          "prop": "h",
+          "from": 0,
+          "to": 167.5,
+          "start_s": 3.217,
+          "duration_s": 0.033,
+          "frames": 1,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "none",
+          "rmse": 0,
+          "next": [
+            "power1.in 0",
+            "power1.out 0"
+          ]
+        },
+        {
+          "prop": "ink",
+          "from": 0.1,
+          "to": 97.1,
+          "start_s": 3.217,
+          "duration_s": 0.633,
+          "frames": 19,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "power1.out",
+          "rmse": 0.017,
+          "next": [
+            "sine.out 0.025",
+            "power2.out 0.109"
+          ]
+        },
+        {
+          "prop": "x",
+          "from": 495,
+          "to": 707.5,
+          "start_s": 3.25,
+          "duration_s": 0.533,
+          "frames": 16,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "sine.out",
+          "rmse": 0.017,
+          "next": [
+            "power1.out 0.043",
+            "none 0.134"
+          ]
+        }
+      ]
+    }
+  ],
+  "local": {
+    "sideBySide": "local/side-by-side.mp4",
+    "pairs": "local/pairs.png"
+  }
+}

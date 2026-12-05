@@ -210,12 +210,12 @@
       top: 620px;
     }
     #a-q1 {
-      left: 140px;
-      top: 660px;
+      left: 100px;
+      top: 600px;
     }
     #a-q2 {
-      left: 140px;
-      top: 900px;
+      left: 100px;
+      top: 880px;
     }
     #a-gears {
       left: 0;
@@ -404,11 +404,12 @@
         });
 
         // ---------- S007 问题：人物 + 两个问句气泡逐条揭示；齿轮慢转 ----------
-        whip(tl, $("a-s6"), $("a-s7"), at("a-q1"));
+        // 原片在「问得很细」时提问者已入画，问句随后逐条出现
+        whip(tl, $("a-s6"), $("a-s7"), at("a-asker"));
         reveal(tl, $("a-q1"), cue("a-q1"));
         reveal(tl, $("a-q2"), cue("a-q2"));
-        enter(tl, "#a-gears", at("a-q1") + 0.3, "up", D.swap);
-        tl.fromTo("#a-gears svg", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: (i) => (i % 2 ? -50 : 50), transformOrigin: "50% 50%", duration: 3.2, ease: "none" }, at("a-q1") + 0.3);
+        enter(tl, "#a-gears", at("a-asker") + 0.3, "up", D.swap);
+        tl.fromTo("#a-gears svg", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: (i) => (i % 2 ? -50 : 50), transformOrigin: "50% 50%", duration: 3.6, ease: "none" }, at("a-asker") + 0.3);
 
         window.__timelines["sc01"] = tl;
       }

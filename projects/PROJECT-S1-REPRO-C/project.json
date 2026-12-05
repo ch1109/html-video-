@@ -109,6 +109,38 @@
         "log": "checks/render-v002.log"
       },
       "changes": "C 段 v2：人物卡按 cue 出现、姓名提前、步态初值",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "a38c671f68d34171e3ccc9143322b34489484facb73e23a8409118bf263eebdb",
+      "compositionFingerprint": "sha256:c94684eb422221ed81a2529068c355a5364f6a9b691ac5c8c72eee5f3676258e",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.3,
+        "wallSec": 13.42,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "C 段 v3：流线加粗、话题标签改 tag 档、指南针缩到左上保留、箭头加长",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "9e00a6cde445a1e4ef5394ad6eba241d8d1f382bd9017133aa6d3472227b82b3",
+      "compositionFingerprint": "sha256:865186d387348fd79bb4e2c3cadad384d5fff3f9d5d4f1fc05ad9a3cdf15879f",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.1,
+        "wallSec": 13.16,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "C 段 v4：缩小后的指南针落在标签下方",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -158,6 +190,58 @@
       "status": "rendered",
       "at": "2026-12-06T00:39:54",
       "runId": "RUN-20261206-003954-c80e"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T00:50:15",
+      "runId": "RUN-20261206-005015-7d74",
+      "note": "对照 v002：锚点流束偏细（饱和度比 0.72）；标签字号大于原片；指南针过早退场"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:50:16",
+      "runId": "RUN-20261206-005016-6d6c"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:51:08",
+      "runId": "RUN-20261206-005108-29b6"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:51:08",
+      "runId": "RUN-20261206-005108-3d07"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:51:21",
+      "runId": "RUN-20261206-005121-d647"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T00:52:28",
+      "runId": "RUN-20261206-005228-f2cf",
+      "note": "v003 审看：指南针缩小后被标签遮挡"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:52:28",
+      "runId": "RUN-20261206-005228-87c4"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:53:20",
+      "runId": "RUN-20261206-005320-35ef"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:53:21",
+      "runId": "RUN-20261206-005321-0390"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:53:34",
+      "runId": "RUN-20261206-005334-21ac"
     }
   ]
 }

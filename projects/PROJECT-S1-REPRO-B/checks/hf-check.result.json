@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-003350-126c",
+  "runId": "RUN-20261206-004856-b35b",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-B/checks/hf-check.json",
     "projects/PROJECT-S1-REPRO-B/checks/hf-check-steady.json",
@@ -104,6 +104,7 @@
           0.833,
           3.167,
           4.267,
+          5.433,
           6.567,
           7.567,
           8.567,
@@ -112,8 +113,8 @@
           10.067,
           13.967
         ],
-        "checked": 27,
-        "passed": 27,
+        "checked": 29,
+        "passed": 29,
         "warnings": 0,
         "errors": 0
       },
@@ -127,9 +128,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:a2e23c6d9f89d93a5184a2f001aa6ced056b041197bf239f7532838cbc992590",
-    "snapshots": 15,
-    "durationMs": 16823
+    "fingerprint": "sha256:33eec915adb77ccd86f5051b4d7a0ab092a4bb6ccf60b41a3e09a5371a9b9c03",
+    "snapshots": 16,
+    "durationMs": 28841
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

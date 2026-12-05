@@ -386,13 +386,22 @@
 - 字号由墨迹框换算，含描边，误差约 ±10%。
 - 转写含错字和人名误识。
 
-### 12.4 复刻样片与对照（待 T5/T6 填写）
+### 12.4 复刻样片与对照
 
-| 段 | 复刻样片 | 对照 | 结论 |
-|---|---|---|---|
-| A | 待渲染 | 待生成 | unverified |
-| B | 待渲染 | 待生成 | unverified |
-| C | 待渲染 | 待生成 | unverified |
+对照工具 `tools/compare_repro.py`：按相对时间线性缩放对齐，`measure events --map` 窗口配对、`look --compare` 色调、`curve --compare` 缓动；含原片画面的并排视频与成对帧只留本地（`reproduction/*/local/`，不入库）。结论为模型判断，待 T7 独立 Reviewer 复核。
+
+| 段 | 复刻样片 | 时长（原段） | 事件配对 | 色调 | 结论（版式／动效／节奏／色调／素材） |
+|---|---|---|---|---|---|
+| A | `projects/PROJECT-S1-REPRO-A` v003 | 21.53 s（20.96 s） | 9 对；未配 6／9 | same_look ✓ | equivalent／equivalent（曲线 unverified）／equivalent／equivalent／worse |
+| B | `projects/PROJECT-S1-REPRO-B` v005 | 14.00 s（13.13 s） | 7 对；未配 3／4 | same_look ✓ | equivalent（标签偏小）／equivalent／equivalent／equivalent／worse |
+| C | `projects/PROJECT-S1-REPRO-C` v004 | 23.67 s（23.00 s） | 10 对；未配 4／6 | same_look ✓ | equivalent／equivalent／equivalent（S001 偏短）／equivalent／worse |
+
+详见 `reproduction/{A,B,C}/compare.md`。共同结论：
+- **版式与动效语法可以用 tokens + kit 稳定复现**（GEN-002/003/005/006/007 在三段中都被实际调用）。
+- **素材是最大差距**：真人抠像、写实金属、讲话视频都被原创剪影和 SVG 替代。这是 S1 授权下的已知缺口，不属于风格结论。
+- **节奏受 TTS 影响**：占位 TTS 的句内语速与原声不同，字级锚点能保证「词到画到」，但不能复现原声的停顿。
+- **原片 hold 更短**（A 段静止中位数 0.61 s 对复刻 0.97 s）：可能来自实拍颗粒和讲话视频的持续微动，是否属于风格待用户判断。
+- HyperFrames `diff`（逐帧 SSIM）可在断网沙箱运行、无需登录；只支持固定偏移、不支持时间缩放，B 段 21–24 s 得分 0.82（主要反映素材差距），不作为复刻指标。
 
 ### 12.5 待用户确认
 

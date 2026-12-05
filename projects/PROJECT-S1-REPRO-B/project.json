@@ -140,6 +140,22 @@
         "log": "checks/render-v004.log"
       },
       "changes": "B 段 v4：极大的耐心标签锚到「需」",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "5c619cd03d601889daae1e7912c9bc5c265baa3f03904896f6baba8c21d132c0",
+      "compositionFingerprint": "sha256:33eec915adb77ccd86f5051b4d7a0ab092a4bb6ccf60b41a3e09a5371a9b9c03",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 8.2,
+        "wallSec": 9.27,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "B 段 v5：手柄在「没做成」翻落、沙漏细长化、蓝柱贴近、街机落在纸堆上",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -241,6 +257,32 @@
       "status": "rendered",
       "at": "2026-12-06T00:34:16",
       "runId": "RUN-20261206-003416-7c2f"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T00:48:47",
+      "runId": "RUN-20261206-004847-add4",
+      "note": "对照 v004：缺少手柄坠落隐喻；沙漏比例与蓝柱位置偏离原片；街机悬空"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:48:47",
+      "runId": "RUN-20261206-004847-9520"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:49:25",
+      "runId": "RUN-20261206-004925-c055"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:49:25",
+      "runId": "RUN-20261206-004925-cbf0"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:49:35",
+      "runId": "RUN-20261206-004935-397e"
     }
   ]
 }

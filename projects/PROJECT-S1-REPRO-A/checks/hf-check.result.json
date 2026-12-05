@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-002454-52d5",
+  "runId": "RUN-20261206-004533-4e1a",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-A/checks/hf-check.json",
     "projects/PROJECT-S1-REPRO-A/checks/hf-check-steady.json",
@@ -25,9 +25,17 @@
       "section": "layout"
     },
     {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#a-s3 @ 5.883s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#a-s3 @ 8.703s",
+      "location": "#a-s3 @ 5.981s",
       "message": "Element extends outside a clipping layout container.",
       "retryable": false,
       "section": "layout"
@@ -65,25 +73,9 @@
       "section": "layout"
     },
     {
-      "code": "rotation_pivot_drift",
-      "severity": "warning",
-      "location": "#a-clk-hour @ 18.217s",
-      "message": "Rotating element's bounding-box center drifts 1472px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-      "retryable": false,
-      "section": "layout"
-    },
-    {
-      "code": "rotation_pivot_drift",
-      "severity": "warning",
-      "location": "#a-clk-minute @ 18.217s",
-      "message": "Rotating element's bounding-box center drifts 1472px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-      "retryable": false,
-      "section": "layout"
-    },
-    {
       "code": "escaped_container",
       "severity": "warning",
-      "location": "#a-gears @ 18.467s",
+      "location": "#a-s7 @ 17.483s",
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
@@ -91,8 +83,32 @@
     {
       "code": "rotation_pivot_drift",
       "severity": "warning",
+      "location": "#a-clk-hour @ 17.533s",
+      "message": "Rotating element's bounding-box center drifts 1714px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#a-clk-minute @ 17.533s",
+      "message": "Rotating element's bounding-box center drifts 1714px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#a-s7 @ 17.944s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
       "location": "#a-gears > svg:nth-of-type(1) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
       "retryable": false,
       "section": "layout"
     },
@@ -100,7 +116,7 @@
       "code": "rotation_pivot_drift",
       "severity": "warning",
       "location": "#a-gears > svg:nth-of-type(2) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
       "retryable": false,
       "section": "layout"
     },
@@ -108,7 +124,7 @@
       "code": "rotation_pivot_drift",
       "severity": "warning",
       "location": "#a-gears > svg:nth-of-type(3) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
       "retryable": false,
       "section": "layout"
     },
@@ -116,7 +132,7 @@
       "code": "rotation_pivot_drift",
       "severity": "warning",
       "location": "#a-gears > svg:nth-of-type(4) @ 21.533s",
-      "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
       "retryable": false,
       "section": "layout"
     }
@@ -147,7 +163,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 14,
+        "warnings": 16,
         "escalated": 0
       },
       "detail": null
@@ -202,7 +218,7 @@
           2.733,
           4.1,
           5.033,
-          6.867,
+          6,
           8.3,
           8.467,
           8.967,
@@ -213,12 +229,13 @@
           15.133,
           15.733,
           16.167,
+          17.6,
           18.333,
           19.467,
           21.5
         ],
-        "checked": 33,
-        "passed": 33,
+        "checked": 34,
+        "passed": 34,
         "warnings": 0,
         "errors": 0
       },
@@ -232,9 +249,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:d39821f51dfbdbfea3f43920b28a36e455a7e55ce0d239e1004502776bdfaf21",
-    "snapshots": 24,
-    "durationMs": 35235
+    "fingerprint": "sha256:017228777701f1d23fd25eb8c87bd7cb59a7aebf62559cc07795fd0ca34d5d3d",
+    "snapshots": 25,
+    "durationMs": 35567
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

@@ -23,6 +23,7 @@ window.TIMING = Object.freeze({
     "b-sand": 26,
     "b-label": 96,
     "b-pad": 129,
+    "b-fail": 164,
     "b-short": 198,
     "b-wait": 228,
     "b-video": 258,

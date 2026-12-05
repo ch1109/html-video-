@@ -7,14 +7,15 @@
       inset: 0;
     }
     /* S001 沙漏 */
+    /* 原片沙漏细长（约 410×840），蓝柱紧贴其右侧（x 595–920） */
     #b-hourglass {
-      left: 130px;
-      top: 590px;
+      left: 160px;
+      top: 480px;
     }
     #b-bar {
-      left: 740px;
+      left: 595px;
       top: 590px;
-      width: 300px;
+      width: 330px;
       height: 730px;
       background: var(--color-cobalt);
       transform-origin: 50% 100%;
@@ -65,9 +66,10 @@
     #b-stack-game {
       left: 690px;
     }
+    /* 街机底边落在游戏纸堆顶面（扣除两者 SVG 内留白约 37 px） */
     #b-arcade {
       left: 708px;
-      top: 196px;
+      top: 233px;
     }
     #b-tag-video {
       left: 190px;
@@ -128,7 +130,7 @@
         defs($("b-stage"));
 
         // 占位素材（原创简化造型）
-        put("b-hourglass", art.hourglass(470, 720, "b-hg"));
+        put("b-hourglass", art.hourglass(410, 840, "b-hg").replace("<svg", '<svg preserveAspectRatio="none"'));
         put("b-pad", art.gamepad(380, 253));
         put("b-watch1", art.stopwatch(220, 238));
         put("b-chair", art.armchair(500, 405));
@@ -156,6 +158,8 @@
         enter(tl, "#b-chair", cue("b-sand") + 1.1, "up", D.swap);
         reveal(tl, $("b-label"), cue("b-label"));
         enter(tl, "#b-pad", cue("b-pad") - LEAD, "right", D.swap);
+        // 「没做成」：手柄翻落出画（原片 26.8–27.3 s 手柄坠到底部静物带）
+        tl.to("#b-pad", { y: 1400, rotation: 70, duration: 0.6, ease: "power2.in" }, cue("b-fail"));
         reveal(tl, $("b-short"), cue("b-short"));
 
         // ---------- 右推转场：旧画面向右甩出、新画面自左滑入（原片 27.6–29.1 s 实测方向） ----------

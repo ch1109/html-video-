@@ -33,18 +33,21 @@
 - 验证：`pytest` 全绿；evidence 覆盖率 100%；S0 冒烟项目重跑 lint 和 check 仍然通过
 
 ## T5 复刻（R4）
-- [ ] T5.1 建立 `projects/PROJECT-S1-REPRO/`：`project.json`（creativeMode study，referenceRefs REF-001，tts-preview）
-- [ ] T5.2 生成替代素材（剪影、物件、静物、纹理）并登记 `assets.json`
-- [ ] T5.3 A 段：TTS → 对齐 → storyboard → composition → 门禁链 → 渲染
-- [ ] T5.4 B 段：同上
-- [ ] T5.5 C 段：同上（连续 Scene，共享 DOM 演进）
+- [x] T5.1 建立 `projects/PROJECT-S1-REPRO/`：`project.json`（creativeMode study，referenceRefs REF-001，tts-preview）
+  - **偏差**：实际拆成 `PROJECT-S1-REPRO-A/B/C` 三个项目。原因：`emit_timing`、`hf_check`、`render` 和状态机都按「一个项目 = 一条口播 = 一条时间线」设计，三段各有独立口播和对齐结果，合成一个项目会让帧坐标和门禁报告互相覆盖。三段共用同一份候选 tokens（`tokensPath`）和 kit。记入 ADR-002。
+- [x] T5.2 生成替代素材（剪影、物件、静物、纹理）并登记 `assets.json`
+  - 原创 SVG 造型集中在风格候选 `kit/art.js`，由 `scripts/s1_prepare.py` 复制到各项目并登记 sha256；`art.js` 标 `placeholder`，素材缺口单列
+- [x] T5.3 A 段：TTS → 对齐 → storyboard → composition → 门禁链 → 渲染（v002，21.53 s，原段 20.96 s，+2.7%）
+- [x] T5.4 B 段：同上（v004，14.00 s，原段 13.13 s，+6.6%）
+- [x] T5.5 C 段：同上（连续 Scene，共享 DOM 演进）（v002，23.67 s，原段 23.00 s，+2.9%）
 - 验证：每段 `check_output` 通过；时长与原段偏差不超过 ±10%；联系表能看到过程帧
 
 ## T6 对照（TDD，R4.5）
-- [ ] T6.1 `tools/compare_repro.py` 及单测：相对时间对齐、成对联系表、事件配对、缓动和色调对照
-- [ ] T6.2 实测 HyperFrames `diff` 能否在断网沙箱中运行、是否需要登录；结论记入 ADR-002
-- [ ] T6.3 对 3 段分别生成对照，写 `reproduction/<段>/compare.md`
-- [ ] T6.4 按对照结果迭代复刻（审美迭代不设轮数），每轮记录改了什么、改善或退化了什么
+- [x] T6.1 `tools/compare_repro.py` 及单测：相对时间对齐、成对联系表、事件配对、缓动和色调对照（11 个单测；measure 结果按输入 sha256 + 参数缓存）
+- [x] T6.2 实测 HyperFrames `diff` 能否在断网沙箱中运行、是否需要登录；结论记入 ADR-002
+  - 结果：断网沙箱可运行、无需登录（3 s 区间 8.2 s）；逐帧 SSIM、只支持固定 `--offset`，不支持时间缩放；占位素材复刻得分 0.82 主要反映素材差距，不纳入对照主指标
+- [x] T6.3 对 3 段分别生成对照，写 `reproduction/<段>/compare.md`（位于 `references/REF-001/reproduction/`）
+- [x] T6.4 按对照结果迭代复刻（审美迭代不设轮数），每轮记录改了什么、改善或退化了什么（A v003、B v005、C v004；记录在各 compare.md 的迭代记录）
 - 验证：`compare.json` 中每个事件都有配对或明确标为未配对
 
 ## T7 独立复核（R6）

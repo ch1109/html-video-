@@ -20,8 +20,8 @@
   "layout": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 14,
-    "infoCount": 20,
+    "warningCount": 16,
+    "infoCount": 19,
     "findings": [
       {
         "code": "escaped_container",
@@ -101,8 +101,8 @@
           "height": 1920
         },
         "firstSeen": 2.533,
-        "lastSeen": 6.75,
-        "occurrences": 14,
+        "lastSeen": 5.933,
+        "occurrences": 15,
         "heldMs": 484.9999999999999,
         "times": [
           2.533,
@@ -116,22 +116,65 @@
           2.961,
           2.982,
           3.018,
-          6.55,
-          6.7,
-          6.75
+          5.683,
+          5.833,
+          5.883,
+          5.933
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 5.883,
+        "selector": "#a-s3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 957.38,
+          "top": 0,
+          "right": 2037.38,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#a-stage",
+        "text": "老东家 拒绝了",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 957.38,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 5.883,
+        "lastSeen": 5.933,
+        "occurrences": 2,
+        "heldMs": 49.99999999999982,
+        "times": [
+          5.883,
+          5.933
         ]
       },
       {
         "code": "container_overflow",
         "severity": "warning",
-        "time": 8.703,
+        "time": 5.981,
         "selector": "#a-s3",
         "message": "Element extends outside a clipping layout container.",
         "rect": {
-          "left": 0,
-          "top": -27,
-          "right": 1080,
-          "bottom": 1893,
+          "left": 633.83,
+          "top": 0,
+          "right": 1713.83,
+          "bottom": 1920,
           "width": 1080,
           "height": 1920
         },
@@ -146,29 +189,29 @@
           "height": 1920
         },
         "overflow": {
-          "top": 27
+          "right": 633.83
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 0,
-          "y": -27,
+          "x": 633.83,
+          "y": 0,
           "width": 1080,
           "height": 1920
         },
-        "firstSeen": 6.7,
+        "firstSeen": 5.883,
         "lastSeen": 8.992,
         "occurrences": 17,
-        "heldMs": 512.9999999999999,
+        "heldMs": 463.00000000000006,
         "times": [
-          6.7,
-          6.75,
-          6.8,
-          6.85,
-          6.9,
-          7.028,
-          7.156,
-          7.213,
+          5.883,
+          5.933,
+          5.981,
+          5.983,
+          6.033,
+          6.161,
+          6.289,
+          6.346,
           8.672,
           8.703,
           8.721,
@@ -402,88 +445,26 @@
         ]
       },
       {
-        "code": "rotation_pivot_drift",
-        "severity": "warning",
-        "time": 18.217,
-        "selector": "#a-clk-hour",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 324.925,
-          "y": -235.075,
-          "width": 410.15,
-          "height": 410.15
-        },
-        "rect": {
-          "left": 324.925,
-          "top": -235.075,
-          "right": 735.075,
-          "bottom": 175.075,
-          "width": 410.15,
-          "height": 410.15
-        },
-        "message": "Rotating element's bounding-box center drifts 1472px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
-        "firstSeen": 18.217,
-        "lastSeen": 18.217,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          18.217
-        ]
-      },
-      {
-        "code": "rotation_pivot_drift",
-        "severity": "warning",
-        "time": 18.217,
-        "selector": "#a-clk-minute",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 215.265,
-          "y": -344.735,
-          "width": 629.47,
-          "height": 629.47
-        },
-        "rect": {
-          "left": 215.265,
-          "top": -344.735,
-          "right": 844.735,
-          "bottom": 284.735,
-          "width": 629.47,
-          "height": 629.47
-        },
-        "message": "Rotating element's bounding-box center drifts 1472px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
-        "firstSeen": 18.217,
-        "lastSeen": 18.217,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          18.217
-        ]
-      },
-      {
         "code": "escaped_container",
         "severity": "warning",
-        "time": 18.467,
-        "selector": "#a-gears",
+        "time": 17.483,
+        "selector": "#a-s7",
         "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
         "rect": {
-          "left": 242.33,
-          "top": 2080,
-          "right": 1322.33,
-          "bottom": 2340,
+          "left": 957.38,
+          "top": 0,
+          "right": 2037.38,
+          "bottom": 1920,
           "width": 1080,
-          "height": 260
+          "height": 1920
         },
-        "containerSelector": "#a-s7",
-        "text": "",
+        "containerSelector": "#a-stage",
+        "text": "为什么做 AI游戏？ 思考路径 是什么？",
         "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
         "containerRect": {
-          "left": 242.33,
+          "left": 0,
           "top": 0,
-          "right": 1322.33,
+          "right": 1080,
           "bottom": 1920,
           "width": 1080,
           "height": 1920
@@ -491,18 +472,132 @@
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 242.33,
-          "y": 2080,
+          "x": 957.38,
+          "y": 0,
           "width": 1080,
-          "height": 260
+          "height": 1920
         },
-        "firstSeen": 18.467,
-        "lastSeen": 18.623,
+        "firstSeen": 17.483,
+        "lastSeen": 17.533,
         "occurrences": 2,
-        "heldMs": 156.00000000000236,
+        "heldMs": 50.00000000000071,
         "times": [
-          18.467,
-          18.623
+          17.483,
+          17.533
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 17.533,
+        "selector": "#a-clk-hour",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 324.925,
+          "y": -566.075,
+          "width": 410.15,
+          "height": 410.15
+        },
+        "rect": {
+          "left": 324.925,
+          "top": -566.075,
+          "right": 735.075,
+          "bottom": -155.925,
+          "width": 410.15,
+          "height": 410.15
+        },
+        "message": "Rotating element's bounding-box center drifts 1714px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 17.533,
+        "lastSeen": 17.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.533
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 17.533,
+        "selector": "#a-clk-minute",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 215.265,
+          "y": -675.735,
+          "width": 629.47,
+          "height": 629.47
+        },
+        "rect": {
+          "left": 215.265,
+          "top": -675.735,
+          "right": 844.735,
+          "bottom": -46.264999999999986,
+          "width": 629.47,
+          "height": 629.47
+        },
+        "message": "Rotating element's bounding-box center drifts 1714px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 17.533,
+        "lastSeen": 17.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.533
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 17.944,
+        "selector": "#a-s7",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 16.29,
+          "top": 0,
+          "right": 1096.29,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#a-stage",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 16.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 16.29,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 17.483,
+        "lastSeen": 17.946,
+        "occurrences": 10,
+        "heldMs": 463.00000000000097,
+        "times": [
+          17.483,
+          17.533,
+          17.583,
+          17.633,
+          17.683,
+          17.733,
+          17.811,
+          17.889,
+          17.944,
+          17.946
         ]
       },
       {
@@ -513,20 +608,20 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": -7.490000000000009,
-          "y": 1632.51,
-          "width": 324.98,
-          "height": 324.98
+          "x": -7.014999999999986,
+          "y": 1632.9850000000001,
+          "width": 324.03,
+          "height": 324.03
         },
         "rect": {
-          "left": -7.490000000000009,
-          "top": 1632.51,
-          "right": 317.49,
-          "bottom": 1957.49,
-          "width": 324.98,
-          "height": 324.98
+          "left": -7.014999999999986,
+          "top": 1632.9850000000001,
+          "right": 317.015,
+          "bottom": 1957.0149999999999,
+          "width": 324.03,
+          "height": 324.03
         },
-        "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
         "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
         "firstSeen": 21.533,
         "lastSeen": 21.533,
@@ -544,20 +639,20 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 238.055,
-          "y": 1638.055,
-          "width": 423.89,
-          "height": 423.89
+          "x": 238.675,
+          "y": 1638.675,
+          "width": 422.65,
+          "height": 422.65
         },
         "rect": {
-          "left": 238.055,
-          "top": 1638.055,
-          "right": 661.9449999999999,
-          "bottom": 2061.945,
-          "width": 423.89,
-          "height": 423.89
+          "left": 238.675,
+          "top": 1638.675,
+          "right": 661.325,
+          "bottom": 2061.325,
+          "width": 422.65,
+          "height": 422.65
         },
-        "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
         "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
         "firstSeen": 21.533,
         "lastSeen": 21.533,
@@ -575,20 +670,20 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 596.635,
-          "y": 1646.635,
-          "width": 296.73,
-          "height": 296.73
+          "x": 597.075,
+          "y": 1647.075,
+          "width": 295.85,
+          "height": 295.85
         },
         "rect": {
-          "left": 596.635,
-          "top": 1646.635,
-          "right": 893.365,
-          "bottom": 1943.365,
-          "width": 296.73,
-          "height": 296.73
+          "left": 597.075,
+          "top": 1647.075,
+          "right": 892.925,
+          "bottom": 1942.925,
+          "width": 295.85,
+          "height": 295.85
         },
-        "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
         "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
         "firstSeen": 21.533,
         "lastSeen": 21.533,
@@ -606,20 +701,20 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 806.315,
-          "y": 1656.315,
-          "width": 367.37,
-          "height": 367.37
+          "x": 806.85,
+          "y": 1656.85,
+          "width": 366.3,
+          "height": 366.3
         },
         "rect": {
-          "left": 806.315,
-          "top": 1656.315,
-          "right": 1173.685,
-          "bottom": 2023.685,
-          "width": 367.37,
-          "height": 367.37
+          "left": 806.85,
+          "top": 1656.85,
+          "right": 1173.15,
+          "bottom": 2023.15,
+          "width": 366.3,
+          "height": 366.3
         },
-        "message": "Rotating element's bounding-box center drifts 485px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "message": "Rotating element's bounding-box center drifts 355px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
         "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
         "firstSeen": 21.533,
         "lastSeen": 21.533,
@@ -753,13 +848,14 @@
           "height": 490
         },
         "firstSeen": 2.675,
-        "lastSeen": 6.75,
-        "occurrences": 3,
-        "heldMs": 49.99999999999982,
+        "lastSeen": 5.933,
+        "occurrences": 4,
+        "heldMs": 99.99999999999964,
         "times": [
           2.675,
-          6.7,
-          6.75
+          5.833,
+          5.883,
+          5.933
         ]
       },
       {
@@ -799,27 +895,27 @@
           "height": 490
         },
         "firstSeen": 2.675,
-        "lastSeen": 6.75,
+        "lastSeen": 5.883,
         "occurrences": 3,
         "heldMs": 49.99999999999982,
         "times": [
           2.675,
-          6.7,
-          6.75
+          5.833,
+          5.883
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 6.7,
+        "time": 5.883,
         "selector": "#a-badge-card",
         "message": "Text extends outside the composition canvas.",
         "rect": {
-          "left": 1544.16,
+          "left": 1421.53,
           "top": 857.5,
-          "right": 1935.84,
+          "right": 1813.22,
           "bottom": 1042.5,
-          "width": 391.68,
+          "width": 391.69,
           "height": 185
         },
         "containerSelector": "#main",
@@ -834,84 +930,43 @@
           "height": 1920
         },
         "overflow": {
-          "right": 855.84
+          "right": 733.22
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 1544.16,
+          "x": 1421.53,
           "y": 857.5,
-          "width": 391.68,
+          "width": 391.69,
           "height": 185
         },
-        "firstSeen": 6.7,
+        "firstSeen": 5.883,
         "lastSeen": 8.992,
         "occurrences": 9,
-        "heldMs": 327.99999999999943,
+        "heldMs": 277.9999999999996,
         "times": [
-          6.7,
-          6.75,
-          6.8,
-          6.85,
-          6.9,
-          7.028,
+          5.883,
+          5.933,
+          5.981,
+          5.983,
+          6.033,
+          6.161,
           8.942,
           8.983,
           8.992
         ]
       },
       {
-        "code": "escaped_container",
-        "severity": "info",
-        "time": 6.75,
-        "selector": "#a-s3",
-        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
-        "rect": {
-          "left": 957.38,
-          "top": 0,
-          "right": 2037.38,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "containerSelector": "#a-stage",
-        "text": "老东家 拒绝了",
-        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "dataAttributes": {},
-        "sourceFile": "compositions/sc01.html",
-        "bbox": {
-          "x": 957.38,
-          "y": 0,
-          "width": 1080,
-          "height": 1920
-        },
-        "firstSeen": 6.75,
-        "lastSeen": 6.75,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          6.75
-        ]
-      },
-      {
         "code": "panel_out_of_canvas",
         "severity": "info",
-        "time": 6.9,
+        "time": 8.74,
         "selector": "#a-strap",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
-          "left": 1065.07,
-          "top": 0,
-          "right": 1161.07,
-          "bottom": 600,
+          "left": 610,
+          "top": -64,
+          "right": 706,
+          "bottom": 536,
           "width": 96,
           "height": 600
         },
@@ -927,68 +982,23 @@
           "height": 1920
         },
         "overflow": {
-          "right": 81.07
+          "top": 64
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 1065.07,
-          "y": 0,
+          "x": 610,
+          "y": -64,
           "width": 96,
           "height": 600
         },
-        "firstSeen": 6.9,
+        "firstSeen": 8.74,
         "lastSeen": 8.82,
-        "occurrences": 3,
+        "occurrences": 2,
         "heldMs": 80.00000000000007,
         "times": [
-          6.9,
           8.74,
           8.82
-        ]
-      },
-      {
-        "code": "panel_out_of_canvas",
-        "severity": "info",
-        "time": 6.9,
-        "selector": "#a-badge-clip",
-        "message": "Painted panel extends outside the composition canvas.",
-        "rect": {
-          "left": 1073.07,
-          "top": 560,
-          "right": 1153.07,
-          "bottom": 630,
-          "width": 80,
-          "height": 70
-        },
-        "containerSelector": "#main",
-        "text": "",
-        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 73.07
-        },
-        "dataAttributes": {},
-        "sourceFile": "compositions/sc01.html",
-        "bbox": {
-          "x": 1073.07,
-          "y": 560,
-          "width": 80,
-          "height": 70
-        },
-        "firstSeen": 6.9,
-        "lastSeen": 6.9,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          6.9
         ]
       },
       {
@@ -1161,7 +1171,7 @@
           "height": 1920
         },
         "firstSeen": 13.7,
-        "lastSeen": 18.217,
+        "lastSeen": 17.533,
         "occurrences": 14,
         "heldMs": 512.9999999999999,
         "times": [
@@ -1175,10 +1185,10 @@
           14.078,
           14.156,
           14.213,
-          17.944,
-          18.017,
-          18.167,
-          18.217
+          17.302,
+          17.433,
+          17.483,
+          17.533
         ]
       },
       {
@@ -1259,8 +1269,8 @@
           "height": 677.66
         },
         "firstSeen": 13.8,
-        "lastSeen": 18.217,
-        "occurrences": 7,
+        "lastSeen": 17.483,
+        "occurrences": 6,
         "heldMs": 199.9999999999993,
         "times": [
           13.8,
@@ -1268,21 +1278,20 @@
           13.9,
           13.95,
           14,
-          18.167,
-          18.217
+          17.483
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 18.167,
+        "time": 17.483,
         "selector": "#a-qm1",
         "message": "Text extends outside the composition canvas.",
         "rect": {
           "left": 851.94,
-          "top": -106.5,
+          "top": -377.5,
           "right": 898.05,
-          "bottom": 18.5,
+          "bottom": -252.5,
           "width": 46.11,
           "height": 125
         },
@@ -1298,81 +1307,29 @@
           "height": 1920
         },
         "overflow": {
-          "top": 106.5
+          "top": 377.5
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
           "x": 851.94,
-          "y": -106.5,
+          "y": -377.5,
           "width": 46.11,
           "height": 125
         },
-        "firstSeen": 18.167,
-        "lastSeen": 18.217,
+        "firstSeen": 17.483,
+        "lastSeen": 17.533,
         "occurrences": 2,
-        "heldMs": 49.99999999999716,
+        "heldMs": 50.00000000000071,
         "times": [
-          18.167,
-          18.217
-        ]
-      },
-      {
-        "code": "container_overflow",
-        "severity": "info",
-        "time": 18.167,
-        "selector": "#a-s7",
-        "message": "Element extends outside a clipping layout container.",
-        "rect": {
-          "left": 1080,
-          "top": 0,
-          "right": 2160,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "containerSelector": "#a-stage",
-        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 1080
-        },
-        "dataAttributes": {},
-        "sourceFile": "compositions/sc01.html",
-        "bbox": {
-          "x": 1080,
-          "y": 0,
-          "width": 1080,
-          "height": 1920
-        },
-        "firstSeen": 18.167,
-        "lastSeen": 18.68,
-        "occurrences": 10,
-        "heldMs": 512.9999999999982,
-        "times": [
-          18.167,
-          18.217,
-          18.267,
-          18.317,
-          18.367,
-          18.417,
-          18.467,
-          18.545,
-          18.623,
-          18.68
+          17.483,
+          17.533
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 18.217,
+        "time": 17.483,
         "selector": "#a-qm2",
         "message": "Text extends outside the composition canvas.",
         "rect": {
@@ -1405,18 +1362,19 @@
           "width": 46.11,
           "height": 125
         },
-        "firstSeen": 18.217,
-        "lastSeen": 18.217,
-        "occurrences": 1,
-        "heldMs": 0,
+        "firstSeen": 17.483,
+        "lastSeen": 17.533,
+        "occurrences": 2,
+        "heldMs": 50.00000000000071,
         "times": [
-          18.217
+          17.483,
+          17.533
         ]
       },
       {
         "code": "canvas_overflow",
         "severity": "info",
-        "time": 18.217,
+        "time": 17.483,
         "selector": "#a-qm3",
         "message": "Text extends outside the composition canvas.",
         "rect": {
@@ -1449,31 +1407,32 @@
           "width": 46.11,
           "height": 125
         },
-        "firstSeen": 18.217,
-        "lastSeen": 18.217,
-        "occurrences": 1,
-        "heldMs": 0,
+        "firstSeen": 17.483,
+        "lastSeen": 17.533,
+        "occurrences": 2,
+        "heldMs": 50.00000000000071,
         "times": [
-          18.217
+          17.483,
+          17.533
         ]
       },
       {
-        "code": "escaped_container",
+        "code": "canvas_overflow",
         "severity": "info",
-        "time": 18.217,
-        "selector": "#a-s7",
-        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "time": 17.533,
+        "selector": "#a-qm4",
+        "message": "Text extends outside the composition canvas.",
         "rect": {
-          "left": 957.38,
-          "top": 0,
-          "right": 2037.38,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
+          "left": 811.94,
+          "top": -108.5,
+          "right": 858.05,
+          "bottom": 16.5,
+          "width": 46.11,
+          "height": 125
         },
-        "containerSelector": "#a-stage",
-        "text": "为什么做 AI游戏？ 思考路径 是什么？",
-        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerSelector": "#main",
+        "text": "?",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
           "top": 0,
@@ -1482,26 +1441,73 @@
           "width": 1080,
           "height": 1920
         },
+        "overflow": {
+          "top": 108.5
+        },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 957.38,
-          "y": 0,
-          "width": 1080,
-          "height": 1920
+          "x": 811.94,
+          "y": -108.5,
+          "width": 46.11,
+          "height": 125
         },
-        "firstSeen": 18.217,
-        "lastSeen": 18.217,
+        "firstSeen": 17.533,
+        "lastSeen": 17.533,
         "occurrences": 1,
         "heldMs": 0,
         "times": [
-          18.217
+          17.533
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 17.533,
+        "selector": "#a-qm5",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 351.94,
+          "top": -98.5,
+          "right": 398.05,
+          "bottom": 26.5,
+          "width": 46.11,
+          "height": 125
+        },
+        "containerSelector": "#main",
+        "text": "?",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 98.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 351.94,
+          "y": -98.5,
+          "width": 46.11,
+          "height": 125
+        },
+        "firstSeen": 17.533,
+        "lastSeen": 17.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.533
         ]
       },
       {
         "code": "panel_out_of_canvas",
         "severity": "info",
-        "time": 18.417,
+        "time": 17.683,
         "selector": "#a-q-block",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
@@ -1534,15 +1540,56 @@
           "width": 440,
           "height": 520
         },
-        "firstSeen": 18.417,
-        "lastSeen": 18.623,
+        "firstSeen": 17.683,
+        "lastSeen": 17.889,
         "occurrences": 4,
         "heldMs": 205.99999999999952,
         "times": [
-          18.417,
-          18.467,
-          18.545,
-          18.623
+          17.683,
+          17.733,
+          17.811,
+          17.889
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 17.889,
+        "selector": "#a-gears",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 62.09,
+          "top": 1906.49,
+          "right": 1142.09,
+          "bottom": 2166.49,
+          "width": 1080,
+          "height": 260
+        },
+        "containerSelector": "#a-s7",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 62.09,
+          "top": 0,
+          "right": 1142.09,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 62.09,
+          "y": 1906.49,
+          "width": 1080,
+          "height": 260
+        },
+        "firstSeen": 17.889,
+        "lastSeen": 17.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.889
         ]
       }
     ],
@@ -1612,23 +1659,23 @@
       5.267,
       5.352,
       5.437,
-      5.735,
+      5.485,
+      5.533,
+      5.683,
+      5.833,
+      5.883,
+      5.933,
       5.981,
+      5.983,
       6.033,
-      6.217,
-      6.4,
+      6.161,
+      6.289,
+      6.346,
+      6.403,
       6.46,
-      6.55,
-      6.7,
-      6.75,
-      6.8,
-      6.85,
+      6.652,
       6.9,
-      7.028,
-      7.156,
-      7.213,
-      7.27,
-      7.701,
+      7.517,
       8.133,
       8.233,
       8.333,
@@ -1727,30 +1774,30 @@
       16.92,
       16.955,
       16.99,
-      17.08,
+      17.062,
+      17.133,
+      17.152,
       17.17,
-      17.402,
+      17.302,
+      17.433,
+      17.483,
+      17.533,
+      17.583,
       17.633,
-      17.75,
-      17.867,
+      17.683,
+      17.733,
+      17.811,
+      17.889,
       17.944,
-      18.017,
-      18.167,
-      18.217,
-      18.267,
-      18.317,
+      17.946,
+      18.003,
+      18.153,
+      18.303,
+      18.335,
       18.367,
-      18.417,
-      18.467,
-      18.545,
-      18.623,
-      18.68,
-      18.737,
-      18.877,
+      18.692,
       19.017,
-      19.027,
-      19.037,
-      19.269,
+      19.258,
       19.38,
       19.5,
       19.825,
@@ -1758,7 +1805,9 @@
       20.337,
       20.359,
       20.567,
-      21.05,
+      20.95,
+      21.333,
+      21.433,
       21.533
     ],
     "transitionSamples": [
@@ -1823,21 +1872,21 @@
       5.267,
       5.352,
       5.437,
-      5.735,
+      5.485,
+      5.533,
+      5.683,
+      5.833,
+      5.883,
+      5.933,
+      5.983,
       6.033,
-      6.217,
-      6.4,
-      6.55,
-      6.7,
-      6.75,
-      6.8,
-      6.85,
+      6.161,
+      6.289,
+      6.346,
+      6.403,
+      6.652,
       6.9,
-      7.028,
-      7.156,
-      7.213,
-      7.27,
-      7.701,
+      7.517,
       8.133,
       8.233,
       8.333,
@@ -1931,40 +1980,42 @@
       16.92,
       16.955,
       16.99,
-      17.08,
+      17.062,
+      17.133,
+      17.152,
       17.17,
-      17.402,
+      17.302,
+      17.433,
+      17.483,
+      17.533,
+      17.583,
       17.633,
-      17.75,
-      17.867,
-      18.017,
-      18.167,
-      18.217,
-      18.267,
-      18.317,
+      17.683,
+      17.733,
+      17.811,
+      17.889,
+      17.946,
+      18.003,
+      18.153,
+      18.303,
+      18.335,
       18.367,
-      18.417,
-      18.467,
-      18.545,
-      18.623,
-      18.68,
-      18.737,
-      18.877,
+      18.692,
       19.017,
-      19.027,
-      19.037,
-      19.269,
+      19.258,
       19.5,
       19.825,
       20.15,
       20.359,
       20.567,
-      21.05,
+      20.95,
+      21.333,
+      21.433,
       21.533
     ],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
-    "totalIssueCount": 34,
+    "totalIssueCount": 35,
     "truncated": false,
     "faceCheck": {
       "ran": true,
@@ -1991,9 +2042,9 @@
     "enabled": true,
     "samples": [
       0,
-      4.032,
-      9.378,
-      15.767,
+      4.133,
+      9.4,
+      15.792,
       21.533
     ],
     "checked": 8,
@@ -2023,29 +2074,31 @@
   "snapshots": {
     "enabled": true,
     "files": [
-      ".hyperframes/artifacts/snapshots/3ad25e81-6614-46f4-a3a2-96378f3de1bc/frame-00-at-0.0s.png",
-      ".hyperframes/artifacts/snapshots/3ad25e81-6614-46f4-a3a2-96378f3de1bc/frame-01-at-4.0s.png",
-      ".hyperframes/artifacts/snapshots/3ad25e81-6614-46f4-a3a2-96378f3de1bc/frame-02-at-9.4s.png",
-      ".hyperframes/artifacts/snapshots/3ad25e81-6614-46f4-a3a2-96378f3de1bc/frame-03-at-15.8s.png",
-      ".hyperframes/artifacts/snapshots/3ad25e81-6614-46f4-a3a2-96378f3de1bc/frame-04-at-21.5s.png"
+      ".hyperframes/artifacts/snapshots/07f2b233-7d39-4a56-b30a-6b0a701798ad/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/07f2b233-7d39-4a56-b30a-6b0a701798ad/frame-01-at-4.1s.png",
+      ".hyperframes/artifacts/snapshots/07f2b233-7d39-4a56-b30a-6b0a701798ad/frame-02-at-9.4s.png",
+      ".hyperframes/artifacts/snapshots/07f2b233-7d39-4a56-b30a-6b0a701798ad/frame-03-at-15.8s.png",
+      ".hyperframes/artifacts/snapshots/07f2b233-7d39-4a56-b30a-6b0a701798ad/frame-04-at-21.5s.png"
     ],
     "times": [
       0,
-      4.032,
-      9.378,
-      15.767,
+      4.133,
+      9.4,
+      15.792,
       21.533
     ],
     "findingFiles": []
   },
   "saved": {
-    "id": "bbbe5f77-448b-4fd5-a998-aab481391718",
-    "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
-    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/bbbe5f77-448b-4fd5-a998-aab481391718.json",
+    "id": "f6088752-0448-4a5a-a438-338ef959c507",
+    "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/f6088752-0448-4a5a-a438-338ef959c507.json",
     "attribution": "recorded-revision"
   },
   "_meta": {
     "version": "0.10.15",
-    "updateAvailable": false
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-05T16:45:22.928Z"
   }
 }

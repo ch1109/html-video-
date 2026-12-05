@@ -226,11 +226,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-00-at-1.1s.png",
-        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-01-at-2.2s.png",
-        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-02-at-2.7s.png",
-        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-03-at-4.1s.png",
-        ".hyperframes/artifacts/snapshots/ec389dde-21d0-46f1-bd46-7c48fb7a6e47/frame-04-at-5.0s.png"
+        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-00-at-1.1s.png",
+        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-01-at-2.2s.png",
+        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-02-at-2.7s.png",
+        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-03-at-4.1s.png",
+        ".hyperframes/artifacts/snapshots/1ddf0557-0f0f-432a-b969-31d1b00a4cf5/frame-04-at-5.0s.png"
       ],
       "times": [
         1.133,
@@ -242,14 +242,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "27d83ce1-32b8-4c2f-9eaf-c76cc10fe3ae",
-      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/27d83ce1-32b8-4c2f-9eaf-c76cc10fe3ae.json",
+      "id": "6fe71947-bf40-4764-85e3-d1204fddfa72",
+      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/6fe71947-bf40-4764-85e3-d1204fddfa72.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
     }
   },
   {
@@ -280,7 +282,7 @@
         {
           "code": "canvas_overflow",
           "severity": "info",
-          "time": 6.867,
+          "time": 6,
           "selector": "#a-badge-card",
           "message": "Text extends outside the composition canvas.",
           "rect": {
@@ -313,19 +315,19 @@
             "width": 391.69,
             "height": 185
           },
-          "firstSeen": 6.867,
+          "firstSeen": 6,
           "lastSeen": 8.967,
           "occurrences": 2,
           "heldMs": 0,
           "times": [
-            6.867,
+            6,
             8.967
           ]
         },
         {
           "code": "container_overflow",
           "severity": "info",
-          "time": 6.867,
+          "time": 6,
           "selector": "#a-s3",
           "message": "Element extends outside a clipping layout container.",
           "rect": {
@@ -357,12 +359,12 @@
             "width": 1080,
             "height": 1920
           },
-          "firstSeen": 6.867,
+          "firstSeen": 6,
           "lastSeen": 8.967,
           "occurrences": 2,
           "heldMs": 0,
           "times": [
-            6.867,
+            6,
             8.967
           ]
         },
@@ -540,7 +542,7 @@
       ],
       "duration": 21.533,
       "samples": [
-        6.867,
+        6,
         8.3,
         8.467,
         8.967,
@@ -575,7 +577,7 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        6.867,
+        6,
         8.3,
         8.467,
         8.967,
@@ -608,14 +610,14 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-00-at-6.9s.png",
-        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-01-at-8.3s.png",
-        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-02-at-8.5s.png",
-        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-03-at-9.0s.png",
-        ".hyperframes/artifacts/snapshots/f037f81c-bcfa-4e6f-aae9-8af0287cddb2/frame-04-at-9.8s.png"
+        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-00-at-6.0s.png",
+        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-01-at-8.3s.png",
+        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-02-at-8.5s.png",
+        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-03-at-9.0s.png",
+        ".hyperframes/artifacts/snapshots/d4810fc8-c1fd-40e7-85c1-bd993ababf6c/frame-04-at-9.8s.png"
       ],
       "times": [
-        6.867,
+        6,
         8.3,
         8.467,
         8.967,
@@ -624,14 +626,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "4d62beff-ed9f-4d34-aabf-0fb778ea8799",
-      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/4d62beff-ed9f-4d34-aabf-0fb778ea8799.json",
+      "id": "afcb0bc3-34b9-46b3-ab46-0236e513f56f",
+      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/afcb0bc3-34b9-46b3-ab46-0236e513f56f.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
     }
   },
   {
@@ -923,11 +927,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-00-at-10.1s.png",
-        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-01-at-11.2s.png",
-        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-02-at-13.9s.png",
-        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-03-at-15.1s.png",
-        ".hyperframes/artifacts/snapshots/02470b1d-b289-4dcd-b737-3398df70c33b/frame-04-at-15.7s.png"
+        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-00-at-10.1s.png",
+        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-01-at-11.2s.png",
+        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-02-at-13.9s.png",
+        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-03-at-15.1s.png",
+        ".hyperframes/artifacts/snapshots/20a1a26f-3cbd-4a64-9e74-52fa349bcf20/frame-04-at-15.7s.png"
       ],
       "times": [
         10.133,
@@ -939,14 +943,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "400efd53-56fb-4c41-9862-7a349a99db61",
-      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/400efd53-56fb-4c41-9862-7a349a99db61.json",
+      "id": "e0cd1aff-2a1b-4ae4-bf5e-078133b8e43c",
+      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/e0cd1aff-2a1b-4ae4-bf5e-078133b8e43c.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
     }
   },
   {
@@ -977,13 +983,13 @@
         {
           "code": "container_overflow",
           "severity": "info",
-          "time": 18.333,
+          "time": 17.6,
           "selector": "#a-s7",
           "message": "Element extends outside a clipping layout container.",
           "rect": {
-            "left": 633.83,
+            "left": 540.76,
             "top": 0,
-            "right": 1713.83,
+            "right": 1620.76,
             "bottom": 1920,
             "width": 1080,
             "height": 1920
@@ -999,28 +1005,29 @@
             "height": 1920
           },
           "overflow": {
-            "right": 633.83
+            "right": 540.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 633.83,
+            "x": 540.76,
             "y": 0,
             "width": 1080,
             "height": 1920
           },
-          "firstSeen": 18.333,
-          "lastSeen": 18.333,
+          "firstSeen": 17.6,
+          "lastSeen": 17.6,
           "occurrences": 1,
           "heldMs": 0,
           "times": [
-            18.333
+            17.6
           ]
         }
       ],
       "duration": 21.533,
       "samples": [
         16.167,
+        17.6,
         18.333,
         19.467,
         21.5
@@ -1055,12 +1062,13 @@
       "enabled": true,
       "samples": [
         16.167,
+        17.6,
         18.333,
         19.467,
         21.5
       ],
-      "checked": 7,
-      "passed": 7
+      "checked": 8,
+      "passed": 8
     },
     "craft": {
       "ok": true,
@@ -1086,13 +1094,15 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-00-at-16.2s.png",
-        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-01-at-18.3s.png",
-        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-02-at-19.5s.png",
-        ".hyperframes/artifacts/snapshots/2964adc4-e0e0-4175-8968-d8798e371a0f/frame-03-at-21.5s.png"
+        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-00-at-16.2s.png",
+        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-01-at-17.6s.png",
+        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-02-at-18.3s.png",
+        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-03-at-19.5s.png",
+        ".hyperframes/artifacts/snapshots/61640db2-76aa-4873-be23-981bdb717423/frame-04-at-21.5s.png"
       ],
       "times": [
         16.167,
+        17.6,
         18.333,
         19.467,
         21.5
@@ -1100,14 +1110,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "24b8056d-7ab6-440e-ab37-6276893185ce",
-      "revision": "1e66d33e-ef4e-4558-9841-878a2ed16bff",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/24b8056d-7ab6-440e-ab37-6276893185ce.json",
+      "id": "ccd3290e-79fb-42ce-af26-ff0a429de8d9",
+      "revision": "a7fc22d0-8104-4e0e-bfe8-473c231902d2",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-A/composition/.hyperframes/artifacts/checks/ccd3290e-79fb-42ce-af26-ff0a429de8d9.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
     }
   }
 ]

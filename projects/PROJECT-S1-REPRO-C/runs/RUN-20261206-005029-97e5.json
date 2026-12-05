@@ -1,0 +1,209 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261206-005029-97e5",
+  "artifacts": [
+    "projects/PROJECT-S1-REPRO-C/checks/hf-check.json",
+    "projects/PROJECT-S1-REPRO-C/checks/hf-check-steady.json",
+    "projects/PROJECT-S1-REPRO-C/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#c-graph @ 2.367s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(3) @ 2.234s",
+      "message": "The film's last line \"模型研发\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(4) @ 2.234s",
+      "message": "The film's last line \"增长中台\" (3 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(5) @ 2.234s",
+      "message": "The film's last line \"商业化\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(6) @ 2.234s",
+      "message": "The film's last line \"内容生态\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(7) @ 2.234s",
+      "message": "The film's last line \"创作工具\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(8) @ 2.234s",
+      "message": "The film's last line \"海外业务\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(9) @ 2.234s",
+      "message": "The film's last line \"数据平台\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(10) @ 2.234s",
+      "message": "The film's last line \"用户产品\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#c-graph > div:nth-of-type(11) @ 2.234s",
+      "message": "The film's last line \"基础架构\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 9,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.567,
+          0.933,
+          1.6,
+          2.133,
+          3.767,
+          4.133,
+          5,
+          8.367,
+          9.933,
+          10.433,
+          11.633,
+          12.6,
+          13.367,
+          15.833,
+          17.667,
+          18.933,
+          19.9,
+          21.033,
+          22.033,
+          23.633
+        ],
+        "checked": 57,
+        "passed": 57,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:c94684eb422221ed81a2529068c355a5364f6a9b691ac5c8c72eee5f3676258e",
+    "snapshots": 25,
+    "durationMs": 38492
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

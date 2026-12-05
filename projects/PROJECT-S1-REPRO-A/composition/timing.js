@@ -16,10 +16,10 @@ window.TIMING = Object.freeze({
     ],
     "S002": [
       67,
-      207
+      181
     ],
     "S003": [
-      207,
+      181,
       270
     ],
     "S004": [
@@ -32,10 +32,10 @@ window.TIMING = Object.freeze({
     ],
     "S006": [
       417,
-      551
+      529
     ],
     "S007": [
-      551,
+      529,
       646
     ]
   },
@@ -45,7 +45,7 @@ window.TIMING = Object.freeze({
     "a-title": 83,
     "a-glasses": 124,
     "a-ship": 152,
-    "a-badge": 207,
+    "a-badge": 181,
     "a-refuse": 250,
     "a-cross": 255,
     "a-square": 270,
@@ -56,6 +56,7 @@ window.TIMING = Object.freeze({
     "a-hours": 455,
     "a-hours-end": 473,
     "a-ask": 486,
+    "a-asker": 529,
     "a-q1": 551,
     "a-q2": 585
   },

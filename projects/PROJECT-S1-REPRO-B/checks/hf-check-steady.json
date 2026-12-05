@@ -22,6 +22,129 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 14,
+      "samples": [
+        0.833,
+        3.167,
+        4.267,
+        5.433,
+        6.567
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/index.motion.json",
+      "samples": 281
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.833,
+        3.167,
+        4.267,
+        5.433,
+        6.567
+      ],
+      "checked": 8,
+      "passed": 8
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 112
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-00-at-0.8s.png",
+        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-01-at-3.2s.png",
+        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-02-at-4.3s.png",
+        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-03-at-5.4s.png",
+        ".hyperframes/artifacts/snapshots/e0c8e4cc-166b-44db-b483-9149c5f6638f/frame-04-at-6.6s.png"
+      ],
+      "times": [
+        0.833,
+        3.167,
+        4.267,
+        5.433,
+        6.567
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "7e71af93-20a9-4dfe-a79b-eb9dc1f137ff",
+      "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/7e71af93-20a9-4dfe-a79b-eb9dc1f137ff.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
       "infoCount": 1,
       "findings": [
         {
@@ -70,11 +193,11 @@
       ],
       "duration": 14,
       "samples": [
-        0.833,
-        3.167,
-        4.267,
-        6.567,
-        7.567
+        7.567,
+        8.567,
+        9.233,
+        9.533,
+        10.067
       ],
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
@@ -105,14 +228,14 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        0.833,
-        3.167,
-        4.267,
-        6.567,
-        7.567
+        7.567,
+        8.567,
+        9.233,
+        9.533,
+        10.067
       ],
-      "checked": 9,
-      "passed": 9
+      "checked": 17,
+      "passed": 17
     },
     "craft": {
       "ok": true,
@@ -138,30 +261,32 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/694bce68-1b84-4e4c-822c-3dcd855204b3/frame-00-at-0.8s.png",
-        ".hyperframes/artifacts/snapshots/694bce68-1b84-4e4c-822c-3dcd855204b3/frame-01-at-3.2s.png",
-        ".hyperframes/artifacts/snapshots/694bce68-1b84-4e4c-822c-3dcd855204b3/frame-02-at-4.3s.png",
-        ".hyperframes/artifacts/snapshots/694bce68-1b84-4e4c-822c-3dcd855204b3/frame-03-at-6.6s.png",
-        ".hyperframes/artifacts/snapshots/694bce68-1b84-4e4c-822c-3dcd855204b3/frame-04-at-7.6s.png"
+        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-00-at-7.6s.png",
+        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-01-at-8.6s.png",
+        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-02-at-9.2s.png",
+        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-03-at-9.5s.png",
+        ".hyperframes/artifacts/snapshots/424e6891-421c-420e-9e03-f0cb91d6a401/frame-04-at-10.1s.png"
       ],
       "times": [
-        0.833,
-        3.167,
-        4.267,
-        6.567,
-        7.567
+        7.567,
+        8.567,
+        9.233,
+        9.533,
+        10.067
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "775d4284-4127-4e29-917a-4518af6f60d4",
-      "revision": "d86ec8bf-30c6-41a2-acea-8518ab8f520d",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/775d4284-4127-4e29-917a-4518af6f60d4.json",
+      "id": "1add4f9e-7abf-46a4-9701-68d723436480",
+      "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/1add4f9e-7abf-46a4-9701-68d723436480.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
     }
   },
   {
@@ -191,10 +316,6 @@
       "findings": [],
       "duration": 14,
       "samples": [
-        8.567,
-        9.233,
-        9.533,
-        10.067,
         13.967
       ],
       "transitionSamples": [],
@@ -226,14 +347,10 @@
       "findings": [],
       "enabled": true,
       "samples": [
-        8.567,
-        9.233,
-        9.533,
-        10.067,
         13.967
       ],
-      "checked": 18,
-      "passed": 18
+      "checked": 4,
+      "passed": 4
     },
     "craft": {
       "ok": true,
@@ -259,30 +376,24 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/dbf53718-ce81-4c18-836a-361178eb487f/frame-00-at-8.6s.png",
-        ".hyperframes/artifacts/snapshots/dbf53718-ce81-4c18-836a-361178eb487f/frame-01-at-9.2s.png",
-        ".hyperframes/artifacts/snapshots/dbf53718-ce81-4c18-836a-361178eb487f/frame-02-at-9.5s.png",
-        ".hyperframes/artifacts/snapshots/dbf53718-ce81-4c18-836a-361178eb487f/frame-03-at-10.1s.png",
-        ".hyperframes/artifacts/snapshots/dbf53718-ce81-4c18-836a-361178eb487f/frame-04-at-14.0s.png"
+        ".hyperframes/artifacts/snapshots/d09ec876-d018-41db-8359-3cbf83cb7416/frame-00-at-14.0s.png"
       ],
       "times": [
-        8.567,
-        9.233,
-        9.533,
-        10.067,
         13.967
       ],
       "findingFiles": []
     },
     "saved": {
-      "id": "08cb1a9d-a56c-455b-861b-ddf489e62bfd",
-      "revision": "d86ec8bf-30c6-41a2-acea-8518ab8f520d",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/08cb1a9d-a56c-455b-861b-ddf489e62bfd.json",
+      "id": "f0f3db32-e25e-47cf-9bf7-aacafa19622b",
+      "revision": "b36a611e-5eab-426d-afa3-375b15411cc8",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-B/composition/.hyperframes/artifacts/checks/f0f3db32-e25e-47cf-9bf7-aacafa19622b.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-05T16:45:22.928Z"
     }
   }
 ]

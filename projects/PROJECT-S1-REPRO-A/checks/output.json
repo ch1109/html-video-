@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-002541-b3f1",
+  "runId": "RUN-20261206-004620-82c8",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-A/checks/output.json"
   ],
@@ -85,17 +85,17 @@
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 373,
-        "endFrame": 402,
-        "sec": 1.0
+        "startFrame": 207,
+        "endFrame": 246,
+        "sec": 1.333
       },
       "detail": "最长画面静止段（排除颗粒）；> 2.5s 需确认是否有意落版"
     }
   ],
   "metrics": {
-    "sha256": "571fd62645f3b784d1c8d67fb17f360cdf619d1eede2772e08a0dee391e6310f",
+    "sha256": "472cbdce94808fe35eddba557ff00ad0806adeb1340fe52790075caf239e6304",
     "frames": 646,
-    "durationMs": 1414
+    "durationMs": 1429
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

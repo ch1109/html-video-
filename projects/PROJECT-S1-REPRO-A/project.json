@@ -109,6 +109,22 @@
         "log": "checks/render-v002.log"
       },
       "changes": "A 段 v2：锚点对齐原片节奏、人物卡延后、X 后即甩、问号放大",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "472cbdce94808fe35eddba557ff00ad0806adeb1340fe52790075caf239e6304",
+      "compositionFingerprint": "sha256:017228777701f1d23fd25eb8c87bd7cb59a7aebf62559cc07795fd0ca34d5d3d",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 10.5,
+        "wallSec": 11.62,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "A 段 v3：人物卡在「他创业后」甩出、提问者在「问得很细」入画、问句气泡放大到 tag 档",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -158,6 +174,32 @@
       "status": "rendered",
       "at": "2026-12-06T00:25:41",
       "runId": "RUN-20261206-002541-2641"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T00:45:20",
+      "runId": "RUN-20261206-004520-0709",
+      "note": "对照 v002：两处转场晚于原片约 1 s；问句气泡字号约为原片 0.6 倍"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T00:45:20",
+      "runId": "RUN-20261206-004520-c2e2"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T00:46:09",
+      "runId": "RUN-20261206-004609-0040"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T00:46:09",
+      "runId": "RUN-20261206-004609-43b7"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T00:46:20",
+      "runId": "RUN-20261206-004620-123f"
     }
   ]
 }

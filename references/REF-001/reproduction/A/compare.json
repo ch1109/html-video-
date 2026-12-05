@@ -1,0 +1,434 @@
+{
+  "segment": "A",
+  "inputs": {
+    "refSha256": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "reproSha256": "472cbdce94808fe35eddba557ff00ad0806adeb1340fe52790075caf239e6304"
+  },
+  "ref": {
+    "rangeSec": [
+      0.0,
+      20.957
+    ],
+    "durationSec": 20.957
+  },
+  "repro": {
+    "path": "projects/PROJECT-S1-REPRO-A/exports/v003.mp4",
+    "version": "v003",
+    "durationSec": 21.533
+  },
+  "timeScale": 1.0275,
+  "pairTolSec": 0.5,
+  "events": {
+    "pairs": [
+      {
+        "ref": 0.0,
+        "repro": 0.033,
+        "deltaFrames": 1,
+        "refWhat": [
+          "cut",
+          "change r3c2,r3c3"
+        ],
+        "reproWhat": [
+          "change r2c1,r2c2,r3c1,r3c2",
+          "appear r0c1,r0c2,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3",
+          "change r0c0,r0c3,r1c0,r2c0,r2c1,r2c2",
+          "appear r1c1,r1c2",
+          "change r2c1,r2c2,r3c1,r3c2"
+        ]
+      },
+      {
+        "ref": 5.449863922889726,
+        "repro": 5.533,
+        "deltaFrames": 2,
+        "refWhat": [
+          "disappear r0c1,r0c3,r1c1,r1c2,r1c3,r2c1,r2c3"
+        ],
+        "reproWhat": [
+          "change r0c0,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2"
+        ]
+      },
+      {
+        "ref": 8.220005916877415,
+        "repro": 8.266,
+        "deltaFrames": 1,
+        "refWhat": [
+          "appear r0c3,r1c1,r1c3,r2c1,r2c2,r3c2"
+        ],
+        "reproWhat": [
+          "change r2c1,r2c2,r3c1,r3c2",
+          "change r1c2",
+          "cut"
+        ]
+      },
+      {
+        "ref": 10.990147910865103,
+        "repro": 10.8,
+        "deltaFrames": -6,
+        "refWhat": [
+          "change r1c2,r2c2,r2c3,r3c1,r3c2,r3c3",
+          "disappear r2c1"
+        ],
+        "reproWhat": [
+          "disappear r2c1",
+          "change r2c2,r3c1,r3c2",
+          "appear r2c1",
+          "change r2c2"
+        ]
+      },
+      {
+        "ref": 12.776971697046333,
+        "repro": 12.366,
+        "deltaFrames": -12,
+        "refWhat": [
+          "appear r2c1,r2c2"
+        ],
+        "reproWhat": [
+          "disappear r2c1,r2c2",
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "ref": 13.268117050579757,
+        "repro": 13.366,
+        "deltaFrames": 3,
+        "refWhat": [
+          "disappear r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r2c3",
+          "change r0c0,r2c0,r2c1,r3c2",
+          "disappear r3c1",
+          "cut"
+        ],
+        "reproWhat": [
+          "disappear r0c0,r0c1,r0c2,r0c3,r1c0,r2c0,r2c1,r3c0,r3c2,r3c3",
+          "change r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2",
+          "appear r1c0,r2c1,r3c0",
+          "disappear r2c1,r2c2",
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "ref": 15.859473915875363,
+        "repro": 16.133,
+        "deltaFrames": 8,
+        "refWhat": [
+          "disappear r1c3,r2c3,r3c3"
+        ],
+        "reproWhat": [
+          "appear r2c1,r2c2",
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "ref": 17.33393747721525,
+        "repro": 16.966,
+        "deltaFrames": -11,
+        "refWhat": [
+          "disappear r0c1,r0c2,r0c3",
+          "disappear r2c1,r3c1,r3c2,r3c3",
+          "appear r2c1"
+        ],
+        "reproWhat": [
+          "change r2c1",
+          "cut",
+          "appear r1c2,r2c2,r2c3,r3c3",
+          "change r1c3,r2c1,r2c2,r3c1,r3c2",
+          "appear r3c0"
+        ]
+      },
+      {
+        "ref": 19.388938956434604,
+        "repro": 19.433,
+        "deltaFrames": 1,
+        "refWhat": [
+          "appear r2c1"
+        ],
+        "reproWhat": [
+          "appear r2c2",
+          "change r2c0,r2c1,r3c1,r3c2"
+        ]
+      }
+    ],
+    "unpairedRef": [
+      0.5363553860762513,
+      4.2435780545879656,
+      8.086430820728157,
+      9.559866881328434,
+      14.33980032199265,
+      21.130552710073005
+    ],
+    "unpairedRepro": [
+      1.133,
+      2.166,
+      3.666,
+      4.8,
+      6.833,
+      8.933,
+      15.133,
+      18.3,
+      20.5
+    ],
+    "continuousRef": [
+      {
+        "start": 1.027500739609677,
+        "end": 10.766152749630194,
+        "what": [
+          "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3"
+        ]
+      },
+      {
+        "start": 14.33980032199265,
+        "end": 21.62169806360643,
+        "what": [
+          "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3",
+          "appear r3c1"
+        ]
+      }
+    ],
+    "continuousRepro": []
+  },
+  "rhythm": {
+    "ref": {
+      "windows": 17,
+      "windowsPerSec": 0.811,
+      "holdMedianSec": 0.61,
+      "holdLongestSec": 1.13
+    },
+    "repro": {
+      "windows": 18,
+      "windowsPerSec": 0.836,
+      "holdMedianSec": 0.97,
+      "holdLongestSec": 1.57
+    }
+  },
+  "look": {
+    "ok": true,
+    "start": 0,
+    "end": 20.957,
+    "reference": {
+      "frames": 42,
+      "luma": 158,
+      "contrast": 55.3,
+      "saturation": 0.137,
+      "bw_share": 0,
+      "warmth": -21.4
+    },
+    "other": {
+      "frames": 42,
+      "luma": 164.8,
+      "contrast": 51.8,
+      "saturation": 0.11,
+      "bw_share": 0.02,
+      "warmth": -21.2
+    },
+    "luma_ratio": 1.04,
+    "contrast_ratio": 0.94,
+    "saturation_ratio": 0.8,
+    "bw_share_diff": 0.02,
+    "warmth_diff": 0.2,
+    "same_look": true
+  },
+  "curves": [
+    {
+      "name": "钴蓝方块滑入（GEN-007）",
+      "spec": {
+        "name": "钴蓝方块滑入（GEN-007）",
+        "ref": {
+          "from": 8.35,
+          "to": 9.3,
+          "roi": [
+            100,
+            190,
+            444,
+            380
+          ]
+        },
+        "repro": {
+          "from": 8.98,
+          "roi": [
+            200,
+            400,
+            880,
+            730
+          ]
+        }
+      },
+      "rows": [
+        {
+          "prop": "x",
+          "frames": "13 → 23",
+          "ease": "power1.out → back.out(0.8)",
+          "overshoot": "0 → 12.5",
+          "sameFamily": false,
+          "rmse": 0.202
+        },
+        {
+          "prop": "w",
+          "frames": "20 → 8",
+          "ease": "back.out(1.0) → none",
+          "overshoot": "4.6 → 0",
+          "sameFamily": false,
+          "rmse": 0.297
+        },
+        {
+          "prop": "ink",
+          "frames": "19 → 8",
+          "ease": "back.out(0.7) → none",
+          "overshoot": "3.3 → 0",
+          "sameFamily": false,
+          "rmse": 0.276
+        }
+      ],
+      "reference": [
+        {
+          "prop": "x",
+          "from": 528.3,
+          "to": 310,
+          "start_s": 8.393,
+          "duration_s": 0.565,
+          "frames": 13,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "power1.out",
+          "rmse": 0.033,
+          "next": [
+            "sine.out 0.042",
+            "power2.out 0.107"
+          ]
+        },
+        {
+          "prop": "w",
+          "from": 31.5,
+          "to": 395.9,
+          "start_s": 8.393,
+          "duration_s": 0.87,
+          "frames": 20,
+          "overshoot_pct": 4.6,
+          "anticipation_pct": 0,
+          "ease": "back.out(1.0)",
+          "rmse": 0.022,
+          "next": [
+            "back.out(0.9) 0.022",
+            "back.out(1.1) 0.026"
+          ]
+        },
+        {
+          "prop": "ink",
+          "from": 7.4,
+          "to": 124.3,
+          "start_s": 8.393,
+          "duration_s": 0.826,
+          "frames": 19,
+          "overshoot_pct": 3.3,
+          "anticipation_pct": 0,
+          "ease": "back.out(0.7)",
+          "rmse": 0.025,
+          "next": [
+            "back.out(0.6) 0.026",
+            "back.out(0.8) 0.027"
+          ]
+        }
+      ],
+      "repro": [
+        {
+          "prop": "x",
+          "from": 1021.3,
+          "to": 641.8,
+          "start_s": 9.013,
+          "duration_s": 0.767,
+          "frames": 23,
+          "overshoot_pct": 12.5,
+          "anticipation_pct": 0,
+          "ease": "back.out(0.8)",
+          "rmse": 0.073,
+          "next": [
+            "back.out(0.7) 0.074",
+            "back.out(0.9) 0.074"
+          ]
+        },
+        {
+          "prop": "w",
+          "from": 117.3,
+          "to": 689.3,
+          "start_s": 9.013,
+          "duration_s": 0.267,
+          "frames": 8,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "none",
+          "rmse": 0.064,
+          "next": [
+            "sine.out 0.079",
+            "sine.inOut 0.096"
+          ]
+        },
+        {
+          "prop": "ink",
+          "from": 15.4,
+          "to": 109.4,
+          "start_s": 9.013,
+          "duration_s": 0.267,
+          "frames": 8,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "none",
+          "rmse": 0.07,
+          "next": [
+            "sine.out 0.073",
+            "sine.inOut 0.099"
+          ]
+        },
+        {
+          "prop": "w",
+          "from": 685.7,
+          "to": 861.7,
+          "start_s": 9.613,
+          "duration_s": 0.167,
+          "frames": 5,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "expo.out",
+          "rmse": 0.048,
+          "next": [
+            "elastic.out(1,0.2) 0.048",
+            "power4.out 0.07"
+          ]
+        },
+        {
+          "prop": "ink",
+          "from": 109.1,
+          "to": 101.5,
+          "start_s": 9.613,
+          "duration_s": 0.3,
+          "frames": 9,
+          "overshoot_pct": 0,
+          "anticipation_pct": 195,
+          "ease": "power4.in",
+          "rmse": 0.837,
+          "next": [
+            "power3.in 0.847",
+            "power2.in 0.871"
+          ]
+        },
+        {
+          "prop": "h",
+          "from": 645.3,
+          "to": 685.7,
+          "start_s": 9.68,
+          "duration_s": 0.233,
+          "frames": 7,
+          "overshoot_pct": 0,
+          "anticipation_pct": 0,
+          "ease": "power2.out",
+          "rmse": 0.062,
+          "next": [
+            "power1.out 0.07",
+            "circ.out 0.081"
+          ]
+        }
+      ]
+    }
+  ],
+  "local": {
+    "sideBySide": "local/side-by-side.mp4",
+    "pairs": "local/pairs.png"
+  }
+}

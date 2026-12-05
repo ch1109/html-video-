@@ -126,8 +126,8 @@
             "text": "周"
           },
           "startFrame": 67,
-          "endFrameExclusive": 207,
-          "scriptText": "周远，游戏公司创始人，曾在大厂负责国际化出海。他创业后，"
+          "endFrameExclusive": 181,
+          "scriptText": "周远，游戏公司创始人，曾在大厂负责国际化出海。"
         },
         {
           "shotId": "S003",
@@ -145,11 +145,11 @@
                 }
               ],
               "anchor": {
-                "token": 37,
+                "token": 33,
                 "edge": "start",
-                "text": "老"
+                "text": "他"
               },
-              "frame": 207
+              "frame": 181
             },
             {
               "name": "a-refuse",
@@ -171,13 +171,13 @@
             }
           ],
           "startAnchor": {
-            "token": 37,
+            "token": 33,
             "edge": "start",
-            "text": "老"
+            "text": "他"
           },
-          "startFrame": 207,
+          "startFrame": 181,
           "endFrameExclusive": 270,
-          "scriptText": "老东家想挖他回去，他拒绝了。"
+          "scriptText": "他创业后，老东家想挖他回去，他拒绝了。"
         },
         {
           "shotId": "S004",
@@ -317,8 +317,8 @@
             "text": "约"
           },
           "startFrame": 417,
-          "endFrameExclusive": 551,
-          "scriptText": "约他吃饭。饭吃了两个多小时，基本是创始人在问，问得很细："
+          "endFrameExclusive": 529,
+          "scriptText": "约他吃饭。饭吃了两个多小时，基本是创始人在问，"
         },
         {
           "shotId": "S007",
@@ -326,6 +326,15 @@
           "visualMethod": "人物 + 引语气泡（原片 17.4–21.0 s）",
           "displayText": "为什么做AI游戏？｜思考路径是什么？",
           "cues": [
+            {
+              "name": "a-asker",
+              "anchor": {
+                "token": 95,
+                "edge": "start",
+                "text": "问"
+              },
+              "frame": 529
+            },
             {
               "name": "a-q1",
               "verify": [
@@ -360,13 +369,13 @@
             }
           ],
           "startAnchor": {
-            "token": 99,
+            "token": 95,
             "edge": "start",
-            "text": "为"
+            "text": "问"
           },
-          "startFrame": 551,
+          "startFrame": 529,
           "endFrameExclusive": 646,
-          "scriptText": "为什么做AI游戏？思考路径是什么？"
+          "scriptText": "问得很细：为什么做AI游戏？思考路径是什么？"
         }
       ]
     }

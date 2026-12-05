@@ -124,12 +124,12 @@
   border-bottom-width: 3px;
 }
 
-/* ---------- 气泡（引语、问句） ---------- */
+/* ---------- 气泡（引语、问句）：原片问句气泡字高约 64 px（复刻 A 段对照 19.4 s），用 tag 档 ---------- */
 .k-bubble {
   position: absolute;
   background: var(--color-white);
   color: var(--color-ink);
-  font-size: var(--fs-node);
+  font-size: var(--fs-tag);
   font-weight: 900;
   line-height: var(--lh-tight);
   padding: var(--space-2) var(--space-3);

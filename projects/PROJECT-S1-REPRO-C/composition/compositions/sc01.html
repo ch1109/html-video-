@@ -55,7 +55,7 @@
     }
     #c-company {
       left: 110px;
-      top: 590px;
+      top: 540px;
     }
     /* S003 人才外溢 */
     #c-path {
@@ -151,8 +151,8 @@
           <div class="k-dots"></div>
           <div id="c-person1" class="k-abs" style="inset: 0"></div>
         </div>
-        <div id="c-name" class="k-lbl-xl">陈默</div>
-        <div id="c-company" class="k-lbl">声屿科技</div>
+        <div id="c-name" class="k-lbl">陈默</div>
+        <div id="c-company" class="k-tag">声屿科技</div>
       </div>
 
       <!-- S003 人才外溢 -->
@@ -160,7 +160,7 @@
         <svg id="c-path" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
           <path id="c-path-line" d="M72 1232 H600 V622 H668" fill="none" stroke-width="10" />
         </svg>
-        <div id="c-talent" class="k-lbl">人才外溢</div>
+        <div id="c-talent" class="k-tag">人才外溢</div>
         <div class="c-walker" id="c-w1" style="left: 150px"></div>
         <div class="c-walker" id="c-w2" style="left: 290px"></div>
         <div class="c-walker" id="c-w3" style="left: 430px"></div>
@@ -175,8 +175,8 @@
         </svg>
         <div id="c-workers" class="k-abs" style="inset: 0"></div>
         <div id="c-clock" class="k-abs"></div>
-        <div id="c-chaos" class="k-lbl">方向一度混乱</div>
-        <div id="c-loop-label" class="k-lbl">反馈链路过长</div>
+        <div id="c-chaos" class="k-tag">方向一度混乱</div>
+        <div id="c-loop-label" class="k-tag">反馈链路过长</div>
       </div>
 
       <!-- S006–S007 增长来源：芯片（第一条）→ 缩到左上，人物卡（第二条） -->
@@ -184,16 +184,16 @@
         <div id="c-chip-group" class="k-abs">
           <div id="c-chip-base" class="k-abs"></div>
           <div id="c-chip" class="k-abs"></div>
-          <div id="c-model" class="k-lbl">1 自研模型</div>
+          <div id="c-model" class="k-tag">1 自研模型</div>
         </div>
         <div id="c-card2" class="k-abs">
           <div class="k-dots"></div>
           <div id="c-person2" class="k-abs" style="inset: 0"></div>
         </div>
-        <div id="c-zhao" class="k-lbl">2 赵启</div>
+        <div id="c-zhao" class="k-tag">2 赵启</div>
         <svg id="c-arrow" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <path id="c-arrow-line" d="M540 760 L640 650" fill="none" stroke-width="10" />
-          <path id="c-arrow-head" d="M600 646 L644 646 L644 690" fill="none" stroke-width="10" />
+          <path id="c-arrow-line" d="M440 720 L640 560" fill="none" stroke-width="12" />
+          <path id="c-arrow-head" d="M586 556 L644 556 L644 612" fill="none" stroke-width="12" />
         </svg>
       </div>
 
@@ -222,7 +222,7 @@
         DEST.forEach((name, i) => {
           const y0 = 318 + i * 21;
           const y1 = 46 + i * 92;
-          g += `<path d="M260 ${y0} C450 ${y0} 450 ${y1} 640 ${y1}" fill="none" stroke="${P.cobalt}" stroke-width="18"/>`;
+          g += `<path d="M260 ${y0} C450 ${y0} 450 ${y1} 640 ${y1}" fill="none" stroke="${P.cobalt}" stroke-width="30"/>`;
           g += `<rect x="640" y="${y1 - 30}" width="230" height="60" fill="${P.white}" stroke="${P.steel}" stroke-width="3"/>`;
         });
         put("c-graph-svg", `<svg class="k-svg" width="1000" height="820" viewBox="0 0 1000 820">${g}</svg>`);
@@ -313,7 +313,9 @@
         reveal(tl, $("c-chaos"), cue("c-chaos"));
 
         // ---------- S005 业务摇摆：指南针上移出画，人群逐个出现；回路在人群间描出，箭头指向挂钟 ----------
-        tl.to("#c-compass", { y: -900, duration: D.exit, ease: E.exit }, at("c-crowd"));
+        // 缩后落在标签下方 (80,350)，约 250 px，与人群第一排（y ≥ 650）不重叠
+        tl.to("#c-compass", { x: -40, y: -30, scale: 0.6, transformOrigin: "0 0", duration: D.swap, ease: "power2.inOut" }, at("c-crowd"));
+        tl.to("#c-compass", { y: -900, duration: D.exit, ease: E.exit }, at("c-loop") - 0.2);
         show(tl, "#c-workers", at("c-crowd"));
         tl.fromTo("#c-workers .c-worker", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: E.enter, stagger: 0.07 }, at("c-crowd") + 0.1);
         show(tl, "#c-loop", at("c-loop"));
@@ -340,8 +342,8 @@
         show(tl, "#c-zhao", cue("c-zhao"));
         reveal(tl, $("c-zhao"), cue("c-zhao"));
         show(tl, "#c-arrow", at("c-arrow"));
-        draw(tl, $("c-arrow-line"), at("c-arrow"), 0.3, E.enter);
-        draw(tl, $("c-arrow-head"), at("c-arrow") + 0.25, 0.12, E.enter);
+        draw(tl, $("c-arrow-line"), at("c-arrow"), 0.35, E.enter);
+        draw(tl, $("c-arrow-head"), at("c-arrow") + 0.3, 0.12, E.enter);
 
         window.__timelines["sc01"] = tl;
       }

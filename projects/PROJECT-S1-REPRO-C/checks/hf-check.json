@@ -20,7 +20,7 @@
   "layout": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 2,
+    "warningCount": 1,
     "infoCount": 20,
     "findings": [
       {
@@ -73,37 +73,6 @@
           2.367,
           2.37,
           2.423
-        ]
-      },
-      {
-        "code": "rotation_pivot_drift",
-        "severity": "warning",
-        "time": 15.717,
-        "selector": "#c-cp-needle",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 190,
-          "y": -1436,
-          "width": 280,
-          "height": 280
-        },
-        "rect": {
-          "left": 190,
-          "top": -1436,
-          "right": 470,
-          "bottom": -1156,
-          "width": 280,
-          "height": 280
-        },
-        "message": "Rotating element's bounding-box center drifts 2185px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
-        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
-        "firstSeen": 15.717,
-        "lastSeen": 15.717,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          15.717
         ]
       },
       {
@@ -1165,10 +1134,10 @@
       11.567,
       11.617,
       11.667,
-      11.767,
       11.834,
-      11.867,
-      12.05,
+      11.852,
+      12.037,
+      12.135,
       12.233,
       12.33,
       12.427,
@@ -1235,14 +1204,14 @@
       21.717,
       21.792,
       21.867,
-      21.992,
-      22.117,
-      22.142,
+      22.017,
       22.167,
-      22.202,
-      22.237,
+      22.192,
+      22.217,
+      22.252,
+      22.287,
       22.352,
-      22.502,
+      22.527,
       22.767,
       23.217,
       23.667
@@ -1361,9 +1330,9 @@
       11.567,
       11.617,
       11.667,
-      11.767,
-      11.867,
-      12.05,
+      11.852,
+      12.037,
+      12.135,
       12.233,
       12.33,
       12.427,
@@ -1425,20 +1394,20 @@
       21.717,
       21.792,
       21.867,
-      21.992,
-      22.117,
-      22.142,
+      22.017,
       22.167,
-      22.202,
-      22.237,
-      22.502,
+      22.192,
+      22.217,
+      22.252,
+      22.287,
+      22.527,
       22.767,
       23.217,
       23.667
     ],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
-    "totalIssueCount": 22,
+    "totalIssueCount": 21,
     "truncated": false,
     "faceCheck": {
       "ran": true,
@@ -2317,11 +2286,11 @@
   "snapshots": {
     "enabled": true,
     "files": [
-      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-00-at-0.0s.png",
-      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-01-at-4.0s.png",
-      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-02-at-8.4s.png",
-      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-03-at-15.8s.png",
-      ".hyperframes/artifacts/snapshots/3265ce33-afde-4685-b8f7-0df97466ba5d/frame-04-at-23.7s.png"
+      ".hyperframes/artifacts/snapshots/33043c41-ce0d-4582-96fc-481b32e831d2/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/33043c41-ce0d-4582-96fc-481b32e831d2/frame-01-at-4.0s.png",
+      ".hyperframes/artifacts/snapshots/33043c41-ce0d-4582-96fc-481b32e831d2/frame-02-at-8.4s.png",
+      ".hyperframes/artifacts/snapshots/33043c41-ce0d-4582-96fc-481b32e831d2/frame-03-at-15.8s.png",
+      ".hyperframes/artifacts/snapshots/33043c41-ce0d-4582-96fc-481b32e831d2/frame-04-at-23.7s.png"
     ],
     "times": [
       0,
@@ -2333,13 +2302,15 @@
     "findingFiles": []
   },
   "saved": {
-    "id": "18ed6ba1-cfc0-4456-a17e-5b7ec672734d",
-    "revision": "98d46948-a872-459f-a332-3029d9de3729",
-    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/18ed6ba1-cfc0-4456-a17e-5b7ec672734d.json",
+    "id": "deafe86a-c62d-4187-aa77-1e8e5c83d3ac",
+    "revision": "7bbadfc0-31dd-495e-b309-c17915e6de56",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S1-REPRO-C/composition/.hyperframes/artifacts/checks/deafe86a-c62d-4187-aa77-1e8e5c83d3ac.json",
     "attribution": "recorded-revision"
   },
   "_meta": {
     "version": "0.10.15",
-    "updateAvailable": false
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-05T16:45:22.928Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-003954-19df",
+  "runId": "RUN-20261206-005334-54cf",
   "artifacts": [
     "projects/PROJECT-S1-REPRO-C/checks/output.json"
   ],
@@ -88,9 +88,9 @@
     }
   ],
   "metrics": {
-    "sha256": "a5d1beae8ff37542eb9123fae1286b45e458010ac33a11522df54edb85cf83b4",
+    "sha256": "9e00a6cde445a1e4ef5394ad6eba241d8d1f382bd9017133aa6d3472227b82b3",
     "frames": 711,
-    "durationMs": 1464
+    "durationMs": 1470
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }
