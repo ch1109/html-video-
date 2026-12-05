@@ -90,7 +90,7 @@
           {
             "code": "TOKEN_COLOR_OUTSIDE_PALETTE",
             "location": "<workdir>/color/composition/compositions/sc01.html",
-            "line": 122,
+            "line": 127,
             "message": "#00ff66 违反 TOKENS-S0-SMOKE@0.0.2 Token 约束"
           }
         ]
@@ -137,7 +137,7 @@
         "issues": [
           {
             "code": "text_box_overflow",
-            "location": "#sc01-tag-fund @ 8.083s",
+            "location": "#sc01-tag-fund @ 8.017s",
             "line": null,
             "message": "Text extends outside its nearest visual/container box."
           }
@@ -181,7 +181,7 @@
         "issues": [
           {
             "code": "PLATFORM_SAFE_ZONE",
-            "location": "#sc01-tag-fund @ 8.083s",
+            "location": "#sc01-tag-fund @ 8.017s",
             "line": null,
             "message": "<div> \"专项资金\" is outside the safe area: TikTok (left edge)."
           }
@@ -293,19 +293,19 @@
           },
           {
             "code": "http_error",
-            "location": "[data-composition-id] @ 0.55s",
+            "location": "[data-composition-id] @ 0.65s",
             "line": null,
             "message": "404 loading assets/voice-tts.wav"
           },
           {
             "code": "http_error",
-            "location": "[data-composition-id] @ 0.5s",
+            "location": "[data-composition-id] @ 0.624s",
             "line": null,
             "message": "404 loading assets/voice-tts.wav"
           },
           {
             "code": "http_error",
-            "location": "[data-composition-id] @ 1.375s",
+            "location": "[data-composition-id] @ 1.122s",
             "line": null,
             "message": "404 loading assets/voice-tts.wav"
           }
