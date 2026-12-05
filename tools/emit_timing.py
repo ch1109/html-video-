@@ -11,7 +11,12 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import logging
 from pathlib import Path
+
+import jieba
+
+jieba.setLogLevel(logging.WARNING)
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -21,16 +26,75 @@ BREAKS = set("，。！？；,.!?;")
 HEADER = "/* 自动生成：tools/emit_timing.py ← plan/storyboard.json + plan/audio-timestamps.json。禁止手改。 */\n"
 
 
-def caption_groups(ts: dict, offset: int) -> list[dict]:
-    groups, cur = [], []
+def max_caption_chars(tokens: dict, padding: int = 48) -> int:
+    """字幕带可容纳的单行最大字数 = (带宽 − 内边距) ÷ 字幕字号（中文等宽近似）。"""
+    sa, w = tokens["safeArea"], tokens["canvas"]["width"]
+    cb = sa.get("captionBand", {})
+    width = w - cb.get("left", sa["left"]) - cb.get("right", sa["right"]) - padding
+    return max(1, int(width // tokens["typography"]["scale"]["caption"]))
+
+
+def _word_breaks(group: list[dict]) -> set[int]:
+    """可断点：既是 jieba 词边界又是 token 边界的 token 下标（中文断句按语义，editing-grammar §3）。"""
+    text = "".join(t["text"] for t in group)
+    ends, pos = set(), 0
+    for w in jieba.cut(text, HMM=False):
+        pos += len(w)
+        ends.add(pos)
+    out, pos = set(), 0
+    for i, t in enumerate(group):
+        pos += len(t["text"])
+        if pos in ends:
+            out.add(i + 1)
+    return out
+
+
+def _chunks(group: list[dict], max_chars: int | None) -> list[list[dict]]:
+    lens = [len(t["text"]) for t in group]
+    total = sum(lens)
+    if not max_chars or total <= max_chars:
+        return [group]
+    breaks = _word_breaks(group)
+    out, start = [], 0
+    while start < len(group):
+        remain = sum(lens[start:])
+        if remain <= max_chars:
+            out.append(group[start:])
+            break
+        parts = -(-remain // max_chars)
+        ideal = remain / parts
+        best, acc = None, 0
+        for j in range(start, len(group)):
+            acc += lens[j]
+            if acc > max_chars:
+                break
+            if (j + 1) in breaks and (best is None or abs(acc - ideal) < abs(best[1] - ideal)):
+                best = (j + 1, acc)
+        if best is None:  # 单个词超过上限：退化为按字数截断
+            acc, j = 0, start
+            while j < len(group) and acc + lens[j] <= max_chars:
+                acc += lens[j]
+                j += 1
+            best = (max(j, start + 1), acc)
+        out.append(group[start:best[0]])
+        start = best[0]
+    return out
+
+
+def caption_groups(ts: dict, offset: int, max_chars: int | None = None) -> list[dict]:
+    sentences, cur = [], []
     toks = ts["tokens"]
     for i, t in enumerate(toks):
         cur.append(t)
         if any(ch in BREAKS for ch in t.get("punct", "")) or i == len(toks) - 1:
-            text = "".join(x.get("lead", "") * (k == 0) + x["text"] + x.get("punct", "") for k, x in enumerate(cur))
-            groups.append({"text": text.rstrip("".join(BREAKS)), "startFrame": cur[0]["startFrame"] + offset,
-                           "lastEnd": cur[-1]["endFrameExclusive"] + offset})
+            sentences.append(cur)
             cur = []
+    groups = []
+    for sent in sentences:
+        for chunk in _chunks(sent, max_chars):
+            text = "".join(x.get("lead", "") * (k == 0) + x["text"] + x.get("punct", "") for k, x in enumerate(chunk))
+            groups.append({"text": text.rstrip("".join(BREAKS)), "startFrame": chunk[0]["startFrame"] + offset,
+                           "lastEnd": chunk[-1]["endFrameExclusive"] + offset})
     for i, g in enumerate(groups):
         g["endFrameExclusive"] = groups[i + 1]["startFrame"] if i + 1 < len(groups) else g["lastEnd"]
         del g["lastEnd"]
@@ -74,7 +138,7 @@ def validate(sb: dict, ts: dict) -> list[dict]:
     return issues
 
 
-def build_timing(sb: dict, ts: dict) -> dict:
+def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
     offset = sb.get("audioOffsetFrames", 0)
     shots = _shots(sb)
     return {
@@ -85,10 +149,26 @@ def build_timing(sb: dict, ts: dict) -> dict:
                    for sc in sb["scenes"]},
         "shots": {sh["shotId"]: [sh["startFrame"], sh["endFrameExclusive"]] for sh in shots},
         "cues": {c["name"]: c["frame"] for sh in shots for c in sh.get("cues", [])},
-        "captions": caption_groups(ts, offset),
+        "captions": caption_groups(ts, offset, max_chars),
+        "captionMaxChars": max_chars,
         "tokens": [{"text": t["text"], "startFrame": t["startFrame"] + offset,
                     "endFrameExclusive": t["endFrameExclusive"] + offset} for t in ts["tokens"]],
     }
+
+
+def build_motion(sb: dict) -> dict:
+    """HyperFrames *.motion.json：cue.verify 的 appearsBy 秒数 = cue 帧 / fps + slack（由对齐结果推导，不手填）。"""
+    fps = sb["fps"]
+    shots = _shots(sb)
+    out = []
+    for sh in shots:
+        for cue in sh.get("cues", []):
+            for v in cue.get("verify", []):
+                if v["kind"] == "appearsBy":
+                    out.append({"kind": "appearsBy", "selector": v["selector"],
+                                "bySec": round(cue["frame"] / fps + v.get("slackSec", 0.5), 3)})
+    out += sb.get("motionAssertions", [])
+    return {"duration": round(shots[-1]["endFrameExclusive"] / fps, 3), "assertions": out}
 
 
 def emit(project: str | Path) -> Result:
@@ -103,9 +183,18 @@ def emit(project: str | Path) -> Result:
         return res
     out = project / "composition" / "timing.js"
     out.parent.mkdir(parents=True, exist_ok=True)
+    tokens_path = project / "style" / "tokens.json"
+    max_chars = None
+    if tokens_path.exists():
+        max_chars = max_caption_chars(json.loads(tokens_path.read_text(encoding="utf-8")))
     out.write_text(HEADER + "window.TIMING = Object.freeze(" +
-                   json.dumps(build_timing(sb, ts), ensure_ascii=False, indent=2) + ");\n", encoding="utf-8")
+                   json.dumps(build_timing(sb, ts, max_chars), ensure_ascii=False, indent=2) + ");\n", encoding="utf-8")
     res.artifacts.append(str(out))
+    motion = build_motion(sb)
+    mpath = project / "composition" / "index.motion.json"
+    if motion["assertions"]:
+        mpath.write_text(json.dumps(motion, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        res.artifacts.append(str(mpath))
     res.nextAction = "composition 中以 TIMING.cues / TIMING.shots 帧值 ÷ fps 安排时间轴"
     return res
 

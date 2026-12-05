@@ -68,3 +68,49 @@ def test_cue_outside_shot():
     bad = sb()
     bad["scenes"][0]["shots"][0]["cues"] = bad["scenes"][0]["shots"][1].pop("cues")
     assert et.validate(bad, TS)[0]["code"] == "CUE_OUTSIDE_SHOT"
+
+
+def test_motion_assertions_from_cues():
+    s = sb()
+    s["scenes"][0]["shots"][1]["cues"][0]["verify"] = [{"kind": "appearsBy", "selector": "#a", "slackSec": 0.5}]
+    s["motionAssertions"] = [{"kind": "before", "a": "#a", "b": "#b"}, {"kind": "keepsMoving", "withinSelector": "#s"}]
+    m = et.build_motion(s)
+    assert m["duration"] == 2.0
+    assert {"kind": "appearsBy", "selector": "#a", "bySec": 1.5} in m["assertions"]
+    assert {"kind": "before", "a": "#a", "b": "#b"} in m["assertions"]
+
+
+def test_emit_writes_motion_sidecar_only_when_declared(tmp_path):
+    (tmp_path / "plan").mkdir()
+    (tmp_path / "composition").mkdir()
+    s = sb()
+    (tmp_path / "plan/storyboard.json").write_text(json.dumps(s))
+    (tmp_path / "plan/audio-timestamps.json").write_text(json.dumps(TS))
+    et.emit(tmp_path)
+    assert not (tmp_path / "composition/index.motion.json").exists()
+    s["motionAssertions"] = [{"kind": "staysInFrame", "selector": "#x"}]
+    (tmp_path / "plan/storyboard.json").write_text(json.dumps(s))
+    et.emit(tmp_path)
+    assert json.loads((tmp_path / "composition/index.motion.json").read_text())["assertions"]
+
+
+def test_long_caption_split_balanced_with_own_timing():
+    toks = [{"text": c, "punct": "", "startFrame": i * 10, "endFrameExclusive": i * 10 + 10}
+            for i, c in enumerate("将获得专项资金和税收优惠")]
+    toks[-1]["punct"] = "。"
+    caps = et.caption_groups({"fps": 30, "tokens": toks}, offset=0, max_chars=11)
+    assert [c["text"] for c in caps] == ["将获得专项资金", "和税收优惠"]  # 不拆开“专项资金”
+    assert caps[1]["startFrame"] == 70 and caps[0]["endFrameExclusive"] == 70
+    assert caps[1]["endFrameExclusive"] == 120
+
+
+def test_max_chars_from_tokens():
+    t = {"canvas": {"width": 1080}, "typography": {"scale": {"caption": 52}},
+         "safeArea": {"left": 120, "right": 192, "captionBand": {"left": 120, "right": 300}}}
+    assert et.max_caption_chars(t, padding=48) == 11
+
+
+def test_split_falls_back_when_word_longer_than_limit():
+    toks = [{"text": c, "punct": "", "startFrame": i, "endFrameExclusive": i + 1} for i, c in enumerate("中华人民共和国")]
+    caps = et.caption_groups({"fps": 30, "tokens": toks}, offset=0, max_chars=3)
+    assert all(len(c["text"]) <= 3 for c in caps) and "".join(c["text"] for c in caps) == "中华人民共和国"

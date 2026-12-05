@@ -1,0 +1,17 @@
+{
+  "tool": "compile_tokens.build",
+  "status": "pass",
+  "runId": "RUN-20261205-192522-d7f6",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/composition/assets/fonts/NotoSansSC-Regular.otf",
+    "projects/PROJECT-S0-SMOKE/composition/assets/fonts/NotoSansSC-Black.otf",
+    "projects/PROJECT-S0-SMOKE/composition/tokens.css",
+    "projects/PROJECT-S0-SMOKE/composition/tokens.js"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "durationMs": 11
+  },
+  "nextAction": "在 composition 入口引入 tokens.css / tokens.js"
+}

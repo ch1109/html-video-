@@ -1,0 +1,122 @@
+{
+  "tool": "hf_check",
+  "status": "fail",
+  "runId": "RUN-20261205-193136-e07f",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
+    "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "content_overlap",
+      "severity": "warning",
+      "location": "div.sc01-doc-title @ 6.667s",
+      "message": "Two text blocks overlap and may render unreadable.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "PLATFORM_SAFE_ZONE",
+      "severity": "blocking",
+      "location": "#sc01-clause @ 6.367s",
+      "message": "<div> \"第三条 重点支持 类科技企业\" is outside the safe area: TikTok (right edge).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "PLATFORM_SAFE_ZONE",
+      "severity": "blocking",
+      "location": "div.sc01-doc-title @ 6.667s",
+      "message": "<div> \"关于支持科技企业发展的措施\" is outside the safe area: TikTok (right edge).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "PLATFORM_SAFE_ZONE",
+      "severity": "blocking",
+      "location": "#sc01-title-rest @ 6.667s",
+      "message": "<span> \"类科技企业\" is outside the safe area: TikTok (left edge).",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "fail",
+      "value": {
+        "errors": 0,
+        "warnings": 4,
+        "escalated": 3
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "not-tested",
+      "value": null,
+      "detail": "未启用（motion 需 *.motion.json 意图声明）"
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "snapshots": 5,
+    "durationMs": 4
+  },
+  "nextAction": "修复阻断项后重跑"
+}

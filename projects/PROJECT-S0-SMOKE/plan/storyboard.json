@@ -1,0 +1,195 @@
+{
+  "projectId": "PROJECT-S0-SMOKE",
+  "styleRef": "TOKENS-S0-SMOKE@0.0.2",
+  "fps": 30,
+  "audioOffsetFrames": 15,
+  "timingSource": "audio-aligned",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "scenes": [
+    {
+      "sceneId": "SC-01",
+      "concept": "示例文件推入→第三条条款随口播显现→“五类科技企业”被高亮→数字 5 从条款中脱离、放大位移成为标题，文件退场，两项政策要点随口播点亮",
+      "route": "R3",
+      "intensity": "high",
+      "sharedElements": [
+        "sc01-doc",
+        "sc01-highlight",
+        "sc01-num5"
+      ],
+      "transitionIn": "hard-cut",
+      "implementationRefs": [
+        {
+          "engine": "hyperframes@0.10.15",
+          "entry": "composition/compositions/sc01.html"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S001",
+          "scriptText": "新政策第三条明确提出，重点支持五类科技企业。",
+          "subtitle": "新政策第三条明确提出，重点支持五类科技企业。",
+          "displayText": "第三条 重点支持五类科技企业",
+          "purpose": "建立证据语境，用高亮把注意力收束到“五类”",
+          "visualMethod": "evidence-highlight（项目内原创）",
+          "displayMode": "evidence",
+          "startFrame": 0,
+          "endFrameExclusive": 174,
+          "assets": [
+            "AST-s0-texture-01"
+          ],
+          "assetEdits": [
+            {
+              "assetId": "AST-s0-texture-01",
+              "fit": "cover",
+              "audio": "mute"
+            }
+          ],
+          "cues": [
+            {
+              "name": "clause-reveal",
+              "frame": 49,
+              "anchor": {
+                "token": 3,
+                "edge": "start",
+                "text": "第"
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#sc01-clause-a",
+                  "slackSec": 0.5
+                }
+              ]
+            },
+            {
+              "name": "clause-body",
+              "frame": 109,
+              "anchor": {
+                "token": 10,
+                "edge": "start",
+                "text": "重"
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#sc01-clause-b",
+                  "slackSec": 0.5
+                }
+              ]
+            },
+            {
+              "name": "highlight-start",
+              "frame": 130,
+              "anchor": {
+                "token": 14,
+                "edge": "start",
+                "text": "五"
+              }
+            },
+            {
+              "name": "highlight-end",
+              "frame": 173,
+              "anchor": {
+                "token": 19,
+                "edge": "end",
+                "text": "业"
+              }
+            }
+          ],
+          "sfxCues": [],
+          "contactSamples": 6,
+          "status": "planned"
+        },
+        {
+          "shotId": "S002",
+          "scriptText": "这五类企业，将获得专项资金和税收优惠。",
+          "subtitle": "这五类企业，将获得专项资金和税收优惠。",
+          "displayText": "5 类科技企业｜专项资金｜税收优惠",
+          "purpose": "数字延续为标题，展开两项要点",
+          "visualMethod": "number-extract-to-title（项目内原创）",
+          "displayMode": "motion",
+          "startFrame": 174,
+          "endFrameExclusive": 375,
+          "assets": [
+            "AST-s0-texture-01"
+          ],
+          "assetEdits": [],
+          "cues": [
+            {
+              "name": "extract",
+              "frame": 176,
+              "anchor": {
+                "token": 21,
+                "edge": "start",
+                "text": "五"
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#sc01-num5 .ar",
+                  "slackSec": 0.5
+                }
+              ]
+            },
+            {
+              "name": "tag-fund",
+              "frame": 227,
+              "anchor": {
+                "token": 28,
+                "edge": "start",
+                "text": "专"
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#sc01-tag-fund",
+                  "slackSec": 0.5
+                }
+              ]
+            },
+            {
+              "name": "tag-tax",
+              "frame": 252,
+              "anchor": {
+                "token": 33,
+                "edge": "start",
+                "text": "税"
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#sc01-tag-tax",
+                  "slackSec": 0.5
+                }
+              ]
+            }
+          ],
+          "sfxCues": [],
+          "contactSamples": 9,
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "motionAssertions": [
+    {
+      "kind": "before",
+      "a": "#sc01-clause-a",
+      "b": "#sc01-clause-b"
+    },
+    {
+      "kind": "before",
+      "a": "#sc01-tag-fund",
+      "b": "#sc01-tag-tax"
+    },
+    {
+      "kind": "staysInFrame",
+      "selector": "#sc01-num5"
+    },
+    {
+      "kind": "keepsMoving",
+      "withinSelector": "#main",
+      "maxStaticSec": 2.5
+    }
+  ]
+}

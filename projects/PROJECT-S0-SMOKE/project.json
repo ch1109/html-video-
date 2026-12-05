@@ -1,0 +1,88 @@
+{
+  "projectId": "PROJECT-S0-SMOKE",
+  "title": "S0 底座技术冒烟",
+  "status": "checked",
+  "createdAt": "2026-12-05",
+  "purpose": "技术冒烟，非审美验收",
+  "inputMode": "tts-preview",
+  "creativeMode": "study",
+  "timingDriver": "speech",
+  "styleRef": "TOKENS-S0-SMOKE@0.0.2 (projects/PROJECT-S0-SMOKE/style/tokens.json，临时)",
+  "referenceRefs": [],
+  "language": "zh-CN",
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4",
+    "subtitles": "burned-in"
+  },
+  "audio": {
+    "voice": "inputs/voice-tts.wav",
+    "kind": "tts-preview",
+    "formal": false
+  },
+  "timing": {
+    "audioOffsetFrames": 15,
+    "timestampsRef": "plan/audio-timestamps.json",
+    "aligner": null
+  },
+  "toolchainRef": {
+    "hyperframes": "0.10.15",
+    "gsap": "3.15.0",
+    "ffmpeg": "7.1.1",
+    "node": "24.9.0",
+    "python": "3.11.13"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [],
+  "approval": null,
+  "statusHistory": [
+    {
+      "status": "preflight",
+      "at": "2026-12-05T19:24:05",
+      "runId": "RUN-20261205-192405-1c8f"
+    },
+    {
+      "status": "timing_ready",
+      "at": "2026-12-05T19:25:16",
+      "runId": "RUN-20261205-192516-b3bd"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-05T19:25:16",
+      "runId": "RUN-20261205-192516-62fc"
+    },
+    {
+      "status": "assets_ready",
+      "at": "2026-12-05T19:25:16",
+      "runId": "RUN-20261205-192516-01b0"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-05T19:34:04",
+      "runId": "RUN-20261205-193404-5179"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-05T19:34:04",
+      "runId": "RUN-20261205-193404-a07a"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-05T19:34:04",
+      "runId": "RUN-20261205-193404-9a16"
+    }
+  ]
+}

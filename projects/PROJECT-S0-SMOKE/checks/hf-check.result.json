@@ -1,0 +1,102 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261205-193403-5f4f",
+  "artifacts": [
+    "projects/PROJECT-S0-SMOKE/checks/hf-check.json",
+    "projects/PROJECT-S0-SMOKE/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) @ 6.217s",
+      "message": "Contrast is 2.8:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "snapshots": 5,
+    "durationMs": 6
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

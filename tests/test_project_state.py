@@ -45,7 +45,7 @@ def test_unknown_state(tmp_path):
 def test_check_gate_reads_reports(tmp_path):
     p = _proj(tmp_path, status="previewed")
     (p / "checks").mkdir()
-    (p / "checks/hf-check.json").write_text(json.dumps({"ok": False}))
+    (p / "checks/hf-check.result.json").write_text(json.dumps({"status": "fail"}))
     (p / "checks/tokens-lint.json").write_text(json.dumps({"status": "pass"}))
     res = ps.advance(p, "checked")
     assert res.final_status() == "fail" and res.issues[0]["code"] == "GATE_NOT_PASSED"

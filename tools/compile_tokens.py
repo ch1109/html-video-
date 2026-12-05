@@ -73,7 +73,9 @@ def render_css(t: dict) -> str:
     v = [f"--canvas-w: {_px(c['width'])}", f"--canvas-h: {_px(c['height'])}"]
     v += [f"--safe-{k}: {_px(s[k])}" for k in ("top", "bottom", "left", "right")]
     if "captionBand" in s:
-        v += [f"--caption-top: {_px(s['captionBand']['top'])}", f"--caption-bottom: {_px(s['captionBand']['bottom'])}"]
+        cb = s["captionBand"]
+        v += [f"--caption-top: {_px(cb['top'])}", f"--caption-bottom: {_px(cb['bottom'])}",
+              f"--caption-left: {_px(cb.get('left', s['left']))}", f"--caption-right: {_px(cb.get('right', s['right']))}"]
     for key in sorted(ty["families"]):
         fam = ty["families"][key]
         stack = [f"'{fam['name']}'"] + [f"'{x}'" if " " in x else x for x in fam.get("fallback", [])]
@@ -88,7 +90,7 @@ def render_css(t: dict) -> str:
     out.append(".safe-box {\n  position: absolute;\n  top: var(--safe-top);\n  bottom: var(--safe-bottom);\n"
                "  left: var(--safe-left);\n  right: var(--safe-right);\n}\n")
     if "captionBand" in s:
-        out.append(".caption-band {\n  position: absolute;\n  left: var(--safe-left);\n  right: var(--safe-right);\n"
+        out.append(".caption-band {\n  position: absolute;\n  left: var(--caption-left);\n  right: var(--caption-right);\n"
                    "  top: var(--caption-top);\n  height: calc(var(--caption-bottom) - var(--caption-top));\n}\n")
     return "\n".join(out)
 
@@ -256,6 +258,20 @@ def zones(t: dict) -> list[str]:
     bands = [(0, 0, 1, s["top"] / h), (0, 1 - s["bottom"] / h, 1, 1),
              (0, 0, s["left"] / w, 1), (1 - s["right"] / w, 0, 1, 1)]
     return [f"x0={_f(a)};y0={_f(b)};x1={_f(c)};y1={_f(d)};severity=error" for a, b, c, d in bands]
+
+
+SEEK = ".1,.3,.5,.7,.9"
+
+
+def caption_zone(t: dict) -> str | None:
+    """字幕带保留区：非字幕文字进入即 error（hyperframes check 每次只接受一个 --caption-zone，S0 实测）。"""
+    cb = t["safeArea"].get("captionBand")
+    if not cb:
+        return None
+    w, h = t["canvas"]["width"], t["canvas"]["height"]
+    left, right = cb.get("left", t["safeArea"]["left"]), cb.get("right", t["safeArea"]["right"])
+    return (f"x0={_f(left / w)};y0={_f(cb['top'] / h)};x1={_f(1 - right / w)};y1={_f(cb['bottom'] / h)}"
+            f";severity=error;seek={SEEK}")
 
 
 # ---------- CLI ----------

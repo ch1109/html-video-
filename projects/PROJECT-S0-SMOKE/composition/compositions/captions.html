@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #captions {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+    }
+    #captions-band {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .captions-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      opacity: 0;
+    }
+    .captions-group span {
+      display: inline-block;
+      padding: var(--space-1) var(--space-3);
+      background: rgba(14, 17, 22, 0.6);
+      font-size: var(--fs-caption);
+      line-height: var(--lh-normal);
+      color: var(--color-paper);
+    }
+  </style>
+  <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="captions-band" class="caption-band"></div>
+  </div>
+  <script>
+    (function () {
+      // 字幕组完全来自 TIMING.captions（由 audio-timestamps 生成），原文忠实，一次只显示一组
+      const T = window.TIMING;
+      const sec = (f) => f / T.fps;
+      const band = document.getElementById("captions-band");
+      const tl = gsap.timeline({ paused: true });
+      T.captions.forEach((g, i) => {
+        const el = document.createElement("div");
+        el.className = "captions-group";
+        el.id = "captions-g" + i;
+        const span = document.createElement("span");
+        span.textContent = g.text;
+        el.appendChild(span);
+        band.appendChild(el);
+        tl.set(el, { opacity: 1, visibility: "visible" }, sec(g.startFrame));
+        tl.set(el, { opacity: 0, visibility: "hidden" }, sec(g.endFrameExclusive));
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,225 @@
+<template>
+  <style>
+    /* 版式依据 tokens 安全区：文字落在 x 120–888、y 288–1248；y ≥ 840 时右界 780（TikTok 操作栏） */
+    #sc01 {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans);
+      color: var(--color-paper);
+    }
+    /* ---------- 示例文件（虚构，AP-010：明确标注非真实证据） ---------- */
+    #sc01-doc {
+      position: absolute;
+      left: 96px;
+      top: 330px;
+      width: 816px;
+      padding: var(--space-4);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      border-radius: 6px;
+      box-shadow: 0 40px 80px rgba(14, 17, 22, 0.55);
+    }
+    .sc01-label {
+      font-size: var(--fs-min);
+      font-weight: 900;
+      line-height: var(--lh-normal);
+      color: var(--color-accent);
+      letter-spacing: 0.04em;
+    }
+    .sc01-doc-title {
+      margin-top: var(--space-3);
+      font-size: var(--fs-caption);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+    }
+    .sc01-rule {
+      height: 3px;
+      margin: var(--space-4) 0;
+      background: var(--color-ink);
+    }
+    .sc01-line {
+      height: 18px;
+      margin-bottom: var(--space-4);
+      border-radius: 9px;
+      background: var(--color-muted);
+      opacity: 0.35;
+    }
+    #sc01-clause {
+      margin: var(--space-2) 0 var(--space-5);
+      font-size: var(--fs-caption);
+      line-height: var(--lh-normal);
+      white-space: nowrap;
+    }
+    #sc01-clause-a {
+      font-weight: 900;
+    }
+    #sc01-hl-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    #sc01-highlight {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 22%;
+      bottom: 4%;
+      background: rgba(228, 71, 43, 0.35);
+      transform-origin: left center;
+    }
+    #sc01-hl-text {
+      position: relative;
+    }
+    #sc01-num5-slot {
+      visibility: hidden;
+    }
+    /* ---------- 共享元素：数字 5（S001 叠在条款“五”上，S002 位移成为标题数字） ---------- */
+    #sc01-num5 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: var(--fs-display); /* 以终态字号排版，S001 用 scale 缩到条款字号，避免动画 fontSize 重排 */
+      font-weight: 400;
+      line-height: normal;
+      color: var(--color-ink);
+      white-space: nowrap;
+      transform-origin: 0 0;
+    }
+    #sc01-num5 .ar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 900;
+    }
+    /* ---------- S002：左对齐编辑式标题与要点 ---------- */
+    #sc01-title {
+      position: absolute;
+      left: var(--safe-left);
+      top: var(--safe-top);
+      font-weight: 900;
+    }
+    #sc01-num5-target {
+      display: block;
+      font-size: var(--fs-display);
+      line-height: normal;
+      visibility: hidden;
+    }
+    #sc01-title-rest {
+      display: block;
+      margin-top: -96px;
+      font-size: var(--fs-title);
+      line-height: var(--lh-tight);
+      color: var(--color-paper);
+    }
+    #sc01-tags {
+      position: absolute;
+      left: var(--safe-left);
+      top: 920px;
+      display: flex;
+      gap: var(--space-4);
+    }
+    .sc01-tag {
+      padding: var(--space-2) var(--space-4);
+      border: 4px solid var(--color-accent);
+      font-size: var(--fs-caption);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+      color: var(--color-paper);
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="sc01-doc">
+      <div class="sc01-label">示例文件 · 虚构 · 仅供测试</div>
+      <div class="sc01-doc-title">关于支持科技企业发展的措施</div>
+      <div class="sc01-rule"></div>
+      <div class="sc01-line" style="width: 92%"></div>
+      <div class="sc01-line" style="width: 78%"></div>
+      <div id="sc01-clause">
+        <span id="sc01-clause-a">第三条</span><span id="sc01-clause-b">　重点支持<span id="sc01-hl-wrap"
+            ><span id="sc01-highlight"></span
+            ><span id="sc01-hl-text"><span id="sc01-num5-slot">五</span>类科技企业</span></span
+          ></span
+        >
+      </div>
+      <div class="sc01-line" style="width: 96%"></div>
+      <div class="sc01-line" style="width: 64%"></div>
+    </div>
+
+    <div id="sc01-title" data-hold>
+      <span id="sc01-num5-target">5</span><span id="sc01-title-rest">类科技企业</span>
+    </div>
+    <div id="sc01-tags">
+      <div id="sc01-tag-fund" class="sc01-tag">专项资金</div>
+      <div id="sc01-tag-tax" class="sc01-tag">税收优惠</div>
+    </div>
+
+    <!-- 数字飞出时穿过正在退场的文件：这是“从证据中提取”的有意层叠 -->
+    <div id="sc01-num5"><span class="cn" data-layout-allow-overlap>五</span><span class="ar" data-layout-allow-overlap>5</span></div>
+  </div>
+  <script>
+    (function () {
+      const T = window.TIMING;
+      const K = window.TOKENS;
+      const sec = (frame) => frame / T.fps; // 场景宿主 data-start=0，项目帧即场景帧
+      const C = T.cues;
+      const ease = K.motion.eases;
+      const dur = K.motion.durations;
+
+      // 相对场景根的布局坐标（在任何 transform 生效前测量）
+      function boxOf(el) {
+        const r = el.getBoundingClientRect();
+        const root = document.getElementById("sc01").getBoundingClientRect();
+        return { x: r.left - root.left, y: r.top - root.top };
+      }
+
+      function build() {
+        const slot = boxOf(document.getElementById("sc01-num5-slot"));
+        const target = boxOf(document.getElementById("sc01-num5-target"));
+        const num = document.getElementById("sc01-num5");
+        num.style.left = slot.x + "px";
+        num.style.top = slot.y + "px";
+
+        const tl = gsap.timeline({ paused: true });
+        tl.set("#sc01-num5", { scale: K.scale.caption / K.scale.display }, 0);
+
+        // S001 · 文件推入（视觉节拍）
+        tl.fromTo("#sc01-doc", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: dur.slow, ease: ease.enter }, 0.15);
+        // S001 · 条款随口播显现：“第三条”→“重点支持五类科技企业”
+        tl.fromTo("#sc01-clause-a", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["clause-reveal"]));
+        tl.fromTo("#sc01-clause-b", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["clause-body"]));
+        tl.fromTo("#sc01-num5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["clause-body"]));
+        // S001 · 高亮扫过“五类科技企业”，与口播“五…业”同步
+        tl.fromTo(
+          "#sc01-highlight",
+          { scaleX: 0 },
+          { scaleX: 1, duration: sec(C["highlight-end"] - C["highlight-start"]), ease: ease.move },
+          sec(C["highlight-start"]),
+        );
+
+        // S002 · 同一元素：数字从条款脱离，放大位移为标题数字，“五”转为“5”
+        const t0 = sec(C["extract"]);
+        tl.to("#sc01-num5", { x: target.x - slot.x, y: target.y - slot.y, scale: 1, duration: dur.slow, ease: ease.move }, t0);
+        tl.to("#sc01-num5", { color: K.palette.accent, duration: dur.base, ease: ease.move }, t0);
+        tl.to("#sc01-num5 .cn", { opacity: 0, duration: dur.fast, ease: ease.exit }, t0 + 0.1);
+        tl.fromTo("#sc01-num5 .ar", { opacity: 0 }, { opacity: 1, duration: dur.fast, ease: ease.enter }, t0 + 0.1);
+        // 文件完成使命后原地收缩淡出（不下沉：避免文字掉入 y≥840 的操作栏收窄区）
+        tl.to("#sc01-doc", { scale: 0.94, opacity: 0, transformOrigin: "50% 50%", duration: dur.base, ease: ease.exit }, t0 + 0.1);
+        // 标题后半句从数字处向右擦出（无位移，不越出安全区）
+        tl.fromTo(
+          "#sc01-title-rest",
+          { clipPath: "inset(0% 100% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: dur.base, ease: ease.enter },
+          t0 + dur.slow - 0.2,
+        );
+
+        // S002 · 两项要点随口播点亮
+        tl.fromTo("#sc01-tag-fund", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["tag-fund"]));
+        tl.fromTo("#sc01-tag-tax", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: dur.base, ease: ease.enter }, sec(C["tag-tax"]));
+
+        window.__timelines["sc01"] = tl;
+      }
+
+      // 等字体就绪再测量版式，保证坐标与渲染一致
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

@@ -121,3 +121,31 @@ def test_zones_cover_four_margins(tokens_file):
     assert len(z) == 4
     assert "x0=0;y0=0;x1=1;y1=0.114583" in z[0]
     assert all("severity=error" in s for s in z)
+
+
+def test_caption_band_with_lateral_margins(tokens_file, tokens_dict, tmp_path):
+    tokens_dict["safeArea"]["captionBand"].update({"left": 120, "right": 300})
+    tokens_dict["safeArea"]["platforms"] = ["tiktok", "shorts"]
+    p = tmp_path / "t2.json"
+    p.write_text(json.dumps(tokens_dict))
+    t = ct.load_tokens(p)
+    css = ct.render_css(t)
+    assert "--caption-left: 120px" in css and "--caption-right: 300px" in css
+    assert "left: var(--caption-left)" in css
+    z = ct.caption_zone(t)
+    assert z == "x0=0.111111;y0=0.71875;x1=0.722222;y1=0.8125;severity=error;seek=.1,.3,.5,.7,.9"
+
+
+def test_caption_zone_absent_without_band(tokens_file, tokens_dict, tmp_path):
+    del tokens_dict["safeArea"]["captionBand"]
+    p = tmp_path / "t3.json"
+    p.write_text(json.dumps(tokens_dict))
+    assert ct.caption_zone(ct.load_tokens(p)) is None
+
+
+def test_bad_platform_rejected(tmp_path, tokens_dict):
+    tokens_dict["safeArea"]["platforms"] = ["weibo"]
+    p = tmp_path / "t4.json"
+    p.write_text(json.dumps(tokens_dict))
+    with pytest.raises(ct.TokenError):
+        ct.load_tokens(p)

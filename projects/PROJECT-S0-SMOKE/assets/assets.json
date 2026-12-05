@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "id": "AST-s0-texture-01",
+      "type": "video",
+      "path": "assets/AST-s0-texture-01.mp4",
+      "sha256": "5cb79924f19a0376f4aeaed674bf6962e7e29ae630f68f38dd0b7348cd52d5b2",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "ffmpeg lavfi color=0x14110E 1080x1920 30fps 13s + noise=alls=10:allf=t+u + vignette=PI/4",
+      "license": "commercial-ok",
+      "meta": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "durationSec": 13.0,
+        "hasAudio": false
+      },
+      "tags": [
+        "纹理",
+        "暖暗",
+        "背景"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "AST-s0-voice-tts",
+      "type": "audio",
+      "path": "inputs/voice-tts.wav",
+      "sha256": "a0564ee1c19a4c40654a206b6dbd7b58a049e21af73474e6ae8efd07b48ad084",
+      "provider": "local-tts",
+      "source": "macOS say -v Tingting -r 165 + ffmpeg loudnorm I=-16:TP=-1.5",
+      "license": "restricted",
+      "licenseNote": "系统 TTS 占位，仅预览，不作正式配音",
+      "status": "verified"
+    }
+  ]
+}

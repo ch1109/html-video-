@@ -6,6 +6,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = [
   "jsonschema>=4.22",
   "zhconv>=1.4",
+  "jieba>=0.42",
 ]
 
 [project.optional-dependencies]

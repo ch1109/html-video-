@@ -64,12 +64,12 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         d = p / "checks/snapshots"
         return [] if d.is_dir() and any(d.iterdir()) else ["ARTIFACT_MISSING:checks/snapshots/"]
     if state == "checked":
-        miss = _need(p, "checks/hf-check.json", "checks/tokens-lint.json")
+        miss = _need(p, "checks/hf-check.result.json", "checks/tokens-lint.json")
         if miss:
             return miss
-        hf, tl = _json(p / "checks/hf-check.json") or {}, _json(p / "checks/tokens-lint.json") or {}
+        hf, tl = _json(p / "checks/hf-check.result.json") or {}, _json(p / "checks/tokens-lint.json") or {}
         out = []
-        if not hf.get("ok") or hf.get("browserSkipped"):
+        if hf.get("status") not in ("pass", "needs-review"):
             out.append("GATE_NOT_PASSED:hyperframes check 未通过")
         if tl.get("status") not in ("pass", "needs-review"):
             out.append("GATE_NOT_PASSED:tokens lint 未通过")
