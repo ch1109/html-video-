@@ -107,6 +107,10 @@ def advance(project: str | Path, target: str, note: str | None = None) -> Result
         return res
     if target in ORDER:
         cur = proj.get("status", "created")
+        if cur not in ORDER and cur not in SIDE:
+            res.add_issue("UNKNOWN_STATUS", f"project.json 当前状态 {cur!r} 不在状态机内，应为 {ORDER[0]} 等主线或旁路状态",
+                          location=str(p / "project.json"))
+            return res
         if cur in ORDER and ORDER.index(target) < ORDER.index(cur):
             # 主线倒退须先进入 revising 等旁路并写明原因，保证审计链完整（S0 实测：曾被静默放行）
             res.add_issue("STATE_BACKWARD", f"{cur} → {target} 为倒退，先 --to revising --note <原因>", location=str(p))

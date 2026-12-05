@@ -51,7 +51,7 @@
 - 验证：`compare.json` 中每个事件都有配对或明确标为未配对
 
 ## T7 独立复核（R6）
-- [ ] T7.1 扩展 `review_packet.py --mode repro` 及单测
+- [x] T7.1 扩展 `review_packet.py --mode repro` 及单测（4 个新单测；复核包写到 `reproduction/<段>/local/`）
 - [ ] T7.2 干净上下文 Reviewer 复核 3 段；核实其结论后决定迭代或交付
 
 ## T8 交付与收尾（R8）

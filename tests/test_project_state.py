@@ -84,3 +84,11 @@ def test_checked_gate_rejects_stale_reports(tmp_path):
     fp = composition_fingerprint(p / "composition")
     _checked_ready(p, fp, fp)
     assert ps._gate(p, "checked", {}) == []
+
+
+def test_unknown_current_status_reported_not_crash(tmp_path):
+    # S1 实测：project.json 初始写成 draft（不在状态机内），advance 直接抛 ValueError
+    p = _proj(tmp_path, status="draft")
+    res = ps.advance(p, "preflight")
+    assert [i["code"] for i in res.issues] == ["UNKNOWN_STATUS"]
+    assert json.loads((p / "project.json").read_text())["status"] == "draft"
