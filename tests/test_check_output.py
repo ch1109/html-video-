@@ -188,3 +188,8 @@ def test_static_run_ignores_caption_band_changes(tmp_path):
     masked = _states(co.inspect(cap, {**_expect(), "frames": 90, "bgLuma": 197, "captionBand": [0.708, 0.776]}))
     unmasked = _states(co.inspect(cap, {**_expect(), "frames": 90}))
     assert masked["static-run"] == "needs-review" and unmasked["static-run"] == "pass"
+
+
+def test_expect_reads_caption_band_and_bg_luma_from_shared_tokens():
+    e = co.expect_from_project("projects/PROJECT-S1-REPRO-B")
+    assert e["bgLuma"] == 197 and abs(e["captionBand"][0] - 1360 / 1920) < 1e-6
