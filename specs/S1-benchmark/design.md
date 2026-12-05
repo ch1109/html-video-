@@ -1,6 +1,6 @@
 # S1 标杆风格研究 — 技术设计（design.md）
 
-> 状态：**draft，待用户确认**｜对应 `requirements.md` R1–R8
+> 状态：**已确认（2026-12-05）**｜对应 `requirements.md` R1–R8
 
 ## 1. 流程总览
 
