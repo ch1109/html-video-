@@ -1,0 +1,31 @@
+# 依赖与环境
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# HyperFrames 运行产物
+.hyperframes/
+
+# 大体积媒体：只入库校验摘要，不入库二进制
+*.mp4
+*.mov
+*.wav
+*.aiff
+*.mp3
+*.m4a
+*.otf
+*.ttf
+*.ttc
+*.woff
+*.woff2
+media/footage/
+projects/*/exports/
+projects/*/previews/*.mp4
+inbox/
+
+# 密钥
+.env
+.env.*
