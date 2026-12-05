@@ -16,7 +16,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 环境自检 | `tools/studio.py doctor` | 13 项检查（Node、HyperFrames、FFmpeg、字体 sha256 等） |
+| 环境自检 | `tools/studio.py doctor` | 12 项：Node、FFmpeg/ffprobe、Python、HyperFrames、Chrome、HyperFrames 遥测已关、三个对齐引擎、字体 sha256 |
 | Token 编译与红线 lint | `tools/compile_tokens.py build\|lint\|zones` | 未批准字体、色板外颜色（hex/rgb/hsl/命名色）、字号越界或不在阶梯上，定位到文件:行 |
 | 中文口播对齐 | `tools/align_audio.py --engine funasr` | FunASR fa-zh 强制对齐（停顿边界平均误差 46 ms）+ ASR 内容核对；WhisperX、hf transcribe 作为备选；全部可离线 |
 | 时间轴与分镜校验 | `tools/emit_timing.py [--rebase]` | 整数帧左闭右开；镜头缺口/重叠、锚点漂移、字幕按词边界拆分、motion 断言生成 |
