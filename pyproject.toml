@@ -5,6 +5,7 @@ description = "AI Video Studio V2.2 本地胶水脚本"
 requires-python = ">=3.11,<3.12"
 dependencies = [
   "jsonschema>=4.22",
+  "zhconv>=1.4",
 ]
 
 [project.optional-dependencies]
