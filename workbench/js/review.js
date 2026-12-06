@@ -228,7 +228,7 @@ export async function renderReviewView(container, ctx) {
         ${detail.previews.map((pv) => `
           <div class="contact-item">
             <div class="contact-caption mono">${escapeHtml(pv.path)}</div>
-            <img src="${escapeHtml(pv.url)}" alt="${escapeHtml(pv.name)}" loading="lazy">
+            <img src="${escapeHtml(pv.url)}" alt="${escapeHtml(pv.name)}">
           </div>
         `).join("")}
       </div>

@@ -450,8 +450,9 @@ export async function renderStoryboardView(container, ctx) {
         } else {
           curShot.recipeRef = ref;
           const r = findRecipe(ref);
-          if (!curShot.params && r?.examples?.short?.params) {
-            curShot.params = cloneJson(r.examples.short.params);
+          const shortEx = r?.examples?.short?.params || r?.examples?.short;
+          if (!curShot.params && shortEx) {
+            curShot.params = cloneJson(shortEx);
           } else if (!curShot.params) {
             curShot.params = {};
           }
@@ -460,14 +461,16 @@ export async function renderStoryboardView(container, ctx) {
       });
 
       container.querySelector("#sb-fill-short")?.addEventListener("click", () => {
-        if (matchedRecipe?.examples?.short?.params) {
-          curShot.params = cloneJson(matchedRecipe.examples.short.params);
+        const shortEx = matchedRecipe?.examples?.short?.params || matchedRecipe?.examples?.short;
+        if (shortEx) {
+          curShot.params = cloneJson(shortEx);
           draw();
         }
       });
       container.querySelector("#sb-fill-long")?.addEventListener("click", () => {
-        if (matchedRecipe?.examples?.long?.params) {
-          curShot.params = cloneJson(matchedRecipe.examples.long.params);
+        const longEx = matchedRecipe?.examples?.long?.params || matchedRecipe?.examples?.long;
+        if (longEx) {
+          curShot.params = cloneJson(longEx);
           draw();
         }
       });
