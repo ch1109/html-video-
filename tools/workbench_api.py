@@ -621,6 +621,22 @@ def list_feedback(root: Path, project_id: str) -> list[dict[str, Any]]:
     return workbench_feedback.load(_feedback_proj_dir(root, project_id))
 
 
+def _locate_shot(proj_dir: Path, frame: int) -> tuple[str | None, str | None]:
+    """按分镜帧区间找出批注所在的 Scene / Shot；分镜缺失或越界时返回 (None, None)。"""
+    try:
+        sb = json.loads((proj_dir / "plan" / "storyboard.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, None
+    for sc in (sb.get("scenes") or []) if isinstance(sb, dict) else []:
+        for sh in sc.get("shots") or []:
+            try:
+                if int(sh["startFrame"]) <= frame < int(sh["endFrameExclusive"]):
+                    return sc.get("sceneId"), sh.get("shotId")
+            except (KeyError, TypeError, ValueError):
+                continue
+    return None, None
+
+
 def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise WorkbenchError("INVALID_PAYLOAD", "批注内容须为 JSON 对象", 400)
@@ -644,14 +660,19 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
     if attr not in promote.ATTRIBUTION_CATEGORIES:
         attr = "local-project"
 
+    scene_id = str(payload.get("sceneId") or "").strip() or None
+    shot_id = str(payload.get("shotId") or "").strip() or None
+    if not scene_id:  # 「自动」：按分镜帧区间推断，给 Agent 更准的上下文
+        scene_id, shot_id = _locate_shot(proj_dir, frame)
+
     now = datetime.now().isoformat(timespec="seconds")
     entry = {
         "id": f"FB-{max_num + 1:03d}",
         "createdAt": now,
         "timeSec": time_sec,
         "frame": frame,
-        "sceneId": str(payload.get("sceneId") or "").strip() or None,
-        "shotId": str(payload.get("shotId") or "").strip() or None,
+        "sceneId": scene_id,
+        "shotId": shot_id,
         "category": str(payload.get("category") or "质感"),
         "attribution": attr,
         "severity": "must" if payload.get("severity") == "must" else "suggest",

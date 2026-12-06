@@ -240,6 +240,45 @@ def test_output_check_pass_and_stale(ws, monkeypatch):
     assert any("不对应" in w for w in rev["warnings"])
 
 
+def test_feedback_scene_inferred_from_storyboard(ws):
+    (ws["proj"] / "plan" / "storyboard.json").write_text(json.dumps({"scenes": [
+        {"sceneId": "SC01", "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 120}]},
+        {"sceneId": "SC02", "shots": [{"shotId": "S002", "startFrame": 120, "endFrameExclusive": 220}]},
+    ]}), encoding="utf-8")
+    a = api.add_feedback(ws["root"], PID, {"timeSec": 0.8, "comment": "开头平"})["item"]
+    b = api.add_feedback(ws["root"], PID, {"timeSec": 4.0, "comment": "切幕"})["item"]
+    c = api.add_feedback(ws["root"], PID, {"timeSec": 4.0, "comment": "手选", "sceneId": "SC01"})["item"]
+    d = api.add_feedback(ws["root"], PID, {"timeSec": 99, "comment": "越界"})["item"]
+    assert (a["sceneId"], a["shotId"]) == ("SC01", "S001")
+    assert (b["sceneId"], b["shotId"]) == ("SC02", "S002")
+    assert c["sceneId"] == "SC01" and c["shotId"] is None
+    assert d["sceneId"] is None
+
+
+def test_noop_run_is_flagged(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "noop")
+    # 让 awaiting_review 门禁可通过：未改工程时应恢复到发起前状态，而不是停在 revising
+    (ws["proj"] / "checks").mkdir(exist_ok=True)
+    (ws["proj"] / "checks" / "output.json").write_text(json.dumps({"status": "needs-review"}), encoding="utf-8")
+    (ws["proj"] / "previews").mkdir(exist_ok=True)
+    (ws["proj"] / "previews" / "contact-sheet.png").write_bytes(b"png")
+    _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    rev = _rev(ws)
+    assert rev["status"] == "done-with-warnings" and rev["toVersion"] is None
+    assert any("没有改动任何工程文件" in w for w in rev["warnings"])
+    assert all(it["status"] == "open" for it in _items(ws).values())
+    pj = json.loads((ws["proj"] / "project.json").read_text(encoding="utf-8"))
+    assert pj["status"] == "awaiting_review"
+    assert [h["status"] for h in pj["statusHistory"]][-2:] == ["revising", "awaiting_review"]
+
+
+def test_noop_keeps_revising_when_gate_fails(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "noop")
+    _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    pj = json.loads((ws["proj"] / "project.json").read_text(encoding="utf-8"))
+    assert pj["status"] == "revising"  # 缺终检产物，不强行恢复
+
+
 def test_partial_results_revert_unfixed(ws, monkeypatch):
     monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "partial")
     job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])

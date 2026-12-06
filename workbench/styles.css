@@ -1434,3 +1434,8 @@ div.rev-warn { padding-left: 0; }
 }
 .cmp-clamp.is-open { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
 .compare-slot, .compare-slot-head { min-width: 0; }
+
+.cmp-clamp--3 { -webkit-line-clamp: 3; line-clamp: 3; }
+.fb-agent-note .cmp-clamp { flex: 1; }
+/* 任务日志长行自动换行，避免横向滚动 */
+.job-log-col { white-space: pre-wrap; overflow-wrap: anywhere; }

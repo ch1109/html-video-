@@ -187,6 +187,12 @@ def build_prompt(
         "- 不要把项目或批注标为 approved / verified；批注状态由工作台根据你的报告更新，最终由用户确认。",
         "- 工作台已把项目切到 revising 状态并记录原因，你不需要再改项目状态。",
         "",
+        "## 工具权限（照此使用，否则会白白被拒）",
+        "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
+        f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
+        f"{{status|plan|assemble|check|render}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试，不要因此放弃修改或渲染。",
+        "",
         f"## 待处理批注（基于成片 {from_version or '（暂无导出）'}）",
     ]
     for it in items:
@@ -436,6 +442,7 @@ class RevisionRun:
         self.auto_render = p.get("autoRender", True) is not False
         self.resume_from = str(p.get("resumeRevisionId") or "").strip() or None
         self.resume_note = str(p.get("note") or "").strip() or None
+        self.status_before: str | None = None
 
     def _select_items(self, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         ids = self.payload.get("feedbackIds")
@@ -485,6 +492,7 @@ class RevisionRun:
         self.versions_before = set(versions)
         self.from_version = versions[-1] if versions else None
 
+        self.status_before = (_read_json(self.proj_dir / "project.json") or {}).get("status")
         adv = project_state.advance(self.proj_dir, "revising",
                                     note=f"工作台 Agent 修订 {self.rev_id}：{'、'.join(self.ids)}")
         if adv.issues:
@@ -555,7 +563,14 @@ class RevisionRun:
             self.proj_dir / "review" / "revisions" / f"{self.rev_id}.agent.json", self.ids)
         warnings += rep_warn
         failed = (rc != 0) or bool(tr.is_error)
-        if self.auto_render and not to_version and not cancelled and not failed:
+        work_changes = [c for c in changed if not c.startswith(prefix + "review/")]
+        untouched = not work_changes and not to_version and self.snapshot_before is not None and after is not None
+        if untouched and self.status_before in project_state.ORDER:
+            # 工程与成片都没变：恢复发起前的状态，免得项目停在「修订中」误导用户（门禁不过则保持 revising）
+            project_state.advance(self.proj_dir, self.status_before)
+        if untouched and not cancelled and not failed:
+            warnings.append("Agent 没有改动任何工程文件（各条结论见批注说明）")
+        elif self.auto_render and not to_version and not cancelled and not failed:
             warnings.append("没有导出新版本")
         if tr.denials:
             warnings.append(f"Agent 有 {tr.denials} 次操作被权限规则拒绝")

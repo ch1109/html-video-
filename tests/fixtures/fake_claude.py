@@ -9,6 +9,7 @@
 - error      预算耗尽，is_error=true，退出码 1
 - sleep      启动后长时间等待（用于测试取消）
 - denied     有一次操作被权限规则拒绝，其余同 fix
+- noop       只读不改，报告全部 not_fixed（模拟 Agent 误以为无权执行而放弃）
 FAKE_CLAUDE_ARGV_LOG 指定时，把收到的参数写入该文件供断言。
 FAKE_CLAUDE_OUTPUT_CHECK=pass|needs-review|stale 时，模拟 render 写出 checks/output.json（stale 表示 sha256 不对应新版本）。
 """
@@ -63,6 +64,15 @@ def main() -> int:
         emit({"type": "system", "subtype": "permission_denied"})
         emit({"type": "user", "message": {"content": [
             {"type": "tool_result", "content": "Permission to use Write has been denied", "is_error": True}]}})
+
+    if scenario == "noop":
+        rep = proj / "review" / "revisions" / f"{rev}.agent.json"
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text(json.dumps({"results": [{"feedbackId": f, "outcome": "not_fixed", "summary": "Bash 被拒绝，未修改"}
+                                               for f in fb_ids], "notes": ""}, ensure_ascii=False), encoding="utf-8")
+        emit({"type": "result", "subtype": "success", "is_error": False, "total_cost_usd": 0.3,
+              "duration_ms": 900, "num_turns": 4, "session_id": session, "result": "未修改"})
+        return 0
 
     comp = proj / "composition" / "index.html"
     comp.write_text(comp.read_text(encoding="utf-8") + "\n<!-- fixed -->\n", encoding="utf-8")

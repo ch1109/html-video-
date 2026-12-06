@@ -31,6 +31,7 @@ export async function renderProjectsView(container, ctx) {
   let viewMode = "gallery"; // gallery | benchmark
   let searchKw = "";
   let engineFilter = "all";
+  let statusFilter = "active"; // active=未批准（需要处理）/ approved / all
 
   function renderBenchmarkPanel() {
     const s = benchmark.summary || {};
@@ -87,6 +88,8 @@ export async function renderProjectsView(container, ctx) {
   function draw() {
     const filtered = allProjects.filter((p) => {
       if (engineFilter !== "all" && p.engine !== engineFilter) return false;
+      if (statusFilter === "active" && p.status === "approved") return false;
+      if (statusFilter === "approved" && p.status !== "approved") return false;
       if (searchKw) {
         const hay = `${p.projectId} ${p.title} ${p.styleRef || ""}`.toLowerCase();
         if (!hay.includes(searchKw.toLowerCase())) return false;
@@ -142,8 +145,13 @@ export async function renderProjectsView(container, ctx) {
           </div>
           ${viewMode === "gallery" ? `
             <input type="search" class="input filter-search" id="proj-search" placeholder="搜索项目 ID / 标题 / 风格…" value="${escapeHtml(searchKw)}">
+            <div class="segmented" id="proj-status-seg">
+              <button data-val="active" class="${statusFilter === "active" ? "active" : ""}">待处理 (${allProjects.filter((p) => p.status !== "approved").length})</button>
+              <button data-val="approved" class="${statusFilter === "approved" ? "active" : ""}">已批准 (${allProjects.filter((p) => p.status === "approved").length})</button>
+              <button data-val="all" class="${statusFilter === "all" ? "active" : ""}">全部</button>
+            </div>
             <div class="segmented" id="proj-engine-seg">
-              <button data-val="all" class="${engineFilter === "all" ? "active" : ""}">全部 (${allProjects.length})</button>
+              <button data-val="all" class="${engineFilter === "all" ? "active" : ""}">全部引擎</button>
               <button data-val="hyperframes" class="${engineFilter === "hyperframes" ? "active" : ""}">HyperFrames</button>
               <button data-val="html-director" class="${engineFilter === "html-director" ? "active" : ""}">HTML 导演</button>
             </div>
@@ -216,6 +224,13 @@ export async function renderProjectsView(container, ctx) {
         again?.setSelectionRange(searchKw.length, searchKw.length);
       });
     }
+
+    container.querySelectorAll("#proj-status-seg button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        statusFilter = btn.dataset.val;
+        draw();
+      });
+    });
 
     container.querySelectorAll("#proj-engine-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {

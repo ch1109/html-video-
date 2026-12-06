@@ -120,11 +120,11 @@ export const FEEDBACK_STATUS = {
 
 export const PENDING_STATUSES = new Set(["open", "reopened"]);
 
-export function fmtTimecode(sec, fps = 30) {
-  const s = Math.max(0, Number(sec || 0));
-  const m = Math.floor(s / 60);
-  const rem = Math.floor(s % 60);
-  const frames = Math.floor((s - Math.floor(s)) * fps);
+/** 分:秒.百分秒（真实秒数，与时间输入框一致）；帧号由调用方另行以 F#### 显示。fps 参数保留以兼容旧调用。 */
+export function fmtTimecode(sec, fps = 30) { // eslint-disable-line no-unused-vars
+  const cs = Math.round(Math.max(0, Number(sec || 0)) * 100);
+  const m = Math.floor(cs / 6000);
+  const rest = cs - m * 6000;
   const pad = (n) => String(n).padStart(2, "0");
-  return `${pad(m)}:${pad(rem)}.${pad(frames)}`;
+  return `${pad(m)}:${pad(Math.floor(rest / 100))}.${pad(rest % 100)}`;
 }

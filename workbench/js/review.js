@@ -13,6 +13,34 @@ function fmtWall(sec) {
   return sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${Math.round(sec)} 秒`;
 }
 
+let loopOn = false; // 逐条对照时循环播放批注前后 LOOP_HALF 秒
+const LOOP_HALF = 1.5;
+const FB_ORDER = { reopened: 0, open: 0, fixed: 1, in_progress: 2, verified: 3, ignored: 4 };
+
+/** 审片快捷键：空格 播放/暂停，←/→ 逐帧，Shift+←/→ ±1 秒，M 在此帧记批注。输入框内不拦截。 */
+function onReviewKey(e) {
+  if (!location.hash.startsWith("#review")) return;
+  const t = e.target;
+  if (e.metaKey || e.ctrlKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+  const click = (sel) => { const el = document.querySelector(sel); if (el) { e.preventDefault(); el.click(); } };
+  if (e.code === "Space") click("#rv-btn-play");
+  else if (e.key === "m" || e.key === "M") click("#rv-btn-mark");
+  else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    if (!e.shiftKey) click(e.key === "ArrowLeft" ? "#rv-step-back" : "#rv-step-fwd");
+    else {
+      const v = document.querySelector("#rv-video-a") || document.querySelector("#rv-video-main");
+      if (!v) return;
+      e.preventDefault();
+      const to = Math.max(0, v.currentTime + (e.key === "ArrowLeft" ? -1 : 1));
+      document.querySelectorAll("#rv-video-a, #rv-video-b, #rv-video-main").forEach((x) => { x.currentTime = to; });
+    }
+  }
+}
+if (!window.__wbReviewKeys) {
+  window.__wbReviewKeys = true;
+  document.addEventListener("keydown", onReviewKey);
+}
+
 const REV_STATUS = {
   running: "修订中",
   done: "完成",
@@ -214,6 +242,13 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       if (vidB) vidB.playbackRate = playbackRate;
 
       master.addEventListener("timeupdate", () => {
+        if (loopOn && stageMode === "compare" && compareRev && !master.paused) {
+          const center = Number(compareItems()[cmpIdx]?.fb.timeSec || 0);
+          const lo = Math.max(0, center - LOOP_HALF);
+          if (master.currentTime > center + LOOP_HALF || master.currentTime < lo - 0.3) {
+            getCompareVideos().forEach((v) => { v.currentTime = lo; });
+          }
+        }
         syncTimecodeUI(master.currentTime);
         if (stageMode === "compare" && vidB && Math.abs(vidB.currentTime - master.currentTime) > 0.12) {
           vidB.currentTime = Math.min(master.currentTime, vidB.duration || master.currentTime);
@@ -335,7 +370,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                 ${options.map((o) => `<option value="${escapeHtml(o.url)}" ${o.url === compareRightUrl ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
               </select>
             </div>
-            <video id="rv-video-b" src="${escapeHtml(compareRightUrl)}" playsinline preload="metadata"></video>
+            <video id="rv-video-b" src="${escapeHtml(compareRightUrl)}" playsinline preload="metadata" muted></video>
           </div>
         </div>
       `;
@@ -399,13 +434,19 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         </div>
         <div class="fb-text">${escapeHtml(it.comment)}</div>
         ${it.status === "fixed" || it.status === "verified" ? (it.fixedIn ? `<div class="fb-trail mono">${escapeHtml(it.fixedIn)} 修复 · ${escapeHtml(it.revisionId || "")}</div>` : "") : ""}
-        ${agentNote && (it.status === "fixed" || PENDING_STATUSES.has(it.status)) ? `<div class="fb-agent-note"><span>Agent</span>${escapeHtml(agentNote.note)}</div>` : ""}
-        ${reopenNote ? `<div class="fb-agent-note fb-agent-note--user"><span>你</span>${escapeHtml(reopenNote.note)}</div>` : ""}
+        ${agentNote && (it.status === "fixed" || PENDING_STATUSES.has(it.status)) ? `<div class="fb-agent-note"><span>Agent</span><span class="cmp-clamp cmp-clamp--3" title="点击展开全文">${escapeHtml(agentNote.note)}</span></div>` : ""}
+        ${reopenNote ? `<div class="fb-agent-note fb-agent-note--user"><span>你</span><span class="cmp-clamp cmp-clamp--3" title="点击展开全文">${escapeHtml(reopenNote.note)}</span></div>` : ""}
         <div class="fb-foot">
           <span class="mono">${escapeHtml(it.id)} · ${escapeHtml(it.sceneId || "整片")}</span>
           <div style="display:flex;gap:6px;align-items:center">${actions}</div>
         </div>
       </div>`;
+  }
+
+  /** 可在上一轮会话中续修的批注：被退回的，或上一轮处理过但没修好、已回到待处理的。 */
+  function resumeCandidates(fbItems, last) {
+    const prevIds = new Set(last?.feedbackIds || []);
+    return fbItems.filter((f) => f.status === "reopened" || (f.status === "open" && prevIds.has(f.id)));
   }
 
   function renderAgentActions(fbItems) {
@@ -414,7 +455,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const unsupported = !detail.agentRevisable;
     const n = selectedFb.size || pending.length;
     const last = latestRevision();
-    const canResume = last && last.sessionId && last.status !== "running" && fbItems.some((f) => f.status === "reopened");
+    const canResume = last && last.sessionId && last.status !== "running" && resumeCandidates(fbItems, last).length > 0;
     let hint = "";
     if (detail.project?.status === "approved") hint = "已批准的项目不能直接修订，请复制为新项目后再改。";
     else if (unsupported) hint = "该项目不走 studio 生产链路（没有 project.json），暂不支持 Agent 修订；可「复制修订指令」手动交给 Agent。";
@@ -493,6 +534,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           </div>
           <div class="cmp-detail-actions">
             <span class="fb-status ${st.cls}">${st.label}</span>
+            <button class="btn btn-dark btn-xs ${loopOn ? "btn-crimson" : ""}" id="cmp-loop" title="循环播放批注前后 ${LOOP_HALF} 秒，适合看动效">循环 ±${LOOP_HALF}s</button>
             <button class="btn btn-dark btn-xs" id="cmp-prev" ${cmpIdx === 0 ? "disabled" : ""}>上一条</button>
             <button class="btn btn-dark btn-xs" id="cmp-next" ${cmpIdx >= items.length - 1 ? "disabled" : ""}>下一条</button>
             ${canDecide ? `
@@ -507,7 +549,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const fbItems = detail.feedback || [];
     const pending = fbItems.filter((f) => PENDING_STATUSES.has(f.status));
     const chosen = resume
-      ? fbItems.filter((f) => f.status === "reopened" && (!selectedFb.size || selectedFb.has(f.id)))
+      ? resumeCandidates(fbItems, latestRevision()).filter((f) => !selectedFb.size || selectedFb.has(f.id))
       : (selectedFb.size ? pending.filter((f) => selectedFb.has(f.id)) : pending);
     if (!chosen.length) {
       ctx.toast("没有可交给 Agent 的批注", true);
@@ -693,7 +735,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           </div>
           ${renderAgentActions(fbItems)}
           <div class="fb-list">
-            ${fbItems.map((it) => renderFbCard(it)).join("") || `<div class="empty-state" style="padding:22px 10px">暂无审片批注。播放时点击「+ 在此帧记批注」可直接记录帧位置。</div>`}
+            ${[...fbItems].sort((a, b) => ((FB_ORDER[a.status] ?? 5) - (FB_ORDER[b.status] ?? 5)) || (Number(a.timeSec) - Number(b.timeSec))).map((it) => renderFbCard(it)).join("") || `<div class="empty-state" style="padding:22px 10px">暂无审片批注。播放时点击「+ 在此帧记批注」可直接记录帧位置。</div>`}
           </div>
         </div>
       `;
@@ -1011,6 +1053,17 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     };
     container.querySelector("#cmp-prev")?.addEventListener("click", () => stepCmp(-1));
     container.querySelector("#cmp-next")?.addEventListener("click", () => stepCmp(1));
+    container.querySelector("#cmp-loop")?.addEventListener("click", (e) => {
+      loopOn = !loopOn;
+      e.currentTarget.classList.toggle("btn-crimson", loopOn);
+      if (!loopOn) return;
+      const center = Number(compareItems()[cmpIdx]?.fb.timeSec || 0);
+      getCompareVideos().forEach((v) => {
+        v.currentTime = Math.max(0, center - LOOP_HALF);
+        v.playbackRate = playbackRate;
+        v.play().catch(() => {});
+      });
+    });
     container.querySelectorAll(".cmp-clamp").forEach((el) => {
       el.addEventListener("click", () => el.classList.toggle("is-open"));
     });
