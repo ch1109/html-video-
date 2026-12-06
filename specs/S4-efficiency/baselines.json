@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "policy": "仓内真实冷启动基线来源于已实测导出的 S2/S3 工程，外部纯人工同质基线在获得用户实测报告前严禁虚构，保持 unknown。",
+  "cohorts": {
+    "s2-coldstart-hf-9x16": {
+      "label": "S2 冷启动手写 HyperFrames 9:16 队列（35–43s）",
+      "engine": "hyperframes",
+      "aspect": "1080×1920",
+      "sourceProjects": ["PROJECT-S2-MIG-1", "PROJECT-S2-MIG-2", "PROJECT-S2-MIG-3"],
+      "metrics": {
+        "projectCount": 3,
+        "medianLatestRenderWallSec": 16.96,
+        "maxLatestRenderWallSec": 17.29,
+        "medianExportCount": 9,
+        "medianRunsCount": 89,
+        "medianRunsTotalDurationMs": 548058,
+        "totalRecipeShots": 0,
+        "totalOriginalShots": 12
+      }
+    },
+    "s3-director-long-9x16": {
+      "label": "S3 全稿混装导演长片 9:16（189s）",
+      "engine": "html-director",
+      "aspect": "1080×1920",
+      "sourceProjects": ["PROJECT-S3-FULL-OISP"],
+      "metrics": {
+        "projectCount": 1,
+        "medianLatestRenderWallSec": 242.65,
+        "maxLatestRenderWallSec": 242.65,
+        "medianExportCount": 3,
+        "medianRunsCount": 17,
+        "medianRunsTotalDurationMs": 856710,
+        "totalRecipeShots": 0,
+        "totalOriginalShots": 13
+      }
+    },
+    "s3-director-music-16x9": {
+      "label": "S3 非口播音乐驱动导演短片 16:9（20s）",
+      "engine": "html-director",
+      "aspect": "1920×1080",
+      "sourceProjects": ["PROJECT-S3-VISUAL-16X9"],
+      "metrics": {
+        "projectCount": 1,
+        "medianLatestRenderWallSec": 219.54,
+        "maxLatestRenderWallSec": 219.54,
+        "medianExportCount": 2,
+        "medianRunsCount": 14,
+        "medianRunsTotalDurationMs": 449530,
+        "totalRecipeShots": 0,
+        "totalOriginalShots": 5
+      }
+    }
+  },
+  "externalHumanBaseline": {
+    "status": "unknown",
+    "humanMinutesMedian": null,
+    "source": null,
+    "note": "待用户按需提供同等品质 35–45s 政策动效短片的真实人工工时区间；未提供前严禁估算提效倍数。"
+  }
+}

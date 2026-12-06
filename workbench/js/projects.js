@@ -33,26 +33,28 @@ export async function renderProjectsView(container, ctx) {
   function renderBenchmarkPanel() {
     const s = benchmark.summary || {};
     const rows = benchmark.projects || [];
+    const bc = benchmark.baselineComparison || {};
     return `
       <section class="panel" style="margin-bottom:14px">
         <div class="section-head" style="margin-bottom:6px">
           <h3 class="section-title">S4 质量优先 · 效率、缓存与配方复用基线（PRD §19.3）</h3>
-          <span class="mono" style="font-size:11px;color:#71717A">平均导出墙钟 ${s.avgRenderWallSec ?? "unknown"}s · 缓存有效 ${s.totalCacheValidEntries ?? 0}/${s.totalCacheEntries ?? 0}</span>
+          <span class="mono" style="font-size:11px;color:#71717A">中位墙钟 ${s.medianRenderWallSec ?? "—"}s · 最慢 ${s.maxRenderWallSec ?? "—"}s · 缓存 ${s.totalCacheValidEntries ?? 0}/${s.totalCacheEntries ?? 0} · 质量达标 ${s.qualityQualifiedCount ?? 0}/${s.projectCount ?? 0}</span>
         </div>
-        <div class="section-sub">${escapeHtml(benchmark.policyNote || "")}</div>
+        <div class="section-sub">${escapeHtml(benchmark.policyNote || "")}（基线状态：${escapeHtml(bc.efficiencyClaim || "待评测")}）</div>
       </section>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
             <tr>
               <th>项目 ID</th>
+              <th>队列 / 模式</th>
               <th>引擎 / 驱动</th>
               <th>画幅</th>
               <th>导出版本</th>
               <th>最新导出墙钟</th>
               <th>缓存 (有效/总)</th>
               <th>配方 / 原创镜</th>
-              <th>门禁通过</th>
+              <th>质量达标</th>
               <th>外部费用</th>
             </tr>
           </thead>
@@ -63,13 +65,14 @@ export async function renderProjectsView(container, ctx) {
                   <a href="#review/${escapeHtml(r.projectId)}" style="color:#18181B;font-weight:600;text-decoration:none" class="mono">${escapeHtml(r.projectId)}</a>
                   <div style="font-size:11px;color:#71717A">${escapeHtml(r.title)}</div>
                 </td>
+                <td class="mono">${escapeHtml(r.cohort || "—")} · ${escapeHtml(r.creativeMode || "—")}</td>
                 <td class="mono">${escapeHtml(r.engine)} · ${escapeHtml(r.timingDriver)}</td>
                 <td class="mono">${escapeHtml(r.aspect)}</td>
                 <td class="mono">${r.exportCount} (${escapeHtml(r.latestExportVersion || "—")})</td>
                 <td class="mono">${r.latestRenderWallSec !== null && r.latestRenderWallSec !== undefined ? `${r.latestRenderWallSec.toFixed(2)}s` : "—"}</td>
                 <td class="mono">${r.cacheValidEntries}/${r.cacheEntries}</td>
                 <td class="mono">${r.recipeShots} / ${r.originalShots}</td>
-                <td class="mono">${r.checksPass}/${r.checksTotal}</td>
+                <td class="mono">${r.qualityQualified === true ? "达标" : (r.qualityQualified === false ? "未过门禁" : "待审")}</td>
                 <td class="mono">${r.externalSpend === "unknown" ? "unknown" : `${r.externalSpend} ${r.currency}`}</td>
               </tr>
             `).join("")}
