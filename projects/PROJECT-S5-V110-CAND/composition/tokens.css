@@ -1,0 +1,124 @@
+/* 自动生成：tools/compile_tokens.py ← tokens.json（STYLE-002@1.1.0）。禁止手改，修改 tokens.json 后重新编译。 */
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('assets/fonts/NotoSansSC-Regular.otf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('assets/fonts/NotoSansSC-Black.otf');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --canvas-w: 1080px;
+  --canvas-h: 1920px;
+  --safe-top: 156px;
+  --safe-bottom: 235px;
+  --safe-left: 76px;
+  --safe-right: 76px;
+  --caption-top: 1460px;
+  --caption-bottom: 1690px;
+  --caption-left: 76px;
+  --caption-right: 76px;
+  --font-sans: 'Noto Sans SC';
+  --fs-caption: 44px;
+  --fs-label: 76px;
+  --fs-labelXL: 132px;
+  --fs-node: 40px;
+  --fs-tag: 54px;
+  --fs-min: 40px;
+  --lh-normal: 1.48;
+  --lh-tight: 1.08;
+  --color-brass: #C8A86B;
+  --color-crimson: #DF3628;
+  --color-ivory: #EFE9DC;
+  --color-ivorySoft: #B8B0A2;
+  --color-lightbox: #141922;
+  --color-obsidian: #0A0D12;
+  --color-paper: #EAE2D1;
+  --color-paperEdge: #D6CBB4;
+  --color-paperInk: #1A1815;
+  --space-1: 12px;
+  --space-2: 20px;
+  --space-3: 32px;
+  --space-4: 48px;
+  --space-5: 76px;
+  --space-6: 120px;
+  --dur-block: 0.34s;
+  --dur-exit: 0.55s;
+  --dur-overlap: 0.15s;
+  --dur-reveal: 0.56s;
+  --dur-swap: 0.65s;
+  --bg-color: var(--color-obsidian);
+  --bg-texture-strength: 0.045;
+  --el-caption-text: var(--color-ivory);
+  --el-caption-stroke: var(--color-obsidian);
+  --el-caption-stroke-width: 0px;
+  --el-caption-font-size: var(--fs-caption);
+  --el-cardBlock-fill: var(--color-paper);
+  --el-cardBlock-text: var(--color-paperInk);
+  --el-cardBlockDeep-fill: var(--color-obsidian);
+  --el-cardBlockDeep-offset-x: 24px;
+  --el-cardBlockDeep-offset-y: 36px;
+  --el-dotGrid-fill: var(--color-brass);
+  --el-flowGhost-fill: var(--color-ivorySoft);
+  --el-flowGhost-opacity: 0.35;
+  --el-flowLine-stroke: var(--color-crimson);
+  --el-flowLine-stroke-width: 3px;
+  --el-label-fill: var(--color-lightbox);
+  --el-label-text: var(--color-ivory);
+  --el-label-radius: 4px;
+  --el-label-padding: 28px 36px;
+  --el-label-font-size: var(--fs-label);
+  --el-labelXL-fill: var(--color-obsidian);
+  --el-labelXL-text: var(--color-ivory);
+  --el-labelXL-radius: 0px;
+  --el-labelXL-padding: 32px 40px;
+  --el-labelXL-font-size: var(--fs-labelXL);
+  --el-metal-fill: var(--color-brass);
+  --el-metal-stroke: var(--color-ivorySoft);
+  --el-node-fill: var(--color-lightbox);
+  --el-node-text: var(--color-ivory);
+  --el-node-font-size: var(--fs-node);
+  --el-photo-filter: contrast(1.06) brightness(0.92);
+  --el-tag-fill: var(--color-lightbox);
+  --el-tag-text: var(--color-brass);
+  --el-tag-radius: 2px;
+  --el-tag-padding: 14px 24px;
+  --el-tag-font-size: var(--fs-tag);
+  --region-anchorRight-x: 76px;
+  --region-anchorRight-y: 180px;
+  --region-anchorRight-w: 240px;
+  --region-anchorRight-h: 240px;
+  --region-floor-x: 76px;
+  --region-floor-y: 1460px;
+  --region-floor-w: 928px;
+  --region-floor-h: 460px;
+  --region-main-x: 76px;
+  --region-main-y: 156px;
+  --region-main-w: 928px;
+  --region-main-h: 1240px;
+}
+
+.safe-box {
+  position: absolute;
+  top: var(--safe-top);
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+}
+
+.caption-band {
+  position: absolute;
+  left: var(--caption-left);
+  right: var(--caption-right);
+  top: var(--caption-top);
+  height: calc(var(--caption-bottom) - var(--caption-top));
+}

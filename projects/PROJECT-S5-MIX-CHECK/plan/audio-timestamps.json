@@ -1,0 +1,729 @@
+{
+  "engine": "funasr",
+  "model": "funasr/fa-zh",
+  "audio": "projects/PROJECT-S5-MIX-CHECK/inputs/voice-tts.wav",
+  "audioDurationSec": 9.486083,
+  "rawUnits": [
+    {
+      "text": "主",
+      "start": 0.07,
+      "end": 0.23
+    },
+    {
+      "text": "风",
+      "start": 0.23,
+      "end": 0.45
+    },
+    {
+      "text": "格",
+      "start": 0.45,
+      "end": 0.65
+    },
+    {
+      "text": "严",
+      "start": 0.65,
+      "end": 0.83
+    },
+    {
+      "text": "格",
+      "start": 0.83,
+      "end": 1.01
+    },
+    {
+      "text": "锁",
+      "start": 1.01,
+      "end": 1.19
+    },
+    {
+      "text": "定",
+      "start": 1.19,
+      "end": 1.37
+    },
+    {
+      "text": "暗",
+      "start": 1.37,
+      "end": 1.59
+    },
+    {
+      "text": "房",
+      "start": 1.59,
+      "end": 1.83
+    },
+    {
+      "text": "色",
+      "start": 1.83,
+      "end": 2.01
+    },
+    {
+      "text": "板",
+      "start": 2.01,
+      "end": 2.19
+    },
+    {
+      "text": "与",
+      "start": 2.19,
+      "end": 2.37
+    },
+    {
+      "text": "字",
+      "start": 2.37,
+      "end": 2.59
+    },
+    {
+      "text": "体",
+      "start": 2.59,
+      "end": 2.79
+    },
+    {
+      "text": "规",
+      "start": 2.79,
+      "end": 3.03
+    },
+    {
+      "text": "范",
+      "start": 3.05,
+      "end": 3.29
+    },
+    {
+      "text": "跨",
+      "start": 3.57,
+      "end": 3.81
+    },
+    {
+      "text": "参",
+      "start": 3.81,
+      "end": 4.03
+    },
+    {
+      "text": "考",
+      "start": 4.03,
+      "end": 4.27
+    },
+    {
+      "text": "合",
+      "start": 4.29,
+      "end": 4.45
+    },
+    {
+      "text": "法",
+      "start": 4.45,
+      "end": 4.69
+    },
+    {
+      "text": "借",
+      "start": 4.69,
+      "end": 4.85
+    },
+    {
+      "text": "用",
+      "start": 4.85,
+      "end": 5.05
+    },
+    {
+      "text": "精",
+      "start": 5.05,
+      "end": 5.23
+    },
+    {
+      "text": "密",
+      "start": 5.23,
+      "end": 5.41
+    },
+    {
+      "text": "零",
+      "start": 5.41,
+      "end": 5.63
+    },
+    {
+      "text": "重",
+      "start": 5.63,
+      "end": 5.83
+    },
+    {
+      "text": "叠",
+      "start": 5.83,
+      "end": 6.05
+    },
+    {
+      "text": "硬",
+      "start": 6.05,
+      "end": 6.25
+    },
+    {
+      "text": "切",
+      "start": 6.25,
+      "end": 6.45
+    },
+    {
+      "text": "与",
+      "start": 6.45,
+      "end": 6.65
+    },
+    {
+      "text": "锁",
+      "start": 6.65,
+      "end": 6.89
+    },
+    {
+      "text": "相",
+      "start": 6.89,
+      "end": 7.11
+    },
+    {
+      "text": "动",
+      "start": 7.11,
+      "end": 7.35
+    },
+    {
+      "text": "效",
+      "start": 7.35,
+      "end": 7.59
+    },
+    {
+      "text": "严",
+      "start": 7.85,
+      "end": 8.07
+    },
+    {
+      "text": "禁",
+      "start": 8.07,
+      "end": 8.27
+    },
+    {
+      "text": "无",
+      "start": 8.27,
+      "end": 8.45
+    },
+    {
+      "text": "差",
+      "start": 8.45,
+      "end": 8.67
+    },
+    {
+      "text": "别",
+      "start": 8.67,
+      "end": 8.87
+    },
+    {
+      "text": "混",
+      "start": 8.87,
+      "end": 9.09
+    },
+    {
+      "text": "色",
+      "start": 9.09,
+      "end": 9.325
+    }
+  ],
+  "fps": 30.0,
+  "rounding": "startFrame=floor(start*fps); endFrameExclusive=max(ceil(end*fps), startFrame+1)",
+  "tokens": [
+    {
+      "text": "主",
+      "punct": "",
+      "lead": "",
+      "start": 0.07,
+      "end": 0.23,
+      "source": "aligned",
+      "startFrame": 2,
+      "endFrameExclusive": 7
+    },
+    {
+      "text": "风",
+      "punct": "",
+      "lead": "",
+      "start": 0.23,
+      "end": 0.45,
+      "source": "aligned",
+      "startFrame": 6,
+      "endFrameExclusive": 14
+    },
+    {
+      "text": "格",
+      "punct": "",
+      "lead": "",
+      "start": 0.45,
+      "end": 0.65,
+      "source": "aligned",
+      "startFrame": 13,
+      "endFrameExclusive": 20
+    },
+    {
+      "text": "严",
+      "punct": "",
+      "lead": "",
+      "start": 0.65,
+      "end": 0.83,
+      "source": "aligned",
+      "startFrame": 19,
+      "endFrameExclusive": 25
+    },
+    {
+      "text": "格",
+      "punct": "",
+      "lead": "",
+      "start": 0.83,
+      "end": 1.01,
+      "source": "aligned",
+      "startFrame": 24,
+      "endFrameExclusive": 31
+    },
+    {
+      "text": "锁",
+      "punct": "",
+      "lead": "",
+      "start": 1.01,
+      "end": 1.19,
+      "source": "aligned",
+      "startFrame": 30,
+      "endFrameExclusive": 36
+    },
+    {
+      "text": "定",
+      "punct": "",
+      "lead": "",
+      "start": 1.19,
+      "end": 1.37,
+      "source": "aligned",
+      "startFrame": 35,
+      "endFrameExclusive": 42
+    },
+    {
+      "text": "暗",
+      "punct": "",
+      "lead": "",
+      "start": 1.37,
+      "end": 1.59,
+      "source": "aligned",
+      "startFrame": 41,
+      "endFrameExclusive": 48
+    },
+    {
+      "text": "房",
+      "punct": "",
+      "lead": "",
+      "start": 1.59,
+      "end": 1.83,
+      "source": "aligned",
+      "startFrame": 47,
+      "endFrameExclusive": 55
+    },
+    {
+      "text": "色",
+      "punct": "",
+      "lead": "",
+      "start": 1.83,
+      "end": 2.01,
+      "source": "aligned",
+      "startFrame": 54,
+      "endFrameExclusive": 61
+    },
+    {
+      "text": "板",
+      "punct": "",
+      "lead": "",
+      "start": 2.01,
+      "end": 2.19,
+      "source": "aligned",
+      "startFrame": 60,
+      "endFrameExclusive": 66
+    },
+    {
+      "text": "与",
+      "punct": "",
+      "lead": "",
+      "start": 2.19,
+      "end": 2.37,
+      "source": "aligned",
+      "startFrame": 65,
+      "endFrameExclusive": 72
+    },
+    {
+      "text": "字",
+      "punct": "",
+      "lead": "",
+      "start": 2.37,
+      "end": 2.59,
+      "source": "aligned",
+      "startFrame": 71,
+      "endFrameExclusive": 78
+    },
+    {
+      "text": "体",
+      "punct": "",
+      "lead": "",
+      "start": 2.59,
+      "end": 2.79,
+      "source": "aligned",
+      "startFrame": 77,
+      "endFrameExclusive": 84
+    },
+    {
+      "text": "规",
+      "punct": "",
+      "lead": "",
+      "start": 2.79,
+      "end": 3.03,
+      "source": "aligned",
+      "startFrame": 83,
+      "endFrameExclusive": 91
+    },
+    {
+      "text": "范",
+      "punct": "，",
+      "lead": "",
+      "start": 3.05,
+      "end": 3.29,
+      "source": "aligned",
+      "startFrame": 91,
+      "endFrameExclusive": 99
+    },
+    {
+      "text": "跨",
+      "punct": "",
+      "lead": "",
+      "start": 3.57,
+      "end": 3.81,
+      "source": "aligned",
+      "startFrame": 107,
+      "endFrameExclusive": 115
+    },
+    {
+      "text": "参",
+      "punct": "",
+      "lead": "",
+      "start": 3.81,
+      "end": 4.03,
+      "source": "aligned",
+      "startFrame": 114,
+      "endFrameExclusive": 121
+    },
+    {
+      "text": "考",
+      "punct": "",
+      "lead": "",
+      "start": 4.03,
+      "end": 4.27,
+      "source": "aligned",
+      "startFrame": 120,
+      "endFrameExclusive": 129
+    },
+    {
+      "text": "合",
+      "punct": "",
+      "lead": "",
+      "start": 4.29,
+      "end": 4.45,
+      "source": "aligned",
+      "startFrame": 128,
+      "endFrameExclusive": 134
+    },
+    {
+      "text": "法",
+      "punct": "",
+      "lead": "",
+      "start": 4.45,
+      "end": 4.69,
+      "source": "aligned",
+      "startFrame": 133,
+      "endFrameExclusive": 141
+    },
+    {
+      "text": "借",
+      "punct": "",
+      "lead": "",
+      "start": 4.69,
+      "end": 4.85,
+      "source": "aligned",
+      "startFrame": 140,
+      "endFrameExclusive": 146
+    },
+    {
+      "text": "用",
+      "punct": "",
+      "lead": "",
+      "start": 4.85,
+      "end": 5.05,
+      "source": "aligned",
+      "startFrame": 145,
+      "endFrameExclusive": 152
+    },
+    {
+      "text": "精",
+      "punct": "",
+      "lead": "",
+      "start": 5.05,
+      "end": 5.23,
+      "source": "aligned",
+      "startFrame": 151,
+      "endFrameExclusive": 157
+    },
+    {
+      "text": "密",
+      "punct": "",
+      "lead": "",
+      "start": 5.23,
+      "end": 5.41,
+      "source": "aligned",
+      "startFrame": 156,
+      "endFrameExclusive": 163
+    },
+    {
+      "text": "零",
+      "punct": "",
+      "lead": "",
+      "start": 5.41,
+      "end": 5.63,
+      "source": "aligned",
+      "startFrame": 162,
+      "endFrameExclusive": 169
+    },
+    {
+      "text": "重",
+      "punct": "",
+      "lead": "",
+      "start": 5.63,
+      "end": 5.83,
+      "source": "aligned",
+      "startFrame": 168,
+      "endFrameExclusive": 175
+    },
+    {
+      "text": "叠",
+      "punct": "",
+      "lead": "",
+      "start": 5.83,
+      "end": 6.05,
+      "source": "aligned",
+      "startFrame": 174,
+      "endFrameExclusive": 182
+    },
+    {
+      "text": "硬",
+      "punct": "",
+      "lead": "",
+      "start": 6.05,
+      "end": 6.25,
+      "source": "aligned",
+      "startFrame": 181,
+      "endFrameExclusive": 188
+    },
+    {
+      "text": "切",
+      "punct": "",
+      "lead": "",
+      "start": 6.25,
+      "end": 6.45,
+      "source": "aligned",
+      "startFrame": 187,
+      "endFrameExclusive": 194
+    },
+    {
+      "text": "与",
+      "punct": "",
+      "lead": "",
+      "start": 6.45,
+      "end": 6.65,
+      "source": "aligned",
+      "startFrame": 193,
+      "endFrameExclusive": 200
+    },
+    {
+      "text": "锁",
+      "punct": "",
+      "lead": "",
+      "start": 6.65,
+      "end": 6.89,
+      "source": "aligned",
+      "startFrame": 199,
+      "endFrameExclusive": 207
+    },
+    {
+      "text": "相",
+      "punct": "",
+      "lead": "",
+      "start": 6.89,
+      "end": 7.11,
+      "source": "aligned",
+      "startFrame": 206,
+      "endFrameExclusive": 214
+    },
+    {
+      "text": "动",
+      "punct": "",
+      "lead": "",
+      "start": 7.11,
+      "end": 7.35,
+      "source": "aligned",
+      "startFrame": 213,
+      "endFrameExclusive": 221
+    },
+    {
+      "text": "效",
+      "punct": "，",
+      "lead": "",
+      "start": 7.35,
+      "end": 7.59,
+      "source": "aligned",
+      "startFrame": 220,
+      "endFrameExclusive": 228
+    },
+    {
+      "text": "严",
+      "punct": "",
+      "lead": "",
+      "start": 7.85,
+      "end": 8.07,
+      "source": "aligned",
+      "startFrame": 235,
+      "endFrameExclusive": 243
+    },
+    {
+      "text": "禁",
+      "punct": "",
+      "lead": "",
+      "start": 8.07,
+      "end": 8.27,
+      "source": "aligned",
+      "startFrame": 242,
+      "endFrameExclusive": 249
+    },
+    {
+      "text": "无",
+      "punct": "",
+      "lead": "",
+      "start": 8.27,
+      "end": 8.45,
+      "source": "aligned",
+      "startFrame": 248,
+      "endFrameExclusive": 254
+    },
+    {
+      "text": "差",
+      "punct": "",
+      "lead": "",
+      "start": 8.45,
+      "end": 8.67,
+      "source": "aligned",
+      "startFrame": 253,
+      "endFrameExclusive": 261
+    },
+    {
+      "text": "别",
+      "punct": "",
+      "lead": "",
+      "start": 8.67,
+      "end": 8.87,
+      "source": "aligned",
+      "startFrame": 260,
+      "endFrameExclusive": 267
+    },
+    {
+      "text": "混",
+      "punct": "",
+      "lead": "",
+      "start": 8.87,
+      "end": 9.09,
+      "source": "aligned",
+      "startFrame": 266,
+      "endFrameExclusive": 273
+    },
+    {
+      "text": "色",
+      "punct": "。",
+      "lead": "",
+      "start": 9.09,
+      "end": 9.325,
+      "source": "aligned",
+      "startFrame": 272,
+      "endFrameExclusive": 280
+    }
+  ],
+  "sentences": [
+    {
+      "text": "主风格严格锁定暗房色板与字体规范，跨参考合法借用精密零重叠硬切与锁相动效，严禁无差别混色。",
+      "tokenRange": [
+        0,
+        42
+      ],
+      "start": 0.07,
+      "end": 9.325,
+      "startFrame": 2,
+      "endFrameExclusive": 280
+    }
+  ],
+  "diffs": [],
+  "coverage": 1.0,
+  "contentCheck": {
+    "state": "needs-review",
+    "coverage": 0.8095,
+    "diffs": [
+      {
+        "op": "replace",
+        "script": "主风格",
+        "transcript": "封革"
+      },
+      {
+        "op": "replace",
+        "script": "房",
+        "transcript": "防"
+      },
+      {
+        "op": "replace",
+        "script": "合",
+        "transcript": "和"
+      },
+      {
+        "op": "replace",
+        "script": "借",
+        "transcript": "界"
+      },
+      {
+        "op": "replace",
+        "script": "零",
+        "transcript": "灵"
+      },
+      {
+        "op": "replace",
+        "script": "相",
+        "transcript": "箱"
+      }
+    ],
+    "engine": "whisper-cpp/small"
+  },
+  "pauseAgreement": {
+    "state": "pass",
+    "pairs": 3,
+    "maxErrorSec": 0.04800000000000004,
+    "meanErrorSec": 0.01715966666666624,
+    "details": [
+      {
+        "token": 15,
+        "text": "范，",
+        "silence": [
+          3.244167,
+          3.522
+        ],
+        "errorSec": 0.04800000000000004
+      },
+      {
+        "token": 34,
+        "text": "效，",
+        "silence": [
+          7.590396,
+          7.852542
+        ],
+        "errorSec": 0.0025420000000000442
+      },
+      {
+        "token": 41,
+        "text": "色。",
+        "silence": [
+          9.324063,
+          9.486083
+        ],
+        "errorSec": 0.0009369999999986334
+      }
+    ]
+  }
+}

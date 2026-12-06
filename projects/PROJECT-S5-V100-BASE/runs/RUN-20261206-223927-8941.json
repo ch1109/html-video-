@@ -1,0 +1,23 @@
+{
+  "tool": "assemble",
+  "status": "fail",
+  "runId": "RUN-20261206-223927-8941",
+  "artifacts": [
+    "composition/tokens.css",
+    "composition/tokens.js"
+  ],
+  "issues": [
+    {
+      "code": "RECIPE_PARAM_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json:SC02",
+      "message": "SC02.params.sectionTag: 长度 17 > maxLength(16)",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 11
+  },
+  "nextAction": "修正配方参数或素材映射问题后重新 assemble"
+}

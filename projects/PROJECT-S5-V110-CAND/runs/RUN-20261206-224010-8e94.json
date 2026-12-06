@@ -1,0 +1,21 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261206-224010-8e94",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc01-scn-ld-card @ 3.993s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 14422
+  },
+  "nextAction": "执行 studio.py render"
+}

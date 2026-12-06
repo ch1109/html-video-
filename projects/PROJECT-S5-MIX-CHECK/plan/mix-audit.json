@@ -1,0 +1,188 @@
+{
+  "compatRejected": {
+    "tool": "promote.check_compat",
+    "status": "fail",
+    "runId": "RUN-20261206-223826-248d",
+    "artifacts": [],
+    "issues": [
+      {
+        "code": "STYLE_INCOMPATIBLE_VARS",
+        "severity": "blocking",
+        "location": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/scenes/SCN-optics-telemetry/scene.html",
+        "message": "目标风格 STYLE-002@1.0.0 缺少配方 SCN-optics-telemetry 必需的 7 个 CSS 变量：--color-carbon, --color-cyanPulse, --color-hairline, --color-slate, --color-steel, --color-titanium, --color-tungsten",
+        "retryable": false
+      }
+    ],
+    "checks": [
+      {
+        "name": "var-compatibility",
+        "state": "fail",
+        "value": {
+          "missingRequired": 7,
+          "missingOptional": 0
+        },
+        "detail": "需改写配方变量或改用兼容风格"
+      },
+      {
+        "name": "declared-compatible",
+        "state": "needs-review",
+        "value": false,
+        "detail": null
+      }
+    ],
+    "metrics": {
+      "recipeId": "SCN-optics-telemetry",
+      "targetStyle": "STYLE-002@1.0.0",
+      "verdict": "rejected",
+      "declaredCompatible": false,
+      "requiredVars": [
+        "--color-carbon",
+        "--color-cyanPulse",
+        "--color-hairline",
+        "--color-slate",
+        "--color-steel",
+        "--color-titanium",
+        "--color-tungsten",
+        "--font-sans",
+        "--fs-caption",
+        "--fs-label",
+        "--fs-labelXL",
+        "--fs-node",
+        "--fs-tag",
+        "--lh-normal",
+        "--lh-tight",
+        "--safe-left",
+        "--safe-right",
+        "--safe-top"
+      ],
+      "missingRequired": [
+        "--color-carbon",
+        "--color-cyanPulse",
+        "--color-hairline",
+        "--color-slate",
+        "--color-steel",
+        "--color-titanium",
+        "--color-tungsten"
+      ],
+      "missingOptional": [],
+      "adaptationHint": "需在 SCN-optics-telemetry 中替换或补充 ['--color-carbon', '--color-cyanPulse', '--color-hairline', '--color-slate', '--color-steel', '--color-titanium', '--color-tungsten']，并跑通边界检查后再登记 compatibleStyles",
+      "durationMs": 1
+    },
+    "nextAction": "禁止直接混用"
+  },
+  "mixColorConflict": {
+    "tool": "promote.check_mix",
+    "status": "fail",
+    "runId": "RUN-20261206-223826-5683",
+    "artifacts": [],
+    "issues": [
+      {
+        "code": "MIX_CONFLICT",
+        "severity": "blocking",
+        "location": null,
+        "message": "主风格 STYLE-002@1.0.0 已启用 L5 锁定（rules.locked=true），严禁直接混入 STYLE-003@0.1.0 的主体色板",
+        "retryable": false
+      }
+    ],
+    "checks": [
+      {
+        "name": "mix-conflict",
+        "state": "fail",
+        "value": "conflict",
+        "detail": "主风格 STYLE-002@1.0.0 已启用 L5 锁定（rules.locked=true），严禁直接混入 STYLE-003@0.1.0 的主体色板"
+      }
+    ],
+    "metrics": {
+      "primaryStyle": "STYLE-002@1.0.0",
+      "borrowStyle": "STYLE-003@0.1.0",
+      "aspect": "color",
+      "primaryLocked": true,
+      "verdict": "conflict",
+      "conflicts": [
+        "主风格 STYLE-002@1.0.0 已启用 L5 锁定（rules.locked=true），严禁直接混入 STYLE-003@0.1.0 的主体色板"
+      ],
+      "warnings": [],
+      "mergedPreview": {
+        "primaryPalette": {
+          "obsidian": "#0A0D12",
+          "lightbox": "#141922",
+          "ivory": "#EFE9DC",
+          "ivorySoft": "#B8B0A2",
+          "crimson": "#DF3628",
+          "brass": "#C8A86B",
+          "paper": "#EAE2D1",
+          "paperInk": "#1A1815"
+        },
+        "borrowedPalette": {
+          "carbon": "#0B0F17",
+          "slate": "#131A26",
+          "titanium": "#E2E8F0",
+          "steel": "#94A3B8",
+          "cyanPulse": "#38BDF8",
+          "tungsten": "#D4AF37",
+          "hairline": "#1E293B"
+        }
+      },
+      "durationMs": 1
+    },
+    "nextAction": "存在规则冲突，保持主风格规则"
+  },
+  "mixMotionAllowed": {
+    "tool": "promote.check_mix",
+    "status": "pass",
+    "runId": "RUN-20261206-223826-9bb9",
+    "artifacts": [],
+    "issues": [],
+    "checks": [
+      {
+        "name": "mix-conflict",
+        "state": "pass",
+        "value": "compatible",
+        "detail": "允许局部借用"
+      }
+    ],
+    "metrics": {
+      "primaryStyle": "STYLE-002@1.0.0",
+      "borrowStyle": "STYLE-003@0.1.0",
+      "aspect": "motion",
+      "primaryLocked": true,
+      "verdict": "compatible",
+      "conflicts": [],
+      "warnings": [
+        "动效缓动曲线存在差异，借用后须确保符合主风格物理重量感"
+      ],
+      "mergedPreview": {
+        "primaryMotion": {
+          "durations": {
+            "swap": 0.65,
+            "reveal": 0.65,
+            "exit": 0.55,
+            "overlap": 0.15,
+            "block": 0.34
+          },
+          "eases": {
+            "enter": "power3.out",
+            "reveal": "back.out(1.2)",
+            "exit": "power2.in"
+          }
+        },
+        "borrowedMotion": {
+          "durations": {
+            "swap": 0.42,
+            "reveal": 0.48,
+            "exit": 0.36,
+            "overlap": 0.0,
+            "block": 0.25
+          },
+          "eases": {
+            "enter": "power4.out",
+            "reveal": "expo.out",
+            "exit": "power3.in"
+          }
+        }
+      },
+      "durationMs": 1
+    },
+    "nextAction": "可局部借用并建项目候选验证"
+  }
+}

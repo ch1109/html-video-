@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "TAX AUDIT // 02", "leftTitle": "账面名义税率", "leftValue": "8.25%", "rightTitle": "穿透实负税率", "rightValue": "28.4%", "verdictText": "实际穿透税负超三倍", "tiltDeg": 9, "holdSec": 2.8}});

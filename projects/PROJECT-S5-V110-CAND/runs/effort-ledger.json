@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cohort": "s5-multistyle",
+  "creativeMode": "evolve",
+  "humanMinutes": {
+    "prep": null,
+    "review": null,
+    "rework": null
+  },
+  "modelTokens": "unknown",
+  "unrelatedReruns": 0,
+  "failedRuns": 0,
+  "notes": "AT-12 升级对照候选工程：使用 STYLE-002@1.1.0 candidate（1.0.0 指纹纹丝未动），实测 assemble 发射 RECIPE_STYLE_UNDECLARED 告警后继承新版 tokens 正常渲染；v002 达 11/11 pass，待 T5 盲审对照。",
+  "userApproved": false
+}

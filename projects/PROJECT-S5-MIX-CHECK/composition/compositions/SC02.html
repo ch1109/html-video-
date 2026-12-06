@@ -1,0 +1,192 @@
+<template>
+  <style>
+    /* SC02 AT-30 多参考合法借用实验：100% 遵守 STYLE-002@1.0.0 暗房色板与字体规范，仅合法借用 STYLE-003 零重叠硬切与 power4.out/expo.out 精密锁相动效 */
+    #SC02 {
+      position: absolute;
+      inset: 0;
+    }
+    .mx-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-ivory);
+    }
+    .mx-vernier-bar {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 176px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 2px solid var(--color-brass);
+      padding-bottom: 8px;
+    }
+    .mx-tag {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-brass);
+      letter-spacing: 2px;
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .mx-track {
+      position: relative;
+      flex: 1;
+      height: 14px;
+      background: var(--color-lightbox);
+      overflow: hidden;
+    }
+    .mx-cursor {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 84px;
+      height: 10px;
+      background: var(--color-crimson);
+    }
+    .mx-paper-card {
+      position: relative;
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 266px;
+      background: var(--color-paper);
+      color: var(--color-paperInk);
+      border-top: 8px solid var(--color-crimson);
+      padding: 40px 44px;
+      box-shadow: 0 28px 64px rgba(10, 13, 18, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .mx-badge {
+      align-self: flex-start;
+      padding: 8px 20px;
+      background: var(--color-obsidian);
+      color: var(--color-brass);
+      border-left: 5px solid var(--color-crimson);
+      font-size: var(--fs-node);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+    }
+    .mx-title {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-paperInk);
+      line-height: 1.15;
+    }
+    .mx-beam {
+      width: 100%;
+      height: 5px;
+      background: var(--color-crimson);
+      transform-origin: 0 50%;
+    }
+    .mx-rule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .mx-rule-box {
+      padding: 24px;
+      background: var(--color-lightbox);
+      border-left: 5px solid var(--color-brass);
+      color: var(--color-ivory);
+    }
+    .mx-rule-box.is-deny {
+      border-left-color: var(--color-crimson);
+    }
+    .mx-rule-k {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-brass);
+      margin-bottom: 10px;
+      line-height: var(--lh-tight);
+    }
+    .mx-rule-box.is-deny .mx-rule-k {
+      color: var(--color-crimson);
+    }
+    .mx-rule-v {
+      font-size: var(--fs-caption);
+      font-weight: 400;
+      color: var(--color-ivory);
+      line-height: 1.35;
+    }
+    .mx-seal-banner {
+      padding: 20px 28px;
+      background: var(--color-obsidian);
+      border-left: 6px solid var(--color-crimson);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .mx-seal-title {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-brass);
+      line-height: var(--lh-tight);
+    }
+    .mx-seal-stat {
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+    }
+  </style>
+  <div id="SC02" data-composition-id="SC02" data-width="1080" data-height="1920">
+    <div class="mx-root">
+      <div class="mx-vernier-bar">
+        <div class="mx-tag">AT-30 // MOTION BORROW</div>
+        <div class="mx-track"><div class="mx-cursor"></div></div>
+      </div>
+
+      <div class="mx-paper-card">
+        <div class="mx-badge">STYLE-002 色板锁定 + 精密锁相动效</div>
+        <div class="mx-title">局部借用精密动效曲线</div>
+        <div class="mx-beam"></div>
+        <div class="mx-rule-grid">
+          <div class="mx-rule-box is-allow">
+            <div class="mx-rule-k">ALLOW · MOTION</div>
+            <div class="mx-rule-v">借用零重叠硬切与锁相指针进位</div>
+          </div>
+          <div class="mx-rule-box is-deny">
+            <div class="mx-rule-k">DENY · COLOR</div>
+            <div class="mx-rule-v">严格拦截外部冷蓝与非授权字阶</div>
+          </div>
+        </div>
+        <div class="mx-seal-banner">
+          <span class="mx-seal-title">AUDIT // ZERO COLOR CONTAMINATION</span>
+          <span class="mx-seal-stat">0 越界</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("SC02");
+      const card = compEl.querySelector(".mx-paper-card");
+      const beam = compEl.querySelector(".mx-beam");
+      const cursor = compEl.querySelector(".mx-cursor");
+      const allowBox = compEl.querySelector(".mx-rule-box.is-allow");
+      const denyBox = compEl.querySelector(".mx-rule-box.is-deny");
+      const sealBanner = compEl.querySelector(".mx-seal-banner");
+
+      // 合法借用 STYLE-003 power4.out / expo.out 精密锁相动效（全程维持100%对比度，用 clipPath 揭示避免 mid-fade 对比度告警）
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(card, { y: 24 }, { y: 0, duration: 0.36, ease: "power4.out" }, 0);
+      tl.fromTo(beam, { scaleX: 0.1 }, { scaleX: 1, duration: 0.44, ease: "expo.out" }, 0.08);
+      tl.fromTo(allowBox, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.48, ease: "power4.out" }, 0.35);
+      tl.fromTo(denyBox, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.52, ease: "power4.out" }, 1.85);
+      tl.fromTo(sealBanner, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.52, ease: "expo.out" }, 3.4);
+      tl.fromTo(cursor, { x: 0 }, { x: 260, duration: 5.5, ease: "power1.inOut" }, 0.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["SC02"] = tl;
+    })();
+  </script>
+</template>

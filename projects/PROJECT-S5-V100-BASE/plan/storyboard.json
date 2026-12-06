@@ -1,0 +1,132 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "timestampsRef": "plan/audio-timestamps.json",
+  "captionWords": ["子公司", "名义税率", "受控利润", "资金往来"],
+  "tailNote": "末幕两步核验卡收束留白 0.30 秒自然收口。",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "离岸账面名义表象",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "params": {
+        "caseCode": "AUDIT-S5-01",
+        "headline": "离岸账面名义税率",
+        "highlightMetric": "8.25%",
+        "subnote": "表面税负看似低廉却潜藏穿透风险",
+        "holdSec": 2.8,
+        "beamAngleDeg": -4,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 125,
+          "displayMode": "evidence",
+          "scriptText": "海外子公司账面名义税率只有8.25%，",
+          "displayText": "离岸账面名义税率",
+          "cues": [
+            {
+              "name": "sc01-enter",
+              "frame": 6,
+              "anchor": {"token": 0, "text": "海", "edge": "start"},
+              "verify": [{"kind": "appearsBy", "selector": "#SC01", "slackSec": 0.5}]
+            },
+            {
+              "name": "metric-hit",
+              "frame": 87,
+              "anchor": {"token": 13, "text": "8.25", "edge": "start"}
+            }
+          ]
+        }
+      ],
+      "sfxCues": [
+        {"cue": "sc01-enter", "sound": "SFX-reveal", "offsetFrames": 0, "gainDb": -14.0},
+        {"cue": "metric-hit", "sound": "SFX-hit", "offsetFrames": 0, "gainDb": -13.0}
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "穿透实负三倍反差",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "params": {
+        "sectionTag": "TAX AUDIT // 02",
+        "leftTitle": "账面名义税率",
+        "leftValue": "8.25%",
+        "rightTitle": "穿透实负税率",
+        "rightValue": "28.4%",
+        "verdictText": "实际穿透税负超三倍",
+        "tiltDeg": 9,
+        "holdSec": 2.8
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 125,
+          "endFrameExclusive": 260,
+          "displayMode": "motion",
+          "scriptText": "穿透受控利润补缴后，实际税负直逼28.4%，",
+          "displayText": "实际穿透税负超三倍",
+          "cues": [
+            {
+              "name": "sc02-enter",
+              "frame": 125,
+              "anchor": {"token": 14, "text": "穿", "edge": "start"},
+              "verify": [{"kind": "appearsBy", "selector": "#SC02", "slackSec": 0.5}]
+            },
+            {
+              "name": "verdict-lock",
+              "frame": 236,
+              "anchor": {"token": 29, "text": "28.4", "edge": "start"}
+            }
+          ]
+        }
+      ],
+      "sfxCues": [
+        {"cue": "sc02-enter", "sound": "SFX-whip", "offsetFrames": 0, "gainDb": -14.0},
+        {"cue": "verdict-lock", "sound": "SFX-hit", "offsetFrames": 0, "gainDb": -13.0}
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "title": "资金往来合规留痕",
+      "intensity": "normal",
+      "recipeRef": "SCN-lightbox-steps@0.1.0",
+      "params": {
+        "caseCode": "STEP // 03",
+        "sectionTitle": "两步合规留痕要求",
+        "steps": [
+          "逐笔核对受控利润往来凭证",
+          "完整留存穿透纳税备查档案"
+        ],
+        "accentNote": "确保每笔资金往来留痕可查",
+        "holdSec": 1.6,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 260,
+          "endFrameExclusive": 356,
+          "displayMode": "motion",
+          "scriptText": "每笔资金往来必须留痕可查。",
+          "displayText": "每笔往来留痕可查",
+          "cues": [
+            {
+              "name": "sc03-enter",
+              "frame": 260,
+              "anchor": {"token": 30, "text": "每", "edge": "start"},
+              "verify": [{"kind": "appearsBy", "selector": "#SC03", "slackSec": 0.5}]
+            }
+          ]
+        }
+      ],
+      "sfxCues": [
+        {"cue": "sc03-enter", "sound": "SFX-reveal", "offsetFrames": 0, "gainDb": -14.0}
+      ]
+    }
+  ]
+}

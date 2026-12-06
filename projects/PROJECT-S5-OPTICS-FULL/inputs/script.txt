@@ -1,0 +1,6 @@
+# PROJECT-S5-OPTICS-FULL（16:9 · 120 BPM 非口播 · 4 幕精密光学闭环）
+- 模式：music 脉冲驱动（无口播字幕，20.0s / 600 帧 @ 30fps，40 拍同步）
+- SC01 (0–5s): 532NM 光路干涉相位锁定（SCN-optics-telemetry）
+- SC02 (5–10s): 双频共路激光干涉示波对照（SCN-optics-waveform）
+- SC03 (10–15s): 四通道暗场热漂移自校准矩阵（SCN-optics-matrix）
+- SC04 (15–20s): 主动 R3 原创终幕 — 双轴光学准星合束锁定（0.008 λ RMS 全系统同步闭环）

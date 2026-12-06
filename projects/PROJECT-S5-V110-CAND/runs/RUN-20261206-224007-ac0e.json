@@ -1,0 +1,17 @@
+{
+  "tool": "studio.plan",
+  "status": "pass",
+  "runId": "RUN-20261206-224007-ac0e",
+  "artifacts": [
+    "projects/PROJECT-S5-V110-CAND/composition/timing.js",
+    "projects/PROJECT-S5-V110-CAND/composition/index.motion.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "cacheHit": false,
+    "step": "emit_timing",
+    "durationMs": 224
+  },
+  "nextAction": "准备资产后执行 assemble"
+}

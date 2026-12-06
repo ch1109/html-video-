@@ -1,0 +1,268 @@
+<template>
+  <style>
+    /* SCN-lightbox-balance@0.1.0：STYLE-002 暗房黄铜天平与双柱对比（名义税率/表象 vs 真实成本/底线） */
+    #sc02-sc {
+      position: absolute;
+      inset: 0;
+    }
+    .scn-lb-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-ivory);
+    }
+    .scn-lb-ambient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(20, 25, 34, 0.72) 0%, rgba(10, 13, 18, 0) 74%);
+      pointer-events: none;
+    }
+    .scn-lb-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: var(--el-photo-filter);
+      pointer-events: none;
+    }
+    .scn-lb-stage {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 196px;
+      bottom: 540px;
+      background: rgba(20, 25, 34, 0.92);
+      border: 2px solid rgba(200, 168, 107, 0.36);
+      border-radius: 4px;
+      padding: 44px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .scn-lb-tag {
+      align-self: flex-start;
+      padding: 14px 28px;
+      background: rgba(20, 25, 34, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.48);
+      color: var(--color-brass);
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+      letter-spacing: 1px;
+    }
+    .scn-lb-rig {
+      position: relative;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scn-lb-pillar {
+      position: absolute;
+      bottom: 14px;
+      width: 16px;
+      height: 158px;
+      background: linear-gradient(180deg, var(--color-brass) 0%, rgba(200, 168, 107, 0.28) 100%);
+      border-bottom: 10px solid var(--color-brass);
+      transform-origin: 50% 100%;
+    }
+    .scn-lb-pivot {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-brass);
+      border: 6px solid var(--color-obsidian);
+      z-index: 3;
+    }
+    #sc02-scn-lb-beam {
+      position: relative;
+      position: absolute;
+      width: 840px;
+      height: 16px;
+      background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-ivory) 50%, var(--color-crimson) 100%);
+      border: 1px solid rgba(239, 233, 220, 0.35);
+      border-radius: 4px;
+      z-index: 2;
+      transform-origin: 50% 50%;
+      overflow: hidden;
+    }
+    #sc02-scn-lb-pulse {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, var(--color-ivory), transparent);
+      opacity: 0.85;
+    }
+    .scn-lb-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .scn-lb-col {
+      background: rgba(10, 13, 18, 0.92);
+      border: 2px solid rgba(200, 168, 107, 0.4);
+      border-radius: 4px;
+      padding: 38px 30px;
+      box-shadow: 0 22px 54px rgba(10, 13, 18, 0.72);
+    }
+    .scn-lb-col-right {
+      background: var(--color-paper);
+      border: 2px solid var(--color-brass);
+      border-top: 10px solid var(--color-crimson);
+    }
+    .scn-lb-title {
+      font-size: var(--fs-node);
+      font-weight: 400;
+      color: var(--color-ivorySoft);
+      margin-bottom: 22px;
+      line-height: var(--lh-tight);
+      word-break: break-word;
+    }
+    .scn-lb-col-right .scn-lb-title {
+      color: var(--color-paperInk);
+      font-weight: 900;
+    }
+    .scn-lb-val {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+      word-break: break-word;
+    }
+    .scn-lb-col-right .scn-lb-val {
+      color: var(--color-crimson);
+    }
+    #sc02-scn-lb-verdict {
+      background: var(--color-obsidian);
+      border-left: 12px solid var(--color-crimson);
+      border-top: 2px solid var(--color-brass);
+      border-right: 1px solid rgba(200, 168, 107, 0.35);
+      border-bottom: 1px solid rgba(200, 168, 107, 0.35);
+      padding: 28px 34px;
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-normal);
+      word-break: break-word;
+    }
+    .scn-lb-root[data-aspect="16:9"] .scn-lb-stage {
+      left: 120px;
+      right: 120px;
+      top: 88px;
+      bottom: 88px;
+      padding: 28px 40px;
+    }
+    .scn-lb-root[data-aspect="16:9"] .scn-lb-rig {
+      height: 140px;
+    }
+    .scn-lb-root[data-aspect="16:9"] .scn-lb-pillar {
+      height: 100px;
+    }
+    .scn-lb-root[data-aspect="16:9"] .scn-lb-col {
+      padding: 24px 28px;
+    }
+  </style>
+  <div id="sc02-sc" data-composition-id="SC02" data-width="1080" data-height="1920">
+    <div id="sc02-scn-lb-root" class="scn-lb-root" data-aspect="9:16">
+      <div class="scn-lb-ambient"></div>
+      <div id="sc02-scn-lb-stage" class="scn-lb-stage">
+        <div id="sc02-scn-lb-tag" class="scn-lb-tag">实际持有成本</div>
+        <div class="scn-lb-rig">
+          <div id="sc02-scn-lb-pillar" class="scn-lb-pillar"></div>
+          <div id="sc02-scn-lb-beam"><div id="sc02-scn-lb-pulse"></div></div>
+          <div class="scn-lb-pivot"></div>
+        </div>
+        <div class="scn-lb-cols">
+          <div id="sc02-scn-lb-left" class="scn-lb-col">
+            <div id="sc02-scn-lb-ltitle" class="scn-lb-title">名义税率</div>
+            <div id="sc02-scn-lb-lval" class="scn-lb-val">0%</div>
+          </div>
+          <div id="sc02-scn-lb-right" class="scn-lb-col scn-lb-col-right">
+            <div id="sc02-scn-lb-rtitle" class="scn-lb-title">实体门槛</div>
+            <div id="sc02-scn-lb-rval" class="scn-lb-val">重资产</div>
+          </div>
+        </div>
+        <div id="sc02-scn-lb-verdict">低名义税率 ≠ 低运营总成本</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("sc02-sc");
+      const root = document.getElementById("sc02-scn-lb-root");
+      const outerHost = compEl && compEl.parentElement ? compEl.parentElement.closest("[data-composition-id]") : null;
+      const cid = (outerHost && outerHost.getAttribute("data-composition-id")) || 'SC02';
+      const cw = Number((outerHost && outerHost.getAttribute("data-width")) || (compEl && compEl.getAttribute("data-width")) || 1080);
+      const ch = Number((outerHost && outerHost.getAttribute("data-height")) || (compEl && compEl.getAttribute("data-height")) || 1920);
+      if (root && cw > ch) {
+        root.setAttribute("data-aspect", "16:9");
+      }
+
+      const raw = window.RECIPE_PARAMS || {};
+      const scoped = (raw[cid] && typeof raw[cid] === "object") ? raw[cid] : raw;
+      const p = Object.assign({
+        sectionTag: "实际持有成本",
+        leftTitle: "名义税率",
+        leftValue: "0%",
+        rightTitle: "实体门槛",
+        rightValue: "重资产",
+        verdictText: "低名义税率 ≠ 低运营总成本",
+        tiltDeg: 9,
+        holdSec: 1.8,
+        mediaAsset: ""
+      }, scoped);
+
+      document.getElementById("sc02-scn-lb-tag").textContent = p.sectionTag;
+      document.getElementById("sc02-scn-lb-ltitle").textContent = p.leftTitle;
+      document.getElementById("sc02-scn-lb-lval").textContent = p.leftValue;
+      document.getElementById("sc02-scn-lb-rtitle").textContent = p.rightTitle;
+      document.getElementById("sc02-scn-lb-rval").textContent = p.rightValue;
+      document.getElementById("sc02-scn-lb-verdict").textContent = p.verdictText;
+
+      if (p.mediaAsset && root) {
+        const bg = document.createElement("img");
+        bg.className = "scn-lb-backdrop";
+        bg.src = p.mediaAsset;
+        bg.alt = "";
+        root.insertBefore(bg, root.firstChild);
+      }
+
+      const tag = document.getElementById("sc02-scn-lb-tag");
+      const pillar = document.getElementById("sc02-scn-lb-pillar");
+      const beam = document.getElementById("sc02-scn-lb-beam");
+      const leftCol = document.getElementById("sc02-scn-lb-left");
+      const rightCol = document.getElementById("sc02-scn-lb-right");
+      const verdict = document.getElementById("sc02-scn-lb-verdict");
+      const pulse = document.getElementById("sc02-scn-lb-pulse");
+      const tilt = Math.max(-16, Math.min(16, Number(p.tiltDeg) || 9));
+      const hold = Math.max(1.0, Number(p.holdSec) || 1.8);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(tag, { x: -18, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.0);
+      tl.fromTo(pillar, { scaleY: 0.4 }, { scaleY: 1, duration: 0.35, ease: "power3.out" }, 0.0);
+      tl.fromTo(beam, { scaleX: 0.5, rotation: 0 }, { scaleX: 1, rotation: tilt, duration: 0.56, ease: "back.out(1.2)" }, 0.08);
+      tl.fromTo(leftCol, { y: 18, opacity: 0.88 }, { y: -Math.sign(tilt) * 12, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.14);
+      tl.fromTo(rightCol, { y: 22, opacity: 0.88 }, { y: Math.sign(tilt) * 14, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.22);
+      tl.fromTo(verdict, { y: 12, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+      tl.fromTo(pulse, { xPercent: 0 }, { xPercent: 160, duration: 0.65, ease: "power2.inOut" }, 1.15);
+      tl.to(beam, { rotation: tilt * 0.82, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.55);
+      tl.to(leftCol, { y: -Math.sign(tilt) * 6, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.55);
+      tl.to(rightCol, { y: Math.sign(tilt) * 8, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.55);
+      tl.to(pulse, { xPercent: 0, duration: 0.65, ease: "power2.inOut" }, 2.75);
+      tl.to("#sc02-scn-lb-stage", { opacity: 1, duration: 0.1 }, 1.31 + hold);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['SC02'] = tl;
+      if (cid !== 'SC02') {
+        window.__timelines[cid] = tl;
+      }
+    })();
+  </script>
+</template>

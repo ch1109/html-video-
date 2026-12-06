@@ -1,0 +1,133 @@
+{
+  "projectId": "PROJECT-S5-V100-BASE",
+  "title": "跨境受控利润穿透税负核查（STYLE-002@1.0.0 基线版）",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "6afa386eb5b2bffa3aa22ff8291a0e45c9da5bbd4aba5827aa68a84156fa010d",
+      "compositionFingerprint": "sha256:83fbea233736e99fe86c8a73cd063008692d9936a081c21556bbb8d84408a857",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 7.3,
+        "wallSec": 8.35,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "64bb868c5a0c891f0cf3c37b2cdba2e5841842fb5b42449b8892c87e40b18a4b",
+      "compositionFingerprint": "sha256:db8420ae4faa1cd8823a27b6b46cb5911fdc5e86e228a0a4df7c2729537b41f6",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 7.1,
+        "wallSec": 8.21,
+        "log": "checks/render-v002.log"
+      },
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T22:39:26",
+      "runId": "RUN-20261206-223926-4af7"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-06T22:39:38",
+      "runId": "RUN-20261206-223938-6ba1"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:39:39",
+      "runId": "RUN-20261206-223939-4a70"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:39:41",
+      "runId": "RUN-20261206-223941-5d52"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:39:56",
+      "runId": "RUN-20261206-223956-1f31"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:40:04",
+      "runId": "RUN-20261206-224004-9d59"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:40:07",
+      "runId": "RUN-20261206-224007-38f2"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T22:41:52",
+      "runId": "RUN-20261206-224152-6c11",
+      "note": "升级三幕节奏与无空帧切换消除blank-run/static-run"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-06T22:41:53",
+      "runId": "RUN-20261206-224153-a7ad"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:41:53",
+      "runId": "RUN-20261206-224153-f266"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:41:53",
+      "runId": "RUN-20261206-224153-139e"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:42:18",
+      "runId": "RUN-20261206-224218-869a"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:42:27",
+      "runId": "RUN-20261206-224227-f1f3"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:42:30",
+      "runId": "RUN-20261206-224230-7c7e"
+    }
+  ]
+}

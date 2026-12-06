@@ -1,0 +1,44 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "shots": [
+    {
+      "shotId": "S001",
+      "frames": [
+        0,
+        107
+      ],
+      "scriptText": "主风格严格锁定暗房色板与字体规范，",
+      "displayText": "主风格暗房锁定",
+      "cues": [
+        {
+          "name": "sc01-enter",
+          "frame": 2,
+          "anchorText": "主"
+        }
+      ]
+    },
+    {
+      "shotId": "S002",
+      "frames": [
+        107,
+        284
+      ],
+      "scriptText": "跨参考合法借用精密零重叠硬切与锁相动效，严禁无差别混色。",
+      "displayText": "合法借用锁相动效",
+      "cues": [
+        {
+          "name": "sc02-enter",
+          "frame": 107,
+          "anchorText": "跨"
+        },
+        {
+          "name": "mix-lock",
+          "frame": 199,
+          "anchorText": "锁"
+        }
+      ]
+    }
+  ],
+  "tailNote": "末幕合规裁决卡自然收口（AT-30 合法动效借用实证）。"
+}

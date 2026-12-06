@@ -1,0 +1,21 @@
+{
+  "tool": "studio.plan",
+  "status": "fail",
+  "runId": "RUN-20261206-224035-831e",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue mix-lock 帧 200 ≠ token「锁」199",
+      "retryable": false,
+      "shotId": "S002"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 1
+  },
+  "nextAction": "按时间戳修正 storyboard 帧区间/cue 后重试"
+}

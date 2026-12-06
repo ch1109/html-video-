@@ -1,0 +1,60 @@
+{
+  "tool": "studio.revise",
+  "status": "pass",
+  "runId": "RUN-20261206-224307-b07a",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) @ 4.733s",
+      "message": "Contrast is 1.63:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "warning",
+      "location": "div > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) @ 4.733s",
+      "message": "Contrast is 2.27:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "changeKind": "scene_text",
+    "affectedScenes": [
+      "SC02"
+    ],
+    "invalidatedSteps": [
+      "scene:SC02",
+      "assemble",
+      "preview",
+      "check",
+      "render",
+      "output_check"
+    ],
+    "preservedSteps": [
+      "align",
+      "emit_timing",
+      "audio_mix",
+      "assets_acquire",
+      "scene:SC01"
+    ],
+    "invalidatedCacheEntries": [
+      "scene:SC02",
+      "assemble",
+      "check",
+      "output_check"
+    ],
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "durationMs": 21430
+  },
+  "nextAction": "局部修订完成（历史导出已保留）"
+}

@@ -1,0 +1,81 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "timestampsRef": "plan/audio-timestamps.json",
+  "captionWords": ["主风格", "色板", "硬切", "锁相动效"],
+  "tailNote": "末幕合规裁决卡自然收口（AT-30 合法动效借用实证）。",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "主风格暗房视觉锁定",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "params": {
+        "caseCode": "MIX-AT30-01",
+        "headline": "主风格暗房锁定",
+        "highlightMetric": "100%",
+        "subnote": "绝不引入外部风格的色板与字体",
+        "holdSec": 2.0,
+        "beamAngleDeg": -3,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 107,
+          "displayMode": "evidence",
+          "scriptText": "主风格严格锁定暗房色板与字体规范，",
+          "displayText": "主风格暗房锁定",
+          "cues": [
+            {
+              "name": "sc01-enter",
+              "frame": 2,
+              "anchor": {"token": 0, "text": "主", "edge": "start"},
+              "verify": [{"kind": "appearsBy", "selector": "#SC01", "slackSec": 0.5}]
+            }
+          ]
+        }
+      ],
+      "sfxCues": [
+        {"cue": "sc01-enter", "sound": "SFX-reveal", "offsetFrames": 0, "gainDb": -14.0}
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "跨参考合法借用锁相动效",
+      "intensity": "high",
+      "route": "R3",
+      "params": {
+        "mixBorrowFrom": "STYLE-003@0.1.0",
+        "mixAspect": "motion"
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 107,
+          "endFrameExclusive": 284,
+          "displayMode": "motion",
+          "scriptText": "跨参考合法借用精密零重叠硬切与锁相动效，严禁无差别混色。",
+          "displayText": "合法借用锁相动效",
+          "cues": [
+            {
+              "name": "sc02-enter",
+              "frame": 107,
+              "anchor": {"token": 16, "text": "跨", "edge": "start"},
+              "verify": [{"kind": "appearsBy", "selector": "#SC02", "slackSec": 0.5}]
+            },
+            {
+              "name": "mix-lock",
+              "frame": 199,
+              "anchor": {"token": 31, "text": "锁", "edge": "start"}
+            }
+          ]
+        }
+      ],
+      "sfxCues": [
+        {"cue": "sc02-enter", "sound": "SFX-hit", "offsetFrames": 0, "gainDb": -13.0}
+      ]
+    }
+  ]
+}

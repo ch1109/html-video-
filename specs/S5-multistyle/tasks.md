@@ -21,9 +21,9 @@
 - [x] T3.2 走通 `plan → assemble → preview → check → render`，确认 `check_output` 11/11 与 `hf_check` 通过并记录 `effort-ledger.json`
 
 ## T4 `AT-12` 版本升级对照 & `AT-30` 合法借用实片（R4 / R5）
-- [ ] T4.1 创建 `styles/STYLE-002/candidates/1.1.0/` 并完成 `tokens.evidence.json` 100% 校验
-- [ ] T4.2 产出同脚本同音频对照片 `PROJECT-S5-V100-BASE` vs `PROJECT-S5-V110-CAND` 及盲序对比包，校验 `1.0.0` SHA-256 与历史锁定零变化
-- [ ] T4.3 产出 `PROJECT-S5-MIX-CHECK`（含 `AT-11` / `AT-30` 审计记录、暗房合规色彩与精密动效借用），跑通全门禁链
+- [x] T4.1 创建 `styles/STYLE-002/candidates/1.1.0/` 并完成 `tokens.evidence.json` 100% 校验
+- [x] T4.2 产出同脚本同音频对照片 `PROJECT-S5-V100-BASE` vs `PROJECT-S5-V110-CAND` 及盲序对比包，校验 `1.0.0` SHA-256 与历史锁定零变化
+- [x] T4.3 产出 `PROJECT-S5-MIX-CHECK`（含 `AT-11` / `AT-30` 审计记录、暗房合规色彩与精密动效借用），跑通全门禁链
 
 ## T5 独立评审、精修闭环、待审盘点与全量回归（R6）
 - [ ] T5.1 启动三组隔离 `research` Reviewer：审计 `OPTICS-FULL`、盲审 `V100 vs V110` + 审计 `MIX-CHECK`、只读盘点 `PROJECT-S4-REUSE-{1,2,3}` + `OPTICS-DEMO` 输出 `pending-review-audit.md`

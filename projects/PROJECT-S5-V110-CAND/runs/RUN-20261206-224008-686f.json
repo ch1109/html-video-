@@ -1,0 +1,35 @@
+{
+  "tool": "assemble",
+  "status": "pass",
+  "runId": "RUN-20261206-224008-686f",
+  "artifacts": [
+    "composition/tokens.css",
+    "composition/tokens.js",
+    "composition/index.html"
+  ],
+  "issues": [
+    {
+      "code": "RECIPE_STYLE_UNDECLARED",
+      "severity": "warning",
+      "location": "plan/storyboard.json:SC01",
+      "message": "配方 SCN-lightbox-dossier 未在 manifest.compatibleStyles 声明兼容 STYLE-002@1.1.0（变量已满足，建议跑完边界验证后补录）",
+      "retryable": false
+    },
+    {
+      "code": "RECIPE_STYLE_UNDECLARED",
+      "severity": "warning",
+      "location": "plan/storyboard.json:SC02",
+      "message": "配方 SCN-lightbox-balance 未在 manifest.compatibleStyles 声明兼容 STYLE-002@1.1.0（变量已满足，建议跑完边界验证后补录）",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "scenes": 2,
+    "totalFrames": 356,
+    "durationSec": 11.866,
+    "directMode": false,
+    "durationMs": 19
+  },
+  "nextAction": "运行 preview / check"
+}

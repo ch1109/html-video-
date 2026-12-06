@@ -1,0 +1,43 @@
+{
+  "tool": "studio.revise",
+  "status": "pass",
+  "runId": "RUN-20261206-224404-1c67",
+  "artifacts": [],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "changeKind": "scene_text",
+    "affectedScenes": [
+      "SC02"
+    ],
+    "invalidatedSteps": [
+      "scene:SC02",
+      "assemble",
+      "preview",
+      "check",
+      "render",
+      "output_check"
+    ],
+    "preservedSteps": [
+      "align",
+      "emit_timing",
+      "audio_mix",
+      "assets_acquire",
+      "scene:SC01"
+    ],
+    "invalidatedCacheEntries": [
+      "scene:SC02",
+      "assemble",
+      "check",
+      "output_check"
+    ],
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "durationMs": 21822
+  },
+  "nextAction": "局部修订完成（历史导出已保留）"
+}

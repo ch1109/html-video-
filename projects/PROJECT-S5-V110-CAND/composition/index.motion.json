@@ -1,0 +1,20 @@
+{
+  "duration": 11.867,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#SC01",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#SC02",
+      "bySec": 4.667
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#SC03",
+      "bySec": 9.167
+    }
+  ]
+}

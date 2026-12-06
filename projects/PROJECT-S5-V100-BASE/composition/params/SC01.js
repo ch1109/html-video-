@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "AUDIT-S5-01", "headline": "离岸账面名义税率", "highlightMetric": "8.25%", "subnote": "表面税负看似低廉却潜藏穿透风险", "holdSec": 2.8, "beamAngleDeg": -4, "exitDirection": "none"}});

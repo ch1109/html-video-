@@ -1,0 +1,171 @@
+{
+  "projectId": "PROJECT-S5-MIX-CHECK",
+  "title": "跨风格动效锁相借用与合规暗房实测（AT-11/AT-30）",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "2b840dbe98877effa05f73c144977d558eaa8e64a0e2f3a81cc67da3fec55853",
+      "compositionFingerprint": "sha256:ad761ce02101d76e76bf89d179925304c9f927d0890cf2cbbb9263c1f9f414ef",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.2,
+        "wallSec": 7.23,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "6740b69d8403e94fb94e85979baf5170a0beb2a801b28c74c951a8a7dbda1dc0",
+      "compositionFingerprint": "sha256:4dc1b9b78e0ba2581149ad980b7941a9102efc85774694754d7b4755bfcf8ae1",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.2,
+        "wallSec": 7.2,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "补齐连续锁相进位条消除 SC02 static-run",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "47a45643e3b2c44bbeb29f8f768d0696d60e013d5d45333fc2b0ba2781b7e0fb",
+      "compositionFingerprint": "sha256:755a9ec8a816322a93cc6b9522175e2ea2ed5c6156db3831fbd3d0acd3e7a738",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.2,
+        "wallSec": 7.19,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "改用clipPath分拍揭示消除低对比过渡并达static-run<=2.5s",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T22:41:03",
+      "runId": "RUN-20261206-224103-f3bb"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:41:04",
+      "runId": "RUN-20261206-224104-5ff4"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:41:06",
+      "runId": "RUN-20261206-224106-b03f"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:41:18",
+      "runId": "RUN-20261206-224118-23fe"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:41:25",
+      "runId": "RUN-20261206-224125-d7d3"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:41:27",
+      "runId": "RUN-20261206-224127-b189"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T22:43:07",
+      "runId": "RUN-20261206-224307-494e",
+      "note": "补齐连续锁相进位条消除 SC02 static-run"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:43:07",
+      "runId": "RUN-20261206-224307-dcdc"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:43:07",
+      "runId": "RUN-20261206-224307-5743"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:43:18",
+      "runId": "RUN-20261206-224318-ed06"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:43:25",
+      "runId": "RUN-20261206-224325-1e16"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:43:28",
+      "runId": "RUN-20261206-224328-43f3"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T22:44:04",
+      "runId": "RUN-20261206-224404-6c33",
+      "note": "改用clipPath分拍揭示消除低对比过渡并达static-run<=2.5s"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:44:04",
+      "runId": "RUN-20261206-224404-08cf"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:44:04",
+      "runId": "RUN-20261206-224404-1d99"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:44:16",
+      "runId": "RUN-20261206-224416-f1b9"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:44:23",
+      "runId": "RUN-20261206-224423-9697"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:44:25",
+      "runId": "RUN-20261206-224425-d995"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC03': {"caseCode": "STEP // 03", "sectionTitle": "两步合规留痕要求", "steps": ["逐笔核对受控利润往来凭证", "完整留存穿透纳税备查档案"], "accentNote": "确保每笔资金往来留痕可查", "holdSec": 1.6, "exitDirection": "none"}});
