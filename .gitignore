@@ -72,3 +72,5 @@ projects/*/compare/local/
 
 # 工作台运行时状态（任务记录与日志，S6-W1）
 .workbench/
+# 审片抽帧（可由 tools/workbench_frames.py 重新生成）
+projects/*/review/frames/

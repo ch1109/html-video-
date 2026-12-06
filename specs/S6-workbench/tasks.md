@@ -14,7 +14,7 @@
 - [x] T1.4 单测：持久化、重启恢复、取消
 
 ## T2 后端：Agent 修订
-- [ ] T2.1 `tools/workbench_frames.py`：只写入 `projects/<PID>/review/frames/` 的抽帧工具 + 单测
+- [x] T2.1 `tools/workbench_frames.py`：只写入 `projects/<PID>/review/frames/` 的抽帧工具 + 单测
 - [ ] T2.2 `tools/workbench_agent.py`：`build_prompt` / `build_command` / `parse_stream_line` / `audit_outside_changes` / `finalize`
 - [ ] T2.3 批注状态机（6 个状态 + history、`resolved` 兼容、`verified` 只允许用户操作）
 - [ ] T2.4 API：`/revisions`（发起、列表、读取，同项目并发返回 409）、`PATCH feedback` 扩展、`/api/inbox`
