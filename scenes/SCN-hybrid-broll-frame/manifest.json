@@ -1,0 +1,32 @@
+{
+  "id": "SCN-hybrid-broll-frame",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "component",
+  "semanticTags": ["hybrid", "broll", "talk-media", "safe-zone"],
+  "compatibleStyles": ["STYLE-001@0.1.0", "STYLE-002@0.1.0"],
+  "aspectRatios": ["9:16", "16:9"],
+  "durationFrames": {"min": 60, "max": 240, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["displayMode", "sourceTag", "calloutLabel", "audioPolicy", "holdSec"],
+    "properties": {
+      "displayMode": {"type": "string", "enum": ["broll", "talk-media", "evidence"], "default": "broll"},
+      "sourceTag": {"type": "string", "minLength": 2, "maxLength": 18},
+      "calloutLabel": {"type": "string", "minLength": 2, "maxLength": 12},
+      "audioPolicy": {"type": "string", "enum": ["mute", "keep", "mix"], "default": "mute"},
+      "mediaSrc": {"type": "string", "minLength": 0, "maxLength": 160},
+      "holdSec": {"type": "number", "minimum": 1.0, "maximum": 6.0}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-hb-viewport", "scn-hb-badge"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "explicit-per-edit"
+  },
+  "previewRef": "projects/PROJECT-M1-DIRECTOR/previews/v002-grid.png"
+}

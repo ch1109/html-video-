@@ -1,0 +1,37 @@
+{
+  "id": "SCN-editorial-callout",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["editorial", "callout", "index-rule", "cross-aspect"],
+  "compatibleStyles": ["STYLE-001@0.1.0", "STYLE-002@0.1.0"],
+  "aspectRatios": ["9:16", "16:9"],
+  "durationFrames": {"min": 60, "max": 240, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["indexCode", "headline", "metricValue", "points", "holdSec"],
+    "properties": {
+      "indexCode": {"type": "string", "minLength": 2, "maxLength": 16},
+      "headline": {"type": "string", "minLength": 2, "maxLength": 14},
+      "metricValue": {"type": "string", "minLength": 1, "maxLength": 10},
+      "metricCaption": {"type": "string", "minLength": 2, "maxLength": 16},
+      "points": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {"type": "string", "minLength": 2, "maxLength": 24}
+      },
+      "holdSec": {"type": "number", "minimum": 1.0, "maximum": 6.0}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-ec-rule", "scn-ec-metric"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-M3-DIRECTOR/previews/v002-grid.png"
+}

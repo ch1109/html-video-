@@ -76,6 +76,8 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
 
     if engine == "html-director":
         delivery = proj.get("delivery") or {}
+        width = int(delivery.get("width", 1080))
+        height = int(delivery.get("height", 1920))
         fps = int(delivery.get("fps", 30))
         dur_sec = _director_duration_sec(p, proj)
         audio_args: list[str] = []
@@ -84,13 +86,19 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
             audio_file = p / audio_rel
             if audio_file.exists():
                 audio_args = ["--audio", str(audio_file.resolve())]
+        fmt_args: list[str] = []
+        if delivery.get("exportFormat"):
+            fmt_args = ["--format", str(delivery["exportFormat"])]
         cmd = [
             "node",
             str(DIRECTOR_EXPORTER),
             "--html", str((p / "output_video.html").resolve()),
             "--out", str((p / out_rel).resolve()),
+            "--width", str(width),
+            "--height", str(height),
             "--fps", str(fps),
             "--duration", str(dur_sec),
+            *fmt_args,
             *audio_args,
         ]
         cp = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=1800)
@@ -101,7 +109,7 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
             return res
         fp = director_fingerprint(p)
         render_meta = {
-            "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --fps {fps} --duration {dur_sec}",
+            "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --width {width} --height {height} --fps {fps} --duration {dur_sec}",
             "engine": "html-director",
             "reportedRenderSec": None,
             "wallSec": wall,

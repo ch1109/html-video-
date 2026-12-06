@@ -1,9 +1,9 @@
 # S3 核心自动生产闭环 — 任务清单（tasks.md）
 
-> 状态：**draft（待用户确认，2026-12-06）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求与验收用例
+> 状态：**已确认（2026-12-06）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求与验收用例
 
 ## T0 启动确认（开工门禁）
-- [ ] T0.1 用户审阅 `specs/S3-production/{requirements,design,tasks}.md` 并拍板 **Q1–Q5**（Q5 已于 2026-12-06 确认「并行推进」先行实施 T1–T4；Q1–Q4 待 T5–T7 开工前确认）
+- [x] T0.1 用户审阅 `specs/S3-production/{requirements,design,tasks}.md` 并拍板 **Q1–Q5**（2026-12-06 已全数确认：Q1 `1203-oisp-full` + `tts-preview` + 本地实拍片段混装；Q2 不绑定 `STYLE-002`，两条实片按 `director-craft.md` 自立 `STYLE_PACK`；Q3 Pexels 保持离线 Mock；Q4 `16:9` 采用 `music` 节拍驱动；Q5 并行推进）
 
 ## T1 统一底座、缓存、预算守卫与通用契约扩展（TDD，R1–R2）
 - [x] T1.1 新增 `tools/_cache.py` 及单测 `tests/test_cache_and_budget.py`：实现步骤输入指纹、Scene 依赖失效扩散计算、局部改字不失效上游音轨/他镜缓存
@@ -27,10 +27,10 @@
 - [x] T4.1 新增 `scripts/s3_resilience.py`，在临时工程执行全套 6 类真实故障/修订注入（缺素材恢复 AT-07、单 Scene 修订缓存命中 AT-08/21、预算耗尽停机 AT-20、三类错误分治修复 AT-22、Pexels 异常 AT-18、生图无权限阻塞 AT-14）
 - [x] 验证：`.venv/bin/python scripts/s3_resilience.py` 输出全项符合预期（`pass`，6/6 通过）
 
-## T5 暗房审片台风格资产化与参数化配方（R4）
-- [ ] T5.1 按 `director-craft.md` 与 `ADR-003` 整理候选风格包 `styles/STYLE-002/candidates/0.1.0/`（`design.md`、`tokens.json`、`tokens.evidence.json`、`tokens.css`），并通过 `compile_tokens.py lint | evidence` 与 `sync_registry.py`
-- [ ] T5.2 抽离或重铸至少 2 个暗房物理质感参数化配方并在 `AT-17` 下用短/长边界替换文案及素材通过实渲染与 `validate_recipes.py --check-hf`
-- 验证：风格资产 0 `AP-013`/`AP-014` 违例；`compile_tokens` 证据覆盖率 100%
+## T5 通用高质感参数化配方与 AT-17 替换验证（R4）
+- [x] T5.1 按 `director-craft.md` 新增 2 个跨画幅高质感参数化配方（`SCN-editorial-callout` 与 `SCN-hybrid-broll-frame`，支持 `9:16` / `16:9`），通过 `validate_recipes.py --check-hf` 与 `sync_registry.py`
+- [x] T5.2 通过 `tests/test_at17_craft_recipes.py` 验证 AT-17（替换文案参数与合法素材完成装配且共享源码 sha256 零修改，越界参数强阻断）；两条实片按 Q2 自立 `STYLE_PACK.md` 不绑定 `STYLE-002@0.1.0`
+- [x] 验证：`validate_recipes.py --check-hf` 全部 9 个配方 18/18 边界用例 `ok: true`；`sync_registry.py` 0 issues（`styles: 3, recipes: 9, assets: 6`）
 
 ## T6 实片一：完整真实脚本自主出片 `PROJECT-S3-FULL-OISP`（R5/R7，AT-06/07/08/09/16/19/21）
 - [ ] T6.1 通过 `studio.py init → plan` 完成全脚本导演规划与 Sound-First 音频/对齐（`mixed` 混合包装 + 私有库素材检索调用 AT-16/19）

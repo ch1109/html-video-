@@ -1,6 +1,6 @@
 # S3 核心自动生产闭环 — 需求规格（requirements.md）
 
-> 状态：**draft（待用户确认，2026-12-06）**｜阶段：S3｜依据：`PRD.md` §3.3、§9–§13、§18–§19（AT-06/07/08/09/10/13/14/15/16/17/18/19/20/21/22/27/28/29）；`director-craft.md`、`asset-acquisition.md`、`creative-profiles.md`、`editing-grammar.md`、`performance-budget.md`、`recipe-contract.md`、`qa-repair.md`；`ADR-003`
+> 状态：**已确认（2026-12-06）**｜阶段：S3｜依据：`PRD.md` §3.3、§9–§13、§18–§19（AT-06/07/08/09/10/13/14/15/16/17/18/19/20/21/22/27/28/29）；`director-craft.md`、`asset-acquisition.md`、`creative-profiles.md`、`editing-grammar.md`、`performance-budget.md`、`recipe-contract.md`、`qa-repair.md`；`ADR-003`
 > S3 的目标是打通「脚本与主节拍规划 → 私有/公共/程序素材获取 → 暗房高质感风格与配方装配 → 门禁校验 → 双引擎渲染（HyperFrames / `html-director`）→ 失败恢复与局部修订」的端到端自动生产闭环，并通过真实完整长片与跨画幅非口播项目实物验收。
 
 ---
@@ -49,8 +49,8 @@
 - **R3.2（统一供应链适配器 `tools/asset_acquire.py`）**：系统应提供 `search(request)`、`acquire(candidate, permissions, budget)`、`inspect(localFile)` 统一契约与 CLI，覆盖 `local` / `pexels` / `procedural` / `image-generation`（外部生成按权限选配）。所有请求必须校验 `permissions`（`network / publicAssetSearch / paidGeneration`）与 `budget`；Pexels 或外部生图无密钥、断网、超额、许可为 `unverified`/`forbidden` 时，**必须返回结构化阻塞错误并将项目或该资产置为 `blocked`，严禁降级虚构为已获取（AT-14、AT-18）**。
 - **R3.3（商业成片授权与真实性底线）**：商业成片必需资产严禁使用 `unverified`、`reference-only` 或 `forbidden`；政策文件与真实事实证据缺失时要么真实人工补件要么明确标为程序化示意（AP-010），AI 生图仅限抽象隐喻与统一质感底景且禁止图像内嵌精确文字与数字。
 
-### R4 高质感风格资产化与参数化配方装配（AT-17）
-- **R4.1（暗房审片台风格资产化）**：按照 `system/standards/director-craft.md` 与 `ADR-003`，将 `PROJECT-M3-DIRECTOR (v002)` 的实体暗房光学审片台美学提炼为候选风格包 `styles/STYLE-002/candidates/0.1.0/`（含完整 `design.md`、`tokens.json`、`tokens.evidence.json`、`tokens.css` 与 `compile_tokens lint/evidence` 100% 校验），避免 `AP-013` 廉价看板化与 `AP-014` 机械微动。
+### R4 跨主题高质感配方与参数化装配（AT-17 / AT-29）
+- **R4.1（独立专属视觉世界与高质感参数化配方）**：按照 `system/standards/director-craft.md` 与 `AT-29`，不强制绑定单一全局 `STYLE-002` 模板，为两条 S3 实片各自从脚本长出专属 `STYLE_PACK.md` 视觉世界；同时在 `scenes/` 沉淀至少 2 个支持多画幅的跨主题高质感参数化配方（消除 `AP-013` 廉价看板与 `AP-014` 机械微动）。
 - **R4.2（参数化装配 `tools/assemble.py`）**：支持 R1/R2 按 `scenes/<SCN-id>/manifest.json` 校验 `params` 后装配 `composition/` 或导演工程占位片段（复用 `tools/_recipe.py`），并支持按 `AT-17` 在不修改配方代码的前提下仅通过替换文案参数与合法素材通过参数校验、边界检查与真实渲染。
 
 ### R5 混合包装与 Sound-First 完整脚本闭环（AT-06/19）
@@ -76,18 +76,10 @@
 
 ---
 
-## 4. 待用户确认边界清单（T0 拍板事项 Q1–Q5）
+## 4. 用户确认边界结果（2026-12-06 拍板）
 
-启动 S3 编码（T1）前，需请用户明确以下 5 项范围与素材边界（其余工程设计按本规格默认落地）：
-
-1. **Q1（实片一脚本、口播与混装素材口径）**：
-   - 是否沿用已归档全稿 [1203-oisp-full.txt](file:///Users/chch/Desktop/%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E7%B3%BB%E7%BB%9F/AI_Video_Studio_V2.2/specs/S2-migration/scripts/1203-oisp-full.txt) 作为 `PROJECT-S3-FULL-OISP` 剧本（约 2–3 分钟全片），还是另行指定一条新脚本？
-   - 是否会提供真实录制的口播音/视频用于实测 `AT-06 / AT-19`，还是继续用 `tts-preview`（或本地离线实测片段模拟已粗剪真人口播 `edited-talk` + `broll`）并在验收报告中明确标注？
-2. **Q2（暗房风格 `STYLE-002` 资产化方向）**：
-   - 是否同意按 `director-craft.md` 将 `PROJECT-M3-DIRECTOR (v002)` 的暗房审片台视觉语言沉淀为 **`STYLE-002@0.1.0`** 候选风格（取代偏廉价网页感的 `STYLE-001@0.1.0` 作为 S3 重点验证风格）？
-3. **Q3（Pexels 公共素材在线实测授权）**：
-   - `AT-18` 要求测试「合法 Pexels 搜索、下载、许可记录 + 无密钥/超限阻断」：你是否授权在本地环境变量配置 `PEXELS_API_KEY` 并允许 S3 对 `pexels.com` 发起受控只读检索与免版税小样下载实测？若当前暂不接入真实密钥，则 S3 默认先验收离线 Mock + 真实无密钥/断网阻断路径，待接入密钥后再补一次在线实跑。
-4. **Q4（实片二 AT-27 `16:9` 横屏非口播选题与主节拍）**：
-   - 更偏好 **A. `music` 音乐/节拍驱动**（使用本地程序合成节奏音轨，无口播无字幕的 16:9 横屏视觉短片），还是 **B. `silent` 纯无声视觉驱动**（高质感商业数据/架构动态海报）？
-5. **Q5（工作区并发目录的协调顺序）**：
-   - 当前工作区存在未提交的并发修改：`tools/export_html_video.mjs` 与 `projects/PROJECT-M1-DIRECTOR/`、`projects/PROJECT-M2-DIRECTOR/`。S3 启动时是**先等你合并/收尾这批导演短片改动后再基于新基线开工**，还是 **S3 先在独立新增文件与测试上并行推进、互不覆盖你的未提交改动**？（2026-12-06 用户确认：并行推进——S3 先在独立新模块与测试上推进 T1–T4，不触碰工作区并发目录；Q1–Q4 待 T5–T7 开工前确认）
+1. **Q1（实片一脚本与口播/混装素材口径）**：已确认沿用全稿 [1203-oisp-full.txt](file:///Users/chch/Desktop/%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E7%B3%BB%E7%BB%9F/AI_Video_Studio_V2.2/specs/S2-migration/scripts/1203-oisp-full.txt)，采用 **`tts-preview` + 本地实拍测试片段模拟混装**（`AT-06 / AT-19`）。
+2. **Q2（风格与配方路线）**：已确认**不绑定 `STYLE-002@0.1.0`**；按 `director-craft.md`（`AT-29`）为两条实片各自从脚本长出专属 `STYLE_PACK.md`，T5 补齐 2 个通用高质感参数化配方与 `AT-17` 替换验收。
+3. **Q3（Pexels 在线实测授权）**：已确认**保持离线 Mock + 无密钥真阻断路径**。
+4. **Q4（实片二 `AT-27` `16:9` 横屏非口播选题与主节拍）**：已确认采用 **A. `music` 音乐节拍驱动**。
+5. **Q5（工作区并发目录的协调顺序）**：已确认**并行推进**（T1–T4 已先行落地，并发导演短片分支已合入 `42ff407`）。

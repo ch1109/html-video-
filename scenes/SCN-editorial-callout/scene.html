@@ -1,0 +1,124 @@
+<template>
+  <style>
+    /* SCN-editorial-callout@0.1.0：跨画幅编辑杂志微距索引排版（细线校准标尺 + 衬线大数字 + 分条要点揭示） */
+    #sc01 { position: absolute; inset: 0; }
+    #scn-ec-frame {
+      position: absolute; left: 72px; right: 72px; top: 180px; bottom: 260px;
+      border-top: 2px solid var(--color-ink);
+      border-bottom: 2px solid var(--color-steelDark);
+      padding: 36px 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    #scn-ec-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    #scn-ec-code {
+      background: var(--color-ink); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900; padding: 8px 18px;
+      letter-spacing: 0.04em; white-space: nowrap; clip-path: inset(0 100% 0 0);
+    }
+    #scn-ec-rule {
+      flex: 1; height: 4px; background: var(--color-cobalt); transform-origin: 0 50%;
+    }
+    #scn-ec-headline {
+      margin-top: 24px; font-size: var(--fs-label); font-weight: 900;
+      color: var(--color-ink); line-height: var(--lh-tight);
+      clip-path: inset(0 100% 0 0);
+    }
+    #scn-ec-metric-row {
+      margin-top: 20px; display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap;
+    }
+    #scn-ec-metric {
+      font-size: var(--fs-labelXL); font-weight: 900; color: var(--color-cobalt);
+      line-height: 1; opacity: 0;
+    }
+    #scn-ec-caption {
+      font-size: var(--fs-node); font-weight: 400; color: var(--color-steelDark);
+      line-height: var(--lh-normal); opacity: 0;
+    }
+    #scn-ec-points {
+      margin-top: 24px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .scn-ec-pt {
+      border-left: 6px solid var(--color-cobalt); padding: 10px 18px;
+      background: var(--color-white); color: var(--color-ink);
+      font-size: var(--fs-node); font-weight: 900; line-height: var(--lh-normal);
+      opacity: 0;
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="scn-ec-stage" class="k-stage">
+      <div id="scn-ec-frame">
+        <div>
+          <div id="scn-ec-meta">
+            <div id="scn-ec-code">SECTION 01</div>
+            <div id="scn-ec-rule"></div>
+          </div>
+          <div id="scn-ec-headline">穿透核验标准</div>
+          <div id="scn-ec-metric-row">
+            <div id="scn-ec-metric">50%</div>
+            <div id="scn-ec-caption">间接持股阈值</div>
+          </div>
+        </div>
+        <div id="scn-ec-points">
+          <div class="scn-ec-pt" id="scn-ec-p1"></div>
+          <div class="scn-ec-pt" id="scn-ec-p2"></div>
+          <div class="scn-ec-pt" id="scn-ec-p3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const p = Object.assign({
+        indexCode: "SECTION 01",
+        headline: "穿透核验标准",
+        metricValue: "50%",
+        metricCaption: "间接持股阈值",
+        points: ["源头穿透", "投委会前置隔离"],
+        holdSec: 1.5
+      }, (window.RECIPE_PARAMS && window.RECIPE_PARAMS.SC01) || window.RECIPE_PARAMS || {});
+
+      document.getElementById("scn-ec-code").textContent = p.indexCode;
+      document.getElementById("scn-ec-headline").textContent = p.headline;
+      document.getElementById("scn-ec-metric").textContent = p.metricValue;
+      const capEl = document.getElementById("scn-ec-caption");
+      if (p.metricCaption) {
+        capEl.textContent = p.metricCaption;
+      } else {
+        capEl.style.display = "none";
+      }
+
+      const ptEls = [
+        document.getElementById("scn-ec-p1"),
+        document.getElementById("scn-ec-p2"),
+        document.getElementById("scn-ec-p3")
+      ];
+      const pts = Array.isArray(p.points) ? p.points : [];
+      ptEls.forEach((el, idx) => {
+        if (idx < pts.length) {
+          el.textContent = pts[idx];
+        } else {
+          el.style.display = "none";
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#scn-ec-code", { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" }, 0.05)
+        .fromTo("#scn-ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.12)
+        .to("#scn-ec-headline", { clipPath: "inset(0 0% 0 0)", duration: 0.42, ease: "power3.out" }, 0.25)
+        .fromTo("#scn-ec-metric", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.45)
+        .to("#scn-ec-caption", { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.55);
+
+      ptEls.forEach((el, idx) => {
+        if (idx < pts.length) {
+          tl.fromTo(el, { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.72 + idx * 0.18);
+        }
+      });
+      const hold = Math.max(1.0, Number(p.holdSec) || 1.5);
+      tl.to("#scn-ec-frame", { y: 0, duration: hold }, 1.25);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

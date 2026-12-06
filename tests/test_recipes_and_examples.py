@@ -31,7 +31,11 @@ EXPECTED_STYLE2_RECIPES = [
     "SCN-lightbox-balance",
     "SCN-lightbox-dossier",
 ]
-EXPECTED_RECIPES = sorted(EXPECTED_STYLE1_RECIPES + EXPECTED_STYLE2_RECIPES)
+EXPECTED_CROSS_RECIPES = [
+    "SCN-editorial-callout",
+    "SCN-hybrid-broll-frame",
+]
+EXPECTED_RECIPES = sorted(EXPECTED_STYLE1_RECIPES + EXPECTED_STYLE2_RECIPES + EXPECTED_CROSS_RECIPES)
 
 
 def test_all_recipes_manifests_and_boundary_examples():
