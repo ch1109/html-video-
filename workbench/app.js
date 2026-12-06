@@ -146,13 +146,16 @@ function updateTopbar() {
 }
 
 async function renderCurrentRoute() {
+  // 连续触发（如双击）时只让最后一次渲染落地，过期的渲染在异步加载后自行退出
+  const seq = (ctx.renderSeq = (ctx.renderSeq || 0) + 1);
   await ensureActiveProject();
+  if (seq !== ctx.renderSeq) return;
   updateTopbar();
   try {
     if (state.route === "projects") {
       await renderProjectsView(mainCanvas, ctx);
     } else if (state.route === "review") {
-      await renderReviewView(mainCanvas, ctx);
+      await renderReviewView(mainCanvas, ctx, seq);
     } else if (state.route === "storyboard") {
       await renderStoryboardView(mainCanvas, ctx);
     } else if (state.route === "assets") {

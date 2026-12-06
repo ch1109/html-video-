@@ -1419,3 +1419,18 @@ div.rev-warn { padding-left: 0; }
 @media (prefers-reduced-motion: reduce) {
   .status-dot.is-pulsing, .fb-st-progress::before, .rev-pulse, .rev-card, .inbox-strip { animation: none; }
 }
+
+/* 对照槽位：标签不换行，版本下拉可收缩（真实仓库项目多、选项标题长） */
+.compare-slot-head > span { flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
+.compare-slot-head select {
+  flex: 0 1 auto; min-width: 0; max-width: 220px; width: auto;
+  background: #18181B; color: #F4F4F5; border-color: rgba(255, 255, 255, 0.16);
+  padding: 3px 8px; font-size: 12px; text-overflow: ellipsis;
+}
+/* 对照详情：长说明默认两行，点击展开 */
+.cmp-clamp {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; cursor: pointer; min-width: 0;
+}
+.cmp-clamp.is-open { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.compare-slot, .compare-slot-head { min-width: 0; }

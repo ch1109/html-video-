@@ -30,7 +30,7 @@ function dotCls(state) {
   return "";
 }
 
-export async function renderReviewView(container, ctx) {
+export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
   const projects = ctx.state.projectsCache || [];
   if (!projects.length) {
     container.innerHTML = `<div class="panel empty-state">暂无项目，请先新建项目。</div>`;
@@ -39,6 +39,7 @@ export async function renderReviewView(container, ctx) {
 
   let pid = ctx.state.activeProjectId || projects[0].projectId;
   let detail = await api.getProject(pid);
+  if (seq !== ctx.renderSeq) return; // 已有更新的渲染，不再消费跳转意图、不覆盖页面
   const allCompareCandidates = [];
   for (const p of projects) {
     if (p.latestExport) {
@@ -321,7 +322,7 @@ export async function renderReviewView(container, ctx) {
           <div class="compare-slot">
             <div class="compare-slot-head">
               <span class="mono">${escapeHtml(leftLabel)}</span>
-              <select class="select" id="cmp-sel-a" style="width:auto;background:#18181B;color:#F4F4F5;border-color:rgba(255,255,255,0.16);padding:3px 8px;font-size:12px">
+              <select class="select" id="cmp-sel-a" >
                 ${options.map((o) => `<option value="${escapeHtml(o.url)}" ${o.url === compareLeftUrl ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
               </select>
             </div>
@@ -330,7 +331,7 @@ export async function renderReviewView(container, ctx) {
           <div class="compare-slot">
             <div class="compare-slot-head">
               <span class="mono">${escapeHtml(rightLabel)}</span>
-              <select class="select" id="cmp-sel-b" style="width:auto;background:#18181B;color:#F4F4F5;border-color:rgba(255,255,255,0.16);padding:3px 8px;font-size:12px">
+              <select class="select" id="cmp-sel-b" >
                 ${options.map((o) => `<option value="${escapeHtml(o.url)}" ${o.url === compareRightUrl ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
               </select>
             </div>
@@ -487,8 +488,8 @@ export async function renderReviewView(container, ctx) {
         </div>
         <div class="cmp-detail">
           <div class="cmp-detail-text">
-            <div><span class="cmp-k">批注</span>${escapeHtml(cur.fb.comment)}</div>
-            ${cur.result?.summary ? `<div><span class="cmp-k">Agent</span>${escapeHtml(cur.result.summary)}</div>` : ""}
+            <div><span class="cmp-k">批注</span><span class="cmp-clamp" title="点击展开全文">${escapeHtml(cur.fb.comment)}</span></div>
+            ${cur.result?.summary ? `<div><span class="cmp-k">Agent</span><span class="cmp-clamp" title="点击展开全文">${escapeHtml(cur.result.summary)}</span></div>` : ""}
           </div>
           <div class="cmp-detail-actions">
             <span class="fb-status ${st.cls}">${st.label}</span>
@@ -1010,6 +1011,9 @@ export async function renderReviewView(container, ctx) {
     };
     container.querySelector("#cmp-prev")?.addEventListener("click", () => stepCmp(-1));
     container.querySelector("#cmp-next")?.addEventListener("click", () => stepCmp(1));
+    container.querySelectorAll(".cmp-clamp").forEach((el) => {
+      el.addEventListener("click", () => el.classList.toggle("is-open"));
+    });
     container.querySelector("#cmp-exit")?.addEventListener("click", () => {
       compareRev = null;
       draw();
