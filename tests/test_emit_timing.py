@@ -198,3 +198,61 @@ def test_composition_duration_truncates_so_render_frame_count_matches():
     assert bad and bad["code"] == "COMPOSITION_DURATION_MISMATCH"
     assert et.composition_duration_issue(html.format("21.533"), 646, 30) is None
     assert et.composition_duration_issue(html.format("14.0"), 420, 30) is None
+
+
+def test_holds_for_passes_and_blocks_short_duration():
+    s = sb()
+    s["scenes"][0]["shots"][1]["endFrameExclusive"] = 90
+    s["scenes"][0]["shots"][1]["cues"][0]["verify"] = [
+        {"kind": "holdsFor", "selector": "#lbl-ok", "minSec": 1.0, "revealSec": 0.5}
+    ]
+    assert et.validate(s, TS) == []
+    holds, issues = et.collect_label_holds(s)
+    assert not issues and holds[0]["holdSec"] == pytest.approx(1.5)
+    m = et.build_motion(s)
+    assert m["assertions"] == [{"kind": "appearsBy", "selector": "#lbl-ok", "bySec": 1.7}]
+    assert et.build_timing(s, TS)["labelHolds"] == holds
+
+    # 扣除 revealSec=0.5 后仅剩 0.5s < 1.0s：阻断
+    s["scenes"][0]["shots"][1]["endFrameExclusive"] = 60
+    bad = et.validate(s, TS)
+    assert len(bad) == 1 and bad[0]["code"] == "LABEL_HOLD_TOO_SHORT" and bad[0]["holdSec"] == pytest.approx(0.5)
+
+
+def test_holds_for_until_cue_and_unknown_cue():
+    s = sb()
+    s["scenes"][0]["shots"][1]["endFrameExclusive"] = 80
+    s["scenes"][0]["shots"][1]["cues"].append({"name": "exit", "frame": 45, "anchor": {"token": 3, "edge": "end"}})
+    s["scenes"][0]["shots"][1]["cues"][0]["verify"] = [
+        {"kind": "holdsFor", "selector": "#lbl-a", "minSec": 1.0, "untilCue": "exit"}
+    ]
+    # 30 -> 45 仅 0.5s < 1.0s
+    assert et.validate(s, TS)[0]["code"] == "LABEL_HOLD_TOO_SHORT"
+
+    s["scenes"][0]["shots"][1]["cues"][0]["verify"][0]["untilCue"] = "missing"
+    assert et.validate(s, TS)[0]["code"] == "UNKNOWN_UNTIL_CUE"
+
+
+def test_label_repeat_caption_warning_and_exemptions():
+    toks = _toks("建立严格的隔离回避机制")
+    ts = {"fps": 30, "tokens": toks}
+    caps = et.caption_groups(ts, offset=0)
+    s = {
+        "fps": 30,
+        "audioOffsetFrames": 0,
+        "labelExempt": ["建立严格的隔离回避机制"],
+        "scenes": [{"sceneId": "SC-01", "shots": [
+            {"shotId": "S001", "startFrame": 0, "endFrameExclusive": 110,
+             "displayText": "隔离回避",  # <= 5 字短词自动豁免
+             "cues": [{"name": "c1", "frame": 10, "anchor": {"token": 1, "edge": "start"},
+                       "labelText": "建立严格的隔离回避机制"}]}]}],
+    }
+    assert et.label_repeat_issues(s, caps) == []  # 命中 labelExempt 白名单
+
+    s.pop("labelExempt")
+    got = et.label_repeat_issues(s, caps)
+    assert len(got) == 1 and got[0]["code"] == "LABEL_REPEATS_CAPTION" and got[0]["severity"] == "warning"
+
+    # 不重叠时段不误报
+    caps_later = [{"text": "建立严格的隔离回避机制", "startFrame": 120, "endFrameExclusive": 200}]
+    assert et.label_repeat_issues(s, caps_later) == []

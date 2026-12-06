@@ -213,6 +213,105 @@ def validate(sb: dict, ts: dict) -> list[dict]:
     if expect - audio_end > allowed:
         issues.append({"code": "TAIL_TOO_LONG", "severity": "warning",
                        "message": f"口播结束后尾留 {expect - audio_end} 帧 > {allowed} 帧；有意落版请在 endHold 写明 frames 与 reason"})
+    _, hold_issues = collect_label_holds(sb)
+    issues.extend(hold_issues)
+    return issues
+
+
+def _cue_frames(sb: dict) -> dict[str, int]:
+    """收集分镜中所有 cue 的 name -> frame 映射。"""
+    return {c["name"]: c["frame"] for sh in _shots(sb) for c in sh.get("cues", []) if "name" in c and "frame" in c}
+
+
+def collect_label_holds(sb: dict) -> tuple[list[dict], list[dict]]:
+    """检查 cue.verify 中的 holdsFor（LC-S1-10：关键标签在屏完整可读时长）。"""
+    fps = sb["fps"]
+    cue_map = _cue_frames(sb)
+    holds: list[dict] = []
+    issues: list[dict] = []
+    for sh in _shots(sb):
+        sid = sh["shotId"]
+        for cue in sh.get("cues", []):
+            for v in cue.get("verify", []):
+                if v.get("kind") != "holdsFor":
+                    continue
+                min_sec = float(v.get("minSec", 1.0))
+                reveal_sec = float(v.get("revealSec", 0.0))
+                if "untilFrame" in v:
+                    until_frame = int(v["untilFrame"])
+                elif "untilCue" in v:
+                    target = v["untilCue"]
+                    if target not in cue_map:
+                        issues.append({
+                            "code": "UNKNOWN_UNTIL_CUE",
+                            "shotId": sid,
+                            "cue": cue["name"],
+                            "message": f"cue {cue['name']} 引用的 untilCue「{target}」不存在",
+                        })
+                        continue
+                    until_frame = cue_map[target]
+                else:
+                    until_frame = sh["endFrameExclusive"]
+                hold_sec = (until_frame - cue["frame"]) / fps - reveal_sec
+                rec = {
+                    "cue": cue["name"],
+                    "shotId": sid,
+                    "selector": v.get("selector"),
+                    "startFrame": cue["frame"],
+                    "untilFrame": until_frame,
+                    "revealSec": reveal_sec,
+                    "holdSec": round(hold_sec, 3),
+                    "minSec": min_sec,
+                }
+                holds.append(rec)
+                if hold_sec < min_sec - 1e-6:
+                    issues.append({
+                        "code": "LABEL_HOLD_TOO_SHORT",
+                        "shotId": sid,
+                        "cue": cue["name"],
+                        "selector": v.get("selector"),
+                        "holdSec": round(hold_sec, 3),
+                        "minSec": min_sec,
+                        "message": f"cue {cue['name']}（{v.get('selector', '')}）完整在屏 {hold_sec:.2f}s < {min_sec:.2f}s",
+                    })
+    return holds, issues
+
+
+def label_repeat_issues(sb: dict, captions: list[dict], exempt_max_chars: int = 5) -> list[dict]:
+    """检测标签文字是否与同期字幕逐字重复（warning 级，短词默认豁免）。"""
+    norm = lambda s: _NON_TEXT.sub("", s or "")
+    exempt = {norm(w) for w in sb.get("labelExempt", []) if norm(w)}
+    issues: list[dict] = []
+    for sh in _shots(sb):
+        sid = sh["shotId"]
+        s0, s1 = sh["startFrame"], sh["endFrameExclusive"]
+        for cue in sh.get("cues", []):
+            label = cue.get("labelText")
+            nl = norm(label)
+            if not nl or len(nl) <= exempt_max_chars or nl in exempt:
+                continue
+            f = cue["frame"]
+            if any(c["startFrame"] <= f < c["endFrameExclusive"] and norm(c["text"]) == nl for c in captions):
+                issues.append({
+                    "code": "LABEL_REPEATS_CAPTION",
+                    "severity": "warning",
+                    "shotId": sid,
+                    "cue": cue["name"],
+                    "label": label,
+                    "message": f"标签「{label}」与同期字幕逐字重复，建议提炼关键词（短词豁免阈值 {exempt_max_chars} 字）",
+                })
+        disp = sh.get("displayText")
+        nd = norm(disp)
+        if nd and len(nd) > exempt_max_chars and nd not in exempt:
+            if any(max(s0, c["startFrame"]) < min(s1, c["endFrameExclusive"]) and norm(c["text"]) == nd for c in captions):
+                issues.append({
+                    "code": "LABEL_REPEATS_CAPTION",
+                    "severity": "warning",
+                    "shotId": sid,
+                    "cue": None,
+                    "label": disp,
+                    "message": f"标签「{disp}」与同期字幕逐字重复，建议提炼关键词（短词豁免阈值 {exempt_max_chars} 字）",
+                })
     return issues
 
 
@@ -244,6 +343,7 @@ def composition_duration_issue(index_html: str, total_frames: int, fps: float) -
 def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
     offset = sb.get("audioOffsetFrames", 0)
     shots = _shots(sb)
+    holds, _ = collect_label_holds(sb)
     return {
         "fps": sb["fps"],
         "audioOffsetFrames": offset,
@@ -252,6 +352,7 @@ def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
                    for sc in sb["scenes"]},
         "shots": {sh["shotId"]: [sh["startFrame"], sh["endFrameExclusive"]] for sh in shots},
         "cues": {c["name"]: c["frame"] for sh in shots for c in sh.get("cues", [])},
+        "labelHolds": holds,
         "captions": caption_groups(ts, offset, max_chars, sb.get("captionWords")),
         "captionMaxChars": max_chars,
         "tokens": [{"text": t["text"], "startFrame": t["startFrame"] + offset,
@@ -260,7 +361,7 @@ def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
 
 
 def build_motion(sb: dict) -> dict:
-    """HyperFrames *.motion.json：cue.verify 的 appearsBy 秒数 = cue 帧 / fps + slack（由对齐结果推导，不手填）。"""
+    """HyperFrames *.motion.json：仅输出 HyperFrames 支持的原生断言；holdsFor 同步生成 appearsBy 断言。"""
     fps = sb["fps"]
     shots = _shots(sb)
     out = []
@@ -270,6 +371,9 @@ def build_motion(sb: dict) -> dict:
                 if v["kind"] == "appearsBy":
                     out.append({"kind": "appearsBy", "selector": v["selector"],
                                 "bySec": round(cue["frame"] / fps + v.get("slackSec", 0.5), 3)})
+                elif v["kind"] == "holdsFor" and v.get("selector"):
+                    out.append({"kind": "appearsBy", "selector": v["selector"],
+                                "bySec": round(cue["frame"] / fps + float(v.get("revealSec", 0.0)) + float(v.get("slackSec", 0.2)), 3)})
     out += sb.get("motionAssertions", [])
     return {"duration": round(shots[-1]["endFrameExclusive"] / fps, 3), "assertions": out}
 
@@ -292,6 +396,9 @@ def emit(project: str | Path) -> Result:
     if tp.exists():
         max_chars = max_caption_chars(json.loads(tp.read_text(encoding="utf-8")))
     timing = build_timing(sb, ts, max_chars)
+    for rep in label_repeat_issues(sb, timing["captions"]):
+        res.add_issue(rep.pop("code"), rep.pop("message"), severity=rep.pop("severity", "warning"),
+                      location="plan/storyboard.json", **rep)
     script_path = project / "inputs" / "script.txt"
     if script_path.exists():
         bad = caption_text_issue(timing["captions"], script_path.read_text(encoding="utf-8"))
