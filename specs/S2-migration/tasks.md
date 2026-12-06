@@ -24,9 +24,9 @@
 - 验证：3 个项目均统一引用 `STYLE-001@0.1.0` tokens，`check_output` 含 `static-run` / `blank-run` 全部通过（注：本轮未提供额外真实合规新闻照片，S2-T3 已由 `image-generator` 金属隐喻素材与纯 HTML/SVG 图表完整交付）
 
 ## T4 `evolve` 演进实验与真实动态对照（R4，AT-26、AT-28）
-- [ ] T4.1 针对选定脚本编写 `innovationHypothesis` 并实现 `PROJECT-S2-EVOLVE`（含 `GEN-013` 图谱节点推近可读性提升及构图/隐喻/节奏改进），通过完整门禁链
-- [ ] T4.2 运行 `compare_variants.py --blind` 产出 `faithful` vs `evolve` 并排/盲序视频、成对联系表与客观度量表
-- [ ] T4.3 按对照度量初步调优（记录每轮改动与改善/退化项），确保两者均处于可公平比较的最佳工程状态
+- [x] T4.1 针对选定脚本编写 `innovationHypothesis` 并实现 `PROJECT-S2-EVOLVE`（含 `GEN-013` 图谱节点推近可读性提升及构图/隐喻/节奏改进），通过完整门禁链
+- [x] T4.2 运行 `compare_variants.py --blind` 产出 `faithful` vs `evolve` 并排/盲序视频、成对联系表与客观度量表
+- [x] T4.3 按对照度量初步调优（记录每轮改动与改善/退化项），确保两者均处于可公平比较的最佳工程状态
 - 验证：两候选在同脚本、同口播、同授权边界下均通过全部硬门禁
 
 ## T5 独立上下文 Reviewer 复核与定向修订（R5）

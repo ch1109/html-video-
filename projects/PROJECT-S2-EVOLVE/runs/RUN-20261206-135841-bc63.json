@@ -1,0 +1,315 @@
+{
+  "tool": "hf_check",
+  "status": "fail",
+  "runId": "RUN-20261206-135841-bc63",
+  "artifacts": [
+    "projects/PROJECT-S2-EVOLVE/checks/hf-check.json",
+    "projects/PROJECT-S2-EVOLVE/checks/hf-check-steady.json",
+    "projects/PROJECT-S2-EVOLVE/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "location": "[data-composition-id] @ 0s",
+      "message": "Detected 2 matching img entries with the same source/start/duration.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#ev-board-title @ 21.267s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#ev-seat-1 @ 21.267s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#ev-seat-2 @ 21.267s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#ev-seat-3 @ 21.267s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#ev-board-title @ 21.752s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#ev-seat-1 @ 21.752s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#ev-seat-2 @ 21.752s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#ev-seat-3 @ 21.752s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#ev-s2 @ 12.733s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s1 @ 12.849s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s2 @ 12.849s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#ev-s1 @ 12.849s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-50-num @ 21.467s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-50-sub @ 21.467s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s3 @ 21.467s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-board-title @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-seat-1 @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-seat-2 @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-seat-3 @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s4 @ 30.267s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#ev-s3 @ 30.267s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "motion_appears_late",
+      "severity": "blocking",
+      "location": "#ev-beam @ 9.467s",
+      "message": "never reaches visible opacity but should be visible by 9.47s (check its entrance reveal fires under seek)",
+      "retryable": false,
+      "section": "motion"
+    },
+    {
+      "code": "motion_appears_late",
+      "severity": "blocking",
+      "location": "#ev-node-4 @ 15.819s",
+      "message": "appears at 15.82s but should be visible by 13.43s (check its entrance reveal fires under seek)",
+      "retryable": false,
+      "section": "motion"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "fail",
+      "value": {
+        "errors": 8,
+        "warnings": 13,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "fail",
+      "value": {
+        "errors": 2,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.467,
+          4.067,
+          9.033,
+          10.533,
+          12.8,
+          16.333,
+          19.733,
+          21.433,
+          25.933,
+          28.2,
+          30.233,
+          34.6,
+          39.067,
+          42.967
+        ],
+        "checked": 86,
+        "passed": 86,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:9baaa2913dfe248fcde5ab32f3c1a432234bf7252eff8606414b7192d7d62f09",
+    "snapshots": 19,
+    "durationMs": 29869
+  },
+  "nextAction": "修复阻断项后重跑"
+}

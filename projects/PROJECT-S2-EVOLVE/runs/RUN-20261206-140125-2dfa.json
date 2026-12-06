@@ -1,0 +1,55 @@
+{
+  "tool": "compile_tokens.lint",
+  "status": "needs-review",
+  "runId": "RUN-20261206-140125-2dfa",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "TOKEN_FONT_SIZE_OFF_SCALE",
+      "severity": "warning",
+      "location": "projects/PROJECT-S2-EVOLVE/composition/compositions/sc01.html",
+      "message": "48px 违反 STYLE-001@0.1.0 Token 约束",
+      "retryable": false,
+      "line": 83,
+      "value": "48px"
+    }
+  ],
+  "checks": [
+    {
+      "name": "files-scanned",
+      "state": "pass",
+      "value": 7,
+      "detail": "composition 下的 html/css/js 文件数"
+    },
+    {
+      "name": "tokens-css",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "font-family",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "color-palette",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "font-size",
+      "state": "needs-review",
+      "value": 1,
+      "detail": null
+    }
+  ],
+  "metrics": {
+    "filesScanned": 7,
+    "fingerprint": "sha256:48107f39799780910ef9c407ed288443d6824e24be3e04419a2095088cc04f13",
+    "durationMs": 21
+  },
+  "nextAction": null
+}

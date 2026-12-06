@@ -1,0 +1,315 @@
+<template>
+  <style>
+    /* EVOLVE 候选：保持 STYLE-001 冷灰底+单钴蓝+黑标签身份，演进物理隐喻与 GEN-013 可读穿透图谱 */
+    #sc01 { position: absolute; inset: 0; }
+    .ev-state { background: var(--bg-color); }
+    .ev-prop-wrap { filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; }
+    .ev-prop { display: block; width: 100%; height: 100%; }
+
+    /* S001：金属保险柜 + 三地高亮 + 垂直斜贯钴蓝穿透光束 */
+    #ev-hubs { left: 96px; top: 240px; display: flex; gap: 24px; opacity: 0; }
+    .ev-hub {
+      background: var(--color-steelDark); color: var(--color-white); font-size: var(--fs-tag);
+      font-weight: 900; padding: 14px 28px; line-height: var(--lh-tight); white-space: nowrap;
+    }
+    #ev-vault-wrap { left: 200px; top: 375px; width: 680px; height: 680px; }
+    #ev-beam { left: 526px; top: 320px; width: 28px; height: 740px; background: var(--color-cobalt); opacity: 0; pointer-events: none; }
+    #ev-beam-svg { left: 200px; top: 320px; pointer-events: none; }
+    #ev-impact-ring {
+      left: 250px; top: 430px; width: 580px; height: 580px;
+      border: 14px solid var(--color-cobalt); opacity: 0; pointer-events: none;
+    }
+    #ev-not-safe-lbl { left: 108px; top: 1090px; }
+
+    /* S002（GEN-013）：4 级焦点可读穿透链（>=40px） + 旁支幽灵纹理 + 右侧 50% 锚点徽章 */
+    #ev-tree { left: 72px; top: 225px; width: 936px; height: 840px; }
+    #ev-tree-svg { left: 0; top: 0; pointer-events: none; }
+    .ev-chain-node {
+      position: absolute; background: var(--color-cobalt); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900; line-height: 1.2;
+      padding: 18px 28px; display: flex; align-items: center; white-space: nowrap;
+      border-left: 12px solid var(--color-ink);
+    }
+    #ev-node-1 { left: 12px; top: 20px; width: 460px; height: 88px; }
+    #ev-node-2 { left: 60px; top: 185px; width: 460px; height: 88px; opacity: 0; }
+    #ev-node-3 { left: 108px; top: 350px; width: 460px; height: 88px; opacity: 0; }
+    #ev-node-4 {
+      left: 156px; top: 515px; width: 500px; height: 100px;
+      background: var(--color-cobaltDeep); border-left-color: var(--color-white); opacity: 0;
+    }
+    /* 非焦点旁支维持 S1 flowGhost 幽灵纹理层次，不喧宾夺主 */
+    .ev-ghost-bar {
+      position: absolute; right: 10px; height: 20px; width: 170px;
+      background: var(--color-cobalt); opacity: var(--el-flowGhost-opacity);
+    }
+    #ev-50-badge {
+      position: absolute; right: 0; top: 20px; width: 290px; height: 220px;
+      background: var(--color-white); border: 6px solid var(--color-cobalt);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    #ev-50-num { font-size: var(--fs-label); font-weight: 900; color: var(--color-cobalt); line-height: 1; }
+    #ev-50-sub { font-size: var(--fs-node); font-weight: 900; color: var(--color-ink); margin-top: 12px; white-space: nowrap; }
+    #ev-pct-lbl { left: 84px; top: 920px; }
+
+    /* S003：中轴实心钴蓝「隔离防火墙」分隔受限决策人与投委会表决席 */
+    #ev-ic-card { left: 76px; top: 310px; width: 376px; height: 420px; }
+    #ev-ic-tag {
+      left: 76px; top: 240px; width: 376px; padding: 10px 18px;
+      background: var(--color-steelDark); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900; text-align: center; white-space: nowrap;
+    }
+    #ev-abstain-box {
+      left: 76px; top: 760px; width: 376px; padding: 16px 18px;
+      background: var(--color-steelLight); color: var(--color-steelDark);
+      font-size: var(--fs-node); font-weight: 900; line-height: var(--lh-tight); white-space: nowrap;
+      text-align: center;
+    }
+    #ev-abstain-x-svg { left: 76px; top: 750px; pointer-events: none; }
+
+    #ev-firewall {
+      left: 492px; top: 240px; width: 92px; height: 630px;
+      background: var(--color-cobalt); color: var(--color-white);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; opacity: 0; border: 4px solid var(--color-ink);
+    }
+    .ev-fw-char { font-size: var(--fs-node); font-weight: 900; line-height: 1.1; }
+
+    #ev-board-card {
+      left: 590px; top: 310px; width: 418px; height: 530px;
+      background: var(--color-white); border: 4px solid var(--color-ink); padding: 26px;
+    }
+    .ev-board-fg { position: relative; }
+    #ev-board-title { font-size: var(--fs-tag); font-weight: 900; color: var(--color-ink); margin-bottom: 28px; white-space: nowrap; }
+    .ev-seat {
+      height: 76px; background: var(--color-ground); border-left: 12px solid var(--color-cobalt);
+      margin-bottom: 22px; display: flex; align-items: center; padding-left: 20px;
+      font-size: var(--fs-node); font-weight: 900; color: var(--color-ink); white-space: nowrap;
+    }
+    #ev-isolate-lbl { left: 76px; top: 960px; }
+
+    /* S004：放大镜沿 3 条研发参数审计槽巡检 */
+    #ev-audit-card {
+      left: 76px; top: 255px; width: 540px; height: 540px;
+      background: var(--color-white); border: 4px solid var(--color-ink); padding: 28px;
+    }
+    #ev-audit-card .k-corners { z-index: 0; }
+    .ev-audit-fg { position: relative; z-index: 2; }
+    .ev-slot { margin-bottom: 28px; padding: 12px 16px; border: 3px solid var(--color-steelLight); background: var(--color-white); }
+    .ev-slot-name { font-size: var(--fs-node); font-weight: 900; color: var(--color-ink); margin-bottom: 12px; white-space: nowrap; }
+    .ev-slot-track { width: 100%; height: 22px; background: var(--color-steelLight); overflow: hidden; }
+    .ev-slot-fill { width: 100%; height: 100%; background: var(--color-cobalt); opacity: 0; }
+
+    #ev-loupe-wrap { left: 616px; top: 240px; width: 390px; height: 390px; }
+    #ev-spec-lbl { left: 76px; top: 850px; }
+    #ev-final-lbl { left: 76px; top: 1055px; }
+    #ev-floor-vault { left: 330px; top: 1525px; width: 420px; height: 420px; }
+  </style>
+
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="ev-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+
+      <!-- S001：金属保险柜 + 三地高亮 + 穿透光束 -->
+      <div id="ev-s1" class="k-state ev-state" style="visibility: inherit">
+        <div id="ev-hubs" class="k-abs">
+          <div id="ev-hub-1" class="ev-hub">开曼</div>
+          <div id="ev-hub-2" class="ev-hub">新加坡</div>
+          <div id="ev-hub-3" class="ev-hub">香港</div>
+        </div>
+        <div id="ev-vault-wrap" class="k-abs ev-prop-wrap">
+          <img class="ev-prop" src="assets/props/m3-vault.png" alt="" />
+        </div>
+        <div id="ev-impact-ring" class="k-abs"></div>
+        <div id="ev-beam" class="k-abs"></div>
+        <svg id="ev-beam-svg" class="k-svg" width="680" height="760" viewBox="0 0 680 760">
+          <path id="ev-beam-diag" d="M90 120 L590 620" fill="none" stroke="var(--color-cobalt)" stroke-width="20" />
+        </svg>
+        <div id="ev-not-safe-lbl" class="k-lbl-xl">境外并非安全港</div>
+      </div>
+
+      <!-- S002：GEN-013 四级焦点可读穿透图谱 -->
+      <div id="ev-s2" class="k-state ev-state">
+        <div id="ev-tree" class="k-abs">
+          <svg id="ev-tree-svg" class="k-svg" width="936" height="840" viewBox="0 0 936 840">
+            <path id="ev-line-1" d="M240 108 L240 185" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+            <path id="ev-line-2" d="M290 273 L290 350" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+            <path id="ev-line-3" d="M340 438 L340 515" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+            <path id="ev-line-50" d="M656 565 C790 565, 810 420, 790 245" fill="none" stroke="var(--color-cobalt)" stroke-width="10" />
+          </svg>
+          <div id="ev-node-1" class="ev-chain-node">美元 LP（受限源头）</div>
+          <div id="ev-node-2" class="ev-chain-node">开曼基金主体</div>
+          <div id="ev-node-3" class="ev-chain-node">香港 SPV 持股层</div>
+          <div id="ev-node-4" class="ev-chain-node">底层标的持股 50%</div>
+          <div id="ev-50-badge">
+            <div id="ev-50-num">50%</div>
+            <div id="ev-50-sub">多层穿透</div>
+          </div>
+          <!-- 旁支仅留 flowGhost 弱对比几何层，突出主链可读性 -->
+          <div class="ev-ghost-bar" style="top: 320px"></div>
+          <div class="ev-ghost-bar" style="top: 370px; width: 130px"></div>
+          <div class="ev-ghost-bar" style="top: 420px; width: 190px"></div>
+          <div class="ev-ghost-bar" style="top: 470px; width: 140px"></div>
+        </div>
+        <div id="ev-pct-lbl" class="k-lbl">50% 穿透监管</div>
+      </div>
+
+      <!-- S003：中轴实心钴蓝「隔离防火墙」分隔人物卡与投委会 -->
+      <div id="ev-s3" class="k-state ev-state">
+        <div id="ev-ic-tag" class="k-abs">相关决策人</div>
+        <div id="ev-ic-card" class="k-card">
+          <div class="k-card-deep"></div>
+          <div class="k-card-block"></div>
+          <div class="k-dots" style="inset: 0"></div>
+          <div id="ev-ic-person" class="k-card-person" style="width: 260px; height: 340px"></div>
+        </div>
+        <div id="ev-abstain-box" class="k-abs">仅弃权（无效）</div>
+        <svg id="ev-abstain-x-svg" class="k-svg" width="376" height="100" viewBox="0 0 376 100">
+          <path id="ev-ax1" d="M24 18 L352 82" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+          <path id="ev-ax2" d="M352 18 L24 82" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+        </svg>
+
+        <div id="ev-firewall" class="k-abs">
+          <div class="ev-fw-char">隔</div>
+          <div class="ev-fw-char">离</div>
+          <div class="ev-fw-char">防</div>
+          <div class="ev-fw-char">火</div>
+          <div class="ev-fw-char">墙</div>
+        </div>
+
+        <div id="ev-board-card" class="k-abs">
+          <div id="ev-board-title" class="ev-board-fg">投委会席位</div>
+          <div id="ev-seat-1" class="ev-board-fg ev-seat">席位 A · 独立</div>
+          <div id="ev-seat-2" class="ev-board-fg ev-seat">席位 B · 独立</div>
+          <div id="ev-seat-3" class="ev-board-fg ev-seat">席位 C · 回避</div>
+        </div>
+        <div id="ev-isolate-lbl" class="k-lbl">前期隔离回避</div>
+      </div>
+
+      <!-- S004：金属放大镜巡检 3 条研发参数审计槽 -->
+      <div id="ev-s4" class="k-state ev-state">
+        <div id="ev-audit-card" class="k-abs">
+          <div class="k-corners"></div>
+          <div id="ev-slot-1" class="ev-audit-fg ev-slot">
+            <div class="ev-slot-name">芯片制程 / 算力</div>
+            <div class="ev-slot-track"><div id="ev-bar-1" class="ev-slot-fill"></div></div>
+          </div>
+          <div id="ev-slot-2" class="ev-audit-fg ev-slot">
+            <div class="ev-slot-name">AI 模型参数规模</div>
+            <div class="ev-slot-track"><div id="ev-bar-2" class="ev-slot-fill" style="width: 82%"></div></div>
+          </div>
+          <div id="ev-slot-3" class="ev-audit-fg ev-slot" style="margin-bottom: 0">
+            <div class="ev-slot-name">敏感技术研发边界</div>
+            <div class="ev-slot-track"><div id="ev-bar-3" class="ev-slot-fill" style="width: 74%"></div></div>
+          </div>
+        </div>
+
+        <div id="ev-loupe-wrap" class="k-abs ev-prop-wrap">
+          <img class="ev-prop" src="assets/props/m3-loupe.png" alt="" />
+        </div>
+
+        <div id="ev-spec-lbl" class="k-lbl">写清产品参数</div>
+        <div id="ev-final-lbl" class="k-lbl-xl">条款前穿透排雷</div>
+
+        <div id="ev-floor-vault" class="k-abs ev-prop-wrap">
+          <img class="ev-prop" src="assets/props/m3-vault.png" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const K = window.KIT;
+      const tl = gsap.timeline({ paused: true });
+      const s1 = document.getElementById("ev-s1");
+      const s2 = document.getElementById("ev-s2");
+      const s3 = document.getElementById("ev-s3");
+      const s4 = document.getElementById("ev-s4");
+
+      document.getElementById("ev-ic-person").innerHTML = K.art.person(260, 340, "suit");
+
+      // S001：开场保险柜近景 → 三地标签依次高亮 → 先停顿微收束半拍再由穿透光束重击击穿
+      K.show(tl, s1, 0);
+      K.hide(tl, [s2, s3, s4], 0);
+      tl.fromTo("#ev-vault-wrap", { scale: 0.92 }, { scale: 1.0, duration: 0.5, ease: K.E.enter }, 0);
+      tl.to("#ev-vault-wrap", { scale: 1.12, y: -24, duration: 1.1, ease: "sine.inOut" }, 1.1);
+      tl.to("#ev-vault-wrap", { scale: 1.01, y: 10, duration: 1.0, ease: "sine.inOut" }, 2.5);
+      tl.fromTo("#ev-hubs", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45, ease: K.E.enter }, K.cue("m3-offshore-tags"));
+      tl.to(["#ev-hub-1", "#ev-hub-2", "#ev-hub-3"], {
+        backgroundColor: "#2136D3", y: -16, stagger: 0.9, duration: 0.45, ease: K.E.enter
+      }, 4.8);
+      // 7.6s-8.6s 微推收束 + 短暂停顿，随后 m3-break-x 垂直+斜贯光束重击击穿
+      tl.to("#ev-vault-wrap", { scale: 1.08, y: -12, duration: 0.9, ease: "sine.inOut" }, 7.5);
+      tl.fromTo("#ev-beam", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" },
+                { opacity: 1, scaleY: 1, duration: 0.28, ease: K.E.enter }, K.cue("m3-break-x"));
+      K.draw(tl, document.getElementById("ev-beam-diag"), K.cue("m3-break-x") + 0.1, 0.28);
+      tl.fromTo("#ev-impact-ring", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1.02, duration: 0.35, ease: K.E.enter }, K.cue("m3-break-x"));
+      K.reveal(tl, document.getElementById("ev-not-safe-lbl"), K.cue("m3-not-safe-lbl"));
+      tl.to("#ev-vault-wrap", { scale: 1.02, duration: 0.8, ease: "sine.inOut" }, K.cue("m3-not-safe-lbl") + 0.7);
+
+      // S002（GEN-013）：切入即显节点 1 与 50% 锚点框（无空帧），随后逐级连线点亮 40px 可读穿透链
+      const tGraph = K.cue("m3-graph-pan") - K.LEAD;
+      K.whip(tl, s1, s2, tGraph, "left");
+      tl.fromTo("#ev-node-1", { x: -24 }, { x: 0, duration: 0.4, ease: K.E.enter }, K.cue("m3-graph-pan"));
+      K.draw(tl, document.getElementById("ev-line-1"), K.cue("m3-graph-pan") + 0.45, 0.35);
+      tl.fromTo("#ev-node-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.38, ease: K.E.enter }, K.cue("m3-graph-pan") + 0.75);
+      K.draw(tl, document.getElementById("ev-line-2"), K.cue("m3-graph-pan") + 1.45, 0.35);
+      tl.fromTo("#ev-node-3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.38, ease: K.E.enter }, K.cue("m3-graph-pan") + 1.75);
+      K.draw(tl, document.getElementById("ev-line-3"), K.cue("m3-graph-pan") + 2.45, 0.35);
+      tl.fromTo("#ev-node-4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: K.E.enter }, K.cue("m3-graph-pan") + 2.75);
+
+      K.reveal(tl, document.getElementById("ev-pct-lbl"), K.cue("m3-fifty-pct"));
+      tl.to("#ev-node-4", { scale: 1.04, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut" }, 18.2);
+      tl.to("#ev-50-badge", { backgroundColor: "#2136D3", duration: 0.4, ease: K.E.enter }, K.cue("m3-fifty-pct") + 0.5);
+      tl.to("#ev-50-num", { color: "#FFFFFF", duration: 0.35 }, K.cue("m3-fifty-pct") + 0.5);
+      tl.to("#ev-50-sub", { color: "#FFFFFF", duration: 0.35 }, K.cue("m3-fifty-pct") + 0.5);
+      K.draw(tl, document.getElementById("ev-line-50"), K.cue("m3-penetrate-line"), 0.55);
+      tl.to("#ev-50-badge", { scale: 1.07, duration: 0.45, ease: K.E.enter }, K.cue("m3-penetrate-line") + 0.4);
+
+      // S003：受限决策人 vs 投委会席位 + 中轴钴蓝「隔离防火墙」重击落下
+      const tIc = K.cue("m3-ic-in") - K.LEAD;
+      K.whip(tl, s2, s3, tIc, "left");
+      K.cardIn(tl, document.getElementById("ev-ic-card"), K.cue("m3-ic-in"));
+      tl.to(["#ev-seat-1", "#ev-seat-2", "#ev-seat-3"], {
+        x: 12, stagger: 0.45, duration: 0.45, ease: K.E.enter
+      }, K.cue("m3-ic-in") + 1.2);
+      tl.to("#ev-abstain-box", { scale: 1.04, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.5);
+      // m3-abstain-x：划除无效弃权 + 中轴防火墙竖向封堵
+      K.draw(tl, document.getElementById("ev-ax1"), K.cue("m3-abstain-x"), 0.25);
+      K.draw(tl, document.getElementById("ev-ax2"), K.cue("m3-abstain-x") + 0.1, 0.25);
+      tl.fromTo("#ev-firewall", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" },
+                { opacity: 1, scaleY: 1, duration: 0.45, ease: K.E.enter }, K.cue("m3-abstain-x"));
+      K.reveal(tl, document.getElementById("ev-isolate-lbl"), K.cue("m3-isolate-lbl"));
+      tl.to("#ev-seat-3", { backgroundColor: "#2136D3", color: "#FFFFFF", duration: 0.4 }, K.cue("m3-isolate-lbl") + 0.5);
+
+      // S004：放大镜沿 3 条研发参数审计槽顺序巡检 → 驱动蓝条填充 → 最终落版扫描收束
+      const tParam = K.cue("m3-param-in") - K.LEAD;
+      K.whip(tl, s3, s4, tParam, "left");
+      // 槽 1 扫描与点亮
+      tl.to("#ev-loupe-wrap", { x: -30, y: 20, duration: 0.65, ease: K.E.enter }, K.cue("m3-param-in") + 0.3);
+      tl.fromTo("#ev-bar-1", { opacity: 1, scaleX: 0, transformOrigin: "0 50%" },
+                { opacity: 1, scaleX: 1, duration: 0.65, ease: K.E.enter }, K.cue("m3-param-in") + 0.5);
+      tl.to("#ev-slot-1", { borderColor: "#2136D3", duration: 0.35 }, K.cue("m3-param-in") + 0.5);
+      // 槽 2 扫描与点亮
+      tl.to("#ev-loupe-wrap", { x: -45, y: 165, duration: 0.75, ease: "sine.inOut" }, K.cue("m3-param-in") + 1.8);
+      tl.fromTo("#ev-bar-2", { opacity: 1, scaleX: 0, transformOrigin: "0 50%" },
+                { opacity: 1, scaleX: 1, duration: 0.65, ease: K.E.enter }, K.cue("m3-param-in") + 2.1);
+      tl.to("#ev-slot-2", { borderColor: "#2136D3", duration: 0.35 }, K.cue("m3-param-in") + 2.1);
+      // 槽 3 扫描与点亮
+      tl.to("#ev-loupe-wrap", { x: -20, y: 310, duration: 0.75, ease: "sine.inOut" }, K.cue("m3-param-in") + 3.5);
+      tl.fromTo("#ev-bar-3", { opacity: 1, scaleX: 0, transformOrigin: "0 50%" },
+                { opacity: 1, scaleX: 1, duration: 0.65, ease: K.E.enter }, K.cue("m3-param-in") + 3.8);
+      tl.to("#ev-slot-3", { borderColor: "#2136D3", duration: 0.35 }, K.cue("m3-param-in") + 3.8);
+
+      K.reveal(tl, document.getElementById("ev-spec-lbl"), K.cue("m3-spec-lbl"));
+      tl.to("#ev-loupe-wrap", { x: -10, y: 180, scale: 1.05, duration: 1.6, ease: "sine.inOut" }, K.cue("m3-spec-lbl") + 1.2);
+      K.reveal(tl, document.getElementById("ev-final-lbl"), K.cue("m3-final-lbl"));
+      tl.to("#ev-audit-card", { borderColor: "#2136D3", duration: 0.45 }, K.cue("m3-final-lbl") + 0.9);
+      tl.to("#ev-loupe-wrap", { x: -72, y: 90, scale: 1.08, duration: 1.2, ease: "sine.inOut" }, K.cue("m3-final-lbl") + 1.3);
+      tl.to("#ev-final-lbl", { scale: 1.04, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, K.cue("m3-final-lbl") + 1.6);
+
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

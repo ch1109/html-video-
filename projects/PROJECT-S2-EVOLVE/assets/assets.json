@@ -1,0 +1,99 @@
+{
+  "assets": [
+    {
+      "id": "AST-s2-art",
+      "type": "code-svg",
+      "path": "composition/kit/art.js",
+      "sha256": "1280c509551e4fb41d8004d68c161ba352863c5a46c767d126ab5a7361eb0f85",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "STYLE-001 kit/art.js（SVG 程序图形）",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-grain",
+      "type": "image",
+      "path": "composition/kit/grain.png",
+      "sha256": "4c97f84f953db0650264bc01ed65b04b093d461ec7c713097e471ba645e6eea8",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "ffmpeg geq 随机灰度噪声 540×960",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-voice-tts",
+      "type": "audio",
+      "path": "inputs/voice-tts.wav",
+      "sha256": "a02ec35ce94c3d2912c3064a9ef24cd6e6255c0733555456d9cf7a07ad1ededb",
+      "provider": "local-tts",
+      "source": "macOS say -v Tingting -r 245 → tools/tts_preview.py（48 kHz 立体声，两遍 loudnorm I=-16:TP=-1.5）",
+      "license": "restricted",
+      "licenseNote": "系统 TTS 占位，仅预览，不作正式配音",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-m3-vault",
+      "type": "image",
+      "path": "assets/props/m3-vault.png",
+      "sha256": "e4dc0099f6a67dc2035317eccb8f2b71c0f9328a68f6d6f052f005df49e35a4e",
+      "provider": "antigravity-image-generator",
+      "prompt": "Minimalist heavy-duty brushed silver-gray stainless steel mechanical safe vault with blank circular dial, pure white background, zero text or numbers",
+      "purpose": "M3 S001 安全港误区隐喻主物件",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-m3-loupe",
+      "type": "image",
+      "path": "assets/props/m3-loupe.png",
+      "sha256": "7990db1fdf785642a66ac08e3ba6bfc35770606c151f9c701cb83d3ef62728f0",
+      "provider": "antigravity-image-generator",
+      "prompt": "Minimalist precision brushed silver-gray stainless steel optical magnifying loupe, pure white background, zero text or markings",
+      "purpose": "M3 S004 产品参数核验与尽调放大镜物件",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-draw",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-draw.wav",
+      "sha256": "6f19d7764cba2eccb1e84d856f83752367e79bf057673235bdb3f92fe538a997",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-hit",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-hit.wav",
+      "sha256": "1dbc9ef85a21633a6c3c329902fee06d4c70de76f484af8f6127a5ed99e649ca",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-reveal",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-reveal.wav",
+      "sha256": "8c61d072129931bf86339ec7915163bcbbac955b19dda7a5e99459508149d495",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-whip",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-whip.wav",
+      "sha256": "a10147e91b27234ff40785d51f90b63759984740ed9f9d96e7d82be2d0b9189f",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    }
+  ]
+}
