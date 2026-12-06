@@ -65,3 +65,7 @@ projects/PROJECT-S3-*/assets/vendor/
 projects/PROJECT-S3-*/assets/broll-frames/
 projects/PROJECT-S3-*/checks/snapshots/
 projects/PROJECT-S3-*/checks/review-packet-*/
+
+# 全项目通用：可重建 vendor 副本与含对照画面的本地盲审产物（S4 起统一，不再按阶段逐条追加）
+projects/*/assets/vendor/
+projects/*/compare/local/
