@@ -1,0 +1,234 @@
+<template>
+  <style>
+    /* SC04 R3 主动原创高潮终幕：STYLE-003 精密光学双轴微距准星合束锁定（仅使用 STYLE-003 CSS tokens） */
+    #SC04 {
+      position: absolute;
+      inset: 0;
+    }
+    .sc4-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-titanium);
+    }
+    .sc4-vernier {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: var(--safe-top);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 2px solid var(--color-hairline);
+      padding-bottom: 10px;
+    }
+    .sc4-channel {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .sc4-track {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      border-bottom: 1px solid var(--color-hairline);
+      overflow: hidden;
+    }
+    .sc4-cursor {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 112px;
+      height: 8px;
+      background: var(--color-cyanPulse);
+    }
+    .sc4-phase {
+      padding: 6px 18px;
+      background: var(--color-slate);
+      border-left: 4px solid var(--color-tungsten);
+      color: var(--color-tungsten);
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .sc4-stage {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 170px;
+      height: 670px;
+      background: var(--color-slate);
+      border: 1px solid var(--color-hairline);
+      border-top: 4px solid var(--color-tungsten);
+      display: grid;
+      grid-template-columns: 780px 1fr;
+      align-items: center;
+      padding: 28px 44px;
+      gap: 44px;
+    }
+    .sc4-reticle-box {
+      width: 620px;
+      height: 600px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sc4-svg {
+      width: 600px;
+      height: 600px;
+      display: block;
+    }
+    .sc4-readout {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      min-width: 0;
+    }
+    .sc4-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 10px 22px;
+      background: var(--color-carbon);
+      border-left: 5px solid var(--color-cyanPulse);
+      color: var(--color-cyanPulse);
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: var(--lh-tight);
+    }
+    .sc4-title {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: 1.15;
+    }
+    .sc4-metric-card {
+      padding: 22px 30px;
+      background: var(--color-carbon);
+      border-left: 6px solid var(--color-tungsten);
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .sc4-metric-val {
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: var(--lh-tight);
+    }
+    .sc4-metric-unit {
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+    }
+    .sc4-sub {
+      font-size: var(--fs-caption);
+      font-weight: 400;
+      color: var(--color-steel);
+      line-height: var(--lh-normal);
+    }
+    .sc4-lockbar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--color-carbon);
+      overflow: hidden;
+    }
+    .sc4-lockbar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-tungsten) 0%, var(--color-cyanPulse) 100%);
+      transform-origin: 0 50%;
+    }
+  </style>
+  <div id="SC04" data-composition-id="SC04" data-width="1920" data-height="1080">
+    <div class="sc4-root">
+      <div class="sc4-vernier">
+        <div class="sc4-channel">OPT-SYS // COAXIAL LOCK</div>
+        <div class="sc4-track"><div class="sc4-cursor"></div></div>
+        <div class="sc4-phase">120 BPM · FINAL SYNC</div>
+      </div>
+
+      <div class="sc4-stage">
+        <div class="sc4-reticle-box">
+          <svg class="sc4-svg" viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="245" stroke="var(--color-hairline)" stroke-width="2" />
+            <g class="sc4-ring-outer">
+              <circle cx="300" cy="300" r="196" stroke="var(--color-tungsten)" stroke-width="3" stroke-dasharray="48 24 14 24" />
+            </g>
+            <g class="sc4-ring-inner">
+              <circle cx="300" cy="300" r="140" stroke="var(--color-cyanPulse)" stroke-width="2.5" stroke-dasharray="90 36" />
+            </g>
+            <circle cx="300" cy="300" r="82" stroke="var(--color-hairline)" stroke-width="2" />
+            <line x1="20" y1="300" x2="580" y2="300" stroke="var(--color-hairline)" stroke-width="2" />
+            <line x1="300" y1="20" x2="300" y2="580" stroke="var(--color-hairline)" stroke-width="2" />
+            <!-- 动效微距夹爪合束角标 -->
+            <g class="sc4-jaw-left">
+              <path d="M 110 264 L 154 264 L 154 336 L 110 336" stroke="var(--color-tungsten)" stroke-width="4" />
+            </g>
+            <g class="sc4-jaw-right">
+              <path d="M 490 264 L 446 264 L 446 336 L 490 336" stroke="var(--color-tungsten)" stroke-width="4" />
+            </g>
+            <line class="sc4-beam-h" x1="80" y1="300" x2="520" y2="300" stroke="var(--color-cyanPulse)" stroke-width="4" />
+            <line class="sc4-beam-v" x1="300" y1="80" x2="300" y2="520" stroke="var(--color-cyanPulse)" stroke-width="4" />
+            <circle class="sc4-core" cx="300" cy="300" r="14" fill="var(--color-cyanPulse)" />
+          </svg>
+        </div>
+
+        <div class="sc4-readout">
+          <div class="sc4-badge">R3 COAXIAL CONVERGENCE</div>
+          <div class="sc4-title">全系统共轴准星闭环锁定</div>
+          <div class="sc4-metric-card">
+            <div class="sc4-metric-val">0.008</div>
+            <div class="sc4-metric-unit">λ RMS · LOCKED</div>
+          </div>
+          <div class="sc4-sub">四通道热漂移与双频干涉相位完成全链路自校准合束</div>
+          <div class="sc4-lockbar-wrap"><div class="sc4-lockbar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("SC04");
+      const outer = compEl.querySelector(".sc4-ring-outer");
+      const inner = compEl.querySelector(".sc4-ring-inner");
+      const jawL = compEl.querySelector(".sc4-jaw-left");
+      const jawR = compEl.querySelector(".sc4-jaw-right");
+      const beamH = compEl.querySelector(".sc4-beam-h");
+      const beamV = compEl.querySelector(".sc4-beam-v");
+      const core = compEl.querySelector(".sc4-core");
+      const cursor = compEl.querySelector(".sc4-cursor");
+      const bar = compEl.querySelector(".sc4-lockbar-fill");
+      const card = compEl.querySelector(".sc4-metric-card");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(outer, { rotation: -20, svgOrigin: "300 300" }, { rotation: 160, duration: 4.8, ease: "none" }, 0);
+      tl.fromTo(inner, { rotation: 30, svgOrigin: "300 300" }, { rotation: -150, duration: 4.8, ease: "none" }, 0);
+      tl.fromTo(jawL, { x: -36 }, { x: 26, duration: 1.8, ease: "power4.out" }, 0.1);
+      tl.fromTo(jawR, { x: 36 }, { x: -26, duration: 1.8, ease: "power4.out" }, 0.1);
+      tl.fromTo(beamH, { scaleX: 0.15, svgOrigin: "300 300" }, { scaleX: 1, duration: 1.1, ease: "expo.out" }, 0.25);
+      tl.fromTo(beamV, { scaleY: 0.15, svgOrigin: "300 300" }, { scaleY: 1, duration: 1.1, ease: "expo.out" }, 0.25);
+      tl.fromTo(card, { y: 18, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.48, ease: "power4.out" }, 0.15);
+      tl.fromTo(bar, { scaleX: 0.08 }, { scaleX: 1, duration: 4.5, ease: "power1.inOut" }, 0.15);
+      tl.fromTo(cursor, { x: 0 }, { x: 240, duration: 4.6, ease: "power1.inOut" }, 0.05);
+      tl.fromTo(core, { scale: 0.85, svgOrigin: "300 300" }, { scale: 1.24, duration: 0.48, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["SC04"] = tl;
+    })();
+  </script>
+</template>

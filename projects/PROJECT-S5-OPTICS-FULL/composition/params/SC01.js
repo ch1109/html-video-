@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"channelCode": "OPT-CH01 // 532NM", "headline": "光路干涉相位锁定", "metricValue": "0.014", "metricUnit": "λ RMS", "phaseTag": "120 BPM · ACT 01", "subnote": "亚纳米波前畸变实时校准启动", "sweepDeg": -22, "holdSec": 3.8, "exitMode": "none"}});

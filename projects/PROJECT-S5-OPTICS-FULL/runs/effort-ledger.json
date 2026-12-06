@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cohort": "s5-multistyle",
+  "creativeMode": "faithful",
+  "humanMinutes": {
+    "prep": null,
+    "review": null,
+    "rework": null
+  },
+  "modelTokens": "unknown",
+  "unrelatedReruns": 0,
+  "failedRuns": 0,
+  "notes": "STYLE-003@0.1.0 20s 四幕 16:9 非口播全自动标杆片（SC01 telemetry / SC02 waveform / SC03 matrix / SC04 R3 原创准星合束）；v003 达成 check_output 11/11 pass 与 hf_check 0 错 0 告警；待 T5 独立 Reviewer 复核与 T6.1 用户实播裁决。",
+  "userApproved": false
+}

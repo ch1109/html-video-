@@ -1,0 +1,45 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261206-223239-5818",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "g.scn-ot-needle @ 4.9s",
+      "message": "Rotating element's bounding-box center drifts 31px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "svg.scn-ow-svg > g:nth-of-type(1) @ 5.5s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "g.sc4-ring-outer @ 15s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "div.sc4-cursor @ 19.775s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 25588
+  },
+  "nextAction": "执行 studio.py render"
+}

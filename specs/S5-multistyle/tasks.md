@@ -17,8 +17,8 @@
 - [x] T2.3 运行 `sync_registry.py` 与 `validate_recipes.py --check-hf` 确认 14 配方 / 28 边界用例 100% 通过
 
 ## T3 `STYLE-003` 四幕 16:9 非口播标杆片（R3 / AT-27 / AT-28）
-- [ ] T3.1 初始化 `PROJECT-S5-OPTICS-FULL`、程序化合成 20s 120 BPM 脉冲音轨、完成 4 幕（3 配方 + R3 原创 `SC04`）与 `index.motion.json` 装配
-- [ ] T3.2 走通 `plan → assemble → preview → check → render`，确认 `check_output` 11/11 与 `hf_check` 通过并记录 `effort-ledger.json`
+- [x] T3.1 初始化 `PROJECT-S5-OPTICS-FULL`、程序化合成 20s 120 BPM 脉冲音轨、完成 4 幕（3 配方 + R3 原创 `SC04`）与 `index.motion.json` 装配
+- [x] T3.2 走通 `plan → assemble → preview → check → render`，确认 `check_output` 11/11 与 `hf_check` 通过并记录 `effort-ledger.json`
 
 ## T4 `AT-12` 版本升级对照 & `AT-30` 合法借用实片（R4 / R5）
 - [ ] T4.1 创建 `styles/STYLE-002/candidates/1.1.0/` 并完成 `tokens.evidence.json` 100% 校验

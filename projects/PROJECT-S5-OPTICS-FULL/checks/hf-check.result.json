@@ -1,0 +1,117 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261206-223541-8982",
+  "artifacts": [
+    "projects/PROJECT-S5-OPTICS-FULL/checks/hf-check.json",
+    "projects/PROJECT-S5-OPTICS-FULL/checks/hf-check-steady.json",
+    "projects/PROJECT-S5-OPTICS-FULL/checks/hf-check.result.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.467,
+          2.467,
+          5.467,
+          7.467,
+          10.467,
+          12.967,
+          15.467,
+          17.967,
+          19.967
+        ],
+        "checked": 101,
+        "passed": 101,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:80cf62591b6efd3aeca50aa0bc53afa37585d413296521daa2c61cb510cd61ae",
+    "snapshots": 14,
+    "durationMs": 15094
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

@@ -1,0 +1,100 @@
+{
+  "tool": "check_output",
+  "status": "pass",
+  "runId": "RUN-20261206-223606-ba0b",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1920x1080@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 600
+      },
+      "detail": "期望 600 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "I": -15.1,
+        "LRA": 4.5,
+        "TP": -1.4
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -1.4,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [],
+      "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.0,
+        "tailSec": 0.0
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.0468,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "static-run",
+      "state": "pass",
+      "value": {
+        "startFrame": 377,
+        "endFrame": 449,
+        "sec": 2.433
+      },
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "pass",
+      "value": [],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+    }
+  ],
+  "metrics": {
+    "sha256": "929872dffe11eec6d172de4865f5d3d994650994ce039bde3382da100ca0fa48",
+    "frames": 600,
+    "durationMs": 2199
+  },
+  "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
+}

@@ -1,0 +1,125 @@
+{
+  "fps": 30,
+  "timingDriver": "music",
+  "bpm": 120,
+  "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5],
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "532NM 光路干涉初锁",
+      "intensity": "high",
+      "recipeRef": "SCN-optics-telemetry@0.1.0",
+      "params": {
+        "channelCode": "OPT-CH01 // 532NM",
+        "headline": "光路干涉相位锁定",
+        "metricValue": "0.014",
+        "metricUnit": "λ RMS",
+        "phaseTag": "120 BPM · ACT 01",
+        "subnote": "亚纳米波前畸变实时校准启动",
+        "sweepDeg": -22,
+        "holdSec": 3.8,
+        "exitMode": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 150,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "act1-start", "frame": 15},
+            {"name": "act1-lock", "frame": 75}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "双频共路示波相位收敛",
+      "intensity": "high",
+      "recipeRef": "SCN-optics-waveform@0.1.0",
+      "params": {
+        "channelCode": "OPT-DUAL // 532+1064",
+        "headline": "双频共路示波锁相",
+        "waveALabel": "主路 532NM 波前",
+        "waveAValue": "0.011 λ",
+        "waveBLabel": "参考 1064NM 基准",
+        "waveBValue": "99.95 %",
+        "deltaMetric": "0.002 rad",
+        "phaseTag": "120 BPM · ACT 02",
+        "subnote": "双通道频域相位差收敛",
+        "shiftPx": 220,
+        "holdSec": 3.8,
+        "exitMode": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 150,
+          "endFrameExclusive": 300,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "act2-start", "frame": 165},
+            {"name": "act2-sync", "frame": 225}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "title": "四通道暗场热漂移矩阵校准",
+      "intensity": "high",
+      "recipeRef": "SCN-optics-matrix@0.1.0",
+      "params": {
+        "channelCode": "OPT-ARRAY // 4-AXIS",
+        "headline": "四轴矩阵热漂移校准",
+        "summaryMetric": "4/4",
+        "summaryUnit": "AXES LOCKED",
+        "phaseTag": "120 BPM · ACT 03",
+        "subnote": "暗场温漂与正交偏振实时闭环",
+        "cells": [
+          {"code": "AX-01", "label": "X 轴准直度", "value": "0.012 ″", "status": "LOCK"},
+          {"code": "AX-02", "label": "Y 轴热漂移", "value": "0.008 μm", "status": "LOCK"},
+          {"code": "AX-03", "label": "偏振正交角", "value": "89.99°", "status": "SYNC"},
+          {"code": "AX-04", "label": "功率稳态闭环", "value": "99.96%", "status": "PASS"}
+        ],
+        "holdSec": 3.8,
+        "exitMode": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 300,
+          "endFrameExclusive": 450,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "act3-start", "frame": 315},
+            {"name": "act3-matrix", "frame": 390}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC04",
+      "title": "全系统共轴准星锁定（R3 原创高潮）",
+      "intensity": "high",
+      "route": "R3",
+      "params": {
+        "mode": "r3-custom-climax",
+        "targetRms": "0.008 λ RMS"
+      },
+      "shots": [
+        {
+          "shotId": "S004",
+          "startFrame": 450,
+          "endFrameExclusive": 600,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "act4-converge", "frame": 465},
+            {"name": "act4-locked", "frame": 540}
+          ]
+        }
+      ]
+    }
+  ]
+}

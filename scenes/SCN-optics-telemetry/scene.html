@@ -215,7 +215,7 @@
               <path d="M 330 112 A 218 218 0 0 1 548 330" stroke="var(--color-tungsten)" stroke-width="3" />
               <path d="M 330 548 A 218 218 0 0 1 112 330" stroke="var(--color-tungsten)" stroke-width="3" />
             </g>
-            <circle cx="330" cy="330" r="172" stroke="var(--color-steel)" stroke-width="1.5" stroke-dasharray="8 14" opacity="0.65" />
+            <circle class="scn-ot-dashed-ring" cx="330" cy="330" r="172" stroke="var(--color-steel)" stroke-width="1.5" stroke-dasharray="8 14" opacity="0.65" />
             <circle cx="330" cy="330" r="88" stroke="var(--color-hairline)" stroke-width="2" />
             <line x1="42" y1="330" x2="618" y2="330" stroke="var(--color-hairline)" stroke-width="2" />
             <line x1="330" y1="42" x2="330" y2="618" stroke="var(--color-hairline)" stroke-width="2" />
@@ -225,8 +225,10 @@
             <line x1="586" y1="330" x2="618" y2="330" stroke="var(--color-tungsten)" stroke-width="4" />
             <path class="scn-ot-wave" d="M 86 330 C 138 220, 198 220, 248 330 C 296 438, 364 438, 412 330 C 462 220, 522 220, 574 330" stroke="var(--color-cyanPulse)" stroke-width="4" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="0" />
             <g class="scn-ot-needle">
+              <line x1="330" y1="538" x2="330" y2="366" stroke="var(--color-hairline)" stroke-width="2" />
               <line x1="330" y1="366" x2="330" y2="122" stroke="var(--color-tungsten)" stroke-width="4" />
               <circle cx="330" cy="122" r="7" fill="var(--color-tungsten)" />
+              <circle cx="330" cy="538" r="4" fill="var(--color-steel)" />
             </g>
             <circle class="scn-ot-core" cx="330" cy="330" r="12" fill="var(--color-cyanPulse)" />
           </svg>
@@ -287,6 +289,8 @@
       const metricWrap = compEl.querySelector(".scn-ot-metric-wrap");
       const cursor = compEl.querySelector(".scn-ot-vernier-cursor");
       const outerArc = compEl.querySelector(".scn-ot-outer-arc");
+      const dashedRing = compEl.querySelector(".scn-ot-dashed-ring");
+      const ambientRing = compEl.querySelector(".scn-ot-ambient-ring");
       const needle = compEl.querySelector(".scn-ot-needle");
       const wave = compEl.querySelector(".scn-ot-wave");
       const core = compEl.querySelector(".scn-ot-core");
@@ -294,15 +298,34 @@
       const hold = Math.max(0.8, Number(p.holdSec) || 1.4);
       const deg = Math.max(-45, Math.min(45, Number(p.sweepDeg) || 0));
 
+      const waveState = { phase: 0 };
+      function updateTelemetryWave() {
+        const pts = [];
+        for (let x = 86; x <= 574; x += 12) {
+          const env = Math.sin(((x - 86) / 488.0) * Math.PI);
+          const y = 330 - Math.sin((x - 86) * 0.032 + waveState.phase) * 86 * env;
+          pts.push((x === 86 ? "M " : "L ") + x + " " + y.toFixed(1));
+        }
+        wave.setAttribute("d", pts.join(" "));
+      }
+      updateTelemetryWave();
+
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(leftPanel, { y: 18, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0);
       tl.fromTo(beam, { scaleX: 0.12 }, { scaleX: 1, duration: 0.44, ease: "power3.out" }, 0.08);
       tl.fromTo(metricWrap, { y: 14, opacity: 0.86 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.18);
-      tl.fromTo(wave, { strokeDashoffset: 540 }, { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 0.12);
-      tl.fromTo(needle, { rotation: 0, svgOrigin: "330 330" }, { rotation: deg, duration: 0.72, ease: "power3.out" }, 0.18);
-      tl.fromTo(outerArc, { rotation: 0, svgOrigin: "330 330" }, { rotation: 24, duration: 0.9 + hold, ease: "none" }, 0);
-      tl.fromTo(cursor, { x: 0 }, { x: 420, duration: 0.8 + hold, ease: "power1.inOut" }, 0.1);
-      tl.fromTo(core, { scale: 0.85, svgOrigin: "330 330" }, { scale: 1.15, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 0.5);
+      tl.fromTo(wave, { strokeDashoffset: 540 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 0.12);
+      tl.to(waveState, { phase: Math.PI * 3.0, duration: 0.9 + hold, ease: "none", onUpdate: updateTelemetryWave }, 0.15);
+      tl.fromTo(needle, { rotation: 0, svgOrigin: "330 330" }, { rotation: deg, duration: 0.9 + hold * 0.7, ease: "power2.out" }, 0.18);
+      tl.fromTo(outerArc, { rotation: 0, svgOrigin: "330 330" }, { rotation: 150, duration: 0.9 + hold, ease: "none" }, 0);
+      if (dashedRing) {
+        tl.fromTo(dashedRing, { rotation: 0, svgOrigin: "330 330" }, { rotation: -90, duration: 0.9 + hold, ease: "none" }, 0);
+      }
+      if (ambientRing) {
+        tl.fromTo(ambientRing, { scale: 0.96, opacity: 0.42 }, { scale: 1.03, opacity: 0.56, duration: 0.9, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.1);
+      }
+      tl.fromTo(cursor, { x: 0 }, { x: 340, duration: 0.8 + hold, ease: "power1.inOut" }, 0.1);
+      tl.fromTo(core, { scale: 0.85, svgOrigin: "330 330" }, { scale: 1.25, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.4);
 
       if (p.exitMode === "fade") {
         tl.to(root, { opacity: 0.05, duration: 0.34, ease: "power2.in" }, 0.9 + hold);

@@ -1,0 +1,244 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 5
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 20,
+      "samples": [
+        0.467,
+        2.467,
+        5.467,
+        7.467,
+        10.467
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-OPTICS-FULL/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.467,
+        2.467,
+        5.467,
+        7.467,
+        10.467
+      ],
+      "checked": 58,
+      "passed": 58
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 160
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/b4624c71-292f-48e1-a55c-43953f8e13db/frame-00-at-0.5s.png",
+        ".hyperframes/artifacts/snapshots/b4624c71-292f-48e1-a55c-43953f8e13db/frame-01-at-2.5s.png",
+        ".hyperframes/artifacts/snapshots/b4624c71-292f-48e1-a55c-43953f8e13db/frame-02-at-5.5s.png",
+        ".hyperframes/artifacts/snapshots/b4624c71-292f-48e1-a55c-43953f8e13db/frame-03-at-7.5s.png",
+        ".hyperframes/artifacts/snapshots/b4624c71-292f-48e1-a55c-43953f8e13db/frame-04-at-10.5s.png"
+      ],
+      "times": [
+        0.467,
+        2.467,
+        5.467,
+        7.467,
+        10.467
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "f8f823b3-1949-4c55-b4f3-0c7f685d0c6f",
+      "revision": "a988e145-6746-4ae9-81e9-ca9cd4b82e34",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-OPTICS-FULL/composition/.hyperframes/artifacts/checks/f8f823b3-1949-4c55-b4f3-0c7f685d0c6f.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-06T13:59:14.798Z"
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 5
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 20,
+      "samples": [
+        12.967,
+        15.467,
+        17.967,
+        19.967
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-OPTICS-FULL/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        12.967,
+        15.467,
+        17.967,
+        19.967
+      ],
+      "checked": 43,
+      "passed": 43
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 160
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/11f9d3a6-1905-442e-9003-ef2d5d72660c/frame-00-at-13.0s.png",
+        ".hyperframes/artifacts/snapshots/11f9d3a6-1905-442e-9003-ef2d5d72660c/frame-01-at-15.5s.png",
+        ".hyperframes/artifacts/snapshots/11f9d3a6-1905-442e-9003-ef2d5d72660c/frame-02-at-18.0s.png",
+        ".hyperframes/artifacts/snapshots/11f9d3a6-1905-442e-9003-ef2d5d72660c/frame-03-at-20.0s.png"
+      ],
+      "times": [
+        12.967,
+        15.467,
+        17.967,
+        19.967
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "02e42300-6468-420b-a4dc-9ec98b7a0702",
+      "revision": "a988e145-6746-4ae9-81e9-ca9cd4b82e34",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-OPTICS-FULL/composition/.hyperframes/artifacts/checks/02e42300-6468-420b-a4dc-9ec98b7a0702.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-06T13:59:14.798Z"
+    }
+  }
+]
