@@ -1,0 +1,48 @@
+# S3 核心自动生产闭环 — 任务清单（tasks.md）
+
+> 状态：**draft（待用户确认，2026-12-06）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求与验收用例
+
+## T0 启动确认（开工门禁）
+- [ ] T0.1 用户审阅 `specs/S3-production/{requirements,design,tasks}.md` 并拍板 **Q1–Q5**（实片一全稿与真实口播/素材范围、`STYLE-002` 资产化方向、Pexels 密钥在线实测授权、实片二 `16:9` 主节拍类型、与并发 `M1/M2-DIRECTOR` 目录协调方式）；将三件套状态更新为 `已确认`
+
+## T1 统一底座、缓存、预算守卫与通用契约扩展（TDD，R1–R2）
+- [ ] T1.1 新增 `tools/_cache.py` 及单测 `tests/test_cache_and_budget.py`：实现步骤输入指纹、Scene 依赖失效扩散计算、局部改字不失效上游音轨/他镜缓存
+- [ ] T1.2 新增 `tools/_budget.py` 并在 `tests/test_cache_and_budget.py` 补充单测：`runs/budget-ledger.json` 原子预留/失败对账、费用 `unknown` 记录、硬预算阻断与分类重试上限（不限审美探索）
+- [ ] T1.3 抽离 `tools/_recipe.py` 共享模块（重构 `scripts/validate_recipes.py` 复用之，消除重复代码）
+- [ ] T1.4 向后兼容扩展 `emit_timing.py`、`render.py`、`check_output.py`、`project_state.py` 及 `tests/test_non_speech_and_engines.py`：支持双渲染引擎（`hyperframes` ｜ `html-director`）、非口播 `timingDriver` 与 `16:9`/`1:1` 多画幅
+- 验证：`.venv/bin/pytest -q` 全绿（既有 205 单测 + 新增 T1 单测零回归）
+
+## T2 私有素材入库与统一供应链适配器（TDD，R3）
+- [ ] T2.1 新增 `tools/media_ingest.py` 及单测 `tests/test_media_ingest.py`：私有视频/图片 `ffprobe` 探针、VFR 检测/CFR 映射、关键帧提取、`media/footage/<ID>.meta.json` 入库与目录过滤检索（AT-16）
+- [ ] T2.2 新增 `tools/asset_acquire.py` 及单测 `tests/test_asset_acquire.py`：实现 `search / acquire / inspect` 统一接口，覆盖 `local` / `pexels` / `procedural` / `image-generation` 四类路由；验证环境变量密钥隔离、无密钥/断网/限额/越权/未确认许可严格 `blocked`（AT-13/14/18）
+- [ ] T2.3 按 Q3 用户授权情况执行真实 Pexels 搜索下载实测（若未授密钥则通过本地 mock HTTP 与无密钥真阻断用例并明确记为「在线实测待密钥」）
+- 验证：`.venv/bin/pytest -q` 与 `tools/sync_registry.py` 全部通过且 0 授权越权隐患
+
+## T3 参数化装配与统一 `studio.py` 入口（TDD，R1/R4/R5）
+- [ ] T3.1 新增 `tools/assemble.py` 及单测 `tests/test_assemble.py`：参数化配方装配（R1/R2 无改源码替换文案/合法素材，AT-17）、`displayMode` 六模式、`sourceMapping`/`assetEdits` 源帧不越界及主体保护区检查（AT-19）
+- [ ] T3.2 扩展 `tools/studio.py` 及单测 `tests/test_studio_pipeline.py`：实现 `init / plan / assemble / preview / check / render / resume / revise / status` 与 `--direct` 直出模式（「待人工验收」标记+强制门禁不跳过，AT-09/10/15）
+- 验证：`.venv/bin/pytest -q` 全绿；单 CLI 可无人工工作台跑通合成小样（AT-10）
+
+## T4 故障恢复、局部修订与分类修复回归脚本（R6）
+- [ ] T4.1 新增 `scripts/s3_resilience.py`，在临时工程执行全套 6 类真实故障/修订注入（缺素材恢复 AT-07、单 Scene 修订缓存命中 AT-08/21、预算耗尽停机 AT-20、三类错误分治修复 AT-22、Pexels 异常 AT-18、生图无权限阻塞 AT-14）
+- 验证：`.venv/bin/python scripts/s3_resilience.py` 输出全项符合预期（`pass`）
+
+## T5 暗房审片台风格资产化与参数化配方（R4）
+- [ ] T5.1 按 `director-craft.md` 与 `ADR-003` 整理候选风格包 `styles/STYLE-002/candidates/0.1.0/`（`design.md`、`tokens.json`、`tokens.evidence.json`、`tokens.css`），并通过 `compile_tokens.py lint | evidence` 与 `sync_registry.py`
+- [ ] T5.2 抽离或重铸至少 2 个暗房物理质感参数化配方并在 `AT-17` 下用短/长边界替换文案及素材通过实渲染与 `validate_recipes.py --check-hf`
+- 验证：风格资产 0 `AP-013`/`AP-014` 违例；`compile_tokens` 证据覆盖率 100%
+
+## T6 实片一：完整真实脚本自主出片 `PROJECT-S3-FULL-OISP`（R5/R7，AT-06/07/08/09/16/19/21）
+- [ ] T6.1 通过 `studio.py init → plan` 完成全脚本导演规划与 Sound-First 音频/对齐（`mixed` 混合包装 + 私有库素材检索调用 AT-16/19）
+- [ ] T6.2 执行完整构建、音效混音与正式导出 v001（通过 `check_output`、联系表及跨会话 `resume` 检查 AT-09）
+- [ ] T6.3 对指定单个 Scene/Shot 实施 1 次真实局部修订（`studio.py revise`），验证未变上游音轨与无关资产缓存命中且不重跑（AT-08、AT-21），输出修订前后对照与 v002 成片
+- 验证：真实 MP4 可播放且主音轨连续、混装无越界遮挡、缓存命中与局部修订日志可核验
+
+## T7 实片二：非口播跨画幅作品 `PROJECT-S3-VISUAL-16X9`（R2/R7，AT-27/28/29）
+- [ ] T7.1 使用 `1920×1080`（16:9 横屏）与非口播 `timingDriver`（按 Q4 选定 `music` 或 `silent`），通过 `studio.py` 完成非口播全链路生产与真实 MP4 导出
+- 验证：`emit_timing`、`check_output` 与联系表对无声/无字幕/横屏指标全部合理处理（非适用项标 `not-applicable`，不被旧竖屏口播规则阻塞）
+
+## T8 独立上下文复核、用户验收与 `ADR-004` 收口（R7/R8）
+- [ ] T8.1 由干净上下文独立 Reviewer 分别审阅 `PROJECT-S3-FULL-OISP` 与 `PROJECT-S3-VISUAL-16X9` 复核包（重点核对摆脱 `AP-013`/`AP-014` 质感提升、混装主音与横屏节奏，单列静态/听感未覆盖范围）并完成必要修订
+- [ ] T8.2 向用户呈报两项 S3 实物成片、局部修订对照、故障恢复实测报告、真实阶段耗时/成本/缓存统计与 `STYLE-002@0.1.0` 审阅；按用户批准决定是否发布首个 L5 正式风格与批准相关 `golden-examples`
+- [ ] T8.3 编写 `system/decisions/ADR-004-s3-production.md`，更新 `quality/LESSONS.md`、`README.md` 与 `.claude/PROJECT.md`，请用户确认进入 **S4（效率与复用对照）**
