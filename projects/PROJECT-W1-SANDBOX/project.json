@@ -1,0 +1,129 @@
+{
+  "projectId": "PROJECT-W1-SANDBOX",
+  "title": "【W1 沙箱】跨境资金池税负双地对照",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "ef262b035dcfd9b446c937b9bfded8c335be1ae3c7469e6f5a1407d1fbf7bb17",
+      "compositionFingerprint": "sha256:cfe913a92bcf9cf6002671822e08db718823e7c0395fccf399abb966816e2832",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.1,
+        "wallSec": 7.19,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "86e632c74461ebebba554f2aa32b8d3eff4dad0ae00f4a8e5c707e3f1f8752e4",
+      "compositionFingerprint": "sha256:5e643bd97be10078411047938d5f78dc37d39ede19b45ca32d8a492819293751",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 5.7,
+        "wallSec": 6.8,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "AT-21 单场景参数修订：调高穿透税率测算并精炼结语",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T20:59:34",
+      "runId": "RUN-20261206-205934-41bc"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T20:59:34",
+      "runId": "RUN-20261206-205934-a454"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T20:59:36",
+      "runId": "RUN-20261206-205936-5d8a"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:00:26",
+      "runId": "RUN-20261206-210026-8302"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:00:33",
+      "runId": "RUN-20261206-210033-3f90"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:00:36",
+      "runId": "RUN-20261206-210036-d6c8"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T21:01:22",
+      "runId": "RUN-20261206-210122-f08d",
+      "note": "AT-21 单场景参数修订：调高穿透税率测算并精炼结语"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:01:22",
+      "runId": "RUN-20261206-210122-279d"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:01:22",
+      "runId": "RUN-20261206-210122-68be"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:01:28",
+      "runId": "RUN-20261206-210128-1fff"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:01:35",
+      "runId": "RUN-20261206-210135-4bf4"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:01:37",
+      "runId": "RUN-20261206-210137-9064"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T23:30:45",
+      "note": "S6-W1-T4.1：由 PROJECT-S4-REUSE-1 复制而来的工作台 Agent 修订真实验收沙箱（原项目不动）"
+    }
+  ]
+}

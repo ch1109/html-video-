@@ -1,0 +1,138 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 4
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 7.333,
+      "samples": [
+        0.167,
+        0.767,
+        4.5,
+        5.267,
+        7.3
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.167,
+        0.767,
+        4.5,
+        5.267,
+        7.3
+      ],
+      "checked": 23,
+      "passed": 23
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "first_frame_empty",
+          "severity": "warning",
+          "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+          "selector": "[data-composition-id]",
+          "dataAttributes": {},
+          "sourceFile": "index.html",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "time": 0
+        }
+      ],
+      "enabled": true,
+      "step": 0.12400000000000011,
+      "samples": 59
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-00-at-0.2s.png",
+        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-01-at-0.8s.png",
+        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-02-at-4.5s.png",
+        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-03-at-5.3s.png",
+        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-04-at-7.3s.png"
+      ],
+      "times": [
+        0.167,
+        0.767,
+        4.5,
+        5.267,
+        7.3
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "1d7a2689-8568-4e54-93f6-427e7c1f2f74",
+      "revision": "68c5f7d5-a71b-4b34-a687-eb9eecb064cf",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-REUSE-1/composition/.hyperframes/artifacts/checks/1d7a2689-8568-4e54-93f6-427e7c1f2f74.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  }
+]

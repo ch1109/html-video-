@@ -1,0 +1,654 @@
+{
+  "engine": "funasr",
+  "model": "funasr/fa-zh",
+  "audio": "projects/PROJECT-W1-SANDBOX/inputs/voice-tts.wav",
+  "audioDurationSec": 7.067708,
+  "rawUnits": [
+    {
+      "text": "同",
+      "start": 0.05,
+      "end": 0.21
+    },
+    {
+      "text": "样",
+      "start": 0.21,
+      "end": 0.35
+    },
+    {
+      "text": "一",
+      "start": 0.35,
+      "end": 0.47
+    },
+    {
+      "text": "笔",
+      "start": 0.47,
+      "end": 0.65
+    },
+    {
+      "text": "跨",
+      "start": 0.65,
+      "end": 0.83
+    },
+    {
+      "text": "境",
+      "start": 0.83,
+      "end": 1.01
+    },
+    {
+      "text": "研",
+      "start": 1.01,
+      "end": 1.19
+    },
+    {
+      "text": "发",
+      "start": 1.19,
+      "end": 1.37
+    },
+    {
+      "text": "留",
+      "start": 1.37,
+      "end": 1.57
+    },
+    {
+      "text": "存",
+      "start": 1.57,
+      "end": 1.71
+    },
+    {
+      "text": "资",
+      "start": 1.71,
+      "end": 1.91
+    },
+    {
+      "text": "金",
+      "start": 1.91,
+      "end": 2.15
+    },
+    {
+      "text": "名",
+      "start": 2.31,
+      "end": 2.49
+    },
+    {
+      "text": "义",
+      "start": 2.49,
+      "end": 2.61
+    },
+    {
+      "text": "税",
+      "start": 2.61,
+      "end": 2.79
+    },
+    {
+      "text": "率",
+      "start": 2.79,
+      "end": 2.91
+    },
+    {
+      "text": "看",
+      "start": 2.91,
+      "end": 3.09
+    },
+    {
+      "text": "起",
+      "start": 3.09,
+      "end": 3.23
+    },
+    {
+      "text": "来",
+      "start": 3.23,
+      "end": 3.43
+    },
+    {
+      "text": "相",
+      "start": 3.43,
+      "end": 3.61
+    },
+    {
+      "text": "差",
+      "start": 3.61,
+      "end": 3.79
+    },
+    {
+      "text": "不",
+      "start": 3.79,
+      "end": 3.97
+    },
+    {
+      "text": "大",
+      "start": 3.97,
+      "end": 4.21
+    },
+    {
+      "text": "放",
+      "start": 4.33,
+      "end": 4.55
+    },
+    {
+      "text": "进",
+      "start": 4.55,
+      "end": 4.69
+    },
+    {
+      "text": "真",
+      "start": 4.69,
+      "end": 4.87
+    },
+    {
+      "text": "实",
+      "start": 4.87,
+      "end": 5.03
+    },
+    {
+      "text": "回",
+      "start": 5.03,
+      "end": 5.21
+    },
+    {
+      "text": "流",
+      "start": 5.21,
+      "end": 5.33
+    },
+    {
+      "text": "账",
+      "start": 5.33,
+      "end": 5.51
+    },
+    {
+      "text": "本",
+      "start": 5.51,
+      "end": 5.69
+    },
+    {
+      "text": "对",
+      "start": 5.69,
+      "end": 5.81
+    },
+    {
+      "text": "比",
+      "start": 5.81,
+      "end": 6.03
+    },
+    {
+      "text": "却",
+      "start": 6.03,
+      "end": 6.19
+    },
+    {
+      "text": "立",
+      "start": 6.19,
+      "end": 6.35
+    },
+    {
+      "text": "判",
+      "start": 6.35,
+      "end": 6.53
+    },
+    {
+      "text": "高",
+      "start": 6.53,
+      "end": 6.75
+    },
+    {
+      "text": "下",
+      "start": 6.75,
+      "end": 6.955
+    }
+  ],
+  "fps": 30.0,
+  "rounding": "startFrame=floor(start*fps); endFrameExclusive=max(ceil(end*fps), startFrame+1)",
+  "tokens": [
+    {
+      "text": "同",
+      "punct": "",
+      "lead": "",
+      "start": 0.05,
+      "end": 0.20999999999999996,
+      "source": "aligned",
+      "startFrame": 1,
+      "endFrameExclusive": 7
+    },
+    {
+      "text": "样",
+      "punct": "",
+      "lead": "",
+      "start": 0.21,
+      "end": 0.35,
+      "source": "aligned",
+      "startFrame": 6,
+      "endFrameExclusive": 11
+    },
+    {
+      "text": "一",
+      "punct": "",
+      "lead": "",
+      "start": 0.35,
+      "end": 0.47,
+      "source": "aligned",
+      "startFrame": 10,
+      "endFrameExclusive": 15
+    },
+    {
+      "text": "笔",
+      "punct": "",
+      "lead": "",
+      "start": 0.47,
+      "end": 0.65,
+      "source": "aligned",
+      "startFrame": 14,
+      "endFrameExclusive": 20
+    },
+    {
+      "text": "跨",
+      "punct": "",
+      "lead": "",
+      "start": 0.65,
+      "end": 0.83,
+      "source": "aligned",
+      "startFrame": 19,
+      "endFrameExclusive": 25
+    },
+    {
+      "text": "境",
+      "punct": "",
+      "lead": "",
+      "start": 0.83,
+      "end": 1.01,
+      "source": "aligned",
+      "startFrame": 24,
+      "endFrameExclusive": 31
+    },
+    {
+      "text": "研",
+      "punct": "",
+      "lead": "",
+      "start": 1.01,
+      "end": 1.19,
+      "source": "aligned",
+      "startFrame": 30,
+      "endFrameExclusive": 36
+    },
+    {
+      "text": "发",
+      "punct": "",
+      "lead": "",
+      "start": 1.19,
+      "end": 1.37,
+      "source": "aligned",
+      "startFrame": 35,
+      "endFrameExclusive": 42
+    },
+    {
+      "text": "留",
+      "punct": "",
+      "lead": "",
+      "start": 1.37,
+      "end": 1.57,
+      "source": "aligned",
+      "startFrame": 41,
+      "endFrameExclusive": 48
+    },
+    {
+      "text": "存",
+      "punct": "",
+      "lead": "",
+      "start": 1.57,
+      "end": 1.71,
+      "source": "aligned",
+      "startFrame": 47,
+      "endFrameExclusive": 52
+    },
+    {
+      "text": "资",
+      "punct": "",
+      "lead": "",
+      "start": 1.71,
+      "end": 1.91,
+      "source": "aligned",
+      "startFrame": 51,
+      "endFrameExclusive": 58
+    },
+    {
+      "text": "金",
+      "punct": "，",
+      "lead": "",
+      "start": 1.91,
+      "end": 2.15,
+      "source": "aligned",
+      "startFrame": 57,
+      "endFrameExclusive": 65
+    },
+    {
+      "text": "名",
+      "punct": "",
+      "lead": "",
+      "start": 2.31,
+      "end": 2.49,
+      "source": "aligned",
+      "startFrame": 69,
+      "endFrameExclusive": 75
+    },
+    {
+      "text": "义",
+      "punct": "",
+      "lead": "",
+      "start": 2.49,
+      "end": 2.61,
+      "source": "aligned",
+      "startFrame": 74,
+      "endFrameExclusive": 79
+    },
+    {
+      "text": "税",
+      "punct": "",
+      "lead": "",
+      "start": 2.61,
+      "end": 2.79,
+      "source": "aligned",
+      "startFrame": 78,
+      "endFrameExclusive": 84
+    },
+    {
+      "text": "率",
+      "punct": "",
+      "lead": "",
+      "start": 2.79,
+      "end": 2.91,
+      "source": "aligned",
+      "startFrame": 83,
+      "endFrameExclusive": 88
+    },
+    {
+      "text": "看",
+      "punct": "",
+      "lead": "",
+      "start": 2.91,
+      "end": 3.09,
+      "source": "aligned",
+      "startFrame": 87,
+      "endFrameExclusive": 93
+    },
+    {
+      "text": "起",
+      "punct": "",
+      "lead": "",
+      "start": 3.09,
+      "end": 3.23,
+      "source": "aligned",
+      "startFrame": 92,
+      "endFrameExclusive": 97
+    },
+    {
+      "text": "来",
+      "punct": "",
+      "lead": "",
+      "start": 3.23,
+      "end": 3.43,
+      "source": "aligned",
+      "startFrame": 96,
+      "endFrameExclusive": 103
+    },
+    {
+      "text": "相",
+      "punct": "",
+      "lead": "",
+      "start": 3.43,
+      "end": 3.61,
+      "source": "aligned",
+      "startFrame": 102,
+      "endFrameExclusive": 109
+    },
+    {
+      "text": "差",
+      "punct": "",
+      "lead": "",
+      "start": 3.61,
+      "end": 3.79,
+      "source": "aligned",
+      "startFrame": 108,
+      "endFrameExclusive": 114
+    },
+    {
+      "text": "不",
+      "punct": "",
+      "lead": "",
+      "start": 3.79,
+      "end": 3.97,
+      "source": "aligned",
+      "startFrame": 113,
+      "endFrameExclusive": 120
+    },
+    {
+      "text": "大",
+      "punct": "，",
+      "lead": "",
+      "start": 3.97,
+      "end": 4.21,
+      "source": "aligned",
+      "startFrame": 119,
+      "endFrameExclusive": 127
+    },
+    {
+      "text": "放",
+      "punct": "",
+      "lead": "",
+      "start": 4.33,
+      "end": 4.55,
+      "source": "aligned",
+      "startFrame": 129,
+      "endFrameExclusive": 137
+    },
+    {
+      "text": "进",
+      "punct": "",
+      "lead": "",
+      "start": 4.55,
+      "end": 4.69,
+      "source": "aligned",
+      "startFrame": 136,
+      "endFrameExclusive": 141
+    },
+    {
+      "text": "真",
+      "punct": "",
+      "lead": "",
+      "start": 4.69,
+      "end": 4.87,
+      "source": "aligned",
+      "startFrame": 140,
+      "endFrameExclusive": 147
+    },
+    {
+      "text": "实",
+      "punct": "",
+      "lead": "",
+      "start": 4.87,
+      "end": 5.03,
+      "source": "aligned",
+      "startFrame": 146,
+      "endFrameExclusive": 151
+    },
+    {
+      "text": "回",
+      "punct": "",
+      "lead": "",
+      "start": 5.03,
+      "end": 5.21,
+      "source": "aligned",
+      "startFrame": 150,
+      "endFrameExclusive": 157
+    },
+    {
+      "text": "流",
+      "punct": "",
+      "lead": "",
+      "start": 5.21,
+      "end": 5.33,
+      "source": "aligned",
+      "startFrame": 156,
+      "endFrameExclusive": 160
+    },
+    {
+      "text": "账",
+      "punct": "",
+      "lead": "",
+      "start": 5.33,
+      "end": 5.51,
+      "source": "aligned",
+      "startFrame": 159,
+      "endFrameExclusive": 166
+    },
+    {
+      "text": "本",
+      "punct": "",
+      "lead": "",
+      "start": 5.51,
+      "end": 5.69,
+      "source": "aligned",
+      "startFrame": 165,
+      "endFrameExclusive": 171
+    },
+    {
+      "text": "对",
+      "punct": "",
+      "lead": "",
+      "start": 5.69,
+      "end": 5.81,
+      "source": "aligned",
+      "startFrame": 170,
+      "endFrameExclusive": 175
+    },
+    {
+      "text": "比",
+      "punct": "",
+      "lead": "",
+      "start": 5.81,
+      "end": 6.03,
+      "source": "aligned",
+      "startFrame": 174,
+      "endFrameExclusive": 181
+    },
+    {
+      "text": "却",
+      "punct": "",
+      "lead": "",
+      "start": 6.03,
+      "end": 6.19,
+      "source": "aligned",
+      "startFrame": 180,
+      "endFrameExclusive": 186
+    },
+    {
+      "text": "立",
+      "punct": "",
+      "lead": "",
+      "start": 6.19,
+      "end": 6.35,
+      "source": "aligned",
+      "startFrame": 185,
+      "endFrameExclusive": 191
+    },
+    {
+      "text": "判",
+      "punct": "",
+      "lead": "",
+      "start": 6.35,
+      "end": 6.53,
+      "source": "aligned",
+      "startFrame": 190,
+      "endFrameExclusive": 196
+    },
+    {
+      "text": "高",
+      "punct": "",
+      "lead": "",
+      "start": 6.53,
+      "end": 6.75,
+      "source": "aligned",
+      "startFrame": 195,
+      "endFrameExclusive": 203
+    },
+    {
+      "text": "下",
+      "punct": "。",
+      "lead": "",
+      "start": 6.75,
+      "end": 6.955,
+      "source": "aligned",
+      "startFrame": 202,
+      "endFrameExclusive": 209
+    }
+  ],
+  "sentences": [
+    {
+      "text": "同样一笔跨境研发留存资金，名义税率看起来相差不大，放进真实回流账本对比却立判高下。",
+      "tokenRange": [
+        0,
+        38
+      ],
+      "start": 0.05,
+      "end": 6.955,
+      "startFrame": 1,
+      "endFrameExclusive": 209
+    }
+  ],
+  "diffs": [],
+  "coverage": 1.0,
+  "contentCheck": {
+    "state": "needs-review",
+    "coverage": 0.8947,
+    "diffs": [
+      {
+        "op": "replace",
+        "script": "留",
+        "transcript": "流"
+      },
+      {
+        "op": "replace",
+        "script": "名义",
+        "transcript": "民意"
+      },
+      {
+        "op": "replace",
+        "script": "却",
+        "transcript": "确"
+      }
+    ],
+    "engine": "whisper-cpp/small"
+  },
+  "pauseAgreement": {
+    "state": "needs-review",
+    "pairs": 3,
+    "maxErrorSec": 0.10895800000000033,
+    "meanErrorSec": 0.06818033333333344,
+    "details": [
+      {
+        "token": 11,
+        "text": "金，",
+        "silence": [
+          2.075,
+          2.305813
+        ],
+        "errorSec": 0.07499999999999973
+      },
+      {
+        "token": 22,
+        "text": "大，",
+        "silence": [
+          4.101042,
+          4.365854
+        ],
+        "errorSec": 0.10895800000000033
+      },
+      {
+        "token": 37,
+        "text": "下。",
+        "silence": [
+          6.934417,
+          7.067708
+        ],
+        "errorSec": 0.02058300000000024
+      }
+    ]
+  }
+}

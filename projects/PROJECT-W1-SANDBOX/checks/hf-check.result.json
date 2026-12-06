@@ -1,0 +1,126 @@
+{
+  "tool": "hf_check",
+  "status": "needs-review",
+  "runId": "RUN-20261206-210126-cab5",
+  "artifacts": [
+    "projects/PROJECT-S4-REUSE-1/checks/hf-check.json",
+    "projects/PROJECT-S4-REUSE-1/checks/hf-check-steady.json",
+    "projects/PROJECT-S4-REUSE-1/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#scn-ld-card @ 3.667s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "first_frame_empty",
+      "severity": "warning",
+      "location": "[data-composition-id] @ 0s",
+      "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "not-tested",
+      "value": null,
+      "detail": "未启用（motion 需 *.motion.json 意图声明）"
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.167,
+          0.767,
+          4.5,
+          5.267,
+          7.3
+        ],
+        "checked": 23,
+        "passed": 23,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:5e643bd97be10078411047938d5f78dc37d39ede19b45ca32d8a492819293751",
+    "snapshots": 10,
+    "durationMs": 2566
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

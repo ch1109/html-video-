@@ -1,0 +1,60 @@
+{
+  "tool": "studio.revise",
+  "status": "pass",
+  "runId": "RUN-20261206-210122-c525",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#scn-ld-card @ 3.667s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "first_frame_empty",
+      "severity": "warning",
+      "location": "[data-composition-id] @ 0s",
+      "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "changeKind": "scene_text",
+    "affectedScenes": [
+      "SC02"
+    ],
+    "invalidatedSteps": [
+      "scene:SC02",
+      "assemble",
+      "preview",
+      "check",
+      "render",
+      "output_check"
+    ],
+    "preservedSteps": [
+      "align",
+      "emit_timing",
+      "audio_mix",
+      "assets_acquire",
+      "scene:SC01"
+    ],
+    "invalidatedCacheEntries": [
+      "scene:SC02",
+      "assemble",
+      "check",
+      "output_check"
+    ],
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "durationMs": 15670
+  },
+  "nextAction": "局部修订完成（历史导出已保留）"
+}

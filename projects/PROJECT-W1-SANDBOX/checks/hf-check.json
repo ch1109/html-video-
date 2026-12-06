@@ -1,0 +1,579 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 3.667,
+        "selector": "#scn-ld-card",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -1104,
+          "top": 220,
+          "right": -176,
+          "bottom": 928.64,
+          "width": 928,
+          "height": 708.64
+        },
+        "containerSelector": "#scn-ld-root",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 1104
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC01.html",
+        "bbox": {
+          "x": -1104,
+          "y": 220,
+          "width": 928,
+          "height": 708.64
+        },
+        "firstSeen": 3.44,
+        "lastSeen": 3.835,
+        "occurrences": 4,
+        "heldMs": 395,
+        "times": [
+          3.44,
+          3.62,
+          3.667,
+          3.835
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 3.44,
+        "selector": "#scn-ld-code",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -2.71,
+          "top": 279,
+          "right": 282.7,
+          "bottom": 337,
+          "width": 285.41,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "POOL-TAX-01",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 2.71
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC01.html",
+        "bbox": {
+          "x": -2.71,
+          "y": 279,
+          "width": 285.41,
+          "height": 58
+        },
+        "firstSeen": 3.44,
+        "lastSeen": 3.835,
+        "occurrences": 4,
+        "heldMs": 395,
+        "times": [
+          3.44,
+          3.62,
+          3.667,
+          3.835
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 3.44,
+        "selector": "#scn-ld-subnote",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -2.71,
+          "top": 801.48,
+          "right": 585.29,
+          "bottom": 862.48,
+          "width": 588,
+          "height": 61
+        },
+        "containerSelector": "#main",
+        "text": "研发留存收益账面税负看似接近",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 2.71
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC01.html",
+        "bbox": {
+          "x": -2.71,
+          "y": 801.48,
+          "width": 588,
+          "height": 61
+        },
+        "firstSeen": 3.44,
+        "lastSeen": 3.835,
+        "occurrences": 4,
+        "heldMs": 395,
+        "times": [
+          3.44,
+          3.62,
+          3.667,
+          3.835
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 3.44,
+        "selector": "#scn-ld-card",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -55.71,
+          "top": 220,
+          "right": 872.29,
+          "bottom": 928.64,
+          "width": 928,
+          "height": 708.64
+        },
+        "containerSelector": "#main",
+        "text": "POOL-TAX-01 INSPECT 名义税率表象 15%–16.5% 研发留存收益账面税负看",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 55.71
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC01.html",
+        "bbox": {
+          "x": -55.71,
+          "y": 220,
+          "width": 928,
+          "height": 708.64
+        },
+        "firstSeen": 3.44,
+        "lastSeen": 3.44,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.44
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 3.62,
+        "selector": "div.scn-ld-seal",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -246.62,
+          "top": 279,
+          "right": -65.06,
+          "bottom": 337,
+          "width": 181.56,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "INSPECT",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 246.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC01.html",
+        "bbox": {
+          "x": -246.62,
+          "y": 279,
+          "width": 181.56,
+          "height": 58
+        },
+        "firstSeen": 3.62,
+        "lastSeen": 3.835,
+        "occurrences": 3,
+        "heldMs": 214.99999999999986,
+        "times": [
+          3.62,
+          3.667,
+          3.835
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 3.62,
+        "selector": "#scn-ld-card",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -918.06,
+          "top": 220,
+          "right": 9.94,
+          "bottom": 928.64,
+          "width": 928,
+          "height": 708.64
+        },
+        "containerSelector": "#scn-ld-root",
+        "text": "POOL-TAX-01 INSPECT 名义税率表象 15%–16.5% 研发留存收益账面税负看似接近",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC01.html",
+        "bbox": {
+          "x": -918.06,
+          "y": 220,
+          "width": 928,
+          "height": 708.64
+        },
+        "firstSeen": 3.62,
+        "lastSeen": 3.62,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.62
+        ]
+      }
+    ],
+    "duration": 7.333,
+    "samples": [
+      0.033,
+      0.042,
+      0.05,
+      0.055,
+      0.06,
+      0.11,
+      0.16,
+      0.19,
+      0.22,
+      0.26,
+      0.3,
+      0.32,
+      0.34,
+      0.37,
+      0.4,
+      0.407,
+      0.45,
+      0.5,
+      0.505,
+      0.51,
+      0.525,
+      0.54,
+      0.55,
+      0.56,
+      0.59,
+      0.62,
+      0.63,
+      0.64,
+      0.71,
+      0.733,
+      0.78,
+      0.8,
+      0.82,
+      0.835,
+      0.85,
+      0.9,
+      0.95,
+      1.005,
+      1.06,
+      1.08,
+      1.1,
+      1.115,
+      1.13,
+      1.22,
+      1.222,
+      1.31,
+      1.805,
+      2.037,
+      2.2,
+      2.3,
+      2.605,
+      2.852,
+      2.91,
+      2.96,
+      3.01,
+      3.135,
+      3.26,
+      3.44,
+      3.62,
+      3.667,
+      3.835,
+      4.05,
+      4.105,
+      4.16,
+      4.23,
+      4.3,
+      4.35,
+      4.4,
+      4.45,
+      4.481,
+      4.5,
+      4.52,
+      4.54,
+      4.58,
+      4.62,
+      4.735,
+      4.85,
+      4.9,
+      4.95,
+      5.025,
+      5.1,
+      5.133,
+      5.205,
+      5.296,
+      5.31,
+      6.11,
+      6.111,
+      6.6,
+      6.91,
+      6.926,
+      6.938,
+      6.967,
+      6.989,
+      7.01
+    ],
+    "transitionSamples": [
+      0.033,
+      0.042,
+      0.05,
+      0.055,
+      0.06,
+      0.11,
+      0.16,
+      0.19,
+      0.22,
+      0.26,
+      0.3,
+      0.32,
+      0.34,
+      0.37,
+      0.4,
+      0.45,
+      0.5,
+      0.505,
+      0.51,
+      0.525,
+      0.54,
+      0.55,
+      0.56,
+      0.59,
+      0.62,
+      0.63,
+      0.64,
+      0.71,
+      0.78,
+      0.8,
+      0.82,
+      0.835,
+      0.85,
+      0.9,
+      0.95,
+      1.005,
+      1.06,
+      1.08,
+      1.1,
+      1.115,
+      1.13,
+      1.22,
+      1.31,
+      1.805,
+      2.3,
+      2.605,
+      2.91,
+      2.96,
+      3.01,
+      3.135,
+      3.26,
+      3.44,
+      3.62,
+      3.835,
+      4.05,
+      4.105,
+      4.16,
+      4.23,
+      4.3,
+      4.35,
+      4.4,
+      4.45,
+      4.5,
+      4.52,
+      4.54,
+      4.58,
+      4.62,
+      4.735,
+      4.85,
+      4.9,
+      4.95,
+      5.025,
+      5.1,
+      5.205,
+      5.31,
+      6.11,
+      6.91,
+      6.938,
+      6.967,
+      6.989,
+      7.01
+    ],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.033,
+      0.55,
+      1.31,
+      4.45,
+      7.01
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.12400000000000011,
+    "samples": 59
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/1a2a3d8c-f606-40e2-8130-c41b4c0a2636/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/1a2a3d8c-f606-40e2-8130-c41b4c0a2636/frame-01-at-0.6s.png",
+      ".hyperframes/artifacts/snapshots/1a2a3d8c-f606-40e2-8130-c41b4c0a2636/frame-02-at-1.3s.png",
+      ".hyperframes/artifacts/snapshots/1a2a3d8c-f606-40e2-8130-c41b4c0a2636/frame-03-at-4.5s.png",
+      ".hyperframes/artifacts/snapshots/1a2a3d8c-f606-40e2-8130-c41b4c0a2636/frame-04-at-7.0s.png"
+    ],
+    "times": [
+      0.033,
+      0.55,
+      1.31,
+      4.45,
+      7.01
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "71ed91be-e6f4-4460-9e51-e9b1b8863ec7",
+    "revision": "68c5f7d5-a71b-4b34-a687-eb9eecb064cf",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-REUSE-1/composition/.hyperframes/artifacts/checks/71ed91be-e6f4-4460-9e51-e9b1b8863ec7.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}
