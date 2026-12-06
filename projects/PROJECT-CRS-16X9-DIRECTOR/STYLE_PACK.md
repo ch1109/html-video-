@@ -30,11 +30,21 @@
 
 ## 三、素材清单（含受限说明与可替换 AI 生图描述）
 
-> **诚实说明**：制作过程中尝试并行调用 4 路 AI 生图模型 `gemini-3.1-flash-image`，服务端均返回 `HTTP 503 UNAVAILABLE`（临时容量受限）。依据导演指令「不能生图时的兜底原则」：**基底复用同系实拍灯箱扩展为 16:9，三大机械主体采用分层高工艺 SVG/CSS 微距金属与光学着色器精绘（严禁退化为简单几何色块），并在下表保留完整英文生图提示词供后续按需替换**。
+> **诚实说明**：制作过程中尝试调用 AI 生图模型 `gemini-3.1-flash-image`（含 4 路并发与后续单路重试），服务端均返回 `HTTP 503 UNAVAILABLE`（临时容量受限）。因此 **`v003` 电影质感重铸版** 严禁使用扁平矢量几何图标替代，而是将仓内已验收的实拍级暗房微距摄影底片（光学快门、皮革账簿与黄铜卡尺、硅晶圆模块）按 16:9 宽银幕构图、柔边暗角融合为 4 张独立 1920×1080 摄影图层，并在上层叠加实体暖棉纸凭证、徕卡级烟熏光学玻璃与三层 `screen` 体积红光；同时保留完整英文 AI 生图提示词供后续替换。
 
-| 素材 | 用在哪一段 | 起什么作用 | 实际制作方式 | AI 生图替换提示词（供后续替换） | 是否分层 |
+| 素材 | 用在哪一段 | 起什么作用 | 实际制作方式（`v003`） | AI 生图替换提示词（供后续替换） | 是否分层 |
 |---|---|---|---|---|---|
-| `assets/art/bg-wide-lighttable.png` | 全片基底 | `1920×1080` 暗房灯箱台面 | 复用同源 `STYLE-002` 实拍底图横屏裁切+暗角 | `Obsidian darkroom cinematic macro photography of an architectural inspection light-table surface from perpendicular top-down view, ultra-dark #0A0D12 matte obsidian periphery fading to pure black, deep slate #141922 frosted optical glass center, hairline micro-grid, zero text, zero numbers.` | 背景底层 |
-| 机械银行密码锁盘 | Act I | 象征离岸/钱包隐身锁扣 | 代码多层精绘：拉丝黄铜 `conic-gradient` 外圈 + 阳极黑钢 60 刻槽 + 咬合内齿 + 红宝石锁芯 | `Obsidian darkroom cinematic macro photography of an anodized matte black steel and brushed-brass bank vault combination dial ring with blank radial notches and crimson optical glint, pure #0A0D12 obsidian negative space fading cleanly to edges, 85mm macro lens, zero numbers, zero letters.` | 独立多层可旋转 |
-| 曜石经纬仪球面 | Act II | 全球 120+ 辖区透明交换网 | 代码精绘：立体曜石球体 + 前后遮挡黄铜经纬环 + 12 道红铜脉冲轨迹 | `Obsidian darkroom cinematic macro photography of a matte dark obsidian glass sphere cradled by precision brushed-brass armillary meridian rings and crimson fiber-optic arc threads, pure #0A0D12 background fading seamlessly to edges, zero country names, zero text.` | 独立矢量动画层 |
-| 钛金属加密棱镜模块 | Act III | CARF 电子货币与加密钱包载体 | 代码精绘：深灰拉丝钛金属晶格模块 + 暗红玻璃棱镜折射边缘 + 夹钳卡槽 | `Obsidian darkroom cinematic macro photography of a matte slate-titanium cryptographic hardware prism beside smoked optical glass lens and brass calibration rail with crimson laser edge glint, pure #0A0D12 background fading to black, zero text, zero serial codes.` | 独立咬合层 |
+| `assets/art/bg-wide-lighttable.png` | 全片基底 | `1920×1080` 暗房灯箱台面 | 同源实拍暗房底图横屏裁切 + 暗角 | `Obsidian darkroom cinematic macro photography of an architectural inspection light-table surface from perpendicular top-down view, ultra-dark #0A0D12 matte obsidian periphery fading to pure black, deep slate #141922 frosted optical glass center, hairline micro-grid, zero text, zero numbers.` | 背景底层 |
+| `assets/art/prop-vault-shutter.png` | Act I / II / IV | 精密机械光学快门与锁芯实景纵深 | 基于仓内实拍机械快门微距重构为 16:9 居中融暗图层 | `Obsidian darkroom cinematic macro photography of an anodized matte black steel and brushed-brass bank vault combination cylinder and shutter, pure #0A0D12 obsidian negative space fading cleanly to edges, 85mm macro lens, zero numbers, zero letters.` | 独立 `screen` 摄影层 |
+| `assets/art/prop-ledger-macro.png` | Act III 左半幅 | `CRS 2.0` 传统金融皮革账簿与黄铜卡尺 | 基于仓内实拍皮革账簿与卡尺微距重构为 16:9 左侧渐隐图层 | `Obsidian darkroom cinematic macro photography of a dark pebbled leather ledger with cotton rag paper and precision brass caliper, positioned left-weighted on pure #0A0D12 background fading seamlessly to edges, zero text.` | 独立左翼摄影层 |
+| `assets/art/prop-silicon-macro.png` | Act III 右半幅 | `CARF` 加密硬件芯片与红光边缘实景 | 基于仓内实拍暗调硅晶圆微距重构为 16:9 右侧渐隐图层 | `Obsidian darkroom cinematic macro photography of a dark obsidian etched microchip module with brushed gold traces and crimson rim reflection, positioned right-weighted on pure #0A0D12 background fading to black, zero text.` | 独立右翼摄影层 |
+
+---
+
+## 四、`v002 → v003` 电影级质感重铸要点
+
+针对 `v002`「UI 显廉价（整屏金框 HUD、实心暗灰卡片盒+粗色边、扁平矢量圆环/六边形）」退回反馈，在 `v003` 实施全面重铸：
+1. **去掉整屏金框与全部后台卡片盒**：移除 `.grid-overlay`、`corner-tick`、所有实心灰黑带粗边面板及胶囊徽章；
+2. **引入真实摄影层与多材质反差**：Act I 采用暖棉纸凭证（`#F0E8D8`）与烟熏磨砂玻璃（`backdrop-filter: blur(22px)` + 1px 冰白顶边高光）对比；Act II 右侧改为 3 层透视烟熏玻璃穿透栈；Act III 改为左右双实拍微距摄影对峙；Act IV 为完全无框暖金地平光幕排版；
+3. **三层体积光学红光**：用「光芯 + 中层辉光 + 柔光红雾（`mix-blend-mode: screen`）」替代单薄红线；
+4. **开放式精简字幕**：35px 纤细字幕浮于无痕底部暗角雾效上。
