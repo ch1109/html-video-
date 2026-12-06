@@ -1,3 +1,5 @@
+import json
+
 from tools import review_packet as rp
 
 
@@ -82,3 +84,49 @@ def test_strip_conclusion_removes_self_assessment():
 def test_alignment_result_follows_selected_engine():
     assert rp.alignment_result_rel({"timing": {"aligner": {"engine": "whisperx"}}}) == "checks/align/whisperx.result.json"
     assert rp.alignment_result_rel({}) == "checks/align/funasr.result.json"
+
+
+def test_build_compare_blind_packet_hides_identity_and_key(tmp_path):
+    from tools import compare_repro as cr
+
+    pa = tmp_path / "PROJECT-S2-MIG-3"
+    pb = tmp_path / "PROJECT-S2-EVOLVE"
+    for p, txt in ((pa, "脚本正文"), (pb, "脚本正文")):
+        (p / "previews").mkdir(parents=True)
+        (p / "inputs").mkdir(parents=True)
+        (p / "previews/contact-sheet.png").write_bytes(b"PNG-CS")
+        (p / "inputs/script.txt").write_text(txt, encoding="utf-8")
+
+    cdir = tmp_path / "compare"
+    local = cdir / "local"
+    local.mkdir(parents=True)
+    (local / "blind-pairs.png").write_bytes(b"PNG-PAIRS")
+    (local / "blind-key.json").write_text(json.dumps({
+        "seed": 7,
+        "X": {"slot": "b", "label": "PROJECT-S2-EVOLVE (v001)", "projectDir": str(pb)},
+        "Y": {"slot": "a", "label": "PROJECT-S2-MIG-3 (v001)", "projectDir": str(pa)},
+    }), encoding="utf-8")
+    (local / "blind-compare.json").write_text(json.dumps({
+        "blind": True,
+        "variants": {"X": {"name": "Version X", "durationSec": 10.0}, "Y": {"name": "Version Y", "durationSec": 10.0}},
+        "look": {"same_look": True},
+    }), encoding="utf-8")
+    (local / "blind-compare.md").write_text(
+        "# 双版本盲序对照\n\n| 指标 | Version X | Version Y |\n|---|---|---|\n| 时长 | 10.0 | 10.0 |\n\n"
+        "## 结论\n\n" + cr.CONCLUSION_MARK + "\n\n| 内容表达 | better | 模型自评不应入包 |\n",
+        encoding="utf-8",
+    )
+
+    res = rp.build_compare(cdir)
+    assert res.final_status() == "pass", res.issues
+    pkt = local / "review-packet-compare"
+    assert not (pkt / "blind-key.json").exists()
+    for name in ("pairs-X-vs-Y.png", "contact-sheet-X.png", "contact-sheet-Y.png",
+                 "compare-metrics.md", "compare.json", "check-summary.json", "script.txt"):
+        assert (pkt / name).exists(), name
+
+    bundled_text = "\n".join(
+        f.read_text(encoding="utf-8") for f in pkt.iterdir() if f.suffix in (".md", ".json", ".txt")
+    )
+    for leak in ("PROJECT-S2-MIG-3", "PROJECT-S2-EVOLVE", "faithful", "evolve", "模型自评不应入包", "blind-key"):
+        assert leak not in bundled_text

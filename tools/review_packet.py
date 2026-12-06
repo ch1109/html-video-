@@ -7,8 +7,12 @@
 复刻模式（--mode repro，S1 R6）：另加原段过程帧条带（缩略）、成对帧、对照度量（去掉模型结论）、候选 design/tokens、
 相关 GEN 摘要。复核包含原片画面，写到对照目录的 local/（不入库）；原片视频本身不交给 Reviewer。
 
+双版本对照模式（--mode compare，S2 R1.4）：打包匿名化（Version X vs Version Y）的成对帧、各自联系表、脚本与设计摘要、
+剥离模型结论的度量表；绝不复制 blind-key.json、项目 ID 或创作假设，确保盲序复核。
+
 用法：review_packet.py --project P [--previous checks/review-report.md] [--not-covered "..."]...
       review_packet.py --project P --mode repro --ref references/REF-001 --compare-dir references/REF-001/reproduction/A
+      review_packet.py --mode compare --compare-dir projects/PROJECT-S2-EVOLVE/compare
 """
 from __future__ import annotations
 
@@ -33,6 +37,8 @@ REPRO_NOT_COVERED = ["运动只按离散帧（过程帧条带、成对帧）和�
                      "复刻口播为 TTS 占位，人名与机构名已替换为虚构称呼"]
 FIXED_NOT_COVERED = ["Reviewer 只能看静态帧与音频包络，无法感知连续运动与听感",
                      "平台安全区按 HyperFrames 内置预设，未在真机 App 叠层核对"]
+COMPARE_NOT_COVERED = ["只能看离散成对帧与联系表，无法感知连续运动手感、缓动平滑度与声音听感",
+                       "盲序对照已隔离版本映射表、项目 ID 与创作假设，Reviewer 仅根据画面与客观指标评判 Version X vs Y"]
 
 
 def _j(p: Path) -> dict | None:
@@ -219,15 +225,111 @@ def build(project: str | Path, out: Path | None = None, previous: str | None = N
     return res
 
 
+def build_compare(compare_dir: str | Path, out: Path | None = None,
+                  not_covered: list[str] | None = None) -> Result:
+    """组装双版本盲序对照复核包（S2 R1.4）：绝不暴露 blind-key.json、项目 ID 或创作假设。"""
+    cdir = Path(compare_dir)
+    res = Result(tool="review_packet.compare")
+    local = cdir / "local"
+    blind_json = local / "blind-compare.json"
+    blind_md = local / "blind-compare.md"
+    if blind_json.exists() and blind_md.exists():
+        blind = True
+        data_src, md_src = blind_json, blind_md
+        pairs_src = local / "blind-pairs.png"
+    elif (cdir / "compare.json").exists() and (cdir / "compare.md").exists():
+        blind = False
+        data_src, md_src = cdir / "compare.json", cdir / "compare.md"
+        pairs_src = local / "pairs.png"
+    else:
+        res.add_issue("ARTIFACT_MISSING", "compare 模式需要已生成的 compare.json / blind-compare.json", location=str(cdir))
+        return res
+
+    out = out or local / "review-packet-compare"
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    data = _j(data_src) or {}
+    shutil.copy2(data_src, out / "compare.json")
+    (out / "compare-metrics.md").write_text(strip_conclusion(md_src.read_text(encoding="utf-8")), encoding="utf-8")
+    copied_pairs = None
+    if pairs_src.exists():
+        copied_pairs = "pairs-X-vs-Y.png" if blind else "pairs.png"
+        shutil.copy2(pairs_src, out / copied_pairs)
+
+    slot_dirs: dict[str, Path] = {}
+    if blind and (local / "blind-key.json").exists():
+        bkey = _j(local / "blind-key.json") or {}
+        for slot in ("X", "Y"):
+            pdir = (bkey.get(slot) or {}).get("projectDir")
+            if pdir and Path(pdir).exists():
+                slot_dirs[slot] = Path(pdir)
+    elif not blind:
+        for slot, key in (("a", "a"), ("b", "b")):
+            pdir = ((data.get("variants") or {}).get(key) or {}).get("projectDir")
+            if pdir and Path(pdir).exists():
+                slot_dirs[slot] = Path(pdir)
+
+    sheets: dict[str, str] = {}
+    script_copied = design_copied = False
+    for slot, pdir in slot_dirs.items():
+        cs = pdir / "previews/contact-sheet.png"
+        if cs.exists():
+            dst_name = f"contact-sheet-{slot}.png"
+            shutil.copy2(cs, out / dst_name)
+            sheets[slot] = dst_name
+        if not script_copied and (pdir / "inputs/script.txt").exists():
+            shutil.copy2(pdir / "inputs/script.txt", out / "script.txt")
+            script_copied = True
+        if not design_copied and (pdir / "project.json").exists():
+            tp = tokens_path(pdir)
+            if (tp.parent / "design.md").exists():
+                shutil.copy2(tp.parent / "design.md", out / "style-design.md")
+                design_copied = True
+
+    summary = {
+        "mode": "compare",
+        "blind": blind,
+        "slots": list(data.get("variants", {}).keys()),
+        "files": {
+            "compareJson": "compare.json",
+            "compareMetrics": "compare-metrics.md",
+            "pairs": copied_pairs,
+            "contactSheets": sheets,
+            "script": "script.txt" if script_copied else None,
+            "styleDesign": "style-design.md" if design_copied else None,
+        },
+        "variants": data.get("variants", {}),
+        "look": data.get("look", {}),
+        "notCovered": COMPARE_NOT_COVERED + (not_covered or []),
+    }
+    (out / "check-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    res.artifacts.append(str(out))
+    res.metrics.update(blind=blind, slots=summary["slots"])
+    res.nextAction = "以干净上下文子代理只读该目录盲评 Version X vs Version Y"
+    return res
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--project", required=True)
+    ap.add_argument("--project")
     ap.add_argument("--previous")
     ap.add_argument("--not-covered", action="append")
-    ap.add_argument("--mode", choices=("delivery", "repro"), default="delivery")
+    ap.add_argument("--mode", choices=("delivery", "repro", "compare"), default="delivery")
     ap.add_argument("--ref")
     ap.add_argument("--compare-dir")
     a = ap.parse_args(argv)
+    if a.mode == "compare":
+        if not a.compare_dir:
+            res = Result(tool="review_packet.compare")
+            res.add_issue("ARTIFACT_MISSING", "compare 模式需要 --compare-dir")
+            return res.emit()
+        return build_compare(a.compare_dir, not_covered=a.not_covered).emit()
+    if not a.project:
+        res = Result(tool="review_packet")
+        res.add_issue("ARTIFACT_MISSING", f"{a.mode} 模式需要 --project")
+        return res.emit()
     return build(a.project, previous=a.previous, not_covered=a.not_covered, mode=a.mode,
                  ref=Path(a.ref) if a.ref else None,
                  compare_dir=Path(a.compare_dir) if a.compare_dir else None).emit(a.project)
