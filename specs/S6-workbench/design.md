@@ -1,0 +1,143 @@
+# S6 工作台生产力升级 · W1 修订闭环 — 设计（design.md）
+
+> 状态：**草案，待用户确认（2026-12-06）**｜需求见 `requirements.md`
+
+## 1. 总体结构
+
+```text
+审片区（review.js）
+  ├─ 批注列表：多选 → 「交给 Agent 修订」（模型 / 预算 / 自动渲染）
+  ├─ 修订卡片：新版本 · 每条结果 · 花费 → 「逐条对照」
+  └─ 并排对照 + 批注跳转条：已修好 / 退回重修 / 继续这次修订
+        │ POST /api/projects/<id>/revisions
+        ▼
+workbench.py（路由） → workbench_api.JobManager（持久化 / 取消 / 并发锁）
+        │ action = agent_revise
+        ▼
+tools/workbench_agent.py（新增，单一职责：Agent 修订）
+  ├─ build_prompt()        批注 → 修订任务说明（含报告格式）
+  ├─ build_command()       claude -p ... 权限白名单
+  ├─ parse_stream_line()   stream-json → 人能读懂的步骤
+  ├─ audit_outside_changes() 运行前后 git status 对比
+  └─ finalize()            收集新版本 / 报告 / 花费 → 更新批注状态与 effort-ledger
+tools/workbench_frames.py（新增）：只往项目 review/frames/ 写的抽帧工具，供 Agent 核查画面
+```
+
+CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受影响。
+
+## 2. Agent 调用命令
+
+```text
+<claude_bin> -p <prompt>
+  --output-format stream-json --verbose
+  --permission-mode dontAsk
+  --strict-mcp-config
+  --setting-sources project
+  --max-budget-usd <budget>
+  [--model <model>]
+  --session-id <uuid>          # 首次修订；「继续这次修订」改用 --resume <uuid>
+  --allowedTools
+     Read Glob Grep
+     "Edit(./projects/<PID>/**)"  "Write(./projects/<PID>/**)"
+     "Bash(.venv/bin/python tools/studio.py plan --project projects/<PID>:*)"
+     "Bash(.venv/bin/python tools/studio.py assemble --project projects/<PID>:*)"
+     "Bash(.venv/bin/python tools/studio.py check --project projects/<PID>:*)"
+     "Bash(.venv/bin/python tools/studio.py render --project projects/<PID>:*)"
+     "Bash(.venv/bin/python tools/workbench_frames.py --project projects/<PID>:*)"
+     "Bash(.venv/bin/python tools/check_output.py:*)"
+     "Bash(ffprobe:*)"
+  cwd = 仓库根目录；start_new_session=True（取消时整组终止）
+```
+
+- `claude_bin` 取值顺序：环境变量 `WORKBENCH_CLAUDE_BIN` → `~/.claude/local/claude` → `PATH` 中的 `claude`。**永远不传** `--dangerously-skip-permissions` 或 `bypassPermissions`。
+- `studio.py` 只放行 plan/assemble/check/render 四个子命令，且必须带本项目路径；`promote-style`、`init`、`revise --execute` 等不放行。
+- 不放行裸 `ffmpeg`（它能写任意路径），抽帧统一走 `workbench_frames.py`，输出只落在 `projects/<PID>/review/frames/REV-NNN/`。
+- `--setting-sources project`：只加载仓库内设置，不加载用户全局的 hooks 和插件，保证每次运行环境一致。仓库的 `CLAUDE.md` 和 `AGENTS.md` 照常生效。
+- **上面的权限规则写法（相对路径前缀、Bash 前缀匹配）在 T1.1 用真实调用实测后才能锁定**；如果和设想不符，以实测为准修改本节。
+
+## 3. 修订任务说明（prompt）结构
+
+1. 角色与边界：引用 `AGENTS.md`，并要求按 `system/workflows/revise-video.md` 做局部修订；只能改本项目；不能动已批准的风格和共享配方；不能把任何东西标为 approved 或 verified。
+2. 本次要处理的批注：ID、时间码、帧号、Scene/Shot、类别、级别、原话、历史退回说明。
+3. 完成标准：修改后用 `workbench_frames.py` 抽取每条批注时间点前后的帧并亲眼看图；自动渲染开启时用 `studio.py render --changes` 导出新版本。
+4. 必须在最后写 `projects/<PID>/review/revisions/REV-NNN.json`，格式见 §4.2；没修好的批注要如实写 `not_fixed` 和原因。
+
+## 4. 数据格式
+
+### 4.1 `review/feedback.json`（向后兼容扩展）
+```json
+{"items": [{
+  "id": "FB-001", "timeSec": 3.2, "frame": 96, "sceneId": "SC02", "shotId": null,
+  "category": "动效", "attribution": "local-project", "severity": "must",
+  "comment": "…", "exportVersion": "v004",
+  "status": "fixed", "fixedIn": "v005", "revisionId": "REV-001",
+  "history": [
+    {"at": "2026-12-07T10:00:00", "by": "user",  "from": null,          "to": "open"},
+    {"at": "2026-12-07T10:01:00", "by": "agent", "from": "open",        "to": "in_progress", "revisionId": "REV-001"},
+    {"at": "2026-12-07T10:06:00", "by": "agent", "from": "in_progress", "to": "fixed", "version": "v005", "note": "…"}
+  ]
+}]}
+```
+- 状态集合：`open | in_progress | fixed | verified | reopened | ignored`；读到历史 `resolved` 时按 `verified` 处理。
+- `PATCH` 接口拒绝来自 Agent 的 `verified`：只接受工作台界面带 `actor: "user"` 的请求。Agent 运行时没有 HTTP 权限，只能写文件；`finalize()` 读取 Agent 的报告后统一改状态，把它写出的 `verified` 一律降为 `fixed`。
+
+### 4.2 `review/revisions/REV-NNN.json`
+```json
+{
+  "id": "REV-001", "projectId": "PROJECT-W1-SANDBOX", "jobId": "JOB-…",
+  "startedAt": "…", "finishedAt": "…", "model": "…", "sessionId": "uuid",
+  "feedbackIds": ["FB-001", "FB-002"],
+  "fromVersion": "v004", "toVersion": "v005",
+  "changedFiles": ["projects/…/composition/index.html"],
+  "outsideChanges": [],
+  "results": [{"feedbackId": "FB-001", "outcome": "fixed", "summary": "…", "checkedFrames": [90, 96, 102]}],
+  "costUsd": 0.84, "wallSec": 312.4,
+  "reportSource": "agent | workbench-fallback",
+  "status": "done | done-with-warnings | failed | cancelled | needs-attention"
+}
+```
+`changedFiles`、`outsideChanges`、`toVersion`、`costUsd` 一律由工作台根据 git、`project.json`（exports）和命令行的 `result` 事件计算；Agent 只负责填 `results[].summary` 和 `checkedFrames`。
+
+### 4.3 任务持久化 `.workbench/jobs/`
+- `<jobId>.json`：任务元数据，状态变化时整体重写（先写临时文件再改名，保证不出现半截文件）。
+- `<jobId>.log`：人能读懂的日志；Agent 任务额外保存 `<jobId>.stream.jsonl` 原始流。
+- 启动时加载最近 200 条；发现状态还是 `running` 的记为 `interrupted`。
+
+## 5. API 变更
+
+| 方法与路径 | 用途 |
+|---|---|
+| `POST /api/projects/<id>/revisions` | 发起 Agent 修订 `{feedbackIds?, model?, budgetUsd?, autoRender?, resumeRevisionId?, note?}` → 返回 job；同项目已有进行中的修订返回 409 |
+| `GET /api/projects/<id>/revisions` | 列出修订报告 |
+| `GET /api/projects/<id>/revisions/<revId>` | 读取单份修订报告 |
+| `PATCH /api/projects/<id>/feedback/<fbId>` | 扩展：`{status: verified|reopened|ignored, note, actor: "user"}`，写入 history |
+| `POST /api/jobs/<jobId>/cancel` | 取消任务（终止进程组） |
+| `GET /api/inbox` | 「待我确认」：跨项目汇总 `fixed` 批注 |
+
+`agent_revise` 加入 `ALLOWED_JOB_ACTIONS`，但只能通过 `/revisions` 接口发起，不能从通用的 `/api/jobs` 接口直接调用。
+
+## 6. 前端变更
+
+- `review.js`：
+  - 批注列表加复选框、状态徽标和「交给 Agent 修订」按钮（弹出选项：模型、预算、自动渲染）；
+  - 新增修订卡片；
+  - 并排模式新增「批注跳转条」（左右视频同步跳转到批注时间点并暂停），以及「已修好 / 退回重修 / 继续这次修订」按钮。
+- `jobs.js`：显示取消按钮；Agent 任务按步骤显示日志；任务结束时发浏览器通知并在标签页标题提示。
+- `projects.js`：顶部加「待我确认 N」入口。
+- 视觉沿用 S4 的「Studio Paper & Obsidian Stage」设计系统和 CSS 变量，不引入新风格。
+
+## 7. 测试策略
+
+- `tests/fixtures/fake_claude.py`：按场景回放预录的 stream-json（正常完成、超预算、越界写、没交报告、长时间运行等待取消），并按场景写入项目文件、伪造新导出版本。
+- `tests/test_workbench_agent.py`：覆盖命令构建（白名单内容、不出现危险参数）、prompt 内容、流解析、越界识别、`finalize()` 状态流转、`verified` 降级、并发 409、取消、持久化与重启后标为 `interrupted`。
+- 真实调用只在 T1.1（权限实测）和 T4（端到端验收）中进行，花费记入修订报告。
+
+## 8. 风险
+
+| 风险 | 对策 |
+|---|---|
+| 权限规则写法与设想不符，导致 Agent 写到项目外 | T1.1 先实测，再锁定写法；第二层 git 审计兜底 |
+| 并发会话同时改仓库，被误判为 Agent 越界 | 只标 `needs-attention` 并列出文件，不自动回滚 |
+| 渲染时间长、花费高 | 设预算上限；可关闭自动渲染；可以取消 |
+| Agent 声称修好了，实际没修好 | 状态最多到 `fixed`，必须经用户对照确认；报告中的客观字段由工作台计算 |
+| `--setting-sources project` 导致登录信息缺失 | T1.1 实测；如果不行，改为默认设置来源并改用 `--bare` 等方式排除 hooks，再复测 |
