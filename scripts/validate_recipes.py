@@ -36,12 +36,25 @@ from tools._recipe import (  # noqa: E402,F401
 from tools.compile_tokens import build as build_tokens, lint as lint_tokens, load_tokens  # noqa: E402
 
 
+def _resolve_recipe_tokens(manifest: dict[str, Any], root: Path) -> Path:
+    """按 manifest.compatibleStyles 解析首选兼容风格的 tokens.json（优先正式版 L5，其次候选版）。"""
+    for ref in manifest.get("compatibleStyles") or []:
+        if "@" in str(ref):
+            sid, ver = str(ref).split("@", 1)
+            for bucket in ("versions", "candidates"):
+                cand = root / "styles" / sid / bucket / ver / "tokens.json"
+                if cand.is_file():
+                    return cand
+    return root / "styles/STYLE-001/candidates/0.1.0/tokens.json"
+
+
 def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = ROOT) -> dict[str, Any]:
     """装配临时独立测试工程并运行 tokens lint + HyperFrames check。"""
     manifest = _read_json(recipe_dir / "manifest.json")
     params = _read_json(recipe_dir / "examples" / example_name)
-    tokens_path = root / "styles/STYLE-001/candidates/0.1.0/tokens.json"
-    kit_dir = root / "styles/STYLE-001/candidates/0.1.0/kit"
+    tokens_path = _resolve_recipe_tokens(manifest, root)
+    kit_dir = tokens_path.parent / "kit"
+    has_kit = kit_dir.is_dir()
     gsap_src = root / "projects/PROJECT-S0-SMOKE/composition/assets/vendor/gsap-3.15.0.min.js"
 
     dur_frames = int((manifest.get("durationFrames") or {}).get("max", 120))
@@ -52,13 +65,19 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
     with tempfile.TemporaryDirectory(prefix=f"recipe-{recipe_dir.name}-") as tmp:
         comp = Path(tmp) / "composition"
         (comp / "compositions").mkdir(parents=True)
-        (comp / "kit").mkdir()
         (comp / "assets/vendor").mkdir(parents=True)
 
         build_tokens(tokens_path, comp)
         shutil.copy2(gsap_src, comp / "assets/vendor/gsap-3.15.0.min.js")
-        for fn in ("kit.css", "kit.js", "art.js", "grain.png"):
-            shutil.copy2(kit_dir / fn, comp / "kit" / fn)
+        kit_css_tag = ""
+        kit_js_tags = ""
+        if has_kit:
+            (comp / "kit").mkdir()
+            for fn in ("kit.css", "kit.js", "art.js", "grain.png"):
+                if (kit_dir / fn).is_file():
+                    shutil.copy2(kit_dir / fn, comp / "kit" / fn)
+            kit_css_tag = '\n    <link rel="stylesheet" href="kit/kit.css" />'
+            kit_js_tags = '\n    <script src="kit/kit.js"></script>\n    <script src="kit/art.js"></script>'
 
         (comp / "timing.js").write_text(
             f"window.TIMING = {json.dumps({'fps': 30, 'totalFrames': dur_frames, 'cues': {}, 'shots': {'S001': [0, dur_frames]}}, ensure_ascii=False)};\n",
@@ -74,14 +93,11 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <link rel="stylesheet" href="tokens.css" />
-    <link rel="stylesheet" href="kit/kit.css" />
+    <link rel="stylesheet" href="tokens.css" />{kit_css_tag}
     <script src="assets/vendor/gsap-3.15.0.min.js"></script>
     <script src="tokens.js"></script>
     <script src="timing.js"></script>
-    <script src="params.js"></script>
-    <script src="kit/kit.js"></script>
-    <script src="kit/art.js"></script>
+    <script src="params.js"></script>{kit_js_tags}
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: var(--canvas-w); height: var(--canvas-h); overflow: hidden; background: var(--bg-color); }}

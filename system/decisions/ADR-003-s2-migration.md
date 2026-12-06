@@ -64,3 +64,13 @@
 1. **未覆盖范围**：自动化工具与离散关键帧对比仍无法替代真人在播放端连续观影的动效手感及真实声学听感；S2 全片口播仍为 `tts-preview` 占位配音，真实人声情绪重音与 BGM 混音尚未实测。
 2. **新标杆工程契约待接入**：`PROJECT-M3-DIRECTOR` 当前以单文件 `output_video.html` + `export_html_video.mjs` 交付，尚未提炼为 `styles/STYLE-002`（或升级版 `STYLE-001`）的 `tokens.json`、`scenes/` 配方及 `project.json` 状态机闭环。
 3. **S3 启动前提（用户已确认）**：本决策归档完成后，**不直接启动 S3（核心自动生产闭环）**；先对齐风格工艺资产化路线（将 `director-craft.md` 与暗房审片台标杆提炼为可复用正式风格与高质量配方），再由用户单独确认进入 S3。
+
+---
+
+## 7. 后续增补：M1 / M2 暗房重铸验收与 `STYLE-002@1.0.0` L5 正式发布（2026-12-06）
+
+1. **三结构暗房标杆短片齐备**：在 `PROJECT-M3-DIRECTOR (v002)`（观点对比与穿透排雷）之后，按同一 `director-craft.md` 暗房审片台工艺重铸并导出：
+   - `PROJECT-M1-DIRECTOR (v002)`（跨境税率/实体比例对比）：`42.50s`（`1275` 帧，`8,236,632` bytes），`ffmpeg DECODE_OK`，`ebur128 True Peak -3.8 dBFS`；
+   - `PROJECT-M2-DIRECTOR (v002)`（OISP 851 条重构与 `AT-05` 连续演进）：`36.20s`（`1086` 帧，`9,488,051` bytes），`ffmpeg DECODE_OK`，`ebur128 True Peak -3.6 dBFS`。
+2. **用户实播验收批准与 L5 正式发布**：用户实际审看 M1 / M2 / M3 三条标杆短片后给出确认（「没问题，继续」），项目组按 `promote-resource.md` 规范补全 `tokens.evidence.json`（覆盖率 100%）并正式发布不可变 L5 风格 [STYLE-002@1.0.0](file:///Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/styles/STYLE-002/versions/1.0.0/tokens.json)（`status: "approved"`、`rules.locked: true`）。
+3. **历史基线边界保持不变**：基于旧版看板路线的 `STYLE-001@0.1.0` 及其 `candidates/0.1.0` 仍保持 `candidate` 历史校验基线、不晋升 L5，后续 S3 生产流统一以 `STYLE-002@1.0.0` 作为正式暗房视觉标杆。

@@ -2,6 +2,13 @@
   "generatedBy": "tools/sync_registry.py",
   "styles": [
     {
+      "ref": "STYLE-002@1.0.0",
+      "status": "approved",
+      "path": "styles/STYLE-002/versions/1.0.0",
+      "candidate": false,
+      "hasDesign": true
+    },
+    {
       "ref": "STYLE-001@0.1.0",
       "status": "candidate",
       "path": "styles/STYLE-001/candidates/0.1.0",
@@ -17,6 +24,19 @@
     }
   ],
   "recipes": [
+    {
+      "ref": "SCN-editorial-callout@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-editorial-callout",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "editorial",
+        "callout",
+        "index-rule",
+        "cross-aspect"
+      ],
+      "previewRef": "projects/PROJECT-M3-DIRECTOR/previews/v002-grid.png"
+    },
     {
       "ref": "SCN-evidence-to-number@0.1.0",
       "status": "validated",
@@ -44,6 +64,19 @@
       "previewRef": "projects/PROJECT-S2-EVOLVE/previews/contact-sheet.png"
     },
     {
+      "ref": "SCN-hybrid-broll-frame@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-hybrid-broll-frame",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "hybrid",
+        "broll",
+        "talk-media",
+        "safe-zone"
+      ],
+      "previewRef": "projects/PROJECT-M1-DIRECTOR/previews/v002-grid.png"
+    },
+    {
       "ref": "SCN-keyword-label@0.1.0",
       "status": "validated",
       "path": "scenes/SCN-keyword-label",
@@ -55,6 +88,36 @@
         "holdsFor"
       ],
       "previewRef": "projects/PROJECT-S2-MIG-2/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-lightbox-balance@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-lightbox-balance",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "balance",
+        "comparison",
+        "lightbox",
+        "scale",
+        "metrics",
+        "holdsFor"
+      ],
+      "previewRef": "projects/PROJECT-M1-DIRECTOR/previews/v002-grid.png"
+    },
+    {
+      "ref": "SCN-lightbox-dossier@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-lightbox-dossier",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "dossier",
+        "lightbox",
+        "crimson-beam",
+        "evidence",
+        "reveal",
+        "holdsFor"
+      ],
+      "previewRef": "projects/PROJECT-M3-DIRECTOR/previews/v002-grid.png"
     },
     {
       "ref": "SCN-metaphor-meter@0.1.0",

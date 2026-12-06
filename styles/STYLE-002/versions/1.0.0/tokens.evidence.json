@@ -1,0 +1,37 @@
+{
+  "/canvas": ["system/standards/director-craft.md", "projects/PROJECT-M3-DIRECTOR/checks/output.json"],
+  "/safeArea": [
+    "system/standards/director-craft.md",
+    "projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M2-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"
+  ],
+  "/typography/scale": ["projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md", "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"],
+  "/typography/minSize": ["system/standards/director-craft.md", "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"],
+  "/typography/lineHeight": ["projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md", "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"],
+  "/color/palette": [
+    "projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M2-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"
+  ],
+  "/color/scope": ["system/standards/director-craft.md", "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"],
+  "/spacing": ["projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md", "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"],
+  "/motion": [
+    "system/standards/director-craft.md",
+    "projects/PROJECT-M2-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"
+  ],
+  "/background": ["projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md", "projects/PROJECT-M3-DIRECTOR/checks/output.json"],
+  "/elements": [
+    "projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M2-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"
+  ],
+  "/layout": ["projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md", "projects/PROJECT-M3-DIRECTOR/STYLE_PACK.md"],
+  "/rules": ["system/standards/director-craft.md", "system/decisions/ADR-003-s2-migration.md"],
+  "/audio": [
+    "projects/PROJECT-M3-DIRECTOR/checks/output.json",
+    "projects/PROJECT-M1-DIRECTOR/STYLE_PACK.md",
+    "projects/PROJECT-M2-DIRECTOR/STYLE_PACK.md"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "SCN-lightbox-dossier",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["dossier", "lightbox", "crimson-beam", "evidence", "reveal", "holdsFor"],
+  "compatibleStyles": ["STYLE-002@1.0.0", "STYLE-002@0.1.0"],
+  "aspectRatios": ["9:16", "16:9"],
+  "durationFrames": {"min": 90, "max": 240, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["caseCode", "headline", "highlightMetric", "subnote", "holdSec"],
+    "properties": {
+      "caseCode": {"type": "string", "minLength": 2, "maxLength": 18},
+      "headline": {"type": "string", "minLength": 2, "maxLength": 14},
+      "highlightMetric": {"type": "string", "minLength": 1, "maxLength": 10},
+      "subnote": {"type": "string", "minLength": 2, "maxLength": 28},
+      "holdSec": {"type": "number", "minimum": 1.0, "maximum": 6.0},
+      "mediaAsset": {"type": "string", "maxLength": 200},
+      "beamAngleDeg": {"type": "number", "minimum": -12, "maximum": 12},
+      "exitDirection": {"type": "string", "enum": ["left", "none"], "default": "left"}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-ld-beam", "scn-ld-metric"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-M3-DIRECTOR/previews/v002-grid.png"
+}

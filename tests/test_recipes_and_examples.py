@@ -1,4 +1,4 @@
-"""S2-T6 首批标准化配方包与审美范例索引契约测试。"""
+"""标准化配方包、STYLE-002 证据链与审美范例索引契约测试（S2-T6 / S3-T5）。"""
 from __future__ import annotations
 
 import json
@@ -9,28 +9,36 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scripts.validate_recipes import (  # noqa: E402
+    _resolve_recipe_tokens,
     validate_golden_examples,
     validate_manifest,
     validate_params,
 )
-from tools.compile_tokens import lint as lint_tokens, load_tokens  # noqa: E402
+from tools import assemble  # noqa: E402
+from tools._fingerprint import file_sha256  # noqa: E402
+from tools.compile_tokens import check_evidence, lint as lint_tokens, load_tokens  # noqa: E402
 from tools.sync_registry import sync  # noqa: E402
 
 
-EXPECTED_RECIPES = [
+EXPECTED_STYLE1_RECIPES = [
     "SCN-evidence-to-number",
     "SCN-graph-anchor",
     "SCN-keyword-label",
     "SCN-metaphor-meter",
     "SCN-person-card",
 ]
+EXPECTED_STYLE2_RECIPES = [
+    "SCN-lightbox-balance",
+    "SCN-lightbox-dossier",
+]
+EXPECTED_RECIPES = sorted(EXPECTED_STYLE1_RECIPES + EXPECTED_STYLE2_RECIPES)
 
 
-def test_five_recipes_manifests_and_boundary_examples():
-    scene_dirs = sorted(p.parent for p in ROOT.glob("scenes/*/manifest.json"))
-    assert [d.name for d in scene_dirs] == EXPECTED_RECIPES
-    for d in scene_dirs:
-        assert validate_manifest(d, ROOT) == []
+def test_all_recipes_manifests_and_boundary_examples():
+    scene_names = {p.parent.name for p in ROOT.glob("scenes/*/manifest.json")}
+    assert set(EXPECTED_RECIPES) <= scene_names
+    for name in EXPECTED_RECIPES:
+        assert validate_manifest(ROOT / "scenes" / name, ROOT) == []
 
 
 def test_recipe_params_schema_rejects_invalid_and_oversized():
@@ -47,15 +55,142 @@ def test_recipe_params_schema_rejects_invalid_and_oversized():
 
 
 def test_recipe_scenes_pass_tokens_lint():
-    t = load_tokens(ROOT / "styles/STYLE-001/candidates/0.1.0/tokens.json")
     for name in EXPECTED_RECIPES:
+        rdir = ROOT / "scenes" / name
+        manifest = json.loads((rdir / "manifest.json").read_text(encoding="utf-8"))
+        t = load_tokens(_resolve_recipe_tokens(manifest, ROOT))
         # lint_tokens 逐文件扫描 scene.html；只验证无色板/字号/字体错误（index.html 在装配时由宿主提供）
-        res = lint_tokens(t, ROOT / "scenes" / name)
+        res = lint_tokens(t, rdir)
         blocking = [
             i for i in res.issues
             if i.get("severity") == "blocking" and i.get("code") != "TOKEN_CSS_MISSING"
         ]
         assert blocking == [], f"{name} lint failed: {blocking}"
+
+
+def test_style002_candidate_and_l5_release_evidence():
+    cand_dir = ROOT / "styles/STYLE-002/candidates/0.1.0"
+    ver_dir = ROOT / "styles/STYLE-002/versions/1.0.0"
+
+    t_cand = load_tokens(cand_dir / "tokens.json")
+    assert t_cand["status"] == "candidate"
+    assert t_cand["rules"]["locked"] is False
+    ev_cand = check_evidence(cand_dir / "tokens.json", cand_dir / "tokens.evidence.json", ROOT)
+    assert ev_cand.issues == []
+    assert ev_cand.checks[0].state == "pass"
+    assert ev_cand.checks[0].value["covered"] == ev_cand.checks[0].value["total"]
+
+    t_ver = load_tokens(ver_dir / "tokens.json")
+    assert t_ver["version"] == "1.0.0"
+    assert t_ver["status"] == "approved"
+    assert t_ver["rules"]["locked"] is True
+    assert (ver_dir / "design.md").is_file()
+    assert (ver_dir / "tokens.css").is_file()
+    ev_ver = check_evidence(ver_dir / "tokens.json", ver_dir / "tokens.evidence.json", ROOT)
+    assert ev_ver.issues == []
+    assert ev_ver.checks[0].state == "pass"
+    assert ev_ver.checks[0].value["covered"] == ev_ver.checks[0].value["total"]
+
+
+def test_at17_style002_recipes_assemble_without_source_edits(tmp_path: Path):
+    """AT-17：不修改共享配方源码，仅替换文案参数与合法商业素材完成参数化装配。"""
+    src_hashes = {
+        name: file_sha256(ROOT / "scenes" / name / "scene.html")
+        for name in EXPECTED_STYLE2_RECIPES
+    }
+    bg_art = ROOT / "projects/PROJECT-M3-DIRECTOR/assets/art/bg-lighttable.png"
+    assert bg_art.is_file()
+
+    proj = tmp_path / "PROJECT-AT17-S2"
+    (proj / "plan").mkdir(parents=True)
+    (proj / "assets").mkdir(parents=True)
+    (proj / "assets/assets.json").write_text(
+        json.dumps({
+            "assets": [{
+                "id": "AST-BG-LIGHTTABLE",
+                "provider": "local",
+                "license": "commercial-ok",
+                "path": "projects/PROJECT-M3-DIRECTOR/assets/art/bg-lighttable.png",
+                "sha256": file_sha256(bg_art),
+            }]
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (proj / "project.json").write_text(
+        json.dumps({
+            "projectId": "PROJECT-AT17-S2",
+            "status": "created",
+            "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+            "delivery": {"width": 1080, "height": 1920, "fps": 30},
+            "commercial": True,
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (proj / "plan/storyboard.json").write_text(
+        json.dumps({
+            "fps": 30,
+            "scenes": [
+                {
+                    "sceneId": "SC01",
+                    "recipeRef": "SCN-lightbox-dossier@0.1.0",
+                    "params": {
+                        "caseCode": "CASE-AT17-01",
+                        "headline": "替换文案审查焦点",
+                        "highlightMetric": "100%",
+                        "subnote": "在不改源码前提下注入自定义暗房底图与参数",
+                        "holdSec": 1.5,
+                        "mediaAsset": str(bg_art),
+                        "beamAngleDeg": -3,
+                        "exitDirection": "left",
+                    },
+                    "shots": [{
+                        "shotId": "S001",
+                        "startFrame": 0,
+                        "endFrameExclusive": 120,
+                        "displayMode": "evidence",
+                        "assetEdits": [{"assetId": "AST-BG-LIGHTTABLE", "audio": "mute"}],
+                    }],
+                },
+                {
+                    "sceneId": "SC02",
+                    "recipeRef": "SCN-lightbox-balance@0.1.0",
+                    "params": {
+                        "sectionTag": "实操对比结论",
+                        "leftTitle": "表面数字",
+                        "leftValue": "0%",
+                        "rightTitle": "实际约束",
+                        "rightValue": "全核查",
+                        "verdictText": "以实质穿透与成本测算为准",
+                        "tiltDeg": 11,
+                        "holdSec": 1.6,
+                        "mediaAsset": str(bg_art),
+                    },
+                    "shots": [{
+                        "shotId": "S002",
+                        "startFrame": 120,
+                        "endFrameExclusive": 240,
+                        "displayMode": "motion",
+                        "assetEdits": [{"assetId": "AST-BG-LIGHTTABLE", "audio": "mute"}],
+                    }],
+                },
+            ],
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    res = assemble.assemble_project(proj, root=ROOT)
+    assert res.issues == []
+    assert res.to_dict()["status"] == "pass"
+    assert (proj / "composition/compositions/SC01.html").is_file()
+    assert (proj / "composition/compositions/SC02.html").is_file()
+    assert "替换文案审查焦点" in (proj / "composition/params/SC01.js").read_text(encoding="utf-8")
+    assert "以实质穿透与成本测算为准" in (proj / "composition/params/SC02.js").read_text(encoding="utf-8")
+
+    # 装配产物须通过 STYLE-002 tokens lint 且共享配方源码零改动
+    lint_res = lint_tokens(load_tokens(ROOT / "styles/STYLE-002/versions/1.0.0/tokens.json"), proj / "composition")
+    assert [i for i in lint_res.issues if i.get("severity") == "blocking"] == []
+    for name, before_hash in src_hashes.items():
+        assert file_sha256(ROOT / "scenes" / name / "scene.html") == before_hash
 
 
 def test_golden_examples_index_and_approval_guard():
@@ -70,11 +205,13 @@ def test_golden_examples_index_and_approval_guard():
         assert ex["approval"] is None
 
 
-def test_sync_registry_collects_all_five_recipes():
+def test_sync_registry_collects_all_recipes_and_styles():
     res, index, _catalog = sync(ROOT)
     assert res.issues == []
-    assert res.metrics["styles"] >= 2
-    assert res.metrics["recipes"] == 5
-    assert res.metrics["assets"] == 6
-    refs = sorted(r["ref"] for r in index["recipes"])
-    assert refs == [f"{name}@0.1.0" for name in EXPECTED_RECIPES]
+    assert res.metrics["styles"] >= 3
+    assert res.metrics["recipes"] >= 7
+    assert res.metrics["assets"] >= 6
+    style_refs = {s["ref"] for s in index["styles"]}
+    assert {"STYLE-001@0.1.0", "STYLE-002@0.1.0", "STYLE-002@1.0.0"} <= style_refs
+    refs = {r["ref"] for r in index["recipes"]}
+    assert {f"{name}@0.1.0" for name in EXPECTED_RECIPES} <= refs
