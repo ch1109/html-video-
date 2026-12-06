@@ -1,8 +1,8 @@
 # REF-001 motion.md — 中文商业人物/组织解说竖屏（标杆参考）
 
-> 状态：**拆解 v0.1（S1-T3，2026-12-05）**｜授权：study-only，仅本地学习（`source.json`）｜作者：模型拆解，待复刻校准与用户评审
-> 置信度：`observed` 可直接看到｜`inferred` 近似推测（缓动名、字号、意图）｜`verified` 已被复刻核实（目前没有）｜`unknown`
-> 偏好依据：用户 2026-12-05 明确喜欢「叙事节奏与信息组织」「组织图谱流线动态」「人物卡与隐喻物件」→ `user-explicit`；「整体视觉风格」**未被选中** → 色彩、材质类基因记为 `inferred`，评审复刻样片时再确认。
+> 状态：**已复刻校准与用户初审（S1 收尾，2026-12-06）**｜授权：study-only，仅本地学习（`source.json`）｜作者：模型拆解，经三段复刻对照、T7.2 独立复核与用户初审确认
+> 置信度：`observed` 可直接看到｜`inferred` 近似推测（缓动名、字号、意图）｜`verified` 已被复刻核实｜`unknown`
+> 偏好依据：用户 2026-12-05 明确喜欢「叙事节奏与信息组织」「组织图谱流线动态」「人物卡与隐喻物件」→ `user-explicit`；2026-12-06 用户确认保留「冷灰底 + 单一钴蓝 + 黑标签」（GEN-001）作为 `STYLE-001` 风格身份候选 → `user-selected`。
 > 证据路径均相对 `references/REF-001/`。帧缩到 270 px 宽，仅本地研究使用；对照产物中含原片画面的不入 git。
 
 ## 1. 基础元数据
@@ -167,14 +167,14 @@
 - **evidence**：`measures/color-bg.json`、`color-bg-b.json`、`color-accent.json`、`color-label-fill.json`、`look-a/b/c.json`；`keyframes/overview.jpg`
 - **observation**：全片底色 #C2C5C9 左右，唯一的彩色是钴蓝 #2136D3，文字信息用黑底白字；照片和人物大多压成灰度。
 - **mechanism**（inferred）：低饱和的底和素材把注意力全部让给蓝色。蓝色只出现在「这里有信息」的地方（数据量、关系线、否定、强调），所以蓝色本身就是阅读指引。
-- **preferenceBasis**：`inferred`。用户没有选「整体视觉风格」，不得写成用户偏好。
-- **role**：identity（候选）。是否属于风格身份要在复刻评审时由用户确认。
+- **preferenceBasis**：`user-selected`（2026-12-06 用户确认保留冷灰底 + 单一钴蓝 + 黑标签作为 STYLE-001 风格身份候选，仍保留 `adaptable` 变体空间）。
+- **role**：identity（候选，用户初审确认）。
 - **invariants**：一个中性底色 + 一个高饱和强调色；强调色只承担信息，不作装饰。
 - **adaptable**：底色明度和冷暖、强调色的色相（换品牌色时保持「中性底 + 单强调」的关系）。
 - **antiExamples**：多个强调色并存；把蓝色用在纯装饰上（边框、背景渐变），稀释信息指引。
 - **applicableWhen**：信息密度高的解说类。纯情绪类、需要真实色彩的产品展示类慎用。
 - **implementationCandidates**：tokens `color.palette` + lint 色板约束；图片 CSS `filter: grayscale(1) contrast(…)`。
-- **verification**：待复刻 A、B、C 段的色调对照（`measure look --compare`）。
+- **verification**：复刻 A（v005）、B（v007）、C（v009）三段色调对照均 `same_look=true`（`verified` 色调方向）。
 
 ### GEN-002 黑标签 = 口播关键词的可视锚点
 - **evidence**：`process/b-label`（23.17–24.09 s），`measures/curve-label-naixin.json`，`ink-label-huiyishi.json`，`ink-label-naixin.json`；shot 02、07、08、14、46 的关键帧
@@ -335,7 +335,7 @@
 
 | GEN | 名称 | role | preferenceBasis |
 |---|---|---|---|
-| 001 | 冷灰底 + 单一钴蓝 + 黑标签 | identity（候选） | inferred |
+| 001 | 冷灰底 + 单一钴蓝 + 黑标签 | identity（候选） | user-selected（2026-12-06 确认） |
 | 002 | 黑标签 = 关键词锚点 | grammar | user-explicit（信息组织） |
 | 003 | 人物卡 | identity（候选） | user-explicit |
 | 004 | 银灰隐喻物件 + 蓝色信息点 | grammar | user-explicit |
@@ -389,13 +389,13 @@
 
 ### 12.4 复刻样片与对照
 
-对照工具 `tools/compare_repro.py`：按相对时间线性缩放对齐，`measure events --map` 窗口配对、`look --compare` 色调、`curve --compare` 缓动；含原片画面的并排视频与成对帧只留本地（`reproduction/*/local/`，不入库）。结论为模型判断，待 T7 独立 Reviewer 复核。
+对照工具 `tools/compare_repro.py`：按相对时间线性缩放对齐，`measure events --map` 窗口配对、`look --compare` 色调、`curve --compare` 缓动；含原片画面的并排视频与成对帧只留本地（`reproduction/*/local/`，不入库）。经 T7.2 独立上下文 Reviewer 复核与逐条修订后交付终版（详见 `reproduction/review-T7.2.md` 与 `ADR-002-s1-benchmark.md`）：
 
-| 段 | 复刻样片 | 时长（原段） | 事件配对 | 色调 | 结论（版式／动效／节奏／色调／素材） |
+| 段 | 复刻样片 | 时长（原段） | 事件配对 | 色调 | 终版状态与结论 |
 |---|---|---|---|---|---|
-| A | `projects/PROJECT-S1-REPRO-A` v003 | 21.53 s（20.96 s） | 9 对；未配 6／9 | same_look ✓ | equivalent／equivalent（曲线 unverified）／equivalent／equivalent／worse |
-| B | `projects/PROJECT-S1-REPRO-B` v005 | 14.00 s（13.13 s） | 7 对；未配 3／4 | same_look ✓ | equivalent（标签偏小）／equivalent／equivalent／equivalent／worse |
-| C | `projects/PROJECT-S1-REPRO-C` v004 | 23.67 s（23.00 s） | 10 对；未配 4／6 | same_look ✓ | equivalent／equivalent／equivalent（S001 偏短）／equivalent／worse |
+| A | `projects/PROJECT-S1-REPRO-A` v005 | 21.53 s（20.96 s，+2.7%） | 9 对；未配 6／9 | same_look ✓ | `approved-study`（v003 复核→v004 修可读/构图/角标→v005 消除转场空帧） |
+| B | `projects/PROJECT-S1-REPRO-B` v007 | 14.00 s（13.13 s，+6.6%） | 7 对；未配 3／4 | same_look ✓ | `approved-study`（v005 复核→v006 修节奏/标签/底座→v007 修标签遮挡与色块滑入；右推转场记为 GEN-007 例外） |
+| C | `projects/PROJECT-S1-REPRO-C` v009 | 23.67 s（23.00 s，+2.9%） | 10 对；未配 4／6 | same_look ✓ | `approved-study`（v004 复核→v005 截断时长→v006–v009 修连线/实心锚点/芯片标签/人群顺序/旋转轴告警） |
 
 详见 `reproduction/{A,B,C}/compare.md`。共同结论：
 - **版式与动效语法可以用 tokens + kit 稳定复现**（GEN-002/003/005/006/007 在三段中都被实际调用）。
@@ -404,8 +404,9 @@
 - **原片 hold 更短**（A 段静止中位数 0.61 s 对复刻 0.97 s）：可能来自实拍颗粒和讲话视频的持续微动，是否属于风格待用户判断。
 - HyperFrames `diff`（逐帧 SSIM）可在断网沙箱运行、无需登录；只支持固定偏移、不支持时间缩放，B 段 21–24 s 得分 0.82（主要反映素材差距），不作为复刻指标。
 
-### 12.5 待用户确认
+### 12.5 用户确认结论（2026-12-06）
 
-1. 「冷灰底 + 单一钴蓝 + 黑标签」（GEN-001）是否属于你想保留的风格身份？（你没有选「整体视觉风格」，目前按推测记录）
-2. 原片是否有 BGM 或转场音效？如果有，是什么情绪？（模型无法收听）
-3. 复刻口播把人名、公司名换成占位称呼，是否可以？
+1. **Q1（色彩身份）**：确认保留 `GEN-001`「冷灰底 + 单一钴蓝 + 黑标签」作为 `STYLE-001` 的风格身份候选（`preferenceBasis: user-selected`），同时保留 `adaptable` 变体空间，待 S2 迁移验收后在 `STYLE-001@1.0.0` 正式锁定。
+2. **Q2（交付平台与字幕带）**：默认沿用 9:16 `1080×1920` 与原片 `y≈72%` 字幕带位置，特定平台 UI 叠层待后续真机核对（按交付需求启用 `platforms` 门禁）。
+3. **Q3（BGM 与音效）**：原片 BGM 与音效因模型无法收听仍如实标 `unknown`；后续新片有授权音轨时再接入混音与自动闪避。
+4. **Q4（红线方向与复刻口径）**：认同 4 条候选红线方向（短头衔/派系名与字幕短语重合记为例外）；认同复刻使用虚构占位称呼与「版式/动效语法可用，质感差距归因替代素材」的结论口径。

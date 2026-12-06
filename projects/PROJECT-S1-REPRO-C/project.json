@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S1-REPRO-C",
   "title": "S1 复刻 C：组织图谱连续 Scene",
-  "status": "rendered",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "purpose": "S1 标杆复刻（学习校准，非最终作品）",
   "inputMode": "tts-preview",
@@ -221,9 +221,16 @@
         "log": "checks/render-v009.log"
       },
       "changes": "C：指南针甩出只平移；0 时刻给出可见性初值",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "approved-study"
     }
   ],
+  "approval": {
+    "approvedBy": "user",
+    "at": "2026-12-06T12:45:00",
+    "version": "v009",
+    "scope": "S1 标杆复刻校准（study 模式，TTS 占位口播 + SVG 替代素材；非 L5 正式风格）",
+    "record": "用户在对话中对 S1 三段复刻及 Q1–Q4 确认「Q1–Q4认同，可先收尾」"
+  },
   "statusHistory": [
     {
       "status": "implemented",
@@ -452,6 +459,17 @@
       "status": "rendered",
       "at": "2026-12-06T04:57:52",
       "runId": "RUN-20261206-045752-0b5a"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T12:49:15",
+      "runId": "RUN-20261206-124915-7a9c"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T12:49:15",
+      "runId": "RUN-20261206-124915-c473",
+      "note": "用户确认 S1 复刻与 Q1-Q4（study 初审通过）"
     }
   ]
 }

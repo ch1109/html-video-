@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S1-REPRO-B",
   "title": "S1 复刻 B：隐喻物件与标签",
-  "status": "rendered",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "purpose": "S1 标杆复刻（学习校准，非最终作品）",
   "inputMode": "tts-preview",
@@ -188,9 +188,16 @@
         "log": "checks/render-v007.log"
       },
       "changes": "B：等待标签退回 label 档避免被街机遮挡；建议色块随画面滑入",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "approved-study"
     }
   ],
+  "approval": {
+    "approvedBy": "user",
+    "at": "2026-12-06T12:45:00",
+    "version": "v007",
+    "scope": "S1 标杆复刻校准（study 模式，TTS 占位口播 + SVG 替代素材；非 L5 正式风格）",
+    "record": "用户在对话中对 S1 三段复刻及 Q1–Q4 确认「Q1–Q4认同，可先收尾」"
+  },
   "statusHistory": [
     {
       "status": "implemented",
@@ -367,6 +374,17 @@
       "status": "rendered",
       "at": "2026-12-06T04:50:32",
       "runId": "RUN-20261206-045032-e6a3"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T12:49:15",
+      "runId": "RUN-20261206-124915-76fc"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T12:49:15",
+      "runId": "RUN-20261206-124915-3bd7",
+      "note": "用户确认 S1 复刻与 Q1-Q4（study 初审通过）"
     }
   ]
 }

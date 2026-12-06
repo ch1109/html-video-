@@ -20,45 +20,47 @@
 | AP-011 | 隐性规则污染 | 单次局部反馈静默改全局样式 | 走归因、候选版本、回归与审批 |
 | AP-012 | 无关资源重做 | 局部改字触发全片重新生图/配音 | 核查依赖与缓存，保留未变更资产 |
 
-## 候选（S0 实测，待用户批准晋升）
+## 已批准工程实践与工具规则（BP-001–BP-030，2026-12-06 用户批复）
 
-每条都写明可以回归的检测手段。批准后改为 `BP-*` / `AP-*` 编号或并入工具规则。
+> 以下条目经 S0/S1 真实运行验证并由用户在 S1 收尾时批复晋升（保留原 `LC-*` 来源编号以便 ADR 与提交记录追溯）。
 
-| ID | 现象 | 根因 | 现行处理（已落地为代码） | 回归检测 |
+| ID | 来源 | 现象 | 根因 | 已落地规则 | 回归检测 |
+|---|---|---|---|---|---|
+| BP-001 | LC-S0-01 | 字幕最后一字单独折行（「优 / 惠」） | check 不检查字幕断行语义；字幕带宽度不足 | `emit_timing` 按字幕带宽度 ÷ 字号算单行上限，在 jieba 词边界处均衡拆分 | `test_long_caption_split_balanced_with_own_timing` |
+| BP-002 | LC-S0-02 | 成片响度比口播源高 3 LU | 单声道源被上混为立体声 | 口播按交付声道布局做两遍 loudnorm | `check_output` loudness |
+| BP-003 | LC-S0-03 | 对齐「看起来全对」但边界偏移 0.6 s | 只看覆盖率，没有时间精度基准 | `pause-agreement`：以标点处真实停顿为参照，> 3 帧判 needs-review | `test_pause_agreement_*` |
+| BP-004 | LC-S0-04 | 强制对齐无法发现念错 | 以脚本为输入，覆盖率恒为 1 | 强制对齐引擎固定跟一道 ASR 内容核对，有差异至少 needs-review | `test_content_check_*`；念错音频实测 |
+| BP-005 | LC-S0-05 | 重对齐后动画节拍错位 | cue 帧是手写数值 | cue / 镜头起点绑定 token 锚点，`--rebase` 重推，并校验锚点文字 | `CUE_ANCHOR_DRIFT` / `SHOT_ANCHOR_DRIFT` / `ANCHOR_TEXT_MISMATCH` |
+| BP-006 | LC-S0-06 | 检查通过后又改工程，凭旧报告放行 | 报告和工程版本没有绑定 | 报告记录 composition 指纹；门禁与 `render.py` 比对 | 注入用例 `stale` |
+| BP-007 | LC-S0-07 | 第三方依赖静默上报遥测 / 静默下载 | 默认开启 | `tools/_privacy.py` 统一关闭，模型已缓存时离线 | `test_privacy.py`；禁网沙箱实跑 |
+| BP-008 | LC-S0-08 | 退场动画把文字带出平台安全区 | 只检查静止版式，忽略运动路径 | 退场改为原地收缩淡出；check 加 `--at-transitions` | `PLATFORM_SAFE_ZONE` |
+| BP-009 | LC-S0-09 | 联系表看不到转场过程 | 均匀采样只落在转场首尾 | cue 标 `contact: dense`，在其后 1 秒加密采样 6 帧 | `test_dense_cue_window_*` |
+| BP-010 | LC-S0-10 | 状态机静默倒退 | 倒退只检查目标状态的门禁 | 倒退须经 `revising` 并写原因 | `test_backward_jump_*` |
+| BP-011 | LC-S0-11 | 检查一项没跑却判通过（tokens lint 的 checks 为空） | 结果只记问题、不记执行了哪些检查 | lint 每条规则一项检查；没有扫描到文件时记 not-tested | `test_lint_on_empty_dir_is_not_a_pass` |
+| BP-012 | LC-S0-12 | 片尾 2.5 s 无声静止未被发现 | 静音检查只看中段；片长手写 | 首尾静音以 50 ms 精度测量并设上限；时间轴检查尾留，`index.html` 时长须等于时间轴总长 | `edge-silence`、`TAIL_TOO_LONG`、`COMPOSITION_DURATION_MISMATCH` |
+| BP-013 | LC-S0-13 | 首帧黑屏（平台封面） | 入场动画从透明开始；背景视频让 craft 的首帧检查放行 | 首帧即显示主体；终检测首帧亮像素占比 | `first-frame` |
+| BP-014 | LC-S0-14 | 共享元素边移动边与正文叠字 | 位移与旧内容退场在时间上重叠 | 先让位（旧内容退场）、再变形（原地换字）、最后位移 | 加密联系表 + 独立复核 |
+| BP-015 | LC-S0-15 | 复核员误判「检查没接入」 | 复核包只给结果，不给覆盖范围和反例证明 | `tools/review_packet.py` 附带覆盖范围、时间轴校验、注入回归和成片哈希 | 复核报告 |
+| BP-016 | LC-S0-16 | 对正在消失的文字测出低对比度 | 对比度在退场结束点采样，元素几乎透明 | 不调整采样时间规避；另按帧号对每个 cue 后的稳态帧单独采样，过渡态与稳态 warning 分开统计 | `contrast-steady` |
+| BP-017 | LC-S0-17 | 静止画面检测失效 | 背景颗粒每帧都在变，freezedetect 判定为运动 | 缩到 270×480、帧差 > 16 灰阶才算变化，求最长静止段 | `static-run` |
+| BP-018 | LC-S0-18 | 原位换字出现「5五」重影 | 新旧字形交叉淡变，两者同时半透明 | 换字先淡出旧字、再淡入新字，不交叉 | 加密联系表 + 独立复核 |
+| BP-019 | LC-S0-19 | 标题擦除停在半个字形，且晚于口播 | clipPath 擦除按像素推进，与字边界无关；擦除接在长位移之后 | 中文标题整行淡入/位移；画面信息须在对应口播结束前完整 | `appearsBy` 断言 |
+| BP-020 | LC-S0-20 | `--at` 指定的时刻没进入对比度采样 | HyperFrames 对比度每次最多 5 个时刻，且从含过渡采样的网格均匀抽取 | 稳态时刻 5 个一组，单独跑不带 `--at-transitions` 的 check | `test_steady_times_*`、`test_chunks_*` |
+| BP-021 | LC-S1-01 | 新画面滑入途中出现约 0.3 s 空白灰屏（B v002） | 新画面的标签、底座、静物都等滑入结束才出现，画面整体先滑进来一块空底 | 新画面带着主要内容一起滑入，只有「信息点」按口播揭示（GEN-007 反例已写明） | 转场加密抽帧 + 成对帧对照 |
+| BP-022 | LC-S1-02 | 元素整个看不见，所有检查都通过（B v001 纸堆） | 子 SVG 绝对定位、容器高度为 0，容器上的 clip-path 把内容全部裁掉 | 需要裁切揭示的容器必须有尺寸（SVG 改为相对定位撑开） | 联系表人工核对；关键元素加 `appearsBy` |
+| BP-023 | LC-S1-03 | 父画面已隐藏，子元素仍然显示 | 子元素 `visibility: visible` 会覆盖父元素的 hidden | kit 的 `show()` 一律用 `inherit`；有逐帧切换的子元素在 0 时刻先给初值 | hyperframes `gsap_nested_visibility` |
+| BP-024 | LC-S1-04 | 转场比原片晚约 1 s，但时间轴校验全部通过 | 锚点选在「名词出现」而不是「话题切换」的字上；校验只能保证锚点不漂移，不能保证锚点选得对 | 复刻时以原片过程帧为准，选话题切换处的字作锚点 | `compare_repro` 事件配对 + 成对帧 |
+| BP-025 | LC-S1-05 | 测出的缓动是 elastic、过冲 440%（A 段方块） | ROI 内同时有旧画面甩出和运动模糊，曲线被污染 | rmse > 0.2 只作参考，不下结论；测量窗口避开转场重叠 | `compare.md` 缓动表注记 |
+| BP-026 | LC-S1-06 | 成片比时间轴多 1 帧（C 段 711 帧） | `data-duration` 四舍五入到 3 位小数后进位，HyperFrames 渲染帧数向上取整 | 时长按 3 位小数截断；校验要求截断值 | `test_composition_duration_truncates_*`、`check_output` duration |
+| BP-027 | LC-S1-07 | 状态机直接抛异常 | project.json 初始状态写成不在状态机内的 `draft` | 当前状态未知时报 `UNKNOWN_STATUS` | `test_unknown_current_status_reported_not_crash` |
+| BP-028 | LC-S1-08 | 同一种 TTS，对齐引擎的精度因段而异（A 段 FunASR 整段偏移 0.33 s） | 强制对齐对 TTS 的连读与语速敏感 | 每条口播跑停顿一致性比较，选最好的引擎，并记在 `project.json` 的 `timing.aligner` | `pause-agreement` |
+| BP-029 | LC-S1-09 | 转场中间 3–5 帧只剩底色或字幕（A 17.53 s、B 7.87 s、C 2.03 s），所有检查都通过 | 重叠按「时间」计：旧画面在新画面开始滑入后 0.1 s 就甩完，但新画面要走约 0.13 s 内容才露头 | kit `whip` 让旧画面甩到新画面露头之后再 overlap 秒 | `check_output` blank-run（`test_blank_run_flags_empty_frames_between_states`） |
+| BP-030 | LC-S1-11 | 画面 3.5 s 不变，静止检测只报 1.47 s | 帧差把字幕换句算作画面变化 | 静止检测遮掉字幕带 | `test_static_run_ignores_caption_band_changes` |
+
+## 已批复待自动化落地（排入 S2-T1）
+
+> 用户已认同此检测方向，待 S2-T1 落地代码与单测后晋升为 `BP-031`。
+
+| ID | 现象 | 根因 | 现行处理与计划 | 回归检测 |
 |---|---|---|---|---|
-| LC-S0-01 | 字幕最后一字单独折行（「优 / 惠」） | check 不检查字幕断行语义；字幕带宽度不足 | `emit_timing` 按字幕带宽度 ÷ 字号算单行上限，在 jieba 词边界处均衡拆分 | `test_long_caption_split_balanced_with_own_timing` |
-| LC-S0-02 | 成片响度比口播源高 3 LU | 单声道源被上混为立体声 | 口播按交付声道布局做两遍 loudnorm | `check_output` loudness |
-| LC-S0-03 | 对齐「看起来全对」但边界偏移 0.6 s | 只看覆盖率，没有时间精度基准 | `pause-agreement`：以标点处真实停顿为参照，> 3 帧判 needs-review | `test_pause_agreement_*` |
-| LC-S0-04 | 强制对齐无法发现念错 | 以脚本为输入，覆盖率恒为 1 | 强制对齐引擎固定跟一道 ASR 内容核对，有差异至少 needs-review | `test_content_check_*`；念错音频实测 |
-| LC-S0-05 | 重对齐后动画节拍错位 | cue 帧是手写数值 | cue / 镜头起点绑定 token 锚点，`--rebase` 重推，并校验锚点文字 | `CUE_ANCHOR_DRIFT` / `SHOT_ANCHOR_DRIFT` / `ANCHOR_TEXT_MISMATCH` |
-| LC-S0-06 | 检查通过后又改工程，凭旧报告放行 | 报告和工程版本没有绑定 | 报告记录 composition 指纹；门禁与 `render.py` 比对 | 注入用例 `stale` |
-| LC-S0-07 | 第三方依赖静默上报遥测 / 静默下载 | 默认开启 | `tools/_privacy.py` 统一关闭，模型已缓存时离线 | `test_privacy.py`；禁网沙箱实跑 |
-| LC-S0-08 | 退场动画把文字带出平台安全区 | 只检查静止版式，忽略运动路径 | 退场改为原地收缩淡出；check 加 `--at-transitions` | `PLATFORM_SAFE_ZONE` |
-| LC-S0-09 | 联系表看不到转场过程 | 均匀采样只落在转场首尾 | cue 标 `contact: dense`，在其后 1 秒加密采样 6 帧 | `test_dense_cue_window_*` |
-| LC-S0-10 | 状态机静默倒退 | 倒退只检查目标状态的门禁 | 倒退须经 `revising` 并写原因 | `test_backward_jump_*` |
-| LC-S0-11 | 检查一项没跑却判通过（tokens lint 的 checks 为空） | 结果只记问题、不记执行了哪些检查 | lint 每条规则一项检查；没有扫描到文件时记 not-tested | `test_lint_on_empty_dir_is_not_a_pass` |
-| LC-S0-12 | 片尾 2.5 s 无声静止未被发现 | 静音检查只看中段；片长手写 | 首尾静音以 50 ms 精度测量并设上限；时间轴检查尾留，`index.html` 时长须等于时间轴总长 | `edge-silence`、`TAIL_TOO_LONG`、`COMPOSITION_DURATION_MISMATCH` |
-| LC-S0-13 | 首帧黑屏（平台封面） | 入场动画从透明开始；背景视频让 craft 的首帧检查放行 | 首帧即显示主体；终检测首帧亮像素占比 | `first-frame` |
-| LC-S0-14 | 共享元素边移动边与正文叠字 | 位移与旧内容退场在时间上重叠 | 先让位（旧内容退场）、再变形（原地换字）、最后位移 | 加密联系表 + 独立复核 |
-| LC-S0-15 | 复核员误判「检查没接入」 | 复核包只给结果，不给覆盖范围和反例证明 | `tools/review_packet.py` 附带覆盖范围、时间轴校验、注入回归和成片哈希 | 复核报告 |
-| LC-S0-16 | 对正在消失的文字测出低对比度 | 对比度在退场结束点采样，元素几乎透明 | 不调整采样时间规避；另按帧号对每个 cue 后的稳态帧单独采样，过渡态与稳态 warning 分开统计 | `contrast-steady` |
-| LC-S0-17 | 静止画面检测失效 | 背景颗粒每帧都在变，freezedetect 判定为运动 | 缩到 270×480、帧差 > 16 灰阶才算变化，求最长静止段 | `static-run` |
-| LC-S0-18 | 原位换字出现「5五」重影 | 新旧字形交叉淡变，两者同时半透明 | 换字先淡出旧字、再淡入新字，不交叉 | 加密联系表 + 独立复核 |
-| LC-S0-19 | 标题擦除停在半个字形，且晚于口播 | clipPath 擦除按像素推进，与字边界无关；擦除接在长位移之后 | 中文标题整行淡入/位移；画面信息须在对应口播结束前完整 | `appearsBy` 断言 |
-| LC-S0-20 | `--at` 指定的时刻没进入对比度采样 | HyperFrames 对比度每次最多 5 个时刻，且从含过渡采样的网格均匀抽取 | 稳态时刻 5 个一组，单独跑不带 `--at-transitions` 的 check | `test_steady_times_*`、`test_chunks_*` |
-
-## 候选（S1 实测，待用户批准晋升）
-
-| ID | 现象 | 根因 | 现行处理 | 回归检测 |
-|---|---|---|---|---|
-| LC-S1-01 | 新画面滑入途中出现约 0.3 s 空白灰屏（B v002） | 新画面的标签、底座、静物都等滑入结束才出现，画面整体先滑进来一块空底 | 新画面带着主要内容一起滑入，只有「信息点」按口播揭示（GEN-007 反例已写明） | 转场加密抽帧 + 成对帧对照 |
-| LC-S1-02 | 元素整个看不见，所有检查都通过（B v001 纸堆） | 子 SVG 绝对定位、容器高度为 0，容器上的 clip-path 把内容全部裁掉 | 需要裁切揭示的容器必须有尺寸（SVG 改为相对定位撑开） | 联系表人工核对；关键元素加 `appearsBy` |
-| LC-S1-03 | 父画面已隐藏，子元素仍然显示 | 子元素 `visibility: visible` 会覆盖父元素的 hidden | kit 的 `show()` 一律用 `inherit`；有逐帧切换的子元素在 0 时刻先给初值 | hyperframes `gsap_nested_visibility` |
-| LC-S1-04 | 转场比原片晚约 1 s，但时间轴校验全部通过 | 锚点选在「名词出现」而不是「话题切换」的字上；校验只能保证锚点不漂移，不能保证锚点选得对 | 复刻时以原片过程帧为准，选话题切换处的字作锚点 | `compare_repro` 事件配对 + 成对帧 |
-| LC-S1-05 | 测出的缓动是 elastic、过冲 440%（A 段方块） | ROI 内同时有旧画面甩出和运动模糊，曲线被污染 | rmse > 0.2 只作参考，不下结论；测量窗口避开转场重叠 | `compare.md` 缓动表注记 |
-| LC-S1-06 | 成片比时间轴多 1 帧（C 段 711 帧） | `data-duration` 四舍五入到 3 位小数后进位，HyperFrames 渲染帧数向上取整 | 时长按 3 位小数截断；校验要求截断值 | `test_composition_duration_truncates_*`、`check_output` duration |
-| LC-S1-07 | 状态机直接抛异常 | project.json 初始状态写成不在状态机内的 `draft` | 当前状态未知时报 `UNKNOWN_STATUS` | `test_unknown_current_status_reported_not_crash` |
-| LC-S1-08 | 同一种 TTS，对齐引擎的精度因段而异（A 段 FunASR 整段偏移 0.33 s） | 强制对齐对 TTS 的连读与语速敏感 | 每条口播跑停顿一致性比较，选最好的引擎，并记在 `project.json` 的 `timing.aligner` | `pause-agreement` |
-| LC-S1-09 | 转场中间 3–5 帧只剩底色或字幕（A 17.53 s、B 7.87 s、C 2.03 s），所有检查都通过 | 重叠按「时间」计：旧画面在新画面开始滑入后 0.1 s 就甩完，但新画面要走约 0.13 s 内容才露头 | kit `whip` 让旧画面甩到新画面露头之后再 overlap 秒 | `check_output` blank-run（`test_blank_run_flags_empty_frames_between_states`） |
-| LC-S1-10 | 关键标签只完整在屏 0.1–0.2 s（A「拒绝了」、C「声屿科技」），appearsBy 断言照样通过 | 断言只查「出现了」，不查「完整可读多久」；TTS 语速快时转场挤压标签 | 关键标签留 ≥ 1 s 完整在屏，转场让位于可读 | 暂无自动检测（候选：storyboard 声明关键标签，检查完整可见区间） |
-| LC-S1-11 | 画面 3.5 s 不变，静止检测只报 1.47 s | 帧差把字幕换句算作画面变化 | 静止检测遮掉字幕带 | `test_static_run_ignores_caption_band_changes` |
+| LC-S1-10 | 关键标签只完整在屏 0.1–0.2 s（A「拒绝了」、C「声屿科技」），appearsBy 断言照样通过 | 断言只查「出现了」，不查「完整可读多久」；TTS 语速快时转场挤压标签 | 人工要求关键标签留 ≥ 1 s 完整在屏；**S2-T1 落地 `emit_timing` 可读时长校验（`LABEL_HOLD_TOO_SHORT`）与运动断言** | 待 S2-T1 补齐 |

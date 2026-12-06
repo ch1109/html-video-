@@ -1,6 +1,14 @@
 {
   "generatedBy": "tools/sync_registry.py",
-  "styles": [],
+  "styles": [
+    {
+      "ref": "STYLE-001@0.1.0",
+      "status": "candidate",
+      "path": "styles/STYLE-001/candidates/0.1.0",
+      "candidate": true,
+      "hasDesign": true
+    }
+  ],
   "recipes": [],
   "media": {
     "catalog": "media/catalog.json",
