@@ -1,0 +1,177 @@
+{
+  "projectId": "PROJECT-S2-MIG-3",
+  "styleRef": "STYLE-001@0.1.0",
+  "fps": 30,
+  "audioOffsetFrames": 3,
+  "timingDriver": "speech",
+  "timingSource": "audio-aligned",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "captionWords": ["安全港", "投委会", "穿透", "隔离回避"],
+  "endHold": {"frames": 42, "reason": "落版：敲定条款前穿透排雷停留"},
+  "scenes": [
+    {
+      "sceneId": "SC-01",
+      "concept": "faithful 迁移：金属保险柜安全港误区破除 → GEN-005 股权穿透图谱推近并缩成右缘锚点 → 投委会对比与参数核验",
+      "route": "R3",
+      "intensity": "high",
+      "genomeRefs": ["GEN-001", "GEN-002", "GEN-003", "GEN-004", "GEN-005", "GEN-006", "GEN-007", "GEN-008", "GEN-010", "GEN-013"],
+      "creativeRationale": "忠实迁移 S1 的图谱常驻右缘锚点（GEN-005，旁支保留极小幽灵纹理）、黑标签与单画布甩入语法，用于对照 EVOLVE 版本",
+      "sharedElements": ["m3-graph", "m3-anchor", "captions"],
+      "transitionIn": "hard-cut",
+      "implementationRefs": [{"engine": "hyperframes@0.10.15", "entry": "composition/compositions/sc01.html"}],
+      "shots": [
+        {
+          "shotId": "S001",
+          "purpose": "三地标签围绕金属保险柜，随后钴蓝大 X 打破「境外注册即安全港」幻想",
+          "visualMethod": "VM-metaphor-vault-x",
+          "displayText": "并非安全港",
+          "startFrame": 0,
+          "endFrameExclusive": 385,
+          "scriptText": "很多老板和投资人有个致命的误区：觉得把主体注册在开曼、新加坡或香港，就能避开跨境投资审查。但新规明确打破了这种幻想，境外注册地根本不是安全港。",
+          "cues": [
+            {
+              "name": "m3-vault-in",
+              "frame": 15,
+              "anchor": {"token": 2, "edge": "start", "text": "老"},
+              "verify": [{"kind": "appearsBy", "selector": "#m3-vault-wrap", "slackSec": 0.4}]
+            },
+            {
+              "name": "m3-offshore-tags",
+              "frame": 123,
+              "anchor": {"token": 23, "edge": "start", "text": "开"},
+              "verify": [{"kind": "appearsBy", "selector": "#m3-hubs", "slackSec": 0.5}]
+            },
+            {
+              "name": "m3-break-x",
+              "frame": 272,
+              "anchor": {"token": 46, "edge": "start", "text": "打"},
+              "contact": "dense"
+            },
+            {
+              "name": "m3-not-safe-lbl",
+              "frame": 317,
+              "anchor": {"token": 53, "edge": "start", "text": "境"},
+              "labelText": "境外并非安全港",
+              "verify": [{"kind": "holdsFor", "selector": "#m3-not-safe-lbl", "minSec": 1.3, "revealSec": 0.65, "untilCue": "m3-graph-pan"}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m3-break-x", "sound": "SFX-hit", "gainDb": -11},
+            {"cue": "m3-not-safe-lbl", "sound": "SFX-reveal", "gainDb": -13}
+          ]
+        },
+        {
+          "shotId": "S002",
+          "purpose": "股权穿透图谱推近并缩至右缘成为常驻锚点；50% 穿透线连向底层标的",
+          "visualMethod": "VM-graph-anchor-flow",
+          "displayText": "50% 穿透监管",
+          "startAnchor": {"token": 65, "edge": "start", "text": "第"},
+          "startFrame": 385,
+          "endFrameExclusive": 644,
+          "scriptText": "第一，哪怕底层标的通过多层架构间接持股达百分之五十，只要资金源头涉及受限人士，依然会被穿透监管。",
+          "cues": [
+            {
+              "name": "m3-graph-pan",
+              "frame": 385,
+              "anchor": {"token": 65, "edge": "start", "text": "第"},
+              "contact": "dense",
+              "verify": [{"kind": "appearsBy", "selector": "#m3-graph", "slackSec": 0.7}]
+            },
+            {
+              "name": "m3-fifty-pct",
+              "frame": 491,
+              "anchor": {"token": 84, "edge": "start", "text": "百"},
+              "labelText": "50% 穿透监管",
+              "verify": [{"kind": "holdsFor", "selector": "#m3-pct-lbl", "minSec": 1.5, "revealSec": 0.65, "untilCue": "m3-ic-in"}]
+            },
+            {
+              "name": "m3-penetrate-line",
+              "frame": 593,
+              "anchor": {"token": 101, "edge": "start", "text": "依"}
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m3-graph-pan", "sound": "SFX-whip", "gainDb": -14},
+            {"cue": "m3-fifty-pct", "sound": "SFX-reveal", "gainDb": -13},
+            {"cue": "m3-penetrate-line", "sound": "SFX-draw", "gainDb": -14}
+          ]
+        },
+        {
+          "shotId": "S003",
+          "purpose": "保留右缘图谱锚点，左侧人物简卡对比「投票弃权(X)」与「前期隔离回避」",
+          "visualMethod": "VM-contrast-card",
+          "displayText": "前期隔离回避",
+          "startAnchor": {"token": 109, "edge": "start", "text": "第"},
+          "startFrame": 644,
+          "endFrameExclusive": 908,
+          "scriptText": "第二，基金投委会里有相关决策人，仅仅在最后投票时弃权已经不够，必须从前期就建立严格的隔离回避机制。",
+          "cues": [
+            {
+              "name": "m3-ic-in",
+              "frame": 644,
+              "anchor": {"token": 109, "edge": "start", "text": "第"},
+              "contact": "dense",
+              "verify": [{"kind": "appearsBy", "selector": "#m3-ic-card", "slackSec": 0.7}]
+            },
+            {
+              "name": "m3-abstain-x",
+              "frame": 779,
+              "anchor": {"token": 131, "edge": "start", "text": "弃"}
+            },
+            {
+              "name": "m3-isolate-lbl",
+              "frame": 847,
+              "anchor": {"token": 142, "edge": "start", "text": "就"},
+              "labelText": "前期隔离回避",
+              "verify": [{"kind": "holdsFor", "selector": "#m3-isolate-lbl", "minSec": 1.2, "revealSec": 0.65, "untilCue": "m3-param-in"}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m3-ic-in", "sound": "SFX-whip", "gainDb": -14},
+            {"cue": "m3-abstain-x", "sound": "SFX-hit", "gainDb": -11},
+            {"cue": "m3-isolate-lbl", "sound": "SFX-reveal", "gainDb": -13}
+          ]
+        },
+        {
+          "shotId": "S004",
+          "purpose": "放大镜检验真实产品参数与研发边界，收束「敲定条款前穿透排雷」",
+          "visualMethod": "VM-loupe-audit",
+          "displayText": "核验产品参数",
+          "startAnchor": {"token": 154, "edge": "start", "text": "第"},
+          "startFrame": 908,
+          "endFrameExclusive": 1290,
+          "scriptText": "第三，别再用泛泛的行业标签去套规则，必须把真实产品参数和研发边界写清楚。跨境交易，合规先行，敲定条款前务必做好穿透排雷。",
+          "cues": [
+            {
+              "name": "m3-param-in",
+              "frame": 908,
+              "anchor": {"token": 154, "edge": "start", "text": "第"},
+              "contact": "dense",
+              "verify": [{"kind": "appearsBy", "selector": "#m3-loupe-wrap", "slackSec": 0.7}]
+            },
+            {
+              "name": "m3-spec-lbl",
+              "frame": 1039,
+              "anchor": {"token": 175, "edge": "start", "text": "产"},
+              "labelText": "写清产品参数",
+              "verify": [{"kind": "holdsFor", "selector": "#m3-spec-lbl", "minSec": 1.3, "revealSec": 0.65, "untilCue": "m3-final-lbl"}]
+            },
+            {
+              "name": "m3-final-lbl",
+              "frame": 1173,
+              "anchor": {"token": 195, "edge": "start", "text": "敲"},
+              "labelText": "条款前穿透排雷",
+              "contact": "dense",
+              "verify": [{"kind": "holdsFor", "selector": "#m3-final-lbl", "minSec": 1.8, "revealSec": 0.65}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m3-param-in", "sound": "SFX-whip", "gainDb": -14},
+            {"cue": "m3-spec-lbl", "sound": "SFX-reveal", "gainDb": -13},
+            {"cue": "m3-final-lbl", "sound": "SFX-hit", "gainDb": -11}
+          ]
+        }
+      ]
+    }
+  ]
+}

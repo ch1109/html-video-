@@ -1,0 +1,30 @@
+{
+  "tool": "tts_preview",
+  "status": "pass",
+  "runId": "RUN-20261206-131933-72cc",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-3/inputs/voice-tts.wav"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": -16.0,
+      "detail": "目标 -16 LUFS / TP ≤ -1.5"
+    }
+  ],
+  "metrics": {
+    "voice": "Tingting",
+    "rate": 245,
+    "durationSec": 41.844542,
+    "sampleRate": 48000,
+    "channels": 2,
+    "lufsBefore": -18.63,
+    "lufsAfter": -16.0,
+    "truePeakAfter": -1.5,
+    "kind": "tts-preview",
+    "durationMs": 2548
+  },
+  "nextAction": null
+}

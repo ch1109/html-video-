@@ -44,3 +44,10 @@ projects/PROJECT-S1-REPRO-*/checks/snapshots/
 
 # 复刻对照中含原片画面的本地产物（仅本地学习授权）
 references/*/reproduction/*/local/
+
+# S2 迁移与演进项目：可重生成的副本、快照与本地对照产物
+projects/PROJECT-S2-*/composition/kit/
+projects/PROJECT-S2-*/composition/assets/vendor/
+projects/PROJECT-S2-*/composition/assets/props/
+projects/PROJECT-S2-*/checks/snapshots/
+projects/PROJECT-S2-*/compare/local/

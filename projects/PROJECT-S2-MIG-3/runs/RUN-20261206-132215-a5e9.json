@@ -1,0 +1,37 @@
+{
+  "tool": "emit_timing",
+  "status": "fail",
+  "runId": "RUN-20261206-132215-a5e9",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "384–385 无镜头",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "643–644 无镜头",
+      "retryable": false,
+      "shotId": "S003"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "907–908 无镜头",
+      "retryable": false,
+      "shotId": "S004"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 1
+  },
+  "nextAction": "按时间戳修正 storyboard 帧区间/cue 后重试"
+}

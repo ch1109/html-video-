@@ -13,8 +13,8 @@
 - 验证：`.venv/bin/pytest -q` 全绿；`S0`/`S1` 历史单测零回归
 
 ## T2 三条迁移脚本与独立导演（R2）
-- [ ] T2.1 定稿 M1（数据/比例对比）、M2（因果/流程 AT-05）、M3（观点对比/反直觉论证）三条全新短脚本（20–40 s），生成或导入对应口播并完成词级对齐与停顿一致性选型
-- [ ] T2.2 独立编写 3 份 `plan/storyboard.json`（含 `genomeRefs`、`creativeRationale`、`holdsFor` 可读断言），提交「结构差异自查表」（确认无 AP-001 动态 PPT 感、M2 覆盖 AT-05 连续 Scene）
+- [x] T2.1 定稿 M1（数据/比例对比）、M2（因果/流程 AT-05）、M3（观点对比/反直觉论证）三条全新短脚本（20–40 s），生成或导入对应口播并完成词级对齐与停顿一致性选型
+- [x] T2.2 独立编写 3 份 `plan/storyboard.json`（含 `genomeRefs`、`creativeRationale`、`holdsFor` 可读断言），提交「结构差异自查表」（确认无 AP-001 动态 PPT 感、M2 覆盖 AT-05 连续 Scene）
 - 验证：3 份分镜通过 `emit_timing.py` 校验（0 blocking issues，含 `LC-S1-10` 可读时长通过）
 
 ## T3 三条 `faithful` 迁移实现（R3，AT-03、AT-05）

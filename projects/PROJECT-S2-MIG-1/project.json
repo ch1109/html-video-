@@ -1,0 +1,67 @@
+{
+  "projectId": "PROJECT-S2-MIG-1",
+  "title": "M1 数据与比例对比（跨境税制）",
+  "status": "created",
+  "createdAt": "2026-12-06",
+  "inputMode": "tts-preview",
+  "creativeMode": "faithful",
+  "timingDriver": "speech",
+  "styleRef": "STYLE-001@0.1.0",
+  "tokensPath": "styles/STYLE-001/candidates/0.1.0/tokens.json",
+  "referenceRefs": [
+    {
+      "ref": "REF-001"
+    }
+  ],
+  "language": "zh-CN",
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4",
+    "subtitles": "burned-in"
+  },
+  "audio": {
+    "voice": "inputs/voice-tts.wav",
+    "kind": "tts-preview",
+    "formal": false,
+    "tts": {
+      "voice": "Tingting",
+      "rate": 245
+    }
+  },
+  "toolchainRef": {
+    "hyperframes": "0.10.15",
+    "gsap": "3.15.0",
+    "ffmpeg": "7.1.1",
+    "python": "3.11.13"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [],
+  "statusHistory": [
+    {
+      "status": "created",
+      "at": "2026-12-06T13:20:00"
+    }
+  ],
+  "timing": {
+    "audioOffsetFrames": 3,
+    "timestampsRef": "plan/audio-timestamps.json",
+    "aligner": {
+      "engine": "funasr",
+      "selectedBy": "S2-T2 双引擎实测选优（meanMs=3.9）",
+      "timestampsFrom": "checks/align/funasr.json"
+    }
+  }
+}

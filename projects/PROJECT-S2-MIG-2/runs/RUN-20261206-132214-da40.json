@@ -1,0 +1,53 @@
+{
+  "tool": "emit_timing",
+  "status": "fail",
+  "runId": "RUN-20261206-132214-da40",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue m2-doc-in 帧 15 ≠ token「美」27",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "SHOT_OVERLAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "与前镜重叠至 300",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue m2-num5-extract 帧 365 ≠ token「三」370",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "502–504 无镜头",
+      "retryable": false,
+      "shotId": "S003"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "784–785 无镜头",
+      "retryable": false,
+      "shotId": "S004"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "按时间戳修正 storyboard 帧区间/cue 后重试"
+}

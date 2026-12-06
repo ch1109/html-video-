@@ -1,0 +1,176 @@
+{
+  "projectId": "PROJECT-S2-MIG-2",
+  "styleRef": "STYLE-001@0.1.0",
+  "fps": 30,
+  "audioOffsetFrames": 3,
+  "timingDriver": "speech",
+  "timingSource": "audio-aligned",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "captionWords": ["Part 851", "Part 850", "超级智能系统", "高超声速", "高性能计算"],
+  "endHold": {"frames": 45, "reason": "落版：AI 超级智能即禁止红线牌停留"},
+  "scenes": [
+    {
+      "sceneId": "SC-01",
+      "concept": "AT-05 连续 Scene：法规重构示意卡高亮 → 提取数字「5」并位移成为标题锚点 → 路径线逐项展开五类技术 → AI 超级智能红线翻转",
+      "route": "R3",
+      "intensity": "high",
+      "genomeRefs": ["GEN-001", "GEN-002", "GEN-004", "GEN-006", "GEN-007", "GEN-008", "GEN-009", "GEN-010"],
+      "creativeRationale": "直接落实 AT-05「文件高亮 → 提取数字 → 展开分类」跨镜共享 DOM 连续演进；法规文件用程序化示意卡呈现（严禁生假图），金属法槌盾牌与芯片提供质感锚点",
+      "sharedElements": ["m2-doc", "m2-hl", "m2-num5", "captions"],
+      "transitionIn": "hard-cut",
+      "implementationRefs": [{"engine": "hyperframes@0.10.15", "entry": "composition/compositions/sc01.html"}],
+      "shots": [
+        {
+          "shotId": "S001",
+          "purpose": "OISP 拟议新规示意卡登场：Part 850 被钴蓝斜线划除，高亮条扫亮 Part 851",
+          "visualMethod": "VM-evidence-doc-highlight",
+          "displayText": "Part 851 重构",
+          "startFrame": 0,
+          "endFrameExclusive": 299,
+          "scriptText": "近期，美国财政部发布了对外投资安全审查计划（OISP）的拟议新规，计划用新的Part 851来全面重构现行的Part 850规则。",
+          "cues": [
+            {
+              "name": "m2-doc-in",
+              "frame": 27,
+              "anchor": {"token": 2, "edge": "start", "text": "美"},
+              "verify": [{"kind": "appearsBy", "selector": "#m2-doc", "slackSec": 0.4}]
+            },
+            {
+              "name": "m2-oisp-hl",
+              "frame": 149,
+              "anchor": {"token": 22, "edge": "start", "text": "拟"},
+              "verify": [{"kind": "appearsBy", "selector": "#m2-hl", "slackSec": 0.5}]
+            },
+            {
+              "name": "m2-851-lbl",
+              "frame": 204,
+              "anchor": {"token": 31, "edge": "start", "text": "Part"},
+              "labelText": "Part 851 重构",
+              "contact": "dense",
+              "verify": [{"kind": "holdsFor", "selector": "#m2-851-lbl", "minSec": 1.3, "revealSec": 0.65, "untilCue": "m2-num5-extract"}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m2-oisp-hl", "sound": "SFX-draw", "gainDb": -14},
+            {"cue": "m2-851-lbl", "sound": "SFX-reveal", "gainDb": -13}
+          ]
+        },
+        {
+          "shotId": "S002",
+          "purpose": "AT-05 共享元素演进：文档先让位上缩，数字「5」从高亮区提取并位移落定为「5大技术红线」标题锚点",
+          "visualMethod": "VM-evidence-to-number",
+          "displayText": "5 大技术红线",
+          "startAnchor": {"token": 45, "edge": "start", "text": "具"},
+          "startFrame": 299,
+          "endFrameExclusive": 504,
+          "scriptText": "具体来看，这次拟议新规有三个核心收紧方向必须警惕：第一，技术红线大幅扩围。",
+          "cues": [
+            {
+              "name": "m2-num5-extract",
+              "frame": 370,
+              "anchor": {"token": 56, "edge": "start", "text": "三"},
+              "contact": "dense",
+              "verify": [{"kind": "appearsBy", "selector": "#m2-num5", "slackSec": 0.6}]
+            },
+            {
+              "name": "m2-expand-lbl",
+              "frame": 452,
+              "anchor": {"token": 70, "edge": "start", "text": "技"},
+              "labelText": "技术红线扩围",
+              "verify": [{"kind": "holdsFor", "selector": "#m2-expand-lbl", "minSec": 1.2, "revealSec": 0.65, "untilCue": "m2-hpc"}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m2-num5-extract", "sound": "SFX-hit", "gainDb": -11},
+            {"cue": "m2-expand-lbl", "sound": "SFX-reveal", "gainDb": -13}
+          ]
+        },
+        {
+          "shotId": "S003",
+          "purpose": "保留顶部「5 大技术红线」标题锚点，钴蓝路径线逐项生长展开原有三类与新增三类技术",
+          "visualMethod": "VM-path-classification",
+          "displayText": "五大技术清单",
+          "startAnchor": {"token": 78, "edge": "start", "text": "在"},
+          "startFrame": 504,
+          "endFrameExclusive": 785,
+          "scriptText": "在原有的半导体、量子计算和AI基础上，法案新增了高性能计算和高超声速系统，财政部还主动把生物技术纳入了进来。",
+          "cues": [
+            {
+              "name": "m2-old3",
+              "frame": 531,
+              "anchor": {"token": 82, "edge": "start", "text": "半"},
+              "verify": [{"kind": "appearsBy", "selector": "#m2-grp-old", "slackSec": 0.6}]
+            },
+            {
+              "name": "m2-hpc",
+              "frame": 621,
+              "anchor": {"token": 96, "edge": "start", "text": "新"},
+              "contact": "dense",
+              "verify": [{"kind": "appearsBy", "selector": "#m2-item-hpc", "slackSec": 0.6}]
+            },
+            {
+              "name": "m2-hyp",
+              "frame": 668,
+              "anchor": {"token": 105, "edge": "start", "text": "高"}
+            },
+            {
+              "name": "m2-bio",
+              "frame": 744,
+              "anchor": {"token": 118, "edge": "start", "text": "生"},
+              "verify": [{"kind": "appearsBy", "selector": "#m2-item-bio", "slackSec": 0.6}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m2-old3", "sound": "SFX-draw", "gainDb": -14},
+            {"cue": "m2-hpc", "sound": "SFX-reveal", "gainDb": -13},
+            {"cue": "m2-bio", "sound": "SFX-hit", "gainDb": -11}
+          ]
+        },
+        {
+          "shotId": "S004",
+          "purpose": "单画布左甩切换至 AI 红线收紧：取消「只需通报」缓冲带，转为「涉及开发即禁止」",
+          "visualMethod": "VM-state-flip-redline",
+          "displayText": "涉及开发即禁止",
+          "startAnchor": {"token": 127, "edge": "start", "text": "更"},
+          "startFrame": 785,
+          "endFrameExclusive": 1085,
+          "scriptText": "更关键的是，AI领域拟重构为“超级智能系统”，取消了原本“只需通报”的中间缓冲带，基本变成“涉及开发即禁止”。",
+          "cues": [
+            {
+              "name": "m2-ai-in",
+              "frame": 785,
+              "anchor": {"token": 127, "edge": "start", "text": "更"},
+              "contact": "dense",
+              "verify": [{"kind": "appearsBy", "selector": "#m2-s4", "slackSec": 0.6}]
+            },
+            {
+              "name": "m2-super-ai",
+              "frame": 861,
+              "anchor": {"token": 139, "edge": "start", "text": "超"},
+              "labelText": "超级智能系统",
+              "verify": [{"kind": "holdsFor", "selector": "#m2-super-lbl", "minSec": 1.5, "revealSec": 0.65}]
+            },
+            {
+              "name": "m2-notify-cut",
+              "frame": 926,
+              "anchor": {"token": 150, "edge": "start", "text": "只"}
+            },
+            {
+              "name": "m2-ban-lbl",
+              "frame": 994,
+              "anchor": {"token": 162, "edge": "start", "text": "变"},
+              "labelText": "涉及开发即禁止",
+              "contact": "dense",
+              "verify": [{"kind": "holdsFor", "selector": "#m2-ban-lbl", "minSec": 1.6, "revealSec": 0.65}]
+            }
+          ],
+          "sfxCues": [
+            {"cue": "m2-ai-in", "sound": "SFX-whip", "gainDb": -14},
+            {"cue": "m2-notify-cut", "sound": "SFX-draw", "gainDb": -14},
+            {"cue": "m2-ban-lbl", "sound": "SFX-hit", "gainDb": -10}
+          ]
+        }
+      ]
+    }
+  ]
+}

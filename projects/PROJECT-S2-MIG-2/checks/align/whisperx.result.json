@@ -1,0 +1,30 @@
+{
+  "tool": "align_audio.whisperx",
+  "status": "needs-review",
+  "runId": "RUN-20261206-132014-4d74",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-2/checks/align/whisperx.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 0.9123,
+      "detail": "12 处转写差异，已以原脚本为准"
+    },
+    {
+      "name": "pause-agreement",
+      "state": "needs-review",
+      "value": 29.5,
+      "detail": "18 处标点停顿；最大边界误差（帧），容差 3 帧"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 203,
+    "tokens": 171,
+    "interpolated": 15,
+    "durationMs": 13416
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

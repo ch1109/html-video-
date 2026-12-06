@@ -1,0 +1,41 @@
+{
+  "tool": "audio_mix",
+  "status": "pass",
+  "runId": "RUN-20261206-132235-87e5",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-1/composition/assets/mix.wav"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "sr": "48000",
+        "ch": 2,
+        "dur": 42.5
+      },
+      "detail": null
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "lufs": -15.94,
+        "tp": -3.93
+      },
+      "detail": null
+    }
+  ],
+  "metrics": {
+    "durationSec": 42.5,
+    "targetSec": 42.5,
+    "sampleRate": 48000,
+    "channels": 2,
+    "sfxCount": 9,
+    "lufsAfter": -15.94,
+    "truePeakAfter": -3.93,
+    "durationMs": 1358
+  },
+  "nextAction": null
+}

@@ -1,0 +1,99 @@
+{
+  "assets": [
+    {
+      "id": "AST-s2-art",
+      "type": "code-svg",
+      "path": "composition/kit/art.js",
+      "sha256": "1280c509551e4fb41d8004d68c161ba352863c5a46c767d126ab5a7361eb0f85",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "STYLE-001 kit/art.js（SVG 程序图形）",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-grain",
+      "type": "image",
+      "path": "composition/kit/grain.png",
+      "sha256": "4c97f84f953db0650264bc01ed65b04b093d461ec7c713097e471ba645e6eea8",
+      "provider": "procedural",
+      "source": "self-generated",
+      "generator": "ffmpeg geq 随机灰度噪声 540×960",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-voice-tts",
+      "type": "audio",
+      "path": "inputs/voice-tts.wav",
+      "sha256": "9dc8f16d91512046c18d8ebf732d9e55069af24d3e0af502dab1cdba277be29d",
+      "provider": "local-tts",
+      "source": "macOS say -v Tingting -r 245 → tools/tts_preview.py（48 kHz 立体声，两遍 loudnorm I=-16:TP=-1.5）",
+      "license": "restricted",
+      "licenseNote": "系统 TTS 占位，仅预览，不作正式配音",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-m1-scale",
+      "type": "image",
+      "path": "assets/props/m1-scale.png",
+      "sha256": "c01529dfe861aa73bba8bff18d155cfd5845c72f965de9eb224bce8279e33e3e",
+      "provider": "antigravity-image-generator",
+      "prompt": "Minimalist industrial precision double-pan balance scale, brushed silver-gray stainless steel, pure white background, zero text or markings",
+      "purpose": "M1 S001 税率平衡隐喻主静物",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "AST-s2-m1-weights",
+      "type": "image",
+      "path": "assets/props/m1-weights.png",
+      "sha256": "f9e8adf1a0aca9e10c86fd5b709993ae2c1efe7a121f692b0efce8bda8bb7ff3",
+      "provider": "antigravity-image-generator",
+      "prompt": "Three minimalist cylindrical brushed silver-gray calibration weights on tiered metallic pedestal, pure white background, zero text",
+      "purpose": "M1 底部静物/三地量级校准物件",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-draw",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-draw.wav",
+      "sha256": "6f19d7764cba2eccb1e84d856f83752367e79bf057673235bdb3f92fe538a997",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-hit",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-hit.wav",
+      "sha256": "1dbc9ef85a21633a6c3c329902fee06d4c70de76f484af8f6127a5ed99e649ca",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-reveal",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-reveal.wav",
+      "sha256": "8c61d072129931bf86339ec7915163bcbbac955b19dda7a5e99459508149d495",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    },
+    {
+      "id": "SFX-whip",
+      "type": "sfx",
+      "path": "composition/assets/sfx/SFX-whip.wav",
+      "sha256": "a10147e91b27234ff40785d51f90b63759984740ed9f9d96e7d82be2d0b9189f",
+      "provider": "procedural",
+      "source": "procedural:tools/sfx_lib.py",
+      "license": "commercial-ok",
+      "status": "verified"
+    }
+  ]
+}

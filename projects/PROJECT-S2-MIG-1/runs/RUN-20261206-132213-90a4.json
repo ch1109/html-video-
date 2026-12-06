@@ -1,0 +1,45 @@
+{
+  "tool": "emit_timing",
+  "status": "fail",
+  "runId": "RUN-20261206-132213-90a4",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "CUE_ANCHOR_DRIFT",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue m1-scale 帧 15 ≠ token「搭」26",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "235–238 无镜头",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "465–468 无镜头",
+      "retryable": false,
+      "shotId": "S003"
+    },
+    {
+      "code": "SHOT_GAP",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "674–677 无镜头",
+      "retryable": false,
+      "shotId": "S004"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 1
+  },
+  "nextAction": "按时间戳修正 storyboard 帧区间/cue 后重试"
+}
