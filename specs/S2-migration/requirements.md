@@ -1,6 +1,6 @@
 # S2 风格迁移与演进验证 — 需求规格（requirements.md）
 
-> 状态：**draft（待用户确认）**｜阶段：S2｜依据：PRD §5.5–5.6、§6–8、§13、§18、§19（AT-03、AT-05、AT-24、AT-25、AT-26、AT-28、AT-29）；`style-genome.md`、`production-strategy.md`、`recipe-contract.md`、`qa-repair.md`、`golden-examples/README.md`；ADR-002
+> 状态：**已确认（2026-12-06）**｜阶段：S2｜依据：PRD §5.5–5.6、§6–8、§13、§18、§19（AT-03、AT-05、AT-24、AT-25、AT-26、AT-28、AT-29）；`style-genome.md`、`production-strategy.md`、`recipe-contract.md`、`qa-repair.md`、`golden-examples/README.md`；ADR-002
 > S2 的目标是验证候选 `STYLE-001@0.1.0` 面向全新内容的独立导演与迁移能力，并以同脚本 `faithful` vs `evolve` 真实动态对照验证审美改善；全部通过并获用户批准后，正式发布首个 **L5 风格 `STYLE-001@1.0.0`**。
 
 ## 1. 目标
@@ -15,11 +15,12 @@
 | 在范围内 | 不在范围内（延后至 S3–S5） |
 |---|---|
 | `LC-S1-10` 关键标签完整可读时长校验与 `LABEL_REPEATS_CAPTION` 告警（TDD） | 私有素材切片/语义检索（`media_ingest` / `media_search`）与本地 CLIP（S3/S5） |
-| 双版本对照工具 `tools/compare_variants.py` 与 `review_packet.py --mode compare` | Pexels 公共素材供应链适配器与外部 AI 生图/生视频适配器（S3/S5） |
-| 3 条 20–40 s 不同结构新脚本的 `faithful` 迁移实现（`PROJECT-S2-MIG-{1,2,3}`） | `studio.py` 完整生产子命令（`plan/assemble/render/resume/revise`）与依赖缓存（S3/S4） |
-| 至少 1 条新脚本的 `evolve` 演进候选实现（`PROJECT-S2-EVOLVE`）与动态对照 | 轻量静态 HTML 审核工作台、3–5 条真实业务脚本效率基线对照（S4） |
-| 干净上下文 Reviewer 复核（含双版本盲序对照） | 非口播时间驱动（音乐/动作/无声）、横屏/方屏、多 Scene 长片粗剪（S3） |
-| 抽离 3–5 个 `scenes/<SCN-id>/` 候选配方包（含边界测试）与 `golden-examples/` 首批索引 | 引入第 2 种差异显著的风格 `STYLE-002`（S5） |
+| 双版本对照工具 `tools/compare_variants.py` 与 `review_packet.py --mode compare` | Pexels 公共素材供应链适配器与外部视频生成适配器（S3/S5） |
+| 程序化合规音效库 `tools/sfx_lib.py`（`media/sfx/`）与帧级混音工具 `tools/audio_mix.py` | 完整 1203 全片长片自主出片、`studio.py` 全子命令与依赖缓存（S3/S4） |
+| 3 条政策合规向短脚本的 `faithful` 迁移实现（`PROJECT-S2-MIG-{1,2,3}`） | 轻量静态 HTML 审核工作台、3–5 条真实业务脚本效率基线对照（S4） |
+| 至少 1 条新脚本的 `evolve` 演进候选实现（`PROJECT-S2-EVOLVE`）与动态对照 | 非口播时间驱动（音乐/动作/无声）、横屏/方屏、多 Scene 长片粗剪（S3） |
+| 干净上下文 Reviewer 复核（含双版本盲序对照） | 引入第 2 种差异显著的风格 `STYLE-002`（S5） |
+| 抽离 3–5 个 `scenes/<SCN-id>/` 候选配方包（含边界测试）与 `golden-examples/` 首批索引 | — |
 | 经用户验收后发布 `styles/STYLE-001/versions/1.0.0/`（L5 `approved`，`rules.locked: true`）与 `ADR-003` | — |
 
 ## 3. 验收标准（EARS）
@@ -29,7 +30,7 @@
 - **R1.2（标签复读字幕检查）**：`emit_timing.py` 应增加标签与同期字幕逐字重合告警 `LABEL_REPEATS_CAPTION`（warning 级），同时按 S1 用户确认允许短头衔、派系名等短词例外（可配置豁免）。
 - **R1.3（双版本对照工具）**：系统应提供 `tools/compare_variants.py`，支持同一脚本两个候选工程（`--a` / `--b`）的并排视频、成对关键帧联系表、盲序映射（`--blind --seed` 生成隔离 `blind-key.json`）及节奏、静止中位数、事件密度、色调与标签可读时长的对照度量，抽取并复用 `compare_repro.py` 的共享媒体/度量逻辑。
 - **R1.4（盲序复核包）**：`review_packet.py --mode compare` 应生成仅包含匿名代号（版本 X / 版本 Y）与客观度量的盲序复核包，隔离 `blind-key.json` 与生成侧自我评分。
-- **R1.5（可选音频混音）**：若用户在 S2 启动时提供授权 BGM/SFX，系统应提供基于 FFmpeg 的合规混音与自动闪避（维持交付目标响度与真峰值 ≤ -1.0 dBTP）；否则保持纯口播交付，相关音轨混音项如实标为 `not-applicable`。
+- **R1.5（程序化音效库与帧级混音，必做项）**：系统应提供本地程序化合规音效库 `tools/sfx_lib.py`（生成 `media/sfx/SFX-*.wav` + `.meta.json`，`license: commercial-ok`，由 `sync_registry.py` 收录）与按帧混音工具 `tools/audio_mix.py`（支持 `sfxCues[]` 锚定 `cue` 或整数帧，FFmpeg 混音并跑两遍 EBU R128 `loudnorm` 保持 -16 LUFS / 真峰值 ≤ -1.5 dBTP；本阶段不强加 BGM 以保持口播清晰）。
 
 ### R2 三条不同结构的新脚本与独立导演（AT-03、AT-25）
 - **R2.1**：系统应准备 3 条 20–40 s 的全新中文短脚本，主题、受众与叙事结构相互区分，并与 REF-001 原片明显不同：
@@ -37,7 +38,7 @@
   - **M2（因果/流程演进型，覆盖 AT-05）**：至少包含 1 段「文件/条款展开高亮 → 提取关键数字 → 连续转化为分类展开」的跨镜头共享 DOM 连续演进 Scene；
   - **M3（观点对比/反直觉论证型）**：采用正反并列、概念隐喻或图谱定位完成观点翻转与总结。
 - **R2.2**：每条脚本须先做独立内容理解与导演简报（`storyboard.json` 标注 `genomeRefs` 与 `creativeRationale`），严禁复制 REF-001 逐镜顺序或硬塞人物卡/静物带等不适配元素。
-- **R2.3**：默认使用本地程序化 SVG/HTML 素材及 `tts-preview` 口播；若用户提供合法图片/截图或真实口播音频，应登记真实来源与授权并在对应脚本中实测（如 `GEN-012` 证据照片框或 `AT-06` 真实口播对齐）。
+- **R2.3**：配音继续使用 `tts-preview`；素材可使用 Codex、Antigravity（`image-generator`）或 Flow 生成**抽象隐喻物件与质感素材**（遵循 `GEN-004`/`GEN-009` 灰度金属风，不在生成图内嵌精确文字、数字或 Logo，统一由 HTML/CSS 叠加；严禁生成假真实官方证据，政策文件一律用程序化 HTML/SVG 示意卡片表达；所有生成素材须在项目 `assets/assets.json` 记录 `provider`、`prompt`、`sha256`、`license`、`purpose`）。
 
 ### R3 忠实迁移实现（`faithful`，AT-03、AT-05）
 - **R3.1**：3 条脚本的 `faithful` 实现（`PROJECT-S2-MIG-{1,2,3}`）应统一通过 `tokensPath` 引用 `styles/STYLE-001/candidates/0.1.0/tokens.json`，保留 S1 确认的风格身份与核心语法（`GEN-001~010` 中适用项）。
@@ -66,15 +67,13 @@
 - **R8.2（L5 发布门禁）**：仅当用户实际观看并认可 3/3 迁移样片与风格稳定性后，创建不可变 **`styles/STYLE-001/versions/1.0.0/`**（`status: "approved"`、`rules.locked: true`，含完整 `design.md`、`tokens.json`、`tokens.css`、`tokens.evidence.json`、`kit/` 与批准样片引用），保留 `candidates/0.1.0/` 供历史项目追溯，并运行 `sync_registry.py` 更新索引。
 - **R8.3（决策归档）**：编写 `system/decisions/ADR-003-s2-migration.md`，更新 `quality/LESSONS.md`（若 `LC-S1-10` 经回归验证则晋升为 `BP-031`）、`README.md` 与 `.claude/PROJECT.md`，并请用户确认是否进入 S3。
 
-## 4. 待用户确认事项（启动 S2 前）
+## 4. 用户确认结果（2026-12-06）
 
-以下 3 项均已预设**默认推荐选项**，你只需确认采用默认或指定偏好即可启动 S2-T1：
-1. **三条测试脚本来源**：
-   - **默认推荐**：由系统起草 M1（数据/比例对比）、M2（政策/流程 AT-05 连续 Scene）、M3（观点对比/反直觉论证）三条全新短脚本并提交你审阅后执行；
-   - 可选：由你提供 3 个指定主题或现成脚本。
-2. **配音方式**：
-   - **默认推荐**：继续使用 `tts-preview`（快速、确定、零外部依赖，聚焦迁移语法与动态对照验证）；
-   - 可选：由你提供真实人声口播音频（可顺带提前实测 AT-06 真人音画对齐）。
-3. **素材与音频配置**：
-   - **默认推荐**：纯本地程序化 SVG/HTML 素材 + 纯口播（不引入外部图库或配乐）；
-   - 可选：由你提供合法图片/截图素材（顺带实测 `GEN-012` 证据照片框）及授权 BGM/SFX（顺带实测混音与自动闪避）。
+1. **脚本方向与全稿归档**：3 条迁移脚本全部聚焦跨境出海政策合规（万企帮业务线）。用户提供的完整原稿已逐字归档至 `specs/S2-migration/scripts/1203-oisp-full.txt`（保留用于 S2 核心段截取及 S3 完整长片出片）；三条短脚本草案分别为：
+   - **M1**：`specs/S2-migration/scripts/m1-crossborder-tax.txt`（香港/新加坡/迪拜税制与实质门槛数据对比，约 35–40 s）；
+   - **M2**：`specs/S2-migration/scripts/m2-oisp-part851-core.txt`（逐字取自 1203 原稿核心法规 Part 850→851 与五类技术扩围段，约 45 s，直接覆盖 AT-05）；
+   - **M3**：`specs/S2-migration/scripts/m3-offshore-myths.txt`（开曼/新加坡/香港注册地避险误区、50% 穿透与投委会隔离图谱，约 40–45 s，同时作为 `evolve` 演进对照标的）。
+   - 启动 T2–T4 制作前，将三条草案正本提交用户做一次快速确认（重点确认 M2 采用 45 s 核心段即可，还是全稿分段）。
+2. **配音方式**：继续使用 `tts-preview`（用户 2026-12-06 确认）。
+3. **素材策略**：用户授权在 S2 使用 Codex / Antigravity（`image-generator`）/ Flow 生成**抽象隐喻物件与质感素材**（灰度金属风，无内嵌文字/Logo，严禁生成假真实官方证据；所有生成产物登记 `provider / prompt / sha256 / license`）。
+4. **音频策略**：先行建设本地程序化合规商务音效库（`SFX-whip`、`SFX-reveal`、`SFX-hit`、`SFX-draw`）与按帧混音工具，并在 S2 成片中实测按帧触发音效（暂不加 BGM）。

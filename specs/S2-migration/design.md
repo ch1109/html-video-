@@ -1,6 +1,6 @@
 # S2 风格迁移与演进验证 — 技术设计（design.md）
 
-> 状态：**draft（待用户确认）**｜对应 `requirements.md` R1–R8
+> 状态：**已确认（2026-12-06）**｜对应 `requirements.md` R1–R8
 
 ## 1. 流程总览
 
@@ -8,8 +8,9 @@
 STYLE-001@0.1.0（S1 候选，L2/L3）
   ├─▶ T1 工具补强（TDD）
   │     ├─ emit_timing.py 扩展：LC-S1-10 可读时长（LABEL_HOLD_TOO_SHORT）+ 复读告警（LABEL_REPEATS_CAPTION）
-  │     ├─ tools/compare_variants.py（复用共享对比模块）：双版本并排/盲序对照 + 度量
-  │     └─ review_packet.py --mode compare：盲序复核包
+  │     ├─ tools/_compare.py + tools/compare_variants.py：双版本并排/盲序对照 + 度量
+  │     ├─ review_packet.py --mode compare：盲序复核包
+  │     └─ tools/sfx_lib.py + tools/audio_mix.py：程序化合规音效库 + 帧级混音（-16 LUFS）
   ├─▶ T2/T3 三条新脚本独立导演与忠实迁移（faithful）
   │     ├─ PROJECT-S2-MIG-1（M1 数据/比例对比）
   │     ├─ PROJECT-S2-MIG-2（M2 因果/流程，覆盖 AT-05 文件高亮→提取数字→展开分类）
@@ -30,7 +31,9 @@ tools/
   compare_variants.py        # 新增：同脚本两候选的并排/盲序对照工具
   emit_timing.py             # 扩展：LC-S1-10 可读时长校验与 LABEL_REPEATS_CAPTION
   review_packet.py           # 扩展：--mode compare 盲序复核包
-  audio_mix.py               # 条件新增（仅用户提供授权 BGM/SFX 时实现）
+  sfx_lib.py                 # 新增：生成克制商务解说音效库（48 kHz 立体声 WAV + .meta.json）
+  audio_mix.py               # 新增：按 sfxCues[] 帧级混音 + 两遍 loudnorm（-16 LUFS）
+media/sfx/                   # T1.4 生成：SFX-*.meta.json 入库；*.wav 由 .gitignore 忽略不入库
 scenes/                      # T6 创建：首批 3–5 个标准化配方包（sync_registry 扫描 scenes/*/manifest.json）
   SCN-person-card/
   SCN-keyword-label/
@@ -60,7 +63,7 @@ styles/STYLE-001/
      - `untilCue`（可选）：指向同 Scene/后继 Shot 中令该元素退场或清场的 cue `id`；也可显式提供 `untilFrame`（整数帧）。
      - 计算可见窗口：`holdFrames = untilFrame - cue["frame"]`，`holdSec = holdFrames / fps`。若 `untilCue` 缺失则默认算到所属 Shot 的 `endFrameExclusive`（或项目末帧）。
      - 校验规则：当 `holdSec < minSec`（缺省 `1.0`）时，写入阻断级 issue `LABEL_HOLD_TOO_SHORT`，写明 `shotId`、`cueId`、实际在屏秒数与最小要求秒数，阻止生成 `timing.js` 与推进 `planned`。
-   - `build_motion(sb)` 同步为 `holdsFor` 生成起止双时刻断言（或附加 `appearsBy` + 退场前稳态时刻 `holdUntilSec` 检查点），供 `hf_check` 验证整个可读窗口内元素真实存在。
+   - 说明：HyperFrames 0.10.15 `*.motion.json` 原生仅支持 `appearsBy / before / staysInFrame / keepsMoving` 四类断言，因此 `holdsFor` 的可读时长阻断校验在 `emit_timing.validate()` 中执行；`build_motion(sb)` 对 `holdsFor` 仅写入 HyperFrames 原生支持的 `appearsBy` 断言，并在 `timing.js` 导出 `labelHolds` 供 `compare_variants` 统计。
 2. **标签复读字幕检测（`LABEL_REPEATS_CAPTION`）**：
    - 若 `cue` 声明 `displayText`（或 `labelText`）与同一时间窗内 `subtitle` / `captions` 文本完全相同（去除标点空白后）：
      - 若字符数 `<= 5` 或命中 `storyboard.json` / `tokens.json` 配置的豁免类别（如人名、头衔、派系名等短词锚点），不报错或记为 `exempt`；
@@ -79,6 +82,17 @@ styles/STYLE-001/
   - 仅复制/链接 `blind-pairs.png`（若未开启盲序则 `pairs.png`）、X/Y 各自联系表、`compare-metrics.md`（剔除模型自评结论与 `innovationHypothesis`、`creativeRationale`）、`STYLE-001` `design.md` 摘要；
   - 严禁把 `blind-key.json` 放入复核包目录，确保独立 Reviewer 真正在盲序条件下做出结构化判断。
 
+### 3.4 程序化音效库与帧级混音（R1.5）
+1. **`tools/sfx_lib.py`**：使用 Python 标准库（固定随机种子，48 kHz 立体声 16-bit PCM，峰值归一化至约 -6 dBFS 并带平滑淡入淡出）生成 4 个商务解说克制音效：
+   - `SFX-whip`（约 0.34 s，翻页气流转场，配 `GEN-007`）
+   - `SFX-reveal`（约 0.16 s，标签清脆点击，配 `GEN-002`）
+   - `SFX-hit`（约 0.32 s，低频下潜落点，配关键数字/红线）
+   - `SFX-draw`（约 0.45 s，路径生长轻扫，配 `GEN-006`）
+   - 同步输出 `media/sfx/SFX-*.meta.json`（含 `id / type="sfx" / path / license="commercial-ok" / source / sha256 / tags / meta`），`.wav` 被 `.gitignore` 忽略不入库，`.meta.json` 入库并由 `sync_registry.py` 收录到 `media/catalog.json`。
+2. **`tools/audio_mix.py`**：
+   - `resolve_sfx_cues(sb, sfx_dir)` 解析 `scene.sfxCues` / `shot.sfxCues`（支持直接 `frame` 或 `cue` + `offsetFrames`，缺失文件报 `SFX_MISSING`，无效 cue 报 `SFX_CUE_INVALID`）；
+   - `mix_audio(...)` 复用 `tts_preview.py` 的两遍 EBU R128 `loudnorm`（`I=-16 / TP=-1.5 / LRA=11`）与 `adelay / amix` 滤镜链，将口播与多路音效混为 48 kHz 立体声 WAV（默认输出 `composition/assets/mix.wav`），并用 `ffprobe` 核验规格与总长。
+
 ## 4. 三条迁移脚本与演进实验设计（R2–R4）
 
 | 代号 | 信息结构与主题示例 | 核心基因调用 | 连续 Scene / 差异化构图 |
@@ -87,7 +101,12 @@ styles/STYLE-001/
 | **M2**（`PROJECT-S2-MIG-2`） | **因果与流程演进型（覆盖 AT-05）**：政策/规则文件高亮 → 提取关键数字「5」→ 数字位移转为五类主体逐项展开（30–40 s） | `GEN-001/002/006/007/008/012` | **共享 DOM 连续 Scene（AT-05）**：文件卡片 → 高亮条 → 数字「5」缩放位移成列表锚点 → 路径线逐项生长展开 |
 | **M3**（`PROJECT-S2-MIG-3`） | **观点对比与反直觉论证型**：表象误区 vs 深层机制，含图谱/结构定位与转折结论（30–40 s） | `GEN-001/002/003/005/006/007/010` | **图谱定位 + 并列分屏对照**：先立双柱并列对比破除误区，再切入局部网络/人物关联得出结论 |
 
-> 注：以上为主题结构骨架，具体文案将在 T2.1 写明并确认后对齐；3 条脚本在开场方式、主视觉隐喻、构图重心和节奏分布上须各自独立设计，禁止套用同一分镜模板。
+> 注：三份政策脚本草案分别归档于 `specs/S2-migration/scripts/m1-crossborder-tax.txt`、`m2-oisp-part851-core.txt`、`m3-offshore-myths.txt`（全文母本 `1203-oisp-full.txt`）；具体开工前由用户确认正本后再做 TTS 对齐与分镜。3 条脚本在开场方式、主视觉隐喻、构图重心和节奏分布上各自独立设计，禁止套用同一分镜模板。
+
+### 4.1 AI 生成隐喻素材的边界与登记规范（R2.3）
+- **生成范围**：允许使用 Codex、Antigravity（`image-generator`）或 Flow 生成抽象隐喻物件与质感底图（遵循 `GEN-004`/`GEN-009` 灰度金属风与冷灰主调）；
+- **红线禁止**：严禁以生成图冒充真实政策官方文件或真实新闻/人物证据（AP-010），政策文件一律用程序化 HTML/SVG 示意卡片表达；提示词中禁止内嵌精确文字、数字或 Logo，文字层统一由 HTML/CSS 叠加；
+- **可追溯登记**：每个生成资产在项目 `assets/assets.json` 必须记录 `id`、`path`、`sha256`、`provider`（`antigravity-image` / `flow` / `codex-svg`）、`prompt`、`license: "commercial-ok"` 与 `purpose`。
 
 - **`evolve` 演进实验（`PROJECT-S2-EVOLVE`，覆盖 AT-26 / AT-28）**：
   - 选定 M3（或含图谱/复杂视觉表达的一条）在同一脚本、同一口播音频下构造 `evolve` 版本：

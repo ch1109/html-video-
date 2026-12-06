@@ -1,15 +1,15 @@
 # S2 风格迁移与演进验证 — 任务清单（tasks.md）
 
-> 状态：**draft（待用户确认）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求
+> 状态：**已确认（2026-12-06）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求
 
 ## T0 启动确认
-- [ ] T0.1 用户审阅并确认 `specs/S2-migration/{requirements,design,tasks}.md` 草案，拍板 `requirements.md` §4 的 3 个启动选项（脚本来源、配音方式、素材/BGM）
+- [x] T0.1 用户审阅并确认启动 S2（2026-12-06 决定：政策类主题、继续使用 `tts-preview`、授权 Codex/Antigravity/Flow 生成隐喻素材、先行制作适配音效）；三条政策脚本草案已归档至 `specs/S2-migration/scripts/` 待确认正文
 
 ## T1 工具补强（TDD，R1）
 - [ ] T1.1 `emit_timing.py` 扩展及单测：`cue.verify` 支持 `holdsFor`（`LABEL_HOLD_TOO_SHORT`，默认 ≥ 1.0 s）与 `LABEL_REPEATS_CAPTION`（warning + 短词豁免）；验证全套历史单测仍绿
 - [ ] T1.2 抽取 `tools/_compare.py` 共享对比辅助，并新增 `tools/compare_variants.py` 及单测（并排视频、成对帧、`--blind --seed` 确定性盲序与 `blind-key.json`、节奏/色调/可读时长汇总）
 - [ ] T1.3 扩展 `tools/review_packet.py --mode compare` 及单测（盲序复核包隔离 `blind-key.json` 与自评）
-- [ ] T1.4（条件项）若用户启动时提供授权 BGM/SFX，则新增 `tools/audio_mix.py` 及单测（FFmpeg 混音 + 自动闪避，维持目标响度）；否则跳过并标 `not-applicable`
+- [ ] T1.4 程序化音效库 `tools/sfx_lib.py`（`media/sfx/SFX-*.wav` + `.meta.json`）与帧级混音工具 `tools/audio_mix.py` 及单测；运行 `sync_registry.py` 收录音效资产
 - 验证：`.venv/bin/pytest -q` 全绿；`S0`/`S1` 历史单测零回归
 
 ## T2 三条迁移脚本与独立导演（R2）
