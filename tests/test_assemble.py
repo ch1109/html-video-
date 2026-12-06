@@ -148,3 +148,57 @@ def test_assemble_skips_untouched_scene_cache_on_partial_invalidation(tmp_path):
     after_cache = _cache.load_cache(p)["steps"]
     assert after_cache["scene:SC01"]["updatedAt"] == before_cache["scene:SC01"]["updatedAt"]
     assert "改后" in (p / "composition/params/SC02.js").read_text(encoding="utf-8")
+
+
+def test_assemble_scopes_multi_instance_recipes_and_generates_captions_without_lint_errors(tmp_path):
+    from tools.compile_tokens import lint as lint_tokens, load_tokens
+
+    p = tmp_path / "PROJECT-MULTI"
+    (p / "plan").mkdir(parents=True)
+    (p / "assets").mkdir(parents=True)
+    (p / "composition").mkdir(parents=True)
+    tok_rel = "styles/STYLE-002/versions/1.0.0/tokens.json"
+    (p / "project.json").write_text(json.dumps({
+        "projectId": "PROJECT-MULTI",
+        "commercial": False,
+        "tokensPath": tok_rel,
+        "timingDriver": "speech",
+        "delivery": {"width": 1080, "height": 1920, "fps": 30},
+    }), encoding="utf-8")
+    (p / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+    (p / "composition/timing.js").write_text(
+        'window.TIMING = {"fps": 30, "captions": [{"startFrame": 0, "endFrameExclusive": 60, "text": "穿透合规测试字幕"}]};\n',
+        encoding="utf-8",
+    )
+    (p / "plan/storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [
+            {
+                "sceneId": "SC01",
+                "recipeRef": "SCN-lightbox-dossier@0.1.0",
+                "params": {"caseCode": "CASE 01", "headline": "首屏归档", "highlightMetric": "85%", "subnote": "实质生产链路初步核验条款一", "holdSec": 1.2},
+                "shots": [{"shotId": "S1", "startFrame": 0, "endFrameExclusive": 90}],
+            },
+            {
+                "sceneId": "SC02",
+                "recipeRef": "SCN-lightbox-dossier@0.1.0",
+                "params": {"caseCode": "CASE 02", "headline": "末屏复核", "highlightMetric": "00", "subnote": "原产地穿透复核裁决说明", "holdSec": 1.2},
+                "shots": [{"shotId": "S2", "startFrame": 90, "endFrameExclusive": 180}],
+            },
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+
+    res = assemble.assemble_project(p, root=ROOT)
+    assert res.final_status() == "pass"
+
+    h1 = (p / "composition/compositions/SC01.html").read_text(encoding="utf-8")
+    h2 = (p / "composition/compositions/SC02.html").read_text(encoding="utf-8")
+    assert 'id="sc01-scn-ld-code"' in h1 and 'id="sc02-scn-ld-code"' in h2
+    assert 'window.__timelines[\'SC01\']' in h1 and 'window.__timelines[\'SC02\']' in h2
+
+    idx_html = (p / "composition/index.html").read_text(encoding="utf-8")
+    assert 'id="captions"' in idx_html and 'class="clip"' in idx_html
+    assert (p / "composition/compositions/captions.html").is_file()
+
+    tok_res = lint_tokens(load_tokens(ROOT / tok_rel), p / "composition")
+    assert tok_res.final_status() == "pass", tok_res.issues

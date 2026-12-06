@@ -1,0 +1,34 @@
+{
+  "id": "SCN-lightbox-broll",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["broll", "hybrid", "lightbox", "evidence", "safe-zone", "holdsFor"],
+  "compatibleStyles": ["STYLE-002@1.0.0", "STYLE-002@0.1.0"],
+  "aspectRatios": ["9:16", "16:9"],
+  "durationFrames": {"min": 90, "max": 360, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["exhibitLabel", "fieldBadge", "calloutText", "holdSec"],
+    "properties": {
+      "exhibitLabel": {"type": "string", "minLength": 2, "maxLength": 26},
+      "fieldBadge": {"type": "string", "minLength": 2, "maxLength": 18},
+      "calloutText": {"type": "string", "minLength": 2, "maxLength": 26},
+      "mediaSrc": {"type": "string", "maxLength": 200},
+      "framePrefix": {"type": "string", "maxLength": 160},
+      "frameStart": {"type": "integer", "minimum": 1, "maximum": 900},
+      "frameEnd": {"type": "integer", "minimum": 1, "maximum": 900},
+      "holdSec": {"type": "number", "minimum": 1.0, "maximum": 8.0}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-lbr-beam", "scn-lbr-callout"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S3-FULL-OISP/previews/v003-grid.png"
+}

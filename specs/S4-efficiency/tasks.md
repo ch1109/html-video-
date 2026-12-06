@@ -12,9 +12,9 @@
 - [x] 验证：`.venv/bin/pytest tests/test_benchmark_s4.py tests/test_workbench.py -q`（8 passed）与 `.venv/bin/python scripts/min_regression.py`（6/6 ok）全绿
 
 ## T2 高频暗房配方补齐与多 Scene 参数化装配打通（R2 / AT-16/17/19）
-- [ ] T2.1 基于 `STYLE-002@1.0.0` 新建 `scenes/SCN-lightbox-steps/` 与 `scenes/SCN-lightbox-broll/`，扩展 `tests/test_recipes_and_examples.py` 并通过 `validate_recipes.py --check-hf` 与 `sync_registry.py`
-- [ ] T2.2 升级 `tools/assemble.py` 支持多 Scene HyperFrames 命名空间隔离装配、本地字体/GSAP/音频部署与纯 Token 字幕轨生成，新增 `tests/test_assemble.py` 多幕装配单测
-- [ ] 验证：全部 11 个配方 22/22 边界 `ok: true`、`.venv/bin/pytest --tb=short` 全绿
+- [x] T2.1 基于 `STYLE-002@1.0.0` 新建 `scenes/SCN-lightbox-steps/` 与 `scenes/SCN-lightbox-broll/`，扩展 `tests/test_recipes_and_examples.py` 并通过 `validate_recipes.py --check-hf` 与 `sync_registry.py`
+- [x] T2.2 升级 `tools/assemble.py` 支持多 Scene HyperFrames 命名空间隔离装配、本地字体/GSAP/音频部署与纯 Token 字幕轨生成，新增 `tests/test_assemble.py` 多幕装配单测
+- [x] 验证：11 个 S1–S4 配方 22/22 边界 `ok: true`（另 1 个并发目录 `SCN-optics-telemetry` 不在 T2 修改范围内）、`min_regression.py` 6/6 ok、`.venv/bin/pytest --tb=short` 241 passed
 
 ## T3 三条异构新业务脚本复用成片与局部修订实测（R2/R3/R5，AT-08/16/17/19/21/23/28）
 - [ ] T3.1 自主生产 `PROJECT-S4-A`（数据比例比对 · 纯配方 `faithful`，真实跑通 `totalRecipeShots > 0`）

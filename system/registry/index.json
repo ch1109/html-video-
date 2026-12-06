@@ -112,6 +112,21 @@
       "previewRef": "projects/PROJECT-M1-DIRECTOR/previews/v002-grid.png"
     },
     {
+      "ref": "SCN-lightbox-broll@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-lightbox-broll",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "broll",
+        "hybrid",
+        "lightbox",
+        "evidence",
+        "safe-zone",
+        "holdsFor"
+      ],
+      "previewRef": "projects/PROJECT-S3-FULL-OISP/previews/v003-grid.png"
+    },
+    {
       "ref": "SCN-lightbox-dossier@0.1.0",
       "status": "validated",
       "path": "scenes/SCN-lightbox-dossier",
@@ -127,6 +142,21 @@
       "previewRef": "projects/PROJECT-M3-DIRECTOR/previews/v002-grid.png"
     },
     {
+      "ref": "SCN-lightbox-steps@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-lightbox-steps",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "steps",
+        "workflow",
+        "checklist",
+        "lightbox",
+        "crimson-rail",
+        "holdsFor"
+      ],
+      "previewRef": "projects/PROJECT-M2-DIRECTOR/previews/v002-grid.png"
+    },
+    {
       "ref": "SCN-metaphor-meter@0.1.0",
       "status": "validated",
       "path": "scenes/SCN-metaphor-meter",
@@ -138,6 +168,21 @@
         "gen004"
       ],
       "previewRef": "projects/PROJECT-S2-MIG-1/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-optics-telemetry@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-optics-telemetry",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "optics",
+        "telemetry",
+        "vernier",
+        "16x9",
+        "instrument",
+        "music-driven"
+      ],
+      "previewRef": "projects/PROJECT-S3-VISUAL-16X9/previews/contact-sheet.png"
     },
     {
       "ref": "SCN-person-card@0.1.0",

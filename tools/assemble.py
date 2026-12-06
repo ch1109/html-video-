@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -26,6 +27,71 @@ from tools.compile_tokens import build as build_tokens  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 VALID_DISPLAY_MODES = {"talk", "talk-text", "talk-media", "broll", "evidence", "motion"}
 VALID_AUDIO_POLICIES = {"mute", "keep", "mix"}
+
+
+def _find_gsap_js(root_p: Path) -> Path | None:
+    """定位本地可用的离线 GSAP 运行时脚本。"""
+    for cand in (
+        root_p / "node_modules" / "gsap" / "dist" / "gsap.min.js",
+        root_p / "projects" / "PROJECT-S0-SMOKE" / "composition" / "assets" / "vendor" / "gsap-3.15.0.min.js",
+        root_p / "projects" / "PROJECT-S2-MIG-1" / "composition" / "assets" / "vendor" / "gsap-3.15.0.min.js",
+    ):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _scope_recipe_html(html: str, sc_id: str, width: int, height: int) -> str:
+    """为同一项目内多 Scene 复用的配方 HTML 隔离 DOM ID 与 timeline 作用域，不改动配方源码。"""
+    prefix = sc_id.lower()
+    inner_id = f"{prefix}-sc"
+    out = html
+    out = re.sub(r'data-composition-id=["\']sc01["\']', f'data-composition-id="{sc_id}"', out)
+    out = re.sub(r'data-width=["\']\d+["\']', f'data-width="{width}"', out)
+    out = re.sub(r'data-height=["\']\d+["\']', f'data-height="{height}"', out)
+    out = re.sub(r'id=(["\'])sc01\1', f'id="{inner_id}"', out)
+    out = re.sub(r'#sc01\b', f'#{inner_id}', out)
+    out = re.sub(r'getElementById\((["\'])sc01\1\)', f'getElementById("{inner_id}")', out)
+    out = re.sub(r'window\.__timelines\[(["\'])sc01\1\]', f'window.__timelines[{sc_id!r}]', out)
+    out = out.replace("|| \"sc01\"", f"|| {sc_id!r}").replace("|| 'sc01'", f"|| {sc_id!r}")
+    out = out.replace('if (cid !== "sc01")', f"if (cid !== {sc_id!r})")
+    # 兼容仅读取全局 window.RECIPE_PARAMS 的旧版单场景配方
+    if "raw[cid]" not in out and "window.RECIPE_PARAMS" in out:
+        out = out.replace(
+            "window.RECIPE_PARAMS || {}",
+            f"((window.RECIPE_PARAMS && window.RECIPE_PARAMS[{sc_id!r}]) || window.RECIPE_PARAMS || {{}})",
+        )
+    out = re.sub(r'(?<=id=["\'])(scn-[A-Za-z0-9_-]+)', rf'{prefix}-\1', out)
+    out = re.sub(r'#(scn-[A-Za-z0-9_-]+)', rf'#{prefix}-\1', out)
+    out = re.sub(r'(?<=getElementById\(["\'])(scn-[A-Za-z0-9_-]+)', rf'{prefix}-\1', out)
+    return out
+
+
+def _sync_scene_media_assets(item: dict[str, Any], proj_p: Path, root_p: Path, comp: Path) -> None:
+    """将配方参数引用的相对素材文件或帧序列目录同步进 composition/，确保 HyperFrames 离线可访问。"""
+    params = item.get("params") or {}
+    for key in ("mediaAsset", "mediaSrc"):
+        val = params.get(key)
+        if isinstance(val, str) and val.strip():
+            rel = Path(val.strip())
+            cand = proj_p / rel if (proj_p / rel).is_file() else (root_p / rel)
+            if cand.is_file():
+                dst = comp / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if not dst.exists() or cand.stat().st_mtime > dst.stat().st_mtime:
+                    shutil.copy2(cand, dst)
+    frame_prefix = params.get("framePrefix")
+    if isinstance(frame_prefix, str) and frame_prefix.strip():
+        rel_dir = Path(frame_prefix.strip()).parent
+        src_dir = proj_p / rel_dir if (proj_p / rel_dir).is_dir() else (root_p / rel_dir)
+        if src_dir.is_dir() and rel_dir != Path("."):
+            dst_dir = comp / rel_dir
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for f in src_dir.iterdir():
+                if f.is_file():
+                    dst_f = dst_dir / f.name
+                    if not dst_f.exists() or f.stat().st_mtime > dst_f.stat().st_mtime:
+                        shutil.copy2(f, dst_f)
 
 
 def _aspect_label(width: int, height: int) -> str:
@@ -238,10 +304,22 @@ def assemble_project(
 
     comp_sub = comp / "compositions"
     params_dir = comp / "params"
+    vendor_dir = comp / "assets" / "vendor"
     comp_sub.mkdir(parents=True, exist_ok=True)
     params_dir.mkdir(parents=True, exist_ok=True)
+    vendor_dir.mkdir(parents=True, exist_ok=True)
+
+    gsap_src = _find_gsap_js(root_p)
+    has_gsap = gsap_src is not None
+    if has_gsap:
+        shutil.copy2(gsap_src, vendor_dir / "gsap-3.15.0.min.js")
+
+    # 挂载项目级与全局私有媒体相对访问入口（mediaAsset / mediaSrc / framePrefix）
+    for item in staged_scenes:
+        _sync_scene_media_assets(item, proj_p, root_p, comp)
 
     scene_divs: list[str] = []
+    param_scripts: list[str] = []
     for idx, item in enumerate(staged_scenes, start=1):
         sc_id = item["sceneId"]
         target_html = comp_sub / f"{sc_id}.html"
@@ -255,38 +333,146 @@ def assemble_project(
         sc_hash = _cache.step_input_hash(
             files=[src_for_hash] if src_for_hash is not None else [],
             params=item["params"],
-            extras={"recipeId": item["recipeId"], "durSec": item["durSec"], "width": width, "height": height},
+            extras={"recipeId": item["recipeId"], "durSec": item["durSec"], "width": width, "height": height, "scope": 2},
         )
         hit, _ = _cache.is_hit(proj_p, f"scene:{sc_id}", sc_hash)
         if not hit:
             if item["recipeId"] is not None and item["entrySrc"] is not None:
-                shutil.copy2(item["entrySrc"], target_html)
+                scoped_html = _scope_recipe_html(
+                    item["entrySrc"].read_text(encoding="utf-8"), sc_id, width, height
+                )
+                target_html.write_text(scoped_html, encoding="utf-8")
             pfile.write_text(
                 f"window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {{}}, {{{sc_id!r}: {json.dumps(item['params'], ensure_ascii=False)}}});\n",
                 encoding="utf-8",
             )
             _cache.record_step(proj_p, f"scene:{sc_id}", sc_hash, [target_html, pfile])
+        if pfile.is_file():
+            param_scripts.append(f'    <script src="params/{sc_id}.js"></script>')
         scene_divs.append(
-            f'      <div id="{sc_id}" data-composition-id="{sc_id}" data-composition-src="compositions/{sc_id}.html" '
+            f'      <div id="{sc_id}" class="clip" data-composition-id="{sc_id}" data-composition-src="compositions/{sc_id}.html" '
             f'data-start="{item["startSec"]}" data-duration="{item["durSec"]}" data-track-index="{idx}" '
             f'data-width="{width}" data-height="{height}"></div>'
         )
 
+    next_track = len(staged_scenes) + 1
+    # 口播/字幕存在时生成轻量电影式渐变托底字幕子合成
+    timing_js = comp / "timing.js"
+    has_captions = False
+    if timing_js.is_file() and sb.get("timingDriver", proj.get("timingDriver", "speech")) == "speech":
+        t_txt = timing_js.read_text(encoding="utf-8", errors="ignore")
+        if '"captions"' in t_txt and '"text"' in t_txt:
+            has_captions = True
+            cap_html = comp_sub / "captions.html"
+            cap_html.write_text(
+                f"""<template>
+  <style>
+    #captions {{ position: absolute; inset: 0; pointer-events: none; }}
+    .asm-cap-wrap {{
+      position: absolute;
+      left: var(--caption-left, var(--safe-left));
+      right: var(--caption-right, var(--safe-right));
+      top: var(--caption-top, 1460px);
+      height: calc(var(--caption-bottom, 1690px) - var(--caption-top, 1460px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .asm-cap-line {{
+      position: absolute;
+      max-width: 100%;
+      padding: 12px 26px;
+      border-radius: 6px;
+      background: var(--bg-color);
+      color: var(--el-caption-text, var(--color-ivory, var(--color-ink)));
+      font-family: var(--font-sans);
+      font-size: var(--el-caption-font-size, var(--fs-min));
+      font-weight: 400;
+      line-height: var(--lh-normal, 1.38);
+      text-align: center;
+      white-space: pre-wrap;
+      visibility: hidden;
+    }}
+  </style>
+  <div id="captions" data-composition-id="captions" data-width="{width}" data-height="{height}">
+    <div id="asm-captions-band" class="asm-cap-wrap"></div>
+  </div>
+  <script>
+    (function () {{
+      const T = window.TIMING || {{}};
+      const caps = T.captions || [];
+      const fps = Number(T.fps || 30);
+      const band = document.getElementById("asm-captions-band");
+      const tl = gsap.timeline({{ paused: true }});
+      caps.forEach((g, i) => {{
+        const el = document.createElement("div");
+        el.className = "asm-cap-line";
+        el.id = "asm-cap-" + i;
+        el.textContent = g.text;
+        band.appendChild(el);
+        tl.set(el, {{ visibility: "visible" }}, g.startFrame / fps);
+        tl.set(el, {{ visibility: "hidden" }}, g.endFrameExclusive / fps);
+      }});
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["captions"] = tl;
+    }})();
+  </script>
+</template>
+""",
+                encoding="utf-8",
+            )
+            scene_divs.append(
+                f'      <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" '
+                f'data-start="0" data-duration="{dur_sec}" data-track-index="{next_track}" data-track-kind="captions" '
+                f'data-width="{width}" data-height="{height}"></div>'
+            )
+            next_track += 1
+
+    # 检测音轨（优先 composition/assets/mix.wav，其次 inputs/voice*.wav 或 assets/audio/*.wav）
+    audio_tag = ""
+    for acand in (
+        comp / "assets" / "mix.wav",
+        proj_p / "assets" / "audio" / "mix.wav",
+        proj_p / "inputs" / "voice-tts.wav",
+        proj_p / "inputs" / "voice.wav",
+    ):
+        if acand.is_file():
+            dst_audio = comp / "assets" / acand.name
+            dst_audio.parent.mkdir(parents=True, exist_ok=True)
+            if acand.resolve() != dst_audio.resolve():
+                shutil.copy2(acand, dst_audio)
+            audio_tag = f'\n      <audio id="mix" src="assets/{acand.name}" data-start="0" data-track-index="{next_track}"></audio>'
+            break
+
+    gsap_tag = '\n    <script src="assets/vendor/gsap-3.15.0.min.js"></script>' if has_gsap else ""
+    tokens_js_tag = '\n    <script src="tokens.js"></script>' if (comp / "tokens.js").is_file() else ""
+    params_block = ("\n" + "\n".join(param_scripts)) if param_scripts else ""
+
     index_html = comp / "index.html"
-    divs_joined = "\n".join(scene_divs)
+    divs_joined = "\n".join(scene_divs) + audio_tag
     index_html.write_text(
         f"""<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={width}, height={height}" />
-    <link rel="stylesheet" href="tokens.css" />
-    <script src="timing.js"></script>
+    <link rel="stylesheet" href="tokens.css" />{gsap_tag}{tokens_js_tag}
+    <script src="timing.js"></script>{params_block}
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: var(--canvas-w, {width}px); height: var(--canvas-h, {height}px); overflow: hidden; background: var(--bg-color); }}
+      #main {{ position: relative; width: 100%; height: 100%; overflow: hidden; }}
+      .clip {{ position: absolute; inset: 0; }}
+    </style>
   </head>
   <body>
     <div id="main" data-composition-id="main" data-start="0" data-duration="{dur_sec}" data-width="{width}" data-height="{height}">
 {divs_joined}
     </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+    </script>
   </body>
 </html>
 """,

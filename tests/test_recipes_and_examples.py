@@ -29,7 +29,9 @@ EXPECTED_STYLE1_RECIPES = [
 ]
 EXPECTED_STYLE2_RECIPES = [
     "SCN-lightbox-balance",
+    "SCN-lightbox-broll",
     "SCN-lightbox-dossier",
+    "SCN-lightbox-steps",
 ]
 EXPECTED_CROSS_RECIPES = [
     "SCN-editorial-callout",

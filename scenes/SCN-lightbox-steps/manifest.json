@@ -1,0 +1,37 @@
+{
+  "id": "SCN-lightbox-steps",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["steps", "workflow", "checklist", "lightbox", "crimson-rail", "holdsFor"],
+  "compatibleStyles": ["STYLE-002@1.0.0", "STYLE-002@0.1.0"],
+  "aspectRatios": ["9:16", "16:9"],
+  "durationFrames": {"min": 90, "max": 360, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["caseCode", "sectionTitle", "steps", "accentNote", "holdSec"],
+    "properties": {
+      "caseCode": {"type": "string", "minLength": 2, "maxLength": 20},
+      "sectionTitle": {"type": "string", "minLength": 2, "maxLength": 16},
+      "steps": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {"type": "string", "minLength": 2, "maxLength": 26}
+      },
+      "accentNote": {"type": "string", "minLength": 2, "maxLength": 28},
+      "holdSec": {"type": "number", "minimum": 1.0, "maximum": 8.0},
+      "exitDirection": {"type": "string", "enum": ["left", "none"], "default": "none"}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-ls-rail", "scn-ls-note"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-M2-DIRECTOR/previews/v002-grid.png"
+}
