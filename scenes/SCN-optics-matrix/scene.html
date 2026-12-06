@@ -1,0 +1,332 @@
+<template>
+  <style>
+    /* SCN-optics-matrix@0.1.0：STYLE-003 精密光学实验室 16:9 四通道自校准矩阵 */
+    #sc01 {
+      position: absolute;
+      inset: 0;
+    }
+    .scn-om-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-titanium);
+    }
+    .scn-om-vernier {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: var(--safe-top);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 2px solid var(--color-hairline);
+      padding-bottom: 10px;
+    }
+    .scn-om-channel {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-om-track {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      border-bottom: 1px solid var(--color-hairline);
+      overflow: hidden;
+    }
+    .scn-om-cursor {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 96px;
+      height: 8px;
+      background: var(--color-tungsten);
+    }
+    .scn-om-phase {
+      padding: 6px 18px;
+      background: var(--color-slate);
+      border-left: 4px solid var(--color-cyanPulse);
+      color: var(--color-cyanPulse);
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-om-stage {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 174px;
+      height: 668px;
+      display: grid;
+      grid-template-columns: 600px 1fr;
+      gap: 44px;
+    }
+    .scn-om-summary {
+      background: var(--color-slate);
+      border-left: 6px solid var(--color-tungsten);
+      border-top: 1px solid var(--color-hairline);
+      border-right: 1px solid var(--color-hairline);
+      border-bottom: 1px solid var(--color-hairline);
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .scn-om-headline {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .scn-om-headline.is-long {
+      font-size: var(--fs-tag);
+    }
+    .scn-om-beam {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-tungsten) 0%, var(--color-cyanPulse) 100%);
+      transform-origin: 0 50%;
+    }
+    .scn-om-metric-box {
+      padding: 20px 26px;
+      background: var(--color-carbon);
+      border-left: 5px solid var(--color-cyanPulse);
+    }
+    .scn-om-metric-val {
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: var(--lh-tight);
+    }
+    .scn-om-metric-val.is-compact {
+      font-size: var(--fs-label);
+    }
+    .scn-om-metric-unit {
+      margin-top: 8px;
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+    }
+    .scn-om-subnote {
+      font-size: var(--fs-caption);
+      font-weight: 400;
+      color: var(--color-steel);
+      line-height: var(--lh-normal);
+      word-break: break-word;
+    }
+    .scn-om-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+      min-width: 0;
+    }
+    .scn-om-cell {
+      background: var(--color-slate);
+      border-top: 4px solid var(--color-tungsten);
+      border-left: 1px solid var(--color-hairline);
+      border-right: 1px solid var(--color-hairline);
+      border-bottom: 1px solid var(--color-hairline);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .scn-om-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .scn-om-cell-code {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-om-cell-status {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-cyanPulse);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-om-cell-lbl {
+      font-size: var(--fs-node);
+      font-weight: 400;
+      color: var(--color-steel);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .scn-om-cell-val {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-om-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--color-carbon);
+      overflow: hidden;
+    }
+    .scn-om-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--color-cyanPulse);
+      transform-origin: 0 50%;
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1920" data-height="1080">
+    <div class="scn-om-root">
+      <div class="scn-om-vernier">
+        <div class="scn-om-channel">OPT-ARRAY // 4-AXIS</div>
+        <div class="scn-om-track"><div class="scn-om-cursor"></div></div>
+        <div class="scn-om-phase">120 BPM · MATRIX SYNC</div>
+      </div>
+
+      <div class="scn-om-stage">
+        <div class="scn-om-summary">
+          <div class="scn-om-headline">四轴光学矩阵自校准</div>
+          <div class="scn-om-beam"></div>
+          <div class="scn-om-metric-box">
+            <div class="scn-om-metric-val">4/4</div>
+            <div class="scn-om-metric-unit">AXES LOCKED</div>
+          </div>
+          <div class="scn-om-subnote">热漂移与偏振角实时协同补偿</div>
+        </div>
+
+        <div class="scn-om-grid"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("sc01");
+      const root = compEl.querySelector(".scn-om-root");
+      const outerHost = compEl && compEl.parentElement ? compEl.parentElement.closest("[data-composition-id]") : null;
+      const cid = (compEl && compEl.getAttribute("data-composition-id"))
+        || (outerHost && outerHost.getAttribute("data-composition-id"))
+        || "sc01";
+
+      const raw = window.RECIPE_PARAMS || {};
+      const scoped = (raw[cid] && typeof raw[cid] === "object") ? raw[cid] : raw;
+      const p = Object.assign({
+        channelCode: "OPT-ARRAY // 4-AXIS",
+        headline: "四轴光学矩阵自校准",
+        summaryMetric: "4/4",
+        summaryUnit: "AXES LOCKED",
+        phaseTag: "120 BPM · MATRIX SYNC",
+        subnote: "热漂移与偏振角实时协同补偿",
+        cells: [
+          { code: "AX-01", label: "X 轴准直度", value: "0.02 ″", status: "LOCK" },
+          { code: "AX-02", label: "Y 轴热漂移", value: "0.01 μm", status: "LOCK" },
+          { code: "AX-03", label: "偏振正交角", value: "89.99°", status: "SYNC" },
+          { code: "AX-04", label: "功率闭环", value: "99.96%", status: "PASS" }
+        ],
+        holdSec: 1.4,
+        exitMode: "none"
+      }, scoped);
+
+      compEl.querySelector(".scn-om-channel").textContent = p.channelCode;
+      compEl.querySelector(".scn-om-phase").textContent = p.phaseTag;
+      const headEl = compEl.querySelector(".scn-om-headline");
+      headEl.textContent = p.headline;
+      if (String(p.headline || "").length > 14) {
+        headEl.classList.add("is-long");
+      }
+      const sumVal = compEl.querySelector(".scn-om-metric-val");
+      sumVal.textContent = p.summaryMetric;
+      if (String(p.summaryMetric || "").length > 5) {
+        sumVal.classList.add("is-compact");
+      }
+      compEl.querySelector(".scn-om-metric-unit").textContent = p.summaryUnit;
+      const subEl = compEl.querySelector(".scn-om-subnote");
+      subEl.textContent = p.subnote || "";
+      if (!p.subnote) {
+        subEl.style.display = "none";
+      }
+
+      const grid = compEl.querySelector(".scn-om-grid");
+      grid.innerHTML = "";
+      const cells = Array.isArray(p.cells) ? p.cells.slice(0, 4) : [];
+      const cardEls = [];
+      const barEls = [];
+      cells.forEach((cell) => {
+        const el = document.createElement("div");
+        el.className = "scn-om-cell";
+
+        const top = document.createElement("div");
+        top.className = "scn-om-cell-top";
+        const cCode = document.createElement("span");
+        cCode.className = "scn-om-cell-code";
+        cCode.textContent = String(cell.code || "");
+        const cStat = document.createElement("span");
+        cStat.className = "scn-om-cell-status";
+        cStat.textContent = String(cell.status || "");
+        top.appendChild(cCode);
+        top.appendChild(cStat);
+
+        const cLbl = document.createElement("div");
+        cLbl.className = "scn-om-cell-lbl";
+        cLbl.textContent = String(cell.label || "");
+
+        const cVal = document.createElement("div");
+        cVal.className = "scn-om-cell-val";
+        cVal.textContent = String(cell.value || "");
+
+        const track = document.createElement("div");
+        track.className = "scn-om-bar-track";
+        const fill = document.createElement("div");
+        fill.className = "scn-om-bar-fill";
+        track.appendChild(fill);
+
+        el.appendChild(top);
+        el.appendChild(cLbl);
+        el.appendChild(cVal);
+        el.appendChild(track);
+        grid.appendChild(el);
+        cardEls.push(el);
+        barEls.push(fill);
+      });
+
+      const summaryPanel = compEl.querySelector(".scn-om-summary");
+      const beam = compEl.querySelector(".scn-om-beam");
+      const cursor = compEl.querySelector(".scn-om-cursor");
+      const hold = Math.max(0.8, Number(p.holdSec) || 1.4);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(summaryPanel, { y: 18, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0);
+      tl.fromTo(beam, { scaleX: 0.1 }, { scaleX: 1, duration: 0.44, ease: "power3.out" }, 0.08);
+      cardEls.forEach((cEl, idx) => {
+        const startAt = 0.12 + idx * 0.14;
+        tl.fromTo(cEl, { y: 16, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, startAt);
+        // BP-033：单调递进校准进度条，禁止回跳
+        tl.fromTo(barEls[idx], { scaleX: 0.08 }, { scaleX: 1, duration: 0.46, ease: "power2.out" }, startAt + 0.06);
+      });
+      tl.fromTo(cursor, { x: 0 }, { x: 460, duration: 0.85 + hold, ease: "power1.inOut" }, 0.05);
+
+      if (p.exitMode === "fade") {
+        tl.to(root, { opacity: 0.05, duration: 0.34, ease: "power2.in" }, 0.95 + hold);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[cid] = tl;
+    })();
+  </script>
+</template>

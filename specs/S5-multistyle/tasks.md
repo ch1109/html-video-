@@ -12,9 +12,9 @@
 - [x] T1.4 扩充 `scripts/min_regression.py` 至 9 项与对应单元测试，跑通 `.venv/bin/pytest` 与回归
 
 ## T2 `STYLE-003` 原生 16:9 光学配方矩阵（R3）
-- [ ] T2.1 新增 `scenes/SCN-optics-waveform/`（双频共路示波对照）含示例与文档
-- [ ] T2.2 新增 `scenes/SCN-optics-matrix/`（四通道精密校准矩阵）含示例与文档
-- [ ] T2.3 运行 `sync_registry.py` 与 `validate_recipes.py --check-hf` 确认 14 配方 / 28 边界用例 100% 通过
+- [x] T2.1 新增 `scenes/SCN-optics-waveform/`（双频共路示波对照）含示例与文档
+- [x] T2.2 新增 `scenes/SCN-optics-matrix/`（四通道精密校准矩阵）含示例与文档
+- [x] T2.3 运行 `sync_registry.py` 与 `validate_recipes.py --check-hf` 确认 14 配方 / 28 边界用例 100% 通过
 
 ## T3 `STYLE-003` 四幕 16:9 非口播标杆片（R3 / AT-27 / AT-28）
 - [ ] T3.1 初始化 `PROJECT-S5-OPTICS-FULL`、程序化合成 20s 120 BPM 脉冲音轨、完成 4 幕（3 配方 + R3 原创 `SC04`）与 `index.motion.json` 装配

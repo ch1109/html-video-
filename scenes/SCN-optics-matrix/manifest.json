@@ -1,0 +1,49 @@
+{
+  "id": "SCN-optics-matrix",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["optics", "matrix", "calibration", "16x9", "telemetry", "music-driven"],
+  "compatibleStyles": ["STYLE-003@0.1.0"],
+  "aspectRatios": ["16:9"],
+  "durationFrames": {"min": 60, "max": 210, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["channelCode", "headline", "summaryMetric", "summaryUnit", "phaseTag", "cells", "holdSec"],
+    "properties": {
+      "channelCode": {"type": "string", "minLength": 2, "maxLength": 24},
+      "headline": {"type": "string", "minLength": 2, "maxLength": 24},
+      "summaryMetric": {"type": "string", "minLength": 1, "maxLength": 12},
+      "summaryUnit": {"type": "string", "minLength": 1, "maxLength": 16},
+      "phaseTag": {"type": "string", "minLength": 2, "maxLength": 26},
+      "subnote": {"type": "string", "maxLength": 36, "default": ""},
+      "cells": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "required": ["code", "label", "value", "status"],
+          "properties": {
+            "code": {"type": "string", "minLength": 2, "maxLength": 12},
+            "label": {"type": "string", "minLength": 2, "maxLength": 16},
+            "value": {"type": "string", "minLength": 1, "maxLength": 14},
+            "status": {"type": "string", "minLength": 2, "maxLength": 12}
+          }
+        }
+      },
+      "holdSec": {"type": "number", "minimum": 0.8, "maximum": 5.0},
+      "exitMode": {"type": "string", "enum": ["fade", "none"], "default": "none"}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": [".scn-om-vernier", ".scn-om-summary"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S5-OPTICS-DEMO/previews/contact-sheet.png"
+}

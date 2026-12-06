@@ -1,0 +1,14 @@
+{
+  "channelCode": "OPT-DUAL-LONG // R2",
+  "headline": "双频激光共路干涉相位差实时收敛对照",
+  "waveALabel": "主路 532nm 波前",
+  "waveAValue": "0.009 λ RMS",
+  "waveBLabel": "参考 1064nm 基准",
+  "waveBValue": "99.98 % LOCK",
+  "deltaMetric": "0.001 rad",
+  "phaseTag": "120 BPM · CONVERGED",
+  "subnote": "跨通道实时频域零漂移对齐",
+  "shiftPx": 210,
+  "holdSec": 2.4,
+  "exitMode": "fade"
+}

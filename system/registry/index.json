@@ -170,6 +170,21 @@
       "previewRef": "projects/PROJECT-S2-MIG-1/previews/contact-sheet.png"
     },
     {
+      "ref": "SCN-optics-matrix@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-optics-matrix",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "optics",
+        "matrix",
+        "calibration",
+        "16x9",
+        "telemetry",
+        "music-driven"
+      ],
+      "previewRef": "projects/PROJECT-S5-OPTICS-DEMO/previews/contact-sheet.png"
+    },
+    {
       "ref": "SCN-optics-telemetry@0.1.0",
       "status": "validated",
       "path": "scenes/SCN-optics-telemetry",
@@ -180,6 +195,21 @@
         "vernier",
         "16x9",
         "instrument",
+        "music-driven"
+      ],
+      "previewRef": "projects/PROJECT-S5-OPTICS-DEMO/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-optics-waveform@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-optics-waveform",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "optics",
+        "waveform",
+        "oscilloscope",
+        "16x9",
+        "comparison",
         "music-driven"
       ],
       "previewRef": "projects/PROJECT-S5-OPTICS-DEMO/previews/contact-sheet.png"

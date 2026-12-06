@@ -1,0 +1,38 @@
+{
+  "id": "SCN-optics-waveform",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["optics", "waveform", "oscilloscope", "16x9", "comparison", "music-driven"],
+  "compatibleStyles": ["STYLE-003@0.1.0"],
+  "aspectRatios": ["16:9"],
+  "durationFrames": {"min": 60, "max": 210, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["channelCode", "headline", "waveALabel", "waveAValue", "waveBLabel", "waveBValue", "deltaMetric", "phaseTag", "holdSec"],
+    "properties": {
+      "channelCode": {"type": "string", "minLength": 2, "maxLength": 24},
+      "headline": {"type": "string", "minLength": 2, "maxLength": 26},
+      "waveALabel": {"type": "string", "minLength": 2, "maxLength": 16},
+      "waveAValue": {"type": "string", "minLength": 1, "maxLength": 14},
+      "waveBLabel": {"type": "string", "minLength": 2, "maxLength": 16},
+      "waveBValue": {"type": "string", "minLength": 1, "maxLength": 14},
+      "deltaMetric": {"type": "string", "minLength": 1, "maxLength": 14},
+      "phaseTag": {"type": "string", "minLength": 2, "maxLength": 26},
+      "subnote": {"type": "string", "maxLength": 36, "default": ""},
+      "shiftPx": {"type": "number", "minimum": 60, "maximum": 240, "default": 160},
+      "holdSec": {"type": "number", "minimum": 0.8, "maximum": 5.0},
+      "exitMode": {"type": "string", "enum": ["fade", "none"], "default": "none"}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": [".scn-ow-vernier", ".scn-ow-delta"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S5-OPTICS-DEMO/previews/contact-sheet.png"
+}

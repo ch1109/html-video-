@@ -1,0 +1,14 @@
+{
+  "channelCode": "OPT-ARRAY // 4-AXIS",
+  "headline": "四轴光学矩阵校准",
+  "summaryMetric": "4/4",
+  "summaryUnit": "AXES LOCKED",
+  "phaseTag": "120 BPM · MATRIX SYNC",
+  "subnote": "热漂移实时补偿",
+  "cells": [
+    {"code": "AX-01", "label": "X 轴准直度", "value": "0.02 ″", "status": "LOCK"},
+    {"code": "AX-02", "label": "Y 轴热漂移", "value": "0.01 μm", "status": "LOCK"}
+  ],
+  "holdSec": 1.2,
+  "exitMode": "none"
+}

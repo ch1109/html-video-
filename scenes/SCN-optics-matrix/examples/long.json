@@ -1,0 +1,16 @@
+{
+  "channelCode": "OPT-ARRAY-LONG // R2",
+  "headline": "全通道暗场热漂移与偏振光栅实时协同自校准",
+  "summaryMetric": "99.96%",
+  "summaryUnit": "FULL MATRIX LOCK",
+  "phaseTag": "120 BPM · ALL CHANNELS",
+  "subnote": "四通道高精度激光干涉台亚弧秒协同闭环验证",
+  "cells": [
+    {"code": "AX-01", "label": "X 轴光路准直", "value": "0.012 ″", "status": "LOCK"},
+    {"code": "AX-02", "label": "Y 轴热漂移", "value": "0.008 μm", "status": "LOCK"},
+    {"code": "AX-03", "label": "偏振正交角", "value": "89.99°", "status": "SYNC"},
+    {"code": "AX-04", "label": "功率稳态闭环", "value": "99.96%", "status": "PASS"}
+  ],
+  "holdSec": 2.4,
+  "exitMode": "fade"
+}
