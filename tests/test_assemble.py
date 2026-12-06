@@ -107,3 +107,44 @@ def test_assemble_at19_source_mapping_and_safezone_checks(tmp_path):
     res_warn = assemble.assemble_project(p_warn, root=ROOT)
     assert any(i["code"] == "SAFEZONE_CONFLICT" and i["severity"] == "warning" for i in res_warn.issues)
     assert res_warn.final_status() == "pass"
+
+
+def test_assemble_skips_untouched_scene_cache_on_partial_invalidation(tmp_path):
+    from tools import _cache
+
+    p = tmp_path / "PROJECT-TWO"
+    (p / "plan").mkdir(parents=True)
+    (p / "assets").mkdir(parents=True)
+    (p / "composition/compositions").mkdir(parents=True)
+    (p / "project.json").write_text(json.dumps({
+        "projectId": "PROJECT-TWO",
+        "commercial": False,
+        "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "none"},
+    }), encoding="utf-8")
+    (p / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+    (p / "plan/storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [
+            {"sceneId": "SC01", "recipeRef": "SCN-keyword-label@0.1.0", "params": {"labelText": "排雷", "position": "upper", "holdSec": 1.0}, "shots": [{"shotId": "S1", "startFrame": 0, "endFrameExclusive": 30}]},
+            {"sceneId": "SC02", "recipeRef": "SCN-keyword-label@0.1.0", "params": {"labelText": "核验", "position": "upper", "holdSec": 1.0}, "shots": [{"shotId": "S2", "startFrame": 30, "endFrameExclusive": 60}]},
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+
+    assert assemble.assemble_project(p, root=ROOT).final_status() == "pass"
+    params_sc01 = p / "composition/params/SC01.js"
+    before_cache = _cache.load_cache(p)["steps"]
+    assert before_cache["scene:SC01"]["outputs"][0]["sha256"] != "MISSING"
+
+    # 仅失效 scene:SC02 并改参数重跑 assemble：SC01 params 文件与缓存条目不应被重写
+    _cache.invalidate_steps(p, ["scene:SC02"])
+    sb = json.loads((p / "plan/storyboard.json").read_text(encoding="utf-8"))
+    sb["scenes"][1]["params"]["labelText"] = "改后"
+    (p / "plan/storyboard.json").write_text(json.dumps(sb, ensure_ascii=False), encoding="utf-8")
+    import os
+    os.utime(params_sc01, (1000000.0, 1000000.0))
+
+    assert assemble.assemble_project(p, root=ROOT).final_status() == "pass"
+    assert params_sc01.stat().st_mtime == 1000000.0
+    after_cache = _cache.load_cache(p)["steps"]
+    assert after_cache["scene:SC01"]["updatedAt"] == before_cache["scene:SC01"]["updatedAt"]
+    assert "改后" in (p / "composition/params/SC02.js").read_text(encoding="utf-8")

@@ -62,11 +62,14 @@ def save_cache(project: str | Path, data: dict[str, Any]) -> Path:
 
 
 def _norm_output_rel(project: Path, out: str | Path) -> tuple[str, Path]:
+    proj_abs = project.resolve()
     p = Path(out)
-    if p.is_absolute():
-        rel = p.resolve().relative_to(project.resolve()).as_posix()
-        return rel, p
-    return p.as_posix(), project / p
+    cand = p.resolve() if p.is_absolute() else (Path.cwd() / p).resolve()
+    try:
+        return cand.relative_to(proj_abs).as_posix(), cand
+    except ValueError:
+        full = (proj_abs / p).resolve()
+        return full.relative_to(proj_abs).as_posix(), full
 
 
 def record_step(
@@ -138,7 +141,7 @@ def compute_invalidation(
             raise ValueError("scene_text 变更须提供 scene_id")
         affected = [scene_id]
         inv = [f"scene:{scene_id}", *downstream]
-        preserved = ["align", "audio_mix", "assets_acquire"]
+        preserved = ["align", "emit_timing", "audio_mix", "assets_acquire"]
         preserved.extend(f"scene:{sid}" for sid in all_scenes if sid != scene_id)
         return {
             "changeKind": change_kind,
@@ -157,7 +160,7 @@ def compute_invalidation(
         if shot_id:
             inv.append(f"shot:{shot_id}")
         inv.extend([f"scene:{scene_id}", *downstream])
-        preserved = ["align", "audio_mix", "unrelated_assets"]
+        preserved = ["align", "emit_timing", "audio_mix", "unrelated_assets"]
         preserved.extend(f"scene:{sid}" for sid in all_scenes if sid != scene_id)
         return {
             "changeKind": change_kind,
@@ -187,7 +190,7 @@ def compute_invalidation(
     # style_tokens
     affected = list(all_scenes)
     inv = ["compile_tokens", "tokens_lint", *(f"scene:{sid}" for sid in affected), *downstream]
-    preserved = ["align", "audio_mix", "assets_acquire", "historical_exports"]
+    preserved = ["align", "emit_timing", "audio_mix", "assets_acquire", "historical_exports"]
     return {
         "changeKind": change_kind,
         "affectedScenes": affected,

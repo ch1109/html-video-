@@ -1,0 +1,25 @@
+{
+  "tool": "studio.plan",
+  "status": "fail",
+  "runId": "RUN-20261206-170453-0756",
+  "artifacts": [
+    "projects/PROJECT-S3-VISUAL-16X9/composition/timing.js",
+    "projects/PROJECT-S3-VISUAL-16X9/composition/index.motion.json"
+  ],
+  "issues": [
+    {
+      "code": "STATE_BACKWARD",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S3-VISUAL-16X9",
+      "message": "awaiting_review → planned 为倒退，先 --to revising --note <原因>",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "cacheHit": false,
+    "step": "emit_timing",
+    "durationMs": 1
+  },
+  "nextAction": "准备资产后执行 assemble"
+}

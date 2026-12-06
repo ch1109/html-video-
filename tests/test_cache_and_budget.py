@@ -136,3 +136,20 @@ def test_retry_categories_distinguish_transient_deterministic_and_aesthetic(tmp_
     # aesthetic 永不阻断
     for i in range(1, 11):
         assert _budget.record_retry(p, category="aesthetic", root_cause="composition-polish") == i
+
+
+def test_cache_relative_project_path_no_double_prefix_and_preserves_emit_timing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    proj_rel = Path("projects/P-REL")
+    timing_file = proj_rel / "composition" / "timing.js"
+    timing_file.parent.mkdir(parents=True)
+    timing_file.write_text("window.TIMING = {};\n", encoding="utf-8")
+
+    h = _cache.step_input_hash(files=[timing_file], params={"fps": 30})
+    entry = _cache.record_step(proj_rel, "emit_timing", h, [timing_file])
+    assert entry["outputs"][0]["path"] == "composition/timing.js"
+    assert entry["outputs"][0]["sha256"] != "MISSING"
+    assert _cache.is_hit(proj_rel, "emit_timing", h) == (True, "hit")
+
+    res_text = _cache.compute_invalidation("scene_text", scene_id="SC01", storyboard={"scenes": [{"sceneId": "SC01"}]})
+    assert "emit_timing" in res_text["preservedSteps"]

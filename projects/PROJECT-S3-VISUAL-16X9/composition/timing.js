@@ -48,25 +48,28 @@ window.TIMING = Object.freeze({
     ]
   },
   "cues": {
-    "wake-title": 15,
-    "prism-lock": 60,
+    "poster-lock": 0,
+    "ray-in": 15,
+    "prism-refract": 30,
+    "gear-step": 60,
     "vernier-expand": 120,
     "beat-step-1": 180,
     "dual-split": 240,
     "phase-shift": 300,
     "resonance-lock": 360,
     "peak-pulse": 420,
-    "final-crosshair": 480
+    "final-crosshair": 480,
+    "crosshair-lock": 540
   },
   "labelHolds": [
     {
-      "cue": "wake-title",
+      "cue": "poster-lock",
       "shotId": "S001",
       "selector": "#hero-title",
-      "startFrame": 15,
+      "startFrame": 0,
       "untilFrame": 120,
       "revealSec": 0.0,
-      "holdSec": 3.5,
+      "holdSec": 4.0,
       "minSec": 1.5
     },
     {
@@ -146,10 +149,46 @@ window.TIMING = Object.freeze({
       "beat": 1
     },
     {
+      "frame": 75,
+      "kind": "beat",
+      "bar": 2,
+      "beat": 2
+    },
+    {
+      "frame": 90,
+      "kind": "beat",
+      "bar": 2,
+      "beat": 3
+    },
+    {
+      "frame": 105,
+      "kind": "beat",
+      "bar": 2,
+      "beat": 4
+    },
+    {
       "frame": 120,
       "kind": "bar",
       "bar": 3,
       "beat": 1
+    },
+    {
+      "frame": 135,
+      "kind": "beat",
+      "bar": 3,
+      "beat": 2
+    },
+    {
+      "frame": 150,
+      "kind": "beat",
+      "bar": 3,
+      "beat": 3
+    },
+    {
+      "frame": 165,
+      "kind": "beat",
+      "bar": 3,
+      "beat": 4
     },
     {
       "frame": 180,
@@ -158,10 +197,46 @@ window.TIMING = Object.freeze({
       "beat": 1
     },
     {
+      "frame": 195,
+      "kind": "beat",
+      "bar": 4,
+      "beat": 2
+    },
+    {
+      "frame": 210,
+      "kind": "beat",
+      "bar": 4,
+      "beat": 3
+    },
+    {
+      "frame": 225,
+      "kind": "beat",
+      "bar": 4,
+      "beat": 4
+    },
+    {
       "frame": 240,
       "kind": "bar",
       "bar": 5,
       "beat": 1
+    },
+    {
+      "frame": 255,
+      "kind": "beat",
+      "bar": 5,
+      "beat": 2
+    },
+    {
+      "frame": 270,
+      "kind": "beat",
+      "bar": 5,
+      "beat": 3
+    },
+    {
+      "frame": 285,
+      "kind": "beat",
+      "bar": 5,
+      "beat": 4
     },
     {
       "frame": 300,
@@ -170,10 +245,46 @@ window.TIMING = Object.freeze({
       "beat": 1
     },
     {
+      "frame": 315,
+      "kind": "beat",
+      "bar": 6,
+      "beat": 2
+    },
+    {
+      "frame": 330,
+      "kind": "beat",
+      "bar": 6,
+      "beat": 3
+    },
+    {
+      "frame": 345,
+      "kind": "beat",
+      "bar": 6,
+      "beat": 4
+    },
+    {
       "frame": 360,
       "kind": "bar",
       "bar": 7,
       "beat": 1
+    },
+    {
+      "frame": 375,
+      "kind": "beat",
+      "bar": 7,
+      "beat": 2
+    },
+    {
+      "frame": 390,
+      "kind": "beat",
+      "bar": 7,
+      "beat": 3
+    },
+    {
+      "frame": 405,
+      "kind": "beat",
+      "bar": 7,
+      "beat": 4
     },
     {
       "frame": 420,
@@ -182,16 +293,70 @@ window.TIMING = Object.freeze({
       "beat": 1
     },
     {
+      "frame": 435,
+      "kind": "beat",
+      "bar": 8,
+      "beat": 2
+    },
+    {
+      "frame": 450,
+      "kind": "beat",
+      "bar": 8,
+      "beat": 3
+    },
+    {
+      "frame": 465,
+      "kind": "beat",
+      "bar": 8,
+      "beat": 4
+    },
+    {
       "frame": 480,
       "kind": "bar",
       "bar": 9,
       "beat": 1
     },
     {
+      "frame": 495,
+      "kind": "beat",
+      "bar": 9,
+      "beat": 2
+    },
+    {
+      "frame": 510,
+      "kind": "beat",
+      "bar": 9,
+      "beat": 3
+    },
+    {
+      "frame": 525,
+      "kind": "beat",
+      "bar": 9,
+      "beat": 4
+    },
+    {
       "frame": 540,
       "kind": "bar",
       "bar": 10,
       "beat": 1
+    },
+    {
+      "frame": 555,
+      "kind": "beat",
+      "bar": 10,
+      "beat": 2
+    },
+    {
+      "frame": 570,
+      "kind": "beat",
+      "bar": 10,
+      "beat": 3
+    },
+    {
+      "frame": 585,
+      "kind": "beat",
+      "bar": 10,
+      "beat": 4
     }
   ]
 });

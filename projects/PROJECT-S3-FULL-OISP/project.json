@@ -55,6 +55,22 @@
         "log": "checks/render-v002.log"
       },
       "changes": "强化终幕合规体检清单排版与朱印章视觉重心",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "b77d5cff2aab51970ef9341df6a15c1d8e92c1ae0d69a198184eeb8d9aba075a",
+      "compositionFingerprint": "sha256:827fcb32626a9492109f190b6771217f86f7e444104858f7e43beaef2532ac5e",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v003.mp4 --width 1080 --height 1920 --fps 30 --duration 189.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 242.65,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "T8.1 独立复核定向修订：修复 B-01~B-04 与 M-01~M-04",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -132,6 +148,58 @@
       "status": "awaiting_review",
       "at": "2026-12-06T16:52:15",
       "runId": "RUN-20261206-165215-c3d6"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T17:08:22",
+      "runId": "RUN-20261206-170822-8968",
+      "note": "T8.1 独立复核定向修订"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-06T17:08:22",
+      "runId": "RUN-20261206-170822-8e72"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-06T17:08:22",
+      "runId": "RUN-20261206-170822-c2ec"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T17:08:22",
+      "runId": "RUN-20261206-170822-de03"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T17:09:13",
+      "runId": "RUN-20261206-170913-689b",
+      "note": "T8.1 独立复核定向修订：修复 B-01~B-04 与 M-01~M-04"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T17:09:13",
+      "runId": "RUN-20261206-170913-db8e"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T17:09:13",
+      "runId": "RUN-20261206-170913-890b"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T17:09:13",
+      "runId": "RUN-20261206-170913-3551"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T17:13:16",
+      "runId": "RUN-20261206-171316-505f"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T17:13:43",
+      "runId": "RUN-20261206-171343-6753"
     }
   ]
 }

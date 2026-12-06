@@ -39,6 +39,22 @@
         "log": "checks/render-v001.log"
       },
       "changes": "S3-T7 16:9 横屏 120 BPM 音乐脉冲短片",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "16df720f60ac7876c9df809f684034a61326121b3651e67888c480e517eaaecd",
+      "compositionFingerprint": "sha256:5ec9bcf3bfab1ed51d3fbb2d23d51dcffac6e0e390fa9983fb37bfb0139a91e7",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v002.mp4 --width 1920 --height 1080 --fps 30 --duration 20.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 219.54,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "T8.1 独立复核定向修订：零重叠拍点切幕、满宽示波器、微距十字准星收束与分镜逐帧对齐",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -75,6 +91,47 @@
       "status": "awaiting_review",
       "at": "2026-12-06T16:34:15",
       "runId": "RUN-20261206-163415-1c7c"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T17:05:05",
+      "runId": "RUN-20261206-170505-dd3e",
+      "note": "T8.1 独立复核定向修订"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-06T17:05:05",
+      "runId": "RUN-20261206-170505-a74f"
+    },
+    {
+      "status": "planned",
+      "at": "2026-12-06T17:05:05",
+      "runId": "RUN-20261206-170505-0208"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T17:05:05",
+      "runId": "RUN-20261206-170505-e989"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T17:05:05",
+      "runId": "RUN-20261206-170505-4fba"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T17:05:05",
+      "runId": "RUN-20261206-170505-e2fb"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T17:08:53",
+      "runId": "RUN-20261206-170853-b67a"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T17:09:00",
+      "runId": "RUN-20261206-170900-887f"
     }
   ]
 }

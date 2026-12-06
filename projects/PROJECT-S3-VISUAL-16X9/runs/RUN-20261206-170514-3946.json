@@ -1,0 +1,20 @@
+{
+  "tool": "render",
+  "status": "pass",
+  "runId": "RUN-20261206-170514-3946",
+  "artifacts": [
+    "exports/v002.mp4",
+    "projects/PROJECT-S3-VISUAL-16X9/checks/render-v002.log",
+    "checks/output.json",
+    "previews/contact-sheet.png"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v002",
+    "wallSec": 219.54,
+    "outputStatus": "pass",
+    "durationMs": 226235
+  },
+  "nextAction": "进入 awaiting_review，待独立复核与用户验收"
+}

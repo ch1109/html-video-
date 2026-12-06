@@ -245,29 +245,32 @@ def assemble_project(
     for idx, item in enumerate(staged_scenes, start=1):
         sc_id = item["sceneId"]
         target_html = comp_sub / f"{sc_id}.html"
-        if item["recipeId"] is not None and item["entrySrc"] is not None:
-            shutil.copy2(item["entrySrc"], target_html)
-        elif item["entrySrc"] is None and not target_html.is_file():
+        pfile = params_dir / f"{sc_id}.js"
+        if item["recipeId"] is None and item["entrySrc"] is None and not target_html.is_file():
             target_html.write_text(
                 f"<!doctype html><html><body><div id='{sc_id}' data-scene='{sc_id}'></div></body></html>\n",
                 encoding="utf-8",
             )
-        pfile = params_dir / f"{sc_id}.js"
-        pfile.write_text(
-            f"window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {{}}, {{{sc_id!r}: {json.dumps(item['params'], ensure_ascii=False)}}});\n",
-            encoding="utf-8",
+        src_for_hash = item["entrySrc"] if (item["recipeId"] is not None and item["entrySrc"] is not None) else target_html
+        sc_hash = _cache.step_input_hash(
+            files=[src_for_hash] if src_for_hash is not None else [],
+            params=item["params"],
+            extras={"recipeId": item["recipeId"], "durSec": item["durSec"], "width": width, "height": height},
         )
+        hit, _ = _cache.is_hit(proj_p, f"scene:{sc_id}", sc_hash)
+        if not hit:
+            if item["recipeId"] is not None and item["entrySrc"] is not None:
+                shutil.copy2(item["entrySrc"], target_html)
+            pfile.write_text(
+                f"window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {{}}, {{{sc_id!r}: {json.dumps(item['params'], ensure_ascii=False)}}});\n",
+                encoding="utf-8",
+            )
+            _cache.record_step(proj_p, f"scene:{sc_id}", sc_hash, [target_html, pfile])
         scene_divs.append(
             f'      <div id="{sc_id}" data-composition-id="{sc_id}" data-composition-src="compositions/{sc_id}.html" '
             f'data-start="{item["startSec"]}" data-duration="{item["durSec"]}" data-track-index="{idx}" '
             f'data-width="{width}" data-height="{height}"></div>'
         )
-        sc_hash = _cache.step_input_hash(
-            files=[target_html],
-            params=item["params"],
-            extras={"recipeId": item["recipeId"], "durSec": item["durSec"], "width": width, "height": height},
-        )
-        _cache.record_step(proj_p, f"scene:{sc_id}", sc_hash, [target_html, pfile])
 
     index_html = comp / "index.html"
     divs_joined = "\n".join(scene_divs)

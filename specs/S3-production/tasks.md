@@ -43,6 +43,6 @@
 - [x] 验证：`emit_timing`、`check_output` 与联系表对无口播/无字幕/横屏指标全部合理处理（不被旧竖屏口播规则阻塞）
 
 ## T8 独立上下文复核、用户验收与 `ADR-004` 收口（R7/R8）
-- [ ] T8.1 由干净上下文独立 Reviewer 分别审阅 `PROJECT-S3-FULL-OISP` 与 `PROJECT-S3-VISUAL-16X9` 复核包（重点核对摆脱 `AP-013`/`AP-014` 质感提升、混装主音与横屏节奏，单列静态/听感未覆盖范围）并完成必要修订
+- [x] T8.1 由干净上下文独立 Reviewer 分别审阅 `PROJECT-S3-FULL-OISP` 与 `PROJECT-S3-VISUAL-16X9` 复核包（各自留存 `checks/review-report.md` 原始报告、单列静态/听感未覆盖范围），并完成全部阻断/重要问题根因修复与定向重渲：`tools/_cache.py` 相对路径防重与 `assemble.py` 跳过未失效场景、`VISUAL-16X9` 产出 `v002.mp4`（11/11 全 `pass`）、`FULL-OISP` 升级高对比 `AST-S3-BROLL-DESK` 与修复 B-01~B-04/M-01~M-04 产出 `v003.mp4` 并在 `runs/cache-index.json` 验证真实 `sha256` 缓存命中
 - [ ] T8.2 向用户呈报两项 S3 实物成片、局部修订对照、故障恢复实测报告、真实阶段耗时/成本/缓存统计与 `STYLE-002@0.1.0` 审阅；按用户批准决定是否发布首个 L5 正式风格与批准相关 `golden-examples`
 - [ ] T8.3 编写 `system/decisions/ADR-004-s3-production.md`，更新 `quality/LESSONS.md`、`README.md` 与 `.claude/PROJECT.md`，请用户确认进入 **S4（效率与复用对照）**

@@ -2,40 +2,132 @@
   "version": 1,
   "steps": {
     "emit_timing": {
-      "inputHash": "sha256:44eadf6b0c9f8611ddb40254bc2b2bc34bb4363f726411d420f98f9a5cbddbc9",
+      "inputHash": "sha256:9f07133940f88683f77b07760c9fe390ac649b9de556d0c96ce79a36013de2e1",
       "outputs": [
         {
-          "path": "projects/PROJECT-S3-VISUAL-16X9/composition/timing.js",
-          "sha256": "MISSING"
+          "path": "composition/timing.js",
+          "sha256": "899bcb9380bb64ac5bd04d7859eb1b4786c51a6935fe18758d5a81f15d7a3946"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T16:26:59"
+      "updatedAt": "2026-12-06T17:05:05"
     },
     "check": {
-      "inputHash": "sha256:a874fe7b9518086ef69f2af5bff51342ba9e95fab80e9551c33682473d935d8a",
+      "inputHash": "sha256:5ec9bcf3bfab1ed51d3fbb2d23d51dcffac6e0e390fa9983fb37bfb0139a91e7",
       "outputs": [
         {
-          "path": "projects/PROJECT-S3-VISUAL-16X9/checks/director-check.json",
-          "sha256": "MISSING"
+          "path": "checks/director-check.json",
+          "sha256": "c8fa2aff0253cd8b1dc832a2ae5ba19fc1fa5ee6c2de5b28dc0adee0da9d22a4"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T16:30:32"
+      "updatedAt": "2026-12-06T17:05:05"
     },
     "output_check": {
-      "inputHash": "c2ec503acccdb3511c7bdd57a1ce4273b40b3a58b1b05aea5dc135069bb36685",
+      "inputHash": "16df720f60ac7876c9df809f684034a61326121b3651e67888c480e517eaaecd",
       "outputs": [
         {
-          "path": "projects/PROJECT-S3-VISUAL-16X9/checks/output.json",
-          "sha256": "MISSING"
+          "path": "checks/output.json",
+          "sha256": "08e8a5dac3dfcd4be13f0525d5f8095ff489e066a31e6b7b88eac5ffd80e0fe2"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T16:34:11"
+      "updatedAt": "2026-12-06T17:08:56"
+    },
+    "scene:SC01": {
+      "inputHash": "sha256:13b73a18357bfed55d796d0b4b3ae19574cdd100235cb8d6edb284681958d551",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC01.html",
+          "sha256": "adbc79641b824f2dd0cd98447ec3dae80e0e91177aff8e72fc37373dff603dcf"
+        },
+        {
+          "path": "composition/params/SC01.js",
+          "sha256": "b853a2cf51485539ce7c664f519025b96193139e5f3ec4624103ebe6fb795318"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-06T17:05:05"
+    },
+    "scene:SC02": {
+      "inputHash": "sha256:a31d99f4c72214e666f223ff896f07f49ad9dcb00725cb0f5d0bdaa422382a44",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC02.html",
+          "sha256": "c3838cafbc9853e548e71180e6d160eea8d8378816f0e801f1257f80226b5e18"
+        },
+        {
+          "path": "composition/params/SC02.js",
+          "sha256": "a1e812a033bfa97bf0f4d6fa1e8d79389119a55cfaa2d8c4cb307182a92b8541"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-06T17:05:05"
+    },
+    "scene:SC03": {
+      "inputHash": "sha256:740dad40f26ffdb5713abcdcf8a44068ebe7e8e3342dcac55b304c9ccf7919ae",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC03.html",
+          "sha256": "52600686fc59f6b59b607b49c7b2097c1c47148482853ada6c8bb64638ede481"
+        },
+        {
+          "path": "composition/params/SC03.js",
+          "sha256": "a6a1adf7c7c1ef604e49658e6a8eeae269174a965e3276593a7680d9691bd935"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-06T17:05:05"
+    },
+    "scene:SC04": {
+      "inputHash": "sha256:1d9b4866ffc3490e59e145442892ec0b5375bac2f1c926874cb720805e25e104",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC04.html",
+          "sha256": "519964b9bc0d6c69a7eb4fb987298f3dfa847d8aef93c8ff4be29aff897cbfc3"
+        },
+        {
+          "path": "composition/params/SC04.js",
+          "sha256": "94e1092461995306a3286ca389f6c2446f02da5065b5d888f57d2e619fd97471"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-06T17:05:05"
+    },
+    "scene:SC05": {
+      "inputHash": "sha256:cc8642cfb5ffadac08488e616725ddd1605fc40f747104dcff40082e7d564e48",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC05.html",
+          "sha256": "e5753f1010066620caa9abab7ffe28a9a587080ae53173152f06416e61657559"
+        },
+        {
+          "path": "composition/params/SC05.js",
+          "sha256": "21ffeff8f65ad4364ba137be77a3f463e0990fc145e38aa64d26b3c9e4d2fe17"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-06T17:05:05"
+    },
+    "assemble": {
+      "inputHash": "sha256:e4db7c118635c2248cdcef04651426362bfa6fd089810131eac653e4dbd79e25",
+      "outputs": [
+        {
+          "path": "composition/index.html",
+          "sha256": "358a60319cb104481eaceaa28148032c76e16fbd89f3cb9c17e00bf57c4cc00a"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-06T17:05:05"
     }
   }
 }
