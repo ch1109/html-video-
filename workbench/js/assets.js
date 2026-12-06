@@ -1,0 +1,394 @@
+/**
+ * 04 资产与基因库中心：风格只读画廊 / 配方参数库 / 私有素材库与拖拽上传入库 / 参考与范例。
+ */
+import { api, escapeHtml } from "./api.js";
+
+export async function renderAssetsView(container, ctx) {
+  container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
+  const [stylesRes, recipesRes, mediaRes, refsRes] = await Promise.all([
+    api.listStyles(),
+    api.listRecipes(),
+    api.listMedia({}),
+    api.listReferences(),
+  ]);
+
+  const styles = stylesRes.styles || [];
+  const recipes = recipesRes.recipes || [];
+  let mediaList = mediaRes.assets || [];
+  const refs = refsRes.references || [];
+  const examples = refsRes.examples || [];
+
+  let subTab = "styles"; // styles | recipes | media | refs
+  let mediaFilterType = "";
+  let mediaQuery = "";
+  let pendingFile = null;
+
+  async function refreshMedia() {
+    const res = await api.listMedia({ q: mediaQuery, type: mediaFilterType });
+    mediaList = res.assets || [];
+    draw();
+  }
+
+  function renderStylesTab() {
+    return `
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${styles.map((s) => {
+          const paletteEntries = Object.entries(s.palette || {});
+          const scaleEntries = Object.entries((s.typography || {}).scale || {});
+          return `
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <h3 class="section-title mono">${escapeHtml(s.ref)}</h3>
+                  <div class="section-sub">${escapeHtml(s.note || s.path)}</div>
+                </div>
+                <span class="status-pill">
+                  <span class="status-dot ${s.locked ? "dot-pass" : "dot-warn"}"></span>
+                  ${s.locked ? "L5 已批准 · 只读锁定" : `候选 (${escapeHtml(s.status)})`}
+                </span>
+              </div>
+
+              <div class="swatch-row">
+                ${paletteEntries.map(([name, hex]) => `
+                  <div class="swatch" data-copy-hex="${escapeHtml(hex)}" title="点击复制 ${escapeHtml(hex)}">
+                    <div class="swatch-color" style="background:${escapeHtml(hex)}"></div>
+                    <div class="swatch-info">
+                      <div style="font-weight:600">${escapeHtml(name)}</div>
+                      <div class="mono" style="color:#71717A">${escapeHtml(hex)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="form-grid-2" style="margin-top:10px;padding-top:12px;border-top:1px solid rgba(24,24,27,0.08)">
+                <div>
+                  <div class="field-label" style="margin-bottom:6px">字阶尺度 (px) · ${escapeHtml(s.canvas.width || 1080)}×${escapeHtml(s.canvas.height || 1920)}</div>
+                  <div class="tag-row">
+                    ${scaleEntries.map(([k, v]) => `<span class="tag mono">${escapeHtml(k)}: ${escapeHtml(v)}px</span>`).join("")}
+                  </div>
+                </div>
+                <div>
+                  <div class="field-label" style="margin-bottom:6px">动效曲线与证据锚点</div>
+                  <div class="tag-row">
+                    ${Object.entries((s.motion || {}).eases || {}).map(([ek, ev]) => `<span class="tag mono">${escapeHtml(ek)}: ${escapeHtml(ev)}</span>`).join("")}
+                    <span class="tag mono">证据覆盖: ${s.evidenceChecks} 项</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="style-specimen" style="background:${escapeHtml(s.palette?.obsidian || s.palette?.ground || "#18181B")};color:${escapeHtml(s.palette?.ivory || s.palette?.ink || "#F4F4F5")}">
+                <div style="display:flex;align-items:baseline;gap:12px">
+                  <span style="font-weight:900;font-size:18px;letter-spacing:-0.01em">120+ 实景标本</span>
+                  <span style="font-size:12px;opacity:0.78">视觉规则与排版对比样本</span>
+                </div>
+                <span class="mono" style="font-size:11px;padding:3px 9px;border-radius:4px;background:${escapeHtml(s.palette?.crimson || s.palette?.cobalt || "#C93B2B")};color:#FFFFFF">ACCENT</span>
+              </div>
+            </article>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderRecipesTab() {
+    return `
+      <div class="projects-grid">
+        ${recipes.map((r) => `
+          <article class="project-card">
+            <div class="project-thumb" data-recipe-detail="${escapeHtml(r.id)}">
+              ${r.previewUrl
+                ? `<img src="${escapeHtml(r.previewUrl)}" alt="${escapeHtml(r.id)}" loading="lazy">`
+                : `<div class="project-thumb-empty mono">${escapeHtml(r.id)}</div>`}
+              <span class="project-thumb-tag mono">${escapeHtml(r.motionLevel)}</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title mono">${escapeHtml(r.ref)}</div>
+                <div class="project-id mono">画幅：${escapeHtml((r.aspectRatios || []).join(" / "))} · 时长：${r.durationFrames?.min || 0}–${r.durationFrames?.max || 0}f</div>
+              </div>
+              <div class="tag-row">
+                ${(r.semanticTags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-block" data-recipe-detail="${escapeHtml(r.id)}">查看 paramsSchema 与边界样例</button>
+              </div>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderMediaTab() {
+    return `
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- 拖拽上传入库区 -->
+        <section class="dropzone" id="media-dropzone">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div>
+              <h3 class="section-title">拖拽或选择素材入库（自动探针 + 缩略图 + catalog 索引）</h3>
+              <div class="section-sub">支持 MP4 / MOV / PNG / JPG / WEBP / WAV / MP3；实际调用 tools/media_ingest.py 落盘至 media/footage/</div>
+            </div>
+            <label class="btn btn-primary btn-sm" style="cursor:pointer">
+              选择本地文件
+              <input type="file" id="media-file-input" hidden accept=".mp4,.mov,.mkv,.webm,.png,.jpg,.jpeg,.webp,.wav,.mp3,.m4a,.aac">
+            </label>
+          </div>
+
+          <form id="media-upload-form" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(24,24,27,0.08);${pendingFile ? "" : "display:none"}">
+            <div class="form-grid-3" style="margin-bottom:10px">
+              <div class="field">
+                <label class="field-label">已选文件</label>
+                <input class="input mono" id="up-filename" readonly value="${escapeHtml(pendingFile?.name || "")}">
+              </div>
+              <div class="field">
+                <label class="field-label">资产 ID (唯一)</label>
+                <input class="input mono" name="assetId" required value="${escapeHtml(pendingFile ? `AST-${pendingFile.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]/g, "-").toUpperCase()}` : "")}">
+              </div>
+              <div class="field">
+                <label class="field-label">授权许可</label>
+                <select class="select" name="license">
+                  <option value="commercial-ok">commercial-ok（可商用）</option>
+                  <option value="reference-only">reference-only（仅参考）</option>
+                  <option value="restricted">restricted（受限）</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-3" style="margin-bottom:10px">
+              <div class="field">
+                <label class="field-label">标签 (逗号分隔)</label>
+                <input class="input" name="tags" placeholder="broll, macro, darkroom">
+              </div>
+              <div class="field">
+                <label class="field-label">可选 VFR 转 CFR (fps)</label>
+                <input class="input mono" name="cfrFps" type="number" step="1" placeholder="留空保持原帧率">
+              </div>
+              <div class="field">
+                <label class="field-label">备注说明</label>
+                <input class="input" name="notes" placeholder="用途或拍摄来源">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px">
+              <button type="button" class="btn btn-ghost btn-sm" id="up-cancel">取消</button>
+              <button type="submit" class="btn btn-primary btn-sm">探针校验并写入素材库</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 搜索过滤 -->
+        <div class="filter-bar" style="margin-bottom:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <input type="search" class="input filter-search" id="media-search-inp" placeholder="检索 ID / 标签 / 备注…" value="${escapeHtml(mediaQuery)}">
+            <div class="segmented" id="media-type-seg">
+              ${[["", "全部"], ["video", "视频"], ["image", "图片"], ["sfx", "音效"], ["font", "字体"]].map(([v, l]) => `
+                <button data-mtype="${v}" class="${mediaFilterType === v ? "active" : ""}">${l}</button>
+              `).join("")}
+            </div>
+          </div>
+          <span class="mono" style="font-size:12px;color:#71717A">共 ${mediaList.length} 项</span>
+        </div>
+
+        <section class="media-grid">
+          ${mediaList.map((a) => {
+            const m = a.meta || {};
+            let previewCls = "media-preview";
+            let previewEl = `<div class="mono">${escapeHtml(a.type)}</div>`;
+            if (a.type === "video" && a.url) {
+              previewEl = `<video src="${escapeHtml(a.url)}" poster="${escapeHtml(a.thumbUrl || "")}" controls preload="none"></video>`;
+            } else if (a.type === "image" && (a.thumbUrl || a.url)) {
+              previewEl = `<img src="${escapeHtml(a.thumbUrl || a.url)}" alt="${escapeHtml(a.id)}" loading="lazy">`;
+            } else if (a.type === "sfx" && a.url) {
+              previewCls = "media-preview is-audio";
+              previewEl = `
+                <svg viewBox="0 0 220 28" width="88%" height="26" aria-hidden="true">
+                  <path d="M2 14 L32 14 L38 6 L44 22 L50 4 L56 24 L62 10 L68 18 L74 14 L120 14 L126 7 L132 21 L138 11 L144 17 L150 14 L218 14"
+                        fill="none" stroke="rgba(24,24,27,0.32)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <audio src="${escapeHtml(a.url)}" controls preload="none" style="width:92%;height:32px"></audio>
+              `;
+            } else if (a.type === "font") {
+              previewCls = "media-preview is-font";
+              const isBlack = /black|900/i.test(String(a.id) + String(a.path));
+              previewEl = `
+                <div class="font-specimen-glyph" style="font-weight:${isBlack ? 900 : 400}">永 · AaBb 120+</div>
+                <div class="font-specimen-sub mono">Noto Sans SC · ${isBlack ? "Black 900" : "Regular 400"}</div>
+              `;
+            }
+            return `
+              <article class="media-card">
+                <div class="${previewCls}">${previewEl}</div>
+                <div class="media-body">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                    <strong class="mono" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(a.id)}</strong>
+                    <span class="tag">${escapeHtml(a.license)}</span>
+                  </div>
+                  <div class="mono" style="font-size:11px;color:#71717A">
+                    ${m.width ? `${m.width}×${m.height}` : ""} ${m.fps ? `@${m.fps}fps` : ""} ${m.durationSec ? `· ${m.durationSec}s` : ""}
+                  </div>
+                  ${a.notes ? `<div style="font-size:12px;color:#52525B">${escapeHtml(a.notes)}</div>` : ""}
+                  <div class="tag-row">${(a.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
+                </div>
+              </article>`;
+          }).join("") || `<div class="empty-state">无匹配素材。</div>`}
+        </section>
+      </div>
+    `;
+  }
+
+  function renderRefsTab() {
+    return `
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <section class="panel">
+          <h3 class="section-title" style="margin-bottom:8px">已导入参考片（references/ · 仅学习拆解，禁止直接商用）</h3>
+          ${refs.map((r) => `
+            <div style="padding:10px 0;border-bottom:1px solid rgba(24,24,27,0.08)">
+              <div class="mono" style="font-weight:600">${escapeHtml(r.id)} · ${r.hasMotionMd ? "已生成 motion.md" : "待拆解"}</div>
+              <div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px">
+                ${(r.keyframes || []).map((kf) => `<img src="${escapeHtml(kf)}" style="height:88px;border-radius:4px;border:1px solid #e4e4e7">`).join("")}
+              </div>
+            </div>
+          `).join("") || `<div class="empty-state">暂无参考片目录。</div>`}
+        </section>
+
+        <section class="panel">
+          <h3 class="section-title" style="margin-bottom:8px">审美范例库（golden-examples/index.json）</h3>
+          <div class="projects-grid">
+            ${examples.map((ex) => `
+              <article class="project-card">
+                <div class="project-thumb">
+                  ${ex.previewUrl ? `<img src="${escapeHtml(ex.previewUrl)}" loading="lazy">` : `<div class="project-thumb-empty mono">${escapeHtml(ex.id)}</div>`}
+                  <span class="project-thumb-tag mono">${escapeHtml(ex.status)}</span>
+                </div>
+                <div class="project-body">
+                  <div class="project-title mono">${escapeHtml(ex.id)} · ${escapeHtml(ex.displayMode)}</div>
+                  <div style="font-size:12px;color:#52525B">${escapeHtml(ex.visualReason)}</div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function draw() {
+    let inner = "";
+    if (subTab === "styles") inner = renderStylesTab();
+    else if (subTab === "recipes") inner = renderRecipesTab();
+    else if (subTab === "media") inner = renderMediaTab();
+    else inner = renderRefsTab();
+
+    container.innerHTML = `
+      <div class="filter-bar">
+        <div class="segmented" id="ast-subtabs">
+          <button data-tab="styles" class="${subTab === "styles" ? "active" : ""}">风格系统 (${styles.length})</button>
+          <button data-tab="recipes" class="${subTab === "recipes" ? "active" : ""}">场景配方 (${recipes.length})</button>
+          <button data-tab="media" class="${subTab === "media" ? "active" : ""}">私有素材与上传 (${mediaList.length})</button>
+          <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}">参考与范例 (${examples.length})</button>
+        </div>
+      </div>
+      ${inner}
+    `;
+
+    container.querySelectorAll("#ast-subtabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        subTab = btn.dataset.tab;
+        draw();
+      });
+    });
+
+    container.querySelectorAll("[data-copy-hex]").forEach((el) => {
+      el.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(el.dataset.copyHex);
+          ctx.toast(`已复制色值 ${el.dataset.copyHex}`);
+        } catch {
+          ctx.toast(el.dataset.copyHex);
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-recipe-detail]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const r = recipes.find((x) => x.id === el.dataset.recipeDetail);
+        if (!r) return;
+        ctx.openModal(`配方详情 · ${r.ref}`, `
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="mono" style="font-size:12px;color:#52525B">兼容风格：${escapeHtml((r.compatibleStyles || []).join(", "))}</div>
+            <div>
+              <div class="field-label">paramsSchema</div>
+              <pre class="mono" style="background:#F7F6F3;padding:12px;border-radius:6px;font-size:11px;overflow:auto;max-height:220px">${escapeHtml(JSON.stringify(r.paramsSchema, null, 2))}</pre>
+            </div>
+            <div>
+              <div class="field-label">short.json 示例</div>
+              <pre class="mono" style="background:#F7F6F3;padding:12px;border-radius:6px;font-size:11px;overflow:auto;max-height:180px">${escapeHtml(JSON.stringify(r.examples?.short || {}, null, 2))}</pre>
+            </div>
+          </div>
+        `);
+      });
+    });
+
+    if (subTab === "media") {
+      const dz = container.querySelector("#media-dropzone");
+      const fileInput = container.querySelector("#media-file-input");
+      const upForm = container.querySelector("#media-upload-form");
+
+      dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("is-dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("is-dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("is-dragover");
+        const f = e.dataTransfer?.files?.[0];
+        if (f) {
+          pendingFile = f;
+          draw();
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (f) {
+          pendingFile = f;
+          draw();
+        }
+      });
+
+      container.querySelector("#up-cancel")?.addEventListener("click", () => {
+        pendingFile = null;
+        draw();
+      });
+
+      upForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!pendingFile) return;
+        const fd = new FormData(upForm);
+        fd.append("file", pendingFile);
+        try {
+          const out = await api.uploadMedia(fd);
+          ctx.toast(`素材 ${out.asset?.id || ""} 已校验入库并刷新目录`);
+          pendingFile = null;
+          await refreshMedia();
+        } catch (err) {
+          ctx.toast(err.message || "入库失败", true);
+        }
+      });
+
+      const ms = container.querySelector("#media-search-inp");
+      ms.addEventListener("input", async (e) => {
+        mediaQuery = e.target.value;
+        await refreshMedia();
+        const again = container.querySelector("#media-search-inp");
+        again?.focus();
+        again?.setSelectionRange(mediaQuery.length, mediaQuery.length);
+      });
+
+      container.querySelectorAll("#media-type-seg button").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          mediaFilterType = btn.dataset.mtype;
+          await refreshMedia();
+        });
+      });
+    }
+  }
+
+  draw();
+}

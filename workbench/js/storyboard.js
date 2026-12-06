@@ -1,0 +1,534 @@
+/**
+ * 03 可视化分镜与配方编辑器：脚本保存 + Scene/Shot 增删排 + 基于 paramsSchema 动态渲染表单 + 私有素材挑选。
+ */
+import { api, escapeHtml } from "./api.js";
+
+const DISPLAY_MODES = [
+  "motion-graphics",
+  "talk-over-broll",
+  "pip-talk-on-media",
+  "split-screen",
+  "callout-overlay",
+  "broll-clean",
+];
+
+function cloneJson(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+export async function renderStoryboardView(container, ctx) {
+  const projects = ctx.state.projectsCache || [];
+  if (!projects.length) {
+    container.innerHTML = `<div class="panel empty-state">暂无项目，请先新建项目。</div>`;
+    return;
+  }
+
+  let pid = ctx.state.activeProjectId || projects[0].projectId;
+  const [detailRes, recipesRes] = await Promise.all([api.getProject(pid), api.listRecipes()]);
+  let detail = detailRes;
+  const recipes = recipesRes.recipes || [];
+
+  let scriptDraft = detail.script || "";
+  let sb = detail.storyboard
+    ? cloneJson(detail.storyboard)
+    : {
+        fps: Number(detail.project?.delivery?.fps || 30),
+        timingDriver: detail.project?.timingDriver || "speech",
+        scenes: [
+          {
+            sceneId: "SC01",
+            title: "主序列",
+            intensity: "medium",
+            shots: [
+              { shotId: "S001", startFrame: 0, endFrameExclusive: 120, displayMode: "motion-graphics" },
+            ],
+          },
+        ],
+      };
+
+  let selSceneIdx = 0;
+  let selShotIdx = 0;
+  let editMode = "form"; // form | json
+  let saveErrors = [];
+
+  function findRecipe(ref) {
+    if (!ref) return null;
+    const base = String(ref).split("@")[0];
+    return recipes.find((r) => r.ref === ref || r.id === base) || null;
+  }
+
+  function ensureSelection() {
+    if (!sb.scenes.length) {
+      sb.scenes.push({
+        sceneId: "SC01",
+        title: "新场景",
+        intensity: "medium",
+        shots: [{ shotId: "S001", startFrame: 0, endFrameExclusive: 90, displayMode: "motion-graphics" }],
+      });
+    }
+    selSceneIdx = Math.max(0, Math.min(selSceneIdx, sb.scenes.length - 1));
+    const shots = sb.scenes[selSceneIdx].shots || [];
+    if (!shots.length) {
+      shots.push({ shotId: `S${String(Date.now()).slice(-3)}`, startFrame: 0, endFrameExclusive: 90 });
+      sb.scenes[selSceneIdx].shots = shots;
+    }
+    selShotIdx = Math.max(0, Math.min(selShotIdx, shots.length - 1));
+  }
+
+  async function openMediaPickerModal(onPick) {
+    const mediaRes = await api.listMedia({});
+    const assets = (mediaRes.assets || []).filter((a) => a.type === "video" || a.type === "image");
+    const html = `
+      <div class="field" style="margin-bottom:12px">
+        <input class="input" id="mp-search" placeholder="筛选私有素材 ID / 标签…">
+      </div>
+      <div id="mp-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-height:52vh;overflow:auto">
+        ${assets.map((a) => `
+          <button type="button" class="panel panel-tight" data-pick-path="${escapeHtml(a.path)}" style="text-align:left;cursor:pointer;padding:8px">
+            <div style="aspect-ratio:16/9;background:#111113;border-radius:4px;overflow:hidden;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#A1A1AA;font-size:11px">
+              ${a.thumbUrl || a.url ? `<img src="${escapeHtml(a.thumbUrl || a.url)}" style="width:100%;height:100%;object-fit:cover">` : escapeHtml(a.type)}
+            </div>
+            <div class="mono" style="font-size:11px;font-weight:600">${escapeHtml(a.id)}</div>
+            <div style="font-size:11px;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.path)}</div>
+          </button>
+        `).join("") || `<div class="empty-state">私有库暂无可用视频或图片，请先前往「资产与基因库」上传入库。</div>`}
+      </div>
+    `;
+    ctx.openModal("从私有素材库选择资源", html);
+    document.querySelectorAll("[data-pick-path]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        onPick(btn.dataset.pickPath);
+        ctx.closeModal();
+      });
+    });
+  }
+
+  function renderSchemaParams(recipe, paramsObj) {
+    if (!recipe) {
+      return `<div style="font-size:12px;color:#71717A;padding:8px 0">当前镜头未绑定配方，将按导演自定义实现或原生 HTML 处理。</div>`;
+    }
+    const schema = recipe.paramsSchema || {};
+    const props = schema.properties || {};
+    const requiredSet = new Set(schema.required || []);
+    const keys = Object.keys(props);
+    if (!keys.length) return `<div style="font-size:12px;color:#71717A">该配方无参数字段。</div>`;
+
+    return `
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        ${keys.map((k) => {
+          const prop = props[k] || {};
+          const val = paramsObj?.[k];
+          const reqMark = requiredSet.has(k) ? `<span style="color:#C93B2B">*</span>` : "";
+          const hint = [
+            prop.type,
+            prop.minLength ? `≥${prop.minLength}字` : "",
+            prop.maxLength ? `≤${prop.maxLength}字` : "",
+            prop.minimum !== undefined ? `min ${prop.minimum}` : "",
+            prop.maximum !== undefined ? `max ${prop.maximum}` : "",
+          ].filter(Boolean).join(" · ");
+
+          const isMediaField = /media|asset|image|video/i.test(k);
+          let control = "";
+          if (Array.isArray(prop.enum)) {
+            control = `
+              <select class="select" data-param-key="${escapeHtml(k)}" data-param-type="${escapeHtml(prop.type || "string")}">
+                ${prop.enum.map((opt) => `<option value="${escapeHtml(opt)}" ${val === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+              </select>`;
+          } else if (prop.type === "boolean") {
+            control = `
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+                <input type="checkbox" data-param-key="${escapeHtml(k)}" data-param-type="boolean" ${val ? "checked" : ""}>
+                <span>启用 ${escapeHtml(k)}</span>
+              </label>`;
+          } else if (prop.type === "integer" || prop.type === "number") {
+            control = `<input class="input mono" type="number" step="${prop.type === "integer" ? "1" : "0.1"}" data-param-key="${escapeHtml(k)}" data-param-type="${escapeHtml(prop.type)}" value="${val !== undefined && val !== null ? escapeHtml(val) : ""}">`;
+          } else if (prop.type === "array" || prop.type === "object") {
+            control = `<textarea class="textarea mono" rows="2" data-param-key="${escapeHtml(k)}" data-param-type="json">${escapeHtml(val !== undefined ? JSON.stringify(val) : (prop.type === "array" ? "[]" : "{}"))}</textarea>`;
+          } else if (isMediaField) {
+            control = `
+              <div style="display:flex;gap:6px">
+                <input class="input mono" data-param-key="${escapeHtml(k)}" data-param-type="string" value="${escapeHtml(val ?? "")}" placeholder="media/footage/...">
+                <button type="button" class="btn btn-sm" data-pick-media-for="${escapeHtml(k)}">选素材</button>
+              </div>`;
+          } else {
+            control = `<input class="input" data-param-key="${escapeHtml(k)}" data-param-type="string" value="${escapeHtml(val ?? "")}">`;
+          }
+
+          return `
+            <div class="field">
+              <label class="field-label">
+                <span class="mono">${escapeHtml(k)} ${reqMark}</span>
+                <span class="field-hint mono">${escapeHtml(hint)}</span>
+              </label>
+              ${control}
+            </div>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function draw() {
+    ensureSelection();
+    const curScene = sb.scenes[selSceneIdx];
+    const curShot = curScene.shots[selShotIdx];
+    const fps = Number(sb.fps || 30);
+    const allShots = sb.scenes.flatMap((s, si) => (s.shots || []).map((sh, hi) => ({ s, sh, si, hi })));
+    const totalFrames = allShots.reduce((m, x) => Math.max(m, Number(x.sh.endFrameExclusive || 0)), 1);
+    const charCount = scriptDraft.replace(/\s+/g, "").length;
+    const matchedRecipe = findRecipe(curShot.recipeRef || curScene.recipeRef);
+
+    container.innerHTML = `
+      <div class="filter-bar" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <select class="select" id="sb-proj-switch" style="width:auto;min-width:250px;font-weight:500">
+            ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.projectId)} · ${escapeHtml(p.title)}</option>`).join("")}
+          </select>
+          <span class="mono" style="font-size:12px;color:#71717A">fps: ${fps} · 总帧数: ${totalFrames} (${(totalFrames / fps).toFixed(1)}s)</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="segmented" id="sb-mode-seg">
+            <button data-mode="form" class="${editMode === "form" ? "active" : ""}">可视化表单</button>
+            <button data-mode="json" class="${editMode === "json" ? "active" : ""}">JSON 源码</button>
+          </div>
+          <button class="btn btn-primary btn-sm" id="sb-save-btn">校验并保存分镜</button>
+        </div>
+      </div>
+
+      ${saveErrors.length ? `<div class="error-banner"><strong>校验未通过：</strong><ul style="margin:6px 0 0 18px;padding:0">${saveErrors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
+
+      <div class="sb-layout">
+        <!-- 左栏：脚本 + 大纲 -->
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel panel-tight">
+            <div class="section-head" style="margin-bottom:8px">
+              <h3 class="section-title">口播 / 旁白脚本</h3>
+              <span class="mono" style="font-size:11px;color:#71717A">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
+            </div>
+            <textarea class="textarea" id="sb-script-box" rows="6" placeholder="粘贴或编辑项目脚本…">${escapeHtml(scriptDraft)}</textarea>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px">
+              <button class="btn btn-sm" id="sb-save-script">保存脚本</button>
+            </div>
+          </section>
+
+          <section class="panel panel-tight">
+            <div class="section-head" style="margin-bottom:8px">
+              <h3 class="section-title">时间线序列 (${sb.scenes.length} 幕 / ${allShots.length} 镜)</h3>
+              <button class="btn btn-xs" id="sb-add-scene">+ 加一幕</button>
+            </div>
+
+            <div class="timeline-bar">
+              ${allShots.map(({ sh, si, hi }) => {
+                const dur = Math.max(1, (sh.endFrameExclusive || 0) - (sh.startFrame || 0));
+                const pct = ((dur / totalFrames) * 100).toFixed(2);
+                const active = si === selSceneIdx && hi === selShotIdx ? "active" : "";
+                return `<div class="timeline-seg ${active} mono" style="width:${pct}%" data-sel-si="${si}" data-sel-hi="${hi}" title="${escapeHtml(sh.shotId)} (${sh.startFrame}-${sh.endFrameExclusive})">${escapeHtml(sh.shotId)}</div>`;
+              }).join("")}
+            </div>
+
+            <div class="scene-tree">
+              ${sb.scenes.map((sc, si) => `
+                <div class="scene-group">
+                  <div class="scene-head">
+                    <span class="mono">${escapeHtml(sc.sceneId)} · ${escapeHtml(sc.title || "未命名")}</span>
+                    <div style="display:flex;gap:4px">
+                      <button class="btn btn-xs btn-ghost" data-add-shot="${si}">+ 镜头</button>
+                      ${sb.scenes.length > 1 ? `<button class="btn btn-xs btn-ghost" data-del-scene="${si}">删幕</button>` : ""}
+                    </div>
+                  </div>
+                  ${(sc.shots || []).map((sh, hi) => {
+                    const active = si === selSceneIdx && hi === selShotIdx ? "active" : "";
+                    return `
+                      <div class="shot-pill ${active}" data-sel-si="${si}" data-sel-hi="${hi}">
+                        <div>
+                          <strong class="mono">${escapeHtml(sh.shotId)}</strong>
+                          <span style="color:#71717A;margin-left:6px">${escapeHtml(sh.recipeRef ? String(sh.recipeRef).split("@")[0] : (sh.displayMode || "自定义"))}</span>
+                        </div>
+                        <span class="mono" style="font-size:11px;color:#71717A">${sh.startFrame}–${sh.endFrameExclusive}f</span>
+                      </div>`;
+                  }).join("")}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+
+        <!-- 右栏：当前镜头编辑区或 JSON 源码 -->
+        <section class="panel">
+          ${editMode === "json" ? `
+            <div class="section-head">
+              <h3 class="section-title">storyboard.json 源码</h3>
+              <span class="section-sub">可直接粘贴整份分镜 JSON，点击右上角保存校验</span>
+            </div>
+            <textarea class="textarea mono" id="sb-json-raw" rows="24">${escapeHtml(JSON.stringify(sb, null, 2))}</textarea>
+          ` : `
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">镜头属性 · <span class="mono">${escapeHtml(curScene.sceneId)} / ${escapeHtml(curShot.shotId)}</span></h3>
+                <div class="section-sub">时长 ${((curShot.endFrameExclusive - curShot.startFrame) / fps).toFixed(2)} 秒</div>
+              </div>
+              ${curScene.shots.length > 1 ? `<button class="btn btn-xs btn-ghost" id="sb-del-shot">删除此镜头</button>` : ""}
+            </div>
+
+            <div class="form-grid-3" style="margin-bottom:12px">
+              <div class="field">
+                <label class="field-label">Scene ID</label>
+                <input class="input mono" id="inp-scene-id" value="${escapeHtml(curScene.sceneId)}">
+              </div>
+              <div class="field">
+                <label class="field-label">场景名称</label>
+                <input class="input" id="inp-scene-title" value="${escapeHtml(curScene.title || "")}">
+              </div>
+              <div class="field">
+                <label class="field-label">情绪强度</label>
+                <select class="select" id="inp-scene-int">
+                  ${["low", "medium", "high"].map((v) => `<option value="${v}" ${curScene.intensity === v ? "selected" : ""}>${v}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3" style="margin-bottom:14px">
+              <div class="field">
+                <label class="field-label">Shot ID</label>
+                <input class="input mono" id="inp-shot-id" value="${escapeHtml(curShot.shotId)}">
+              </div>
+              <div class="field">
+                <label class="field-label">起始帧 (含)</label>
+                <input class="input mono" type="number" min="0" id="inp-start-frame" value="${curShot.startFrame}">
+              </div>
+              <div class="field">
+                <label class="field-label">结束帧 (不含)</label>
+                <input class="input mono" type="number" min="1" id="inp-end-frame" value="${curShot.endFrameExclusive}">
+              </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom:16px">
+              <div class="field">
+                <label class="field-label">混装模式 (displayMode)</label>
+                <select class="select mono" id="inp-display-mode">
+                  ${DISPLAY_MODES.map((m) => `<option value="${m}" ${curShot.displayMode === m ? "selected" : ""}>${m}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">绑定配方 (recipeRef)</label>
+                <select class="select mono" id="inp-recipe-ref">
+                  <option value="">无绑定（自由/原创实现）</option>
+                  ${recipes.map((r) => `<option value="${escapeHtml(r.ref)}" ${(curShot.recipeRef === r.ref || curShot.recipeRef === r.id) ? "selected" : ""}>${escapeHtml(r.ref)} (${r.motionLevel})</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid rgba(24,24,27,0.08);padding-top:14px">
+              <div class="section-head" style="margin-bottom:6px">
+                <h4 class="section-title">配方参数 (paramsSchema 自动生成)</h4>
+                ${matchedRecipe ? `
+                  <div style="display:flex;gap:6px">
+                    ${matchedRecipe.examples?.short ? `<button class="btn btn-xs" id="sb-fill-short">填入 short 示例</button>` : ""}
+                    ${matchedRecipe.examples?.long ? `<button class="btn btn-xs" id="sb-fill-long">填入 long 示例</button>` : ""}
+                  </div>` : ""}
+              </div>
+              ${renderSchemaParams(matchedRecipe, curShot.params || {})}
+            </div>
+          `}
+        </section>
+      </div>
+    `;
+
+    // 切换项目
+    container.querySelector("#sb-proj-switch").addEventListener("change", async (e) => {
+      pid = e.target.value;
+      ctx.selectProject(pid);
+      detail = await api.getProject(pid);
+      scriptDraft = detail.script || "";
+      sb = detail.storyboard
+        ? cloneJson(detail.storyboard)
+        : { fps: 30, timingDriver: "speech", scenes: [] };
+      selSceneIdx = 0;
+      selShotIdx = 0;
+      saveErrors = [];
+      draw();
+    });
+
+    // 脚本保存
+    const scriptBox = container.querySelector("#sb-script-box");
+    scriptBox.addEventListener("input", () => { scriptDraft = scriptBox.value; });
+    container.querySelector("#sb-save-script").addEventListener("click", async () => {
+      try {
+        const res = await api.saveScript(pid, scriptDraft);
+        ctx.toast(`脚本已保存（${res.chars} 字）`);
+      } catch (err) {
+        ctx.toast(err.message || "保存脚本失败", true);
+      }
+    });
+
+    // 模式切换
+    container.querySelectorAll("#sb-mode-seg button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (editMode === "json") {
+          try {
+            sb = JSON.parse(container.querySelector("#sb-json-raw").value);
+          } catch (err) {
+            ctx.toast(`JSON 解析失败：${err.message}`, true);
+            return;
+          }
+        }
+        editMode = btn.dataset.mode;
+        draw();
+      });
+    });
+
+    // 选择镜头
+    container.querySelectorAll("[data-sel-si]").forEach((el) => {
+      el.addEventListener("click", () => {
+        selSceneIdx = Number(el.dataset.selSi);
+        selShotIdx = Number(el.dataset.selHi);
+        draw();
+      });
+    });
+
+    // 增删 Scene / Shot
+    container.querySelector("#sb-add-scene")?.addEventListener("click", () => {
+      const lastEnd = sb.scenes.reduce((m, s) => Math.max(m, ...(s.shots || []).map((x) => x.endFrameExclusive || 0)), 0);
+      const nextN = sb.scenes.length + 1;
+      sb.scenes.push({
+        sceneId: `SC${String(nextN).padStart(2, "0")}`,
+        title: `第 ${nextN} 幕`,
+        intensity: "medium",
+        shots: [{ shotId: `S${String(allShots.length + 1).padStart(3, "0")}`, startFrame: lastEnd, endFrameExclusive: lastEnd + 90, displayMode: "motion-graphics" }],
+      });
+      selSceneIdx = sb.scenes.length - 1;
+      selShotIdx = 0;
+      draw();
+    });
+
+    container.querySelectorAll("[data-add-shot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const si = Number(btn.dataset.addShot);
+        const shots = sb.scenes[si].shots || [];
+        const lastEnd = shots.length ? shots[shots.length - 1].endFrameExclusive : 0;
+        shots.push({
+          shotId: `S${String(allShots.length + 1).padStart(3, "0")}`,
+          startFrame: lastEnd,
+          endFrameExclusive: lastEnd + 90,
+          displayMode: "motion-graphics",
+        });
+        selSceneIdx = si;
+        selShotIdx = shots.length - 1;
+        draw();
+      });
+    });
+
+    container.querySelectorAll("[data-del-scene]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sb.scenes.splice(Number(btn.dataset.delScene), 1);
+        selSceneIdx = 0;
+        selShotIdx = 0;
+        draw();
+      });
+    });
+
+    container.querySelector("#sb-del-shot")?.addEventListener("click", () => {
+      curScene.shots.splice(selShotIdx, 1);
+      selShotIdx = Math.max(0, selShotIdx - 1);
+      draw();
+    });
+
+    // 表单双向同步到 sb 对象
+    if (editMode === "form") {
+      container.querySelector("#inp-scene-id").addEventListener("input", (e) => { curScene.sceneId = e.target.value; });
+      container.querySelector("#inp-scene-title").addEventListener("input", (e) => { curScene.title = e.target.value; });
+      container.querySelector("#inp-scene-int").addEventListener("change", (e) => { curScene.intensity = e.target.value; });
+      container.querySelector("#inp-shot-id").addEventListener("input", (e) => { curShot.shotId = e.target.value; });
+      container.querySelector("#inp-start-frame").addEventListener("change", (e) => { curShot.startFrame = Number(e.target.value || 0); });
+      container.querySelector("#inp-end-frame").addEventListener("change", (e) => { curShot.endFrameExclusive = Number(e.target.value || 0); });
+      container.querySelector("#inp-display-mode").addEventListener("change", (e) => { curShot.displayMode = e.target.value; });
+
+      container.querySelector("#inp-recipe-ref").addEventListener("change", (e) => {
+        const ref = e.target.value;
+        if (!ref) {
+          delete curShot.recipeRef;
+          delete curShot.params;
+        } else {
+          curShot.recipeRef = ref;
+          const r = findRecipe(ref);
+          if (!curShot.params && r?.examples?.short?.params) {
+            curShot.params = cloneJson(r.examples.short.params);
+          } else if (!curShot.params) {
+            curShot.params = {};
+          }
+        }
+        draw();
+      });
+
+      container.querySelector("#sb-fill-short")?.addEventListener("click", () => {
+        if (matchedRecipe?.examples?.short?.params) {
+          curShot.params = cloneJson(matchedRecipe.examples.short.params);
+          draw();
+        }
+      });
+      container.querySelector("#sb-fill-long")?.addEventListener("click", () => {
+        if (matchedRecipe?.examples?.long?.params) {
+          curShot.params = cloneJson(matchedRecipe.examples.long.params);
+          draw();
+        }
+      });
+
+      container.querySelectorAll("[data-param-key]").forEach((el) => {
+        const key = el.dataset.paramKey;
+        const ptype = el.dataset.paramType;
+        const updateVal = () => {
+          curShot.params = curShot.params || {};
+          if (ptype === "boolean") {
+            curShot.params[key] = el.checked;
+          } else if (ptype === "integer") {
+            curShot.params[key] = el.value === "" ? undefined : parseInt(el.value, 10);
+          } else if (ptype === "number") {
+            curShot.params[key] = el.value === "" ? undefined : parseFloat(el.value);
+          } else if (ptype === "json") {
+            try { curShot.params[key] = JSON.parse(el.value); } catch { /* 留待保存或修复 */ }
+          } else {
+            if (el.value === "") delete curShot.params[key];
+            else curShot.params[key] = el.value;
+          }
+        };
+        el.addEventListener("input", updateVal);
+        el.addEventListener("change", updateVal);
+      });
+
+      container.querySelectorAll("[data-pick-media-for]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.pickMediaFor;
+          openMediaPickerModal((pickedPath) => {
+            curShot.params = curShot.params || {};
+            curShot.params[k] = pickedPath;
+            draw();
+          });
+        });
+      });
+    }
+
+    // 保存并校验
+    container.querySelector("#sb-save-btn").addEventListener("click", async () => {
+      saveErrors = [];
+      if (editMode === "json") {
+        try {
+          sb = JSON.parse(container.querySelector("#sb-json-raw").value);
+        } catch (err) {
+          saveErrors = [`JSON 解析失败：${err.message}`];
+          draw();
+          return;
+        }
+      }
+      try {
+        await api.saveStoryboard(pid, sb);
+        ctx.toast("分镜与配方参数校验通过，已写入 plan/storyboard.json");
+        draw();
+      } catch (err) {
+        saveErrors = Array.isArray(err.details) && err.details.length ? err.details : [err.message || "校验失败"];
+        ctx.toast("分镜校验未通过", true);
+        draw();
+      }
+    });
+  }
+
+  draw();
+}

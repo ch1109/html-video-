@@ -1,0 +1,199 @@
+/**
+ * 工作台前端主入口：路由、全局状态、顶部工具栏与 Modal/Toast 管理。
+ */
+import { api, escapeHtml } from "./js/api.js";
+import { createJobController } from "./js/jobs.js";
+import { openNewProjectModal, renderProjectsView } from "./js/projects.js";
+import { renderReviewView } from "./js/review.js";
+import { renderStoryboardView } from "./js/storyboard.js";
+import { renderAssetsView } from "./js/assets.js";
+
+const mainCanvas = document.getElementById("main-canvas");
+const topbarTitle = document.getElementById("topbar-title");
+const topbarCrumb = document.getElementById("topbar-crumb");
+const topbarActions = document.getElementById("topbar-actions");
+const sidebarName = document.getElementById("sidebar-project-name");
+const sidebarMeta = document.getElementById("sidebar-project-meta");
+const modalBackdrop = document.getElementById("modal-backdrop");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+const toastStack = document.getElementById("toast-stack");
+
+const state = {
+  route: "projects",
+  activeProjectId: null,
+  projectsCache: [],
+};
+
+function toast(message, isError = false) {
+  const el = document.createElement("div");
+  el.className = `toast ${isError ? "is-error" : ""}`;
+  el.textContent = message;
+  toastStack.appendChild(el);
+  setTimeout(() => el.remove(), 3400);
+}
+
+function openModal(title, htmlContent) {
+  modalTitle.textContent = title;
+  modalBody.innerHTML = htmlContent;
+  modalBackdrop.hidden = false;
+}
+
+function closeModal() {
+  modalBackdrop.hidden = true;
+  modalBody.innerHTML = "";
+}
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", (e) => {
+  if (e.target === modalBackdrop) closeModal();
+});
+
+const ctx = {
+  state,
+  toast,
+  openModal,
+  closeModal,
+  selectProject,
+  navigate,
+  jobs: null,
+  onJobCompleted: () => {
+    if (state.route !== "assets") {
+      renderCurrentRoute();
+    }
+  },
+};
+
+const jobs = createJobController(ctx);
+ctx.jobs = jobs;
+
+function selectProject(pid) {
+  state.activeProjectId = pid;
+  const found = state.projectsCache.find((p) => p.projectId === pid);
+  if (found) {
+    sidebarName.textContent = found.title || found.projectId;
+    const d = found.delivery || {};
+    sidebarMeta.textContent = `${found.projectId} · ${d.width || 1080}×${d.height || 1920}`;
+  } else if (pid) {
+    sidebarName.textContent = pid;
+    sidebarMeta.textContent = pid;
+  } else {
+    sidebarName.textContent = "未选择项目";
+    sidebarMeta.textContent = "—";
+  }
+}
+
+async function ensureActiveProject() {
+  const res = await api.listProjects();
+  state.projectsCache = res.projects || [];
+  if (!state.activeProjectId || !state.projectsCache.some((p) => p.projectId === state.activeProjectId)) {
+    const preferred =
+      state.projectsCache.find((p) => p.projectId === "PROJECT-CRS-16X9-DIRECTOR") ||
+      state.projectsCache.find((p) => p.exportCount > 0) ||
+      state.projectsCache[0];
+    if (preferred) selectProject(preferred.projectId);
+  } else {
+    selectProject(state.activeProjectId);
+  }
+  return state.projectsCache;
+}
+
+function updateTopbar() {
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.route === state.route);
+  });
+
+  const pid = state.activeProjectId;
+  if (state.route === "projects") {
+    topbarTitle.textContent = "项目总览";
+    topbarCrumb.textContent = "projects/";
+    topbarActions.innerHTML = `
+      <button class="btn btn-ghost btn-sm" id="tb-sync">刷新索引</button>
+      <button class="btn btn-primary btn-sm" id="tb-new">+ 新建项目</button>
+    `;
+    document.getElementById("tb-sync").addEventListener("click", () => jobs.trigger("sync_registry"));
+    document.getElementById("tb-new").addEventListener("click", () => openNewProjectModal(ctx));
+  } else if (state.route === "review") {
+    topbarTitle.textContent = "审片与对照";
+    topbarCrumb.textContent = pid ? `projects/${pid}/exports/` : "未选择项目";
+    topbarActions.innerHTML = `
+      <button class="btn btn-ghost btn-sm" id="tb-static">导出离线审核页</button>
+      <button class="btn btn-ghost btn-sm" id="tb-hf">HyperFrames 预览</button>
+      <button class="btn btn-primary btn-sm" id="tb-check">执行质检 (check)</button>
+    `;
+    document.getElementById("tb-static").addEventListener("click", () => pid && jobs.trigger("export_static_review", pid));
+    document.getElementById("tb-hf").addEventListener("click", () => pid && jobs.trigger("open_hf_studio", pid));
+    document.getElementById("tb-check").addEventListener("click", () => pid && jobs.trigger("check", pid));
+  } else if (state.route === "storyboard") {
+    topbarTitle.textContent = "分镜与配方编排";
+    topbarCrumb.textContent = pid ? `projects/${pid}/plan/storyboard.json` : "未选择项目";
+    topbarActions.innerHTML = `
+      <button class="btn btn-ghost btn-sm" id="tb-asm">配方装配 (assemble)</button>
+      <button class="btn btn-ghost btn-sm" id="tb-chk">检查 (check)</button>
+      <button class="btn btn-primary btn-sm" id="tb-rnd">导出成片 (render)</button>
+    `;
+    document.getElementById("tb-asm").addEventListener("click", () => pid && jobs.trigger("assemble", pid));
+    document.getElementById("tb-chk").addEventListener("click", () => pid && jobs.trigger("check", pid));
+    document.getElementById("tb-rnd").addEventListener("click", () => pid && jobs.trigger("render", pid));
+  } else if (state.route === "assets") {
+    topbarTitle.textContent = "资产与基因库";
+    topbarCrumb.textContent = "styles/ · scenes/ · media/catalog.json";
+    topbarActions.innerHTML = `
+      <button class="btn btn-ghost btn-sm" id="tb-sync2">同步目录索引</button>
+    `;
+    document.getElementById("tb-sync2").addEventListener("click", () => jobs.trigger("sync_registry"));
+  }
+}
+
+async function renderCurrentRoute() {
+  await ensureActiveProject();
+  updateTopbar();
+  try {
+    if (state.route === "projects") {
+      await renderProjectsView(mainCanvas, ctx);
+    } else if (state.route === "review") {
+      await renderReviewView(mainCanvas, ctx);
+    } else if (state.route === "storyboard") {
+      await renderStoryboardView(mainCanvas, ctx);
+    } else if (state.route === "assets") {
+      await renderAssetsView(mainCanvas, ctx);
+    }
+  } catch (err) {
+    mainCanvas.innerHTML = `<div class="panel"><div class="error-banner">${escapeHtml(err.message || "页面加载失败")}</div></div>`;
+  }
+}
+
+function navigate(route, projectId = null, updateHash = true) {
+  state.route = route;
+  if (projectId) selectProject(projectId);
+  if (updateHash) {
+    const hash = projectId && route !== "projects" && route !== "assets"
+      ? `#${route}/${encodeURIComponent(projectId)}`
+      : `#${route}`;
+    if (window.location.hash !== hash) window.location.hash = hash;
+  }
+  renderCurrentRoute();
+}
+
+function parseHash() {
+  const raw = (window.location.hash || "#projects").slice(1);
+  const [routePart, pidPart] = raw.split("/");
+  const validRoutes = new Set(["projects", "review", "storyboard", "assets"]);
+  const route = validRoutes.has(routePart) ? routePart : "projects";
+  const pid = pidPart ? decodeURIComponent(pidPart) : null;
+  navigate(route, pid, false);
+}
+
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => navigate(btn.dataset.route, state.activeProjectId));
+});
+
+document.getElementById("btn-run-doctor").addEventListener("click", () => {
+  jobs.trigger("doctor");
+});
+
+window.addEventListener("hashchange", parseHash);
+
+// 初始化
+parseHash();
+jobs.refresh();

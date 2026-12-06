@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""AI Video Studio 本地创作工作台 HTTP 服务与 CLI（S4）。
+
+用法：
+  .venv/bin/python tools/workbench.py --port 4173 --open
+  .venv/bin/python tools/workbench.py --export-static PROJECT-CRS-16X9-DIRECTOR
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import mimetypes
+import re
+import sys
+import urllib.parse
+import webbrowser
+from email.parser import BytesParser
+from email.policy import default as email_default_policy
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from tools import workbench_api as api  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CHUNK_SIZE = 65536
+
+EXTRA_MIME = {
+    ".mp4": "video/mp4",
+    ".mov": "video/quicktime",
+    ".webm": "video/webm",
+    ".mkv": "video/x-matroska",
+    ".wav": "audio/wav",
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".aac": "audio/aac",
+    ".otf": "font/otf",
+    ".ttf": "font/ttf",
+    ".woff2": "font/woff2",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".mjs": "application/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".html": "text/html; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+}
+
+RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
+
+
+def parse_range_header(header: str | None, total_size: int) -> tuple[int, int] | None:
+    """解析单段 HTTP Range 头；返回闭区间 (start, end)，无 Range 返回 None，非法越界抛 ValueError。"""
+    if not header:
+        return None
+    m = RANGE_RE.match(header.strip())
+    if not m:
+        raise ValueError("INVALID_RANGE")
+    start_s, end_s = m.group(1), m.group(2)
+    if total_size <= 0:
+        raise ValueError("RANGE_OUT_OF_BOUNDS")
+    if start_s == "" and end_s == "":
+        raise ValueError("INVALID_RANGE")
+    if start_s == "":
+        suffix = int(end_s)
+        if suffix <= 0:
+            raise ValueError("RANGE_OUT_OF_BOUNDS")
+        start = max(0, total_size - suffix)
+        end = total_size - 1
+    else:
+        start = int(start_s)
+        end = int(end_s) if end_s != "" else total_size - 1
+        if start >= total_size or end < start:
+            raise ValueError("RANGE_OUT_OF_BOUNDS")
+        end = min(end, total_size - 1)
+    return start, end
+
+
+def parse_multipart_form(content_type: str, body: bytes) -> tuple[dict[str, str], dict[str, tuple[str, bytes]]]:
+    """用 Python 3.11 标准库 email.parser 解析 multipart/form-data，不依赖废弃 cgi 模块。"""
+    raw = b"Content-Type: " + content_type.encode("latin-1") + b"\r\nMIME-Version: 1.0\r\n\r\n" + body
+    msg = BytesParser(policy=email_default_policy).parsebytes(raw)
+    fields: dict[str, str] = {}
+    files: dict[str, tuple[str, bytes]] = {}
+    if not msg.is_multipart():
+        return fields, files
+    for part in msg.iter_parts():
+        name = part.get_param("name", header="content-disposition")
+        if not name:
+            continue
+        filename = part.get_filename()
+        payload = part.get_payload(decode=True) or b""
+        if filename:
+            files[name] = (filename, payload)
+        else:
+            charset = part.get_content_charset() or "utf-8"
+            fields[name] = payload.decode(charset, errors="replace")
+    return fields, files
+
+
+def _guess_mime(path: Path) -> str:
+    ext = path.suffix.lower()
+    if ext in EXTRA_MIME:
+        return EXTRA_MIME[ext]
+    mt, _ = mimetypes.guess_type(str(path))
+    return mt or "application/octet-stream"
+
+
+class WorkbenchServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+    def __init__(self, server_address: tuple[str, int], root: Path, ui_dir: Path):
+        self.studio_root = root.resolve()
+        self.ui_dir = ui_dir.resolve()
+        self.job_manager = api.JobManager(self.studio_root)
+        super().__init__(server_address, WorkbenchHandler)
+
+
+class WorkbenchHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, format: str, *args: Any) -> None:
+        # 仅在显式开启 verbose 时打印访问日志，保持 CLI 安静
+        if getattr(self.server, "verbose", False):
+            super().log_message(format, *args)
+
+    @property
+    def root(self) -> Path:
+        return self.server.studio_root  # type: ignore[attr-defined]
+
+    @property
+    def ui_dir(self) -> Path:
+        return self.server.ui_dir  # type: ignore[attr-defined]
+
+    @property
+    def jobs(self) -> api.JobManager:
+        return self.server.job_manager  # type: ignore[attr-defined]
+
+    def _send_json(self, status: int, data: Any) -> None:
+        raw = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if self.command != "HEAD":
+            try:
+                self.wfile.write(raw)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+    def _read_json_body(self) -> Any:
+        length = int(self.headers.get("Content-Length") or 0)
+        if length <= 0:
+            return {}
+        if length > 20 * 1024 * 1024:
+            raise api.WorkbenchError("PAYLOAD_TOO_LARGE", "JSON 请求体过大", 413)
+        raw = self.rfile.read(length)
+        try:
+            return json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise api.WorkbenchError("INVALID_JSON", f"JSON 解析失败：{exc}", 400)
+
+    def _serve_file(self, target: Path, *, allow_range: bool = True) -> None:
+        if not target.is_file():
+            self._send_json(404, {"ok": False, "code": "NOT_FOUND", "error": "文件不存在"})
+            return
+        size = target.stat().st_size
+        mime = _guess_mime(target)
+        range_hdr = self.headers.get("Range") if allow_range else None
+
+        try:
+            byte_range = parse_range_header(range_hdr, size)
+        except ValueError:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
+        if byte_range is not None:
+            start, end = byte_range
+            length = end - start + 1
+            self.send_response(206)
+            self.send_header("Content-Type", mime)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(length))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+        else:
+            start, length = 0, size
+            self.send_response(200)
+            self.send_header("Content-Type", mime)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(length))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+
+        if self.command == "HEAD":
+            return
+
+        try:
+            with target.open("rb") as fp:
+                fp.seek(start)
+                remaining = length
+                while remaining > 0:
+                    chunk = fp.read(min(CHUNK_SIZE, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def _dispatch(self, method: str) -> None:
+        parsed = urllib.parse.urlsplit(self.path)
+        path = urllib.parse.unquote(parsed.path)
+        qs = urllib.parse.parse_qs(parsed.query)
+
+        # 1. 前端静态页与资源
+        if method in ("GET", "HEAD") and path == "/":
+            self._serve_file(self.ui_dir / "index.html", allow_range=False)
+            return
+        if method in ("GET", "HEAD") and path.startswith("/assets/"):
+            rel = path[len("/assets/"):]
+            target = api.safe_resolve(self.ui_dir, rel)
+            self._serve_file(target, allow_range=False)
+            return
+
+        # 2. 仓内文件与 Range 视频流
+        if method in ("GET", "HEAD") and path.startswith("/files/"):
+            rel = path[len("/files/"):]
+            target = api.safe_resolve(self.root, rel)
+            self._serve_file(target, allow_range=True)
+            return
+
+        # 3. REST API 路由
+        if method == "GET" and path == "/api/overview":
+            self._send_json(200, api.get_overview(self.root, self.jobs))
+            return
+
+        if method == "GET" and path == "/api/projects":
+            self._send_json(200, {"projects": api.list_projects(self.root)})
+            return
+        if method == "POST" and path == "/api/projects":
+            body = self._read_json_body()
+            self._send_json(201, api.create_project(self.root, body))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)", path)
+        if m and method == "GET":
+            self._send_json(200, api.get_project_detail(self.root, m.group(1)))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/script", path)
+        if m and method == "PUT":
+            body = self._read_json_body()
+            self._send_json(200, api.save_script(self.root, m.group(1), body.get("script", "")))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/storyboard", path)
+        if m and method == "PUT":
+            body = self._read_json_body()
+            sb = body.get("storyboard", body) if isinstance(body, dict) and "storyboard" in body else body
+            self._send_json(200, api.save_storyboard(self.root, m.group(1), sb))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/feedback", path)
+        if m:
+            pid = m.group(1)
+            if method == "GET":
+                items = api.list_feedback(self.root, pid)
+                self._send_json(200, {"items": items, "agentPrompt": api.build_agent_prompt(pid, items)})
+                return
+            if method == "POST":
+                body = self._read_json_body()
+                self._send_json(201, api.add_feedback(self.root, pid, body))
+                return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/feedback/([^/]+)", path)
+        if m:
+            pid, fb_id = m.group(1), m.group(2)
+            if method == "PATCH":
+                body = self._read_json_body()
+                self._send_json(200, api.update_feedback(self.root, pid, fb_id, body))
+                return
+            if method == "DELETE":
+                self._send_json(200, api.delete_feedback(self.root, pid, fb_id))
+                return
+
+        if method == "GET" and path == "/api/styles":
+            self._send_json(200, {"styles": api.list_styles(self.root)})
+            return
+        if method == "GET" and path == "/api/recipes":
+            self._send_json(200, {"recipes": api.list_recipes(self.root)})
+            return
+        if method == "GET" and path == "/api/media":
+            q = (qs.get("q") or [""])[0]
+            mt = (qs.get("type") or [""])[0]
+            lic = (qs.get("license") or [""])[0]
+            self._send_json(200, api.list_media(self.root, query=q, media_type=mt, license_filter=lic))
+            return
+        if method == "GET" and path == "/api/references":
+            self._send_json(200, api.list_references_and_examples(self.root))
+            return
+
+        if method == "POST" and path == "/api/media/upload":
+            ctype = self.headers.get("Content-Type") or ""
+            if "multipart/form-data" not in ctype.lower():
+                raise api.WorkbenchError("INVALID_CONTENT_TYPE", "上传须使用 multipart/form-data", 400)
+            length = int(self.headers.get("Content-Length") or 0)
+            if length <= 0 or length > api.MAX_UPLOAD_BYTES + 1024 * 1024:
+                raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "请求体大小超出限制", 413)
+            raw_body = self.rfile.read(length)
+            fields, files = parse_multipart_form(ctype, raw_body)
+            if "file" not in files:
+                raise api.WorkbenchError("FILE_MISSING", "缺少 multipart file 字段", 400)
+            filename, data = files["file"]
+            asset_id = fields.get("assetId") or Path(filename).stem
+            license_str = fields.get("license") or "commercial-ok"
+            source_label = fields.get("sourceLabel") or "workbench-upload"
+            tags = [t.strip() for t in (fields.get("tags") or "").split(",") if t.strip()]
+            notes = fields.get("notes") or None
+            cfr_raw = (fields.get("cfrFps") or "").strip()
+            cfr_fps = float(cfr_raw) if cfr_raw else None
+            out = api.upload_and_ingest_media(
+                self.root,
+                filename=filename,
+                data=data,
+                asset_id=asset_id,
+                license_str=license_str,
+                source_label=source_label,
+                tags=tags,
+                notes=notes,
+                convert_cfr_fps=cfr_fps,
+            )
+            self._send_json(201, out)
+            return
+
+        if method == "GET" and path == "/api/jobs":
+            self._send_json(200, {"jobs": self.jobs.list_jobs()})
+            return
+        if method == "POST" and path == "/api/jobs":
+            body = self._read_json_body()
+            action = str(body.get("action") or "")
+            pid = body.get("projectId")
+            params = body.get("params") if isinstance(body.get("params"), dict) else {}
+            job = self.jobs.start_job(action, project_id=pid, params=params)
+            self._send_json(202 if job["status"] == "running" else 200, {"ok": True, "job": job})
+            return
+
+        m = re.fullmatch(r"/api/jobs/([^/]+)", path)
+        if m and method == "GET":
+            self._send_json(200, {"ok": True, "job": self.jobs.get_job(m.group(1))})
+            return
+
+        self._send_json(404, {"ok": False, "code": "NOT_FOUND", "error": f"未知路径：{path}"})
+
+    def _safe_handle(self, method: str) -> None:
+        try:
+            self._dispatch(method)
+        except api.WorkbenchError as exc:
+            self._send_json(exc.status, exc.to_dict())
+        except Exception as exc:
+            self._send_json(500, {"ok": False, "code": "INTERNAL_ERROR", "error": str(exc)})
+
+    def do_GET(self) -> None:
+        self._safe_handle("GET")
+
+    def do_HEAD(self) -> None:
+        self._safe_handle("HEAD")
+
+    def do_POST(self) -> None:
+        self._safe_handle("POST")
+
+    def do_PUT(self) -> None:
+        self._safe_handle("PUT")
+
+    def do_PATCH(self) -> None:
+        self._safe_handle("PATCH")
+
+    def do_DELETE(self) -> None:
+        self._safe_handle("DELETE")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--host", default="127.0.0.1", help="监听主机（默认仅本机回环 127.0.0.1）")
+    ap.add_argument("--port", type=int, default=4173, help="监听端口（默认 4173）")
+    ap.add_argument("--root", default=str(ROOT), help="工作室仓库根目录")
+    ap.add_argument("--open", action="store_true", help="启动后自动用默认浏览器打开工作台")
+    ap.add_argument("--verbose", action="store_true", help="输出 HTTP 访问日志")
+    ap.add_argument("--export-static", metavar="PROJECT_ID", help="不启服务，仅导出离线静态审核页后退出")
+    args = ap.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    ui_dir = ROOT / "workbench"
+
+    if args.export_static:
+        out = api.export_static_review_page(root, args.export_static)
+        print(json.dumps({"ok": True, "path": str(out)}, ensure_ascii=False))
+        return 0
+
+    server = WorkbenchServer((args.host, args.port), root, ui_dir)
+    server.verbose = args.verbose  # type: ignore[attr-defined]
+    actual_port = server.server_address[1]
+    url = f"http://{args.host}:{actual_port}"
+    print(f"AI Video Studio 本地工作台已就绪：{url}", flush=True)
+    print(f"工作区根目录：{root}", flush=True)
+    if args.open:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.job_manager.shutdown()
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
