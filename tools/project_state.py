@@ -17,7 +17,7 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools._fingerprint import composition_fingerprint  # noqa: E402
+from tools._fingerprint import composition_fingerprint, director_fingerprint  # noqa: E402
 from tools._contract import Result  # noqa: E402
 
 ORDER = ["created", "preflight", "timing_ready", "planned", "assets_ready", "implemented", "previewed",
@@ -40,7 +40,9 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
     if state == "created":
         return _need(p, "project.json")
     if state == "preflight":
-        return _need(p, "project.json", "inputs/script.txt")
+        if proj.get("timingDriver", "speech") == "speech":
+            return _need(p, "project.json", "inputs/script.txt")
+        return _need(p, "project.json")
     if state == "timing_ready":
         return _need(p, "plan/audio-timestamps.json") if proj.get("timingDriver") == "speech" else []
     if state == "planned":
@@ -60,11 +62,30 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
                 out.append(f"GATE_NOT_PASSED:{a['id']} 授权为 {a.get('license')}")
         return out
     if state == "implemented":
+        if proj.get("engine") == "html-director":
+            miss = _need(p, "output_video.html")
+            if miss:
+                return miss
+            if not ((p / "STYLE_PACK.md").exists() or (p / "tokens.css").exists()):
+                return ["ARTIFACT_MISSING:STYLE_PACK.md 或 tokens.css"]
+            return []
         return _need(p, "composition/index.html", "composition/tokens.css")
     if state == "previewed":
         d = p / "checks/snapshots"
         return [] if d.is_dir() and any(d.iterdir()) else ["ARTIFACT_MISSING:checks/snapshots/"]
     if state == "checked":
+        if proj.get("engine") == "html-director":
+            miss = _need(p, "checks/director-check.json")
+            if miss:
+                return miss
+            rep = _json(p / "checks/director-check.json") or {}
+            out = []
+            if rep.get("status") not in ("pass", "needs-review"):
+                out.append("GATE_NOT_PASSED:director-check 未通过")
+            cur = director_fingerprint(p)
+            if (rep.get("metrics") or {}).get("fingerprint") != cur:
+                out.append("STALE_CHECK:director-check 报告与当前导演工程不一致（检查后工程被改动），须重跑")
+            return out
         miss = _need(p, "checks/hf-check.result.json", "checks/tokens-lint.json")
         if miss:
             return miss

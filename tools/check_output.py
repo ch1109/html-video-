@@ -63,27 +63,28 @@ def _band_mask(band: tuple[float, float] | None, luma: int = 0) -> str:
     return f"drawbox=x=0:y=ih*{top:.4f}:w=iw:h=ih*{bot - top:.4f}+1:color={c}:t=fill,"
 
 
-def _yavg_series(video: str | Path, vf_tail: str, pre: str = "") -> list[float]:
+def _yavg_series(video: str | Path, vf_tail: str, pre: str = "", scale: str = "270:480") -> list[float]:
     """逐帧（或逐帧差）的白像素占比。metadata=print 不支持写 pipe，经临时文件读回。"""
     with tempfile.TemporaryDirectory() as d:
         stats = Path(d) / "s.txt"
-        vf = f"scale=270:480,format=gray,{pre}{vf_tail},signalstats,metadata=print:file={stats}"
+        vf = f"scale={scale},format=gray,{pre}{vf_tail},signalstats,metadata=print:file={stats}"
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-vf", vf, "-f", "null", "-"],
                        capture_output=True, text=True)
         text = stats.read_text(encoding="utf-8") if stats.exists() else ""
     return [float(m) / 255 for m in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", text)]
 
 
-def frame_diffs(video: str | Path, band: tuple[float, float] | None = None) -> list[float]:
+def frame_diffs(video: str | Path, band: tuple[float, float] | None = None, scale: str = "270:480") -> list[float]:
     """相邻帧变化像素占比（长度 = 帧数 − 1）；给出字幕带时先遮掉。"""
     return _yavg_series(video, f"tblend=all_mode=difference,lutyuv=y='if(gt(val\\,{STATIC_DIFF_LUMA})\\,255\\,0)'",
-                        _band_mask(band))
+                        _band_mask(band), scale=scale)
 
 
-def content_fractions(video: str | Path, bg_luma: int, band: tuple[float, float] | None = None) -> list[float]:
+def content_fractions(video: str | Path, bg_luma: int, band: tuple[float, float] | None = None,
+                      scale: str = "270:480") -> list[float]:
     """每帧与底色亮度差 > CONTENT_DIFF_LUMA 的像素占比（字幕带按底色遮掉）。"""
     return _yavg_series(video, f"lutyuv=y='if(gt(abs(val-{bg_luma})\\,{CONTENT_DIFF_LUMA})\\,255\\,0)'",
-                        _band_mask(band, bg_luma))
+                        _band_mask(band, bg_luma), scale=scale)
 
 
 def blank_runs(vals: list[float], fps: float, thr: float = BLANK_CONTENT, min_frames: int = BLANK_MIN_FRAMES) -> list[dict]:
@@ -138,21 +139,35 @@ def loudness_state(m: dict) -> str:
 
 def expect_from_project(project: str | Path) -> dict:
     project = Path(project)
-    d = json.loads((project / "project.json").read_text(encoding="utf-8"))["delivery"]
-    sb = json.loads((project / "plan" / "storyboard.json").read_text(encoding="utf-8"))
-    frames = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
+    proj = json.loads((project / "project.json").read_text(encoding="utf-8"))
+    d = proj["delivery"]
+    sb_path = project / "plan" / "storyboard.json"
+    if sb_path.exists():
+        sb = json.loads(sb_path.read_text(encoding="utf-8"))
+        frames = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
+    elif "frames" in d:
+        frames = int(d["frames"])
+    elif "durationSec" in d:
+        frames = round(float(d["durationSec"]) * float(d["fps"]))
+    else:
+        raise FileNotFoundError(f"缺少 {sb_path} 且 delivery 未提供 frames/durationSec")
     out = {"width": d["width"], "height": d["height"], "fps": d["fps"], "frames": frames, "audio": d.get("audio", "required")}
+    ce = proj.get("checksExpect") or {}
     try:
         tk = json.loads(tokens_path(project).read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return out
+        tk = {}
     band = (tk.get("safeArea") or {}).get("captionBand")
     if band:
         out["captionBand"] = [band["top"] / d["height"], band["bottom"] / d["height"]]
+    elif ce.get("captionBand"):
+        out["captionBand"] = ce["captionBand"]
     bg = ((tk.get("color") or {}).get("palette") or {}).get((tk.get("background") or {}).get("color", ""))
     if bg:
         r, g, b = (int(bg[i:i + 2], 16) for i in (1, 3, 5))
         out["bgLuma"] = round(0.299 * r + 0.587 * g + 0.114 * b)
+    elif "bgLuma" in ce:
+        out["bgLuma"] = ce["bgLuma"]
     return out
 
 
@@ -190,7 +205,7 @@ def inspect(video: str | Path, expect: dict) -> Result:
     res.add_check(Check("decode", "fail" if err else "pass", None, err[-500:] or "完整解码 0 错误"))
 
     if a is None or want == "none":
-        for name in ("loudness", "clipping", "silence"):
+        for name in ("loudness", "clipping", "silence", "edge-silence"):
             res.add_check(Check(name, "not-applicable"))
     else:
         duration = float(info["format"].get("duration", 0))
@@ -220,7 +235,8 @@ def inspect(video: str | Path, expect: dict) -> Result:
                         "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"))
     band = tuple(expect["captionBand"]) if expect.get("captionBand") else None
     fps = fps_of(v) or expect.get("fps") or 30
-    diffs = frame_diffs(video, band)
+    scale = "480:270" if got["width"] > got["height"] else "270:480"
+    diffs = frame_diffs(video, band, scale=scale)
     if diffs:
         run = longest_static(diffs, fps)
         res.add_check(Check("static-run", "needs-review" if run["sec"] > STATIC_MAX_SEC else "pass", run,
@@ -230,7 +246,7 @@ def inspect(video: str | Path, expect: dict) -> Result:
     if expect.get("bgLuma") is None:
         res.add_check(Check("blank-run", "not-tested", None, "tokens 未声明 background 底色，无法判定空帧"))
     else:
-        runs = blank_runs(content_fractions(video, expect["bgLuma"], band), fps)
+        runs = blank_runs(content_fractions(video, expect["bgLuma"], band, scale=scale), fps)
         res.add_check(Check("blank-run", "needs-review" if runs else "pass", runs,
                             f"去掉字幕带后内容像素 < {BLANK_CONTENT:.1%} 且连续 ≥ {BLANK_MIN_FRAMES} 帧（转场空帧，GEN-007 反例）"))
     res.metrics["sha256"] = file_sha256(Path(video))

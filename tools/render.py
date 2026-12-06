@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -20,9 +21,11 @@ if __package__ in (None, ""):
 from tools import _hf  # noqa: E402
 from tools import project_state as ps  # noqa: E402
 from tools._contract import Result  # noqa: E402
-from tools._fingerprint import composition_fingerprint, file_sha256  # noqa: E402
+from tools._fingerprint import composition_fingerprint, director_fingerprint, file_sha256  # noqa: E402
 
+ROOT = Path(__file__).resolve().parent.parent
 HF_VERSION = "hyperframes@0.10.15"
+DIRECTOR_EXPORTER = ROOT / "tools" / "export_html_video.mjs"
 
 
 def next_version(exports: list[dict]) -> str:
@@ -36,6 +39,21 @@ def preflight(project: Path, proj: dict) -> list[str]:
     return ps._gate(project, "checked", proj)
 
 
+def _director_duration_sec(project: Path, proj: dict) -> float:
+    delivery = proj.get("delivery") or {}
+    fps = float(delivery.get("fps", 30))
+    sb_path = project / "plan" / "storyboard.json"
+    if sb_path.exists():
+        sb = json.loads(sb_path.read_text(encoding="utf-8"))
+        total = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
+        return round(total / fps, 3)
+    if "frames" in delivery:
+        return round(float(delivery["frames"]) / fps, 3)
+    if "durationSec" in delivery:
+        return float(delivery["durationSec"])
+    raise FileNotFoundError(f"{project} 缺少 storyboard.json 或 delivery.frames/durationSec")
+
+
 def render(project: str | Path, changes: str | None = None, quality: str = "delivery") -> Result:
     p = Path(project)
     res = Result(tool="render")
@@ -45,30 +63,74 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
         res.add_issue(code, msg, location=str(p))
     if res.issues:
         res.status = "blocked"
-        res.nextAction = "修复后重跑 compile_tokens lint 与 hf_check，再推进到 checked"
+        res.nextAction = "修复后重跑检查并推进到 checked"
         return res
     exports = proj.setdefault("exports", [])
     ver = next_version(exports)
     out_rel = f"exports/{ver}.mp4"
     (p / "exports").mkdir(exist_ok=True)
+    (p / "checks").mkdir(exist_ok=True)
     log = p / "checks" / f"render-{ver}.log"
+    engine = proj.get("engine", "hyperframes")
     t0 = time.monotonic()
-    cp = _hf.run(["render", "--quality", quality, "-o", f"../{out_rel}"], cwd=p / "composition", timeout=1800)
-    wall = round(time.monotonic() - t0, 2)
-    log.write_text(cp.stdout + "\n--- stderr ---\n" + cp.stderr, encoding="utf-8")
-    if cp.returncode != 0 or not (p / out_rel).exists():
-        res.add_issue("RENDER_FAILED", f"渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
-        return res
-    m = re.search(r"rendered in ([0-9.]+)s", cp.stdout + cp.stderr)
+
+    if engine == "html-director":
+        delivery = proj.get("delivery") or {}
+        fps = int(delivery.get("fps", 30))
+        dur_sec = _director_duration_sec(p, proj)
+        audio_args: list[str] = []
+        if delivery.get("audio", "required") != "none":
+            audio_rel = (proj.get("audio") or {}).get("mix") or "assets/audio/mix.wav"
+            audio_file = p / audio_rel
+            if audio_file.exists():
+                audio_args = ["--audio", str(audio_file.resolve())]
+        cmd = [
+            "node",
+            str(DIRECTOR_EXPORTER),
+            "--html", str((p / "output_video.html").resolve()),
+            "--out", str((p / out_rel).resolve()),
+            "--fps", str(fps),
+            "--duration", str(dur_sec),
+            *audio_args,
+        ]
+        cp = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=1800)
+        wall = round(time.monotonic() - t0, 2)
+        log.write_text((cp.stdout or "") + "\n--- stderr ---\n" + (cp.stderr or ""), encoding="utf-8")
+        if cp.returncode != 0 or not (p / out_rel).exists():
+            res.add_issue("RENDER_FAILED", f"html-director 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
+            return res
+        fp = director_fingerprint(p)
+        render_meta = {
+            "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --fps {fps} --duration {dur_sec}",
+            "engine": "html-director",
+            "reportedRenderSec": None,
+            "wallSec": wall,
+            "log": str(log.relative_to(p)),
+        }
+    else:
+        cp = _hf.run(["render", "--quality", quality, "-o", f"../{out_rel}"], cwd=p / "composition", timeout=1800)
+        wall = round(time.monotonic() - t0, 2)
+        log.write_text(cp.stdout + "\n--- stderr ---\n" + cp.stderr, encoding="utf-8")
+        if cp.returncode != 0 or not (p / out_rel).exists():
+            res.add_issue("RENDER_FAILED", f"渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
+            return res
+        m = re.search(r"rendered in ([0-9.]+)s", cp.stdout + cp.stderr)
+        fp = composition_fingerprint(p / "composition")
+        render_meta = {
+            "command": f"hyperframes render --quality {quality} -o ../{out_rel}",
+            "engine": HF_VERSION,
+            "reportedRenderSec": float(m.group(1)) if m else None,
+            "wallSec": wall,
+            "log": str(log.relative_to(p)),
+        }
+
     for e in exports:
         if e.get("reviewStatus") == "candidate-unreviewed":
             e["reviewStatus"] = "superseded"
             e.setdefault("supersededReason", f"被 {ver} 取代")
     exports.append({"version": ver, "path": out_rel, "sha256": file_sha256(p / out_rel),
-                    "compositionFingerprint": composition_fingerprint(p / "composition"),
-                    "render": {"command": f"hyperframes render --quality {quality} -o ../{out_rel}", "engine": HF_VERSION,
-                               "reportedRenderSec": float(m.group(1)) if m else None, "wallSec": wall,
-                               "log": str(log.relative_to(p))},
+                    "compositionFingerprint": fp,
+                    "render": render_meta,
                     **({"changes": changes} if changes else {}),
                     "reviewStatus": "candidate-unreviewed"})
     (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

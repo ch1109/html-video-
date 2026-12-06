@@ -166,10 +166,14 @@ def rebase(sb: dict, ts: dict) -> tuple[dict, list[dict]]:
     return new, changes
 
 
-def validate(sb: dict, ts: dict) -> list[dict]:
+def validate(sb: dict, ts: dict | None = None, *, timing_driver: str = "speech") -> list[dict]:
     issues: list[dict] = []
-    if sb["fps"] != ts["fps"]:
-        return [{"code": "FPS_MISMATCH", "message": f"storyboard fps {sb['fps']} ≠ 时间戳 fps {ts['fps']}"}]
+    speech_mode = timing_driver == "speech"
+    if speech_mode:
+        if ts is None:
+            return [{"code": "AUDIO_TIMESTAMPS_MISSING", "message": "speech 主驱动缺少 plan/audio-timestamps.json"}]
+        if sb["fps"] != ts["fps"]:
+            return [{"code": "FPS_MISMATCH", "message": f"storyboard fps {sb['fps']} ≠ 时间戳 fps {ts['fps']}"}]
     offset = sb.get("audioOffsetFrames", 0)
     expect = 0
     for sh in _shots(sb):
@@ -181,38 +185,47 @@ def validate(sb: dict, ts: dict) -> list[dict]:
         elif sh["startFrame"] < expect:
             issues.append({"code": "SHOT_OVERLAP", "shotId": sid, "message": f"与前镜重叠至 {expect}"})
         expect = sh["endFrameExclusive"]
-        sa = sh.get("startAnchor")
-        if sa:
-            bad = _anchor_text_issue(ts, sa, sid, "shot")
-            if bad:
-                issues.append(bad)
-            elif sh["startFrame"] != anchor_frame(ts, sa, offset):
-                issues.append({"code": "SHOT_ANCHOR_DRIFT", "shotId": sid,
-                               "message": f"镜头起点 {sh['startFrame']} ≠ 锚点 {anchor_frame(ts, sa, offset)}"})
+        if speech_mode:
+            sa = sh.get("startAnchor")
+            if sa:
+                bad = _anchor_text_issue(ts, sa, sid, "shot")
+                if bad:
+                    issues.append(bad)
+                elif sh["startFrame"] != anchor_frame(ts, sa, offset):
+                    issues.append({"code": "SHOT_ANCHOR_DRIFT", "shotId": sid,
+                                   "message": f"镜头起点 {sh['startFrame']} ≠ 锚点 {anchor_frame(ts, sa, offset)}"})
         for cue in sh.get("cues", []):
-            a = cue.get("anchor")
-            if not a:
-                issues.append({"code": "CUE_UNANCHORED", "shotId": sid, "message": f"cue {cue['name']} 未绑定 token"})
-                continue
-            bad = _anchor_text_issue(ts, a, sid, f"cue {cue['name']}")
-            if bad:
-                issues.append(bad)
-                continue
-            tok = ts["tokens"][a["token"]]
-            want = anchor_frame(ts, a, offset)
-            if cue["frame"] != want:
-                issues.append({"code": "CUE_ANCHOR_DRIFT", "shotId": sid,
-                               "message": f"cue {cue['name']} 帧 {cue['frame']} ≠ token「{tok['text']}」{want}"})
-            elif not sh["startFrame"] <= cue["frame"] < sh["endFrameExclusive"]:
-                issues.append({"code": "CUE_OUTSIDE_SHOT", "shotId": sid, "message": f"cue {cue['name']} 不在镜头区间"})
-    audio_end = max(t["endFrameExclusive"] for t in ts["tokens"]) + offset
-    if expect < audio_end:
-        issues.append({"code": "AUDIO_NOT_COVERED", "message": f"镜头总长 {expect} < 口播结束 {audio_end}"})
-    hold = sb.get("endHold") or {}
-    allowed = hold.get("frames", round(TAIL_MAX_SEC * sb["fps"]))
-    if expect - audio_end > allowed:
-        issues.append({"code": "TAIL_TOO_LONG", "severity": "warning",
-                       "message": f"口播结束后尾留 {expect - audio_end} 帧 > {allowed} 帧；有意落版请在 endHold 写明 frames 与 reason"})
+            if speech_mode:
+                a = cue.get("anchor")
+                if not a:
+                    issues.append({"code": "CUE_UNANCHORED", "shotId": sid, "message": f"cue {cue['name']} 未绑定 token"})
+                    continue
+                bad = _anchor_text_issue(ts, a, sid, f"cue {cue['name']}")
+                if bad:
+                    issues.append(bad)
+                    continue
+                tok = ts["tokens"][a["token"]]
+                want = anchor_frame(ts, a, offset)
+                if cue["frame"] != want:
+                    issues.append({"code": "CUE_ANCHOR_DRIFT", "shotId": sid,
+                                   "message": f"cue {cue['name']} 帧 {cue['frame']} ≠ token「{tok['text']}」{want}"})
+                elif not sh["startFrame"] <= cue["frame"] < sh["endFrameExclusive"]:
+                    issues.append({"code": "CUE_OUTSIDE_SHOT", "shotId": sid, "message": f"cue {cue['name']} 不在镜头区间"})
+            else:
+                f = cue.get("frame")
+                if isinstance(f, bool) or not isinstance(f, int):
+                    issues.append({"code": "CUE_FRAME_INVALID", "shotId": sid, "message": f"非口播 cue {cue.get('name')} 须提供整数 frame"})
+                elif not sh["startFrame"] <= f < sh["endFrameExclusive"]:
+                    issues.append({"code": "CUE_OUTSIDE_SHOT", "shotId": sid, "message": f"cue {cue.get('name')} 不在镜头区间"})
+    if speech_mode and ts is not None:
+        audio_end = max(t["endFrameExclusive"] for t in ts["tokens"]) + offset
+        if expect < audio_end:
+            issues.append({"code": "AUDIO_NOT_COVERED", "message": f"镜头总长 {expect} < 口播结束 {audio_end}"})
+        hold = sb.get("endHold") or {}
+        allowed = hold.get("frames", round(TAIL_MAX_SEC * sb["fps"]))
+        if expect - audio_end > allowed:
+            issues.append({"code": "TAIL_TOO_LONG", "severity": "warning",
+                           "message": f"口播结束后尾留 {expect - audio_end} 帧 > {allowed} 帧；有意落版请在 endHold 写明 frames 与 reason"})
     _, hold_issues = collect_label_holds(sb)
     issues.extend(hold_issues)
     return issues
@@ -340,11 +353,12 @@ def composition_duration_issue(index_html: str, total_frames: int, fps: float) -
     return None
 
 
-def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
+def build_timing(sb: dict, ts: dict | None = None, max_chars: int | None = None,
+                 *, timing_driver: str = "speech") -> dict:
     offset = sb.get("audioOffsetFrames", 0)
     shots = _shots(sb)
     holds, _ = collect_label_holds(sb)
-    return {
+    out = {
         "fps": sb["fps"],
         "audioOffsetFrames": offset,
         "totalFrames": shots[-1]["endFrameExclusive"],
@@ -353,11 +367,16 @@ def build_timing(sb: dict, ts: dict, max_chars: int | None = None) -> dict:
         "shots": {sh["shotId"]: [sh["startFrame"], sh["endFrameExclusive"]] for sh in shots},
         "cues": {c["name"]: c["frame"] for sh in shots for c in sh.get("cues", [])},
         "labelHolds": holds,
-        "captions": caption_groups(ts, offset, max_chars, sb.get("captionWords")),
+        "captions": caption_groups(ts, offset, max_chars, sb.get("captionWords")) if ts else [],
         "captionMaxChars": max_chars,
-        "tokens": [{"text": t["text"], "startFrame": t["startFrame"] + offset,
-                    "endFrameExclusive": t["endFrameExclusive"] + offset} for t in ts["tokens"]],
+        "tokens": ([{"text": t["text"], "startFrame": t["startFrame"] + offset,
+                     "endFrameExclusive": t["endFrameExclusive"] + offset} for t in ts["tokens"]]
+                   if ts else []),
     }
+    if ts is None or timing_driver != "speech":
+        out["timingDriver"] = timing_driver
+        out["beats"] = sb.get("beats", [])
+    return out
 
 
 def build_motion(sb: dict) -> dict:
@@ -382,12 +401,16 @@ def emit(project: str | Path) -> Result:
     project = Path(project)
     res = Result(tool="emit_timing")
     sb = json.loads((project / "plan/storyboard.json").read_text(encoding="utf-8"))
-    ts = json.loads((project / "plan/audio-timestamps.json").read_text(encoding="utf-8"))
-    for i in validate(sb, ts):
+    pj_path = project / "project.json"
+    pj = json.loads(pj_path.read_text(encoding="utf-8")) if pj_path.exists() else {}
+    driver = pj.get("timingDriver") or sb.get("timingDriver") or "speech"
+    ts_path = project / sb.get("timestampsRef", "plan/audio-timestamps.json")
+    ts = json.loads(ts_path.read_text(encoding="utf-8")) if ts_path.exists() else None
+    for i in validate(sb, ts, timing_driver=driver):
         res.add_issue(i.pop("code"), i.pop("message"), severity=i.pop("severity", "blocking"),
                       location="plan/storyboard.json", **i)
     if any(i["severity"] == "blocking" for i in res.issues):
-        res.nextAction = "按时间戳修正 storyboard 帧区间/cue 后重试"
+        res.nextAction = "按时间戳修正 storyboard 帧区间/cue 后重试" if driver == "speech" else "修正非口播 storyboard 整数帧区间或 cue 后重试"
         return res
     out = project / "composition" / "timing.js"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -395,15 +418,16 @@ def emit(project: str | Path) -> Result:
     max_chars = None
     if tp.exists():
         max_chars = max_caption_chars(json.loads(tp.read_text(encoding="utf-8")))
-    timing = build_timing(sb, ts, max_chars)
-    for rep in label_repeat_issues(sb, timing["captions"]):
-        res.add_issue(rep.pop("code"), rep.pop("message"), severity=rep.pop("severity", "warning"),
-                      location="plan/storyboard.json", **rep)
-    script_path = project / "inputs" / "script.txt"
-    if script_path.exists():
-        bad = caption_text_issue(timing["captions"], script_path.read_text(encoding="utf-8"))
-        if bad:
-            res.add_issue(bad["code"], bad["message"], location=str(script_path))
+    timing = build_timing(sb, ts, max_chars, timing_driver=driver)
+    if driver == "speech":
+        for rep in label_repeat_issues(sb, timing["captions"]):
+            res.add_issue(rep.pop("code"), rep.pop("message"), severity=rep.pop("severity", "warning"),
+                          location="plan/storyboard.json", **rep)
+        script_path = project / "inputs" / "script.txt"
+        if script_path.exists():
+            bad = caption_text_issue(timing["captions"], script_path.read_text(encoding="utf-8"))
+            if bad:
+                res.add_issue(bad["code"], bad["message"], location=str(script_path))
     index = project / "composition" / "index.html"
     if index.exists():
         bad = composition_duration_issue(index.read_text(encoding="utf-8"), timing["totalFrames"], timing["fps"])

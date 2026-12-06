@@ -24,3 +24,24 @@ def composition_fingerprint(comp: str | Path) -> str:
             continue
         h.update(rel.as_posix().encode() + b"\0" + file_sha256(p).encode() + b"\n")
     return "sha256:" + h.hexdigest()
+
+
+def director_fingerprint(project: str | Path) -> str:
+    """html-director 工程指纹：覆盖 output_video.html、STYLE_PACK/tokens.css 与本地非 vendor 资产。"""
+    p = Path(project)
+    h = hashlib.sha256()
+    targets: list[tuple[str, Path]] = []
+    for name in ("output_video.html", "STYLE_PACK.md", "tokens.css"):
+        f = p / name
+        if f.is_file():
+            targets.append((name, f))
+    assets_dir = p / "assets"
+    if assets_dir.is_dir():
+        for f in sorted(assets_dir.rglob("*")):
+            rel = f.relative_to(p)
+            if f.is_dir() or "vendor" in rel.parts or any(part in SKIP_DIRS or part.startswith(".") for part in rel.parts):
+                continue
+            targets.append((rel.as_posix(), f))
+    for label, f in sorted(targets, key=lambda x: x[0]):
+        h.update(label.encode() + b"\0" + file_sha256(f).encode() + b"\n")
+    return "sha256:" + h.hexdigest()

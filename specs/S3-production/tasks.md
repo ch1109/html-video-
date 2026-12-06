@@ -3,14 +3,14 @@
 > 状态：**draft（待用户确认，2026-12-06）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求与验收用例
 
 ## T0 启动确认（开工门禁）
-- [ ] T0.1 用户审阅 `specs/S3-production/{requirements,design,tasks}.md` 并拍板 **Q1–Q5**（实片一全稿与真实口播/素材范围、`STYLE-002` 资产化方向、Pexels 密钥在线实测授权、实片二 `16:9` 主节拍类型、与并发 `M1/M2-DIRECTOR` 目录协调方式）；将三件套状态更新为 `已确认`
+- [ ] T0.1 用户审阅 `specs/S3-production/{requirements,design,tasks}.md` 并拍板 **Q1–Q5**（Q5 已于 2026-12-06 确认「并行推进」先行实施 T1–T4；Q1–Q4 待 T5–T7 开工前确认）
 
 ## T1 统一底座、缓存、预算守卫与通用契约扩展（TDD，R1–R2）
-- [ ] T1.1 新增 `tools/_cache.py` 及单测 `tests/test_cache_and_budget.py`：实现步骤输入指纹、Scene 依赖失效扩散计算、局部改字不失效上游音轨/他镜缓存
-- [ ] T1.2 新增 `tools/_budget.py` 并在 `tests/test_cache_and_budget.py` 补充单测：`runs/budget-ledger.json` 原子预留/失败对账、费用 `unknown` 记录、硬预算阻断与分类重试上限（不限审美探索）
-- [ ] T1.3 抽离 `tools/_recipe.py` 共享模块（重构 `scripts/validate_recipes.py` 复用之，消除重复代码）
-- [ ] T1.4 向后兼容扩展 `emit_timing.py`、`render.py`、`check_output.py`、`project_state.py` 及 `tests/test_non_speech_and_engines.py`：支持双渲染引擎（`hyperframes` ｜ `html-director`）、非口播 `timingDriver` 与 `16:9`/`1:1` 多画幅
-- 验证：`.venv/bin/pytest -q` 全绿（既有 205 单测 + 新增 T1 单测零回归）
+- [x] T1.1 新增 `tools/_cache.py` 及单测 `tests/test_cache_and_budget.py`：实现步骤输入指纹、Scene 依赖失效扩散计算、局部改字不失效上游音轨/他镜缓存
+- [x] T1.2 新增 `tools/_budget.py` 并在 `tests/test_cache_and_budget.py` 补充单测：`runs/budget-ledger.json` 原子预留/失败对账、费用 `unknown` 记录、硬预算阻断与分类重试上限（不限审美探索）
+- [x] T1.3 抽离 `tools/_recipe.py` 共享模块（重构 `scripts/validate_recipes.py` 复用之，消除重复代码）
+- [x] T1.4 向后兼容扩展 `emit_timing.py`、`render.py`、`check_output.py`、`project_state.py` 及 `tests/test_non_speech_and_engines.py`：支持双渲染引擎（`hyperframes` ｜ `html-director`）、非口播 `timingDriver` 与 `16:9`/`1:1` 多画幅
+- [x] 验证：`.venv/bin/pytest -q` 全绿（既有 205 单测 + 新增 7 条 T1 单测共 212 passed，零回归）
 
 ## T2 私有素材入库与统一供应链适配器（TDD，R3）
 - [ ] T2.1 新增 `tools/media_ingest.py` 及单测 `tests/test_media_ingest.py`：私有视频/图片 `ffprobe` 探针、VFR 检测/CFR 映射、关键帧提取、`media/footage/<ID>.meta.json` 入库与目录过滤检索（AT-16）
