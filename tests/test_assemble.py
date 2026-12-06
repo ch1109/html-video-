@@ -239,3 +239,63 @@ def test_assemble_non_divisible_fps_has_zero_millisecond_gaps(tmp_path):
         assert round(st + dur, 3) == nxt_st
     assert parsed[0][2] <= 127 / 30.0
     assert parsed[1][1] <= 127 / 30.0
+
+
+def test_at11_assemble_blocks_incompatible_style_and_warns_undeclared(tmp_path):
+    import shutil
+
+    sbx = tmp_path / "sbx"
+    for sub in ("styles/STYLE-001", "styles/STYLE-003", "scenes/SCN-lightbox-dossier", "scenes/SCN-optics-telemetry"):
+        shutil.copytree(ROOT / sub, sbx / sub)
+
+    # 1. 硬阻断：SCN-lightbox-dossier 绑定到缺少暗房变量的 STYLE-003@0.1.0
+    p_bad = sbx / "projects/P-BAD"
+    (p_bad / "plan").mkdir(parents=True)
+    (p_bad / "assets").mkdir(parents=True)
+    (p_bad / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+    (p_bad / "project.json").write_text(json.dumps({
+        "projectId": "P-BAD",
+        "styleRef": "STYLE-003@0.1.0",
+        "tokensPath": "styles/STYLE-003/candidates/0.1.0/tokens.json",
+        "delivery": {"width": 1920, "height": 1080, "fps": 30},
+    }), encoding="utf-8")
+    ex_doc = json.loads((sbx / "scenes/SCN-lightbox-dossier/examples/short.json").read_text(encoding="utf-8"))
+    (p_bad / "plan/storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [{
+            "sceneId": "SC01",
+            "recipeRef": "SCN-lightbox-dossier@0.1.0",
+            "params": ex_doc,
+            "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 120, "displayMode": "evidence"}],
+        }],
+    }), encoding="utf-8")
+    res_bad = assemble.assemble_project(p_bad, root=sbx)
+    assert any(i["code"] == "RECIPE_STYLE_INCOMPATIBLE" for i in res_bad.issues)
+    assert not (p_bad / "composition/index.html").exists()
+
+    # 2. adaptable 告警但放行：把 STYLE-003 复制为 candidate 0.2.0（变量齐全但未在 manifest.compatibleStyles 中声明）
+    shutil.copytree(sbx / "styles/STYLE-003/candidates/0.1.0", sbx / "styles/STYLE-003/candidates/0.2.0")
+    p_adp = sbx / "projects/P-ADP"
+    (p_adp / "plan").mkdir(parents=True)
+    (p_adp / "assets").mkdir(parents=True)
+    (p_adp / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+    (p_adp / "project.json").write_text(json.dumps({
+        "projectId": "P-ADP",
+        "styleRef": "STYLE-003@0.2.0",
+        "tokensPath": "styles/STYLE-003/candidates/0.2.0/tokens.json",
+        "delivery": {"width": 1920, "height": 1080, "fps": 30},
+    }), encoding="utf-8")
+    ex_opt = json.loads((sbx / "scenes/SCN-optics-telemetry/examples/short.json").read_text(encoding="utf-8"))
+    (p_adp / "plan/storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [{
+            "sceneId": "SC01",
+            "recipeRef": "SCN-optics-telemetry@0.1.0",
+            "params": ex_opt,
+            "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 90, "displayMode": "motion"}],
+        }],
+    }), encoding="utf-8")
+    res_adp = assemble.assemble_project(p_adp, root=sbx)
+    assert res_adp.final_status() in ("pass", "needs-review")
+    assert any(i["code"] == "RECIPE_STYLE_UNDECLARED" and i["severity"] == "warning" for i in res_adp.issues)
+    assert (p_adp / "composition/index.html").is_file()

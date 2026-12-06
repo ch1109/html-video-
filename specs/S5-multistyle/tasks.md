@@ -6,10 +6,10 @@
 - [x] T0.1 创建 `specs/S5-multistyle/{requirements,design,tasks}.md` 并记录 Q1–Q4 批准决策与 S5 全阶段实施计划
 
 ## T1 工程门禁、治理入口与 P1 离线扩展（R1 / R2）
-- [ ] T1.1 `tools/assemble.py` 接入 `AT-11` 跨风格兼容硬拦截（`RECIPE_STYLE_INCOMPATIBLE`）与 `styleRef` 缓存键
-- [ ] T1.2 `tools/studio.py` 新增 `compat` / `mix` / `triage` / `promote-style` 子命令，`workbench_api.py`/`workbench.py` 新增 `/api/promote/triage` 与 `video-generation` 状态展示
-- [ ] T1.3 `tools/asset_acquire.py` 扩展 `video-generation` 离线契约与权限/预算硬阻断；`tools/media_ingest.py` 增加轻量化离线语义同义词检索（`clipEnabled: false`）
-- [ ] T1.4 扩充 `scripts/min_regression.py` 至 9 项与对应单元测试，跑通 `.venv/bin/pytest` 与回归
+- [x] T1.1 `tools/assemble.py` 接入 `AT-11` 跨风格兼容硬拦截（`RECIPE_STYLE_INCOMPATIBLE`）与 `styleRef` 缓存键
+- [x] T1.2 `tools/studio.py` 新增 `compat` / `mix` / `triage` / `promote-style` 子命令，`workbench_api.py`/`workbench.py` 新增 `/api/promote/triage` 与 `video-generation` 状态展示
+- [x] T1.3 `tools/asset_acquire.py` 扩展 `video-generation` 离线契约与权限/预算硬阻断；`tools/media_ingest.py` 增加轻量化离线语义同义词检索（`clipEnabled: false`）
+- [x] T1.4 扩充 `scripts/min_regression.py` 至 9 项与对应单元测试，跑通 `.venv/bin/pytest` 与回归
 
 ## T2 `STYLE-003` 原生 16:9 光学配方矩阵（R3）
 - [ ] T2.1 新增 `scenes/SCN-optics-waveform/`（双频共路示波对照）含示例与文档

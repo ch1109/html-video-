@@ -349,6 +349,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 str(body.get("aspect") or "motion"),
             ))
             return
+        if method == "GET" and path == "/api/promote/triage":
+            pid = (qs.get("projectId") or [""])[0] or None
+            self._send_json(200, api.triage_feedback_api(self.root, pid))
+            return
         if method == "GET" and path == "/api/acquire/providers":
             pid = (qs.get("projectId") or [""])[0] or None
             self._send_json(200, api.get_acquire_providers(self.root, project_id=pid))

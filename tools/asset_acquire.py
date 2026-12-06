@@ -156,27 +156,29 @@ def search(
         res.nextAction = "调用 tools/sfx_lib.py 与 tools/audio_mix.py 合成"
         return res
 
-    if provider == "image-generation":
+    if provider in ("image-generation", "video-generation"):
         cfg = _read_proj(proj_p)
         denied = _check_perms(cfg, ("paidGeneration",))
-        if denied:
-            res.add_issue(denied[0], denied[1], location=str(proj_p or root_p))
-            res.status = "blocked"
-            res.metrics["missingRequest"] = {
-                "provider": "image-generation",
-                "prompt": request.get("prompt", ""),
-                "purpose": request.get("purpose", ""),
-            }
-            res.nextAction = "需用户显式授权 paidGeneration=true，或由人工/授权工具补齐后导入"
-            return res
-        res.add_issue("GENERATION_UNAVAILABLE", "image-generation 仅支持通过 acquire 传入已授权生成回调", location=str(proj_p or root_p))
-        res.status = "blocked"
-        res.metrics["missingRequest"] = {
-            "provider": "image-generation",
+        missing_req: dict[str, Any] = {
+            "provider": provider,
             "prompt": request.get("prompt", ""),
             "purpose": request.get("purpose", ""),
         }
-        res.nextAction = "配置生成适配器回调或人工提供隐喻素材"
+        if provider == "video-generation":
+            missing_req.update(
+                durationSec=float(request.get("durationSec") or 4.0),
+                aspectRatio=str(request.get("aspectRatio") or "16:9"),
+            )
+        if denied:
+            res.add_issue(denied[0], denied[1], location=str(proj_p or root_p))
+            res.status = "blocked"
+            res.metrics["missingRequest"] = missing_req
+            res.nextAction = "需用户显式授权 paidGeneration=true，或由人工/授权工具补齐后导入"
+            return res
+        res.add_issue("GENERATION_UNAVAILABLE", f"{provider} 仅支持通过 acquire 传入已授权生成回调", location=str(proj_p or root_p))
+        res.status = "blocked"
+        res.metrics["missingRequest"] = missing_req
+        res.nextAction = "配置生成适配器回调或人工提供隐喻/实拍素材"
         return res
 
     if provider != "pexels":
@@ -425,12 +427,25 @@ def acquire(
         res.metrics.update(assetId=stored["id"], deduplicated=deduped, sha256=stored["sha256"])
         return res
 
-    if provider == "image-generation":
+    if provider in ("image-generation", "video-generation"):
+        is_video = provider == "video-generation"
+        ext = ".mp4" if is_video else ".png"
         est = float(candidate.get("estimatedCost", 0.0) or 0.0)
+        missing_req_acq: dict[str, Any] = {
+            "assetId": asset_id,
+            "provider": provider,
+            "prompt": candidate.get("prompt", ""),
+            "purpose": purpose,
+        }
+        if is_video:
+            missing_req_acq.update(
+                durationSec=float(candidate.get("durationSec") or 4.0),
+                aspectRatio=str(candidate.get("aspectRatio") or "16:9"),
+            )
         try:
             call_id = _budget.reserve(
                 proj_p,
-                provider="image-generation",
+                provider=provider,
                 action="generate",
                 estimated_cost=est,
                 required_permissions=("paidGeneration",),
@@ -438,39 +453,33 @@ def acquire(
         except (_budget.PermissionDeniedError, _budget.BudgetExceededError) as exc:
             res.add_issue(exc.code, str(exc), location=str(proj_p))
             res.status = "blocked"
-            res.metrics["missingRequest"] = {
-                "assetId": asset_id,
-                "prompt": candidate.get("prompt", ""),
-                "purpose": purpose,
-            }
+            res.metrics["missingRequest"] = missing_req_acq
             return res
 
         if generator_fn is None:
             _budget.settle(proj_p, call_id, actual_cost=0.0, status="blocked", note="无可用外部生成适配器回调")
-            res.add_issue("GENERATION_UNAVAILABLE", "外部生图服务未配置或不可用，输出缺失清单", location=asset_id)
+            res.add_issue("GENERATION_UNAVAILABLE", f"外部{'生视频' if is_video else '生图'}服务未配置或不可用，输出缺失清单", location=asset_id)
             res.status = "blocked"
-            res.metrics["missingRequest"] = {
-                "assetId": asset_id,
-                "prompt": candidate.get("prompt", ""),
-                "purpose": purpose,
-            }
+            res.metrics["missingRequest"] = missing_req_acq
             res.nextAction = "由用户提供合法素材或接入已授权生成服务"
             return res
 
         tmp_dir = proj_p / "assets" / ".tmp"
         tmp_dir.mkdir(parents=True, exist_ok=True)
-        tmp_gen = tmp_dir / f"{asset_id}-{secrets.token_hex(4)}.png"
+        tmp_gen = tmp_dir / f"{asset_id}-{secrets.token_hex(4)}{ext}"
         actual_cost: float | None = None
         gen_status = "settled"
         try:
             actual_cost = generator_fn(candidate, tmp_gen)
             insp = inspect_local_file(tmp_gen)
-            final_dst = media_dir / f"{asset_id}.png"
+            if is_video and not insp.get("decodeOk"):
+                raise RuntimeError(f"生成视频解码校验失败: {insp.get('decodeErrors')}")
+            final_dst = media_dir / f"{asset_id}{ext}"
             os.replace(tmp_gen, final_dst)
         except Exception as exc:
             gen_status = "failed"
             tmp_gen.unlink(missing_ok=True)
-            res.add_issue("GENERATION_FAILED", f"外部生图执行失败: {exc}", location=asset_id, retryable=True)
+            res.add_issue("GENERATION_FAILED", f"外部{'生视频' if is_video else '生图'}执行失败: {exc}", location=asset_id, retryable=True)
             res.status = "blocked"
             return res
         finally:
@@ -478,7 +487,7 @@ def acquire(
 
         entry = {
             "id": asset_id,
-            "provider": candidate.get("engineName", "image-generation"),
+            "provider": candidate.get("engineName", provider),
             "prompt": candidate.get("prompt", ""),
             "license": lic,
             "retrievedAt": datetime.now().isoformat(timespec="seconds"),
@@ -505,7 +514,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ins.add_argument("--file", required=True)
 
     p_s = sub.add_parser("search", help="按统一契约检索素材")
-    p_s.add_argument("--provider", default="local", choices=["local", "pexels", "procedural", "image-generation"])
+    p_s.add_argument("--provider", default="local", choices=["local", "pexels", "procedural", "image-generation", "video-generation"])
     p_s.add_argument("--keywords", default="")
     p_s.add_argument("--type", dest="media_type", default="video")
     p_s.add_argument("--project")

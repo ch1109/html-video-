@@ -19,7 +19,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _cache, _hf, assemble as assemble_tool, check_output, emit_timing, hf_check, make_contact_sheet  # noqa: E402
+from tools import _cache, _hf, assemble as assemble_tool, check_output, emit_timing, hf_check, make_contact_sheet, promote  # noqa: E402
 from tools import project_state as ps, render as render_tool  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
@@ -535,6 +535,25 @@ def main(argv: list[str] | None = None) -> int:
     p_rev.add_argument("--reason", default="局部修订")
     p_rev.add_argument("--execute", action="store_true")
 
+    p_compat = sub.add_parser("compat", help="校验配方对目标风格的兼容性 (AT-11)")
+    p_compat.add_argument("--recipe", required=True)
+    p_compat.add_argument("--style", required=True)
+
+    p_mix = sub.add_parser("mix", help="评估多参考借用规则冲突 (AT-30)")
+    p_mix.add_argument("--primary", required=True)
+    p_mix.add_argument("--borrow", required=True)
+    p_mix.add_argument("--aspect", required=True, choices=list(promote.MIX_ASPECTS))
+
+    p_tri = sub.add_parser("triage", help="按六类归因汇总审片批注 (PRD §14.1)")
+    p_tri.add_argument("--project")
+
+    p_prom = sub.add_parser("promote-style", help="晋升候选风格为不可变正式版 (AT-12)")
+    p_prom.add_argument("--style-id", required=True)
+    p_prom.add_argument("--from-candidate", required=True)
+    p_prom.add_argument("--to-version", required=True)
+    p_prom.add_argument("--approver", required=True)
+    p_prom.add_argument("--reason", default="")
+
     a = ap.parse_args(argv)
     if a.cmd == "doctor":
         return doctor().emit()
@@ -563,6 +582,18 @@ def main(argv: list[str] | None = None) -> int:
             a.project, change_kind=a.kind, scene_id=a.scene, shot_id=a.shot,
             asset_id=a.asset, reason=a.reason, execute=a.execute,
         ).emit(a.project)
+    if a.cmd == "compat":
+        return promote.check_recipe_compatibility(ROOT, a.recipe, a.style).emit()
+    if a.cmd == "mix":
+        return promote.check_multi_reference_mix(ROOT, a.primary, a.borrow, a.aspect).emit()
+    if a.cmd == "triage":
+        print(json.dumps(promote.triage_feedback(ROOT, a.project), ensure_ascii=False, indent=2))
+        return 0
+    if a.cmd == "promote-style":
+        return promote.promote_style_version(
+            ROOT, a.style_id, from_candidate=a.from_candidate, to_version=a.to_version,
+            approver=a.approver, reason=a.reason,
+        ).emit()
     return 2
 
 

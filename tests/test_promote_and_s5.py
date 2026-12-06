@@ -105,3 +105,30 @@ def test_min_regression_suite_passes():
     ok, rep = min_regression.run_suite(REPO_ROOT)
     assert ok is True, json.dumps(rep, ensure_ascii=False)
     assert rep["passed"] == rep["total"]
+    assert rep["total"] == 9
+
+
+def test_studio_governance_subcommands():
+    import subprocess
+    import sys
+
+    cp = subprocess.run(
+        [sys.executable, "tools/studio.py", "compat", "--recipe", "SCN-lightbox-dossier", "--style", "STYLE-003@0.1.0"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    out = json.loads(cp.stdout)
+    assert out["metrics"]["verdict"] == "rejected"
+
+    cp_tri = subprocess.run(
+        [sys.executable, "tools/studio.py", "triage"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp_tri.returncode == 0
+    tri = json.loads(cp_tri.stdout)
+    assert "counts" in tri and "policyNote" in tri

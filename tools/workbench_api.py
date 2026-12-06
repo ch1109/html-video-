@@ -1631,6 +1631,11 @@ def check_mix_api(root: Path, primary_style: str, borrow_style: str, aspect: str
     return res.to_dict()
 
 
+def triage_feedback_api(root: Path, project_id: str | None = None) -> dict[str, Any]:
+    pid = validate_ident(project_id, "projectId") if project_id else None
+    return promote.triage_feedback(root, pid)
+
+
 def get_acquire_providers(root: Path, project_id: str | None = None) -> dict[str, Any]:
     """探测各素材供应链路由真实就绪/阻塞状态（不掩盖缺密钥或未授权）。"""
     proj_p = None
@@ -1663,6 +1668,12 @@ def get_acquire_providers(root: Path, project_id: str | None = None) -> dict[str
             "label": "外部 AI 生图",
             "state": "blocked",
             "detail": "默认需 paidGeneration=true 且依外部模型容量而定",
+        },
+        {
+            "provider": "video-generation",
+            "label": "外部 AI 生视频",
+            "state": "blocked",
+            "detail": "离线模式：需 paidGeneration=true 及已授权外部回调（未启用真实外网付费调用）",
         },
     ]
     return {"providers": providers}

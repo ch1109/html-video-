@@ -27,6 +27,37 @@ from tools._media import audio_stream, fps_of, frame_count, probe, video_stream 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".aac", ".aiff"}
 
+# S5 轻量化离线语义同义词词典（不启用神经网络 CLIP 权重，诚实标注 clipEnabled=false）
+SEMANTIC_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "暗房": ("darkroom", "lightbox", "obsidian", "审片"),
+    "桌面": ("desk", "broll", "table", "audit", "workspace"),
+    "实拍": ("broll", "footage", "real", "desk", "video"),
+    "空镜": ("broll", "footage", "ambient"),
+    "合规": ("compliance", "audit", "legal", "review"),
+    "审计": ("audit", "compliance", "desk", "dossier"),
+    "光学": ("optics", "laser", "telemetry", "lens", "interferometry"),
+    "激光": ("laser", "optics", "532nm", "1064nm"),
+    "示波": ("waveform", "oscilloscope", "signal", "phase"),
+    "波形": ("waveform", "wave", "oscilloscope", "signal"),
+    "游标": ("vernier", "caliper", "scale", "ruler"),
+    "音效": ("sfx", "audio", "hit", "whip", "reveal", "draw"),
+}
+
+
+def _expand_semantic_terms(keywords: list[str]) -> list[str]:
+    expanded: list[str] = []
+    seen: set[str] = set()
+    for kw in keywords:
+        for group_key, syns in SEMANTIC_SYNONYMS.items():
+            candidates = (group_key, *syns)
+            if any(kw == c.lower() or kw in c.lower() or c.lower() in kw for c in candidates):
+                for c in candidates:
+                    cl = c.lower()
+                    if cl != kw and cl not in seen:
+                        seen.add(cl)
+                        expanded.append(cl)
+    return expanded
+
 
 def _parse_rate(rate_str: str | None) -> float:
     if not rate_str or rate_str == "0/0":
@@ -253,13 +284,15 @@ def search_local_catalog(
     commercial_only: bool = True,
     min_width: int = 0,
     min_height: int = 0,
+    semantic: bool = True,
 ) -> list[dict[str, Any]]:
-    """按许可、分辨率、标签与关键词过滤检索本地目录，并按命中度降序排序。"""
+    """按许可、分辨率、标签与关键词/离线同义词过滤检索本地目录，并按命中度降序排序。"""
     p = Path(catalog_path)
     if not p.is_file():
         return []
     assets = json.loads(p.read_text(encoding="utf-8")).get("assets", [])
     kw_lower = [k.strip().lower() for k in keywords if k and k.strip()]
+    syn_lower = _expand_semantic_terms(kw_lower) if (semantic and kw_lower) else []
     req_tags = {t.strip().lower() for t in tags if t and t.strip()}
 
     scored: list[tuple[int, dict[str, Any]]] = []
@@ -283,7 +316,9 @@ def search_local_catalog(
             str(a.get("notes", "")),
             " ".join(a_tags),
         ]).lower()
-        hits = sum(1 for kw in kw_lower if kw in hay)
+        exact_hits = sum(2 for kw in kw_lower if kw in hay)
+        syn_hits = sum(1 for sk in syn_lower if sk in hay)
+        hits = exact_hits + syn_hits
         if kw_lower and hits == 0:
             continue
         scored.append((hits, a))
@@ -315,6 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     p_q.add_argument("--include-noncommercial", action="store_true")
     p_q.add_argument("--min-width", type=int, default=0)
     p_q.add_argument("--min-height", type=int, default=0)
+    p_q.add_argument("--no-semantic", action="store_true", help="禁用离线同义词扩展")
 
     args = ap.parse_args(argv)
     if args.cmd == "ingest":
@@ -342,8 +378,14 @@ def main(argv: list[str] | None = None) -> int:
         commercial_only=not args.include_noncommercial,
         min_width=args.min_width,
         min_height=args.min_height,
+        semantic=not args.no_semantic,
     )
-    print(json.dumps({"count": len(rows), "assets": rows}, ensure_ascii=False, indent=2))
+    print(json.dumps({
+        "searchMode": "offline-literal" if args.no_semantic else "offline-synonym-index",
+        "clipEnabled": False,
+        "count": len(rows),
+        "assets": rows,
+    }, ensure_ascii=False, indent=2))
     return 0
 
 

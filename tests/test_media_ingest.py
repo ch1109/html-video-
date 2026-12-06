@@ -63,3 +63,28 @@ def test_ingest_rejects_invalid_license_and_vfr_conversion(tmp_path):
     cfr_out = tmp_path / "cfr.mp4"
     cfr_info = mi.convert_to_cfr(raw, cfr_out, 24)
     assert cfr_out.is_file() and abs(cfr_info["actualFps"] - 24.0) < 0.1
+
+
+def test_offline_semantic_synonym_search(tmp_path):
+    cat = tmp_path / "catalog.json"
+    cat.write_text(json.dumps({
+        "assets": [
+            {
+                "id": "AST-DESK-01",
+                "type": "video",
+                "license": "commercial-ok",
+                "source": "private-shoot",
+                "tags": ["broll", "audit", "workspace"],
+                "notes": "real shot",
+                "meta": {"width": 1080, "height": 1920},
+            }
+        ]
+    }), encoding="utf-8")
+
+    # 同义词检索（中文“桌面”→“workspace/broll/desk”）默认命中
+    hits = mi.search_local_catalog(cat, keywords=["桌面"], semantic=True)
+    assert [h["id"] for h in hits] == ["AST-DESK-01"]
+    # 关闭同义词严格字面检索不命中
+    assert mi.search_local_catalog(cat, keywords=["桌面"], semantic=False) == []
+    # 不相关词依然不误匹配
+    assert mi.search_local_catalog(cat, keywords=["激光干涉"], semantic=True) == []

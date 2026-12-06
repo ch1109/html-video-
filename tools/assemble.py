@@ -19,7 +19,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _cache, _recipe  # noqa: E402
+from tools import _cache, _recipe, promote  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
 from tools.compile_tokens import build as build_tokens  # noqa: E402
@@ -277,6 +277,24 @@ def assemble_project(
             if perrs:
                 res.add_issue("RECIPE_PARAM_INVALID", "; ".join(perrs), location=f"plan/storyboard.json:{sc_id}")
                 continue
+            style_ref = proj.get("styleRef")
+            if isinstance(style_ref, str) and style_ref.strip() and promote.resolve_style_dir(root_p, style_ref.strip()) is not None:
+                compat = promote.check_recipe_compatibility(root_p, rid, style_ref.strip())
+                verdict = compat.metrics.get("verdict")
+                if verdict == "rejected":
+                    res.add_issue(
+                        "RECIPE_STYLE_INCOMPATIBLE",
+                        f"配方 {rid} 不兼容目标风格 {style_ref}，缺失必需变量 {compat.metrics.get('missingRequired')}；{compat.metrics.get('adaptationHint')}",
+                        location=f"plan/storyboard.json:{sc_id}",
+                    )
+                    continue
+                if verdict == "adaptable":
+                    res.add_issue(
+                        "RECIPE_STYLE_UNDECLARED",
+                        f"配方 {rid} 未在 manifest.compatibleStyles 声明兼容 {style_ref}（变量已满足，建议跑完边界验证后补录）",
+                        severity="warning",
+                        location=f"plan/storyboard.json:{sc_id}",
+                    )
             staged_scenes.append({
                 "sceneId": sc_id,
                 "recipeId": rid,
@@ -334,7 +352,7 @@ def assemble_project(
         sc_hash = _cache.step_input_hash(
             files=[src_for_hash] if src_for_hash is not None else [],
             params=item["params"],
-            extras={"recipeId": item["recipeId"], "durSec": item["durSec"], "width": width, "height": height, "scope": 2},
+            extras={"recipeId": item["recipeId"], "durSec": item["durSec"], "width": width, "height": height, "scope": 2, "styleRef": proj.get("styleRef")},
         )
         hit, _ = _cache.is_hit(proj_p, f"scene:{sc_id}", sc_hash)
         if not hit:

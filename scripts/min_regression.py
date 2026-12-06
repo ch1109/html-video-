@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import _recipe, benchmark_s4, compile_tokens, promote  # noqa: E402
+from tools import _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
 
 
@@ -120,6 +120,78 @@ def run_suite(root: str | Path = ROOT) -> tuple[bool, dict[str, Any]]:
         "ok": bm_ok,
         "detail": f"projects={bm.get('summary', {}).get('projectCount')}",
     })
+
+    # 7. AT-11 assemble 主链路跨风格硬拦截（沙箱）
+    at11_asm_ok = False
+    at11_asm_detail = ""
+    with tempfile.TemporaryDirectory(prefix="min-reg-asm-") as tmp:
+        sbx = Path(tmp)
+        for sub in ("styles/STYLE-003", "scenes/SCN-lightbox-dossier", "media/fonts"):
+            src = root_p / sub
+            if src.exists():
+                shutil.copytree(src, sbx / sub)
+        pdir = sbx / "projects" / "P-BAD-MIX"
+        (pdir / "plan").mkdir(parents=True)
+        (pdir / "assets").mkdir(parents=True)
+        (pdir / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+        (pdir / "project.json").write_text(json.dumps({
+            "projectId": "P-BAD-MIX",
+            "styleRef": "STYLE-003@0.1.0",
+            "tokensPath": "styles/STYLE-003/candidates/0.1.0/tokens.json",
+            "delivery": {"width": 1920, "height": 1080, "fps": 30},
+        }), encoding="utf-8")
+        ex = json.loads((sbx / "scenes/SCN-lightbox-dossier/examples/short.json").read_text(encoding="utf-8"))
+        # 切换为 16:9 与不兼容风格，确认 assemble 先拦截或报错，不产半成品 index.html
+        (pdir / "plan/storyboard.json").write_text(json.dumps({
+            "fps": 30,
+            "scenes": [{
+                "sceneId": "SC01",
+                "recipeRef": "SCN-lightbox-dossier@0.1.0",
+                "params": ex,
+                "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 120, "displayMode": "evidence"}],
+            }],
+        }), encoding="utf-8")
+        ares = assemble.assemble_project(pdir, root=sbx)
+        codes = [i["code"] for i in ares.issues]
+        at11_asm_ok = "RECIPE_STYLE_INCOMPATIBLE" in codes and not (pdir / "composition/index.html").exists()
+        at11_asm_detail = f"issues={codes}"
+    checks.append({"name": "at11_assemble_hard_block", "ok": at11_asm_ok, "detail": at11_asm_detail})
+
+    # 8. AT-27 非口播 16:9 光学工程规范只读校验
+    optics_dirs = [p for p in ("PROJECT-S5-OPTICS-DEMO", "PROJECT-S5-OPTICS-FULL") if (root_p / "projects" / p / "project.json").is_file()]
+    at27_ok = False
+    at27_details: list[str] = []
+    for pname in optics_dirs:
+        pcfg = json.loads((root_p / "projects" / pname / "project.json").read_text(encoding="utf-8"))
+        d = pcfg.get("delivery") or {}
+        if pcfg.get("timingDriver") == "music" and (d.get("width"), d.get("height")) == (1920, 1080):
+            at27_ok = True
+            at27_details.append(f"{pname}:music@1920x1080")
+    checks.append({"name": "at27_non_speech_16x9_optics", "ok": at27_ok, "detail": ", ".join(at27_details) or "missing"})
+
+    # 9. P1 离线生视频阻断与本地同义词语义检索
+    p1_ok = False
+    p1_detail = ""
+    with tempfile.TemporaryDirectory(prefix="min-reg-p1-") as tmp:
+        sbx = Path(tmp)
+        pdir = sbx / "projects/P-VG"
+        pdir.mkdir(parents=True)
+        (pdir / "project.json").write_text(json.dumps({
+            "projectId": "P-VG",
+            "permissions": {"paidGeneration": False},
+            "budget": {"maxExternalSpend": 0.0, "maxRetryPerTransientFailure": 1},
+        }), encoding="utf-8")
+        vgres = asset_acquire.acquire(
+            {"provider": "video-generation", "prompt": "laser bench", "durationSec": 3.0, "license": "commercial-ok"},
+            project=pdir,
+            root=sbx,
+            asset_id="AST-VG-TEST",
+        )
+        cat = root_p / "media/catalog.json"
+        syn_hits = media_ingest.search_local_catalog(cat, keywords=["桌面"]) if cat.is_file() else []
+        p1_ok = vgres.status == "blocked" and any(i["code"] == "PERMISSION_DENIED" for i in vgres.issues) and len(syn_hits) >= 1
+        p1_detail = f"vg_status={vgres.status}, syn_hits={len(syn_hits)}"
+    checks.append({"name": "p1_offline_video_gen_and_semantic_search", "ok": p1_ok, "detail": p1_detail})
 
     all_ok = all(c["ok"] for c in checks)
     return all_ok, {"ok": all_ok, "passed": sum(1 for c in checks if c["ok"]), "total": len(checks), "checks": checks}

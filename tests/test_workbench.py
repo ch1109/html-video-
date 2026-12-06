@@ -394,6 +394,12 @@ def test_p0_p1_p2_extensions(tmp_path: Path):
         prov_map = {p["provider"]: p["state"] for p in json.loads(prov_raw)["providers"]}
         assert prov_map["local"] == "ready"
         assert prov_map["image-generation"] == "blocked"
+        assert prov_map["video-generation"] == "blocked"
+
+        st, _, tri_raw = _http_req(f"{base}/api/promote/triage")
+        assert st == 200
+        tri_obj = json.loads(tri_raw)
+        assert "counts" in tri_obj and "recipe" in tri_obj["counts"]
     finally:
         server.job_manager.shutdown()
         server.shutdown()

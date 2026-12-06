@@ -159,3 +159,45 @@ def test_image_generation_blocked_and_authorized_callback_ledger(tmp_path):
     # 剩余 0.8 < estimatedCost 2.0 -> BUDGET_EXCEEDED
     r3 = aa.acquire(cand, project=proj_ok, root=root, asset_id="AST-GEN-3", generator_fn=fake_gen)
     assert r3.final_status() == "blocked" and any(i["code"] == "BUDGET_EXCEEDED" for i in r3.issues)
+
+
+def test_video_generation_offline_contract_and_guards(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    # 1. 未授权 paidGeneration 硬阻断
+    proj_deny = _init_project(tmp_path / "deny", perms={"paidGeneration": False})
+    r_search = aa.search(
+        {"provider": "video-generation", "prompt": "optical bench", "durationSec": 4.0, "aspectRatio": "16:9"},
+        root=root,
+        project=proj_deny,
+    )
+    assert r_search.status == "blocked"
+    assert any(i["code"] == "PERMISSION_DENIED" for i in r_search.issues)
+    assert r_search.metrics["missingRequest"]["provider"] == "video-generation"
+
+    # 2. 已授权但无外部回调：返回 GENERATION_UNAVAILABLE + missingRequest，且不挂账扣费
+    proj_ok = _init_project(tmp_path / "ok", perms={"paidGeneration": True}, budget={"currency": "CNY", "maxExternalSpend": 10.0, "maxRetryPerTransientFailure": 1})
+    cand = {"provider": "video-generation", "prompt": "laser sweep", "durationSec": 3.0, "aspectRatio": "16:9", "estimatedCost": 2.0, "license": "commercial-ok"}
+    r_no_fn = aa.acquire(cand, project=proj_ok, root=root, asset_id="AST-VG-NONE")
+    assert r_no_fn.status == "blocked" and any(i["code"] == "GENERATION_UNAVAILABLE" for i in r_no_fn.issues)
+
+    # 3. 损坏 MP4 回调被 decodeOk 校验拦截清理并结算为 failed
+    def bad_vid(_c, out_mp4: Path) -> float:
+        out_mp4.write_bytes(b"not-a-valid-mp4")
+        return 1.0
+
+    r_bad = aa.acquire(cand, project=proj_ok, root=root, asset_id="AST-VG-BAD", generator_fn=bad_vid)
+    assert r_bad.status == "blocked" and any(i["code"] == "GENERATION_FAILED" for i in r_bad.issues)
+    assert not (proj_ok / "assets/media/AST-VG-BAD.mp4").exists()
+
+    # 4. 合法视频回调通过完整解码校验并登记 assets.json
+    sample_vid = make_video(tmp_path / "sample.mp4", w=320, h=180, seconds=1.0, audio=None)
+
+    def good_vid(_c, out_mp4: Path) -> float:
+        out_mp4.write_bytes(sample_vid.read_bytes())
+        return 2.5
+
+    r_good = aa.acquire(cand, project=proj_ok, root=root, asset_id="AST-VG-OK", purpose="光路演示", generator_fn=good_vid)
+    assert r_good.final_status() == "pass"
+    assert r_good.metrics["cost"] == 2.5
+    assert (proj_ok / "assets/media/AST-VG-OK.mp4").is_file()
