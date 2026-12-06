@@ -13,10 +13,10 @@
 - [x] 验证：`.venv/bin/pytest -q` 全绿（既有 205 单测 + 新增 7 条 T1 单测共 212 passed，零回归）
 
 ## T2 私有素材入库与统一供应链适配器（TDD，R3）
-- [ ] T2.1 新增 `tools/media_ingest.py` 及单测 `tests/test_media_ingest.py`：私有视频/图片 `ffprobe` 探针、VFR 检测/CFR 映射、关键帧提取、`media/footage/<ID>.meta.json` 入库与目录过滤检索（AT-16）
-- [ ] T2.2 新增 `tools/asset_acquire.py` 及单测 `tests/test_asset_acquire.py`：实现 `search / acquire / inspect` 统一接口，覆盖 `local` / `pexels` / `procedural` / `image-generation` 四类路由；验证环境变量密钥隔离、无密钥/断网/限额/越权/未确认许可严格 `blocked`（AT-13/14/18）
-- [ ] T2.3 按 Q3 用户授权情况执行真实 Pexels 搜索下载实测（若未授密钥则通过本地 mock HTTP 与无密钥真阻断用例并明确记为「在线实测待密钥」）
-- 验证：`.venv/bin/pytest -q` 与 `tools/sync_registry.py` 全部通过且 0 授权越权隐患
+- [x] T2.1 新增 `tools/media_ingest.py` 及单测 `tests/test_media_ingest.py`：私有视频/图片 `ffprobe` 探针、VFR 检测/CFR 映射、关键帧提取、`media/footage/<ID>.meta.json` 入库与目录过滤检索（AT-16）
+- [x] T2.2 新增 `tools/asset_acquire.py` 及单测 `tests/test_asset_acquire.py`：实现 `search / acquire / inspect` 统一接口，覆盖 `local` / `pexels` / `procedural` / `image-generation` 四类路由；验证环境变量密钥隔离、无密钥/断网/限额/越权/未确认许可严格 `blocked`（AT-13/14/18）
+- [x] T2.3 按 Q3 用户授权情况执行真实 Pexels 搜索下载实测（已完成本地 Mock HTTP + 无密钥/HTTP 429 真阻断测试；真实在线密钥实测待 Q3 授权配置 `PEXELS_API_KEY` 后补跑）
+- [x] 验证：`.venv/bin/pytest -q` 与 `tools/sync_registry.py` 全部通过且 0 授权越权隐患
 
 ## T3 参数化装配与统一 `studio.py` 入口（TDD，R1/R4/R5）
 - [ ] T3.1 新增 `tools/assemble.py` 及单测 `tests/test_assemble.py`：参数化配方装配（R1/R2 无改源码替换文案/合法素材，AT-17）、`displayMode` 六模式、`sourceMapping`/`assetEdits` 源帧不越界及主体保护区检查（AT-19）
