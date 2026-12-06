@@ -1,0 +1,122 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 6,
+      "samples": [
+        0.467,
+        1.467,
+        3.467,
+        4.467,
+        5.967
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.467,
+        1.467,
+        3.467,
+        4.467,
+        5.967
+      ],
+      "checked": 40,
+      "passed": 40
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 48
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/e08c2176-5dbc-48e6-a0aa-13eec7d1b22a/frame-00-at-0.5s.png",
+        ".hyperframes/artifacts/snapshots/e08c2176-5dbc-48e6-a0aa-13eec7d1b22a/frame-01-at-1.5s.png",
+        ".hyperframes/artifacts/snapshots/e08c2176-5dbc-48e6-a0aa-13eec7d1b22a/frame-02-at-3.5s.png",
+        ".hyperframes/artifacts/snapshots/e08c2176-5dbc-48e6-a0aa-13eec7d1b22a/frame-03-at-4.5s.png",
+        ".hyperframes/artifacts/snapshots/e08c2176-5dbc-48e6-a0aa-13eec7d1b22a/frame-04-at-6.0s.png"
+      ],
+      "times": [
+        0.467,
+        1.467,
+        3.467,
+        4.467,
+        5.967
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "4579535e-3160-41f4-8620-c31bbc1d47c4",
+      "revision": "86bc0787-44d4-4fa4-9bac-c649f507eb90",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-OPTICS-DEMO/composition/.hyperframes/artifacts/checks/4579535e-3160-41f4-8620-c31bbc1d47c4.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  }
+]

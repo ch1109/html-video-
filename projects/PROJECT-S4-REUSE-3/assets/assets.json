@@ -1,0 +1,48 @@
+{
+  "assets": [
+    {
+      "id": "AST-BG-LIGHTTABLE",
+      "type": "image",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/art/bg-lighttable.png",
+      "sha256": "072df732cc7ca8c3752a67a0c751c32adbb425af8b5060b0849832777dd6c031"
+    },
+    {
+      "id": "AST-S3-BROLL-DESK",
+      "type": "video",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/AST-S3-BROLL-DESK.mp4",
+      "sha256": "44206aa03aa64f34450d47c29656f262a9c1ce241d600880c559984032791768",
+      "meta": {
+        "mediaType": "video",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "avgFps": 30.0,
+        "isVfr": false,
+        "frames": 300,
+        "durationSec": 10.0,
+        "hasAudio": false,
+        "codec": "h264"
+      },
+      "safeZones": {
+        "subject": [
+          0.15,
+          0.25,
+          0.7,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "AST-DESK-STILL",
+      "type": "image",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/desk-broll.png",
+      "sha256": "af4d5e97e541a28a74ace24296fdf96b33c732a4309a1660ee1c9bce025e13f3"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "DATA-GATE-02", "headline": "境内自评加备案", "highlightMetric": "2 道关口", "subnote": "重要数据出境必须前置完成审批", "holdSec": 2.8, "mediaAsset": "assets/art/bg-lighttable.png", "beamAngleDeg": -2, "exitDirection": "none"}});

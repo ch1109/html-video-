@@ -1,0 +1,82 @@
+{
+  "fps": 30,
+  "timingDriver": "speech",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "纸面声明幻觉警示",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "params": {
+        "caseCode": "AUDIT-ON-SITE",
+        "headline": "穿透仅靠签字不够",
+        "highlightMetric": "原件核查",
+        "subnote": "单凭纸面股权架构难以经受质询",
+        "holdSec": 2.0,
+        "mediaAsset": "assets/art/bg-lighttable.png",
+        "beamAngleDeg": 3,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 90,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "audit-open", "frame": 6, "anchor": {"token": 1, "edge": "start", "text": "面"}},
+            {"name": "audit-cut", "frame": 60, "anchor": {"token": 12, "edge": "start", "text": "关"}}
+          ],
+          "sfxCues": [
+            {"cue": "audit-open", "sound": "SFX-reveal", "gainDb": -14},
+            {"cue": "audit-cut", "sound": "SFX-hit", "gainDb": -13}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "现场卷宗与实控对照（混合素材）",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "params": {
+        "sectionTag": "ON-SITE CHECK",
+        "leftTitle": "远程声明归档",
+        "leftValue": "40%",
+        "rightTitle": "原件签名闭环",
+        "rightValue": "100%",
+        "verdictText": "现场取证定调合规底线",
+        "tiltDeg": 12,
+        "holdSec": 1.8,
+        "mediaAsset": "assets/media/desk-broll.png"
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 90,
+          "endFrameExclusive": 180,
+          "displayMode": "talk-media",
+          "overlayBox": [0.07, 0.76, 0.86, 0.12],
+          "assetEdits": [
+            {
+              "assetId": "AST-S3-BROLL-DESK",
+              "sourceStartFrame": 0,
+              "sourceEndFrameExclusive": 90,
+              "audio": "mute"
+            }
+          ],
+          "cues": [
+            {"name": "broll-lock", "frame": 108, "anchor": {"token": 20, "edge": "start", "text": "件"}},
+            {"name": "sign-hit", "frame": 134, "anchor": {"token": 25, "edge": "start", "text": "名"}}
+          ],
+          "sfxCues": [
+            {"frame": 88, "sound": "SFX-whip", "gainDb": -14},
+            {"cue": "broll-lock", "sound": "SFX-reveal", "gainDb": -14},
+            {"cue": "sign-hit", "sound": "SFX-hit", "gainDb": -12}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "TECH FIREWALL", "leftTitle": "单方合同承诺", "leftValue": "弱约束", "rightTitle": "加密隔离实测", "rightValue": "硬留痕", "verdictText": "技术防火墙决定出境闭环", "tiltDeg": 10, "holdSec": 1.6, "mediaAsset": "assets/art/bg-lighttable.png"}});

@@ -4,12 +4,12 @@
 import { api, escapeHtml } from "./api.js";
 
 const DISPLAY_MODES = [
-  "motion-graphics",
-  "talk-over-broll",
-  "pip-talk-on-media",
-  "split-screen",
-  "callout-overlay",
-  "broll-clean",
+  "motion",
+  "talk",
+  "talk-text",
+  "talk-media",
+  "broll",
+  "evidence",
 ];
 
 function cloneJson(obj) {
@@ -40,7 +40,7 @@ export async function renderStoryboardView(container, ctx) {
             title: "主序列",
             intensity: "medium",
             shots: [
-              { shotId: "S001", startFrame: 0, endFrameExclusive: 120, displayMode: "motion-graphics" },
+              { shotId: "S001", startFrame: 0, endFrameExclusive: 120, displayMode: "motion" },
             ],
           },
         ],
@@ -63,7 +63,7 @@ export async function renderStoryboardView(container, ctx) {
         sceneId: "SC01",
         title: "新场景",
         intensity: "medium",
-        shots: [{ shotId: "S001", startFrame: 0, endFrameExclusive: 90, displayMode: "motion-graphics" }],
+        shots: [{ shotId: "S001", startFrame: 0, endFrameExclusive: 90, displayMode: "motion" }],
       });
     }
     selSceneIdx = Math.max(0, Math.min(selSceneIdx, sb.scenes.length - 1));
@@ -431,7 +431,7 @@ export async function renderStoryboardView(container, ctx) {
         sceneId: `SC${String(nextN).padStart(2, "0")}`,
         title: `第 ${nextN} 幕`,
         intensity: "medium",
-        shots: [{ shotId: `S${String(allShots.length + 1).padStart(3, "0")}`, startFrame: lastEnd, endFrameExclusive: lastEnd + 90, displayMode: "motion-graphics" }],
+        shots: [{ shotId: `S${String(allShots.length + 1).padStart(3, "0")}`, startFrame: lastEnd, endFrameExclusive: lastEnd + 90, displayMode: "motion" }],
       });
       selSceneIdx = sb.scenes.length - 1;
       selShotIdx = 0;
@@ -447,7 +447,7 @@ export async function renderStoryboardView(container, ctx) {
           shotId: `S${String(allShots.length + 1).padStart(3, "0")}`,
           startFrame: lastEnd,
           endFrameExclusive: lastEnd + 90,
-          displayMode: "motion-graphics",
+          displayMode: "motion",
         });
         selSceneIdx = si;
         selShotIdx = shots.length - 1;

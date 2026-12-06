@@ -1,0 +1,16 @@
+{
+  "tool": "studio.plan",
+  "status": "pass",
+  "runId": "RUN-20261206-210411-cb78",
+  "artifacts": [
+    "projects/PROJECT-S4-REUSE-3/composition/timing.js"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "cacheHit": false,
+    "step": "emit_timing",
+    "durationMs": 2
+  },
+  "nextAction": "准备资产后执行 assemble"
+}

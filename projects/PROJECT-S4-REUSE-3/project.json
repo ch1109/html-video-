@@ -1,0 +1,77 @@
+{
+  "projectId": "PROJECT-S4-REUSE-3",
+  "title": "离岸架构审计实拍混装简报",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "06667c75b5d539e6d55da371bec3603d38f302da3abe47c0ce0adba5f3d83889",
+      "compositionFingerprint": "sha256:099b7ccd36e8f996b8a5aee79a947774d6589712292f08f577d02e92ac689040",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 5.6,
+        "wallSec": 6.69,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T21:04:11",
+      "runId": "RUN-20261206-210411-cb54"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:04:11",
+      "runId": "RUN-20261206-210411-eea3"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:04:14",
+      "runId": "RUN-20261206-210414-9ca3"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:04:21",
+      "runId": "RUN-20261206-210421-0869"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:04:28",
+      "runId": "RUN-20261206-210428-8dcf"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:04:31",
+      "runId": "RUN-20261206-210431-0cce"
+    }
+  ]
+}

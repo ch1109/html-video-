@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "timingDriver": "music",
+  "bpm": 120,
+  "beats": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5],
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "532NM 光路干涉锁定",
+      "intensity": "high",
+      "recipeRef": "SCN-optics-telemetry@0.1.0",
+      "params": {
+        "channelCode": "OPT-CH01 // 532NM",
+        "headline": "光路干涉相位锁定",
+        "metricValue": "0.014",
+        "metricUnit": "λ RMS",
+        "phaseTag": "120 BPM · PHASE A",
+        "subnote": "亚纳米波前畸变实时抑制闭环",
+        "sweepDeg": -18,
+        "holdSec": 1.6,
+        "exitMode": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 90,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "ch01-lock", "frame": 15},
+            {"name": "ch01-hold", "frame": 45}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "1064NM 双轴光栅偏振对齐",
+      "intensity": "high",
+      "recipeRef": "SCN-optics-telemetry@0.1.0",
+      "params": {
+        "channelCode": "OPT-CH02 // 1064NM",
+        "headline": "双轴光栅偏振对齐",
+        "metricValue": "99.94",
+        "metricUnit": "% LOCK",
+        "phaseTag": "120 BPM · PHASE B",
+        "subnote": "高精度暗场热漂移零点自校准",
+        "sweepDeg": 24,
+        "holdSec": 1.6,
+        "exitMode": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 90,
+          "endFrameExclusive": 180,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "ch02-sweep", "frame": 105},
+            {"name": "ch02-lock", "frame": 135}
+          ]
+        }
+      ]
+    }
+  ]
+}

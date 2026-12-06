@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "AUDIT-ON-SITE", "headline": "穿透仅靠签字不够", "highlightMetric": "原件核查", "subnote": "单凭纸面股权架构难以经受质询", "holdSec": 2.0, "mediaAsset": "assets/art/bg-lighttable.png", "beamAngleDeg": 3, "exitDirection": "none"}});

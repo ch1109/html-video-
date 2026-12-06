@@ -1,0 +1,214 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 4
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 6,
+      "samples": [
+        0.167,
+        1.967,
+        3.567,
+        4.433,
+        5.967
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.167,
+        1.967,
+        3.567,
+        4.433,
+        5.967
+      ],
+      "checked": 26,
+      "passed": 26
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "line_unread",
+          "severity": "warning",
+          "message": "\"单凭纸面股权架构难以经受质询\" (9 words) is on screen 2.13 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+          "text": "单凭纸面股权架构难以经受质询",
+          "selector": "#scn-ld-subnote",
+          "dataAttributes": {},
+          "sourceFile": "compositions/SC01.html",
+          "bbox": {
+            "x": 129,
+            "y": 806.61,
+            "width": 588,
+            "height": 61
+          },
+          "time": 0.867,
+          "words": 9,
+          "seconds": 2.133,
+          "floorSeconds": 2.4,
+          "measured": [
+            {
+              "time": 0.5,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 0.625,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 0.75,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 0.875,
+              "opacity": 0.68,
+              "heightPx": 61
+            },
+            {
+              "time": 1,
+              "opacity": 0.98,
+              "heightPx": 61
+            },
+            {
+              "time": 1.125,
+              "opacity": 1,
+              "heightPx": 61
+            },
+            {
+              "time": 1.25,
+              "opacity": 1,
+              "heightPx": 61
+            },
+            {
+              "time": 2.5,
+              "opacity": 1,
+              "heightPx": 61
+            },
+            {
+              "time": 2.625,
+              "opacity": 1,
+              "heightPx": 61
+            },
+            {
+              "time": 2.75,
+              "opacity": 1,
+              "heightPx": 61
+            },
+            {
+              "time": 2.875,
+              "opacity": 1,
+              "heightPx": 61
+            },
+            {
+              "time": 3,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 3.125,
+              "opacity": null,
+              "heightPx": null
+            },
+            {
+              "time": 3.25,
+              "opacity": null,
+              "heightPx": null
+            }
+          ]
+        }
+      ],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 48
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/8780c6db-e477-46e0-b674-17d7ce799d8d/frame-00-at-0.2s.png",
+        ".hyperframes/artifacts/snapshots/8780c6db-e477-46e0-b674-17d7ce799d8d/frame-01-at-2.0s.png",
+        ".hyperframes/artifacts/snapshots/8780c6db-e477-46e0-b674-17d7ce799d8d/frame-02-at-3.6s.png",
+        ".hyperframes/artifacts/snapshots/8780c6db-e477-46e0-b674-17d7ce799d8d/frame-03-at-4.4s.png",
+        ".hyperframes/artifacts/snapshots/8780c6db-e477-46e0-b674-17d7ce799d8d/frame-04-at-6.0s.png"
+      ],
+      "times": [
+        0.167,
+        1.967,
+        3.567,
+        4.433,
+        5.967
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "90f59ed5-64d0-431d-80a1-fb68557ca366",
+      "revision": null,
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-REUSE-3/composition/.hyperframes/artifacts/checks/90f59ed5-64d0-431d-80a1-fb68557ca366.json",
+      "attribution": "unversioned"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  }
+]

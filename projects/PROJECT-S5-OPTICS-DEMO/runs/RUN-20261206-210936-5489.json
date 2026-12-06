@@ -1,0 +1,18 @@
+{
+  "tool": "studio.init",
+  "status": "pass",
+  "runId": "RUN-20261206-210936-5489",
+  "artifacts": [
+    "project.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "projectId": "PROJECT-S5-OPTICS-DEMO",
+    "engine": "hyperframes",
+    "timingDriver": "music",
+    "directMode": false,
+    "durationMs": 1
+  },
+  "nextAction": "准备输入与 plan/storyboard.json 后执行 studio.py plan"
+}

@@ -1,0 +1,118 @@
+{
+  "tool": "hf_check",
+  "status": "needs-review",
+  "runId": "RUN-20261206-211307-32b1",
+  "artifacts": [
+    "projects/PROJECT-S5-OPTICS-DEMO/checks/hf-check.json",
+    "projects/PROJECT-S5-OPTICS-DEMO/checks/hf-check-steady.json",
+    "projects/PROJECT-S5-OPTICS-DEMO/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#SC02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > svg:nth-of-type(1) > g:nth-of-type(2) @ 6s",
+      "message": "Rotating element's bounding-box center drifts 33px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "not-tested",
+      "value": null,
+      "detail": "未启用（motion 需 *.motion.json 意图声明）"
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.467,
+          1.467,
+          3.467,
+          4.467,
+          5.967
+        ],
+        "checked": 40,
+        "passed": 40,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:58f4174c3b1c03ae44ca78c584209998c7baa00cff8183c3f5ee90bbd86b12a6",
+    "snapshots": 10,
+    "durationMs": 2335
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

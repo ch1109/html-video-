@@ -1,0 +1,21 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261206-210414-586a",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#scn-ld-subnote @ 0.867s",
+      "message": "\"单凭纸面股权架构难以经受质询\" (9 words) is on screen 2.13 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 7713
+  },
+  "nextAction": "执行 studio.py render"
+}

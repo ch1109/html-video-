@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "ON-SITE CHECK", "leftTitle": "远程声明归档", "leftValue": "40%", "rightTitle": "原件签名闭环", "rightValue": "100%", "verdictText": "现场取证定调合规底线", "tiltDeg": 12, "holdSec": 1.8, "mediaAsset": "assets/media/desk-broll.png"}});

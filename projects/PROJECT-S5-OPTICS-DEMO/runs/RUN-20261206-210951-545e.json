@@ -1,0 +1,85 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261206-210951-545e",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "missing_or_empty_sub_composition",
+      "severity": "blocking",
+      "location": "[data-composition-id] @ 0s",
+      "message": "data-composition-src references \"compositions/SC01.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "missing_or_empty_sub_composition",
+      "severity": "blocking",
+      "location": "[data-composition-id] @ 0s",
+      "message": "data-composition-src references \"compositions/SC02.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "root_missing_composition_id",
+      "severity": "blocking",
+      "location": "#sc01-sc @ 0s",
+      "message": "Root composition is missing `data-composition-id`.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "root_missing_composition_id",
+      "severity": "blocking",
+      "location": "#sc02-sc @ 0s",
+      "message": "Root composition is missing `data-composition-id`.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "caption_zone_collision",
+      "severity": "blocking",
+      "location": "#sc01-sc > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1) @ 0.6s",
+      "message": "<span> \"OPTICAL TELEMETRY BENCH\" overlaps the reserved caption band (~13% up from the bottom).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "caption_zone_collision",
+      "severity": "blocking",
+      "location": "#sc01-sc > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2) @ 0.6s",
+      "message": "<span> \"INTERFEROMETRY SYNC\" overlaps the reserved caption band (~13% up from the bottom).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "caption_zone_collision",
+      "severity": "blocking",
+      "location": "#sc02-sc > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1) @ 3s",
+      "message": "<span> \"OPTICAL TELEMETRY BENCH\" overlaps the reserved caption band (~13% up from the bottom).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "caption_zone_collision",
+      "severity": "blocking",
+      "location": "#sc02-sc > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2) @ 3s",
+      "message": "<span> \"INTERFEROMETRY SYNC\" overlaps the reserved caption band (~13% up from the bottom).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc01-sc > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > svg:nth-of-type(1) > circle:nth-of-type(2) @ 2.5s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 6679
+  },
+  "nextAction": null
+}

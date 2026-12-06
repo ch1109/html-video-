@@ -1,0 +1,431 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 6.6,
+    "samples": [
+      0.033,
+      0.042,
+      0.05,
+      0.055,
+      0.06,
+      0.11,
+      0.16,
+      0.19,
+      0.22,
+      0.26,
+      0.3,
+      0.32,
+      0.34,
+      0.367,
+      0.37,
+      0.4,
+      0.45,
+      0.5,
+      0.505,
+      0.51,
+      0.525,
+      0.54,
+      0.55,
+      0.56,
+      0.59,
+      0.62,
+      0.63,
+      0.64,
+      0.66,
+      0.71,
+      0.78,
+      0.8,
+      0.82,
+      0.835,
+      0.85,
+      0.9,
+      0.95,
+      1.005,
+      1.06,
+      1.08,
+      1.1,
+      1.115,
+      1.13,
+      1.22,
+      1.31,
+      1.555,
+      1.8,
+      1.833,
+      1.98,
+      2.355,
+      2.567,
+      2.91,
+      2.96,
+      3.01,
+      3.3,
+      3.497,
+      3.983,
+      4.033,
+      4.038,
+      4.093,
+      4.163,
+      4.233,
+      4.267,
+      4.3,
+      4.317,
+      4.333,
+      4.383,
+      4.433,
+      4.453,
+      4.473,
+      4.513,
+      4.553,
+      4.62,
+      4.668,
+      4.767,
+      4.783,
+      4.833,
+      4.883,
+      4.958,
+      5.033,
+      5.138,
+      5.243,
+      5.5,
+      5.755,
+      5.94,
+      6.233,
+      6.267
+    ],
+    "transitionSamples": [
+      0.033,
+      0.042,
+      0.05,
+      0.055,
+      0.06,
+      0.11,
+      0.16,
+      0.19,
+      0.22,
+      0.26,
+      0.3,
+      0.32,
+      0.34,
+      0.37,
+      0.4,
+      0.45,
+      0.5,
+      0.505,
+      0.51,
+      0.525,
+      0.54,
+      0.55,
+      0.56,
+      0.59,
+      0.62,
+      0.63,
+      0.64,
+      0.71,
+      0.78,
+      0.8,
+      0.82,
+      0.835,
+      0.85,
+      0.9,
+      0.95,
+      1.005,
+      1.06,
+      1.08,
+      1.1,
+      1.115,
+      1.13,
+      1.22,
+      1.31,
+      1.555,
+      1.8,
+      2.355,
+      2.91,
+      2.96,
+      3.01,
+      3.497,
+      3.983,
+      4.038,
+      4.093,
+      4.163,
+      4.233,
+      4.267,
+      4.3,
+      4.317,
+      4.333,
+      4.383,
+      4.433,
+      4.453,
+      4.473,
+      4.513,
+      4.553,
+      4.668,
+      4.783,
+      4.833,
+      4.883,
+      4.958,
+      5.033,
+      5.138,
+      5.243,
+      5.755,
+      6.267
+    ],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.033,
+      0.525,
+      1.13,
+      4.3,
+      6.267
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"加密隔离实测\" (4 words) is on screen 1.96 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "加密隔离实测",
+        "selector": "#scn-lb-rtitle",
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC02.html",
+        "bbox": {
+          "x": 589,
+          "y": 961.39,
+          "width": 240,
+          "height": 58
+        },
+        "time": 4.639,
+        "words": 4,
+        "seconds": 1.965,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 4.358,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.483,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.608,
+            "opacity": 0.34,
+            "heightPx": 58
+          },
+          {
+            "time": 4.732,
+            "opacity": 0.77,
+            "heightPx": 58
+          },
+          {
+            "time": 4.857,
+            "opacity": 0.97,
+            "heightPx": 58
+          },
+          {
+            "time": 4.981,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 5.106,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 6.102,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 6.226,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 6.351,
+            "opacity": 1,
+            "heightPx": 58
+          },
+          {
+            "time": 6.475,
+            "opacity": 1,
+            "heightPx": 58
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"硬留痕\" (3 words) is on screen 1.96 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "硬留痕",
+        "selector": "#scn-lb-rval",
+        "dataAttributes": {},
+        "sourceFile": "compositions/SC02.html",
+        "bbox": {
+          "x": 589,
+          "y": 1022.57,
+          "width": 216,
+          "height": 105.00000000000011
+        },
+        "time": 4.639,
+        "words": 3,
+        "seconds": 1.965,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 4.358,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.483,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.608,
+            "opacity": 0.34,
+            "heightPx": 105
+          },
+          {
+            "time": 4.732,
+            "opacity": 0.77,
+            "heightPx": 105
+          },
+          {
+            "time": 4.857,
+            "opacity": 0.97,
+            "heightPx": 105
+          },
+          {
+            "time": 4.981,
+            "opacity": 1,
+            "heightPx": 105
+          },
+          {
+            "time": 5.106,
+            "opacity": 1,
+            "heightPx": 105
+          },
+          {
+            "time": 6.102,
+            "opacity": 1,
+            "heightPx": 105
+          },
+          {
+            "time": 6.226,
+            "opacity": 1,
+            "heightPx": 105
+          },
+          {
+            "time": 6.351,
+            "opacity": 1,
+            "heightPx": 105
+          },
+          {
+            "time": 6.475,
+            "opacity": 1,
+            "heightPx": 105
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 53
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/8dadb81b-9a7c-4873-a502-c5ecb8cccccc/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/8dadb81b-9a7c-4873-a502-c5ecb8cccccc/frame-01-at-0.5s.png",
+      ".hyperframes/artifacts/snapshots/8dadb81b-9a7c-4873-a502-c5ecb8cccccc/frame-02-at-1.1s.png",
+      ".hyperframes/artifacts/snapshots/8dadb81b-9a7c-4873-a502-c5ecb8cccccc/frame-03-at-4.3s.png",
+      ".hyperframes/artifacts/snapshots/8dadb81b-9a7c-4873-a502-c5ecb8cccccc/frame-04-at-6.3s.png"
+    ],
+    "times": [
+      0.033,
+      0.525,
+      1.13,
+      4.3,
+      6.267
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "fea098ba-47a8-4ed9-bc88-df40d7f14b9b",
+    "revision": null,
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-REUSE-2/composition/.hyperframes/artifacts/checks/fea098ba-47a8-4ed9-bc88-df40d7f14b9b.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}

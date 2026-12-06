@@ -1,0 +1,45 @@
+{
+  "tool": "studio.plan",
+  "status": "fail",
+  "runId": "RUN-20261206-205846-dfea",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "CUE_UNANCHORED",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue dossier-enter 未绑定 token",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_UNANCHORED",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue metric-hit 未绑定 token",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_UNANCHORED",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue balance-tilt 未绑定 token",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "CUE_UNANCHORED",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue verdict-lock 未绑定 token",
+      "retryable": false,
+      "shotId": "S002"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "按时间戳修正 storyboard 帧区间/cue 后重试"
+}

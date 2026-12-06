@@ -469,7 +469,7 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
                             "shotId": "S001",
                             "startFrame": 0,
                             "endFrameExclusive": fps * 4,
-                            "displayMode": "motion-graphics",
+                            "displayMode": "motion",
                             "cues": [{"name": "open-title", "frame": 0}],
                         }
                     ],

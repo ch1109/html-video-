@@ -1,0 +1,18 @@
+{
+  "tool": "studio.init",
+  "status": "pass",
+  "runId": "RUN-20261206-210212-d7f2",
+  "artifacts": [
+    "project.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "projectId": "PROJECT-S4-REUSE-3",
+    "engine": "hyperframes",
+    "timingDriver": "speech",
+    "directMode": false,
+    "durationMs": 1
+  },
+  "nextAction": "准备输入与 plan/storyboard.json 后执行 studio.py plan"
+}

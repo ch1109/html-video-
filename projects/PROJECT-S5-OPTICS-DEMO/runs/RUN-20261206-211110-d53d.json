@@ -1,0 +1,61 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261206-211110-d53d",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#SC01 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1) @ 0s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#SC01 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2) @ 0s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#SC02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1) @ 3s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#SC02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2) @ 3s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#SC01 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > svg:nth-of-type(1) > circle:nth-of-type(2) @ 2.5s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#SC01 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > svg:nth-of-type(1) > circle:nth-of-type(2) @ 2.75s",
+      "message": "Rotating element's bounding-box center drifts 56px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 7852
+  },
+  "nextAction": null
+}

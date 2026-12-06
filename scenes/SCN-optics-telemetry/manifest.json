@@ -1,0 +1,35 @@
+{
+  "id": "SCN-optics-telemetry",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "scene",
+  "semanticTags": ["optics", "telemetry", "vernier", "16x9", "instrument", "music-driven"],
+  "compatibleStyles": ["STYLE-003@0.1.0"],
+  "aspectRatios": ["16:9"],
+  "durationFrames": {"min": 60, "max": 180, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["channelCode", "headline", "metricValue", "metricUnit", "phaseTag", "holdSec"],
+    "properties": {
+      "channelCode": {"type": "string", "minLength": 2, "maxLength": 20},
+      "headline": {"type": "string", "minLength": 2, "maxLength": 18},
+      "metricValue": {"type": "string", "minLength": 1, "maxLength": 12},
+      "metricUnit": {"type": "string", "minLength": 1, "maxLength": 16},
+      "phaseTag": {"type": "string", "minLength": 2, "maxLength": 24},
+      "subnote": {"type": "string", "maxLength": 42, "default": ""},
+      "sweepDeg": {"type": "number", "minimum": -45, "maximum": 45, "default": 18},
+      "holdSec": {"type": "number", "minimum": 0.8, "maximum": 5.0},
+      "exitMode": {"type": "string", "enum": ["fade", "none"], "default": "none"}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": [".scn-ot-vernier", ".scn-ot-metric"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S5-OPTICS-DEMO/previews/contact-sheet.png"
+}

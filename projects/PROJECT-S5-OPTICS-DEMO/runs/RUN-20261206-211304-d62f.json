@@ -1,0 +1,21 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261206-211304-d62f",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "rotation_pivot_drift",
+      "severity": "warning",
+      "location": "#SC02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > svg:nth-of-type(1) > g:nth-of-type(2) @ 6s",
+      "message": "Rotating element's bounding-box center drifts 33px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 5630
+  },
+  "nextAction": "执行 studio.py render"
+}

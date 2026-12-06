@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"channelCode": "OPT-CH02 // 1064NM", "headline": "双轴光栅偏振对齐", "metricValue": "99.94", "metricUnit": "% LOCK", "phaseTag": "120 BPM · PHASE B", "subnote": "高精度暗场热漂移零点自校准", "sweepDeg": 24, "holdSec": 1.6, "exitMode": "none"}});

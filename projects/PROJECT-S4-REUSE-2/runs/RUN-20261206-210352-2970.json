@@ -1,0 +1,29 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261206-210352-2970",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#scn-lb-rtitle @ 4.639s",
+      "message": "The film's last line \"加密隔离实测\" (4 words) is on screen 1.96 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#scn-lb-rval @ 4.639s",
+      "message": "The film's last line \"硬留痕\" (3 words) is on screen 1.96 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 8802
+  },
+  "nextAction": "执行 studio.py render"
+}

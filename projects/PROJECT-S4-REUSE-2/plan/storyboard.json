@@ -1,0 +1,71 @@
+{
+  "fps": 30,
+  "timingDriver": "speech",
+  "timestampsRef": "plan/audio-timestamps.json",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "传输前双道预审关",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "params": {
+        "caseCode": "DATA-GATE-02",
+        "headline": "境内自评加备案",
+        "highlightMetric": "2 道关口",
+        "subnote": "重要数据出境必须前置完成审批",
+        "holdSec": 2.8,
+        "mediaAsset": "assets/art/bg-lighttable.png",
+        "beamAngleDeg": -2,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 118,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "gate-in", "frame": 6, "anchor": {"token": 1, "edge": "start", "text": "外"}},
+            {"name": "gate-hit", "frame": 67, "anchor": {"token": 12, "edge": "start", "text": "内"}}
+          ],
+          "sfxCues": [
+            {"cue": "gate-in", "sound": "SFX-reveal", "gainDb": -14},
+            {"cue": "gate-hit", "sound": "SFX-hit", "gainDb": -13}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "接收方技术防火墙校验",
+      "intensity": "high",
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "params": {
+        "sectionTag": "TECH FIREWALL",
+        "leftTitle": "单方合同承诺",
+        "leftValue": "弱约束",
+        "rightTitle": "加密隔离实测",
+        "rightValue": "硬留痕",
+        "verdictText": "技术防火墙决定出境闭环",
+        "tiltDeg": 10,
+        "holdSec": 1.6,
+        "mediaAsset": "assets/art/bg-lighttable.png"
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 118,
+          "endFrameExclusive": 198,
+          "displayMode": "motion",
+          "cues": [
+            {"name": "fw-tilt", "frame": 134, "anchor": {"token": 25, "edge": "start", "text": "核"}}
+          ],
+          "sfxCues": [
+            {"frame": 116, "sound": "SFX-whip", "gainDb": -14},
+            {"cue": "fw-tilt", "sound": "SFX-hit", "gainDb": -12}
+          ]
+        }
+      ]
+    }
+  ]
+}

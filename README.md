@@ -68,6 +68,17 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 故障恢复回归 | `scripts/s3_resilience.py` | 6 类注入回归全部通过（缺素材恢复 `AT-07`、局部修订缓存命中 `AT-08/21`、预算停机 `AT-20`、分类修复 `AT-22`、Pexels 阻断 `AT-18`、生图鉴权阻断 `AT-14`） |
 | 异构双成片实战验证 | `projects/PROJECT-S3-FULL-OISP`、`projects/PROJECT-S3-VISUAL-16X9` | 189s 竖屏全稿混装长片（`-16.0 LUFS / TP -3.8 dBTP`）与 20s 16:9 横屏 120 BPM 非口播片（11/11 全 `pass`），均获 `approved` 与独立复核归档 |
 
-尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部生图正常可用配额下的实单费用结算，以及 **S4（效率与复用对照 / 工作台对比）**。
+## 已实测能力（S4–S5，2026-12-06）
+
+细节见 `system/decisions/ADR-005-s4-s5-reuse-and-multistyle.md`。**S4–S5 已完成工具链、可视化工作台、3 条零改源码配方复用短片、版本治理与第 2 种差异风格 `STYLE-003@0.1.0` 原生横屏实片全闭环**（目前 4 条新成片处 `awaiting_review`，待人工观看及听感确认后决策晋升与归档）。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 本地可视化创作工作台 | `tools/workbench.py`、`workbench/` | 极简浅色编辑室，支持项目新建与总览、视频播放与 A/B 并排同步对照、时间码批注（含 PRD §14.1 六类归因）、动态 `paramsSchema` 表单、9:16/16:9 安全区与主体保护区叠加、配音上传与全链路步骤、私有素材拖拽入库与任务控制台；8 大用户旅程（J1–J8）Headless Chrome 端到端通过 |
+| S4 批量复用与局部修订实证 | `tools/assemble.py`、`tools/benchmark_s4.py`、`projects/PROJECT-S4-REUSE-{1,2,3}` | 零改 `SCN-lightbox-{dossier,balance,steps}` 源码经 `studio.py` 导出 3 条 `STYLE-002@1.0.0` 竖屏短片（墙钟 `6.69s–7.20s`）；`REUSE-1` 单场景 `SC02` 局部修订实测命中上游缓存并保留 `v001.mp4` 不变 |
+| 版本治理与差异多风格验证 | `tools/promote.py`、`scripts/min_regression.py`、`styles/STYLE-003/candidates/0.1.0` | `AT-11` 跨风格强隔离、`AT-30` 多参考混合检查、`AT-12` 不可变版本晋升锁与 6/6 最小回归集；新增 16:9 精密光学实验室风格 `STYLE-003@0.1.0`（`84/84` 证据覆盖） |
+| 第 2 种风格原生配方与横屏实片 | `scenes/SCN-optics-telemetry/`、`projects/PROJECT-S5-OPTICS-DEMO` | 全仓 **12 配方 / 24 边界用例**通过 `validate_recipes.py --check-hf`；1920×1080 120 BPM 非口播实片 `v002`（`6.01s` 导出）通过 `check_output` 11/11 全项 `pass` |
+
+尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部生图正常可用配额下的实单费用结算、真人连续全片观看与听感验收，以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截。

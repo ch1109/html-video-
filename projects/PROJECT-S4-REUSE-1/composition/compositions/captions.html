@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #captions { position: absolute; inset: 0; pointer-events: none; }
+    .asm-cap-wrap {
+      position: absolute;
+      left: var(--caption-left, var(--safe-left));
+      right: var(--caption-right, var(--safe-right));
+      top: var(--caption-top, 1460px);
+      height: calc(var(--caption-bottom, 1690px) - var(--caption-top, 1460px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .asm-cap-line {
+      position: absolute;
+      max-width: 100%;
+      padding: 12px 26px;
+      border-radius: 6px;
+      background: var(--bg-color);
+      color: var(--el-caption-text, var(--color-ivory, #EFE9DC));
+      font-family: var(--font-sans);
+      font-size: var(--fs-caption, var(--fs-min));
+      font-weight: 400;
+      line-height: 1.38;
+      text-align: center;
+      visibility: hidden;
+    }
+  </style>
+  <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="asm-captions-band" class="asm-cap-wrap"></div>
+  </div>
+  <script>
+    (function () {
+      const T = window.TIMING || {};
+      const caps = T.captions || [];
+      const fps = Number(T.fps || 30);
+      const band = document.getElementById("asm-captions-band");
+      const tl = gsap.timeline({ paused: true });
+      caps.forEach((g, i) => {
+        const el = document.createElement("div");
+        el.className = "asm-cap-line";
+        el.id = "asm-cap-" + i;
+        el.textContent = g.text;
+        band.appendChild(el);
+        tl.set(el, { visibility: "visible" }, g.startFrame / fps);
+        tl.set(el, { visibility: "hidden" }, g.endFrameExclusive / fps);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

@@ -57,8 +57,14 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
     has_kit = kit_dir.is_dir()
     gsap_src = root / "projects/PROJECT-S0-SMOKE/composition/assets/vendor/gsap-3.15.0.min.js"
 
+    tokens_obj = load_tokens(tokens_path)
+    canvas = tokens_obj.get("canvas") or {}
+    cw = int(canvas.get("width") or 1080)
+    ch = int(canvas.get("height") or 1920)
+    cfps = float(canvas.get("fps") or 30)
+
     dur_frames = int((manifest.get("durationFrames") or {}).get("max", 120))
-    dur_sec = f"{dur_frames / 30.0:.3f}".rstrip("0").rstrip(".")
+    dur_sec = f"{dur_frames / cfps:.3f}".rstrip("0").rstrip(".")
     if "." not in dur_sec:
         dur_sec += ".0"
 
@@ -80,7 +86,7 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
             kit_js_tags = '\n    <script src="kit/kit.js"></script>\n    <script src="kit/art.js"></script>'
 
         (comp / "timing.js").write_text(
-            f"window.TIMING = {json.dumps({'fps': 30, 'totalFrames': dur_frames, 'cues': {}, 'shots': {'S001': [0, dur_frames]}}, ensure_ascii=False)};\n",
+            f"window.TIMING = {json.dumps({'fps': int(cfps), 'totalFrames': dur_frames, 'cues': {}, 'shots': {'S001': [0, dur_frames]}}, ensure_ascii=False)};\n",
             encoding="utf-8",
         )
         (comp / "params.js").write_text(
@@ -92,7 +98,7 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
+    <meta name="viewport" content="width={cw}, height={ch}" />
     <link rel="stylesheet" href="tokens.css" />{kit_css_tag}
     <script src="assets/vendor/gsap-3.15.0.min.js"></script>
     <script src="tokens.js"></script>
@@ -104,9 +110,9 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
     </style>
   </head>
   <body>
-    <div id="main" data-composition-id="main" data-start="0" data-duration="{dur_sec}" data-width="1080" data-height="1920">
+    <div id="main" data-composition-id="main" data-start="0" data-duration="{dur_sec}" data-width="{cw}" data-height="{ch}">
       <div id="sc01" data-composition-id="sc01" data-composition-src="compositions/sc01.html"
-           data-start="0" data-duration="{dur_sec}" data-track-index="1" data-width="1080" data-height="1920"></div>
+           data-start="0" data-duration="{dur_sec}" data-track-index="1" data-width="{cw}" data-height="{ch}"></div>
     </div>
     <script>window.__timelines["main"] = gsap.timeline({{ paused: true }});</script>
   </body>

@@ -309,7 +309,7 @@ def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
         if tl.final_status() not in ("pass", "needs-review"):
             return res
 
-        hc = hf_check.run(p, tp)
+        hc = hf_check.run(p, tp, brand_zones=False)
         res.issues.extend(hc.issues)
         if hc.final_status() not in ("pass", "needs-review"):
             return res

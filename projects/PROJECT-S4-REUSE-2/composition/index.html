@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="tokens.css" />
+    <script src="assets/vendor/gsap-3.15.0.min.js"></script>
+    <script src="tokens.js"></script>
+    <script src="timing.js"></script>
+    <script src="params/SC01.js"></script>
+    <script src="params/SC02.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: var(--canvas-w, 1080px); height: var(--canvas-h, 1920px); overflow: hidden; background: var(--bg-color, #0A0D12); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="6.6" data-width="1080" data-height="1920">
+      <div id="SC01" data-composition-id="SC01" data-composition-src="compositions/SC01.html" data-start="0.0" data-duration="3.933" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="SC02" data-composition-id="SC02" data-composition-src="compositions/SC02.html" data-start="3.933" data-duration="2.666" data-track-index="2" data-width="1080" data-height="1920"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="6.6" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-track-index="4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

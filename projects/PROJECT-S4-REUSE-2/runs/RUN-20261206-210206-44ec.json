@@ -1,0 +1,36 @@
+{
+  "tool": "align_audio.funasr",
+  "status": "needs-review",
+  "runId": "RUN-20261206-210206-44ec",
+  "artifacts": [
+    "projects/PROJECT-S4-REUSE-2/plan/audio-timestamps.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "0 处转写差异，已以原脚本为准"
+    },
+    {
+      "name": "content-match",
+      "state": "needs-review",
+      "value": 1,
+      "detail": "whisper-cpp/small 转写与脚本差异数；强制对齐本身无法发现念错"
+    },
+    {
+      "name": "pause-agreement",
+      "state": "pass",
+      "value": 1.9,
+      "detail": "3 处标点停顿；最大边界误差（帧），容差 3 帧"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 35,
+    "tokens": 35,
+    "interpolated": 0,
+    "durationMs": 5381
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

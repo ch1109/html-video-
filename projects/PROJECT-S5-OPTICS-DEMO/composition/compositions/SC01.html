@@ -1,0 +1,315 @@
+<template>
+  <style>
+    /* SCN-optics-telemetry@0.1.0：STYLE-003 精密光学实验室 16:9 游标遥测场景 */
+    #sc01-sc {
+      position: absolute;
+      inset: 0;
+    }
+    .scn-ot-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-titanium);
+    }
+    .scn-ot-bg-grid {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 164px;
+      height: 620px;
+      border-top: 1px solid var(--color-hairline);
+      border-bottom: 1px solid var(--color-hairline);
+      pointer-events: none;
+    }
+    .scn-ot-ambient-ring {
+      position: absolute;
+      right: 136px;
+      top: 174px;
+      width: 590px;
+      height: 590px;
+      border-radius: 50%;
+      background: var(--color-slate);
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .scn-ot-vernier-bar {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: var(--safe-top);
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 2px solid var(--color-hairline);
+      padding-bottom: 10px;
+    }
+    .scn-ot-channel {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-ot-vernier-track {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      border-bottom: 1px solid var(--color-hairline);
+      overflow: hidden;
+    }
+    .scn-ot-vernier-cursor {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 84px;
+      height: 8px;
+      background: var(--color-tungsten);
+    }
+    .scn-ot-phase {
+      padding: 6px 18px;
+      background: var(--color-slate);
+      border-left: 4px solid var(--color-cyanPulse);
+      color: var(--color-cyanPulse);
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .scn-ot-stage {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 166px;
+      height: 604px;
+      display: grid;
+      grid-template-columns: 1040px 600px;
+      gap: 88px;
+      align-items: center;
+    }
+    .scn-ot-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: 36px 44px;
+      background: var(--color-slate);
+      border-left: 6px solid var(--color-cyanPulse);
+    }
+    .scn-ot-headline {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: 1.14;
+      margin-bottom: 24px;
+      word-break: break-word;
+    }
+    .scn-ot-beam {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-cyanPulse) 0%, var(--color-tungsten) 100%);
+      transform-origin: 0 50%;
+      margin-bottom: 28px;
+    }
+    .scn-ot-metric-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 24px;
+      padding: 18px 28px;
+      background: var(--color-carbon);
+      border-left: 6px solid var(--color-tungsten);
+    }
+    .scn-ot-metric {
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      color: var(--color-titanium);
+      line-height: var(--lh-tight);
+      letter-spacing: -1px;
+    }
+    .scn-ot-metric.is-compact {
+      font-size: var(--fs-label);
+    }
+    .scn-ot-unit {
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-tungsten);
+      line-height: var(--lh-tight);
+      letter-spacing: 1px;
+    }
+    .scn-ot-subnote {
+      font-size: var(--fs-caption);
+      font-weight: 400;
+      color: var(--color-steel);
+      line-height: var(--lh-normal);
+      word-break: break-word;
+    }
+    .scn-ot-right {
+      width: 590px;
+      height: 590px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .scn-ot-svg {
+      width: 590px;
+      height: 590px;
+      display: block;
+    }
+    .scn-ot-footer {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 782px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--color-hairline);
+      padding: 8px 0;
+      font-size: var(--fs-node);
+      font-weight: 400;
+      color: var(--color-steel);
+      line-height: 1.1;
+    }
+    .scn-ot-footer-accent {
+      color: var(--color-cyanPulse);
+      font-weight: 900;
+    }
+  </style>
+  <div id="sc01-sc" data-composition-id="SC01" data-width="1920" data-height="1080">
+    <div class="scn-ot-root">
+      <div class="scn-ot-bg-grid"></div>
+      <div class="scn-ot-ambient-ring"></div>
+
+      <div class="scn-ot-vernier-bar scn-ot-vernier">
+        <div class="scn-ot-channel">OPT-CH01 // 532NM</div>
+        <div class="scn-ot-vernier-track">
+          <div class="scn-ot-vernier-cursor"></div>
+        </div>
+        <div class="scn-ot-phase">120 BPM · PHASE A</div>
+      </div>
+
+      <div class="scn-ot-stage">
+        <div class="scn-ot-left">
+          <div class="scn-ot-headline">光路干涉相位锁定</div>
+          <div class="scn-ot-beam"></div>
+          <div class="scn-ot-metric-wrap">
+            <div class="scn-ot-metric">0.014</div>
+            <div class="scn-ot-unit">λ RMS</div>
+          </div>
+          <div class="scn-ot-subnote">亚纳米波前畸变实时校准</div>
+        </div>
+
+        <div class="scn-ot-right">
+          <svg class="scn-ot-svg" viewBox="0 0 660 660" fill="none">
+            <circle cx="330" cy="330" r="256" stroke="var(--color-hairline)" stroke-width="2" />
+            <g class="scn-ot-outer-arc">
+              <path d="M 330 112 A 218 218 0 0 1 548 330" stroke="var(--color-tungsten)" stroke-width="3" />
+              <path d="M 330 548 A 218 218 0 0 1 112 330" stroke="var(--color-tungsten)" stroke-width="3" />
+            </g>
+            <circle cx="330" cy="330" r="172" stroke="var(--color-steel)" stroke-width="1.5" stroke-dasharray="8 14" opacity="0.65" />
+            <circle cx="330" cy="330" r="88" stroke="var(--color-hairline)" stroke-width="2" />
+            <line x1="42" y1="330" x2="618" y2="330" stroke="var(--color-hairline)" stroke-width="2" />
+            <line x1="330" y1="42" x2="330" y2="618" stroke="var(--color-hairline)" stroke-width="2" />
+            <line x1="330" y1="42" x2="330" y2="74" stroke="var(--color-tungsten)" stroke-width="4" />
+            <line x1="330" y1="586" x2="330" y2="618" stroke="var(--color-tungsten)" stroke-width="4" />
+            <line x1="42" y1="330" x2="74" y2="330" stroke="var(--color-tungsten)" stroke-width="4" />
+            <line x1="586" y1="330" x2="618" y2="330" stroke="var(--color-tungsten)" stroke-width="4" />
+            <path class="scn-ot-wave" d="M 86 330 C 138 220, 198 220, 248 330 C 296 438, 364 438, 412 330 C 462 220, 522 220, 574 330" stroke="var(--color-cyanPulse)" stroke-width="4" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="0" />
+            <g class="scn-ot-needle">
+              <line x1="330" y1="366" x2="330" y2="122" stroke="var(--color-tungsten)" stroke-width="4" />
+              <circle cx="330" cy="122" r="7" fill="var(--color-tungsten)" />
+            </g>
+            <circle class="scn-ot-core" cx="330" cy="330" r="12" fill="var(--color-cyanPulse)" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="scn-ot-footer">
+        <span>OPTICAL TELEMETRY BENCH</span>
+        <span class="scn-ot-footer-accent">INTERFEROMETRY SYNC</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("sc01-sc");
+      const root = compEl.querySelector(".scn-ot-root");
+      const outerHost = compEl && compEl.parentElement ? compEl.parentElement.closest("[data-composition-id]") : null;
+      const cid = (compEl && compEl.getAttribute("data-composition-id"))
+        || (outerHost && outerHost.getAttribute("data-composition-id"))
+        || 'SC01';
+
+      const raw = window.RECIPE_PARAMS || {};
+      const scoped = (raw[cid] && typeof raw[cid] === "object") ? raw[cid] : raw;
+      const p = Object.assign({
+        channelCode: "OPT-CH01 // 532NM",
+        headline: "光路干涉相位锁定",
+        metricValue: "0.014",
+        metricUnit: "λ RMS",
+        phaseTag: "120 BPM · PHASE A",
+        subnote: "亚纳米波前畸变实时校准",
+        sweepDeg: 18,
+        holdSec: 1.4,
+        exitMode: "none"
+      }, scoped);
+
+      const channelEl = compEl.querySelector(".scn-ot-channel");
+      const phaseEl = compEl.querySelector(".scn-ot-phase");
+      const headEl = compEl.querySelector(".scn-ot-headline");
+      const metricEl = compEl.querySelector(".scn-ot-metric");
+      const unitEl = compEl.querySelector(".scn-ot-unit");
+      const subEl = compEl.querySelector(".scn-ot-subnote");
+
+      channelEl.textContent = p.channelCode;
+      phaseEl.textContent = p.phaseTag;
+      headEl.textContent = p.headline;
+      metricEl.textContent = p.metricValue;
+      unitEl.textContent = p.metricUnit;
+      subEl.textContent = p.subnote || "";
+      if (!p.subnote) {
+        subEl.style.display = "none";
+      }
+      if (String(p.metricValue || "").length > 6) {
+        metricEl.classList.add("is-compact");
+      }
+
+      const leftPanel = compEl.querySelector(".scn-ot-left");
+      const beam = compEl.querySelector(".scn-ot-beam");
+      const metricWrap = compEl.querySelector(".scn-ot-metric-wrap");
+      const cursor = compEl.querySelector(".scn-ot-vernier-cursor");
+      const outerArc = compEl.querySelector(".scn-ot-outer-arc");
+      const needle = compEl.querySelector(".scn-ot-needle");
+      const wave = compEl.querySelector(".scn-ot-wave");
+      const core = compEl.querySelector(".scn-ot-core");
+
+      const hold = Math.max(0.8, Number(p.holdSec) || 1.4);
+      const deg = Math.max(-45, Math.min(45, Number(p.sweepDeg) || 0));
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(leftPanel, { y: 18, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0);
+      tl.fromTo(beam, { scaleX: 0.12 }, { scaleX: 1, duration: 0.44, ease: "power3.out" }, 0.08);
+      tl.fromTo(metricWrap, { y: 14, opacity: 0.86 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.18);
+      tl.fromTo(wave, { strokeDashoffset: 540 }, { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 0.12);
+      tl.fromTo(needle, { rotation: 0, svgOrigin: "330 330" }, { rotation: deg, duration: 0.72, ease: "power3.out" }, 0.18);
+      tl.fromTo(outerArc, { rotation: 0, svgOrigin: "330 330" }, { rotation: 24, duration: 0.9 + hold, ease: "none" }, 0);
+      tl.fromTo(cursor, { x: 0 }, { x: 420, duration: 0.8 + hold, ease: "power1.inOut" }, 0.1);
+      tl.fromTo(core, { scale: 0.85, svgOrigin: "330 330" }, { scale: 1.15, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 0.5);
+
+      if (p.exitMode === "fade") {
+        tl.to(root, { opacity: 0.05, duration: 0.34, ease: "power2.in" }, 0.9 + hold);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[cid] = tl;
+    })();
+  </script>
+</template>
