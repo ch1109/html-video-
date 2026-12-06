@@ -612,6 +612,8 @@ created → preflight → timing_ready → planned → assets_ready → implemen
 
 ## 16. 人工审核工作台（零自研策略）
 
+> **2026-12-06 修订（见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）**：自研本地工作台（`tools/workbench.py` + `workbench/`）已覆盖下表 P0/P1，并升级为主要审核与修订入口——批注可直接「交给 Agent 修订」，在受限权限下产出新版本，再并排逐条确认或退回。HyperFrames Studio 保留为时间线微调的可选工具；复杂多轨拖拽编辑仍为 P2 非目标；AT-10（不开工作台、仅 CLI 出片）继续成立。下文保留原始表述供追溯。
+
 首期直接复用 **HyperFrames Studio**（免费本地桌面应用）承担视频播放、时间线微调与预览，辅以脚本自动生成的轻量静态 HTML 审核报告页，不自研独立编辑器或数据库：
 
 | 功能 | 实现方式 | 优先级 |

@@ -58,6 +58,7 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
   - `--setting-sources project` 下登录正常，`--strict-mcp-config` 下 MCP 服务器数为 0。
   - 子进程必须用 `stdin=DEVNULL`，否则命令行会先等 3 秒标准输入。
   - 被拒绝时 stream-json 会单独发出 `{"type":"system","subtype":"permission_denied"}` 事件，可以直接用来统计拒绝次数。
+- **T4.2 真实运行更正（2026-12-06，opus）**：`&&` 串联并非一律被拒，而是**逐段**对照白名单。`studio.py check … && studio.py render …`（两段都在白名单内）被放行；`cd … && cat … && ls …`（含白名单外命令）被拒。T1.1 记录的「`&&` 串联被拒」属于后一种情况。边界没有因此放宽。
 
 ## 3. 修订任务说明（prompt）结构
 
@@ -146,7 +147,7 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
 | Agent 声称修好了，实际没修好 | 状态最多到 `fixed`，必须经用户对照确认；报告中的客观字段由工作台计算 |
 | `--setting-sources project` 导致登录信息缺失 | T1.1 实测；如果不行，改为默认设置来源并改用 `--bare` 等方式排除 hooks，再复测 |
 
-## 9. 实施偏差记录（T2，2026-12-06）
+## 9. 实施偏差记录（T2–T4，2026-12-06）
 
 | 原设计 | 实际实现 | 原因 |
 |---|---|---|
@@ -159,3 +160,7 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
 | 无 | 工作台重启时 `recover_interrupted()` 把被中断修订锁定的批注退回原状态 | 否则批注会永久锁在 in_progress |
 | 无 | 发起前项目外已有的未提交改动不计入越界（按 mtime 对比快照） | 并发会话的既有改动不应归到 Agent 头上 |
 | 批注模块在 `workbench_api.py` 内 | 拆出 `tools/workbench_feedback.py` 状态机 | 单一职责，Agent 模块与 API 共用 |
+| 未规定模型默认值的落实方式 | 未指定模型时读取用户 `~/.claude/settings.json` 的 `model` 字段（只读这一项）显式传 `--model` | `--setting-sources project` 不加载用户设置，「跟随默认模型」否则不成立 |
+| 修订完成只看 Agent 自报 | 收尾时读取渲染后成片终检 `checks/output.json`，用 sha256 核对对应新版本，needs-review / fail 项记为警告，写入 `outputCheck` | T4.2 发现 Agent 所说「check 通过」指渲染前检查，成片终检仍有转场低内容提醒 |
+| 无 | 路由渲染加序号，过期渲染在异步加载后退出 | 连续点击「待你确认」时后一次渲染冲掉对照 |
+| 无 | 对照槽位允许收缩、标签不换行；长说明两行折叠 | 真实仓库项目多、Agent 说明长，导致两侧视频错位 |

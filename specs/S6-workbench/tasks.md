@@ -28,11 +28,11 @@
 - [x] T3.5 用 headless Chrome 截图走查，逐张看图，至少打磨 1 轮
 
 ## T4 真实端到端验收
-- [ ] T4.1 把 `PROJECT-S4-REUSE-1` 复制为 `PROJECT-W1-SANDBOX`（原项目不动）
-- [ ] T4.2 写 2 条真实批注 → 交给 Agent → 新版本 → 对照 → 1 条确认、1 条退回 → 继续修订 → 两条都 `verified`；记录花费、耗时和截图（W1-A4）
-- [ ] T4.3 回归：全量 `pytest`、`min_regression.py`（W1-A5）
+- [x] T4.1 把 `PROJECT-S4-REUSE-1` 复制为 `PROJECT-W1-SANDBOX`（原项目不动）
+- [x] T4.2 写 2 条真实批注 → 交给 Agent → 新版本 → 对照 → 1 条确认、1 条退回 → 继续修订 → 两条都 `verified`；记录花费、耗时和截图（W1-A4）
+- [x] T4.3 回归：全量 `pytest`、`min_regression.py`（W1-A5）
 
 ## T5 收口
-- [ ] T5.1 ADR-007：说明工作台升级为主要生产入口，PRD §16 相应修订，AT-10 继续成立
-- [ ] T5.2 更新 `README.md`、`.claude/PROJECT.md`，原子提交
+- [x] T5.1 ADR-007：说明工作台升级为主要生产入口，PRD §16 相应修订，AT-10 继续成立
+- [x] T5.2 更新 `README.md`、`.claude/PROJECT.md`，原子提交
 - [ ] T5.3 交付给用户实际使用，**停下等待用户确认 W1-A6**，再进入 W3
