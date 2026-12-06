@@ -1,0 +1,234 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 9
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 29.066,
+      "samples": [
+        0.133,
+        4.2,
+        8.267,
+        12.7,
+        16.933
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.133,
+        4.2,
+        8.267,
+        12.7,
+        16.933
+      ],
+      "checked": 32,
+      "passed": 32
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 233
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/83a8bfa6-2a25-4795-b055-f6d8ecedceed/frame-00-at-0.1s.png",
+        ".hyperframes/artifacts/snapshots/83a8bfa6-2a25-4795-b055-f6d8ecedceed/frame-01-at-4.2s.png",
+        ".hyperframes/artifacts/snapshots/83a8bfa6-2a25-4795-b055-f6d8ecedceed/frame-02-at-8.3s.png",
+        ".hyperframes/artifacts/snapshots/83a8bfa6-2a25-4795-b055-f6d8ecedceed/frame-03-at-12.7s.png",
+        ".hyperframes/artifacts/snapshots/83a8bfa6-2a25-4795-b055-f6d8ecedceed/frame-04-at-16.9s.png"
+      ],
+      "times": [
+        0.133,
+        4.2,
+        8.267,
+        12.7,
+        16.933
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "7ba9fb27-fe6b-4185-a017-72d62d0bebf5",
+      "revision": null,
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-A/composition/.hyperframes/artifacts/checks/7ba9fb27-fe6b-4185-a017-72d62d0bebf5.json",
+      "attribution": "unversioned"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "filesScanned": 9
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 29.066,
+      "samples": [
+        20.867,
+        24.967,
+        29.033
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        20.867,
+        24.967,
+        29.033
+      ],
+      "checked": 19,
+      "passed": 19
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 233
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/bc8976b9-1106-4037-b015-665faa8b2f30/frame-00-at-20.9s.png",
+        ".hyperframes/artifacts/snapshots/bc8976b9-1106-4037-b015-665faa8b2f30/frame-01-at-25.0s.png",
+        ".hyperframes/artifacts/snapshots/bc8976b9-1106-4037-b015-665faa8b2f30/frame-02-at-29.0s.png"
+      ],
+      "times": [
+        20.867,
+        24.967,
+        29.033
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "c972aef9-87ef-474b-9d61-fe9017717518",
+      "revision": null,
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-A/composition/.hyperframes/artifacts/checks/c972aef9-87ef-474b-9d61-fe9017717518.json",
+      "attribution": "unversioned"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "updateAvailable": false
+    }
+  }
+]

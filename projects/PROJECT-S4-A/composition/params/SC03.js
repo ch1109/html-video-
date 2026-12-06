@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC03': {"caseCode": "CARBON-RATE", "headline": "碳价按每吨实测", "highlightMetric": "€90/t", "subnote": "高碳工序吞掉七点", "holdSec": 2.0, "exitDirection": "none"}});

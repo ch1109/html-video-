@@ -1,0 +1,244 @@
+<template>
+  <style>
+    /* SCN-lightbox-steps@0.1.0：STYLE-002 暗房审片台「朱红流程主干 + 逐级要点激活」 */
+    #sc04-sc {
+      position: absolute;
+      inset: 0;
+    }
+    .scn-ls-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-ivory);
+    }
+    .scn-ls-ambient {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 180px;
+      height: 1020px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, rgba(20, 25, 34, 0.72) 0%, rgba(10, 13, 18, 0) 74%);
+      pointer-events: none;
+    }
+    .scn-ls-stage {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 196px;
+      background: rgba(20, 25, 34, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.34);
+      border-radius: 4px;
+      padding: 48px 48px 52px;
+      box-shadow: 0 28px 68px rgba(10, 13, 18, 0.78);
+    }
+    .scn-ls-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(200, 168, 107, 0.28);
+      margin-bottom: 28px;
+    }
+    .scn-ls-code {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-brass);
+      letter-spacing: 2px;
+      line-height: var(--lh-tight);
+    }
+    .scn-ls-title {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+      margin-bottom: 36px;
+      word-break: break-word;
+    }
+    .scn-ls-body {
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 34px;
+    }
+    #sc04-scn-ls-rail {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 6px;
+      background: linear-gradient(180deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+      transform-origin: 50% 0%;
+    }
+    .scn-ls-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .scn-ls-item {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 22px 26px;
+      background: rgba(10, 13, 18, 0.78);
+      border: 1px solid rgba(200, 168, 107, 0.26);
+      border-left: 6px solid var(--color-crimson);
+    }
+    .scn-ls-idx {
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-brass);
+      line-height: var(--lh-tight);
+      flex-shrink: 0;
+    }
+    .scn-ls-txt {
+      font-size: var(--fs-caption);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-normal);
+      word-break: break-word;
+    }
+    #sc04-scn-ls-note {
+      padding: 22px 28px;
+      background: rgba(10, 13, 18, 0.9);
+      border-left: 8px solid var(--color-brass);
+      font-size: var(--fs-node);
+      font-weight: 400;
+      color: var(--color-ivorySoft);
+      line-height: var(--lh-normal);
+      word-break: break-word;
+    }
+    .scn-ls-track {
+      position: relative;
+      height: 18px;
+      margin-top: 24px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      overflow: hidden;
+    }
+    #sc04-scn-ls-scan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
+    .scn-ls-root[data-aspect="16:9"] .scn-ls-stage {
+      top: 96px;
+      left: 140px;
+      right: 140px;
+      padding: 36px 48px;
+    }
+    .scn-ls-root[data-aspect="16:9"] .scn-ls-title {
+      margin-bottom: 24px;
+    }
+    .scn-ls-root[data-aspect="16:9"] .scn-ls-list {
+      gap: 14px;
+    }
+    .scn-ls-root[data-aspect="16:9"] .scn-ls-item {
+      padding: 16px 22px;
+    }
+  </style>
+  <div id="sc04-sc" data-composition-id="SC04" data-width="1080" data-height="1920">
+    <div id="sc04-scn-ls-root" class="scn-ls-root" data-aspect="9:16">
+      <div class="scn-ls-ambient"></div>
+      <div id="sc04-scn-ls-stage" class="scn-ls-stage">
+        <div class="scn-ls-header">
+          <div id="sc04-scn-ls-code" class="scn-ls-code">STEP PROTOCOL</div>
+          <div id="sc04-scn-ls-count" class="scn-ls-code">04</div>
+        </div>
+        <div id="sc04-scn-ls-title" class="scn-ls-title">出海合规流程四步核验</div>
+        <div class="scn-ls-body">
+          <div id="sc04-scn-ls-rail"></div>
+          <div id="sc04-scn-ls-list" class="scn-ls-list"></div>
+        </div>
+        <div id="sc04-scn-ls-note">每步须保留书面审计轨迹与脱敏凭证</div>
+        <div class="scn-ls-track"><div id="sc04-scn-ls-scan"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("sc04-sc");
+      const root = document.getElementById("sc04-scn-ls-root");
+      const outerHost = compEl && compEl.parentElement ? compEl.parentElement.closest("[data-composition-id]") : null;
+      const cid = (outerHost && outerHost.getAttribute("data-composition-id")) || 'SC04';
+      const cw = Number((outerHost && outerHost.getAttribute("data-width")) || (compEl && compEl.getAttribute("data-width")) || 1080);
+      const ch = Number((outerHost && outerHost.getAttribute("data-height")) || (compEl && compEl.getAttribute("data-height")) || 1920);
+      if (root && cw > ch) {
+        root.setAttribute("data-aspect", "16:9");
+      }
+
+      const raw = window.RECIPE_PARAMS || {};
+      const scoped = (raw[cid] && typeof raw[cid] === "object") ? raw[cid] : raw;
+      const p = Object.assign({
+        caseCode: "STEP PROTOCOL",
+        sectionTitle: "出海合规流程四步核验",
+        steps: ["数据出境盘点与分级", "核心算法与个人隐私脱敏", "法定评估申报或标准合同", "常态化日志留痕与审计"],
+        accentNote: "每步须保留书面审计轨迹与脱敏凭证",
+        holdSec: 2.0,
+        exitDirection: "none"
+      }, scoped);
+
+      const stepsArr = Array.isArray(p.steps) ? p.steps.slice(0, 4) : [];
+      document.getElementById("sc04-scn-ls-code").textContent = p.caseCode;
+      document.getElementById("sc04-scn-ls-count").textContent = String(stepsArr.length).padStart(2, "0");
+      document.getElementById("sc04-scn-ls-title").textContent = p.sectionTitle;
+      document.getElementById("sc04-scn-ls-note").textContent = p.accentNote;
+
+      const listEl = document.getElementById("sc04-scn-ls-list");
+      const rowNodes = [];
+      stepsArr.forEach((stepText, idx) => {
+        const item = document.createElement("div");
+        item.className = "scn-ls-item";
+        const idxEl = document.createElement("div");
+        idxEl.className = "scn-ls-idx";
+        idxEl.textContent = String(idx + 1).padStart(2, "0");
+        const txtEl = document.createElement("div");
+        txtEl.className = "scn-ls-txt";
+        txtEl.textContent = String(stepText);
+        item.appendChild(idxEl);
+        item.appendChild(txtEl);
+        listEl.appendChild(item);
+        rowNodes.push(item);
+      });
+
+      const stage = document.getElementById("sc04-scn-ls-stage");
+      const title = document.getElementById("sc04-scn-ls-title");
+      const rail = document.getElementById("sc04-scn-ls-rail");
+      const note = document.getElementById("sc04-scn-ls-note");
+      const scan = document.getElementById("sc04-scn-ls-scan");
+      const hold = Math.max(1.0, Number(p.holdSec) || 2.0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(stage, { y: 16, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0)
+        .fromTo(title, { x: -16, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0)
+        .fromTo(rail, { scaleY: 0.35 }, { scaleY: 1, duration: 0.45 + rowNodes.length * 0.22, ease: "power2.out" }, 0.08);
+
+      rowNodes.forEach((node, i) => {
+        if (i === 0) {
+          tl.fromTo(node, { x: -14, opacity: 0.88 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.04);
+        } else {
+          tl.fromTo(node, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.26 + i * 0.26);
+        }
+      });
+
+      const noteAt = 0.4 + rowNodes.length * 0.26;
+      tl.fromTo(note, { y: 14, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, noteAt)
+        .fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.6, ease: "power2.inOut" }, noteAt + 0.45)
+        .to(scan, { xPercent: 0, duration: 0.6, ease: "power2.inOut" }, noteAt + 1.85);
+
+      if (p.exitDirection === "left") {
+        tl.to(stage, { x: -1180, duration: 0.36, ease: "power2.in" }, noteAt + 0.4 + hold);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['SC04'] = tl;
+      if (cid !== 'SC04') {
+        window.__timelines[cid] = tl;
+      }
+    })();
+  </script>
+</template>

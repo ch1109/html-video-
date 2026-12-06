@@ -1,0 +1,112 @@
+{
+  "tool": "hf_check",
+  "status": "needs-review",
+  "runId": "RUN-20261206-212532-b3e1",
+  "artifacts": [
+    "projects/PROJECT-S4-B/checks/hf-check.json",
+    "projects/PROJECT-S4-B/checks/hf-check-steady.json",
+    "projects/PROJECT-S4-B/checks/hf-check.result.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "not-tested",
+      "value": null,
+      "detail": "未启用（motion 需 *.motion.json 意图声明）"
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.133,
+          3.667,
+          7.367,
+          11.633,
+          15.633,
+          19.733,
+          23.867,
+          28.7
+        ],
+        "checked": 74,
+        "passed": 74,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018",
+    "snapshots": 13,
+    "durationMs": 5435
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

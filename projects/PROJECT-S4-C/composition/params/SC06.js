@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC06': {"caseCode": "AUDIT TRAIL", "sectionTitle": "实质加工证据链", "steps": ["核心料入库磅单批次", "车间实质工序工时", "成品出货报关闭环"], "accentNote": "三流合一经得起抽查", "holdSec": 2.0, "exitDirection": "none"}});

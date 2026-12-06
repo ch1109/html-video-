@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC04': {"caseCode": "STEP 02 // 脱敏", "sectionTitle": "字段脱敏阻断回传", "steps": ["身份标识本地脱敏", "切断还原关联索引", "禁明文直连境外库"], "accentNote": "源头脱敏降槛增效", "holdSec": 1.8, "exitDirection": "none"}});

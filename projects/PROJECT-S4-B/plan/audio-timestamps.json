@@ -1,0 +1,2789 @@
+{
+  "engine": "funasr",
+  "model": "funasr/fa-zh",
+  "audio": "projects/PROJECT-S4-B/inputs/voice-tts.wav",
+  "audioDurationSec": 28.222583,
+  "rawUnits": [
+    {
+      "text": "业",
+      "start": 0.05,
+      "end": 0.17
+    },
+    {
+      "text": "务",
+      "start": 0.17,
+      "end": 0.29
+    },
+    {
+      "text": "出",
+      "start": 0.29,
+      "end": 0.47
+    },
+    {
+      "text": "海",
+      "start": 0.47,
+      "end": 0.59
+    },
+    {
+      "text": "要",
+      "start": 0.59,
+      "end": 0.77
+    },
+    {
+      "text": "把",
+      "start": 0.77,
+      "end": 0.89
+    },
+    {
+      "text": "数",
+      "start": 0.89,
+      "end": 1.05
+    },
+    {
+      "text": "据",
+      "start": 1.05,
+      "end": 1.21
+    },
+    {
+      "text": "传",
+      "start": 1.21,
+      "end": 1.37
+    },
+    {
+      "text": "回",
+      "start": 1.37,
+      "end": 1.55
+    },
+    {
+      "text": "总",
+      "start": 1.55,
+      "end": 1.71
+    },
+    {
+      "text": "部",
+      "start": 1.71,
+      "end": 1.95
+    },
+    {
+      "text": "别",
+      "start": 2.03,
+      "end": 2.17
+    },
+    {
+      "text": "等",
+      "start": 2.17,
+      "end": 2.33
+    },
+    {
+      "text": "监",
+      "start": 2.33,
+      "end": 2.45
+    },
+    {
+      "text": "管",
+      "start": 2.45,
+      "end": 2.63
+    },
+    {
+      "text": "函",
+      "start": 2.63,
+      "end": 2.77
+    },
+    {
+      "text": "来",
+      "start": 2.77,
+      "end": 2.93
+    },
+    {
+      "text": "了",
+      "start": 2.93,
+      "end": 3.05
+    },
+    {
+      "text": "再",
+      "start": 3.05,
+      "end": 3.17
+    },
+    {
+      "text": "补",
+      "start": 3.17,
+      "end": 3.35
+    },
+    {
+      "text": "救",
+      "start": 3.35,
+      "end": 3.59
+    },
+    {
+      "text": "先",
+      "start": 3.71,
+      "end": 3.83
+    },
+    {
+      "text": "把",
+      "start": 3.83,
+      "end": 4.01
+    },
+    {
+      "text": "出",
+      "start": 4.01,
+      "end": 4.15
+    },
+    {
+      "text": "境",
+      "start": 4.15,
+      "end": 4.31
+    },
+    {
+      "text": "清",
+      "start": 4.31,
+      "end": 4.45
+    },
+    {
+      "text": "单",
+      "start": 4.45,
+      "end": 4.61
+    },
+    {
+      "text": "摊",
+      "start": 4.61,
+      "end": 4.83
+    },
+    {
+      "text": "开",
+      "start": 4.83,
+      "end": 5.07
+    },
+    {
+      "text": "区",
+      "start": 5.21,
+      "end": 5.37
+    },
+    {
+      "text": "分",
+      "start": 5.37,
+      "end": 5.51
+    },
+    {
+      "text": "一",
+      "start": 5.51,
+      "end": 5.63
+    },
+    {
+      "text": "般",
+      "start": 5.63,
+      "end": 5.75
+    },
+    {
+      "text": "经",
+      "start": 5.75,
+      "end": 5.93
+    },
+    {
+      "text": "营",
+      "start": 5.93,
+      "end": 6.05
+    },
+    {
+      "text": "数",
+      "start": 6.05,
+      "end": 6.17
+    },
+    {
+      "text": "据",
+      "start": 6.17,
+      "end": 6.35
+    },
+    {
+      "text": "与",
+      "start": 6.35,
+      "end": 6.45
+    },
+    {
+      "text": "重",
+      "start": 6.45,
+      "end": 6.61
+    },
+    {
+      "text": "要",
+      "start": 6.61,
+      "end": 6.75
+    },
+    {
+      "text": "数",
+      "start": 6.75,
+      "end": 6.87
+    },
+    {
+      "text": "据",
+      "start": 6.87,
+      "end": 7.05
+    },
+    {
+      "text": "边",
+      "start": 7.05,
+      "end": 7.21
+    },
+    {
+      "text": "界",
+      "start": 7.21,
+      "end": 7.41
+    },
+    {
+      "text": "第",
+      "start": 7.41,
+      "end": 7.57
+    },
+    {
+      "text": "一",
+      "start": 7.57,
+      "end": 7.69
+    },
+    {
+      "text": "步",
+      "start": 7.69,
+      "end": 7.83
+    },
+    {
+      "text": "做",
+      "start": 7.83,
+      "end": 7.97
+    },
+    {
+      "text": "资",
+      "start": 7.97,
+      "end": 8.13
+    },
+    {
+      "text": "产",
+      "start": 8.13,
+      "end": 8.31
+    },
+    {
+      "text": "分",
+      "start": 8.31,
+      "end": 8.43
+    },
+    {
+      "text": "级",
+      "start": 8.43,
+      "end": 8.61
+    },
+    {
+      "text": "盘",
+      "start": 8.61,
+      "end": 8.79
+    },
+    {
+      "text": "点",
+      "start": 8.79,
+      "end": 9.03
+    },
+    {
+      "text": "把",
+      "start": 9.09,
+      "end": 9.27
+    },
+    {
+      "text": "高",
+      "start": 9.27,
+      "end": 9.41
+    },
+    {
+      "text": "敏",
+      "start": 9.41,
+      "end": 9.57
+    },
+    {
+      "text": "感",
+      "start": 9.57,
+      "end": 9.69
+    },
+    {
+      "text": "字",
+      "start": 9.69,
+      "end": 9.85
+    },
+    {
+      "text": "段",
+      "start": 9.85,
+      "end": 9.99
+    },
+    {
+      "text": "和",
+      "start": 9.99,
+      "end": 10.11
+    },
+    {
+      "text": "境",
+      "start": 10.11,
+      "end": 10.29
+    },
+    {
+      "text": "外",
+      "start": 10.29,
+      "end": 10.47
+    },
+    {
+      "text": "接",
+      "start": 10.47,
+      "end": 10.59
+    },
+    {
+      "text": "收",
+      "start": 10.59,
+      "end": 10.77
+    },
+    {
+      "text": "方",
+      "start": 10.77,
+      "end": 10.95
+    },
+    {
+      "text": "全",
+      "start": 10.95,
+      "end": 11.13
+    },
+    {
+      "text": "写",
+      "start": 11.13,
+      "end": 11.37
+    },
+    {
+      "text": "实",
+      "start": 11.37,
+      "end": 11.61
+    },
+    {
+      "text": "第",
+      "start": 11.67,
+      "end": 11.79
+    },
+    {
+      "text": "二",
+      "start": 11.79,
+      "end": 11.93
+    },
+    {
+      "text": "步",
+      "start": 11.93,
+      "end": 12.09
+    },
+    {
+      "text": "完",
+      "start": 12.09,
+      "end": 12.21
+    },
+    {
+      "text": "成",
+      "start": 12.21,
+      "end": 12.39
+    },
+    {
+      "text": "字",
+      "start": 12.39,
+      "end": 12.53
+    },
+    {
+      "text": "段",
+      "start": 12.53,
+      "end": 12.69
+    },
+    {
+      "text": "脱",
+      "start": 12.69,
+      "end": 12.87
+    },
+    {
+      "text": "敏",
+      "start": 12.87,
+      "end": 12.99
+    },
+    {
+      "text": "处",
+      "start": 12.99,
+      "end": 13.13
+    },
+    {
+      "text": "理",
+      "start": 13.13,
+      "end": 13.37
+    },
+    {
+      "text": "切",
+      "start": 13.45,
+      "end": 13.63
+    },
+    {
+      "text": "断",
+      "start": 13.63,
+      "end": 13.79
+    },
+    {
+      "text": "个",
+      "start": 13.79,
+      "end": 13.93
+    },
+    {
+      "text": "人",
+      "start": 13.93,
+      "end": 14.11
+    },
+    {
+      "text": "身",
+      "start": 14.11,
+      "end": 14.23
+    },
+    {
+      "text": "份",
+      "start": 14.23,
+      "end": 14.35
+    },
+    {
+      "text": "关",
+      "start": 14.35,
+      "end": 14.53
+    },
+    {
+      "text": "联",
+      "start": 14.53,
+      "end": 14.69
+    },
+    {
+      "text": "与",
+      "start": 14.69,
+      "end": 14.83
+    },
+    {
+      "text": "明",
+      "start": 14.83,
+      "end": 14.95
+    },
+    {
+      "text": "文",
+      "start": 14.95,
+      "end": 15.13
+    },
+    {
+      "text": "回",
+      "start": 15.13,
+      "end": 15.37
+    },
+    {
+      "text": "传",
+      "start": 15.37,
+      "end": 15.61
+    },
+    {
+      "text": "真",
+      "start": 15.67,
+      "end": 15.85
+    },
+    {
+      "text": "正",
+      "start": 15.85,
+      "end": 15.97
+    },
+    {
+      "text": "的",
+      "start": 15.97,
+      "end": 16.09
+    },
+    {
+      "text": "红",
+      "start": 16.09,
+      "end": 16.25
+    },
+    {
+      "text": "线",
+      "start": 16.25,
+      "end": 16.43
+    },
+    {
+      "text": "在",
+      "start": 16.43,
+      "end": 16.61
+    },
+    {
+      "text": "这",
+      "start": 16.61,
+      "end": 16.75
+    },
+    {
+      "text": "四",
+      "start": 16.75,
+      "end": 16.91
+    },
+    {
+      "text": "项",
+      "start": 16.91,
+      "end": 17.05
+    },
+    {
+      "text": "硬",
+      "start": 17.05,
+      "end": 17.19
+    },
+    {
+      "text": "指",
+      "start": 17.19,
+      "end": 17.39
+    },
+    {
+      "text": "标",
+      "start": 17.39,
+      "end": 17.63
+    },
+    {
+      "text": "任",
+      "start": 17.71,
+      "end": 17.89
+    },
+    {
+      "text": "何",
+      "start": 17.89,
+      "end": 18.07
+    },
+    {
+      "text": "一",
+      "start": 18.07,
+      "end": 18.19
+    },
+    {
+      "text": "项",
+      "start": 18.19,
+      "end": 18.37
+    },
+    {
+      "text": "缺",
+      "start": 18.37,
+      "end": 18.55
+    },
+    {
+      "text": "失",
+      "start": 18.55,
+      "end": 18.71
+    },
+    {
+      "text": "都",
+      "start": 18.71,
+      "end": 18.85
+    },
+    {
+      "text": "会",
+      "start": 18.85,
+      "end": 18.97
+    },
+    {
+      "text": "一",
+      "start": 18.97,
+      "end": 19.15
+    },
+    {
+      "text": "票",
+      "start": 19.15,
+      "end": 19.33
+    },
+    {
+      "text": "否",
+      "start": 19.33,
+      "end": 19.49
+    },
+    {
+      "text": "决",
+      "start": 19.49,
+      "end": 19.73
+    },
+    {
+      "text": "随",
+      "start": 19.79,
+      "end": 19.99
+    },
+    {
+      "text": "后",
+      "start": 19.99,
+      "end": 20.15
+    },
+    {
+      "text": "按",
+      "start": 20.15,
+      "end": 20.27
+    },
+    {
+      "text": "规",
+      "start": 20.27,
+      "end": 20.43
+    },
+    {
+      "text": "模",
+      "start": 20.43,
+      "end": 20.57
+    },
+    {
+      "text": "走",
+      "start": 20.57,
+      "end": 20.69
+    },
+    {
+      "text": "法",
+      "start": 20.69,
+      "end": 20.87
+    },
+    {
+      "text": "定",
+      "start": 20.87,
+      "end": 20.99
+    },
+    {
+      "text": "申",
+      "start": 20.99,
+      "end": 21.17
+    },
+    {
+      "text": "报",
+      "start": 21.17,
+      "end": 21.35
+    },
+    {
+      "text": "或",
+      "start": 21.35,
+      "end": 21.51
+    },
+    {
+      "text": "标",
+      "start": 21.51,
+      "end": 21.65
+    },
+    {
+      "text": "准",
+      "start": 21.65,
+      "end": 21.83
+    },
+    {
+      "text": "合",
+      "start": 21.83,
+      "end": 22.01
+    },
+    {
+      "text": "同",
+      "start": 22.01,
+      "end": 22.25
+    },
+    {
+      "text": "把",
+      "start": 22.37,
+      "end": 22.53
+    },
+    {
+      "text": "跨",
+      "start": 22.53,
+      "end": 22.67
+    },
+    {
+      "text": "境",
+      "start": 22.67,
+      "end": 22.85
+    },
+    {
+      "text": "责",
+      "start": 22.85,
+      "end": 22.97
+    },
+    {
+      "text": "任",
+      "start": 22.97,
+      "end": 23.15
+    },
+    {
+      "text": "签",
+      "start": 23.15,
+      "end": 23.33
+    },
+    {
+      "text": "清",
+      "start": 23.33,
+      "end": 23.51
+    },
+    {
+      "text": "留",
+      "start": 23.51,
+      "end": 23.63
+    },
+    {
+      "text": "档",
+      "start": 23.63,
+      "end": 23.87
+    },
+    {
+      "text": "常",
+      "start": 23.93,
+      "end": 24.11
+    },
+    {
+      "text": "态",
+      "start": 24.11,
+      "end": 24.29
+    },
+    {
+      "text": "化",
+      "start": 24.29,
+      "end": 24.47
+    },
+    {
+      "text": "审",
+      "start": 24.47,
+      "end": 24.59
+    },
+    {
+      "text": "计",
+      "start": 24.59,
+      "end": 24.77
+    },
+    {
+      "text": "日",
+      "start": 24.77,
+      "end": 24.89
+    },
+    {
+      "text": "志",
+      "start": 24.89,
+      "end": 25.01
+    },
+    {
+      "text": "必",
+      "start": 25.01,
+      "end": 25.17
+    },
+    {
+      "text": "须",
+      "start": 25.17,
+      "end": 25.31
+    },
+    {
+      "text": "留",
+      "start": 25.31,
+      "end": 25.49
+    },
+    {
+      "text": "痕",
+      "start": 25.49,
+      "end": 25.73
+    },
+    {
+      "text": "才",
+      "start": 25.85,
+      "end": 26.01
+    },
+    {
+      "text": "能",
+      "start": 26.01,
+      "end": 26.15
+    },
+    {
+      "text": "让",
+      "start": 26.15,
+      "end": 26.33
+    },
+    {
+      "text": "跨",
+      "start": 26.33,
+      "end": 26.49
+    },
+    {
+      "text": "境",
+      "start": 26.49,
+      "end": 26.67
+    },
+    {
+      "text": "协",
+      "start": 26.67,
+      "end": 26.79
+    },
+    {
+      "text": "同",
+      "start": 26.79,
+      "end": 26.97
+    },
+    {
+      "text": "既",
+      "start": 26.97,
+      "end": 27.13
+    },
+    {
+      "text": "跑",
+      "start": 27.13,
+      "end": 27.23
+    },
+    {
+      "text": "得",
+      "start": 27.23,
+      "end": 27.39
+    },
+    {
+      "text": "快",
+      "start": 27.39,
+      "end": 27.55
+    },
+    {
+      "text": "又",
+      "start": 27.55,
+      "end": 27.69
+    },
+    {
+      "text": "稳",
+      "start": 27.69,
+      "end": 27.77
+    },
+    {
+      "text": "得",
+      "start": 27.77,
+      "end": 27.89
+    },
+    {
+      "text": "住",
+      "start": 27.89,
+      "end": 28.105
+    }
+  ],
+  "fps": 30.0,
+  "rounding": "startFrame=floor(start*fps); endFrameExclusive=max(ceil(end*fps), startFrame+1)",
+  "tokens": [
+    {
+      "text": "业",
+      "punct": "",
+      "lead": "",
+      "start": 0.05,
+      "end": 0.17,
+      "source": "aligned",
+      "startFrame": 1,
+      "endFrameExclusive": 6
+    },
+    {
+      "text": "务",
+      "punct": "",
+      "lead": "",
+      "start": 0.17,
+      "end": 0.29,
+      "source": "aligned",
+      "startFrame": 5,
+      "endFrameExclusive": 9
+    },
+    {
+      "text": "出",
+      "punct": "",
+      "lead": "",
+      "start": 0.29,
+      "end": 0.47,
+      "source": "aligned",
+      "startFrame": 8,
+      "endFrameExclusive": 15
+    },
+    {
+      "text": "海",
+      "punct": "",
+      "lead": "",
+      "start": 0.47,
+      "end": 0.59,
+      "source": "aligned",
+      "startFrame": 14,
+      "endFrameExclusive": 18
+    },
+    {
+      "text": "要",
+      "punct": "",
+      "lead": "",
+      "start": 0.59,
+      "end": 0.77,
+      "source": "aligned",
+      "startFrame": 17,
+      "endFrameExclusive": 24
+    },
+    {
+      "text": "把",
+      "punct": "",
+      "lead": "",
+      "start": 0.77,
+      "end": 0.89,
+      "source": "aligned",
+      "startFrame": 23,
+      "endFrameExclusive": 27
+    },
+    {
+      "text": "数",
+      "punct": "",
+      "lead": "",
+      "start": 0.89,
+      "end": 1.05,
+      "source": "aligned",
+      "startFrame": 26,
+      "endFrameExclusive": 32
+    },
+    {
+      "text": "据",
+      "punct": "",
+      "lead": "",
+      "start": 1.05,
+      "end": 1.21,
+      "source": "aligned",
+      "startFrame": 31,
+      "endFrameExclusive": 37
+    },
+    {
+      "text": "传",
+      "punct": "",
+      "lead": "",
+      "start": 1.21,
+      "end": 1.37,
+      "source": "aligned",
+      "startFrame": 36,
+      "endFrameExclusive": 42
+    },
+    {
+      "text": "回",
+      "punct": "",
+      "lead": "",
+      "start": 1.37,
+      "end": 1.55,
+      "source": "aligned",
+      "startFrame": 41,
+      "endFrameExclusive": 47
+    },
+    {
+      "text": "总",
+      "punct": "",
+      "lead": "",
+      "start": 1.55,
+      "end": 1.71,
+      "source": "aligned",
+      "startFrame": 46,
+      "endFrameExclusive": 52
+    },
+    {
+      "text": "部",
+      "punct": "，",
+      "lead": "",
+      "start": 1.71,
+      "end": 1.95,
+      "source": "aligned",
+      "startFrame": 51,
+      "endFrameExclusive": 59
+    },
+    {
+      "text": "别",
+      "punct": "",
+      "lead": "",
+      "start": 2.03,
+      "end": 2.17,
+      "source": "aligned",
+      "startFrame": 60,
+      "endFrameExclusive": 66
+    },
+    {
+      "text": "等",
+      "punct": "",
+      "lead": "",
+      "start": 2.17,
+      "end": 2.33,
+      "source": "aligned",
+      "startFrame": 65,
+      "endFrameExclusive": 70
+    },
+    {
+      "text": "监",
+      "punct": "",
+      "lead": "",
+      "start": 2.33,
+      "end": 2.45,
+      "source": "aligned",
+      "startFrame": 69,
+      "endFrameExclusive": 74
+    },
+    {
+      "text": "管",
+      "punct": "",
+      "lead": "",
+      "start": 2.45,
+      "end": 2.63,
+      "source": "aligned",
+      "startFrame": 73,
+      "endFrameExclusive": 79
+    },
+    {
+      "text": "函",
+      "punct": "",
+      "lead": "",
+      "start": 2.63,
+      "end": 2.77,
+      "source": "aligned",
+      "startFrame": 78,
+      "endFrameExclusive": 84
+    },
+    {
+      "text": "来",
+      "punct": "",
+      "lead": "",
+      "start": 2.77,
+      "end": 2.93,
+      "source": "aligned",
+      "startFrame": 83,
+      "endFrameExclusive": 88
+    },
+    {
+      "text": "了",
+      "punct": "",
+      "lead": "",
+      "start": 2.93,
+      "end": 3.05,
+      "source": "aligned",
+      "startFrame": 87,
+      "endFrameExclusive": 92
+    },
+    {
+      "text": "再",
+      "punct": "",
+      "lead": "",
+      "start": 3.05,
+      "end": 3.17,
+      "source": "aligned",
+      "startFrame": 91,
+      "endFrameExclusive": 96
+    },
+    {
+      "text": "补",
+      "punct": "",
+      "lead": "",
+      "start": 3.17,
+      "end": 3.35,
+      "source": "aligned",
+      "startFrame": 95,
+      "endFrameExclusive": 101
+    },
+    {
+      "text": "救",
+      "punct": "。",
+      "lead": "",
+      "start": 3.35,
+      "end": 3.59,
+      "source": "aligned",
+      "startFrame": 100,
+      "endFrameExclusive": 108
+    },
+    {
+      "text": "先",
+      "punct": "",
+      "lead": "",
+      "start": 3.71,
+      "end": 3.83,
+      "source": "aligned",
+      "startFrame": 111,
+      "endFrameExclusive": 115
+    },
+    {
+      "text": "把",
+      "punct": "",
+      "lead": "",
+      "start": 3.83,
+      "end": 4.01,
+      "source": "aligned",
+      "startFrame": 114,
+      "endFrameExclusive": 121
+    },
+    {
+      "text": "出",
+      "punct": "",
+      "lead": "",
+      "start": 4.01,
+      "end": 4.15,
+      "source": "aligned",
+      "startFrame": 120,
+      "endFrameExclusive": 125
+    },
+    {
+      "text": "境",
+      "punct": "",
+      "lead": "",
+      "start": 4.15,
+      "end": 4.31,
+      "source": "aligned",
+      "startFrame": 124,
+      "endFrameExclusive": 130
+    },
+    {
+      "text": "清",
+      "punct": "",
+      "lead": "",
+      "start": 4.31,
+      "end": 4.45,
+      "source": "aligned",
+      "startFrame": 129,
+      "endFrameExclusive": 134
+    },
+    {
+      "text": "单",
+      "punct": "",
+      "lead": "",
+      "start": 4.45,
+      "end": 4.61,
+      "source": "aligned",
+      "startFrame": 133,
+      "endFrameExclusive": 139
+    },
+    {
+      "text": "摊",
+      "punct": "",
+      "lead": "",
+      "start": 4.61,
+      "end": 4.83,
+      "source": "aligned",
+      "startFrame": 138,
+      "endFrameExclusive": 145
+    },
+    {
+      "text": "开",
+      "punct": "，",
+      "lead": "",
+      "start": 4.83,
+      "end": 5.07,
+      "source": "aligned",
+      "startFrame": 144,
+      "endFrameExclusive": 153
+    },
+    {
+      "text": "区",
+      "punct": "",
+      "lead": "",
+      "start": 5.21,
+      "end": 5.37,
+      "source": "aligned",
+      "startFrame": 156,
+      "endFrameExclusive": 162
+    },
+    {
+      "text": "分",
+      "punct": "",
+      "lead": "",
+      "start": 5.37,
+      "end": 5.51,
+      "source": "aligned",
+      "startFrame": 161,
+      "endFrameExclusive": 166
+    },
+    {
+      "text": "一",
+      "punct": "",
+      "lead": "",
+      "start": 5.51,
+      "end": 5.63,
+      "source": "aligned",
+      "startFrame": 165,
+      "endFrameExclusive": 169
+    },
+    {
+      "text": "般",
+      "punct": "",
+      "lead": "",
+      "start": 5.63,
+      "end": 5.75,
+      "source": "aligned",
+      "startFrame": 168,
+      "endFrameExclusive": 173
+    },
+    {
+      "text": "经",
+      "punct": "",
+      "lead": "",
+      "start": 5.75,
+      "end": 5.93,
+      "source": "aligned",
+      "startFrame": 172,
+      "endFrameExclusive": 178
+    },
+    {
+      "text": "营",
+      "punct": "",
+      "lead": "",
+      "start": 5.93,
+      "end": 6.05,
+      "source": "aligned",
+      "startFrame": 177,
+      "endFrameExclusive": 182
+    },
+    {
+      "text": "数",
+      "punct": "",
+      "lead": "",
+      "start": 6.05,
+      "end": 6.17,
+      "source": "aligned",
+      "startFrame": 181,
+      "endFrameExclusive": 186
+    },
+    {
+      "text": "据",
+      "punct": "",
+      "lead": "",
+      "start": 6.17,
+      "end": 6.35,
+      "source": "aligned",
+      "startFrame": 185,
+      "endFrameExclusive": 191
+    },
+    {
+      "text": "与",
+      "punct": "",
+      "lead": "",
+      "start": 6.35,
+      "end": 6.45,
+      "source": "aligned",
+      "startFrame": 190,
+      "endFrameExclusive": 194
+    },
+    {
+      "text": "重",
+      "punct": "",
+      "lead": "",
+      "start": 6.45,
+      "end": 6.61,
+      "source": "aligned",
+      "startFrame": 193,
+      "endFrameExclusive": 199
+    },
+    {
+      "text": "要",
+      "punct": "",
+      "lead": "",
+      "start": 6.61,
+      "end": 6.75,
+      "source": "aligned",
+      "startFrame": 198,
+      "endFrameExclusive": 203
+    },
+    {
+      "text": "数",
+      "punct": "",
+      "lead": "",
+      "start": 6.75,
+      "end": 6.87,
+      "source": "aligned",
+      "startFrame": 202,
+      "endFrameExclusive": 207
+    },
+    {
+      "text": "据",
+      "punct": "",
+      "lead": "",
+      "start": 6.87,
+      "end": 7.05,
+      "source": "aligned",
+      "startFrame": 206,
+      "endFrameExclusive": 212
+    },
+    {
+      "text": "边",
+      "punct": "",
+      "lead": "",
+      "start": 7.05,
+      "end": 7.21,
+      "source": "aligned",
+      "startFrame": 211,
+      "endFrameExclusive": 217
+    },
+    {
+      "text": "界",
+      "punct": "。",
+      "lead": "",
+      "start": 7.21,
+      "end": 7.41,
+      "source": "aligned",
+      "startFrame": 216,
+      "endFrameExclusive": 223
+    },
+    {
+      "text": "第",
+      "punct": "",
+      "lead": "",
+      "start": 7.41,
+      "end": 7.57,
+      "source": "aligned",
+      "startFrame": 222,
+      "endFrameExclusive": 228
+    },
+    {
+      "text": "一",
+      "punct": "",
+      "lead": "",
+      "start": 7.57,
+      "end": 7.69,
+      "source": "aligned",
+      "startFrame": 227,
+      "endFrameExclusive": 231
+    },
+    {
+      "text": "步",
+      "punct": "",
+      "lead": "",
+      "start": 7.69,
+      "end": 7.83,
+      "source": "aligned",
+      "startFrame": 230,
+      "endFrameExclusive": 235
+    },
+    {
+      "text": "做",
+      "punct": "",
+      "lead": "",
+      "start": 7.83,
+      "end": 7.97,
+      "source": "aligned",
+      "startFrame": 234,
+      "endFrameExclusive": 240
+    },
+    {
+      "text": "资",
+      "punct": "",
+      "lead": "",
+      "start": 7.97,
+      "end": 8.13,
+      "source": "aligned",
+      "startFrame": 239,
+      "endFrameExclusive": 244
+    },
+    {
+      "text": "产",
+      "punct": "",
+      "lead": "",
+      "start": 8.13,
+      "end": 8.31,
+      "source": "aligned",
+      "startFrame": 243,
+      "endFrameExclusive": 250
+    },
+    {
+      "text": "分",
+      "punct": "",
+      "lead": "",
+      "start": 8.31,
+      "end": 8.43,
+      "source": "aligned",
+      "startFrame": 249,
+      "endFrameExclusive": 253
+    },
+    {
+      "text": "级",
+      "punct": "",
+      "lead": "",
+      "start": 8.43,
+      "end": 8.61,
+      "source": "aligned",
+      "startFrame": 252,
+      "endFrameExclusive": 259
+    },
+    {
+      "text": "盘",
+      "punct": "",
+      "lead": "",
+      "start": 8.61,
+      "end": 8.79,
+      "source": "aligned",
+      "startFrame": 258,
+      "endFrameExclusive": 264
+    },
+    {
+      "text": "点",
+      "punct": "，",
+      "lead": "",
+      "start": 8.79,
+      "end": 9.03,
+      "source": "aligned",
+      "startFrame": 263,
+      "endFrameExclusive": 271
+    },
+    {
+      "text": "把",
+      "punct": "",
+      "lead": "",
+      "start": 9.09,
+      "end": 9.27,
+      "source": "aligned",
+      "startFrame": 272,
+      "endFrameExclusive": 279
+    },
+    {
+      "text": "高",
+      "punct": "",
+      "lead": "",
+      "start": 9.27,
+      "end": 9.41,
+      "source": "aligned",
+      "startFrame": 278,
+      "endFrameExclusive": 283
+    },
+    {
+      "text": "敏",
+      "punct": "",
+      "lead": "",
+      "start": 9.41,
+      "end": 9.57,
+      "source": "aligned",
+      "startFrame": 282,
+      "endFrameExclusive": 288
+    },
+    {
+      "text": "感",
+      "punct": "",
+      "lead": "",
+      "start": 9.57,
+      "end": 9.69,
+      "source": "aligned",
+      "startFrame": 287,
+      "endFrameExclusive": 291
+    },
+    {
+      "text": "字",
+      "punct": "",
+      "lead": "",
+      "start": 9.69,
+      "end": 9.85,
+      "source": "aligned",
+      "startFrame": 290,
+      "endFrameExclusive": 296
+    },
+    {
+      "text": "段",
+      "punct": "",
+      "lead": "",
+      "start": 9.85,
+      "end": 9.99,
+      "source": "aligned",
+      "startFrame": 295,
+      "endFrameExclusive": 300
+    },
+    {
+      "text": "和",
+      "punct": "",
+      "lead": "",
+      "start": 9.99,
+      "end": 10.11,
+      "source": "aligned",
+      "startFrame": 299,
+      "endFrameExclusive": 304
+    },
+    {
+      "text": "境",
+      "punct": "",
+      "lead": "",
+      "start": 10.11,
+      "end": 10.29,
+      "source": "aligned",
+      "startFrame": 303,
+      "endFrameExclusive": 309
+    },
+    {
+      "text": "外",
+      "punct": "",
+      "lead": "",
+      "start": 10.29,
+      "end": 10.47,
+      "source": "aligned",
+      "startFrame": 308,
+      "endFrameExclusive": 315
+    },
+    {
+      "text": "接",
+      "punct": "",
+      "lead": "",
+      "start": 10.47,
+      "end": 10.59,
+      "source": "aligned",
+      "startFrame": 314,
+      "endFrameExclusive": 318
+    },
+    {
+      "text": "收",
+      "punct": "",
+      "lead": "",
+      "start": 10.59,
+      "end": 10.77,
+      "source": "aligned",
+      "startFrame": 317,
+      "endFrameExclusive": 324
+    },
+    {
+      "text": "方",
+      "punct": "",
+      "lead": "",
+      "start": 10.77,
+      "end": 10.95,
+      "source": "aligned",
+      "startFrame": 323,
+      "endFrameExclusive": 329
+    },
+    {
+      "text": "全",
+      "punct": "",
+      "lead": "",
+      "start": 10.95,
+      "end": 11.13,
+      "source": "aligned",
+      "startFrame": 328,
+      "endFrameExclusive": 334
+    },
+    {
+      "text": "写",
+      "punct": "",
+      "lead": "",
+      "start": 11.13,
+      "end": 11.37,
+      "source": "aligned",
+      "startFrame": 333,
+      "endFrameExclusive": 342
+    },
+    {
+      "text": "实",
+      "punct": "。",
+      "lead": "",
+      "start": 11.37,
+      "end": 11.61,
+      "source": "aligned",
+      "startFrame": 341,
+      "endFrameExclusive": 349
+    },
+    {
+      "text": "第",
+      "punct": "",
+      "lead": "",
+      "start": 11.67,
+      "end": 11.79,
+      "source": "aligned",
+      "startFrame": 350,
+      "endFrameExclusive": 354
+    },
+    {
+      "text": "二",
+      "punct": "",
+      "lead": "",
+      "start": 11.79,
+      "end": 11.93,
+      "source": "aligned",
+      "startFrame": 353,
+      "endFrameExclusive": 358
+    },
+    {
+      "text": "步",
+      "punct": "",
+      "lead": "",
+      "start": 11.93,
+      "end": 12.09,
+      "source": "aligned",
+      "startFrame": 357,
+      "endFrameExclusive": 363
+    },
+    {
+      "text": "完",
+      "punct": "",
+      "lead": "",
+      "start": 12.09,
+      "end": 12.21,
+      "source": "aligned",
+      "startFrame": 362,
+      "endFrameExclusive": 367
+    },
+    {
+      "text": "成",
+      "punct": "",
+      "lead": "",
+      "start": 12.21,
+      "end": 12.39,
+      "source": "aligned",
+      "startFrame": 366,
+      "endFrameExclusive": 372
+    },
+    {
+      "text": "字",
+      "punct": "",
+      "lead": "",
+      "start": 12.39,
+      "end": 12.53,
+      "source": "aligned",
+      "startFrame": 371,
+      "endFrameExclusive": 376
+    },
+    {
+      "text": "段",
+      "punct": "",
+      "lead": "",
+      "start": 12.53,
+      "end": 12.69,
+      "source": "aligned",
+      "startFrame": 375,
+      "endFrameExclusive": 381
+    },
+    {
+      "text": "脱",
+      "punct": "",
+      "lead": "",
+      "start": 12.69,
+      "end": 12.87,
+      "source": "aligned",
+      "startFrame": 380,
+      "endFrameExclusive": 387
+    },
+    {
+      "text": "敏",
+      "punct": "",
+      "lead": "",
+      "start": 12.87,
+      "end": 12.99,
+      "source": "aligned",
+      "startFrame": 386,
+      "endFrameExclusive": 390
+    },
+    {
+      "text": "处",
+      "punct": "",
+      "lead": "",
+      "start": 12.99,
+      "end": 13.13,
+      "source": "aligned",
+      "startFrame": 389,
+      "endFrameExclusive": 394
+    },
+    {
+      "text": "理",
+      "punct": "，",
+      "lead": "",
+      "start": 13.13,
+      "end": 13.37,
+      "source": "aligned",
+      "startFrame": 393,
+      "endFrameExclusive": 402
+    },
+    {
+      "text": "切",
+      "punct": "",
+      "lead": "",
+      "start": 13.45,
+      "end": 13.63,
+      "source": "aligned",
+      "startFrame": 403,
+      "endFrameExclusive": 409
+    },
+    {
+      "text": "断",
+      "punct": "",
+      "lead": "",
+      "start": 13.63,
+      "end": 13.79,
+      "source": "aligned",
+      "startFrame": 408,
+      "endFrameExclusive": 414
+    },
+    {
+      "text": "个",
+      "punct": "",
+      "lead": "",
+      "start": 13.79,
+      "end": 13.93,
+      "source": "aligned",
+      "startFrame": 413,
+      "endFrameExclusive": 418
+    },
+    {
+      "text": "人",
+      "punct": "",
+      "lead": "",
+      "start": 13.93,
+      "end": 14.11,
+      "source": "aligned",
+      "startFrame": 417,
+      "endFrameExclusive": 424
+    },
+    {
+      "text": "身",
+      "punct": "",
+      "lead": "",
+      "start": 14.11,
+      "end": 14.23,
+      "source": "aligned",
+      "startFrame": 423,
+      "endFrameExclusive": 427
+    },
+    {
+      "text": "份",
+      "punct": "",
+      "lead": "",
+      "start": 14.23,
+      "end": 14.35,
+      "source": "aligned",
+      "startFrame": 426,
+      "endFrameExclusive": 431
+    },
+    {
+      "text": "关",
+      "punct": "",
+      "lead": "",
+      "start": 14.35,
+      "end": 14.53,
+      "source": "aligned",
+      "startFrame": 430,
+      "endFrameExclusive": 436
+    },
+    {
+      "text": "联",
+      "punct": "",
+      "lead": "",
+      "start": 14.53,
+      "end": 14.69,
+      "source": "aligned",
+      "startFrame": 435,
+      "endFrameExclusive": 441
+    },
+    {
+      "text": "与",
+      "punct": "",
+      "lead": "",
+      "start": 14.69,
+      "end": 14.83,
+      "source": "aligned",
+      "startFrame": 440,
+      "endFrameExclusive": 445
+    },
+    {
+      "text": "明",
+      "punct": "",
+      "lead": "",
+      "start": 14.83,
+      "end": 14.95,
+      "source": "aligned",
+      "startFrame": 444,
+      "endFrameExclusive": 449
+    },
+    {
+      "text": "文",
+      "punct": "",
+      "lead": "",
+      "start": 14.95,
+      "end": 15.13,
+      "source": "aligned",
+      "startFrame": 448,
+      "endFrameExclusive": 454
+    },
+    {
+      "text": "回",
+      "punct": "",
+      "lead": "",
+      "start": 15.13,
+      "end": 15.37,
+      "source": "aligned",
+      "startFrame": 453,
+      "endFrameExclusive": 462
+    },
+    {
+      "text": "传",
+      "punct": "。",
+      "lead": "",
+      "start": 15.37,
+      "end": 15.61,
+      "source": "aligned",
+      "startFrame": 461,
+      "endFrameExclusive": 469
+    },
+    {
+      "text": "真",
+      "punct": "",
+      "lead": "",
+      "start": 15.67,
+      "end": 15.85,
+      "source": "aligned",
+      "startFrame": 470,
+      "endFrameExclusive": 476
+    },
+    {
+      "text": "正",
+      "punct": "",
+      "lead": "",
+      "start": 15.85,
+      "end": 15.97,
+      "source": "aligned",
+      "startFrame": 475,
+      "endFrameExclusive": 480
+    },
+    {
+      "text": "的",
+      "punct": "",
+      "lead": "",
+      "start": 15.97,
+      "end": 16.09,
+      "source": "aligned",
+      "startFrame": 479,
+      "endFrameExclusive": 483
+    },
+    {
+      "text": "红",
+      "punct": "",
+      "lead": "",
+      "start": 16.09,
+      "end": 16.25,
+      "source": "aligned",
+      "startFrame": 482,
+      "endFrameExclusive": 488
+    },
+    {
+      "text": "线",
+      "punct": "",
+      "lead": "",
+      "start": 16.25,
+      "end": 16.43,
+      "source": "aligned",
+      "startFrame": 487,
+      "endFrameExclusive": 493
+    },
+    {
+      "text": "在",
+      "punct": "",
+      "lead": "",
+      "start": 16.43,
+      "end": 16.61,
+      "source": "aligned",
+      "startFrame": 492,
+      "endFrameExclusive": 499
+    },
+    {
+      "text": "这",
+      "punct": "",
+      "lead": "",
+      "start": 16.61,
+      "end": 16.75,
+      "source": "aligned",
+      "startFrame": 498,
+      "endFrameExclusive": 503
+    },
+    {
+      "text": "四",
+      "punct": "",
+      "lead": "",
+      "start": 16.75,
+      "end": 16.91,
+      "source": "aligned",
+      "startFrame": 502,
+      "endFrameExclusive": 508
+    },
+    {
+      "text": "项",
+      "punct": "",
+      "lead": "",
+      "start": 16.91,
+      "end": 17.05,
+      "source": "aligned",
+      "startFrame": 507,
+      "endFrameExclusive": 512
+    },
+    {
+      "text": "硬",
+      "punct": "",
+      "lead": "",
+      "start": 17.05,
+      "end": 17.19,
+      "source": "aligned",
+      "startFrame": 511,
+      "endFrameExclusive": 516
+    },
+    {
+      "text": "指",
+      "punct": "",
+      "lead": "",
+      "start": 17.19,
+      "end": 17.39,
+      "source": "aligned",
+      "startFrame": 515,
+      "endFrameExclusive": 522
+    },
+    {
+      "text": "标",
+      "punct": "，",
+      "lead": "",
+      "start": 17.39,
+      "end": 17.63,
+      "source": "aligned",
+      "startFrame": 521,
+      "endFrameExclusive": 529
+    },
+    {
+      "text": "任",
+      "punct": "",
+      "lead": "",
+      "start": 17.71,
+      "end": 17.89,
+      "source": "aligned",
+      "startFrame": 531,
+      "endFrameExclusive": 537
+    },
+    {
+      "text": "何",
+      "punct": "",
+      "lead": "",
+      "start": 17.89,
+      "end": 18.07,
+      "source": "aligned",
+      "startFrame": 536,
+      "endFrameExclusive": 543
+    },
+    {
+      "text": "一",
+      "punct": "",
+      "lead": "",
+      "start": 18.07,
+      "end": 18.19,
+      "source": "aligned",
+      "startFrame": 542,
+      "endFrameExclusive": 546
+    },
+    {
+      "text": "项",
+      "punct": "",
+      "lead": "",
+      "start": 18.19,
+      "end": 18.37,
+      "source": "aligned",
+      "startFrame": 545,
+      "endFrameExclusive": 552
+    },
+    {
+      "text": "缺",
+      "punct": "",
+      "lead": "",
+      "start": 18.37,
+      "end": 18.55,
+      "source": "aligned",
+      "startFrame": 551,
+      "endFrameExclusive": 557
+    },
+    {
+      "text": "失",
+      "punct": "",
+      "lead": "",
+      "start": 18.55,
+      "end": 18.71,
+      "source": "aligned",
+      "startFrame": 556,
+      "endFrameExclusive": 562
+    },
+    {
+      "text": "都",
+      "punct": "",
+      "lead": "",
+      "start": 18.71,
+      "end": 18.85,
+      "source": "aligned",
+      "startFrame": 561,
+      "endFrameExclusive": 566
+    },
+    {
+      "text": "会",
+      "punct": "",
+      "lead": "",
+      "start": 18.85,
+      "end": 18.97,
+      "source": "aligned",
+      "startFrame": 565,
+      "endFrameExclusive": 570
+    },
+    {
+      "text": "一",
+      "punct": "",
+      "lead": "",
+      "start": 18.97,
+      "end": 19.15,
+      "source": "aligned",
+      "startFrame": 569,
+      "endFrameExclusive": 575
+    },
+    {
+      "text": "票",
+      "punct": "",
+      "lead": "",
+      "start": 19.15,
+      "end": 19.33,
+      "source": "aligned",
+      "startFrame": 574,
+      "endFrameExclusive": 580
+    },
+    {
+      "text": "否",
+      "punct": "",
+      "lead": "",
+      "start": 19.33,
+      "end": 19.49,
+      "source": "aligned",
+      "startFrame": 579,
+      "endFrameExclusive": 585
+    },
+    {
+      "text": "决",
+      "punct": "。",
+      "lead": "",
+      "start": 19.49,
+      "end": 19.73,
+      "source": "aligned",
+      "startFrame": 584,
+      "endFrameExclusive": 592
+    },
+    {
+      "text": "随",
+      "punct": "",
+      "lead": "",
+      "start": 19.79,
+      "end": 19.99,
+      "source": "aligned",
+      "startFrame": 593,
+      "endFrameExclusive": 600
+    },
+    {
+      "text": "后",
+      "punct": "",
+      "lead": "",
+      "start": 19.99,
+      "end": 20.15,
+      "source": "aligned",
+      "startFrame": 599,
+      "endFrameExclusive": 605
+    },
+    {
+      "text": "按",
+      "punct": "",
+      "lead": "",
+      "start": 20.15,
+      "end": 20.27,
+      "source": "aligned",
+      "startFrame": 604,
+      "endFrameExclusive": 609
+    },
+    {
+      "text": "规",
+      "punct": "",
+      "lead": "",
+      "start": 20.27,
+      "end": 20.43,
+      "source": "aligned",
+      "startFrame": 608,
+      "endFrameExclusive": 613
+    },
+    {
+      "text": "模",
+      "punct": "",
+      "lead": "",
+      "start": 20.43,
+      "end": 20.57,
+      "source": "aligned",
+      "startFrame": 612,
+      "endFrameExclusive": 618
+    },
+    {
+      "text": "走",
+      "punct": "",
+      "lead": "",
+      "start": 20.57,
+      "end": 20.69,
+      "source": "aligned",
+      "startFrame": 617,
+      "endFrameExclusive": 621
+    },
+    {
+      "text": "法",
+      "punct": "",
+      "lead": "",
+      "start": 20.69,
+      "end": 20.87,
+      "source": "aligned",
+      "startFrame": 620,
+      "endFrameExclusive": 627
+    },
+    {
+      "text": "定",
+      "punct": "",
+      "lead": "",
+      "start": 20.87,
+      "end": 20.99,
+      "source": "aligned",
+      "startFrame": 626,
+      "endFrameExclusive": 630
+    },
+    {
+      "text": "申",
+      "punct": "",
+      "lead": "",
+      "start": 20.99,
+      "end": 21.17,
+      "source": "aligned",
+      "startFrame": 629,
+      "endFrameExclusive": 636
+    },
+    {
+      "text": "报",
+      "punct": "",
+      "lead": "",
+      "start": 21.17,
+      "end": 21.35,
+      "source": "aligned",
+      "startFrame": 635,
+      "endFrameExclusive": 641
+    },
+    {
+      "text": "或",
+      "punct": "",
+      "lead": "",
+      "start": 21.35,
+      "end": 21.51,
+      "source": "aligned",
+      "startFrame": 640,
+      "endFrameExclusive": 646
+    },
+    {
+      "text": "标",
+      "punct": "",
+      "lead": "",
+      "start": 21.51,
+      "end": 21.65,
+      "source": "aligned",
+      "startFrame": 645,
+      "endFrameExclusive": 650
+    },
+    {
+      "text": "准",
+      "punct": "",
+      "lead": "",
+      "start": 21.65,
+      "end": 21.83,
+      "source": "aligned",
+      "startFrame": 649,
+      "endFrameExclusive": 655
+    },
+    {
+      "text": "合",
+      "punct": "",
+      "lead": "",
+      "start": 21.83,
+      "end": 22.01,
+      "source": "aligned",
+      "startFrame": 654,
+      "endFrameExclusive": 661
+    },
+    {
+      "text": "同",
+      "punct": "，",
+      "lead": "",
+      "start": 22.01,
+      "end": 22.25,
+      "source": "aligned",
+      "startFrame": 660,
+      "endFrameExclusive": 668
+    },
+    {
+      "text": "把",
+      "punct": "",
+      "lead": "",
+      "start": 22.37,
+      "end": 22.53,
+      "source": "aligned",
+      "startFrame": 671,
+      "endFrameExclusive": 676
+    },
+    {
+      "text": "跨",
+      "punct": "",
+      "lead": "",
+      "start": 22.53,
+      "end": 22.67,
+      "source": "aligned",
+      "startFrame": 675,
+      "endFrameExclusive": 681
+    },
+    {
+      "text": "境",
+      "punct": "",
+      "lead": "",
+      "start": 22.67,
+      "end": 22.85,
+      "source": "aligned",
+      "startFrame": 680,
+      "endFrameExclusive": 686
+    },
+    {
+      "text": "责",
+      "punct": "",
+      "lead": "",
+      "start": 22.85,
+      "end": 22.97,
+      "source": "aligned",
+      "startFrame": 685,
+      "endFrameExclusive": 690
+    },
+    {
+      "text": "任",
+      "punct": "",
+      "lead": "",
+      "start": 22.97,
+      "end": 23.15,
+      "source": "aligned",
+      "startFrame": 689,
+      "endFrameExclusive": 695
+    },
+    {
+      "text": "签",
+      "punct": "",
+      "lead": "",
+      "start": 23.15,
+      "end": 23.33,
+      "source": "aligned",
+      "startFrame": 694,
+      "endFrameExclusive": 700
+    },
+    {
+      "text": "清",
+      "punct": "",
+      "lead": "",
+      "start": 23.33,
+      "end": 23.51,
+      "source": "aligned",
+      "startFrame": 699,
+      "endFrameExclusive": 706
+    },
+    {
+      "text": "留",
+      "punct": "",
+      "lead": "",
+      "start": 23.51,
+      "end": 23.63,
+      "source": "aligned",
+      "startFrame": 705,
+      "endFrameExclusive": 709
+    },
+    {
+      "text": "档",
+      "punct": "。",
+      "lead": "",
+      "start": 23.63,
+      "end": 23.87,
+      "source": "aligned",
+      "startFrame": 708,
+      "endFrameExclusive": 717
+    },
+    {
+      "text": "常",
+      "punct": "",
+      "lead": "",
+      "start": 23.93,
+      "end": 24.11,
+      "source": "aligned",
+      "startFrame": 717,
+      "endFrameExclusive": 724
+    },
+    {
+      "text": "态",
+      "punct": "",
+      "lead": "",
+      "start": 24.11,
+      "end": 24.29,
+      "source": "aligned",
+      "startFrame": 723,
+      "endFrameExclusive": 729
+    },
+    {
+      "text": "化",
+      "punct": "",
+      "lead": "",
+      "start": 24.29,
+      "end": 24.47,
+      "source": "aligned",
+      "startFrame": 728,
+      "endFrameExclusive": 735
+    },
+    {
+      "text": "审",
+      "punct": "",
+      "lead": "",
+      "start": 24.47,
+      "end": 24.59,
+      "source": "aligned",
+      "startFrame": 734,
+      "endFrameExclusive": 738
+    },
+    {
+      "text": "计",
+      "punct": "",
+      "lead": "",
+      "start": 24.59,
+      "end": 24.77,
+      "source": "aligned",
+      "startFrame": 737,
+      "endFrameExclusive": 744
+    },
+    {
+      "text": "日",
+      "punct": "",
+      "lead": "",
+      "start": 24.77,
+      "end": 24.89,
+      "source": "aligned",
+      "startFrame": 743,
+      "endFrameExclusive": 747
+    },
+    {
+      "text": "志",
+      "punct": "",
+      "lead": "",
+      "start": 24.89,
+      "end": 25.01,
+      "source": "aligned",
+      "startFrame": 746,
+      "endFrameExclusive": 751
+    },
+    {
+      "text": "必",
+      "punct": "",
+      "lead": "",
+      "start": 25.01,
+      "end": 25.17,
+      "source": "aligned",
+      "startFrame": 750,
+      "endFrameExclusive": 756
+    },
+    {
+      "text": "须",
+      "punct": "",
+      "lead": "",
+      "start": 25.17,
+      "end": 25.31,
+      "source": "aligned",
+      "startFrame": 755,
+      "endFrameExclusive": 760
+    },
+    {
+      "text": "留",
+      "punct": "",
+      "lead": "",
+      "start": 25.31,
+      "end": 25.49,
+      "source": "aligned",
+      "startFrame": 759,
+      "endFrameExclusive": 765
+    },
+    {
+      "text": "痕",
+      "punct": "，",
+      "lead": "",
+      "start": 25.49,
+      "end": 25.73,
+      "source": "aligned",
+      "startFrame": 764,
+      "endFrameExclusive": 772
+    },
+    {
+      "text": "才",
+      "punct": "",
+      "lead": "",
+      "start": 25.85,
+      "end": 26.01,
+      "source": "aligned",
+      "startFrame": 775,
+      "endFrameExclusive": 781
+    },
+    {
+      "text": "能",
+      "punct": "",
+      "lead": "",
+      "start": 26.01,
+      "end": 26.15,
+      "source": "aligned",
+      "startFrame": 780,
+      "endFrameExclusive": 785
+    },
+    {
+      "text": "让",
+      "punct": "",
+      "lead": "",
+      "start": 26.15,
+      "end": 26.33,
+      "source": "aligned",
+      "startFrame": 784,
+      "endFrameExclusive": 790
+    },
+    {
+      "text": "跨",
+      "punct": "",
+      "lead": "",
+      "start": 26.33,
+      "end": 26.49,
+      "source": "aligned",
+      "startFrame": 789,
+      "endFrameExclusive": 795
+    },
+    {
+      "text": "境",
+      "punct": "",
+      "lead": "",
+      "start": 26.49,
+      "end": 26.67,
+      "source": "aligned",
+      "startFrame": 794,
+      "endFrameExclusive": 801
+    },
+    {
+      "text": "协",
+      "punct": "",
+      "lead": "",
+      "start": 26.67,
+      "end": 26.79,
+      "source": "aligned",
+      "startFrame": 800,
+      "endFrameExclusive": 804
+    },
+    {
+      "text": "同",
+      "punct": "",
+      "lead": "",
+      "start": 26.79,
+      "end": 26.97,
+      "source": "aligned",
+      "startFrame": 803,
+      "endFrameExclusive": 810
+    },
+    {
+      "text": "既",
+      "punct": "",
+      "lead": "",
+      "start": 26.97,
+      "end": 27.13,
+      "source": "aligned",
+      "startFrame": 809,
+      "endFrameExclusive": 814
+    },
+    {
+      "text": "跑",
+      "punct": "",
+      "lead": "",
+      "start": 27.13,
+      "end": 27.23,
+      "source": "aligned",
+      "startFrame": 813,
+      "endFrameExclusive": 817
+    },
+    {
+      "text": "得",
+      "punct": "",
+      "lead": "",
+      "start": 27.23,
+      "end": 27.39,
+      "source": "aligned",
+      "startFrame": 816,
+      "endFrameExclusive": 822
+    },
+    {
+      "text": "快",
+      "punct": "",
+      "lead": "",
+      "start": 27.39,
+      "end": 27.55,
+      "source": "aligned",
+      "startFrame": 821,
+      "endFrameExclusive": 827
+    },
+    {
+      "text": "又",
+      "punct": "",
+      "lead": "",
+      "start": 27.55,
+      "end": 27.69,
+      "source": "aligned",
+      "startFrame": 826,
+      "endFrameExclusive": 831
+    },
+    {
+      "text": "稳",
+      "punct": "",
+      "lead": "",
+      "start": 27.69,
+      "end": 27.77,
+      "source": "aligned",
+      "startFrame": 830,
+      "endFrameExclusive": 834
+    },
+    {
+      "text": "得",
+      "punct": "",
+      "lead": "",
+      "start": 27.77,
+      "end": 27.89,
+      "source": "aligned",
+      "startFrame": 833,
+      "endFrameExclusive": 837
+    },
+    {
+      "text": "住",
+      "punct": "。",
+      "lead": "",
+      "start": 27.89,
+      "end": 28.105,
+      "source": "aligned",
+      "startFrame": 836,
+      "endFrameExclusive": 844
+    }
+  ],
+  "sentences": [
+    {
+      "text": "业务出海要把数据传回总部，别等监管函来了再补救。",
+      "tokenRange": [
+        0,
+        22
+      ],
+      "start": 0.05,
+      "end": 3.59,
+      "startFrame": 1,
+      "endFrameExclusive": 108
+    },
+    {
+      "text": "先把出境清单摊开，区分一般经营数据与重要数据边界。",
+      "tokenRange": [
+        22,
+        45
+      ],
+      "start": 3.71,
+      "end": 7.41,
+      "startFrame": 111,
+      "endFrameExclusive": 223
+    },
+    {
+      "text": "第一步做资产分级盘点，把高敏感字段和境外接收方全写实。",
+      "tokenRange": [
+        45,
+        70
+      ],
+      "start": 7.41,
+      "end": 11.61,
+      "startFrame": 222,
+      "endFrameExclusive": 349
+    },
+    {
+      "text": "第二步完成字段脱敏处理，切断个人身份关联与明文回传。",
+      "tokenRange": [
+        70,
+        94
+      ],
+      "start": 11.67,
+      "end": 15.61,
+      "startFrame": 350,
+      "endFrameExclusive": 469
+    },
+    {
+      "text": "真正的红线在这四项硬指标，任何一项缺失都会一票否决。",
+      "tokenRange": [
+        94,
+        118
+      ],
+      "start": 15.67,
+      "end": 19.73,
+      "startFrame": 470,
+      "endFrameExclusive": 592
+    },
+    {
+      "text": "随后按规模走法定申报或标准合同，把跨境责任签清留档。",
+      "tokenRange": [
+        118,
+        142
+      ],
+      "start": 19.79,
+      "end": 23.87,
+      "startFrame": 593,
+      "endFrameExclusive": 717
+    },
+    {
+      "text": "常态化审计日志必须留痕，才能让跨境协同既跑得快又稳得住。",
+      "tokenRange": [
+        142,
+        168
+      ],
+      "start": 23.93,
+      "end": 28.105,
+      "startFrame": 717,
+      "endFrameExclusive": 844
+    }
+  ],
+  "diffs": [],
+  "coverage": 1.0,
+  "contentCheck": {
+    "state": "needs-review",
+    "coverage": 0.9524,
+    "diffs": [
+      {
+        "op": "replace",
+        "script": "函",
+        "transcript": "寒"
+      },
+      {
+        "op": "replace",
+        "script": "边界",
+        "transcript": "编解"
+      },
+      {
+        "op": "replace",
+        "script": "全",
+        "transcript": "权"
+      },
+      {
+        "op": "replace",
+        "script": "明",
+        "transcript": "名"
+      },
+      {
+        "op": "replace",
+        "script": "指",
+        "transcript": "纸"
+      },
+      {
+        "op": "replace",
+        "script": "志",
+        "transcript": "制"
+      },
+      {
+        "op": "replace",
+        "script": "既",
+        "transcript": "计"
+      }
+    ],
+    "engine": "whisper-cpp/small"
+  },
+  "pauseAgreement": {
+    "state": "needs-review",
+    "pairs": 14,
+    "maxErrorSec": 0.14649999999999985,
+    "meanErrorSec": 0.07612657142857138,
+    "details": [
+      {
+        "token": 11,
+        "text": "部，",
+        "silence": [
+          1.8035,
+          2.014854
+        ],
+        "errorSec": 0.14649999999999985
+      },
+      {
+        "token": 21,
+        "text": "救。",
+        "silence": [
+          3.4745,
+          3.633167
+        ],
+        "errorSec": 0.11549999999999994
+      },
+      {
+        "token": 29,
+        "text": "开，",
+        "silence": [
+          4.980417,
+          5.190271
+        ],
+        "errorSec": 0.08958300000000019
+      },
+      {
+        "token": 44,
+        "text": "界。",
+        "silence": [
+          7.319708,
+          7.459187
+        ],
+        "errorSec": 0.09029199999999982
+      },
+      {
+        "token": 54,
+        "text": "点，",
+        "silence": [
+          8.934729,
+          9.151958
+        ],
+        "errorSec": 0.09527099999999855
+      },
+      {
+        "token": 69,
+        "text": "实。",
+        "silence": [
+          11.529813,
+          11.682187
+        ],
+        "errorSec": 0.08018699999999868
+      },
+      {
+        "token": 80,
+        "text": "理，",
+        "silence": [
+          13.265583,
+          13.471125
+        ],
+        "errorSec": 0.10441699999999976
+      },
+      {
+        "token": 93,
+        "text": "传。",
+        "silence": [
+          15.562292,
+          15.725146
+        ],
+        "errorSec": 0.05514600000000058
+      },
+      {
+        "token": 105,
+        "text": "标，",
+        "silence": [
+          17.56475,
+          17.770396
+        ],
+        "errorSec": 0.06524999999999892
+      },
+      {
+        "token": 117,
+        "text": "决。",
+        "silence": [
+          19.679729,
+          19.819771
+        ],
+        "errorSec": 0.050271000000002175
+      },
+      {
+        "token": 132,
+        "text": "同，",
+        "silence": [
+          22.186187,
+          22.407021
+        ],
+        "errorSec": 0.06381299999999968
+      },
+      {
+        "token": 141,
+        "text": "档。",
+        "silence": [
+          23.810604,
+          23.962083
+        ],
+        "errorSec": 0.05939599999999956
+      },
+      {
+        "token": 152,
+        "text": "痕，",
+        "silence": [
+          25.686125,
+          25.892563
+        ],
+        "errorSec": 0.043874999999999886
+      },
+      {
+        "token": 167,
+        "text": "住。",
+        "silence": [
+          28.098729,
+          28.222583
+        ],
+        "errorSec": 0.006271000000001692
+      }
+    ]
+  }
+}

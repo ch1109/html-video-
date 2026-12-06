@@ -1,0 +1,44 @@
+{
+  "tool": "asset_acquire.search",
+  "status": "pass",
+  "runId": "RUN-20261206-211430-7702",
+  "artifacts": [],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "provider": "local",
+    "count": 1,
+    "candidates": [
+      {
+        "provider": "local",
+        "remoteId": "AST-S3-BROLL-DESK",
+        "path": "media/footage/AST-S3-BROLL-DESK.mp4",
+        "sourceUrl": null,
+        "preview": "media/footage/thumbs/AST-S3-BROLL-DESK.png",
+        "mediaType": "video",
+        "meta": {
+          "mediaType": "video",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "avgFps": 30.0,
+          "isVfr": false,
+          "frames": 300,
+          "durationSec": 10.0,
+          "hasAudio": false,
+          "codec": "h264"
+        },
+        "license": "commercial-ok",
+        "sha256": "44206aa03aa64f34450d47c29656f262a9c1ce241d600880c559984032791768",
+        "tags": [
+          "compliance",
+          "audit",
+          "desk",
+          "broll"
+        ]
+      }
+    ],
+    "durationMs": 0
+  },
+  "nextAction": "挑选合适候选调用 acquire 登记至项目资产"
+}

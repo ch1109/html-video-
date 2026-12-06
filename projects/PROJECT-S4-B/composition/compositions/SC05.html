@@ -1,0 +1,178 @@
+<template>
+  <style>
+    /* PROJECT-S4-B SC05：R3 主动原创高潮 Scene（AT-28）—— 四维红线门禁矩阵 + 一票否决激光压章 */
+    #sc05-sc {
+      position: absolute;
+      inset: 0;
+    }
+    .r3-gate-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg-color);
+      font-family: var(--font-sans);
+      color: var(--color-ivory);
+    }
+    .r3-gate-grid {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 186px;
+      height: 1180px;
+      border: 2px solid var(--color-brass);
+      background: var(--color-lightbox);
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .r3-gate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--color-brass);
+      padding-bottom: 20px;
+    }
+    .r3-gate-code {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      color: var(--color-brass);
+      letter-spacing: 2px;
+      line-height: var(--lh-tight);
+    }
+    .r3-gate-badge {
+      padding: 8px 20px;
+      background: var(--color-crimson);
+      color: var(--color-ivory);
+      font-size: var(--fs-node);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+    }
+    .r3-gate-title {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+      margin: 18px 0 8px;
+    }
+    .r3-gate-matrix {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 16px 0 24px;
+    }
+    .r3-gate-cell {
+      background: var(--color-obsidian);
+      border: 2px solid var(--color-brass);
+      border-top: 6px solid var(--color-crimson);
+      padding: 28px 24px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .r3-cell-idx {
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-crimson);
+      line-height: var(--lh-tight);
+    }
+    .r3-cell-name {
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+    }
+    .r3-cell-desc {
+      font-size: var(--fs-node);
+      font-weight: 400;
+      color: var(--color-ivorySoft);
+      line-height: var(--lh-normal);
+    }
+    #sc05-r3-scanner {
+      position: relative;
+      height: 8px;
+      width: 100%;
+      background: var(--color-crimson);
+      transform-origin: 0 50%;
+    }
+    #sc05-r3-veto {
+      background: var(--color-crimson);
+      color: var(--color-ivory);
+      padding: 28px 34px;
+      font-size: var(--fs-tag);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+      text-align: center;
+      letter-spacing: 2px;
+      border: 3px solid var(--color-brass);
+    }
+  </style>
+  <div id="sc05-sc" data-composition-id="SC05" data-width="1080" data-height="1920">
+    <div id="sc05-r3-root" class="r3-gate-root">
+      <div id="sc05-r3-stage" class="r3-gate-grid">
+        <div class="r3-gate-top">
+          <div class="r3-gate-code">REDLINE GATE // 04</div>
+          <div id="sc05-r3-badge" class="r3-gate-badge">一票否决</div>
+        </div>
+        <div id="sc05-r3-title" class="r3-gate-title">四项硬指标缺一即停</div>
+        <div class="r3-gate-matrix">
+          <div id="sc05-r3-c1" class="r3-gate-cell">
+            <div class="r3-cell-idx">01</div>
+            <div class="r3-cell-name">合法正当</div>
+            <div class="r3-cell-desc">业务场景必要性核验</div>
+          </div>
+          <div id="sc05-r3-c2" class="r3-gate-cell">
+            <div class="r3-cell-idx">02</div>
+            <div class="r3-cell-name">最小必要</div>
+            <div class="r3-cell-desc">字段级出境范围锁定</div>
+          </div>
+          <div id="sc05-r3-c3" class="r3-gate-cell">
+            <div class="r3-cell-idx">03</div>
+            <div class="r3-cell-name">安全可控</div>
+            <div class="r3-cell-desc">境外接收方能力审查</div>
+          </div>
+          <div id="sc05-r3-c4" class="r3-gate-cell">
+            <div class="r3-cell-idx">04</div>
+            <div class="r3-cell-name">权责明确</div>
+            <div class="r3-cell-desc">合同救济与审计闭环</div>
+          </div>
+        </div>
+        <div id="sc05-r3-scanner"></div>
+        <div id="sc05-r3-veto">缺失任意一项 · 直接触发一票否决</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const stage = document.getElementById("sc05-r3-stage");
+      const title = document.getElementById("sc05-r3-title");
+      const badge = document.getElementById("sc05-r3-badge");
+      const cells = [
+        document.getElementById("sc05-r3-c1"),
+        document.getElementById("sc05-r3-c2"),
+        document.getElementById("sc05-r3-c3"),
+        document.getElementById("sc05-r3-c4")
+      ];
+      const scanner = document.getElementById("sc05-r3-scanner");
+      const veto = document.getElementById("sc05-r3-veto");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(stage, { y: 14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0)
+        .fromTo(title, { x: -16, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+
+      cells.forEach((cell, i) => {
+        tl.fromTo(cell, { scale: 0.95, opacity: 0.85 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.2)" }, 0.12 + i * 0.2);
+      });
+
+      tl.fromTo(scanner, { scaleX: 0.25 }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0.25)
+        .fromTo(veto, { y: 18, opacity: 0.88 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.25)
+        .fromTo(badge, { scale: 1 }, { scale: 1.08, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 1.85)
+        .to(scanner, { scaleX: 0.3, duration: 0.65, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.15);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["SC05"] = tl;
+    })();
+  </script>
+</template>

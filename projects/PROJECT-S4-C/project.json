@@ -1,0 +1,124 @@
+{
+  "projectId": "PROJECT-S4-C",
+  "title": "原产地规则穿透审查与实景留痕核验",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "7cfd2075ffdc0c4b9fe64f6883b1e0e5fdf547869e5942574c708f8ff69c8dd4",
+      "compositionFingerprint": "sha256:d54fcfbd6b5aeed535be62a6f057c29d86668020caa746971beb341937e2492c",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 14.1,
+        "wallSec": 15.42,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "bd5a885b34dc6af0a9dd8a6b4b6c805e23107e1b15796de897be870ee55c2030",
+      "compositionFingerprint": "sha256:ff76348807e06581facffdd7953eee01dd28bbe3d620649400e97fd1edb175c2",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 14.2,
+        "wallSec": 15.5,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "S4 局部修订实测：强化原产地穿透合规裁决提示",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T21:24:19",
+      "runId": "RUN-20261206-212419-75a4"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:24:19",
+      "runId": "RUN-20261206-212419-03b4"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:24:21",
+      "runId": "RUN-20261206-212421-0b17"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:24:36",
+      "runId": "RUN-20261206-212436-aad3"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:24:51",
+      "runId": "RUN-20261206-212451-2c62"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:24:57",
+      "runId": "RUN-20261206-212457-7406"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T21:26:04",
+      "runId": "RUN-20261206-212604-7ba4",
+      "note": "S4 局部修订实测：强化原产地穿透合规裁决提示"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:26:04",
+      "runId": "RUN-20261206-212604-b45e"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:26:04",
+      "runId": "RUN-20261206-212604-bc2f"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:26:18",
+      "runId": "RUN-20261206-212618-cb82"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:26:34",
+      "runId": "RUN-20261206-212634-45e4"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:26:40",
+      "runId": "RUN-20261206-212640-fbd4"
+    }
+  ]
+}

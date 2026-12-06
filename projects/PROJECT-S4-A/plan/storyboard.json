@@ -1,0 +1,340 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "timestampsRef": "plan/audio-timestamps.json",
+  "captionWords": [
+    "碳边境",
+    "原产地",
+    "脱敏",
+    "一票否决",
+    "标准化"
+  ],
+  "tailNote": "末幕裁决卡稳态停帧约 0.6 秒收束，保证口播收尾自然。",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "intensity": "high",
+      "params": {
+        "caseCode": "CBAM-2026",
+        "headline": "碳税重塑出口利润",
+        "highlightMetric": "TRANSIT",
+        "subnote": "出口账本正悄然改写",
+        "holdSec": 2.0,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 127,
+          "scriptText": "欧盟碳边境机制正式过渡后，出口利润账本正在被悄悄改写。",
+          "displayText": "碳税改写利润",
+          "cues": [
+            {
+              "name": "sc01-enter",
+              "frame": 5,
+              "anchor": {
+                "token": 1,
+                "text": "盟",
+                "edge": "start"
+              }
+            }
+          ]
+        }
+      ],
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc01-enter",
+          "sound": "SFX-reveal",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "intensity": "normal",
+      "params": {
+        "sectionTag": "表象 VS 实耗",
+        "leftTitle": "名义毛利",
+        "leftValue": "18%",
+        "rightTitle": "隐含碳税",
+        "rightValue": "被漏算",
+        "verdictText": "隐含排放未计入",
+        "tiltDeg": 10,
+        "holdSec": 2.0
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 127,
+          "endFrameExclusive": 249,
+          "scriptText": "企业只看合同毛利率百分之十八，却忽略了隐含碳排放成本。",
+          "displayText": "名义VS隐含",
+          "cues": [
+            {
+              "name": "sc02-enter",
+              "frame": 127,
+              "anchor": {
+                "token": 25,
+                "text": "企",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 25,
+            "text": "企",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc02-enter",
+          "sound": "SFX-draw",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "intensity": "normal",
+      "params": {
+        "caseCode": "CARBON-RATE",
+        "headline": "碳价按每吨实测",
+        "highlightMetric": "€90/t",
+        "subnote": "高碳工序吞掉七点",
+        "holdSec": 2.0,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 249,
+          "endFrameExclusive": 382,
+          "scriptText": "实测按每吨九十欧元核算，高碳工序单吨就要吞掉七个百分点。",
+          "displayText": "每吨九十欧",
+          "cues": [
+            {
+              "name": "sc03-enter",
+              "frame": 249,
+              "anchor": {
+                "token": 50,
+                "text": "实",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 50,
+            "text": "实",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc03-enter",
+          "sound": "SFX-hit",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC04",
+      "intensity": "high",
+      "params": {
+        "sectionTag": "核查费用叠加",
+        "leftTitle": "残余毛利",
+        "leftValue": "微利",
+        "rightTitle": "核查申报",
+        "rightValue": "压垮",
+        "verdictText": "低附加值净利归零",
+        "tiltDeg": -12,
+        "holdSec": 2.0
+      },
+      "shots": [
+        {
+          "shotId": "S004",
+          "startFrame": 382,
+          "endFrameExclusive": 509,
+          "scriptText": "加上跨境第三方核查与申报人工，低附加值订单净利直接归零。",
+          "displayText": "净利归零警报",
+          "cues": [
+            {
+              "name": "sc04-enter",
+              "frame": 382,
+              "anchor": {
+                "token": 76,
+                "text": "加",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 76,
+            "text": "加",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc04-enter",
+          "sound": "SFX-whip",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC05",
+      "intensity": "normal",
+      "params": {
+        "sectionTag": "绿电替代测算",
+        "leftTitle": "传统工艺",
+        "leftValue": "基准线",
+        "rightTitle": "绿电冶炼",
+        "rightValue": "+12 pt",
+        "verdictText": "绿电工艺拉开差价",
+        "tiltDeg": 12,
+        "holdSec": 2.0
+      },
+      "shots": [
+        {
+          "shotId": "S005",
+          "startFrame": 509,
+          "endFrameExclusive": 627,
+          "scriptText": "同一品类改走绿电冶炼路线，碳差价立刻拉出十二点优势。",
+          "displayText": "绿电十二点优势",
+          "cues": [
+            {
+              "name": "sc05-enter",
+              "frame": 509,
+              "anchor": {
+                "token": 102,
+                "text": "同",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 102,
+            "text": "同",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc05-enter",
+          "sound": "SFX-reveal",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC06",
+      "intensity": "normal",
+      "params": {
+        "caseCode": "MARGIN-GATE",
+        "headline": "名义毛利非实赚",
+        "highlightMetric": "NEW BAR",
+        "subnote": "排放成本才是真门槛",
+        "holdSec": 2.0,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S006",
+          "startFrame": 627,
+          "endFrameExclusive": 750,
+          "scriptText": "账面毛利高不等于真实赚钱，隐含排放成本才是新门槛。",
+          "displayText": "隐含排即门槛",
+          "cues": [
+            {
+              "name": "sc06-enter",
+              "frame": 627,
+              "anchor": {
+                "token": 126,
+                "text": "账",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 126,
+            "text": "账",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc06-enter",
+          "sound": "SFX-draw",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC07",
+      "intensity": "high",
+      "params": {
+        "sectionTag": "定价权守卫",
+        "leftTitle": "算清碳账",
+        "leftValue": "控成本",
+        "rightTitle": "欧洲订单",
+        "rightValue": "守价权",
+        "verdictText": "算清碳账稳接欧单",
+        "tiltDeg": 8,
+        "holdSec": 1.8
+      },
+      "shots": [
+        {
+          "shotId": "S007",
+          "startFrame": 750,
+          "endFrameExclusive": 872,
+          "scriptText": "算清每吨碳账，才能守住下一轮欧洲订单定价权。",
+          "displayText": "守住定价权",
+          "cues": [
+            {
+              "name": "sc07-enter",
+              "frame": 750,
+              "anchor": {
+                "token": 149,
+                "text": "算",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 149,
+            "text": "算",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc07-enter",
+          "sound": "SFX-hit",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    }
+  ]
+}

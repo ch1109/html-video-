@@ -1,0 +1,341 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "timestampsRef": "plan/audio-timestamps.json",
+  "captionWords": [
+    "碳边境",
+    "原产地",
+    "脱敏",
+    "一票否决",
+    "标准化"
+  ],
+  "tailNote": "末幕裁决卡稳态停帧约 0.6 秒收束，保证口播收尾自然。",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "intensity": "high",
+      "params": {
+        "caseCode": "DATA-OUTBOUND",
+        "headline": "数据回传莫侥幸",
+        "highlightMetric": "PRE-CHK",
+        "subnote": "勿等监管函才补救",
+        "holdSec": 1.8,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 111,
+          "scriptText": "业务出海要把数据传回总部，别等监管函来了再补救。",
+          "displayText": "出境莫侥幸",
+          "cues": [
+            {
+              "name": "sc01-enter",
+              "frame": 5,
+              "anchor": {
+                "token": 1,
+                "text": "务",
+                "edge": "start"
+              }
+            }
+          ]
+        }
+      ],
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc01-enter",
+          "sound": "SFX-reveal",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "intensity": "normal",
+      "params": {
+        "sectionTag": "数据分类划界",
+        "leftTitle": "一般经营",
+        "leftValue": "可控流转",
+        "rightTitle": "重要数据",
+        "rightValue": "严格评估",
+        "verdictText": "先划重要数据边界",
+        "tiltDeg": 10,
+        "holdSec": 1.8
+      },
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 111,
+          "endFrameExclusive": 222,
+          "scriptText": "先把出境清单摊开，区分一般经营数据与重要数据边界。",
+          "displayText": "划分重要边界",
+          "cues": [
+            {
+              "name": "sc02-enter",
+              "frame": 111,
+              "anchor": {
+                "token": 22,
+                "text": "先",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 22,
+            "text": "先",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-balance@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc02-enter",
+          "sound": "SFX-draw",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "intensity": "normal",
+      "params": {
+        "caseCode": "STEP 01 // 盘点",
+        "sectionTitle": "资产分级全面摸底",
+        "steps": [
+          "盘点出境业务字段",
+          "标识高敏信息边界",
+          "写实境外接收方"
+        ],
+        "accentNote": "业务法务双签确认",
+        "holdSec": 1.8,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 222,
+          "endFrameExclusive": 350,
+          "scriptText": "第一步做资产分级盘点，把高敏感字段和境外接收方全写实。",
+          "displayText": "一步分级盘点",
+          "cues": [
+            {
+              "name": "sc03-enter",
+              "frame": 222,
+              "anchor": {
+                "token": 45,
+                "text": "第",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 45,
+            "text": "第",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-steps@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc03-enter",
+          "sound": "SFX-draw",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC04",
+      "intensity": "normal",
+      "params": {
+        "caseCode": "STEP 02 // 脱敏",
+        "sectionTitle": "字段脱敏阻断回传",
+        "steps": [
+          "身份标识本地脱敏",
+          "切断还原关联索引",
+          "禁明文直连境外库"
+        ],
+        "accentNote": "源头脱敏降槛增效",
+        "holdSec": 1.8,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S004",
+          "startFrame": 350,
+          "endFrameExclusive": 470,
+          "scriptText": "第二步完成字段脱敏处理，切断个人身份关联与明文回传。",
+          "displayText": "二步字段脱敏",
+          "cues": [
+            {
+              "name": "sc04-enter",
+              "frame": 350,
+              "anchor": {
+                "token": 70,
+                "text": "第",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 70,
+            "text": "第",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-steps@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc04-enter",
+          "sound": "SFX-whip",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC05",
+      "intensity": "high",
+      "params": {
+        "customScene": "redline-veto-gate"
+      },
+      "shots": [
+        {
+          "shotId": "S005",
+          "startFrame": 470,
+          "endFrameExclusive": 593,
+          "scriptText": "真正的红线在这四项硬指标，任何一项缺失都会一票否决。",
+          "displayText": "四红线一票否",
+          "cues": [
+            {
+              "name": "sc05-enter",
+              "frame": 470,
+              "anchor": {
+                "token": 94,
+                "text": "真",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 94,
+            "text": "真",
+            "edge": "start"
+          }
+        }
+      ],
+      "creativeRationale": "既有 SCN-lightbox-* 配方均针对单指标卡或顺序条目列表，缺乏 2x2 硬红线闸门矩阵与朱红一票否决压章的视觉张力，因此在本剧高潮句主动启用 R3 原创 Scene 承接（AT-28）。",
+      "sfxCues": [
+        {
+          "cue": "sc05-enter",
+          "sound": "SFX-hit",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC06",
+      "intensity": "normal",
+      "params": {
+        "caseCode": "FILING-PATH",
+        "headline": "法定申报或签合同",
+        "highlightMetric": "STEP 03",
+        "subnote": "分流签清责任留档",
+        "holdSec": 1.8,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S006",
+          "startFrame": 593,
+          "endFrameExclusive": 717,
+          "scriptText": "随后按规模走法定申报或标准合同，把跨境责任签清留档。",
+          "displayText": "法定申报留档",
+          "cues": [
+            {
+              "name": "sc06-enter",
+              "frame": 593,
+              "anchor": {
+                "token": 118,
+                "text": "随",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 118,
+            "text": "随",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-dossier@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc06-enter",
+          "sound": "SFX-reveal",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    },
+    {
+      "sceneId": "SC07",
+      "intensity": "high",
+      "params": {
+        "caseCode": "STEP 04 // 审计",
+        "sectionTitle": "常态日志留痕闭环",
+        "steps": [
+          "调用日志留存三年",
+          "定期核验传输偏离",
+          "异常秒熔断可追责"
+        ],
+        "accentNote": "留痕跑得快又稳",
+        "holdSec": 1.8,
+        "exitDirection": "none"
+      },
+      "shots": [
+        {
+          "shotId": "S007",
+          "startFrame": 717,
+          "endFrameExclusive": 862,
+          "scriptText": "常态化审计日志必须留痕，才能让跨境协同既跑得快又稳得住。",
+          "displayText": "常态日志留痕",
+          "cues": [
+            {
+              "name": "sc07-enter",
+              "frame": 717,
+              "anchor": {
+                "token": 142,
+                "text": "常",
+                "edge": "start"
+              }
+            }
+          ],
+          "startAnchor": {
+            "token": 142,
+            "text": "常",
+            "edge": "start"
+          }
+        }
+      ],
+      "recipeRef": "SCN-lightbox-steps@0.1.0",
+      "sfxCues": [
+        {
+          "cue": "sc07-enter",
+          "sound": "SFX-draw",
+          "offsetFrames": 0,
+          "gainDb": -13.0
+        }
+      ]
+    }
+  ]
+}

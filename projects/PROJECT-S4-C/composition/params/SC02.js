@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"caseCode": "BOM-TRACE", "headline": "物料清单穿透追源", "highlightMetric": "CORE PART", "subnote": "顺料单追至核心料", "holdSec": 2.0, "exitDirection": "none"}});

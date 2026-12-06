@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC06': {"caseCode": "MARGIN-GATE", "headline": "名义毛利非实赚", "highlightMetric": "NEW BAR", "subnote": "排放成本才是真门槛", "holdSec": 2.0, "exitDirection": "none"}});

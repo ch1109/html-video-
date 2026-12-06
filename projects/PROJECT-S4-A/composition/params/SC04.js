@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC04': {"sectionTag": "核查费用叠加", "leftTitle": "残余毛利", "leftValue": "微利", "rightTitle": "核查申报", "rightValue": "压垮", "verdictText": "低附加值净利归零", "tiltDeg": -12, "holdSec": 2.0}});

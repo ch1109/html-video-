@@ -1,0 +1,37 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261206-212404-b667",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "missing_or_empty_sub_composition",
+      "severity": "blocking",
+      "location": "[data-composition-id] @ 0s",
+      "message": "data-composition-src references \"compositions/SC05.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "root_missing_composition_id",
+      "severity": "blocking",
+      "location": "#sc05-sc @ 0s",
+      "message": "Root composition is missing `data-composition-id`.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "timeline_id_mismatch",
+      "severity": "blocking",
+      "location": "[data-composition-id] @ 0s",
+      "message": "Timeline registered as \"SC05\" but no element has data-composition-id=\"SC05\". The runtime cannot auto-nest this timeline.",
+      "retryable": false,
+      "section": "lint"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 13257
+  },
+  "nextAction": null
+}

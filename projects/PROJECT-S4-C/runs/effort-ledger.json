@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "cohort": "s4-reuse",
+  "creativeMode": "faithful",
+  "humanMinutes": {
+    "prep": null,
+    "review": null,
+    "rework": null
+  },
+  "modelTokens": "unknown",
+  "unrelatedReruns": 0,
+  "failedRuns": 0,
+  "notes": "S4-C 跨项目复用私有库 AST-S3-BROLL-DESK 抽帧混装（2 幕 SCN-lightbox-broll）并完成 AT-08/21 单 Scene 局部修订实测：仅修改 SC07 后 v001.mp4 sha256 与 emit_timing、scene:SC01..SC06 updatedAt 原封未动（0 无关重做），v002.mp4 终检 11/11 pass。",
+  "reviewerScore": null,
+  "userApproved": false
+}

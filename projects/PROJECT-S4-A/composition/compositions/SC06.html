@@ -1,0 +1,237 @@
+<template>
+  <style>
+    /* SCN-lightbox-dossier@0.1.0：STYLE-002 暗房审片台「机密卷宗 + 朱红穿透光束 + 核心指标揭示」 */
+    #sc06-sc {
+      position: absolute;
+      inset: 0;
+    }
+    .scn-ld-root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-sans);
+      color: var(--color-ivory);
+    }
+    .scn-ld-ambient {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 200px;
+      height: 980px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(20, 25, 34, 0.72) 0%, rgba(10, 13, 18, 0) 72%);
+      pointer-events: none;
+    }
+    .scn-ld-grid {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 180px;
+      height: 1120px;
+      background-image:
+        linear-gradient(to right, rgba(200, 168, 107, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 168, 107, 0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .scn-ld-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      filter: var(--el-photo-filter);
+      pointer-events: none;
+    }
+    .scn-ld-frame {
+      position: absolute;
+      left: var(--safe-left);
+      right: var(--safe-right);
+      top: 220px;
+      background: rgba(20, 25, 34, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.34);
+      border-radius: 4px;
+      padding: 56px 52px 64px;
+      box-shadow: 0 28px 68px rgba(10, 13, 18, 0.78);
+    }
+    .scn-ld-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(200, 168, 107, 0.28);
+    }
+    .scn-ld-code {
+      font-size: var(--fs-node);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--color-brass);
+      line-height: var(--lh-tight);
+    }
+    .scn-ld-seal {
+      padding: 8px 20px;
+      border: 2px solid var(--color-crimson);
+      color: var(--color-ivory);
+      background: rgba(10, 13, 18, 0.88);
+      font-size: var(--fs-node);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: var(--lh-tight);
+    }
+    .scn-ld-headline {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+      margin-bottom: 44px;
+      word-break: break-word;
+    }
+    #sc06-scn-ld-beam {
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+      box-shadow: 0 0 22px rgba(223, 54, 40, 0.65);
+      transform-origin: 0 50%;
+      margin-bottom: 48px;
+    }
+    #sc06-scn-ld-metric {
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      color: var(--color-ivory);
+      line-height: var(--lh-tight);
+      letter-spacing: -1px;
+      padding: 20px 0 24px 28px;
+      border-left: 8px solid var(--color-crimson);
+      background: rgba(10, 13, 18, 0.72);
+      margin-bottom: 36px;
+      word-break: break-word;
+    }
+    .scn-ld-subnote {
+      font-size: var(--fs-caption);
+      font-weight: 400;
+      color: var(--color-ivorySoft);
+      line-height: var(--lh-normal);
+      word-break: break-word;
+    }
+    .scn-ld-track {
+      position: relative;
+      height: 18px;
+      margin-top: 30px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      overflow: hidden;
+    }
+    #sc06-scn-ld-scan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
+    .scn-ld-root[data-aspect="16:9"] .scn-ld-frame {
+      top: 120px;
+      left: 140px;
+      right: 140px;
+      padding: 44px 56px 48px;
+    }
+    .scn-ld-root[data-aspect="16:9"] .scn-ld-headline {
+      margin-bottom: 28px;
+    }
+    .scn-ld-root[data-aspect="16:9"] #sc06-scn-ld-beam {
+      margin-bottom: 28px;
+    }
+    .scn-ld-root[data-aspect="16:9"] #sc06-scn-ld-metric {
+      margin-bottom: 24px;
+    }
+  </style>
+  <div id="sc06-sc" data-composition-id="SC06" data-width="1080" data-height="1920">
+    <div id="sc06-scn-ld-root" class="scn-ld-root" data-aspect="9:16">
+      <div class="scn-ld-ambient"></div>
+      <div class="scn-ld-grid"></div>
+      <div id="sc06-scn-ld-card" class="scn-ld-frame">
+        <div class="scn-ld-meta-row">
+          <div id="sc06-scn-ld-code" class="scn-ld-code">OISP-851</div>
+          <div class="scn-ld-seal">INSPECT</div>
+        </div>
+        <div id="sc06-scn-ld-headline" class="scn-ld-headline">规则穿透审查</div>
+        <div id="sc06-scn-ld-beam"></div>
+        <div id="sc06-scn-ld-metric">50%</div>
+        <div id="sc06-scn-ld-subnote" class="scn-ld-subnote">核心实控与关联方穿透核验</div>
+        <div class="scn-ld-track"><div id="sc06-scn-ld-scan"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const compEl = document.getElementById("sc06-sc");
+      const root = document.getElementById("sc06-scn-ld-root");
+      const outerHost = compEl && compEl.parentElement ? compEl.parentElement.closest("[data-composition-id]") : null;
+      const cid = (outerHost && outerHost.getAttribute("data-composition-id")) || 'SC06';
+      const cw = Number((outerHost && outerHost.getAttribute("data-width")) || (compEl && compEl.getAttribute("data-width")) || 1080);
+      const ch = Number((outerHost && outerHost.getAttribute("data-height")) || (compEl && compEl.getAttribute("data-height")) || 1920);
+      if (root && cw > ch) {
+        root.setAttribute("data-aspect", "16:9");
+      }
+
+      const raw = window.RECIPE_PARAMS || {};
+      const scoped = (raw[cid] && typeof raw[cid] === "object") ? raw[cid] : raw;
+      const p = Object.assign({
+        caseCode: "OISP-851",
+        headline: "规则穿透审查",
+        highlightMetric: "50%",
+        subnote: "核心实控与关联方穿透核验",
+        holdSec: 1.6,
+        mediaAsset: "",
+        beamAngleDeg: 0,
+        exitDirection: "left"
+      }, scoped);
+
+      document.getElementById("sc06-scn-ld-code").textContent = p.caseCode;
+      document.getElementById("sc06-scn-ld-headline").textContent = p.headline;
+      document.getElementById("sc06-scn-ld-metric").textContent = p.highlightMetric;
+      document.getElementById("sc06-scn-ld-subnote").textContent = p.subnote;
+
+      if (p.mediaAsset && root) {
+        const bg = document.createElement("img");
+        bg.className = "scn-ld-backdrop";
+        bg.src = p.mediaAsset;
+        bg.alt = "";
+        root.insertBefore(bg, root.firstChild);
+      }
+
+      const card = document.getElementById("sc06-scn-ld-card");
+      const beam = document.getElementById("sc06-scn-ld-beam");
+      const head = document.getElementById("sc06-scn-ld-headline");
+      const metric = document.getElementById("sc06-scn-ld-metric");
+      const sub = document.getElementById("sc06-scn-ld-subnote");
+      const scan = document.getElementById("sc06-scn-ld-scan");
+      const hold = Math.max(1.0, Number(p.holdSec) || 1.6);
+      const tilt = Math.max(-12, Math.min(12, Number(p.beamAngleDeg) || 0));
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(card, { y: 14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+      tl.fromTo(head, { x: -18, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+      tl.fromTo(beam, { scaleX: 0.35, rotation: tilt }, { scaleX: 1, rotation: 0, duration: 0.44, ease: "power3.out" }, 0.08);
+      tl.fromTo(metric, { y: 18, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.2)" }, 0.16);
+      tl.fromTo(sub, { y: 12, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.28);
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.6, ease: "power2.inOut" }, 1.25);
+      tl.to(scan, { xPercent: 0, duration: 0.6, ease: "power2.inOut" }, 2.65);
+
+      const exitAt = 1.06 + hold;
+      if (p.exitDirection === "left") {
+        tl.to(card, { x: -1180, duration: 0.36, ease: "power2.in" }, exitAt);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['SC06'] = tl;
+      if (cid !== 'SC06') {
+        window.__timelines[cid] = tl;
+      }
+    })();
+  </script>
+</template>

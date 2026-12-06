@@ -1,0 +1,28 @@
+{
+  "tool": "assemble",
+  "status": "pass",
+  "runId": "RUN-20261206-212419-075a",
+  "artifacts": [
+    "composition/tokens.css",
+    "composition/tokens.js",
+    "composition/index.html"
+  ],
+  "issues": [
+    {
+      "code": "SAFEZONE_CONFLICT",
+      "severity": "warning",
+      "location": "S005.assetEdits[0]",
+      "message": "镜头叠加框 [0.07, 0.65, 0.86, 0.1] 与资产 AST-S3-BROLL-DESK 的 subject 保护区 [0.15, 0.25, 0.7, 0.45] 重合",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "scenes": 7,
+    "totalFrames": 931,
+    "durationSec": 31.033,
+    "directMode": false,
+    "durationMs": 71
+  },
+  "nextAction": "运行 preview / check"
+}

@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC07': {"sectionTag": "穿透核查裁决", "leftTitle": "表面转口", "leftValue": "暂省税", "rightTitle": "穿透核查", "rightValue": "加倍罚", "verdictText": "无实质制造必加倍罚回", "tiltDeg": 13, "holdSec": 2.0}});

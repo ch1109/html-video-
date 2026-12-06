@@ -1,0 +1,94 @@
+{
+  "projectId": "PROJECT-S4-B",
+  "title": "跨境数据出境四步合规自查",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "5c64a97208e4987d7e19da64c2e6af22c456cc8e29eff11d56954eedbce5c002",
+      "compositionFingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 10.6,
+        "wallSec": 11.71,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "补齐R3自定义SC05的data-composition-id属性",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T21:24:02",
+      "runId": "RUN-20261206-212402-c0a1"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:24:02",
+      "runId": "RUN-20261206-212402-7d7c"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:24:04",
+      "runId": "RUN-20261206-212404-7368"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T21:25:24",
+      "runId": "RUN-20261206-212524-8ad6",
+      "note": "补齐R3自定义SC05的data-composition-id属性"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:25:24",
+      "runId": "RUN-20261206-212524-39a2"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:25:24",
+      "runId": "RUN-20261206-212524-e2dd"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:25:38",
+      "runId": "RUN-20261206-212538-6e59"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:25:49",
+      "runId": "RUN-20261206-212549-265e"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:25:55",
+      "runId": "RUN-20261206-212555-3957"
+    }
+  ]
+}

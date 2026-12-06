@@ -1,0 +1,1 @@
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC05': {"exhibitLabel": "EXHIBIT B // 单据流核查", "fieldBadge": "单证轨迹交叉", "calloutText": "物流报关链缺一不可", "framePrefix": "assets/broll-frames-b/f-", "frameStart": 1, "frameEnd": 68, "holdSec": 2.4}});

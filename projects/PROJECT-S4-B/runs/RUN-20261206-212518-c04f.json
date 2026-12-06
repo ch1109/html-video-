@@ -1,0 +1,28 @@
+{
+  "tool": "assemble",
+  "status": "fail",
+  "runId": "RUN-20261206-212518-c04f",
+  "artifacts": [
+    "composition/tokens.css",
+    "composition/tokens.js",
+    "composition/index.html"
+  ],
+  "issues": [
+    {
+      "code": "STATE_BACKWARD",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S4-B",
+      "message": "previewed → implemented 为倒退，先 --to revising --note <原因>",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "scenes": 7,
+    "totalFrames": 862,
+    "durationSec": 28.733,
+    "directMode": false,
+    "durationMs": 25
+  },
+  "nextAction": "运行 preview / check"
+}

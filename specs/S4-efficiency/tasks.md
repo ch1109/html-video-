@@ -17,10 +17,10 @@
 - [x] 验证：11 个 S1–S4 配方 22/22 边界 `ok: true`（另 1 个并发目录 `SCN-optics-telemetry` 不在 T2 修改范围内）、`min_regression.py` 6/6 ok、`.venv/bin/pytest --tb=short` 241 passed
 
 ## T3 三条异构新业务脚本复用成片与局部修订实测（R2/R3/R5，AT-08/16/17/19/21/23/28）
-- [ ] T3.1 自主生产 `PROJECT-S4-A`（数据比例比对 · 纯配方 `faithful`，真实跑通 `totalRecipeShots > 0`）
-- [ ] T3.2 自主生产 `PROJECT-S4-B`（流程步骤清单 · 配方 + 1 镜 `R3` 主动原创 high-impact Scene，验证 AT-28）
-- [ ] T3.3 自主生产 `PROJECT-S4-C`（实拍混装 + 跨项目复用私有库 `AST-S3-BROLL-DESK`，导出 `v001.mp4`）并执行真实单 Scene 局部修订导出 `v002.mp4`（验证 `emit_timing` 与 `SC01/SC02` 缓存命中未重跑、0 无关重做）
-- [ ] 验证：3 个工程全部产出真 MP4、`contact-sheet.png`、`output.json`（无 `fail`）与 `effort-ledger.json`
+- [x] T3.1 自主生产 `PROJECT-S4-A`（数据比例比对 · 纯配方 `faithful`，真实跑通 `totalRecipeShots > 0`）
+- [x] T3.2 自主生产 `PROJECT-S4-B`（流程步骤清单 · 配方 + 1 镜 `R3` 主动原创 high-impact Scene，验证 AT-28）
+- [x] T3.3 自主生产 `PROJECT-S4-C`（实拍混装 + 跨项目复用私有库 `AST-S3-BROLL-DESK`，导出 `v001.mp4`）并执行真实单 Scene 局部修订导出 `v002.mp4`（验证 `emit_timing` 与 `SC01/SC02..SC06` 缓存命中未重跑、0 无关重做）
+- [x] 验证：3 个工程全部产出真 MP4、`contact-sheet.png`、`output.json`（0 fail，11/11 pass）与 `effort-ledger.json`
 
 ## T4 同脚本 `faithful` vs `evolve` 动态盲审对照（R4 / AT-26）
 - [ ] T4.1 复用 `S4-C` 脚本与混音制作演进候选 `PROJECT-S4-C-EVOLVE`，使用 `compare_variants.py` 与 `review_packet.py --mode compare` 生成盲序对照包（`blind-key.json` 隔离）与本地并排对比 MP4

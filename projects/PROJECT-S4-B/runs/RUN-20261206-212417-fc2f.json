@@ -1,0 +1,20 @@
+{
+  "tool": "render",
+  "status": "blocked",
+  "runId": "RUN-20261206-212417-fc2f",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "STATE_NOT_CHECKED",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S4-B",
+      "message": "当前状态 previewed，须先通过 checked 门禁",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "修复后重跑检查并推进到 checked"
+}

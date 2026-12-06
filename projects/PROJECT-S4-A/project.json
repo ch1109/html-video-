@@ -1,0 +1,77 @@
+{
+  "projectId": "PROJECT-S4-A",
+  "title": "欧盟CBAM隐含碳成本与毛利比对",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "959e857644369e5862bd686b53fb180a72effd031d6af13c36e037f0c9a02866",
+      "compositionFingerprint": "sha256:4aac240d39bd4ac4715c25b797fd203be15e217f606171cc7f2dc2575543b952",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.6,
+        "wallSec": 13.74,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T21:23:25",
+      "runId": "RUN-20261206-212325-28c7"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:23:25",
+      "runId": "RUN-20261206-212325-5fc8"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:23:27",
+      "runId": "RUN-20261206-212327-e279"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:23:40",
+      "runId": "RUN-20261206-212340-840e"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:23:54",
+      "runId": "RUN-20261206-212354-b6e0"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:24:00",
+      "runId": "RUN-20261206-212400-b597"
+    }
+  ]
+}
