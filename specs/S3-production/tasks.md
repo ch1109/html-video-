@@ -24,8 +24,8 @@
 - [x] 验证：`.venv/bin/pytest -q` 全绿；单 CLI 可无人工工作台跑通合成小样（AT-10）
 
 ## T4 故障恢复、局部修订与分类修复回归脚本（R6）
-- [ ] T4.1 新增 `scripts/s3_resilience.py`，在临时工程执行全套 6 类真实故障/修订注入（缺素材恢复 AT-07、单 Scene 修订缓存命中 AT-08/21、预算耗尽停机 AT-20、三类错误分治修复 AT-22、Pexels 异常 AT-18、生图无权限阻塞 AT-14）
-- 验证：`.venv/bin/python scripts/s3_resilience.py` 输出全项符合预期（`pass`）
+- [x] T4.1 新增 `scripts/s3_resilience.py`，在临时工程执行全套 6 类真实故障/修订注入（缺素材恢复 AT-07、单 Scene 修订缓存命中 AT-08/21、预算耗尽停机 AT-20、三类错误分治修复 AT-22、Pexels 异常 AT-18、生图无权限阻塞 AT-14）
+- [x] 验证：`.venv/bin/python scripts/s3_resilience.py` 输出全项符合预期（`pass`，6/6 通过）
 
 ## T5 暗房审片台风格资产化与参数化配方（R4）
 - [ ] T5.1 按 `director-craft.md` 与 `ADR-003` 整理候选风格包 `styles/STYLE-002/candidates/0.1.0/`（`design.md`、`tokens.json`、`tokens.evidence.json`、`tokens.css`），并通过 `compile_tokens.py lint | evidence` 与 `sync_registry.py`
