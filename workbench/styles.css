@@ -1439,3 +1439,8 @@ div.rev-warn { padding-left: 0; }
 .fb-agent-note .cmp-clamp { flex: 1; }
 /* 任务日志长行自动换行，避免横向滚动 */
 .job-log-col { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* 修订卡片：Agent 的整体说明（已知瑕疵、误报判断、需要用户决定的事） */
+.rev-notes { display: flex; gap: 8px; margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--ink-secondary); }
+.rev-notes > span:first-child { flex-shrink: 0; font-size: 10px; letter-spacing: 0.06em; color: var(--ink-tertiary, #A1A1AA); padding-top: 2px; }
+.rev-notes .cmp-clamp { flex: 1; }

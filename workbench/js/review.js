@@ -501,6 +501,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           已修复 ${fixed} / ${results.length || (rev.feedbackIds || []).length} 条
         </div>
         ${(rev.warnings || []).length ? `<ul class="rev-warn">${rev.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : ""}
+        ${rev.agentNotes && String(rev.agentNotes).trim() && String(rev.agentNotes).trim() !== "无" ? `
+          <div class="rev-notes"><span>Agent 说明</span><span class="cmp-clamp cmp-clamp--3" title="点击展开全文">${escapeHtml(rev.agentNotes)}</span></div>` : ""}
         ${(rev.outsideChanges || []).length ? `<div class="rev-warn">项目目录之外出现改动（已保留，未回滚）：<span class="mono">${rev.outsideChanges.slice(0, 6).map(escapeHtml).join("、")}</span></div>` : ""}
         <div class="rev-card-foot">
           ${rev.toVersion ? `<button class="btn btn-xs btn-primary" id="rev-compare" data-rev="${escapeHtml(rev.id)}">逐条对照确认</button>` : ""}
