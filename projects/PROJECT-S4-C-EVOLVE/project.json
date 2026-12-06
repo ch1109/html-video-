@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S4-C-EVOLVE",
   "title": "原产地穿透审查（S4-C 高工艺演进版）",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "hyperframes",
   "timingDriver": "speech",
@@ -167,6 +167,17 @@
       "status": "awaiting_review",
       "at": "2026-12-06T21:54:16",
       "runId": "RUN-20261206-215416-ff72"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T22:12:32",
+      "runId": "RUN-20261206-221232-cff5",
+      "note": "用户实播验收通过（S4-T6.2）"
     }
-  ]
+  ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "note": "S4 实播验收通过（T6.2）"
+  }
 }

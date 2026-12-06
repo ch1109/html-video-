@@ -33,6 +33,7 @@
 - 风格资产：`STYLE-002@1.0.0`（L5 正式锁定风格）；跨画幅高质感配方共 9 个（`scenes/SCN-*`）；范例库 `golden-examples/index.json`（`GEX-007`/`GEX-008` 已 `approved`）
 - 统一生产闭环（S3）：`tools/studio.py`（`init..status`、`resume`、`revise`、`--direct`）、`_cache.py`、`_budget.py`、`media_ingest.py`、`asset_acquire.py`、`assemble.py`；支持 `hyperframes` 与 `html-director` 双渲染引擎、`timingDriver: "speech" | "music"` 及多画幅
 - 踩坑补充（S3）：`_norm_output_rel` 传入相对工程路径时须 `resolve()` 对齐工程目录否则全记 `"MISSING"`（`BP-032`）；禁止非单调回跳进度条与转场交叉重影（`BP-033`）；B-roll 视窗禁止在非 `broll` 帧冻结占位与暴露内部 ID（`BP-034`）；公共标尺与舞台须保留 ≥25px 净空且 SVG 平移波形须生成冗余宽并裁剪（`BP-035`）；外部生图模型遇到 503 时可按预案降级 `procedural` 并在 `assets.json` 诚实标注。
-- S3 已验收关闭（2026-12-06，见 `system/decisions/ADR-004-s3-production.md`）：T1–T8 全部完成；`PROJECT-S3-FULL-OISP (v003)` 与 `PROJECT-S3-VISUAL-16X9 (v002)` 经独立上下文复核与用户验收批准推进 `approved`，`GEX-007`/`GEX-008` 与 `BP-032`–`BP-035` 沉淀入库。下一步待用户确认是否起草 **S4（效率与复用对照）** 规格书。
+- S3 已验收关闭（2026-12-06，见 `system/decisions/ADR-004-s3-production.md`）：T1–T8 全部完成；`PROJECT-S3-FULL-OISP (v003)` 与 `PROJECT-S3-VISUAL-16X9 (v002)` 经独立上下文复核与用户验收批准推进 `approved`，`GEX-007`/`GEX-008` 与 `BP-032`–`BP-035` 沉淀入库。
+- S4 已验收关闭（2026-12-06，见 `system/decisions/ADR-005-s4-efficiency.md`）：T0–T6.2 全部完成；`PROJECT-S4-{A,B,C,C-EVOLVE}` 与 4 个暗房配方 `SCN-lightbox-{steps,broll,dossier,balance}` 均推进 `approved`（`userApproved: true`）；三轮独立复核（`4.17–4.59`）与三轮双盲对照（`seed=42/88 -> 99` 反超）沉淀 `BP-036`–`BP-038`；`tools/assemble.py` 30fps `math.floor` 零缝隙边界与 `tools/benchmark_s4.py` 效率账本已固化。可按规推进 **S5（多风格扩展）**。
 - S1 配音：TTS 占位（用户 2026-12-05 决定）；S3 长片亦使用 `tts-preview` 占位配音（正式商业发布需替换真人配音）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）

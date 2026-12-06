@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S4-C",
   "title": "原产地规则穿透审查与实景留痕核验",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "hyperframes",
   "timingDriver": "speech",
@@ -213,6 +213,17 @@
       "status": "awaiting_review",
       "at": "2026-12-06T21:53:29",
       "runId": "RUN-20261206-215329-02e8"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T22:12:32",
+      "runId": "RUN-20261206-221232-e0c3",
+      "note": "用户实播验收通过（S4-T6.2）"
     }
-  ]
+  ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "note": "S4 实播验收通过（T6.2）"
+  }
 }

@@ -1,6 +1,6 @@
 # S4 效率与复用对照 — 任务清单（tasks.md）
 
-> 状态：**已确认推进中（2026-12-06）**｜每个阶段完成后单独 commit 并勾选｜括号内为对应需求与验收用例
+> 状态：**已完成并验收关闭（2026-12-06）**｜每个阶段完成后单独 commit 并勾选｜括号内为对应需求与验收用例
 
 ## T0 启动确认（开工门禁）
 - [x] T0.1 用户审阅 S4 计划并确认 Q1–Q4（3+1 新脚本对比队列、双基线诚实对照、`tts-preview` + `hyperframes` 配方主链路、PRD §19.3 质量一票否决门槛，2026-12-06）
@@ -31,5 +31,5 @@
 - [x] T5.3 生成 `specs/S4-efficiency/benchmark-report.md` 实测总报告并跑通全部 5 项自动化回归（`sync_registry` / `min_regression` 6/6 / `s3_resilience` 6/6 / `validate_recipes` 24/24 / `pytest` 242 passed）
 
 ## T6 用户工作台实播验收与 `ADR-005` 收口（§18 S4）
-- [ ] T6.1 向用户呈报 S4 全套成片、双盲并排对照、`benchmark-report.md` 与工作台启动入口供实播验收
-- [ ] T6.2 根据用户验收结果推进成片/新配方至 `approved`，归档 `system/decisions/ADR-005-s4-efficiency.md` 并更新 `quality/LESSONS.md`、`README.md`、`.claude/PROJECT.md`，确认进入 **S5（多风格扩展）**
+- [x] T6.1 向用户呈报 S4 全套成片、双盲并排对照、`benchmark-report.md` 与工作台启动入口供实播验收
+- [x] T6.2 根据用户验收结果推进成片/新配方至 `approved`，归档 `system/decisions/ADR-005-s4-efficiency.md` 并更新 `quality/LESSONS.md`、`README.md`、`.claude/PROJECT.md`，确认进入 **S5（多风格扩展）**

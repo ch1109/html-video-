@@ -70,7 +70,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 ## 已实测能力（S4–S5，2026-12-06）
 
-细节见 `system/decisions/ADR-005-s4-s5-reuse-and-multistyle.md`。**S4–S5 已完成工具链、可视化工作台、3 条零改源码配方复用短片、版本治理与第 2 种差异风格 `STYLE-003@0.1.0` 原生横屏实片全闭环**（目前 4 条新成片处 `awaiting_review`，待人工观看及听感确认后决策晋升与归档）。
+细节见 `system/decisions/ADR-005-s4-s5-reuse-and-multistyle.md` 与 `system/decisions/ADR-005-s4-efficiency.md`。**S4 效率与复用对照已于 T6.2 验收收口（2026-12-06）**：`PROJECT-S4-{A,B,C,C-EVOLVE}`（终版 `4.17–4.59`，`userApproved: true`）与 4 个暗房审片台配方 `SCN-lightbox-{steps,broll,dossier,balance}` 全部晋升至 `approved`，`BP-036`–`BP-038` 沉淀入库；同期工作台与 S5 第二差异风格 `STYLE-003@0.1.0` 原生横屏实片已完成闭环（其中 `PROJECT-S4-REUSE-{1,2,3}` 与 `PROJECT-S5-OPTICS-DEMO` 待人工观看及听感确认后推进晋升）。
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
