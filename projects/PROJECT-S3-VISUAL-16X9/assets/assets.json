@@ -1,0 +1,23 @@
+{
+  "assets": [
+    {
+      "id": "AST-T7-BG",
+      "provider": "procedural",
+      "path": "assets/art/bg-titanium-bench.png",
+      "sha256": "950e166b1d114c7fa6d52a6d4c688a455e7d0ae09eecb9d4b40f0aa9ec65eaa6",
+      "license": "commercial-ok",
+      "prompt": "numpy+ffmpeg 1920x1080 anisotropic brushed titanium studio bench #101318 with directional cool key light",
+      "note": "因外部生图模型 gemini-3.1-flash-image 返回 HTTP 503 UNAVAILABLE，按合规备选路径使用程序化高精纹理生成",
+      "purpose": "16:9 横屏主舞台拉丝钛银光学物理底台"
+    },
+    {
+      "id": "AST-T7-MUSIC",
+      "provider": "procedural",
+      "path": "assets/audio/music-120bpm.wav",
+      "sha256": "e2565aafa9e0c5fa6a41a0119166269fddb114fbe1ac6d9731f6286a9cba4cd7",
+      "license": "commercial-ok",
+      "prompt": "120 BPM precision escapement & harmonic pad stereo 48kHz loudnorm -16 LUFS",
+      "purpose": "全片 20.0s (600 帧) 唯一音乐节拍主驱动音轨"
+    }
+  ]
+}

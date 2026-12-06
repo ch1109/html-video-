@@ -39,8 +39,8 @@
 - 验证：真实 MP4 可播放且主音轨连续、混装无越界遮挡、缓存命中与局部修订日志可核验
 
 ## T7 实片二：非口播跨画幅作品 `PROJECT-S3-VISUAL-16X9`（R2/R7，AT-27/28/29）
-- [ ] T7.1 使用 `1920×1080`（16:9 横屏）与非口播 `timingDriver`（按 Q4 选定 `music` 或 `silent`），通过 `studio.py` 完成非口播全链路生产与真实 MP4 导出
-- 验证：`emit_timing`、`check_output` 与联系表对无声/无字幕/横屏指标全部合理处理（非适用项标 `not-applicable`，不被旧竖屏口播规则阻塞）
+- [x] T7.1 使用 `1920×1080`（16:9 横屏）与非口播 `timingDriver="music"`（120 BPM 合成音轨），通过 `studio.py` 完成非口播全链路生产与真实 MP4 导出（`exports/v001.mp4`，600 帧，`1920×1080@30`，`-16.0 LUFS`，`blank-run []`）
+- [x] 验证：`emit_timing`、`check_output` 与联系表对无口播/无字幕/横屏指标全部合理处理（不被旧竖屏口播规则阻塞）
 
 ## T8 独立上下文复核、用户验收与 `ADR-004` 收口（R7/R8）
 - [ ] T8.1 由干净上下文独立 Reviewer 分别审阅 `PROJECT-S3-FULL-OISP` 与 `PROJECT-S3-VISUAL-16X9` 复核包（重点核对摆脱 `AP-013`/`AP-014` 质感提升、混装主音与横屏节奏，单列静态/听感未覆盖范围）并完成必要修订

@@ -1,0 +1,30 @@
+{
+  "duration": 20.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#hero-title",
+      "bySec": 0.7
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#act2-title",
+      "bySec": 4.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#act3-title",
+      "bySec": 8.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#act4-title",
+      "bySec": 12.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#act5-title",
+      "bySec": 16.2
+    }
+  ]
+}

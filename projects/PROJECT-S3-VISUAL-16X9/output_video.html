@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>时序脉冲 — 16:9 精密光学机械动力学</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "NotoSansSC";
+      src: url("assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "NotoSansSC";
+      src: url("assets/fonts/NotoSansSC-Black.otf") format("opentype");
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-titanium: #101318;
+      --surface-slate: #181E27;
+      --ivory: #E6ECF4;
+      --metal-soft: #8E9AAB;
+      --tungsten: #D4AF6A;
+      --ice-blue: #4DA6FF;
+      --ice-glow: rgba(77, 166, 255, 0.32);
+      --hairline: rgba(230, 236, 244, 0.16);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #07090C;
+      font-family: "NotoSansSC", "SF Pro Display", sans-serif;
+      color: var(--ivory);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #viewport-wrap {
+      position: relative;
+      width: 1920px; height: 1080px;
+      transform-origin: center center;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
+      background: var(--bg-titanium);
+      overflow: hidden;
+    }
+
+    #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+    #bg-bench { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; pointer-events: none; }
+    #optical-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 48%, rgba(77, 166, 255, 0.06) 0%, transparent 56%, rgba(5, 7, 10, 0.72) 100%);
+      pointer-events: none; z-index: 2;
+    }
+
+    #hud-bar {
+      position: absolute; left: 96px; right: 96px; top: 52px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "SFNSMono", "Menlo", monospace;
+      font-size: 18px; letter-spacing: 0.18em; color: var(--metal-soft);
+      border-bottom: 1px solid var(--hairline); padding-bottom: 14px;
+      z-index: 20;
+    }
+    .hud-accent { color: var(--tungsten); }
+    .hud-blue { color: var(--ice-blue); }
+
+    /* 各幕容器：非当前幕彻底隐藏，消除叠字串层 */
+    .act-layer {
+      position: absolute; inset: 0;
+      z-index: 10; pointer-events: none;
+    }
+    #act-2, #act-3, #act-4, #act-5 { opacity: 0; visibility: hidden; }
+
+    .act-kicker {
+      font-family: "SFNSMono", "Menlo", monospace;
+      font-size: 20px; letter-spacing: 0.24em;
+      color: var(--tungsten); text-transform: uppercase;
+    }
+    .act-headline {
+      font-weight: 900; color: var(--ivory);
+      letter-spacing: -0.02em; line-height: 1.06;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+    .act-sub {
+      font-size: 26px; font-weight: 400; color: var(--metal-soft);
+      letter-spacing: 0.06em; margin-top: 14px;
+    }
+
+    /* Act 1：首帧即完整海报构图 */
+    #act1-svg { position: absolute; left: 820px; top: 140px; width: 960px; height: 800px; }
+    #act1-copy { position: absolute; left: 112px; top: 300px; width: 680px; }
+    #hero-title { font-size: 98px; margin-top: 18px; }
+    #act1-rule {
+      margin-top: 26px; width: 320px; height: 3px;
+      background: linear-gradient(90deg, var(--tungsten), var(--ice-blue));
+      transform-origin: 0 50%; transform: scaleX(0.35);
+    }
+
+    /* 贯穿全片记忆点 */
+    #motif-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+    #vernier-beam {
+      position: absolute; left: 96px; top: 580px; width: 1728px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--tungsten) 15%, var(--ice-blue) 50%, var(--tungsten) 85%, transparent);
+      transform-origin: 50% 50%; opacity: 0; box-shadow: 0 0 22px var(--ice-glow);
+    }
+    #vernier-needle {
+      position: absolute; left: 960px; top: 470px; width: 3px; height: 220px;
+      background: linear-gradient(180deg, transparent, var(--tungsten), var(--ivory), var(--tungsten), transparent);
+      box-shadow: 0 0 18px rgba(212, 175, 106, 0.65); opacity: 0;
+    }
+
+    /* Act 2 */
+    #act2-copy { position: absolute; left: 112px; top: 175px; }
+    #act2-title { font-size: 76px; margin-top: 14px; }
+    #ruler-stage { position: absolute; left: 96px; top: 480px; width: 1728px; height: 240px; }
+    #ruler-readout { position: absolute; right: 112px; top: 205px; text-align: right; }
+    .mono-big { font-family: "Georgia", serif; font-size: 86px; font-weight: 700; color: var(--tungsten); line-height: 1; }
+
+    /* Act 3：标签错层置于波纹轨上方，绝不压线 */
+    #act3-copy { position: absolute; left: 112px; top: 150px; }
+    #act3-title { font-size: 72px; margin-top: 12px; }
+    .rail-badge {
+      position: absolute; left: 112px; padding: 8px 20px;
+      background: rgba(24, 30, 39, 0.84); backdrop-filter: blur(12px);
+      border-left: 4px solid var(--ice-blue); border-top: 1px solid var(--hairline);
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 20px; color: var(--ivory);
+    }
+    #rail-tag-a { top: 345px; }
+    #rail-tag-b { top: 645px; border-left-color: var(--tungsten); }
+    #dual-scope-svg { position: absolute; left: 96px; top: 395px; width: 1728px; height: 480px; }
+
+    /* Act 4 */
+    #act4-reticle-svg { position: absolute; left: 560px; top: 140px; width: 800px; height: 800px; }
+    #act4-left { position: absolute; left: 112px; top: 410px; width: 460px; }
+    #act4-title { font-size: 70px; margin-top: 12px; }
+    #act4-right { position: absolute; right: 112px; top: 425px; text-align: right; }
+
+    /* Act 5 */
+    #act5-wrap {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    #act5-title { font-size: 86px; letter-spacing: 0.04em; margin-top: 18px; }
+    #act5-final-rule {
+      width: 680px; height: 2px; margin-top: 28px;
+      background: linear-gradient(90deg, transparent, var(--tungsten), var(--ice-blue), var(--tungsten), transparent);
+      transform-origin: 50% 50%; transform: scaleX(0);
+    }
+
+    #beat-footer {
+      position: absolute; left: 96px; right: 96px; bottom: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 16px; color: var(--metal-soft);
+      z-index: 20;
+    }
+    #beat-pips { display: flex; gap: 18px; align-items: center; }
+    .beat-pip { width: 10px; height: 10px; border: 1px solid var(--tungsten); transform: rotate(45deg); opacity: 0.35; }
+
+    #player-ui {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      background: rgba(16, 19, 24, 0.90); border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px); padding: 10px 18px; border-radius: 6px;
+      display: flex; align-items: center; gap: 14px; z-index: 999;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 13px;
+    }
+    #player-ui button { background: var(--surface-slate); color: var(--ivory); border: 1px solid var(--hairline); padding: 6px 12px; cursor: pointer; font-family: inherit; }
+    #player-ui input[type="range"] { width: 280px; }
+  </style>
+</head>
+<body>
+  <div id="viewport-wrap">
+    <div id="stage">
+      <img id="bg-bench" src="assets/art/bg-titanium-bench.png" alt="" />
+      <div id="optical-vignette"></div>
+
+      <div id="hud-bar">
+        <div>LAB // <span class="hud-accent">OPTICAL CHRONOMETRY</span></div>
+        <div>DRIVER: <span class="hud-blue">120 BPM MUSIC</span> · FRAME: <span id="hud-frame">000</span> / 600</div>
+      </div>
+
+      <div id="motif-layer">
+        <div id="vernier-beam"></div>
+        <div id="vernier-needle"></div>
+      </div>
+
+      <!-- ACT 1 -->
+      <div class="act-layer" id="act-1">
+        <div id="act1-copy">
+          <div class="act-kicker">ACT 01 // MECHANICAL IGNITION</div>
+          <div class="act-headline" id="hero-title">CHRONO<br />OPTICS</div>
+          <div id="act1-rule"></div>
+          <div class="act-sub">精密机械时序与光学色散校准</div>
+        </div>
+        <svg id="act1-svg" viewBox="0 0 960 800">
+          <defs>
+            <linearGradient id="prismGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E6ECF4" stop-opacity="0.24" />
+              <stop offset="50%" stop-color="#4DA6FF" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#101318" stop-opacity="0.65" />
+            </linearGradient>
+            <linearGradient id="beamIce" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0.92" />
+              <stop offset="55%" stop-color="#4DA6FF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#4DA6FF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(500,400)">
+            <g id="gear-outer">
+              <circle r="290" fill="none" stroke="rgba(230,236,244,0.16)" stroke-width="2" />
+              <circle r="245" fill="none" stroke="#D4AF6A" stroke-width="1.5" stroke-dasharray="6 18" />
+              <circle r="195" fill="none" stroke="rgba(77,166,255,0.4)" stroke-width="1" />
+            </g>
+            <g id="gear-wheel"></g>
+          </g>
+          <polygon id="prism-core" points="500,265 620,475 380,475" fill="url(#prismGrad)" stroke="#E6ECF4" stroke-opacity="0.55" stroke-width="2" />
+          <line id="prism-ray-in" x1="120" y1="400" x2="438" y2="375" stroke="#D4AF6A" stroke-width="4" stroke-dasharray="500" stroke-dashoffset="500" />
+          <line id="prism-ray-out1" x1="562" y1="375" x2="900" y2="325" stroke="url(#beamIce)" stroke-width="5" stroke-dasharray="500" stroke-dashoffset="500" />
+          <line id="prism-ray-out2" x1="572" y1="395" x2="900" y2="435" stroke="url(#beamIce)" stroke-width="3" stroke-dasharray="500" stroke-dashoffset="500" />
+        </svg>
+      </div>
+
+      <!-- ACT 2 -->
+      <div class="act-layer" id="act-2">
+        <div id="act2-copy">
+          <div class="act-kicker">ACT 02 // LINEAR CALIBRATION</div>
+          <div class="act-headline" id="act2-title">120 BPM · 线性游标校准</div>
+          <div class="act-sub">500 ms 单拍整数帧锁定 · ZERO DRIFT</div>
+        </div>
+        <div id="ruler-readout">
+          <div class="mono-big" id="ruler-ms">000 ms</div>
+          <div class="act-kicker" style="margin-top:8px;">BAR 03–04 // 15 FRAMES PER BEAT</div>
+        </div>
+        <svg id="ruler-stage" viewBox="0 0 1728 240"></svg>
+      </div>
+
+      <!-- ACT 3 -->
+      <div class="act-layer" id="act-3">
+        <div id="act3-copy">
+          <div class="act-kicker">ACT 03 // CHROMATIC BIFURCATION</div>
+          <div class="act-headline" id="act3-title">双频光学折射与相移矩阵</div>
+        </div>
+        <div class="rail-badge" id="rail-tag-a">CHANNEL A // 240° OPTICAL DISPERSION</div>
+        <div class="rail-badge" id="rail-tag-b">CHANNEL B // 120° HARMONIC CARRIER</div>
+        <svg id="dual-scope-svg" viewBox="0 0 1728 480">
+          <line x1="0" y1="110" x2="1728" y2="110" stroke="rgba(230,236,244,0.16)" stroke-width="1" />
+          <line x1="0" y1="380" x2="1728" y2="380" stroke="rgba(230,236,244,0.16)" stroke-width="1" />
+          <path id="wave-a" d="" fill="none" stroke="#4DA6FF" stroke-width="4" />
+          <path id="wave-b" d="" fill="none" stroke="#D4AF6A" stroke-width="4" />
+        </svg>
+      </div>
+
+      <!-- ACT 4 -->
+      <div class="act-layer" id="act-4">
+        <svg id="act4-reticle-svg" viewBox="0 0 800 800">
+          <g transform="translate(400,400)">
+            <circle id="res-ring-1" r="145" fill="none" stroke="#D4AF6A" stroke-width="2.5" />
+            <circle id="res-ring-2" r="225" fill="none" stroke="#4DA6FF" stroke-width="2.5" stroke-dasharray="18 12" />
+            <circle id="res-ring-3" r="305" fill="none" stroke="rgba(230,236,244,0.28)" stroke-width="1.5" />
+            <circle id="pulse-shock" r="95" fill="none" stroke="#4DA6FF" stroke-width="5" opacity="0" />
+            <polygon points="0,-130 112,70 -112,70" fill="rgba(77,166,255,0.10)" stroke="#E6ECF4" stroke-width="2" stroke-opacity="0.78" />
+          </g>
+        </svg>
+        <div id="act4-left">
+          <div class="act-kicker">ACT 04 // PHASE RESONANCE</div>
+          <div class="act-headline" id="act4-title">LOCKED<br />IN PHASE</div>
+          <div class="act-sub">高频律动合拢归心</div>
+        </div>
+        <div id="act4-right">
+          <div class="mono-big" style="color:var(--ice-blue);">0.00 ms</div>
+          <div class="act-kicker" style="margin-top:8px;">PHASE RESIDUAL ERROR</div>
+        </div>
+      </div>
+
+      <!-- ACT 5 -->
+      <div class="act-layer" id="act-5">
+        <div id="act5-wrap">
+          <div class="act-kicker">PRECISION CHRONOMETRY // 16:9 ENDLOCK</div>
+          <div class="act-headline" id="act5-title">PRECISION IN MOTION</div>
+          <div id="act5-final-rule"></div>
+          <div class="act-sub" id="act5-sub" style="margin-top:24px; opacity:0;">AI VIDEO STUDIO · NON-SPEECH MUSIC DRIVER VALIDATED</div>
+        </div>
+      </div>
+
+      <div id="beat-footer">
+        <div>SYNC // 1920×1080 @ 30FPS</div>
+        <div id="beat-pips">
+          <div class="beat-pip" id="pip-0"></div>
+          <div class="beat-pip" id="pip-1"></div>
+          <div class="beat-pip" id="pip-2"></div>
+          <div class="beat-pip" id="pip-3"></div>
+        </div>
+        <div id="hud-time">00:00.00 / 00:20.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="player-ui">
+    <button id="btn-play">播放 / 暂停</button>
+    <button id="btn-replay">重播</button>
+    <input id="scrubber" type="range" min="0" max="20" step="0.0333" value="0" />
+    <span id="ui-time">00:00.00</span>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 20.0;
+      const FPS = 30;
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      function fitViewport() {
+        const isExport = new URLSearchParams(location.search).get("export") === "1";
+        const scale = isExport ? 1 : Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        document.getElementById("viewport-wrap").style.transform = `scale(${scale})`;
+        if (isExport) document.getElementById("player-ui").style.display = "none";
+      }
+      window.addEventListener("resize", fitViewport);
+      fitViewport();
+
+      // 原点归零在 (0,0) 的擒纵轮齿，确保绕自身几何中心严丝合缝转动
+      const wheel = document.getElementById("gear-wheel");
+      for (let i = 0; i < 24; i++) {
+        const ang = (i * 15) * Math.PI / 180;
+        const x1 = Math.cos(ang) * 145, y1 = Math.sin(ang) * 145;
+        const x2 = Math.cos(ang + 0.04) * 176, y2 = Math.sin(ang + 0.04) * 176;
+        const line = document.createElementNS(SVG_NS, "line");
+        line.setAttribute("x1", x1.toFixed(1)); line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1)); line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", i % 6 === 0 ? "#4DA6FF" : "#D4AF6A");
+        line.setAttribute("stroke-width", i % 6 === 0 ? "4" : "2");
+        wheel.appendChild(line);
+      }
+
+      const ruler = document.getElementById("ruler-stage");
+      for (let k = 0; k <= 80; k++) {
+        const x = (k / 80) * 1728;
+        const major = k % 10 === 0, mid = k % 5 === 0;
+        const h = major ? 72 : (mid ? 42 : 20);
+        const tick = document.createElementNS(SVG_NS, "line");
+        tick.setAttribute("x1", x.toFixed(1)); tick.setAttribute("y1", "110");
+        tick.setAttribute("x2", x.toFixed(1)); tick.setAttribute("y2", String(110 - h));
+        tick.setAttribute("stroke", major ? "#D4AF6A" : "rgba(230,236,244,0.38)");
+        tick.setAttribute("stroke-width", major ? "3" : "1.5");
+        ruler.appendChild(tick);
+      }
+
+      function wavePath(amp, freq, phase, baseY) {
+        const pts = [];
+        for (let x = 0; x <= 1728; x += 24) {
+          const y = baseY + Math.sin((x / 1728) * Math.PI * freq + phase) * amp;
+          pts.push(`${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`);
+        }
+        return pts.join(" ");
+      }
+      document.getElementById("wave-a").setAttribute("d", wavePath(38, 8, 0, 110));
+      document.getElementById("wave-b").setAttribute("d", wavePath(32, 6, 1.4, 380));
+
+      const master = gsap.timeline({ paused: true });
+
+      // Act 1 (0 - 4s): 首帧海报定场 + 拍点推进
+      master
+        .to("#act1-rule", { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.1)
+        .to("#gear-outer", { rotation: 22, svgOrigin: "0 0", duration: 1.8, ease: "power2.out" }, 0.0)
+        .to("#prism-ray-in", { strokeDashoffset: 0, duration: 0.45, ease: "power4.out" }, 0.5)
+        .to("#prism-ray-out1", { strokeDashoffset: 0, duration: 0.42, ease: "expo.out" }, 1.0)
+        .to("#prism-ray-out2", { strokeDashoffset: 0, duration: 0.42, ease: "expo.out" }, 1.08)
+        .to("#gear-wheel", { rotation: 15, svgOrigin: "0 0", duration: 0.16, ease: "power4.out" }, 2.0)
+        .to("#gear-wheel", { rotation: 30, svgOrigin: "0 0", duration: 0.16, ease: "power4.out" }, 2.5)
+        .to("#gear-wheel", { rotation: 45, svgOrigin: "0 0", duration: 0.16, ease: "power4.out" }, 3.0)
+        .to("#gear-wheel", { rotation: 60, svgOrigin: "0 0", duration: 0.16, ease: "power4.out" }, 3.5)
+        .to("#vernier-beam", { opacity: 1, duration: 0.35, ease: "power3.out" }, 3.55);
+
+      // Act 1 -> Act 2 (4.0s)
+      master
+        .set("#act-2", { visibility: "visible" }, 3.9)
+        .to("#act-1", { opacity: 0, y: -24, duration: 0.35, ease: "power2.inOut" }, 3.85)
+        .set("#act-1", { visibility: "hidden" }, 4.25)
+        .to("#act-2", { opacity: 1, duration: 0.35, ease: "power3.out" }, 4.0)
+        .to("#vernier-needle", { opacity: 1, duration: 0.2 }, 4.0)
+        .fromTo("#vernier-needle", { x: -720 }, { x: 720, duration: 3.5, ease: "power2.inOut" }, 4.1);
+
+      // Act 2 -> Act 3 (8.0s)
+      master
+        .set("#act-3", { visibility: "visible" }, 7.9)
+        .to("#act-2", { opacity: 0, x: -30, duration: 0.35, ease: "power2.inOut" }, 7.8)
+        .set("#act-2", { visibility: "hidden" }, 8.2)
+        .to("#vernier-needle", { opacity: 0, duration: 0.2 }, 7.8)
+        .to("#vernier-beam", { opacity: 0.35, top: 640, duration: 0.35 }, 7.95)
+        .to("#act-3", { opacity: 1, duration: 0.38, ease: "power3.out" }, 8.0)
+        .to("#wave-a", { x: -160, duration: 3.4, ease: "none" }, 8.2)
+        .to("#wave-b", { x: 140, duration: 3.4, ease: "none" }, 8.2);
+
+      // Act 3 -> Act 4 (12.0s)
+      master
+        .set("#act-4", { visibility: "visible" }, 11.9)
+        .to("#act-3", { opacity: 0, duration: 0.32, ease: "power2.in" }, 11.75)
+        .set("#act-3", { visibility: "hidden" }, 12.15)
+        .to("#vernier-beam", { top: 540, scaleX: 0.45, opacity: 0.9, duration: 0.32, ease: "power4.in" }, 11.8)
+        .to("#act-4", { opacity: 1, duration: 0.3, ease: "power3.out" }, 11.95)
+        .fromTo("#stage", { x: 0 }, { x: 4, duration: 0.04, yoyo: true, repeat: 3, clearProps: "x" }, 12.0)
+        .to("#res-ring-2", { rotation: 180, svgOrigin: "0 0", duration: 3.6, ease: "power1.inOut" }, 12.0)
+        .to("#res-ring-1", { scale: 1.06, svgOrigin: "0 0", yoyo: true, repeat: 7, duration: 0.25, ease: "power2.out" }, 12.0);
+
+      [12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5].forEach((bt) => {
+        master.fromTo("#pulse-shock", { attr: { r: 95 }, opacity: 0.9 }, { attr: { r: 340 }, opacity: 0, duration: 0.42, ease: "power2.out" }, bt);
+      });
+
+      // Act 4 -> Act 5 (16.0 - 20.0s)
+      master
+        .set("#act-5", { visibility: "visible" }, 15.9)
+        .to("#act-4", { opacity: 0, scale: 0.96, duration: 0.42, ease: "power2.inOut" }, 15.8)
+        .set("#act-4", { visibility: "hidden" }, 16.25)
+        .to("#vernier-beam", { opacity: 0, duration: 0.3 }, 15.8)
+        .to("#act-5", { opacity: 1, duration: 0.45, ease: "power3.out" }, 16.05)
+        .to("#act5-final-rule", { scaleX: 1, duration: 0.75, ease: "power3.out" }, 16.4)
+        .to("#act5-sub", { opacity: 1, duration: 0.55, ease: "power2.out" }, 17.2)
+        .to("#act5-wrap", { y: 0, duration: 2.0 }, 18.0);
+
+      const msSamples = ["000 ms", "500 ms", "1000 ms", "1500 ms", "2000 ms", "2500 ms", "3000 ms", "3500 ms"];
+      function updateIndicators(sec) {
+        const clamped = Math.max(0, Math.min(DURATION, sec));
+        const frame = Math.min(600, Math.round(clamped * FPS));
+        document.getElementById("hud-frame").textContent = String(frame).padStart(3, "0");
+        const mm = String(Math.floor(clamped / 60)).padStart(2, "0");
+        const ss = (clamped % 60).toFixed(2).padStart(5, "0");
+        document.getElementById("hud-time").textContent = `${mm}:${ss} / 00:20.00`;
+        document.getElementById("ui-time").textContent = `${mm}:${ss}`;
+        document.getElementById("scrubber").value = String(clamped);
+
+        const beatInBar = Math.floor(clamped / 0.5) % 4;
+        for (let b = 0; b < 4; b++) {
+          const el = document.getElementById(`pip-${b}`);
+          const active = b === beatInBar;
+          el.style.opacity = active ? "1" : "0.28";
+          el.style.background = active ? "#4DA6FF" : "transparent";
+        }
+        if (clamped >= 4.0 && clamped < 8.0) {
+          const idx = Math.min(7, Math.floor((clamped - 4.0) / 0.5));
+          document.getElementById("ruler-ms").textContent = msSamples[idx];
+        }
+      }
+
+      window.seekTo = function (sec) {
+        master.time(Math.max(0, Math.min(DURATION, sec)), false);
+        updateIndicators(sec);
+      };
+
+      let playing = false, curT = 0, lastTs = 0;
+      function tick(ts) {
+        if (!playing) return;
+        curT += (ts - lastTs) / 1000; lastTs = ts;
+        if (curT >= DURATION) { curT = DURATION; playing = false; }
+        window.seekTo(curT);
+        if (playing) requestAnimationFrame(tick);
+      }
+      document.getElementById("btn-play").onclick = () => { playing = !playing; if (playing) { lastTs = performance.now(); requestAnimationFrame(tick); } };
+      document.getElementById("btn-replay").onclick = () => { curT = 0; playing = true; lastTs = performance.now(); window.seekTo(0); requestAnimationFrame(tick); };
+      document.getElementById("scrubber").oninput = (e) => { playing = false; curT = Number(e.target.value); window.seekTo(curT); };
+
+      const bgImg = document.getElementById("bg-bench");
+      Promise.all([document.fonts.ready, bgImg.decode().catch(() => {})]).then(() => {
+        window.seekTo(0);
+        window.__ready = true;
+      });
+    })();
+  </script>
+</body>
+</html>

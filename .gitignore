@@ -58,3 +58,10 @@ projects/PROJECT-M*-DIRECTOR/previews/v00*-check/
 projects/PROJECT-M*-DIRECTOR/previews/v00*-fix/
 projects/PROJECT-M*-DIRECTOR/compare/local/
 projects/PROJECT-M*-DIRECTOR/assets/vendor/
+
+# S3 生产项目：可重建 vendor、快照、抽帧核查、混装帧序列与复核包
+projects/PROJECT-S3-*/previews/v00*-check/
+projects/PROJECT-S3-*/assets/vendor/
+projects/PROJECT-S3-*/assets/broll-frames/
+projects/PROJECT-S3-*/checks/snapshots/
+projects/PROJECT-S3-*/checks/review-packet-*/

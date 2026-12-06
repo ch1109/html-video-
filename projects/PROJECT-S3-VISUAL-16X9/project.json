@@ -1,0 +1,80 @@
+{
+  "projectId": "PROJECT-S3-VISUAL-16X9",
+  "title": "时序脉冲：16:9 精密光学机械动力学",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "html-director",
+  "timingDriver": "music",
+  "directMode": false,
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4",
+    "frames": 600
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "c2ec503acccdb3511c7bdd57a1ce4273b40b3a58b1b05aea5dc135069bb36685",
+      "compositionFingerprint": "sha256:a874fe7b9518086ef69f2af5bff51342ba9e95fab80e9551c33682473d935d8a",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v001.mp4 --width 1920 --height 1080 --fps 30 --duration 20.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 216.29,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "S3-T7 16:9 横屏 120 BPM 音乐脉冲短片",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "checksExpect": {
+    "bgLuma": 16
+  },
+  "audio": {
+    "mix": "assets/audio/music-120bpm.wav",
+    "kind": "procedural-music",
+    "bpm": 120
+  },
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T16:26:59",
+      "runId": "RUN-20261206-162659-1d06"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T16:30:32",
+      "runId": "RUN-20261206-163032-8465"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T16:30:32",
+      "runId": "RUN-20261206-163032-b647"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T16:34:08",
+      "runId": "RUN-20261206-163408-8a1c"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T16:34:15",
+      "runId": "RUN-20261206-163415-1c7c"
+    }
+  ]
+}

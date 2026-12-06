@@ -1,0 +1,121 @@
+{
+  "fps": 30,
+  "timingDriver": "music",
+  "bpm": 120,
+  "beats": [
+    {"frame": 0, "kind": "bar", "bar": 1, "beat": 1},
+    {"frame": 15, "kind": "beat", "bar": 1, "beat": 2},
+    {"frame": 30, "kind": "beat", "bar": 1, "beat": 3},
+    {"frame": 45, "kind": "beat", "bar": 1, "beat": 4},
+    {"frame": 60, "kind": "bar", "bar": 2, "beat": 1},
+    {"frame": 120, "kind": "bar", "bar": 3, "beat": 1},
+    {"frame": 180, "kind": "bar", "bar": 4, "beat": 1},
+    {"frame": 240, "kind": "bar", "bar": 5, "beat": 1},
+    {"frame": 300, "kind": "bar", "bar": 6, "beat": 1},
+    {"frame": 360, "kind": "bar", "bar": 7, "beat": 1},
+    {"frame": 420, "kind": "bar", "bar": 8, "beat": 1},
+    {"frame": 480, "kind": "bar", "bar": 9, "beat": 1},
+    {"frame": 540, "kind": "bar", "bar": 10, "beat": 1}
+  ],
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "序幕 · 基准唤醒",
+      "intensity": "high",
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 120,
+          "cues": [
+            {
+              "name": "wake-title",
+              "frame": 15,
+              "verify": [{"kind": "holdsFor", "selector": "#hero-title", "minSec": 1.5, "untilFrame": 120}]
+            },
+            {"name": "prism-lock", "frame": 60}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "一幕 · 横向标尺校准",
+      "intensity": "medium",
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 120,
+          "endFrameExclusive": 240,
+          "cues": [
+            {
+              "name": "vernier-expand",
+              "frame": 120,
+              "verify": [{"kind": "holdsFor", "selector": "#act2-title", "minSec": 1.5, "untilFrame": 240}]
+            },
+            {"name": "beat-step-1", "frame": 180}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "title": "二幕 · 双频光路折分",
+      "intensity": "high",
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 240,
+          "endFrameExclusive": 360,
+          "cues": [
+            {
+              "name": "dual-split",
+              "frame": 240,
+              "verify": [{"kind": "holdsFor", "selector": "#act3-title", "minSec": 1.5, "untilFrame": 360}]
+            },
+            {"name": "phase-shift", "frame": 300}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC04",
+      "title": "三幕 · 120 BPM 锁相共振",
+      "intensity": "high",
+      "shots": [
+        {
+          "shotId": "S004",
+          "startFrame": 360,
+          "endFrameExclusive": 480,
+          "cues": [
+            {
+              "name": "resonance-lock",
+              "frame": 360,
+              "verify": [{"kind": "holdsFor", "selector": "#act4-title", "minSec": 1.5, "untilFrame": 480}]
+            },
+            {"name": "peak-pulse", "frame": 420}
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC05",
+      "title": "尾声 · 微距定格校准",
+      "intensity": "medium",
+      "shots": [
+        {
+          "shotId": "S005",
+          "startFrame": 480,
+          "endFrameExclusive": 600,
+          "cues": [
+            {
+              "name": "final-crosshair",
+              "frame": 480,
+              "verify": [{"kind": "holdsFor", "selector": "#act5-title", "minSec": 1.8, "untilFrame": 600}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

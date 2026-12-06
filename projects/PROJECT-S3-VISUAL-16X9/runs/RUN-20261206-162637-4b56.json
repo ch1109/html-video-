@@ -1,0 +1,18 @@
+{
+  "tool": "studio.init",
+  "status": "pass",
+  "runId": "RUN-20261206-162637-4b56",
+  "artifacts": [
+    "project.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "projectId": "PROJECT-S3-VISUAL-16X9",
+    "engine": "html-director",
+    "timingDriver": "music",
+    "directMode": false,
+    "durationMs": 1
+  },
+  "nextAction": "准备输入与 plan/storyboard.json 后执行 studio.py plan"
+}
