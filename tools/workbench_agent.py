@@ -29,7 +29,8 @@ CLAUDE_BIN_ENV = "WORKBENCH_CLAUDE_BIN"
 DEFAULT_BUDGET_USD = 5.0
 MAX_BUDGET_USD = 50.0
 PY = ".venv/bin/python"
-STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "check", "render")
+# revise：渲染后需再次修改时回到 revising 并失效相关缓存（只写本项目），否则 Agent 无法二次渲染迭代
+STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "check", "render", "revise")
 MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-\[\]]{0,63}$")
 REV_RE = re.compile(r"^REV-(\d{3,})$")
 OUTCOMES = frozenset({"fixed", "not_fixed"})
@@ -190,7 +191,7 @@ def build_prompt(
         "## 工具权限（照此使用，否则会白白被拒）",
         "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
-        f"{{status|plan|assemble|check|render}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        f"{{status|plan|assemble|check|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试，不要因此放弃修改或渲染。",
         "",
         f"## 待处理批注（基于成片 {from_version or '（暂无导出）'}）",
@@ -208,7 +209,10 @@ def build_prompt(
             f"4. 运行 `{PY} tools/workbench_frames.py --project {proj} --times {times}"
             + (f" --compare {from_version}" if from_version else "")
             + f" --around 6 --tag {revision_id}` 抽取对照帧（上排旧版、下排新版），用 Read 逐张看图，"
-            "确认问题确实解决、没有引入新问题；没解决就继续改，再重新 check / render。",
+            "确认问题确实解决、没有引入新问题。",
+            f"5. 没解决或引入了新问题就继续改：render 后项目处于 awaiting_review，**先运行** `{PY} tools/studio.py revise --project {proj} "
+            f"--kind scene_text --scene <SCxx> --reason \"{revision_id} 自查迭代：<原因>\"`（不加 --execute）回到修订状态，"
+            "再改、check、render、抽帧；直到满意或判断无法在本项目内解决。不要带着自己已发现的缺陷交付。",
         ]
     else:
         out += ["3. 本次**不要**运行 render；只完成修改与 check，报告中 checkedFrames 留空。"]

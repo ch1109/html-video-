@@ -93,6 +93,8 @@ def test_command_whitelist_and_no_dangerous_flags():
     assert all(not t.startswith("Bash(ffmpeg") for t in tools)
     assert not any("promote-style" in t or " init" in t for t in tools)
     assert f"Bash(.venv/bin/python tools/studio.py render --project projects/{PID}:*)" in tools
+    assert f"Bash(.venv/bin/python tools/studio.py revise --project projects/{PID}:*)" in tools  # 二次渲染迭代
+    assert not any("project_state.py" in t for t in tools)
     resumed = wa.build_command("/bin/claude", "p", PID, session_id="sid", resume=True)
     assert resumed[resumed.index("--resume") + 1] == "sid" and "--session-id" not in resumed
 
@@ -114,6 +116,12 @@ def test_default_model_is_passed_when_unspecified(ws, monkeypatch, tmp_path):
     _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
     argv = json.loads(ws["argv"].read_text(encoding="utf-8"))
     assert argv[argv.index("--model") + 1] == "sonnet"
+
+
+def test_prompt_explains_tool_rules_and_iteration():
+    p = wa.build_prompt(PID, [{"id": "FB-001", "timeSec": 1, "comment": "x"}], "REV-001", from_version="v001", auto_render=True)
+    assert "只用 Read / Glob / Grep" in p and "不代表 Bash 不可用" in p
+    assert f"tools/studio.py revise --project projects/{PID}" in p and "不要带着自己已发现的缺陷交付" in p
 
 
 def test_prompt_lists_items_bounds_and_report_path():
