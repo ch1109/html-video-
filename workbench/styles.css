@@ -1183,3 +1183,239 @@ html, body {
   border-radius: 3px;
 }
 
+
+/* ================================================================
+   S6-W1 Agent 修订闭环：状态徽标 · 修订卡片 · 逐条对照条 · 待确认入口
+   ================================================================ */
+:root {
+  --status-progress: #B45309;
+  --tint-crimson: rgba(201, 59, 43, 0.08);
+  --tint-amber: rgba(180, 83, 9, 0.09);
+  --tint-green: rgba(21, 128, 61, 0.08);
+}
+
+@keyframes wb-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.72); }
+}
+@keyframes wb-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.status-dot.is-pulsing { animation: wb-pulse 1.4s ease-in-out infinite; }
+
+/* 批注状态徽标 */
+.fb-status {
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+.fb-st-open { color: var(--ink-secondary); background: var(--bg-sidebar); }
+.fb-st-progress { color: var(--status-progress); background: var(--tint-amber); }
+.fb-st-progress::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  vertical-align: 1px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: wb-pulse 1.4s ease-in-out infinite;
+}
+.fb-st-fixed { color: #fff; background: var(--accent-crimson); }
+.fb-st-verified { color: var(--status-pass); background: var(--tint-green); }
+.fb-st-reopened { color: var(--accent-crimson); border-color: rgba(201, 59, 43, 0.4); background: transparent; }
+.fb-st-ignored { color: var(--ink-muted); background: transparent; border-color: var(--line-hair); }
+
+.fb-card { transition: border-color 0.2s, background 0.2s; }
+.fb-card--fixed { border-color: rgba(201, 59, 43, 0.35); background: var(--bg-surface); box-shadow: inset 3px 0 0 var(--accent-crimson); }
+.fb-card--in_progress { border-style: dashed; border-color: rgba(180, 83, 9, 0.45); }
+.fb-card--verified, .fb-card--ignored { opacity: 0.6; }
+.fb-card--verified:hover, .fb-card--ignored:hover { opacity: 1; }
+
+.fb-check { width: 14px; height: 14px; margin: 0; accent-color: var(--accent-crimson); cursor: pointer; }
+.fb-trail { font-size: 11px; color: var(--ink-muted); margin: -4px 0 6px; }
+.fb-agent-note {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+.fb-agent-note > span {
+  flex-shrink: 0;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+.fb-agent-note--user { border-color: rgba(201, 59, 43, 0.25); }
+.fb-agent-note--user > span { color: var(--accent-crimson); }
+.fb-locked { font-size: 11px; color: var(--status-progress); }
+
+.agent-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.agent-actions .btn-crimson { flex: 1; }
+.agent-actions .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.agent-hint { font-size: 11px; color: var(--ink-muted); margin: -2px 0 10px; }
+
+/* 修订卡片 */
+.rev-card {
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  animation: wb-rise 0.28s ease-out both;
+}
+.rev-card--running { background: var(--tint-amber); border-color: rgba(180, 83, 9, 0.28); }
+.rev-card--ok { box-shadow: inset 3px 0 0 var(--status-pass); }
+.rev-card--warn { box-shadow: inset 3px 0 0 var(--status-warn); }
+.rev-card--bad { box-shadow: inset 3px 0 0 var(--status-fail); }
+.rev-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.rev-card-meta { font-size: 11px; color: var(--ink-muted); }
+.rev-card-body { font-size: 12px; color: var(--ink-secondary); margin-top: 4px; }
+.rev-card-foot { display: flex; gap: 6px; margin-top: 10px; }
+.rev-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--status-progress);
+  margin-right: 8px;
+  display: inline-block;
+  animation: wb-pulse 1.4s ease-in-out infinite;
+}
+.rev-card--running .rev-card-head { justify-content: flex-start; }
+.rev-warn { margin: 8px 0 0; padding-left: 16px; font-size: 11px; color: var(--status-warn); }
+div.rev-warn { padding-left: 0; }
+
+/* 并排对照：批注跳转条（暗箱内） */
+.cmp-bar {
+  background: var(--bg-stage-panel);
+  border-top: 1px solid var(--line-on-dark);
+  color: var(--ink-on-dark);
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cmp-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.cmp-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-on-dark);
+  background: transparent;
+  color: #A1A1AA;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cmp-chip:hover { color: var(--ink-on-dark); border-color: rgba(255, 255, 255, 0.3); }
+.cmp-chip.is-active { background: var(--ink-on-dark); color: var(--bg-stage); border-color: var(--ink-on-dark); }
+.cmp-chip--fixed::before,
+.cmp-chip--verified::before,
+.cmp-chip--reopened::before,
+.cmp-chip--open::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-crimson);
+}
+.cmp-chip--verified::before { background: #22C55E; }
+.cmp-chip--reopened::before, .cmp-chip--open::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent-crimson); }
+.cmp-exit {
+  margin-left: auto;
+  font-size: 11px;
+  background: none;
+  border: 0;
+  color: #71717A;
+  cursor: pointer;
+}
+.cmp-exit:hover { color: var(--ink-on-dark); }
+.cmp-detail { display: flex; gap: 14px; align-items: flex-end; justify-content: space-between; }
+.cmp-detail-text { font-size: 12.5px; line-height: 1.6; color: #D4D4D8; min-width: 0; }
+.cmp-detail-text > div { display: flex; gap: 8px; }
+.cmp-k { flex-shrink: 0; font-size: 10px; letter-spacing: 0.06em; color: #71717A; padding-top: 3px; width: 36px; }
+.cmp-detail-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.cmp-detail-actions .fb-st-open,
+.cmp-detail-actions .fb-st-ignored { background: rgba(255, 255, 255, 0.08); color: #A1A1AA; border-color: transparent; }
+.cmp-detail-actions .fb-st-verified { background: rgba(34, 197, 94, 0.14); color: #4ADE80; }
+.cmp-detail-actions .btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+/* Agent 弹窗 */
+.agent-modal { display: flex; flex-direction: column; gap: 14px; }
+.agent-lead { margin: 0; font-size: 13px; color: var(--ink-secondary); line-height: 1.7; }
+.agent-items {
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  max-height: 180px;
+  overflow-y: auto;
+}
+.agent-item { display: flex; gap: 12px; padding: 8px 12px; font-size: 12.5px; border-bottom: 1px solid var(--line-hair); }
+.agent-item:last-child { border-bottom: 0; }
+.agent-item .mono { flex-shrink: 0; color: var(--accent-crimson); font-size: 11.5px; padding-top: 1px; }
+.agent-check { display: flex; align-items: center; gap: 6px; font-size: 13px; height: 36px; cursor: pointer; }
+.agent-check input { accent-color: var(--accent-crimson); }
+.agent-guard {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sidebar);
+}
+.agent-foot { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* 总览页：待你确认 */
+.inbox-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(100deg, rgba(201, 59, 43, 0.09), rgba(201, 59, 43, 0.02) 55%, transparent),
+    var(--bg-surface);
+  border: 1px solid rgba(201, 59, 43, 0.22);
+  animation: wb-rise 0.3s ease-out both;
+}
+.inbox-lead { display: flex; align-items: center; gap: 12px; }
+.inbox-count { font-size: 30px; font-weight: 700; line-height: 1; color: var(--accent-crimson); }
+.inbox-title { font-size: 14px; font-weight: 600; }
+.inbox-sub { font-size: 12px; color: var(--ink-muted); }
+.inbox-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.inbox-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.inbox-chip:hover { border-color: var(--accent-crimson); transform: translateX(2px); }
+.inbox-chip strong { color: var(--accent-crimson); }
+
+.job-cancel { padding: 1px 7px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot.is-pulsing, .fb-st-progress::before, .rev-pulse, .rev-card, .inbox-strip { animation: none; }
+}

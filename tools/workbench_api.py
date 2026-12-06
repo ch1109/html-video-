@@ -296,7 +296,8 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
         exports = _collect_exports(root, d, cfg)
         previews = _collect_previews(root, d)
         feedback = list_feedback(root, d.name)
-        open_fb = sum(1 for f in feedback if f.get("status", "open") == "open")
+        open_fb = sum(1 for f in feedback if f.get("status", "open") in workbench_feedback.PENDING)
+        fixed_fb = sum(1 for f in feedback if f.get("status") == "fixed")
 
         thumb_url = previews[-1]["url"] if previews else None
         latest_exp = exports[-1] if exports else None
@@ -305,7 +306,7 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
         has_sb = (d / "plan" / "storyboard.json").is_file()
 
         rows.append({
-            "projectId": cfg.get("projectId") or d.name,
+            "projectId": d.name,  # 目录名是接口寻址的唯一依据（复制项目时 project.json 里的旧 ID 不可信）
             "title": cfg.get("title") or d.name,
             "status": cfg.get("status") or "created",
             "engine": cfg.get("engine") or "hyperframes",
@@ -322,6 +323,7 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
             "hasComposition": has_comp,
             "hasStoryboard": has_sb,
             "openFeedbackCount": open_fb,
+            "fixedFeedbackCount": fixed_fb,
             "mtime": d.stat().st_mtime,
         })
     rows.sort(key=lambda r: (-float(r["mtime"]), r["projectId"]))
@@ -402,6 +404,8 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "audioInput": audio_info,
         "budget": budget,
         "feedback": feedback,
+        "revisions": workbench_agent.list_revisions(proj_dir),
+        "agentRevisable": (proj_dir / "project.json").is_file() and (pj or {}).get("status") != "approved",
         "agentPrompt": build_agent_prompt(pid, feedback),
         "stylePackMd": style_pack_md,
     }

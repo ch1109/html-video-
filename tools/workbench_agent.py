@@ -530,7 +530,7 @@ class RevisionRun:
                 elif failed:
                     reason = f"任务失败（{tr.result_subtype or f'退出码 {rc}'}）"
                 elif r and r["outcome"] == "not_fixed":
-                    reason = "Agent 未能修好：" + (r["summary"] or "未说明原因")
+                    reason = "未能修好：" + (r["summary"] or "未说明原因")
                 elif not r:
                     reason = "Agent 没有提交这条批注的结果"
                 else:

@@ -28,9 +28,39 @@ export function createJobController(ctx) {
 
   function statusDotClass(status) {
     if (status === "done") return "dot-pass";
-    if (status === "failed") return "dot-fail";
-    if (status === "running") return "dot-warn";
+    if (status === "failed" || status === "needs-attention") return "dot-fail";
+    if (status === "running") return "dot-warn is-pulsing";
+    if (status === "done-with-warnings") return "dot-warn";
     return "";
+  }
+
+  const STATUS_LABEL = {
+    running: "运行中", done: "完成", "done-with-warnings": "完成·有提醒", "needs-attention": "需留意",
+    failed: "失败", cancelled: "已取消", interrupted: "已中断",
+  };
+
+  function jobLabel(j) {
+    if (j.action === "agent_revise") return `Agent 修订 ${j.revisionId || ""}`.trim();
+    return j.action;
+  }
+
+  // 标签页标题提示：任务在后台结束时提醒，回到页面后恢复
+  const baseTitle = document.title;
+  window.addEventListener("focus", () => { document.title = baseTitle; });
+
+  function announce(j) {
+    const label = `${jobLabel(j)} · ${STATUS_LABEL[j.status] || j.status}`;
+    const extra = j.toVersion ? `，新版本 ${j.toVersion}` : "";
+    if (!document.hasFocus()) document.title = `● ${label} · ${baseTitle}`;
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+      try {
+        const n = new Notification(`AI Video Studio · ${label}`, { body: `${j.projectId || ""}${extra}`, tag: j.id });
+        n.onclick = () => { window.focus(); n.close(); };
+      } catch {
+        // 某些环境不允许构造通知，忽略
+      }
+    }
+    ctx.toast(`${label}${extra}`, j.status === "failed");
   }
 
   function render() {
@@ -38,9 +68,9 @@ export function createJobController(ctx) {
     const latest = jobs[0];
     dot.className = `status-dot ${latest ? statusDotClass(latest.status) : ""}`;
     if (running.length > 0) {
-      summary.textContent = `运行中 (${running.length}) · ${running[0].action} ${running[0].projectId || ""}`;
+      summary.textContent = `运行中 (${running.length}) · ${jobLabel(running[0])} ${running[0].projectId || ""}`;
     } else if (latest) {
-      summary.textContent = `最近：${latest.action} (${latest.status}) · 点击查看日志`;
+      summary.textContent = `最近：${jobLabel(latest)}（${STATUS_LABEL[latest.status] || latest.status}）· 点击查看日志`;
     } else {
       summary.textContent = "就绪 · 点击展开实时日志";
     }
@@ -61,8 +91,10 @@ export function createJobController(ctx) {
         return `
           <div class="job-row ${active}" data-job-id="${escapeHtml(j.id)}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-              <span><span class="status-dot ${statusDotClass(j.status)}"></span> <strong>${escapeHtml(j.action)}</strong></span>
-              <span class="mono" style="font-size:11px;color:#71717A">${escapeHtml(j.status)}</span>
+              <span><span class="status-dot ${statusDotClass(j.status)}"></span> <strong>${escapeHtml(jobLabel(j))}</strong></span>
+              ${j.status === "running"
+                ? `<button class="btn btn-xs btn-ghost job-cancel" data-cancel="${escapeHtml(j.id)}">取消</button>`
+                : `<span class="mono" style="font-size:11px;color:#71717A">${escapeHtml(STATUS_LABEL[j.status] || j.status)}</span>`}
             </div>
             <div class="mono" style="font-size:11px;color:#71717A;margin-top:2px">
               ${escapeHtml(j.projectId || "global")} · ${escapeHtml((j.startedAt || "").slice(11))}
@@ -77,10 +109,25 @@ export function createJobController(ctx) {
         render();
       });
     });
+    listCol.querySelectorAll("[data-cancel]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        btn.disabled = true;
+        try {
+          await api.cancelJob(btn.dataset.cancel);
+          ctx.toast("已请求取消任务");
+          refresh();
+        } catch (err) {
+          btn.disabled = false;
+          ctx.toast(err.message || "取消失败", true);
+        }
+      });
+    });
 
     const cur = jobs.find((j) => j.id === selectedJobId);
+    const nearBottom = logOut.scrollHeight - logOut.scrollTop - logOut.clientHeight < 40;
     logOut.textContent = cur ? cur.logs || "(无日志输出)" : "";
-    logOut.scrollTop = logOut.scrollHeight;
+    if (nearBottom) logOut.scrollTop = logOut.scrollHeight;
   }
 
   async function refresh() {
@@ -90,7 +137,9 @@ export function createJobController(ctx) {
       jobs = res.jobs || [];
       render();
       const stillRunning = jobs.some((j) => j.status === "running");
-      const finishedNow = jobs.some((j) => prevRunning.has(j.id) && j.status !== "running");
+      const finished = jobs.filter((j) => prevRunning.has(j.id) && j.status !== "running");
+      finished.filter((j) => j.action === "agent_revise" || j.action === "render").forEach(announce);
+      const finishedNow = finished.length > 0;
       if (finishedNow && typeof ctx.onJobCompleted === "function") {
         ctx.onJobCompleted();
       }
@@ -136,5 +185,12 @@ export function createJobController(ctx) {
     }
   }
 
-  return { refresh, trigger, setOpen };
+  /** 打开控制台并选中指定任务（如 Agent 修订）。 */
+  async function watch(jobId) {
+    selectedJobId = jobId;
+    setOpen(true);
+    await refresh();
+  }
+
+  return { refresh, trigger, setOpen, watch };
 }

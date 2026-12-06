@@ -43,6 +43,7 @@ def main() -> int:
     if scenario == "sleep":
         time.sleep(60)
         return 0
+    time.sleep(float(os.environ.get("FAKE_CLAUDE_DELAY", "0")))  # 界面走查：留出截图「修订中」的时间
     emit({"type": "assistant", "message": {"content": [
         {"type": "text", "text": "先看分镜和工程文件。"},
         {"type": "tool_use", "name": "Read", "input": {"file_path": str(proj / "plan" / "storyboard.json")}},
@@ -69,7 +70,11 @@ def main() -> int:
     # 模拟 studio.py render：追加新导出版本
     cfg = json.loads((proj / "project.json").read_text(encoding="utf-8"))
     ver = f"v{len(cfg.get('exports') or []) + 1:03d}"
-    (proj / "exports" / f"{ver}.mp4").write_bytes(b"fake-mp4")
+    prev = proj / "exports" / f"v{len(cfg.get('exports') or []):03d}.mp4"
+    if os.environ.get("FAKE_CLAUDE_COPY_EXPORT") and prev.is_file():
+        (proj / "exports" / f"{ver}.mp4").write_bytes(prev.read_bytes())  # 界面走查：让新版本可播放
+    else:
+        (proj / "exports" / f"{ver}.mp4").write_bytes(b"fake-mp4")
     cfg.setdefault("exports", []).append({"version": ver, "path": f"exports/{ver}.mp4", "changes": rev})
     (proj / "project.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
     emit({"type": "assistant", "message": {"content": [

@@ -163,6 +163,9 @@ async function renderCurrentRoute() {
   }
 }
 
+// 由 navigate() 主动改写的 hash：对应的 hashchange 不再重复渲染（否则同一页面渲染两次，后一次会冲掉跳转意图）
+let selfSetHash = null;
+
 function navigate(route, projectId = null, updateHash = true) {
   state.route = route;
   if (projectId) selectProject(projectId);
@@ -170,12 +173,20 @@ function navigate(route, projectId = null, updateHash = true) {
     const hash = projectId && route !== "projects" && route !== "assets"
       ? `#${route}/${encodeURIComponent(projectId)}`
       : `#${route}`;
-    if (window.location.hash !== hash) window.location.hash = hash;
+    if (window.location.hash !== hash) {
+      selfSetHash = hash;
+      window.location.hash = hash;
+    }
   }
   renderCurrentRoute();
 }
 
 function parseHash() {
+  if (selfSetHash && window.location.hash === selfSetHash) {
+    selfSetHash = null;
+    return;
+  }
+  selfSetHash = null;
   const raw = (window.location.hash || "#projects").slice(1);
   const [routePart, pidPart] = raw.split("/");
   const validRoutes = new Set(["projects", "review", "storyboard", "assets"]);

@@ -1,7 +1,27 @@
 /**
  * 02 审片与对照台：暗箱播放器 + 并排同步对照 + 联系表 + 时间码批注回写 + 质检门禁明细。
+ * S6-W1：批注 → 交给 Agent 修订 → 修订卡片 → 并排对照「批注跳转条」逐条确认 / 退回 / 继续修订。
  */
-import { api, escapeHtml, fmtTimecode } from "./api.js";
+import { api, escapeHtml, fmtTimecode, FEEDBACK_STATUS, PENDING_STATUSES } from "./api.js";
+
+function fmtCost(v) {
+  return typeof v === "number" ? `$${v.toFixed(2)}` : "花费未知";
+}
+
+function fmtWall(sec) {
+  if (typeof sec !== "number") return "";
+  return sec >= 90 ? `${Math.round(sec / 60)} 分钟` : `${Math.round(sec)} 秒`;
+}
+
+const REV_STATUS = {
+  running: "修订中",
+  done: "完成",
+  "done-with-warnings": "完成（有提醒）",
+  "needs-attention": "完成，但需要你留意",
+  failed: "失败",
+  cancelled: "已取消",
+  interrupted: "已中断",
+};
 
 function dotCls(state) {
   if (state === "pass") return "dot-pass";
@@ -42,8 +62,72 @@ export async function renderReviewView(container, ctx) {
   let currentSec = 0;
   let playbackRate = 1.0;
   let showSafeZones = false;
+  const selectedFb = new Set();
+  let compareRev = null; // 正在逐条对照的修订报告
+  let cmpIdx = 0;
 
   const fps = Number(detail.project?.delivery?.fps || 30);
+
+  function latestRevision() {
+    const revs = detail.revisions || [];
+    return revs.length ? revs[revs.length - 1] : null;
+  }
+
+  function findRevision(revId) {
+    return (detail.revisions || []).find((r) => r.id === revId) || null;
+  }
+
+  function exportByVersion(ver) {
+    return (detail.exports || []).find((e) => e.version === ver) || null;
+  }
+
+  function compareItems() {
+    if (!compareRev) return [];
+    const byId = new Map((detail.feedback || []).map((f) => [f.id, f]));
+    const results = new Map((compareRev.results || []).map((r) => [r.feedbackId, r]));
+    return (compareRev.feedbackIds || [])
+      .map((id) => ({ fb: byId.get(id), result: results.get(id) }))
+      .filter((x) => x.fb)
+      .sort((a, b) => Number(a.fb.timeSec) - Number(b.fb.timeSec));
+  }
+
+  /** 进入某次修订的逐条对照：左=修订前版本，右=修订后版本，定位到指定批注。 */
+  function enterRevisionCompare(rev, fbId = null) {
+    const to = exportByVersion(rev?.toVersion);
+    if (!to) {
+      ctx.toast("这次修订没有导出新版本，无法对照", true);
+      return false;
+    }
+    const from = exportByVersion(rev.fromVersion);
+    compareRev = rev;
+    compareLeftUrl = from?.url || compareLeftUrl;
+    compareRightUrl = to.url;
+    stageMode = "compare";
+    const items = compareItems();
+    const idx = fbId ? items.findIndex((x) => x.fb.id === fbId) : items.findIndex((x) => x.fb.status === "fixed");
+    cmpIdx = Math.max(0, idx);
+    currentSec = Number(items[cmpIdx]?.fb.timeSec || 0);
+    return true;
+  }
+
+  const intent = ctx.state.reviewIntent;
+  ctx.state.reviewIntent = null;
+  if (intent && intent.pid === pid) {
+    const rev = (intent.revisionId && findRevision(intent.revisionId)) || latestRevision();
+    if (rev) enterRevisionCompare(rev, intent.fbId || null);
+  }
+
+  function advanceCmp() {
+    const items = compareItems();
+    if (!items.length) return;
+    cmpIdx = Math.min(cmpIdx + 1, items.length - 1);
+    currentSec = Number(items[cmpIdx]?.fb.timeSec || 0);
+  }
+
+  async function reloadDetail() {
+    detail = await api.getProject(pid);
+    if (compareRev) compareRev = findRevision(compareRev.id) || compareRev;
+  }
 
   function renderSafeZoneSvg() {
     if (!showSafeZones) return "";
@@ -141,6 +225,11 @@ export async function renderReviewView(container, ctx) {
       master.addEventListener("play", () => { if (playBtn) playBtn.textContent = "暂停"; });
       master.addEventListener("pause", () => { if (playBtn) playBtn.textContent = "播放"; });
     }
+    if (stageMode === "compare" && vidB) {
+      vidB.addEventListener("loadedmetadata", () => {
+        if (currentSec > 0 && currentSec < vidB.duration) vidB.currentTime = currentSec;
+      });
+    }
 
     if (playBtn) {
       playBtn.addEventListener("click", () => {
@@ -225,11 +314,13 @@ export async function renderReviewView(container, ctx) {
         ...exportsList.map((e) => ({ label: `本项目 · ${e.version}`, url: e.url })),
         ...allCompareCandidates.filter((c) => c.pid !== pid),
       ];
+      const leftLabel = compareRev ? `修订前 · ${compareRev.fromVersion || "—"}` : "版本 A（对照基线）";
+      const rightLabel = compareRev ? `修订后 · ${compareRev.toVersion} · ${compareRev.id}` : "版本 B（当前评估）";
       return `
         <div class="compare-grid">
           <div class="compare-slot">
             <div class="compare-slot-head">
-              <span class="mono">版本 A（对照基线）</span>
+              <span class="mono">${escapeHtml(leftLabel)}</span>
               <select class="select" id="cmp-sel-a" style="width:auto;background:#18181B;color:#F4F4F5;border-color:rgba(255,255,255,0.16);padding:3px 8px;font-size:12px">
                 ${options.map((o) => `<option value="${escapeHtml(o.url)}" ${o.url === compareLeftUrl ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
               </select>
@@ -238,7 +329,7 @@ export async function renderReviewView(container, ctx) {
           </div>
           <div class="compare-slot">
             <div class="compare-slot-head">
-              <span class="mono">版本 B（当前评估）</span>
+              <span class="mono">${escapeHtml(rightLabel)}</span>
               <select class="select" id="cmp-sel-b" style="width:auto;background:#18181B;color:#F4F4F5;border-color:rgba(255,255,255,0.16);padding:3px 8px;font-size:12px">
                 ${options.map((o) => `<option value="${escapeHtml(o.url)}" ${o.url === compareRightUrl ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}
               </select>
@@ -265,11 +356,276 @@ export async function renderReviewView(container, ctx) {
     `;
   }
 
+  function lastNote(it, pred) {
+    const h = (it.history || []).filter(pred);
+    return h.length ? h[h.length - 1] : null;
+  }
+
+  function renderFbCard(it) {
+    const st = FEEDBACK_STATUS[it.status] || FEEDBACK_STATUS.open;
+    const pending = PENDING_STATUSES.has(it.status);
+    const agentNote = lastNote(it, (h) => h.by === "agent" && h.note);
+    const reopenNote = it.status === "reopened" ? lastNote(it, (h) => h.to === "reopened" && h.note) : null;
+    let actions = "";
+    if (it.status === "fixed") {
+      actions = `
+        <button class="btn btn-xs" data-fb-compare="${escapeHtml(it.id)}">对照</button>
+        <button class="btn btn-xs btn-ghost" data-fb-reopen="${escapeHtml(it.id)}">退回重修</button>
+        <button class="btn btn-xs btn-primary" data-fb-set="${escapeHtml(it.id)}" data-to="verified">已修好</button>`;
+    } else if (pending) {
+      actions = `
+        <button class="btn btn-xs btn-ghost" data-fb-set="${escapeHtml(it.id)}" data-to="verified" title="已在别处修好（不经 Agent）">已修好</button>
+        <button class="btn btn-xs btn-ghost" data-fb-set="${escapeHtml(it.id)}" data-to="ignored">不改</button>
+        <button class="btn btn-xs btn-ghost" data-fb-del="${escapeHtml(it.id)}">删</button>`;
+    } else if (it.status === "verified") {
+      actions = `<button class="btn btn-xs btn-ghost" data-fb-reopen="${escapeHtml(it.id)}">重开</button>`;
+    } else if (it.status === "ignored") {
+      actions = `<button class="btn btn-xs btn-ghost" data-fb-set="${escapeHtml(it.id)}" data-to="open">恢复</button>
+        <button class="btn btn-xs btn-ghost" data-fb-del="${escapeHtml(it.id)}">删</button>`;
+    } else if (it.status === "in_progress") {
+      actions = `<span class="fb-locked">Agent 修订中，结束后可操作</span>`;
+    }
+    return `
+      <div class="fb-card fb-card--${escapeHtml(it.status)}">
+        <div class="fb-card-head">
+          <div style="display:flex;align-items:center;gap:6px;min-width:0">
+            ${pending ? `<input type="checkbox" class="fb-check" data-fb-pick="${escapeHtml(it.id)}" ${selectedFb.has(it.id) ? "checked" : ""} aria-label="选择 ${escapeHtml(it.id)}">` : ""}
+            <button class="fb-time-btn mono" data-seek="${it.timeSec}">${fmtTimecode(it.timeSec, fps)} · F${it.frame}</button>
+            <span class="tag">${escapeHtml(it.category)}</span>
+            ${it.severity === "must" ? `<span class="tag" style="color:var(--accent-crimson);background:#FEF2F2">必改</span>` : ""}
+          </div>
+          <span class="fb-status ${st.cls}">${st.label}</span>
+        </div>
+        <div class="fb-text">${escapeHtml(it.comment)}</div>
+        ${it.status === "fixed" || it.status === "verified" ? (it.fixedIn ? `<div class="fb-trail mono">${escapeHtml(it.fixedIn)} 修复 · ${escapeHtml(it.revisionId || "")}</div>` : "") : ""}
+        ${agentNote && (it.status === "fixed" || PENDING_STATUSES.has(it.status)) ? `<div class="fb-agent-note"><span>Agent</span>${escapeHtml(agentNote.note)}</div>` : ""}
+        ${reopenNote ? `<div class="fb-agent-note fb-agent-note--user"><span>你</span>${escapeHtml(reopenNote.note)}</div>` : ""}
+        <div class="fb-foot">
+          <span class="mono">${escapeHtml(it.id)} · ${escapeHtml(it.sceneId || "整片")}</span>
+          <div style="display:flex;gap:6px;align-items:center">${actions}</div>
+        </div>
+      </div>`;
+  }
+
+  function renderAgentActions(fbItems) {
+    const pending = fbItems.filter((f) => PENDING_STATUSES.has(f.status));
+    const busy = (detail.revisions || []).some((r) => r.status === "running");
+    const unsupported = !detail.agentRevisable;
+    const n = selectedFb.size || pending.length;
+    const last = latestRevision();
+    const canResume = last && last.sessionId && last.status !== "running" && fbItems.some((f) => f.status === "reopened");
+    let hint = "";
+    if (detail.project?.status === "approved") hint = "已批准的项目不能直接修订，请复制为新项目后再改。";
+    else if (unsupported) hint = "该项目不走 studio 生产链路（没有 project.json），暂不支持 Agent 修订；可「复制修订指令」手动交给 Agent。";
+    else if (busy) hint = "Agent 正在修订，结束后可继续发起。";
+    else if (!pending.length) hint = "没有待处理的批注。";
+    return `
+      <div class="agent-actions">
+        <button class="btn btn-crimson btn-sm" id="fb-agent-go" ${!pending.length || busy || unsupported ? "disabled" : ""}>
+          交给 Agent 修订${pending.length ? `（${n} 条${selectedFb.size ? "已选" : ""}）` : ""}
+        </button>
+        ${canResume ? `<button class="btn btn-sm" id="fb-agent-resume" ${busy ? "disabled" : ""}>继续 ${escapeHtml(last.id)} 的会话</button>` : ""}
+      </div>
+      ${hint ? `<div class="agent-hint">${escapeHtml(hint)}</div>` : ""}`;
+  }
+
+  function renderRevisionCard() {
+    const rev = latestRevision();
+    if (!rev) return "";
+    const st = REV_STATUS[rev.status] || rev.status;
+    if (rev.status === "running") {
+      return `
+        <div class="rev-card rev-card--running">
+          <div class="rev-card-head"><span class="rev-pulse"></span><strong>Agent 正在修订 ${escapeHtml(rev.id)}</strong></div>
+          <div class="rev-card-body">处理 ${escapeHtml((rev.feedbackIds || []).join("、"))} · 预算 ${fmtCost(rev.budgetUsd)}</div>
+          <div class="rev-card-foot">
+            <button class="btn btn-xs" id="rev-show-log" data-job="${escapeHtml(rev.jobId || "")}">查看实时日志</button>
+            <button class="btn btn-xs btn-ghost" id="rev-cancel" data-job="${escapeHtml(rev.jobId || "")}">取消</button>
+          </div>
+        </div>`;
+    }
+    const results = rev.results || [];
+    const fixed = results.filter((r) => r.outcome === "fixed").length;
+    const bad = ["failed", "cancelled", "interrupted"].includes(rev.status);
+    const warn = rev.status === "needs-attention" || rev.status === "done-with-warnings";
+    return `
+      <div class="rev-card ${bad ? "rev-card--bad" : warn ? "rev-card--warn" : "rev-card--ok"}">
+        <div class="rev-card-head">
+          <strong>${escapeHtml(rev.id)} · ${escapeHtml(st)}</strong>
+          <span class="mono rev-card-meta">${fmtCost(rev.costUsd)}${rev.wallSec ? ` · ${fmtWall(rev.wallSec)}` : ""}</span>
+        </div>
+        <div class="rev-card-body">
+          ${rev.toVersion ? `<span class="mono">${escapeHtml(rev.fromVersion || "—")} → ${escapeHtml(rev.toVersion)}</span> · ` : ""}
+          已修复 ${fixed} / ${results.length || (rev.feedbackIds || []).length} 条
+        </div>
+        ${(rev.warnings || []).length ? `<ul class="rev-warn">${rev.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : ""}
+        ${(rev.outsideChanges || []).length ? `<div class="rev-warn">项目目录之外出现改动（已保留，未回滚）：<span class="mono">${rev.outsideChanges.slice(0, 6).map(escapeHtml).join("、")}</span></div>` : ""}
+        <div class="rev-card-foot">
+          ${rev.toVersion ? `<button class="btn btn-xs btn-primary" id="rev-compare" data-rev="${escapeHtml(rev.id)}">逐条对照确认</button>` : ""}
+          ${rev.jobId ? `<button class="btn btn-xs btn-ghost" id="rev-show-log" data-job="${escapeHtml(rev.jobId)}">查看日志</button>` : ""}
+        </div>
+      </div>`;
+  }
+
+  function renderCompareBar() {
+    if (stageMode !== "compare" || !compareRev) return "";
+    const items = compareItems();
+    if (!items.length) return "";
+    cmpIdx = Math.min(cmpIdx, items.length - 1);
+    const cur = items[cmpIdx];
+    const st = FEEDBACK_STATUS[cur.fb.status] || FEEDBACK_STATUS.open;
+    const canDecide = cur.fb.status === "fixed";
+    return `
+      <div class="cmp-bar">
+        <div class="cmp-chips">
+          ${items.map((x, i) => `
+            <button class="cmp-chip ${i === cmpIdx ? "is-active" : ""} cmp-chip--${escapeHtml(x.fb.status)}" data-cmp-idx="${i}">
+              <span class="mono">${escapeHtml(x.fb.id)}</span>
+              <span class="mono">${fmtTimecode(x.fb.timeSec, fps)}</span>
+            </button>`).join("")}
+          <button class="cmp-exit" id="cmp-exit" title="退出逐条对照">退出</button>
+        </div>
+        <div class="cmp-detail">
+          <div class="cmp-detail-text">
+            <div><span class="cmp-k">批注</span>${escapeHtml(cur.fb.comment)}</div>
+            ${cur.result?.summary ? `<div><span class="cmp-k">Agent</span>${escapeHtml(cur.result.summary)}</div>` : ""}
+          </div>
+          <div class="cmp-detail-actions">
+            <span class="fb-status ${st.cls}">${st.label}</span>
+            <button class="btn btn-dark btn-xs" id="cmp-prev" ${cmpIdx === 0 ? "disabled" : ""}>上一条</button>
+            <button class="btn btn-dark btn-xs" id="cmp-next" ${cmpIdx >= items.length - 1 ? "disabled" : ""}>下一条</button>
+            ${canDecide ? `
+              <button class="btn btn-dark btn-xs" data-fb-reopen="${escapeHtml(cur.fb.id)}">退回重修</button>
+              <button class="btn btn-crimson btn-xs" data-fb-set="${escapeHtml(cur.fb.id)}" data-to="verified" data-advance="1">已修好 ✓</button>` : ""}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function openAgentModal({ resume = false } = {}) {
+    const fbItems = detail.feedback || [];
+    const pending = fbItems.filter((f) => PENDING_STATUSES.has(f.status));
+    const chosen = resume
+      ? fbItems.filter((f) => f.status === "reopened" && (!selectedFb.size || selectedFb.has(f.id)))
+      : (selectedFb.size ? pending.filter((f) => selectedFb.has(f.id)) : pending);
+    if (!chosen.length) {
+      ctx.toast("没有可交给 Agent 的批注", true);
+      return;
+    }
+    const last = latestRevision();
+    const reopenNotes = chosen
+      .map((f) => lastNote(f, (h) => h.to === "reopened" && h.note))
+      .filter(Boolean)
+      .map((h) => h.note);
+    ctx.openModal(resume ? `继续 ${last.id} 的修订会话` : "交给 Agent 修订", `
+      <div class="agent-modal">
+        <p class="agent-lead">Agent 只会修改 <span class="mono">projects/${escapeHtml(pid)}/</span>，按批注局部修订、导出新版本，并逐条抽帧核对。完成后在并排对照里由你逐条确认。</p>
+        <div class="agent-items">
+          ${chosen.map((f) => `
+            <div class="agent-item">
+              <span class="mono">${escapeHtml(f.id)} · ${fmtTimecode(f.timeSec, fps)}</span>
+              <span>${escapeHtml(f.comment)}</span>
+            </div>`).join("")}
+        </div>
+        ${resume ? `
+          <div class="field">
+            <label class="field-label" for="ag-note">给 Agent 的补充说明</label>
+            <textarea class="textarea" id="ag-note" rows="3">${escapeHtml(reopenNotes.join("；"))}</textarea>
+          </div>` : ""}
+        <div class="form-grid-3">
+          <div class="field">
+            <label class="field-label" for="ag-model">模型</label>
+            <input class="input mono" id="ag-model" list="ag-model-list" placeholder="默认（跟随 Claude Code）">
+            <datalist id="ag-model-list"><option value="opus"><option value="sonnet"><option value="haiku"></datalist>
+          </div>
+          <div class="field">
+            <label class="field-label" for="ag-budget">预算上限（美元）</label>
+            <input class="input mono" id="ag-budget" type="number" min="0.5" max="50" step="0.5" value="5">
+          </div>
+          <div class="field">
+            <label class="field-label">导出</label>
+            <label class="agent-check"><input type="checkbox" id="ag-render" checked> 修完自动渲染新版本</label>
+          </div>
+        </div>
+        <div class="agent-guard">只能写本项目目录 · 不加载任何 MCP · 达到预算自动停止 · 可随时在任务控制台取消</div>
+        <div class="agent-foot">
+          <button class="btn btn-sm btn-ghost" id="ag-cancel">取消</button>
+          <button class="btn btn-sm btn-crimson" id="ag-go">开始修订</button>
+        </div>
+      </div>`);
+    document.getElementById("ag-cancel").addEventListener("click", () => ctx.closeModal());
+    document.getElementById("ag-go").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      if (typeof Notification !== "undefined" && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      const payload = {
+        feedbackIds: chosen.map((f) => f.id),
+        model: document.getElementById("ag-model").value.trim() || null,
+        budgetUsd: Number(document.getElementById("ag-budget").value || 5),
+        autoRender: document.getElementById("ag-render").checked,
+      };
+      if (resume) {
+        payload.resumeRevisionId = last.id;
+        payload.note = document.getElementById("ag-note").value.trim();
+      }
+      try {
+        const out = await api.startRevision(pid, payload);
+        ctx.closeModal();
+        selectedFb.clear();
+        ctx.toast(`已发起 ${out.job.revisionId}，可在任务控制台查看实时进度`);
+        ctx.jobs.watch(out.job.id);
+        await reloadDetail();
+        draw();
+      } catch (err) {
+        btn.disabled = false;
+        ctx.toast(err.message || "发起修订失败", true);
+      }
+    });
+  }
+
+  function openReopenModal(fbId, { advance = false } = {}) {
+    ctx.openModal(`退回重修 · ${fbId}`, `
+      <div class="agent-modal">
+        <div class="field">
+          <label class="field-label" for="ro-note">还有什么问题？（会原样转给 Agent）</label>
+          <textarea class="textarea" id="ro-note" rows="3" placeholder="例如：节奏好了，但标题还是太小，再放大一档"></textarea>
+        </div>
+        <div class="agent-foot">
+          <button class="btn btn-sm btn-ghost" id="ro-cancel">取消</button>
+          <button class="btn btn-sm btn-primary" id="ro-go">退回</button>
+        </div>
+      </div>`);
+    const input = document.getElementById("ro-note");
+    input.focus();
+    document.getElementById("ro-cancel").addEventListener("click", () => ctx.closeModal());
+    document.getElementById("ro-go").addEventListener("click", async () => {
+      const note = input.value.trim();
+      if (!note) {
+        ctx.toast("请写明还有什么问题", true);
+        return;
+      }
+      try {
+        const out = await api.updateFeedback(pid, fbId, { status: "reopened", note });
+        detail.feedback = out.items;
+        detail.agentPrompt = out.agentPrompt;
+        ctx.closeModal();
+        ctx.toast(`${fbId} 已退回，可「继续会话」让 Agent 接着改`);
+        if (advance) advanceCmp();
+        draw();
+      } catch (err) {
+        ctx.toast(err.message || "退回失败", true);
+      }
+    });
+  }
+
   function renderRightPanel() {
     if (rightTab === "feedback") {
       const fbItems = detail.feedback || [];
       const scenes = detail.storyboard?.scenes || detail.timing?.acts || [];
       return `
+        ${renderRevisionCard()}
         <div class="panel panel-tight">
           <div class="section-head" style="margin-bottom:10px">
             <h3 class="section-title">记一条时间码批注</h3>
@@ -331,32 +687,12 @@ export async function renderReviewView(container, ctx) {
           <div class="section-head" style="margin-bottom:10px">
             <h3 class="section-title">批注列表 (${fbItems.length})</h3>
             <div style="display:flex;gap:6px">
-              <button class="btn btn-xs" id="fb-copy-prompt">复制修订指令</button>
-              <button class="btn btn-xs btn-ghost" id="fb-trigger-revise">局部缓存失效</button>
+              <button class="btn btn-xs btn-ghost" id="fb-copy-prompt" title="不经工作台，手动交给 Agent 时使用">复制修订指令</button>
             </div>
           </div>
+          ${renderAgentActions(fbItems)}
           <div class="fb-list">
-            ${fbItems.map((it) => `
-              <div class="fb-card ${it.status === "resolved" ? "is-resolved" : ""}">
-                <div class="fb-card-head">
-                  <div style="display:flex;align-items:center;gap:6px">
-                    <button class="fb-time-btn mono" data-seek="${it.timeSec}">${fmtTimecode(it.timeSec, fps)} · F${it.frame}</button>
-                    <span class="tag">${escapeHtml(it.category)}</span>
-                    ${it.attribution && it.attribution !== "local-project" ? `<span class="tag mono">${escapeHtml(it.attribution)}</span>` : ""}
-                    ${it.severity === "must" ? `<span class="tag" style="color:#C93B2B;background:#FEF2F2">必改</span>` : ""}
-                  </div>
-                  <span class="mono" style="font-size:11px;color:#71717A">${escapeHtml(it.id)}</span>
-                </div>
-                <div class="fb-text">${escapeHtml(it.comment)}</div>
-                <div class="fb-foot">
-                  <span>${escapeHtml(it.sceneId || "整片")} · 状态：${escapeHtml(it.status)}</span>
-                  <div style="display:flex;gap:6px">
-                    <button class="btn btn-xs btn-ghost" data-fb-toggle="${escapeHtml(it.id)}" data-cur="${escapeHtml(it.status)}">${it.status === "resolved" ? "重开" : "标为已修"}</button>
-                    <button class="btn btn-xs btn-ghost" data-fb-del="${escapeHtml(it.id)}">删</button>
-                  </div>
-                </div>
-              </div>
-            `).join("") || `<div class="empty-state" style="padding:22px 10px">暂无审片批注。播放时点击左下角「记批注」可直接记录帧位置。</div>`}
+            ${fbItems.map((it) => renderFbCard(it)).join("") || `<div class="empty-state" style="padding:22px 10px">暂无审片批注。播放时点击「+ 在此帧记批注」可直接记录帧位置。</div>`}
           </div>
         </div>
       `;
@@ -475,6 +811,7 @@ export async function renderReviewView(container, ctx) {
           <div class="stage-viewport ${stageMode === "compare" ? "is-compare" : ""}">
             ${renderStageInner()}
           </div>
+          ${renderCompareBar()}
 
           ${(stageMode === "single" || stageMode === "compare") ? `
             <div class="stage-controls">
@@ -518,6 +855,8 @@ export async function renderReviewView(container, ctx) {
         : (detail.exports[0]?.url || "");
       compareRightUrl = detail.exports[detail.exports.length - 1]?.url || compareLeftUrl;
       currentSec = 0;
+      compareRev = null;
+      selectedFb.clear();
       stageMode = detail.exports.length ? "single" : (detail.htmlPlayerUrl ? "html" : "contacts");
       draw();
     });
@@ -592,23 +931,88 @@ export async function renderReviewView(container, ctx) {
     container.querySelectorAll("[data-seek]").forEach((btn) => {
       btn.addEventListener("click", () => seekBoth(Number(btn.dataset.seek)));
     });
-    container.querySelectorAll("[data-fb-toggle]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const next = btn.dataset.cur === "resolved" ? "open" : "resolved";
-        const out = await api.updateFeedback(pid, btn.dataset.fbToggle, { status: next });
-        detail.feedback = out.items;
-        detail.agentPrompt = out.agentPrompt;
+    container.querySelectorAll("[data-fb-pick]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) selectedFb.add(cb.dataset.fbPick);
+        else selectedFb.delete(cb.dataset.fbPick);
         draw();
+      });
+    });
+    container.querySelectorAll("[data-fb-set]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          const out = await api.updateFeedback(pid, btn.dataset.fbSet, { status: btn.dataset.to });
+          detail.feedback = out.items;
+          detail.agentPrompt = out.agentPrompt;
+          if (btn.dataset.advance) advanceCmp();
+          draw();
+        } catch (err) {
+          ctx.toast(err.message || "更新失败", true);
+        }
+      });
+    });
+    container.querySelectorAll("[data-fb-reopen]").forEach((btn) => {
+      btn.addEventListener("click", () => openReopenModal(btn.dataset.fbReopen, { advance: stageMode === "compare" }));
+    });
+    container.querySelectorAll("[data-fb-compare]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const it = (detail.feedback || []).find((f) => f.id === btn.dataset.fbCompare);
+        const rev = it && findRevision(it.revisionId);
+        if (rev && enterRevisionCompare(rev, it.id)) draw();
       });
     });
     container.querySelectorAll("[data-fb-del]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const out = await api.deleteFeedback(pid, btn.dataset.fbDel);
-        detail.feedback = out.items;
-        detail.agentPrompt = out.agentPrompt;
-        ctx.toast("已删除批注");
+        try {
+          const out = await api.deleteFeedback(pid, btn.dataset.fbDel);
+          detail.feedback = out.items;
+          detail.agentPrompt = out.agentPrompt;
+          selectedFb.delete(btn.dataset.fbDel);
+          ctx.toast("已删除批注");
+          draw();
+        } catch (err) {
+          ctx.toast(err.message || "删除失败", true);
+        }
+      });
+    });
+
+    container.querySelector("#fb-agent-go")?.addEventListener("click", () => openAgentModal());
+    container.querySelector("#fb-agent-resume")?.addEventListener("click", () => openAgentModal({ resume: true }));
+    container.querySelector("#rev-compare")?.addEventListener("click", (e) => {
+      const rev = findRevision(e.currentTarget.dataset.rev);
+      if (rev && enterRevisionCompare(rev)) draw();
+    });
+    container.querySelectorAll("#rev-show-log").forEach((btn) => {
+      btn.addEventListener("click", () => btn.dataset.job && ctx.jobs.watch(btn.dataset.job));
+    });
+    container.querySelector("#rev-cancel")?.addEventListener("click", async (e) => {
+      try {
+        await api.cancelJob(e.currentTarget.dataset.job);
+        ctx.toast("已请求取消，正在终止 Agent…");
+        ctx.jobs.refresh();
+      } catch (err) {
+        ctx.toast(err.message || "取消失败", true);
+      }
+    });
+
+    container.querySelectorAll("[data-cmp-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cmpIdx = Number(btn.dataset.cmpIdx);
+        currentSec = Number(compareItems()[cmpIdx]?.fb.timeSec || 0);
         draw();
       });
+    });
+    const stepCmp = (delta) => {
+      const items = compareItems();
+      cmpIdx = Math.min(Math.max(cmpIdx + delta, 0), items.length - 1);
+      currentSec = Number(items[cmpIdx]?.fb.timeSec || 0);
+      draw();
+    };
+    container.querySelector("#cmp-prev")?.addEventListener("click", () => stepCmp(-1));
+    container.querySelector("#cmp-next")?.addEventListener("click", () => stepCmp(1));
+    container.querySelector("#cmp-exit")?.addEventListener("click", () => {
+      compareRev = null;
+      draw();
     });
 
     container.querySelector("#fb-copy-prompt")?.addEventListener("click", async () => {
@@ -618,15 +1022,6 @@ export async function renderReviewView(container, ctx) {
       } catch {
         ctx.openModal("Agent 局部修订指令", `<pre class="mono" style="white-space:pre-wrap;font-size:12px">${escapeHtml(detail.agentPrompt || "")}</pre>`);
       }
-    });
-
-    container.querySelector("#fb-trigger-revise")?.addEventListener("click", () => {
-      const openFirst = (detail.feedback || []).find((f) => f.status === "open");
-      ctx.jobs.trigger("revise", pid, {
-        kind: "scene_text",
-        sceneId: openFirst?.sceneId || undefined,
-        reason: openFirst?.comment || "按审片批注局部修订",
-      });
     });
 
     container.querySelector("#rv-rerun-check")?.addEventListener("click", () => ctx.jobs.trigger("check", pid));

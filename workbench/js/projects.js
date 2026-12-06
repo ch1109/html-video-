@@ -21,7 +21,9 @@ function statusLabel(st) {
 
 export async function renderProjectsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在读取项目目录与工作室概览…</div>`;
-  const [ov, projRes, bmRes] = await Promise.all([api.overview(), api.listProjects(), api.benchmark()]);
+  const [ov, projRes, bmRes, inbox] = await Promise.all([
+    api.overview(), api.listProjects(), api.benchmark(), api.inbox().catch(() => ({ total: 0, projects: [] })),
+  ]);
   const stats = ov.stats || {};
   const allProjects = projRes.projects || [];
   const benchmark = bmRes || { summary: {}, projects: [] };
@@ -93,6 +95,22 @@ export async function renderProjectsView(container, ctx) {
     });
 
     container.innerHTML = `
+      ${inbox.total ? `
+        <section class="inbox-strip" aria-label="待你确认的修订">
+          <div class="inbox-lead">
+            <span class="inbox-count mono">${inbox.total}</span>
+            <div>
+              <div class="inbox-title">条修订待你确认</div>
+              <div class="inbox-sub">Agent 已改好并导出新版本，进入并排对照逐条确认或退回</div>
+            </div>
+          </div>
+          <div class="inbox-chips">
+            ${inbox.projects.map((p) => `
+              <button class="inbox-chip" data-inbox-pid="${escapeHtml(p.projectId)}" data-inbox-rev="${escapeHtml(p.items[0]?.revisionId || "")}">
+                <span class="mono">${escapeHtml(p.projectId)}</span><strong>${p.count} 条</strong><span aria-hidden="true">→</span>
+              </button>`).join("")}
+          </div>
+        </section>` : ""}
       <section class="kpi-strip">
         <div class="kpi-item">
           <div class="kpi-label">项目工程总数</div>
@@ -159,7 +177,9 @@ export async function renderProjectsView(container, ctx) {
                 </div>
                 <div class="project-meta-row" style="font-size:12px;color:#71717A">
                   <span>导出 ${p.exportCount || 0} 版${p.latestExport ? ` (${escapeHtml(p.latestExport.version)})` : ""}</span>
-                  <span>${p.openFeedbackCount ? `<strong style="color:#C93B2B">${p.openFeedbackCount} 条待改批注</strong>` : (p.styleRef || "独立风格")}</span>
+                  <span>${p.fixedFeedbackCount
+                    ? `<strong style="color:var(--accent-crimson)">${p.fixedFeedbackCount} 条待你确认</strong>`
+                    : p.openFeedbackCount ? `<strong style="color:var(--status-warn)">${p.openFeedbackCount} 条待改批注</strong>` : escapeHtml(p.styleRef || "独立风格")}</span>
                 </div>
                 <div class="project-actions">
                   <button class="btn btn-primary btn-sm" style="flex:1" data-open-review="${escapeHtml(p.projectId)}">审片对照</button>
@@ -171,6 +191,13 @@ export async function renderProjectsView(container, ctx) {
       </section>
       `}
     `;
+
+    container.querySelectorAll("[data-inbox-pid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ctx.state.reviewIntent = { pid: btn.dataset.inboxPid, revisionId: btn.dataset.inboxRev || null };
+        ctx.navigate("review", btn.dataset.inboxPid);
+      });
+    });
 
     container.querySelectorAll("#proj-view-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {

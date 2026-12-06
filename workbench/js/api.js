@@ -72,8 +72,15 @@ export const api = {
   },
   uploadMedia: (formData) => request("/api/media/upload", { method: "POST", body: formData }),
   listReferences: () => request("/api/references"),
+  startRevision: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/revisions`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  listRevisions: (id) => request(`/api/projects/${encodeURIComponent(id)}/revisions`),
+  inbox: () => request("/api/inbox"),
   listJobs: () => request("/api/jobs"),
   getJob: (jobId) => request(`/api/jobs/${encodeURIComponent(jobId)}`),
+  cancelJob: (jobId) => request(`/api/jobs/${encodeURIComponent(jobId)}/cancel`, { method: "POST", body: "{}" }),
   runJob: (action, projectId = null, params = {}) => request("/api/jobs", {
     method: "POST",
     body: JSON.stringify({ action, projectId, params }),
@@ -100,6 +107,18 @@ export function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+/** 批注状态的中文名与徽标样式（S6-W1 状态机）。 */
+export const FEEDBACK_STATUS = {
+  open: { label: "待处理", cls: "fb-st-open" },
+  in_progress: { label: "修订中", cls: "fb-st-progress" },
+  fixed: { label: "待你确认", cls: "fb-st-fixed" },
+  verified: { label: "已确认", cls: "fb-st-verified" },
+  reopened: { label: "已退回", cls: "fb-st-reopened" },
+  ignored: { label: "不改", cls: "fb-st-ignored" },
+};
+
+export const PENDING_STATUSES = new Set(["open", "reopened"]);
 
 export function fmtTimecode(sec, fps = 30) {
   const s = Math.max(0, Number(sec || 0));
