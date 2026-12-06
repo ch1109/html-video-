@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S5-V100-BASE",
   "title": "跨境受控利润穿透税负核查（STYLE-002@1.0.0 基线版）",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "hyperframes",
   "timingDriver": "speech",
@@ -175,6 +175,17 @@
       "status": "awaiting_review",
       "at": "2026-12-06T22:49:44",
       "runId": "RUN-20261206-224944-3cdf"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T23:02:18",
+      "runId": "RUN-20261206-230218-4cac",
+      "note": "用户实播验收通过（S5-T6.2）"
     }
-  ]
+  ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "note": "S5 AT-12 版本治理不可变基线对照组（STYLE-002@1.0.0）验收通过（T6.2）"
+  }
 }

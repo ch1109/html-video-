@@ -75,7 +75,7 @@ def _semantic_errors(d: dict) -> list[str]:
 
 
 # ---------- 证据覆盖（S1 R5.3：每个 token 值可追溯到 GEN 或测量证据）----------
-EVIDENCE_EXEMPT = ("/id", "/version", "/status", "/note", "/typography/families")
+EVIDENCE_EXEMPT = ("/id", "/version", "/status", "/note", "/approval", "/typography/families")
 
 
 def _leaves(node, path: str = ""):

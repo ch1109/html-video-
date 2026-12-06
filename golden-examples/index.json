@@ -1,7 +1,7 @@
 {
   "version": "0.2.0",
   "updatedAt": "2026-12-06",
-  "policy": "GEX-001..006 保留为 S2 历史契约基线（validated, approval=null）；GEX-007 与 GEX-008 为 S3-T8.2（2026-12-06）经独立上下文复核与用户验收批准的原创标杆范例（status=approved）。",
+  "policy": "GEX-001..006 保留为 S2 历史契约基线（validated, approval=null）；GEX-007 与 GEX-008 为 S3-T8.2 批准原创标杆范例；GEX-009 为 S5-T6.2（2026-12-06）批准发布的 STYLE-003@1.0.0 四幕 16:9 非口播标杆范例（status=approved）。",
   "examples": [
     {
       "id": "GEX-001",
@@ -153,6 +153,28 @@
         "approvedBy": "user",
         "date": "2026-12-06",
         "note": "S3-T8.2 用户验收通过并批准作为 S3 横屏非口播范例入库"
+      }
+    },
+    {
+      "id": "GEX-009",
+      "category": "original",
+      "status": "approved",
+      "styleRef": "STYLE-003@1.0.0",
+      "semanticTags": ["16:9", "music-driven", "non-speech", "120bpm", "chrono-optics", "multi-recipe"],
+      "displayMode": "motion",
+      "referenceRef": "projects/PROJECT-S5-OPTICS-FULL/project.json",
+      "timeRange": {"startSec": 0.0, "endSec": 20.0},
+      "previewRef": "projects/PROJECT-S5-OPTICS-FULL/previews/contact-sheet.png",
+      "processFrames": "projects/PROJECT-S5-OPTICS-FULL/checks/review-report.md",
+      "visualReason": "STYLE-003@1.0.0 正式 L5 标杆：1920×1080 120 BPM 非口播四幕全闭环（SC01 telemetry 游标 → SC02 waveform 双频实时相锁 → SC03 matrix 四轴校准矩阵 → SC04 主动 R3 原创共轴准星合束），0.0s 重叠正拍硬切、首尾底栏呼应、107/107 稳态对比度全过。",
+      "recipeRefs": ["SCN-optics-telemetry@0.1.0", "SCN-optics-waveform@0.1.0", "SCN-optics-matrix@0.1.0"],
+      "params": {"timingDriver": "music", "bpm": 120, "exportVersion": "v004"},
+      "applicability": "适用于 16:9 横屏精密科技/工程系统/工业监测等非口播音乐节拍驱动作品；须严守碳黑/钛白/冰蓝/钨金视觉体系，禁用暖棉纸与伪口播字幕。",
+      "counterexample": "示波路径未控步长致波峰棱角、矩阵左栏长句折出单字孤字、SC04 破词折行或游标/圆环出界（已于 v004 清零）。",
+      "approval": {
+        "approvedBy": "user",
+        "date": "2026-12-06",
+        "note": "S5-T6.2 用户实播验收通过，连同 STYLE-003@1.0.0 正式入库"
       }
     }
   ]

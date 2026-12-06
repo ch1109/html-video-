@@ -1,11 +1,11 @@
 {
   "id": "SCN-optics-matrix",
   "version": "0.1.0",
-  "status": "validated",
+  "status": "approved",
   "motionLevel": "M3",
   "capabilityKind": "scene",
   "semanticTags": ["optics", "matrix", "calibration", "16x9", "telemetry", "music-driven"],
-  "compatibleStyles": ["STYLE-003@0.1.0"],
+  "compatibleStyles": ["STYLE-003@1.0.0", "STYLE-003@0.1.0"],
   "aspectRatios": ["16:9"],
   "durationFrames": {"min": 60, "max": 210, "fps": 30},
   "entry": "scene.html",

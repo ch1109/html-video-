@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S5-OPTICS-DEMO",
   "title": "光学相位校准遥测演示（16:9 非口播）",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "hyperframes",
   "timingDriver": "music",
@@ -151,6 +151,17 @@
       "status": "awaiting_review",
       "at": "2026-12-06T21:13:18",
       "runId": "RUN-20261206-211318-398f"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T23:02:18",
+      "runId": "RUN-20261206-230218-bf85",
+      "note": "用户实播验收通过（S5-T6.2）"
     }
-  ]
+  ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "note": "S5 统一盘点后按建议批准为 16:9 非口播演示基线（T6.2）"
+  }
 }

@@ -73,7 +73,10 @@
 | BP-036 | S4-T5 | 多场景装配切幕瞬间存在毫秒级黑帧缝隙或残影 | `assemble.py` 对多幕结束毫秒时间采用四舍五入，与 HyperFrames 30fps 整数帧左闭右开区间产生 1 帧错位 | 统一使用 `math.floor(frames * 1000 / fps)` 计算场景起止毫秒区间并补充 `tests/test_assemble.py` 边界单测 | `PROJECT-S4-{A,B,C}` v002/v003；`pytest` 回归 |
 | BP-037 | S4-T5 | 纯平面文字卡片廉价感、`container_overflow` 越界与序号读法歧义 | 缺少实体材质叠层与中文字标规范；动画 `xPercent` 越过父容器且 `03` 未明确前缀单位与语义 | 在 `SCN-lightbox-*` 统一 `#EAE2D1` 暖棉纸叠层与中文印章/抬头；收敛 `xPercent: 0->160` 清除溢出并规范 `03 项` 读法与完结句 | `SCN-lightbox-{steps,broll,dossier,balance}`；S4 三轮独立评审 |
 | BP-038 | S4-T5/T6 | 静态共享配方初次盲测落后于一次性全定制 `evolve` 版；复盘易漏记失败跑次 | 定制片视觉升级未及时反哺共享库；台账只报成功版耗时易掩盖试错成本 | 将 `evolve` 有效技法反哺共享配方并以双盲互换种子（`seed=42/88 -> 99`）验证复利反超；台账如实记全 `failedRuns` 与 `unknown` 基线 | `PROJECT-S4-C` vs `PROJECT-S4-C-EVOLVE` 三轮盲审；`effort-ledger.json` |
+| BP-039 | S5-T3/T5 | `[-320, 2040]` 裁剪波形触发 `container_overflow`，卡片低透明淡入触发过渡期 `contrast_aa_failure` | HyperFrames 按节点原几何盒测溢出且采样到半透过渡帧对比度 | 动态正弦示波器改由 `[24, 1626]` 内 `gsap` `onUpdate` 驱动相位重绘，块级元素用 `clipPath` 揭示替代低透明起步 | `SCN-optics-waveform` + `OPTICS-FULL v004` + `MIX-CHECK v004` |
+| BP-040 | S5-T5 | 仓内新建同名 `candidates/1.1.0` 后，沙箱模拟晋升 `1.1.0` 与同名转正触发 `sync_registry` `DUPLICATE_ID` | `candidates/<v>` 与 `versions/<v>` 共存导致注册表同 ID 冲突 | `promote_style_version` 在同名转正通过历史指纹核验后清理冗余 `cand_dir`，回归沙箱采用孤立升级号（`1.9.0`）并显式覆盖同名清理断言 | `tools/promote.py` + `scripts/min_regression.py` + `tests/test_promote_and_s5.py` |
+| BP-041 | S5-T4/T6 | 微调式候选版 `STYLE-002@1.1.0` 在 `seed=77` 匿名盲审中未体现明显优势 | 仅微调字号与入场时长未形成结构级质感跨越 | 坚持 `AT-12/AT-26`“未获认可不得称超越”，维持 `1.0.0` 主基线与 `1.1.0` `candidate` 留档，待有足够差异度演进后再提请转正 | `V100-BASE` vs `V110-CAND` `compare.md` + `ADR-006` |
 
 ## 候选经验状态
 
-> 原 `LC-S1-10` 已于 S2-T1 自动化落地，并于 S2-T7 晋升为 `BP-031`；S3-T8.1 沉淀的 4 项工程与导演防线已于 S3-T8.3 晋升为 `BP-032`–`BP-035`；S4-T5/T6 沉淀的 3 项装配/工艺/配方复利经验已于 S4-T6.2（2026-12-06）经用户验收正式晋升为 `BP-036`–`BP-038`；当前无未落地 `LC-*` 候选条目。
+> 原 `LC-S1-10` 已于 S2-T1 自动化落地，并于 S2-T7 晋升为 `BP-031`；S3 沉淀 `BP-032`–`BP-035`；S4 沉淀 `BP-036`–`BP-038`；S5-T6.2（2026-12-06）经用户验收正式晋升 `BP-039`–`BP-041`；当前无未落地 `LC-*` 候选条目。

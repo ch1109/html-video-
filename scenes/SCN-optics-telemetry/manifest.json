@@ -1,11 +1,11 @@
 {
   "id": "SCN-optics-telemetry",
   "version": "0.1.0",
-  "status": "validated",
+  "status": "approved",
   "motionLevel": "M3",
   "capabilityKind": "scene",
   "semanticTags": ["optics", "telemetry", "vernier", "16x9", "instrument", "music-driven"],
-  "compatibleStyles": ["STYLE-003@0.1.0"],
+  "compatibleStyles": ["STYLE-003@1.0.0", "STYLE-003@0.1.0"],
   "aspectRatios": ["16:9"],
   "durationFrames": {"min": 60, "max": 180, "fps": 30},
   "entry": "scene.html",

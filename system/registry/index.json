@@ -9,6 +9,13 @@
       "hasDesign": true
     },
     {
+      "ref": "STYLE-003@1.0.0",
+      "status": "approved",
+      "path": "styles/STYLE-003/versions/1.0.0",
+      "candidate": false,
+      "hasDesign": true
+    },
+    {
       "ref": "STYLE-001@0.1.0",
       "status": "candidate",
       "path": "styles/STYLE-001/candidates/0.1.0",
@@ -178,7 +185,7 @@
     },
     {
       "ref": "SCN-optics-matrix@0.1.0",
-      "status": "validated",
+      "status": "approved",
       "path": "scenes/SCN-optics-matrix",
       "motionLevel": "M3",
       "semanticTags": [
@@ -193,7 +200,7 @@
     },
     {
       "ref": "SCN-optics-telemetry@0.1.0",
-      "status": "validated",
+      "status": "approved",
       "path": "scenes/SCN-optics-telemetry",
       "motionLevel": "M3",
       "semanticTags": [
@@ -208,7 +215,7 @@
     },
     {
       "ref": "SCN-optics-waveform@0.1.0",
-      "status": "validated",
+      "status": "approved",
       "path": "scenes/SCN-optics-waveform",
       "motionLevel": "M3",
       "semanticTags": [

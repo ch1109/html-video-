@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S5-V110-CAND",
   "title": "跨境受控利润穿透税负核查（STYLE-002@1.1.0 候选升级版）",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "hyperframes",
   "timingDriver": "speech",
@@ -170,6 +170,17 @@
       "status": "awaiting_review",
       "at": "2026-12-06T22:50:21",
       "runId": "RUN-20261206-225021-7687"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T23:02:18",
+      "runId": "RUN-20261206-230218-1891",
+      "note": "用户实播验收通过（S5-T6.2）"
     }
-  ]
+  ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "note": "S5 AT-12 候选升级对照工程验收留档（blind 等效；STYLE-002@1.1.0 保持 candidate，T6.2）"
+  }
 }

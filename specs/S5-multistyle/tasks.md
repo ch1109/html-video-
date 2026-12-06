@@ -1,6 +1,6 @@
 # S5 多风格差异化与版本治理收口 — 任务清单（tasks.md）
 
-> 状态：**已确认推进中（2026-12-06）**｜每个阶段完成后单独明确路径 commit 并勾选｜T6.1 呈报用户实播验收后方可推进 T6.2 晋升与归档
+> 状态：**已完成并验收关闭（2026-12-06）**｜每个阶段完成后单独明确路径 commit 并勾选｜S0–S5 全阶段正式收口
 
 ## T0 规格文档基线
 - [x] T0.1 创建 `specs/S5-multistyle/{requirements,design,tasks}.md` 并记录 Q1–Q4 批准决策与 S5 全阶段实施计划
@@ -30,5 +30,5 @@
 - [x] T5.2 若有未达标项完成根因精修与复评，重跑全部 5 项全仓回归与 `benchmark-report.md` 刷新并确认全绿
 
 ## T6 用户实播验收与 `ADR-006` 最终收口
-- [ ] T6.1 向用户呈报 S5 全部产物、盲审对比、`pending-review-audit.md` 与工作台入口，停止等待用户实播裁决（严禁提前 `promote` 或 `approved`）
-- [ ] T6.2 依据用户裁决执行获批风格版本晋升（`STYLE-003@1.0.0` 及可选 `STYLE-002@1.1.0`）、工程 `approved`、归档 `system/decisions/ADR-006-s5-multistyle.md` 并更新仓级文档完成闭环
+- [x] T6.1 向用户呈报 S5 全部产物、盲审对比、`pending-review-audit.md` 与工作台入口，停止等待用户实播裁决（严禁提前 `promote` 或 `approved`）
+- [x] T6.2 依据用户裁决执行获批风格版本晋升（`STYLE-003@1.0.0` 及可选 `STYLE-002@1.1.0`）、工程 `approved`、归档 `system/decisions/ADR-006-s5-multistyle.md` 并更新仓级文档完成闭环

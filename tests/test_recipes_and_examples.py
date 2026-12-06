@@ -205,12 +205,12 @@ def test_golden_examples_index_and_approval_guard():
     assert errors == [], f"golden-examples validation errors: {errors}"
     data = json.loads(index_path.read_text(encoding="utf-8"))
     by_id = {ex["id"]: ex for ex in data["examples"]}
-    assert len(by_id) == 8
-    # S2 历史基线 GEX-001..006 未经重新审批前保持 unapproved；S3 已批准 GEX-007..008 须附真实 approval
+    assert len(by_id) >= 9
+    # S2 历史基线 GEX-001..006 未经重新审批前保持 unapproved；S3/S5 已批准 GEX-007..009 须附真实 approval
     for gid in (f"GEX-00{i}" for i in range(1, 7)):
         assert by_id[gid]["status"] != "approved"
         assert by_id[gid]["approval"] is None
-    for gid in ("GEX-007", "GEX-008"):
+    for gid in ("GEX-007", "GEX-008", "GEX-009"):
         assert by_id[gid]["status"] == "approved"
         assert by_id[gid]["approval"] and by_id[gid]["approval"].get("approvedBy") == "user"
 

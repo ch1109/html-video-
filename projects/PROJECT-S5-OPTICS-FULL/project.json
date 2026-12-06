@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S5-OPTICS-FULL",
   "title": "精密光学双波长干涉校准系统（STYLE-003 标杆全片）",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "hyperframes",
   "timingDriver": "music",
@@ -213,6 +213,17 @@
       "status": "awaiting_review",
       "at": "2026-12-06T22:48:47",
       "runId": "RUN-20261206-224847-4bcc"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T23:02:18",
+      "runId": "RUN-20261206-230218-4821",
+      "note": "用户实播验收通过（S5-T6.2）"
     }
-  ]
+  ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "note": "S5 实播验收通过，作为 STYLE-003@1.0.0 L5 正式发布标杆全片（T6.2）"
+  }
 }

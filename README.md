@@ -70,15 +70,18 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 ## 已实测能力（S4–S5，2026-12-06）
 
-细节见 `system/decisions/ADR-005-s4-s5-reuse-and-multistyle.md` 与 `system/decisions/ADR-005-s4-efficiency.md`。**S4 效率与复用对照已于 T6.2 验收收口（2026-12-06）**：`PROJECT-S4-{A,B,C,C-EVOLVE}`（终版 `4.17–4.59`，`userApproved: true`）与 4 个暗房审片台配方 `SCN-lightbox-{steps,broll,dossier,balance}` 全部晋升至 `approved`，`BP-036`–`BP-038` 沉淀入库；同期工作台与 S5 第二差异风格 `STYLE-003@0.1.0` 原生横屏实片已完成闭环（其中 `PROJECT-S4-REUSE-{1,2,3}` 与 `PROJECT-S5-OPTICS-DEMO` 待人工观看及听感确认后推进晋升）。
+细节见 `system/decisions/ADR-005-s4-s5-reuse-and-multistyle.md`、`system/decisions/ADR-005-s4-efficiency.md` 与 `system/decisions/ADR-006-s5-multistyle.md`。**S4 与 S5 已全部验收收口（2026-12-06）**：
+- **S4**：`PROJECT-S4-{A,B,C,C-EVOLVE}`（`4.17–4.59`）与 4 个暗房配方 `SCN-lightbox-{steps,broll,dossier,balance}` 全部晋升 `approved`；`PROJECT-S4-REUSE-{1,2,3}` 留存 `awaiting_review` 待小修。
+- **S5**：正式发布不可变 L5 **`STYLE-003@1.0.0`**（精密光学实验室 16:9 120 BPM 非口播）、晋升 3 个光学配方 `SCN-optics-{telemetry,waveform,matrix}` 与 `PROJECT-S5-{OPTICS-FULL,MIX-CHECK,V100-BASE,V110-CAND,OPTICS-DEMO}` 至 `approved`，并入库 `GEX-009` 与 `BP-039`–`BP-041`；`STYLE-002@1.0.0` SHA-256 保持不变，`1.1.0` 盲审等效留档 `candidate`；`assemble.py` 接入 `AT-11` 硬拦截，`scripts/min_regression.py` 达 9/9、全仓 14 配方 / 28 边界用例通过。
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 本地可视化创作工作台 | `tools/workbench.py`、`workbench/` | 极简浅色编辑室，支持项目新建与总览、视频播放与 A/B 并排同步对照、时间码批注（含 PRD §14.1 六类归因）、动态 `paramsSchema` 表单、9:16/16:9 安全区与主体保护区叠加、配音上传与全链路步骤、私有素材拖拽入库与任务控制台；8 大用户旅程（J1–J8）Headless Chrome 端到端通过 |
+| 本地可视化创作工作台 | `tools/workbench.py`、`workbench/` | 极简浅色编辑室，支持项目新建与总览、视频播放与 A/B 并排同步对照、时间码批注（含 `/api/promote/triage`）、动态 `paramsSchema` 表单、9:16/16:9 安全区与主体保护区叠加、配音上传与全链路步骤、私有素材拖拽入库与任务控制台；8 大用户旅程（J1–J8）Headless Chrome 端到端通过 |
 | S4 批量复用与局部修订实证 | `tools/assemble.py`、`tools/benchmark_s4.py`、`projects/PROJECT-S4-REUSE-{1,2,3}` | 零改 `SCN-lightbox-{dossier,balance,steps}` 源码经 `studio.py` 导出 3 条 `STYLE-002@1.0.0` 竖屏短片（墙钟 `6.69s–7.20s`）；`REUSE-1` 单场景 `SC02` 局部修订实测命中上游缓存并保留 `v001.mp4` 不变 |
-| 版本治理与差异多风格验证 | `tools/promote.py`、`scripts/min_regression.py`、`styles/STYLE-003/candidates/0.1.0` | `AT-11` 跨风格强隔离、`AT-30` 多参考混合检查、`AT-12` 不可变版本晋升锁与 6/6 最小回归集；新增 16:9 精密光学实验室风格 `STYLE-003@0.1.0`（`84/84` 证据覆盖） |
-| 第 2 种风格原生配方与横屏实片 | `scenes/SCN-optics-telemetry/`、`projects/PROJECT-S5-OPTICS-DEMO` | 全仓 **12 配方 / 24 边界用例**通过 `validate_recipes.py --check-hf`；1920×1080 120 BPM 非口播实片 `v002`（`6.01s` 导出）通过 `check_output` 11/11 全项 `pass` |
+| 版本治理、装配强拦截与多参考借用 | `tools/promote.py`、`tools/assemble.py`、`tools/studio.py`、`scripts/min_regression.py` | `AT-11` 装配期硬拦截（`RECIPE_STYLE_INCOMPATIBLE`）、`AT-30` 多参考合法动效借用（`PROJECT-S5-MIX-CHECK v004` `9.48/10`）、`AT-12` 不可变升级锁（`1.0.0` SHA-256 零变、`1.1.0` 盲审等效）与 9/9 最小回归集 |
+| 第 2 种 L5 风格与原生配方矩阵 | `styles/STYLE-003/versions/1.0.0/`、`scenes/SCN-optics-*`、`projects/PROJECT-S5-OPTICS-FULL` | 全仓 **14 配方 / 28 边界用例**通过 `validate_recipes.py --check-hf`；20s 四幕 16:9 非口播标杆片 `v004` 通过 `check_output` 11/11、`107/107` 稳态对比度与独立评审 `4.31/5.0` 并入库 `GEX-009` |
+| P1 离线生视频契约与语义同义词检索 | `tools/asset_acquire.py`、`tools/media_ingest.py` | 支持 `video-generation` 权限/预算守卫与回调解码核验（离线零外费）；支持轻量化离线同义词检索（显式标 `clipEnabled: false`） |
 
-尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部生图正常可用配额下的实单费用结算、真人连续全片观看与听感验收，以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
+尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部付费生图/生视频真实配额调用、基于神经网络权重的 CLIP 检索（当前 `clipEnabled: false`），以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截。
