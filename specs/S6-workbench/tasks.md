@@ -15,10 +15,10 @@
 
 ## T2 后端：Agent 修订
 - [x] T2.1 `tools/workbench_frames.py`：只写入 `projects/<PID>/review/frames/` 的抽帧工具 + 单测
-- [ ] T2.2 `tools/workbench_agent.py`：`build_prompt` / `build_command` / `parse_stream_line` / `audit_outside_changes` / `finalize`
-- [ ] T2.3 批注状态机（6 个状态 + history、`resolved` 兼容、`verified` 只允许用户操作）
-- [ ] T2.4 API：`/revisions`（发起、列表、读取，同项目并发返回 409）、`PATCH feedback` 扩展、`/api/inbox`
-- [ ] T2.5 `tests/fixtures/fake_claude.py` + `tests/test_workbench_agent.py`（覆盖 design §7 全部场景）
+- [x] T2.2 `tools/workbench_agent.py`：`build_prompt` / `build_command` / `parse_stream_line` / `audit_outside_changes` / `finalize`
+- [x] T2.3 批注状态机（6 个状态 + history、`resolved` 兼容、`verified` 只允许用户操作）
+- [x] T2.4 API：`/revisions`（发起、列表、读取，同项目并发返回 409）、`PATCH feedback` 扩展、`/api/inbox`
+- [x] T2.5 `tests/fixtures/fake_claude.py` + `tests/test_workbench_agent.py`（覆盖 design §7 全部场景）
 
 ## T3 前端
 - [ ] T3.1 批注多选、状态徽标、「交给 Agent 修订」弹窗

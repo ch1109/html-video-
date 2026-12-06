@@ -314,6 +314,25 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_json(200, api.delete_feedback(self.root, pid, fb_id))
                 return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/revisions", path)
+        if m:
+            if method == "GET":
+                self._send_json(200, {"revisions": api.list_revisions_api(self.root, m.group(1))})
+                return
+            if method == "POST":
+                job = self.jobs.start_revision(m.group(1), self._read_json_body())
+                self._send_json(202, {"ok": True, "job": job})
+                return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/revisions/([^/]+)", path)
+        if m and method == "GET":
+            self._send_json(200, {"revision": api.get_revision_api(self.root, m.group(1), m.group(2))})
+            return
+
+        if method == "GET" and path == "/api/inbox":
+            self._send_json(200, api.inbox_api(self.root))
+            return
+
         if method == "GET" and path == "/api/styles":
             self._send_json(200, {"styles": api.list_styles(self.root)})
             return

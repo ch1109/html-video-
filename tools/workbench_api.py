@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, studio, sync_registry, workbench_jobs  # noqa: E402
+from tools import _hf, _recipe, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -605,24 +605,16 @@ def _feedback_path(root: Path, project_id: str) -> Path:
     return proj_dir / "review" / "feedback.json"
 
 
-def _write_feedback(fb_path: Path, items: list[dict[str, Any]]) -> None:
-    fb_path.parent.mkdir(parents=True, exist_ok=True)
-    fb_path.write_text(
-        json.dumps({"items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+def _feedback_proj_dir(root: Path, project_id: str) -> Path:
+    return _feedback_path(root, project_id).parent.parent
+
+
+def _fb_error(exc: workbench_feedback.FeedbackError) -> WorkbenchError:
+    return WorkbenchError(exc.code, str(exc), exc.status)
 
 
 def list_feedback(root: Path, project_id: str) -> list[dict[str, Any]]:
-    fb_path = _feedback_path(root, project_id)
-    data = _read_json_safe(fb_path)
-    if isinstance(data, dict) and isinstance(data.get("items"), list):
-        items = data["items"]
-    elif isinstance(data, list):
-        items = data
-    else:
-        items = []
-    items.sort(key=lambda x: (float(x.get("timeSec") or 0.0), str(x.get("id") or "")))
-    return items
+    return workbench_feedback.load(_feedback_proj_dir(root, project_id))
 
 
 def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -632,8 +624,8 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
     if not comment:
         raise WorkbenchError("EMPTY_COMMENT", "批注内容不能为空", 400)
 
-    fb_path = _feedback_path(root, project_id)
-    items = list_feedback(root, project_id)
+    proj_dir = _feedback_proj_dir(root, project_id)
+    items = workbench_feedback.load(proj_dir)
     max_num = 0
     for it in items:
         m = re.match(r"FB-(\d+)", str(it.get("id") or ""))
@@ -648,9 +640,10 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
     if attr not in promote.ATTRIBUTION_CATEGORIES:
         attr = "local-project"
 
+    now = datetime.now().isoformat(timespec="seconds")
     entry = {
         "id": f"FB-{max_num + 1:03d}",
-        "createdAt": datetime.now().isoformat(timespec="seconds"),
+        "createdAt": now,
         "timeSec": time_sec,
         "frame": frame,
         "sceneId": str(payload.get("sceneId") or "").strip() or None,
@@ -661,47 +654,56 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
         "comment": comment,
         "status": "open",
         "exportVersion": str(payload.get("exportVersion") or "").strip() or None,
+        "history": [{"at": now, "by": "user", "from": None, "to": "open"}],
     }
     items.append(entry)
-    _write_feedback(fb_path, items)
-    return {"item": entry, "items": list_feedback(root, project_id), "agentPrompt": build_agent_prompt(project_id, items)}
+    workbench_feedback.save(proj_dir, items)
+    items = workbench_feedback.load(proj_dir)
+    return {"item": entry, "items": items, "agentPrompt": build_agent_prompt(project_id, items)}
 
 
 def update_feedback(root: Path, project_id: str, fb_id: str, patch: dict[str, Any]) -> dict[str, Any]:
-    fb_path = _feedback_path(root, project_id)
-    items = list_feedback(root, project_id)
-    found = None
-    for it in items:
-        if it.get("id") == fb_id:
-            if "status" in patch and patch["status"] in ("open", "resolved", "ignored"):
-                it["status"] = patch["status"]
-            if "comment" in patch and str(patch["comment"]).strip():
-                it["comment"] = str(patch["comment"]).strip()
-            if "severity" in patch and patch["severity"] in ("must", "suggest"):
-                it["severity"] = patch["severity"]
-            it["updatedAt"] = datetime.now().isoformat(timespec="seconds")
-            found = it
-            break
-    if not found:
-        raise WorkbenchError("FEEDBACK_NOT_FOUND", f"未找到批注：{fb_id}", 404)
-    _write_feedback(fb_path, items)
-    return {"item": found, "items": list_feedback(root, project_id), "agentPrompt": build_agent_prompt(project_id, items)}
+    """工作台界面发起的修改，一律视为用户操作（Agent 运行时没有 HTTP 权限）。"""
+    if not isinstance(patch, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "修改内容须为 JSON 对象", 400)
+    proj_dir = _feedback_proj_dir(root, project_id)
+    items = workbench_feedback.load(proj_dir)
+    try:
+        found = workbench_feedback.find(items, fb_id)
+        if found["status"] == "in_progress" and any(k in patch for k in ("status", "comment", "severity")):
+            raise workbench_feedback.FeedbackError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，任务结束后再操作", 409)
+        if "status" in patch and patch["status"]:
+            workbench_feedback.transition(found, str(patch["status"]), by="user", note=patch.get("note"))
+    except workbench_feedback.FeedbackError as exc:
+        raise _fb_error(exc) from exc
+    if "comment" in patch and str(patch["comment"]).strip():
+        found["comment"] = str(patch["comment"]).strip()
+    if "severity" in patch and patch["severity"] in ("must", "suggest"):
+        found["severity"] = patch["severity"]
+    found["updatedAt"] = datetime.now().isoformat(timespec="seconds")
+    workbench_feedback.save(proj_dir, items)
+    items = workbench_feedback.load(proj_dir)
+    return {"item": found, "items": items, "agentPrompt": build_agent_prompt(project_id, items)}
 
 
 def delete_feedback(root: Path, project_id: str, fb_id: str) -> dict[str, Any]:
-    fb_path = _feedback_path(root, project_id)
-    items = list_feedback(root, project_id)
+    proj_dir = _feedback_proj_dir(root, project_id)
+    items = workbench_feedback.load(proj_dir)
+    try:
+        target = workbench_feedback.find(items, fb_id)
+    except workbench_feedback.FeedbackError as exc:
+        raise _fb_error(exc) from exc
+    if target["status"] == "in_progress":
+        raise WorkbenchError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，不能删除", 409)
     new_items = [it for it in items if it.get("id") != fb_id]
-    if len(new_items) == len(items):
-        raise WorkbenchError("FEEDBACK_NOT_FOUND", f"未找到批注：{fb_id}", 404)
-    _write_feedback(fb_path, new_items)
-    return {"items": list_feedback(root, project_id), "agentPrompt": build_agent_prompt(project_id, new_items)}
+    workbench_feedback.save(proj_dir, new_items)
+    return {"items": new_items, "agentPrompt": build_agent_prompt(project_id, new_items)}
 
 
 def build_agent_prompt(project_id: str, items: list[dict[str, Any]]) -> str:
-    open_items = [it for it in items if it.get("status", "open") == "open"]
+    open_items = [it for it in items if it.get("status", "open") in workbench_feedback.PENDING]
     if not open_items:
-        return f"项目 `{project_id}` 当前无未处理（open）批注。"
+        return f"项目 `{project_id}` 当前没有待处理的批注。"
     lines = [
         f"请按工作台审片批注文件 `projects/{project_id}/review/feedback.json` 局部修订项目 `{project_id}`（严禁无关大改）：",
         "",
@@ -712,8 +714,11 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]]) -> str:
         sev = "必改" if it.get("severity") == "must" else "建议"
         attr_tag = it.get("attribution") or "local-project"
         lines.append(f"- [{it.get('id')}][{sev}][{it.get('category', '质感')} · {attr_tag}] {loc} · {scope}：{it.get('comment')}")
+        reopen_notes = [h.get("note") for h in it.get("history") or [] if h.get("to") == "reopened" and h.get("note")]
+        if reopen_notes:
+            lines.append(f"  - 用户退回说明：{reopen_notes[-1]}")
     lines.append("")
-    lines.append("修订后请抽帧看图复验相关时间点并重导成片，再将对应批注标记为 resolved。")
+    lines.append("修订后请抽帧看图复验相关时间点并重导成片；批注状态由工作台在你确认修好后更新为 fixed，最终由用户确认。")
     return "\n".join(lines)
 
 
@@ -1194,6 +1199,21 @@ class JobManager:
         self.root = root
         self.store = workbench_jobs.JobStore(jobs_dir or (root / ".workbench" / "jobs"))
         self._hf_procs: dict[str, subprocess.Popen] = {}
+        self.claude_bin: str | None = None  # 测试可注入假 claude；缺省自动查找
+        workbench_agent.recover_interrupted(root, self.store)
+
+    def start_revision(self, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """发起 Agent 修订（只能经 /api/projects/<id>/revisions，不走通用 /api/jobs 白名单）。"""
+        pid = validate_ident(project_id, "projectId")
+        proj_dir = safe_resolve(self.root, f"projects/{pid}")
+        if not proj_dir.is_dir():
+            raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+        if not isinstance(payload, dict):
+            raise WorkbenchError("INVALID_PAYLOAD", "请求内容须为 JSON 对象", 400)
+        try:
+            return workbench_agent.RevisionRun(self.root, self.store, pid, payload, claude_bin=self.claude_bin).start()
+        except workbench_agent.AgentError as exc:
+            raise WorkbenchError(exc.code, exc.message, exc.status) from exc
 
     def list_jobs(self) -> list[dict[str, Any]]:
         return self.store.list(30)
@@ -1585,6 +1605,28 @@ window.__ready = true;
             if proc.poll() is None:
                 proc.terminate()
         self._hf_procs.clear()
+
+
+def list_revisions_api(root: Path, project_id: str) -> list[dict[str, Any]]:
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    return workbench_agent.list_revisions(proj_dir)
+
+
+def get_revision_api(root: Path, project_id: str, revision_id: str) -> dict[str, Any]:
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    try:
+        return workbench_agent.read_revision(proj_dir, revision_id)
+    except workbench_agent.AgentError as exc:
+        raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
+def inbox_api(root: Path) -> dict[str, Any]:
+    rows = workbench_agent.inbox(root)
+    return {"projects": rows, "total": sum(r["count"] for r in rows)}
 
 
 def check_compat_api(root: Path, recipe_id: str, target_style: str) -> dict[str, Any]:

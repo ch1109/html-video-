@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""工作台 Agent 修订闭环（S6-W1 T2.5）：全部用假 claude 驱动，不产生 API 调用。"""
+from __future__ import annotations
+
+import json
+import os
+import stat
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+from tools import workbench, workbench_agent as wa, workbench_api as api, workbench_feedback as fb
+
+FAKE = Path(__file__).resolve().parent / "fixtures" / "fake_claude.py"
+PID = "PROJECT-W1-T"
+
+
+# ---------------------------------------------------------------- 夹具
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(root), "-c", "user.email=t@example.invalid", "-c", "user.name=t", *args],
+                   check=True, capture_output=True)
+
+
+@pytest.fixture
+def ws(tmp_path: Path, monkeypatch) -> dict:
+    root = tmp_path / "ws"
+    proj = root / "projects" / PID
+    for d in ("composition", "plan", "exports", "review"):
+        (proj / d).mkdir(parents=True)
+    (proj / "composition" / "index.html").write_text("<html></html>", encoding="utf-8")
+    (proj / "plan" / "storyboard.json").write_text("{}", encoding="utf-8")
+    (proj / "exports" / "v001.mp4").write_bytes(b"old")
+    (proj / "project.json").write_text(json.dumps({
+        "projectId": PID, "status": "awaiting_review", "engine": "hyperframes",
+        "exports": [{"version": "v001", "path": "exports/v001.mp4"}],
+        "statusHistory": [{"status": "awaiting_review", "at": "2026-12-06T00:00:00"}],
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    (root / ".gitignore").write_text(".workbench/\n*.mp4\n", encoding="utf-8")
+    _git(root, "init", "-q")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "init")
+
+    for sec, text in ((1.0, "标题入场太生硬"), (3.0, "数字卡片偏暗")):
+        api.add_feedback(root, PID, {"timeSec": sec, "comment": text, "severity": "must", "category": "动效"})
+
+    wrapper = tmp_path / "claude"
+    wrapper.write_text(f"#!/bin/sh\nexec '{sys.executable}' '{FAKE}' \"$@\"\n", encoding="utf-8")
+    wrapper.chmod(wrapper.stat().st_mode | stat.S_IEXEC)
+    argv_log = tmp_path / "argv.json"
+    monkeypatch.setenv("FAKE_CLAUDE_ARGV_LOG", str(argv_log))
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "fix")
+
+    jm = api.JobManager(root)
+    jm.claude_bin = str(wrapper)
+    return {"root": root, "proj": proj, "jm": jm, "argv": argv_log, "wrapper": str(wrapper)}
+
+
+def _wait(jm: api.JobManager, job_id: str, timeout: float = 20.0) -> dict:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        job = jm.get_job(job_id)
+        if job["status"] != "running":
+            return job
+        time.sleep(0.05)
+    raise AssertionError(f"任务超时：{jm.get_job(job_id)}")
+
+
+def _items(ws: dict) -> dict[str, dict]:
+    return {it["id"]: it for it in fb.load(ws["proj"])}
+
+
+def _rev(ws: dict, rev_id: str = "REV-001") -> dict:
+    return json.loads((ws["proj"] / "review" / "revisions" / f"{rev_id}.json").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- 纯函数
+def test_command_whitelist_and_no_dangerous_flags():
+    cmd = wa.build_command("/bin/claude", "提示", PID, session_id="sid", model="sonnet", budget_usd=3)
+    joined = " ".join(cmd)
+    assert "dangerously" not in joined and "bypassPermissions" not in joined
+    assert cmd[cmd.index("--permission-mode") + 1] == "dontAsk"
+    assert "--strict-mcp-config" in cmd and cmd[cmd.index("--setting-sources") + 1] == "project"
+    assert cmd[cmd.index("--max-budget-usd") + 1] == "3.00"
+    assert cmd[cmd.index("--session-id") + 1] == "sid" and "--resume" not in cmd
+    tools = cmd[cmd.index("--allowedTools") + 1:]
+    assert f"Edit(./projects/{PID}/**)" in tools and f"Write(./projects/{PID}/**)" in tools
+    assert all(not t.startswith("Bash(ffmpeg") for t in tools)
+    assert not any("promote-style" in t or " init" in t for t in tools)
+    assert f"Bash(.venv/bin/python tools/studio.py render --project projects/{PID}:*)" in tools
+    resumed = wa.build_command("/bin/claude", "p", PID, session_id="sid", resume=True)
+    assert resumed[resumed.index("--resume") + 1] == "sid" and "--session-id" not in resumed
+
+
+def test_prompt_lists_items_bounds_and_report_path():
+    items = [{"id": "FB-001", "timeSec": 1.5, "frame": 45, "comment": "太暗", "severity": "must", "category": "质感",
+              "history": [{"to": "reopened", "note": "还是暗"}]}]
+    p = wa.build_prompt(PID, items, "REV-002", from_version="v003", auto_render=True)
+    assert "[FB-001][必改][质感] @1.50s (F45)" in p and "用户退回说明（最新）：还是暗" in p
+    assert f"projects/{PID}/review/revisions/REV-002.agent.json" in p
+    assert "--compare v003" in p and "--times 1.50" in p and "studio.py render" in p
+    p2 = wa.build_prompt(PID, items, "REV-002", from_version=None, auto_render=False)
+    assert "不要**运行 render" in p2 and "--compare" not in p2
+
+
+def test_stream_translator_readable_and_collects_result(tmp_path: Path):
+    tr = wa.StreamTranslator(tmp_path, tmp_path / "raw.jsonl")
+    assert "模型 m1" in tr(json.dumps({"type": "system", "subtype": "init", "session_id": "s", "model": "m1"}))
+    line = tr(json.dumps({"type": "assistant", "message": {"content": [
+        {"type": "tool_use", "name": "Edit", "input": {"file_path": str(tmp_path.resolve() / "projects/a.html")}}]}}))
+    assert line.strip() == "· 编辑 projects/a.html"
+    assert "拒绝" in tr(json.dumps({"type": "system", "subtype": "permission_denied"}))
+    assert tr("not json\n") == "not json\n"
+    out = tr(json.dumps({"type": "result", "subtype": "success", "is_error": False, "total_cost_usd": 1.234,
+                         "duration_ms": 61000, "num_turns": 9, "session_id": "s2", "result": "好了"}))
+    assert "$1.23" in out and "61s" in out
+    assert (tr.cost_usd, tr.session_id, tr.denials, tr.final_text) == (1.234, "s2", 1, "好了")
+    assert len((tmp_path / "raw.jsonl").read_text(encoding="utf-8").splitlines()) == 5
+
+
+def test_feedback_state_machine_rules():
+    it = fb.normalize({"id": "FB-1", "status": "resolved"})
+    assert it["status"] == "verified"
+    it = fb.normalize({"id": "FB-2", "status": "open"})
+    with pytest.raises(fb.FeedbackError):
+        fb.transition(it, "fixed", by="user")
+    fb.transition(it, "in_progress", by="agent", revision_id="REV-001")
+    with pytest.raises(fb.FeedbackError) as ei:
+        fb.transition(it, "verified", by="user")
+    assert ei.value.code == "FEEDBACK_LOCKED"
+    fb.transition(it, "fixed", by="agent", version="v002", revision_id="REV-001")
+    with pytest.raises(fb.FeedbackError):
+        fb.transition(it, "verified", by="agent")
+    with pytest.raises(fb.FeedbackError) as ei:
+        fb.transition(it, "reopened", by="user")
+    assert ei.value.code == "NOTE_REQUIRED"
+    fb.transition(it, "reopened", by="user", note="还不够")
+    fb.transition(it, "in_progress", by="agent", revision_id="REV-002")
+    assert fb.status_before_in_progress(it) == "reopened"
+    assert [h["to"] for h in it["history"]] == ["in_progress", "fixed", "reopened", "in_progress"]
+
+
+# ---------------------------------------------------------------- 完整闭环
+def test_full_loop_fixes_and_records_everything(ws):
+    job = ws["jm"].start_revision(PID, {"budgetUsd": 2})
+    assert job["status"] == "running" and job["revisionId"] == "REV-001"
+    assert all(it["status"] == "in_progress" for it in _items(ws).values())
+    job = _wait(ws["jm"], job["id"])
+    assert job["status"] == "done", job["logs"]
+    assert job["toVersion"] == "v002" and job["costUsd"] == 0.42
+
+    items = _items(ws)
+    assert all(it["status"] == "fixed" and it["fixedIn"] == "v002" for it in items.values())
+    assert items["FB-001"]["history"][-1]["by"] == "agent"
+
+    rev = _rev(ws)
+    assert rev["status"] == "done" and rev["fromVersion"] == "v001" and rev["toVersion"] == "v002"
+    assert rev["reportSource"] == "agent" and rev["outsideChanges"] == []
+    assert f"projects/{PID}/composition/index.html" in rev["changedFiles"]
+    assert [r["outcome"] for r in rev["results"]] == ["fixed", "fixed"]
+    assert rev["sessionId"] and rev["costUsd"] == 0.42
+
+    cfg = json.loads((ws["proj"] / "project.json").read_text(encoding="utf-8"))
+    assert cfg["status"] == "revising" and "REV-001" in cfg["statusHistory"][-1]["note"]
+    ledger = json.loads((ws["proj"] / "runs" / "effort-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["agentRevisions"][0]["revisionId"] == "REV-001"
+
+    assert "· 读取 projects/" in job["logs"] and "· 编辑 projects/" in job["logs"]
+    assert "修订 REV-001 结束：done" in job["logs"]
+    argv = json.loads(ws["argv"].read_text(encoding="utf-8"))
+    assert argv[argv.index("--max-budget-usd") + 1] == "2.00"
+
+    assert api.inbox_api(ws["root"])["total"] == 2
+
+
+def test_partial_results_revert_unfixed(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "partial")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "done"
+    items = _items(ws)
+    assert items["FB-001"]["status"] == "fixed"
+    assert items["FB-002"]["status"] == "open"
+    assert "需要换素材" in items["FB-002"]["history"][-1]["note"]
+
+
+def test_missing_report_falls_back(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "no_report")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "done-with-warnings"
+    rev = _rev(ws)
+    assert rev["reportSource"] == "workbench-fallback" and rev["toVersion"] == "v002"
+    assert all(it["status"] == "open" for it in _items(ws).values())
+
+
+def test_outside_change_marks_needs_attention_without_rollback(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "outside")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "needs-attention"
+    assert _rev(ws)["outsideChanges"] == ["stray.txt"]
+    assert (ws["root"] / "stray.txt").is_file()  # 不自动回滚
+    assert "项目目录之外出现了改动" in job["logs"]
+
+
+def test_pre_existing_dirty_files_are_not_blamed(ws):
+    (ws["root"] / "concurrent.txt").write_text("另一个会话的改动", encoding="utf-8")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "done" and _rev(ws)["outsideChanges"] == []
+
+
+def test_error_marks_failed_and_reverts(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "error")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "failed"
+    assert all(it["status"] == "open" for it in _items(ws).values())
+    assert "error_max_budget_usd" in _items(ws)["FB-001"]["history"][-1]["note"]
+    assert _rev(ws)["costUsd"] == 5.01
+
+
+def test_denied_operations_are_reported(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "denied")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "done-with-warnings"
+    assert _rev(ws)["permissionDenials"] == 1 and "被权限规则拒绝" in job["logs"]
+
+
+def test_concurrency_lock_and_cancel(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "sleep")
+    job = ws["jm"].start_revision(PID, {"feedbackIds": ["FB-001"]})
+    with pytest.raises(api.WorkbenchError) as ei:
+        ws["jm"].start_revision(PID, {"feedbackIds": ["FB-002"]})
+    assert ei.value.status == 409 and ei.value.code == "REVISION_RUNNING"
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.update_feedback(ws["root"], PID, "FB-001", {"status": "verified"})
+    assert ei.value.status == 409
+    with pytest.raises(api.WorkbenchError):
+        api.delete_feedback(ws["root"], PID, "FB-001")
+
+    time.sleep(0.5)
+    ws["jm"].cancel_job(job["id"])
+    job = _wait(ws["jm"], job["id"])
+    assert job["status"] == "cancelled"
+    items = _items(ws)
+    assert items["FB-001"]["status"] == "open" and items["FB-001"]["history"][-1]["note"] == "任务被取消"
+    assert items["FB-002"]["status"] == "open" and len(items["FB-002"]["history"]) == 1
+
+
+def test_validation_errors(ws):
+    jm = ws["jm"]
+    for payload, code in (({"budgetUsd": 0}, "INVALID_BUDGET"), ({"budgetUsd": 999}, "INVALID_BUDGET"),
+                          ({"model": "a b"}, "INVALID_MODEL"), ({"feedbackIds": ["FB-404"]}, "FEEDBACK_NOT_FOUND"),
+                          ({"resumeRevisionId": "REV-009"}, "REVISION_NOT_FOUND")):
+        with pytest.raises(api.WorkbenchError) as ei:
+            jm.start_revision(PID, payload)
+        assert ei.value.code == code
+    assert all(it["status"] == "open" for it in _items(ws).values())
+
+    cfg = json.loads((ws["proj"] / "project.json").read_text(encoding="utf-8"))
+    cfg["status"] = "approved"
+    (ws["proj"] / "project.json").write_text(json.dumps(cfg), encoding="utf-8")
+    with pytest.raises(api.WorkbenchError) as ei:
+        jm.start_revision(PID, {})
+    assert ei.value.code == "PROJECT_APPROVED" and ei.value.status == 409
+
+
+def test_no_pending_feedback(ws):
+    for fid in ("FB-001", "FB-002"):
+        api.update_feedback(ws["root"], PID, fid, {"status": "ignored"})
+    with pytest.raises(api.WorkbenchError) as ei:
+        ws["jm"].start_revision(PID, {})
+    assert ei.value.code == "NO_PENDING_FEEDBACK"
+
+
+def test_reopen_then_resume_same_session(ws):
+    jm = ws["jm"]
+    _wait(jm, jm.start_revision(PID, {})["id"])
+    sid = _rev(ws)["sessionId"]
+    api.update_feedback(ws["root"], PID, "FB-001", {"status": "verified"})
+    api.update_feedback(ws["root"], PID, "FB-002", {"status": "reopened", "note": "还是偏暗，再提亮一档"})
+    job = _wait(jm, jm.start_revision(PID, {"resumeRevisionId": "REV-001", "note": "再提亮一档"})["id"])
+    assert job["revisionId"] == "REV-002" and job["status"] == "done"
+    argv = json.loads(ws["argv"].read_text(encoding="utf-8"))
+    assert argv[argv.index("--resume") + 1] == sid
+    prompt = argv[argv.index("-p") + 1]
+    assert "补充说明：再提亮一档" in prompt and "还是偏暗" in prompt and "[FB-001]" not in prompt
+    items = _items(ws)
+    assert items["FB-001"]["status"] == "verified"
+    assert items["FB-002"]["status"] == "fixed" and items["FB-002"]["fixedIn"] == "v003"
+    assert _rev(ws, "REV-002")["resumedFrom"] == "REV-001"
+
+
+def test_restart_recovers_interrupted_revision(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "sleep")
+    job = ws["jm"].start_revision(PID, {})
+    time.sleep(0.3)
+    # 模拟工作台进程崩溃：任务记录仍是 running，随后由新进程加载
+    meta = ws["root"] / ".workbench" / "jobs" / f"{job['id']}.json"
+    assert json.loads(meta.read_text(encoding="utf-8"))["status"] == "running"
+    jm2 = api.JobManager(ws["root"])
+    j2 = jm2.get_job(job["id"])
+    assert j2["status"] == "interrupted" and j2["recovered"] is True
+    assert all(it["status"] == "open" for it in _items(ws).values())
+    assert _rev(ws)["status"] == "interrupted"
+    ws["jm"].cancel_job(job["id"])
+    _wait(ws["jm"], job["id"])
+
+
+def test_http_revisions_and_inbox(ws):
+    server = workbench.WorkbenchServer(("127.0.0.1", 0), ws["root"], Path(workbench.__file__).resolve().parent.parent / "workbench")
+    server.job_manager.claude_bin = ws["wrapper"]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        req = urllib.request.Request(f"{base}/api/projects/{PID}/revisions", method="POST",
+                                     data=json.dumps({"feedbackIds": ["FB-002"]}).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            assert resp.status == 202
+            job = json.loads(resp.read())["job"]
+        _wait(server.job_manager, job["id"])
+        with urllib.request.urlopen(f"{base}/api/projects/{PID}/revisions", timeout=10) as resp:
+            revs = json.loads(resp.read())["revisions"]
+        assert [r["id"] for r in revs] == ["REV-001"]
+        with urllib.request.urlopen(f"{base}/api/projects/{PID}/revisions/REV-001", timeout=10) as resp:
+            assert json.loads(resp.read())["revision"]["toVersion"] == "v002"
+        with urllib.request.urlopen(f"{base}/api/inbox", timeout=10) as resp:
+            inbox = json.loads(resp.read())
+        assert inbox["total"] == 1 and inbox["projects"][0]["items"][0]["id"] == "FB-002"
+        req = urllib.request.Request(f"{base}/api/jobs/{job['id']}/cancel", method="POST", data=b"{}")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            assert json.loads(resp.read())["job"]["status"] == "done"
+    finally:
+        server.shutdown()
+        server.server_close()

@@ -171,8 +171,9 @@ def test_feedback_crud_and_agent_prompt(tmp_path: Path):
     assert "12.50s" in out["agentPrompt"]
 
     upd = api.update_feedback(root, "PROJECT-DEMO-DIR", "FB-001", {"status": "resolved"})
-    assert upd["item"]["status"] == "resolved"
-    assert "无未处理" in upd["agentPrompt"]
+    assert upd["item"]["status"] == "verified"  # S6-W1：历史 resolved 统一映射为 verified
+    assert upd["item"]["history"][-1]["by"] == "user"
+    assert "没有待处理" in upd["agentPrompt"]
 
     d = api.delete_feedback(root, "PROJECT-DEMO-DIR", "FB-001")
     assert d["items"] == []

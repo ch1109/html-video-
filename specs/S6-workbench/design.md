@@ -44,7 +44,6 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
      "Bash(.venv/bin/python tools/studio.py check --project projects/<PID>:*)"
      "Bash(.venv/bin/python tools/studio.py render --project projects/<PID>:*)"
      "Bash(.venv/bin/python tools/workbench_frames.py --project projects/<PID>:*)"
-     "Bash(.venv/bin/python tools/check_output.py:*)"
      "Bash(ffprobe:*)"
   cwd = 仓库根目录；start_new_session=True（取消时整组终止）
 ```
@@ -146,3 +145,17 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
 | 渲染时间长、花费高 | 设预算上限；可关闭自动渲染；可以取消 |
 | Agent 声称修好了，实际没修好 | 状态最多到 `fixed`，必须经用户对照确认；报告中的客观字段由工作台计算 |
 | `--setting-sources project` 导致登录信息缺失 | T1.1 实测；如果不行，改为默认设置来源并改用 `--bare` 等方式排除 hooks，再复测 |
+
+## 9. 实施偏差记录（T2，2026-12-06）
+
+| 原设计 | 实际实现 | 原因 |
+|---|---|---|
+| Agent 直接写 `REV-NNN.json` | Agent 只写 `REV-NNN.agent.json`（results / notes），`REV-NNN.json` 全部由工作台生成 | 防止 Agent 覆盖工作台计算的客观字段（改动文件、版本、花费） |
+| 白名单含 `tools/check_output.py` | 移除 | 它会往 `--project` 指定的任意目录写运行记录；`studio.py render` 已内含同一终检 |
+| studio 子命令放行 plan/assemble/check/render | 另加只读的 `status` | 方便 Agent 查看项目状态 |
+| 未规定项目状态如何回退 | 发起时由工作台调用 `project_state.advance(..., "revising", note=…)` | `render` 要求 `checked`，从 `awaiting_review` 回退必须经 `revising` 并写原因；确定性步骤交给代码 |
+| 未规定已批准项目 | 已批准项目发起修订返回 409 `PROJECT_APPROVED` | 遵守「未经批准不得改变历史资产」 |
+| `agent_revise` 加入 `ALLOWED_JOB_ACTIONS` | 不加入；只能通过 `POST /api/projects/<id>/revisions` 发起 | 避免绕过参数校验 |
+| 无 | 工作台重启时 `recover_interrupted()` 把被中断修订锁定的批注退回原状态 | 否则批注会永久锁在 in_progress |
+| 无 | 发起前项目外已有的未提交改动不计入越界（按 mtime 对比快照） | 并发会话的既有改动不应归到 Agent 头上 |
+| 批注模块在 `workbench_api.py` 内 | 拆出 `tools/workbench_feedback.py` 状态机 | 单一职责，Agent 模块与 API 共用 |
