@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "ORIGIN-2026", "headline": "简单组装难过穿透", "highlightMetric": "NO BYPASS", "subnote": "贴牌避税窗口已关", "holdSec": 2.0, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "原产地审计 // 01", "headline": "简单组装难过穿透", "highlightMetric": "贴牌失效", "subnote": "贴牌避税窗口已关闭", "holdSec": 2.0, "exitDirection": "none"}});

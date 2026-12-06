@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "数据分类划界", "leftTitle": "一般经营", "leftValue": "可控流转", "rightTitle": "重要数据", "rightValue": "严格评估", "verdictText": "先划重要数据边界", "tiltDeg": 10, "holdSec": 1.8}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "先划重要数据边界", "leftTitle": "一般经营", "leftValue": "常规流转", "rightTitle": "重要数据", "rightValue": "严格评估", "verdictText": "出境先区分重要数据", "tiltDeg": 10, "holdSec": 1.8}});

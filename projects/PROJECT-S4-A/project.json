@@ -37,6 +37,38 @@
         "wallSec": 13.74,
         "log": "checks/render-v001.log"
       },
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "8e8817bc9e849159eb3d579cdfa120165e97503b4d527fb633c228b3d0054063",
+      "compositionFingerprint": "sha256:3f708643c6f5ea36c597b6c3a5b89aad2f3f182d327d886c6eb6b0d6a3fec750",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.2,
+        "wallSec": 12.33,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "按独立评审全片精修：修复切幕毫秒缝隙、孤行排版、保护区与暗房质感",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "3fb721413b7e53520dad543297966fbefbde57efa632ea0fd6b5cd90be4a5f26",
+      "compositionFingerprint": "sha256:b60876bb54da92b191eee0c363c3a4a48394863a8a0d2fe17d47006ad902c42e",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 10.9,
+        "wallSec": 12.16,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "三轮工艺升级：暖棉纸实体叠层、清零溢出、闭环alignment与motion断言",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -72,6 +104,68 @@
       "status": "awaiting_review",
       "at": "2026-12-06T21:24:00",
       "runId": "RUN-20261206-212400-b597"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T21:38:41",
+      "runId": "RUN-20261206-213841-96f3",
+      "note": "按独立评审全片精修：修复切幕毫秒缝隙、孤行排版、保护区与暗房质感"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:38:41",
+      "runId": "RUN-20261206-213841-de8a"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:38:41",
+      "runId": "RUN-20261206-213841-b592"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:38:55",
+      "runId": "RUN-20261206-213855-f41f"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:39:07",
+      "runId": "RUN-20261206-213907-b513"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:39:13",
+      "runId": "RUN-20261206-213913-3be5"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T21:51:04",
+      "runId": "RUN-20261206-215104-59f7",
+      "note": "三轮工艺升级：暖棉纸实体叠层、清零溢出、闭环alignment与motion断言"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:51:04",
+      "runId": "RUN-20261206-215104-9c84"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:51:04",
+      "runId": "RUN-20261206-215104-f31d"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:51:33",
+      "runId": "RUN-20261206-215133-d995"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:51:45",
+      "runId": "RUN-20261206-215145-7369"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:51:51",
+      "runId": "RUN-20261206-215151-68b0"
     }
   ]
 }

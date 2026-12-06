@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC04': {"sectionTag": "核查费用叠加", "leftTitle": "残余毛利", "leftValue": "微利", "rightTitle": "核查申报", "rightValue": "压垮", "verdictText": "低附加值净利归零", "tiltDeg": -12, "holdSec": 2.0}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC04': {"caseCode": "成本叠加 // 04", "sectionTitle": "三项成本压垮净利", "steps": ["高碳配额单吨九十欧", "跨境第三方核查开销", "申报人工压零净利"], "accentNote": "低附加值订单无利润可言", "holdSec": 2.0, "exitDirection": "none"}});

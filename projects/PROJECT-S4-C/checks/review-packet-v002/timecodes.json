@@ -1,0 +1,119 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "shots": [
+    {
+      "shotId": "S001",
+      "frames": [
+        0,
+        145
+      ],
+      "scriptText": "想靠海外简单组装拿低关税原产地证，现在的穿透核查根本绕不过去。",
+      "displayText": "贴牌难过穿透",
+      "cues": [
+        {
+          "name": "sc01-enter",
+          "frame": 7,
+          "anchorText": "靠"
+        }
+      ]
+    },
+    {
+      "shotId": "S002",
+      "frames": [
+        145,
+        279
+      ],
+      "scriptText": "监管不只看成品在哪贴标，更要顺着物料清单一直追到核心料件。",
+      "displayText": "BOM追溯核心件",
+      "cues": [
+        {
+          "name": "sc02-enter",
+          "frame": 145,
+          "anchorText": "监"
+        }
+      ]
+    },
+    {
+      "shotId": "S003",
+      "frames": [
+        279,
+        418
+      ],
+      "scriptText": "打开实景审计台核对现场记录，装配工位和真实投料必须一一对应。",
+      "displayText": "实景工位核对",
+      "cues": [
+        {
+          "name": "sc03-enter",
+          "frame": 279,
+          "anchorText": "打"
+        }
+      ]
+    },
+    {
+      "shotId": "S004",
+      "frames": [
+        418,
+        543
+      ],
+      "scriptText": "如果本地加工增值未达到百分之三十五，原产地资格直接失效。",
+      "displayText": "增值不足即失效",
+      "cues": [
+        {
+          "name": "sc04-enter",
+          "frame": 418,
+          "anchorText": "如"
+        }
+      ]
+    },
+    {
+      "shotId": "S005",
+      "frames": [
+        543,
+        668
+      ],
+      "scriptText": "再核对第二段流水单据样本，物流轨迹和报关凭证缺一不可。",
+      "displayText": "核对流水单据",
+      "cues": [
+        {
+          "name": "sc05-enter",
+          "frame": 543,
+          "anchorText": "再"
+        }
+      ]
+    },
+    {
+      "shotId": "S006",
+      "frames": [
+        668,
+        802
+      ],
+      "scriptText": "从核心原料入库到终端成品出货，每道实质加工都要有据可查。",
+      "displayText": "加工链条留痕",
+      "cues": [
+        {
+          "name": "sc06-enter",
+          "frame": 668,
+          "anchorText": "从"
+        }
+      ]
+    },
+    {
+      "shotId": "S007",
+      "frames": [
+        802,
+        931
+      ],
+      "scriptText": "只做表面转口不落地制造，省下的关税早晚加倍罚回。",
+      "displayText": "转口早晚罚回",
+      "cues": [
+        {
+          "name": "sc07-enter",
+          "frame": 802,
+          "anchorText": "只"
+        }
+      ]
+    }
+  ],
+  "tailNote": "末幕裁决卡稳态停帧约 0.6 秒收束，保证口播收尾自然。"
+}

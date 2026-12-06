@@ -10,7 +10,17 @@
   "modelTokens": "unknown",
   "unrelatedReruns": 0,
   "failedRuns": 3,
-  "notes": "S4-B 流程步骤清单+主动 R3 原创高潮 Scene（AT-28）；SC05 手写四维红线门禁矩阵；如实记录初次 check 因 SC05 缺 data-composition-id 失败及状态机阻断共 3 次异常跑次，通过 revise 补齐后终检 11/11 pass。",
-  "reviewerScore": null,
+  "notes": "S4-B 流程步骤清单+主动 R3 原创高潮 SC05（AT-28）；如实记录前期 3 次异常跑次；经三轮修复（消除 SC05 孤行、切幕毫秒无缝、03 项消歧、暖棉纸矩阵与阶梯点亮），独立复核从 2.89 -> 3.75 -> 4.29 (minDim=4.00) 全维 >= 4.0 通过。",
+  "reviewerScore": {
+    "weighted": 4.29,
+    "minDim": 4.0,
+    "dimensions": {
+      "visualQuality": 4.2,
+      "motionRhythm": 4.2,
+      "styleConsistency": 4.0,
+      "readability": 4.65,
+      "techCompliance": 4.55
+    }
+  },
   "userApproved": false
 }

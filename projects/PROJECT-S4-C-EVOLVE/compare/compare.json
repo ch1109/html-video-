@@ -5,14 +5,14 @@
       "projectId": "PROJECT-S4-C",
       "projectDir": "projects/PROJECT-S4-C",
       "creativeMode": null,
-      "version": "v002",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-C/exports/v002.mp4",
-      "sha256": "bd5a885b34dc6af0a9dd8a6b4b6c805e23107e1b15796de897be870ee55c2030",
+      "version": "v004",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-C/exports/v004.mp4",
+      "sha256": "6ac9608c63b3a6efcd5cc022101b0122e7c06f4adb77a5d96301e8dbeb15ac08",
       "durationSec": 31.033,
       "staticRunSec": {
-        "startFrame": 93,
-        "endFrame": 144,
-        "sec": 1.733
+        "startFrame": 874,
+        "endFrame": 930,
+        "sec": 1.9
       },
       "blankRunCount": 0,
       "loudnessLufs": {
@@ -28,9 +28,9 @@
       "projectId": "PROJECT-S4-C-EVOLVE",
       "projectDir": "projects/PROJECT-S4-C-EVOLVE",
       "creativeMode": "evolve",
-      "version": "v001",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-C-EVOLVE/exports/v001.mp4",
-      "sha256": "075a741a7c1cdb0e0ba320175d92aa7c96bc998ace18af9f3c91190b5c27c61d",
+      "version": "v003",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-C-EVOLVE/exports/v003.mp4",
+      "sha256": "cd5a6498c69e8d33d0464b69280033b521a43df2d06e60dec3e1aebd13e26a57",
       "durationSec": 31.033,
       "staticRunSec": {
         "startFrame": 94,
@@ -50,16 +50,16 @@
   },
   "rhythm": {
     "a": {
-      "windows": 18,
-      "windowsPerSec": 0.58,
-      "holdMedianSec": 2.03,
-      "holdLongestSec": 4.3
+      "windows": 16,
+      "windowsPerSec": 0.516,
+      "holdMedianSec": 1.57,
+      "holdLongestSec": 3.17
     },
     "b": {
       "windows": 18,
       "windowsPerSec": 0.58,
       "holdMedianSec": 2.23,
-      "holdLongestSec": 3.77
+      "holdLongestSec": 3.8
     }
   },
   "events": {
@@ -69,14 +69,13 @@
         "b": 0.0,
         "deltaFrames": 0,
         "aWhat": [
-          "appear r0c1,r1c1,r1c2",
-          "change r0c0,r0c2,r0c3,r1c0,r1c3",
-          "appear r3c1,r3c2"
+          "appear r1c0,r1c1,r1c2,r2c1,r3c1,r3c2",
+          "change r0c0,r0c1,r0c2,r0c3,r1c3,r2c0,r2c2,r2c3",
+          "change r2c2"
         ],
         "bWhat": [
-          "appear r0c0,r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2",
-          "change r0c3,r1c0,r1c3,r2c0",
-          "change r1c2",
+          "appear r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2",
+          "change r0c3,r2c0,r2c3",
           "change r2c2"
         ]
       },
@@ -96,8 +95,8 @@
         "b": 4.766,
         "deltaFrames": 0,
         "aWhat": [
-          "appear r0c1,r1c1,r1c2",
-          "change r0c0,r0c2,r0c3,r1c0,r1c3,r3c1,r3c2"
+          "appear r1c0,r1c1,r1c2",
+          "change r0c0,r0c1,r0c2,r0c3,r1c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2"
         ],
         "bWhat": [
           "cut",
@@ -121,8 +120,7 @@
         "b": 9.233,
         "deltaFrames": 0,
         "aWhat": [
-          "appear r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3",
-          "change r0c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2"
+          "cut"
         ],
         "bWhat": [
           "cut"
@@ -134,7 +132,7 @@
         "deltaFrames": 0,
         "aWhat": [
           "cut",
-          "change r1c0,r1c1,r1c2,r2c0,r2c1,r2c2"
+          "change r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2"
         ],
         "bWhat": [
           "cut"
@@ -169,15 +167,12 @@
         "b": 22.2,
         "deltaFrames": 0,
         "aWhat": [
-          "disappear r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2",
-          "change r2c3,r3c1,r3c2",
-          "change r1c1",
-          "change r1c1"
+          "cut"
         ],
         "bWhat": [
           "cut",
           "change r1c1",
-          "appear r2c1"
+          "change r2c1"
         ]
       },
       {
@@ -196,22 +191,21 @@
         "b": 26.666,
         "deltaFrames": 0,
         "aWhat": [
-          "disappear r0c0,r0c1,r0c2,r1c1,r2c0,r2c1,r3c1,r3c2",
-          "change r0c3,r1c0,r1c2,r1c3,r2c2,r2c3,r3c0",
-          "change r1c0,r1c1,r1c2,r2c0,r2c1"
+          "disappear r0c0,r0c1,r0c2,r1c3,r2c0,r2c1,r2c2,r2c3",
+          "change r0c3,r1c0,r1c1,r1c2,r3c1,r3c2",
+          "change r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2"
         ],
         "bWhat": [
           "cut",
           "change r1c2",
-          "change r2c0,r2c1,r2c2,r2c3"
+          "change r2c1,r2c2"
         ]
       },
       {
-        "a": 28.333,
+        "a": 28.6,
         "b": 28.6,
-        "deltaFrames": 8,
+        "deltaFrames": 0,
         "aWhat": [
-          "change r3c2",
           "change r3c1,r3c2"
         ],
         "bWhat": [
@@ -233,9 +227,7 @@
       }
     ],
     "unpairedA": [
-      15.533,
-      16.933,
-      29.733
+      22.766
     ],
     "unpairedB": [
       9.833,
@@ -275,26 +267,26 @@
     "end": 31.033333,
     "reference": {
       "frames": 62,
-      "luma": 29.7,
-      "contrast": 43.4,
-      "saturation": 0.521,
+      "luma": 40.4,
+      "contrast": 60.9,
+      "saturation": 0.484,
       "bw_share": 0,
-      "warmth": -6.6
+      "warmth": -4.2
     },
     "other": {
       "frames": 62,
-      "luma": 32.5,
-      "contrast": 46.1,
-      "saturation": 0.509,
+      "luma": 32.7,
+      "contrast": 46.4,
+      "saturation": 0.506,
       "bw_share": 0,
-      "warmth": -3.3
+      "warmth": -3.5
     },
-    "luma_ratio": 1.09,
-    "contrast_ratio": 1.06,
-    "saturation_ratio": 0.98,
+    "luma_ratio": 0.81,
+    "contrast_ratio": 0.76,
+    "saturation_ratio": 1.05,
     "bw_share_diff": 0,
-    "warmth_diff": 3.3,
-    "same_look": true
+    "warmth_diff": 0.7,
+    "same_look": false
   },
   "local": {
     "sideBySide": "local/side-by-side.mp4",

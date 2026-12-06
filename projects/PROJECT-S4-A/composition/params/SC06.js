@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC06': {"caseCode": "MARGIN-GATE", "headline": "名义毛利非实赚", "highlightMetric": "NEW BAR", "subnote": "排放成本才是真门槛", "holdSec": 2.0, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC06': {"caseCode": "准入门槛 // 06", "headline": "隐含排放即新门槛", "highlightMetric": "财务硬门槛", "subnote": "名义毛利非真实赚取", "holdSec": 2.0, "exitDirection": "none"}});

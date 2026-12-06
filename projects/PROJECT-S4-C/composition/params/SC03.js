@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC03': {"exhibitLabel": "EXHIBIT A // 现场审片台", "fieldBadge": "实景工位核对", "calloutText": "工位投料须一一对应", "framePrefix": "assets/broll-frames-a/f-", "frameStart": 1, "frameEnd": 60, "holdSec": 2.6}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC03': {"exhibitLabel": "实证甲 // 现场审片台", "fieldBadge": "实景工位核对", "calloutText": "工位投料须一一对应", "framePrefix": "assets/broll-frames-a/f-", "frameStart": 1, "frameEnd": 60, "holdSec": 2.6}});

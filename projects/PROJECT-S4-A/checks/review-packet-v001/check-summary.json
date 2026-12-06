@@ -1,0 +1,376 @@
+{
+  "video": {
+    "path": "projects/PROJECT-S4-A/exports/v001.mp4",
+    "version": "v001",
+    "sha256": "959e857644369e5862bd686b53fb180a72effd031d6af13c36e037f0c9a02866",
+    "outputCheckedSameFile": true,
+    "renderedFromFingerprint": "sha256:4aac240d39bd4ac4715c25b797fd203be15e217f606171cc7f2dc2575543b952"
+  },
+  "compositionFingerprint": "sha256:4aac240d39bd4ac4715c25b797fd203be15e217f606171cc7f2dc2575543b952",
+  "tokensLint": {
+    "status": "pass",
+    "metrics": {
+      "filesScanned": 17,
+      "fingerprint": "sha256:4aac240d39bd4ac4715c25b797fd203be15e217f606171cc7f2dc2575543b952"
+    },
+    "checks": [
+      {
+        "name": "files-scanned",
+        "state": "pass",
+        "value": 17,
+        "detail": "composition 下的 html/css/js 文件数"
+      },
+      {
+        "name": "tokens-css",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-family",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "color-palette",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-size",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      }
+    ],
+    "issues": []
+  },
+  "hyperframesCheck": {
+    "status": "needs-review",
+    "metrics": {
+      "fingerprint": "sha256:4aac240d39bd4ac4715c25b797fd203be15e217f606171cc7f2dc2575543b952"
+    },
+    "checks": [
+      {
+        "name": "lint",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "runtime",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "layout",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "motion",
+        "state": "not-tested",
+        "value": null,
+        "detail": "未启用（motion 需 *.motion.json 意图声明）"
+      },
+      {
+        "name": "contrast",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "craft",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "audio",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "contrast-steady",
+        "state": "pass",
+        "value": {
+          "sampleTimes": [
+            0.133,
+            4.2,
+            8.267,
+            12.7,
+            16.933,
+            20.867,
+            24.967,
+            29.033
+          ],
+          "checked": 51,
+          "passed": 51,
+          "warnings": 0,
+          "errors": 0
+        },
+        "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+      },
+      {
+        "name": "brand-safe-area",
+        "state": "not-applicable",
+        "value": null,
+        "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+      }
+    ],
+    "issues": [],
+    "coverage": {
+      "contrast": {
+        "standard": "WCAG AA：正文 4.5:1，大字 3:1",
+        "auto": {
+          "note": "hyperframes 自选 5 个时刻（多落在过渡帧，过渡态 warning 为瞬时）",
+          "sampleTimes": [
+            0,
+            4.373,
+            13.003,
+            20.639,
+            29.066
+          ],
+          "checked": 32,
+          "passed": 32,
+          "warnings": 0
+        },
+        "steady": {
+          "sampleTimes": [
+            0.133,
+            4.2,
+            8.267,
+            12.7,
+            16.933,
+            20.867,
+            24.967,
+            29.033
+          ],
+          "checked": 51,
+          "passed": 51,
+          "warnings": 0,
+          "errors": 0
+        }
+      },
+      "motion": {
+        "assertionsFile": null,
+        "seekSamples": 0,
+        "enabled": false,
+        "assertions": []
+      }
+    }
+  },
+  "mediaOutput": {
+    "status": "pass",
+    "metrics": {
+      "sha256": "959e857644369e5862bd686b53fb180a72effd031d6af13c36e037f0c9a02866"
+    },
+    "checks": [
+      {
+        "name": "spec",
+        "state": "pass",
+        "value": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        },
+        "detail": "期望 1080x1920@30"
+      },
+      {
+        "name": "duration",
+        "state": "pass",
+        "value": {
+          "frames": 872
+        },
+        "detail": "期望 872 帧（容差 1 帧）"
+      },
+      {
+        "name": "audio-present",
+        "state": "pass",
+        "value": true,
+        "detail": null
+      },
+      {
+        "name": "decode",
+        "state": "pass",
+        "value": null,
+        "detail": "完整解码 0 错误"
+      },
+      {
+        "name": "loudness",
+        "state": "pass",
+        "value": {
+          "I": -16.0,
+          "LRA": 1.0,
+          "TP": -4.3
+        },
+        "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+      },
+      {
+        "name": "clipping",
+        "state": "pass",
+        "value": -4.3,
+        "detail": "真峰值 ≥ 0 dBFS 判削波"
+      },
+      {
+        "name": "silence",
+        "state": "pass",
+        "value": [],
+        "detail": "无中段长静音"
+      },
+      {
+        "name": "edge-silence",
+        "state": "pass",
+        "value": {
+          "headSec": 0.0,
+          "tailSec": 0.609
+        },
+        "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+      },
+      {
+        "name": "first-frame",
+        "state": "pass",
+        "value": 0.0437,
+        "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+      },
+      {
+        "name": "static-run",
+        "state": "pass",
+        "value": {
+          "startFrame": 342,
+          "endFrame": 381,
+          "sec": 1.333
+        },
+        "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+      },
+      {
+        "name": "blank-run",
+        "state": "pass",
+        "value": [],
+        "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+      }
+    ],
+    "issues": []
+  },
+  "alignment": {
+    "status": "missing"
+  },
+  "timing": {
+    "rules": [
+      "镜头连续无缺口/重叠",
+      "cue 与镜头起点锚定对齐 token（漂移即报）",
+      "锚点文字与脚本一致",
+      "字幕拼接与脚本逐字一致",
+      "口播尾留上限",
+      "index.html 时长 = 时间轴总长"
+    ],
+    "issues": [],
+    "captions": [
+      {
+        "text": "欧盟碳边境机制正式过渡后",
+        "startFrame": 1,
+        "endFrameExclusive": 60
+      },
+      {
+        "text": "出口利润账本正在被悄悄改写",
+        "startFrame": 60,
+        "endFrameExclusive": 127
+      },
+      {
+        "text": "企业只看合同毛利率百分之十八",
+        "startFrame": 127,
+        "endFrameExclusive": 193
+      },
+      {
+        "text": "却忽略了隐含碳排放成本",
+        "startFrame": 193,
+        "endFrameExclusive": 249
+      },
+      {
+        "text": "实测按每吨九十欧元核算",
+        "startFrame": 249,
+        "endFrameExclusive": 308
+      },
+      {
+        "text": "高碳工序单吨就要吞掉七个百分点",
+        "startFrame": 308,
+        "endFrameExclusive": 382
+      },
+      {
+        "text": "加上跨境第三方核查与申报人工",
+        "startFrame": 382,
+        "endFrameExclusive": 452
+      },
+      {
+        "text": "低附加值订单净利直接归零",
+        "startFrame": 452,
+        "endFrameExclusive": 509
+      },
+      {
+        "text": "同一品类改走绿电冶炼路线",
+        "startFrame": 509,
+        "endFrameExclusive": 569
+      },
+      {
+        "text": "碳差价立刻拉出十二点优势",
+        "startFrame": 569,
+        "endFrameExclusive": 627
+      },
+      {
+        "text": "账面毛利高不等于真实赚钱",
+        "startFrame": 627,
+        "endFrameExclusive": 690
+      },
+      {
+        "text": "隐含排放成本才是新门槛",
+        "startFrame": 690,
+        "endFrameExclusive": 750
+      },
+      {
+        "text": "算清每吨碳账",
+        "startFrame": 750,
+        "endFrameExclusive": 786
+      },
+      {
+        "text": "才能守住下一轮欧洲订单定价权",
+        "startFrame": 786,
+        "endFrameExclusive": 854
+      }
+    ]
+  },
+  "notCovered": [
+    "Reviewer 只能看静态帧与音频包络，无法感知连续运动与听感",
+    "平台安全区按 HyperFrames 内置预设，未在真机 App 叠层核对"
+  ]
+}

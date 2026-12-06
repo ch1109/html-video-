@@ -12,8 +12,14 @@
       padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .ev-top {
+      position: relative;
       display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 2px solid var(--color-brass); padding-bottom: 18px;
+      border-bottom: 4px solid var(--color-brass); padding-bottom: 18px;
+      overflow: hidden;
+    }
+    .ev-pulse {
+      position: absolute; bottom: 0; left: 0; height: 4px; width: 34%;
+      background: linear-gradient(90deg, transparent, var(--color-crimson), var(--color-ivory), transparent);
     }
     .ev-code {
       font-size: var(--fs-node); font-weight: 900; color: var(--color-brass);
@@ -36,14 +42,6 @@
       border-top: 1px solid var(--color-brass); border-right: 1px solid var(--color-brass); border-bottom: 1px solid var(--color-brass);
       padding: 22px 28px; font-size: var(--fs-caption); font-weight: 900;
       color: var(--color-ivory); line-height: var(--lh-normal);
-    }
-    .ev-track {
-      position: relative; height: 18px; background: var(--color-obsidian);
-      border: 1px solid var(--color-brass); overflow: hidden;
-    }
-    .ev-scan {
-      position: absolute; top: 0; bottom: 0; left: 0; width: 36%;
-      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
     }
 
 
@@ -68,7 +66,9 @@
         </div>
         <div class="ev-verdict">未达到百分之三十五即丧失原产地证</div>
 
-        <div class="ev-track"><div id="sc04-scan" class="ev-scan"></div></div>
+        <div id="sc04-beam" style="position:relative;height:14px;background:linear-gradient(90deg,var(--color-crimson),var(--color-brass));overflow:hidden;">
+          <div id="sc04-scan" style="position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(90deg,transparent,var(--color-ivory),transparent);opacity:0.9;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -82,7 +82,7 @@
       tl.fromTo(document.getElementById("sc04-fill"), { scaleX: 0.45 }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, 0.08)
         .fromTo(document.getElementById("sc04-num"), { y: 12, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.4 }, 0.25);
 
-      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.65, ease: "power2.inOut" }, 1.15)
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 160, duration: 0.65, ease: "power2.inOut" }, 1.15)
         .to(scan, { xPercent: 0, duration: 0.65, ease: "power2.inOut" }, 2.65);
       window.__timelines = window.__timelines || {};
       window.__timelines['SC04'] = tl;

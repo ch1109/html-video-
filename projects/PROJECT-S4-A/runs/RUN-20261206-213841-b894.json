@@ -1,0 +1,104 @@
+{
+  "tool": "studio.revise",
+  "status": "pass",
+  "runId": "RUN-20261206-213841-b894",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc01-scn-ld-pulse @ 0s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc02-scn-lb-pulse @ 4.273s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc03-scn-ld-pulse @ 8.3s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc04-scn-ls-pulse @ 12.753s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc05-scn-lb-pulse @ 16.967s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc06-scn-ld-pulse @ 20.9s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#sc07-scn-lb-pulse @ 25s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "changeKind": "scene_text",
+    "affectedScenes": [
+      "SC07"
+    ],
+    "invalidatedSteps": [
+      "scene:SC07",
+      "assemble",
+      "preview",
+      "check",
+      "render",
+      "output_check"
+    ],
+    "preservedSteps": [
+      "align",
+      "emit_timing",
+      "audio_mix",
+      "assets_acquire",
+      "scene:SC01",
+      "scene:SC02",
+      "scene:SC03",
+      "scene:SC04",
+      "scene:SC05",
+      "scene:SC06"
+    ],
+    "invalidatedCacheEntries": [
+      "assemble",
+      "check",
+      "output_check"
+    ],
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "durationMs": 31754
+  },
+  "nextAction": "局部修订完成（历史导出已保留）"
+}

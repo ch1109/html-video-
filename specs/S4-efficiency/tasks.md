@@ -26,9 +26,9 @@
 - [x] T4.1 复用 `S4-C` 脚本与混音制作演进候选 `PROJECT-S4-C-EVOLVE`，使用 `compare_variants.py` 与 `review_packet.py --mode compare` 生成盲序对照包（`blind-key.json` 隔离）与本地并排对比 MP4
 
 ## T5 干净上下文独立 Reviewer 五维评审、定向修复与总报告（R6 / §13.3）
-- [ ] T5.1 启动独立上下文 Reviewer 对 `S4-A/B/C` 与盲序 `X/Y`（`S4-C` vs `S4-C-EVOLVE`）进行五维打分与静态审片，落盘 `review-report.md` 与 `blind-review-report.md`
-- [ ] T5.2 修复全部阻断/重要问题并复验重渲，将实测五维分写入各工程 `effort-ledger.json`
-- [ ] T5.3 生成 `specs/S4-efficiency/benchmark-report.md` 实测总报告并跑通全部 5 项自动化回归
+- [x] T5.1 启动独立上下文 Reviewer 对 `S4-A/B/C` 与盲序 `X/Y`（`S4-C` vs `S4-C-EVOLVE`）进行三轮五维打分与静态审片，落盘 `review-report.md` 与 `blind-review-report.md`
+- [x] T5.2 完成三轮定向根因修复（`assemble.py` 毫秒截断无缝衔接、暖棉纸 `#EAE2D1` 实体叠层、`03 项` 消歧、`加倍罚回` 补全、0 `container_overflow`、`alignment` 与 `index.motion.json` 闭环）并重渲，四片五维全部 ≥ 4.0（4.17 / 4.29 / 4.59 / 4.50）写入 `effort-ledger.json`
+- [x] T5.3 生成 `specs/S4-efficiency/benchmark-report.md` 实测总报告并跑通全部 5 项自动化回归（`sync_registry` / `min_regression` 6/6 / `s3_resilience` 6/6 / `validate_recipes` 24/24 / `pytest` 242 passed）
 
 ## T6 用户工作台实播验收与 `ADR-005` 收口（§18 S4）
 - [ ] T6.1 向用户呈报 S4 全套成片、双盲并排对照、`benchmark-report.md` 与工作台启动入口供实播验收

@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-212354-d065",
+  "runId": "RUN-20261206-215145-3cb4",
   "artifacts": [],
   "issues": [],
   "checks": [
@@ -71,16 +71,16 @@
     {
       "name": "first-frame",
       "state": "pass",
-      "value": 0.0437,
+      "value": 0.1563,
       "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
     },
     {
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 342,
-        "endFrame": 381,
-        "sec": 1.333
+        "startFrame": 199,
+        "endFrame": 248,
+        "sec": 1.667
       },
       "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
     },
@@ -92,9 +92,9 @@
     }
   ],
   "metrics": {
-    "sha256": "959e857644369e5862bd686b53fb180a72effd031d6af13c36e037f0c9a02866",
+    "sha256": "3fb721413b7e53520dad543297966fbefbde57efa632ea0fd6b5cd90be4a5f26",
     "frames": 872,
-    "durationMs": 2831
+    "durationMs": 2727
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

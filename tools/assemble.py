@@ -256,8 +256,9 @@ def assemble_project(
         sc_shots = sc.get("shots") or []
         sc_start = sc_shots[0]["startFrame"] if sc_shots else 0
         sc_end = sc_shots[-1]["endFrameExclusive"] if sc_shots else 0
-        sc_start_sec = round(sc_start / fps, 3)
-        sc_dur_sec = math.floor((sc_end - sc_start) / fps * 1000 + 1e-6) / 1000
+        sc_start_sec = math.floor(sc_start / fps * 1000 + 1e-6) / 1000
+        sc_end_sec = math.floor(sc_end / fps * 1000 + 1e-6) / 1000
+        sc_dur_sec = round(max(0.0, sc_end_sec - sc_start_sec), 3)
 
         rref = sc.get("recipeRef")
         params = sc.get("params") or {}

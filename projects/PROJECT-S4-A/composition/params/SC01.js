@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "CBAM-2026", "headline": "碳税重塑出口利润", "highlightMetric": "TRANSIT", "subnote": "出口账本正悄然改写", "holdSec": 2.0, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "碳税案卷 // 01", "headline": "碳税重塑出口利润", "highlightMetric": "利润重构", "subnote": "出口账本正悄然改写", "holdSec": 2.0, "exitDirection": "none"}});

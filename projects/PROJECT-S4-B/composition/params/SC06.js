@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC06': {"caseCode": "FILING-PATH", "headline": "法定申报或签合同", "highlightMetric": "STEP 03", "subnote": "分流签清责任留档", "holdSec": 1.8, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC06': {"caseCode": "步骤 03 // 申报", "headline": "法定申报或签合同", "highlightMetric": "法定申报", "subnote": "分流签清责任留档", "holdSec": 1.8, "exitDirection": "none"}});

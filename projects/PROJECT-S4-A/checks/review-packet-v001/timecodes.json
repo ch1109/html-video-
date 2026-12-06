@@ -1,0 +1,119 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "shots": [
+    {
+      "shotId": "S001",
+      "frames": [
+        0,
+        127
+      ],
+      "scriptText": "欧盟碳边境机制正式过渡后，出口利润账本正在被悄悄改写。",
+      "displayText": "碳税改写利润",
+      "cues": [
+        {
+          "name": "sc01-enter",
+          "frame": 5,
+          "anchorText": "盟"
+        }
+      ]
+    },
+    {
+      "shotId": "S002",
+      "frames": [
+        127,
+        249
+      ],
+      "scriptText": "企业只看合同毛利率百分之十八，却忽略了隐含碳排放成本。",
+      "displayText": "名义VS隐含",
+      "cues": [
+        {
+          "name": "sc02-enter",
+          "frame": 127,
+          "anchorText": "企"
+        }
+      ]
+    },
+    {
+      "shotId": "S003",
+      "frames": [
+        249,
+        382
+      ],
+      "scriptText": "实测按每吨九十欧元核算，高碳工序单吨就要吞掉七个百分点。",
+      "displayText": "每吨九十欧",
+      "cues": [
+        {
+          "name": "sc03-enter",
+          "frame": 249,
+          "anchorText": "实"
+        }
+      ]
+    },
+    {
+      "shotId": "S004",
+      "frames": [
+        382,
+        509
+      ],
+      "scriptText": "加上跨境第三方核查与申报人工，低附加值订单净利直接归零。",
+      "displayText": "净利归零警报",
+      "cues": [
+        {
+          "name": "sc04-enter",
+          "frame": 382,
+          "anchorText": "加"
+        }
+      ]
+    },
+    {
+      "shotId": "S005",
+      "frames": [
+        509,
+        627
+      ],
+      "scriptText": "同一品类改走绿电冶炼路线，碳差价立刻拉出十二点优势。",
+      "displayText": "绿电十二点优势",
+      "cues": [
+        {
+          "name": "sc05-enter",
+          "frame": 509,
+          "anchorText": "同"
+        }
+      ]
+    },
+    {
+      "shotId": "S006",
+      "frames": [
+        627,
+        750
+      ],
+      "scriptText": "账面毛利高不等于真实赚钱，隐含排放成本才是新门槛。",
+      "displayText": "隐含排即门槛",
+      "cues": [
+        {
+          "name": "sc06-enter",
+          "frame": 627,
+          "anchorText": "账"
+        }
+      ]
+    },
+    {
+      "shotId": "S007",
+      "frames": [
+        750,
+        872
+      ],
+      "scriptText": "算清每吨碳账，才能守住下一轮欧洲订单定价权。",
+      "displayText": "守住定价权",
+      "cues": [
+        {
+          "name": "sc07-enter",
+          "frame": 750,
+          "anchorText": "算"
+        }
+      ]
+    }
+  ],
+  "tailNote": "末幕裁决卡稳态停帧约 0.6 秒收束，保证口播收尾自然。"
+}

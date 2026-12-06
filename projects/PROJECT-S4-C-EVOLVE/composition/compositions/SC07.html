@@ -12,8 +12,14 @@
       padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .ev-top {
+      position: relative;
       display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 2px solid var(--color-brass); padding-bottom: 18px;
+      border-bottom: 4px solid var(--color-brass); padding-bottom: 18px;
+      overflow: hidden;
+    }
+    .ev-pulse {
+      position: absolute; bottom: 0; left: 0; height: 4px; width: 34%;
+      background: linear-gradient(90deg, transparent, var(--color-crimson), var(--color-ivory), transparent);
     }
     .ev-code {
       font-size: var(--fs-node); font-weight: 900; color: var(--color-brass);
@@ -37,14 +43,6 @@
       padding: 22px 28px; font-size: var(--fs-caption); font-weight: 900;
       color: var(--color-ivory); line-height: var(--lh-normal);
     }
-    .ev-track {
-      position: relative; height: 18px; background: var(--color-obsidian);
-      border: 1px solid var(--color-brass); overflow: hidden;
-    }
-    .ev-scan {
-      position: absolute; top: 0; bottom: 0; left: 0; width: 36%;
-      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
-    }
 
 
     .sc7-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -66,9 +64,11 @@
           <div id="sc07-c1" class="sc7-card"><div class="sc7-lbl">短期投机路径</div><div class="sc7-val">暂省关税</div></div>
           <div id="sc07-c2" class="sc7-card sc7-card-bad"><div class="sc7-lbl">穿透落地后</div><div class="sc7-val">加倍罚回</div></div>
         </div>
-        <div id="sc07-seal" class="sc7-seal">无实质落地制造 · 省下关税加倍罚回</div>
+        <div id="sc07-seal" class="sc7-seal">无实质制造 · 关税加倍罚回</div>
 
-        <div class="ev-track"><div id="sc07-scan" class="ev-scan"></div></div>
+        <div id="sc07-beam" style="position:relative;height:14px;background:linear-gradient(90deg,var(--color-crimson),var(--color-brass));overflow:hidden;">
+          <div id="sc07-scan" style="position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(90deg,transparent,var(--color-ivory),transparent);opacity:0.9;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -83,7 +83,7 @@
         .fromTo(document.getElementById("sc07-c2"), { y: 16, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.4 }, 0.28)
         .fromTo(document.getElementById("sc07-seal"), { scale: 0.95, opacity: 0.88 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.2)" }, 0.55);
 
-      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.65, ease: "power2.inOut" }, 1.15)
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 160, duration: 0.65, ease: "power2.inOut" }, 1.15)
         .to(scan, { xPercent: 0, duration: 0.65, ease: "power2.inOut" }, 2.65);
       window.__timelines = window.__timelines || {};
       window.__timelines['SC07'] = tl;

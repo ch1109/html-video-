@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC04': {"sectionTag": "增值红线判定", "leftTitle": "本地增值", "leftValue": "< 35%", "rightTitle": "原产资格", "rightValue": "失效", "verdictText": "不足三成五即告失效", "tiltDeg": -12, "holdSec": 2.0}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC04': {"sectionTag": "增值红线判定", "leftTitle": "本地增值", "leftValue": "< 35%", "rightTitle": "合规后果", "rightValue": "资格失效", "verdictText": "增值不足三成五即告失效", "tiltDeg": 12, "holdSec": 2.0}});

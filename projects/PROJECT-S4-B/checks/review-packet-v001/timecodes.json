@@ -1,0 +1,119 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "shots": [
+    {
+      "shotId": "S001",
+      "frames": [
+        0,
+        111
+      ],
+      "scriptText": "业务出海要把数据传回总部，别等监管函来了再补救。",
+      "displayText": "出境莫侥幸",
+      "cues": [
+        {
+          "name": "sc01-enter",
+          "frame": 5,
+          "anchorText": "务"
+        }
+      ]
+    },
+    {
+      "shotId": "S002",
+      "frames": [
+        111,
+        222
+      ],
+      "scriptText": "先把出境清单摊开，区分一般经营数据与重要数据边界。",
+      "displayText": "划分重要边界",
+      "cues": [
+        {
+          "name": "sc02-enter",
+          "frame": 111,
+          "anchorText": "先"
+        }
+      ]
+    },
+    {
+      "shotId": "S003",
+      "frames": [
+        222,
+        350
+      ],
+      "scriptText": "第一步做资产分级盘点，把高敏感字段和境外接收方全写实。",
+      "displayText": "一步分级盘点",
+      "cues": [
+        {
+          "name": "sc03-enter",
+          "frame": 222,
+          "anchorText": "第"
+        }
+      ]
+    },
+    {
+      "shotId": "S004",
+      "frames": [
+        350,
+        470
+      ],
+      "scriptText": "第二步完成字段脱敏处理，切断个人身份关联与明文回传。",
+      "displayText": "二步字段脱敏",
+      "cues": [
+        {
+          "name": "sc04-enter",
+          "frame": 350,
+          "anchorText": "第"
+        }
+      ]
+    },
+    {
+      "shotId": "S005",
+      "frames": [
+        470,
+        593
+      ],
+      "scriptText": "真正的红线在这四项硬指标，任何一项缺失都会一票否决。",
+      "displayText": "四红线一票否",
+      "cues": [
+        {
+          "name": "sc05-enter",
+          "frame": 470,
+          "anchorText": "真"
+        }
+      ]
+    },
+    {
+      "shotId": "S006",
+      "frames": [
+        593,
+        717
+      ],
+      "scriptText": "随后按规模走法定申报或标准合同，把跨境责任签清留档。",
+      "displayText": "法定申报留档",
+      "cues": [
+        {
+          "name": "sc06-enter",
+          "frame": 593,
+          "anchorText": "随"
+        }
+      ]
+    },
+    {
+      "shotId": "S007",
+      "frames": [
+        717,
+        862
+      ],
+      "scriptText": "常态化审计日志必须留痕，才能让跨境协同既跑得快又稳得住。",
+      "displayText": "常态日志留痕",
+      "cues": [
+        {
+          "name": "sc07-enter",
+          "frame": 717,
+          "anchorText": "常"
+        }
+      ]
+    }
+  ],
+  "tailNote": "末幕裁决卡稳态停帧约 0.6 秒收束，保证口播收尾自然。"
+}

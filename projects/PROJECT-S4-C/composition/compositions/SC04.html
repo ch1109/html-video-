@@ -34,7 +34,11 @@
       left: var(--safe-left);
       right: var(--safe-right);
       top: 196px;
-      bottom: 460px;
+      bottom: 540px;
+      background: rgba(20, 25, 34, 0.92);
+      border: 2px solid rgba(200, 168, 107, 0.36);
+      border-radius: 4px;
+      padding: 44px 44px 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -52,36 +56,49 @@
     }
     .scn-lb-rig {
       position: relative;
-      height: 220px;
+      height: 260px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .scn-lb-pillar {
       position: absolute;
-      bottom: 18px;
-      width: 10px;
-      height: 150px;
-      background: linear-gradient(180deg, var(--color-brass) 0%, rgba(200, 168, 107, 0.22) 100%);
+      bottom: 14px;
+      width: 16px;
+      height: 158px;
+      background: linear-gradient(180deg, var(--color-brass) 0%, rgba(200, 168, 107, 0.28) 100%);
+      border-bottom: 10px solid var(--color-brass);
       transform-origin: 50% 100%;
     }
     .scn-lb-pivot {
       position: relative;
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--color-brass);
-      border: 4px solid var(--color-obsidian);
+      border: 6px solid var(--color-obsidian);
       z-index: 3;
     }
     #sc04-scn-lb-beam {
+      position: relative;
       position: absolute;
-      width: 820px;
-      height: 10px;
+      width: 840px;
+      height: 16px;
       background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-ivory) 50%, var(--color-crimson) 100%);
+      border: 1px solid rgba(239, 233, 220, 0.35);
       border-radius: 4px;
       z-index: 2;
       transform-origin: 50% 50%;
+      overflow: hidden;
+    }
+    #sc04-scn-lb-pulse {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, var(--color-ivory), transparent);
+      opacity: 0.85;
     }
     .scn-lb-cols {
       display: grid;
@@ -89,22 +106,28 @@
       gap: 32px;
     }
     .scn-lb-col {
-      background: rgba(20, 25, 34, 0.94);
-      border: 1px solid rgba(200, 168, 107, 0.3);
+      background: rgba(10, 13, 18, 0.92);
+      border: 2px solid rgba(200, 168, 107, 0.4);
       border-radius: 4px;
-      padding: 40px 32px;
+      padding: 38px 30px;
       box-shadow: 0 22px 54px rgba(10, 13, 18, 0.72);
     }
     .scn-lb-col-right {
-      border-color: rgba(223, 54, 40, 0.6);
+      background: var(--color-paper);
+      border: 2px solid var(--color-brass);
+      border-top: 10px solid var(--color-crimson);
     }
     .scn-lb-title {
       font-size: var(--fs-node);
       font-weight: 400;
       color: var(--color-ivorySoft);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       line-height: var(--lh-tight);
       word-break: break-word;
+    }
+    .scn-lb-col-right .scn-lb-title {
+      color: var(--color-paperInk);
+      font-weight: 900;
     }
     .scn-lb-val {
       font-size: var(--fs-label);
@@ -114,50 +137,36 @@
       word-break: break-word;
     }
     .scn-lb-col-right .scn-lb-val {
-      color: var(--color-brass);
+      color: var(--color-crimson);
     }
     #sc04-scn-lb-verdict {
-      background: rgba(10, 13, 18, 0.94);
-      border-left: 8px solid var(--color-crimson);
-      border-top: 1px solid rgba(223, 54, 40, 0.45);
-      border-right: 1px solid rgba(223, 54, 40, 0.25);
-      border-bottom: 1px solid rgba(223, 54, 40, 0.25);
+      background: var(--color-obsidian);
+      border-left: 12px solid var(--color-crimson);
+      border-top: 2px solid var(--color-brass);
+      border-right: 1px solid rgba(200, 168, 107, 0.35);
+      border-bottom: 1px solid rgba(200, 168, 107, 0.35);
       padding: 28px 34px;
-      font-size: var(--fs-caption);
+      font-size: var(--fs-tag);
       font-weight: 900;
       color: var(--color-ivory);
       line-height: var(--lh-normal);
       word-break: break-word;
     }
-    .scn-lb-track {
-      position: relative;
-      height: 18px;
-      background: var(--color-obsidian);
-      border: 1px solid rgba(200, 168, 107, 0.35);
-      overflow: hidden;
-    }
-    #sc04-scn-lb-scan {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 36%;
-      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
-    }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-stage {
       left: 120px;
       right: 120px;
-      top: 96px;
-      bottom: 96px;
+      top: 88px;
+      bottom: 88px;
+      padding: 28px 40px;
     }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-rig {
-      height: 150px;
+      height: 140px;
     }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-pillar {
       height: 100px;
     }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-col {
-      padding: 28px 32px;
+      padding: 24px 28px;
     }
   </style>
   <div id="sc04-sc" data-composition-id="SC04" data-width="1080" data-height="1920">
@@ -167,7 +176,7 @@
         <div id="sc04-scn-lb-tag" class="scn-lb-tag">实际持有成本</div>
         <div class="scn-lb-rig">
           <div id="sc04-scn-lb-pillar" class="scn-lb-pillar"></div>
-          <div id="sc04-scn-lb-beam"></div>
+          <div id="sc04-scn-lb-beam"><div id="sc04-scn-lb-pulse"></div></div>
           <div class="scn-lb-pivot"></div>
         </div>
         <div class="scn-lb-cols">
@@ -181,7 +190,6 @@
           </div>
         </div>
         <div id="sc04-scn-lb-verdict">低名义税率 ≠ 低运营总成本</div>
-        <div class="scn-lb-track"><div id="sc04-scn-lb-scan"></div></div>
       </div>
     </div>
   </div>
@@ -232,7 +240,7 @@
       const leftCol = document.getElementById("sc04-scn-lb-left");
       const rightCol = document.getElementById("sc04-scn-lb-right");
       const verdict = document.getElementById("sc04-scn-lb-verdict");
-      const scan = document.getElementById("sc04-scn-lb-scan");
+      const pulse = document.getElementById("sc04-scn-lb-pulse");
       const tilt = Math.max(-16, Math.min(16, Number(p.tiltDeg) || 9));
       const hold = Math.max(1.0, Number(p.holdSec) || 1.8);
 
@@ -240,12 +248,14 @@
       tl.fromTo(tag, { x: -18, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.0);
       tl.fromTo(pillar, { scaleY: 0.4 }, { scaleY: 1, duration: 0.35, ease: "power3.out" }, 0.0);
       tl.fromTo(beam, { scaleX: 0.5, rotation: 0 }, { scaleX: 1, rotation: tilt, duration: 0.56, ease: "back.out(1.2)" }, 0.08);
-      tl.fromTo(leftCol, { y: 18, opacity: 0.88 }, { y: -Math.sign(tilt) * 8, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.14);
-      tl.fromTo(rightCol, { y: 22, opacity: 0.88 }, { y: Math.sign(tilt) * 10, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.22);
+      tl.fromTo(leftCol, { y: 18, opacity: 0.88 }, { y: -Math.sign(tilt) * 12, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.14);
+      tl.fromTo(rightCol, { y: 22, opacity: 0.88 }, { y: Math.sign(tilt) * 14, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.22);
       tl.fromTo(verdict, { y: 12, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.35);
-      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.6, ease: "power2.inOut" }, 1.35);
-      tl.to(beam, { rotation: tilt * 0.88, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.65);
-      tl.to(scan, { xPercent: 0, duration: 0.6, ease: "power2.inOut" }, 2.75);
+      tl.fromTo(pulse, { xPercent: 0 }, { xPercent: 160, duration: 0.65, ease: "power2.inOut" }, 1.15);
+      tl.to(beam, { rotation: tilt * 0.82, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.55);
+      tl.to(leftCol, { y: -Math.sign(tilt) * 6, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.55);
+      tl.to(rightCol, { y: Math.sign(tilt) * 8, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.55);
+      tl.to(pulse, { xPercent: 0, duration: 0.65, ease: "power2.inOut" }, 2.75);
       tl.to("#sc04-scn-lb-stage", { opacity: 1, duration: 0.1 }, 1.31 + hold);
 
       window.__timelines = window.__timelines || {};

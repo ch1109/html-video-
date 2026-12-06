@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC03': {"caseCode": "STEP 01 // 盘点", "sectionTitle": "资产分级全面摸底", "steps": ["盘点出境业务字段", "标识高敏信息边界", "写实境外接收方"], "accentNote": "业务法务双签确认", "holdSec": 1.8, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC03': {"caseCode": "步骤 01 // 盘点", "sectionTitle": "资产分级全面摸底", "steps": ["盘点出境业务字段", "标识高敏信息边界", "写实境外接收方"], "accentNote": "业务法务双签确认", "holdSec": 1.8, "exitDirection": "none"}});

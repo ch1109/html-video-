@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
-  "status": "needs-review",
-  "runId": "RUN-20261206-212532-b3e1",
+  "status": "pass",
+  "runId": "RUN-20261206-215204-ff3d",
   "artifacts": [
     "projects/PROJECT-S4-B/checks/hf-check.json",
     "projects/PROJECT-S4-B/checks/hf-check-steady.json",
@@ -41,9 +41,13 @@
     },
     {
       "name": "motion",
-      "state": "not-tested",
-      "value": null,
-      "detail": "未启用（motion 需 *.motion.json 意图声明）"
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
     },
     {
       "name": "contrast",
@@ -89,8 +93,8 @@
           23.867,
           28.7
         ],
-        "checked": 74,
-        "passed": 74,
+        "checked": 80,
+        "passed": 80,
         "warnings": 0,
         "errors": 0
       },
@@ -104,9 +108,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018",
+    "fingerprint": "sha256:306393b3080fb28a2691243017b16f413cd1e00d6f21cd180ad21e6ff2894871",
     "snapshots": 13,
-    "durationMs": 5435
+    "durationMs": 15681
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

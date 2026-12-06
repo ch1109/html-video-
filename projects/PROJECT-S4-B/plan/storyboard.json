@@ -15,9 +15,9 @@
       "sceneId": "SC01",
       "intensity": "high",
       "params": {
-        "caseCode": "DATA-OUTBOUND",
+        "caseCode": "出境合规 // 01",
         "headline": "数据回传莫侥幸",
-        "highlightMetric": "PRE-CHK",
+        "highlightMetric": "提前自查",
         "subnote": "勿等监管函才补救",
         "holdSec": 1.8,
         "exitDirection": "none"
@@ -28,7 +28,7 @@
           "startFrame": 0,
           "endFrameExclusive": 111,
           "scriptText": "业务出海要把数据传回总部，别等监管函来了再补救。",
-          "displayText": "出境莫侥幸",
+          "displayText": "数据回传莫侥幸",
           "cues": [
             {
               "name": "sc01-enter",
@@ -37,7 +37,14 @@
                 "token": 1,
                 "text": "务",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC01",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ]
         }
@@ -56,12 +63,12 @@
       "sceneId": "SC02",
       "intensity": "normal",
       "params": {
-        "sectionTag": "数据分类划界",
+        "sectionTag": "先划重要数据边界",
         "leftTitle": "一般经营",
-        "leftValue": "可控流转",
+        "leftValue": "常规流转",
         "rightTitle": "重要数据",
         "rightValue": "严格评估",
-        "verdictText": "先划重要数据边界",
+        "verdictText": "出境先区分重要数据",
         "tiltDeg": 10,
         "holdSec": 1.8
       },
@@ -71,7 +78,7 @@
           "startFrame": 111,
           "endFrameExclusive": 222,
           "scriptText": "先把出境清单摊开，区分一般经营数据与重要数据边界。",
-          "displayText": "划分重要边界",
+          "displayText": "先划重要数据边界",
           "cues": [
             {
               "name": "sc02-enter",
@@ -80,7 +87,14 @@
                 "token": 22,
                 "text": "先",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC02",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -104,7 +118,7 @@
       "sceneId": "SC03",
       "intensity": "normal",
       "params": {
-        "caseCode": "STEP 01 // 盘点",
+        "caseCode": "步骤 01 // 盘点",
         "sectionTitle": "资产分级全面摸底",
         "steps": [
           "盘点出境业务字段",
@@ -121,7 +135,7 @@
           "startFrame": 222,
           "endFrameExclusive": 350,
           "scriptText": "第一步做资产分级盘点，把高敏感字段和境外接收方全写实。",
-          "displayText": "一步分级盘点",
+          "displayText": "资产分级全面摸底",
           "cues": [
             {
               "name": "sc03-enter",
@@ -130,7 +144,14 @@
                 "token": 45,
                 "text": "第",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC03",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -154,7 +175,7 @@
       "sceneId": "SC04",
       "intensity": "normal",
       "params": {
-        "caseCode": "STEP 02 // 脱敏",
+        "caseCode": "步骤 02 // 脱敏",
         "sectionTitle": "字段脱敏阻断回传",
         "steps": [
           "身份标识本地脱敏",
@@ -171,7 +192,7 @@
           "startFrame": 350,
           "endFrameExclusive": 470,
           "scriptText": "第二步完成字段脱敏处理，切断个人身份关联与明文回传。",
-          "displayText": "二步字段脱敏",
+          "displayText": "字段脱敏阻断回传",
           "cues": [
             {
               "name": "sc04-enter",
@@ -180,7 +201,14 @@
                 "token": 70,
                 "text": "第",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC04",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -212,7 +240,7 @@
           "startFrame": 470,
           "endFrameExclusive": 593,
           "scriptText": "真正的红线在这四项硬指标，任何一项缺失都会一票否决。",
-          "displayText": "四红线一票否",
+          "displayText": "四项红线缺一即停",
           "cues": [
             {
               "name": "sc05-enter",
@@ -221,7 +249,14 @@
                 "token": 94,
                 "text": "真",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC05",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -231,7 +266,7 @@
           }
         }
       ],
-      "creativeRationale": "既有 SCN-lightbox-* 配方均针对单指标卡或顺序条目列表，缺乏 2x2 硬红线闸门矩阵与朱红一票否决压章的视觉张力，因此在本剧高潮句主动启用 R3 原创 Scene 承接（AT-28）。",
+      "creativeRationale": "既有 SCN-lightbox-* 配方均针对单指标卡或顺序条目列表，缺乏 2x2 硬红线闸门矩阵与暖棉纸门禁凭证+一票否决重锤压章的视觉张力，因此在本剧高潮句主动启用 R3 原创 Scene 承接（AT-28）。",
       "sfxCues": [
         {
           "cue": "sc05-enter",
@@ -245,9 +280,9 @@
       "sceneId": "SC06",
       "intensity": "normal",
       "params": {
-        "caseCode": "FILING-PATH",
+        "caseCode": "步骤 03 // 申报",
         "headline": "法定申报或签合同",
-        "highlightMetric": "STEP 03",
+        "highlightMetric": "法定申报",
         "subnote": "分流签清责任留档",
         "holdSec": 1.8,
         "exitDirection": "none"
@@ -258,7 +293,7 @@
           "startFrame": 593,
           "endFrameExclusive": 717,
           "scriptText": "随后按规模走法定申报或标准合同，把跨境责任签清留档。",
-          "displayText": "法定申报留档",
+          "displayText": "法定申报或签合同",
           "cues": [
             {
               "name": "sc06-enter",
@@ -267,7 +302,14 @@
                 "token": 118,
                 "text": "随",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC06",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -291,7 +333,7 @@
       "sceneId": "SC07",
       "intensity": "high",
       "params": {
-        "caseCode": "STEP 04 // 审计",
+        "caseCode": "步骤 04 // 审计",
         "sectionTitle": "常态日志留痕闭环",
         "steps": [
           "调用日志留存三年",
@@ -308,7 +350,7 @@
           "startFrame": 717,
           "endFrameExclusive": 862,
           "scriptText": "常态化审计日志必须留痕，才能让跨境协同既跑得快又稳得住。",
-          "displayText": "常态日志留痕",
+          "displayText": "常态日志留痕闭环",
           "cues": [
             {
               "name": "sc07-enter",
@@ -317,7 +359,14 @@
                 "token": 142,
                 "text": "常",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC07",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {

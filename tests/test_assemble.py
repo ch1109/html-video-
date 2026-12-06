@@ -202,3 +202,40 @@ def test_assemble_scopes_multi_instance_recipes_and_generates_captions_without_l
 
     tok_res = lint_tokens(load_tokens(ROOT / tok_rel), p / "composition")
     assert tok_res.final_status() == "pass", tok_res.issues
+
+
+def test_assemble_non_divisible_fps_has_zero_millisecond_gaps(tmp_path):
+    """验证 30fps 非整除切点下相邻 Scene 的 data-start 与 data-duration 无毫秒缝隙或迟到进位。"""
+    import re
+
+    p = tmp_path / "PROJECT-GAPFREE"
+    (p / "plan").mkdir(parents=True)
+    (p / "assets").mkdir(parents=True)
+    (p / "project.json").write_text(json.dumps({
+        "projectId": "PROJECT-GAPFREE",
+        "commercial": False,
+        "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "none"},
+    }), encoding="utf-8")
+    (p / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+    (p / "plan/storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [
+            {"sceneId": "SC01", "recipeRef": "SCN-lightbox-dossier@0.1.0", "params": {"caseCode": "C1", "headline": "第一幕", "highlightMetric": "01", "subnote": "非整除测试", "holdSec": 1.2}, "shots": [{"shotId": "S1", "startFrame": 0, "endFrameExclusive": 127}]},
+            {"sceneId": "SC02", "recipeRef": "SCN-lightbox-dossier@0.1.0", "params": {"caseCode": "C2", "headline": "第二幕", "highlightMetric": "02", "subnote": "非整除测试", "holdSec": 1.2}, "shots": [{"shotId": "S2", "startFrame": 127, "endFrameExclusive": 249}]},
+            {"sceneId": "SC03", "recipeRef": "SCN-lightbox-dossier@0.1.0", "params": {"caseCode": "C3", "headline": "第三幕", "highlightMetric": "03", "subnote": "非整除测试", "holdSec": 1.2}, "shots": [{"shotId": "S3", "startFrame": 249, "endFrameExclusive": 350}]},
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+
+    res = assemble.assemble_project(p, root=ROOT)
+    assert res.final_status() == "pass"
+    html = (p / "composition/index.html").read_text(encoding="utf-8")
+    clips = re.findall(r'id="(SC0\d)"[^>]*data-start="([0-9.]+)" data-duration="([0-9.]+)"', html)
+    assert len(clips) == 3
+    parsed = [(cid, float(st), float(dur)) for cid, st, dur in clips]
+    # 127/30=4.233s, 249/30=8.300s, 350/30=11.666s (floor，不向上进位成11.667)
+    for idx in range(len(parsed) - 1):
+        _, st, dur = parsed[idx]
+        _, nxt_st, _ = parsed[idx + 1]
+        assert round(st + dur, 3) == nxt_st
+    assert parsed[0][2] <= 127 / 30.0
+    assert parsed[1][1] <= 127 / 30.0

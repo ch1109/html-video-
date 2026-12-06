@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC05': {"sectionTag": "绿电替代测算", "leftTitle": "传统工艺", "leftValue": "基准线", "rightTitle": "绿电冶炼", "rightValue": "+12 pt", "verdictText": "绿电工艺拉开差价", "tiltDeg": 12, "holdSec": 2.0}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC05': {"sectionTag": "绿电替代拉开差价", "leftTitle": "传统高碳", "leftValue": "基准线", "rightTitle": "绿电优势", "rightValue": "+12 pt", "verdictText": "绿电路线拉出十二点优势", "tiltDeg": -10, "holdSec": 2.0}});

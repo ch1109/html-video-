@@ -1,0 +1,376 @@
+{
+  "video": {
+    "path": "projects/PROJECT-S4-B/exports/v001.mp4",
+    "version": "v001",
+    "sha256": "5c64a97208e4987d7e19da64c2e6af22c456cc8e29eff11d56954eedbce5c002",
+    "outputCheckedSameFile": true,
+    "renderedFromFingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018"
+  },
+  "compositionFingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018",
+  "tokensLint": {
+    "status": "pass",
+    "metrics": {
+      "filesScanned": 17,
+      "fingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018"
+    },
+    "checks": [
+      {
+        "name": "files-scanned",
+        "state": "pass",
+        "value": 17,
+        "detail": "composition 下的 html/css/js 文件数"
+      },
+      {
+        "name": "tokens-css",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-family",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "color-palette",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-size",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      }
+    ],
+    "issues": []
+  },
+  "hyperframesCheck": {
+    "status": "needs-review",
+    "metrics": {
+      "fingerprint": "sha256:f2f62817c3394586fcf921fdb9441fdcb1f247404e74c2b70bab54700704f018"
+    },
+    "checks": [
+      {
+        "name": "lint",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "runtime",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "layout",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "motion",
+        "state": "not-tested",
+        "value": null,
+        "detail": "未启用（motion 需 *.motion.json 意图声明）"
+      },
+      {
+        "name": "contrast",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "craft",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "audio",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "contrast-steady",
+        "state": "pass",
+        "value": {
+          "sampleTimes": [
+            0.133,
+            3.667,
+            7.367,
+            11.633,
+            15.633,
+            19.733,
+            23.867,
+            28.7
+          ],
+          "checked": 74,
+          "passed": 74,
+          "warnings": 0,
+          "errors": 0
+        },
+        "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+      },
+      {
+        "name": "brand-safe-area",
+        "state": "not-applicable",
+        "value": null,
+        "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+      }
+    ],
+    "issues": [],
+    "coverage": {
+      "contrast": {
+        "standard": "WCAG AA：正文 4.5:1，大字 3:1",
+        "auto": {
+          "note": "hyperframes 自选 5 个时刻（多落在过渡帧，过渡态 warning 为瞬时）",
+          "sampleTimes": [
+            0,
+            2.125,
+            8.28,
+            17.117,
+            28.733
+          ],
+          "checked": 49,
+          "passed": 49,
+          "warnings": 0
+        },
+        "steady": {
+          "sampleTimes": [
+            0.133,
+            3.667,
+            7.367,
+            11.633,
+            15.633,
+            19.733,
+            23.867,
+            28.7
+          ],
+          "checked": 74,
+          "passed": 74,
+          "warnings": 0,
+          "errors": 0
+        }
+      },
+      "motion": {
+        "assertionsFile": null,
+        "seekSamples": 0,
+        "enabled": false,
+        "assertions": []
+      }
+    }
+  },
+  "mediaOutput": {
+    "status": "pass",
+    "metrics": {
+      "sha256": "5c64a97208e4987d7e19da64c2e6af22c456cc8e29eff11d56954eedbce5c002"
+    },
+    "checks": [
+      {
+        "name": "spec",
+        "state": "pass",
+        "value": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        },
+        "detail": "期望 1080x1920@30"
+      },
+      {
+        "name": "duration",
+        "state": "pass",
+        "value": {
+          "frames": 862
+        },
+        "detail": "期望 862 帧（容差 1 帧）"
+      },
+      {
+        "name": "audio-present",
+        "state": "pass",
+        "value": true,
+        "detail": null
+      },
+      {
+        "name": "decode",
+        "state": "pass",
+        "value": null,
+        "detail": "完整解码 0 错误"
+      },
+      {
+        "name": "loudness",
+        "state": "pass",
+        "value": {
+          "I": -16.0,
+          "LRA": 0.8,
+          "TP": -4.3
+        },
+        "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+      },
+      {
+        "name": "clipping",
+        "state": "pass",
+        "value": -4.3,
+        "detail": "真峰值 ≥ 0 dBFS 判削波"
+      },
+      {
+        "name": "silence",
+        "state": "pass",
+        "value": [],
+        "detail": "无中段长静音"
+      },
+      {
+        "name": "edge-silence",
+        "state": "pass",
+        "value": {
+          "headSec": 0.0,
+          "tailSec": 0.637
+        },
+        "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+      },
+      {
+        "name": "first-frame",
+        "state": "pass",
+        "value": 0.0428,
+        "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+      },
+      {
+        "name": "static-run",
+        "state": "pass",
+        "value": {
+          "startFrame": 821,
+          "endFrame": 861,
+          "sec": 1.367
+        },
+        "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+      },
+      {
+        "name": "blank-run",
+        "state": "pass",
+        "value": [],
+        "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+      }
+    ],
+    "issues": []
+  },
+  "alignment": {
+    "status": "missing"
+  },
+  "timing": {
+    "rules": [
+      "镜头连续无缺口/重叠",
+      "cue 与镜头起点锚定对齐 token（漂移即报）",
+      "锚点文字与脚本一致",
+      "字幕拼接与脚本逐字一致",
+      "口播尾留上限",
+      "index.html 时长 = 时间轴总长"
+    ],
+    "issues": [],
+    "captions": [
+      {
+        "text": "业务出海要把数据传回总部",
+        "startFrame": 1,
+        "endFrameExclusive": 60
+      },
+      {
+        "text": "别等监管函来了再补救",
+        "startFrame": 60,
+        "endFrameExclusive": 111
+      },
+      {
+        "text": "先把出境清单摊开",
+        "startFrame": 111,
+        "endFrameExclusive": 156
+      },
+      {
+        "text": "区分一般经营数据与重要数据边界",
+        "startFrame": 156,
+        "endFrameExclusive": 222
+      },
+      {
+        "text": "第一步做资产分级盘点",
+        "startFrame": 222,
+        "endFrameExclusive": 272
+      },
+      {
+        "text": "把高敏感字段和境外接收方全写实",
+        "startFrame": 272,
+        "endFrameExclusive": 350
+      },
+      {
+        "text": "第二步完成字段脱敏处理",
+        "startFrame": 350,
+        "endFrameExclusive": 403
+      },
+      {
+        "text": "切断个人身份关联与明文回传",
+        "startFrame": 403,
+        "endFrameExclusive": 470
+      },
+      {
+        "text": "真正的红线在这四项硬指标",
+        "startFrame": 470,
+        "endFrameExclusive": 531
+      },
+      {
+        "text": "任何一项缺失都会一票否决",
+        "startFrame": 531,
+        "endFrameExclusive": 593
+      },
+      {
+        "text": "随后按规模走法定申报或标准合同",
+        "startFrame": 593,
+        "endFrameExclusive": 671
+      },
+      {
+        "text": "把跨境责任签清留档",
+        "startFrame": 671,
+        "endFrameExclusive": 717
+      },
+      {
+        "text": "常态化审计日志必须留痕",
+        "startFrame": 717,
+        "endFrameExclusive": 775
+      },
+      {
+        "text": "才能让跨境协同既跑得快又稳得住",
+        "startFrame": 775,
+        "endFrameExclusive": 844
+      }
+    ]
+  },
+  "notCovered": [
+    "Reviewer 只能看静态帧与音频包络，无法感知连续运动与听感",
+    "平台安全区按 HyperFrames 内置预设，未在真机 App 叠层核对"
+  ]
+}

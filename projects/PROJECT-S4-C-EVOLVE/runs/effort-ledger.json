@@ -10,7 +10,17 @@
   "modelTokens": "unknown",
   "unrelatedReruns": 0,
   "failedRuns": 0,
-  "notes": "S4-C 同脚本同口播同混音高工艺演进候选（R3 定制 7 幕光学暗房演出：BOM 树状拓扑、35% 增值水位仪、双轨文档视窗、三段制造链），v001.mp4 一次通过 11/11 终检，与 S4-C(v002) 通过 seed=42 动态双盲对照打包。",
-  "reviewerScore": null,
+  "notes": "S4-C 同脚本高工艺演进候选（7 幕定制 R3 暗房演出）；三轮独立复核 4.35 -> 4.505 -> 4.50 (minDim=4.20)；前两轮盲审（seed=42/88）胜出并成功推动共享配方库进化反哺。",
+  "reviewerScore": {
+    "weighted": 4.5,
+    "minDim": 4.2,
+    "dimensions": {
+      "visualQuality": 4.6,
+      "motionRhythm": 4.2,
+      "styleConsistency": 4.3,
+      "readability": 4.8,
+      "techCompliance": 4.8
+    }
+  },
   "userApproved": false
 }

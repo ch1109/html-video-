@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC07': {"sectionTag": "定价权守卫", "leftTitle": "算清碳账", "leftValue": "控成本", "rightTitle": "欧洲订单", "rightValue": "守价权", "verdictText": "算清碳账稳接欧单", "tiltDeg": 8, "holdSec": 1.8}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC07': {"sectionTag": "算清碳账守价权", "leftTitle": "盲目接单", "leftValue": "利润失血", "rightTitle": "算清碳账", "rightValue": "稳价权", "verdictText": "算清每吨碳账稳接欧单", "tiltDeg": -10, "holdSec": 1.8}});

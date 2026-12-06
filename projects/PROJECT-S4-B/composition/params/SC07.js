@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC07': {"caseCode": "STEP 04 // 审计", "sectionTitle": "常态日志留痕闭环", "steps": ["调用日志留存三年", "定期核验传输偏离", "异常秒熔断可追责"], "accentNote": "留痕跑得快又稳", "holdSec": 1.8, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC07': {"caseCode": "步骤 04 // 审计", "sectionTitle": "常态日志留痕闭环", "steps": ["调用日志留存三年", "定期核验传输偏离", "异常秒熔断可追责"], "accentNote": "留痕跑得快又稳", "holdSec": 1.8, "exitDirection": "none"}});

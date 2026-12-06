@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "表象 VS 实耗", "leftTitle": "名义毛利", "leftValue": "18%", "rightTitle": "隐含碳税", "rightValue": "被漏算", "verdictText": "隐含排放未计入", "tiltDeg": 10, "holdSec": 2.0}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "表象毛利与碳耗", "leftTitle": "合同毛利", "leftValue": "18%", "rightTitle": "隐含碳税", "rightValue": "漏算项", "verdictText": "漏算碳税直接吞噬利润", "tiltDeg": 11, "holdSec": 2.0}});

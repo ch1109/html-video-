@@ -23,7 +23,7 @@
           "startFrame": 0,
           "endFrameExclusive": 145,
           "scriptText": "想靠海外简单组装拿低关税原产地证，现在的穿透核查根本绕不过去。",
-          "displayText": "贴牌难过穿透",
+          "displayText": "简单组装难过穿透",
           "cues": [
             {
               "name": "sc01-enter",
@@ -32,7 +32,14 @@
                 "token": 1,
                 "text": "靠",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC01",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ]
         }
@@ -59,7 +66,7 @@
           "startFrame": 145,
           "endFrameExclusive": 279,
           "scriptText": "监管不只看成品在哪贴标，更要顺着物料清单一直追到核心料件。",
-          "displayText": "BOM追溯核心件",
+          "displayText": "物料清单穿透追源",
           "cues": [
             {
               "name": "sc02-enter",
@@ -68,7 +75,14 @@
                 "token": 29,
                 "text": "监",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC02",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -100,7 +114,7 @@
           "startFrame": 279,
           "endFrameExclusive": 418,
           "scriptText": "打开实景审计台核对现场记录，装配工位和真实投料必须一一对应。",
-          "displayText": "实景工位核对",
+          "displayText": "现场工位真实核对",
           "cues": [
             {
               "name": "sc03-enter",
@@ -109,7 +123,14 @@
                 "token": 56,
                 "text": "打",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC03",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -164,7 +185,7 @@
           "startFrame": 418,
           "endFrameExclusive": 543,
           "scriptText": "如果本地加工增值未达到百分之三十五，原产地资格直接失效。",
-          "displayText": "增值不足即失效",
+          "displayText": "本地增值红线判定",
           "cues": [
             {
               "name": "sc04-enter",
@@ -173,7 +194,14 @@
                 "token": 84,
                 "text": "如",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC04",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -205,7 +233,7 @@
           "startFrame": 543,
           "endFrameExclusive": 668,
           "scriptText": "再核对第二段流水单据样本，物流轨迹和报关凭证缺一不可。",
-          "displayText": "核对流水单据",
+          "displayText": "单据流轨迹交叉",
           "cues": [
             {
               "name": "sc05-enter",
@@ -214,7 +242,14 @@
                 "token": 110,
                 "text": "再",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC05",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -269,7 +304,7 @@
           "startFrame": 668,
           "endFrameExclusive": 802,
           "scriptText": "从核心原料入库到终端成品出货，每道实质加工都要有据可查。",
-          "displayText": "加工链条留痕",
+          "displayText": "实质加工证据闭环",
           "cues": [
             {
               "name": "sc06-enter",
@@ -278,7 +313,14 @@
                 "token": 135,
                 "text": "从",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC06",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {
@@ -310,7 +352,7 @@
           "startFrame": 802,
           "endFrameExclusive": 931,
           "scriptText": "只做表面转口不落地制造，省下的关税早晚加倍罚回。",
-          "displayText": "转口早晚罚回",
+          "displayText": "穿透核查裁决",
           "cues": [
             {
               "name": "sc07-enter",
@@ -319,7 +361,14 @@
                 "token": 161,
                 "text": "只",
                 "edge": "start"
-              }
+              },
+              "verify": [
+                {
+                  "kind": "appearsBy",
+                  "selector": "#SC07",
+                  "slackSec": 0.5
+                }
+              ]
             }
           ],
           "startAnchor": {

@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "DATA-OUTBOUND", "headline": "数据回传莫侥幸", "highlightMetric": "PRE-CHK", "subnote": "勿等监管函才补救", "holdSec": 1.8, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "出境合规 // 01", "headline": "数据回传莫侥幸", "highlightMetric": "提前自查", "subnote": "勿等监管函才补救", "holdSec": 1.8, "exitDirection": "none"}});

@@ -10,7 +10,17 @@
   "modelTokens": "unknown",
   "unrelatedReruns": 0,
   "failedRuns": 0,
-  "notes": "S4-A 数据比例比对纯配方成片（7幕 SCN-lightbox-dossier + SCN-lightbox-balance）；tts-preview(Tingting, rate=285) + FunASR；初轮试跑发现配方首帧与长静止问题后升级配方并干净重制 v001.mp4，终检 11/11 pass。",
-  "reviewerScore": null,
+  "notes": "S4-A 数据比例比对纯配方成片（7幕 SCN-lightbox-dossier/balance/steps 全部暖棉纸实体升级）；三轮独立静态复核（未连续播放/听音）：初评 3.50 -> 二轮 3.75 -> 三轮 4.17 (minDim=3.90)；tokensLint/hfCheck(含motion 300采样)/mediaOutput 全 pass。",
+  "reviewerScore": {
+    "weighted": 4.17,
+    "minDim": 3.9,
+    "dimensions": {
+      "visualQuality": 4.1,
+      "motionRhythm": 3.95,
+      "styleConsistency": 3.9,
+      "readability": 4.6,
+      "techCompliance": 4.55
+    }
+  },
   "userApproved": false
 }
