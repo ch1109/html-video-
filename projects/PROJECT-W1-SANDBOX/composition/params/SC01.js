@@ -1,1 +1,0 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "POOL-TAX-01", "headline": "名义税率表象", "highlightMetric": "15%–16.5%", "subnote": "研发留存收益账面税负看似接近", "holdSec": 2.2, "beamAngleDeg": -3, "exitDirection": "left", "handoff": "ledger"}});

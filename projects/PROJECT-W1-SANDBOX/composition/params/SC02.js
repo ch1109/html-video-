@@ -1,1 +1,0 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC02': {"sectionTag": "LEDGER AUDIT", "leftTitle": "离岸账面名义", "leftValue": "8.25%", "rightTitle": "穿透回流实负", "rightValue": "28.4%", "verdictText": "实际税负超表象三倍", "verdictAccent": "三倍", "entryFrom": "ledger", "tiltDeg": 9, "holdSec": 1.6}});
