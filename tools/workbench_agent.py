@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -68,6 +69,42 @@ def find_claude_bin(env: dict[str, str] | None = None) -> str:
         if c and Path(c).is_file() and os.access(c, os.X_OK):
             return c
     raise AgentError("AGENT_UNAVAILABLE", f"找不到 Claude Code 命令行；可用环境变量 {CLAUDE_BIN_ENV} 指定路径", 503)
+
+
+def _fmt_check_value(name: str, value: Any) -> str:
+    if isinstance(value, list) and value and all(isinstance(v, dict) and "startFrame" in v for v in value):
+        return "、".join(f"F{v['startFrame']}–{v['endFrame']}（{v.get('sec', 0):.2f}s）" for v in value)
+    if value is None:
+        return ""
+    text = json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else str(value)
+    return text if len(text) <= 80 else text[:77] + "…"
+
+
+def output_check_summary(proj_dir: Path, version: str | None) -> dict[str, Any] | None:
+    """读取渲染后写出的成片终检（checks/output.json），并用 sha256 核对它是否对应新版本。
+
+    没有报告时返回 None（不臆断）；对不上时 matched=False。只摘出 needs-review / fail 项供审片人留意——
+    Agent 的「check 通过」常指渲染前的 studio check，成片终检的提醒必须单独呈现。
+    """
+    if not version:
+        return None
+    data = _read_json(proj_dir / "checks" / "output.json")
+    video = proj_dir / "exports" / f"{version}.mp4"
+    if not isinstance(data, dict) or not data.get("checks") or not video.is_file():
+        return None
+    h = hashlib.sha256()
+    with video.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    matched = (data.get("metrics") or {}).get("sha256") == h.hexdigest()
+    issues = []
+    if matched:
+        for c in data["checks"]:
+            if isinstance(c, dict) and c.get("state") in ("needs-review", "fail"):
+                val = _fmt_check_value(str(c.get("name")), c.get("value"))
+                issues.append({"name": c.get("name"), "state": c.get("state"),
+                               "text": f"{c.get('name')}{' ' + val if val else ''}"})
+    return {"status": data.get("status"), "matched": matched, "issues": issues}
 
 
 def user_default_model(home: Path | None = None) -> str | None:
@@ -159,7 +196,9 @@ def build_prompt(
             f"2. 修改后运行 `{PY} tools/studio.py check --project {proj}`，直到通过。"]
     if auto_render:
         out += [
-            f"3. 运行 `{PY} tools/studio.py render --project {proj} --changes \"{revision_id}：<一句话摘要>\"` 导出新版本。",
+            f"3. 运行 `{PY} tools/studio.py render --project {proj} --changes \"{revision_id}：<一句话摘要>\"` 导出新版本；"
+            f"render 会对成片做终检并写入 `{proj}/checks/output.json`，读它，其中 needs-review / fail 项若与批注相关须继续修，"
+            "无关的也要在报告 notes 里如实列出（不要只说 check 通过）。",
             f"4. 运行 `{PY} tools/workbench_frames.py --project {proj} --times {times}"
             + (f" --compare {from_version}" if from_version else "")
             + f" --around 6 --tag {revision_id}` 抽取对照帧（上排旧版、下排新版），用 Read 逐张看图，"
@@ -520,6 +559,13 @@ class RevisionRun:
             warnings.append("没有导出新版本")
         if tr.denials:
             warnings.append(f"Agent 有 {tr.denials} 次操作被权限规则拒绝")
+        output_check = output_check_summary(self.proj_dir, to_version)
+        if output_check and not output_check["matched"]:
+            warnings.append(f"成片终检报告不对应 {to_version}（渲染后可能未重新终检）")
+        elif output_check and output_check["issues"]:
+            fails = [i for i in output_check["issues"] if i["state"] == "fail"]
+            label = "未通过" if fails else "需人工复核"
+            warnings.append(f"成片终检{label}：" + "；".join(i["text"] for i in output_check["issues"]))
 
         items = fb.load(self.proj_dir)
         for fid in self.ids:
@@ -572,7 +618,7 @@ class RevisionRun:
                                              "summary": "Agent 没有提交这条批注的结果", "checkedFrames": []}
                         for fid in self.ids],
             "agentNotes": notes, "agentSummary": _short(tr.final_text, 1500) if tr.final_text else None,
-            "warnings": warnings, "permissionDenials": tr.denials,
+            "warnings": warnings, "permissionDenials": tr.denials, "outputCheck": output_check,
             "costUsd": tr.cost_usd if isinstance(tr.cost_usd, (int, float)) else "unknown",
             "wallSec": round(wall, 1), "numTurns": tr.num_turns,
             "reportSource": "agent" if results else "workbench-fallback",

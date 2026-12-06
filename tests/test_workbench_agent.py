@@ -2,6 +2,7 @@
 """工作台 Agent 修订闭环（S6-W1 T2.5）：全部用假 claude 驱动，不产生 API 调用。"""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import stat
@@ -194,6 +195,49 @@ def test_full_loop_fixes_and_records_everything(ws):
     assert argv[argv.index("--max-budget-usd") + 1] == "2.00"
 
     assert api.inbox_api(ws["root"])["total"] == 2
+
+
+def test_output_check_summary(tmp_path: Path):
+    proj = tmp_path / "p"
+    (proj / "exports").mkdir(parents=True)
+    (proj / "checks").mkdir()
+    (proj / "exports" / "v002.mp4").write_bytes(b"new")
+    assert wa.output_check_summary(proj, "v002") is None  # 没有终检报告：不臆断
+    sha = hashlib.sha256(b"new").hexdigest()
+    (proj / "checks" / "output.json").write_text(json.dumps({"status": "needs-review", "metrics": {"sha256": sha}, "checks": [
+        {"name": "spec", "state": "pass", "value": None},
+        {"name": "blank-run", "state": "needs-review", "value": [{"startFrame": 110, "endFrame": 135, "sec": 0.867}]},
+        {"name": "loudness", "state": "fail", "value": {"I": -30.0}},
+    ]}), encoding="utf-8")
+    oc = wa.output_check_summary(proj, "v002")
+    assert oc["status"] == "needs-review" and oc["matched"] is True
+    assert [i["name"] for i in oc["issues"]] == ["blank-run", "loudness"]
+    assert "F110–135" in oc["issues"][0]["text"]
+    (proj / "exports" / "v002.mp4").write_bytes(b"other")
+    oc = wa.output_check_summary(proj, "v002")
+    assert oc["matched"] is False and oc["issues"] == []
+
+
+def test_output_check_issues_surface_as_warnings(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_OUTPUT_CHECK", "needs-review")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    rev = _rev(ws)
+    assert job["status"] == "done-with-warnings" and rev["status"] == "done-with-warnings"
+    assert rev["outputCheck"]["status"] == "needs-review"
+    assert any("成片终检" in w and "blank-run" in w for w in rev["warnings"])
+    assert all(it["status"] == "fixed" for it in _items(ws).values())  # 终检提醒不改变 Agent 的逐条结论，交由人判断
+
+
+def test_output_check_pass_and_stale(ws, monkeypatch):
+    monkeypatch.setenv("FAKE_CLAUDE_OUTPUT_CHECK", "pass")
+    _wait(ws["jm"], ws["jm"].start_revision(PID, {"feedbackIds": ["FB-001"]})["id"])
+    rev = _rev(ws)
+    assert rev["status"] == "done" and rev["outputCheck"]["status"] == "pass" and not rev["warnings"]
+    monkeypatch.setenv("FAKE_CLAUDE_OUTPUT_CHECK", "stale")
+    _wait(ws["jm"], ws["jm"].start_revision(PID, {"feedbackIds": ["FB-002"]})["id"])
+    rev = _rev(ws, "REV-002")
+    assert rev["status"] == "done-with-warnings"
+    assert any("不对应" in w for w in rev["warnings"])
 
 
 def test_partial_results_revert_unfixed(ws, monkeypatch):

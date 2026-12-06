@@ -10,9 +10,11 @@
 - sleep      启动后长时间等待（用于测试取消）
 - denied     有一次操作被权限规则拒绝，其余同 fix
 FAKE_CLAUDE_ARGV_LOG 指定时，把收到的参数写入该文件供断言。
+FAKE_CLAUDE_OUTPUT_CHECK=pass|needs-review|stale 时，模拟 render 写出 checks/output.json（stale 表示 sha256 不对应新版本）。
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -75,6 +77,18 @@ def main() -> int:
         (proj / "exports" / f"{ver}.mp4").write_bytes(prev.read_bytes())  # 界面走查：让新版本可播放
     else:
         (proj / "exports" / f"{ver}.mp4").write_bytes(b"fake-mp4")
+    oc = os.environ.get("FAKE_CLAUDE_OUTPUT_CHECK")
+    if oc:
+        sha = hashlib.sha256((proj / "exports" / f"{ver}.mp4").read_bytes()).hexdigest()
+        checks = [{"name": "spec", "state": "pass", "value": None, "detail": None}]
+        if oc == "needs-review":
+            checks += [{"name": "first-frame", "state": "needs-review", "value": 0.0, "detail": "首帧亮像素占比"},
+                       {"name": "blank-run", "state": "needs-review",
+                        "value": [{"startFrame": 110, "endFrame": 135, "sec": 0.867}], "detail": "转场空帧"}]
+        (proj / "checks").mkdir(exist_ok=True)
+        (proj / "checks" / "output.json").write_text(json.dumps({
+            "tool": "check_output", "status": "pass" if oc == "pass" else "needs-review",
+            "metrics": {"sha256": "0" * 64 if oc == "stale" else sha}, "checks": checks}), encoding="utf-8")
     cfg.setdefault("exports", []).append({"version": ver, "path": f"exports/{ver}.mp4", "changes": rev})
     (proj / "project.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
     emit({"type": "assistant", "message": {"content": [
