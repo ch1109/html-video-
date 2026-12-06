@@ -85,6 +85,38 @@
         "log": "checks/render-v004.log"
       },
       "changes": "REV-002：「三倍」移至右托盘中轴、入场自下而上不越界，28.4% 引线直落到「三倍」",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "1b0e2e8728ed916de29714e4bcd3d066927879442fcfdbb5e591afcdaf1125db",
+      "compositionFingerprint": "sha256:e22884a67f5c7efc59226b3ae0cc3612044d1dd53a970a284a88f44bcbe9d401",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.3,
+        "wallSec": 7.35,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "REV-004：开场改为朱红光束首帧即横扫卷宗、指标提前大字压入，F24 盖章式二次冲击",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v006 取代"
+    },
+    {
+      "version": "v006",
+      "path": "exports/v006.mp4",
+      "sha256": "a21c54fa046597a05de317eb4ec0e5751b5f0be2b80036d99980bfd1ad27e746",
+      "compositionFingerprint": "sha256:d3632c2da5464375704bf1773f30c804e6ac29e3df683f38fe4a08a9de48c558",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v006.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.7,
+        "wallSec": 7.73,
+        "log": "checks/render-v006.log"
+      },
+      "changes": "REV-005：开场改为光束烧亮的巨大指标下坠砸入卷宗；修复16.5%顶边框；副注字号42→54px",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -208,6 +240,64 @@
       "status": "awaiting_review",
       "at": "2026-12-06T23:41:52",
       "runId": "RUN-20261206-234152-c031"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T23:53:02",
+      "runId": "RUN-20261206-235302-82c8",
+      "note": "工作台 Agent 修订 REV-003：FB-003、FB-004"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-07T00:02:46",
+      "runId": "RUN-20261207-000246-ded7",
+      "note": "工作台 Agent 修订 REV-004：FB-003"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-07T00:04:17",
+      "runId": "RUN-20261207-000417-103f"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-07T00:04:38",
+      "runId": "RUN-20261207-000438-292a"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-07T00:04:58",
+      "runId": "RUN-20261207-000458-ce97"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-07T00:05:00",
+      "runId": "RUN-20261207-000500-a42d"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-07T00:07:57",
+      "runId": "RUN-20261207-000757-1f3f",
+      "note": "工作台 Agent 修订 REV-005：FB-003、FB-005"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-07T00:09:31",
+      "runId": "RUN-20261207-000931-aff3"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-07T00:09:56",
+      "runId": "RUN-20261207-000956-af12"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-07T00:10:15",
+      "runId": "RUN-20261207-001015-fff5"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-07T00:10:17",
+      "runId": "RUN-20261207-001017-0fb5"
     }
   ]
 }

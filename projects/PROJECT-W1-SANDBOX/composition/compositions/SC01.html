@@ -53,7 +53,8 @@
       background: rgba(20, 25, 34, 0.94);
       border: 1px solid rgba(200, 168, 107, 0.34);
       border-radius: 4px;
-      padding: 56px 52px 64px;
+      /* REV-005：左右内边距 52→40，给大号区间指标留出右侧余量 */
+      padding: 56px 40px 64px;
       box-shadow: 0 28px 68px rgba(10, 13, 18, 0.78);
     }
     .scn-ld-meta-row {
@@ -107,6 +108,17 @@
       background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-ivory) 50%, var(--color-crimson) 100%);
       opacity: 0;
     }
+    /* REV-004：开场钩子——朱红光束横扫卷宗，扫过处被“照亮”显形 */
+    .scn-ld-sweep {
+      position: absolute;
+      top: 100px;
+      height: 950px;
+      left: calc(var(--safe-left) - 7px);
+      width: 14px;
+      background: linear-gradient(180deg, rgba(223, 54, 40, 0) 0%, var(--color-crimson) 22%, var(--color-ivory) 50%, var(--color-crimson) 78%, rgba(223, 54, 40, 0) 100%);
+      box-shadow: 0 0 36px 10px rgba(223, 54, 40, 0.7), -60px 0 120px 30px rgba(223, 54, 40, 0.22);
+      pointer-events: none;
+    }
     #scn-ld-pivot {
       position: absolute;
       left: 523px;
@@ -123,17 +135,23 @@
       font-weight: 900;
       color: var(--color-ivory);
       line-height: var(--lh-tight);
-      letter-spacing: -1px;
-      padding: 20px 0 24px 28px;
+      letter-spacing: -3px;
+      padding: 20px 0 24px 24px;
       border-left: 8px solid var(--color-crimson);
       background: rgba(10, 13, 18, 0.72);
       margin-bottom: 36px;
       word-break: break-word;
     }
+    /* REV-005：区间连接号收窄并染朱红，既省宽度又把“区间”读成一道裂缝 */
+    .scn-ld-metric-dash {
+      color: var(--color-crimson);
+      margin: 0 -4px;
+    }
+    /* REV-005：副注 42→54px（fs-tag）并提亮，手机竖屏可读 */
     .scn-ld-subnote {
-      font-size: var(--fs-caption);
+      font-size: var(--fs-tag);
       font-weight: 400;
-      color: var(--color-ivorySoft);
+      color: var(--color-ivory);
       line-height: var(--lh-normal);
       word-break: break-word;
     }
@@ -167,6 +185,7 @@
         <div id="scn-ld-metric">50%</div>
         <div id="scn-ld-subnote" class="scn-ld-subnote">核心实控与关联方穿透核验</div>
       </div>
+      <div id="scn-ld-sweep" class="scn-ld-sweep"></div>
       <div id="scn-ld-pivot"></div>
     </div>
   </div>
@@ -197,7 +216,18 @@
 
       document.getElementById("scn-ld-code").textContent = p.caseCode;
       document.getElementById("scn-ld-headline").textContent = p.headline;
-      document.getElementById("scn-ld-metric").textContent = p.highlightMetric;
+      const metricEl = document.getElementById("scn-ld-metric");
+      const metricParts = String(p.highlightMetric).split("–");
+      metricEl.textContent = "";
+      metricParts.forEach(function (part, i) {
+        if (i > 0) {
+          const dash = document.createElement("span");
+          dash.className = "scn-ld-metric-dash";
+          dash.textContent = "–";
+          metricEl.appendChild(dash);
+        }
+        metricEl.appendChild(document.createTextNode(part));
+      });
       document.getElementById("scn-ld-subnote").textContent = p.subnote;
 
       if (p.mediaAsset && root) {
@@ -217,17 +247,34 @@
       const tilt = Math.max(-12, Math.min(12, Number(p.beamAngleDeg) || 0));
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(card, { y: 42, opacity: 0.08 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.06);
-      tl.fromTo(head, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.42, ease: "power3.out" }, 0.22);
-      tl.fromTo(beam, { scaleX: 0, rotation: tilt }, { scaleX: 1, rotation: 0, duration: 0.48, ease: "power3.out" }, 0.34);
-      tl.fromTo(metric, { y: 24, clipPath: "inset(0 0 100% 0)" }, { y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.5, ease: "back.out(1.2)" }, 0.56);
-      tl.fromTo(sub, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.78);
+      // REV-004：首帧即有光束在场——朱红光束自左横扫卷宗（veil 退去即“照亮”），
+      // 指标提前到 F6 起以大字压入，F24（metric-hit 音效）落为盖章式二次冲击。
+      const sweep = document.getElementById("scn-ld-sweep");
+      const seal = card.querySelector(".scn-ld-seal");
+      const cardW = cw - 152;
+      // REV-005：开场不再是“同一张卡片”——F0 只有一个被朱红光束烧亮的巨大指标悬在画面中央，
+      // 卷宗尚不存在；随后指标下坠“砸”进卷宗槽位（F24 metric-hit），卷宗以它为中心显形。
+      const meta = document.getElementById("scn-ld-meta");
+      const metricDrop = (ch / 2) - 672;
+      tl.fromTo(card, { backgroundColor: "rgba(20, 25, 34, 0)", borderColor: "rgba(200, 168, 107, 0)", boxShadow: "0 0 0 rgba(10, 13, 18, 0)" }, { backgroundColor: "rgba(20, 25, 34, 0.94)", borderColor: "rgba(200, 168, 107, 0.34)", boxShadow: "0 28px 68px rgba(10, 13, 18, 0.78)", duration: 0.3, ease: "power2.in" }, 0.5);
+      tl.fromTo(sweep, { x: cardW * 0.5, rotation: tilt }, { x: cardW, rotation: 0, duration: 0.4, ease: "power2.out" }, 0);
+      tl.to(sweep, { opacity: 0, duration: 0.12, ease: "power1.out" }, 0.36);
+      tl.fromTo(metric, { clipPath: "inset(0 50% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0);
+      tl.set(metric, { clipPath: "none" }, 0.42);
+      tl.fromTo(metric, { y: metricDrop, scale: 1.16, transformOrigin: "50% 50%", backgroundColor: "rgba(10, 13, 18, 0)", borderLeftColor: "rgba(223, 54, 40, 0)", textShadow: "0 0 48px rgba(223, 54, 40, 0.85)" }, { y: metricDrop * 0.9, scale: 1.13, duration: 0.48, ease: "none" }, 0);
+      tl.to(metric, { y: 0, scale: 1, backgroundColor: "rgba(10, 13, 18, 0.72)", textShadow: "0 0 0 rgba(223, 54, 40, 0)", duration: 0.32, ease: "power4.in" }, 0.48);
+      tl.fromTo(meta, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.5);
+      tl.fromTo(beam, { scaleX: 0, rotation: tilt }, { scaleX: 1, rotation: 0, duration: 0.3, ease: "power2.out" }, 0.55);
+      tl.fromTo(head, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power3.out" }, 0.55);
+      tl.fromTo(sub, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.8);
+      tl.fromTo(seal, { scale: 1.9, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.6);
+      tl.fromTo(metric, { scale: 1.04, transformOrigin: "0% 50%", borderLeftColor: "#EFE9DC" }, { scale: 1, borderLeftColor: "#DF3628", duration: 0.3, ease: "power3.out", immediateRender: false }, 0.8);
+      tl.fromTo(card, { x: -10 }, { x: 0, duration: 0.24, ease: "elastic.out(1.2, 0.4)", immediateRender: false }, 0.8);
 
       const exitAt = 1.06 + hold;
       if (p.handoff === "ledger") {
         // REV-001：用变化代替消失——卡片外框溶解，光束原位变成 SC02 天平横梁，
         // 指标缩小下沉到左托盘数值位，支点提前长出；SC02 首帧与此末态衔接。
-        const meta = document.getElementById("scn-ld-meta");
         const grid = document.getElementById("scn-ld-grid");
         const ledger = document.getElementById("scn-ld-beam-ledger");
         const pivot = document.getElementById("scn-ld-pivot");
@@ -239,7 +286,7 @@
         tl.to(grid, { opacity: 0, duration: 0.5, ease: "power1.out" }, h + 0.1);
         tl.to(beam, { scaleY: 1.25, boxShadow: "0 0 0 rgba(223, 54, 40, 0)", duration: 0.4, ease: "power2.out" }, h + 0.1);
         tl.to(ledger, { opacity: 1, duration: 0.4, ease: "power2.out" }, h + 0.1);
-        tl.to(metric, { x: -56, y: 186, scale: 72 / 132, transformOrigin: "36px 20px", backgroundColor: "rgba(10, 13, 18, 0)", borderLeftColor: "rgba(223, 54, 40, 0)", opacity: 0.55, duration: 0.56, ease: "power3.inOut" }, h + 0.06);
+        tl.to(metric, { x: -44, y: 186, scale: 72 / 132, transformOrigin: "36px 20px", backgroundColor: "rgba(10, 13, 18, 0)", borderLeftColor: "rgba(223, 54, 40, 0)", opacity: 0.55, duration: 0.56, ease: "power3.inOut" }, h + 0.06);
         tl.fromTo(pivot, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, h + 0.36);
       } else if (p.exitDirection === "left") {
         tl.to(card, { x: -1180, duration: 0.36, ease: "power2.in" }, exitAt);

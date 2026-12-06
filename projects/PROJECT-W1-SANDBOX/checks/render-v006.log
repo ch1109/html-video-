@@ -1,0 +1,76 @@
+
+◆  Rendering composition → /Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-W1-SANDBOX/exports/v006.mp4
+   30fps · delivery · auto workers (14 cores usable)
+   GPU: browser GPU (auto-detect)
+
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+@hf-progress {"code":"extract_video","pct":10}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+@hf-progress {"code":"process_audio","pct":20}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Measuring capture speed
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/7 ready)
+@hf-progress {"code":"start_browsers","done":0,"total":7,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (1/7 ready)
+@hf-progress {"code":"start_browsers","done":1,"total":7,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 1/220 (7 workers)
+@hf-progress {"code":"capture","done":1,"total":220,"pct":25}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 14/220 (7 workers)
+@hf-progress {"code":"capture","done":14,"total":220,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 19/220 (7 workers)
+@hf-progress {"code":"capture","done":19,"total":220,"pct":29}
+  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 33/220 (7 workers)
+@hf-progress {"code":"capture","done":33,"total":220,"pct":32}
+  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 60/220 (7 workers)
+@hf-progress {"code":"capture","done":60,"total":220,"pct":37}
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 118/220 (7 workers)
+@hf-progress {"code":"capture","done":118,"total":220,"pct":49}
+  ███████████████░░░░░░░░░░  60%  Capturing frame 170/220 (7 workers)
+@hf-progress {"code":"capture","done":170,"total":220,"pct":60}
+  ████████████████░░░░░░░░░  66%  Capturing frame 202/220 (7 workers)
+@hf-progress {"code":"capture","done":202,"total":220,"pct":66}
+  █████████████████░░░░░░░░  70%  Capturing frame 220/220 (7 workers)
+@hf-progress {"code":"capture","done":220,"total":220,"pct":70}
+  ██████████████████░░░░░░░  75%  Encoding video
+@hf-progress {"code":"encode","done":0,"total":220,"pct":75}
+  ████████████████████░░░░░  83%  Encoding frame 113/220
+@hf-progress {"code":"encode","done":113,"total":220,"pct":83}
+  ██████████████████████░░░  89%  Encoding frame 199/220
+@hf-progress {"code":"encode","done":199,"total":220,"pct":89}
+  ██████████████████████░░░  90%  Encoding frame 220/220
+@hf-progress {"code":"encode","done":220,"total":220,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":7.333,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":7.33,"total":7.333,"pct":99}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":7.333,"total":7.333,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-W1-SANDBOX/exports/v006.mp4
+   1.1 MB · 7.3s video · rendered in 6.7s
+   screenshot capture · hardware gpu · compile 0.4s · extract 0.0s · audio 1.1s · probe 0.0s · setup 1.5s · capture 3.9s · encode 0.4s · assemble 0.4s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[10,13,18]}}
+
+--- stderr ---
+Checking browser...
+Browser: cache
+[INFO] streaming-encode gate {"renderJobId":"7df892fe-43f6-4243-9638-1ca51d343dbe","enabled":false,"reason":"multi_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":7,"durationSeconds":7.333,"maxDurationSeconds":240}
+[static-dedup] reused 9/32 frame(s) (28%), est. ~270ms saved (avg 30ms/frame)
+[static-dedup] reused 8/31 frame(s) (26%), est. ~184ms saved (avg 23ms/frame)
+[static-dedup] reused 9/32 frame(s) (28%), est. ~279ms saved (avg 31ms/frame)
+[static-dedup] reused 9/32 frame(s) (28%), est. ~279ms saved (avg 31ms/frame)
+[static-dedup] reused 9/31 frame(s) (29%), est. ~369ms saved (avg 41ms/frame)
+[static-dedup] reused 8/31 frame(s) (26%), est. ~392ms saved (avg 49ms/frame)
+[static-dedup] reused 8/31 frame(s) (26%), est. ~408ms saved (avg 51ms/frame)

@@ -1,0 +1,22 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261207-000334-7771",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "TOKEN_COLOR_OUTSIDE_PALETTE",
+      "severity": "blocking",
+      "location": "projects/PROJECT-W1-SANDBOX/composition/compositions/SC01.html",
+      "message": "#FFFFFF 违反 STYLE-002@1.0.0 Token 约束",
+      "retryable": false,
+      "line": 255,
+      "value": "#FFFFFF"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 25
+  },
+  "nextAction": null
+}

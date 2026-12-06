@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "needs-review",
-  "runId": "RUN-20261206-234150-c231",
+  "runId": "RUN-20261207-001015-c590",
   "artifacts": [],
   "issues": [],
   "checks": [
@@ -70,17 +70,17 @@
     },
     {
       "name": "first-frame",
-      "state": "needs-review",
-      "value": 0.0,
+      "state": "pass",
+      "value": 0.0195,
       "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
     },
     {
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 30,
+        "startFrame": 31,
         "endFrame": 101,
-        "sec": 2.4
+        "sec": 2.367
       },
       "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
     },
@@ -89,23 +89,18 @@
       "state": "needs-review",
       "value": [
         {
-          "startFrame": 0,
-          "endFrame": 18,
-          "sec": 0.633
-        },
-        {
           "startFrame": 110,
-          "endFrame": 135,
-          "sec": 0.867
+          "endFrame": 134,
+          "sec": 0.833
         }
       ],
       "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
     }
   ],
   "metrics": {
-    "sha256": "029786846d41dde0f52d39ef225747c6190c9b7f40f68e6cb38ecf178c1f8067",
+    "sha256": "a21c54fa046597a05de317eb4ec0e5751b5f0be2b80036d99980bfd1ad27e746",
     "frames": 220,
-    "durationMs": 1007
+    "durationMs": 1029
   },
   "nextAction": "按失败项修复后重检"
 }

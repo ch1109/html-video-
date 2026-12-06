@@ -58,32 +58,32 @@
       "updatedAt": "2026-12-06T21:01:22"
     },
     "check": {
-      "inputHash": "sha256:83869e6017d5d865b2134dc7af7fb560719d92e142e493e1e6cb92a9f53ca66e",
+      "inputHash": "sha256:d3632c2da5464375704bf1773f30c804e6ac29e3df683f38fe4a08a9de48c558",
       "outputs": [
         {
           "path": "checks/tokens-lint.json",
-          "sha256": "9f8fcfc1377ce2e96ffe943ae464d9f08dd427b226e439da8c4454fa2eb94fe9"
+          "sha256": "e164e2c61bc9d268e0cd2008177db1621c335b03add159e20283532755890797"
         },
         {
           "path": "checks/hf-check.result.json",
-          "sha256": "17cff98b71f2a0b49a5bbbcf3c64b30ae834f35e953abee16630d4c1f0e8512f"
+          "sha256": "5991c4719404758a99109ac06801d28b0c59d3ccdbd3f73aa64757a036efe900"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T23:41:42"
+      "updatedAt": "2026-12-07T00:09:56"
     },
     "output_check": {
-      "inputHash": "029786846d41dde0f52d39ef225747c6190c9b7f40f68e6cb38ecf178c1f8067",
+      "inputHash": "a21c54fa046597a05de317eb4ec0e5751b5f0be2b80036d99980bfd1ad27e746",
       "outputs": [
         {
           "path": "checks/output.json",
-          "sha256": "84e5df621abc74c00277c6aab10169194663cae66549d00893fc8134128cda6f"
+          "sha256": "cc7e77a01731ae3f617c5b599780c53d55fda6cecd0ab364bcecc653f5eeee67"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T23:41:51"
+      "updatedAt": "2026-12-07T00:10:16"
     }
   }
 }

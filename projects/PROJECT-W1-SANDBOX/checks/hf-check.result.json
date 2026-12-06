@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "needs-review",
-  "runId": "RUN-20261206-234139-3fce",
+  "runId": "RUN-20261207-000953-f413",
   "artifacts": [
     "projects/PROJECT-W1-SANDBOX/checks/hf-check.json",
     "projects/PROJECT-W1-SANDBOX/checks/hf-check-steady.json",
@@ -95,8 +95,8 @@
           5.267,
           7.3
         ],
-        "checked": 31,
-        "passed": 31,
+        "checked": 32,
+        "passed": 32,
         "warnings": 0,
         "errors": 0
       },
@@ -110,9 +110,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:83869e6017d5d865b2134dc7af7fb560719d92e142e493e1e6cb92a9f53ca66e",
+    "fingerprint": "sha256:d3632c2da5464375704bf1773f30c804e6ac29e3df683f38fe4a08a9de48c558",
     "snapshots": 10,
-    "durationMs": 3011
+    "durationMs": 3056
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }
