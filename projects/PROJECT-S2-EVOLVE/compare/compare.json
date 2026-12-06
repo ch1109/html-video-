@@ -5,9 +5,9 @@
       "projectId": "PROJECT-S2-MIG-3",
       "projectDir": "projects/PROJECT-S2-MIG-3",
       "creativeMode": "faithful",
-      "version": "v011",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/exports/v011.mp4",
-      "sha256": "5ca2cb68ae6a2e5508701f5c6793db43a12152804c7209123b885ed392dccf30",
+      "version": "v012",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/exports/v012.mp4",
+      "sha256": "f02bd4f86659847b16381ef017263f16458e4df3346a8d3c348f265876ae321f",
       "durationSec": 43.0,
       "staticRunSec": {
         "startFrame": 401,
@@ -145,11 +145,12 @@
         ]
       },
       {
-        "a": 7.333,
+        "a": 7.266,
         "b": 7.7,
-        "deltaFrames": 11,
+        "deltaFrames": 13,
         "aWhat": [
-          "change r1c2",
+          "appear r0c0,r0c1",
+          "change r0c2,r1c2",
           "appear r2c1,r2c2",
           "change r2c0,r2c3,r3c1,r3c2"
         ],
@@ -406,11 +407,11 @@
     "end": 43,
     "reference": {
       "frames": 86,
-      "luma": 181.4,
-      "contrast": 39.3,
-      "saturation": 0.079,
-      "bw_share": 0.17,
-      "warmth": -15.5
+      "luma": 181.3,
+      "contrast": 39.7,
+      "saturation": 0.077,
+      "bw_share": 0.29,
+      "warmth": -15.1
     },
     "other": {
       "frames": 86,
@@ -421,10 +422,10 @@
       "warmth": -15.7
     },
     "luma_ratio": 1,
-    "contrast_ratio": 1.03,
-    "saturation_ratio": 1.03,
-    "bw_share_diff": 0.03,
-    "warmth_diff": -0.2,
+    "contrast_ratio": 1.02,
+    "saturation_ratio": 1.05,
+    "bw_share_diff": -0.09,
+    "warmth_diff": -0.6,
     "same_look": true
   },
   "local": {
