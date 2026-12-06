@@ -43,6 +43,14 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 复刻复核包 | `tools/review_packet.py --mode repro` | 原段过程帧、成对帧、对照度量（去掉模型自评）、候选 design/tokens、相关 GEN；写到 `local/`（不入库） |
 | 三段复刻 | `projects/PROJECT-S1-REPRO-{A,B,C}` | 人物开场、隐喻物件、组织图谱连续 Scene；全部走完门禁链 |
 
-尚未实测（不可当作可用）：面向新脚本的风格迁移与创新（S2）、素材检索与生成、配乐与音效、非口播时间驱动、横屏/方屏、多 Scene 长片、`studio.py` 除 doctor 外的子命令。
+## 已实测能力（S2-T1 工具补强，2026-12-06）
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 可读时长与复读检测 | `tools/emit_timing.py` | `holdsFor` 校验关键标签在屏完整可读时长（默认 ≥ 1.0 s，阻断 `LABEL_HOLD_TOO_SHORT`）；同期字幕复读告警 `LABEL_REPEATS_CAPTION`（≤ 5 字短词与白名单豁免） |
+| 双版本盲序对照 | `tools/compare_variants.py` | 同脚本两候选并排/盲序视频、`blind-key.json` 隔离、节奏/空帧/可读时长/色调汇总；复核包 `review_packet.py --mode compare` |
+| 程序化音效与混音 | `tools/sfx_lib.py`、`tools/audio_mix.py` | 48 kHz 立体声商务音效（`SFX-whip/reveal/hit/draw`）、`sfxCues[]` 按帧混音 + 两遍 loudnorm（-16 LUFS） |
+
+尚未实测（不可当作可用）：S2 三条新脚本迁移成片与 `evolve` 实片对照、素材检索与生成闭环、非口播时间驱动、横屏/方屏、多 Scene 长片、`studio.py` 除 doctor 外的子命令。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截。

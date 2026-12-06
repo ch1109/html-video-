@@ -1,0 +1,20 @@
+{
+  "id": "SFX-draw",
+  "type": "sfx",
+  "path": "media/sfx/SFX-draw.wav",
+  "license": "commercial-ok",
+  "source": "procedural:tools/sfx_lib.py",
+  "sha256": "6f19d7764cba2eccb1e84d856f83752367e79bf057673235bdb3f92fe538a997",
+  "tags": [
+    "sfx",
+    "draw",
+    "path",
+    "gen-006"
+  ],
+  "meta": {
+    "durationSec": 0.45,
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "notes": "路径线生长轻扫音效"
+}

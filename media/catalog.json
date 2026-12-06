@@ -16,6 +16,86 @@
       "license": "commercial-ok",
       "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Black.otf",
       "sha256": "ccb496022356b7dd14d117538a472ae40feff8f6e8f3fe8bffc5616785d2f3f9"
+    },
+    {
+      "id": "SFX-draw",
+      "type": "sfx",
+      "path": "media/sfx/SFX-draw.wav",
+      "license": "commercial-ok",
+      "source": "procedural:tools/sfx_lib.py",
+      "sha256": "6f19d7764cba2eccb1e84d856f83752367e79bf057673235bdb3f92fe538a997",
+      "tags": [
+        "sfx",
+        "draw",
+        "path",
+        "gen-006"
+      ],
+      "meta": {
+        "durationSec": 0.45,
+        "sampleRate": 48000,
+        "channels": 2
+      },
+      "notes": "路径线生长轻扫音效"
+    },
+    {
+      "id": "SFX-hit",
+      "type": "sfx",
+      "path": "media/sfx/SFX-hit.wav",
+      "license": "commercial-ok",
+      "source": "procedural:tools/sfx_lib.py",
+      "sha256": "1dbc9ef85a21633a6c3c329902fee06d4c70de76f484af8f6127a5ed99e649ca",
+      "tags": [
+        "sfx",
+        "impact",
+        "number",
+        "hit"
+      ],
+      "meta": {
+        "durationSec": 0.32,
+        "sampleRate": 48000,
+        "channels": 2
+      },
+      "notes": "关键数字与红线低频落点音"
+    },
+    {
+      "id": "SFX-reveal",
+      "type": "sfx",
+      "path": "media/sfx/SFX-reveal.wav",
+      "license": "commercial-ok",
+      "source": "procedural:tools/sfx_lib.py",
+      "sha256": "8c61d072129931bf86339ec7915163bcbbac955b19dda7a5e99459508149d495",
+      "tags": [
+        "sfx",
+        "label",
+        "reveal",
+        "gen-002"
+      ],
+      "meta": {
+        "durationSec": 0.16,
+        "sampleRate": 48000,
+        "channels": 2
+      },
+      "notes": "黑标签展开清脆提示音"
+    },
+    {
+      "id": "SFX-whip",
+      "type": "sfx",
+      "path": "media/sfx/SFX-whip.wav",
+      "license": "commercial-ok",
+      "source": "procedural:tools/sfx_lib.py",
+      "sha256": "a10147e91b27234ff40785d51f90b63759984740ed9f9d96e7d82be2d0b9189f",
+      "tags": [
+        "sfx",
+        "transition",
+        "whip",
+        "gen-007"
+      ],
+      "meta": {
+        "durationSec": 0.34,
+        "sampleRate": 48000,
+        "channels": 2
+      },
+      "notes": "克制翻页气流转场音效"
     }
   ]
 }

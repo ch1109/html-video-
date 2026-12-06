@@ -1,0 +1,20 @@
+{
+  "id": "SFX-hit",
+  "type": "sfx",
+  "path": "media/sfx/SFX-hit.wav",
+  "license": "commercial-ok",
+  "source": "procedural:tools/sfx_lib.py",
+  "sha256": "1dbc9ef85a21633a6c3c329902fee06d4c70de76f484af8f6127a5ed99e649ca",
+  "tags": [
+    "sfx",
+    "impact",
+    "number",
+    "hit"
+  ],
+  "meta": {
+    "durationSec": 0.32,
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "notes": "关键数字与红线低频落点音"
+}
