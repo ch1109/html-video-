@@ -117,6 +117,22 @@
       line-height: var(--lh-normal);
       word-break: break-word;
     }
+    .scn-ld-track {
+      position: relative;
+      height: 18px;
+      margin-top: 30px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      overflow: hidden;
+    }
+    #scn-ld-scan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
     .scn-ld-root[data-aspect="16:9"] .scn-ld-frame {
       top: 120px;
       left: 140px;
@@ -146,6 +162,7 @@
         <div id="scn-ld-beam"></div>
         <div id="scn-ld-metric">50%</div>
         <div id="scn-ld-subnote" class="scn-ld-subnote">核心实控与关联方穿透核验</div>
+        <div class="scn-ld-track"><div id="scn-ld-scan"></div></div>
       </div>
     </div>
   </div>
@@ -192,15 +209,18 @@
       const head = document.getElementById("scn-ld-headline");
       const metric = document.getElementById("scn-ld-metric");
       const sub = document.getElementById("scn-ld-subnote");
+      const scan = document.getElementById("scn-ld-scan");
       const hold = Math.max(1.0, Number(p.holdSec) || 1.6);
       const tilt = Math.max(-12, Math.min(12, Number(p.beamAngleDeg) || 0));
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(card, { y: 42, opacity: 0.08 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.06);
-      tl.fromTo(head, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.42, ease: "power3.out" }, 0.22);
-      tl.fromTo(beam, { scaleX: 0, rotation: tilt }, { scaleX: 1, rotation: 0, duration: 0.48, ease: "power3.out" }, 0.34);
-      tl.fromTo(metric, { y: 24, clipPath: "inset(0 0 100% 0)" }, { y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.5, ease: "back.out(1.2)" }, 0.56);
-      tl.fromTo(sub, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.78);
+      tl.fromTo(card, { y: 14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+      tl.fromTo(head, { x: -18, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+      tl.fromTo(beam, { scaleX: 0.35, rotation: tilt }, { scaleX: 1, rotation: 0, duration: 0.44, ease: "power3.out" }, 0.08);
+      tl.fromTo(metric, { y: 18, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.2)" }, 0.16);
+      tl.fromTo(sub, { y: 12, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.28);
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.6, ease: "power2.inOut" }, 1.25);
+      tl.to(scan, { xPercent: 0, duration: 0.6, ease: "power2.inOut" }, 2.65);
 
       const exitAt = 1.06 + hold;
       if (p.exitDirection === "left") {

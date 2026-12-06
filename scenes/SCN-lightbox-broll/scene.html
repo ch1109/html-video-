@@ -215,10 +215,10 @@
       const hold = Math.max(1.0, Number(p.holdSec) || 1.8);
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(vp, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.48, ease: "power3.out" }, 0.06)
-        .fromTo(beam, { scaleX: 0 }, { scaleX: 1, duration: 0.44, ease: "power3.out" }, 0.28)
-        .fromTo(callout, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.44)
-        .fromTo(caliper, { y: 0 }, { y: 580, duration: 0.9 + hold, ease: "none" }, 0.3);
+      tl.fromTo(vp, { clipPath: "inset(0 16% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.44, ease: "power3.out" }, 0.0)
+        .fromTo(beam, { scaleX: 0.35 }, { scaleX: 1, duration: 0.42, ease: "power3.out" }, 0.08)
+        .fromTo(callout, { y: 14, opacity: 0.88 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 0.18)
+        .fromTo(caliper, { y: 0 }, { y: 580, duration: 0.9 + hold, ease: "none" }, 0.2);
 
       if (preloaded.length > 1) {
         const frameState = { i: 0 };

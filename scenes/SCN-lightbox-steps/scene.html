@@ -109,6 +109,22 @@
       line-height: var(--lh-normal);
       word-break: break-word;
     }
+    .scn-ls-track {
+      position: relative;
+      height: 18px;
+      margin-top: 24px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      overflow: hidden;
+    }
+    #scn-ls-scan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
     .scn-ls-root[data-aspect="16:9"] .scn-ls-stage {
       top: 96px;
       left: 140px;
@@ -139,6 +155,7 @@
           <div id="scn-ls-list" class="scn-ls-list"></div>
         </div>
         <div id="scn-ls-note">每步须保留书面审计轨迹与脱敏凭证</div>
+        <div class="scn-ls-track"><div id="scn-ls-scan"></div></div>
       </div>
     </div>
   </div>
@@ -192,19 +209,26 @@
       const title = document.getElementById("scn-ls-title");
       const rail = document.getElementById("scn-ls-rail");
       const note = document.getElementById("scn-ls-note");
+      const scan = document.getElementById("scn-ls-scan");
       const hold = Math.max(1.0, Number(p.holdSec) || 2.0);
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(stage, { y: 36, opacity: 0.08 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.04)
-        .fromTo(title, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.42, ease: "power3.out" }, 0.16)
-        .fromTo(rail, { scaleY: 0 }, { scaleY: 1, duration: 0.48 + rowNodes.length * 0.22, ease: "power2.out" }, 0.28);
+      tl.fromTo(stage, { y: 16, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0)
+        .fromTo(title, { x: -16, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0)
+        .fromTo(rail, { scaleY: 0.35 }, { scaleY: 1, duration: 0.45 + rowNodes.length * 0.22, ease: "power2.out" }, 0.08);
 
       rowNodes.forEach((node, i) => {
-        tl.fromTo(node, { x: -26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.32 + i * 0.28);
+        if (i === 0) {
+          tl.fromTo(node, { x: -14, opacity: 0.88 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.04);
+        } else {
+          tl.fromTo(node, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.26 + i * 0.26);
+        }
       });
 
-      const noteAt = 0.45 + rowNodes.length * 0.28;
-      tl.fromTo(note, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, noteAt);
+      const noteAt = 0.4 + rowNodes.length * 0.26;
+      tl.fromTo(note, { y: 14, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, noteAt)
+        .fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.6, ease: "power2.inOut" }, noteAt + 0.45)
+        .to(scan, { xPercent: 0, duration: 0.6, ease: "power2.inOut" }, noteAt + 1.85);
 
       if (p.exitDirection === "left") {
         tl.to(stage, { x: -1180, duration: 0.36, ease: "power2.in" }, noteAt + 0.4 + hold);

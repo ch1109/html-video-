@@ -129,6 +129,21 @@
       line-height: var(--lh-normal);
       word-break: break-word;
     }
+    .scn-lb-track {
+      position: relative;
+      height: 18px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      overflow: hidden;
+    }
+    #scn-lb-scan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-stage {
       left: 120px;
       right: 120px;
@@ -166,6 +181,7 @@
           </div>
         </div>
         <div id="scn-lb-verdict">低名义税率 ≠ 低运营总成本</div>
+        <div class="scn-lb-track"><div id="scn-lb-scan"></div></div>
       </div>
     </div>
   </div>
@@ -216,16 +232,20 @@
       const leftCol = document.getElementById("scn-lb-left");
       const rightCol = document.getElementById("scn-lb-right");
       const verdict = document.getElementById("scn-lb-verdict");
+      const scan = document.getElementById("scn-lb-scan");
       const tilt = Math.max(-16, Math.min(16, Number(p.tiltDeg) || 9));
       const hold = Math.max(1.0, Number(p.holdSec) || 1.8);
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(tag, { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.05);
-      tl.fromTo(pillar, { scaleY: 0 }, { scaleY: 1, duration: 0.38, ease: "power3.out" }, 0.16);
-      tl.fromTo(beam, { scaleX: 0, rotation: 0 }, { scaleX: 1, rotation: tilt, duration: 0.65, ease: "back.out(1.2)" }, 0.3);
-      tl.fromTo(leftCol, { y: 36, opacity: 0 }, { y: -Math.sign(tilt) * 8, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.5);
-      tl.fromTo(rightCol, { y: 46, opacity: 0 }, { y: Math.sign(tilt) * 10, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.62);
-      tl.fromTo(verdict, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.46, ease: "power3.out" }, 0.85);
+      tl.fromTo(tag, { x: -18, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 0.0);
+      tl.fromTo(pillar, { scaleY: 0.4 }, { scaleY: 1, duration: 0.35, ease: "power3.out" }, 0.0);
+      tl.fromTo(beam, { scaleX: 0.5, rotation: 0 }, { scaleX: 1, rotation: tilt, duration: 0.56, ease: "back.out(1.2)" }, 0.08);
+      tl.fromTo(leftCol, { y: 18, opacity: 0.88 }, { y: -Math.sign(tilt) * 8, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.14);
+      tl.fromTo(rightCol, { y: 22, opacity: 0.88 }, { y: Math.sign(tilt) * 10, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.22);
+      tl.fromTo(verdict, { y: 12, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.35);
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.6, ease: "power2.inOut" }, 1.35);
+      tl.to(beam, { rotation: tilt * 0.88, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.65);
+      tl.to(scan, { xPercent: 0, duration: 0.6, ease: "power2.inOut" }, 2.75);
       tl.to("#scn-lb-stage", { opacity: 1, duration: 0.1 }, 1.31 + hold);
 
       window.__timelines = window.__timelines || {};
