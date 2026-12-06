@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, studio, sync_registry  # noqa: E402
+from tools import _hf, _recipe, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, studio, sync_registry, workbench_jobs  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -1190,24 +1190,25 @@ def _pick_free_port(start: int = 4321) -> int:
 class JobManager:
     """受控白名单任务运行器：仅允许执行预定义视频工作室动作。"""
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, *, jobs_dir: Path | None = None):
         self.root = root
-        self._lock = threading.Lock()
-        self._jobs: dict[str, dict[str, Any]] = {}
+        self.store = workbench_jobs.JobStore(jobs_dir or (root / ".workbench" / "jobs"))
         self._hf_procs: dict[str, subprocess.Popen] = {}
 
     def list_jobs(self) -> list[dict[str, Any]]:
-        with self._lock:
-            rows = list(self._jobs.values())
-        rows.sort(key=lambda j: j["startedAt"], reverse=True)
-        return rows[:30]
+        return self.store.list(30)
 
     def get_job(self, job_id: str) -> dict[str, Any]:
-        with self._lock:
-            j = self._jobs.get(job_id)
-            if not j:
-                raise WorkbenchError("JOB_NOT_FOUND", f"未找到任务：{job_id}", 404)
-            return dict(j)
+        j = self.store.get(job_id)
+        if not j:
+            raise WorkbenchError("JOB_NOT_FOUND", f"未找到任务：{job_id}", 404)
+        return j
+
+    def cancel_job(self, job_id: str) -> dict[str, Any]:
+        j = self.store.cancel(job_id)
+        if not j:
+            raise WorkbenchError("JOB_NOT_FOUND", f"未找到任务：{job_id}", 404)
+        return j
 
     def _build_cli(self, action: str, project_id: str | None, params: dict[str, Any]) -> list[str]:
         py = sys.executable
@@ -1499,9 +1500,7 @@ window.__ready = true;
                 "logs": f"已生成离线审核页：/files/{rel}\n路径：{out_path}",
                 "artifactUrl": f"/files/{rel}",
             }
-            with self._lock:
-                self._jobs[job_id] = job
-            return job
+            return self.store.add(job)
 
         if action == "draft_scene_preview":
             if not project_id:
@@ -1518,9 +1517,7 @@ window.__ready = true;
                 "logs": log_msg,
                 "artifactUrl": art_url,
             }
-            with self._lock:
-                self._jobs[job_id] = job
-            return job
+            return self.store.add(job)
 
         if action == "open_hf_studio":
             if not project_id:
@@ -1540,9 +1537,7 @@ window.__ready = true;
                     "logs": "该项目为纯 HTML 导演工程（无 composition/ 目录），工作台审片区已直接内置实时 HTML 播放器，无需另启 HyperFrames Studio。",
                     "studioUrl": f"/files/projects/{pid}/output_video.html",
                 }
-                with self._lock:
-                    self._jobs[job_id] = job
-                return job
+                return self.store.add(job)
 
             port = _pick_free_port()
             cmd = _hf.build_cmd(["preview", "--port", str(port)])
@@ -1567,9 +1562,7 @@ window.__ready = true;
                 "logs": f"已在隔离遥测关闭状态下启动 HyperFrames Studio：{studio_url}（PID {proc.pid}）",
                 "studioUrl": studio_url,
             }
-            with self._lock:
-                self._jobs[job_id] = job
-            return job
+            return self.store.add(job)
 
         cmd = self._build_cli(action, project_id, params)
         job = {
@@ -1582,39 +1575,12 @@ window.__ready = true;
             "exitCode": None,
             "logs": f"$ {' '.join(cmd)}\n",
         }
-        with self._lock:
-            self._jobs[job_id] = job
-
-        def _worker() -> None:
-            try:
-                proc = subprocess.Popen(
-                    cmd,
-                    cwd=str(self.root),
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT,
-                    text=True,
-                    bufsize=1,
-                )
-                assert proc.stdout is not None
-                for line in proc.stdout:
-                    with self._lock:
-                        self._jobs[job_id]["logs"] += line
-                rc = proc.wait()
-                with self._lock:
-                    self._jobs[job_id]["exitCode"] = rc
-                    self._jobs[job_id]["status"] = "done" if rc == 0 else "failed"
-                    self._jobs[job_id]["finishedAt"] = datetime.now().isoformat(timespec="seconds")
-            except Exception as exc:
-                with self._lock:
-                    self._jobs[job_id]["logs"] += f"\n[异常] {exc}\n"
-                    self._jobs[job_id]["exitCode"] = 1
-                    self._jobs[job_id]["status"] = "failed"
-                    self._jobs[job_id]["finishedAt"] = datetime.now().isoformat(timespec="seconds")
-
-        threading.Thread(target=_worker, daemon=True).start()
+        job = self.store.add(job)
+        self.store.spawn(job_id, cmd, cwd=self.root)
         return job
 
     def shutdown(self) -> None:
+        self.store.shutdown()
         for proc in self._hf_procs.values():
             if proc.poll() is None:
                 proc.terminate()

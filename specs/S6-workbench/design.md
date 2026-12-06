@@ -1,6 +1,6 @@
 # S6 工作台生产力升级 · W1 修订闭环 — 设计（design.md）
 
-> 状态：**草案，待用户确认（2026-12-06）**｜需求见 `requirements.md`
+> 状态：**已确认，实施中（2026-12-06，Q0–Q3 均按建议：保留 STYLE-003@1.0.0、跟随默认模型、默认预算 5 美元、沙箱副本 PROJECT-W1-SANDBOX）**｜需求见 `requirements.md`
 
 ## 1. 总体结构
 
@@ -53,7 +53,12 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
 - `studio.py` 只放行 plan/assemble/check/render 四个子命令，且必须带本项目路径；`promote-style`、`init`、`revise --execute` 等不放行。
 - 不放行裸 `ffmpeg`（它能写任意路径），抽帧统一走 `workbench_frames.py`，输出只落在 `projects/<PID>/review/frames/REV-NNN/`。
 - `--setting-sources project`：只加载仓库内设置，不加载用户全局的 hooks 和插件，保证每次运行环境一致。仓库的 `CLAUDE.md` 和 `AGENTS.md` 照常生效。
-- **上面的权限规则写法（相对路径前缀、Bash 前缀匹配）在 T1.1 用真实调用实测后才能锁定**；如果和设想不符，以实测为准修改本节。
+- **T1.1 实测结论（2026-12-06，Claude Code 2.1.337，haiku 模型，两轮合计 0.009 美元）**：上述写法已锁定。
+  - 放行：`Write projects/P1/a.txt`、`python3 tools/ok.py --project projects/P1 x`。
+  - 拒绝：写 `projects/P2/`、写仓库根、写 `projects/P1/../P2/`；白名单外命令 `touch`；`&&` 串联；`$(...)` 命令替换；前缀撞车 `projects/P1X`；`projects/P1/../P2` 穿越。
+  - `--setting-sources project` 下登录正常，`--strict-mcp-config` 下 MCP 服务器数为 0。
+  - 子进程必须用 `stdin=DEVNULL`，否则命令行会先等 3 秒标准输入。
+  - 被拒绝时 stream-json 会单独发出 `{"type":"system","subtype":"permission_denied"}` 事件，可以直接用来统计拒绝次数。
 
 ## 3. 修订任务说明（prompt）结构
 

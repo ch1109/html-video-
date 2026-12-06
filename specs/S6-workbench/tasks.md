@@ -1,17 +1,17 @@
 # S6 工作台生产力升级 · W1 修订闭环 — 任务清单（tasks.md）
 
-> 状态：**草案，待用户确认（2026-12-06）**｜需求见 `requirements.md`，设计见 `design.md`
+> 状态：**已确认，实施中（2026-12-06，Q0–Q3 均按建议：保留 STYLE-003@1.0.0、跟随默认模型、默认预算 5 美元、沙箱副本 PROJECT-W1-SANDBOX）**｜需求见 `requirements.md`，设计见 `design.md`
 
 ## W0 修地基（已完成）
 - [x] W0.1 全量 `pytest` 恢复全绿（之前的失败来自另一会话 S5-T6.2 的中间状态，`50f172b` 后已恢复）
 - [x] W0.2 `.gitignore` 统一忽略 `projects/*/assets/vendor/` 与 `projects/*/compare/local/`（`57d41ce`）
-- [ ] W0.3 等用户确认 `STYLE-003@1.0.0` 保留还是退回（requirements §4 Q0）
+- [x] W0.3 用户确认保留 `STYLE-003@1.0.0`（2026-12-06）
 
 ## T1 地基：权限实测与任务系统
-- [ ] T1.1 **权限实测**（真实调用，模型用最便宜的，预算 ≤ 0.5 美元）：在临时目录验证 `dontAsk`、`Edit(./x/**)` 和 Bash 前缀规则能拦住目录外写入和白名单外命令，并验证 `--setting-sources project` 下能正常登录。根据结果修正 design §2
-- [ ] T1.2 `JobManager` 持久化到 `.workbench/jobs/`（原子写入、重启后标 `interrupted`），并加入 gitignore
-- [ ] T1.3 任务取消（`start_new_session` + 终止进程组）与 `POST /api/jobs/<id>/cancel`
-- [ ] T1.4 单测：持久化、重启恢复、取消
+- [x] T1.1 **权限实测**（真实调用，模型用最便宜的，预算 ≤ 0.5 美元）：在临时目录验证 `dontAsk`、`Edit(./x/**)` 和 Bash 前缀规则能拦住目录外写入和白名单外命令，并验证 `--setting-sources project` 下能正常登录。根据结果修正 design §2
+- [x] T1.2 `JobManager` 持久化到 `.workbench/jobs/`（原子写入、重启后标 `interrupted`），并加入 gitignore
+- [x] T1.3 任务取消（`start_new_session` + 终止进程组）与 `POST /api/jobs/<id>/cancel`
+- [x] T1.4 单测：持久化、重启恢复、取消
 
 ## T2 后端：Agent 修订
 - [ ] T2.1 `tools/workbench_frames.py`：只写入 `projects/<PID>/review/frames/` 的抽帧工具 + 单测

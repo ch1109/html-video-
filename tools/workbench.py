@@ -407,6 +407,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(202 if job["status"] == "running" else 200, {"ok": True, "job": job})
             return
 
+        m = re.fullmatch(r"/api/jobs/([^/]+)/cancel", path)
+        if m and method == "POST":
+            self._send_json(200, {"ok": True, "job": self.jobs.cancel_job(m.group(1))})
+            return
+
         m = re.fullmatch(r"/api/jobs/([^/]+)", path)
         if m and method == "GET":
             self._send_json(200, {"ok": True, "job": self.jobs.get_job(m.group(1))})
