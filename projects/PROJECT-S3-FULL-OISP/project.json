@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S3-FULL-OISP",
   "title": "1203 美国对外投资安全审查全稿深度解析",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "html-director",
   "timingDriver": "speech",
@@ -71,9 +71,15 @@
         "log": "checks/render-v003.log"
       },
       "changes": "T8.1 独立复核定向修订：修复 B-01~B-04 与 M-01~M-04",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "approved"
     }
   ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "exportVersion": "v003",
+    "note": "S3-T8.2 用户验收通过（全稿混装长片，含 SC04 口播阅读段知情确认）"
+  },
   "checksExpect": {
     "captionBand": [
       0.78,
@@ -200,6 +206,12 @@
       "status": "awaiting_review",
       "at": "2026-12-06T17:13:43",
       "runId": "RUN-20261206-171343-6753"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T17:23:18",
+      "runId": "RUN-20261206-172318-4b95",
+      "note": "S3-T8.2 用户验收通过"
     }
   ]
 }

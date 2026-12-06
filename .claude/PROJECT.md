@@ -30,5 +30,9 @@
 - S0 已接受（v007，技术冒烟）
 - S1 已验收关闭（2026-12-06）：三段复刻 A v005 / B v007 / C v009 均已通过状态机推进至 `approved`（`approved-study`）；用户确认 Q1–Q4，`STYLE-001@0.1.0` 通过 L2/L3 候选初审（L5 1.0.0 待 S2 迁移验收后发布）；`LESSONS.md` 晋升 `BP-001`–`BP-030`，`LC-S1-10` 排入 S2-T1
 - S2 已验收收口（2026-12-06，见 `system/decisions/ADR-003-s2-migration.md`）：T1–T7 全部完成；工具补强、`PROJECT-S2-{MIG-1..3,EVOLVE}` 门禁、盲序对照及 `scenes/SCN-*`（10/10 边界）均已验证。用户审看旧版 `STYLE-001@0.1.0` 样片后指出质感偏廉价与动效呆板（沉淀 `AP-013`/`AP-014` 与 `system/standards/director-craft.md`），**暂缓 `STYLE-001@1.0.0` L5 发布**，四 S2 工程记入 `revising` 基线、6 条 `golden-examples` 保持 `validated`/`approval: null`；已晋升 `LC-S1-10` → `BP-031`，并补齐新审美标杆 `PROJECT-M3-DIRECTOR (v002)` 的 `check_output` 终检与同脚本并排对照。下一步由用户单独确认：先对齐暗房审片台风格工艺资产化方案，再决定启动 S3（核心自动生产闭环）。
-- S1 配音：TTS 占位（用户 2026-12-05 决定）
+- 风格资产：`STYLE-002@1.0.0`（L5 正式锁定风格）；跨画幅高质感配方共 9 个（`scenes/SCN-*`）；范例库 `golden-examples/index.json`（`GEX-007`/`GEX-008` 已 `approved`）
+- 统一生产闭环（S3）：`tools/studio.py`（`init..status`、`resume`、`revise`、`--direct`）、`_cache.py`、`_budget.py`、`media_ingest.py`、`asset_acquire.py`、`assemble.py`；支持 `hyperframes` 与 `html-director` 双渲染引擎、`timingDriver: "speech" | "music"` 及多画幅
+- 踩坑补充（S3）：`_norm_output_rel` 传入相对工程路径时须 `resolve()` 对齐工程目录否则全记 `"MISSING"`（`BP-032`）；禁止非单调回跳进度条与转场交叉重影（`BP-033`）；B-roll 视窗禁止在非 `broll` 帧冻结占位与暴露内部 ID（`BP-034`）；公共标尺与舞台须保留 ≥25px 净空且 SVG 平移波形须生成冗余宽并裁剪（`BP-035`）；外部生图模型遇到 503 时可按预案降级 `procedural` 并在 `assets.json` 诚实标注。
+- S3 已验收关闭（2026-12-06，见 `system/decisions/ADR-004-s3-production.md`）：T1–T8 全部完成；`PROJECT-S3-FULL-OISP (v003)` 与 `PROJECT-S3-VISUAL-16X9 (v002)` 经独立上下文复核与用户验收批准推进 `approved`，`GEX-007`/`GEX-008` 与 `BP-032`–`BP-035` 沉淀入库。下一步待用户确认是否起草 **S4（效率与复用对照）** 规格书。
+- S1 配音：TTS 占位（用户 2026-12-05 决定）；S3 长片亦使用 `tts-preview` 占位配音（正式商业发布需替换真人配音）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）

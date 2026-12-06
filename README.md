@@ -55,6 +55,19 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 迁移、演进与配方沉淀 | `projects/PROJECT-S2-{MIG-1..3,EVOLVE}`、`scenes/SCN-*`、`scripts/validate_recipes.py` | 3 条政策新脚本独立导演与 `evolve` 盲审对照；5 个单级配方包通过 10/10 短/长边界 `hf_check`；6 条范例索引暂保持 `validated`（`approval: null`） |
 | 导演工艺与确定性帧导出 | `system/standards/director-craft.md`、`tools/export_html_video.mjs`、`projects/PROJECT-M3-DIRECTOR` | 暗房审片台标杆短片 `m3-director-v002.mp4` 单轴确定性逐帧导出并通过 `check_output` 与同脚本并排对照 |
 
-尚未实测（不可当作可用）：基于 `director-craft.md` 提炼正式 L5 高质感风格资产、素材检索与私有入库闭环、非口播时间驱动、横屏/方屏、多 Scene 长片、`studio.py` 除 doctor 外的子命令。
+## 已实测能力（S3，2026-12-06）
+
+细节见 `system/decisions/ADR-004-s3-production.md`。**S3 已验收收口（2026-12-06）**：打通统一 CLI、步骤级缓存与局部修订、私有素材入库与混装、以及非口播跨画幅全链路；两项异构实物成片（`PROJECT-S3-FULL-OISP v003` 与 `PROJECT-S3-VISUAL-16X9 v002`）与 `GEX-007`/`GEX-008` 均经独立上下文复核并推进至 `approved`。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 统一生产工作流 CLI | `tools/studio.py` | `init / plan / assemble / preview / check / render / resume / revise / status` 与 `--direct`（保留全部强制门禁并标注待人工验收）；支持 `hyperframes` / `html-director` 双渲染引擎 |
+| 缓存失效与预算守卫 | `tools/_cache.py`、`tools/_budget.py` | 步骤输入 SHA-256 指纹、`scene_text`/`shot_asset` 仅失效受影响 Scene 并保护 `emit_timing` 与历史导出；原子账本预算硬阻断与三类错误重试上限 |
+| 私有素材入库与供应链 | `tools/media_ingest.py`、`tools/asset_acquire.py` | `ffprobe` 探针、VFR 转 CFR、目录检索、保护区标注；覆盖 `local` / `pexels`（离线 Mock + 无密钥阻断）/ `procedural` / `image-generation`（HTTP 503 诚实降级与无权阻断） |
+| 参数化装配与跨画幅配方 | `tools/assemble.py`、`scenes/SCN-*` | 9 个配方通过 18/18 边界测试（含跨画幅 `SCN-editorial-callout` 与 `SCN-hybrid-broll-frame`）；`sourceMapping` 源帧区间与 `safeZones.subject` 冲突检测 |
+| 故障恢复回归 | `scripts/s3_resilience.py` | 6 类注入回归全部通过（缺素材恢复 `AT-07`、局部修订缓存命中 `AT-08/21`、预算停机 `AT-20`、分类修复 `AT-22`、Pexels 阻断 `AT-18`、生图鉴权阻断 `AT-14`） |
+| 异构双成片实战验证 | `projects/PROJECT-S3-FULL-OISP`、`projects/PROJECT-S3-VISUAL-16X9` | 189s 竖屏全稿混装长片（`-16.0 LUFS / TP -3.8 dBTP`）与 20s 16:9 横屏 120 BPM 非口播片（11/11 全 `pass`），均获 `approved` 与独立复核归档 |
+
+尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部生图正常可用配额下的实单费用结算，以及 **S4（效率与复用对照 / 工作台对比）**。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截。

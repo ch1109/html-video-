@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S3-VISUAL-16X9",
   "title": "时序脉冲：16:9 精密光学机械动力学",
-  "status": "awaiting_review",
+  "status": "approved",
   "createdAt": "2026-12-06",
   "engine": "html-director",
   "timingDriver": "music",
@@ -55,9 +55,15 @@
         "log": "checks/render-v002.log"
       },
       "changes": "T8.1 独立复核定向修订：零重叠拍点切幕、满宽示波器、微距十字准星收束与分镜逐帧对齐",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "approved"
     }
   ],
+  "approval": {
+    "approvedBy": "user",
+    "approvedAt": "2026-12-06",
+    "exportVersion": "v002",
+    "note": "S3-T8.2 用户验收通过（16:9 横屏非口播音乐节拍驱动）"
+  },
   "checksExpect": {
     "bgLuma": 16
   },
@@ -132,6 +138,12 @@
       "status": "awaiting_review",
       "at": "2026-12-06T17:09:00",
       "runId": "RUN-20261206-170900-887f"
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-06T17:23:18",
+      "runId": "RUN-20261206-172318-d247",
+      "note": "S3-T8.2 用户验收通过"
     }
   ]
 }

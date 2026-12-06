@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updatedAt": "2026-12-06",
-  "policy": "S2-T7 用户审看后反馈 STYLE-001@0.1.0 质感偏廉价且动效不够灵动，已暂缓 L5 发布并转向 PROJECT-M3-DIRECTOR (v002) 与 director-craft.md 工艺重铸；全部范例保持 validated、approval=null，仅作语法与工程契约对照基线，大体积媒体留在原目录。",
+  "policy": "GEX-001..006 保留为 S2 历史契约基线（validated, approval=null）；GEX-007 与 GEX-008 为 S3-T8.2（2026-12-06）经独立上下文复核与用户验收批准的原创标杆范例（status=approved）。",
   "examples": [
     {
       "id": "GEX-001",
@@ -110,6 +110,50 @@
       "applicability": "适用于因果链或股权层级较多、需要观众直观读清每一跳关系及机制对比的场景。",
       "counterexample": "防火墙、人物卡与否定叉号未预留横向间距引发跨框碰撞；切场初始缺少实心占位导致微空帧。",
       "approval": null
+    },
+    {
+      "id": "GEX-007",
+      "category": "original",
+      "status": "approved",
+      "styleRef": "STYLE-PACK:warm-archival-linen",
+      "semanticTags": ["longform", "9:16", "hybrid-broll", "oisp", "editorial-dossier"],
+      "displayMode": "hybrid-broll-frame",
+      "referenceRef": "projects/PROJECT-S3-FULL-OISP/project.json",
+      "timeRange": {"startSec": 0.0, "endSec": 189.0},
+      "previewRef": "projects/PROJECT-S3-FULL-OISP/previews/contact-sheet.png",
+      "processFrames": "projects/PROJECT-S3-FULL-OISP/previews/v003-grid.png",
+      "visualReason": "189s 全稿竖屏法务白皮书：以暖白棉麻桌面、朱印红批注标尺贯穿 7 幕，结合平衡双行渐隐字幕与 S010–S011 高对比审计台混装 B-roll 视窗（严格避让 subject 安全区、audio:mute 保护主音轨）。",
+      "recipeRefs": ["SCN-editorial-callout@0.1.0", "SCN-hybrid-broll-frame@0.1.0"],
+      "params": {"scene": "SC05", "assetId": "AST-S3-BROLL-DESK", "exportVersion": "v003"},
+      "applicability": "适用于 2–4 分钟长篇政策与跨境法务深度解读（9:16），兼顾久看不腻的亮调纸张质感与实拍 B-roll 混装。",
+      "counterexample": "SC02–SC03 标尺下移遮挡 kicker、S009 提前展开冻结帧或进度条非单调回跳（已在 v003 修复并记入 BP-033/034/035）。",
+      "approval": {
+        "approvedBy": "user",
+        "date": "2026-12-06",
+        "note": "S3-T8.2 用户验收通过并批准作为 S3 长篇混装范例入库"
+      }
+    },
+    {
+      "id": "GEX-008",
+      "category": "original",
+      "status": "approved",
+      "styleRef": "STYLE-PACK:chrono-optics-16x9",
+      "semanticTags": ["16:9", "music-driven", "non-speech", "120bpm", "chrono-optics"],
+      "displayMode": "editorial-callout",
+      "referenceRef": "projects/PROJECT-S3-VISUAL-16X9/project.json",
+      "timeRange": {"startSec": 0.0, "endSec": 20.0},
+      "previewRef": "projects/PROJECT-S3-VISUAL-16X9/previews/contact-sheet.png",
+      "processFrames": "projects/PROJECT-S3-VISUAL-16X9/previews/v003-grid.png",
+      "visualReason": "1920×1080 横屏 120 BPM 非口播视觉片：钛黑实验室台面、钨金游标线、双频裁剪示波器与 Act 5 微距十字准星五幕正拍零重叠切幕，验证无口播/无字幕横屏独立流水线。",
+      "recipeRefs": ["SCN-editorial-callout@0.1.0"],
+      "params": {"timingDriver": "music", "bpm": 120, "exportVersion": "v002"},
+      "applicability": "适用于横屏品牌片头、技术节奏可视化与非口播纯音乐节拍驱动作品。",
+      "counterexample": "转场淡入淡出重叠产生鬼影、示波器平移路径未做冗余裁剪导致断尾、或遗留工程测试字样（已在 v002 清零）。",
+      "approval": {
+        "approvedBy": "user",
+        "date": "2026-12-06",
+        "note": "S3-T8.2 用户验收通过并批准作为 S3 横屏非口播范例入库"
+      }
     }
   ]
 }

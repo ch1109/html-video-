@@ -66,7 +66,11 @@
 | BP-029 | LC-S1-09 | 转场中间 3–5 帧只剩底色或字幕（A 17.53 s、B 7.87 s、C 2.03 s），所有检查都通过 | 重叠按「时间」计：旧画面在新画面开始滑入后 0.1 s 就甩完，但新画面要走约 0.13 s 内容才露头 | kit `whip` 让旧画面甩到新画面露头之后再 overlap 秒 | `check_output` blank-run（`test_blank_run_flags_empty_frames_between_states`） |
 | BP-030 | LC-S1-11 | 画面 3.5 s 不变，静止检测只报 1.47 s | 帧差把字幕换句算作画面变化 | 静止检测遮掉字幕带 | `test_static_run_ignores_caption_band_changes` |
 | BP-031 | LC-S1-10 | 关键标签只完整在屏 0.1–0.2 s（A「拒绝了」、C「声屿科技」），appearsBy 断言照样通过 | 断言只查「出现了」，不查「完整可读多久」；TTS 语速快时转场挤压标签 | `emit_timing.py` 支持 `cue.verify` `holdsFor` 可读时长校验（默认 ≥ 1.0 s，不足阻断 `LABEL_HOLD_TOO_SHORT`）与同期字幕复读告警 `LABEL_REPEATS_CAPTION`（≤ 5 字短词与白名单豁免），并在 `timing.js` 导出 `labelHolds` | `tests/test_emit_timing.py` 可读时长/复读单测 + S2 四工程实测 |
+| BP-032 | S3-T8.1-01 | `runs/cache-index.json` 产物全记 `sha256: "MISSING"`，`revise` 仍刷新未改场景 | `record_step` 传入相对路径与工程前缀重复拼接；`assemble` 未先判定场景级 `is_hit` | `_norm_output_rel` 按 `resolve()` 对齐工程绝对路径消除双倍前缀；`assemble_project` 命中 `scene:<id>` 时跳过覆写；`revise` 显式保留 `emit_timing` | `test_cache_relative_project_path_no_double_prefix_*` + `test_assemble_skips_untouched_*` |
+| BP-033 | S3-T8.1-02 | 为躲 `static-run` 在 `SC07` 塞入 `76%→42%` 回跳进度条与转场交叉叠字 | 机械微动 `AP-014` 违背进度语义；跨幕退场/入场时间重叠 | 进度条须随词级节拍严格单调推进；切幕改用拍前短收束并于正拍 `T` 零重叠切换 `visibility`；纯阅读静帧保留 `needs-review` 诚实记录 | 独立 Reviewer 网格逐格对照 + `VISUAL-16X9 v002` `contact-sheet.png` |
+| BP-034 | S3-T8.1-03 | `SC05` 视窗提前 `8.53s` 冻结首帧，正片嵌入 `AUDIO: MUTE` 等调试词 | `displayMode="talk-text"` 阶段展开了尚未开始驱动的 B-roll 容器；原型调试 tag 未替换 | 纯口播引导段使用专用导览版式，B-roll 容器严格对齐素材起始帧再展开；视窗 HUD 仅展示世界观内业务语义标牌 | `FULL-OISP` `v003-grid.png`（`126s` vs `136s`） |
+| BP-035 | S3-T8.1-04 | `SC02–SC03` 红线压字 `kicker` 32s；16:9 示波器波形平移左右断尾 | 公共装饰条 `y` 位移侵占舞台 `top` 净空；SVG 路径仅生成视窗 `[0, W]` 区间 | 公共标尺与 `.sc-layer` 保留 ≥ 25px 硬件级净空禁止越线；水平平移波形生成左右冗余坐标并用 SVG `<clipPath>` 裁剪 | `FULL-OISP v003` + `VISUAL-16X9 v002` 复核网格 |
 
 ## 候选经验状态
 
-> 原 `LC-S1-10` 已于 S2-T1 自动化落地，并于 S2-T7（2026-12-06）用户验收后正式晋升为 `BP-031`；当前无未落地 `LC-*` 候选条目。
+> 原 `LC-S1-10` 已于 S2-T1 自动化落地，并于 S2-T7 晋升为 `BP-031`；S3-T8.1 独立复核沉淀的 4 项工程与导演防线已于 S3-T8.3（2026-12-06）经用户验收批复正式晋升为 `BP-032`–`BP-035`；当前无未落地 `LC-*` 候选条目。

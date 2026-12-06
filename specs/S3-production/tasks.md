@@ -1,6 +1,6 @@
 # S3 核心自动生产闭环 — 任务清单（tasks.md）
 
-> 状态：**已确认（2026-12-06）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求与验收用例
+> 状态：**已验收关闭（2026-12-06，见 `ADR-004-s3-production.md`）**｜每个任务完成后单独 commit 并勾选｜括号内为对应需求与验收用例
 
 ## T0 启动确认（开工门禁）
 - [x] T0.1 用户审阅 `specs/S3-production/{requirements,design,tasks}.md` 并拍板 **Q1–Q5**（2026-12-06 已全数确认：Q1 `1203-oisp-full` + `tts-preview` + 本地实拍片段混装；Q2 不绑定 `STYLE-002`，两条实片按 `director-craft.md` 自立 `STYLE_PACK`；Q3 Pexels 保持离线 Mock；Q4 `16:9` 采用 `music` 节拍驱动；Q5 并行推进）
@@ -44,5 +44,5 @@
 
 ## T8 独立上下文复核、用户验收与 `ADR-004` 收口（R7/R8）
 - [x] T8.1 由干净上下文独立 Reviewer 分别审阅 `PROJECT-S3-FULL-OISP` 与 `PROJECT-S3-VISUAL-16X9` 复核包（各自留存 `checks/review-report.md` 原始报告、单列静态/听感未覆盖范围），并完成全部阻断/重要问题根因修复与定向重渲：`tools/_cache.py` 相对路径防重与 `assemble.py` 跳过未失效场景、`VISUAL-16X9` 产出 `v002.mp4`（11/11 全 `pass`）、`FULL-OISP` 升级高对比 `AST-S3-BROLL-DESK` 与修复 B-01~B-04/M-01~M-04 产出 `v003.mp4` 并在 `runs/cache-index.json` 验证真实 `sha256` 缓存命中
-- [ ] T8.2 向用户呈报两项 S3 实物成片、局部修订对照、故障恢复实测报告、真实阶段耗时/成本/缓存统计与 `STYLE-002@0.1.0` 审阅；按用户批准决定是否发布首个 L5 正式风格与批准相关 `golden-examples`
-- [ ] T8.3 编写 `system/decisions/ADR-004-s3-production.md`，更新 `quality/LESSONS.md`、`README.md` 与 `.claude/PROJECT.md`，请用户确认进入 **S4（效率与复用对照）**
+- [x] T8.2 向用户呈报两项 S3 实物成片、局部修订对照、故障恢复实测报告、真实阶段耗时/成本/缓存统计与 `STYLE-002@0.1.0` 审阅；按用户批准决定是否发布首个 L5 正式风格与批准相关 `golden-examples`（2026-12-06 用户全面确认验收，两项成片推进 `approved`，`GEX-007` 与 `GEX-008` 已批准入库，`STYLE-002@1.0.0` 稳居 L5 锁定库）
+- [x] T8.3 编写 `system/decisions/ADR-004-s3-production.md`，更新 `quality/LESSONS.md`（`BP-032`–`BP-035`）、`README.md` 与 `.claude/PROJECT.md`，请用户确认进入 **S4（效率与复用对照）**
