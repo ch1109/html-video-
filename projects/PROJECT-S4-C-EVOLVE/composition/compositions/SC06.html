@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #sc06-sc { position: absolute; inset: 0; }
+
+    .ev-root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: var(--bg-color); font-family: var(--font-sans); color: var(--color-ivory);
+    }
+    .ev-grid {
+      position: absolute; left: var(--safe-left); right: var(--safe-right); top: 186px; height: 1188px;
+      border: 2px solid var(--color-brass); background: var(--color-lightbox);
+      padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ev-top {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--color-brass); padding-bottom: 18px;
+    }
+    .ev-code {
+      font-size: var(--fs-node); font-weight: 900; color: var(--color-brass);
+      letter-spacing: 2px; line-height: var(--lh-tight);
+    }
+    .ev-tag {
+      padding: 6px 18px; background: var(--color-crimson); color: var(--color-ivory);
+      font-size: var(--fs-node); font-weight: 900; line-height: var(--lh-tight);
+    }
+    .ev-h1 {
+      font-size: var(--fs-label); font-weight: 900; color: var(--color-ivory);
+      line-height: var(--lh-tight); margin: 14px 0 8px;
+    }
+    .ev-sub {
+      font-size: var(--fs-caption); font-weight: 400; color: var(--color-ivorySoft);
+      line-height: var(--lh-normal);
+    }
+    .ev-verdict {
+      background: var(--color-obsidian); border-left: 8px solid var(--color-crimson);
+      border-top: 1px solid var(--color-brass); border-right: 1px solid var(--color-brass); border-bottom: 1px solid var(--color-brass);
+      padding: 22px 28px; font-size: var(--fs-caption); font-weight: 900;
+      color: var(--color-ivory); line-height: var(--lh-normal);
+    }
+    .ev-track {
+      position: relative; height: 18px; background: var(--color-obsidian);
+      border: 1px solid var(--color-brass); overflow: hidden;
+    }
+    .ev-scan {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
+
+
+    .sc6-chain { display: flex; flex-direction: column; gap: 22px; }
+    .sc6-step { background: var(--color-obsidian); border: 2px solid var(--color-brass); border-left: 10px solid var(--color-brass); padding: 26px 28px; display: flex; align-items: center; gap: 26px; }
+    .sc6-step-hot { border-left-color: var(--color-crimson); }
+    .sc6-idx { font-size: var(--fs-label); font-weight: 900; color: var(--color-crimson); line-height: 1; }
+    .sc6-title { font-size: var(--fs-tag); font-weight: 900; color: var(--color-ivory); }
+    .sc6-desc { font-size: var(--fs-node); color: var(--color-ivorySoft); margin-top: 6px; }
+
+  </style>
+  <div id="sc06-sc" data-composition-id="SC06" data-width="1080" data-height="1920">
+    <div class="ev-root">
+      <div id="sc06-stage" class="ev-grid">
+
+        <div class="ev-top"><div class="ev-code">EVIDENCE CHAIN // 06</div><div class="ev-tag">全链留痕</div></div>
+        <div class="ev-h1">三道实质加工闭环</div>
+        <div class="sc6-chain">
+          <div id="sc06-s1" class="sc6-step"><div class="sc6-idx">01</div><div><div class="sc6-title">核心原料入库</div><div class="sc6-desc">原厂产地证与入库磅单</div></div></div>
+          <div id="sc06-s2" class="sc6-step sc6-step-hot"><div class="sc6-idx">02</div><div><div class="sc6-title">车间实质工序</div><div class="sc6-desc">真实能耗工时与工艺增值</div></div></div>
+          <div id="sc06-s3" class="sc6-step"><div class="sc6-idx">03</div><div><div class="sc6-title">终端成品出货</div><div class="sc6-desc">提单装箱单与报关核销一致</div></div></div>
+        </div>
+        <div class="ev-verdict">全流程单证账实合一经得起抽查</div>
+
+        <div class="ev-track"><div id="sc06-scan" class="ev-scan"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const stage = document.getElementById("sc06-stage");
+      const scan = document.getElementById("sc06-scan");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(stage, { y: 14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+
+      tl.fromTo(document.getElementById("sc06-s1"), { x: -12, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.35 }, 0.05)
+        .fromTo(document.getElementById("sc06-s2"), { x: -16, opacity: 0.78 }, { x: 0, opacity: 1, duration: 0.38 }, 0.32)
+        .fromTo(document.getElementById("sc06-s3"), { x: -16, opacity: 0.78 }, { x: 0, opacity: 1, duration: 0.38 }, 0.62);
+
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.65, ease: "power2.inOut" }, 1.15)
+        .to(scan, { xPercent: 0, duration: 0.65, ease: "power2.inOut" }, 2.65);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['SC06'] = tl;
+    })();
+  </script>
+</template>

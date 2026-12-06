@@ -1,0 +1,303 @@
+{
+  "pairTolSec": 0.5,
+  "variants": {
+    "a": {
+      "projectId": "PROJECT-S4-C",
+      "projectDir": "projects/PROJECT-S4-C",
+      "creativeMode": null,
+      "version": "v002",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-C/exports/v002.mp4",
+      "sha256": "bd5a885b34dc6af0a9dd8a6b4b6c805e23107e1b15796de897be870ee55c2030",
+      "durationSec": 31.033,
+      "staticRunSec": {
+        "startFrame": 93,
+        "endFrame": 144,
+        "sec": 1.733
+      },
+      "blankRunCount": 0,
+      "loudnessLufs": {
+        "I": -15.9,
+        "LRA": 0.9,
+        "TP": -3.8
+      },
+      "labelHoldCount": 0,
+      "labelHoldMinSec": null,
+      "labelHoldMedianSec": null
+    },
+    "b": {
+      "projectId": "PROJECT-S4-C-EVOLVE",
+      "projectDir": "projects/PROJECT-S4-C-EVOLVE",
+      "creativeMode": "evolve",
+      "version": "v001",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-C-EVOLVE/exports/v001.mp4",
+      "sha256": "075a741a7c1cdb0e0ba320175d92aa7c96bc998ace18af9f3c91190b5c27c61d",
+      "durationSec": 31.033,
+      "staticRunSec": {
+        "startFrame": 94,
+        "endFrame": 144,
+        "sec": 1.7
+      },
+      "blankRunCount": 0,
+      "loudnessLufs": {
+        "I": -15.9,
+        "LRA": 0.9,
+        "TP": -3.8
+      },
+      "labelHoldCount": 0,
+      "labelHoldMinSec": null,
+      "labelHoldMedianSec": null
+    }
+  },
+  "rhythm": {
+    "a": {
+      "windows": 18,
+      "windowsPerSec": 0.58,
+      "holdMedianSec": 2.03,
+      "holdLongestSec": 4.3
+    },
+    "b": {
+      "windows": 18,
+      "windowsPerSec": 0.58,
+      "holdMedianSec": 2.23,
+      "holdLongestSec": 3.77
+    }
+  },
+  "events": {
+    "pairs": [
+      {
+        "a": 0.0,
+        "b": 0.0,
+        "deltaFrames": 0,
+        "aWhat": [
+          "appear r0c1,r1c1,r1c2",
+          "change r0c0,r0c2,r0c3,r1c0,r1c3",
+          "appear r3c1,r3c2"
+        ],
+        "bWhat": [
+          "appear r0c0,r0c1,r0c2,r1c1,r1c2,r2c1,r2c2,r3c1,r3c2",
+          "change r0c3,r1c0,r1c3,r2c0",
+          "change r1c2",
+          "change r2c2"
+        ]
+      },
+      {
+        "a": 2.733,
+        "b": 2.733,
+        "deltaFrames": 0,
+        "aWhat": [
+          "change r3c1,r3c2"
+        ],
+        "bWhat": [
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "a": 4.766,
+        "b": 4.766,
+        "deltaFrames": 0,
+        "aWhat": [
+          "appear r0c1,r1c1,r1c2",
+          "change r0c0,r0c2,r0c3,r1c0,r1c3,r3c1,r3c2"
+        ],
+        "bWhat": [
+          "cut",
+          "change r1c1",
+          "change r2c0,r2c1"
+        ]
+      },
+      {
+        "a": 6.733,
+        "b": 6.733,
+        "deltaFrames": 0,
+        "aWhat": [
+          "change r3c1,r3c2"
+        ],
+        "bWhat": [
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "a": 9.233,
+        "b": 9.233,
+        "deltaFrames": 0,
+        "aWhat": [
+          "appear r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3",
+          "change r0c3,r2c0,r2c1,r2c2,r2c3,r3c1,r3c2"
+        ],
+        "bWhat": [
+          "cut"
+        ]
+      },
+      {
+        "a": 13.866,
+        "b": 13.866,
+        "deltaFrames": 0,
+        "aWhat": [
+          "cut",
+          "change r1c0,r1c1,r1c2,r2c0,r2c1,r2c2"
+        ],
+        "bWhat": [
+          "cut"
+        ]
+      },
+      {
+        "a": 16.533,
+        "b": 16.533,
+        "deltaFrames": 0,
+        "aWhat": [
+          "change r3c0,r3c1,r3c2"
+        ],
+        "bWhat": [
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "a": 18.033,
+        "b": 18.033,
+        "deltaFrames": 0,
+        "aWhat": [
+          "cut"
+        ],
+        "bWhat": [
+          "cut",
+          "change r1c1,r2c2",
+          "change r1c1,r1c2"
+        ]
+      },
+      {
+        "a": 22.2,
+        "b": 22.2,
+        "deltaFrames": 0,
+        "aWhat": [
+          "disappear r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2",
+          "change r2c3,r3c1,r3c2",
+          "change r1c1",
+          "change r1c1"
+        ],
+        "bWhat": [
+          "cut",
+          "change r1c1",
+          "appear r2c1"
+        ]
+      },
+      {
+        "a": 24.633,
+        "b": 24.633,
+        "deltaFrames": 0,
+        "aWhat": [
+          "change r3c1,r3c2"
+        ],
+        "bWhat": [
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "a": 26.666,
+        "b": 26.666,
+        "deltaFrames": 0,
+        "aWhat": [
+          "disappear r0c0,r0c1,r0c2,r1c1,r2c0,r2c1,r3c1,r3c2",
+          "change r0c3,r1c0,r1c2,r1c3,r2c2,r2c3,r3c0",
+          "change r1c0,r1c1,r1c2,r2c0,r2c1"
+        ],
+        "bWhat": [
+          "cut",
+          "change r1c2",
+          "change r2c0,r2c1,r2c2,r2c3"
+        ]
+      },
+      {
+        "a": 28.333,
+        "b": 28.6,
+        "deltaFrames": 8,
+        "aWhat": [
+          "change r3c2",
+          "change r3c1,r3c2"
+        ],
+        "bWhat": [
+          "change r3c1,r3c2"
+        ]
+      },
+      {
+        "a": 30.366,
+        "b": 30.366,
+        "deltaFrames": 0,
+        "aWhat": [
+          "disappear r3c2",
+          "change r3c1"
+        ],
+        "bWhat": [
+          "disappear r3c2",
+          "change r3c1"
+        ]
+      }
+    ],
+    "unpairedA": [
+      15.533,
+      16.933,
+      29.733
+    ],
+    "unpairedB": [
+      9.833,
+      10.966,
+      11.733,
+      12.566
+    ],
+    "continuousA": [
+      {
+        "start": 9.433,
+        "end": 13.1,
+        "what": [
+          "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r3c1,r3c2"
+        ]
+      },
+      {
+        "start": 18.233,
+        "end": 21.7,
+        "what": [
+          "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r2c0,r2c1,r3c1,r3c2"
+        ]
+      }
+    ],
+    "continuousB": [
+      {
+        "start": 19.066,
+        "end": 21.866,
+        "what": [
+          "change r0c1,r0c2,r0c3,r1c1,r1c2,r1c3,r3c1,r3c2"
+        ]
+      }
+    ]
+  },
+  "look": {
+    "ok": true,
+    "start": 0,
+    "end": 31.033333,
+    "reference": {
+      "frames": 62,
+      "luma": 29.7,
+      "contrast": 43.4,
+      "saturation": 0.521,
+      "bw_share": 0,
+      "warmth": -6.6
+    },
+    "other": {
+      "frames": 62,
+      "luma": 32.5,
+      "contrast": 46.1,
+      "saturation": 0.509,
+      "bw_share": 0,
+      "warmth": -3.3
+    },
+    "luma_ratio": 1.09,
+    "contrast_ratio": 1.06,
+    "saturation_ratio": 0.98,
+    "bw_share_diff": 0,
+    "warmth_diff": 3.3,
+    "same_look": true
+  },
+  "local": {
+    "sideBySide": "local/side-by-side.mp4",
+    "pairs": "local/pairs.png"
+  }
+}

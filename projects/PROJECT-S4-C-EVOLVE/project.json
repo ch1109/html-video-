@@ -1,0 +1,78 @@
+{
+  "projectId": "PROJECT-S4-C-EVOLVE",
+  "title": "原产地穿透审查（S4-C 高工艺演进版）",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "hyperframes",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "075a741a7c1cdb0e0ba320175d92aa7c96bc998ace18af9f3c91190b5c27c61d",
+      "compositionFingerprint": "sha256:83b4ee96fbc06b5d302be3be4c9a52144e05d826eea1059559cfefa7ab078a72",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.7,
+        "wallSec": 12.95,
+        "log": "checks/render-v001.log"
+      },
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "creativeMode": "evolve",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T21:28:28",
+      "runId": "RUN-20261206-212828-de91"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T21:28:28",
+      "runId": "RUN-20261206-212828-2faf"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T21:28:30",
+      "runId": "RUN-20261206-212830-013b"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T21:28:43",
+      "runId": "RUN-20261206-212843-de36"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T21:28:56",
+      "runId": "RUN-20261206-212856-4aab"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T21:29:03",
+      "runId": "RUN-20261206-212903-40a2"
+    }
+  ]
+}

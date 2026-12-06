@@ -23,7 +23,7 @@
 - [x] 验证：3 个工程全部产出真 MP4、`contact-sheet.png`、`output.json`（0 fail，11/11 pass）与 `effort-ledger.json`
 
 ## T4 同脚本 `faithful` vs `evolve` 动态盲审对照（R4 / AT-26）
-- [ ] T4.1 复用 `S4-C` 脚本与混音制作演进候选 `PROJECT-S4-C-EVOLVE`，使用 `compare_variants.py` 与 `review_packet.py --mode compare` 生成盲序对照包（`blind-key.json` 隔离）与本地并排对比 MP4
+- [x] T4.1 复用 `S4-C` 脚本与混音制作演进候选 `PROJECT-S4-C-EVOLVE`，使用 `compare_variants.py` 与 `review_packet.py --mode compare` 生成盲序对照包（`blind-key.json` 隔离）与本地并排对比 MP4
 
 ## T5 干净上下文独立 Reviewer 五维评审、定向修复与总报告（R6 / §13.3）
 - [ ] T5.1 启动独立上下文 Reviewer 对 `S4-A/B/C` 与盲序 `X/Y`（`S4-C` vs `S4-C-EVOLVE`）进行五维打分与静态审片，落盘 `review-report.md` 与 `blind-review-report.md`

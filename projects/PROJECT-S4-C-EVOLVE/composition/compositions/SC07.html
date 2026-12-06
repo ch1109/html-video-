@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #sc07-sc { position: absolute; inset: 0; }
+
+    .ev-root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: var(--bg-color); font-family: var(--font-sans); color: var(--color-ivory);
+    }
+    .ev-grid {
+      position: absolute; left: var(--safe-left); right: var(--safe-right); top: 186px; height: 1188px;
+      border: 2px solid var(--color-brass); background: var(--color-lightbox);
+      padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ev-top {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--color-brass); padding-bottom: 18px;
+    }
+    .ev-code {
+      font-size: var(--fs-node); font-weight: 900; color: var(--color-brass);
+      letter-spacing: 2px; line-height: var(--lh-tight);
+    }
+    .ev-tag {
+      padding: 6px 18px; background: var(--color-crimson); color: var(--color-ivory);
+      font-size: var(--fs-node); font-weight: 900; line-height: var(--lh-tight);
+    }
+    .ev-h1 {
+      font-size: var(--fs-label); font-weight: 900; color: var(--color-ivory);
+      line-height: var(--lh-tight); margin: 14px 0 8px;
+    }
+    .ev-sub {
+      font-size: var(--fs-caption); font-weight: 400; color: var(--color-ivorySoft);
+      line-height: var(--lh-normal);
+    }
+    .ev-verdict {
+      background: var(--color-obsidian); border-left: 8px solid var(--color-crimson);
+      border-top: 1px solid var(--color-brass); border-right: 1px solid var(--color-brass); border-bottom: 1px solid var(--color-brass);
+      padding: 22px 28px; font-size: var(--fs-caption); font-weight: 900;
+      color: var(--color-ivory); line-height: var(--lh-normal);
+    }
+    .ev-track {
+      position: relative; height: 18px; background: var(--color-obsidian);
+      border: 1px solid var(--color-brass); overflow: hidden;
+    }
+    .ev-scan {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 36%;
+      background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-brass) 100%);
+    }
+
+
+    .sc7-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .sc7-card { background: var(--color-obsidian); border: 2px solid var(--color-brass); padding: 32px 26px; }
+    .sc7-card-bad { border-color: var(--color-crimson); border-top-width: 8px; }
+    .sc7-lbl { font-size: var(--fs-node); color: var(--color-ivorySoft); }
+    .sc7-val { font-size: var(--fs-label); font-weight: 900; color: var(--color-ivory); margin-top: 16px; }
+    .sc7-card-bad .sc7-val { color: var(--color-crimson); }
+    .sc7-seal { background: var(--color-crimson); color: var(--color-ivory); border: 3px solid var(--color-brass); padding: 30px; font-size: var(--fs-tag); font-weight: 900; text-align: center; line-height: var(--lh-tight); }
+
+  </style>
+  <div id="sc07-sc" data-composition-id="SC07" data-width="1080" data-height="1920">
+    <div class="ev-root">
+      <div id="sc07-stage" class="ev-grid">
+
+        <div class="ev-top"><div class="ev-code">FINAL VERDICT // 07</div><div class="ev-tag">执法红线</div></div>
+        <div><div class="ev-h1">表面转口代价几何</div><div class="ev-sub">穿透核查不留灰色套利空间</div></div>
+        <div class="sc7-cols">
+          <div id="sc07-c1" class="sc7-card"><div class="sc7-lbl">短期投机路径</div><div class="sc7-val">暂省关税</div></div>
+          <div id="sc07-c2" class="sc7-card sc7-card-bad"><div class="sc7-lbl">穿透落地后</div><div class="sc7-val">加倍罚回</div></div>
+        </div>
+        <div id="sc07-seal" class="sc7-seal">无实质落地制造 · 省下关税加倍罚回</div>
+
+        <div class="ev-track"><div id="sc07-scan" class="ev-scan"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const stage = document.getElementById("sc07-stage");
+      const scan = document.getElementById("sc07-scan");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(stage, { y: 14, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.0);
+
+      tl.fromTo(document.getElementById("sc07-c1"), { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.35 }, 0.05)
+        .fromTo(document.getElementById("sc07-c2"), { y: 16, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.4 }, 0.28)
+        .fromTo(document.getElementById("sc07-seal"), { scale: 0.95, opacity: 0.88 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.2)" }, 0.55);
+
+      tl.fromTo(scan, { xPercent: 0 }, { xPercent: 175, duration: 0.65, ease: "power2.inOut" }, 1.15)
+        .to(scan, { xPercent: 0, duration: 0.65, ease: "power2.inOut" }, 2.65);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['SC07'] = tl;
+    })();
+  </script>
+</template>

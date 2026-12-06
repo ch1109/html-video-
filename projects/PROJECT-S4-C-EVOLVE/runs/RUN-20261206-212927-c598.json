@@ -1,0 +1,16 @@
+{
+  "tool": "review_packet",
+  "status": "pass",
+  "runId": "RUN-20261206-212927-c598",
+  "artifacts": [
+    "projects/PROJECT-S4-C-EVOLVE/checks/review-packet-v001"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v001",
+    "sha256": "075a741a7c1cdb0e0ba320175d92aa7c96bc998ace18af9f3c91190b5c27c61d",
+    "durationMs": 23
+  },
+  "nextAction": "以干净上下文子代理只读该目录进行复核"
+}
