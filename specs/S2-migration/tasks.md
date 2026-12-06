@@ -7,7 +7,7 @@
 
 ## T1 工具补强（TDD，R1）
 - [x] T1.1 `emit_timing.py` 扩展及单测：`cue.verify` 支持 `holdsFor`（`LABEL_HOLD_TOO_SHORT`，默认 ≥ 1.0 s）与 `LABEL_REPEATS_CAPTION`（warning + 短词豁免）；验证全套历史单测仍绿
-- [ ] T1.2 抽取 `tools/_compare.py` 共享对比辅助，并新增 `tools/compare_variants.py` 及单测（并排视频、成对帧、`--blind --seed` 确定性盲序与 `blind-key.json`、节奏/色调/可读时长汇总）
+- [x] T1.2 抽取 `tools/_compare.py` 共享对比辅助，并新增 `tools/compare_variants.py` 及单测（并排视频、成对帧、`--blind --seed` 确定性盲序与 `blind-key.json`、节奏/色调/可读时长汇总）
 - [ ] T1.3 扩展 `tools/review_packet.py --mode compare` 及单测（盲序复核包隔离 `blind-key.json` 与自评）
 - [ ] T1.4 程序化音效库 `tools/sfx_lib.py`（`media/sfx/SFX-*.wav` + `.meta.json`）与帧级混音工具 `tools/audio_mix.py` 及单测；运行 `sync_registry.py` 收录音效资产
 - 验证：`.venv/bin/pytest -q` 全绿；`S0`/`S1` 历史单测零回归

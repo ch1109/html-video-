@@ -18,9 +18,7 @@ curves.json：[{"name": "...", "ref": {"from": s, "to": s, "roi": [x,y,w,h]}, "r
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import statistics
 import subprocess
 import sys
 from pathlib import Path
@@ -28,88 +26,41 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf  # noqa: E402
+from tools._compare import (  # noqa: E402
+    FPS,
+    MAX_WINDOW_SEC,
+    MOMENT_CAP,
+    MOMENT_GAP_SEC,
+    PAIR_TOL_SEC,
+    THUMB_W,
+    fmt,
+    keep_conclusion as _keep_conclusion,
+    measure_cached,
+    merge_moments,
+    pair_events,
+    pairs_sheet_videos,
+    probe_duration,
+    rhythm,
+    sha256_file,
+    side_by_side_videos,
+    spans,
+    to_ref_time,
+    to_repro_time,
+    window_events,
+)
 from tools._contract import Check, Result  # noqa: E402
 
-FPS = 30
-MAX_WINDOW_SEC = 2.0     # 超过它的 map 窗口视为连续运动（实拍颗粒、缓慢推移），单列，不参与配对
-PAIR_TOL_SEC = 0.5
-MOMENT_GAP_SEC = 0.4
-MOMENT_CAP = 16
-THUMB_W = 216
+# 保持与 S1 已生成 compare.md 完全一致的标记，避免重跑时丢失已有结论段
 CONCLUSION_MARK = "<!-- 结论：以下由模型与 Reviewer 填写，重跑 compare_repro 时保留 -->"
+_fmt = fmt
+_spans = spans
+_sha = sha256_file
+_measure_cached = measure_cached
+_duration = probe_duration
 
 
-# ---------- 纯函数（单测覆盖） ----------
-
-def to_repro_time(t_ref_rel: float, ref_dur: float, repro_dur: float) -> float:
-    return t_ref_rel * repro_dur / ref_dur
-
-
-def to_ref_time(t_repro: float, ref_dur: float, repro_dur: float) -> float:
-    return t_repro * ref_dur / repro_dur
-
-
-def window_events(m: dict, origin: float, max_window: float = MAX_WINDOW_SEC) -> tuple[list[dict], list[dict]]:
-    """map 窗口 → (离散事件[{t, what}], 连续运动区间[{start, end, what}])，时间相对 origin。"""
-    events, continuous = [], []
-    for w in m.get("windows", []):
-        s, e = w["start"] - origin, w["end"] - origin
-        if e - s > max_window:
-            continuous.append({"start": s, "end": e, "what": w.get("what", [])})
-        else:
-            events.append({"t": s, "what": w.get("what", [])})
-    return events, continuous
-
-
-def pair_events(ref: list[float], rep: list[float], tol: float = PAIR_TOL_SEC, fps: int = FPS) -> dict:
-    """按时间顺序配对（不交叉）：两指针推进，差值 ≤ tol 才配，否则较早的一方记为未配对。"""
-    i = j = 0
-    pairs, un_ref, un_rep = [], [], []
-    while i < len(ref) and j < len(rep):
-        a, b = ref[i], rep[j]
-        if abs(a - b) <= tol:
-            # 若下一个原片事件更接近 b，则当前原片事件让位（避免早配错）
-            if i + 1 < len(ref) and abs(ref[i + 1] - b) < abs(a - b):
-                un_ref.append(a)
-                i += 1
-                continue
-            if j + 1 < len(rep) and abs(rep[j + 1] - a) < abs(a - b):
-                un_rep.append(b)
-                j += 1
-                continue
-            pairs.append({"ref": a, "repro": b, "deltaFrames": round((b - a) * fps)})
-            i += 1
-            j += 1
-        elif a < b:
-            un_ref.append(a)
-            i += 1
-        else:
-            un_rep.append(b)
-            j += 1
-    un_ref += ref[i:]
-    un_rep += rep[j:]
-    return {"pairs": pairs, "unpairedRef": un_ref, "unpairedRepro": un_rep}
-
-
-def merge_moments(ts: list[float], min_gap: float = MOMENT_GAP_SEC, cap: int = MOMENT_CAP) -> list[float]:
-    out: list[float] = []
-    for t in sorted(ts):
-        if not out or t - out[-1] >= min_gap:
-            out.append(t)
-    if len(out) > cap:  # 均匀抽取，保留首尾
-        step = (len(out) - 1) / (cap - 1)
-        out = [out[round(k * step)] for k in range(cap)]
-    return out
-
-
-def rhythm(m: dict) -> dict:
-    dur = m.get("duration") or (m.get("end", 0) - m.get("start", 0))
-    holds = [h["seconds"] for h in m.get("holds", [])]
-    n = len(m.get("windows", []))
-    return {"windows": n, "windowsPerSec": round(n / dur, 3) if dur else None,
-            "holdMedianSec": statistics.median(holds) if holds else None,
-            "holdLongestSec": max(holds) if holds else None}
+def keep_conclusion(new_md: str, old_md: str | None) -> str:
+    return _keep_conclusion(new_md, old_md, marker=CONCLUSION_MARK)
 
 
 def load_curves(path: Path) -> list[dict]:
@@ -129,14 +80,6 @@ def curve_args(c: dict, ref: str, repro: str, ref_start: float = 0.0) -> list[st
     return ["curve", ref, "--start", f"{r['from'] + ref_start:g}", "--end", f"{r['to'] + ref_start:g}",
             "--roi", ",".join(str(v) for v in r["roi"]),
             "--compare", repro, "--compare-start", f"{p['from']:g}", "--compare-roi", ",".join(str(v) for v in p["roi"])]
-
-
-def _fmt(v, nd=2):
-    return "—" if v is None else (f"{v:.{nd}f}" if isinstance(v, float) else str(v))
-
-
-def _spans(cs: list[dict]) -> str:
-    return ", ".join("%.1f–%.1f" % (c["start"], c["end"]) for c in cs) or "无"
 
 
 def render_md(d: dict) -> str:
@@ -181,12 +124,6 @@ def render_md(d: dict) -> str:
     return "\n".join(L)
 
 
-def keep_conclusion(new_md: str, old_md: str | None) -> str:
-    if not old_md or CONCLUSION_MARK not in old_md:
-        return new_md
-    return new_md.split(CONCLUSION_MARK)[0] + CONCLUSION_MARK + old_md.split(CONCLUSION_MARK, 1)[1]
-
-
 def curve_rows(d: dict) -> list[dict]:
     """measure curve --compare 的 compare 列表 → 表格行（逐属性：时长帧、缓动、过冲，原片 → 复刻）。"""
     return [{"prop": c.get("prop"), "frames": c.get("duration_frames"), "ease": c.get("ease"),
@@ -194,68 +131,17 @@ def curve_rows(d: dict) -> list[dict]:
             for c in d.get("compare", [])]
 
 
-# ---------- 运行 ----------
-
-def _sha(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def _measure_cached(args: list[str], cache: Path, key_inputs: dict, cwd: Path) -> dict:
-    key = hashlib.sha256(json.dumps({"args": args, **key_inputs}, sort_keys=True).encode()).hexdigest()[:20]
-    f = cache / f"{args[0]}-{key}.json"
-    if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
-    p = _hf.run(["measure", *args], cwd=cwd, timeout=1800)
-    try:
-        data = json.loads(p.stdout)
-    except json.JSONDecodeError as e:
-        raise RuntimeError(f"measure {args[0]} 输出无法解析: {(p.stderr or p.stdout)[-400:]}") from e
-    if not data.get("ok", True):
-        raise RuntimeError(f"measure {args[0]} 失败: {json.dumps(data, ensure_ascii=False)[:400]}")
-    data.pop("_meta", None)
-    cache.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
-    return data
-
-
-def _duration(video: Path) -> float:
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
-                         capture_output=True, text=True, check=True).stdout
-    return float(out.strip())
-
-
 def side_by_side(ref: Path, a: float, ref_dur: float, repro: Path, repro_dur: float, out: Path) -> None:
-    k = repro_dur / ref_dur
-    flt = (f"[0:v]setpts=(PTS-STARTPTS)*{k:.6f},fps={FPS},scale=-2:960,setsar=1[l];"
-           f"[1:v]fps={FPS},scale=-2:960,setsar=1[r];[l][r]hstack=inputs=2,"
-           "drawtext=text='原片 | 复刻   t=%{pts\\:hms}':x=12:y=h-40:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.6[v]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{ref_dur:.3f}", "-i", str(ref), "-i", str(repro),
-                    "-filter_complex", flt, "-map", "[v]", "-map", "1:a?", "-c:v", "libx264", "-crf", "23", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-shortest", str(out)], check=True)
+    side_by_side_videos(ref, repro, out, left_start=a, left_dur=ref_dur, right_dur=repro_dur,
+                        label="原片 | 复刻", fps=FPS, audio_from="right")
 
 
-def pairs_sheet(ref: Path, a: float, ref_dur: float, repro: Path, repro_dur: float, moments: list[float], out: Path, cols: int = 4) -> None:
-    frames = out.parent / "frames"
-    frames.mkdir(parents=True, exist_ok=True)
-    inputs, parts = [], []
-    for i, t in enumerate(moments):
-        fr, fp = frames / f"ref-{i:02d}.png", frames / f"rep-{i:02d}.png"
-        t_ref = a + to_ref_time(t, ref_dur, repro_dur)
-        for src, ts, dst in ((ref, t_ref, fr), (repro, min(t, repro_dur - 0.05), fp)):
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ts:.3f}", "-i", str(src), "-frames:v", "1",
-                            "-vf", f"scale={THUMB_W}:-2", str(dst)], check=True)
-        inputs += ["-i", str(fr), "-i", str(fp)]
-        parts.append(f"[{2 * i}:v]scale={THUMB_W}:384,setsar=1[a{i}];[{2 * i + 1}:v]scale={THUMB_W}:384,setsar=1[b{i}];"
-                     f"[a{i}][b{i}]hstack=inputs=2,drawtext=text='{t:.2f}s':x=4:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6[p{i}];")
-    n = len(moments)
-    w, h = THUMB_W * 2 + 8, 384 + 8
-    layout = "|".join(f"{(i % cols) * w}_{(i // cols) * h}" for i in range(n))
-    flt = "".join(parts) + "".join(f"[p{i}]" for i in range(n)) + f"xstack=inputs={n}:layout={layout}:fill=0x202020"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", flt, str(out)], check=True)
+def pairs_sheet(ref: Path, a: float, ref_dur: float, repro: Path, repro_dur: float,
+                moments: list[float], out: Path, cols: int = 4) -> None:
+    m_left = [a + to_ref_time(t, ref_dur, repro_dur) for t in moments]
+    m_right = [min(t, repro_dur - 0.05) for t in moments]
+    pairs_sheet_videos(ref, repro, m_left, m_right, [f"{t:.2f}s" for t in moments], out,
+                       cols=cols, thumb_w=THUMB_W, prefix="repro")
 
 
 def compare(ref_dir: Path, project: Path, out: Path, version: str | None = None, curves: Path | None = None,
