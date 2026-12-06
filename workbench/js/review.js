@@ -300,12 +300,25 @@ export async function renderReviewView(container, ctx) {
                 </select>
               </div>
             </div>
-            <div class="field">
-              <label class="field-label">所属幕/Scene（可选）</label>
-              <select class="select" name="sceneId">
-                <option value="">自动 / 整片</option>
-                ${scenes.map((s) => `<option value="${escapeHtml(s.sceneId || s.id)}">${escapeHtml(s.sceneId || s.id)} · ${escapeHtml(s.title || "")}</option>`).join("")}
-              </select>
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label">所属幕/Scene（可选）</label>
+                <select class="select" name="sceneId">
+                  <option value="">自动 / 整片</option>
+                  ${scenes.map((s) => `<option value="${escapeHtml(s.sceneId || s.id)}">${escapeHtml(s.sceneId || s.id)} · ${escapeHtml(s.title || "")}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label">归因 (PRD §14.1)</label>
+                <select class="select" name="attribution">
+                  <option value="local-project">项目局部 (local-project)</option>
+                  <option value="expression">表达策略 (expression)</option>
+                  <option value="recipe">配方组件 (recipe)</option>
+                  <option value="style-spec">风格规范 (style-spec)</option>
+                  <option value="global-aesthetic">全局审美 (global-aesthetic)</option>
+                  <option value="tooling">流程工具 (tooling)</option>
+                </select>
+              </div>
             </div>
             <div class="field">
               <textarea class="textarea" id="fb-comment-input" name="comment" rows="2" required placeholder="精确描述此处视觉、动效或字幕修改意见…"></textarea>
@@ -329,6 +342,7 @@ export async function renderReviewView(container, ctx) {
                   <div style="display:flex;align-items:center;gap:6px">
                     <button class="fb-time-btn mono" data-seek="${it.timeSec}">${fmtTimecode(it.timeSec, fps)} · F${it.frame}</button>
                     <span class="tag">${escapeHtml(it.category)}</span>
+                    ${it.attribution && it.attribution !== "local-project" ? `<span class="tag mono">${escapeHtml(it.attribution)}</span>` : ""}
                     ${it.severity === "must" ? `<span class="tag" style="color:#C93B2B;background:#FEF2F2">必改</span>` : ""}
                   </div>
                   <span class="mono" style="font-size:11px;color:#71717A">${escapeHtml(it.id)}</span>
@@ -559,6 +573,7 @@ export async function renderReviewView(container, ctx) {
             fps,
             frame: Math.round(secVal * fps),
             category: String(fd.get("category")),
+            attribution: String(fd.get("attribution") || "local-project"),
             severity: String(fd.get("severity")),
             sceneId: String(fd.get("sceneId") || ""),
             comment: String(fd.get("comment") || ""),

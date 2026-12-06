@@ -359,6 +359,41 @@ def test_p0_p1_p2_extensions(tmp_path: Path):
         au_json = json.loads(au_raw)
         assert au_json["meta"]["mediaType"] == "audio"
         assert (proj_dir / "inputs" / "voice.wav").is_file()
+
+        # PRD §14.1 批注归因字段落盘
+        fb_out = api.add_feedback(root, "PROJECT-DEMO-DIR", {
+            "timeSec": 1.0,
+            "attribution": "recipe",
+            "comment": "配方字距微调",
+        })
+        assert fb_out["item"]["attribution"] == "recipe"
+        assert "recipe" in fb_out["agentPrompt"]
+
+        # AT-11 / AT-30 / asset_acquire HTTP 端点
+        shutil.copytree(REPO_ROOT / "styles/STYLE-001/candidates/0.1.0", root / "styles/STYLE-001/candidates/0.1.0")
+        st, _, compat_raw = _http_req(
+            f"{base}/api/promote/compat",
+            method="POST",
+            body=json.dumps({"recipeId": "SCN-lightbox-dossier", "targetStyle": "STYLE-001@0.1.0"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 200
+        assert json.loads(compat_raw)["metrics"]["verdict"] == "rejected"
+
+        st, _, mix_raw = _http_req(
+            f"{base}/api/promote/mix",
+            method="POST",
+            body=json.dumps({"primaryStyle": "STYLE-002@1.0.0", "borrowStyle": "STYLE-003@0.1.0", "aspect": "color"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 200
+        assert json.loads(mix_raw)["metrics"]["verdict"] == "conflict"
+
+        st, _, prov_raw = _http_req(f"{base}/api/acquire/providers")
+        assert st == 200
+        prov_map = {p["provider"]: p["state"] for p in json.loads(prov_raw)["providers"]}
+        assert prov_map["local"] == "ready"
+        assert prov_map["image-generation"] == "blocked"
     finally:
         server.job_manager.shutdown()
         server.shutdown()

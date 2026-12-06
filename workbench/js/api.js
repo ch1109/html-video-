@@ -78,6 +78,19 @@ export const api = {
     method: "POST",
     body: JSON.stringify({ action, projectId, params }),
   }),
+  checkCompat: (recipeId, targetStyle) => request("/api/promote/compat", {
+    method: "POST",
+    body: JSON.stringify({ recipeId, targetStyle }),
+  }),
+  checkMix: (primaryStyle, borrowStyle, aspect) => request("/api/promote/mix", {
+    method: "POST",
+    body: JSON.stringify({ primaryStyle, borrowStyle, aspect }),
+  }),
+  getProviders: (projectId = "") => request(`/api/acquire/providers${projectId ? `?projectId=${encodeURIComponent(projectId)}` : ""}`),
+  acquireSearch: (payload) => request("/api/acquire/search", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
 };
 
 export function escapeHtml(str) {

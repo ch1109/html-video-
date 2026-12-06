@@ -334,6 +334,30 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.list_references_and_examples(self.root))
             return
 
+        if method == "POST" and path == "/api/promote/compat":
+            body = self._read_json_body()
+            self._send_json(200, api.check_compat_api(
+                self.root, str(body.get("recipeId") or ""), str(body.get("targetStyle") or "")
+            ))
+            return
+        if method == "POST" and path == "/api/promote/mix":
+            body = self._read_json_body()
+            self._send_json(200, api.check_mix_api(
+                self.root,
+                str(body.get("primaryStyle") or ""),
+                str(body.get("borrowStyle") or ""),
+                str(body.get("aspect") or "motion"),
+            ))
+            return
+        if method == "GET" and path == "/api/acquire/providers":
+            pid = (qs.get("projectId") or [""])[0] or None
+            self._send_json(200, api.get_acquire_providers(self.root, project_id=pid))
+            return
+        if method == "POST" and path == "/api/acquire/search":
+            body = self._read_json_body()
+            self._send_json(200, api.acquire_search_api(self.root, body))
+            return
+
         if method == "POST" and path == "/api/media/upload":
             ctype = self.headers.get("Content-Type") or ""
             if "multipart/form-data" not in ctype.lower():

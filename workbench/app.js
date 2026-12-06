@@ -191,6 +191,9 @@ document.querySelectorAll(".nav-item").forEach((btn) => {
 document.getElementById("btn-run-doctor").addEventListener("click", () => {
   jobs.trigger("doctor");
 });
+document.getElementById("btn-run-regression").addEventListener("click", () => {
+  jobs.trigger("min_regression");
+});
 
 window.addEventListener("hashchange", parseHash);
 

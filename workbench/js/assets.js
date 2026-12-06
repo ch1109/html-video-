@@ -5,20 +5,20 @@ import { api, escapeHtml } from "./api.js";
 
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
-  const [stylesRes, recipesRes, mediaRes, refsRes] = await Promise.all([
+  const [stylesRes0, recipesRes, mediaRes, refsRes, provRes] = await Promise.all([
     api.listStyles(),
     api.listRecipes(),
     api.listMedia({}),
     api.listReferences(),
+    api.getProviders(ctx.state.activeProjectId || ""),
   ]);
-
-  const stylesRes0 = stylesRes;
   let styles = stylesRes0.styles || [];
   const recipes = recipesRes.recipes || [];
   let mediaList = mediaRes.assets || [];
   let expandedTerms = mediaRes.expandedTerms || [];
   const refs = refsRes.references || [];
   const examples = refsRes.examples || [];
+  const providers = provRes.providers || [];
 
   let subTab = "styles"; // styles | recipes | media | refs
   let mediaFilterType = "";
@@ -116,6 +116,87 @@ export async function renderAssetsView(container, ctx) {
     });
   }
 
+  function openCompatModal(recipeId) {
+    const html = `
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="field">
+          <label class="field-label">选择目标风格进行变量兼容检查 (AT-11)</label>
+          <div style="display:flex;gap:8px">
+            <select class="select mono" id="cmp-style-sel">
+              ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.ref)} (${s.locked ? "L5 已批准" : "候选"})</option>`).join("")}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="cmp-run-btn">执行校验</button>
+          </div>
+        </div>
+        <div id="cmp-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选择目标风格并点击「执行校验」。</div>
+      </div>
+    `;
+    ctx.openModal(`跨风格兼容性检查 · ${recipeId}`, html);
+    document.getElementById("cmp-run-btn").addEventListener("click", async () => {
+      const targetStyle = document.getElementById("cmp-style-sel").value;
+      const box = document.getElementById("cmp-result-box");
+      box.textContent = "正在比对 CSS Token 变量…";
+      try {
+        const res = await api.checkCompat(recipeId, targetStyle);
+        const m = res.metrics || {};
+        box.innerHTML = `
+          <div style="margin-bottom:6px"><strong>结论：</strong><span class="mono">${escapeHtml(m.verdict || res.status)}</span></div>
+          <div>${escapeHtml(m.adaptationHint || "")}</div>
+          ${(m.missingRequired || []).length ? `<div class="error-banner" style="margin-top:8px">缺失必需变量：${escapeHtml(m.missingRequired.join(", "))}</div>` : ""}
+        `;
+      } catch (err) {
+        box.innerHTML = `<div class="error-banner">${escapeHtml(err.message)}</div>`;
+      }
+    });
+  }
+
+  function openMixModal() {
+    const html = `
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="form-grid-3">
+          <div class="field">
+            <label class="field-label">主风格</label>
+            <select class="select mono" id="mix-pri">${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.ref)}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label class="field-label">借用参考风格</label>
+            <select class="select mono" id="mix-bor">${styles.map((s, idx) => `<option value="${escapeHtml(s.ref)}" ${idx === styles.length - 1 ? "selected" : ""}>${escapeHtml(s.ref)}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label class="field-label">借用维度</label>
+            <select class="select mono" id="mix-asp">
+              <option value="motion">motion (动效)</option>
+              <option value="layout">layout (版式)</option>
+              <option value="typography">typography (字阶)</option>
+              <option value="color">color (色板)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="mix-run-btn">评估多参考混合冲突 (AT-30)</button>
+        <div id="mix-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选择主风格与借用维度后点击评估。</div>
+      </div>
+    `;
+    ctx.openModal("多参考混合规则检查 (AT-30)", html);
+    document.getElementById("mix-run-btn").addEventListener("click", async () => {
+      const box = document.getElementById("mix-result-box");
+      try {
+        const res = await api.checkMix(
+          document.getElementById("mix-pri").value,
+          document.getElementById("mix-bor").value,
+          document.getElementById("mix-asp").value
+        );
+        const m = res.metrics || {};
+        box.innerHTML = `
+          <div><strong>结论：</strong><span class="mono">${escapeHtml(m.verdict || res.status)}</span>（主风格锁定：${m.primaryLocked ? "是" : "否"}）</div>
+          ${(m.conflicts || []).length ? `<div class="error-banner" style="margin-top:8px">${escapeHtml(m.conflicts.join("；"))}</div>` : ""}
+          ${(m.warnings || []).length ? `<div style="margin-top:8px;color:#B45309">${escapeHtml(m.warnings.join("；"))}</div>` : ""}
+        `;
+      } catch (err) {
+        box.innerHTML = `<div class="error-banner">${escapeHtml(err.message)}</div>`;
+      }
+    });
+  }
+
   function renderStylesTab() {
     return `
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -196,7 +277,8 @@ export async function renderAssetsView(container, ctx) {
                 ${(r.semanticTags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
               </div>
               <div class="project-actions">
-                <button class="btn btn-sm btn-block" data-recipe-detail="${escapeHtml(r.id)}">查看 paramsSchema 与边界样例</button>
+                <button class="btn btn-sm" style="flex:1" data-recipe-detail="${escapeHtml(r.id)}">Schema 样例</button>
+                <button class="btn btn-sm" style="flex:1" data-recipe-compat="${escapeHtml(r.id)}">兼容校验</button>
               </div>
             </div>
           </article>
@@ -208,6 +290,23 @@ export async function renderAssetsView(container, ctx) {
   function renderMediaTab() {
     return `
       <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- 统一供应链路线真实状态 (asset_acquire) -->
+        <section class="panel panel-tight">
+          <div class="section-head" style="margin-bottom:8px">
+            <h3 class="section-title">多源供应路线真实状态（asset_acquire）</h3>
+            <span class="section-sub">无授权或无密钥路线严格保持阻塞，绝不假冒就绪</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            ${providers.map((pv) => `
+              <div class="status-pill" title="${escapeHtml(pv.detail)}">
+                <span class="status-dot ${pv.state === "ready" ? "dot-pass" : "dot-fail"}"></span>
+                <strong>${escapeHtml(pv.label)}</strong>
+                <span class="mono" style="color:#71717A">${escapeHtml(pv.detail)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
         <!-- 拖拽上传入库区 -->
         <section class="dropzone" id="media-dropzone">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -377,12 +476,20 @@ export async function renderAssetsView(container, ctx) {
           <button data-tab="media" class="${subTab === "media" ? "active" : ""}">私有素材与上传 (${mediaList.length})</button>
           <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}">参考与范例 (${examples.length})</button>
         </div>
-        ${subTab === "styles" ? `<button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格候选 (S5)</button>` : ""}
+        ${subTab === "styles" ? `
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm" id="btn-mix-check">多参考混合校验 (AT-30)</button>
+            <button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格候选 (S5)</button>
+          </div>` : ""}
       </div>
       ${inner}
     `;
 
+    container.querySelector("#btn-mix-check")?.addEventListener("click", openMixModal);
     container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
+    container.querySelectorAll("[data-recipe-compat]").forEach((el) => {
+      el.addEventListener("click", () => openCompatModal(el.dataset.recipeCompat));
+    });
 
     container.querySelectorAll("#ast-subtabs button").forEach((btn) => {
       btn.addEventListener("click", () => {

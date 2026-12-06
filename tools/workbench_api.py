@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, benchmark_s4, compile_tokens, media_ingest, studio, sync_registry  # noqa: E402
+from tools import _hf, _recipe, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, studio, sync_registry  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -67,6 +67,7 @@ MEDIA_SYNONYM_MAP: dict[str, tuple[str, ...]] = {
 ALLOWED_JOB_ACTIONS = frozenset({
     "doctor",
     "sync_registry",
+    "min_regression",
     "plan",
     "assemble",
     "preview",
@@ -643,6 +644,10 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
     fps = int(payload.get("fps") or 30)
     frame = int(payload.get("frame") if payload.get("frame") is not None else round(time_sec * fps))
 
+    attr = str(payload.get("attribution") or "local-project").strip()
+    if attr not in promote.ATTRIBUTION_CATEGORIES:
+        attr = "local-project"
+
     entry = {
         "id": f"FB-{max_num + 1:03d}",
         "createdAt": datetime.now().isoformat(timespec="seconds"),
@@ -651,6 +656,7 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
         "sceneId": str(payload.get("sceneId") or "").strip() or None,
         "shotId": str(payload.get("shotId") or "").strip() or None,
         "category": str(payload.get("category") or "质感"),
+        "attribution": attr,
         "severity": "must" if payload.get("severity") == "must" else "suggest",
         "comment": comment,
         "status": "open",
@@ -704,7 +710,8 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]]) -> str:
         loc = f"@{it.get('timeSec', 0):.2f}s (F{it.get('frame', 0)})"
         scope = "/".join(x for x in (it.get("sceneId"), it.get("shotId")) if x) or "整片"
         sev = "必改" if it.get("severity") == "must" else "建议"
-        lines.append(f"- [{it.get('id')}][{sev}][{it.get('category', '质感')}] {loc} · {scope}：{it.get('comment')}")
+        attr_tag = it.get("attribution") or "local-project"
+        lines.append(f"- [{it.get('id')}][{sev}][{it.get('category', '质感')} · {attr_tag}] {loc} · {scope}：{it.get('comment')}")
     lines.append("")
     lines.append("修订后请抽帧看图复验相关时间点并重导成片，再将对应批注标记为 resolved。")
     return "\n".join(lines)
@@ -1208,6 +1215,8 @@ class JobManager:
             return [py, str(self.root / "tools" / "studio.py"), "doctor"]
         if action == "sync_registry":
             return [py, str(self.root / "tools" / "sync_registry.py"), "--root", str(self.root)]
+        if action == "min_regression":
+            return [py, str(self.root / "scripts" / "min_regression.py"), "--root", str(self.root)]
 
         if not project_id:
             raise WorkbenchError("PROJECT_REQUIRED", f"动作 {action} 必须提供 projectId", 400)
@@ -1610,6 +1619,73 @@ window.__ready = true;
             if proc.poll() is None:
                 proc.terminate()
         self._hf_procs.clear()
+
+
+def check_compat_api(root: Path, recipe_id: str, target_style: str) -> dict[str, Any]:
+    res = promote.check_recipe_compatibility(root, recipe_id, target_style)
+    return res.to_dict()
+
+
+def check_mix_api(root: Path, primary_style: str, borrow_style: str, aspect: str) -> dict[str, Any]:
+    res = promote.check_multi_reference_mix(root, primary_style, borrow_style, aspect)
+    return res.to_dict()
+
+
+def get_acquire_providers(root: Path, project_id: str | None = None) -> dict[str, Any]:
+    """探测各素材供应链路由真实就绪/阻塞状态（不掩盖缺密钥或未授权）。"""
+    proj_p = None
+    perms: dict[str, Any] = {}
+    if project_id:
+        pid = validate_ident(project_id, "projectId")
+        proj_p = safe_resolve(root, f"projects/{pid}")
+        pj = _read_json_safe(proj_p / "project.json") or {}
+        perms = pj.get("permissions") or {}
+
+    local_cnt = len((_read_json_safe(root / "media" / "catalog.json") or {}).get("assets") or [])
+    sfx_cnt = len(list((root / "media" / "sfx").glob("*.meta.json"))) if (root / "media" / "sfx").is_dir() else 0
+    has_pexels_key = bool(os.environ.get("PEXELS_API_KEY", "").strip())
+
+    providers = [
+        {"provider": "local", "label": "私有素材库", "state": "ready", "detail": f"catalog {local_cnt} 项已索引"},
+        {"provider": "procedural", "label": "程序化音效", "state": "ready", "detail": f"{sfx_cnt} 组 SFX 就绪"},
+        {
+            "provider": "pexels",
+            "label": "Pexels 公共库",
+            "state": "ready" if (has_pexels_key and (not proj_p or perms.get("publicAssetSearch"))) else "blocked",
+            "detail": (
+                "环境变量 PEXELS_API_KEY 已配置"
+                if has_pexels_key
+                else "未设置 PEXELS_API_KEY（遵循安全边界保持阻塞）"
+            ),
+        },
+        {
+            "provider": "image-generation",
+            "label": "外部 AI 生图",
+            "state": "blocked",
+            "detail": "默认需 paidGeneration=true 且依外部模型容量而定",
+        },
+    ]
+    return {"providers": providers}
+
+
+def acquire_search_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(payload, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
+    provider = str(payload.get("provider") or "local")
+    project_id = str(payload.get("projectId") or "").strip() or None
+    proj_p = safe_resolve(root, f"projects/{validate_ident(project_id, 'projectId')}") if project_id else None
+    keywords = payload.get("keywords")
+    if isinstance(keywords, str):
+        keywords = [k.strip() for k in re.split(r"[\s,，]+", keywords) if k.strip()]
+    req = {
+        "provider": provider,
+        "keywords": keywords or [],
+        "mediaType": payload.get("mediaType") or None,
+        "commercialOnly": bool(payload.get("commercialOnly", True)),
+        "prompt": str(payload.get("prompt") or ""),
+    }
+    res = asset_acquire.search(req, root=root, project=proj_p)
+    return res.to_dict()
 
 
 def get_overview(root: Path, job_manager: JobManager) -> dict[str, Any]:
