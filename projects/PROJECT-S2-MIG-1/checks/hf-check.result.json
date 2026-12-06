@@ -1,21 +1,13 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-135636-e4e4",
+  "runId": "RUN-20261206-143142-6a21",
   "artifacts": [
     "projects/PROJECT-S2-MIG-1/checks/hf-check.json",
     "projects/PROJECT-S2-MIG-1/checks/hf-check-steady.json",
     "projects/PROJECT-S2-MIG-1/checks/hf-check.result.json"
   ],
   "issues": [
-    {
-      "code": "duplicate_media_discovery_risk",
-      "severity": "warning",
-      "location": "[data-composition-id] @ 0s",
-      "message": "Detected 2 matching img entries with the same source/start/duration.",
-      "retryable": false,
-      "section": "lint"
-    },
     {
       "code": "container_overflow",
       "severity": "warning",
@@ -43,7 +35,7 @@
     {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#m1-hk-val @ 9.8s",
+      "location": "#m1-hk-col > div:nth-of-type(3) @ 9.8s",
       "message": "Nowrap text is wider than its container.",
       "retryable": false,
       "section": "layout"
@@ -55,7 +47,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null
@@ -140,8 +132,8 @@
           33.533,
           42.467
         ],
-        "checked": 108,
-        "passed": 108,
+        "checked": 115,
+        "passed": 115,
         "warnings": 0,
         "errors": 0
       },
@@ -155,9 +147,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:9149f56a88c5218ad9c94ca879d5d50c216a7fd092e5352d4a4a211d37ba4bc9",
+    "fingerprint": "sha256:d4d1e185a1f3f6fdefa0ef051af5a247e1ceb0b05d5cd9836139bb8fadaf2177",
     "snapshots": 19,
-    "durationMs": 26687
+    "durationMs": 28650
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

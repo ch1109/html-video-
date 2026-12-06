@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-MIG-3",
   "title": "M3 观点对比与穿透图谱（离岸避险误区）",
-  "status": "rendered",
+  "status": "awaiting_review",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "faithful",
@@ -174,6 +174,70 @@
         "log": "checks/render-v008.log"
       },
       "changes": "S2-T3 消除 M3 S002 残余 0.3s 静止超标",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v009 取代"
+    },
+    {
+      "version": "v009",
+      "path": "exports/v009.mp4",
+      "sha256": "7f0c0780b9db464abb14381bb3b5a31a9b3107c9168594c0294a2f1c98ddd594",
+      "compositionFingerprint": "sha256:39f044adc196e781a1053215611471abf0c8a9b3330abfeb951c2e459c385d61",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v009.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 15.5,
+        "wallSec": 16.61,
+        "log": "checks/render-v009.log"
+      },
+      "changes": "S2-T5.2 完成 M3 独立复核定向修订全 pass",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v010 取代"
+    },
+    {
+      "version": "v010",
+      "path": "exports/v010.mp4",
+      "sha256": "67c1e852b9594b84c0f73ab1b590bc26df11d79df0e9cbd39937d6e234cf79b0",
+      "compositionFingerprint": "sha256:b46488e31c4caba756cea8fd4ab4c9e3cda8a2b32b45c37c0e2f433c75473ea9",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v010.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 17.5,
+        "wallSec": 18.7,
+        "log": "checks/render-v010.log"
+      },
+      "changes": "S2-T5.2 完成 M3 最终微调达到 4/4 全 pass",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v011 取代"
+    },
+    {
+      "version": "v011",
+      "path": "exports/v011.mp4",
+      "sha256": "5ca2cb68ae6a2e5508701f5c6793db43a12152804c7209123b885ed392dccf30",
+      "compositionFingerprint": "sha256:b85b36e18379f0256503f4bd03e62c7cd5f5b41301ca749ee93730174d13e54f",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v011.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 15.8,
+        "wallSec": 16.99,
+        "log": "checks/render-v011.log"
+      },
+      "changes": "S2-T5.2 消除 S001 最后 0.1s 静止达成 4/4 全 pass",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v012 取代"
+    },
+    {
+      "version": "v012",
+      "path": "exports/v012.mp4",
+      "sha256": "f02bd4f86659847b16381ef017263f16458e4df3346a8d3c348f265876ae321f",
+      "compositionFingerprint": "sha256:279ec7939d06f5cc819974bc2fc710f97d9f531087b4fda4eb0a570388f9fc38",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v012.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 16.2,
+        "wallSec": 17.29,
+        "log": "checks/render-v012.log"
+      },
+      "changes": "S2-T5.2 消除 S001 f195-272 静止超标",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -303,6 +367,76 @@
       "status": "rendered",
       "at": "2026-12-06T14:11:56",
       "runId": "RUN-20261206-141156-a9ad"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:23:56",
+      "runId": "RUN-20261206-142356-cebb",
+      "note": "S2-T5.2 独立复核定向修订"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:40:37",
+      "runId": "RUN-20261206-144037-f403"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:40:54",
+      "runId": "RUN-20261206-144054-4f91"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:41:19",
+      "runId": "RUN-20261206-144119-81fe",
+      "note": "微调 S003 f702-783 动作幅值消除 0.233s 静止超标"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:42:15",
+      "runId": "RUN-20261206-144215-c724"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:42:34",
+      "runId": "RUN-20261206-144234-45e8"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:43:00",
+      "runId": "RUN-20261206-144300-230c",
+      "note": "补回 S001 7.1s 保险柜微推消除 0.1s 静止超标"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:43:54",
+      "runId": "RUN-20261206-144354-e45e"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:44:12",
+      "runId": "RUN-20261206-144412-f68f"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:44:15",
+      "runId": "RUN-20261206-144415-df4e",
+      "note": "消除 S001 f195-272 2.6s 静止超标（S2-T5.2 收尾）"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:45:46",
+      "runId": "RUN-20261206-144546-a9d7"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:46:03",
+      "runId": "RUN-20261206-144603-8952"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T14:46:32",
+      "runId": "RUN-20261206-144632-97ed",
+      "note": "S2-T5 独立复核与定向修订全门禁通过，待用户验收"
     }
   ],
   "timing": {

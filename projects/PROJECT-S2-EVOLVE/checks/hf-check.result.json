@@ -1,21 +1,13 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-140654-c27c",
+  "runId": "RUN-20261206-143825-6260",
   "artifacts": [
     "projects/PROJECT-S2-EVOLVE/checks/hf-check.json",
     "projects/PROJECT-S2-EVOLVE/checks/hf-check-steady.json",
     "projects/PROJECT-S2-EVOLVE/checks/hf-check.result.json"
   ],
   "issues": [
-    {
-      "code": "duplicate_media_discovery_risk",
-      "severity": "warning",
-      "location": "[data-composition-id] @ 0s",
-      "message": "Detected 2 matching img entries with the same source/start/duration.",
-      "retryable": false,
-      "section": "lint"
-    },
     {
       "code": "escaped_container",
       "severity": "warning",
@@ -113,6 +105,14 @@
       "section": "layout"
     },
     {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-s3-anchor @ 30.267s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
       "code": "container_overflow",
       "severity": "warning",
       "location": "#ev-s4 @ 30.267s",
@@ -135,7 +135,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null
@@ -155,7 +155,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 14,
+        "warnings": 15,
         "escalated": 0
       },
       "detail": null
@@ -220,8 +220,8 @@
           39.067,
           42.967
         ],
-        "checked": 86,
-        "passed": 86,
+        "checked": 89,
+        "passed": 89,
         "warnings": 0,
         "errors": 0
       },
@@ -235,9 +235,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:a3a61c5b5c8fd924bc92a73a95ec282e8c8849237ced820308ab9cc8fc7a2542",
+    "fingerprint": "sha256:45c4c06290c92de68bf3e0f232360c80e34e5cd449f7703411f0ec303ec7ec73",
     "snapshots": 19,
-    "durationMs": 26976
+    "durationMs": 28380
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

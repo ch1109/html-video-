@@ -31,7 +31,7 @@ window.TIMING = Object.freeze({
     "m2-doc-in": 27,
     "m2-oisp-hl": 149,
     "m2-851-lbl": 204,
-    "m2-num5-extract": 370,
+    "m2-num3-extract": 370,
     "m2-expand-lbl": 452,
     "m2-old3": 531,
     "m2-hpc": 621,
@@ -56,11 +56,11 @@ window.TIMING = Object.freeze({
     {
       "cue": "m2-expand-lbl",
       "shotId": "S002",
-      "selector": "#m2-expand-lbl",
+      "selector": "#m2-num3-title",
       "startFrame": 452,
       "untilFrame": 621,
-      "revealSec": 0.65,
-      "holdSec": 4.983,
+      "revealSec": 0.4,
+      "holdSec": 5.233,
       "minSec": 1.2
     },
     {
@@ -146,13 +146,13 @@ window.TIMING = Object.freeze({
       "endFrameExclusive": 504
     },
     {
-      "text": "在原有的半导体、量子",
+      "text": "在原有的半导体、",
       "startFrame": 504,
-      "endFrameExclusive": 561
+      "endFrameExclusive": 543
     },
     {
-      "text": "计算和AI基础上",
-      "startFrame": 561,
+      "text": "量子计算和AI基础上",
+      "startFrame": 543,
       "endFrameExclusive": 601
     },
     {

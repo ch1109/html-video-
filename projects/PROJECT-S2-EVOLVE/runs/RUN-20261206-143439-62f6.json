@@ -1,0 +1,275 @@
+{
+  "tool": "hf_check",
+  "status": "fail",
+  "runId": "RUN-20261206-143439-62f6",
+  "artifacts": [
+    "projects/PROJECT-S2-EVOLVE/checks/hf-check.json",
+    "projects/PROJECT-S2-EVOLVE/checks/hf-check-steady.json",
+    "projects/PROJECT-S2-EVOLVE/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#ev-node-2 @ 12.708s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#ev-s2 @ 12.683s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s1 @ 12.708s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-node-1 @ 12.708s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s2 @ 12.708s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-hub-1 @ 12.708s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-node-2 @ 12.708s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#ev-s1 @ 12.849s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-50-num @ 12.9s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-50-sub @ 21.467s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-board-title @ 21.467s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s3 @ 21.467s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "panel_out_of_canvas",
+      "severity": "warning",
+      "location": "#ev-board-card @ 21.467s",
+      "message": "Painted panel extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-seat-1 @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-seat-2 @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-seat-3 @ 21.5s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#ev-s3-anchor @ 30.267s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#ev-s4 @ 30.267s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#ev-s3 @ 30.267s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "fail",
+      "value": {
+        "errors": 1,
+        "warnings": 18,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.467,
+          4.067,
+          9.033,
+          10.533,
+          12.8,
+          16.333,
+          19.733,
+          21.433,
+          25.933,
+          28.2,
+          30.233,
+          34.6,
+          39.067,
+          42.967
+        ],
+        "checked": 90,
+        "passed": 90,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:8b6f8ec272dcb0224baf9ac695472a65e987bcd33be4e40207a695adb0f999bf",
+    "snapshots": 19,
+    "durationMs": 28182
+  },
+  "nextAction": "修复阻断项后重跑"
+}

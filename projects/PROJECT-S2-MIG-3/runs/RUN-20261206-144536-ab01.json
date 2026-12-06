@@ -1,0 +1,20 @@
+{
+  "tool": "project_state",
+  "status": "fail",
+  "runId": "RUN-20261206-144536-ab01",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "STALE_CHECK",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S2-MIG-3",
+      "message": "[checked] tokens lint 报告与当前 composition 不一致（检查后工程被改动），须重跑",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 19
+  },
+  "nextAction": "先产出缺失产物或通过检查，再推进状态"
+}

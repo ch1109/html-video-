@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-EVOLVE",
   "title": "M3 演进候选：可读穿透图谱与物理隐喻升级",
-  "status": "rendered",
+  "status": "awaiting_review",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "evolve",
@@ -99,6 +99,38 @@
         "log": "checks/render-v003.log"
       },
       "changes": "S2 final pass gate & render",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "4825c8e0959363ba650007d86dda66efed754c163d180f19a83c6d6a9f987c63",
+      "compositionFingerprint": "sha256:73e7ef3fda70b35b21bdb626cf280d7eb964e29ddbab465c7050af220e05044a",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 16.2,
+        "wallSec": 17.32,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "S2-T5.2 独立复核定向修订",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "ec29a1492ed5e88c7d1349b311042d9f0278fd727fdd6bfaa257d0a460642190",
+      "compositionFingerprint": "sha256:45c4c06290c92de68bf3e0f232360c80e34e5cd449f7703411f0ec303ec7ec73",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 15.7,
+        "wallSec": 16.84,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "S2-T5.2 最终定向修订通过门禁",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -148,6 +180,44 @@
       "status": "rendered",
       "at": "2026-12-06T14:07:39",
       "runId": "RUN-20261206-140739-6fdb"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:23:56",
+      "runId": "RUN-20261206-142356-5148",
+      "note": "S2-T5.2 独立复核定向修订"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:29:56",
+      "runId": "RUN-20261206-142956-3e92"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:30:14",
+      "runId": "RUN-20261206-143014-6d30"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:31:13",
+      "runId": "RUN-20261206-143113-fa7a",
+      "note": "消除 f385-387 切场瞬时 3 帧微空帧"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:38:53",
+      "runId": "RUN-20261206-143853-9741"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:39:10",
+      "runId": "RUN-20261206-143910-1ef4"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T14:45:17",
+      "runId": "RUN-20261206-144517-34fe",
+      "note": "S2-T5 独立复核与定向修订全门禁通过，待用户验收"
     }
   ],
   "timing": {

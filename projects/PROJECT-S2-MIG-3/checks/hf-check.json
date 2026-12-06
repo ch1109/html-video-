@@ -5,26 +5,9 @@
   "lint": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 1,
+    "warningCount": 0,
     "infoCount": 0,
-    "findings": [
-      {
-        "code": "duplicate_media_discovery_risk",
-        "severity": "warning",
-        "message": "Detected 2 matching img entries with the same source/start/duration.",
-        "selector": "[data-composition-id]",
-        "dataAttributes": {},
-        "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/composition/compositions/sc01.html",
-        "bbox": {
-          "x": 0,
-          "y": 0,
-          "width": 0,
-          "height": 0
-        },
-        "time": 0,
-        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-      }
-    ],
+    "findings": [],
     "filesScanned": 3
   },
   "runtime": {
@@ -38,7 +21,7 @@
     "ok": true,
     "errorCount": 0,
     "warningCount": 7,
-    "infoCount": 13,
+    "infoCount": 19,
     "findings": [
       {
         "code": "escaped_container",
@@ -169,7 +152,7 @@
         },
         "firstSeen": 12.733,
         "lastSeen": 21.498,
-        "occurrences": 16,
+        "occurrences": 17,
         "heldMs": 384.9999999999998,
         "times": [
           12.733,
@@ -182,7 +165,8 @@
           12.983,
           13.033,
           13.118,
-          21.182,
+          21.207,
+          21.237,
           21.267,
           21.367,
           21.467,
@@ -358,7 +342,7 @@
           "height": 1920
         },
         "containerSelector": "#m3-stage",
-        "text": "仅投票弃权（无效） 前期隔离回避",
+        "text": "相关决策人（投委会） 仅投票弃权（无效） 前期隔离回避",
         "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
@@ -394,9 +378,9 @@
         "message": "Text extends outside the composition canvas.",
         "rect": {
           "left": -107.62,
-          "top": 245,
+          "top": 263,
           "right": 20.38,
-          "bottom": 337,
+          "bottom": 355,
           "width": 128,
           "height": 92
         },
@@ -418,7 +402,7 @@
         "sourceFile": "compositions/sc01.html",
         "bbox": {
           "x": -107.62,
-          "y": 245,
+          "y": 263,
           "width": 128,
           "height": 92
         },
@@ -441,9 +425,9 @@
         "message": "Text extends outside the composition canvas.",
         "rect": {
           "left": -347.53,
-          "top": 245,
+          "top": 263,
           "right": -155.53,
-          "bottom": 337,
+          "bottom": 355,
           "width": 192,
           "height": 92
         },
@@ -465,7 +449,7 @@
         "sourceFile": "compositions/sc01.html",
         "bbox": {
           "x": -347.53,
-          "y": 245,
+          "y": 263,
           "width": 192,
           "height": 92
         },
@@ -487,9 +471,9 @@
         "message": "Text extends outside the composition canvas.",
         "rect": {
           "left": -85.53,
-          "top": 245,
+          "top": 263,
           "right": 42.47,
-          "bottom": 337,
+          "bottom": 355,
           "width": 128,
           "height": 92
         },
@@ -511,7 +495,7 @@
         "sourceFile": "compositions/sc01.html",
         "bbox": {
           "x": -85.53,
-          "y": 245,
+          "y": 263,
           "width": 128,
           "height": 92
         },
@@ -528,14 +512,64 @@
       {
         "code": "canvas_overflow",
         "severity": "info",
+        "time": 21.267,
+        "selector": "#m3-ic-role",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1174,
+          "top": 310,
+          "right": 1574,
+          "bottom": 368,
+          "width": 400,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "相关决策人（投委会）",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 494
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1174,
+          "y": 310,
+          "width": 400,
+          "height": 58
+        },
+        "firstSeen": 21.267,
+        "lastSeen": 30.298,
+        "occurrences": 7,
+        "heldMs": 197.99999999999685,
+        "times": [
+          21.267,
+          21.367,
+          30.1,
+          30.167,
+          30.267,
+          30.283,
+          30.298
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
         "time": 21.367,
         "selector": "#m3-pct-big",
         "message": "Text extends outside the composition canvas.",
         "rect": {
-          "left": -255.15,
-          "top": 595.56,
-          "right": 49.54,
-          "bottom": 795.36,
+          "left": -257.71,
+          "top": 553.56,
+          "right": 46.98,
+          "bottom": 753.36,
           "width": 304.69,
           "height": 199.8
         },
@@ -551,13 +585,13 @@
           "height": 1920
         },
         "overflow": {
-          "left": 255.15
+          "left": 257.71
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": -255.15,
-          "y": 595.56,
+          "x": -257.71,
+          "y": 553.56,
           "width": 304.69,
           "height": 199.8
         },
@@ -579,10 +613,10 @@
         "selector": "#m3-pct-sub",
         "message": "Text extends outside the composition canvas.",
         "rect": {
-          "left": -240.51,
-          "top": 771,
-          "right": 79.49,
-          "bottom": 829,
+          "left": -242.51,
+          "top": 727,
+          "right": 77.49,
+          "bottom": 785,
           "width": 320,
           "height": 58
         },
@@ -598,13 +632,13 @@
           "height": 1920
         },
         "overflow": {
-          "left": 240.51
+          "left": 242.51
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": -240.51,
-          "y": 771,
+          "x": -242.51,
+          "y": 727,
           "width": 320,
           "height": 58
         },
@@ -627,11 +661,11 @@
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
           "left": -272.51,
-          "top": 600,
-          "right": 157.49,
-          "bottom": 854,
-          "width": 430,
-          "height": 254
+          "top": 560,
+          "right": 167.49,
+          "bottom": 808,
+          "width": 440,
+          "height": 248
         },
         "containerSelector": "#main",
         "text": "50% 多层间接持股穿透",
@@ -651,9 +685,9 @@
         "sourceFile": "compositions/sc01.html",
         "bbox": {
           "x": -272.51,
-          "y": 600,
-          "width": 430,
-          "height": 254
+          "y": 560,
+          "width": 440,
+          "height": 248
         },
         "firstSeen": 21.367,
         "lastSeen": 21.367,
@@ -670,12 +704,12 @@
         "selector": "div.k-card-deep",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
-          "left": 1012.29,
-          "top": 578,
-          "right": 1272.29,
-          "bottom": 838,
-          "width": 260,
-          "height": 260
+          "left": 976.29,
+          "top": 613.5,
+          "right": 1196.29,
+          "bottom": 818.5,
+          "width": 220,
+          "height": 205
         },
         "containerSelector": "#main",
         "text": "",
@@ -689,15 +723,15 @@
           "height": 1920
         },
         "overflow": {
-          "right": 192.29
+          "right": 116.29
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 1012.29,
-          "y": 578,
-          "width": 260,
-          "height": 260
+          "x": 976.29,
+          "y": 613.5,
+          "width": 220,
+          "height": 205
         },
         "firstSeen": 21.367,
         "lastSeen": 30.167,
@@ -715,12 +749,12 @@
         "selector": "div.k-card-block",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
-          "left": 952.29,
-          "top": 482,
-          "right": 1212.29,
-          "bottom": 742,
-          "width": 260,
-          "height": 260
+          "left": 916.29,
+          "top": 517.5,
+          "right": 1136.29,
+          "bottom": 722.5,
+          "width": 220,
+          "height": 205
         },
         "containerSelector": "#main",
         "text": "",
@@ -734,15 +768,15 @@
           "height": 1920
         },
         "overflow": {
-          "right": 132.29
+          "right": 56.29
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 952.29,
-          "y": 482,
-          "width": 260,
-          "height": 260
+          "x": 916.29,
+          "y": 517.5,
+          "width": 220,
+          "height": 205
         },
         "firstSeen": 21.367,
         "lastSeen": 30.167,
@@ -755,21 +789,55 @@
         ]
       },
       {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 25.05,
+        "selector": "#m3-ic-role",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 94,
+          "top": 310,
+          "right": 494,
+          "bottom": 368,
+          "width": 400,
+          "height": 58
+        },
+        "containerSelector": "div.k-card-block",
+        "text": "相关决策人（投委会）",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 94,
+          "y": 310,
+          "width": 400,
+          "height": 58
+        },
+        "firstSeen": 25.05,
+        "lastSeen": 25.05,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.05
+        ]
+      },
+      {
         "code": "canvas_overflow",
         "severity": "info",
         "time": 30.067,
-        "selector": "#m3-spec-box > div:nth-of-type(2)",
+        "selector": "div.m3-spec-fg.m3-spec-title",
         "message": "Text extends outside the composition canvas.",
         "rect": {
-          "left": 1200,
-          "top": 392,
-          "right": 1520,
-          "bottom": 576,
+          "left": 1202,
+          "top": 362,
+          "right": 1522,
+          "bottom": 420,
           "width": 320,
-          "height": 184
+          "height": 58
         },
         "containerSelector": "#main",
-        "text": "研发参数核验",
+        "text": "研发参数核验清单",
         "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
@@ -780,15 +848,15 @@
           "height": 1920
         },
         "overflow": {
-          "right": 440
+          "right": 442
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 1200,
-          "y": 392,
+          "x": 1202,
+          "y": 362,
           "width": 320,
-          "height": 184
+          "height": 58
         },
         "firstSeen": 30.067,
         "lastSeen": 30.167,
@@ -803,16 +871,199 @@
       {
         "code": "canvas_overflow",
         "severity": "info",
+        "time": 30.067,
+        "selector": "#m3-spec-box > div:nth-of-type(3) > div:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1184,
+          "top": 452,
+          "right": 1551.56,
+          "bottom": 510,
+          "width": 367.56,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "1. 核心产品性能参数",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 471.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1184,
+          "y": 452,
+          "width": 367.56,
+          "height": 58
+        },
+        "firstSeen": 30.067,
+        "lastSeen": 30.167,
+        "occurrences": 3,
+        "heldMs": 100.00000000000142,
+        "times": [
+          30.067,
+          30.1,
+          30.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.067,
+        "selector": "#m3-spec-box > div:nth-of-type(4) > div:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1184,
+          "top": 564,
+          "right": 1551.56,
+          "bottom": 622,
+          "width": 367.56,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "2. 敏感研发技术边界",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 471.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1184,
+          "y": 564,
+          "width": 367.56,
+          "height": 58
+        },
+        "firstSeen": 30.067,
+        "lastSeen": 30.167,
+        "occurrences": 3,
+        "heldMs": 100.00000000000142,
+        "times": [
+          30.067,
+          30.1,
+          30.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 30.067,
+        "selector": "#m3-spec-box > div:nth-of-type(5) > div:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1184,
+          "top": 676,
+          "right": 1551.56,
+          "bottom": 734,
+          "width": 367.56,
+          "height": 58
+        },
+        "containerSelector": "#main",
+        "text": "3. 条款前穿透合规项",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 471.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 1184,
+          "y": 676,
+          "width": 367.56,
+          "height": 58
+        },
+        "firstSeen": 30.067,
+        "lastSeen": 30.167,
+        "occurrences": 3,
+        "heldMs": 100.00000000000142,
+        "times": [
+          30.067,
+          30.1,
+          30.167
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 30.1,
+        "selector": "#m3-abstain-box",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": -34.55,
+          "top": 841.2,
+          "right": 325.45,
+          "bottom": 880.12,
+          "width": 360,
+          "height": 38.92
+        },
+        "containerSelector": "#m3-stage",
+        "text": "仅投票弃权（无效）",
+        "fixHint": "Text is 360px x 39px inside 1080px x 1920px and overflows by up to 35px; widen the container to at least ~1115px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 34.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": -34.55,
+          "y": 841.2,
+          "width": 360,
+          "height": 38.92
+        },
+        "firstSeen": 30.1,
+        "lastSeen": 30.167,
+        "occurrences": 2,
+        "heldMs": 67.00000000000017,
+        "times": [
+          30.1,
+          30.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
         "time": 30.1,
         "selector": "#m3-abstain-box",
         "message": "Text extends outside the composition canvas.",
         "rect": {
-          "left": -32.55,
-          "top": 869,
-          "right": 287.45,
-          "bottom": 1031.39,
-          "width": 320,
-          "height": 162.39
+          "left": -34.55,
+          "top": 830,
+          "right": 325.45,
+          "bottom": 888,
+          "width": 360,
+          "height": 58
         },
         "containerSelector": "#main",
         "text": "仅投票弃权（无效）",
@@ -826,15 +1077,15 @@
           "height": 1920
         },
         "overflow": {
-          "left": 32.55
+          "left": 34.55
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": -32.55,
-          "y": 869,
-          "width": 320,
-          "height": 162.39
+          "x": -34.55,
+          "y": 830,
+          "width": 360,
+          "height": 58
         },
         "firstSeen": 30.1,
         "lastSeen": 30.298,
@@ -863,7 +1114,7 @@
           "height": 1920
         },
         "containerSelector": "#m3-stage",
-        "text": "研发参数核验 写清产品参数 条款前穿透排雷",
+        "text": "研发参数核验清单 1. 核心产品性能参数 2. 敏感研发技术边界 3. 条款前穿透合规项 写清产品参数 条款前穿透排雷",
         "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
@@ -896,12 +1147,12 @@
         "selector": "div.k-dots",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
-          "left": -58.55,
-          "top": 300,
-          "right": 461.45,
-          "bottom": 820,
-          "width": 520,
-          "height": 520
+          "left": -74.55,
+          "top": 374,
+          "right": 365.45,
+          "bottom": 784,
+          "width": 440,
+          "height": 410
         },
         "containerSelector": "#main",
         "text": "",
@@ -915,15 +1166,15 @@
           "height": 1920
         },
         "overflow": {
-          "left": 58.55
+          "left": 74.55
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": -58.55,
-          "y": 300,
-          "width": 520,
-          "height": 520
+          "x": -74.55,
+          "y": 374,
+          "width": 440,
+          "height": 410
         },
         "firstSeen": 30.1,
         "lastSeen": 30.167,
@@ -941,15 +1192,15 @@
         "selector": "#m3-spec-box",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
-          "left": 1045.38,
-          "top": 360,
-          "right": 1445.38,
-          "bottom": 760,
-          "width": 400,
-          "height": 400
+          "left": 1029.38,
+          "top": 320,
+          "right": 1519.38,
+          "bottom": 810,
+          "width": 490,
+          "height": 490
         },
         "containerSelector": "#main",
-        "text": "研发参数核验",
+        "text": "研发参数核验清单 1. 核心产品性能参数 2. 敏感研发技术边界 3. 条款前穿透合规项",
         "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
@@ -960,15 +1211,15 @@
           "height": 1920
         },
         "overflow": {
-          "right": 365.38
+          "right": 439.38
         },
         "dataAttributes": {},
         "sourceFile": "compositions/sc01.html",
         "bbox": {
-          "x": 1045.38,
-          "y": 360,
-          "width": 400,
-          "height": 400
+          "x": 1029.38,
+          "y": 320,
+          "width": 490,
+          "height": 490
         },
         "firstSeen": 30.1,
         "lastSeen": 30.167,
@@ -1002,31 +1253,51 @@
       3.5,
       3.8,
       4.1,
+      4.25,
       4.3,
-      4.325,
+      4.4,
+      4.475,
       4.55,
       4.575,
       4.6,
-      5.367,
+      4.7,
+      4.8,
+      5.467,
       6.133,
       6.342,
       6.55,
-      6.775,
-      7,
+      6.825,
+      7.1,
       7.167,
-      7.584,
+      7.2,
+      7.3,
+      7.35,
+      7.4,
+      7.725,
+      8.05,
+      8.075,
+      8.1,
+      8.125,
+      8.15,
+      8.159,
       8.167,
       8.183,
       8.2,
-      8.634,
+      8.475,
+      8.75,
+      8.909,
       9.067,
       9.127,
       9.187,
-      9.252,
+      9.227,
+      9.267,
+      9.292,
       9.317,
       9.377,
       9.437,
-      10.002,
+      9.452,
+      9.467,
+      10.017,
       10.567,
       10.892,
       11.217,
@@ -1050,30 +1321,34 @@
       13.233,
       13.3,
       13.367,
-      13.5,
+      13.45,
+      13.533,
       13.633,
       13.733,
-      13.833,
+      13.767,
+      13.8,
+      13.867,
       13.933,
-      14.033,
-      14.6,
+      14.492,
+      15.05,
+      15.109,
       15.167,
       15.407,
       15.647,
-      15.717,
-      15.787,
-      15.817,
-      15.847,
-      15.982,
+      15.727,
+      15.807,
+      15.837,
+      15.867,
+      15.992,
       16.117,
-      16.157,
-      16.197,
-      16.282,
+      16.167,
+      16.217,
+      16.292,
       16.367,
-      16.392,
       16.417,
-      16.717,
+      16.467,
       16.722,
+      16.742,
       17.017,
       17.242,
       17.467,
@@ -1085,9 +1360,13 @@
       19.767,
       19.967,
       20.167,
-      20.633,
+      20.617,
+      21.067,
+      21.083,
       21.098,
-      21.182,
+      21.153,
+      21.207,
+      21.237,
       21.267,
       21.367,
       21.467,
@@ -1153,13 +1432,15 @@
       30.752,
       30.867,
       31.056,
-      31.217,
+      31.092,
+      31.317,
+      31.442,
       31.567,
-      31.75,
+      31.667,
+      31.767,
+      31.85,
       31.933,
-      31.95,
-      31.967,
-      32.042,
+      32.025,
       32.117,
       32.542,
       32.967,
@@ -1167,11 +1448,11 @@
       33,
       33.259,
       33.517,
-      33.625,
+      33.609,
+      33.7,
+      33.717,
       33.733,
-      33.742,
-      33.75,
-      34.192,
+      34.183,
       34.633,
       34.908,
       35.183,
@@ -1179,18 +1460,18 @@
       35.283,
       35.325,
       35.367,
+      35.784,
       35.833,
-      35.884,
-      36.4,
-      36.734,
+      36.2,
+      36.634,
       37.067,
-      37.134,
+      37.084,
+      37.1,
       37.2,
-      37.35,
-      37.5,
-      37.7,
-      37.9,
-      37.984,
+      37.3,
+      37.525,
+      37.75,
+      37.909,
       38.067,
       38.584,
       38.7,
@@ -1202,9 +1483,9 @@
       40.384,
       40.567,
       40.611,
-      41.084,
+      40.984,
+      41.4,
       41.6,
-      41.7,
       41.8,
       42.4,
       43
@@ -1229,29 +1510,49 @@
       3.5,
       3.8,
       4.1,
-      4.325,
+      4.25,
+      4.4,
+      4.475,
       4.55,
       4.575,
       4.6,
-      5.367,
+      4.7,
+      4.8,
+      5.467,
       6.133,
       6.342,
       6.55,
-      6.775,
-      7,
-      7.584,
+      6.825,
+      7.1,
+      7.2,
+      7.3,
+      7.35,
+      7.4,
+      7.725,
+      8.05,
+      8.075,
+      8.1,
+      8.125,
+      8.15,
+      8.159,
       8.167,
       8.183,
       8.2,
-      8.634,
+      8.475,
+      8.75,
+      8.909,
       9.067,
       9.127,
       9.187,
-      9.252,
+      9.227,
+      9.267,
+      9.292,
       9.317,
       9.377,
       9.437,
-      10.002,
+      9.452,
+      9.467,
+      10.017,
       10.567,
       10.892,
       11.217,
@@ -1273,29 +1574,33 @@
       13.233,
       13.3,
       13.367,
-      13.5,
+      13.45,
+      13.533,
       13.633,
       13.733,
-      13.833,
+      13.767,
+      13.8,
+      13.867,
       13.933,
-      14.033,
-      14.6,
+      14.492,
+      15.05,
+      15.109,
       15.167,
       15.407,
       15.647,
-      15.717,
-      15.787,
-      15.817,
-      15.847,
-      15.982,
+      15.727,
+      15.807,
+      15.837,
+      15.867,
+      15.992,
       16.117,
-      16.157,
-      16.197,
-      16.282,
+      16.167,
+      16.217,
+      16.292,
       16.367,
-      16.392,
       16.417,
-      16.717,
+      16.467,
+      16.742,
       17.017,
       17.242,
       17.467,
@@ -1307,9 +1612,13 @@
       19.767,
       19.967,
       20.167,
-      20.633,
+      20.617,
+      21.067,
+      21.083,
       21.098,
-      21.182,
+      21.153,
+      21.207,
+      21.237,
       21.267,
       21.367,
       21.467,
@@ -1371,13 +1680,15 @@
       30.637,
       30.752,
       30.867,
-      31.217,
+      31.092,
+      31.317,
+      31.442,
       31.567,
-      31.75,
+      31.667,
+      31.767,
+      31.85,
       31.933,
-      31.95,
-      31.967,
-      32.042,
+      32.025,
       32.117,
       32.542,
       32.967,
@@ -1385,11 +1696,11 @@
       33,
       33.259,
       33.517,
-      33.625,
+      33.609,
+      33.7,
+      33.717,
       33.733,
-      33.742,
-      33.75,
-      34.192,
+      34.183,
       34.633,
       34.908,
       35.183,
@@ -1397,17 +1708,17 @@
       35.283,
       35.325,
       35.367,
-      35.884,
-      36.4,
-      36.734,
+      35.784,
+      36.2,
+      36.634,
       37.067,
-      37.134,
+      37.084,
+      37.1,
       37.2,
-      37.35,
-      37.5,
-      37.7,
-      37.9,
-      37.984,
+      37.3,
+      37.525,
+      37.75,
+      37.909,
       38.067,
       38.584,
       39.1,
@@ -1417,16 +1728,16 @@
       40.2,
       40.384,
       40.567,
-      41.084,
+      40.984,
+      41.4,
       41.6,
-      41.7,
       41.8,
       42.4,
       43
     ],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
-    "totalIssueCount": 20,
+    "totalIssueCount": 26,
     "truncated": false,
     "faceCheck": {
       "ran": true,
@@ -1453,20 +1764,52 @@
     "enabled": true,
     "samples": [
       0,
-      12.864,
-      21.533,
-      30.752,
+      9.467,
+      20.617,
+      30.298,
       43
     ],
-    "checked": 10,
-    "passed": 10
+    "checked": 23,
+    "passed": 23
   },
   "craft": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 0,
+    "warningCount": 1,
     "infoCount": 0,
-    "findings": [],
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"海外资金\" renders at 22 px for 4.88 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "海外资金",
+        "selector": "#m3-node-lp",
+        "dataAttributes": {},
+        "sourceFile": "compositions/sc01.html",
+        "bbox": {
+          "x": 475.86,
+          "y": 211.63,
+          "width": 93.88,
+          "height": 34.03
+        },
+        "time": 16.375,
+        "times": [
+          16.375
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#m3-node-lp",
+            "text": "海外资金",
+            "fontPx": 22,
+            "time": 16.375,
+            "seconds": 4.875
+          }
+        ]
+      }
+    ],
     "enabled": true,
     "step": 0.125,
     "samples": 344
@@ -1485,25 +1828,25 @@
   "snapshots": {
     "enabled": true,
     "files": [
-      ".hyperframes/artifacts/snapshots/146c3b52-2187-42d2-8b6f-fdd31686f254/frame-00-at-0.0s.png",
-      ".hyperframes/artifacts/snapshots/146c3b52-2187-42d2-8b6f-fdd31686f254/frame-01-at-12.9s.png",
-      ".hyperframes/artifacts/snapshots/146c3b52-2187-42d2-8b6f-fdd31686f254/frame-02-at-21.5s.png",
-      ".hyperframes/artifacts/snapshots/146c3b52-2187-42d2-8b6f-fdd31686f254/frame-03-at-30.8s.png",
-      ".hyperframes/artifacts/snapshots/146c3b52-2187-42d2-8b6f-fdd31686f254/frame-04-at-43.0s.png"
+      ".hyperframes/artifacts/snapshots/6912c92e-450e-4ff7-a58c-2810fc5ac2f3/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/6912c92e-450e-4ff7-a58c-2810fc5ac2f3/frame-01-at-9.5s.png",
+      ".hyperframes/artifacts/snapshots/6912c92e-450e-4ff7-a58c-2810fc5ac2f3/frame-02-at-20.6s.png",
+      ".hyperframes/artifacts/snapshots/6912c92e-450e-4ff7-a58c-2810fc5ac2f3/frame-03-at-30.3s.png",
+      ".hyperframes/artifacts/snapshots/6912c92e-450e-4ff7-a58c-2810fc5ac2f3/frame-04-at-43.0s.png"
     ],
     "times": [
       0,
-      12.864,
-      21.533,
-      30.752,
+      9.467,
+      20.617,
+      30.298,
       43
     ],
     "findingFiles": []
   },
   "saved": {
-    "id": "42dd2d2c-8ffd-48f1-835f-6024cc7728c2",
-    "revision": "57cd5afc-49a2-40b0-9c90-c2a12e84bd32",
-    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/composition/.hyperframes/artifacts/checks/42dd2d2c-8ffd-48f1-835f-6024cc7728c2.json",
+    "id": "91bbe1ff-90e8-41fd-84c0-8ca3c147e449",
+    "revision": "144648b7-a3e7-46d6-b606-62dbeaa873c4",
+    "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/composition/.hyperframes/artifacts/checks/91bbe1ff-90e8-41fd-84c0-8ca3c147e449.json",
     "attribution": "recorded-revision"
   },
   "_meta": {

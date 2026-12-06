@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-MIG-1",
   "title": "M1 数据与比例对比（跨境税制）",
-  "status": "rendered",
+  "status": "awaiting_review",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "faithful",
@@ -158,6 +158,38 @@
         "log": "checks/render-v007.log"
       },
       "changes": "S2 gate check & render",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v008 取代"
+    },
+    {
+      "version": "v008",
+      "path": "exports/v008.mp4",
+      "sha256": "37c85b2cd29f6fc3bc95dc8f44cc2465c4999d6f53065747aee54830593c3314",
+      "compositionFingerprint": "sha256:65dce0d873038a7c1b18683ac27f0cf7d030d7aad6e5f2f68181bdb9b1823868",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v008.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 15.7,
+        "wallSec": 16.81,
+        "log": "checks/render-v008.log"
+      },
+      "changes": "S2-T5.2 独立复核定向修订",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v009 取代"
+    },
+    {
+      "version": "v009",
+      "path": "exports/v009.mp4",
+      "sha256": "b7014b8271dd0cb798901b5f9f54d3175709c1dd74923c6d1e0ac261bb43888b",
+      "compositionFingerprint": "sha256:d4d1e185a1f3f6fdefa0ef051af5a247e1ceb0b05d5cd9836139bb8fadaf2177",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v009.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 15.8,
+        "wallSec": 16.96,
+        "log": "checks/render-v009.log"
+      },
+      "changes": "S2-T5.2 二次核查修复门禁与盲序再对",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -271,6 +303,44 @@
       "status": "rendered",
       "at": "2026-12-06T13:57:17",
       "runId": "RUN-20261206-135717-e4ce"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:23:56",
+      "runId": "RUN-20261206-142356-c4ff",
+      "note": "S2-T5.2 独立复核定向修订"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:27:24",
+      "runId": "RUN-20261206-142724-bccf"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:27:41",
+      "runId": "RUN-20261206-142741-d0bf"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:31:13",
+      "runId": "RUN-20261206-143113-398d",
+      "note": "消除 f257-345 静止及 gsap_nested_visibility"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:32:11",
+      "runId": "RUN-20261206-143211-8960"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:32:28",
+      "runId": "RUN-20261206-143228-f819"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T14:45:17",
+      "runId": "RUN-20261206-144517-c92f",
+      "note": "S2-T5 独立复核与定向修订全门禁通过，待用户验收"
     }
   ],
   "timing": {

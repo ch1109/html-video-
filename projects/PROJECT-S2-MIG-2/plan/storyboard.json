@@ -6,17 +6,17 @@
   "timingDriver": "speech",
   "timingSource": "audio-aligned",
   "timestampsRef": "plan/audio-timestamps.json",
-  "captionWords": ["Part 851", "Part 850", "超级智能系统", "高超声速", "高性能计算"],
+  "captionWords": ["Part 851", "Part 850", "（OISP）", "量子计算", "超级智能系统", "高超声速", "高性能计算", "“只需通报”"],
   "endHold": {"frames": 45, "reason": "落版：AI 超级智能即禁止红线牌停留"},
   "scenes": [
     {
       "sceneId": "SC-01",
-      "concept": "AT-05 连续 Scene：法规重构示意卡高亮 → 提取数字「5」并位移成为标题锚点 → 路径线逐项展开五类技术 → AI 超级智能红线翻转",
+      "concept": "AT-05 连续 Scene：法规重构示意卡高亮 → 提取数字「3」并位移成为方向锚点 → 路径线按节生长展开全部 6 项技术 → AI 超级智能红线翻转",
       "route": "R3",
       "intensity": "high",
-      "genomeRefs": ["GEN-001", "GEN-002", "GEN-004", "GEN-006", "GEN-007", "GEN-008", "GEN-009", "GEN-010"],
-      "creativeRationale": "直接落实 AT-05「文件高亮 → 提取数字 → 展开分类」跨镜共享 DOM 连续演进；法规文件用程序化示意卡呈现（严禁生假图），金属法槌盾牌与芯片提供质感锚点",
-      "sharedElements": ["m2-doc", "m2-hl", "m2-num5", "captions"],
+      "genomeRefs": ["GEN-001", "GEN-002", "GEN-004", "GEN-005", "GEN-006", "GEN-007", "GEN-008", "GEN-009", "GEN-010"],
+      "creativeRationale": "直接落实 AT-05「文件高亮 → 提取数字 → 展开分类」跨镜共享 DOM 连续演进；口播说「三个方向」精确抽出数字「3」，并完整展示原有 3 项+新增 3 项全部 6 类技术清单，消除 3/5/6 口径冲突",
+      "sharedElements": ["m2-doc", "m2-hl", "m2-num3", "m2-gavel-wrap", "captions"],
       "transitionIn": "hard-cut",
       "implementationRefs": [{"engine": "hyperframes@0.10.15", "entry": "composition/compositions/sc01.html"}],
       "shots": [
@@ -45,9 +45,9 @@
               "name": "m2-851-lbl",
               "frame": 204,
               "anchor": {"token": 31, "edge": "start", "text": "Part"},
-              "labelText": "Part 851 重构",
+              "labelText": "851替代850",
               "contact": "dense",
-              "verify": [{"kind": "holdsFor", "selector": "#m2-851-lbl", "minSec": 1.3, "revealSec": 0.65, "untilCue": "m2-num5-extract"}]
+              "verify": [{"kind": "holdsFor", "selector": "#m2-851-lbl", "minSec": 1.3, "revealSec": 0.65, "untilCue": "m2-num3-extract"}]
             }
           ],
           "sfxCues": [
@@ -57,39 +57,39 @@
         },
         {
           "shotId": "S002",
-          "purpose": "AT-05 共享元素演进：文档先让位上缩，数字「5」从高亮区提取并位移落定为「5大技术红线」标题锚点",
+          "purpose": "AT-05 共享元素演进：文档缩小停泊右缘，精准锚定「三个」抽出数字「3」并位移落定左上角「方向1：技术扩围」",
           "visualMethod": "VM-evidence-to-number",
-          "displayText": "5 大技术红线",
+          "displayText": "3 大收紧方向",
           "startAnchor": {"token": 45, "edge": "start", "text": "具"},
           "startFrame": 299,
           "endFrameExclusive": 504,
           "scriptText": "具体来看，这次拟议新规有三个核心收紧方向必须警惕：第一，技术红线大幅扩围。",
           "cues": [
             {
-              "name": "m2-num5-extract",
+              "name": "m2-num3-extract",
               "frame": 370,
               "anchor": {"token": 56, "edge": "start", "text": "三"},
               "contact": "dense",
-              "verify": [{"kind": "appearsBy", "selector": "#m2-num5", "slackSec": 0.6}]
+              "verify": [{"kind": "appearsBy", "selector": "#m2-num3", "slackSec": 0.6}]
             },
             {
               "name": "m2-expand-lbl",
               "frame": 452,
               "anchor": {"token": 70, "edge": "start", "text": "技"},
-              "labelText": "技术红线扩围",
-              "verify": [{"kind": "holdsFor", "selector": "#m2-expand-lbl", "minSec": 1.2, "revealSec": 0.65, "untilCue": "m2-hpc"}]
+              "labelText": "方向1：技术扩围",
+              "verify": [{"kind": "holdsFor", "selector": "#m2-num3-title", "minSec": 1.2, "revealSec": 0.4, "untilCue": "m2-hpc"}]
             }
           ],
           "sfxCues": [
-            {"cue": "m2-num5-extract", "sound": "SFX-hit", "gainDb": -11},
+            {"cue": "m2-num3-extract", "sound": "SFX-hit", "gainDb": -11},
             {"cue": "m2-expand-lbl", "sound": "SFX-reveal", "gainDb": -13}
           ]
         },
         {
           "shotId": "S003",
-          "purpose": "保留顶部「5 大技术红线」标题锚点，钴蓝路径线逐项生长展开原有三类与新增三类技术",
+          "purpose": "保留「方向1：技术扩围」与右缘法规卡锚点，主干路径线按口播分段向下生长展开「原有 3 项＋新增 3 项」全部 6 项清单",
           "visualMethod": "VM-path-classification",
-          "displayText": "五大技术清单",
+          "displayText": "原有3+新增3",
           "startAnchor": {"token": 78, "edge": "start", "text": "在"},
           "startFrame": 504,
           "endFrameExclusive": 785,

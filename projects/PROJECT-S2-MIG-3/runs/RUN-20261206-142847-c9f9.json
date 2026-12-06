@@ -1,0 +1,203 @@
+{
+  "tool": "hf_check",
+  "status": "fail",
+  "runId": "RUN-20261206-142847-c9f9",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-3/checks/hf-check.json",
+    "projects/PROJECT-S2-MIG-3/checks/hf-check-steady.json",
+    "projects/PROJECT-S2-MIG-3/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#m3-ic-role @ 21.397s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#m3-s2 @ 12.733s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m3-s1 @ 12.849s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m3-s2 @ 12.849s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#m3-s1 @ 12.849s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#m3-s3 @ 21.332s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "content_overlap",
+      "severity": "warning",
+      "location": "#m3-ic-role @ 21.397s",
+      "message": "Two text blocks overlap and may render unreadable.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m3-s3 @ 21.467s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m3-s4 @ 30.267s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_below_floor",
+      "severity": "warning",
+      "location": "#m3-node-lp @ 16.375s",
+      "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"海外资金\" renders at 22 px for 5.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "fail",
+      "value": {
+        "errors": 1,
+        "warnings": 8,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 1,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.467,
+          4.067,
+          9.033,
+          10.533,
+          12.8,
+          16.333,
+          19.733,
+          21.433,
+          25.933,
+          28.2,
+          30.233,
+          34.6,
+          39.067,
+          42.967
+        ],
+        "checked": 70,
+        "passed": 70,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:9129f16831f1896e72678b2e7fdc1331054562060da7cc3247f443d86bff71d4",
+    "snapshots": 19,
+    "durationMs": 27669
+  },
+  "nextAction": "修复阻断项后重跑"
+}

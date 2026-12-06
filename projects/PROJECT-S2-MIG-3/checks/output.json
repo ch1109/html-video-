@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-141156-95f5",
+  "runId": "RUN-20261206-144609-6f78",
   "artifacts": [
     "projects/PROJECT-S2-MIG-3/checks/output.json"
   ],
@@ -78,16 +78,16 @@
     {
       "name": "first-frame",
       "state": "pass",
-      "value": 0.9967,
+      "value": 0.9966,
       "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
     },
     {
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 407,
+        "startFrame": 401,
         "endFrame": 469,
-        "sec": 2.1
+        "sec": 2.3
       },
       "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
     },
@@ -99,9 +99,9 @@
     }
   ],
   "metrics": {
-    "sha256": "21c1e8a0b1c703521ec815d6172d2dd2d6aa412245126090d4292caa69c6110a",
+    "sha256": "f02bd4f86659847b16381ef017263f16458e4df3346a8d3c348f265876ae321f",
     "frames": 1290,
-    "durationMs": 3642
+    "durationMs": 3806
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

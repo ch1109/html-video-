@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "pass",
-  "runId": "RUN-20261206-140739-5728",
+  "runId": "RUN-20261206-143910-057d",
   "artifacts": [
     "projects/PROJECT-S2-EVOLVE/checks/output.json"
   ],
@@ -85,9 +85,9 @@
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 793,
+        "startFrame": 792,
         "endFrame": 847,
-        "sec": 1.833
+        "sec": 1.867
       },
       "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
     },
@@ -99,9 +99,9 @@
     }
   ],
   "metrics": {
-    "sha256": "ed43fe22cd14393803413ea3b4db30ac94770d6389520dd48759311789ed6c8f",
+    "sha256": "ec29a1492ed5e88c7d1349b311042d9f0278fd727fdd6bfaa257d0a460642190",
     "frames": 1290,
-    "durationMs": 4071
+    "durationMs": 3750
   },
   "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
 }

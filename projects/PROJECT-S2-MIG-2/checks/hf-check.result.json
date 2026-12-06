@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-135008-829d",
+  "runId": "RUN-20261206-143636-3b4b",
   "artifacts": [
     "projects/PROJECT-S2-MIG-2/checks/hf-check.json",
     "projects/PROJECT-S2-MIG-2/checks/hf-check-steady.json",
@@ -9,17 +9,9 @@
   ],
   "issues": [
     {
-      "code": "duplicate_media_discovery_risk",
-      "severity": "warning",
-      "location": "[data-composition-id] @ 0s",
-      "message": "Detected 2 matching img entries with the same source/start/duration.",
-      "retryable": false,
-      "section": "lint"
-    },
-    {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#m2-s13 @ 26.167s",
+      "location": "#m2-gavel-wrap @ 0s",
       "message": "Element extends outside a clipping layout container.",
       "retryable": false,
       "section": "layout"
@@ -27,8 +19,72 @@
     {
       "code": "container_overflow",
       "severity": "warning",
-      "location": "#m2-s4 @ 26.167s",
+      "location": "#m2-doc-lines @ 0s",
       "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m2-s13 @ 26.117s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m2-s4 @ 26.117s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#m2-num3-title @ 26.117s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#m2-grp-old > div:nth-of-type(2) @ 26.117s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#m2-item-hyp @ 26.117s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#m2-doc-tag @ 26.167s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#m2-doc-h @ 26.167s",
+      "message": "Text extends outside the composition canvas.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "warning",
+      "location": "#m2-doc-old @ 26.167s",
+      "message": "Text extends outside the composition canvas.",
       "retryable": false,
       "section": "layout"
     },
@@ -39,6 +95,14 @@
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
+    },
+    {
+      "code": "text_below_floor",
+      "severity": "warning",
+      "location": "#m2-doc-tag @ 12.471s",
+      "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"OISP 拟议规则示意\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+      "retryable": false,
+      "section": "craft"
     }
   ],
   "checks": [
@@ -47,7 +111,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null
@@ -67,7 +131,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 3,
+        "warnings": 11,
         "escalated": 0
       },
       "detail": null
@@ -97,7 +161,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 0,
+        "warnings": 1,
         "escalated": 0
       },
       "detail": null
@@ -132,8 +196,8 @@
           33.1,
           36.133
         ],
-        "checked": 61,
-        "passed": 61,
+        "checked": 76,
+        "passed": 76,
         "warnings": 0,
         "errors": 0
       },
@@ -147,9 +211,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:f88e9dfc67597db36295339b37725d48ed913e6ff421337905435d33987748fb",
+    "fingerprint": "sha256:d4e285401f58ede61a5130f92108e0224a8b2e8ddffebc5049e900335d625d76",
     "snapshots": 19,
-    "durationMs": 25880
+    "durationMs": 27839
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

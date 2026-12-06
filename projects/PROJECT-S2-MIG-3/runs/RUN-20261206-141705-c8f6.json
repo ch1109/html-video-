@@ -1,0 +1,16 @@
+{
+  "tool": "review_packet",
+  "status": "pass",
+  "runId": "RUN-20261206-141705-c8f6",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-3/checks/review-packet-v008"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v008",
+    "sha256": "21c1e8a0b1c703521ec815d6172d2dd2d6aa412245126090d4292caa69c6110a",
+    "durationMs": 28
+  },
+  "nextAction": "以干净上下文子代理只读该目录进行复核"
+}

@@ -5,14 +5,14 @@
       "projectId": "PROJECT-S2-MIG-3",
       "projectDir": "projects/PROJECT-S2-MIG-3",
       "creativeMode": "faithful",
-      "version": "v008",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/exports/v008.mp4",
-      "sha256": "21c1e8a0b1c703521ec815d6172d2dd2d6aa412245126090d4292caa69c6110a",
+      "version": "v011",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/exports/v011.mp4",
+      "sha256": "5ca2cb68ae6a2e5508701f5c6793db43a12152804c7209123b885ed392dccf30",
       "durationSec": 43.0,
       "staticRunSec": {
-        "startFrame": 407,
+        "startFrame": 401,
         "endFrame": 469,
-        "sec": 2.1
+        "sec": 2.3
       },
       "blankRunCount": 0,
       "loudnessLufs": {
@@ -28,14 +28,14 @@
       "projectId": "PROJECT-S2-EVOLVE",
       "projectDir": "projects/PROJECT-S2-EVOLVE",
       "creativeMode": "evolve",
-      "version": "v003",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/exports/v003.mp4",
-      "sha256": "ed43fe22cd14393803413ea3b4db30ac94770d6389520dd48759311789ed6c8f",
+      "version": "v005",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/exports/v005.mp4",
+      "sha256": "ec29a1492ed5e88c7d1349b311042d9f0278fd727fdd6bfaa257d0a460642190",
       "durationSec": 43.0,
       "staticRunSec": {
-        "startFrame": 793,
+        "startFrame": 792,
         "endFrame": 847,
-        "sec": 1.833
+        "sec": 1.867
       },
       "blankRunCount": 0,
       "loudnessLufs": {
@@ -52,12 +52,12 @@
     "a": {
       "windows": 31,
       "windowsPerSec": 0.721,
-      "holdMedianSec": 1.33,
+      "holdMedianSec": 1.3,
       "holdLongestSec": 2.4
     },
     "b": {
-      "windows": 28,
-      "windowsPerSec": 0.651,
+      "windows": 27,
+      "windowsPerSec": 0.628,
       "holdMedianSec": 1.25,
       "holdLongestSec": 2.4
     }
@@ -95,8 +95,8 @@
         "b": 2.7,
         "deltaFrames": 0,
         "aWhat": [
-          "disappear r2c1,r2c2",
-          "change r1c1,r1c2,r3c1,r3c2"
+          "appear r2c1,r2c2",
+          "change r1c2,r3c1,r3c2"
         ],
         "bWhat": [
           "appear r2c1,r2c2",
@@ -145,9 +145,9 @@
         ]
       },
       {
-        "a": 7.366,
-        "b": 7.666,
-        "deltaFrames": 9,
+        "a": 7.333,
+        "b": 7.7,
+        "deltaFrames": 11,
         "aWhat": [
           "change r1c2",
           "appear r2c1,r2c2",
@@ -159,60 +159,49 @@
         ]
       },
       {
-        "a": 9.166,
-        "b": 9.066,
-        "deltaFrames": -3,
-        "aWhat": [
-          "change r1c2"
-        ],
-        "bWhat": [
-          "change r0c1,r0c2,r1c1,r1c2,r2c1,r2c2",
-          "appear r1c3",
-          "appear r1c0"
-        ]
-      },
-      {
         "a": 10.5,
         "b": 10.5,
         "deltaFrames": 0,
         "aWhat": [
-          "appear r2c0,r2c1,r2c2,r2c3",
-          "change r2c2,r2c3,r3c1,r3c2,r3c3"
+          "appear r2c0,r2c1,r2c2",
+          "disappear r2c2",
+          "change r2c1,r2c3,r3c1,r3c2,r3c3"
         ],
         "bWhat": [
-          "appear r2c0,r2c1,r2c2,r2c3",
-          "change r2c2,r2c3,r3c1,r3c2,r3c3"
+          "appear r2c0,r2c1,r2c2",
+          "disappear r2c2",
+          "change r2c1,r2c3,r3c1,r3c2,r3c3"
         ]
       },
       {
-        "a": 12.466,
-        "b": 12.466,
+        "a": 12.4,
+        "b": 12.4,
         "deltaFrames": 0,
         "aWhat": [
-          "disappear r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3",
-          "change r2c3,r3c0,r3c1,r3c2,r3c3"
+          "disappear r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2",
+          "change r0c3,r2c3",
+          "change r0c3",
+          "change r2c2,r2c3,r3c1,r3c2,r3c3"
         ],
         "bWhat": [
-          "disappear r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3",
-          "change r0c0,r0c1,r0c2,r0c3,r2c3,r3c0,r3c1,r3c2,r3c3",
+          "disappear r1c1,r1c2,r2c0,r2c1,r2c2",
+          "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c3,r2c2,r2c3,r3c1,r3c2,r3c3",
           "appear r2c2",
           "change r2c1,r3c1,r3c2",
           "change r0c1"
         ]
       },
       {
-        "a": 15.6,
-        "b": 15.533,
-        "deltaFrames": -2,
+        "a": 15.1,
+        "b": 15.1,
+        "deltaFrames": 0,
         "aWhat": [
-          "change r1c0",
-          "appear r0c0,r1c1,r1c2,r1c3",
-          "change r0c1,r0c2,r0c3,r1c0",
-          "appear r1c1,r2c0,r2c1",
-          "change r2c2",
-          "change r2c2"
+          "appear r2c1,r2c2",
+          "change r2c0,r2c3,r3c0,r3c1,r3c2"
         ],
         "bWhat": [
+          "appear r2c1,r2c2",
+          "change r2c0,r2c3,r3c0,r3c1,r3c2",
           "appear r1c1",
           "change r1c2"
         ]
@@ -231,17 +220,19 @@
         ]
       },
       {
-        "a": 21.1,
+        "a": 21.033,
         "b": 21.1,
-        "deltaFrames": 0,
+        "deltaFrames": 2,
         "aWhat": [
-          "appear r0c0,r0c1,r1c2,r2c0,r2c1",
-          "change r0c0,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r3c0,r3c1,r3c2",
+          "change r0c2,r1c0,r1c1,r1c2,r1c3,r2c2,r3c1,r3c2",
+          "disappear r2c0,r2c1",
+          "appear r0c3",
+          "appear r0c0,r0c1",
           "change r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2"
         ],
         "bWhat": [
           "disappear r2c0,r2c1,r2c2",
-          "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r3c0,r3c1,r3c2",
+          "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r3c1,r3c2",
           "change r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2"
         ]
       },
@@ -254,7 +245,7 @@
           "change r2c0,r2c3,r3c0,r3c1,r3c2"
         ],
         "bWhat": [
-          "appear r2c1,r2c2",
+          "disappear r2c1,r2c2",
           "change r2c0,r2c3,r3c0,r3c1,r3c2"
         ]
       },
@@ -269,8 +260,8 @@
         "bWhat": [
           "disappear r2c1",
           "change r2c2,r3c1,r3c2",
-          "change r0c2",
-          "appear r1c1,r1c2"
+          "change r0c1",
+          "disappear r1c1"
         ]
       },
       {
@@ -296,24 +287,24 @@
         ],
         "bWhat": [
           "appear r2c0,r2c1,r2c2",
-          "change r1c3,r2c1,r3c1,r3c2"
+          "change r1c2,r1c3,r2c1,r3c1,r3c2"
         ]
       },
       {
         "a": 29.9,
-        "b": 29.9,
-        "deltaFrames": 0,
+        "b": 29.866,
+        "deltaFrames": -1,
         "aWhat": [
-          "disappear r0c3,r1c2,r2c0,r2c1,r2c2,r3c1,r3c2",
-          "change r0c0,r0c1,r0c2,r1c0,r1c1,r1c2,r1c3,r2c2,r3c0,r3c1,r3c3",
-          "change r2c1,r2c2,r3c1,r3c2"
+          "disappear r0c0",
+          "disappear r2c0,r2c1,r2c2",
+          "change r0c0,r0c1,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r3c1,r3c2",
+          "appear r0c2",
+          "change r2c1,r2c2,r3c1,r3c2",
+          "change r1c2,r1c3"
         ],
         "bWhat": [
-          "disappear r2c2",
-          "cut",
-          "change r3c0",
-          "change r0c0,r1c0",
-          "appear r3c1",
+          "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c2,r3c1,r3c2",
+          "disappear r2c0,r2c1,r2c2",
           "change r2c1,r2c2,r3c1,r3c2"
         ]
       },
@@ -328,38 +319,23 @@
         "bWhat": [
           "appear r2c1,r2c2",
           "change r3c1,r3c2",
-          "appear r1c2"
+          "disappear r0c2,r1c3",
+          "change r0c3,r1c2"
         ]
       },
       {
-        "a": 33.266,
-        "b": 33.666,
-        "deltaFrames": 12,
+        "a": 34.6,
+        "b": 35.066,
+        "deltaFrames": 14,
         "aWhat": [
-          "change r0c0,r0c1",
-          "appear r2c1,r2c2",
-          "change r3c1,r3c2"
-        ],
-        "bWhat": [
-          "appear r2c1,r2c2",
-          "change r3c1,r3c2",
-          "change r1c2",
           "appear r1c0,r1c1,r2c0,r2c1",
-          "change r1c2"
-        ]
-      },
-      {
-        "a": 36.533,
-        "b": 36.5,
-        "deltaFrames": -1,
-        "aWhat": [
-          "change r1c2,r3c1,r3c2",
-          "disappear r2c1,r2c2"
+          "disappear r2c1",
+          "change r2c2,r3c1,r3c2"
         ],
         "bWhat": [
           "change r1c2",
-          "appear r2c1,r2c2",
-          "change r3c1,r3c2"
+          "disappear r2c1",
+          "change r2c2,r3c1,r3c2"
         ]
       },
       {
@@ -378,12 +354,14 @@
         "b": 39.033,
         "deltaFrames": 0,
         "aWhat": [
-          "change r2c1,r2c2,r3c1,r3c2",
-          "appear r2c0,r2c1,r2c2,r2c3"
+          "disappear r2c2",
+          "change r2c1,r3c1,r3c2",
+          "appear r2c0,r2c1,r2c2"
         ],
         "bWhat": [
-          "change r2c1,r2c2,r3c1,r3c2",
-          "appear r2c0,r2c1,r2c2,r2c3"
+          "disappear r2c2",
+          "change r2c1,r3c1,r3c2",
+          "appear r2c0,r2c1,r2c2"
         ]
       },
       {
@@ -395,27 +373,29 @@
           "change r3c1,r3c2"
         ],
         "bWhat": [
-          "change r2c1,r2c2,r3c1,r3c2",
-          "change r1c2,r2c0,r2c1,r2c2,r2c3",
-          "change r2c0,r2c1,r2c2,r2c3",
+          "change r0c2,r1c2,r1c3,r2c0,r2c1,r2c2,r3c1,r3c2",
+          "change r2c0,r2c1,r2c2",
           "change r2c1,r2c2,r3c1,r3c2"
         ]
       }
     ],
     "unpairedA": [
+      9.166,
       13.3,
-      15.1,
+      15.6,
       17.4,
-      22.966,
-      31.1,
-      34.6,
+      18.4,
+      19.0,
+      33.066,
+      37.0,
       41.733
     ],
     "unpairedB": [
       4.766,
-      14.566,
+      14.466,
       16.333,
-      35.3
+      33.666,
+      36.0
     ],
     "continuousA": [],
     "continuousB": []
@@ -426,25 +406,25 @@
     "end": 43,
     "reference": {
       "frames": 86,
-      "luma": 180.4,
-      "contrast": 40.8,
-      "saturation": 0.087,
-      "bw_share": 0.44,
-      "warmth": -17.2
+      "luma": 181.4,
+      "contrast": 39.3,
+      "saturation": 0.079,
+      "bw_share": 0.17,
+      "warmth": -15.5
     },
     "other": {
       "frames": 86,
-      "luma": 181.2,
-      "contrast": 42.6,
-      "saturation": 0.086,
-      "bw_share": 0.23,
-      "warmth": -16.8
+      "luma": 182,
+      "contrast": 40.5,
+      "saturation": 0.081,
+      "bw_share": 0.2,
+      "warmth": -15.7
     },
     "luma_ratio": 1,
-    "contrast_ratio": 1.04,
-    "saturation_ratio": 0.99,
-    "bw_share_diff": -0.21,
-    "warmth_diff": 0.4,
+    "contrast_ratio": 1.03,
+    "saturation_ratio": 1.03,
+    "bw_share_diff": 0.03,
+    "warmth_diff": -0.2,
     "same_look": true
   },
   "local": {

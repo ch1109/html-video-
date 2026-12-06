@@ -54,13 +54,13 @@ window.TIMING = Object.freeze({
       "minSec": 1.2
     },
     {
-      "cue": "m1-hk-tier1",
+      "cue": "m1-hk-in",
       "shotId": "S002",
       "selector": "#m1-hk-lbl",
-      "startFrame": 345,
+      "startFrame": 238,
       "untilFrame": 468,
       "revealSec": 0.65,
-      "holdSec": 3.45,
+      "holdSec": 7.017,
       "minSec": 1.5
     },
     {

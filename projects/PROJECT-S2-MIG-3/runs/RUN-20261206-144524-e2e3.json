@@ -1,0 +1,20 @@
+{
+  "tool": "render",
+  "status": "blocked",
+  "runId": "RUN-20261206-144524-e2e3",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "STATE_NOT_CHECKED",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S2-MIG-3",
+      "message": "当前状态 revising，须先通过 checked 门禁",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "修复后重跑 compile_tokens lint 与 hf_check，再推进到 checked"
+}

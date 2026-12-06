@@ -1,21 +1,13 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-141113-8dd8",
+  "runId": "RUN-20261206-144443-1384",
   "artifacts": [
     "projects/PROJECT-S2-MIG-3/checks/hf-check.json",
     "projects/PROJECT-S2-MIG-3/checks/hf-check-steady.json",
     "projects/PROJECT-S2-MIG-3/checks/hf-check.result.json"
   ],
   "issues": [
-    {
-      "code": "duplicate_media_discovery_risk",
-      "severity": "warning",
-      "location": "[data-composition-id] @ 0s",
-      "message": "Detected 2 matching img entries with the same source/start/duration.",
-      "retryable": false,
-      "section": "lint"
-    },
     {
       "code": "escaped_container",
       "severity": "warning",
@@ -71,6 +63,14 @@
       "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
       "retryable": false,
       "section": "layout"
+    },
+    {
+      "code": "text_below_floor",
+      "severity": "warning",
+      "location": "#m3-node-lp @ 16.375s",
+      "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"海外资金\" renders at 22 px for 4.88 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+      "retryable": false,
+      "section": "craft"
     }
   ],
   "checks": [
@@ -79,7 +79,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null
@@ -129,7 +129,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 0,
+        "warnings": 1,
         "escalated": 0
       },
       "detail": null
@@ -164,8 +164,8 @@
           39.067,
           42.967
         ],
-        "checked": 44,
-        "passed": 44,
+        "checked": 70,
+        "passed": 70,
         "warnings": 0,
         "errors": 0
       },
@@ -179,9 +179,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:0d3e3c2254fe126a5e5ab8d0cdd30b0892dfa869a9460369466de216f267cb0c",
+    "fingerprint": "sha256:279ec7939d06f5cc819974bc2fc710f97d9f531087b4fda4eb0a570388f9fc38",
     "snapshots": 19,
-    "durationMs": 26686
+    "durationMs": 28553
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

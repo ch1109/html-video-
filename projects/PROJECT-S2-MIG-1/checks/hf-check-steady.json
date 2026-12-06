@@ -6,26 +6,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -181,9 +164,9 @@
           "message": "Text extends outside its nearest visual/container box.",
           "rect": {
             "left": 977.4,
-            "top": 1047.52,
+            "top": 1009.52,
             "right": 1161.44,
-            "bottom": 1085.8,
+            "bottom": 1047.8,
             "width": 184.04,
             "height": 38.28
           },
@@ -205,7 +188,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": 977.4,
-            "y": 1047.52,
+            "y": 1009.52,
             "width": 184.04,
             "height": 38.28
           },
@@ -225,9 +208,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": 977.4,
-            "top": 1036,
+            "top": 998,
             "right": 1161.44,
-            "bottom": 1094,
+            "bottom": 1056,
             "width": 184.04,
             "height": 58
           },
@@ -249,7 +232,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": 977.4,
-            "y": 1036,
+            "y": 998,
             "width": 184.04,
             "height": 58
           },
@@ -269,9 +252,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": 1377.63,
-            "top": 1036,
+            "top": 998,
             "right": 1548.76,
-            "bottom": 1094,
+            "bottom": 1056,
             "width": 171.13,
             "height": 58
           },
@@ -293,7 +276,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": 1377.63,
-            "y": 1036,
+            "y": 998,
             "width": 171.13,
             "height": 58
           },
@@ -462,11 +445,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/21f40ee6-d4c0-4d8c-a4d4-fe2920a41614/frame-00-at-0.8s.png",
-        ".hyperframes/artifacts/snapshots/21f40ee6-d4c0-4d8c-a4d4-fe2920a41614/frame-01-at-2.0s.png",
-        ".hyperframes/artifacts/snapshots/21f40ee6-d4c0-4d8c-a4d4-fe2920a41614/frame-02-at-5.8s.png",
-        ".hyperframes/artifacts/snapshots/21f40ee6-d4c0-4d8c-a4d4-fe2920a41614/frame-03-at-7.9s.png",
-        ".hyperframes/artifacts/snapshots/21f40ee6-d4c0-4d8c-a4d4-fe2920a41614/frame-04-at-11.5s.png"
+        ".hyperframes/artifacts/snapshots/2f03b70b-9ff0-4a19-ba28-2618066ab89e/frame-00-at-0.8s.png",
+        ".hyperframes/artifacts/snapshots/2f03b70b-9ff0-4a19-ba28-2618066ab89e/frame-01-at-2.0s.png",
+        ".hyperframes/artifacts/snapshots/2f03b70b-9ff0-4a19-ba28-2618066ab89e/frame-02-at-5.8s.png",
+        ".hyperframes/artifacts/snapshots/2f03b70b-9ff0-4a19-ba28-2618066ab89e/frame-03-at-7.9s.png",
+        ".hyperframes/artifacts/snapshots/2f03b70b-9ff0-4a19-ba28-2618066ab89e/frame-04-at-11.5s.png"
       ],
       "times": [
         0.833,
@@ -478,9 +461,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "5360a36d-66eb-495f-af16-b703a372f127",
-      "revision": "25d58eb8-8e5a-4f59-93ea-15e220b20f0d",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/.hyperframes/artifacts/checks/5360a36d-66eb-495f-af16-b703a372f127.json",
+      "id": "e7884e4f-1790-41f2-bf79-04c438911601",
+      "revision": "23b290fe-cae5-4d98-bdae-a0c1ccf71405",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/.hyperframes/artifacts/checks/e7884e4f-1790-41f2-bf79-04c438911601.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -497,26 +480,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -575,8 +541,8 @@
         20.233,
         22.533
       ],
-      "checked": 44,
-      "passed": 44
+      "checked": 45,
+      "passed": 45
     },
     "craft": {
       "ok": true,
@@ -602,11 +568,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/f387c07a-1aa8-4788-8a9a-072e7340cc50/frame-00-at-13.2s.png",
-        ".hyperframes/artifacts/snapshots/f387c07a-1aa8-4788-8a9a-072e7340cc50/frame-01-at-15.6s.png",
-        ".hyperframes/artifacts/snapshots/f387c07a-1aa8-4788-8a9a-072e7340cc50/frame-02-at-18.4s.png",
-        ".hyperframes/artifacts/snapshots/f387c07a-1aa8-4788-8a9a-072e7340cc50/frame-03-at-20.2s.png",
-        ".hyperframes/artifacts/snapshots/f387c07a-1aa8-4788-8a9a-072e7340cc50/frame-04-at-22.5s.png"
+        ".hyperframes/artifacts/snapshots/6962446a-3a40-4943-84c9-50c6d1128719/frame-00-at-13.2s.png",
+        ".hyperframes/artifacts/snapshots/6962446a-3a40-4943-84c9-50c6d1128719/frame-01-at-15.6s.png",
+        ".hyperframes/artifacts/snapshots/6962446a-3a40-4943-84c9-50c6d1128719/frame-02-at-18.4s.png",
+        ".hyperframes/artifacts/snapshots/6962446a-3a40-4943-84c9-50c6d1128719/frame-03-at-20.2s.png",
+        ".hyperframes/artifacts/snapshots/6962446a-3a40-4943-84c9-50c6d1128719/frame-04-at-22.5s.png"
       ],
       "times": [
         13.167,
@@ -618,9 +584,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "7cfecbb6-d98d-41d3-b7ee-f3b51a9f1ea1",
-      "revision": "25d58eb8-8e5a-4f59-93ea-15e220b20f0d",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/.hyperframes/artifacts/checks/7cfecbb6-d98d-41d3-b7ee-f3b51a9f1ea1.json",
+      "id": "f281b5a2-52f1-4a43-9006-9186e7359f15",
+      "revision": "23b290fe-cae5-4d98-bdae-a0c1ccf71405",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/.hyperframes/artifacts/checks/f281b5a2-52f1-4a43-9006-9186e7359f15.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -637,26 +603,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -713,8 +662,8 @@
         33.533,
         42.467
       ],
-      "checked": 49,
-      "passed": 49
+      "checked": 55,
+      "passed": 55
     },
     "craft": {
       "ok": true,
@@ -740,10 +689,10 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/6a9bfcce-a35a-4355-8b6c-ca2a5a464a74/frame-00-at-27.2s.png",
-        ".hyperframes/artifacts/snapshots/6a9bfcce-a35a-4355-8b6c-ca2a5a464a74/frame-01-at-31.0s.png",
-        ".hyperframes/artifacts/snapshots/6a9bfcce-a35a-4355-8b6c-ca2a5a464a74/frame-02-at-33.5s.png",
-        ".hyperframes/artifacts/snapshots/6a9bfcce-a35a-4355-8b6c-ca2a5a464a74/frame-03-at-42.5s.png"
+        ".hyperframes/artifacts/snapshots/9f323849-5777-489d-9af0-60cc1dabc0dc/frame-00-at-27.2s.png",
+        ".hyperframes/artifacts/snapshots/9f323849-5777-489d-9af0-60cc1dabc0dc/frame-01-at-31.0s.png",
+        ".hyperframes/artifacts/snapshots/9f323849-5777-489d-9af0-60cc1dabc0dc/frame-02-at-33.5s.png",
+        ".hyperframes/artifacts/snapshots/9f323849-5777-489d-9af0-60cc1dabc0dc/frame-03-at-42.5s.png"
       ],
       "times": [
         27.167,
@@ -754,9 +703,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "02bbb5b7-edf4-4336-8d42-a7a0e758725b",
-      "revision": "25d58eb8-8e5a-4f59-93ea-15e220b20f0d",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/.hyperframes/artifacts/checks/02bbb5b7-edf4-4336-8d42-a7a0e758725b.json",
+      "id": "b22c8a66-a3a9-411b-a386-003870b83a7c",
+      "revision": "23b290fe-cae5-4d98-bdae-a0c1ccf71405",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-1/composition/.hyperframes/artifacts/checks/b22c8a66-a3a9-411b-a386-003870b83a7c.json",
       "attribution": "recorded-revision"
     },
     "_meta": {

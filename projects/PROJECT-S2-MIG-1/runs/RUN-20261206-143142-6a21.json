@@ -1,0 +1,155 @@
+{
+  "tool": "hf_check",
+  "status": "pass",
+  "runId": "RUN-20261206-143142-6a21",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-1/checks/hf-check.json",
+    "projects/PROJECT-S2-MIG-1/checks/hf-check-steady.json",
+    "projects/PROJECT-S2-MIG-1/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m1-s1 @ 7.949s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m1-s2 @ 7.949s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#m1-s1 @ 7.949s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m1-hk-col > div:nth-of-type(3) @ 9.8s",
+      "message": "Nowrap text is wider than its container.",
+      "retryable": false,
+      "section": "layout"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 4,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "pass",
+      "value": {
+        "sampleTimes": [
+          0.833,
+          1.967,
+          5.8,
+          7.9,
+          11.467,
+          13.167,
+          15.567,
+          18.367,
+          20.233,
+          22.533,
+          27.167,
+          31,
+          33.533,
+          42.467
+        ],
+        "checked": 115,
+        "passed": 115,
+        "warnings": 0,
+        "errors": 0
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:d4d1e185a1f3f6fdefa0ef051af5a247e1ceb0b05d5cd9836139bb8fadaf2177",
+    "snapshots": 19,
+    "durationMs": 28650
+  },
+  "nextAction": "查看 checks/snapshots 关键帧后渲染"
+}

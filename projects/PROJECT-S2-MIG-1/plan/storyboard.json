@@ -69,15 +69,18 @@
               "name": "m1-hk-in",
               "frame": 238,
               "anchor": {"token": 38, "edge": "start", "text": "香"},
+              "labelText": "香港两级税制",
               "contact": "dense",
-              "verify": [{"kind": "appearsBy", "selector": "#m1-axis", "slackSec": 0.6}]
+              "verify": [
+                {"kind": "appearsBy", "selector": "#m1-axis", "slackSec": 0.6},
+                {"kind": "holdsFor", "selector": "#m1-hk-lbl", "minSec": 1.5, "revealSec": 0.65, "untilCue": "m1-sg-in"}
+              ]
             },
             {
               "name": "m1-hk-tier1",
               "frame": 345,
               "anchor": {"token": 57, "edge": "start", "text": "八"},
-              "labelText": "香港两级税制",
-              "verify": [{"kind": "holdsFor", "selector": "#m1-hk-lbl", "minSec": 1.5, "revealSec": 0.65, "untilCue": "m1-sg-in"}]
+              "verify": [{"kind": "appearsBy", "selector": "#m1-hk-bar1", "slackSec": 0.6}]
             },
             {
               "name": "m1-hk-tier2",
@@ -146,7 +149,7 @@
               "name": "m1-db-nine",
               "frame": 816,
               "anchor": {"token": 137, "edge": "start", "text": "百"},
-              "labelText": "超37.5万征9%",
+              "labelText": "37.5万起征9%",
               "verify": [{"kind": "holdsFor", "selector": "#m1-db-lbl", "minSec": 1.5, "revealSec": 0.65, "untilCue": "m1-sum-in"}]
             },
             {

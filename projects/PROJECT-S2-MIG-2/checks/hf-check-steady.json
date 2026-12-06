@@ -6,26 +6,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -38,9 +21,104 @@
     "layout": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 2,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 0.867,
+          "selector": "#m2-gavel-wrap",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 240,
+            "top": 1525,
+            "right": 840,
+            "bottom": 1940,
+            "width": 600,
+            "height": 415
+          },
+          "containerSelector": "#m2-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "bottom": 20
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 240,
+            "y": 1525,
+            "width": 600,
+            "height": 415
+          },
+          "firstSeen": 0.867,
+          "lastSeen": 15.033,
+          "occurrences": 5,
+          "heldMs": 0,
+          "times": [
+            0.867,
+            4.933,
+            6.767,
+            12.3,
+            15.033
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 0.867,
+          "selector": "#m2-doc-lines",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 158,
+            "top": 874.77,
+            "right": 922,
+            "bottom": 916.77,
+            "width": 764,
+            "height": 42
+          },
+          "containerSelector": "#m2-doc",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 110,
+            "top": 245,
+            "right": 970,
+            "bottom": 885,
+            "width": 860,
+            "height": 640
+          },
+          "overflow": {
+            "bottom": 31.77
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 158,
+            "y": 874.77,
+            "width": 764,
+            "height": 42
+          },
+          "firstSeen": 0.867,
+          "lastSeen": 15.033,
+          "occurrences": 5,
+          "heldMs": 0,
+          "times": [
+            0.867,
+            4.933,
+            6.767,
+            12.3,
+            15.033
+          ]
+        }
+      ],
       "duration": 36.166,
       "samples": [
         0.867,
@@ -52,7 +130,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 0,
+      "totalIssueCount": 2,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -90,9 +168,57 @@
     "craft": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 1,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "text_below_floor",
+          "severity": "warning",
+          "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"OISP 拟议规则示意\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+          "text": "OISP 拟议规则示意",
+          "selector": "#m2-doc-tag",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 550.4,
+            "y": 246.1,
+            "width": 193.57,
+            "height": 32.29
+          },
+          "time": 12.471,
+          "times": [
+            12.471,
+            12.596,
+            12.72
+          ],
+          "fontPx": 10.4,
+          "floorPx": 28,
+          "seconds": 13.843,
+          "elements": [
+            {
+              "selector": "#m2-doc-tag",
+              "text": "OISP 拟议规则示意",
+              "fontPx": 10.4,
+              "time": 12.471,
+              "seconds": 13.843
+            },
+            {
+              "selector": "#m2-doc-h",
+              "text": "美国财政部对外投资安全审查计划",
+              "fontPx": 16.64,
+              "time": 12.596,
+              "seconds": 13.718
+            },
+            {
+              "selector": "#m2-doc-old",
+              "text": "现行 Part 850",
+              "fontPx": 22.36,
+              "time": 12.72,
+              "seconds": 13.594
+            }
+          ]
+        }
+      ],
       "enabled": true,
       "step": 0.125,
       "samples": 290
@@ -111,11 +237,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-00-at-0.9s.png",
-        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-01-at-4.9s.png",
-        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-02-at-6.8s.png",
-        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-03-at-12.3s.png",
-        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-04-at-15.0s.png"
+        ".hyperframes/artifacts/snapshots/fc7a4fff-e87f-42cc-9396-853510c88a52/frame-00-at-0.9s.png",
+        ".hyperframes/artifacts/snapshots/fc7a4fff-e87f-42cc-9396-853510c88a52/frame-01-at-4.9s.png",
+        ".hyperframes/artifacts/snapshots/fc7a4fff-e87f-42cc-9396-853510c88a52/frame-02-at-6.8s.png",
+        ".hyperframes/artifacts/snapshots/fc7a4fff-e87f-42cc-9396-853510c88a52/frame-03-at-12.3s.png",
+        ".hyperframes/artifacts/snapshots/fc7a4fff-e87f-42cc-9396-853510c88a52/frame-04-at-15.0s.png"
       ],
       "times": [
         0.867,
@@ -127,9 +253,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "5bd7242c-26b8-4c58-9138-943ed2d681b1",
-      "revision": "8de7de75-5bf8-4f33-a2f5-5d2f8612063b",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/5bd7242c-26b8-4c58-9138-943ed2d681b1.json",
+      "id": "cc52e691-84ed-48c3-8b13-477ae0349199",
+      "revision": "db005208-35c0-4ab9-ba3d-c80667aa1d7e",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/cc52e691-84ed-48c3-8b13-477ae0349199.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -146,26 +272,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -178,25 +287,119 @@
     "layout": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 2,
       "infoCount": 10,
       "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 17.667,
+          "selector": "#m2-gavel-wrap",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 240,
+            "top": 1525,
+            "right": 840,
+            "bottom": 1940,
+            "width": 600,
+            "height": 415
+          },
+          "containerSelector": "#m2-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "bottom": 20
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 240,
+            "y": 1525,
+            "width": 600,
+            "height": 415
+          },
+          "firstSeen": 17.667,
+          "lastSeen": 26.133,
+          "occurrences": 5,
+          "heldMs": 0,
+          "times": [
+            17.667,
+            20.667,
+            22.233,
+            24.767,
+            26.133
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 17.667,
+          "selector": "#m2-doc-lines",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 796.48,
+            "top": 368.74,
+            "right": 995.12,
+            "bottom": 379.66,
+            "width": 198.64,
+            "height": 10.92
+          },
+          "containerSelector": "#m2-doc",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 784,
+            "top": 205,
+            "right": 1007.6,
+            "bottom": 371.4,
+            "width": 223.6,
+            "height": 166.4
+          },
+          "overflow": {
+            "bottom": 8.26
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 796.48,
+            "y": 368.74,
+            "width": 198.64,
+            "height": 10.92
+          },
+          "firstSeen": 17.667,
+          "lastSeen": 26.133,
+          "occurrences": 5,
+          "heldMs": 0,
+          "times": [
+            17.667,
+            20.667,
+            22.233,
+            24.767,
+            26.133
+          ]
+        },
         {
           "code": "canvas_overflow",
           "severity": "info",
           "time": 26.133,
-          "selector": "#m2-num5",
+          "selector": "#m2-num3",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -365.15,
-            "top": 222,
-            "right": -287.2,
-            "bottom": 407,
+            "left": -386.15,
+            "top": 182,
+            "right": -308.2,
+            "bottom": 367,
             "width": 77.95,
             "height": 185
           },
           "containerSelector": "#main",
-          "text": "5",
+          "text": "3",
           "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
@@ -207,13 +410,13 @@
             "height": 1920
           },
           "overflow": {
-            "left": 365.15
+            "left": 386.15
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -365.15,
-            "y": 222,
+            "x": -386.15,
+            "y": 182,
             "width": 77.95,
             "height": 185
           },
@@ -229,18 +432,18 @@
           "code": "canvas_overflow",
           "severity": "info",
           "time": 26.133,
-          "selector": "#m2-num5-title",
+          "selector": "#m2-num3-title",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -205.17,
-            "top": 251.7,
-            "right": 396.83,
-            "bottom": 376.7,
-            "width": 602,
-            "height": 125
+            "left": -229.17,
+            "top": 228.8,
+            "right": 257.81,
+            "bottom": 320.8,
+            "width": 486.98,
+            "height": 92
           },
           "containerSelector": "#main",
-          "text": "大技术红线扩围",
+          "text": "方向1：技术扩围",
           "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
@@ -251,15 +454,15 @@
             "height": 1920
           },
           "overflow": {
-            "left": 205.17
+            "left": 229.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -205.17,
-            "y": 251.7,
-            "width": 602,
-            "height": 125
+            "x": -229.17,
+            "y": 228.8,
+            "width": 486.98,
+            "height": 92
           },
           "firstSeen": 26.133,
           "lastSeen": 26.133,
@@ -276,10 +479,10 @@
           "selector": "#m2-grp-old > div:nth-of-type(1)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -247.17,
-            "top": 487,
-            "right": -7.17,
-            "bottom": 545,
+            "left": -267.17,
+            "top": 425,
+            "right": -27.17,
+            "bottom": 483,
             "width": 240,
             "height": 58
           },
@@ -295,13 +498,13 @@
             "height": 1920
           },
           "overflow": {
-            "left": 247.17
+            "left": 267.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -247.17,
-            "y": 487,
+            "x": -267.17,
+            "y": 425,
             "width": 240,
             "height": 58
           },
@@ -320,15 +523,15 @@
           "selector": "#m2-grp-old > div:nth-of-type(2)",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -247.17,
-            "top": 579,
-            "right": 106.95,
-            "bottom": 637,
-            "width": 354.12,
+            "left": -267.17,
+            "top": 509,
+            "right": 12.83,
+            "bottom": 567,
+            "width": 280,
             "height": 58
           },
           "containerSelector": "#main",
-          "text": "原有：量子计算 / AI",
+          "text": "原有：量子计算",
           "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
@@ -339,14 +542,58 @@
             "height": 1920
           },
           "overflow": {
-            "left": 247.17
+            "left": 267.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -247.17,
-            "y": 579,
-            "width": 354.12,
+            "x": -267.17,
+            "y": 509,
+            "width": 280,
+            "height": 58
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-grp-old > div:nth-of-type(3)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -267.17,
+            "top": 593,
+            "right": -106.76,
+            "bottom": 651,
+            "width": 160.41,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "原有：AI",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 267.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -267.17,
+            "y": 593,
+            "width": 160.41,
             "height": 58
           },
           "firstSeen": 26.133,
@@ -364,10 +611,10 @@
           "selector": "#m2-item-hpc",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -247.17,
-            "top": 767,
-            "right": 2,
-            "bottom": 825,
+            "left": -267.17,
+            "top": 715,
+            "right": -18,
+            "bottom": 773,
             "width": 249.17,
             "height": 58
           },
@@ -383,13 +630,13 @@
             "height": 1920
           },
           "overflow": {
-            "left": 247.17
+            "left": 267.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -247.17,
-            "y": 767,
+            "x": -267.17,
+            "y": 715,
             "width": 249.17,
             "height": 58
           },
@@ -408,10 +655,10 @@
           "selector": "#m2-item-hyp",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -247.17,
-            "top": 872,
-            "right": 42,
-            "bottom": 930,
+            "left": -267.17,
+            "top": 815,
+            "right": 22,
+            "bottom": 873,
             "width": 289.17,
             "height": 58
           },
@@ -427,13 +674,13 @@
             "height": 1920
           },
           "overflow": {
-            "left": 247.17
+            "left": 267.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -247.17,
-            "y": 872,
+            "x": -267.17,
+            "y": 815,
             "width": 289.17,
             "height": 58
           },
@@ -452,15 +699,15 @@
           "selector": "#m2-item-bio",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -247.17,
-            "top": 977,
-            "right": 42,
-            "bottom": 1035,
-            "width": 289.17,
+            "left": -267.17,
+            "top": 915,
+            "right": -58,
+            "bottom": 973,
+            "width": 209.17,
             "height": 58
           },
           "containerSelector": "#main",
-          "text": "＋ 生物技术纳入",
+          "text": "＋ 生物技术",
           "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
@@ -471,59 +718,15 @@
             "height": 1920
           },
           "overflow": {
-            "left": 247.17
+            "left": 267.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -247.17,
-            "y": 977,
-            "width": 289.17,
+            "x": -267.17,
+            "y": 915,
+            "width": 209.17,
             "height": 58
-          },
-          "firstSeen": 26.133,
-          "lastSeen": 26.133,
-          "occurrences": 1,
-          "heldMs": 0,
-          "times": [
-            26.133
-          ]
-        },
-        {
-          "code": "canvas_overflow",
-          "severity": "info",
-          "time": 26.133,
-          "selector": "#m2-notify-box",
-          "message": "Text extends outside the composition canvas.",
-          "rect": {
-            "left": 751.83,
-            "top": 545,
-            "right": 1135.83,
-            "bottom": 707.39,
-            "width": 384,
-            "height": 162.39
-          },
-          "containerSelector": "#main",
-          "text": "取消「只需通报」缓冲带",
-          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-          "containerRect": {
-            "left": 0,
-            "top": 0,
-            "right": 1080,
-            "bottom": 1920,
-            "width": 1080,
-            "height": 1920
-          },
-          "overflow": {
-            "right": 55.83
-          },
-          "dataAttributes": {},
-          "sourceFile": "compositions/sc01.html",
-          "bbox": {
-            "x": 751.83,
-            "y": 545,
-            "width": 384,
-            "height": 162.39
           },
           "firstSeen": 26.133,
           "lastSeen": 26.133,
@@ -631,7 +834,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 10,
+      "totalIssueCount": 12,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -663,15 +866,63 @@
         24.767,
         26.133
       ],
-      "checked": 29,
-      "passed": 29
+      "checked": 45,
+      "passed": 45
     },
     "craft": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 1,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "text_below_floor",
+          "severity": "warning",
+          "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"OISP 拟议规则示意\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+          "text": "OISP 拟议规则示意",
+          "selector": "#m2-doc-tag",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 550.4,
+            "y": 246.1,
+            "width": 193.57,
+            "height": 32.29
+          },
+          "time": 12.471,
+          "times": [
+            12.471,
+            12.596,
+            12.72
+          ],
+          "fontPx": 10.4,
+          "floorPx": 28,
+          "seconds": 13.843,
+          "elements": [
+            {
+              "selector": "#m2-doc-tag",
+              "text": "OISP 拟议规则示意",
+              "fontPx": 10.4,
+              "time": 12.471,
+              "seconds": 13.843
+            },
+            {
+              "selector": "#m2-doc-h",
+              "text": "美国财政部对外投资安全审查计划",
+              "fontPx": 16.64,
+              "time": 12.596,
+              "seconds": 13.718
+            },
+            {
+              "selector": "#m2-doc-old",
+              "text": "现行 Part 850",
+              "fontPx": 22.36,
+              "time": 12.72,
+              "seconds": 13.594
+            }
+          ]
+        }
+      ],
       "enabled": true,
       "step": 0.125,
       "samples": 290
@@ -690,11 +941,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-00-at-17.7s.png",
-        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-01-at-20.7s.png",
-        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-02-at-22.2s.png",
-        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-03-at-24.8s.png",
-        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-04-at-26.1s.png"
+        ".hyperframes/artifacts/snapshots/3b7bd742-2301-4922-90af-7511b735f42f/frame-00-at-17.7s.png",
+        ".hyperframes/artifacts/snapshots/3b7bd742-2301-4922-90af-7511b735f42f/frame-01-at-20.7s.png",
+        ".hyperframes/artifacts/snapshots/3b7bd742-2301-4922-90af-7511b735f42f/frame-02-at-22.2s.png",
+        ".hyperframes/artifacts/snapshots/3b7bd742-2301-4922-90af-7511b735f42f/frame-03-at-24.8s.png",
+        ".hyperframes/artifacts/snapshots/3b7bd742-2301-4922-90af-7511b735f42f/frame-04-at-26.1s.png"
       ],
       "times": [
         17.667,
@@ -706,9 +957,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "5799921e-faad-4086-a29a-43e05c858650",
-      "revision": "8de7de75-5bf8-4f33-a2f5-5d2f8612063b",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/5799921e-faad-4086-a29a-43e05c858650.json",
+      "id": "63182bbd-0bc8-4220-a9f6-9eae7993b112",
+      "revision": "db005208-35c0-4ab9-ba3d-c80667aa1d7e",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/63182bbd-0bc8-4220-a9f6-9eae7993b112.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -725,26 +976,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -757,9 +991,56 @@
     "layout": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 1,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 28.667,
+          "selector": "#m2-gavel-wrap",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 240,
+            "top": 1525,
+            "right": 840,
+            "bottom": 1940,
+            "width": 600,
+            "height": 415
+          },
+          "containerSelector": "#m2-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "bottom": 20
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 240,
+            "y": 1525,
+            "width": 600,
+            "height": 415
+          },
+          "firstSeen": 28.667,
+          "lastSeen": 36.133,
+          "occurrences": 4,
+          "heldMs": 0,
+          "times": [
+            28.667,
+            30.833,
+            33.1,
+            36.133
+          ]
+        }
+      ],
       "duration": 36.166,
       "samples": [
         28.667,
@@ -770,7 +1051,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 0,
+      "totalIssueCount": 1,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -801,15 +1082,63 @@
         33.1,
         36.133
       ],
-      "checked": 11,
-      "passed": 11
+      "checked": 10,
+      "passed": 10
     },
     "craft": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 0,
+      "warningCount": 1,
       "infoCount": 0,
-      "findings": [],
+      "findings": [
+        {
+          "code": "text_below_floor",
+          "severity": "warning",
+          "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"OISP 拟议规则示意\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+          "text": "OISP 拟议规则示意",
+          "selector": "#m2-doc-tag",
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 550.4,
+            "y": 246.1,
+            "width": 193.57,
+            "height": 32.29
+          },
+          "time": 12.471,
+          "times": [
+            12.471,
+            12.596,
+            12.72
+          ],
+          "fontPx": 10.4,
+          "floorPx": 28,
+          "seconds": 13.843,
+          "elements": [
+            {
+              "selector": "#m2-doc-tag",
+              "text": "OISP 拟议规则示意",
+              "fontPx": 10.4,
+              "time": 12.471,
+              "seconds": 13.843
+            },
+            {
+              "selector": "#m2-doc-h",
+              "text": "美国财政部对外投资安全审查计划",
+              "fontPx": 16.64,
+              "time": 12.596,
+              "seconds": 13.718
+            },
+            {
+              "selector": "#m2-doc-old",
+              "text": "现行 Part 850",
+              "fontPx": 22.36,
+              "time": 12.72,
+              "seconds": 13.594
+            }
+          ]
+        }
+      ],
       "enabled": true,
       "step": 0.125,
       "samples": 290
@@ -828,10 +1157,10 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-00-at-28.7s.png",
-        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-01-at-30.8s.png",
-        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-02-at-33.1s.png",
-        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-03-at-36.1s.png"
+        ".hyperframes/artifacts/snapshots/cc47bf92-a64d-4242-9c8a-2d2ddf4b90a9/frame-00-at-28.7s.png",
+        ".hyperframes/artifacts/snapshots/cc47bf92-a64d-4242-9c8a-2d2ddf4b90a9/frame-01-at-30.8s.png",
+        ".hyperframes/artifacts/snapshots/cc47bf92-a64d-4242-9c8a-2d2ddf4b90a9/frame-02-at-33.1s.png",
+        ".hyperframes/artifacts/snapshots/cc47bf92-a64d-4242-9c8a-2d2ddf4b90a9/frame-03-at-36.1s.png"
       ],
       "times": [
         28.667,
@@ -842,9 +1171,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "53229f19-c5fd-4cc4-9075-3aa66c07cb79",
-      "revision": "8de7de75-5bf8-4f33-a2f5-5d2f8612063b",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/53229f19-c5fd-4cc4-9075-3aa66c07cb79.json",
+      "id": "030c76e1-dead-4585-941f-946c4548359c",
+      "revision": "db005208-35c0-4ab9-ba3d-c80667aa1d7e",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/030c76e1-dead-4585-941f-946c4548359c.json",
       "attribution": "recorded-revision"
     },
     "_meta": {

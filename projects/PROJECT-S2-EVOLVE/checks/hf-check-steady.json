@@ -6,26 +6,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -181,9 +164,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": 1308.98,
-            "top": 257,
+            "top": 252,
             "right": 1498.52,
-            "bottom": 382,
+            "bottom": 377,
             "width": 189.54,
             "height": 125
           },
@@ -205,7 +188,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": 1308.98,
-            "y": 257,
+            "y": 252,
             "width": 189.54,
             "height": 125
           },
@@ -225,9 +208,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": 1323.76,
-            "top": 375,
+            "top": 370,
             "right": 1483.76,
-            "bottom": 433,
+            "bottom": 428,
             "width": 160,
             "height": 58
           },
@@ -249,7 +232,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": 1323.76,
-            "y": 375,
+            "y": 370,
             "width": 160,
             "height": 58
           },
@@ -351,15 +334,15 @@
           "code": "panel_out_of_canvas",
           "severity": "info",
           "time": 12.8,
-          "selector": "#ev-impact-ring",
+          "selector": "div.ev-boot-slab",
           "message": "Painted panel extends outside the composition canvas.",
           "rect": {
-            "left": -425.33,
-            "top": 424.2,
-            "right": 166.27,
-            "bottom": 1015.8,
-            "width": 591.6,
-            "height": 591.6
+            "left": 672.76,
+            "top": 405,
+            "right": 1132.76,
+            "bottom": 493,
+            "width": 460,
+            "height": 88
           },
           "containerSelector": "#main",
           "text": "",
@@ -373,15 +356,15 @@
             "height": 1920
           },
           "overflow": {
-            "left": 425.33
+            "right": 52.76
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -425.33,
-            "y": 424.2,
-            "width": 591.6,
-            "height": 591.6
+            "x": 672.76,
+            "y": 405,
+            "width": 460,
+            "height": 88
           },
           "firstSeen": 12.8,
           "lastSeen": 12.8,
@@ -462,11 +445,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/d2c00491-a65d-4e59-8c16-e1bea7a1fec9/frame-00-at-0.5s.png",
-        ".hyperframes/artifacts/snapshots/d2c00491-a65d-4e59-8c16-e1bea7a1fec9/frame-01-at-4.1s.png",
-        ".hyperframes/artifacts/snapshots/d2c00491-a65d-4e59-8c16-e1bea7a1fec9/frame-02-at-9.0s.png",
-        ".hyperframes/artifacts/snapshots/d2c00491-a65d-4e59-8c16-e1bea7a1fec9/frame-03-at-10.5s.png",
-        ".hyperframes/artifacts/snapshots/d2c00491-a65d-4e59-8c16-e1bea7a1fec9/frame-04-at-12.8s.png"
+        ".hyperframes/artifacts/snapshots/649ad3b6-a21f-42ad-af22-84ec13079a09/frame-00-at-0.5s.png",
+        ".hyperframes/artifacts/snapshots/649ad3b6-a21f-42ad-af22-84ec13079a09/frame-01-at-4.1s.png",
+        ".hyperframes/artifacts/snapshots/649ad3b6-a21f-42ad-af22-84ec13079a09/frame-02-at-9.0s.png",
+        ".hyperframes/artifacts/snapshots/649ad3b6-a21f-42ad-af22-84ec13079a09/frame-03-at-10.5s.png",
+        ".hyperframes/artifacts/snapshots/649ad3b6-a21f-42ad-af22-84ec13079a09/frame-04-at-12.8s.png"
       ],
       "times": [
         0.467,
@@ -478,9 +461,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "d873c2f7-6b55-405f-9f76-eb993c506791",
-      "revision": "19daff53-0277-45b9-b522-6dbb47d5ef3a",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/.hyperframes/artifacts/checks/d873c2f7-6b55-405f-9f76-eb993c506791.json",
+      "id": "930fec7b-a5ce-4fa6-9817-d8e08d5ae550",
+      "revision": "b03c0493-a24d-4c01-bfd3-95b49fb25b58",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/.hyperframes/artifacts/checks/930fec7b-a5ce-4fa6-9817-d8e08d5ae550.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -497,26 +480,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -530,7 +496,7 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 10,
+      "infoCount": 12,
       "findings": [
         {
           "code": "canvas_overflow",
@@ -540,9 +506,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": -365.17,
-            "top": 260,
+            "top": 255,
             "right": 15.39,
-            "bottom": 318,
+            "bottom": 313,
             "width": 380.56,
             "height": 58
           },
@@ -564,7 +530,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": -365.17,
-            "y": 260,
+            "y": 255,
             "width": 380.56,
             "height": 58
           },
@@ -584,9 +550,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": -317.17,
-            "top": 425,
+            "top": 420,
             "right": -77.17,
-            "bottom": 483,
+            "bottom": 478,
             "width": 240,
             "height": 58
           },
@@ -608,7 +574,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": -317.17,
-            "y": 425,
+            "y": 420,
             "width": 240,
             "height": 58
           },
@@ -628,9 +594,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": -269.17,
-            "top": 590,
+            "top": 585,
             "right": 27.92,
-            "bottom": 648,
+            "bottom": 643,
             "width": 297.09,
             "height": 58
           },
@@ -652,7 +618,7 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": -269.17,
-            "y": 590,
+            "y": 585,
             "width": 297.09,
             "height": 58
           },
@@ -672,9 +638,9 @@
           "message": "Text extends outside the composition canvas.",
           "rect": {
             "left": -221.17,
-            "top": 761,
+            "top": 756,
             "right": 116.16,
-            "bottom": 819,
+            "bottom": 814,
             "width": 337.33,
             "height": 58
           },
@@ -696,8 +662,52 @@
           "sourceFile": "compositions/sc01.html",
           "bbox": {
             "x": -221.17,
-            "y": 761,
+            "y": 756,
             "width": 337.33,
+            "height": 58
+          },
+          "firstSeen": 21.433,
+          "lastSeen": 21.433,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            21.433
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 21.433,
+          "selector": "#ev-s3-anchor",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": 1402.5,
+            "top": 205,
+            "right": 1619.83,
+            "bottom": 263,
+            "width": 217.33,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "50% 穿透链",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 539.83
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 1402.5,
+            "y": 205,
+            "width": 217.33,
             "height": 58
           },
           "firstSeen": 21.433,
@@ -715,10 +725,10 @@
           "selector": "#ev-board-title",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1253.83,
-            "top": 340,
-            "right": 1573.83,
-            "bottom": 432,
+            "left": 1251.83,
+            "top": 320,
+            "right": 1571.83,
+            "bottom": 412,
             "width": 320,
             "height": 92
           },
@@ -734,13 +744,13 @@
             "height": 1920
           },
           "overflow": {
-            "right": 493.83
+            "right": 491.83
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1253.83,
-            "y": 340,
+            "x": 1251.83,
+            "y": 320,
             "width": 320,
             "height": 92
           },
@@ -759,10 +769,10 @@
           "selector": "#ev-seat-1",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1285.83,
-            "top": 469,
-            "right": 1539.72,
-            "bottom": 527,
+            "left": 1283.83,
+            "top": 448,
+            "right": 1537.72,
+            "bottom": 506,
             "width": 253.89,
             "height": 58
           },
@@ -778,13 +788,13 @@
             "height": 1920
           },
           "overflow": {
-            "right": 459.72
+            "right": 457.72
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1285.83,
-            "y": 469,
+            "x": 1283.83,
+            "y": 448,
             "width": 253.89,
             "height": 58
           },
@@ -803,10 +813,10 @@
           "selector": "#ev-seat-2",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1285.83,
-            "top": 567,
-            "right": 1541.11,
-            "bottom": 625,
+            "left": 1283.83,
+            "top": 550,
+            "right": 1539.11,
+            "bottom": 608,
             "width": 255.28,
             "height": 58
           },
@@ -822,13 +832,13 @@
             "height": 1920
           },
           "overflow": {
-            "right": 461.11
+            "right": 459.11
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1285.83,
-            "y": 567,
+            "x": 1283.83,
+            "y": 550,
             "width": 255.28,
             "height": 58
           },
@@ -847,10 +857,10 @@
           "selector": "#ev-seat-3",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": 1285.83,
-            "top": 665,
-            "right": 1540,
-            "bottom": 723,
+            "left": 1283.83,
+            "top": 652,
+            "right": 1538,
+            "bottom": 710,
             "width": 254.17,
             "height": 58
           },
@@ -866,13 +876,13 @@
             "height": 1920
           },
           "overflow": {
-            "right": 460
+            "right": 458
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 1285.83,
-            "y": 665,
+            "x": 1283.83,
+            "y": 652,
             "width": 254.17,
             "height": 58
           },
@@ -969,6 +979,50 @@
           "times": [
             21.433
           ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 21.433,
+          "selector": "div.ev-boot-slab",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": -357.17,
+            "top": 405,
+            "right": 102.83,
+            "bottom": 493,
+            "width": 460,
+            "height": 88
+          },
+          "containerSelector": "#main",
+          "text": "",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 357.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -357.17,
+            "y": 405,
+            "width": 460,
+            "height": 88
+          },
+          "firstSeen": 21.433,
+          "lastSeen": 21.433,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            21.433
+          ]
         }
       ],
       "duration": 43,
@@ -982,7 +1036,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 10,
+      "totalIssueCount": 12,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -1014,8 +1068,8 @@
         25.933,
         28.2
       ],
-      "checked": 44,
-      "passed": 44
+      "checked": 46,
+      "passed": 46
     },
     "craft": {
       "ok": true,
@@ -1041,11 +1095,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/4904f9f5-94f5-437a-846b-ced26b39dcd5/frame-00-at-16.3s.png",
-        ".hyperframes/artifacts/snapshots/4904f9f5-94f5-437a-846b-ced26b39dcd5/frame-01-at-19.7s.png",
-        ".hyperframes/artifacts/snapshots/4904f9f5-94f5-437a-846b-ced26b39dcd5/frame-02-at-21.4s.png",
-        ".hyperframes/artifacts/snapshots/4904f9f5-94f5-437a-846b-ced26b39dcd5/frame-03-at-25.9s.png",
-        ".hyperframes/artifacts/snapshots/4904f9f5-94f5-437a-846b-ced26b39dcd5/frame-04-at-28.2s.png"
+        ".hyperframes/artifacts/snapshots/d5d26aac-1af8-4dfa-b018-046162b4e659/frame-00-at-16.3s.png",
+        ".hyperframes/artifacts/snapshots/d5d26aac-1af8-4dfa-b018-046162b4e659/frame-01-at-19.7s.png",
+        ".hyperframes/artifacts/snapshots/d5d26aac-1af8-4dfa-b018-046162b4e659/frame-02-at-21.4s.png",
+        ".hyperframes/artifacts/snapshots/d5d26aac-1af8-4dfa-b018-046162b4e659/frame-03-at-25.9s.png",
+        ".hyperframes/artifacts/snapshots/d5d26aac-1af8-4dfa-b018-046162b4e659/frame-04-at-28.2s.png"
       ],
       "times": [
         16.333,
@@ -1057,9 +1111,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "b70e7cfd-1480-40d3-8a04-2fdd976e013d",
-      "revision": "19daff53-0277-45b9-b522-6dbb47d5ef3a",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/.hyperframes/artifacts/checks/b70e7cfd-1480-40d3-8a04-2fdd976e013d.json",
+      "id": "27ae8fcc-f02a-4183-a891-32b19c368e59",
+      "revision": "b03c0493-a24d-4c01-bfd3-95b49fb25b58",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/.hyperframes/artifacts/checks/27ae8fcc-f02a-4183-a891-32b19c368e59.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
@@ -1076,26 +1130,9 @@
     "lint": {
       "ok": true,
       "errorCount": 0,
-      "warningCount": 1,
+      "warningCount": 0,
       "infoCount": 0,
-      "findings": [
-        {
-          "code": "duplicate_media_discovery_risk",
-          "severity": "warning",
-          "message": "Detected 2 matching img entries with the same source/start/duration.",
-          "selector": "[data-composition-id]",
-          "dataAttributes": {},
-          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/compositions/sc01.html",
-          "bbox": {
-            "x": 0,
-            "y": 0,
-            "width": 0,
-            "height": 0
-          },
-          "time": 0,
-          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-        }
-      ],
+      "findings": [],
       "filesScanned": 3
     },
     "runtime": {
@@ -1109,7 +1146,7 @@
       "ok": true,
       "errorCount": 0,
       "warningCount": 0,
-      "infoCount": 6,
+      "infoCount": 11,
       "findings": [
         {
           "code": "canvas_overflow",
@@ -1118,10 +1155,10 @@
           "selector": "#ev-ic-tag",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -325.17,
-            "top": 250,
-            "right": -125.17,
-            "bottom": 308,
+            "left": -345.17,
+            "top": 300,
+            "right": -145.17,
+            "bottom": 358,
             "width": 200,
             "height": 58
           },
@@ -1137,13 +1174,13 @@
             "height": 1920
           },
           "overflow": {
-            "left": 325.17
+            "left": 345.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -325.17,
-            "y": 250,
+            "x": -345.17,
+            "y": 300,
             "width": 200,
             "height": 58
           },
@@ -1162,10 +1199,10 @@
           "selector": "#ev-abstain-box",
           "message": "Text extends outside the composition canvas.",
           "rect": {
-            "left": -365.17,
-            "top": 769,
-            "right": -85.17,
-            "bottom": 827,
+            "left": -385.17,
+            "top": 775,
+            "right": -105.17,
+            "bottom": 833,
             "width": 280,
             "height": 58
           },
@@ -1181,14 +1218,234 @@
             "height": 1920
           },
           "overflow": {
-            "left": 365.17
+            "left": 385.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -365.17,
-            "y": 769,
+            "x": -385.17,
+            "y": 775,
             "width": 280,
+            "height": 58
+          },
+          "firstSeen": 30.233,
+          "lastSeen": 30.233,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            30.233
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 30.233,
+          "selector": "#ev-firewall > div:nth-of-type(1)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -7.17,
+            "top": 429,
+            "right": 32.83,
+            "bottom": 487,
+            "width": 40,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "隔",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 7.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -7.17,
+            "y": 429,
+            "width": 40,
+            "height": 58
+          },
+          "firstSeen": 30.233,
+          "lastSeen": 30.233,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            30.233
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 30.233,
+          "selector": "#ev-firewall > div:nth-of-type(2)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -7.17,
+            "top": 483,
+            "right": 32.83,
+            "bottom": 541,
+            "width": 40,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "离",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 7.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -7.17,
+            "y": 483,
+            "width": 40,
+            "height": 58
+          },
+          "firstSeen": 30.233,
+          "lastSeen": 30.233,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            30.233
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 30.233,
+          "selector": "#ev-firewall > div:nth-of-type(3)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -7.17,
+            "top": 537,
+            "right": 32.83,
+            "bottom": 595,
+            "width": 40,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "防",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 7.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -7.17,
+            "y": 537,
+            "width": 40,
+            "height": 58
+          },
+          "firstSeen": 30.233,
+          "lastSeen": 30.233,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            30.233
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 30.233,
+          "selector": "#ev-firewall > div:nth-of-type(4)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -7.17,
+            "top": 591,
+            "right": 32.83,
+            "bottom": 649,
+            "width": 40,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "火",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 7.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -7.17,
+            "y": 591,
+            "width": 40,
+            "height": 58
+          },
+          "firstSeen": 30.233,
+          "lastSeen": 30.233,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            30.233
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 30.233,
+          "selector": "#ev-firewall > div:nth-of-type(5)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -7.17,
+            "top": 645,
+            "right": 32.83,
+            "bottom": 703,
+            "width": 40,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "墙",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 7.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -7.17,
+            "y": 645,
+            "width": 40,
             "height": 58
           },
           "firstSeen": 30.233,
@@ -1289,18 +1546,18 @@
           "code": "panel_out_of_canvas",
           "severity": "info",
           "time": 30.233,
-          "selector": "div.k-card-deep",
+          "selector": "#ev-firewall",
           "message": "Painted panel extends outside the composition canvas.",
           "rect": {
-            "left": -353.17,
-            "top": 406,
-            "right": 22.83,
-            "bottom": 826,
-            "width": 376,
-            "height": 420
+            "left": -29.17,
+            "top": 290,
+            "right": 54.83,
+            "bottom": 842,
+            "width": 84,
+            "height": 552
           },
           "containerSelector": "#main",
-          "text": "",
+          "text": "隔 离 防 火 墙",
           "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
           "containerRect": {
             "left": 0,
@@ -1311,15 +1568,15 @@
             "height": 1920
           },
           "overflow": {
-            "left": 353.17
+            "left": 29.17
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": -353.17,
-            "y": 406,
-            "width": 376,
-            "height": 420
+            "x": -29.17,
+            "y": 290,
+            "width": 84,
+            "height": 552
           },
           "firstSeen": 30.233,
           "lastSeen": 30.233,
@@ -1336,11 +1593,11 @@
           "selector": "#ev-audit-card",
           "message": "Painted panel extends outside the composition canvas.",
           "rect": {
-            "left": 709.83,
-            "top": 255,
-            "right": 1249.83,
-            "bottom": 795,
-            "width": 540,
+            "left": 705.83,
+            "top": 265,
+            "right": 1235.83,
+            "bottom": 805,
+            "width": 530,
             "height": 540
           },
           "containerSelector": "#main",
@@ -1355,14 +1612,14 @@
             "height": 1920
           },
           "overflow": {
-            "right": 169.83
+            "right": 155.83
           },
           "dataAttributes": {},
           "sourceFile": "compositions/sc01.html",
           "bbox": {
-            "x": 709.83,
-            "y": 255,
-            "width": 540,
+            "x": 705.83,
+            "y": 265,
+            "width": 530,
             "height": 540
           },
           "firstSeen": 30.233,
@@ -1384,7 +1641,7 @@
       "transitionSamples": [],
       "transitionSamplesDropped": 0,
       "tolerance": 2,
-      "totalIssueCount": 6,
+      "totalIssueCount": 11,
       "truncated": false,
       "faceCheck": {
         "ran": true,
@@ -1415,8 +1672,8 @@
         39.067,
         42.967
       ],
-      "checked": 28,
-      "passed": 28
+      "checked": 29,
+      "passed": 29
     },
     "craft": {
       "ok": true,
@@ -1442,10 +1699,10 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/8b0e0785-87a1-4a09-a836-d70b7464e1ba/frame-00-at-30.2s.png",
-        ".hyperframes/artifacts/snapshots/8b0e0785-87a1-4a09-a836-d70b7464e1ba/frame-01-at-34.6s.png",
-        ".hyperframes/artifacts/snapshots/8b0e0785-87a1-4a09-a836-d70b7464e1ba/frame-02-at-39.1s.png",
-        ".hyperframes/artifacts/snapshots/8b0e0785-87a1-4a09-a836-d70b7464e1ba/frame-03-at-43.0s.png"
+        ".hyperframes/artifacts/snapshots/d22c0c5c-4d29-401c-8095-b5c80fc27d21/frame-00-at-30.2s.png",
+        ".hyperframes/artifacts/snapshots/d22c0c5c-4d29-401c-8095-b5c80fc27d21/frame-01-at-34.6s.png",
+        ".hyperframes/artifacts/snapshots/d22c0c5c-4d29-401c-8095-b5c80fc27d21/frame-02-at-39.1s.png",
+        ".hyperframes/artifacts/snapshots/d22c0c5c-4d29-401c-8095-b5c80fc27d21/frame-03-at-43.0s.png"
       ],
       "times": [
         30.233,
@@ -1456,9 +1713,9 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "9f6d7062-c8f1-41ae-a36b-abebb95dd351",
-      "revision": "19daff53-0277-45b9-b522-6dbb47d5ef3a",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/.hyperframes/artifacts/checks/9f6d7062-c8f1-41ae-a36b-abebb95dd351.json",
+      "id": "5ed11546-1520-4cab-a45e-23b8d24c3ef7",
+      "revision": "b03c0493-a24d-4c01-bfd3-95b49fb25b58",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-EVOLVE/composition/.hyperframes/artifacts/checks/5ed11546-1520-4cab-a45e-23b8d24c3ef7.json",
       "attribution": "recorded-revision"
     },
     "_meta": {

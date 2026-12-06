@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-MIG-2",
   "title": "M2 因果与流程演进（OISP Part 851 / AT-05）",
-  "status": "rendered",
+  "status": "awaiting_review",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "faithful",
@@ -126,6 +126,38 @@
         "log": "checks/render-v005.log"
       },
       "changes": "S2-T3 fix static-run/blank-run/overflow & white-clamped props",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v006 取代"
+    },
+    {
+      "version": "v006",
+      "path": "exports/v006.mp4",
+      "sha256": "7183d49ee14e264dec8b0df8fa01bd605a2ab617e6723f0c81966ce030d83ed9",
+      "compositionFingerprint": "sha256:06d1bb033db72309cfcf99b9300d6c5f7f7982a39ae616d1266225916d04d925",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v006.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 14.2,
+        "wallSec": 15.29,
+        "log": "checks/render-v006.log"
+      },
+      "changes": "S2-T5.2 二次核查修复门禁与盲序再对",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v007 取代"
+    },
+    {
+      "version": "v007",
+      "path": "exports/v007.mp4",
+      "sha256": "2403b06e9c76070ab88497ac22240fc47f4d939b46367dad7c0ac71cf0c8eefa",
+      "compositionFingerprint": "sha256:d4e285401f58ede61a5130f92108e0224a8b2e8ddffebc5049e900335d625d76",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v007.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 14.0,
+        "wallSec": 15.05,
+        "log": "checks/render-v007.log"
+      },
+      "changes": "S2-T5.2 最终定向修订通过门禁",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -207,6 +239,44 @@
       "status": "rendered",
       "at": "2026-12-06T13:50:48",
       "runId": "RUN-20261206-135048-0b1c"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:23:56",
+      "runId": "RUN-20261206-142356-0c34",
+      "note": "S2-T5.2 独立复核定向修订"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:33:18",
+      "runId": "RUN-20261206-143318-9fa9"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:33:33",
+      "runId": "RUN-20261206-143333-8672"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:36:06",
+      "runId": "RUN-20261206-143606-c8f7",
+      "note": "微调 S004 灰框字号避免引号折行"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:37:04",
+      "runId": "RUN-20261206-143704-42e2"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:37:19",
+      "runId": "RUN-20261206-143719-dc55"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T14:45:17",
+      "runId": "RUN-20261206-144517-b3dd",
+      "note": "S2-T5 独立复核与定向修订全门禁通过，待用户验收"
     }
   ],
   "timing": {

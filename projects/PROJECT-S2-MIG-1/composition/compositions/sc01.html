@@ -2,33 +2,34 @@
   <style>
     /* M1 数据与比例对比型：金属天平隐喻开场 → 共享横轴税率标尺同台累加（香港 / 新加坡 / 迪拜） */
     #sc01 { position: absolute; inset: 0; }
-    .m1-state { background: var(--bg-color); }
     .m1-prop-wrap { filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; }
     .m1-prop { display: block; width: 100%; height: 100%; }
 
-    /* S001：金属天平 + 失衡钴蓝砝码 + 底部三阶校准法码 */
+    /* S001：金属天平 + 失衡钴蓝砝码 + 三地标签 */
     #m1-scale-wrap { left: 165px; top: 270px; width: 750px; height: 750px; }
     #m1-pan-l { left: 185px; top: 735px; width: 92px; height: 48px; background: var(--color-cobalt); }
     #m1-pan-r { left: 803px; top: 690px; width: 92px; height: 96px; background: var(--color-cobaltDeep); }
-    #m1-trap-lbl { left: 120px; top: 230px; }
+    #m1-trap-lbl { left: 72px; top: 215px; }
     #m1-three-dots { left: 120px; top: 1090px; display: flex; gap: 28px; opacity: 0; }
     .m1-dot-pill {
       background: var(--color-cobalt); color: var(--color-white); font-size: var(--fs-tag);
-      font-weight: 900; padding: 14px 26px; line-height: var(--lh-tight);
+      font-weight: 900; padding: 14px 26px; line-height: var(--lh-tight); white-space: nowrap;
     }
-    #m1-weights-wrap { left: 250px; top: 1525px; width: 580px; height: 410px; }
 
-    /* S002–S004：跨镜共享横轴标尺与三地税率柱（同一容器内累加，不重绘） */
-    #m1-chart-wrap { left: 72px; top: 230px; width: 936px; height: 1110px; }
+    /* S002–S004：跨镜共享横轴标尺与三地税率柱（严格避开安全区与字幕带） */
+    #m1-chart-wrap { left: 72px; top: 220px; width: 936px; height: 1100px; }
     #m1-axis {
-      left: 0; top: 780px; width: 936px; height: 10px; background: var(--color-ink);
+      left: 0; top: 740px; width: 936px; height: 10px; background: var(--color-ink);
       transform-origin: 0 50%;
     }
+    #m1-axis-scan {
+      left: 0; top: 734px; width: 22px; height: 22px; background: var(--color-cobalt);
+    }
     #m1-axis-cap {
-      left: 0; top: 806px; width: 936px; display: flex; justify-content: space-between;
+      left: 0; top: 778px; width: 936px; display: flex; justify-content: space-between;
       font-size: var(--fs-node); font-weight: 900; color: var(--color-steelDark);
     }
-    .m1-col { position: absolute; bottom: 330px; width: 280px; transform-origin: 50% 100%; opacity: 0; }
+    .m1-col { position: absolute; bottom: 360px; width: 280px; transform-origin: 50% 100%; opacity: 0; }
     #m1-hk-col { left: 16px; }
     #m1-sg-col { left: 328px; }
     #m1-db-col { left: 640px; }
@@ -36,41 +37,50 @@
     #m1-hk-bar1 {
       width: 180px; height: 170px; background: var(--color-cobaltDeep); transform-origin: 50% 100%;
       color: var(--color-white); font-size: var(--fs-node); font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; align-items: center; justify-content: center; opacity: 0;
     }
-    #m1-hk-bar2 { width: 180px; height: 170px; background: var(--color-cobalt); transform-origin: 50% 100%; }
+    #m1-hk-bar2 { width: 180px; height: 170px; background: var(--color-cobalt); transform-origin: 50% 100%; opacity: 0; }
     #m1-hk-split {
       position: absolute; left: -24px; right: -24px; bottom: 168px; height: 6px;
-      background: var(--color-ink);
+      background: var(--color-ink); opacity: 0;
     }
+    #m1-hk-val { opacity: 0; }
     #m1-sg-bar { width: 180px; height: 350px; background: var(--color-cobalt); transform-origin: 50% 100%; }
     #m1-sg-box {
       position: absolute; left: 10px; right: 10px; bottom: 20px; height: 140px;
       border: 6px dashed var(--color-white); opacity: 0;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--color-white); font-size: var(--fs-node); font-weight: 900; line-height: 1.15;
     }
     #m1-db-bar { width: 180px; height: 186px; background: var(--color-cobalt); transform-origin: 50% 100%; }
     #m1-db-zero {
-      position: relative; width: 220px; margin: 14px auto 0; height: 56px;
-      border: 6px solid var(--color-cobaltDeep); background: var(--color-white);
-      color: var(--color-cobaltDeep); font-size: var(--fs-node); font-weight: 900;
+      position: relative; width: 224px; margin: 14px auto 0; height: 58px;
+      background: var(--color-cobaltDeep); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900;
       display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0;
     }
     .m1-val {
-      text-align: center; font-size: var(--fs-tag); font-weight: 900;
+      width: 100%; text-align: center; font-size: var(--fs-tag); font-weight: 900;
       color: var(--color-cobaltDeep); margin-bottom: 12px; line-height: var(--lh-tight);
       white-space: nowrap;
     }
     .m1-sub {
       text-align: center; font-size: var(--fs-node); font-weight: 900;
-      color: var(--color-ink); margin-top: 88px; line-height: var(--lh-tight);
+      color: var(--color-ink); margin-top: 96px; line-height: var(--lh-tight); white-space: nowrap;
     }
-    #m1-hk-lbl { left: 72px; top: 200px; }
-    #m1-sg-lbl { left: 320px; top: 200px; }
-    #m1-db-lbl { left: 480px; top: 200px; }
-    #m1-sum-lbl { left: 140px; top: 1120px; }
-    #m1-axis-scan {
-      left: 0; top: 774px; width: 22px; height: 22px; background: var(--color-cobalt);
+    #m1-hk-lbl { left: 72px; top: 215px; }
+    #m1-sg-lbl { left: 290px; top: 215px; }
+    #m1-db-lbl { right: 72px; left: auto; top: 215px; }
+
+    /* S004 末段动态拆解胶囊 + 结论黑标（确保在字幕带 1360 上方留白充足） */
+    #m1-end-pills { left: 72px; top: 1065px; display: flex; gap: 24px; }
+    .m1-end-pill {
+      background: var(--color-white); border: 4px solid var(--color-cobalt); color: var(--color-ink);
+      font-size: var(--fs-node); font-weight: 900; padding: 12px 24px; white-space: nowrap; opacity: 0;
     }
+    #m1-sum-lbl { left: 72px; top: 1175px; }
+
+    /* 全局单实例底部静物（不随场景切出/重复挂载） */
     #m1-floor-weights { left: 260px; top: 1525px; width: 560px; height: 396px; }
   </style>
 
@@ -78,8 +88,13 @@
     <div id="m1-stage" class="k-stage">
       <img class="k-grain" src="kit/grain.png" alt="" />
 
+      <!-- 全局共享底部校准砝码（单实例消除重复资源告警与转场分裂） -->
+      <div id="m1-floor-weights" class="k-abs m1-prop-wrap">
+        <img class="m1-prop" src="assets/props/m1-weights.png" alt="" />
+      </div>
+
       <!-- 状态 1：天平失衡开场（0 帧可见，防首帧空白） -->
-      <div id="m1-s1" class="k-state m1-state" style="visibility: inherit">
+      <div id="m1-s1" class="k-state" style="visibility: inherit">
         <div id="m1-scale-wrap" class="k-abs m1-prop-wrap">
           <img id="m1-scale-img" class="m1-prop" src="assets/props/m1-scale.png" alt="" />
         </div>
@@ -91,13 +106,10 @@
           <div class="m1-dot-pill">新加坡</div>
           <div class="m1-dot-pill">迪拜</div>
         </div>
-        <div id="m1-weights-wrap" class="k-abs m1-prop-wrap">
-          <img id="m1-weights-img" class="m1-prop" src="assets/props/m1-weights.png" alt="" />
-        </div>
       </div>
 
       <!-- 状态 2：共享税率标尺 + 三地税率柱逐项累加 -->
-      <div id="m1-s2" class="k-state m1-state">
+      <div id="m1-s2" class="k-state">
         <div id="m1-chart-wrap" class="k-abs">
           <div id="m1-axis" class="k-abs"></div>
           <div id="m1-axis-scan" class="k-abs"></div>
@@ -113,7 +125,7 @@
               <div id="m1-hk-bar2"></div>
               <div id="m1-hk-split"></div>
             </div>
-            <div class="m1-sub">首200万分档</div>
+            <div class="m1-sub">首200万档</div>
           </div>
 
           <!-- 新加坡柱 -->
@@ -121,10 +133,10 @@
             <div id="m1-sg-val" class="m1-val">17%</div>
             <div class="m1-bar-wrap">
               <div id="m1-sg-bar">
-                <div id="m1-sg-box"></div>
+                <div id="m1-sg-box">免税<br />激励</div>
               </div>
             </div>
-            <div class="m1-sub">实质运营门槛</div>
+            <div class="m1-sub">实质门槛</div>
           </div>
 
           <!-- 迪拜柱 -->
@@ -134,18 +146,19 @@
             <div class="m1-bar-wrap">
               <div id="m1-db-bar"></div>
             </div>
-            <div class="m1-sub">37.5万迪拉姆线</div>
+            <div class="m1-sub">37.5万线</div>
           </div>
         </div>
 
         <div id="m1-hk-lbl" class="k-lbl">香港两级税制</div>
         <div id="m1-sg-lbl" class="k-lbl">核心：实质运营</div>
-        <div id="m1-db-lbl" class="k-lbl">超37.5万征9%</div>
-        <div id="m1-sum-lbl" class="k-lbl-xl">税率＋实质成本</div>
+        <div id="m1-db-lbl" class="k-lbl">37.5万起征9%</div>
 
-        <div id="m1-floor-weights" class="k-abs m1-prop-wrap">
-          <img class="m1-prop" src="assets/props/m1-weights.png" alt="" />
+        <div id="m1-end-pills" class="k-abs">
+          <div id="m1-pill-res" class="m1-end-pill">税务居民认定</div>
+          <div id="m1-pill-cost" class="m1-end-pill">实质合规成本</div>
         </div>
+        <div id="m1-sum-lbl" class="k-lbl">税率＋实质成本</div>
       </div>
     </div>
   </div>
@@ -170,28 +183,30 @@
       tl.to("#m1-scale-wrap", { scale: 1.04, y: -10, duration: 1.3, ease: "sine.inOut" }, 4.2);
       tl.fromTo("#m1-three-dots", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: K.E.enter }, K.cue("m1-three"));
 
-      // S002：连续更替切入共享坐标轴 + 香港双柱
+      // S002：切入即随口播顺序揭示「香港两级税制」与横轴；期间用柱框预览提示打破 8.6s-11.5s 静止
       const tHk = K.cue("m1-hk-in") - K.LEAD;
       K.whip(tl, s1, s2, tHk, "left");
       tl.fromTo("#m1-axis", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: K.E.enter }, K.cue("m1-hk-in"));
-      tl.to("#m1-axis-scan", { x: 260, duration: 0.8, ease: K.E.enter }, K.cue("m1-hk-in"));
+      K.reveal(tl, document.getElementById("m1-hk-lbl"), K.cue("m1-hk-in"));
+      tl.to("#m1-axis-scan", { x: 260, duration: 0.9, ease: K.E.enter }, K.cue("m1-hk-in") + 0.3);
       tl.set("#m1-hk-col", { opacity: 1 }, K.cue("m1-hk-in") + 0.15);
-      tl.to("#m1-hk-val", { scale: 1.12, duration: 0.7, yoyo: true, repeat: 1, ease: "sine.inOut" }, 9.4);
-      tl.to("#m1-axis-scan", { x: 180, duration: 0.9, ease: "sine.inOut" }, 9.8);
-      tl.fromTo("#m1-hk-bar1", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: K.E.enter }, K.cue("m1-hk-tier1"));
-      K.reveal(tl, document.getElementById("m1-hk-lbl"), K.cue("m1-hk-tier1"));
-      tl.fromTo("#m1-hk-bar2", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: K.E.enter }, K.cue("m1-hk-tier2"));
+      tl.to("#m1-hk-col .m1-sub", { scale: 1.1, color: "#2136D3", duration: 0.65, yoyo: true, repeat: 1, ease: "sine.inOut" }, 9.5);
+      tl.to("#m1-axis-scan", { x: 140, duration: 1.1, ease: "sine.inOut" }, 9.8);
+      tl.fromTo("#m1-hk-bar1", { opacity: 1, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.5, ease: K.E.enter }, K.cue("m1-hk-tier1"));
+      tl.fromTo("#m1-hk-split", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: K.E.enter }, K.cue("m1-hk-tier1") + 0.1);
+      tl.fromTo("#m1-hk-bar2", { opacity: 1, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.45, ease: K.E.enter }, K.cue("m1-hk-tier2"));
+      tl.fromTo("#m1-hk-val", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: K.E.enter }, K.cue("m1-hk-tier2") + 0.1);
 
-      // S003：淡出前一个顶部标签再同台累加新加坡柱
-      tl.to("#m1-hk-lbl", { opacity: 0, duration: 0.2 }, K.cue("m1-sg-in") - 0.15);
+      // S003：快速左滑出画退场前一个黑标（不改 visibility 避免嵌套显隐告警）再累加新加坡柱
+      tl.to("#m1-hk-lbl", { x: -1200, duration: 0.28, ease: K.E.exit }, K.cue("m1-sg-in") - 0.25);
       tl.to("#m1-axis-scan", { x: 460, duration: 0.6, ease: K.E.enter }, K.cue("m1-sg-in"));
       tl.set("#m1-sg-col", { opacity: 1 }, K.cue("m1-sg-in"));
       tl.fromTo("#m1-sg-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: K.E.enter }, K.cue("m1-sg-in"));
       tl.fromTo("#m1-sg-box", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: K.E.enter }, K.cue("m1-sg-incentive"));
       K.reveal(tl, document.getElementById("m1-sg-lbl"), K.cue("m1-sg-lbl"));
 
-      // S004：淡出新加坡标签再同台累加迪拜柱 + 最终收束
-      tl.to("#m1-sg-lbl", { opacity: 0, duration: 0.2 }, K.cue("m1-db-in") - 0.15);
+      // S004：快速左滑出画退场新加坡标签再累加迪拜柱 + 动态核验胶囊与三柱联动收束
+      tl.to("#m1-sg-lbl", { x: -1200, duration: 0.28, ease: K.E.exit }, K.cue("m1-db-in") - 0.25);
       tl.to("#m1-axis-scan", { x: 780, duration: 0.6, ease: K.E.enter }, K.cue("m1-db-in"));
       tl.set("#m1-db-col", { opacity: 1 }, K.cue("m1-db-in"));
       tl.fromTo("#m1-db-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: K.E.enter }, K.cue("m1-db-in"));
@@ -201,13 +216,14 @@
       tl.to("#m1-axis-scan", { x: 860, duration: 1.0, ease: "sine.inOut" }, K.cue("m1-db-nine") + 2.0);
       tl.fromTo("#m1-db-zero", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: K.E.enter }, K.cue("m1-db-zero"));
 
-      // 总结阶段：先逐步高亮实质成本聚焦框与三柱联动，确保结尾每 1.5s 均有明显视觉变化，消除 >2.5s 静止
+      // 总结阶段：先揭示结论黑标，随后按口播「税务居民认定」「实质合规成本」依次点亮两胶囊与三柱联动，打破 8s 静态
       K.reveal(tl, document.getElementById("m1-sum-lbl"), K.cue("m1-sum-in"));
-      tl.to("#m1-axis-scan", { x: 910, duration: 1.8, ease: "sine.inOut" }, K.cue("m1-sum-in"));
-      tl.to("#m1-sg-box", { borderColor: "#172597", scale: 1.06, duration: 0.7, yoyo: true, repeat: 1 }, K.cue("m1-sum-in") + 2.2);
-      tl.to("#m1-db-zero", { scale: 1.08, duration: 0.6, yoyo: true, repeat: 1 }, K.cue("m1-sum-in") + 4.0);
-      tl.to(["#m1-hk-col", "#m1-sg-col", "#m1-db-col"], { y: -14, stagger: 0.35, duration: 0.7, ease: K.E.enter }, K.cue("m1-sum-in") + 5.6);
-      tl.to("#m1-floor-weights", { y: -16, duration: 1.4, ease: "sine.inOut" }, K.cue("m1-sum-in") + 7.2);
+      tl.fromTo("#m1-pill-res", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: K.E.enter }, 35.6);
+      tl.fromTo("#m1-pill-cost", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: K.E.enter }, 37.2);
+      tl.to("#m1-pill-res", { backgroundColor: "#2136D3", color: "#FFFFFF", duration: 0.35 }, 38.4);
+      tl.to("#m1-pill-cost", { backgroundColor: "#2136D3", color: "#FFFFFF", duration: 0.35 }, 39.2);
+      tl.to(["#m1-hk-col", "#m1-sg-col", "#m1-db-col"], { y: -14, stagger: 0.35, duration: 0.65, ease: K.E.enter }, 39.8);
+      tl.to("#m1-floor-weights", { y: -14, duration: 1.1, ease: "sine.inOut" }, 41.0);
 
       window.__timelines["sc01"] = tl;
     })();
