@@ -1,0 +1,46 @@
+{
+  "id": "SCN-evidence-to-number",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M4",
+  "capabilityKind": "scene",
+  "semanticTags": ["evidence", "number", "classification", "at05"],
+  "compatibleStyles": ["STYLE-001@0.1.0"],
+  "aspectRatios": ["9:16"],
+  "durationFrames": {"min": 120, "max": 360, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["docTag", "docHeading", "highlightClause", "extractedNumber", "anchorTitle", "items"],
+    "properties": {
+      "docTag": {"type": "string", "minLength": 2, "maxLength": 12},
+      "docHeading": {"type": "string", "minLength": 4, "maxLength": 20},
+      "oldClause": {"type": "string", "minLength": 0, "maxLength": 14},
+      "highlightClause": {"type": "string", "minLength": 4, "maxLength": 16},
+      "extractedNumber": {"type": "integer", "minimum": 1, "maximum": 99},
+      "anchorTitle": {"type": "string", "minLength": 2, "maxLength": 10},
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "kind"],
+          "properties": {
+            "text": {"type": "string", "minLength": 2, "maxLength": 12},
+            "kind": {"type": "string", "enum": ["old", "new"]}
+          }
+        }
+      }
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-e2n-doc", "scn-e2n-num", "scn-e2n-list"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S2-MIG-2/previews/contact-sheet.png"
+}

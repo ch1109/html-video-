@@ -1,0 +1,54 @@
+<template>
+  <style>
+    /* SCN-keyword-label@0.1.0：GEN-002 黑标签左向右裁切揭示 + 左滑干净退场（无原地淡出鬼影），强制满足 ≥1.0s 可读窗口 */
+    #sc01 { position: absolute; inset: 0; }
+    #scn-kw-wrap { left: 72px; right: 72px; }
+    #scn-kw-lbl {
+      position: absolute; left: 0; max-width: 936px;
+      font-size: var(--el-label-font-size); line-height: var(--lh-tight);
+    }
+    #scn-kw-anchor {
+      left: 72px; top: 520px; width: 936px; height: 12px; background: var(--color-cobalt);
+      transform-origin: 0 50%;
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="scn-kw-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+      <div id="scn-kw-s1" class="k-state" style="visibility: inherit">
+        <div id="scn-kw-anchor" class="k-abs"></div>
+        <div id="scn-kw-wrap" class="k-abs">
+          <div id="scn-kw-lbl" class="k-lbl">851替代850</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const K = window.KIT;
+      const p = Object.assign({
+        labelText: "851替代850",
+        position: "upper",
+        holdSec: 1.5,
+        exitDirection: "left"
+      }, window.RECIPE_PARAMS || {});
+
+      const topMap = { top: 215, upper: 420, lower: 1080 };
+      const lbl = document.getElementById("scn-kw-lbl");
+      const anchor = document.getElementById("scn-kw-anchor");
+      lbl.textContent = p.labelText;
+      const topPx = topMap[p.position] || 420;
+      document.getElementById("scn-kw-wrap").style.top = topPx + "px";
+      anchor.style.top = (topPx + 126) + "px";
+
+      const tl = gsap.timeline({ paused: true });
+      const hold = Math.max(1.0, Number(p.holdSec) || 1.5);
+      tl.fromTo(anchor, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: K.E.enter }, 0.1);
+      K.reveal(tl, lbl, 0.25, K.D.reveal);
+      if (p.exitDirection === "left") {
+        tl.to(lbl, { x: -1200, duration: 0.28, ease: K.E.exit }, 0.25 + K.D.reveal + hold);
+      }
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

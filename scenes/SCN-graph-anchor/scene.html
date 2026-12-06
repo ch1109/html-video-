@@ -1,0 +1,114 @@
+<template>
+  <style>
+    /* SCN-graph-anchor@0.1.0：支持 GEN-005 右缘常驻锚点与 GEN-013 >=40px 焦点可读穿透链双模式 */
+    #sc01 { position: absolute; inset: 0; }
+    #scn-ga-wrap { left: 72px; top: 240px; width: 936px; height: 840px; }
+    #scn-ga-svg { left: 0; top: 0; pointer-events: none; }
+    .scn-ga-node {
+      position: absolute; background: var(--color-cobalt); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900; line-height: 1.2;
+      padding: 16px 26px; display: flex; align-items: center; white-space: nowrap;
+      border-left: 10px solid var(--color-ink); opacity: 0;
+    }
+    .scn-ga-ghost {
+      position: absolute; right: 16px; height: 18px; width: 160px;
+      background: var(--color-cobalt); opacity: var(--el-flowGhost-opacity);
+    }
+    #scn-ga-anchor {
+      position: absolute; right: 0; top: 20px; width: 280px; height: 200px;
+      background: var(--color-cobalt); color: var(--color-white);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    #scn-ga-val { font-size: var(--fs-label); font-weight: 900; line-height: 1; white-space: nowrap; }
+    #scn-ga-sub { font-size: var(--fs-node); font-weight: 900; margin-top: 12px; white-space: nowrap; }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="scn-ga-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+      <div id="scn-ga-s1" class="k-state" style="visibility: inherit">
+        <div id="scn-ga-wrap" class="k-abs">
+          <svg id="scn-ga-svg" class="k-svg" width="936" height="840" viewBox="0 0 936 840"></svg>
+          <div id="scn-ga-nodes"></div>
+          <div id="scn-ga-anchor">
+            <div id="scn-ga-val">50%</div>
+            <div id="scn-ga-sub">穿透监管</div>
+          </div>
+          <div class="scn-ga-ghost" style="top: 280px"></div>
+          <div class="scn-ga-ghost" style="top: 326px; width: 130px"></div>
+          <div class="scn-ga-ghost" style="top: 372px; width: 180px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const K = window.KIT;
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const p = Object.assign({
+        mode: "gen013-chain",
+        anchorLabel: "穿透监管",
+        metricValue: "50%",
+        metricSub: "多层穿透",
+        nodes: ["美元 LP（受限源头）", "开曼基金主体", "香港 SPV 持股层", "底层标的持股 50%"]
+      }, window.RECIPE_PARAMS || {});
+
+      document.getElementById("scn-ga-val").textContent = p.metricValue;
+      document.getElementById("scn-ga-sub").textContent = p.metricSub || p.anchorLabel;
+
+      const svg = document.getElementById("scn-ga-svg");
+      const wrap = document.getElementById("scn-ga-nodes");
+      const paths = [];
+      const nEls = [];
+
+      (p.nodes || []).forEach((txt, i) => {
+        const isChain = p.mode === "gen013-chain";
+        const left = isChain ? 12 + i * 44 : 12;
+        const top = isChain ? 20 + i * 165 : 40 + i * 170;
+        const w = isChain ? 450 : 250;
+
+        const el = document.createElement("div");
+        el.className = "scn-ga-node";
+        el.style.left = left + "px";
+        el.style.top = top + "px";
+        el.style.minWidth = w + "px";
+        if (i === (p.nodes.length - 1)) el.style.background = "var(--color-cobaltDeep)";
+        el.textContent = txt;
+        wrap.appendChild(el);
+        nEls.push(el);
+
+        if (isChain && i > 0) {
+          const prevX = 12 + (i - 1) * 44 + 210;
+          const prevBottom = 20 + (i - 1) * 165 + 84;
+          const ln = document.createElementNS(SVGNS, "path");
+          ln.setAttribute("d", `M${prevX} ${prevBottom} L${prevX + 44} ${top}`);
+          ln.setAttribute("fill", "none");
+          ln.setAttribute("stroke", "var(--color-cobalt)");
+          ln.setAttribute("stroke-width", "12");
+          svg.appendChild(ln);
+          paths.push(ln);
+        } else if (!isChain) {
+          const ln = document.createElementNS(SVGNS, "path");
+          ln.setAttribute("d", `M${left + w} ${top + 40} C${left + w + 160} ${top + 40}, 520 140, 656 120`);
+          ln.setAttribute("fill", "none");
+          ln.setAttribute("stroke", "var(--color-cobalt)");
+          ln.setAttribute("stroke-width", "10");
+          svg.appendChild(ln);
+          paths.push(ln);
+        }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      nEls.forEach((el, i) => {
+        tl.fromTo(el, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.38, ease: K.E.enter }, 0.15 + i * 0.45);
+      });
+      paths.forEach((ln, i) => {
+        K.draw(tl, ln, 0.35 + i * 0.45, 0.35);
+      });
+      if (p.mode === "anchor-right") {
+        tl.to("#scn-ga-anchor", { scale: 1.08, duration: 0.45, yoyo: true, repeat: 1 }, 2.2);
+      }
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

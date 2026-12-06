@@ -1,0 +1,42 @@
+{
+  "id": "SCN-metaphor-meter",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M2",
+  "capabilityKind": "component",
+  "semanticTags": ["metaphor", "meter", "audit", "gen004"],
+  "compatibleStyles": ["STYLE-001@0.1.0"],
+  "aspectRatios": ["9:16"],
+  "durationFrames": {"min": 60, "max": 240, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["cardTitle", "slots"],
+    "properties": {
+      "cardTitle": {"type": "string", "minLength": 2, "maxLength": 12},
+      "accentHex": {"type": "string", "enum": ["#2136D3", "#172597"], "default": "#2136D3"},
+      "slots": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "pct"],
+          "properties": {
+            "label": {"type": "string", "minLength": 2, "maxLength": 14},
+            "pct": {"type": "integer", "minimum": 15, "maximum": 100}
+          }
+        }
+      }
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-meter-card"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S2-MIG-1/previews/contact-sheet.png"
+}

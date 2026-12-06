@@ -9,7 +9,73 @@
       "hasDesign": true
     }
   ],
-  "recipes": [],
+  "recipes": [
+    {
+      "ref": "SCN-evidence-to-number@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-evidence-to-number",
+      "motionLevel": "M4",
+      "semanticTags": [
+        "evidence",
+        "number",
+        "classification",
+        "at05"
+      ],
+      "previewRef": "projects/PROJECT-S2-MIG-2/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-graph-anchor@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-graph-anchor",
+      "motionLevel": "M4",
+      "semanticTags": [
+        "graph",
+        "anchor",
+        "penetration",
+        "gen013"
+      ],
+      "previewRef": "projects/PROJECT-S2-EVOLVE/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-keyword-label@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-keyword-label",
+      "motionLevel": "M2",
+      "semanticTags": [
+        "keyword",
+        "label",
+        "reveal",
+        "holdsFor"
+      ],
+      "previewRef": "projects/PROJECT-S2-MIG-2/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-metaphor-meter@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-metaphor-meter",
+      "motionLevel": "M2",
+      "semanticTags": [
+        "metaphor",
+        "meter",
+        "audit",
+        "gen004"
+      ],
+      "previewRef": "projects/PROJECT-S2-MIG-1/previews/contact-sheet.png"
+    },
+    {
+      "ref": "SCN-person-card@0.1.0",
+      "status": "validated",
+      "path": "scenes/SCN-person-card",
+      "motionLevel": "M3",
+      "semanticTags": [
+        "person",
+        "role",
+        "identity",
+        "contrast"
+      ],
+      "previewRef": "projects/PROJECT-S2-MIG-3/previews/contact-sheet.png"
+    }
+  ],
   "media": {
     "catalog": "media/catalog.json",
     "count": 6

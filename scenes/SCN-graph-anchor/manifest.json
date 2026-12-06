@@ -1,0 +1,36 @@
+{
+  "id": "SCN-graph-anchor",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M4",
+  "capabilityKind": "scene",
+  "semanticTags": ["graph", "anchor", "penetration", "gen013"],
+  "compatibleStyles": ["STYLE-001@0.1.0"],
+  "aspectRatios": ["9:16"],
+  "durationFrames": {"min": 90, "max": 300, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["mode", "anchorLabel", "nodes", "metricValue"],
+    "properties": {
+      "mode": {"type": "string", "enum": ["anchor-right", "gen013-chain"], "default": "gen013-chain"},
+      "anchorLabel": {"type": "string", "minLength": 2, "maxLength": 10},
+      "metricValue": {"type": "string", "minLength": 2, "maxLength": 8},
+      "metricSub": {"type": "string", "minLength": 2, "maxLength": 10},
+      "nodes": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {"type": "string", "minLength": 2, "maxLength": 12}
+      }
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-graph-anchor"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S2-EVOLVE/previews/contact-sheet.png"
+}

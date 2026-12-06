@@ -1,0 +1,82 @@
+<template>
+  <style>
+    /* SCN-person-card@0.1.0：GEN-003 人物卡（角色黑标 + 错位双层钴蓝块 + 网点 + 独立否定划除槽） */
+    #sc01 { position: absolute; inset: 0; }
+    #scn-pc-role {
+      left: 72px; top: 298px; width: 440px; padding: 12px 22px;
+      background: var(--color-ink); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900; text-align: center; white-space: nowrap;
+    }
+    #scn-pc-card { left: 72px; top: 374px; width: 440px; height: 410px; }
+    #scn-pc-abstain {
+      left: 72px; top: 816px; width: 440px; height: 86px;
+      background: var(--color-steelLight); color: var(--color-ink);
+      font-size: var(--fs-node); font-weight: 900; line-height: 1.2; white-space: nowrap;
+      display: flex; align-items: center; justify-content: center; opacity: 0;
+    }
+    #scn-pc-x { left: 72px; top: 816px; width: 440px; height: 86px; pointer-events: none; }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="scn-pc-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+      <div id="scn-pc-s1" class="k-state" style="visibility: inherit">
+        <div id="scn-pc-role" class="k-abs">相关决策人（投委会）</div>
+        <div id="scn-pc-card" class="k-card">
+          <div class="k-card-deep"></div>
+          <div class="k-card-block"></div>
+          <div class="k-dots" style="inset: 0"></div>
+          <div id="scn-pc-person" class="k-card-person" style="width: 280px; height: 350px"></div>
+        </div>
+        <div id="scn-pc-abstain" class="k-abs">仅投票弃权（无效）</div>
+        <svg id="scn-pc-x" class="k-svg" width="440" height="86" viewBox="0 0 440 86">
+          <path id="scn-pc-ax1" d="M24 14 L416 72" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+          <path id="scn-pc-ax2" d="M416 14 L24 72" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const K = window.KIT;
+      const p = Object.assign({
+        roleTitle: "相关决策人（投委会）",
+        personName: "",
+        pose: "suit",
+        layout: "left",
+        abstainText: "仅投票弃权（无效）",
+        crossOut: true
+      }, window.RECIPE_PARAMS || {});
+
+      const roleEl = document.getElementById("scn-pc-role");
+      const cardEl = document.getElementById("scn-pc-card");
+      const absEl = document.getElementById("scn-pc-abstain");
+      const xSvg = document.getElementById("scn-pc-x");
+
+      roleEl.textContent = p.personName ? p.personName + " · " + p.roleTitle : p.roleTitle;
+      const leftPx = p.layout === "center" ? 320 : 72;
+      roleEl.style.left = leftPx + "px";
+      cardEl.style.left = leftPx + "px";
+      absEl.style.left = leftPx + "px";
+      xSvg.style.left = leftPx + "px";
+
+      document.getElementById("scn-pc-person").innerHTML = K.art.person(280, 350, p.pose || "suit");
+      const tl = gsap.timeline({ paused: true });
+      K.cardIn(tl, cardEl, 0.15);
+
+      if (p.abstainText) {
+        absEl.textContent = p.abstainText;
+        tl.fromTo(absEl, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: K.E.enter }, 1.1);
+        if (p.crossOut) {
+          K.draw(tl, document.getElementById("scn-pc-ax1"), 1.7, 0.25);
+          K.draw(tl, document.getElementById("scn-pc-ax2"), 1.82, 0.25);
+        } else {
+          xSvg.style.display = "none";
+        }
+      } else {
+        absEl.style.display = "none";
+        xSvg.style.display = "none";
+      }
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

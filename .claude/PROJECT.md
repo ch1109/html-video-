@@ -29,6 +29,6 @@
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
 - S1 已验收关闭（2026-12-06）：三段复刻 A v005 / B v007 / C v009 均已通过状态机推进至 `approved`（`approved-study`）；用户确认 Q1–Q4，`STYLE-001@0.1.0` 通过 L2/L3 候选初审（L5 1.0.0 待 S2 迁移验收后发布）；`LESSONS.md` 晋升 `BP-001`–`BP-030`，`LC-S1-10` 排入 S2-T1
-- S2 进展（2026-12-06）：T0（政策脚本与生成素材授权确认）、T1（工具补强：`emit_timing` 可读时长与复读告警、`_compare`/`compare_variants`、`review_packet --mode compare`、`sfx_lib`/`audio_mix`）、T2（M1/M2/M3 三脚本 + `tts-preview` + FunASR 对齐与独立分镜）、T3（`PROJECT-S2-MIG-{1,2,3}` `faithful` 迁移实现与全门禁通过，提交 `d42dfc7`）、T4（`PROJECT-S2-EVOLVE` 演进候选、`compare_variants --blind` 与 `review_packet --mode compare`）已完成；待执行 T5（独立 Reviewer 复核与定向修订）及 T6（配方包与范例沉淀）
+- S2 进展（2026-12-06）：T1–T6 已完成并提交（T1 工具补强、T2 三脚本/素材/对齐分镜、T3/T4 四工程制作与盲序对照、T5 独立 Reviewer 四路复核与定向修订并推进至 `awaiting_review`、T6 首批 5 个 `validated` 配方包 `scenes/SCN-*`（10/10 边界用例 `hyperframes check` 通过）与 6 条范例索引 `golden-examples/index.json`，已同步 `system/registry/index.json`）；待进入 T7 用户终审批准后发布不可变 L5 风格 `STYLE-001@1.0.0` 与 `ADR-003`
 - S1 配音：TTS 占位（用户 2026-12-05 决定）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）

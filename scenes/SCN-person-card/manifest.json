@@ -1,0 +1,32 @@
+{
+  "id": "SCN-person-card",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M3",
+  "capabilityKind": "component",
+  "semanticTags": ["person", "role", "identity", "contrast"],
+  "compatibleStyles": ["STYLE-001@0.1.0"],
+  "aspectRatios": ["9:16"],
+  "durationFrames": {"min": 75, "max": 270, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["roleTitle", "pose", "layout"],
+    "properties": {
+      "roleTitle": {"type": "string", "minLength": 2, "maxLength": 10},
+      "personName": {"type": "string", "minLength": 0, "maxLength": 8},
+      "pose": {"type": "string", "enum": ["suit", "casual"], "default": "suit"},
+      "layout": {"type": "string", "enum": ["left", "center"], "default": "left"},
+      "abstainText": {"type": "string", "minLength": 0, "maxLength": 10},
+      "crossOut": {"type": "boolean", "default": true}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-person-card", "scn-person-role"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S2-MIG-3/previews/contact-sheet.png"
+}

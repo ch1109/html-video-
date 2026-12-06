@@ -35,10 +35,10 @@
 - 验证：所有阻塞与重要缺陷闭环；复核结论真实入库（4 工程均已推进至 `awaiting_review` 待用户观看终裁）
 
 ## T6 首批可复用配方与审美范例沉淀（R6）
-- [ ] T6.1 从已验证工程抽离 3–5 个高频场景/功能配方至 `scenes/<SCN-id>/`（`manifest.json`、`scene.html/js`、`README.md`、短/长文案边界示例 `examples/`），完成边界测试并标记 `validated`
-- [ ] T6.2 建立 `golden-examples/index.json` 首批范例索引（引用 `GEN-xxx`、视觉原因、配方与反例，不复制大媒体文件）
-- [ ] T6.3 运行 `.venv/bin/python tools/sync_registry.py`，确认 `system/registry/index.json` 正确收录首批 `recipes[]` 与样式索引
-- 验证：配方边界渲染与 `hf_check` 通过；`sync_registry.py` 0 issues
+- [x] T6.1 从已验证工程抽离 3–5 个高频场景/功能配方至 `scenes/<SCN-id>/`（`manifest.json`、`scene.html/js`、`README.md`、短/长文案边界示例 `examples/`），完成边界测试并标记 `validated`
+- [x] T6.2 建立 `golden-examples/index.json` 首批范例索引（引用 `GEN-xxx`、视觉原因、配方与反例，不复制大媒体文件）
+- [x] T6.3 运行 `.venv/bin/python tools/sync_registry.py`，确认 `system/registry/index.json` 正确收录首批 `recipes[]` 与样式索引
+- 验证：配方边界渲染与 `hf_check` 通过（10/10 边界用例 0 errors）；`sync_registry.py` 0 issues；全量 `.venv/bin/pytest -q` 全绿
 
 ## T7 用户验收与 L5 正式发布（R8）
 - [ ] T7.1 交付用户：3 条迁移成片、`faithful` vs `evolve` 盲序与并排对照视频、独立复核报告、首批配方与范例清单、真实耗时与局限说明

@@ -1,0 +1,160 @@
+<template>
+  <style>
+    /* SCN-evidence-to-number@0.1.0：AT-05 连续 Scene 配方（文件高亮 → 提取数字位移落锚点＋文档缩泊右缘 → 路径线分段向下展开分类条目） */
+    #sc01 { position: absolute; inset: 0; }
+    #scn-e2n-doc {
+      left: 110px; top: 245px; width: 860px; height: 560px;
+      background: var(--color-white); border: 6px solid var(--color-ink);
+      padding: 36px 40px; transform-origin: 0 0; overflow: hidden;
+    }
+    #scn-e2n-tag {
+      display: inline-block; background: var(--color-ink); color: var(--color-white);
+      font-size: var(--fs-node); font-weight: 900; padding: 8px 18px; white-space: nowrap;
+    }
+    #scn-e2n-head {
+      margin-top: 22px; font-size: var(--fs-tag); font-weight: 900;
+      color: var(--color-ink); line-height: var(--lh-normal);
+    }
+    #scn-e2n-old {
+      position: relative; display: inline-block; margin-top: 20px;
+      font-size: var(--fs-label); font-weight: 900; color: var(--color-steelDark); white-space: nowrap;
+    }
+    #scn-e2n-strike {
+      position: absolute; left: -8px; right: -8px; top: 50%; height: 8px;
+      background: var(--color-cobalt); transform-origin: 0 50%;
+    }
+    #scn-e2n-hl {
+      margin-top: 24px; padding: 16px 22px; background: var(--color-cobalt); color: var(--color-white);
+      font-size: var(--fs-tag); font-weight: 900; line-height: var(--lh-tight);
+      white-space: nowrap; clip-path: inset(0 100% 0 0);
+    }
+    #scn-e2n-num-wrap {
+      left: 380px; top: 470px; display: flex; align-items: center; gap: 20px;
+      transform-origin: 0 0; opacity: 0;
+    }
+    #scn-e2n-num {
+      width: 140px; height: 140px; background: var(--color-cobalt); color: var(--color-white);
+      font-size: var(--fs-labelXL); font-weight: 900; display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    #scn-e2n-title {
+      background: var(--color-ink); color: var(--color-white); font-size: var(--fs-tag);
+      font-weight: 900; padding: 18px 26px; line-height: var(--lh-tight); white-space: nowrap; opacity: 0;
+    }
+    #scn-e2n-svg { left: 0; top: 0; pointer-events: none; }
+    .scn-e2n-item {
+      position: absolute; left: 200px; padding: 12px 24px; font-size: var(--fs-node); font-weight: 900;
+      color: var(--color-white); line-height: var(--lh-tight); white-space: nowrap; opacity: 0;
+    }
+    .scn-e2n-old { background: var(--color-steelDark); }
+    .scn-e2n-new { background: var(--color-cobalt); }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="scn-e2n-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+      <div id="scn-e2n-s1" class="k-state" style="visibility: inherit">
+        <div id="scn-e2n-doc" class="k-abs">
+          <div id="scn-e2n-tag">拟议规则示意</div>
+          <div id="scn-e2n-head">对外投资安全审查计划</div>
+          <div><span id="scn-e2n-old">现行规则<span id="scn-e2n-strike"></span></span></div>
+          <div id="scn-e2n-hl">新规 Part 851 重构</div>
+        </div>
+        <div id="scn-e2n-num-wrap" class="k-abs">
+          <div id="scn-e2n-num">3</div>
+          <div id="scn-e2n-title">方向1：技术扩围</div>
+        </div>
+        <svg id="scn-e2n-svg" class="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="scn-e2n-items"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const K = window.KIT;
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const p = Object.assign({
+        docTag: "OISP 拟议规则示意",
+        docHeading: "美国财政部对外投资安全审查计划",
+        oldClause: "现行 Part 850",
+        highlightClause: "拟议新规 Part 851 重构",
+        extractedNumber: 3,
+        anchorTitle: "方向1：技术扩围",
+        items: [
+          { text: "原有：半导体", kind: "old" },
+          { text: "原有：AI / 量子计算", kind: "old" },
+          { text: "＋ 高性能计算", kind: "new" },
+          { text: "＋ 生物技术", kind: "new" }
+        ]
+      }, window.RECIPE_PARAMS || {});
+
+      document.getElementById("scn-e2n-tag").textContent = p.docTag;
+      document.getElementById("scn-e2n-head").textContent = p.docHeading;
+      const oldEl = document.getElementById("scn-e2n-old");
+      if (p.oldClause) {
+        oldEl.firstChild.textContent = p.oldClause;
+      } else {
+        oldEl.style.display = "none";
+      }
+      document.getElementById("scn-e2n-hl").textContent = p.highlightClause;
+      document.getElementById("scn-e2n-num").textContent = String(p.extractedNumber);
+      document.getElementById("scn-e2n-title").textContent = p.anchorTitle;
+
+      const svg = document.getElementById("scn-e2n-svg");
+      const listWrap = document.getElementById("scn-e2n-items");
+      const baseTop = 415;
+      const stepY = 98;
+      const nodeEls = [];
+      const stems = [];
+      const branches = [];
+
+      (p.items || []).forEach((item, idx) => {
+        const y = baseTop + idx * stepY;
+        const midY = y + 32;
+        const prevY = idx === 0 ? 355 : baseTop + (idx - 1) * stepY + 32;
+
+        const stem = document.createElementNS(SVGNS, "path");
+        stem.setAttribute("d", `M138 ${prevY} V${midY}`);
+        stem.setAttribute("fill", "none");
+        stem.setAttribute("stroke", "var(--color-cobalt)");
+        stem.setAttribute("stroke-width", "10");
+        svg.appendChild(stem);
+        stems.push(stem);
+
+        const br = document.createElementNS(SVGNS, "path");
+        br.setAttribute("d", `M138 ${midY} H200`);
+        br.setAttribute("fill", "none");
+        br.setAttribute("stroke", "var(--color-cobalt)");
+        br.setAttribute("stroke-width", "10");
+        svg.appendChild(br);
+        branches.push(br);
+
+        const box = document.createElement("div");
+        box.className = "scn-e2n-item " + (item.kind === "new" ? "scn-e2n-new" : "scn-e2n-old");
+        box.style.top = y + "px";
+        box.textContent = item.text;
+        listWrap.appendChild(box);
+        nodeEls.push(box);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#scn-e2n-doc", { y: 20 }, { y: 0, duration: 0.4, ease: K.E.enter }, 0);
+      if (p.oldClause) {
+        tl.fromTo("#scn-e2n-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: K.E.enter }, 0.45);
+      }
+      K.reveal(tl, document.getElementById("scn-e2n-hl"), 0.85, 0.5);
+
+      tl.to("#scn-e2n-doc", { x: 674, y: -40, scale: 0.26, duration: 0.45, ease: K.E.enter }, 1.75);
+      tl.fromTo("#scn-e2n-num-wrap", { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1, duration: 0.35, ease: K.E.enter }, 1.8);
+      tl.to("#scn-e2n-num-wrap", { x: -308, y: -265, duration: 0.42, ease: K.E.enter }, 2.35);
+      tl.fromTo("#scn-e2n-title", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: K.E.enter }, 2.65);
+
+      nodeEls.forEach((box, idx) => {
+        const t = 3.15 + idx * 0.55;
+        K.draw(tl, stems[idx], t, 0.2);
+        K.draw(tl, branches[idx], t + 0.14, 0.18);
+        tl.fromTo(box, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: K.E.enter }, t + 0.18);
+      });
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

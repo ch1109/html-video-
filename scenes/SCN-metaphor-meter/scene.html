@@ -1,0 +1,86 @@
+<template>
+  <style>
+    /* SCN-metaphor-meter@0.1.0：GEN-004 银灰载体框 + 钴蓝量化进度条与准星指示框（支持短/长条目与无孤字排版） */
+    #sc01 { position: absolute; inset: 0; }
+    #scn-mm-card {
+      left: 72px; top: 320px; width: 520px; padding: 28px;
+      background: var(--color-white); border: 4px solid var(--color-ink);
+    }
+    #scn-mm-title {
+      font-size: var(--fs-node); font-weight: 900; color: var(--color-ink);
+      background: var(--color-ground); padding: 10px 18px; margin-bottom: 24px; white-space: nowrap;
+    }
+    .scn-mm-slot { margin-bottom: 24px; }
+    .scn-mm-label { font-size: var(--fs-node); font-weight: 900; color: var(--color-ink); margin-bottom: 10px; white-space: nowrap; }
+    .scn-mm-track { width: 100%; height: 24px; background: var(--color-steelLight); overflow: hidden; }
+    .scn-mm-fill { height: 100%; background: var(--color-cobalt); }
+
+    #scn-mm-dial {
+      left: 650px; top: 380px; width: 320px; height: 320px;
+      background: var(--color-steelLight); border: 8px solid var(--color-steelDark);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #scn-mm-ring {
+      width: 170px; height: 170px; border: 12px solid var(--color-cobalt); opacity: 0;
+    }
+  </style>
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="scn-mm-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+      <div id="scn-mm-s1" class="k-state" style="visibility: inherit">
+        <div id="scn-mm-card" class="k-abs">
+          <div id="scn-mm-title">研发参数核验清单</div>
+          <div id="scn-mm-slots"></div>
+        </div>
+        <div id="scn-mm-dial" class="k-abs">
+          <div id="scn-mm-ring"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const K = window.KIT;
+      const p = Object.assign({
+        cardTitle: "研发参数核验清单",
+        accentHex: "#2136D3",
+        slots: [
+          { label: "1. 核心产品性能参数", pct: 90 },
+          { label: "2. 敏感研发技术边界", pct: 76 },
+          { label: "3. 条款前穿透合规项", pct: 64 }
+        ]
+      }, window.RECIPE_PARAMS || {});
+
+      document.getElementById("scn-mm-title").textContent = p.cardTitle;
+      const slotsEl = document.getElementById("scn-mm-slots");
+      const fills = [];
+      (p.slots || []).forEach((s, i) => {
+        const box = document.createElement("div");
+        box.className = "scn-mm-slot";
+        if (i === p.slots.length - 1) box.style.marginBottom = "0";
+        const lbl = document.createElement("div");
+        lbl.className = "scn-mm-label";
+        lbl.textContent = s.label;
+        const tr = document.createElement("div");
+        tr.className = "scn-mm-track";
+        const fill = document.createElement("div");
+        fill.className = "scn-mm-fill";
+        fill.style.width = Math.max(15, Math.min(100, Number(s.pct) || 50)) + "%";
+        fill.style.background = p.accentHex || "var(--color-cobalt)";
+        tr.appendChild(fill);
+        box.appendChild(lbl);
+        box.appendChild(tr);
+        slotsEl.appendChild(box);
+        fills.push(fill);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#scn-mm-ring", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: K.E.enter }, 0.2);
+      fills.forEach((fill, idx) => {
+        tl.fromTo(fill, { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.55, ease: K.E.enter }, 0.35 + idx * 0.45);
+      });
+      tl.to("#scn-mm-ring", { scale: 1.15, duration: 0.6, yoyo: true, repeat: 1 }, 1.2);
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

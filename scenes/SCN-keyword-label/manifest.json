@@ -1,0 +1,30 @@
+{
+  "id": "SCN-keyword-label",
+  "version": "0.1.0",
+  "status": "validated",
+  "motionLevel": "M2",
+  "capabilityKind": "component",
+  "semanticTags": ["keyword", "label", "reveal", "holdsFor"],
+  "compatibleStyles": ["STYLE-001@0.1.0"],
+  "aspectRatios": ["9:16"],
+  "durationFrames": {"min": 45, "max": 180, "fps": 30},
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["labelText", "position", "holdSec"],
+    "properties": {
+      "labelText": {"type": "string", "minLength": 2, "maxLength": 7},
+      "position": {"type": "string", "enum": ["top", "upper", "lower"], "default": "upper"},
+      "holdSec": {"type": "number", "minimum": 1.0, "maximum": 5.0},
+      "exitDirection": {"type": "string", "enum": ["left", "none"], "default": "left"}
+    }
+  },
+  "dependencies": [],
+  "output": {
+    "sharedElements": ["scn-keyword-label"],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "projects/PROJECT-S2-MIG-2/previews/contact-sheet.png"
+}
