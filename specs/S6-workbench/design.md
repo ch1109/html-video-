@@ -43,13 +43,14 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
      "Bash(.venv/bin/python tools/studio.py assemble --project projects/<PID>:*)"
      "Bash(.venv/bin/python tools/studio.py check --project projects/<PID>:*)"
      "Bash(.venv/bin/python tools/studio.py render --project projects/<PID>:*)"
+     "Bash(.venv/bin/python tools/studio.py revise --project projects/<PID>:*)"   # 2026-12-07 追加，见 §9
      "Bash(.venv/bin/python tools/workbench_frames.py --project projects/<PID>:*)"
      "Bash(ffprobe:*)"
   cwd = 仓库根目录；start_new_session=True（取消时整组终止）
 ```
 
 - `claude_bin` 取值顺序：环境变量 `WORKBENCH_CLAUDE_BIN` → `~/.claude/local/claude` → `PATH` 中的 `claude`。**永远不传** `--dangerously-skip-permissions` 或 `bypassPermissions`。
-- `studio.py` 只放行 plan/assemble/check/render 四个子命令，且必须带本项目路径；`promote-style`、`init`、`revise --execute` 等不放行。
+- `studio.py` 放行 status/plan/assemble/check/render/revise，且必须带本项目路径；`promote-style`、`init` 与通用的 `project_state.py` 不放行。（`revise` 原列为不放行，2026-12-07 因 Agent 无法二次渲染而放行，见 §9。）
 - 不放行裸 `ffmpeg`（它能写任意路径），抽帧统一走 `workbench_frames.py`，输出只落在 `projects/<PID>/review/frames/REV-NNN/`。
 - `--setting-sources project`：只加载仓库内设置，不加载用户全局的 hooks 和插件，保证每次运行环境一致。仓库的 `CLAUDE.md` 和 `AGENTS.md` 照常生效。
 - **T1.1 实测结论（2026-12-06，Claude Code 2.1.337，haiku 模型，两轮合计 0.009 美元）**：上述写法已锁定。
@@ -164,3 +165,10 @@ CLI 生产链路（`tools/studio.py` 等）**不做任何改动**，AT-10 不受
 | 修订完成只看 Agent 自报 | 收尾时读取渲染后成片终检 `checks/output.json`，用 sha256 核对对应新版本，needs-review / fail 项记为警告，写入 `outputCheck` | T4.2 发现 Agent 所说「check 通过」指渲染前检查，成片终检仍有转场低内容提醒 |
 | 无 | 路由渲染加序号，过期渲染在异步加载后退出 | 连续点击「待你确认」时后一次渲染冲掉对照 |
 | 无 | 对照槽位允许收缩、标签不换行；长说明两行折叠 | 真实仓库项目多、Agent 说明长，导致两侧视频错位 |
+| `revise` 不放行 | 放行 `studio.py revise --project projects/<PID>` | REV-004 实测：render 后项目进入 awaiting_review，再次 check/render 必须先回 revising，Agent 只能带着自己发现的缺陷交付；revise 只失效本项目缓存并切状态，`--execute` 的步骤均已在白名单内 |
+| 提示词只列命令 | 提示词写明「看文件只用 Read/Glob/Grep、Bash 不加 cd、被拒 ≠ Bash 不可用」及渲染后迭代步骤 | REV-003 实测：首条 `cd && ls` 被拒后 Agent 误判 Bash 全禁，什么都没改；修复后 REV-005 全新会话 0 次被拒 |
+| 未改动时项目停在 revising | 工程与成片均未变时恢复发起前状态（门禁不过则保持），并警告「没有改动任何工程文件」 | 项目显示「修订中」会被误以为 Agent 仍在运行 |
+| 续修只限退回的批注 | 也包括上一轮处理过但未修好、已回到待处理的批注 | 用户想让 Agent「按你提的方案改」时没有入口 |
+| 批注不推断所属幕 | 未手选时按分镜帧区间自动填 sceneId / shotId | 给 Agent 更准的上下文 |
+| 修订卡片只显示警告 | 另外展示 Agent 的整体说明（agentNotes），三行折叠 | 已知瑕疵、误报判断、待用户决定的方向此前只能翻日志 |
+| — | 实测补充：`studio.py check … 2>&1 \| tail -30` 这类接只读命令的管道被放行；`cd …` 开头的串联被拒 | 记录权限行为，不影响写入边界 |

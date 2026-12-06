@@ -29,6 +29,7 @@
 - S6-W1：复制项目后必须改写 `project.json` 的 `projectId`（工作台按目录名寻址）；对齐文件 `plan/audio-timestamps.json` 里的音频路径也要改；`.hyperframes/` 不复制
 - S6-W1：Agent 说的「check 通过」是渲染前检查；成片终检看 `checks/output.json`（`metrics.sha256` 对应成片）
 - 工作台前端：路由渲染有序号（`ctx.renderSeq`），新视图若在 await 后写 DOM，需检查序号是否过期
+- S6-W1：Agent 一次被拒可能误判「Bash 全禁」而放弃——提示词必须写明工具用法；render 后项目进入 awaiting_review，再渲染要先 `studio.py revise` 回 revising
 
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
@@ -40,6 +41,6 @@
 - S3 已验收关闭（2026-12-06，见 `system/decisions/ADR-004-s3-production.md`）：T1–T8 全部完成；`PROJECT-S3-FULL-OISP (v003)` 与 `PROJECT-S3-VISUAL-16X9 (v002)` 经独立上下文复核与用户验收批准推进 `approved`，`GEX-007`/`GEX-008` 与 `BP-032`–`BP-035` 沉淀入库。
 - S4 已验收关闭（2026-12-06，见 `system/decisions/ADR-005-s4-efficiency.md`）：T0–T6.2 全部完成；`PROJECT-S4-{A,B,C,C-EVOLVE}` 与 4 个暗房配方 `SCN-lightbox-{steps,broll,dossier,balance}` 均推进 `approved`（`userApproved: true`）；三轮独立复核（`4.17–4.59`）与三轮双盲对照（`seed=42/88 -> 99` 反超）沉淀 `BP-036`–`BP-038`；`tools/assemble.py` 30fps `math.floor` 零缝隙边界与 `tools/benchmark_s4.py` 效率账本已固化。
 - S5 已验收关闭（2026-12-06，见 `system/decisions/ADR-006-s5-multistyle.md`）：T0–T6.2 全部完成；正式发布不可变 L5 **`STYLE-003@1.0.0`**（精密光学实验室 16:9 120 BPM 非口播），晋升 3 个光学配方 `SCN-optics-{telemetry,waveform,matrix}` 与 5 个工程 `PROJECT-S5-{OPTICS-FULL,MIX-CHECK,V100-BASE,V110-CAND,OPTICS-DEMO}` 至 `approved`，并入库 `GEX-009` 与 `BP-039`–`BP-041`；`AT-11` 硬拦截接入 `assemble.py`，`AT-12` 验证 `STYLE-002@1.0.0` SHA-256 零变动与 `1.1.0` 盲审等效留档 `candidate`；`S4-REUSE-{1,2,3}` 留待后续小修后晋升；全仓 **9/9 最小回归 + 14 配方 / 28 边界全过**（S0–S5 全阶段正式收口）。
-- S6-W1 工作台 Agent 修订闭环已实现（2026-12-06，见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）：W1-A1–A5 有证据，沙箱 `PROJECT-W1-SANDBOX` 真实两轮修订 $3.23；**W1-A6 待用户本人确认后再启动 W3**；沙箱验收后删或留由用户决定
+- S6-W1 工作台 Agent 修订闭环已实现（2026-12-06，见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）：W1-A1–A5 有证据；2026-12-07 用户授权由 Claude 模拟真实用户评估 W1-A6（结论有条件成立，ADR-007 §6），沙箱已删除；**是否进入 W3 待用户决定**
 - S1 配音：TTS 占位（用户 2026-12-05 决定）；S3 长片亦使用 `tts-preview` 占位配音（正式商业发布需替换真人配音）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）

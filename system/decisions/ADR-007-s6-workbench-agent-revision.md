@@ -1,8 +1,8 @@
 # ADR-007 工作台升级为主要生产入口：「批注 → Agent 修订 → 新版本 → 对照」闭环
 
-- 状态：**W1 已实现并完成真实沙箱验收（W1-A1–A5 有证据）；W1-A6 等待用户本人确认**
+- 状态：**W1 已实现并完成真实沙箱验收（W1-A1–A5 有证据）；W1-A6 经用户授权改由 Claude 模拟真实用户评估（2026-12-07，见第 6 节），非用户本人确认**
 - 日期：2026-12-06
-- 关联：`specs/S6-workbench/{requirements,design,tasks}.md`、`tools/{workbench,workbench_api,workbench_agent,workbench_feedback,workbench_jobs,workbench_frames}.py`、`workbench/`、`tests/test_workbench_{agent,jobs,frames}.py`、`tests/fixtures/fake_claude.py`、`projects/PROJECT-W1-SANDBOX/review/`、`specs/S6-workbench/evidence/`
+- 关联：`specs/S6-workbench/{requirements,design,tasks}.md`、`tools/{workbench,workbench_api,workbench_agent,workbench_feedback,workbench_jobs,workbench_frames}.py`、`workbench/`、`tests/test_workbench_{agent,jobs,frames}.py`、`tests/fixtures/fake_claude.py`、`specs/S6-workbench/evidence/`（沙箱 `PROJECT-W1-SANDBOX` 已按用户决定删除，完整记录见提交 `f1c34e0` 及之前的历史）
 - 修订：`PRD.md` §16「人工审核工作台（零自研策略）」——见下文第 2 节
 
 ---
@@ -36,7 +36,7 @@ PRD §16 原定「零自研：首期复用 HyperFrames Studio + 静态 HTML 审�
 | REV-002 | 续接同一会话（`resumedFrom: REV-001`，sessionId 相同），v003 → v004，**$1.82 / 95s / 12 轮** → `done` |
 | 结果 | 两条均 `verified`；收件箱归零；项目经 `revising` 回到 `awaiting_review`；v004 1080×1920@30、7.33s |
 
-合计 **$3.23、约 7 分钟 Agent 时间**。证据：`projects/PROJECT-W1-SANDBOX/review/{feedback.json,revisions/}`、`specs/S6-workbench/evidence/`。
+合计 **$3.23、约 7 分钟 Agent 时间**。证据：`specs/S6-workbench/evidence/`（含 `revisions/` 下全部修订报告与批注历史）。
 
 **如实说明**：
 
@@ -48,15 +48,45 @@ PRD §16 原定「零自研：首期复用 HyperFrames Studio + 静态 HTML 审�
 
 | 编号 | 证据 | 状态 |
 |---|---|---|
-| W1-A1 假 claude 完整闭环 | `tests/test_workbench_agent.py`（22 项） | 通过 |
+| W1-A1 假 claude 完整闭环 | `tests/test_workbench_agent.py`（26 项） | 通过 |
 | W1-A2 越界拒绝 + 第二层识别 | T1.1 真实调用（design §2）+ REV-001 真实拒绝 1 次 + `test_outside_change_marks_needs_attention_without_rollback` | 通过 |
 | W1-A3 409 / 取消 / 重启恢复 | `test_concurrency_lock_and_cancel`、`test_restart_recovers_interrupted_revision`、`tests/test_workbench_jobs.py` | 通过 |
 | W1-A4 真实端到端 | 第 3 节 | 通过（由 Claude 代审） |
 | W1-A5 AT-10 回归 | 全量 `pytest` 退出码 0；`min_regression.py` 9/9 | 通过 |
-| W1-A6 用户本人确认更快 | — | **待用户** |
+| W1-A6 用户本人确认更快 | 用户授权由 Claude 模拟真实用户评估（第 6 节） | **模拟评估：有条件成立**（非用户本人确认） |
 
 ## 5. 已知局限与后续
 
 - 一次修订的 Agent 时间为分钟级（首次 5 分钟、续修 1.5 分钟），花费 1–2 美元；续修因加载会话上下文，单轮成本不低。
 - 只能确认静帧，Agent 不看连续播放；动效节奏类批注仍依赖人在对照中播放判断。
 - 后续路线 W3 → W2（W4 穿插），在 W1-A6 确认后启动。
+
+## 6. 模拟真实用户评估（2026-12-07，用户授权）
+
+用户指示「你自己模拟真实用户来全面分析」。Claude 以「每天来改片、不懂内部实现」的创作者身份，在真实仓库工作台上走完：找片 → 看片记批注 → 交给 Agent → 等待时继续工作 → 对照确认 / 退回 → 续修；批注刻意写得像真实用户（含糊的「开头有点平」、超出能力的「加真人出镜」）。追加 3 轮真实修订：
+
+| 修订 | 情况 | 花费 / 用时 |
+|---|---|---|
+| REV-003 | 首条 `cd && ls` 被拒后 Agent **误判 Bash 全禁**，一行未改；真人出镜一条按真实性硬约束如实拒绝并列明所需素材 | $0.33 / 38s |
+| REV-004 | 续修开头：v005 改善有限；渲染后**无法回到 revising 再渲染**，只能带着自己发现的缺陷（% 顶边）交付，但如实写明 | $1.18 / 208s |
+| REV-005 | 修复后**全新会话、无任何提示**：0 次被拒，开头改为「光束烧亮的大数字下坠落进卡片」，副注放大 → v006，两条确认 | $0.89 / 178s |
+
+模拟全程 5 轮真实修订合计 **$5.63**。
+
+**发现并已修复**（提交 `45bf5d7`、`fa80924`、`77249ee`）：
+
+- 可靠性：提示词写明工具权限与「被拒 ≠ Bash 不可用」；放行 `studio.py revise` 让 Agent 能二次渲染迭代；未改动工程时明确警告并恢复项目原状态；续修入口扩展到「未修好」的批注；修订卡片展示 Agent 的整体说明（已知瑕疵、误报判断、待用户决定事项）。
+- 审片效率：时间码改为真实秒数（旧写法把 0.8s 显示为 `00:00.24`）；新批注自动填所属 Scene / Shot；批注按状态分组、长说明折叠；键盘快捷键（空格、←/→、Shift+←/→、M）；对照右侧静音、「循环 ±1.5s」；总览按状态筛选（默认待处理）；日志换行。
+
+**未解决 / 后续**：
+
+- `revise` 迭代路径尚未被真实 Agent 实际触发（REV-005 一次渲染即通过），仅有白名单测试与提示词保障。
+- 修订进行中不能插话纠偏，只能取消；Agent 时间为分钟级，浏览器通知依赖页面开着。
+- 首屏统计卡对日常工作无行动价值；批注表单 5 个字段偏重。
+- `PROJECT-S4-REUSE-1` 原片的片头黑场与切幕低内容（终检 needs-review）仍在，属于项目本身问题，不是工具问题。
+
+**「比在聊天里改更快」的模拟判断：有条件成立。**
+
+- 更快的部分在人这一侧：按帧记批注、入口直达对照并定位到批注时间、循环看动效、状态自动追踪、逐条报告与花费留档，省去了用文字描述时间点、手动开两个播放器比对、自己记哪条改没改。
+- Agent 本身的耗时与聊天相同（同一模型）；需要来回讨论方向的开放式创意修改，聊天仍更合适。
+- 本判断由 Claude 模拟得出，不等同于用户本人的使用感受。
