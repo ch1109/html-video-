@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRS 2.0 与穿透账本 · 暗房审片台 (16:9)</title>
+  <style>
+    @font-face {
+      font-family: 'Noto Sans SC';
+      src: url('assets/style/assets/fonts/NotoSansSC-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Noto Sans SC';
+      src: url('assets/style/assets/fonts/NotoSansSC-Black.otf') format('opentype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --obsidian: #0A0D12;
+      --lightbox: #141922;
+      --ivory: #EFE9DC;
+      --ivory-soft: #B8B0A2;
+      --crimson: #DF3628;
+      --brass: #C8A86B;
+      --paper: #EAE2D1;
+      --paper-ink: #1A1815;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #05070A;
+      font-family: 'Noto Sans SC', sans-serif;
+      color: var(--ivory);
+      user-select: none;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #05070A;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--obsidian);
+      transform-origin: center center;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.9);
+    }
+
+    #camera-rig {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    /* 背景层 */
+    #bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .grid-overlay {
+      position: absolute;
+      inset: 52px 72px;
+      border: 1px solid rgba(200, 168, 107, 0.14);
+      background-image:
+        linear-gradient(to right, rgba(200, 168, 107, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 168, 107, 0.045) 1px, transparent 1px);
+      background-size: 96px 96px;
+      pointer-events: none;
+    }
+    .corner-tick {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(200, 168, 107, 0.55);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .ct-tl { top: 44px; left: 64px; border-width: 2px 0 0 2px; }
+    .ct-tr { top: 44px; right: 64px; border-width: 2px 2px 0 0; }
+    .ct-bl { bottom: 44px; left: 64px; border-width: 0 0 2px 2px; }
+    .ct-br { bottom: 44px; right: 64px; border-width: 0 2px 2px 0; }
+
+    /* 顶部暗房档案眉 */
+    .hud-bar {
+      position: absolute;
+      top: 66px;
+      left: 96px;
+      right: 96px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: rgba(200, 168, 107, 0.78);
+      font-weight: 900;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .hud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 12px rgba(223, 54, 40, 0.9);
+    }
+
+    /* 贯穿全片的朱红追踪激光轨 */
+    #crimson-rail {
+      position: absolute;
+      left: 96px;
+      top: 506px;
+      width: 1728px;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(223,54,40,0.08) 0%, var(--crimson) 22%, #FF6B5A 50%, var(--crimson) 78%, rgba(223,54,40,0.08) 100%);
+      box-shadow: 0 0 24px rgba(223, 54, 40, 0.85);
+      transform-origin: center center;
+      opacity: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* 公共幕容器 */
+    .act {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    /* ================= ACT I: 机械银行密码锁盘 ================= */
+    #act1-vault-wrap {
+      position: absolute;
+      left: 700px;
+      top: 168px;
+      width: 520px;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vault-outer-brass {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: conic-gradient(from 15deg, #6E5830, #C8A86B 48deg, #4E3E22 110deg, #E2C68D 175deg, #524224 235deg, #C8A86B 300deg, #6E5830 360deg);
+      padding: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), inset 0 2px 6px rgba(255, 240, 200, 0.35);
+    }
+    .vault-steel-bezel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #242B37 0%, #10141C 65%, #07090D 100%);
+      border: 2px solid rgba(200, 168, 107, 0.38);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #vault-ticks {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+    }
+    #vault-gear {
+      position: absolute;
+      width: 316px;
+      height: 316px;
+      border-radius: 50%;
+      border: 14px dashed rgba(200, 168, 107, 0.36);
+      background: radial-gradient(circle at 50% 50%, #171D28 0%, #0C1017 75%);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.95);
+    }
+    #vault-core {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2A3342 0%, #0E1219 72%);
+      border: 3px solid var(--brass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.85);
+      z-index: 4;
+    }
+    #vault-ruby {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FF8274, var(--crimson) 60%, #6D110A 100%);
+      box-shadow: 0 0 26px rgba(223, 54, 40, 0.9);
+    }
+    #vault-needle {
+      position: absolute;
+      width: 6px;
+      height: 224px;
+      left: 50%;
+      top: 26px;
+      margin-left: -3px;
+      background: linear-gradient(180deg, var(--crimson) 0%, rgba(223, 54, 40, 0.85) 55%, transparent 100%);
+      box-shadow: 0 0 18px rgba(223, 54, 40, 0.9);
+      transform-origin: 50% 204px;
+      z-index: 5;
+    }
+
+    .act1-wing {
+      position: absolute;
+      top: 344px;
+      width: 440px;
+      padding: 28px 34px;
+      background: rgba(20, 25, 34, 0.92);
+      border: 1px solid rgba(200, 168, 107, 0.36);
+      border-radius: 4px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.8);
+      opacity: 0;
+    }
+    #act1-left { left: 108px; border-right: 4px solid var(--brass); text-align: right; }
+    #act1-right { right: 108px; border-left: 4px solid var(--brass); text-align: left; }
+    .wing-link {
+      position: absolute;
+      top: 426px;
+      height: 2px;
+      width: 152px;
+      background: linear-gradient(90deg, rgba(200,168,107,0.7), rgba(223,54,40,0.8));
+      opacity: 0;
+    }
+    #act1-link-l { left: 548px; transform-origin: right center; }
+    #act1-link-r { right: 548px; transform-origin: left center; }
+    .wing-eyebrow {
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--brass);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .wing-title {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--ivory);
+      line-height: 1.15;
+    }
+    .wing-sub {
+      margin-top: 8px;
+      font-size: 26px;
+      color: var(--ivory-soft);
+    }
+
+    #act1-myth {
+      position: absolute;
+      left: 620px;
+      width: 680px;
+      top: 726px;
+      text-align: center;
+      padding: 18px 36px;
+      background: rgba(10, 13, 18, 0.94);
+      border: 1px solid rgba(239, 233, 220, 0.24);
+      opacity: 0;
+    }
+    #act1-myth-text {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--ivory);
+      letter-spacing: 4px;
+    }
+    #act1-slash {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 50%;
+      height: 6px;
+      margin-top: -3px;
+      background: var(--crimson);
+      box-shadow: 0 0 24px rgba(223, 54, 40, 0.95);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    /* ================= ACT II: 全球 120+ 经纬网与三联槽 ================= */
+    #act2-left-stage {
+      position: absolute;
+      left: 112px;
+      top: 158px;
+      width: 740px;
+      height: 730px;
+    }
+    #meridian-rig {
+      position: absolute;
+      left: 30px;
+      top: 26px;
+      width: 520px;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .obsidian-globe {
+      position: relative;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #263142 0%, #101621 48%, #06080C 100%);
+      border: 2px solid rgba(200, 168, 107, 0.48);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.92), inset -28px -32px 64px rgba(0, 0, 0, 0.85), inset 10px 10px 28px rgba(200, 168, 107, 0.14);
+      overflow: hidden;
+    }
+    #globe-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .armillary-ring {
+      position: absolute;
+      width: 492px;
+      height: 492px;
+      border-radius: 50%;
+      border: 3px solid rgba(200, 168, 107, 0.52);
+      transform: rotateX(68deg) rotateY(-18deg);
+      box-shadow: 0 0 18px rgba(200, 168, 107, 0.2);
+      pointer-events: none;
+    }
+    .armillary-ring-2 {
+      position: absolute;
+      width: 456px;
+      height: 456px;
+      border-radius: 50%;
+      border: 2px dashed rgba(223, 54, 40, 0.55);
+      transform: rotateX(22deg) rotateY(64deg);
+      pointer-events: none;
+    }
+    #act2-old-era {
+      position: absolute;
+      left: 56px;
+      top: 576px;
+      width: 560px;
+      padding: 20px 28px;
+      background: rgba(20, 25, 34, 0.88);
+      border-left: 6px solid rgba(184, 176, 162, 0.5);
+      opacity: 0;
+    }
+    #act2-stat-box {
+      position: absolute;
+      left: 36px;
+      top: 564px;
+      width: 790px;
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      opacity: 0;
+    }
+    .stat-120 {
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--brass);
+      letter-spacing: -2px;
+      text-shadow: 0 10px 30px rgba(200, 168, 107, 0.22);
+    }
+    .stat-caption-title {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--ivory);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .stat-caption-sub {
+      margin-top: 8px;
+      font-size: 26px;
+      color: var(--ivory-soft);
+    }
+
+    /* Act II 右侧 CRS 三联审片槽 */
+    #act2-right-stage {
+      position: absolute;
+      left: 940px;
+      right: 112px;
+      top: 170px;
+      height: 700px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #act2-crs-header {
+      padding: 20px 32px;
+      background: rgba(10, 13, 18, 0.94);
+      border-bottom: 3px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    .crs-tag {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--ivory);
+      letter-spacing: 3px;
+    }
+    .crs-sub {
+      font-size: 26px;
+      color: var(--brass);
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .triad-slot {
+      position: relative;
+      padding: 28px 36px;
+      background: rgba(20, 25, 34, 0.92);
+      border: 1px solid rgba(200, 168, 107, 0.34);
+      border-left: 8px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+      clip-path: inset(0 100% 0 0);
+    }
+    .triad-index {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--brass);
+      letter-spacing: 2px;
+      margin-right: 24px;
+    }
+    .triad-name {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--ivory);
+    }
+    .triad-detail {
+      font-size: 26px;
+      color: var(--ivory-soft);
+    }
+    #act2-web-badge {
+      padding: 18px 30px;
+      background: rgba(223, 54, 40, 0.16);
+      border: 2px solid var(--crimson);
+      text-align: center;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--ivory);
+      letter-spacing: 4px;
+      opacity: 0;
+    }
+
+    /* ================= ACT III: CRS 2.0 × CARF 双轨物理合拢 ================= */
+    #act3-header {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    .act3-kicker {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--brass);
+      letter-spacing: 4px;
+    }
+    .act3-title {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--ivory);
+    }
+
+    .clamp-panel {
+      position: absolute;
+      top: 250px;
+      width: 780px;
+      height: 410px;
+      padding: 40px 44px;
+      background: rgba(20, 25, 34, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.36);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    #clamp-left {
+      left: 120px;
+      border-right: 8px solid var(--brass);
+    }
+    #clamp-right {
+      right: 120px;
+      border-left: 8px solid var(--crimson);
+    }
+    .panel-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 8px 20px;
+      background: rgba(10, 13, 18, 0.88);
+      border: 1px solid rgba(200, 168, 107, 0.5);
+      color: var(--brass);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .panel-h1 {
+      font-size: 68px;
+      font-weight: 900;
+      color: var(--ivory);
+      line-height: 1.08;
+    }
+    .panel-desc {
+      font-size: 32px;
+      color: var(--ivory-soft);
+      line-height: 1.4;
+    }
+
+    /* 右侧钛金属加密棱镜器物 */
+    .crypto-prism {
+      position: absolute;
+      right: 36px;
+      top: 34px;
+      width: 148px;
+      height: 148px;
+    }
+
+    /* 中央物理咬合锁键 */
+    #clamp-seam {
+      position: absolute;
+      left: 942px;
+      top: 236px;
+      width: 36px;
+      height: 438px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      z-index: 12;
+    }
+    .seam-bar {
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, var(--crimson) 20%, #FF8274 50%, var(--crimson) 80%, transparent);
+      box-shadow: 0 0 30px rgba(223, 54, 40, 0.95);
+    }
+
+    /* 底部统一报送标尺 */
+    #unified-ruler {
+      position: absolute;
+      left: 144px;
+      right: 144px;
+      top: 716px;
+      height: 150px;
+      background: rgba(10, 13, 18, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.45);
+      padding: 22px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    .ruler-ticks {
+      width: 100%;
+      height: 28px;
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(200, 168, 107, 0.72) 0px,
+        rgba(200, 168, 107, 0.72) 2px,
+        transparent 2px,
+        transparent 24px
+      );
+      position: relative;
+      overflow: hidden;
+    }
+    #ruler-scan {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--crimson);
+      box-shadow: 0 0 18px rgba(223, 54, 40, 0.95);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .ruler-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--ivory);
+    }
+    .ruler-highlight {
+      color: var(--brass);
+      letter-spacing: 2px;
+    }
+
+    /* ================= ACT IV (重铸版): 光圈校准 × 阳光双支柱 × 审片落印 ================= */
+    #act4-backdrop-glow {
+      position: absolute;
+      left: 360px;
+      top: 120px;
+      width: 1200px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, rgba(200, 168, 107, 0.16) 0%, rgba(20, 25, 34, 0.25) 42%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #act4-lens-rig {
+      position: absolute;
+      left: 710px;
+      top: 190px;
+      width: 500px;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .lens-ring-outer {
+      position: absolute;
+      width: 470px;
+      height: 470px;
+      border-radius: 50%;
+      border: 2px solid rgba(200, 168, 107, 0.55);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 48px rgba(200, 168, 107, 0.12);
+    }
+    .lens-ring-inner {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 2px dashed rgba(223, 54, 40, 0.58);
+    }
+    #act4-evasion-card {
+      position: relative;
+      z-index: 4;
+      width: 560px;
+      padding: 36px 44px;
+      background: rgba(14, 18, 26, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.45);
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
+    }
+    #act4-evasion-strike {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      top: 56%;
+      height: 5px;
+      background: var(--crimson);
+      box-shadow: 0 0 20px rgba(223, 54, 40, 0.95);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    #act4-horizon {
+      position: absolute;
+      left: 180px;
+      right: 180px;
+      top: 256px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--brass) 20%, #FFF2D6 50%, var(--brass) 80%, transparent);
+      box-shadow: 0 0 36px rgba(200, 168, 107, 0.85);
+      transform: scaleX(0);
+      transform-origin: center center;
+      opacity: 0;
+    }
+    #act4-kicker {
+      position: absolute;
+      left: 260px;
+      right: 260px;
+      top: 132px;
+      text-align: center;
+      opacity: 0;
+    }
+    .kicker-muted {
+      font-size: 26px;
+      color: var(--brass);
+      letter-spacing: 5px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .kicker-bold {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--ivory);
+      letter-spacing: 4px;
+    }
+    #act4-pillars {
+      position: absolute;
+      left: 196px;
+      right: 196px;
+      top: 306px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .pillar-card {
+      background: rgba(20, 25, 34, 0.94);
+      border: 1px solid rgba(200, 168, 107, 0.42);
+      border-top: 6px solid var(--brass);
+      padding: 36px 42px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+    }
+    .pillar-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--brass);
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+    .pillar-h {
+      font-size: 50px;
+      font-weight: 900;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+    .pillar-p {
+      font-size: 28px;
+      color: var(--ivory-soft);
+      line-height: 1.45;
+    }
+
+    #act4-seal {
+      position: absolute;
+      left: 520px;
+      right: 520px;
+      top: 672px;
+      padding: 24px 40px;
+      background: rgba(10, 13, 18, 0.96);
+      border: 3px solid var(--crimson);
+      text-align: center;
+      box-shadow: 0 0 46px rgba(223, 54, 40, 0.42);
+      opacity: 0;
+    }
+    .seal-main {
+      font-size: 50px;
+      font-weight: 900;
+      color: var(--ivory);
+      letter-spacing: 8px;
+    }
+    .seal-sub {
+      margin-top: 8px;
+      font-size: 22px;
+      letter-spacing: 4px;
+      color: var(--brass);
+    }
+
+    /* ================= 电影式底部渐变托底字幕 ================= */
+    #subtitle-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 196px;
+      background: linear-gradient(180deg, rgba(10, 13, 18, 0) 0%, rgba(5, 7, 10, 0.78) 46%, rgba(5, 7, 10, 0.96) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 54px;
+      z-index: 60;
+      pointer-events: none;
+    }
+    #subtitle-text {
+      max-width: 1520px;
+      padding: 0 48px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 1.5px;
+      color: var(--ivory);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+    body.subtitles-off #subtitle-layer { display: none; }
+
+    /* ================= 离线播放器控制条 ================= */
+    #controls {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: min(92vw, 980px);
+      height: 52px;
+      background: rgba(14, 18, 26, 0.92);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      border-radius: 999px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.25s;
+    }
+    body.export-mode #controls,
+    body.controls-hidden #controls {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ctl-btn {
+      background: none;
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      color: var(--ivory);
+      border-radius: 18px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .ctl-btn:hover { border-color: var(--brass); color: var(--brass); }
+    #scrub {
+      flex: 1;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+    #time-display {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ivory-soft);
+      min-width: 104px;
+      text-align: right;
+    }
+    #show-controls-pill {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 101;
+      display: none;
+    }
+    body.controls-hidden:not(.export-mode) #show-controls-pill {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div id="camera-rig">
+        <img id="bg-photo" src="assets/art/bg-wide-lighttable.png" alt="" />
+        <div class="grid-overlay"></div>
+        <div class="corner-tick ct-tl"></div>
+        <div class="corner-tick ct-tr"></div>
+        <div class="corner-tick ct-bl"></div>
+        <div class="corner-tick ct-br"></div>
+
+        <div class="hud-bar">
+          <div class="hud-tag"><span class="hud-dot"></span>LEDGER // CRS-CARF 2.0</div>
+          <div>OBSIDIAN LIGHTBOX · 16:9</div>
+        </div>
+
+        <!-- 贯穿全片的朱红光脉记忆点 -->
+        <div id="crimson-rail"></div>
+
+        <!-- ACT I: 机械银行密码锁盘 -->
+        <div id="act1" class="act">
+          <div id="act1-vault-wrap">
+            <div class="vault-outer-brass" id="vault-outer">
+              <div class="vault-steel-bezel">
+                <svg id="vault-ticks" viewBox="0 0 500 500"></svg>
+                <div id="vault-gear"></div>
+                <div id="vault-core">
+                  <div id="vault-ruby"></div>
+                </div>
+                <div id="vault-needle"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="act1-link-l" class="wing-link"></div>
+          <div id="act1-link-r" class="wing-link"></div>
+
+          <div id="act1-left" class="act1-wing">
+            <div class="wing-eyebrow">ISOLATED ACCOUNT</div>
+            <div class="wing-title">海外离岸银行</div>
+            <div class="wing-sub">传统物理账户隐匿想象</div>
+          </div>
+
+          <div id="act1-right" class="act1-wing">
+            <div class="wing-eyebrow">OFF-GRID WALLET</div>
+            <div class="wing-title">数字加密钱包</div>
+            <div class="wing-sub">链上/电子货币迁移幻觉</div>
+          </div>
+
+          <div id="act1-myth">
+            <div id="act1-myth-text">彻底隐身？</div>
+            <div id="act1-slash"></div>
+          </div>
+        </div>
+
+        <!-- ACT II: 全球 120+ 经纬透明网 -->
+        <div id="act2" class="act">
+          <div id="act2-left-stage">
+            <div id="meridian-rig">
+              <div class="armillary-ring" id="arm-ring-1"></div>
+              <div class="obsidian-globe">
+                <svg id="globe-svg" viewBox="0 0 390 390">
+                  <defs>
+                    <linearGradient id="crimsonBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#C8A86B" stop-opacity="0.3" />
+                      <stop offset="50%" stop-color="#DF3628" stop-opacity="1" />
+                      <stop offset="100%" stop-color="#EFE9DC" stop-opacity="0.9" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="195" cy="195" rx="188" ry="62" fill="none" stroke="rgba(200,168,107,0.28)" stroke-width="1.5" />
+                  <ellipse cx="195" cy="195" rx="188" ry="125" fill="none" stroke="rgba(200,168,107,0.22)" stroke-width="1.5" />
+                  <ellipse cx="195" cy="195" rx="74" ry="188" fill="none" stroke="rgba(200,168,107,0.28)" stroke-width="1.5" />
+                  <ellipse cx="195" cy="195" rx="140" ry="188" fill="none" stroke="rgba(200,168,107,0.2)" stroke-width="1.5" />
+                  <path class="geo-arc" d="M 52 215 Q 195 76 336 164" fill="none" stroke="url(#crimsonBeamGrad)" stroke-width="3" stroke-dasharray="360" stroke-dashoffset="360" />
+                  <path class="geo-arc" d="M 78 118 Q 210 218 320 278" fill="none" stroke="url(#crimsonBeamGrad)" stroke-width="2.5" stroke-dasharray="360" stroke-dashoffset="360" />
+                  <path class="geo-arc" d="M 90 292 Q 192 182 316 96" fill="none" stroke="url(#crimsonBeamGrad)" stroke-width="2.5" stroke-dasharray="360" stroke-dashoffset="360" />
+                  <circle class="geo-pin" cx="52" cy="215" r="6" fill="#C8A86B" opacity="0" />
+                  <circle class="geo-pin" cx="336" cy="164" r="7" fill="#DF3628" opacity="0" />
+                  <circle class="geo-pin" cx="78" cy="118" r="5" fill="#C8A86B" opacity="0" />
+                  <circle class="geo-pin" cx="320" cy="278" r="6" fill="#DF3628" opacity="0" />
+                  <circle class="geo-pin" cx="316" cy="96" r="6" fill="#EFE9DC" opacity="0" />
+                </svg>
+              </div>
+              <div class="armillary-ring-2" id="arm-ring-2"></div>
+            </div>
+
+            <div id="act2-old-era">
+              <div style="font-size:24px;color:#B8B0A2;letter-spacing:2px;">PAST ERA</div>
+              <div style="font-size:40px;font-weight:900;color:#EFE9DC;margin-top:6px;">早期单向保密阶段</div>
+            </div>
+
+            <div id="act2-stat-box">
+              <div class="stat-120">120+</div>
+              <div>
+                <div class="stat-caption-title">司法辖区自动交换</div>
+                <div class="stat-caption-sub">跨国银行与托管情报年报互通</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="act2-right-stage">
+            <div id="act2-crs-header">
+              <div class="crs-tag">CRS 共同申报准则</div>
+              <div class="crs-sub">PENETRATION LEDGER</div>
+            </div>
+
+            <div id="triad-1" class="triad-slot">
+              <div style="display:flex;align-items:baseline;">
+                <span class="triad-index">01</span>
+                <span class="triad-name">账户余额</span>
+              </div>
+              <span class="triad-detail">年末及流水净值存量</span>
+            </div>
+
+            <div id="triad-2" class="triad-slot">
+              <div style="display:flex;align-items:baseline;">
+                <span class="triad-index">02</span>
+                <span class="triad-name">利息与分红</span>
+              </div>
+              <span class="triad-detail">投资收益与处置总收入</span>
+            </div>
+
+            <div id="triad-3" class="triad-slot">
+              <div style="display:flex;align-items:baseline;">
+                <span class="triad-index">03</span>
+                <span class="triad-name">实际控制人</span>
+              </div>
+              <span class="triad-detail">穿透壳公司溯源自然人</span>
+            </div>
+
+            <div id="act2-web-badge">三项要素贯通 · 形成透明报送网</div>
+          </div>
+        </div>
+
+        <!-- ACT III: CRS 2.0 × CARF 双轨合拢 -->
+        <div id="act3" class="act">
+          <div id="act3-header">
+            <div class="act3-title">框架双轨物理合拢</div>
+            <div class="act3-kicker">CRS 2.0 × CARF CONVERGENCE</div>
+          </div>
+
+          <div id="clamp-left" class="clamp-panel">
+            <svg class="crypto-prism" viewBox="0 0 148 148">
+              <circle cx="74" cy="74" r="56" fill="rgba(12,16,22,0.9)" stroke="#C8A86B" stroke-width="2" />
+              <circle cx="74" cy="74" r="40" fill="none" stroke="rgba(200,168,107,0.45)" stroke-width="1.5" stroke-dasharray="6 6" />
+              <rect x="46" y="48" width="56" height="52" fill="none" stroke="#EFE9DC" stroke-width="2" />
+              <line x1="56" y1="64" x2="92" y2="64" stroke="#C8A86B" stroke-width="3" />
+              <line x1="56" y1="76" x2="84" y2="76" stroke="rgba(239,233,220,0.65)" stroke-width="2" />
+              <line x1="56" y1="88" x2="88" y2="88" stroke="rgba(239,233,220,0.45)" stroke-width="2" />
+            </svg>
+            <div class="panel-badge">TRADITIONAL TRACK</div>
+            <div class="panel-h1">CRS 2.0</div>
+            <div class="panel-desc">覆盖传统海外银行账户<br />托管、股权与特定电子货币</div>
+          </div>
+
+          <div id="clamp-seam"><div class="seam-bar"></div></div>
+
+          <div id="clamp-right" class="clamp-panel">
+            <svg class="crypto-prism" viewBox="0 0 148 148">
+              <defs>
+                <linearGradient id="prismMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3C4656" />
+                  <stop offset="50%" stop-color="#191F29" />
+                  <stop offset="100%" stop-color="#0C1016" />
+                </linearGradient>
+              </defs>
+              <polygon points="74,10 132,44 132,104 74,138 16,104 16,44" fill="url(#prismMetal)" stroke="#C8A86B" stroke-width="2" />
+              <polygon points="74,26 116,50 116,98 74,122 32,98 32,50" fill="none" stroke="rgba(223,54,40,0.85)" stroke-width="2.5" />
+              <line x1="74" y1="10" x2="74" y2="138" stroke="rgba(200,168,107,0.45)" stroke-width="1.5" />
+              <circle cx="74" cy="74" r="10" fill="#DF3628" />
+            </svg>
+            <div class="panel-badge" style="color:#EFE9DC;border-color:#DF3628;">DIGITAL EXTENSION</div>
+            <div class="panel-h1">CARF 框架</div>
+            <div class="panel-desc">纳入曾经游离在外的<br />加密资产服务商与数字钱包</div>
+          </div>
+
+          <div id="unified-ruler">
+            <div class="ruler-ticks"><div id="ruler-scan"></div></div>
+            <div class="ruler-labels">
+              <span>传统金融 × 电子货币 × 加密资产</span>
+              <span class="ruler-highlight">纳入同一套全球报送标尺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACT IV (重铸版): 光圈校准 × 阳光双支柱 × 审片落印 -->
+        <div id="act4" class="act">
+          <div id="act4-backdrop-glow"></div>
+
+          <div id="act4-lens-rig">
+            <div id="act4-ring-outer" class="lens-ring-outer"></div>
+            <div id="act4-ring-inner" class="lens-ring-inner"></div>
+            <div id="act4-evasion-card">
+              <div style="font-size:22px;color:#C8A86B;letter-spacing:4px;font-weight:900;margin-bottom:12px;">EVASION FALLACY</div>
+              <div style="font-size:48px;font-weight:900;color:#EFE9DC;letter-spacing:3px;">躲避信息交换</div>
+              <div style="font-size:24px;color:#B8B0A2;margin-top:10px;">短期侥幸套利终将暴露于透明标尺</div>
+              <div id="act4-evasion-strike"></div>
+            </div>
+          </div>
+
+          <div id="act4-kicker">
+            <div id="act4-kicker-sub" class="kicker-muted">TRANSPARENT ARCHITECTURE</div>
+            <div id="act4-kicker-bold" class="kicker-bold">在阳光下重构跨境合规架构</div>
+          </div>
+
+          <div id="act4-horizon"></div>
+
+          <div id="act4-pillars">
+            <div id="pillar-1" class="pillar-card">
+              <div class="pillar-num">PILLAR 01 · TAX RESIDENCY</div>
+              <div class="pillar-h">税务居民身份</div>
+              <div class="pillar-p">在阳光下厘清居住天数、管理中心与条约归属，消除身份冲突。</div>
+            </div>
+            <div id="pillar-2" class="pillar-card" style="border-top-color:var(--crimson);">
+              <div class="pillar-num">PILLAR 02 · FULL FILING</div>
+              <div class="pillar-h">合规穿透申报</div>
+              <div class="pillar-p">主动匹配账户余额、分红收益与实体层级，确保可经受双边核验。</div>
+            </div>
+          </div>
+
+          <div id="act4-seal">
+            <div class="seal-main">阳光规划 · 一次做对</div>
+            <div class="seal-sub">CRS 2.0 + CARF COMPLIANCE VERIFIED</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtitle-layer">
+        <div id="subtitle-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="btn-play" class="ctl-btn">播放</button>
+    <button id="btn-replay" class="ctl-btn">重播</button>
+    <input id="scrub" type="range" min="0" max="35.5" step="0.01" value="0" />
+    <span id="time-display">00.00 / 35.50</span>
+    <button id="btn-sub" class="ctl-btn">字幕: 开</button>
+    <button id="btn-hide" class="ctl-btn">隐藏</button>
+  </div>
+  <button id="show-controls-pill" class="ctl-btn">显示控制条</button>
+
+  <audio id="voice-audio" src="assets/audio/mix.wav" preload="auto"></audio>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const TOTAL_SEC = 35.5;
+      const SUBTITLES = [
+        { start: 0.15, end: 1.32, text: "很多人至今以为" },
+        { start: 1.50, end: 3.45, text: "把资产放进海外离岸银行" },
+        { start: 3.65, end: 5.10, text: "或者转进数字钱包" },
+        { start: 5.25, end: 6.55, text: "就等于彻底隐身" },
+        { start: 6.68, end: 8.15, text: "但从早期单向保密" },
+        { start: 8.32, end: 12.02, text: "到如今全球一百二十多个司法辖区自动交换" },
+        { start: 12.10, end: 14.00, text: "CRS 早就把账户余额" },
+        { start: 14.18, end: 16.92, text: "利息分红和实控人连成了一张透明网" },
+        { start: 17.06, end: 18.30, text: "更关键的是" },
+        { start: 18.35, end: 20.72, text: "CRS 2.0 与 CARF 框架已经合拢" },
+        { start: 20.90, end: 23.92, text: "过去游离在外的电子货币与加密资产服务商" },
+        { start: 24.10, end: 26.20, text: "也正被纳入同一套报送标尺" },
+        { start: 26.35, end: 27.60, text: "跨境规划的核心" },
+        { start: 27.76, end: 29.52, text: "从来不是躲避信息交换" },
+        { start: 29.68, end: 33.48, text: "而是在阳光下把税务居民身份与合规申报一次做对" }
+      ];
+
+      // 渲染 60 个精密保险库刻槽（SVG 无文字数字）
+      const ticksSvg = document.getElementById("vault-ticks");
+      for (let i = 0; i < 60; i++) {
+        const angle = (i * 6) * Math.PI / 180;
+        const isMajor = i % 5 === 0;
+        const r1 = 236;
+        const r2 = isMajor ? 208 : 222;
+        const x1 = 250 + r1 * Math.cos(angle);
+        const y1 = 250 + r1 * Math.sin(angle);
+        const x2 = 250 + r2 * Math.cos(angle);
+        const y2 = 250 + r2 * Math.sin(angle);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1));
+        line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", isMajor ? "#C8A86B" : "rgba(239,233,220,0.28)");
+        line.setAttribute("stroke-width", isMajor ? "3" : "1.5");
+        ticksSvg.appendChild(line);
+      }
+
+      const isExport = new URLSearchParams(window.location.search).get("export") === "1";
+      if (isExport) {
+        document.body.classList.add("export-mode");
+      }
+
+      function fitStage() {
+        const stage = document.getElementById("stage");
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min(vw / 1920, vh / 1080);
+        stage.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitStage);
+      fitStage();
+
+      // 构建唯一确定性 GSAP 主时间轴
+      const tl = gsap.timeline({ paused: true });
+
+      // ===== ACT I (0.00 -> 6.68s) =====
+      tl.set("#act1", { autoAlpha: 1 }, 0);
+      tl.fromTo("#act1-vault-wrap", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.05);
+      tl.to("#vault-outer", { rotation: 28, duration: 5.2, ease: "power1.inOut" }, 0.25);
+      tl.to("#vault-gear", { rotation: -46, duration: 5.2, ease: "power1.inOut" }, 0.25);
+      tl.to("#vault-needle", { rotation: 14, duration: 1.1, ease: "power2.out" }, 1.50);
+      tl.fromTo("#act1-link-l", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.42, ease: "power3.out" }, 1.48);
+      tl.fromTo("#act1-left", { x: 64, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 1.50);
+      tl.to("#vault-needle", { rotation: -16, duration: 1.0, ease: "power2.out" }, 3.70);
+      tl.fromTo("#act1-link-r", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.42, ease: "power3.out" }, 3.68);
+      tl.fromTo("#act1-right", { x: -64, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 3.70);
+      tl.fromTo("#act1-myth", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 4.75);
+
+      // 5.45s 粉碎「彻底隐身」：刻针重击回正 + 激光从 426px 中心横贯劈开 + 相机微震
+      tl.set("#crimson-rail", { top: 426 }, 5.45);
+      tl.to("#vault-needle", { rotation: 90, duration: 0.22, ease: "power4.in" }, 5.40);
+      tl.to("#act1-slash", { scaleX: 1, duration: 0.28, ease: "power3.out" }, 5.45);
+      tl.fromTo("#crimson-rail", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.38, ease: "power3.out" }, 5.55);
+      tl.to("#camera-rig", { x: -4, y: 3, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 5.45);
+      tl.to("#camera-rig", { x: 0, y: 0, duration: 0.05 }, 5.66);
+
+      // Act I -> Act II 传递退出 (6.20 -> 6.68s)
+      tl.to(["#act1-left", "#act1-right", "#act1-link-l", "#act1-link-r"], { opacity: 0, duration: 0.38, ease: "power2.in" }, 6.22);
+      tl.to(["#act1-vault-wrap", "#act1-myth"], { scale: 0.85, opacity: 0, duration: 0.42, ease: "power2.in" }, 6.24);
+      tl.set("#act1", { autoAlpha: 0 }, 6.68);
+
+      // ===== ACT II (6.68 -> 17.06s) =====
+      tl.set("#act2", { autoAlpha: 1 }, 6.68);
+      tl.to("#crimson-rail", { top: 146, opacity: 0.82, duration: 0.55, ease: "power3.inOut" }, 6.68);
+      tl.fromTo("#meridian-rig", { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 6.72);
+      tl.fromTo("#act2-old-era", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 6.85);
+      tl.to("#arm-ring-1", { rotation: 36, duration: 9.8, ease: "none" }, 6.8);
+      tl.to("#arm-ring-2", { rotation: -48, duration: 9.8, ease: "none" }, 6.8);
+
+      // 9.45s 切换为 120+ 全球自动交换网
+      tl.to("#act2-old-era", { y: -16, opacity: 0, duration: 0.32, ease: "power2.in" }, 9.10);
+      tl.fromTo("#act2-stat-box", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 9.45);
+      tl.to(".geo-arc", { strokeDashoffset: 0, duration: 1.35, stagger: 0.25, ease: "power2.out" }, 9.40);
+      tl.to(".geo-pin", { opacity: 1, duration: 0.25, stagger: 0.14 }, 9.75);
+
+      // 12.12s CRS 与三联审片槽依次落锁
+      tl.fromTo("#act2-crs-header", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 12.12);
+      tl.to("#triad-1", { clipPath: "inset(0 0% 0 0)", duration: 0.48, ease: "power3.out" }, 12.65);
+      tl.to("#triad-2", { clipPath: "inset(0 0% 0 0)", duration: 0.48, ease: "power3.out" }, 14.15);
+      tl.to("#triad-3", { clipPath: "inset(0 0% 0 0)", duration: 0.48, ease: "power3.out" }, 15.05);
+      tl.fromTo("#act2-web-badge", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.2)" }, 15.85);
+
+      // Act II -> Act III 过渡
+      tl.to(["#act2-left-stage", "#act2-right-stage"], { y: -28, opacity: 0, duration: 0.42, ease: "power2.in" }, 16.64);
+      tl.set("#act2", { autoAlpha: 0 }, 17.06);
+
+      // ===== ACT III (17.06 -> 26.35s) =====
+      tl.set("#act3", { autoAlpha: 1 }, 17.06);
+      tl.to("#crimson-rail", { top: 218, opacity: 0.9, duration: 0.42, ease: "power3.out" }, 17.06);
+      tl.fromTo("#act3-header", { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 17.12);
+      tl.fromTo("#clamp-left", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 17.50);
+      tl.fromTo("#clamp-right", { x: 140, rotation: 2.5, opacity: 0 }, { x: 0, rotation: 2.5, opacity: 1, duration: 0.55, ease: "power3.out" }, 18.65);
+
+      // 20.15s 双轨重击合拢！
+      tl.to("#clamp-left", { x: 46, duration: 0.34, ease: "power4.in" }, 19.82);
+      tl.to("#clamp-right", { x: -46, rotation: 0, duration: 0.34, ease: "power4.in" }, 19.82);
+      tl.fromTo("#clamp-seam", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.25, ease: "power3.out" }, 20.14);
+      tl.to("#camera-rig", { x: 4, y: -3, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 20.15);
+      tl.to("#camera-rig", { x: 0, y: 0, duration: 0.05 }, 20.36);
+
+      // 22.10s..25.5s 底部统一标尺展开扫描
+      tl.fromTo("#unified-ruler", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 22.10);
+      tl.to("#ruler-scan", { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 24.10);
+
+      // Act III -> Act IV 收束
+      tl.to(["#act3-header", "#clamp-left", "#clamp-right", "#clamp-seam", "#unified-ruler"], { opacity: 0, y: 18, duration: 0.42, ease: "power2.in" }, 25.92);
+      tl.set("#act3", { autoAlpha: 0 }, 26.35);
+
+      // ===== ACT IV (重铸版: 26.35 -> 35.50s) =====
+      tl.set("#act4", { autoAlpha: 1 }, 26.35);
+      tl.to("#crimson-rail", { top: 440, scaleX: 0.42, opacity: 0.85, duration: 0.45, ease: "power3.inOut" }, 26.35);
+      tl.fromTo("#act4-backdrop-glow", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 0.75, duration: 0.85, ease: "power2.out" }, 26.40);
+      tl.fromTo("#act4-lens-rig", { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.58, ease: "power3.out" }, 26.45);
+      tl.to("#act4-ring-outer", { rotation: 24, duration: 2.8, ease: "power1.inOut" }, 26.45);
+      tl.to("#act4-ring-inner", { rotation: -32, duration: 2.8, ease: "power1.inOut" }, 26.45);
+      tl.to("#act4-evasion-strike", { scaleX: 1, duration: 0.42, ease: "power3.out" }, 27.95);
+
+      // 29.40s 告别躲避卡片 → 29.70s 展开阳光地平线与双支柱
+      tl.to("#act4-lens-rig", { scale: 1.12, opacity: 0, duration: 0.36, ease: "power2.in" }, 29.32);
+      tl.to("#crimson-rail", { top: 256, scaleX: 0, opacity: 0, duration: 0.35, ease: "power2.in" }, 29.45);
+      tl.to("#act4-backdrop-glow", { opacity: 1, duration: 0.8 }, 29.70);
+      tl.fromTo("#act4-horizon", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.68, ease: "power3.out" }, 29.70);
+      tl.fromTo("#act4-kicker", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 29.85);
+      tl.fromTo("#pillar-1", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 30.38);
+      tl.fromTo("#pillar-2", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 31.35);
+      tl.fromTo("#act4-seal", { scale: 1.24, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "power4.in" }, 32.55);
+      tl.to("#camera-rig", { y: 3, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, 32.85);
+      tl.to("#camera-rig", { y: 0, duration: 0.04 }, 32.95);
+      // 保持电影海报定格至 35.50s
+      tl.to("#act4", { opacity: 1, duration: 0.1 }, TOTAL_SEC);
+
+      const subtitleEl = document.getElementById("subtitle-text");
+      const scrubEl = document.getElementById("scrub");
+      const timeDisplay = document.getElementById("time-display");
+      const audioEl = document.getElementById("voice-audio");
+      const playBtn = document.getElementById("btn-play");
+
+      let currentTimeSec = 0;
+      let playing = false;
+      let rafId = null;
+      let playAnchorWall = 0;
+      let playAnchorTime = 0;
+
+      function updateSubtitle(sec) {
+        let active = null;
+        for (let i = 0; i < SUBTITLES.length; i++) {
+          if (sec >= SUBTITLES[i].start && sec <= SUBTITLES[i].end) {
+            active = SUBTITLES[i];
+            break;
+          }
+        }
+        if (active) {
+          subtitleEl.textContent = active.text;
+          subtitleEl.style.opacity = "1";
+        } else {
+          subtitleEl.style.opacity = "0";
+        }
+      }
+
+      window.seekTo = function (sec) {
+        const clamped = Math.max(0, Math.min(TOTAL_SEC, Number(sec) || 0));
+        currentTimeSec = clamped;
+        tl.seek(clamped, false);
+        updateSubtitle(clamped);
+        scrubEl.value = clamped.toFixed(2);
+        timeDisplay.textContent = `${clamped.toFixed(2).padStart(5, "0")} / ${TOTAL_SEC.toFixed(2)}`;
+      };
+
+      function tick() {
+        if (!playing) return;
+        const t = (!audioEl.paused && !Number.isNaN(audioEl.currentTime))
+          ? audioEl.currentTime
+          : playAnchorTime + (performance.now() - playAnchorWall) / 1000;
+        if (t >= TOTAL_SEC) {
+          window.seekTo(TOTAL_SEC);
+          pausePlay();
+          return;
+        }
+        window.seekTo(t);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startPlay() {
+        if (currentTimeSec >= TOTAL_SEC - 0.05) {
+          window.seekTo(0);
+        }
+        playing = true;
+        playBtn.textContent = "暂停";
+        playAnchorTime = currentTimeSec;
+        playAnchorWall = performance.now();
+        audioEl.currentTime = currentTimeSec;
+        audioEl.play().catch(() => {});
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function pausePlay() {
+        playing = false;
+        playBtn.textContent = "播放";
+        audioEl.pause();
+        if (rafId) cancelAnimationFrame(rafId);
+      }
+
+      playBtn.addEventListener("click", () => (playing ? pausePlay() : startPlay()));
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        pausePlay();
+        window.seekTo(0);
+        startPlay();
+      });
+      scrubEl.addEventListener("input", (e) => {
+        pausePlay();
+        const v = Number(e.target.value);
+        audioEl.currentTime = v;
+        window.seekTo(v);
+      });
+      document.getElementById("btn-sub").addEventListener("click", (e) => {
+        const off = document.body.classList.toggle("subtitles-off");
+        e.target.textContent = off ? "字幕: 关" : "字幕: 开";
+      });
+      document.getElementById("btn-hide").addEventListener("click", () => {
+        document.body.classList.add("controls-hidden");
+      });
+      document.getElementById("show-controls-pill").addEventListener("click", () => {
+        document.body.classList.remove("controls-hidden");
+      });
+
+      window.seekTo(0);
+
+      // 等待离线字体与底图解码完成再开放 __ready
+      const bgImg = document.getElementById("bg-photo");
+      const imgReady = bgImg.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            bgImg.addEventListener("load", resolve, { once: true });
+            bgImg.addEventListener("error", resolve, { once: true });
+          });
+
+      Promise.all([document.fonts.ready, imgReady]).then(() => {
+        window.__ready = true;
+      });
+    })();
+  </script>
+</body>
+</html>

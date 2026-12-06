@@ -1,0 +1,48 @@
+{
+  "fps": 30,
+  "totalSec": 35.5,
+  "totalFrames": 1065,
+  "voiceOffsetSec": 0.15,
+  "voiceDurationSec": 33.336,
+  "voiceKind": "tts-preview",
+  "acts": [
+    {"id": "ACT1", "title": "隐身幻觉与保险库解耦", "startSec": 0.0, "endSec": 6.68},
+    {"id": "ACT2", "title": "120+ 辖区透明交换网", "startSec": 6.68, "endSec": 17.06},
+    {"id": "ACT3", "title": "CRS 2.0 与 CARF 双轨合拢", "startSec": 17.06, "endSec": 26.35},
+    {"id": "ACT4", "title": "阳光下把合规一次做对", "startSec": 26.35, "endSec": 35.5}
+  ],
+  "subtitles": [
+    {"start": 0.15, "end": 1.32, "text": "很多人至今以为"},
+    {"start": 1.50, "end": 3.45, "text": "把资产放进海外离岸银行"},
+    {"start": 3.65, "end": 5.10, "text": "或者转进数字钱包"},
+    {"start": 5.25, "end": 6.55, "text": "就等于彻底隐身"},
+    {"start": 6.68, "end": 8.15, "text": "但从早期单向保密"},
+    {"start": 8.32, "end": 12.02, "text": "到如今全球一百二十多个司法辖区自动交换"},
+    {"start": 12.10, "end": 14.00, "text": "CRS 早就把账户余额"},
+    {"start": 14.18, "end": 16.92, "text": "利息分红和实控人连成了一张透明网"},
+    {"start": 17.06, "end": 18.30, "text": "更关键的是"},
+    {"start": 18.35, "end": 20.72, "text": "CRS 2.0 与 CARF 框架已经合拢"},
+    {"start": 20.90, "end": 23.92, "text": "过去游离在外的电子货币与加密资产服务商"},
+    {"start": 24.10, "end": 26.20, "text": "也正被纳入同一套报送标尺"},
+    {"start": 26.35, "end": 27.60, "text": "跨境规划的核心"},
+    {"start": 27.76, "end": 29.52, "text": "从来不是躲避信息交换"},
+    {"start": 29.68, "end": 33.48, "text": "而是在阳光下把税务居民身份与合规申报一次做对"}
+  ],
+  "cues": {
+    "vaultUnlock": 1.5,
+    "digitalWallet": 3.7,
+    "mythShatter": 5.45,
+    "beamBreakout": 6.68,
+    "jurisdictions120": 9.45,
+    "crsTrigger": 12.12,
+    "triadNodes": 14.2,
+    "transparentWeb": 15.85,
+    "frameworkClamp": 18.38,
+    "clampLock": 20.15,
+    "carfModules": 22.1,
+    "unifiedRuler": 25.05,
+    "recenter": 26.35,
+    "sunlightVerdict": 29.7,
+    "finalStamp": 32.55
+  }
+}
