@@ -96,6 +96,25 @@ def test_command_whitelist_and_no_dangerous_flags():
     assert resumed[resumed.index("--resume") + 1] == "sid" and "--session-id" not in resumed
 
 
+def test_user_default_model(tmp_path: Path):
+    assert wa.user_default_model(tmp_path) is None
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude" / "settings.json").write_text(json.dumps({"model": "opus", "hooks": {"x": 1}}), encoding="utf-8")
+    assert wa.user_default_model(tmp_path) == "opus"
+    (tmp_path / ".claude" / "settings.json").write_text(json.dumps({"model": "a b; rm"}), encoding="utf-8")
+    assert wa.user_default_model(tmp_path) is None
+
+
+def test_default_model_is_passed_when_unspecified(ws, monkeypatch, tmp_path):
+    home = tmp_path / "home"
+    (home / ".claude").mkdir(parents=True)
+    (home / ".claude" / "settings.json").write_text(json.dumps({"model": "sonnet"}), encoding="utf-8")
+    monkeypatch.setattr(wa.Path, "home", classmethod(lambda cls: home))
+    _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    argv = json.loads(ws["argv"].read_text(encoding="utf-8"))
+    assert argv[argv.index("--model") + 1] == "sonnet"
+
+
 def test_prompt_lists_items_bounds_and_report_path():
     items = [{"id": "FB-001", "timeSec": 1.5, "frame": 45, "comment": "太暗", "severity": "must", "category": "质感",
               "history": [{"to": "reopened", "note": "还是暗"}]}]

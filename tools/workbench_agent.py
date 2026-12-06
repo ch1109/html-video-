@@ -70,6 +70,18 @@ def find_claude_bin(env: dict[str, str] | None = None) -> str:
     raise AgentError("AGENT_UNAVAILABLE", f"找不到 Claude Code 命令行；可用环境变量 {CLAUDE_BIN_ENV} 指定路径", 503)
 
 
+def user_default_model(home: Path | None = None) -> str | None:
+    """读取用户级 Claude Code 设置中的 model（只取这一项）。
+
+    Agent 以 `--setting-sources project` 运行（不加载用户 hooks/插件），用户设置里的默认模型
+    因此不会生效；这里显式读出来再传 `--model`，保证「跟随你的默认模型」名副其实。
+    """
+    p = (home or Path.home()) / ".claude" / "settings.json"
+    data = _read_json(p)
+    model = data.get("model") if isinstance(data, dict) else None
+    return model if isinstance(model, str) and MODEL_RE.match(model) else None
+
+
 def allowed_tools(project_id: str) -> list[str]:
     proj = f"projects/{project_id}"
     tools = ["Read", "Glob", "Grep", f"Edit(./{proj}/**)", f"Write(./{proj}/**)"]
@@ -379,6 +391,7 @@ class RevisionRun:
         model = str(p.get("model") or "").strip() or None
         if model and not MODEL_RE.match(model):
             raise AgentError("INVALID_MODEL", f"非法模型名：{model}")
+        model = model or user_default_model()
         self.budget = budget
         self.model = model
         self.auto_render = p.get("autoRender", True) is not False
