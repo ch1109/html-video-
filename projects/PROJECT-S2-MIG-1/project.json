@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-MIG-1",
   "title": "M1 数据与比例对比（跨境税制）",
-  "status": "awaiting_review",
+  "status": "revising",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "faithful",
@@ -341,6 +341,12 @@
       "at": "2026-12-06T14:45:17",
       "runId": "RUN-20261206-144517-c92f",
       "note": "S2-T5 独立复核与定向修订全门禁通过，待用户验收"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T15:37:57",
+      "runId": "RUN-20261206-153757-f0cb",
+      "note": "S2-T7 审美验收退回：用户反馈素材与 UI 质感偏廉价、动效不够灵动；暂缓 STYLE-001@1.0.0 L5 发布，保留作 S2 工具链与迁移验证基线，审美转向 PROJECT-M3-DIRECTOR (v002) 与 director-craft.md 工艺重铸"
     }
   ],
   "timing": {

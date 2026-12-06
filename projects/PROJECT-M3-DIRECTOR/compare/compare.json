@@ -1,0 +1,350 @@
+{
+  "a": {
+    "label": "PROJECT-S2-EVOLVE (v005)",
+    "path": "projects/PROJECT-S2-EVOLVE/exports/v005.mp4",
+    "sha256": "ec29a1492ed5e88c7d1349b311042d9f0278fd727fdd6bfaa257d0a460642190",
+    "sizeBytes": 5598336,
+    "durationSec": 43.0,
+    "rhythm": {
+      "windows": 27,
+      "windowsPerSec": 0.628,
+      "holdMedianSec": 1.25,
+      "holdLongestSec": 2.4
+    },
+    "continuousOver2s": [],
+    "checks": {
+      "spec": {
+        "state": "pass",
+        "value": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        }
+      },
+      "duration": {
+        "state": "pass",
+        "value": {
+          "frames": 1290
+        }
+      },
+      "audio-present": {
+        "state": "pass",
+        "value": true
+      },
+      "decode": {
+        "state": "pass",
+        "value": null
+      },
+      "loudness": {
+        "state": "pass",
+        "value": {
+          "I": -16.0,
+          "LRA": 0.9,
+          "TP": -3.9
+        }
+      },
+      "clipping": {
+        "state": "pass",
+        "value": -3.9
+      },
+      "silence": {
+        "state": "pass",
+        "value": [
+          [
+            41.793479,
+            43.008
+          ]
+        ]
+      },
+      "edge-silence": {
+        "state": "pass",
+        "value": {
+          "headSec": 0.0,
+          "tailSec": 1.215
+        }
+      },
+      "first-frame": {
+        "state": "pass",
+        "value": 0.9965
+      },
+      "static-run": {
+        "state": "pass",
+        "value": {
+          "startFrame": 792,
+          "endFrame": 847,
+          "sec": 1.867
+        }
+      },
+      "blank-run": {
+        "state": "pass",
+        "value": []
+      }
+    }
+  },
+  "b": {
+    "label": "PROJECT-M3-DIRECTOR (v002)",
+    "path": "projects/PROJECT-M3-DIRECTOR/exports/m3-director-v002.mp4",
+    "sha256": "7721dffcd57b55cd7df259ef4578bb44b146134efd2f8ed5cfe0767da28af55f",
+    "sizeBytes": 13383809,
+    "durationSec": 43.0,
+    "rhythm": {
+      "windows": 30,
+      "windowsPerSec": 0.698,
+      "holdMedianSec": 1.1,
+      "holdLongestSec": 2.43
+    },
+    "continuousOver2s": [],
+    "checks": {
+      "spec": {
+        "state": "pass",
+        "value": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        }
+      },
+      "duration": {
+        "state": "pass",
+        "value": {
+          "frames": 1290
+        }
+      },
+      "audio-present": {
+        "state": "pass",
+        "value": true
+      },
+      "decode": {
+        "state": "pass",
+        "value": null
+      },
+      "loudness": {
+        "state": "pass",
+        "value": {
+          "I": -16.0,
+          "LRA": 0.9,
+          "TP": -4.1
+        }
+      },
+      "clipping": {
+        "state": "pass",
+        "value": -4.1
+      },
+      "silence": {
+        "state": "pass",
+        "value": [
+          [
+            41.793479,
+            43.008
+          ]
+        ]
+      },
+      "edge-silence": {
+        "state": "pass",
+        "value": {
+          "headSec": 0.0,
+          "tailSec": 1.215
+        }
+      },
+      "first-frame": {
+        "state": "pass",
+        "value": 0.0702
+      },
+      "static-run": {
+        "state": "needs-review",
+        "value": {
+          "startFrame": 505,
+          "endFrame": 611,
+          "sec": 3.567
+        }
+      },
+      "blank-run": {
+        "state": "pass",
+        "value": []
+      }
+    }
+  },
+  "events": {
+    "pairCount": 21,
+    "unpairedA": [
+      1.3,
+      4.766,
+      28.2,
+      31.866,
+      36.0,
+      40.5
+    ],
+    "unpairedB": [
+      9.133,
+      17.3,
+      23.2,
+      28.966,
+      31.233,
+      33.0,
+      34.433,
+      36.9,
+      41.833
+    ],
+    "pairs": [
+      {
+        "ref": 0.0,
+        "repro": 0.1,
+        "deltaFrames": 3
+      },
+      {
+        "ref": 2.7,
+        "repro": 2.633,
+        "deltaFrames": -2
+      },
+      {
+        "ref": 4.033,
+        "repro": 4.0,
+        "deltaFrames": -1
+      },
+      {
+        "ref": 5.666,
+        "repro": 5.466,
+        "deltaFrames": -6
+      },
+      {
+        "ref": 6.566,
+        "repro": 6.566,
+        "deltaFrames": 0
+      },
+      {
+        "ref": 7.7,
+        "repro": 8.066,
+        "deltaFrames": 11
+      },
+      {
+        "ref": 10.5,
+        "repro": 10.433,
+        "deltaFrames": -2
+      },
+      {
+        "ref": 12.4,
+        "repro": 12.7,
+        "deltaFrames": 9
+      },
+      {
+        "ref": 14.466,
+        "repro": 14.066,
+        "deltaFrames": -12
+      },
+      {
+        "ref": 15.1,
+        "repro": 15.1,
+        "deltaFrames": 0
+      },
+      {
+        "ref": 16.333,
+        "repro": 16.233,
+        "deltaFrames": -3
+      },
+      {
+        "ref": 19.7,
+        "repro": 19.666,
+        "deltaFrames": -1
+      },
+      {
+        "ref": 21.1,
+        "repro": 21.233,
+        "deltaFrames": 4
+      },
+      {
+        "ref": 24.333,
+        "repro": 24.266,
+        "deltaFrames": -2
+      },
+      {
+        "ref": 25.7,
+        "repro": 25.266,
+        "deltaFrames": -13
+      },
+      {
+        "ref": 27.133,
+        "repro": 26.7,
+        "deltaFrames": -13
+      },
+      {
+        "ref": 29.866,
+        "repro": 29.8,
+        "deltaFrames": -2
+      },
+      {
+        "ref": 33.666,
+        "repro": 33.833,
+        "deltaFrames": 5
+      },
+      {
+        "ref": 35.066,
+        "repro": 35.233,
+        "deltaFrames": 5
+      },
+      {
+        "ref": 38.0,
+        "repro": 37.633,
+        "deltaFrames": -11
+      },
+      {
+        "ref": 39.033,
+        "repro": 38.9,
+        "deltaFrames": -4
+      }
+    ]
+  },
+  "look": {
+    "ok": true,
+    "video": "projects/PROJECT-M3-DIRECTOR/exports/m3-director-v002.mp4",
+    "compare": "projects/PROJECT-S2-EVOLVE/exports/v005.mp4",
+    "start": 0,
+    "end": 43,
+    "reference": {
+      "frames": 86,
+      "luma": 32.5,
+      "contrast": 35,
+      "saturation": 0.285,
+      "bw_share": 0.08,
+      "warmth": -1.5
+    },
+    "other": {
+      "frames": 86,
+      "luma": 182,
+      "contrast": 40.5,
+      "saturation": 0.081,
+      "bw_share": 0.2,
+      "warmth": -15.7
+    },
+    "luma_ratio": 5.6,
+    "contrast_ratio": 1.16,
+    "saturation_ratio": 0.28,
+    "bw_share_diff": 0.12,
+    "warmth_diff": -14.2,
+    "same_look": false
+  },
+  "moments": [
+    0.0,
+    2.633,
+    4.766,
+    7.7,
+    12.4,
+    14.466,
+    16.333,
+    19.666,
+    23.0,
+    25.266,
+    27.133,
+    28.966,
+    33.666,
+    36.0,
+    38.0,
+    40.5
+  ],
+  "localArtifacts": {
+    "sideBySideVideo": "local/evolve-vs-director.mp4",
+    "pairsSheet": "local/evolve-vs-director-pairs.png"
+  }
+}

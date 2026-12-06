@@ -41,7 +41,7 @@
 - 验证：配方边界渲染与 `hf_check` 通过（10/10 边界用例 0 errors）；`sync_registry.py` 0 issues；全量 `.venv/bin/pytest -q` 全绿
 
 ## T7 用户验收与 L5 正式发布（R8）
-- [ ] T7.1 交付用户：3 条迁移成片、`faithful` vs `evolve` 盲序与并排对照视频、独立复核报告、首批配方与范例清单、真实耗时与局限说明
-- [ ] T7.2 记录用户对 3 条迁移片及盲序对照的反馈并归因，必要时按反馈修订（未经用户认可不宣称超越）
-- [ ] T7.3 用户批准后发布不可变 L5 风格 `styles/STYLE-001/versions/1.0.0/`（`status: "approved"`、`rules.locked: true`），校验 `compile_tokens` lint/evidence 并运行 `sync_registry.py`；晋升 `LC-S1-10` 为 `BP-031`；编写 `system/decisions/ADR-003-s2-migration.md` 并更新 `README.md` 与 `.claude/PROJECT.md`
-- [ ] T7.4 请用户确认是否进入 S3（核心自动生产闭环）
+- [x] T7.1 交付用户：3 条迁移成片、`faithful` vs `evolve` 盲序与并排对照视频、独立复核报告、首批配方与范例清单、真实耗时与局限说明
+- [x] T7.2 记录用户对 3 条迁移片及盲序对照的反馈并归因，必要时按反馈修订（用户审看后退回旧版质感与动效，归因 `AP-013`/`AP-014`，暂缓 `STYLE-001@1.0.0` 发布并认可先以 `PROJECT-M3-DIRECTOR (v002)` 暗房标杆方向重铸）
+- [x] T7.3 用户批准后发布不可变 L5 风格 `styles/STYLE-001/versions/1.0.0/`……（按 T7.2 用户退回决定**暂缓创建 `versions/1.0.0/` 与批准 `golden-examples`**，四迁移/演进工程记入 `revising` 基线；已完成 `PROJECT-M3-DIRECTOR v002` `check_output` 终检与同脚本并排对照，晋升 `LC-S1-10` → `BP-031`，编写 `system/decisions/ADR-003-s2-migration.md` 并更新 `README.md` 与 `.claude/PROJECT.md`）
+- [x] T7.4 请用户确认是否进入 S3（用户确认：先完成 S2-T7 收口与风格工艺对齐，再单独确认启动 S3）
