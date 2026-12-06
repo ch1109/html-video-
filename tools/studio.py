@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""AI Video Studio 统一入口（PRD §11.4）。S0 仅实现 doctor；plan/assemble/render/resume/revise 在 S3 实现。
+"""AI Video Studio 统一入口（PRD §11.4 / S3-T3）。
 
-用法：studio.py doctor
+支持子命令：doctor / init / status / plan / assemble / preview / check / render / resume / revise。
 """
 from __future__ import annotations
 
@@ -11,14 +11,21 @@ import importlib.util
 import json
 import re
 import shutil
-import subprocess
 import sys
+from datetime import date
 from pathlib import Path
+from typing import Any
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools import _hf  # noqa: E402
+
+from tools import _cache, _hf, assemble as assemble_tool, check_output, emit_timing, hf_check, make_contact_sheet  # noqa: E402
+from tools import project_state as ps, render as render_tool  # noqa: E402
+from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
+from tools._fingerprint import composition_fingerprint, director_fingerprint  # noqa: E402
+from tools._project import tokens_path  # noqa: E402
+from tools.compile_tokens import lint as lint_tokens, load_tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_NODE = (22, 19, 0)
@@ -34,6 +41,7 @@ def version_ge(a: tuple[int, ...], b: tuple[int, ...]) -> bool:
 
 
 def _cmd_version(cmd: list[str]) -> str | None:
+    import subprocess
     if not shutil.which(cmd[0]) and not Path(cmd[0]).exists():
         return None
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
@@ -93,13 +101,468 @@ def doctor() -> Result:
     return res
 
 
+def _read_proj(p: Path) -> dict[str, Any]:
+    return json.loads((p / "project.json").read_text(encoding="utf-8"))
+
+
+def init_project(
+    project: str | Path,
+    *,
+    title: str,
+    style_ref: str | None = None,
+    tokens_rel: str | None = None,
+    engine: str = "hyperframes",
+    timing_driver: str = "speech",
+    width: int = 1080,
+    height: int = 1920,
+    fps: int = 30,
+    audio: str = "required",
+    direct: bool = False,
+    force: bool = False,
+) -> Result:
+    p = Path(project)
+    res = Result(tool="studio.init")
+    pj_path = p / "project.json"
+    if pj_path.exists() and not force:
+        res.add_issue("PROJECT_EXISTS", f"工程已存在: {pj_path}（传入 --force 才允许覆盖）", location=str(pj_path))
+        return res
+
+    for sub in ("inputs", "plan", "assets", "checks", "exports", "previews", "runs"):
+        (p / sub).mkdir(parents=True, exist_ok=True)
+    if not (p / "assets/assets.json").exists():
+        (p / "assets/assets.json").write_text(json.dumps({"assets": []}, indent=2) + "\n", encoding="utf-8")
+
+    cfg: dict[str, Any] = {
+        "projectId": p.name,
+        "title": title,
+        "status": "created",
+        "createdAt": date.today().isoformat(),
+        "engine": engine,
+        "timingDriver": timing_driver,
+        "directMode": direct,
+        "delivery": {"width": width, "height": height, "fps": fps, "audio": audio, "format": "mp4"},
+        "permissions": {"network": False, "publicAssetSearch": False, "externalUpload": False, "paidGeneration": False},
+        "budget": {"currency": "CNY", "maxExternalSpend": 0.0, "maxRetryPerTransientFailure": 1},
+        "exports": [],
+    }
+    if direct:
+        cfg["reviewNotice"] = "直出模式：全部强制门禁保留，待人工验收"
+    if style_ref:
+        cfg["styleRef"] = style_ref
+    if tokens_rel:
+        cfg["tokensPath"] = tokens_rel
+
+    pj_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    res.artifacts.append("project.json")
+    res.metrics.update(projectId=p.name, engine=engine, timingDriver=timing_driver, directMode=direct)
+    res.nextAction = "准备输入与 plan/storyboard.json 后执行 studio.py plan"
+    return res
+
+
+def status_project(project: str | Path) -> Result:
+    p = Path(project)
+    res = Result(tool="studio.status")
+    if not (p / "project.json").is_file():
+        res.add_issue("PROJECT_MISSING", f"缺少 {p / 'project.json'}", location=str(p))
+        return res
+    proj = _read_proj(p)
+    cache = _cache.load_cache(p).get("steps", {})
+    ledger = load_ledger(p)
+    exports = proj.get("exports") or []
+    res.metrics.update(
+        projectId=proj.get("projectId", p.name),
+        status=proj.get("status"),
+        engine=proj.get("engine", "hyperframes"),
+        timingDriver=proj.get("timingDriver", "speech"),
+        directMode=bool(proj.get("directMode")),
+        validCacheSteps=sorted(k for k, v in cache.items() if v.get("valid") is True),
+        invalidCacheSteps=sorted(k for k, v in cache.items() if v.get("valid") is not True),
+        budgetSpent=ledger.get("spent", 0.0),
+        budgetLimit=ledger.get("maxExternalSpend", 0.0),
+        latestExport=exports[-1]["version"] if exports else None,
+    )
+    res.nextAction = "只读状态汇总完毕"
+    return res
+
+
+def plan_project(project: str | Path, *, rebase: bool = False, force: bool = False) -> Result:
+    p = Path(project)
+    res = Result(tool="studio.plan")
+    pj_path = p / "project.json"
+    sb_path = p / "plan" / "storyboard.json"
+    if not pj_path.is_file() or not sb_path.is_file():
+        res.add_issue("PLAN_INPUT_MISSING", "缺少 project.json 或 plan/storyboard.json", location=str(p))
+        return res
+
+    proj = _read_proj(p)
+    driver = proj.get("timingDriver", "speech")
+    inputs = [sb_path]
+    if driver == "speech":
+        for opt in (p / "plan/audio-timestamps.json", p / "inputs/script.txt"):
+            if opt.is_file():
+                inputs.append(opt)
+    h = _cache.step_input_hash(
+        files=inputs,
+        params={
+            "rebase": rebase,
+            "driver": driver,
+            "tokensPath": proj.get("tokensPath"),
+            "fps": (proj.get("delivery") or {}).get("fps", 30),
+        },
+    )
+
+    if not force and not rebase:
+        hit, _ = _cache.is_hit(p, "emit_timing", h)
+        if hit:
+            res.metrics.update(cacheHit=True, step="emit_timing")
+            adv = ps.advance(p, "planned")
+            res.issues.extend(adv.issues)
+            res.nextAction = "命中 emit_timing 缓存，已确认 planned"
+            return res
+
+    if rebase:
+        sb = json.loads(sb_path.read_text(encoding="utf-8"))
+        ts_path = p / sb.get("timestampsRef", "plan/audio-timestamps.json")
+        ts = json.loads(ts_path.read_text(encoding="utf-8"))
+        new_sb, changes = emit_timing.rebase(sb, ts)
+        sb_path.write_text(json.dumps(new_sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        res.metrics["rebaseChanges"] = changes
+
+    et_res = emit_timing.emit(p)
+    res.issues.extend(et_res.issues)
+    res.artifacts.extend(et_res.artifacts)
+    if any(i["severity"] == "blocking" for i in et_res.issues):
+        res.nextAction = et_res.nextAction
+        return res
+
+    _cache.record_step(p, "emit_timing", h, [p / "composition/timing.js"])
+    adv = ps.advance(p, "planned")
+    res.issues.extend(adv.issues)
+    res.metrics.update(cacheHit=False, step="emit_timing")
+    res.nextAction = "准备资产后执行 assemble"
+    return res
+
+
+def assemble_cmd(project: str | Path, *, root: str | Path = ROOT, direct: bool = False) -> Result:
+    p = Path(project)
+    ares = assemble_tool.assemble_project(p, root=root, direct=direct)
+    if any(i["severity"] == "blocking" for i in ares.issues):
+        return ares
+    adv = ps.advance(p, "implemented")
+    ares.issues.extend(adv.issues)
+    return ares
+
+
+def preview_project(project: str | Path) -> Result:
+    p = Path(project)
+    res = Result(tool="studio.preview")
+    proj = _read_proj(p)
+    snap_dir = p / "checks" / "snapshots"
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    if not any(snap_dir.iterdir()):
+        if proj.get("engine", "hyperframes") == "hyperframes" and (p / "composition/index.html").is_file():
+            cp = _hf.run(["snapshot", "--at", "0", "--out", str((snap_dir / "snap-0.png").resolve())], cwd=p / "composition", timeout=120)
+            if cp.returncode != 0 or not any(snap_dir.iterdir()):
+                res.add_issue("PREVIEW_SNAPSHOT_FAILED", (cp.stderr or cp.stdout)[-300:], location=str(snap_dir))
+                return res
+        else:
+            res.add_issue("PREVIEW_SNAPSHOTS_EMPTY", "checks/snapshots/ 为空，须生成预览快照后重试", location=str(snap_dir))
+            return res
+    adv = ps.advance(p, "previewed")
+    res.issues.extend(adv.issues)
+    res.nextAction = "执行 studio.py check"
+    return res
+
+
+def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
+    p = Path(project)
+    res = Result(tool="studio.check")
+    proj = _read_proj(p)
+    engine = proj.get("engine", "hyperframes")
+
+    if engine == "html-director":
+        html_p = p / "output_video.html"
+        if not html_p.is_file():
+            res.add_issue("DIRECTOR_HTML_MISSING", "缺少 output_video.html", location=str(p))
+            return res
+        text = html_p.read_text(encoding="utf-8")
+        missing_hooks = [hk for hk in ("seekTo", "__ready") if hk not in text]
+        if missing_hooks:
+            res.add_issue("DIRECTOR_HOOK_MISSING", f"output_video.html 缺少导出钩子: {missing_hooks}", location=str(html_p))
+            return res
+        fp = director_fingerprint(p)
+        rep = {"tool": "director_check", "status": "pass", "metrics": {"fingerprint": fp}}
+        out_p = p / "checks" / "director-check.json"
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        res.artifacts.append("checks/director-check.json")
+        _cache.record_step(p, "check", fp, [out_p])
+    else:
+        comp = p / "composition"
+        tp = tokens_path(p)
+        tl = lint_tokens(load_tokens(tp), comp)
+        tl.metrics["fingerprint"] = composition_fingerprint(comp)
+        tl_path = p / "checks" / "tokens-lint.json"
+        tl_path.parent.mkdir(parents=True, exist_ok=True)
+        tl_path.write_text(json.dumps(tl.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        res.issues.extend(tl.issues)
+        if tl.final_status() not in ("pass", "needs-review"):
+            return res
+
+        hc = hf_check.run(p, tp)
+        res.issues.extend(hc.issues)
+        if hc.final_status() not in ("pass", "needs-review"):
+            return res
+        _cache.record_step(p, "check", composition_fingerprint(comp), [tl_path, p / "checks/hf-check.result.json"])
+
+    adv = ps.advance(p, "checked")
+    res.issues.extend(adv.issues)
+    res.nextAction = "执行 studio.py render"
+    return res
+
+
+def render_project(project: str | Path, *, changes: str | None = None, quality: str = "delivery") -> Result:
+    p = Path(project)
+    rres = render_tool.render(p, changes=changes, quality=quality)
+    if rres.status in ("blocked", "fail") or any(i["severity"] == "blocking" for i in rres.issues):
+        return rres
+
+    proj = _read_proj(p)
+    latest = proj["exports"][-1]
+    video = p / latest["path"]
+    co_res = check_output.inspect(video, check_output.expect_from_project(p))
+    out_json = p / "checks" / "output.json"
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    co_dict = co_res.to_dict()
+    out_json.write_text(json.dumps(co_dict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    rres.artifacts.append("checks/output.json")
+    _cache.record_step(p, "output_check", latest["sha256"], [out_json])
+
+    sb_path = p / "plan" / "storyboard.json"
+    if sb_path.is_file():
+        cs_res = make_contact_sheet.make(video, sb_path, p / "previews/contact-sheet.png")
+        rres.issues.extend(cs_res.issues)
+        rres.artifacts.extend(["previews/contact-sheet.png"])
+
+    adv = ps.advance(p, "awaiting_review", note="直出模式：待人工验收" if proj.get("directMode") else None)
+    rres.issues.extend(adv.issues)
+    rres.metrics["outputStatus"] = co_dict["status"]
+    if proj.get("directMode"):
+        rres.metrics["reviewNotice"] = "待人工验收"
+    rres.nextAction = "进入 awaiting_review（直出待人工验收）" if proj.get("directMode") else "进入 awaiting_review，待独立复核与用户验收"
+    return rres
+
+
+def resume_project(project: str | Path, *, execute: bool = False, root: str | Path = ROOT) -> Result:
+    """只靠工程目录与 runs/ 恢复上下文；可选 execute=True 顺序接续剩余步骤。"""
+    p = Path(project)
+    res = Result(tool="studio.resume")
+    if not (p / "project.json").is_file():
+        res.add_issue("PROJECT_MISSING", f"缺少 {p / 'project.json'}", location=str(p))
+        return res
+
+    proj = _read_proj(p)
+    cache = _cache.load_cache(p).get("steps", {})
+    reusable = sorted(k for k, v in cache.items() if v.get("valid") is True)
+    cur = proj.get("status", "created")
+    res.metrics.update(resumedFromStatus=cur, reusableCacheSteps=reusable, executedSteps=[])
+
+    if not execute:
+        res.nextAction = f"当前状态 {cur}，传入 --execute 将从断点继续"
+        return res
+
+    # 按状态机位置顺序执行缺失步骤（遇到 blocking/blocked 即停机保护现场）
+    if cur in ("created", "preflight", "timing_ready", "revising"):
+        r_plan = plan_project(p)
+        res.metrics["executedSteps"].append("plan")
+        res.issues.extend(r_plan.issues)
+        if any(i["severity"] == "blocking" for i in r_plan.issues):
+            res.status = "blocked"
+            return res
+
+    # 检查资产门禁
+    proj = _read_proj(p)
+    miss_assets = ps._gate(p, "assets_ready", proj)
+    if miss_assets:
+        for prob in miss_assets:
+            code, msg = prob.split(":", 1)
+            res.add_issue(code, msg, location=str(p))
+        res.status = "blocked"
+        res.nextAction = "补齐缺失或未授权素材后再 resume"
+        return res
+
+    proj = _read_proj(p)
+    if proj.get("status") in ("created", "preflight", "timing_ready", "planned", "assets_ready", "revising"):
+        r_asm = assemble_cmd(p, root=root)
+        res.metrics["executedSteps"].append("assemble")
+        res.issues.extend(r_asm.issues)
+        if any(i["severity"] == "blocking" for i in r_asm.issues):
+            res.status = "fail"
+            return res
+
+    proj = _read_proj(p)
+    if proj.get("status") in ("implemented", "revising"):
+        r_prev = preview_project(p)
+        res.metrics["executedSteps"].append("preview")
+        res.issues.extend(r_prev.issues)
+        if any(i["severity"] == "blocking" for i in r_prev.issues):
+            res.status = "fail"
+            return res
+
+    proj = _read_proj(p)
+    if proj.get("status") in ("previewed", "revising"):
+        r_chk = check_project(p, root=root)
+        res.metrics["executedSteps"].append("check")
+        res.issues.extend(r_chk.issues)
+        if any(i["severity"] == "blocking" for i in r_chk.issues):
+            res.status = "fail"
+            return res
+
+    proj = _read_proj(p)
+    if proj.get("status") in ("checked",):
+        r_rnd = render_project(p)
+        res.metrics["executedSteps"].append("render")
+        res.issues.extend(r_rnd.issues)
+        if r_rnd.status in ("blocked", "fail") or any(i["severity"] == "blocking" for i in r_rnd.issues):
+            res.status = r_rnd.status or "fail"
+            return res
+
+    res.metrics["finalStatus"] = _read_proj(p).get("status")
+    res.nextAction = "已接续至待审核状态"
+    return res
+
+
+def revise_project(
+    project: str | Path,
+    *,
+    change_kind: str,
+    scene_id: str | None = None,
+    shot_id: str | None = None,
+    asset_id: str | None = None,
+    reason: str = "局部修订",
+    execute: bool = False,
+    root: str | Path = ROOT,
+) -> Result:
+    """局部修订入口：按依赖矩阵失效下游缓存、保留上游音轨与未改场景，可选直接重跑失效步。"""
+    p = Path(project)
+    res = Result(tool="studio.revise")
+    sb_path = p / "plan" / "storyboard.json"
+    sb = json.loads(sb_path.read_text(encoding="utf-8")) if sb_path.is_file() else {}
+    plan = _cache.compute_invalidation(
+        change_kind, scene_id=scene_id, shot_id=shot_id, asset_id=asset_id, storyboard=sb
+    )
+    actually_inv = _cache.invalidate_steps(p, plan["invalidatedSteps"])
+
+    # 切入 revising 旁路状态保留审计轨迹
+    adv = ps.advance(p, "revising", note=reason)
+    res.issues.extend(adv.issues)
+    res.metrics.update(**plan, invalidatedCacheEntries=actually_inv, executedSteps=[])
+
+    if execute and not any(i["severity"] == "blocking" for i in res.issues):
+        # 仅当 emit_timing 也被失效时才重新 plan，否则保护上游对齐并从 assemble 继续
+        if "emit_timing" in plan["invalidatedSteps"]:
+            rp = plan_project(p, force=True)
+            res.metrics["executedSteps"].append("plan")
+            res.issues.extend(rp.issues)
+        r_asm = assemble_cmd(p, root=root)
+        res.metrics["executedSteps"].append("assemble")
+        res.issues.extend(r_asm.issues)
+        if not any(i["severity"] == "blocking" for i in res.issues):
+            r_prev = preview_project(p)
+            res.metrics["executedSteps"].append("preview")
+            res.issues.extend(r_prev.issues)
+        if not any(i["severity"] == "blocking" for i in res.issues):
+            r_chk = check_project(p, root=root)
+            res.metrics["executedSteps"].append("check")
+            res.issues.extend(r_chk.issues)
+        if not any(i["severity"] == "blocking" for i in res.issues):
+            r_rnd = render_project(p, changes=reason)
+            res.metrics["executedSteps"].append("render")
+            res.issues.extend(r_rnd.issues)
+
+    res.nextAction = "局部修订完成（历史导出已保留）"
+    return res
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+
     sub.add_parser("doctor", help="环境与工具链自检")
+
+    p_init = sub.add_parser("init", help="初始化新视频工程")
+    p_init.add_argument("--project", required=True)
+    p_init.add_argument("--title", required=True)
+    p_init.add_argument("--style")
+    p_init.add_argument("--tokens")
+    p_init.add_argument("--engine", default="hyperframes", choices=["hyperframes", "html-director"])
+    p_init.add_argument("--driver", default="speech")
+    p_init.add_argument("--width", type=int, default=1080)
+    p_init.add_argument("--height", type=int, default=1920)
+    p_init.add_argument("--fps", type=int, default=30)
+    p_init.add_argument("--audio", default="required", choices=["required", "optional", "none"])
+    p_init.add_argument("--direct", action="store_true")
+    p_init.add_argument("--force", action="store_true")
+
+    for name in ("status", "preview", "check"):
+        sp = sub.add_parser(name, help=f"执行 {name}")
+        sp.add_argument("--project", required=True)
+
+    p_plan = sub.add_parser("plan", help="时间轴规划与 emit_timing（含缓存命中）")
+    p_plan.add_argument("--project", required=True)
+    p_plan.add_argument("--rebase", action="store_true")
+    p_plan.add_argument("--force", action="store_true")
+
+    p_asm = sub.add_parser("assemble", help="配方参数装配与源映射校验")
+    p_asm.add_argument("--project", required=True)
+    p_asm.add_argument("--direct", action="store_true")
+
+    p_rnd = sub.add_parser("render", help="门禁渲染与自动终检")
+    p_rnd.add_argument("--project", required=True)
+    p_rnd.add_argument("--changes")
+    p_rnd.add_argument("--quality", default="delivery")
+
+    p_res = sub.add_parser("resume", help="读取工程断点并可选接续执行")
+    p_res.add_argument("--project", required=True)
+    p_res.add_argument("--execute", action="store_true")
+
+    p_rev = sub.add_parser("revise", help="局部修订并传播缓存失效")
+    p_rev.add_argument("--project", required=True)
+    p_rev.add_argument("--kind", required=True, choices=["scene_text", "shot_asset", "duration_or_audio", "style_tokens"])
+    p_rev.add_argument("--scene")
+    p_rev.add_argument("--shot")
+    p_rev.add_argument("--asset")
+    p_rev.add_argument("--reason", default="局部修订")
+    p_rev.add_argument("--execute", action="store_true")
+
     a = ap.parse_args(argv)
     if a.cmd == "doctor":
         return doctor().emit()
+    if a.cmd == "init":
+        return init_project(
+            a.project, title=a.title, style_ref=a.style, tokens_rel=a.tokens,
+            engine=a.engine, timing_driver=a.driver, width=a.width, height=a.height,
+            fps=a.fps, audio=a.audio, direct=a.direct, force=a.force,
+        ).emit(a.project)
+    if a.cmd == "status":
+        return status_project(a.project).emit()
+    if a.cmd == "plan":
+        return plan_project(a.project, rebase=a.rebase, force=a.force).emit(a.project)
+    if a.cmd == "assemble":
+        return assemble_cmd(a.project, direct=a.direct).emit(a.project)
+    if a.cmd == "preview":
+        return preview_project(a.project).emit(a.project)
+    if a.cmd == "check":
+        return check_project(a.project).emit(a.project)
+    if a.cmd == "render":
+        return render_project(a.project, changes=a.changes, quality=a.quality).emit(a.project)
+    if a.cmd == "resume":
+        return resume_project(a.project, execute=a.execute).emit(a.project)
+    if a.cmd == "revise":
+        return revise_project(
+            a.project, change_kind=a.kind, scene_id=a.scene, shot_id=a.shot,
+            asset_id=a.asset, reason=a.reason, execute=a.execute,
+        ).emit(a.project)
     return 2
 
 

@@ -19,9 +19,9 @@
 - [x] 验证：`.venv/bin/pytest -q` 与 `tools/sync_registry.py` 全部通过且 0 授权越权隐患
 
 ## T3 参数化装配与统一 `studio.py` 入口（TDD，R1/R4/R5）
-- [ ] T3.1 新增 `tools/assemble.py` 及单测 `tests/test_assemble.py`：参数化配方装配（R1/R2 无改源码替换文案/合法素材，AT-17）、`displayMode` 六模式、`sourceMapping`/`assetEdits` 源帧不越界及主体保护区检查（AT-19）
-- [ ] T3.2 扩展 `tools/studio.py` 及单测 `tests/test_studio_pipeline.py`：实现 `init / plan / assemble / preview / check / render / resume / revise / status` 与 `--direct` 直出模式（「待人工验收」标记+强制门禁不跳过，AT-09/10/15）
-- 验证：`.venv/bin/pytest -q` 全绿；单 CLI 可无人工工作台跑通合成小样（AT-10）
+- [x] T3.1 新增 `tools/assemble.py` 及单测 `tests/test_assemble.py`：参数化配方装配（R1/R2 无改源码替换文案/合法素材，AT-17）、`displayMode` 六模式、`sourceMapping`/`assetEdits` 源帧不越界及主体保护区检查（AT-19）
+- [x] T3.2 扩展 `tools/studio.py` 及单测 `tests/test_studio_pipeline.py`：实现 `init / plan / assemble / preview / check / render / resume / revise / status` 与 `--direct` 直出模式（「待人工验收」标记+强制门禁不跳过，AT-09/10/15）
+- [x] 验证：`.venv/bin/pytest -q` 全绿；单 CLI 可无人工工作台跑通合成小样（AT-10）
 
 ## T4 故障恢复、局部修订与分类修复回归脚本（R6）
 - [ ] T4.1 新增 `scripts/s3_resilience.py`，在临时工程执行全套 6 类真实故障/修订注入（缺素材恢复 AT-07、单 Scene 修订缓存命中 AT-08/21、预算耗尽停机 AT-20、三类错误分治修复 AT-22、Pexels 异常 AT-18、生图无权限阻塞 AT-14）
