@@ -1,0 +1,65 @@
+{
+  "duration": 42.5,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-scale-wrap",
+      "bySec": 1.267
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-trap-lbl",
+      "bySec": 2.85
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-three-dots",
+      "bySec": 6.433
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-axis",
+      "bySec": 8.533
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-hk-lbl",
+      "bySec": 12.35
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-hk-bar2",
+      "bySec": 13.8
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-sg-col",
+      "bySec": 16.3
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-sg-lbl",
+      "bySec": 21.117
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-db-col",
+      "bySec": 23.267
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-db-lbl",
+      "bySec": 28.05
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-db-zero",
+      "bySec": 31.633
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m1-sum-lbl",
+      "bySec": 34.417
+    }
+  ]
+}

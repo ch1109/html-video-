@@ -1,0 +1,20 @@
+{
+  "tool": "project_state",
+  "status": "fail",
+  "runId": "RUN-20261206-133539-5d9d",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "GATE_NOT_PASSED",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S2-MIG-3",
+      "message": "[checked] hyperframes check 未通过",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 24
+  },
+  "nextAction": "先产出缺失产物或通过检查，再推进状态"
+}

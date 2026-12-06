@@ -34,10 +34,21 @@
       "status": "verified"
     },
     {
+      "id": "AST-s2-mix",
+      "type": "audio",
+      "path": "composition/assets/mix.wav",
+      "sha256": "486bfd65ff5f4489e1bac20316fe91dffcad52d11803cdd9f1e4001929967422",
+      "provider": "procedural",
+      "source": "tools/audio_mix.py（TTS 口播 + media/sfx 帧级混音，两遍 loudnorm I=-16:TP=-1.5）",
+      "license": "restricted",
+      "licenseNote": "含 TTS 占位口播",
+      "status": "verified"
+    },
+    {
       "id": "AST-s2-m2-gavel-shield",
       "type": "image",
       "path": "assets/props/m2-gavel-shield.png",
-      "sha256": "59997f0a762b22769cb8ba2b14983b5f8fb0d7d23646bebeda9334ba3c08965e",
+      "sha256": "dc04a58a2814a7dd586488846db94abc1a65e6f25a9433321538dd8ac5cd9508",
       "provider": "antigravity-image-generator",
       "prompt": "Minimalist brushed silver-gray stainless steel gavel resting beside faceted metallic shield sculpture, pure white background, zero text or emblems",
       "purpose": "M2 S001 底部监管执法与合规盾牌静物",
@@ -48,7 +59,7 @@
       "id": "AST-s2-m2-chip",
       "type": "image",
       "path": "assets/props/m2-chip.png",
-      "sha256": "6d43ec246edfb44ac0d9b316911de5784bc77f79e143f854a63419538cddf1eb",
+      "sha256": "b59712493ebea1a490bcdd4d6ba9f17ccf501221cf9e4e75d1aa5ceb4bc7f6b3",
       "provider": "antigravity-image-generator",
       "prompt": "Minimalist precision-machined brushed silver-gray metallic microchip processor and geometric prism sculpture, pure white background, zero text",
       "purpose": "M2 S003/S004 核心科技研发载体物件",

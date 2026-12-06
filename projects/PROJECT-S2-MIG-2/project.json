@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-MIG-2",
   "title": "M2 因果与流程演进（OISP Part 851 / AT-05）",
-  "status": "created",
+  "status": "rendered",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "faithful",
@@ -48,11 +48,165 @@
     "maxExternalSpend": 0,
     "maxRetryPerTransientFailure": 1
   },
-  "exports": [],
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "ff81f04eb4879944f2535121b75144dd308feaafa7a9ba961e6bcabfc8eef4a0",
+      "compositionFingerprint": "sha256:f4cd5bc095036b8c67d92642b3882725bcfea5e145b87808ed88695102b29578",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 14.5,
+        "wallSec": 15.64,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "S2-T3 首版迁移渲染",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "70ad88723985b72d18e8110233d1f85c054c842bc1a92d4bc6bdffd2bbc962da",
+      "compositionFingerprint": "sha256:52aec84e3f6c76d4c215a6b67d02c5028b91435cf983bacd60a989765933e9aa",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.8,
+        "wallSec": 13.92,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "S2-T3 最终门禁渲染",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "82d768ede12d066c47808f8b4a53c8868d488890c6ca3e45f33f3847cffcf47e",
+      "compositionFingerprint": "sha256:16412159b8f62b569b7ce1764282d2c1d291588518511dbe7aca07a6ed97b61c",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 11.9,
+        "wallSec": 12.99,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "S2-T3 全门禁通过渲染",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "66586861e49c3f2c3a7cb51b817ed2b1e2c13c2f7dcfdb39163c6fab4d16b0f8",
+      "compositionFingerprint": "sha256:14b8a2a5e7a5b15e3cbd4638de8467114e25a3ff4d9a2c4e1a36198d0c65cc49",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.4,
+        "wallSec": 13.55,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "S2-T3 消除静止/空帧终版渲染",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "439b2d2a8e8704feb1cd400eecc86b0f320b8bef608c31dfb9bd38627d51c7b4",
+      "compositionFingerprint": "sha256:f88e9dfc67597db36295339b37725d48ed913e6ff421337905435d33987748fb",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.2,
+        "wallSec": 13.31,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "S2-T3 fix static-run/blank-run/overflow & white-clamped props",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
   "statusHistory": [
     {
       "status": "created",
       "at": "2026-12-06T13:20:00"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:28:46",
+      "runId": "RUN-20261206-132846-2ec7"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:29:01",
+      "runId": "RUN-20261206-132901-97dc"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T13:32:04",
+      "runId": "RUN-20261206-133204-d21f",
+      "note": "修复白底框与 f223-f364 4.73s 静止段（static-run）"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:38:16",
+      "runId": "RUN-20261206-133816-d91a"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:38:30",
+      "runId": "RUN-20261206-133830-4aac"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T13:39:53",
+      "runId": "RUN-20261206-133953-e9b7",
+      "note": "消除 f223-f364 4.73s 静止段"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:42:04",
+      "runId": "RUN-20261206-134204-3ac4"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:42:17",
+      "runId": "RUN-20261206-134217-f075"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T13:44:02",
+      "runId": "RUN-20261206-134402-c737",
+      "note": "消除最后 1 处 static-run / blank-run 以达到 check_output 全 pass"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:45:52",
+      "runId": "RUN-20261206-134552-f7e9"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:46:06",
+      "runId": "RUN-20261206-134606-859b"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T13:47:41",
+      "runId": "RUN-20261206-134741-c7cc",
+      "note": "消除 f12-f149 static-run"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:50:34",
+      "runId": "RUN-20261206-135034-5934"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:50:48",
+      "runId": "RUN-20261206-135048-0b1c"
     }
   ],
   "timing": {

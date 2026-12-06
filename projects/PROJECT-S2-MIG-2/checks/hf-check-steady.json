@@ -1,0 +1,857 @@
+[
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "duplicate_media_discovery_risk",
+          "severity": "warning",
+          "message": "Detected 2 matching img entries with the same source/start/duration.",
+          "selector": "[data-composition-id]",
+          "dataAttributes": {},
+          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "time": 0,
+          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+        }
+      ],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 36.166,
+      "samples": [
+        0.867,
+        4.933,
+        6.767,
+        12.3,
+        15.033
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.867,
+        4.933,
+        6.767,
+        12.3,
+        15.033
+      ],
+      "checked": 21,
+      "passed": 21
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 290
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-00-at-0.9s.png",
+        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-01-at-4.9s.png",
+        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-02-at-6.8s.png",
+        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-03-at-12.3s.png",
+        ".hyperframes/artifacts/snapshots/17ed0841-9a4a-4a6c-b8d1-a341ca8bc7e5/frame-04-at-15.0s.png"
+      ],
+      "times": [
+        0.867,
+        4.933,
+        6.767,
+        12.3,
+        15.033
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "5bd7242c-26b8-4c58-9138-943ed2d681b1",
+      "revision": "8de7de75-5bf8-4f33-a2f5-5d2f8612063b",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/5bd7242c-26b8-4c58-9138-943ed2d681b1.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-06T05:34:12.653Z"
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "duplicate_media_discovery_risk",
+          "severity": "warning",
+          "message": "Detected 2 matching img entries with the same source/start/duration.",
+          "selector": "[data-composition-id]",
+          "dataAttributes": {},
+          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "time": 0,
+          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+        }
+      ],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 10,
+      "findings": [
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-num5",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -365.15,
+            "top": 222,
+            "right": -287.2,
+            "bottom": 407,
+            "width": 77.95,
+            "height": 185
+          },
+          "containerSelector": "#main",
+          "text": "5",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 365.15
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -365.15,
+            "y": 222,
+            "width": 77.95,
+            "height": 185
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-num5-title",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -205.17,
+            "top": 251.7,
+            "right": 396.83,
+            "bottom": 376.7,
+            "width": 602,
+            "height": 125
+          },
+          "containerSelector": "#main",
+          "text": "大技术红线扩围",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 205.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -205.17,
+            "y": 251.7,
+            "width": 602,
+            "height": 125
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-grp-old > div:nth-of-type(1)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -247.17,
+            "top": 487,
+            "right": -7.17,
+            "bottom": 545,
+            "width": 240,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "原有：半导体",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 247.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -247.17,
+            "y": 487,
+            "width": 240,
+            "height": 58
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-grp-old > div:nth-of-type(2)",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -247.17,
+            "top": 579,
+            "right": 106.95,
+            "bottom": 637,
+            "width": 354.12,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "原有：量子计算 / AI",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 247.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -247.17,
+            "y": 579,
+            "width": 354.12,
+            "height": 58
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-item-hpc",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -247.17,
+            "top": 767,
+            "right": 2,
+            "bottom": 825,
+            "width": 249.17,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "＋ 高性能计算",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 247.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -247.17,
+            "y": 767,
+            "width": 249.17,
+            "height": 58
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-item-hyp",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -247.17,
+            "top": 872,
+            "right": 42,
+            "bottom": 930,
+            "width": 289.17,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "＋ 高超声速系统",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 247.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -247.17,
+            "y": 872,
+            "width": 289.17,
+            "height": 58
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-item-bio",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": -247.17,
+            "top": 977,
+            "right": 42,
+            "bottom": 1035,
+            "width": 289.17,
+            "height": 58
+          },
+          "containerSelector": "#main",
+          "text": "＋ 生物技术纳入",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 247.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -247.17,
+            "y": 977,
+            "width": 289.17,
+            "height": 58
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "canvas_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-notify-box",
+          "message": "Text extends outside the composition canvas.",
+          "rect": {
+            "left": 751.83,
+            "top": 545,
+            "right": 1135.83,
+            "bottom": 707.39,
+            "width": 384,
+            "height": 162.39
+          },
+          "containerSelector": "#main",
+          "text": "取消「只需通报」缓冲带",
+          "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 55.83
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 751.83,
+            "y": 545,
+            "width": 384,
+            "height": 162.39
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-s13",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": -489.17,
+            "top": 0,
+            "right": 590.83,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#m2-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "left": 489.17
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": -489.17,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 26.133,
+          "selector": "#m2-s4",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 633.83,
+            "top": 0,
+            "right": 1713.83,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "containerSelector": "#m2-stage",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1080,
+            "bottom": 1920,
+            "width": 1080,
+            "height": 1920
+          },
+          "overflow": {
+            "right": 633.83
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/sc01.html",
+          "bbox": {
+            "x": 633.83,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "firstSeen": 26.133,
+          "lastSeen": 26.133,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            26.133
+          ]
+        }
+      ],
+      "duration": 36.166,
+      "samples": [
+        17.667,
+        20.667,
+        22.233,
+        24.767,
+        26.133
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 10,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        17.667,
+        20.667,
+        22.233,
+        24.767,
+        26.133
+      ],
+      "checked": 29,
+      "passed": 29
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 290
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-00-at-17.7s.png",
+        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-01-at-20.7s.png",
+        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-02-at-22.2s.png",
+        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-03-at-24.8s.png",
+        ".hyperframes/artifacts/snapshots/99b05202-28f5-4686-8b70-f86635a74994/frame-04-at-26.1s.png"
+      ],
+      "times": [
+        17.667,
+        20.667,
+        22.233,
+        24.767,
+        26.133
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "5799921e-faad-4086-a29a-43e05c858650",
+      "revision": "8de7de75-5bf8-4f33-a2f5-5d2f8612063b",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/5799921e-faad-4086-a29a-43e05c858650.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-06T05:34:12.653Z"
+    }
+  },
+  {
+    "ok": true,
+    "strict": false,
+    "browserSkipped": false,
+    "lint": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "duplicate_media_discovery_risk",
+          "severity": "warning",
+          "message": "Detected 2 matching img entries with the same source/start/duration.",
+          "selector": "[data-composition-id]",
+          "dataAttributes": {},
+          "sourceFile": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/compositions/sc01.html",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "time": 0,
+          "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+        }
+      ],
+      "filesScanned": 3
+    },
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 36.166,
+      "samples": [
+        28.667,
+        30.833,
+        33.1,
+        36.133
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 0,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "specPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/index.motion.json",
+      "samples": 300
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        28.667,
+        30.833,
+        33.1,
+        36.133
+      ],
+      "checked": 11,
+      "passed": 11
+    },
+    "craft": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "step": 0.125,
+      "samples": 290
+    },
+    "audio": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "hdr": {
+      "autoPromotion": null,
+      "inspection": "available"
+    },
+    "snapshots": {
+      "enabled": true,
+      "files": [
+        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-00-at-28.7s.png",
+        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-01-at-30.8s.png",
+        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-02-at-33.1s.png",
+        ".hyperframes/artifacts/snapshots/4acddad9-a30d-450c-bf5b-5178aa7e5997/frame-03-at-36.1s.png"
+      ],
+      "times": [
+        28.667,
+        30.833,
+        33.1,
+        36.133
+      ],
+      "findingFiles": []
+    },
+    "saved": {
+      "id": "53229f19-c5fd-4cc4-9075-3aa66c07cb79",
+      "revision": "8de7de75-5bf8-4f33-a2f5-5d2f8612063b",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-2/composition/.hyperframes/artifacts/checks/53229f19-c5fd-4cc4-9075-3aa66c07cb79.json",
+      "attribution": "recorded-revision"
+    },
+    "_meta": {
+      "version": "0.10.15",
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-06T05:34:12.653Z"
+    }
+  }
+]

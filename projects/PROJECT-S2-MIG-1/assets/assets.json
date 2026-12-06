@@ -34,10 +34,21 @@
       "status": "verified"
     },
     {
+      "id": "AST-s2-mix",
+      "type": "audio",
+      "path": "composition/assets/mix.wav",
+      "sha256": "086ffd50301e643d0d256cca626143b5b969b9f31d92be5f86cb9d46eb1d39bd",
+      "provider": "procedural",
+      "source": "tools/audio_mix.py（TTS 口播 + media/sfx 帧级混音，两遍 loudnorm I=-16:TP=-1.5）",
+      "license": "restricted",
+      "licenseNote": "含 TTS 占位口播",
+      "status": "verified"
+    },
+    {
       "id": "AST-s2-m1-scale",
       "type": "image",
       "path": "assets/props/m1-scale.png",
-      "sha256": "c01529dfe861aa73bba8bff18d155cfd5845c72f965de9eb224bce8279e33e3e",
+      "sha256": "edbb58844d04df7e0c36e78696ca22fe781705868b19a21dbc3f463eee09b61c",
       "provider": "antigravity-image-generator",
       "prompt": "Minimalist industrial precision double-pan balance scale, brushed silver-gray stainless steel, pure white background, zero text or markings",
       "purpose": "M1 S001 税率平衡隐喻主静物",
@@ -48,7 +59,7 @@
       "id": "AST-s2-m1-weights",
       "type": "image",
       "path": "assets/props/m1-weights.png",
-      "sha256": "f9e8adf1a0aca9e10c86fd5b709993ae2c1efe7a121f692b0efce8bda8bb7ff3",
+      "sha256": "e73045b83449e3461d9e91c15b71b8786b0619dbab64905b1baea8d883a544c3",
       "provider": "antigravity-image-generator",
       "prompt": "Three minimalist cylindrical brushed silver-gray calibration weights on tiered metallic pedestal, pure white background, zero text",
       "purpose": "M1 底部静物/三地量级校准物件",

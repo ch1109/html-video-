@@ -1,0 +1,55 @@
+{
+  "duration": 43.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-vault-wrap",
+      "bySec": 0.9
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-hubs",
+      "bySec": 4.6
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-not-safe-lbl",
+      "bySec": 11.417
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-graph",
+      "bySec": 13.533
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-pct-lbl",
+      "bySec": 17.217
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-ic-card",
+      "bySec": 22.167
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-isolate-lbl",
+      "bySec": 29.083
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-loupe-wrap",
+      "bySec": 30.967
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-spec-lbl",
+      "bySec": 35.483
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#m3-final-lbl",
+      "bySec": 39.95
+    }
+  ]
+}

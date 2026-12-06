@@ -1,0 +1,134 @@
+
+◆  Rendering composition → /Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/exports/v004.mp4
+   30fps · delivery · auto workers (14 cores usable)
+   GPU: browser GPU (auto-detect)
+
+
+  Lint: 0 error(s), 1 warning(s) — run `hyperframes lint` for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+@hf-progress {"code":"extract_video","pct":10}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+@hf-progress {"code":"process_audio","pct":20}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking effects, 240 of 1290 frames
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking effects, 480 of 1290 frames
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking effects, 720 of 1290 frames
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking effects, 960 of 1290 frames
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Measuring capture speed
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/8 ready)
+@hf-progress {"code":"start_browsers","done":0,"total":8,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (1/8 ready)
+@hf-progress {"code":"start_browsers","done":1,"total":8,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 1/1290 (8 workers)
+@hf-progress {"code":"capture","done":1,"total":1290,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 23/1290 (8 workers)
+@hf-progress {"code":"capture","done":23,"total":1290,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 29/1290 (8 workers)
+@hf-progress {"code":"capture","done":29,"total":1290,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 44/1290 (8 workers)
+@hf-progress {"code":"capture","done":44,"total":1290,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 58/1290 (8 workers)
+@hf-progress {"code":"capture","done":58,"total":1290,"pct":27}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 76/1290 (8 workers)
+@hf-progress {"code":"capture","done":76,"total":1290,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 100/1290 (8 workers)
+@hf-progress {"code":"capture","done":100,"total":1290,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 116/1290 (8 workers)
+@hf-progress {"code":"capture","done":116,"total":1290,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 120/1290 (8 workers)
+@hf-progress {"code":"capture","done":120,"total":1290,"pct":29}
+  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 231/1290 (8 workers)
+@hf-progress {"code":"capture","done":231,"total":1290,"pct":33}
+  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 308/1290 (8 workers)
+@hf-progress {"code":"capture","done":308,"total":1290,"pct":36}
+  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 360/1290 (8 workers)
+@hf-progress {"code":"capture","done":360,"total":1290,"pct":38}
+  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 449/1290 (8 workers)
+@hf-progress {"code":"capture","done":449,"total":1290,"pct":41}
+  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 516/1290 (8 workers)
+@hf-progress {"code":"capture","done":516,"total":1290,"pct":43}
+  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 592/1290 (8 workers)
+@hf-progress {"code":"capture","done":592,"total":1290,"pct":46}
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 696/1290 (8 workers)
+@hf-progress {"code":"capture","done":696,"total":1290,"pct":49}
+  █████████████░░░░░░░░░░░░  52%  Capturing frame 773/1290 (8 workers)
+@hf-progress {"code":"capture","done":773,"total":1290,"pct":52}
+  █████████████░░░░░░░░░░░░  54%  Capturing frame 837/1290 (8 workers)
+@hf-progress {"code":"capture","done":837,"total":1290,"pct":54}
+  ██████████████░░░░░░░░░░░  57%  Capturing frame 929/1290 (8 workers)
+@hf-progress {"code":"capture","done":929,"total":1290,"pct":57}
+  ██████████████░░░░░░░░░░░  59%  Capturing frame 987/1290 (8 workers)
+@hf-progress {"code":"capture","done":987,"total":1290,"pct":59}
+  ███████████████░░░░░░░░░░  62%  Capturing frame 1057/1290 (8 workers)
+@hf-progress {"code":"capture","done":1057,"total":1290,"pct":62}
+  ████████████████░░░░░░░░░  66%  Capturing frame 1187/1290 (8 workers)
+@hf-progress {"code":"capture","done":1187,"total":1290,"pct":66}
+  █████████████████░░░░░░░░  68%  Capturing frame 1240/1290 (8 workers)
+@hf-progress {"code":"capture","done":1240,"total":1290,"pct":68}
+  █████████████████░░░░░░░░  70%  Capturing frame 1290/1290 (8 workers)
+@hf-progress {"code":"capture","done":1290,"total":1290,"pct":70}
+  ██████████████████░░░░░░░  75%  Encoding video
+@hf-progress {"code":"encode","done":0,"total":1290,"pct":75}
+  ███████████████████░░░░░░  78%  Encoding frame 260/1290
+@hf-progress {"code":"encode","done":260,"total":1290,"pct":78}
+  ███████████████████░░░░░░  79%  Encoding frame 351/1290
+@hf-progress {"code":"encode","done":351,"total":1290,"pct":79}
+  ████████████████████░░░░░  80%  Encoding frame 455/1290
+@hf-progress {"code":"encode","done":455,"total":1290,"pct":80}
+  ████████████████████░░░░░  82%  Encoding frame 566/1290
+@hf-progress {"code":"encode","done":566,"total":1290,"pct":82}
+  ████████████████████░░░░░  83%  Encoding frame 675/1290
+@hf-progress {"code":"encode","done":675,"total":1290,"pct":83}
+  █████████████████████░░░░  84%  Encoding frame 771/1290
+@hf-progress {"code":"encode","done":771,"total":1290,"pct":84}
+  █████████████████████░░░░  85%  Encoding frame 881/1290
+@hf-progress {"code":"encode","done":881,"total":1290,"pct":85}
+  █████████████████████░░░░  86%  Encoding frame 983/1290
+@hf-progress {"code":"encode","done":983,"total":1290,"pct":86}
+  ██████████████████████░░░  88%  Encoding frame 1084/1290
+@hf-progress {"code":"encode","done":1084,"total":1290,"pct":88}
+  ██████████████████████░░░  89%  Encoding frame 1177/1290
+@hf-progress {"code":"encode","done":1177,"total":1290,"pct":89}
+  ██████████████████████░░░  90%  Encoding frame 1283/1290
+@hf-progress {"code":"encode","done":1283,"total":1290,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1290/1290
+@hf-progress {"code":"encode","done":1290,"total":1290,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":43,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":43,"total":43,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S2-MIG-3/exports/v004.mp4
+   3.5 MB · 43.0s video · rendered in 13.2s
+   screenshot capture · hardware gpu · compile 0.4s · extract 0.1s · audio 2.0s · probe 0.0s · setup 2.7s · capture 6.8s · encode 2.6s · assemble 0.5s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[194,197,201]}}
+
+--- stderr ---
+Checking browser...
+Browser: cache
+[engine] fast capture falls back to screenshot capture: mix-blend-mode detected (drawElementImage cannot reproduce it; see fast-capture-limitations.md)
+[INFO] streaming-encode gate {"renderJobId":"b3486744-ad11-4aa6-a8dd-4ac9980eb0aa","enabled":false,"reason":"multi_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":8,"durationSeconds":43,"maxDurationSeconds":240}
+[static-dedup] reused 61/162 frame(s) (38%), est. ~1830ms saved (avg 30ms/frame)
+[static-dedup] reused 61/161 frame(s) (38%), est. ~2196ms saved (avg 36ms/frame)
+[static-dedup] reused 61/161 frame(s) (38%), est. ~2196ms saved (avg 36ms/frame)
+[static-dedup] reused 62/162 frame(s) (38%), est. ~2294ms saved (avg 37ms/frame)
+[static-dedup] reused 62/161 frame(s) (39%), est. ~2232ms saved (avg 36ms/frame)
+[static-dedup] reused 59/161 frame(s) (37%), est. ~2124ms saved (avg 36ms/frame)
+[static-dedup] reused 59/161 frame(s) (37%), est. ~2124ms saved (avg 36ms/frame)
+[static-dedup] reused 61/161 frame(s) (38%), est. ~2257ms saved (avg 37ms/frame)

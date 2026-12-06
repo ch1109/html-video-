@@ -1,7 +1,7 @@
 {
   "projectId": "PROJECT-S2-MIG-3",
   "title": "M3 观点对比与穿透图谱（离岸避险误区）",
-  "status": "created",
+  "status": "rendered",
   "createdAt": "2026-12-06",
   "inputMode": "tts-preview",
   "creativeMode": "faithful",
@@ -48,11 +48,261 @@
     "maxExternalSpend": 0,
     "maxRetryPerTransientFailure": 1
   },
-  "exports": [],
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "10d605d0a3f856869c544874ce48dca2aa627aa1f05dfe325a00f78681d1ba35",
+      "compositionFingerprint": "sha256:b16230067f95b6238a413eb7ce6fe67e503f5a3379b3c594d10922d1dab13796",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v001.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 12.9,
+        "wallSec": 14.12,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "S2-T3 全门禁通过渲染",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "89844f41e7fb7cc7a9139bf6891bf16213d184f3889f5924c9618de18d90749a",
+      "compositionFingerprint": "sha256:7732870ca940418124283795dcc331955e25d378c3d3e1f43f0a6d77730ebb76",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v002.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 13.2,
+        "wallSec": 14.33,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "S2 gate check & render",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "af87390c8192c078a5076e557ce318caf8700cc45ea8f8d09ef94efacc23d7d4",
+      "compositionFingerprint": "sha256:45909af8c0343395ebd7a760a4dcb61c2e5eceeb0e2362d69c06c84aa4a5ce4d",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 13.9,
+        "wallSec": 14.97,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "S2 gate check & render",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "b5ad0923c4eddb94601737bb915bc338d493833672ac02b64da258eba608ba95",
+      "compositionFingerprint": "sha256:252d8d1da241e548c9d58a51a7b578803f87d4f43fea104ef8f12d2d8738b9eb",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 13.2,
+        "wallSec": 14.34,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "S2 final pass gate & render",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v005 取代"
+    },
+    {
+      "version": "v005",
+      "path": "exports/v005.mp4",
+      "sha256": "6d471d6c69172082ea630be668c56b77371b002c4224c0631fd04b1274ad9913",
+      "compositionFingerprint": "sha256:53ece5960c34360e446fd11cb56a565e2f84d1eaec3e1bdaf4a861e3aa2f7f68",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v005.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 13.3,
+        "wallSec": 14.44,
+        "log": "checks/render-v005.log"
+      },
+      "changes": "S2 final pass gate & render",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v006 取代"
+    },
+    {
+      "version": "v006",
+      "path": "exports/v006.mp4",
+      "sha256": "b26f4efd8df37f20eb3c58baa873d81cea7d3d53e53720fe821001981b4fc15b",
+      "compositionFingerprint": "sha256:f3bea8f8bc6cd57057d8182eddd7a62c9f099c8d541f3ba81d8763850e8e78fa",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v006.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 13.9,
+        "wallSec": 15.06,
+        "log": "checks/render-v006.log"
+      },
+      "changes": "S2-T3 消除 M3 S001 静止段达到全门禁 pass",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v007 取代"
+    },
+    {
+      "version": "v007",
+      "path": "exports/v007.mp4",
+      "sha256": "8be237217fac9429c3fad853740d0522bea653d59d71845c284901787f01135d",
+      "compositionFingerprint": "sha256:eba306ba0fec3700abe2d4c7f1019a3070cb94cc01a717b8398ffc1f636be0cd",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v007.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 13.7,
+        "wallSec": 14.8,
+        "log": "checks/render-v007.log"
+      },
+      "changes": "S2-T3 消除 M3 S004 残余 0.367s 静止超标",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v008 取代"
+    },
+    {
+      "version": "v008",
+      "path": "exports/v008.mp4",
+      "sha256": "21c1e8a0b1c703521ec815d6172d2dd2d6aa412245126090d4292caa69c6110a",
+      "compositionFingerprint": "sha256:0d3e3c2254fe126a5e5ab8d0cdd30b0892dfa869a9460369466de216f267cb0c",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v008.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 14.1,
+        "wallSec": 15.27,
+        "log": "checks/render-v008.log"
+      },
+      "changes": "S2-T3 消除 M3 S002 残余 0.3s 静止超标",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
   "statusHistory": [
     {
       "status": "created",
       "at": "2026-12-06T13:20:00"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:43:04",
+      "runId": "RUN-20261206-134304-705d"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:43:18",
+      "runId": "RUN-20261206-134318-b0af"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T13:44:02",
+      "runId": "RUN-20261206-134402-8d98",
+      "note": "消除最后 1 处 static-run / blank-run 以达到 check_output 全 pass"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T13:58:04",
+      "runId": "RUN-20261206-135804-484d"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T13:58:18",
+      "runId": "RUN-20261206-135818-c1a7"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:00:14",
+      "runId": "RUN-20261206-140014-860e",
+      "note": "消除 S002 f480-486 空帧与 S003 f659-783 静止段"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:01:01",
+      "runId": "RUN-20261206-140101-f1c2"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:01:16",
+      "runId": "RUN-20261206-140116-902c"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:02:59",
+      "runId": "RUN-20261206-140259-f9f2",
+      "note": "消除 S004 f919-1039 静止段"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:03:47",
+      "runId": "RUN-20261206-140347-aa9a"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:04:02",
+      "runId": "RUN-20261206-140402-571b"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:05:31",
+      "runId": "RUN-20261206-140531-0df8",
+      "note": "消除 S004 f1057-1173 静止段（3.9s）"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:06:18",
+      "runId": "RUN-20261206-140618-fa1d"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:06:33",
+      "runId": "RUN-20261206-140633-41fe"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:07:59",
+      "runId": "RUN-20261206-140759-d9b4",
+      "note": "消除 S001 f11-124 静止段（3.8s）"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:08:50",
+      "runId": "RUN-20261206-140850-231a"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:09:06",
+      "runId": "RUN-20261206-140906-7927"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:09:25",
+      "runId": "RUN-20261206-140925-794a",
+      "note": "消除 S004 f954-1039 残余 0.367s 静止超标"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:10:17",
+      "runId": "RUN-20261206-141017-e17c"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:10:32",
+      "runId": "RUN-20261206-141032-b804"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T14:10:51",
+      "runId": "RUN-20261206-141051-b9f8",
+      "note": "消除 S002 f510-593 残余 0.3s 静止超标"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T14:11:40",
+      "runId": "RUN-20261206-141140-244b"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T14:11:56",
+      "runId": "RUN-20261206-141156-a9ad"
     }
   ],
   "timing": {

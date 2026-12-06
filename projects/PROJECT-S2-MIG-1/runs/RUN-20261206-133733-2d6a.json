@@ -1,0 +1,22 @@
+{
+  "tool": "make_contact_sheet",
+  "status": "pass",
+  "runId": "RUN-20261206-133733-2d6a",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-1/previews/contact-sheet.png",
+    "projects/PROJECT-S2-MIG-1/previews/contact-sheet.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "contact-sheet",
+      "state": "pass",
+      "value": 51,
+      "detail": "51 帧 / 6×9"
+    }
+  ],
+  "metrics": {
+    "durationMs": 4546
+  },
+  "nextAction": "目视检查联系表；连续变形处如需更密采样，在 Shot 上设 contactSamples"
+}

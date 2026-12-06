@@ -1,0 +1,211 @@
+{
+  "tool": "hf_check",
+  "status": "fail",
+  "runId": "RUN-20261206-132412-c847",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-1/checks/hf-check.json",
+    "projects/PROJECT-S2-MIG-1/checks/hf-check-steady.json",
+    "projects/PROJECT-S2-MIG-1/checks/hf-check.result.json"
+  ],
+  "issues": [
+    {
+      "code": "duplicate_media_discovery_risk",
+      "severity": "warning",
+      "location": "[data-composition-id] @ 0s",
+      "message": "Detected 2 matching img entries with the same source/start/duration.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "location": "#m1-three-dots, #m1-hk-col, #m1-sg-col, #m1-db-col, #m1-db-zero, #m1-sg-box @ 0s",
+      "message": "Initial hidden state for \"#m1-three-dots, #m1-hk-col, #m1-sg-col, #m1-db-col, #m1-db-zero, #m1-sg-box\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#m1-hk-val @ 11.75s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_box_overflow",
+      "severity": "blocking",
+      "location": "#m1-db-zero @ 31.258s",
+      "message": "Text extends outside its nearest visual/container box.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "text_occluded",
+      "severity": "blocking",
+      "location": "#m1-db-zero @ 31.258s",
+      "message": "Text is hidden beneath an opaque element.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m1-s1 @ 7.949s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "location": "#m1-s2 @ 7.949s",
+      "message": "Element extends outside a clipping layout container.",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "escaped_container",
+      "severity": "warning",
+      "location": "#m1-s1 @ 7.949s",
+      "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+      "retryable": false,
+      "section": "layout"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "blocking",
+      "location": "#m1-hk-val @ 16.528s",
+      "message": "Contrast is 2.26:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "blocking",
+      "location": "#m1-hk-val @ 13.167s",
+      "message": "Contrast is 2.26:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast-steady"
+    },
+    {
+      "code": "contrast_aa_failure",
+      "severity": "blocking",
+      "location": "#m1-hk-val @ 27.167s",
+      "message": "Contrast is 2.26:1; WCAG AA requires 3:1.",
+      "retryable": false,
+      "section": "contrast-steady"
+    }
+  ],
+  "checks": [
+    {
+      "name": "lint",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 2,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "runtime",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "layout",
+      "state": "fail",
+      "value": {
+        "errors": 3,
+        "warnings": 3,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "motion",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast",
+      "state": "fail",
+      "value": {
+        "errors": 1,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "craft",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "audio",
+      "state": "pass",
+      "value": {
+        "errors": 0,
+        "warnings": 0,
+        "escalated": 0
+      },
+      "detail": null
+    },
+    {
+      "name": "contrast-steady",
+      "state": "fail",
+      "value": {
+        "sampleTimes": [
+          0.833,
+          1.967,
+          5.8,
+          7.9,
+          11.467,
+          13.167,
+          15.567,
+          18.367,
+          20.233,
+          22.533,
+          27.167,
+          31,
+          33.533,
+          42.467
+        ],
+        "checked": 110,
+        "passed": 101,
+        "warnings": 0,
+        "errors": 2
+      },
+      "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+    },
+    {
+      "name": "brand-safe-area",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:bb5f28b77346cb17b2994cf7da534636a0a9dc57fd2336110d67712fd23dea76",
+    "snapshots": 19,
+    "durationMs": 31084
+  },
+  "nextAction": "修复阻断项后重跑"
+}

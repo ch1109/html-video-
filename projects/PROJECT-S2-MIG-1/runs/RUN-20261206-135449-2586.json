@@ -1,0 +1,17 @@
+{
+  "tool": "render",
+  "status": "pass",
+  "runId": "RUN-20261206-135449-2586",
+  "artifacts": [
+    "exports/v006.mp4",
+    "projects/PROJECT-S2-MIG-1/checks/render-v006.log"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v006",
+    "wallSec": 14.44,
+    "durationMs": 14473
+  },
+  "nextAction": "make_contact_sheet + check_output，然后推进 awaiting_review"
+}

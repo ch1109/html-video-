@@ -1,0 +1,227 @@
+<template>
+  <style>
+    /* M3 faithful 基线：金属保险柜打破安全港幻想 → 忠实沿用 GEN-005 组织穿透图谱右缘锚点（旁支幽灵纹理） → 投委会对比 → 放大镜参数核验 */
+    #sc01 { position: absolute; inset: 0; }
+    .m3-state { background: var(--bg-color); }
+    .m3-prop-wrap { filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; }
+    .m3-prop { display: block; width: 100%; height: 100%; }
+
+    /* S001：金属保险柜 + 三地小标签 + 钴蓝 X */
+    #m3-vault-wrap { left: 210px; top: 380px; width: 660px; height: 660px; }
+    #m3-hubs { left: 100px; top: 260px; display: flex; gap: 22px; opacity: 0; }
+    .m3-hub {
+      background: var(--color-steelDark); color: var(--color-white); font-size: var(--fs-tag);
+      font-weight: 900; padding: 14px 24px; line-height: var(--lh-tight);
+    }
+    #m3-x-svg { left: 210px; top: 380px; }
+    #m3-not-safe-lbl { left: 110px; top: 1090px; }
+
+    /* 共享图谱（GEN-005 忠实复刻：全景 → 缩小常驻右缘锚点，旁支为小幽灵矩形纹理） */
+    #m3-graph {
+      left: 72px; top: 320px; width: 936px; height: 780px;
+      transform-origin: 100% 28%;
+    }
+    #m3-anchor-block {
+      position: absolute; right: 0; top: 150px; width: 320px; height: 118px;
+      background: var(--color-cobalt); color: var(--color-white);
+      font-size: var(--fs-tag); font-weight: 900; display: flex; align-items: center; justify-content: center;
+      white-space: nowrap;
+    }
+    .m3-ghost-row {
+      position: absolute; right: 20px; height: 18px; width: 160px;
+      background: var(--color-cobalt); opacity: var(--el-flowGhost-opacity);
+    }
+    .m3-src-dot {
+      position: absolute; left: 0; width: 128px; height: 64px;
+      background: var(--color-steelDark);
+    }
+
+    /* S002 左侧 50% 穿透卡（下移至 y=600px，右缘 502px，与上方源块及缩放后图谱均无遮挡） */
+    #m3-pct-card {
+      left: 72px; top: 600px; width: 430px; padding: 32px;
+      background: var(--color-cobalt); color: var(--color-white); opacity: 0;
+    }
+    #m3-pct-big { font-size: var(--fs-labelXL); font-weight: 900; line-height: 1; }
+    #m3-pct-sub { margin-top: 18px; font-size: var(--fs-node); font-weight: 900; line-height: var(--lh-tight); }
+    #m3-pct-lbl { left: 72px; top: 900px; }
+
+    /* S003 投委会人物简卡对比 */
+    #m3-ic-card { left: 88px; top: 300px; width: 520px; height: 520px; }
+    #m3-abstain-box {
+      left: 88px; top: 860px; width: 460px; padding: 20px 26px;
+      background: var(--color-steelLight); color: var(--color-steelDark);
+      font-size: var(--fs-tag); font-weight: 900; line-height: var(--lh-tight);
+      opacity: 0;
+    }
+    #m3-abstain-x-svg { left: 88px; top: 840px; }
+    #m3-isolate-lbl { left: 88px; top: 1030px; }
+
+    /* S004 放大镜核验 */
+    #m3-loupe-wrap { left: 500px; top: 330px; width: 460px; height: 460px; }
+    #m3-spec-box {
+      left: 88px; top: 360px; width: 400px; height: 400px;
+      background: var(--color-white); border: 4px solid var(--color-ink); padding: 28px;
+    }
+    #m3-spec-box .k-corners { z-index: 0; }
+    .m3-spec-fg { position: relative; z-index: 2; }
+    #m3-spec-lbl { left: 88px; top: 820px; }
+    #m3-final-lbl { left: 88px; top: 1080px; }
+    #m3-floor-loupe { left: 320px; top: 1525px; width: 420px; height: 420px; }
+  </style>
+
+  <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
+    <div id="m3-stage" class="k-stage">
+      <img class="k-grain" src="kit/grain.png" alt="" />
+
+      <!-- S001：金属保险柜开场 -->
+      <div id="m3-s1" class="k-state m3-state" style="visibility: inherit">
+        <div id="m3-hubs" class="k-abs">
+          <div class="m3-hub">开曼</div>
+          <div class="m3-hub">新加坡</div>
+          <div class="m3-hub">香港</div>
+        </div>
+        <div id="m3-vault-wrap" class="k-abs m3-prop-wrap">
+          <img id="m3-vault-img" class="m3-prop" src="assets/props/m3-vault.png" alt="" />
+        </div>
+        <svg id="m3-x-svg" class="k-svg" width="660" height="660" viewBox="0 0 660 660">
+          <path id="m3-x1" d="M80 80 L580 580" fill="none" stroke="var(--color-cobalt)" stroke-width="22" />
+          <path id="m3-x2" d="M580 80 L80 580" fill="none" stroke="var(--color-cobalt)" stroke-width="22" />
+        </svg>
+        <div id="m3-not-safe-lbl" class="k-lbl-xl">境外并非安全港</div>
+      </div>
+
+      <!-- 共享组织穿透图谱（置于 #m3-s2/#m3-s3 之后，DOM 自然层叠在上方且不遮挡字幕轨道） -->
+      <div id="m3-s2" class="k-state m3-state">
+        <div id="m3-pct-card" class="k-abs">
+          <div id="m3-pct-big">50%</div>
+          <div id="m3-pct-sub">多层间接持股穿透</div>
+        </div>
+        <div id="m3-pct-lbl" class="k-lbl">50% 穿透监管</div>
+      </div>
+
+      <!-- S003：投委会人物卡 + 前期隔离回避 -->
+      <div id="m3-s3" class="k-state m3-state">
+        <div id="m3-ic-card" class="k-card">
+          <div class="k-card-deep"></div>
+          <div class="k-card-block"></div>
+          <div class="k-dots" style="inset: 0"></div>
+          <div id="m3-ic-person" class="k-card-person" style="width: 340px; height: 430px"></div>
+        </div>
+        <div id="m3-abstain-box" class="k-abs">仅投票弃权（无效）</div>
+        <svg id="m3-abstain-x-svg" class="k-svg" width="460" height="120" viewBox="0 0 460 120">
+          <path id="m3-ax1" d="M20 18 L440 102" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+          <path id="m3-ax2" d="M440 18 L20 102" fill="none" stroke="var(--color-cobalt)" stroke-width="12" />
+        </svg>
+        <div id="m3-isolate-lbl" class="k-lbl">前期隔离回避</div>
+      </div>
+
+      <div id="m3-graph" class="k-abs">
+        <svg id="m3-graph-svg" class="k-svg" width="936" height="780" viewBox="0 0 936 780">
+          <path id="m3-g1" d="M40 120 C320 120, 420 200, 656 205" fill="none" stroke="var(--color-cobalt)" stroke-width="10" />
+          <path id="m3-g2" d="M40 360 C320 360, 420 220, 656 205" fill="none" stroke="var(--color-cobalt)" stroke-width="10" />
+          <path id="m3-g3" d="M40 580 C340 580, 440 240, 656 205" fill="none" stroke="var(--color-cobalt)" stroke-width="10" />
+        </svg>
+        <div id="m3-anchor-block">穿透监管</div>
+        <!-- S002 左侧源头几何节点块，防止图谱初现及缩放瞬间画面内容面积跌破空帧阈值 -->
+        <div class="m3-src-dot" style="top: 88px"></div>
+        <div class="m3-src-dot m3-src-low" style="top: 328px"></div>
+        <div class="m3-src-dot m3-src-low" style="top: 548px"></div>
+        <!-- 忠实保留 S1 原片风格：极小幽灵行纹理，无可读明细文字 -->
+        <div class="m3-ghost-row" style="top: 300px"></div>
+        <div class="m3-ghost-row" style="top: 340px"></div>
+        <div class="m3-ghost-row" style="top: 380px"></div>
+        <div class="m3-ghost-row" style="top: 420px"></div>
+      </div>
+
+      <!-- S004：放大镜参数核验 -->
+      <div id="m3-s4" class="k-state m3-state">
+        <div id="m3-spec-box" class="k-abs">
+          <div class="k-corners"></div>
+          <div class="m3-spec-fg" style="font-size: var(--fs-tag); font-weight: 900; color: var(--color-ink); margin-bottom: 24px">研发参数核验</div>
+          <div id="m3-spec-bar1" class="m3-spec-fg" style="height: 28px; width: 88%; background: var(--color-cobalt); margin-bottom: 22px"></div>
+          <div id="m3-spec-bar2" class="m3-spec-fg" style="height: 28px; width: 72%; background: var(--color-steelDark); margin-bottom: 22px"></div>
+          <div id="m3-spec-bar3" class="m3-spec-fg" style="height: 28px; width: 60%; background: var(--color-cobalt)"></div>
+        </div>
+        <div id="m3-loupe-wrap" class="k-abs m3-prop-wrap">
+          <img id="m3-loupe-img" class="m3-prop" src="assets/props/m3-loupe.png" alt="" />
+        </div>
+        <div id="m3-spec-lbl" class="k-lbl">写清产品参数</div>
+        <div id="m3-final-lbl" class="k-lbl-xl">条款前穿透排雷</div>
+        <div id="m3-floor-loupe" class="k-abs m3-prop-wrap">
+          <img class="m3-prop" src="assets/props/m3-vault.png" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const K = window.KIT;
+      const tl = gsap.timeline({ paused: true });
+      const s1 = document.getElementById("m3-s1");
+      const s2 = document.getElementById("m3-s2");
+      const s3 = document.getElementById("m3-s3");
+      const s4 = document.getElementById("m3-s4");
+      const graph = document.getElementById("m3-graph");
+
+      document.getElementById("m3-ic-person").innerHTML = K.art.person(340, 430, "suit");
+
+      // 首帧即显保险柜；在 4.6–9.0s 间加入三地标签依次跃动与保险柜移动，消除 f135-f272 静止
+      K.show(tl, s1, 0);
+      K.hide(tl, [s2, s3, s4, graph], 0);
+      tl.fromTo("#m3-vault-wrap", { scale: 0.94 }, { scale: 1, duration: 0.5, ease: K.E.enter }, 0);
+      tl.to("#m3-vault-wrap", { scale: 1.1, y: -22, duration: 1.1, ease: "sine.inOut" }, 1.1);
+      tl.to("#m3-vault-wrap", { scale: 1.0, y: 10, duration: 1.0, ease: "sine.inOut" }, 2.5);
+      tl.fromTo("#m3-hubs", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45, ease: K.E.enter }, K.cue("m3-offshore-tags"));
+      tl.to("#m3-hubs .m3-hub", { y: -18, backgroundColor: "#2136D3", stagger: 0.75, duration: 0.45 }, 4.6);
+      tl.to("#m3-vault-wrap", { scale: 1.08, y: -14, duration: 1.2, ease: "sine.inOut" }, 7.0);
+
+      K.draw(tl, document.getElementById("m3-x1"), K.cue("m3-break-x"), 0.25);
+      K.draw(tl, document.getElementById("m3-x2"), K.cue("m3-break-x") + 0.12, 0.25);
+      K.reveal(tl, document.getElementById("m3-not-safe-lbl"), K.cue("m3-not-safe-lbl"));
+
+      // S002：画布内平移淡入，避免向右推超 1080px 导致 text_box_overflow；pct-card 提前入画消除缩放空帧
+      const tGraph = K.cue("m3-graph-pan") - K.LEAD;
+      K.whip(tl, s1, s2, tGraph, "left");
+      K.show(tl, graph, tGraph);
+      tl.fromTo(graph, { opacity: 0, x: 56, scale: 0.95 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: K.E.enter }, tGraph);
+      K.draw(tl, document.getElementById("m3-g1"), K.cue("m3-graph-pan"), 0.8);
+      K.draw(tl, document.getElementById("m3-g2"), K.cue("m3-graph-pan") + 0.2, 0.8);
+      K.draw(tl, document.getElementById("m3-g3"), K.cue("m3-graph-pan") + 0.4, 0.8);
+      tl.to(".m3-src-low", { opacity: 0, duration: 0.14 }, K.cue("m3-fifty-pct") - 0.72);
+      tl.fromTo("#m3-pct-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: K.E.enter }, K.cue("m3-fifty-pct") - 0.52);
+      tl.to(graph, { scale: 0.55, x: 52, y: -70, duration: 0.3, ease: K.E.enter }, K.cue("m3-fifty-pct") - 0.25);
+      K.reveal(tl, document.getElementById("m3-pct-lbl"), K.cue("m3-fifty-pct"));
+      tl.to("#m3-pct-card", { scale: 1.06, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut" }, 18.2);
+      tl.to("#m3-pct-big", { scale: 1.08, duration: 0.4, ease: K.E.enter }, K.cue("m3-penetrate-line"));
+
+      // S003：保留右缘锚点，人物卡三拍入场 + 弃权框滑入防静止 + 弃权划 X + 隔离标签
+      const tIc = K.cue("m3-ic-in") - K.LEAD;
+      K.whip(tl, s2, s3, tIc, "left");
+      K.cardIn(tl, document.getElementById("m3-ic-card"), K.cue("m3-ic-in"));
+      tl.fromTo("#m3-abstain-box", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: K.E.enter }, 23.0);
+      tl.to("#m3-ic-card", { y: -10, duration: 0.85, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.2);
+      K.draw(tl, document.getElementById("m3-ax1"), K.cue("m3-abstain-x"), 0.25);
+      K.draw(tl, document.getElementById("m3-ax2"), K.cue("m3-abstain-x") + 0.12, 0.25);
+      K.reveal(tl, document.getElementById("m3-isolate-lbl"), K.cue("m3-isolate-lbl"));
+
+      // S004：放大镜参数核验（31.6s/33.0s 逐条拉出前两条参数槽以消除 4s 静止）
+      const tParam = K.cue("m3-param-in") - K.LEAD;
+      K.hide(tl, graph, tParam);
+      K.whip(tl, s3, s4, tParam, "left");
+      tl.to("#m3-loupe-wrap", { x: -58, y: 36, duration: 1.4, ease: "sine.inOut" }, K.cue("m3-param-in") + 0.3);
+      tl.fromTo("#m3-spec-bar1", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.55, ease: K.E.enter }, K.cue("m3-param-in") + 1.3);
+      tl.fromTo("#m3-spec-bar2", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.55, ease: K.E.enter }, K.cue("m3-param-in") + 2.7);
+      tl.to("#m3-spec-box", { scale: 1.05, y: -14, duration: 0.75, ease: "sine.inOut" }, 33.0);
+      K.reveal(tl, document.getElementById("m3-spec-lbl"), K.cue("m3-spec-lbl"));
+      tl.fromTo("#m3-spec-bar3", { scaleX: 0, transformOrigin: "0 50%" },
+                { scaleX: 1, duration: 0.55, ease: K.E.enter }, K.cue("m3-spec-lbl"));
+      tl.to("#m3-loupe-wrap", { x: 18, y: -16, scale: 1.07, duration: 1.1, ease: "sine.inOut" }, 36.4);
+      tl.to("#m3-spec-box", { borderColor: "#2136D3", scale: 1.04, duration: 0.7, yoyo: true, repeat: 1 }, 37.2);
+      K.reveal(tl, document.getElementById("m3-final-lbl"), K.cue("m3-final-lbl"));
+      tl.to("#m3-loupe-wrap", { x: -24, y: 12, scale: 1.0, duration: 1.4, ease: "sine.inOut" }, K.cue("m3-final-lbl") + 1.1);
+
+      window.__timelines["sc01"] = tl;
+    })();
+  </script>
+</template>

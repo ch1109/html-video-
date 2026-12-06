@@ -1,0 +1,22 @@
+{
+  "tool": "check_output",
+  "status": "fail",
+  "runId": "RUN-20261206-132953-92a8",
+  "artifacts": [
+    "projects/PROJECT-S2-MIG-3/checks/output.json"
+  ],
+  "issues": [
+    {
+      "code": "PROBE_FAILED",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S2-MIG-3/exports/v001.mp4",
+      "message": "projects/PROJECT-S2-MIG-3/exports/v001.mp4: No such file or directory",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 56
+  },
+  "nextAction": null
+}

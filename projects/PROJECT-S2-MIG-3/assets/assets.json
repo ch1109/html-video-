@@ -34,10 +34,21 @@
       "status": "verified"
     },
     {
+      "id": "AST-s2-mix",
+      "type": "audio",
+      "path": "composition/assets/mix.wav",
+      "sha256": "72457a9714fa3f71189fc5688fccd3b88326b93ebceafaee192e854b474f1ca6",
+      "provider": "procedural",
+      "source": "tools/audio_mix.py（TTS 口播 + media/sfx 帧级混音，两遍 loudnorm I=-16:TP=-1.5）",
+      "license": "restricted",
+      "licenseNote": "含 TTS 占位口播",
+      "status": "verified"
+    },
+    {
       "id": "AST-s2-m3-vault",
       "type": "image",
       "path": "assets/props/m3-vault.png",
-      "sha256": "78d4a2e6b3547ccc51b07e2097ea41b85829fb94d2dcbc97a52f591b0d23240a",
+      "sha256": "e4dc0099f6a67dc2035317eccb8f2b71c0f9328a68f6d6f052f005df49e35a4e",
       "provider": "antigravity-image-generator",
       "prompt": "Minimalist heavy-duty brushed silver-gray stainless steel mechanical safe vault with blank circular dial, pure white background, zero text or numbers",
       "purpose": "M3 S001 安全港误区隐喻主物件",
@@ -48,7 +59,7 @@
       "id": "AST-s2-m3-loupe",
       "type": "image",
       "path": "assets/props/m3-loupe.png",
-      "sha256": "9cba81bbbc2496fbe6670dc83ec5a7a115a369f9b7d5ade3edbea9b9e30dbaf0",
+      "sha256": "7990db1fdf785642a66ac08e3ba6bfc35770606c151f9c701cb83d3ef62728f0",
       "provider": "antigravity-image-generator",
       "prompt": "Minimalist precision brushed silver-gray stainless steel optical magnifying loupe, pure white background, zero text or markings",
       "purpose": "M3 S004 产品参数核验与尽调放大镜物件",

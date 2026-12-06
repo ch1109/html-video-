@@ -18,10 +18,10 @@
 - 验证：3 份分镜通过 `emit_timing.py` 校验（0 blocking issues，含 `LC-S1-10` 可读时长通过）
 
 ## T3 三条 `faithful` 迁移实现（R3，AT-03、AT-05）
-- [ ] T3.1 实现 `PROJECT-S2-MIG-1`（M1 数据与比例对比），通过完整门禁链（lint → hf_check → render → check_output → 联系表）
-- [ ] T3.2 实现 `PROJECT-S2-MIG-2`（M2 覆盖 AT-05「文件高亮 → 提取数字 → 展开分类」共享 DOM 连续 Scene），通过完整门禁链
-- [ ] T3.3 实现 `PROJECT-S2-MIG-3`（M3 观点对比与反直觉论证），通过完整门禁链；若用户提供了合法图片/截图素材，在适配镜头中验证 `GEN-012` 证据照片框
-- 验证：3 个项目均统一引用 `STYLE-001@0.1.0` tokens，`check_output` 含 `static-run` / `blank-run` 全部通过
+- [x] T3.1 实现 `PROJECT-S2-MIG-1`（M1 数据与比例对比），通过完整门禁链（lint → hf_check → render → check_output → 联系表）
+- [x] T3.2 实现 `PROJECT-S2-MIG-2`（M2 覆盖 AT-05「文件高亮 → 提取数字 → 展开分类」共享 DOM 连续 Scene），通过完整门禁链
+- [x] T3.3 实现 `PROJECT-S2-MIG-3`（M3 观点对比与反直觉论证），通过完整门禁链；若用户提供了合法图片/截图素材，在适配镜头中验证 `GEN-012` 证据照片框
+- 验证：3 个项目均统一引用 `STYLE-001@0.1.0` tokens，`check_output` 含 `static-run` / `blank-run` 全部通过（注：本轮未提供额外真实合规新闻照片，S2-T3 已由 `image-generator` 金属隐喻素材与纯 HTML/SVG 图表完整交付）
 
 ## T4 `evolve` 演进实验与真实动态对照（R4，AT-26、AT-28）
 - [ ] T4.1 针对选定脚本编写 `innovationHypothesis` 并实现 `PROJECT-S2-EVOLVE`（含 `GEN-013` 图谱节点推近可读性提升及构图/隐喻/节奏改进），通过完整门禁链
