@@ -41,8 +41,34 @@ export async function renderReviewView(container, ctx) {
     : (allCompareCandidates[1]?.url || allCompareCandidates[0]?.url || "");
   let currentSec = 0;
   let playbackRate = 1.0;
+  let showSafeZones = false;
 
   const fps = Number(detail.project?.delivery?.fps || 30);
+
+  function renderSafeZoneSvg() {
+    if (!showSafeZones) return "";
+    const del = detail.project?.delivery || {};
+    const w = Number(del.width || 1080);
+    const h = Number(del.height || 1920);
+    const isLandscape = w > h;
+    if (isLandscape) {
+      return `
+        <svg class="safezone-overlay" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="96" y="54" width="1728" height="972" fill="none" stroke="rgba(200,168,107,0.55)" stroke-width="2" stroke-dasharray="10 6"/>
+          <rect x="192" y="108" width="1536" height="864" fill="none" stroke="rgba(223,54,40,0.65)" stroke-width="2"/>
+          <line x1="0" y1="910" x2="1920" y2="910" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <line x1="960" y1="510" x2="960" y2="570" stroke="rgba(223,54,40,0.75)" stroke-width="1.5"/>
+          <line x1="930" y1="540" x2="990" y2="540" stroke="rgba(223,54,40,0.75)" stroke-width="1.5"/>
+        </svg>`;
+    }
+    return `
+      <svg class="safezone-overlay" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="76" y="156" width="928" height="1529" fill="none" stroke="rgba(200,168,107,0.6)" stroke-width="2.5" stroke-dasharray="12 8"/>
+        <rect x="76" y="1460" width="928" height="230" fill="rgba(223,54,40,0.08)" stroke="rgba(223,54,40,0.75)" stroke-width="2"/>
+        <line x1="540" y1="920" x2="540" y2="1000" stroke="rgba(223,54,40,0.75)" stroke-width="2"/>
+        <line x1="500" y1="960" x2="580" y2="960" stroke="rgba(223,54,40,0.75)" stroke-width="2"/>
+      </svg>`;
+  }
 
   function getActiveVideoEl() {
     if (stageMode === "single") return container.querySelector("#rv-video-main");
@@ -182,7 +208,11 @@ export async function renderReviewView(container, ctx) {
 
     if (stageMode === "single") {
       if (!curExp) return `<div class="empty-state" style="color:#A1A1AA">该项目暂无导出 MP4，可切换到「HTML 实时」或点击右上角运行渲染。</div>`;
-      return `<video id="rv-video-main" src="${escapeHtml(curExp.url)}" playsinline preload="metadata"></video>`;
+      return `
+        <div class="video-frame-wrap">
+          <video id="rv-video-main" src="${escapeHtml(curExp.url)}" playsinline preload="metadata"></video>
+          ${renderSafeZoneSvg()}
+        </div>`;
     }
 
     if (stageMode === "html") {
@@ -320,30 +350,53 @@ export async function renderReviewView(container, ctx) {
 
     if (rightTab === "checks") {
       const checks = detail.checks || [];
+      const reports = detail.reviewReports || [];
+      const rs = detail.runSummary || {};
       return `
         <div class="panel panel-tight">
           <div class="section-head">
             <h3 class="section-title">程序门禁与质量检查</h3>
             <button class="btn btn-xs" id="rv-rerun-check">重新检查</button>
           </div>
+          ${rs.runCount || rs.cacheEntries ? `
+            <div class="report-box" style="margin-top:0;margin-bottom:12px">
+              <div class="mono" style="font-size:11px;color:#52525B">
+                执行记录 ${rs.runCount || 0} 次 · 累计耗时 ${rs.totalDurationMs || 0} ms · 缓存 ${rs.cacheValidEntries || 0}/${rs.cacheEntries || 0}
+              </div>
+            </div>` : ""}
           ${checks.map((c) => `
             <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(24,24,27,0.08)">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                 <strong class="mono" style="font-size:12px">${escapeHtml(c.file)}</strong>
                 <span class="status-pill"><span class="status-dot ${dotCls(c.status)}"></span>${escapeHtml(c.status)}</span>
               </div>
-              ${(c.checks || []).map((ck) => `
-                <div class="check-row">
-                  <span class="mono">${escapeHtml(ck.name)}</span>
-                  <span style="display:flex;align-items:center;gap:6px;color:#52525B">
-                    <span>${ck.value !== null && ck.value !== undefined ? escapeHtml(typeof ck.value === "object" ? JSON.stringify(ck.value) : String(ck.value)) : ""}</span>
-                    <span class="status-dot ${dotCls(ck.state)}"></span>
-                  </span>
-                </div>
-              `).join("")}
+              ${(c.checks || []).map((ck) => {
+                const rawVal = ck.value !== null && ck.value !== undefined
+                  ? (typeof ck.value === "object" ? JSON.stringify(ck.value) : String(ck.value))
+                  : "";
+                return `
+                  <div class="check-row">
+                    <span class="mono">${escapeHtml(ck.name)}</span>
+                    <span class="check-row-val">
+                      <span class="mono" title="${escapeHtml(rawVal)}">${escapeHtml(rawVal)}</span>
+                      <span class="status-dot ${dotCls(ck.state)}"></span>
+                    </span>
+                  </div>`;
+              }).join("")}
               ${(c.issues && c.issues.length) ? `<div style="margin-top:6px;font-size:11px;color:#B45309">告警/问题 ${c.issues.length} 项（首条：${escapeHtml(c.issues[0].message || c.issues[0].code)}）</div>` : ""}
             </div>
-          `).join("") || `<div class="empty-state" style="padding:24px">暂无 checks/*.json 报告。</div>`}
+          `).join("") || `<div class="empty-state" style="padding:18px">暂无 checks/*.json 报告。</div>`}
+
+          ${reports.length ? `
+            <div style="margin-top:10px">
+              <div class="section-title" style="font-size:13px;margin-bottom:6px">独立 Reviewer / 对照报告 (${reports.length})</div>
+              ${reports.map((rp) => `
+                <details class="report-box" open>
+                  <summary class="mono" style="cursor:pointer;font-size:12px;font-weight:600">${escapeHtml(rp.name)}</summary>
+                  <pre class="report-pre">${escapeHtml(rp.content.slice(0, 3200))}</pre>
+                </details>
+              `).join("")}
+            </div>` : ""}
         </div>
       `;
     }
@@ -420,6 +473,7 @@ export async function renderReviewView(container, ctx) {
                   <span class="timecode-readout mono" id="rv-tc-readout">${fmtTimecode(currentSec, fps)} · F${String(Math.round(currentSec * fps)).padStart(4, "0")}</span>
                 </div>
                 <div class="controls-group">
+                  <button class="btn btn-dark btn-xs ${showSafeZones ? "btn-crimson" : ""}" id="rv-btn-safezone">安全区</button>
                   ${[0.5, 1.0, 1.5].map((r) => `<button class="btn btn-dark btn-xs mono ${playbackRate === r ? "btn-crimson" : ""}" data-rate="${r}">${r}x</button>`).join("")}
                   <button class="btn btn-crimson btn-xs" id="rv-btn-mark">+ 在此帧记批注</button>
                 </div>
@@ -431,7 +485,7 @@ export async function renderReviewView(container, ctx) {
         <aside class="review-side">
           <div class="segmented" id="rv-side-tabs" style="width:100%">
             <button data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}" style="flex:1">批注回写 (${(detail.feedback || []).length})</button>
-            <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检门禁 (${(detail.checks || []).length})</button>
+            <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检与复核 (${(detail.checks || []).length + (detail.reviewReports || []).length})</button>
             <button data-tab="info" class="${rightTab === "info" ? "active" : ""}" style="flex:1">脚本与规范</button>
           </div>
           ${renderRightPanel()}
@@ -466,6 +520,11 @@ export async function renderReviewView(container, ctx) {
 
     container.querySelector("#rv-ver-select")?.addEventListener("change", (e) => {
       selectedExportIdx = Number(e.target.value);
+      draw();
+    });
+
+    container.querySelector("#rv-btn-safezone")?.addEventListener("click", () => {
+      showSafeZones = !showSafeZones;
       draw();
     });
 

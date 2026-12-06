@@ -246,6 +246,9 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if method == "GET" and path == "/api/overview":
             self._send_json(200, api.get_overview(self.root, self.jobs))
             return
+        if method == "GET" and path == "/api/benchmark":
+            self._send_json(200, api.benchmark_s4.collect_benchmark(self.root))
+            return
 
         if method == "GET" and path == "/api/projects":
             self._send_json(200, {"projects": api.list_projects(self.root)})
@@ -273,6 +276,21 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.save_storyboard(self.root, m.group(1), sb))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/audio", path)
+        if m and method == "POST":
+            ctype = self.headers.get("Content-Type") or ""
+            if "multipart/form-data" not in ctype.lower():
+                raise api.WorkbenchError("INVALID_CONTENT_TYPE", "上传音频须使用 multipart/form-data", 400)
+            length = int(self.headers.get("Content-Length") or 0)
+            if length <= 0 or length > api.MAX_UPLOAD_BYTES + 1024 * 1024:
+                raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "请求体大小超出限制", 413)
+            fields, files = parse_multipart_form(ctype, self.rfile.read(length))
+            if "file" not in files:
+                raise api.WorkbenchError("FILE_MISSING", "缺少 multipart file 字段", 400)
+            filename, data = files["file"]
+            self._send_json(201, api.upload_project_audio(self.root, m.group(1), filename=filename, data=data))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/feedback", path)
         if m:
             pid = m.group(1)
@@ -298,6 +316,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
 
         if method == "GET" and path == "/api/styles":
             self._send_json(200, {"styles": api.list_styles(self.root)})
+            return
+        if method == "POST" and path == "/api/styles/candidate":
+            body = self._read_json_body()
+            self._send_json(201, api.create_style_candidate(self.root, body))
             return
         if method == "GET" and path == "/api/recipes":
             self._send_json(200, {"recipes": api.list_recipes(self.root)})

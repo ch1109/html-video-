@@ -205,9 +205,19 @@ export async function renderStoryboardView(container, ctx) {
               <span class="mono" style="font-size:11px;color:#71717A">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
             </div>
             <textarea class="textarea" id="sb-script-box" rows="6" placeholder="粘贴或编辑项目脚本…">${escapeHtml(scriptDraft)}</textarea>
-            <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <label class="btn btn-xs" style="cursor:pointer">
+                  导入配音
+                  <input type="file" id="sb-audio-upload" hidden accept=".wav,.mp3,.m4a,.aac,.aiff">
+                </label>
+                <button class="btn btn-xs btn-ghost" id="sb-btn-tts">占位音</button>
+                <button class="btn btn-xs btn-ghost" id="sb-btn-align">对齐</button>
+                <button class="btn btn-xs btn-ghost" id="sb-btn-mix">混音</button>
+              </div>
               <button class="btn btn-sm" id="sb-save-script">保存脚本</button>
             </div>
+            ${detail.audioInput ? `<div class="mono" style="font-size:11px;color:#71717A;margin-top:6px">已配音：${escapeHtml(detail.audioInput.name)}</div>` : ""}
           </section>
 
           <section class="panel panel-tight">
@@ -266,7 +276,10 @@ export async function renderStoryboardView(container, ctx) {
                 <h3 class="section-title">镜头属性 · <span class="mono">${escapeHtml(curScene.sceneId)} / ${escapeHtml(curShot.shotId)}</span></h3>
                 <div class="section-sub">时长 ${((curShot.endFrameExclusive - curShot.startFrame) / fps).toFixed(2)} 秒</div>
               </div>
-              ${curScene.shots.length > 1 ? `<button class="btn btn-xs btn-ghost" id="sb-del-shot">删除此镜头</button>` : ""}
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-xs" id="sb-draft-shot">草稿快渲 (3帧)</button>
+                ${curScene.shots.length > 1 ? `<button class="btn btn-xs btn-ghost" id="sb-del-shot">删除此镜头</button>` : ""}
+              </div>
             </div>
 
             <div class="form-grid-3" style="margin-bottom:12px">
@@ -358,6 +371,31 @@ export async function renderStoryboardView(container, ctx) {
       } catch (err) {
         ctx.toast(err.message || "保存脚本失败", true);
       }
+    });
+
+    container.querySelector("#sb-audio-upload")?.addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const fd = new FormData();
+      fd.append("file", f);
+      try {
+        const res = await api.uploadProjectAudio(pid, fd);
+        detail.audioInput = res;
+        ctx.toast(`已导入配音 ${res.name}（${res.meta?.durationSec || 0}s）`);
+        draw();
+      } catch (err) {
+        ctx.toast(err.message || "导入配音失败", true);
+      }
+    });
+    container.querySelector("#sb-btn-tts")?.addEventListener("click", () => ctx.jobs.trigger("tts_preview", pid));
+    container.querySelector("#sb-btn-align")?.addEventListener("click", () => ctx.jobs.trigger("align_audio", pid));
+    container.querySelector("#sb-btn-mix")?.addEventListener("click", () => ctx.jobs.trigger("audio_mix", pid));
+
+    container.querySelector("#sb-draft-shot")?.addEventListener("click", () => {
+      ctx.jobs.trigger("draft_scene_preview", pid, {
+        sceneId: curScene.sceneId,
+        shotId: curShot.shotId,
+      });
     });
 
     // 模式切换

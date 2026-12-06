@@ -28,6 +28,7 @@ async function request(url, options = {}) {
 
 export const api = {
   overview: () => request("/api/overview"),
+  benchmark: () => request("/api/benchmark"),
   listProjects: () => request("/api/projects"),
   createProject: (payload) => request("/api/projects", { method: "POST", body: JSON.stringify(payload) }),
   getProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`),
@@ -38,6 +39,10 @@ export const api = {
   saveStoryboard: (id, storyboard) => request(`/api/projects/${encodeURIComponent(id)}/storyboard`, {
     method: "PUT",
     body: JSON.stringify({ storyboard }),
+  }),
+  uploadProjectAudio: (id, formData) => request(`/api/projects/${encodeURIComponent(id)}/audio`, {
+    method: "POST",
+    body: formData,
   }),
   listFeedback: (id) => request(`/api/projects/${encodeURIComponent(id)}/feedback`),
   addFeedback: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/feedback`, {
@@ -52,6 +57,10 @@ export const api = {
     method: "DELETE",
   }),
   listStyles: () => request("/api/styles"),
+  createStyleCandidate: (payload) => request("/api/styles/candidate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
   listRecipes: () => request("/api/recipes"),
   listMedia: ({ q = "", type = "", license = "" } = {}) => {
     const sp = new URLSearchParams();

@@ -115,6 +115,14 @@ export function createJobController(ctx) {
       if (job.studioUrl) {
         ctx.toast(`已就绪：${job.studioUrl}`);
         window.open(job.studioUrl, "_blank", "noopener");
+      } else if (job.artifactUrl && /\.(png|jpg|jpeg|webp)$/i.test(job.artifactUrl)) {
+        ctx.toast(`已生成草稿预览图`);
+        ctx.openModal(`单镜头草稿预览 · ${job.projectId || ""}`, `
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="mono" style="font-size:12px;color:#52525B">${escapeHtml(job.logs || "")}</div>
+            <img src="${escapeHtml(job.artifactUrl)}?t=${Date.now()}" alt="草稿预览图" style="width:100%;border-radius:8px;border:1px solid rgba(24,24,27,0.12)">
+          </div>
+        `);
       } else if (job.artifactUrl) {
         ctx.toast(`已生成离线审核页`);
         window.open(job.artifactUrl, "_blank", "noopener");

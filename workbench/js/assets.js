@@ -12,9 +12,11 @@ export async function renderAssetsView(container, ctx) {
     api.listReferences(),
   ]);
 
-  const styles = stylesRes.styles || [];
+  const stylesRes0 = stylesRes;
+  let styles = stylesRes0.styles || [];
   const recipes = recipesRes.recipes || [];
   let mediaList = mediaRes.assets || [];
+  let expandedTerms = mediaRes.expandedTerms || [];
   const refs = refsRes.references || [];
   const examples = refsRes.examples || [];
 
@@ -26,7 +28,92 @@ export async function renderAssetsView(container, ctx) {
   async function refreshMedia() {
     const res = await api.listMedia({ q: mediaQuery, type: mediaFilterType });
     mediaList = res.assets || [];
+    expandedTerms = res.expandedTerms || [];
     draw();
+  }
+
+  function openNewStyleCandidateModal() {
+    const html = `
+      <form id="new-style-form" style="display:flex;flex-direction:column;gap:12px">
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label">新风格 ID <span class="field-hint">不可与已批准 L5 重名</span></label>
+            <input class="input mono" name="styleId" required value="STYLE-003" placeholder="STYLE-003">
+          </div>
+          <div class="field">
+            <label class="field-label">候选版本号</label>
+            <input class="input mono" name="version" required value="0.1.0">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">美学定位与说明</label>
+          <input class="input" name="note" required placeholder="例如：S5 暖纸编辑部 · 极简矢量曲线与杂志排版">
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label">默认画幅</label>
+            <select class="select" name="aspect">
+              <option value="1920x1080" selected>16:9 横屏 (1920×1080)</option>
+              <option value="1080x1920">9:16 竖屏 (1080×1920)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">主强调色 (Accent)</label>
+            <input class="input mono" name="accentColor" value="#1D4ED8">
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="field">
+            <label class="field-label">背景底色</label>
+            <input class="input mono" name="bgColor" value="#F2F0EB">
+          </div>
+          <div class="field">
+            <label class="field-label">表面/卡片色</label>
+            <input class="input mono" name="surfaceColor" value="#FFFFFF">
+          </div>
+          <div class="field">
+            <label class="field-label">主文本色</label>
+            <input class="input mono" name="inkColor" value="#141619">
+          </div>
+        </div>
+        <div id="ns-err" class="error-banner" hidden></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
+          <button type="button" class="btn btn-ghost" id="ns-cancel">取消</button>
+          <button type="submit" class="btn btn-primary">创建候选并编译 Tokens</button>
+        </div>
+      </form>
+    `;
+    ctx.openModal("新建 S5 多风格候选 (0.1.0)", html);
+    const form = document.getElementById("new-style-form");
+    const errBox = document.getElementById("ns-err");
+    document.getElementById("ns-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const fd = new FormData(form);
+      const [w, h] = String(fd.get("aspect")).split("x").map(Number);
+      try {
+        const res = await api.createStyleCandidate({
+          styleId: String(fd.get("styleId")).trim(),
+          version: String(fd.get("version")).trim(),
+          note: String(fd.get("note")).trim(),
+          width: w,
+          height: h,
+          bgColor: String(fd.get("bgColor")).trim(),
+          surfaceColor: String(fd.get("surfaceColor")).trim(),
+          inkColor: String(fd.get("inkColor")).trim(),
+          accentColor: String(fd.get("accentColor")).trim(),
+        });
+        const refreshed = await api.listStyles();
+        styles = refreshed.styles || styles;
+        ctx.closeModal();
+        ctx.toast(`候选风格 ${res.style?.ref || ""} 已创建并编译 tokens.css`);
+        draw();
+      } catch (err) {
+        errBox.textContent = err.message || "创建失败";
+        errBox.hidden = false;
+      }
+    });
   }
 
   function renderStylesTab() {
@@ -177,14 +264,14 @@ export async function renderAssetsView(container, ctx) {
         <!-- 搜索过滤 -->
         <div class="filter-bar" style="margin-bottom:0">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <input type="search" class="input filter-search" id="media-search-inp" placeholder="检索 ID / 标签 / 备注…" value="${escapeHtml(mediaQuery)}">
+            <input type="search" class="input filter-search" id="media-search-inp" placeholder="支持中文语义检索（如 暗房/合规/音效/空镜）…" value="${escapeHtml(mediaQuery)}">
             <div class="segmented" id="media-type-seg">
               ${[["", "全部"], ["video", "视频"], ["image", "图片"], ["sfx", "音效"], ["font", "字体"]].map(([v, l]) => `
                 <button data-mtype="${v}" class="${mediaFilterType === v ? "active" : ""}">${l}</button>
               `).join("")}
             </div>
           </div>
-          <span class="mono" style="font-size:12px;color:#71717A">共 ${mediaList.length} 项</span>
+          <span class="mono" style="font-size:12px;color:#71717A">共 ${mediaList.length} 项${expandedTerms.length > 1 ? ` · 语义扩展: ${escapeHtml(expandedTerms.slice(0, 4).join(", "))}` : ""}</span>
         </div>
 
         <section class="media-grid">
@@ -192,10 +279,14 @@ export async function renderAssetsView(container, ctx) {
             const m = a.meta || {};
             let previewCls = "media-preview";
             let previewEl = `<div class="mono">${escapeHtml(a.type)}</div>`;
+            const subj = a.safeZones?.subject;
+            const zoneOverlay = Array.isArray(subj) && subj.length === 4
+              ? `<div class="subject-zone-box" title="主体保护区 safeZones.subject" style="left:${subj[0] * 100}%;top:${subj[1] * 100}%;width:${subj[2] * 100}%;height:${subj[3] * 100}%"></div>`
+              : "";
             if (a.type === "video" && a.url) {
-              previewEl = `<video src="${escapeHtml(a.url)}" poster="${escapeHtml(a.thumbUrl || "")}" controls preload="none"></video>`;
+              previewEl = `<video src="${escapeHtml(a.url)}" poster="${escapeHtml(a.thumbUrl || "")}" controls preload="none"></video>${zoneOverlay}`;
             } else if (a.type === "image" && (a.thumbUrl || a.url)) {
-              previewEl = `<img src="${escapeHtml(a.thumbUrl || a.url)}" alt="${escapeHtml(a.id)}" loading="lazy">`;
+              previewEl = `<img src="${escapeHtml(a.thumbUrl || a.url)}" alt="${escapeHtml(a.id)}" loading="lazy">${zoneOverlay}`;
             } else if (a.type === "sfx" && a.url) {
               previewCls = "media-preview is-audio";
               previewEl = `
@@ -221,8 +312,9 @@ export async function renderAssetsView(container, ctx) {
                     <strong class="mono" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(a.id)}</strong>
                     <span class="tag">${escapeHtml(a.license)}</span>
                   </div>
-                  <div class="mono" style="font-size:11px;color:#71717A">
-                    ${m.width ? `${m.width}×${m.height}` : ""} ${m.fps ? `@${m.fps}fps` : ""} ${m.durationSec ? `· ${m.durationSec}s` : ""}
+                  <div class="mono" style="font-size:11px;color:#71717A;display:flex;justify-content:space-between;align-items:center;gap:6px">
+                    <span>${m.width ? `${m.width}×${m.height}` : ""} ${m.fps ? `@${m.fps}fps` : ""} ${m.durationSec ? `· ${m.durationSec}s` : ""}</span>
+                    <button class="btn btn-xs btn-ghost" data-copy-path="${escapeHtml(a.path || "")}">复制路径</button>
                   </div>
                   ${a.notes ? `<div style="font-size:12px;color:#52525B">${escapeHtml(a.notes)}</div>` : ""}
                   <div class="tag-row">${(a.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
@@ -285,9 +377,12 @@ export async function renderAssetsView(container, ctx) {
           <button data-tab="media" class="${subTab === "media" ? "active" : ""}">私有素材与上传 (${mediaList.length})</button>
           <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}">参考与范例 (${examples.length})</button>
         </div>
+        ${subTab === "styles" ? `<button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格候选 (S5)</button>` : ""}
       </div>
       ${inner}
     `;
+
+    container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
 
     container.querySelectorAll("#ast-subtabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -379,6 +474,18 @@ export async function renderAssetsView(container, ctx) {
         const again = container.querySelector("#media-search-inp");
         again?.focus();
         again?.setSelectionRange(mediaQuery.length, mediaQuery.length);
+      });
+
+      container.querySelectorAll("[data-copy-path]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const p = btn.dataset.copyPath;
+          try {
+            await navigator.clipboard.writeText(p);
+            ctx.toast(`已复制路径 ${p}`);
+          } catch {
+            ctx.toast(p);
+          }
+        });
       });
 
       container.querySelectorAll("#media-type-seg button").forEach((btn) => {

@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, media_ingest, studio, sync_registry  # noqa: E402
+from tools import _hf, _recipe, benchmark_s4, compile_tokens, media_ingest, studio, sync_registry  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -46,7 +46,23 @@ ALLOWED_UPLOAD_EXTS = frozenset({
     ".png", ".jpg", ".jpeg", ".webp",
     ".wav", ".mp3", ".m4a", ".aac",
 })
+ALLOWED_AUDIO_EXTS = frozenset({".wav", ".mp3", ".m4a", ".aac", ".aiff"})
 MAX_UPLOAD_BYTES = 500 * 1024 * 1024  # 500 MB
+
+MEDIA_SYNONYM_MAP: dict[str, tuple[str, ...]] = {
+    "暗房": ("darkroom", "obsidian", "macro", "lightbox"),
+    "桌面": ("desk", "broll", "audit"),
+    "合规": ("compliance", "audit", "legal", "desk"),
+    "法务": ("compliance", "audit", "legal", "desk"),
+    "审计": ("audit", "compliance", "desk"),
+    "空镜": ("broll", "desk", "video"),
+    "实拍": ("broll", "footage", "video"),
+    "音效": ("sfx", "hit", "whip", "reveal", "draw"),
+    "转场": ("transition", "whip", "sfx"),
+    "冲击": ("impact", "hit", "sfx"),
+    "揭示": ("reveal", "label", "sfx"),
+    "字体": ("font", "noto"),
+}
 
 ALLOWED_JOB_ACTIONS = frozenset({
     "doctor",
@@ -57,6 +73,11 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "check",
     "render",
     "revise",
+    "tts_preview",
+    "align_audio",
+    "audio_mix",
+    "compare_variants",
+    "draft_scene_preview",
     "open_hf_studio",
     "export_static_review",
 })
@@ -336,6 +357,29 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
     style_pack_path = proj_dir / "STYLE_PACK.md"
     style_pack_md = style_pack_path.read_text(encoding="utf-8", errors="replace") if style_pack_path.is_file() else None
 
+    review_reports: list[dict[str, str]] = []
+    for rp_rel in ("checks/review-report.md", "compare/compare.md", "compare/blind-compare.md"):
+        rp = proj_dir / rp_rel
+        if rp.is_file():
+            review_reports.append({
+                "name": rp_rel,
+                "path": _rel_posix(root, rp),
+                "content": rp.read_text(encoding="utf-8", errors="replace"),
+            })
+
+    run_summary = benchmark_s4.summarize_project_runs(proj_dir)
+
+    audio_info = None
+    for cand in sorted((proj_dir / "inputs").glob("voice*")) if (proj_dir / "inputs").is_dir() else []:
+        if cand.is_file() and cand.suffix.lower() in ALLOWED_AUDIO_EXTS:
+            audio_info = {
+                "path": _rel_posix(root, cand),
+                "url": f"/files/{_rel_posix(root, cand)}",
+                "name": cand.name,
+                "sizeBytes": cand.stat().st_size,
+            }
+            break
+
     html_rel = f"projects/{pid}/output_video.html"
     comp_rel = f"projects/{pid}/composition/index.html"
     static_review_rel = f"projects/{pid}/review/index.html"
@@ -352,6 +396,9 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "storyboard": storyboard,
         "timing": timing,
         "checks": checks,
+        "reviewReports": review_reports,
+        "runSummary": run_summary,
+        "audioInput": audio_info,
         "budget": budget,
         "feedback": feedback,
         "agentPrompt": build_agent_prompt(pid, feedback),
@@ -735,34 +782,212 @@ def list_recipes(root: Path) -> list[dict[str, Any]]:
     return out
 
 
+def _expand_query_terms(query: str) -> list[str]:
+    tokens = [t.strip().lower() for t in re.split(r"[\s,，/]+", query) if t.strip()]
+    expanded: list[str] = []
+    for tok in tokens:
+        if tok not in expanded:
+            expanded.append(tok)
+        for zh_kw, aliases in MEDIA_SYNONYM_MAP.items():
+            if zh_kw in tok or tok in zh_kw:
+                for al in aliases:
+                    if al not in expanded:
+                        expanded.append(al)
+    return expanded
+
+
 def list_media(root: Path, *, query: str = "", media_type: str = "", license_filter: str = "") -> dict[str, Any]:
     cat_path = root / "media" / "catalog.json"
     data = _read_json_safe(cat_path) or {}
     assets = data.get("assets") or []
-    q = query.strip().lower()
-    out: list[dict[str, Any]] = []
+    terms = _expand_query_terms(query) if query.strip() else []
+    scored: list[tuple[int, dict[str, Any]]] = []
     for a in assets:
         if media_type and a.get("type") != media_type:
             continue
         if license_filter and a.get("license") != license_filter:
             continue
-        if q:
+        hits = 0
+        if terms:
             hay = " ".join([
                 str(a.get("id") or ""),
                 str(a.get("notes") or ""),
                 str(a.get("source") or ""),
+                str(a.get("type") or ""),
                 " ".join(str(t) for t in (a.get("tags") or [])),
             ]).lower()
-            if q not in hay:
+            hits = sum(1 for t in terms if t in hay)
+            if hits == 0:
                 continue
         rel_p = str(a.get("path") or "")
         thumb_p = str(a.get("previewKeyframe") or "")
-        out.append({
+        item = {
             **a,
             "url": f"/files/{rel_p}" if rel_p and (root / rel_p).is_file() else None,
             "thumbUrl": f"/files/{thumb_p}" if thumb_p and (root / thumb_p).is_file() else None,
-        })
-    return {"count": len(out), "assets": out}
+        }
+        scored.append((hits, item))
+    if terms:
+        scored.sort(key=lambda x: (-x[0], str(x[1].get("id") or "")))
+    out = [x[1] for x in scored]
+    return {"count": len(out), "assets": out, "expandedTerms": terms}
+
+
+def upload_project_audio(
+    root: Path,
+    project_id: str,
+    *,
+    filename: str,
+    data: bytes,
+) -> dict[str, Any]:
+    """为项目导入真实口播/配音文件至 inputs/voice<ext> 并返回 ffprobe 元数据。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    if not data:
+        raise WorkbenchError("EMPTY_FILE", "音频文件为空", 400)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise WorkbenchError("FILE_TOO_LARGE", "音频文件超过大小限制", 413)
+
+    ext = Path(filename).suffix.lower()
+    if ext not in ALLOWED_AUDIO_EXTS:
+        raise WorkbenchError("UNSUPPORTED_AUDIO_EXT", f"不支持的音频格式：{ext or '(无后缀)'}", 400)
+
+    inputs_dir = proj_dir / "inputs"
+    inputs_dir.mkdir(parents=True, exist_ok=True)
+    dst = inputs_dir / f"voice{ext}"
+    dst.write_bytes(data)
+
+    try:
+        meta = media_ingest.probe_media_meta(dst)
+    except Exception as exc:
+        dst.unlink(missing_ok=True)
+        raise WorkbenchError("INVALID_AUDIO", f"音频流探测失败：{exc}", 400)
+    if meta.get("mediaType") != "audio":
+        dst.unlink(missing_ok=True)
+        raise WorkbenchError("INVALID_AUDIO", "上传文件不包含有效音频流", 400)
+
+    rel = _rel_posix(root, dst)
+    return {
+        "ok": True,
+        "path": rel,
+        "url": f"/files/{rel}",
+        "name": dst.name,
+        "meta": meta,
+    }
+
+
+def create_style_candidate(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    """为 S5 多风格扩展创建全新候选风格包（styles/<ID>/candidates/<VER>/），严格保护已批准 L5 版本。"""
+    if not isinstance(payload, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
+    sid = validate_ident(str(payload.get("styleId") or "").strip(), "styleId")
+    ver = str(payload.get("version") or "0.1.0").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", ver):
+        raise WorkbenchError("INVALID_VERSION", f"版本号须为 semver（如 0.1.0）：{ver}", 400)
+
+    approved_dir = safe_resolve(root, f"styles/{sid}/versions")
+    if approved_dir.is_dir() and any(approved_dir.iterdir()):
+        raise WorkbenchError("STYLE_ID_HAS_APPROVED", f"风格 {sid} 已有正式锁定版本，请使用新风格 ID 创建差异化候选", 409)
+
+    cand_dir = safe_resolve(root, f"styles/{sid}/candidates/{ver}")
+    if cand_dir.exists():
+        raise WorkbenchError("STYLE_EXISTS", f"候选风格已存在：{sid}@{ver}", 409)
+
+    note = str(payload.get("note") or "").strip() or "S5 多风格扩展候选"
+    width = int(payload.get("width") or 1920)
+    height = int(payload.get("height") or 1080)
+    fps = int(payload.get("fps") or 30)
+    palette = payload.get("palette") or {
+        "ground": str(payload.get("bgColor") or "#F2F0EB"),
+        "surface": str(payload.get("surfaceColor") or "#FFFFFF"),
+        "ink": str(payload.get("inkColor") or "#141619"),
+        "muted": "#6B7280",
+        "accent": str(payload.get("accentColor") or "#1D4ED8"),
+        "hairline": "#D4D4D8",
+    }
+    eases = payload.get("eases") or {
+        "enter": str(payload.get("enterEase") or "power3.out"),
+        "reveal": "power2.out",
+        "exit": "power2.in",
+    }
+    bg_key = "ground" if "ground" in palette else next(iter(palette.keys()))
+    surface_key = "surface" if "surface" in palette else bg_key
+    ink_key = "ink" if "ink" in palette else bg_key
+    accent_key = "accent" if "accent" in palette else ink_key
+
+    tokens = {
+        "id": sid,
+        "version": ver,
+        "status": "candidate",
+        "note": note,
+        "canvas": {"width": width, "height": height, "fps": fps},
+        "safeArea": {
+            "top": 96 if height <= 1080 else 156,
+            "bottom": 120 if height <= 1080 else 235,
+            "left": 88 if width >= 1920 else 76,
+            "right": 88 if width >= 1920 else 76,
+            "captionBand": {
+                "top": int(height * 0.78),
+                "bottom": int(height * 0.90),
+                "left": 88 if width >= 1920 else 76,
+                "right": 88 if width >= 1920 else 76,
+            },
+        },
+        "typography": {
+            "families": {
+                "sans": {
+                    "name": "Noto Sans SC",
+                    "license": "OFL-1.1",
+                    "fallback": [],
+                    "files": [
+                        {
+                            "weight": 400,
+                            "path": "media/fonts/NotoSansSC-Regular.otf",
+                            "sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+                        },
+                        {
+                            "weight": 900,
+                            "path": "media/fonts/NotoSansSC-Black.otf",
+                            "sha256": "ccb496022356b7dd14d117538a472ae40feff8f6e8f3fe8bffc5616785d2f3f9",
+                        },
+                    ],
+                }
+            },
+            "scale": {"node": 40, "tag": 48, "caption": 42, "label": 68, "labelXL": 120},
+            "minSize": 40,
+            "lineHeight": {"tight": 1.12, "normal": 1.48},
+        },
+        "color": {"palette": palette, "scope": {"accent": f"{accent_key} 仅用于主焦点与关键信号"}},
+        "spacing": [12, 20, 32, 48, 72, 112],
+        "motion": {"durations": {"swap": 0.55, "reveal": 0.6, "exit": 0.45, "overlap": 0.12, "block": 0.3}, "eases": eases},
+        "background": {"color": bg_key, "texture": {"kind": "grain", "strength": 0.025}},
+        "elements": {
+            "label": {"fill": surface_key, "text": ink_key, "fontSize": "label", "padding": [24, 32], "radius": 4},
+            "tag": {"fill": surface_key, "text": accent_key, "fontSize": "tag", "padding": [12, 20], "radius": 2},
+            "caption": {"text": ink_key, "stroke": bg_key, "strokeWidth": 0, "fontSize": "caption"},
+            "flowLine": {"stroke": accent_key, "strokeWidth": 3},
+        },
+        "layout": {"regions": {"main": {"x": 88, "y": 96, "w": max(400, width - 176), "h": max(400, height - 280)}}},
+        "rules": {"locked": False, "notes": ["工作台 S5 候选风格，须经参考复刻与 3 条异构短片迁移实测后方可晋升 L5"]},
+        "audio": {"loudnessLufs": -16.0, "voice": {"charsPerSec": 4.6, "maxPauseSec": 0.3}, "music": {"presence": "optional"}, "sfx": {"presence": "subtle"}},
+    }
+
+    cand_dir.mkdir(parents=True, exist_ok=True)
+    tok_p = cand_dir / "tokens.json"
+    tok_p.write_text(json.dumps(tokens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (cand_dir / "design.md").write_text(
+        f"# {sid}@{ver} 风格规范（S5 候选）\n\n> {note}\n\n"
+        f"- 默认画幅：{width}×{height} @{fps}fps\n"
+        f"- 核心色板：`{json.dumps(palette, ensure_ascii=False)}`\n"
+        f"- 缓动特征：`{json.dumps(eases, ensure_ascii=False)}`\n",
+        encoding="utf-8",
+    )
+    compile_tokens.build(tok_p, cand_dir)
+    sync_registry.run(root)
+    created = next((s for s in list_styles(root) if s["ref"] == f"{sid}@{ver}"), None)
+    return {"ok": True, "style": created}
 
 
 def upload_and_ingest_media(
@@ -1022,7 +1247,225 @@ class JobManager:
                 cmd.append("--execute")
             return cmd
 
+        if action == "tts_preview":
+            sp, _ = _find_script_path(proj_dir)
+            if not sp.is_file():
+                raise WorkbenchError("SCRIPT_MISSING", "请先保存项目脚本再生成占位配音", 400)
+            out_wav = proj_dir / "inputs" / "voice-tts.wav"
+            return [
+                py,
+                str(self.root / "tools" / "tts_preview.py"),
+                "--text",
+                str(sp),
+                "--out",
+                str(out_wav),
+                "--voice",
+                str(params.get("voice") or "Tingting"),
+                "--rate",
+                str(int(params.get("rate") or 265)),
+                "--project",
+                str(proj_dir),
+            ]
+
+        if action == "align_audio":
+            sp, _ = _find_script_path(proj_dir)
+            if not sp.is_file():
+                raise WorkbenchError("SCRIPT_MISSING", "缺少脚本文件，无法对齐", 400)
+            audio_cand = None
+            for p in sorted((proj_dir / "inputs").glob("voice*")) if (proj_dir / "inputs").is_dir() else []:
+                if p.is_file() and p.suffix.lower() in ALLOWED_AUDIO_EXTS:
+                    audio_cand = p
+                    break
+            if not audio_cand:
+                raise WorkbenchError("AUDIO_MISSING", "inputs/ 下无配音文件，请先上传真实音频或生成占位配音", 400)
+            pj = _read_json_safe(proj_dir / "project.json") or {}
+            fps = int((pj.get("delivery") or {}).get("fps") or 30)
+            return [
+                py,
+                str(self.root / "tools" / "align_audio.py"),
+                "--audio",
+                str(audio_cand),
+                "--script",
+                str(sp),
+                "--fps",
+                str(fps),
+                "--engine",
+                str(params.get("engine") or "funasr"),
+                "--out",
+                str(proj_dir / "plan" / "audio-timestamps.json"),
+                "--project",
+                str(proj_dir),
+            ]
+
+        if action == "audio_mix":
+            return [py, str(self.root / "tools" / "audio_mix.py"), "--project", str(proj_dir)]
+
+        if action == "compare_variants":
+            other = validate_ident(str(params.get("otherProjectId") or "").strip(), "otherProjectId")
+            other_dir = safe_resolve(self.root, f"projects/{other}")
+            if not other_dir.is_dir():
+                raise WorkbenchError("PROJECT_NOT_FOUND", f"对照项目不存在：{other}", 404)
+            cmd = [
+                py,
+                str(self.root / "tools" / "compare_variants.py"),
+                "--a",
+                str(other_dir),
+                "--b",
+                str(proj_dir),
+                "--out",
+                str(proj_dir / "compare"),
+            ]
+            if params.get("blind"):
+                cmd.extend(["--blind", "--seed", str(int(params.get("seed") or 42))])
+            return cmd
+
         raise WorkbenchError("ACTION_FORBIDDEN", f"未知动作：{action}", 400)
+
+    def _run_draft_preview(self, project_id: str, params: dict[str, Any]) -> tuple[str, str]:
+        """对单个选中 Scene/Shot 秒级抽帧并拼合 3 连格草稿预览图。"""
+        pid = validate_ident(project_id, "projectId")
+        proj_dir = safe_resolve(self.root, f"projects/{pid}")
+        if not proj_dir.is_dir():
+            raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+
+        pj = _read_json_safe(proj_dir / "project.json") or _infer_director_meta(proj_dir)
+        deliv = pj.get("delivery") or {}
+        width = int(deliv.get("width") or 1080)
+        height = int(deliv.get("height") or 1920)
+        fps = int(deliv.get("fps") or 30)
+
+        sb = _read_json_safe(proj_dir / "plan" / "storyboard.json") or {}
+        scene_id = str(params.get("sceneId") or "")
+        shot_id = str(params.get("shotId") or "")
+        target_scene = None
+        target_shot = None
+        for sc in sb.get("scenes") or []:
+            if scene_id and sc.get("sceneId") != scene_id:
+                continue
+            for sh in sc.get("shots") or []:
+                if not shot_id or sh.get("shotId") == shot_id:
+                    target_scene, target_shot = sc, sh
+                    break
+            if target_shot:
+                break
+
+        if not target_shot and not (proj_dir / "output_video.html").is_file():
+            raise WorkbenchError("DRAFT_TARGET_MISSING", "既未找到目标镜头又无 output_video.html，无法生成草稿图", 400)
+
+        sf = int(target_shot.get("startFrame", 0)) if target_shot else 0
+        ef = int(target_shot.get("endFrameExclusive", fps * 3)) if target_shot else fps * 9
+        recipe_ref = (target_shot or {}).get("recipeRef") or (target_scene or {}).get("recipeRef")
+        out_name = f"draft-{scene_id or 'SC'}-{shot_id or 'S00'}.png"
+        out_png = proj_dir / "previews" / out_name
+        out_png.parent.mkdir(parents=True, exist_ok=True)
+        exporter = self.root / "tools" / "export_html_video.mjs"
+
+        with tempfile.TemporaryDirectory(prefix="wb-draft-") as tmp:
+            tmp_p = Path(tmp)
+            snap_dir = tmp_p / "snaps"
+            html_to_shoot: Path | None = None
+
+            if recipe_ref:
+                rid = _strip_recipe_version(str(recipe_ref))
+                recipe_dir = self.root / "scenes" / rid
+                manifest = _read_json_safe(recipe_dir / "manifest.json")
+                if not manifest or not (recipe_dir / str(manifest.get("entry", "scene.html"))).is_file():
+                    raise WorkbenchError("RECIPE_MISSING", f"配方文件缺失：{recipe_ref}", 404)
+                comp = tmp_p / "composition"
+                (comp / "compositions").mkdir(parents=True)
+                (comp / "assets/vendor").mkdir(parents=True)
+                tok_rel = pj.get("tokensPath")
+                tok_path = (self.root / tok_rel) if tok_rel and (self.root / tok_rel).is_file() else (self.root / "styles/STYLE-002/versions/1.0.0/tokens.json")
+                compile_tokens.build(tok_path, comp)
+                gsap_src = self.root / "projects/PROJECT-S0-SMOKE/composition/assets/vendor/gsap-3.15.0.min.js"
+                if not gsap_src.is_file():
+                    raise WorkbenchError("GSAP_MISSING", "缺少本地 gsap 依赖文件", 500)
+                shutil_path = comp / "assets/vendor/gsap-3.15.0.min.js"
+                shutil_path.write_bytes(gsap_src.read_bytes())
+
+                dur_frames = max(30, ef - sf)
+                dur_sec = f"{dur_frames / fps:.2f}"
+                shot_params = (target_shot or {}).get("params") or {}
+                (comp / "timing.js").write_text(
+                    f"window.TIMING = {json.dumps({'fps': fps, 'totalFrames': dur_frames, 'cues': {}, 'shots': {shot_id or 'S001': [0, dur_frames]}}, ensure_ascii=False)};\n",
+                    encoding="utf-8",
+                )
+                (comp / "params.js").write_text(
+                    f"window.RECIPE_PARAMS = {json.dumps(shot_params, ensure_ascii=False)};\n",
+                    encoding="utf-8",
+                )
+                entry_src = (recipe_dir / str(manifest["entry"])).read_text(encoding="utf-8")
+                (comp / "compositions/sc01.html").write_text(entry_src, encoding="utf-8")
+                inner_html = re.sub(r"</?template[^>]*>", "", entry_src, flags=re.IGNORECASE)
+                # 单页面离线抽帧包装，支持 window.seekTo(sec) 与 window.__ready = true
+                html_to_shoot = comp / "draft_preview.html"
+                html_to_shoot.write_text(
+                    f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="stylesheet" href="tokens.css" />
+<script src="assets/vendor/gsap-3.15.0.min.js"></script>
+<script src="tokens.js"></script><script src="timing.js"></script><script src="params.js"></script>
+<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{width}px;height:{height}px;overflow:hidden;background:var(--bg-color,#0A0D12);position:relative}}</style>
+</head><body>
+{inner_html}
+<script>
+const __tl = window.__timelines?.sc01 || gsap.globalTimeline;
+window.seekTo = (sec) => {{ if (__tl && __tl.seek) __tl.pause(sec); }};
+window.__ready = true;
+</script></body></html>""",
+                    encoding="utf-8",
+                )
+                t_pts = [0.15, max(0.3, (dur_frames / fps) * 0.45), max(0.5, (dur_frames / fps) * 0.85)]
+            elif (proj_dir / "output_video.html").is_file():
+                html_to_shoot = proj_dir / "output_video.html"
+                s0 = sf / fps
+                s1 = max(s0 + 0.1, (ef - 1) / fps)
+                t_pts = [s0 + 0.1, (s0 + s1) / 2.0, max(s0 + 0.2, s1 - 0.1)]
+            else:
+                raise WorkbenchError("DRAFT_UNSUPPORTED", "该镜头既未绑定配方且项目尚无 output_video.html", 400)
+
+            times_arg = ",".join(f"{t:.2f}" for t in t_pts)
+            cp = subprocess.run(
+                [
+                    "node",
+                    str(exporter),
+                    "--html",
+                    str(html_to_shoot),
+                    "--snapshots",
+                    str(snap_dir),
+                    "--times",
+                    times_arg,
+                    "--width",
+                    str(width),
+                    "--height",
+                    str(height),
+                ],
+                cwd=str(self.root),
+                capture_output=True,
+                text=True,
+                timeout=90,
+            )
+            if cp.returncode != 0:
+                raise WorkbenchError("DRAFT_RENDER_FAIL", f"草稿抽帧失败：{cp.stderr[-400:]}", 500)
+            snaps = sorted(snap_dir.glob("snap-*.png"))
+            if len(snaps) < 3:
+                raise WorkbenchError("DRAFT_RENDER_FAIL", "抽帧数量不足 3 张", 500)
+            ff = subprocess.run(
+                [
+                    "ffmpeg", "-v", "error", "-y", "-nostdin",
+                    "-i", str(snaps[0]), "-i", str(snaps[1]), "-i", str(snaps[2]),
+                    "-filter_complex", "hstack=inputs=3,scale=1440:-2",
+                    str(out_png),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            if ff.returncode != 0:
+                raise WorkbenchError("DRAFT_STACK_FAIL", f"草稿图拼接失败：{ff.stderr}", 500)
+
+        rel = _rel_posix(self.root, out_png)
+        return f"/files/{rel}", f"已生成 3 帧草稿预览图（采样 {times_arg}s）：{rel}"
 
     def start_job(self, action: str, project_id: str | None = None, params: dict[str, Any] | None = None) -> dict[str, Any]:
         if action not in ALLOWED_JOB_ACTIONS:
@@ -1046,6 +1489,25 @@ class JobManager:
                 "exitCode": 0,
                 "logs": f"已生成离线审核页：/files/{rel}\n路径：{out_path}",
                 "artifactUrl": f"/files/{rel}",
+            }
+            with self._lock:
+                self._jobs[job_id] = job
+            return job
+
+        if action == "draft_scene_preview":
+            if not project_id:
+                raise WorkbenchError("PROJECT_REQUIRED", "draft_scene_preview 需要 projectId", 400)
+            art_url, log_msg = self._run_draft_preview(project_id, params)
+            job = {
+                "id": job_id,
+                "action": action,
+                "projectId": project_id,
+                "status": "done",
+                "startedAt": now,
+                "finishedAt": datetime.now().isoformat(timespec="seconds"),
+                "exitCode": 0,
+                "logs": log_msg,
+                "artifactUrl": art_url,
             }
             with self._lock:
                 self._jobs[job_id] = job

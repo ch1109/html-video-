@@ -7,10 +7,12 @@ from __future__ import annotations
 
 import json
 import shutil
+import struct
 import threading
 import urllib.error
 import urllib.request
 import uuid
+import wave
 from pathlib import Path
 
 import pytest
@@ -258,6 +260,105 @@ def test_http_server_range_upload_and_jobs(tmp_path: Path):
         job_data = json.loads(job_raw)
         assert job_data["job"]["status"] == "done"
         assert (root / "projects" / "PROJECT-DEMO-DIR" / "review" / "index.html").is_file()
+    finally:
+        server.job_manager.shutdown()
+        server.shutdown()
+        server.server_close()
+
+
+def _make_wav_bytes(sec: float = 0.5, sr: int = 48000) -> bytes:
+    import io
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        frames = int(sec * sr)
+        wf.writeframes(struct.pack("<" + "h" * (frames * 2), *([0] * (frames * 2))))
+    return buf.getvalue()
+
+
+def test_p0_p1_p2_extensions(tmp_path: Path):
+    root = _build_isolated_workspace(tmp_path)
+    proj_dir = root / "projects" / "PROJECT-DEMO-DIR"
+    (proj_dir / "checks").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "checks" / "review-report.md").write_text("# 独立复核\n结论：通过", encoding="utf-8")
+    (proj_dir / "runs").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "runs" / "RUN-01.json").write_text(json.dumps({
+        "runId": "RUN-01", "tool": "check_output", "status": "pass", "metrics": {"durationMs": 120}
+    }), encoding="utf-8")
+
+    # P0: reviewReports 与 runSummary
+    detail = api.get_project_detail(root, "PROJECT-DEMO-DIR")
+    assert len(detail["reviewReports"]) == 1
+    assert "独立复核" in detail["reviewReports"][0]["content"]
+    assert detail["runSummary"]["runCount"] == 1
+    assert detail["runSummary"]["totalDurationMs"] == 120
+
+    # P2: 中文同义词检索
+    (root / "media" / "catalog.json").write_text(json.dumps({
+        "assets": [
+            {
+                "id": "AST-DARKROOM-01",
+                "type": "video",
+                "path": "media/footage/x.mp4",
+                "license": "commercial-ok",
+                "tags": ["obsidian", "macro"],
+                "notes": "macro darkroom test",
+            }
+        ]
+    }), encoding="utf-8")
+    res_q = api.list_media(root, query="暗房")
+    assert res_q["count"] == 1
+    assert "darkroom" in res_q["expandedTerms"]
+
+    # P2: 候选风格创建 + 锁定 STYLE-002 不可覆盖（需带仓内字体供 compile_tokens.build 使用）
+    fonts_dir = root / "media" / "fonts"
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "NotoSansSC-Regular.otf", fonts_dir / "NotoSansSC-Regular.otf")
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "NotoSansSC-Black.otf", fonts_dir / "NotoSansSC-Black.otf")
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "fonts.json", fonts_dir / "fonts.json")
+
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.create_style_candidate(root, {"styleId": "STYLE-002", "version": "0.1.0"})
+    assert ei.value.status == 409
+
+    created_style = api.create_style_candidate(root, {
+        "styleId": "STYLE-003",
+        "version": "0.1.0",
+        "note": "S5 浅纸新风格",
+        "width": 1920,
+        "height": 1080,
+    })
+    assert created_style["style"]["ref"] == "STYLE-003@0.1.0"
+    assert (root / "styles" / "STYLE-003" / "candidates" / "0.1.0" / "tokens.css").is_file()
+
+    # P1: HTTP 上传项目真实配音 + /api/benchmark
+    server = workbench.WorkbenchServer(("127.0.0.1", 0), root, REPO_ROOT / "workbench")
+    port = server.server_address[1]
+    th = threading.Thread(target=server.serve_forever, daemon=True)
+    th.start()
+    base = f"http://127.0.0.1:{port}"
+    try:
+        st, _, bm_raw = _http_req(f"{base}/api/benchmark")
+        assert st == 200
+        assert json.loads(bm_raw)["summary"]["projectCount"] == 1
+
+        wav_bytes = _make_wav_bytes(0.4)
+        boundary = f"----AUDIO{uuid.uuid4().hex}"
+        body = (
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"voice.wav\"\r\n"
+            f"Content-Type: audio/wav\r\n\r\n"
+        ).encode() + wav_bytes + f"\r\n--{boundary}--\r\n".encode()
+        st, _, au_raw = _http_req(
+            f"{base}/api/projects/PROJECT-DEMO-DIR/audio",
+            method="POST",
+            body=body,
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+        )
+        assert st == 201, au_raw.decode("utf-8", errors="ignore")
+        au_json = json.loads(au_raw)
+        assert au_json["meta"]["mediaType"] == "audio"
+        assert (proj_dir / "inputs" / "voice.wav").is_file()
     finally:
         server.job_manager.shutdown()
         server.shutdown()

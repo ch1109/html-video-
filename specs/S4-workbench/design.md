@@ -34,21 +34,20 @@
 | 方法与路径 | 用途 | 备注 |
 |---|---|---|
 | `GET /api/overview` | 汇总项目数、L5/候选风格数、配方数、素材数、最近任务 | 只读聚合 |
+| `GET /api/benchmark` | 调用 `tools/benchmark_s4.py` 汇总真实墙钟、缓存与配方/原创统计 | 缺失费用标 `unknown` |
 | `GET /api/projects` | 列出所有项目（兼容 `project.json` 与 `html-director` 导演项目） | 按更新时间/名称排序 |
 | `POST /api/projects` | 新建项目（`studio.init` + 可选 `inputs/script.txt` + 初始分镜骨架） | 校验 ID 与同名防覆盖 |
-| `GET /api/projects/<id>` | 获取单项目完整详情（导出、HTML 播放器、联系表、脚本、分镜、质检、预算、批注） | 自动发现 `exports/*.mp4` 与 `previews/*.png` |
+| `GET /api/projects/<id>` | 获取单项目详情（含 `reviewReports`、`runSummary`、`audioInput`） | 自动发现 `exports/*.mp4` 与 `previews/*.png` |
 | `PUT /api/projects/<id>/script` | 保存 `inputs/script.txt` 或既有 `script.txt` | 返回字数与估算时长 |
 | `PUT /api/projects/<id>/storyboard` | 校验并写入 `plan/storyboard.json` | 校验帧区间、唯一 ID 与 `tools._recipe.validate_params` |
-| `GET /api/projects/<id>/feedback` | 读取 `review/feedback.json` 与生成的 Agent 修订指令 | 自动生成时间码/Scene 摘要 |
-| `POST /api/projects/<id>/feedback` | 新增时间码批注到 `review/feedback.json` | 分配递增 `FB-XXX` ID |
-| `PATCH /api/projects/<id>/feedback/<fb_id>` | 更新批注状态（`open` / `resolved` / `ignored`）或文本 | 实时持久化 |
-| `DELETE /api/projects/<id>/feedback/<fb_id>` | 删除批注 | 实时持久化 |
-| `GET /api/styles` | 读取全部 `styles/*/{versions,candidates}/*`（含色板、字体、规则、只读锁） | 不暴露修改接口 |
+| `POST /api/projects/<id>/audio` | 上传真实配音至 `inputs/voice<ext>` 并用 `ffprobe` 探测元信息 | 支持 `wav/mp3/m4a/aac/aiff` |
+| `GET/POST/PATCH/DELETE /api/projects/<id>/feedback*` | 读写 `review/feedback.json` 与 Agent 修订指令 | 递增 `FB-XXX` ID |
+| `GET /api/styles` / `POST /api/styles/candidate` | 读取全部风格；创建新 S5 候选风格并编译 `tokens.css` | 409 拒绝覆盖已批准 L5 |
 | `GET /api/recipes` | 读取全部 `scenes/SCN-*`（`manifest.json`、`paramsSchema`、边界样例、预览） | 供画廊与分镜动态表单使用 |
-| `GET /api/media` | 检索 `media/catalog.json`（关键词、媒体类型、许可过滤） | 附缩略图与媒体流 URL |
+| `GET /api/media` | 检索 `media/catalog.json`（含中文业务同义词扩展与评分排序） | 附缩略图与主体保护区坐标 |
 | `POST /api/media/upload` | `multipart/form-data` 上传文件并调用 `tools.media_ingest.ingest` 入库 | 自动探针、VFR 转 CFR（可选）、生成侧车与同步索引 |
 | `GET /api/references` | 读取 `references/*/` 拆解摘要与 `golden-examples/index.json` | 只读参考 |
-| `GET /api/jobs` / `POST /api/jobs` / `GET /api/jobs/<id>` | 提交白名单任务、读取任务列表与实时 stdout/stderr 日志 | 线程异步执行 + `export_static_review` 同步导出 |
+| `GET/POST /api/jobs` | 调度全链路任务（含 `tts_preview/align_audio/audio_mix/draft_scene_preview` 等） | 线程异步 + 草稿 3 帧拼图快渲 |
 | `GET /files/<relpath>` | 受控仓内静态文件与 `Range`（HTTP `206`）音视频流 | 64KB 分块，支持进度条任意拖拽 |
 
 ---

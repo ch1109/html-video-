@@ -21,12 +21,63 @@ function statusLabel(st) {
 
 export async function renderProjectsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在读取项目目录与工作室概览…</div>`;
-  const [ov, projRes] = await Promise.all([api.overview(), api.listProjects()]);
+  const [ov, projRes, bmRes] = await Promise.all([api.overview(), api.listProjects(), api.benchmark()]);
   const stats = ov.stats || {};
   const allProjects = projRes.projects || [];
+  const benchmark = bmRes || { summary: {}, projects: [] };
 
+  let viewMode = "gallery"; // gallery | benchmark
   let searchKw = "";
   let engineFilter = "all";
+
+  function renderBenchmarkPanel() {
+    const s = benchmark.summary || {};
+    const rows = benchmark.projects || [];
+    return `
+      <section class="panel" style="margin-bottom:14px">
+        <div class="section-head" style="margin-bottom:6px">
+          <h3 class="section-title">S4 质量优先 · 效率、缓存与配方复用基线（PRD §19.3）</h3>
+          <span class="mono" style="font-size:11px;color:#71717A">平均导出墙钟 ${s.avgRenderWallSec ?? "unknown"}s · 缓存有效 ${s.totalCacheValidEntries ?? 0}/${s.totalCacheEntries ?? 0}</span>
+        </div>
+        <div class="section-sub">${escapeHtml(benchmark.policyNote || "")}</div>
+      </section>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>项目 ID</th>
+              <th>引擎 / 驱动</th>
+              <th>画幅</th>
+              <th>导出版本</th>
+              <th>最新导出墙钟</th>
+              <th>缓存 (有效/总)</th>
+              <th>配方 / 原创镜</th>
+              <th>门禁通过</th>
+              <th>外部费用</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td>
+                  <a href="#review/${escapeHtml(r.projectId)}" style="color:#18181B;font-weight:600;text-decoration:none" class="mono">${escapeHtml(r.projectId)}</a>
+                  <div style="font-size:11px;color:#71717A">${escapeHtml(r.title)}</div>
+                </td>
+                <td class="mono">${escapeHtml(r.engine)} · ${escapeHtml(r.timingDriver)}</td>
+                <td class="mono">${escapeHtml(r.aspect)}</td>
+                <td class="mono">${r.exportCount} (${escapeHtml(r.latestExportVersion || "—")})</td>
+                <td class="mono">${r.latestRenderWallSec !== null && r.latestRenderWallSec !== undefined ? `${r.latestRenderWallSec.toFixed(2)}s` : "—"}</td>
+                <td class="mono">${r.cacheValidEntries}/${r.cacheEntries}</td>
+                <td class="mono">${r.recipeShots} / ${r.originalShots}</td>
+                <td class="mono">${r.checksPass}/${r.checksTotal}</td>
+                <td class="mono">${r.externalSpend === "unknown" ? "unknown" : `${r.externalSpend} ${r.currency}`}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
 
   function draw() {
     const filtered = allProjects.filter((p) => {
@@ -64,16 +115,23 @@ export async function renderProjectsView(container, ctx) {
 
       <div class="filter-bar">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <input type="search" class="input filter-search" id="proj-search" placeholder="搜索项目 ID / 标题 / 风格…" value="${escapeHtml(searchKw)}">
-          <div class="segmented" id="proj-engine-seg">
-            <button data-val="all" class="${engineFilter === "all" ? "active" : ""}">全部 (${allProjects.length})</button>
-            <button data-val="hyperframes" class="${engineFilter === "hyperframes" ? "active" : ""}">HyperFrames</button>
-            <button data-val="html-director" class="${engineFilter === "html-director" ? "active" : ""}">HTML 导演</button>
+          <div class="segmented" id="proj-view-seg">
+            <button data-v="gallery" class="${viewMode === "gallery" ? "active" : ""}">项目画廊</button>
+            <button data-v="benchmark" class="${viewMode === "benchmark" ? "active" : ""}">效率与复用基线 (S4)</button>
           </div>
+          ${viewMode === "gallery" ? `
+            <input type="search" class="input filter-search" id="proj-search" placeholder="搜索项目 ID / 标题 / 风格…" value="${escapeHtml(searchKw)}">
+            <div class="segmented" id="proj-engine-seg">
+              <button data-val="all" class="${engineFilter === "all" ? "active" : ""}">全部 (${allProjects.length})</button>
+              <button data-val="hyperframes" class="${engineFilter === "hyperframes" ? "active" : ""}">HyperFrames</button>
+              <button data-val="html-director" class="${engineFilter === "html-director" ? "active" : ""}">HTML 导演</button>
+            </div>
+          ` : ""}
         </div>
         <span class="section-sub">点击任意项目进入暗箱审片或分镜编排</span>
       </div>
 
+      ${viewMode === "benchmark" ? renderBenchmarkPanel() : `
       <section class="projects-grid">
         ${filtered.map((p) => {
           const [stText, stDot] = statusLabel(p.status);
@@ -108,16 +166,26 @@ export async function renderProjectsView(container, ctx) {
             </article>`;
         }).join("") || `<div class="empty-state">无匹配项目，请调整筛选条件或点击右上角新建项目。</div>`}
       </section>
+      `}
     `;
 
-    const searchInput = container.querySelector("#proj-search");
-    searchInput.addEventListener("input", (e) => {
-      searchKw = e.target.value;
-      draw();
-      const again = container.querySelector("#proj-search");
-      again.focus();
-      again.setSelectionRange(searchKw.length, searchKw.length);
+    container.querySelectorAll("#proj-view-seg button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        viewMode = btn.dataset.v;
+        draw();
+      });
     });
+
+    const searchInput = container.querySelector("#proj-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        searchKw = e.target.value;
+        draw();
+        const again = container.querySelector("#proj-search");
+        again?.focus();
+        again?.setSelectionRange(searchKw.length, searchKw.length);
+      });
+    }
 
     container.querySelectorAll("#proj-engine-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {
