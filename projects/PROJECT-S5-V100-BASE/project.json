@@ -52,6 +52,22 @@
         "wallSec": 8.21,
         "log": "checks/render-v002.log"
       },
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "540eb214697a5cf51520e65f0799fcd8ba07b41df48295a620fbb52cb39c8914",
+      "compositionFingerprint": "sha256:a455fa1086f0f5d9b12806529b7aef451654863305366a79d6c2a6fbe917206f",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 7.0,
+        "wallSec": 8.14,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "T5复核精修：消除SC01副注末行孤词换行",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -128,6 +144,37 @@
       "status": "awaiting_review",
       "at": "2026-12-06T22:42:30",
       "runId": "RUN-20261206-224230-7c7e"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T22:49:09",
+      "runId": "RUN-20261206-224909-0cd0",
+      "note": "T5复核精修：消除SC01副注末行孤词换行"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:49:09",
+      "runId": "RUN-20261206-224909-fa0d"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:49:09",
+      "runId": "RUN-20261206-224909-04e0"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:49:33",
+      "runId": "RUN-20261206-224933-39a3"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:49:42",
+      "runId": "RUN-20261206-224942-2062"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:49:44",
+      "runId": "RUN-20261206-224944-3cdf"
     }
   ]
 }

@@ -10,6 +10,17 @@
   "modelTokens": "unknown",
   "unrelatedReruns": 0,
   "failedRuns": 0,
-  "notes": "AT-11/AT-30 跨参考合法借用实证：mix-audit.json 留存 color 强阻断与 motion 放行记录；主风格 100% 锁定 STYLE-002@1.0.0 色板与字体，借用 STYLE-003 零重叠硬切与 power4.out/expo.out 动效；v003 达 11/11 pass。",
+  "notes": "AT-11/AT-30 跨参考合法动效借用实证（v004）；Round 1 9.10/10 -> Round 2 9.48/10 (4.74/5.0, minDim=4.60)，SC01 孤字与 SC02 底部 0 越界换行全部关闭，100% 遵守 STYLE-002 色板与字体，check_output 11/11 pass。",
+  "reviewerScore": {
+    "weighted": 4.74,
+    "minDim": 4.6,
+    "dimensions": {
+      "visualQuality": 4.75,
+      "motionRhythm": 4.6,
+      "styleConsistency": 4.9,
+      "readability": 4.75,
+      "techCompliance": 4.6
+    }
+  },
   "userApproved": false
 }

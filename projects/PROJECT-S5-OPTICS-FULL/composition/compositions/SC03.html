@@ -67,8 +67,8 @@
       top: 174px;
       height: 668px;
       display: grid;
-      grid-template-columns: 600px 1fr;
-      gap: 44px;
+      grid-template-columns: 640px 1fr;
+      gap: 38px;
     }
     .scn-om-summary {
       background: var(--color-slate);
@@ -87,7 +87,8 @@
       font-weight: 900;
       color: var(--color-titanium);
       line-height: 1.15;
-      word-break: break-word;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .scn-om-headline.is-long {
       font-size: var(--fs-tag);
@@ -313,14 +314,15 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(summaryPanel, { y: 18, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0);
       tl.fromTo(beam, { scaleX: 0.1 }, { scaleX: 1, duration: 0.44, ease: "power3.out" }, 0.08);
-      const stepSpan = Math.max(0.22, (0.5 + hold * 0.65) / Math.max(1, cardEls.length));
+      const stepSpan = Math.max(0.22, (0.65 + hold * 0.85) / Math.max(1, cardEls.length));
       cardEls.forEach((cEl, idx) => {
         const startAt = 0.1 + idx * stepSpan;
-        tl.fromTo(cEl, { y: 16, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, startAt);
-        // BP-033：单调递进校准进度条，按节拍阶梯式平滑锁定至 100%
-        tl.fromTo(barEls[idx], { scaleX: 0.08 }, { scaleX: 1, duration: Math.max(0.5, stepSpan * 1.15), ease: "power2.out" }, startAt + 0.08);
+        tl.fromTo(cEl, { y: 16, opacity: 0.72 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, startAt);
+        // BP-033：单调递进校准进度条，按 120 BPM 阶梯平滑锁定至 100% 消除后半段静帧
+        tl.fromTo(barEls[idx], { scaleX: 0.08 }, { scaleX: 1, duration: Math.max(0.55, stepSpan * 0.95), ease: "power2.out" }, startAt + 0.08);
       });
-      tl.fromTo(cursor, { x: 0 }, { x: 320, duration: 0.85 + hold, ease: "power1.inOut" }, 0.05);
+      tl.fromTo(cursor, { x: 0 }, { x: 340, duration: 0.95 + hold, ease: "power1.inOut" }, 0.05);
+      tl.fromTo(beam, { opacity: 0.7 }, { opacity: 1, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.55);
 
       if (p.exitMode === "fade") {
         tl.to(root, { opacity: 0.05, duration: 0.34, ease: "power2.in" }, 0.95 + hold);

@@ -26,8 +26,8 @@
 - [x] T4.3 产出 `PROJECT-S5-MIX-CHECK`（含 `AT-11` / `AT-30` 审计记录、暗房合规色彩与精密动效借用），跑通全门禁链
 
 ## T5 独立评审、精修闭环、待审盘点与全量回归（R6）
-- [ ] T5.1 启动三组隔离 `research` Reviewer：审计 `OPTICS-FULL`、盲审 `V100 vs V110` + 审计 `MIX-CHECK`、只读盘点 `PROJECT-S4-REUSE-{1,2,3}` + `OPTICS-DEMO` 输出 `pending-review-audit.md`
-- [ ] T5.2 若有未达标项完成根因精修与复评，重跑全部 5 项全仓回归与 `benchmark-report.md` 刷新并确认全绿
+- [x] T5.1 启动三组隔离 `research` Reviewer：审计 `OPTICS-FULL`、盲审 `V100 vs V110` + 审计 `MIX-CHECK`、只读盘点 `PROJECT-S4-REUSE-{1,2,3}` + `OPTICS-DEMO` 输出 `pending-review-audit.md`
+- [x] T5.2 若有未达标项完成根因精修与复评，重跑全部 5 项全仓回归与 `benchmark-report.md` 刷新并确认全绿
 
 ## T6 用户实播验收与 `ADR-006` 最终收口
 - [ ] T6.1 向用户呈报 S5 全部产物、盲审对比、`pending-review-audit.md` 与工作台入口，停止等待用户实播裁决（严禁提前 `promote` 或 `approved`）

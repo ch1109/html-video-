@@ -69,6 +69,22 @@
         "log": "checks/render-v003.log"
       },
       "changes": "改用clipPath分拍揭示消除低对比过渡并达static-run<=2.5s",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "e382c1bc0491bb94416bded85cb32afd909a398d1b802f883ea0e7ad0e77e219",
+      "compositionFingerprint": "sha256:7fc859098ae6dd489c8f8e00cefda80629ec68b60550dfe3b7fe67a0516c5bdf",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.1,
+        "wallSec": 7.14,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "T5复核精修：消除SC01孤字与SC02底部状态标0越界折行",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -166,6 +182,37 @@
       "status": "awaiting_review",
       "at": "2026-12-06T22:44:25",
       "runId": "RUN-20261206-224425-d995"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T22:48:47",
+      "runId": "RUN-20261206-224847-b51a",
+      "note": "T5复核精修：消除SC01孤字与SC02底部状态标0越界折行"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:48:47",
+      "runId": "RUN-20261206-224847-f0f7"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:48:47",
+      "runId": "RUN-20261206-224847-d071"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:48:59",
+      "runId": "RUN-20261206-224859-8e6c"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:49:06",
+      "runId": "RUN-20261206-224906-052e"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:49:09",
+      "runId": "RUN-20261206-224909-9f82"
     }
   ]
 }

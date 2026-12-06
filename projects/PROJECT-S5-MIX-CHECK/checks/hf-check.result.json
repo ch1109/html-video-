@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-224410-1c9d",
+  "runId": "RUN-20261206-224854-413f",
   "artifacts": [
     "projects/PROJECT-S5-MIX-CHECK/checks/hf-check.json",
     "projects/PROJECT-S5-MIX-CHECK/checks/hf-check-steady.json",
@@ -104,9 +104,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:755a9ec8a816322a93cc6b9522175e2ea2ed5c6156db3831fbd3d0acd3e7a738",
+    "fingerprint": "sha256:7fc859098ae6dd489c8f8e00cefda80629ec68b60550dfe3b7fe67a0516c5bdf",
     "snapshots": 9,
-    "durationMs": 5376
+    "durationMs": 5497
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

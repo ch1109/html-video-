@@ -67,15 +67,33 @@ def test_at12_promote_style_immutable_sandbox(tmp_path: Path):
         sbx,
         "STYLE-002",
         from_candidate="0.1.0",
-        to_version="1.1.0",
+        to_version="1.9.0",
         approver="QA-Lead",
         reason="S5 回归晋升验证",
         evidence_base=REPO_ROOT,
     )
     assert res.issues == []
-    assert res.metrics["promotedRef"] == "STYLE-002@1.1.0"
+    assert res.metrics["promotedRef"] == "STYLE-002@1.9.0"
+    assert res.metrics["graduatedCandidateRemoved"] is False
+    assert (sbx / "styles/STYLE-002/candidates/0.1.0/tokens.json").is_file()
     assert file_sha256(sbx / "styles/STYLE-002/versions/1.0.0/tokens.json") == old_v1_sha
     assert json.loads((sbx / "projects/P-HIST/project.json").read_text())["styleRef"] == "STYLE-002@1.0.0"
+
+    # 同名转正（1.1.0 -> 1.1.0）应清理源候选目录避免 DUPLICATE_ID 且保留 1.0.0 指纹
+    res_same = promote.promote_style_version(
+        sbx,
+        "STYLE-002",
+        from_candidate="1.1.0",
+        to_version="1.1.0",
+        approver="QA-Lead",
+        reason="S5 同名转正清理测试",
+        evidence_base=REPO_ROOT,
+    )
+    assert res_same.issues == []
+    assert res_same.metrics["graduatedCandidateRemoved"] is True
+    assert (sbx / "styles/STYLE-002/versions/1.1.0/tokens.json").is_file()
+    assert not (sbx / "styles/STYLE-002/candidates/1.1.0").exists()
+    assert file_sha256(sbx / "styles/STYLE-002/versions/1.0.0/tokens.json") == old_v1_sha
 
     # 拒绝覆盖已发布的 1.0.0
     dup = promote.promote_style_version(

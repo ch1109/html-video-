@@ -10,6 +10,17 @@
   "modelTokens": "unknown",
   "unrelatedReruns": 0,
   "failedRuns": 0,
-  "notes": "AT-12 版本治理对照基线工程：锁定不可变 STYLE-002@1.0.0，与 V110-CAND 共享同一脚本、tts-preview 音轨与 FunASR 对齐戳；v002 达 check_output 11/11 pass。",
+  "notes": "AT-12 版本治理对照不可变基线 STYLE-002@1.0.0（v003，SHA-256 指纹零变动）；三幕 11/11 pass，与 V110-CAND 盲审同分 9.1/10 (4.55/5.0)，seed=77 盲审微弱倾向 Y (1.0.0)。",
+  "reviewerScore": {
+    "weighted": 4.55,
+    "minDim": 4.4,
+    "dimensions": {
+      "visualQuality": 4.6,
+      "motionRhythm": 4.4,
+      "styleConsistency": 4.75,
+      "readability": 4.5,
+      "techCompliance": 4.4
+    }
+  },
   "userApproved": false
 }

@@ -317,6 +317,12 @@ def promote_style_version(
         if k not in ("version", "status", "approval") and base_data.get(k) != new_data.get(k)
     ]
 
+    # 若同名候选项直接转正（from_candidate == to_version），在 build 通过且历史指纹无误后清理源候选以防 sync_registry DUPLICATE_ID
+    graduated_removed = False
+    if from_candidate == to_version and cand_dir.is_dir():
+        shutil.rmtree(cand_dir)
+        graduated_removed = True
+
     sync_res = sync_registry.run(root_p)
     res.issues.extend(sync_res.issues)
     res.artifacts.append(target_dir.relative_to(root_p).as_posix())
@@ -324,6 +330,7 @@ def promote_style_version(
     res.metrics.update(
         promotedRef=f"{style_id}@{to_version}",
         promotedFrom=f"{style_id}@{from_candidate}",
+        graduatedCandidateRemoved=graduated_removed,
         existingVersionsPreserved=sorted(existing_hashes.keys()),
         lockedProjectsUnchanged=locked_projects,
         changedTopKeys=changed_top_keys,

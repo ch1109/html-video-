@@ -1,0 +1,342 @@
+{
+  "video": {
+    "path": "projects/PROJECT-S5-OPTICS-FULL/exports/v004.mp4",
+    "version": "v004",
+    "sha256": "acb6afeb6f61929de256282c3427cc9f797d1ee52fb44f02230dbbba35d5f80c",
+    "outputCheckedSameFile": true,
+    "renderedFromFingerprint": "sha256:4f9cdc0dfc2e0810dc2acc0c939bfb71a9c66c2c8acbb157d267ebd26190c9b8"
+  },
+  "compositionFingerprint": "sha256:4f9cdc0dfc2e0810dc2acc0c939bfb71a9c66c2c8acbb157d267ebd26190c9b8",
+  "tokensLint": {
+    "status": "pass",
+    "metrics": {
+      "filesScanned": 10,
+      "fingerprint": "sha256:4f9cdc0dfc2e0810dc2acc0c939bfb71a9c66c2c8acbb157d267ebd26190c9b8"
+    },
+    "checks": [
+      {
+        "name": "files-scanned",
+        "state": "pass",
+        "value": 10,
+        "detail": "composition 下的 html/css/js 文件数"
+      },
+      {
+        "name": "tokens-css",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-family",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "color-palette",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      },
+      {
+        "name": "font-size",
+        "state": "pass",
+        "value": 0,
+        "detail": null
+      }
+    ],
+    "issues": []
+  },
+  "hyperframesCheck": {
+    "status": "pass",
+    "metrics": {
+      "fingerprint": "sha256:4f9cdc0dfc2e0810dc2acc0c939bfb71a9c66c2c8acbb157d267ebd26190c9b8"
+    },
+    "checks": [
+      {
+        "name": "lint",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "runtime",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "layout",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "motion",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "contrast",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "craft",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "audio",
+        "state": "pass",
+        "value": {
+          "errors": 0,
+          "warnings": 0,
+          "escalated": 0
+        },
+        "detail": null
+      },
+      {
+        "name": "contrast-steady",
+        "state": "pass",
+        "value": {
+          "sampleTimes": [
+            0.467,
+            2.467,
+            5.467,
+            7.467,
+            10.467,
+            12.967,
+            15.467,
+            17.967,
+            19.967
+          ],
+          "checked": 107,
+          "passed": 107,
+          "warnings": 0,
+          "errors": 0
+        },
+        "detail": "每个 cue 前一帧与末帧（按帧号）单独采样；主检查的对比度采样多落在过渡帧"
+      },
+      {
+        "name": "brand-safe-area",
+        "state": "not-applicable",
+        "value": null,
+        "detail": "以平台安全区（--safe-zone）为准；品牌边距更严时用 --brand-zones"
+      }
+    ],
+    "issues": [],
+    "coverage": {
+      "contrast": {
+        "standard": "WCAG AA：正文 4.5:1，大字 3:1",
+        "auto": {
+          "note": "hyperframes 自选 5 个时刻（多落在过渡帧，过渡态 warning 为瞬时）",
+          "sampleTimes": [
+            0,
+            1.102,
+            5.085,
+            12.096,
+            19.8
+          ],
+          "checked": 57,
+          "passed": 57,
+          "warnings": 0
+        },
+        "steady": {
+          "sampleTimes": [
+            0.467,
+            2.467,
+            5.467,
+            7.467,
+            10.467,
+            12.967,
+            15.467,
+            17.967,
+            19.967
+          ],
+          "checked": 107,
+          "passed": 107,
+          "warnings": 0,
+          "errors": 0
+        }
+      },
+      "motion": {
+        "assertionsFile": "index.motion.json",
+        "seekSamples": 300,
+        "enabled": true,
+        "assertions": [
+          {
+            "kind": "appearsBy",
+            "selector": "#SC01",
+            "bySec": 0.5
+          },
+          {
+            "kind": "appearsBy",
+            "selector": "#SC02",
+            "bySec": 5.5
+          },
+          {
+            "kind": "appearsBy",
+            "selector": "#SC03",
+            "bySec": 10.5
+          },
+          {
+            "kind": "appearsBy",
+            "selector": "#SC04",
+            "bySec": 15.5
+          }
+        ]
+      }
+    }
+  },
+  "mediaOutput": {
+    "status": "pass",
+    "metrics": {
+      "sha256": "acb6afeb6f61929de256282c3427cc9f797d1ee52fb44f02230dbbba35d5f80c"
+    },
+    "checks": [
+      {
+        "name": "spec",
+        "state": "pass",
+        "value": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30.0,
+          "codec": "h264",
+          "pixFmt": "yuv420p"
+        },
+        "detail": "期望 1920x1080@30"
+      },
+      {
+        "name": "duration",
+        "state": "pass",
+        "value": {
+          "frames": 600
+        },
+        "detail": "期望 600 帧（容差 1 帧）"
+      },
+      {
+        "name": "audio-present",
+        "state": "pass",
+        "value": true,
+        "detail": null
+      },
+      {
+        "name": "decode",
+        "state": "pass",
+        "value": null,
+        "detail": "完整解码 0 错误"
+      },
+      {
+        "name": "loudness",
+        "state": "pass",
+        "value": {
+          "I": -15.1,
+          "LRA": 4.5,
+          "TP": -1.4
+        },
+        "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+      },
+      {
+        "name": "clipping",
+        "state": "pass",
+        "value": -1.4,
+        "detail": "真峰值 ≥ 0 dBFS 判削波"
+      },
+      {
+        "name": "silence",
+        "state": "pass",
+        "value": [],
+        "detail": "无中段长静音"
+      },
+      {
+        "name": "edge-silence",
+        "state": "pass",
+        "value": {
+          "headSec": 0.0,
+          "tailSec": 0.0
+        },
+        "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+      },
+      {
+        "name": "first-frame",
+        "state": "pass",
+        "value": 0.0468,
+        "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+      },
+      {
+        "name": "static-run",
+        "state": "pass",
+        "value": {
+          "startFrame": 397,
+          "endFrame": 449,
+          "sec": 1.767
+        },
+        "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+      },
+      {
+        "name": "blank-run",
+        "state": "pass",
+        "value": [],
+        "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+      }
+    ],
+    "issues": []
+  },
+  "alignment": {
+    "status": "missing"
+  },
+  "timing": {
+    "rules": [
+      "镜头连续无缺口/重叠",
+      "cue 与镜头起点锚定对齐 token（漂移即报）",
+      "锚点文字与脚本一致",
+      "字幕拼接与脚本逐字一致",
+      "口播尾留上限",
+      "index.html 时长 = 时间轴总长"
+    ],
+    "issues": [
+      {
+        "code": "AUDIO_TIMESTAMPS_MISSING",
+        "message": "speech 主驱动缺少 plan/audio-timestamps.json"
+      },
+      {
+        "code": "CAPTION_TEXT_MISMATCH",
+        "message": "字幕「」≠ 脚本「#PROJECTS5OPTICSFULL169120BPM非口播4幕精密光学闭环模式music脉冲驱动无口播字幕200s/600帧@30fps40拍同步SC010–5s532NM光路干涉相位锁定SCNopticstelemetrySC025–10s双频共路激光干涉示波对照SCNopticswaveformSC0310–15s四通道暗场热漂移自校准矩阵SCNopticsmatrixSC0415–20s主动R3原创终幕双轴光学准星合束锁定0008λRMS全系统同步闭环」"
+      }
+    ],
+    "captions": []
+  },
+  "notCovered": [
+    "Reviewer 只能看静态帧与音频包络，无法感知连续运动与听感",
+    "平台安全区按 HyperFrames 内置预设，未在真机 App 叠层核对",
+    "本复核包仅含静态联系表、关键帧与音频包络统计，不含连续播放动态体验与主观听感试听"
+  ]
+}

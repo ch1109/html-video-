@@ -96,7 +96,7 @@ def run_suite(root: str | Path = ROOT) -> tuple[bool, dict[str, Any]]:
             sbx,
             "STYLE-002",
             from_candidate="0.1.0",
-            to_version="1.1.0",
+            to_version="1.9.0",
             approver="regression-bot",
             reason="AT-12 沙箱版本晋升测试",
             evidence_base=root_p,
@@ -106,7 +106,7 @@ def run_suite(root: str | Path = ROOT) -> tuple[bool, dict[str, Any]]:
         at12_ok = (
             not res_p.issues
             and old_v1_sha == new_v1_sha
-            and (sbx / "styles/STYLE-002/versions/1.1.0/tokens.json").is_file()
+            and (sbx / "styles/STYLE-002/versions/1.9.0/tokens.json").is_file()
             and locked_proj.get("styleRef") == "STYLE-002@1.0.0"
         )
         at12_detail = f"promoted={res_p.metrics.get('promotedRef')}, v1_preserved={old_v1_sha == new_v1_sha}"

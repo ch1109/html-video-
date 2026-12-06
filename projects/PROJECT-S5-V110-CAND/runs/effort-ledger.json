@@ -10,6 +10,17 @@
   "modelTokens": "unknown",
   "unrelatedReruns": 0,
   "failedRuns": 0,
-  "notes": "AT-12 升级对照候选工程：使用 STYLE-002@1.1.0 candidate（1.0.0 指纹纹丝未动），实测 assemble 发射 RECIPE_STYLE_UNDECLARED 告警后继承新版 tokens 正常渲染；v002 达 11/11 pass，待 T5 盲审对照。",
+  "notes": "AT-12 候选升级对照工程 STYLE-002@1.1.0（v003）；无改源码继承 SCN-lightbox-* 并达 11/11 pass，盲审与 1.0.0 等效 (9.1/10 = 4.55/5.0, same_look=True)，按真实结果不称超越，交 T6.1 用户实播裁决去留。",
+  "reviewerScore": {
+    "weighted": 4.55,
+    "minDim": 4.4,
+    "dimensions": {
+      "visualQuality": 4.6,
+      "motionRhythm": 4.4,
+      "styleConsistency": 4.75,
+      "readability": 4.5,
+      "techCompliance": 4.4
+    }
+  },
   "userApproved": false
 }

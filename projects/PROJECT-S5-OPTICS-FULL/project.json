@@ -69,6 +69,22 @@
         "log": "checks/render-v003.log"
       },
       "changes": "增强 SCN-optics-telemetry 连续光学波动与谐振环动效，消除 SC01 static-run 告警",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "acb6afeb6f61929de256282c3427cc9f797d1ee52fb44f02230dbbba35d5f80c",
+      "compositionFingerprint": "sha256:4f9cdc0dfc2e0810dc2acc0c939bfb71a9c66c2c8acbb157d267ebd26190c9b8",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 8.9,
+        "wallSec": 10.05,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "T5复核精修：消除SC03孤字与2.433s静态段、消除SC04破词折行并统一底栏收束",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -166,6 +182,37 @@
       "status": "awaiting_review",
       "at": "2026-12-06T22:36:11",
       "runId": "RUN-20261206-223611-f79b"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T22:48:06",
+      "runId": "RUN-20261206-224806-84a6",
+      "note": "T5复核精修：消除SC03孤字与2.433s静态段、消除SC04破词折行并统一底栏收束"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T22:48:06",
+      "runId": "RUN-20261206-224806-fccd"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T22:48:06",
+      "runId": "RUN-20261206-224806-f883"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T22:48:32",
+      "runId": "RUN-20261206-224832-1676"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T22:48:42",
+      "runId": "RUN-20261206-224842-3d5f"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T22:48:47",
+      "runId": "RUN-20261206-224847-4bcc"
     }
   ]
 }

@@ -1,1 +1,1 @@
-window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "MIX-AT30-01", "headline": "主风格暗房锁定", "highlightMetric": "100%", "subnote": "绝不引入外部风格的色板与字体", "holdSec": 2.0, "beamAngleDeg": -3, "exitDirection": "none"}});
+window.RECIPE_PARAMS = Object.assign(window.RECIPE_PARAMS || {}, {'SC01': {"caseCode": "MIX-AT30-01", "headline": "主风格暗房锁定", "highlightMetric": "100%", "subnote": "严守暗房主风格色板与字体", "holdSec": 2.0, "beamAngleDeg": -3, "exitDirection": "none"}});

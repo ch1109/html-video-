@@ -1,0 +1,16 @@
+{
+  "tool": "review_packet",
+  "status": "pass",
+  "runId": "RUN-20261206-224456-781b",
+  "artifacts": [
+    "projects/PROJECT-S5-OPTICS-FULL/checks/review-packet-v003"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v003",
+    "sha256": "929872dffe11eec6d172de4865f5d3d994650994ce039bde3382da100ca0fa48",
+    "durationMs": 27
+  },
+  "nextAction": "以干净上下文子代理只读该目录进行复核"
+}

@@ -1,7 +1,7 @@
 {
   "tool": "hf_check",
   "status": "pass",
-  "runId": "RUN-20261206-223541-8982",
+  "runId": "RUN-20261206-224817-4918",
   "artifacts": [
     "projects/PROJECT-S5-OPTICS-FULL/checks/hf-check.json",
     "projects/PROJECT-S5-OPTICS-FULL/checks/hf-check-steady.json",
@@ -94,8 +94,8 @@
           17.967,
           19.967
         ],
-        "checked": 101,
-        "passed": 101,
+        "checked": 107,
+        "passed": 107,
         "warnings": 0,
         "errors": 0
       },
@@ -109,9 +109,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:80cf62591b6efd3aeca50aa0bc53afa37585d413296521daa2c61cb510cd61ae",
+    "fingerprint": "sha256:4f9cdc0dfc2e0810dc2acc0c939bfb71a9c66c2c8acbb157d267ebd26190c9b8",
     "snapshots": 14,
-    "durationMs": 15094
+    "durationMs": 15122
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

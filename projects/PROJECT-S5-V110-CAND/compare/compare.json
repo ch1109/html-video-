@@ -5,9 +5,9 @@
       "projectId": "PROJECT-S5-V100-BASE",
       "projectDir": "projects/PROJECT-S5-V100-BASE",
       "creativeMode": null,
-      "version": "v002",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-V100-BASE/exports/v002.mp4",
-      "sha256": "64bb868c5a0c891f0cf3c37b2cdba2e5841842fb5b42449b8892c87e40b18a4b",
+      "version": "v003",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-V100-BASE/exports/v003.mp4",
+      "sha256": "540eb214697a5cf51520e65f0799fcd8ba07b41df48295a620fbb52cb39c8914",
       "durationSec": 11.867,
       "staticRunSec": {
         "startFrame": 196,
@@ -28,9 +28,9 @@
       "projectId": "PROJECT-S5-V110-CAND",
       "projectDir": "projects/PROJECT-S5-V110-CAND",
       "creativeMode": null,
-      "version": "v002",
-      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-V110-CAND/exports/v002.mp4",
-      "sha256": "36063d5bb4790b27c8f76eade018be217950df58890b155d1c9f627a380fcda4",
+      "version": "v003",
+      "videoPath": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S5-V110-CAND/exports/v003.mp4",
+      "sha256": "b2ef716ded12bae6a1370b6f78f74b600e6780758aaa3fff78ed7653ff58125e",
       "durationSec": 11.867,
       "staticRunSec": {
         "startFrame": 197,
@@ -69,16 +69,14 @@
         "b": 0.0,
         "deltaFrames": 0,
         "aWhat": [
-          "appear r1c0,r1c1,r1c2",
-          "change r0c0,r0c1,r0c2,r0c3,r1c3,r2c0,r2c1,r2c2,r2c3",
-          "appear r3c1,r3c2",
-          "change r2c0,r2c1,r2c2"
+          "appear r1c0,r1c1,r1c2,r2c1,r3c1,r3c2",
+          "change r0c0,r0c1,r0c2,r0c3,r1c3,r2c0,r2c2,r2c3",
+          "change r2c2"
         ],
         "bWhat": [
-          "appear r1c0,r1c1,r1c2",
-          "change r0c0,r0c1,r0c2,r0c3,r1c3,r2c0,r2c1,r2c2,r2c3",
-          "appear r3c1,r3c2",
-          "change r2c0,r2c1,r2c2"
+          "appear r1c0,r1c1,r1c2,r2c1,r3c1,r3c2",
+          "change r0c0,r0c1,r0c2,r0c3,r1c3,r2c0,r2c2,r2c3",
+          "change r2c2"
         ]
       },
       {
@@ -154,19 +152,19 @@
     "end": 11.866667,
     "reference": {
       "frames": 24,
-      "luma": 36.3,
-      "contrast": 55.2,
-      "saturation": 0.484,
+      "luma": 34.4,
+      "contrast": 53.2,
+      "saturation": 0.487,
       "bw_share": 0,
-      "warmth": -6
+      "warmth": -6.4
     },
     "other": {
       "frames": 24,
-      "luma": 36.7,
-      "contrast": 55.7,
-      "saturation": 0.481,
+      "luma": 34.7,
+      "contrast": 53.7,
+      "saturation": 0.484,
       "bw_share": 0,
-      "warmth": -5.9
+      "warmth": -6.3
     },
     "luma_ratio": 1.01,
     "contrast_ratio": 1.01,

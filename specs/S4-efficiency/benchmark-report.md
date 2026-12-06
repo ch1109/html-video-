@@ -2,9 +2,9 @@
 
 > 质量优先口径（PRD §19.3）：原创比例高不等同于低效；仅对照相同类型、相似难度与同质量达标前提下的无效重跑与真实耗时。
 
-- 项目总数：22（已出片 22，总导出 90 次，质检达标 4 个）
-- 导出墙钟统计：均值 36.11s · 中位数 12.55s · 最慢 242.65s
-- 分镜与缓存：配方装配 28 镜 / 原创定制 61 镜 · 缓存有效 88/88 (1.0) · 失败跑次 54
+- 项目总数：26（已出片 26，总导出 104 次，质检达标 8 个）
+- 导出墙钟统计：均值 31.09s · 中位数 11.8s · 最慢 242.65s
+- 分镜与缓存：配方装配 38 镜 / 原创定制 63 镜 · 缓存有效 116/116 (1.0) · 失败跑次 54
 - 基线对照结论：`verified-equivalent-or-better`（外部纯人工基线：`unknown`）
 
 ## 按队列分组（`byGroup.cohort`）
@@ -16,6 +16,7 @@
 | s3-production | 2 | 231.09 | 242.65 | 0/18 | 0 | 1 |
 | s4-evolve | 1 | 12.79 | 12.79 | 0/7 | 1 | 0 |
 | s4-reuse | 6 | 9.68 | 15.77 | 26/1 | 3 | 4 |
+| s5-multistyle | 4 | 8.43 | 10.05 | 10/2 | 4 | 0 |
 
 ## 全部工程明细
 
@@ -42,4 +43,8 @@
 | PROJECT-S4-REUSE-1 | s4-reuse | hyperframes | 1080×1920 | 2 | 6.80 | 6/6 | 2/0 | 待评 | 1/— | unknown |
 | PROJECT-S4-REUSE-2 | s4-reuse | hyperframes | 1080×1920 | 1 | 7.20 | 6/6 | 2/0 | 待评 | 0/— | unknown |
 | PROJECT-S4-REUSE-3 | s4-reuse | hyperframes | 1080×1920 | 1 | 6.69 | 6/6 | 2/0 | 待评 | 0/— | unknown |
+| PROJECT-S5-MIX-CHECK | s5-multistyle | hyperframes | 1080×1920 | 4 | 7.14 | 6/6 | 1/1 | ✅ | 0/0 | unknown |
 | PROJECT-S5-OPTICS-DEMO | other | hyperframes | 1920×1080 | 2 | 6.01 | 6/6 | 2/0 | 待评 | 3/— | unknown |
+| PROJECT-S5-OPTICS-FULL | s5-multistyle | hyperframes | 1920×1080 | 4 | 10.05 | 8/8 | 3/1 | ✅ | 0/0 | unknown |
+| PROJECT-S5-V100-BASE | s5-multistyle | hyperframes | 1080×1920 | 3 | 8.14 | 7/7 | 3/0 | ✅ | 0/0 | unknown |
+| PROJECT-S5-V110-CAND | s5-multistyle | hyperframes | 1080×1920 | 3 | 8.71 | 7/7 | 3/0 | ✅ | 0/0 | unknown |

@@ -1,0 +1,90 @@
+{
+  "fps": 30,
+  "audioOffsetFrames": 0,
+  "shots": [
+    {
+      "shotId": "S001",
+      "frames": [
+        0,
+        150
+      ],
+      "scriptText": null,
+      "displayText": null,
+      "cues": [
+        {
+          "name": "act1-start",
+          "frame": 15,
+          "anchorText": null
+        },
+        {
+          "name": "act1-lock",
+          "frame": 75,
+          "anchorText": null
+        }
+      ]
+    },
+    {
+      "shotId": "S002",
+      "frames": [
+        150,
+        300
+      ],
+      "scriptText": null,
+      "displayText": null,
+      "cues": [
+        {
+          "name": "act2-start",
+          "frame": 165,
+          "anchorText": null
+        },
+        {
+          "name": "act2-sync",
+          "frame": 225,
+          "anchorText": null
+        }
+      ]
+    },
+    {
+      "shotId": "S003",
+      "frames": [
+        300,
+        450
+      ],
+      "scriptText": null,
+      "displayText": null,
+      "cues": [
+        {
+          "name": "act3-start",
+          "frame": 315,
+          "anchorText": null
+        },
+        {
+          "name": "act3-matrix",
+          "frame": 390,
+          "anchorText": null
+        }
+      ]
+    },
+    {
+      "shotId": "S004",
+      "frames": [
+        450,
+        600
+      ],
+      "scriptText": null,
+      "displayText": null,
+      "cues": [
+        {
+          "name": "act4-converge",
+          "frame": 465,
+          "anchorText": null
+        },
+        {
+          "name": "act4-locked",
+          "frame": 540,
+          "anchorText": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "tool": "studio.revise",
+  "status": "pass",
+  "runId": "RUN-20261206-224945-9bba",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "RECIPE_STYLE_UNDECLARED",
+      "severity": "warning",
+      "location": "plan/storyboard.json:SC01",
+      "message": "配方 SCN-lightbox-dossier 未在 manifest.compatibleStyles 声明兼容 STYLE-002@1.1.0（变量已满足，建议跑完边界验证后补录）",
+      "retryable": false
+    },
+    {
+      "code": "RECIPE_STYLE_UNDECLARED",
+      "severity": "warning",
+      "location": "plan/storyboard.json:SC02",
+      "message": "配方 SCN-lightbox-balance 未在 manifest.compatibleStyles 声明兼容 STYLE-002@1.1.0（变量已满足，建议跑完边界验证后补录）",
+      "retryable": false
+    },
+    {
+      "code": "RECIPE_STYLE_UNDECLARED",
+      "severity": "warning",
+      "location": "plan/storyboard.json:SC03",
+      "message": "配方 SCN-lightbox-steps 未在 manifest.compatibleStyles 声明兼容 STYLE-002@1.1.0（变量已满足，建议跑完边界验证后补录）",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "changeKind": "scene_text",
+    "affectedScenes": [
+      "SC01"
+    ],
+    "invalidatedSteps": [
+      "scene:SC01",
+      "assemble",
+      "preview",
+      "check",
+      "render",
+      "output_check"
+    ],
+    "preservedSteps": [
+      "align",
+      "emit_timing",
+      "audio_mix",
+      "assets_acquire",
+      "scene:SC02",
+      "scene:SC03"
+    ],
+    "invalidatedCacheEntries": [
+      "scene:SC01",
+      "assemble",
+      "check",
+      "output_check"
+    ],
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "durationMs": 36229
+  },
+  "nextAction": "局部修订完成（历史导出已保留）"
+}

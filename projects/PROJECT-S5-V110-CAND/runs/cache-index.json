@@ -14,7 +14,7 @@
       "updatedAt": "2026-12-06T22:42:30"
     },
     "scene:SC01": {
-      "inputHash": "sha256:59c76e77fed669d6b9b722cbb5708857faec975276008123d4affc70700f177d",
+      "inputHash": "sha256:cc9580422b3e416868f59e18d00e490fdb6484264c368e3d5a2efbc04b642dc2",
       "outputs": [
         {
           "path": "composition/compositions/SC01.html",
@@ -22,12 +22,12 @@
         },
         {
           "path": "composition/params/SC01.js",
-          "sha256": "aea41c28f50450c6a5b4761ddc1a759c242e746eae96808fa4db1165b5c81358"
+          "sha256": "469181c882bbeaf33ffda092332a49fb0dc6df03a421e710648b4691691e3734"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T22:42:31"
+      "updatedAt": "2026-12-06T22:49:45"
     },
     "scene:SC02": {
       "inputHash": "sha256:7e8b84108c7d311408fb37e25482dd7570251343bf9f77e489235b16c7fa9e28",
@@ -46,7 +46,7 @@
       "updatedAt": "2026-12-06T22:42:31"
     },
     "assemble": {
-      "inputHash": "sha256:7f60a7e64a68921e5f351e175a162c153563146b9bfa6d0bd632342cc1ce0ef3",
+      "inputHash": "sha256:7b225990a93afa8dfae6096ef65a3c320a5075bc4afa1ec3df914871d53b5341",
       "outputs": [
         {
           "path": "composition/index.html",
@@ -55,35 +55,35 @@
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T22:42:31"
+      "updatedAt": "2026-12-06T22:49:45"
     },
     "check": {
-      "inputHash": "sha256:710045dc56859498f1ee383d9599c2bdb350c768b19a0998afc990012e3fd7ad",
+      "inputHash": "sha256:6714c6120cc5baa3879ed80f4ca0b8eb28d9c70bf66b66dd808a4daa16a862cc",
       "outputs": [
         {
           "path": "checks/tokens-lint.json",
-          "sha256": "e030abce302c7dd32e98aff4c549ff5f287aed0fc2263b39d65af5efad85527a"
+          "sha256": "7bf96167c2df25ffd5da79657aedded10dd499af8175e63aa99b0e5363f776b5"
         },
         {
           "path": "checks/hf-check.result.json",
-          "sha256": "fe84759f9a8fd87a2548608ef9e6db7ee164691fe741dc7ee3842a8580187075"
+          "sha256": "cde833a896a11b0dfcf82b2b17d4bcb10e121f588936b3ba7d635327ad80d8d8"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T22:42:55"
+      "updatedAt": "2026-12-06T22:50:09"
     },
     "output_check": {
-      "inputHash": "36063d5bb4790b27c8f76eade018be217950df58890b155d1c9f627a380fcda4",
+      "inputHash": "b2ef716ded12bae6a1370b6f78f74b600e6780758aaa3fff78ed7653ff58125e",
       "outputs": [
         {
           "path": "checks/output.json",
-          "sha256": "bbd4294712a64a7bfc8efcf08982e8c7aa63f5a7e7e226ed5c693b4fc674753f"
+          "sha256": "5b4542d69e30531e3ad6b36196b344812354b222242bec0a6fc24d9f21ea7482"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-06T22:43:05"
+      "updatedAt": "2026-12-06T22:50:19"
     },
     "scene:SC03": {
       "inputHash": "sha256:3c66e9c56affcc58be97301c839c4a15a8b18c480a0ec407aa5db2d900653952",
