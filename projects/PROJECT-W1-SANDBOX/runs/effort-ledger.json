@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "agentRevisions": [
+    {
+      "revisionId": "REV-001",
+      "at": "2026-12-06T23:36:35",
+      "status": "done-with-warnings",
+      "model": "claude-opus-5-5",
+      "costUsd": 1.4128382,
+      "wallSec": 320.4,
+      "feedbackIds": [
+        "FB-001",
+        "FB-002"
+      ],
+      "toVersion": "v003"
+    },
+    {
+      "revisionId": "REV-002",
+      "at": "2026-12-06T23:42:24",
+      "status": "done",
+      "model": "claude-opus-5-5",
+      "costUsd": 1.8169365999999998,
+      "wallSec": 95.0,
+      "feedbackIds": [
+        "FB-002"
+      ],
+      "toVersion": "v004"
+    }
+  ]
+}

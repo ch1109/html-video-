@@ -1,0 +1,121 @@
+{
+  "items": [
+    {
+      "id": "FB-001",
+      "createdAt": "2026-12-06T23:31:09",
+      "timeSec": 4.0,
+      "frame": 120,
+      "sceneId": "SC02",
+      "shotId": null,
+      "category": "动效",
+      "attribution": "local-project",
+      "severity": "must",
+      "comment": "切幕处（约 3.9–4.3 秒）第一幕卡片整体消失后画面几乎全黑，只剩一个小点，像卡住了。改成用变化代替消失：让第一幕的元素过渡成第二幕的天平/账本，中间不要出现空场。",
+      "status": "verified",
+      "exportVersion": "v002",
+      "history": [
+        {
+          "at": "2026-12-06T23:31:09",
+          "by": "user",
+          "from": null,
+          "to": "open"
+        },
+        {
+          "at": "2026-12-06T23:31:15",
+          "by": "agent",
+          "from": "open",
+          "to": "in_progress",
+          "revisionId": "REV-001"
+        },
+        {
+          "at": "2026-12-06T23:36:35",
+          "by": "agent",
+          "from": "in_progress",
+          "to": "fixed",
+          "version": "v003",
+          "revisionId": "REV-001",
+          "note": "SC01 取消卡片整体左滑出画（新增参数 handoff=ledger，保留旧行为作回退）：3.30s 起卡片外框/阴影溶解、编号行/标题/副注淡出、网格淡出；朱红光束原位加厚并换成 SC02 横梁配色，支点在光束中点弹出；15%–16.5% 指标缩小下沉到左托盘数值位成残影。SC02 横梁坐标对齐 SC01 光束（中心 y≈527、宽 822），entryFrom=ledger 时首帧即横梁+支点在位，左托盘从 40% 透明接住指标残影，标签擦出、立柱长出后天平再倾斜。对照帧 F111/F114/F120/F126 均无空场，4.0s 切点前后画面连续。"
+        },
+        {
+          "at": "2026-12-06T23:40:00",
+          "by": "user",
+          "from": "fixed",
+          "to": "verified"
+        }
+      ],
+      "updatedAt": "2026-12-06T23:40:00",
+      "revisionId": "REV-001",
+      "fixedIn": "v003"
+    },
+    {
+      "id": "FB-002",
+      "createdAt": "2026-12-06T23:31:09",
+      "timeSec": 5.6,
+      "frame": 168,
+      "sceneId": "SC02",
+      "shotId": null,
+      "category": "构图",
+      "attribution": "local-project",
+      "severity": "must",
+      "comment": "「实际税负超表象三倍」是全片落点，现在是一行小字，比上面两个数字卡还弱。放大并强化成本幕视觉焦点（例如大字号 + 与 28.4% 的呼应），但不要做成网页卡片。",
+      "status": "verified",
+      "exportVersion": "v002",
+      "history": [
+        {
+          "at": "2026-12-06T23:31:09",
+          "by": "user",
+          "from": null,
+          "to": "open"
+        },
+        {
+          "at": "2026-12-06T23:31:15",
+          "by": "agent",
+          "from": "open",
+          "to": "in_progress",
+          "revisionId": "REV-001"
+        },
+        {
+          "at": "2026-12-06T23:36:35",
+          "by": "agent",
+          "from": "in_progress",
+          "to": "fixed",
+          "version": "v003",
+          "revisionId": "REV-001",
+          "note": "结论去掉深色底框与描边，改纯排版：「实际税负超表象」72px 象牙白 + 「三倍」132px×1.5（约 200px）朱红重音，成为成本幕最大视觉元素。与 28.4% 呼应：0.8s 时 28.4% 与右托盘边框转朱红，朱红引线从右托盘下落，随后铺垫句擦出、「三倍」重锤落定（≈1.36s，贴合 verdict-lock/SFX-hit），旁附由两侧数值实时计算的比值「28.4% ÷ 8.25% ≈ 3.4×」作证据。新增参数 verdictAccent=三倍（须为 verdictText 结尾，否则整句回退为铺垫句）。"
+        },
+        {
+          "at": "2026-12-06T23:40:01",
+          "by": "user",
+          "from": "fixed",
+          "to": "reopened",
+          "note": "「三倍」放大方向对了，但入场时（约 5.03 秒）大字从上方压下来，和「实际税负超表象」那一行重叠；另外 28.4% 卡片下方的引线指向一片空白，没连到「三倍」。改成入场全程不与上一行相交，并让引线真正落到「三倍」上。"
+        },
+        {
+          "at": "2026-12-06T23:40:49",
+          "by": "agent",
+          "from": "reopened",
+          "to": "in_progress",
+          "revisionId": "REV-002"
+        },
+        {
+          "at": "2026-12-06T23:42:24",
+          "by": "agent",
+          "from": "in_progress",
+          "to": "fixed",
+          "version": "v004",
+          "revisionId": "REV-002",
+          "note": "针对退回说明：1）入场改为只从小到大、自下而上（scale 1.08→1.5、y +36→0、power4.out 无回弹过冲），缩放原点改为底边中点，任何中间帧的字形上沿都不超过终态上沿，因此全程不与「实际税负超表象」相交；v003 在 F153–F155 有重叠，v004 抽帧 F151–F158 均无相交。2）「三倍」从左侧移到右托盘中轴下方（居中于 x≈704），引线同轴从 28.4% 卡片下沿直落到「三倍」顶部（高度 76→180px，下落时长 0.26s 后「三倍」接上），稳态帧 F162/F168/F174 可见引线与「三倍」相接。比值「28.4% ÷ 8.25% ≈ 3.4×」挪到左侧与「三倍」底边对齐，构成「铺垫句左上 → 三倍右下」的对角阅读。大字号、朱红呼应与无卡片处理保持 REV-001 方案。"
+        },
+        {
+          "at": "2026-12-06T23:43:30",
+          "by": "user",
+          "from": "fixed",
+          "to": "verified"
+        }
+      ],
+      "updatedAt": "2026-12-06T23:43:30",
+      "revisionId": "REV-002",
+      "fixedIn": "v004"
+    }
+  ]
+}

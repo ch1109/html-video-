@@ -53,6 +53,38 @@
         "log": "checks/render-v002.log"
       },
       "changes": "AT-21 单场景参数修订：调高穿透税率测算并精炼结语",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "0a06ae6e5827dffccfef2b9e308cf670679eb0befaf08105bcb5fbf626909e0d",
+      "compositionFingerprint": "sha256:0a68c1385d61fd750b3da95c3aba434f9b380fc2322cf7ec6086a6cce052c849",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v003.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.7,
+        "wallSec": 7.84,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "REV-001：切幕光束原位变天平横梁消除空场；落点改为大字「三倍」并由 28.4% 引线呼应",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "029786846d41dde0f52d39ef225747c6190c9b7f40f68e6cb38ecf178c1f8067",
+      "compositionFingerprint": "sha256:83869e6017d5d865b2134dc7af7fb560719d92e142e493e1e6cb92a9f53ca66e",
+      "render": {
+        "command": "hyperframes render --quality delivery -o ../exports/v004.mp4",
+        "engine": "hyperframes@0.10.15",
+        "reportedRenderSec": 6.4,
+        "wallSec": 7.54,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "REV-002：「三倍」移至右托盘中轴、入场自下而上不越界，28.4% 引线直落到「三倍」",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -124,6 +156,58 @@
       "status": "awaiting_review",
       "at": "2026-12-06T23:30:45",
       "note": "S6-W1-T4.1：由 PROJECT-S4-REUSE-1 复制而来的工作台 Agent 修订真实验收沙箱（原项目不动）"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T23:31:15",
+      "runId": "RUN-20261206-233115-c13a",
+      "note": "工作台 Agent 修订 REV-001：FB-001、FB-002"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T23:31:40",
+      "runId": "RUN-20261206-233140-30a7"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T23:35:09",
+      "runId": "RUN-20261206-233509-54c0"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T23:35:33",
+      "runId": "RUN-20261206-233533-b646"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T23:35:44",
+      "runId": "RUN-20261206-233544-be9f"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T23:35:46",
+      "runId": "RUN-20261206-233546-919e"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T23:40:49",
+      "runId": "RUN-20261206-234049-d083",
+      "note": "工作台 Agent 修订 REV-002：FB-002"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T23:41:42",
+      "runId": "RUN-20261206-234142-2193"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T23:41:50",
+      "runId": "RUN-20261206-234150-9a56"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T23:41:52",
+      "runId": "RUN-20261206-234152-c031"
     }
   ]
 }

@@ -1,21 +1,13 @@
 {
   "tool": "hf_check",
   "status": "needs-review",
-  "runId": "RUN-20261206-210126-cab5",
+  "runId": "RUN-20261206-234139-3fce",
   "artifacts": [
-    "projects/PROJECT-S4-REUSE-1/checks/hf-check.json",
-    "projects/PROJECT-S4-REUSE-1/checks/hf-check-steady.json",
-    "projects/PROJECT-S4-REUSE-1/checks/hf-check.result.json"
+    "projects/PROJECT-W1-SANDBOX/checks/hf-check.json",
+    "projects/PROJECT-W1-SANDBOX/checks/hf-check-steady.json",
+    "projects/PROJECT-W1-SANDBOX/checks/hf-check.result.json"
   ],
   "issues": [
-    {
-      "code": "container_overflow",
-      "severity": "warning",
-      "location": "#scn-ld-card @ 3.667s",
-      "message": "Element extends outside a clipping layout container.",
-      "retryable": false,
-      "section": "layout"
-    },
     {
       "code": "first_frame_empty",
       "severity": "warning",
@@ -51,7 +43,7 @@
       "state": "pass",
       "value": {
         "errors": 0,
-        "warnings": 1,
+        "warnings": 0,
         "escalated": 0
       },
       "detail": null
@@ -103,8 +95,8 @@
           5.267,
           7.3
         ],
-        "checked": 23,
-        "passed": 23,
+        "checked": 31,
+        "passed": 31,
         "warnings": 0,
         "errors": 0
       },
@@ -118,9 +110,9 @@
     }
   ],
   "metrics": {
-    "fingerprint": "sha256:5e643bd97be10078411047938d5f78dc37d39ede19b45ca32d8a492819293751",
+    "fingerprint": "sha256:83869e6017d5d865b2134dc7af7fb560719d92e142e493e1e6cb92a9f53ca66e",
     "snapshots": 10,
-    "durationMs": 2566
+    "durationMs": 3011
   },
   "nextAction": "查看 checks/snapshots 关键帧后渲染"
 }

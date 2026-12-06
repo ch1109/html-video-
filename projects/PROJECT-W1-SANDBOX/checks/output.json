@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "needs-review",
-  "runId": "RUN-20261206-210135-d35a",
+  "runId": "RUN-20261206-234150-c231",
   "artifacts": [],
   "issues": [],
   "checks": [
@@ -78,9 +78,9 @@
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 149,
-        "endFrame": 219,
-        "sec": 2.367
+        "startFrame": 30,
+        "endFrame": 101,
+        "sec": 2.4
       },
       "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
     },
@@ -94,18 +94,18 @@
           "sec": 0.633
         },
         {
-          "startFrame": 106,
-          "endFrame": 142,
-          "sec": 1.233
+          "startFrame": 110,
+          "endFrame": 135,
+          "sec": 0.867
         }
       ],
       "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
     }
   ],
   "metrics": {
-    "sha256": "86e632c74461ebebba554f2aa32b8d3eff4dad0ae00f4a8e5c707e3f1f8752e4",
+    "sha256": "029786846d41dde0f52d39ef225747c6190c9b7f40f68e6cb38ecf178c1f8067",
     "frames": 220,
-    "durationMs": 1008
+    "durationMs": 1007
   },
   "nextAction": "按失败项修复后重检"
 }

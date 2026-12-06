@@ -15,7 +15,8 @@
         "subnote": "研发留存收益账面税负看似接近",
         "holdSec": 2.2,
         "beamAngleDeg": -3,
-        "exitDirection": "left"
+        "exitDirection": "left",
+        "handoff": "ledger"
       },
       "shots": [
         {
@@ -70,6 +71,8 @@
         "rightTitle": "穿透回流实负",
         "rightValue": "28.4%",
         "verdictText": "实际税负超表象三倍",
+        "verdictAccent": "三倍",
+        "entryFrom": "ledger",
         "tiltDeg": 9,
         "holdSec": 1.6
       },

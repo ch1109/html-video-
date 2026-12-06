@@ -66,8 +66,8 @@
         5.267,
         7.3
       ],
-      "checked": 23,
-      "passed": 23
+      "checked": 31,
+      "passed": 31
     },
     "craft": {
       "ok": true,
@@ -109,11 +109,11 @@
     "snapshots": {
       "enabled": true,
       "files": [
-        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-00-at-0.2s.png",
-        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-01-at-0.8s.png",
-        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-02-at-4.5s.png",
-        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-03-at-5.3s.png",
-        ".hyperframes/artifacts/snapshots/06c0817d-c720-4f7f-bb40-0a1a7d07576d/frame-04-at-7.3s.png"
+        ".hyperframes/artifacts/snapshots/e6b98d4f-0701-4882-9a9c-b12d08e6abce/frame-00-at-0.2s.png",
+        ".hyperframes/artifacts/snapshots/e6b98d4f-0701-4882-9a9c-b12d08e6abce/frame-01-at-0.8s.png",
+        ".hyperframes/artifacts/snapshots/e6b98d4f-0701-4882-9a9c-b12d08e6abce/frame-02-at-4.5s.png",
+        ".hyperframes/artifacts/snapshots/e6b98d4f-0701-4882-9a9c-b12d08e6abce/frame-03-at-5.3s.png",
+        ".hyperframes/artifacts/snapshots/e6b98d4f-0701-4882-9a9c-b12d08e6abce/frame-04-at-7.3s.png"
       ],
       "times": [
         0.167,
@@ -125,14 +125,16 @@
       "findingFiles": []
     },
     "saved": {
-      "id": "1d7a2689-8568-4e54-93f6-427e7c1f2f74",
-      "revision": "68c5f7d5-a71b-4b34-a687-eb9eecb064cf",
-      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S4-REUSE-1/composition/.hyperframes/artifacts/checks/1d7a2689-8568-4e54-93f6-427e7c1f2f74.json",
+      "id": "630197f9-6033-4629-8e7a-1fe1a2c5972c",
+      "revision": "ac262dbf-0f47-41a6-8a20-c65606fc9e3a",
+      "report": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-W1-SANDBOX/composition/.hyperframes/artifacts/checks/630197f9-6033-4629-8e7a-1fe1a2c5972c.json",
       "attribution": "recorded-revision"
     },
     "_meta": {
       "version": "0.10.15",
-      "updateAvailable": false
+      "latestVersion": "0.10.15",
+      "updateAvailable": false,
+      "checkedAt": "2026-12-06T13:59:14.798Z"
     }
   }
 ]

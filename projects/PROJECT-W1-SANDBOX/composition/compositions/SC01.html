@@ -97,6 +97,26 @@
       box-shadow: 0 0 22px rgba(223, 54, 40, 0.65);
       transform-origin: 0 50%;
       margin-bottom: 48px;
+      position: relative;
+    }
+    /* REV-001：光束原位转为 SC02 天平横梁的配色层，切幕不空场 */
+    .scn-ld-beam-ledger {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-ivory) 50%, var(--color-crimson) 100%);
+      opacity: 0;
+    }
+    #scn-ld-pivot {
+      position: absolute;
+      left: 523px;
+      top: 510px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--color-brass);
+      border: 4px solid var(--color-obsidian);
+      opacity: 0;
     }
     #scn-ld-metric {
       font-size: var(--fs-labelXL);
@@ -136,17 +156,18 @@
   <div id="sc01" data-composition-id="sc01" data-width="1080" data-height="1920">
     <div id="scn-ld-root" class="scn-ld-root" data-aspect="9:16">
       <div class="scn-ld-ambient"></div>
-      <div class="scn-ld-grid"></div>
+      <div id="scn-ld-grid" class="scn-ld-grid"></div>
       <div id="scn-ld-card" class="scn-ld-frame">
-        <div class="scn-ld-meta-row">
+        <div id="scn-ld-meta" class="scn-ld-meta-row">
           <div id="scn-ld-code" class="scn-ld-code">OISP-851</div>
           <div class="scn-ld-seal">INSPECT</div>
         </div>
         <div id="scn-ld-headline" class="scn-ld-headline">规则穿透审查</div>
-        <div id="scn-ld-beam"></div>
+        <div id="scn-ld-beam"><div id="scn-ld-beam-ledger" class="scn-ld-beam-ledger"></div></div>
         <div id="scn-ld-metric">50%</div>
         <div id="scn-ld-subnote" class="scn-ld-subnote">核心实控与关联方穿透核验</div>
       </div>
+      <div id="scn-ld-pivot"></div>
     </div>
   </div>
   <script>
@@ -203,7 +224,24 @@
       tl.fromTo(sub, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.78);
 
       const exitAt = 1.06 + hold;
-      if (p.exitDirection === "left") {
+      if (p.handoff === "ledger") {
+        // REV-001：用变化代替消失——卡片外框溶解，光束原位变成 SC02 天平横梁，
+        // 指标缩小下沉到左托盘数值位，支点提前长出；SC02 首帧与此末态衔接。
+        const meta = document.getElementById("scn-ld-meta");
+        const grid = document.getElementById("scn-ld-grid");
+        const ledger = document.getElementById("scn-ld-beam-ledger");
+        const pivot = document.getElementById("scn-ld-pivot");
+        const h = exitAt + 0.04;
+        tl.to(card, { backgroundColor: "rgba(20, 25, 34, 0)", borderColor: "rgba(200, 168, 107, 0)", boxShadow: "0 0 0 rgba(10, 13, 18, 0)", duration: 0.5, ease: "power2.inOut" }, h);
+        tl.to(meta, { y: -36, opacity: 0, duration: 0.36, ease: "power2.in" }, h);
+        tl.to(head, { y: -28, opacity: 0, duration: 0.34, ease: "power2.in" }, h + 0.06);
+        tl.to(sub, { y: 24, opacity: 0, duration: 0.3, ease: "power2.in" }, h);
+        tl.to(grid, { opacity: 0, duration: 0.5, ease: "power1.out" }, h + 0.1);
+        tl.to(beam, { scaleY: 1.25, boxShadow: "0 0 0 rgba(223, 54, 40, 0)", duration: 0.4, ease: "power2.out" }, h + 0.1);
+        tl.to(ledger, { opacity: 1, duration: 0.4, ease: "power2.out" }, h + 0.1);
+        tl.to(metric, { x: -56, y: 186, scale: 72 / 132, transformOrigin: "36px 20px", backgroundColor: "rgba(10, 13, 18, 0)", borderLeftColor: "rgba(223, 54, 40, 0)", opacity: 0.55, duration: 0.56, ease: "power3.inOut" }, h + 0.06);
+        tl.fromTo(pivot, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, h + 0.36);
+      } else if (p.exitDirection === "left") {
         tl.to(card, { x: -1180, duration: 0.36, ease: "power2.in" }, exitAt);
       }
 

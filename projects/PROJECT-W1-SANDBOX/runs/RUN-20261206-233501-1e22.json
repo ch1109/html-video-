@@ -1,0 +1,85 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261206-233501-1e22",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "overlapping_gsap_tweens",
+      "severity": "warning",
+      "location": "#scn-lb-pillar @ 0s",
+      "message": "GSAP tweens overlap on \"#scn-lb-pillar\" for scaleY between 0.16s and 0.30s.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "overlapping_gsap_tweens",
+      "severity": "warning",
+      "location": "#scn-lb-beam @ 0s",
+      "message": "GSAP tweens overlap on \"#scn-lb-beam\" for scaleX, rotation between 0.30s and 0.84s.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "overlapping_gsap_tweens",
+      "severity": "warning",
+      "location": "#scn-lb-right @ 0s",
+      "message": "GSAP tweens overlap on \"#scn-lb-right\" for y, opacity between 0.62s and 0.76s.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "gsap_repeated_fromto_without_baseline",
+      "severity": "warning",
+      "location": "#scn-lb-pillar @ 0s",
+      "message": "2 tl.fromTo() calls target \"#scn-lb-pillar\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "gsap_repeated_fromto_without_baseline",
+      "severity": "warning",
+      "location": "#scn-lb-left @ 0s",
+      "message": "2 tl.fromTo() calls target \"#scn-lb-left\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "gsap_repeated_fromto_without_baseline",
+      "severity": "warning",
+      "location": "#scn-lb-beam @ 0s",
+      "message": "2 tl.fromTo() calls target \"#scn-lb-beam\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "gsap_repeated_fromto_without_baseline",
+      "severity": "warning",
+      "location": "#scn-lb-right @ 0s",
+      "message": "2 tl.fromTo() calls target \"#scn-lb-right\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+      "retryable": false,
+      "section": "lint"
+    },
+    {
+      "code": "first_frame_empty",
+      "severity": "warning",
+      "location": "[data-composition-id] @ 0s",
+      "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+      "retryable": false,
+      "section": "craft"
+    },
+    {
+      "code": "line_unread",
+      "severity": "warning",
+      "location": "#scn-lb-vratio @ 5.469s",
+      "message": "The film's last line \"28.4% ÷ 8.25% ≈ 3.4×\" (3 words) is on screen 1.87 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+      "retryable": false,
+      "section": "craft"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 7461
+  },
+  "nextAction": "执行 studio.py render"
+}

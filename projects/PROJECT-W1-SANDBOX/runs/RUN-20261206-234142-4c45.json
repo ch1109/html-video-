@@ -1,0 +1,20 @@
+{
+  "tool": "render",
+  "status": "pass",
+  "runId": "RUN-20261206-234142-4c45",
+  "artifacts": [
+    "exports/v004.mp4",
+    "projects/PROJECT-W1-SANDBOX/checks/render-v004.log",
+    "checks/output.json",
+    "previews/contact-sheet.png"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v004",
+    "wallSec": 7.54,
+    "outputStatus": "needs-review",
+    "durationMs": 9930
+  },
+  "nextAction": "进入 awaiting_review，待独立复核与用户验收"
+}

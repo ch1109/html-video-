@@ -37,7 +37,7 @@
       bottom: 460px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
     .scn-lb-tag {
       align-self: flex-start;
@@ -52,6 +52,8 @@
     }
     .scn-lb-rig {
       position: relative;
+      /* REV-001：横梁中心 y≈527，与 SC01 光束同位，承接切幕 */
+      margin-top: 133px;
       height: 220px;
       display: flex;
       align-items: center;
@@ -76,7 +78,7 @@
     }
     #scn-lb-beam {
       position: absolute;
-      width: 820px;
+      width: 822px;
       height: 10px;
       background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-ivory) 50%, var(--color-crimson) 100%);
       border-radius: 4px;
@@ -84,6 +86,7 @@
       transform-origin: 50% 50%;
     }
     .scn-lb-cols {
+      margin-top: 40px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 32px;
@@ -116,18 +119,59 @@
     .scn-lb-col-right .scn-lb-val {
       color: var(--color-brass);
     }
+    /* REV-001：全片落点——去卡片，纯排版大字；28.4% 经朱红引线落到「三倍」 */
     #scn-lb-verdict {
-      background: rgba(10, 13, 18, 0.94);
-      border-left: 8px solid var(--color-crimson);
-      border-top: 1px solid rgba(223, 54, 40, 0.45);
-      border-right: 1px solid rgba(223, 54, 40, 0.25);
-      border-bottom: 1px solid rgba(223, 54, 40, 0.25);
-      padding: 28px 34px;
-      font-size: var(--fs-caption);
-      font-weight: 900;
+      position: relative;
+      margin-top: 96px;
       color: var(--color-ivory);
-      line-height: var(--lh-normal);
+    }
+    /* REV-002：引线与「三倍」同处右托盘中轴 x≈704，从 28.4% 下沿直落到「三倍」顶部 */
+    #scn-lb-thread {
+      position: absolute;
+      left: 702px;
+      top: -84px;
+      width: 4px;
+      height: 180px;
+      background: linear-gradient(180deg, rgba(223, 54, 40, 0.2) 0%, var(--color-crimson) 100%);
+      transform-origin: 50% 0;
+    }
+    .scn-lb-vlead {
+      font-size: var(--fs-label);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+      color: var(--color-ivory);
       word-break: break-word;
+    }
+    .scn-lb-vrow {
+      display: flex;
+      align-items: flex-end;
+      padding-top: 72px;
+      margin-top: 8px;
+    }
+    #scn-lb-vaccent {
+      display: inline-block;
+      font-size: var(--fs-labelXL);
+      font-weight: 900;
+      line-height: var(--lh-tight);
+      color: var(--color-crimson);
+      letter-spacing: -2px;
+      /* REV-002：以底边中点为原点、居中于右托盘中轴（928-704-131=93），放大只向上长到预留区内 */
+      order: 2;
+      transform-origin: 50% 100%;
+      margin-left: auto;
+      margin-right: 93px;
+      text-shadow: 0 0 36px rgba(223, 54, 40, 0.35);
+    }
+    #scn-lb-vratio {
+      order: 1;
+      padding-bottom: 14px;
+      border-top: 2px solid rgba(200, 168, 107, 0.5);
+      padding-top: 12px;
+      font-size: var(--fs-node);
+      font-weight: 400;
+      line-height: var(--lh-tight);
+      color: var(--color-brass);
+      white-space: nowrap;
     }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-stage {
       left: 120px;
@@ -137,6 +181,19 @@
     }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-rig {
       height: 150px;
+      margin-top: 24px;
+    }
+    .scn-lb-root[data-aspect="16:9"] .scn-lb-cols {
+      margin-top: 16px;
+    }
+    .scn-lb-root[data-aspect="16:9"] #scn-lb-verdict {
+      margin-top: 40px;
+    }
+    .scn-lb-root[data-aspect="16:9"] #scn-lb-thread {
+      display: none;
+    }
+    .scn-lb-root[data-aspect="16:9"] .scn-lb-vrow {
+      padding-top: 0;
     }
     .scn-lb-root[data-aspect="16:9"] .scn-lb-pillar {
       height: 100px;
@@ -165,7 +222,14 @@
             <div id="scn-lb-rval" class="scn-lb-val">重资产</div>
           </div>
         </div>
-        <div id="scn-lb-verdict">低名义税率 ≠ 低运营总成本</div>
+        <div id="scn-lb-verdict">
+          <div id="scn-lb-thread"></div>
+          <div id="scn-lb-vlead" class="scn-lb-vlead">低名义税率 ≠ 低运营总成本</div>
+          <div class="scn-lb-vrow">
+            <div id="scn-lb-vaccent"></div>
+            <div id="scn-lb-vratio"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -192,7 +256,9 @@
         verdictText: "低名义税率 ≠ 低运营总成本",
         tiltDeg: 9,
         holdSec: 1.8,
-        mediaAsset: ""
+        mediaAsset: "",
+        verdictAccent: "",
+        entryFrom: ""
       }, scoped);
 
       document.getElementById("scn-lb-tag").textContent = p.sectionTag;
@@ -200,7 +266,21 @@
       document.getElementById("scn-lb-lval").textContent = p.leftValue;
       document.getElementById("scn-lb-rtitle").textContent = p.rightTitle;
       document.getElementById("scn-lb-rval").textContent = p.rightValue;
-      document.getElementById("scn-lb-verdict").textContent = p.verdictText;
+      // 结论拆为「铺垫句 + 朱红重音」；重音须是 verdictText 的结尾，否则整句作铺垫
+      const vText = String(p.verdictText || "");
+      const accentText = String(p.verdictAccent || "");
+      const hasAccent = accentText && vText.endsWith(accentText) && vText.length > accentText.length;
+      document.getElementById("scn-lb-vlead").textContent = hasAccent ? vText.slice(0, vText.length - accentText.length) : vText;
+      document.getElementById("scn-lb-vaccent").textContent = hasAccent ? accentText : "";
+      // 比值由两侧数值实时算出，作为「三倍」的证据，与 28.4% 呼应
+      const lNum = parseFloat(String(p.leftValue).replace(/[^0-9.]/g, ""));
+      const rNum = parseFloat(String(p.rightValue).replace(/[^0-9.]/g, ""));
+      const ratioEl = document.getElementById("scn-lb-vratio");
+      if (hasAccent && lNum > 0 && rNum > 0) {
+        ratioEl.textContent = p.rightValue + " ÷ " + p.leftValue + " ≈ " + (rNum / lNum).toFixed(1) + "×";
+      } else {
+        ratioEl.style.display = "none";
+      }
 
       if (p.mediaAsset && root) {
         const bg = document.createElement("img");
@@ -215,17 +295,30 @@
       const beam = document.getElementById("scn-lb-beam");
       const leftCol = document.getElementById("scn-lb-left");
       const rightCol = document.getElementById("scn-lb-right");
-      const verdict = document.getElementById("scn-lb-verdict");
+      const vlead = document.getElementById("scn-lb-vlead");
+      const vaccent = document.getElementById("scn-lb-vaccent");
+      const thread = document.getElementById("scn-lb-thread");
+      const rval = document.getElementById("scn-lb-rval");
       const tilt = Math.max(-16, Math.min(16, Number(p.tiltDeg) || 9));
       const hold = Math.max(1.0, Number(p.holdSec) || 1.8);
+      const accentScale = 1.5;
 
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(tag, { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.05);
-      tl.fromTo(pillar, { scaleY: 0 }, { scaleY: 1, duration: 0.38, ease: "power3.out" }, 0.16);
-      tl.fromTo(beam, { scaleX: 0, rotation: 0 }, { scaleX: 1, rotation: tilt, duration: 0.65, ease: "back.out(1.2)" }, 0.3);
-      tl.fromTo(leftCol, { y: 36, opacity: 0 }, { y: -Math.sign(tilt) * 8, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.5);
-      tl.fromTo(rightCol, { y: 46, opacity: 0 }, { y: Math.sign(tilt) * 10, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.62);
-      tl.fromTo(verdict, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.46, ease: "power3.out" }, 0.85);
+      // REV-001：entryFrom=ledger 时首帧承接 SC01 末态（横梁已在位、支点已出、左托盘位有指标残影），只做「变化」不做「出现」
+      const handoff = p.entryFrom === "ledger";
+      tl.fromTo(tag, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power3.out" }, handoff ? 0 : 0.05);
+      tl.fromTo(pillar, { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "power3.out" }, handoff ? 0 : 0.16);
+      tl.fromTo(leftCol, { y: handoff ? 0 : 36, opacity: handoff ? 0.4 : 0 }, { y: -Math.sign(tilt) * 8, opacity: 1, duration: 0.4, ease: "power2.out" }, handoff ? 0 : 0.5);
+      tl.fromTo(beam, { scaleX: handoff ? 1 : 0, rotation: 0 }, { scaleX: 1, rotation: tilt, duration: 0.6, ease: "back.out(1.4)" }, handoff ? 0.24 : 0.3);
+      tl.fromTo(rightCol, { y: 46, opacity: 0 }, { y: Math.sign(tilt) * 10, opacity: 1, duration: 0.46, ease: "power3.out" }, handoff ? 0.3 : 0.62);
+      // 落点：28.4% 转朱红 → 引线下落 → 铺垫句擦出 → 「三倍」重锤落定（≈1.3s，对齐 verdict-lock 与 SFX-hit）→ 比值佐证
+      tl.to(rval, { color: "#DF3628", duration: 0.24, ease: "power2.out" }, 0.8);
+      tl.to(rightCol, { borderColor: "rgba(223, 54, 40, 1)", duration: 0.24, ease: "power2.out" }, 0.8);
+      tl.fromTo(thread, { scaleY: 0 }, { scaleY: 1, duration: 0.26, ease: "power2.in" }, 0.84);
+      tl.fromTo(vlead, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.34, ease: "power3.out" }, 0.9);
+      // REV-002：入场只从小到大、自下而上，无回弹过冲，全程不越过终态上沿，不与铺垫句相交
+      tl.fromTo(vaccent, { scale: accentScale * 0.72, y: 36, opacity: 0 }, { scale: accentScale, y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 1.06);
+      tl.fromTo("#scn-lb-vratio", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.2);
       tl.to("#scn-lb-stage", { opacity: 1, duration: 0.1 }, 1.31 + hold);
 
       window.__timelines = window.__timelines || {};
