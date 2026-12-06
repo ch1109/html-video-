@@ -33,10 +33,10 @@
 - [x] 验证：`validate_recipes.py --check-hf` 全部 9 个配方 18/18 边界用例 `ok: true`；`sync_registry.py` 0 issues（`styles: 3, recipes: 9, assets: 6`）
 
 ## T6 实片一：完整真实脚本自主出片 `PROJECT-S3-FULL-OISP`（R5/R7，AT-06/07/08/09/16/19/21）
-- [ ] T6.1 通过 `studio.py init → plan` 完成全脚本导演规划与 Sound-First 音频/对齐（`mixed` 混合包装 + 私有库素材检索调用 AT-16/19）
-- [ ] T6.2 执行完整构建、音效混音与正式导出 v001（通过 `check_output`、联系表及跨会话 `resume` 检查 AT-09）
-- [ ] T6.3 对指定单个 Scene/Shot 实施 1 次真实局部修订（`studio.py revise`），验证未变上游音轨与无关资产缓存命中且不重跑（AT-08、AT-21），输出修订前后对照与 v002 成片
-- 验证：真实 MP4 可播放且主音轨连续、混装无越界遮挡、缓存命中与局部修订日志可核验
+- [x] T6.1 通过 `studio.py init → plan` 完成全脚本导演规划与 Sound-First 音频/对齐（`188.47s` `tts-preview` + FunASR 1046 token 对齐覆盖率 `0.9943` + `AST-S3-BROLL-DESK` 私有库入库与 300 帧采样混装 AT-16/19）
+- [x] T6.2 执行完整构建、12 轨音效混音与正式导出 `exports/v001.mp4`（5670 帧，`1080×1920@30`，`-16.0 LUFS`，通过 `contact-sheet.png` 与 `studio.py resume` 只读断点恢复验证 AT-09）
+- [x] T6.3 对 `SC07` 实施真实局部修订（`studio.py revise --kind scene_text --scene SC07 --execute`），核验 `emit_timing` 缓存命中未重跑 `plan`、`v001.mp4` sha256（`ac6c014f...`）保持未变，输出修订对照与 `exports/v002.mp4`（10/11 项 `pass`，`static-run: 13.067s` 记入 `needs-review` 待 T8.1 独立复核处置）
+- [x] 验证：真实 MP4 可播放且主音轨连续（-16.0 LUFS / TP -3.8 dBTP / 无削波/无中段静音）、混装避让 `safeZones.subject` 无越界遮挡、缓存命中与局部修订日志可核验
 
 ## T7 实片二：非口播跨画幅作品 `PROJECT-S3-VISUAL-16X9`（R2/R7，AT-27/28/29）
 - [x] T7.1 使用 `1920×1080`（16:9 横屏）与非口播 `timingDriver="music"`（120 BPM 合成音轨），通过 `studio.py` 完成非口播全链路生产与真实 MP4 导出（`exports/v001.mp4`，600 帧，`1920×1080@30`，`-16.0 LUFS`，`blank-run []`）

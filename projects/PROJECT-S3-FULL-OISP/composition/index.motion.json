@@ -1,0 +1,45 @@
+{
+  "duration": 189.0,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#sc1-title",
+      "bySec": 0.267
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc1-grid",
+      "bySec": 12.2
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc2-card",
+      "bySec": 26.433
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc3-ports",
+      "bySec": 41.8
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc3-50",
+      "bySec": 63.5
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc5-badge-1",
+      "bySec": 131.767
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc6-card",
+      "bySec": 156.167
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#sc7-seal",
+      "bySec": 184.433
+    }
+  ]
+}

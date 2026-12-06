@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "id": "AST-S3-BROLL-DESK",
+      "provider": "local",
+      "remoteId": "AST-S3-BROLL-DESK",
+      "sourceUrl": null,
+      "license": "commercial-ok",
+      "path": "assets/media/AST-S3-BROLL-DESK.mp4",
+      "sha256": "fb5d207e96fa532c9261ee4991cea5bbf6d35f272ae2746e48c28657491a2a47",
+      "meta": {
+        "mediaType": "video",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "avgFps": 30.0,
+        "isVfr": false,
+        "frames": 300,
+        "durationSec": 10.0,
+        "hasAudio": false,
+        "codec": "h264",
+        "sha256": "fb5d207e96fa532c9261ee4991cea5bbf6d35f272ae2746e48c28657491a2a47",
+        "decodeOk": true,
+        "decodeErrors": ""
+      },
+      "tags": [
+        "compliance",
+        "audit",
+        "desk",
+        "broll"
+      ],
+      "purpose": "Act 5 前端合规核验混装实拍视窗",
+      "safeZones": {
+        "subject": [
+          0.15,
+          0.25,
+          0.7,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "AST-FULL-BG",
+      "provider": "procedural",
+      "license": "commercial-ok",
+      "path": "assets/art/bg-linen-desk.png",
+      "sha256": "fbcf1581872177740b9ae15fb27229462fbfb12d960008c7ea7ea069bba0ee07",
+      "prompt": "numpy+ffmpeg 1080x1920 warm archival linen dossier desk #F4EFE6 with directional natural window light",
+      "note": "因外部生图 HTTP 503 UNAVAILABLE，按合规备选路线程序生成高精编织棉麻底纹",
+      "purpose": "全片暖白亚麻档案台全局摄影底台"
+    },
+    {
+      "id": "AST-FULL-VOICE",
+      "provider": "tts-preview",
+      "license": "commercial-ok",
+      "path": "inputs/voice-tts.wav",
+      "sha256": "98ec7d14b83b9746c943571a66217882684e88b63c444ecb533e2083742bd00b",
+      "purpose": "1203 全稿 188.47s Tingting (rate=265) 占位于播基准音轨"
+    }
+  ]
+}

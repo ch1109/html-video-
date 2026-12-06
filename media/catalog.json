@@ -18,6 +18,42 @@
       "sha256": "ccb496022356b7dd14d117538a472ae40feff8f6e8f3fe8bffc5616785d2f3f9"
     },
     {
+      "id": "AST-S3-BROLL-DESK",
+      "type": "video",
+      "path": "media/footage/AST-S3-BROLL-DESK.mp4",
+      "license": "commercial-ok",
+      "source": "procedural-studio-broll",
+      "sha256": "fb5d207e96fa532c9261ee4991cea5bbf6d35f272ae2746e48c28657491a2a47",
+      "tags": [
+        "compliance",
+        "audit",
+        "desk",
+        "broll"
+      ],
+      "meta": {
+        "mediaType": "video",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "avgFps": 30.0,
+        "isVfr": false,
+        "frames": 300,
+        "durationSec": 10.0,
+        "hasAudio": false,
+        "codec": "h264"
+      },
+      "safeZones": {
+        "subject": [
+          0.15,
+          0.25,
+          0.7,
+          0.45
+        ]
+      },
+      "previewKeyframe": "media/footage/thumbs/AST-S3-BROLL-DESK.png",
+      "notes": "法务审计桌面缓推测试片段（S3 混装模拟）"
+    },
+    {
       "id": "SFX-draw",
       "type": "sfx",
       "path": "media/sfx/SFX-draw.wav",

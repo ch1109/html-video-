@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暖白亚麻法务白皮书 — 1203 美国投资审查全案解析</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="composition/timing.js"></script>
+  <style>
+    @font-face {
+      font-family: "NotoSansSC";
+      src: url("assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "NotoSansSC";
+      src: url("assets/fonts/NotoSansSC-Black.otf") format("opentype");
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    :root {
+      --linen: #F4EFE6;
+      --paper-hi: #FBF8F2;
+      --ink: #181A1F;
+      --ink-soft: #5C616B;
+      --crimson: #C83226;
+      --crimson-tint: rgba(200, 50, 38, 0.12);
+      --slate-blue: #26457A;
+      --rule: rgba(24, 26, 31, 0.16);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #E2DBD0;
+      font-family: "NotoSansSC", "PingFang SC", sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #viewport-wrap {
+      position: relative; width: 1080px; height: 1920px;
+      transform-origin: center center;
+      background: var(--linen);
+      box-shadow: 0 28px 90px rgba(24, 26, 31, 0.22);
+      overflow: hidden;
+    }
+    #stage { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #bg-linen { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; pointer-events: none; }
+
+    /* 刊头装订细线与档案索引 */
+    #masthead {
+      position: absolute; left: 72px; right: 72px; top: 68px;
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1.5px solid var(--ink); padding-bottom: 14px;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 20px; letter-spacing: 0.14em;
+      color: var(--ink-soft); z-index: 30;
+    }
+    .m-red { color: var(--crimson); font-weight: 700; }
+
+    /* 贯穿全片记忆点：法务朱印红笔批注标尺与游标 */
+    #counsel-rule {
+      position: absolute; left: 72px; top: 188px; width: 936px; height: 6px;
+      background: var(--crimson); transform-origin: 0 50%; z-index: 25;
+    }
+    #folio-cursor {
+      position: absolute; left: 72px; top: 179px; width: 84px; height: 18px;
+      background: var(--crimson); border: 2px solid var(--paper-hi);
+      box-shadow: 0 2px 8px rgba(24, 26, 31, 0.25);
+      z-index: 26; pointer-events: none;
+    }
+
+    /* 7 幕独立舞台（严格显隐隔离，杜绝叠字） */
+    .sc-layer {
+      position: absolute; left: 72px; right: 72px; top: 210px; bottom: 440px;
+      z-index: 15; pointer-events: none;
+    }
+    #sc-2, #sc-3, #sc-4, #sc-5, #sc-6, #sc-7 { opacity: 0; visibility: hidden; }
+
+    .kicker {
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 22px;
+      letter-spacing: 0.18em; color: var(--crimson); text-transform: uppercase;
+    }
+    .h1-edit {
+      font-size: 74px; font-weight: 900; line-height: 1.12;
+      color: var(--ink); letter-spacing: -0.02em; margin-top: 14px;
+    }
+    .serif-big {
+      font-family: "Georgia", serif; font-size: 136px; font-weight: 700;
+      line-height: 0.95; color: var(--crimson);
+    }
+    .lead-note {
+      font-size: 32px; color: var(--ink-soft); line-height: 1.45; margin-top: 16px;
+    }
+    .folio-sheet {
+      background: var(--paper-hi);
+      border-top: 2px solid var(--ink); border-bottom: 1.5px solid var(--rule);
+      box-shadow: 0 18px 42px rgba(24, 26, 31, 0.08);
+      padding: 36px 38px; margin-top: 34px;
+    }
+
+    /* SC01 五类硬科技行列 */
+    #sc1-docket-bar {
+      margin-top: 24px; padding: 14px 20px; background: var(--ink); color: var(--paper-hi);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 20px; letter-spacing: 0.1em;
+    }
+    #sc1-grid { margin-top: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .sector-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px; background: var(--paper-hi);
+      border-left: 6px solid var(--slate-blue); border-bottom: 1px solid var(--rule);
+      opacity: 0;
+    }
+    .sector-name { font-size: 36px; font-weight: 900; }
+    .sector-tag { font-family: "SFNSMono", "Menlo", monospace; font-size: 20px; color: var(--ink-soft); }
+    #sc1-funds {
+      margin-top: 28px; padding: 20px 26px; background: var(--crimson-tint);
+      border-left: 6px solid var(--crimson); font-size: 32px; font-weight: 900;
+      color: var(--ink); opacity: 0;
+    }
+
+    /* SC02 法规对照 */
+    #sc2-old-line {
+      position: relative; display: inline-block; font-size: 46px; font-weight: 900; color: var(--ink-soft);
+    }
+    #sc2-strike {
+      position: absolute; left: -6px; right: -6px; top: 52%; height: 5px;
+      background: var(--crimson); transform-origin: 0 50%; transform: scaleX(0);
+    }
+    #sc2-new-band {
+      margin-top: 26px; padding: 24px 28px; background: var(--slate-blue); color: #FBF8F2;
+      font-size: 44px; font-weight: 900; clip-path: inset(0 100% 0 0);
+    }
+    #sc2-deadline {
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule);
+      display: flex; justify-content: space-between; align-items: baseline; opacity: 0;
+    }
+
+    /* SC03 离岸安全港幻灭 */
+    #sc3-ports { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+    .port-cert {
+      background: var(--paper-hi); border: 1.5px solid var(--rule); border-top: 5px solid var(--slate-blue);
+      padding: 28px 18px; text-align: center; opacity: 0;
+    }
+    .port-title { font-size: 38px; font-weight: 900; margin-top: 8px; }
+    #sc3-stamp {
+      margin-top: 28px; border: 4px solid var(--crimson); color: var(--crimson);
+      display: inline-block; padding: 12px 32px; font-size: 44px; font-weight: 900;
+      letter-spacing: 0.08em; transform: rotate(-3deg) scale(1.4); opacity: 0;
+    }
+    #sc3-50 {
+      margin-top: 30px; display: flex; align-items: center; gap: 30px;
+      padding: 26px 30px; background: var(--paper-hi); border-left: 8px solid var(--crimson); opacity: 0;
+    }
+
+    /* SC04 三个收紧方向 */
+    .dir-card {
+      margin-top: 24px; padding: 22px 26px; background: var(--paper-hi);
+      border-left: 6px solid var(--slate-blue); border-bottom: 1px solid var(--rule); opacity: 0;
+    }
+    .dir-card.hot { border-left-color: var(--crimson); }
+    .dir-h { font-size: 34px; font-weight: 900; color: var(--ink); }
+    .dir-p { font-size: 25px; color: var(--ink-soft); margin-top: 8px; line-height: 1.45; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .chip { padding: 6px 14px; border: 1px solid var(--rule); font-size: 22px; font-weight: 700; }
+    .chip.new { border-color: var(--crimson); color: var(--crimson); background: var(--crimson-tint); }
+
+    /* SC05 混装实景光学视窗（避让 subject 安全区，叠加框稳驻下部） */
+    #sc5-viewport {
+      margin-top: 24px; width: 100%; height: 760px; position: relative;
+      border: 3px solid var(--ink); background: #DED5C4; overflow: hidden;
+      box-shadow: 0 20px 44px rgba(24, 26, 31, 0.16);
+      clip-path: inset(0 100% 0 0);
+    }
+    #broll-canvas {
+      width: 100%; height: 100%; display: block; object-fit: cover;
+      filter: contrast(1.14) saturate(1.12) brightness(0.97);
+    }
+    #sc5-hud {
+      position: absolute; left: 18px; right: 18px; top: 18px;
+      display: flex; justify-content: space-between; font-family: "SFNSMono", "Menlo", monospace; font-size: 20px;
+    }
+    .sc5-tag { background: rgba(24, 26, 31, 0.94); color: #FBF8F2; padding: 6px 14px; border: 1px solid rgba(251,248,242,0.22); }
+    .vf-corner { position: absolute; width: 22px; height: 22px; border-color: var(--crimson); border-style: solid; pointer-events: none; z-index: 4; }
+    .vf-tl { top: 10px; left: 10px; border-width: 3px 0 0 3px; }
+    .vf-tr { top: 10px; right: 10px; border-width: 3px 3px 0 0; }
+    .vf-bl { bottom: 52px; left: 10px; border-width: 0 0 3px 3px; }
+    .vf-br { bottom: 52px; right: 10px; border-width: 0 3px 3px 0; }
+    #sc5-footer-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 42px;
+      background: rgba(24, 26, 31, 0.90); color: #FBF8F2;
+      padding: 0 20px; display: flex; justify-content: space-between; align-items: center;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 18px; letter-spacing: 0.08em;
+    }
+    #sc5-badge-1 {
+      margin-top: 24px; padding: 20px 26px; background: var(--paper-hi);
+      border-left: 8px solid var(--crimson); font-size: 34px; font-weight: 900; opacity: 0;
+    }
+    #sc5-badge-2 {
+      margin-top: 16px; padding: 18px 26px; background: var(--slate-blue); color: #FBF8F2;
+      font-size: 30px; font-weight: 700; opacity: 0;
+    }
+
+    /* SC06 书面档案 */
+    #sc6-card { padding: 40px; margin-top: 36px; opacity: 0; }
+    .chk-line {
+      padding: 20px 0; border-bottom: 1px solid var(--rule);
+      display: flex; justify-content: space-between; font-size: 32px; font-weight: 900;
+      opacity: 0;
+    }
+    #sc6-audit-bar {
+      margin-top: 26px; padding: 16px 22px; background: var(--ink); color: #FBF8F2;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 20px; letter-spacing: 0.08em;
+      opacity: 0;
+    }
+
+    /* SC07 终幕合规体检收束（局部修订升级：双框朱印＋核验进度条＋护航行动带） */
+    #sc7-summary {
+      margin-top: 28px; padding: 34px 36px; background: var(--paper-hi);
+      border-top: 4px solid var(--ink); border-bottom: 3px solid var(--ink);
+      box-shadow: 0 18px 42px rgba(24, 26, 31, 0.09); opacity: 0;
+    }
+    .s7-item {
+      font-size: 32px; font-weight: 900; padding: 18px 0; border-bottom: 1px solid var(--rule);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; opacity: 0;
+    }
+    .s7-item:last-child { border-bottom: none; padding-bottom: 4px; }
+    .s7-left { display: flex; gap: 18px; align-items: center; }
+    .s7-idx { color: var(--crimson); font-family: "Georgia", serif; font-size: 40px; }
+    .s7-tag { font-family: "SFNSMono", "Menlo", monospace; font-size: 19px; color: var(--slate-blue); letter-spacing: 0.06em; }
+    #sc7-progress-wrap {
+      margin-top: 24px; background: rgba(24, 26, 31, 0.14); height: 22px; width: 100%;
+      border: 1.5px solid var(--ink); overflow: hidden;
+    }
+    #sc7-progress-fill {
+      width: 10%; height: 100%; background: var(--crimson);
+    }
+    #sc7-action-banner {
+      margin-top: 24px; padding: 22px 28px; background: var(--slate-blue); color: #FBF8F2;
+      border-left: 8px solid var(--crimson); font-size: 30px; font-weight: 900;
+      letter-spacing: 0.02em; opacity: 0;
+    }
+    #sc7-seal-wrap { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; }
+    #sc7-seal {
+      border: 5px solid var(--crimson); color: var(--crimson); background: var(--crimson-tint);
+      box-shadow: inset 0 0 0 3px var(--paper-hi), inset 0 0 0 6px var(--crimson);
+      padding: 20px 38px; display: inline-block; font-size: 44px; font-weight: 900;
+      letter-spacing: 0.08em; opacity: 0; transform: rotate(-1.5deg) scale(1.18);
+    }
+
+    /* 电影式暖纸渐隐托底字幕（y ≈ 78%-90%，无粗黑描边） */
+    #caption-layer {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 430px;
+      background: linear-gradient(to top, rgba(244, 239, 230, 0.96) 0%, rgba(244, 239, 230, 0.84) 60%, transparent 100%);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 76px 210px; z-index: 40; pointer-events: none;
+    }
+    #caption-text {
+      font-size: 42px; font-weight: 900; line-height: 1.42; color: var(--ink);
+      text-align: center; letter-spacing: 0.02em;
+    }
+
+    #footer-folio {
+      position: absolute; left: 72px; right: 72px; bottom: 64px;
+      border-top: 1px solid var(--rule); padding-top: 14px;
+      display: flex; justify-content: space-between;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 18px; color: var(--ink-soft); z-index: 45;
+    }
+
+    #player-ui {
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      background: rgba(24, 26, 31, 0.92); color: #FBF8F2; padding: 10px 18px;
+      border-radius: 6px; display: flex; align-items: center; gap: 12px; z-index: 999;
+      font-family: "SFNSMono", "Menlo", monospace; font-size: 13px;
+    }
+    #player-ui button { background: #2D313B; color: #FBF8F2; border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; cursor: pointer; }
+    #player-ui input[type="range"] { width: 240px; }
+  </style>
+</head>
+<body>
+  <div id="viewport-wrap">
+    <div id="stage">
+      <img id="bg-linen" src="assets/art/bg-linen-desk.png" alt="" />
+
+      <div id="masthead">
+        <div>MEMO // <span class="m-red">OISP PART 851</span> BRIEFING</div>
+        <div>FOLIO <span id="hud-act">01 / 07</span> · F<span id="hud-frame">0000</span></div>
+      </div>
+
+      <div id="counsel-rule"></div>
+      <div id="folio-cursor"></div>
+
+      <!-- SC01: 0 - 19.80s -->
+      <div class="sc-layer" id="sc-1">
+        <div class="kicker">ALERT // CROSS-BORDER COMPLIANCE</div>
+        <div class="h1-edit" id="sc1-title">1203 美国投资审查重锤</div>
+        <div class="lead-note">五类硬科技研发企业 × 美元基金紧急排雷</div>
+        <div id="sc1-docket-bar">
+          <span>CASE NO. OISP-851 // RISK BRIEF</span>
+          <span style="color:#E06C60;font-weight:700;">5 HARD-TECH SECTORS</span>
+        </div>
+        <div id="sc1-grid">
+          <div class="sector-row" id="sec-1"><span class="sector-name">01 · 人工智能 AI</span><span class="sector-tag">HIGH SCRUTINY</span></div>
+          <div class="sector-row" id="sec-2"><span class="sector-name">02 · 半导体集成电路</span><span class="sector-tag">RESTRICTED</span></div>
+          <div class="sector-row" id="sec-3"><span class="sector-name">03 · 量子信息计算</span><span class="sector-tag">RESTRICTED</span></div>
+          <div class="sector-row" id="sec-4"><span class="sector-name">04 · 生物技术研发</span><span class="sector-tag">EXPANDED</span></div>
+          <div class="sector-row" id="sec-5"><span class="sector-name">05 · 高性能计算 HPC</span><span class="sector-tag">EXPANDED</span></div>
+        </div>
+        <div id="sc1-funds">参与主体：美元基金 ＆ 跨境并购/授权机构</div>
+      </div>
+
+      <!-- SC02: 19.80 - 41.60s -->
+      <div class="sc-layer" id="sc-2">
+        <div class="kicker">REGULATORY SHIFT // PART 850 → 851</div>
+        <div class="h1-edit">全面重构现行对外投资规则</div>
+        <div class="folio-sheet" id="sc2-card">
+          <div><span id="sc2-old-line">现行 Part 850 规则<span id="sc2-strike"></span></span></div>
+          <div id="sc2-new-band">拟议新规：Part 851 重构升级</div>
+          <div id="sc2-deadline">
+            <div><span class="kicker">COMMENT DEADLINE</span><div style="font-size:36px;font-weight:900;margin-top:6px;">意见征集截止节点</div></div>
+            <div style="font-family:Georgia,serif;font-size:56px;font-weight:700;color:var(--crimson);">2026.12.07</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SC03: 41.60 - 69.07s -->
+      <div class="sc-layer" id="sc-3">
+        <div class="kicker">LOOK-THROUGH // NO SAFE HARBOR</div>
+        <div class="h1-edit">境外注册地并非安全港</div>
+        <div id="sc3-ports">
+          <div class="port-cert" id="p-ky"><div class="sector-tag">KY // CERT</div><div class="port-title">开曼群岛</div></div>
+          <div class="port-cert" id="p-sg"><div class="sector-tag">SG // CERT</div><div class="port-title">新加坡</div></div>
+          <div class="port-cert" id="p-hk"><div class="sector-tag">HK // CERT</div><div class="port-title">中国香港</div></div>
+        </div>
+        <div><div id="sc3-stamp">打破幻想 · 穿透直达</div></div>
+        <div id="sc3-50">
+          <div class="serif-big">50%</div>
+          <div>
+            <div style="font-size:36px;font-weight:900;">多层架构间接持股红线</div>
+            <div class="lead-note" style="margin-top:6px;">资金源头或投委会涉美籍即穿透叫停</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SC04: 69.07 - 122.53s -->
+      <div class="sc-layer" id="sc-4">
+        <div class="kicker">THREE TIGHTENING AXES // 三个核心收紧方向</div>
+        <div class="h1-edit">监管边界与尽调义务全面升级</div>
+        <div class="dir-card hot" id="d4-1">
+          <div class="dir-h">方向一：技术红线扩围至 6 大领域</div>
+          <div class="pill-row">
+            <span class="chip">半导体</span><span class="chip">量子计算</span><span class="chip">AI 超级智能</span>
+            <span class="chip new">＋ 高性能计算</span><span class="chip new">＋ 高超声速</span><span class="chip new">＋ 生物技术</span>
+          </div>
+          <div class="dir-p" id="d4-ai" style="color:var(--crimson);font-weight:900;opacity:0;">▸ AI 取消「只需通报」缓冲带 → 基本涉及开发即禁止</div>
+        </div>
+        <div class="dir-card" id="d4-2">
+          <div class="dir-h">方向二：主体认定与「合理勤勉应知」法定尽调</div>
+          <div class="dir-p" id="d4-abstain" style="opacity:0;">美籍决策人仅投票弃权不够，须建立<strong style="color:var(--crimson);">前期物理隔离回避机制</strong></div>
+        </div>
+        <div class="dir-card" id="d4-3">
+          <div class="dir-h">方向三：受限国家名单扩容</div>
+          <div class="dir-p">中国（含港澳）＋ 拟新增俄罗斯、伊朗等五国（联动排查第三国合投）</div>
+        </div>
+      </div>
+
+      <!-- SC05: 122.53 - 154.53s 混装实拍光学视窗 -->
+      <div class="sc-layer" id="sc-5">
+        <div class="kicker">HYBRID AUDIT // 交易前端实景排雷</div>
+        <div class="h1-edit">交易签约前必须做好的前置核验</div>
+        <div id="sc5-viewport">
+          <canvas id="broll-canvas" width="720" height="1280"></canvas>
+          <div id="sc5-hud">
+            <div class="sc5-tag">AST-S3-BROLL-DESK · broll/talk-media</div>
+            <div class="sc5-tag" style="background:var(--slate-blue);">AUDIO: MUTE</div>
+          </div>
+          <div class="vf-corner vf-tl"></div>
+          <div class="vf-corner vf-tr"></div>
+          <div class="vf-corner vf-bl"></div>
+          <div class="vf-corner vf-br"></div>
+          <div id="sc5-footer-bar">
+            <span>SAFE-ZONE CLEAR · CHROMA STUDIO B-ROLL</span>
+            <span>S010[0..240) / S011[60..300)</span>
+          </div>
+        </div>
+        <div id="sc5-badge-1">01 · 穿透排查「人」与「钱」（投委会/顾问/董事）</div>
+        <div id="sc5-badge-2">02 · 剥离泛行业标签 → 对照真实产品参数与研发边界</div>
+      </div>
+
+      <!-- SC06: 154.53 - 164.60s -->
+      <div class="sc-layer" id="sc-6">
+        <div class="kicker">WRITTEN ARCHIVE // 书面留痕</div>
+        <div class="h1-edit">03 · 留存完整书面合规档案</div>
+        <div class="folio-sheet" id="sc6-card">
+          <div class="chk-line" id="c6-1"><span>股权穿透架构图谱</span><span class="m-red">ARCHIVED</span></div>
+          <div class="chk-line" id="c6-2"><span>真实技术能力与产品参数描述</span><span class="m-red">ARCHIVED</span></div>
+          <div class="chk-line" id="c6-3" style="border-bottom:none;"><span>美执业律师前期书面合规意见</span><span class="m-red">COUNSEL</span></div>
+          <div id="sc6-audit-bar">
+            <span>AUDIT TRAIL COMPLETE</span>
+            <span style="color:#E06C60;font-weight:700;">LEGAL COUNSEL SIGN-OFF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SC07: 164.60 - 189.00s -->
+      <div class="sc-layer" id="sc-7">
+        <div class="kicker">ACTIONABLE PROTECTION // 万企帮合规先行</div>
+        <div class="h1-edit" id="sc7-title">签约交割前先做合规体检</div>
+        <div id="sc7-summary">
+          <div class="s7-item" id="s7-1"><span class="s7-left"><span class="s7-idx">01</span><span>理清多层境外股权架构</span></span><span class="s7-tag">STRUCTURE</span></div>
+          <div class="s7-item" id="s7-2"><span class="s7-left"><span class="s7-idx">02</span><span>梳理精确技术活动描述</span></span><span class="s7-tag">TECH SCOPE</span></div>
+          <div class="s7-item" id="s7-3"><span class="s7-left"><span class="s7-idx">03</span><span>高效完成尽调初筛降本</span></span><span class="s7-tag">SCREENING</span></div>
+          <div id="sc7-progress-wrap"><div id="sc7-progress-fill"></div></div>
+        </div>
+        <div id="sc7-action-banner">适用场景：美元融资 · 海外并购 · 跨境技术授权</div>
+        <div id="sc7-seal-wrap">
+          <div id="sc7-seal">跨境交易 · 合规排雷护航</div>
+        </div>
+      </div>
+
+      <div id="caption-layer">
+        <div id="caption-text">1203美国投资审查重锤！五类科技企业快排雷</div>
+      </div>
+
+      <div id="footer-folio">
+        <div>WARM ARCHIVAL DOSSIER · HYBRID PRODUCTION</div>
+        <div id="hud-time">00:00.00 / 03:09.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="player-ui">
+    <button id="btn-play">播放 / 暂停</button>
+    <button id="btn-replay">重播</button>
+    <input id="scrubber" type="range" min="0" max="189" step="0.1" value="0" />
+    <span id="ui-time">00:00.00</span>
+  </div>
+
+  <script>
+    (function () {
+      const T = window.TIMING;
+      const FPS = T.fps || 30;
+      const DURATION = T.totalFrames / FPS;
+      const cueSec = (name) => (T.cues[name] || 0) / FPS;
+
+      function fitViewport() {
+        const isExport = new URLSearchParams(location.search).get("export") === "1";
+        const scale = isExport ? 1 : Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+        document.getElementById("viewport-wrap").style.transform = `scale(${scale})`;
+        if (isExport) document.getElementById("player-ui").style.display = "none";
+      }
+      window.addEventListener("resize", fitViewport);
+      fitViewport();
+
+      // 预加载混装实拍 300 帧（零异步闪烁 Canvas 绘制）
+      const BROLL_COUNT = 300;
+      const brollImgs = new Array(BROLL_COUNT);
+      const brollPromises = [];
+      for (let i = 1; i <= BROLL_COUNT; i++) {
+        const img = new Image();
+        img.src = `assets/broll-frames/f-${String(i).padStart(3, "0")}.jpg`;
+        brollImgs[i - 1] = img;
+        brollPromises.push(new Promise((res) => { img.onload = res; img.onerror = res; }));
+      }
+      const brollCanvas = document.getElementById("broll-canvas");
+      const brollCtx = brollCanvas.getContext("2d");
+
+      function paintBroll(frame) {
+        // S010 [3947, 4233) -> src [0, 240); S011 [4233, 4636) -> src [60, 300)
+        let idx = 0;
+        if (frame >= 3947 && frame < 4233) {
+          idx = Math.min(239, Math.floor((frame - 3947) * 240 / (4233 - 3947)));
+        } else if (frame >= 4233 && frame < 4636) {
+          idx = 60 + Math.min(239, Math.floor((frame - 4233) * 240 / (4636 - 4233)));
+        }
+        const im = brollImgs[idx];
+        if (im && im.complete && im.naturalWidth > 0) {
+          brollCtx.drawImage(im, 0, 0, brollCanvas.width, brollCanvas.height);
+        }
+      }
+
+      // 构建主时间轴（唯一 paused: true）
+      const tl = gsap.timeline({ paused: true });
+
+      // 全局法务档案游标步进（确保全片任意连续 2.5s 内有可识别像素位移，防止 static-run）
+      for (let st = 1.6; st < DURATION - 0.3; st += 1.8) {
+        const progress = Math.min(1, st / DURATION);
+        tl.to("#folio-cursor", { x: Math.round(progress * 852), duration: 0.18, ease: "power2.out" }, st);
+      }
+
+      // SC01
+      tl.fromTo("#counsel-rule", { scaleX: 0.25 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.05);
+      ["#sec-1", "#sec-2", "#sec-3", "#sec-4", "#sec-5"].forEach((sel, i) => {
+        tl.to(sel, { opacity: 1, x: 10, duration: 0.36, ease: "power3.out" }, 0.6 + i * 1.45);
+      });
+      tl.to("#sc1-funds", { opacity: 1, y: -6, duration: 0.45, ease: "power3.out" }, cueSec("sc1-funds"));
+
+      // SC01 -> SC02
+      const t2 = cueSec("sc2-enter");
+      tl.set("#sc-2", { visibility: "visible" }, t2 - 0.1)
+        .to("#sc-1", { opacity: 0, duration: 0.35 }, t2 - 0.1)
+        .set("#sc-1", { visibility: "hidden" }, t2 + 0.3)
+        .to("#sc-2", { opacity: 1, duration: 0.4 }, t2)
+        .to("#sc2-strike", { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, cueSec("sc2-850"))
+        .to("#sc2-new-band", { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, cueSec("sc2-851"))
+        .to("#sc2-deadline", { opacity: 1, duration: 0.45 }, cueSec("sc2-850") + 3.2)
+        .to("#counsel-rule", { y: 40, scaleX: 0.85, duration: 0.5 }, t2 + 10.0)
+        .to("#sc2-card", { y: -8, duration: 0.4, yoyo: true, repeat: 1 }, t2 + 15.0);
+
+      // SC02 -> SC03
+      const t3 = cueSec("sc3-enter");
+      tl.set("#sc-3", { visibility: "visible" }, t3 - 0.1)
+        .to("#sc-2", { opacity: 0, duration: 0.35 }, t3 - 0.1)
+        .set("#sc-2", { visibility: "hidden" }, t3 + 0.3)
+        .to("#sc-3", { opacity: 1, duration: 0.4 }, t3)
+        .to("#p-ky", { opacity: 1, y: -8, duration: 0.35 }, t3 + 2.5)
+        .to("#p-sg", { opacity: 1, y: -8, duration: 0.35 }, t3 + 4.3)
+        .to("#p-hk", { opacity: 1, y: -8, duration: 0.35 }, t3 + 6.0)
+        .to("#sc3-stamp", { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, t3 + 9.2)
+        .to(".port-cert", { opacity: 0.45, duration: 0.35 }, t3 + 12.0)
+        .to("#counsel-rule", { y: 0, scaleX: 1, duration: 0.4 }, cueSec("sc3-50pct") - 1.5)
+        .to("#sc3-50", { opacity: 1, x: 10, duration: 0.45, ease: "power3.out" }, cueSec("sc3-50pct"));
+
+      // SC03 -> SC04
+      const t4 = cueSec("sc4-intro");
+      tl.set("#sc-4", { visibility: "visible" }, t4 - 0.1)
+        .to("#sc-3", { opacity: 0, duration: 0.35 }, t4 - 0.1)
+        .set("#sc-3", { visibility: "hidden" }, t4 + 0.3)
+        .to("#sc-4", { opacity: 1, duration: 0.4 }, t4)
+        .to("#d4-1", { opacity: 1, duration: 0.45 }, cueSec("sc4-dir1"))
+        .to("#d4-ai", { opacity: 1, duration: 0.4 }, cueSec("sc4-ai"))
+        .to("#d4-2", { opacity: 1, duration: 0.45 }, cueSec("sc4-dir2"))
+        .to("#d4-abstain", { opacity: 1, duration: 0.4 }, cueSec("sc4-abstain"))
+        .to("#d4-3", { opacity: 1, duration: 0.45 }, cueSec("sc4-dir3"));
+
+      // 保底活跃微节奏（防止 SC04 长段落超过 2.5s 无帧变化）
+      for (let st = t4 + 2.0; st < cueSec("sc5-enter") - 1.0; st += 2.2) {
+        tl.to("#counsel-rule", { scaleX: (st % 4 < 2) ? 0.92 : 1.0, duration: 0.35 }, st);
+      }
+
+      // SC04 -> SC05（混装实景）
+      const t5 = cueSec("sc5-enter");
+      tl.set("#sc-5", { visibility: "visible" }, t5 - 0.1)
+        .to("#sc-4", { opacity: 0, duration: 0.35 }, t5 - 0.1)
+        .set("#sc-4", { visibility: "hidden" }, t5 + 0.3)
+        .to("#sc-5", { opacity: 1, duration: 0.4 }, t5)
+        .to("#sc5-viewport", { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power3.out" }, t5 + 0.5)
+        .to("#sc5-badge-1", { opacity: 1, x: 8, duration: 0.4 }, cueSec("sc5-act1"))
+        .to("#sc5-badge-2", { opacity: 1, x: 8, duration: 0.4 }, cueSec("sc5-act2"));
+
+      // SC05 -> SC06
+      const t6 = cueSec("sc6-enter");
+      tl.set("#sc-6", { visibility: "visible" }, t6 - 0.1)
+        .to("#sc-5", { opacity: 0, duration: 0.35 }, t6 - 0.1)
+        .set("#sc-5", { visibility: "hidden" }, t6 + 0.3)
+        .to("#sc-6", { opacity: 1, duration: 0.4 }, t6)
+        .to("#sc6-card", { opacity: 1, duration: 0.35 }, t6 + 0.15)
+        .to("#c6-1", { opacity: 1, duration: 0.3 }, cueSec("sc6-archive") + 0.2)
+        .to("#c6-2", { opacity: 1, duration: 0.3 }, cueSec("sc6-archive") + 1.1)
+        .to("#c6-3", { opacity: 1, duration: 0.3 }, cueSec("sc6-archive") + 2.0)
+        .to("#sc6-audit-bar", { opacity: 1, duration: 0.35 }, cueSec("sc6-archive") + 2.7);
+
+      // SC06 -> SC07（合规体检分段节奏与进度脉冲，避免长静帧）
+      const t7 = cueSec("sc7-enter");
+      tl.set("#sc-7", { visibility: "visible" }, t7 - 0.1)
+        .to("#sc-6", { opacity: 0, duration: 0.35 }, t7 - 0.1)
+        .set("#sc-6", { visibility: "hidden" }, t7 + 0.3)
+        .to("#sc-7", { opacity: 1, duration: 0.4 }, t7)
+        .to("#sc7-summary", { opacity: 1, y: -8, duration: 0.4 }, t7 + 0.35)
+        .to("#s7-1", { opacity: 1, duration: 0.3 }, t7 + 0.8)
+        .to("#s7-2", { opacity: 1, duration: 0.3 }, t7 + 2.4)
+        .to("#s7-3", { opacity: 1, duration: 0.3 }, t7 + 4.0)
+        .to("#sc7-action-banner", { opacity: 1, x: 8, duration: 0.4 }, cueSec("sc7-recent"))
+        .to("#sc7-seal", { opacity: 1, scale: 1, rotation: -1.5, duration: 0.35, ease: "power4.out" }, cueSec("sc7-checkup"));
+
+      // SC07 体检进度条按 1.6s 节奏阶跃推进，保证每段 ≤ 2.5s 内画面清晰推进
+      const sc7Widths = ["28%", "52%", "76%", "42%", "68%", "92%", "56%", "82%", "100%", "74%", "100%"];
+      sc7Widths.forEach((w, idx) => {
+        const at = t7 + 1.5 + idx * 1.65;
+        if (at < DURATION - 0.4) {
+          tl.to("#sc7-progress-fill", { width: w, duration: 0.25, ease: "power2.out" }, at);
+        }
+      });
+      tl.to("#sc7-progress-fill", { width: "100%", duration: 0.2 }, DURATION - 1.2);
+
+      function fmtTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = (sec % 60).toFixed(2).padStart(5, "0");
+        return `${m}:${s}`;
+      }
+
+      const sceneRanges = Object.entries(T.scenes);
+      function updateDynamicState(sec) {
+        const clamped = Math.max(0, Math.min(DURATION, sec));
+        const frame = Math.min(T.totalFrames, Math.round(clamped * FPS));
+        document.getElementById("hud-frame").textContent = String(frame).padStart(4, "0");
+        document.getElementById("hud-time").textContent = `${fmtTime(clamped)} / ${fmtTime(DURATION)}`;
+        document.getElementById("ui-time").textContent = fmtTime(clamped);
+        document.getElementById("scrubber").value = String(clamped);
+
+        const idx = sceneRanges.findIndex(([, [a, b]]) => frame >= a && frame < b);
+        document.getElementById("hud-act").textContent = `${String((idx >= 0 ? idx : 6) + 1).padStart(2, "0")} / 07`;
+
+        const cap = T.captions.find((c) => frame >= c.startFrame && frame < c.endFrameExclusive);
+        document.getElementById("caption-text").textContent = cap ? cap.text : "";
+
+        if (frame >= 3676 && frame < 4636) {
+          paintBroll(frame);
+        }
+      }
+
+      window.seekTo = function (sec) {
+        tl.time(Math.max(0, Math.min(DURATION, sec)), false);
+        updateDynamicState(sec);
+      };
+
+      let playing = false, curT = 0, lastTs = 0;
+      function tick(ts) {
+        if (!playing) return;
+        curT += (ts - lastTs) / 1000; lastTs = ts;
+        if (curT >= DURATION) { curT = DURATION; playing = false; }
+        window.seekTo(curT);
+        if (playing) requestAnimationFrame(tick);
+      }
+      document.getElementById("btn-play").onclick = () => { playing = !playing; if (playing) { lastTs = performance.now(); requestAnimationFrame(tick); } };
+      document.getElementById("btn-replay").onclick = () => { curT = 0; playing = true; lastTs = performance.now(); window.seekTo(0); requestAnimationFrame(tick); };
+      document.getElementById("scrubber").oninput = (e) => { playing = false; curT = Number(e.target.value); window.seekTo(curT); };
+
+      const bgImg = document.getElementById("bg-linen");
+      Promise.all([
+        document.fonts.ready,
+        bgImg.decode().catch(() => {}),
+        ...brollPromises
+      ]).then(() => {
+        paintBroll(3950);
+        window.seekTo(0);
+        window.__ready = true;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "projectId": "PROJECT-S3-FULL-OISP",
+  "title": "1203 美国对外投资安全审查全稿深度解析",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-06",
+  "engine": "html-director",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4",
+    "exportFormat": "jpeg"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "ac6c014f239fafc41f50ac03dd324ea3c3aa3932a7f9b7a8b6e107d1c555d8cd",
+      "compositionFingerprint": "sha256:173c32683ac51cc8300f61e861e5c5af53ca1383f4c00fbd7a0d6aa0955a3d06",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v001.mp4 --width 1080 --height 1920 --fps 30 --duration 189.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 248.68,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "S3-T6 1203 全稿混装长片初版",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "e14bb176a06eeeb0d55434146976cecf6c0b02ca570fff0dc88ad2d513f57687",
+      "compositionFingerprint": "sha256:4552fd73e6fa5208164156aefce458ffd8f493b19826a00b1bcc71f02c18e408",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v002.mp4 --width 1080 --height 1920 --fps 30 --duration 189.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 244.1,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "强化终幕合规体检清单排版与朱印章视觉重心",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "checksExpect": {
+    "captionBand": [
+      0.78,
+      0.9
+    ],
+    "bgLuma": 238
+  },
+  "audio": {
+    "voice": "inputs/voice-tts.wav",
+    "mix": "assets/audio/mix.wav",
+    "kind": "tts-preview",
+    "formal": false
+  },
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-06T16:35:55",
+      "runId": "RUN-20261206-163555-6385"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T16:41:40",
+      "runId": "RUN-20261206-164140-1fe0"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T16:41:40",
+      "runId": "RUN-20261206-164140-a70d"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T16:41:40",
+      "runId": "RUN-20261206-164140-973c"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T16:45:54",
+      "runId": "RUN-20261206-164554-d962"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T16:46:20",
+      "runId": "RUN-20261206-164620-50ba"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-06T16:47:44",
+      "runId": "RUN-20261206-164744-222a",
+      "note": "强化终幕合规体检清单排版与朱印章视觉重心"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-06T16:47:44",
+      "runId": "RUN-20261206-164744-476c"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-06T16:47:44",
+      "runId": "RUN-20261206-164744-3670"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-06T16:47:44",
+      "runId": "RUN-20261206-164744-533f"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-06T16:51:48",
+      "runId": "RUN-20261206-165148-b167"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-06T16:52:15",
+      "runId": "RUN-20261206-165215-c3d6"
+    }
+  ]
+}

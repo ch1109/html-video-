@@ -39,7 +39,7 @@ def _rects_overlap(a: list[float], b: list[float]) -> bool:
         return False
     ax0, ay0, ax1, ay1 = a[0], a[1], a[0] + a[2], a[1] + a[3]
     bx0, by0, bx1, by1 = b[0], b[1], b[0] + b[2], b[1] + b[3]
-    return max(ax0, bx0) < min(ax1, bx1) and max(ay0, by0) < min(by1, by1)
+    return max(ax0, bx0) < min(ax1, bx1) and max(ay0, by0) < min(ay1, by1)
 
 
 def validate_source_mappings(

@@ -1,0 +1,641 @@
+{
+  "fps": 30,
+  "timingDriver": "speech",
+  "audioOffsetFrames": 0,
+  "endHold": {
+    "frames": 20,
+    "reason": "朱印章合规体检收束落版"
+  },
+  "captionWords": [
+    "1203",
+    "Part",
+    "851",
+    "850",
+    "OISP",
+    "万企帮"
+  ],
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "序幕 · 五类科技企业合规预警",
+      "intensity": "high",
+      "sfxCues": [
+        {
+          "cue": "hook-1203",
+          "gainDb": -10,
+          "sound": "SFX-hit"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 111,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "hook-1203",
+              "frame": 2,
+              "anchor": {
+                "token": 0,
+                "edge": "start",
+                "text": "1203"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc1-title",
+                  "minSec": 1.5,
+                  "untilFrame": 111
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shotId": "S002",
+          "startFrame": 111,
+          "endFrameExclusive": 594,
+          "startAnchor": {
+            "token": 18,
+            "edge": "start",
+            "text": "如"
+          },
+          "displayMode": "talk-text",
+          "cues": [
+            {
+              "name": "sc1-sectors",
+              "frame": 360,
+              "anchor": {
+                "token": 64,
+                "edge": "start",
+                "text": "技"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc1-grid",
+                  "minSec": 2.0,
+                  "untilFrame": 594
+                }
+              ]
+            },
+            {
+              "name": "sc1-funds",
+              "frame": 498,
+              "anchor": {
+                "token": 92,
+                "edge": "start",
+                "text": "跨"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "一幕 · Part 850→851 规则重构",
+      "intensity": "medium",
+      "sfxCues": [
+        {
+          "cue": "sc2-enter",
+          "gainDb": -11,
+          "sound": "SFX-whip"
+        },
+        {
+          "cue": "sc2-851",
+          "gainDb": -12,
+          "sound": "SFX-reveal"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 594,
+          "endFrameExclusive": 1248,
+          "startAnchor": {
+            "token": 110,
+            "edge": "start",
+            "text": "近"
+          },
+          "displayMode": "evidence",
+          "cues": [
+            {
+              "name": "sc2-enter",
+              "frame": 594,
+              "anchor": {
+                "token": 110,
+                "edge": "start",
+                "text": "近"
+              }
+            },
+            {
+              "name": "sc2-851",
+              "frame": 787,
+              "anchor": {
+                "token": 142,
+                "edge": "start",
+                "text": "851"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc2-card",
+                  "minSec": 2.0,
+                  "untilFrame": 1248
+                }
+              ]
+            },
+            {
+              "name": "sc2-850",
+              "frame": 845,
+              "anchor": {
+                "token": 152,
+                "edge": "start",
+                "text": "850"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "title": "二幕 · 安全港幻灭与 50% 穿透",
+      "intensity": "high",
+      "sfxCues": [
+        {
+          "cue": "sc3-enter",
+          "gainDb": -11,
+          "sound": "SFX-whip"
+        },
+        {
+          "cue": "sc3-50pct",
+          "gainDb": -9,
+          "sound": "SFX-hit"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S004",
+          "startFrame": 1248,
+          "endFrameExclusive": 1899,
+          "startAnchor": {
+            "token": 224,
+            "edge": "start",
+            "text": "很"
+          },
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "sc3-enter",
+              "frame": 1248,
+              "anchor": {
+                "token": 224,
+                "edge": "start",
+                "text": "很"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc3-ports",
+                  "minSec": 2.0,
+                  "untilFrame": 1899
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shotId": "S005",
+          "startFrame": 1899,
+          "endFrameExclusive": 2072,
+          "startAnchor": {
+            "token": 349,
+            "edge": "start",
+            "text": "50"
+          },
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "sc3-50pct",
+              "frame": 1899,
+              "anchor": {
+                "token": 349,
+                "edge": "start",
+                "text": "50"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc3-50",
+                  "minSec": 2.0,
+                  "untilFrame": 2072
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC04",
+      "title": "三幕 · 三个核心收紧方向（AT-05）",
+      "intensity": "high",
+      "sfxCues": [
+        {
+          "cue": "sc4-dir1",
+          "gainDb": -11,
+          "sound": "SFX-draw"
+        },
+        {
+          "cue": "sc4-dir2",
+          "gainDb": -12,
+          "sound": "SFX-reveal"
+        },
+        {
+          "cue": "sc4-dir3",
+          "gainDb": -12,
+          "sound": "SFX-reveal"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S006",
+          "startFrame": 2072,
+          "endFrameExclusive": 2749,
+          "startAnchor": {
+            "token": 379,
+            "edge": "start",
+            "text": "具"
+          },
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "sc4-intro",
+              "frame": 2072,
+              "anchor": {
+                "token": 379,
+                "edge": "start",
+                "text": "具"
+              }
+            },
+            {
+              "name": "sc4-dir1",
+              "frame": 2194,
+              "anchor": {
+                "token": 402,
+                "edge": "start",
+                "text": "第"
+              },
+              "contact": "dense"
+            },
+            {
+              "name": "sc4-ai",
+              "frame": 2582,
+              "anchor": {
+                "token": 473,
+                "edge": "start",
+                "text": "超"
+              }
+            }
+          ]
+        },
+        {
+          "shotId": "S007",
+          "startFrame": 2749,
+          "endFrameExclusive": 3381,
+          "startAnchor": {
+            "token": 505,
+            "edge": "start",
+            "text": "第"
+          },
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "sc4-dir2",
+              "frame": 2749,
+              "anchor": {
+                "token": 505,
+                "edge": "start",
+                "text": "第"
+              }
+            },
+            {
+              "name": "sc4-know",
+              "frame": 2945,
+              "anchor": {
+                "token": 541,
+                "edge": "start",
+                "text": "知"
+              }
+            },
+            {
+              "name": "sc4-abstain",
+              "frame": 3143,
+              "anchor": {
+                "token": 580,
+                "edge": "start",
+                "text": "如"
+              }
+            }
+          ]
+        },
+        {
+          "shotId": "S008",
+          "startFrame": 3381,
+          "endFrameExclusive": 3676,
+          "startAnchor": {
+            "token": 627,
+            "edge": "start",
+            "text": "第"
+          },
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "sc4-dir3",
+              "frame": 3381,
+              "anchor": {
+                "token": 627,
+                "edge": "start",
+                "text": "第"
+              }
+            },
+            {
+              "name": "sc4-5nations",
+              "frame": 3561,
+              "anchor": {
+                "token": 659,
+                "edge": "start",
+                "text": "五"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC05",
+      "title": "四幕 · 交易前端混装审计实景",
+      "intensity": "high",
+      "sourceMapping": [
+        {
+          "assetId": "AST-S3-BROLL-DESK",
+          "sourceStartFrame": 0,
+          "sourceEndFrameExclusive": 300,
+          "sourceFps": 30
+        }
+      ],
+      "sfxCues": [
+        {
+          "cue": "sc5-enter",
+          "gainDb": -11,
+          "sound": "SFX-whip"
+        },
+        {
+          "cue": "sc5-act2",
+          "gainDb": -12,
+          "sound": "SFX-reveal"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S009",
+          "startFrame": 3676,
+          "endFrameExclusive": 3947,
+          "startAnchor": {
+            "token": 682,
+            "edge": "start",
+            "text": "面"
+          },
+          "displayMode": "talk-text",
+          "cues": [
+            {
+              "name": "sc5-enter",
+              "frame": 3676,
+              "anchor": {
+                "token": 682,
+                "edge": "start",
+                "text": "面"
+              }
+            },
+            {
+              "name": "sc5-lead",
+              "frame": 3833,
+              "anchor": {
+                "token": 712,
+                "edge": "start",
+                "text": "现"
+              }
+            }
+          ]
+        },
+        {
+          "shotId": "S010",
+          "startFrame": 3947,
+          "endFrameExclusive": 4233,
+          "startAnchor": {
+            "token": 732,
+            "edge": "start",
+            "text": "第"
+          },
+          "displayMode": "broll",
+          "overlayBox": [
+            0.07,
+            0.73,
+            0.86,
+            0.06
+          ],
+          "assetEdits": [
+            {
+              "assetId": "AST-S3-BROLL-DESK",
+              "sourceStartFrame": 0,
+              "sourceEndFrameExclusive": 240,
+              "audio": "mute"
+            }
+          ],
+          "cues": [
+            {
+              "name": "sc5-act1",
+              "frame": 3947,
+              "anchor": {
+                "token": 732,
+                "edge": "start",
+                "text": "第"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc5-badge-1",
+                  "minSec": 2.0,
+                  "untilFrame": 4233
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shotId": "S011",
+          "startFrame": 4233,
+          "endFrameExclusive": 4636,
+          "startAnchor": {
+            "token": 784,
+            "edge": "start",
+            "text": "第"
+          },
+          "displayMode": "talk-media",
+          "overlayBox": [
+            0.07,
+            0.73,
+            0.86,
+            0.06
+          ],
+          "assetEdits": [
+            {
+              "assetId": "AST-S3-BROLL-DESK",
+              "sourceStartFrame": 60,
+              "sourceEndFrameExclusive": 300,
+              "audio": "mute"
+            }
+          ],
+          "cues": [
+            {
+              "name": "sc5-act2",
+              "frame": 4233,
+              "anchor": {
+                "token": 784,
+                "edge": "start",
+                "text": "第"
+              }
+            },
+            {
+              "name": "sc5-params",
+              "frame": 4566,
+              "anchor": {
+                "token": 845,
+                "edge": "start",
+                "text": "技"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC06",
+      "title": "五幕 · 留存书面合规档案",
+      "intensity": "medium",
+      "sfxCues": [
+        {
+          "cue": "sc6-enter",
+          "gainDb": -12,
+          "sound": "SFX-draw"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S012",
+          "startFrame": 4636,
+          "endFrameExclusive": 4938,
+          "startAnchor": {
+            "token": 860,
+            "edge": "start",
+            "text": "第"
+          },
+          "displayMode": "evidence",
+          "cues": [
+            {
+              "name": "sc6-enter",
+              "frame": 4636,
+              "anchor": {
+                "token": 860,
+                "edge": "start",
+                "text": "第"
+              }
+            },
+            {
+              "name": "sc6-archive",
+              "frame": 4679,
+              "anchor": {
+                "token": 866,
+                "edge": "start",
+                "text": "合"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc6-card",
+                  "minSec": 2.0,
+                  "untilFrame": 4938
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC07",
+      "title": "尾幕 · 万企帮合规体检收束",
+      "intensity": "medium",
+      "sfxCues": [
+        {
+          "cue": "sc7-checkup",
+          "gainDb": -10,
+          "sound": "SFX-hit"
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S013",
+          "startFrame": 4938,
+          "endFrameExclusive": 5670,
+          "startAnchor": {
+            "token": 917,
+            "edge": "start",
+            "text": "跨"
+          },
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "sc7-enter",
+              "frame": 4938,
+              "anchor": {
+                "token": 917,
+                "edge": "start",
+                "text": "跨"
+              }
+            },
+            {
+              "name": "sc7-recent",
+              "frame": 5318,
+              "anchor": {
+                "token": 986,
+                "edge": "start",
+                "text": "如"
+              }
+            },
+            {
+              "name": "sc7-checkup",
+              "frame": 5527,
+              "anchor": {
+                "token": 1023,
+                "edge": "start",
+                "text": "合"
+              },
+              "verify": [
+                {
+                  "kind": "holdsFor",
+                  "selector": "#sc7-seal",
+                  "minSec": 2.0,
+                  "untilFrame": 5670
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
