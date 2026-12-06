@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暗房审片台：三地税制与实质成本账本（M1 短片）</title>
+  <style>
+    @font-face {
+      font-family: "StudioSans";
+      src: url("assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "StudioSans";
+      src: url("assets/fonts/NotoSansSC-Black.otf") format("opentype");
+      font-weight: 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-obsidian: #0A0D12;
+      --ivory: #EFE9DC;
+      --ivory-soft: #B8B0A2;
+      --crimson: #DF3628;
+      --brass: #C8A86B;
+      --font-sans: "StudioSans", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-serif: "Georgia", "Iowan Old Style", "StudioSans", serif;
+      --font-mono: "SFNSMono", "Menlo", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #05070A; color: var(--ivory);
+      font-family: var(--font-sans); overflow: hidden; user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #11161F 0%, #05070A 80%);
+    }
+    #stage-scaler {
+      position: relative; width: 1080px; height: 1920px; transform-origin: center center;
+      box-shadow: 0 40px 140px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 248, 236, 0.06);
+      overflow: hidden; background: var(--bg-obsidian);
+    }
+    body.export-mode #viewport { background: var(--bg-obsidian); }
+    body.export-mode #stage-scaler { box-shadow: none; }
+
+    #camera-rig { position: absolute; inset: 0; transform-origin: 50% 48%; will-change: transform; }
+    #bg-table {
+      position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+      object-fit: cover; opacity: 0.94; pointer-events: none;
+    }
+
+    #lighttable-reticle {
+      position: absolute; inset: 44px; border: 1px solid rgba(200, 168, 107, 0.14);
+      pointer-events: none; z-index: 4;
+    }
+    .reticle-corner { position: absolute; width: 24px; height: 24px; border-color: rgba(200, 168, 107, 0.45); border-style: solid; }
+    .rc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .rc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .rc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .rc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    #hud-top {
+      position: absolute; top: 66px; left: 76px; right: 76px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.18em;
+      color: rgba(200, 168, 107, 0.72); z-index: 40; pointer-events: none;
+    }
+    .hud-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--crimson); margin-right: 12px; box-shadow: 0 0 12px var(--crimson); vertical-align: middle;
+    }
+    .act { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+    .prop-fade {
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, rgba(0,0,0,0.65) 68%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, rgba(0,0,0,0.65) 68%, transparent 96%);
+    }
+
+    /* 记忆点核心：朱红光学校准基准线（横向贯穿） */
+    #crimson-ruler-layer { position: absolute; inset: 0; z-index: 32; pointer-events: none; }
+    #crimson-ruler {
+      position: absolute; left: 76px; right: 76px; top: 760px; height: 3px;
+      background: linear-gradient(90deg, rgba(223,54,40,0) 0%, #FF5848 16%, #DF3628 50%, #FF5848 84%, rgba(223,54,40,0) 100%);
+      box-shadow: 0 0 24px 3px rgba(223, 54, 40, 0.7), 0 0 60px 10px rgba(223, 54, 40, 0.25);
+      transform-origin: center center; opacity: 0;
+    }
+    #crimson-ruler-2 {
+      position: absolute; left: 76px; right: 76px; top: 1120px; height: 2px;
+      background: linear-gradient(90deg, rgba(223,54,40,0) 0%, #FF5848 20%, #DF3628 80%, rgba(223,54,40,0) 100%);
+      box-shadow: 0 0 20px rgba(223, 54, 40, 0.6);
+      opacity: 0;
+    }
+
+    /* ============================================================
+       序幕：天平失衡 (0.00s - 7.90s)
+       ============================================================ */
+    #scale-wrap {
+      position: absolute; left: 50%; top: 740px; width: 920px; height: 920px;
+      margin-left: -460px; margin-top: -460px;
+    }
+    #prop-scale { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; filter: contrast(1.06) brightness(0.95); }
+    #act-0-header { position: absolute; left: 84px; top: 190px; z-index: 15; }
+    #act-0-kicker { font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.22em; color: var(--brass); margin-bottom: 12px; opacity: 0; }
+    #act-0-title-mask { overflow: hidden; padding-bottom: 6px; }
+    #act-0-title { font-size: 98px; font-weight: 900; line-height: 1.06; color: var(--ivory); text-shadow: 0 18px 50px rgba(0,0,0,0.85); transform: translateY(130px); }
+    #act-0-sub { margin-top: 14px; font-size: 32px; color: var(--ivory-soft); letter-spacing: 0.05em; opacity: 0; }
+
+    #three-hubs-bar {
+      position: absolute; left: 84px; right: 84px; top: 1140px;
+      display: flex; justify-content: space-between; gap: 22px; z-index: 20;
+    }
+    .hub-tag-card {
+      flex: 1; padding: 20px 22px; background: rgba(16, 20, 28, 0.86);
+      border-top: 2px solid var(--brass); border-left: 1px solid rgba(200,168,107,0.18);
+      border-right: 1px solid rgba(200,168,107,0.18); border-bottom: 1px solid rgba(200,168,107,0.18);
+      backdrop-filter: blur(12px); opacity: 0;
+    }
+    .htc-code { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.16em; color: var(--brass); }
+    .htc-name { font-size: 34px; font-weight: 900; color: var(--ivory); margin-top: 6px; }
+
+    /* ============================================================
+       第一至三幕：三地磨砂玻璃税率刻度对比柱 (7.95s - 32.05s)
+       ============================================================ */
+    #weights-bg {
+      position: absolute; left: 50%; top: 1090px; width: 920px; height: 920px;
+      margin-left: -460px; margin-top: -460px; object-fit: cover;
+      opacity: 0; filter: brightness(0.45) contrast(1.08);
+    }
+    #compare-header {
+      position: absolute; left: 76px; right: 76px; top: 156px;
+      display: flex; justify-content: space-between; align-items: flex-end; opacity: 0;
+    }
+    .act-eyebrow { font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.2em; color: var(--brass); }
+    .act-heading { font-size: 54px; font-weight: 900; color: var(--ivory); margin-top: 8px; }
+    #compare-note { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.14em; color: var(--ivory-soft); text-align: right; white-space: nowrap; }
+
+    /* 柱状对比区：基准线 y = 1130px，最大高度对应 20% = 640px（1% = 32px） */
+    #chart-arena {
+      position: absolute; left: 84px; right: 84px; top: 380px; height: 920px;
+    }
+    .col-slot {
+      position: absolute; bottom: 170px; width: 256px; display: flex; flex-direction: column; align-items: center;
+    }
+    #col-hk { left: 16px; }
+    #col-sg { left: 328px; }
+    #col-dxb { left: 640px; }
+
+    /* 柱体内部堆叠容器 */
+    .bar-stack {
+      width: 210px; position: relative; display: flex; flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .glass-bar-seg {
+      width: 100%; height: 0px; overflow: hidden; position: relative; opacity: 0;
+      background: linear-gradient(155deg, rgba(235, 240, 250, 0.14) 0%, rgba(160, 175, 198, 0.05) 100%);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 248, 236, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .seg-brass {
+      background: linear-gradient(155deg, rgba(200, 168, 107, 0.28) 0%, rgba(120, 96, 52, 0.14) 100%);
+      border-color: rgba(200, 168, 107, 0.55);
+    }
+    .seg-crimson {
+      background: linear-gradient(155deg, rgba(223, 54, 40, 0.24) 0%, rgba(140, 24, 18, 0.12) 100%);
+      border-color: rgba(223, 54, 40, 0.62);
+    }
+    .seg-exempt {
+      background: linear-gradient(180deg, rgba(200, 168, 107, 0.34) 0%, rgba(200, 168, 107, 0.12) 100%);
+      border: 1.5px solid var(--brass);
+      box-shadow: 0 0 32px rgba(200, 168, 107, 0.32);
+    }
+    .bar-num { font-family: var(--font-serif); font-size: 46px; font-weight: 700; color: var(--ivory); white-space: nowrap; }
+    .bar-sub { font-size: 20px; color: var(--ivory-soft); margin-top: 2px; white-space: nowrap; }
+
+    /* 新加坡减免虚线区（柱顶内虚线框，留足下方空间给锁扣与 17% 数字） */
+    #sg-incentive-zone {
+      position: absolute; left: 10px; right: 10px; top: 10px; height: 138px;
+      border: 1.5px dashed rgba(200, 168, 107, 0.72); background: rgba(200, 168, 107, 0.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; opacity: 0;
+    }
+    #sg-incentive-zone span { font-size: 20px; font-weight: 900; color: var(--brass); line-height: 1.35; }
+
+    /* 柱顶悬浮批注与底轴铭牌 */
+    .bar-top-callout {
+      margin-bottom: 16px; padding: 10px 16px;
+      background: rgba(14, 18, 25, 0.9); border: 1px solid rgba(200, 168, 107, 0.45);
+      font-size: 22px; font-weight: 900; color: var(--ivory); white-space: nowrap; opacity: 0;
+    }
+    .col-base-label {
+      position: absolute; bottom: 44px; width: 256px; text-align: center; opacity: 0;
+    }
+    #base-hk { left: 16px; }
+    #base-sg { left: 328px; }
+    #base-dxb { left: 640px; }
+    .cbl-city { font-size: 38px; font-weight: 900; color: var(--ivory); }
+    .cbl-sub { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.12em; color: var(--brass); margin-top: 6px; white-space: nowrap; }
+
+    /* 迪拜 37.5 万起征线标记（置于迪拜柱内部底端，不压红轴线也不压「迪拜」） */
+    #dxb-threshold-tag {
+      position: absolute; left: 663px; bottom: 184px; width: 210px; text-align: center;
+      font-family: var(--font-mono); font-size: 18px; color: var(--brass);
+      background: rgba(14, 10, 11, 0.92); border-top: 1px solid rgba(200, 168, 107, 0.55);
+      padding: 6px 8px; white-space: nowrap; opacity: 0; z-index: 18;
+    }
+
+    /* 新加坡朱红物理锁扣：严丝合缝卡在新加坡柱正腰（width 244px，不碰香港与迪拜，不压虚线框与 17%） */
+    #sg-substance-lock {
+      position: absolute; left: 418px; top: 778px; width: 244px;
+      padding: 12px 14px; background: rgba(16, 10, 12, 0.95);
+      border: 2px solid var(--crimson); box-shadow: 0 0 36px rgba(223, 54, 40, 0.5);
+      backdrop-filter: blur(10px); text-align: center; z-index: 34; opacity: 0;
+    }
+    .ssl-kicker { font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.06em; color: #FF786B; white-space: nowrap; }
+    .ssl-main { font-size: 28px; font-weight: 900; color: var(--ivory); margin-top: 4px; white-space: nowrap; }
+
+    /* ============================================================
+       终幕：双账本精算 (32.13s - 42.50s)
+       ============================================================ */
+    #ledger-bg {
+      position: absolute; left: 50%; top: 760px; width: 960px; height: 960px;
+      margin-left: -480px; margin-top: -480px; object-fit: cover;
+      opacity: 0; filter: brightness(0.65) contrast(1.08);
+    }
+    #act-4-header { position: absolute; left: 84px; top: 190px; opacity: 0; z-index: 20; }
+    #ledger-cards {
+      position: absolute; left: 84px; right: 84px; top: 530px;
+      display: flex; flex-direction: column; gap: 36px; z-index: 22;
+    }
+    .ledger-panel {
+      padding: 36px 40px;
+      background: linear-gradient(155deg, rgba(22, 27, 36, 0.92), rgba(10, 13, 18, 0.95));
+      border-left: 4px solid var(--brass);
+      border-top: 1px solid rgba(200, 168, 107, 0.28);
+      border-right: 1px solid rgba(200, 168, 107, 0.14);
+      border-bottom: 1px solid rgba(200, 168, 107, 0.14);
+      backdrop-filter: blur(14px); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+    }
+    .ledger-panel.cost { border-left-color: var(--crimson); }
+    .lp-code { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.18em; color: var(--brass); }
+    .ledger-panel.cost .lp-code { color: #FF6B5E; }
+    .lp-title { font-size: 46px; font-weight: 900; color: var(--ivory); margin-top: 10px; }
+    .lp-desc { font-size: 25px; color: var(--ivory-soft); margin-top: 10px; line-height: 1.5; }
+
+    #finale-disclaimer {
+      position: absolute; left: 84px; right: 84px; top: 1185px;
+      text-align: center; z-index: 24; opacity: 0;
+    }
+    .fd-main { font-size: 42px; font-weight: 900; color: var(--ivory); letter-spacing: 0.08em; }
+    .fd-sub { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.14em; color: var(--brass); margin-top: 14px; }
+
+    /* 暗角、颗粒与电影字幕 */
+    #vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(5, 7, 10, 0.72) 100%); pointer-events: none; z-index: 45; }
+    #film-grain { position: absolute; inset: 0; opacity: 0.045; pointer-events: none; z-index: 46; mix-blend-mode: overlay; }
+    #subtitle-layer {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 460px;
+      background: linear-gradient(to top, rgba(5, 7, 10, 0.92) 0%, rgba(5, 7, 10, 0.55) 58%, transparent 100%);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 84px 235px; z-index: 50; pointer-events: none;
+    }
+    #subtitle-text {
+      font-size: 42px; font-weight: 400; line-height: 1.48; letter-spacing: 0.05em;
+      color: #F4EFE4; text-align: center; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95); max-width: 900px;
+    }
+    #subtitle-layer.hidden { opacity: 0; }
+
+    /* 播放器控制条 */
+    #player-ui {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      width: min(740px, calc(100vw - 32px)); padding: 12px 18px;
+      background: rgba(12, 16, 23, 0.86); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 248, 236, 0.14); border-radius: 12px;
+      display: flex; align-items: center; gap: 12px; z-index: 999;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65); transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #player-ui.ui-hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(20px); }
+    body.export-mode #player-ui, body.export-mode #ui-show-pill { display: none !important; }
+    .ctrl-btn {
+      background: rgba(255, 248, 236, 0.08); border: 1px solid rgba(255, 248, 236, 0.16);
+      color: var(--ivory); padding: 7px 13px; border-radius: 7px; font-family: var(--font-sans); font-size: 13px; cursor: pointer; white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: rgba(223, 54, 40, 0.25); border-color: rgba(223, 54, 40, 0.6); }
+    .ctrl-btn.active { background: rgba(223, 54, 40, 0.35); border-color: var(--crimson); }
+    #scrubber { flex: 1; accent-color: var(--crimson); cursor: pointer; }
+    #time-display { font-family: var(--font-mono); font-size: 12px; color: var(--ivory-soft); min-width: 112px; text-align: right; }
+    #ui-show-pill { position: fixed; right: 18px; bottom: 18px; z-index: 1000; display: none; }
+    body:not(.export-mode) #player-ui.ui-hidden + #ui-show-pill { display: block; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage-scaler">
+      <div id="camera-rig">
+        <img id="bg-table" src="assets/art/bg-lighttable.png" alt="" />
+        <div id="lighttable-reticle">
+          <div class="reticle-corner rc-tl"></div><div class="reticle-corner rc-tr"></div>
+          <div class="reticle-corner rc-bl"></div><div class="reticle-corner rc-br"></div>
+        </div>
+        <div id="hud-top">
+          <div><span class="hud-dot"></span>TAX LEDGER // M1</div>
+          <div id="hud-act-code">PROLOGUE · TAX ILLUSION</div>
+        </div>
+
+        <!-- 序幕：天平失衡 -->
+        <div id="act-0" class="act">
+          <div id="scale-wrap"><img id="prop-scale" class="prop-fade" src="assets/art/prop-brass-scale.png" alt="" /></div>
+          <div id="act-0-header">
+            <div id="act-0-kicker">CROSS-BORDER TAXATION // 01</div>
+            <div id="act-0-title-mask"><div id="act-0-title">税率迷局</div></div>
+            <div id="act-0-sub">光看表面税率数字，最容易踩坑</div>
+          </div>
+          <div id="three-hubs-bar">
+            <div id="hub-hk" class="hub-tag-card"><div class="htc-code">HUB 01 // HK</div><div class="htc-name">香港</div></div>
+            <div id="hub-sg" class="hub-tag-card"><div class="htc-code">HUB 02 // SG</div><div class="htc-name">新加坡</div></div>
+            <div id="hub-dxb" class="hub-tag-card"><div class="htc-code">HUB 03 // DXB</div><div class="htc-name">迪拜</div></div>
+          </div>
+        </div>
+
+        <!-- 第一至三幕：三地光学磨砂刻度柱 -->
+        <div id="act-compare" class="act">
+          <img id="weights-bg" class="prop-fade" src="assets/art/prop-metal-weights.png" alt="" />
+          <div id="compare-header">
+            <div>
+              <div class="act-eyebrow">THREE-HUB POLICY LEDGER</div>
+              <div class="act-heading">三地税制实算账本</div>
+            </div>
+            <div id="compare-note">PROFIT TAX // 0% – 17%</div>
+          </div>
+
+          <div id="chart-arena">
+            <!-- HK 香港：先 8.25% 底层，再 16.5% 上层 -->
+            <div id="col-hk" class="col-slot">
+              <div id="callout-hk" class="bar-top-callout">两级税制 · 简明</div>
+              <div class="bar-stack">
+                <div id="bar-hk-low" class="glass-bar-seg seg-brass">
+                  <div class="bar-num">8.25%</div>
+                  <div class="bar-sub">首 200 万港元</div>
+                </div>
+                <div id="bar-hk-high" class="glass-bar-seg">
+                  <div class="bar-num">16.5%</div>
+                  <div class="bar-sub">超出部分</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SG 新加坡：17% + 减免虚线区 + 实质运营锁扣 -->
+            <div id="col-sg" class="col-slot">
+              <div id="callout-sg" class="bar-top-callout">叠加激励</div>
+              <div class="bar-stack">
+                <div id="bar-sg-main" class="glass-bar-seg" style="justify-content: flex-end;">
+                  <div id="sg-incentive-zone"><span>初创免税</span><span>行业激励</span></div>
+                  <div class="bar-num">17%</div>
+                  <div class="bar-sub" style="margin-bottom: 42px;">标准企业税率</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DXB 迪拜：>37.5万 征 9% + 0% 自贸区豁免 -->
+            <div id="col-dxb" class="col-slot">
+              <div id="callout-dxb" class="bar-top-callout" style="border-color: var(--brass); color: var(--brass);">自贸区可豁免</div>
+              <div class="bar-stack">
+                <div id="bar-dxb-main" class="glass-bar-seg seg-crimson" style="justify-content: flex-start; padding-top: 54px;">
+                  <div class="bar-num">9%</div>
+                  <div class="bar-sub">超 37.5 万迪拉姆</div>
+                </div>
+                <div id="bar-dxb-exempt" class="glass-bar-seg seg-exempt">
+                  <div class="bar-num" style="font-size: 40px; color: var(--brass);">0%</div>
+                  <div class="bar-sub" style="color: var(--ivory);">自贸区豁免</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="dxb-threshold-tag">2023+ 起征 · 37.5 万</div>
+            <div id="base-hk" class="col-base-label"><div class="cbl-city">香港</div><div class="cbl-sub">HONG KONG</div></div>
+            <div id="base-sg" class="col-base-label"><div class="cbl-city">新加坡</div><div class="cbl-sub">SINGAPORE</div></div>
+            <div id="base-dxb" class="col-base-label"><div class="cbl-city">迪拜</div><div class="cbl-sub">DUBAI // UAE</div></div>
+          </div>
+
+          <div id="sg-substance-lock">
+            <div class="ssl-kicker">CRITICAL GATE // 实质卡点</div>
+            <div class="ssl-main">本地实质运营</div>
+          </div>
+        </div>
+
+        <!-- 终幕：双账本精算 -->
+        <div id="act-4" class="act">
+          <img id="ledger-bg" class="prop-fade" src="assets/art/prop-tax-ledger.png" alt="" />
+          <div id="act-4-header">
+            <div class="act-eyebrow">TOTAL COMPLIANCE AUDIT</div>
+            <div class="act-heading" style="font-size: 62px;">不止表面百分比</div>
+          </div>
+          <div id="ledger-cards">
+            <div id="lp-residency" class="ledger-panel">
+              <div class="lp-code">DIMENSION 01 // 身份认定</div>
+              <div class="lp-title">税务居民认定</div>
+              <div class="lp-desc">实际管理机构、董事席位与控制权所在地决定最终税籍归属</div>
+            </div>
+            <div id="lp-cost" class="ledger-panel cost">
+              <div class="lp-code">DIMENSION 02 // 硬性门槛</div>
+              <div class="lp-title">实质合规成本</div>
+              <div class="lp-desc">本地办公场所、专职雇员与年度审计费用计入综合架构成本</div>
+            </div>
+          </div>
+          <div id="finale-disclaimer">
+            <div class="fd-main">全盘算清 · 再定架构</div>
+            <div class="fd-sub">具体税率以当地最新税法及核定为准</div>
+          </div>
+        </div>
+
+        <!-- 记忆点：朱红光学校准基准线 -->
+        <div id="crimson-ruler-layer">
+          <div id="crimson-ruler"></div>
+          <div id="crimson-ruler-2"></div>
+        </div>
+      </div>
+
+      <div id="vignette"></div>
+      <svg id="film-grain" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <filter id="grain-filter">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="23" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="1080" height="1920" filter="url(#grain-filter)" />
+      </svg>
+
+      <div id="subtitle-layer"><div id="subtitle-text"></div></div>
+    </div>
+  </div>
+
+  <div id="player-ui">
+    <button id="btn-play" class="ctrl-btn">播放</button>
+    <button id="btn-replay" class="ctrl-btn">重播</button>
+    <input id="scrubber" type="range" min="0" max="42.5" step="0.01" value="0" />
+    <span id="time-display">00:00.0 / 00:42.5</span>
+    <button id="btn-sub" class="ctrl-btn active">字幕: 开</button>
+    <button id="btn-mute" class="ctrl-btn active">声音: 开</button>
+    <button id="btn-hide" class="ctrl-btn">隐藏</button>
+  </div>
+  <button id="ui-show-pill" class="ctrl-btn">显示控制条 (H)</button>
+  <audio id="bgm-audio" preload="auto" src="assets/audio/mix.wav"></audio>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const DURATION = 42.5;
+      const isExport = new URLSearchParams(window.location.search).get("export") === "1";
+      if (isExport) {
+        document.body.classList.add("export-mode");
+        const ae = document.getElementById("bgm-audio");
+        if (ae) { ae.removeAttribute("src"); ae.load(); }
+      }
+
+      const scaler = document.getElementById("stage-scaler");
+      function resizeStage() {
+        if (isExport) { scaler.style.transform = "scale(1)"; return; }
+        const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920) * 0.96;
+        scaler.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      window.addEventListener("resize", resizeStage);
+      resizeStage();
+
+      // 精确字幕（对齐 mix.wav +0.10s offset）
+      const SUBTITLES = [
+        { start: 0.15, end: 4.55, text: "企业出海搭境外架构，光看税率数字最容易踩坑。" },
+        { start: 4.65, end: 7.75, text: "同样是热门中转地，三地政策账本完全不同。" },
+        { start: 7.90, end: 11.40, text: "香港实行两级利得税，首两百万港元" },
+        { start: 11.45, end: 15.50, text: "利润税率 8.25%，超出部分 16.5%，胜在税制简明。" },
+        { start: 15.55, end: 20.15, text: "新加坡标准企业税率 17%，但叠加初创免税和行业激励，" },
+        { start: 20.20, end: 22.50, text: "核心卡点在于本地实质运营。" },
+        { start: 22.55, end: 26.85, text: "迪拜自 2023 年起，对超 37.5 万迪拉姆的应税利润" },
+        { start: 26.90, end: 31.85, text: "征收 9% 企业税，符合条件的自贸区业务可申请零税率豁免。" },
+        { start: 31.95, end: 34.80, text: "架构选型不能只比表面百分比，" },
+        { start: 34.85, end: 36.25, text: "必须把税务居民认定与" },
+        { start: 36.26, end: 38.20, text: "实质合规成本一起算清。" },
+        { start: 38.30, end: 41.40, text: "具体税率以当地最新税法及核定为准。" }
+      ];
+
+      const subTextEl = document.getElementById("subtitle-text");
+      const hudActEl = document.getElementById("hud-act-code");
+      const ACT_TAGS = [
+        { t: 0.0, label: "PROLOGUE // TAX ILLUSION" },
+        { t: 7.9, label: "ACT I // HONG KONG 2-TIER" },
+        { t: 15.55, label: "ACT II // SINGAPORE SUBSTANCE" },
+        { t: 22.55, label: "ACT III // DUBAI 9% & FTZ 0%" },
+        { t: 32.0, label: "FINALE // TRUE COST LEDGER" }
+      ];
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set(["#act-compare", "#act-4"], { autoAlpha: 0 }, 0);
+      tl.set("#act-0", { autoAlpha: 1 }, 0);
+
+      // -------------------- 序幕 (0.00s - 7.90s) --------------------
+      tl.fromTo("#scale-wrap", { scale: 1.0, y: 0 }, { scale: 1.05, y: -14, duration: 5.0, ease: "sine.inOut" }, 0);
+      tl.to("#act-0-kicker", { opacity: 1, duration: 0.5 }, 0.20);
+      tl.fromTo("#act-0-title", { y: 130 }, { y: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.45);
+      tl.fromTo("#act-0-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 1.85);
+
+      // 2.01s（「光看税率」）：朱红校准线横扫天平，天平轻微倾斜
+      tl.fromTo("#crimson-ruler", { opacity: 0, scaleX: 0 }, { opacity: 0.95, scaleX: 1, duration: 0.55, ease: "expo.out" }, 2.00);
+      tl.to("#scale-wrap", { rotation: -2.2, duration: 0.65, ease: "power2.out" }, 2.25);
+
+      // 5.75s（「三地政策账本完全不同」）：三地索引卡错峰展开
+      tl.fromTo("#hub-hk", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 5.75);
+      tl.fromTo("#hub-sg", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 5.95);
+      tl.fromTo("#hub-dxb", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 6.15);
+
+      // -------------------- 镜头传递 #1 (7.65s - 8.35s) --------------------
+      // 朱红校准线下降到 y=1130px 化作三地统一对比横轴
+      tl.to("#act-0", { autoAlpha: 0, scale: 0.96, duration: 0.55, ease: "power2.in" }, 7.65);
+      tl.to("#crimson-ruler", { top: 1130, duration: 0.65, ease: "power3.inOut" }, 7.65);
+
+      // -------------------- 第一幕：香港两级税 (7.95s - 15.55s) --------------------
+      tl.set("#act-compare", { autoAlpha: 1 }, 7.90);
+      tl.fromTo("#weights-bg", { opacity: 0, scale: 1.06 }, { opacity: 0.52, scale: 1.0, duration: 1.0, immediateRender: false }, 7.95);
+      tl.fromTo("#compare-header", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 8.05);
+      tl.fromTo("#base-hk", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 8.20);
+
+      // 11.45s（「八点二五」）-> 先升 8.25% 底层；13.15s（「十六点五」）-> 再向上生长 16.5%
+      tl.set("#bar-hk-low", { opacity: 1 }, 11.34);
+      tl.to("#bar-hk-low", { height: 248, duration: 0.7, ease: "power3.out" }, 11.35);
+      tl.set("#bar-hk-high", { opacity: 1 }, 13.04);
+      tl.to("#bar-hk-high", { height: 264, duration: 0.75, ease: "power3.out" }, 13.05);
+      tl.fromTo("#callout-hk", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 14.55);
+
+      // -------------------- 第二幕：新加坡 (15.61s - 22.55s) --------------------
+      tl.fromTo("#base-sg", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 15.60);
+      tl.set("#bar-sg-main", { opacity: 1 }, 16.94);
+      tl.to("#bar-sg-main", { height: 528, duration: 0.85, ease: "power3.out" }, 16.95);
+      tl.fromTo("#sg-incentive-zone", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out", immediateRender: false }, 18.40);
+      tl.fromTo("#callout-sg", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 18.75);
+
+      // 21.65s（「实质运营」）：朱红锁扣严丝合缝卡死 SG 柱腰（不缩小偏移，稳定锁定）+ 物理微震
+      tl.fromTo("#sg-substance-lock",
+        { opacity: 0, x: 140, scale: 1.06 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.28, ease: "power4.in", immediateRender: false },
+        21.45
+      );
+      tl.to("#camera-rig", { x: -6, duration: 0.04 }, 21.73);
+      tl.to("#camera-rig", { x: 5, duration: 0.04 }, 21.77);
+      tl.to("#camera-rig", { x: 0, duration: 0.08, ease: "power2.out" }, 21.81);
+
+      // -------------------- 第三幕：迪拜 (22.59s - 32.05s) --------------------
+      tl.fromTo("#base-dxb", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 22.60);
+      tl.fromTo("#dxb-threshold-tag", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 24.55);
+      tl.set("#bar-dxb-main", { opacity: 1 }, 27.09);
+      tl.to("#bar-dxb-main", { height: 288, duration: 0.75, ease: "power3.out" }, 27.10);
+      tl.set("#bar-dxb-exempt", { opacity: 1 }, 30.79);
+      tl.to("#bar-dxb-exempt", { height: 112, duration: 0.65, ease: "back.out(1.2)" }, 30.80);
+      tl.fromTo("#callout-dxb", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 31.05);
+
+      // -------------------- 终幕：双账本精算 (32.13s - 42.50s) --------------------
+      // 朱红横轴一分为二化作双账本上下边界卡尺
+      tl.to("#act-compare", { autoAlpha: 0, scale: 0.95, duration: 0.6, ease: "power2.in" }, 32.05);
+      tl.to("#crimson-ruler", { top: 485, opacity: 0.85, duration: 0.75, ease: "power3.inOut" }, 32.10);
+      tl.fromTo("#crimson-ruler-2", { opacity: 0, top: 1130, scaleX: 0 }, { opacity: 0.85, top: 1135, scaleX: 1, duration: 0.75, ease: "power3.inOut", immediateRender: false }, 32.10);
+
+      tl.set("#act-4", { autoAlpha: 1 }, 32.20);
+      tl.fromTo("#ledger-bg", { opacity: 0, scale: 1.06 }, { opacity: 0.68, scale: 1.0, duration: 1.0, immediateRender: false }, 32.25);
+      tl.fromTo("#act-4-header", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 32.35);
+
+      tl.fromTo("#lp-residency", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 35.10);
+      tl.fromTo("#lp-cost", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 36.25);
+      tl.fromTo("#finale-disclaimer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out", immediateRender: false }, 38.30);
+
+      function updateSubtitleAndHud(sec) {
+        let sub = "";
+        for (const item of SUBTITLES) {
+          if (sec >= item.start && sec <= item.end) { sub = item.text; break; }
+        }
+        subTextEl.textContent = sub;
+        let tag = ACT_TAGS[0].label;
+        for (const a of ACT_TAGS) { if (sec >= a.t) tag = a.label; }
+        hudActEl.textContent = tag;
+      }
+
+      window.seekTo = function (sec) {
+        const clamped = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+        tl.time(clamped, false);
+        updateSubtitleAndHud(clamped);
+        updatePlayerTimeUI(clamped);
+      };
+
+      const btnPlay = document.getElementById("btn-play");
+      const btnReplay = document.getElementById("btn-replay");
+      const btnSub = document.getElementById("btn-sub");
+      const btnMute = document.getElementById("btn-mute");
+      const btnHide = document.getElementById("btn-hide");
+      const btnShowPill = document.getElementById("ui-show-pill");
+      const playerUI = document.getElementById("player-ui");
+      const scrubber = document.getElementById("scrubber");
+      const timeDisplay = document.getElementById("time-display");
+      const subLayer = document.getElementById("subtitle-layer");
+      const audioEl = document.getElementById("bgm-audio");
+
+      let playing = false, currentSec = 0, lastWall = 0, rafId = null;
+      function fmt(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${(sec % 60).toFixed(1).padStart(4, "0")}`; }
+      function updatePlayerTimeUI(sec) { scrubber.value = sec.toFixed(2); timeDisplay.textContent = `${fmt(sec)} / ${fmt(DURATION)}`; }
+      function tick(now) {
+        if (!playing) return;
+        if (audioEl && !audioEl.paused && !audioEl.muted && !Number.isNaN(audioEl.currentTime)) currentSec = audioEl.currentTime;
+        else currentSec += (now - lastWall) / 1000;
+        lastWall = now;
+        if (currentSec >= DURATION) { currentSec = DURATION; window.seekTo(DURATION); stopPlayback(); return; }
+        window.seekTo(currentSec);
+        rafId = requestAnimationFrame(tick);
+      }
+      function startPlayback() {
+        if (currentSec >= DURATION - 0.05) currentSec = 0;
+        playing = true; btnPlay.textContent = "暂停"; lastWall = performance.now();
+        if (audioEl) { audioEl.currentTime = currentSec; audioEl.play().catch(() => {}); }
+        rafId = requestAnimationFrame(tick);
+      }
+      function stopPlayback() {
+        playing = false; btnPlay.textContent = "播放";
+        if (rafId) cancelAnimationFrame(rafId);
+        if (audioEl) audioEl.pause();
+      }
+      btnPlay.addEventListener("click", () => (playing ? stopPlayback() : startPlayback()));
+      btnReplay.addEventListener("click", () => { stopPlayback(); currentSec = 0; window.seekTo(0); startPlayback(); });
+      scrubber.addEventListener("input", () => { currentSec = Number(scrubber.value); window.seekTo(currentSec); if (audioEl) audioEl.currentTime = currentSec; });
+      btnSub.addEventListener("click", () => { const h = subLayer.classList.toggle("hidden"); btnSub.textContent = h ? "字幕: 关" : "字幕: 开"; btnSub.classList.toggle("active", !h); });
+      btnMute.addEventListener("click", () => { audioEl.muted = !audioEl.muted; btnMute.textContent = audioEl.muted ? "声音: 关" : "声音: 开"; btnMute.classList.toggle("active", !audioEl.muted); });
+      function toggleUI() { playerUI.classList.toggle("ui-hidden"); }
+      btnHide.addEventListener("click", toggleUI); btnShowPill.addEventListener("click", toggleUI);
+      window.addEventListener("keydown", (e) => { if (e.key === "h" || e.key === "H") toggleUI(); if (e.key === " ") { e.preventDefault(); playing ? stopPlayback() : startPlayback(); } });
+
+      async function initReady() {
+        try {
+          await document.fonts.ready;
+          const imgs = Array.from(document.querySelectorAll("img"));
+          await Promise.all(imgs.map((img) => img.complete ? img.decode().catch(() => {}) : new Promise((r) => { img.onload = () => img.decode().catch(() => {}).finally(r); img.onerror = r; })));
+        } finally { window.seekTo(0); window.__ready = true; }
+      }
+      initReady();
+    })();
+  </script>
+</body>
+</html>

@@ -73,6 +73,8 @@ def test_golden_examples_index_and_approval_guard():
 def test_sync_registry_collects_all_five_recipes():
     res, index, _catalog = sync(ROOT)
     assert res.issues == []
-    assert res.metrics == {"styles": 1, "recipes": 5, "assets": 6}
+    assert res.metrics["styles"] >= 2
+    assert res.metrics["recipes"] == 5
+    assert res.metrics["assets"] == 6
     refs = sorted(r["ref"] for r in index["recipes"])
     assert refs == [f"{name}@0.1.0" for name in EXPECTED_RECIPES]

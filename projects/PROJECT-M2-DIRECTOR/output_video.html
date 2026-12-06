@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暗房审片台：OISP Part 851 法规重构（M2 短片）</title>
+  <style>
+    @font-face {
+      font-family: "StudioSans";
+      src: url("assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+      font-weight: 400; font-style: normal; font-display: block;
+    }
+    @font-face {
+      font-family: "StudioSans";
+      src: url("assets/fonts/NotoSansSC-Black.otf") format("opentype");
+      font-weight: 900; font-style: normal; font-display: block;
+    }
+
+    :root {
+      --bg-obsidian: #0A0D12;
+      --ivory: #EFE9DC;
+      --ivory-soft: #B8B0A2;
+      --crimson: #DF3628;
+      --brass: #C8A86B;
+      --font-sans: "StudioSans", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-serif: "Georgia", "Iowan Old Style", "StudioSans", serif;
+      --font-mono: "SFNSMono", "Menlo", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: #05070A; color: var(--ivory);
+      font-family: var(--font-sans); overflow: hidden; user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #11161F 0%, #05070A 80%);
+    }
+    #stage-scaler {
+      position: relative; width: 1080px; height: 1920px; transform-origin: center center;
+      box-shadow: 0 40px 140px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 248, 236, 0.06);
+      overflow: hidden; background: var(--bg-obsidian);
+    }
+    body.export-mode #viewport { background: var(--bg-obsidian); }
+    body.export-mode #stage-scaler { box-shadow: none; }
+
+    #camera-rig { position: absolute; inset: 0; transform-origin: 50% 48%; will-change: transform; }
+    #bg-table { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; opacity: 0.94; pointer-events: none; }
+    #lighttable-reticle { position: absolute; inset: 44px; border: 1px solid rgba(200, 168, 107, 0.14); pointer-events: none; z-index: 4; }
+    .reticle-corner { position: absolute; width: 24px; height: 24px; border-color: rgba(200, 168, 107, 0.45); border-style: solid; }
+    .rc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .rc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .rc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .rc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    #hud-top {
+      position: absolute; top: 66px; left: 76px; right: 76px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.18em;
+      color: rgba(200, 168, 107, 0.72); z-index: 40; pointer-events: none;
+    }
+    .hud-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); margin-right: 12px; box-shadow: 0 0 12px var(--crimson); vertical-align: middle; }
+    .act { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+    .prop-fade {
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, rgba(0,0,0,0.65) 68%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, rgba(0,0,0,0.65) 68%, transparent 96%);
+    }
+
+    /* ============================================================
+       记忆点与 AT-05 核心共享要素：朱红修订光带 + 衬线数字 3
+       ============================================================ */
+    #crimson-slash {
+      position: absolute; left: 84px; right: 84px; top: 760px; height: 4px;
+      background: linear-gradient(90deg, rgba(223,54,40,0) 0%, #FF5848 18%, #DF3628 50%, #FF5848 82%, rgba(223,54,40,0) 100%);
+      box-shadow: 0 0 26px 4px rgba(223, 54, 40, 0.75);
+      transform-origin: left center; z-index: 32; opacity: 0;
+    }
+
+    /* 共享 DOM 数字 3（从 Part 851 卷宗中央剥离 → 飞跃落位左上角作为分类总锚点） */
+    #at05-num3 {
+      position: absolute; left: 540px; top: 690px;
+      width: 170px; height: 170px; margin-left: -85px; margin-top: -85px;
+      background: rgba(18, 11, 13, 0.94);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 0 42px rgba(223, 54, 40, 0.45), 0 24px 60px rgba(0, 0, 0, 0.85);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 34; opacity: 0;
+    }
+    .n3-digit { font-family: var(--font-serif); font-size: 96px; font-weight: 700; line-height: 0.9; color: var(--ivory); }
+    .n3-cap { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.16em; color: #FF6B5E; margin-top: 6px; white-space: nowrap; }
+
+    /* ============================================================
+       序幕：Part 850 → Part 851 法规重构 (0.00s - 11.65s)
+       ============================================================ */
+    #dossier-wrap { position: absolute; left: 50%; top: 560px; width: 920px; height: 920px; margin-left: -460px; margin-top: -460px; }
+    #prop-dossier { width: 100%; height: 100%; object-fit: cover; opacity: 0.86; filter: contrast(1.06) brightness(0.9); }
+    #act-0-header { position: absolute; left: 84px; top: 180px; z-index: 15; }
+    #act-0-kicker { font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.22em; color: var(--brass); margin-bottom: 12px; opacity: 0; }
+    #act-0-title-mask { overflow: hidden; padding-bottom: 6px; }
+    #act-0-title { font-size: 92px; font-weight: 900; line-height: 1.06; color: var(--ivory); text-shadow: 0 18px 50px rgba(0,0,0,0.85); transform: translateY(130px); }
+    #act-0-sub { margin-top: 14px; font-size: 30px; color: var(--ivory-soft); opacity: 0; }
+
+    /* 旧规卡 Part 850 与重构新规卡 Part 851 */
+    #reg-stage { position: absolute; left: 96px; right: 96px; top: 650px; height: 540px; perspective: 1600px; z-index: 20; }
+    .reg-card {
+      position: absolute; inset: 0; padding: 44px 46px;
+      border-radius: 4px; box-shadow: 0 38px 90px rgba(0, 0, 0, 0.85);
+      transform-style: preserve-3d;
+    }
+    #reg-850 {
+      background: linear-gradient(155deg, rgba(32, 36, 44, 0.92), rgba(14, 17, 23, 0.96));
+      border: 1px solid rgba(184, 176, 162, 0.28);
+      opacity: 0;
+    }
+    #reg-851 {
+      background: linear-gradient(155deg, rgba(28, 18, 20, 0.96), rgba(12, 14, 19, 0.98));
+      border: 1.5px solid rgba(223, 54, 40, 0.72);
+      box-shadow: 0 38px 100px rgba(0, 0, 0, 0.9), 0 0 48px rgba(223, 54, 40, 0.22);
+      opacity: 0;
+    }
+    .rc-eyebrow { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.2em; color: var(--ivory-soft); }
+    #reg-851 .rc-eyebrow { color: #FF6B5E; }
+    .rc-code { font-family: var(--font-serif); font-size: 92px; font-weight: 700; color: var(--ivory); margin-top: 18px; }
+    .rc-line { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255, 248, 236, 0.16); font-size: 32px; color: var(--ivory-soft); line-height: 1.6; }
+    #reg-851 .rc-line { color: var(--ivory); border-top-color: rgba(223, 54, 40, 0.4); }
+    .rc-hl { color: #FF5B4D; font-weight: 900; }
+
+    /* ============================================================
+       第一幕：AT-05 技术红线扩围 (14.40s - 27.15s)
+       ============================================================ */
+    #wafer-bg {
+      position: absolute; left: 50%; top: 820px; width: 980px; height: 980px;
+      margin-left: -490px; margin-top: -490px; object-fit: cover;
+      opacity: 0; filter: brightness(0.65) contrast(1.08);
+    }
+    #act-1-title-block { position: absolute; left: 268px; top: 188px; opacity: 0; z-index: 20; }
+    .a1-eyebrow { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.2em; color: var(--brass); }
+    .a1-heading { font-size: 54px; font-weight: 900; color: var(--ivory); margin-top: 8px; }
+
+    /* 垂直光学主干（从左上角锚位 #at05-num3 下延展开 4 组分支） */
+    #tree-spine {
+      position: absolute; left: 146px; top: 326px; width: 3px; height: 0px;
+      background: linear-gradient(180deg, var(--crimson) 0%, rgba(223, 54, 40, 0.85) 85%, rgba(223, 54, 40, 0.2) 100%);
+      box-shadow: 0 0 22px rgba(223, 54, 40, 0.65); z-index: 18;
+    }
+
+    #tech-branches { position: absolute; left: 196px; right: 84px; top: 430px; z-index: 22; }
+    .branch-card {
+      position: relative; margin-bottom: 34px; padding: 26px 32px;
+      background: rgba(14, 18, 26, 0.88); backdrop-filter: blur(14px);
+      border-left: 3px solid var(--crimson); border-top: 1px solid rgba(255, 248, 236, 0.14);
+      border-right: 1px solid rgba(255, 248, 236, 0.14); border-bottom: 1px solid rgba(255, 248, 236, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+    }
+    .branch-card.base-group { border-left-color: var(--brass); background: rgba(18, 22, 30, 0.84); }
+    /* 连接主干的水平枝线 */
+    .branch-card::before {
+      content: ""; position: absolute; left: -50px; top: 50%; width: 47px; height: 2px;
+      background: var(--crimson); box-shadow: 0 0 12px var(--crimson);
+    }
+    .branch-card.base-group::before { background: var(--brass); box-shadow: 0 0 12px rgba(200, 168, 107, 0.5); }
+    .bc-tag { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.18em; color: #FF6B5E; }
+    .branch-card.base-group .bc-tag { color: var(--brass); }
+    .bc-title { font-size: 38px; font-weight: 900; color: var(--ivory); margin-top: 6px; }
+    .bc-sub { font-size: 23px; color: var(--ivory-soft); margin-top: 6px; }
+
+    /* ============================================================
+       第二幕重做：保留精密机械光圈露脸，用双侧窄型锁定激光柱夹碎缓冲槽
+       ============================================================ */
+    #shutter-bg {
+      position: absolute; left: 50%; top: 750px; width: 920px; height: 920px;
+      margin-left: -460px; margin-top: -460px; object-fit: cover;
+      opacity: 0; filter: brightness(0.88) contrast(1.1);
+      mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0,0,0,0.4) 44%, transparent 54%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, rgba(0,0,0,0.4) 44%, transparent 54%);
+    }
+    #act-2-header { position: absolute; left: 84px; right: 84px; top: 185px; text-align: center; opacity: 0; z-index: 20; }
+    #a2-title { font-size: 72px; font-weight: 900; color: var(--ivory); margin-top: 10px; letter-spacing: 0.04em; text-shadow: 0 16px 50px rgba(0,0,0,0.9); }
+
+    /* 机械光圈中心渗出的朱红警戒脉冲（光闸锁死瞬间点亮光圈孔径，不遮挡机械质感） */
+    #shutter-crimson-core {
+      position: absolute; left: 540px; top: 750px; width: 280px; height: 280px;
+      margin-left: -140px; margin-top: -140px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 54, 40, 0.72) 0%, rgba(223, 54, 40, 0.18) 52%, transparent 74%);
+      box-shadow: 0 0 80px rgba(223, 54, 40, 0.65);
+      opacity: 0; z-index: 21;
+    }
+
+    /* 「只需通报 · 中间缓冲带」被两侧窄型红钢卡钳碾碎 */
+    #buffer-slot {
+      position: absolute; left: 190px; right: 190px; top: 685px; height: 130px;
+      background: rgba(16, 20, 26, 0.84); border: 1.5px dashed var(--brass);
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 24; opacity: 0;
+    }
+    .bs-main { font-size: 36px; font-weight: 900; color: var(--brass); }
+    .bs-sub { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.16em; color: var(--ivory-soft); margin-top: 6px; }
+
+    /* 双侧精密窄型光学夹钳（仅 34px 宽，合拢于中轴两侧，绝不遮挡光圈叶片） */
+    .red-gate {
+      position: absolute; top: 530px; width: 34px; height: 440px;
+      background: linear-gradient(180deg, rgba(223, 54, 40, 0.15) 0%, #DF3628 30%, #FF5848 50%, #DF3628 70%, rgba(223, 54, 40, 0.15) 100%);
+      border: 1px solid rgba(255, 220, 210, 0.55);
+      box-shadow: 0 0 38px 6px rgba(223, 54, 40, 0.65);
+      z-index: 28; opacity: 0;
+    }
+    #gate-left { left: 504px; }
+    #gate-right { right: 504px; }
+
+    /* 终章禁令压印（移至光圈正下方留白区，海报级对称收束） */
+    #final-ban-stamp {
+      position: absolute; left: 96px; right: 96px; top: 1090px;
+      padding: 32px 36px; text-align: center;
+      background: rgba(14, 9, 11, 0.92); border: 2.5px solid var(--crimson);
+      box-shadow: 0 0 70px rgba(223, 54, 40, 0.45); backdrop-filter: blur(12px);
+      z-index: 34; opacity: 0;
+    }
+    .fbs-main { font-size: 68px; font-weight: 900; color: #FF4C3D; letter-spacing: 0.1em; text-shadow: 0 0 28px rgba(223, 54, 40, 0.6); }
+    .fbs-sub { font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.24em; color: var(--ivory); margin-top: 12px; }
+
+    #vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(5, 7, 10, 0.72) 100%); pointer-events: none; z-index: 45; }
+    #film-grain { position: absolute; inset: 0; opacity: 0.045; pointer-events: none; z-index: 46; mix-blend-mode: overlay; }
+    #subtitle-layer {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 460px;
+      background: linear-gradient(to top, rgba(5, 7, 10, 0.92) 0%, rgba(5, 7, 10, 0.55) 58%, transparent 100%);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 84px 235px; z-index: 50; pointer-events: none;
+    }
+    #subtitle-text { font-size: 42px; font-weight: 400; line-height: 1.48; letter-spacing: 0.05em; color: #F4EFE4; text-align: center; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95); max-width: 900px; }
+    #subtitle-layer.hidden { opacity: 0; }
+
+    #player-ui {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      width: min(740px, calc(100vw - 32px)); padding: 12px 18px;
+      background: rgba(12, 16, 23, 0.86); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 248, 236, 0.14); border-radius: 12px;
+      display: flex; align-items: center; gap: 12px; z-index: 999;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65); transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #player-ui.ui-hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(20px); }
+    body.export-mode #player-ui, body.export-mode #ui-show-pill { display: none !important; }
+    .ctrl-btn { background: rgba(255, 248, 236, 0.08); border: 1px solid rgba(255, 248, 236, 0.16); color: var(--ivory); padding: 7px 13px; border-radius: 7px; font-family: var(--font-sans); font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .ctrl-btn:hover { background: rgba(223, 54, 40, 0.25); border-color: rgba(223, 54, 40, 0.6); }
+    .ctrl-btn.active { background: rgba(223, 54, 40, 0.35); border-color: var(--crimson); }
+    #scrubber { flex: 1; accent-color: var(--crimson); cursor: pointer; }
+    #time-display { font-family: var(--font-mono); font-size: 12px; color: var(--ivory-soft); min-width: 112px; text-align: right; }
+    #ui-show-pill { position: fixed; right: 18px; bottom: 18px; z-index: 1000; display: none; }
+    body:not(.export-mode) #player-ui.ui-hidden + #ui-show-pill { display: block; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage-scaler">
+      <div id="camera-rig">
+        <img id="bg-table" src="assets/art/bg-lighttable.png" alt="" />
+        <div id="lighttable-reticle">
+          <div class="reticle-corner rc-tl"></div><div class="reticle-corner rc-tr"></div>
+          <div class="reticle-corner rc-bl"></div><div class="reticle-corner rc-br"></div>
+        </div>
+        <div id="hud-top">
+          <div><span class="hud-dot"></span>OISP // PART 851</div>
+          <div id="hud-act-code">PROLOGUE · RULE OVERHAUL</div>
+        </div>
+
+        <!-- 序幕：Part 850 → Part 851 重构 -->
+        <div id="act-0" class="act">
+          <div id="dossier-wrap"><img id="prop-dossier" class="prop-fade" src="assets/art/prop-legal-dossier.png" alt="" /></div>
+          <div id="act-0-header">
+            <div id="act-0-kicker">US TREASURY // OISP NOTICE</div>
+            <div id="act-0-title-mask"><div id="act-0-title">新规重构</div></div>
+            <div id="act-0-sub">Part 851 全面替代现行 Part 850</div>
+          </div>
+
+          <div id="reg-stage">
+            <div id="reg-850" class="reg-card">
+              <div class="rc-eyebrow">CURRENT RULE // 现行基线</div>
+              <div class="rc-code">Part 850</div>
+              <div class="rc-line">原有对外投资安全审查规则框架<br />即将被全面重构替代</div>
+            </div>
+            <div id="reg-851" class="reg-card">
+              <div class="rc-eyebrow">PROPOSED OVERHAUL // 全面重构</div>
+              <div class="rc-code">Part 851</div>
+              <div class="rc-line">划定 <span class="rc-hl">三个核心收紧方向</span><br />扩围技术红线 · 取消缓冲机制</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第一幕：AT-05 技术红线扩围 -->
+        <div id="act-1" class="act">
+          <img id="wafer-bg" class="prop-fade" src="assets/art/prop-silicon-wafer.png" alt="" />
+          <div id="act-1-title-block">
+            <div class="a1-eyebrow">DIRECTION 01 // 核心收紧方向</div>
+            <div class="a1-heading">技术红线大幅扩围</div>
+          </div>
+          <div id="tree-spine"></div>
+          <div id="tech-branches">
+            <div id="br-base" class="branch-card base-group">
+              <div class="bc-tag">BASELINE SECTORS // 原有三大领域</div>
+              <div class="bc-title">半导体 · 量子计算 · AI</div>
+              <div class="bc-sub">现行 Part 850 既定受限技术底座</div>
+            </div>
+            <div id="br-hpc" class="branch-card">
+              <div class="bc-tag">EXPANSION +01 // 法案新增</div>
+              <div class="bc-title">+ 高性能计算</div>
+              <div class="bc-sub">高密算力簇与先进计算基础设施纳入</div>
+            </div>
+            <div id="br-hyp" class="branch-card">
+              <div class="bc-tag">EXPANSION +02 // 法案新增</div>
+              <div class="bc-title">+ 高超声速系统</div>
+              <div class="bc-sub">前沿军民两用高超声速与推进技术</div>
+            </div>
+            <div id="br-bio" class="branch-card">
+              <div class="bc-tag">EXPANSION +03 // 财政部主动纳入</div>
+              <div class="bc-title">+ 生物技术</div>
+              <div class="bc-sub">突破原目录边界，主动纳管前沿生物工程</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二幕：超级智能系统 & 缓冲带碾碎 -->
+        <div id="act-2" class="act">
+          <img id="shutter-bg" class="prop-fade" src="assets/art/prop-bio-shield.png" alt="" />
+          <div id="shutter-crimson-core"></div>
+          <div id="act-2-header">
+            <div class="act-eyebrow" style="font-family: var(--font-mono); font-size: 21px; letter-spacing: 0.22em; color: #FF6B5E;">AI REDEFINITION // 关键升级</div>
+            <div id="a2-title">超级智能系统</div>
+          </div>
+
+          <div id="buffer-slot">
+            <div class="bs-main">只需通报 · 中间缓冲带</div>
+            <div class="bs-sub">NOTIFICATION BUFFER // REMOVED</div>
+          </div>
+
+          <div id="gate-left" class="red-gate"></div>
+          <div id="gate-right" class="red-gate"></div>
+
+          <div id="final-ban-stamp">
+            <div class="fbs-main">涉及开发即禁止</div>
+            <div class="fbs-sub">ZERO BUFFER ZONE // OISP PART 851</div>
+          </div>
+        </div>
+
+        <!-- AT-05 共享元素：提取数字 3 与朱红修订光带 -->
+        <div id="at05-num3">
+          <div class="n3-digit">3</div>
+          <div class="n3-cap">核心方向</div>
+        </div>
+        <div id="crimson-slash"></div>
+      </div>
+
+      <div id="vignette"></div>
+      <svg id="film-grain" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <filter id="grain-filter">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="31" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="1080" height="1920" filter="url(#grain-filter)" />
+      </svg>
+
+      <div id="subtitle-layer"><div id="subtitle-text"></div></div>
+    </div>
+  </div>
+
+  <div id="player-ui">
+    <button id="btn-play" class="ctrl-btn">播放</button>
+    <button id="btn-replay" class="ctrl-btn">重播</button>
+    <input id="scrubber" type="range" min="0" max="36.2" step="0.01" value="0" />
+    <span id="time-display">00:00.0 / 00:36.2</span>
+    <button id="btn-sub" class="ctrl-btn active">字幕: 开</button>
+    <button id="btn-mute" class="ctrl-btn active">声音: 开</button>
+    <button id="btn-hide" class="ctrl-btn">隐藏</button>
+  </div>
+  <button id="ui-show-pill" class="ctrl-btn">显示控制条 (H)</button>
+  <audio id="bgm-audio" preload="auto" src="assets/audio/mix.wav"></audio>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const DURATION = 36.2;
+      const isExport = new URLSearchParams(window.location.search).get("export") === "1";
+      if (isExport) {
+        document.body.classList.add("export-mode");
+        const ae = document.getElementById("bgm-audio");
+        if (ae) { ae.removeAttribute("src"); ae.load(); }
+      }
+
+      const scaler = document.getElementById("stage-scaler");
+      function resizeStage() {
+        if (isExport) { scaler.style.transform = "scale(1)"; return; }
+        const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920) * 0.96;
+        scaler.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      window.addEventListener("resize", resizeStage);
+      resizeStage();
+
+      const SUBTITLES = [
+        { start: 0.25, end: 2.85, text: "近期，美国财政部发布了" },
+        { start: 2.88, end: 5.20, text: "对外投资安全审查计划（OISP）拟议新规，" },
+        { start: 5.25, end: 10.10, text: "计划用新的 Part 851 全面重构现行 Part 850。" },
+        { start: 10.20, end: 14.50, text: "这次拟议新规有三个核心收紧方向必须警惕：" },
+        { start: 14.55, end: 17.85, text: "第一，技术红线大幅扩围。" },
+        { start: 17.90, end: 21.30, text: "在原有的半导体、量子计算和 AI 基础上，" },
+        { start: 21.35, end: 24.45, text: "法案新增高性能计算、高超声速与生物技术。" },
+        { start: 24.55, end: 29.85, text: "更关键的是，AI 领域拟重构为“超级智能系统”，" },
+        { start: 29.90, end: 32.95, text: "取消了原本“只需通报”的中间缓冲带，" },
+        { start: 33.00, end: 35.10, text: "基本变成“涉及开发即禁止”。" }
+      ];
+
+      const subTextEl = document.getElementById("subtitle-text");
+      const hudActEl = document.getElementById("hud-act-code");
+      const ACT_TAGS = [
+        { t: 0.0, label: "PROLOGUE // RULE OVERHAUL" },
+        { t: 14.4, label: "ACT I // TECH EXPANSION (AT-05)" },
+        { t: 27.1, label: "ACT II // ZERO BUFFER BAN" }
+      ];
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set(["#act-1", "#act-2"], { autoAlpha: 0 }, 0);
+      tl.set("#act-0", { autoAlpha: 1 }, 0);
+
+      // -------------------- 序幕：Part 850 → Part 851 (0.00s - 11.65s) --------------------
+      tl.fromTo("#dossier-wrap", { scale: 1.0, y: 0 }, { scale: 1.05, y: -16, duration: 7.0, ease: "sine.inOut" }, 0);
+      tl.to("#act-0-kicker", { opacity: 1, duration: 0.5 }, 0.25);
+      tl.fromTo("#act-0-title", { y: 130 }, { y: 0, duration: 0.85, ease: "back.out(1.2)" }, 0.50);
+      tl.fromTo("#act-0-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 1.90);
+
+      // 3.30s：现行 Part 850 旧规卡入画
+      tl.fromTo("#reg-850", { opacity: 0, y: 40, rotationX: 12 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.65, ease: "power3.out", immediateRender: false }, 3.30);
+
+      // 6.95s（「Part 851 全面重构」）：朱红修订光带劈穿 Part 850 + 旧规彻底退出消除残影
+      tl.fromTo("#crimson-slash", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.28, ease: "power4.in", immediateRender: false }, 6.90);
+      tl.to("#reg-850", { opacity: 0, y: 36, scale: 0.94, rotationZ: -2, duration: 0.40, ease: "power2.in" }, 7.10);
+      tl.fromTo("#reg-851",
+        { opacity: 0, y: -70, rotationX: -14, scale: 1.04 },
+        { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 0.55, ease: "power3.out", immediateRender: false },
+        7.35
+      );
+      tl.to("#camera-rig", { y: 7, duration: 0.04 }, 7.82);
+      tl.to("#camera-rig", { y: -3, duration: 0.05 }, 7.86);
+      tl.to("#camera-rig", { y: 0, duration: 0.08, ease: "power2.out" }, 7.91);
+
+      // -------------------- AT-05 共享元素演进 (11.65s - 15.20s) --------------------
+      tl.to("#crimson-slash", { opacity: 0, duration: 0.3 }, 11.50);
+      tl.to("#reg-851", { scale: 0.72, x: -175, opacity: 0.62, duration: 0.65, ease: "power3.inOut" }, 11.65);
+      tl.fromTo("#at05-num3",
+        { opacity: 0, left: 420, top: 880, scale: 0.6 },
+        { opacity: 1, left: 790, top: 820, scale: 1.25, duration: 0.65, ease: "back.out(1.2)", immediateRender: false },
+        11.70
+      );
+
+      // 14.40s（「第一，技术红线大幅扩围」）：同一 #at05-num3 飞跃落位左上角锚位 (146, 240)，并向下拉出朱红光学主干！
+      tl.to("#act-0", { autoAlpha: 0, scale: 0.95, duration: 0.55, ease: "power2.in" }, 14.25);
+      tl.to("#at05-num3", { left: 146, top: 242, scale: 0.85, duration: 0.75, ease: "power3.inOut" }, 14.35);
+
+      tl.set("#act-1", { autoAlpha: 1 }, 14.40);
+      tl.fromTo("#wafer-bg", { opacity: 0, scale: 1.08 }, { opacity: 0.76, scale: 1.0, duration: 1.0, immediateRender: false }, 14.45);
+      tl.fromTo("#act-1-title-block", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, 14.70);
+
+      // 朱红主干伴随 4 组技术领域依次向下生长点亮
+      tl.to("#tree-spine", { height: 210, duration: 0.5, ease: "power2.out" }, 17.50);
+      tl.fromTo("#br-base", { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 17.85);
+
+      tl.to("#tree-spine", { height: 430, duration: 0.45, ease: "power2.out" }, 19.70);
+      tl.fromTo("#br-hpc", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 19.85);
+
+      tl.to("#tree-spine", { height: 650, duration: 0.45, ease: "power2.out" }, 21.40);
+      tl.fromTo("#br-hyp", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 21.55);
+
+      tl.to("#tree-spine", { height: 870, duration: 0.45, ease: "power2.out" }, 24.45);
+      tl.fromTo("#br-bio", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 24.65);
+
+      // -------------------- 第二幕重做：窄型光学夹钳 + 机械光圈锁死 (27.15s - 36.20s) --------------------
+      tl.to(["#act-1", "#at05-num3"], { autoAlpha: 0, scale: 0.94, duration: 0.55, ease: "power2.in" }, 27.10);
+      tl.set("#act-2", { autoAlpha: 1 }, 27.20);
+      tl.fromTo("#shutter-bg", { opacity: 0, scale: 1.12, rotation: -12 }, { opacity: 0.9, scale: 1.0, rotation: 0, duration: 1.1, ease: "power3.out", immediateRender: false }, 27.25);
+      tl.fromTo("#act-2-header", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 27.35);
+
+      // 29.85s：缓冲槽刚露面即被双侧窄型朱红光学夹钳极速夹碎！光圈本身紧缩并发出警戒红核心
+      tl.fromTo("#buffer-slot", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 29.85);
+
+      tl.fromTo("#gate-left", { opacity: 0, x: -380 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.in", immediateRender: false }, 31.35);
+      tl.fromTo("#gate-right", { opacity: 0, x: 380 }, { opacity: 1, x: 0, duration: 0.34, ease: "power4.in", immediateRender: false }, 31.35);
+      tl.to("#buffer-slot", { scaleX: 0.04, opacity: 0, duration: 0.22, ease: "power4.in" }, 31.50);
+      tl.to("#shutter-bg", { scale: 0.88, rotation: 18, duration: 0.45, ease: "power3.out" }, 31.65);
+      tl.to("#shutter-crimson-core", { opacity: 0.95, duration: 0.35, ease: "power2.out" }, 31.65);
+
+      // 双闸合拢物理震颤 + 33.40s 压印「涉及开发即禁止」
+      tl.to("#camera-rig", { x: -7, y: 5, duration: 0.04 }, 31.71);
+      tl.to("#camera-rig", { x: 6, y: -4, duration: 0.04 }, 31.75);
+      tl.to("#camera-rig", { x: 0, y: 0, duration: 0.09, ease: "power2.out" }, 31.79);
+
+      tl.fromTo("#final-ban-stamp",
+        { opacity: 0, scale: 1.35, y: -20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "power4.in", immediateRender: false },
+        33.30
+      );
+      tl.to("#camera-rig", { y: 8, duration: 0.04 }, 33.62);
+      tl.to("#camera-rig", { y: 0, duration: 0.1, ease: "power2.out" }, 33.66);
+
+      function updateSubtitleAndHud(sec) {
+        let sub = "";
+        for (const item of SUBTITLES) { if (sec >= item.start && sec <= item.end) { sub = item.text; break; } }
+        subTextEl.textContent = sub;
+        let tag = ACT_TAGS[0].label;
+        for (const a of ACT_TAGS) { if (sec >= a.t) tag = a.label; }
+        hudActEl.textContent = tag;
+      }
+
+      window.seekTo = function (sec) {
+        const clamped = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+        tl.time(clamped, false);
+        updateSubtitleAndHud(clamped);
+        updatePlayerTimeUI(clamped);
+      };
+
+      const btnPlay = document.getElementById("btn-play");
+      const btnReplay = document.getElementById("btn-replay");
+      const btnSub = document.getElementById("btn-sub");
+      const btnMute = document.getElementById("btn-mute");
+      const btnHide = document.getElementById("btn-hide");
+      const btnShowPill = document.getElementById("ui-show-pill");
+      const playerUI = document.getElementById("player-ui");
+      const scrubber = document.getElementById("scrubber");
+      const timeDisplay = document.getElementById("time-display");
+      const subLayer = document.getElementById("subtitle-layer");
+      const audioEl = document.getElementById("bgm-audio");
+
+      let playing = false, currentSec = 0, lastWall = 0, rafId = null;
+      function fmt(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${(sec % 60).toFixed(1).padStart(4, "0")}`; }
+      function updatePlayerTimeUI(sec) { scrubber.value = sec.toFixed(2); timeDisplay.textContent = `${fmt(sec)} / ${fmt(DURATION)}`; }
+      function tick(now) {
+        if (!playing) return;
+        if (audioEl && !audioEl.paused && !audioEl.muted && !Number.isNaN(audioEl.currentTime)) currentSec = audioEl.currentTime;
+        else currentSec += (now - lastWall) / 1000;
+        lastWall = now;
+        if (currentSec >= DURATION) { currentSec = DURATION; window.seekTo(DURATION); stopPlayback(); return; }
+        window.seekTo(currentSec);
+        rafId = requestAnimationFrame(tick);
+      }
+      function startPlayback() {
+        if (currentSec >= DURATION - 0.05) currentSec = 0;
+        playing = true; btnPlay.textContent = "暂停"; lastWall = performance.now();
+        if (audioEl) { audioEl.currentTime = currentSec; audioEl.play().catch(() => {}); }
+        rafId = requestAnimationFrame(tick);
+      }
+      function stopPlayback() {
+        playing = false; btnPlay.textContent = "播放";
+        if (rafId) cancelAnimationFrame(rafId);
+        if (audioEl) audioEl.pause();
+      }
+      btnPlay.addEventListener("click", () => (playing ? stopPlayback() : startPlayback()));
+      btnReplay.addEventListener("click", () => { stopPlayback(); currentSec = 0; window.seekTo(0); startPlayback(); });
+      scrubber.addEventListener("input", () => { currentSec = Number(scrubber.value); window.seekTo(currentSec); if (audioEl) audioEl.currentTime = currentSec; });
+      btnSub.addEventListener("click", () => { const h = subLayer.classList.toggle("hidden"); btnSub.textContent = h ? "字幕: 关" : "字幕: 开"; btnSub.classList.toggle("active", !h); });
+      btnMute.addEventListener("click", () => { audioEl.muted = !audioEl.muted; btnMute.textContent = audioEl.muted ? "声音: 关" : "声音: 开"; btnMute.classList.toggle("active", !audioEl.muted); });
+      function toggleUI() { playerUI.classList.toggle("ui-hidden"); }
+      btnHide.addEventListener("click", toggleUI); btnShowPill.addEventListener("click", toggleUI);
+      window.addEventListener("keydown", (e) => { if (e.key === "h" || e.key === "H") toggleUI(); if (e.key === " ") { e.preventDefault(); playing ? stopPlayback() : startPlayback(); } });
+
+      async function initReady() {
+        try {
+          await document.fonts.ready;
+          const imgs = Array.from(document.querySelectorAll("img"));
+          await Promise.all(imgs.map((img) => img.complete ? img.decode().catch(() => {}) : new Promise((r) => { img.onload = () => img.decode().catch(() => {}).finally(r); img.onerror = r; })));
+        } finally { window.seekTo(0); window.__ready = true; }
+      }
+      initReady();
+    })();
+  </script>
+</body>
+</html>

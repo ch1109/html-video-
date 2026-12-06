@@ -164,10 +164,12 @@ async function run() {
       const outAbs = path.resolve(args.out);
       fs.mkdirSync(path.dirname(outAbs), { recursive: true });
       const totalFrames = Math.round(duration * fps);
+      const fmt = String(args.format || "png").toLowerCase() === "jpeg" ? "jpeg" : "png";
+      const quality = Number(args.quality || 95);
       const ffArgs = [
         "-y",
         "-f", "image2pipe",
-        "-vcodec", "png",
+        "-vcodec", fmt === "jpeg" ? "mjpeg" : "png",
         "-r", String(fps),
         "-i", "pipe:0",
       ];
@@ -204,7 +206,8 @@ async function run() {
         await page.evaluate((s) => {
           window.seekTo(s);
         }, sec);
-        const buf = await page.screenshot({ type: "png" });
+        const shotOpts = fmt === "jpeg" ? { type: "jpeg", quality } : { type: "png" };
+        const buf = await page.screenshot(shotOpts);
         if (!ff.stdin.write(buf)) {
           await new Promise((r) => ff.stdin.once("drain", r));
         }
