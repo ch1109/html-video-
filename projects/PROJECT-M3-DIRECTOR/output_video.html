@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暗房审片台：离岸穿透误区（OISP 合规短片）</title>
+  <style>
+    @font-face {
+      font-family: "StudioSans";
+      src: url("assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "StudioSans";
+      src: url("assets/fonts/NotoSansSC-Black.otf") format("opentype");
+      font-weight: 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-obsidian: #0A0D12;
+      --bg-lightbox: #141922;
+      --ivory: #EFE9DC;
+      --ivory-soft: #B8B0A2;
+      --crimson: #DF3628;
+      --crimson-glow: rgba(223, 54, 40, 0.38);
+      --brass: #C8A86B;
+      --brass-soft: rgba(200, 168, 107, 0.35);
+      --paper: #EAE2D1;
+      --paper-ink: #1A1815;
+      --font-sans: "StudioSans", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-serif: "Georgia", "Iowan Old Style", "StudioSans", serif;
+      --font-mono: "SFNSMono", "Menlo", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #05070A;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 外层自适应居中缩放容器 */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #11161F 0%, #05070A 80%);
+    }
+
+    #stage-scaler {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: center center;
+      box-shadow: 0 40px 140px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 248, 236, 0.06);
+      overflow: hidden;
+      background: var(--bg-obsidian);
+    }
+
+    body.export-mode #viewport {
+      background: var(--bg-obsidian);
+    }
+    body.export-mode #stage-scaler {
+      box-shadow: none;
+    }
+
+    /* 1080x1920 主舞台与摄影相机抖动层 */
+    #camera-rig {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 48%;
+      will-change: transform;
+    }
+
+    /* 全局暗房审片台底景 */
+    #bg-table {
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      object-fit: cover;
+      opacity: 0.94;
+      pointer-events: none;
+    }
+
+    /* 暗房审片台极克制黄铜光学刻度线框 */
+    #lighttable-reticle {
+      position: absolute;
+      inset: 44px;
+      border: 1px solid rgba(200, 168, 107, 0.14);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .reticle-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(200, 168, 107, 0.45);
+      border-style: solid;
+    }
+    .rc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .rc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .rc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .rc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    #hud-top {
+      position: absolute;
+      top: 66px;
+      left: 76px;
+      right: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.18em;
+      color: rgba(200, 168, 107, 0.72);
+      z-index: 40;
+      pointer-events: none;
+    }
+    .hud-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      margin-right: 12px;
+      box-shadow: 0 0 12px var(--crimson);
+      vertical-align: middle;
+    }
+
+    /* 场景层公共属性 */
+    .act {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 融黑摄影道具公共遮罩，杜绝任何方形贴纸硬边 */
+    .prop-fade {
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, rgba(0,0,0,0.65) 68%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, rgba(0,0,0,0.65) 68%, transparent 96%);
+    }
+
+    /* ============================================================
+       记忆点核心：朱红光学穿透束（The Crimson Penetration Beam）
+       ============================================================ */
+    #crimson-beam-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 32;
+      pointer-events: none;
+    }
+    #crimson-beam {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 4px;
+      height: 1200px;
+      margin-left: -2px;
+      margin-top: -600px;
+      background: linear-gradient(180deg, rgba(223,54,40,0) 0%, #FF5848 18%, #DF3628 50%, #FF5848 82%, rgba(223,54,40,0) 100%);
+      box-shadow: 0 0 24px 4px rgba(223, 54, 40, 0.75), 0 0 80px 14px rgba(223, 54, 40, 0.35);
+      transform-origin: center center;
+      opacity: 0;
+    }
+    #crimson-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 440px;
+      height: 440px;
+      margin-left: -220px;
+      margin-top: -220px;
+      border-radius: 50%;
+      border: 2px solid rgba(223, 54, 40, 0.85);
+      box-shadow: 0 0 36px rgba(223, 54, 40, 0.5), inset 0 0 28px rgba(223, 54, 40, 0.25);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       序幕：离岸档案与安全港幻灭 (0.00s - 12.85s)
+       ============================================================ */
+    #act-0-dossier-wrap {
+      position: absolute;
+      left: 50%;
+      top: 670px;
+      width: 960px;
+      height: 960px;
+      margin-left: -480px;
+      margin-top: -480px;
+      opacity: 1;
+    }
+    #act-0-dossier {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      filter: contrast(1.06) brightness(0.92);
+    }
+
+    #act-0-title-clip {
+      position: absolute;
+      left: 84px;
+      top: 215px;
+      z-index: 15;
+    }
+    #act-0-title-mask {
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    #act-0-kicker {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.24em;
+      color: var(--brass);
+      margin-bottom: 14px;
+      opacity: 0;
+    }
+    #act-0-title {
+      font-size: 106px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+      text-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
+      transform: translateY(130px);
+    }
+    #act-0-subtitle {
+      margin-top: 14px;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--ivory-soft);
+      letter-spacing: 0.06em;
+      opacity: 0;
+    }
+
+    /* 三张实体棉纸离岸注册证 */
+    #cert-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 545px;
+      height: 680px;
+      perspective: 1600px;
+      z-index: 20;
+    }
+    .cert-card {
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      width: 390px;
+      height: 510px;
+      margin-left: -195px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 252, 244, 0.96) 0%, #E7DEC9 56%, #D2C7AE 100%);
+      color: var(--paper-ink);
+      padding: 34px 32px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 250, 240, 0.75);
+      box-shadow:
+        0 34px 70px rgba(0, 0, 0, 0.78),
+        0 6px 18px rgba(0, 0, 0, 0.55),
+        inset 0 0 42px rgba(120, 96, 62, 0.12);
+      transform-style: preserve-3d;
+      opacity: 0;
+    }
+    .cert-inner-border {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(26, 24, 21, 0.22);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .cert-code {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.16em;
+      color: #6B6153;
+    }
+    .cert-place {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #161412;
+      margin-top: 18px;
+    }
+    .cert-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 22px;
+      color: #5C5347;
+      margin-top: 6px;
+    }
+    .cert-rule-lines {
+      margin-top: 32px;
+      border-top: 1px solid rgba(26, 24, 21, 0.18);
+      padding-top: 18px;
+      font-size: 22px;
+      line-height: 1.6;
+      color: #453E36;
+    }
+    .cert-foil-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid #9D7F49;
+      box-shadow: inset 0 0 14px rgba(157, 127, 73, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: #7D6234;
+      align-self: flex-end;
+    }
+    /* 被穿透后的 X 光遮罩晕 */
+    .cert-xray {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(223, 54, 40, 0.12), rgba(10, 13, 18, 0.85));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 朱红审查橡胶钢印 */
+    #rubber-stamp {
+      position: absolute;
+      left: 50%;
+      top: 1090px;
+      width: 540px;
+      margin-left: -270px;
+      padding: 20px 32px;
+      border: 5px solid var(--crimson);
+      box-shadow:
+        0 0 42px rgba(223, 54, 40, 0.45),
+        inset 0 0 24px rgba(223, 54, 40, 0.22);
+      background: rgba(14, 10, 12, 0.72);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      z-index: 36;
+      opacity: 0;
+    }
+    #rubber-stamp::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1.5px solid rgba(223, 54, 40, 0.65);
+      pointer-events: none;
+    }
+    .stamp-main {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #FF4C3D;
+      text-shadow: 0 0 20px rgba(223, 54, 40, 0.55);
+    }
+    .stamp-sub {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.26em;
+      color: rgba(255, 198, 190, 0.86);
+      margin-top: 6px;
+    }
+    #stamp-shockwave {
+      position: absolute;
+      left: 50%;
+      top: 1155px;
+      width: 560px;
+      height: 160px;
+      margin-left: -280px;
+      margin-top: -80px;
+      border: 2px solid rgba(223, 54, 40, 0.8);
+      opacity: 0;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       第一幕：多层磨砂胶片 50% 穿透 (12.75s - 21.37s)
+       ============================================================ */
+    #act-1-glass-bg {
+      position: absolute;
+      left: 50%;
+      top: 780px;
+      width: 980px;
+      height: 980px;
+      margin-left: -490px;
+      margin-top: -490px;
+      object-fit: cover;
+      opacity: 0;
+      filter: brightness(0.75) contrast(1.08);
+    }
+    #act-1-header {
+      position: absolute;
+      left: 76px;
+      right: 76px;
+      top: 156px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      opacity: 0;
+    }
+    .act-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.22em;
+      color: var(--brass);
+    }
+    .act-heading {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--ivory);
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+    #act-1-pct-hero {
+      text-align: right;
+      opacity: 0;
+    }
+    #pct-num {
+      font-family: var(--font-serif);
+      font-size: 138px;
+      font-weight: 700;
+      line-height: 0.88;
+      color: var(--ivory);
+      text-shadow: 0 12px 40px rgba(223, 54, 40, 0.35);
+    }
+    #pct-num span {
+      font-size: 64px;
+      color: var(--crimson);
+      margin-left: 4px;
+    }
+    #pct-caption {
+      font-size: 24px;
+      letter-spacing: 0.14em;
+      color: var(--ivory-soft);
+      margin-top: 10px;
+    }
+
+    /* 3D 磨砂玻璃堆栈容器 */
+    #glass-stack-stage {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 410px;
+      height: 920px;
+      perspective: 1800px;
+    }
+    .glass-plate {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      height: 176px;
+      background: linear-gradient(135deg, rgba(235, 240, 250, 0.11) 0%, rgba(180, 192, 210, 0.04) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 248, 236, 0.22);
+      border-bottom: 3px solid rgba(255, 248, 236, 0.34);
+      border-radius: 6px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      opacity: 0;
+    }
+    .gp-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gp-tag {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.18em;
+      color: var(--brass);
+    }
+    .gp-name {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--ivory);
+    }
+    .gp-desc {
+      font-size: 24px;
+      color: var(--ivory-soft);
+    }
+    .gp-node {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 248, 236, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--ivory-soft);
+      position: relative;
+      transition: none;
+    }
+    .gp-hit-halo {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid var(--crimson);
+      box-shadow: 0 0 28px var(--crimson);
+      opacity: 0;
+    }
+    /* L4 50% 透射红光进度条 */
+    #gp-l4-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(223, 54, 40, 0.34) 0%, rgba(223, 54, 40, 0.14) 100%);
+      border-right: 2px solid var(--crimson);
+      pointer-events: none;
+    }
+    #act-1-verdict {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 1365px;
+      border-top: 1px solid rgba(223, 54, 40, 0.55);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      opacity: 0;
+    }
+    .verdict-title {
+      font-size: 40px;
+      font-weight: 900;
+      color: #FF5547;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .verdict-code {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: var(--ivory-soft);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       第二幕：议事圆桌与钢化玻璃隔离墙 (21.37s - 30.17s)
+       ============================================================ */
+    #act-2-boardroom {
+      position: absolute;
+      left: 50%;
+      top: 840px;
+      width: 1020px;
+      height: 1365px;
+      margin-left: -510px;
+      margin-top: -682px;
+      object-fit: cover;
+      opacity: 0;
+      filter: brightness(0.76) contrast(1.06);
+    }
+    #act-2-header {
+      position: absolute;
+      left: 76px;
+      top: 156px;
+      opacity: 0;
+    }
+    /* 议事桌四个哑光金属圆盘铭牌席位 */
+    #seats-arena {
+      position: absolute;
+      inset: 0;
+    }
+    .seat-badge {
+      position: absolute;
+      width: 340px;
+      padding: 20px 26px;
+      background: linear-gradient(145deg, rgba(22, 27, 36, 0.92), rgba(10, 13, 18, 0.95));
+      backdrop-filter: blur(12px);
+      border-left: 3px solid var(--brass);
+      border-top: 1px solid rgba(200, 168, 107, 0.26);
+      border-right: 1px solid rgba(200, 168, 107, 0.12);
+      border-bottom: 1px solid rgba(200, 168, 107, 0.12);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+    }
+    .seat-badge::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      margin-top: -10px;
+      border-radius: 50%;
+      background: #141922;
+      border: 2px solid var(--brass);
+      box-shadow: 0 0 12px rgba(200, 168, 107, 0.5);
+    }
+    .seat-badge.conflicted {
+      border-left: none;
+      border-right: 3px solid var(--crimson);
+      border-top: 1px solid rgba(223, 54, 40, 0.35);
+      border-bottom: 1px solid rgba(223, 54, 40, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 42px rgba(223, 54, 40, 0.22);
+    }
+    .seat-badge.conflicted::before {
+      left: auto;
+      right: -13px;
+      border-color: var(--crimson);
+      background: #2A0E10;
+      box-shadow: 0 0 18px var(--crimson);
+    }
+    .seat-role {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      white-space: nowrap;
+    }
+    .seat-badge.conflicted .seat-role { color: #FF6B5E; }
+    .seat-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--ivory);
+      margin-top: 6px;
+    }
+    .seat-state {
+      font-size: 21px;
+      color: var(--ivory-soft);
+      margin-top: 4px;
+    }
+    /* 纸质「弃权」投票签，置于席位下方干净区避免遮字，先入后被烧穿飘散 */
+    #abstain-slip {
+      position: absolute;
+      left: 76px;
+      top: 965px;
+      width: 340px;
+      padding: 18px 20px;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
+      text-align: center;
+      z-index: 26;
+      opacity: 0;
+    }
+    #abstain-slip .slip-main { font-size: 34px; font-weight: 900; letter-spacing: 0.08em; }
+    #abstain-slip .slip-sub { font-family: var(--font-mono); font-size: 17px; color: #5E564A; margin-top: 4px; white-space: nowrap; }
+    #abstain-burn-line {
+      position: absolute;
+      left: -20px;
+      right: -20px;
+      top: 50%;
+      height: 4px;
+      background: #FF4C3D;
+      box-shadow: 0 0 24px 6px var(--crimson);
+      transform: scaleX(0);
+    }
+
+    /* 席位 C 射向右侧投委会的引力红线 */
+    #conflict-svg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    /* 厚重钢化玻璃物理隔离防火墙 */
+    #glass-firewall {
+      position: absolute;
+      left: 50%;
+      top: 340px;
+      width: 112px;
+      height: 980px;
+      margin-left: -56px;
+      background: linear-gradient(
+        90deg,
+        rgba(235, 244, 255, 0.06) 0%,
+        rgba(235, 244, 255, 0.22) 22%,
+        rgba(195, 210, 232, 0.09) 52%,
+        rgba(223, 54, 40, 0.16) 82%,
+        rgba(255, 250, 244, 0.28) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-left: 2px solid rgba(255, 250, 244, 0.45);
+      border-right: 2px solid rgba(223, 54, 40, 0.78);
+      box-shadow:
+        0 0 54px rgba(223, 54, 40, 0.28),
+        0 40px 80px rgba(0, 0, 0, 0.8);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .fw-text {
+      writing-mode: vertical-rl;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.34em;
+      color: var(--ivory);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    }
+    .fw-tag {
+      position: absolute;
+      bottom: -58px;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.2em;
+      color: #FF6B5E;
+      background: rgba(10, 13, 18, 0.92);
+      border: 1px solid rgba(223, 54, 40, 0.65);
+      padding: 8px 20px;
+    }
+
+    /* ============================================================
+       第三幕重做：暗调机密档案蓝图 × 检视镜局部光学透视显影
+       ============================================================ */
+    #act-3-camera-group {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 48%;
+    }
+    #act-3-header {
+      position: absolute;
+      left: 76px;
+      top: 156px;
+      opacity: 0;
+    }
+
+    /* 深炭黑暗房技术底版（完全融入暗房审片台，彻底消除突兀白纸板感） */
+    #dossier-sheet {
+      position: absolute;
+      left: 76px;
+      right: 76px;
+      top: 380px;
+      height: 860px;
+      background:
+        linear-gradient(160deg, rgba(24, 30, 42, 0.92) 0%, rgba(12, 16, 22, 0.96) 100%);
+      border: 1px solid rgba(200, 168, 107, 0.28);
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.9),
+        inset 0 0 60px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      opacity: 0;
+    }
+    /* 极细暗房工程暗格底纹 */
+    #dossier-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200, 168, 107, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 168, 107, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    /* 底层：模糊泛行业伪标签条（暗调陈旧感，等待被光圈剥离） */
+    #sheet-vague {
+      position: absolute;
+      inset: 0;
+      padding: 48px 50px;
+      z-index: 2;
+    }
+    .vague-kicker {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.16em;
+      color: rgba(184, 176, 162, 0.65);
+      margin-bottom: 30px;
+    }
+    .vague-sticker {
+      padding: 34px 36px;
+      margin-bottom: 44px;
+      background: rgba(234, 226, 209, 0.08);
+      border: 1px dashed rgba(234, 226, 209, 0.26);
+      color: rgba(239, 233, 220, 0.56);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vs-text {
+      font-size: 42px;
+      font-weight: 900;
+      filter: blur(1.1px);
+      letter-spacing: 0.06em;
+    }
+    .vs-badge {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      color: rgba(223, 54, 40, 0.72);
+      border: 1px solid rgba(223, 54, 40, 0.4);
+      padding: 6px 14px;
+    }
+
+    /* 表层：真实高精度技术参数蓝图（先在光学圆镜内局部显影，再随扫描完成逐行展开） */
+    #sheet-truth {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(28, 35, 48, 0.98) 0%, rgba(11, 14, 20, 0.99) 100%);
+      padding: 48px 50px;
+      z-index: 4;
+      clip-path: circle(0px at 464px 200px);
+      -webkit-clip-path: circle(0px at 464px 200px);
+    }
+    /* 第三幕末尾整版显影层，替代奇怪的大黑洞剪裁 */
+    #sheet-truth-revealed {
+      position: absolute;
+      inset: 0;
+      padding: 48px 50px;
+      z-index: 3;
+      opacity: 0;
+    }
+    .truth-kicker {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.18em;
+      color: #FF5B4D;
+      margin-bottom: 34px;
+    }
+    .truth-row {
+      padding: 24px 0 30px;
+      border-bottom: 1px solid rgba(200, 168, 107, 0.16);
+      margin-bottom: 22px;
+    }
+    .truth-row:last-child { border-bottom: none; margin-bottom: 0; }
+    .truth-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+    .truth-label {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--ivory);
+    }
+    .truth-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--brass);
+      letter-spacing: 0.08em;
+    }
+    .truth-sub {
+      font-size: 22px;
+      color: var(--ivory-soft);
+      margin-bottom: 16px;
+    }
+    .truth-track {
+      height: 8px;
+      background: rgba(255, 248, 236, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .truth-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brass) 0%, var(--crimson) 100%);
+      box-shadow: 0 0 18px rgba(223, 54, 40, 0.65);
+    }
+
+    /* 实体德国精密光学检视镜（直径加大到 620px，镜内清晰可见整条参数刻度，不切半截字） */
+    #loupe-rig {
+      position: absolute;
+      left: 540px;
+      top: 560px;
+      width: 620px;
+      height: 620px;
+      margin-left: -310px;
+      margin-top: -310px;
+      pointer-events: none;
+      z-index: 34;
+      opacity: 0;
+    }
+    #loupe-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 29.5%, rgba(0,0,0,0.45) 32%, #000 34.5%, #000 47.5%, transparent 51%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 29.5%, rgba(0,0,0,0.45) 32%, #000 34.5%, #000 47.5%, transparent 51%);
+      filter: contrast(1.12) drop-shadow(0 30px 55px rgba(0, 0, 0, 0.9));
+    }
+    #loupe-red-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 316px;
+      height: 316px;
+      margin-left: -158px;
+      margin-top: -158px;
+      border-radius: 50%;
+      border: 2px solid rgba(223, 54, 40, 0.88);
+      box-shadow: 0 0 32px rgba(223, 54, 40, 0.5), inset 0 0 22px rgba(223, 54, 40, 0.16);
+    }
+
+    /* ============================================================
+       终章落版海报 (38.80s - 43.00s)
+       ============================================================ */
+    #act-4-finale {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 90px 180px;
+      z-index: 38;
+      opacity: 0;
+    }
+    #finale-kicker {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.34em;
+      color: var(--brass);
+      margin-bottom: 26px;
+    }
+    #finale-title {
+      font-size: 132px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--ivory);
+      text-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+      padding-left: 0.14em;
+    }
+    #finale-line {
+      width: 680px;
+      height: 3px;
+      margin: 40px 0;
+      background: linear-gradient(90deg, rgba(223,54,40,0) 0%, #FF4C3D 20%, #DF3628 80%, rgba(223,54,40,0) 100%);
+      box-shadow: 0 0 28px rgba(223, 54, 40, 0.85);
+      transform: scaleX(0);
+    }
+    #finale-sub {
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--ivory-soft);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       全局胶片暗角、颗粒与电影字幕层
+       ============================================================ */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(5, 7, 10, 0.72) 100%);
+      pointer-events: none;
+      z-index: 45;
+    }
+    #film-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 46;
+      mix-blend-mode: overlay;
+    }
+
+    #subtitle-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 460px;
+      background: linear-gradient(to top, rgba(5, 7, 10, 0.92) 0%, rgba(5, 7, 10, 0.55) 58%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 84px 235px;
+      z-index: 50;
+      pointer-events: none;
+    }
+    #subtitle-text {
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: 0.05em;
+      color: #F4EFE4;
+      text-align: center;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+      max-width: 900px;
+    }
+    #subtitle-layer.hidden { opacity: 0; }
+
+    /* ============================================================
+       浏览器播放控制条（?export=1 时自动彻底隐藏）
+       ============================================================ */
+    #player-ui {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: min(740px, calc(100vw - 32px));
+      padding: 12px 18px;
+      background: rgba(12, 16, 23, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 248, 236, 0.14);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 999;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #player-ui.ui-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(20px);
+    }
+    body.export-mode #player-ui,
+    body.export-mode #ui-show-pill {
+      display: none !important;
+    }
+    .ctrl-btn {
+      background: rgba(255, 248, 236, 0.08);
+      border: 1px solid rgba(255, 248, 236, 0.16);
+      color: var(--ivory);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: rgba(223, 54, 40, 0.25); border-color: rgba(223, 54, 40, 0.6); }
+    .ctrl-btn.active { background: rgba(223, 54, 40, 0.35); border-color: var(--crimson); }
+    #scrubber {
+      flex: 1;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+    #time-display {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ivory-soft);
+      min-width: 112px;
+      text-align: right;
+    }
+    #ui-show-pill {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1000;
+      display: none;
+    }
+    body:not(.export-mode) #player-ui.ui-hidden + #ui-show-pill {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage-scaler">
+      <div id="camera-rig">
+        <!-- 全局暗房毛玻璃审片台底图 -->
+        <img id="bg-table" src="assets/art/bg-lighttable.png" alt="" />
+
+        <!-- 黄铜精密光学标尺外框 -->
+        <div id="lighttable-reticle">
+          <div class="reticle-corner rc-tl"></div>
+          <div class="reticle-corner rc-tr"></div>
+          <div class="reticle-corner rc-bl"></div>
+          <div class="reticle-corner rc-br"></div>
+        </div>
+
+        <div id="hud-top">
+          <div><span class="hud-dot"></span>CASE // OISP-851</div>
+          <div id="hud-act-code">PROLOGUE · OFFSHORE MYTH</div>
+        </div>
+
+        <!-- ==================== 序幕：安全港幻灭 ==================== -->
+        <div id="act-0" class="act">
+          <div id="act-0-dossier-wrap">
+            <img id="act-0-dossier" class="prop-fade" src="assets/art/prop-offshore-dossier.png" alt="" />
+          </div>
+
+          <div id="act-0-title-clip">
+            <div id="act-0-kicker">CROSS-BORDER COMPLIANCE // 01</div>
+            <div id="act-0-title-mask">
+              <div id="act-0-title">致命误区</div>
+            </div>
+            <div id="act-0-subtitle">境外注册地 ≠ 跨境审查安全港</div>
+          </div>
+
+          <div id="cert-stage">
+            <div id="cert-ky" class="cert-card">
+              <div class="cert-inner-border">
+                <div>
+                  <div class="cert-code">CERT // KY-01 · EXEMPTED</div>
+                  <div class="cert-place">开曼群岛</div>
+                  <div class="cert-en">Cayman Islands Holding</div>
+                  <div class="cert-rule-lines">离岸豁免主体架构<br />注册地外衣遮蔽层</div>
+                </div>
+                <div class="cert-foil-seal">KY</div>
+              </div>
+              <div class="cert-xray"></div>
+            </div>
+
+            <div id="cert-sg" class="cert-card">
+              <div class="cert-inner-border">
+                <div>
+                  <div class="cert-code">CERT // SG-02 · PTE. LTD.</div>
+                  <div class="cert-place">新加坡</div>
+                  <div class="cert-en">Singapore SPV Structure</div>
+                  <div class="cert-rule-lines">区域中转控股平台<br />名义独立运营壳层</div>
+                </div>
+                <div class="cert-foil-seal">SG</div>
+              </div>
+              <div class="cert-xray"></div>
+            </div>
+
+            <div id="cert-hk" class="cert-card">
+              <div class="cert-inner-border">
+                <div>
+                  <div class="cert-code">CERT // HK-03 · LIMITED</div>
+                  <div class="cert-place">中国香港</div>
+                  <div class="cert-en">Hong Kong Special Vehicle</div>
+                  <div class="cert-rule-lines">跨境资金通道主体<br />浅层合规隔离预期</div>
+                </div>
+                <div class="cert-foil-seal">HK</div>
+              </div>
+              <div class="cert-xray"></div>
+            </div>
+          </div>
+
+          <div id="stamp-shockwave"></div>
+          <div id="rubber-stamp">
+            <div class="stamp-main">非安全港</div>
+            <div class="stamp-sub">LOOK-THROUGH TRIGGERED // 幻想打破</div>
+          </div>
+        </div>
+
+        <!-- ==================== 第一幕：50% 多层穿透 ==================== -->
+        <div id="act-1" class="act">
+          <img id="act-1-glass-bg" class="prop-fade" src="assets/art/prop-glass-stack.png" alt="" />
+
+          <div id="act-1-header">
+            <div>
+              <div class="act-eyebrow">ACT I // 股权穿透红线</div>
+              <div class="act-heading">多层间接持股</div>
+            </div>
+            <div id="act-1-pct-hero">
+              <div id="pct-num">50<span>%</span></div>
+              <div id="pct-caption">实质穿透阈值</div>
+            </div>
+          </div>
+
+          <div id="glass-stack-stage">
+            <div id="gp-1" class="glass-plate" style="top: 10px">
+              <div class="gp-left">
+                <div class="gp-tag">LAYER 01 // 资金源头</div>
+                <div class="gp-name">美元 LP（涉及受限人士）</div>
+                <div class="gp-desc">穿透审查真正锁定的源头控制与出资人</div>
+              </div>
+              <div class="gp-node">L1<div class="gp-hit-halo" id="halo-1"></div></div>
+            </div>
+
+            <div id="gp-2" class="glass-plate" style="top: 230px">
+              <div class="gp-left">
+                <div class="gp-tag">LAYER 02 // 离岸壳层</div>
+                <div class="gp-name">开曼 / 新加坡基金主体</div>
+                <div class="gp-desc">表层设立协议，无法阻断上游权益追踪</div>
+              </div>
+              <div class="gp-node">L2<div class="gp-hit-halo" id="halo-2"></div></div>
+            </div>
+
+            <div id="gp-3" class="glass-plate" style="top: 450px">
+              <div class="gp-left">
+                <div class="gp-tag">LAYER 03 // 持股通道</div>
+                <div class="gp-name">香港 SPV 中间层</div>
+                <div class="gp-desc">多层嵌套仅拉长链路，不稀释监管责任</div>
+              </div>
+              <div class="gp-node">L3<div class="gp-hit-halo" id="halo-3"></div></div>
+            </div>
+
+            <div id="gp-4" class="glass-plate" style="top: 670px; overflow: hidden;">
+              <div id="gp-l4-fill"></div>
+              <div class="gp-left" style="position: relative; z-index: 2;">
+                <div class="gp-tag">LAYER 04 // 标的落地</div>
+                <div class="gp-name">底层标的持股达 50%</div>
+                <div class="gp-desc">一旦合并计算触及 50% 红线，直接穿透</div>
+              </div>
+              <div class="gp-node" style="position: relative; z-index: 2;">L4<div class="gp-hit-halo" id="halo-4"></div></div>
+            </div>
+          </div>
+
+          <div id="act-1-verdict">
+            <div class="verdict-title">穿透监管 · 全链触发</div>
+            <div class="verdict-code">PENETRATION RULE // 50%</div>
+          </div>
+        </div>
+
+        <!-- ==================== 第二幕：投委会物理隔离 ==================== -->
+        <div id="act-2" class="act">
+          <img id="act-2-boardroom" class="prop-fade" src="assets/art/prop-boardroom.png" alt="" />
+
+          <div id="act-2-header">
+            <div class="act-eyebrow">ACT II // 治理决策边界</div>
+            <div class="act-heading">投委会前期物理隔离</div>
+          </div>
+
+          <svg id="conflict-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path id="conflict-arc-1" d="M 386 790 C 500 790, 560 720, 684 720" fill="none" stroke="#DF3628" stroke-width="3.5" stroke-dasharray="10 8" opacity="0" />
+            <path id="conflict-arc-2" d="M 386 830 C 500 830, 560 950, 684 950" fill="none" stroke="#DF3628" stroke-width="3.5" stroke-dasharray="10 8" opacity="0" />
+            <path id="conflict-arc-3" d="M 386 870 C 500 870, 560 1180, 684 1180" fill="none" stroke="#DF3628" stroke-width="3.5" stroke-dasharray="10 8" opacity="0" />
+          </svg>
+
+          <div id="seats-arena">
+            <div id="seat-c" class="seat-badge conflicted" style="left: 76px; top: 735px;">
+              <div class="seat-role">SEAT C // 受限关联席位</div>
+              <div class="seat-title">相关决策人</div>
+              <div id="seat-c-state" class="seat-state">存在穿透决策影响</div>
+            </div>
+
+            <div id="seat-a" class="seat-badge" style="right: 76px; top: 645px;">
+              <div class="seat-role">SEAT A // 独立治理</div>
+              <div class="seat-title">独立表决席位</div>
+              <div class="seat-state">无受限关联方参与</div>
+            </div>
+
+            <div id="seat-b" class="seat-badge" style="right: 76px; top: 875px;">
+              <div class="seat-role">SEAT B // 独立治理</div>
+              <div class="seat-title">独立表决席位</div>
+              <div class="seat-state">独立合规尽调记录</div>
+            </div>
+
+            <div id="seat-d" class="seat-badge" style="right: 76px; top: 1105px;">
+              <div class="seat-role">SEAT D // 独立治理</div>
+              <div class="seat-title">独立表决席位</div>
+              <div class="seat-state">项目决策权完整隔离</div>
+            </div>
+          </div>
+
+          <div id="abstain-slip">
+            <div class="slip-main">仅投票时弃权</div>
+            <div class="slip-sub">FINAL VOTE ABSTAIN // 已经不够</div>
+            <div id="abstain-burn-line"></div>
+          </div>
+
+          <div id="glass-firewall">
+            <div class="fw-text">前期隔离回避机制</div>
+            <div class="fw-tag">PHYSICAL ISOLATION // LOCKED</div>
+          </div>
+        </div>
+
+        <!-- ==================== 第三幕：光学检视与参数边界 ==================== -->
+        <div id="act-3" class="act">
+          <div id="act-3-camera-group">
+            <div id="act-3-header">
+              <div class="act-eyebrow">ACT III // 实质业务核验</div>
+              <div class="act-heading">剔除泛标签 · 锚定真参数</div>
+            </div>
+
+            <div id="dossier-sheet">
+              <div id="dossier-grid"></div>
+
+              <!-- 底层：模糊泛行业伪标签（暗调低调，等待检视镜逐行穿透剥离） -->
+              <div id="sheet-vague">
+                <div class="vague-kicker">UNVERIFIED INDUSTRY LABELS // 模糊泛标签（失效）</div>
+                <div class="vague-sticker" style="transform: rotate(-0.9deg);">
+                  <span class="vs-text">“广义智能制造”</span>
+                  <span class="vs-badge">VAGUE // 失效</span>
+                </div>
+                <div class="vague-sticker" style="transform: rotate(0.7deg);">
+                  <span class="vs-text">“通用 AI 应用”</span>
+                  <span class="vs-badge">VAGUE // 失效</span>
+                </div>
+                <div class="vague-sticker" style="transform: rotate(-0.5deg); margin-bottom: 0;">
+                  <span class="vs-text">“前沿科技服务”</span>
+                  <span class="vs-badge">VAGUE // 失效</span>
+                </div>
+              </div>
+
+              <!-- 扫描完成后整版浮雕显影的精准技术蓝图层 -->
+              <div id="sheet-truth-revealed">
+                <div class="truth-kicker">OPTICAL AUDIT VERIFIED // 真实参数与研发边界</div>
+
+                <div class="truth-row">
+                  <div class="truth-head">
+                    <span class="truth-label">1. 真实产品物理参数</span>
+                    <span class="truth-val">≤ 14 NM // SPEC</span>
+                  </div>
+                  <div class="truth-sub">摒弃笼统门类描述，明确写清工艺制程与实测物理指标</div>
+                  <div class="truth-track"><div id="rbar-1" class="truth-bar" style="width: 92%"></div></div>
+                </div>
+
+                <div class="truth-row">
+                  <div class="truth-head">
+                    <span class="truth-label">2. 核心算力与性能上限</span>
+                    <span class="truth-val">FLOPS // THRESHOLD</span>
+                  </div>
+                  <div class="truth-sub">逐项列明运算密度、互联带宽及触发审查的性能阈值</div>
+                  <div class="truth-track"><div id="rbar-2" class="truth-bar" style="width: 80%"></div></div>
+                </div>
+
+                <div class="truth-row">
+                  <div class="truth-head">
+                    <span class="truth-label">3. 敏感技术研发边界</span>
+                    <span class="truth-val">R&amp;D BOUNDARY</span>
+                  </div>
+                  <div class="truth-sub">划定受限技术路线隔离带，签约条款前完成穿透排雷</div>
+                  <div class="truth-track"><div id="rbar-3" class="truth-bar" style="width: 96%"></div></div>
+                </div>
+              </div>
+
+              <!-- 镜片圆孔内部实时光学透视层（精确对齐黄铜检视镜内圈） -->
+              <div id="sheet-truth">
+                <div class="truth-kicker">OPTICAL AUDIT VERIFIED // 真实参数与研发边界</div>
+
+                <div class="truth-row">
+                  <div class="truth-head">
+                    <span class="truth-label">1. 真实产品物理参数</span>
+                    <span class="truth-val">≤ 14 NM // SPEC</span>
+                  </div>
+                  <div class="truth-sub">摒弃笼统门类描述，明确写清工艺制程与实测物理指标</div>
+                  <div class="truth-track"><div id="tbar-1" class="truth-bar"></div></div>
+                </div>
+
+                <div class="truth-row">
+                  <div class="truth-head">
+                    <span class="truth-label">2. 核心算力与性能上限</span>
+                    <span class="truth-val">FLOPS // THRESHOLD</span>
+                  </div>
+                  <div class="truth-sub">逐项列明运算密度、互联带宽及触发审查的性能阈值</div>
+                  <div class="truth-track"><div id="tbar-2" class="truth-bar"></div></div>
+                </div>
+
+                <div class="truth-row">
+                  <div class="truth-head">
+                    <span class="truth-label">3. 敏感技术研发边界</span>
+                    <span class="truth-val">R&amp;D BOUNDARY</span>
+                  </div>
+                  <div class="truth-sub">划定受限技术路线隔离带，签约条款前完成穿透排雷</div>
+                  <div class="truth-track"><div id="tbar-3" class="truth-bar"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 德国精密光学检视镜 -->
+            <div id="loupe-rig">
+              <img id="loupe-img" src="assets/art/prop-optical-loupe.png" alt="" />
+              <div id="loupe-red-ring"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 终章落版 ==================== -->
+        <div id="act-4-finale">
+          <div id="finale-kicker">CROSS-BORDER TRANSACTION // 合规先行</div>
+          <div id="finale-title">穿透排雷</div>
+          <div id="finale-line"></div>
+          <div id="finale-sub">敲定条款前务必完成底层核验<br />PRE-SIGNING LOOK-THROUGH AUDIT</div>
+        </div>
+
+        <!-- ==================== 记忆点：贯穿全片的朱红光束 ==================== -->
+        <div id="crimson-beam-layer">
+          <div id="crimson-beam"></div>
+          <div id="crimson-ring"></div>
+        </div>
+      </div>
+
+      <!-- 暗角与电影 35mm 颗粒 -->
+      <div id="vignette"></div>
+      <svg id="film-grain" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <filter id="grain-filter">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="17" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="1080" height="1920" filter="url(#grain-filter)" />
+      </svg>
+
+      <!-- 电影感柔和字幕带 -->
+      <div id="subtitle-layer">
+        <div id="subtitle-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浏览器离线播放器控制栏（?export=1 时隐藏） -->
+  <div id="player-ui">
+    <button id="btn-play" class="ctrl-btn">播放</button>
+    <button id="btn-replay" class="ctrl-btn">重播</button>
+    <input id="scrubber" type="range" min="0" max="43" step="0.01" value="0" />
+    <span id="time-display">00:00.0 / 00:43.0</span>
+    <button id="btn-sub" class="ctrl-btn active">字幕: 开</button>
+    <button id="btn-mute" class="ctrl-btn active">声音: 开</button>
+    <button id="btn-hide" class="ctrl-btn">隐藏</button>
+  </div>
+  <button id="ui-show-pill" class="ctrl-btn">显示控制条 (H)</button>
+  <audio id="bgm-audio" preload="auto" src="assets/audio/mix.wav"></audio>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      const DURATION = 43.0;
+      const isExport = new URLSearchParams(window.location.search).get("export") === "1";
+      if (isExport) {
+        document.body.classList.add("export-mode");
+        const ae = document.getElementById("bgm-audio");
+        if (ae) { ae.removeAttribute("src"); ae.load(); }
+      }
+
+      // 等比自适应窗口缩放（导出模式严格保持 1080x1920 像素 1:1）
+      const scaler = document.getElementById("stage-scaler");
+      function resizeStage() {
+        if (isExport) {
+          scaler.style.transform = "scale(1)";
+          return;
+        }
+        const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920) * 0.96;
+        scaler.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      window.addEventListener("resize", resizeStage);
+      resizeStage();
+
+      // 精确字幕段落（对齐 mix.wav 中 0.10s voice_offset_sec 后的发声时刻）
+      const SUBTITLES = [
+        { start: 0.15, end: 2.68, text: "很多老板和投资人有个致命的误区：" },
+        { start: 2.75, end: 6.08, text: "觉得把主体注册在开曼、新加坡或香港，" },
+        { start: 6.12, end: 8.10, text: "就能避开跨境投资审查。" },
+        { start: 8.15, end: 10.48, text: "但新规明确打破了这种幻想，" },
+        { start: 10.52, end: 12.78, text: "境外注册地根本不是安全港。" },
+        { start: 12.82, end: 17.35, text: "第一，哪怕底层标的通过多层架构间接持股达百分之五十，" },
+        { start: 17.40, end: 19.72, text: "只要资金源头涉及受限人士，" },
+        { start: 19.76, end: 21.38, text: "依然会被穿透监管。" },
+        { start: 21.42, end: 24.30, text: "第二，基金投委会里有相关决策人，" },
+        { start: 24.36, end: 27.16, text: "仅仅在最后投票时弃权已经不够，" },
+        { start: 27.22, end: 29.85, text: "必须从前期就建立严格的隔离回避机制。" },
+        { start: 30.20, end: 33.05, text: "第三，别再用泛泛的行业标签去套规则，" },
+        { start: 33.10, end: 36.40, text: "必须把真实产品参数和研发边界写清楚。" },
+        { start: 36.95, end: 38.95, text: "跨境交易，合规先行，" },
+        { start: 39.00, end: 41.88, text: "敲定条款前务必做好穿透排雷。" }
+      ];
+
+      const subTextEl = document.getElementById("subtitle-text");
+      const hudActEl = document.getElementById("hud-act-code");
+      const ACT_TAGS = [
+        { t: 0.0, label: "PROLOGUE // OFFSHORE MYTH" },
+        { t: 12.75, label: "ACT I // 50% LOOK-THROUGH" },
+        { t: 21.37, label: "ACT II // EARLY ISOLATION" },
+        { t: 30.17, label: "ACT III // OPTICAL AUDIT" },
+        { t: 38.95, label: "FINALE // PRE-SIGNING CLEARANCE" }
+      ];
+
+      // ============================================================
+      // 单一确定性 GSAP 主时间轴（43.0 秒）
+      // ============================================================
+      const tl = gsap.timeline({ paused: true });
+
+      // 初始隐藏各后续幕与冲击波框
+      tl.set(["#act-1", "#act-2", "#act-3", "#act-4-finale", "#stamp-shockwave"], { opacity: 0 }, 0);
+      tl.set("#act-0", { opacity: 1 }, 0);
+      tl.set("#sheet-truth", { clipPath: "circle(0px at 464px 200px)", WebkitClipPath: "circle(0px at 464px 200px)" }, 0);
+
+      // -------------------- 序幕 (0.00s - 12.75s) --------------------
+      // 首帧即呈现暗房机密档案 + 黄铜公章，缓慢推进建立纵深
+      tl.fromTo("#act-0-dossier-wrap", { scale: 1.0, y: 0 }, { scale: 1.06, y: -18, duration: 8.8, ease: "sine.inOut" }, 0);
+      tl.to("#act-0-kicker", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.20);
+      tl.fromTo("#act-0-title", { y: 130 }, { y: 0, duration: 0.85, ease: "back.out(1.2)" }, 0.45);
+      tl.fromTo("#act-0-subtitle", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 1.15);
+
+      // 4.11s / 4.77s / 5.55s：三张棉纸离岸注册证带真实物理阻尼扇形展开
+      tl.fromTo("#cert-ky",
+        { opacity: 0, x: -340, y: 140, rotationZ: -16, rotationY: 24, scale: 0.88 },
+        { opacity: 1, x: -245, y: 20, rotationZ: -7, rotationY: 6, scale: 0.94, duration: 0.65, ease: "power3.out" },
+        4.05
+      );
+      tl.fromTo("#cert-sg",
+        { opacity: 0, x: 0, y: 180, rotationZ: 4, scale: 0.9 },
+        { opacity: 1, x: 0, y: -10, rotationZ: -1, scale: 0.98, duration: 0.65, ease: "power3.out" },
+        4.72
+      );
+      tl.fromTo("#cert-hk",
+        { opacity: 0, x: 340, y: 140, rotationZ: 16, rotationY: -24, scale: 0.88 },
+        { opacity: 1, x: 245, y: 26, rotationZ: 7, rotationY: -6, scale: 0.94, duration: 0.65, ease: "power3.out" },
+        5.50
+      );
+
+      // 6.45s（「避开跨境」）：三证向中间聚拢叠压
+      tl.to("#cert-ky", { x: -90, y: 10, rotationZ: -3, duration: 1.1, ease: "power2.inOut" }, 6.45);
+      tl.to("#cert-hk", { x: 90, y: 14, rotationZ: 3, duration: 1.1, ease: "power2.inOut" }, 6.45);
+
+      // 8.15s（「但新规」）：背光压暗蓄力
+      tl.to("#act-0-dossier", { opacity: 0.32, filter: "contrast(1.2) brightness(0.55)", duration: 0.75, ease: "power2.inOut" }, 8.15);
+
+      // 9.05s（「打破」）：朱红光学手术刀光束极速劈穿 + 物理震颤 + X光透视分裂
+      tl.set("#crimson-beam", { left: "50%", top: "46%", width: 6, height: 1120, marginLeft: -3, marginTop: -560, rotation: 24, scaleY: 0, opacity: 1 }, 9.00);
+      tl.to("#crimson-beam", { scaleY: 1, duration: 0.22, ease: "power4.in" }, 9.02);
+      // 击穿瞬间的确定性相机短促震颤
+      tl.to("#camera-rig", { x: -7, y: 6, duration: 0.04 }, 9.18);
+      tl.to("#camera-rig", { x: 6, y: -5, duration: 0.04 }, 9.22);
+      tl.to("#camera-rig", { x: -3, y: 3, duration: 0.05 }, 9.26);
+      tl.to("#camera-rig", { x: 0, y: 0, duration: 0.08, ease: "power2.out" }, 9.31);
+
+      // 三证沿劈裂口分离并退化为 X 光透视态
+      tl.to("#cert-ky", { x: -240, y: 40, rotationZ: -11, opacity: 0.45, duration: 0.55, ease: "power3.out" }, 9.18);
+      tl.to("#cert-sg", { y: 44, scale: 0.92, opacity: 0.38, duration: 0.55, ease: "power3.out" }, 9.18);
+      tl.to("#cert-hk", { x: 240, y: 42, rotationZ: 11, opacity: 0.45, duration: 0.55, ease: "power3.out" }, 9.18);
+      tl.to(".cert-xray", { opacity: 0.78, duration: 0.45 }, 9.18);
+
+      // 10.55s（「境外注册地根本不是安全港」）：朱红钢印重锤砸落
+      tl.fromTo("#rubber-stamp",
+        { opacity: 0, scale: 2.1, rotation: -8 },
+        { opacity: 1, scale: 1.0, rotation: -2.5, duration: 0.26, ease: "power4.in" },
+        10.52
+      );
+      tl.to("#camera-rig", { y: 8, duration: 0.04 }, 10.76);
+      tl.to("#camera-rig", { y: -4, duration: 0.05 }, 10.80);
+      tl.to("#camera-rig", { y: 0, duration: 0.10, ease: "power2.out" }, 10.85);
+      tl.fromTo("#stamp-shockwave", { opacity: 0.9, scale: 0.95 }, { opacity: 0, scale: 1.42, duration: 0.65, ease: "power2.out", immediateRender: false }, 10.76);
+
+      // -------------------- 镜头传递 #1 (12.60s - 13.40s) --------------------
+      // 朱红光束不消失，旋转拉直为垂直穿透光柱，带入第一幕 3D 磨砂玻璃堆栈
+      tl.to("#act-0", { opacity: 0, scale: 0.94, duration: 0.65, ease: "power2.in" }, 12.55);
+      tl.to("#crimson-beam", {
+        left: "880px",
+        top: "50%",
+        width: 4,
+        height: 1220,
+        marginLeft: -2,
+        marginTop: -610,
+        rotation: 0,
+        scaleY: 1,
+        opacity: 0.9,
+        duration: 0.75,
+        ease: "power3.inOut"
+      }, 12.60);
+
+      // -------------------- 第一幕：50% 穿透 (12.75s - 21.37s) --------------------
+      tl.set("#act-1", { opacity: 1 }, 12.75);
+      tl.fromTo("#act-1-glass-bg", { opacity: 0, scale: 1.08 }, { opacity: 0.62, scale: 1.0, duration: 1.1, ease: "power2.out" }, 12.80);
+      tl.fromTo("#act-1-header", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 13.00);
+
+      // 14.70s（「多层架构」）：4 层悬浮磨砂光学玻璃在 3D 空间垂直展开
+      const plateTimes = [14.10, 14.45, 14.80, 15.15];
+      plateTimes.forEach((pt, idx) => {
+        tl.fromTo(`#gp-${idx + 1}`,
+          { opacity: 0, y: 70, rotationX: 22, scale: 0.92 },
+          { opacity: 1, y: 0, rotationX: 8, scale: 1.0, duration: 0.65, ease: "power3.out" },
+          pt
+        );
+      });
+
+      // 16.32s（「百分之五十」）：巨型衬线 50% + L4 底层红光灌注
+      tl.fromTo("#act-1-pct-hero", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 16.25);
+      tl.to("#gp-l4-fill", { width: "50%", duration: 0.85, ease: "power3.out" }, 16.35);
+
+      // 17.75s - 19.60s（「只要资金源头涉及受限人士，依然会被穿透监管」）：光束逐层向下打穿 L1->L4
+      const hitTimes = [17.70, 18.25, 18.80, 19.35];
+      hitTimes.forEach((ht, idx) => {
+        tl.to(`#halo-${idx + 1}`, { opacity: 1, scale: 1.15, duration: 0.28, ease: "power2.out" }, ht);
+        tl.to(`#gp-${idx + 1}`, { borderColor: "rgba(223, 54, 40, 0.75)", duration: 0.3 }, ht);
+        tl.to(`#gp-${idx + 1} .gp-node`, { color: "#FFFFFF", borderColor: "#DF3628", backgroundColor: "rgba(223, 54, 40, 0.35)", duration: 0.25 }, ht);
+      });
+      tl.fromTo("#act-1-verdict", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 20.35);
+
+      // -------------------- 镜头传递 #2 (21.25s - 22.05s) --------------------
+      // 垂直穿透光柱推入中轴，化为俯拍议事桌上的警戒激光基准线
+      tl.to("#act-1", { opacity: 0, y: -30, duration: 0.55, ease: "power2.in" }, 21.25);
+      tl.to("#crimson-beam", {
+        left: "50%",
+        top: "50%",
+        width: 3,
+        height: 1020,
+        marginLeft: -1.5,
+        marginTop: -510,
+        opacity: 0.85,
+        duration: 0.7,
+        ease: "power3.inOut"
+      }, 21.25);
+
+      // -------------------- 第二幕：投委会物理隔离 (21.37s - 30.17s) --------------------
+      tl.set("#act-2", { opacity: 1 }, 21.35);
+      tl.fromTo("#act-2-boardroom", { opacity: 0, scale: 1.08 }, { opacity: 0.82, scale: 1.0, duration: 1.0, ease: "power2.out" }, 21.40);
+      tl.fromTo("#act-2-header", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 21.60);
+
+      // 22.00s（「基金投委会」）：4 枚金属席位向心亮起
+      tl.fromTo("#seat-a", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.00);
+      tl.fromTo("#seat-b", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.15);
+      tl.fromTo("#seat-d", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.30);
+
+      // 23.25s（「相关决策人」）：左侧关联席位 C 带着冲突红线入画
+      tl.fromTo("#seat-c", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 23.20);
+      tl.to(["#conflict-arc-1", "#conflict-arc-2", "#conflict-arc-3"], { opacity: 0.85, stagger: 0.1, duration: 0.45 }, 23.60);
+
+      // 25.35s（「投票时弃权」）：轻飘飘的纸质弃权签滑入盖住，但红线仍在
+      tl.fromTo("#abstain-slip", { opacity: 0, y: -36, rotation: -3 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.45, ease: "power2.out" }, 25.30);
+
+      // 26.30s（「已经不够」）：弃权纸签被底层朱红警戒光当场烧穿撕裂
+      tl.to("#abstain-burn-line", { scaleX: 1, duration: 0.25, ease: "power4.in" }, 26.25);
+      tl.to("#abstain-slip", { opacity: 0, scale: 1.08, y: 22, rotation: -6, duration: 0.45, ease: "power2.in" }, 26.55);
+
+      // 28.85s（「建立严格的隔离回避机制」）：厚重磨砂钢化玻璃防火墙自上轰然砸落锁死！
+      tl.fromTo("#glass-firewall",
+        { opacity: 0, y: -620, scaleY: 0.85 },
+        { opacity: 1, y: 0, scaleY: 1, duration: 0.34, ease: "power4.in" },
+        28.75
+      );
+      // 重击物理震颤 + 彻底切断所有红线
+      tl.to("#camera-rig", { y: 10, duration: 0.04 }, 29.09);
+      tl.to("#camera-rig", { y: -5, duration: 0.05 }, 29.13);
+      tl.to("#camera-rig", { y: 0, duration: 0.12, ease: "power2.out" }, 29.18);
+      tl.to(["#conflict-arc-1", "#conflict-arc-2", "#conflict-arc-3"], { opacity: 0, duration: 0.18 }, 29.09);
+      tl.to("#crimson-beam", { opacity: 0.18, duration: 0.35 }, 29.09);
+      tl.set("#seat-c-state", { innerText: "已物理隔离出决策链" }, 29.15);
+
+      // -------------------- 镜头传递 #3 (30.00s - 30.80s) --------------------
+      // 防火墙收束折射为光学圆环，实体黄铜检视镜平滑切入第三幕
+      tl.to("#act-2", { opacity: 0, scale: 0.96, duration: 0.6, ease: "power2.in" }, 30.05);
+      tl.to("#crimson-beam", { opacity: 0, duration: 0.25 }, 30.05);
+      tl.fromTo("#crimson-ring",
+        { opacity: 0, scale: 0.35, left: "540px", top: "760px" },
+        { opacity: 0.9, scale: 0.72, left: "540px", top: "590px", duration: 0.65, ease: "power3.out" },
+        30.15
+      );
+
+      // -------------------- 第三幕：光学检视与真实参数 (30.17s - 39.00s) --------------------
+      tl.set("#act-3", { opacity: 1 }, 30.20);
+      tl.fromTo("#act-3-header", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 30.40);
+      tl.fromTo("#dossier-sheet", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 30.65);
+
+      // 31.37s（「泛泛的行业标签」）：检视镜沉稳悬浮切入右上侧待命
+      tl.fromTo("#loupe-rig",
+        { opacity: 0, left: "820px", top: "480px", scale: 1.12 },
+        { opacity: 1, left: "440px", top: "585px", scale: 1.0, duration: 0.75, ease: "power3.out" },
+        31.20
+      );
+      tl.to("#crimson-ring", { opacity: 0, duration: 0.25 }, 31.40);
+
+      // 33.85s - 36.25s（「真实产品参数和研发边界写清楚」）：
+      // 检视镜沿精密轨迹自上而下逐行扫过 3 条参数，镜片内孔精确显影清晰蓝图！
+      const scanProxy = { x: 440, y: 585, r: 0 };
+      function syncLoupeClip() {
+        const rig = document.getElementById("loupe-rig");
+        const truth = document.getElementById("sheet-truth");
+        rig.style.left = scanProxy.x + "px";
+        rig.style.top = scanProxy.y + "px";
+        // #dossier-sheet 位于 left: 76px, top: 380px
+        const localX = (scanProxy.x - 76).toFixed(1);
+        const localY = (scanProxy.y - 380).toFixed(1);
+        const cp = `circle(${scanProxy.r.toFixed(1)}px at ${localX}px ${localY}px)`;
+        truth.style.clipPath = cp;
+        truth.style.webkitClipPath = cp;
+      }
+
+      // 镜片内圆孔半径 155px 严丝合缝对齐 620px 直径检视镜内圈玻璃，自上而下依次扫过 3 行参数
+      tl.to(scanProxy, { x: 410, y: 580, r: 155, duration: 0.45, ease: "power2.out", onUpdate: syncLoupeClip }, 33.85);
+      tl.to(scanProxy, { x: 560, y: 785, r: 155, duration: 0.85, ease: "sine.inOut", onUpdate: syncLoupeClip }, 34.35);
+      tl.to(scanProxy, { x: 450, y: 1015, r: 155, duration: 0.85, ease: "sine.inOut", onUpdate: syncLoupeClip }, 35.20);
+
+      // 随检视镜扫过，三条精密参数条精准拉伸锁定
+      tl.to("#tbar-1", { width: "92%", duration: 0.55, ease: "power3.out" }, 34.10);
+      tl.to("#tbar-2", { width: "80%", duration: 0.55, ease: "power3.out" }, 34.80);
+      tl.to("#tbar-3", { width: "96%", duration: 0.60, ease: "power3.out" }, 35.50);
+
+      // 36.20s 扫描完成：检视镜缩孔优雅退场，底层伪标签褪去，完整高精度技术蓝图整版浮现（绝无黑洞剪裁感）
+      tl.to(scanProxy, { x: 760, y: 1120, r: 0, duration: 0.45, ease: "power2.in", onUpdate: syncLoupeClip }, 36.15);
+      tl.to("#loupe-rig", { opacity: 0, scale: 0.86, duration: 0.55, ease: "power2.in" }, 36.15);
+      tl.to("#sheet-vague", { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 36.15);
+      tl.to("#sheet-truth-revealed", { opacity: 1, duration: 0.65, ease: "power3.out" }, 36.15);
+
+      // 37.00s（「跨境交易，合规先行」）：优雅拉远并收拢至终章审片封条红线
+      tl.to("#act-3-camera-group", { scale: 0.93, opacity: 0.16, duration: 1.5, ease: "power2.inOut" }, 37.15);
+      tl.to("#act-3", { opacity: 0, duration: 0.6, ease: "power2.in" }, 38.60);
+
+      // -------------------- 终章落版 (38.80s - 43.00s) --------------------
+      tl.set("#act-4-finale", { opacity: 1 }, 38.80);
+      tl.fromTo("#finale-kicker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 38.90);
+      tl.fromTo("#finale-title", { opacity: 0, y: 40, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 39.20);
+      tl.to("#finale-line", { scaleX: 1, duration: 0.65, ease: "expo.out" }, 39.65);
+      tl.fromTo("#finale-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 40.35);
+
+      // ============================================================
+      // 确定性跳转接口 window.seekTo(sec)
+      // ============================================================
+      function updateSubtitleAndHud(sec) {
+        let sub = "";
+        for (const item of SUBTITLES) {
+          if (sec >= item.start && sec <= item.end) {
+            sub = item.text;
+            break;
+          }
+        }
+        subTextEl.textContent = sub;
+
+        let tag = ACT_TAGS[0].label;
+        for (const a of ACT_TAGS) {
+          if (sec >= a.t) tag = a.label;
+        }
+        hudActEl.textContent = tag;
+      }
+
+      window.seekTo = function (sec) {
+        const clamped = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+        tl.time(clamped, false);
+        updateSubtitleAndHud(clamped);
+        if (clamped < 33.85) {
+          const truth = document.getElementById("sheet-truth");
+          truth.style.clipPath = "circle(0px at 464px 200px)";
+          truth.style.webkitClipPath = "circle(0px at 464px 200px)";
+        } else {
+          syncLoupeClip();
+        }
+        updatePlayerTimeUI(clamped);
+      };
+
+      // ============================================================
+      // 离线播放器控制逻辑
+      // ============================================================
+      const btnPlay = document.getElementById("btn-play");
+      const btnReplay = document.getElementById("btn-replay");
+      const btnSub = document.getElementById("btn-sub");
+      const btnMute = document.getElementById("btn-mute");
+      const btnHide = document.getElementById("btn-hide");
+      const btnShowPill = document.getElementById("ui-show-pill");
+      const playerUI = document.getElementById("player-ui");
+      const scrubber = document.getElementById("scrubber");
+      const timeDisplay = document.getElementById("time-display");
+      const subLayer = document.getElementById("subtitle-layer");
+      const audioEl = document.getElementById("bgm-audio");
+
+      let playing = false;
+      let currentSec = 0;
+      let lastWall = 0;
+      let rafId = null;
+
+      function fmt(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = (sec % 60).toFixed(1).padStart(4, "0");
+        return `${m}:${s}`;
+      }
+
+      function updatePlayerTimeUI(sec) {
+        scrubber.value = sec.toFixed(2);
+        timeDisplay.textContent = `${fmt(sec)} / ${fmt(DURATION)}`;
+      }
+
+      function tick(now) {
+        if (!playing) return;
+        if (audioEl && !audioEl.paused && !audioEl.muted && !Number.isNaN(audioEl.currentTime)) {
+          currentSec = audioEl.currentTime;
+        } else {
+          const dt = (now - lastWall) / 1000;
+          currentSec += dt;
+        }
+        lastWall = now;
+        if (currentSec >= DURATION) {
+          currentSec = DURATION;
+          window.seekTo(DURATION);
+          stopPlayback();
+          return;
+        }
+        window.seekTo(currentSec);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startPlayback() {
+        if (currentSec >= DURATION - 0.05) currentSec = 0;
+        playing = true;
+        btnPlay.textContent = "暂停";
+        lastWall = performance.now();
+        if (audioEl) {
+          audioEl.currentTime = currentSec;
+          audioEl.play().catch(() => {});
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function stopPlayback() {
+        playing = false;
+        btnPlay.textContent = "播放";
+        if (rafId) cancelAnimationFrame(rafId);
+        if (audioEl) audioEl.pause();
+      }
+
+      btnPlay.addEventListener("click", () => (playing ? stopPlayback() : startPlayback()));
+      btnReplay.addEventListener("click", () => {
+        stopPlayback();
+        currentSec = 0;
+        window.seekTo(0);
+        startPlayback();
+      });
+      scrubber.addEventListener("input", () => {
+        currentSec = Number(scrubber.value);
+        window.seekTo(currentSec);
+        if (audioEl) audioEl.currentTime = currentSec;
+      });
+      btnSub.addEventListener("click", () => {
+        const hide = subLayer.classList.toggle("hidden");
+        btnSub.textContent = hide ? "字幕: 关" : "字幕: 开";
+        btnSub.classList.toggle("active", !hide);
+      });
+      btnMute.addEventListener("click", () => {
+        audioEl.muted = !audioEl.muted;
+        btnMute.textContent = audioEl.muted ? "声音: 关" : "声音: 开";
+        btnMute.classList.toggle("active", !audioEl.muted);
+      });
+      function toggleUI() {
+        playerUI.classList.toggle("ui-hidden");
+      }
+      btnHide.addEventListener("click", toggleUI);
+      btnShowPill.addEventListener("click", toggleUI);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "h" || e.key === "H") toggleUI();
+        if (e.key === " ") {
+          e.preventDefault();
+          playing ? stopPlayback() : startPlayback();
+        }
+      });
+
+      // 等待全部离线字体与高清素材解码完毕后再标为就绪
+      async function initReady() {
+        try {
+          await document.fonts.ready;
+          const imgs = Array.from(document.querySelectorAll("img"));
+          await Promise.all(
+            imgs.map((img) =>
+              img.complete
+                ? img.decode().catch(() => {})
+                : new Promise((res) => {
+                    img.onload = () => img.decode().catch(() => {}).finally(res);
+                    img.onerror = res;
+                  })
+            )
+          );
+        } finally {
+          window.seekTo(0);
+          window.__ready = true;
+        }
+      }
+      initReady();
+    })();
+  </script>
+</body>
+</html>
