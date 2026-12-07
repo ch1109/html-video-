@@ -1,0 +1,443 @@
+"""S6-W2「从脚本到首版」核心引擎与 AT-10 CLI 隔离沙箱单元测试。"""
+from __future__ import annotations
+
+import ast
+import json
+import shutil
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import pytest
+
+from tests.media import make_video
+from tools import _recipe, first_cut, promote, studio, workbench_api
+from tools._contract import Check, Result
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+VENV_PY = sys.executable
+
+
+def _make_wav(path: Path, *, seconds: float = 4.0, sample_rate: int = 48000) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frames = int(seconds * sample_rate)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(b"\x00\x00\x00\x00" * frames)
+    return path
+
+
+def _make_sandbox(tmp_path: Path, *, with_repo_assets: bool = True) -> Path:
+    """在 tmp_path 创建隔离沙箱工作区；只读软链 scenes/media，复制 styles 避免 tokens_path 路径穿越拦截。"""
+    ws = tmp_path / "ws"
+    (ws / "projects").mkdir(parents=True)
+    if with_repo_assets:
+        for folder in ("scenes", "media"):
+            src = REPO_ROOT / folder
+            if src.exists():
+                (ws / folder).symlink_to(src)
+        styles_src = REPO_ROOT / "styles"
+        if styles_src.exists():
+            shutil.copytree(styles_src, ws / "styles")
+    return ws
+
+
+def _fake_timestamps(script_text: str, *, fps: int = 30, dur_sec: float = 6.0) -> dict:
+    """构造与 align_audio 输出同构的逐字时间戳。"""
+    chars = [ch for ch in script_text if not ch.isspace() and ch not in "，。！？!?；;、：:\n"]
+    n = max(1, len(chars))
+    step = dur_sec / n
+    tokens = []
+    for idx, ch in enumerate(chars):
+        s = idx * step
+        e = (idx + 1) * step
+        sf = int(s * fps)
+        ef = max(sf + 1, int(-(-e * fps // 1)))
+        tokens.append({
+            "text": ch,
+            "punct": "",
+            "lead": "",
+            "start": round(s, 4),
+            "end": round(e, 4),
+            "source": "aligned",
+            "startFrame": sf,
+            "endFrameExclusive": ef,
+        })
+    return {
+        "engine": "funasr",
+        "model": "funasr/fa-zh",
+        "fps": float(fps),
+        "audioDurationSec": dur_sec,
+        "tokens": tokens,
+        "sentences": [{"text": script_text, "tokenRange": [0, len(tokens)], "startFrame": 0, "endFrameExclusive": tokens[-1]["endFrameExclusive"]}],
+        "diffs": [],
+        "coverage": 1.0,
+    }
+
+
+def test_first_cut_module_has_no_workbench_dependency():
+    """AT-10：tools/first_cut.py 严禁导入 workbench 或 workbench_api。"""
+    tree = ast.parse((REPO_ROOT / "tools" / "first_cut.py").read_text(encoding="utf-8"))
+    imported: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                imported.add(alias.name)
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            imported.add(mod)
+            for alias in node.names:
+                imported.add(f"{mod}.{alias.name}" if mod else alias.name)
+    for name in imported:
+        assert "workbench" not in name, f"禁止依赖工作台模块：{name}"
+
+
+def test_pipeline_status_steps_audio_priority_and_optional(tmp_path: Path):
+    ws = _make_sandbox(tmp_path, with_repo_assets=False)
+
+    with pytest.raises(first_cut.FirstCutError) as exc_nf:
+        first_cut.get_project_pipeline_status(ws, "MISSING-PROJ")
+    assert exc_nf.value.code == "PROJECT_NOT_FOUND" and exc_nf.value.status == 404
+
+    with pytest.raises(first_cut.FirstCutError) as exc_bad:
+        first_cut.get_project_pipeline_status(ws, "../evil")
+    assert exc_bad.value.code == "INVALID_ID" and exc_bad.value.status == 400
+
+    # 1. 口播项目空工程
+    proj = ws / "projects" / "P-SPEECH"
+    studio.init_project(proj, title="口播测试", timing_driver="speech", audio="required")
+    st0 = first_cut.get_project_pipeline_status(ws, "P-SPEECH")
+    assert [s["key"] for s in st0["steps"]] == ["script", "audio", "align", "storyboard", "assemble", "check", "render"]
+    assert st0["readyForFirstCut"] is False
+    assert st0["nextAction"] == "write_script"
+    assert st0["steps"][0]["state"] == "pending"
+
+    # 2. 写入脚本与占位 TTS
+    (proj / "inputs" / "script.txt").write_text("第一幕重点解析合规边界。\n第二幕展示落地方案。", encoding="utf-8")
+    (proj / "inputs" / "voice-tts.wav").write_bytes(b"RIFFtts")
+    st1 = first_cut.get_project_pipeline_status(ws, "P-SPEECH")
+    assert st1["readyForFirstCut"] is True
+    assert st1["steps"][0]["state"] == "done"
+    assert st1["steps"][1]["state"] == "done"
+    assert "voice-tts.wav" in st1["steps"][1]["detail"]
+    assert st1["nextAction"] == "align_audio"
+
+    # 3. 上传真实 voice.mp3 后优先级高于 voice-tts.wav
+    (proj / "inputs" / "voice.mp3").write_bytes(b"ID3real")
+    st2 = first_cut.get_project_pipeline_status(ws, "P-SPEECH")
+    assert "voice.mp3" in st2["steps"][1]["detail"]
+    assert "真实配音" in st2["steps"][1]["detail"]
+
+    # 4. 非口播或 audio=none 时 audio/align 标记为 optional
+    proj_silent = ws / "projects" / "P-SILENT"
+    studio.init_project(proj_silent, title="纯视觉节奏片", timing_driver="silent", audio="none")
+    st_silent = first_cut.get_project_pipeline_status(ws, "P-SILENT")
+    steps_by_key = {s["key"]: s for s in st_silent["steps"]}
+    assert steps_by_key["audio"]["state"] == "optional"
+    assert steps_by_key["align"]["state"] == "optional"
+    assert st_silent["readyForFirstCut"] is True
+
+
+def test_draft_storyboard_splitting_timestamps_and_recipe_compat(tmp_path: Path):
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+
+    # 1. STYLE-001 9:16 + 单段多句拆分 + 时间戳切分
+    p1 = ws / "projects" / "P-DRAFT-1"
+    studio.init_project(
+        p1,
+        title="跨境穿透合规",
+        style_ref="STYLE-001@0.1.0",
+        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json",
+        width=1080,
+        height=1920,
+        fps=30,
+    )
+    script = "很多企业以为海外注册就能规避审查！其实穿透规则已经覆盖多层离岸架构？核心要求只有两点：真实研发与股权透明。请务必提前完成尽调档案。"
+    (p1 / "inputs" / "script.txt").write_text(script, encoding="utf-8")
+    ts = _fake_timestamps(script, fps=30, dur_sec=10.0)
+    (p1 / "plan" / "audio-timestamps.json").write_text(json.dumps(ts, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    res = first_cut.draft_storyboard_from_script(ws, "P-DRAFT-1", max_scenes=3, prefer_recipes=["SCN-keyword-label"])
+    assert res["ok"] is True and res["written"] is True
+    assert res["usedAudioTimestamps"] is True
+    assert res["sceneCount"] == 3 and res["shotCount"] == 3
+    assert res["totalFrames"] == 300
+
+    sb = res["storyboard"]
+    assert sb["scenes"][0]["recipeRef"].startswith("SCN-keyword-label@")
+    # 校验全部场景均为 Scene 级绑定，Shot 级绝无 recipeRef/params，且全过兼容性与参数校验
+    prev_end = 0
+    for sc in sb["scenes"]:
+        assert "recipeRef" in sc and "params" in sc
+        rid = sc["recipeRef"].split("@")[0]
+        compat = promote.check_recipe_compatibility(ws, rid, "STYLE-001@0.1.0")
+        assert not any(i["code"] == "STYLE_INCOMPATIBLE_VARS" for i in compat.issues)
+        mf = json.loads((ws / "scenes" / rid / "manifest.json").read_text(encoding="utf-8"))
+        assert _recipe.validate_params(sc["params"], mf["paramsSchema"]) == []
+        for sh in sc["shots"]:
+            assert "recipeRef" not in sh and "params" not in sh
+            assert sh["startFrame"] == prev_end
+            assert sh["endFrameExclusive"] > sh["startFrame"]
+            prev_end = sh["endFrameExclusive"]
+    assert prev_end == 300
+
+    # 与 workbench_api / emit_timing 校验 100% 对齐
+    assert workbench_api.validate_storyboard_payload(ws, sb) == []
+    plan_res = studio.plan_project(p1, rebase=True)
+    assert plan_res.final_status() in ("pass", "needs-review"), plan_res.issues
+    assert (p1 / "composition" / "timing.js").is_file()
+
+    # 2. 已存在分镜默认报 409 STORYBOARD_EXISTS；dry-run (write=False) 与 overwrite=True 放行
+    with pytest.raises(first_cut.FirstCutError) as exc_exists:
+        first_cut.draft_storyboard_from_script(ws, "P-DRAFT-1")
+    assert exc_exists.value.code == "STORYBOARD_EXISTS" and exc_exists.value.status == 409
+
+    dry = first_cut.draft_storyboard_from_script(ws, "P-DRAFT-1", write=False)
+    assert dry["written"] is False
+
+    # 3. 极端短文本与超长文本安全截断/回退，不得触发 minLength/maxLength 错误
+    (p1 / "inputs" / "script.txt").write_text("A\n\n" + "长" * 200, encoding="utf-8")
+    (p1 / "plan" / "audio-timestamps.json").unlink()
+    est = first_cut.draft_storyboard_from_script(ws, "P-DRAFT-1", overwrite=True)
+    assert est["usedAudioTimestamps"] is False
+    assert est["sceneCount"] == 2
+    assert est["storyboard"]["scenes"][0]["shots"][0]["endFrameExclusive"] == 75
+    assert est["storyboard"]["scenes"][1]["shots"][0]["endFrameExclusive"] > 75
+    assert workbench_api.validate_storyboard_payload(ws, est["storyboard"]) == []
+
+    # 4. 16:9 STYLE-003 仅选 16:9 兼容配方
+    p2 = ws / "projects" / "P-OPTICS-16X9"
+    studio.init_project(
+        p2,
+        title="光学锁相实验室",
+        style_ref="STYLE-003@1.0.0",
+        tokens_rel="styles/STYLE-003/versions/1.0.0/tokens.json",
+        timing_driver="music",
+        audio="none",
+        width=1920,
+        height=1080,
+        fps=30,
+    )
+    res2 = first_cut.draft_storyboard_from_script(ws, "P-OPTICS-16X9")
+    assert res2["sceneCount"] == 3  # 非口播无脚本生成 3 幕标准结构
+    for sc in res2["storyboard"]["scenes"]:
+        rid = sc["recipeRef"].split("@")[0]
+        mf = json.loads((ws / "scenes" / rid / "manifest.json").read_text(encoding="utf-8"))
+        assert "16:9" in mf["aspectRatios"]
+        assert "STYLE-003@1.0.0" in mf["compatibleStyles"]
+    assert studio.plan_project(p2).final_status() == "pass"
+
+    # 5. html-director 不绑定 recipeRef/params；无 styleRef/tokens 时可选全画幅配方
+    p3 = ws / "projects" / "P-DIR"
+    studio.init_project(p3, title="导演项目", engine="html-director", timing_driver="silent", audio="none")
+    res3 = first_cut.draft_storyboard_from_script(ws, "P-DIR")
+    assert all("recipeRef" not in sc and "params" not in sc for sc in res3["storyboard"]["scenes"])
+
+    p4 = ws / "projects" / "P-NOSTYLE"
+    studio.init_project(p4, title="无风格项目", timing_driver="silent", audio="none")
+    res4 = first_cut.draft_storyboard_from_script(ws, "P-NOSTYLE")
+    assert all("recipeRef" in sc for sc in res4["storyboard"]["scenes"])
+
+
+def test_draft_synthetic_duration_sec_timestamps(tmp_path: Path):
+    """验证含 durationSec/segments 的非 tokens 时间戳也能正确按字数比例切分帧区间。"""
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    p = ws / "projects" / "P-SYNTH-TS"
+    studio.init_project(p, title="合成时间戳", timing_driver="speech", audio="required")
+    (p / "inputs" / "script.txt").write_text("一二三\n\n四五六七八九", encoding="utf-8")
+    (p / "plan" / "audio-timestamps.json").write_text(
+        json.dumps({"fps": 30, "durationSec": 6.0, "segments": [{"start": 0.0, "end": 6.0, "text": "all"}]}),
+        encoding="utf-8",
+    )
+    res = first_cut.draft_storyboard_from_script(ws, "P-SYNTH-TS")
+    assert res["usedAudioTimestamps"] is True
+    assert res["totalFrames"] == 180
+    s0 = res["storyboard"]["scenes"][0]["shots"][0]
+    s1 = res["storyboard"]["scenes"][1]["shots"][0]
+    assert (s0["startFrame"], s0["endFrameExclusive"]) == (0, 60)
+    assert (s1["startFrame"], s1["endFrameExclusive"]) == (60, 180)
+
+
+def test_run_first_cut_gates_and_full_pipeline(tmp_path: Path, monkeypatch):
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    p = ws / "projects" / "P-FULL"
+    studio.init_project(
+        p,
+        title="全流程首版验证",
+        style_ref="STYLE-001@0.1.0",
+        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json",
+        width=270,
+        height=480,
+        fps=30,
+        audio="required",
+    )
+    script = "新政策第三条明确提出重点支持五类科技企业。\n这五类企业将获得专项资金支持。"
+    (p / "inputs" / "script.txt").write_text(script, encoding="utf-8")
+
+    # 1. 无音轨且 auto_tts=False 时清晰阻断（AUDIO_MISSING）
+    blk = first_cut.run_first_cut(ws, "P-FULL", auto_tts=False)
+    assert blk.final_status() == "blocked"
+    assert any(i["code"] == "AUDIO_MISSING" for i in blk.issues)
+
+    # 2. 沙箱替身：TTS / align_audio / HyperFrames snapshot+check+render，其余全真跑
+    def fake_make_voice(text_path, out_path, voice="Tingting", rate=200):
+        out_p = Path(out_path)
+        _make_wav(out_p, seconds=4.0)
+        r = Result(tool="tts_preview")
+        r.add_check(Check("loudness", "pass", -16.0, "mocked"))
+        r.artifacts.append(str(out_p))
+        return r
+
+    def fake_align_main(argv=None):
+        out_idx = argv.index("--out") + 1
+        ts_out = Path(argv[out_idx])
+        ts_out.parent.mkdir(parents=True, exist_ok=True)
+        ts_out.write_text(json.dumps(_fake_timestamps(script, fps=30, dur_sec=4.0), ensure_ascii=False), encoding="utf-8")
+        r = Result(tool="align_audio.funasr")
+        r.add_check(Check("coverage", "pass", 1.0, "mocked"))
+        print(json.dumps(r.to_dict(), ensure_ascii=False))
+        return 0
+
+    def fake_hf_run(args, cwd, timeout=900):
+        cmd_name = args[0]
+        cwd_p = Path(cwd)
+        if cmd_name == "snapshot":
+            out_dir = Path(args[args.index("--out") + 1])
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "at-0s.png").write_bytes(b"\x89PNG\r\n\x1a\nmock")
+            return subprocess.CompletedProcess(args, 0, stdout="ok\n", stderr="")
+        if cmd_name == "check":
+            snap_abs = cwd_p.parent / "previews" / "snap-check.png"
+            snap_abs.parent.mkdir(parents=True, exist_ok=True)
+            snap_abs.write_bytes(b"\x89PNG\r\n\x1a\nmock")
+            rep = {
+                "browserSkipped": False,
+                "snapshots": {"files": [str(snap_abs)]},
+                "lint": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": []},
+                "runtime": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": []},
+                "layout": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": []},
+                "motion": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": []},
+                "contrast": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": [], "samples": [0.5], "checked": 1, "passed": 1},
+                "craft": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": []},
+                "audio": {"enabled": True, "errorCount": 0, "warningCount": 0, "findings": []},
+            }
+            return subprocess.CompletedProcess(args, 0, stdout=json.dumps(rep), stderr="")
+        if cmd_name == "render":
+            out_rel = args[args.index("-o") + 1]
+            out_mp4 = (cwd_p / out_rel).resolve()
+            make_video(out_mp4, w=270, h=480, seconds=4.0, audio="sine")
+            return subprocess.CompletedProcess(args, 0, stdout="rendered in 0.5s\n", stderr="")
+        return subprocess.CompletedProcess(args, 1, stdout="", stderr=f"unexpected {args}")
+
+    monkeypatch.setattr(first_cut.tts_preview, "make_voice", fake_make_voice)
+    monkeypatch.setattr(first_cut.align_audio, "main", fake_align_main)
+    monkeypatch.setattr(studio._hf, "run", fake_hf_run)
+    monkeypatch.setattr(studio.hf_check._hf, "run", fake_hf_run)
+    monkeypatch.setattr(studio.render_tool._hf, "run", fake_hf_run)
+
+    logs: list[str] = []
+    full = first_cut.run_first_cut(ws, "P-FULL", auto_tts=True, auto_draft=True, log_cb=logs.append)
+    assert full.final_status() in ("pass", "needs-review"), full.issues
+    assert full.metrics["executedSteps"] == ["tts_preview", "align_audio", "draft_storyboard", "plan", "assemble", "preview", "check", "render"]
+    assert full.metrics["finalStatus"] == "awaiting_review"
+    assert full.metrics["latestExport"] == "v001"
+    assert (p / "exports" / "v001.mp4").is_file()
+    assert (p / "checks" / "output.json").is_file()
+    assert (p / "previews" / "contact-sheet.png").is_file()
+    assert len(logs) >= 5
+
+    # 3. 遇 check blocking 立即中止，绝不进入 render
+    p_blk = ws / "projects" / "P-CHK-BLK"
+    studio.init_project(
+        p_blk,
+        title="阻断测试",
+        engine="html-director",
+        timing_driver="silent",
+        audio="none",
+        width=270,
+        height=480,
+    )
+    (p_blk / "STYLE_PACK.md").write_text("# S", encoding="utf-8")
+    (p_blk / "output_video.html").write_text("<html><body>no hooks</body></html>", encoding="utf-8")
+    (p_blk / "checks" / "snapshots").mkdir(parents=True, exist_ok=True)
+    (p_blk / "checks" / "snapshots" / "f0.png").write_bytes(b"png")
+    blk2 = first_cut.run_first_cut(ws, "P-CHK-BLK", auto_draft=True)
+    assert blk2.final_status() in ("fail", "blocked")
+    assert "render" not in blk2.metrics["executedSteps"]
+    assert any(i["code"] == "DIRECTOR_HOOK_MISSING" for i in blk2.issues)
+    assert blk2.nextAction
+
+    # 4. 同时存在真实配音 voice.wav 与占位 voice-tts.wav 时，align_audio 必须优先选择 voice.wav
+    p_prio = ws / "projects" / "P-AUDIO-PRIO"
+    studio.init_project(
+        p_prio,
+        title="音轨优先级测试",
+        style_ref="STYLE-001@0.1.0",
+        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json",
+    )
+    (p_prio / "inputs" / "script.txt").write_text(script, encoding="utf-8")
+    _make_wav(p_prio / "inputs" / "voice-tts.wav", seconds=4.0)
+    _make_wav(p_prio / "inputs" / "voice.wav", seconds=4.0)
+    seen_audio: list[str] = []
+
+    def spy_align_main(argv=None):
+        seen_audio.append(argv[argv.index("--audio") + 1])
+        return fake_align_main(argv)
+
+    monkeypatch.setattr(first_cut.align_audio, "main", spy_align_main)
+    r_prio = first_cut.run_first_cut(ws, "P-AUDIO-PRIO", stop_after="plan")
+    assert r_prio.final_status() in ("pass", "needs-review"), r_prio.issues
+    assert len(seen_audio) == 1 and Path(seen_audio[0]).name == "voice.wav"
+
+
+def test_cli_studio_draft_storyboard_and_first_cut_standalone(tmp_path: Path):
+    """AT-10 验证：不启动工作台，纯 CLI 执行 studio.py draft-storyboard 与 first-cut --stop-after plan。"""
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    proj = ws / "projects" / "P-CLI-AT10"
+    studio.init_project(
+        proj,
+        title="AT10独立CLI验证",
+        style_ref="STYLE-001@0.1.0",
+        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json",
+        timing_driver="silent",
+        audio="none",
+    )
+    (proj / "inputs" / "script.txt").write_text("第一段验证独立命令行。\n第二段验证无工作台出片规划。", encoding="utf-8")
+
+    p_draft = subprocess.run(
+        [VENV_PY, str(REPO_ROOT / "tools" / "studio.py"), "draft-storyboard", "--project", str(proj)],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_draft.returncode == 0, p_draft.stderr + p_draft.stdout
+    draft_json = json.loads(p_draft.stdout)
+    assert draft_json["status"] == "pass"
+    assert draft_json["metrics"]["sceneCount"] == 2
+    assert (proj / "plan" / "storyboard.json").is_file()
+
+    p_fc = subprocess.run(
+        [
+            VENV_PY,
+            str(REPO_ROOT / "tools" / "studio.py"),
+            "first-cut",
+            "--project",
+            str(proj),
+            "--stop-after",
+            "plan",
+        ],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_fc.returncode == 0, p_fc.stderr + p_fc.stdout
+    fc_json = json.loads(p_fc.stdout)
+    assert fc_json["status"] in ("pass", "needs-review")
+    assert fc_json["metrics"]["executedSteps"] == ["plan"]
+    assert fc_json["metrics"]["finalStatus"] == "planned"
+    assert (proj / "composition" / "timing.js").is_file()

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AI Video Studio 统一入口（PRD §11.4 / S3-T3）。
 
-支持子命令：doctor / init / status / plan / assemble / preview / check / render / resume / revise。
+支持子命令：doctor / init / status / plan / assemble / preview / check / render / resume / revise / draft-storyboard / first-cut。
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _cache, _hf, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, hf_check, make_contact_sheet, promote  # noqa: E402
+from tools import _cache, _hf, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
 from tools import project_state as ps, render as render_tool  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
@@ -271,8 +271,12 @@ def preview_project(project: str | Path) -> Result:
 
     if not existing_snaps:
         if engine == "hyperframes" and (p / "composition/index.html").is_file():
-            cp = _hf.run(["snapshot", "--at", "0", "--out", str((snap_dir / "snap-0.png").resolve())], cwd=p / "composition", timeout=120)
-            if cp.returncode != 0 or not (snap_dir / "snap-0.png").is_file():
+            for old_dir in snap_dir.iterdir():
+                if old_dir.is_dir():
+                    shutil.rmtree(old_dir, ignore_errors=True)
+            cp = _hf.run(["snapshot", "--at", "0", "--no-end", "--out", str(snap_dir.resolve())], cwd=p / "composition", timeout=120)
+            generated = [x for x in snap_dir.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0]
+            if cp.returncode != 0 or not generated:
                 res.add_issue("PREVIEW_SNAPSHOT_FAILED", (cp.stderr or cp.stdout)[-300:], location=str(snap_dir))
                 return res
             fp_file.write_text(cur_fp, encoding="utf-8")
@@ -530,6 +534,98 @@ def revise_project(
     return res
 
 
+def _resolve_root_and_pid(project: str | Path, root: str | Path | None = None) -> tuple[Path, str, Path]:
+    p = Path(project)
+    if root is not None:
+        root_p = Path(root).resolve()
+        pid = p.name if (p.parent.name == "projects" or "/" in str(project) or "\\" in str(project)) else str(project)
+        return root_p, pid, root_p / "projects" / pid
+    p_abs = p.resolve() if p.exists() else (ROOT / p).resolve()
+    if p_abs.is_dir() and p_abs.parent.name == "projects":
+        return p_abs.parent.parent, p_abs.name, p_abs
+    if (ROOT / "projects" / str(project)).is_dir():
+        return ROOT, str(project), ROOT / "projects" / str(project)
+    if p.parent.name == "projects":
+        return p_abs.parent.parent, p_abs.name, p_abs
+    return ROOT, p.name, ROOT / "projects" / p.name
+
+
+def draft_storyboard_cmd(
+    project: str | Path,
+    *,
+    root: str | Path | None = None,
+    max_scenes: int = 6,
+    overwrite: bool = False,
+    prefer_recipes: list[str] | None = None,
+    write: bool = True,
+) -> Result:
+    """由脚本文案草拟分镜（plan/storyboard.json）并返回统一契约 Result。"""
+    root_p, pid, proj_dir = _resolve_root_and_pid(project, root)
+    res = Result(tool="studio.draft_storyboard")
+    try:
+        out = first_cut.draft_storyboard_from_script(
+            root_p,
+            pid,
+            max_scenes=max_scenes,
+            overwrite=overwrite,
+            prefer_recipes=prefer_recipes,
+            write=write,
+        )
+    except first_cut.FirstCutError as exc:
+        res.status = "blocked" if exc.status in (404, 409) else "fail"
+        res.add_issue(exc.code, exc.message, location=str(proj_dir))
+        res.nextAction = "确认项目存在并按需传入 --overwrite 后重试"
+        return res
+
+    if write:
+        res.artifacts.append("plan/storyboard.json")
+    for warn in out.get("warnings") or []:
+        res.add_issue("DRAFT_WARNING", warn, severity="warning", location="plan/storyboard.json")
+    res.add_check(
+        Check(
+            "draft_storyboard",
+            "pass",
+            {"sceneCount": out["sceneCount"], "shotCount": out["shotCount"], "totalFrames": out["totalFrames"]},
+            "分镜草拟完成",
+        )
+    )
+    res.metrics.update(
+        projectId=out["projectId"],
+        written=out["written"],
+        sceneCount=out["sceneCount"],
+        shotCount=out["shotCount"],
+        totalFrames=out["totalFrames"],
+        usedAudioTimestamps=out["usedAudioTimestamps"],
+    )
+    res.nextAction = "执行 studio.py plan" if write else "dry-run 预览完毕，去掉 --dry-run 可落盘"
+    return res
+
+
+def first_cut_cmd(
+    project: str | Path,
+    *,
+    root: str | Path | None = None,
+    auto_tts: bool = False,
+    align_engine: str = "funasr",
+    auto_draft: bool = False,
+    overwrite_storyboard: bool = False,
+    stop_after: str = "render",
+    changes: str = "S6-W2 首版自动出片",
+) -> Result:
+    """一键从脚本串联首版出片流水线（AT-10 独立 CLI 入口）。"""
+    root_p, pid, _ = _resolve_root_and_pid(project, root)
+    return first_cut.run_first_cut(
+        root_p,
+        pid,
+        auto_tts=auto_tts,
+        align_engine=align_engine,
+        auto_draft=auto_draft,
+        overwrite_storyboard=overwrite_storyboard,
+        stop_after=stop_after,
+        changes=changes,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -606,6 +702,24 @@ def main(argv: list[str] | None = None) -> int:
     p_del.add_argument("--version", default=None)
     p_del.add_argument("--allow-draft", action="store_true")
 
+    p_ds = sub.add_parser("draft-storyboard", help="由脚本与时间戳草拟 plan/storyboard.json (S6-W2)")
+    p_ds.add_argument("--project", required=True)
+    p_ds.add_argument("--root", default=None)
+    p_ds.add_argument("--max-scenes", type=int, default=6)
+    p_ds.add_argument("--overwrite", action="store_true")
+    p_ds.add_argument("--prefer-recipe", action="append", dest="prefer_recipes", default=None)
+    p_ds.add_argument("--dry-run", action="store_true")
+
+    p_fc = sub.add_parser("first-cut", help="从脚本到首版一键自动出片 (S6-W2 / AT-10)")
+    p_fc.add_argument("--project", required=True)
+    p_fc.add_argument("--root", default=None)
+    p_fc.add_argument("--auto-tts", action="store_true")
+    p_fc.add_argument("--align-engine", default="funasr", choices=["funasr", "whisperx", "hf-transcribe"])
+    p_fc.add_argument("--auto-draft", action="store_true")
+    p_fc.add_argument("--overwrite-storyboard", action="store_true")
+    p_fc.add_argument("--stop-after", default="render", choices=list(first_cut.VALID_STOP_AFTER))
+    p_fc.add_argument("--changes", default="S6-W2 首版自动出片")
+
     a = ap.parse_args(argv)
     if a.cmd == "doctor":
         return doctor().emit()
@@ -650,6 +764,28 @@ def main(argv: list[str] | None = None) -> int:
         return deliver_tool.build_delivery_bundle(
             a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft
         ).emit(a.project)
+    if a.cmd == "draft-storyboard":
+        _, _, proj_dir = _resolve_root_and_pid(a.project, a.root)
+        return draft_storyboard_cmd(
+            a.project,
+            root=a.root,
+            max_scenes=a.max_scenes,
+            overwrite=a.overwrite,
+            prefer_recipes=a.prefer_recipes,
+            write=not a.dry_run,
+        ).emit(proj_dir if proj_dir.is_dir() else None)
+    if a.cmd == "first-cut":
+        _, _, proj_dir = _resolve_root_and_pid(a.project, a.root)
+        return first_cut_cmd(
+            a.project,
+            root=a.root,
+            auto_tts=a.auto_tts,
+            align_engine=a.align_engine,
+            auto_draft=a.auto_draft,
+            overwrite_storyboard=a.overwrite_storyboard,
+            stop_after=a.stop_after,
+            changes=a.changes,
+        ).emit(proj_dir if proj_dir.is_dir() else None)
     return 2
 
 
