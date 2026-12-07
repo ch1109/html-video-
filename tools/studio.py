@@ -294,6 +294,7 @@ def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
     engine = proj.get("engine", "hyperframes")
 
     if engine == "html-director":
+        import subprocess
         html_p = p / "output_video.html"
         if not html_p.is_file():
             res.add_issue("DIRECTOR_HTML_MISSING", "缺少 output_video.html", location=str(p))
@@ -303,8 +304,32 @@ def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
         if missing_hooks:
             res.add_issue("DIRECTOR_HOOK_MISSING", f"output_video.html 缺少导出钩子: {missing_hooks}", location=str(html_p))
             return res
+        exporter = Path(root) / "tools" / "export_html_video.mjs"
+        if not exporter.is_file():
+            exporter = ROOT / "tools" / "export_html_video.mjs"
+        browser_check = "skipped"
+        if exporter.is_file() and shutil.which("node"):
+            delivery = proj.get("delivery") or {}
+            cp = subprocess.run(
+                [
+                    "node",
+                    str(exporter),
+                    "--html", str(html_p.resolve()),
+                    "--width", str(int(delivery.get("width", 1080))),
+                    "--height", str(int(delivery.get("height", 1920))),
+                    "--check-only",
+                ],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            if cp.returncode != 0:
+                res.add_issue("DIRECTOR_BROWSER_CHECK_FAILED", f"无头浏览器检查失败: {(cp.stderr or cp.stdout)[-300:]}", location=str(html_p))
+                return res
+            browser_check = "pass"
         fp = director_fingerprint(p)
-        rep = {"tool": "director_check", "status": "pass", "metrics": {"fingerprint": fp}}
+        rep = {"tool": "director_check", "status": "pass", "metrics": {"fingerprint": fp, "browserCheck": browser_check}}
         out_p = p / "checks" / "director-check.json"
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -574,6 +599,7 @@ def main(argv: list[str] | None = None) -> int:
     p_prom.add_argument("--to-version", required=True)
     p_prom.add_argument("--approver", required=True)
     p_prom.add_argument("--reason", default="")
+    p_prom.add_argument("--evidence-base", default=None)
 
     a = ap.parse_args(argv)
     if a.cmd == "doctor":
@@ -613,7 +639,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "promote-style":
         return promote.promote_style_version(
             ROOT, a.style_id, from_candidate=a.from_candidate, to_version=a.to_version,
-            approver=a.approver, reason=a.reason,
+            approver=a.approver, reason=a.reason, evidence_base=a.evidence_base,
         ).emit()
     return 2
 

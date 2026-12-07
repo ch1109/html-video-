@@ -22,6 +22,7 @@ from tools import _hf  # noqa: E402
 from tools import project_state as ps  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, director_fingerprint, file_sha256  # noqa: E402
+from tools._privacy import privacy_env  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HF_VERSION = "hyperframes@0.10.15"
@@ -81,11 +82,17 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
         fps = int(delivery.get("fps", 30))
         dur_sec = _director_duration_sec(p, proj)
         audio_args: list[str] = []
-        if delivery.get("audio", "required") != "none":
+        audio_mode = delivery.get("audio", "required")
+        if audio_mode != "none":
             audio_rel = (proj.get("audio") or {}).get("mix") or "assets/audio/mix.wav"
             audio_file = p / audio_rel
             if audio_file.exists():
                 audio_args = ["--audio", str(audio_file.resolve())]
+            elif audio_mode == "required":
+                res.add_issue("AUDIO_MISSING", f"delivery.audio=required 但缺少音频文件：{audio_rel}", location=str(p))
+                res.status = "blocked"
+                res.nextAction = "先生成或混音输出音频文件，再重新渲染"
+                return res
         fmt_args: list[str] = []
         if delivery.get("exportFormat"):
             fmt_args = ["--format", str(delivery["exportFormat"])]
@@ -101,7 +108,7 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
             *fmt_args,
             *audio_args,
         ]
-        cp = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=1800)
+        cp = subprocess.run(cmd, cwd=ROOT, env=privacy_env(), capture_output=True, text=True, timeout=1800)
         wall = round(time.monotonic() - t0, 2)
         log.write_text((cp.stdout or "") + "\n--- stderr ---\n" + (cp.stderr or ""), encoding="utf-8")
         if cp.returncode != 0 or not (p / out_rel).exists():

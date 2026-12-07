@@ -59,7 +59,7 @@ def test_studio_lifecycle_direct_resume_and_revise_preserves_cache_and_history(t
     real_run = subprocess.run
 
     def fake_render_run(cmd, **kwargs):
-        if len(cmd) >= 2 and "export_html_video.mjs" in str(cmd[1]):
+        if len(cmd) >= 2 and "export_html_video.mjs" in str(cmd[1]) and "--out" in cmd:
             out_path = Path(cmd[cmd.index("--out") + 1])
             make_video(out_path, w=270, h=480, seconds=2.0, audio=None)
             return subprocess.CompletedProcess(cmd, 0, stdout="exported\n", stderr="")

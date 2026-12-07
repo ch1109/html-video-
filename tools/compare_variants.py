@@ -87,9 +87,11 @@ def extract_project_metrics(project: Path, version: str | None = None) -> dict:
 
     out_rep = _read_json(project / "checks/output.json") or {}
     checks = {c.get("name"): c for c in out_rep.get("checks", [])}
-    static_val = (checks.get("static-run") or {}).get("value")
+    static_raw = (checks.get("static-run") or {}).get("value")
+    static_val = static_raw.get("sec") if isinstance(static_raw, dict) else static_raw
     blank_val = (checks.get("blank-run") or {}).get("value")
-    loud_val = (checks.get("loudness") or {}).get("value")
+    loud_raw = (checks.get("loudness") or {}).get("value")
+    loud_val = loud_raw.get("I") if isinstance(loud_raw, dict) else loud_raw
 
     timing = _read_timing_js(project / "composition/timing.js")
     holds = [h["holdSec"] for h in timing.get("labelHolds", []) if isinstance(h.get("holdSec"), (int, float))]

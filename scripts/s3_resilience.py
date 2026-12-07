@@ -64,7 +64,7 @@ def _fake_director_subprocess(sample_mp4_bytes: bytes):
     real_run = subprocess.run
 
     def _runner(cmd, **kwargs):
-        if len(cmd) >= 2 and "export_html_video.mjs" in str(cmd[1]):
+        if len(cmd) >= 2 and "export_html_video.mjs" in str(cmd[1]) and "--out" in cmd:
             out_path = Path(cmd[cmd.index("--out") + 1])
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_bytes(sample_mp4_bytes)

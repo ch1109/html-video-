@@ -1,7 +1,7 @@
 /**
  * 04 资产与基因库中心：风格只读画廊 / 配方参数库 / 私有素材库与拖拽上传入库 / 参考与范例。
  */
-import { api, escapeHtml } from "./api.js";
+import { api, escapeHtml, safeColorCss } from "./api.js";
 
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
@@ -219,7 +219,7 @@ export async function renderAssetsView(container, ctx) {
               <div class="swatch-row">
                 ${paletteEntries.map(([name, hex]) => `
                   <div class="swatch" data-copy-hex="${escapeHtml(hex)}" title="点击复制 ${escapeHtml(hex)}">
-                    <div class="swatch-color" style="background:${escapeHtml(hex)}"></div>
+                    <div class="swatch-color" style="background:${safeColorCss(hex)}"></div>
                     <div class="swatch-info">
                       <div style="font-weight:600">${escapeHtml(name)}</div>
                       <div class="mono" style="color:#71717A">${escapeHtml(hex)}</div>
@@ -244,12 +244,12 @@ export async function renderAssetsView(container, ctx) {
                 </div>
               </div>
 
-              <div class="style-specimen" style="background:${escapeHtml(s.palette?.obsidian || s.palette?.ground || "#18181B")};color:${escapeHtml(s.palette?.ivory || s.palette?.ink || "#F4F4F5")}">
+              <div class="style-specimen" style="background:${safeColorCss(s.palette?.obsidian || s.palette?.ground, "#18181B")};color:${safeColorCss(s.palette?.ivory || s.palette?.ink, "#F4F4F5")}">
                 <div style="display:flex;align-items:baseline;gap:12px">
                   <span style="font-weight:900;font-size:18px;letter-spacing:-0.01em">120+ 实景标本</span>
                   <span style="font-size:12px;opacity:0.78">视觉规则与排版对比样本</span>
                 </div>
-                <span class="mono" style="font-size:11px;padding:3px 9px;border-radius:4px;background:${escapeHtml(s.palette?.crimson || s.palette?.cobalt || "#C93B2B")};color:#FFFFFF">ACCENT</span>
+                <span class="mono" style="font-size:11px;padding:3px 9px;border-radius:4px;background:${safeColorCss(s.palette?.crimson || s.palette?.cobalt, "#C93B2B")};color:#FFFFFF">ACCENT</span>
               </div>
             </article>`;
         }).join("")}
@@ -562,6 +562,8 @@ export async function renderAssetsView(container, ctx) {
       upForm?.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!pendingFile) return;
+        const submitBtn = upForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
         const fd = new FormData(upForm);
         fd.append("file", pendingFile);
         try {
@@ -570,17 +572,37 @@ export async function renderAssetsView(container, ctx) {
           pendingFile = null;
           await refreshMedia();
         } catch (err) {
+          if (submitBtn) submitBtn.disabled = false;
           ctx.toast(err.message || "入库失败", true);
         }
       });
 
       const ms = container.querySelector("#media-search-inp");
-      ms.addEventListener("input", async (e) => {
-        mediaQuery = e.target.value;
-        await refreshMedia();
+      let mediaComposing = false;
+      let mediaTimer = null;
+      let mediaReqSeq = 0;
+      const runMediaSearch = async (val) => {
+        mediaQuery = val;
+        const seq = ++mediaReqSeq;
+        const res = await api.listMedia({ q: mediaQuery, type: mediaFilterType });
+        if (seq !== mediaReqSeq) return;
+        mediaRes = res;
+        draw();
         const again = container.querySelector("#media-search-inp");
         again?.focus();
         again?.setSelectionRange(mediaQuery.length, mediaQuery.length);
+      };
+      ms.addEventListener("compositionstart", () => { mediaComposing = true; });
+      ms.addEventListener("compositionend", (e) => {
+        mediaComposing = false;
+        clearTimeout(mediaTimer);
+        runMediaSearch(e.target.value);
+      });
+      ms.addEventListener("input", (e) => {
+        if (mediaComposing) return;
+        const val = e.target.value;
+        clearTimeout(mediaTimer);
+        mediaTimer = setTimeout(() => runMediaSearch(val), 220);
       });
 
       container.querySelectorAll("[data-copy-path]").forEach((btn) => {

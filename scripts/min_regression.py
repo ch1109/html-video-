@@ -193,6 +193,39 @@ def run_suite(root: str | Path = ROOT) -> tuple[bool, dict[str, Any]]:
         p1_detail = f"vg_status={vgres.status}, syn_hits={len(syn_hits)}"
     checks.append({"name": "p1_offline_video_gen_and_semantic_search", "ok": p1_ok, "detail": p1_detail})
 
+    # 10. P0 统一装配兼容 STYLE-001 kit/ 与多幕 .SC01 隔离
+    kit_ok = False
+    kit_detail = ""
+    with tempfile.TemporaryDirectory(prefix="min-reg-kit-") as tmp:
+        pdir = Path(tmp) / "P-KIT"
+        (pdir / "plan").mkdir(parents=True)
+        (pdir / "assets").mkdir(parents=True)
+        (pdir / "style").mkdir(parents=True)
+        shutil.copy2(root_p / "styles/STYLE-001/candidates/0.1.0/tokens.json", pdir / "style/tokens.json")
+        (pdir / "project.json").write_text(json.dumps({
+            "projectId": "P-KIT",
+            "commercial": False,
+            "styleRef": "STYLE-001@0.1.0",
+            "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "none"},
+        }), encoding="utf-8")
+        (pdir / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+        ex1 = json.loads((root_p / "scenes/SCN-keyword-label/examples/short.json").read_text(encoding="utf-8"))
+        ex2 = json.loads((root_p / "scenes/SCN-editorial-callout/examples/short.json").read_text(encoding="utf-8"))
+        (pdir / "plan/storyboard.json").write_text(json.dumps({
+            "fps": 30,
+            "scenes": [
+                {"sceneId": "SC01", "recipeRef": "SCN-keyword-label@0.1.0", "params": ex1, "shots": [{"shotId": "S1", "startFrame": 0, "endFrameExclusive": 60}]},
+                {"sceneId": "SC02", "recipeRef": "SCN-editorial-callout@0.1.0", "params": ex2, "shots": [{"shotId": "S2", "startFrame": 60, "endFrameExclusive": 120}]},
+            ],
+        }, ensure_ascii=False), encoding="utf-8")
+        ares = assemble.assemble_project(pdir, root=root_p)
+        sc02_txt = (pdir / "composition/compositions/SC02.html").read_text(encoding="utf-8") if (pdir / "composition/compositions/SC02.html").is_file() else ""
+        sc02_isolated = "RECIPE_PARAMS['SC02']" in sc02_txt
+        kit_exists = (pdir / "composition/kit/kit.js").is_file()
+        kit_ok = kit_exists and sc02_isolated and ares.final_status() in ("pass", "needs-review")
+        kit_detail = f"kit={kit_exists}, sc02_isolated={sc02_isolated}"
+    checks.append({"name": "p0_assemble_kit_and_sc01_scope", "ok": kit_ok, "detail": kit_detail})
+
     all_ok = all(c["ok"] for c in checks)
     return all_ok, {"ok": all_ok, "passed": sum(1 for c in checks if c["ok"]), "total": len(checks), "checks": checks}
 

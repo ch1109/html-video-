@@ -77,7 +77,7 @@ def summarize(report: dict, platforms: list[str]) -> Result:
     res = Result(tool="hf_check")
     if report.get("browserSkipped"):
         res.add_issue("BROWSER_SKIPPED", "浏览器审计未运行，layout/contrast/motion 为空而非干净")
-    labels = [PLATFORM_LABEL[p] for p in platforms]
+    labels = [PLATFORM_LABEL.get(p, p) for p in platforms]
     for name in SECTIONS:
         s = report.get(name)
         if not isinstance(s, dict):

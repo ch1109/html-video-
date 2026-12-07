@@ -179,7 +179,7 @@ AI-Video-Studio/
 
 ### 3.3 新增路径与权限（按需建设）
 
-`system/standards/` 存放 6 个专项标准；`golden-examples/README.md` 定义审美范例索引；`system/workflows/produce-video.md` 为生产入口。`tools/studio.py` 为拟建设的最小 CLI 编排器。不得预建空壳或将示例当作已验证资源。普通生产只修改 `projects/<id>/`，共享索引由脚本更新，批准库由晋升任务修改。候选记录留在项目 `checks/review-report.md`；运行耗时、费用和依赖由 `runs/` 自动输出。
+`system/standards/` 存放 9 个专项标准（见 §14 导航与 `director-craft.md`）；`golden-examples/README.md` 定义审美范例索引；`system/workflows/produce-video.md` 为生产入口。`tools/studio.py` 为 CLI 编排器，`tools/workbench.py` 为本地审片修订工作台。不得预建空壳或将示例当作已验证资源。普通生产只修改 `projects/<id>/`，共享索引由脚本更新，批准库由晋升任务修改。候选记录留在项目 `checks/review-report.md`；运行耗时、费用和依赖由 `runs/` 自动输出。
 
 ## 4. 全局治理、`AGENTS.md` 与技术决策（ADR）
 
@@ -199,10 +199,12 @@ AI-Video-Studio/
 ## 核心规则
 
 - 安全、版权、真实性、用户授权及明确锁定品牌规则是硬约束。审美和表达质量优先，效率仅用于同等质量下减少无效重复；不以模型消耗、时长、复用率、原创比例、搜索数量、渲染次数或创意修订轮数限制创作。已授权能力可正常使用；新增付费、敏感外传等按明确授权。
+- 导演与视觉工艺遵守 `system/standards/director-craft.md`：必须先从脚本长出专属视觉世界与贯穿全片的记忆点，用「变化」代替「出现」、用镜头间元素传递消灭 PPT 感，做到“任意暂停一帧都像海报”；**技术门禁绿灯不等于审美达标，严禁以廉价扁平网页 `div` 方框、粗黑边白卡、白底贴图或机械呼吸微动凑合交付**。
 - 参考风格中的事实观察、机制假设、用户偏好、核心身份、适应性语法、局部手法及原片特例分开记录。用真实动态复刻校准；为新脚本独立导演，探索并验证有意义的创新，不把更复杂等同更好。
-- R1–R4 是实现标签，不是成本等级。可直接选择原创、其他工具或混合实现；复用能力以实际效果为依据。HTML 使用适用的 Tokens，非 HTML 采用等价约束与实际验证。HyperFrames / FFmpeg / WhisperX 为候选工具而非唯一技术栈，命令和能力须实测。
+- R1–R4 是实现标签，不是成本等级。可直接选择原创、其他工具或混合实现；复用能力以实际效果为依据。HTML 使用适用的 Tokens，非 HTML 采用等价约束与实际验证。HyperFrames / HTML Director / FFmpeg / FunASR / WhisperX 为候选工具而非唯一技术栈，命令和能力须实测。
 - 确定性工作、依赖、缓存、日志由代码承担；模型保留完整导演、审美、推理、创意和工程探索权限。技术失败有限重试；审美迭代按真实增益和授权决定，不设统一轮数。无进展、达到质量目标、硬约束或需用户决策时交接。
 - 程序校验、实际过程帧、必要动态预览、整片完整媒体终检和独立 Reviewer（不可用则标明并人工替代）。不可验证连续视频/声音时明确局限。按项目类型标不适用；技术通过不等于好看。严禁虚构素材、工具运行、审美评分或用户验收。
+- 隐私红线：HyperFrames 一律经 `tools/_hf.py` 或带 `HYPERFRAMES_NO_TELEMETRY=1` 调用，其他第三方引擎（对齐/ASR 等）经 `tools/_privacy.py` 关闭遥测且默认离线，使用仓库 `package.json` 锁定版本；`_hf.py` 只放行本地子命令白名单（`reverse`、`auth`、`share`、`cloud`、`media-use` 等外传或账号绑定命令一律拒绝，除非用户对具体操作明确授权），读取参考片等外部内容的分析命令（measure/audio/diff/transcribe/beats）在断网沙箱中运行。
 - 以同一新脚本的忠实迁移与创新候选的实际动态对照验证改善。用户确认前仅称候选/假设；不保证每次超越。未经批准不得改变共享风格、品牌或历史资产。
 
 ## 交付
@@ -538,6 +540,7 @@ scenes/SCN-001-evidence-to-number/
 | **S3 自动生产** | 完整 `produce-video.md`、Sound-First、公共素材、混合包装、配方装配、分级质检与独立 Reviewer、授权和断点恢复；补验证不同主节拍/媒介项目 | 1 条完整真实脚本端到端出片，记录耗时成本，通过失败恢复测试 |
 | **S4 复用修订** | `media/catalog.json` 私有素材检索、复用率与效率测量、`LESSONS.md`、轻量审核页 | 3–5 条同风格业务视频与同质人工基线对比，局部修订零无关付费重做 |
 | **S5 多风格扩展** | 第 2 种差异风格、外部生成适配器、可选本地 CLIP 搜片 | 不改通用契约跑通显著不同类型及工具；配方按质量适配 |
+| **S6 工作台升级（W0–W4）** | `tools/workbench.py` + `workbench/` + `tools/workbench_agent.py` + `tools/deliver.py`（W1 修订闭环、W3 审片交付与晋升、W2 从零创作） | 批注→Agent 修订→对照确认→批准→五类交付包全闭环，且纯 CLI `AT-10` 持续成立 |
 
 ### 12.2 与 PRD 30 条验收用例（AT-01~AT-30）映射
 
@@ -594,6 +597,7 @@ scenes/SCN-001-evidence-to-number/
 | 规范 | 触发读取条件 | 产物或执行依据 |
 |---|---|---|
 | `system/standards/style-genome.md` | 参考学习、迁移、创新比较 | 基因证据、用户偏好、真实动态对照 |
+| `system/standards/director-craft.md` | 一切视觉导演、布局与动效实现 | 先静态后动态、非卡片盒美学、反廉价看板红线 |
 | `system/standards/creative-profiles.md` | 类型/主节拍/工具选择 | 开放 profile、时间映射、工具能力验证 |
 | `system/standards/production-strategy.md` | 导演分镜、决定创意投入 | Scene 路由、全片节奏与验收 |
 | `system/standards/recipe-contract.md` | 选择、装配、原创或晋升配方 | manifest、params、装配失败处理 |

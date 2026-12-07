@@ -69,8 +69,10 @@ def sync(root: str | Path) -> tuple[Result, dict, dict]:
         raw += [({"type": "font", **f}, fonts) for f in (_read(fonts) or {}).get("fonts", [])]
     for p in sorted(root.glob("media/**/*.meta.json")):
         d = _read(p)
-        if d is not None:
-            raw.append((d, p))
+        if d is None:
+            res.add_issue("JSON_INVALID", "媒体元数据无法解析", location=_rel(root, p))
+            continue
+        raw.append((d, p))
     assets = []
     for d, src in raw:
         where = _rel(root, src)

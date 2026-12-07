@@ -57,7 +57,16 @@ const ctx = {
   selectProject,
   navigate,
   jobs: null,
-  onJobCompleted: () => {
+  onJobRefresh: null,
+  onJobCompleted: async () => {
+    if (typeof ctx.onJobRefresh === "function") {
+      try {
+        const handled = await ctx.onJobRefresh();
+        if (handled) return;
+      } catch {
+        // 回退完整重绘
+      }
+    }
     if (state.route !== "assets") {
       renderCurrentRoute();
     }
@@ -155,6 +164,7 @@ function updateTopbar() {
 async function renderCurrentRoute() {
   // 连续触发（如双击）时只让最后一次渲染落地，过期的渲染在异步加载后自行退出
   const seq = (ctx.renderSeq = (ctx.renderSeq || 0) + 1);
+  ctx.onJobRefresh = null;
   await ensureActiveProject();
   if (seq !== ctx.renderSeq) return;
   updateTopbar();

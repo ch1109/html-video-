@@ -147,16 +147,39 @@ class JobStore:
         env: dict[str, str] | None = None,
         on_line: LineHook | None = None,
         on_exit: ExitHook | None = None,
+        timeout_sec: float | None = None,
     ) -> None:
         """在后台线程中运行命令。
 
         - `on_line(raw)` 返回要写入日志的文本（`None` 表示不写）；缺省原样写入；
-        - `on_exit(returncode, cancelled)` 返回要合并进任务的字段（可覆盖 status）。
+        - `on_exit(returncode, cancelled)` 返回要合并进任务的字段（可覆盖 status）；
+        - `timeout_sec` 到期仍未结束时，自动终止整个进程组并标记失败。
         """
 
         def _worker() -> None:
             rc = 1
             cancelled = False
+            timed_out = False
+            proc: subprocess.Popen[str] | None = None
+            timer: threading.Timer | None = None
+
+            def _on_timeout() -> None:
+                nonlocal timed_out
+                if proc is None or proc.poll() is not None:
+                    return
+                timed_out = True
+                self.append_log(job_id, f"\n[任务超时] 超过 {timeout_sec:.0f}s，正在终止进程组…\n")
+                try:
+                    os.killpg(proc.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    return
+                time.sleep(0.8)
+                if proc.poll() is None:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+
             try:
                 proc = subprocess.Popen(
                     cmd,
@@ -172,6 +195,10 @@ class JobStore:
                 with self._lock:
                     self._procs[job_id] = proc
                     self._jobs[job_id]["pid"] = proc.pid
+                if timeout_sec and timeout_sec > 0:
+                    timer = threading.Timer(timeout_sec, _on_timeout)
+                    timer.daemon = True
+                    timer.start()
                 assert proc.stdout is not None
                 for raw in proc.stdout:
                     shown = on_line(raw) if on_line else raw
@@ -181,14 +208,19 @@ class JobStore:
             except Exception as exc:  # noqa: BLE001 - 任何启动/读取异常都如实记录为失败
                 self.append_log(job_id, f"\n[异常] {exc}\n")
             finally:
+                if timer is not None:
+                    timer.cancel()
                 with self._lock:
                     self._procs.pop(job_id, None)
                     cancelled = job_id in self._cancel_requested
                     self._cancel_requested.discard(job_id)
 
+            if timed_out and not cancelled:
+                rc = -15
             fields: dict[str, Any] = {
                 "exitCode": rc,
-                "status": "cancelled" if cancelled else ("done" if rc == 0 else "failed"),
+                "status": "cancelled" if cancelled else ("failed" if timed_out else ("done" if rc == 0 else "failed")),
+                **({"timedOut": True} if timed_out else {}),
             }
             if on_exit:
                 try:
@@ -231,7 +263,7 @@ class JobStore:
         threading.Thread(target=_reaper, daemon=True).start()
         return self.get(job_id)
 
-    def shutdown(self) -> None:
+    def shutdown(self, *, grace_sec: float = 2.0) -> None:
         with self._lock:
             procs = list(self._procs.items())
         for job_id, proc in procs:
@@ -241,3 +273,14 @@ class JobStore:
                 except ProcessLookupError:
                     pass
                 self.append_log(job_id, "\n[工作台关闭] 任务被终止。\n")
+        deadline = time.monotonic() + grace_sec
+        while time.monotonic() < deadline:
+            if all(p.poll() is not None for _, p in procs):
+                return
+            time.sleep(0.05)
+        for _, proc in procs:
+            if proc.poll() is None:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass

@@ -560,7 +560,7 @@ class RevisionRun:
                      f"（{'继续 ' + self.resume_from + ' 的会话' if resume else '新会话'}，预算 ${self.budget:.2f}）\n"),
         }
         job = self.store.add(job)
-        self.store.spawn(self.job_id, cmd, cwd=self.root, on_line=self.translator, on_exit=self.finish)
+        self.store.spawn(self.job_id, cmd, cwd=self.root, on_line=self.translator, on_exit=self.finish, timeout_sec=900.0)
         return job
 
     # ---- 收尾 ----

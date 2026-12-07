@@ -110,7 +110,17 @@ export function escapeHtml(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** 校验颜色值仅允许合法 hex / rgb(a) / hsl(a) / 常规命名色，防止内联 style 注入。 */
+export function safeColorCss(val, fallback = "#18181B") {
+  const s = String(val ?? "").trim();
+  if (/^#[0-9a-fA-F]{3,8}$/.test(s)) return s;
+  if (/^(rgba?|hsla?)\(\s*[\d.%\s,/+-]+\)$/.test(s)) return s;
+  if (/^[a-zA-Z]{2,24}$/.test(s)) return s;
+  return fallback;
 }
 
 /** 批注状态的中文名与徽标样式（S6-W1 状态机）。 */

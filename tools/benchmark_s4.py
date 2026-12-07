@@ -102,7 +102,9 @@ def _evaluate_quality_qualified(export_count: int, checks_dir: Path, ledger: dic
 def _collect_one_project(proj_dir: Path) -> dict[str, Any]:
     pj = _read_json(proj_dir / "project.json") or {}
     engine = pj.get("engine") or ("html-director" if (proj_dir / "output_video.html").is_file() else "hyperframes")
-    driver = pj.get("timingDriver") or ("speech" if (proj_dir / "script.txt").is_file() else "visual")
+    driver = pj.get("timingDriver") or (
+        "speech" if ((proj_dir / "inputs" / "script.txt").is_file() or (proj_dir / "script.txt").is_file()) else "visual"
+    )
     delivery = pj.get("delivery") or {}
     w = int(delivery.get("width") or (1920 if "16X9" in proj_dir.name.upper() else 1080))
     h = int(delivery.get("height") or (1080 if "16X9" in proj_dir.name.upper() else 1920))
@@ -157,9 +159,10 @@ def _collect_one_project(proj_dir: Path) -> dict[str, Any]:
     ledger = _read_json(proj_dir / "runs" / "budget-ledger.json")
     if isinstance(ledger, dict) and "spent" in ledger:
         ext_spend: Any = ledger.get("spent")
+        entries = ledger.get("calls") if isinstance(ledger.get("calls"), list) else (ledger.get("entries") or [])
         has_unknown = any(
-            isinstance(entry, dict) and entry.get("cost") == "unknown"
-            for entry in (ledger.get("entries") or [])
+            isinstance(entry, dict) and (entry.get("costNote") == "unknown" or entry.get("cost") == "unknown")
+            for entry in entries
         )
         if has_unknown and (ext_spend in (0, 0.0, None)):
             ext_spend = "unknown"
@@ -251,15 +254,26 @@ def compare_against_baselines(rows: list[dict[str, Any]], baselines_path: Path |
     s4_rows = [r for r in rows if r.get("cohort") in ("s4-reuse", "s4-evolve")]
     qualified = [r for r in s4_rows if r.get("qualityQualified") is True]
     rejected = [r for r in s4_rows if r.get("qualityQualified") is False]
-
-    if not s4_rows or not qualified or rejected:
-        claim = "unverified-quality-gap"
-    else:
-        claim = "verified-equivalent-or-better"
+    pending = [r for r in s4_rows if r.get("qualityQualified") is None]
 
     qual_walls = [r["latestRenderWallSec"] for r in qualified if isinstance(r["latestRenderWallSec"], (int, float))]
     qual_exports = [r["exportCount"] for r in qualified]
     qual_runs = [r["runsCount"] for r in qualified]
+    s4_median_wall = round(statistics.median(qual_walls), 2) if qual_walls else None
+    cold_median_wall = cold_m.get("medianLatestRenderWallSec") if isinstance(cold_m, dict) else None
+
+    if not s4_rows or not qualified or rejected:
+        claim = "unverified-quality-gap"
+    elif pending:
+        claim = "partial-pending"
+    elif (
+        isinstance(s4_median_wall, (int, float))
+        and isinstance(cold_median_wall, (int, float))
+        and s4_median_wall > cold_median_wall
+    ):
+        claim = "unverified-slower-than-baseline"
+    else:
+        claim = "verified-equivalent-or-better"
     return {
         "efficiencyClaim": claim,
         "s4SampleCount": len(s4_rows),
@@ -268,7 +282,7 @@ def compare_against_baselines(rows: list[dict[str, Any]], baselines_path: Path |
         "coldStartBaselineId": "s2-coldstart-hf-9x16" if cold_m else None,
         "coldStartMetrics": cold_m or None,
         "s4QualifiedMetrics": {
-            "medianLatestRenderWallSec": round(statistics.median(qual_walls), 2) if qual_walls else None,
+            "medianLatestRenderWallSec": s4_median_wall,
             "maxLatestRenderWallSec": round(max(qual_walls), 2) if qual_walls else None,
             "medianExportCount": round(statistics.median(qual_exports), 2) if qual_exports else None,
             "medianRunsCount": round(statistics.median(qual_runs), 2) if qual_runs else None,

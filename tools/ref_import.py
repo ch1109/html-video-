@@ -48,10 +48,13 @@ def import_ref(src: str | Path | None, ref: str | Path, note: str | None = None,
     if src is not None and Path(src).exists():
         src = Path(src)
         if dest is not None:
-            if file_sha256(src) != file_sha256(dest):
+            if src.resolve() == dest.resolve():
+                pass  # 同一路径原地重导入：跳过删除与移动
+            elif file_sha256(src) != file_sha256(dest):
                 res.add_issue("ARTIFACT_CONFLICT", f"{dest} 已存在且内容不同，拒绝覆盖", location=str(src))
                 return res
-            src.unlink()  # 同一文件：删除重复副本，档案中只保留一份
+            else:
+                src.unlink()  # 不同路径的重复副本：档案中只保留一份
         else:
             dest = ref / "source" / f"ref{src.suffix.lower()}"
             dest.parent.mkdir(parents=True, exist_ok=True)

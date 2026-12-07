@@ -79,6 +79,11 @@ def main() -> int:
     emit({"type": "assistant", "message": {"content": [
         {"type": "tool_use", "name": "Edit", "input": {"file_path": str(comp)}}]}})
 
+    if scenario == "revise_twice":
+        emit({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Bash",
+             "input": {"command": f".venv/bin/python tools/studio.py revise --project projects/{pid} --kind scene_text --reason \"首轮渲染后复核微调\""}}]}})
+
     # 模拟 studio.py render：追加新导出版本
     cfg = json.loads((proj / "project.json").read_text(encoding="utf-8"))
     ver = f"v{len(cfg.get('exports') or []) + 1:03d}"
@@ -99,7 +104,14 @@ def main() -> int:
         (proj / "checks" / "output.json").write_text(json.dumps({
             "tool": "check_output", "status": "pass" if oc == "pass" else "needs-review",
             "metrics": {"sha256": "0" * 64 if oc == "stale" else sha}, "checks": checks}), encoding="utf-8")
-    cfg.setdefault("exports", []).append({"version": ver, "path": f"exports/{ver}.mp4", "changes": rev})
+    cfg.setdefault("exports", []).append({
+        "version": ver,
+        "path": f"exports/{ver}.mp4",
+        "sha256": hashlib.sha256((proj / "exports" / f"{ver}.mp4").read_bytes()).hexdigest(),
+        "changes": rev,
+    })
+    if os.environ.get("FAKE_CLAUDE_ADVANCE_AWAITING"):
+        cfg["status"] = "awaiting_review"
     (proj / "project.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
     emit({"type": "assistant", "message": {"content": [
         {"type": "tool_use", "name": "Bash",

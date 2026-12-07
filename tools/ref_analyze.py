@@ -160,6 +160,8 @@ class Analyzer:
                                                                    "n": len(shots)}
         if self._skip(out, inputs):
             return "cached"
+        for old_shot in (self.ref / "keyframes").glob("shot-*.jpg"):
+            old_shot.unlink(missing_ok=True)
         files = []
         for sh in shots:
             f = self.ref / "keyframes" / f"shot-{sh['i']:02d}.jpg"

@@ -123,7 +123,7 @@ def test_min_regression_suite_passes():
     ok, rep = min_regression.run_suite(REPO_ROOT)
     assert ok is True, json.dumps(rep, ensure_ascii=False)
     assert rep["passed"] == rep["total"]
-    assert rep["total"] == 9
+    assert rep["total"] >= 10
 
 
 def test_studio_governance_subcommands():

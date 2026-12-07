@@ -82,6 +82,33 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "open_hf_studio",
     "export_static_review",
 })
+PROJECT_WRITE_ACTIONS = frozenset({
+    "plan",
+    "assemble",
+    "preview",
+    "check",
+    "render",
+    "revise",
+    "tts_preview",
+    "align_audio",
+    "audio_mix",
+    "agent_revise",
+})
+ACTION_TIMEOUT_SEC: dict[str, float] = {
+    "render": 1200.0,
+    "assemble": 300.0,
+    "check": 300.0,
+    "plan": 300.0,
+    "preview": 300.0,
+    "revise": 600.0,
+    "audio_mix": 300.0,
+    "align_audio": 300.0,
+    "tts_preview": 180.0,
+    "compare_variants": 300.0,
+    "doctor": 180.0,
+    "sync_registry": 180.0,
+    "min_regression": 300.0,
+}
 
 
 class WorkbenchError(Exception):
@@ -246,6 +273,29 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
     items = list(by_rel.values())
     items.sort(key=lambda x: (x.get("mtime") or 0.0, str(x.get("version") or "")))
     return items
+
+
+def _collect_revision_frames(root: Path, proj_dir: Path) -> dict[str, list[dict[str, Any]]]:
+    frames_root = proj_dir / "review" / "frames"
+    out: dict[str, list[dict[str, Any]]] = {}
+    if not frames_root.is_dir():
+        return out
+    for sub in sorted(frames_root.iterdir()):
+        if not sub.is_dir() or sub.name.startswith("."):
+            continue
+        items: list[dict[str, Any]] = []
+        for p in sorted(sub.iterdir()):
+            if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                repo_rel = _rel_posix(root, p)
+                items.append({
+                    "name": p.name,
+                    "path": p.relative_to(proj_dir).as_posix(),
+                    "url": f"/files/{repo_rel}",
+                    "sizeBytes": p.stat().st_size,
+                })
+        if items:
+            out[sub.name] = items
+    return out
 
 
 def _collect_previews(root: Path, proj_dir: Path) -> list[dict[str, Any]]:
@@ -440,6 +490,7 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "budget": budget,
         "feedback": feedback,
         "revisions": workbench_agent.list_revisions(proj_dir),
+        "revisionFrames": _collect_revision_frames(root, proj_dir),
         "agentRevisable": (proj_dir / "project.json").is_file() and (pj or {}).get("status") != "approved",
         "agentPrompt": build_agent_prompt(pid, feedback),
         "stylePackMd": style_pack_md,
@@ -1345,6 +1396,7 @@ class JobManager:
     def __init__(self, root: Path, *, jobs_dir: Path | None = None):
         self.root = root
         self.store = workbench_jobs.JobStore(jobs_dir or (root / ".workbench" / "jobs"))
+        self._lock = threading.Lock()
         self._hf_procs: dict[str, subprocess.Popen] = {}
         self.claude_bin: str | None = None  # 测试可注入假 claude；缺省自动查找
         workbench_agent.recover_interrupted(root, self.store)
@@ -1729,15 +1781,22 @@ window.__ready = true;
                 }
                 return self.store.add(job)
 
+            old_proc = self._hf_procs.get(pid)
+            if old_proc and old_proc.poll() is None:
+                try:
+                    os.killpg(old_proc.pid, 15)
+                except OSError:
+                    old_proc.terminate()
             port = _pick_free_port()
             cmd = _hf.build_cmd(["preview", "--port", str(port)])
             proc = subprocess.Popen(
                 cmd,
                 cwd=str(comp_dir),
                 env=_hf.hf_env(),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
             )
             self._hf_procs[pid] = proc
             studio_url = f"http://127.0.0.1:{port}"
@@ -1755,25 +1814,51 @@ window.__ready = true;
             return self.store.add(job)
 
         cmd = self._build_cli(action, project_id, params)
-        job = {
-            "id": job_id,
-            "action": action,
-            "projectId": project_id,
-            "status": "running",
-            "startedAt": now,
-            "finishedAt": None,
-            "exitCode": None,
-            "logs": f"$ {' '.join(cmd)}\n",
-        }
-        job = self.store.add(job)
-        self.store.spawn(job_id, cmd, cwd=self.root)
+        if project_id and action in PROJECT_WRITE_ACTIONS:
+            with self._lock:
+                running = self.store.find_running(
+                    lambda j: j.get("projectId") == project_id and j.get("action") in PROJECT_WRITE_ACTIONS
+                )
+                if running:
+                    raise WorkbenchError(
+                        "PROJECT_JOB_RUNNING",
+                        f"项目 {project_id} 已有运行中的 {running.get('action')} 任务 ({running.get('id')})，请等待其完成或取消后再发起",
+                        409,
+                    )
+                job = {
+                    "id": job_id,
+                    "action": action,
+                    "projectId": project_id,
+                    "status": "running",
+                    "startedAt": now,
+                    "finishedAt": None,
+                    "exitCode": None,
+                    "logs": f"$ {' '.join(cmd)}\n",
+                }
+                job = self.store.add(job)
+        else:
+            job = {
+                "id": job_id,
+                "action": action,
+                "projectId": project_id,
+                "status": "running",
+                "startedAt": now,
+                "finishedAt": None,
+                "exitCode": None,
+                "logs": f"$ {' '.join(cmd)}\n",
+            }
+            job = self.store.add(job)
+        self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=ACTION_TIMEOUT_SEC.get(action, 300.0))
         return job
 
     def shutdown(self) -> None:
         self.store.shutdown()
         for proc in self._hf_procs.values():
             if proc.poll() is None:
-                proc.terminate()
+                try:
+                    os.killpg(proc.pid, 15)
+                except OSError:
+                    proc.terminate()
         self._hf_procs.clear()
 
 

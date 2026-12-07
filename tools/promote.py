@@ -306,9 +306,12 @@ def promote_style_version(
             if isinstance(sref, str) and sref.startswith(f"{style_id}@"):
                 locked_projects.append({"projectId": cfg.get("projectId") or pd.name, "styleRef": sref})
 
-    # 计算相对于上一正式版或源候选的关键差异字段
+    # 计算相对于上一正式版或源候选的关键差异字段（按 SemVer 元组排序取最新版）
+    def _semver_key(v: str) -> tuple[int, ...]:
+        return tuple(int(x) if x.isdigit() else 0 for x in v.split("."))
+
     base_data = (
-        _read_json(versions_root / sorted(existing_hashes.keys())[-1] / "tokens.json")
+        _read_json(versions_root / sorted(existing_hashes.keys(), key=_semver_key)[-1] / "tokens.json")
         if existing_hashes
         else cand_data
     )
@@ -390,6 +393,7 @@ def main(argv: list[str] | None = None) -> int:
     p_p.add_argument("--to-version", required=True)
     p_p.add_argument("--approver", required=True)
     p_p.add_argument("--reason", default="")
+    p_p.add_argument("--evidence-base", default=None)
 
     p_t = sub.add_parser("triage-feedback", help="按六类归因汇总审片批注 (PRD §14.1)")
     p_t.add_argument("--project")
@@ -407,6 +411,7 @@ def main(argv: list[str] | None = None) -> int:
             to_version=args.to_version,
             approver=args.approver,
             reason=args.reason,
+            evidence_base=args.evidence_base,
         ).emit()
     if args.cmd == "triage-feedback":
         print(json.dumps(triage_feedback(args.root, args.project), ensure_ascii=False, indent=2))

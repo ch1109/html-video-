@@ -507,3 +507,14 @@ def test_launch_failure_rolls_back_project_status(ws, monkeypatch):
     cfg = json.loads((ws["proj"] / "project.json").read_text(encoding="utf-8"))
     assert cfg["status"] == "awaiting_review"
     assert all(it["status"] == "open" for it in _items(ws).values())
+
+
+def test_revise_after_render_is_whitelisted_and_completes(ws, monkeypatch):
+    """验证 ADR-007 §6 遗留路径：允许调用白名单 studio.py revise 并在渲染后完成闭环。"""
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "revise_twice")
+    job = _wait(ws["jm"], ws["jm"].start_revision(PID, {})["id"])
+    assert job["status"] == "done"
+    rev = _rev(ws)
+    assert rev["toVersion"] == "v002"
+    assert rev["permissionDenials"] == 0
+    assert "studio.py revise" in job["logs"]

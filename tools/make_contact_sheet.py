@@ -86,6 +86,9 @@ def make(video: str | Path, storyboard: str | Path, out: str | Path, *, columns:
     sb = json.loads(Path(storyboard).read_text(encoding="utf-8"))
     fps = float(sb["fps"])
     plan = plan_samples(sb)
+    if not plan:
+        res.add_issue("CONTACT_PLAN_EMPTY", "分镜中没有可采样的镜头", location=str(storyboard))
+        return res
     total = frame_count(probe(video))
     beyond = [p for p in plan if p["frame"] >= total]
     if beyond:

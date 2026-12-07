@@ -3,6 +3,7 @@
 - 状态：**S4 工具链、工作台、3 条配方复用短片及 S5 第二差异风格原生 16:9 实片已实测闭环（2026-12-06）**
 - 日期：2026-12-06
 - 关联：`workbench/`、`tools/{workbench,workbench_api,benchmark_s4,promote,assemble,studio}.py`、`scripts/{min_regression,validate_recipes}.py`、`styles/STYLE-003/candidates/0.1.0/`、`scenes/SCN-optics-telemetry/`、`projects/PROJECT-S4-REUSE-{1,2,3}/`、`projects/PROJECT-S5-OPTICS-DEMO/`、`ADR-004`
+- 并发并存说明：本决议专注工作台基建、S4 批量复用实证（`REUSE-1/2/3`，后继留 `awaiting_review` 见 `ADR-006`）与 S5 第二差异风格首版实片；与同期并发落盘的 [`ADR-005-s4-efficiency.md`](file:///Users/chch/Desktop/%E8%A7%86%E9%A2%91%E5%88%9B%E4%BD%9C%E7%B3%BB%E7%BB%9F/AI_Video_Studio_V2.2/system/decisions/ADR-005-s4-efficiency.md) 并存互补（共同构成本阶段双轨验收事实）。
 
 ---
 

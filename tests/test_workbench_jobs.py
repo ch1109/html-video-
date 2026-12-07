@@ -139,6 +139,48 @@ def test_job_manager_cancel_and_persistence(tmp_path: Path):
     jm = api.JobManager(root)
     job = jm.start_job("doctor")
     assert (root / ".workbench" / "jobs" / f"{job['id']}.json").is_file()
+    _wait(jm.store, job["id"])
+
+
+def test_timeout_kills_process_group_and_shutdown_reaps(tmp_path: Path):
+    import pytest
+
+    store = JobStore(tmp_path / "jobs")
+    store.add(_job("JT"))
+    store.spawn("JT", [sys.executable, "-c", "import time; time.sleep(30)"], cwd=tmp_path, timeout_sec=0.3)
+    job = _wait(store, "JT", timeout=10.0)
+    assert job["status"] == "failed"
+    assert job.get("timedOut") is True
+    assert "[任务超时]" in job["logs"]
+
+    # 测试 shutdown 对无视 SIGTERM 的顽固进程补发 SIGKILL
+    store.add(_job("JS"))
+    store.spawn("JS", [sys.executable, "-c", "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(30)"], cwd=tmp_path)
+    time.sleep(0.2)
+    t0 = time.monotonic()
+    store.shutdown(grace_sec=0.4)
+    assert time.monotonic() - t0 < 2.0
+
+    # 测试同项目并发写任务互斥返回 409
+    root = tmp_path / "ws_mutex"
+    (root / "projects" / "P1").mkdir(parents=True)
+    (root / "tools").mkdir(parents=True)
+    (root / "tools" / "studio.py").write_text("import time, sys; time.sleep(2)", encoding="utf-8")
+    jm = api.JobManager(root)
+    j1 = jm.start_job("plan", project_id="P1")
+    with pytest.raises(api.WorkbenchError) as ei:
+        jm.start_job("render", project_id="P1")
+    assert ei.value.status == 409
+    assert ei.value.code == "PROJECT_JOB_RUNNING"
+    jm.cancel_job(j1["id"])
+    jm.shutdown()
+
+
+def test_job_manager_cancel_and_persistence_original_flow(tmp_path: Path):
+    root = tmp_path / "ws2"
+    (root / "projects").mkdir(parents=True)
+    jm = api.JobManager(root)
+    job = jm.start_job("doctor")
     jm.cancel_job(job["id"])
     deadline = time.monotonic() + 30
     while jm.get_job(job["id"])["status"] == "running" and time.monotonic() < deadline:

@@ -50,6 +50,19 @@ export async function renderStoryboardView(container, ctx) {
   let selShotIdx = 0;
   let editMode = "form"; // form | json
   let saveErrors = [];
+  let isDirty = false;
+
+  ctx.onJobRefresh = async () => {
+    if (isDirty) {
+      ctx.toast("后台任务已完成；当前有未保存分镜/脚本改动，已保留草稿未覆盖");
+      return true;
+    }
+    detail = await api.getProject(pid);
+    scriptDraft = detail.script || "";
+    sb = detail.storyboard ? cloneJson(detail.storyboard) : sb;
+    draw();
+    return true;
+  };
 
   function findRecipe(ref) {
     if (!ref) return null;
@@ -397,12 +410,14 @@ export async function renderStoryboardView(container, ctx) {
     const scriptStat = container.querySelector("#sb-script-stat");
     scriptBox.addEventListener("input", () => {
       scriptDraft = scriptBox.value;
+      isDirty = true;
       const cnt = scriptDraft.replace(/\s+/g, "").length;
       if (scriptStat) scriptStat.textContent = `${cnt} 字 · 约 ${(cnt / 4.5).toFixed(1)}s`;
     });
     container.querySelector("#sb-save-script").addEventListener("click", async () => {
       try {
         const res = await api.saveScript(pid, scriptDraft);
+        isDirty = false;
         ctx.toast(`脚本已保存（${res.chars} 字）`);
       } catch (err) {
         ctx.toast(err.message || "保存脚本失败", true);
@@ -534,13 +549,13 @@ export async function renderStoryboardView(container, ctx) {
 
     // 表单双向同步到 sb 对象
     if (editMode === "form") {
-      container.querySelector("#inp-scene-id").addEventListener("input", (e) => { curScene.sceneId = e.target.value; });
-      container.querySelector("#inp-scene-title").addEventListener("input", (e) => { curScene.title = e.target.value; });
-      container.querySelector("#inp-scene-int").addEventListener("change", (e) => { curScene.intensity = e.target.value; });
-      container.querySelector("#inp-shot-id").addEventListener("input", (e) => { curShot.shotId = e.target.value; });
-      container.querySelector("#inp-start-frame").addEventListener("change", (e) => { curShot.startFrame = Number(e.target.value || 0); });
-      container.querySelector("#inp-end-frame").addEventListener("change", (e) => { curShot.endFrameExclusive = Number(e.target.value || 0); });
-      container.querySelector("#inp-display-mode").addEventListener("change", (e) => { curShot.displayMode = e.target.value; });
+      container.querySelector("#inp-scene-id").addEventListener("input", (e) => { curScene.sceneId = e.target.value; isDirty = true; });
+      container.querySelector("#inp-scene-title").addEventListener("input", (e) => { curScene.title = e.target.value; isDirty = true; });
+      container.querySelector("#inp-scene-int").addEventListener("change", (e) => { curScene.intensity = e.target.value; isDirty = true; });
+      container.querySelector("#inp-shot-id").addEventListener("input", (e) => { curShot.shotId = e.target.value; isDirty = true; });
+      container.querySelector("#inp-start-frame").addEventListener("change", (e) => { curShot.startFrame = Number(e.target.value || 0); isDirty = true; });
+      container.querySelector("#inp-end-frame").addEventListener("change", (e) => { curShot.endFrameExclusive = Number(e.target.value || 0); isDirty = true; });
+      container.querySelector("#inp-display-mode").addEventListener("change", (e) => { curShot.displayMode = e.target.value; isDirty = true; });
 
       container.querySelector("#inp-recipe-ref").addEventListener("change", (e) => {
         const ref = e.target.value;
@@ -607,6 +622,7 @@ export async function renderStoryboardView(container, ctx) {
             if (el.value === "") delete curScene.params[key];
             else curScene.params[key] = el.value;
           }
+          isDirty = true;
         };
         el.addEventListener("input", updateVal);
         el.addEventListener("change", updateVal);
@@ -643,6 +659,7 @@ export async function renderStoryboardView(container, ctx) {
       }
       try {
         await api.saveStoryboard(pid, sb);
+        isDirty = false;
         ctx.toast("分镜与配方参数校验通过，已写入 plan/storyboard.json");
         draw();
       } catch (err) {

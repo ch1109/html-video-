@@ -8,8 +8,8 @@
 | 配套文档 | 《AI Video Studio 文档体系与最佳实践建设规范（V2.2）》 |
 | 主要操作者 | Codex（兼容 Claude Code / Cursor 等同类 Coding Agent） |
 | 人工角色 | 内容提供者、审美决策者、风格审批者、成片验收者 |
-| 建设方式 | 本地项目优先；文件、代码与开源 CLI 优先；开源 Studio 审核界面辅助 |
-| 首选底层技术栈 | **HyperFrames**（许可及 Studio 实际能力待 S0 确认，HTML/CSS/GSAP 确定性渲染候选）+ **FFmpeg / ffprobe** + **WhisperX**（S0 实测锁定；Remotion 为备选） |
+| 建设方式 | 本地项目优先；文件、代码与开源 CLI 优先；本地工作台（`tools/workbench.py`）作为主要审核修订与交付决策入口，CLI 保持完整独立可用（AT-10） |
+| 首选底层技术栈 | **HyperFrames**（HTML/CSS/GSAP 确定性渲染）+ **HTML Director**（`tools/export_html_video.mjs` 单文件逐帧导出）+ **FFmpeg / ffprobe** + **FunASR `fa-zh`**（默认中文对齐，WhisperX / `hf transcribe` 备选，按口播实测选型） |
 | 首期验证方向 | 任意用户提供的参考类型；首轮按真实素材选择样本，不绑定内容类型 |
 | 默认验证画幅 | 9:16，1080 × 1920；帧率由标杆参考与交付要求确认 |
 | 文档范围 | 产品定位、三合一架构、开源底座整合、执行协议、资产规范、Sound-First 生产流、三件套质检、MVP、验收用例与风险治理 |
@@ -145,7 +145,7 @@
 | **参考拆解与品牌协议** | HyperFrames `reverse-any-video` skill（技能；其 CLI `reverse start` 会向 HeyGen 登记会话，本项目禁用，拆解改用本地 `measure` 等）+ `motion.md` | OpenMotion（`Motion.md` + `BRANDKIT.md`） | 复用轻量化结构格式沉淀镜头节奏与视觉规范 |
 | **导演关卡与质检复盘** | 借鉴 **OpenVideoHarness** 模式 | — | 采用 Sound-First、Contact Sheet 联系表自检、独立上下文 Reviewer 与 `LESSONS.md` 复盘机制 |
 | **私有素材检索与多点校验** | 借鉴 **OpenMontage** 模式 | — | 本地切片元数据 + 关键帧标签 + 可选本地 CLIP 语义检索；`ffprobe` 与 Provider 统一适配器 |
-| **音频对齐与媒体底层** | **FFmpeg / ffprobe** + **WhisperX**（或 `hyperframes transcribe`） | faster-whisper | 媒体探针、过程帧/联系表抽取、词级时间戳对齐、混音与 EBU R128 响度检测 |
+| **音频对齐与媒体底层** | **FFmpeg / ffprobe** + **FunASR (`fa-zh`)**（默认中文强制对齐，S0 实测 46 ms） | **WhisperX** / `hyperframes transcribe` | 媒体探针、过程帧/联系表抽取、词级时间戳对齐、混音与 EBU R128 响度检测 |
 
 Codex 本身承担导演与决策职责。首期不开发独立 AI 导演模型、数据库或多 Agent 服务；仅在实测瓶颈明确时再引入扩展架构。
 
@@ -612,7 +612,7 @@ created → preflight → timing_ready → planned → assets_ready → implemen
 
 ## 16. 人工审核工作台（零自研策略）
 
-> **2026-12-06 修订（见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）**：自研本地工作台（`tools/workbench.py` + `workbench/`）已覆盖下表 P0/P1，并升级为主要审核与修订入口——批注可直接「交给 Agent 修订」，在受限权限下产出新版本，再并排逐条确认或退回。HyperFrames Studio 保留为时间线微调的可选工具；复杂多轨拖拽编辑仍为 P2 非目标；AT-10（不开工作台、仅 CLI 出片）继续成立。下文保留原始表述供追溯。
+> **2026-12-06/07 修订（见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）**：自研本地工作台（`tools/workbench.py` + `workbench/`）已升级为日常主要审片、Agent 修订与交付决策入口——批注可直接「交给 Agent 修订」，在受限权限下产出新版本，再并排逐条对照确认、退回续修、签收批准并导出五类交付包。HyperFrames Studio 保留为时间线微调的可选工具；复杂多轨拖拽编辑仍为 P2 非目标；AT-10（不开工作台、仅 CLI 出片）继续成立。下文保留原始设计基线供追溯。
 
 首期直接复用 **HyperFrames Studio**（免费本地桌面应用）承担视频播放、时间线微调与预览，辅以脚本自动生成的轻量静态 HTML 审核报告页，不自研独立编辑器或数据库：
 
@@ -655,7 +655,7 @@ created → preflight → timing_ready → planned → assets_ready → implemen
 | **S4 效率与复用验证** | 完善检索、高频配方、缓存与轻量审核页；以真实基线比较 3–5 条新脚本 | 同质量下测量效率；另对忠实迁移与演进候选做实际动态对照；局部修订不重做无关资产 |
 | **S5 扩展多风格** | 引入第 2 种差异明显风格，按需接入外部生图/生视频适配器与可选 CLIP 搜片 | 不改变通用契约即可接入差异明显的风格、主节拍和实现工具；配方仅在适合时复用 |
 
-- **P0（MVP 核心）**：HyperFrames + FFmpeg + WhisperX 底座；1 个 L5 风格；参考拆解与复刻；Sound-First 音频对齐；私有素材基础索引；Scene 连续编排；三件套质检及独立 Reviewer；Pexels 公共素材适配；混合包装；配方装配；预算与最小依赖缓存；断点恢复；HyperFrames Studio 预览。
+- **P0（MVP 核心）**：HyperFrames / HTML Director 双引擎 + FFmpeg + FunASR/WhisperX 底座；1 个 L5 风格；参考拆解与复刻；Sound-First 音频对齐；私有素材基础索引；Scene 连续编排；三件套质检及独立 Reviewer；Pexels 公共素材适配；混合包装；配方装配；预算与最小依赖缓存；断点恢复；本地工作台审片修订（保留纯 CLI AT-10）。
 - **P1**：多风格共享配方、版本治理增强、完整回归集、本地 CLIP 语义搜片、外部生成适配器、独立 Scene 缓存拼接优化。
 - **P2**：高级多画幅批量自动适配、复杂团队协作、服务化部署、实拍长片语义粗剪或三维生产。
 
@@ -782,7 +782,7 @@ created → preflight → timing_ready → planned → assets_ready → implemen
 ## 23. 不可偏离的产品原则
 
 1. 以 Codex 为核心操作者，而不是以人工操作复杂界面为生产前提。
-2. 复用成熟开源底座（HyperFrames / FFmpeg / WhisperX），聚焦私有风格、场景配方与素材库护城河。
+2. 复用成熟开源底座（HyperFrames / HTML Director / FFmpeg / FunASR / WhisperX），聚焦私有风格、场景配方与素材库护城河，并以本地工作台承载高频审片修订与交付决策（纯 CLI `studio.py` 始终独立可用）。
 3. 固定经过批准的设计语言（Token 与红线），不固定每个脚本的画面形式。
 4. 按作品选时间轴主驱动：口播/音乐/动作/事件/视觉叙事；成片整数帧为统一坐标，词级时间戳仅在有口播时适用。
 5. 先理解脚本语义，再以 Scene 连续容器驱动视觉表达与跨镜演进，消灭动态 PPT 感。

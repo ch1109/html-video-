@@ -22,9 +22,9 @@ def _setup_project(root, pid, *, mode, hold_sec, static_sec, blanks, video_dur=2
     (p / "checks/output.json").write_text(json.dumps({
         "status": "pass",
         "checks": [
-            {"name": "static-run", "state": "pass", "value": static_sec},
+            {"name": "static-run", "state": "pass", "value": {"sec": static_sec, "frames": round(static_sec * 30)}},
             {"name": "blank-run", "state": "pass", "value": blanks},
-            {"name": "loudness", "state": "pass", "value": -16.1},
+            {"name": "loudness", "state": "pass", "value": {"I": -16.1, "TP": -3.2, "LRA": 4.1}},
         ],
     }), encoding="utf-8")
     timing = {"labelHolds": [{"cue": "c1", "holdSec": hold_sec}]}
@@ -48,6 +48,7 @@ def test_extract_project_metrics_reads_output_and_timing(tmp_path):
     m = cv.extract_project_metrics(p)
     assert m["projectId"] == "PROJECT-S2-MIG-3"
     assert m["staticRunSec"] == 0.9
+    assert m["loudnessLufs"] == -16.1
     assert m["blankRunCount"] == 0
     assert m["labelHoldMinSec"] == 1.25
     assert m["durationSec"] == pytest.approx(2.0, abs=0.2)

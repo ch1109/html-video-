@@ -216,12 +216,26 @@ export async function renderProjectsView(container, ctx) {
 
     const searchInput = container.querySelector("#proj-search");
     if (searchInput) {
-      searchInput.addEventListener("input", (e) => {
-        searchKw = e.target.value;
+      let composing = false;
+      let timer = null;
+      const applySearch = (val) => {
+        searchKw = val;
         draw();
         const again = container.querySelector("#proj-search");
         again?.focus();
         again?.setSelectionRange(searchKw.length, searchKw.length);
+      };
+      searchInput.addEventListener("compositionstart", () => { composing = true; });
+      searchInput.addEventListener("compositionend", (e) => {
+        composing = false;
+        clearTimeout(timer);
+        applySearch(e.target.value);
+      });
+      searchInput.addEventListener("input", (e) => {
+        if (composing) return;
+        const val = e.target.value;
+        clearTimeout(timer);
+        timer = setTimeout(() => applySearch(val), 180);
       });
     }
 

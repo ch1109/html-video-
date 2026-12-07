@@ -9,7 +9,8 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const MIME = {
@@ -45,28 +46,55 @@ function parseArgs(argv) {
   return args;
 }
 
-function findChromeExecutable() {
+export function findChromeExecutable() {
   const explicit = process.env.CHROME_PATH;
   if (explicit && fs.existsSync(explicit)) return explicit;
-  const cacheBase = path.join(process.env.HOME || "", ".cache/hyperframes/chrome/chrome-headless-shell");
-  if (fs.existsSync(cacheBase)) {
-    for (const ver of fs.readdirSync(cacheBase)) {
-      const candidate = path.join(cacheBase, ver, "chrome-headless-shell-mac-arm64/chrome-headless-shell");
-      if (fs.existsSync(candidate)) return candidate;
+  const cacheDirs = [
+    path.join(process.env.HOME || "", ".cache/hyperframes/chrome/chrome-headless-shell"),
+    path.join(process.env.HOME || "", ".cache/puppeteer"),
+  ];
+  for (const base of cacheDirs) {
+    if (!fs.existsSync(base)) continue;
+    for (const ver of fs.readdirSync(base).sort().reverse()) {
+      const verDir = path.join(base, ver);
+      if (!fs.statSync(verDir).isDirectory()) continue;
+      for (const plat of fs.readdirSync(verDir)) {
+        for (const exe of ["chrome-headless-shell", "chrome", "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"]) {
+          const cand = path.join(verDir, plat, exe);
+          if (fs.existsSync(cand)) return cand;
+        }
+      }
     }
   }
-  const macChrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-  if (fs.existsSync(macChrome)) return macChrome;
+  const systemCandidates = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+  ];
+  for (const c of systemCandidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  for (const cmd of ["google-chrome", "chromium", "chromium-browser"]) {
+    try {
+      const found = execFileSync("which", [cmd], { encoding: "utf-8" }).trim();
+      if (found && fs.existsSync(found)) return found;
+    } catch {
+      // 忽略未安装命令
+    }
+  }
   throw new Error("未找到可用的 headless Chrome，请设置 CHROME_PATH");
 }
 
 function startStaticServer(rootDir) {
+  const rootAbs = path.resolve(rootDir);
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
       const rel = urlPath.replace(/^\/+/, "");
-      const filePath = path.resolve(rootDir, rel);
-      if (!filePath.startsWith(path.resolve(rootDir))) {
+      const filePath = path.resolve(rootAbs, rel);
+      if (filePath !== rootAbs && !filePath.startsWith(rootAbs + path.sep)) {
         res.writeHead(403);
         res.end("Forbidden");
         return;
@@ -130,11 +158,25 @@ async function run() {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
-    page.on("pageerror", (err) => console.error("[pageerror]", err.message));
+    const pageErrors = [];
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+      console.error("[pageerror]", err.message);
+    });
 
     const targetUrl = `http://127.0.0.1:${port}/${encodeURIComponent(htmlName)}?export=1`;
     await page.goto(targetUrl, { waitUntil: "load", timeout: 60000 });
     await page.waitForFunction(() => window.__ready === true, { timeout: 60000 });
+
+    if (args["check-only"]) {
+      if (pageErrors.length) {
+        console.error(JSON.stringify({ mode: "check-only", ok: false, pageErrors }, null, 2));
+        process.exitCode = 1;
+        return;
+      }
+      console.log(JSON.stringify({ mode: "check-only", ok: true, pageErrors: [] }, null, 2));
+      return;
+    }
 
     if (args.snapshots) {
       const snapDir = path.resolve(args.snapshots);
@@ -155,6 +197,9 @@ async function run() {
         const outPath = path.join(snapDir, `snap-${tag}-at-${secTag}s.png`);
         await page.screenshot({ path: outPath, type: "png" });
         files.push(outPath);
+      }
+      if (pageErrors.length) {
+        throw new Error(`页面存在脚本错误: ${pageErrors.join("; ")}`);
       }
       console.log(JSON.stringify({ mode: "snapshots", count: files.length, dir: snapDir, files }, null, 2));
       return;
@@ -205,6 +250,7 @@ async function run() {
         const sec = f / fps;
         await page.evaluate((s) => {
           window.seekTo(s);
+          return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         }, sec);
         const shotOpts = fmt === "jpeg" ? { type: "jpeg", quality } : { type: "png" };
         const buf = await page.screenshot(shotOpts);
@@ -218,11 +264,14 @@ async function run() {
       }
       ff.stdin.end();
       await ffDone;
+      if (pageErrors.length) {
+        throw new Error(`导出过程中发生页面脚本错误: ${pageErrors.join("; ")}`);
+      }
       console.log(JSON.stringify({ mode: "video", out: outAbs, frames: totalFrames, fps, duration, elapsedMs: Date.now() - t0 }, null, 2));
       return;
     }
 
-    console.error("请指定 --snapshots 或 --out");
+    console.error("请指定 --snapshots、--out 或 --check-only");
     process.exit(2);
   } finally {
     await browser.close();
@@ -230,7 +279,9 @@ async function run() {
   }
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
