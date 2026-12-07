@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "system" / "toolbox"
-CATS = {"engine": "引擎", "motion": "动效", "edit": "剪辑与音频", "style": "风格学习", "font": "字体",
+CATS = {"engine": "引擎", "motion": "动效", "edit": "剪辑、音频与素材处理", "style": "风格学习", "font": "字体",
         "skill": "Agent skill", "index": "索引"}
 ORDER = ["adopt", "trial", "watch", "reject"]
 

@@ -16,18 +16,26 @@
 
 | 项目 | ★ | 许可 | 最近更新 | 评级 | 建议 | 用途 | 重叠 | 隐私 | 理由 / 结论 | 评估单 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 43.7k | MIT | 2026-12-07 | **trial** | — | 数理/图解动画镜头（公式、坐标系、几何变换），渲染后作为素材 | 无（现有配方不擅长数学图解） | 纯本地；依赖 LaTeX/cairo，体积较大 | 可补齐数理解说类镜头 | — |
-| [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | 32.8k | MIT | 2025-09-01 | **trial** | — | 导入 Lottie 动态素材（设计师 AE 导出） | Remotion 可用 @remotion/lottie 逐帧驱动 | 纯本地；素材需授权 | 主仓 2025-09 起少更新，优先评估 dotlottie-web | — |
-| [LottieFiles/dotlottie-web](https://github.com/LottieFiles/dotlottie-web) | 1.0k | MIT | 2026-12-07 | **trial** | — | Lottie/dotLottie 播放（WASM 渲染） | 同上 | 纯本地 | 活跃维护；需验证逐帧确定性 | — |
-| [mrdoob/three.js](https://github.com/mrdoob/three.js) | 120.6k | MIT | 2026-12-07 | **watch** | — | 3D 镜头 | Remotion 有 @remotion/three | 纯本地 | 暂无 3D 需求；需要时经 @remotion/three 接入 | — |
-| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 34.2k | MIT | 2026-12-06 | **watch** | — | React 写 3D 场景 | 同上 | 纯本地 | 同上 | — |
-| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | 20.8k | MIT | 2026-07-02 | **watch** | — | TS 程序化动画 | 与 Remotion 重叠 | 纯本地 | 主仓更新放缓（最近 2026-07） | — |
+| [greensock/GSAP](https://github.com/greensock/GSAP) | 32.0k | GSAP Standard License | 2026-11-04 | **adopt** | — | 时间线动画库（hyperframes 合成使用） | — | 纯本地 | 已在用：assemble 复制 gsap 3.15.0 到 assets/vendor；GSAP Standard License（免费，非 OSI） | — |
+| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 43.7k | MIT | 2026-12-07 | **trial** | adopt | 数理/图解动画镜头（公式、坐标系、几何变换），渲染后作为素材 | 无（现有配方不擅长数学图解） | 纯本地；依赖 LaTeX/cairo，体积较大 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4：Manim CE + TinyTeX，渲染为透明视频素材） | — |
+| [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | 32.8k | MIT | 2025-09-01 | **trial** | adopt | 导入 Lottie 动态素材（设计师 AE 导出） | Remotion 可用 @remotion/lottie 逐帧驱动 | 纯本地；素材需授权 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3：html 引擎 vendor、remotion 经 @remotion/lottie） | — |
+| [LottieFiles/dotlottie-web](https://github.com/LottieFiles/dotlottie-web) | 1.0k | MIT | 2026-12-07 | **trial** | adopt | Lottie/dotLottie 播放（WASM 渲染） | 同上 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3） | — |
+| [mrdoob/three.js](https://github.com/mrdoob/three.js) | 120.6k | MIT | 2026-12-07 | **trial** | adopt | 3D 镜头 | Remotion 有 @remotion/three | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库：html 引擎 vendor 复制、remotion 经 @remotion/three） | — |
+| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 34.2k | MIT | 2026-12-06 | **trial** | adopt | React 写 3D 场景 | 同上 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3：Remotion 内 3D） | — |
+| [Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks) | 1.4k | MIT | 2026-11-18 | **trial** | adopt | three.js 粒子与 VFX 系统 | 需配合 three.js；随机数须改为固定种子 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库） | — |
+| [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) | 3.0k | Zlib | 2026-11-22 | **trial** | adopt | three.js 后期（bloom、景深、色调） | — | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库） | — |
+| [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) | 1.9k | MIT | 2026-10-21 | **trial** | adopt | react-three-fiber 后期效果（Remotion + @remotion/three） | — | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库） | — |
+| [cocopon/tweakpane](https://github.com/cocopon/tweakpane) | 4.8k | MIT | 2026-03-15 | **trial** | adopt | 参数滑杆面板（预览页调参，不进入渲染） | — | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库，仅调试） | — |
+| [storytold/effectcraft](https://github.com/storytold/effectcraft) | 9.6k | Apache-2.0 | 2026-12-07 | **trial** | adopt | Rust 写的动效与合成工具 | 与现有引擎功能重叠，视 CLI 能力接入 | 待实测 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4，本地编译） | — |
+| [blender/blender](https://github.com/blender/blender) | 23.2k | GPL-2.0-or-later | 2026-12-07 | **trial** | adopt | 3D 建模、动画、渲染（命令行渲染素材） | — | 离线渲染；外部资产库不用 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4） | — |
+| [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 37.7k | GPL-3.0 | 2026-12-04 | **trial** | adopt | 让 Claude 通过 MCP 操作 Blender | 交互式辅助，不进入工作台 Agent 白名单 | 默认连接 PolyHaven、Sketchfab、Hyper3D 并带遥测：须全部关闭 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4，可选） | — |
+| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | 20.8k | MIT | 2026-07-02 | **watch** | — | TS 程序化动画 | 与 Remotion 重叠 | 纯本地 | 与 Remotion 功能重叠；S8 非目标：不做第四引擎（用户清单中出现，已记录） | — |
 | [midrender/revideo](https://github.com/midrender/revideo) | 4.3k | MIT | 2026-07-15 | **watch** | — | Motion Canvas 分支，偏服务端渲染 | 与 Remotion 重叠 | 纯本地 | 同上 | — |
-| [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.3k | Apache-2.0 | 2024-08-14 | **reject** | — | 可视化关键帧编辑 | Remotion Studio 已覆盖 | — | 2024-08 起停更 | — |
+| [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.3k | Apache-2.0 | 2024-08-14 | **reject** | — | 可视化关键帧编辑 | Remotion Studio 已覆盖 | — | 自 2024-08 起停更；S8 只把 @theatre/core 作为本地调试库（@theatre/studio 为 AGPL，不入依赖），不作为引擎 | — |
 | [juliangarnier/anime](https://github.com/juliangarnier/anime) | 75.6k | MIT | 2026-12-01 | **reject** | — | 网页动画库 | 与 GSAP 重叠 | — | 基于实时时钟，不适合逐帧确定性渲染 | — |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | 36.2k | MIT | 2026-12-07 | **reject** | — | React 动画库 | 与 GSAP / Remotion interpolate 重叠 | — | 同上 | — |
 
-## 剪辑与音频
+## 剪辑、音频与素材处理
 
 | 项目 | ★ | 许可 | 最近更新 | 评级 | 建议 | 用途 | 重叠 | 隐私 | 理由 / 结论 | 评估单 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -36,6 +44,8 @@
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | 6.3k | Unlicense | 2026-12-07 | **trial** | — | 按静音/运动自动粗剪实拍或口播素材 | 无（现有流程不处理实拍粗剪） | 纯本地 | 用户提供实拍素材时有价值 | — |
 | [adefossez/demucs](https://github.com/adefossez/demucs) | 3.7k | MIT | 2026-10-26 | **trial** | — | 参考片人声/BGM 分离 | 无 | 纯本地；依赖 torch，体积大 | 学习参考片音乐/口播节奏时有价值 | — |
 | [nomadkaraoke/python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator) | 1.5k | MIT | 2026-12-01 | **trial** | — | 多模型音源分离封装 | 与 demucs 二选一 | 首次运行会下载模型（需确认来源与离线缓存） | 同上 | — |
+| [danielgatis/rembg](https://github.com/danielgatis/rembg) | 26.0k | MIT | 2026-12-04 | **trial** | adopt | 图片抠图（素材去背景） | — | 首次运行会从 GitHub 下载模型：改为预下载并校验 sha256 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4） | — |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | 38.0k | BSD-3-Clause | 2024-08-06 | **trial** | adopt | 图片和视频超分修复 | — | 用 ncnn-vulkan 预编译版，离线 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4；上游自 2024-08 起停更） | — |
 | [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | 5.8k | BSD-3-Clause | 2026-12-05 | **watch** | — | 参考片镜头切分 | 与 hyperframes measure cuts 重叠，做对照 | 纯本地 | 实测：在动态图形参考片上召回和精度都不如 HF measure cuts（抽帧判读见评估单）；只在实拍素材场景下值得重测 | [pyscenedetect.md](evals/pyscenedetect.md) |
 | [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | 27.3k | MIT | 2026-11-25 | **watch** | — | ASR | 与 FunASR / WhisperX 重叠 | — | 中文以 FunASR 为主，暂不需要 | — |
 | [mifi/lossless-cut](https://github.com/mifi/lossless-cut) | 46.8k | GPL-2.0 | 2026-12-07 | **watch** | — | 桌面无损剪切工具 | — | 桌面 GUI | GPL；只作为外部工具列入目录，不集成 | — |
@@ -66,6 +76,25 @@
 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 8.9k | 未声明（同 monorepo Remotion License） | 2026-12-07 | **adopt** | — | Remotion 官方 Agent skills | — | 部分 skill 指示 npx / 联网 | 已按 v4.0.549 筛选收录为 remotion-avs（ADR-010 §3.4） | — |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 96.9k | Apache-2.0 | 2026-12-07 | **trial** | — | style-sampling、reverse-any-video 等风格/逆向方法论 | 与 ref_analyze 重叠 | 内置 `hyperframes events` 使用量上报并调用 HeyGen 云端 | 只摘取方法论，不原样安装 | — |
 | [howseen-ai/claude-motion-design](https://github.com/howseen-ai/claude-motion-design) | 0.9k | MIT | 2026-10-04 | **trial** | — | 动效设计原则 skill | 与 director-craft 部分重叠 | 需通读确认无外传 | 挑出可迁移原则补进 director-craft | — |
+| [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | 2.2k | MIT | 2026-12-06 | **trial** | adopt | 11 种短视频动画片型（low-poly、Kurzgesagt、地图路线、爆炸图等），HTML 模板 + build.py | 与 html-director 出片方式相近（模板网页逐帧导出） | stick-figure 用 ElevenLabs 云端配音（禁用）；字体走本地 OFL | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | 6.5k | MIT | 2026-11-01 | **trial** | adopt | 2D 角色 + 3D 世界的故事短片（three.js + Remotion 桥接），附本地合成音乐和音效 | 与 remotion 引擎重叠，可借鉴其 bridge 与风格报告 | 纯本地；提到 npx remotion（禁用，改走 studio.py） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | 4.6k | MIT | 2026-12-05 | **trial** | adopt | 15 种 MG 风格，每种一支 10 秒片：提示词、风格说明、完整源码（renderAt(t) 网页）与合成音频 | renderAt 网页 ↔ html-director 的 seekTo | demo 中少量 CC0 照片；源码离线 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [rossark0/rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill) | 1.0k | MIT | 2026-10-22 | **trial** | adopt | SVG / 插画 / logo 的 60fps 有机动效原则（呼吸、眨眼、布料、火焰等） | 动效原则，可补充 director-craft | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-motion-craft | — |
+| [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | 1.5k | MIT | 2026-11-28 | **trial** | adopt | 动漫式冲击特效（弹簧挤压、烟、爆裂、拟声字） | 原为 UI 组件，取其特效手法用于画面 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-motion-craft | — |
+| [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) | 2.9k | Apache-2.0 | 2026-11-05 | **trial** | adopt | 32 种代码绘画与动画风格（插画、循环、3D 动效、讲解片） | 与 html-director / remotion 重叠，取风格与方法 | 部分示例用 npx playwright、云端配音（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 123.3k | Apache-2.0 | 2026-12-07 | **trial** | adopt | 前端设计词汇与审美打磨（polish、bolder、critique、animate） | 适用于 HTML 视频版式与工作台前端 | 仓库含 CLI 与在线服务；只收录 skill 文本 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-motion-craft | — |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | 25.6k | Apache-2.0 | 2026-12-05 | **trial** | adopt | 124 张镜头配方卡 + Remotion 产品宣传片模板与音效对齐 | 与 remotion 引擎直接相关；思路可迁移到 HyperFrames | 真实网页抓取需要联网（限本地页面）；npx remotion（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) | 3.5k | MIT | 2026-10-31 | **trial** | adopt | 参考动画逐帧拆解 → 复刻 → 逐帧对照验证 | 补强参考片学习（S1）的动效复刻环节 | URL 抓取需联网（仅限本地文件） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-reanimate | — |
+| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 4.2k | MIT | 2026-11-23 | **trial** | adopt | 动效设计原则：时长、缓动、编排、迪士尼原则 | 补充 director-craft | 纯文本 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-motion-craft | — |
+| [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | 8.4k | MIT | 2026-12-05 | **trial** | adopt | 35 种艺术动画风格、9 种解说动画语法、拆解复刻流程（中文） | 与 html-director 相近；拆解部分接 avs-reanimate | 语音复刻 / 豆包 TTS 为可选云端（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | 1.7k | MIT | 2026-11-29 | **trial** | adopt | 代码驱动的发布会级动效片（Remotion） | 与 remotion 引擎直接相关 | 素材脚本会从 mixkit / coverr 等下载（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | 2.0k | Apache-2.0 | 2026-10-06 | **trial** | adopt | 把 AI 味动效改成设计师水准：创意、版式、转场、去 slop 检查与门槛 | 补强审片前的自检 | ElevenLabs 配音（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-motion-craft | — |
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 5.1k | MIT | 2026-12-04 | **trial** | adopt | 28 个 Blender 5.3 专业流程 skill（材质、灯光、渲染、动画等） | 配合 Blender 渲染素材 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-3d | — |
+| [threerocks/sweety-handdraw-video](https://github.com/threerocks/sweety-handdraw-video) | 1.4k | MIT | 2026-11-11 | **trial** | adopt | 文章 → 手绘讲解视频（逐笔描线、逐字书写） | 与 html-director 相近；汉字笔顺数据可复用 | 依赖火山引擎 / Gemini 配音生图（禁用）；jsdelivr（改为本地） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-style-library | — |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | 27.2k | CC-BY-4.0 | 2026-12-04 | **trial** | adopt | 去除界面的 AI 味：间距、配色、字体、动效 | 适用于 HTML 视频版式与工作台前端 | 引用 Google Fonts、tailwind CDN（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial；CC BY 4.0 需署名。路由 avs-motion-craft | — |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 68.1k | MIT | 2026-11-11 | **trial** | adopt | 反 AI 模板审美的设计 skill + sloplint | 同上 | Google Fonts、fontshare、wikimedia 远程资源（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-motion-craft | — |
+| [jinchenma94/jinchenma-ai-video-editing](https://github.com/jinchenma94/jinchenma-ai-video-editing) | 0.1k | MIT | 2026-12-06 | **trial** | adopt | 中文口播原片按逐字稿粗剪、字幕、暗黑科技风包装 | 非平台主线；与 FunASR 转写衔接 | 飞书审稿为可选（禁用） | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial。路由 avs-talking-head（星标仅 95，按用户清单收录） | — |
+| [Pluviobyte/rnskill](https://github.com/Pluviobyte/rnskill) | 1.8k | CC-BY-NC-4.0 | 2026-09-21 | **trial** | adopt | AI 视频制作与剪辑 skill 合集（只收录视频类子集） | 口播剪辑、字幕、拼贴动效 | 多数 skill 依赖平台账号或云端；只收录离线可用部分 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial；CC BY-NC 4.0，仅限非商用。路由 avs-talking-head | — |
 | [digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) | 3.0k | MIT | 2026-12-03 | **reject** | — | Agent 视频工具包 | — | 依赖云端模型，需外传 | 违背默认离线 | — |
 
 ## 索引
@@ -73,3 +102,4 @@
 | 项目 | ★ | 许可 | 最近更新 | 评级 | 建议 | 用途 | 重叠 | 隐私 | 理由 / 结论 | 评估单 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | 3.5k | 未识别 | 2026-12-06 | **watch** | — | 视频类 Claude skills 索引 | — | — | 作为后续扫描来源 | — |
+| [WordPress/openverse](https://github.com/WordPress/openverse) | 1.0k | MIT | 2026-12-07 | **reject** | — | CC 授权的图片和音频检索 API | — | 检索词需发送到 api.openverse.org | E3：全部保持离线，不接入 | — |
