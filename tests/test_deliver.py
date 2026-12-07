@@ -67,7 +67,8 @@ def _seed_project(tmp_path: Path, *, status: str = "approved", bad_license: str 
         "engine": "hyperframes",
         "timingDriver": "visual",
         "delivery": {"width": 1080, "height": 1920, "fps": 30},
-        "exports": [{"version": "v001", "file": "exports/v001.mp4"}],
+        "exports": [{"version": "v001", "path": "exports/v001.mp4",
+                     "sha256": hashlib.sha256(b"fake-mp4-video-stream").hexdigest()}],
     }
     if status == "approved":
         pj["approval"] = {"approvedBy": "reviewer", "approvedAt": "2026-12-07T10:00:00", "version": "v001"}
@@ -140,23 +141,83 @@ def test_deliver_blocks_unlicensed_and_reference_assets_even_in_nested_params(tm
 
 def test_deliver_blocks_overwrite_unless_auto_increment_and_blocks_path_traversal(tmp_path: Path):
     root, proj = _seed_project(tmp_path, status="approved")
-    outside = tmp_path / "secret.txt"
-    outside.write_text("TOP-SECRET", encoding="utf-8")
-    pj_path = proj / "project.json"
-    pj = json.loads(pj_path.read_text(encoding="utf-8"))
-    pj["exports"] = [{"version": "v001", "file": "../../secret.txt"}]
-    pj_path.write_text(json.dumps(pj), encoding="utf-8")
-    # 去掉 exports/*.mp4 确认不会从外部目录复制 secret.txt
-    (proj / "exports" / "v001.mp4").unlink()
-
     first = deliver.build_delivery_bundle(proj, root=root)
-    assert not (proj / "deliverables" / "v001" / "01-video" / "secret.txt").exists()
     assert first.metrics["version"] == "v001"
 
     # 同一版本号不允许原地覆写
     dup = deliver.build_delivery_bundle(proj, root=root, version="v001")
     assert dup.final_status() == "blocked"
     assert dup.issues[0]["code"] == "DELIVERY_EXISTS"
+
+    # 导出记录指向项目外：拒绝交付，且不复制外部文件、不留脏目录
+    root2, proj2 = _seed_project(tmp_path / "trav", status="approved")
+    outside = tmp_path / "trav" / "secret.txt"
+    outside.write_text("TOP-SECRET", encoding="utf-8")
+    pj_path = proj2 / "project.json"
+    pj = json.loads(pj_path.read_text(encoding="utf-8"))
+    pj["exports"] = [{"version": "v001", "path": "../../secret.txt"}]
+    pj_path.write_text(json.dumps(pj), encoding="utf-8")
+    trav = deliver.build_delivery_bundle(proj2, root=root2)
+    assert trav.final_status() == "blocked"
+    assert trav.issues[0]["code"] == "DELIVERY_VIDEO_MISSING"
+    assert not (proj2 / "deliverables").exists()
+
+
+def _add_export(proj: Path, version: str, data: bytes, *, approve: str | None = None) -> None:
+    (proj / "exports" / f"{version}.mp4").write_bytes(data)
+    pj_path = proj / "project.json"
+    pj = json.loads(pj_path.read_text(encoding="utf-8"))
+    pj["exports"].append({"version": version, "path": f"exports/{version}.mp4",
+                          "sha256": hashlib.sha256(data).hexdigest()})
+    if approve:
+        pj["approval"]["version"] = approve
+    pj_path.write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+
+
+def test_deliver_picks_approved_version_not_latest(tmp_path: Path):
+    """W3b-T1：正式交付取批准记录里的那一版，而不是最新或按文件名排序的最后一个。"""
+    root, proj = _seed_project(tmp_path, status="approved")
+    _add_export(proj, "v002", b"newer-unapproved-render")
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "pass", res.issues
+    assert res.metrics["version"] == "v001"
+    vdir = proj / "deliverables" / "v001" / "01-video"
+    assert (vdir / "v001.mp4").read_bytes() == b"fake-mp4-video-stream"
+    assert not (vdir / "v002.mp4").exists()
+    man = json.loads((proj / "deliverables" / "v001" / "delivery-manifest.json").read_text(encoding="utf-8"))
+    assert man["sourceExport"]["version"] == "v001"
+    assert man["sourceExport"]["sha256"] == hashlib.sha256(b"fake-mp4-video-stream").hexdigest()
+
+
+def test_deliver_blocks_when_video_sha_mismatch(tmp_path: Path):
+    root, proj = _seed_project(tmp_path, status="approved")
+    (proj / "exports" / "v001.mp4").write_bytes(b"tampered-after-approval")
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "blocked"
+    assert res.issues[0]["code"] == "DELIVERY_VIDEO_MISMATCH"
+    assert not (proj / "deliverables").exists()
+
+
+def test_deliver_no_filename_fallback_and_legacy_approval(tmp_path: Path):
+    # 导出记录缺失文件时，不再退回到 exports/*.mp4 中按文件名排最后的一个
+    root, proj = _seed_project(tmp_path, status="approved")
+    _add_export(proj, "v002", b"v2", approve="v002")
+    (proj / "exports" / "v002.mp4").unlink()
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "blocked"
+    assert res.issues[0]["code"] == "DELIVERY_VIDEO_MISSING"
+
+    # 旧批准记录没有 version：按最新版本交付，并在说明中注明
+    root2, proj2 = _seed_project(tmp_path / "legacy", status="approved")
+    _add_export(proj2, "v002", b"v2-final")
+    pj = json.loads((proj2 / "project.json").read_text(encoding="utf-8"))
+    pj["approval"].pop("version")
+    (proj2 / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    res2 = deliver.build_delivery_bundle(proj2, root=root2)
+    assert res2.final_status() == "needs-review", res2.issues
+    assert res2.metrics["version"] == "v002"
+    assert (proj2 / "deliverables" / "v002" / "01-video" / "v002.mp4").read_bytes() == b"v2-final"
+    assert "批准记录未写明版本" in (proj2 / "deliverables" / "v002" / "DELIVERY.md").read_text(encoding="utf-8")
 
 
 def test_deliver_cli_independence_and_http_api(tmp_path: Path):

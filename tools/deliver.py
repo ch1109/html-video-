@@ -210,14 +210,47 @@ def _copy_tree_filtered(src: Path, dst: Path, *, ignore_names: set[str] | None =
     return count
 
 
+def _select_export(proj_dir: Path, cfg: dict[str, Any], is_approved: bool) -> dict[str, Any]:
+    """选出本次交付的成片（W3b-T1）。
+
+    正式交付取批准记录里的版本；旧批准记录无版本、或草案交付时取最新导出。
+    只按导出记录的 path 定位并核对 sha256，不再按文件名排序兜底。
+    返回 {"export", "file", "issue": (code, msg) | None, "note": str | None}；无导出记录时 export 为 None。
+    """
+    exports = [e for e in (cfg.get("exports") or []) if isinstance(e, dict)]
+    if not exports:
+        return {"export": None, "file": None, "issue": None, "note": None}
+    note = None
+    target = None
+    if is_approved:
+        target = str((cfg.get("approval") or {}).get("version") or "").strip() or None
+        if not target:
+            note = "批准记录未写明版本，按最新版本交付；请确认这就是你批准的那一版。"
+    exp = next((e for e in reversed(exports) if e.get("version") == target), None) if target else exports[-1]
+    if exp is None:
+        return {"export": None, "file": None, "note": note,
+                "issue": ("DELIVERY_VIDEO_MISSING", f"导出记录中找不到批准的版本 {target}")}
+    rel = str(exp.get("path") or "").strip()
+    cand = (proj_dir / rel).resolve() if rel else None
+    if not cand or not cand.is_relative_to(proj_dir.resolve()) or not cand.is_file():
+        return {"export": exp, "file": None, "note": note,
+                "issue": ("DELIVERY_VIDEO_MISSING", f"{exp.get('version')} 的成片文件不存在或不在项目目录内：{rel or '（未记录路径）'}")}
+    want = exp.get("sha256")
+    if want and _file_sha256(cand) != want:
+        return {"export": exp, "file": cand, "note": note,
+                "issue": ("DELIVERY_VIDEO_MISMATCH", f"{exp.get('version')} 的成片文件与导出记录的 sha256 不一致，文件在登记后被改动过")}
+    return {"export": exp, "file": cand, "issue": None, "note": note}
+
+
 def _resolve_target_version(
     proj_dir: Path,
     cfg: dict[str, Any],
     version: str | None,
     *,
     auto_increment: bool,
+    source_version: str | None = None,
 ) -> tuple[str, bool]:
-    """解析交付版本号；returns (version_str, conflict_exists)."""
+    """解析交付版本号；默认以本次交付的成片版本为基准。returns (version_str, conflict_exists)."""
     deliv_root = proj_dir / "deliverables"
     if version and str(version).strip():
         ver = str(version).strip()
@@ -225,10 +258,11 @@ def _resolve_target_version(
 
     exports = cfg.get("exports") or []
     base = "v1"
-    if exports and isinstance(exports[-1], dict) and exports[-1].get("version"):
+    cand = source_version
+    if not cand and exports and isinstance(exports[-1], dict) and exports[-1].get("version"):
         cand = str(exports[-1]["version"]).strip()
-        if VER_RE.match(cand):
-            base = cand
+    if cand and VER_RE.match(cand):
+        base = cand
     if not (deliv_root / base).exists():
         return base, False
     if not auto_increment:
@@ -289,7 +323,20 @@ def build_delivery_bundle(
         "项目已人工批准（approved）" if is_approved else f"草案模式导出（当前状态：{status}）",
     ))
 
-    ver, conflict = _resolve_target_version(proj_dir, cfg, version, auto_increment=auto_increment)
+    pick = _select_export(proj_dir, cfg, is_approved)
+    if pick["issue"]:
+        code, msg = pick["issue"]
+        res.status = "blocked"
+        res.add_check(Check("source_export", "fail", (pick["export"] or {}).get("version"), msg))
+        res.add_issue(code, msg, location=str(pj_path))
+        res.nextAction = "请重新渲染并完成终检与批准，或核对 project.json 的导出记录"
+        return res
+    src_exp = pick["export"]
+    if pick["note"]:
+        res.add_check(Check("approval_version", "needs-review", (src_exp or {}).get("version"), pick["note"]))
+
+    ver, conflict = _resolve_target_version(proj_dir, cfg, version, auto_increment=auto_increment,
+                                            source_version=(src_exp or {}).get("version"))
     if not VER_RE.match(ver):
         res.status = "fail"
         res.add_issue("INVALID_VERSION", f"非法交付版本号：{ver}（仅支持字母/数字/._-）")
@@ -340,24 +387,11 @@ def build_delivery_bundle(
         "docs": [],
     }
 
-    # 1. 01-video：最新导出 MP4、字幕或 HTML 导演直出成片
-    exports = cfg.get("exports") or []
+    # 1. 01-video：选中的那一版 MP4（已核对 sha256）、字幕或 HTML 导演直出成片
     video_copied = False
-    if exports:
-        latest_exp = exports[-1]
-        exp_file = str(latest_exp.get("file") or "").strip()
-        if exp_file:
-            cand_paths = [(proj_dir / exp_file).resolve(), (root_p / exp_file).resolve()]
-            for src_mp4 in cand_paths:
-                if src_mp4.is_relative_to(proj_dir.resolve()) and src_mp4.is_file():
-                    if _copy_if_exists(src_mp4, dir_video / src_mp4.name):
-                        video_copied = True
-                        break
-    if not video_copied and (proj_dir / "exports").is_dir():
-        mp4s = sorted((proj_dir / "exports").glob("*.mp4"))
-        if mp4s and _copy_if_exists(mp4s[-1], dir_video / mp4s[-1].name):
-            video_copied = True
-    if not video_copied and (proj_dir / "output_video.html").is_file():
+    if pick["file"] is not None:
+        video_copied = _copy_if_exists(pick["file"], dir_video / pick["file"].name)
+    elif src_exp is None and (proj_dir / "output_video.html").is_file():
         _copy_if_exists(proj_dir / "output_video.html", dir_video / "output_video.html")
         video_copied = True
 
@@ -474,6 +508,8 @@ def build_delivery_bundle(
         limitations.append("未找到 MP4 或 output_video.html 成片文件，请确认渲染是否完成。")
     if not qc_summary:
         limitations.append("checks/ 下暂无自动化质检 JSON 记录，未覆盖项不得视同通过。")
+    if pick["note"]:
+        limitations.append(pick["note"])
 
     manifest_path = bundle_dir / "delivery-manifest.json"
     md_path = bundle_dir / "DELIVERY.md"
@@ -535,6 +571,8 @@ def build_delivery_bundle(
         "approved": is_approved,
         "draft": draft_flag,
         "approval": cfg.get("approval"),
+        "sourceExport": ({"version": src_exp.get("version"), "path": src_exp.get("path"),
+                          "sha256": src_exp.get("sha256")} if src_exp else None),
         "createdAt": created_at,
         "delivery": delivery_spec,
         "engine": cfg.get("engine") or "hyperframes",
