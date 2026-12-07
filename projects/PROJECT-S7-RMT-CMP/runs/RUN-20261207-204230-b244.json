@@ -1,0 +1,15 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261207-204230-b244",
+  "artifacts": [
+    "checks/tokens-lint.json",
+    "checks/remotion-check.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "durationMs": 2167
+  },
+  "nextAction": "执行 studio.py render"
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "remotion.assemble",
+  "status": "pass",
+  "runId": "RUN-20261207-203949-17f6",
+  "artifacts": [
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/scenes/SC01.tsx",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/scenes/SC02.tsx",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/generated/scenes.ts",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/generated/project.ts"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "scenes": 2,
+    "audio": "audio/mix.wav",
+    "durationInFrames": 220,
+    "durationMs": 22
+  },
+  "nextAction": "编写 scenes/SCxx.tsx 后执行 studio.py preview / check"
+}

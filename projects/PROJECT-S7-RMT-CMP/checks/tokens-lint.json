@@ -1,0 +1,51 @@
+{
+  "tool": "compile_tokens.lint_remotion",
+  "status": "pass",
+  "runId": "RUN-20261207-204230-1fd9",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "files-scanned",
+      "state": "pass",
+      "value": 8,
+      "detail": "remotion/src 下（不含 generated/）的源文件数"
+    },
+    {
+      "name": "tokens-import",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "font-family",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "color-palette",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "font-size",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    },
+    {
+      "name": "deterministic",
+      "state": "pass",
+      "value": 0,
+      "detail": null
+    }
+  ],
+  "metrics": {
+    "filesScanned": 8,
+    "fingerprint": "sha256:a1d0ac3217c1b9835c4e53444c9166a03317aee356fdb4e6ca12d1ffc7993945",
+    "durationMs": 3
+  },
+  "nextAction": null
+}

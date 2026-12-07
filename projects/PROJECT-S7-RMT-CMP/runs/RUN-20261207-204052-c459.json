@@ -1,0 +1,23 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261207-204052-c459",
+  "artifacts": [
+    "checks/tokens-lint.json",
+    "checks/remotion-check.json"
+  ],
+  "issues": [
+    {
+      "code": "ARTIFACT_MISSING",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S7-RMT-CMP",
+      "message": "[previewed] checks/snapshots/",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 5708
+  },
+  "nextAction": "执行 studio.py render"
+}

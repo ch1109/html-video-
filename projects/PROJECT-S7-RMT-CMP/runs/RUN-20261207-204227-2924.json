@@ -1,0 +1,20 @@
+{
+  "tool": "studio.preview",
+  "status": "fail",
+  "runId": "RUN-20261207-204227-2924",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "STATE_BACKWARD",
+      "severity": "blocking",
+      "location": "projects/PROJECT-S7-RMT-CMP",
+      "message": "checked → previewed 为倒退，先 --to revising --note <原因>",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 3260
+  },
+  "nextAction": "执行 studio.py check"
+}

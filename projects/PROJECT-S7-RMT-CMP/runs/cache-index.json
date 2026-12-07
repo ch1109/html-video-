@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "steps": {
+    "emit_timing": {
+      "inputHash": "sha256:9e7ff9aa0e944b55d01036d20073ddc908749a7c598cabe6edb08fa63436ca37",
+      "outputs": [
+        {
+          "path": "remotion/src/generated/timing.ts",
+          "sha256": "e8067b805b65d5506381563581277d9f3cb5a0b884558f9c51fbd61492dbe941"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-07T20:39:49"
+    },
+    "check": {
+      "inputHash": "sha256:a1d0ac3217c1b9835c4e53444c9166a03317aee356fdb4e6ca12d1ffc7993945",
+      "outputs": [
+        {
+          "path": "checks/tokens-lint.json",
+          "sha256": "7505b86aa5b43757c2e572d5454e5a2a04ee9a61f623752ad56e4ced79683e35"
+        },
+        {
+          "path": "checks/remotion-check.json",
+          "sha256": "9259323c538c252416287895b21e5ca93f0a19aab4d77cb8f095204b92eddcad"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-07T20:42:32"
+    },
+    "output_check": {
+      "inputHash": "8225ce5a477e20507615471437352e3445d8f87bdfc258c1b3f1ea66eae4068e",
+      "outputs": [
+        {
+          "path": "checks/output.json",
+          "sha256": "4cc0464ebe0f61e57ff26a404cfc094d0023a9b0335ea940a85c8eb51cf9637d"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-07T20:42:40"
+    }
+  }
+}

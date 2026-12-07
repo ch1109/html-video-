@@ -1,0 +1,83 @@
+{
+  "projectId": "PROJECT-S7-RMT-CMP",
+  "title": "S7 对照片 · Remotion（同 S4-REUSE-1 脚本）",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-07",
+  "engine": "remotion",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "8225ce5a477e20507615471437352e3445d8f87bdfc258c1b3f1ea66eae4068e",
+      "compositionFingerprint": "sha256:a1d0ac3217c1b9835c4e53444c9166a03317aee356fdb4e6ca12d1ffc7993945",
+      "render": {
+        "command": "remotion render src/index.ts Main exports/v001.mp4 --codec=h264",
+        "engine": "remotion@4.0.549",
+        "reportedRenderSec": null,
+        "wallSec": 6.31,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "S7 对照片首版：朱红光束跨幕变形为天平横梁",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "at": "2026-12-07T20:39:49",
+      "runId": "RUN-20261207-203949-75fe"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-07T20:39:49",
+      "runId": "RUN-20261207-203949-4441"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-07T20:41:05",
+      "runId": "RUN-20261207-204105-64c4"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-07T20:41:08",
+      "runId": "RUN-20261207-204108-71f7"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-07T20:42:32",
+      "runId": "RUN-20261207-204232-6737"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-07T20:42:39",
+      "runId": "RUN-20261207-204239-b9e9"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-07T20:42:41",
+      "runId": "RUN-20261207-204241-7561"
+    }
+  ]
+}

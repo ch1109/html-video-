@@ -61,7 +61,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 统一生产工作流 CLI | `tools/studio.py` | `init / plan / assemble / preview / check / render / resume / revise / status` 与 `--direct`（保留全部强制门禁并标注待人工验收）；支持 `hyperframes` / `html-director` 双渲染引擎 |
+| 统一生产工作流 CLI | `tools/studio.py` | `init / plan / assemble / preview / check / render / resume / revise / status` 与 `--direct`（保留全部强制门禁并标注待人工验收）；支持 `hyperframes` / `html-director` / `remotion` 三个渲染引擎（S7 引擎注册表 `tools/engines/`） |
 | 缓存失效与预算守卫 | `tools/_cache.py`、`tools/_budget.py` | 步骤输入 SHA-256 指纹、`scene_text`/`shot_asset` 仅失效受影响 Scene 并保护 `emit_timing` 与历史导出；原子账本预算硬阻断与三类错误重试上限 |
 | 私有素材入库与供应链 | `tools/media_ingest.py`、`tools/asset_acquire.py` | `ffprobe` 探针、VFR 转 CFR、目录检索、保护区标注；覆盖 `local` / `pexels`（离线 Mock + 无密钥阻断）/ `procedural` / `image-generation`（HTTP 503 诚实降级与无权阻断） |
 | 参数化装配与跨画幅配方 | `tools/assemble.py`、`scenes/SCN-*` | 9 个配方通过 18/18 边界测试（含跨画幅 `SCN-editorial-callout` 与 `SCN-hybrid-broll-frame`）；`sourceMapping` 源帧区间与 `safeZones.subject` 冲突检测 |
@@ -117,6 +117,17 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 审片快捷键：空格 播放/暂停，←/→ 逐帧，Shift+←/→ ±1 秒，M 在此帧记批注；并排对照可「循环 ±1.5s」反复看批注处动效。
 
+## Remotion 第三引擎（S7，2026-12-07）
+
+细节见 `system/decisions/ADR-010-s7-remotion-engine.md` 与 `specs/S7-engines-toolbox/`。许可：Remotion License 的 Free License（用户确认属个人 / ≤3 人组织），锁定 4.0.549。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| Remotion 工程全链路 | `studio.py init --engine remotion` → `plan` → `assemble` → `preview` → `check` → `render` | 工程在 `projects/<PID>/remotion/`（React/TSX）；`generated/` 由工具生成（timing/tokens/fonts/project/scenes）；check = tokens lint（含确定性规则）+ tsc + Composition 规格核对；220 帧 1080×1920 带配音约 4–6 秒出片 |
+| 工作台打开引擎 Studio | 审片页按钮（按引擎显示 HyperFrames 预览 / Remotion Studio / 打开导演 HTML） | Remotion Studio 服务端断网、只监听 127.0.0.1、关闭 Ask AI；Studio 页面打开时会向 bugs.remotion.dev 查询本版本已知缺陷（只带版本号，无开关），任务日志如实提示 |
+| Agent 与 skill | `.claude/skills/remotion-avs`（Agent 可 `Skill(remotion-avs)`） | 中文路由 + 原样收录官方 v4.0.549 方法论 7 个文件；Agent 子进程实测可加载 |
+| 双引擎对照片 | `projects/PROJECT-S7-RMT-CMP`（对照 `PROJECT-S4-REUSE-1`） | 同脚本/分镜/混音；对照图在 `review/compare-hf-v002-vs-remotion-v001.png`；结论由 Claude 给出，待用户审看 |
+
 尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部付费生图/生视频真实配额调用、基于神经网络权重的 CLIP 检索（当前 `clipEnabled: false`），以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 
-隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截。
+隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截；Remotion 经 `tools/_remotion.py` 调用（子命令白名单、禁 licenseKey、Node 断网、只监听本机）。

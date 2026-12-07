@@ -1,0 +1,24 @@
+{
+  "tool": "studio.init",
+  "status": "pass",
+  "runId": "RUN-20261207-203949-fd04",
+  "artifacts": [
+    "project.json",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/package.json",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/tsconfig.json",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/index.ts",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/Root.tsx",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/Video.tsx",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/components/Captions.tsx"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "projectId": "PROJECT-S7-RMT-CMP",
+    "engine": "remotion",
+    "timingDriver": "speech",
+    "directMode": false,
+    "durationMs": 1
+  },
+  "nextAction": "准备输入与 plan/storyboard.json 后执行 studio.py plan"
+}

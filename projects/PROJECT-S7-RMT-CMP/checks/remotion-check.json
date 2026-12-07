@@ -1,0 +1,32 @@
+{
+  "tool": "remotion_check",
+  "status": "pass",
+  "runId": "RUN-20261207-204230-b3a9",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "typecheck",
+      "state": "pass",
+      "value": null,
+      "detail": "tsc --noEmit 无错误"
+    },
+    {
+      "name": "composition",
+      "state": "pass",
+      "value": {
+        "fps": 30.0,
+        "width": 1080,
+        "height": 1920,
+        "durationInFrames": 220
+      },
+      "detail": "与 project.json delivery 及分镜总帧数一致"
+    }
+  ],
+  "metrics": {
+    "fingerprint": "sha256:a1d0ac3217c1b9835c4e53444c9166a03317aee356fdb4e6ca12d1ffc7993945",
+    "engine": "remotion@4.0.549",
+    "durationMs": 2142
+  },
+  "nextAction": null
+}
