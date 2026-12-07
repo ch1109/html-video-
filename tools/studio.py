@@ -21,11 +21,9 @@ if __package__ in (None, ""):
 
 from tools import _cache, _hf, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
 from tools import project_state as ps, render as render_tool  # noqa: E402
+from tools.engines import registry as engine_registry  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
-from tools._fingerprint import composition_fingerprint, director_fingerprint  # noqa: E402
-from tools._project import tokens_path  # noqa: E402
-from tools.compile_tokens import lint as lint_tokens, load_tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_NODE = (22, 19, 0)
@@ -259,8 +257,8 @@ def preview_project(project: str | Path) -> Result:
     proj = _read_proj(p)
     snap_dir = p / "checks" / "snapshots"
     snap_dir.mkdir(parents=True, exist_ok=True)
-    engine = proj.get("engine", "hyperframes")
-    cur_fp = director_fingerprint(p) if engine == "html-director" else composition_fingerprint(p / "composition")
+    spec = engine_registry.for_project(proj)
+    cur_fp = spec.fingerprint(p)
     fp_file = snap_dir / ".fingerprint"
     existing_snaps = [x for x in snap_dir.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0]
     stale = bool(existing_snaps) and fp_file.is_file() and fp_file.read_text(encoding="utf-8").strip() != cur_fp
@@ -270,19 +268,13 @@ def preview_project(project: str | Path) -> Result:
         existing_snaps = []
 
     if not existing_snaps:
-        if engine == "hyperframes" and (p / "composition/index.html").is_file():
-            for old_dir in snap_dir.iterdir():
-                if old_dir.is_dir():
-                    shutil.rmtree(old_dir, ignore_errors=True)
-            cp = _hf.run(["snapshot", "--at", "0", "--no-end", "--out", str(snap_dir.resolve())], cwd=p / "composition", timeout=120)
-            generated = [x for x in snap_dir.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0]
-            if cp.returncode != 0 or not generated:
-                res.add_issue("PREVIEW_SNAPSHOT_FAILED", (cp.stderr or cp.stdout)[-300:], location=str(snap_dir))
-                return res
-            fp_file.write_text(cur_fp, encoding="utf-8")
-        else:
+        made = spec.make_snapshots(p, snap_dir, res)
+        if made is None:
             res.add_issue("PREVIEW_SNAPSHOTS_EMPTY", "checks/snapshots/ 为空，须生成预览快照后重试", location=str(snap_dir))
             return res
+        if not made:
+            return res
+        fp_file.write_text(cur_fp, encoding="utf-8")
     elif not fp_file.is_file():
         fp_file.write_text(cur_fp, encoding="utf-8")
     adv = ps.advance(p, "previewed")
@@ -295,67 +287,8 @@ def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
     p = Path(project)
     res = Result(tool="studio.check")
     proj = _read_proj(p)
-    engine = proj.get("engine", "hyperframes")
-
-    if engine == "html-director":
-        import subprocess
-        html_p = p / "output_video.html"
-        if not html_p.is_file():
-            res.add_issue("DIRECTOR_HTML_MISSING", "缺少 output_video.html", location=str(p))
-            return res
-        text = html_p.read_text(encoding="utf-8")
-        missing_hooks = [hk for hk in ("seekTo", "__ready") if hk not in text]
-        if missing_hooks:
-            res.add_issue("DIRECTOR_HOOK_MISSING", f"output_video.html 缺少导出钩子: {missing_hooks}", location=str(html_p))
-            return res
-        exporter = Path(root) / "tools" / "export_html_video.mjs"
-        if not exporter.is_file():
-            exporter = ROOT / "tools" / "export_html_video.mjs"
-        browser_check = "skipped"
-        if exporter.is_file() and shutil.which("node"):
-            delivery = proj.get("delivery") or {}
-            cp = subprocess.run(
-                [
-                    "node",
-                    str(exporter),
-                    "--html", str(html_p.resolve()),
-                    "--width", str(int(delivery.get("width", 1080))),
-                    "--height", str(int(delivery.get("height", 1920))),
-                    "--check-only",
-                ],
-                cwd=str(ROOT),
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
-            if cp.returncode != 0:
-                res.add_issue("DIRECTOR_BROWSER_CHECK_FAILED", f"无头浏览器检查失败: {(cp.stderr or cp.stdout)[-300:]}", location=str(html_p))
-                return res
-            browser_check = "pass"
-        fp = director_fingerprint(p)
-        rep = {"tool": "director_check", "status": "pass", "metrics": {"fingerprint": fp, "browserCheck": browser_check}}
-        out_p = p / "checks" / "director-check.json"
-        out_p.parent.mkdir(parents=True, exist_ok=True)
-        out_p.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        res.artifacts.append("checks/director-check.json")
-        _cache.record_step(p, "check", fp, [out_p])
-    else:
-        comp = p / "composition"
-        tp = tokens_path(p)
-        tl = lint_tokens(load_tokens(tp), comp)
-        tl.metrics["fingerprint"] = composition_fingerprint(comp)
-        tl_path = p / "checks" / "tokens-lint.json"
-        tl_path.parent.mkdir(parents=True, exist_ok=True)
-        tl_path.write_text(json.dumps(tl.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        res.issues.extend(tl.issues)
-        if tl.final_status() not in ("pass", "needs-review"):
-            return res
-
-        hc = hf_check.run(p, tp, brand_zones=False)
-        res.issues.extend(hc.issues)
-        if hc.final_status() not in ("pass", "needs-review"):
-            return res
-        _cache.record_step(p, "check", composition_fingerprint(comp), [tl_path, p / "checks/hf-check.result.json"])
+    if not engine_registry.for_project(proj).check(p, proj, Path(root), res):
+        return res
 
     adv = ps.advance(p, "checked")
     res.issues.extend(adv.issues)
@@ -637,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("--title", required=True)
     p_init.add_argument("--style")
     p_init.add_argument("--tokens")
-    p_init.add_argument("--engine", default="hyperframes", choices=["hyperframes", "html-director"])
+    p_init.add_argument("--engine", default=engine_registry.DEFAULT, choices=engine_registry.ids())
     p_init.add_argument("--driver", default="speech")
     p_init.add_argument("--width", type=int, default=1080)
     p_init.add_argument("--height", type=int, default=1920)

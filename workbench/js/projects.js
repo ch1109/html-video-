@@ -1,7 +1,7 @@
 /**
  * 01 项目总览视图 + 新建项目向导 Modal。
  */
-import { api, escapeHtml } from "./api.js";
+import { api, escapeHtml, getEngines } from "./api.js";
 
 function statusLabel(st) {
   const map = {
@@ -41,9 +41,11 @@ function projectActivityTs(p) {
 
 export async function renderProjectsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在读取项目目录与工作室概览…</div>`;
-  const [ovRes, projRes, bmRes, inboxRes] = await Promise.all([
+  const [ovRes, projRes, bmRes, inboxRes, engRes] = await Promise.all([
     api.overview(), api.listProjects(), api.benchmark(), api.inbox().catch(() => ({ total: 0, projects: [] })),
+    getEngines().catch(() => ({ engines: [] })),
   ]);
+  const engineList = engRes.engines || [];
   let stats = ovRes.stats || {};
   let allProjects = projRes.projects || [];
   const benchmark = bmRes || { summary: {}, projects: [] };
@@ -496,8 +498,7 @@ export async function renderProjectsView(container, ctx) {
             </div>
             <div class="segmented" id="proj-engine-seg">
               <button data-val="all" class="${engineFilter === "all" ? "active" : ""}">全部引擎</button>
-              <button data-val="hyperframes" class="${engineFilter === "hyperframes" ? "active" : ""}">HyperFrames</button>
-              <button data-val="html-director" class="${engineFilter === "html-director" ? "active" : ""}">HTML 导演</button>
+              ${engineList.map((e) => `<button data-val="${escapeHtml(e.id)}" class="${engineFilter === e.id ? "active" : ""}">${escapeHtml(e.label)}</button>`).join("")}
             </div>
             <select class="select" id="proj-sort-select" aria-label="项目排序" style="width:auto">
               <option value="updated" ${sortBy === "updated" ? "selected" : ""}>排序：最近活跃</option>
@@ -676,8 +677,13 @@ export async function renderProjectsView(container, ctx) {
 }
 
 export async function openNewProjectModal(ctx) {
-  const stylesRes = await api.listStyles().catch(() => ({ styles: [] }));
+  const [stylesRes, engRes] = await Promise.all([
+    api.listStyles().catch(() => ({ styles: [] })),
+    getEngines().catch(() => ({ engines: [{ id: "hyperframes", label: "HyperFrames", description: "默认引擎" }], default: "hyperframes" })),
+  ]);
   const styles = stylesRes.styles || [];
+  const engineList = engRes.engines || [];
+  const engineDefault = engRes.default || "hyperframes";
   const defaultId = `PROJECT-${new Date().toISOString().slice(5, 10).replace("-", "")}-${Math.floor(100 + Math.random() * 899)}`;
 
   const html = `
@@ -705,8 +711,7 @@ export async function openNewProjectModal(ctx) {
         <div class="field">
           <label class="field-label">渲染引擎</label>
           <select class="select" name="engine">
-            <option value="hyperframes">hyperframes（配方装配）</option>
-            <option value="html-director">html-director（导演单页）</option>
+            ${engineList.map((e) => `<option value="${escapeHtml(e.id)}"${e.id === engineDefault ? " selected" : ""}>${escapeHtml(e.label)}（${escapeHtml(e.description)}）</option>`).join("")}
           </select>
         </div>
         <div class="field">

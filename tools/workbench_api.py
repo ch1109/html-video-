@@ -29,6 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from tools.engines import registry as engine_registry  # noqa: E402
 from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
@@ -566,13 +567,18 @@ def _resolve_style_tokens_rel(root: Path, style_ref: str | None) -> str | None:
     return None
 
 
+def list_engines() -> dict[str, Any]:
+    """渲染引擎清单（S7）：前端引擎筛选、新建项目与 Studio 按钮都从这里读取，不在前端写死。"""
+    return {"engines": engine_registry.public_list(), "default": engine_registry.DEFAULT}
+
+
 def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
     pid = validate_ident(str(payload.get("projectId") or "").strip(), "projectId")
     title = str(payload.get("title") or "").strip() or pid
-    engine = str(payload.get("engine") or "hyperframes")
-    if engine not in ("hyperframes", "html-director"):
+    engine = str(payload.get("engine") or engine_registry.DEFAULT)
+    if engine not in engine_registry.ids():
         raise WorkbenchError("INVALID_ENGINE", f"不支持的渲染引擎：{engine}", 400)
     timing_driver = str(payload.get("timingDriver") or "speech")
     try:

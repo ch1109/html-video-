@@ -1,0 +1,174 @@
+"""html-director 引擎：导演直写 output_video.html（暴露 seekTo / __ready 钩子），经 export_html_video.mjs 逐帧导出。"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+
+from tools import _cache
+from tools._contract import Result
+from tools._fingerprint import director_fingerprint
+from tools._privacy import privacy_env
+from tools.engines._common import need, read_json
+from tools.engines.base import EngineSpec
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DIRECTOR_EXPORTER = ROOT / "tools" / "export_html_video.mjs"
+
+
+def fingerprint(p: Path) -> str:
+    return director_fingerprint(p)
+
+
+def gate_implemented(p: Path, proj: dict) -> list[str]:
+    miss = need(p, "output_video.html")
+    if miss:
+        return miss
+    if not ((p / "STYLE_PACK.md").exists() or (p / "tokens.css").exists()):
+        return ["ARTIFACT_MISSING:STYLE_PACK.md 或 tokens.css"]
+    return []
+
+
+def gate_checked(p: Path, proj: dict) -> list[str]:
+    miss = need(p, "checks/director-check.json")
+    if miss:
+        return miss
+    rep = read_json(p / "checks/director-check.json") or {}
+    out = []
+    if rep.get("status") not in ("pass", "needs-review"):
+        out.append("GATE_NOT_PASSED:director-check 未通过")
+    cur = director_fingerprint(p)
+    if (rep.get("metrics") or {}).get("fingerprint") != cur:
+        out.append("STALE_CHECK:director-check 报告与当前导演工程不一致（检查后工程被改动），须重跑")
+    return out
+
+
+def make_snapshots(p: Path, snap_dir: Path, res: Result) -> bool | None:
+    return None  # 导演工程的预览快照须由导演/工具预先生成
+
+
+def check(p: Path, proj: dict, root: Path, res: Result) -> bool:
+    html_p = p / "output_video.html"
+    if not html_p.is_file():
+        res.add_issue("DIRECTOR_HTML_MISSING", "缺少 output_video.html", location=str(p))
+        return False
+    text = html_p.read_text(encoding="utf-8")
+    missing_hooks = [hk for hk in ("seekTo", "__ready") if hk not in text]
+    if missing_hooks:
+        res.add_issue("DIRECTOR_HOOK_MISSING", f"output_video.html 缺少导出钩子: {missing_hooks}", location=str(html_p))
+        return False
+    exporter = Path(root) / "tools" / "export_html_video.mjs"
+    if not exporter.is_file():
+        exporter = DIRECTOR_EXPORTER
+    browser_check = "skipped"
+    if exporter.is_file() and shutil.which("node"):
+        delivery = proj.get("delivery") or {}
+        cp = subprocess.run(
+            [
+                "node",
+                str(exporter),
+                "--html", str(html_p.resolve()),
+                "--width", str(int(delivery.get("width", 1080))),
+                "--height", str(int(delivery.get("height", 1920))),
+                "--check-only",
+            ],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if cp.returncode != 0:
+            res.add_issue("DIRECTOR_BROWSER_CHECK_FAILED", f"无头浏览器检查失败: {(cp.stderr or cp.stdout)[-300:]}", location=str(html_p))
+            return False
+        browser_check = "pass"
+    fp = director_fingerprint(p)
+    rep = {"tool": "director_check", "status": "pass", "metrics": {"fingerprint": fp, "browserCheck": browser_check}}
+    out_p = p / "checks" / "director-check.json"
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    res.artifacts.append("checks/director-check.json")
+    _cache.record_step(p, "check", fp, [out_p])
+    return True
+
+
+def duration_sec(project: Path, proj: dict) -> float:
+    delivery = proj.get("delivery") or {}
+    fps = float(delivery.get("fps", 30))
+    sb_path = project / "plan" / "storyboard.json"
+    if sb_path.exists():
+        sb = json.loads(sb_path.read_text(encoding="utf-8"))
+        total = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
+        return round(total / fps, 3)
+    if "frames" in delivery:
+        return round(float(delivery["frames"]) / fps, 3)
+    if "durationSec" in delivery:
+        return float(delivery["durationSec"])
+    raise FileNotFoundError(f"{project} 缺少 storyboard.json 或 delivery.frames/durationSec")
+
+
+def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Result,
+           t0: float) -> tuple[str, dict[str, Any], float] | None:
+    delivery = proj.get("delivery") or {}
+    width = int(delivery.get("width", 1080))
+    height = int(delivery.get("height", 1920))
+    fps = int(delivery.get("fps", 30))
+    dur_sec = duration_sec(p, proj)
+    audio_args: list[str] = []
+    audio_mode = delivery.get("audio", "required")
+    if audio_mode != "none":
+        audio_rel = (proj.get("audio") or {}).get("mix") or "assets/audio/mix.wav"
+        audio_file = p / audio_rel
+        if audio_file.exists():
+            audio_args = ["--audio", str(audio_file.resolve())]
+        elif audio_mode == "required":
+            res.add_issue("AUDIO_MISSING", f"delivery.audio=required 但缺少音频文件：{audio_rel}", location=str(p))
+            res.status = "blocked"
+            res.nextAction = "先生成或混音输出音频文件，再重新渲染"
+            return None
+    fmt_args: list[str] = []
+    if delivery.get("exportFormat"):
+        fmt_args = ["--format", str(delivery["exportFormat"])]
+    cmd = [
+        "node",
+        str(DIRECTOR_EXPORTER),
+        "--html", str((p / "output_video.html").resolve()),
+        "--out", str((p / out_rel).resolve()),
+        "--width", str(width),
+        "--height", str(height),
+        "--fps", str(fps),
+        "--duration", str(dur_sec),
+        *fmt_args,
+        *audio_args,
+    ]
+    cp = subprocess.run(cmd, cwd=ROOT, env=privacy_env(), capture_output=True, text=True, timeout=1800)
+    wall = round(time.monotonic() - t0, 2)
+    log.write_text((cp.stdout or "") + "\n--- stderr ---\n" + (cp.stderr or ""), encoding="utf-8")
+    if cp.returncode != 0 or not (p / out_rel).exists():
+        res.add_issue("RENDER_FAILED", f"html-director 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
+        return None
+    meta = {
+        "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --width {width} --height {height} --fps {fps} --duration {dur_sec}",
+        "engine": "html-director",
+        "reportedRenderSec": None,
+        "wallSec": wall,
+        "log": str(log.relative_to(p)),
+    }
+    return director_fingerprint(p), meta, wall
+
+
+SPEC = EngineSpec(
+    id="html-director",
+    label="HTML 导演直出",
+    description="导演直写 output_video.html（seekTo/__ready 钩子），无头浏览器逐帧导出",
+    fingerprint=fingerprint,
+    gate_implemented=gate_implemented,
+    gate_checked=gate_checked,
+    make_snapshots=make_snapshots,
+    check=check,
+    render=render,
+    supports={"recipes": False, "assemble": False},
+    studio_label="打开导演 HTML",
+)

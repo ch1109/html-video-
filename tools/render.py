@@ -21,12 +21,14 @@ if __package__ in (None, ""):
 from tools import _hf  # noqa: E402
 from tools import project_state as ps  # noqa: E402
 from tools._contract import Result  # noqa: E402
-from tools._fingerprint import composition_fingerprint, director_fingerprint, file_sha256  # noqa: E402
-from tools._privacy import privacy_env  # noqa: E402
+from tools._fingerprint import file_sha256  # noqa: E402
+from tools.engines import html_director as html_director_engine, hyperframes as hyperframes_engine  # noqa: E402
+from tools.engines import registry as engine_registry  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-HF_VERSION = "hyperframes@0.10.15"
-DIRECTOR_EXPORTER = ROOT / "tools" / "export_html_video.mjs"
+HF_VERSION = hyperframes_engine.HF_VERSION
+DIRECTOR_EXPORTER = html_director_engine.DIRECTOR_EXPORTER
+_director_duration_sec = html_director_engine.duration_sec
 
 
 def next_version(exports: list[dict]) -> str:
@@ -38,21 +40,6 @@ def preflight(project: Path, proj: dict) -> list[str]:
     if proj.get("status") != "checked":
         return [f"STATE_NOT_CHECKED:当前状态 {proj.get('status')}，须先通过 checked 门禁"]
     return ps._gate(project, "checked", proj)
-
-
-def _director_duration_sec(project: Path, proj: dict) -> float:
-    delivery = proj.get("delivery") or {}
-    fps = float(delivery.get("fps", 30))
-    sb_path = project / "plan" / "storyboard.json"
-    if sb_path.exists():
-        sb = json.loads(sb_path.read_text(encoding="utf-8"))
-        total = max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
-        return round(total / fps, 3)
-    if "frames" in delivery:
-        return round(float(delivery["frames"]) / fps, 3)
-    if "durationSec" in delivery:
-        return float(delivery["durationSec"])
-    raise FileNotFoundError(f"{project} 缺少 storyboard.json 或 delivery.frames/durationSec")
 
 
 def render(project: str | Path, changes: str | None = None, quality: str = "delivery") -> Result:
@@ -75,69 +62,10 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
     engine = proj.get("engine", "hyperframes")
     t0 = time.monotonic()
 
-    if engine == "html-director":
-        delivery = proj.get("delivery") or {}
-        width = int(delivery.get("width", 1080))
-        height = int(delivery.get("height", 1920))
-        fps = int(delivery.get("fps", 30))
-        dur_sec = _director_duration_sec(p, proj)
-        audio_args: list[str] = []
-        audio_mode = delivery.get("audio", "required")
-        if audio_mode != "none":
-            audio_rel = (proj.get("audio") or {}).get("mix") or "assets/audio/mix.wav"
-            audio_file = p / audio_rel
-            if audio_file.exists():
-                audio_args = ["--audio", str(audio_file.resolve())]
-            elif audio_mode == "required":
-                res.add_issue("AUDIO_MISSING", f"delivery.audio=required 但缺少音频文件：{audio_rel}", location=str(p))
-                res.status = "blocked"
-                res.nextAction = "先生成或混音输出音频文件，再重新渲染"
-                return res
-        fmt_args: list[str] = []
-        if delivery.get("exportFormat"):
-            fmt_args = ["--format", str(delivery["exportFormat"])]
-        cmd = [
-            "node",
-            str(DIRECTOR_EXPORTER),
-            "--html", str((p / "output_video.html").resolve()),
-            "--out", str((p / out_rel).resolve()),
-            "--width", str(width),
-            "--height", str(height),
-            "--fps", str(fps),
-            "--duration", str(dur_sec),
-            *fmt_args,
-            *audio_args,
-        ]
-        cp = subprocess.run(cmd, cwd=ROOT, env=privacy_env(), capture_output=True, text=True, timeout=1800)
-        wall = round(time.monotonic() - t0, 2)
-        log.write_text((cp.stdout or "") + "\n--- stderr ---\n" + (cp.stderr or ""), encoding="utf-8")
-        if cp.returncode != 0 or not (p / out_rel).exists():
-            res.add_issue("RENDER_FAILED", f"html-director 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
-            return res
-        fp = director_fingerprint(p)
-        render_meta = {
-            "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --width {width} --height {height} --fps {fps} --duration {dur_sec}",
-            "engine": "html-director",
-            "reportedRenderSec": None,
-            "wallSec": wall,
-            "log": str(log.relative_to(p)),
-        }
-    else:
-        cp = _hf.run(["render", "--quality", quality, "-o", f"../{out_rel}"], cwd=p / "composition", timeout=1800)
-        wall = round(time.monotonic() - t0, 2)
-        log.write_text(cp.stdout + "\n--- stderr ---\n" + cp.stderr, encoding="utf-8")
-        if cp.returncode != 0 or not (p / out_rel).exists():
-            res.add_issue("RENDER_FAILED", f"渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
-            return res
-        m = re.search(r"rendered in ([0-9.]+)s", cp.stdout + cp.stderr)
-        fp = composition_fingerprint(p / "composition")
-        render_meta = {
-            "command": f"hyperframes render --quality {quality} -o ../{out_rel}",
-            "engine": HF_VERSION,
-            "reportedRenderSec": float(m.group(1)) if m else None,
-            "wallSec": wall,
-            "log": str(log.relative_to(p)),
-        }
+    out = engine_registry.get(engine).render(p, proj, out_rel, quality, log, res, t0)
+    if out is None:
+        return res
+    fp, render_meta, wall = out
 
     for e in exports:
         if e.get("reviewStatus") == "candidate-unreviewed":

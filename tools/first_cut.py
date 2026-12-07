@@ -31,6 +31,7 @@ from tools import _recipe, align_audio, compile_tokens, promote, project_state a
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, director_fingerprint  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
+from tools.engines import registry as engine_registry  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
@@ -737,7 +738,7 @@ def draft_storyboard_from_script(
 
     aspect = _aspect_label(width, height)
     recipes: list[dict[str, Any]] = []
-    if engine == "hyperframes":
+    if engine_registry.get(engine).supports.get("recipes"):
         recipes = _select_compatible_recipes(root_p, proj_dir, cfg, aspect, prefer_recipes)
         if not recipes:
             warnings.append(f"未找到适配画幅 {aspect} 与当前风格的配方，已生成纯时间轴分镜")
@@ -768,7 +769,7 @@ def draft_storyboard_from_script(
             "intensity": "high" if idx in (1, len(segments)) else "medium",
             "shots": [shot_obj],
         }
-        if engine == "hyperframes" and recipes:
+        if recipes:
             chosen = recipes[(idx - 1) % len(recipes)]
             mf = chosen["manifest"]
             scene_obj["recipeRef"] = f"{mf['id']}@{mf['version']}"
@@ -1036,8 +1037,8 @@ def run_first_cut(
         res.nextAction = "已完成到 plan 阶段"
         return res
 
-    # 5. assemble（仅 hyperframes）
-    if engine == "hyperframes":
+    # 5. assemble（仅需要装配的引擎）
+    if engine_registry.get(engine).supports.get("assemble"):
         _log("正在装配 HyperFrames 合成工程...")
         r_asm = studio.assemble_cmd(proj_dir, root=root_p)
         if _merge_step(res, "assemble", r_asm, fail_next_action="修正配方兼容性、参数或 tokens 后重试"):

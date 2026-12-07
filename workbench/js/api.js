@@ -26,8 +26,22 @@ async function request(url, options = {}) {
   return data;
 }
 
+let enginesPromise = null;
+
+/** 渲染引擎清单（S7）：页面生命周期内只请求一次；失败时清掉缓存以便下次重试。 */
+export function getEngines() {
+  if (!enginesPromise) {
+    enginesPromise = request("/api/engines").catch((err) => {
+      enginesPromise = null;
+      throw err;
+    });
+  }
+  return enginesPromise;
+}
+
 export const api = {
   overview: () => request("/api/overview"),
+  engines: () => getEngines(),
   benchmark: () => request("/api/benchmark"),
   listProjects: () => request("/api/projects"),
   createProject: (payload) => request("/api/projects", { method: "POST", body: JSON.stringify(payload) }),

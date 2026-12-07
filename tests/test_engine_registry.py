@@ -207,3 +207,29 @@ def test_init_engine_choices_and_default():
     finally:
         argparse.ArgumentParser.add_argument = orig
     assert ap_choices is not None and set(ap_choices) >= {"hyperframes", "html-director"}
+
+
+# ---------- 注册表本身（S7-B2） ----------
+
+def test_registry_ids_default_and_unknown():
+    import pytest
+    from tools.engines import registry
+    assert registry.ids()[:2] == ["hyperframes", "html-director"]
+    assert registry.get(None).id == "hyperframes" and registry.get("").id == "hyperframes"
+    assert registry.for_project({}).id == "hyperframes"
+    with pytest.raises(registry.UnknownEngine):
+        registry.get("no-such-engine")
+    pub = {e["id"]: e for e in registry.public_list()}
+    assert pub["hyperframes"]["supports"] == {"recipes": True, "assemble": True}
+    assert pub["html-director"]["supports"] == {"recipes": False, "assemble": False}
+
+
+def test_workbench_engines_api_and_create_whitelist(tmp_path):
+    import pytest
+    from tools import workbench_api as api
+    out = api.list_engines()
+    assert out["default"] == "hyperframes"
+    assert [e["id"] for e in out["engines"]][:2] == ["hyperframes", "html-director"]
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.create_project(tmp_path, {"projectId": "PROJECT-X", "engine": "no-such-engine"})
+    assert ei.value.code == "INVALID_ENGINE"
