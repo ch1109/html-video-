@@ -57,6 +57,17 @@ export async function renderStoryboardView(container, ctx) {
     return recipes.find((r) => r.ref === ref || r.id === base) || null;
   }
 
+  function nextShotId() {
+    let maxN = 0;
+    for (const s of sb.scenes || []) {
+      for (const sh of s.shots || []) {
+        const m = /^S(\d+)$/i.exec(String(sh.shotId || ""));
+        if (m) maxN = Math.max(maxN, Number(m[1]));
+      }
+    }
+    return `S${String(maxN + 1).padStart(3, "0")}`;
+  }
+
   function ensureSelection() {
     if (!sb.scenes.length) {
       sb.scenes.push({
@@ -95,6 +106,19 @@ export async function renderStoryboardView(container, ctx) {
       </div>
     `;
     ctx.openModal("从私有素材库选择资源", html);
+    const searchInput = document.getElementById("mp-search");
+    const grid = document.getElementById("mp-grid");
+    if (searchInput && grid) {
+      const cards = Array.from(grid.querySelectorAll("[data-pick-path]"));
+      searchInput.addEventListener("input", () => {
+        const kw = searchInput.value.trim().toLowerCase();
+        cards.forEach((card, idx) => {
+          const a = assets[idx];
+          const hay = [a?.id, a?.path, a?.notes, ...(a?.tags || [])].filter(Boolean).join(" ").toLowerCase();
+          card.style.display = !kw || hay.includes(kw) ? "" : "none";
+        });
+      });
+    }
     document.querySelectorAll("[data-pick-path]").forEach((btn) => {
       btn.addEventListener("click", () => {
         onPick(btn.dataset.pickPath);
@@ -175,7 +199,9 @@ export async function renderStoryboardView(container, ctx) {
     const allShots = sb.scenes.flatMap((s, si) => (s.shots || []).map((sh, hi) => ({ s, sh, si, hi })));
     const totalFrames = allShots.reduce((m, x) => Math.max(m, Number(x.sh.endFrameExclusive || 0)), 1);
     const charCount = scriptDraft.replace(/\s+/g, "").length;
-    const matchedRecipe = findRecipe(curShot.recipeRef || curScene.recipeRef);
+    const activeRecipeRef = curScene.recipeRef || curShot.recipeRef || "";
+    const activeParams = (curScene.recipeRef ? curScene.params : (curShot.params || curScene.params)) || {};
+    const matchedRecipe = findRecipe(activeRecipeRef);
 
     container.innerHTML = `
       <div class="filter-bar" style="margin-bottom:14px">
@@ -202,7 +228,7 @@ export async function renderStoryboardView(container, ctx) {
           <section class="panel panel-tight">
             <div class="section-head" style="margin-bottom:8px">
               <h3 class="section-title">口播 / 旁白脚本</h3>
-              <span class="mono" style="font-size:11px;color:#71717A">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
+              <span class="mono" id="sb-script-stat" style="font-size:11px;color:#71717A">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
             </div>
             <textarea class="textarea" id="sb-script-box" rows="6" placeholder="粘贴或编辑项目脚本…">${escapeHtml(scriptDraft)}</textarea>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap">
@@ -212,12 +238,24 @@ export async function renderStoryboardView(container, ctx) {
                   <input type="file" id="sb-audio-upload" hidden accept=".wav,.mp3,.m4a,.aac,.aiff">
                 </label>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-tts">占位音</button>
+                <select class="select mono" id="sb-align-engine" style="width:auto;padding:2px 6px;font-size:11px">
+                  <option value="funasr">funasr</option>
+                  <option value="whisperx">whisperx</option>
+                  <option value="hf-transcribe">hf-transcribe</option>
+                </select>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-align">对齐</button>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-mix">混音</button>
               </div>
               <button class="btn btn-sm" id="sb-save-script">保存脚本</button>
             </div>
-            ${detail.audioInput ? `<div class="mono" style="font-size:11px;color:#71717A;margin-top:6px">已配音：${escapeHtml(detail.audioInput.name)}</div>` : ""}
+            ${detail.audioInput ? `
+              <div style="margin-top:8px;padding:6px 8px;background:#F7F6F3;border-radius:6px">
+                <div class="mono" style="font-size:11px;color:#52525B;margin-bottom:4px">
+                  当前配音：${escapeHtml(detail.audioInput.name)}
+                  <span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:${detail.audioInput.source === "tts-preview" ? "#FEF3C7;color:#92400E" : "#DCFCE7;color:#166534"}">${detail.audioInput.source === "tts-preview" ? "占位音" : "真实配音"}</span>
+                </div>
+                <audio controls src="${escapeHtml(detail.audioInput.url)}" style="width:100%;height:28px"></audio>
+              </div>` : ""}
           </section>
 
           <section class="panel panel-tight">
@@ -241,17 +279,20 @@ export async function renderStoryboardView(container, ctx) {
                   <div class="scene-head">
                     <span class="mono">${escapeHtml(sc.sceneId)} · ${escapeHtml(sc.title || "未命名")}</span>
                     <div style="display:flex;gap:4px">
+                      ${si > 0 ? `<button class="btn btn-xs btn-ghost" data-move-scene="${si}:-1" title="上移一幕">↑</button>` : ""}
+                      ${si < sb.scenes.length - 1 ? `<button class="btn btn-xs btn-ghost" data-move-scene="${si}:1" title="下移一幕">↓</button>` : ""}
                       <button class="btn btn-xs btn-ghost" data-add-shot="${si}">+ 镜头</button>
                       ${sb.scenes.length > 1 ? `<button class="btn btn-xs btn-ghost" data-del-scene="${si}">删幕</button>` : ""}
                     </div>
                   </div>
                   ${(sc.shots || []).map((sh, hi) => {
                     const active = si === selSceneIdx && hi === selShotIdx ? "active" : "";
+                    const rLabel = sc.recipeRef || sh.recipeRef;
                     return `
                       <div class="shot-pill ${active}" data-sel-si="${si}" data-sel-hi="${hi}">
                         <div>
                           <strong class="mono">${escapeHtml(sh.shotId)}</strong>
-                          <span style="color:#71717A;margin-left:6px">${escapeHtml(sh.recipeRef ? String(sh.recipeRef).split("@")[0] : (sh.displayMode || "自定义"))}</span>
+                          <span style="color:#71717A;margin-left:6px">${escapeHtml(rLabel ? String(rLabel).split("@")[0] : (sh.displayMode || "自定义"))}</span>
                         </div>
                         <span class="mono" style="font-size:11px;color:#71717A">${sh.startFrame}–${sh.endFrameExclusive}f</span>
                       </div>`;
@@ -322,48 +363,43 @@ export async function renderStoryboardView(container, ctx) {
                 </select>
               </div>
               <div class="field">
-                <label class="field-label">绑定配方 (recipeRef)</label>
+                <label class="field-label">当前幕绑定配方 (Scene recipeRef)</label>
                 <select class="select mono" id="inp-recipe-ref">
                   <option value="">无绑定（自由/原创实现）</option>
-                  ${recipes.map((r) => `<option value="${escapeHtml(r.ref)}" ${(curShot.recipeRef === r.ref || curShot.recipeRef === r.id) ? "selected" : ""}>${escapeHtml(r.ref)} (${r.motionLevel})</option>`).join("")}
+                  ${recipes.map((r) => `<option value="${escapeHtml(r.ref)}" ${(activeRecipeRef === r.ref || activeRecipeRef === r.id) ? "selected" : ""}>${escapeHtml(r.ref)} (${r.motionLevel})</option>`).join("")}
                 </select>
               </div>
             </div>
 
             <div style="border-top:1px solid rgba(24,24,27,0.08);padding-top:14px">
               <div class="section-head" style="margin-bottom:6px">
-                <h4 class="section-title">配方参数 (paramsSchema 自动生成)</h4>
+                <h4 class="section-title">当前幕配方参数 (Scene paramsSchema)</h4>
                 ${matchedRecipe ? `
                   <div style="display:flex;gap:6px">
                     ${matchedRecipe.examples?.short ? `<button class="btn btn-xs" id="sb-fill-short">填入 short 示例</button>` : ""}
                     ${matchedRecipe.examples?.long ? `<button class="btn btn-xs" id="sb-fill-long">填入 long 示例</button>` : ""}
                   </div>` : ""}
               </div>
-              ${renderSchemaParams(matchedRecipe, curShot.params || {})}
+              ${renderSchemaParams(matchedRecipe, activeParams)}
             </div>
           `}
         </section>
       </div>
     `;
 
-    // 切换项目
-    container.querySelector("#sb-proj-switch").addEventListener("change", async (e) => {
-      pid = e.target.value;
-      ctx.selectProject(pid);
-      detail = await api.getProject(pid);
-      scriptDraft = detail.script || "";
-      sb = detail.storyboard
-        ? cloneJson(detail.storyboard)
-        : { fps: 30, timingDriver: "speech", scenes: [] };
-      selSceneIdx = 0;
-      selShotIdx = 0;
-      saveErrors = [];
-      draw();
+    // 切换项目（同步 hash 避免刷新丢失）
+    container.querySelector("#sb-proj-switch").addEventListener("change", (e) => {
+      ctx.navigate("storyboard", e.target.value);
     });
 
-    // 脚本保存
+    // 脚本保存与实时字数统计
     const scriptBox = container.querySelector("#sb-script-box");
-    scriptBox.addEventListener("input", () => { scriptDraft = scriptBox.value; });
+    const scriptStat = container.querySelector("#sb-script-stat");
+    scriptBox.addEventListener("input", () => {
+      scriptDraft = scriptBox.value;
+      const cnt = scriptDraft.replace(/\s+/g, "").length;
+      if (scriptStat) scriptStat.textContent = `${cnt} 字 · 约 ${(cnt / 4.5).toFixed(1)}s`;
+    });
     container.querySelector("#sb-save-script").addEventListener("click", async () => {
       try {
         const res = await api.saveScript(pid, scriptDraft);
@@ -388,7 +424,10 @@ export async function renderStoryboardView(container, ctx) {
       }
     });
     container.querySelector("#sb-btn-tts")?.addEventListener("click", () => ctx.jobs.trigger("tts_preview", pid));
-    container.querySelector("#sb-btn-align")?.addEventListener("click", () => ctx.jobs.trigger("align_audio", pid));
+    container.querySelector("#sb-btn-align")?.addEventListener("click", () => {
+      const eng = container.querySelector("#sb-align-engine")?.value || "funasr";
+      ctx.jobs.trigger("align_audio", pid, { engine: eng });
+    });
     container.querySelector("#sb-btn-mix")?.addEventListener("click", () => ctx.jobs.trigger("audio_mix", pid));
 
     container.querySelector("#sb-draft-shot")?.addEventListener("click", () => {
@@ -423,7 +462,7 @@ export async function renderStoryboardView(container, ctx) {
       });
     });
 
-    // 增删 Scene / Shot
+    // 增删与重排 Scene / Shot
     container.querySelector("#sb-add-scene")?.addEventListener("click", () => {
       const lastEnd = sb.scenes.reduce((m, s) => Math.max(m, ...(s.shots || []).map((x) => x.endFrameExclusive || 0)), 0);
       const nextN = sb.scenes.length + 1;
@@ -431,11 +470,27 @@ export async function renderStoryboardView(container, ctx) {
         sceneId: `SC${String(nextN).padStart(2, "0")}`,
         title: `第 ${nextN} 幕`,
         intensity: "medium",
-        shots: [{ shotId: `S${String(allShots.length + 1).padStart(3, "0")}`, startFrame: lastEnd, endFrameExclusive: lastEnd + 90, displayMode: "motion" }],
+        shots: [{ shotId: nextShotId(), startFrame: lastEnd, endFrameExclusive: lastEnd + 90, displayMode: "motion" }],
       });
       selSceneIdx = sb.scenes.length - 1;
       selShotIdx = 0;
       draw();
+    });
+
+    container.querySelectorAll("[data-move-scene]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [idxStr, deltaStr] = btn.dataset.moveScene.split(":");
+        const idx = Number(idxStr);
+        const dst = idx + Number(deltaStr);
+        if (dst >= 0 && dst < sb.scenes.length) {
+          const tmp = sb.scenes[idx];
+          sb.scenes[idx] = sb.scenes[dst];
+          sb.scenes[dst] = tmp;
+          selSceneIdx = dst;
+          selShotIdx = 0;
+          draw();
+        }
+      });
     });
 
     container.querySelectorAll("[data-add-shot]").forEach((btn) => {
@@ -443,10 +498,17 @@ export async function renderStoryboardView(container, ctx) {
         const si = Number(btn.dataset.addShot);
         const shots = sb.scenes[si].shots || [];
         const lastEnd = shots.length ? shots[shots.length - 1].endFrameExclusive : 0;
+        const nextSceneFirst = (sb.scenes[si + 1]?.shots || [])[0]?.startFrame;
+        let endF = lastEnd + 90;
+        if (typeof nextSceneFirst === "number" && nextSceneFirst > lastEnd && endF > nextSceneFirst) {
+          endF = nextSceneFirst;
+        } else if (typeof nextSceneFirst === "number" && endF > nextSceneFirst) {
+          ctx.toast(`提示：新镜头结束帧 ${endF} 与下一幕起始帧 ${nextSceneFirst} 重叠，请调整帧区间或顺延下一幕`);
+        }
         shots.push({
-          shotId: `S${String(allShots.length + 1).padStart(3, "0")}`,
+          shotId: nextShotId(),
           startFrame: lastEnd,
-          endFrameExclusive: lastEnd + 90,
+          endFrameExclusive: endF,
           displayMode: "motion",
         });
         selSceneIdx = si;
@@ -482,17 +544,20 @@ export async function renderStoryboardView(container, ctx) {
 
       container.querySelector("#inp-recipe-ref").addEventListener("change", (e) => {
         const ref = e.target.value;
+        // 统一写入 Scene 级契约（兼容清理历史 Shot 级残留）
+        delete curShot.recipeRef;
+        delete curShot.params;
         if (!ref) {
-          delete curShot.recipeRef;
-          delete curShot.params;
+          delete curScene.recipeRef;
+          delete curScene.params;
         } else {
-          curShot.recipeRef = ref;
+          curScene.recipeRef = ref;
           const r = findRecipe(ref);
           const shortEx = r?.examples?.short?.params || r?.examples?.short;
-          if (!curShot.params && shortEx) {
-            curShot.params = cloneJson(shortEx);
-          } else if (!curShot.params) {
-            curShot.params = {};
+          if (!curScene.params && shortEx) {
+            curScene.params = cloneJson(shortEx);
+          } else if (!curScene.params) {
+            curScene.params = {};
           }
         }
         draw();
@@ -501,14 +566,20 @@ export async function renderStoryboardView(container, ctx) {
       container.querySelector("#sb-fill-short")?.addEventListener("click", () => {
         const shortEx = matchedRecipe?.examples?.short?.params || matchedRecipe?.examples?.short;
         if (shortEx) {
-          curShot.params = cloneJson(shortEx);
+          if (!curScene.recipeRef && curShot.recipeRef) curScene.recipeRef = curShot.recipeRef;
+          delete curShot.recipeRef;
+          delete curShot.params;
+          curScene.params = cloneJson(shortEx);
           draw();
         }
       });
       container.querySelector("#sb-fill-long")?.addEventListener("click", () => {
         const longEx = matchedRecipe?.examples?.long?.params || matchedRecipe?.examples?.long;
         if (longEx) {
-          curShot.params = cloneJson(longEx);
+          if (!curScene.recipeRef && curShot.recipeRef) curScene.recipeRef = curShot.recipeRef;
+          delete curShot.recipeRef;
+          delete curShot.params;
+          curScene.params = cloneJson(longEx);
           draw();
         }
       });
@@ -517,18 +588,24 @@ export async function renderStoryboardView(container, ctx) {
         const key = el.dataset.paramKey;
         const ptype = el.dataset.paramType;
         const updateVal = () => {
-          curShot.params = curShot.params || {};
+          if (!curScene.recipeRef && curShot.recipeRef) {
+            curScene.recipeRef = curShot.recipeRef;
+            if (!curScene.params && curShot.params) curScene.params = cloneJson(curShot.params);
+            delete curShot.recipeRef;
+            delete curShot.params;
+          }
+          curScene.params = curScene.params || {};
           if (ptype === "boolean") {
-            curShot.params[key] = el.checked;
+            curScene.params[key] = el.checked;
           } else if (ptype === "integer") {
-            curShot.params[key] = el.value === "" ? undefined : parseInt(el.value, 10);
+            curScene.params[key] = el.value === "" ? undefined : parseInt(el.value, 10);
           } else if (ptype === "number") {
-            curShot.params[key] = el.value === "" ? undefined : parseFloat(el.value);
+            curScene.params[key] = el.value === "" ? undefined : parseFloat(el.value);
           } else if (ptype === "json") {
-            try { curShot.params[key] = JSON.parse(el.value); } catch { /* 留待保存或修复 */ }
+            try { curScene.params[key] = JSON.parse(el.value); } catch { /* 留待保存或修复 */ }
           } else {
-            if (el.value === "") delete curShot.params[key];
-            else curShot.params[key] = el.value;
+            if (el.value === "") delete curScene.params[key];
+            else curScene.params[key] = el.value;
           }
         };
         el.addEventListener("input", updateVal);
@@ -539,8 +616,13 @@ export async function renderStoryboardView(container, ctx) {
         btn.addEventListener("click", () => {
           const k = btn.dataset.pickMediaFor;
           openMediaPickerModal((pickedPath) => {
-            curShot.params = curShot.params || {};
-            curShot.params[k] = pickedPath;
+            if (!curScene.recipeRef && curShot.recipeRef) {
+              curScene.recipeRef = curShot.recipeRef;
+              delete curShot.recipeRef;
+              delete curShot.params;
+            }
+            curScene.params = curScene.params || {};
+            curScene.params[k] = pickedPath;
             draw();
           });
         });

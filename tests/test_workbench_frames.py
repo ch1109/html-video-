@@ -81,8 +81,9 @@ def test_grab_single_frame_and_bad_tag(tmp_path: Path):
         wf.grab(tmp_path, "projects/PROJECT-T", [1.0], tag="../../x")
 
 
-def test_cli_reports_issue_instead_of_crashing(tmp_path: Path, capsys):
+def test_cli_reports_issue_instead_of_crashing(tmp_path: Path, capsys, monkeypatch):
     _project(tmp_path)
-    rc = wf.main(["--project", "styles/X", "--times", "1", "--root", str(tmp_path)])
+    monkeypatch.setattr(wf, "ROOT", tmp_path)
+    rc = wf.main(["--project", "styles/X", "--times", "1"])
     out = json.loads(capsys.readouterr().out)
     assert rc != 0 and out["issues"][0]["code"] == "PROJECT_OUT_OF_SCOPE"

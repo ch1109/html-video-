@@ -439,9 +439,71 @@ def test_http_revisions_and_inbox(ws):
         with urllib.request.urlopen(f"{base}/api/inbox", timeout=10) as resp:
             inbox = json.loads(resp.read())
         assert inbox["total"] == 1 and inbox["projects"][0]["items"][0]["id"] == "FB-002"
-        req = urllib.request.Request(f"{base}/api/jobs/{job['id']}/cancel", method="POST", data=b"{}")
+        req = urllib.request.Request(
+            f"{base}/api/jobs/{job['id']}/cancel",
+            method="POST",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+        )
         with urllib.request.urlopen(req, timeout=10) as resp:
             assert json.loads(resp.read())["job"]["status"] == "done"
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_concurrent_revisions_and_feedback_lock(ws):
+    """多线程并发发起修订严格只放行 1 个（其余 409），且启动异常时回滚 project.json。"""
+    server = workbench.WorkbenchServer(("127.0.0.1", 0), ws["root"], Path(workbench.__file__).resolve().parent.parent / "workbench")
+    server.job_manager.claude_bin = ws["wrapper"]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        statuses: list[int] = []
+        job_ids: list[str] = []
+        lock = threading.Lock()
+        barrier = threading.Barrier(8)
+
+        def _worker():
+            barrier.wait()
+            req = urllib.request.Request(
+                f"{base}/api/projects/{PID}/revisions",
+                method="POST",
+                data=json.dumps({}).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    data = json.loads(resp.read())
+                    with lock:
+                        statuses.append(resp.status)
+                        job_ids.append(data["job"]["id"])
+            except urllib.error.HTTPError as exc:
+                with lock:
+                    statuses.append(exc.code)
+
+        threads = [threading.Thread(target=_worker) for _ in range(8)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        assert statuses.count(202) == 1
+        assert statuses.count(409) == 7
+        _wait(server.job_manager, job_ids[0])
+    finally:
+        server.job_manager.shutdown()
+        server.shutdown()
+        server.server_close()
+
+
+def test_launch_failure_rolls_back_project_status(ws, monkeypatch):
+    def _boom(*args, **kwargs):
+        raise RuntimeError("模拟启动子进程失败")
+
+    monkeypatch.setattr(ws["jm"].store, "spawn", _boom)
+    with pytest.raises(RuntimeError):
+        ws["jm"].start_revision(PID, {})
+    cfg = json.loads((ws["proj"] / "project.json").read_text(encoding="utf-8"))
+    assert cfg["status"] == "awaiting_review"
+    assert all(it["status"] == "open" for it in _items(ws).values())

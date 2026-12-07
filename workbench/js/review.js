@@ -834,7 +834,11 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           </select>
           <span class="mono" style="font-size:12px;color:#71717A">${del.width || 1080}×${del.height || 1920} @${fps}fps · ${escapeHtml(detail.project.engine)}</span>
         </div>
-        <button class="btn btn-sm" id="rv-goto-sb">编辑分镜与脚本 →</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${curExp ? `<a class="btn btn-sm" id="rv-download-mp4" href="${escapeHtml(curExp.url)}" download="${escapeHtml(pid + '-' + curExp.version + '.mp4')}">下载 ${escapeHtml(curExp.version)} MP4</a>` : ""}
+          ${detail.project.status === "awaiting_review" ? `<button class="btn btn-primary btn-sm" id="rv-btn-approve">批准为正式成片</button>` : (detail.project.status === "approved" ? `<span class="status-pill"><span class="status-dot dot-pass"></span>已批准 (${escapeHtml(detail.project.approval?.approvedBy || "user")})</span>` : "")}
+          <button class="btn btn-sm" id="rv-goto-sb">编辑分镜与脚本 →</button>
+        </div>
       </div>
 
       <div class="review-layout">
@@ -907,6 +911,48 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     });
 
     container.querySelector("#rv-goto-sb").addEventListener("click", () => ctx.navigate("storyboard", pid));
+
+    container.querySelector("#rv-btn-approve")?.addEventListener("click", async () => {
+      const unverified = (detail.feedback || []).filter((it) => ["open", "reopened", "fixed", "in_progress"].includes(it.status));
+      const warnText = unverified.length
+        ? `<div class="error-banner" style="margin-bottom:10px">仍有 <strong>${unverified.length}</strong> 条批注尚未确认「已修好」（open/reopened/fixed），请确认是否仍要签收批准。</div>`
+        : `<div style="font-size:13px;color:#52525B;margin-bottom:10px">所有批注已处理完成，批准后项目状态将推进为 <code>approved</code>。</div>`;
+      ctx.openModal("批准成片为正式交付版本", `
+        <form id="rv-approve-form" style="display:flex;flex-direction:column;gap:12px">
+          ${warnText}
+          <div class="field">
+            <label class="field-label">批准人</label>
+            <input class="input" name="approvedBy" value="user" required>
+          </div>
+          <div class="field">
+            <label class="field-label">签收说明（可选）</label>
+            <input class="input" name="note" placeholder="例如：已复核视听效果，同意作为正式成片交付">
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button type="button" class="btn btn-ghost" id="rv-ap-cancel">取消</button>
+            <button type="submit" class="btn btn-primary">确认批准 (approved)</button>
+          </div>
+        </form>
+      `);
+      document.getElementById("rv-ap-cancel")?.addEventListener("click", () => ctx.closeModal());
+      document.getElementById("rv-approve-form")?.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.currentTarget);
+        try {
+          const out = await api.approveProject(pid, {
+            approvedBy: String(fd.get("approvedBy") || "user").trim(),
+            note: String(fd.get("note") || "").trim(),
+          });
+          ctx.closeModal();
+          ctx.toast(`项目 ${pid} 已签收批准 (approved)`);
+          if (out.detail) detail = out.detail;
+          else detail.project = out.project;
+          draw();
+        } catch (err) {
+          ctx.toast(err.message || "批准失败", true);
+        }
+      });
+    });
 
     container.querySelectorAll("#rv-mode-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {

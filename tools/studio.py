@@ -259,15 +259,28 @@ def preview_project(project: str | Path) -> Result:
     proj = _read_proj(p)
     snap_dir = p / "checks" / "snapshots"
     snap_dir.mkdir(parents=True, exist_ok=True)
-    if not any(snap_dir.iterdir()):
-        if proj.get("engine", "hyperframes") == "hyperframes" and (p / "composition/index.html").is_file():
+    engine = proj.get("engine", "hyperframes")
+    cur_fp = director_fingerprint(p) if engine == "html-director" else composition_fingerprint(p / "composition")
+    fp_file = snap_dir / ".fingerprint"
+    existing_snaps = [x for x in snap_dir.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0]
+    stale = bool(existing_snaps) and fp_file.is_file() and fp_file.read_text(encoding="utf-8").strip() != cur_fp
+    if stale:
+        for old_f in existing_snaps:
+            old_f.unlink(missing_ok=True)
+        existing_snaps = []
+
+    if not existing_snaps:
+        if engine == "hyperframes" and (p / "composition/index.html").is_file():
             cp = _hf.run(["snapshot", "--at", "0", "--out", str((snap_dir / "snap-0.png").resolve())], cwd=p / "composition", timeout=120)
-            if cp.returncode != 0 or not any(snap_dir.iterdir()):
+            if cp.returncode != 0 or not (snap_dir / "snap-0.png").is_file():
                 res.add_issue("PREVIEW_SNAPSHOT_FAILED", (cp.stderr or cp.stdout)[-300:], location=str(snap_dir))
                 return res
+            fp_file.write_text(cur_fp, encoding="utf-8")
         else:
             res.add_issue("PREVIEW_SNAPSHOTS_EMPTY", "checks/snapshots/ 为空，须生成预览快照后重试", location=str(snap_dir))
             return res
+    elif not fp_file.is_file():
+        fp_file.write_text(cur_fp, encoding="utf-8")
     adv = ps.advance(p, "previewed")
     res.issues.extend(adv.issues)
     res.nextAction = "执行 studio.py check"
@@ -453,12 +466,20 @@ def revise_project(
     )
     actually_inv = _cache.invalidate_steps(p, plan["invalidatedSteps"])
 
-    # 切入 revising 旁路状态保留审计轨迹
+    # 切入 revising 旁路状态保留审计轨迹（快照新鲜度由 preview_project 基于 .fingerprint 自动识别）
     adv = ps.advance(p, "revising", note=reason)
     res.issues.extend(adv.issues)
     res.metrics.update(**plan, invalidatedCacheEntries=actually_inv, executedSteps=[])
 
     if execute and not any(i["severity"] == "blocking" for i in res.issues):
+        proj = _read_proj(p)
+        miss_assets = ps._gate(p, "assets_ready", proj)
+        if miss_assets:
+            for prob in miss_assets:
+                code, msg = prob.split(":", 1)
+                res.add_issue(code, msg, location=str(p))
+            res.status = "blocked"
+            return res
         # 仅当 emit_timing 也被失效时才重新 plan，否则保护上游对齐并从 assemble 继续
         if "emit_timing" in plan["invalidatedSteps"]:
             rp = plan_project(p, force=True)

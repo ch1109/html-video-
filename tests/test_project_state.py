@@ -92,3 +92,29 @@ def test_unknown_current_status_reported_not_crash(tmp_path):
     res = ps.advance(p, "preflight")
     assert [i["code"] for i in res.issues] == ["UNKNOWN_STATUS"]
     assert json.loads((p / "project.json").read_text())["status"] == "draft"
+
+
+def test_revising_cannot_skip_assets_ready_and_rejects_stale_output_sha(tmp_path):
+    p = _proj(tmp_path, status="created")
+    (p / "plan").mkdir()
+    (p / "plan/storyboard.json").write_text("{}")
+    (p / "plan/audio-timestamps.json").write_text("{}")
+    # 从 revising 推进到 planned 时，前面没有 assets_ready 暂且应能过（planned < assets_ready）
+    assert ps.advance(p, "revising", note="修订中").final_status() == "pass"
+    assert ps.advance(p, "planned").final_status() == "pass"
+    # 但若进入 revising 且删掉 assets/assets.json 后直接推进到 implemented，不可跳检 assets_ready
+    assert ps.advance(p, "revising", note="再次修订").final_status() == "pass"
+    (p / "composition").mkdir()
+    (p / "composition/index.html").write_text("<html></html>")
+    (p / "composition/tokens.css").write_text("")
+    res_imp = ps.advance(p, "implemented")
+    assert res_imp.final_status() == "fail"
+    assert any("assets.json" in i["message"] for i in res_imp.issues)
+
+    # awaiting_review 校验 output.json 与最新导出 sha256 一致性
+    (p / "checks").mkdir()
+    (p / "previews").mkdir()
+    (p / "previews/contact-sheet.png").write_bytes(b"png")
+    (p / "checks/output.json").write_text(json.dumps({"status": "pass", "metrics": {"sha256": "sha_old"}}))
+    probs = ps._gate(p, "awaiting_review", {"exports": [{"version": "v002", "sha256": "sha_new"}]})
+    assert any(x.startswith("STALE_OUTPUT_CHECK:") for x in probs)

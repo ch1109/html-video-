@@ -72,7 +72,10 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         return _need(p, "composition/index.html", "composition/tokens.css")
     if state == "previewed":
         d = p / "checks/snapshots"
-        return [] if d.is_dir() and any(d.iterdir()) else ["ARTIFACT_MISSING:checks/snapshots/"]
+        snaps = [x for x in d.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0] if d.is_dir() else []
+        if not snaps:
+            return ["ARTIFACT_MISSING:checks/snapshots/"]
+        return []
     if state == "checked":
         if proj.get("engine") == "html-director":
             miss = _need(p, "checks/director-check.json")
@@ -107,8 +110,16 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         miss = _need(p, "checks/output.json", "previews/contact-sheet.png")
         if miss:
             return miss
-        st = (_json(p / "checks/output.json") or {}).get("status")
-        return [] if st in ("pass", "needs-review") else [f"GATE_NOT_PASSED:成片终检 {st}"]
+        co = _json(p / "checks/output.json") or {}
+        st = co.get("status")
+        if st not in ("pass", "needs-review"):
+            return [f"GATE_NOT_PASSED:成片终检 {st}"]
+        exports = proj.get("exports") or []
+        latest_sha = (exports[-1] or {}).get("sha256") if exports else None
+        co_sha = (co.get("metrics") or {}).get("sha256")
+        if latest_sha and co_sha and latest_sha != co_sha:
+            return ["STALE_OUTPUT_CHECK:成片终检报告与最新导出版本 sha256 不一致，须重跑 check_output"]
+        return []
     if state == "approved":
         return [] if (proj.get("approval") or {}).get("approvedBy") else ["GATE_NOT_PASSED:无用户批准记录"]
     raise ValueError(state)
@@ -136,10 +147,10 @@ def advance(project: str | Path, target: str, note: str | None = None) -> Result
             # 主线倒退须先进入 revising 等旁路并写明原因，保证审计链完整（S0 实测：曾被静默放行）
             res.add_issue("STATE_BACKWARD", f"{cur} → {target} 为倒退，先 --to revising --note <原因>", location=str(p))
             return res
-        if cur in SIDE:  # 旁路状态回到主线：从历史中最后一个主线状态继续
-            cur = next((h["status"] for h in reversed(proj.get("statusHistory", [])) if h["status"] in ORDER),
-                       "created")
-        lo = ORDER.index(cur) + 1 if ORDER.index(target) > ORDER.index(cur) else ORDER.index(target)
+        if cur in SIDE:  # 旁路状态回到主线：从起点全量核验至目标门禁，禁止跳过前置依赖门禁
+            lo = 0
+        else:
+            lo = ORDER.index(cur) + 1 if ORDER.index(target) > ORDER.index(cur) else ORDER.index(target)
         for state in ORDER[lo:ORDER.index(target) + 1]:
             for problem in _gate(p, state, proj):
                 code, msg = problem.split(":", 1)

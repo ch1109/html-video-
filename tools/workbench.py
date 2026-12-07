@@ -115,12 +115,45 @@ def _guess_mime(path: Path) -> str:
 class WorkbenchServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
+    request_queue_size = 64
 
     def __init__(self, server_address: tuple[str, int], root: Path, ui_dir: Path):
         self.studio_root = root.resolve()
         self.ui_dir = ui_dir.resolve()
         self.job_manager = api.JobManager(self.studio_root)
         super().__init__(server_address, WorkbenchHandler)
+
+
+_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+def _parse_host_only(raw: str) -> str:
+    val = raw.strip().lower()
+    if val.startswith("["):
+        end = val.find("]")
+        return val[1:end] if end != -1 else val
+    return val.split(":", 1)[0]
+
+
+def _verify_local_origin(headers: Any) -> None:
+    """阻止外部网页通过跨站 POST/PUT/PATCH/DELETE 触发本地接口或付费修订。"""
+    host_hdr = headers.get("Host")
+    if host_hdr and _parse_host_only(str(host_hdr)) not in _LOCAL_HOSTS:
+        raise api.WorkbenchError("CSRF_HOST_FORBIDDEN", f"非法 Host 头：{host_hdr}", 403)
+    origin = headers.get("Origin")
+    if origin is not None:
+        o_str = str(origin).strip()
+        if not o_str or o_str.lower() == "null":
+            raise api.WorkbenchError("CSRF_ORIGIN_FORBIDDEN", "禁止空或 null Origin 调用写接口", 403)
+        parsed = urllib.parse.urlsplit(o_str)
+        if (parsed.hostname or "").lower() not in _LOCAL_HOSTS:
+            raise api.WorkbenchError("CSRF_ORIGIN_FORBIDDEN", f"禁止跨站来源调用本地工作台：{o_str}", 403)
+        return
+    referer = headers.get("Referer")
+    if referer:
+        parsed = urllib.parse.urlsplit(str(referer).strip())
+        if (parsed.hostname or "").lower() not in _LOCAL_HOSTS:
+            raise api.WorkbenchError("CSRF_ORIGIN_FORBIDDEN", f"禁止跨站 Referer 调用本地工作台：{referer}", 403)
 
 
 class WorkbenchHandler(BaseHTTPRequestHandler):
@@ -157,9 +190,18 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 pass
 
     def _read_json_body(self) -> Any:
-        length = int(self.headers.get("Content-Length") or 0)
-        if length <= 0:
+        raw_len = self.headers.get("Content-Length") or "0"
+        try:
+            length = int(raw_len)
+        except ValueError as exc:
+            raise api.WorkbenchError("INVALID_CONTENT_LENGTH", f"非法 Content-Length：{raw_len}", 400) from exc
+        if length < 0:
+            raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "Content-Length 不能为负数", 400)
+        if length == 0:
             return {}
+        ctype = (self.headers.get("Content-Type") or "").lower()
+        if "application/json" not in ctype:
+            raise api.WorkbenchError("INVALID_CONTENT_TYPE", "JSON 接口须使用 Content-Type: application/json", 415)
         if length > 20 * 1024 * 1024:
             raise api.WorkbenchError("PAYLOAD_TOO_LARGE", "JSON 请求体过大", 413)
         raw = self.rfile.read(length)
@@ -221,6 +263,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             pass
 
     def _dispatch(self, method: str) -> None:
+        if method not in ("GET", "HEAD", "OPTIONS"):
+            _verify_local_origin(self.headers)
         parsed = urllib.parse.urlsplit(self.path)
         path = urllib.parse.unquote(parsed.path)
         qs = urllib.parse.parse_qs(parsed.query)
@@ -263,6 +307,17 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.get_project_detail(self.root, m.group(1)))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/approve", path)
+        if m and method == "POST":
+            body = self._read_json_body()
+            self._send_json(200, api.approve_project(
+                self.root,
+                m.group(1),
+                approved_by=str(body.get("approvedBy") or "user"),
+                note=str(body.get("note") or ""),
+            ))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/script", path)
         if m and method == "PUT":
             body = self._read_json_body()
@@ -281,7 +336,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             ctype = self.headers.get("Content-Type") or ""
             if "multipart/form-data" not in ctype.lower():
                 raise api.WorkbenchError("INVALID_CONTENT_TYPE", "上传音频须使用 multipart/form-data", 400)
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError as exc:
+                raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "非法 Content-Length", 400) from exc
             if length <= 0 or length > api.MAX_UPLOAD_BYTES + 1024 * 1024:
                 raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "请求体大小超出限制", 413)
             fields, files = parse_multipart_form(ctype, self.rfile.read(length))
@@ -385,7 +443,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             ctype = self.headers.get("Content-Type") or ""
             if "multipart/form-data" not in ctype.lower():
                 raise api.WorkbenchError("INVALID_CONTENT_TYPE", "上传须使用 multipart/form-data", 400)
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError as exc:
+                raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "非法 Content-Length", 400) from exc
             if length <= 0 or length > api.MAX_UPLOAD_BYTES + 1024 * 1024:
                 raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "请求体大小超出限制", 413)
             raw_body = self.rfile.read(length)
@@ -399,7 +460,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             tags = [t.strip() for t in (fields.get("tags") or "").split(",") if t.strip()]
             notes = fields.get("notes") or None
             cfr_raw = (fields.get("cfrFps") or "").strip()
-            cfr_fps = float(cfr_raw) if cfr_raw else None
+            try:
+                cfr_fps = float(cfr_raw) if cfr_raw else None
+            except ValueError as exc:
+                raise api.WorkbenchError("INVALID_PARAM", f"cfrFps 须为数字：{cfr_raw}", 400) from exc
             out = api.upload_and_ingest_media(
                 self.root,
                 filename=filename,

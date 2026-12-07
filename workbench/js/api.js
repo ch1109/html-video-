@@ -31,6 +31,10 @@ export const api = {
   benchmark: () => request("/api/benchmark"),
   listProjects: () => request("/api/projects"),
   createProject: (payload) => request("/api/projects", { method: "POST", body: JSON.stringify(payload) }),
+  approveProject: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/approve`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
   getProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`),
   saveScript: (id, script) => request(`/api/projects/${encodeURIComponent(id)}/script`, {
     method: "PUT",
@@ -93,6 +97,7 @@ export const api = {
     method: "POST",
     body: JSON.stringify({ primaryStyle, borrowStyle, aspect }),
   }),
+  triageFeedback: (projectId = "") => request(`/api/promote/triage${projectId ? `?projectId=${encodeURIComponent(projectId)}` : ""}`),
   getProviders: (projectId = "") => request(`/api/acquire/providers${projectId ? `?projectId=${encodeURIComponent(projectId)}` : ""}`),
   acquireSearch: (payload) => request("/api/acquire/search", {
     method: "POST",

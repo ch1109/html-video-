@@ -401,7 +401,123 @@ def test_p0_p1_p2_extensions(tmp_path: Path):
         assert st == 200
         tri_obj = json.loads(tri_raw)
         assert "counts" in tri_obj and "recipe" in tri_obj["counts"]
+
+        # 安全加固：CSRF 跨站 Origin / 非 JSON Content-Type / 隐藏路径 / 路径穿越写拦截
+        st, _, _ = _http_req(
+            f"{base}/api/jobs",
+            method="POST",
+            body=json.dumps({"action": "sync_registry"}).encode(),
+            headers={"Content-Type": "application/json", "Origin": "https://evil.example"},
+        )
+        assert st == 403
+
+        st, _, _ = _http_req(
+            f"{base}/api/jobs",
+            method="POST",
+            body=json.dumps({"action": "sync_registry"}).encode(),
+            headers={"Content-Type": "text/plain"},
+        )
+        assert st == 415
+
+        for hidden in (".env", ".env.local", ".workbench/jobs/x.json", ".claude/PROJECT.md"):
+            st, _, _ = _http_req(f"{base}/files/{hidden}")
+            assert st == 403
+
+        st, _, _ = _http_req(
+            f"{base}/api/jobs",
+            method="POST",
+            body=json.dumps({
+                "action": "draft_scene_preview",
+                "projectId": "PROJECT-DEMO-DIR",
+                "params": {"sceneId": "../../evil"},
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 400
     finally:
         server.job_manager.shutdown()
         server.shutdown()
         server.server_close()
+
+
+def test_storyboard_save_to_assemble_and_voice_priority_and_approve(tmp_path: Path):
+    """覆盖 P0-1(分镜保存→assemble装配)、P0-3(真实配音优先于voice-tts与approve门禁)。"""
+    from tools import assemble
+
+    root = _build_isolated_workspace(tmp_path)
+    fonts_dir = root / "media" / "fonts"
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "NotoSansSC-Regular.otf", fonts_dir / "NotoSansSC-Regular.otf")
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "NotoSansSC-Black.otf", fonts_dir / "NotoSansSC-Black.otf")
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "fonts.json", fonts_dir / "fonts.json")
+
+    created = api.create_project(root, {
+        "projectId": "PROJECT-WB-E2E",
+        "title": "工作台闭环集成",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "engine": "hyperframes",
+        "timingDriver": "visual",
+        "audioPolicy": "none",
+        "styleRef": "STYLE-002@1.0.0",
+        "createStarterStoryboard": False,
+    })
+    assert created["project"]["delivery"]["audio"] == "none"
+
+    # 先造占位音，再上传真实配音：真实配音必须优先
+    proj_dir = root / "projects" / "PROJECT-WB-E2E"
+    (proj_dir / "inputs" / "voice-tts.wav").write_bytes(_make_wav_bytes(0.3))
+    api.upload_project_audio(root, "PROJECT-WB-E2E", filename="real.wav", data=_make_wav_bytes(0.5))
+    detail = api.get_project_detail(root, "PROJECT-WB-E2E")
+    assert detail["audioInput"]["name"] == "voice.wav"
+    assert detail["audioInput"]["source"] == "uploaded"
+
+    # Scene 级配方绑定与参数校验落盘，然后运行 assemble_project 生成非空配方与参数
+    sb = {
+        "fps": 30,
+        "timingDriver": "visual",
+        "scenes": [{
+            "sceneId": "SC01",
+            "title": "暗房档案",
+            "intensity": "high",
+            "recipeRef": "SCN-lightbox-dossier@0.1.0",
+            "params": {
+                "caseCode": "CASE-88",
+                "headline": "穿透审计闭环",
+                "highlightMetric": "100%",
+                "subnote": "工作台 Scene 级配方装配实测",
+                "holdSec": 1.5,
+            },
+            "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 120, "displayMode": "evidence"}],
+        }],
+    }
+    assert api.save_storyboard(root, "PROJECT-WB-E2E", sb)["ok"] is True
+    ares = assemble.assemble_project(proj_dir, root=root)
+    assert ares.final_status() in ("pass", "needs-review"), ares.issues
+    sc01_html = (proj_dir / "composition/compositions/SC01.html").read_text(encoding="utf-8")
+    sc01_params = (proj_dir / "composition/params/SC01.js").read_text(encoding="utf-8")
+    assert "scn-ld" in sc01_html
+    assert "穿透审计闭环" in sc01_params
+    assert (proj_dir / "composition/tokens.css").is_file()
+
+    # 未进入 awaiting_review 时 approve 必须被拒绝
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.approve_project(root, "PROJECT-WB-E2E")
+    assert ei.value.status == 409
+
+    # 补齐 awaiting_review 所需门禁产物后再 approve
+    (proj_dir / "exports").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "exports" / "v001.mp4").write_bytes(b"mp4bytes")
+    (proj_dir / "checks").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "checks" / "output.json").write_text(json.dumps({"status": "pass"}), encoding="utf-8")
+    (proj_dir / "previews").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "previews" / "contact-sheet.png").write_bytes(b"png")
+    pj = json.loads((proj_dir / "project.json").read_text(encoding="utf-8"))
+    pj["status"] = "awaiting_review"
+    pj["exports"] = [{"version": "v001", "path": "exports/v001.mp4"}]
+    (proj_dir / "project.json").write_text(json.dumps(pj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ap = api.approve_project(root, "PROJECT-WB-E2E", approved_by="tester", note="验收签收")
+    assert ap["ok"] is True
+    assert ap["project"]["status"] == "approved"
+    assert ap["project"]["approval"]["approvedBy"] == "tester"

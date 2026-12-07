@@ -55,6 +55,9 @@ def _scope_recipe_html(html: str, sc_id: str, width: int, height: int) -> str:
     out = re.sub(r'window\.__timelines\[(["\'])sc01\1\]', f'window.__timelines[{sc_id!r}]', out)
     out = out.replace("|| \"sc01\"", f"|| {sc_id!r}").replace("|| 'sc01'", f"|| {sc_id!r}")
     out = out.replace('if (cid !== "sc01")', f"if (cid !== {sc_id!r})")
+    # 修复硬编码读取 .SC01 / ["SC01"] 参数导致的跨场景串台
+    out = re.sub(r"window\.RECIPE_PARAMS\.SC01\b", f"window.RECIPE_PARAMS[{sc_id!r}]", out)
+    out = re.sub(r"""window\.RECIPE_PARAMS\[(["'])SC01\1\]""", f"window.RECIPE_PARAMS[{sc_id!r}]", out)
     # 兼容仅读取全局 window.RECIPE_PARAMS 的旧版单场景配方
     if "raw[cid]" not in out and "window.RECIPE_PARAMS" in out:
         out = out.replace(
@@ -228,12 +231,11 @@ def assemble_project(
 
     comp = proj_p / "composition"
     comp.mkdir(parents=True, exist_ok=True)
-    if proj.get("tokensPath"):
+    tp = tokens_path(proj_p, root=root_p)
+    if tp.is_file():
         try:
-            tp = tokens_path(proj_p)
-            if tp.is_file():
-                build_tokens(tp, comp)
-                res.artifacts.extend(["composition/tokens.css", "composition/tokens.js"])
+            build_tokens(tp, comp)
+            res.artifacts.extend(["composition/tokens.css", "composition/tokens.js"])
         except Exception as exc:
             res.add_issue("TOKENS_BUILD_FAILED", str(exc), location=str(pj_path))
             return res
@@ -333,6 +335,31 @@ def assemble_project(
     if has_gsap:
         shutil.copy2(gsap_src, vendor_dir / "gsap-3.15.0.min.js")
 
+    # 检测是否有配方依赖 STYLE-001 的 kit/ 运行时与颗粒贴图
+    needs_kit = False
+    for item in staged_scenes:
+        src = item.get("entrySrc")
+        if isinstance(src, Path) and src.is_file():
+            txt = src.read_text(encoding="utf-8", errors="ignore")
+            if "window.KIT" in txt or "kit/grain.png" in txt or "kit/" in txt:
+                needs_kit = True
+                break
+    has_kit = False
+    if needs_kit:
+        kit_candidates = [
+            root_p / "styles" / "STYLE-001" / "candidates" / "0.1.0" / "kit",
+            root_p / "projects" / "PROJECT-S1-REPRO-A" / "composition" / "kit",
+        ]
+        kit_src = next((kc for kc in kit_candidates if kc.is_dir()), None)
+        if kit_src is not None:
+            kit_dst = comp / "kit"
+            kit_dst.mkdir(parents=True, exist_ok=True)
+            for fname in ("kit.css", "kit.js", "art.js", "grain.png"):
+                src_f = kit_src / fname
+                if src_f.is_file():
+                    shutil.copy2(src_f, kit_dst / fname)
+            has_kit = (kit_dst / "kit.js").is_file()
+
     # 挂载项目级与全局私有媒体相对访问入口（mediaAsset / mediaSrc / framePrefix）
     for item in staged_scenes:
         _sync_scene_media_assets(item, proj_p, root_p, comp)
@@ -380,7 +407,15 @@ def assemble_project(
     has_captions = False
     if timing_js.is_file() and sb.get("timingDriver", proj.get("timingDriver", "speech")) == "speech":
         t_txt = timing_js.read_text(encoding="utf-8", errors="ignore")
-        if '"captions"' in t_txt and '"text"' in t_txt:
+        has_cap_items = False
+        m_t = re.search(r"window\.TIMING\s*=\s*(\{.*\})\s*;?", t_txt, re.DOTALL)
+        if m_t:
+            try:
+                t_obj = json.loads(m_t.group(1))
+                has_cap_items = bool(t_obj.get("captions"))
+            except json.JSONDecodeError:
+                has_cap_items = '"captions"' in t_txt and '"text"' in t_txt
+        if has_cap_items:
             has_captions = True
             cap_html = comp_sub / "captions.html"
             cap_html.write_text(
@@ -447,14 +482,32 @@ def assemble_project(
             )
             next_track += 1
 
-    # 检测音轨（优先 composition/assets/mix.wav，其次 inputs/voice*.wav 或 assets/audio/*.wav）
-    audio_tag = ""
-    for acand in (
+    # 检测音轨（优先 project.json 显式配置与 mix.wav，其次真实上传 voice.*，最后才回退占位 voice-tts.*）
+    audio_candidates: list[Path] = []
+    proj_audio = proj.get("audio") or {}
+    for k in ("mix", "voice"):
+        rel_a = proj_audio.get(k)
+        if isinstance(rel_a, str) and rel_a.strip():
+            audio_candidates.append(proj_p / rel_a.strip())
+    audio_candidates.extend([
         comp / "assets" / "mix.wav",
         proj_p / "assets" / "audio" / "mix.wav",
-        proj_p / "inputs" / "voice-tts.wav",
-        proj_p / "inputs" / "voice.wav",
-    ):
+    ])
+    inputs_dir = proj_p / "inputs"
+    if inputs_dir.is_dir():
+        real_voices = [
+            p for p in sorted(inputs_dir.glob("voice*"))
+            if p.is_file() and not p.stem.startswith("voice-tts") and p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".aiff")
+        ]
+        tts_voices = [
+            p for p in sorted(inputs_dir.glob("voice-tts*"))
+            if p.is_file() and p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".aiff")
+        ]
+        audio_candidates.extend(real_voices)
+        audio_candidates.extend(tts_voices)
+
+    audio_tag = ""
+    for acand in audio_candidates:
         if acand.is_file():
             dst_audio = comp / "assets" / acand.name
             dst_audio.parent.mkdir(parents=True, exist_ok=True)
@@ -464,6 +517,13 @@ def assemble_project(
             break
 
     gsap_tag = '\n    <script src="assets/vendor/gsap-3.15.0.min.js"></script>' if has_gsap else ""
+    kit_css_tag = '\n    <link rel="stylesheet" href="kit/kit.css" />' if has_kit and (comp / "kit" / "kit.css").is_file() else ""
+    kit_js_tag = ""
+    if has_kit:
+        if (comp / "kit" / "kit.js").is_file():
+            kit_js_tag += '\n    <script src="kit/kit.js"></script>'
+        if (comp / "kit" / "art.js").is_file():
+            kit_js_tag += '\n    <script src="kit/art.js"></script>'
     tokens_js_tag = '\n    <script src="tokens.js"></script>' if (comp / "tokens.js").is_file() else ""
     params_block = ("\n" + "\n".join(param_scripts)) if param_scripts else ""
 
@@ -475,7 +535,7 @@ def assemble_project(
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={width}, height={height}" />
-    <link rel="stylesheet" href="tokens.css" />{gsap_tag}{tokens_js_tag}
+    <link rel="stylesheet" href="tokens.css" />{kit_css_tag}{gsap_tag}{tokens_js_tag}{kit_js_tag}
     <script src="timing.js"></script>{params_block}
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
@@ -490,7 +550,9 @@ def assemble_project(
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
-      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+      if (window.gsap) {{
+        window.__timelines["main"] = gsap.timeline({{ paused: true }});
+      }}
     </script>
   </body>
 </html>

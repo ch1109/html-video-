@@ -469,52 +469,68 @@ class RevisionRun:
         return chosen
 
     def start(self) -> dict[str, Any]:
-        cfg = _read_json(self.proj_dir / "project.json")
-        if not isinstance(cfg, dict):
-            raise AgentError("UNSUPPORTED_PROJECT", "该项目没有 project.json，不走 studio 生产链路，暂不支持 Agent 修订")
-        if cfg.get("status") == "approved":
-            raise AgentError("PROJECT_APPROVED", "已批准的项目不能直接修订；请先复制为新项目再改", 409)
-        running = self.store.find_running(lambda j: j.get("action") == "agent_revise" and j.get("projectId") == self.pid)
-        if running:
-            raise AgentError("REVISION_RUNNING", f"该项目已有进行中的修订任务 {running['id']}", 409)
-        self._params()
-        claude_bin = self.claude_bin or find_claude_bin()
+        with fb.project_lock(self.proj_dir):
+            cfg = _read_json(self.proj_dir / "project.json")
+            if not isinstance(cfg, dict):
+                raise AgentError("UNSUPPORTED_PROJECT", "该项目没有 project.json，不走 studio 生产链路，暂不支持 Agent 修订")
+            if cfg.get("status") == "approved":
+                raise AgentError("PROJECT_APPROVED", "已批准的项目不能直接修订；请先复制为新项目再改", 409)
+            running = self.store.find_running(lambda j: j.get("action") == "agent_revise" and j.get("projectId") == self.pid)
+            if running:
+                raise AgentError("REVISION_RUNNING", f"该项目已有进行中的修订任务 {running['id']}", 409)
+            self._params()
+            claude_bin = self.claude_bin or find_claude_bin()
 
-        session_id = str(uuid.uuid4())
-        resume = False
-        if self.resume_from:
-            prev = read_revision(self.proj_dir, self.resume_from)
-            if not prev.get("sessionId"):
-                raise AgentError("RESUME_UNAVAILABLE", f"{self.resume_from} 没有可继续的会话")
-            session_id, resume = prev["sessionId"], True
+            session_id = str(uuid.uuid4())
+            resume = False
+            if self.resume_from:
+                prev = read_revision(self.proj_dir, self.resume_from)
+                if not prev.get("sessionId"):
+                    raise AgentError("RESUME_UNAVAILABLE", f"{self.resume_from} 没有可继续的会话")
+                session_id, resume = prev["sessionId"], True
 
-        items = fb.load(self.proj_dir)
-        chosen = self._select_items(items)
-        self.ids = [it["id"] for it in chosen]
-        self.rev_id = next_revision_id(self.proj_dir)
-        versions = export_versions(self.proj_dir)
-        self.versions_before = set(versions)
-        self.from_version = versions[-1] if versions else None
-
-        self.status_before = (_read_json(self.proj_dir / "project.json") or {}).get("status")
-        adv = project_state.advance(self.proj_dir, "revising",
-                                    note=f"工作台 Agent 修订 {self.rev_id}：{'、'.join(self.ids)}")
-        if adv.issues:
-            raise AgentError("STATE_CHANGE_FAILED", adv.issues[0]["message"], 409)
-        for it in chosen:
-            fb.transition(it, "in_progress", by="agent", revision_id=self.rev_id)
-        fb.save(self.proj_dir, items)
-
-        try:
-            return self._launch(claude_bin, chosen, session_id, resume)
-        except Exception:
             items = fb.load(self.proj_dir)
-            for it in items:
-                if it["id"] in self.ids and it["status"] == "in_progress":
-                    fb.transition(it, fb.status_before_in_progress(it), by="agent",
-                                  revision_id=self.rev_id, note="发起修订失败，已回滚")
+            chosen = self._select_items(items)
+            self.ids = [it["id"] for it in chosen]
+            self.rev_id = next_revision_id(self.proj_dir)
+            versions = export_versions(self.proj_dir)
+            self.versions_before = set(versions)
+            self.from_version = versions[-1] if versions else None
+
+            self.status_before = cfg.get("status")
+            adv = project_state.advance(self.proj_dir, "revising",
+                                        note=f"工作台 Agent 修订 {self.rev_id}：{'、'.join(self.ids)}")
+            if adv.issues:
+                raise AgentError("STATE_CHANGE_FAILED", adv.issues[0]["message"], 409)
+            for it in chosen:
+                fb.transition(it, "in_progress", by="agent", revision_id=self.rev_id)
             fb.save(self.proj_dir, items)
-            raise
+
+            try:
+                return self._launch(claude_bin, chosen, session_id, resume)
+            except Exception:
+                items = fb.load(self.proj_dir)
+                for it in items:
+                    if it["id"] in self.ids and it["status"] == "in_progress":
+                        fb.transition(it, fb.status_before_in_progress(it), by="agent",
+                                      revision_id=self.rev_id, note="发起修订失败，已回滚")
+                fb.save(self.proj_dir, items)
+                if self.status_before in project_state.ORDER:
+                    # 尚未启动子进程、工程零改动，直接还原启动前状态并留存审计轨迹
+                    cur_cfg = _read_json(self.proj_dir / "project.json")
+                    if isinstance(cur_cfg, dict) and cur_cfg.get("status") == "revising":
+                        cur_cfg["status"] = self.status_before
+                        cur_cfg.setdefault("statusHistory", []).append({
+                            "status": self.status_before,
+                            "at": _now(),
+                            "note": f"修订 {self.rev_id} 启动失败，已回滚状态",
+                        })
+                        _write_json(self.proj_dir / "project.json", cur_cfg)
+                if getattr(self, "report", None):
+                    self.report["status"] = "failed"
+                    self.report["finishedAt"] = _now()
+                    _write_json(self.proj_dir / "review" / "revisions" / f"{self.rev_id}.json", self.report)
+                raise
 
     def _launch(self, claude_bin: str, chosen: list[dict[str, Any]], session_id: str, resume: bool) -> dict[str, Any]:
         self.snapshot_before = git_snapshot(self.root)
@@ -570,8 +586,16 @@ class RevisionRun:
         work_changes = [c for c in changed if not c.startswith(prefix + "review/")]
         untouched = not work_changes and not to_version and self.snapshot_before is not None and after is not None
         if untouched and self.status_before in project_state.ORDER:
-            # 工程与成片都没变：恢复发起前的状态，免得项目停在「修订中」误导用户（门禁不过则保持 revising）
-            project_state.advance(self.proj_dir, self.status_before)
+            # 工程与成片都没变：确认原状态自身门禁仍成立后还原发起前状态，免得停在 revising 误导用户
+            cur_cfg = _read_json(self.proj_dir / "project.json")
+            if isinstance(cur_cfg, dict) and not project_state._gate(self.proj_dir, self.status_before, cur_cfg):
+                cur_cfg["status"] = self.status_before
+                cur_cfg.setdefault("statusHistory", []).append({
+                    "status": self.status_before,
+                    "at": _now(),
+                    "note": f"修订 {self.rev_id} 未改动工程，恢复发起前状态",
+                })
+                _write_json(self.proj_dir / "project.json", cur_cfg)
         if untouched and not cancelled and not failed:
             warnings.append("Agent 没有改动任何工程文件（各条结论见批注说明）")
         elif self.auto_render and not to_version and not cancelled and not failed:
@@ -586,36 +610,37 @@ class RevisionRun:
             label = "未通过" if fails else "需人工复核"
             warnings.append(f"成片终检{label}：" + "；".join(i["text"] for i in output_check["issues"]))
 
-        items = fb.load(self.proj_dir)
-        for fid in self.ids:
-            try:
-                it = fb.find(items, fid)
-            except fb.FeedbackError:
-                continue
-            if it["status"] != "in_progress":
-                continue
-            r = results.get(fid)
-            ok = (r and r["outcome"] == "fixed" and not cancelled and not failed
-                  and (to_version or not self.auto_render))
-            if ok:
-                note = r["summary"] or None
-                if not self.auto_render:
-                    note = ("（未渲染新版本）" + (note or "")).strip()
-                fb.transition(it, "fixed", by="agent", version=to_version, revision_id=self.rev_id, note=note)
-            else:
-                if cancelled:
-                    reason = "任务被取消"
-                elif failed:
-                    reason = f"任务失败（{tr.result_subtype or f'退出码 {rc}'}）"
-                elif r and r["outcome"] == "not_fixed":
-                    reason = "未能修好：" + (r["summary"] or "未说明原因")
-                elif not r:
-                    reason = "Agent 没有提交这条批注的结果"
+        with fb.project_lock(self.proj_dir):
+            items = fb.load(self.proj_dir)
+            for fid in self.ids:
+                try:
+                    it = fb.find(items, fid)
+                except fb.FeedbackError:
+                    continue
+                if it["status"] != "in_progress":
+                    continue
+                r = results.get(fid)
+                ok = (r and r["outcome"] == "fixed" and not cancelled and not failed
+                      and (to_version or not self.auto_render))
+                if ok:
+                    note = r["summary"] or None
+                    if not self.auto_render:
+                        note = ("（未渲染新版本）" + (note or "")).strip()
+                    fb.transition(it, "fixed", by="agent", version=to_version, revision_id=self.rev_id, note=note)
                 else:
-                    reason = "没有导出新版本"
-                fb.transition(it, fb.status_before_in_progress(it), by="agent",
-                              revision_id=self.rev_id, note=reason)
-        fb.save(self.proj_dir, items)
+                    if cancelled:
+                        reason = "任务被取消"
+                    elif failed:
+                        reason = f"任务失败（{tr.result_subtype or f'退出码 {rc}'}）"
+                    elif r and r["outcome"] == "not_fixed":
+                        reason = "未能修好：" + (r["summary"] or "未说明原因")
+                    elif not r:
+                        reason = "Agent 没有提交这条批注的结果"
+                    else:
+                        reason = "没有导出新版本"
+                    fb.transition(it, fb.status_before_in_progress(it), by="agent",
+                                  revision_id=self.rev_id, note=reason)
+            fb.save(self.proj_dir, items)
 
         if cancelled:
             status = "cancelled"
@@ -674,20 +699,36 @@ def recover_interrupted(root: Path, store: JobStore) -> int:
         pid, rev_id = str(job.get("projectId") or ""), str(job.get("revisionId") or "")
         proj_dir = root / "projects" / pid
         if pid and proj_dir.is_dir():
-            items = fb.load(proj_dir)
-            changed = False
-            for it in items:
-                if it["status"] == "in_progress" and it.get("revisionId") == rev_id:
-                    fb.transition(it, fb.status_before_in_progress(it), by="agent", revision_id=rev_id,
-                                  note="工作台重启导致修订中断")
-                    changed = True
-            if changed:
-                fb.save(proj_dir, items)
-            rev_path = proj_dir / "review" / "revisions" / f"{rev_id}.json"
-            rep = _read_json(rev_path)
-            if isinstance(rep, dict) and rep.get("status") == "running":
-                rep.update({"status": "interrupted", "finishedAt": job.get("finishedAt") or _now()})
-                _write_json(rev_path, rep)
+            with fb.project_lock(proj_dir):
+                items = fb.load(proj_dir)
+                changed = False
+                for it in items:
+                    if it["status"] == "in_progress" and it.get("revisionId") == rev_id:
+                        fb.transition(it, fb.status_before_in_progress(it), by="agent", revision_id=rev_id,
+                                      note="工作台重启导致修订中断")
+                        changed = True
+                if changed:
+                    fb.save(proj_dir, items)
+                rev_path = proj_dir / "review" / "revisions" / f"{rev_id}.json"
+                rep = _read_json(rev_path)
+                if isinstance(rep, dict) and rep.get("status") == "running":
+                    rep.update({"status": "interrupted", "finishedAt": job.get("finishedAt") or _now()})
+                    _write_json(rev_path, rep)
+                cfg = _read_json(proj_dir / "project.json")
+                if isinstance(cfg, dict) and cfg.get("status") == "revising":
+                    prev_order = next(
+                        (h.get("status") for h in reversed(cfg.get("statusHistory") or [])
+                         if h.get("status") in project_state.ORDER),
+                        None,
+                    )
+                    if prev_order and not project_state._gate(proj_dir, prev_order, cfg):
+                        cfg["status"] = prev_order
+                        cfg.setdefault("statusHistory", []).append({
+                            "status": prev_order,
+                            "at": _now(),
+                            "note": f"工作台重启中断 {rev_id}，恢复中断前状态",
+                        })
+                        _write_json(proj_dir / "project.json", cfg)
         store.update(job["id"], recovered=True)
         recovered += 1
     return recovered

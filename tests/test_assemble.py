@@ -299,3 +299,53 @@ def test_at11_assemble_blocks_incompatible_style_and_warns_undeclared(tmp_path):
     assert res_adp.final_status() in ("pass", "needs-review")
     assert any(i["code"] == "RECIPE_STYLE_UNDECLARED" and i["severity"] == "warning" for i in res_adp.issues)
     assert (p_adp / "composition/index.html").is_file()
+
+
+def test_assemble_copies_kit_and_scopes_sc01_params_and_default_tokens(tmp_path):
+    """覆盖 P0-4：自动拷贝 STYLE-001 kit/、替换 .SC01 防止多幕串台、默认 style/tokens.json 编译。"""
+    import shutil
+
+    p = tmp_path / "PROJECT-KIT-AND-SC01"
+    (p / "plan").mkdir(parents=True)
+    (p / "assets").mkdir(parents=True)
+    (p / "style").mkdir(parents=True)
+    shutil.copy2(ROOT / "styles/STYLE-001/candidates/0.1.0/tokens.json", p / "style/tokens.json")
+    # 故意不设置 project.json 的 tokensPath，验证自动探测 style/tokens.json
+    (p / "project.json").write_text(json.dumps({
+        "projectId": "PROJECT-KIT-AND-SC01",
+        "commercial": False,
+        "styleRef": "STYLE-001@0.1.0",
+        "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "none"},
+    }), encoding="utf-8")
+    (p / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
+
+    ex_kw = json.loads((ROOT / "scenes/SCN-keyword-label/examples/short.json").read_text(encoding="utf-8"))
+    ex_ed = json.loads((ROOT / "scenes/SCN-editorial-callout/examples/short.json").read_text(encoding="utf-8"))
+    (p / "plan/storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [
+            {
+                "sceneId": "SC01",
+                "recipeRef": "SCN-keyword-label@0.1.0",
+                "params": ex_kw,
+                "shots": [{"shotId": "S1", "startFrame": 0, "endFrameExclusive": 90}],
+            },
+            {
+                "sceneId": "SC02",
+                "recipeRef": "SCN-editorial-callout@0.1.0",
+                "params": ex_ed,
+                "shots": [{"shotId": "S2", "startFrame": 90, "endFrameExclusive": 180}],
+            },
+        ],
+    }, ensure_ascii=False), encoding="utf-8")
+
+    res = assemble.assemble_project(p, root=ROOT)
+    assert res.final_status() in ("pass", "needs-review"), res.issues
+    assert (p / "composition/tokens.css").is_file()
+    assert (p / "composition/kit/kit.js").is_file()
+    assert (p / "composition/kit/grain.png").is_file()
+    idx_html = (p / "composition/index.html").read_text(encoding="utf-8")
+    assert "kit/kit.css" in idx_html and "kit/kit.js" in idx_html
+    sc02_html = (p / "composition/compositions/SC02.html").read_text(encoding="utf-8")
+    assert "RECIPE_PARAMS.SC01" not in sc02_html
+    assert "RECIPE_PARAMS['SC02']" in sc02_html

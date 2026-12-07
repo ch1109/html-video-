@@ -183,10 +183,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--compare", help="对照的旧版本（上排旧版、下排新版）")
     ap.add_argument("--around", type=int, default=0, help="同时抽取前后 N 帧（0 表示只抽该帧）")
     ap.add_argument("--tag", default="adhoc", help="输出子目录名，如 REV-001")
-    ap.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     try:
-        res = grab(Path(a.root), a.project, parse_times(a.times), version=a.version,
+        res = grab(ROOT, a.project, parse_times(a.times), version=a.version,
                    compare=a.compare, around=a.around, tag=a.tag)
     except FramesError as exc:
         res = Result(tool="workbench_frames")

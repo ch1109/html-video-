@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs  # noqa: E402
+from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -117,16 +117,22 @@ def safe_resolve(root: Path, rel_path: str) -> Path:
     rel_obj = Path(raw)
     if ".." in rel_obj.parts:
         raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止路径穿越：{rel_path}", 403)
-    if any(part in FORBIDDEN_TOP_PARTS for part in rel_obj.parts):
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止访问内部目录：{rel_path}", 403)
+    if any(
+        part in FORBIDDEN_TOP_PARTS or (part.startswith(".") and part not in (".", ""))
+        for part in rel_obj.parts
+    ):
+        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止访问内部或隐藏路径：{rel_path}", 403)
 
     root_resolved = root.resolve()
     target = (root_resolved / rel_obj).resolve()
     if target != root_resolved and not target.is_relative_to(root_resolved):
         raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"路径越界：{rel_path}", 403)
     rel_resolved = target.relative_to(root_resolved)
-    if any(part in FORBIDDEN_TOP_PARTS for part in rel_resolved.parts):
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"符号链接指向禁止目录：{rel_path}", 403)
+    if any(
+        part in FORBIDDEN_TOP_PARTS or (part.startswith(".") and part not in (".", ""))
+        for part in rel_resolved.parts
+    ):
+        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"符号链接指向禁止路径：{rel_path}", 403)
     return target
 
 
@@ -198,7 +204,10 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
         rel_in_proj = str(exp.get("path") or "").strip()
         if not rel_in_proj:
             continue
-        p = proj_dir / rel_in_proj
+        try:
+            p = safe_resolve(proj_dir, rel_in_proj)
+        except WorkbenchError:
+            continue
         if p.is_file():
             repo_rel = _rel_posix(root, p)
             st = p.stat()
@@ -340,6 +349,41 @@ def _find_script_path(proj_dir: Path) -> tuple[Path, str]:
     return inp, ""
 
 
+def resolve_project_audio(root: Path, proj_dir: Path, cfg: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """按优先级解析项目配音：真实上传 voice.* > project.audio.voice > 占位 voice-tts.*。"""
+    inputs_dir = proj_dir / "inputs"
+    candidates: list[tuple[Path, str]] = []
+    if inputs_dir.is_dir():
+        all_voices = [
+            p for p in sorted(inputs_dir.glob("voice*"))
+            if p.is_file() and p.suffix.lower() in ALLOWED_AUDIO_EXTS
+        ]
+        for p in all_voices:
+            if not p.stem.startswith("voice-tts"):
+                candidates.append((p, "uploaded"))
+        audio_cfg = (cfg or {}).get("audio") or {}
+        if isinstance(audio_cfg.get("voice"), str) and audio_cfg["voice"].strip():
+            try:
+                vp = safe_resolve(proj_dir, audio_cfg["voice"].strip())
+                if vp.is_file() and vp.suffix.lower() in ALLOWED_AUDIO_EXTS:
+                    src_kind = "tts-preview" if vp.stem.startswith("voice-tts") else "uploaded"
+                    candidates.append((vp, src_kind))
+            except WorkbenchError:
+                pass
+        for p in all_voices:
+            if p.stem.startswith("voice-tts"):
+                candidates.append((p, "tts-preview"))
+    for cand, src_kind in candidates:
+        return {
+            "path": _rel_posix(root, cand),
+            "url": f"/files/{_rel_posix(root, cand)}",
+            "name": cand.name,
+            "sizeBytes": cand.stat().st_size,
+            "source": src_kind,
+        }
+    return None
+
+
 def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
     pid = validate_ident(project_id, "projectId")
     proj_dir = safe_resolve(root, f"projects/{pid}")
@@ -372,16 +416,7 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
 
     run_summary = benchmark_s4.summarize_project_runs(proj_dir)
 
-    audio_info = None
-    for cand in sorted((proj_dir / "inputs").glob("voice*")) if (proj_dir / "inputs").is_dir() else []:
-        if cand.is_file() and cand.suffix.lower() in ALLOWED_AUDIO_EXTS:
-            audio_info = {
-                "path": _rel_posix(root, cand),
-                "url": f"/files/{_rel_posix(root, cand)}",
-                "name": cand.name,
-                "sizeBytes": cand.stat().st_size,
-            }
-            break
+    audio_info = resolve_project_audio(root, proj_dir, cfg)
 
     html_rel = f"projects/{pid}/output_video.html"
     comp_rel = f"projects/{pid}/composition/index.html"
@@ -429,10 +464,16 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     if engine not in ("hyperframes", "html-director"):
         raise WorkbenchError("INVALID_ENGINE", f"不支持的渲染引擎：{engine}", 400)
     timing_driver = str(payload.get("timingDriver") or "speech")
-    width = int(payload.get("width") or 1080)
-    height = int(payload.get("height") or 1920)
-    fps = int(payload.get("fps") or 30)
-    audio = str(payload.get("audio") or "required")
+    try:
+        width = int(payload.get("width") or 1080)
+        height = int(payload.get("height") or 1920)
+        fps = int(payload.get("fps") or 30)
+    except (TypeError, ValueError) as exc:
+        raise WorkbenchError("INVALID_PARAM", f"画幅或帧率参数须为整数：{exc}", 400) from exc
+    default_audio = "required" if timing_driver == "speech" else "none"
+    audio = str(payload.get("audioPolicy") or payload.get("audio") or default_audio).strip()
+    if audio not in ("required", "optional", "none"):
+        raise WorkbenchError("INVALID_PARAM", f"不支持的音频策略：{audio!r}", 400)
     direct = bool(payload.get("directMode") or False)
     style_ref = str(payload.get("styleRef") or "").strip() or None
     tokens_rel = _resolve_style_tokens_rel(root, style_ref)
@@ -454,6 +495,28 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     )
     if res.issues:
         raise WorkbenchError("INIT_FAILED", res.issues[0]["message"], 409, res.issues)
+
+    # 若选择无预设风格且走 hyperframes 引擎，自动初始化项目本地可编辑 style/tokens.json 以免装配/检查断链
+    if not tokens_rel and engine == "hyperframes" and not (proj_dir / "style" / "tokens.json").is_file():
+        fallback_tok = next(
+            (p for p in (
+                *sorted(root.glob("styles/*/versions/*/tokens.json")),
+                *sorted(root.glob("styles/*/candidates/*/tokens.json")),
+            ) if p.is_file()),
+            None,
+        )
+        if fallback_tok is not None:
+            tok_data = _read_json_safe(fallback_tok)
+            if isinstance(tok_data, dict):
+                tok_data["id"] = f"{pid}-STYLE"
+                tok_data["version"] = "0.1.0"
+                tok_data["status"] = "draft"
+                tok_data["rules"] = {**(tok_data.get("rules") or {}), "locked": False}
+                tok_data["canvas"] = {**(tok_data.get("canvas") or {}), "width": width, "height": height, "fps": fps}
+                (proj_dir / "style").mkdir(parents=True, exist_ok=True)
+                (proj_dir / "style" / "tokens.json").write_text(
+                    json.dumps(tok_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
 
     script_text = str(payload.get("script") or "")
     if script_text.strip():
@@ -541,6 +604,18 @@ def validate_storyboard_payload(root: Path, storyboard: Any) -> list[str]:
         else:
             seen_scenes.add(sid)
 
+        sc_recipe_ref = sc.get("recipeRef")
+        if sc_recipe_ref:
+            rid = _strip_recipe_version(str(sc_recipe_ref))
+            manifest = _read_json_safe(root / "scenes" / rid / "manifest.json")
+            if not manifest:
+                errors.append(f"{sid}: 未找到配方 {sc_recipe_ref}")
+            elif "params" in sc:
+                schema = manifest.get("paramsSchema") or {}
+                errors.extend(
+                    _recipe.validate_params(sc.get("params"), schema, prefix=f"{sid}.params")
+                )
+
         shots = sc.get("shots")
         if not isinstance(shots, list) or not shots:
             errors.append(f"scenes[{si}] ({sid}) 至少需要 1 个 shot")
@@ -571,12 +646,12 @@ def validate_storyboard_payload(root: Path, storyboard: Any) -> list[str]:
                     errors.append(f"{sh_id}: startFrame ({sf}) 与前序镜头结束帧 ({prev_end}) 重叠或倒序")
                 prev_end = max(prev_end, ef)
 
-            recipe_ref = sh.get("recipeRef") or sc.get("recipeRef")
-            if recipe_ref:
-                rid = _strip_recipe_version(str(recipe_ref))
+            sh_recipe_ref = sh.get("recipeRef")
+            if sh_recipe_ref:
+                rid = _strip_recipe_version(str(sh_recipe_ref))
                 manifest = _read_json_safe(root / "scenes" / rid / "manifest.json")
                 if not manifest:
-                    errors.append(f"{sh_id}: 未找到配方 {recipe_ref}")
+                    errors.append(f"{sh_id}: 未找到配方 {sh_recipe_ref}")
                 elif "params" in sh:
                     schema = manifest.get("paramsSchema") or {}
                     errors.extend(
@@ -645,45 +720,49 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
         raise WorkbenchError("EMPTY_COMMENT", "批注内容不能为空", 400)
 
     proj_dir = _feedback_proj_dir(root, project_id)
-    items = workbench_feedback.load(proj_dir)
-    max_num = 0
-    for it in items:
-        m = re.match(r"FB-(\d+)", str(it.get("id") or ""))
-        if m:
-            max_num = max(max_num, int(m.group(1)))
+    with workbench_feedback.project_lock(proj_dir):
+        items = workbench_feedback.load(proj_dir)
+        max_num = 0
+        for it in items:
+            m = re.match(r"FB-(\d+)", str(it.get("id") or ""))
+            if m:
+                max_num = max(max_num, int(m.group(1)))
 
-    time_sec = round(max(0.0, float(payload.get("timeSec") or 0.0)), 3)
-    fps = int(payload.get("fps") or 30)
-    frame = int(payload.get("frame") if payload.get("frame") is not None else round(time_sec * fps))
+        try:
+            time_sec = round(max(0.0, float(payload.get("timeSec") or 0.0)), 3)
+            fps = int(payload.get("fps") or 30)
+            frame = int(payload.get("frame") if payload.get("frame") is not None else round(time_sec * fps))
+        except (TypeError, ValueError) as exc:
+            raise WorkbenchError("INVALID_PARAM", f"时间或帧号参数非法：{exc}", 400) from exc
 
-    attr = str(payload.get("attribution") or "local-project").strip()
-    if attr not in promote.ATTRIBUTION_CATEGORIES:
-        attr = "local-project"
+        attr = str(payload.get("attribution") or "local-project").strip()
+        if attr not in promote.ATTRIBUTION_CATEGORIES:
+            attr = "local-project"
 
-    scene_id = str(payload.get("sceneId") or "").strip() or None
-    shot_id = str(payload.get("shotId") or "").strip() or None
-    if not scene_id:  # 「自动」：按分镜帧区间推断，给 Agent 更准的上下文
-        scene_id, shot_id = _locate_shot(proj_dir, frame)
+        scene_id = str(payload.get("sceneId") or "").strip() or None
+        shot_id = str(payload.get("shotId") or "").strip() or None
+        if not scene_id:  # 「自动」：按分镜帧区间推断，给 Agent 更准的上下文
+            scene_id, shot_id = _locate_shot(proj_dir, frame)
 
-    now = datetime.now().isoformat(timespec="seconds")
-    entry = {
-        "id": f"FB-{max_num + 1:03d}",
-        "createdAt": now,
-        "timeSec": time_sec,
-        "frame": frame,
-        "sceneId": scene_id,
-        "shotId": shot_id,
-        "category": str(payload.get("category") or "质感"),
-        "attribution": attr,
-        "severity": "must" if payload.get("severity") == "must" else "suggest",
-        "comment": comment,
-        "status": "open",
-        "exportVersion": str(payload.get("exportVersion") or "").strip() or None,
-        "history": [{"at": now, "by": "user", "from": None, "to": "open"}],
-    }
-    items.append(entry)
-    workbench_feedback.save(proj_dir, items)
-    items = workbench_feedback.load(proj_dir)
+        now = datetime.now().isoformat(timespec="seconds")
+        entry = {
+            "id": f"FB-{max_num + 1:03d}",
+            "createdAt": now,
+            "timeSec": time_sec,
+            "frame": frame,
+            "sceneId": scene_id,
+            "shotId": shot_id,
+            "category": str(payload.get("category") or "质感"),
+            "attribution": attr,
+            "severity": "must" if payload.get("severity") == "must" else "suggest",
+            "comment": comment,
+            "status": "open",
+            "exportVersion": str(payload.get("exportVersion") or "").strip() or None,
+            "history": [{"at": now, "by": "user", "from": None, "to": "open"}],
+        }
+        items.append(entry)
+        workbench_feedback.save(proj_dir, items)
+        items = workbench_feedback.load(proj_dir)
     return {"item": entry, "items": items, "agentPrompt": build_agent_prompt(project_id, items)}
 
 
@@ -692,36 +771,38 @@ def update_feedback(root: Path, project_id: str, fb_id: str, patch: dict[str, An
     if not isinstance(patch, dict):
         raise WorkbenchError("INVALID_PAYLOAD", "修改内容须为 JSON 对象", 400)
     proj_dir = _feedback_proj_dir(root, project_id)
-    items = workbench_feedback.load(proj_dir)
-    try:
-        found = workbench_feedback.find(items, fb_id)
-        if found["status"] == "in_progress" and any(k in patch for k in ("status", "comment", "severity")):
-            raise workbench_feedback.FeedbackError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，任务结束后再操作", 409)
-        if "status" in patch and patch["status"]:
-            workbench_feedback.transition(found, str(patch["status"]), by="user", note=patch.get("note"))
-    except workbench_feedback.FeedbackError as exc:
-        raise _fb_error(exc) from exc
-    if "comment" in patch and str(patch["comment"]).strip():
-        found["comment"] = str(patch["comment"]).strip()
-    if "severity" in patch and patch["severity"] in ("must", "suggest"):
-        found["severity"] = patch["severity"]
-    found["updatedAt"] = datetime.now().isoformat(timespec="seconds")
-    workbench_feedback.save(proj_dir, items)
-    items = workbench_feedback.load(proj_dir)
+    with workbench_feedback.project_lock(proj_dir):
+        items = workbench_feedback.load(proj_dir)
+        try:
+            found = workbench_feedback.find(items, fb_id)
+            if found["status"] == "in_progress" and any(k in patch for k in ("status", "comment", "severity")):
+                raise workbench_feedback.FeedbackError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，任务结束后再操作", 409)
+            if "status" in patch and patch["status"]:
+                workbench_feedback.transition(found, str(patch["status"]), by="user", note=patch.get("note"))
+        except workbench_feedback.FeedbackError as exc:
+            raise _fb_error(exc) from exc
+        if "comment" in patch and str(patch["comment"]).strip():
+            found["comment"] = str(patch["comment"]).strip()
+        if "severity" in patch and patch["severity"] in ("must", "suggest"):
+            found["severity"] = patch["severity"]
+        found["updatedAt"] = datetime.now().isoformat(timespec="seconds")
+        workbench_feedback.save(proj_dir, items)
+        items = workbench_feedback.load(proj_dir)
     return {"item": found, "items": items, "agentPrompt": build_agent_prompt(project_id, items)}
 
 
 def delete_feedback(root: Path, project_id: str, fb_id: str) -> dict[str, Any]:
     proj_dir = _feedback_proj_dir(root, project_id)
-    items = workbench_feedback.load(proj_dir)
-    try:
-        target = workbench_feedback.find(items, fb_id)
-    except workbench_feedback.FeedbackError as exc:
-        raise _fb_error(exc) from exc
-    if target["status"] == "in_progress":
-        raise WorkbenchError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，不能删除", 409)
-    new_items = [it for it in items if it.get("id") != fb_id]
-    workbench_feedback.save(proj_dir, new_items)
+    with workbench_feedback.project_lock(proj_dir):
+        items = workbench_feedback.load(proj_dir)
+        try:
+            target = workbench_feedback.find(items, fb_id)
+        except workbench_feedback.FeedbackError as exc:
+            raise _fb_error(exc) from exc
+        if target["status"] == "in_progress":
+            raise WorkbenchError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，不能删除", 409)
+        new_items = [it for it in items if it.get("id") != fb_id]
+        workbench_feedback.save(proj_dir, new_items)
     return {"items": new_items, "agentPrompt": build_agent_prompt(project_id, new_items)}
 
 
@@ -911,8 +992,49 @@ def upload_project_audio(
         "path": rel,
         "url": f"/files/{rel}",
         "name": dst.name,
+        "source": "uploaded",
         "meta": meta,
     }
+
+
+def approve_project(root: Path, project_id: str, *, approved_by: str = "user", note: str = "") -> dict[str, Any]:
+    """经项目状态机门禁校验后，在工作台正式签收批准成片。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    pj_path = proj_dir / "project.json"
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    pj = _read_json_safe(pj_path)
+    if not isinstance(pj, dict):
+        raise WorkbenchError("UNSUPPORTED_PROJECT", "该项目没有 project.json，暂不支持工作台签收", 400)
+    if pj.get("status") == "approved":
+        return {"ok": True, "project": pj, "alreadyApproved": True}
+    if pj.get("status") != "awaiting_review":
+        raise WorkbenchError("APPROVE_INVALID_STATUS", f"当前状态为 {pj.get('status')}，须进入 awaiting_review 后才可批准", 409)
+
+    who = str(approved_by or "user").strip() or "user"
+    exports = pj.get("exports") or []
+    latest_ver = (exports[-1] or {}).get("version") if exports else None
+    backup_approval = pj.get("approval")
+    pj["approval"] = {
+        "approvedBy": who,
+        "approvedAt": datetime.now().isoformat(timespec="seconds"),
+        "version": latest_ver,
+        **({"note": note.strip()} if note and note.strip() else {}),
+    }
+    pj_path.write_text(json.dumps(pj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    adv = project_state.advance(proj_dir, "approved", note=note.strip() or f"工作台人工批准 {latest_ver or ''}".strip())
+    if adv.issues:
+        pj_cur = _read_json_safe(pj_path) or pj
+        if backup_approval is None:
+            pj_cur.pop("approval", None)
+        else:
+            pj_cur["approval"] = backup_approval
+        pj_path.write_text(json.dumps(pj_cur, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        raise WorkbenchError("APPROVE_GATE_FAILED", adv.issues[0]["message"], 409, adv.issues)
+
+    return {"ok": True, "project": _read_json_safe(pj_path), "detail": get_project_detail(root, pid)}
 
 
 def create_style_candidate(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
@@ -1306,6 +1428,15 @@ class JobManager:
             sp, _ = _find_script_path(proj_dir)
             if not sp.is_file():
                 raise WorkbenchError("SCRIPT_MISSING", "请先保存项目脚本再生成占位配音", 400)
+            voice = str(params.get("voice") or "Tingting").strip()
+            if not voice or voice.startswith("-") or not re.fullmatch(r"[A-Za-z0-9\u4e00-\u9fff _.-]{1,64}", voice):
+                raise WorkbenchError("INVALID_PARAM", f"非法音色参数：{voice!r}", 400)
+            try:
+                rate = int(params.get("rate") or 265)
+            except (TypeError, ValueError) as exc:
+                raise WorkbenchError("INVALID_PARAM", "语速 rate 须为整数", 400) from exc
+            if not 80 <= rate <= 500:
+                raise WorkbenchError("INVALID_PARAM", "语速 rate 须在 80–500 之间", 400)
             out_wav = proj_dir / "inputs" / "voice-tts.wav"
             return [
                 py,
@@ -1315,9 +1446,9 @@ class JobManager:
                 "--out",
                 str(out_wav),
                 "--voice",
-                str(params.get("voice") or "Tingting"),
+                voice,
                 "--rate",
-                str(int(params.get("rate") or 265)),
+                str(rate),
                 "--project",
                 str(proj_dir),
             ]
@@ -1326,14 +1457,14 @@ class JobManager:
             sp, _ = _find_script_path(proj_dir)
             if not sp.is_file():
                 raise WorkbenchError("SCRIPT_MISSING", "缺少脚本文件，无法对齐", 400)
-            audio_cand = None
-            for p in sorted((proj_dir / "inputs").glob("voice*")) if (proj_dir / "inputs").is_dir() else []:
-                if p.is_file() and p.suffix.lower() in ALLOWED_AUDIO_EXTS:
-                    audio_cand = p
-                    break
-            if not audio_cand:
-                raise WorkbenchError("AUDIO_MISSING", "inputs/ 下无配音文件，请先上传真实音频或生成占位配音", 400)
             pj = _read_json_safe(proj_dir / "project.json") or {}
+            audio_info = resolve_project_audio(self.root, proj_dir, pj)
+            if not audio_info:
+                raise WorkbenchError("AUDIO_MISSING", "inputs/ 下无配音文件，请先上传真实音频或生成占位配音", 400)
+            audio_cand = self.root / audio_info["path"]
+            engine = str(params.get("engine") or "funasr").strip()
+            if engine not in ("funasr", "whisperx", "hf-transcribe"):
+                raise WorkbenchError("INVALID_PARAM", f"不支持的对齐引擎：{engine!r}", 400)
             fps = int((pj.get("delivery") or {}).get("fps") or 30)
             return [
                 py,
@@ -1345,7 +1476,7 @@ class JobManager:
                 "--fps",
                 str(fps),
                 "--engine",
-                str(params.get("engine") or "funasr"),
+                engine,
                 "--out",
                 str(proj_dir / "plan" / "audio-timestamps.json"),
                 "--project",
@@ -1371,7 +1502,11 @@ class JobManager:
                 str(proj_dir / "compare"),
             ]
             if params.get("blind"):
-                cmd.extend(["--blind", "--seed", str(int(params.get("seed") or 42))])
+                try:
+                    seed = int(params.get("seed") or 42)
+                except (TypeError, ValueError) as exc:
+                    raise WorkbenchError("INVALID_PARAM", "seed 须为整数", 400) from exc
+                cmd.extend(["--blind", "--seed", str(seed)])
             return cmd
 
         raise WorkbenchError("ACTION_FORBIDDEN", f"未知动作：{action}", 400)
@@ -1390,8 +1525,10 @@ class JobManager:
         fps = int(deliv.get("fps") or 30)
 
         sb = _read_json_safe(proj_dir / "plan" / "storyboard.json") or {}
-        scene_id = str(params.get("sceneId") or "")
-        shot_id = str(params.get("shotId") or "")
+        scene_id_raw = str(params.get("sceneId") or "").strip()
+        shot_id_raw = str(params.get("shotId") or "").strip()
+        scene_id = validate_ident(scene_id_raw, "sceneId") if scene_id_raw else ""
+        shot_id = validate_ident(shot_id_raw, "shotId") if shot_id_raw else ""
         target_scene = None
         target_shot = None
         for sc in sb.get("scenes") or []:
@@ -1409,9 +1546,9 @@ class JobManager:
 
         sf = int(target_shot.get("startFrame", 0)) if target_shot else 0
         ef = int(target_shot.get("endFrameExclusive", fps * 3)) if target_shot else fps * 9
-        recipe_ref = (target_shot or {}).get("recipeRef") or (target_scene or {}).get("recipeRef")
+        recipe_ref = (target_scene or {}).get("recipeRef") or (target_shot or {}).get("recipeRef")
         out_name = f"draft-{scene_id or 'SC'}-{shot_id or 'S00'}.png"
-        out_png = proj_dir / "previews" / out_name
+        out_png = safe_resolve(proj_dir / "previews", out_name)
         out_png.parent.mkdir(parents=True, exist_ok=True)
         exporter = self.root / "tools" / "export_html_video.mjs"
 
@@ -1430,17 +1567,25 @@ class JobManager:
                 (comp / "compositions").mkdir(parents=True)
                 (comp / "assets/vendor").mkdir(parents=True)
                 tok_rel = pj.get("tokensPath")
-                tok_path = (self.root / tok_rel) if tok_rel and (self.root / tok_rel).is_file() else (self.root / "styles/STYLE-002/versions/1.0.0/tokens.json")
+                tok_candidates = [
+                    proj_dir / "style" / "tokens.json",
+                    (self.root / tok_rel) if tok_rel else None,
+                    *sorted(self.root.glob("styles/*/versions/*/tokens.json")),
+                    *sorted(self.root.glob("styles/*/candidates/*/tokens.json")),
+                ]
+                tok_path = next((p for p in tok_candidates if isinstance(p, Path) and p.is_file()), None)
+                if not tok_path:
+                    raise WorkbenchError("TOKENS_MISSING", "未找到可用的风格 tokens.json", 500)
                 compile_tokens.build(tok_path, comp)
-                gsap_src = self.root / "projects/PROJECT-S0-SMOKE/composition/assets/vendor/gsap-3.15.0.min.js"
-                if not gsap_src.is_file():
+                gsap_src = assemble._find_gsap_js(self.root)
+                if not gsap_src or not gsap_src.is_file():
                     raise WorkbenchError("GSAP_MISSING", "缺少本地 gsap 依赖文件", 500)
                 shutil_path = comp / "assets/vendor/gsap-3.15.0.min.js"
                 shutil_path.write_bytes(gsap_src.read_bytes())
 
                 dur_frames = max(30, ef - sf)
                 dur_sec = f"{dur_frames / fps:.2f}"
-                shot_params = (target_shot or {}).get("params") or {}
+                shot_params = (target_scene or {}).get("params") or (target_shot or {}).get("params") or {}
                 (comp / "timing.js").write_text(
                     f"window.TIMING = {json.dumps({'fps': fps, 'totalFrames': dur_frames, 'cues': {}, 'shots': {shot_id or 'S001': [0, dur_frames]}}, ensure_ascii=False)};\n",
                     encoding="utf-8",

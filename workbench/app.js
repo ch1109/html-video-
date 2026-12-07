@@ -128,12 +128,19 @@ function updateTopbar() {
     topbarTitle.textContent = "分镜与配方编排";
     topbarCrumb.textContent = pid ? `projects/${pid}/plan/storyboard.json` : "未选择项目";
     topbarActions.innerHTML = `
+      <button class="btn btn-ghost btn-sm" id="tb-plan">编译时间轴 (plan)</button>
       <button class="btn btn-ghost btn-sm" id="tb-asm">配方装配 (assemble)</button>
       <button class="btn btn-ghost btn-sm" id="tb-chk">检查 (check)</button>
+      <button class="btn btn-ghost btn-sm" id="tb-revise">进入修订 (revise)</button>
       <button class="btn btn-primary btn-sm" id="tb-rnd">导出成片 (render)</button>
     `;
+    document.getElementById("tb-plan").addEventListener("click", () => pid && jobs.trigger("plan", pid));
     document.getElementById("tb-asm").addEventListener("click", () => pid && jobs.trigger("assemble", pid));
     document.getElementById("tb-chk").addEventListener("click", () => pid && jobs.trigger("check", pid));
+    document.getElementById("tb-revise").addEventListener("click", () => {
+      if (!pid) return;
+      jobs.trigger("revise", pid, { kind: "scene_text", reason: "工作台手动修改分镜后触发局部修订" });
+    });
     document.getElementById("tb-rnd").addEventListener("click", () => pid && jobs.trigger("render", pid));
   } else if (state.route === "assets") {
     topbarTitle.textContent = "资产与基因库";

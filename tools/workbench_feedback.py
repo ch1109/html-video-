@@ -14,9 +14,27 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
+
+_LOCKS_GUARD = threading.Lock()
+_PROJECT_LOCKS: dict[Path, threading.RLock] = {}
+
+
+@contextmanager
+def project_lock(proj_dir: Path) -> Iterator[None]:
+    """按项目目录维度提供可重入互斥锁，防止并发修订 TOCTOU 与批注覆写丢失。"""
+    key = proj_dir.resolve()
+    with _LOCKS_GUARD:
+        lock = _PROJECT_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _PROJECT_LOCKS[key] = lock
+    with lock:
+        yield
 
 STATUSES = ("open", "in_progress", "fixed", "verified", "reopened", "ignored")
 LEGACY_STATUS = {"resolved": "verified"}
@@ -51,10 +69,11 @@ def normalize(item: dict[str, Any]) -> dict[str, Any]:
 
 def load(proj_dir: Path) -> list[dict[str, Any]]:
     p = feedback_path(proj_dir)
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        data = None
+    with project_lock(proj_dir):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            data = None
     if isinstance(data, dict) and isinstance(data.get("items"), list):
         items = data["items"]
     elif isinstance(data, list):
@@ -68,10 +87,11 @@ def load(proj_dir: Path) -> list[dict[str, Any]]:
 
 def save(proj_dir: Path, items: list[dict[str, Any]]) -> None:
     p = feedback_path(proj_dir)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps({"items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, p)
+    with project_lock(proj_dir):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps({"items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp, p)
 
 
 def find(items: list[dict[str, Any]], fb_id: str) -> dict[str, Any]:

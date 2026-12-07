@@ -301,12 +301,20 @@ export async function openNewProjectModal(ctx) {
         </div>
       </div>
 
-      <div class="form-grid-2">
+      <div class="form-grid-3">
         <div class="field">
           <label class="field-label">绑定风格规范</label>
           <select class="select" name="styleRef">
-            <option value="">不预设（独立定制 STYLE_PACK）</option>
+            <option value="">不预设（自动生成本地可编辑风格）</option>
             ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.ref)} (${s.locked ? "L5 已批准" : "候选"})</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">音频交付策略</label>
+          <select class="select" name="audioPolicy">
+            <option value="required" selected>必需（口播/混音）</option>
+            <option value="optional">可选</option>
+            <option value="none">无音频（纯视觉）</option>
           </select>
         </div>
         <div class="field">
@@ -337,6 +345,9 @@ export async function openNewProjectModal(ctx) {
   const form = document.getElementById("new-proj-form");
   const errBox = document.getElementById("new-proj-err");
   document.getElementById("np-cancel").addEventListener("click", () => ctx.closeModal());
+  form.elements.timingDriver.addEventListener("change", (e) => {
+    form.elements.audioPolicy.value = e.target.value === "speech" ? "required" : (e.target.value === "silent" || e.target.value === "visual" ? "none" : "optional");
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -352,6 +363,7 @@ export async function openNewProjectModal(ctx) {
         fps: Number(fd.get("fps") || 30),
         engine: String(fd.get("engine")),
         timingDriver: String(fd.get("timingDriver")),
+        audioPolicy: String(fd.get("audioPolicy") || "required"),
         styleRef: String(fd.get("styleRef") || ""),
         script: String(fd.get("script") || ""),
         createStarterStoryboard: form.elements.starter.checked,
