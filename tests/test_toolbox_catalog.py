@@ -23,3 +23,12 @@ def test_catalog_structure():
             assert (ROOT / target).exists(), f"{i['id']} 接入点不存在：{target}"
         if i.get("evaluation"):
             assert (ROOT / i["evaluation"]).is_file(), f"{i['id']} 评估单不存在"
+
+
+def test_toolbox_md_in_sync():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("toolbox_md", ROOT / "scripts" / "toolbox_md.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    cat = json.loads(CAT.read_text(encoding="utf-8"))
+    assert (ROOT / "system/toolbox/TOOLBOX.md").read_text(encoding="utf-8") == mod.render(cat), "TOOLBOX.md 与 catalog.json 不同步，运行 scripts/toolbox_md.py"
