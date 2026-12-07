@@ -29,6 +29,28 @@ VALID_DISPLAY_MODES = {"talk", "talk-text", "talk-media", "broll", "evidence", "
 VALID_AUDIO_POLICIES = {"mute", "keep", "mix"}
 
 
+
+AUDIO_EXTS = (".wav", ".mp3", ".m4a", ".aac", ".aiff")
+
+
+def project_audio_candidates(proj_p: Path, proj: dict, *extra_mix: Path) -> list[Path]:
+    """音轨候选（按优先级）：project.json 显式 audio.mix/voice → 引擎内 mix（extra_mix）→ assets/audio/mix.wav
+    → 真实上传 inputs/voice.* → 占位 inputs/voice-tts.*。调用方取第一个存在的文件。"""
+    cands: list[Path] = []
+    proj_audio = proj.get("audio") or {}
+    for k in ("mix", "voice"):
+        rel_a = proj_audio.get(k)
+        if isinstance(rel_a, str) and rel_a.strip():
+            cands.append(proj_p / rel_a.strip())
+    cands.extend(extra_mix)
+    cands.append(proj_p / "assets" / "audio" / "mix.wav")
+    inputs_dir = proj_p / "inputs"
+    if inputs_dir.is_dir():
+        cands.extend(p for p in sorted(inputs_dir.glob("voice*"))
+                     if p.is_file() and not p.stem.startswith("voice-tts") and p.suffix.lower() in AUDIO_EXTS)
+        cands.extend(p for p in sorted(inputs_dir.glob("voice-tts*")) if p.is_file() and p.suffix.lower() in AUDIO_EXTS)
+    return cands
+
 def _find_gsap_js(root_p: Path) -> Path | None:
     """定位本地可用的离线 GSAP 运行时脚本。"""
     for cand in (
@@ -483,28 +505,7 @@ def assemble_project(
             next_track += 1
 
     # 检测音轨（优先 project.json 显式配置与 mix.wav，其次真实上传 voice.*，最后才回退占位 voice-tts.*）
-    audio_candidates: list[Path] = []
-    proj_audio = proj.get("audio") or {}
-    for k in ("mix", "voice"):
-        rel_a = proj_audio.get(k)
-        if isinstance(rel_a, str) and rel_a.strip():
-            audio_candidates.append(proj_p / rel_a.strip())
-    audio_candidates.extend([
-        comp / "assets" / "mix.wav",
-        proj_p / "assets" / "audio" / "mix.wav",
-    ])
-    inputs_dir = proj_p / "inputs"
-    if inputs_dir.is_dir():
-        real_voices = [
-            p for p in sorted(inputs_dir.glob("voice*"))
-            if p.is_file() and not p.stem.startswith("voice-tts") and p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".aiff")
-        ]
-        tts_voices = [
-            p for p in sorted(inputs_dir.glob("voice-tts*"))
-            if p.is_file() and p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".aiff")
-        ]
-        audio_candidates.extend(real_voices)
-        audio_candidates.extend(tts_voices)
+    audio_candidates = project_audio_candidates(proj_p, proj, comp / "assets" / "mix.wav")
 
     audio_tag = ""
     for acand in audio_candidates:

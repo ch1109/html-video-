@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from tools.engines import html_director, hyperframes
+from tools.engines import html_director, hyperframes, remotion
 from tools.engines.base import EngineSpec
 
 DEFAULT = "hyperframes"
-_ENGINES: dict[str, EngineSpec] = {s.id: s for s in (hyperframes.SPEC, html_director.SPEC)}
+_ENGINES: dict[str, EngineSpec] = {s.id: s for s in (hyperframes.SPEC, html_director.SPEC, remotion.SPEC)}
 
 
 class UnknownEngine(ValueError):

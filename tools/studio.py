@@ -161,6 +161,11 @@ def init_project(
 
     pj_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     res.artifacts.append("project.json")
+    spec = engine_registry.get(engine)
+    if spec.scaffold:
+        sres = spec.scaffold(p, cfg, ROOT)
+        res.issues.extend(sres.issues)
+        res.artifacts.extend(str(Path(a).relative_to(p)) if Path(a).is_relative_to(p) else a for a in sres.artifacts)
     res.metrics.update(projectId=p.name, engine=engine, timingDriver=timing_driver, directMode=direct)
     res.nextAction = "准备输入与 plan/storyboard.json 后执行 studio.py plan"
     return res
@@ -242,7 +247,7 @@ def plan_project(project: str | Path, *, rebase: bool = False, force: bool = Fal
         res.nextAction = et_res.nextAction
         return res
 
-    _cache.record_step(p, "emit_timing", h, [p / "composition/timing.js"])
+    _cache.record_step(p, "emit_timing", h, [p / engine_registry.for_project(proj).timing_file])
     adv = ps.advance(p, "planned")
     res.issues.extend(adv.issues)
     res.metrics.update(cacheHit=False, step="emit_timing")
@@ -252,7 +257,11 @@ def plan_project(project: str | Path, *, rebase: bool = False, force: bool = Fal
 
 def assemble_cmd(project: str | Path, *, root: str | Path = ROOT, direct: bool = False) -> Result:
     p = Path(project)
-    ares = assemble_tool.assemble_project(p, root=root, direct=direct)
+    spec = engine_registry.for_project(_read_proj(p))
+    if spec.assemble:
+        ares = spec.assemble(p, Path(root))
+    else:
+        ares = assemble_tool.assemble_project(p, root=root, direct=direct)
     if any(i["severity"] == "blocking" for i in ares.issues):
         return ares
     adv = ps.advance(p, "implemented")

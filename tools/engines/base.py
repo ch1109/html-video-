@@ -29,6 +29,14 @@ class EngineSpec:
     # recipes：分镜可绑定 scenes/ 配方；assemble：需要 studio.py assemble 装配工程
     supports: dict[str, bool] = field(default_factory=dict)
     studio_label: str | None = None
+    # emit_timing 的输出位置（.js → window.TIMING；.ts → export const TIMING）
+    timing_file: str = "composition/timing.js"
+    # studio.py init 时生成引擎骨架（可选）：scaffold(p, proj, root) -> Result
+    scaffold: "Callable[[Path, dict, Path], Result] | None" = None
+    # studio.py assemble 的引擎实现（可选；为 None 时走 tools/assemble.py 的配方装配）
+    assemble: "Callable[[Path, Path], Result] | None" = None
+    # 工作台「打开 Studio」：studio(p, port) -> (argv 子命令, cwd)；None 表示不提供
+    studio: "Callable[[Path, int], tuple[list[str], Path]] | None" = None
     # 给 Agent 的引擎说明（可编辑目录、禁止手改的生成物等），按需拼进提示词
     agent_brief: str = ""
 

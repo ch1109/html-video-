@@ -24,6 +24,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools._project import tokens_path  # noqa: E402
 from tools._contract import Result  # noqa: E402
+from tools.engines import registry as engine_registry  # noqa: E402
 
 BREAKS = set("，。！？；：,.!?;:")
 HEADER = "/* 自动生成：tools/emit_timing.py ← plan/storyboard.json + plan/audio-timestamps.json。禁止手改。 */\n"
@@ -412,7 +413,8 @@ def emit(project: str | Path) -> Result:
     if any(i["severity"] == "blocking" for i in res.issues):
         res.nextAction = "按时间戳修正 storyboard 帧区间/cue 后重试" if driver == "speech" else "修正非口播 storyboard 整数帧区间或 cue 后重试"
         return res
-    out = project / "composition" / "timing.js"
+    spec = engine_registry.for_project(pj)
+    out = project / spec.timing_file
     out.parent.mkdir(parents=True, exist_ok=True)
     tp = tokens_path(project)
     max_chars = None
@@ -436,12 +438,16 @@ def emit(project: str | Path) -> Result:
     if any(i["severity"] == "blocking" for i in res.issues):
         res.nextAction = "修正字幕/工程时长后重试"
         return res
-    out.write_text(HEADER + "window.TIMING = Object.freeze(" +
-                   json.dumps(timing, ensure_ascii=False, indent=2) + ");\n", encoding="utf-8")
+    if out.suffix == ".ts":
+        out.write_text(HEADER + "export const TIMING = " + json.dumps(timing, ensure_ascii=False, indent=2) + " as const;\n",
+                       encoding="utf-8")
+    else:
+        out.write_text(HEADER + "window.TIMING = Object.freeze(" +
+                       json.dumps(timing, ensure_ascii=False, indent=2) + ");\n", encoding="utf-8")
     res.artifacts.append(str(out))
     motion = build_motion(sb)
-    mpath = project / "composition" / "index.motion.json"
-    if motion["assertions"]:
+    mpath = out.parent / "index.motion.json"
+    if motion["assertions"] and out.suffix != ".ts":
         mpath.write_text(json.dumps(motion, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         res.artifacts.append(str(mpath))
     res.nextAction = "composition 中以 TIMING.cues / TIMING.shots 帧值 ÷ fps 安排时间轴"

@@ -377,6 +377,154 @@ def lint(t: dict, composition: str | Path) -> Result:
     return res
 
 
+# ---------- Remotion（S7）：tokens.ts / fonts.ts 与 TSX lint ----------
+TS_HEADER = "/* 自动生成：tools/compile_tokens.py ← {src}（{id}@{ver}）。禁止手改，修改 tokens.json 后重新编译。 */\n"
+REMOTION_SCAN_EXT = {".ts", ".tsx", ".js", ".jsx", ".css"}
+# 逐帧渲染必须确定：动画只能由 useCurrentFrame() 驱动（director-craft；Remotion 官方要求）
+_NONDETERMINISTIC = re.compile(
+    r"\bMath\.random\s*\(|\bDate\.now\s*\(|\bnew\s+Date\s*\(|\bperformance\.now\s*\(|\brequestAnimationFrame\s*\("
+    r"|\bset(?:Timeout|Interval)\s*\(|(?<![\w-])(?:animation|transition)(?:Name|Duration|Delay|TimingFunction)?\s*:"
+    r"|(?<![\w-])(?:animation|transition)(?:-name|-duration|-delay|-timing-function)?\s*:")
+_TS_JS_EXT = {".ts", ".tsx", ".js", ".jsx"}
+
+
+def _ts_font_expr_only(line: str) -> bool:
+    """TS/JS 行内 fontFamily 全部是表达式（FONT.sans、ROLE.font 等）而非字符串字面量 → 字体由 tokens 提供，不做名称校验。"""
+    vals = [m.group(1).strip() for m in _FAMILY.finditer(line)]
+    return bool(vals) and all(v[:1] not in "\"'`" for v in vals)
+
+
+def _family_stack(fam: dict) -> str:
+    return ", ".join([f"'{fam['name']}'"] + [f"'{x}'" if " " in x else x for x in fam.get("fallback", [])])
+
+
+def _palette_hex(t: dict, key: str | None) -> str | None:
+    return t["color"]["palette"].get(key) if key else None
+
+
+def render_ts(t: dict) -> str:
+    """Remotion 用 tokens.ts：与 render_js 同源，另给出字体栈与常用角色色（只读常量）。"""
+    payload = {"id": t["id"], "version": t["version"], "canvas": t["canvas"], "safeArea": t["safeArea"],
+               "motion": t["motion"], "palette": t["color"]["palette"], "scale": t["typography"]["scale"],
+               "minSize": t["typography"]["minSize"], "lineHeight": t["typography"].get("lineHeight", {}),
+               "spacing": t["spacing"],
+               **{k: t[k] for k in ("background", "elements", "layout", "rules") if k in t}}
+    fonts = {k: _family_stack(f) for k, f in sorted(t["typography"]["families"].items())}
+    els = t.get("elements") or {}
+    pal = t["color"]["palette"]
+    first = next(iter(pal.values()))
+    bg = _palette_hex(t, (t.get("background") or {}).get("color")) or first
+    text = _palette_hex(t, (els.get("caption") or {}).get("text")) or _palette_hex(t, (els.get("label") or {}).get("text"))
+    role = {"background": bg, "text": text or next((v for v in pal.values() if v != bg), first),
+            "font": fonts[sorted(fonts)[0]]}
+    head = TS_HEADER.format(src=Path(t.get("_source", "tokens.json")).name, id=t["id"], ver=t["version"])
+    dump = lambda o: json.dumps(o, ensure_ascii=False, indent=2, sort_keys=True)  # noqa: E731
+    return (head + f"export const TOKENS = {dump(payload)} as const;\n\n"
+            f"/** CSS font-family 字体栈（按 tokens.typography.families 的键） */\nexport const FONT = {dump(fonts)} as const;\n\n"
+            f"/** 由 tokens 推导的角色值：背景色取 background.color，正文色取 caption/label 的 text，font 为首个字体族的字体栈 */\nexport const ROLE = {dump(role)} as const;\n")
+
+
+def render_fonts_ts(t: dict) -> str:
+    files = [{"family": fam["name"], "file": _font_file(f), "weight": str(f["weight"])}
+             for _, fam in sorted(t["typography"]["families"].items()) for f in sorted(fam["files"], key=lambda x: x["weight"])]
+    head = TS_HEADER.format(src=Path(t.get("_source", "tokens.json")).name, id=t["id"], ver=t["version"])
+    return head + (
+        'import { loadFont } from "@remotion/fonts";\n'
+        'import { continueRender, delayRender, staticFile } from "remotion";\n\n'
+        f"export const FONT_FILES = {json.dumps(files, ensure_ascii=False, indent=2)} as const;\n\n"
+        "// 字体只从本项目 public/fonts 加载（禁止 @remotion/google-fonts 等联网字体）；全部就绪后才开始截帧\n"
+        'const handle = delayRender("加载 tokens 字体");\n'
+        "Promise.all(FONT_FILES.map((f) => loadFont({ family: f.family, url: staticFile(`fonts/${f.file}`), weight: f.weight })))\n"
+        "  .then(() => continueRender(handle))\n"
+        "  .catch((err) => { throw err; });\n")
+
+
+def build_remotion(tokens_path: str | Path, remotion_dir: str | Path) -> Result:
+    """把字体复制到 remotion/public/fonts（核对 sha256），写 src/generated/tokens.ts 与 fonts.ts。"""
+    res = Result(tool="compile_tokens.build_remotion")
+    try:
+        t = load_tokens(tokens_path)
+    except TokenError as e:
+        res.add_issue("TOKENS_INVALID", str(e), location=str(tokens_path))
+        return res
+    rdir = Path(remotion_dir)
+    fonts_dir = rdir / "public" / "fonts"
+    fonts_dir.mkdir(parents=True, exist_ok=True)
+    for fam in t["typography"]["families"].values():
+        for f in fam["files"]:
+            src = _resolve_font(t, f["path"])
+            if not src.exists():
+                res.add_issue("FONT_MISSING", f"字体文件不存在: {f['path']}", location=str(src))
+                continue
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()
+            if f.get("sha256") and f["sha256"] != digest:
+                res.add_issue("FONT_SHA_MISMATCH", f"字体摘要不符: {f['path']}", location=str(src),
+                              expected=f["sha256"], actual=digest)
+                continue
+            dst = fonts_dir / src.name
+            if not dst.exists() or hashlib.sha256(dst.read_bytes()).hexdigest() != digest:
+                shutil.copyfile(src, dst)
+    if res.issues:
+        return res
+    gen = rdir / "src" / "generated"
+    gen.mkdir(parents=True, exist_ok=True)
+    (gen / "tokens.ts").write_text(render_ts(t), encoding="utf-8")
+    (gen / "fonts.ts").write_text(render_fonts_ts(t), encoding="utf-8")
+    res.artifacts += [str(gen / "tokens.ts"), str(gen / "fonts.ts")]
+    return res
+
+
+def lint_remotion(t: dict, src_dir: str | Path) -> Result:
+    """Remotion 工程 lint：颜色/字体/字号守 tokens（同 HTML 规则），并禁止非确定性写法；跳过 generated/。"""
+    res = Result(tool="compile_tokens.lint_remotion")
+    src = Path(src_dir)
+    palette = {_norm_hex(v[1:]) for v in t["color"]["palette"].values()}
+    fams = _families_allowed(t)
+    files = 0
+    imports_tokens = False
+    for p in sorted(src.rglob("*")):
+        rel = p.relative_to(src)
+        if not p.is_file() or p.suffix.lower() not in REMOTION_SCAN_EXT or rel.parts[0] == "generated":
+            continue
+        files += 1
+        text = p.read_text(encoding="utf-8")
+        imports_tokens = imports_tokens or "generated/tokens" in text
+        for no, line in enumerate(text.splitlines(), 1):
+            skip_font = p.suffix.lower() in _TS_JS_EXT and _ts_font_expr_only(line)
+            found = [f for f in _line_issues(t, line, palette, fams)
+                     if not (skip_font and f[0] == "TOKEN_FONT_UNAPPROVED")]
+            if _NONDETERMINISTIC.search(line):
+                found.append(("REMOTION_NONDETERMINISTIC", "blocking", _NONDETERMINISTIC.search(line).group(0)))
+            if not found:
+                continue
+            if ALLOW_MARK in line:
+                res.add_issue("TOKEN_EXCEPTION", f"已标注例外: {line.split(ALLOW_MARK, 1)[1].strip(' */-') or '未写理由'}",
+                              severity="info", location=str(p), line=no, values=[v for _, _, v in found])
+                continue
+            for code, sev, value in found:
+                msg = (f"{value} 不确定：逐帧渲染只能由 useCurrentFrame() 驱动动画" if code == "REMOTION_NONDETERMINISTIC"
+                       else f"{value} 违反 {t['id']}@{t['version']} Token 约束")
+                res.add_issue(code, msg, severity=sev, location=str(p), line=no, value=value)
+    if files and not imports_tokens:
+        res.add_issue("TOKENS_TS_UNUSED", "src/ 下没有任何文件引入 generated/tokens", location=str(src))
+    res.metrics["filesScanned"] = files
+    rules = {"tokens-import": ("TOKENS_TS_UNUSED",), "font-family": ("TOKEN_FONT_UNAPPROVED",),
+             "color-palette": ("TOKEN_COLOR_OUTSIDE_PALETTE",),
+             "font-size": ("TOKEN_FONT_SIZE_OUT_OF_RANGE", "TOKEN_FONT_SIZE_OFF_SCALE"),
+             "deterministic": ("REMOTION_NONDETERMINISTIC",)}
+    res.add_check(Check("files-scanned", "pass" if files else "not-tested", files, "remotion/src 下（不含 generated/）的源文件数"))
+    for name, codes in rules.items():
+        hit = [i for i in res.issues if i["code"] in codes]
+        if not files:
+            state = "not-tested"
+        elif any(i["severity"] == "blocking" for i in hit):
+            state = "fail"
+        else:
+            state = "needs-review" if hit else "pass"
+        res.add_check(Check(name, state, len(hit)))
+    return res
+
+
 # ---------- 安全区 ----------
 def _f(v: float) -> str:
     return f"{v:.6f}".rstrip("0").rstrip(".") or "0"

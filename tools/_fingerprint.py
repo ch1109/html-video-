@@ -45,3 +45,20 @@ def director_fingerprint(project: str | Path) -> str:
     for label, f in sorted(targets, key=lambda x: x[0]):
         h.update(label.encode() + b"\0" + file_sha256(f).encode() + b"\n")
     return "sha256:" + h.hexdigest()
+
+
+REMOTION_SKIP_DIRS = SKIP_DIRS | {"out"}
+
+
+def remotion_fingerprint(project: str | Path) -> str:
+    """Remotion 工程指纹（S7）：覆盖 remotion/ 下的源码、生成物（generated/）、public/ 素材与配置；
+    跳过 node_modules（webpack 缓存）、out/（Studio/临时输出）与隐藏文件。"""
+    rdir = Path(project) / "remotion"
+    h = hashlib.sha256()
+    if rdir.is_dir():
+        for p in sorted(rdir.rglob("*")):
+            rel = p.relative_to(rdir)
+            if p.is_dir() or any(part in REMOTION_SKIP_DIRS or part.startswith(".") for part in rel.parts):
+                continue
+            h.update(rel.as_posix().encode() + b"\0" + file_sha256(p).encode() + b"\n")
+    return "sha256:" + h.hexdigest()
