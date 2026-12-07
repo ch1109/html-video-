@@ -504,12 +504,14 @@ STUDIO_BROWSER_EGRESS = (
 )
 
 
-AGENT_BRIEF = """本项目使用 Remotion 引擎（React/TSX），工程在 `remotion/`：
+AGENT_BRIEF = """本项目使用 **Remotion 引擎**（React/TSX），工程在 `remotion/`。
+- **动手前先调用 Skill 工具加载 `remotion-avs`**（若不可用，用 Read 读 `.claude/skills/remotion-avs/SKILL.md`），按其中本仓库规则与 vendor 方法论编写。
 - 可编辑：`remotion/src/scenes/SCxx.tsx`（每幕一个 default export 组件）、`remotion/src/components/`、`Video.tsx`；
-- **禁止手改** `remotion/src/generated/`（timing/tokens/fonts/project/scenes 均由 studio.py plan / assemble 生成）；
-- 颜色、字体、字号一律取 `generated/tokens` 的 TOKENS / FONT / ROLE；动效只能由 `useCurrentFrame()`、`interpolate`、`spring` 驱动，
-  禁止 Math.random、Date、setTimeout、CSS animation/transition（tokens lint 会拦）；
-- 渲染、检查、预览一律经 `studio.py`（assemble → preview → check → render），不要直接运行 npx remotion。"""
+  **禁止手改** `remotion/src/generated/`（timing/tokens/fonts/project/scenes 均由 studio.py plan / assemble 生成）；新增幕改分镜后重跑 plan 与 assemble。
+- 颜色、字体、字号只取项目 tokens（引用 `generated/tokens` 的 TOKENS / FONT / ROLE，或内联 tokens 中的字面值）；
+  动效只能由 `useCurrentFrame()`、`interpolate`、`spring`、`Easing` 驱动，禁止 Math.random、Date、setTimeout、CSS animation/transition（tokens lint 会拦）。
+- 只能用已安装的 `remotion` 核心包与 `@remotion/fonts`；不运行 npx / remotion / npm 命令，assemble → preview → check → render 一律经 `studio.py`。
+- assemble 生成的幕组件只是占位（居中标题 + 淡入），首版必须按 director-craft 重写为正式画面。"""
 
 
 SPEC = EngineSpec(

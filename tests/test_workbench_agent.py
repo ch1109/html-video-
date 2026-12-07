@@ -646,3 +646,36 @@ def test_first_cut_agent_restart_recovers_interrupted(ws, monkeypatch):
 
     ws["jm"].cancel_job(job["id"])
     _wait(ws["jm"], job["id"])
+
+
+def test_engine_brief_skill_and_preview_whitelist():
+    """S7-G：remotion 项目的提示带引擎说明与 skill 指引；hyperframes 提示不变；Agent 可 preview、可调用项目 skill。"""
+    tools = wa.allowed_tools(PID)
+    assert f"Bash(.venv/bin/python tools/studio.py preview --project projects/{PID}:*)" in tools
+    assert "Skill(remotion-avs)" in tools
+    rm_cfg = {"title": "t", "engine": "remotion"}
+    p = wa.build_first_cut_prompt(PID, rm_cfg, "脚本")
+    assert "## 渲染引擎说明" in p and "remotion-avs" in p and "studio.py assemble" in p
+    hf = wa.build_first_cut_prompt(PID, {"title": "t", "engine": "hyperframes"}, "脚本")
+    assert "## 渲染引擎说明" not in hf and "studio.py assemble" in hf
+    hd = wa.build_first_cut_prompt(PID, {"title": "t", "engine": "html-director"}, "脚本")
+    assert "studio.py assemble" not in hd
+    items = [{"id": "FB-001", "timeSec": 1, "comment": "x"}]
+    assert "remotion-avs" in wa.build_prompt(PID, items, "REV-001", from_version="v001", auto_render=True, cfg=rm_cfg)
+    assert "## 渲染引擎说明" not in wa.build_prompt(PID, items, "REV-001", from_version="v001", auto_render=True)
+
+
+def test_project_skill_vendor_integrity():
+    import hashlib
+    import re as _re
+    root = Path(__file__).resolve().parent.parent
+    skill = root / ".claude" / "skills" / "remotion-avs"
+    head = (skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+    assert "name: remotion-avs" in head
+    rows = _re.findall(r"^\| (\S+) \| ([0-9a-f]{64}) \|$", (skill / "SOURCE.md").read_text(encoding="utf-8"), _re.M)
+    assert len(rows) == 8
+    for rel, digest in rows:
+        assert hashlib.sha256((skill / "vendor" / rel).read_bytes()).hexdigest() == digest, rel
+    listed = {r for r, _ in rows}
+    actual = {p.relative_to(skill / "vendor").as_posix() for p in (skill / "vendor").rglob("*") if p.is_file()}
+    assert actual == listed

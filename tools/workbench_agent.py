@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from tools import project_state, workbench_feedback as fb
+from tools.engines import registry as engine_registry
 from tools.workbench_jobs import JobStore
 
 CLAUDE_BIN_ENV = "WORKBENCH_CLAUDE_BIN"
@@ -30,7 +31,9 @@ DEFAULT_BUDGET_USD = 5.0
 MAX_BUDGET_USD = 50.0
 PY = ".venv/bin/python"
 # revise：渲染后需再次修改时回到 revising 并失效相关缓存（只写本项目），否则 Agent 无法二次渲染迭代
-STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "check", "render", "revise", "draft-storyboard", "first-cut")
+STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "preview", "check", "render", "revise", "draft-storyboard", "first-cut")
+# 项目级 skill（.claude/skills/<name>/SKILL.md）：Agent 只放行这些名字的 Skill 调用（S7-G 实测 --setting-sources project 可加载）
+PROJECT_SKILLS = ("remotion-avs",)
 MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-\[\]]{0,63}$")
 REV_RE = re.compile(r"^REV-(\d{3,})$")
 FC_RE = re.compile(r"^FC-(\d{3,})$")
@@ -140,7 +143,17 @@ def allowed_tools(project_id: str) -> list[str]:
     tools = ["Read", "Glob", "Grep", f"Edit(./{proj}/**)", f"Write(./{proj}/**)"]
     tools += [f"Bash({PY} tools/studio.py {sub} --project {proj}:*)" for sub in STUDIO_SUBCOMMANDS]
     tools += [f"Bash({PY} tools/workbench_frames.py --project {proj}:*)", "Bash(ffprobe:*)"]
+    tools += [f"Skill({name})" for name in PROJECT_SKILLS]
     return tools
+
+
+def engine_section(cfg: dict[str, Any] | None) -> list[str]:
+    """按项目引擎追加的提示段（来自引擎注册表的 agent_brief）；没有 brief 的引擎不追加，保持原提示不变。"""
+    try:
+        brief = engine_registry.for_project(cfg).agent_brief
+    except engine_registry.UnknownEngine:
+        return []
+    return ["", "## 渲染引擎说明", brief] if brief else []
 
 
 def build_command(
@@ -187,6 +200,7 @@ def build_prompt(
     from_version: str | None,
     auto_render: bool,
     resume_note: str | None = None,
+    cfg: dict[str, Any] | None = None,
 ) -> str:
     proj = f"projects/{project_id}"
     times = ",".join(f"{float(it.get('timeSec') or 0):.2f}" for it in items)
@@ -206,8 +220,9 @@ def build_prompt(
         "## 工具权限（照此使用，否则会白白被拒）",
         "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
-        f"{{status|plan|assemble|check|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        f"{{status|plan|assemble|preview|check|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试，不要因此放弃修改或渲染。",
+        *engine_section(cfg),
         "",
         f"## 待处理批注（基于成片 {from_version or '（暂无导出）'}）",
     ]
@@ -242,6 +257,13 @@ def build_prompt(
     return "\n".join(out)
 
 
+def _engine_supports(engine: str, key: str) -> bool:
+    try:
+        return bool(engine_registry.get(engine).supports.get(key))
+    except engine_registry.UnknownEngine:
+        return False
+
+
 def build_first_cut_prompt(
     project_id: str,
     cfg: dict[str, Any],
@@ -272,8 +294,9 @@ def build_first_cut_prompt(
         "## 工具权限（照此使用，否则会白白被拒）",
         "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
-        f"{{status|plan|assemble|check|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        f"{{status|plan|assemble|preview|check|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试。",
+        *engine_section(cfg),
         "",
         "## 项目概况",
         f"- 标题：{title} ｜ 渲染引擎：{engine} ｜ 时序驱动：{driver} ｜ 音频策略：{audio_policy}",
@@ -290,7 +313,7 @@ def build_first_cut_prompt(
         f"1. 读 `{proj}/project.json`、`{proj}/inputs/`、`{proj}/plan/storyboard.json`（若存在）与 `scenes/*/manifest.json`，明确可用配方与风格约束。",
         f"2. 若缺少分镜或需要重拟，按需运行 `{PY} tools/studio.py draft-storyboard --project {proj}` 或写入合规的 `{proj}/plan/storyboard.json`（`recipeRef`/`params` 仅写在 Scene 级）。",
         f"3. 依次运行 `{PY} tools/studio.py plan --project {proj}`"
-        + (f" 与 `{PY} tools/studio.py assemble --project {proj}`" if engine == "hyperframes" else "")
+        + (f" 与 `{PY} tools/studio.py assemble --project {proj}`" if _engine_supports(engine, "assemble") else "")
         + f"，再运行 `{PY} tools/studio.py check --project {proj}`，直到全部门禁通过。",
     ]
     if auto_render:
@@ -634,7 +657,8 @@ class RevisionRun:
     def _launch(self, claude_bin: str, chosen: list[dict[str, Any]], session_id: str, resume: bool) -> dict[str, Any]:
         self.snapshot_before = git_snapshot(self.root)
         prompt = build_prompt(self.pid, chosen, self.rev_id, from_version=self.from_version,
-                              auto_render=self.auto_render, resume_note=self.resume_note if resume else None)
+                              auto_render=self.auto_render, resume_note=self.resume_note if resume else None,
+                              cfg=_read_json(self.proj_dir / "project.json"))
         cmd = build_command(claude_bin, prompt, self.pid, session_id=session_id, resume=resume,
                             model=self.model, budget_usd=self.budget)
 
