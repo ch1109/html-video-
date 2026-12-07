@@ -36,6 +36,23 @@ def _atomic_write_json(path: Path, data: dict[str, Any]) -> None:
     os.replace(tmp, path)
 
 
+def _kill_process_group(proc: subprocess.Popen[Any], sig: int) -> bool:
+    """安全向子进程组发送信号，兼容 macOS 进程已退出但未 wait 时的 EPERM/ESRCH 竞态。"""
+    if proc.poll() is not None:
+        return False
+    try:
+        os.killpg(proc.pid, sig)
+        return True
+    except (ProcessLookupError, PermissionError, OSError):
+        if proc.poll() is None:
+            try:
+                proc.kill() if sig == signal.SIGKILL else proc.terminate()
+                return True
+            except OSError:
+                return False
+        return False
+
+
 class JobStore:
     """线程安全的任务表；所有对外返回值均为副本。"""
 
@@ -169,16 +186,11 @@ class JobStore:
                     return
                 timed_out = True
                 self.append_log(job_id, f"\n[任务超时] 超过 {timeout_sec:.0f}s，正在终止进程组…\n")
-                try:
-                    os.killpg(proc.pid, signal.SIGTERM)
-                except ProcessLookupError:
+                if not _kill_process_group(proc, signal.SIGTERM):
                     return
                 time.sleep(0.8)
                 if proc.poll() is None:
-                    try:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                    _kill_process_group(proc, signal.SIGKILL)
 
             try:
                 proc = subprocess.Popen(
@@ -244,10 +256,7 @@ class JobStore:
                 return dict(job)
             self._cancel_requested.add(job_id)
         self.append_log(job_id, "\n[用户取消] 正在终止任务进程组…\n")
-        try:
-            os.killpg(proc.pid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
+        _kill_process_group(proc, signal.SIGTERM)
 
         def _reaper() -> None:
             deadline = time.monotonic() + grace_sec
@@ -255,10 +264,7 @@ class JobStore:
                 if proc.poll() is not None:
                     return
                 time.sleep(0.1)
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+            _kill_process_group(proc, signal.SIGKILL)
 
         threading.Thread(target=_reaper, daemon=True).start()
         return self.get(job_id)
@@ -267,11 +273,7 @@ class JobStore:
         with self._lock:
             procs = list(self._procs.items())
         for job_id, proc in procs:
-            if proc.poll() is None:
-                try:
-                    os.killpg(proc.pid, signal.SIGTERM)
-                except ProcessLookupError:
-                    pass
+            if _kill_process_group(proc, signal.SIGTERM):
                 self.append_log(job_id, "\n[工作台关闭] 任务被终止。\n")
         deadline = time.monotonic() + grace_sec
         while time.monotonic() < deadline:
@@ -279,8 +281,4 @@ class JobStore:
                 return
             time.sleep(0.05)
         for _, proc in procs:
-            if proc.poll() is None:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+            _kill_process_group(proc, signal.SIGKILL)

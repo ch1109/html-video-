@@ -111,6 +111,24 @@ export const api = {
     method: "POST",
     body: JSON.stringify(payload),
   }),
+  getPipeline: (id) => request(`/api/projects/${encodeURIComponent(id)}/pipeline`),
+  draftStoryboard: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/draft-storyboard`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  startAgentFirstCut: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/agent-first-cut`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  cloneProject: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/clone`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  updateProjectMeta: (id, patch) => request(`/api/projects/${encodeURIComponent(id)}/meta`, {
+    method: "PATCH",
+    body: JSON.stringify(patch),
+  }),
+  ledger: () => request("/api/ledger"),
 };
 
 export function escapeHtml(str) {

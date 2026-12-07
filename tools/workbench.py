@@ -307,6 +307,35 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.get_project_detail(self.root, m.group(1)))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/pipeline", path)
+        if m and method == "GET":
+            self._send_json(200, api.get_project_pipeline(self.root, m.group(1)))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/draft-storyboard", path)
+        if m and method == "POST":
+            body = self._read_json_body()
+            self._send_json(200, api.draft_storyboard_api(self.root, m.group(1), body))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/agent-first-cut", path)
+        if m and method == "POST":
+            job = self.jobs.start_first_cut_agent(m.group(1), self._read_json_body())
+            self._send_json(202, {"ok": True, "job": job})
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/clone", path)
+        if m and method == "POST":
+            body = self._read_json_body()
+            self._send_json(201, api.clone_project_api(self.root, m.group(1), body))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/meta", path)
+        if m and method == "PATCH":
+            body = self._read_json_body()
+            self._send_json(200, api.update_project_meta_api(self.root, m.group(1), body))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/approve", path)
         if m and method == "POST":
             body = self._read_json_body()
@@ -395,6 +424,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
 
         if method == "GET" and path == "/api/inbox":
             self._send_json(200, api.inbox_api(self.root))
+            return
+
+        if method == "GET" and path == "/api/ledger":
+            self._send_json(200, api.studio_ledger_api(self.root, self.jobs))
             return
 
         if method == "GET" and path == "/api/styles":

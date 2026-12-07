@@ -518,3 +518,131 @@ def test_revise_after_render_is_whitelisted_and_completes(ws, monkeypatch):
     assert rev["toVersion"] == "v002"
     assert rev["permissionDenials"] == 0
     assert "studio.py revise" in job["logs"]
+
+
+# ---------------------------------------------------------------- S6-W2 FirstCutAgentRun
+def _create_first_cut_project(ws: dict, pid: str = "PROJECT-FC-T", status: str = "created") -> Path:
+    proj = ws["root"] / "projects" / pid
+    (proj / "inputs").mkdir(parents=True, exist_ok=True)
+    (proj / "plan").mkdir(parents=True, exist_ok=True)
+    (proj / "runs").mkdir(parents=True, exist_ok=True)
+    (proj / "inputs" / "script.txt").write_text("第一句开场。\n第二句正文。", encoding="utf-8")
+    (proj / "project.json").write_text(json.dumps({
+        "projectId": pid,
+        "title": "首版 Agent 导演测试",
+        "status": status,
+        "engine": "hyperframes",
+        "timingDriver": "speech",
+        "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "required"},
+        "exports": [],
+        "statusHistory": [{"status": status, "at": "2026-12-06T00:00:00"}],
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    _git(ws["root"], "add", "-A")
+    _git(ws["root"], "commit", "-qm", f"add {pid}")
+    return proj
+
+
+def test_first_cut_prompt_and_allowed_tools():
+    tools = wa.allowed_tools(PID)
+    assert f"Bash(.venv/bin/python tools/studio.py draft-storyboard --project projects/{PID}:*)" in tools
+    assert f"Bash(.venv/bin/python tools/studio.py first-cut --project projects/{PID}:*)" in tools
+    assert f"Write(./projects/{PID}/**)" in tools
+
+    cfg = {"title": "合规分析", "engine": "hyperframes", "timingDriver": "speech", "delivery": {"width": 1080, "height": 1920, "fps": 30}}
+    p_render = wa.build_first_cut_prompt(PID, cfg, "正文脚本文案", note="保留留白", auto_render=True)
+    assert "AGENTS.md" in p_render
+    assert f"projects/{PID}/**" in p_render
+    assert "正文脚本文案" in p_render
+    assert "保留留白" in p_render
+    assert "studio.py render" in p_render
+
+    p_norender = wa.build_first_cut_prompt(PID, cfg, "正文", auto_render=False)
+    assert "不要**运行 render" in p_norender
+
+
+def test_first_cut_agent_full_loop_and_ledger(ws):
+    pid = "PROJECT-FC-OK"
+    proj = _create_first_cut_project(ws, pid)
+
+    job = ws["jm"].start_first_cut_agent(pid, {"budgetUsd": 3.5, "note": "首版突出数据"})
+    assert job["action"] == "agent_first_cut"
+    assert job["status"] == "running"
+    job = _wait(ws["jm"], job["id"])
+    assert job["status"] == "done", job["logs"]
+    assert job["toVersion"] == "v001"
+    assert job["costUsd"] == 0.68
+    assert isinstance(job["wallSec"], float) and job["wallSec"] >= 0
+
+    sb = json.loads((proj / "plan" / "storyboard.json").read_text(encoding="utf-8"))
+    assert len(sb["scenes"]) >= 2
+    assert (proj / "exports" / "v001.mp4").is_file()
+
+    ledger = json.loads((proj / "runs" / "effort-ledger.json").read_text(encoding="utf-8"))
+    entry = ledger["agentRevisions"][-1]
+    assert entry["action"] == "agent_first_cut"
+    assert entry["costUsd"] == 0.68
+    assert entry["toVersion"] == "v001"
+    assert entry["outsideChanges"] == []
+    assert isinstance(entry["wallSec"], float)
+
+
+def test_first_cut_agent_outside_change_needs_attention(ws, monkeypatch):
+    pid = "PROJECT-FC-OUT"
+    proj = _create_first_cut_project(ws, pid)
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "outside")
+
+    job = _wait(ws["jm"], ws["jm"].start_first_cut_agent(pid, {})["id"])
+    assert job["status"] == "needs-attention"
+    assert job["outsideChanges"] == ["stray.txt"]
+    assert (ws["root"] / "stray.txt").is_file()  # 不自动回滚
+
+    ledger = json.loads((proj / "runs" / "effort-ledger.json").read_text(encoding="utf-8"))
+    assert ledger["agentRevisions"][-1]["outsideChanges"] == ["stray.txt"]
+
+
+def test_first_cut_agent_approved_and_concurrency_409(ws, monkeypatch):
+    pid_app = "PROJECT-FC-APP"
+    _create_first_cut_project(ws, pid_app, status="approved")
+    with pytest.raises(api.WorkbenchError) as ei:
+        ws["jm"].start_first_cut_agent(pid_app, {})
+    assert ei.value.status == 409 and ei.value.code == "PROJECT_APPROVED"
+
+    pid = "PROJECT-FC-LOCK"
+    _create_first_cut_project(ws, pid, status="created")
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "sleep")
+    job = ws["jm"].start_first_cut_agent(pid, {})
+    try:
+        with pytest.raises(api.WorkbenchError) as ei2:
+            ws["jm"].start_first_cut_agent(pid, {})
+        assert ei2.value.status == 409 and ei2.value.code == "PROJECT_JOB_RUNNING"
+
+        with pytest.raises(api.WorkbenchError) as ei3:
+            ws["jm"].start_job("first_cut", pid, {})
+        assert ei3.value.status == 409 and ei3.value.code == "PROJECT_JOB_RUNNING"
+
+        with pytest.raises(api.WorkbenchError) as ei4:
+            ws["jm"].start_job("plan", pid, {})
+        assert ei4.value.status == 409 and ei4.value.code == "PROJECT_JOB_RUNNING"
+    finally:
+        time.sleep(0.3)
+        ws["jm"].cancel_job(job["id"])
+        _wait(ws["jm"], job["id"])
+
+
+def test_first_cut_agent_restart_recovers_interrupted(ws, monkeypatch):
+    pid = "PROJECT-FC-REC"
+    proj = _create_first_cut_project(ws, pid, status="created")
+    monkeypatch.setenv("FAKE_CLAUDE_SCENARIO", "sleep")
+    job = ws["jm"].start_first_cut_agent(pid, {})
+    time.sleep(0.3)
+    cfg_mid = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    assert cfg_mid["status"] == "revising"
+
+    jm2 = api.JobManager(ws["root"])
+    j2 = jm2.get_job(job["id"])
+    assert j2["status"] == "interrupted" and j2["recovered"] is True
+    cfg_rec = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    assert cfg_rec["status"] == "created"
+
+    ws["jm"].cancel_job(job["id"])
+    _wait(ws["jm"], job["id"])

@@ -19,19 +19,60 @@ function statusLabel(st) {
   return map[st] || [st || "未知", ""];
 }
 
+function fmtUsd(val) {
+  if (val === "unknown" || val === null || val === undefined || Number.isNaN(Number(val))) {
+    return val === "unknown" ? "unknown" : "—";
+  }
+  return `$${Number(val).toFixed(2)}`;
+}
+
+function fmtSec(sec) {
+  if (sec === null || sec === undefined || Number.isNaN(Number(sec))) return "—";
+  const n = Number(sec);
+  if (n >= 120) return `${(n / 60).toFixed(1)}m`;
+  return `${n.toFixed(1)}s`;
+}
+
+function projectActivityTs(p) {
+  const iso = Date.parse(p?.updatedAt || p?.createdAt || "");
+  if (!Number.isNaN(iso)) return iso;
+  return Number(p?.mtime || 0) * 1000;
+}
+
 export async function renderProjectsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在读取项目目录与工作室概览…</div>`;
-  const [ov, projRes, bmRes, inbox] = await Promise.all([
+  const [ovRes, projRes, bmRes, inboxRes] = await Promise.all([
     api.overview(), api.listProjects(), api.benchmark(), api.inbox().catch(() => ({ total: 0, projects: [] })),
   ]);
-  const stats = ov.stats || {};
-  const allProjects = projRes.projects || [];
+  let stats = ovRes.stats || {};
+  let allProjects = projRes.projects || [];
   const benchmark = bmRes || { summary: {}, projects: [] };
+  let inbox = inboxRes || { total: 0, projects: [] };
 
-  let viewMode = "gallery"; // gallery | benchmark
+  let viewMode = "gallery"; // gallery | benchmark | ledger
   let searchKw = "";
   let engineFilter = "all";
-  let statusFilter = "active"; // active=未批准（需要处理）/ approved / all
+  let statusFilter = "active"; // active(排除已批准和已归档) | approved(未归档) | archived | all
+  let sortBy = "updated"; // updated | feedback | exports | id
+  let ledgerData = null;
+  let ledgerLoading = false;
+  let ledgerError = "";
+  let ledgerSeq = 0;
+
+  async function reloadProjects() {
+    const [ov, pr, ib] = await Promise.all([
+      api.overview().catch(() => ({ stats })),
+      api.listProjects(),
+      api.inbox().catch(() => inbox),
+    ]);
+    stats = ov.stats || stats;
+    allProjects = pr.projects || [];
+    inbox = ib || inbox;
+    ctx.state.projectsCache = allProjects;
+    if (ctx.state.activeProjectId) {
+      ctx.selectProject(ctx.state.activeProjectId);
+    }
+  }
 
   function renderBenchmarkPanel() {
     const s = benchmark.summary || {};
@@ -85,17 +126,318 @@ export async function renderProjectsView(container, ctx) {
     `;
   }
 
+  function renderLedgerInnerHtml() {
+    if (ledgerLoading && !ledgerData) {
+      return `<div class="panel loading-state">正在聚合跨项目成本与运行账本…</div>`;
+    }
+    if (ledgerError && !ledgerData) {
+      return `
+        <div class="panel">
+          <div class="error-banner">${escapeHtml(ledgerError)}</div>
+          <button type="button" class="btn btn-sm" id="ledger-retry">重新加载</button>
+        </div>
+      `;
+    }
+    const data = ledgerData || { summary: {}, projects: [], recentRevisions: [] };
+    const s = data.summary || {};
+    const projRows = data.projects || [];
+    const revRows = data.recentRevisions || [];
+
+    return `
+      <section class="ledger-grid">
+        <div class="kpi-item ledger-kpi">
+          <div class="kpi-label">项目与归档数</div>
+          <div class="kpi-num mono">${s.totalProjects ?? 0}</div>
+          <div class="kpi-foot">活跃 ${s.activeProjects ?? 0} · 已批准 ${s.approvedProjects ?? 0} · 已归档 ${s.archivedProjects ?? 0}</div>
+        </div>
+        <div class="kpi-item ledger-kpi">
+          <div class="kpi-label">Agent 累计花费与耗时</div>
+          <div class="kpi-num mono">${fmtUsd(s.totalCostUsd ?? 0)}</div>
+          <div class="kpi-foot">累计耗时 ${fmtSec(s.totalWallSec ?? 0)}${s.unknownCostRevisions ? ` · ${s.unknownCostRevisions} 轮未知费用` : ""}</div>
+        </div>
+        <div class="kpi-item ledger-kpi">
+          <div class="kpi-label">修订与交付总产出</div>
+          <div class="kpi-num mono">${s.totalDeliverables ?? 0}<span style="font-size:15px;font-weight:500;color:#71717A"> 交付 / ${s.totalRevisions ?? 0} 修订</span></div>
+          <div class="kpi-foot">导出 ${s.totalExports ?? 0} 版 · 待改批注 ${s.openFeedbackCount ?? 0} · 待确认 ${s.fixedFeedbackCount ?? 0}</div>
+        </div>
+        <div class="kpi-item ledger-kpi">
+          <div class="kpi-label">后台任务成功率</div>
+          <div class="kpi-num mono">${s.jobSuccessRate !== null && s.jobSuccessRate !== undefined ? `${s.jobSuccessRate}%` : "—"}</div>
+          <div class="kpi-foot">成功 ${s.jobsSucceeded ?? 0} / 总 ${s.jobsTotal ?? 0} · 失败 ${s.jobsFailed ?? 0}${s.jobsRunning ? ` · 运行中 ${s.jobsRunning}` : ""}</div>
+        </div>
+      </section>
+
+      <section class="ledger-section">
+        <div class="section-head" style="margin-bottom:10px">
+          <div>
+            <h3 class="section-title">分项目成本与交付明细 (${projRows.length})</h3>
+            <div class="section-sub">点击项目 ID 直接进入暗箱审片与版本对照</div>
+          </div>
+          <button type="button" class="btn btn-xs" id="ledger-refresh">${ledgerLoading ? "刷新中…" : "刷新账本"}</button>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>项目 ID</th>
+                <th>状态</th>
+                <th>导出 / 交付</th>
+                <th>修订轮次</th>
+                <th>Agent 花费</th>
+                <th>待改 / 待确认批注</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${projRows.map((r) => {
+                const [stText, stDot] = statusLabel(r.status);
+                return `
+                  <tr>
+                    <td>
+                      <a href="#review/${escapeHtml(r.projectId)}" data-ledger-review="${escapeHtml(r.projectId)}" class="mono" style="color:var(--ink-primary);font-weight:600;text-decoration:none">${escapeHtml(r.projectId)}</a>
+                      <div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(r.title || r.projectId)}</div>
+                    </td>
+                    <td>
+                      <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(stText)}</span>
+                      ${r.archived ? `<span class="tag tag-archived" style="margin-left:4px">已归档</span>` : ""}
+                    </td>
+                    <td class="mono">${r.exportCount ?? 0} 版 / ${r.deliverableCount ?? 0} 交付</td>
+                    <td class="mono">${r.revisionCount ?? 0} 轮${r.wallSec ? ` (${fmtSec(r.wallSec)})` : ""}</td>
+                    <td class="mono">${fmtUsd(r.costUsd ?? 0)}${r.unknownCostRevisions ? ` <span style="color:var(--ink-muted);font-size:11px">(+${r.unknownCostRevisions}未知)</span>` : ""}</td>
+                    <td class="mono">
+                      ${r.openFeedbackCount ? `<span style="color:var(--status-warn);font-weight:600">${r.openFeedbackCount} 待改</span>` : `0 待改`}
+                      · ${r.fixedFeedbackCount ? `<span style="color:var(--accent-crimson);font-weight:600">${r.fixedFeedbackCount} 待确认</span>` : `0 待确认`}
+                    </td>
+                  </tr>
+                `;
+              }).join("") || `<tr><td colspan="6" class="empty-state">暂无项目账本记录</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ledger-section">
+        <div class="section-head" style="margin-bottom:10px">
+          <h3 class="section-title">最近修订成本明细 (${revRows.length})</h3>
+          <span class="section-sub">按启动时间倒序展示最近 20 条 Agent 修订记录</span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>REV ID</th>
+                <th>项目</th>
+                <th>模型</th>
+                <th>状态</th>
+                <th>花费 USD</th>
+                <th>耗时</th>
+                <th>版本变更</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${revRows.map((rv) => `
+                <tr>
+                  <td class="mono" style="font-weight:600">${escapeHtml(rv.revisionId || "—")}</td>
+                  <td>
+                    <a href="#review/${escapeHtml(rv.projectId)}" data-ledger-review="${escapeHtml(rv.projectId)}" class="mono" style="color:var(--ink-primary);text-decoration:none">${escapeHtml(rv.projectId || "—")}</a>
+                    ${rv.projectTitle ? `<div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(rv.projectTitle)}</div>` : ""}
+                  </td>
+                  <td class="mono">${escapeHtml(rv.model || "default")}</td>
+                  <td class="mono">${escapeHtml(rv.status || "—")}</td>
+                  <td class="mono">${fmtUsd(rv.costUsd)}</td>
+                  <td class="mono">${fmtSec(rv.wallSec)}</td>
+                  <td class="mono">${escapeHtml(rv.fromVersion || "—")} → ${escapeHtml(rv.toVersion || "—")}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="7" class="empty-state">暂无 Agent 修订流水记录</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  }
+
+  function updateLedgerHost() {
+    const host = container.querySelector("#proj-ledger-host");
+    if (!host) return;
+    host.innerHTML = renderLedgerInnerHtml();
+    host.querySelector("#ledger-refresh")?.addEventListener("click", () => loadLedger(true));
+    host.querySelector("#ledger-retry")?.addEventListener("click", () => loadLedger(true));
+    host.querySelectorAll("[data-ledger-review]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetPid = el.dataset.ledgerReview;
+        ctx.selectProject(targetPid);
+        ctx.navigate("review", targetPid);
+      });
+    });
+  }
+
+  async function loadLedger(force = false) {
+    if (ledgerLoading && !force) return;
+    const mySeq = ++ledgerSeq;
+    ledgerLoading = true;
+    ledgerError = "";
+    updateLedgerHost();
+    try {
+      const res = await api.ledger();
+      if (mySeq !== ledgerSeq || viewMode !== "ledger") return;
+      ledgerData = res;
+    } catch (err) {
+      if (mySeq !== ledgerSeq || viewMode !== "ledger") return;
+      ledgerError = err.message || "账本数据加载失败";
+    } finally {
+      if (mySeq === ledgerSeq) {
+        ledgerLoading = false;
+        if (viewMode === "ledger") updateLedgerHost();
+      }
+    }
+  }
+
+  function openCloneModal(p) {
+    const pid = p.projectId;
+    ctx.openModal(`克隆项目 · ${pid}`, `
+      <form id="clone-proj-form" style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label">新项目 ID <span class="field-hint">字母/数字/-/_</span></label>
+            <input class="input mono" name="newProjectId" required value="${escapeHtml(`${pid}-COPY`)}">
+          </div>
+          <div class="field">
+            <label class="field-label">新项目标题</label>
+            <input class="input" name="title" value="${escapeHtml(`${p.title || pid}（副本）`)}">
+          </div>
+        </div>
+        <label class="agent-check">
+          <input type="checkbox" name="includeAssets" checked>
+          复制私有素材目录 (assets/)；不勾选则生成空素材索引
+        </label>
+        <div class="agent-guard">仅复制脚本、分镜与风格设计资产，自动剥离旧版成片、审片批注与审批锁定状态。</div>
+        <div id="clone-proj-err" class="error-banner" hidden></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-sm btn-ghost" id="clone-cancel">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="clone-submit">确认克隆</button>
+        </div>
+      </form>
+    `);
+    const form = document.getElementById("clone-proj-form");
+    const errBox = document.getElementById("clone-proj-err");
+    document.getElementById("clone-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const btn = document.getElementById("clone-submit");
+      btn.disabled = true;
+      const fd = new FormData(form);
+      const newProjectId = String(fd.get("newProjectId") || "").trim();
+      const title = String(fd.get("title") || "").trim();
+      const includeAssets = form.elements.includeAssets.checked;
+      try {
+        const res = await api.cloneProject(pid, { newProjectId, title, includeAssets });
+        const createdPid = res.projectId || newProjectId;
+        ctx.closeModal();
+        await reloadProjects();
+        ctx.selectProject(createdPid);
+        if (statusFilter === "approved" || statusFilter === "archived") {
+          statusFilter = "active";
+        }
+        ctx.toast(`已克隆项目 ${createdPid}`);
+        draw();
+      } catch (err) {
+        btn.disabled = false;
+        errBox.textContent = err.message || "克隆项目失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
+  function openMetaModal(p) {
+    const pid = p.projectId;
+    const tagsStr = Array.isArray(p.tags) ? p.tags.join(", ") : "";
+    ctx.openModal(`编辑项目标签与标题 · ${pid}`, `
+      <form id="meta-proj-form" style="display:flex;flex-direction:column;gap:14px">
+        <div class="field">
+          <label class="field-label">项目标题 <span class="field-hint">1–120 字</span></label>
+          <input class="input" name="title" required maxlength="120" value="${escapeHtml(p.title || pid)}">
+        </div>
+        <div class="field">
+          <label class="field-label">标签 (tags) <span class="field-hint">逗号分隔，最多 12 项</span></label>
+          <input class="input" name="tags" placeholder="例如：跨境合规, 竖屏口播, 模板" value="${escapeHtml(tagsStr)}">
+        </div>
+        <div class="field">
+          <label class="field-label">项目备注 (notes) <span class="field-hint">≤ 500 字</span></label>
+          <textarea class="textarea" name="notes" rows="3" maxlength="500" placeholder="记录受众、客户要求或复用说明…">${escapeHtml(p.notes || "")}</textarea>
+        </div>
+        <div id="meta-proj-err" class="error-banner" hidden></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-sm btn-ghost" id="meta-cancel">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="meta-submit">保存修改</button>
+        </div>
+      </form>
+    `);
+    const form = document.getElementById("meta-proj-form");
+    const errBox = document.getElementById("meta-proj-err");
+    document.getElementById("meta-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const btn = document.getElementById("meta-submit");
+      btn.disabled = true;
+      const fd = new FormData(form);
+      const title = String(fd.get("title") || "").trim();
+      const rawTags = String(fd.get("tags") || "");
+      const tags = rawTags.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+      const notes = String(fd.get("notes") || "");
+      try {
+        await api.updateProjectMeta(pid, { title, tags, notes });
+        ctx.closeModal();
+        await reloadProjects();
+        ctx.toast(`已更新 ${pid} 标签与信息`);
+        draw();
+      } catch (err) {
+        btn.disabled = false;
+        errBox.textContent = err.message || "保存失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
   function draw() {
     const filtered = allProjects.filter((p) => {
       if (engineFilter !== "all" && p.engine !== engineFilter) return false;
-      if (statusFilter === "active" && p.status === "approved") return false;
-      if (statusFilter === "approved" && p.status !== "approved") return false;
+      const isArchived = Boolean(p.archived);
+      if (statusFilter === "active" && (p.status === "approved" || isArchived)) return false;
+      if (statusFilter === "approved" && (p.status !== "approved" || isArchived)) return false;
+      if (statusFilter === "archived" && !isArchived) return false;
       if (searchKw) {
-        const hay = `${p.projectId} ${p.title} ${p.styleRef || ""}`.toLowerCase();
+        const hay = [
+          p.projectId,
+          p.title,
+          p.styleRef,
+          p.notes,
+          ...(Array.isArray(p.tags) ? p.tags : []),
+        ].filter(Boolean).join(" ").toLowerCase();
         if (!hay.includes(searchKw.toLowerCase())) return false;
       }
       return true;
+    }).sort((a, b) => {
+      if (sortBy === "id") {
+        return String(a.projectId).localeCompare(String(b.projectId));
+      }
+      if (sortBy === "exports") {
+        const diff = (b.exportCount || 0) - (a.exportCount || 0);
+        if (diff !== 0) return diff;
+      } else if (sortBy === "feedback") {
+        const aFb = (a.fixedFeedbackCount || 0) * 100 + (a.openFeedbackCount || 0);
+        const bFb = (b.fixedFeedbackCount || 0) * 100 + (b.openFeedbackCount || 0);
+        if (bFb !== aFb) return bFb - aFb;
+      }
+      const tsDiff = projectActivityTs(b) - projectActivityTs(a);
+      if (tsDiff !== 0) return tsDiff;
+      return String(a.projectId).localeCompare(String(b.projectId));
     });
+
+    const activeCnt = allProjects.filter((p) => p.status !== "approved" && !p.archived).length;
+    const approvedCnt = allProjects.filter((p) => p.status === "approved" && !p.archived).length;
+    const archivedCnt = allProjects.filter((p) => Boolean(p.archived)).length;
 
     container.innerHTML = `
       ${inbox.total ? `
@@ -142,12 +484,14 @@ export async function renderProjectsView(container, ctx) {
           <div class="segmented" id="proj-view-seg">
             <button data-v="gallery" class="${viewMode === "gallery" ? "active" : ""}">项目画廊</button>
             <button data-v="benchmark" class="${viewMode === "benchmark" ? "active" : ""}">效率与复用基线 (S4)</button>
+            <button data-v="ledger" class="${viewMode === "ledger" ? "active" : ""}">成本与运行账本 (W4)</button>
           </div>
           ${viewMode === "gallery" ? `
-            <input type="search" class="input filter-search" id="proj-search" placeholder="搜索项目 ID / 标题 / 风格…" value="${escapeHtml(searchKw)}">
+            <input type="search" class="input filter-search" id="proj-search" placeholder="搜索项目 ID / 标题 / 标签…" value="${escapeHtml(searchKw)}">
             <div class="segmented" id="proj-status-seg">
-              <button data-val="active" class="${statusFilter === "active" ? "active" : ""}">待处理 (${allProjects.filter((p) => p.status !== "approved").length})</button>
-              <button data-val="approved" class="${statusFilter === "approved" ? "active" : ""}">已批准 (${allProjects.filter((p) => p.status === "approved").length})</button>
+              <button data-val="active" class="${statusFilter === "active" ? "active" : ""}">待处理 (${activeCnt})</button>
+              <button data-val="approved" class="${statusFilter === "approved" ? "active" : ""}">已批准 (${approvedCnt})</button>
+              <button data-val="archived" class="${statusFilter === "archived" ? "active" : ""}">已归档 (${archivedCnt})</button>
               <button data-val="all" class="${statusFilter === "all" ? "active" : ""}">全部</button>
             </div>
             <div class="segmented" id="proj-engine-seg">
@@ -155,19 +499,27 @@ export async function renderProjectsView(container, ctx) {
               <button data-val="hyperframes" class="${engineFilter === "hyperframes" ? "active" : ""}">HyperFrames</button>
               <button data-val="html-director" class="${engineFilter === "html-director" ? "active" : ""}">HTML 导演</button>
             </div>
+            <select class="select" id="proj-sort-select" aria-label="项目排序" style="width:auto">
+              <option value="updated" ${sortBy === "updated" ? "selected" : ""}>排序：最近活跃</option>
+              <option value="feedback" ${sortBy === "feedback" ? "selected" : ""}>排序：待改/待确认批注优先</option>
+              <option value="exports" ${sortBy === "exports" ? "selected" : ""}>排序：导出版本多</option>
+              <option value="id" ${sortBy === "id" ? "selected" : ""}>排序：项目 ID</option>
+            </select>
           ` : ""}
         </div>
-        <span class="section-sub">点击任意项目进入暗箱审片或分镜编排</span>
+        <span class="section-sub">${viewMode === "ledger" ? "跨项目修订成本、交付产出与后台任务可观测性" : "点击任意项目进入暗箱审片或分镜编排"}</span>
       </div>
 
-      ${viewMode === "benchmark" ? renderBenchmarkPanel() : `
+      ${viewMode === "benchmark" ? renderBenchmarkPanel() : viewMode === "ledger" ? `<div id="proj-ledger-host">${renderLedgerInnerHtml()}</div>` : `
       <section class="projects-grid">
         ${filtered.map((p) => {
           const [stText, stDot] = statusLabel(p.status);
           const del = p.delivery || {};
           const selectedCls = ctx.state.activeProjectId === p.projectId ? "is-selected" : "";
+          const archivedCls = p.archived ? "is-archived" : "";
+          const tags = Array.isArray(p.tags) ? p.tags : [];
           return `
-            <article class="project-card ${selectedCls}" data-pid="${escapeHtml(p.projectId)}">
+            <article class="project-card ${selectedCls} ${archivedCls}" data-pid="${escapeHtml(p.projectId)}">
               <div class="project-thumb" data-open-review="${escapeHtml(p.projectId)}">
                 ${p.previewUrl
                   ? `<img src="${escapeHtml(p.previewUrl)}" alt="${escapeHtml(p.title)} 预览" loading="lazy">`
@@ -176,9 +528,15 @@ export async function renderProjectsView(container, ctx) {
               </div>
               <div class="project-body">
                 <div>
-                  <div class="project-title">${escapeHtml(p.title)}</div>
-                  <div class="project-id mono">${escapeHtml(p.projectId)}</div>
+                  <div class="project-title" title="${escapeHtml(p.notes || "")}">${escapeHtml(p.title)}</div>
+                  <div class="project-id mono">${escapeHtml(p.projectId)}${p.clonedFrom ? ` · 克隆自 ${escapeHtml(p.clonedFrom)}` : ""}</div>
                 </div>
+                ${(tags.length || p.archived) ? `
+                  <div class="project-tags">
+                    ${p.archived ? `<span class="tag tag-archived">已归档</span>` : ""}
+                    ${tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+                  </div>
+                ` : ""}
                 <div class="project-meta-row">
                   <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(stText)}</span>
                   <span class="mono" style="color:#71717A">${del.width || 1080}×${del.height || 1920} · ${del.fps || 30}fps</span>
@@ -192,6 +550,11 @@ export async function renderProjectsView(container, ctx) {
                 <div class="project-actions">
                   <button class="btn btn-primary btn-sm" style="flex:1" data-open-review="${escapeHtml(p.projectId)}">审片对照</button>
                   <button class="btn btn-sm" style="flex:1" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>
+                </div>
+                <div class="project-manage-row">
+                  <button type="button" class="btn btn-xs btn-ghost" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>
+                  <button type="button" class="btn btn-xs btn-ghost" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
+                  <button type="button" class="btn btn-xs btn-ghost" data-meta-pid="${escapeHtml(p.projectId)}">标签/标题</button>
                 </div>
               </div>
             </article>`;
@@ -211,8 +574,15 @@ export async function renderProjectsView(container, ctx) {
       btn.addEventListener("click", () => {
         viewMode = btn.dataset.v;
         draw();
+        if (viewMode === "ledger") {
+          loadLedger(!ledgerData);
+        }
       });
     });
+
+    if (viewMode === "ledger") {
+      updateLedgerHost();
+    }
 
     const searchInput = container.querySelector("#proj-search");
     if (searchInput) {
@@ -253,6 +623,11 @@ export async function renderProjectsView(container, ctx) {
       });
     });
 
+    container.querySelector("#proj-sort-select")?.addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      draw();
+    });
+
     container.querySelectorAll("[data-open-review]").forEach((el) => {
       el.addEventListener("click", () => {
         ctx.selectProject(el.dataset.openReview);
@@ -263,6 +638,36 @@ export async function renderProjectsView(container, ctx) {
       el.addEventListener("click", () => {
         ctx.selectProject(el.dataset.openSb);
         ctx.navigate("storyboard", el.dataset.openSb);
+      });
+    });
+
+    container.querySelectorAll("[data-clone-pid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const proj = allProjects.find((x) => x.projectId === btn.dataset.clonePid);
+        if (proj) openCloneModal(proj);
+      });
+    });
+    container.querySelectorAll("[data-archive-pid]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const proj = allProjects.find((x) => x.projectId === btn.dataset.archivePid);
+        if (!proj) return;
+        btn.disabled = true;
+        const nextArchived = !Boolean(proj.archived);
+        try {
+          await api.updateProjectMeta(proj.projectId, { archived: nextArchived });
+          await reloadProjects();
+          ctx.toast(`${nextArchived ? "已归档" : "已恢复"}项目 ${proj.projectId}`);
+          draw();
+        } catch (err) {
+          btn.disabled = false;
+          ctx.toast(err.message || "更新归档状态失败", true);
+        }
+      });
+    });
+    container.querySelectorAll("[data-meta-pid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const proj = allProjects.find((x) => x.projectId === btn.dataset.metaPid);
+        if (proj) openMetaModal(proj);
       });
     });
   }

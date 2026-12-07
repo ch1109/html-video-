@@ -30,10 +30,25 @@ DEFAULT_BUDGET_USD = 5.0
 MAX_BUDGET_USD = 50.0
 PY = ".venv/bin/python"
 # revise：渲染后需再次修改时回到 revising 并失效相关缓存（只写本项目），否则 Agent 无法二次渲染迭代
-STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "check", "render", "revise")
+STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "check", "render", "revise", "draft-storyboard", "first-cut")
 MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-\[\]]{0,63}$")
 REV_RE = re.compile(r"^REV-(\d{3,})$")
+FC_RE = re.compile(r"^FC-(\d{3,})$")
 OUTCOMES = frozenset({"fixed", "not_fixed"})
+WRITE_JOB_ACTIONS = frozenset({
+    "plan",
+    "assemble",
+    "preview",
+    "check",
+    "render",
+    "revise",
+    "tts_preview",
+    "align_audio",
+    "audio_mix",
+    "first_cut",
+    "agent_revise",
+    "agent_first_cut",
+})
 
 
 class AgentError(Exception):
@@ -227,6 +242,69 @@ def build_prompt(
     return "\n".join(out)
 
 
+def build_first_cut_prompt(
+    project_id: str,
+    cfg: dict[str, Any],
+    script_text: str,
+    note: str | None = None,
+    auto_render: bool = True,
+) -> str:
+    """构建「Agent 首版导演」非交互指令：严格限定只写本项目并走 studio 生产链路。"""
+    proj = f"projects/{project_id}"
+    title = str(cfg.get("title") or project_id)
+    engine = str(cfg.get("engine") or "hyperframes")
+    driver = str(cfg.get("timingDriver") or "speech")
+    delivery = cfg.get("delivery") or {}
+    width = delivery.get("width", 1080)
+    height = delivery.get("height", 1920)
+    fps = delivery.get("fps", 30)
+    audio_policy = delivery.get("audio", "required" if driver == "speech" else "none")
+    style_ref = cfg.get("styleRef") or "（项目本地 style/tokens.json）"
+
+    out = [
+        f"你在 AI Video Studio 仓库中，以工作台「Agent 首版导演（agent_first_cut）」模式工作，目标是为项目 `{project_id}` 完成从脚本到首版成片的制作。",
+        "",
+        "## 边界（硬约束）",
+        f"- 遵守 AGENTS.md：只修改 `{proj}/**` 内的文件；严禁改动 `styles/`、`scenes/`、`golden-examples/`、`system/` 和其他项目（权限规则也会拦截）。",
+        "- 不要把项目标为 `approved`；首版导出后交由工作台审片签收。",
+        "- 工作台已将项目切到 `revising` 状态保护并发，请按标准命令推进 plan / assemble / check / render。",
+        "",
+        "## 工具权限（照此使用，否则会白白被拒）",
+        "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
+        f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
+        f"{{status|plan|assemble|check|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试。",
+        "",
+        "## 项目概况",
+        f"- 标题：{title} ｜ 渲染引擎：{engine} ｜ 时序驱动：{driver} ｜ 音频策略：{audio_policy}",
+        f"- 画幅：{width}×{height} @{fps}fps ｜ 风格：{style_ref}",
+        "",
+        "## 脚本文案",
+        script_text.strip() if script_text and script_text.strip() else "（暂无脚本文案，请结合项目标题与现有素材规划分镜）",
+    ]
+    if note and note.strip():
+        out += ["", "## 导演附言", note.strip()]
+    out += [
+        "",
+        "## 做法",
+        f"1. 读 `{proj}/project.json`、`{proj}/inputs/`、`{proj}/plan/storyboard.json`（若存在）与 `scenes/*/manifest.json`，明确可用配方与风格约束。",
+        f"2. 若缺少分镜或需要重拟，按需运行 `{PY} tools/studio.py draft-storyboard --project {proj}` 或写入合规的 `{proj}/plan/storyboard.json`（`recipeRef`/`params` 仅写在 Scene 级）。",
+        f"3. 依次运行 `{PY} tools/studio.py plan --project {proj}`"
+        + (f" 与 `{PY} tools/studio.py assemble --project {proj}`" if engine == "hyperframes" else "")
+        + f"，再运行 `{PY} tools/studio.py check --project {proj}`，直到全部门禁通过。",
+    ]
+    if auto_render:
+        out += [
+            f"4. 运行 `{PY} tools/studio.py render --project {proj} --changes \"agent_first_cut：首版成片\"` 导出首版；"
+            f"随后检查 `{proj}/checks/output.json` 并用 `{PY} tools/workbench_frames.py --project {proj} --times 0.5,2.0 --tag first-cut` 抽帧看图复验；"
+            f"若发现问题可先运行 `{PY} tools/studio.py revise --project {proj} --kind scene_text --reason \"首版自查迭代\"` 修复后重导。",
+        ]
+    else:
+        out += ["4. 本次**不要**运行 render；完成分镜、装配与 check 后即可汇报结果。"]
+    out += ["", "## 收尾", "最后用一两句话总结首版分镜结构、所选配方、检查结论与导出版本（如有）。"]
+    return "\n".join(out)
+
+
 # ---------------------------------------------------------------- 流式日志翻译
 def _short(text: str, n: int = 160) -> str:
     text = " ".join(str(text).split())
@@ -358,6 +436,18 @@ def next_revision_id(proj_dir: Path) -> str:
     return f"REV-{max(nums) + 1:03d}"
 
 
+def next_first_cut_id(proj_dir: Path) -> str:
+    ledger = _read_json(proj_dir / "runs" / "effort-ledger.json")
+    nums = [0]
+    if isinstance(ledger, dict):
+        for entry in ledger.get("agentRevisions") or []:
+            if isinstance(entry, dict):
+                m = FC_RE.match(str(entry.get("revisionId") or ""))
+                if m:
+                    nums.append(int(m.group(1)))
+    return f"FC-{max(nums) + 1:03d}"
+
+
 def list_revisions(proj_dir: Path) -> list[dict[str, Any]]:
     rev_dir = proj_dir / "review" / "revisions"
     if not rev_dir.is_dir():
@@ -478,6 +568,15 @@ class RevisionRun:
             running = self.store.find_running(lambda j: j.get("action") == "agent_revise" and j.get("projectId") == self.pid)
             if running:
                 raise AgentError("REVISION_RUNNING", f"该项目已有进行中的修订任务 {running['id']}", 409)
+            running_other = self.store.find_running(
+                lambda j: j.get("projectId") == self.pid and j.get("action") in WRITE_JOB_ACTIONS
+            )
+            if running_other:
+                raise AgentError(
+                    "PROJECT_JOB_RUNNING",
+                    f"项目 {self.pid} 已有运行中的 {running_other.get('action')} 任务 ({running_other['id']})",
+                    409,
+                )
             self._params()
             claude_bin = self.claude_bin or find_claude_bin()
 
@@ -690,45 +789,298 @@ class RevisionRun:
                 "sessionId": self.report["sessionId"]}
 
 
+def _read_script_for_prompt(proj_dir: Path) -> str:
+    for cand in (proj_dir / "inputs" / "script.txt", proj_dir / "inputs" / "script.md", proj_dir / "script.txt"):
+        if cand.is_file():
+            try:
+                return cand.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+    return ""
+
+
+class FirstCutAgentRun:
+    """一次 Agent 首版导演（agent_first_cut）的完整生命周期；由 JobStore 子进程线程回调驱动。"""
+
+    def __init__(self, root: Path, store: JobStore, project_id: str, payload: dict[str, Any],
+                 *, claude_bin: str | None = None):
+        self.root = root
+        self.store = store
+        self.pid = project_id
+        self.proj_dir = root / "projects" / project_id
+        self.payload = payload
+        self.claude_bin = claude_bin
+
+    def _params(self) -> None:
+        p = self.payload
+        try:
+            budget = float(p.get("budgetUsd") if p.get("budgetUsd") not in (None, "") else DEFAULT_BUDGET_USD)
+        except (TypeError, ValueError) as exc:
+            raise AgentError("INVALID_BUDGET", "预算必须是数字（美元）") from exc
+        if not (0 < budget <= MAX_BUDGET_USD):
+            raise AgentError("INVALID_BUDGET", f"预算须在 0–{MAX_BUDGET_USD:.0f} 美元之间")
+        model = str(p.get("model") or "").strip() or None
+        if model and not MODEL_RE.match(model):
+            raise AgentError("INVALID_MODEL", f"非法模型名：{model}")
+        model = model or user_default_model()
+        self.budget = budget
+        self.model = model
+        self.auto_render = p.get("autoRender", True) is not False
+        self.note = str(p.get("note") or "").strip() or None
+        self.status_before: str | None = None
+
+    def start(self) -> dict[str, Any]:
+        with fb.project_lock(self.proj_dir):
+            cfg = _read_json(self.proj_dir / "project.json")
+            if not isinstance(cfg, dict):
+                raise AgentError("UNSUPPORTED_PROJECT", "该项目没有 project.json，暂不支持 Agent 首版导演")
+            if cfg.get("status") == "approved":
+                raise AgentError("PROJECT_APPROVED", "已批准的项目不能直接重跑首版；请先复制为新项目再改", 409)
+            running = self.store.find_running(
+                lambda j: j.get("projectId") == self.pid and j.get("action") in WRITE_JOB_ACTIONS
+            )
+            if running:
+                raise AgentError(
+                    "PROJECT_JOB_RUNNING",
+                    f"项目 {self.pid} 已有运行中的 {running.get('action')} 任务 ({running['id']})",
+                    409,
+                )
+            self._params()
+            claude_bin = self.claude_bin or find_claude_bin()
+
+            self.run_id = next_first_cut_id(self.proj_dir)
+            versions = export_versions(self.proj_dir)
+            self.versions_before = set(versions)
+            self.from_version = versions[-1] if versions else None
+            self.status_before = cfg.get("status")
+            script_text = _read_script_for_prompt(self.proj_dir)
+
+            adv = project_state.advance(
+                self.proj_dir,
+                "revising",
+                note=f"工作台 Agent 首版导演 {self.run_id}",
+            )
+            if adv.issues:
+                raise AgentError("STATE_CHANGE_FAILED", adv.issues[0]["message"], 409)
+
+            try:
+                return self._launch(claude_bin, cfg, script_text)
+            except Exception:
+                if self.status_before in project_state.ORDER:
+                    cur_cfg = _read_json(self.proj_dir / "project.json")
+                    if isinstance(cur_cfg, dict) and cur_cfg.get("status") == "revising":
+                        cur_cfg["status"] = self.status_before
+                        cur_cfg.setdefault("statusHistory", []).append({
+                            "status": self.status_before,
+                            "at": _now(),
+                            "note": f"首版导演 {self.run_id} 启动失败，已回滚状态",
+                        })
+                        _write_json(self.proj_dir / "project.json", cur_cfg)
+                raise
+
+    def _launch(self, claude_bin: str, cfg: dict[str, Any], script_text: str) -> dict[str, Any]:
+        self.snapshot_before = git_snapshot(self.root)
+        prompt = build_first_cut_prompt(
+            self.pid,
+            cfg,
+            script_text,
+            note=self.note,
+            auto_render=self.auto_render,
+        )
+        session_id = str(uuid.uuid4())
+        cmd = build_command(
+            claude_bin,
+            prompt,
+            self.pid,
+            session_id=session_id,
+            model=self.model,
+            budget_usd=self.budget,
+        )
+
+        self.job_id = f"JOB-{datetime.now().strftime('%H%M%S')}-{uuid.uuid4().hex[:6]}"
+        self.started_at = _now()
+        self.session_id = session_id
+        self.translator = StreamTranslator(self.root, self.store.dir / f"{self.job_id}.stream.jsonl")
+        job = {
+            "id": self.job_id,
+            "action": "agent_first_cut",
+            "projectId": self.pid,
+            "status": "running",
+            "startedAt": self.started_at,
+            "finishedAt": None,
+            "exitCode": None,
+            "revisionId": self.run_id,
+            "model": self.model or "默认",
+            "budgetUsd": self.budget,
+            "autoRender": self.auto_render,
+            "sessionId": session_id,
+            "statusBefore": self.status_before,
+            "logs": f"Agent 首版导演 {self.run_id} 已发起（预算 ${self.budget:.2f}）\n",
+        }
+        job = self.store.add(job)
+        self.store.spawn(self.job_id, cmd, cwd=self.root, on_line=self.translator, on_exit=self.finish, timeout_sec=1800.0)
+        return job
+
+    def finish(self, rc: int, cancelled: bool) -> dict[str, Any]:
+        tr = self.translator
+        prefix = f"projects/{self.pid}/"
+        after = git_snapshot(self.root)
+        warnings: list[str] = []
+        if self.snapshot_before is None or after is None:
+            changed, outside = [], []
+            warnings.append("无法读取 git 状态，未能核对改动范围")
+        else:
+            changed_all = changed_paths(self.snapshot_before, after)
+            changed = [p for p in changed_all if p.startswith(prefix)]
+            outside = [p for p in changed_all if not p.startswith(prefix) and not p.startswith(".workbench/")]
+
+        new_versions = [v for v in export_versions(self.proj_dir) if v not in self.versions_before]
+        to_version = new_versions[-1] if new_versions else None
+        failed = (rc != 0) or bool(tr.is_error)
+        work_changes = [c for c in changed if not c.startswith(prefix + "review/") and not c.startswith(prefix + "runs/")]
+        untouched = not work_changes and not to_version and self.snapshot_before is not None and after is not None
+        if untouched and self.status_before in project_state.ORDER:
+            cur_cfg = _read_json(self.proj_dir / "project.json")
+            if isinstance(cur_cfg, dict) and cur_cfg.get("status") == "revising" and not project_state._gate(self.proj_dir, self.status_before, cur_cfg):
+                cur_cfg["status"] = self.status_before
+                cur_cfg.setdefault("statusHistory", []).append({
+                    "status": self.status_before,
+                    "at": _now(),
+                    "note": f"首版导演 {self.run_id} 未改动工程，恢复发起前状态",
+                })
+                _write_json(self.proj_dir / "project.json", cur_cfg)
+
+        if untouched and not cancelled and not failed:
+            warnings.append("Agent 没有改动任何工程文件")
+        elif self.auto_render and not to_version and not cancelled and not failed:
+            warnings.append("没有导出新版本")
+        if tr.denials:
+            warnings.append(f"Agent 有 {tr.denials} 次操作被权限规则拒绝")
+        output_check = output_check_summary(self.proj_dir, to_version)
+        if output_check and not output_check["matched"]:
+            warnings.append(f"成片终检报告不对应 {to_version}（渲染后可能未重新终检）")
+        elif output_check and output_check["issues"]:
+            fails = [i for i in output_check["issues"] if i["state"] == "fail"]
+            label = "未通过" if fails else "需人工复核"
+            warnings.append(f"成片终检{label}：" + "；".join(i["text"] for i in output_check["issues"]))
+
+        if cancelled:
+            status = "cancelled"
+        elif failed:
+            status = "failed"
+        elif outside:
+            status = "needs-attention"
+        elif warnings:
+            status = "done-with-warnings"
+        else:
+            status = "done"
+
+        finished_at = _now()
+        wall = round((datetime.now() - datetime.fromisoformat(self.started_at)).total_seconds(), 1)
+        cost_val: float | str = tr.cost_usd if isinstance(tr.cost_usd, (int, float)) else "unknown"
+        model_used = tr.model or self.model
+        session_used = tr.session_id or self.session_id
+
+        _append_ledger(self.proj_dir, {
+            "revisionId": self.run_id,
+            "action": "agent_first_cut",
+            "jobId": self.job_id,
+            "at": finished_at,
+            "startedAt": self.started_at,
+            "finishedAt": finished_at,
+            "status": status,
+            "model": model_used,
+            "costUsd": cost_val,
+            "wallSec": wall,
+            "fromVersion": self.from_version,
+            "toVersion": to_version,
+            "outsideChanges": outside,
+            "changedFiles": changed,
+            "feedbackIds": [],
+        })
+
+        summary = [f"\n首版导演 {self.run_id} 结束：{status}"]
+        if to_version:
+            summary.append(f"新版本 {self.from_version or '—'} → {to_version}")
+        for w in warnings:
+            summary.append(f"  ⚠ {w}")
+        if outside:
+            summary.append("  ⚠ 项目目录之外出现了改动（已保留未回滚）：" + "、".join(outside[:10]))
+        self.store.append_log(self.job_id, "\n".join(summary) + "\n")
+        return {
+            "status": status,
+            "revisionId": self.run_id,
+            "toVersion": to_version,
+            "costUsd": cost_val,
+            "wallSec": wall,
+            "outsideChanges": outside,
+            "changedFiles": changed,
+            "warnings": warnings,
+            "permissionDenials": tr.denials,
+            "outputCheck": output_check,
+            "sessionId": session_used,
+            "model": model_used,
+        }
+
+
+def _restore_revising_status(proj_dir: Path, note: str, fallback_status: str | None = None) -> None:
+    cfg = _read_json(proj_dir / "project.json")
+    if not isinstance(cfg, dict) or cfg.get("status") != "revising":
+        return
+    prev_order = next(
+        (h.get("status") for h in reversed(cfg.get("statusHistory") or [])
+         if h.get("status") in project_state.ORDER),
+        None,
+    )
+    if not prev_order and fallback_status in project_state.ORDER:
+        prev_order = fallback_status
+    if prev_order and not project_state._gate(proj_dir, prev_order, cfg):
+        cfg["status"] = prev_order
+        cfg.setdefault("statusHistory", []).append({
+            "status": prev_order,
+            "at": _now(),
+            "note": note,
+        })
+        _write_json(proj_dir / "project.json", cfg)
+
+
 def recover_interrupted(root: Path, store: JobStore) -> int:
-    """工作台重启后：把被中断的 Agent 修订所锁定的批注退回修订前状态，并补写修订报告。"""
+    """工作台重启后：把被中断的 Agent 修订/首版任务所锁定的批注与项目状态恢复。"""
     recovered = 0
     for job in store.list(limit=10_000):
-        if job.get("action") != "agent_revise" or job.get("status") != "interrupted" or job.get("recovered"):
+        action = job.get("action")
+        if action not in ("agent_revise", "agent_first_cut") or job.get("status") != "interrupted" or job.get("recovered"):
             continue
         pid, rev_id = str(job.get("projectId") or ""), str(job.get("revisionId") or "")
         proj_dir = root / "projects" / pid
         if pid and proj_dir.is_dir():
             with fb.project_lock(proj_dir):
-                items = fb.load(proj_dir)
-                changed = False
-                for it in items:
-                    if it["status"] == "in_progress" and it.get("revisionId") == rev_id:
-                        fb.transition(it, fb.status_before_in_progress(it), by="agent", revision_id=rev_id,
-                                      note="工作台重启导致修订中断")
-                        changed = True
-                if changed:
-                    fb.save(proj_dir, items)
-                rev_path = proj_dir / "review" / "revisions" / f"{rev_id}.json"
-                rep = _read_json(rev_path)
-                if isinstance(rep, dict) and rep.get("status") == "running":
-                    rep.update({"status": "interrupted", "finishedAt": job.get("finishedAt") or _now()})
-                    _write_json(rev_path, rep)
-                cfg = _read_json(proj_dir / "project.json")
-                if isinstance(cfg, dict) and cfg.get("status") == "revising":
-                    prev_order = next(
-                        (h.get("status") for h in reversed(cfg.get("statusHistory") or [])
-                         if h.get("status") in project_state.ORDER),
-                        None,
+                if action == "agent_revise":
+                    items = fb.load(proj_dir)
+                    changed = False
+                    for it in items:
+                        if it["status"] == "in_progress" and it.get("revisionId") == rev_id:
+                            fb.transition(it, fb.status_before_in_progress(it), by="agent", revision_id=rev_id,
+                                          note="工作台重启导致修订中断")
+                            changed = True
+                    if changed:
+                        fb.save(proj_dir, items)
+                    rev_path = proj_dir / "review" / "revisions" / f"{rev_id}.json"
+                    rep = _read_json(rev_path)
+                    if isinstance(rep, dict) and rep.get("status") == "running":
+                        rep.update({"status": "interrupted", "finishedAt": job.get("finishedAt") or _now()})
+                        _write_json(rev_path, rep)
+                    _restore_revising_status(
+                        proj_dir,
+                        f"工作台重启中断 {rev_id}，恢复中断前状态",
+                        fallback_status=job.get("statusBefore"),
                     )
-                    if prev_order and not project_state._gate(proj_dir, prev_order, cfg):
-                        cfg["status"] = prev_order
-                        cfg.setdefault("statusHistory", []).append({
-                            "status": prev_order,
-                            "at": _now(),
-                            "note": f"工作台重启中断 {rev_id}，恢复中断前状态",
-                        })
-                        _write_json(proj_dir / "project.json", cfg)
+                else:
+                    _restore_revising_status(
+                        proj_dir,
+                        f"工作台重启中断首版导演 {rev_id}，恢复中断前状态",
+                        fallback_status=job.get("statusBefore"),
+                    )
         store.update(job["id"], recovered=True)
         recovered += 1
     return recovered

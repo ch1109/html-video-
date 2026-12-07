@@ -1468,3 +1468,172 @@ div.rev-warn { padding-left: 0; }
 .rev-frame-thumb span { display: block; font-size: 10px; color: #D4D4D8; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rev-files { margin-top: 8px; font-size: 11px; color: var(--ink-secondary); }
 .rev-files pre { margin: 4px 0 0; font-size: 10.5px; background: var(--bg-canvas); padding: 6px 8px; border-radius: 4px; max-height: 110px; overflow: auto; }
+
+/* ================================================================
+   S6-W2 从脚本到首版：7 步向导进度条 · 快捷编排条
+   ================================================================ */
+.pipeline-strip {
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pipeline-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pipeline-strip-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+}
+.pipeline-strip-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.pipeline-strip-next {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.pipeline-strip-next strong {
+  color: var(--accent-crimson);
+  font-weight: 600;
+}
+.pipeline-steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-hair);
+  background: var(--bg-canvas);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  min-width: 0;
+}
+.pipeline-step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--status-idle);
+  flex-shrink: 0;
+}
+.pipeline-step-idx {
+  font-size: 10px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.pipeline-step-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.pipeline-step.is-done {
+  background: var(--tint-green);
+  border-color: rgba(21, 128, 61, 0.24);
+  color: var(--ink-primary);
+}
+.pipeline-step.is-done .pipeline-step-dot {
+  background: var(--status-pass);
+}
+.pipeline-step.is-pending {
+  background: var(--bg-surface);
+  border-color: var(--line-hair);
+  color: var(--ink-secondary);
+}
+.pipeline-step.is-optional {
+  background: var(--bg-sidebar);
+  border-style: dashed;
+  border-color: var(--line-hair);
+  color: var(--ink-muted);
+}
+.pipeline-step.is-failed {
+  background: var(--tint-crimson);
+  border-color: rgba(201, 59, 43, 0.34);
+  color: var(--accent-crimson);
+}
+.pipeline-step.is-failed .pipeline-step-dot {
+  background: var(--status-fail);
+}
+.pipeline-goto-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+.sb-workflow-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-hair);
+}
+.sb-workflow-bar .btn {
+  flex: 1;
+}
+
+/* ================================================================
+   S6-W4 日常管理与跨项目运行账本
+   ================================================================ */
+.project-card.is-archived {
+  background: var(--bg-canvas);
+  border-style: dashed;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tag-archived {
+  color: var(--status-warn);
+  background: var(--tint-amber);
+  border: 1px solid rgba(180, 83, 9, 0.2);
+}
+.project-manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-hair);
+}
+.project-manage-row .btn {
+  flex: 1;
+}
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ledger-kpi {
+  background: var(--bg-surface);
+}
+.ledger-section {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 980px) {
+  .pipeline-steps { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

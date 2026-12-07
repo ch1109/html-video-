@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs  # noqa: E402
+from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -77,6 +77,7 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "tts_preview",
     "align_audio",
     "audio_mix",
+    "first_cut",
     "compare_variants",
     "draft_scene_preview",
     "open_hf_studio",
@@ -92,10 +93,14 @@ PROJECT_WRITE_ACTIONS = frozenset({
     "tts_preview",
     "align_audio",
     "audio_mix",
+    "first_cut",
     "agent_revise",
+    "agent_first_cut",
 })
 ACTION_TIMEOUT_SEC: dict[str, float] = {
     "render": 1200.0,
+    "first_cut": 1800.0,
+    "agent_first_cut": 1800.0,
     "assemble": 300.0,
     "check": 300.0,
     "plan": 300.0,
@@ -126,6 +131,10 @@ class WorkbenchError(Exception):
         if self.details is not None:
             out["details"] = self.details
         return out
+
+
+def _wrap_domain_error(exc: first_cut.FirstCutError | workbench_ledger.LedgerError) -> WorkbenchError:
+    return WorkbenchError(exc.code, exc.message, exc.status, exc.details)
 
 
 def validate_ident(value: str, label: str = "ID") -> str:
@@ -419,6 +428,10 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
             "styleRef": cfg.get("styleRef"),
             "delivery": cfg.get("delivery") or {"width": 1080, "height": 1920, "fps": 30},
             "createdAt": cfg.get("createdAt") or "",
+            "updatedAt": cfg.get("updatedAt") or cfg.get("createdAt") or "",
+            "archived": bool(cfg.get("archived", False)),
+            "tags": cfg.get("tags") if isinstance(cfg.get("tags"), list) else [],
+            "notes": str(cfg.get("notes") or ""),
             "directMode": bool(cfg.get("directMode")),
             "inferred": bool(cfg.get("inferred")),
             "exportCount": len(exports),
@@ -1529,7 +1542,22 @@ class JobManager:
         if not isinstance(payload, dict):
             raise WorkbenchError("INVALID_PAYLOAD", "请求内容须为 JSON 对象", 400)
         try:
-            return workbench_agent.RevisionRun(self.root, self.store, pid, payload, claude_bin=self.claude_bin).start()
+            with self._lock:
+                return workbench_agent.RevisionRun(self.root, self.store, pid, payload, claude_bin=self.claude_bin).start()
+        except workbench_agent.AgentError as exc:
+            raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+    def start_first_cut_agent(self, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """发起 Agent 首版导演（只能经 /api/projects/<id>/agent-first-cut，与写任务共用互斥锁）。"""
+        pid = validate_ident(project_id, "projectId")
+        proj_dir = safe_resolve(self.root, f"projects/{pid}")
+        if not proj_dir.is_dir():
+            raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+        if not isinstance(payload, dict):
+            raise WorkbenchError("INVALID_PAYLOAD", "请求内容须为 JSON 对象", 400)
+        try:
+            with self._lock:
+                return workbench_agent.FirstCutAgentRun(self.root, self.store, pid, payload, claude_bin=self.claude_bin).start()
         except workbench_agent.AgentError as exc:
             raise WorkbenchError(exc.code, exc.message, exc.status) from exc
 
@@ -1656,6 +1684,39 @@ class JobManager:
 
         if action == "audio_mix":
             return [py, str(self.root / "tools" / "audio_mix.py"), "--project", str(proj_dir)]
+
+        if action == "first_cut":
+            cmd = [py, str(self.root / "tools" / "studio.py"), "first-cut", "--project", str(proj_dir)]
+            for key, flag in (
+                ("autoTts", "--auto-tts"),
+                ("autoDraft", "--auto-draft"),
+                ("overwriteStoryboard", "--overwrite-storyboard"),
+            ):
+                if key in params and params[key] is not None:
+                    if not isinstance(params[key], bool):
+                        raise WorkbenchError("INVALID_PARAM", f"{key} 必须为布尔值", 400)
+                    if params[key]:
+                        cmd.append(flag)
+            if params.get("alignEngine") not in (None, ""):
+                align_engine = str(params["alignEngine"]).strip()
+                if align_engine not in ("funasr", "whisperx", "hf-transcribe"):
+                    raise WorkbenchError("INVALID_PARAM", f"不支持的对齐引擎：{align_engine!r}", 400)
+                cmd.extend(["--align-engine", align_engine])
+            if params.get("stopAfter") not in (None, ""):
+                stop_after = str(params["stopAfter"]).strip()
+                if stop_after not in ("plan", "assemble", "preview", "check", "render"):
+                    raise WorkbenchError("INVALID_PARAM", f"不支持的截止阶段：{stop_after!r}", 400)
+                cmd.extend(["--stop-after", stop_after])
+            if params.get("changes") not in (None, ""):
+                changes_val = params["changes"]
+                if not isinstance(changes_val, str):
+                    raise WorkbenchError("INVALID_PARAM", "changes 必须为字符串", 400)
+                changes_str = changes_val.strip()
+                if len(changes_str) > 200:
+                    raise WorkbenchError("INVALID_PARAM", "changes 长度不能超过 200 个字符", 400)
+                if changes_str:
+                    cmd.extend(["--changes", changes_str])
+            return cmd
 
         if action == "compare_variants":
             other = validate_ident(str(params.get("otherProjectId") or "").strip(), "otherProjectId")
@@ -2079,6 +2140,75 @@ def acquire_search_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     }
     res = asset_acquire.search(req, root=root, project=proj_p)
     return res.to_dict()
+
+
+def get_project_pipeline(root: Path, project_id: str) -> dict[str, Any]:
+    pid = validate_ident(project_id, "projectId")
+    safe_resolve(root, f"projects/{pid}")
+    try:
+        return first_cut.get_project_pipeline_status(root, pid)
+    except first_cut.FirstCutError as exc:
+        raise _wrap_domain_error(exc) from exc
+
+
+def draft_storyboard_api(root: Path, project_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    pid = validate_ident(project_id, "projectId")
+    safe_resolve(root, f"projects/{pid}")
+    body = {} if payload is None else payload
+    if not isinstance(body, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
+
+    raw_max = body.get("maxScenes", 6)
+    if isinstance(raw_max, bool) or not isinstance(raw_max, int) or not (1 <= raw_max <= 24):
+        raise WorkbenchError("INVALID_PARAM", "maxScenes 须为 1..24 之间的整数", 400)
+
+    raw_overwrite = body.get("overwrite", False)
+    if not isinstance(raw_overwrite, bool):
+        raise WorkbenchError("INVALID_PARAM", "overwrite 必须为布尔值", 400)
+
+    raw_write = body.get("write", True)
+    if not isinstance(raw_write, bool):
+        raise WorkbenchError("INVALID_PARAM", "write 必须为布尔值", 400)
+
+    raw_prefer = body.get("preferRecipes")
+    prefer_recipes: list[str] | None = None
+    if raw_prefer is not None:
+        if not isinstance(raw_prefer, list) or not all(isinstance(x, str) and x.strip() for x in raw_prefer):
+            raise WorkbenchError("INVALID_PARAM", "preferRecipes 必须为非空字符串数组", 400)
+        prefer_recipes = [x.strip() for x in raw_prefer]
+
+    try:
+        return first_cut.draft_storyboard_from_script(
+            root,
+            pid,
+            max_scenes=raw_max,
+            overwrite=raw_overwrite,
+            prefer_recipes=prefer_recipes,
+            write=raw_write,
+        )
+    except first_cut.FirstCutError as exc:
+        raise _wrap_domain_error(exc) from exc
+
+
+def clone_project_api(root: Path, source_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    try:
+        return workbench_ledger.clone_project(root, source_id, payload)
+    except workbench_ledger.LedgerError as exc:
+        raise _wrap_domain_error(exc) from exc
+
+
+def update_project_meta_api(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    try:
+        return workbench_ledger.update_project_meta(root, project_id, payload)
+    except workbench_ledger.LedgerError as exc:
+        raise _wrap_domain_error(exc) from exc
+
+
+def studio_ledger_api(root: Path, job_manager: JobManager) -> dict[str, Any]:
+    try:
+        return workbench_ledger.collect_studio_ledger(root, job_manager=job_manager)
+    except workbench_ledger.LedgerError as exc:
+        raise _wrap_domain_error(exc) from exc
 
 
 def get_overview(root: Path, job_manager: JobManager) -> dict[str, Any]:

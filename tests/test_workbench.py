@@ -594,3 +594,241 @@ def test_promote_style_http_and_immutable_guard(tmp_path: Path):
         server.job_manager.shutdown()
         server.shutdown()
         server.server_close()
+
+
+def test_w2_w4_http_endpoints_and_security(tmp_path: Path):
+    """覆盖 S6-W2/W4 全部新 HTTP 路由、list_projects 升级字段、jobs first_cut 与 CSRF 拦截。"""
+    import stat
+    import sys
+    import time
+
+    root = _build_isolated_workspace(tmp_path)
+    fonts_dir = root / "media" / "fonts"
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "NotoSansSC-Regular.otf", fonts_dir / "NotoSansSC-Regular.otf")
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "NotoSansSC-Black.otf", fonts_dir / "NotoSansSC-Black.otf")
+    shutil.copy2(REPO_ROOT / "media" / "fonts" / "fonts.json", fonts_dir / "fonts.json")
+
+    api.create_project(root, {
+        "projectId": "PROJECT-W2W4",
+        "title": "首版与账本集成测试",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "engine": "hyperframes",
+        "timingDriver": "speech",
+        "styleRef": "STYLE-002@1.0.0",
+        "script": "第一幕：为什么合规系统需要自动编排。\n\n第二幕：三步实现脚本到首版可审片交付。",
+        "createStarterStoryboard": False,
+    })
+
+    # 在隔离工作区写入最小 studio.py stub 供 /api/jobs action="first_cut" 子进程验证透传参数
+    (root / "tools").mkdir(parents=True, exist_ok=True)
+    stub_studio = root / "tools" / "studio.py"
+    stub_studio.write_text(
+        "import json, sys\nfrom pathlib import Path\n"
+        "Path(sys.argv[sys.argv.index('--project') + 1], 'runs').mkdir(exist_ok=True)\n"
+        "Path(sys.argv[sys.argv.index('--project') + 1], 'runs', 'last-cli.json').write_text(json.dumps(sys.argv[1:]), encoding='utf-8')\n"
+        "print(json.dumps({'ok': True, 'argv': sys.argv[1:]}))\n",
+        encoding="utf-8",
+    )
+
+    fake_claude = Path(__file__).resolve().parent / "fixtures" / "fake_claude.py"
+    wrapper = tmp_path / "claude_w2"
+    wrapper.write_text(f"#!/bin/sh\nexec '{sys.executable}' '{fake_claude}' \"$@\"\n", encoding="utf-8")
+    wrapper.chmod(wrapper.stat().st_mode | stat.S_IEXEC)
+
+    # 验证 _build_cli 对 first_cut 的白名单与参数校验
+    jm_check = api.JobManager(root)
+    cmd = jm_check._build_cli("first_cut", "PROJECT-W2W4", {
+        "autoTts": True,
+        "autoDraft": True,
+        "overwriteStoryboard": True,
+        "alignEngine": "whisperx",
+        "stopAfter": "check",
+        "changes": "测试首版",
+    })
+    assert "first-cut" in cmd
+    for flag in ("--auto-tts", "--auto-draft", "--overwrite-storyboard", "--align-engine", "whisperx", "--stop-after", "check", "--changes", "测试首版"):
+        assert flag in cmd
+    for bad_params in ({"alignEngine": "evil"}, {"stopAfter": "rm"}, {"autoTts": "yes"}):
+        with pytest.raises(api.WorkbenchError) as ei:
+            jm_check._build_cli("first_cut", "PROJECT-W2W4", bad_params)
+        assert ei.value.code == "INVALID_PARAM"
+
+    server = workbench.WorkbenchServer(("127.0.0.1", 0), root, REPO_ROOT / "workbench")
+    server.job_manager.claude_bin = str(wrapper)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        # 1. GET /api/projects/<id>/pipeline
+        st, _, raw = _http_req(f"{base}/api/projects/PROJECT-W2W4/pipeline")
+        assert st == 200
+        pipe = json.loads(raw)
+        assert pipe["projectId"] == "PROJECT-W2W4"
+        assert len(pipe["steps"]) == 7
+        assert pipe["readyForFirstCut"] is True
+
+        # 2. POST /api/projects/<id>/draft-storyboard（首次 200 -> 冲突 409 -> overwrite=true 200）
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/draft-storyboard",
+            method="POST",
+            body=json.dumps({"maxScenes": 4}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 200, raw.decode("utf-8", errors="ignore")
+        drafted = json.loads(raw)
+        assert drafted["written"] is True and drafted["sceneCount"] == 2
+
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/draft-storyboard",
+            method="POST",
+            body=json.dumps({}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 409
+        assert json.loads(raw)["code"] == "STORYBOARD_EXISTS"
+
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/draft-storyboard",
+            method="POST",
+            body=json.dumps({"overwrite": True}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 200
+
+        # 3. POST /api/projects/<id>/clone（201 + 409 重名 + 400 非法 ID）
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/clone",
+            method="POST",
+            body=json.dumps({"newProjectId": "PROJECT-W2W4-COPY", "title": "克隆副本", "includeAssets": False}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 201, raw.decode("utf-8", errors="ignore")
+        cloned = json.loads(raw)
+        assert cloned["projectId"] == "PROJECT-W2W4-COPY"
+        assert cloned["clonedFrom"] == "PROJECT-W2W4"
+        assert cloned["project"]["exports"] == []
+
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/clone",
+            method="POST",
+            body=json.dumps({"newProjectId": "PROJECT-W2W4-COPY"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 409
+        assert json.loads(raw)["code"] == "PROJECT_EXISTS"
+
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/clone",
+            method="POST",
+            body=json.dumps({"newProjectId": "../evil"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 400
+        assert json.loads(raw)["code"] == "INVALID_ID"
+
+        # 4. PATCH /api/projects/<id>/meta（200 归档/标签 + 400 FIELD_FORBIDDEN 拦截改 status）
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4-COPY/meta",
+            method="PATCH",
+            body=json.dumps({"archived": True, "tags": ["S6", "演示"], "notes": "归档备注", "title": "新副本标题"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 200, raw.decode("utf-8", errors="ignore")
+        meta_res = json.loads(raw)
+        assert meta_res["project"]["archived"] is True
+        assert meta_res["project"]["tags"] == ["S6", "演示"]
+
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4-COPY/meta",
+            method="PATCH",
+            body=json.dumps({"status": "approved"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 400
+        assert json.loads(raw)["code"] == "FIELD_FORBIDDEN"
+
+        # 验证 list_projects 补齐字段
+        st, _, raw = _http_req(f"{base}/api/projects")
+        assert st == 200
+        by_id = {p["projectId"]: p for p in json.loads(raw)["projects"]}
+        assert by_id["PROJECT-W2W4-COPY"]["archived"] is True
+        assert by_id["PROJECT-W2W4-COPY"]["tags"] == ["S6", "演示"]
+        assert by_id["PROJECT-W2W4-COPY"]["notes"] == "归档备注"
+        assert by_id["PROJECT-W2W4-COPY"]["updatedAt"]
+
+        # 5. POST /api/jobs action="first_cut"
+        st, _, raw = _http_req(
+            f"{base}/api/jobs",
+            method="POST",
+            body=json.dumps({
+                "action": "first_cut",
+                "projectId": "PROJECT-W2W4",
+                "params": {"autoTts": True, "stopAfter": "plan"},
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 202
+        fc_job = json.loads(raw)["job"]
+        deadline = time.monotonic() + 10.0
+        while time.monotonic() < deadline:
+            cur = server.job_manager.get_job(fc_job["id"])
+            if cur["status"] != "running":
+                fc_job = cur
+                break
+            time.sleep(0.05)
+        assert fc_job["status"] == "done", fc_job.get("logs")
+        cli_args = json.loads((root / "projects" / "PROJECT-W2W4" / "runs" / "last-cli.json").read_text(encoding="utf-8"))
+        assert cli_args[0] == "first-cut" and "--auto-tts" in cli_args and "--stop-after" in cli_args
+
+        # 6. POST /api/projects/<id>/agent-first-cut -> 202
+        st, _, raw = _http_req(
+            f"{base}/api/projects/PROJECT-W2W4/agent-first-cut",
+            method="POST",
+            body=json.dumps({"budgetUsd": 2.0, "note": "保持节奏紧凑"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 202, raw.decode("utf-8", errors="ignore")
+        afc_job = json.loads(raw)["job"]
+        assert afc_job["action"] == "agent_first_cut"
+        deadline = time.monotonic() + 10.0
+        while time.monotonic() < deadline:
+            cur = server.job_manager.get_job(afc_job["id"])
+            if cur["status"] != "running":
+                afc_job = cur
+                break
+            time.sleep(0.05)
+        assert afc_job["status"] in ("done", "done-with-warnings"), afc_job.get("logs")
+        assert afc_job["toVersion"] == "v001"
+        assert afc_job["costUsd"] == 0.68
+
+        # 7. GET /api/ledger（200 聚合校验）
+        st, _, raw = _http_req(f"{base}/api/ledger")
+        assert st == 200
+        ledger = json.loads(raw)
+        assert ledger["summary"]["totalProjects"] == 2
+        assert ledger["summary"]["archivedProjects"] == 1
+        assert ledger["summary"]["totalRevisions"] == 1
+        assert ledger["summary"]["totalCostUsd"] == pytest.approx(0.68)
+        assert ledger["summary"]["jobsTotal"] >= 2
+
+        # 8. 新写路由 CSRF 拦截（跨站 Origin 返回 403）
+        for route, mtd in (
+            ("/api/projects/PROJECT-W2W4/draft-storyboard", "POST"),
+            ("/api/projects/PROJECT-W2W4/agent-first-cut", "POST"),
+            ("/api/projects/PROJECT-W2W4/clone", "POST"),
+            ("/api/projects/PROJECT-W2W4/meta", "PATCH"),
+            ("/api/jobs", "POST"),
+        ):
+            st, _, raw = _http_req(
+                f"{base}{route}",
+                method=mtd,
+                body=b"{}",
+                headers={"Content-Type": "application/json", "Origin": "https://evil.example"},
+            )
+            assert st == 403, f"{mtd} {route} 未拦截跨站 Origin"
+            assert json.loads(raw)["code"] == "CSRF_ORIGIN_FORBIDDEN"
+    finally:
+        server.job_manager.shutdown()
+        server.shutdown()
+        server.server_close()

@@ -51,10 +51,95 @@ export async function renderStoryboardView(container, ctx) {
   let editMode = "form"; // form | json
   let saveErrors = [];
   let isDirty = false;
+  let pipelineData = null;
+  let pipelineSeq = 0;
+
+  const PIPELINE_STEP_LABELS = {
+    script: "脚本",
+    audio: "配音",
+    align: "对齐",
+    storyboard: "分镜",
+    assemble: "装配",
+    check: "质检",
+    render: "首版成片",
+  };
+  const DEFAULT_PIPELINE_KEYS = ["script", "audio", "align", "storyboard", "assemble", "check", "render"];
+
+  function stepStateCls(st) {
+    if (st === "done") return "is-done";
+    if (st === "optional") return "is-optional";
+    if (st === "failed") return "is-failed";
+    return "is-pending";
+  }
+
+  function renderPipelineInnerHtml(pipe) {
+    const steps = Array.isArray(pipe?.steps) && pipe.steps.length
+      ? pipe.steps
+      : DEFAULT_PIPELINE_KEYS.map((key) => ({ key, label: PIPELINE_STEP_LABELS[key], state: "pending", detail: "" }));
+    const nextLabel = pipe?.nextLabel || "";
+    const renderStep = steps.find((s) => s.key === "render");
+    const renderDone = renderStep?.state === "done"
+      || ["rendered", "awaiting_review", "approved"].includes(pipe?.status);
+
+    return `
+      <div class="pipeline-strip-head">
+        <div class="pipeline-strip-title">
+          <strong>从脚本到首版 · 7 步向导</strong>
+          <span class="mono pipeline-strip-meta">${escapeHtml(pipe?.engine || detail.project?.engine || "hyperframes")} · ${escapeHtml(pipe?.timingDriver || detail.project?.timingDriver || "speech")}</span>
+        </div>
+        <div class="pipeline-strip-next">
+          ${pipe
+            ? (nextLabel ? `<span class="mono">推荐下一步：<strong>${escapeHtml(nextLabel)}</strong></span>` : `<span class="mono">状态已同步</span>`)
+            : `<span class="mono" style="color:var(--ink-muted)">正在检测流程进度…</span>`}
+        </div>
+      </div>
+      <div class="pipeline-steps">
+        ${steps.map((s, idx) => `
+          <div class="pipeline-step ${stepStateCls(s.state)}" title="${escapeHtml(s.detail || "")}">
+            <span class="pipeline-step-dot" aria-hidden="true"></span>
+            <span class="pipeline-step-idx mono">${idx + 1}</span>
+            <span class="pipeline-step-label">${escapeHtml(PIPELINE_STEP_LABELS[s.key] || s.label || s.key)}</span>
+          </div>
+        `).join("")}
+      </div>
+      ${!isDirty && renderDone ? `
+        <div class="pipeline-goto-bar" id="sb-goto-review-bar">
+          <span>首版成片已就绪${detail.exports?.length ? `（共 ${detail.exports.length} 版导出）` : ""}，可立即进入暗箱审片与逐条批注对照。</span>
+          <button type="button" class="btn btn-primary btn-xs" id="sb-btn-goto-review">前往审片对照 →</button>
+        </div>
+      ` : ""}
+    `;
+  }
+
+  function updatePipelineDom(pipe) {
+    const strip = container.querySelector("#sb-pipeline-strip");
+    if (!strip) return;
+    strip.innerHTML = renderPipelineInnerHtml(pipe);
+    strip.querySelector("#sb-btn-goto-review")?.addEventListener("click", () => {
+      ctx.selectProject(pid);
+      ctx.navigate("review", pid);
+    });
+  }
+
+  async function refreshPipeline() {
+    const mySeq = ++pipelineSeq;
+    const res = await api.getPipeline(pid).catch(() => null);
+    if (mySeq !== pipelineSeq) return;
+    if (res) pipelineData = res;
+    updatePipelineDom(pipelineData);
+  }
+
+  function markDirty() {
+    if (!isDirty) {
+      isDirty = true;
+      container.querySelector("#sb-goto-review-bar")?.remove();
+    }
+  }
 
   ctx.onJobRefresh = async () => {
     if (isDirty) {
       ctx.toast("后台任务已完成；当前有未保存分镜/脚本改动，已保留草稿未覆盖");
+      refreshPipeline();
       return true;
     }
     detail = await api.getProject(pid);
@@ -204,6 +289,202 @@ export async function renderStoryboardView(container, ctx) {
     `;
   }
 
+  async function syncScriptIfChanged() {
+    if (scriptDraft !== (detail.script || "")) {
+      const res = await api.saveScript(pid, scriptDraft);
+      detail.script = scriptDraft;
+      ctx.toast(`已同步保存脚本（${res.chars} 字）`);
+    }
+  }
+
+  async function runDraftStoryboard({ overwrite = false, maxScenes = 6 } = {}) {
+    await syncScriptIfChanged();
+    const res = await api.draftStoryboard(pid, { overwrite, maxScenes });
+    sb = cloneJson(res.storyboard);
+    detail.storyboard = cloneJson(res.storyboard);
+    isDirty = false;
+    saveErrors = [];
+    selSceneIdx = 0;
+    selShotIdx = 0;
+    const warnHint = res.warnings?.length ? `（${res.warnings.length} 条提醒）` : "";
+    ctx.toast(`智能拆幕完成：${res.sceneCount ?? sb.scenes.length} 幕 / ${res.shotCount ?? 0} 镜${warnHint}`);
+    draw();
+    return res;
+  }
+
+  function openDraftConfirmModal() {
+    ctx.openModal("智能拆幕配参 · 确认覆盖", `
+      <form id="draft-sb-form" class="agent-modal">
+        <p class="agent-lead">当前项目已存在分镜（${sb.scenes.length} 幕）${isDirty ? "或有未保存改动" : ""}。系统将依据当前脚本切分幕次、估算帧区间并匹配兼容场景配方。</p>
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label" for="dsb-max-scenes">最大分幕数</label>
+            <input class="input mono" id="dsb-max-scenes" type="number" min="2" max="12" value="6">
+          </div>
+          <div class="field">
+            <label class="field-label">覆盖策略</label>
+            <label class="agent-check"><input type="checkbox" id="dsb-overwrite" checked> 覆盖已有分镜 (overwrite)</label>
+          </div>
+        </div>
+        <div id="dsb-err" class="error-banner" hidden></div>
+        <div class="agent-foot">
+          <button type="button" class="btn btn-sm btn-ghost" id="dsb-cancel">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="dsb-go">确认拆幕配参</button>
+        </div>
+      </form>
+    `);
+    const form = document.getElementById("draft-sb-form");
+    const errBox = document.getElementById("dsb-err");
+    document.getElementById("dsb-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const overwrite = document.getElementById("dsb-overwrite").checked;
+      const maxScenes = Math.max(2, Math.min(12, Number(document.getElementById("dsb-max-scenes").value || 6)));
+      const btn = document.getElementById("dsb-go");
+      btn.disabled = true;
+      try {
+        await runDraftStoryboard({ overwrite, maxScenes });
+        ctx.closeModal();
+      } catch (err) {
+        btn.disabled = false;
+        errBox.textContent = err.message || "拆幕失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
+  function openFirstCutModal() {
+    let fcMode = "deterministic"; // deterministic | agent
+    const defaultAlign = container.querySelector("#sb-align-engine")?.value || "funasr";
+    const hasSavedSb = Boolean(detail.storyboard && Array.isArray(detail.storyboard.scenes) && detail.storyboard.scenes.length > 0);
+    ctx.openModal(`一键生成首版 · ${pid}`, `
+      <form id="first-cut-form" class="agent-modal">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span class="field-label" style="margin:0">编排模式</span>
+          <div class="segmented" id="fc-mode-seg">
+            <button type="button" data-fc-mode="deterministic" class="active">确定性流水线</button>
+            <button type="button" data-fc-mode="agent">Agent 导演自动编排</button>
+          </div>
+        </div>
+
+        <div id="fc-det-opts" style="display:flex;flex-direction:column;gap:10px">
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="fc-stop-after">目标截止步骤</label>
+              <select class="select" id="fc-stop-after">
+                <option value="render" selected>render · 生成完整首版成片</option>
+                <option value="check">check · 仅完成装配与质检</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="fc-align-engine">对齐引擎</label>
+              <select class="select mono" id="fc-align-engine">
+                <option value="funasr" ${defaultAlign === "funasr" ? "selected" : ""}>funasr</option>
+                <option value="whisperx" ${defaultAlign === "whisperx" ? "selected" : ""}>whisperx</option>
+                <option value="hf-transcribe" ${defaultAlign === "hf-transcribe" ? "selected" : ""}>hf-transcribe</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <label class="agent-check"><input type="checkbox" id="fc-auto-tts" checked> 自动生成占位音 (autoTts)</label>
+            <label class="agent-check"><input type="checkbox" id="fc-auto-draft" checked> 按脚本补全分镜 (autoDraft)</label>
+            <label class="agent-check"><input type="checkbox" id="fc-overwrite-sb"> 覆盖已有分镜</label>
+          </div>
+        </div>
+
+        <div id="fc-agent-opts" style="display:none;flex-direction:column;gap:10px">
+          <div class="form-grid-3">
+            <div class="field">
+              <label class="field-label" for="fc-model">模型</label>
+              <input class="input mono" id="fc-model" list="fc-model-list" placeholder="默认（跟随 Claude Code）">
+              <datalist id="fc-model-list"><option value="opus"><option value="sonnet"><option value="haiku"></datalist>
+            </div>
+            <div class="field">
+              <label class="field-label" for="fc-budget">预算上限（美元）</label>
+              <input class="input mono" id="fc-budget" type="number" min="0.5" max="50" step="0.5" value="5">
+            </div>
+            <div class="field">
+              <label class="field-label">成片导出</label>
+              <label class="agent-check"><input type="checkbox" id="fc-auto-render" checked> 编排完成自动渲染</label>
+            </div>
+          </div>
+          <div class="agent-guard">Agent 仅可读写本项目目录 · 不加载额外 MCP · 到达预算自动停机 · 支持随时在任务控制台取消</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fc-note">可选导演附言 <span class="field-hint">节奏偏好、重点镜头或画面风格提醒</span></label>
+          <textarea class="textarea" id="fc-note" rows="2" placeholder="例如：开场 3 秒用高对比标题，中段节奏紧凑…"></textarea>
+        </div>
+
+        ${isDirty ? `<div class="agent-guard">提示：当前存在未保存的分镜草稿，建议先点击「校验并保存分镜」再执行${hasSavedSb ? "。" : "（未保存草稿不会自动写入磁盘）。"}</div>` : ""}
+        <div id="fc-err" class="error-banner" hidden></div>
+        <div class="agent-foot">
+          <button type="button" class="btn btn-sm btn-ghost" id="fc-cancel">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="fc-go">开始生成首版</button>
+        </div>
+      </form>
+    `);
+
+    const form = document.getElementById("first-cut-form");
+    const detBox = document.getElementById("fc-det-opts");
+    const agentBox = document.getElementById("fc-agent-opts");
+    const errBox = document.getElementById("fc-err");
+    document.getElementById("fc-cancel").addEventListener("click", () => ctx.closeModal());
+
+    form.querySelectorAll("#fc-mode-seg button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        fcMode = btn.dataset.fcMode;
+        form.querySelectorAll("#fc-mode-seg button").forEach((b) => b.classList.toggle("active", b === btn));
+        detBox.style.display = fcMode === "deterministic" ? "flex" : "none";
+        agentBox.style.display = fcMode === "agent" ? "flex" : "none";
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const btn = document.getElementById("fc-go");
+      btn.disabled = true;
+      const note = document.getElementById("fc-note").value.trim();
+      try {
+        await syncScriptIfChanged();
+        if (fcMode === "deterministic") {
+          const payload = {
+            autoTts: document.getElementById("fc-auto-tts").checked,
+            alignEngine: document.getElementById("fc-align-engine").value || "funasr",
+            autoDraft: document.getElementById("fc-auto-draft").checked,
+            overwriteStoryboard: document.getElementById("fc-overwrite-sb").checked,
+            stopAfter: document.getElementById("fc-stop-after").value || "render",
+          };
+          if (note) payload.changes = note;
+          await ctx.jobs.trigger("first_cut", pid, payload);
+          ctx.closeModal();
+        } else {
+          if (typeof Notification !== "undefined" && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+          }
+          const payload = {
+            model: document.getElementById("fc-model").value.trim() || null,
+            budgetUsd: Number(document.getElementById("fc-budget").value || 5),
+            autoRender: document.getElementById("fc-auto-render").checked,
+            note,
+          };
+          const out = await api.startAgentFirstCut(pid, payload);
+          ctx.closeModal();
+          ctx.toast("已启动 Agent 导演首版编排，可在任务控制台查看实时进度");
+          const jobId = out?.job?.id || out?.jobId;
+          if (jobId) ctx.jobs.watch(jobId);
+          else ctx.jobs.refresh();
+        }
+      } catch (err) {
+        btn.disabled = false;
+        errBox.textContent = err.message || "启动首版生成失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
   function draw() {
     ensureSelection();
     const curScene = sb.scenes[selSceneIdx];
@@ -233,6 +514,10 @@ export async function renderStoryboardView(container, ctx) {
         </div>
       </div>
 
+      <div class="pipeline-strip" id="sb-pipeline-strip">
+        ${renderPipelineInnerHtml(pipelineData)}
+      </div>
+
       ${saveErrors.length ? `<div class="error-banner"><strong>校验未通过：</strong><ul style="margin:6px 0 0 18px;padding:0">${saveErrors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
 
       <div class="sb-layout">
@@ -260,6 +545,10 @@ export async function renderStoryboardView(container, ctx) {
                 <button class="btn btn-xs btn-ghost" id="sb-btn-mix">混音</button>
               </div>
               <button class="btn btn-sm" id="sb-save-script">保存脚本</button>
+            </div>
+            <div class="sb-workflow-bar">
+              <button type="button" class="btn btn-sm" id="sb-btn-draft-sb">智能拆幕配参</button>
+              <button type="button" class="btn btn-primary btn-sm" id="sb-btn-first-cut">一键生成首版</button>
             </div>
             ${detail.audioInput ? `
               <div style="margin-top:8px;padding:6px 8px;background:#F7F6F3;border-radius:6px">
@@ -400,6 +689,12 @@ export async function renderStoryboardView(container, ctx) {
       </div>
     `;
 
+    // 绑定向导条内的前往审片按钮（初次缓存渲染时）
+    container.querySelector("#sb-btn-goto-review")?.addEventListener("click", () => {
+      ctx.selectProject(pid);
+      ctx.navigate("review", pid);
+    });
+
     // 切换项目（同步 hash 避免刷新丢失）
     container.querySelector("#sb-proj-switch").addEventListener("change", (e) => {
       ctx.navigate("storyboard", e.target.value);
@@ -410,18 +705,45 @@ export async function renderStoryboardView(container, ctx) {
     const scriptStat = container.querySelector("#sb-script-stat");
     scriptBox.addEventListener("input", () => {
       scriptDraft = scriptBox.value;
-      isDirty = true;
+      markDirty();
       const cnt = scriptDraft.replace(/\s+/g, "").length;
       if (scriptStat) scriptStat.textContent = `${cnt} 字 · 约 ${(cnt / 4.5).toFixed(1)}s`;
     });
     container.querySelector("#sb-save-script").addEventListener("click", async () => {
       try {
         const res = await api.saveScript(pid, scriptDraft);
+        detail.script = scriptDraft;
         isDirty = false;
         ctx.toast(`脚本已保存（${res.chars} 字）`);
+        refreshPipeline();
       } catch (err) {
         ctx.toast(err.message || "保存脚本失败", true);
       }
+    });
+
+    // 智能拆幕配参 & 一键生成首版
+    container.querySelector("#sb-btn-draft-sb")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const hasSavedSb = Boolean(detail.storyboard && Array.isArray(detail.storyboard.scenes) && detail.storyboard.scenes.length > 0);
+      if (hasSavedSb || isDirty) {
+        openDraftConfirmModal();
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await runDraftStoryboard({ overwrite: false });
+      } catch (err) {
+        btn.disabled = false;
+        if (err.status === 409 || err.code === "STORYBOARD_EXISTS") {
+          openDraftConfirmModal();
+        } else {
+          ctx.toast(err.message || "智能拆幕配参失败", true);
+        }
+      }
+    });
+
+    container.querySelector("#sb-btn-first-cut")?.addEventListener("click", () => {
+      openFirstCutModal();
     });
 
     container.querySelector("#sb-audio-upload")?.addEventListener("change", async (e) => {
@@ -489,6 +811,7 @@ export async function renderStoryboardView(container, ctx) {
       });
       selSceneIdx = sb.scenes.length - 1;
       selShotIdx = 0;
+      markDirty();
       draw();
     });
 
@@ -503,6 +826,7 @@ export async function renderStoryboardView(container, ctx) {
           sb.scenes[dst] = tmp;
           selSceneIdx = dst;
           selShotIdx = 0;
+          markDirty();
           draw();
         }
       });
@@ -528,6 +852,7 @@ export async function renderStoryboardView(container, ctx) {
         });
         selSceneIdx = si;
         selShotIdx = shots.length - 1;
+        markDirty();
         draw();
       });
     });
@@ -537,6 +862,7 @@ export async function renderStoryboardView(container, ctx) {
         sb.scenes.splice(Number(btn.dataset.delScene), 1);
         selSceneIdx = 0;
         selShotIdx = 0;
+        markDirty();
         draw();
       });
     });
@@ -544,18 +870,21 @@ export async function renderStoryboardView(container, ctx) {
     container.querySelector("#sb-del-shot")?.addEventListener("click", () => {
       curScene.shots.splice(selShotIdx, 1);
       selShotIdx = Math.max(0, selShotIdx - 1);
+      markDirty();
       draw();
     });
 
     // 表单双向同步到 sb 对象
-    if (editMode === "form") {
-      container.querySelector("#inp-scene-id").addEventListener("input", (e) => { curScene.sceneId = e.target.value; isDirty = true; });
-      container.querySelector("#inp-scene-title").addEventListener("input", (e) => { curScene.title = e.target.value; isDirty = true; });
-      container.querySelector("#inp-scene-int").addEventListener("change", (e) => { curScene.intensity = e.target.value; isDirty = true; });
-      container.querySelector("#inp-shot-id").addEventListener("input", (e) => { curShot.shotId = e.target.value; isDirty = true; });
-      container.querySelector("#inp-start-frame").addEventListener("change", (e) => { curShot.startFrame = Number(e.target.value || 0); isDirty = true; });
-      container.querySelector("#inp-end-frame").addEventListener("change", (e) => { curShot.endFrameExclusive = Number(e.target.value || 0); isDirty = true; });
-      container.querySelector("#inp-display-mode").addEventListener("change", (e) => { curShot.displayMode = e.target.value; isDirty = true; });
+    if (editMode === "json") {
+      container.querySelector("#sb-json-raw")?.addEventListener("input", markDirty);
+    } else if (editMode === "form") {
+      container.querySelector("#inp-scene-id").addEventListener("input", (e) => { curScene.sceneId = e.target.value; markDirty(); });
+      container.querySelector("#inp-scene-title").addEventListener("input", (e) => { curScene.title = e.target.value; markDirty(); });
+      container.querySelector("#inp-scene-int").addEventListener("change", (e) => { curScene.intensity = e.target.value; markDirty(); });
+      container.querySelector("#inp-shot-id").addEventListener("input", (e) => { curShot.shotId = e.target.value; markDirty(); });
+      container.querySelector("#inp-start-frame").addEventListener("change", (e) => { curShot.startFrame = Number(e.target.value || 0); markDirty(); });
+      container.querySelector("#inp-end-frame").addEventListener("change", (e) => { curShot.endFrameExclusive = Number(e.target.value || 0); markDirty(); });
+      container.querySelector("#inp-display-mode").addEventListener("change", (e) => { curShot.displayMode = e.target.value; markDirty(); });
 
       container.querySelector("#inp-recipe-ref").addEventListener("change", (e) => {
         const ref = e.target.value;
@@ -575,6 +904,7 @@ export async function renderStoryboardView(container, ctx) {
             curScene.params = {};
           }
         }
+        markDirty();
         draw();
       });
 
@@ -585,6 +915,7 @@ export async function renderStoryboardView(container, ctx) {
           delete curShot.recipeRef;
           delete curShot.params;
           curScene.params = cloneJson(shortEx);
+          markDirty();
           draw();
         }
       });
@@ -595,6 +926,7 @@ export async function renderStoryboardView(container, ctx) {
           delete curShot.recipeRef;
           delete curShot.params;
           curScene.params = cloneJson(longEx);
+          markDirty();
           draw();
         }
       });
@@ -622,7 +954,7 @@ export async function renderStoryboardView(container, ctx) {
             if (el.value === "") delete curScene.params[key];
             else curScene.params[key] = el.value;
           }
-          isDirty = true;
+          markDirty();
         };
         el.addEventListener("input", updateVal);
         el.addEventListener("change", updateVal);
@@ -639,6 +971,7 @@ export async function renderStoryboardView(container, ctx) {
             }
             curScene.params = curScene.params || {};
             curScene.params[k] = pickedPath;
+            markDirty();
             draw();
           });
         });
@@ -659,6 +992,7 @@ export async function renderStoryboardView(container, ctx) {
       }
       try {
         await api.saveStoryboard(pid, sb);
+        detail.storyboard = cloneJson(sb);
         isDirty = false;
         ctx.toast("分镜与配方参数校验通过，已写入 plan/storyboard.json");
         draw();
@@ -668,6 +1002,9 @@ export async function renderStoryboardView(container, ctx) {
         draw();
       }
     });
+
+    // 异步加载 7 步向导进度，仅局部更新 #sb-pipeline-strip
+    refreshPipeline();
   }
 
   draw();
