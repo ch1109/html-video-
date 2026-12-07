@@ -103,6 +103,16 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 审片签收、六类分诊与交付台 | 审片页顶部「确认批准为定稿」+ 右侧「交付与分诊」Tab | 经 `project_state` 门禁签收后一键导出正式交付包并下载 ZIP；聚合 `promote.triage_feedback` 展示 PRD §14.1 六类归因分布；并排模式独立 A/B 音轨切换与非破坏性 `<video>` 局部刷新 |
 | 候选风格晋升 L5 正式版（AT-12） | 资产中心 → 风格系统「晋升为 L5 正式版」（`POST /api/styles/promote`） | 必填目标 SemVer、审批人与不可变锁定确认框后晋升至 `versions/<ver>/` 并锁定，既有 L5 版本 sha256 与历史项目引用零改动 |
 
+## 从脚本到首版与日常管理（S6-W2 / S6-W4，2026-12-07）
+
+细节见 `system/decisions/ADR-009-s6-w2-w4-first-cut-and-ops.md`、`specs/S6-workbench/w2-tasks.md` 与 `specs/S6-workbench/w4-tasks.md`。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 7 步首版向导与智能拆幕（AT-10 独立） | `tools/first_cut.py`、`python tools/studio.py {draft-storyboard, first-cut}`、分镜页 `#sb-pipeline-strip` / `#sb-btn-draft-sb` | 识别 `voice.*` > `voice-tts.*` 音轨优先级及非口播 `optional` 状态；按脚本分段/时间戳估算连续帧区间，自动绑定兼容风格的 Scene 级配方与合法参数（409 防误覆盖）；分镜页支持确定性 `stopAfter` 流水线与受控 `Agent` 首版双模式弹窗 |
+| 成熟项目安全克隆与标签归档（S6-W4） | `tools/workbench_ledger.py`、`POST /api/projects/<id>/clone`、`PATCH /api/projects/<id>/meta`、总览页卡片操作 | 白名单拷贝创意输入并剥离历史导出、审片批注、交付包、隐藏文件与符号链接，源项目保持零改动；元数据仅开放 `title`/`archived`/`tags`/`notes` 原子写回，拦截 `status`/`exports`/`approval` 等禁止字段（`400 FIELD_FORBIDDEN`） |
+| 跨项目成本与运行可观测性账本 | `GET /api/ledger`、总览页「成本与运行账本 (W4)」 | 聚合全仓项目/归档/批准数、交付与导出产出、修订花费/耗时（缺失费用诚实标为 `unknown`）、待改/待确认批注与后台任务成功率；全栈浏览器 E2E 第 1–7 步（含真实 `first_cut` 至 `checked` 与 W4 账本）及 332 项 `pytest` 全绿通过 |
+
 真实沙箱验收：2 条批注经 REV-001（$1.41 / 320s）与续修 REV-002（$1.82 / 95s）后均 `verified`，沙箱外零改动。随后经用户授权由 Claude 模拟真实用户再跑 3 轮（含含糊批注、超出能力的批注），据此修复 Agent 被拒后放弃、渲染后无法再迭代等问题，修复后全新会话 0 次被拒一次修好（详见 ADR-007 §6）。沙箱已删除，证据在 `specs/S6-workbench/evidence/`。
 
 审片快捷键：空格 播放/暂停，←/→ 逐帧，Shift+←/→ ±1 秒，M 在此帧记批注；并排对照可「循环 ±1.5s」反复看批注处动效。

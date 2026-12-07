@@ -27,6 +27,13 @@ function setupSandbox() {
   fs.mkdirSync(path.join(root, "media/fonts"), { recursive: true });
   fs.mkdirSync(path.join(root, "media/footage"), { recursive: true });
   fs.cpSync(path.join(REPO_ROOT, "scenes/SCN-lightbox-dossier"), path.join(root, "scenes/SCN-lightbox-dossier"), { recursive: true });
+  fs.cpSync(path.join(REPO_ROOT, "scenes/SCN-lightbox-steps"), path.join(root, "scenes/SCN-lightbox-steps"), { recursive: true });
+  fs.cpSync(path.join(REPO_ROOT, "scenes/SCN-lightbox-balance"), path.join(root, "scenes/SCN-lightbox-balance"), { recursive: true });
+  fs.symlinkSync(path.join(REPO_ROOT, "tools"), path.join(root, "tools"));
+  const gsapSrc = path.join(REPO_ROOT, "node_modules/gsap/dist/gsap.min.js");
+  const gsapDst = path.join(root, "node_modules/gsap/dist/gsap.min.js");
+  fs.mkdirSync(path.dirname(gsapDst), { recursive: true });
+  fs.cpSync(gsapSrc, gsapDst);
   fs.cpSync(path.join(REPO_ROOT, "styles/STYLE-002/versions/1.0.0"), path.join(root, "styles/STYLE-002/versions/1.0.0"), { recursive: true });
   fs.cpSync(path.join(REPO_ROOT, "styles/STYLE-003/candidates/0.1.0"), path.join(root, "styles/STYLE-003/candidates/0.1.0"), { recursive: true });
   // 新增 1 个无外部证据依赖的干净候选风格用于 W3 晋升 L5 E2E 实测
@@ -96,7 +103,7 @@ function setupSandbox() {
     statusHistory: [{ status: "awaiting_review", at: "2026-12-07T00:00:00" }],
   }, null, 2));
 
-  fs.writeFileSync(path.join(root, ".gitignore"), ".workbench/\n*.mp4\n");
+  fs.writeFileSync(path.join(root, ".gitignore"), ".workbench/\n*.mp4\nnode_modules/\ntools\n");
   execFileSync("git", ["-C", root, "init", "-q"]);
   execFileSync("git", ["-C", root, "-c", "user.email=e2e@example.invalid", "-c", "user.name=e2e", "add", "-A"]);
   execFileSync("git", ["-C", root, "-c", "user.email=e2e@example.invalid", "-c", "user.name=e2e", "commit", "-qm", "init"]);
@@ -279,9 +286,183 @@ async function run() {
     assert.ok(promotedText.includes("STYLE-E2E-CAND@1.0.0"), "晋升后列表应展示 STYLE-E2E-CAND@1.0.0");
     assert.ok(promotedText.includes("L5 已批准 · 只读锁定"), "晋升版本应展示 L5 只读锁定状态");
 
+    // 6. W2 从脚本到首版闭环：新建 PROJECT-E2E-W2 → 智能拆幕配参 → 首版向导 stopAfter="check"
+    const screenshotDir = process.env.E2E_SCREENSHOT_DIR ? path.resolve(process.env.E2E_SCREENSHOT_DIR) : "";
+    if (screenshotDir) {
+      fs.mkdirSync(screenshotDir, { recursive: true });
+    }
+
+    await page.goto(`${url}/#projects`, { waitUntil: "networkidle0" });
+    await page.waitForSelector("#tb-new");
+    await page.click("#tb-new");
+    await page.waitForSelector("#new-proj-form");
+    await page.evaluate(() => {
+      const f = document.getElementById("new-proj-form");
+      f.elements.projectId.value = "PROJECT-E2E-W2";
+      f.elements.title.value = "W2 首版闭环项目";
+      f.elements.aspect.value = "1080x1920";
+      f.elements.engine.value = "hyperframes";
+      f.elements.timingDriver.value = "visual";
+      f.elements.audioPolicy.value = "none";
+      f.elements.styleRef.value = "STYLE-002@1.0.0";
+      f.elements.script.value = "第一幕开场说明核心问题。\n\n第二幕展示最终对比结论。";
+      f.elements.starter.checked = false;
+    });
+    await page.click('#new-proj-form button[type="submit"]');
+    await page.waitForSelector("#sb-pipeline-strip");
+    await page.waitForFunction(() => {
+      const strip = document.getElementById("sb-pipeline-strip");
+      return strip && !strip.innerText.includes("正在检测流程进度") && strip.querySelectorAll(".pipeline-step").length === 7;
+    });
+
+    // 智能拆幕配参
+    await page.click("#sb-btn-draft-sb");
+    await page.waitForFunction(() => document.body.innerText.includes("智能拆幕完成"));
+    await page.waitForFunction(() => {
+      const steps = document.querySelectorAll("#sb-pipeline-strip .pipeline-step");
+      return steps.length === 7 && steps[3].classList.contains("is-done") && document.body.innerText.includes("2 幕 / 2 镜");
+    });
+    const draftedSb = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/plan/storyboard.json"), "utf-8"));
+    assert.equal(draftedSb.scenes.length, 2, "智能拆幕应生成 2 幕");
+    let prevEnd = 0;
+    for (const sc of draftedSb.scenes) {
+      assert.ok(String(sc.recipeRef || "").startsWith("SCN-lightbox-"), `Scene 应绑定兼容 STYLE-002 的配方: ${sc.recipeRef}`);
+      assert.ok(sc.params && typeof sc.params === "object" && Object.keys(sc.params).length > 0, "Scene 级 params 必须非空");
+      for (const sh of sc.shots || []) {
+        assert.equal(sh.recipeRef, undefined, "禁止在 Shot 级写入 recipeRef");
+        assert.equal(sh.params, undefined, "禁止在 Shot 级写入 params");
+        assert.equal(sh.startFrame, prevEnd, "镜头帧区间必须连续无缺口");
+        assert.ok(sh.endFrameExclusive > sh.startFrame, "镜头结束帧必须大于起始帧");
+        prevEnd = sh.endFrameExclusive;
+      }
+    }
+
+    // 首版向导：以确定性模式 stopAfter="check" 真实跑通 plan → assemble → preview → check
+    await page.click("#sb-btn-first-cut");
+    await page.waitForSelector("#first-cut-form");
+    await page.select("#fc-stop-after", "check");
+    await page.evaluate(() => {
+      document.getElementById("fc-auto-draft").checked = false;
+    });
+    await page.click("#fc-go");
+    const fcDeadline = Date.now() + 90000;
+    let fcJob = null;
+    while (Date.now() < fcDeadline) {
+      fcJob = await page.evaluate(async () => {
+        const res = await fetch("/api/jobs");
+        const data = await res.json();
+        return (data.jobs || []).find((j) => j.action === "first_cut" && j.projectId === "PROJECT-E2E-W2") || null;
+      });
+      if (fcJob && fcJob.status !== "running") break;
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    assert.ok(fcJob && (fcJob.status === "done" || fcJob.status === "done-with-warnings"),
+      `first_cut 任务异常 (${fcJob?.status}): ${fcJob?.logs || ""}`);
+    await page.waitForFunction(() => {
+      const steps = document.querySelectorAll("#sb-pipeline-strip .pipeline-step");
+      return steps.length === 7 && steps[4].classList.contains("is-done") && steps[5].classList.contains("is-done");
+    });
+
+    const w2Proj = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/project.json"), "utf-8"));
+    assert.equal(w2Proj.status, "checked", "first_cut(stopAfter=check) 完成后项目状态应推进至 checked");
+    assert.ok(fs.existsSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/composition/index.html")));
+    assert.ok(fs.existsSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/composition/timing.js")));
+    assert.ok(fs.existsSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/checks/hf-check.result.json")));
+    assert.ok(fs.existsSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/checks/tokens-lint.json")));
+
+    if (screenshotDir) {
+      await page.evaluate(() => {
+        const body = document.getElementById("job-drawer-body");
+        if (body && !body.hidden) document.getElementById("job-drawer-toggle")?.click();
+        const mc = document.getElementById("main-canvas");
+        if (mc) mc.scrollTop = 0;
+        window.scrollTo(0, 0);
+        const ts = document.getElementById("toast-stack");
+        if (ts) ts.innerHTML = "";
+      });
+      await page.screenshot({ path: path.join(screenshotDir, "w2-storyboard-wizard.png"), fullPage: false });
+    }
+
+    // 7. W4 日常管理（克隆 / 标签 / 归档 / 恢复）与跨项目成本账本闭环
+    const revBeforeCloneRaw = fs.readFileSync(path.join(sbx.revProj, "project.json"), "utf-8");
+    await page.goto(`${url}/#projects`, { waitUntil: "networkidle0" });
+    await page.waitForSelector("#proj-status-seg");
+    await page.click('#proj-status-seg [data-val="approved"]');
+    await page.waitForSelector('[data-clone-pid="PROJECT-E2E-REV"]');
+    await page.click('[data-clone-pid="PROJECT-E2E-REV"]');
+    await page.waitForSelector("#clone-proj-form");
+    await page.evaluate(() => {
+      const f = document.getElementById("clone-proj-form");
+      f.elements.newProjectId.value = "PROJECT-E2E-CLONE";
+    });
+    await page.click("#clone-submit");
+    await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
+
+    const revAfterCloneRaw = fs.readFileSync(path.join(sbx.revProj, "project.json"), "utf-8");
+    assert.equal(revAfterCloneRaw, revBeforeCloneRaw, "克隆后原 PROJECT-E2E-REV 必须保持 approved 且零变更");
+    const clonedProj = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-CLONE/project.json"), "utf-8"));
+    assert.equal(clonedProj.clonedFrom, "PROJECT-E2E-REV");
+    assert.deepEqual(clonedProj.exports, [], "克隆副本必须剥离历史导出");
+    assert.equal(clonedProj.status, "planned");
+
+    // 编辑标签
+    await page.click('[data-meta-pid="PROJECT-E2E-CLONE"]');
+    await page.waitForSelector("#meta-proj-form");
+    await page.evaluate(() => {
+      document.querySelector('#meta-proj-form input[name="tags"]').value = "W4验收";
+    });
+    await page.click("#meta-submit");
+    await page.waitForFunction(() => {
+      const card = document.querySelector('[data-pid="PROJECT-E2E-CLONE"]');
+      return card && card.innerText.includes("W4验收");
+    });
+
+    // 归档 -> 切到已归档校验标签 -> 恢复
+    await page.click('[data-archive-pid="PROJECT-E2E-CLONE"]');
+    await page.waitForFunction(() => document.body.innerText.includes("已归档项目 PROJECT-E2E-CLONE"));
+    await page.click('#proj-status-seg [data-val="archived"]');
+    await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
+    const archivedCardText = await page.evaluate(() => document.querySelector('[data-pid="PROJECT-E2E-CLONE"]')?.innerText || "");
+    assert.ok(archivedCardText.includes("已归档"), "已归档筛选下应展示已归档标签");
+    await page.click('[data-archive-pid="PROJECT-E2E-CLONE"]');
+    await page.waitForFunction(() => document.body.innerText.includes("已恢复项目 PROJECT-E2E-CLONE"));
+    await page.click('#proj-status-seg [data-val="active"]');
+    await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
+
+    // 切到跨项目成本与运行账本
+    await page.click('#proj-view-seg [data-v="ledger"]');
+    await page.waitForSelector("#proj-ledger-host .ledger-kpi");
+    await page.waitForFunction(() => {
+      const host = document.getElementById("proj-ledger-host");
+      if (!host) return false;
+      const txt = host.innerText;
+      return txt.includes("PROJECT-E2E-REV")
+        && txt.includes("PROJECT-E2E-W2")
+        && txt.includes("PROJECT-E2E-CLONE")
+        && txt.includes("REV-001");
+    });
+
+    if (screenshotDir) {
+      await page.evaluate(() => {
+        const mc = document.getElementById("main-canvas");
+        if (mc) mc.scrollTop = 0;
+        window.scrollTo(0, 0);
+        const ts = document.getElementById("toast-stack");
+        if (ts) ts.innerHTML = "";
+      });
+      await page.screenshot({ path: path.join(screenshotDir, "w4-studio-ledger.png"), fullPage: false });
+    }
+
     assert.deepEqual(pageErrors, [], `页面 JS 错误: ${pageErrors.join("; ")}`);
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);
-    console.log(JSON.stringify({ ok: true, e2e: "workbench-w3-full-passed", finalStatus: finalProj.status, zipHref }));
+    console.log(JSON.stringify({
+      ok: true,
+      e2e: "workbench-w4-full-passed",
+      finalStatus: finalProj.status,
+      w2Status: w2Proj.status,
+      clonedFrom: clonedProj.clonedFrom,
+      zipHref,
+    }));
   } catch (err) {
     console.error("E2E_DIAG:", { pageErrors, consoleErrors, url: page ? page.url() : "" });
     throw err;
