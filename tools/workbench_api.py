@@ -30,7 +30,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools.engines import registry as engine_registry  # noqa: E402
-from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
+from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -82,6 +82,7 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "compare_variants",
     "draft_scene_preview",
     "open_hf_studio",
+    "open_engine_studio",
     "export_static_review",
 })
 PROJECT_WRITE_ACTIONS = frozenset({
@@ -613,8 +614,8 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     if res.issues:
         raise WorkbenchError("INIT_FAILED", res.issues[0]["message"], 409, res.issues)
 
-    # 若选择无预设风格且走 hyperframes 引擎，自动初始化项目本地可编辑 style/tokens.json 以免装配/检查断链
-    if not tokens_rel and engine == "hyperframes" and not (proj_dir / "style" / "tokens.json").is_file():
+    # 若选择无预设风格且引擎需要装配（hyperframes / remotion），自动初始化项目本地可编辑 style/tokens.json 以免装配/检查断链
+    if not tokens_rel and engine_registry.get(engine).supports.get("assemble") and not (proj_dir / "style" / "tokens.json").is_file():
         fallback_tok = next(
             (p for p in (
                 *sorted(root.glob("styles/*/versions/*/tokens.json")),
@@ -1522,6 +1523,20 @@ def export_static_review_page(root: Path, project_id: str) -> Path:
     return out_path
 
 
+def _wait_port(port: int, proc: subprocess.Popen, timeout: float) -> bool:
+    """等待本机端口可连接；进程提前退出则返回 False。"""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if proc.poll() is not None:
+            return False
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+                return True
+        except OSError:
+            time.sleep(0.3)
+    return False
+
+
 def _pick_free_port(start: int = 4321) -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
@@ -1535,9 +1550,74 @@ class JobManager:
         self.root = root
         self.store = workbench_jobs.JobStore(jobs_dir or (root / ".workbench" / "jobs"))
         self._lock = threading.Lock()
-        self._hf_procs: dict[str, subprocess.Popen] = {}
+        # 每个项目至多一个引擎 Studio 进程（HyperFrames preview / Remotion Studio），按进程组回收
+        self._studio_procs: dict[str, subprocess.Popen] = {}
         self.claude_bin: str | None = None  # 测试可注入假 claude；缺省自动查找
         workbench_agent.recover_interrupted(root, self.store)
+
+    @property
+    def _hf_procs(self) -> dict[str, subprocess.Popen]:  # 旧名兼容
+        return self._studio_procs
+
+    def _stop_studio(self, pid: str) -> None:
+        old_proc = self._studio_procs.pop(pid, None)
+        if old_proc and old_proc.poll() is None:
+            try:
+                os.killpg(old_proc.pid, 15)
+            except OSError:
+                old_proc.terminate()
+
+    def _open_engine_studio(self, job_id: str, action: str, pid: str, now: str) -> dict[str, Any]:
+        """按项目引擎打开对应的 Studio：hyperframes → HyperFrames preview；remotion → Remotion Studio；
+        html-director → 直接给导演 HTML。所有进程只监听 127.0.0.1，且遥测关闭 / 断网。"""
+        proj_dir = safe_resolve(self.root, f"projects/{pid}")
+        cfg = _read_json_safe(proj_dir / "project.json") or {}
+        spec = engine_registry.for_project(cfg)
+
+        def done(logs: str, url: str | None = None) -> dict[str, Any]:
+            job = {"id": job_id, "action": action, "projectId": pid, "status": "done", "startedAt": now,
+                   "finishedAt": datetime.now().isoformat(timespec="seconds"), "exitCode": 0, "logs": logs,
+                   "engine": spec.id}
+            if url:
+                job["studioUrl"] = url
+            return self.store.add(job)
+
+        if spec.id == "remotion":
+            rdir = proj_dir / "remotion"
+            missing = [rel for rel in ("src/index.ts", "src/generated/timing.ts", "src/generated/project.ts",
+                                       "src/generated/scenes.ts", "src/generated/tokens.ts")
+                       if not (rdir / rel).is_file()]
+            if missing:
+                return done("Remotion 工程尚未装配（缺少 " + "、".join(missing) + "），请先执行 plan 与 assemble。")
+            self._stop_studio(pid)
+            port = _pick_free_port()
+            args, cwd = spec.studio(proj_dir, port)
+            log_path = proj_dir / "runs" / "remotion-studio.log"
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(log_path, "wb") as log_f:
+                proc = _remotion.popen(args, cwd, stdin=subprocess.DEVNULL, stdout=log_f, stderr=subprocess.STDOUT)
+            self._studio_procs[pid] = proc
+            ready = _wait_port(port, proc, timeout=30.0)
+            url = f"http://127.0.0.1:{port}"
+            if not ready:
+                return done(f"Remotion Studio 未能在 30 秒内就绪（PID {proc.pid}），日志：projects/{pid}/runs/remotion-studio.log")
+            from tools.engines.remotion import STUDIO_BROWSER_EGRESS
+            return done(f"已启动 Remotion Studio：{url}（PID {proc.pid}；服务端断网、只监听本机，已关闭 Ask AI）。"
+                        "注意：在 Studio 里点 Render 导出的文件不进入导出登记，正式成片请用工作台的 render。"
+                        "Studio 页面本身的外连：" + "；".join(STUDIO_BROWSER_EGRESS) + "。", url)
+
+        comp_dir = proj_dir / "composition"
+        if spec.id == "html-director" or not (comp_dir / "index.html").is_file():
+            return done("该项目为纯 HTML 导演工程（无 composition/ 目录），工作台审片区已直接内置实时 HTML 播放器，无需另启 HyperFrames Studio。",
+                        f"/files/projects/{pid}/output_video.html")
+        self._stop_studio(pid)
+        port = _pick_free_port()
+        proc = subprocess.Popen(_hf.build_cmd(["preview", "--port", str(port)]), cwd=str(comp_dir), env=_hf.hf_env(),
+                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                start_new_session=True)
+        self._studio_procs[pid] = proc
+        studio_url = f"http://127.0.0.1:{port}"
+        return done(f"已在隔离遥测关闭状态下启动 HyperFrames Studio：{studio_url}（PID {proc.pid}）", studio_url)
 
     def start_revision(self, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         """发起 Agent 修订（只能经 /api/projects/<id>/revisions，不走通用 /api/jobs 白名单）。"""
@@ -1947,57 +2027,10 @@ window.__ready = true;
             }
             return self.store.add(job)
 
-        if action == "open_hf_studio":
+        if action in ("open_hf_studio", "open_engine_studio"):
             if not project_id:
-                raise WorkbenchError("PROJECT_REQUIRED", "open_hf_studio 需要 projectId", 400)
-            pid = validate_ident(project_id, "projectId")
-            proj_dir = safe_resolve(self.root, f"projects/{pid}")
-            comp_dir = proj_dir / "composition"
-            if not (comp_dir / "index.html").is_file():
-                job = {
-                    "id": job_id,
-                    "action": action,
-                    "projectId": pid,
-                    "status": "done",
-                    "startedAt": now,
-                    "finishedAt": now,
-                    "exitCode": 0,
-                    "logs": "该项目为纯 HTML 导演工程（无 composition/ 目录），工作台审片区已直接内置实时 HTML 播放器，无需另启 HyperFrames Studio。",
-                    "studioUrl": f"/files/projects/{pid}/output_video.html",
-                }
-                return self.store.add(job)
-
-            old_proc = self._hf_procs.get(pid)
-            if old_proc and old_proc.poll() is None:
-                try:
-                    os.killpg(old_proc.pid, 15)
-                except OSError:
-                    old_proc.terminate()
-            port = _pick_free_port()
-            cmd = _hf.build_cmd(["preview", "--port", str(port)])
-            proc = subprocess.Popen(
-                cmd,
-                cwd=str(comp_dir),
-                env=_hf.hf_env(),
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                start_new_session=True,
-            )
-            self._hf_procs[pid] = proc
-            studio_url = f"http://127.0.0.1:{port}"
-            job = {
-                "id": job_id,
-                "action": action,
-                "projectId": pid,
-                "status": "done",
-                "startedAt": now,
-                "finishedAt": now,
-                "exitCode": 0,
-                "logs": f"已在隔离遥测关闭状态下启动 HyperFrames Studio：{studio_url}（PID {proc.pid}）",
-                "studioUrl": studio_url,
-            }
-            return self.store.add(job)
+                raise WorkbenchError("PROJECT_REQUIRED", f"{action} 需要 projectId", 400)
+            return self._open_engine_studio(job_id, action, validate_ident(project_id, "projectId"), now)
 
         cmd = self._build_cli(action, project_id, params)
         if project_id and action in PROJECT_WRITE_ACTIONS:
@@ -2039,13 +2072,8 @@ window.__ready = true;
 
     def shutdown(self) -> None:
         self.store.shutdown()
-        for proc in self._hf_procs.values():
-            if proc.poll() is None:
-                try:
-                    os.killpg(proc.pid, 15)
-                except OSError:
-                    proc.terminate()
-        self._hf_procs.clear()
+        for pid in list(self._studio_procs):
+            self._stop_studio(pid)
 
 
 def list_revisions_api(root: Path, project_id: str) -> list[dict[str, Any]]:

@@ -711,7 +711,7 @@ export async function openNewProjectModal(ctx) {
         <div class="field">
           <label class="field-label">渲染引擎</label>
           <select class="select" name="engine">
-            ${engineList.map((e) => `<option value="${escapeHtml(e.id)}"${e.id === engineDefault ? " selected" : ""}>${escapeHtml(e.label)}（${escapeHtml(e.description)}）</option>`).join("")}
+            ${engineList.map((e) => `<option value="${escapeHtml(e.id)}" title="${escapeHtml(e.description)}"${e.id === engineDefault ? " selected" : ""}>${escapeHtml(e.label)}</option>`).join("")}
           </select>
         </div>
         <div class="field">

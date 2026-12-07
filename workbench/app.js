@@ -127,11 +127,21 @@ function updateTopbar() {
     topbarCrumb.textContent = pid ? `projects/${pid}/exports/` : "未选择项目";
     topbarActions.innerHTML = `
       <button class="btn btn-ghost btn-sm" id="tb-static">导出离线审核页</button>
-      <button class="btn btn-ghost btn-sm" id="tb-hf">HyperFrames 预览</button>
+      <button class="btn btn-ghost btn-sm" id="tb-studio" hidden>引擎 Studio</button>
       <button class="btn btn-primary btn-sm" id="tb-check">执行质检 (check)</button>
     `;
     document.getElementById("tb-static").addEventListener("click", () => pid && jobs.trigger("export_static_review", pid));
-    document.getElementById("tb-hf").addEventListener("click", () => pid && jobs.trigger("open_hf_studio", pid));
+    const studioBtn = document.getElementById("tb-studio");
+    studioBtn.addEventListener("click", () => pid && jobs.trigger("open_engine_studio", pid));
+    // 按项目引擎显示对应 Studio（HyperFrames 预览 / Remotion Studio / 打开导演 HTML）；引擎不提供则隐藏
+    const proj = state.projectsCache.find((p) => p.projectId === pid);
+    api.engines().then((res) => {
+      const eng = (res.engines || []).find((e) => e.id === ((proj && proj.engine) || res.default || "hyperframes"));
+      if (eng && eng.studioLabel && document.body.contains(studioBtn)) {
+        studioBtn.textContent = eng.studioLabel;
+        studioBtn.hidden = false;
+      }
+    }).catch(() => {});
     document.getElementById("tb-check").addEventListener("click", () => pid && jobs.trigger("check", pid));
   } else if (state.route === "storyboard") {
     topbarTitle.textContent = "分镜与配方编排";

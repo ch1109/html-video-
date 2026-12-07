@@ -493,7 +493,15 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
 
 
 def studio(p: Path, port: int) -> tuple[list[str], Path]:
-    return ["studio", "src/index.ts", "--port", str(port), "--ipv4"], rdir(p)
+    # --disable-ask-ai：关闭 Studio 内的 Ask AI（会把提问发往 remotion.dev）
+    return ["studio", "src/index.ts", "--port", str(port), "--ipv4", "--disable-ask-ai"], rdir(p)
+
+
+# Studio 前端（运行在用户浏览器，不受 NODE_OFFLINE 约束）实测的外连（2026-12-07，4.0.549，puppeteer 拦截记录）：
+STUDIO_BROWSER_EGRESS = (
+    "打开时向 bugs.remotion.dev 查询本版本已知缺陷（只带版本号，无开关可关）",
+    "仅在时间轴字体字段里编辑字体时请求 fonts.googleapis.com",
+)
 
 
 AGENT_BRIEF = """本项目使用 Remotion 引擎（React/TSX），工程在 `remotion/`：

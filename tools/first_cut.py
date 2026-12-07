@@ -265,7 +265,16 @@ def get_project_pipeline_status(root: Path | str, project_id: str) -> dict[str, 
         storyboard_detail = "缺少 plan/storyboard.json"
 
     # 5. assemble
-    if engine == "html-director":
+    if engine == "remotion":
+        gen = proj_dir / "remotion" / "src" / "generated"
+        need_gen = [n for n in ("timing.ts", "tokens.ts", "project.ts", "scenes.ts") if not (gen / n).is_file()]
+        if not need_gen:
+            assemble_state = "done"
+            assemble_detail = "已装配 Remotion 工程（remotion/src/generated）"
+        else:
+            assemble_state = "pending"
+            assemble_detail = "Remotion 工程缺少 " + "、".join(need_gen) + ("，请执行 plan" if "timing.ts" in need_gen else "，请执行 assemble")
+    elif engine == "html-director":
         if (proj_dir / "output_video.html").is_file():
             assemble_state = "done"
             assemble_detail = "已就绪 output_video.html（html-director）"
@@ -286,7 +295,25 @@ def get_project_pipeline_status(root: Path | str, project_id: str) -> dict[str, 
             assemble_detail = "尚未装配 composition/index.html"
 
     # 6. check
-    if engine == "html-director":
+    if engine == "remotion":
+        rc = _read_json_safe(proj_dir / "checks" / "remotion-check.json")
+        tl = _read_json_safe(proj_dir / "checks" / "tokens-lint.json")
+        if isinstance(rc, dict) and isinstance(tl, dict):
+            rc_st, tl_st = rc.get("status"), tl.get("status")
+            stale = [x for x in engine_registry.get("remotion").gate_checked(proj_dir, cfg) if x.startswith("STALE_CHECK:")]
+            if rc_st == "fail" or tl_st == "fail":
+                check_state = "failed"
+                check_detail = f"检查未通过（remotion={rc_st}, tokens={tl_st}）"
+            elif stale:
+                check_state = "pending"
+                check_detail = "工程已改动，质量检查需重跑"
+            else:
+                check_state = "done"
+                check_detail = f"质量检查通过（remotion={rc_st}, tokens={tl_st}）"
+        else:
+            check_state = "pending"
+            check_detail = "尚未执行质量检查"
+    elif engine == "html-director":
         dc = _read_json_safe(proj_dir / "checks" / "director-check.json")
         if isinstance(dc, dict) and dc.get("status") in ("pass", "needs-review"):
             cur_fp = director_fingerprint(proj_dir) if (proj_dir / "output_video.html").is_file() else None
@@ -352,7 +379,7 @@ def get_project_pipeline_status(root: Path | str, project_id: str) -> dict[str, 
         "audio": ("prepare_audio", "上传真实配音或启用占位 TTS"),
         "align": ("align_audio", "执行语音时间戳对齐"),
         "storyboard": ("draft_storyboard", "自动生成或编辑分镜草稿"),
-        "assemble": ("assemble", "装配合成工程" if engine == "hyperframes" else "准备导演入口 HTML"),
+        "assemble": ("assemble", "准备导演入口 HTML" if engine == "html-director" else "装配合成工程"),
         "check": ("check", "运行质量检查门禁"),
         "render": ("render", "渲染导出首版成片"),
     }
@@ -1039,7 +1066,7 @@ def run_first_cut(
 
     # 5. assemble（仅需要装配的引擎）
     if engine_registry.get(engine).supports.get("assemble"):
-        _log("正在装配 HyperFrames 合成工程...")
+        _log(f"正在装配 {engine_registry.get(engine).label} 工程...")
         r_asm = studio.assemble_cmd(proj_dir, root=root_p)
         if _merge_step(res, "assemble", r_asm, fail_next_action="修正配方兼容性、参数或 tokens 后重试"):
             return res

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import uuid
@@ -31,8 +32,9 @@ def repo_project_dir():
         shutil.rmtree(d, ignore_errors=True)
 
 
-def _project(tmp_path: Path) -> Path:
-    p = tmp_path / "RMT"
+def _project(base: Path, name: str | None = "RMT") -> Path:
+    """name=None 时 base 本身即项目目录（仓库内 projects/ZZ-PYTEST-RMT-*，工作台可按项目 ID 找到）。"""
+    p = base / name if name else base
     res = studio.init_project(p, title="Remotion 测试", engine="remotion", tokens_rel=TOKENS, style_ref="STYLE-002@1.0.0")
     assert res.final_status() == "pass", res.issues
     for sub in ("inputs", "plan"):
@@ -114,7 +116,7 @@ def test_plan_and_assemble_generate_engine_files(tmp_path):
     assert not [i for i in res.issues if i["severity"] == "blocking"], res.issues
     gen = p / "remotion/src/generated"
     proj_ts = json.loads((gen / "project.ts").read_text(encoding="utf-8").split("PROJECT = ", 1)[1].rsplit(" as const", 1)[0])
-    assert proj_ts == {"projectId": "RMT", "width": 1080, "height": 1920, "fps": 30, "durationInFrames": 220,
+    assert proj_ts == {"projectId": p.name, "width": 1080, "height": 1920, "fps": 30, "durationInFrames": 220,
                        "audio": "audio/voice-tts.wav"}
     assert (p / "remotion/public/audio/voice-tts.wav").is_file()
     assert sorted(x.name for x in (p / "remotion/public/fonts").iterdir()) == ["NotoSansSC-Black.otf", "NotoSansSC-Regular.otf"]
@@ -163,7 +165,7 @@ def test_compositions_output_parser():
 @pytest.mark.skipif(not rm.TSC_BIN.exists() or not (ROOT / "node_modules/.bin/remotion").exists(), reason="未安装 Remotion 依赖")
 def test_real_pipeline_render(repo_project_dir):
     """真实端到端（约 15 秒）：两幕、220 帧、带配音；check 拦截类型错误；成片规格与登记正确。"""
-    p = _project(repo_project_dir)
+    p = _project(repo_project_dir, None)
     for step in (studio.plan_project, studio.assemble_cmd, studio.preview_project):
         res = step(p)
         assert res.final_status() == "pass", (step.__name__, res.issues)
@@ -189,3 +191,70 @@ def test_real_pipeline_render(repo_project_dir):
                            capture_output=True, text=True, check=True)
     s = json.loads(probe.stdout)["streams"][0]
     assert (s["width"], s["height"], int(s["nb_read_packets"])) == (1080, 1920, 220)
+
+
+# ---------------------------------------------------------------- S7-F 工作台：按引擎打开 Studio、首版状态
+
+def test_first_cut_status_for_remotion(repo_project_dir):
+    from tools import first_cut
+    p = _project(repo_project_dir, None)
+    root = ROOT
+    st = {s["key"]: s for s in first_cut.get_project_pipeline_status(root, p.name)["steps"]}
+    assert st["assemble"]["state"] == "pending" and "timing.ts" in st["assemble"]["detail"]
+    studio.plan_project(p)
+    studio.assemble_cmd(p)
+    st = {s["key"]: s for s in first_cut.get_project_pipeline_status(root, p.name)["steps"]}
+    assert st["assemble"]["state"] == "done" and st["check"]["state"] == "pending"
+    fp = rm.fingerprint(p)
+    for name in ("remotion-check.json", "tokens-lint.json"):
+        (p / "checks" / name).write_text(json.dumps({"status": "pass", "metrics": {"fingerprint": fp}}), encoding="utf-8")
+    st = {s["key"]: s for s in first_cut.get_project_pipeline_status(root, p.name)["steps"]}
+    assert st["check"]["state"] == "done"
+    (p / "remotion/src/scenes/SC01.tsx").write_text("// 改动\n", encoding="utf-8")
+    st = {s["key"]: s for s in first_cut.get_project_pipeline_status(root, p.name)["steps"]}
+    assert st["check"]["state"] == "pending" and "重跑" in st["check"]["detail"]
+
+
+def _listen_addrs(pid: int) -> set[str]:
+    out = subprocess.run(["lsof", "-nP", "-a", "-iTCP", "-sTCP:LISTEN", "-g", str(pid)], capture_output=True, text=True).stdout
+    return set(re.findall(r"TCP (\S+):\d+ \(LISTEN\)", out))
+
+
+@pytest.mark.skipif(not (ROOT / "node_modules/.bin/remotion").exists(), reason="未安装 Remotion 依赖")
+def test_workbench_opens_remotion_studio_loopback_only(repo_project_dir, tmp_path):
+    import urllib.request
+
+    from tools import workbench_api as api
+    p = _project(repo_project_dir, None)
+    jm = api.JobManager(ROOT, jobs_dir=tmp_path / "jobs")
+    try:
+        job = jm.start_job("open_engine_studio", p.name)
+        assert job["engine"] == "remotion" and "studioUrl" not in job and "plan 与 assemble" in job["logs"]
+        studio.plan_project(p)
+        studio.assemble_cmd(p)
+        job = jm.start_job("open_hf_studio", p.name)  # 旧动作名仍可用，按引擎分派
+        url = job["studioUrl"]
+        assert url.startswith("http://127.0.0.1:") and "不进入导出登记" in job["logs"]
+        with urllib.request.urlopen(url, timeout=10) as r:
+            assert r.status == 200
+        proc = jm._studio_procs[p.name]
+        assert jm._hf_procs is jm._studio_procs
+        addrs = _listen_addrs(proc.pid)
+        assert addrs and addrs <= {"127.0.0.1"}, addrs
+    finally:
+        jm.shutdown()
+    assert proc.wait(timeout=15) is not None
+
+
+def test_workbench_studio_for_html_director(tmp_path):
+    from tools import workbench_api as api
+    root = tmp_path
+    d = root / "projects" / "DIR-1"
+    d.mkdir(parents=True)
+    (d / "project.json").write_text(json.dumps({"projectId": "DIR-1", "engine": "html-director"}), encoding="utf-8")
+    jm = api.JobManager(root, jobs_dir=tmp_path / "jobs")
+    try:
+        job = jm.start_job("open_engine_studio", "DIR-1")
+        assert job["studioUrl"] == "/files/projects/DIR-1/output_video.html" and job["engine"] == "html-director"
+    finally:
+        jm.shutdown()
