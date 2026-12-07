@@ -16,6 +16,16 @@ TELEMETRY_OFF = {
     "TRANSFORMERS_NO_ADVISORY_WARNINGS": "1",
 }
 OFFLINE = {"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
+# Node 子进程断网（S7 实测 Node 24.9）：NODE_USE_ENV_PROXY=1 时内置 http/https 与 fetch 都走环境代理，
+# 指向本机不可用端口即令所有外连立即 ECONNREFUSED；NO_PROXY 放行本机，Studio/渲染的本地服务不受影响。
+# Remotion 4.0.549 实查：未传 licenseKey 时 renderMedia/renderStill 不调用 @remotion/licensing 上报
+# （传 "free-license" 仍会上报，故禁止传）；Studio 服务端会请求 registry.npmjs.org 查更新——由本开关阻断。
+NODE_OFFLINE = {
+    "NODE_USE_ENV_PROXY": "1",
+    "HTTPS_PROXY": "http://127.0.0.1:9",
+    "HTTP_PROXY": "http://127.0.0.1:9",
+    "NO_PROXY": "localhost,127.0.0.1,::1",
+}
 
 
 def privacy_env(offline: bool = True, base: dict[str, str] | None = None) -> dict[str, str]:
@@ -26,6 +36,15 @@ def privacy_env(offline: bool = True, base: dict[str, str] | None = None) -> dic
     else:
         for k in OFFLINE:
             env.pop(k, None)
+    return env
+
+
+def node_offline_env(base: dict[str, str] | None = None) -> dict[str, str]:
+    """Node 引擎（Remotion）用：关遥测 + 断开一切非本机网络。"""
+    env = privacy_env(offline=True, base=base)
+    for k in ("https_proxy", "http_proxy", "no_proxy", "all_proxy", "ALL_PROXY"):
+        env.pop(k, None)
+    env.update(NODE_OFFLINE)
     return env
 
 

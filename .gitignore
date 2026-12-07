@@ -9,6 +9,11 @@ __pycache__/
 # HyperFrames 运行产物
 .hyperframes/
 
+# Remotion 运行产物（webpack 缓存、Studio 临时输出、由 assemble 复制的素材）
+projects/*/remotion/node_modules/
+projects/*/remotion/out/
+projects/*/remotion/public/
+
 # 大体积媒体：只入库校验摘要，不入库二进制
 *.mp4
 *.mov

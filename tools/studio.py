@@ -19,7 +19,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _cache, _hf, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
+from tools import _cache, _hf, _remotion, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
 from tools import project_state as ps, render as render_tool  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
@@ -87,6 +87,15 @@ def doctor() -> Result:
         disabled = "disabled" in (t.stdout + t.stderr).lower()
         res.add_check(Check("hf-telemetry", "pass" if disabled else "fail", None, "须为 disabled"))
 
+    rm_locked = json.loads((ROOT / "package.json").read_text())["devDependencies"].get("remotion")
+    rm_pkg = ROOT / "node_modules" / "remotion" / "package.json"
+    rm_v = json.loads(rm_pkg.read_text())["version"] if rm_pkg.is_file() else None
+    res.add_check(Check("remotion", "pass" if rm_v and rm_v == rm_locked else "fail", rm_v, f"锁定 {rm_locked}"))
+    try:
+        res.add_check(Check("remotion-browser", "pass", str(_remotion.browser_executable()),
+                            "本机 Chrome Headless Shell（禁止 Remotion 自动下载）"))
+    except _remotion.BrowserMissing as exc:
+        res.add_check(Check("remotion-browser", "fail", None, str(exc)))
     res.add_check(Check("align:funasr", "pass" if importlib.util.find_spec("funasr") else "not-tested",
                         None, "可选：中文字级对齐"))
     wx = ROOT / ".venv-whisperx" / "bin" / "python"
