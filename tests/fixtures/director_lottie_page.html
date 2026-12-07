@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0b0d12}#l{width:540px;height:960px}</style>
+<script src="./assets/vendor/lottie/lottie.min.js"></script></head><body><div id="l"></div>
+<script>
+// 最小 Lottie：一个圆从左上移到右下（0→60 帧），画面只由 goToAndStop(帧) 决定
+const anim = {v:"5.7.0",fr:30,ip:0,op:61,w:540,h:960,nm:"smoke",ddd:0,assets:[],layers:[{ddd:0,ind:1,ty:4,nm:"dot",sr:1,
+  ks:{o:{a:0,k:100},r:{a:0,k:0},p:{a:1,k:[{t:0,s:[80,120,0],o:{x:[0.3],y:[0]},i:{x:[0.2],y:[1]}},{t:60,s:[460,840,0]}]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},
+  ao:0,shapes:[{ty:"gr",it:[{ty:"el",p:{a:0,k:[0,0]},s:{a:0,k:[160,160]},nm:"e"},{ty:"fl",c:{a:0,k:[0.87,0.21,0.16,1]},o:{a:0,k:100},r:1,nm:"f"},
+  {ty:"tr",p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},r:{a:0,k:0},o:{a:0,k:100}}],nm:"g"}],ip:0,op:61,st:0,bm:0}]};
+const player = lottie.loadAnimation({container: document.getElementById("l"), renderer: "svg", loop: false, autoplay: false, animationData: anim});
+window.seekTo = (t) => player.goToAndStop(Math.min(60, t * 30), true);
+player.addEventListener("DOMLoaded", () => { window.seekTo(0); window.__ready = true; });
+</script></body></html>

@@ -382,7 +382,7 @@ TS_HEADER = "/* 自动生成：tools/compile_tokens.py ← {src}（{id}@{ver}）
 REMOTION_SCAN_EXT = {".ts", ".tsx", ".js", ".jsx", ".css"}
 # 逐帧渲染必须确定：动画只能由 useCurrentFrame() 驱动（director-craft；Remotion 官方要求）
 _NONDETERMINISTIC = re.compile(
-    r"\bMath\.random\s*\(|\bDate\.now\s*\(|\bnew\s+Date\s*\(|\bperformance\.now\s*\(|\brequestAnimationFrame\s*\("
+    r"\bMath\.random\s*\(|\bnew\s+(?:THREE\.)?Clock\s*\(|\.setAnimationLoop\s*\(|\bDate\.now\s*\(|\bnew\s+Date\s*\(|\bperformance\.now\s*\(|\brequestAnimationFrame\s*\("
     r"|\bset(?:Timeout|Interval)\s*\(|(?<![\w-])(?:animation|transition)(?:Name|Duration|Delay|TimingFunction)?\s*:"
     r"|(?<![\w-])(?:animation|transition)(?:-name|-duration|-delay|-timing-function)?\s*:")
 _TS_JS_EXT = {".ts", ".tsx", ".js", ".jsx"}

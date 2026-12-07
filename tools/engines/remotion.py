@@ -250,6 +250,23 @@ def total_frames(sb: dict) -> int:
     return max(sh["endFrameExclusive"] for sc in sb["scenes"] for sh in sc["shots"])
 
 
+# 固定种子伪随机（与 tools/runtime/seeded.js 同一算法）：替代 Math.random，保证逐帧渲染两次结果一致
+SEEDED_TS = """export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** 第 i 个确定值（与调用顺序无关，适合「第 i 个粒子」） */
+export const rngAt = (seed: number, i: number): number => mulberry32((seed >>> 0) ^ Math.imul((i + 1) >>> 0, 0x9e3779b1))();
+"""
+
+
 def assemble(p: Path, root: Path) -> Result:
     """生成 tokens.ts / fonts.ts / project.ts / scenes.ts，复制字体与音轨到 public/，为新幕补占位组件。"""
     res = Result(tool="remotion.assemble")
@@ -325,7 +342,8 @@ def assemble(p: Path, root: Path) -> Result:
                   "durationInFrames": total_frames(sb), "audio": audio_rel}
     (gen / "project.ts").write_text(GEN_HEADER + "export const PROJECT = "
                                     + json.dumps(project_ts, ensure_ascii=False, indent=2) + " as const;\n", encoding="utf-8")
-    res.artifacts += [str(gen / "scenes.ts"), str(gen / "project.ts")]
+    (gen / "seeded.ts").write_text(GEN_HEADER + SEEDED_TS, encoding="utf-8")
+    res.artifacts += [str(gen / "scenes.ts"), str(gen / "project.ts"), str(gen / "seeded.ts")]
     res.metrics.update(scenes=len(ok_ids), audio=audio_rel, durationInFrames=project_ts["durationInFrames"])
     res.nextAction = "编写 scenes/SCxx.tsx 后执行 studio.py preview / check"
     return res

@@ -149,6 +149,7 @@ async function run() {
       "--no-first-run",
       "--mute-audio",
       "--enable-webgl",
+      "--enable-unsafe-swiftshader", // 无 GPU 时显式用 SwiftShader 软件 WebGL（Chrome 已弃用隐式回退；S8 three.js 依赖）
       "--ignore-gpu-blocklist",
       "--font-render-hinting=none",
       `--window-size=${width},${height}`,

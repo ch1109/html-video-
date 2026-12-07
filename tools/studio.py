@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AI Video Studio 统一入口（PRD §11.4 / S3-T3）。
 
-支持子命令：doctor / init / status / plan / assemble / preview / check / render / resume / revise / draft-storyboard / first-cut。
+支持子命令：doctor / init / status / plan / assemble / preview / check / libs / render / resume / revise / draft-storyboard / first-cut。
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools import _cache, _hf, _remotion, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
-from tools import project_state as ps, render as render_tool  # noqa: E402
+from tools import project_state as ps, render as render_tool, vendor_libs  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
@@ -298,6 +298,50 @@ def preview_project(project: str | Path) -> Result:
     adv = ps.advance(p, "previewed")
     res.issues.extend(adv.issues)
     res.nextAction = "执行 studio.py check"
+    return res
+
+
+def libs_asset_root(p: Path, proj: dict) -> Path | None:
+    """HTML 引擎的资产根：hyperframes 为 composition/，html-director 为项目根；remotion 直接 import，返回 None。"""
+    eng = engine_registry.for_project(proj).id
+    return {"hyperframes": p / "composition", "html-director": p}.get(eng)
+
+
+def libs_project(project: str | Path) -> Result:
+    """S8-J3：把 project.json 声明的 vendorLibs 从锁定的 node_modules 复制到 assets/vendor/，生成 import map。"""
+    res = Result(tool="studio.libs")
+    p = Path(project)
+    if not (p / "project.json").is_file():
+        res.add_issue("PROJECT_MISSING", "缺少 project.json", location=str(p))
+        return res
+    proj = _read_proj(p)
+    names = proj.get("vendorLibs") or []
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        res.add_issue("VENDOR_LIBS_INVALID", "project.json 的 vendorLibs 必须是字符串数组", location=str(p / "project.json"))
+        return res
+    root = libs_asset_root(p, proj)
+    if root is None:
+        res.metrics["note"] = "remotion 项目直接 import npm 包（已锁版本），无需复制"
+        res.metrics["available"] = sorted(vendor_libs.LIBS)
+        return res
+    if not names:
+        res.metrics["note"] = "未声明 vendorLibs，无需复制"
+        res.metrics["available"] = sorted(vendor_libs.LIBS)
+        return res
+    try:
+        want = vendor_libs.install(names, root)
+    except vendor_libs.UnknownLib as exc:
+        res.add_issue("VENDOR_LIB_UNKNOWN", f"未知的库 {exc}；可用：{', '.join(sorted(vendor_libs.LIBS))}",
+                      location=str(p / "project.json"))
+        return res
+    except FileNotFoundError as exc:
+        res.add_issue("VENDOR_LIB_SOURCE_MISSING", str(exc), location="node_modules")
+        return res
+    res.metrics.update(libs={k: v["version"] for k, v in want["libs"].items()},
+                       importmapTag=vendor_libs.importmap_tag(names))
+    res.artifacts += [str((root / "assets/vendor/importmap.json").relative_to(p)),
+                      str((root / "assets/vendor/vendor-libs.json").relative_to(p))]
+    res.nextAction = "把 metrics.importmapTag 放进页面 <head>（在任何 type=module 脚本之前），再 import 这些库"
     return res
 
 
@@ -600,6 +644,8 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("status", "preview", "check"):
         sp = sub.add_parser(name, help=f"执行 {name}")
         sp.add_argument("--project", required=True)
+    sub.add_parser("libs", help="按 project.json 的 vendorLibs 复制锁版本动效库到 assets/vendor/（S8）").add_argument(
+        "--project", required=True)
 
     p_plan = sub.add_parser("plan", help="时间轴规划与 emit_timing（含缓存命中）")
     p_plan.add_argument("--project", required=True)
@@ -690,6 +736,8 @@ def main(argv: list[str] | None = None) -> int:
         return preview_project(a.project).emit(a.project)
     if a.cmd == "check":
         return check_project(a.project).emit(a.project)
+    if a.cmd == "libs":
+        return libs_project(a.project).emit(a.project)
     if a.cmd == "render":
         return render_project(a.project, changes=a.changes, quality=a.quality).emit(a.project)
     if a.cmd == "resume":

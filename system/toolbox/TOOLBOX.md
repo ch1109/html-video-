@@ -16,24 +16,24 @@
 
 | 项目 | ★ | 许可 | 最近更新 | 评级 | 建议 | 用途 | 重叠 | 隐私 | 理由 / 结论 | 评估单 |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | 32.8k | MIT | 2025-09-01 | **adopt** | — | 导入 Lottie 动态素材（设计师 AE 导出） | Remotion 可用 @remotion/lottie 逐帧驱动 | 纯本地；素材需授权 | S8-J3 已接入：html-director 内联 animationData + goToAndStop 实测确定；@remotion/lottie 已安装未做渲染实测 | — |
+| [mrdoob/three.js](https://github.com/mrdoob/three.js) | 120.6k | MIT | 2026-12-07 | **adopt** | — | 3D 镜头 | Remotion 有 @remotion/three | 纯本地 | S8-J3 已接入：html 引擎按 vendorLibs 复制 + import map；remotion 经 @remotion/three。两引擎真实渲染同帧两次逐字节一致（tests/test_motion_libs.py） | — |
+| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 34.2k | MIT | 2026-12-06 | **adopt** | — | React 写 3D 场景 | 同上 | 纯本地 | S8-J3 已接入（@remotion/three 依赖）：ThreeCanvas 真实 still 两次一致 | — |
 | [greensock/GSAP](https://github.com/greensock/GSAP) | 32.0k | GSAP Standard License | 2026-11-04 | **adopt** | — | 时间线动画库（hyperframes 合成使用） | — | 纯本地 | 已在用：assemble 复制 gsap 3.15.0 到 assets/vendor；GSAP Standard License（免费，非 OSI） | — |
+| [Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks) | 1.4k | MIT | 2026-11-18 | **adopt** | — | three.js 粒子与 VFX 系统 | 需配合 three.js；随机数须改为固定种子 | 纯本地 | S8-J3 已接入（连同 quarks.core）：粒子按种子随机重放到目标时间，html-director 真实渲染两次一致 | — |
+| [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) | 3.0k | Zlib | 2026-11-22 | **adopt** | — | three.js 后期（bloom、景深、色调） | — | 纯本地 | S8-J3 已接入：html-director bloom 实测；remotion 用 useMemo + useFrame(…,1) 手动合成（示例 tests/fixtures/remotion_three_scene.tsx） | — |
+| [cocopon/tweakpane](https://github.com/cocopon/tweakpane) | 4.8k | MIT | 2026-03-15 | **adopt** | — | 参数滑杆面板（预览页调参，不进入渲染） | — | 纯本地 | S8-J3 已接入复制（仅预览调参，不进入渲染路径） | — |
 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 43.7k | MIT | 2026-12-07 | **trial** | adopt | 数理/图解动画镜头（公式、坐标系、几何变换），渲染后作为素材 | 无（现有配方不擅长数学图解） | 纯本地；依赖 LaTeX/cairo，体积较大 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4：Manim CE + TinyTeX，渲染为透明视频素材） | — |
-| [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | 32.8k | MIT | 2025-09-01 | **trial** | adopt | 导入 Lottie 动态素材（设计师 AE 导出） | Remotion 可用 @remotion/lottie 逐帧驱动 | 纯本地；素材需授权 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3：html 引擎 vendor、remotion 经 @remotion/lottie） | — |
-| [LottieFiles/dotlottie-web](https://github.com/LottieFiles/dotlottie-web) | 1.0k | MIT | 2026-12-07 | **trial** | adopt | Lottie/dotLottie 播放（WASM 渲染） | 同上 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3） | — |
-| [mrdoob/three.js](https://github.com/mrdoob/three.js) | 120.6k | MIT | 2026-12-07 | **trial** | adopt | 3D 镜头 | Remotion 有 @remotion/three | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库：html 引擎 vendor 复制、remotion 经 @remotion/three） | — |
-| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 34.2k | MIT | 2026-12-06 | **trial** | adopt | React 写 3D 场景 | 同上 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3：Remotion 内 3D） | — |
-| [Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks) | 1.4k | MIT | 2026-11-18 | **trial** | adopt | three.js 粒子与 VFX 系统 | 需配合 three.js；随机数须改为固定种子 | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库） | — |
-| [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) | 3.0k | Zlib | 2026-11-22 | **trial** | adopt | three.js 后期（bloom、景深、色调） | — | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库） | — |
-| [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) | 1.9k | MIT | 2026-10-21 | **trial** | adopt | react-three-fiber 后期效果（Remotion + @remotion/three） | — | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库） | — |
-| [cocopon/tweakpane](https://github.com/cocopon/tweakpane) | 4.8k | MIT | 2026-03-15 | **trial** | adopt | 参数滑杆面板（预览页调参，不进入渲染） | — | 纯本地 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R3 动效库，仅调试） | — |
+| [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.3k | Apache-2.0 | 2024-08-14 | **trial** | — | 可视化关键帧编辑 | Remotion Studio 已覆盖 | — | S8：@theatre/core 0.7.2 已安装锁版本（remotion 内可 import，以 sequence.position=frame/fps 驱动）；未做渲染实测；上游 2024-08 起停更；@theatre/studio 为 AGPL 不入依赖 | — |
 | [storytold/effectcraft](https://github.com/storytold/effectcraft) | 9.6k | Apache-2.0 | 2026-12-07 | **trial** | adopt | Rust 写的动效与合成工具 | 与现有引擎功能重叠，视 CLI 能力接入 | 待实测 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4，本地编译） | — |
 | [blender/blender](https://github.com/blender/blender) | 23.2k | GPL-2.0-or-later | 2026-12-07 | **trial** | adopt | 3D 建模、动画、渲染（命令行渲染素材） | — | 离线渲染；外部资产库不用 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4） | — |
 | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 37.7k | GPL-3.0 | 2026-12-04 | **trial** | adopt | 让 Claude 通过 MCP 操作 Blender | 交互式辅助，不进入工作台 Agent 白名单 | 默认连接 PolyHaven、Sketchfab、Hyper3D 并带遥测：须全部关闭 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4，可选） | — |
 | [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | 20.8k | MIT | 2026-07-02 | **watch** | — | TS 程序化动画 | 与 Remotion 重叠 | 纯本地 | 与 Remotion 功能重叠；S8 非目标：不做第四引擎（用户清单中出现，已记录） | — |
 | [midrender/revideo](https://github.com/midrender/revideo) | 4.3k | MIT | 2026-07-15 | **watch** | — | Motion Canvas 分支，偏服务端渲染 | 与 Remotion 重叠 | 纯本地 | 同上 | — |
-| [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.3k | Apache-2.0 | 2024-08-14 | **reject** | — | 可视化关键帧编辑 | Remotion Studio 已覆盖 | — | 自 2024-08 起停更；S8 只把 @theatre/core 作为本地调试库（@theatre/studio 为 AGPL，不入依赖），不作为引擎 | — |
+| [LottieFiles/dotlottie-web](https://github.com/LottieFiles/dotlottie-web) | 1.0k | MIT | 2026-12-07 | **reject** | — | Lottie/dotLottie 播放（WASM 渲染） | 同上 | 纯本地 | S8 实测：默认从 jsdelivr/unpkg 下载 wasm 渲染器（违反离线），且由 requestAnimationFrame 驱动；lottie-web 已覆盖（.lottie 解包即 JSON） | — |
 | [juliangarnier/anime](https://github.com/juliangarnier/anime) | 75.6k | MIT | 2026-12-01 | **reject** | — | 网页动画库 | 与 GSAP 重叠 | — | 基于实时时钟，不适合逐帧确定性渲染 | — |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | 36.2k | MIT | 2026-12-07 | **reject** | — | React 动画库 | 与 GSAP / Remotion interpolate 重叠 | — | 同上 | — |
+| [pmndrs/react-postprocessing](https://github.com/pmndrs/react-postprocessing) | 1.9k | MIT | 2026-10-21 | **reject** | — | react-three-fiber 后期效果（Remotion + @remotion/three） | — | 纯本地 | S8 实测：Remotion 渲染时 <EffectComposer> 异步组装通道，错过每帧唯一一次 advance，输出空画面；改用原生 postprocessing 手动合成（已验证） | — |
 
 ## 剪辑、音频与素材处理
 

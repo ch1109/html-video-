@@ -357,6 +357,15 @@ def assemble_project(
     if has_gsap:
         shutil.copy2(gsap_src, vendor_dir / "gsap-3.15.0.min.js")
 
+    # S8-J3：project.json 声明的动效库（three / three-quarks / postprocessing / lottie / tweakpane / seeded）
+    declared_libs = proj.get("vendorLibs") or []
+    if declared_libs:
+        from tools import vendor_libs  # 延迟导入：只有声明了库的项目需要
+        try:
+            res.metrics["vendorLibs"] = {k: v["version"] for k, v in vendor_libs.install(declared_libs, comp)["libs"].items()}
+        except (vendor_libs.UnknownLib, FileNotFoundError) as exc:
+            res.add_issue("VENDOR_LIB_INVALID", f"vendorLibs 无法复制：{exc}", location="project.json")
+
     # 检测是否有配方依赖 STYLE-001 的 kit/ 运行时与颗粒贴图
     needs_kit = False
     for item in staged_scenes:

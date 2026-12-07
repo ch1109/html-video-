@@ -62,6 +62,14 @@ scripts/vendor_skills.py  sync：从 scratchpad 的 git checkout 按 sources.jso
     - Remotion 版本由 `generated/seeded.ts` 提供。
 - **验收**：html-director 和 remotion 各做一条 three.js 冒烟片（含粒子），真实渲染，并逐帧核对两次渲染结果的 hash 一致。
 
+### 3.1 实测修正（J3，2026-12-07）
+- 移除 `@lottiefiles/dotlottie-web`：默认从 jsdelivr/unpkg 下载 wasm（违反离线），且由 rAF 驱动；lottie-web 已覆盖。
+- 移除 `@react-three/postprocessing`：Remotion 渲染时 `<EffectComposer>` 异步组装通道，错过每帧唯一一次 advance，输出空画面
+  （实测）；改为原生 `postprocessing` 在 `useMemo` 中同步建通道、`useFrame(…, 1)` 接管渲染。
+- 新增 `quarks.core`（three.quarks 0.18 的运行时依赖，import map 需映射）。
+- 导出器加 `--enable-unsafe-swiftshader`：无 GPU 时 Chrome 已弃用隐式软件 WebGL 回退。
+- `studio.py libs` 为复制入口（hyperframes assemble 自动调用；html-director check 校验已复制且版本一致）。
+
 ## 4. 重依赖工具
 
 统一形态：

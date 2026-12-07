@@ -31,7 +31,7 @@ DEFAULT_BUDGET_USD = 5.0
 MAX_BUDGET_USD = 50.0
 PY = ".venv/bin/python"
 # revise：渲染后需再次修改时回到 revising 并失效相关缓存（只写本项目），否则 Agent 无法二次渲染迭代
-STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "preview", "check", "render", "revise", "draft-storyboard", "first-cut")
+STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "preview", "check", "libs", "render", "revise", "draft-storyboard", "first-cut")
 # 项目级 skill（.claude/skills/<name>/SKILL.md）：Agent 只放行这些名字的 Skill 调用（S7-G 实测 --setting-sources project 可加载）
 PROJECT_SKILLS = ("remotion-avs", "avs-motion-craft", "avs-style-library", "avs-reanimate", "avs-3d", "avs-talking-head")
 # S8 第三方动效 skill 的中文路由（vendor 原文在 third_party/skills/，只经路由用 Read 打开）
@@ -227,7 +227,7 @@ def build_prompt(
         "## 工具权限（照此使用，否则会白白被拒）",
         "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
-        f"{{status|plan|assemble|preview|check|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        f"{{status|plan|assemble|preview|check|libs|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试，不要因此放弃修改或渲染。",
         CRAFT_SKILLS_HINT,
         *engine_section(cfg),
@@ -302,7 +302,7 @@ def build_first_cut_prompt(
         "## 工具权限（照此使用，否则会白白被拒）",
         "- 查看文件、列目录、搜索：只用 Read / Glob / Grep，**不要**用 Bash 的 cd、ls、cat、head、find、管道。",
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
-        f"{{status|plan|assemble|preview|check|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
+        f"{{status|plan|assemble|preview|check|libs|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试。",
         CRAFT_SKILLS_HINT,
         *engine_section(cfg),

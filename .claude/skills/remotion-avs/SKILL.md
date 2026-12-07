@@ -14,7 +14,16 @@ description: AI Video Studio 中 Remotion 引擎项目（projects/<PID>/remotion
    `.venv/bin/python tools/studio.py {plan|assemble|preview|check|render} --project projects/<PID>`。
    vendor 中「打开 Studio」「npx remotion render」「npx remotion add」等指令**全部不适用**；Studio 由用户在工作台打开。
 2. **可用的包只有**：`remotion`（核心，含 `Interactive`、`Track`、`Sequence`、`Series`、`Easing`、`interpolate`、`spring`、
-   `Img`、`CanvasImage`、`AnimatedImage`、`HtmlInCanvas`、`Solid`、`Audio`、`OffthreadVideo`、`staticFile`）、`@remotion/fonts`、`react`。
+   `Img`、`CanvasImage`、`AnimatedImage`、`HtmlInCanvas`、`Solid`、`Audio`、`OffthreadVideo`、`staticFile`）、`@remotion/fonts`、`react`；
+   S8 新增（均精确锁版本）：`@remotion/three`（`ThreeCanvas`）+ `three` + `@react-three/fiber` + `postprocessing`（后期）
+   + `three.quarks`（粒子）、`@remotion/lottie`（`Lottie`，动画数据用 `staticFile` 本地 JSON）、
+   `@theatre/core`（仅以 `sequence.position = frame / fps` 驱动）。3D 场景的时间只来自 `useCurrentFrame()`，不用 `useFrame`
+   的 delta 累加、`THREE.Clock`、`setAnimationLoop`；随机用 `generated/seeded.ts` 的 `mulberry32` / `rngAt`
+   （three.quarks 的 `update(delta)` 须按帧号从 0 定步长重放到目标帧，或只用确定性的发射参数）。
+   **后期不要用 `@react-three/postprocessing` 的 `<EffectComposer>`**（未安装；实测渲染时每帧只 advance 一次，它异步组装通道
+   会错过，输出空画面）。写法：组件内 `useThree()` 取 `gl/scene/camera`，`useMemo` 同步建
+   `new EffectComposer(gl)` + `RenderPass` + `EffectPass(camera, new BloomEffect(...))`，`useFrame(() => composer.render(), 1)`
+   接管渲染（完整示例见 `tests/fixtures/remotion_three_scene.tsx`）。
    vendor 提到的 `@remotion/media`、`@remotion/effects`、`@remotion/transitions`（`TransitionSeries`）、`@remotion/shapes`、
    `@remotion/paths`、`@remotion/google-fonts` 等**未安装**，不要 import；确有需要写进报告的 notes，由用户决定是否引入。
    音频用核心包的 `<Audio>`（`Video.tsx` 已接好配音，一般不用再加）。

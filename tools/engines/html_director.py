@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import time
@@ -17,6 +18,9 @@ from tools.engines.base import EngineSpec
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DIRECTOR_EXPORTER = ROOT / "tools" / "export_html_video.mjs"
+
+
+_HTML_NONDET = re.compile(r"\bMath\.random\s*\(|\bnew\s+(?:THREE\.)?Clock\s*\(|\.setAnimationLoop\s*\(|\bDate\.now\s*\(|\bperformance\.now\s*\(")
 
 
 def fingerprint(p: Path) -> str:
@@ -60,6 +64,23 @@ def check(p: Path, proj: dict, root: Path, res: Result) -> bool:
     if missing_hooks:
         res.add_issue("DIRECTOR_HOOK_MISSING", f"output_video.html 缺少导出钩子: {missing_hooks}", location=str(html_p))
         return False
+    declared = proj.get("vendorLibs") or []
+    if declared:
+        from tools import vendor_libs
+        try:
+            bad = vendor_libs.stale(declared, p)
+        except (vendor_libs.UnknownLib, FileNotFoundError) as exc:
+            res.add_issue("VENDOR_LIB_INVALID", f"vendorLibs 无法解析：{exc}", location=str(p / "project.json"))
+            return False
+        if bad:
+            res.add_issue("VENDOR_LIBS_STALE", f"声明的动效库缺失或与锁定版本不一致：{bad[:5]}；先运行 studio.py libs",
+                          location=str(p / "assets/vendor"))
+            return False
+    nondet = sorted(set(m.group(0) for m in _HTML_NONDET.finditer(text)))
+    if nondet:
+        res.add_issue("DIRECTOR_NONDETERMINISTIC_HINT", f"页面含可能导致逐帧不一致的写法 {nondet}：画面须只由 seekTo(t) 决定"
+                      "（随机用 seeded.js；three 不用 Clock/setAnimationLoop）", severity="warning", location=str(html_p))
+
     exporter = Path(root) / "tools" / "export_html_video.mjs"
     if not exporter.is_file():
         exporter = DIRECTOR_EXPORTER

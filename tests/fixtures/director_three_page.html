@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports": {"three": "./assets/vendor/three/three.module.js", "quarks.core": "./assets/vendor/quarks-core/quarks.core.esm.js", "three.quarks": "./assets/vendor/three-quarks/three.quarks.esm.js", "postprocessing": "./assets/vendor/postprocessing/index.js", "seeded": "./assets/vendor/seeded/seeded.js"}}</script>
+<style>html,body{margin:0;background:#0b0d12;overflow:hidden}canvas{display:block}</style></head><body>
+<script type="module">
+import * as THREE from "three";
+import { BatchedRenderer, ParticleSystem, ConstantValue, IntervalValue, ConstantColor, SphereEmitter, RenderMode } from "three.quarks";
+import { EffectComposer, RenderPass, EffectPass, BloomEffect } from "postprocessing";
+import { withSeededMath, rngAt } from "seeded";
+const W = 540, H = 960, FPS = 30;
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#0b0d12");
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.9, 0.28, 160, 24),
+  new THREE.MeshStandardMaterial({ color: "#DF3628", roughness: 0.35, metalness: 0.2 }));
+scene.add(knot);
+// 背景星点：种子随机，位置只取决于下标
+const stars = new THREE.BufferGeometry(); const pos = new Float32Array(600 * 3);
+for (let i = 0; i < 600; i++) { pos[i*3] = (rngAt(7, i*3) - .5) * 20; pos[i*3+1] = (rngAt(7, i*3+1) - .5) * 30; pos[i*3+2] = -5 - rngAt(7, i*3+2) * 10; }
+stars.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: "#8fa3c8", size: 0.05 })));
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+composer.addPass(new EffectPass(cam, new BloomEffect({ intensity: 1.4, luminanceThreshold: 0.35 })));
+let batch = null, ps = null;
+function rebuildParticles(t) {
+  // 粒子只由 t 决定：每次 seek 用固定种子重建并按固定步长重放到 t
+  if (batch) { scene.remove(batch); scene.remove(ps.emitter); ps.dispose(); }
+  withSeededMath(42, () => {
+    batch = new BatchedRenderer();
+    ps = new ParticleSystem({
+      duration: 4, looping: true, startLife: new IntervalValue(0.8, 1.6), startSpeed: new IntervalValue(0.6, 1.4),
+      startSize: new IntervalValue(0.04, 0.12), startColor: new ConstantColor(new THREE.Vector4(1, 0.8, 0.5, 1)),
+      worldSpace: true, maxParticle: 400, emissionOverTime: new ConstantValue(120), shape: new SphereEmitter({ radius: 1.1 }),
+      material: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending }),
+      renderMode: RenderMode.BillBoard,
+    });
+    batch.addSystem(ps); scene.add(ps.emitter); scene.add(batch);
+    const steps = Math.round(t * FPS);
+    for (let i = 0; i < steps; i++) batch.update(1 / FPS);
+  });
+}
+window.seekTo = (t) => {
+  knot.rotation.set(t * 0.7, t * 1.1, 0);
+  knot.scale.setScalar(0.6 + 0.4 * Math.min(1, t / 1.2) ** 0.5);
+  cam.position.set(Math.sin(t * 0.4) * 1.2, 0.3, 6 - t * 0.4); cam.lookAt(0, 0, 0);
+  rebuildParticles(t);
+  composer.render();
+};
+window.seekTo(0);
+window.__ready = true;
+</script></body></html>
