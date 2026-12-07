@@ -27,5 +27,26 @@ description: AI Video Studio 的 3D 与数理镜头路由：需要 3D 物体/场
 - **素材接入**：
   - Blender、Manim 的产物写到 `projects/<PID>/assets/generated/<工具>/`，并在 `assets.json` 中登记来源脚本和参数；
   - 合成时与 tokens 配色对齐，Blender 材质颜色取自 tokens 的 hex。
-- **工具就绪**：Blender、Manim 由 S8-J4 安装到本机（`~/.avs-tools/`），封装脚本见 `tools/`。用 `studio.py doctor` 查看就绪状态。尚未就绪时如实说明，不得假装已渲染。
+- **工具就绪**：重依赖由 S8-J4 安装到本机（`~/.avs-tools/`），`studio.py doctor` 的 `metrics.localTools` 显示就绪状态。
+  未就绪时如实说明，不得假装已渲染。
+
+## Blender 用法（已接入：Blender 5.3.0）
+1. 在项目内写渲染脚本，例如 `projects/<PID>/assets/blender/<名>.py`，约定如下：
+   - 从 `sys.argv` 的 `--` 之后读取 `--out <目录>` 和自定义参数；
+   - 把带透明通道的 PNG 写进该目录，单帧或 `f0001.png` 式连续序列都可以；
+   - 颜色取 tokens 的 hex，换算为线性值，即 `(c/255)**2.2`；
+   - 完整示例见 `tests/fixtures/blender_spin.py`。
+2. 运行：`.venv/bin/python tools/blender_render.py --project projects/<PID> --script assets/blender/<名>.py --name <名> [--encode mov|webm|none] [--args k=v ...]`。
+   - 在断网沙箱里执行，并带 `--factory-startup --offline-mode`；
+   - 序列会自动编码为 ProRes 4444 带透明（`.mov`）；
+   - 产物登记到 `assets.json`，id 为 `blender-<名>`。
+3. 工作台 Agent **没有**这个命令的权限。需要 Blender 素材时，Agent 先写好脚本，再在报告 notes 里写明运行命令，由用户执行。
+4. 写脚本前按主题读 `third_party/skills/blender-skills/skills/<主题>/SKILL.md`。其中的资产下载（Poly Haven 等）一律不做。
+
+## blender-mcp（可选、交互式）
+- 用 `scripts/install/blender-mcp.sh` 安装（commit 69efd711，GPL-3.0）；
+- 用 `~/.avs-tools/blender-mcp/bin/blender-gui` 打开带 addon 的 Blender；
+- 是否注册到 Claude Code 由用户决定，命令由安装脚本打印；
+- 启动器已关闭遥测；
+- 它提供的 `generate_3d`、`generate_image`、`generate_video`、`search_assets`、`import_asset` 等工具依赖云端或在线资产库：**不要在 addon 中开启这些开关**（S8-E3 全部离线）。
 - **blender-mcp**：交互式 MCP，只供用户在 Claude Code 中手动使用，已关闭外部资产源和遥测；工作台 Agent 不能使用。

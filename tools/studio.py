@@ -104,6 +104,13 @@ def doctor() -> Result:
                         None, "可选：hyperframes transcribe 依赖"))
     for c in check_fonts(ROOT):
         res.add_check(c)
+    # S8-J4：本机重依赖工具（可选；缺失只提示，不影响 doctor 通过）
+    from tools import _local_tools
+    st = _local_tools.status()
+    res.metrics["localTools"] = {k: {"version": v["version"], "installed": v["installed"]} for k, v in st.items()}
+    for name, v in st.items():
+        if not v["installed"]:
+            res.add_issue("LOCAL_TOOL_MISSING", f"{name} 未安装（可选）：运行 {v['installer']}", severity="warning")
     res.nextAction = "环境就绪" if res.final_status() == "pass" else "按 fail/not-tested 项补齐环境"
     return res
 
