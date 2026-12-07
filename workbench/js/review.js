@@ -96,6 +96,78 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
   let compareRev = null;
   let cmpIdx = 0;
   let selectedRevId = null;
+  let triageData = null;
+  let triageLoading = false;
+  let delivering = false;
+
+  const ATTR_LABELS = [
+    ["local-project", "本地项目内容 (local-project)", "仅当前项目局部调整"],
+    ["expression", "表达策略与叙事 (expression)", "旁白/信息结构策略"],
+    ["recipe", "场景配方组件 (recipe)", "可沉淀到 scenes/ 配方"],
+    ["style-spec", "风格令牌约束 (style-spec)", "需评审后升级候选风格"],
+    ["global-aesthetic", "全局审美基准 (global-aesthetic)", "全局视觉/排版规则"],
+    ["tooling", "执行与质检工具 (tooling)", "渲染/检查器/脚本链"],
+  ];
+
+  async function loadTriage(force = false) {
+    if (triageLoading || (triageData && !force)) return;
+    triageLoading = true;
+    const panel = container.querySelector("#rv-triage-panel");
+    if (panel && rightTab === "delivery") {
+      const btn = panel.querySelector("#rv-triage-refresh");
+      if (btn) btn.textContent = "刷新中…";
+    }
+    try {
+      triageData = await api.triageFeedback(pid);
+    } catch (err) {
+      triageData = { total: 0, counts: {}, error: err.message || "分诊数据加载失败" };
+    } finally {
+      triageLoading = false;
+      if (rightTab === "delivery") {
+        const host = container.querySelector("#rv-triage-panel");
+        if (host) {
+          host.innerHTML = renderTriageInnerHtml();
+          host.querySelector("#rv-triage-refresh")?.addEventListener("click", () => loadTriage(true));
+        } else {
+          refreshSidePanel();
+        }
+      }
+    }
+  }
+
+  function renderTriageInnerHtml() {
+    const counts = triageData?.counts || {};
+    const totalFb = Number(triageData?.total || 0);
+    return `
+      <div class="section-head" style="margin-bottom:8px">
+        <h3 class="section-title">审片六类归因分诊 (PRD §14.1)</h3>
+        <button class="btn btn-xs" id="rv-triage-refresh">${triageLoading ? "刷新中…" : "刷新分诊"}</button>
+      </div>
+      ${triageLoading && !triageData ? `<div style="font-size:12px;color:#71717A">正在按六类归因统计批注…</div>` : `
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${ATTR_LABELS.map(([key, label, hint]) => {
+            const n = Number(counts[key] || 0);
+            const pct = totalFb > 0 ? Math.round((n / totalFb) * 100) : 0;
+            return `
+              <div style="font-size:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span>${escapeHtml(label)}</span>
+                  <span class="mono" style="font-weight:600">${n}</span>
+                </div>
+                <div style="height:5px;background:#F4F4F5;border-radius:3px;overflow:hidden;margin:3px 0 2px">
+                  <div style="height:100%;width:${pct}%;background:${n > 0 ? "#18181B" : "transparent"}"></div>
+                </div>
+                <div style="font-size:11px;color:#71717A">${escapeHtml(hint)}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:#52525B;line-height:1.5">
+          ${escapeHtml(triageData?.policyNote || "一次局部反馈不自动等同全局禁忌；style-spec / recipe / global-aesthetic 须验证后晋升。")}
+        </div>
+      `}
+    `;
+  }
 
   const fps = Number(detail.project?.delivery?.fps || 30);
 
@@ -650,6 +722,66 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       `;
     }
 
+    if (rightTab === "delivery") {
+      const isApproved = detail.project?.status === "approved";
+      const delivs = detail.deliverables || [];
+      const fmtSize = (bytes) => {
+        const b = Number(bytes || 0);
+        if (b >= 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+        return `${Math.max(1, Math.round(b / 1024))} KB`;
+      };
+      return `
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="panel panel-tight">
+            <div class="section-head" style="margin-bottom:8px">
+              <h3 class="section-title">五类交付物归档 (PRD §12.3)</h3>
+              <span class="status-pill"><span class="status-dot ${isApproved ? "dot-pass" : "dot-warn"}"></span>${isApproved ? "已批准 approved" : escapeHtml(detail.project?.status || "created")}</span>
+            </div>
+            <p style="font-size:12px;color:#52525B;margin:0 0 10px 0;line-height:1.5">
+              打包成片、可编辑工程与 Tokens、分镜及授权清单、质检报告与 DELIVERY.md；自动校验商业版权（禁止 unverified / reference-only / forbidden）。
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${isApproved ? `
+                <button class="btn btn-primary btn-sm" id="rv-deliver-official" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "生成正式交付包 (ZIP)"}</button>
+              ` : `
+                <button class="btn btn-sm" id="rv-deliver-draft" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "导出草案交付包 (ZIP)"}</button>
+                <span style="font-size:11px;color:#B45309;align-self:center">请先点击顶部「确认批准为定稿」后再导正式版</span>
+              `}
+            </div>
+          </div>
+
+          <div class="panel panel-tight">
+            <div class="section-head" style="margin-bottom:8px">
+              <h3 class="section-title">历史交付版本 (${delivs.length})</h3>
+            </div>
+            ${delivs.length ? delivs.map((d) => {
+              const cc = d.categoryCounts || {};
+              return `
+                <div style="padding:8px 0;border-bottom:1px solid rgba(24,24,27,0.08);font-size:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                    <span class="mono" style="font-weight:600">${escapeHtml(d.version)}</span>
+                    <span class="status-pill"><span class="status-dot ${d.draft ? "dot-warn" : "dot-pass"}"></span>${d.draft ? "草案 draft" : "正式 approved"}</span>
+                  </div>
+                  <div class="mono" style="font-size:11px;color:#71717A;margin:4px 0">
+                    ${escapeHtml((d.createdAt || "").replace("T", " "))} · ${fmtSize(d.zipBytes)} · 成片${cc.video || 0}/工程${cc.editable || 0}/清单${cc.storyboardAssets || 0}/质检${cc.qualityReports || 0}
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+                    ${d.zipUrl ? `<a class="btn btn-xs btn-primary" href="${escapeHtml(d.zipUrl)}" download="${escapeHtml(d.zipName || "")}">下载 ZIP</a>` : ""}
+                    ${d.deliveryMdUrl ? `<a class="btn btn-xs" href="${escapeHtml(d.deliveryMdUrl)}" target="_blank" rel="noopener">DELIVERY.md</a>` : ""}
+                    ${d.manifestUrl ? `<a class="btn btn-xs" href="${escapeHtml(d.manifestUrl)}" target="_blank" rel="noopener">Manifest</a>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="empty-state" style="padding:14px">暂无交付归档记录，点击上方按钮导出首份交付包。</div>`}
+          </div>
+
+          <div class="panel panel-tight" id="rv-triage-panel">
+            ${renderTriageInnerHtml()}
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <div class="panel panel-tight" style="display:flex;flex-direction:column;gap:12px">
         <div class="section-head" style="margin-bottom:0">
@@ -951,6 +1083,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           const out = await api.updateFeedback(pid, btn.dataset.fbSet, { status: btn.dataset.to });
           detail.feedback = out.items;
           detail.agentPrompt = out.agentPrompt;
+          triageData = null;
           if (btn.dataset.advance) {
             advanceCmp();
             seekBoth(currentSec);
@@ -1105,8 +1238,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (!side) return;
     side.innerHTML = `
       <div class="segmented" id="rv-side-tabs" style="width:100%">
-        <button data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}" style="flex:1">批注回写 (${(detail.feedback || []).length})</button>
-        <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检与复核 (${(detail.checks || []).length + (detail.reviewReports || []).length})</button>
+        <button data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}" style="flex:1">批注 (${(detail.feedback || []).length})</button>
+        <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检 (${(detail.checks || []).length + (detail.reviewReports || []).length})</button>
+        <button data-tab="delivery" class="${rightTab === "delivery" ? "active" : ""}" style="flex:1">交付与分诊 (${(detail.deliverables || []).length})</button>
         <button data-tab="info" class="${rightTab === "info" ? "active" : ""}" style="flex:1">脚本与规范</button>
       </div>
       ${renderRightPanelHtml()}
@@ -1115,6 +1249,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     side.querySelectorAll("#rv-side-tabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
         rightTab = btn.dataset.tab;
+        if (rightTab === "delivery" && !triageData) loadTriage();
         refreshSidePanel();
       });
     });
@@ -1141,6 +1276,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           });
           detail.feedback = out.items;
           detail.agentPrompt = out.agentPrompt;
+          triageData = null;
           ctx.toast(`已记录批注 ${out.item.id}`);
           refreshSidePanel();
           renderScrubberMarkers();
@@ -1180,6 +1316,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           const out = await api.updateFeedback(pid, btn.dataset.fbSet, { status: btn.dataset.to });
           detail.feedback = out.items;
           detail.agentPrompt = out.agentPrompt;
+          triageData = null;
           refreshSidePanel();
           refreshCompareBar();
           renderScrubberMarkers();
@@ -1207,6 +1344,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           const out = await api.deleteFeedback(pid, btn.dataset.fbDel);
           detail.feedback = out.items;
           detail.agentPrompt = out.agentPrompt;
+          triageData = null;
           selectedFb.delete(btn.dataset.fbDel);
           ctx.toast("已删除批注");
           refreshSidePanel();
@@ -1250,6 +1388,26 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     });
     side.querySelector("#rv-rerun-check")?.addEventListener("click", () => ctx.jobs.trigger("check", pid));
     side.querySelector("#rv-open-static")?.addEventListener("click", () => ctx.jobs.trigger("export_static_review", pid));
+    side.querySelector("#rv-triage-refresh")?.addEventListener("click", () => loadTriage(true));
+    const triggerDeliver = async (allowDraft) => {
+      if (delivering) return;
+      delivering = true;
+      refreshSidePanel();
+      try {
+        const out = await api.deliverProject(pid, { allowDraft });
+        if (out.detail) detail = out.detail;
+        else if (out.deliverables) detail.deliverables = out.deliverables;
+        const ver = out.result?.metrics?.version || detail.deliverables?.[0]?.version || "";
+        ctx.toast(`已生成${allowDraft ? "草案" : "正式"}交付包 ${ver}`);
+      } catch (err) {
+        ctx.toast(err.message || "导出交付包失败", true);
+      } finally {
+        delivering = false;
+        refreshSidePanel();
+      }
+    };
+    side.querySelector("#rv-deliver-official")?.addEventListener("click", () => triggerDeliver(false));
+    side.querySelector("#rv-deliver-draft")?.addEventListener("click", () => triggerDeliver(true));
   }
 
   function drawShell() {

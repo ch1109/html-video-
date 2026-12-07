@@ -318,6 +318,12 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             ))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/deliver", path)
+        if m and method == "POST":
+            body = self._read_json_body()
+            self._send_json(201, api.deliver_project_api(self.root, m.group(1), body))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/script", path)
         if m and method == "PUT":
             body = self._read_json_body()
@@ -397,6 +403,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if method == "POST" and path == "/api/styles/candidate":
             body = self._read_json_body()
             self._send_json(201, api.create_style_candidate(self.root, body))
+            return
+        if method == "POST" and path == "/api/styles/promote":
+            body = self._read_json_body()
+            self._send_json(201, api.promote_style_api(self.root, body))
             return
         if method == "GET" and path == "/api/recipes":
             self._send_json(200, {"recipes": api.list_recipes(self.root)})

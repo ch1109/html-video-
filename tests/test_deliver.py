@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""正式交付打包引擎与工作台 W3 交付/分诊测试（PRD §12.3 / AT-10 / W3）。"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import threading
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+
+from tools import deliver, workbench, workbench_api as api
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _seed_project(tmp_path: Path, *, status: str = "approved", bad_license: str | None = None) -> tuple[Path, Path]:
+    root = tmp_path / "ws"
+    proj = root / "projects" / "PROJECT-DLV-01"
+    for d in (
+        proj / "exports",
+        proj / "composition",
+        proj / "style",
+        proj / "plan",
+        proj / "checks",
+        proj / "review" / "frames",
+        proj / "inputs",
+        root / "media" / "footage",
+    ):
+        d.mkdir(parents=True, exist_ok=True)
+
+    (proj / "exports" / "v001.mp4").write_bytes(b"fake-mp4-video-stream")
+    (proj / "inputs" / "script.txt").write_text("测试交付旁白脚本\n", encoding="utf-8")
+    (proj / "inputs" / "captions.srt").write_text("1\n00:00:00,000 --> 00:00:02,000\n你好\n", encoding="utf-8")
+    (proj / "composition" / "index.html").write_text("<html><body>comp</body></html>", encoding="utf-8")
+    (proj / "style" / "tokens.json").write_text(json.dumps({"id": "LOCAL", "version": "0.1.0"}), encoding="utf-8")
+    (proj / "style" / "tokens.css").write_text(":root { --ground: #111; }\n", encoding="utf-8")
+    (proj / "checks" / "output.json").write_text(json.dumps({"tool": "check_output", "status": "pass"}), encoding="utf-8")
+    (proj / "review" / "review-note.md").write_text("# 审片结论\n通过\n", encoding="utf-8")
+    (proj / "review" / "frames" / "f01.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+
+    assets = [{"assetId": "AST-OK", "type": "image", "file": "media/footage/ok.png", "license": "commercial-ok"}]
+    if bad_license:
+        assets.append({"assetId": "AST-BAD", "type": "image", "file": "media/footage/bad.png", "license": bad_license})
+    (root / "media" / "catalog.json").write_text(json.dumps({"assets": assets}), encoding="utf-8")
+
+    sb_params: dict = {"cards": [{"title": "c1", "assetRef": "AST-OK"}]}
+    if bad_license:
+        sb_params["nested"] = {"slides": [{"assetId": "AST-BAD"}]}
+    (proj / "plan" / "storyboard.json").write_text(json.dumps({
+        "fps": 30,
+        "scenes": [{
+            "sceneId": "SC01",
+            "title": "开场",
+            "params": sb_params,
+            "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 60}],
+        }],
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    pj = {
+        "projectId": "PROJECT-DLV-01",
+        "title": "交付测试工程",
+        "status": status,
+        "engine": "hyperframes",
+        "timingDriver": "visual",
+        "delivery": {"width": 1080, "height": 1920, "fps": 30},
+        "exports": [{"version": "v001", "file": "exports/v001.mp4"}],
+    }
+    if status == "approved":
+        pj["approval"] = {"approvedBy": "reviewer", "approvedAt": "2026-12-07T10:00:00", "version": "v001"}
+    (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False, indent=2), encoding="utf-8")
+    return root, proj
+
+
+def test_deliver_approved_bundle_and_zip_integrity(tmp_path: Path):
+    root, proj = _seed_project(tmp_path, status="approved")
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "pass", res.issues
+
+    ver = res.metrics["version"]
+    assert ver == "v001"
+    bdir = proj / "deliverables" / ver
+    assert (bdir / "01-video" / "v001.mp4").is_file()
+    assert (bdir / "01-video" / "captions.srt").is_file()
+    assert (bdir / "02-editable" / "composition" / "index.html").is_file()
+    assert (bdir / "02-editable" / "style" / "tokens.css").is_file()
+    assert (bdir / "03-storyboard-assets" / "storyboard.json").is_file()
+    assert (bdir / "03-storyboard-assets" / "assets-license-inventory.json").is_file()
+    assert (bdir / "04-quality-reports" / "checks" / "output.json").is_file()
+    assert (bdir / "04-quality-reports" / "review" / "review-note.md").is_file()
+    assert (bdir / "DELIVERY.md").is_file()
+    assert (bdir / "delivery-manifest.json").is_file()
+
+    man = json.loads((bdir / "delivery-manifest.json").read_text(encoding="utf-8"))
+    assert man["approved"] is True
+    assert man["draft"] is False
+    expected_md_sha = hashlib.sha256((bdir / "DELIVERY.md").read_bytes()).hexdigest()
+    assert man["categories"]["docs"][0]["sha256"] == expected_md_sha
+
+    zip_path = bdir / f"PROJECT-DLV-01-{ver}-delivery.zip"
+    assert zip_path.is_file()
+    with zipfile.ZipFile(zip_path) as zf:
+        names = set(zf.namelist())
+        assert f"PROJECT-DLV-01-{ver}/01-video/v001.mp4" in names
+        assert f"PROJECT-DLV-01-{ver}/02-editable/style/tokens.css" in names
+        assert f"PROJECT-DLV-01-{ver}/03-storyboard-assets/assets-license-inventory.json" in names
+        assert f"PROJECT-DLV-01-{ver}/04-quality-reports/quality-summary.json" in names
+        assert f"PROJECT-DLV-01-{ver}/DELIVERY.md" in names
+        assert f"PROJECT-DLV-01-{ver}/delivery-manifest.json" in names
+
+
+def test_deliver_requires_approved_and_supports_draft(tmp_path: Path):
+    root, proj = _seed_project(tmp_path, status="awaiting_review")
+
+    blocked = deliver.build_delivery_bundle(proj, root=root)
+    assert blocked.final_status() == "blocked"
+    assert blocked.issues[0]["code"] == "DELIVERY_NOT_APPROVED"
+    assert not (proj / "deliverables").exists()
+
+    draft = deliver.build_delivery_bundle(proj, root=root, allow_draft=True)
+    assert draft.final_status() == "needs-review"
+    man = json.loads((proj / "deliverables" / "v001" / "delivery-manifest.json").read_text(encoding="utf-8"))
+    assert man["draft"] is True
+    assert man["approved"] is False
+    assert "草案" in (proj / "deliverables" / "v001" / "DELIVERY.md").read_text(encoding="utf-8")
+
+
+def test_deliver_blocks_unlicensed_and_reference_assets_even_in_nested_params(tmp_path: Path):
+    for lic in ("unverified", "reference-only", "forbidden"):
+        sub = tmp_path / f"case_{lic}"
+        root, proj = _seed_project(sub, status="approved", bad_license=lic)
+        res = deliver.build_delivery_bundle(proj, root=root)
+        assert res.final_status() == "blocked", lic
+        assert any(i["code"] == "LICENSE_VIOLATION" for i in res.issues)
+        assert not (proj / "deliverables").exists()
+
+
+def test_deliver_blocks_overwrite_unless_auto_increment_and_blocks_path_traversal(tmp_path: Path):
+    root, proj = _seed_project(tmp_path, status="approved")
+    outside = tmp_path / "secret.txt"
+    outside.write_text("TOP-SECRET", encoding="utf-8")
+    pj_path = proj / "project.json"
+    pj = json.loads(pj_path.read_text(encoding="utf-8"))
+    pj["exports"] = [{"version": "v001", "file": "../../secret.txt"}]
+    pj_path.write_text(json.dumps(pj), encoding="utf-8")
+    # 去掉 exports/*.mp4 确认不会从外部目录复制 secret.txt
+    (proj / "exports" / "v001.mp4").unlink()
+
+    first = deliver.build_delivery_bundle(proj, root=root)
+    assert not (proj / "deliverables" / "v001" / "01-video" / "secret.txt").exists()
+    assert first.metrics["version"] == "v001"
+
+    # 同一版本号不允许原地覆写
+    dup = deliver.build_delivery_bundle(proj, root=root, version="v001")
+    assert dup.final_status() == "blocked"
+    assert dup.issues[0]["code"] == "DELIVERY_EXISTS"
+
+
+def test_deliver_cli_independence_and_http_api(tmp_path: Path):
+    root, proj = _seed_project(tmp_path, status="approved")
+
+    # 1. AT-10 独立 CLI 调用 tools/deliver.py 与 tools/studio.py deliver
+    p1 = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "tools" / "deliver.py"), "--project", str(proj), "--version", "cli-v1"],
+        capture_output=True, text=True, check=False,
+    )
+    assert p1.returncode == 0, p1.stderr
+    assert (proj / "deliverables" / "cli-v1" / "PROJECT-DLV-01-cli-v1-delivery.zip").is_file()
+
+    p2 = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "tools" / "studio.py"), "deliver", "--project", str(proj), "--version", "cli-v2"],
+        capture_output=True, text=True, check=False,
+    )
+    assert p2.returncode == 0, p2.stderr
+    assert (proj / "deliverables" / "cli-v2" / "delivery-manifest.json").is_file()
+
+    # 2. 工作台 HTTP API POST /api/projects/<id>/deliver + detail.deliverables
+    server = workbench.WorkbenchServer(("127.0.0.1", 0), root, REPO_ROOT / "workbench")
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        req = urllib.request.Request(
+            f"{base}/api/projects/PROJECT-DLV-01/deliver",
+            data=json.dumps({}).encode(),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            assert resp.status == 201
+            out = json.loads(resp.read())
+        assert out["ok"] is True
+        vers = [d["version"] for d in out["detail"]["deliverables"]]
+        assert "v001" in vers and "cli-v1" in vers
+        assert out["deliverables"][0]["zipUrl"].startswith("/files/projects/PROJECT-DLV-01/deliverables/")
+
+        # 二次无版本号请求应自动递增保留历史版本，不覆盖既有 v001
+        req2 = urllib.request.Request(
+            f"{base}/api/projects/PROJECT-DLV-01/deliver",
+            data=json.dumps({}).encode(),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req2, timeout=10) as resp2:
+            assert resp2.status == 201
+            out2 = json.loads(resp2.read())
+        assert out2["deliverables"][0]["version"] == "v001-d2"
+        assert {d["version"] for d in out2["deliverables"]} >= {"v001", "v001-d2", "cli-v1", "cli-v2"}
+
+        # 未批准项目正式交付返回 409，allowDraft=True 返回 201
+        pj_path = proj / "project.json"
+        pj_cur = json.loads(pj_path.read_text(encoding="utf-8"))
+        pj_cur["status"] = "awaiting_review"
+        pj_path.write_text(json.dumps(pj_cur), encoding="utf-8")
+
+        req_blk = urllib.request.Request(
+            f"{base}/api/projects/PROJECT-DLV-01/deliver",
+            data=json.dumps({"allowDraft": False}).encode(),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            urllib.request.urlopen(req_blk, timeout=10)
+            raise AssertionError("未批准正式交付应当返回 409")
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 409
+            assert json.loads(exc.read())["code"] == "DELIVERY_NOT_APPROVED"
+
+        req_drf = urllib.request.Request(
+            f"{base}/api/projects/PROJECT-DLV-01/deliver",
+            data=json.dumps({"allowDraft": True, "version": "draft-1"}).encode(),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req_drf, timeout=10) as resp3:
+            assert resp3.status == 201
+            out3 = json.loads(resp3.read())
+        assert any(d["version"] == "draft-1" and d["draft"] is True for d in out3["deliverables"])
+    finally:
+        server.job_manager.shutdown()
+        server.shutdown()
+        server.server_close()

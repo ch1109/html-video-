@@ -19,7 +19,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _cache, _hf, assemble as assemble_tool, check_output, emit_timing, hf_check, make_contact_sheet, promote  # noqa: E402
+from tools import _cache, _hf, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, hf_check, make_contact_sheet, promote  # noqa: E402
 from tools import project_state as ps, render as render_tool  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
@@ -601,6 +601,11 @@ def main(argv: list[str] | None = None) -> int:
     p_prom.add_argument("--reason", default="")
     p_prom.add_argument("--evidence-base", default=None)
 
+    p_del = sub.add_parser("deliver", help="导出五类正式交付物与 ZIP 归档 (PRD §12.3 / W3)")
+    p_del.add_argument("--project", required=True)
+    p_del.add_argument("--version", default=None)
+    p_del.add_argument("--allow-draft", action="store_true")
+
     a = ap.parse_args(argv)
     if a.cmd == "doctor":
         return doctor().emit()
@@ -641,6 +646,10 @@ def main(argv: list[str] | None = None) -> int:
             ROOT, a.style_id, from_candidate=a.from_candidate, to_version=a.to_version,
             approver=a.approver, reason=a.reason, evidence_base=a.evidence_base,
         ).emit()
+    if a.cmd == "deliver":
+        return deliver_tool.build_delivery_bundle(
+            a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft
+        ).emit(a.project)
     return 2
 
 

@@ -35,6 +35,10 @@ export const api = {
     method: "POST",
     body: JSON.stringify(payload),
   }),
+  deliverProject: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/deliver`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
   getProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`),
   saveScript: (id, script) => request(`/api/projects/${encodeURIComponent(id)}/script`, {
     method: "PUT",
@@ -62,6 +66,10 @@ export const api = {
   }),
   listStyles: () => request("/api/styles"),
   createStyleCandidate: (payload) => request("/api/styles/candidate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  promoteStyle: (payload) => request("/api/styles/promote", {
     method: "POST",
     body: JSON.stringify(payload),
   }),

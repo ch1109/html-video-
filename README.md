@@ -91,7 +91,17 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 批注 → Agent 修订 → 新版本 | 审片页勾选批注 →「交给 Agent 修订」（`POST /api/projects/<id>/revisions`） | 无交互 Claude Code 子进程，权限白名单只写本项目、只跑 `studio.py`/`workbench_frames.py`/`ffprobe`；默认跟随用户模型、单次预算 5 美元、修完自动渲染 |
 | 逐条对照确认 / 退回续修 | 修订卡片「逐条对照确认」、总览页「待你确认」 | 左右同步跳到批注时间点；退回须附说明，可在同一会话续修 |
 | 审计与留档 | `projects/<PID>/review/revisions/REV-NNN.json`、`runs/effort-ledger.json` | 改动范围、越界识别（不回滚）、版本、花费、耗时、权限拒绝、成片终检需复核项均由代码生成 |
-| 任务持久化与取消 | 任务控制台 | `.workbench/jobs/` 持久化，进程组取消，重启后标记 `interrupted` 并释放批注 |
+| 任务持久化与取消 | 任务控制台 | `.workbench/jobs/` 持久化，进程组取消，重启后标记 `interrupted` 并释放批注，支持动作超时强杀与同项目互斥 409 |
+
+## 全链路加固与审片交付闭环（S6-W3，2026-12-07）
+
+细节见 `system/decisions/ADR-008-s6-w3-delivery-and-hardening.md` 与 `specs/S6-workbench/w3-tasks.md`。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 正式五类交付归档与 ZIP（AT-10 独立） | `tools/deliver.py`、`python tools/studio.py deliver --project ...`、`POST /api/projects/<id>/deliver` | 按 PRD §12.3 生成 `deliverables/<ver>/`（`01-video/`、`02-editable/`、`03-storyboard-assets/`、`04-quality-reports/`、`DELIVERY.md` + `delivery-manifest.json`）及可下载 ZIP；默认要求 `approved`（可 `--allow-draft` 导草案），递归拦截 `unverified`/`reference-only`/`forbidden` 与 `references/` 未授权素材（`LICENSE_VIOLATION`） |
+| 审片签收、六类分诊与交付台 | 审片页顶部「确认批准为定稿」+ 右侧「交付与分诊」Tab | 经 `project_state` 门禁签收后一键导出正式交付包并下载 ZIP；聚合 `promote.triage_feedback` 展示 PRD §14.1 六类归因分布；并排模式独立 A/B 音轨切换与非破坏性 `<video>` 局部刷新 |
+| 候选风格晋升 L5 正式版（AT-12） | 资产中心 → 风格系统「晋升为 L5 正式版」（`POST /api/styles/promote`） | 必填目标 SemVer、审批人与不可变锁定确认框后晋升至 `versions/<ver>/` 并锁定，既有 L5 版本 sha256 与历史项目引用零改动 |
 
 真实沙箱验收：2 条批注经 REV-001（$1.41 / 320s）与续修 REV-002（$1.82 / 95s）后均 `verified`，沙箱外零改动。随后经用户授权由 Claude 模拟真实用户再跑 3 轮（含含糊批注、超出能力的批注），据此修复 Agent 被拒后放弃、渲染后无法再迭代等问题，修复后全新会话 0 次被拒一次修好（详见 ADR-007 §6）。沙箱已删除，证据在 `specs/S6-workbench/evidence/`。
 

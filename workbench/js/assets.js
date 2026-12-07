@@ -116,6 +116,79 @@ export async function renderAssetsView(container, ctx) {
     });
   }
 
+  function openPromoteStyleModal(styleItem) {
+    const html = `
+      <form id="promote-style-form" style="display:flex;flex-direction:column;gap:12px">
+        <div class="report-box" style="margin:0;font-size:12px;color:#52525B">
+          源候选风格：<strong class="mono" style="color:#18181B">${escapeHtml(styleItem.ref)}</strong>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label">目标 L5 正式版本号 (SemVer)</label>
+            <input class="input mono" name="toVersion" required value="1.0.0" placeholder="1.0.0">
+          </div>
+          <div class="field">
+            <label class="field-label">审批人</label>
+            <input class="input" name="approver" required placeholder="例如：user">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">晋升理由与审美验收说明</label>
+          <input class="input" name="reason" placeholder="例如：已完成实测验证与审片闭环，固化为 L5 不可变正式版">
+        </div>
+        <div class="field">
+          <label class="field-label">可选证据基准目录 <span class="field-hint">仅候选自带 tokens.evidence.json 时需要</span></label>
+          <input class="input mono" name="evidenceBase" placeholder="留空默认仓库根目录">
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#18181B;background:#FEF3C7;padding:10px;border-radius:6px;cursor:pointer">
+          <input type="checkbox" id="prm-confirm-lock" name="confirmLock" style="margin-top:2px">
+          <span>我确认将该候选风格晋升为 <strong>L5 不可变正式版</strong>：目标版本创建后只读锁定、永久不可原地覆写，既有正式版本与历史项目引用保持不变（AT-12）。</span>
+        </label>
+        <div id="prm-err" class="error-banner" hidden></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
+          <button type="button" class="btn btn-ghost" id="prm-cancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="prm-submit">确认晋升并锁定</button>
+        </div>
+      </form>
+    `;
+    ctx.openModal(`晋升候选风格为 L5 正式版 · ${styleItem.id}`, html);
+    const form = document.getElementById("promote-style-form");
+    const errBox = document.getElementById("prm-err");
+    document.getElementById("prm-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const fd = new FormData(form);
+      const confirmLock = Boolean(document.getElementById("prm-confirm-lock")?.checked);
+      if (!confirmLock) {
+        errBox.textContent = "请先勾选不可变锁定确认框再提交晋升";
+        errBox.hidden = false;
+        return;
+      }
+      const btn = document.getElementById("prm-submit");
+      if (btn) btn.disabled = true;
+      try {
+        const res = await api.promoteStyle({
+          styleId: styleItem.id,
+          fromCandidate: styleItem.version,
+          toVersion: String(fd.get("toVersion") || "").trim(),
+          approver: String(fd.get("approver") || "").trim(),
+          reason: String(fd.get("reason") || "").trim(),
+          evidenceBase: String(fd.get("evidenceBase") || "").trim(),
+          confirmLock: true,
+        });
+        styles = res.styles || (await api.listStyles()).styles || styles;
+        ctx.closeModal();
+        ctx.toast(`风格 ${styleItem.id}@${String(fd.get("toVersion") || "").trim()} 已晋升为 L5 正式版并锁定`);
+        draw();
+      } catch (err) {
+        if (btn) btn.disabled = false;
+        errBox.textContent = err.message || "晋升失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
   function openCompatModal(recipeId) {
     const html = `
       <div style="display:flex;flex-direction:column;gap:12px">
@@ -210,10 +283,13 @@ export async function renderAssetsView(container, ctx) {
                   <h3 class="section-title mono">${escapeHtml(s.ref)}</h3>
                   <div class="section-sub">${escapeHtml(s.note || s.path)}</div>
                 </div>
-                <span class="status-pill">
-                  <span class="status-dot ${s.locked ? "dot-pass" : "dot-warn"}"></span>
-                  ${s.locked ? "L5 已批准 · 只读锁定" : `候选 (${escapeHtml(s.status)})`}
-                </span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="status-pill">
+                    <span class="status-dot ${s.locked ? "dot-pass" : "dot-warn"}"></span>
+                    ${s.locked ? "L5 已批准 · 只读锁定" : `候选 (${escapeHtml(s.status)})`}
+                  </span>
+                  ${!s.locked ? `<button class="btn btn-xs btn-primary" data-promote-style="${escapeHtml(s.ref)}">晋升为 L5 正式版</button>` : ""}
+                </div>
               </div>
 
               <div class="swatch-row">
@@ -487,6 +563,12 @@ export async function renderAssetsView(container, ctx) {
 
     container.querySelector("#btn-mix-check")?.addEventListener("click", openMixModal);
     container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
+    container.querySelectorAll("[data-promote-style]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const st = styles.find((x) => x.ref === el.dataset.promoteStyle);
+        if (st) openPromoteStyleModal(st);
+      });
+    });
     container.querySelectorAll("[data-recipe-compat]").forEach((el) => {
       el.addEventListener("click", () => openCompatModal(el.dataset.recipeCompat));
     });

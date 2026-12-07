@@ -29,6 +29,16 @@ function setupSandbox() {
   fs.cpSync(path.join(REPO_ROOT, "scenes/SCN-lightbox-dossier"), path.join(root, "scenes/SCN-lightbox-dossier"), { recursive: true });
   fs.cpSync(path.join(REPO_ROOT, "styles/STYLE-002/versions/1.0.0"), path.join(root, "styles/STYLE-002/versions/1.0.0"), { recursive: true });
   fs.cpSync(path.join(REPO_ROOT, "styles/STYLE-003/candidates/0.1.0"), path.join(root, "styles/STYLE-003/candidates/0.1.0"), { recursive: true });
+  // 新增 1 个无外部证据依赖的干净候选风格用于 W3 晋升 L5 E2E 实测
+  const candDir = path.join(root, "styles/STYLE-E2E-CAND/candidates/0.1.0");
+  fs.cpSync(path.join(REPO_ROOT, "styles/STYLE-003/candidates/0.1.0"), candDir, { recursive: true });
+  fs.rmSync(path.join(candDir, "tokens.evidence.json"), { force: true });
+  const candTok = JSON.parse(fs.readFileSync(path.join(candDir, "tokens.json"), "utf-8"));
+  candTok.id = "STYLE-E2E-CAND";
+  candTok.version = "0.1.0";
+  candTok.status = "draft";
+  fs.writeFileSync(path.join(candDir, "tokens.json"), JSON.stringify(candTok, null, 2));
+  fs.mkdirSync(path.join(root, "registry"), { recursive: true });
   for (const fn of ["NotoSansSC-Regular.otf", "NotoSansSC-Black.otf", "fonts.json"]) {
     const src = path.join(REPO_ROOT, "media/fonts", fn);
     if (fs.existsSync(src)) fs.cpSync(src, path.join(root, "media/fonts", fn));
@@ -239,9 +249,39 @@ async function run() {
     const finalProj = JSON.parse(fs.readFileSync(path.join(sbx.projDir || sbx.revProj, "project.json"), "utf-8"));
     assert.equal(finalProj.status, "approved");
 
+    // 4. W3 审片右侧「交付与分诊」Tab：生成正式交付包 + ZIP 下载校验 + 6 类归因分布
+    await page.click('#rv-side-tabs [data-tab="delivery"]');
+    await page.waitForSelector("#rv-deliver-official");
+    await page.waitForFunction(() => (document.getElementById("rv-triage-panel")?.innerText || "").includes("local-project"));
+    await page.click("#rv-deliver-official");
+    await page.waitForFunction(() => document.body.innerText.includes("下载 ZIP"));
+    const zipHref = await page.evaluate(() => document.querySelector('a[download$="-delivery.zip"]')?.getAttribute("href") || "");
+    assert.ok(zipHref.startsWith("/files/projects/PROJECT-E2E-REV/deliverables/"), `期望 ZIP 下载链接，实际：${zipHref}`);
+    const zipOk = await page.evaluate(async (href) => (await fetch(href)).status === 200, zipHref);
+    assert.equal(zipOk, true, "ZIP 归档接口应当可正常下载 (200)");
+    const triageHasLocal = await page.evaluate(() => (document.getElementById("rv-triage-panel")?.innerText || "").includes("local-project"));
+    assert.equal(triageHasLocal, true, "六类归因分诊面板应显示归因统计");
+
+    // 5. W3 「资产与基因库 → 风格系统」：将候选风格晋升为 L5 不可变正式版
+    await page.goto(`${url}/#assets`, { waitUntil: "networkidle0" });
+    await page.waitForSelector('[data-promote-style="STYLE-E2E-CAND@0.1.0"]');
+    await page.click('[data-promote-style="STYLE-E2E-CAND@0.1.0"]');
+    await page.waitForSelector("#promote-style-form");
+    await page.evaluate(() => {
+      const f = document.getElementById("promote-style-form");
+      f.elements.approver.value = "e2e-reviewer";
+      f.elements.reason.value = "E2E 晋升验收";
+      document.getElementById("prm-confirm-lock").checked = true;
+    });
+    await page.click("#prm-submit");
+    await page.waitForFunction(() => document.body.innerText.includes("STYLE-E2E-CAND@1.0.0"));
+    const promotedText = await page.evaluate(() => document.body.innerText);
+    assert.ok(promotedText.includes("STYLE-E2E-CAND@1.0.0"), "晋升后列表应展示 STYLE-E2E-CAND@1.0.0");
+    assert.ok(promotedText.includes("L5 已批准 · 只读锁定"), "晋升版本应展示 L5 只读锁定状态");
+
     assert.deepEqual(pageErrors, [], `页面 JS 错误: ${pageErrors.join("; ")}`);
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);
-    console.log(JSON.stringify({ ok: true, e2e: "workbench-p0-p1-passed", finalStatus: finalProj.status }));
+    console.log(JSON.stringify({ ok: true, e2e: "workbench-w3-full-passed", finalStatus: finalProj.status, zipHref }));
   } catch (err) {
     console.error("E2E_DIAG:", { pageErrors, consoleErrors, url: page ? page.url() : "" });
     throw err;

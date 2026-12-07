@@ -29,7 +29,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs  # noqa: E402
+from tools import _hf, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -298,6 +298,52 @@ def _collect_revision_frames(root: Path, proj_dir: Path) -> dict[str, list[dict[
     return out
 
 
+def _collect_deliverables(root: Path, proj_dir: Path) -> list[dict[str, Any]]:
+    """扫描 projects/<id>/deliverables/<ver>/ 下的正式/草案交付包并按创建时间倒序排列。"""
+    deliv_root = proj_dir / "deliverables"
+    if not deliv_root.is_dir():
+        return []
+    rows: list[dict[str, Any]] = []
+    for sub in sorted(deliv_root.iterdir()):
+        if not sub.is_dir() or sub.name.startswith("."):
+            continue
+        ver = sub.name
+        man_path = sub / "delivery-manifest.json"
+        md_path = sub / "DELIVERY.md"
+        man = _read_json_safe(man_path) if man_path.is_file() else {}
+        if not isinstance(man, dict):
+            man = {}
+        zip_name = str(man.get("zipFile") or f"{proj_dir.name}-{ver}-delivery.zip")
+        zip_path = sub / zip_name
+        if not zip_path.is_file():
+            zips = sorted(sub.glob("*-delivery.zip"))
+            zip_path = zips[0] if zips else zip_path
+        cats = man.get("categories") or {}
+        cat_counts = {
+            k: (len(v) if isinstance(v, list) else int(v or 0))
+            for k, v in cats.items()
+        } if isinstance(cats, dict) else {}
+        mtime = sub.stat().st_mtime
+        rows.append({
+            "version": man.get("version") or ver,
+            "draft": bool(man.get("draft", False)),
+            "approved": bool(man.get("approved", False)),
+            "status": man.get("status") or "",
+            "createdAt": man.get("createdAt") or "",
+            "zipName": zip_path.name if zip_path.is_file() else None,
+            "zipUrl": f"/files/{_rel_posix(root, zip_path)}" if zip_path.is_file() else None,
+            "zipBytes": zip_path.stat().st_size if zip_path.is_file() else 0,
+            "manifestUrl": f"/files/{_rel_posix(root, man_path)}" if man_path.is_file() else None,
+            "deliveryMdUrl": f"/files/{_rel_posix(root, md_path)}" if md_path.is_file() else None,
+            "categoryCounts": cat_counts,
+            "limitations": man.get("limitations") or [],
+            "licenseCheck": man.get("licenseCheck"),
+            "_mtime": mtime,
+        })
+    rows.sort(key=lambda r: (str(r.get("createdAt") or ""), float(r.pop("_mtime", 0.0))), reverse=True)
+    return rows
+
+
 def _collect_previews(root: Path, proj_dir: Path) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for sub in ("previews", "compare"):
@@ -491,6 +537,7 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "feedback": feedback,
         "revisions": workbench_agent.list_revisions(proj_dir),
         "revisionFrames": _collect_revision_frames(root, proj_dir),
+        "deliverables": _collect_deliverables(root, proj_dir),
         "agentRevisable": (proj_dir / "project.json").is_file() and (pj or {}).get("status") != "approved",
         "agentPrompt": build_agent_prompt(pid, feedback),
         "stylePackMd": style_pack_md,
@@ -1086,6 +1133,78 @@ def approve_project(root: Path, project_id: str, *, approved_by: str = "user", n
         raise WorkbenchError("APPROVE_GATE_FAILED", adv.issues[0]["message"], 409, adv.issues)
 
     return {"ok": True, "project": _read_json_safe(pj_path), "detail": get_project_detail(root, pid)}
+
+
+def deliver_project_api(root: Path, project_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    """导出五类正式/草案交付包（PRD §12.3 / W3）。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    body = payload if isinstance(payload, dict) else {}
+    version_raw = str(body.get("version") or "").strip() or None
+    allow_draft = bool(body.get("allowDraft") or False)
+
+    res = deliver_tool.build_delivery_bundle(
+        proj_dir,
+        root=root,
+        version=version_raw,
+        allow_draft=allow_draft,
+        auto_increment=not bool(version_raw),
+    )
+    if res.issues:
+        first = res.issues[0]
+        code = str(first.get("code") or "DELIVERY_FAILED")
+        status = 400 if code == "INVALID_VERSION" else 409
+        raise WorkbenchError(code, str(first.get("message") or "交付导出失败"), status, res.issues)
+
+    return {
+        "ok": True,
+        "result": res.to_dict(),
+        "deliverables": _collect_deliverables(root, proj_dir),
+        "detail": get_project_detail(root, pid),
+    }
+
+
+def promote_style_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    """将候选风格晋升为不可变 L5 正式版，需显式 confirmLock 确认并刷新全局注册表。"""
+    if not isinstance(payload, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
+    if payload.get("confirmLock") is not True:
+        raise WorkbenchError("CONFIRM_LOCK_REQUIRED", "晋升为不可变 L5 正式版必须勾选并确认不可变锁定（confirmLock=true）", 400)
+
+    sid = validate_ident(str(payload.get("styleId") or "").strip(), "styleId")
+    from_cand = validate_ident(str(payload.get("fromCandidate") or "").strip(), "fromCandidate")
+    to_ver = str(payload.get("toVersion") or "").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", to_ver):
+        raise WorkbenchError("INVALID_VERSION", f"正式版本号须为 semver（如 1.0.0）：{to_ver}", 400)
+    approver = str(payload.get("approver") or "").strip()
+    if not approver:
+        raise WorkbenchError("APPROVER_REQUIRED", "请填写审批人姓名", 400)
+    reason = str(payload.get("reason") or "").strip()
+    ev_raw = str(payload.get("evidenceBase") or "").strip()
+    ev_base = safe_resolve(root, ev_raw) if ev_raw else None
+
+    res = promote.promote_style_version(
+        root,
+        sid,
+        from_candidate=from_cand,
+        to_version=to_ver,
+        approver=approver,
+        reason=reason,
+        evidence_base=ev_base,
+    )
+    if res.issues:
+        first = res.issues[0]
+        code = str(first.get("code") or "PROMOTE_STYLE_FAILED")
+        status = 409 if code in ("IMMUTABLE_VERSION_EXISTS", "CANDIDATE_MISSING", "HISTORY_MUTATED") else 400
+        raise WorkbenchError(code, str(first.get("message") or "候选风格晋升失败"), status, res.issues)
+
+    return {
+        "ok": True,
+        "result": res.to_dict(),
+        "styles": list_styles(root),
+    }
 
 
 def create_style_candidate(root: Path, payload: dict[str, Any]) -> dict[str, Any]:

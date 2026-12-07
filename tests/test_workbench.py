@@ -521,3 +521,76 @@ def test_storyboard_save_to_assemble_and_voice_priority_and_approve(tmp_path: Pa
     assert ap["ok"] is True
     assert ap["project"]["status"] == "approved"
     assert ap["project"]["approval"]["approvedBy"] == "tester"
+
+
+def test_promote_style_http_and_immutable_guard(tmp_path: Path):
+    root = _build_isolated_workspace(tmp_path)
+    (root / "registry").mkdir(parents=True, exist_ok=True)
+    # 通过工作台接口新建 1 个无外部证据依赖的候选风格
+    api.create_style_candidate(root, {
+        "styleId": "STYLE-TEST-W3",
+        "version": "0.1.0",
+        "note": "W3 晋升实测候选",
+        "width": 1080,
+        "height": 1920,
+    })
+
+    server = workbench.WorkbenchServer(("127.0.0.1", 0), root, REPO_ROOT / "workbench")
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        # 1. 未勾选 confirmLock 必须被 400 CONFIRM_LOCK_REQUIRED 拒绝
+        st, _, raw = _http_req(
+            f"{base}/api/styles/promote",
+            method="POST",
+            body=json.dumps({
+                "styleId": "STYLE-TEST-W3",
+                "fromCandidate": "0.1.0",
+                "toVersion": "1.0.0",
+                "approver": "reviewer",
+                "confirmLock": False,
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st == 400
+        assert json.loads(raw)["code"] == "CONFIRM_LOCK_REQUIRED"
+
+        # 2. 确认锁定并晋升为 L5 1.0.0
+        st2, _, raw2 = _http_req(
+            f"{base}/api/styles/promote",
+            method="POST",
+            body=json.dumps({
+                "styleId": "STYLE-TEST-W3",
+                "fromCandidate": "0.1.0",
+                "toVersion": "1.0.0",
+                "approver": "reviewer",
+                "reason": "E2E 审核通过",
+                "confirmLock": True,
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st2 == 201, raw2.decode("utf-8", errors="ignore")
+        res2 = json.loads(raw2)
+        promoted = [s for s in res2["styles"] if s["ref"] == "STYLE-TEST-W3@1.0.0"]
+        assert len(promoted) == 1 and promoted[0]["locked"] is True
+
+        # 3. 同一正式版本不可原地覆写（409 IMMUTABLE_VERSION_EXISTS）
+        st3, _, raw3 = _http_req(
+            f"{base}/api/styles/promote",
+            method="POST",
+            body=json.dumps({
+                "styleId": "STYLE-TEST-W3",
+                "fromCandidate": "0.1.0",
+                "toVersion": "1.0.0",
+                "approver": "reviewer",
+                "confirmLock": True,
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        assert st3 == 409
+        assert json.loads(raw3)["code"] == "IMMUTABLE_VERSION_EXISTS"
+    finally:
+        server.job_manager.shutdown()
+        server.shutdown()
+        server.server_close()

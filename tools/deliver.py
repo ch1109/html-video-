@@ -1,0 +1,597 @@
+#!/usr/bin/env python3
+"""正式交付物五件套归档工具（PRD §12.3 / AT-10 / S6-W3）。
+
+可完全脱离工作台单独运行：
+    python tools/deliver.py --project projects/PROJECT-01 [--version v1] [--allow-draft]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import sys
+import zipfile
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from tools._contract import Check, Result  # noqa: E402
+from tools._project import tokens_path  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+BLOCKED_LICENSES = {"unverified", "reference-only", "forbidden"}
+VER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
+
+def _read_json_safe(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _rel_posix(base: Path, target: Path) -> str:
+    try:
+        return target.resolve().relative_to(base.resolve()).as_posix()
+    except ValueError:
+        return target.as_posix()
+
+
+def _collect_license_index(root: Path, proj_dir: Path) -> dict[str, dict[str, Any]]:
+    """从全局与项目级 catalog / meta 收集素材 ID 与路径的授权索引。"""
+    index: dict[str, dict[str, Any]] = {}
+
+    def _register(key: str, meta: dict[str, Any]) -> None:
+        if key:
+            index[str(key)] = meta
+
+    for cat_path in (root / "media" / "catalog.json", proj_dir / "media" / "catalog.json"):
+        cat = _read_json_safe(cat_path)
+        if isinstance(cat, dict):
+            for item in cat.get("assets") or []:
+                if isinstance(item, dict):
+                    aid = str(item.get("assetId") or item.get("id") or "")
+                    _register(aid, item)
+                    if item.get("file"):
+                        _register(str(item["file"]), item)
+                    if item.get("path"):
+                        _register(str(item["path"]), item)
+
+    for folder in (
+        root / "media" / "footage",
+        root / "media" / "sfx",
+        proj_dir / "media" / "footage",
+        proj_dir / "assets",
+    ):
+        if not folder.is_dir():
+            continue
+        for mp in sorted(folder.glob("*.meta.json")):
+            meta = _read_json_safe(mp)
+            if isinstance(meta, dict):
+                aid = str(meta.get("assetId") or meta.get("id") or mp.stem.removesuffix(".meta"))
+                _register(aid, meta)
+                if meta.get("file"):
+                    _register(str(meta["file"]), meta)
+
+    return index
+
+
+def _scan_storyboard_assets(
+    storyboard: Any,
+    proj_cfg: dict[str, Any],
+    license_index: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """抽取分镜与工程内素材引用并检查商业授权。返回 (inventory, violations)。"""
+    inventory: list[dict[str, Any]] = []
+    violations: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def _inspect_ref(ref_val: str, where: str, inline_license: str | None = None) -> None:
+        ref_str = str(ref_val or "").strip()
+        if not ref_str and not inline_license:
+            return
+        meta = license_index.get(ref_str) or license_index.get(Path(ref_str).name) or {}
+        lic = str(inline_license or meta.get("license") or "").strip().lower()
+        key = (where, ref_str or inline_license or "")
+        if key in seen:
+            return
+        seen.add(key)
+
+        entry = {
+            "location": where,
+            "ref": ref_str,
+            "assetId": meta.get("assetId") or meta.get("id") or ref_str,
+            "license": lic or "unknown-unindexed",
+            "source": meta.get("source") or meta.get("provider") or "",
+            "notes": meta.get("notes") or "",
+        }
+        inventory.append(entry)
+
+        if lic in BLOCKED_LICENSES:
+            violations.append({
+                "location": where,
+                "ref": ref_str or "(inline)",
+                "license": lic,
+                "reason": f"素材授权为 {lic}，禁止进入正式商用交付包",
+            })
+        elif ref_str.startswith("references/"):
+            violations.append({
+                "location": where,
+                "ref": ref_str,
+                "license": lic or "reference-only",
+                "reason": "references/ 参考拆解目录素材严禁直接进入交付成片",
+            })
+
+    if proj_cfg.get("commercialBlocked") is True:
+        violations.append({
+            "location": "project.json",
+            "ref": proj_cfg.get("projectId") or "project",
+            "license": str(proj_cfg.get("license") or "forbidden"),
+            "reason": "project.json 已标记 commercialBlocked=true",
+        })
+    proj_lic = str(proj_cfg.get("license") or "").strip().lower()
+    if proj_lic in BLOCKED_LICENSES:
+        violations.append({
+            "location": "project.json",
+            "ref": proj_cfg.get("projectId") or "project",
+            "license": proj_lic,
+            "reason": f"project.json 授权状态为 {proj_lic}，禁止交付",
+        })
+
+    def _walk_obj(obj: Any, where: str) -> None:
+        if isinstance(obj, dict):
+            inline_lic = obj.get("license")
+            for k in ("assetRef", "assetId", "mediaId", "footageId", "src", "videoSrc", "imageSrc", "audioSrc"):
+                v = obj.get(k)
+                if isinstance(v, str) and v.strip():
+                    _inspect_ref(v, f"{where}.{k}", inline_license=str(inline_lic) if inline_lic else None)
+            if isinstance(inline_lic, str) and str(inline_lic).strip().lower() in BLOCKED_LICENSES:
+                _inspect_ref(str(obj.get("id") or obj.get("path") or where), where, inline_license=inline_lic)
+            for k, v in obj.items():
+                if k == "shots":
+                    continue
+                if isinstance(v, (dict, list)):
+                    _walk_obj(v, f"{where}.{k}")
+        elif isinstance(obj, list):
+            for idx, item in enumerate(obj):
+                if isinstance(item, (dict, list)):
+                    _walk_obj(item, f"{where}[{idx}]")
+
+    if isinstance(storyboard, dict):
+        for si, sc in enumerate(storyboard.get("scenes") or []):
+            if not isinstance(sc, dict):
+                continue
+            sid = sc.get("sceneId") or f"scenes[{si}]"
+            _walk_obj(sc, sid)
+            for hi, sh in enumerate(sc.get("shots") or []):
+                if not isinstance(sh, dict):
+                    continue
+                sh_id = sh.get("shotId") or f"{sid}.shots[{hi}]"
+                _walk_obj(sh, sh_id)
+
+    return inventory, violations
+
+
+def _copy_if_exists(src: Path, dst: Path) -> bool:
+    if not src.is_file():
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+    return True
+
+
+def _copy_tree_filtered(src: Path, dst: Path, *, ignore_names: set[str] | None = None) -> int:
+    if not src.is_dir():
+        return 0
+    skip = ignore_names or {"node_modules", ".cache", "dist", ".DS_Store", "__pycache__"}
+    count = 0
+    for item in sorted(src.rglob("*")):
+        rel = item.relative_to(src)
+        if any(part in skip for part in rel.parts):
+            continue
+        if item.is_file():
+            out = dst / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(item, out)
+            count += 1
+    return count
+
+
+def _resolve_target_version(
+    proj_dir: Path,
+    cfg: dict[str, Any],
+    version: str | None,
+    *,
+    auto_increment: bool,
+) -> tuple[str, bool]:
+    """解析交付版本号；returns (version_str, conflict_exists)."""
+    deliv_root = proj_dir / "deliverables"
+    if version and str(version).strip():
+        ver = str(version).strip()
+        return ver, (deliv_root / ver).exists()
+
+    exports = cfg.get("exports") or []
+    base = "v1"
+    if exports and isinstance(exports[-1], dict) and exports[-1].get("version"):
+        cand = str(exports[-1]["version"]).strip()
+        if VER_RE.match(cand):
+            base = cand
+    if not (deliv_root / base).exists():
+        return base, False
+    if not auto_increment:
+        return base, True
+    idx = 2
+    while (deliv_root / f"{base}-d{idx}").exists():
+        idx += 1
+    return f"{base}-d{idx}", False
+
+
+def build_delivery_bundle(
+    project_dir: str | Path,
+    *,
+    root: str | Path = ROOT,
+    version: str | None = None,
+    allow_draft: bool = False,
+    auto_increment: bool = False,
+) -> Result:
+    """按 PRD §12.3 生成五类交付物归档与 ZIP。校验不通过时绝不落盘脏目录。"""
+    root_p = Path(root).resolve()
+    proj_dir = Path(project_dir)
+    if not proj_dir.is_absolute():
+        proj_dir = (root_p / proj_dir).resolve()
+    else:
+        proj_dir = proj_dir.resolve()
+
+    res = Result(tool="deliver")
+    if not proj_dir.is_dir():
+        res.status = "fail"
+        res.add_issue("PROJECT_MISSING", f"项目目录不存在：{proj_dir}")
+        return res
+
+    pj_path = proj_dir / "project.json"
+    cfg = _read_json_safe(pj_path) if pj_path.is_file() else {"projectId": proj_dir.name, "title": proj_dir.name, "status": "created"}
+    if not isinstance(cfg, dict):
+        res.status = "fail"
+        res.add_issue("PROJECT_INVALID", f"project.json 解析失败：{pj_path}")
+        return res
+
+    pid = proj_dir.name
+    status = str(cfg.get("status") or "created")
+    is_approved = status == "approved"
+    if not is_approved and not allow_draft:
+        res.status = "blocked"
+        res.add_check(Check("approval_status", "fail", status, "正式交付要求项目处于 approved 状态"))
+        res.add_issue(
+            "DELIVERY_NOT_APPROVED",
+            f"项目 {pid} 当前状态为 {status}，尚未在工作台人工签收批准（approved）。请先完成审片并批准，或显式传 --allow-draft 导出草案包。",
+            location=str(pj_path),
+        )
+        res.nextAction = "请先在审片页确认批准后再生成正式交付包，或显式导出草案包"
+        return res
+
+    res.add_check(Check(
+        "approval_status",
+        "pass" if is_approved else "needs-review",
+        status,
+        "项目已人工批准（approved）" if is_approved else f"草案模式导出（当前状态：{status}）",
+    ))
+
+    ver, conflict = _resolve_target_version(proj_dir, cfg, version, auto_increment=auto_increment)
+    if not VER_RE.match(ver):
+        res.status = "fail"
+        res.add_issue("INVALID_VERSION", f"非法交付版本号：{ver}（仅支持字母/数字/._-）")
+        return res
+    if conflict:
+        res.status = "blocked"
+        res.add_issue("DELIVERY_EXISTS", f"交付版本 {ver} 已存在，历史交付不可覆盖（PRD §12.3）")
+        res.nextAction = "请指定新的交付版本号"
+        return res
+
+    storyboard = _read_json_safe(proj_dir / "plan" / "storyboard.json")
+    lic_index = _collect_license_index(root_p, proj_dir)
+    inventory, violations = _scan_storyboard_assets(storyboard, cfg, lic_index)
+    if violations:
+        res.status = "blocked"
+        res.add_check(Check("commercial_license", "fail", len(violations), "存在禁止商用的未授权/参考素材"))
+        for v in violations:
+            res.add_issue(
+                "LICENSE_VIOLATION",
+                f"{v['location']} ({v['ref']}) [{v['license']}]: {v['reason']}",
+                location=v["location"],
+            )
+        res.metrics["violations"] = violations
+        res.nextAction = "替换或移除未授权 / reference-only / forbidden 素材后再重试交付"
+        return res
+
+    res.add_check(Check(
+        "commercial_license",
+        "pass",
+        len(inventory),
+        f"已完成 {len(inventory)} 条素材授权核查，无违规项",
+    ))
+
+    # 准备五类交付目录
+    bundle_dir = proj_dir / "deliverables" / ver
+    dir_video = bundle_dir / "01-video"
+    dir_edit = bundle_dir / "02-editable"
+    dir_sb = bundle_dir / "03-storyboard-assets"
+    dir_qc = bundle_dir / "04-quality-reports"
+    for d in (dir_video, dir_edit, dir_sb, dir_qc):
+        d.mkdir(parents=True, exist_ok=True)
+
+    categories: dict[str, list[dict[str, Any]]] = {
+        "video": [],
+        "editable": [],
+        "storyboardAssets": [],
+        "qualityReports": [],
+        "docs": [],
+    }
+
+    # 1. 01-video：最新导出 MP4、字幕或 HTML 导演直出成片
+    exports = cfg.get("exports") or []
+    video_copied = False
+    if exports:
+        latest_exp = exports[-1]
+        exp_file = str(latest_exp.get("file") or "").strip()
+        if exp_file:
+            cand_paths = [(proj_dir / exp_file).resolve(), (root_p / exp_file).resolve()]
+            for src_mp4 in cand_paths:
+                if src_mp4.is_relative_to(proj_dir.resolve()) and src_mp4.is_file():
+                    if _copy_if_exists(src_mp4, dir_video / src_mp4.name):
+                        video_copied = True
+                        break
+    if not video_copied and (proj_dir / "exports").is_dir():
+        mp4s = sorted((proj_dir / "exports").glob("*.mp4"))
+        if mp4s and _copy_if_exists(mp4s[-1], dir_video / mp4s[-1].name):
+            video_copied = True
+    if not video_copied and (proj_dir / "output_video.html").is_file():
+        _copy_if_exists(proj_dir / "output_video.html", dir_video / "output_video.html")
+        video_copied = True
+
+    for sub_glob in ("*.srt", "*.vtt"):
+        for sub_dir in (proj_dir / "inputs", proj_dir / "build", proj_dir / "exports"):
+            if sub_dir.is_dir():
+                for sp in sorted(sub_dir.glob(sub_glob)):
+                    _copy_if_exists(sp, dir_video / sp.name)
+
+    res.add_check(Check(
+        "bundle_video",
+        "pass" if video_copied else "needs-review",
+        video_copied,
+        "已归档成片文件" if video_copied else "未找到 MP4 或 output_video.html 成片文件",
+    ))
+
+    # 2. 02-editable：可编辑工程源码、tokens 样式与可编辑边界声明
+    if (proj_dir / "composition").is_dir():
+        _copy_tree_filtered(proj_dir / "composition", dir_edit / "composition")
+    if (proj_dir / "output_video.html").is_file():
+        _copy_if_exists(proj_dir / "output_video.html", dir_edit / "output_video.html")
+    if (proj_dir / "style").is_dir():
+        _copy_tree_filtered(proj_dir / "style", dir_edit / "style")
+    else:
+        try:
+            tok_src = tokens_path(proj_dir, root_p)
+            if tok_src.is_file():
+                for fn in ("tokens.json", "tokens.css", "tokens.js", "STYLE_PACK.md"):
+                    _copy_if_exists(tok_src.parent / fn, dir_edit / "style" / fn)
+        except ValueError:
+            pass
+
+    boundaries = {
+        "styleRef": cfg.get("styleRef"),
+        "tokensPath": cfg.get("tokensPath") or "style/tokens.json",
+        "engine": cfg.get("engine") or "hyperframes",
+        "timingDriver": cfg.get("timingDriver") or "speech",
+        "editableScope": [
+            "plan/storyboard.json（分镜台词、时长参数、场景配方 params）",
+            "composition/ 或 output_video.html（Scene 组件文本与镜头参数）",
+        ],
+        "lockedBoundary": (
+            f"样式基准引用 {cfg.get('styleRef')} 为 L5 只读版本，正式交付后不可逆向改写历史版本"
+            if cfg.get("styleRef")
+            else "项目独立风格令牌随工程打包于 02-editable/style/"
+        ),
+    }
+    (dir_edit / "editable-boundaries.json").write_text(
+        json.dumps(boundaries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    # 3. 03-storyboard-assets：分镜、时间轴、脚本文本与素材授权清单
+    _copy_if_exists(proj_dir / "plan" / "storyboard.json", dir_sb / "storyboard.json")
+    _copy_if_exists(proj_dir / "plan" / "timing.json", dir_sb / "timing.json")
+    for sc_cand in (proj_dir / "inputs" / "script.txt", proj_dir / "script.txt"):
+        if _copy_if_exists(sc_cand, dir_sb / "script.txt"):
+            break
+    (dir_sb / "assets-license-inventory.json").write_text(
+        json.dumps({"assetCount": len(inventory), "assets": inventory}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # 4. 04-quality-reports：checks/*.json、review/*.md 与联系表帧
+    qc_summary: list[dict[str, Any]] = []
+    checks_dir = proj_dir / "checks"
+    if checks_dir.is_dir():
+        for cp in sorted(checks_dir.glob("*.json")):
+            _copy_if_exists(cp, dir_qc / "checks" / cp.name)
+            cdata = _read_json_safe(cp)
+            if isinstance(cdata, dict):
+                qc_summary.append({
+                    "file": cp.name,
+                    "tool": cdata.get("tool"),
+                    "status": cdata.get("status"),
+                    "issueCount": len(cdata.get("issues") or []),
+                })
+    review_dir = proj_dir / "review"
+    if review_dir.is_dir():
+        for rp in sorted(review_dir.glob("*.md")):
+            _copy_if_exists(rp, dir_qc / "review" / rp.name)
+        if (review_dir / "frames").is_dir():
+            _copy_tree_filtered(review_dir / "frames", dir_qc / "review" / "frames")
+
+    (dir_qc / "quality-summary.json").write_text(
+        json.dumps({"checks": qc_summary, "checkCount": len(qc_summary)}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # 清点 01~04 已归档文件 sha256
+    cat_map = {
+        "01-video": "video",
+        "02-editable": "editable",
+        "03-storyboard-assets": "storyboardAssets",
+        "04-quality-reports": "qualityReports",
+    }
+    for folder_name, cat_key in cat_map.items():
+        base_cat = bundle_dir / folder_name
+        for fp in sorted(base_cat.rglob("*")):
+            if fp.is_file():
+                categories[cat_key].append({
+                    "path": fp.relative_to(bundle_dir).as_posix(),
+                    "sizeBytes": fp.stat().st_size,
+                    "sha256": _file_sha256(fp),
+                })
+
+    # 5. 生成第 5 类：DELIVERY.md 与 delivery-manifest.json
+    created_at = datetime.now().isoformat(timespec="seconds")
+    delivery_spec = cfg.get("delivery") or {"width": 1080, "height": 1920, "fps": 30}
+    draft_flag = not is_approved
+    limitations: list[str] = []
+    if draft_flag:
+        limitations.append(f"【草案未签收】当前项目状态为 `{status}`，仅作内部评审/预交付草案，不得直接替代 approved 正式交付。")
+    if not video_copied:
+        limitations.append("未找到 MP4 或 output_video.html 成片文件，请确认渲染是否完成。")
+    if not qc_summary:
+        limitations.append("checks/ 下暂无自动化质检 JSON 记录，未覆盖项不得视同通过。")
+
+    manifest_path = bundle_dir / "delivery-manifest.json"
+    md_path = bundle_dir / "DELIVERY.md"
+    zip_name = f"{pid}-{ver}-delivery.zip"
+    zip_path = bundle_dir / zip_name
+
+    md_lines = [
+        f"# 交付说明 · {cfg.get('title') or pid} ({ver})",
+        "",
+        f"> **交付性质**：{'【草案预览包 · 未经 approved 签收】' if draft_flag else '【正式批准交付包 · approved】'}",
+        "",
+        f"- **项目 ID**：`{pid}`",
+        f"- **交付版本**：`{ver}`",
+        f"- **工程状态**：`{status}`",
+        f"- **生成时间**：{created_at}",
+        f"- **目标规格**：{delivery_spec.get('width', '?')}x{delivery_spec.get('height', '?')} @ {delivery_spec.get('fps', '?')}fps（引擎 `{cfg.get('engine', 'hyperframes')}`）",
+        f"- **风格基准**：`{cfg.get('styleRef') or '项目独立风格'}`",
+        f"- **商业授权核查**：已核查 {len(inventory)} 项引用（违规 0 项）",
+        "",
+        "## 五类交付物清单（PRD §12.3）",
+        "",
+        f"1. **成片（01-video/）**：{len(categories['video'])} 个文件",
+        f"2. **可编辑工程（02-editable/）**：{len(categories['editable'])} 个文件",
+        f"3. **分镜与素材清单（03-storyboard-assets/）**：{len(categories['storyboardAssets'])} 个文件",
+        f"4. **质量检查报告（04-quality-reports/）**：{len(categories['qualityReports'])} 个文件",
+        "5. **交付说明（DELIVERY.md / delivery-manifest.json）**",
+        "",
+    ]
+    if cfg.get("approval"):
+        apv = cfg["approval"]
+        md_lines.extend([
+            "## 审批记录",
+            f"- 审批人：{apv.get('approvedBy', '-')}",
+            f"- 审批时间：{apv.get('approvedAt', '-')}",
+            f"- 审批备注：{apv.get('note', '-')}",
+            "",
+        ])
+    if limitations:
+        md_lines.append("## 限制与未验证项说明")
+        for lim in limitations:
+            md_lines.append(f"- {lim}")
+        md_lines.append("")
+
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+
+    # 记录 docs（DELIVERY.md）sha256，避免自指写入导致 manifest sha256 失配
+    categories["docs"].append({
+        "path": md_path.name,
+        "sizeBytes": md_path.stat().st_size,
+        "sha256": _file_sha256(md_path),
+    })
+
+    manifest_data = {
+        "schemaVersion": "1.0.0",
+        "projectId": pid,
+        "title": cfg.get("title") or pid,
+        "version": ver,
+        "status": status,
+        "approved": is_approved,
+        "draft": draft_flag,
+        "approval": cfg.get("approval"),
+        "createdAt": created_at,
+        "delivery": delivery_spec,
+        "engine": cfg.get("engine") or "hyperframes",
+        "styleRef": cfg.get("styleRef"),
+        "licenseCheck": {"passed": True, "checkedAssets": len(inventory), "violations": []},
+        "limitations": limitations,
+        "zipFile": zip_name,
+        "categories": categories,
+    }
+    manifest_path.write_text(json.dumps(manifest_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # 打包 ZIP（以 <pid>-<ver>/ 为根目录前缀）
+    prefix = f"{pid}-{ver}"
+    total_files = 0
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for fp in sorted(bundle_dir.rglob("*")):
+            if not fp.is_file() or fp == zip_path:
+                continue
+            arcname = f"{prefix}/{fp.relative_to(bundle_dir).as_posix()}"
+            zf.write(fp, arcname)
+            total_files += 1
+
+    res.add_check(Check(
+        "delivery_bundle",
+        "pass" if not draft_flag else "needs-review",
+        {"version": ver, "fileCount": total_files, "zipBytes": zip_path.stat().st_size},
+        f"已生成五类交付归档与 ZIP：{zip_name}",
+    ))
+    res.artifacts = [
+        _rel_posix(root_p, zip_path),
+        _rel_posix(root_p, manifest_path),
+        _rel_posix(root_p, md_path),
+    ]
+    res.metrics.update({
+        "version": ver,
+        "approved": is_approved,
+        "draft": draft_flag,
+        "deliverDir": _rel_posix(root_p, bundle_dir),
+        "zipPath": _rel_posix(root_p, zip_path),
+        "manifestPath": _rel_posix(root_p, manifest_path),
+        "deliveryMdPath": _rel_posix(root_p, md_path),
+        "zipBytes": zip_path.stat().st_size,
+        "fileCount": total_files,
+        "categoryCounts": {k: len(v) for k, v in categories.items()},
+    })
+    res.nextAction = "已导出正式交付包" if is_approved else "已导出草案交付包（需签收批准后方可正式交付）"
+    return res
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--project", required=True, help="项目目录或名称（如 projects/PROJECT-01）")
+    ap.add_argument("--version", default=None, help="交付版本号（缺省自动取最新导出版本号或 v1）")
+    ap.add_argument("--allow-draft", action="store_true", help="允许非 approved 项目导出带草案标示的交付包")
+    a = ap.parse_args(argv)
+    return build_delivery_bundle(a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft).emit(a.project)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
