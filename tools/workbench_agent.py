@@ -33,7 +33,14 @@ PY = ".venv/bin/python"
 # revise：渲染后需再次修改时回到 revising 并失效相关缓存（只写本项目），否则 Agent 无法二次渲染迭代
 STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "preview", "check", "render", "revise", "draft-storyboard", "first-cut")
 # 项目级 skill（.claude/skills/<name>/SKILL.md）：Agent 只放行这些名字的 Skill 调用（S7-G 实测 --setting-sources project 可加载）
-PROJECT_SKILLS = ("remotion-avs",)
+PROJECT_SKILLS = ("remotion-avs", "avs-motion-craft", "avs-style-library", "avs-reanimate", "avs-3d", "avs-talking-head")
+# S8 第三方动效 skill 的中文路由（vendor 原文在 third_party/skills/，只经路由用 Read 打开）
+CRAFT_SKILLS_HINT = (
+    "- 动效与审美参考 skill（用 Skill 工具调用，按需读取，**均须遵守 third_party/skills/RULES.md**）："
+    "`avs-motion-craft`（动效节奏、缓动、转场、去 AI 味自检）、`avs-style-library`（风格与片型库）、"
+    "`avs-reanimate`（参考动画逐帧复刻）、`avs-3d`（three.js / Blender / Manim）、`avs-talking-head`（口播剪辑）。"
+    "其中 vendor 的安装、渲染、联网、云端配音步骤一律不适用。"
+)
 MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._\-\[\]]{0,63}$")
 REV_RE = re.compile(r"^REV-(\d{3,})$")
 FC_RE = re.compile(r"^FC-(\d{3,})$")
@@ -222,6 +229,7 @@ def build_prompt(
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
         f"{{status|plan|assemble|preview|check|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试，不要因此放弃修改或渲染。",
+        CRAFT_SKILLS_HINT,
         *engine_section(cfg),
         "",
         f"## 待处理批注（基于成片 {from_version or '（暂无导出）'}）",
@@ -296,6 +304,7 @@ def build_first_cut_prompt(
         f"- Bash **只**放行下列命令（必须从仓库根直接以这个开头，不要加 cd 前缀）：`{PY} tools/studio.py "
         f"{{status|plan|assemble|preview|check|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试。",
+        CRAFT_SKILLS_HINT,
         *engine_section(cfg),
         "",
         "## 项目概况",
