@@ -1094,7 +1094,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             acknowledged: acked ? (q.needsReview || []) : [],
           });
           ctx.closeModal();
-          ctx.toast(`已批准 ${target.version}`);
+          const acc = out.acceptedTasks || [];
+          ctx.toast(`已批准 ${target.version}${acc.length ? `，任务 ${acc.join("、")} 已验收` : ""}`);
           if (out.detail) detail = out.detail;
           else detail.project = out.project;
           refreshHeaderActions();

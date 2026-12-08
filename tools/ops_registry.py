@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 from tools import workbench_api as api  # noqa: E402
 from tools import brief as brief_tool  # noqa: E402
 from tools import workbench_feedback as fb  # noqa: E402
+from tools import tasks as task_tool  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 Level = Literal["read", "project", "library-add", "external", "human"]
@@ -241,6 +242,68 @@ def h_clone(ctx, a):
     pid, _ = _project(ctx, a)
     _project(ctx, {"newProjectId": a.get("newProjectId")}, key="newProjectId", must_exist=False)
     return api.clone_project_api(ctx.root, pid, {k: v for k, v in a.items() if k != "projectId"})
+
+
+# ---------------------------------------------------------------- 任务单（S11-R1）
+S_TASK = {"type": "string", "pattern": r"^TASK-\d{8}-\d{2,}$", "description": "任务号，如 TASK-20261209-01"}
+TASK_FIELDS = {
+    "title": {"type": "string", "maxLength": 120}, "brief": {"type": "string", "maxLength": 20000},
+    "purpose": {"type": "string", "maxLength": 200}, "aspect": {"enum": list(task_tool.ASPECTS)},
+    "targetSec": {"type": "number", "minimum": 1, "maximum": 3600}, "styleRef": S_STR, "reference": S_STR,
+    "materials": {"type": "array", "items": S_STR, "maxItems": 200}, "voice": {"enum": list(task_tool.VOICES)},
+    "dueAt": S_STR, "notes": {"type": "string", "maxLength": 4000},
+}
+
+
+def _task_scope(ctx: Ctx) -> None:
+    if ctx.scope_project:
+        raise OpError("SCOPE_DENIED", "本会话限定单个项目，不能操作任务单", 403)
+
+
+def h_task_list(ctx, a):
+    return {"tasks": task_tool.list_tasks(ctx.root, a.get("status"))}
+
+
+def h_task_get(ctx, a):
+    return task_tool.get(ctx.root, a["taskId"])
+
+
+def h_task_next(ctx, a):
+    _task_scope(ctx)
+    t = task_tool.next_task(ctx.root)
+    return {"task": t, "hint": "没有待办任务" if t is None else
+            "先 studio.brief（query 用任务 brief），再 task.claim 开工；做完 render 导出后 task.deliver"}
+
+
+def h_task_create(ctx, a):
+    _task_scope(ctx)
+    fields = {k: v for k, v in a.items() if k != "claim"}
+    t = task_tool.create(ctx.root, fields, by="agent", source="chat")  # 工作台建单走 REST，记为 user/workbench
+    return task_tool.claim(ctx.root, t["id"]) if a.get("claim") else t
+
+
+def h_task_claim(ctx, a):
+    _task_scope(ctx)
+    if a.get("projectId"):
+        _project(ctx, a, must_exist=False)
+    return task_tool.claim(ctx.root, a["taskId"], project_id=a.get("projectId"), note=a.get("note") or "")
+
+
+def h_task_deliver(ctx, a):
+    _task_scope(ctx)
+    return task_tool.deliver(ctx.root, a["taskId"], version=a["version"], note=a["note"])
+
+
+def h_task_release(ctx, a):
+    _task_scope(ctx)
+    return task_tool.transition(ctx.root, a["taskId"], "queued", by="agent", note=a["note"])
+
+
+def h_task_attach(ctx, a):
+    _task_scope(ctx)
+    src = _import_source(ctx, a["path"])
+    return {"path": task_tool.save_upload(ctx.root, a["taskId"], src.name, src.read_bytes()),
+            "task": task_tool.get(ctx.root, a["taskId"])}
 
 
 def _payload_call(fn: Callable[..., Any]) -> Callable[[Ctx, dict], Any]:
@@ -624,7 +687,27 @@ def _build() -> dict[str, Op]:
            "read", h_job_get, rest=(("GET", "/api/jobs/([^/]+)"),)),
         Op("job.cancel", "取消自己发起的任务", _obj({"jobId": S_STR}, ("jobId",)), "project", h_job_cancel,
            rest=(("POST", "/api/jobs/([^/]+)/cancel"),)),
+        # 任务单（S11-R1；平台不拉起 Agent，用户说「做下一个任务」时 Agent 自己 task.next）
+        Op("task.list", "列出任务单（可按状态过滤）",
+           _obj({"status": {"enum": list(task_tool.STATUSES)}}), "read", h_task_list, rest=(("GET", "/api/tasks"),)),
+        Op("task.get", "任务单详情（含 inbox/<任务号>/ 下的素材）", _obj({"taskId": S_TASK}, ("taskId",)), "read",
+           h_task_get, rest=(("GET", "/api/tasks/([^/]+)"),)),
+        Op("task.next", "下一个待办任务（最早的 queued，其次被退回的 rejected）", NONE, "read", h_task_next),
+        Op("task.create", "记一张任务单：用户在对话里下达任务时由 Agent 记单，claim=true 一步认领并建项目",
+           _obj({**TASK_FIELDS, "claim": S_BOOL}), "project", h_task_create, rest=(("POST", "/api/tasks"),)),
+        Op("task.claim", "认领任务开工：建立或关联项目（默认 P-<任务号>，脚本取任务 brief），状态 → in_progress",
+           _obj({"taskId": S_TASK, "projectId": S_PID, "note": S_STR}, ("taskId",)), "project", h_task_claim),
+        Op("task.deliver", "交付任务待用户验收：须带已导出版本与一句说明，项目须处于 awaiting_review",
+           _obj({"taskId": S_TASK, "version": S_VER, "note": {"type": "string", "minLength": 1}}, ("taskId", "version", "note")),
+           "project", h_task_deliver),
+        Op("task.release", "放弃已认领的任务（退回待办，须写原因）",
+           _obj({"taskId": S_TASK, "note": {"type": "string", "minLength": 1}}, ("taskId", "note")), "project", h_task_release),
+        Op("task.attach", "把 inbox/ 或 projects/ 下的文件登记为任务素材（复制到 inbox/<任务号>/）",
+           _obj({"taskId": S_TASK, "path": S_STR}, ("taskId", "path")), "project", h_task_attach,
+           rest=(("POST", "/api/tasks/([^/]+)/materials"),)),
         # 仅人工（PRD §2：人的决策权）
+        Op("task.review", "用户验收 / 退回 / 取消任务", NONE, "human", None, rest=(("POST", "/api/tasks/([^/]+)/review"),),
+           human_reason="任务是否完成由用户判断；审片页批准成片时会同时验收关联任务"),
         Op("project.approve", "批准某一版为正式成片", P_ONLY, "human", None, rest=(("POST", PP + "/approve"),),
            human_reason="成片验收是用户的决策权（PRD §2、AT-15）；Agent 渲染后项目进入 awaiting_review，会出现在工作台「待你确认」"),
         Op("style.promote", "把候选风格晋升为不可变 L5 正式版", NONE, "human", None, rest=(("POST", "/api/styles/promote"),),
@@ -660,7 +743,8 @@ EXEMPT_ROUTES: tuple[tuple[str, str], ...] = (
 SCOPED_EXCLUDE = frozenset({"studio.overview", "studio.ledger", "studio.benchmark", "studio.inbox", "project.list",
                             "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
-                            "style.create_candidate"})
+                            "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
+                            "task.deliver", "task.release", "task.attach"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:
@@ -721,6 +805,8 @@ def call(op_id: str, args: dict[str, Any] | None, ctx: Ctx) -> dict[str, Any]:
             raise OpError(exc.code, exc.message, exc.status, getattr(exc, "details", None)) from exc
         except fb.FeedbackError as exc:
             raise OpError(getattr(exc, "code", "FEEDBACK_ERROR"), str(exc), 409) from exc
+        except task_tool.TaskError as exc:
+            raise OpError(exc.code, exc.message, exc.status) from exc
         return {"ok": True, "op": op_id, "result": result}
     except OpError as exc:
         code = exc.code

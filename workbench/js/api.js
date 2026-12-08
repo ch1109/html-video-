@@ -101,6 +101,10 @@ export const api = {
     return request(`/api/media${suffix}`);
   },
   uploadMedia: (formData) => request("/api/media/upload", { method: "POST", body: formData }),
+  listTasks: (status = "") => request(`/api/tasks${status ? `?status=${encodeURIComponent(status)}` : ""}`),
+  createTask: (payload) => request("/api/tasks", { method: "POST", body: JSON.stringify(payload) }),
+  uploadTaskMaterial: (taskId, formData) => request(`/api/tasks/${encodeURIComponent(taskId)}/materials`, { method: "POST", body: formData }),
+  reviewTask: (taskId, payload) => request(`/api/tasks/${encodeURIComponent(taskId)}/review`, { method: "POST", body: JSON.stringify(payload) }),
   listReferences: () => request("/api/references"),
   getHandoff: (id, ids = []) => request(`/api/projects/${encodeURIComponent(id)}/handoff${ids.length ? `?ids=${encodeURIComponent(ids.join(","))}` : ""}`),
   listRevisions: (id) => request(`/api/projects/${encodeURIComponent(id)}/revisions`),

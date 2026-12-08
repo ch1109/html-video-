@@ -100,4 +100,4 @@ def test_manifest_is_fresh():
 def test_human_ops_not_visible_to_agents():
     assert all(o.level != "human" for o in reg.visible_ops())
     assert {"project.approve", "style.promote", "feedback.review", "feedback.delete",
-            "studio.open_engine"} <= {o.id for o in reg.OPS.values() if o.level == "human"}
+            "studio.open_engine", "task.review"} <= {o.id for o in reg.OPS.values() if o.level == "human"}

@@ -83,3 +83,6 @@ projects/*/review/frames/
 # S8 本机工具样例：产物与输入副本可由 scripts/ 重新生成，不入库
 projects/PROJECT-S8-TOOL-SAMPLES/assets/generated/
 projects/PROJECT-S8-TOOL-SAMPLES/assets/media/
+
+# S11 任务单含用户需求原文，与 inbox/ 一样不入库
+tasks/

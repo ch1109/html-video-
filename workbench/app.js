@@ -7,6 +7,7 @@ import { openNewProjectModal, renderProjectsView } from "./js/projects.js";
 import { renderReviewView } from "./js/review.js";
 import { renderStoryboardView } from "./js/storyboard.js";
 import { renderAssetsView } from "./js/assets.js";
+import { renderTasksView } from "./js/tasks.js";
 
 const mainCanvas = document.getElementById("main-canvas");
 const topbarTitle = document.getElementById("topbar-title");
@@ -161,6 +162,10 @@ function updateTopbar() {
       jobs.trigger("revise", pid, { kind: "scene_text", reason: "工作台手动修改分镜后触发局部修订" });
     });
     document.getElementById("tb-rnd").addEventListener("click", () => pid && jobs.trigger("render", pid));
+  } else if (state.route === "tasks") {
+    topbarTitle.textContent = "任务";
+    topbarCrumb.textContent = "tasks/ · inbox/<任务号>/";
+    topbarActions.innerHTML = "";
   } else if (state.route === "assets") {
     topbarTitle.textContent = "资产与基因库";
     topbarCrumb.textContent = "styles/ · scenes/ · media/catalog.json";
@@ -187,6 +192,8 @@ async function renderCurrentRoute() {
       await renderStoryboardView(mainCanvas, ctx);
     } else if (state.route === "assets") {
       await renderAssetsView(mainCanvas, ctx);
+    } else if (state.route === "tasks") {
+      await renderTasksView(mainCanvas, ctx);
     }
   } catch (err) {
     mainCanvas.innerHTML = `<div class="panel"><div class="error-banner">${escapeHtml(err.message || "页面加载失败")}</div></div>`;
@@ -200,7 +207,7 @@ function navigate(route, projectId = null, updateHash = true) {
   state.route = route;
   if (projectId) selectProject(projectId);
   if (updateHash) {
-    const hash = projectId && route !== "projects" && route !== "assets"
+    const hash = projectId && !["projects", "assets", "tasks"].includes(route)
       ? `#${route}/${encodeURIComponent(projectId)}`
       : `#${route}`;
     if (window.location.hash !== hash) {
@@ -219,7 +226,7 @@ function parseHash() {
   selfSetHash = null;
   const raw = (window.location.hash || "#projects").slice(1);
   const [routePart, pidPart] = raw.split("/");
-  const validRoutes = new Set(["projects", "review", "storyboard", "assets"]);
+  const validRoutes = new Set(["tasks", "projects", "review", "storyboard", "assets"]);
   const route = validRoutes.has(routePart) ? routePart : "projects";
   const pid = pidPart ? decodeURIComponent(pidPart) : null;
   navigate(route, pid, false);

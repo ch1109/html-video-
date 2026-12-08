@@ -16,6 +16,7 @@ import { findChromeExecutable } from "../tools/export_html_video.mjs";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PY = path.join(REPO_ROOT, ".venv/bin/python");
 const FAKE_AGENT = path.join(REPO_ROOT, "tests/fixtures/fake_external_agent.py");
+const FAKE_TASK_AGENT = path.join(REPO_ROOT, "tests/fixtures/fake_task_agent.py");
 
 function sha256File(p) {
   return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
@@ -220,7 +221,25 @@ async function run() {
 
     // 用户把指令交给自己的 Agent；这里用 fake_external_agent.py 走同一套 ops 接口模拟它修完一轮
     execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-REV", "--ids", "FB-001"]);
+
+    // S11-T4.4：用户在「任务」页下发任务 → Agent 取单、关联项目并交付 v002 → 从任务卡片进入审片
+    const reviewUrl = page.url();
+    await page.click('.nav-item[data-route="tasks"]');
+    await page.waitForSelector("#task-form");
+    await page.type("#tf-title", "标题卡提亮");
+    await page.type("#tf-brief", "把标题卡片调亮，其余不变。");
+    await page.click("#tf-go");
+    await page.waitForFunction(() => document.querySelectorAll(".task-card").length === 1
+      && document.querySelector(".task-card").innerText.includes("待办"));
+    const taskOut = JSON.parse(execFileSync(PY, [FAKE_TASK_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-REV",
+      "--version", "v002"]).toString());
+    assert.equal(taskOut.status, "delivered");
     await page.reload({ waitUntil: "networkidle0" });
+    await page.waitForFunction(() => (document.querySelector(".task-card")?.innerText || "").includes("已交付，待你验收"));
+    const taskCardText = await page.$eval(".task-card", (el) => el.innerText);
+    assert.ok(taskCardText.includes("交付 v002") && taskCardText.includes("Agent 交付说明"), taskCardText);
+    await page.click('.task-card [data-act="review"]');
+    await page.waitForFunction((u) => window.location.href === u, {}, reviewUrl);
     await page.waitForSelector("#rev-compare", { timeout: 25000 });
     const revCard = await page.$eval(".rev-card", (el) => el.innerText);
     assert.ok(revCard.includes("FIX-v002") && revCard.includes("v001 → v002"), revCard);
@@ -228,13 +247,16 @@ async function run() {
     // 进入并排对照，验证默认右侧新版有声且可切换左右音轨
     await page.click("#rev-compare");
     await page.waitForSelector("#rv-video-b");
+    // 经任务页 SPA 跳转进来时对照视频刚挂载，等默认「听右」状态落定再断言
+    await page.waitForFunction(() => document.querySelector("#rv-video-b")?.muted === false, { timeout: 3000 }).catch(() => {});
     const initMuted = await page.evaluate(() => ({
       a: document.querySelector("#rv-video-a")?.muted,
       b: document.querySelector("#rv-video-b")?.muted,
     }));
     assert.equal(initMuted.a, true);
     assert.equal(initMuted.b, false);
-    await page.click('[data-cmp-audio="left"]');
+    // SPA 跳转进来时视频元数据加载会让布局继续变动，坐标点击可能落空；这里直接触发按钮
+    await page.$eval('[data-cmp-audio="left"]', (el) => el.click());
     const leftMuted = await page.evaluate(() => ({
       a: document.querySelector("#rv-video-a")?.muted,
       b: document.querySelector("#rv-video-b")?.muted,
@@ -281,6 +303,8 @@ async function run() {
     await page.click("#rv-ap-ack");
     await page.click("#rv-ap-submit");
     await page.waitForFunction(() => document.body.innerText.includes("已批准"));
+    const acceptedTask = JSON.parse(fs.readFileSync(path.join(sbx.root, "tasks", `${taskOut.taskId}.json`), "utf-8"));
+    assert.equal(acceptedTask.status, "accepted", "审片页批准成片时应同时验收关联任务");
 
     const finalProj = JSON.parse(fs.readFileSync(path.join(sbx.projDir || sbx.revProj, "project.json"), "utf-8"));
     assert.equal(finalProj.status, "approved");

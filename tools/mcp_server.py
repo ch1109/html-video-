@@ -38,6 +38,7 @@ MCP_VERSION_LOCK = "2.3.0"
 MAX_TEXT = 30_000
 INSTRUCTIONS = """AI Video Studio 本地操作接口（与工作台同一套能力）。
 - 接到视频任务先调 studio_brief（query 写任务描述）：一次拿到用户审美红线、可用风格、素材、引擎与工具、配方参数，再按其中路径展开原文。
+- 任务单：用户说「做下一个任务」就 task_next 取单 → task_claim 开工（自动建或关联项目）；用户在对话里直接下达的任务，先 task_create（claim: true）记单再做。render 导出后 task_deliver（版本 + 一句说明）；验收、退回、取消由用户在工作台决定。
 - 已有项目用 project_list / project_get / project_pipeline 了解现状；看画面用 project_frames（按秒抽帧），看质检用 project_qc_explain。
 - 标了「长任务」的操作立即返回 jobId：用 job_get（建议带 waitSec: 60）等到 status 不是 running，再读 logs；不要重复提交，也不需要用 shell 等待进程。
 - 同一项目同时只能有一个写任务（与工作台共用），冲突时返回 PROJECT_JOB_RUNNING。

@@ -1575,6 +1575,250 @@
       "humanReason": "风格批准与锁定是用户的决策权（PRD §5.5 L5、AT-12）"
     },
     {
+      "id": "task.attach",
+      "summary": "把 inbox/ 或 projects/ 下的文件登记为任务素材（复制到 inbox/<任务号>/）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-\\d{8}-\\d{2,}$",
+            "description": "任务号，如 TASK-20261209-01"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.claim",
+      "summary": "认领任务开工：建立或关联项目（默认 P-<任务号>，脚本取任务 brief），状态 → in_progress",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-\\d{8}-\\d{2,}$",
+            "description": "任务号，如 TASK-20261209-01"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.create",
+      "summary": "记一张任务单：用户在对话里下达任务时由 Agent 记单，claim=true 一步认领并建项目",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "brief": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "aspect": {
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1",
+              "4:5"
+            ]
+          },
+          "targetSec": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "styleRef": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200
+          },
+          "voice": {
+            "enum": [
+              "user-audio",
+              "placeholder",
+              "none"
+            ]
+          },
+          "dueAt": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.deliver",
+      "summary": "交付任务待用户验收：须带已导出版本与一句说明，项目须处于 awaiting_review",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-\\d{8}-\\d{2,}$",
+            "description": "任务号，如 TASK-20261209-01"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "version",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.get",
+      "summary": "任务单详情（含 inbox/<任务号>/ 下的素材）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-\\d{8}-\\d{2,}$",
+            "description": "任务号，如 TASK-20261209-01"
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.list",
+      "summary": "列出任务单（可按状态过滤）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "queued",
+              "in_progress",
+              "delivered",
+              "accepted",
+              "rejected",
+              "cancelled"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.next",
+      "summary": "下一个待办任务（最早的 queued，其次被退回的 rejected）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.release",
+      "summary": "放弃已认领的任务（退回待办，须写原因）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-\\d{8}-\\d{2,}$",
+            "description": "任务号，如 TASK-20261209-01"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskId",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "task.review",
+      "summary": "用户验收 / 退回 / 取消任务",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "任务是否完成由用户判断；审片页批准成片时会同时验收关联任务"
+    },
+    {
       "id": "toolbox.list",
       "summary": "开源工具目录与本机工具就绪状态",
       "level": "read",

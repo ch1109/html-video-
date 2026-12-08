@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""S11-R1 任务单：用户下发视频任务的统一记录（工作台填单与对话下达两种入口共用一张表）。
+
+文件：`tasks/TASK-YYYYMMDD-NN.json`；任务素材放 `inbox/<任务号>/`。
+
+状态：queued（待办）→ in_progress（Agent 在做）→ delivered（已交付待验收）→ accepted（用户验收）；
+用户退回 → rejected（必须附说明），Agent 再次认领回到 in_progress；用户可随时 cancelled。
+
+谁能做什么（写法同 workbench_feedback.transition）：
+- agent：queued / rejected → in_progress（认领）；in_progress → delivered（交付，须带已导出版本）；
+  in_progress → queued（放弃，须附原因）；**永远不能 → accepted / cancelled**；
+- user：delivered → accepted / rejected；未结束的任务 → cancelled。
+
+平台不拉起 Agent（ADR-013）：用户在会话里说「做下一个任务」，Agent 用 task.next 取单。
+"""
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import re
+import threading
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Iterator
+
+STATUSES = ("queued", "in_progress", "delivered", "accepted", "rejected", "cancelled")
+OPEN = frozenset({"queued", "in_progress", "delivered", "rejected"})
+TASK_ID_RE = re.compile(r"^TASK-\d{8}-\d{2,}$")
+ASPECTS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
+VOICES = ("user-audio", "placeholder", "none")
+
+# (谁, 从, 到)
+_RULES: frozenset[tuple[str, str, str]] = frozenset({
+    ("agent", "queued", "in_progress"), ("agent", "rejected", "in_progress"),
+    ("agent", "in_progress", "delivered"), ("agent", "in_progress", "queued"),
+    ("user", "delivered", "accepted"), ("user", "delivered", "rejected"),
+    *{("user", s, "cancelled") for s in OPEN},
+})
+_NOTE_REQUIRED = {("user", "rejected"), ("agent", "queued"), ("user", "cancelled")}
+
+_GUARD = threading.Lock()
+
+
+class TaskError(ValueError):
+    def __init__(self, code: str, message: str, status: int = 400):
+        super().__init__(message)
+        self.code, self.message, self.status = code, message, status
+
+
+def _now() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def tasks_dir(root: Path) -> Path:
+    return Path(root) / "tasks"
+
+
+@contextmanager
+def _lock(root: Path) -> Iterator[None]:
+    """进程内互斥 + `.workbench/locks/tasks.lock` 跨进程互斥（工作台与 MCP 服务可能同时写）。"""
+    lock_path = Path(root) / ".workbench" / "locks" / "tasks.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with _GUARD:
+        fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            yield
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
+
+def _path(root: Path, task_id: str) -> Path:
+    if not isinstance(task_id, str) or not TASK_ID_RE.match(task_id):
+        raise TaskError("INVALID_TASK_ID", f"非法任务号：{task_id!r}（应形如 TASK-20261209-01）", 400)
+    return tasks_dir(root) / f"{task_id}.json"
+
+
+def _read(root: Path, task_id: str) -> dict[str, Any]:
+    p = _path(root, task_id)
+    if not p.is_file():
+        raise TaskError("TASK_NOT_FOUND", f"没有这个任务：{task_id}", 404)
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _write(root: Path, task: dict[str, Any]) -> None:
+    p = _path(root, task["id"])
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(task, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def _next_id(root: Path) -> str:
+    day = datetime.now().strftime("%Y%m%d")
+    nums = [int(p.stem.rsplit("-", 1)[1]) for p in tasks_dir(root).glob(f"TASK-{day}-*.json")
+            if TASK_ID_RE.match(p.stem)]
+    return f"TASK-{day}-{(max(nums) + 1 if nums else 1):02d}"
+
+
+def _materials(root: Path, task_id: str, given: list[str]) -> list[str]:
+    """登记的素材 + `inbox/<任务号>/` 下实际存在的文件（去重，保持顺序）。"""
+    out = [str(x) for x in given if str(x).strip()]
+    box = Path(root) / "inbox" / task_id
+    if box.is_dir():
+        for f in sorted(box.iterdir()):
+            if f.is_file() and not f.name.startswith("."):
+                rel = f"inbox/{task_id}/{f.name}"
+                if rel not in out:
+                    out.append(rel)
+    return out
+
+
+def _clean(fields: dict[str, Any]) -> dict[str, Any]:
+    title = str(fields.get("title") or "").strip()
+    brief = str(fields.get("brief") or "").strip()
+    if not title and not brief:
+        raise TaskError("TASK_EMPTY", "任务至少要有标题或需求描述", 400)
+    aspect = str(fields.get("aspect") or (fields.get("delivery") or {}).get("aspect") or "9:16")
+    if aspect not in ASPECTS:
+        raise TaskError("INVALID_ASPECT", f"不支持的画幅：{aspect}（可选 {'、'.join(ASPECTS)}）", 400)
+    target = fields.get("targetSec", (fields.get("delivery") or {}).get("targetSec"))
+    try:
+        target_sec = float(target) if target not in (None, "") else None
+    except (TypeError, ValueError) as exc:
+        raise TaskError("INVALID_PARAM", f"目标时长须为数字：{target!r}", 400) from exc
+    voice = str(fields.get("voice") or "placeholder")
+    if voice not in VOICES:
+        raise TaskError("INVALID_PARAM", f"配音只能是 {'/'.join(VOICES)}", 400)
+    style_ref = str(fields.get("styleRef") or "").strip()
+    reference = str(fields.get("reference") or "").strip()
+    style = {"styleRef": style_ref} if style_ref else ({"reference": reference} if reference else None)
+    return {
+        "title": title or brief[:24], "brief": brief, "purpose": str(fields.get("purpose") or "").strip(),
+        "delivery": {"aspect": aspect, "targetSec": target_sec}, "style": style,
+        "materials": [str(x) for x in fields.get("materials") or []], "voice": voice,
+        "dueAt": (str(fields.get("dueAt")).strip() or None) if fields.get("dueAt") else None,
+        "notes": str(fields.get("notes") or "").strip(),
+    }
+
+
+def create(root: Path, fields: dict[str, Any], *, by: str, source: str) -> dict[str, Any]:
+    if by not in ("user", "agent") or source not in ("workbench", "chat"):
+        raise TaskError("INVALID_PARAM", "by 须为 user/agent，source 须为 workbench/chat", 400)
+    body = _clean(fields)
+    with _lock(root):
+        tid = _next_id(root)
+        (Path(root) / "inbox" / tid).mkdir(parents=True, exist_ok=True)
+        task = {"id": tid, "createdBy": by, "source": source, "createdAt": _now(), **body,
+                "status": "queued", "projectId": None, "deliveredVersion": None, "deliveryNote": None,
+                "history": [{"at": _now(), "by": by, "to": "queued", "note": f"{'工作台' if source == 'workbench' else '对话'}建单"}],
+                "metrics": {"claimedAt": None, "deliveredAt": None, "closedAt": None, "rounds": 0}}
+        _write(root, task)
+    return get(root, tid)
+
+
+def get(root: Path, task_id: str) -> dict[str, Any]:
+    task = _read(root, task_id)
+    task["materials"] = _materials(root, task_id, task.get("materials") or [])
+    return task
+
+
+def list_tasks(root: Path, status: str | None = None) -> list[dict[str, Any]]:
+    out = []
+    for p in sorted(tasks_dir(root).glob("TASK-*.json")):
+        if not TASK_ID_RE.match(p.stem):
+            continue
+        try:
+            t = get(root, p.stem)
+        except (TaskError, json.JSONDecodeError):
+            continue
+        if status is None or t.get("status") == status:
+            out.append(t)
+    return out
+
+
+def next_task(root: Path) -> dict[str, Any] | None:
+    """最早的 queued；其次是被退回待重做的 rejected（按建单时间）。"""
+    pending = [t for t in list_tasks(root) if t.get("status") in ("queued", "rejected")]
+    pending.sort(key=lambda t: (t["status"] != "queued", t.get("createdAt") or "", t["id"]))
+    return pending[0] if pending else None
+
+
+def transition(root: Path, task_id: str, to: str, *, by: str, note: str = "", **extra: Any) -> dict[str, Any]:
+    if to not in STATUSES:
+        raise TaskError("INVALID_STATUS", f"未知任务状态：{to}", 400)
+    note = (note or "").strip()
+    with _lock(root):
+        task = _read(root, task_id)
+        cur = task.get("status")
+        if (by, cur, to) not in _RULES:
+            who = "Agent" if by == "agent" else "用户"
+            raise TaskError("TASK_TRANSITION_DENIED", f"{who}不能把任务从 {cur} 改为 {to}", 409)
+        if (by, to) in _NOTE_REQUIRED and not note:
+            raise TaskError("NOTE_REQUIRED", f"改为 {to} 须写明原因", 400)
+        now = _now()
+        m = task.setdefault("metrics", {})
+        if to == "in_progress":
+            m["claimedAt"] = m.get("claimedAt") or now
+        if to == "delivered":
+            m["deliveredAt"] = now
+            m["rounds"] = int(m.get("rounds") or 0) + 1
+        if to in ("accepted", "cancelled"):
+            m["closedAt"] = now
+        task.update({k: v for k, v in extra.items() if v is not None})
+        task["status"] = to
+        task.setdefault("history", []).append(
+            {"at": now, "by": by, "from": cur, "to": to, "note": note or None,
+             **({"version": extra["deliveredVersion"]} if extra.get("deliveredVersion") else {})})
+        _write(root, task)
+    return get(root, task_id)
+
+
+def _project_id_for(task_id: str) -> str:
+    return f"P-{task_id}"
+
+
+def claim(root: Path, task_id: str, *, project_id: str | None = None, note: str = "") -> dict[str, Any]:
+    """Agent 认领：建立或关联项目（复用工作台 create_project），然后 → in_progress。"""
+    from tools import workbench_api as api  # 延迟导入：workbench_api 也引用本模块
+
+    task = get(root, task_id)
+    pid = project_id or task.get("projectId") or _project_id_for(task_id)
+    created = False
+    if not (Path(root) / "projects" / pid / "project.json").is_file():
+        w, h = ASPECTS[task["delivery"]["aspect"]]
+        style_ref = (task.get("style") or {}).get("styleRef")
+        voice = task.get("voice")
+        api.create_project(Path(root), {
+            "projectId": pid, "title": task.get("title") or task_id, "width": w, "height": h,
+            "styleRef": style_ref, "audioPolicy": "none" if voice == "none" else "required",
+            "timingDriver": "visual" if voice == "none" else "speech",
+        })
+        created = True
+        if task.get("brief"):
+            api.save_script(Path(root), pid, task["brief"])
+    out = transition(root, task_id, "in_progress", by="agent",
+                     note=note or (f"认领并新建项目 {pid}" if created else f"认领，关联项目 {pid}"), projectId=pid)
+    return {**out, "projectCreated": created}
+
+
+def deliver(root: Path, task_id: str, *, version: str, note: str) -> dict[str, Any]:
+    from tools import workbench_api as api
+
+    if not (note or "").strip():
+        raise TaskError("NOTE_REQUIRED", "交付须写一句说明（做了什么、还差什么）", 400)
+    task = get(root, task_id)
+    pid = task.get("projectId")
+    if not pid:
+        raise TaskError("TASK_NO_PROJECT", "任务还没有关联项目，先 task.claim", 409)
+    proj_dir = Path(root) / "projects" / pid
+    if version not in api.export_versions(proj_dir):
+        raise TaskError("VERSION_REQUIRED", f"项目 {pid} 没有导出版本 {version}，先 render 导出", 409)
+    status = (json.loads((proj_dir / "project.json").read_text(encoding="utf-8")) or {}).get("status")
+    if status != "awaiting_review":
+        raise TaskError("PROJECT_NOT_READY", f"项目 {pid} 处于 {status}，须为 awaiting_review 才能交付验收", 409)
+    return transition(root, task_id, "delivered", by="agent", note=note, deliveredVersion=version, deliveryNote=note.strip())
+
+
+def accept_for_project(root: Path, project_id: str, version: str | None) -> list[str]:
+    """用户在审片页批准成片时，同时验收关联的已交付任务（S11-R1）。返回被验收的任务号。"""
+    done = []
+    for t in list_tasks(root, "delivered"):
+        if t.get("projectId") == project_id:
+            transition(root, t["id"], "accepted", by="user", note=f"审片页批准 {version or ''}".strip())
+            done.append(t["id"])
+    return done
+
+
+def save_upload(root: Path, task_id: str, filename: str, data: bytes) -> str:
+    """工作台上传的任务素材落到 `inbox/<任务号>/`（同名不覆盖，自动加序号）。"""
+    get(root, task_id)
+    name = Path(str(filename or "")).name
+    if not name or name.startswith(".") or not re.match(r"^[^/\\\x00]{1,160}$", name):
+        raise TaskError("INVALID_FILENAME", f"非法文件名：{filename!r}", 400)
+    box = Path(root) / "inbox" / task_id
+    box.mkdir(parents=True, exist_ok=True)
+    dest = box / name
+    stem, suf, n = dest.stem, dest.suffix, 2
+    while dest.exists():
+        dest = box / f"{stem}-{n}{suf}"
+        n += 1
+    dest.write_bytes(data)
+    return f"inbox/{task_id}/{dest.name}"

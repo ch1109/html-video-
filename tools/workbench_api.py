@@ -24,7 +24,7 @@ import time
 import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -32,6 +32,7 @@ if __package__ in (None, ""):
 from tools.engines import registry as engine_registry  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
+from tools import tasks as tasks_tool  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -1273,7 +1274,9 @@ def approve_project(root: Path, project_id: str, *, approved_by: str = "user", n
         pj_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         raise WorkbenchError("APPROVE_GATE_FAILED", adv.issues[0]["message"], 409, adv.issues)
 
-    return {"ok": True, "project": _read_json_safe(pj_path), "detail": get_project_detail(root, pid)}
+    accepted = tasks_tool.accept_for_project(root, pid, ver)  # S11-R1：批准成片即验收关联任务
+    return {"ok": True, "project": _read_json_safe(pj_path), "detail": get_project_detail(root, pid),
+            "acceptedTasks": accepted}
 
 
 def set_project_cover(root: Path, project_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -2426,3 +2429,43 @@ def get_overview(root: Path, job_manager: JobManager) -> dict[str, Any]:
         },
         "recentJobs": job_manager.list_jobs()[:8],
     }
+
+
+# ---------------------------------------------------------------- 任务单（S11-R1，工作台侧）
+def _task_call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    try:
+        return fn(*args, **kwargs)
+    except tasks_tool.TaskError as exc:
+        raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
+def list_tasks_api(root: Path, status: str | None = None) -> dict[str, Any]:
+    if status and status not in tasks_tool.STATUSES:
+        raise WorkbenchError("INVALID_STATUS", f"未知任务状态：{status}", 400)
+    return {"tasks": _task_call(tasks_tool.list_tasks, root, status)}
+
+
+def get_task_api(root: Path, task_id: str) -> dict[str, Any]:
+    return _task_call(tasks_tool.get, root, task_id)
+
+
+def create_task_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(payload, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
+    return _task_call(tasks_tool.create, root, payload, by="user", source="workbench")
+
+
+def upload_task_material_api(root: Path, task_id: str, *, filename: str, data: bytes) -> dict[str, Any]:
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise WorkbenchError("FILE_TOO_LARGE", "文件超过上传上限", 413)
+    path = _task_call(tasks_tool.save_upload, root, task_id, filename, data)
+    return {"path": path, "task": _task_call(tasks_tool.get, root, task_id)}
+
+
+def review_task_api(root: Path, task_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """用户验收 / 退回（须说明）/ 取消（须说明）。"""
+    body = payload if isinstance(payload, dict) else {}
+    to = str(body.get("to") or "")
+    if to not in ("accepted", "rejected", "cancelled"):
+        raise WorkbenchError("INVALID_STATUS", "to 只能是 accepted / rejected / cancelled", 400)
+    return _task_call(tasks_tool.transition, root, task_id, to, by="user", note=str(body.get("note") or ""))

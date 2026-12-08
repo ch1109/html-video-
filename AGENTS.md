@@ -24,7 +24,7 @@
 - 工作台里人能做的操作都有标准接口：MCP 服务 `tools/mcp_server.py`（仓库 `.mcp.json` 已登记为 `avs`）或通用 CLI `tools/ops.py`（`list` / `describe` / `call <op> --json '{…}'`）；清单见 `system/registry/ops.json`。优先用它们，而不是拼 HTTP 或手改状态文件。
 - 权限级别：`read` 只读；`project` 只写 `projects/<id>/`；`library-add` 只向共享库新增候选（不覆盖）；`external` 联网或付费，须项目 `permissions` 授权；`human`（批准成片、晋升 L5、确认或退回批注等）是用户决策权，接口不提供。
 - 长任务返回 jobId，用 `job.get`（带 `waitSec`）等待；同项目写任务与工作台互斥。导入文件只能来自 `inbox/` 或项目目录。
-- 本系统主要给你用：用户下发视频任务，你用这里的工具、上下文和素材快速完成；浏览器工作台供用户审片验收，它不会拉起 Agent。用户也可能从审片页复制「修订指令」给你：开工前把批注标为 `in_progress`，修完并导出后用 `feedback.mark` 标 `fixed`（带新版本号和一句说明），修不好就标回 `open` 并写原因。由用户在工作台对照确认。
+- 本系统主要给你用：用户下发视频任务，你用这里的工具、上下文和素材快速完成；浏览器工作台供用户审片验收，它不会拉起 Agent。任务都记在任务单里（`tasks/`，素材在 `inbox/<任务号>/`）：用户说「做下一个任务」就 `task.next` → `task.claim`；用户在对话里直接下达的任务，先 `task.create`（`claim: true`）记单再做；render 导出后用 `task.deliver` 交付（版本号 + 一句说明），验收、退回、取消由用户在工作台决定。用户也可能从审片页复制「修订指令」给你：开工前把批注标为 `in_progress`，修完并导出后用 `feedback.mark` 标 `fixed`（带新版本号和一句说明），修不好就标回 `open` 并写原因。由用户在工作台对照确认。
 
 ## 交付
 

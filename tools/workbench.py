@@ -336,6 +336,40 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.update_project_meta_api(self.root, m.group(1), body))
             return
 
+        # 任务单（S11-R1）
+        if method == "GET" and path == "/api/tasks":
+            status = (qs.get("status") or [""])[0] or None
+            self._send_json(200, api.list_tasks_api(self.root, status))
+            return
+        if method == "POST" and path == "/api/tasks":
+            self._send_json(201, api.create_task_api(self.root, self._read_json_body()))
+            return
+        m = re.fullmatch(r"/api/tasks/([^/]+)", path)
+        if m and method == "GET":
+            self._send_json(200, api.get_task_api(self.root, m.group(1)))
+            return
+        m = re.fullmatch(r"/api/tasks/([^/]+)/review", path)
+        if m and method == "POST":
+            self._send_json(200, api.review_task_api(self.root, m.group(1), self._read_json_body()))
+            return
+        m = re.fullmatch(r"/api/tasks/([^/]+)/materials", path)
+        if m and method == "POST":
+            ctype = self.headers.get("Content-Type") or ""
+            if "multipart/form-data" not in ctype.lower():
+                raise api.WorkbenchError("INVALID_CONTENT_TYPE", "上传须使用 multipart/form-data", 400)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError as exc:
+                raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "非法 Content-Length", 400) from exc
+            if length <= 0 or length > api.MAX_UPLOAD_BYTES + 1024 * 1024:
+                raise api.WorkbenchError("INVALID_CONTENT_LENGTH", "请求体大小超出限制", 413)
+            _fields, files = parse_multipart_form(ctype, self.rfile.read(length))
+            if "file" not in files:
+                raise api.WorkbenchError("FILE_MISSING", "缺少 multipart file 字段", 400)
+            filename, data = files["file"]
+            self._send_json(201, api.upload_task_material_api(self.root, m.group(1), filename=filename, data=data))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/approve", path)
         if m and method == "POST":
             body = self._read_json_body()
