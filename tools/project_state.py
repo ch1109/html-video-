@@ -36,6 +36,27 @@ def _need(p: Path, *rels: str) -> list[str]:
     return [f"ARTIFACT_MISSING:{r}" for r in rels if not (p / r).exists()]
 
 
+def output_check_stale(proj: dict, co: dict) -> str | None:
+    """成片终检报告（checks/output.json）是否对应最新导出版本；不对应时返回 issue 文本。"""
+    exports = proj.get("exports") or []
+    latest_sha = (exports[-1] or {}).get("sha256") if exports else None
+    co_sha = (co.get("metrics") or {}).get("sha256")
+    if latest_sha and co_sha and latest_sha != co_sha:
+        return "STALE_OUTPUT_CHECK:成片终检报告与最新导出版本 sha256 不一致，须重跑 check_output"
+    return None
+
+
+def stale_checks(p: Path, proj: dict) -> list[str]:
+    """所有过期报告（门禁与质检面板共用，S6-W3b）：引擎检查指纹与当前工程不符，或终检不对应最新导出。"""
+    out = [x for x in engine_registry.for_project(proj).gate_checked(p, proj) if x.startswith("STALE_CHECK:")]
+    co = _json(p / "checks/output.json")
+    if co is not None:
+        stale = output_check_stale(proj, co)
+        if stale:
+            out.append(stale)
+    return out
+
+
 def _gate(p: Path, state: str, proj: dict) -> list[str]:
     if state == "created":
         return _need(p, "project.json")
@@ -82,12 +103,8 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         st = co.get("status")
         if st not in ("pass", "needs-review"):
             return [f"GATE_NOT_PASSED:成片终检 {st}"]
-        exports = proj.get("exports") or []
-        latest_sha = (exports[-1] or {}).get("sha256") if exports else None
-        co_sha = (co.get("metrics") or {}).get("sha256")
-        if latest_sha and co_sha and latest_sha != co_sha:
-            return ["STALE_OUTPUT_CHECK:成片终检报告与最新导出版本 sha256 不一致，须重跑 check_output"]
-        return []
+        stale = output_check_stale(proj, co)
+        return [stale] if stale else []
     if state == "approved":
         return [] if (proj.get("approval") or {}).get("approvedBy") else ["GATE_NOT_PASSED:无用户批准记录"]
     raise ValueError(state)

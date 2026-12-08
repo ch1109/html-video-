@@ -1,0 +1,120 @@
+import glob
+import json
+from pathlib import Path
+
+from tests.w3b_fixture import make_review_project
+from tools import qc_explain as qe
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def test_verdict_pass_review_blocked(tmp_path):
+    ok = qe.explain(make_review_project(tmp_path, "P-OK"))
+    assert (ok["verdict"], ok["headline"]) == ("pass", "可以交付")
+    assert ok["version"] == "v001" and ok["untestedCount"] == 1   # 不适用的项单独计，不算通过
+
+    rv = qe.explain(make_review_project(tmp_path, "P-RV", first_frame="needs-review",
+                                        blank=[{"startFrame": 0, "endFrame": 18, "sec": 0.6},
+                                               {"startFrame": 106, "endFrame": 142, "sec": 1.2}]))
+    assert (rv["verdict"], rv["headline"]) == ("review", "需要你看 2 处")
+    assert rv["needsReview"] == ["output.json:first-frame", "output.json:blank-run"]
+    assert [it["state"] for it in rv["items"][:2]] == ["needs-review", "needs-review"]   # 待处理项排在前
+
+    bad = qe.explain(make_review_project(tmp_path, "P-BAD", fail="spec"))
+    assert bad["verdict"] == "blocked" and bad["headline"] == "有 1 项阻断"
+
+
+def test_blank_run_text_and_jumps(tmp_path):
+    q = qe.explain(make_review_project(tmp_path, blank=[{"startFrame": 0, "endFrame": 18, "sec": 0.633},
+                                                       {"startFrame": 106, "endFrame": 142, "sec": 1.233}]))
+    it = next(i for i in q["items"] if i["name"] == "blank-run")
+    assert it["title"] == "空帧"
+    assert it["text"] == "画面几乎为空：片头 00:00.00–00:00.60、00:03.53–00:04.73"
+    assert it["jumps"] == [{"frame": 0, "endFrame": 18}, {"frame": 106, "endFrame": 142}]
+    assert "startFrame" not in it["text"]   # 不再显示原始 JSON
+
+
+def test_jump_conversions():
+    ctx = {"fps": 30.0, "frames": 300}
+    assert qe.DICT["output.json"]["silence"][2]([[3.2, 5.1]], ctx)[1] == [{"frame": 96, "endFrame": 153}]
+    text, jumps = qe.DICT["output.json"]["edge-silence"][2]({"headSec": 1.5, "tailSec": 2.0}, ctx)
+    assert jumps == [{"frame": 0, "endFrame": 45}, {"frame": 240, "endFrame": 300}]
+    assert qe.DICT["output.json"]["first-frame"][2](0.0, ctx)[1] == [{"frame": 0}]
+    assert qe.DICT["output.json"]["static-run"][2]({"startFrame": 30, "endFrame": 117, "sec": 2.9}, ctx)[1] == \
+        [{"frame": 30, "endFrame": 117}]
+    assert qe.tc(73.37) == "01:13.37"
+
+
+def test_stale_reports_block(tmp_path):
+    # 成片在终检后被重新导出（sha 变化）
+    p = make_review_project(tmp_path, "P-SHA")
+    pj = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    pj["exports"][0]["sha256"] = "0" * 64
+    (p / "project.json").write_text(json.dumps(pj), encoding="utf-8")
+    q = qe.explain(p)
+    assert q["verdict"] == "blocked" and [s["code"] for s in q["stale"]] == ["STALE_OUTPUT_CHECK"]
+
+    # 工程在检查后被改动（指纹变化）
+    p2 = make_review_project(tmp_path, "P-FP")
+    (p2 / "composition" / "index.html").write_text("<html>改过</html>", encoding="utf-8")
+    q2 = qe.explain(p2)
+    assert q2["verdict"] == "blocked"
+    assert {s["code"] for s in q2["stale"]} == {"STALE_CHECK"} and len(q2["stale"]) == 2
+
+
+def test_missing_output_check_blocks(tmp_path):
+    p = make_review_project(tmp_path)
+    (p / "checks" / "output.json").unlink()
+    q = qe.explain(p)
+    assert q["verdict"] == "blocked" and q["missing"][0]["code"] == "OUTPUT_CHECK_MISSING"
+
+
+def test_unknown_check_name_is_still_shown(tmp_path):
+    p = make_review_project(tmp_path)
+    rep = json.loads((p / "checks" / "output.json").read_text(encoding="utf-8"))
+    rep["checks"].append({"name": "future-check", "state": "needs-review", "value": {"x": 1}, "detail": "新检查"})
+    (p / "checks" / "output.json").write_text(json.dumps(rep), encoding="utf-8")
+    q = qe.explain(p)
+    it = next(i for i in q["items"] if i["name"] == "future-check")
+    assert (it["title"], it["known"], it["text"]) == ("future-check", False, '{"x": 1}')
+    assert q["verdict"] == "review"
+
+
+def test_report_level_failure_without_failed_check(tmp_path):
+    p = make_review_project(tmp_path)
+    (p / "checks" / "remotion-check.json").write_text(json.dumps({
+        "status": "fail", "checks": [], "issues": [{"code": "REMOTION_BUNDLE_FAILED", "message": "打包失败"}]}))
+    q = qe.explain(p)
+    assert q["verdict"] == "blocked" and q["items"][0]["text"] == "打包失败"
+
+
+def test_first_frame_hint_mentions_cover(tmp_path):
+    p = make_review_project(tmp_path, first_frame="needs-review")
+    it = next(i for i in qe.explain(p)["items"] if i["name"] == "first-frame")
+    assert "设置封面" in it["hint"]
+    (p / "review").mkdir(exist_ok=True)
+    (p / "review" / "cover.json").write_text(json.dumps({"current": {"version": "v001", "frame": 12}}))
+    it = next(i for i in qe.explain(p)["items"] if i["name"] == "first-frame")
+    assert "已为 v001 设置封面" in it["hint"]
+
+
+def test_dictionary_covers_every_existing_check_name():
+    """扫描仓库里所有真实报告：任何检查名都必须有中文词典条目（防止以后新增检查漏词）。"""
+    seen = set()
+    for f in glob.glob(str(REPO / "projects" / "*" / "checks" / "*.json")):
+        name = Path(f).name
+        if name not in qe.REPORTS:
+            continue
+        rep = json.loads(Path(f).read_text(encoding="utf-8"))
+        seen |= {(name, c.get("name")) for c in rep.get("checks") or []}
+    assert seen, "仓库里应有真实报告"
+    missing = sorted(f"{r}:{n}" for r, n in seen if n not in qe.DICT.get(r, {}))
+    assert missing == []
+
+
+def test_cli_text(tmp_path, capsys):
+    p = make_review_project(tmp_path, first_frame="needs-review")
+    assert qe.main(["--project", str(p), "--text"]) == 0
+    out = capsys.readouterr().out
+    assert out.splitlines()[0] == "质检结论：需要你看 1 处（成片 v001）"
+    assert "需复核：成片终检 · 首帧" in out

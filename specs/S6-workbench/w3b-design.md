@@ -1,6 +1,6 @@
 # S6-W3b 审片与交付决策 · 补完 — 设计（w3b-design.md）
 
-> 状态：**草案，待用户确认** ｜ 需求：`w3b-requirements.md`
+> 状态：**已确认**（2026-12-08） ｜ 需求：`w3b-requirements.md`
 
 ## 1. 模块划分
 
@@ -37,7 +37,7 @@
   - 否则 `pass`。
   - `not-applicable` 和 `not-tested` 不计入结论，在通过项里单独标注「未测」，不能冒充通过。
 - **过期判断**：沿用 `project_state._gate` 的指纹比较逻辑，提为共用函数后两处一起调用，避免各写一套。终检用 `metrics.sha256` 对比最新导出记录。
-- **词典**：覆盖现有 25 个检查名（`check_output` 11 个、`hf_check` 9 个、`compile_tokens.lint` 5 个），每项包含中文名、一句话含义，以及数值的格式化函数。不认识的名字原样输出。
+- **词典**：覆盖现有检查名（`check_output` 11 个、`hf_check` 9 个、tokens lint 7 个、Remotion 检查 2 个，另含 Tokens 证据校验 2 个；实施时实查为 31 个），每项包含中文名、一句话含义，以及数值的格式化函数。不认识的名字原样输出。
 - **跳帧**：
   - `blank-run`、`static-run` 用帧区间；
   - `first-frame` 用第 0 帧；
