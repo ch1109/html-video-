@@ -147,7 +147,15 @@ def _tag_job(ctx: Ctx, job: dict[str, Any]) -> dict[str, Any]:
             job = ctx.jobs().store.update(job["id"], requestedBy=ctx.caller)
         except KeyError:
             pass
-    return {k: v for k, v in job.items() if k != "logs"} | {"next": "job.get" if job.get("status") == "running" else None}
+    return _public_job(job) | {"next": "job.get（可带 waitSec 阻塞等待）" if job.get("status") == "running" else None}
+
+
+_JOB_INTERNAL = frozenset({"logs", "pid", "owner", "write", "cancelRequested"})
+
+
+def _public_job(job: dict[str, Any]) -> dict[str, Any]:
+    """对 Agent 隐去进程号与属主凭证等内部字段（A7 冒烟中 Agent 曾拿子进程 pid 去用 Bash 等待）。"""
+    return {k: v for k, v in job.items() if k not in _JOB_INTERNAL}
 
 
 # ---------------------------------------------------------------- 各操作实现（薄封装）
@@ -401,7 +409,7 @@ def h_job_list(ctx, a):
     rows = ctx.jobs().list_jobs()
     if ctx.scope_project:
         rows = [j for j in rows if j.get("projectId") == ctx.scope_project]
-    return {"jobs": [{k: v for k, v in j.items() if k != "logs"} for j in rows]}
+    return {"jobs": [_public_job(j) for j in rows]}
 
 
 def _job_visible(ctx: Ctx, job_id: str) -> dict[str, Any]:
@@ -416,15 +424,18 @@ def _job_visible(ctx: Ctx, job_id: str) -> dict[str, Any]:
 
 def h_job_get(ctx, a):
     job = _job_visible(ctx, a["jobId"])
+    wait = float(a.get("waitSec") or 0)
+    if wait > 0 and job.get("status") == "running":
+        job = wait_job(ctx, job["id"], timeout=wait, poll=0.5)
     tail = int(a.get("logTail") or 4000)
-    return job | {"logs": (job.get("logs") or "")[-tail:]}
+    return _public_job(job) | {"logs": (job.get("logs") or "")[-tail:]}
 
 
 def h_job_cancel(ctx, a):
     job = _job_visible(ctx, a["jobId"])
     if job.get("requestedBy") not in (ctx.caller,) and ctx.caller != "test":
         raise OpError("NOT_YOUR_JOB", f"只能取消由 {ctx.caller} 发起的任务；该任务由 {job.get('requestedBy') or '工作台用户'} 发起", 403)
-    return {k: v for k, v in ctx.jobs().cancel_job(job["id"]).items() if k != "logs"}
+    return _public_job(ctx.jobs().cancel_job(job["id"]))
 
 
 # ---------------------------------------------------------------- 登记表
@@ -579,8 +590,9 @@ def _build() -> dict[str, Op]:
            rest=(("POST", "/api/acquire/search"),), cli="asset_acquire.py"),
         # 任务
         Op("job.list", "最近任务（含工作台与其他 Agent 发起的）", NONE, "read", h_job_list, rest=(("GET", "/api/jobs"),)),
-        Op("job.get", "任务状态与日志尾部",
-           _obj({"jobId": S_STR, "logTail": {"type": "integer", "minimum": 0, "maximum": 64000}}, ("jobId",)),
+        Op("job.get", "任务状态与日志尾部；waitSec>0 时最多阻塞等待这么久，任务结束立即返回（省去反复轮询）",
+           _obj({"jobId": S_STR, "logTail": {"type": "integer", "minimum": 0, "maximum": 64000},
+                 "waitSec": {"type": "number", "minimum": 0, "maximum": 120}}, ("jobId",)),
            "read", h_job_get, rest=(("GET", "/api/jobs/([^/]+)"),)),
         Op("job.cancel", "取消自己发起的任务", _obj({"jobId": S_STR}, ("jobId",)), "project", h_job_cancel,
            rest=(("POST", "/api/jobs/([^/]+)/cancel"),)),

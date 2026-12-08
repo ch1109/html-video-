@@ -38,7 +38,7 @@ MCP_VERSION_LOCK = "2.3.0"
 MAX_TEXT = 30_000
 INSTRUCTIONS = """AI Video Studio 本地操作接口（与工作台同一套能力）。
 - 先 project_list / project_get / project_pipeline 了解现状；看画面用 project_frames（按秒抽帧），看质检用 project_qc_explain。
-- 标了「长任务」的操作立即返回 jobId：用 job_get 轮询直到 status 不是 running，再读 logs；不要重复提交。
+- 标了「长任务」的操作立即返回 jobId：用 job_get（建议带 waitSec: 60）等到 status 不是 running，再读 logs；不要重复提交，也不需要用 shell 等待进程。
 - 同一项目同时只能有一个写任务（与工作台共用），冲突时返回 PROJECT_JOB_RUNNING。
 - 批准成片、晋升正式风格、确认/退回批注是用户的决策权，不提供；渲染后项目进入 awaiting_review，用户会在工作台看到。
 - 导入文件（配音、素材、参考原片）只能来自仓库 inbox/ 或项目目录。联网/付费（acquire_search 非 local）须项目 permissions 授权。
@@ -55,7 +55,7 @@ def build_server(ctx: reg.Ctx) -> Server:
     async def list_tools(_rc: Any, _params: Any) -> types.ListToolsResult:
         tools = []
         for name, op in sorted(by_name.items()):
-            tag = f"[{op.level}]" + ("[长任务：返回 jobId，用 job_get 轮询]" if op.long else "")
+            tag = f"[{op.level}]" + ("[长任务：返回 jobId，用 job_get（带 waitSec）等结果]" if op.long else "")
             tools.append(types.Tool(name=name, description=f"{tag} {op.summary}", input_schema=op.params))
         return types.ListToolsResult(tools=tools)
 

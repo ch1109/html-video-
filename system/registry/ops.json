@@ -244,7 +244,7 @@
     },
     {
       "id": "job.get",
-      "summary": "任务状态与日志尾部",
+      "summary": "任务状态与日志尾部；waitSec>0 时最多阻塞等待这么久，任务结束立即返回（省去反复轮询）",
       "level": "read",
       "long": false,
       "params": {
@@ -257,6 +257,11 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 64000
+          },
+          "waitSec": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 120
           }
         },
         "required": [

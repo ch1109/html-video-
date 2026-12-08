@@ -28,14 +28,14 @@
 - [x] T4.2 `pyproject.toml` 加可选依赖 `mcp` 并锁定版本；`scripts/install/` 补安装脚本；`studio.py doctor` 增加 MCP 就绪检查
 - [x] T4.3 `test_mcp_server.py`（S10-A3）
 - [x] T4.4 仓库根目录 `.mcp.json`；Codex 配置片段写入说明（Q4）
-- [ ] T4.5 外连实测：服务运行和一次完整调用期间抓外连记录，确认零外连（S10-A8）
+- [x] T4.5 外连实测：服务运行和一次完整调用期间抓外连记录，确认零外连（S10-A8）
 
 ## T5 工作台内置 Agent 挂载（Q3）
 - [x] T5.1 `workbench_agent.build_command` 增加 `--mcp-config`，`allowed_tools` 增加 `mcp__avs__*` 名单；提示词增加一段说明
 - [x] T5.2 用假 claude 测试命令行拼装；真实子进程跑一次 `toolbox.run`（抠像或超分）验证能用
 
 ## T6 实战冒烟与收口
-- [ ] T6.1 工作台与 MCP 同时运行做联合验证（S10-A4 实测部分）
-- [ ] T6.2 新开 Claude Code 非交互会话，只挂 MCP、不给 Bash，从现有样例脚本做到 checked 并读出质检结论，记录卡点（S10-A7，注明非用户本人）。证据写入 `specs/S10-agent-interface/evidence/`
-- [ ] T6.3 全量回归不改断言（S10-A6）
+- [x] T6.1 工作台与 MCP 同时运行做联合验证（S10-A4 实测部分）
+- [x] T6.2 新开 Claude Code 非交互会话，只挂 MCP、不给 Bash，从现有样例脚本做到 checked 并读出质检结论，记录卡点（S10-A7，注明非用户本人）。证据写入 `specs/S10-agent-interface/evidence/`
+- [x] T6.3 全量回归不改断言（S10-A6）
 - [ ] T6.4 `AGENTS.md` 增加简短一节；写 ADR-012；更新 README 和 `.claude/PROJECT.md`

@@ -96,7 +96,7 @@ def test_end_to_end_first_cut_via_mcp(tmp_pid):
             await call("project_save_script", {"projectId": tmp_pid, "script": "资金池的税负，取决于两地规则。\n先看境内，再看境外。"})
             job = await call("project_first_cut", {"projectId": tmp_pid, "autoTts": True, "autoDraft": True,
                                                    "overwriteStoryboard": True, "stopAfter": "check"})
-            assert job["status"] == "running" and job["next"] == "job.get"
+            assert job["status"] == "running" and job["next"].startswith("job.get")
             # 同项目第二个写任务被拒
             r = await c.call_tool("project_plan", {"projectId": tmp_pid})
             busy = r.structured_content.get("code")
@@ -149,3 +149,17 @@ def test_scoped_session_hides_global_ops():
     assert r.is_error and r.structured_content["code"] == "SCOPE_DENIED"
     assert all(x.get("projectId") == "PROJECT-S4-REUSE-1" for x in j.structured_content["result"]["jobs"])
     assert not (ROOT / "projects" / "ZZ-NEVER").exists()
+
+
+def test_job_get_wait_and_no_internal_fields():
+    async def go():
+        async with Client(mcp_server.build_server(_ctx()), raise_exceptions=True) as c:
+            j = (await c.call_tool("studio_doctor", {})).structured_content["result"]
+            t0 = time.monotonic()
+            done = (await c.call_tool("job_get", {"jobId": j["id"], "waitSec": 120})).structured_content["result"]
+            return j, done, time.monotonic() - t0
+
+    j, done, waited = _run(go)
+    assert done["status"] != "running" and waited < 120
+    for k in ("pid", "owner", "write"):
+        assert k not in j and k not in done
