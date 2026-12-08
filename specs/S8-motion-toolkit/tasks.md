@@ -9,4 +9,4 @@
 - [x] J4c rembg + Real-ESRGAN 安装、封装、实测
 - [x] J4d EffectCraft 编译、实测，按能力接入或登记为外部工具
 - [x] J5 工作台「工具箱」页 + `toolbox_run` 后台任务
-- [ ] J6 文档（README、PROJECT.md、TOOLBOX.md）、ADR-011、全量回归
+- [x] J6 文档（README、PROJECT.md、TOOLBOX.md）、ADR-011、全量回归

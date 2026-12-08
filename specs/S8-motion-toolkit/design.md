@@ -83,9 +83,9 @@ scripts/vendor_skills.py  sync：从 scratchpad 的 git checkout 按 sources.jso
 | Blender（锁定 5.x 正式版，官方 dmg 校验 sha256） | dmg 解包到 `~/.avs-tools/blender/` | `tools/blender_render.py`：`blender -b --factory-startup --python <script>`，只允许运行项目内的脚本 | 沙箱实测（Metal 在沙箱里是否可用以实测为准；不可用则用 lsof 监测外连） |
 | blender-mcp | 锁定 commit 的 addon + MCP server（uv venv） | 作为用户可选的 MCP，不进入工作台 Agent 白名单 | 关闭 PolyHaven、Sketchfab、Hyper3D、遥测；实测验证 |
 | Manim CE + TinyTeX | uv venv 安装 manim（锁定版本）；TinyTeX 锁定版本并补装 ctex | `tools/manim_clip.py`：渲染项目内的场景脚本，输出透明 MOV | 沙箱 |
-| rembg | uv venv 安装 rembg[cpu]；u2net 和 isnet 模型下载后校验 sha256，放入 `~/.avs-tools/models` | `tools/matte.py` | 沙箱（`U2NET_HOME` 指向本地，缺模型时报错而不是去下载） |
+| rembg | uv venv 安装 rembg[cpu]；isnet-general-use 与 u2net_human_seg 模型下载后校验 sha256，放入 `~/.avs-tools/rembg/models` | `tools/matte.py` | 沙箱（`U2NET_HOME` 指向本地，缺模型时报错而不是去下载） |
 | Real-ESRGAN | realesrgan-ncnn-vulkan 预编译版（macOS），校验 sha256 | `tools/upscale.py`（图片和视频；视频逐帧处理后再合成） | 沙箱 |
-| EffectCraft | rustup 安装稳定工具链，按锁定 commit 执行 `cargo build --release` | 视实测：有 headless CLI 就封装，没有就只登记为外部桌面工具 | 沙箱 |
+| EffectCraft | Homebrew rustup + 隔离的 Rust 1.95.0；锁定 commit，`cargo fetch --locked` 后在沙箱内 `cargo build --offline -p effectcraft-cli` | 实测有 headless CLI：`tools/effectcraft_render.py`（项目内 JSX → 透明 ProRes），桌面 GUI 不编译 | 沙箱 |
 
 ## 5. 工作台「工具箱」页
 在「资产与基因库」下新增标签页：

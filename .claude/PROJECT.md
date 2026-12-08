@@ -34,6 +34,14 @@
 - S7：Remotion 工程必须在仓库内（依赖从仓库根 node_modules 向上解析）；测试用 `projects/ZZ-PYTEST-RMT-*` 临时目录并清理
 - S7：Remotion 的 licenseKey 传 `free-license` 仍会上报，留空才不上报；Studio 页面在用户浏览器里查询 bugs.remotion.dev（无开关）
 - S7：项目级 skill 放 `.claude/skills/<name>/SKILL.md`，`--setting-sources project` 下 Agent 可加载；嵌套目录里的 SKILL.md 不会被注册
+- S8：`git ls-files` 会给非 ASCII 路径加引号，收录中文文件名必须用 `-z`；vendor 仓库里嵌套的 `.claude/skills` 要重映射，避免被自动注册
+- S8：`@react-three/postprocessing` 在 Remotion 下出空白帧（异步组装通道错过每帧唯一一次 advance），改用原生 postprocessing 同步建通道；两次哈希一致不代表画面正确，必须看图
+- S8：无 GPU 的 headless Chrome 需要 `--enable-unsafe-swiftshader` 才有 WebGL；three.quarks 0.18 运行时还依赖 `quarks.core`
+- S8：Manim 渲染后默认访问 PyPI 查版本，必须 `--silent`；动画终点帧（alpha=1）不渲染，结尾要 `self.wait()`；Pango 字重名用 `HEAVY`（没有 `BLACK`）
+- S8：pycairo 在 macOS 无 wheel，需 `brew install cairo pkgconf`；TinyTeX 解压目录名是 `TinyTeX`，不是 `.TinyTeX`；`tlmgr info --data` 用 `localrev`
+- S8：bash 里 `$VAR` 紧跟全角字符会被当作变量名的一部分，要写成 `${VAR}`
+- S8：ffmpeg `metadata=print` 默认输出到日志等级 info，`-v error` 时看不到，需 `:file=-` 写到 stdout
+- S8：Homebrew 的 rustup 是 keg-only，`rustup run` 不把工具链加进 PATH，cargo 会找不到 rustc；直接用工具链 bin 目录
 
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
@@ -48,4 +56,5 @@
 - S6-W1 工作台 Agent 修订闭环已实现（2026-12-06，见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）：W1-A1–A5 有证据；2026-12-07 用户授权由 Claude 模拟真实用户评估 W1-A6（结论有条件成立，ADR-007 §6），沙箱已删除；**是否进入 W3 待用户决定**
 - S1 配音：TTS 占位（用户 2026-12-05 决定）；S3 长片亦使用 `tts-preview` 占位配音（正式商业发布需替换真人配音）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）
-- S7（2026-12-07，见 `system/decisions/ADR-010-s7-remotion-engine.md`）：引擎注册表与 Remotion 第三引擎已实施（批次 A–H）；对照片 `PROJECT-S7-RMT-CMP` 待用户审看；批次 I（开源工具目录与分级评估，adopt 前须报用户决定）未开始；W3b 余项与 Q1/Q2 排在 S7 之后
+- S7（2026-12-07，见 `system/decisions/ADR-010-s7-remotion-engine.md`）：引擎注册表与 Remotion 第三引擎已实施（批次 A–H）；对照片 `PROJECT-S7-RMT-CMP` 待用户审看；批次 I 的工具目录与前三项评估已完成（I1–I2）；W3b 余项与 Q1/Q2 排在后面
+- S8（2026-12-08，见 `system/decisions/ADR-011-s8-motion-toolkit.md`）：第三方 skill、动效库、Blender / Manim / rembg / Real-ESRGAN、工作台工具箱页已实施；参考片取色（E4）待用户决定；Theatre.js 已安装未做渲染测试；Remotion 是否作为默认引擎仍待用户决定

@@ -128,6 +128,22 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | Agent 与 skill | `.claude/skills/remotion-avs`（Agent 可 `Skill(remotion-avs)`） | 中文路由 + 原样收录官方 v4.0.549 方法论 7 个文件；Agent 子进程实测可加载 |
 | 双引擎对照片 | `projects/PROJECT-S7-RMT-CMP`（对照 `PROJECT-S4-REUSE-1`） | 同脚本/分镜/混音；对照图在 `review/compare-hf-v002-vs-remotion-v001.png`；结论由 Claude 给出，待用户审看 |
 
+## 动效工具包（S8，2026-12-08）
+
+细节见 `system/decisions/ADR-011-s8-motion-toolkit.md` 与 `specs/S8-motion-toolkit/`。目录与评级见 `system/toolbox/TOOLBOX.md`，工作台入口为「资产与基因库 → 工具箱」。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 第三方动效/风格 skill | `third_party/skills/`（19 个仓库锁 commit，2790 个文件带 sha256）+ 5 个中文路由 `.claude/skills/avs-*` | 工作台 Agent 可经 Skill 加载；共享硬规则在 `third_party/skills/RULES.md`；rnskill 仅限非商用 |
+| 动效库 | `studio.py libs`（three / three.quarks / postprocessing / lottie / tweakpane，本地 import map） | html-director 与 Remotion 各一条 three.js 片段，两次渲染逐字节一致；种子随机见 `tools/runtime/seeded.js` |
+| Blender 素材 | `tools/blender_render.py`（`scripts/install/blender.sh`） | 断网沙箱、项目内脚本 → 透明 ProRes 4444 |
+| Manim 公式镜头 | `tools/manim_clip.py`（`scripts/install/manim.sh`） | 中文 Text + LaTeX + ctex 中文公式 → 透明 ProRes 4444 |
+| 抠像 / 超分 | `tools/matte.py`、`tools/upscale.py`（`scripts/install/{rembg,realesrgan}.sh`） | 本地模型、断网沙箱；派生素材继承源授权 |
+| EffectCraft 合成 | `tools/effectcraft_render.py`（`scripts/install/effectcraft.sh`，本地编译 CLI） | 项目内 AE 式 JSX → 透明 ProRes，中文 OFL 字体，两次渲染逐帧一致；保留 `.ecproj` 可再编辑 |
+| blender-mcp | `scripts/install/blender-mcp.sh`（可选） | 外部资产与生成默认关闭、启动器关遥测；是否注册到 Claude Code 由用户决定 |
+
+重依赖工具装在 `~/.avs-tools/`（不进仓库）。`studio.py doctor` 显示各工具是否就绪；工作台 Agent 不能直接调用这些工具。
+
 尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部付费生图/生视频真实配额调用、基于神经网络权重的 CLIP 检索（当前 `clipEnabled: false`），以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截；Remotion 经 `tools/_remotion.py` 调用（子命令白名单、禁 licenseKey、Node 断网、只监听本机）。
