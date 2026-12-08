@@ -35,3 +35,18 @@
 - 自动化单测全集（含 `tests/test_deliver.py`、`tests/test_workbench.py`、CLI 独立性、并发超时与授权拦截用例）全部通过；
 - `scripts/min_regression.py`、`scripts/validate_recipes.py`、`tools/sync_registry.py` 全绿；
 - `node tests/e2e_workbench.mjs` 在完全隔离的临时工作区中通过无头 Chrome 跑通「新建 → 分镜配参 → 审片打点 → Agent 修订 → 并排音轨切换 → 签收批准 → 导出正式交付 ZIP → L5 候选晋升」全闭环且零控制台错误。
+
+## 4. 追补：W3b 审片与交付决策补完（2026-12-08）
+
+规格：`specs/S6-workbench/w3b-*.md`。用户 2026-12-08 说「按你的建议继续」，Q1、Q2 按建议决定：暂不做平台预设（R6/T7 跳过）；真实走查由 Claude 模拟，见 `specs/S6-workbench/evidence/w3b-walkthrough.md`，**非用户本人确认**。
+
+| 决定 | 内容 |
+|---|---|
+| 质检结论 | `tools/qc_explain.py`：只读汇总 `checks/*.json`，给出 pass / review / blocked 一句结论、中文解释与跳帧位置；未测和不适用单独计数，不冒充通过；不认识的检查名原样显示。过期判断提为 `project_state.stale_checks`，与状态机门禁共用 |
+| 批准绑定版本 | `approve_project` 必须带 `version`；非最新（`APPROVE_NOT_LATEST`）、成片 sha 不符（`APPROVE_VIDEO_MISMATCH`）、报告过期（`APPROVE_STALE_CHECK`）、质检阻断（`APPROVE_BLOCKED`）、需复核项未确认（`APPROVE_NOT_ACKNOWLEDGED`）一律 409；批准记录补 `sha256`、`outputCheck`、`acknowledged`、`via` |
+| SRT | `tools/export_srt.py`：直接读渲染所用的 timing 文件（`timing.js` / `timing.ts`）中的字幕，比重新计算更能保证与烧录字幕一致；导出记录的工程指纹与当前不一致时不生成。与设计稿「复用 build_timing」的差别：读的是 build_timing 写出的结果，来源相同 |
+| 封面 | `workbench_frames.grab_cover` 用 `select=eq(n,F)` 精确抽帧（实测与逐帧解码第 F 帧逐像素一致）；记录成片 sha256，交付时版本和 sha 都一致才放入 `01-video/cover.png` |
+| 交付 | 不再整目录复制 `exports/*.srt`（可能属于别的版本）；`DELIVERY.md` 新增「质检结论」「交付提醒」两节 |
+| 渲染时间 | 新导出记录写 `renderedAt`；旧记录没有，界面显示「文件修改于」，不冒充渲染时间 |
+
+验证：全量 pytest、`min_regression.py` 10/10、`e2e_workbench.mjs`（新增质检跳帧 → 按 C 设封面 → 未勾选不可提交 → 勾选后批准 → 交付含 `cover.png`）。e2e 夹具是非口播项目，SRT 进交付包由单测和走查覆盖。

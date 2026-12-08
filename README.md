@@ -100,7 +100,10 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
 | 正式五类交付归档与 ZIP（AT-10 独立） | `tools/deliver.py`、`python tools/studio.py deliver --project ...`、`POST /api/projects/<id>/deliver` | 按 PRD §12.3 生成 `deliverables/<ver>/`（`01-video/`、`02-editable/`、`03-storyboard-assets/`、`04-quality-reports/`、`DELIVERY.md` + `delivery-manifest.json`）及可下载 ZIP；默认要求 `approved`（可 `--allow-draft` 导草案），递归拦截 `unverified`/`reference-only`/`forbidden` 与 `references/` 未授权素材（`LICENSE_VIOLATION`） |
-| 审片签收、六类分诊与交付台 | 审片页顶部「确认批准为定稿」+ 右侧「交付与分诊」Tab | 经 `project_state` 门禁签收后一键导出正式交付包并下载 ZIP；聚合 `promote.triage_feedback` 展示 PRD §14.1 六类归因分布；并排模式独立 A/B 音轨切换与非破坏性 `<video>` 局部刷新 |
+| 审片签收、六类分诊与交付台 | 审片页顶部「批准为正式成片」+ 右侧「交付与分诊」Tab | 经 `project_state` 门禁签收后一键导出正式交付包并下载 ZIP；聚合 `promote.triage_feedback` 展示 PRD §14.1 六类归因分布；并排模式独立 A/B 音轨切换与非破坏性 `<video>` 局部刷新 |
+| 质检结论与跳帧（S6-W3b） | `tools/qc_explain.py --project ... [--text]`、审片页「质检」 | 一句结论（可以交付 / 需要你看 N 处 / 有 N 项阻断）+ 中文逐项解释 +「跳到 mm:ss.cc」；报告与当前成片或工程不对应时判阻断 |
+| 批准绑定版本（S6-W3b） | 审片页「批准为正式成片」 | 写明批的是哪一版；需复核项须勾选「已看过」；版本非最新、sha 不符、报告过期一律拒绝；记录 sha256 与已知情项 |
+| 封面与 SRT（S6-W3b） | 播放器「设为封面」/ 快捷键 C；`tools/export_srt.py --project ...` | 封面按帧精确抽原尺寸 PNG，同版本才进交付包；SRT 取自渲染用的 timing 文件，工程改动过则不生成；非口播项目不适用 |
 | 候选风格晋升 L5 正式版（AT-12） | 资产中心 → 风格系统「晋升为 L5 正式版」（`POST /api/styles/promote`） | 必填目标 SemVer、审批人与不可变锁定确认框后晋升至 `versions/<ver>/` 并锁定，既有 L5 版本 sha256 与历史项目引用零改动 |
 
 ## 从脚本到首版与日常管理（S6-W2 / S6-W4，2026-12-07）
