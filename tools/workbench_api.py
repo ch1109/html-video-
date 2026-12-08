@@ -30,7 +30,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools.engines import registry as engine_registry  # noqa: E402
-from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, studio, sync_registry, workbench_agent, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
+from tools._fingerprint import file_sha256  # noqa: E402
+from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_agent, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -562,6 +563,8 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "storyboard": storyboard,
         "timing": timing,
         "checks": checks,
+        "qc": qc_explain.explain(proj_dir) if (proj_dir / "project.json").is_file() else None,
+        "cover": _cover_info(root, proj_dir),
         "reviewReports": review_reports,
         "runSummary": run_summary,
         "audioInput": audio_info,
@@ -1188,8 +1191,12 @@ def upload_project_audio(
     }
 
 
-def approve_project(root: Path, project_id: str, *, approved_by: str = "user", note: str = "") -> dict[str, Any]:
-    """经项目状态机门禁校验后，在工作台正式签收批准成片。"""
+def approve_project(root: Path, project_id: str, *, approved_by: str = "user", note: str = "",
+                    version: str | None = None, acknowledged: list[str] | None = None) -> dict[str, Any]:
+    """经项目状态机门禁校验后，在工作台正式签收批准成片（S6-W3b R2：批准绑定到具体版本）。
+
+    version：用户在弹窗里看到并批准的版本；acknowledged：用户勾选「已看过」的需复核项（qc_explain 的 key）。
+    """
     pid = validate_ident(project_id, "projectId")
     proj_dir = safe_resolve(root, f"projects/{pid}")
     pj_path = proj_dir / "project.json"
@@ -1203,29 +1210,82 @@ def approve_project(root: Path, project_id: str, *, approved_by: str = "user", n
     if pj.get("status") != "awaiting_review":
         raise WorkbenchError("APPROVE_INVALID_STATUS", f"当前状态为 {pj.get('status')}，须进入 awaiting_review 后才可批准", 409)
 
+    exports = [e for e in (pj.get("exports") or []) if isinstance(e, dict)]
+    latest = exports[-1] if exports else {}
+    ver = str(version or "").strip()
+    if not ver:
+        raise WorkbenchError("APPROVE_VERSION_REQUIRED", "批准必须写明批准的是哪一版成片", 400)
+    if ver != latest.get("version"):
+        raise WorkbenchError("APPROVE_NOT_LATEST",
+                             f"你批准的是 {ver}，但当前最新版本是 {latest.get('version') or '（无）'}；请刷新后重新查看再批准", 409)
+    vfile = (proj_dir / str(latest.get("path") or "")).resolve()
+    if not latest.get("path") or not vfile.is_relative_to(proj_dir.resolve()) or not vfile.is_file():
+        raise WorkbenchError("APPROVE_VIDEO_MISSING", f"{ver} 的成片文件不存在：{latest.get('path')}", 409)
+    sha = file_sha256(vfile)
+    if not latest.get("sha256") or sha != latest["sha256"]:
+        raise WorkbenchError("APPROVE_VIDEO_MISMATCH",
+                             f"{ver} 的成片文件与导出记录的 sha256 不一致（或导出记录没有 sha256），无法确认批的是哪一版", 409)
+    q = qc_explain.explain(proj_dir)
+    co_sha = ((_read_json_safe(proj_dir / "checks" / "output.json") or {}).get("metrics") or {}).get("sha256")
+    if q["stale"] or co_sha != sha:
+        why = q["stale"][0]["text"] if q["stale"] else "成片终检报告对应的不是这一版"
+        raise WorkbenchError("APPROVE_STALE_CHECK", f"{why}；请先重新检查再批准", 409, q["stale"])
+    if q["verdict"] == "blocked":
+        raise WorkbenchError("APPROVE_BLOCKED", f"质检{q['headline']}，处理后才能批准", 409, q["missing"])
+    ack = {str(x) for x in (acknowledged or [])}
+    not_ack = [k for k in q["needsReview"] if k not in ack]
+    if not_ack:
+        titles = [it["title"] for it in q["items"] if it["key"] in not_ack]
+        raise WorkbenchError("APPROVE_NOT_ACKNOWLEDGED", f"还有需复核项未确认已看过：{'、'.join(titles)}", 409, not_ack)
+
     who = str(approved_by or "user").strip() or "user"
-    exports = pj.get("exports") or []
-    latest_ver = (exports[-1] or {}).get("version") if exports else None
-    backup_approval = pj.get("approval")
+    backup = json.loads(json.dumps(pj, ensure_ascii=False))
     pj["approval"] = {
         "approvedBy": who,
         "approvedAt": datetime.now().isoformat(timespec="seconds"),
-        "version": latest_ver,
+        "version": ver,
+        "sha256": sha,
+        "outputCheck": q["verdict"],
+        "acknowledged": list(q["needsReview"]),
+        "via": "workbench",
         **({"note": note.strip()} if note and note.strip() else {}),
     }
+    latest["reviewStatus"] = "approved"
     pj_path.write_text(json.dumps(pj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    adv = project_state.advance(proj_dir, "approved", note=note.strip() or f"工作台人工批准 {latest_ver or ''}".strip())
+    adv = project_state.advance(proj_dir, "approved", note=note.strip() or f"工作台人工批准 {ver}")
     if adv.issues:
-        pj_cur = _read_json_safe(pj_path) or pj
-        if backup_approval is None:
-            pj_cur.pop("approval", None)
-        else:
-            pj_cur["approval"] = backup_approval
-        pj_path.write_text(json.dumps(pj_cur, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        pj_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         raise WorkbenchError("APPROVE_GATE_FAILED", adv.issues[0]["message"], 409, adv.issues)
 
     return {"ok": True, "project": _read_json_safe(pj_path), "detail": get_project_detail(root, pid)}
+
+
+def set_project_cover(root: Path, project_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    """设为封面（S6-W3b R5）：从用户正在看的那一版抽取当前帧原尺寸 PNG。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    body = payload if isinstance(payload, dict) else {}
+    frame = body.get("frame")
+    if isinstance(frame, float) and frame.is_integer():
+        frame = int(frame)
+    try:
+        rec = workbench_frames.grab_cover(root, f"projects/{pid}", str(body.get("version") or ""), frame)
+    except workbench_frames.FramesError as exc:
+        raise WorkbenchError(exc.code, str(exc), 404 if exc.code == "EXPORT_NOT_FOUND" else 400) from exc
+    except subprocess.CalledProcessError as exc:
+        raise WorkbenchError("COVER_FAILED", f"ffmpeg 抽帧失败：{exc}", 500) from exc
+    return {"ok": True, "cover": _cover_info(root, proj_dir)}
+
+
+def _cover_info(root: Path, proj_dir: Path) -> dict[str, Any] | None:
+    cur = (_read_json_safe(proj_dir / "review" / "cover.json") or {}).get("current")
+    if not isinstance(cur, dict) or not cur.get("path"):
+        return None
+    f = proj_dir / str(cur["path"])
+    return {**cur, "url": f"/files/{_rel_posix(root, f)}" if f.is_file() else None}
 
 
 def deliver_project_api(root: Path, project_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:

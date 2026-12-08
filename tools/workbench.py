@@ -350,7 +350,14 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 m.group(1),
                 approved_by=str(body.get("approvedBy") or "user"),
                 note=str(body.get("note") or ""),
+                version=str(body.get("version") or "") or None,
+                acknowledged=[str(x) for x in body.get("acknowledged") or [] if isinstance(x, (str, int))],
             ))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/cover", path)
+        if m and method == "POST":
+            self._send_json(200, api.set_project_cover(self.root, m.group(1), self._read_json_body()))
             return
 
         m = re.fullmatch(r"/api/projects/([^/]+)/deliver", path)

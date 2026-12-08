@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -173,6 +174,49 @@ def grab(root: Path, project: str, times: list[float], *, version: str | None = 
     res.add_check(Check("frames", "pass", len(times), f"{len(times)} 个时间点 → {out_dir.relative_to(root).as_posix()}"))
     res.nextAction = "用 Read 逐张看图核查" + ("（上排旧版、下排新版）" if compare else "")
     return res
+
+
+def grab_cover(root: Path, project: str, version: str, frame: int) -> dict:
+    """设为封面（S6-W3b R5）：从指定版本精确抽取第 frame 帧的原尺寸 PNG，写 review/covers/ 与 review/cover.json。
+
+    只接受导出记录里登记过的版本，并记下成片 sha256，交付时据此判断封面是否属于交付的那一版。
+    """
+    proj = resolve_project(root, project)
+    ver = str(version or "").lower()
+    if not VERSION_RE.match(ver):
+        raise FramesError("INVALID_VERSION", f"版本号格式应为 vNNN：{version}")
+    cfg = json.loads((proj / "project.json").read_text(encoding="utf-8")) if (proj / "project.json").is_file() else {}
+    exp = next((e for e in reversed(cfg.get("exports") or [])
+                if isinstance(e, dict) and str(e.get("version") or "").lower() == ver), None)
+    video = (proj / str((exp or {}).get("path") or "")).resolve()
+    if exp is None or not video.is_relative_to(proj) or not video.is_file():
+        raise FramesError("EXPORT_NOT_FOUND", f"导出记录中找不到版本 {ver} 的成片")
+    total = frame_count(probe(video))
+    if isinstance(frame, bool) or not isinstance(frame, int) or not 0 <= frame < max(total, 1):
+        raise FramesError("INVALID_FRAME", f"帧号应在 0–{max(total - 1, 0)} 之间：{frame}")
+    out_dir = proj / "review" / "covers"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{ver}-f{frame}.png"
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(video), "-vf", f"select=eq(n\\,{frame})",
+                    "-fps_mode", "passthrough", "-frames:v", "1", str(out)], check=True)
+    if not out.is_file() or out.stat().st_size == 0:
+        raise FramesError("COVER_FAILED", f"没有抽到第 {frame} 帧")
+    vs = video_stream(probe(out)) or {}
+    rec = {
+        "version": ver, "frame": frame, "timeSec": round(frame / (fps_of(video_stream(probe(video)) or {}) or 30.0), 3),
+        "path": out.relative_to(proj).as_posix(), "videoSha256": exp.get("sha256"),
+        "width": vs.get("width"), "height": vs.get("height"),
+        "setAt": datetime.now().isoformat(timespec="seconds"),
+    }
+    cj = proj / "review" / "cover.json"
+    try:
+        data = json.loads(cj.read_text(encoding="utf-8")) if cj.is_file() else {}
+    except json.JSONDecodeError:
+        data = {}
+    history = [h for h in (data.get("history") or []) if isinstance(h, dict)] + [rec]
+    cj.write_text(json.dumps({"current": rec, "history": history[-50:]}, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8")
+    return rec
 
 
 def main(argv: list[str] | None = None) -> int:

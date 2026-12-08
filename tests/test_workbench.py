@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import struct
@@ -509,15 +510,16 @@ def test_storyboard_save_to_assemble_and_voice_priority_and_approve(tmp_path: Pa
     (proj_dir / "exports").mkdir(parents=True, exist_ok=True)
     (proj_dir / "exports" / "v001.mp4").write_bytes(b"mp4bytes")
     (proj_dir / "checks").mkdir(parents=True, exist_ok=True)
-    (proj_dir / "checks" / "output.json").write_text(json.dumps({"status": "pass"}), encoding="utf-8")
+    sha = hashlib.sha256(b"mp4bytes").hexdigest()
+    (proj_dir / "checks" / "output.json").write_text(json.dumps({"status": "pass", "metrics": {"sha256": sha}}), encoding="utf-8")
     (proj_dir / "previews").mkdir(parents=True, exist_ok=True)
     (proj_dir / "previews" / "contact-sheet.png").write_bytes(b"png")
     pj = json.loads((proj_dir / "project.json").read_text(encoding="utf-8"))
     pj["status"] = "awaiting_review"
-    pj["exports"] = [{"version": "v001", "path": "exports/v001.mp4"}]
+    pj["exports"] = [{"version": "v001", "path": "exports/v001.mp4", "sha256": sha}]
     (proj_dir / "project.json").write_text(json.dumps(pj, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    ap = api.approve_project(root, "PROJECT-WB-E2E", approved_by="tester", note="验收签收")
+    ap = api.approve_project(root, "PROJECT-WB-E2E", approved_by="tester", note="验收签收", version="v001")
     assert ap["ok"] is True
     assert ap["project"]["status"] == "approved"
     assert ap["project"]["approval"]["approvedBy"] == "tester"
@@ -832,3 +834,72 @@ def test_w2_w4_http_endpoints_and_security(tmp_path: Path):
         server.job_manager.shutdown()
         server.shutdown()
         server.server_close()
+
+
+# ---------------------------------------------------------------- S6-W3b R2：批准绑定到具体版本
+
+def _w3b_ws(tmp_path: Path, **kw):
+    from tests.w3b_fixture import make_review_project
+    root = tmp_path / "ws"
+    proj = make_review_project(root, "PROJECT-W3B", **kw)
+    return root, proj
+
+
+def _approve_err(root, **kw):
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.approve_project(root, "PROJECT-W3B", **kw)
+    return ei.value
+
+
+def test_approve_requires_version_latest_and_matching_video(tmp_path: Path):
+    root, proj = _w3b_ws(tmp_path)
+    assert _approve_err(root).code == "APPROVE_VERSION_REQUIRED"
+    e = _approve_err(root, version="v000")
+    assert (e.code, e.status) == ("APPROVE_NOT_LATEST", 409)
+    (proj / "exports" / "v001.mp4").write_bytes(b"tampered")
+    assert _approve_err(root, version="v001").code == "APPROVE_VIDEO_MISMATCH"
+    assert json.loads((proj / "project.json").read_text(encoding="utf-8"))["status"] == "awaiting_review"
+
+
+def test_approve_rejects_stale_check_and_unacknowledged_items(tmp_path: Path):
+    root, proj = _w3b_ws(tmp_path, first_frame="needs-review")
+    (proj / "composition" / "index.html").write_text("<html>检查后又改了</html>", encoding="utf-8")
+    assert _approve_err(root, version="v001").code == "APPROVE_STALE_CHECK"
+
+    root2, proj2 = _w3b_ws(tmp_path / "b", first_frame="needs-review")
+    e = _approve_err(root2, version="v001")
+    assert e.code == "APPROVE_NOT_ACKNOWLEDGED" and "首帧" in e.message
+    assert e.details == ["output.json:first-frame"]
+
+    root3, _ = _w3b_ws(tmp_path / "c", fail="spec")
+    assert _approve_err(root3, version="v001", acknowledged=[]).code == "APPROVE_BLOCKED"
+
+
+def test_approve_success_records_version_sha_and_acknowledged(tmp_path: Path):
+    root, proj = _w3b_ws(tmp_path, first_frame="needs-review")
+    out = api.approve_project(root, "PROJECT-W3B", approved_by="tester", version="v001",
+                              acknowledged=["output.json:first-frame"])
+    pj = out["project"]
+    apv = pj["approval"]
+    assert pj["status"] == "approved"
+    assert apv["version"] == "v001" and apv["sha256"] == pj["exports"][0]["sha256"]
+    assert apv["outputCheck"] == "review" and apv["acknowledged"] == ["output.json:first-frame"]
+    assert apv["via"] == "workbench" and pj["exports"][0]["reviewStatus"] == "approved"
+    assert out["detail"]["qc"]["verdict"] == "review"
+
+
+def test_set_cover_api_validates_and_records(tmp_path: Path):
+    from tests.media import make_video
+    v = make_video(tmp_path / "src.mp4", seconds=1.0, audio=None)
+    root, proj = _w3b_ws(tmp_path, video=v)
+    out = api.set_project_cover(root, "PROJECT-W3B", {"version": "v001", "frame": 12.0})
+    assert out["cover"]["frame"] == 12 and out["cover"]["url"].endswith("/review/covers/v001-f12.png")
+    assert (out["cover"]["width"], out["cover"]["height"]) == (270, 480)
+    assert api.get_project_detail(root, "PROJECT-W3B")["cover"]["version"] == "v001"
+    for body, code in (({"version": "v009", "frame": 1}, "EXPORT_NOT_FOUND"),
+                       ({"version": "v001", "frame": 999}, "INVALID_FRAME"),
+                       ({"version": "v001", "frame": "3"}, "INVALID_FRAME"),
+                       ({"version": "../x", "frame": 1}, "INVALID_VERSION")):
+        with pytest.raises(api.WorkbenchError) as ei:
+            api.set_project_cover(root, "PROJECT-W3B", body)
+        assert ei.value.code == code

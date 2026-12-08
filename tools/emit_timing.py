@@ -380,6 +380,18 @@ def build_timing(sb: dict, ts: dict | None = None, max_chars: int | None = None,
     return out
 
 
+_TIMING_RE = re.compile(r"TIMING\s*=\s*(?:Object\.freeze\()?\s*(\{.*\})\s*\)?\s*(?:as\s+const)?\s*;?\s*$", re.S)
+
+
+def read_timing(path: str | Path) -> dict | None:
+    """读回 emit 写出的 timing.js / timing.ts（两种格式都是 JSON 字面量）；不是本工具格式时返回 None。"""
+    try:
+        m = _TIMING_RE.search(Path(path).read_text(encoding="utf-8"))
+        return json.loads(m.group(1)) if m else None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
 def build_motion(sb: dict) -> dict:
     """HyperFrames *.motion.json：仅输出 HyperFrames 支持的原生断言；holdsFor 同步生成 appearsBy 断言。"""
     fps = sb["fps"]

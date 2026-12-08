@@ -22,6 +22,7 @@ if __package__ in (None, ""):
 
 from tools._contract import Check, Result  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
+from tools import export_srt, qc_explain  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOCKED_LICENSES = {"unverified", "reference-only", "forbidden"}
@@ -395,11 +396,47 @@ def build_delivery_bundle(
         _copy_if_exists(proj_dir / "output_video.html", dir_video / "output_video.html")
         video_copied = True
 
+    # 用户自备字幕原样带上；exports/ 下的 SRT 可能属于其他版本，不再整目录复制，改为按交付版本现生成
     for sub_glob in ("*.srt", "*.vtt"):
-        for sub_dir in (proj_dir / "inputs", proj_dir / "build", proj_dir / "exports"):
+        for sub_dir in (proj_dir / "inputs", proj_dir / "build"):
             if sub_dir.is_dir():
                 for sp in sorted(sub_dir.glob(sub_glob)):
                     _copy_if_exists(sp, dir_video / sp.name)
+
+    notes: list[str] = []   # 写进交付说明的提醒（不阻断）
+    srt_state = None
+    if pick["file"] is not None:
+        sr = export_srt.build_srt(proj_dir, src_exp, out=dir_video / f"{pick['file'].stem}.srt")
+        srt_state = sr.metrics.get("state")
+        if srt_state == "written":
+            res.add_check(Check("subtitle_srt", "pass", sr.metrics.get("count"), export_srt.SRT_NOTE))
+            notes.append(f"字幕：{export_srt.SRT_NOTE}。")
+        elif srt_state == "skipped":
+            res.add_check(Check("subtitle_srt", "needs-review", None, sr.metrics.get("reason")))
+            notes.append(f"字幕：{sr.metrics.get('reason')}。")
+        else:
+            res.add_check(Check("subtitle_srt", "not-applicable", None,
+                                sr.metrics.get("reason") or "; ".join(i["message"] for i in sr.issues)))
+
+    cover = (_read_json_safe(proj_dir / "review" / "cover.json") or {}).get("current")
+    cover_state = None
+    if isinstance(cover, dict) and src_exp:
+        cf = (proj_dir / str(cover.get("path") or "")).resolve()
+        same = cover.get("version") == src_exp.get("version") and cover.get("videoSha256") == src_exp.get("sha256")
+        if same and cf.is_file() and cf.is_relative_to(proj_dir.resolve()):
+            _copy_if_exists(cf, dir_video / "cover.png")
+            cover_state = "included"
+            res.add_check(Check("cover", "pass", {"version": cover.get("version"), "frame": cover.get("frame")},
+                                f"封面取自 {cover.get('version')} 第 {cover.get('frame')} 帧"))
+        else:
+            cover_state = "mismatch"
+            msg = f"封面来自 {cover.get('version')}，与交付版本 {src_exp.get('version')} 不同（或该版成片已变），未放入"
+            res.add_check(Check("cover", "needs-review", cover.get("version"), msg))
+            notes.append(f"封面：{msg}；请在审片页对交付版本重新设置封面。")
+    elif src_exp:
+        cover_state = "none"
+        res.add_check(Check("cover", "not-applicable", None, "未设置封面"))
+        notes.append("封面：未设置封面，平台会用首帧或自动选帧；如需指定，请在审片页按 C 设置。")
 
     res.add_check(Check(
         "bundle_video",
@@ -510,6 +547,8 @@ def build_delivery_bundle(
         limitations.append("checks/ 下暂无自动化质检 JSON 记录，未覆盖项不得视同通过。")
     if pick["note"]:
         limitations.append(pick["note"])
+    limitations.extend(notes)
+    qc = qc_explain.explain(proj_dir)
 
     manifest_path = bundle_dir / "delivery-manifest.json"
     md_path = bundle_dir / "DELIVERY.md"
@@ -547,6 +586,9 @@ def build_delivery_bundle(
             f"- 审批备注：{apv.get('note', '-')}",
             "",
         ])
+    md_lines.append("## 质检结论")
+    md_lines.extend(f"- {ln}" for ln in qc_explain.summary_lines(qc))
+    md_lines.append("")
     if limitations:
         md_lines.append("## 限制与未验证项说明")
         for lim in limitations:
@@ -578,6 +620,9 @@ def build_delivery_bundle(
         "engine": cfg.get("engine") or "hyperframes",
         "styleRef": cfg.get("styleRef"),
         "licenseCheck": {"passed": True, "checkedAssets": len(inventory), "violations": []},
+        "qualityCheck": {"verdict": qc["verdict"], "headline": qc["headline"], "version": qc.get("version")},
+        "subtitles": srt_state,
+        "cover": cover_state,
         "limitations": limitations,
         "zipFile": zip_name,
         "categories": categories,

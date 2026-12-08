@@ -304,3 +304,78 @@ def test_deliver_cli_independence_and_http_api(tmp_path: Path):
         server.job_manager.shutdown()
         server.shutdown()
         server.server_close()
+
+
+# ---------------------------------------------------------------- S6-W3b：SRT、封面、质检结论进交付包
+
+def _approved_w3b(tmp_path: Path, **kw) -> tuple[Path, Path]:
+    from tests.w3b_fixture import make_review_project
+    root = tmp_path / "ws"
+    proj = make_review_project(root, "PROJECT-W3B", status="approved", **kw)
+    pj = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    pj["approval"] = {"approvedBy": "tester", "version": "v001", "sha256": pj["exports"][0]["sha256"]}
+    (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    return root, proj
+
+
+def test_deliver_includes_cover_of_same_version_and_qc_summary(tmp_path: Path):
+    from tests.media import make_video
+    from tools import workbench_frames
+    v = make_video(tmp_path / "src.mp4", seconds=1.0, audio=None)
+    root, proj = _approved_w3b(tmp_path, video=v, first_frame="needs-review")
+    workbench_frames.grab_cover(root, "projects/PROJECT-W3B", "v001", 7)
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "pass", res.issues
+    bdir = proj / "deliverables" / "v001"
+    assert (bdir / "01-video" / "cover.png").is_file()
+    md = (bdir / "DELIVERY.md").read_text(encoding="utf-8")
+    assert "## 质检结论" in md and "质检结论：需要你看 1 处（成片 v001）" in md and "需复核：成片终检 · 首帧" in md
+    man = json.loads((bdir / "delivery-manifest.json").read_text(encoding="utf-8"))
+    assert man["cover"] == "included" and man["qualityCheck"]["verdict"] == "review"
+    assert man["subtitles"] == "not-applicable"   # 夹具是非口播项目
+
+
+def test_deliver_skips_cover_from_other_version(tmp_path: Path):
+    from tests.media import make_video
+    from tools import workbench_frames
+    v = make_video(tmp_path / "src.mp4", seconds=1.0, audio=None)
+    root, proj = _approved_w3b(tmp_path, video=v)
+    workbench_frames.grab_cover(root, "projects/PROJECT-W3B", "v001", 3)
+    _add_export(proj, "v002", b"v2-final", approve=None)
+    pj = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    pj["approval"]["version"] = "v002"
+    (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "needs-review"
+    bdir = proj / "deliverables" / "v002"
+    assert not (bdir / "01-video" / "cover.png").exists()
+    assert "封面来自 v001，与交付版本 v002 不同" in (bdir / "DELIVERY.md").read_text(encoding="utf-8")
+
+
+def test_deliver_generates_srt_only_when_fingerprint_matches(tmp_path: Path):
+    from tools import emit_timing
+    from tools._fingerprint import composition_fingerprint
+    root, proj = _approved_w3b(tmp_path)
+    timing = {"fps": 30, "captions": [{"text": "你好世界", "startFrame": 0, "endFrameExclusive": 45}]}
+    (proj / "composition" / "timing.js").write_text(
+        emit_timing.HEADER + "window.TIMING = Object.freeze(" + json.dumps(timing, ensure_ascii=False) + ");\n",
+        encoding="utf-8")
+    pj = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    pj["timingDriver"] = "speech"
+    pj["exports"][0]["compositionFingerprint"] = composition_fingerprint(proj / "composition")
+    (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    (proj / "exports" / "v000.srt").write_text("别的版本的字幕", encoding="utf-8")   # 不应被整目录带进去
+
+    res = deliver.build_delivery_bundle(proj, root=root)
+    vdir = proj / "deliverables" / "v001" / "01-video"
+    assert (vdir / "v001.srt").read_text(encoding="utf-8") == "1\n00:00:00,000 --> 00:00:01,500\n你好世界\n"
+    assert not (vdir / "v000.srt").exists()
+    assert "SRT 供平台字幕轨" in (proj / "deliverables" / "v001" / "DELIVERY.md").read_text(encoding="utf-8")
+    assert res.final_status() in ("pass", "needs-review")
+
+    # 渲染后工程又改过：不生成，并在说明中写原因
+    (proj / "composition" / "index.html").write_text("<html>改过</html>", encoding="utf-8")
+    res2 = deliver.build_delivery_bundle(proj, root=root, version="v001-d2")
+    assert not (proj / "deliverables" / "v001-d2" / "01-video" / "v001.srt").exists()
+    assert "未生成 SRT" in (proj / "deliverables" / "v001-d2" / "DELIVERY.md").read_text(encoding="utf-8")
+    assert res2.final_status() == "needs-review"
