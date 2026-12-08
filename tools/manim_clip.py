@@ -31,7 +31,7 @@ PRORES = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"]
 def render(project: str | Path, script: str, scene: str, name: str, *, quality: str = "h", fps: int = 30,
            transparent: bool = True, timeout: int = 1800) -> Result:
     res = Result(tool="manim_clip")
-    p = Path(project)
+    p = Path(project).resolve()  # 相对路径会被子进程（cwd=项目目录）二次拼接
     try:
         manim = lt.require("manim")
         tex_bin = lt.TOOLS_HOME / "tinytex" / "bin"

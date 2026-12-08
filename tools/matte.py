@@ -24,7 +24,7 @@ MODELS = {"general": "isnet-general-use", "human": "u2net_human_seg"}
 def matte(project: str | Path, input: str, name: str, *, model: str = "general", alpha_matting: bool = False,
           timeout: int = 7200) -> Result:
     res = Result(tool="matte")
-    p = Path(project)
+    p = Path(project).resolve()  # 相对路径会被子进程（cwd=项目目录）二次拼接
     try:
         py = lt.require("rembg")
         if model not in MODELS:

@@ -29,7 +29,7 @@ ENCODERS = {
 def render(project: str | Path, script: str, name: str, *, encode: str = "mov", fps: int = 30,
            args: list[str] | None = None, timeout: int = 3600) -> Result:
     res = Result(tool="blender_render")
-    p = Path(project)
+    p = Path(project).resolve()  # 相对路径会被子进程（cwd=项目目录）二次拼接
     try:
         blender = lt.require("blender")
         sp = lt.inside(p, script)

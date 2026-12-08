@@ -30,7 +30,7 @@ FORMATS = {"prores": ".mov", "h264": ".mp4", "webm": ".webm"}
 def render(project: str | Path, script: str, name: str, *, comp: str = "Main", fmt: str = "prores",
            transparent: bool = True, timeout: int = 1800) -> Result:
     res = Result(tool="effectcraft_render")
-    p = Path(project)
+    p = Path(project).resolve()  # 相对路径会被子进程（cwd=项目目录）二次拼接
     try:
         exe = lt.require("effectcraft")
         sp = lt.inside(p, script)

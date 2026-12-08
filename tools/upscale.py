@@ -26,7 +26,7 @@ H264 = ["-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p
 def upscale(project: str | Path, input: str, name: str, *, model: str = "photo", scale: int = 4,
             timeout: int = 7200) -> Result:
     res = Result(tool="upscale")
-    p = Path(project)
+    p = Path(project).resolve()  # 相对路径会被子进程（cwd=项目目录）二次拼接
     try:
         exe = lt.require("realesrgan")
         if model not in MODELS or scale not in MODELS[model][1]:

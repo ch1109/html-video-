@@ -88,6 +88,19 @@ def test_blender_render_real(tmp_path):
     assert bad.issues[0]["code"] == "PATH_OUTSIDE_PROJECT"
 
 
+@pytest.mark.skipif(not lt.tool_path("blender").exists(), reason="Blender 未安装（scripts/install/blender.sh）")
+def test_blender_render_relative_project(tmp_path, monkeypatch):
+    """CLI 常用相对路径 --project projects/<PID>：工具以项目目录为 cwd 运行，--out 必须是绝对路径，否则产物写进项目内的嵌套目录。"""
+    p = _proj(tmp_path)
+    (p / "assets/blender").mkdir()
+    shutil.copy2(FIX / "blender_spin.py", p / "assets/blender/spin.py")
+    monkeypatch.chdir(tmp_path)
+    res = blender_render.render(p.name, "assets/blender/spin.py", "spin", args=["frames=2", "size=64"])
+    assert res.final_status() == "pass", res.issues
+    assert (p / "assets/generated/blender/spin/spin.mov").is_file()
+    assert not (p / p.name).exists()
+
+
 @pytest.mark.skipif(not lt.tool_path("manim").exists() or not (lt.TOOLS_HOME / "tinytex/bin/xelatex").exists(),
                     reason="Manim/TinyTeX 未安装（scripts/install/manim.sh）")
 def test_manim_clip_real(tmp_path):
