@@ -84,6 +84,7 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "open_hf_studio",
     "open_engine_studio",
     "export_static_review",
+    "toolbox_run",
 })
 PROJECT_WRITE_ACTIONS = frozenset({
     "plan",
@@ -98,6 +99,7 @@ PROJECT_WRITE_ACTIONS = frozenset({
     "first_cut",
     "agent_revise",
     "agent_first_cut",
+    "toolbox_run",
 })
 ACTION_TIMEOUT_SEC: dict[str, float] = {
     "render": 1200.0,
@@ -115,6 +117,19 @@ ACTION_TIMEOUT_SEC: dict[str, float] = {
     "doctor": 180.0,
     "sync_registry": 180.0,
     "min_regression": 300.0,
+    "toolbox_run": 3600.0,
+}
+
+# S8-J5：工具箱页可对项目素材运行的本机工具（参数逐项白名单；全部在断网沙箱内执行，见 tools/_local_tools.py）
+TOOLBOX_RUNNERS: dict[str, dict[str, Any]] = {
+    "matte": {"label": "抠像（rembg）", "script": "tools/matte.py", "tool": "rembg", "input": "media",
+              "options": {"model": ["general", "human"]}},
+    "upscale": {"label": "超分（Real-ESRGAN）", "script": "tools/upscale.py", "tool": "realesrgan", "input": "media",
+                "options": {"model": ["photo", "anime", "animevideo"], "scale": [2, 3, 4]}},
+    "blender": {"label": "Blender 渲染", "script": "tools/blender_render.py", "tool": "blender", "input": "script",
+                "options": {"encode": ["mov", "webm", "none"]}},
+    "manim": {"label": "Manim 公式镜头", "script": "tools/manim_clip.py", "tool": "manim", "input": "script",
+              "options": {"quality": ["l", "m", "h", "k"]}, "needsScene": True},
 }
 
 
@@ -566,6 +581,60 @@ def _resolve_style_tokens_rel(root: Path, style_ref: str | None) -> str | None:
         if s["ref"] == style_ref:
             return f"{s['path']}/tokens.json"
     return None
+
+
+def get_toolbox(root: Path) -> dict[str, Any]:
+    """S8-J5 工具箱：catalog.json 全部条目 + 本机重依赖工具就绪状态 + 可运行工具的参数白名单。"""
+    from tools import _local_tools
+    cat = json.loads((root / "system" / "toolbox" / "catalog.json").read_text(encoding="utf-8"))
+    local = _local_tools.status()
+    runners = []
+    for rid, spec in TOOLBOX_RUNNERS.items():
+        st = local[spec["tool"]]
+        runners.append({"id": rid, "label": spec["label"], "input": spec["input"], "options": spec["options"],
+                        "needsScene": bool(spec.get("needsScene")), "installed": st["installed"],
+                        "version": st["version"], "installer": st["installer"]})
+    return {"items": cat.get("items", []), "ratings": cat.get("ratings"), "checkedAt": cat.get("checkedAt"),
+            "localTools": {k: {"version": v["version"], "installed": v["installed"], "installer": v["installer"]}
+                           for k, v in local.items()},
+            "runners": runners}
+
+
+def _toolbox_cli(root: Path, proj_dir: Path, params: dict[str, Any]) -> list[str]:
+    from tools import _local_tools
+    rid = str(params.get("tool") or "")
+    spec = TOOLBOX_RUNNERS.get(rid)
+    if spec is None:
+        raise WorkbenchError("INVALID_PARAM", f"未知工具：{rid!r}", 400)
+    name = str(params.get("name") or "")
+    if not _local_tools.NAME_RE.match(name):
+        raise WorkbenchError("INVALID_PARAM", "产物名只能含字母、数字、-、_（≤64）", 400)
+    rel = str(params.get("input") or "")
+    if not rel or rel.startswith("-"):
+        raise WorkbenchError("INVALID_PARAM", "缺少输入文件", 400)
+    try:
+        target = _local_tools.inside(proj_dir, rel)
+    except _local_tools.ToolError as exc:
+        raise WorkbenchError("PATH_FORBIDDEN", str(exc), 400) from exc
+    exts = (_local_tools.IMAGE_EXT | _local_tools.VIDEO_EXT) if spec["input"] == "media" else {".py"}
+    if not target.is_file() or target.suffix.lower() not in exts:
+        raise WorkbenchError("INVALID_PARAM", f"输入须为项目内已存在的{'图片/视频' if spec['input'] == 'media' else ' .py 脚本'}：{rel}", 400)
+    flag = "--input" if spec["input"] == "media" else "--script"
+    cmd = [sys.executable, str(root / spec["script"]), "--project", str(proj_dir), flag,
+           target.relative_to(proj_dir.resolve()).as_posix(), "--name", name]
+    for key, allowed in spec["options"].items():
+        if params.get(key) in (None, ""):
+            continue
+        val = params[key]
+        if val not in allowed and str(val) not in [str(a) for a in allowed]:
+            raise WorkbenchError("INVALID_PARAM", f"{key} 只能是 {allowed}", 400)
+        cmd += [f"--{key}", str(val)]
+    if spec.get("needsScene"):
+        scene = str(params.get("scene") or "")
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", scene):
+            raise WorkbenchError("INVALID_PARAM", "需要合法的场景类名 scene", 400)
+        cmd += ["--scene", scene]
+    return cmd
 
 
 def list_engines() -> dict[str, Any]:
@@ -1677,6 +1746,9 @@ class JobManager:
         proj_dir = safe_resolve(self.root, f"projects/{pid}")
         if not proj_dir.is_dir():
             raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+
+        if action == "toolbox_run":
+            return _toolbox_cli(self.root, proj_dir, params)
 
         if action in ("plan", "assemble", "preview", "check", "render"):
             cmd = [py, str(self.root / "tools" / "studio.py"), action, "--project", str(proj_dir)]

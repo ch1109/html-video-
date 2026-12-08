@@ -104,6 +104,7 @@ export const api = {
   }),
   listRevisions: (id) => request(`/api/projects/${encodeURIComponent(id)}/revisions`),
   inbox: () => request("/api/inbox"),
+  getToolbox: () => request("/api/toolbox"),
   listJobs: () => request("/api/jobs"),
   getJob: (jobId) => request(`/api/jobs/${encodeURIComponent(jobId)}`),
   cancelJob: (jobId) => request(`/api/jobs/${encodeURIComponent(jobId)}/cancel`, { method: "POST", body: "{}" }),

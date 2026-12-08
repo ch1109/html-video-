@@ -290,6 +290,9 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if method == "GET" and path == "/api/overview":
             self._send_json(200, api.get_overview(self.root, self.jobs))
             return
+        if method == "GET" and path == "/api/toolbox":
+            self._send_json(200, api.get_toolbox(self.root))
+            return
         if method == "GET" and path == "/api/engines":
             self._send_json(200, api.list_engines())
             return

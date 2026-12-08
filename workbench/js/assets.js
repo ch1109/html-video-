@@ -1,7 +1,8 @@
 /**
- * 04 资产与基因库中心：风格只读画廊 / 配方参数库 / 私有素材库与拖拽上传入库 / 参考与范例。
+ * 04 资产与基因库中心：风格只读画廊 / 配方参数库 / 私有素材库与拖拽上传入库 / 参考与范例 / 工具箱（S8-J5）。
  */
 import { api, escapeHtml, safeColorCss } from "./api.js";
+import { mountToolbox } from "./toolbox.js";
 
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
@@ -20,7 +21,7 @@ export async function renderAssetsView(container, ctx) {
   const examples = refsRes.examples || [];
   const providers = provRes.providers || [];
 
-  let subTab = "styles"; // styles | recipes | media | refs
+  let subTab = "styles"; // styles | recipes | media | refs | toolbox
   let mediaFilterType = "";
   let mediaQuery = "";
   let pendingFile = null;
@@ -542,6 +543,7 @@ export async function renderAssetsView(container, ctx) {
     if (subTab === "styles") inner = renderStylesTab();
     else if (subTab === "recipes") inner = renderRecipesTab();
     else if (subTab === "media") inner = renderMediaTab();
+    else if (subTab === "toolbox") inner = `<div id="toolbox-mount"></div>`;
     else inner = renderRefsTab();
 
     container.innerHTML = `
@@ -551,6 +553,7 @@ export async function renderAssetsView(container, ctx) {
           <button data-tab="recipes" class="${subTab === "recipes" ? "active" : ""}">场景配方 (${recipes.length})</button>
           <button data-tab="media" class="${subTab === "media" ? "active" : ""}">私有素材与上传 (${mediaList.length})</button>
           <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}">参考与范例 (${examples.length})</button>
+          <button data-tab="toolbox" class="${subTab === "toolbox" ? "active" : ""}">工具箱</button>
         </div>
         ${subTab === "styles" ? `
           <div style="display:flex;gap:8px">
@@ -561,6 +564,7 @@ export async function renderAssetsView(container, ctx) {
       ${inner}
     `;
 
+    if (subTab === "toolbox") mountToolbox(container.querySelector("#toolbox-mount"), ctx);
     container.querySelector("#btn-mix-check")?.addEventListener("click", openMixModal);
     container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
     container.querySelectorAll("[data-promote-style]").forEach((el) => {
