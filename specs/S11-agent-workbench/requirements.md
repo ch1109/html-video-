@@ -1,6 +1,6 @@
 # S11 Agent 工作台：任务单、上下文包、生产卡点、素材库 — 需求（requirements.md）
 
-> 状态：**草案，待用户确认 Q1–Q5** ｜ 设计：`design.md` ｜ 任务：`tasks.md`
+> 状态：**已确认（2026-12-08，Q1–Q5 按建议；Q4 素材信息与 Q5 真实任务待用户提供）** ｜ 设计：`design.md` ｜ 任务：`tasks.md`
 > 前置：ADR-013（系统主要给 Agent 用，平台不拉起 Agent）；S10 操作接口；A7 冒烟卡点（`specs/S10-agent-interface/evidence/a7-smoke.md`）
 
 ## 1. 目标
