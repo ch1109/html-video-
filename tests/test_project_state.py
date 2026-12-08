@@ -118,3 +118,35 @@ def test_revising_cannot_skip_assets_ready_and_rejects_stale_output_sha(tmp_path
     (p / "checks/output.json").write_text(json.dumps({"status": "pass", "metrics": {"sha256": "sha_old"}}))
     probs = ps._gate(p, "awaiting_review", {"exports": [{"version": "v002", "sha256": "sha_new"}]})
     assert any(x.startswith("STALE_OUTPUT_CHECK:") for x in probs)
+
+
+def test_s11_plan_after_later_stage_holds_or_rewinds(tmp_path):
+    """S11-T2.2（A7 卡点 K4）：在 planned 之后重跑 plan——时间未变保持状态；时间变了经 revising 回到 planned。"""
+    import json
+    import shutil
+    from pathlib import Path
+
+    from tools import project_state, studio
+
+    src = Path(__file__).resolve().parents[1] / "projects" / "PROJECT-S4-REUSE-1"
+    p = tmp_path / "projects" / "P-K4"
+    shutil.copytree(src, p, ignore=shutil.ignore_patterns("exports", "renders", "*.mp4", "previews", "frames"))
+    proj = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    proj["status"] = "checked"
+    (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False), encoding="utf-8")
+
+    first = studio.plan_project(p, force=True)  # 时间文件重新生成 → 回到 planned
+    assert not [i for i in first.issues if i["severity"] == "blocking"], first.issues
+    after = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    assert after["status"] == "planned"
+    assert [h["status"] for h in after["statusHistory"][-2:]] == ["revising", "planned"]
+    assert "重新 assemble" in first.nextAction
+
+    after["status"] = "checked"
+    (p / "project.json").write_text(json.dumps(after, ensure_ascii=False), encoding="utf-8")
+    again = studio.plan_project(p)  # 命中缓存 → 保持 checked
+    assert again.metrics.get("statusHeld") == "checked"
+    assert json.loads((p / "project.json").read_text(encoding="utf-8"))["status"] == "checked"
+
+    back = project_state.advance(p, "planned")
+    assert back.issues[0]["code"] == "STATE_BACKWARD" and "project.revise" in back.nextAction

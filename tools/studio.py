@@ -211,6 +211,30 @@ def status_project(project: str | Path) -> Result:
     return res
 
 
+def _settle_planned(p: Path, res: Result, *, timing_changed: bool) -> str | None:
+    """plan 之后的状态处理（S11-T2.2，A7 卡点 K4）。
+
+    项目已在 planned 之后时：时间文件没变就保持原状态；变了就先带说明进入 revising 再回到 planned，
+    让下游装配与检查必须重做（旧的 checked 已不对应新时间）。返回给用户的下一步提示。
+    """
+    cur = _read_proj(p).get("status")
+    if cur in ps.ORDER and cur != "approved" and ps.ORDER.index(cur) > ps.ORDER.index("planned"):
+        if not timing_changed:
+            res.metrics["statusHeld"] = cur
+            return f"时间文件未变，项目保持 {cur}"
+        side = ps.advance(p, "revising", note=f"plan 在 {cur} 之后重跑，时间文件已更新，须重新装配与检查")
+        res.issues.extend(side.issues)
+        if side.issues:
+            return None
+        res.metrics["statusRewound"] = {"from": cur, "to": "planned"}
+        adv = ps.advance(p, "planned")
+        res.issues.extend(adv.issues)
+        return f"时间文件已更新，项目从 {cur} 回到 planned：接着重新 assemble → check"
+    adv = ps.advance(p, "planned")
+    res.issues.extend(adv.issues)
+    return None
+
+
 def plan_project(project: str | Path, *, rebase: bool = False, force: bool = False) -> Result:
     p = Path(project)
     res = Result(tool="studio.plan")
@@ -241,9 +265,7 @@ def plan_project(project: str | Path, *, rebase: bool = False, force: bool = Fal
         hit, _ = _cache.is_hit(p, "emit_timing", h)
         if hit:
             res.metrics.update(cacheHit=True, step="emit_timing")
-            adv = ps.advance(p, "planned")
-            res.issues.extend(adv.issues)
-            res.nextAction = "命中 emit_timing 缓存，已确认 planned"
+            res.nextAction = _settle_planned(p, res, timing_changed=False) or "命中 emit_timing 缓存，已确认 planned"
             return res
 
     if rebase:
@@ -262,10 +284,8 @@ def plan_project(project: str | Path, *, rebase: bool = False, force: bool = Fal
         return res
 
     _cache.record_step(p, "emit_timing", h, [p / engine_registry.for_project(proj).timing_file])
-    adv = ps.advance(p, "planned")
-    res.issues.extend(adv.issues)
     res.metrics.update(cacheHit=False, step="emit_timing")
-    res.nextAction = "准备资产后执行 assemble"
+    res.nextAction = _settle_planned(p, res, timing_changed=True) or "准备资产后执行 assemble"
     return res
 
 

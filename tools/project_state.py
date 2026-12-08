@@ -131,6 +131,8 @@ def advance(project: str | Path, target: str, note: str | None = None) -> Result
         if cur in ORDER and ORDER.index(target) < ORDER.index(cur):
             # 主线倒退须先进入 revising 等旁路并写明原因，保证审计链完整（S0 实测：曾被静默放行）
             res.add_issue("STATE_BACKWARD", f"{cur} → {target} 为倒退，先 --to revising --note <原因>", location=str(p))
+            res.nextAction = ("已批准的项目不能回退：用 project.clone 复制后再改" if cur == "approved" else
+                              f"要回到 {target}：先用 project.revise（studio.py revise --reason <原因>）进入 revising，再重跑 {target} 这一步")
             return res
         if cur in SIDE:  # 旁路状态回到主线：从起点全量核验至目标门禁，禁止跳过前置依赖门禁
             lo = 0
