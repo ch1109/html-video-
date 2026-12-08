@@ -159,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
 
     scene_dirs = sorted(p.parent for p in ROOT.glob("scenes/*/manifest.json"))
     scene_dirs += sorted(p.parent for p in ROOT.glob("scenes/*/candidates/*/manifest.json"))
+    scene_dirs += sorted(p.parent for p in ROOT.glob("scenes/*/versions/*/manifest.json"))  # S11-T2.4 归档版本（只读，校验 sha256）
     all_errors: list[str] = []
     for d in scene_dirs:
         all_errors.extend(validate_manifest(d, ROOT))

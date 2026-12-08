@@ -1,6 +1,7 @@
 """标准化场景配方与审美范例校验共享纯函数（S3-T1，供 scripts/validate_recipes.py 与 tools/assemble.py 复用）。"""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -59,20 +60,41 @@ def load_manifest(recipe_dir: Path) -> dict[str, Any]:
     return read_json(recipe_dir / "manifest.json")
 
 
+ARCHIVE_MANIFEST = ".archive.json"
+
+
 def is_candidate_dir(recipe_dir: Path) -> bool:
     """候选版本目录形如 scenes/<SCN-id>/candidates/<版本>/（S11-T2.3）。"""
     return recipe_dir.parent.name == "candidates"
 
 
+def is_archive_dir(recipe_dir: Path) -> bool:
+    """已晋升前的旧批准版本归档在 scenes/<SCN-id>/versions/<版本>/，只读（S11-T2.4）。"""
+    return recipe_dir.parent.name == "versions"
+
+
 def recipe_id_of_dir(recipe_dir: Path) -> str:
-    return recipe_dir.parent.parent.name if is_candidate_dir(recipe_dir) else recipe_dir.name
+    return recipe_dir.parent.parent.name if (is_candidate_dir(recipe_dir) or is_archive_dir(recipe_dir)) else recipe_dir.name
+
+
+def file_digests(recipe_dir: Path) -> dict[str, str]:
+    """配方包内文件的 sha256（不含归档清单自身与子版本目录）。"""
+    out: dict[str, str] = {}
+    for f in sorted(recipe_dir.rglob("*")):
+        rel = f.relative_to(recipe_dir).as_posix()
+        if not f.is_file() or rel == ARCHIVE_MANIFEST or rel.split("/")[0] in ("candidates", "versions") \
+                or f.name == ".DS_Store":
+            continue
+        out[rel] = hashlib.sha256(f.read_bytes()).hexdigest()
+    return out
 
 
 def resolve_recipe_dir(root: Path, recipe_ref: str) -> Path | None:
     """把 `SCN-x` 或 `SCN-x@版本` 解析到配方目录。
 
-    不写版本或版本与主目录一致 → 主目录（已批准或当前版本）；
-    否则找 `scenes/<id>/candidates/<版本>/`。都没有返回 None，不再静默退回主目录。
+    不写版本或版本与主目录一致 → 主目录（当前批准版本）；
+    否则依次找归档 `scenes/<id>/versions/<版本>/`（晋升前的旧批准版本）与候选 `scenes/<id>/candidates/<版本>/`。
+    都没有返回 None，不再静默退回主目录。
     """
     rid, _, ver = str(recipe_ref).partition("@")
     main = Path(root) / "scenes" / rid
@@ -80,8 +102,11 @@ def resolve_recipe_dir(root: Path, recipe_ref: str) -> Path | None:
         return None
     if not ver or str(read_json(main / "manifest.json").get("version")) == ver:
         return main
-    cand = main / "candidates" / ver
-    return cand if (cand / "manifest.json").is_file() else None
+    for sub in ("versions", "candidates"):
+        d = main / sub / ver
+        if (d / "manifest.json").is_file():
+            return d
+    return None
 
 
 def validate_params(params: Any, schema: dict[str, Any], prefix: str = "params") -> list[str]:
@@ -169,6 +194,15 @@ def validate_manifest(recipe_dir: Path, root: Path = ROOT) -> list[str]:
             errors.append(f"{recipe_id_of_dir(recipe_dir)}@{recipe_dir.name}: 候选目录名须等于 version（{manifest.get('version')}）")
         if manifest.get("status") == "approved":
             errors.append(f"{recipe_id_of_dir(recipe_dir)}@{recipe_dir.name}: 候选版本不能自标 approved，晋升须用户批准")
+    if is_archive_dir(recipe_dir):
+        tag = f"{recipe_id_of_dir(recipe_dir)}@{recipe_dir.name}"
+        if str(manifest.get("version")) != recipe_dir.name:
+            errors.append(f"{tag}: 归档目录名须等于 version（{manifest.get('version')}）")
+        sealed = (read_json(recipe_dir / ARCHIVE_MANIFEST) if (recipe_dir / ARCHIVE_MANIFEST).is_file() else {}) or {}
+        if not sealed.get("files"):
+            errors.append(f"{tag}: 归档缺少 {ARCHIVE_MANIFEST} 校验清单")
+        elif sealed["files"] != file_digests(recipe_dir):
+            errors.append(f"{tag}: 归档文件与 {ARCHIVE_MANIFEST} 的 sha256 不一致（归档只读，不得修改）")
     if manifest.get("status") not in ALLOWED_RECIPE_STATUS:
         errors.append(f"{recipe_dir.name}: 非法 status {manifest.get('status')}")
 

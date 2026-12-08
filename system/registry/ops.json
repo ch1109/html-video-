@@ -1272,6 +1272,19 @@
       }
     },
     {
+      "id": "recipe.promote",
+      "summary": "把配方候选晋升为当前批准版本，旧批准版本归档到 versions/ 并封存 sha256",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "配方批准是用户的决策权：须用户本人看过用到它的成片（ADR-014 §4）"
+    },
+    {
       "id": "reference.analyze",
       "summary": "参考片本地解析：镜头、关键帧、取色、事件、转写、声音（断网沙箱，长任务）",
       "level": "library-add",

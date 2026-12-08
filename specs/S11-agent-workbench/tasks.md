@@ -16,6 +16,8 @@
 - [x] T2.2 K4：`STATE_BACKWARD` 附 nextAction；assembled 之后再 plan 只补时间文件、不改状态
 - [x] T2.3 K3：SCN-lightbox-balance 对比度修正候选版本，跑配方校验和对比度检查，已批准版本 sha256 不变（须 Q3 允许）
 
+- [x] T2.4 配方版本归档：晋升时旧批准版本移入 `scenes/<id>/versions/<版本>/` 并封存 sha256，`@旧版本` 引用继续可用；`recipe.promote` 为 human 级（ADR-014 §4；用户说「继续」后由 Claude 依授权实施，晋升本身仍待用户）
+
 ## T3 第一条真实任务（R5，原 S9）
 - [x] T3.1 用户给任务（脚本、风格或参考、素材、用途）；Agent 从头做到交付（用户授权由 Claude 自拟任务；TASK-20261208-01 交付 v002，见 `evidence/t3-first-task.md`）
 - [ ] T3.2 记录墙钟时间、轮数、花费、介入次数、卡点；**用户本人**打分（数据已记录：122 轮、13.09 美元、约 22 分钟、用户介入 0 次；**用户打分待填**）

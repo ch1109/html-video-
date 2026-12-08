@@ -798,8 +798,8 @@ def validate_storyboard_payload(root: Path, storyboard: Any) -> list[str]:
 
         sc_recipe_ref = sc.get("recipeRef")
         if sc_recipe_ref:
-            rid = _strip_recipe_version(str(sc_recipe_ref))
-            manifest = _read_json_safe(root / "scenes" / rid / "manifest.json")
+            rdir = _recipe.resolve_recipe_dir(root, str(sc_recipe_ref))  # S11-T2.4：按版本解析（主目录/归档/候选）
+            manifest = _read_json_safe(rdir / "manifest.json") if rdir else None
             if not manifest:
                 errors.append(f"{sid}: 未找到配方 {sc_recipe_ref}")
             elif "params" in sc:
@@ -840,8 +840,8 @@ def validate_storyboard_payload(root: Path, storyboard: Any) -> list[str]:
 
             sh_recipe_ref = sh.get("recipeRef")
             if sh_recipe_ref:
-                rid = _strip_recipe_version(str(sh_recipe_ref))
-                manifest = _read_json_safe(root / "scenes" / rid / "manifest.json")
+                rdir = _recipe.resolve_recipe_dir(root, str(sh_recipe_ref))
+                manifest = _read_json_safe(rdir / "manifest.json") if rdir else None
                 if not manifest:
                     errors.append(f"{sh_id}: 未找到配方 {sh_recipe_ref}")
                 elif "params" in sh:
@@ -2011,7 +2011,9 @@ class JobManager:
 
             if recipe_ref:
                 rid = _strip_recipe_version(str(recipe_ref))
-                recipe_dir = self.root / "scenes" / rid
+                recipe_dir = _recipe.resolve_recipe_dir(self.root, str(recipe_ref))
+                if recipe_dir is None:
+                    raise WorkbenchError("RECIPE_MISSING", f"找不到配方版本：{recipe_ref}", 404)
                 manifest = _read_json_safe(recipe_dir / "manifest.json")
                 if not manifest or not (recipe_dir / str(manifest.get("entry", "scene.html"))).is_file():
                     raise WorkbenchError("RECIPE_MISSING", f"配方文件缺失：{recipe_ref}", 404)

@@ -5,6 +5,7 @@
   check-compat     检查配方对目标风格 tokens 的 CSS 变量兼容性（AT-11）
   check-mix        检查多参考借用与主风格锁定规则的冲突评估（AT-30）
   promote-style    将候选风格晋升为不可变正式版本（保持历史版本与项目锁定不变，AT-12）
+  promote-recipe   将配方候选晋升为当前批准版本，旧版本归档到 versions/（S11-T2.4，用户决策）
   triage-feedback  按 PRD §14.1 六类归因汇总各项目 review/feedback.json
 """
 from __future__ import annotations
@@ -342,6 +343,86 @@ def promote_style_version(
     return res
 
 
+def promote_recipe_version(
+    root: str | Path,
+    recipe_id: str,
+    *,
+    version: str,
+    approver: str,
+    reason: str = "",
+) -> Result:
+    """把配方候选晋升为当前批准版本（S11-T2.4）。
+
+    旧的批准版本原样移入 `scenes/<id>/versions/<旧版本>/` 并封存 sha256，已批准项目里的 `@旧版本` 引用继续解析到它；
+    候选内容成为主目录，status 改为 approved。属于用户决策权：approver 必须是用户本人的批准记录，Agent 不得自行调用。
+    """
+    from tools import _recipe
+
+    root_p = Path(root).resolve()
+    res = Result(tool="promote.recipe")
+    if not approver or not approver.strip():
+        res.add_issue("APPROVER_REQUIRED", "晋升配方必须填写审批人 approver（用户本人）")
+        return res
+    main_dir = root_p / "scenes" / recipe_id
+    cand_dir = main_dir / "candidates" / version
+    if not (main_dir / "manifest.json").is_file() or not (cand_dir / "manifest.json").is_file():
+        res.add_issue("CANDIDATE_MISSING", f"候选配方不存在：{recipe_id}@{version}", location=str(cand_dir))
+        return res
+    errs = _recipe.validate_manifest(cand_dir, root_p)
+    if errs:
+        for e in errs:
+            res.add_issue("CANDIDATE_INVALID", e, location=str(cand_dir))
+        return res
+    old = _recipe.load_manifest(main_dir)
+    old_ver = str(old.get("version"))
+    archive = main_dir / "versions" / old_ver
+    if archive.exists():
+        res.add_issue("ARCHIVE_EXISTS", f"归档 {recipe_id}@{old_ver} 已存在，拒绝覆盖", location=str(archive))
+        return res
+    if old_ver == version:
+        res.add_issue("VERSION_UNCHANGED", f"候选版本号 {version} 与当前批准版本相同")
+        return res
+
+    def _own_files(d: Path) -> list[Path]:
+        return [x for x in d.iterdir() if x.name not in ("candidates", "versions", ".DS_Store")]
+
+    before = _recipe.file_digests(main_dir)
+    archive.mkdir(parents=True)
+    for item in _own_files(main_dir):
+        (shutil.copytree if item.is_dir() else shutil.copy2)(item, archive / item.name)
+    if _recipe.file_digests(archive) != before:
+        shutil.rmtree(archive)
+        res.add_issue("ARCHIVE_MISMATCH", "归档副本与原批准版本 sha256 不一致，已撤销，未做任何修改")
+        return res
+    now = datetime.now().isoformat(timespec="seconds")
+    (archive / _recipe.ARCHIVE_MANIFEST).write_text(json.dumps(
+        {"recipe": f"{recipe_id}@{old_ver}", "archivedAt": now, "supersededBy": version, "files": before},
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    for item in _own_files(main_dir):
+        shutil.rmtree(item) if item.is_dir() else item.unlink()
+    for item in _own_files(cand_dir):
+        (shutil.copytree if item.is_dir() else shutil.copy2)(item, main_dir / item.name)
+    mf = _recipe.load_manifest(main_dir)
+    mf.pop("candidateOf", None)
+    mf["status"] = "approved"
+    mf["promotion"] = {"from": f"{recipe_id}@{version}（候选）", "previousVersion": old_ver,
+                       "approvedBy": approver.strip(), "approvedAt": now, "reason": reason}
+    (main_dir / "manifest.json").write_text(json.dumps(mf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    shutil.rmtree(cand_dir)
+    if not any((main_dir / "candidates").iterdir()):
+        (main_dir / "candidates").rmdir()
+
+    for d in (main_dir, archive):
+        for e in _recipe.validate_manifest(d, root_p):
+            res.add_issue("POST_PROMOTE_INVALID", e, location=str(d))
+    sync_registry.run(root_p)
+    res.artifacts += [str(main_dir.relative_to(root_p)), str(archive.relative_to(root_p))]
+    res.metrics.update(recipe=recipe_id, version=version, previousVersion=old_ver, archive=str(archive.relative_to(root_p)))
+    res.nextAction = f"已批准项目的 {recipe_id}@{old_ver} 引用解析到归档；新项目默认用 @{version}"
+    return res
+
+
 def triage_feedback(root: str | Path, project_id: str | None = None) -> dict[str, Any]:
     """按 PRD §14.1 六类归因汇总各项目审片批注。"""
     root_p = Path(root).resolve()
@@ -395,6 +476,12 @@ def main(argv: list[str] | None = None) -> int:
     p_p.add_argument("--reason", default="")
     p_p.add_argument("--evidence-base", default=None)
 
+    p_r = sub.add_parser("promote-recipe", help="晋升配方候选为当前批准版本，旧版本归档（S11-T2.4，用户决策）")
+    p_r.add_argument("--recipe", required=True)
+    p_r.add_argument("--version", required=True)
+    p_r.add_argument("--approver", required=True)
+    p_r.add_argument("--reason", default="")
+
     p_t = sub.add_parser("triage-feedback", help="按六类归因汇总审片批注 (PRD §14.1)")
     p_t.add_argument("--project")
 
@@ -413,6 +500,9 @@ def main(argv: list[str] | None = None) -> int:
             reason=args.reason,
             evidence_base=args.evidence_base,
         ).emit()
+    if args.cmd == "promote-recipe":
+        return promote_recipe_version(args.root, args.recipe, version=args.version, approver=args.approver,
+                                      reason=args.reason).emit()
     if args.cmd == "triage-feedback":
         print(json.dumps(triage_feedback(args.root, args.project), ensure_ascii=False, indent=2))
         return 0

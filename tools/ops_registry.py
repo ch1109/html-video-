@@ -712,6 +712,8 @@ def _build() -> dict[str, Op]:
            human_reason="成片验收是用户的决策权（PRD §2、AT-15）；Agent 渲染后项目进入 awaiting_review，会出现在工作台「待你确认」"),
         Op("style.promote", "把候选风格晋升为不可变 L5 正式版", NONE, "human", None, rest=(("POST", "/api/styles/promote"),),
            cli="studio.py promote-style", human_reason="风格批准与锁定是用户的决策权（PRD §5.5 L5、AT-12）"),
+        Op("recipe.promote", "把配方候选晋升为当前批准版本，旧批准版本归档到 versions/ 并封存 sha256", NONE, "human", None,
+           cli="promote.py promote-recipe", human_reason="配方批准是用户的决策权：须用户本人看过用到它的成片（ADR-014 §4）"),
         Op("feedback.review", "用户确认/退回/忽略/重开批注", NONE, "human", None, rest=(("PATCH", PP + "/feedback/([^/]+)"),),
            human_reason="批注是否真的修好由用户判断（workbench_feedback：agent 永远不能 → verified）"),
         Op("feedback.delete", "删除批注", NONE, "human", None, rest=(("DELETE", PP + "/feedback/([^/]+)"),),
