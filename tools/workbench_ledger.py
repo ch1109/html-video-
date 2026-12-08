@@ -28,7 +28,7 @@ PROJECT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$")
 CLONE_REQUIRED_DIRS = ("inputs", "plan")
 CLONE_OPTIONAL_DIRS = ("style",)
 CLONE_EMPTY_DIRS = ("checks", "exports", "previews", "runs")
-ALLOWED_META_FIELDS = frozenset({"title", "archived", "tags", "notes"})
+ALLOWED_META_FIELDS = frozenset({"title", "archived", "tags", "notes", "engine"})
 
 JOB_SUCCEEDED_STATUSES = frozenset({"done", "done-with-warnings"})
 JOB_FAILED_STATUSES = frozenset({"failed", "needs-attention", "cancelled", "interrupted"})
@@ -246,6 +246,13 @@ def _validate_meta_patch(patch: dict[str, Any]) -> dict[str, Any]:
             raise LedgerError("INVALID_PARAM", "notes 须为不超过 500 字的字符串", 400)
         cleaned["notes"] = val
 
+    if "engine" in patch:  # S11-T3：切引擎走接口，不再手改 project.json
+        from tools.engines import registry as engine_registry
+        val = patch["engine"]
+        if val not in engine_registry.ids():
+            raise LedgerError("INVALID_PARAM", f"engine 须为 {'/'.join(engine_registry.ids())} 之一", 400)
+        cleaned["engine"] = val
+
     return cleaned
 
 
@@ -280,6 +287,10 @@ def update_project_meta(root: Path, project_id: str, patch: dict[str, Any]) -> d
             cfg["tags"] = cleaned["tags"]
         if "notes" in cleaned:
             cfg["notes"] = cleaned["notes"]
+        if "engine" in cleaned and cleaned["engine"] != cfg.get("engine"):
+            if cfg.get("status") == "approved":
+                raise LedgerError("ENGINE_LOCKED", f"项目 {pid} 已批准，不能改引擎；用 project.clone 另起", 409)
+            cfg["engine"] = cleaned["engine"]  # 各引擎门禁按自身指纹判定，旧检查结果自然失效
         cfg["updatedAt"] = now_iso
 
         _atomic_write_json(pj_path, cfg)

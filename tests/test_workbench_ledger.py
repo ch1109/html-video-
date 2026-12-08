@@ -250,7 +250,6 @@ def test_update_project_meta_whitelist_and_archive_toggle(tmp_path: Path) -> Non
         {"exports": []},
         {"projectId": "OTHER"},
         {"approval": {"approvedBy": "hacker"}},
-        {"engine": "html-director"},
         {"delivery": {"fps": 60}},
         {"permissions": {"network": True}},
         {"clonedFrom": "FAKE"},
@@ -266,6 +265,21 @@ def test_update_project_meta_blocks_forbidden_fields(tmp_path: Path, forbidden_p
     assert exc.value.code == "FIELD_FORBIDDEN"
     assert exc.value.status == 400
     assert json.loads((proj / "project.json").read_text(encoding="utf-8")) == orig
+
+
+def test_update_project_meta_engine_switch(tmp_path: Path) -> None:
+    """S11-T3：切引擎走接口（校验引擎名，已批准项目拒绝），不再手改 project.json。"""
+    proj = tmp_path / "projects" / "PROJ-ENG"
+    _write_json(proj / "project.json", {"projectId": "PROJ-ENG", "title": "t", "status": "assembled", "engine": "hyperframes"})
+    out = update_project_meta(tmp_path, "PROJ-ENG", {"engine": "html-director"})
+    assert out["project"]["engine"] == "html-director"
+    with pytest.raises(LedgerError) as bad:
+        update_project_meta(tmp_path, "PROJ-ENG", {"engine": "after-effects"})
+    assert bad.value.code == "INVALID_PARAM"
+    _write_json(proj / "project.json", {"projectId": "PROJ-ENG", "title": "t", "status": "approved", "engine": "hyperframes"})
+    with pytest.raises(LedgerError) as locked:
+        update_project_meta(tmp_path, "PROJ-ENG", {"engine": "remotion"})
+    assert locked.value.code == "ENGINE_LOCKED" and locked.value.status == 409
 
 
 def test_update_project_meta_validation_and_not_found(tmp_path: Path) -> None:

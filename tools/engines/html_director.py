@@ -50,8 +50,45 @@ def gate_checked(p: Path, proj: dict) -> list[str]:
     return out
 
 
+def snapshot_times(p: Path, proj: dict) -> list[float]:
+    """取样时刻：有分镜按每幕中点；否则在全片均匀取 6 点（避开首尾各 0.1 s）。"""
+    fps = float((proj.get("delivery") or {}).get("fps", 30))
+    sb = read_json(p / "plan" / "storyboard.json") or {}
+    pts = []
+    for sc in sb.get("scenes") or []:
+        shots = sc.get("shots") or []
+        if shots and "startFrame" in shots[0] and "endFrameExclusive" in shots[-1]:
+            pts.append(round((shots[0]["startFrame"] + shots[-1]["endFrameExclusive"]) / 2 / fps, 2))
+    if pts:
+        return pts
+    dur = duration_sec(p, proj)
+    return [round(0.1 + (dur - 0.2) * i / 5, 2) for i in range(6)]
+
+
 def make_snapshots(p: Path, snap_dir: Path, res: Result) -> bool | None:
-    return None  # 导演工程的预览快照须由导演/工具预先生成
+    """S11-T3 卡点：导演工程此前须手工预生成快照，Agent 无接口可用。现按分镜每幕中点用导出器截图。"""
+    html_p = p / "output_video.html"
+    if not html_p.is_file() or not shutil.which("node"):
+        return None
+    proj = read_json(p / "project.json") or {}
+    delivery = proj.get("delivery") or {}
+    try:
+        times = snapshot_times(p, proj)
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        res.add_issue("PREVIEW_SNAPSHOT_FAILED", f"无法确定取样时刻：{exc}", location=str(p))
+        return False
+    cp = subprocess.run(
+        ["node", str(DIRECTOR_EXPORTER), "--html", str(html_p.resolve()), "--snapshots", str(snap_dir.resolve()),
+         "--times", ",".join(f"{t:.2f}" for t in times),
+         "--width", str(int(delivery.get("width", 1080))), "--height", str(int(delivery.get("height", 1920)))],
+        cwd=str(ROOT), env=privacy_env(), capture_output=True, text=True, timeout=180,
+    )
+    made = [x for x in snap_dir.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0]
+    if cp.returncode != 0 or not made:
+        res.add_issue("PREVIEW_SNAPSHOT_FAILED", (cp.stderr or cp.stdout)[-300:], location=str(snap_dir))
+        return False
+    res.metrics["snapshotTimes"] = times
+    return True
 
 
 def check(p: Path, proj: dict, root: Path, res: Result) -> bool:
@@ -140,7 +177,10 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
     audio_args: list[str] = []
     audio_mode = delivery.get("audio", "required")
     if audio_mode != "none":
-        audio_rel = (proj.get("audio") or {}).get("mix") or "assets/audio/mix.wav"
+        audio_rel = (proj.get("audio") or {}).get("mix")
+        if not audio_rel:  # S11-T3：project.audio_mix 写在 composition/assets/mix.wav，旧导演工程放 assets/audio/
+            audio_rel = next((c for c in ("assets/audio/mix.wav", "composition/assets/mix.wav") if (p / c).exists()),
+                             "assets/audio/mix.wav")
         audio_file = p / audio_rel
         if audio_file.exists():
             audio_args = ["--audio", str(audio_file.resolve())]

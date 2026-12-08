@@ -1154,7 +1154,7 @@
     },
     {
       "id": "project.update_meta",
-      "summary": "修改项目标题、标签、备注、归档（不能改状态与审批）",
+      "summary": "修改项目标题、标签、备注、归档、渲染引擎（不能改状态与审批；已批准项目不能改引擎）",
       "level": "project",
       "long": false,
       "params": {
@@ -1179,6 +1179,13 @@
           },
           "notes": {
             "type": "string"
+          },
+          "engine": {
+            "enum": [
+              "hyperframes",
+              "html-director",
+              "remotion"
+            ]
           }
         },
         "required": [
