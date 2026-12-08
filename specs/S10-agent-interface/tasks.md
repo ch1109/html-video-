@@ -24,10 +24,10 @@
 - [x] T3.3 `JobStore.list` 读取其他进程写入的任务；跨进程测试（S10-A4 的单测部分）
 
 ## T4 MCP 服务
-- [ ] T4.1 `tools/mcp_server.py`：动态工具、`--scope-project`、`--levels`、审计日志、隐私初始化
-- [ ] T4.2 `pyproject.toml` 加可选依赖 `mcp` 并锁定版本；`scripts/install/` 补安装脚本；`studio.py doctor` 增加 MCP 就绪检查
-- [ ] T4.3 `test_mcp_server.py`（S10-A3）
-- [ ] T4.4 仓库根目录 `.mcp.json`；Codex 配置片段写入说明（Q4）
+- [x] T4.1 `tools/mcp_server.py`：动态工具、`--scope-project`、`--levels`、审计日志、隐私初始化
+- [x] T4.2 `pyproject.toml` 加可选依赖 `mcp` 并锁定版本；`scripts/install/` 补安装脚本；`studio.py doctor` 增加 MCP 就绪检查
+- [x] T4.3 `test_mcp_server.py`（S10-A3）
+- [x] T4.4 仓库根目录 `.mcp.json`；Codex 配置片段写入说明（Q4）
 - [ ] T4.5 外连实测：服务运行和一次完整调用期间抓外连记录，确认零外连（S10-A8）
 
 ## T5 工作台内置 Agent 挂载（Q3）

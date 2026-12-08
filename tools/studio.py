@@ -100,6 +100,13 @@ def doctor() -> Result:
                         None, "可选：中文字级对齐"))
     wx = ROOT / ".venv-whisperx" / "bin" / "python"
     res.add_check(Check("align:whisperx", "pass" if wx.exists() else "not-tested", None, "可选：独立环境"))
+    try:  # S10：Agent 标准接口层（tools/mcp_server.py）
+        import importlib.metadata as _md
+        mv = _md.version("mcp")
+    except Exception:  # noqa: BLE001
+        mv = None
+    res.add_check(Check("mcp", "pass" if mv == "2.3.0" else "not-tested", mv,
+                        "可选：MCP 服务依赖，锁定 2.3.0（scripts/install/mcp.sh）"))
     res.add_check(Check("align:whisper-cli", "pass" if shutil.which("whisper-cli") else "not-tested",
                         None, "可选：hyperframes transcribe 依赖"))
     for c in check_fonts(ROOT):
