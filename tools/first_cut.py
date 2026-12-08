@@ -28,6 +28,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools import _recipe, align_audio, compile_tokens, promote, project_state as ps, tts_preview  # noqa: E402
+from tools import brief as brief_tool  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, director_fingerprint  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
@@ -69,6 +70,14 @@ SUBNOTE_PARAM_KEYS = (
     "rightTitle",
 )
 LIST_PARAM_KEYS = ("points", "steps", "nodes")
+
+# S11-T2.1：配方示例只提供参数结构，文案一律来自脚本；填不出来的显式标占位，交给 Agent 导演补写
+PLACEHOLDER = "〔待填〕"
+VALUE_KEY_RE = re.compile(r"(Value|Metric)$|^metricValue$|^highlightMetric$")
+NUMERIC_CONTENT_KEY_RE = re.compile(r"(Number|pct)$")
+MEDIA_KEY_RE = re.compile(r"^(media|frame)")
+NUMBER_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:%|％|倍|万|亿|元|年|个|项|天|秒|帧)?")
+TURN_WORDS = ("却", "但是", "但", "然而", "不过", "可是", "反而", "而是")
 
 
 class FirstCutError(Exception):
@@ -440,9 +449,23 @@ def _split_script_segments(script_text: str, *, title: str, driver: str, max_sce
         sents = [s.strip() for s in SENTENCE_SPLIT_RE.split(text) if s.strip()]
         if len(sents) >= 2:
             blocks = sents
+    if len(blocks) < limit:
+        blocks = [part for b in blocks for part in _split_on_turn(b)]
     if len(blocks) > limit:
         blocks = _merge_segments_to_limit(blocks, limit)
     return blocks
+
+
+def _split_on_turn(sentence: str) -> list[str]:
+    """一句里有转折（却 / 但 / 然而…）时，从转折所在的分句处拆成两幕；两段都要有实际内容。"""
+    pieces = re.split(r"(?<=[，,；;：:])", sentence)
+    for i, piece in enumerate(pieces[1:], start=1):
+        if any(w in piece for w in TURN_WORDS):
+            head, tail = "".join(pieces[:i]).strip(), "".join(pieces[i:]).strip()
+            if len(NON_TEXT_RE.sub("", head)) >= 4 and len(NON_TEXT_RE.sub("", tail)) >= 4:
+                return [head.rstrip("，,；;：:"), tail]
+            break
+    return [sentence]
 
 
 def _extract_ts_total_frames(ts: dict[str, Any], fps: float) -> tuple[int, int]:
@@ -604,67 +627,106 @@ def _fit_string(candidate: str, prop_schema: dict[str, Any], fallback: str) -> s
     return text
 
 
+def _placeholder_for(prop_schema: dict[str, Any]) -> str:
+    lo, hi = int(prop_schema.get("minLength") or 0), prop_schema.get("maxLength")
+    for cand in (PLACEHOLDER, "待填", "待"):
+        if len(cand) >= lo and (hi is None or len(cand) <= int(hi)):
+            return cand
+    return "待" * max(lo, 1)
+
+
+class _ParamFiller:
+    """按脚本分句依次填文字字段、按脚本数字填数值字段；不够就标占位。"""
+
+    def __init__(self, seg_text: str, scene_id: str):
+        self.clauses = [c.strip() for c in CLAUSE_SPLIT_RE.split(seg_text) if c.strip()] or [seg_text.strip()]
+        self.numbers = [n.replace(" ", "") for n in NUMBER_RE.findall(seg_text)]
+        self.used: set[int] = set()
+        self.scene_id = scene_id
+        self.placeholders: list[str] = []
+
+    def clause(self, prop: dict[str, Any]) -> str:
+        for i, c in enumerate(self.clauses):
+            if i in self.used:
+                continue
+            fitted = _fit_string(c, prop, "")
+            if fitted:
+                self.used.add(i)
+                return fitted
+        return ""
+
+    def fill(self, prop: dict[str, Any], base_val: Any, path: str) -> Any:
+        key = path.rsplit(".", 1)[-1].split("[")[0]
+        if "enum" in prop or "pattern" in prop:
+            return base_val
+        t = prop.get("type")
+        if t == "string":
+            if MEDIA_KEY_RE.match(key):
+                return "" if int(prop.get("minLength") or 0) == 0 else base_val
+            if VALUE_KEY_RE.search(key):
+                for n in list(self.numbers):
+                    fitted = _fit_string(n, prop, "")
+                    if fitted:
+                        self.numbers.remove(n)
+                        return fitted
+            else:
+                text = self.clause(prop)
+                if text:
+                    return text
+            self.placeholders.append(path)
+            return _placeholder_for(prop)
+        if t == "integer" and NUMERIC_CONTENT_KEY_RE.search(key):
+            for n in list(self.numbers):
+                digits = re.match(r"\d+", n)
+                if digits:
+                    self.numbers.remove(n)
+                    return int(digits.group(0))
+            self.placeholders.append(path)
+            return base_val
+        if t == "array" and isinstance(base_val, list):
+            items = prop.get("items") or {}
+            lo, hi = int(prop.get("minItems") or 1), int(prop.get("maxItems") or max(len(base_val), 1))
+            if items.get("type") == "string":
+                out = [x for x in (self.clause(items) for _ in range(hi)) if x]
+                while len(out) < lo:
+                    self.placeholders.append(f"{path}[{len(out)}]")
+                    out.append(_placeholder_for(items))
+                return out
+            return [self.fill(items, v, f"{path}[{k}]") for k, v in enumerate(base_val[:hi])]
+        if t == "object" and isinstance(base_val, dict):
+            props = prop.get("properties") or {}
+            return {k: (self.fill(props[k], v, f"{path}.{k}") if k in props else v) for k, v in base_val.items()}
+        return base_val
+
+
 def _build_scene_params(
     recipe_info: dict[str, Any],
     seg_text: str,
     scene_id: str,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], list[str]]:
+    """返回 (参数, 需要导演补写的占位字段)。配方示例只借结构，不借文案（A7 卡点 K2）。"""
     manifest = recipe_info["manifest"]
     schema = manifest.get("paramsSchema") or {}
     props = schema.get("properties") or {}
     base = _load_short_base_params(recipe_info["dir"], manifest)
-    params = copy.deepcopy(base)
 
-    clauses = [c.strip() for c in CLAUSE_SPLIT_RE.split(seg_text) if c.strip()]
-    primary = clauses[0] if clauses else seg_text.strip()
-    secondary = clauses[1] if len(clauses) > 1 else seg_text.strip()
+    title_key = next((k for k in TITLE_PARAM_KEYS if k in base and props.get(k, {}).get("type") == "string"), None)
+    sub_key = next((k for k in SUBNOTE_PARAM_KEYS if k in base and props.get(k, {}).get("type") == "string"), None)
+    order = [k for k in (title_key, sub_key) if k] + [k for k in props if k in base and k not in (title_key, sub_key)]
 
-    for key in TITLE_PARAM_KEYS:
-        if key in props and props[key].get("type") == "string":
-            fallback = str(base.get(key) or "")
-            fitted = _fit_string(primary, props[key], fallback)
-            if fitted == fallback and seg_text.strip():
-                fitted = _fit_string(seg_text, props[key], fallback)
-            params[key] = fitted
-            break
-
-    for key in SUBNOTE_PARAM_KEYS:
-        if key in props and props[key].get("type") == "string":
-            fallback = str(base.get(key) or "")
-            params[key] = _fit_string(secondary, props[key], fallback)
-            break
-
-    for key in LIST_PARAM_KEYS:
-        if key in props and props[key].get("type") == "array":
-            arr_schema = props[key]
-            item_schema = arr_schema.get("items") or {}
-            if item_schema.get("type") == "string":
-                min_items = int(arr_schema.get("minItems") or 1)
-                max_items = int(arr_schema.get("maxItems") or 3)
-                fallback_list = base.get(key) or []
-                built: list[str] = []
-                for c in clauses[:max_items]:
-                    cand = _fit_string(c, item_schema, "")
-                    if cand:
-                        built.append(cand)
-                if len(built) >= min_items:
-                    params[key] = built
-                else:
-                    params[key] = copy.deepcopy(fallback_list)
-            break
+    filler = _ParamFiller(seg_text, scene_id)
+    params = {k: filler.fill(props[k], base[k], f"{scene_id}.params.{k}") for k in order}
+    params |= {k: v for k, v in base.items() if k not in params}
 
     errs = _recipe.validate_params(params, schema, prefix=f"{scene_id}.params")
     if errs:
-        params = copy.deepcopy(base)
-        base_errs = _recipe.validate_params(params, schema, prefix=f"{scene_id}.params")
-        if base_errs:
-            raise FirstCutError(
-                "RECIPE_PARAM_INVALID",
-                f"配方 {manifest.get('id')} 边界样例参数不合规：{'; '.join(base_errs)}",
-                400,
-                base_errs,
-            )
-    return params
+        raise FirstCutError(
+            "RECIPE_PARAM_INVALID",
+            f"配方 {manifest.get('id')} 由脚本生成的参数不合规：{'; '.join(errs)}",
+            400,
+            errs,
+        )
+    return params, filler.placeholders
 
 
 def _extract_concise_title(seg_text: str, idx: int) -> str:
@@ -797,10 +859,32 @@ def draft_storyboard_from_script(
             "shots": [shot_obj],
         }
         if recipes:
-            chosen = recipes[(idx - 1) % len(recipes)]
+            # 轮换保证多样性；但优先选脚本内容填得满的配方（占位最少），避免硬塞文字字段多的配方
+            # 有能用脚本填满的配方就在其中按语义挑；都填不满（反正要导演补写）就挑语义最贴切的
+            rotated = recipes[(idx - 1) % len(recipes):] + recipes[:(idx - 1) % len(recipes)]
+            terms = brief_tool.query_terms(seg_text)
+            options = []
+            for order, cand in enumerate(rotated):
+                try:
+                    cand_params, cand_holes = _build_scene_params(cand, seg_text, sc_id)
+                except FirstCutError:
+                    continue
+                mf_c = cand["manifest"]
+                sem = brief_tool._hits(terms, mf_c.get("id"), " ".join(mf_c.get("semanticTags") or []))
+                options.append((bool(cand_holes), -sem, len(cand_holes), order, cand, cand_params, cand_holes))
+            if not options:
+                raise FirstCutError("RECIPE_PARAM_INVALID", f"{sc_id} 没有能由脚本生成合规参数的配方", 400)
+            if not any(o[0] is False for o in options):
+                options.sort(key=lambda o: (o[1], o[2], o[3]))
+            else:
+                options.sort(key=lambda o: (o[0], o[1], o[3]))
+            *_, chosen, params, holes = options[0]
             mf = chosen["manifest"]
             scene_obj["recipeRef"] = f"{mf['id']}@{mf['version']}"
-            scene_obj["params"] = _build_scene_params(chosen, seg_text, sc_id)
+            scene_obj["params"] = params
+            if holes:
+                warnings.append(f"PARAM_PLACEHOLDER：{sc_id} 有 {len(holes)} 个配方参数脚本里没有对应内容，"
+                                f"已标「{PLACEHOLDER}」，须导演补写后再渲染（{', '.join(h.split('.params.')[-1] for h in holes)}）")
 
         scenes.append(scene_obj)
 

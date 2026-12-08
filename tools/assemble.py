@@ -33,6 +33,19 @@ VALID_AUDIO_POLICIES = {"mute", "keep", "mix"}
 AUDIO_EXTS = (".wav", ".mp3", ".m4a", ".aac", ".aiff")
 
 
+
+_PLACEHOLDER_VALUES = frozenset({"〔待填〕", "待填"})  # 与 first_cut.PLACEHOLDER 一致（S11-T2.1）
+
+
+def _placeholder_paths(value: Any, path: str) -> list[str]:
+    if isinstance(value, str):
+        return [path] if value in _PLACEHOLDER_VALUES else []
+    if isinstance(value, dict):
+        return [p for k, v in value.items() for p in _placeholder_paths(v, f"{path}.{k}")]
+    if isinstance(value, list):
+        return [p for k, v in enumerate(value) for p in _placeholder_paths(v, f"{path}[{k}]")]
+    return []
+
 def project_audio_candidates(proj_p: Path, proj: dict, *extra_mix: Path) -> list[Path]:
     """音轨候选（按优先级）：project.json 显式 audio.mix/voice → 引擎内 mix（extra_mix）→ assets/audio/mix.wav
     → 真实上传 inputs/voice.* → 占位 inputs/voice-tts.*。调用方取第一个存在的文件。"""
@@ -300,6 +313,11 @@ def assemble_project(
             perrs = _recipe.validate_params(params, manifest.get("paramsSchema") or {}, prefix=f"{sc_id}.params")
             if perrs:
                 res.add_issue("RECIPE_PARAM_INVALID", "; ".join(perrs), location=f"plan/storyboard.json:{sc_id}")
+                continue
+            holes = _placeholder_paths(params, f"{sc_id}.params")
+            if holes:
+                res.add_issue("PARAM_PLACEHOLDER", f"场景 {sc_id} 还有占位参数未补写（{', '.join(holes)}）；"
+                              "草拟分镜只填得出脚本里有的内容，其余须导演补写", location=f"plan/storyboard.json:{sc_id}")
                 continue
             style_ref = proj.get("styleRef")
             if isinstance(style_ref, str) and style_ref.strip() and promote.resolve_style_dir(root_p, style_ref.strip()) is not None:

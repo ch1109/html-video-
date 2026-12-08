@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from tests.media import make_video
-from tools import _recipe, first_cut, promote, studio, workbench_api
+from tools import _recipe, assemble, first_cut, promote, studio, workbench_api
 from tools._contract import Check, Result
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -441,3 +441,46 @@ def test_cli_studio_draft_storyboard_and_first_cut_standalone(tmp_path: Path):
     assert fc_json["metrics"]["executedSteps"] == ["plan"]
     assert fc_json["metrics"]["finalStatus"] == "planned"
     assert (proj / "composition" / "timing.js").is_file()
+
+
+def _string_leaves(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from _string_leaves(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from _string_leaves(x)
+
+
+def test_a7_draft_never_leaks_recipe_example_text(tmp_path: Path):
+    """S11-T2.1（A7 卡点 K2）：示例文案只借结构不借内容；单句转折拆两幕；填不出的标占位并阻断装配。"""
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    p = ws / "projects" / "P-A7"
+    studio.init_project(p, title="名义税率之外", style_ref="STYLE-002@1.0.0",
+                        tokens_rel="styles/STYLE-002/versions/1.0.0/tokens.json", width=1080, height=1920, fps=30)
+    script = "同样一笔跨境研发留存资金，名义税率看起来相差不大，放进真实回流账本对比却立判高下。"
+    (p / "inputs" / "script.txt").write_text(script, encoding="utf-8")
+    (p / "plan" / "audio-timestamps.json").write_text(
+        json.dumps(_fake_timestamps(script, fps=30, dur_sec=7.0), ensure_ascii=False), encoding="utf-8")
+    res = first_cut.draft_storyboard_from_script(ws, "P-A7", overwrite=True)
+    assert res["sceneCount"] >= 2
+    assert res["storyboard"]["scenes"][1]["shots"][0]["scriptText"].startswith("放进真实回流账本")
+
+    example_text = set()
+    for ex in (REPO_ROOT / "scenes").glob("*/examples/short.json"):
+        example_text |= {s for s in _string_leaves(json.loads(ex.read_text(encoding="utf-8"))) if len(s) >= 2}
+    for sc in res["storyboard"]["scenes"]:
+        for val in _string_leaves(sc.get("params") or {}):
+            assert val in ("", first_cut.PLACEHOLDER) or val in script or val not in example_text, (sc["sceneId"], val)
+
+    # 占位一旦出现，装配必须阻断（不能把「〔待填〕」渲染进成片）
+    sb = res["storyboard"]
+    sb["scenes"][0]["params"] = {**sb["scenes"][0]["params"]}
+    key = next(k for k, v in sb["scenes"][0]["params"].items() if isinstance(v, str) and v and v in script)
+    sb["scenes"][0]["params"][key] = first_cut.PLACEHOLDER
+    (p / "plan" / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False), encoding="utf-8")
+    studio.plan_project(p, rebase=True)
+    r = assemble.assemble_project(p, root=ws)
+    assert any(i["code"] == "PARAM_PLACEHOLDER" for i in r.to_dict()["issues"])
