@@ -164,3 +164,17 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部付费生图/生视频真实配额调用、基于神经网络权重的 CLIP 检索（当前 `clipEnabled: false`），以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截；Remotion 经 `tools/_remotion.py` 调用（子命令白名单、禁 licenseKey、Node 断网、只监听本机）。
+
+## 任务单与开工上下文包（S11，2026-12-08）
+
+细节见 `system/decisions/ADR-014-s11-agent-workbench.md` 与 `specs/S11-agent-workbench/`。系统主要给 Agent 用：用户下发视频任务，Agent 用这里的工具、上下文和素材完成，浏览器工作台供用户审片验收。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 任务单 | 工作台「任务」页，或在对话里直接下达（Agent 用 `task.create` 记单）；`tasks/TASK-*.json`，素材在 `inbox/<任务号>/` | Agent 侧：`task.next` → `task.claim`（自动建项目）→ `task.deliver`；验收、退回、取消由用户在工作台操作。审片页批准成片时，关联任务一并验收（e2e 覆盖） |
+| 开工上下文包 | `studio.brief`（`tools/brief.py --query "<任务>"`） | 审美红线、风格、配方（含候选版本）、素材、导演直写要点、范例、项目现状，每项附原文路径；同一任务少 6 轮 |
+| 草拟分镜占位 | `project.first_cut` | 填不出的配方参数写「〔待填〕」，装配会拦下，首版停在 plan 等补写 |
+| 配方候选版本 | `scenes/<id>/candidates/<版本>/`，分镜 `recipeRef` 写 `@版本` | 已批准版本不动；`SCN-lightbox-balance@0.1.1` 为对比度修正候选，**未晋升**（ADR-014 §4） |
+| 导演直写工程 | `project.preview` 自动按幕截图；`project.update_meta` 可改引擎 | 第一条真实任务全程只用接口，从建单做到交付（`evidence/t3-first-task.md`） |
+
+第一条真实任务 TASK-20261208-01：脚本由 Claude 按用户授权自拟。交付物 v002 **待用户本人验收和打分**。

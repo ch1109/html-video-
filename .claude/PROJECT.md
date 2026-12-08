@@ -71,3 +71,11 @@
 - S10（2026-12-08，见 ADR-012）：Agent 标准接口层已实施（T0–T6）；A7 卡点 2–4（自动草拟分镜参数与脚本无关、已批准配方数值字对比度 2.74:1、assemble/plan 顺序回退）留给 S9 用真实需求排序；Codex 配置只给片段（ADR-012 §6），未改用户配置
 - ADR-013（2026-12-08，用户决定）：系统主要给 Agent 用（Agent 在仓库里用工具、上下文、素材快速完成用户下发的视频任务），浏览器界面供用户审片验收，平台不拉起 Agent；删除 `tools/workbench_agent.py` 与两个拉起 Agent 的路由，新增 `feedback.handoff` 与 `tools/workbench_revisions.py`（fixed 按版本归并为 FIX-vNNN 轮次）；MCP 保留
 - 踩坑（ADR-013）：无头 Chrome 即使授予剪贴板权限，`navigator.clipboard.writeText` 仍会失败；审片页退回弹窗显示全文，e2e 两条路径都接受
+- S11（2026-12-08，见 ADR-014）：已实施任务单、开工上下文包、A7 卡点修复、配方候选版本机制。第一条真实任务 TASK-20261208-01 的 v002 **待用户验收打分**。`SCN-lightbox-balance@0.1.1` 暂不晋升，要先做配方版本归档。T5 素材库等用户提供素材。
+- 踩坑（S11）：
+  - 自动草拟分镜不能用配方示例当默认值，要写「〔待填〕」让装配拦下；
+  - 导演工程的预览快照原先没有任何接口能生成，现在由 `project.preview` 按幕截图；
+  - `audio_mix` 输出在 `composition/assets/mix.wav`；
+  - `claude -p --resume <id>` 沿用原会话 ID，续跑会把整段上下文重新计费；
+  - e2e 在单页路由跳转后用坐标点击会落空，改用 DOM 的 `el.click()`；
+  - `tests/test_brief.py` 会校验上下文包里反引号包住的路径是否存在，模板路径不要加反引号。
