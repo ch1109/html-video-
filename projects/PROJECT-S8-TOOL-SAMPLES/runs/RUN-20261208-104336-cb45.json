@@ -1,0 +1,30 @@
+{
+  "tool": "manim_clip",
+  "status": "pass",
+  "runId": "RUN-20261208-104336-cb45",
+  "artifacts": [
+    "assets/generated/manim/growth/growth.mov"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "command": [
+      "manim",
+      "render",
+      "--silent",
+      "-q",
+      "h",
+      "--fps",
+      "30",
+      "-t",
+      "--format",
+      "mov",
+      "scripts/manim_growth.py",
+      "Growth"
+    ],
+    "assetId": "manim-growth",
+    "version": "0.22.1",
+    "durationMs": 2208
+  },
+  "nextAction": "在分镜/合成中引用素材 manim-growth（assets/generated/manim/growth/growth.mov）"
+}

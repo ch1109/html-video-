@@ -1,0 +1,28 @@
+{
+  "tool": "effectcraft_render",
+  "status": "pass",
+  "runId": "RUN-20261208-104313-4559",
+  "artifacts": [
+    "assets/generated/effectcraft/lowerthird/lowerthird.mov",
+    "assets/generated/effectcraft/lowerthird/lowerthird.ecproj"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "command": [
+      "effectcraft-cli",
+      "render",
+      "--comp",
+      "Main",
+      "--format",
+      "prores",
+      "--channels",
+      "rgba",
+      "assets/generated/effectcraft/lowerthird/lowerthird.ecproj"
+    ],
+    "assetId": "effectcraft-lowerthird",
+    "version": "0.26.0",
+    "durationMs": 397
+  },
+  "nextAction": "在分镜/合成中引用素材 effectcraft-lowerthird；可编辑工程 assets/generated/effectcraft/lowerthird/lowerthird.ecproj"
+}

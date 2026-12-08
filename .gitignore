@@ -79,3 +79,7 @@ projects/*/compare/local/
 .workbench/
 # 审片抽帧（可由 tools/workbench_frames.py 重新生成）
 projects/*/review/frames/
+
+# S8 本机工具样例：产物与输入副本可由 scripts/ 重新生成，不入库
+projects/PROJECT-S8-TOOL-SAMPLES/assets/generated/
+projects/PROJECT-S8-TOOL-SAMPLES/assets/media/

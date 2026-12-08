@@ -1,0 +1,17 @@
+{
+  "tool": "upscale",
+  "status": "pass",
+  "runId": "RUN-20261208-104538-6232",
+  "artifacts": [
+    "assets/generated/upscale/desk-small/desk-small.png"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "assetId": "upscale-desk-small",
+    "license": "commercial-ok",
+    "model": "realesrgan-x4plus",
+    "durationMs": 1403
+  },
+  "nextAction": null
+}

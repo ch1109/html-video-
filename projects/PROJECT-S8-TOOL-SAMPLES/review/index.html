@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S8 本机工具样例 · 待审看</title>
+<style>
+  @font-face { font-family: "AVS Sans"; src: url("../../../media/fonts/NotoSansSC-Regular.otf"); font-weight: 400; }
+  @font-face { font-family: "AVS Sans"; src: url("../../../media/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+  :root {
+    --ink: #0A0D12; --ink-2: #141922; --paper: #EFE9DC; --paper-dim: #B8B0A2;
+    --vermilion: #DF3628; --brass: #C8A86B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--paper); font-family: "AVS Sans", system-ui, sans-serif; line-height: 1.7;
+    background: radial-gradient(1200px 600px at 85% -10%, #2a1a14 0%, transparent 60%), var(--ink);
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 56px 28px 96px; }
+  header { border-left: 6px solid var(--vermilion); padding-left: 20px; margin-bottom: 40px; }
+  h1 { font-weight: 900; font-size: clamp(28px, 4vw, 44px); margin: 0 0 6px; letter-spacing: .02em; }
+  header p { margin: 0; color: var(--paper-dim); }
+  .note { background: var(--ink-2); border: 1px solid #2a2f38; border-radius: 10px; padding: 14px 18px; color: var(--paper-dim); margin-bottom: 40px; }
+  .note b { color: var(--brass); font-weight: 900; }
+  section { margin: 0 0 56px; }
+  h2 { font-weight: 900; font-size: 22px; margin: 0 0 4px; display: flex; gap: 12px; align-items: baseline; }
+  h2 small { font-weight: 400; font-size: 14px; color: var(--brass); }
+  .meta { color: var(--paper-dim); font-size: 14px; margin: 0 0 14px; }
+  .meta code { color: var(--paper); background: #1c212b; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  video, img { display: block; max-width: 100%; border-radius: 8px; background: #000; }
+  video { max-height: 70vh; }
+  ul { margin: 12px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  li.warn::marker { color: var(--vermilion); }
+  .cap { font-size: 13px; color: var(--paper-dim); margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>S8 本机工具样例</h1>
+    <p>项目 PROJECT-S8-TOOL-SAMPLES · 2026-12-08 · 全部在断网沙箱内生成，透明素材叠在棋盘格上预览</p>
+  </header>
+
+  <div class="note">
+    <b>谁做的判断：</b>下面每条「观察」都是 Claude 看抽帧后的判断，<b>你还没有确认</b>。预览视频是把透明素材叠在棋盘格上转成的 H.264；真正给合成用的是 <code>assets/generated/</code> 下的 ProRes 4444 透明 .mov。
+  </div>
+
+  <section>
+    <h2>Blender 5.3.0 <small>3D 立体字素材</small></h2>
+    <p class="meta">脚本 <code>scripts/blender_seal.py</code> · 960×540 · 60 帧 · 约 7 秒 · 产物 <code>assets/generated/blender/seal/seal.mov</code></p>
+    <video src="../previews/sample-seal.mp4" controls loop muted playsinline></video>
+    <ul>
+      <li>黄铜「动效」从侧面转正，朱红圆环从平躺立起；中文字体来自仓库 OFL 字体，透明边缘干净。</li>
+      <li class="warn">CJK 笔画密集，倒角稍大就会自交发糊，所以倒角压到了 0.006。黄铜质感偏平，要更好的金属感得加 HDRI 环境贴图，这次没有加。</li>
+      <li>可编辑边界：只能改脚本参数后重渲，没有保存 .blend 工程。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Manim 0.22.1 + TinyTeX <small>数理图解镜头</small></h2>
+    <p class="meta">脚本 <code>scripts/manim_growth.py</code> · 1920×1080 · 111 帧 · 约 2 秒 · 产物 <code>assets/generated/manim/growth/growth.mov</code></p>
+    <video src="../previews/sample-growth.mp4" controls loop muted playsinline></video>
+    <ul>
+      <li>坐标轴画出 → 曲线与追踪点同步生长 → 公式书写；中文标题和轴标签走 Pango + 仓库字体，公式走 LaTeX。</li>
+      <li class="warn">默认线宽在 1080p 下偏细，已加粗到 4。公式用 Manim 默认的衬线体，和中文黑体放在一起风格不统一。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>EffectCraft 0.26.0 <small>AE 式脚本 MG 合成</small></h2>
+    <p class="meta">脚本 <code>scripts/effectcraft_lowerthird.jsx</code> · 1280×720 · 90 帧 · 约 0.3 秒 · 产物 <code>lowerthird.mov</code> + 可再编辑工程 <code>lowerthird.ecproj</code></p>
+    <video src="../previews/sample-lowerthird.mp4" controls loop muted playsinline></video>
+    <ul>
+      <li>色块擦入 → 黄铜细线 → 主副标题错峰上移淡入；三个样例里渲染最快，还会保留工程文件。</li>
+      <li class="warn">关键帧都是线性插值，节奏偏机械。缓动接口（setTemporalEaseAtKey）这次没有实测。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>rembg 抠像 <small>general 模型（isnet-general-use）</small></h2>
+    <p class="meta">输入：仓库程序生成桌面空镜（commercial-ok）· 静帧 1080×1920 约 2 秒 · 视频 540×960 × 60 帧约 56 秒（约 1 帧/秒）</p>
+    <img src="matte-still.png" alt="左：原图；右：抠像结果叠棋盘格">
+    <p class="cap">左：原图　右：抠像结果</p>
+    <video src="../previews/sample-matte-desk-2s.mp4" controls loop muted playsinline style="max-height:60vh;margin-top:16px"></video>
+    <ul>
+      <li>卷宗主体和投影都完整保留，背景木纹干净去掉；产物沿用源素材授权 commercial-ok。</li>
+      <li class="warn">视频是逐帧独立抠的，边缘有没有闪烁要你看动态判断，我只看了静帧。人像模型（human）这次没有测：仓库里没有授权清楚的人像素材，需要你提供。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Real-ESRGAN 超分 <small>photo / animevideo 模型，4×</small></h2>
+    <p class="meta">输入：270×480 → 1080×1920 约 1 秒；320×180 → 1280×720 约 1 秒（局部放大对照）</p>
+    <img src="upscale-photo-crop.png" alt="实拍模型局部：双三次、Real-ESRGAN、原始高清">
+    <p class="cap">实拍模型（photo）局部：左 双三次放大　中 Real-ESRGAN　右 原始高清（基准）</p>
+    <img src="upscale-graphic-crop.png" alt="图形模型局部：双三次、Real-ESRGAN" style="margin-top:16px">
+    <p class="cap">图形模型（animevideo）局部：左 双三次放大　右 Real-ESRGAN</p>
+    <ul>
+      <li>边缘明显比双三次锐利，大字和色块都很干净；透明通道保留了下来。</li>
+      <li class="warn">实拍模型锐化过度：灰色墨线被压成近黑，朱红更饱和，和原图（右）对比能看出来。</li>
+      <li class="warn">小号中文会被改坏：副标题「脚本合成 断网渲染」的笔画变了形，「·」边上还出了青色杂边。<b>文字类画面不要靠超分，用矢量重渲。</b></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

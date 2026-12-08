@@ -1,0 +1,154 @@
+{
+  "assets": [
+    {
+      "id": "effectcraft-lowerthird",
+      "provider": "local:effectcraft@0.26.0",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:43:14",
+      "path": "assets/generated/effectcraft/lowerthird/lowerthird.mov",
+      "sha256": "a992c7d59c0a5e7fe692b4e432e4cdc2e84cd82288919b8be3dce494e17cc41f",
+      "params": {
+        "script": "scripts/effectcraft_lowerthird.jsx",
+        "comp": "Main",
+        "format": "prores",
+        "transparent": true,
+        "project": "assets/generated/effectcraft/lowerthird/lowerthird.ecproj"
+      },
+      "purpose": "effectcraft 本地生成"
+    },
+    {
+      "id": "manim-growth",
+      "provider": "local:manim@0.22.1",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:43:38",
+      "path": "assets/generated/manim/growth/growth.mov",
+      "sha256": "2d1149ef05c0b8701fad9cf686c4d41a76f994dc1d28d4dbd709658c6e596c17",
+      "params": {
+        "script": "scripts/manim_growth.py",
+        "scene": "Growth",
+        "quality": "h",
+        "fps": 30,
+        "transparent": true
+      },
+      "purpose": "manim 本地生成"
+    },
+    {
+      "id": "blender-seal",
+      "provider": "local:blender@5.3.0",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:44:00",
+      "path": "assets/generated/blender/seal/seal.mov",
+      "sha256": "2cacdfcbe508fedf950831c266580f21dada7f728d2a1f0c0abb2d6a27c92eae",
+      "params": {
+        "script": "scripts/blender_seal.py",
+        "args": [
+          "font=/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/media/fonts/NotoSansSC-Black.otf",
+          "frames=60",
+          "size=960x540"
+        ],
+        "fps": 30
+      },
+      "purpose": "blender 本地生成"
+    },
+    {
+      "id": "AST-S3-BROLL-DESK",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/AST-S3-BROLL-DESK.mp4",
+      "sha256": "44206aa03aa64f34450d47c29656f262a9c1ce241d600880c559984032791768",
+      "purpose": "样例输入：仓库空镜原件"
+    },
+    {
+      "id": "desk-2s",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/desk-2s.mp4",
+      "sha256": "a7a062978c9bb1d21ef0793e616f400fd55c3a4661246264bb49e0222f89cacf",
+      "purpose": "样例输入：AST-S3-BROLL-DESK（media/footage，程序生成，commercial-ok） 第 4–6 秒缩至 540×960，供视频抠像"
+    },
+    {
+      "id": "desk-still",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/desk-still.png",
+      "sha256": "3e25177f25f4d308244f2ae83724a49a53c54df54cceb0f1137553693695a4da",
+      "purpose": "样例输入：AST-S3-BROLL-DESK（media/footage，程序生成，commercial-ok） 第 5 秒静帧，供图片抠像"
+    },
+    {
+      "id": "desk-small",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/desk-small.png",
+      "sha256": "c9b1edbfe7ec097177074e0a872937c0f0219ba78af7e0745f858bd01898bfe0",
+      "purpose": "样例输入：desk-still 缩至 270×480，供实拍超分对照"
+    },
+    {
+      "id": "lowerthird-small",
+      "provider": "local",
+      "license": "commercial-ok",
+      "path": "assets/media/lowerthird-small.png",
+      "sha256": "cef83ef3c61673ff5d18f49b14188fa79cff80930ed08162b5634fd5d79eaa39",
+      "purpose": "样例输入：effectcraft-lowerthird 第 2.5 秒帧缩至 320×180，供图形超分对照"
+    },
+    {
+      "id": "matte-desk-still",
+      "provider": "local:rembg@2.0.89",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:44:42",
+      "path": "assets/generated/matte/desk-still/desk-still.png",
+      "sha256": "051ecfdd3a4a08bf16229452e17aa9ada333f750f29911e6d5deb602244cd80b",
+      "params": {
+        "input": "assets/media/desk-still.png",
+        "model": "isnet-general-use",
+        "alphaMatting": false,
+        "derivedFrom": "desk-still"
+      },
+      "purpose": "rembg 本地生成"
+    },
+    {
+      "id": "matte-desk-2s",
+      "provider": "local:rembg@2.0.89",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:45:38",
+      "path": "assets/generated/matte/desk-2s/desk-2s.mov",
+      "sha256": "5b8c11f6b68e181c55bf2c1448534e927f5f93e6c9fd9d693d2a453561027882",
+      "params": {
+        "input": "assets/media/desk-2s.mp4",
+        "model": "isnet-general-use",
+        "alphaMatting": false,
+        "derivedFrom": "desk-2s"
+      },
+      "purpose": "rembg 本地生成"
+    },
+    {
+      "id": "upscale-desk-small",
+      "provider": "local:realesrgan@0.2.5.0",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:45:39",
+      "path": "assets/generated/upscale/desk-small/desk-small.png",
+      "sha256": "5a60517e80b41a7f412e7fecf09415b839e9d321191037bc34f961c44e9ad932",
+      "params": {
+        "input": "assets/media/desk-small.png",
+        "model": "realesrgan-x4plus",
+        "scale": 4,
+        "derivedFrom": "desk-small"
+      },
+      "purpose": "realesrgan 本地生成"
+    },
+    {
+      "id": "upscale-lowerthird-small",
+      "provider": "local:realesrgan@0.2.5.0",
+      "license": "commercial-ok",
+      "retrievedAt": "2026-12-08T10:45:40",
+      "path": "assets/generated/upscale/lowerthird-small/lowerthird-small.png",
+      "sha256": "ad011023933de8f72c2886bb92460ad6a503508d20f0c63c0da95e989b5546f0",
+      "params": {
+        "input": "assets/media/lowerthird-small.png",
+        "model": "realesr-animevideov3-x4",
+        "scale": 4,
+        "derivedFrom": "lowerthird-small"
+      },
+      "purpose": "realesrgan 本地生成"
+    }
+  ]
+}

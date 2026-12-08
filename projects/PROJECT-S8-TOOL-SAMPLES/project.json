@@ -1,0 +1,28 @@
+{
+  "projectId": "PROJECT-S8-TOOL-SAMPLES",
+  "title": "S8 本机工具样例（供审看）",
+  "status": "created",
+  "createdAt": "2026-12-08",
+  "engine": "html-director",
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audio": "none",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": []
+}

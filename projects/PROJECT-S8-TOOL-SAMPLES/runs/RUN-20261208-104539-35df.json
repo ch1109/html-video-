@@ -1,0 +1,17 @@
+{
+  "tool": "upscale",
+  "status": "pass",
+  "runId": "RUN-20261208-104539-35df",
+  "artifacts": [
+    "assets/generated/upscale/lowerthird-small/lowerthird-small.png"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "assetId": "upscale-lowerthird-small",
+    "license": "commercial-ok",
+    "model": "realesr-animevideov3-x4",
+    "durationMs": 333
+  },
+  "nextAction": null
+}

@@ -1,0 +1,37 @@
+{
+  "tool": "blender_render",
+  "status": "fail",
+  "runId": "RUN-20261208-104059-b0c3",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "NO_OUTPUT",
+      "severity": "blocking",
+      "location": "scripts/blender_seal.py",
+      "message": "脚本没有在 --out 目录写出 PNG：'\n00:06.852  render           | Saved: 'projects/PROJECT-S8-TOOL-SAMPLES/assets/generated/blender/seal/f0059.png'\n00:06.955  render           | Saved: 'projects/PROJECT-S8-TOOL-SAMPLES/assets/generated/blender/seal/f0060.png'\nBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)\n\nBlender quit\n",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "command": [
+      "blender",
+      "-b",
+      "--factory-startup",
+      "--offline-mode",
+      "--python",
+      "scripts/blender_seal.py",
+      "--",
+      "--out",
+      "assets/generated/blender/seal",
+      "--font",
+      "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/media/fonts/NotoSansSC-Black.otf",
+      "--frames",
+      "60",
+      "--size",
+      "960x540"
+    ],
+    "durationMs": 7369
+  },
+  "nextAction": null
+}
