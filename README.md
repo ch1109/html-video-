@@ -86,7 +86,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 细节见 `system/decisions/ADR-013-agents-work-in-repo.md`（原内置 Agent 设计见 ADR-007，已被取代）。启动：`.venv/bin/python tools/workbench.py`，浏览器打开提示的地址。
 
-**分工**：Agent（Codex / Claude Code）直接在本仓库里工作，用 MCP 服务 `avs` 或 `tools/ops.py`；工作台只给人用，不拉起任何 Agent。
+**分工**：系统主要给 Agent 用。Agent（Codex / Claude Code）直接在本仓库里工作，用 MCP 服务 `avs` 或 `tools/ops.py` 以及仓库里的上下文与素材，快速完成用户下发的视频任务；浏览器工作台供用户审片和验收，不拉起任何 Agent。
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|

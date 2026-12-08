@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""审片修订轮次（ADR-013）：工作台只给人用，不再拉起 Agent。
+"""审片修订轮次（ADR-013）：系统主要给 Agent 用，浏览器工作台供用户审片验收，平台不拉起 Agent。
 
 修订由用户自己的 Codex / Claude Code 会话完成，交接点是批注文件：
 - Agent 经 `feedback.mark` 把批注改为 in_progress → fixed（带新导出版本号与说明）；

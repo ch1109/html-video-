@@ -612,7 +612,7 @@ created → preflight → timing_ready → planned → assets_ready → implemen
 
 ## 16. 人工审核工作台（零自研策略）
 
-> **2026-12-08 再修订（ADR-013）**：工作台不再拉起 Agent。Codex / Claude Code 直接在本仓库里工作（MCP `avs` / `tools/ops.py`），工作台只给人用；「交给 Agent 修订」改为「复制修订指令」，Agent 修完经 `feedback.mark` 标 fixed，再由用户在工作台对照确认。
+> **2026-12-08 再修订（ADR-013）**：工作台不再拉起 Agent。系统主要给 Agent 用：Codex / Claude Code 直接在本仓库里工作（MCP `avs` / `tools/ops.py`），用系统的工具、上下文和素材快速完成用户下发的视频任务；浏览器工作台供用户审片验收；「交给 Agent 修订」改为「复制修订指令」，Agent 修完经 `feedback.mark` 标 fixed，再由用户在工作台对照确认。
 >
 > **2026-12-06/07 修订（见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）**：自研本地工作台（`tools/workbench.py` + `workbench/`）已升级为日常主要审片、Agent 修订与交付决策入口——批注可直接「交给 Agent 修订」，在受限权限下产出新版本，再并排逐条对照确认、退回续修、签收批准并导出五类交付包。HyperFrames Studio 保留为时间线微调的可选工具；复杂多轨拖拽编辑仍为 P2 非目标；AT-10（不开工作台、仅 CLI 出片）继续成立。下文保留原始设计基线供追溯。
 

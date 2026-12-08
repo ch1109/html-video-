@@ -69,5 +69,5 @@
 - W3b：模板里用 `s.index('    if (x) {')` 找锚点会命中更深缩进的同名行（4 个空格是 6 个空格的子串），整段替换前要以换行开头锚定并断言只出现一次
 - W3b：e2e 里点击侧栏按钮前侧栏可能因状态更新重绘，`page.click` 拿到的节点会脱离文档；改用 `waitForFunction` 在页面内查找并点击
 - S10（2026-12-08，见 ADR-012）：Agent 标准接口层已实施（T0–T6）；A7 卡点 2–4（自动草拟分镜参数与脚本无关、已批准配方数值字对比度 2.74:1、assemble/plan 顺序回退）留给 S9 用真实需求排序；Codex 配置只给片段（ADR-012 §6），未改用户配置
-- ADR-013（2026-12-08，用户决定）：Agent 直接在仓库里工作，工作台只给人用；删除 `tools/workbench_agent.py` 与两个拉起 Agent 的路由，新增 `feedback.handoff` 与 `tools/workbench_revisions.py`（fixed 按版本归并为 FIX-vNNN 轮次）；MCP 保留
+- ADR-013（2026-12-08，用户决定）：系统主要给 Agent 用（Agent 在仓库里用工具、上下文、素材快速完成用户下发的视频任务），浏览器界面供用户审片验收，平台不拉起 Agent；删除 `tools/workbench_agent.py` 与两个拉起 Agent 的路由，新增 `feedback.handoff` 与 `tools/workbench_revisions.py`（fixed 按版本归并为 FIX-vNNN 轮次）；MCP 保留
 - 踩坑（ADR-013）：无头 Chrome 即使授予剪贴板权限，`navigator.clipboard.writeText` 仍会失败；审片页退回弹窗显示全文，e2e 两条路径都接受
