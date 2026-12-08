@@ -13,6 +13,8 @@ dependencies = [
 dev = ["pytest>=8"]
 align = ["funasr>=1.1", "modelscope>=1.15", "torch>=2.3", "torchaudio>=2.3"]
 align-whisperx = ["whisperx>=3.1"]
+# S10：Agent 标准接口层 MCP 服务（tools/mcp_server.py）；精确锁定，升级须重跑 tests/test_mcp_server.py
+mcp = ["mcp==2.3.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

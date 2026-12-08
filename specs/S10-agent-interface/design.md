@@ -1,6 +1,6 @@
 # S10 Agent 标准接口层 — 设计（design.md）
 
-> 状态：**草案（2026-12-08，待用户确认 requirements.md Q1–Q5）** ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
+> 状态：**已确认（2026-12-08，Q1–Q5 均按 Claude 建议）** ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
 
 ## 1. 总体结构
 

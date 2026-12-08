@@ -1,10 +1,10 @@
 # S10 Agent 标准接口层 — 任务（tasks.md）
 
-> 状态：**草案（2026-12-08，待用户确认 requirements.md Q1–Q5 后再实施）** ｜ 需求：`requirements.md` ｜ 设计：`design.md`
+> 状态：**已确认（2026-12-08，Q1–Q5 均按 Claude 建议）** ｜ 需求：`requirements.md` ｜ 设计：`design.md`
 > 每完成一个任务立即原子提交。动手前先看 `git log`，因为仓库可能有并发会话。
 
 ## T0 预研与特征测试（不改行为）
-- [ ] T0.1 在临时 venv 安装 Q1 选定的 `mcp` 版本，用底层 `Server` 实测动态 `list_tools`/`call_tool` 和内存客户端，记录版本与 API 写法
+- [x] T0.1 在临时 venv 安装 Q1 选定的 `mcp` 版本，用底层 `Server` 实测动态 `list_tools`/`call_tool` 和内存客户端，记录版本与 API 写法
 - [ ] T0.2 为 `JobStore._load`、`JobManager` 同项目互斥、`project_lock` 补特征测试，固定现有单进程行为
 
 ## T1 注册表与清单
