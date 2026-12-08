@@ -7,11 +7,20 @@
 落盘布局（`<root>/.workbench/jobs/`，已在 .gitignore 中忽略）：
 - `<jobId>.json`：任务元数据（不含日志），每次状态变化整体原子重写；
 - `<jobId>.log`：人能读懂的日志，逐行追加。
+
+跨进程共享（S10-T3）：工作台与 MCP 服务（tools/mcp_server.py）可能同时打开同一个任务目录。
+- 每个 JobStore 实例持有 `<jobs_dir>/../owners/<token>.lock` 的排他 flock 作为「存活凭证」；
+  由本实例 spawn 的任务记录 `owner`（token / pid）。重新加载时只把**属主已不存活**的 running 任务
+  标为 interrupted；没有 owner 的 running 任务（旧数据、或从未 spawn）沿用原行为直接标 interrupted。
+- list / get / find_running 会合并其他实例写入磁盘的任务（只读跟随），并把属主已死的 running 任务补标中断。
+- 取消他人任务：写入 cancelRequested 并向其子进程组发信号；属主在收尾时读到标记后记为 cancelled。
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
+import secrets
 import signal
 import subprocess
 import threading
@@ -53,6 +62,28 @@ def _kill_process_group(proc: subprocess.Popen[Any], sig: int) -> bool:
         return False
 
 
+def owner_alive(owners_dir: Path, token: str | None) -> bool:
+    """属主凭证锁仍被持有 → 属主存活。拿得到锁（或凭证文件不存在）→ 属主已不存在。"""
+    if not token or not isinstance(token, str) or "/" in token:
+        return False
+    path = owners_dir / f"{token}.lock"
+    if not path.is_file():
+        return False
+    try:
+        fd = os.open(str(path), os.O_RDWR)
+    except OSError:
+        return False
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return True  # 被别的打开描述持有 → 存活
+    else:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return False
+    finally:
+        os.close(fd)
+
+
 class JobStore:
     """线程安全的任务表；所有对外返回值均为副本。"""
 
@@ -64,7 +95,41 @@ class JobStore:
         self._jobs: dict[str, dict[str, Any]] = {}
         self._procs: dict[str, subprocess.Popen] = {}
         self._cancel_requested: set[str] = set()
+        self._seen_mtime: dict[str, float] = {}
+        self.owners_dir = self.dir.parent / "owners"
+        self.owners_dir.mkdir(parents=True, exist_ok=True)
+        for stale in self.owners_dir.glob("*.lock"):  # 已退出进程留下的凭证文件（未被持有）顺手清掉
+            if not owner_alive(self.owners_dir, stale.stem):
+                try:
+                    stale.unlink()
+                except OSError:
+                    pass
+        self.owner_token = f"{os.getpid()}-{secrets.token_hex(4)}"
+        self._owner_fd: int | None = os.open(str(self.owners_dir / f"{self.owner_token}.lock"), os.O_RDWR | os.O_CREAT, 0o600)
+        fcntl.flock(self._owner_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         self._load(max_loaded)
+
+    def close(self) -> None:
+        """释放存活凭证（测试与进程退出用）；之后本实例 spawn 的 running 任务会被其他实例视为属主已死。"""
+        if self._owner_fd is not None:
+            try:
+                fcntl.flock(self._owner_fd, fcntl.LOCK_UN)
+                os.close(self._owner_fd)
+            finally:
+                self._owner_fd = None
+            try:
+                (self.owners_dir / f"{self.owner_token}.lock").unlink()
+            except OSError:
+                pass
+
+    def _is_mine(self, job: dict[str, Any]) -> bool:
+        return (job.get("owner") or {}).get("token") == self.owner_token
+
+    def _owner_dead(self, job: dict[str, Any]) -> bool:
+        owner = job.get("owner") or {}
+        if not owner.get("token"):
+            return True
+        return not owner_alive(self.owners_dir, owner.get("token"))
 
     # ---------- 持久化 ----------
     def _meta_path(self, job_id: str) -> Path:
@@ -88,6 +153,10 @@ class JobStore:
     def _persist(self, job: dict[str, Any]) -> None:
         meta = {k: v for k, v in job.items() if k != "logs"}
         _atomic_write_json(self._meta_path(job["id"]), meta)
+        try:
+            self._seen_mtime[job["id"]] = self._meta_path(job["id"]).stat().st_mtime
+        except OSError:
+            pass
 
     def _load(self, max_loaded: int) -> None:
         metas = sorted(self.dir.glob("*.json"), key=lambda p: p.stat().st_mtime)[-max_loaded:]
@@ -98,14 +167,53 @@ class JobStore:
                 continue
             if not isinstance(job, dict) or not job.get("id"):
                 continue
-            if job.get("status") == "running":
+            if job.get("status") == "running" and self._owner_dead(job):
                 job["status"] = "interrupted"
                 job["finishedAt"] = job.get("finishedAt") or _now()
                 job["note"] = "工作台在任务运行期间重启，任务已中断；已产生的文件保留不动。"
                 self._persist(job)
             job["logs"] = self._read_log_tail(job["id"])
             self._jobs[job["id"]] = job
+            try:
+                self._seen_mtime[job["id"]] = p.stat().st_mtime
+            except OSError:
+                pass
 
+    def _refresh_foreign(self) -> None:
+        """合并其他实例写到磁盘的任务（新任务或状态变化）；属主已死的 running 任务补标 interrupted。
+
+        调用方须持有 self._lock。本实例 spawn 的任务以内存为准，不被磁盘覆盖。
+        """
+        for p in self.dir.glob("*.json"):
+            jid = p.stem
+            mine = self._jobs.get(jid)
+            if mine is not None and self._is_mine(mine):
+                continue
+            try:
+                mtime = p.stat().st_mtime
+            except OSError:
+                continue
+            if self._seen_mtime.get(jid) == mtime and mine is not None:
+                if mine.get("status") == "running" and mine.get("owner") and self._owner_dead(mine):
+                    self._mark_orphan(mine)
+                continue
+            try:
+                job = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(job, dict) or not job.get("id"):
+                continue
+            if job.get("status") == "running" and job.get("owner") and self._owner_dead(job):
+                self._mark_orphan(job)
+            job["logs"] = self._read_log_tail(jid)
+            self._jobs[jid] = job
+            self._seen_mtime[jid] = mtime
+
+    def _mark_orphan(self, job: dict[str, Any]) -> None:
+        job["status"] = "interrupted"
+        job["finishedAt"] = job.get("finishedAt") or _now()
+        job["note"] = "发起该任务的进程（工作台或 MCP 服务）已退出，任务已中断；已产生的文件保留不动。"
+        self._persist({k: v for k, v in job.items()})
     # ---------- 读写 ----------
     def add(self, job: dict[str, Any]) -> dict[str, Any]:
         job = dict(job)
@@ -139,16 +247,21 @@ class JobStore:
     def get(self, job_id: str) -> dict[str, Any] | None:
         with self._lock:
             job = self._jobs.get(job_id)
+            if job is None or not self._is_mine(job):
+                self._refresh_foreign()
+                job = self._jobs.get(job_id)
             return dict(job) if job else None
 
     def list(self, limit: int = 30) -> list[dict[str, Any]]:
         with self._lock:
+            self._refresh_foreign()
             rows = [dict(j) for j in self._jobs.values()]
         rows.sort(key=lambda j: str(j.get("startedAt") or ""), reverse=True)
         return rows[:limit]
 
     def find_running(self, predicate: Callable[[dict[str, Any]], bool]) -> dict[str, Any] | None:
         with self._lock:
+            self._refresh_foreign()
             for j in self._jobs.values():
                 if j.get("status") == "running" and predicate(j):
                     return dict(j)
@@ -193,6 +306,10 @@ class JobStore:
                     _kill_process_group(proc, signal.SIGKILL)
 
             try:
+                with self._lock:
+                    if job_id in self._jobs:
+                        self._jobs[job_id]["owner"] = {"token": self.owner_token, "pid": os.getpid()}
+                        self._persist(self._jobs[job_id])
                 proc = subprocess.Popen(
                     cmd,
                     cwd=str(cwd),
@@ -207,6 +324,8 @@ class JobStore:
                 with self._lock:
                     self._procs[job_id] = proc
                     self._jobs[job_id]["pid"] = proc.pid
+                    self._jobs[job_id]["owner"] = {"token": self.owner_token, "pid": os.getpid()}
+                    self._persist(self._jobs[job_id])
                 if timeout_sec and timeout_sec > 0:
                     timer = threading.Timer(timeout_sec, _on_timeout)
                     timer.daemon = True
@@ -227,6 +346,12 @@ class JobStore:
                     cancelled = job_id in self._cancel_requested
                     self._cancel_requested.discard(job_id)
 
+            if not cancelled:
+                try:
+                    disk = json.loads(self._meta_path(job_id).read_text(encoding="utf-8"))
+                    cancelled = bool(disk.get("cancelRequested"))
+                except (OSError, json.JSONDecodeError):
+                    pass
             if timed_out and not cancelled:
                 rc = -15
             fields: dict[str, Any] = {
@@ -249,11 +374,16 @@ class JobStore:
         """终止任务的整个进程组：先 SIGTERM，宽限期后仍存活则 SIGKILL。"""
         with self._lock:
             job = self._jobs.get(job_id)
+            if job is None or not self._is_mine(job):
+                self._refresh_foreign()
+                job = self._jobs.get(job_id)
             if not job:
                 return None
             proc = self._procs.get(job_id)
-            if job.get("status") != "running" or proc is None:
+            if job.get("status") != "running":
                 return dict(job)
+            if proc is None:
+                return self._cancel_foreign(job, grace_sec)
             self._cancel_requested.add(job_id)
         self.append_log(job_id, "\n[用户取消] 正在终止任务进程组…\n")
         _kill_process_group(proc, signal.SIGTERM)
@@ -268,6 +398,34 @@ class JobStore:
 
         threading.Thread(target=_reaper, daemon=True).start()
         return self.get(job_id)
+
+    def _cancel_foreign(self, job: dict[str, Any], grace_sec: float) -> dict[str, Any]:
+        """取消其他实例发起的任务（调用方持有 self._lock）：写取消标记 → 向其子进程组发 SIGTERM，宽限后 SIGKILL。"""
+        child = job.get("pid")
+        if not job.get("owner") or self._owner_dead(job) or not isinstance(child, int):
+            return dict(job)
+        job["cancelRequested"] = True
+        self._persist(job)
+        try:
+            os.killpg(child, signal.SIGTERM)
+        except OSError:
+            return dict(job)
+
+        def _reaper() -> None:
+            deadline = time.monotonic() + grace_sec
+            while time.monotonic() < deadline:
+                try:
+                    os.killpg(child, 0)
+                except OSError:
+                    return
+                time.sleep(0.1)
+            try:
+                os.killpg(child, signal.SIGKILL)
+            except OSError:
+                pass
+
+        threading.Thread(target=_reaper, daemon=True).start()
+        return dict(job)
 
     def shutdown(self, *, grace_sec: float = 2.0) -> None:
         with self._lock:

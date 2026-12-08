@@ -409,6 +409,7 @@ def test_restart_recovers_interrupted_revision(ws, monkeypatch):
     # 模拟工作台进程崩溃：任务记录仍是 running，随后由新进程加载
     meta = ws["root"] / ".workbench" / "jobs" / f"{job['id']}.json"
     assert json.loads(meta.read_text(encoding="utf-8"))["status"] == "running"
+    ws["jm"].store.close()  # S10-T3：释放存活凭证 = 模拟原进程真正退出（同进程另一实例不再被误判为崩溃）
     jm2 = api.JobManager(ws["root"])
     j2 = jm2.get_job(job["id"])
     assert j2["status"] == "interrupted" and j2["recovered"] is True
@@ -638,6 +639,7 @@ def test_first_cut_agent_restart_recovers_interrupted(ws, monkeypatch):
     cfg_mid = json.loads((proj / "project.json").read_text(encoding="utf-8"))
     assert cfg_mid["status"] == "revising"
 
+    ws["jm"].store.close()  # S10-T3：释放存活凭证 = 模拟原进程真正退出（同进程另一实例不再被误判为崩溃）
     jm2 = api.JobManager(ws["root"])
     j2 = jm2.get_job(job["id"])
     assert j2["status"] == "interrupted" and j2["recovered"] is True

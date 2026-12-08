@@ -5,7 +5,7 @@
 
 ## T0 预研与特征测试（不改行为）
 - [x] T0.1 在临时 venv 安装 Q1 选定的 `mcp` 版本，用底层 `Server` 实测动态 `list_tools`/`call_tool` 和内存客户端，记录版本与 API 写法
-- [ ] T0.2 为 `JobStore._load`、`JobManager` 同项目互斥、`project_lock` 补特征测试，固定现有单进程行为
+- [x] T0.2 为 `JobStore._load`、`JobManager` 同项目互斥、`project_lock` 补特征测试，固定现有单进程行为
 
 ## T1 注册表与清单
 - [ ] T1.1 `tools/ops/registry.py`：`Op`、`Ctx`、参数校验、统一错误映射
@@ -19,9 +19,9 @@
 - [ ] T2.2 `test_ops_cli.py`：对样例项目跑 `ops.py call` 和 `studio.py`，对照结果；覆盖四类拒绝（S10-A2、A5）
 
 ## T3 任务库跨进程共享
-- [ ] T3.1 任务记录增加 `ownerPid`/`ownerStart`；`_load` 只标记属主进程已不存在的任务
-- [ ] T3.2 `.workbench/locks/<PID>.lock` 文件锁实现写任务互斥；`project_lock` 外层加文件锁
-- [ ] T3.3 `JobStore.list` 读取其他进程写入的任务；跨进程测试（S10-A4 的单测部分）
+- [x] T3.1 任务记录增加 `ownerPid`/`ownerStart`；`_load` 只标记属主进程已不存在的任务
+- [x] T3.2 `.workbench/locks/<PID>.lock` 文件锁实现写任务互斥；`project_lock` 外层加文件锁
+- [x] T3.3 `JobStore.list` 读取其他进程写入的任务；跨进程测试（S10-A4 的单测部分）
 
 ## T4 MCP 服务
 - [ ] T4.1 `tools/mcp_server.py`：动态工具、`--scope-project`、`--levels`、审计日志、隐私初始化

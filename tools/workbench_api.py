@@ -2181,7 +2181,8 @@ window.__ready = true;
 
         cmd = self._build_cli(action, project_id, params)
         if project_id and action in PROJECT_WRITE_ACTIONS:
-            with self._lock:
+            # S10-T3：project_lock 含跨进程 flock，工作台与 MCP 服务对同项目写任务的「检查 + 登记」互斥
+            with self._lock, workbench_feedback.project_lock(self.root / "projects" / project_id):
                 running = self.store.find_running(
                     lambda j: j.get("projectId") == project_id and j.get("action") in PROJECT_WRITE_ACTIONS
                 )

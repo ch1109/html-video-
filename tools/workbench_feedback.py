@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import threading
@@ -22,11 +23,23 @@ from typing import Any, Iterator
 
 _LOCKS_GUARD = threading.Lock()
 _PROJECT_LOCKS: dict[Path, threading.RLock] = {}
+_FLOCK_STATE = threading.local()  # 每线程记录已持有的跨进程锁深度，保证 RLock 重入时不对同一文件二次 flock
+
+
+def _xproc_lock_path(key: Path) -> Path | None:
+    """仓库内项目（<root>/projects/<PID>）的跨进程锁文件；其他位置（测试临时目录等）只用进程内锁。"""
+    if key.parent.name != "projects":
+        return None
+    return key.parent.parent / ".workbench" / "locks" / f"project-{key.name}.lock"
 
 
 @contextmanager
 def project_lock(proj_dir: Path) -> Iterator[None]:
-    """按项目目录维度提供可重入互斥锁，防止并发修订 TOCTOU 与批注覆写丢失。"""
+    """按项目目录维度提供可重入互斥锁，防止并发修订 TOCTOU 与批注覆写丢失。
+
+    S10-T3：外层再加 `<root>/.workbench/locks/project-<PID>.lock` 的 flock，使工作台与 MCP 服务
+    两个进程之间同样互斥（同项目写任务的检查 + 登记、批注读写都在这把锁里完成）。
+    """
     key = proj_dir.resolve()
     with _LOCKS_GUARD:
         lock = _PROJECT_LOCKS.get(key)
@@ -34,7 +47,22 @@ def project_lock(proj_dir: Path) -> Iterator[None]:
             lock = threading.RLock()
             _PROJECT_LOCKS[key] = lock
     with lock:
-        yield
+        depth: dict[Path, int] = getattr(_FLOCK_STATE, "depth", None) or {}
+        _FLOCK_STATE.depth = depth
+        fd: int | None = None
+        lock_path = _xproc_lock_path(key)
+        if lock_path is not None and depth.get(key, 0) == 0:
+            lock_path.parent.mkdir(parents=True, exist_ok=True)
+            fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o600)
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        depth[key] = depth.get(key, 0) + 1
+        try:
+            yield
+        finally:
+            depth[key] -= 1
+            if fd is not None:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+                os.close(fd)
 
 STATUSES = ("open", "in_progress", "fixed", "verified", "reopened", "ignored")
 LEGACY_STATUS = {"resolved": "verified"}
