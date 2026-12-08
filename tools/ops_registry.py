@@ -1,0 +1,694 @@
+#!/usr/bin/env python3
+"""S10 操作注册表：人在工作台能做的事，Agent 都有对应接口（单一事实来源）。
+
+- 每个操作登记 id、中文说明、参数 JSON Schema、权限级别、是否长任务、实现、对照的工作台路由；
+- 实现一律是对现有函数的薄封装（workbench_api / studio / qc_explain / workbench_frames …），不重写业务逻辑；
+- 驱动 `tools/ops.py`（通用 CLI）与 `tools/mcp_server.py`（MCP）；工作台 REST 原样不动，由
+  `tests/test_ops_parity.py` 对照「每条业务路由都有对应操作或显式豁免」。
+
+权限级别（落实 PRD §2 决策权，见 specs/S10-agent-interface/requirements.md R4）：
+- read：只读；project：只写 projects/<id>/；library-add：向共享库新增候选条目（不覆盖已有）；
+- external：联网/付费，须项目 permissions 允许；human：人的决策权，不暴露给 Agent。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable, Literal
+
+import jsonschema
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from tools import workbench_api as api  # noqa: E402
+from tools import workbench_feedback as fb  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+Level = Literal["read", "project", "library-add", "external", "human"]
+LEVELS: tuple[str, ...] = ("read", "project", "library-add", "external", "human")
+AGENT_LEVELS: tuple[str, ...] = ("read", "project", "library-add", "external")
+CALLERS = ("mcp", "cli", "workbench-agent", "test")
+# 外部 Agent 可从这些位置把文件交给工作台（与浏览器上传等价）：用户投放区与项目目录
+IMPORT_ROOTS = ("inbox", "projects")
+
+
+class OpError(Exception):
+    def __init__(self, code: str, message: str, status: int = 400, details: Any = None):
+        super().__init__(message)
+        self.code, self.message, self.status, self.details = code, message, status, details
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"ok": False, "code": self.code, "error": self.message}
+        if self.details is not None:
+            out["details"] = self.details
+        return out
+
+
+@dataclass
+class Ctx:
+    root: Path = ROOT
+    caller: str = "cli"
+    scope_project: str | None = None
+    levels: tuple[str, ...] = AGENT_LEVELS
+    _jobs: Any = field(default=None, repr=False)
+
+    def jobs(self) -> api.JobManager:
+        if self._jobs is None:
+            self._jobs = api.JobManager(self.root)
+        return self._jobs
+
+
+@dataclass(frozen=True)
+class Op:
+    id: str
+    summary: str
+    params: dict[str, Any]
+    level: str
+    handler: Callable[[Ctx, dict[str, Any]], Any] | None
+    long: bool = False
+    rest: tuple[tuple[str, str], ...] = ()
+    cli: str | None = None
+    human_reason: str | None = None
+    job_actions: tuple[str, ...] = ()  # 对照工作台 /api/jobs 白名单里的动作
+
+
+# ---------------------------------------------------------------- Schema 小工具
+def _obj(props: dict[str, Any] | None = None, required: tuple[str, ...] = (), extra: bool = False) -> dict[str, Any]:
+    return {"type": "object", "properties": props or {}, "required": list(required), "additionalProperties": extra}
+
+
+S_PID = {"type": "string", "pattern": r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$", "description": "项目 ID（projects/ 下的目录名）"}
+S_STR = {"type": "string"}
+S_BOOL = {"type": "boolean"}
+S_INT = {"type": "integer"}
+S_NUM = {"type": "number"}
+S_VER = {"type": "string", "pattern": r"^v\d{3,}$", "description": "成片版本，如 v002"}
+P_ONLY = _obj({"projectId": S_PID}, ("projectId",))
+NONE = _obj()
+
+
+# ---------------------------------------------------------------- 通用校验
+def _project(ctx: Ctx, args: dict[str, Any], key: str = "projectId", must_exist: bool = True) -> tuple[str, Path]:
+    pid = str(args.get(key) or "")
+    try:
+        api.validate_ident(pid, key)
+    except api.WorkbenchError as exc:
+        raise OpError(exc.code, exc.message, exc.status) from exc
+    if ctx.scope_project and pid != ctx.scope_project:
+        raise OpError("SCOPE_DENIED", f"本会话只允许操作项目 {ctx.scope_project}，不能操作 {pid}", 403)
+    proj = ctx.root / "projects" / pid
+    if must_exist and not proj.is_dir():
+        raise OpError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    return pid, proj
+
+
+def _import_source(ctx: Ctx, rel: str) -> Path:
+    """外部 Agent 提交的本机文件：必须是仓库 inbox/ 或 projects/ 下的已有文件（不得穿越、不得是隐藏目录）。"""
+    try:
+        target = api.safe_resolve(ctx.root, str(rel or ""))
+    except api.WorkbenchError as exc:
+        raise OpError(exc.code, exc.message, exc.status) from exc
+    rel_parts = target.relative_to(ctx.root.resolve()).parts
+    if not rel_parts or rel_parts[0] not in IMPORT_ROOTS:
+        raise OpError("PATH_FORBIDDEN", f"只能导入 {'/、'.join(IMPORT_ROOTS)}/ 下的文件：{rel}", 403)
+    if ctx.scope_project and rel_parts[0] == "projects" and (len(rel_parts) < 2 or rel_parts[1] != ctx.scope_project):
+        raise OpError("SCOPE_DENIED", f"本会话只允许读取项目 {ctx.scope_project} 的文件", 403)
+    if not target.is_file():
+        raise OpError("FILE_NOT_FOUND", f"文件不存在：{rel}", 404)
+    return target
+
+
+def _result(res: Any) -> Any:
+    """_contract.Result → dict；其余原样返回。"""
+    return res.to_dict() if hasattr(res, "to_dict") and hasattr(res, "runId") else res
+
+
+def _job_start(action: str, *, pid_required: bool = True, extra_params: tuple[str, ...] = ()) -> Callable[[Ctx, dict], Any]:
+    def run(ctx: Ctx, args: dict[str, Any]) -> Any:
+        pid = None
+        if pid_required:
+            pid, _ = _project(ctx, args)
+        params = {k: args[k] for k in extra_params if k in args}
+        job = ctx.jobs().start_job(action, project_id=pid, params=params)
+        return _tag_job(ctx, job)
+    return run
+
+
+def _tag_job(ctx: Ctx, job: dict[str, Any]) -> dict[str, Any]:
+    """记下发起方，供 job.cancel 判断「只能取消自己发起的任务」与工作台展示来源。"""
+    if job.get("status") == "running":
+        try:
+            job = ctx.jobs().store.update(job["id"], requestedBy=ctx.caller)
+        except KeyError:
+            pass
+    return {k: v for k, v in job.items() if k != "logs"} | {"next": "job.get" if job.get("status") == "running" else None}
+
+
+# ---------------------------------------------------------------- 各操作实现（薄封装）
+def h_overview(ctx, a): return api.get_overview(ctx.root, ctx.jobs())
+def h_toolbox(ctx, a): return api.get_toolbox(ctx.root)
+def h_engines(ctx, a): return api.list_engines()
+def h_benchmark(ctx, a): return api.benchmark_s4.collect_benchmark(ctx.root)
+def h_inbox(ctx, a): return api.inbox_api(ctx.root)
+def h_ledger(ctx, a): return api.studio_ledger_api(ctx.root, ctx.jobs())
+
+
+def h_project_list(ctx, a):
+    rows = api.list_projects(ctx.root)
+    if ctx.scope_project:
+        rows = [r for r in rows if r.get("projectId") == ctx.scope_project or r.get("id") == ctx.scope_project]
+    return {"projects": rows}
+
+
+def h_project_get(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.get_project_detail(ctx.root, pid)
+
+
+def h_pipeline(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.get_project_pipeline(ctx.root, pid)
+
+
+def h_status(ctx, a):
+    _, proj = _project(ctx, a)
+    return _result(api.studio.status_project(proj))
+
+
+def h_qc(ctx, a):
+    _, proj = _project(ctx, a)
+    if not (proj / "project.json").is_file():
+        raise OpError("PROJECT_NOT_FOUND", f"项目没有 project.json：{proj.name}", 404)
+    q = api.qc_explain.explain(proj)
+    return q | {"text": "\n".join(api.qc_explain.summary_lines(q))}
+
+
+def h_frames(ctx, a):
+    pid, _ = _project(ctx, a)
+    times = a.get("times") or []
+    try:
+        res = api.workbench_frames.grab(ctx.root, f"projects/{pid}", [float(t) for t in times],
+                                        version=a.get("version"), compare=a.get("compare"),
+                                        around=int(a.get("around") or 0), tag=str(a.get("tag") or "agent"))
+    except api.workbench_frames.FramesError as exc:
+        raise OpError(exc.code, str(exc)) from exc
+    return _result(res)
+
+
+def h_export_srt(ctx, a):
+    _, proj = _project(ctx, a)
+    from tools import export_srt
+    exp = None
+    if a.get("version"):
+        cfg = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+        exp = next((e for e in reversed(cfg.get("exports") or []) if isinstance(e, dict) and e.get("version") == a["version"]), None)
+        if exp is None:
+            raise OpError("EXPORT_NOT_FOUND", f"找不到导出版本 {a['version']}", 404)
+    return _result(export_srt.build_srt(proj, exp))
+
+
+def h_create(ctx, a):
+    if ctx.scope_project:
+        raise OpError("SCOPE_DENIED", "本会话限定单个项目，不能新建项目", 403)
+    _project(ctx, a, must_exist=False)
+    return api.create_project(ctx.root, dict(a))
+
+
+def h_clone(ctx, a):
+    if ctx.scope_project:
+        raise OpError("SCOPE_DENIED", "本会话限定单个项目，不能克隆出新项目", 403)
+    pid, _ = _project(ctx, a)
+    _project(ctx, {"newProjectId": a.get("newProjectId")}, key="newProjectId", must_exist=False)
+    return api.clone_project_api(ctx.root, pid, {k: v for k, v in a.items() if k != "projectId"})
+
+
+def _payload_call(fn: Callable[..., Any]) -> Callable[[Ctx, dict], Any]:
+    def run(ctx: Ctx, a: dict[str, Any]) -> Any:
+        pid, _ = _project(ctx, a)
+        return fn(ctx.root, pid, {k: v for k, v in a.items() if k != "projectId"})
+    return run
+
+
+def h_save_script(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.save_script(ctx.root, pid, str(a.get("script") or ""))
+
+
+def h_save_storyboard(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.save_storyboard(ctx.root, pid, a.get("storyboard"))
+
+
+def h_import_audio(ctx, a):
+    pid, _ = _project(ctx, a)
+    src = _import_source(ctx, str(a.get("path") or ""))
+    return api.upload_project_audio(ctx.root, pid, filename=src.name, data=src.read_bytes())
+
+
+def h_fb_list(ctx, a):
+    pid, _ = _project(ctx, a)
+    return {"items": api.list_feedback(ctx.root, pid)}
+
+
+def h_fb_add(ctx, a):
+    pid, proj = _project(ctx, a)
+    out = api.add_feedback(ctx.root, pid, {k: v for k, v in a.items() if k != "projectId"})
+    fid = out["item"]["id"]
+    with fb.project_lock(proj):  # 记为 Agent 自查批注，不冒充用户
+        items = fb.load(proj)
+        for it in items:
+            if it.get("id") == fid:
+                it["author"] = "agent"
+                if it.get("history"):
+                    it["history"][0]["by"] = "agent"
+                out["item"] = it
+        fb.save(proj, items)
+    return {"item": out["item"]}
+
+
+def h_fb_mark(ctx, a):
+    pid, proj = _project(ctx, a)
+    fid, to = str(a.get("feedbackId") or ""), str(a.get("status") or "")
+    with fb.project_lock(proj):
+        items = fb.load(proj)
+        it = next((x for x in items if x.get("id") == fid), None)
+        if it is None:
+            raise OpError("FEEDBACK_NOT_FOUND", f"未找到批注 {fid}", 404)
+        try:
+            fb.transition(it, to, by="agent", note=a.get("note"), version=a.get("version"))
+        except fb.FeedbackError as exc:
+            raise OpError(exc.code, str(exc), 409) from exc
+        fb.save(proj, items)
+    return {"item": it}
+
+
+def h_rev_list(ctx, a):
+    pid, _ = _project(ctx, a)
+    return {"revisions": api.list_revisions_api(ctx.root, pid)}
+
+
+def h_rev_get(ctx, a):
+    pid, _ = _project(ctx, a)
+    return {"revision": api.get_revision_api(ctx.root, pid, str(a.get("revisionId") or ""))}
+
+
+def h_styles(ctx, a): return {"styles": api.list_styles(ctx.root)}
+def h_recipes(ctx, a): return {"recipes": api.list_recipes(ctx.root)}
+def h_refs(ctx, a): return api.list_references_and_examples(ctx.root)
+
+
+def h_media(ctx, a):
+    return api.list_media(ctx.root, query=str(a.get("query") or ""), media_type=str(a.get("type") or ""),
+                          license_filter=str(a.get("license") or ""))
+
+
+def h_compat(ctx, a): return api.check_compat_api(ctx.root, a["recipeId"], a["targetStyle"])
+def h_mix(ctx, a): return api.check_mix_api(ctx.root, a["primaryStyle"], a["borrowStyle"], a.get("aspect") or "motion")
+
+
+def h_triage(ctx, a):
+    pid = _project(ctx, a)[0] if a.get("projectId") else ctx.scope_project
+    return api.triage_feedback_api(ctx.root, pid)
+
+
+def h_providers(ctx, a):
+    pid = _project(ctx, a)[0] if a.get("projectId") else None
+    return api.get_acquire_providers(ctx.root, project_id=pid)
+
+
+def h_acquire(ctx, a):
+    provider = str(a.get("provider") or "local")
+    if provider != "local":
+        if not a.get("projectId"):
+            raise OpError("PERMISSION_DENIED", f"{provider} 会联网或产生费用，须指定项目并在其 project.json permissions 中授权", 403)
+        _, proj = _project(ctx, a)
+        perms = (json.loads((proj / "project.json").read_text(encoding="utf-8")).get("permissions") or {})
+        need = ("paidGeneration",) if provider in ("image-generation", "video-generation") else ("network", "publicAssetSearch")
+        missing = [k for k in need if not perms.get(k)]
+        if missing:
+            raise OpError("PERMISSION_DENIED", f"项目未授权 {'、'.join(missing)}，不能调用 {provider}", 403)
+    elif a.get("projectId"):
+        _project(ctx, a)
+    return api.acquire_search_api(ctx.root, dict(a))
+
+
+def h_style_candidate(ctx, a): return api.create_style_candidate(ctx.root, dict(a))
+
+
+def h_media_ingest(ctx, a):
+    src = _import_source(ctx, str(a.get("path") or ""))
+    aid = str(a.get("assetId") or src.stem)
+    if any((ctx.root / "media").rglob(f"{aid}.meta.json")):
+        raise OpError("ALREADY_EXISTS", f"素材 {aid} 已在库中，不能覆盖；请换一个 assetId", 409)
+    return api.upload_and_ingest_media(
+        ctx.root, filename=src.name, data=src.read_bytes(), asset_id=aid,
+        license_str=str(a.get("license") or "unverified"), source_label=str(a.get("sourceLabel") or "agent-import"),
+        tags=[str(t) for t in a.get("tags") or []], notes=a.get("notes"), convert_cfr_fps=a.get("cfrFps"))
+
+
+def _ref_dir(ctx: Ctx, ref_id: str) -> Path:
+    try:
+        api.validate_ident(ref_id, "refId")
+    except api.WorkbenchError as exc:
+        raise OpError(exc.code, exc.message, exc.status) from exc
+    return ctx.root / "references" / ref_id
+
+
+def h_ref_import(ctx, a):
+    ref = _ref_dir(ctx, str(a.get("refId") or ""))
+    if ref.exists():
+        raise OpError("ALREADY_EXISTS", f"参考档案 {ref.name} 已存在，不能覆盖；请换一个 refId", 409)
+    src = _import_source(ctx, str(a.get("path") or ""))
+    if src.parts[len(ctx.root.resolve().parts)] != "inbox":
+        raise OpError("PATH_FORBIDDEN", "参考原片只能从 inbox/ 导入（导入后原文件会移入档案）", 403)
+    from tools import ref_import
+    return _result(ref_import.import_ref(src, ref, a.get("note"), str(a.get("usage") or "参考学习")))
+
+
+def h_ref_analyze(ctx, a):
+    ref = _ref_dir(ctx, str(a.get("refId") or ""))
+    if not (ref / "source").is_dir():
+        raise OpError("REF_NOT_FOUND", f"参考档案不存在或没有原片：{ref.name}", 404)
+    cmd = [sys.executable, str(ctx.root / "tools" / "ref_analyze.py"), "--ref", str(ref)]
+    if a.get("steps"):
+        cmd += ["--steps", ",".join(a["steps"])]
+    if a.get("force"):
+        cmd.append("--force")
+    job = ctx.jobs().start_command("reference_analyze", None, cmd, timeout_sec=3600.0, write=False,
+                                   extra={"refId": ref.name})
+    return _tag_job(ctx, job)
+
+
+def h_libs(ctx, a):
+    pid, proj = _project(ctx, a)
+    cmd = [sys.executable, str(ctx.root / "tools" / "studio.py"), "libs", "--project", str(proj)]
+    return _tag_job(ctx, ctx.jobs().start_command("libs", pid, cmd, timeout_sec=300.0))
+
+
+def h_toolbox_run(ctx, a):
+    pid, _ = _project(ctx, a)
+    params = {k: v for k, v in a.items() if k != "projectId"}
+    return _tag_job(ctx, ctx.jobs().start_job("toolbox_run", project_id=pid, params=params))
+
+
+def h_job_list(ctx, a):
+    rows = ctx.jobs().list_jobs()
+    if ctx.scope_project:
+        rows = [j for j in rows if j.get("projectId") == ctx.scope_project]
+    return {"jobs": [{k: v for k, v in j.items() if k != "logs"} for j in rows]}
+
+
+def _job_visible(ctx: Ctx, job_id: str) -> dict[str, Any]:
+    try:
+        job = ctx.jobs().get_job(str(job_id))
+    except api.WorkbenchError as exc:
+        raise OpError(exc.code, exc.message, exc.status) from exc
+    if ctx.scope_project and job.get("projectId") != ctx.scope_project:
+        raise OpError("SCOPE_DENIED", "不能查看其他项目的任务", 403)
+    return job
+
+
+def h_job_get(ctx, a):
+    job = _job_visible(ctx, a["jobId"])
+    tail = int(a.get("logTail") or 4000)
+    return job | {"logs": (job.get("logs") or "")[-tail:]}
+
+
+def h_job_cancel(ctx, a):
+    job = _job_visible(ctx, a["jobId"])
+    if job.get("requestedBy") not in (ctx.caller,) and ctx.caller != "test":
+        raise OpError("NOT_YOUR_JOB", f"只能取消由 {ctx.caller} 发起的任务；该任务由 {job.get('requestedBy') or '工作台用户'} 发起", 403)
+    return {k: v for k, v in ctx.jobs().cancel_job(job["id"]).items() if k != "logs"}
+
+
+# ---------------------------------------------------------------- 登记表
+J = "/api/jobs"
+PP = r"/api/projects/([^/]+)"
+_JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = [
+    # (op id, 工作台 job action, 说明, 额外参数 schema, 透传参数名)
+    ("project.plan", "plan", "时间轴规划与 emit_timing（含缓存命中）", {"force": S_BOOL}, ("force",)),
+    ("project.assemble", "assemble", "按分镜装配配方参数，生成可渲染工程", {}, ()),
+    ("project.preview", "preview", "生成预览快照", {}, ()),
+    ("project.check", "check", "渲染前检查（引擎检查 + 安全区 + 对比度等门禁）", {}, ()),
+    ("project.render", "render", "门禁渲染并自动成片终检，产出新版本", {"changes": S_STR}, ("changes",)),
+    ("project.revise", "revise", "局部修订并传播缓存失效（回到 revising）",
+     {"kind": {"enum": ["scene_text", "shot_asset", "duration_or_audio", "style_tokens"]}, "sceneId": S_STR,
+      "shotId": S_STR, "reason": S_STR, "execute": S_BOOL}, ("kind", "sceneId", "shotId", "reason", "execute")),
+    ("project.tts_preview", "tts_preview", "用本机语音生成占位配音（仅预览，非正式配音）",
+     {"voice": S_STR, "rate": S_INT}, ("voice", "rate")),
+    ("project.align_audio", "align_audio", "配音与脚本强制对齐，输出词级时间戳",
+     {"engine": {"enum": ["funasr", "whisperx", "hf-transcribe"]}}, ("engine",)),
+    ("project.audio_mix", "audio_mix", "按 sfxCues 混音并响度归一", {}, ()),
+    ("project.first_cut", "first_cut", "从脚本一键到首版（可指定截止阶段）",
+     {"autoTts": S_BOOL, "autoDraft": S_BOOL, "overwriteStoryboard": S_BOOL,
+      "alignEngine": {"enum": ["funasr", "whisperx", "hf-transcribe"]},
+      "stopAfter": {"enum": ["plan", "assemble", "preview", "check", "render"]}, "changes": S_STR},
+     ("autoTts", "autoDraft", "overwriteStoryboard", "alignEngine", "stopAfter", "changes")),
+    ("project.compare_variants", "compare_variants", "与另一个项目做并排/盲序对照",
+     {"otherProjectId": S_PID, "blind": S_BOOL, "seed": S_INT}, ("otherProjectId", "blind", "seed")),
+    ("project.draft_scene_preview", "draft_scene_preview", "对选中 Scene/Shot 抽 3 帧拼草稿预览图",
+     {"sceneId": S_STR, "shotId": S_STR}, ("sceneId", "shotId")),
+    ("project.export_static_review", "export_static_review", "生成离线静态审核页", {}, ()),
+]
+
+
+def _build() -> dict[str, Op]:
+    ops: list[Op] = [
+        # 总览与维护
+        Op("studio.overview", "工作台总览（项目数、待办、近期任务）", NONE, "read", h_overview, rest=(("GET", "/api/overview"),)),
+        Op("studio.engines", "可用渲染引擎及其能力", NONE, "read", h_engines, rest=(("GET", "/api/engines"),)),
+        Op("studio.benchmark", "S4 效率基准汇总", NONE, "read", h_benchmark, rest=(("GET", "/api/benchmark"),)),
+        Op("studio.inbox", "待用户确认的修订与批注", NONE, "read", h_inbox, rest=(("GET", "/api/inbox"),)),
+        Op("studio.ledger", "跨项目成本与运行账本", NONE, "read", h_ledger, rest=(("GET", "/api/ledger"),)),
+        Op("studio.doctor", "环境与工具链自检（长任务）", NONE, "read", _job_start("doctor", pid_required=False),
+           long=True, rest=(("POST", J),), cli="studio.py doctor", job_actions=("doctor",)),
+        Op("studio.sync_registry", "重建资产索引并检查失效路径/重复 ID（长任务）", NONE, "read",
+           _job_start("sync_registry", pid_required=False), long=True, rest=(("POST", J),), job_actions=("sync_registry",)),
+        Op("studio.min_regression", "最小核心回归（长任务）", NONE, "read",
+           _job_start("min_regression", pid_required=False), long=True, rest=(("POST", J),), job_actions=("min_regression",)),
+        # 项目
+        Op("project.list", "列出项目", NONE, "read", h_project_list, rest=(("GET", "/api/projects"),)),
+        Op("project.get", "项目详情（配置、导出版本、状态）", P_ONLY, "read", h_project_get, rest=(("GET", PP),)),
+        Op("project.pipeline", "项目流水线各步骤状态", P_ONLY, "read", h_pipeline, rest=(("GET", PP + "/pipeline"),)),
+        Op("project.status", "项目状态机与断点（studio.py status）", P_ONLY, "read", h_status, cli="studio.py status"),
+        Op("project.qc_explain", "质检结论：一句话结论 + 逐项中文解释 + 跳帧时间", P_ONLY, "read", h_qc, cli="qc_explain.py"),
+        Op("project.create", "新建项目（等同 studio.py init）",
+           _obj({"projectId": S_PID, "title": S_STR, "engine": S_STR, "timingDriver": S_STR, "width": S_INT,
+                 "height": S_INT, "fps": S_INT, "audioPolicy": {"enum": ["required", "optional", "none"]},
+                 "directMode": S_BOOL, "styleRef": S_STR, "createStarterStoryboard": S_BOOL}, ("projectId",)),
+           "project", h_create, rest=(("POST", "/api/projects"),), cli="studio.py init"),
+        Op("project.clone", "从现有项目克隆干净副本（剥离导出、批注、交付与审批）",
+           _obj({"projectId": S_PID, "newProjectId": S_PID, "title": S_STR, "tags": {"type": "array", "items": S_STR},
+                 "notes": S_STR}, ("projectId", "newProjectId")),
+           "project", h_clone, rest=(("POST", PP + "/clone"),)),
+        Op("project.update_meta", "修改项目标题、标签、备注、归档（不能改状态与审批）",
+           _obj({"projectId": S_PID, "title": S_STR, "archived": S_BOOL, "tags": {"type": "array", "items": S_STR},
+                 "notes": S_STR}, ("projectId",)),
+           "project", _payload_call(api.update_project_meta_api), rest=(("PATCH", PP + "/meta"),)),
+        Op("project.set_cover", "按帧抽取封面（同版本才进交付包）",
+           _obj({"projectId": S_PID, "version": S_VER, "frame": S_INT}, ("projectId", "version", "frame")),
+           "project", _payload_call(api.set_project_cover), rest=(("POST", PP + "/cover"),)),
+        Op("project.deliver", "导出五类交付包与 ZIP（正式交付须项目已被用户批准；草案用 allowDraft）",
+           _obj({"projectId": S_PID, "version": S_VER, "allowDraft": S_BOOL}, ("projectId",)),
+           "project", _payload_call(api.deliver_project_api), rest=(("POST", PP + "/deliver"),), cli="studio.py deliver"),
+        Op("project.save_script", "保存项目脚本", _obj({"projectId": S_PID, "script": S_STR}, ("projectId", "script")),
+           "project", h_save_script, rest=(("PUT", PP + "/script"),)),
+        Op("project.save_storyboard", "保存分镜（plan/storyboard.json，保存前校验）",
+           _obj({"projectId": S_PID, "storyboard": {"type": "object"}}, ("projectId", "storyboard")),
+           "project", h_save_storyboard, rest=(("PUT", PP + "/storyboard"),)),
+        Op("project.draft_storyboard", "由脚本与时间戳草拟分镜",
+           _obj({"projectId": S_PID, "maxScenes": S_INT, "overwrite": S_BOOL, "write": S_BOOL,
+                 "preferRecipes": {"type": "array", "items": S_STR}}, ("projectId",)),
+           "project", _payload_call(api.draft_storyboard_api), rest=(("POST", PP + "/draft-storyboard"),),
+           cli="studio.py draft-storyboard"),
+        Op("project.import_audio", "导入真实配音（文件须在仓库 inbox/ 或本项目内，等同浏览器上传）",
+           _obj({"projectId": S_PID, "path": S_STR}, ("projectId", "path")),
+           "project", h_import_audio, rest=(("POST", PP + "/audio"),)),
+        Op("project.frames", "从成片按时间抽帧（可新旧版本对照、前后各 N 帧），用于看画面",
+           _obj({"projectId": S_PID, "times": {"type": "array", "items": S_NUM, "minItems": 1, "maxItems": 24},
+                 "version": S_VER, "compare": S_VER, "around": {"type": "integer", "minimum": 0, "maximum": 60},
+                 "tag": S_STR}, ("projectId", "times")),
+           "project", h_frames, cli="workbench_frames.py"),
+        Op("project.export_srt", "导出 SRT 字幕（取渲染所用 timing）",
+           _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "project", h_export_srt, cli="export_srt.py"),
+        Op("project.libs", "复制锁版本动效库到项目（长任务）", P_ONLY, "project", h_libs, long=True, cli="studio.py libs"),
+        # 批注与修订记录
+        Op("feedback.list", "列出审片批注", P_ONLY, "read", h_fb_list, rest=(("GET", PP + "/feedback"),)),
+        Op("feedback.add", "新增批注（记为 Agent 自查，不冒充用户）",
+           _obj({"projectId": S_PID, "comment": S_STR, "timeSec": S_NUM, "frame": S_INT, "fps": S_INT,
+                 "sceneId": S_STR, "shotId": S_STR, "category": S_STR, "attribution": S_STR,
+                 "severity": {"enum": ["must", "suggest"]}, "exportVersion": S_VER}, ("projectId", "comment")),
+           "project", h_fb_add, rest=(("POST", PP + "/feedback"),)),
+        Op("feedback.mark", "Agent 更新批注进度：in_progress（开始改）→ fixed（已在某版本修复，待用户确认）",
+           _obj({"projectId": S_PID, "feedbackId": S_STR, "status": {"enum": ["in_progress", "fixed", "open", "reopened"]},
+                 "version": S_VER, "note": S_STR}, ("projectId", "feedbackId", "status")),
+           "project", h_fb_mark, rest=(("PATCH", PP + "/feedback/([^/]+)"),)),
+        Op("revision.list", "工作台 Agent 修订记录", P_ONLY, "read", h_rev_list, rest=(("GET", PP + "/revisions"),)),
+        Op("revision.get", "单条修订记录",
+           _obj({"projectId": S_PID, "revisionId": S_STR}, ("projectId", "revisionId")), "read", h_rev_get,
+           rest=(("GET", PP + "/revisions/([^/]+)"),)),
+        # 工具箱
+        Op("toolbox.list", "开源工具目录与本机工具就绪状态", NONE, "read", h_toolbox, rest=(("GET", "/api/toolbox"),)),
+        Op("toolbox.run", "对项目素材运行本机工具（抠像/超分/Blender/Manim/EffectCraft，断网沙箱，长任务）",
+           _obj({"projectId": S_PID, "tool": {"enum": sorted(api.TOOLBOX_RUNNERS)}, "input": S_STR, "name": S_STR,
+                 "model": S_STR, "scale": S_INT, "encode": S_STR, "quality": S_STR, "format": S_STR, "scene": S_STR},
+                ("projectId", "tool", "input", "name")),
+           "project", h_toolbox_run, long=True, rest=(("POST", J),), job_actions=("toolbox_run",)),
+        # 资产库
+        Op("style.list", "风格库（正式版与候选）", NONE, "read", h_styles, rest=(("GET", "/api/styles"),)),
+        Op("recipe.list", "Scene 配方库", NONE, "read", h_recipes, rest=(("GET", "/api/recipes"),)),
+        Op("reference.list", "参考片与审美范例", NONE, "read", h_refs, rest=(("GET", "/api/references"),)),
+        Op("media.search", "检索私有素材库",
+           _obj({"query": S_STR, "type": S_STR, "license": S_STR}), "read", h_media, rest=(("GET", "/api/media"),)),
+        Op("promote.compat", "校验配方对目标风格的兼容性（AT-11）",
+           _obj({"recipeId": S_STR, "targetStyle": S_STR}, ("recipeId", "targetStyle")), "read", h_compat,
+           rest=(("POST", "/api/promote/compat"),), cli="studio.py compat"),
+        Op("promote.mix", "评估多参考借用的规则冲突（AT-30）",
+           _obj({"primaryStyle": S_STR, "borrowStyle": S_STR, "aspect": S_STR}, ("primaryStyle", "borrowStyle")),
+           "read", h_mix, rest=(("POST", "/api/promote/mix"),), cli="studio.py mix"),
+        Op("promote.triage", "按六类归因汇总批注", _obj({"projectId": S_PID}), "read", h_triage,
+           rest=(("GET", "/api/promote/triage"),), cli="studio.py triage"),
+        Op("style.create_candidate", "新建候选风格包（不影响已批准版本）",
+           _obj({"styleId": S_STR, "version": S_STR, "name": S_STR, "palette": {"type": "object"},
+                 "eases": {"type": "object"}}, ("styleId",), extra=True),
+           "library-add", h_style_candidate, rest=(("POST", "/api/styles/candidate"),)),
+        Op("media.ingest", "把 inbox/ 或项目内的文件入私有素材库（等同浏览器上传；不覆盖已有素材，授权默认 unverified）",
+           _obj({"path": S_STR, "assetId": S_STR, "license": {"enum": ["commercial-ok", "restricted", "reference-only", "unverified"]},
+                 "sourceLabel": S_STR, "tags": {"type": "array", "items": S_STR}, "notes": S_STR, "cfrFps": S_NUM}, ("path",)),
+           "library-add", h_media_ingest, rest=(("POST", "/api/media/upload"),), cli="media_ingest.py ingest"),
+        Op("reference.import", "从 inbox/ 导入参考原片，建立新参考档案（不覆盖已有档案）",
+           _obj({"refId": S_STR, "path": S_STR, "note": S_STR, "usage": S_STR}, ("refId", "path")),
+           "library-add", h_ref_import, cli="ref_import.py"),
+        Op("reference.analyze", "参考片本地解析：镜头、关键帧、取色、事件、转写、声音（断网沙箱，长任务）",
+           _obj({"refId": S_STR, "steps": {"type": "array", "items": {"enum": ["shots", "keyframes", "palette", "events",
+                                                                                   "transcript", "audio", "table"]}},
+                 "force": S_BOOL}, ("refId",)),
+           "library-add", h_ref_analyze, long=True, cli="ref_analyze.py"),
+        # 外部
+        Op("acquire.providers", "素材供应商及其可用状态", _obj({"projectId": S_PID}), "read", h_providers,
+           rest=(("GET", "/api/acquire/providers"),)),
+        Op("acquire.search", "素材检索：local 为本地库；pexels / 生成类会联网或付费，须项目授权",
+           _obj({"provider": S_STR, "projectId": S_PID, "keywords": {"type": ["array", "string"]}, "mediaType": S_STR,
+                 "commercialOnly": S_BOOL, "prompt": S_STR}), "external", h_acquire,
+           rest=(("POST", "/api/acquire/search"),), cli="asset_acquire.py"),
+        # 任务
+        Op("job.list", "最近任务（含工作台与其他 Agent 发起的）", NONE, "read", h_job_list, rest=(("GET", "/api/jobs"),)),
+        Op("job.get", "任务状态与日志尾部",
+           _obj({"jobId": S_STR, "logTail": {"type": "integer", "minimum": 0, "maximum": 64000}}, ("jobId",)),
+           "read", h_job_get, rest=(("GET", "/api/jobs/([^/]+)"),)),
+        Op("job.cancel", "取消自己发起的任务", _obj({"jobId": S_STR}, ("jobId",)), "project", h_job_cancel,
+           rest=(("POST", "/api/jobs/([^/]+)/cancel"),)),
+        # 仅人工（PRD §2：人的决策权）
+        Op("project.approve", "批准某一版为正式成片", P_ONLY, "human", None, rest=(("POST", PP + "/approve"),),
+           human_reason="成片验收是用户的决策权（PRD §2、AT-15）；Agent 渲染后项目进入 awaiting_review，会出现在工作台「待你确认」"),
+        Op("style.promote", "把候选风格晋升为不可变 L5 正式版", NONE, "human", None, rest=(("POST", "/api/styles/promote"),),
+           cli="studio.py promote-style", human_reason="风格批准与锁定是用户的决策权（PRD §5.5 L5、AT-12）"),
+        Op("feedback.review", "用户确认/退回/忽略/重开批注", NONE, "human", None, rest=(("PATCH", PP + "/feedback/([^/]+)"),),
+           human_reason="批注是否真的修好由用户判断（workbench_feedback：agent 永远不能 → verified）"),
+        Op("feedback.delete", "删除批注", NONE, "human", None, rest=(("DELETE", PP + "/feedback/([^/]+)"),),
+           human_reason="批注是用户的审片记录，Agent 不得删除"),
+        Op("agent.revise", "把批注交给工作台内置 Agent 修订", NONE, "human", None, rest=(("POST", PP + "/revisions"),),
+           human_reason="防止 Agent 嵌套拉起 Agent；外部 Agent 应直接用 project.* 操作自己修"),
+        Op("agent.first_cut", "工作台内置 Agent 首版导演", NONE, "human", None, rest=(("POST", PP + "/agent-first-cut"),),
+           human_reason="同上：防止嵌套；外部 Agent 用 project.first_cut 或逐步操作"),
+        Op("studio.open_engine", "打开 HyperFrames / Remotion 图形界面 Studio", NONE, "human", None, rest=(("POST", J),),
+           job_actions=("open_hf_studio", "open_engine_studio"),
+           human_reason="图形界面给人用；Agent 看画面用 project.frames / project.qc_explain"),
+    ]
+    for oid, action, summary, extra, passthrough in _JOB_PROJECT_OPS:
+        ops.append(Op(oid, summary + "（长任务）", _obj({"projectId": S_PID, **extra}, ("projectId",)), "project",
+                      _job_start(action, extra_params=passthrough), long=True, rest=(("POST", J),),
+                      cli=f"studio.py {action}" if action in ("plan", "assemble", "preview", "check", "render", "revise") else None,
+                      job_actions=(action,)))
+    table = {o.id: o for o in ops}
+    assert len(table) == len(ops), "操作 id 重复"
+    return table
+
+
+OPS: dict[str, Op] = _build()
+EXEMPT_ROUTES: tuple[tuple[str, str], ...] = (
+    ("GET", "/"),          # 工作台前端页面
+    ("GET", "/assets/*"),  # 前端静态资源
+    ("GET", "/files/*"),   # 仓库文件只读服务：Agent 直接读文件系统，或用 project.frames 看画面
+)
+
+
+# ---------------------------------------------------------------- 调用入口
+def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS) -> list[Op]:
+    return [o for o in OPS.values() if o.level in levels and o.level != "human"]
+
+
+def describe(op: Op) -> dict[str, Any]:
+    out = {"id": op.id, "summary": op.summary, "level": op.level, "long": op.long, "params": op.params}
+    if op.human_reason:
+        out["humanReason"] = op.human_reason
+    return out
+
+
+def manifest() -> dict[str, Any]:
+    return {"version": 1, "ops": [describe(o) for o in sorted(OPS.values(), key=lambda o: o.id)]}
+
+
+def _audit(ctx: Ctx, op_id: str, args: dict[str, Any], ok: bool, code: str | None, ms: int) -> None:
+    try:
+        log = ctx.root / ".workbench" / "ops-log.jsonl"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        digest = hashlib.sha256(json.dumps(args, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()[:16]
+        row = {"ts": datetime.now().isoformat(timespec="seconds"), "caller": ctx.caller, "op": op_id,
+               "projectId": args.get("projectId"), "paramKeys": sorted(args), "paramsDigest": digest,
+               "ok": ok, "code": code, "ms": ms}
+        with log.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def call(op_id: str, args: dict[str, Any] | None, ctx: Ctx) -> dict[str, Any]:
+    """执行一个操作。成功返回 {ok: True, result}；失败抛 OpError（调用方负责转成 CLI / MCP 的错误形态）。"""
+    t0 = time.perf_counter()
+    args = dict(args or {})
+    code: str | None = None
+    try:
+        op = OPS.get(op_id)
+        if op is None:
+            raise OpError("UNKNOWN_OP", f"没有这个操作：{op_id}（用 ops.py list 查看）", 404)
+        if op.level == "human":
+            raise OpError("HUMAN_ONLY", f"{op_id} 是用户的决策权，请在工作台由用户操作。原因：{op.human_reason}", 403)
+        if op.level not in ctx.levels:
+            raise OpError("LEVEL_DENIED", f"本会话只开放 {','.join(ctx.levels)} 级操作，{op_id} 属于 {op.level}", 403)
+        try:
+            jsonschema.validate(args, op.params)
+        except jsonschema.ValidationError as exc:
+            where = "/".join(str(p) for p in exc.absolute_path) or "(参数整体)"
+            raise OpError("INVALID_PARAM", f"参数 {where} 不合法：{exc.message}", 400) from exc
+        try:
+            result = op.handler(ctx, args)  # type: ignore[misc]
+        except OpError:
+            raise
+        except api.WorkbenchError as exc:
+            raise OpError(exc.code, exc.message, exc.status, exc.details) from exc
+        except (api.first_cut.FirstCutError, api.workbench_ledger.LedgerError) as exc:
+            raise OpError(exc.code, exc.message, exc.status, getattr(exc, "details", None)) from exc
+        except fb.FeedbackError as exc:
+            raise OpError(getattr(exc, "code", "FEEDBACK_ERROR"), str(exc), 409) from exc
+        return {"ok": True, "op": op_id, "result": result}
+    except OpError as exc:
+        code = exc.code
+        raise
+    finally:
+        _audit(ctx, op_id, args, code is None, code, round((time.perf_counter() - t0) * 1000))
+
+
+def wait_job(ctx: Ctx, job_id: str, *, timeout: float = 3600.0, poll: float = 0.5) -> dict[str, Any]:
+    deadline = time.monotonic() + timeout
+    while True:
+        job = ctx.jobs().get_job(job_id)
+        if job.get("status") != "running" or time.monotonic() > deadline:
+            return job
+        time.sleep(poll)

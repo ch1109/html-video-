@@ -1,0 +1,1616 @@
+{
+  "version": 1,
+  "ops": [
+    {
+      "id": "acquire.providers",
+      "summary": "素材供应商及其可用状态",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "acquire.search",
+      "summary": "素材检索：local 为本地库；pexels / 生成类会联网或付费，须项目授权",
+      "level": "external",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "keywords": {
+            "type": [
+              "array",
+              "string"
+            ]
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "commercialOnly": {
+            "type": "boolean"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agent.first_cut",
+      "summary": "工作台内置 Agent 首版导演",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "同上：防止嵌套；外部 Agent 用 project.first_cut 或逐步操作"
+    },
+    {
+      "id": "agent.revise",
+      "summary": "把批注交给工作台内置 Agent 修订",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "防止 Agent 嵌套拉起 Agent；外部 Agent 应直接用 project.* 操作自己修"
+    },
+    {
+      "id": "feedback.add",
+      "summary": "新增批注（记为 Agent 自查，不冒充用户）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "timeSec": {
+            "type": "number"
+          },
+          "frame": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "integer"
+          },
+          "sceneId": {
+            "type": "string"
+          },
+          "shotId": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "must",
+              "suggest"
+            ]
+          },
+          "exportVersion": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          }
+        },
+        "required": [
+          "projectId",
+          "comment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "feedback.delete",
+      "summary": "删除批注",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "批注是用户的审片记录，Agent 不得删除"
+    },
+    {
+      "id": "feedback.list",
+      "summary": "列出审片批注",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "feedback.mark",
+      "summary": "Agent 更新批注进度：in_progress（开始改）→ fixed（已在某版本修复，待用户确认）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "feedbackId": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "fixed",
+              "open",
+              "reopened"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "feedbackId",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "feedback.review",
+      "summary": "用户确认/退回/忽略/重开批注",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "批注是否真的修好由用户判断（workbench_feedback：agent 永远不能 → verified）"
+    },
+    {
+      "id": "job.cancel",
+      "summary": "取消自己发起的任务",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "job.get",
+      "summary": "任务状态与日志尾部",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          },
+          "logTail": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64000
+          }
+        },
+        "required": [
+          "jobId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "job.list",
+      "summary": "最近任务（含工作台与其他 Agent 发起的）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "media.ingest",
+      "summary": "把 inbox/ 或项目内的文件入私有素材库（等同浏览器上传；不覆盖已有素材，授权默认 unverified）",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "assetId": {
+            "type": "string"
+          },
+          "license": {
+            "enum": [
+              "commercial-ok",
+              "restricted",
+              "reference-only",
+              "unverified"
+            ]
+          },
+          "sourceLabel": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "cfrFps": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "media.search",
+      "summary": "检索私有素材库",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.align_audio",
+      "summary": "配音与脚本强制对齐，输出词级时间戳（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "engine": {
+            "enum": [
+              "funasr",
+              "whisperx",
+              "hf-transcribe"
+            ]
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.approve",
+      "summary": "批准某一版为正式成片",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      },
+      "humanReason": "成片验收是用户的决策权（PRD §2、AT-15）；Agent 渲染后项目进入 awaiting_review，会出现在工作台「待你确认」"
+    },
+    {
+      "id": "project.assemble",
+      "summary": "按分镜装配配方参数，生成可渲染工程（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.audio_mix",
+      "summary": "按 sfxCues 混音并响度归一（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.check",
+      "summary": "渲染前检查（引擎检查 + 安全区 + 对比度等门禁）（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.clone",
+      "summary": "从现有项目克隆干净副本（剥离导出、批注、交付与审批）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "newProjectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "newProjectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.compare_variants",
+      "summary": "与另一个项目做并排/盲序对照（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "otherProjectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "blind": {
+            "type": "boolean"
+          },
+          "seed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.create",
+      "summary": "新建项目（等同 studio.py init）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "title": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "timingDriver": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "integer"
+          },
+          "audioPolicy": {
+            "enum": [
+              "required",
+              "optional",
+              "none"
+            ]
+          },
+          "directMode": {
+            "type": "boolean"
+          },
+          "styleRef": {
+            "type": "string"
+          },
+          "createStarterStoryboard": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.deliver",
+      "summary": "导出五类交付包与 ZIP（正式交付须项目已被用户批准；草案用 allowDraft）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "allowDraft": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.draft_scene_preview",
+      "summary": "对选中 Scene/Shot 抽 3 帧拼草稿预览图（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "sceneId": {
+            "type": "string"
+          },
+          "shotId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.draft_storyboard",
+      "summary": "由脚本与时间戳草拟分镜",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "maxScenes": {
+            "type": "integer"
+          },
+          "overwrite": {
+            "type": "boolean"
+          },
+          "write": {
+            "type": "boolean"
+          },
+          "preferRecipes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.export_srt",
+      "summary": "导出 SRT 字幕（取渲染所用 timing）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.export_static_review",
+      "summary": "生成离线静态审核页（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.first_cut",
+      "summary": "从脚本一键到首版（可指定截止阶段）（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "autoTts": {
+            "type": "boolean"
+          },
+          "autoDraft": {
+            "type": "boolean"
+          },
+          "overwriteStoryboard": {
+            "type": "boolean"
+          },
+          "alignEngine": {
+            "enum": [
+              "funasr",
+              "whisperx",
+              "hf-transcribe"
+            ]
+          },
+          "stopAfter": {
+            "enum": [
+              "plan",
+              "assemble",
+              "preview",
+              "check",
+              "render"
+            ]
+          },
+          "changes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.frames",
+      "summary": "从成片按时间抽帧（可新旧版本对照、前后各 N 帧），用于看画面",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "maxItems": 24
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "compare": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "around": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "tag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "times"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.get",
+      "summary": "项目详情（配置、导出版本、状态）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.import_audio",
+      "summary": "导入真实配音（文件须在仓库 inbox/ 或本项目内，等同浏览器上传）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.libs",
+      "summary": "复制锁版本动效库到项目（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.list",
+      "summary": "列出项目",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.pipeline",
+      "summary": "项目流水线各步骤状态",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.plan",
+      "summary": "时间轴规划与 emit_timing（含缓存命中）（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "force": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.preview",
+      "summary": "生成预览快照（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.qc_explain",
+      "summary": "质检结论：一句话结论 + 逐项中文解释 + 跳帧时间",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.render",
+      "summary": "门禁渲染并自动成片终检，产出新版本（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "changes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.revise",
+      "summary": "局部修订并传播缓存失效（回到 revising）（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "kind": {
+            "enum": [
+              "scene_text",
+              "shot_asset",
+              "duration_or_audio",
+              "style_tokens"
+            ]
+          },
+          "sceneId": {
+            "type": "string"
+          },
+          "shotId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "execute": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.save_script",
+      "summary": "保存项目脚本",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "script": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "script"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.save_storyboard",
+      "summary": "保存分镜（plan/storyboard.json，保存前校验）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "storyboard": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "projectId",
+          "storyboard"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.set_cover",
+      "summary": "按帧抽取封面（同版本才进交付包）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "frame": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "version",
+          "frame"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.status",
+      "summary": "项目状态机与断点（studio.py status）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.tts_preview",
+      "summary": "用本机语音生成占位配音（仅预览，非正式配音）（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "rate": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.update_meta",
+      "summary": "修改项目标题、标签、备注、归档（不能改状态与审批）",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "title": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "promote.compat",
+      "summary": "校验配方对目标风格的兼容性（AT-11）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "string"
+          },
+          "targetStyle": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipeId",
+          "targetStyle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "promote.mix",
+      "summary": "评估多参考借用的规则冲突（AT-30）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "primaryStyle": {
+            "type": "string"
+          },
+          "borrowStyle": {
+            "type": "string"
+          },
+          "aspect": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "primaryStyle",
+          "borrowStyle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "promote.triage",
+      "summary": "按六类归因汇总批注",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "recipe.list",
+      "summary": "Scene 配方库",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "reference.analyze",
+      "summary": "参考片本地解析：镜头、关键帧、取色、事件、转写、声音（断网沙箱，长任务）",
+      "level": "library-add",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "refId": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "shots",
+                "keyframes",
+                "palette",
+                "events",
+                "transcript",
+                "audio",
+                "table"
+              ]
+            }
+          },
+          "force": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "refId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "reference.import",
+      "summary": "从 inbox/ 导入参考原片，建立新参考档案（不覆盖已有档案）",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "refId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "usage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refId",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "reference.list",
+      "summary": "参考片与审美范例",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "revision.get",
+      "summary": "单条修订记录",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revisionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "revisionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "revision.list",
+      "summary": "工作台 Agent 修订记录",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.benchmark",
+      "summary": "S4 效率基准汇总",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.doctor",
+      "summary": "环境与工具链自检（长任务）",
+      "level": "read",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.engines",
+      "summary": "可用渲染引擎及其能力",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.inbox",
+      "summary": "待用户确认的修订与批注",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.ledger",
+      "summary": "跨项目成本与运行账本",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.min_regression",
+      "summary": "最小核心回归（长任务）",
+      "level": "read",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.open_engine",
+      "summary": "打开 HyperFrames / Remotion 图形界面 Studio",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "图形界面给人用；Agent 看画面用 project.frames / project.qc_explain"
+    },
+    {
+      "id": "studio.overview",
+      "summary": "工作台总览（项目数、待办、近期任务）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.sync_registry",
+      "summary": "重建资产索引并检查失效路径/重复 ID（长任务）",
+      "level": "read",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "style.create_candidate",
+      "summary": "新建候选风格包（不影响已批准版本）",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "styleId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "palette": {
+            "type": "object"
+          },
+          "eases": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "styleId"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "style.list",
+      "summary": "风格库（正式版与候选）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "style.promote",
+      "summary": "把候选风格晋升为不可变 L5 正式版",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "风格批准与锁定是用户的决策权（PRD §5.5 L5、AT-12）"
+    },
+    {
+      "id": "toolbox.list",
+      "summary": "开源工具目录与本机工具就绪状态",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "toolbox.run",
+      "summary": "对项目素材运行本机工具（抠像/超分/Blender/Manim/EffectCraft，断网沙箱，长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "tool": {
+            "enum": [
+              "blender",
+              "effectcraft",
+              "manim",
+              "matte",
+              "upscale"
+            ]
+          },
+          "input": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "integer"
+          },
+          "encode": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "scene": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "tool",
+          "input",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

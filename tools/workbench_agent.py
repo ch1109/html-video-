@@ -601,7 +601,7 @@ class RevisionRun:
             if running:
                 raise AgentError("REVISION_RUNNING", f"该项目已有进行中的修订任务 {running['id']}", 409)
             running_other = self.store.find_running(
-                lambda j: j.get("projectId") == self.pid and j.get("action") in WRITE_JOB_ACTIONS
+                lambda j: j.get("projectId") == self.pid and (j.get("action") in WRITE_JOB_ACTIONS or j.get("write"))
             )
             if running_other:
                 raise AgentError(
@@ -870,7 +870,7 @@ class FirstCutAgentRun:
             if cfg.get("status") == "approved":
                 raise AgentError("PROJECT_APPROVED", "已批准的项目不能直接重跑首版；请先复制为新项目再改", 409)
             running = self.store.find_running(
-                lambda j: j.get("projectId") == self.pid and j.get("action") in WRITE_JOB_ACTIONS
+                lambda j: j.get("projectId") == self.pid and (j.get("action") in WRITE_JOB_ACTIONS or j.get("write"))
             )
             if running:
                 raise AgentError(

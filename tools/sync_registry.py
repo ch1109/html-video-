@@ -98,8 +98,20 @@ def run(root: str | Path) -> Result:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         res.artifacts.append(rel)
+    _check_ops_manifest(root, res)
     res.nextAction = "修复列出的索引问题" if res.issues else "索引已更新"
     return res
+
+
+def _check_ops_manifest(root: Path, res: Result) -> None:
+    """S10：system/registry/ops.json 须与操作注册表一致（只在本仓库根目录检查；清单由 ops.py export 生成）。"""
+    if root.resolve() != Path(__file__).resolve().parent.parent:
+        return
+    from tools import ops as ops_cli  # 延迟导入：注册表依赖工作台模块
+    mf = root / "system" / "registry" / "ops.json"
+    if not mf.is_file() or mf.read_text(encoding="utf-8") != ops_cli.manifest_text():
+        res.add_issue("OPS_MANIFEST_STALE", "操作清单落后于 tools/ops_registry.py，请运行 tools/ops.py export",
+                      location="system/registry/ops.json")
 
 
 def main(argv: list[str] | None = None) -> int:

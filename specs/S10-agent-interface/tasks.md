@@ -8,15 +8,15 @@
 - [x] T0.2 为 `JobStore._load`、`JobManager` 同项目互斥、`project_lock` 补特征测试，固定现有单进程行为
 
 ## T1 注册表与清单
-- [ ] T1.1 `tools/ops/registry.py`：`Op`、`Ctx`、参数校验、统一错误映射
-- [ ] T1.2 把 `JobManager._build_cli` 抽成模块级 `build_job_cli`，行为零变化，现有测试全绿
-- [ ] T1.3 按 design §3 登记全部操作；补齐 handler，复用现有函数；新增 `project.frames`、`qc_explain`、`export_srt`、`reference.import/analyze`、`project.import_audio`
-- [ ] T1.4 `ops.py export` → `system/registry/ops.json`；`sync_registry.py` 加 `OPS_MANIFEST_STALE` 检查
-- [ ] T1.5 `test_ops_registry.py`、`test_ops_parity.py`；故意删一条映射，确认测试失败（S10-A1）
+- [x] T1.1 `tools/ops/registry.py`：`Op`、`Ctx`、参数校验、统一错误映射
+- [x] T1.2 把 `JobManager._build_cli` 抽成模块级 `build_job_cli`，行为零变化，现有测试全绿
+- [x] T1.3 按 design §3 登记全部操作；补齐 handler，复用现有函数；新增 `project.frames`、`qc_explain`、`export_srt`、`reference.import/analyze`、`project.import_audio`
+- [x] T1.4 `ops.py export` → `system/registry/ops.json`；`sync_registry.py` 加 `OPS_MANIFEST_STALE` 检查
+- [x] T1.5 `test_ops_registry.py`、`test_ops_parity.py`；故意删一条映射，确认测试失败（S10-A1）
 
 ## T2 通用 CLI
-- [ ] T2.1 `tools/ops.py`：list、describe、call（含 `--wait`）、export
-- [ ] T2.2 `test_ops_cli.py`：对样例项目跑 `ops.py call` 和 `studio.py`，对照结果；覆盖四类拒绝（S10-A2、A5）
+- [x] T2.1 `tools/ops.py`：list、describe、call（含 `--wait`）、export
+- [x] T2.2 `test_ops_cli.py`：对样例项目跑 `ops.py call` 和 `studio.py`，对照结果；覆盖四类拒绝（S10-A2、A5）
 
 ## T3 任务库跨进程共享
 - [x] T3.1 任务记录增加 `ownerPid`/`ownerStart`；`_load` 只标记属主进程已不存在的任务

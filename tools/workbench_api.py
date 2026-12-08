@@ -2180,11 +2180,43 @@ window.__ready = true;
             return self._open_engine_studio(job_id, action, validate_ident(project_id, "projectId"), now)
 
         cmd = self._build_cli(action, project_id, params)
-        if project_id and action in PROJECT_WRITE_ACTIONS:
+        return self._launch_cmd(job_id, action, project_id, cmd, now,
+                                timeout_sec=ACTION_TIMEOUT_SEC.get(action, 300.0),
+                                write=bool(project_id and action in PROJECT_WRITE_ACTIONS))
+
+    def start_command(self, action: str, project_id: str | None, cmd: list[str], *,
+                      timeout_sec: float = 300.0, write: bool = True, extra: dict[str, Any] | None = None) -> dict[str, Any]:
+        """S10：由操作注册表（tools/ops_registry.py）发起、命令已在注册表侧校验好的任务。
+
+        与 start_job 共用同项目写任务互斥（含跨进程锁）与任务库；不经 ALLOWED_JOB_ACTIONS（那是 REST 的白名单）。
+        """
+        job_id = f"JOB-{datetime.now().strftime('%H%M%S')}-{uuid.uuid4().hex[:6]}"
+        now = datetime.now().isoformat(timespec="seconds")
+        if project_id:
+            pid = validate_ident(project_id, "projectId")
+            if not safe_resolve(self.root, f"projects/{pid}").is_dir():
+                raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+        return self._launch_cmd(job_id, action, project_id, cmd, now, timeout_sec=timeout_sec,
+                                write=bool(project_id and write), extra=extra)
+
+    def _launch_cmd(self, job_id: str, action: str, project_id: str | None, cmd: list[str], now: str, *,
+                    timeout_sec: float, write: bool, extra: dict[str, Any] | None = None) -> dict[str, Any]:
+        job = {
+            "id": job_id,
+            "action": action,
+            "projectId": project_id,
+            "status": "running",
+            "startedAt": now,
+            "finishedAt": None,
+            "exitCode": None,
+            **(extra or {}),
+            "logs": f"$ {' '.join(cmd)}\n",
+        }
+        if write:
             # S10-T3：project_lock 含跨进程 flock，工作台与 MCP 服务对同项目写任务的「检查 + 登记」互斥
-            with self._lock, workbench_feedback.project_lock(self.root / "projects" / project_id):
+            with self._lock, workbench_feedback.project_lock(self.root / "projects" / str(project_id)):
                 running = self.store.find_running(
-                    lambda j: j.get("projectId") == project_id and j.get("action") in PROJECT_WRITE_ACTIONS
+                    lambda j: j.get("projectId") == project_id and (j.get("action") in PROJECT_WRITE_ACTIONS or j.get("write"))
                 )
                 if running:
                     raise WorkbenchError(
@@ -2192,30 +2224,11 @@ window.__ready = true;
                         f"项目 {project_id} 已有运行中的 {running.get('action')} 任务 ({running.get('id')})，请等待其完成或取消后再发起",
                         409,
                     )
-                job = {
-                    "id": job_id,
-                    "action": action,
-                    "projectId": project_id,
-                    "status": "running",
-                    "startedAt": now,
-                    "finishedAt": None,
-                    "exitCode": None,
-                    "logs": f"$ {' '.join(cmd)}\n",
-                }
+                job["write"] = True
                 job = self.store.add(job)
         else:
-            job = {
-                "id": job_id,
-                "action": action,
-                "projectId": project_id,
-                "status": "running",
-                "startedAt": now,
-                "finishedAt": None,
-                "exitCode": None,
-                "logs": f"$ {' '.join(cmd)}\n",
-            }
             job = self.store.add(job)
-        self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=ACTION_TIMEOUT_SEC.get(action, 300.0))
+        self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec)
         return job
 
     def shutdown(self) -> None:
