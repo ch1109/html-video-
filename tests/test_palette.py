@@ -99,3 +99,15 @@ def test_references_api_exposes_palette(tmp_path):
     refs = {r["id"]: r for r in api.list_references_and_examples(tmp_path)["references"]}
     assert refs["REF-X"]["palette"] == [{"hex": "#df3628", "share": 0.5}]   # 非法色值不进前端内联样式
     assert refs["REF-Y"]["palette"] == []
+
+
+def test_references_api_lists_jpg_keyframes(tmp_path):
+    """ref_analyze 产出的关键帧是 .jpg；总览拼图 overview.* 不作为缩略图。"""
+    from tools import workbench_api as api
+    kf = tmp_path / "references" / "REF-K" / "keyframes"
+    kf.mkdir(parents=True)
+    for name in ("overview.jpg", "shot-01.jpg", "shot-00.jpg", "shot-02.png", "keyframes.json", "notes.txt"):
+        (kf / name).write_bytes(b"x")
+    ref = api.list_references_and_examples(tmp_path)["references"][0]
+    assert ref["keyframes"] == [f"/files/references/REF-K/keyframes/{n}"
+                                for n in ("shot-00.jpg", "shot-01.jpg", "shot-02.png")]

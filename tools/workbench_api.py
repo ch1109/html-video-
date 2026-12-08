@@ -1481,8 +1481,11 @@ def list_references_and_examples(root: Path) -> dict[str, Any]:
                 continue
             src = _read_json_safe(d / "source.json") or {}
             kf_dir = d / "keyframes"
+            # ref_analyze 产出 shot-*.jpg；overview.* 是总览拼图，不作缩略图
             kfs = (
-                [f"/files/{_rel_posix(root, p)}" for p in sorted(kf_dir.glob("*.png"))[:8]]
+                [f"/files/{_rel_posix(root, p)}" for p in sorted(kf_dir.iterdir())
+                 if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")
+                 and p.stem != "overview"][:8]
                 if kf_dir.is_dir()
                 else []
             )
