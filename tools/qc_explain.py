@@ -126,7 +126,9 @@ def _f_blank_run(v, ctx):
 
     text = "画面几乎为空：" + "、".join(f"{where(r)}{tc(r['startFrame'] / fps)}–{tc(r.get('endFrame', r['startFrame']) / fps)}"
                                    for r in runs[:6]) + ("…" if len(runs) > 6 else "")
-    return text, [{"frame": int(r["startFrame"]), "endFrame": int(r.get("endFrame", r["startFrame"]))} for r in runs]
+    # 跳到段内最空的一帧（旧报告没有 minFrame 时取段中点）；段首常是上一镜头正在退场，看段首会误判
+    return text, [{"frame": int(r.get("minFrame", (int(r["startFrame"]) + int(r.get("endFrame", r["startFrame"]))) // 2)),
+                   "startFrame": int(r["startFrame"]), "endFrame": int(r.get("endFrame", r["startFrame"]))} for r in runs]
 
 
 def _f_hf_section(v, ctx):

@@ -740,7 +740,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const untested = q ? q.items.filter((it) => it.state === "not-tested" || it.state === "not-applicable") : [];
       const jumpBtns = (it) => (it.jumps || []).slice(0, 8).map((j) => {
         const sec = Number(j.frame) / fps;
-        return `<button type="button" class="btn btn-xs qc-jump" data-qc-jump="${Number(j.frame)}" title="第 ${Number(j.frame)} 帧${j.endFrame != null ? `–${Number(j.endFrame)}` : ""}">跳到 ${fmtTimecode(sec, fps)}</button>`;
+        return `<button type="button" class="btn btn-xs qc-jump" data-qc-jump="${Number(j.frame)}" title="${j.startFrame != null ? `问题段第 ${Number(j.startFrame)}–${Number(j.endFrame)} 帧，跳到其中最明显的第 ${Number(j.frame)} 帧` : `第 ${Number(j.frame)} 帧${j.endFrame != null ? `–${Number(j.endFrame)}` : ""}`}">跳到 ${fmtTimecode(sec, fps)}</button>`;
       }).join("");
       const qcRow = (it) => `
         <div class="qc-item qc-item--${escapeHtml(it.state)}">

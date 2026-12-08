@@ -158,7 +158,11 @@ def test_static_run_passes_for_moving_video(tmp_path):
 def test_blank_runs_pure():
     vals = [0.1, 0.0, 0.0, 0.0, 0.1, 0.01, 0.1, 0.0, 0.0, 0.0, 0.0]
     runs = co.blank_runs(vals, fps=30, thr=0.025, min_frames=3)
-    assert runs == [{"startFrame": 1, "endFrame": 3, "sec": 0.1}, {"startFrame": 7, "endFrame": 10, "sec": 0.133}]
+    assert runs == [{"startFrame": 1, "endFrame": 3, "sec": 0.1, "minFrame": 1},
+                    {"startFrame": 7, "endFrame": 10, "sec": 0.133, "minFrame": 7}]
+    # 段首是上一镜头正在退场（内容少但不为零），minFrame 指向段内最空的一帧
+    fade = co.blank_runs([0.1, 0.02, 0.01, 0.0, 0.005, 0.1], fps=30, thr=0.025, min_frames=3)
+    assert fade == [{"startFrame": 1, "endFrame": 4, "sec": 0.133, "minFrame": 3}]
     assert co.blank_runs([0.1, 0.0, 0.0, 0.1], fps=30, thr=0.025, min_frames=3) == []
 
 

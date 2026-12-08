@@ -94,7 +94,10 @@ def blank_runs(vals: list[float], fps: float, thr: float = BLANK_CONTENT, min_fr
             start = i if start is None else start
         elif start is not None:
             if i - start >= min_frames:
-                runs.append({"startFrame": start, "endFrame": i - 1, "sec": round((i - start) / fps, 3)})
+                seg = vals[start:i]
+                # minFrame：段内内容最少的一帧（段首常是上一镜头正在退场，看段首会误以为不空）
+                runs.append({"startFrame": start, "endFrame": i - 1, "sec": round((i - start) / fps, 3),
+                             "minFrame": start + seg.index(min(seg))})
             start = None
     return runs
 

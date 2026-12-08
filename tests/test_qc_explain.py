@@ -30,7 +30,8 @@ def test_blank_run_text_and_jumps(tmp_path):
     it = next(i for i in q["items"] if i["name"] == "blank-run")
     assert it["title"] == "空帧"
     assert it["text"] == "画面几乎为空：片头 00:00.00–00:00.60、00:03.53–00:04.73"
-    assert it["jumps"] == [{"frame": 0, "endFrame": 18}, {"frame": 106, "endFrame": 142}]
+    # 旧报告没有 minFrame：跳到段中点
+    assert it["jumps"] == [{"frame": 9, "startFrame": 0, "endFrame": 18}, {"frame": 124, "startFrame": 106, "endFrame": 142}]
     assert "startFrame" not in it["text"]   # 不再显示原始 JSON
 
 
@@ -118,3 +119,9 @@ def test_cli_text(tmp_path, capsys):
     out = capsys.readouterr().out
     assert out.splitlines()[0] == "质检结论：需要你看 1 处（成片 v001）"
     assert "需复核：成片终检 · 首帧" in out
+
+
+def test_blank_run_jumps_to_emptiest_frame(tmp_path):
+    q = qe.explain(make_review_project(tmp_path, blank=[{"startFrame": 106, "endFrame": 142, "sec": 1.233, "minFrame": 112}]))
+    it = next(i for i in q["items"] if i["name"] == "blank-run")
+    assert it["jumps"] == [{"frame": 112, "startFrame": 106, "endFrame": 142}]
