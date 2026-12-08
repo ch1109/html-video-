@@ -43,6 +43,19 @@ description: AI Video Studio 的 3D 与数理镜头路由：需要 3D 物体/场
 3. 工作台 Agent **没有**这个命令的权限。需要 Blender 素材时，Agent 先写好脚本，再在报告 notes 里写明运行命令，由用户执行。
 4. 写脚本前按主题读 `third_party/skills/blender-skills/skills/<主题>/SKILL.md`。其中的资产下载（Poly Haven 等）一律不做。
 
+## Manim 用法（已接入：Manim CE 0.22.1 + TinyTeX v2026.12.04）
+1. 在项目内写场景脚本，例如 `projects/<PID>/assets/manim/<名>.py`，示例见 `tests/fixtures/manim_formula.py`：
+   - **中文正文**：用 `Text(...)`，包在 `with register_font(os.environ["AVS_FONTS_DIR"] + "/NotoSansSC-Black.otf")` 里，不依赖系统字体；字重用 `HEAVY`、`BOLD` 等 Pango 名称；
+   - **公式**：用 `MathTex`（latex）；
+   - **公式里的中文**：用 `Tex(..., tex_template=ZH)`，其中 `ZH = TexTemplate(tex_compiler="xelatex", output_format=".xdv")` 并加 `\usepackage[UTF8]{ctex}`；
+   - **颜色**：直接用 tokens 的 hex；
+   - **结尾**：必须 `self.wait(...)`。Manim 不渲染动画终点帧，不停一下最后一笔会缺。
+2. 运行：`.venv/bin/python tools/manim_clip.py --project projects/<PID> --script assets/manim/<名>.py --scene <类名> --name <名> [--quality l|m|h|k] [--opaque]`
+   - 在断网沙箱里执行，固定 `--silent`，关闭 PyPI 版本检查；
+   - 默认输出透明 ProRes 4444，登记为 `manim-<名>`。
+3. 工作台 Agent 同样没有这个命令的权限：写好脚本后，在 notes 里写明运行命令，由用户执行。
+4. Manim 自带的 `labeled.py` 示例会从 jsdelivr 拉地图数据，不要照抄任何联网示例。
+
 ## blender-mcp（可选、交互式）
 - 用 `scripts/install/blender-mcp.sh` 安装（commit 69efd711，GPL-3.0）；
 - 用 `~/.avs-tools/blender-mcp/bin/blender-gui` 打开带 addon 的 Blender；

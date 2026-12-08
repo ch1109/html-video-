@@ -16,6 +16,7 @@
 
 | 项目 | ★ | 许可 | 最近更新 | 评级 | 建议 | 用途 | 重叠 | 隐私 | 理由 / 结论 | 评估单 |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 43.7k | MIT | 2026-12-07 | **adopt** | — | 数理/图解动画镜头（公式、坐标系、几何变换），渲染后作为素材 | 无（现有配方不擅长数学图解） | 纯本地；依赖 LaTeX/cairo，体积较大 | S8-J4b 已接入：Manim CE 0.22.1（35 个依赖按哈希锁定，pycairo 用 Homebrew cairo 编译）+ TinyTeX v2026.12.04（sha256 锁定，含 ctex/xeCJK）；断网沙箱 + --silent（关闭每次渲染后的 PyPI 版本检查）；中文 Text（OFL 字体）+ LaTeX + ctex 中文公式实测 4.3 s 出透明 ProRes 4444 | — |
 | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | 32.8k | MIT | 2025-09-01 | **adopt** | — | 导入 Lottie 动态素材（设计师 AE 导出） | Remotion 可用 @remotion/lottie 逐帧驱动 | 纯本地；素材需授权 | S8-J3 已接入：html-director 内联 animationData + goToAndStop 实测确定；@remotion/lottie 已安装未做渲染实测 | — |
 | [mrdoob/three.js](https://github.com/mrdoob/three.js) | 120.6k | MIT | 2026-12-07 | **adopt** | — | 3D 镜头 | Remotion 有 @remotion/three | 纯本地 | S8-J3 已接入：html 引擎按 vendorLibs 复制 + import map；remotion 经 @remotion/three。两引擎真实渲染同帧两次逐字节一致（tests/test_motion_libs.py） | — |
 | [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 34.2k | MIT | 2026-12-06 | **adopt** | — | React 写 3D 场景 | 同上 | 纯本地 | S8-J3 已接入（@remotion/three 依赖）：ThreeCanvas 真实 still 两次一致 | — |
@@ -25,7 +26,6 @@
 | [cocopon/tweakpane](https://github.com/cocopon/tweakpane) | 4.8k | MIT | 2026-03-15 | **adopt** | — | 参数滑杆面板（预览页调参，不进入渲染） | — | 纯本地 | S8-J3 已接入复制（仅预览调参，不进入渲染路径） | — |
 | [blender/blender](https://github.com/blender/blender) | 23.2k | GPL-2.0-or-later | 2026-12-07 | **adopt** | — | 3D 建模、动画、渲染（命令行渲染素材） | — | 离线渲染；外部资产库不用 | S8-J4a 已接入：Blender 5.3.0（官方 dmg，sha256 锁定）装到 ~/.avs-tools；断网沙箱 + --offline-mode 渲染，EEVEE 可用 GPU；透明序列→ProRes 4444 登记素材（实测 12 帧 2.8 s） | — |
 | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 37.7k | GPL-3.0 | 2026-12-04 | **adopt** | — | 让 Claude 通过 MCP 操作 Blender | 交互式辅助，不进入工作台 Agent 白名单 | 默认连接 PolyHaven、Sketchfab、Hyper3D 并带遥测：须全部关闭 | S8-J4a 已安装（commit 69efd711）：外部资产与生成开关默认关、启动器关遥测；断网沙箱内 MCP 握手列出 12 个工具；仅供用户交互使用，不进工作台 Agent | — |
-| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | 43.7k | MIT | 2026-12-07 | **trial** | adopt | 数理/图解动画镜头（公式、坐标系、几何变换），渲染后作为素材 | 无（现有配方不擅长数学图解） | 纯本地；依赖 LaTeX/cairo，体积较大 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4：Manim CE + TinyTeX，渲染为透明视频素材） | — |
 | [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.3k | Apache-2.0 | 2024-08-14 | **trial** | — | 可视化关键帧编辑 | Remotion Studio 已覆盖 | — | S8：@theatre/core 0.7.2 已安装锁版本（remotion 内可 import，以 sequence.position=frame/fps 驱动）；未做渲染实测；上游 2024-08 起停更；@theatre/studio 为 AGPL 不入依赖 | — |
 | [storytold/effectcraft](https://github.com/storytold/effectcraft) | 9.6k | Apache-2.0 | 2026-12-07 | **trial** | adopt | Rust 写的动效与合成工具 | 与现有引擎功能重叠，视 CLI 能力接入 | 待实测 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4，本地编译） | — |
 | [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | 20.8k | MIT | 2026-07-02 | **watch** | — | TS 程序化动画 | 与 Remotion 重叠 | 纯本地 | 与 Remotion 功能重叠；S8 非目标：不做第四引擎（用户清单中出现，已记录） | — |

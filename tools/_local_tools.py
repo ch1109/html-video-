@@ -22,7 +22,7 @@ NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-]{0,63}$")
 # 工具 → (锁定版本, 可执行文件相对 TOOLS_HOME 的路径, 安装脚本)
 TOOLS: dict[str, tuple[str, str, str]] = {
     "blender": ("5.3.0", "blender/5.3.0/Blender.app/Contents/MacOS/Blender", "scripts/install/blender.sh"),
-    "manim": ("0.20.1", "manim/venv/bin/manim", "scripts/install/manim.sh"),
+    "manim": ("0.22.1", "manim/venv/bin/manim", "scripts/install/manim.sh"),
     "rembg": ("2.0.69", "rembg/venv/bin/rembg", "scripts/install/rembg.sh"),
     "realesrgan": ("0.2.0", "realesrgan/realesrgan-ncnn-vulkan", "scripts/install/realesrgan.sh"),
     "effectcraft": ("", "effectcraft/bin/effectcraft", "scripts/install/effectcraft.sh"),

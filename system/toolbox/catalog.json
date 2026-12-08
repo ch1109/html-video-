@@ -45,18 +45,17 @@
       "id": "manim",
       "repo": "ManimCommunity/manim",
       "category": "motion",
-      "rating": "trial",
+      "rating": "adopt",
       "purpose": "数理/图解动画镜头（公式、坐标系、几何变换），渲染后作为素材",
       "overlap": "无（现有配方不擅长数学图解）",
       "privacyRisk": "纯本地；依赖 LaTeX/cairo，体积较大",
-      "reason": "S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4：Manim CE + TinyTeX，渲染为透明视频素材）",
-      "integration": null,
+      "reason": "S8-J4b 已接入：Manim CE 0.22.1（35 个依赖按哈希锁定，pycairo 用 Homebrew cairo 编译）+ TinyTeX v2026.12.04（sha256 锁定，含 ctex/xeCJK）；断网沙箱 + --silent（关闭每次渲染后的 PyPI 版本检查）；中文 Text（OFL 字体）+ LaTeX + ctex 中文公式实测 4.3 s 出透明 ProRes 4444",
+      "integration": "tools/manim_clip.py",
       "evaluation": null,
       "stars": 43657,
       "license": "MIT",
       "pushedAt": "2026-12-07",
-      "archived": false,
-      "recommendation": "adopt"
+      "archived": false
     },
     {
       "id": "lottie",
