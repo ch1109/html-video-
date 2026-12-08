@@ -277,6 +277,7 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 "changes": exp.get("changes") or "",
                 "reviewStatus": exp.get("reviewStatus") or "candidate-unreviewed",
                 "render": exp.get("render"),
+                "renderedAt": exp.get("renderedAt"),
             }
 
     exp_dir = proj_dir / "exports"

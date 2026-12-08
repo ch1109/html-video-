@@ -547,7 +547,6 @@ def build_delivery_bundle(
         limitations.append("checks/ 下暂无自动化质检 JSON 记录，未覆盖项不得视同通过。")
     if pick["note"]:
         limitations.append(pick["note"])
-    limitations.extend(notes)
     qc = qc_explain.explain(proj_dir)
 
     manifest_path = bundle_dir / "delivery-manifest.json"
@@ -589,6 +588,10 @@ def build_delivery_bundle(
     md_lines.append("## 质检结论")
     md_lines.extend(f"- {ln}" for ln in qc_explain.summary_lines(qc))
     md_lines.append("")
+    if notes:
+        md_lines.append("## 交付提醒")
+        md_lines.extend(f"- {n}" for n in notes)
+        md_lines.append("")
     if limitations:
         md_lines.append("## 限制与未验证项说明")
         for lim in limitations:
@@ -624,6 +627,7 @@ def build_delivery_bundle(
         "subtitles": srt_state,
         "cover": cover_state,
         "limitations": limitations,
+        "notes": notes,
         "zipFile": zip_name,
         "categories": categories,
     }

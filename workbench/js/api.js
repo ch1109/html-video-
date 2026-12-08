@@ -49,6 +49,10 @@ export const api = {
     method: "POST",
     body: JSON.stringify(payload),
   }),
+  setCover: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/cover`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
   deliverProject: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/deliver`, {
     method: "POST",
     body: JSON.stringify(payload),

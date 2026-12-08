@@ -17,7 +17,7 @@ let loopOn = false;
 const LOOP_HALF = 1.5;
 const FB_ORDER = { reopened: 0, open: 0, fixed: 1, in_progress: 2, verified: 3, ignored: 4 };
 
-/** 审片快捷键：空格 播放/暂停，←/→ 逐帧，Shift+←/→ ±1 秒，M 在此帧记批注。 */
+/** 审片快捷键：空格 播放/暂停，←/→ 逐帧，Shift+←/→ ±1 秒，M 在此帧记批注，C 把当前帧设为封面。 */
 function onReviewKey(e) {
   if (!location.hash.startsWith("#review")) return;
   const t = e.target;
@@ -25,6 +25,7 @@ function onReviewKey(e) {
   const click = (sel) => { const el = document.querySelector(sel); if (el) { e.preventDefault(); el.click(); } };
   if (e.code === "Space") click("#rv-btn-play");
   else if (e.key === "m" || e.key === "M") click("#rv-btn-mark");
+  else if (e.key === "c" || e.key === "C") click("#rv-btn-cover");
   else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     if (!e.shiftKey) click(e.key === "ArrowLeft" ? "#rv-step-back" : "#rv-step-fwd");
     else {
@@ -336,6 +337,66 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       }
     }
     syncTimecodeUI(t);
+  }
+
+  /** 当前正在看的那一版：单片取所选版本；对照取右侧（新版），右侧不是本项目成片时返回 null。 */
+  function viewedExport() {
+    const list = detail.exports || [];
+    if (stageMode === "single") return list[selectedExportIdx] || null;
+    if (stageMode === "compare") return list.find((e) => e.url === compareRightUrl) || null;
+    return null;
+  }
+
+  let coverBusy = false;
+  async function setCoverAtCurrent() {
+    if (coverBusy) return;
+    const exp = viewedExport();
+    if (!exp) {
+      ctx.toast(stageMode === "compare" ? "右侧不是本项目的成片，无法设为封面" : "请先切到「成片播放」再设封面", true);
+      return;
+    }
+    const vid = getActiveVideoEl();
+    vid?.pause();
+    getCompareVideos().forEach((v) => v.pause());
+    const frame = Math.max(0, Math.round((vid ? vid.currentTime : currentSec) * fps));
+    coverBusy = true;
+    try {
+      const out = await api.setCover(pid, { version: exp.version, frame });
+      detail.cover = out.cover;
+      await reloadDetail();
+      ctx.toast(`已把 ${exp.version} 第 ${frame} 帧设为封面`);
+      refreshSidePanel();
+    } catch (err) {
+      ctx.toast(err.message || "设置封面失败", true);
+    } finally {
+      coverBusy = false;
+    }
+  }
+
+  /** 质检跳帧：切回单片、选中质检对应的版本，定位到该帧（取帧内 1/4 处，避免落在边界显示成上一帧）。 */
+  function jumpToFrame(frame) {
+    const list = detail.exports || [];
+    const idx = list.findIndex((e) => e.version === detail.qc?.version);
+    let changed = false;
+    if (idx >= 0 && idx !== selectedExportIdx) {
+      selectedExportIdx = idx;
+      changed = true;
+    }
+    if (stageMode !== "single") {
+      stageMode = "single";
+      changed = true;
+    }
+    if (changed) {
+      refreshStage();
+      refreshHeaderActions();
+    }
+    const v = container.querySelector("#rv-video-main");
+    v?.pause();
+    const sec = (Number(frame) + 0.25) / fps;
+    const exact = Number(frame) / fps;
+    const go = () => { seekBoth(sec); syncTimecodeUI(exact); };
+    if (v && v.readyState < 1) v.addEventListener("loadedmetadata", go, { once: true });
+    go();
   }
 
   function lastNote(it, pred) {
@@ -673,19 +734,32 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const checks = detail.checks || [];
       const reports = detail.reviewReports || [];
       const rs = detail.runSummary || {};
-      return `
-        <div class="panel panel-tight">
-          <div class="section-head">
-            <h3 class="section-title">程序门禁与质量检查</h3>
-            <button class="btn btn-xs" id="rv-rerun-check">重新检查</button>
+      const q = detail.qc;
+      const pending = q ? q.items.filter((it) => it.state === "fail" || it.state === "needs-review") : [];
+      const passed = q ? q.items.filter((it) => it.state === "pass") : [];
+      const untested = q ? q.items.filter((it) => it.state === "not-tested" || it.state === "not-applicable") : [];
+      const jumpBtns = (it) => (it.jumps || []).slice(0, 8).map((j) => {
+        const sec = Number(j.frame) / fps;
+        return `<button type="button" class="btn btn-xs qc-jump" data-qc-jump="${Number(j.frame)}" title="第 ${Number(j.frame)} 帧${j.endFrame != null ? `–${Number(j.endFrame)}` : ""}">跳到 ${fmtTimecode(sec, fps)}</button>`;
+      }).join("");
+      const qcRow = (it) => `
+        <div class="qc-item qc-item--${escapeHtml(it.state)}">
+          <div class="qc-item-head">
+            <span class="status-dot ${dotCls(it.state)}"></span>
+            <strong>${escapeHtml(it.title)}</strong>
+            <span class="qc-item-src">${escapeHtml(it.reportLabel)} · ${escapeHtml(it.stateLabel)}</span>
           </div>
-          ${rs.runCount || rs.cacheEntries ? `
-            <div class="report-box" style="margin-top:0;margin-bottom:12px">
-              <div class="mono" style="font-size:11px;color:#52525B">
-                执行记录 ${rs.runCount || 0} 次 · 累计耗时 ${rs.totalDurationMs || 0} ms · 缓存 ${rs.cacheValidEntries || 0}/${rs.cacheEntries || 0}
-              </div>
-            </div>` : ""}
-          ${checks.map((c) => `
+          ${it.text ? `<div class="qc-item-text">${escapeHtml(it.text)}</div>` : ""}
+          ${it.meaning ? `<div class="qc-item-meaning">${escapeHtml(it.meaning)}</div>` : ""}
+          ${it.hint ? `<div class="qc-item-hint">${escapeHtml(it.hint)}</div>` : ""}
+          ${(it.jumps || []).length ? `<div class="qc-jumps">${jumpBtns(it)}</div>` : ""}
+        </div>`;
+      const smallRow = (it) => `
+        <div class="check-row">
+          <span>${escapeHtml(it.title)} <span class="qc-item-src">${escapeHtml(it.reportLabel)}</span></span>
+          <span class="check-row-val"><span title="${escapeHtml(it.detail || "")}">${escapeHtml(it.text || it.stateLabel)}</span><span class="status-dot ${dotCls(it.state)}"></span></span>
+        </div>`;
+      const rawReports = checks.map((c) => `
             <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(24,24,27,0.08)">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                 <strong class="mono" style="font-size:12px">${escapeHtml(c.file)}</strong>
@@ -705,8 +779,41 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                   </div>`;
               }).join("")}
               ${(c.issues && c.issues.length) ? `<div style="margin-top:6px;font-size:11px;color:#B45309">告警/问题 ${c.issues.length} 项（首条：${escapeHtml(c.issues[0].message || c.issues[0].code)}）</div>` : ""}
+            </div>`).join("");
+      return `
+        <div class="panel panel-tight">
+          <div class="section-head">
+            <h3 class="section-title">质检结论</h3>
+            <button class="btn btn-xs" id="rv-rerun-check">重新检查</button>
+          </div>
+          ${q ? `
+            <div class="qc-verdict qc-verdict--${escapeHtml(q.verdict)}" role="status">
+              <div class="qc-verdict-headline">${escapeHtml(q.headline)}</div>
+              <div class="qc-verdict-sub">成片 ${escapeHtml(q.version || "—")}${q.frames ? ` · ${q.frames} 帧` : ""}</div>
             </div>
-          `).join("") || `<div class="empty-state" style="padding:18px">暂无 checks/*.json 报告。</div>`}
+            ${[...(q.stale || []), ...(q.missing || [])].map((s) => `<div class="qc-blocker">${escapeHtml(s.text)}</div>`).join("")}
+            ${pending.map(qcRow).join("")}
+            ${passed.length ? `
+              <details class="qc-fold">
+                <summary>其余 ${passed.length} 项通过</summary>
+                ${passed.map(smallRow).join("")}
+              </details>` : ""}
+            ${untested.length ? `
+              <details class="qc-fold">
+                <summary>${untested.length} 项未测或不适用（不等于通过）</summary>
+                ${untested.map(smallRow).join("")}
+              </details>` : ""}
+          ` : `<div class="empty-state" style="padding:18px">该项目没有 project.json，无法汇总质检结论。</div>`}
+
+          ${rs.runCount || rs.cacheEntries ? `
+            <div class="mono" style="font-size:11px;color:#71717A;margin-top:10px">
+              执行记录 ${rs.runCount || 0} 次 · 累计耗时 ${rs.totalDurationMs || 0} ms · 缓存 ${rs.cacheValidEntries || 0}/${rs.cacheEntries || 0}
+            </div>` : ""}
+          ${checks.length ? `
+            <details class="qc-fold">
+              <summary>原始数据（${checks.length} 份报告）</summary>
+              ${rawReports}
+            </details>` : `<div class="empty-state" style="padding:18px">暂无 checks/*.json 报告。</div>`}
 
           ${reports.length ? `
             <div style="margin-top:10px">
@@ -730,6 +837,27 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         if (b >= 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(2)} MB`;
         return `${Math.max(1, Math.round(b / 1024))} KB`;
       };
+      const cv = detail.cover;
+      const exps = detail.exports || [];
+      const deliverVer = (isApproved && detail.project?.approval?.version) || exps[exps.length - 1]?.version || null;
+      const coverPanel = `
+          <div class="panel panel-tight">
+            <div class="section-head" style="margin-bottom:8px">
+              <h3 class="section-title">封面</h3>
+              ${cv && deliverVer ? `<span class="status-pill"><span class="status-dot ${cv.version === deliverVer ? "dot-pass" : "dot-warn"}"></span>${cv.version === deliverVer ? "随交付包导出" : "版本不一致"}</span>` : ""}
+            </div>
+            ${cv ? `
+              <div class="cover-card">
+                ${cv.url ? `<img class="cover-thumb" src="${escapeHtml(cv.url)}" alt="封面：${escapeHtml(cv.version)} 第 ${Number(cv.frame)} 帧">` : ""}
+                <div class="cover-meta">
+                  <div class="mono">${escapeHtml(cv.version)} · 第 ${Number(cv.frame)} 帧（${fmtTimecode(Number(cv.frame) / fps, fps)}）</div>
+                  <div>${Number(cv.width) || "?"}×${Number(cv.height) || "?"} 原尺寸 PNG</div>
+                  <div style="color:#71717A">${escapeHtml(String(cv.setAt || "").replace("T", " "))}</div>
+                  ${deliverVer && cv.version !== deliverVer ? `<div class="qc-item-hint">封面来自 ${escapeHtml(cv.version)}，交付的是 ${escapeHtml(deliverVer)}，交付包不会放入；请对 ${escapeHtml(deliverVer)} 重新设置。</div>` : ""}
+                </div>
+              </div>` : `<p class="cover-empty">还没有设置封面。不设时平台会用首帧或自动选帧。</p>`}
+            <p class="cover-help">${cv ? "更换" : "设置"}：在播放器里定位到想要的画面，点「设为封面」或按 C。</p>
+          </div>`;
       return `
         <div style="display:flex;flex-direction:column;gap:12px">
           <div class="panel panel-tight">
@@ -745,10 +873,11 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                 <button class="btn btn-primary btn-sm" id="rv-deliver-official" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "生成正式交付包 (ZIP)"}</button>
               ` : `
                 <button class="btn btn-sm" id="rv-deliver-draft" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "导出草案交付包 (ZIP)"}</button>
-                <span style="font-size:11px;color:#B45309;align-self:center">请先点击顶部「确认批准为定稿」后再导正式版</span>
+                <span style="font-size:11px;color:#B45309;align-self:center">请先点击顶部「批准为正式成片」后再导正式版</span>
               `}
             </div>
           </div>
+          ${coverPanel}
 
           <div class="panel panel-tight">
             <div class="section-head" style="margin-bottom:8px">
@@ -995,38 +1124,82 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     `;
     host.querySelector("#rv-goto-sb")?.addEventListener("click", () => ctx.navigate("storyboard", pid));
     host.querySelector("#rv-btn-approve")?.addEventListener("click", () => {
+      const q = detail.qc || { verdict: "blocked", headline: "缺少质检结论", items: [], stale: [], missing: [] };
+      const exps = detail.exports || [];
+      const target = exps.find((e) => e.version === q.version) || exps[exps.length - 1] || null;
+      const viewing = viewedExport();
+      const reviewItems = (q.items || []).filter((it) => it.state === "needs-review");
+      const blockers = [...(q.stale || []), ...(q.missing || []),
+        ...(q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: `${it.title}：${it.text || it.stateLabel}` }))];
       const unverified = (detail.feedback || []).filter((it) => ["open", "reopened", "fixed", "in_progress"].includes(it.status));
-      const warnText = unverified.length
-        ? `<div class="error-banner" style="margin-bottom:10px">仍有 <strong>${unverified.length}</strong> 条批注尚未确认「已修好」（open/reopened/fixed），请确认是否仍要签收批准。</div>`
-        : `<div style="font-size:13px;color:#52525B;margin-bottom:10px">所有批注已处理完成，批准后项目状态将推进为 <code>approved</code>。</div>`;
+      const durSec = q.frames ? q.frames / fps : null;
+      const fmtTime = (d) => d.toLocaleString("zh-CN", { hour12: false });
+      const whenText = target?.renderedAt
+        ? `渲染于 ${fmtTime(new Date(target.renderedAt))}`
+        : (target?.mtime ? `文件修改于 ${fmtTime(new Date(target.mtime * 1000))}` : "渲染时间未知");
+      const canSubmit = target && !blockers.length;
+      const whyDisabled = !target ? "项目还没有导出成片，无法批准。"
+        : (blockers.length ? "有阻断项，处理后才能批准。" : (reviewItems.length ? "勾选「以上各项我已看过」后才能批准。" : ""));
       ctx.openModal("批准成片为正式交付版本", `
         <form id="rv-approve-form" style="display:flex;flex-direction:column;gap:12px">
-          ${warnText}
+          <div class="approve-target">
+            <div class="approve-target-ver mono">${escapeHtml(target?.version || "—")}</div>
+            <div class="approve-target-meta">
+              ${durSec ? `时长 ${fmtTimecode(durSec, fps)}` : "时长未知"} · ${escapeHtml(whenText)}
+              <div>质检：${escapeHtml(q.headline)}</div>
+            </div>
+          </div>
+          ${viewing && target && viewing.version !== target.version
+            ? `<div class="qc-item-hint">你当前播放的是 ${escapeHtml(viewing.version)}，批准的对象是最新版 ${escapeHtml(target.version)}。</div>` : ""}
+          ${blockers.length ? `
+            <div class="error-banner">
+              <strong>有 ${blockers.length} 项阻断，处理后才能批准：</strong>
+              <ul class="approve-list">${blockers.map((b) => `<li>${escapeHtml(b.text)}</li>`).join("")}</ul>
+            </div>` : ""}
+          ${!blockers.length && reviewItems.length ? `
+            <div class="approve-review">
+              <div style="font-weight:600;margin-bottom:4px">这一版有 ${reviewItems.length} 处需复核：</div>
+              <ul class="approve-list">${reviewItems.map((it) => `<li><strong>${escapeHtml(it.title)}</strong>：${escapeHtml(it.text || "")}</li>`).join("")}</ul>
+              <label class="approve-ack"><input type="checkbox" id="rv-ap-ack"> 以上各项我已看过</label>
+            </div>` : ""}
+          ${unverified.length
+            ? `<div class="qc-item-hint">还有 ${unverified.length} 条批注没有确认「已修好」，批准不会阻止，但请确认它们不影响交付。</div>` : ""}
           <div class="field">
-            <label class="field-label">批准人</label>
-            <input class="input" name="approvedBy" value="user" required>
+            <label class="field-label" for="rv-ap-by">批准人</label>
+            <input class="input" id="rv-ap-by" name="approvedBy" value="user" required>
           </div>
           <div class="field">
-            <label class="field-label">签收说明（可选）</label>
-            <input class="input" name="note" placeholder="例如：已复核视听效果，同意作为正式成片交付">
+            <label class="field-label" for="rv-ap-note">签收说明（可选）</label>
+            <input class="input" id="rv-ap-note" name="note" placeholder="例如：已复核视听效果，同意作为正式成片交付">
           </div>
-          <div style="display:flex;justify-content:flex-end;gap:8px">
+          <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px">
+            <span id="rv-ap-why" class="approve-why" aria-live="polite">${escapeHtml(whyDisabled)}</span>
             <button type="button" class="btn btn-ghost" id="rv-ap-cancel">取消</button>
-            <button type="submit" class="btn btn-primary">确认批准 (approved)</button>
+            <button type="submit" class="btn btn-primary" id="rv-ap-submit" aria-describedby="rv-ap-why" ${canSubmit && !reviewItems.length ? "" : "disabled"}>批准 ${escapeHtml(target?.version || "")}</button>
           </div>
         </form>
       `);
+      const submitBtn = document.getElementById("rv-ap-submit");
+      document.getElementById("rv-ap-ack")?.addEventListener("change", (e) => {
+        if (submitBtn) submitBtn.disabled = !(canSubmit && e.currentTarget.checked);
+        const why = document.getElementById("rv-ap-why");
+        if (why && canSubmit) why.textContent = e.currentTarget.checked ? "" : whyDisabled;
+      });
       document.getElementById("rv-ap-cancel")?.addEventListener("click", () => ctx.closeModal());
       document.getElementById("rv-approve-form")?.addEventListener("submit", async (ev) => {
         ev.preventDefault();
+        if (submitBtn?.disabled) return;
         const fd = new FormData(ev.currentTarget);
+        const acked = document.getElementById("rv-ap-ack")?.checked;
         try {
           const out = await api.approveProject(pid, {
             approvedBy: String(fd.get("approvedBy") || "user").trim(),
             note: String(fd.get("note") || "").trim(),
+            version: target.version,
+            acknowledged: acked ? (q.needsReview || []) : [],
           });
           ctx.closeModal();
-          ctx.toast(`项目 ${pid} 已签收批准 (approved)`);
+          ctx.toast(`已批准 ${target.version}`);
           if (out.detail) detail = out.detail;
           else detail.project = out.project;
           refreshHeaderActions();
@@ -1131,6 +1304,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             ` : ""}
             <button class="btn btn-dark btn-xs ${showSafeZones ? "btn-crimson" : ""}" id="rv-btn-safezone">安全区</button>
             ${[0.5, 1.0, 1.5].map((r) => `<button class="btn btn-dark btn-xs mono ${playbackRate === r ? "btn-crimson" : ""}" data-rate="${r}">${r}x</button>`).join("")}
+            <button class="btn btn-dark btn-xs" id="rv-btn-cover" title="把当前帧设为封面（快捷键 C）" aria-keyshortcuts="C">设为封面</button>
             <button class="btn btn-crimson btn-xs" id="rv-btn-mark">+ 在此帧记批注</button>
           </div>
         </div>
@@ -1194,6 +1368,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       if (!m || !m.duration) return;
       seekBoth((Number(e.target.value) / 1000) * m.duration);
     });
+    host.querySelector("#rv-btn-cover")?.addEventListener("click", () => setCoverAtCurrent());
     host.querySelector("#rv-btn-mark")?.addEventListener("click", () => {
       if (rightTab !== "feedback") {
         rightTab = "feedback";
@@ -1239,7 +1414,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     side.innerHTML = `
       <div class="segmented" id="rv-side-tabs" style="width:100%">
         <button data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}" style="flex:1">批注 (${(detail.feedback || []).length})</button>
-        <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检 (${(detail.checks || []).length + (detail.reviewReports || []).length})</button>
+        <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检${detail.qc ? ` <span class="status-dot ${{ pass: "dot-pass", review: "dot-warn", blocked: "dot-fail" }[detail.qc.verdict] || ""}" aria-hidden="true"></span>${detail.qc.verdict === "review" ? (detail.qc.needsReview || []).length : ""}<span class="sr-only">${escapeHtml(detail.qc.headline)}</span>` : ""}</button>
         <button data-tab="delivery" class="${rightTab === "delivery" ? "active" : ""}" style="flex:1">交付与分诊 (${(detail.deliverables || []).length})</button>
         <button data-tab="info" class="${rightTab === "info" ? "active" : ""}" style="flex:1">脚本与规范</button>
       </div>
@@ -1387,6 +1562,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       }
     });
     side.querySelector("#rv-rerun-check")?.addEventListener("click", () => ctx.jobs.trigger("check", pid));
+    side.querySelectorAll("[data-qc-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToFrame(Number(btn.dataset.qcJump)));
+    });
     side.querySelector("#rv-open-static")?.addEventListener("click", () => ctx.jobs.trigger("export_static_review", pid));
     side.querySelector("#rv-triage-refresh")?.addEventListener("click", () => loadTriage(true));
     const triggerDeliver = async (allowDraft) => {

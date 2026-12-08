@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -73,6 +74,7 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
             e.setdefault("supersededReason", f"被 {ver} 取代")
     exports.append({"version": ver, "path": out_rel, "sha256": file_sha256(p / out_rel),
                     "compositionFingerprint": fp,
+                    "renderedAt": datetime.now().isoformat(timespec="seconds"),
                     "render": render_meta,
                     **({"changes": changes} if changes else {}),
                     "reviewStatus": "candidate-unreviewed"})

@@ -123,7 +123,7 @@ function startWorkbench(root, wrapper) {
         ...process.env,
         WORKBENCH_CLAUDE_BIN: wrapper,
         FAKE_CLAUDE_COPY_EXPORT: "1",
-        FAKE_CLAUDE_OUTPUT_CHECK: "pass",
+        FAKE_CLAUDE_OUTPUT_CHECK: "needs-review",
         FAKE_CLAUDE_ADVANCE_AWAITING: "1",
       },
       stdio: ["ignore", "pipe", "pipe"],
@@ -245,16 +245,51 @@ async function run() {
     assert.equal(leftMuted.a, false);
     assert.equal(leftMuted.b, true);
 
-    // 确认已修好 + 批准项目
+    // 确认已修好
     await page.click('#rv-compare-bar-host [data-fb-set="FB-001"][data-to="verified"]');
+
+    // W3b：质检结论 → 跳帧（从对照切回单片并定位）→ 按 C 设封面 → 勾选知情后批准
+    // 侧栏会因批注状态更新而重绘，用页面内点击避免拿到已脱离文档的旧节点
+    const domClick = (sel) => page.waitForFunction((q) => {
+      const el = document.querySelector(q);
+      if (!el) return false;
+      el.click();
+      return true;
+    }, {}, sel);
+    await domClick('#rv-side-tabs [data-tab="checks"]');
+    await page.waitForSelector(".qc-verdict-headline");
+    const headline = await page.$eval(".qc-verdict-headline", (el) => el.textContent.trim());
+    assert.equal(headline, "需要你看 2 处");
+    const qcText = await page.$eval("#rv-side-host", (el) => el.innerText);
+    assert.ok(qcText.includes("首帧") && qcText.includes("空帧") && !qcText.includes('"startFrame"'), "质检页应显示中文解释而非原始 JSON");
+    await domClick('[data-qc-jump="0"]');
+    await page.waitForSelector("#rv-video-main");
+    await page.waitForFunction(() => (document.querySelector("#rv-tc-readout")?.textContent || "").includes("F0000"));
+    const verSel = await page.$eval("#rv-ver-select", (el) => el.options[el.selectedIndex].textContent);
+    assert.ok(verSel.startsWith("v002"), `跳帧应定位到质检对应的版本，实际：${verSel}`);
+    await page.click("#rv-step-fwd");
+    await page.click("#rv-step-fwd");
+    await page.keyboard.press("c");
+    const coverJson = path.join(sbx.revProj, "review/cover.json");
+    for (let i = 0; i < 50 && !fs.existsSync(coverJson); i += 1) await new Promise((r) => setTimeout(r, 100));
+    const cover = JSON.parse(fs.readFileSync(coverJson, "utf-8")).current;
+    assert.equal(cover.version, "v002");
+    assert.ok(cover.frame >= 1 && cover.frame <= 3, `封面帧应为当前帧附近，实际：${cover.frame}`);
+
     await page.waitForSelector("#rv-btn-approve");
     await page.click("#rv-btn-approve");
     await page.waitForSelector("#rv-approve-form");
-    await page.click('#rv-approve-form button[type="submit"]');
+    const apDisabled = await page.$eval("#rv-ap-submit", (el) => el.disabled);
+    assert.equal(apDisabled, true, "有需复核项时未勾选「已看过」不能提交");
+    await page.click("#rv-ap-ack");
+    await page.click("#rv-ap-submit");
     await page.waitForFunction(() => document.body.innerText.includes("已批准"));
 
     const finalProj = JSON.parse(fs.readFileSync(path.join(sbx.projDir || sbx.revProj, "project.json"), "utf-8"));
     assert.equal(finalProj.status, "approved");
+    assert.equal(finalProj.approval.version, "v002");
+    assert.equal(finalProj.approval.sha256, finalProj.exports[1].sha256);
+    assert.deepEqual(finalProj.approval.acknowledged, ["output.json:first-frame", "output.json:blank-run"]);
 
     // 4. W3 审片右侧「交付与分诊」Tab：生成正式交付包 + ZIP 下载校验 + 6 类归因分布
     await page.click('#rv-side-tabs [data-tab="delivery"]');
@@ -265,6 +300,11 @@ async function run() {
     const zipHref = await page.evaluate(() => document.querySelector('a[download$="-delivery.zip"]')?.getAttribute("href") || "");
     assert.ok(zipHref.startsWith("/files/projects/PROJECT-E2E-REV/deliverables/"), `期望 ZIP 下载链接，实际：${zipHref}`);
     const zipOk = await page.evaluate(async (href) => (await fetch(href)).status === 200, zipHref);
+    const bundleDir = path.join(sbx.root, path.dirname(zipHref.replace(/^\/files\//, "")));
+    assert.ok(fs.existsSync(path.join(bundleDir, "01-video/cover.png")), "交付包应包含同版本封面 cover.png");
+    assert.ok(fs.readFileSync(path.join(bundleDir, "DELIVERY.md"), "utf-8").includes("## 质检结论"));
+    const coverPanel = await page.$eval("#rv-side-host", (el) => el.innerText);
+    assert.ok(coverPanel.includes("随交付包导出"), "交付页应显示封面缩略图与状态");
     assert.equal(zipOk, true, "ZIP 归档接口应当可正常下载 (200)");
     const triageHasLocal = await page.evaluate(() => (document.getElementById("rv-triage-panel")?.innerText || "").includes("local-project"));
     assert.equal(triageHasLocal, true, "六类归因分诊面板应显示归因统计");
