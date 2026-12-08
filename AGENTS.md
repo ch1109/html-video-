@@ -4,7 +4,7 @@
 
 ## 启动
 
-1. 读取对应 `system/workflows/` 与项目状态、必要索引；先确认用户意图、参考、用途、素材、画幅及明确授权边界。新参考可以直接建立项目候选，不要求预先有 L5。匹配 `system/standards/style-genome.md` 与 `creative-profiles.md`。
+1. 先取开工上下文包：`.venv/bin/python tools/brief.py --query "<任务描述>" [--project <ID>]`（或操作 `studio.brief`），一次拿到用户审美红线、风格、素材、引擎与工具、配方参数，再按其中路径展开原文。然后读取对应 `system/workflows/` 与项目状态、必要索引；先确认用户意图、参考、用途、素材、画幅及明确授权边界。新参考可以直接建立项目候选，不要求预先有 L5。匹配 `system/standards/style-genome.md` 与 `creative-profiles.md`。
 2. 区分 `study` 学习校准、`faithful` 忠实迁移、`evolve` 创造性演进（默认）。普通生产只读已批准风格、配方、历史项目及共享经验；候选独立记录。按需读取知识而不是无关全文；重要审美问题可充分研究。
 3. 以项目所需主节拍（口播/音乐/动作/事件/视觉/无声）组织时间，整数帧为统一坐标；只在适用时生成字幕、配音、音频对齐。基于新内容设计全片叙事及视觉世界，继承有效基因而非照搬结构。
 

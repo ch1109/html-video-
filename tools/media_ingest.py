@@ -41,6 +41,19 @@ SEMANTIC_SYNONYMS: dict[str, tuple[str, ...]] = {
     "波形": ("waveform", "wave", "oscilloscope", "signal"),
     "游标": ("vernier", "caliper", "scale", "ruler"),
     "音效": ("sfx", "audio", "hit", "whip", "reveal", "draw"),
+    # S11-T1：常用叙事概念（中文任务描述 ↔ 配方/素材英文标签），上下文包与素材检索共用
+    "对比": ("comparison", "balance", "versus", "contrast", "scale"),
+    "数据": ("number", "metrics", "data", "telemetry"),
+    "数字": ("number", "metrics"),
+    "流程": ("steps", "workflow", "checklist", "process"),
+    "步骤": ("steps", "workflow", "checklist"),
+    "证据": ("evidence", "dossier", "document"),
+    "条款": ("evidence", "dossier", "clause"),
+    "人物": ("person", "identity", "role"),
+    "关键词": ("keyword", "label", "callout"),
+    "关系": ("graph", "anchor", "network"),
+    "横屏": ("16x9", "16:9", "cross-aspect"),
+    "竖屏": ("9:16", "cross-aspect"),
 }
 
 

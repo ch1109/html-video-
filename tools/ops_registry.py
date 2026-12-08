@@ -27,6 +27,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools import workbench_api as api  # noqa: E402
+from tools import brief as brief_tool  # noqa: E402
 from tools import workbench_feedback as fb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -161,6 +162,12 @@ def _public_job(job: dict[str, Any]) -> dict[str, Any]:
 # ---------------------------------------------------------------- 各操作实现（薄封装）
 def h_overview(ctx, a): return api.get_overview(ctx.root, ctx.jobs())
 def h_toolbox(ctx, a): return api.get_toolbox(ctx.root)
+
+
+def h_brief(ctx, a):
+    pid = _project(ctx, a)[0] if a.get("projectId") else None
+    return brief_tool.build(ctx.root, query=a.get("query"), project_id=pid,
+                            max_chars=int(a.get("maxChars") or brief_tool.DEFAULT_MAX_CHARS))
 def h_engines(ctx, a): return api.list_engines()
 def h_benchmark(ctx, a): return api.benchmark_s4.collect_benchmark(ctx.root)
 def h_inbox(ctx, a): return api.inbox_api(ctx.root)
@@ -484,6 +491,11 @@ _JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = 
 def _build() -> dict[str, Op]:
     ops: list[Op] = [
         # 总览与维护
+        Op("studio.brief", "开工上下文包：用户审美红线、风格、素材、引擎与工具、阅读索引、范例、配方的摘要（附原文路径）；"
+           "接到视频任务先调它，query 写任务描述可把相关条目排前，projectId 附项目现状",
+           _obj({"query": {"type": "string", "maxLength": 2000}, "projectId": S_PID,
+                 "maxChars": {"type": "integer", "minimum": 2000, "maximum": 30000}}),
+           "read", h_brief, cli="brief.py"),
         Op("studio.overview", "工作台总览（项目数、待办、近期任务）", NONE, "read", h_overview, rest=(("GET", "/api/overview"),)),
         Op("studio.engines", "可用渲染引擎及其能力", NONE, "read", h_engines, rest=(("GET", "/api/engines"),)),
         Op("studio.benchmark", "S4 效率基准汇总", NONE, "read", h_benchmark, rest=(("GET", "/api/benchmark"),)),

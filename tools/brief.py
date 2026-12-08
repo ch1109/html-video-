@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""开工上下文包（S11-T1）：一次调用拿到做视频任务需要的上下文摘要。
+
+全部从仓库现有文件即时生成，不维护手写副本；每节附原文路径，需要细节时再展开读。
+用法：
+    .venv/bin/python tools/brief.py [--query "任务描述"] [--project PROJECT-ID] [--max-chars 8000]
+    .venv/bin/python tools/ops.py call studio.brief --json '{"query": "…"}'
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools import media_ingest, workbench_feedback as fb  # noqa: E402
+
+DEFAULT_MAX_CHARS = 8000
+_SPLIT = re.compile(r"[\s,，。；;、:：!！?？/|()（）「」“”\"'《》]+")
+
+
+def _read_json(p: Path) -> Any:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _clip(text: str, n: int) -> str:
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def query_terms(query: str | None) -> list[str]:
+    """任务描述 → 关键词（含离线同义词扩展，与素材检索共用一套词典）。"""
+    if not query:
+        return []
+    words = [w.lower() for w in _SPLIT.split(query) if len(w) >= 2]
+    return list(dict.fromkeys(words + media_ingest._expand_semantic_terms(words)))
+
+
+def _hits(terms: list[str], *texts: Any) -> int:
+    hay = " ".join(str(t).lower() for t in texts if t)
+    return sum(1 for t in terms if t in hay)
+
+
+# ---------------------------------------------------------------- 各节
+
+def sec_taste(root: Path, terms: list[str]) -> list[str]:
+    """用户审美红线：已批准反模式 + 用户原话 + 跨项目的全局审美 / 风格批注。"""
+    out = ["## 用户审美红线与偏好", "来源：`quality/LESSONS.md`、各项目 `projects/<ID>/review/feedback.json`（归因 global-aesthetic / style-spec）"]
+    text = (root / "quality" / "LESSONS.md").read_text(encoding="utf-8") if (root / "quality" / "LESSONS.md").is_file() else ""
+    for m in re.finditer(r"^\| (AP-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", text, re.M):
+        out.append(f"- {m.group(1)} {m.group(2).strip()}：{_clip(m.group(4), 44)}")
+    for m in re.finditer(r"^- \*\*用户反馈\*\*：(.+)$", text, re.M):
+        out.append(f"- 用户原话：{_clip(m.group(1), 80)}")
+    rows = []
+    pdir = root / "projects"
+    for proj in sorted(pdir.iterdir()) if pdir.is_dir() else []:
+        if not proj.is_dir() or proj.name.startswith("ZZ-"):
+            continue
+        for it in fb.load(proj):
+            if it.get("attribution") in ("global-aesthetic", "style-spec") and it.get("status") != "ignored":
+                rows.append((str(it.get("createdAt") or ""), proj.name, it))
+    for _, pid, it in sorted(rows, reverse=True)[:8]:
+        out.append(f"- 批注 {pid}/{it.get('id')}［{it.get('attribution')}·{it.get('status')}］：{_clip(it.get('comment'), 70)}")
+    return out
+
+
+def sec_styles(root: Path, terms: list[str]) -> list[str]:
+    idx = _read_json(root / "system" / "registry" / "index.json") or {}
+    out = ["## 风格", "来源：`system/registry/index.json` 与各版本 `design.md`。approved = L5 可直接用；candidate 须标注为候选，不得当作已批准风格交付"]
+    styles = idx.get("styles") or []
+    styles = sorted(styles, key=lambda s: (s.get("status") != "approved", s.get("ref", "")))
+    for s in styles:
+        design = root / str(s.get("path")) / "design.md"
+        title, ident = s.get("ref"), ""
+        if design.is_file():
+            lines = design.read_text(encoding="utf-8").splitlines()
+            title = next((ln.lstrip("# ").strip() for ln in lines if ln.startswith("# ")), title)
+            if s.get("status") == "approved":  # 候选只列一行，避免与正式版重复占篇幅
+                bullets = [ln for ln in lines if ln.startswith("- **")][:3]
+                ident = "；".join(_clip(re.sub(r"\*\*", "", b[2:]), 56) for b in bullets)
+        out.append(f"- `{s.get('path')}` {s.get('ref')}［{s.get('status')}］{_clip(title, 40)}" + (f"：{ident}" if ident else ""))
+    return out
+
+
+def _param_summary(schema: dict[str, Any]) -> str:
+    props, req = schema.get("properties") or {}, set(schema.get("required") or [])
+    parts = []
+    for k, v in props.items():
+        t = v.get("type", "?")
+        if "enum" in v:
+            t = "|".join(map(str, v["enum"]))[:30]
+        elif t == "string" and v.get("maxLength"):
+            t = f"str≤{v['maxLength']}"
+        elif t == "number" and "minimum" in v:
+            t = f"{v['minimum']}~{v.get('maximum')}"
+        parts.append(f"{k}{'' if k in req else '?'}:{t}")
+    return ", ".join(parts)
+
+
+def sec_recipes(root: Path, terms: list[str]) -> list[str]:
+    idx = _read_json(root / "system" / "registry" / "index.json") or {}
+    out = ["## 场景配方（scenes/）", "来源：各 `scenes/<ID>/manifest.json`；参数后缀 ? 表示可选。契约见 `system/standards/recipe-contract.md`"]
+    rows = []
+    for r in idx.get("recipes") or []:
+        mf = _read_json(root / str(r.get("path")) / "manifest.json") or {}
+        score = _hits(terms, r.get("ref"), " ".join(r.get("semanticTags") or []))
+        rows.append((-score, r.get("ref", ""), r, mf))
+    for _, _, r, mf in sorted(rows):
+        dur = mf.get("durationFrames") or {}
+        out.append(
+            f"- `{r.get('path')}`［{r.get('status')}·{r.get('motionLevel')}］"
+            f"{','.join((r.get('semanticTags') or [])[:4])}｜{','.join(s.split('@')[0] + '@' + s.split('@')[1] for s in mf.get('compatibleStyles') or [] if '@' in s)}"
+            f"｜{','.join(mf.get('aspectRatios') or [])}｜{dur.get('min')}–{dur.get('max')}帧"
+            f"｜{_param_summary(mf.get('paramsSchema') or {})}"
+        )
+    return out
+
+
+def sec_examples(root: Path, terms: list[str]) -> list[str]:
+    data = _read_json(root / "golden-examples" / "index.json") or {}
+    out = ["## 优秀范例", "来源：`golden-examples/index.json`。approved 为用户批准的标杆；validated 只作历史参考"]
+    rows = sorted(data.get("examples") or [], key=lambda e: (-_hits(terms, e.get("semanticTags"), e.get("displayMode")), e.get("id", "")))
+    for e in [e for e in rows if e.get("status") == "approved"]:
+        prev = e.get("previewRef")
+        prev_s = f" 预览 `{prev}`" if prev and (root / prev).exists() else ""
+        out.append(f"- {e.get('id')} {e.get('styleRef')} · {e.get('displayMode')}：{_clip(e.get('visualReason'), 70)}{prev_s}")
+    rest = [f"{e.get('id')}（{e.get('displayMode')}）" for e in rows if e.get("status") != "approved"]
+    if rest:
+        out.append(f"- 历史参考（validated，未经用户批准）：{'、'.join(rest)}")
+    return out
+
+
+def sec_media(root: Path, terms: list[str]) -> list[str]:
+    cat = root / "media" / "catalog.json"
+    assets = (_read_json(cat) or {}).get("assets") or []
+    out = ["## 素材库", f"来源：`media/catalog.json`（共 {len(assets)} 条）。检索用操作 media.search；新素材先放 `inbox/` 再导入"]
+    if terms:
+        hits = media_ingest.search_local_catalog(cat, keywords=terms, commercial_only=False)
+        out.append(f"- 与任务相关：{len(hits)} 条" + ("" if hits else "（素材库没有匹配项，需要用户补充或另行获取）"))
+        shown = hits
+    else:
+        shown = assets
+    for a in shown[:15]:
+        out.append(f"- {a.get('id')}［{a.get('type')}·{a.get('license')}］`{a.get('path')}` 标签 {','.join(a.get('tags') or [])}")
+    return out
+
+
+def sec_engines(root: Path, terms: list[str]) -> list[str]:
+    from tools import workbench_api as api  # 延迟导入：只在生成本节时加载重依赖
+
+    eng = api.list_engines()
+    out = ["## 引擎与本机工具", "来源：`tools/engines/`、`system/toolbox/`；工具经操作 toolbox.run 在断网沙箱运行"]
+    for e in eng.get("engines") or []:
+        default = "（默认）" if e.get("id") == eng.get("default") else ""
+        out.append(f"- 引擎 {e.get('id')}{default}：{e.get('description')}")
+    tb = api.get_toolbox(root)
+    ready = [f"{r.get('id')}（{r.get('label')}）" for r in tb.get("runners") or [] if r.get("installed")]
+    if ready:
+        out.append(f"- 已就绪工具：{'、'.join(ready)}")
+    return out
+
+
+def sec_reading(root: Path, terms: list[str]) -> list[str]:
+    """按需阅读索引：直接取 DOCUMENTATION 的专项规范导航表。"""
+    doc = root / "system" / "DOCUMENTATION.md"
+    out = ["## 按需展开阅读", "生产主流程 `system/workflows/produce-video.md`；修订 `system/workflows/revise-video.md`"]
+    text = doc.read_text(encoding="utf-8") if doc.is_file() else ""
+    for m in re.finditer(r"^\| `([^`]+)` \| ([^|]+) \| ([^|]+) \|$", text, re.M):
+        if (root / m.group(1)).exists():
+            out.append(f"- `{m.group(1)}`：{m.group(2).strip()}")
+    return out
+
+
+def sec_project(root: Path, project_id: str) -> list[str]:
+    from tools import qc_explain, workbench_api as api
+
+    proj = root / "projects" / project_id
+    out = [f"## 项目现状 {project_id}", f"来源：`projects/{project_id}/project.json`"]
+    pl = api.get_project_pipeline(root, project_id)
+    steps = " → ".join(f"{s.get('label')}[{s.get('state')}]" for s in pl.get("steps") or [])
+    out.append(f"- 状态 {pl.get('status')}｜引擎 {pl.get('engine')}｜{steps}")
+    if (proj / "project.json").is_file():
+        out += [f"- {ln}" for ln in qc_explain.summary_lines(qc_explain.explain(proj))[:6]]
+    pending = [it for it in fb.load(proj) if it.get("status") in fb.PENDING]
+    if pending:
+        out.append(f"- 待处理批注 {len(pending)} 条：" + "；".join(_clip(f"{it['id']} {it.get('comment')}", 40) for it in pending[:5]))
+    return out
+
+
+SECTIONS: list[tuple[str, Callable[[Path, list[str]], list[str]]]] = [
+    ("taste", sec_taste), ("styles", sec_styles), ("media", sec_media), ("engines", sec_engines),
+    ("reading", sec_reading), ("examples", sec_examples), ("recipes", sec_recipes),
+]
+
+
+def build(root: Path = ROOT, *, query: str | None = None, project_id: str | None = None,
+          max_chars: int = DEFAULT_MAX_CHARS) -> dict[str, Any]:
+    terms = query_terms(query)
+    head = ["# 开工上下文包（tools/brief.py 即时生成）",
+            "先看这里，再按每节给出的路径展开原文。规则以 `AGENTS.md` 为准；本包只是摘要。"]
+    if query:
+        head.append(f"任务：{_clip(query, 200)}")
+    blocks: list[tuple[str, list[str]]] = []
+    if project_id:
+        blocks.append(("project", sec_project(root, project_id)))
+    blocks += [(name, fn(root, terms)) for name, fn in SECTIONS]
+
+    budget = max_chars - len("\n".join(head)) - 2 - 120  # 预留「已省略」提示行
+    parts, truncated, omitted = [], [], []
+    for name, lines in blocks:
+        text = "\n".join(lines)
+        if len(text) + 2 > budget:
+            keep, used = [], 0
+            for ln in lines:
+                if used + len(ln) + 1 > budget - 40:
+                    break
+                keep.append(ln)
+                used += len(ln) + 1
+            if len(keep) <= 2:  # 只剩标题与来源：整节省略
+                truncated.append(name)
+                omitted.append(lines[0].lstrip("# "))
+                continue
+            text = "\n".join(keep + ["- …（已截断，详见本节来源）"])
+            truncated.append(name)
+        parts.append(text)
+        budget -= len(text) + 2
+    if omitted:
+        parts.append(f"（篇幅所限已省略：{'、'.join(omitted)}。加大 maxChars 或直接读对应来源）")
+    body = "\n\n".join(["\n".join(head), *parts])
+    return {"text": body, "chars": len(body), "truncated": truncated, "terms": terms}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="开工上下文包")
+    ap.add_argument("--query", default=None, help="任务描述，用于把相关风格、配方、素材排在前面")
+    ap.add_argument("--project", default=None, help="已有项目编号")
+    ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
+    a = ap.parse_args(argv)
+    print(build(ROOT, query=a.query, project_id=a.project, max_chars=a.max_chars)["text"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

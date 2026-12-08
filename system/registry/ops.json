@@ -1396,6 +1396,33 @@
       }
     },
     {
+      "id": "studio.brief",
+      "summary": "开工上下文包：用户审美红线、风格、素材、引擎与工具、阅读索引、范例、配方的摘要（附原文路径）；接到视频任务先调它，query 写任务描述可把相关条目排前，projectId 附项目现状",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 2000,
+            "maximum": 30000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "studio.doctor",
       "summary": "环境与工具链自检（长任务）",
       "level": "read",
