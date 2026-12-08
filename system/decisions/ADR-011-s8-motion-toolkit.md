@@ -38,7 +38,7 @@
   - three 0.187.0、three.quarks / quarks.core 0.18.0、postprocessing 6.39.6；
   - @react-three/fiber 9.8.2、@remotion/three 与 @remotion/lottie 4.0.549；
   - lottie-web 5.13.0、tweakpane 4.0.5；
-  - @theatre/core 0.7.2：已安装，但没有做渲染测试，目录保持 trial。
+  - @theatre/core 0.7.2：已安装。2026-12-08 补做渲染实测并通过（Remotion 内以 `sequence.position = frame / fps` 驱动，确定性与插值位置均验证，见 `tests/test_motion_libs.py`）；没有 studio 只能手写关键帧，目录仍为 trial。
 - `tools/vendor_libs.py` 与 `studio.py libs` 按项目声明，把库复制到 HTML 工程，并生成 import map，不走 CDN。
   - hyperframes 的 assemble 会自动调用；
   - html-director 的 check 校验库已复制且版本一致（`VENDOR_LIBS_STALE`）。

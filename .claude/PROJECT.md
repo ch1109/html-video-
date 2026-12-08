@@ -62,6 +62,6 @@
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）
 - S7（2026-12-07，见 `system/decisions/ADR-010-s7-remotion-engine.md`）：引擎注册表与 Remotion 第三引擎已实施（批次 A–H）；对照片 `PROJECT-S7-RMT-CMP` 待用户审看；批次 I 的工具目录与前三项评估已完成（I1–I2）；W3b 已于 2026-12-08 完成
 - S6-W3b（2026-12-08，见 ADR-008 §4）：质检结论面板、批准绑定版本、SRT、封面已实施（T2–T6、T8、T9）；用户「按你的建议继续」→ Q1 暂不做平台预设（T7 跳过），Q2 由 Claude 模拟走查（`specs/S6-workbench/evidence/w3b-walkthrough.md`，非用户本人确认）
-- S8（2026-12-08，见 `system/decisions/ADR-011-s8-motion-toolkit.md`）：第三方 skill、动效库、Blender / Manim / rembg / Real-ESRGAN、工作台工具箱页已实施；样例项目 PROJECT-S8-TOOL-SAMPLES 与审看页 `review/index.html` 待用户审看；参考片取色（E4）已按用户决定接入、blender-mcp 已注册（ADR-011 §8）；Theatre.js 已安装未做渲染测试；Remotion 是否作为默认引擎仍待用户决定
+- S8（2026-12-08，见 `system/decisions/ADR-011-s8-motion-toolkit.md`）：第三方 skill、动效库、Blender / Manim / rembg / Real-ESRGAN、工作台工具箱页已实施；样例项目 PROJECT-S8-TOOL-SAMPLES 与审看页 `review/index.html` 待用户审看；参考片取色（E4）已按用户决定接入、blender-mcp 已注册（ADR-011 §8）；Theatre.js 已于 2026-12-08 补做渲染实测并通过（仍为 trial）；Remotion 是否作为默认引擎仍待用户决定
 - W3b：模板里用 `s.index('    if (x) {')` 找锚点会命中更深缩进的同名行（4 个空格是 6 个空格的子串），整段替换前要以换行开头锚定并断言只出现一次
 - W3b：e2e 里点击侧栏按钮前侧栏可能因状态更新重绘，`page.click` 拿到的节点会脱离文档；改用 `waitForFunction` 在页面内查找并点击

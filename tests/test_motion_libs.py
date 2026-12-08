@@ -153,3 +153,52 @@ def test_director_lottie_seek_deterministic(tmp_path):
     assert [h for h, _ in runs[0]] == [h for h, _ in runs[1]]
     assert runs[0][0][0] != runs[0][1][0], "0s 与 1s 画面相同：动画没有随 seek 变化"
     assert runs[0][1][1] > 60  # 红点（灰度约 102）与深底（约 12）
+
+
+def _bright_centroid_x(path: Path) -> float:
+    """画面中间横带里比背景亮的像素（高于灰度中值线）的横向重心，单位为像素；方块半透明时也能找到。"""
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout.strip()
+    w, h = (int(v) for v in probe.split(",")[:2])
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True, check=True).stdout
+    mid = h // 2   # 只看方块所在的中间横带，避开字幕层
+    px = raw[(mid - 50) * w:(mid + 50) * w]
+    thr = (min(px) + max(px)) / 2
+    xs = [i % w for i, b in enumerate(px) if b > thr]
+    return sum(xs) / len(xs) if xs else float("nan")
+
+
+def test_remotion_theatre_keyframes_follow_frame(repo_rmt, tmp_path):
+    """S8 Theatre.js 渲染实测（约 30 秒）：手写关键帧状态，sequence.position = frame/fps；
+    同一帧两次逐字节一致，方块位置随帧移动且与线性插值吻合。"""
+    from tools import _remotion
+    from tools.engines import remotion as rm
+    p = repo_rmt
+    assert studio.init_project(p, title="Theatre 冒烟", engine="remotion", tokens_rel="styles/STYLE-002/versions/1.0.0/tokens.json",
+                               style_ref="STYLE-002@1.0.0").final_status() == "pass"
+    for sub in ("inputs", "plan"):
+        for f in (ROOT / "projects/PROJECT-S4-REUSE-1" / sub).iterdir():
+            shutil.copy2(f, p / sub / f.name)
+    for step in (studio.plan_project, studio.assemble_cmd):
+        assert step(p).final_status() == "pass"
+    shutil.copy2(FIX / "remotion_theatre_scene.tsx", p / "remotion/src/scenes/SC01.tsx")
+    assert studio.preview_project(p).final_status() == "pass"
+    res = studio.check_project(p)
+    assert res.final_status() in ("pass", "needs-review"), res.issues
+
+    def still(frame: int, tag: str) -> Path:
+        out = tmp_path / f"{tag}.png"
+        cp = _remotion.run(["still", "src/index.ts", "Main", str(out), f"--frame={frame}"], cwd=rm.rdir(p), timeout=300)
+        assert cp.returncode == 0, cp.stderr[-500:]
+        return out
+
+    a, b = still(30, "f30a"), still(30, "f30b")
+    assert hashlib.sha256(a.read_bytes()).digest() == hashlib.sha256(b.read_bytes()).digest()
+    w = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width",
+                            "-of", "csv=p=0", str(a)], capture_output=True, text=True, check=True).stdout.strip())
+    cx = {f: _bright_centroid_x(still(f, f"f{f}")) - w / 2 for f in (0, 15, 45)}
+    cx[30] = _bright_centroid_x(a) - w / 2
+    # 线性：x = -300 + 600 * t / 2（t = 帧 / 30），容差 3 像素（抗锯齿与亮度阈值）
+    for f, got in cx.items():
+        assert abs(got - (-300 + 300 * f / 30)) < 3, (f, got)

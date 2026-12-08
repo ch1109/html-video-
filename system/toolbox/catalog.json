@@ -162,7 +162,7 @@
       "purpose": "可视化关键帧编辑",
       "overlap": "Remotion Studio 已覆盖",
       "privacyRisk": "—",
-      "reason": "S8：@theatre/core 0.7.2 已安装锁版本（remotion 内可 import，以 sequence.position=frame/fps 驱动）；未做渲染实测；上游 2024-08 起停更；@theatre/studio 为 AGPL 不入依赖",
+      "reason": "S8：@theatre/core 0.7.2 已安装锁版本；2026-12-08 渲染实测通过（tests/test_motion_libs.py::test_remotion_theatre_keyframes_follow_frame）：手写导出格式关键帧，Remotion 内每帧写 sequence.position=frame/fps 后同步读 obj.value，同一帧两次 still 逐字节一致，第 0/15/30/45 帧方块位置与线性插值相差 <3 像素；core 包内无 fetch/XHR/sendBeacon。上游 2024-08 起停更；@theatre/studio 为 AGPL 不入依赖，没有 studio 只能手写或另行导出关键帧 JSON，所以收益有限，评级仍为 trial，是否 adopt 待用户决定",
       "integration": null,
       "evaluation": null,
       "stars": 13269,
