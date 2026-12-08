@@ -1,0 +1,157 @@
+# S12 输出格式补齐 — 设计（design.md）
+
+> 状态：**草案，待用户确认 Q1–Q5**（见 `requirements.md` §5）
+
+## 1. 总体思路
+
+- **透明是项目属性，不是导出时的选项**。透明成片要从创作阶段就按透明设计（不铺底色、对比度按任意背景设计），事后给不透明工程补透明没有意义。所以用 `delivery.alpha` 声明，渲染时由母版派生审片版。
+- **作品包是版本的派生物**。它不改变画面内容，只换一种封装，所以按版本导出，并且要求与该版本的工程指纹一致。
+- 新功能都登记进操作注册表（`tools/ops_registry.py`），CLI、MCP、工作台共用同一套接口；对等性测试会自动覆盖。
+
+## 2. 透明项目与透明成片
+
+### 2.1 项目字段
+
+```json
+"delivery": {"width": 1920, "height": 1080, "fps": 30, "audio": "optional",
+             "format": "mp4", "alpha": true, "previewBackground": "#808080"}
+```
+
+- `alpha` 默认为 false，原有项目不受影响。
+- `previewBackground` 是审片版的底色，默认中灰；只影响 MP4，不影响母版。
+- `project.update_meta` 接受 `alpha`、`previewBackground`。已批准的项目拒绝修改；`implemented` 之后修改会让检查报告失效（指纹包含 `delivery.alpha`），必须重新检查。
+
+### 2.2 各引擎的渲染路径
+
+母版统一规格：ProRes 4444，`yuva444p10le`，音频为 PCM s16le 48 kHz（项目需要音频时）。
+
+| 引擎 | 透明母版 | 需要改动 |
+|---|---|---|
+| hyperframes | `_hf.run(["render", "--format", "mov", "--quality", q, "-o", "../exports/vNNN.mov"])` | `engines/hyperframes.render` 按 `alpha` 选择格式；T0 核实根节点不铺底时输出确实透明，以及音频编码 |
+| html-director | `export_html_video.mjs --alpha`：`page.screenshot({omitBackground: true, type: "png"})`，ffmpeg 用 `prores_ks -profile:v 4444 -pix_fmt yuva444p10le` | 导出器新增 `--alpha` 分支；默认路径（libx264）不变 |
+| remotion | `--codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le` | `engines/remotion.render` 按 `alpha` 追加参数；实现前用 context7 核对 4.0.549 的参数名 |
+
+审片版由母版派生，三个引擎共用一段代码（`tools/alpha.py`）：
+
+```
+ffmpeg -f lavfi -i color=c=<previewBackground>:s=WxH:r=fps -i vNNN.mov \
+  -filter_complex "[0][1:v]overlay=shortest=1:format=auto" -map 1:a? \
+  -c:v libx264 -pix_fmt yuv420p -crf 17 -c:a aac vNNN.mp4
+```
+
+导出条目新增字段（旧条目没有这个字段，读取方都按可选处理）：
+
+```json
+{"version": "v003", "path": "exports/v003.mp4", "sha256": "…",
+ "alphaMaster": {"path": "exports/v003.mov", "sha256": "…", "codec": "prores", "profile": "4444",
+                 "pixFmt": "yuva444p10le"},
+ "packages": [{"kind": "html", "path": "exports/v003.html", "sha256": "…", "bytes": 4123456,
+               "builtAt": "…", "fingerprint": "…", "verify": {"ssimMin": 0.987, "requests": 0}}]}
+```
+
+### 2.3 渲染前检查（R1.3、R1.4）
+
+- **ALPHA_OPAQUE 阻断**：渲染前按分镜每幕中点抽帧，各引擎都用去背景截图（hyperframes 用 `snapshot`，T0 核实它是否保留透明；不保留就改用导出器截图）。所有抽查帧的 alpha 最小值都等于 255 时阻断。
+- **对比度**：透明项目在中灰底上评估。导演引擎在检查时给页面注入一个临时的中灰底层；hyperframes 用 `--at` 的稳态帧，同样注入底色。报告注明「近似值，实际取决于叠放画面」。
+- 指纹函数（`_fingerprint`）把 `delivery.alpha` 和 `previewBackground` 纳入计算。
+
+### 2.4 成片终检（R2.3、R2.4）
+
+`check_output.inspect` 发现导出条目有 `alphaMaster` 时追加以下检查（`tools/alpha.py` 提供实现）：
+
+| 检查项 | 方法 | 判定 |
+|---|---|---|
+| `alpha-spec` | ffprobe：`codec_name=prores`、档位含 4444、`pix_fmt` 以 `yuva` 开头、宽高和帧率与 `delivery` 一致 | 任一不符即 fail |
+| `alpha-frames` | `-count_frames` 数母版帧数，与审片版对比 | 不相等即 fail |
+| `alpha-audio` | 项目需要音频时，母版有音频流，且时长与审片版相差不超过 1 帧 | fail / not-applicable |
+| `alpha-coverage` | 抽查帧用 `alphaextract,signalstats` 取 alpha 的最小值、最大值、平均值 | 全部帧最小值 > 250 → `ALPHA_OPAQUE` fail；全部帧最大值 < 5 → `ALPHA_EMPTY` fail；否则 pass，并附每帧数值 |
+| `alpha-edges` | 生成三底联系表 `checks/alpha-sheet-vNNN.png`（棋盘格、纯白、纯黑各一行） | 恒为 `needs-review`，由 Agent 看图后在交付说明里写结论 |
+
+审片版的 `blank-run`（空帧）检查改用 `previewBackground` 的亮度作为底色基准，否则会把透明区域误判成空帧。
+
+### 2.5 交付与工作台
+
+- `deliver.build_delivery_bundle`：存在 `alphaMaster` 时把母版放进「成片」目录，「可编辑边界」里注明「母版为 ProRes 4444 straight alpha」；作品包同样放入。
+- 工作台审片页：版本信息里增加「透明母版（.mov）」「HTML 作品」两个下载链接，以及三底联系表缩略图。只读展示，不新增交互。
+
+## 3. 独立 HTML 作品包
+
+### 3.1 结构（单文件）
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<!-- 作品包说明：版本、生成时间、可编辑边界（R3.4）-->
+<title>作品标题 · v002</title>
+<style>/* 播放器外壳样式（命名空间 .avs-player，不污染作品）*/</style>
+<style>/* 作品 CSS 原样，@font-face 的 src 改写为 avs-asset:NotoSansSC-Black */</style>
+</head><body>
+<div class="avs-player"> 舞台（作品 DOM 原样）+ 控制条 </div>
+<script>/* GSAP 3.15.0（含许可声明注释）*/</script>
+<script>/* 作品 JS 原样 */</script>
+<script>/* 播放器：缩放、时钟、控件、键盘 */</script>
+<script type="application/json" id="avs-assets">{ "NotoSansSC-Black": "data:font/woff2;base64,…", "audio": "data:audio/mp4;base64,…" }</script>
+<script>/* 引导：读取 avs-assets → 用 Blob URL 注册字体和音频 → 等 __ready → 显示首帧 */</script>
+</body></html>
+```
+
+- **资源内嵌**：字体用 fontTools 按作品实际用到的字（扫描 HTML 文本、JS 字符串、时间表 JSON）子集化成 WOFF2；音频用 `mix.wav` 转成 AAC 128 kbps 的 m4a（Safari 和 Chrome 都支持）；图片原格式 base64。数据统一放在文件末尾的 JSON 数据块里，作品源码不会被 base64 打散，便于阅读。
+- **作品读取的 JSON**（例如 `fetch("plan/audio-timestamps.json")`）在双击打开时会被浏览器拦下。打包时把作品用到的 JSON 内嵌进数据块，并给 `fetch` 加一层只读垫片：只拦截数据块里登记过的路径，其他请求一律拒绝。
+- **路径改写**：只改写资源引用（`src`、`href`、CSS 的 `url()`），改写表写进说明注释，可追溯。
+
+### 3.2 播放器
+
+- 舞台保持原始宽高，用 `transform: scale()` 按窗口等比缩放，居中显示，四周黑边。
+- 时钟：有音频时以 `audio.currentTime` 为准，每帧调用 `window.seekTo(t)`；没有音频时用 `performance.now()`。确定性规则（`_HTML_NONDET`）只扫描作品源码，不扫描播放器。
+- 控件：播放 / 暂停、进度条（拖动时调用 seekTo 并同步音频）、当前时间与总时长、全屏；空格键播放和暂停，左右方向键各跳 1 秒。播完停在最后一帧。
+- 打开时先 `seekTo(0)` 显示首帧和居中的播放按钮（R3.3）。
+
+### 3.3 各引擎
+
+- **html-director**：直接使用 `output_video.html`。
+- **hyperframes**：把 `index.html` 和 `compositions/*.html` 展开内联，再加入 HyperFrames 运行时 `hyperframe.runtime.iife.js`（Apache-2.0，附许可声明），由它提供定位接口。**T0 先验证这条路能否离线播放、画面与 MP4 是否一致**；做不到就把 hyperframes 也标为 `ENGINE_UNSUPPORTED`，并在 ADR 里写明原因。
+- **remotion**：`ENGINE_UNSUPPORTED`，`nextAction` 建议使用 MP4 或 MOV。
+
+### 3.4 验证（R4.1）
+
+`tools/html_package.py verify`：
+
+1. 无头 Chrome 打开 `file://…/vNNN.html`，开启请求拦截，凡不是 `file:`、`data:`、`blob:` 的请求都记为违规。
+2. 等 `__ready`，在分镜各幕中点调用 `seekTo` 并截图；从同版本 MP4 抽取同一帧（`floor(t*fps)`）。
+3. ffmpeg `ssim` 逐对比较，最小值不低于 **0.97** 才通过（MP4 有压缩损失，T0 用真实任务实测后再校准阈值，写进 ADR）。
+4. 扫描文件文本：不能出现 `/Users/`、`file://`，也不能出现除 `xmlns` 声明以外的 `http(s)://`。
+5. 体积超过 30 MB 给 `needs-review`，超过 100 MB 判 fail。
+
+结果写入导出条目的 `packages[].verify` 和 `checks/html-package-vNNN.json`。
+
+## 4. 操作接口
+
+| 操作 | 级别 | 说明 |
+|---|---|---|
+| `project.update_meta`（扩展） | project | 新增 `alpha`、`previewBackground` |
+| `project.render`（行为扩展） | project | 透明项目同时产出母版和审片版，终检追加 alpha 检查 |
+| `project.export_html_package` | project（长任务，返回 jobId） | 参数 `{projectId, version}`；构建、验证，然后登记到导出条目 |
+| `project.alpha_sheet` | project | 参数 `{projectId, version}`；重新生成三底联系表（终检已自动生成，这个操作用于单独查看） |
+
+错误码：`ENGINE_UNSUPPORTED`、`VARIANT_STALE`（工程指纹与版本不一致）、`VERSION_NOT_FOUND`、`ALPHA_OPAQUE`、`ALPHA_EMPTY`、`PACKAGE_VERIFY_FAILED`（附失败时刻和 SSIM 值）。每个错误都带 `nextAction`。
+
+## 5. 风险与预案
+
+| 风险 | 预案 |
+|---|---|
+| 剪辑软件把 ProRes 4444 的 alpha 当成预乘处理，出现暗边 | Chrome 截图得到的是 straight alpha；实测发现暗边时，试 ffmpeg 的 `alpha_mode` 元数据，或改为预乘输出，并把结论写进 ADR 和上下文包 |
+| HyperFrames 的 `snapshot` 或渲染在根节点透明时仍铺黑底 | T0 先实测；不行就对 hyperframes 改用导出器截帧，或标为暂不支持 |
+| 子集化后，用户在作品包里改文字时缺字 | 说明注释写清楚；作品包另附一个「完整字体」选项（`fullFonts: true`），体积会大很多 |
+| Safari 对 Blob 字体或 AAC 的支持有差异 | T5 在 Safari 实测；失败时把字体改为 `data:` URL 直接写进 `@font-face` |
+| 子合成里有相互依赖的运行时脚本，展开内联后行为改变 | SSIM 比对兜底；不通过就不交付这个包 |
+
+## 6. 测试
+
+- **单元测试**：
+  - 用 ffmpeg lavfi 合成三种 ProRes 4444 短片（半透明、全不透明、全透明），覆盖 `alpha-coverage` 的三种判定；
+  - 审片版派生的帧数与底色；
+  - 作品包的路径改写、fetch 垫片白名单、隐私扫描（构造包含 `/Users/` 的样例，应判失败）；
+  - 指纹包含 `alpha` 字段。
+- **集成测试**：`projects/ZZ-PYTEST-S12-*` 临时项目各跑一遍导演引擎的透明渲染和作品包导出，用完清理。
+- **回归**：pytest、`scripts/min_regression.py`、`scripts/validate_recipes.py`、`node tests/e2e_workbench.mjs`。e2e 增加一个断言：审片页上有母版下载链接。
+- **对等性测试**：新操作自动纳入，不需要单独写。
