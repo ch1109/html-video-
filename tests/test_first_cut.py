@@ -484,3 +484,33 @@ def test_a7_draft_never_leaks_recipe_example_text(tmp_path: Path):
     studio.plan_project(p, rebase=True)
     r = assemble.assemble_project(p, root=ws)
     assert any(i["code"] == "PARAM_PLACEHOLDER" for i in r.to_dict()["issues"])
+
+
+def test_recipe_candidate_version_resolution(tmp_path: Path):
+    """S11-T2.3：`@版本` 指向 candidates/<版本>/；未知版本不再静默退回主目录；候选不能自标 approved。"""
+    root = tmp_path
+    main = root / "scenes" / "SCN-x"
+    cand = main / "candidates" / "0.2.0"
+    cand.mkdir(parents=True)
+    (main / "manifest.json").write_text(json.dumps({"id": "SCN-x", "version": "0.1.0", "status": "approved"}), encoding="utf-8")
+    (cand / "manifest.json").write_text(json.dumps({"id": "SCN-x", "version": "0.2.0", "status": "approved"}), encoding="utf-8")
+    assert _recipe.resolve_recipe_dir(root, "SCN-x") == main
+    assert _recipe.resolve_recipe_dir(root, "SCN-x@0.1.0") == main
+    assert _recipe.resolve_recipe_dir(root, "SCN-x@0.2.0") == cand
+    assert _recipe.resolve_recipe_dir(root, "SCN-x@9.9.9") is None
+    assert _recipe.resolve_recipe_dir(root, "SCN-nope@0.1.0") is None
+    errs = _recipe.validate_manifest(cand, root)
+    assert any("不能自标 approved" in e for e in errs)
+    assert not any("应与目录名一致" in e for e in errs)
+
+
+def test_lightbox_balance_candidate_keeps_contract():
+    """真实候选 SCN-lightbox-balance@0.1.1：参数契约与已批准版一致，只改入场透明度。"""
+    main = REPO_ROOT / "scenes" / "SCN-lightbox-balance"
+    cand = main / "candidates" / "0.1.1"
+    assert _recipe.validate_manifest(cand, REPO_ROOT) == []
+    m0, m1 = _recipe.load_manifest(main), _recipe.load_manifest(cand)
+    assert m0["status"] == "approved" and m1["status"] != "approved"
+    assert m0["paramsSchema"] == m1["paramsSchema"]
+    html = (cand / "scene.html").read_text(encoding="utf-8")
+    assert "opacity: 0.88" not in html

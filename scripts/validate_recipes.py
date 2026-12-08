@@ -158,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     scene_dirs = sorted(p.parent for p in ROOT.glob("scenes/*/manifest.json"))
+    scene_dirs += sorted(p.parent for p in ROOT.glob("scenes/*/candidates/*/manifest.json"))
     all_errors: list[str] = []
     for d in scene_dirs:
         all_errors.extend(validate_manifest(d, ROOT))

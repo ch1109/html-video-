@@ -59,6 +59,31 @@ def load_manifest(recipe_dir: Path) -> dict[str, Any]:
     return read_json(recipe_dir / "manifest.json")
 
 
+def is_candidate_dir(recipe_dir: Path) -> bool:
+    """候选版本目录形如 scenes/<SCN-id>/candidates/<版本>/（S11-T2.3）。"""
+    return recipe_dir.parent.name == "candidates"
+
+
+def recipe_id_of_dir(recipe_dir: Path) -> str:
+    return recipe_dir.parent.parent.name if is_candidate_dir(recipe_dir) else recipe_dir.name
+
+
+def resolve_recipe_dir(root: Path, recipe_ref: str) -> Path | None:
+    """把 `SCN-x` 或 `SCN-x@版本` 解析到配方目录。
+
+    不写版本或版本与主目录一致 → 主目录（已批准或当前版本）；
+    否则找 `scenes/<id>/candidates/<版本>/`。都没有返回 None，不再静默退回主目录。
+    """
+    rid, _, ver = str(recipe_ref).partition("@")
+    main = Path(root) / "scenes" / rid
+    if not (main / "manifest.json").is_file():
+        return None
+    if not ver or str(read_json(main / "manifest.json").get("version")) == ver:
+        return main
+    cand = main / "candidates" / ver
+    return cand if (cand / "manifest.json").is_file() else None
+
+
 def validate_params(params: Any, schema: dict[str, Any], prefix: str = "params") -> list[str]:
     """按 JSON Schema 子集校验配方参数（类型、枚举、长度、数值范围、附加字段、嵌套数组）。"""
     errors: list[str] = []
@@ -137,8 +162,13 @@ def validate_manifest(recipe_dir: Path, root: Path = ROOT) -> list[str]:
     missing = sorted(REQUIRED_MANIFEST_KEYS - set(manifest.keys()))
     if missing:
         errors.append(f"{recipe_dir.name}: 缺少必填键 {missing}")
-    if manifest.get("id") != recipe_dir.name:
+    if manifest.get("id") != recipe_id_of_dir(recipe_dir):
         errors.append(f"{recipe_dir.name}: id ({manifest.get('id')}) 应与目录名一致")
+    if is_candidate_dir(recipe_dir):
+        if str(manifest.get("version")) != recipe_dir.name:
+            errors.append(f"{recipe_id_of_dir(recipe_dir)}@{recipe_dir.name}: 候选目录名须等于 version（{manifest.get('version')}）")
+        if manifest.get("status") == "approved":
+            errors.append(f"{recipe_id_of_dir(recipe_dir)}@{recipe_dir.name}: 候选版本不能自标 approved，晋升须用户批准")
     if manifest.get("status") not in ALLOWED_RECIPE_STATUS:
         errors.append(f"{recipe_dir.name}: 非法 status {manifest.get('status')}")
 

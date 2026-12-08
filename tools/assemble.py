@@ -301,9 +301,10 @@ def assemble_project(
         params = sc.get("params") or {}
         if rref:
             rid = str(rref).split("@")[0]
-            rdir = root_p / "scenes" / rid
-            if not (rdir / "manifest.json").is_file():
-                res.add_issue("RECIPE_NOT_FOUND", f"场景 {sc_id} 引用的配方 {rid} 不存在", location=f"plan/storyboard.json:{sc_id}")
+            rdir = _recipe.resolve_recipe_dir(root_p, str(rref))
+            if rdir is None:
+                res.add_issue("RECIPE_NOT_FOUND", f"场景 {sc_id} 引用的配方 {rref} 不存在（主目录或 candidates/<版本>/ 都没有）",
+                              location=f"plan/storyboard.json:{sc_id}")
                 continue
             manifest = _recipe.load_manifest(rdir)
             ratios = manifest.get("aspectRatios") or []

@@ -14,7 +14,7 @@
 ## T2 卡点修复（R3）
 - [x] T2.1 K2：草拟分镜不带出配方示例文案，并按转折拆幕；A7 脚本回归测试
 - [x] T2.2 K4：`STATE_BACKWARD` 附 nextAction；assembled 之后再 plan 只补时间文件、不改状态
-- [ ] T2.3 K3：SCN-lightbox-balance 对比度修正候选版本，跑配方校验和对比度检查，已批准版本 sha256 不变（须 Q3 允许）
+- [x] T2.3 K3：SCN-lightbox-balance 对比度修正候选版本，跑配方校验和对比度检查，已批准版本 sha256 不变（须 Q3 允许）
 
 ## T3 第一条真实任务（R5，原 S9）
 - [ ] T3.1 用户给任务（脚本、风格或参考、素材、用途）；Agent 从头做到交付
