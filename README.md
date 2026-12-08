@@ -140,7 +140,8 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | Manim 公式镜头 | `tools/manim_clip.py`（`scripts/install/manim.sh`） | 中文 Text + LaTeX + ctex 中文公式 → 透明 ProRes 4444 |
 | 抠像 / 超分 | `tools/matte.py`、`tools/upscale.py`（`scripts/install/{rembg,realesrgan}.sh`） | 本地模型、断网沙箱；派生素材继承源授权 |
 | EffectCraft 合成 | `tools/effectcraft_render.py`（`scripts/install/effectcraft.sh`，本地编译 CLI） | 项目内 AE 式 JSX → 透明 ProRes，中文 OFL 字体，两次渲染逐帧一致；保留 `.ecproj` 可再编辑 |
-| blender-mcp | `scripts/install/blender-mcp.sh`（可选） | 外部资产与生成默认关闭、启动器关遥测；是否注册到 Claude Code 由用户决定 |
+| blender-mcp | `scripts/install/blender-mcp.sh`；已按用户决定注册到 Claude Code（user 级） | 外部资产与生成默认关闭、遥测双重关闭；仅供用户交互使用，工作台 Agent 不可用 |
+| 参考片取色 | `ref_analyze.py --steps palette` → `analysis/palette.json`；`tools/palette.py --images <目录> [--tokens <tokens.json>]` | colorthief + culori 锁版本、断网沙箱；REF-001 51 帧 0.4 s，比对 STYLE-001 命中 6/8；只作候选证据，需人工筛选 |
 
 重依赖工具装在 `~/.avs-tools/`（不进仓库）。`studio.py doctor` 显示各工具是否就绪；工作台 Agent 不能直接调用这些工具。
 

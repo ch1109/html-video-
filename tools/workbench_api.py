@@ -1469,6 +1469,9 @@ def upload_and_ingest_media(
     return {"ok": True, "ingest": payload, "asset": meta}
 
 
+_HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
 def list_references_and_examples(root: Path) -> dict[str, Any]:
     refs: list[dict[str, Any]] = []
     ref_root = root / "references"
@@ -1483,11 +1486,15 @@ def list_references_and_examples(root: Path) -> dict[str, Any]:
                 if kf_dir.is_dir()
                 else []
             )
+            pal = _read_json_safe(d / "analysis" / "palette.json") or {}
             refs.append({
                 "id": d.name,
                 "source": src,
                 "hasMotionMd": (d / "motion.md").is_file(),
                 "keyframes": kfs,
+                # S8-E4：关键帧主色候选（ref_analyze palette 步骤产出；仅为证据，需人工筛选）
+                "palette": [{"hex": c["hex"], "share": c.get("share")} for c in pal.get("colors") or []
+                            if isinstance(c, dict) and _HEX_RE.match(str(c.get("hex", "")))],
             })
 
     gex = _read_json_safe(root / "golden-examples" / "index.json") or {}

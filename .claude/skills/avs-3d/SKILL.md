@@ -59,7 +59,7 @@ description: AI Video Studio 的 3D 与数理镜头路由：需要 3D 物体/场
 ## blender-mcp（可选、交互式）
 - 用 `scripts/install/blender-mcp.sh` 安装（commit 69efd711，GPL-3.0）；
 - 用 `~/.avs-tools/blender-mcp/bin/blender-gui` 打开带 addon 的 Blender；
-- 是否注册到 Claude Code 由用户决定，命令由安装脚本打印；
+- 已按用户决定（2026-12-08）以 user 级注册到 Claude Code，服务名 `blender`；需先在 Blender 侧栏「MCP for Blender」点连接；
 - 启动器已关闭遥测；
 - 它提供的 `generate_3d`、`generate_image`、`generate_video`、`search_assets`、`import_asset` 等工具依赖云端或在线资产库：**不要在 addon 中开启这些开关**（S8-E3 全部离线）。
 - **blender-mcp**：交互式 MCP，只供用户在 Claude Code 中手动使用，已关闭外部资产源和遥测；工作台 Agent 不能使用。

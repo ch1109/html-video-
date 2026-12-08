@@ -513,6 +513,15 @@ export async function renderAssetsView(container, ctx) {
               <div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px">
                 ${(r.keyframes || []).map((kf) => `<img src="${escapeHtml(kf)}" style="height:88px;border-radius:4px;border:1px solid #e4e4e7">`).join("")}
               </div>
+              ${(r.palette || []).length ? `
+                <div class="ref-palette" aria-label="${escapeHtml(r.id)} 关键帧主色候选">
+                  <span class="ref-palette-label">主色候选 · 自动提取，需人工筛选</span>
+                  ${r.palette.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c.hex)).map((c) => `
+                    <span class="ref-swatch" title="${escapeHtml(c.hex)} · 出现于 ${Math.round((c.share || 0) * 100)}% 关键帧">
+                      <span class="ref-swatch-chip" style="background:${c.hex}"></span>
+                      <span class="mono">${escapeHtml(c.hex)}</span>
+                    </span>`).join("")}
+                </div>` : ""}
             </div>
           `).join("") || `<div class="empty-state">暂无参考片目录。</div>`}
         </section>

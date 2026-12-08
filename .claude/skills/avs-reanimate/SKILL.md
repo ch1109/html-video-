@@ -10,7 +10,7 @@ description: AI Video Studio 的参考动画拆解复刻路由：要把一段参
 ## 流程（本平台版）
 1. **参考源只用本地文件**：`references/REF-xxx/source` 或用户放入项目的 mp4、gif、lottie。不抓取在线 URL，不录制在线网页。
 2. **抽帧与测量**：
-   - 用本平台工具：`tools/workbench_frames.py`、`ref_analyze`（关键帧、镜头切点）；
+   - 用本平台工具：`tools/workbench_frames.py`、`ref_analyze`（关键帧、镜头切点、`palette` 关键帧主色候选 → `analysis/palette.json`；可用 `tools/palette.py --images <目录> --tokens <tokens.json>` 与某个风格色板比对，结果只作证据，须人工剔除照片/肤色色）；
    - 方法读 `third_party/skills/reanimate/skills/reanimate/references/capture.md`、`analysis.md`；
    - 曲线拟合思路见 `reanimate/skills/reanimate/scripts/easing.ts`，只读，不运行。
 3. **写 motion spec**：按 `reanimate/skills/reanimate/SKILL.md` 的 §3，写出每个元素的起止帧、属性、缓动和层级。中文拆解方法见 `huashu-art-motion/references/01-拆解.md`、`02-机制.md`。

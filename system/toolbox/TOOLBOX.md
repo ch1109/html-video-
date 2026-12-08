@@ -26,7 +26,7 @@
 | [cocopon/tweakpane](https://github.com/cocopon/tweakpane) | 4.8k | MIT | 2026-03-15 | **adopt** | — | 参数滑杆面板（预览页调参，不进入渲染） | — | 纯本地 | S8-J3 已接入复制（仅预览调参，不进入渲染路径） | — |
 | [storytold/effectcraft](https://github.com/storytold/effectcraft) | 9.6k | MIT OR Apache-2.0 | 2026-12-07 | **adopt** | — | Rust 写的动效与合成工具 | 与现有引擎功能重叠，视 CLI 能力接入 | 低：依赖树中只有 craft-update（GUI 更新检查）用到 HTTP 客户端，CLI 渲染路径不调用；脚本联网默认被偏好关闭；运行时再加断网沙箱 | S8-J4d 已接入：commit 661bb73e（0.26.0）在隔离的 Rust 1.95.0 工具链下，先 cargo fetch --locked，再在断网沙箱内离线编译 effectcraft-cli（574 个 crate，4 分 50 秒）；headless JSX 建合成 → ProRes 4444 透明，中文 OFL 字体经 EFFECTCRAFT_FONT_DIRS 生效，两次渲染逐帧 md5 一致，30 帧 640×360 约 0.25 s；桌面 GUI 未编译 | — |
 | [blender/blender](https://github.com/blender/blender) | 23.2k | GPL-2.0-or-later | 2026-12-07 | **adopt** | — | 3D 建模、动画、渲染（命令行渲染素材） | — | 离线渲染；外部资产库不用 | S8-J4a 已接入：Blender 5.3.0（官方 dmg，sha256 锁定）装到 ~/.avs-tools；断网沙箱 + --offline-mode 渲染，EEVEE 可用 GPU；透明序列→ProRes 4444 登记素材（实测 12 帧 2.8 s） | — |
-| [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 37.7k | GPL-3.0 | 2026-12-04 | **adopt** | — | 让 Claude 通过 MCP 操作 Blender | 交互式辅助，不进入工作台 Agent 白名单 | 默认连接 PolyHaven、Sketchfab、Hyper3D 并带遥测：须全部关闭 | S8-J4a 已安装（commit 69efd711）：外部资产与生成开关默认关、启动器关遥测；断网沙箱内 MCP 握手列出 12 个工具；仅供用户交互使用，不进工作台 Agent | — |
+| [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 37.7k | GPL-3.0 | 2026-12-04 | **adopt** | — | 让 Claude 通过 MCP 操作 Blender | 交互式辅助，不进入工作台 Agent 白名单 | 默认连接 PolyHaven、Sketchfab、Hyper3D 并带遥测：须全部关闭 | S8-J4a 已安装（commit 69efd711）：外部资产与生成开关默认关、启动器关遥测；断网沙箱内 MCP 握手列出 12 个工具；2026-12-08 按用户决定以 user 级注册到 Claude Code（claude mcp add blender -s user）；装的版本缺上游 config.py，遥测与轨迹上传（含截图）无法初始化，启动器另设关闭遥测环境变量；仅供用户交互使用，不进工作台 Agent | — |
 | [theatre-js/theatre](https://github.com/theatre-js/theatre) | 13.3k | Apache-2.0 | 2024-08-14 | **trial** | — | 可视化关键帧编辑 | Remotion Studio 已覆盖 | — | S8：@theatre/core 0.7.2 已安装锁版本（remotion 内可 import，以 sequence.position=frame/fps 驱动）；未做渲染实测；上游 2024-08 起停更；@theatre/studio 为 AGPL 不入依赖 | — |
 | [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | 20.8k | MIT | 2026-07-02 | **watch** | — | TS 程序化动画 | 与 Remotion 重叠 | 纯本地 | 与 Remotion 功能重叠；S8 非目标：不做第四引擎（用户清单中出现，已记录） | — |
 | [midrender/revideo](https://github.com/midrender/revideo) | 4.3k | MIT | 2026-07-15 | **watch** | — | Motion Canvas 分支，偏服务端渲染 | 与 Remotion 重叠 | 纯本地 | 同上 | — |
@@ -56,10 +56,10 @@
 
 | 项目 | ★ | 许可 | 最近更新 | 评级 | 建议 | 用途 | 重叠 | 隐私 | 理由 / 结论 | 评估单 |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [lokesh/color-thief](https://github.com/lokesh/color-thief) | 13.7k | MIT | 2026-08-03 | **adopt** | — | 从参考帧提取主色 | 无 | 纯本地 | E4 用户 2026-12-08 决定接入；S8 已接入：colorthief 3.5.0 锁版本，断网沙箱运行（实测 Node 外连 EPERM）；REF-001 51 帧 0.4 s，命中 STYLE-001 色板 6/8（OKLab 色差 <0.05），与评估一致；结果仅作风格候选证据，需人工剔除照片/肤色色 | [color-palette.md](evals/color-palette.md) |
+| [danburzo/culori](https://github.com/danburzo/culori) | 1.3k | MIT | 2026-12-05 | **adopt** | — | 颜色空间换算（OKLCH）、色差 | 无 | 纯本地 | E4 用户 2026-12-08 决定接入；S8 已接入：culori 4.0.2 锁版本，负责 OKLab 聚类/比对与 OKLCH 换算 | [color-palette.md](evals/color-palette.md) |
 | [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | 93.9k | Apache-2.0 | 2026-12-03 | **trial** | — | 识别参考片屏幕中文字的位置、字号与出现节奏 | 无（现有 measure ink 对彩色背景失效） | 纯本地；首次需下载模型 | 风格学习的版面证据来源 | — |
-| [lokesh/color-thief](https://github.com/lokesh/color-thief) | 13.7k | MIT | 2026-08-03 | **trial** | adopt | 从参考帧提取主色 | 无 | 纯本地 | 实测：52 帧 1.25 s，自动命中 STYLE-001 色板 6/8（OKLab 色差 <0.05）；建议 adopt，待用户决定 | [color-palette.md](evals/color-palette.md) |
-| [danburzo/culori](https://github.com/danburzo/culori) | 1.3k | MIT | 2026-12-05 | **trial** | adopt | 颜色空间换算（OKLCH）、色差 | 无 | 纯本地 | 与 color-thief 一起评估：OKLab 色差与 OKLCH 换算；建议 adopt，待用户决定 | [color-palette.md](evals/color-palette.md) |
-| [material-foundation/material-color-utilities](https://github.com/material-foundation/material-color-utilities) | 2.3k | Apache-2.0 | 2026-12-01 | **trial** | — | 量化取色 + 色调体系 | 与 color-thief 二选一 | 纯本地 | 同上 | — |
+| [material-foundation/material-color-utilities](https://github.com/material-foundation/material-color-utilities) | 2.3k | Apache-2.0 | 2026-12-01 | **watch** | — | 量化取色 + 色调体系 | 与 color-thief 二选一 | 纯本地 | 与 color-thief 二选一；已接入 color-thief + culori，暂不需要 | — |
 | [mlfoundations/open_clip](https://github.com/mlfoundations/open_clip) | 14.3k | MIT（GitHub 未识别） | 2026-12-01 | **watch** | — | 画面语义检索 | 现有语义检索为同义词表（clipEnabled=false） | 模型权重体积大 | 需求明确后再评估 | — |
 
 ## 字体

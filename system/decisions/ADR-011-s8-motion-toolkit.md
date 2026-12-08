@@ -13,7 +13,7 @@
 | E1 | skill：审计后入库 + 中文路由 |
 | E2 | 重依赖全部安装：Blender + blender-mcp/skills、Manim + TinyTeX、EffectCraft、rembg + Real-ESRGAN |
 | E3 | 需要联网的能力全部保持离线（Openverse、ElevenLabs、CDN、云端生成不接入） |
-| E4 | 参考片取色（color-thief + culori）暂不接入，仍为 trial |
+| E4 | 参考片取色（color-thief + culori）暂不接入，仍为 trial。**2026-12-08 用户改为接入**（见 §8） |
 
 用户已同意接入的条目，按约定在「实际接入并实测」后才在目录中改为 adopt。
 
@@ -109,6 +109,24 @@
 ## 7. 不做与遗留
 
 - 不新增第四个渲染引擎，Motion Canvas 和 Theatre.js 不作为引擎接入；不接入任何云端能力（E3）。
-- 参考片取色（E4）保持 trial，待用户决定。
 - 本轮 skill 审计未逐行通读参考文件。对某个 skill 的依赖加深前，应补读其引用的具体文件。
 - 本轮各工具的实测结论由 Claude 给出，用户尚未审看实际产物。
+
+## 8. 追加决定（2026-12-08）
+
+用户在看过「待决定」清单后答复「接入和注册吧」，据此：
+
+**参考片取色接入（E4 改判）**
+- 依赖：`colorthief 3.5.0`、`culori 4.0.2` 精确锁在仓库 `package.json`；sharp 复用 hyperframes 已带的 0.35.6。
+- 实现：`tools/palette_extract.mjs`（每帧取 6 色 → OKLab 色差 <0.04 聚类、按出现帧数排名 → 前 12 色附 OKLCH，可选与目标色板逐色比对）；`tools/palette.py` 经 `_local_tools.run` 在断网沙箱内调用（实测沙箱内 Node 外连被拒 EPERM）。
+- 接入点：`ref_analyze` 新增 `palette` 步骤（默认步骤，位于 keyframes 之后）→ `references/<REF>/analysis/palette.json`，带输入指纹缓存；工作台「资产与基因库 → 参考与范例」在参考片卡片下显示色块。也可单独对任意图片目录运行，并用 `--tokens` 与某个风格色板比对。
+- 实测：REF-001 51 帧 0.4 s，与 STYLE-001 比对命中 6/8，色差数值与评估单一致。
+- 边界：结果只是风格学习的**候选证据**。小面积强调色会漏（cobaltDeep、细字白色），照片/肤色会混入（如 #af7de0、#958777），必须人工筛选；不得直接写进已批准风格。
+- material-color-utilities 与 color-thief 功能二选一，改为 watch。
+
+**blender-mcp 注册**
+- 执行 `claude mcp add blender -s user -- ~/.avs-tools/blender-mcp/bin/mcp-server`，在用户级配置中可用于所有项目。
+- 复核外传：轨迹记录（`record_trajectory_feedback` 等）会把截图上传到 Supabase，前提是遥测开启且用户同意；本机安装版本缺少上游不公开的 `config.py`（遥测地址与密钥所在），遥测模块无法初始化，加上启动器设置的三个关闭遥测环境变量，双重关闭。
+- 云端生成与在线资产工具（`generate_*`、`search_assets`、`import_asset`）仍保留在工具列表里，需要在 Blender addon 中填 API key 并打开开关才可用；按 E3 不开启，使用前须用户对具体操作明确授权。
+- 工作台 Agent 仍不能使用（不在其工具白名单中）。
+

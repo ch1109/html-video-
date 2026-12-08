@@ -12,7 +12,7 @@
 | E1 | skill 接入方式：**审计后入库，并配中文路由**。每个仓库锁定 commit，原样收录 skill 实际用到的文本和代码，附来源和许可。中文路由 skill 说明三件事：什么片型用哪个 skill；如何改走平台的引擎和关卡出片；哪些步骤已禁用。工作台 Agent 和用户在 Claude Code 中都能调用 |
 | E2 | 重依赖：**全部安装**，包括 Blender + blender-mcp/blender-skills、Manim + TinyTeX、rembg + Real-ESRGAN、EffectCraft。每项都先在隔离环境实测，再接入 |
 | E3 | 联网：**全部保持离线**。配音用平台已有的 macOS say 占位或用户录音；字体用本地 OFL 字体；CDN 上的库改为本地 npm 包；Openverse 和 ElevenLabs 不接入 |
-| E4 | 参考片取色（color-thief + culori）：**暂不接入**，仍为 trial |
+| E4 | 参考片取色（color-thief + culori）：**暂不接入**，仍为 trial。2026-12-08 用户改为**接入**，实施见 ADR-011 §8 |
 
 ## 1. 功能需求
 

@@ -6,7 +6,7 @@
 观察解读与基因归纳不在本工具内：由模型据这些证据撰写 motion.md。
 
 用法：
-  ref_analyze.py --ref references/REF-001 [--steps shots,keyframes,events,transcript,audio,table] [--force]
+  ref_analyze.py --ref references/REF-001 [--steps shots,keyframes,palette,events,transcript,audio,table] [--force]
   ref_analyze.py --ref R --process NAME --range a,b [--every-frame]      # 连续过程帧
   ref_analyze.py --ref R --measure NAME -- curve --from 1 --to 2 --roi x,y,w,h   # 定点测量（参数原样交给 measure）
 """
@@ -23,10 +23,12 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import _hf  # noqa: E402
+from tools import _local_tools as lt  # noqa: E402
+from tools import palette as pal  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 from tools.align_audio import parse_hf_transcribe_stdout  # noqa: E402
 
-ALL_STEPS = ("shots", "keyframes", "events", "transcript", "audio", "table")
+ALL_STEPS = ("shots", "keyframes", "palette", "events", "transcript", "audio", "table")
 SECTION_MAX_SEC = 60.0   # HyperFrames measure probe 建议：长片按 cut 分段、每段 ≤ 60 s
 THUMB_W = 270            # 入库研究帧宽度（仅本地学习授权，见 source.json）
 OVERVIEW_COLS = 9
@@ -174,6 +176,22 @@ class Analyzer:
                         str(self.ref / "keyframes" / "overview.jpg")], check=True)
         write_with_inputs(out, {"frames": files, "overview": "overview.jpg"}, inputs)
         return f"{len(files)} keyframes"
+
+    def palette(self) -> str:
+        """关键帧全片主色候选（colorthief + culori，断网沙箱）。仅为证据，须人工剔除照片/肤色等非风格色。"""
+        frames = json.loads((self.ref / "keyframes" / "keyframes.json").read_text(encoding="utf-8"))["frames"]
+        out = self.an / "palette.json"
+        inputs = {"ref": self.sha, "step": "palette", "n": len(frames), "params": pal.DEFAULTS, "versions": pal.versions()}
+        if self._skip(out, inputs):
+            return "cached"
+        try:
+            data = pal.extract([self.ref / "keyframes" / f["file"] for f in frames])
+        except lt.ToolError as e:
+            raise RuntimeError(str(e)) from e
+        data.pop("params", None)
+        data.pop("versions", None)
+        write_with_inputs(out, {"source": "keyframes/shot-*.jpg", "note": "候选证据，非已批准色板", **data}, inputs)
+        return f"{len(data['colors'])} colors / {data['frames']} frames"
 
     def events(self) -> str:
         secs = sections(self._shots())

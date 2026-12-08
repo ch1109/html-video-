@@ -45,6 +45,7 @@
 - S8：本机工具以项目目录为 cwd 运行子进程，`--project` 传相对路径会被二次拼接，产物写进项目内嵌套目录；封装里一律 `Path(project).resolve()`
 - S8：Blender 中文立体字的倒角稍大（>0.01）笔画就自交发糊；Real-ESRGAN 会改坏小号中文字形、给小圆点加青边，文字画面用矢量重渲，不靠超分
 - S8：ffmpeg `-loop 1` 的图片输入默认 25fps，叠到 30fps 素材上会丢帧；要么加 `-framerate 30`，要么以素材为主输入并用 `-fps_mode passthrough`，并用 `-count_frames` 核对帧数
+- S8：`npm install <包>` 改 lock 时会把 sharp 等的可选平台包（含本机 darwin-arm64）一并剪掉（npm 11 已知问题）；加依赖改为手改 package.json 后 `npm install --ignore-scripts`，并核对 lock 差异里没有 `-    "node_modules/` 删除行
 
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
@@ -60,4 +61,4 @@
 - S1 配音：TTS 占位（用户 2026-12-05 决定）；S3 长片亦使用 `tts-preview` 占位配音（正式商业发布需替换真人配音）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）
 - S7（2026-12-07，见 `system/decisions/ADR-010-s7-remotion-engine.md`）：引擎注册表与 Remotion 第三引擎已实施（批次 A–H）；对照片 `PROJECT-S7-RMT-CMP` 待用户审看；批次 I 的工具目录与前三项评估已完成（I1–I2）；W3b 余项与 Q1/Q2 排在后面
-- S8（2026-12-08，见 `system/decisions/ADR-011-s8-motion-toolkit.md`）：第三方 skill、动效库、Blender / Manim / rembg / Real-ESRGAN、工作台工具箱页已实施；样例项目 PROJECT-S8-TOOL-SAMPLES 与审看页 `review/index.html` 待用户审看；参考片取色（E4）维持暂不接入；blender-mcp 未注册（建议需要时再手动注册）；Theatre.js 已安装未做渲染测试；Remotion 是否作为默认引擎仍待用户决定
+- S8（2026-12-08，见 `system/decisions/ADR-011-s8-motion-toolkit.md`）：第三方 skill、动效库、Blender / Manim / rembg / Real-ESRGAN、工作台工具箱页已实施；样例项目 PROJECT-S8-TOOL-SAMPLES 与审看页 `review/index.html` 待用户审看；参考片取色（E4）已按用户决定接入、blender-mcp 已注册（ADR-011 §8）；Theatre.js 已安装未做渲染测试；Remotion 是否作为默认引擎仍待用户决定

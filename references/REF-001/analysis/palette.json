@@ -1,0 +1,145 @@
+{
+  "inputs": {
+    "ref": "4052e686b00f6604e225f23abab3b10dff599eb93d5b58e19afdf35fce996ba6",
+    "step": "palette",
+    "n": 51,
+    "params": {
+      "colors": 6,
+      "merge": 0.04,
+      "top": 12,
+      "hit": 0.05
+    },
+    "versions": {
+      "colorthief": "3.5.0",
+      "culori": "4.0.2"
+    }
+  },
+  "source": "keyframes/shot-*.jpg",
+  "note": "候选证据，非已批准色板",
+  "frames": 51,
+  "colorsPerFrame": 6,
+  "mergeDE": 0.04,
+  "clusters": 42,
+  "colors": [
+    {
+      "hex": "#c1c6cb",
+      "frames": 49,
+      "share": 0.961,
+      "oklch": [
+        0.824,
+        0.009,
+        248
+      ]
+    },
+    {
+      "hex": "#acb0ac",
+      "frames": 31,
+      "share": 0.608,
+      "oklch": [
+        0.753,
+        0.007,
+        146
+      ]
+    },
+    {
+      "hex": "#60626e",
+      "frames": 29,
+      "share": 0.569,
+      "oklch": [
+        0.499,
+        0.019,
+        278
+      ]
+    },
+    {
+      "hex": "#172924",
+      "frames": 18,
+      "share": 0.353,
+      "oklch": [
+        0.263,
+        0.026,
+        175
+      ]
+    },
+    {
+      "hex": "#958777",
+      "frames": 16,
+      "share": 0.314,
+      "oklch": [
+        0.631,
+        0.029,
+        71
+      ]
+    },
+    {
+      "hex": "#313242",
+      "frames": 14,
+      "share": 0.275,
+      "oklch": [
+        0.323,
+        0.028,
+        282
+      ]
+    },
+    {
+      "hex": "#1c35c8",
+      "frames": 14,
+      "share": 0.275,
+      "oklch": [
+        0.43,
+        0.225,
+        267
+      ]
+    },
+    {
+      "hex": "#af7de0",
+      "frames": 12,
+      "share": 0.235,
+      "oklch": [
+        0.679,
+        0.149,
+        306
+      ]
+    },
+    {
+      "hex": "#181714",
+      "frames": 10,
+      "share": 0.196,
+      "oklch": [
+        0.205,
+        0.006,
+        92
+      ]
+    },
+    {
+      "hex": "#5357cd",
+      "frames": 8,
+      "share": 0.157,
+      "oklch": [
+        0.521,
+        0.179,
+        277
+      ]
+    },
+    {
+      "hex": "#d6d4d0",
+      "frames": 7,
+      "share": 0.137,
+      "oklch": [
+        0.87,
+        0.006,
+        85
+      ]
+    },
+    {
+      "hex": "#46659d",
+      "frames": 6,
+      "share": 0.118,
+      "oklch": [
+        0.509,
+        0.097,
+        262
+      ]
+    }
+  ]
+}
