@@ -106,6 +106,25 @@ def test_end_to_end_first_cut_via_mcp(tmp_pid):
                 if j["status"] != "running" or time.monotonic() > deadline:
                     break
                 await anyio.sleep(1)
+            # S11-T2.1：草拟分镜若留了「〔待填〕」，首版停在 plan 交给导演；补写后关掉 autoDraft 续跑
+            j1 = j
+            if '"placeholderScenes"' in (j1.get("logs") or ""):
+                sb = (await call("project_get", {"projectId": tmp_pid}))["storyboard"]
+                def fill(v):
+                    if isinstance(v, dict):
+                        return {k: fill(x) for k, x in v.items()}
+                    if isinstance(v, list):
+                        return [fill(x) for x in v]
+                    return "补写文案" if v == "〔待填〕" else v
+                for sc in sb["scenes"]:
+                    sc["params"] = fill(sc.get("params") or {})
+                await call("project_save_storyboard", {"projectId": tmp_pid, "storyboard": sb})
+                job = await call("project_first_cut", {"projectId": tmp_pid, "autoDraft": False, "stopAfter": "check"})
+                deadline = time.monotonic() + 600
+                while True:
+                    j = await call("job_get", {"jobId": job["id"], "waitSec": 30, "logTail": 2000})
+                    if j["status"] != "running" or time.monotonic() > deadline:
+                        break
             jobs = await call("job_list", {})
             qc = await call("project_qc_explain", {"projectId": tmp_pid})
             pipe = await call("project_pipeline", {"projectId": tmp_pid})

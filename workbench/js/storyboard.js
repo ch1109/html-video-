@@ -306,8 +306,12 @@ export async function renderStoryboardView(container, ctx) {
     saveErrors = [];
     selSceneIdx = 0;
     selShotIdx = 0;
-    const warnHint = res.warnings?.length ? `（${res.warnings.length} 条提醒）` : "";
-    ctx.toast(`智能拆幕完成：${res.sceneCount ?? sb.scenes.length} 幕 / ${res.shotCount ?? 0} 镜${warnHint}`);
+    const holes = (res.warnings || []).filter((w) => w.startsWith("PARAM_PLACEHOLDER")).length;
+    const others = (res.warnings?.length || 0) - holes;
+    const warnHint = [holes ? `${holes} 幕有参数标「〔待填〕」，补写后才能装配` : "", others ? `${others} 条提醒` : ""]
+      .filter(Boolean).join("；");
+    const warnText = warnHint ? `（${warnHint}）` : "";
+    ctx.toast(`智能拆幕完成：${res.sceneCount ?? sb.scenes.length} 幕 / ${res.shotCount ?? 0} 镜${warnText}`);
     draw();
     return res;
   }

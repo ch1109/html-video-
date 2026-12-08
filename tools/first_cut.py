@@ -1097,6 +1097,7 @@ def run_first_cut(
     sb_path = proj_dir / "plan" / "storyboard.json"
     sb_data = _read_json_safe(sb_path)
     has_sb = isinstance(sb_data, dict) and isinstance(sb_data.get("scenes"), list) and len(sb_data["scenes"]) > 0
+    draft_info: dict[str, Any] | None = None
     if (not has_sb) or auto_draft:
         _log("正在由脚本自动草拟分镜 plan/storyboard.json...")
         try:
@@ -1142,6 +1143,14 @@ def run_first_cut(
     _log("正在规划时间轴与生成 timing.js...")
     r_plan = studio.plan_project(proj_dir, rebase=(driver == "speech"))
     if _merge_step(res, "plan", r_plan, fail_next_action="修正 storyboard 时间轴或对齐锚点后重试"):
+        return res
+    holes = [w for w in (draft_info or {}).get("warnings") or [] if w.startswith("PARAM_PLACEHOLDER")]
+    if holes:  # S11-T2.1：草拟分镜留了占位，装配会阻断；停在 plan，交给导演补写
+        res.status = "needs-review"
+        res.metrics["finalStatus"] = _load_project_cfg(proj_dir, pid).get("status")
+        res.metrics["placeholderScenes"] = len(holes)
+        res.nextAction = ("分镜里有「〔待填〕」参数（见 DRAFT_WARNING）：用 project.save_storyboard 补写后，"
+                          "以 autoDraft=false 再跑 project.first_cut（或 assemble → check）")
         return res
     if stop_after == "plan":
         res.metrics["finalStatus"] = _load_project_cfg(proj_dir, pid).get("status")

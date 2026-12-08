@@ -374,6 +374,26 @@ async function run() {
       }
     }
 
+    // S11-T2.1：草拟只填脚本里有的内容，其余标「〔待填〕」；这里模拟导演补写后保存
+    const holeCount = JSON.stringify(draftedSb).split("〔待填〕").length - 1;
+    console.log(`E2E_PLACEHOLDERS ${holeCount}`);
+    if (holeCount > 0) {
+      const saved = await page.evaluate(async (sbJson) => {
+        const fill = (v) => Array.isArray(v) ? v.map(fill)
+          : (v && typeof v === "object") ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]))
+          : (v === "〔待填〕" ? "补写文案" : v);
+        const sb = JSON.parse(sbJson);
+        for (const sc of sb.scenes) sc.params = fill(sc.params || {});
+        const r = await fetch("/api/projects/PROJECT-E2E-W2/storyboard", {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ storyboard: sb }),
+        });
+        return r.status;
+      }, JSON.stringify(draftedSb));
+      assert.equal(saved, 200, "补写后的分镜应能保存");
+      await page.reload({ waitUntil: "networkidle0" });
+      await page.waitForSelector("#sb-btn-first-cut");
+    }
+
     // 首版向导：以确定性模式 stopAfter="check" 真实跑通 plan → assemble → preview → check
     await page.click("#sb-btn-first-cut");
     await page.waitForSelector("#first-cut-form");
