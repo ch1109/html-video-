@@ -23,8 +23,8 @@ NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-]{0,63}$")
 TOOLS: dict[str, tuple[str, str, str]] = {
     "blender": ("5.3.0", "blender/5.3.0/Blender.app/Contents/MacOS/Blender", "scripts/install/blender.sh"),
     "manim": ("0.22.1", "manim/venv/bin/manim", "scripts/install/manim.sh"),
-    "rembg": ("2.0.69", "rembg/venv/bin/rembg", "scripts/install/rembg.sh"),
-    "realesrgan": ("0.2.0", "realesrgan/realesrgan-ncnn-vulkan", "scripts/install/realesrgan.sh"),
+    "rembg": ("2.0.89", "rembg/venv/bin/python", "scripts/install/rembg.sh"),
+    "realesrgan": ("0.2.5.0", "realesrgan/realesrgan-ncnn-vulkan", "scripts/install/realesrgan.sh"),
     "effectcraft": ("", "effectcraft/bin/effectcraft", "scripts/install/effectcraft.sh"),
 }
 
@@ -96,6 +96,40 @@ def register(project: Path, *, asset_id: str, path: Path, tool: str, license: st
              "purpose": purpose or f"{tool} 本地生成"}
     stored, _ = _register_asset(project, entry)
     return stored
+
+
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+VIDEO_EXT = {".mp4", ".mov", ".webm", ".m4v", ".mkv"}
+PRORES_4444 = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"]
+
+
+def source_license(project: Path, src: Path) -> tuple[str, str | None]:
+    """派生素材（抠图/超分）继承源素材授权；源文件未在 assets.json 登记则为 unverified（商用成片会被拦截）。"""
+    import json
+    f = project / "assets" / "assets.json"
+    rows = json.loads(f.read_text(encoding="utf-8")).get("assets", []) if f.is_file() else []
+    rel = src.relative_to(project.resolve()).as_posix()
+    row = next((a for a in rows if a.get("path") == rel), None)
+    return (row.get("license", "unverified"), row.get("id")) if row else ("unverified", None)
+
+
+def video_fps(video: Path) -> str:
+    cp = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                         "-of", "csv=p=0", str(video)], capture_output=True, text=True, check=True)
+    return cp.stdout.strip() or "30"
+
+
+def extract_frames(video: Path, dst: Path) -> str:
+    dst.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), str(dst / "f%05d.png")], check=True)
+    return video_fps(video)
+
+
+def encode_frames(src: Path, fps: str, out: Path, codec: list[str], audio_from: Path | None = None) -> subprocess.CompletedProcess:
+    cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", fps, "-i", str(src / "f%05d.png")]
+    if audio_from is not None:
+        cmd += ["-i", str(audio_from), "-map", "0:v", "-map", "1:a?", "-c:a", "aac", "-shortest"]
+    return subprocess.run([*cmd, *codec, str(out)], capture_output=True, text=True)
 
 
 def tail(cp: subprocess.CompletedProcess, n: int = 600) -> str:

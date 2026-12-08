@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from tools import _local_tools as lt
-from tools import blender_render, manim_clip, studio
+from tools import blender_render, manim_clip, matte, studio, upscale
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
@@ -108,3 +108,64 @@ def test_manim_clip_real(tmp_path):
     row = json.loads((p / "assets/assets.json").read_text(encoding="utf-8"))["assets"][0]
     assert row["id"] == "manim-eq" and row["provider"] == "local:manim@0.22.1"
     assert manim_clip.render(p, "assets/manim/eq.py", "Bad;rm", "x").issues[0]["code"] == "SCENE_INVALID"
+
+
+def _alpha_range(path: Path) -> tuple[int, int]:
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf",
+                          "alphaextract,signalstats,metadata=print:file=-", "-frames:v", "1", "-f", "null", "-"],
+                         capture_output=True, text=True).stdout
+    val = lambda k: int(float(out.split(f"lavfi.signalstats.{k}=")[1].split()[0]))  # noqa: E731
+    return val("YMIN"), val("YMAX")
+
+
+def _synthetic(p: Path, name: str = "card.png") -> str:
+    """深色纹理底上的一张浅色卡片（有明确主体，供抠图/超分实测）。"""
+    dst = p / "assets/raw" / name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "gradients=s=256x256:c0=0x2b2523:c1=0x14110f:seed=3",
+                    "-vf", "drawbox=x=72:y=56:w=112:h=144:color=0xf3efe4:t=fill,drawbox=x=72:y=56:w=112:h=22:color=0xc83226:t=fill",
+                    "-frames:v", "1", str(dst)], check=True)
+    return dst.relative_to(p).as_posix()
+
+
+def test_source_license_inherits(tmp_path):
+    p = _proj(tmp_path)
+    rel = _synthetic(p)
+    assert lt.source_license(p, (p / rel).resolve()) == ("unverified", None)
+    (p / "assets/assets.json").write_text(json.dumps({"assets": [{"id": "AST-1", "path": rel, "license": "commercial-ok"}]}),
+                                          encoding="utf-8")
+    assert lt.source_license(p, (p / rel).resolve()) == ("commercial-ok", "AST-1")
+
+
+def test_matte_upscale_param_validation(tmp_path):
+    p = _proj(tmp_path)
+    rel = _synthetic(p)
+    assert matte.matte(p, rel, "x", model="cloud").issues[0]["code"] in {"MODEL_INVALID", "TOOL_MISSING"}
+    assert upscale.upscale(p, rel, "x", model="photo", scale=2).issues[0]["code"] in {"MODEL_INVALID", "TOOL_MISSING"}
+    assert matte.matte(p, "../x.png", "x").issues[0]["code"] in {"PATH_OUTSIDE_PROJECT", "TOOL_MISSING"}
+
+
+@pytest.mark.skipif(not (lt.TOOLS_HOME / "rembg/models/isnet-general-use.onnx").exists(), reason="rembg 未安装（scripts/install/rembg.sh）")
+def test_matte_real(tmp_path):
+    """真实抠图：断网沙箱内 isnet 模型，结果同时含全透明与不透明像素；未登记源 → unverified + 警告。"""
+    p = _proj(tmp_path)
+    res = matte.matte(p, _synthetic(p), "card")
+    assert res.final_status() == "pass", res.issues
+    assert _alpha_range(p / "assets/generated/matte/card/card.png") == (0, 255)
+    assert res.metrics["license"] == "unverified" and any(i["code"] == "DERIVED_LICENSE" for i in res.issues)
+
+
+@pytest.mark.skipif(not lt.tool_path("realesrgan").exists(), reason="Real-ESRGAN 未安装（scripts/install/realesrgan.sh）")
+def test_upscale_real(tmp_path):
+    """真实超分：256 → 1024（GPU / MoltenVK，断网沙箱）；继承 commercial-ok 授权并记录 derivedFrom。"""
+    p = _proj(tmp_path)
+    rel = _synthetic(p)
+    (p / "assets/assets.json").write_text(json.dumps({"assets": [{"id": "AST-1", "path": rel, "license": "commercial-ok", "sha256": "x"}]}),
+                                          encoding="utf-8")
+    res = upscale.upscale(p, rel, "card", model="anime")
+    assert res.final_status() == "pass", res.issues
+    w = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width", "-of", "csv=p=0",
+                        str(p / "assets/generated/upscale/card/card.png")], capture_output=True, text=True).stdout.strip()
+    assert w == "1024"
+    row = next(a for a in json.loads((p / "assets/assets.json").read_text(encoding="utf-8"))["assets"] if a["id"] == "upscale-card")
+    assert row["license"] == "commercial-ok" and row["params"]["derivedFrom"] == "AST-1"

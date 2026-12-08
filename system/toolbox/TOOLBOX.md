@@ -41,11 +41,11 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | [m-bain/whisperX](https://github.com/m-bain/whisperX) | 26.6k | BSD-2-Clause | 2026-11-21 | **adopt** | — | 语音对齐 | — | 经 _privacy 离线 | S0 起在用 | — |
 | [modelscope/FunASR](https://github.com/modelscope/FunASR) | 21.2k | MIT | 2026-12-07 | **adopt** | — | 中文 ASR 与对齐 | — | 经 _privacy 离线 | S0 起在用（默认对齐引擎） | — |
+| [danielgatis/rembg](https://github.com/danielgatis/rembg) | 26.0k | MIT | 2026-12-04 | **adopt** | — | 图片抠图（素材去背景） | — | 首次运行会从 GitHub 下载模型：改为预下载并校验 sha256 | S8-J4c 已接入：rembg 2.0.89（CPU，34 个依赖哈希锁定）+ isnet-general-use / u2net_human_seg 本地模型（sha256 锁定，md5 与上游一致）；只用这两个本地模型，云端 session 不可用；断网沙箱实测：1080×1920 图 21 s（含模型加载），640 宽视频约 1 帧/秒，透明 ProRes 4444；授权继承源素材 | — |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | 38.0k | BSD-3-Clause | 2024-08-06 | **adopt** | — | 图片和视频超分修复 | — | 用 ncnn-vulkan 预编译版，离线 | S8-J4c 已接入：ncnn-vulkan 官方 macOS 包 20220424（universal，sha256 锁定，二进制无联网代码），Apple GPU（MoltenVK）；断网沙箱实测 220→880 px 2.6 s、1080×1920→4× 约 17 s；能去掉 JPEG 块状噪点，但 photo 模型会让浅色底略微偏暖；透明 PNG 保留 alpha；授权继承源素材 | — |
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | 6.3k | Unlicense | 2026-12-07 | **trial** | — | 按静音/运动自动粗剪实拍或口播素材 | 无（现有流程不处理实拍粗剪） | 纯本地 | 用户提供实拍素材时有价值 | — |
 | [adefossez/demucs](https://github.com/adefossez/demucs) | 3.7k | MIT | 2026-10-26 | **trial** | — | 参考片人声/BGM 分离 | 无 | 纯本地；依赖 torch，体积大 | 学习参考片音乐/口播节奏时有价值 | — |
 | [nomadkaraoke/python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator) | 1.5k | MIT | 2026-12-01 | **trial** | — | 多模型音源分离封装 | 与 demucs 二选一 | 首次运行会下载模型（需确认来源与离线缓存） | 同上 | — |
-| [danielgatis/rembg](https://github.com/danielgatis/rembg) | 26.0k | MIT | 2026-12-04 | **trial** | adopt | 图片抠图（素材去背景） | — | 首次运行会从 GitHub 下载模型：改为预下载并校验 sha256 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4） | — |
-| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | 38.0k | BSD-3-Clause | 2024-08-06 | **trial** | adopt | 图片和视频超分修复 | — | 用 ncnn-vulkan 预编译版，离线 | S8 用户同意接入（E1/E2，2026-12-07）；接入完成前保持 trial（R4；上游自 2024-08 起停更） | — |
 | [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | 5.8k | BSD-3-Clause | 2026-12-05 | **watch** | — | 参考片镜头切分 | 与 hyperframes measure cuts 重叠，做对照 | 纯本地 | 实测：在动态图形参考片上召回和精度都不如 HF measure cuts（抽帧判读见评估单）；只在实拍素材场景下值得重测 | [pyscenedetect.md](evals/pyscenedetect.md) |
 | [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | 27.3k | MIT | 2026-11-25 | **watch** | — | ASR | 与 FunASR / WhisperX 重叠 | — | 中文以 FunASR 为主，暂不需要 | — |
 | [mifi/lossless-cut](https://github.com/mifi/lossless-cut) | 46.8k | GPL-2.0 | 2026-12-07 | **watch** | — | 桌面无损剪切工具 | — | 桌面 GUI | GPL；只作为外部工具列入目录，不集成 | — |
