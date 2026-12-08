@@ -125,6 +125,6 @@
       "runId": "RUN-20261208-222149-b3fb"
     }
   ],
-  "notes": "进度（2026-12-08）：引擎 html-director；output_video.html、STYLE_PACK.md、plan/storyboard.json、composition/assets/mix.wav（26.0s，-15.94 LUFS）已完成；6 幕草稿预览已逐幕看过并修订（previews/draft-SC0x-S00.png）。阻塞：checks/snapshots/ 需用 node tools/export_html_video.mjs --snapshots 生成，Agent 的 Shell 权限被拒；放行后依次 preview → check → render → task.deliver。plan/build_audio.py 是未执行的备用脚本，可删。",
-  "updatedAt": "2026-12-08T22:05:02"
+  "notes": "S11-T3 第一条真实任务（Claude 自拟脚本，非用户下发）。v002 已交付待用户验收；占位配音，正式发布前需换真人配音并重新对齐。过程与卡点见 specs/S11-agent-workbench/evidence/t3-first-task.md",
+  "updatedAt": "2026-12-08T22:23:25"
 }
