@@ -43,8 +43,8 @@ def test_list_tools_excludes_human_and_respects_levels():
 
     names, ro = _run(go)
     assert "project_render" in names and "toolbox_run" in names and "project_frames" in names
-    for human in ("project_approve", "style_promote", "feedback_review", "feedback_delete", "agent_revise",
-                  "agent_first_cut", "studio_open_engine"):
+    for human in ("project_approve", "style_promote", "feedback_review", "feedback_delete",
+                  "studio_open_engine"):
         assert human not in names
     assert "project_render" not in ro and "project_list" in ro
 

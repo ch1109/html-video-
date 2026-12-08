@@ -102,10 +102,7 @@ export const api = {
   },
   uploadMedia: (formData) => request("/api/media/upload", { method: "POST", body: formData }),
   listReferences: () => request("/api/references"),
-  startRevision: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/revisions`, {
-    method: "POST",
-    body: JSON.stringify(payload),
-  }),
+  getHandoff: (id, ids = []) => request(`/api/projects/${encodeURIComponent(id)}/handoff${ids.length ? `?ids=${encodeURIComponent(ids.join(","))}` : ""}`),
   listRevisions: (id) => request(`/api/projects/${encodeURIComponent(id)}/revisions`),
   inbox: () => request("/api/inbox"),
   getToolbox: () => request("/api/toolbox"),
@@ -132,10 +129,6 @@ export const api = {
   }),
   getPipeline: (id) => request(`/api/projects/${encodeURIComponent(id)}/pipeline`),
   draftStoryboard: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/draft-storyboard`, {
-    method: "POST",
-    body: JSON.stringify(payload),
-  }),
-  startAgentFirstCut: (id, payload = {}) => request(`/api/projects/${encodeURIComponent(id)}/agent-first-cut`, {
     method: "POST",
     body: JSON.stringify(payload),
   }),

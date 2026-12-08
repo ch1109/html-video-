@@ -56,32 +56,6 @@
       }
     },
     {
-      "id": "agent.first_cut",
-      "summary": "工作台内置 Agent 首版导演",
-      "level": "human",
-      "long": false,
-      "params": {
-        "type": "object",
-        "properties": {},
-        "required": [],
-        "additionalProperties": false
-      },
-      "humanReason": "同上：防止嵌套；外部 Agent 用 project.first_cut 或逐步操作"
-    },
-    {
-      "id": "agent.revise",
-      "summary": "把批注交给工作台内置 Agent 修订",
-      "level": "human",
-      "long": false,
-      "params": {
-        "type": "object",
-        "properties": {},
-        "required": [],
-        "additionalProperties": false
-      },
-      "humanReason": "防止 Agent 嵌套拉起 Agent；外部 Agent 应直接用 project.* 操作自己修"
-    },
-    {
       "id": "feedback.add",
       "summary": "新增批注（记为 Agent 自查，不冒充用户）",
       "level": "project",
@@ -149,6 +123,30 @@
         "additionalProperties": false
       },
       "humanReason": "批注是用户的审片记录，Agent 不得删除"
+    },
+    {
+      "id": "feedback.handoff",
+      "summary": "修订交接指令：把待处理批注整理成一段给 Agent 会话的话（ids 缺省为全部待处理）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "ids": {
+            "type": "string",
+            "description": "逗号分隔的批注编号，如 FB-001,FB-003"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
     },
     {
       "id": "feedback.list",
@@ -1367,7 +1365,7 @@
     },
     {
       "id": "revision.list",
-      "summary": "工作台 Agent 修订记录",
+      "summary": "修订轮次：按修复版本归并的 fixed 批注（FIX-vNNN）与历史内置 Agent 记录（REV-NNN）",
       "level": "read",
       "long": false,
       "params": {

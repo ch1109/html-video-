@@ -6,7 +6,8 @@
 
 谁能做什么：
 - agent：只能 → in_progress / fixed，或修不好时退回进入修订前的状态；**永远不能 → verified**；
-- user：只能 → open / verified / reopened / ignored；批注处于 in_progress 时被锁定。
+- user：只能 → open / verified / reopened / ignored；批注处于 in_progress 时只能「收回」为 open
+  （修订由用户自己的 Agent 会话完成，工作台不掌握其进程；Agent 中途放弃时靠这一步解锁，ADR-013）。
 
 每次变化都追加到 item["history"]，记录 by / at / from / to / version / revisionId / note。
 """
@@ -154,8 +155,8 @@ def transition(
     if by == "user":
         if to not in USER_TARGETS:
             raise FeedbackError("STATUS_AGENT_ONLY", f"状态 {to} 只能由修订任务设置")
-        if cur == "in_progress":
-            raise FeedbackError("FEEDBACK_LOCKED", f"{item.get('id')} 正在修订中，任务结束后再操作", 409)
+        if cur == "in_progress" and to != "open":
+            raise FeedbackError("FEEDBACK_LOCKED", f"{item.get('id')} 正在修订中；Agent 已放弃的话先「收回」为待处理", 409)
         if to == "reopened" and not (note or "").strip():
             raise FeedbackError("NOTE_REQUIRED", "退回重修必须写明还有什么问题")
     elif by == "agent":

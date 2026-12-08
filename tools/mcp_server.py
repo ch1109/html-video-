@@ -99,7 +99,7 @@ def build_server(ctx: reg.Ctx) -> Server:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(reg.ROOT))
-    ap.add_argument("--scope-project", default=None, help="只允许操作这个项目（工作台内置 Agent 用）")
+    ap.add_argument("--scope-project", default=None, help="只允许操作这个项目（给只负责一个项目的 Agent 会话收窄权限）")
     ap.add_argument("--levels", default=",".join(reg.AGENT_LEVELS), help="开放的权限级别（human 永不开放）")
     ap.add_argument("--caller", default="mcp", choices=[c for c in reg.CALLERS if c != "cli"])
     a = ap.parse_args(argv)

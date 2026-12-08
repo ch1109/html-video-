@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * 工作台全栈浏览器 E2E 自动化回归（零 API 费用，基于隔离临时工作区 + fake_claude.py + 无头 Chrome）。
+ * 工作台全栈浏览器 E2E 自动化回归（零 API 费用，基于隔离临时工作区 + fake_external_agent.py + 无头 Chrome）。
+ * 工作台不拉起 Agent（ADR-013）：修订走「复制修订指令 → 外部 Agent 经 ops 接口标记 fixed → 工作台对照确认」。
  */
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
@@ -14,7 +15,7 @@ import { findChromeExecutable } from "../tools/export_html_video.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PY = path.join(REPO_ROOT, ".venv/bin/python");
-const FAKE_CLAUDE = path.join(REPO_ROOT, "tests/fixtures/fake_claude.py");
+const FAKE_AGENT = path.join(REPO_ROOT, "tests/fixtures/fake_external_agent.py");
 
 function sha256File(p) {
   return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
@@ -103,29 +104,14 @@ function setupSandbox() {
     statusHistory: [{ status: "awaiting_review", at: "2026-12-07T00:00:00" }],
   }, null, 2));
 
-  fs.writeFileSync(path.join(root, ".gitignore"), ".workbench/\n*.mp4\nnode_modules/\ntools\n");
-  execFileSync("git", ["-C", root, "init", "-q"]);
-  execFileSync("git", ["-C", root, "-c", "user.email=e2e@example.invalid", "-c", "user.name=e2e", "add", "-A"]);
-  execFileSync("git", ["-C", root, "-c", "user.email=e2e@example.invalid", "-c", "user.name=e2e", "commit", "-qm", "init"]);
-
-  const wrapper = path.join(tmp, "claude");
-  fs.writeFileSync(wrapper, `#!/bin/sh\nexec '${PY}' '${FAKE_CLAUDE}' "$@"\n`);
-  fs.chmodSync(wrapper, 0o755);
-
-  return { tmp, root, wrapper, revProj };
+  return { tmp, root, revProj };
 }
 
-function startWorkbench(root, wrapper) {
+function startWorkbench(root) {
   return new Promise((resolve, reject) => {
     const proc = spawn(PY, [path.join(REPO_ROOT, "tools/workbench.py"), "--port", "0", "--root", root], {
       cwd: REPO_ROOT,
-      env: {
-        ...process.env,
-        WORKBENCH_CLAUDE_BIN: wrapper,
-        FAKE_CLAUDE_COPY_EXPORT: "1",
-        FAKE_CLAUDE_OUTPUT_CHECK: "needs-review",
-        FAKE_CLAUDE_ADVANCE_AWAITING: "1",
-      },
+      env: process.env,
       stdio: ["ignore", "pipe", "pipe"],
     });
     let out = "";
@@ -148,7 +134,7 @@ function startWorkbench(root, wrapper) {
 
 async function run() {
   const sbx = setupSandbox();
-  const { proc, url } = await startWorkbench(sbx.root, sbx.wrapper);
+  const { proc, url } = await startWorkbench(sbx.root);
   const browser = await puppeteer.launch({
     executablePath: findChromeExecutable(),
     headless: true,
@@ -203,7 +189,7 @@ async function run() {
     assert.equal(savedSb.scenes[0].recipeRef, "SCN-lightbox-dossier@0.1.0");
     assert.ok(savedSb.scenes[0].params && savedSb.scenes[0].params.headline, "参数必须保存在 Scene 级");
 
-    // 3. 审片页：视频不销毁重建验证 + 打点批注 + Agent 修订 + 并排切音轨 + 确认 + 批准
+    // 3. 审片页：视频不销毁重建验证 + 打点批注 + 复制修订指令 + 外部 Agent 修订 + 并排切音轨 + 确认 + 批准
     await page.goto(`${url}/#review/PROJECT-E2E-REV`, { waitUntil: "networkidle0" });
     await page.waitForSelector("#rv-video-main");
     await page.evaluate(() => { document.querySelector("#rv-video-main").__e2eSentinel = "alive"; });
@@ -218,15 +204,26 @@ async function run() {
     const sentinel = await page.evaluate(() => document.querySelector("#rv-video-main")?.__e2eSentinel);
     assert.equal(sentinel, "alive", "安全区/倍速/提交批注/勾选批注绝不能重建 <video>");
 
-    // 发起 Agent 修订
-    await page.click("#fb-agent-go");
-    await page.waitForSelector("#ag-go");
-    await page.click("#ag-go");
+    // 复制修订指令（只含选中的批注，并写明闭环做法）
+    await browser.defaultBrowserContext().overridePermissions(url, ["clipboard-read", "clipboard-write"]);
+    await page.click("#fb-handoff");
+    // 剪贴板可用时出提示；不可用时界面退回弹窗显示全文（两种都是正常路径）
+    await page.waitForFunction(() => document.body.innerText.includes("已复制修订指令")
+      || document.querySelector("#modal-backdrop:not([hidden]) pre"), { timeout: 10000 });
+    const handoff = await page.evaluate(async () => {
+      const pre = document.querySelector("#modal-backdrop:not([hidden]) pre");
+      return pre ? `[modal]${pre.textContent}` : navigator.clipboard.readText();
+    });
+    console.error(`E2E_HANDOFF_PATH: ${handoff.startsWith("[modal]") ? "modal" : "clipboard"}`);
+    if (handoff.startsWith("[modal]")) await page.click("#modal-close");
+    assert.ok(handoff.includes("FB-001") && handoff.includes("feedback.mark") && handoff.includes("标题卡片亮度偏暗"), handoff);
 
-    // 等待修订完成与卡片出现
+    // 用户把指令交给自己的 Agent；这里用 fake_external_agent.py 走同一套 ops 接口模拟它修完一轮
+    execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-REV", "--ids", "FB-001"]);
+    await page.reload({ waitUntil: "networkidle0" });
     await page.waitForSelector("#rev-compare", { timeout: 25000 });
-    const hasChangedFiles = await page.evaluate(() => !!document.querySelector(".rev-files"));
-    assert.ok(hasChangedFiles, "修订卡片应展示改动文件列表");
+    const revCard = await page.$eval(".rev-card", (el) => el.innerText);
+    assert.ok(revCard.includes("FIX-v002") && revCard.includes("v001 → v002"), revCard);
 
     // 进入并排对照，验证默认右侧新版有声且可切换左右音轨
     await page.click("#rev-compare");
@@ -478,8 +475,7 @@ async function run() {
       const txt = host.innerText;
       return txt.includes("PROJECT-E2E-REV")
         && txt.includes("PROJECT-E2E-W2")
-        && txt.includes("PROJECT-E2E-CLONE")
-        && txt.includes("REV-001");
+        && txt.includes("PROJECT-E2E-CLONE");
     });
 
     if (screenshotDir) {

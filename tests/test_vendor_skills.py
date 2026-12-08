@@ -62,13 +62,27 @@ def test_router_paths_exist():
     assert bad == []
 
 
-def test_routers_registered_for_agent():
-    from tools import workbench_agent as wa
+def test_routers_well_formed():
+    """路由 skill 放在仓库 .claude/skills/，在本仓库里打开的 Claude Code 会自动发现（ADR-013）。"""
     routers = sorted(p.parent.name for p in (ROOT / ".claude" / "skills").glob("avs-*/SKILL.md"))
-    assert len(routers) == 5 and set(routers) <= set(wa.PROJECT_SKILLS)
-    tools = wa.allowed_tools("PROJECT-X")
+    assert len(routers) == 5
     for r in routers:
-        assert f"Skill({r})" in tools
         head = (ROOT / ".claude" / "skills" / r / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
         assert f"name: {r}" in head and "description:" in head
         assert "third_party/skills/RULES.md" in (ROOT / ".claude" / "skills" / r / "SKILL.md").read_text(encoding="utf-8")
+
+
+def test_remotion_skill_vendor_integrity():
+    """remotion-avs 的 vendor 文件与 SOURCE.md 记录的 sha256 一致（原在 test_workbench_agent.py）。"""
+    import hashlib
+    import re
+    skill = ROOT / ".claude" / "skills" / "remotion-avs"
+    head = (skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+    assert "name: remotion-avs" in head
+    rows = re.findall(r"^\| (\S+) \| ([0-9a-f]{64}) \|$", (skill / "SOURCE.md").read_text(encoding="utf-8"), re.M)
+    assert len(rows) == 8
+    for rel, digest in rows:
+        assert hashlib.sha256((skill / "vendor" / rel).read_bytes()).hexdigest() == digest, rel
+    listed = {r for r, _ in rows}
+    actual = {p.relative_to(skill / "vendor").as_posix() for p in (skill / "vendor").rglob("*") if p.is_file()}
+    assert actual == listed

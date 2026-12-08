@@ -48,7 +48,7 @@ def registry_routes() -> set[tuple[str, str]]:
 
 def test_route_extraction_is_not_silently_empty():
     routes = workbench_routes()
-    assert len(routes) >= 46, f"只提取到 {len(routes)} 条路由，正则可能漏匹配（workbench.py 写法变了？）"
+    assert len(routes) >= 45, f"只提取到 {len(routes)} 条路由，正则可能漏匹配（workbench.py 写法变了？）"
 
 
 def test_every_workbench_route_has_an_op_or_exemption():
@@ -99,5 +99,5 @@ def test_manifest_is_fresh():
 
 def test_human_ops_not_visible_to_agents():
     assert all(o.level != "human" for o in reg.visible_ops())
-    assert {"project.approve", "style.promote", "feedback.review", "feedback.delete", "agent.revise",
-            "agent.first_cut", "studio.open_engine"} <= {o.id for o in reg.OPS.values() if o.level == "human"}
+    assert {"project.approve", "style.promote", "feedback.review", "feedback.delete",
+            "studio.open_engine"} <= {o.id for o in reg.OPS.values() if o.level == "human"}

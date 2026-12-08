@@ -87,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     p_call = sub.add_parser("call", help="执行一个操作")
     p_call.add_argument("op")
     p_call.add_argument("--json", default="{}", dest="raw", help="参数（JSON 对象）")
-    p_call.add_argument("--project-scope", default=None, help="限定只能操作这个项目（工作台内置 Agent 用）")
+    p_call.add_argument("--project-scope", default=None, help="限定只能操作这个项目（给只负责一个项目的 Agent 会话收窄权限）")
     p_exp = sub.add_parser("export", help="写 system/registry/ops.json")
     p_exp.add_argument("--check", action="store_true", help="只检查清单是否最新，不写文件")
     a = ap.parse_args(argv)

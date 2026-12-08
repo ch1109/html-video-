@@ -324,12 +324,6 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.draft_storyboard_api(self.root, m.group(1), body))
             return
 
-        m = re.fullmatch(r"/api/projects/([^/]+)/agent-first-cut", path)
-        if m and method == "POST":
-            job = self.jobs.start_first_cut_agent(m.group(1), self._read_json_body())
-            self._send_json(202, {"ok": True, "job": job})
-            return
-
         m = re.fullmatch(r"/api/projects/([^/]+)/clone", path)
         if m and method == "POST":
             body = self._read_json_body()
@@ -420,15 +414,16 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self._send_json(200, api.delete_feedback(self.root, pid, fb_id))
                 return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/handoff", path)
+        if m and method == "GET":
+            ids = [x for x in ",".join(qs.get("ids") or []).split(",") if x]
+            self._send_json(200, api.handoff_api(self.root, m.group(1), ids or None))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/revisions", path)
-        if m:
-            if method == "GET":
-                self._send_json(200, {"revisions": api.list_revisions_api(self.root, m.group(1))})
-                return
-            if method == "POST":
-                job = self.jobs.start_revision(m.group(1), self._read_json_body())
-                self._send_json(202, {"ok": True, "job": job})
-                return
+        if m and method == "GET":
+            self._send_json(200, {"revisions": api.list_revisions_api(self.root, m.group(1))})
+            return
 
         m = re.fullmatch(r"/api/projects/([^/]+)/revisions/([^/]+)", path)
         if m and method == "GET":

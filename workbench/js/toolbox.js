@@ -107,7 +107,7 @@ export async function mountToolbox(el, ctx) {
         <section class="panel panel-tight">
           <div class="section-head" style="margin-bottom:10px">
             <h3 class="section-title">对项目素材运行本机工具</h3>
-            <span class="section-sub">S8-J4 锁版本安装在 ~/.avs-tools；工作台 Agent 不会调用这些工具</span>
+            <span class="section-sub">S8-J4 锁版本安装在 ~/.avs-tools；Agent 经 toolbox.run 在断网沙箱里调用</span>
           </div>
           ${runnerForm()}
         </section>

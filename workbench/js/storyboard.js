@@ -355,19 +355,10 @@ export async function renderStoryboardView(container, ctx) {
   }
 
   function openFirstCutModal() {
-    let fcMode = "deterministic"; // deterministic | agent
     const defaultAlign = container.querySelector("#sb-align-engine")?.value || "funasr";
     const hasSavedSb = Boolean(detail.storyboard && Array.isArray(detail.storyboard.scenes) && detail.storyboard.scenes.length > 0);
     ctx.openModal(`一键生成首版 · ${pid}`, `
       <form id="first-cut-form" class="agent-modal">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <span class="field-label" style="margin:0">编排模式</span>
-          <div class="segmented" id="fc-mode-seg">
-            <button type="button" data-fc-mode="deterministic" class="active">确定性流水线</button>
-            <button type="button" data-fc-mode="agent">Agent 导演自动编排</button>
-          </div>
-        </div>
-
         <div id="fc-det-opts" style="display:flex;flex-direction:column;gap:10px">
           <div class="form-grid-2">
             <div class="field">
@@ -393,30 +384,12 @@ export async function renderStoryboardView(container, ctx) {
           </div>
         </div>
 
-        <div id="fc-agent-opts" style="display:none;flex-direction:column;gap:10px">
-          <div class="form-grid-3">
-            <div class="field">
-              <label class="field-label" for="fc-model">模型</label>
-              <input class="input mono" id="fc-model" list="fc-model-list" placeholder="默认（跟随 Claude Code）">
-              <datalist id="fc-model-list"><option value="opus"><option value="sonnet"><option value="haiku"></datalist>
-            </div>
-            <div class="field">
-              <label class="field-label" for="fc-budget">预算上限（美元）</label>
-              <input class="input mono" id="fc-budget" type="number" min="0.5" max="50" step="0.5" value="5">
-            </div>
-            <div class="field">
-              <label class="field-label">成片导出</label>
-              <label class="agent-check"><input type="checkbox" id="fc-auto-render" checked> 编排完成自动渲染</label>
-            </div>
-          </div>
-          <div class="agent-guard">Agent 仅可读写本项目目录 · 不加载额外 MCP · 到达预算自动停机 · 支持随时在任务控制台取消</div>
-        </div>
-
         <div class="field">
-          <label class="field-label" for="fc-note">可选导演附言 <span class="field-hint">节奏偏好、重点镜头或画面风格提醒</span></label>
+          <label class="field-label" for="fc-note">本次说明 <span class="field-hint">写进版本记录（--changes）</span></label>
           <textarea class="textarea" id="fc-note" rows="2" placeholder="例如：开场 3 秒用高对比标题，中段节奏紧凑…"></textarea>
         </div>
 
+        <div class="agent-guard">这是确定性流水线（配音 → 对齐 → 草拟分镜 → 装配 → 检查 → 渲染），不做导演判断。要 Agent 导演首版，请在本仓库打开 Codex / Claude Code，告诉它脚本和想要的效果。</div>
         ${isDirty ? `<div class="agent-guard">提示：当前存在未保存的分镜草稿，建议先点击「校验并保存分镜」再执行${hasSavedSb ? "。" : "（未保存草稿不会自动写入磁盘）。"}</div>` : ""}
         <div id="fc-err" class="error-banner" hidden></div>
         <div class="agent-foot">
@@ -427,19 +400,8 @@ export async function renderStoryboardView(container, ctx) {
     `);
 
     const form = document.getElementById("first-cut-form");
-    const detBox = document.getElementById("fc-det-opts");
-    const agentBox = document.getElementById("fc-agent-opts");
     const errBox = document.getElementById("fc-err");
     document.getElementById("fc-cancel").addEventListener("click", () => ctx.closeModal());
-
-    form.querySelectorAll("#fc-mode-seg button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        fcMode = btn.dataset.fcMode;
-        form.querySelectorAll("#fc-mode-seg button").forEach((b) => b.classList.toggle("active", b === btn));
-        detBox.style.display = fcMode === "deterministic" ? "flex" : "none";
-        agentBox.style.display = fcMode === "agent" ? "flex" : "none";
-      });
-    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -449,34 +411,16 @@ export async function renderStoryboardView(container, ctx) {
       const note = document.getElementById("fc-note").value.trim();
       try {
         await syncScriptIfChanged();
-        if (fcMode === "deterministic") {
-          const payload = {
-            autoTts: document.getElementById("fc-auto-tts").checked,
-            alignEngine: document.getElementById("fc-align-engine").value || "funasr",
-            autoDraft: document.getElementById("fc-auto-draft").checked,
-            overwriteStoryboard: document.getElementById("fc-overwrite-sb").checked,
-            stopAfter: document.getElementById("fc-stop-after").value || "render",
-          };
-          if (note) payload.changes = note;
-          await ctx.jobs.trigger("first_cut", pid, payload);
-          ctx.closeModal();
-        } else {
-          if (typeof Notification !== "undefined" && Notification.permission === "default") {
-            Notification.requestPermission().catch(() => {});
-          }
-          const payload = {
-            model: document.getElementById("fc-model").value.trim() || null,
-            budgetUsd: Number(document.getElementById("fc-budget").value || 5),
-            autoRender: document.getElementById("fc-auto-render").checked,
-            note,
-          };
-          const out = await api.startAgentFirstCut(pid, payload);
-          ctx.closeModal();
-          ctx.toast("已启动 Agent 导演首版编排，可在任务控制台查看实时进度");
-          const jobId = out?.job?.id || out?.jobId;
-          if (jobId) ctx.jobs.watch(jobId);
-          else ctx.jobs.refresh();
-        }
+        const payload = {
+          autoTts: document.getElementById("fc-auto-tts").checked,
+          alignEngine: document.getElementById("fc-align-engine").value || "funasr",
+          autoDraft: document.getElementById("fc-auto-draft").checked,
+          overwriteStoryboard: document.getElementById("fc-overwrite-sb").checked,
+          stopAfter: document.getElementById("fc-stop-after").value || "render",
+        };
+        if (note) payload.changes = note;
+        await ctx.jobs.trigger("first_cut", pid, payload);
+        ctx.closeModal();
       } catch (err) {
         btn.disabled = false;
         errBox.textContent = err.message || "启动首版生成失败";

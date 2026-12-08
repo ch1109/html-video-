@@ -2,7 +2,7 @@
 """工作台任务存储与子进程运行器（S6-W1 T1.2 / T1.3）。
 
 职责单一：任务元数据持久化、日志落盘、子进程生命周期（启动 / 流式读取 / 取消）。
-不关心任务的业务含义；业务动作由 `workbench_api.JobManager` 与 `workbench_agent` 决定。
+不关心任务的业务含义；业务动作由 `workbench_api.JobManager` 决定。
 
 落盘布局（`<root>/.workbench/jobs/`，已在 .gitignore 中忽略）：
 - `<jobId>.json`：任务元数据（不含日志），每次状态变化整体原子重写；

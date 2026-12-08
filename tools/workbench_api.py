@@ -31,7 +31,7 @@ if __package__ in (None, ""):
 
 from tools.engines import registry as engine_registry  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
-from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_agent, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger  # noqa: E402
+from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -98,14 +98,11 @@ PROJECT_WRITE_ACTIONS = frozenset({
     "align_audio",
     "audio_mix",
     "first_cut",
-    "agent_revise",
-    "agent_first_cut",
     "toolbox_run",
 })
 ACTION_TIMEOUT_SEC: dict[str, float] = {
     "render": 1200.0,
     "first_cut": 1800.0,
-    "agent_first_cut": 1800.0,
     "assemble": 300.0,
     "check": 300.0,
     "plan": 300.0,
@@ -571,10 +568,9 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "audioInput": audio_info,
         "budget": budget,
         "feedback": feedback,
-        "revisions": workbench_agent.list_revisions(proj_dir),
+        "revisions": workbench_revisions.list_revisions(proj_dir, feedback),
         "revisionFrames": _collect_revision_frames(root, proj_dir),
         "deliverables": _collect_deliverables(root, proj_dir),
-        "agentRevisable": (proj_dir / "project.json").is_file() and (pj or {}).get("status") != "approved",
         "agentPrompt": build_agent_prompt(pid, feedback),
         "stylePackMd": style_pack_md,
     }
@@ -1001,16 +997,24 @@ def delete_feedback(root: Path, project_id: str, fb_id: str) -> dict[str, Any]:
     return {"items": new_items, "agentPrompt": build_agent_prompt(project_id, new_items)}
 
 
-def build_agent_prompt(project_id: str, items: list[dict[str, Any]]) -> str:
-    open_items = [it for it in items if it.get("status", "open") in workbench_feedback.PENDING]
-    if not open_items:
+def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[str] | None = None) -> str:
+    """生成「修订交接指令」：用户复制到自己的 Codex / Claude Code 会话（ADR-013，工作台不拉起 Agent）。"""
+    chosen = [it for it in items if it.get("status", "open") in workbench_feedback.PENDING
+              and (not ids or it.get("id") in ids)]
+    if not chosen:
         return f"项目 `{project_id}` 当前没有待处理的批注。"
+    proj = f"projects/{project_id}"
+    times = [round(float(it.get("timeSec") or 0), 2) for it in chosen]
+    mark = (".venv/bin/python tools/ops.py call feedback.mark --json "
+            f"'{{\"projectId\":\"{project_id}\",\"feedbackId\":\"FB-xxx\",\"status\":\"…\"}}'")
     lines = [
-        f"请按工作台审片批注文件 `projects/{project_id}/review/feedback.json` 局部修订项目 `{project_id}`（严禁无关大改）：",
+        f"在 AI Video Studio 仓库里局部修订项目 `{project_id}`。遵守 AGENTS.md 与 system/workflows/revise-video.md："
+        f"只改 `{proj}/` 内的文件，严禁无关大改，不改已批准的风格、配方与其他项目。",
         "",
+        f"## 待处理批注（`{proj}/review/feedback.json`）",
     ]
-    for it in open_items:
-        loc = f"@{it.get('timeSec', 0):.2f}s (F{it.get('frame', 0)})"
+    for it in chosen:
+        loc = f"@{float(it.get('timeSec') or 0):.2f}s (F{it.get('frame', 0)})"
         scope = "/".join(x for x in (it.get("sceneId"), it.get("shotId")) if x) or "整片"
         sev = "必改" if it.get("severity") == "must" else "建议"
         attr_tag = it.get("attribution") or "local-project"
@@ -1018,8 +1022,18 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]]) -> str:
         reopen_notes = [h.get("note") for h in it.get("history") or [] if h.get("to") == "reopened" and h.get("note")]
         if reopen_notes:
             lines.append(f"  - 用户退回说明：{reopen_notes[-1]}")
-    lines.append("")
-    lines.append("修订后请抽帧看图复验相关时间点并重导成片；批注状态由工作台在你确认修好后更新为 fixed，最终由用户确认。")
+    lines += [
+        "",
+        "## 做法（工具用 MCP 服务 avs 或 tools/ops.py，二者等价）",
+        f"1. 开工前把上面每条批注标为修订中：feedback.mark status=in_progress（命令行：{mark}）。",
+        "2. 修改工程 → project.check 通过 → project.render 导出新版本；读 render 写出的 checks/output.json，"
+        "与批注相关的 needs-review / fail 要继续修，无关的也要如实告诉用户。",
+        f"3. 抽帧自查：project.frames，times={times}，compare=<旧版本>，around=6，tag=FIX-<新版本>，逐张看图，"
+        "确认问题解决且没有引入新问题。",
+        "4. 修好的批注：feedback.mark status=fixed，version=<新版本>，note=一句话说明做了什么；"
+        "修不好的：status=open，note 写明原因。不要带着自己已发现的缺陷标 fixed。",
+        "5. 不要把批注标为 verified，也不要批准项目：用户会在工作台审片页逐条对照确认。",
+    ]
     return "\n".join(lines)
 
 
@@ -1696,8 +1710,6 @@ class JobManager:
         self._lock = threading.Lock()
         # 每个项目至多一个引擎 Studio 进程（HyperFrames preview / Remotion Studio），按进程组回收
         self._studio_procs: dict[str, subprocess.Popen] = {}
-        self.claude_bin: str | None = None  # 测试可注入假 claude；缺省自动查找
-        workbench_agent.recover_interrupted(root, self.store)
 
     @property
     def _hf_procs(self) -> dict[str, subprocess.Popen]:  # 旧名兼容
@@ -1762,34 +1774,6 @@ class JobManager:
         self._studio_procs[pid] = proc
         studio_url = f"http://127.0.0.1:{port}"
         return done(f"已在隔离遥测关闭状态下启动 HyperFrames Studio：{studio_url}（PID {proc.pid}）", studio_url)
-
-    def start_revision(self, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-        """发起 Agent 修订（只能经 /api/projects/<id>/revisions，不走通用 /api/jobs 白名单）。"""
-        pid = validate_ident(project_id, "projectId")
-        proj_dir = safe_resolve(self.root, f"projects/{pid}")
-        if not proj_dir.is_dir():
-            raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
-        if not isinstance(payload, dict):
-            raise WorkbenchError("INVALID_PAYLOAD", "请求内容须为 JSON 对象", 400)
-        try:
-            with self._lock:
-                return workbench_agent.RevisionRun(self.root, self.store, pid, payload, claude_bin=self.claude_bin).start()
-        except workbench_agent.AgentError as exc:
-            raise WorkbenchError(exc.code, exc.message, exc.status) from exc
-
-    def start_first_cut_agent(self, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
-        """发起 Agent 首版导演（只能经 /api/projects/<id>/agent-first-cut，与写任务共用互斥锁）。"""
-        pid = validate_ident(project_id, "projectId")
-        proj_dir = safe_resolve(self.root, f"projects/{pid}")
-        if not proj_dir.is_dir():
-            raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
-        if not isinstance(payload, dict):
-            raise WorkbenchError("INVALID_PAYLOAD", "请求内容须为 JSON 对象", 400)
-        try:
-            with self._lock:
-                return workbench_agent.FirstCutAgentRun(self.root, self.store, pid, payload, claude_bin=self.claude_bin).start()
-        except workbench_agent.AgentError as exc:
-            raise WorkbenchError(exc.code, exc.message, exc.status) from exc
 
     def list_jobs(self) -> list[dict[str, Any]]:
         return self.store.list(30)
@@ -2237,25 +2221,43 @@ window.__ready = true;
             self._stop_studio(pid)
 
 
+def export_versions(proj_dir: Path) -> list[str]:
+    cfg = _read_json_safe(proj_dir / "project.json")
+    return [str(e.get("version")) for e in (cfg or {}).get("exports") or [] if isinstance(e, dict) and e.get("version")]
+
+
+def handoff_api(root: Path, project_id: str, ids: list[str] | None = None) -> dict[str, Any]:
+    """修订交接指令（只读）：选中的待处理批注 → 给用户自己的 Agent 会话的一段话。"""
+    items = list_feedback(root, project_id)
+    if ids:
+        known = {it.get("id") for it in items}
+        missing = [x for x in ids if x not in known]
+        if missing:
+            raise WorkbenchError("FEEDBACK_NOT_FOUND", f"未找到批注：{'、'.join(missing)}", 404)
+    text = build_agent_prompt(project_id, items, ids)
+    picked = [it["id"] for it in items if it.get("status", "open") in workbench_feedback.PENDING and (not ids or it["id"] in ids)]
+    return {"text": text, "feedbackIds": picked}
+
+
 def list_revisions_api(root: Path, project_id: str) -> list[dict[str, Any]]:
     pid = validate_ident(project_id, "projectId")
     proj_dir = safe_resolve(root, f"projects/{pid}")
     if not proj_dir.is_dir():
         raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
-    return workbench_agent.list_revisions(proj_dir)
+    return workbench_revisions.list_revisions(proj_dir)
 
 
 def get_revision_api(root: Path, project_id: str, revision_id: str) -> dict[str, Any]:
     pid = validate_ident(project_id, "projectId")
     proj_dir = safe_resolve(root, f"projects/{pid}")
     try:
-        return workbench_agent.read_revision(proj_dir, revision_id)
-    except workbench_agent.AgentError as exc:
+        return workbench_revisions.read_revision(proj_dir, revision_id)
+    except workbench_revisions.RevisionError as exc:
         raise WorkbenchError(exc.code, exc.message, exc.status) from exc
 
 
 def inbox_api(root: Path) -> dict[str, Any]:
-    rows = workbench_agent.inbox(root)
+    rows = workbench_revisions.inbox(root)
     return {"projects": rows, "total": sum(r["count"] for r in rows)}
 
 

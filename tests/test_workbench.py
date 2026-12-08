@@ -600,7 +600,6 @@ def test_promote_style_http_and_immutable_guard(tmp_path: Path):
 
 def test_w2_w4_http_endpoints_and_security(tmp_path: Path):
     """覆盖 S6-W2/W4 全部新 HTTP 路由、list_projects 升级字段、jobs first_cut 与 CSRF 拦截。"""
-    import stat
     import sys
     import time
 
@@ -634,11 +633,6 @@ def test_w2_w4_http_endpoints_and_security(tmp_path: Path):
         encoding="utf-8",
     )
 
-    fake_claude = Path(__file__).resolve().parent / "fixtures" / "fake_claude.py"
-    wrapper = tmp_path / "claude_w2"
-    wrapper.write_text(f"#!/bin/sh\nexec '{sys.executable}' '{fake_claude}' \"$@\"\n", encoding="utf-8")
-    wrapper.chmod(wrapper.stat().st_mode | stat.S_IEXEC)
-
     # 验证 _build_cli 对 first_cut 的白名单与参数校验
     jm_check = api.JobManager(root)
     cmd = jm_check._build_cli("first_cut", "PROJECT-W2W4", {
@@ -658,7 +652,6 @@ def test_w2_w4_http_endpoints_and_security(tmp_path: Path):
         assert ei.value.code == "INVALID_PARAM"
 
     server = workbench.WorkbenchServer(("127.0.0.1", 0), root, REPO_ROOT / "workbench")
-    server.job_manager.claude_bin = str(wrapper)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
     try:
@@ -783,41 +776,18 @@ def test_w2_w4_http_endpoints_and_security(tmp_path: Path):
         cli_args = json.loads((root / "projects" / "PROJECT-W2W4" / "runs" / "last-cli.json").read_text(encoding="utf-8"))
         assert cli_args[0] == "first-cut" and "--auto-tts" in cli_args and "--stop-after" in cli_args
 
-        # 6. POST /api/projects/<id>/agent-first-cut -> 202
-        st, _, raw = _http_req(
-            f"{base}/api/projects/PROJECT-W2W4/agent-first-cut",
-            method="POST",
-            body=json.dumps({"budgetUsd": 2.0, "note": "保持节奏紧凑"}).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        assert st == 202, raw.decode("utf-8", errors="ignore")
-        afc_job = json.loads(raw)["job"]
-        assert afc_job["action"] == "agent_first_cut"
-        deadline = time.monotonic() + 10.0
-        while time.monotonic() < deadline:
-            cur = server.job_manager.get_job(afc_job["id"])
-            if cur["status"] != "running":
-                afc_job = cur
-                break
-            time.sleep(0.05)
-        assert afc_job["status"] in ("done", "done-with-warnings"), afc_job.get("logs")
-        assert afc_job["toVersion"] == "v001"
-        assert afc_job["costUsd"] == 0.68
-
         # 7. GET /api/ledger（200 聚合校验）
         st, _, raw = _http_req(f"{base}/api/ledger")
         assert st == 200
         ledger = json.loads(raw)
         assert ledger["summary"]["totalProjects"] == 2
         assert ledger["summary"]["archivedProjects"] == 1
-        assert ledger["summary"]["totalRevisions"] == 1
-        assert ledger["summary"]["totalCostUsd"] == pytest.approx(0.68)
-        assert ledger["summary"]["jobsTotal"] >= 2
+        assert ledger["summary"]["totalRevisions"] == 0  # ADR-013：工作台不再拉起 Agent，账本只统计历史记录
+        assert ledger["summary"]["jobsTotal"] >= 1
 
         # 8. 新写路由 CSRF 拦截（跨站 Origin 返回 403）
         for route, mtd in (
             ("/api/projects/PROJECT-W2W4/draft-storyboard", "POST"),
-            ("/api/projects/PROJECT-W2W4/agent-first-cut", "POST"),
             ("/api/projects/PROJECT-W2W4/clone", "POST"),
             ("/api/projects/PROJECT-W2W4/meta", "PATCH"),
             ("/api/jobs", "POST"),

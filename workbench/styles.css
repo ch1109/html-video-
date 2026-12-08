@@ -1276,7 +1276,6 @@ html, body {
   border: 1px solid var(--line-hair);
   animation: wb-rise 0.28s ease-out both;
 }
-.rev-card--running { background: var(--tint-amber); border-color: rgba(180, 83, 9, 0.28); }
 .rev-card--ok { box-shadow: inset 3px 0 0 var(--status-pass); }
 .rev-card--warn { box-shadow: inset 3px 0 0 var(--status-warn); }
 .rev-card--bad { box-shadow: inset 3px 0 0 var(--status-fail); }
@@ -1284,16 +1283,6 @@ html, body {
 .rev-card-meta { font-size: 11px; color: var(--ink-muted); }
 .rev-card-body { font-size: 12px; color: var(--ink-secondary); margin-top: 4px; }
 .rev-card-foot { display: flex; gap: 6px; margin-top: 10px; }
-.rev-pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--status-progress);
-  margin-right: 8px;
-  display: inline-block;
-  animation: wb-pulse 1.4s ease-in-out infinite;
-}
-.rev-card--running .rev-card-head { justify-content: flex-start; }
 .rev-warn { margin: 8px 0 0; padding-left: 16px; font-size: 11px; color: var(--status-warn); }
 div.rev-warn { padding-left: 0; }
 
@@ -1417,7 +1406,7 @@ div.rev-warn { padding-left: 0; }
 .job-cancel { padding: 1px 7px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .status-dot.is-pulsing, .fb-st-progress::before, .rev-pulse, .rev-card, .inbox-strip { animation: none; }
+  .status-dot.is-pulsing, .fb-st-progress::before, .rev-card, .inbox-strip { animation: none; }
 }
 
 /* 对照槽位：标签不换行，版本下拉可收缩（真实仓库项目多、选项标题长） */

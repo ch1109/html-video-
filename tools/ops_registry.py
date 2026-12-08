@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 Level = Literal["read", "project", "library-add", "external", "human"]
 LEVELS: tuple[str, ...] = ("read", "project", "library-add", "external", "human")
 AGENT_LEVELS: tuple[str, ...] = ("read", "project", "library-add", "external")
-CALLERS = ("mcp", "cli", "workbench-agent", "test")
+CALLERS = ("mcp", "cli", "test")
 # 外部 Agent 可从这些位置把文件交给工作台（与浏览器上传等价）：用户投放区与项目目录
 IMPORT_ROOTS = ("inbox", "projects")
 
@@ -283,6 +283,12 @@ def h_fb_add(ctx, a):
 def h_fb_mark(ctx, a):
     pid, proj = _project(ctx, a)
     fid, to = str(a.get("feedbackId") or ""), str(a.get("status") or "")
+    if to == "fixed":
+        ver, known = str(a.get("version") or ""), api.export_versions(proj)
+        if ver not in known:
+            raise OpError("VERSION_REQUIRED",
+                          f"标记 fixed 须给出修复所在的已导出版本（当前导出：{'、'.join(known) or '无'}），"
+                          "用户要在工作台对照这个版本确认", 409)
     with fb.project_lock(proj):
         items = fb.load(proj)
         it = next((x for x in items if x.get("id") == fid), None)
@@ -294,6 +300,12 @@ def h_fb_mark(ctx, a):
             raise OpError(exc.code, str(exc), 409) from exc
         fb.save(proj, items)
     return {"item": it}
+
+
+def h_fb_handoff(ctx, a):
+    pid, _ = _project(ctx, a)
+    ids = [x.strip() for x in str(a.get("ids") or "").split(",") if x.strip()]
+    return api.handoff_api(ctx.root, pid, ids or None)
 
 
 def h_rev_list(ctx, a):
@@ -540,7 +552,11 @@ def _build() -> dict[str, Op]:
            _obj({"projectId": S_PID, "feedbackId": S_STR, "status": {"enum": ["in_progress", "fixed", "open", "reopened"]},
                  "version": S_VER, "note": S_STR}, ("projectId", "feedbackId", "status")),
            "project", h_fb_mark, rest=(("PATCH", PP + "/feedback/([^/]+)"),)),
-        Op("revision.list", "工作台 Agent 修订记录", P_ONLY, "read", h_rev_list, rest=(("GET", PP + "/revisions"),)),
+        Op("feedback.handoff", "修订交接指令：把待处理批注整理成一段给 Agent 会话的话（ids 缺省为全部待处理）",
+           _obj({"projectId": S_PID, "ids": {"type": "string", "description": "逗号分隔的批注编号，如 FB-001,FB-003"}},
+                ("projectId",)),
+           "read", h_fb_handoff, rest=(("GET", PP + "/handoff"),)),
+        Op("revision.list", "修订轮次：按修复版本归并的 fixed 批注（FIX-vNNN）与历史内置 Agent 记录（REV-NNN）", P_ONLY, "read", h_rev_list, rest=(("GET", PP + "/revisions"),)),
         Op("revision.get", "单条修订记录",
            _obj({"projectId": S_PID, "revisionId": S_STR}, ("projectId", "revisionId")), "read", h_rev_get,
            rest=(("GET", PP + "/revisions/([^/]+)"),)),
@@ -605,10 +621,6 @@ def _build() -> dict[str, Op]:
            human_reason="批注是否真的修好由用户判断（workbench_feedback：agent 永远不能 → verified）"),
         Op("feedback.delete", "删除批注", NONE, "human", None, rest=(("DELETE", PP + "/feedback/([^/]+)"),),
            human_reason="批注是用户的审片记录，Agent 不得删除"),
-        Op("agent.revise", "把批注交给工作台内置 Agent 修订", NONE, "human", None, rest=(("POST", PP + "/revisions"),),
-           human_reason="防止 Agent 嵌套拉起 Agent；外部 Agent 应直接用 project.* 操作自己修"),
-        Op("agent.first_cut", "工作台内置 Agent 首版导演", NONE, "human", None, rest=(("POST", PP + "/agent-first-cut"),),
-           human_reason="同上：防止嵌套；外部 Agent 用 project.first_cut 或逐步操作"),
         Op("studio.open_engine", "打开 HyperFrames / Remotion 图形界面 Studio", NONE, "human", None, rest=(("POST", J),),
            job_actions=("open_hf_studio", "open_engine_studio"),
            human_reason="图形界面给人用；Agent 看画面用 project.frames / project.qc_explain"),
@@ -632,7 +644,7 @@ EXEMPT_ROUTES: tuple[tuple[str, str], ...] = (
 
 
 # ---------------------------------------------------------------- 调用入口
-# 限定单项目的会话（工作台内置 Agent）不提供的全局操作：跨项目总览、新建/克隆项目、全仓维护
+# 限定单项目的会话（--scope-project）不提供的全局操作：跨项目总览、新建/克隆项目、全仓维护
 SCOPED_EXCLUDE = frozenset({"studio.overview", "studio.ledger", "studio.benchmark", "studio.inbox", "project.list",
                             "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
