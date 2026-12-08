@@ -1,0 +1,20 @@
+{
+  "tool": "studio.preview",
+  "status": "fail",
+  "runId": "RUN-20261208-220316-aa04",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "PREVIEW_SNAPSHOTS_EMPTY",
+      "severity": "blocking",
+      "location": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01/checks/snapshots",
+      "message": "checks/snapshots/ 为空，须生成预览快照后重试",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": null
+}

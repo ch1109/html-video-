@@ -1,0 +1,20 @@
+{
+  "tool": "assemble",
+  "status": "pass",
+  "runId": "RUN-20261208-185811-9dde",
+  "artifacts": [
+    "composition/tokens.css",
+    "composition/tokens.js",
+    "composition/index.html"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "scenes": 1,
+    "totalFrames": 120,
+    "durationSec": 4.0,
+    "directMode": false,
+    "durationMs": 13
+  },
+  "nextAction": "运行 preview / check"
+}

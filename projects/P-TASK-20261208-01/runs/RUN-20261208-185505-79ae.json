@@ -1,0 +1,30 @@
+{
+  "tool": "tts_preview",
+  "status": "pass",
+  "runId": "RUN-20261208-185505-79ae",
+  "artifacts": [
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01/inputs/voice-tts.wav"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": -16.0,
+      "detail": "目标 -16 LUFS / TP ≤ -1.5"
+    }
+  ],
+  "metrics": {
+    "voice": "Tingting",
+    "rate": 265,
+    "durationSec": 23.647542,
+    "sampleRate": 48000,
+    "channels": 2,
+    "lufsBefore": -18.92,
+    "lufsAfter": -16.0,
+    "truePeakAfter": -1.5,
+    "kind": "tts-preview",
+    "durationMs": 1870
+  },
+  "nextAction": null
+}

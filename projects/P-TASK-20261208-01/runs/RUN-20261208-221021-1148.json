@@ -1,0 +1,14 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261208-221021-1148",
+  "artifacts": [
+    "checks/director-check.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "durationMs": 317
+  },
+  "nextAction": "执行 studio.py render"
+}

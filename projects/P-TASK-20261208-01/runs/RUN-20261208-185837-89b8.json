@@ -1,0 +1,41 @@
+{
+  "tool": "audio_mix",
+  "status": "pass",
+  "runId": "RUN-20261208-185837-89b8",
+  "artifacts": [
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01/composition/assets/mix.wav"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "sr": "48000",
+        "ch": 2,
+        "dur": 26.0
+      },
+      "detail": null
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "lufs": -15.94,
+        "tp": -3.52
+      },
+      "detail": null
+    }
+  ],
+  "metrics": {
+    "durationSec": 26.0,
+    "targetSec": 26.0,
+    "sampleRate": 48000,
+    "channels": 2,
+    "sfxCount": 10,
+    "lufsAfter": -15.94,
+    "truePeakAfter": -3.52,
+    "durationMs": 931
+  },
+  "nextAction": null
+}

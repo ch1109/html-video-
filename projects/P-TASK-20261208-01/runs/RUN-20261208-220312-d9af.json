@@ -1,0 +1,22 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261208-220312-d9af",
+  "artifacts": [
+    "checks/director-check.json"
+  ],
+  "issues": [
+    {
+      "code": "ARTIFACT_MISSING",
+      "severity": "blocking",
+      "location": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01",
+      "message": "[previewed] checks/snapshots/",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 661
+  },
+  "nextAction": "执行 studio.py render"
+}

@@ -1,0 +1,36 @@
+{
+  "tool": "align_audio.funasr",
+  "status": "needs-review",
+  "runId": "RUN-20261208-185611-8696",
+  "artifacts": [
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01/plan/audio-timestamps.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "coverage",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "0 处转写差异，已以原脚本为准"
+    },
+    {
+      "name": "content-match",
+      "state": "needs-review",
+      "value": 9,
+      "detail": "whisper-cpp/small 转写与脚本差异数；强制对齐本身无法发现念错"
+    },
+    {
+      "name": "pause-agreement",
+      "state": "needs-review",
+      "value": 4.1,
+      "detail": "20 处标点停顿；最大边界误差（帧），容差 3 帧"
+    }
+  ],
+  "metrics": {
+    "rawUnits": 126,
+    "tokens": 126,
+    "interpolated": 0,
+    "durationMs": 6306
+  },
+  "nextAction": "据 sentences/tokens 帧区间编排 storyboard"
+}

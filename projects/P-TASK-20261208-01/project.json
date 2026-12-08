@@ -1,0 +1,130 @@
+{
+  "projectId": "P-TASK-20261208-01",
+  "title": "跨境付汇证据链小科普（视频号竖屏）",
+  "status": "awaiting_review",
+  "createdAt": "2026-12-08",
+  "engine": "html-director",
+  "audio": {
+    "voice": "inputs/voice-tts.wav",
+    "mix": "composition/assets/mix.wav",
+    "kind": "tts-preview",
+    "formal": false
+  },
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "bf721ce98474ab14532bf2b7785c46945c42ff8ef1d66eac32d7438dc48d76d8",
+      "compositionFingerprint": "sha256:dc3bace63d655b08ca651e3d8f4450184e0a77328103345437da1dbb52328b88",
+      "renderedAt": "2026-12-08T22:15:47",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v001.mp4 --width 1080 --height 1920 --fps 30 --duration 26.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 322.21,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "首版：STYLE-002 暗房审片台，朱红证据线六幕变形（扫描线→对齐标尺→背光束→串证红线→断链/扣链→三环证据链），占位配音",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "255ff27c86d3abe8401524dba2c483644699c853f7e8fce333403cd22a72d8f0",
+      "compositionFingerprint": "sha256:23b784c98c3839ec8c6ec1db042fd290078673874506fbd84ef3aa685fcd4638",
+      "renderedAt": "2026-12-08T22:21:41",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v002.mp4 --width 1080 --height 1920 --fps 30 --duration 26.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 322.47,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "落版时背景残留「税」字幽灵，与「差别不在税率」矛盾，随税率划线一并淡出",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "statusHistory": [
+    {
+      "status": "implemented",
+      "at": "2026-12-08T18:58:11",
+      "runId": "RUN-20261208-185811-86ae"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-08T22:10:20",
+      "runId": "RUN-20261208-221020-86f3"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-08T22:10:21",
+      "runId": "RUN-20261208-221021-1ab0"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-08T22:15:47",
+      "runId": "RUN-20261208-221547-48b4"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-08T22:15:54",
+      "runId": "RUN-20261208-221554-52bc"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-08T22:16:16",
+      "runId": "RUN-20261208-221616-c831",
+      "note": "落版时背景残留「税」字幽灵，与「差别不在税率」矛盾，随税率划线一并淡出"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-08T22:16:16",
+      "runId": "RUN-20261208-221616-6d79"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-08T22:16:19",
+      "runId": "RUN-20261208-221619-dc72"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-08T22:16:19",
+      "runId": "RUN-20261208-221619-d724"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-08T22:21:41",
+      "runId": "RUN-20261208-222141-c3f5"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-08T22:21:49",
+      "runId": "RUN-20261208-222149-b3fb"
+    }
+  ],
+  "notes": "进度（2026-12-08）：引擎 html-director；output_video.html、STYLE_PACK.md、plan/storyboard.json、composition/assets/mix.wav（26.0s，-15.94 LUFS）已完成；6 幕草稿预览已逐幕看过并修订（previews/draft-SC0x-S00.png）。阻塞：checks/snapshots/ 需用 node tools/export_html_video.mjs --snapshots 生成，Agent 的 Shell 权限被拒；放行后依次 preview → check → render → task.deliver。plan/build_audio.py 是未执行的备用脚本，可删。",
+  "updatedAt": "2026-12-08T22:05:02"
+}
