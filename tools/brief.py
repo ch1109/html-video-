@@ -172,7 +172,7 @@ def sec_engines(root: Path, terms: list[str]) -> list[str]:
         "- 导演直写（html-director）要点：切引擎用 `project.update_meta` 的 engine 字段；页面写在 projects/<id>/output_video.html，"
         "须暴露 `window.seekTo(t)` 与 `window.__ready`，画面只由 seekTo 决定（契约见 `tools/engines/html_director.py` 开头）；"
         "导出器以项目目录为站点根，只能引用项目内文件",
-        "- 字体与 GSAP：跑一次 `project.assemble` 会把风格 tokens、字体、gsap 编进 `composition/`，导演页面按"
+        "- 字体与 GSAP：跑一次 `project.assemble` 会把风格 tokens、字体、gsap 编进项目的 composition 目录，导演页面按"
         " composition/assets/fonts/… 与 composition/assets/vendor/gsap-*.min.js 引用；动效库另见 `tools/vendor_libs.py`",
         "- 句级时间：对齐后 plan/audio-timestamps.json 的 `sentences[]`（startFrame / endFrameExclusive）；配音、对齐、音效混音"
         "都用现成操作 project.tts_preview / align_audio / audio_mix（音效写分镜 sfxCues），无需自写脚本",
