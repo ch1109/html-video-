@@ -1,6 +1,7 @@
 # S10 Agent 标准接口层 — 设计（design.md）
 
 > 状态：**已确认（2026-12-08，Q1–Q5 均按 Claude 建议）** ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
+> 实施结果与偏差（注册表文件名、长任务复用 start_job/start_command、内置 Agent 白名单、job.get waitSec）见 `system/decisions/ADR-012-s10-agent-interface.md` §5。
 
 ## 1. 总体结构
 

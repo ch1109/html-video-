@@ -19,6 +19,12 @@
 - 隐私红线：HyperFrames 一律经 `tools/_hf.py` 或带 `HYPERFRAMES_NO_TELEMETRY=1` 调用，其他第三方引擎（对齐/ASR 等）经 `tools/_privacy.py` 关闭遥测且默认离线，使用仓库 `package.json` 锁定版本；`_hf.py` 只放行本地子命令白名单（`reverse`、`auth`、`share`、`cloud`、`media-use` 等外传或账号绑定命令一律拒绝，除非用户对具体操作明确授权），读取参考片等外部内容的分析命令（measure/audio/diff/transcribe/beats）在断网沙箱中运行。
 - 以同一新脚本的忠实迁移与创新候选的实际动态对照验证改善。用户确认前仅称候选/假设；不保证每次超越。未经批准不得改变共享风格、品牌或历史资产。
 
+## 操作接口（S10）
+
+- 工作台里人能做的操作都有标准接口：MCP 服务 `tools/mcp_server.py`（仓库 `.mcp.json` 已登记为 `avs`）或通用 CLI `tools/ops.py`（`list` / `describe` / `call <op> --json '{…}'`）；清单见 `system/registry/ops.json`。优先用它们，而不是拼 HTTP 或手改状态文件。
+- 权限级别：`read` 只读；`project` 只写 `projects/<id>/`；`library-add` 只向共享库新增候选（不覆盖）；`external` 联网或付费，须项目 `permissions` 授权；`human`（批准成片、晋升 L5、确认或退回批注等）是用户决策权，接口不提供。
+- 长任务返回 jobId，用 `job.get`（带 `waitSec`）等待；同项目写任务与工作台互斥。导入文件只能来自 `inbox/` 或项目目录。
+
 ## 交付
 
 提供实际可播放视频、可编辑工程（注明不同工具的可编辑边界）、必要的基因/设计引用、真实校验、审美改善与退化证据、成本/耗时（未知标未知）、待用户验收或阻塞状态。反馈优先沉淀可迁移创作原理、优秀范例、配方及检测规则；经审批再晋升。具体细节按需读 PRD、DOCUMENTATION 与专项标准。

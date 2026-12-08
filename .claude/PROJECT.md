@@ -47,6 +47,11 @@
 - S8：ffmpeg `-loop 1` 的图片输入默认 25fps，叠到 30fps 素材上会丢帧；要么加 `-framerate 30`，要么以素材为主输入并用 `-fps_mode passthrough`，并用 `-count_frames` 核对帧数
 - S8：`npm install <包>` 改 lock 时会把 sharp 等的可选平台包（含本机 darwin-arm64）一并剪掉（npm 11 已知问题）；加依赖改为手改 package.json 后 `npm install --ignore-scripts`，并核对 lock 差异里没有 `-    "node_modules/` 删除行
 
+- S10：`JobStore` 以 `.workbench/owners/<token>.lock` 的 flock 作存活凭证；测试里模拟「进程崩溃」须 `store.close()`，同进程另开实例不再等于崩溃
+- S10：macOS 的 flock 按打开描述生效，同进程两次 open 同一文件也互斥；`project_lock` 用线程本地深度计数避免 RLock 重入时自锁
+- S10：mcp 2.3.0 的底层 Server **不校验入参**，由注册表 jsonschema 校验；`Client(server)` 可内存直连测试，`Client(StdioServerParameters)` 测真实子进程
+- S10：`claude -p` 的 `--mcp-config` 与 `--allowedTools` 都是可变参数，`--mcp-config` 必须放在 `--allowedTools` 之前；`dontAsk` 下 MCP 工具须逐个列入 allowedTools（或写服务名 `mcp__avs`）
+- S10：`project.create` 默认生成起始分镜，之后 `first_cut --auto-draft` 须带 `overwriteStoryboard`，否则如实报 `STORYBOARD_EXISTS`
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
 - S1 已验收关闭（2026-12-06）：三段复刻 A v005 / B v007 / C v009 均已通过状态机推进至 `approved`（`approved-study`）；用户确认 Q1–Q4，`STYLE-001@0.1.0` 通过 L2/L3 候选初审（L5 1.0.0 待 S2 迁移验收后发布）；`LESSONS.md` 晋升 `BP-001`–`BP-030`，`LC-S1-10` 排入 S2-T1
@@ -65,3 +70,4 @@
 - S8（2026-12-08，见 `system/decisions/ADR-011-s8-motion-toolkit.md`）：第三方 skill、动效库、Blender / Manim / rembg / Real-ESRGAN、工作台工具箱页已实施；样例项目 PROJECT-S8-TOOL-SAMPLES 与审看页 `review/index.html` 待用户审看；参考片取色（E4）已按用户决定接入、blender-mcp 已注册（ADR-011 §8）；Theatre.js 已于 2026-12-08 补做渲染实测并通过（仍为 trial）；Remotion 是否作为默认引擎仍待用户决定
 - W3b：模板里用 `s.index('    if (x) {')` 找锚点会命中更深缩进的同名行（4 个空格是 6 个空格的子串），整段替换前要以换行开头锚定并断言只出现一次
 - W3b：e2e 里点击侧栏按钮前侧栏可能因状态更新重绘，`page.click` 拿到的节点会脱离文档；改用 `waitForFunction` 在页面内查找并点击
+- S10（2026-12-08，见 ADR-012）：Agent 标准接口层已实施（T0–T6）；A7 卡点 2–4（自动草拟分镜参数与脚本无关、已批准配方数值字对比度 2.74:1、assemble/plan 顺序回退）留给 S9 用真实需求排序；Codex 配置只给片段（ADR-012 §6），未改用户配置

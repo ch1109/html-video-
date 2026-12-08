@@ -148,6 +148,18 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 重依赖工具装在 `~/.avs-tools/`（不进仓库）。`studio.py doctor` 显示各工具是否就绪；工作台 Agent 不能直接调用这些工具。
 
+## Agent 标准接口层（S10，2026-12-08）
+
+细节见 `system/decisions/ADR-012-s10-agent-interface.md` 与 `specs/S10-agent-interface/`。工作台里人能做的操作，Agent 都有对应接口；属于用户决策权的操作被显式标为 human，接口不提供。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 68 个操作，分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
+| 通用 CLI | `tools/ops.py list \| describe \| call <op> --json '{…}'` | 对克隆的临时项目跑通 plan → render → 质检结论，结果与 `studio.py` 一致；拒绝类错误码结构化返回 |
+| MCP 服务 | `tools/mcp_server.py`（`.mcp.json` 登记为 `avs`，`mcp==2.3.0`，`scripts/install/mcp.sh`） | stdio 传输，自身零网络连接；长任务返回 jobId，`job.get` 可带 `waitSec` 等待；只挂 MCP 的全新 Claude 会话从零做到 checked |
+| 与工作台同时运行 | `.workbench/jobs/` 跨进程共享 | 任务互相可见；同项目写任务跨进程互斥；任意一方重启都不误标另一方的运行中任务 |
+| 内置 Agent 补齐能力 | 修订 / 首版 Agent 挂载限定本项目的 MCP | 可调用工具箱、质检结论、抽帧、SRT；真实子进程完成抠像，权限拒绝 0 次 |
+
 尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部付费生图/生视频真实配额调用、基于神经网络权重的 CLIP 检索（当前 `clipEnabled: false`），以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 
 隐私：所有第三方工具经 `tools/_privacy.py` 关闭遥测；HyperFrames 外传类子命令被拦截；Remotion 经 `tools/_remotion.py` 调用（子命令白名单、禁 licenseKey、Node 断网、只监听本机）。

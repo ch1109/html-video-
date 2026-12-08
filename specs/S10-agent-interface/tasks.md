@@ -38,4 +38,4 @@
 - [x] T6.1 工作台与 MCP 同时运行做联合验证（S10-A4 实测部分）
 - [x] T6.2 新开 Claude Code 非交互会话，只挂 MCP、不给 Bash，从现有样例脚本做到 checked 并读出质检结论，记录卡点（S10-A7，注明非用户本人）。证据写入 `specs/S10-agent-interface/evidence/`
 - [x] T6.3 全量回归不改断言（S10-A6）
-- [ ] T6.4 `AGENTS.md` 增加简短一节；写 ADR-012；更新 README 和 `.claude/PROJECT.md`
+- [x] T6.4 `AGENTS.md` 增加简短一节；写 ADR-012；更新 README 和 `.claude/PROJECT.md`
