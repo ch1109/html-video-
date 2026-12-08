@@ -35,6 +35,39 @@ STUDIO_SUBCOMMANDS = ("status", "plan", "assemble", "preview", "check", "libs", 
 # 项目级 skill（.claude/skills/<name>/SKILL.md）：Agent 只放行这些名字的 Skill 调用（S7-G 实测 --setting-sources project 可加载）
 PROJECT_SKILLS = ("remotion-avs", "avs-motion-craft", "avs-style-library", "avs-reanimate", "avs-3d", "avs-talking-head")
 # S8 第三方动效 skill 的中文路由（vendor 原文在 third_party/skills/，只经路由用 Read 打开）
+# S10-T5：内置 Agent 经同一个 MCP 服务（tools/mcp_server.py）使用工具箱、质检结论、抽帧、SRT；只开本项目的 read/project 级
+MCP_SERVER_NAME = "avs"
+MCP_LEVELS = ("read", "project")
+MCP_HINT = (
+    "- 还可以用 MCP 工具 `mcp__avs__*`（只限本项目，参数里 projectId 填本项目）：`toolbox_run`（抠像/超分/Blender/Manim/EffectCraft，"
+    "长任务，返回 jobId 后用 `job_get` 轮询）、`project_qc_explain`（质检结论与跳帧时间）、`project_frames`（按秒抽帧看画面）、"
+    "`project_export_srt`、`feedback_list`。批注状态、交付、封面仍由工作台管理；批准、确认批注是用户决策，不提供。"
+)
+
+
+# 内置 Agent 的修订/首版流程里，批注状态、交付、封面、项目元数据由工作台自己管理，只放行「补能力」与「看结果」的操作
+MCP_AGENT_OPS = ("toolbox.run", "toolbox.list", "job.get", "job.list", "project.qc_explain", "project.frames",
+                 "project.export_srt", "project.get", "project.pipeline", "project.status", "feedback.list",
+                 "revision.list", "revision.get", "style.list", "recipe.list", "media.search", "reference.list",
+                 "promote.compat")
+
+
+def mcp_tool_names() -> list[str]:
+    from tools import ops_registry  # 延迟导入：注册表依赖 workbench_api，而 workbench_api 导入本模块
+    visible = {o.id for o in ops_registry.visible_ops(MCP_LEVELS, scoped=True)}
+    missing = set(MCP_AGENT_OPS) - visible
+    assert not missing, f"MCP_AGENT_OPS 中有注册表里不可见的操作：{missing}"
+    return [f"mcp__{MCP_SERVER_NAME}__{op.replace('.', '_')}" for op in MCP_AGENT_OPS]
+
+
+def mcp_config(project_id: str) -> str:
+    return json.dumps({"mcpServers": {MCP_SERVER_NAME: {
+        "command": PY,
+        "args": ["tools/mcp_server.py", "--scope-project", project_id, "--levels", ",".join(MCP_LEVELS),
+                 "--caller", "workbench-agent"],
+    }}}, ensure_ascii=False)
+
+
 CRAFT_SKILLS_HINT = (
     "- 动效与审美参考 skill（用 Skill 工具调用，按需读取，**均须遵守 third_party/skills/RULES.md**）："
     "`avs-motion-craft`（动效节奏、缓动、转场、去 AI 味自检）、`avs-style-library`（风格与片型库）、"
@@ -151,6 +184,7 @@ def allowed_tools(project_id: str) -> list[str]:
     tools += [f"Bash({PY} tools/studio.py {sub} --project {proj}:*)" for sub in STUDIO_SUBCOMMANDS]
     tools += [f"Bash({PY} tools/workbench_frames.py --project {proj}:*)", "Bash(ffprobe:*)"]
     tools += [f"Skill({name})" for name in PROJECT_SKILLS]
+    tools += mcp_tool_names()
     return tools
 
 
@@ -184,6 +218,7 @@ def build_command(
     if model:
         cmd += ["--model", model]
     cmd += ["--resume", session_id] if resume else ["--session-id", session_id]
+    cmd += ["--mcp-config", mcp_config(project_id)]
     cmd += ["--allowedTools", *allowed_tools(project_id)]
     return cmd
 
@@ -230,6 +265,7 @@ def build_prompt(
         f"{{status|plan|assemble|preview|check|libs|render|revise}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试，不要因此放弃修改或渲染。",
         CRAFT_SKILLS_HINT,
+        MCP_HINT,
         *engine_section(cfg),
         "",
         f"## 待处理批注（基于成片 {from_version or '（暂无导出）'}）",
@@ -305,6 +341,7 @@ def build_first_cut_prompt(
         f"{{status|plan|assemble|preview|check|libs|render|revise|draft-storyboard|first-cut}} --project {proj} …`、`{PY} tools/workbench_frames.py --project {proj} …`、`ffprobe …`。",
         "- 某条命令被拒绝**只说明那条命令不在白名单**，不代表 Bash 不可用；改用上面的写法重试。",
         CRAFT_SKILLS_HINT,
+        MCP_HINT,
         *engine_section(cfg),
         "",
         "## 项目概况",

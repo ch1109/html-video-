@@ -1479,8 +1479,8 @@
     },
     {
       "id": "studio.sync_registry",
-      "summary": "重建资产索引并检查失效路径/重复 ID（长任务）",
-      "level": "read",
+      "summary": "重建资产索引（派生文件 index.json / catalog.json）并检查失效路径/重复 ID（长任务）",
+      "level": "library-add",
       "long": true,
       "params": {
         "type": "object",

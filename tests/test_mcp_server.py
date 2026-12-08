@@ -134,3 +134,18 @@ def test_real_stdio_subprocess_lists_tools():
     names, r = _run(go)
     assert "project_list" in names and "project_render" not in names
     assert not r.is_error and any(p["projectId"] == "PROJECT-S4-REUSE-1" for p in r.structured_content["result"]["projects"])
+
+
+def test_scoped_session_hides_global_ops():
+    async def go():
+        async with Client(mcp_server.build_server(_ctx(scope_project="PROJECT-S4-REUSE-1")), raise_exceptions=True) as c:
+            names = {t.name for t in (await c.list_tools()).tools}
+            r = await c.call_tool("project_create", {"projectId": "ZZ-NEVER"})
+            j = await c.call_tool("job_list", {})
+        return names, r, j
+
+    names, r, j = _run(go)
+    assert "project_create" not in names and "project_list" not in names and "toolbox_run" in names
+    assert r.is_error and r.structured_content["code"] == "SCOPE_DENIED"
+    assert all(x.get("projectId") == "PROJECT-S4-REUSE-1" for x in j.structured_content["result"]["jobs"])
+    assert not (ROOT / "projects" / "ZZ-NEVER").exists()

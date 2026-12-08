@@ -468,7 +468,7 @@ def _build() -> dict[str, Op]:
         Op("studio.ledger", "跨项目成本与运行账本", NONE, "read", h_ledger, rest=(("GET", "/api/ledger"),)),
         Op("studio.doctor", "环境与工具链自检（长任务）", NONE, "read", _job_start("doctor", pid_required=False),
            long=True, rest=(("POST", J),), cli="studio.py doctor", job_actions=("doctor",)),
-        Op("studio.sync_registry", "重建资产索引并检查失效路径/重复 ID（长任务）", NONE, "read",
+        Op("studio.sync_registry", "重建资产索引（派生文件 index.json / catalog.json）并检查失效路径/重复 ID（长任务）", NONE, "library-add",
            _job_start("sync_registry", pid_required=False), long=True, rest=(("POST", J),), job_actions=("sync_registry",)),
         Op("studio.min_regression", "最小核心回归（长任务）", NONE, "read",
            _job_start("min_regression", pid_required=False), long=True, rest=(("POST", J),), job_actions=("min_regression",)),
@@ -620,8 +620,16 @@ EXEMPT_ROUTES: tuple[tuple[str, str], ...] = (
 
 
 # ---------------------------------------------------------------- 调用入口
-def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS) -> list[Op]:
-    return [o for o in OPS.values() if o.level in levels and o.level != "human"]
+# 限定单项目的会话（工作台内置 Agent）不提供的全局操作：跨项目总览、新建/克隆项目、全仓维护
+SCOPED_EXCLUDE = frozenset({"studio.overview", "studio.ledger", "studio.benchmark", "studio.inbox", "project.list",
+                            "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
+                            "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
+                            "style.create_candidate"})
+
+
+def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:
+    return [o for o in OPS.values() if o.level in levels and o.level != "human"
+            and not (scoped and o.id in SCOPED_EXCLUDE)]
 
 
 def describe(op: Op) -> dict[str, Any]:

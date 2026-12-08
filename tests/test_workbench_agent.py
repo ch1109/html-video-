@@ -681,3 +681,20 @@ def test_project_skill_vendor_integrity():
     listed = {r for r, _ in rows}
     actual = {p.relative_to(skill / "vendor").as_posix() for p in (skill / "vendor").rglob("*") if p.is_file()}
     assert actual == listed
+
+
+def test_s10_agent_mounts_scoped_mcp():
+    """S10-T5：内置 Agent 经 --mcp-config 挂载限定本项目的 MCP 服务，只放行补能力/看结果的工具。"""
+    cmd = wa.build_command("/bin/claude", "p", PID, session_id="sid")
+    assert "--strict-mcp-config" in cmd
+    cfg = json.loads(cmd[cmd.index("--mcp-config") + 1])
+    args = cfg["mcpServers"]["avs"]["args"]
+    assert args[args.index("--scope-project") + 1] == PID and args[args.index("--levels") + 1] == "read,project"
+    assert cmd.index("--mcp-config") < cmd.index("--allowedTools")
+    tools = cmd[cmd.index("--allowedTools") + 1:]
+    assert "mcp__avs__toolbox_run" in tools and "mcp__avs__project_qc_explain" in tools
+    for banned in ("mcp__avs__feedback_mark", "mcp__avs__project_deliver", "mcp__avs__project_approve",
+                   "mcp__avs__project_create", "mcp__avs__project_set_cover"):
+        assert banned not in tools
+    p = wa.build_first_cut_prompt(PID, {"title": "t", "engine": "hyperframes"}, "脚本")
+    assert "mcp__avs__" in p and "toolbox_run" in p

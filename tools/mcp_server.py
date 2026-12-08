@@ -50,7 +50,7 @@ def tool_name(op_id: str) -> str:
 
 
 def build_server(ctx: reg.Ctx) -> Server:
-    by_name = {tool_name(o.id): o for o in reg.visible_ops(ctx.levels)}
+    by_name = {tool_name(o.id): o for o in reg.visible_ops(ctx.levels, scoped=bool(ctx.scope_project))}
 
     async def list_tools(_rc: Any, _params: Any) -> types.ListToolsResult:
         tools = []
@@ -62,6 +62,10 @@ def build_server(ctx: reg.Ctx) -> Server:
     async def call_tool(_rc: Any, params: Any) -> types.CallToolResult:
         op = by_name.get(params.name)
         op_id = op.id if op else str(params.name).replace("_", ".", 1)
+        if op is None and ctx.scope_project and op_id in reg.SCOPED_EXCLUDE:
+            data = {"ok": False, "code": "SCOPE_DENIED", "error": f"本会话限定项目 {ctx.scope_project}，不提供 {op_id}"}
+            return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(data, ensure_ascii=False))],
+                                        structured_content=data, is_error=True)
         args = dict(params.arguments or {})
         try:
             out = await anyio.to_thread.run_sync(lambda: reg.call(op_id, args, ctx))
