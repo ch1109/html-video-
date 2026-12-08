@@ -122,6 +122,12 @@ def sec_recipes(root: Path, terms: list[str]) -> list[str]:
             f"｜{','.join(mf.get('aspectRatios') or [])}｜{dur.get('min')}–{dur.get('max')}帧"
             f"｜{_param_summary(mf.get('paramsSchema') or {})}"
         )
+        for cmf_path in sorted((root / str(r.get("path")) / "candidates").glob("*/manifest.json")):
+            cmf = _read_json(cmf_path) or {}
+            out.append(
+                f"  - 候选 `{r.get('ref', '').split('@')[0]}@{cmf.get('version')}`［{cmf.get('status')}，未经用户批准，交付须注明］"
+                f"{_clip(cmf.get('changeNote'), 60)}；分镜 recipeRef 写这个版本号即用候选"
+            )
     return out
 
 
