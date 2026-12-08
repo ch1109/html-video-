@@ -1,5 +1,7 @@
 # ADR-007 工作台升级为主要生产入口：「批注 → Agent 修订 → 新版本 → 对照」闭环
 
+> **2026-12-08 已被 ADR-013 取代**：工作台不再拉起 `claude -p`，修订改为「复制修订指令 → 用户自己的 Agent 会话 → `feedback.mark fixed` → 工作台对照确认」。本文保留作历史记录。
+
 - 状态：**W1 已实现并完成真实沙箱验收（W1-A1–A5 有证据）；W1-A6 经用户授权改由 Claude 模拟真实用户评估（2026-12-07，见第 6 节），非用户本人确认**
 - 日期：2026-12-06
 - 关联：`specs/S6-workbench/{requirements,design,tasks}.md`、`tools/{workbench,workbench_api,workbench_agent,workbench_feedback,workbench_jobs,workbench_frames}.py`、`workbench/`、`tests/test_workbench_{agent,jobs,frames}.py`、`tests/fixtures/fake_claude.py`、`specs/S6-workbench/evidence/`（沙箱 `PROJECT-W1-SANDBOX` 已按用户决定删除，完整记录见提交 `f1c34e0` 及之前的历史）

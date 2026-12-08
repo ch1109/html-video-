@@ -540,7 +540,7 @@ scenes/SCN-001-evidence-to-number/
 | **S3 自动生产** | 完整 `produce-video.md`、Sound-First、公共素材、混合包装、配方装配、分级质检与独立 Reviewer、授权和断点恢复；补验证不同主节拍/媒介项目 | 1 条完整真实脚本端到端出片，记录耗时成本，通过失败恢复测试 |
 | **S4 复用修订** | `media/catalog.json` 私有素材检索、复用率与效率测量、`LESSONS.md`、轻量审核页 | 3–5 条同风格业务视频与同质人工基线对比，局部修订零无关付费重做 |
 | **S5 多风格扩展** | 第 2 种差异风格、外部生成适配器、可选本地 CLIP 搜片 | 不改通用契约跑通显著不同类型及工具；配方按质量适配 |
-| **S6 工作台升级（W0–W4）** | `tools/workbench.py` + `workbench/` + `tools/workbench_agent.py` + `tools/deliver.py`（W1 修订闭环、W3 审片交付与晋升、W2 从零创作） | 批注→Agent 修订→对照确认→批准→五类交付包全闭环，且纯 CLI `AT-10` 持续成立 |
+| **S6 工作台升级（W0–W4）** | `tools/workbench.py` + `workbench/` + `tools/workbench_revisions.py` + `tools/deliver.py`（W1 修订闭环、W3 审片交付与晋升、W2 从零创作） | 批注→复制修订指令→用户自己的 Agent 修订并标 fixed→对照确认→批准→五类交付包全闭环（ADR-013：工作台不拉起 Agent），且纯 CLI `AT-10` 持续成立 |
 
 ### 12.2 与 PRD 30 条验收用例（AT-01~AT-30）映射
 

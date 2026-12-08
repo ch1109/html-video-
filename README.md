@@ -82,16 +82,18 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 第 2 种 L5 风格与原生配方矩阵 | `styles/STYLE-003/versions/1.0.0/`、`scenes/SCN-optics-*`、`projects/PROJECT-S5-OPTICS-FULL` | 全仓 **14 配方 / 28 边界用例**通过 `validate_recipes.py --check-hf`；20s 四幕 16:9 非口播标杆片 `v004` 通过 `check_output` 11/11、`107/107` 稳态对比度与独立评审 `4.31/5.0` 并入库 `GEX-009` |
 | P1 离线生视频契约与语义同义词检索 | `tools/asset_acquire.py`、`tools/media_ingest.py` | 支持 `video-generation` 权限/预算守卫与回调解码核验（离线零外费）；支持轻量化离线同义词检索（显式标 `clipEnabled: false`） |
 
-## 工作台 Agent 修订闭环（S6-W1，2026-12-06）
+## 工作台修订闭环（S6-W1 建立，2026-12-08 按 ADR-013 改为交接）
 
-细节见 `system/decisions/ADR-007-s6-workbench-agent-revision.md` 与 `specs/S6-workbench/`。启动：`.venv/bin/python tools/workbench.py`，浏览器打开提示的地址。
+细节见 `system/decisions/ADR-013-agents-work-in-repo.md`（原内置 Agent 设计见 ADR-007，已被取代）。启动：`.venv/bin/python tools/workbench.py`，浏览器打开提示的地址。
+
+**分工**：Agent（Codex / Claude Code）直接在本仓库里工作，用 MCP 服务 `avs` 或 `tools/ops.py`；工作台只给人用，不拉起任何 Agent。
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 批注 → Agent 修订 → 新版本 | 审片页勾选批注 →「交给 Agent 修订」（`POST /api/projects/<id>/revisions`） | 无交互 Claude Code 子进程，权限白名单只写本项目、只跑 `studio.py`/`workbench_frames.py`/`ffprobe`；默认跟随用户模型、单次预算 5 美元、修完自动渲染 |
-| 逐条对照确认 / 退回续修 | 修订卡片「逐条对照确认」、总览页「待你确认」 | 左右同步跳到批注时间点；退回须附说明，可在同一会话续修 |
-| 审计与留档 | `projects/<PID>/review/revisions/REV-NNN.json`、`runs/effort-ledger.json` | 改动范围、越界识别（不回滚）、版本、花费、耗时、权限拒绝、成片终检需复核项均由代码生成 |
-| 任务持久化与取消 | 任务控制台 | `.workbench/jobs/` 持久化，进程组取消，重启后标记 `interrupted` 并释放批注，支持动作超时强杀与同项目互斥 409 |
+| 批注 → 修订指令 | 审片页勾选批注 →「复制修订指令」（`GET /api/projects/<id>/handoff`，操作 `feedback.handoff`） | 指令写明边界与闭环做法；粘贴到自己的 Agent 会话 |
+| Agent 修完 → 待你确认 | Agent 经 `feedback.mark` 标 in_progress → fixed（必须带已导出版本） | 工作台按版本归并为 `FIX-vNNN` 轮次；Agent 中途放弃时用户可「收回」 |
+| 逐条对照确认 / 退回 | 修订卡片「逐条对照确认」、总览页「待你确认」 | 左右同步跳到批注时间点；退回须附说明，再复制指令交给 Agent |
+| 任务持久化与取消 | 任务控制台 | `.workbench/jobs/` 跨进程共享（工作台与 Agent 的 MCP 服务可同时运行），进程组取消、超时强杀、同项目互斥 409 |
 
 ## 全链路加固与审片交付闭环（S6-W3，2026-12-07）
 
@@ -154,11 +156,10 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 68 个操作，分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
+| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 67 个操作（ADR-013 后），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
 | 通用 CLI | `tools/ops.py list \| describe \| call <op> --json '{…}'` | 对克隆的临时项目跑通 plan → render → 质检结论，结果与 `studio.py` 一致；拒绝类错误码结构化返回 |
 | MCP 服务 | `tools/mcp_server.py`（`.mcp.json` 登记为 `avs`，`mcp==2.3.0`，`scripts/install/mcp.sh`） | stdio 传输，自身零网络连接；长任务返回 jobId，`job.get` 可带 `waitSec` 等待；只挂 MCP 的全新 Claude 会话从零做到 checked |
 | 与工作台同时运行 | `.workbench/jobs/` 跨进程共享 | 任务互相可见；同项目写任务跨进程互斥；任意一方重启都不误标另一方的运行中任务 |
-| 内置 Agent 补齐能力 | 修订 / 首版 Agent 挂载限定本项目的 MCP | 可调用工具箱、质检结论、抽帧、SRT；真实子进程完成抠像，权限拒绝 0 次 |
 
 尚未实测（不可当作可用）：真人正式配音替换 `tts-preview`、配置真实 `PEXELS_API_KEY` 在线搜索下载、外部付费生图/生视频真实配额调用、基于神经网络权重的 CLIP 检索（当前 `clipEnabled: false`），以及与外部纯人工制作团队的同等难度耗时盲测（`benchmark_s4.py` 对外部基线诚实标为 `unknown`）。
 

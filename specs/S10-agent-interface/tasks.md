@@ -30,7 +30,7 @@
 - [x] T4.4 仓库根目录 `.mcp.json`；Codex 配置片段写入说明（Q4）
 - [x] T4.5 外连实测：服务运行和一次完整调用期间抓外连记录，确认零外连（S10-A8）
 
-## T5 工作台内置 Agent 挂载（Q3）
+## T5 工作台内置 Agent 挂载（Q3）—— 2026-12-08 已随内置 Agent 一并删除（ADR-013）
 - [x] T5.1 `workbench_agent.build_command` 增加 `--mcp-config`，`allowed_tools` 增加 `mcp__avs__*` 名单；提示词增加一段说明
 - [x] T5.2 用假 claude 测试命令行拼装；真实子进程跑一次 `toolbox.run`（抠像或超分）验证能用
 

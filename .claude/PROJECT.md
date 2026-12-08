@@ -25,7 +25,6 @@
 - S1：`measure ink` 在彩色/照片背景上失效；`curve` 在转场重叠时被污染；`diff` 只支持固定偏移（ADR-002 §4）
 - S1：`data-duration` 须截断到 3 位小数，否则多渲 1 帧；裁切揭示的容器必须有尺寸（LC-S1-02、06）
 - Python 3.11 的 f-string 不能在表达式里复用同种引号（3.12 才放开）
-- S6-W1：`claude -p` 子进程必须 `stdin=DEVNULL`（否则先等 3 秒）；`--setting-sources project` 不读用户 `settings.json` 的 `model`，需显式 `--model`；`&&` 串联按段对照白名单（全在白名单内则放行）
 - S6-W1：复制项目后必须改写 `project.json` 的 `projectId`（工作台按目录名寻址）；对齐文件 `plan/audio-timestamps.json` 里的音频路径也要改；`.hyperframes/` 不复制
 - S6-W1：Agent 说的「check 通过」是渲染前检查；成片终检看 `checks/output.json`（`metrics.sha256` 对应成片）
 - 工作台前端：路由渲染有序号（`ctx.renderSeq`），新视图若在 await 后写 DOM，需检查序号是否过期
@@ -50,7 +49,6 @@
 - S10：`JobStore` 以 `.workbench/owners/<token>.lock` 的 flock 作存活凭证；测试里模拟「进程崩溃」须 `store.close()`，同进程另开实例不再等于崩溃
 - S10：macOS 的 flock 按打开描述生效，同进程两次 open 同一文件也互斥；`project_lock` 用线程本地深度计数避免 RLock 重入时自锁
 - S10：mcp 2.3.0 的底层 Server **不校验入参**，由注册表 jsonschema 校验；`Client(server)` 可内存直连测试，`Client(StdioServerParameters)` 测真实子进程
-- S10：`claude -p` 的 `--mcp-config` 与 `--allowedTools` 都是可变参数，`--mcp-config` 必须放在 `--allowedTools` 之前；`dontAsk` 下 MCP 工具须逐个列入 allowedTools（或写服务名 `mcp__avs`）
 - S10：`project.create` 默认生成起始分镜，之后 `first_cut --auto-draft` 须带 `overwriteStoryboard`，否则如实报 `STORYBOARD_EXISTS`
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
@@ -62,7 +60,7 @@
 - S3 已验收关闭（2026-12-06，见 `system/decisions/ADR-004-s3-production.md`）：T1–T8 全部完成；`PROJECT-S3-FULL-OISP (v003)` 与 `PROJECT-S3-VISUAL-16X9 (v002)` 经独立上下文复核与用户验收批准推进 `approved`，`GEX-007`/`GEX-008` 与 `BP-032`–`BP-035` 沉淀入库。
 - S4 已验收关闭（2026-12-06，见 `system/decisions/ADR-005-s4-efficiency.md`）：T0–T6.2 全部完成；`PROJECT-S4-{A,B,C,C-EVOLVE}` 与 4 个暗房配方 `SCN-lightbox-{steps,broll,dossier,balance}` 均推进 `approved`（`userApproved: true`）；三轮独立复核（`4.17–4.59`）与三轮双盲对照（`seed=42/88 -> 99` 反超）沉淀 `BP-036`–`BP-038`；`tools/assemble.py` 30fps `math.floor` 零缝隙边界与 `tools/benchmark_s4.py` 效率账本已固化。
 - S5 已验收关闭（2026-12-06，见 `system/decisions/ADR-006-s5-multistyle.md`）：T0–T6.2 全部完成；正式发布不可变 L5 **`STYLE-003@1.0.0`**（精密光学实验室 16:9 120 BPM 非口播），晋升 3 个光学配方 `SCN-optics-{telemetry,waveform,matrix}` 与 5 个工程 `PROJECT-S5-{OPTICS-FULL,MIX-CHECK,V100-BASE,V110-CAND,OPTICS-DEMO}` 至 `approved`，并入库 `GEX-009` 与 `BP-039`–`BP-041`；`AT-11` 硬拦截接入 `assemble.py`，`AT-12` 验证 `STYLE-002@1.0.0` SHA-256 零变动与 `1.1.0` 盲审等效留档 `candidate`；`S4-REUSE-{1,2,3}` 留待后续小修后晋升；全仓 **9/9 最小回归 + 14 配方 / 28 边界全过**（S0–S5 全阶段正式收口）。
-- S6-W1 工作台 Agent 修订闭环已实现（2026-12-06，见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）：W1-A1–A5 有证据；2026-12-07 用户授权由 Claude 模拟真实用户评估 W1-A6（结论有条件成立，ADR-007 §6），沙箱已删除；**是否进入 W3 待用户决定**
+- S6-W1 工作台 Agent 修订闭环已实现（**2026-12-08 被 ADR-013 取代：工作台不再拉起 Agent，改为复制修订指令**）（2026-12-06，见 `system/decisions/ADR-007-s6-workbench-agent-revision.md`）：W1-A1–A5 有证据；2026-12-07 用户授权由 Claude 模拟真实用户评估 W1-A6（结论有条件成立，ADR-007 §6），沙箱已删除；**是否进入 W3 待用户决定**
 - S1 配音：TTS 占位（用户 2026-12-05 决定）；S3 长片亦使用 `tts-preview` 占位配音（正式商业发布需替换真人配音）
 - 4 处文档矛盾已按建议修正（2026-12-05 用户授权）
 - S7（2026-12-07，见 `system/decisions/ADR-010-s7-remotion-engine.md`）：引擎注册表与 Remotion 第三引擎已实施（批次 A–H）；对照片 `PROJECT-S7-RMT-CMP` 待用户审看；批次 I 的工具目录与前三项评估已完成（I1–I2）；W3b 已于 2026-12-08 完成
@@ -71,3 +69,5 @@
 - W3b：模板里用 `s.index('    if (x) {')` 找锚点会命中更深缩进的同名行（4 个空格是 6 个空格的子串），整段替换前要以换行开头锚定并断言只出现一次
 - W3b：e2e 里点击侧栏按钮前侧栏可能因状态更新重绘，`page.click` 拿到的节点会脱离文档；改用 `waitForFunction` 在页面内查找并点击
 - S10（2026-12-08，见 ADR-012）：Agent 标准接口层已实施（T0–T6）；A7 卡点 2–4（自动草拟分镜参数与脚本无关、已批准配方数值字对比度 2.74:1、assemble/plan 顺序回退）留给 S9 用真实需求排序；Codex 配置只给片段（ADR-012 §6），未改用户配置
+- ADR-013（2026-12-08，用户决定）：Agent 直接在仓库里工作，工作台只给人用；删除 `tools/workbench_agent.py` 与两个拉起 Agent 的路由，新增 `feedback.handoff` 与 `tools/workbench_revisions.py`（fixed 按版本归并为 FIX-vNNN 轮次）；MCP 保留
+- 踩坑（ADR-013）：无头 Chrome 即使授予剪贴板权限，`navigator.clipboard.writeText` 仍会失败；审片页退回弹窗显示全文，e2e 两条路径都接受

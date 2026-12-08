@@ -1,5 +1,7 @@
 # ADR-012 · S10 Agent 标准接口层：操作注册表、通用 CLI、MCP 与对等性测试
 
+> **2026-12-08（ADR-013）**：工作台内置 Agent 已删除，§2 中「内置 Agent ─--mcp-config」一路、§5 的 `MCP_AGENT_OPS` 白名单与证据 `t5-builtin-agent-mcp.md` 仅作历史记录；`agent.revise` / `agent.first_cut` 两个 human 操作随之删除，新增 `feedback.handoff`，现为 67 个操作。
+
 - **日期**：2026-12-08
 - **状态**：已实施（S10 T0–T6）。全量 pytest 483 passed、min_regression 10/10、validate_recipes 14/14、e2e_workbench 通过，**已有断言零改动**
 - **前置**：方向诊断（2026-12-08，用户批准）；规格 `specs/S10-agent-interface/`；ADR-007（工作台 Agent）、ADR-011（工具箱）
