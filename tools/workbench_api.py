@@ -130,6 +130,8 @@ TOOLBOX_RUNNERS: dict[str, dict[str, Any]] = {
                 "options": {"encode": ["mov", "webm", "none"]}},
     "manim": {"label": "Manim 公式镜头", "script": "tools/manim_clip.py", "tool": "manim", "input": "script",
               "options": {"quality": ["l", "m", "h", "k"]}, "needsScene": True},
+    "effectcraft": {"label": "EffectCraft 合成", "script": "tools/effectcraft_render.py", "tool": "effectcraft",
+                    "input": "script", "exts": [".jsx"], "options": {"format": ["prores", "webm"]}},
 }
 
 
@@ -592,6 +594,7 @@ def get_toolbox(root: Path) -> dict[str, Any]:
     for rid, spec in TOOLBOX_RUNNERS.items():
         st = local[spec["tool"]]
         runners.append({"id": rid, "label": spec["label"], "input": spec["input"], "options": spec["options"],
+                        "exts": spec.get("exts", [".py"]) if spec["input"] == "script" else None,
                         "needsScene": bool(spec.get("needsScene")), "installed": st["installed"],
                         "version": st["version"], "installer": st["installer"]})
     return {"items": cat.get("items", []), "ratings": cat.get("ratings"), "checkedAt": cat.get("checkedAt"),
@@ -616,9 +619,10 @@ def _toolbox_cli(root: Path, proj_dir: Path, params: dict[str, Any]) -> list[str
         target = _local_tools.inside(proj_dir, rel)
     except _local_tools.ToolError as exc:
         raise WorkbenchError("PATH_FORBIDDEN", str(exc), 400) from exc
-    exts = (_local_tools.IMAGE_EXT | _local_tools.VIDEO_EXT) if spec["input"] == "media" else {".py"}
+    exts = (_local_tools.IMAGE_EXT | _local_tools.VIDEO_EXT) if spec["input"] == "media" else set(spec.get("exts", [".py"]))
     if not target.is_file() or target.suffix.lower() not in exts:
-        raise WorkbenchError("INVALID_PARAM", f"输入须为项目内已存在的{'图片/视频' if spec['input'] == 'media' else ' .py 脚本'}：{rel}", 400)
+        kind = "图片/视频" if spec["input"] == "media" else f" {'/'.join(sorted(exts))} 脚本"
+        raise WorkbenchError("INVALID_PARAM", f"输入须为项目内已存在的{kind}：{rel}", 400)
     flag = "--input" if spec["input"] == "media" else "--script"
     cmd = [sys.executable, str(root / spec["script"]), "--project", str(proj_dir), flag,
            target.relative_to(proj_dir.resolve()).as_posix(), "--name", name]

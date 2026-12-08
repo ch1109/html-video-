@@ -37,3 +37,16 @@ description: AI Video Studio 的动效与审美打磨路由：给 MG/动效片/H
   其余部分（G1 证据可读、G4 每帧一个主体、G5 无页面装饰）在审片时**看图判断**，并写明「目测」。
 - 凡 vendor 要求「用某字体、某色」的地方，一律换成项目 tokens 中的对应角色。
 - impeccable、hallmark、unslop 原本面向网页/App 界面。用于视频时只取版式、字体、配色、层级的判断，交互、状态、响应式等章节不适用。它们也可用于**工作台前端**（`workbench/`）的界面改进。
+
+## EffectCraft（AE 式合成器，S8-J4d，本机离线）
+用于做 AE 式的图层合成镜头：文字动画、形状层、遮罩与轨道遮罩、粒子、辉光等。EffectCraft 共 308 个效果，并支持 3D 摄像机和灯光。产物是带透明通道的素材，交给三个引擎中的任一个合成。
+1. **写脚本**：在项目内写 After Effects 风格的 ExtendScript，例如 `projects/<PID>/assets/effectcraft/<名>.jsx`，示例见 `tests/fixtures/effectcraft_title.jsx`。
+   - 合成名用 `Main`；结尾必须 `app.project.save(new File(AVS_OUT))`，`AVS_OUT` 由封装注入；
+   - 字体用仓库 OFL 字体名（`NotoSansSC-Black`、`NotoSansSC-Regular`），由封装通过 `EFFECTCRAFT_FONT_DIRS` 提供，不用系统字体；
+   - 颜色取 tokens 的 hex，换算到 0–1；
+   - 动画只用关键帧或表达式（`time`），不用随机数。如果一定要用 `wiggle`，必须固定 `seedRandom`。
+2. **运行**：`.venv/bin/python tools/effectcraft_render.py --project projects/<PID> --script assets/effectcraft/<名>.jsx --name <名> [--format prores|webm] [--opaque]`
+   - 在断网沙箱里执行；默认输出 ProRes 4444 带透明，登记为 `effectcraft-<名>`；
+   - 同时保留可再编辑的 `.ecproj`，用户可以用 EffectCraft 桌面版打开。桌面版没有编译，需要时用户自行安装。
+3. **权限**：工作台 Agent 没有这个命令的权限。写好脚本后，在 notes 里写明运行命令，由用户执行或在工具箱页发起。
+4. **禁止**：`Socket`、`system.callSystem`、文件写入类 API，以及 `effectcraft-cli mcp`。

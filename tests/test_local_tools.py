@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from tools import _local_tools as lt
-from tools import blender_render, manim_clip, matte, studio, upscale
+from tools import blender_render, effectcraft_render, manim_clip, matte, studio, upscale
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
@@ -169,3 +169,31 @@ def test_upscale_real(tmp_path):
     assert w == "1024"
     row = next(a for a in json.loads((p / "assets/assets.json").read_text(encoding="utf-8"))["assets"] if a["id"] == "upscale-card")
     assert row["license"] == "commercial-ok" and row["params"]["derivedFrom"] == "AST-1"
+
+
+@pytest.mark.skipif(not lt.tool_path("effectcraft").exists(), reason="EffectCraft 未安装（scripts/install/effectcraft.sh）")
+def test_effectcraft_real(tmp_path):
+    """真实渲染（<1 秒）：JSX 建中文标题合成（OFL 字体）→ 断网沙箱 → 透明 ProRes 4444；两次渲染逐帧一致；工程文件保留。"""
+    p = _proj(tmp_path)
+    (p / "assets/effectcraft").mkdir()
+    shutil.copy2(FIX / "effectcraft_title.jsx", p / "assets/effectcraft/title.jsx")
+    digests = []
+    for _ in range(2):
+        res = effectcraft_render.render(p, "assets/effectcraft/title.jsx", "title")
+        assert res.final_status() == "pass", res.issues
+        mov = p / "assets/generated/effectcraft/title/title.mov"
+        digests.append(subprocess.run(["ffmpeg", "-v", "error", "-i", str(mov), "-f", "framemd5", "-"],
+                                      capture_output=True, text=True, check=True).stdout.split("\n", 4)[-1])
+    assert digests[0] == digests[1]
+    s = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,pix_fmt,nb_frames", "-of", "json",
+                                   str(mov)], capture_output=True, text=True, check=True).stdout)["streams"][0]
+    assert s["codec_name"] == "prores" and s["pix_fmt"].startswith("yuva") and int(s["nb_frames"]) == 30
+    png = tmp_path / "f.png"  # ProRes alpha 为有限范围高位深，先抽成 8 位 RGBA PNG 再看
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.9", "-i", str(mov), "-frames:v", "1", "-pix_fmt", "rgba", str(png)], check=True)
+    assert _alpha_range(png) == (0, 255)
+    assert (p / "assets/generated/effectcraft/title/title.ecproj").is_file()
+    assert not (p / "assets/generated/effectcraft/title/_run.jsx").exists()
+    assert effectcraft_render.render(p, "assets/effectcraft/title.jsx", "x", fmt="h264").issues[0]["code"] == "FORMAT_INVALID"
+    (p / "assets/effectcraft/nosave.jsx").write_text('app.project.items.addComp("Main", 64, 64, 1, 1, 30);', encoding="utf-8")
+    assert effectcraft_render.render(p, "assets/effectcraft/nosave.jsx", "n").issues[0]["code"] == "SCRIPT_FAILED"
+

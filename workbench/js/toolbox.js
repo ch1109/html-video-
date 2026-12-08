@@ -10,8 +10,9 @@ const OPTION_LABELS = {
   model: { general: "通用物体", human: "人像", photo: "实拍（4×）", anime: "插画（4×）", animevideo: "动画视频" },
   encode: { mov: "ProRes 4444 透明", webm: "VP9 透明", none: "仅 PNG 序列" },
   quality: { l: "低（预览）", m: "中", h: "高（1080p）", k: "4K" },
+  format: { prores: "ProRes 4444 透明", webm: "VP9 透明" },
 };
-const KEY_LABELS = { model: "模型", scale: "放大倍数", encode: "输出格式", quality: "画质" };
+const KEY_LABELS = { model: "模型", scale: "放大倍数", encode: "输出格式", quality: "画质", format: "输出格式" };
 const INPUT_HINT = { media: "项目内图片或视频，如 assets/raw/photo.jpg", script: "项目内 .py 脚本，如 assets/blender/hero.py" };
 
 export async function mountToolbox(el, ctx) {
@@ -57,7 +58,7 @@ export async function mountToolbox(el, ctx) {
           </div>
           <div class="field">
             <label class="field-label">${r.input === "media" ? "输入素材" : "脚本"} <span class="field-hint">相对项目目录</span></label>
-            <input class="input mono" name="input" required placeholder="${escapeHtml(INPUT_HINT[r.input])}">
+            <input class="input mono" name="input" required placeholder="${escapeHtml(r.input === "script" && r.exts?.includes(".jsx") ? "项目内 .jsx 脚本，如 assets/effectcraft/title.jsx" : INPUT_HINT[r.input])}">
           </div>
           <div class="field">
             <label class="field-label">产物名 <span class="field-hint">字母、数字、-、_</span></label>

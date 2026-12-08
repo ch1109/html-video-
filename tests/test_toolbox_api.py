@@ -16,6 +16,7 @@ def _proj(tmp: Path) -> Path:
     (p / "assets/raw/a.png").write_bytes(b"\x89PNG")
     (p / "assets/blender").mkdir()
     (p / "assets/blender/s.py").write_text("", encoding="utf-8")
+    (p / "assets/blender/t.jsx").write_text("", encoding="utf-8")
     return p
 
 
@@ -35,6 +36,8 @@ def test_toolbox_cli_valid(tmp_path):
     assert cmd[-4:] == ["--model", "anime", "--scale", "4"]
     cmd = api._toolbox_cli(ROOT, p, {"tool": "manim", "input": "assets/blender/s.py", "name": "m", "scene": "Formula"})
     assert "--script" in cmd and cmd[-2:] == ["--scene", "Formula"]
+    cmd = api._toolbox_cli(ROOT, p, {"tool": "effectcraft", "input": "assets/blender/t.jsx", "name": "t", "format": "webm"})
+    assert cmd[1].endswith("tools/effectcraft_render.py") and cmd[-2:] == ["--format", "webm"]
 
 
 @pytest.mark.parametrize("params,code", [
@@ -45,6 +48,8 @@ def test_toolbox_cli_valid(tmp_path):
     ({"tool": "matte", "input": "assets/raw/a.png", "name": "x", "model": "cloud"}, "INVALID_PARAM"),
     ({"tool": "matte", "input": "assets/blender/s.py", "name": "x"}, "INVALID_PARAM"),
     ({"tool": "blender", "input": "assets/raw/a.png", "name": "x"}, "INVALID_PARAM"),
+    ({"tool": "effectcraft", "input": "assets/blender/s.py", "name": "x"}, "INVALID_PARAM"),
+    ({"tool": "effectcraft", "input": "assets/blender/t.jsx", "name": "x", "format": "h264"}, "INVALID_PARAM"),
     ({"tool": "manim", "input": "assets/blender/s.py", "name": "x", "scene": "A;rm"}, "INVALID_PARAM"),
     ({"tool": "upscale", "input": "assets/raw/a.png", "name": "x", "scale": "4; rm"}, "INVALID_PARAM"),
 ])

@@ -25,7 +25,7 @@ TOOLS: dict[str, tuple[str, str, str]] = {
     "manim": ("0.22.1", "manim/venv/bin/manim", "scripts/install/manim.sh"),
     "rembg": ("2.0.89", "rembg/venv/bin/python", "scripts/install/rembg.sh"),
     "realesrgan": ("0.2.5.0", "realesrgan/realesrgan-ncnn-vulkan", "scripts/install/realesrgan.sh"),
-    "effectcraft": ("", "effectcraft/bin/effectcraft", "scripts/install/effectcraft.sh"),
+    "effectcraft": ("0.26.0", "effectcraft/bin/effectcraft-cli", "scripts/install/effectcraft.sh"),
 }
 
 
