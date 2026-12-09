@@ -23,6 +23,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools import workbench_feedback  # noqa: E402
+from tools.engines import registry as engine_registry  # noqa: E402
 
 PROJECT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$")
 CLONE_REQUIRED_DIRS = ("inputs", "plan")
@@ -99,9 +100,9 @@ def _resolve_project_dir(root: Path, pid: str) -> tuple[Path, Path]:
     return raw_dir, target
 
 
-def _copy_tree_safe(src: Path, dst: Path, src_root_resolved: Path) -> None:
-    """递归拷贝白名单目录，过滤以 . 开头的隐藏条目及全部符号链接。"""
-    if src.name.startswith(".") or src.is_symlink() or not src.is_dir():
+def _copy_tree_safe(src: Path, dst: Path, src_root_resolved: Path, skip: frozenset[str] = frozenset()) -> None:
+    """递归拷贝白名单目录，过滤以 . 开头的隐藏条目、全部符号链接及 skip 中的目录名。"""
+    if src.name.startswith(".") or src.name in skip or src.is_symlink() or not src.is_dir():
         return
     src_resolved = src.resolve()
     if src_resolved != src_root_resolved and not src_resolved.is_relative_to(src_root_resolved):
@@ -111,7 +112,7 @@ def _copy_tree_safe(src: Path, dst: Path, src_root_resolved: Path) -> None:
         if entry.name.startswith(".") or entry.is_symlink():
             continue
         if entry.is_dir():
-            _copy_tree_safe(entry, dst / entry.name, src_root_resolved)
+            _copy_tree_safe(entry, dst / entry.name, src_root_resolved, skip)
         elif entry.is_file():
             entry_resolved = entry.resolve()
             if entry_resolved.is_relative_to(src_root_resolved):
@@ -170,6 +171,20 @@ def clone_project(root: Path, source_id: str, payload: dict[str, Any]) -> dict[s
 
         for empty_sub in CLONE_EMPTY_DIRS:
             (dst_dir / empty_sub).mkdir(parents=True, exist_ok=True)
+
+        # 引擎作品源文件（composition/、output_video.html、remotion/ 等）：不带走就克隆出空壳或另一部片
+        try:
+            engine = engine_registry.for_project(src_cfg)
+        except ValueError:
+            engine = None
+        for rel in engine.clone_sources if engine else ():
+            src_path = src_dir / rel
+            if src_path.is_symlink():
+                continue
+            if src_path.is_dir():
+                _copy_tree_safe(src_path, dst_dir / rel, src_root_resolved, engine.clone_skip)
+            elif src_path.is_file() and src_path.resolve().is_relative_to(src_root_resolved):
+                shutil.copy2(src_path, dst_dir / rel)
 
         now_iso = _now_iso()
         src_title = str(src_cfg.get("title") or src_pid).strip() or src_pid

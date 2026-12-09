@@ -29,7 +29,7 @@
 ### 2.2 S6-W4 日常管理与跨项目可观测性账本
 1. **独立运营账本模块（`tools/workbench_ledger.py`）**：
    - 不直接导入 `workbench_api.py`，防止循环依赖；
-   - **安全克隆写保护（`clone_project`）**：仅拷贝白名单目录（`inputs/`、`plan/`、`style/` 及可选 `assets/`），严格跳过 `.` 开头隐藏文件/目录与所有符号链接，彻底剥离 `exports/`、`review/`、`deliverables/`、`runs/`、`checks/`、`previews/`、`composition/` 及 `approval`、`archived`、`archivedAt`、`statusHistory` 等状态锁；源项目保持零改动，重名返回 409、非法 ID 返回 400；
+   - **安全克隆写保护（`clone_project`）**：仅拷贝白名单目录（`inputs/`、`plan/`、`style/` 及可选 `assets/`），严格跳过 `.` 开头隐藏文件/目录与所有符号链接，彻底剥离 `exports/`、`review/`、`deliverables/`、`runs/`、`checks/`、`previews/`、`composition/` 及 `approval`、`archived`、`archivedAt`、`statusHistory` 等状态锁；（**2026-12-09 更正**：剥离 `composition/` 只适用于配方装配工程。导演直写与 Remotion 引擎加入后，这条规则会丢掉作品本体：导演克隆无法渲染，Remotion 克隆静默出另一部片。现由各引擎的 `EngineSpec.clone_sources` 声明克隆时带走的作品源文件：HyperFrames 带 `composition/`；导演带 `output_video.html`、`STYLE_PACK.md`、`tokens.css`、`composition/`；Remotion 带 `remotion/`，但不带 `node_modules`、`out`。实测克隆成片与源成片 SSIM 1.000。）源项目保持零改动，重名返回 409、非法 ID 返回 400；
    - **元数据白名单写保护（`update_project_meta`）**：仅允许修改 `title`（1–120 字）、`archived`（布尔并维护 `archivedAt`）、`tags`（去重 ≤ 12 项）、`notes`（≤ 500 字）并在项目锁内原子写回；尝试篡改 `status`、`exports`、`projectId`、`approval`、`engine`、`delivery`、`permissions` 等核心字段立即返回 `400 FIELD_FORBIDDEN`；
    - **跨项目成本总账（`collect_studio_ledger`）**：按 `review/revisions/REV-*.json` 与 `runs/effort-ledger.json` 去重聚合多项目交付产出、待改/待确认批注、Agent 实际花费/耗时与后台任务成功率；未上报费用的修订诚实计入 `unknownCostRevisions` 与 `"unknown"`，绝不虚构金额。
 2. **工作台路由与前端视图**：

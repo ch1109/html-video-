@@ -39,6 +39,10 @@ class EngineSpec:
     studio: "Callable[[Path, int], tuple[list[str], Path]] | None" = None
     # 给 Agent 的引擎说明（可编辑目录、禁止手改的生成物等），按需拼进提示词
     agent_brief: str = ""
+    # 克隆项目时随项目带走的作品源文件/目录（相对项目根；作品渲染所依赖的全部源文件）；
+    # clone_skip 为其中不带走的构建/缓存目录名（隐藏条目与符号链接一律不带）
+    clone_sources: tuple[str, ...] = ()
+    clone_skip: frozenset[str] = frozenset({"node_modules", "__pycache__"})
 
     def public(self) -> dict[str, Any]:
         return {"id": self.id, "label": self.label, "description": self.description,

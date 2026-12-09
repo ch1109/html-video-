@@ -103,6 +103,7 @@ SPEC = EngineSpec(
     label="HyperFrames",
     description="HTML + GSAP 合成工程（composition/），可绑定 scenes/ 配方装配",
     fingerprint=fingerprint,
+    clone_sources=("composition",),
     gate_implemented=gate_implemented,
     gate_checked=gate_checked,
     make_snapshots=make_snapshots,

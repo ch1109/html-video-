@@ -86,6 +86,8 @@ def _make_rich_source_project(root: Path, pid: str = "PROJ-SRC") -> Path:
     (proj / "previews" / "contact-sheet.png").write_bytes(b"PNG")
     (proj / "composition").mkdir(parents=True, exist_ok=True)
     (proj / "composition" / "index.html").write_text("<html></html>", encoding="utf-8")
+    (proj / "composition" / ".hyperframes").mkdir(parents=True, exist_ok=True)
+    (proj / "composition" / ".hyperframes" / "cache.bin").write_bytes(b"CACHE")
     return proj
 
 
@@ -135,12 +137,58 @@ def test_clone_project_clean_copy_and_source_untouched(tmp_path: Path) -> None:
     assert not (dst_dir / "assets" / "dangling_link.png").is_symlink()
 
     # 黑名单目录绝不拷贝；空目录存在且为空
-    for absent in ("review", "deliverables", "composition"):
+    for absent in ("review", "deliverables"):
         assert not (dst_dir / absent).exists()
+    # 引擎作品源文件随克隆带走（HyperFrames 为 composition/），其中的隐藏缓存不带
+    assert (dst_dir / "composition" / "index.html").read_text(encoding="utf-8") == "<html></html>"
+    assert not (dst_dir / "composition" / ".hyperframes").exists()
     for empty_dir in ("checks", "exports", "previews", "runs"):
         d = dst_dir / empty_dir
         assert d.is_dir()
         assert list(d.iterdir()) == []
+
+
+def _set_engine(proj: Path, engine: str) -> None:
+    cfg = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    cfg["engine"] = engine
+    _write_json(proj / "project.json", cfg)
+
+
+def test_clone_html_director_project_keeps_output_video_html(tmp_path: Path) -> None:
+    src = _make_rich_source_project(tmp_path, "PROJ-DIR")
+    _set_engine(src, "html-director")
+    (src / "output_video.html").write_text("<html>导演作品</html>", encoding="utf-8")
+    (src / "STYLE_PACK.md").write_text("# 风格包\n", encoding="utf-8")
+    (src / "tokens.css").write_text(":root{}\n", encoding="utf-8")
+
+    clone_project(tmp_path, "PROJ-DIR", {"newProjectId": "PROJ-DIR-2"})
+    dst = tmp_path / "projects" / "PROJ-DIR-2"
+    assert (dst / "output_video.html").read_text(encoding="utf-8") == "<html>导演作品</html>"
+    assert (dst / "STYLE_PACK.md").is_file() and (dst / "tokens.css").is_file()
+    # 导演 HTML 引用的 composition/tokens.css、字体、GSAP、配音混音都在 composition/ 下
+    assert (dst / "composition" / "index.html").is_file()
+
+
+def test_clone_remotion_project_keeps_custom_sources_without_build_dirs(tmp_path: Path) -> None:
+    src = _make_rich_source_project(tmp_path, "PROJ-RMT")
+    _set_engine(src, "remotion")
+    r = src / "remotion"
+    (r / "src" / "scenes").mkdir(parents=True)
+    (r / "src" / "Video.tsx").write_text("// 自定义 Video\n", encoding="utf-8")
+    (r / "src" / "Stage.tsx").write_text("// 自定义 Stage\n", encoding="utf-8")
+    (r / "src" / "scenes" / "SC01.tsx").write_text("// SC01\n", encoding="utf-8")
+    (r / "package.json").write_text("{}", encoding="utf-8")
+    (r / "node_modules" / "pkg").mkdir(parents=True)
+    (r / "node_modules" / "pkg" / "index.js").write_text("x", encoding="utf-8")
+    (r / "out").mkdir()
+    (r / "out" / "tmp.mp4").write_bytes(b"MP4")
+
+    clone_project(tmp_path, "PROJ-RMT", {"newProjectId": "PROJ-RMT-2"})
+    d = tmp_path / "projects" / "PROJ-RMT-2" / "remotion"
+    assert (d / "src" / "Video.tsx").read_text(encoding="utf-8") == "// 自定义 Video\n"
+    assert (d / "src" / "Stage.tsx").is_file() and (d / "src" / "scenes" / "SC01.tsx").is_file()
+    assert (d / "package.json").is_file()
+    assert not (d / "node_modules").exists() and not (d / "out").exists()
 
 
 def test_clone_project_without_assets_and_without_storyboard(tmp_path: Path) -> None:

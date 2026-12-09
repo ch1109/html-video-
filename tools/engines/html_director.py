@@ -242,4 +242,6 @@ SPEC = EngineSpec(
     render=render,
     supports={"recipes": False, "assemble": False},
     studio_label="打开导演 HTML",
+    # 导演 HTML 引用 composition/ 下的 tokens.css、字体、GSAP 与配音混音（旧工程放 assets/，克隆本就复制）
+    clone_sources=("output_video.html", "STYLE_PACK.md", "tokens.css", "composition"),
 )

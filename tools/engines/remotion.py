@@ -23,7 +23,7 @@ from typing import Any
 
 from tools import _cache, _remotion
 from tools._contract import Check, Result
-from tools._fingerprint import remotion_fingerprint
+from tools._fingerprint import REMOTION_SKIP_DIRS, remotion_fingerprint
 from tools._privacy import node_offline_env
 from tools._project import tokens_path
 from tools.compile_tokens import TokenError, build_remotion, lint_remotion, load_tokens
@@ -566,4 +566,6 @@ SPEC = EngineSpec(
     assemble=assemble,
     studio=studio,
     agent_brief=AGENT_BRIEF,
+    clone_sources=("remotion",),
+    clone_skip=REMOTION_SKIP_DIRS,
 )
