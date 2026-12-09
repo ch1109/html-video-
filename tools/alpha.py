@@ -164,13 +164,28 @@ def probe_project(p: Path, proj: dict, res: Result) -> bool:
 
 # ---------------------------------------------------------------- 审片版与联系表
 
+# sRGB 像素编码成 YUV 时用：BT.709 矩阵，并写明原色 bt709 / 传递 sRGB / 矩阵 bt709（Apple 解码可精确还原）
+ENCODE_709 = ("scale=out_color_matrix=bt709:out_range=tv,{fmt},"
+              "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv")
+
+
+def decode_rgba(stream: dict | None) -> str:
+    """按视频自身的颜色标记把 YUV 解成 RGBA。ffmpeg 不会自动采用标记里的矩阵：bt709 标记的母版
+    按默认 BT.601 解会把 #DF3628 解成 #CF2328。没有标记的旧母版沿用 BT.601（与当初编码一致）。"""
+    cs = (stream or {}).get("color_space") or ""
+    matrix = "bt709" if cs in ("bt709", "bt709nc") else "bt601"
+    return f"scale=in_color_matrix={matrix}:in_range=tv,format=rgba"
+
+
 def derive_preview(master: Path, out_mp4: Path, bg: str, *, has_audio: bool) -> None:
-    """母版叠在纯色底上转成 H.264 审片版；帧数、时长与母版一致。"""
+    """母版叠在纯色底上转成 H.264 审片版；帧数、时长与母版一致。在 RGB 下合成，颜色按母版标记解读。"""
     info = probe(master)
     v = video_stream(info) or {}
     w, h, fps = v["width"], v["height"], v.get("r_frame_rate", "30/1")
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=0x{bg[1:]}:s={w}x{h}:r={fps}",
-           "-i", str(master), "-filter_complex", "[0:v][1:v]overlay=shortest=1:format=auto,format=yuv420p[v]",
+           "-i", str(master), "-filter_complex",
+           f"[1:v]{decode_rgba(v)}[fg];[0:v]format=rgba[bg];"
+           f"[bg][fg]overlay=shortest=1:format=rgb,{ENCODE_709.format(fmt='format=yuv420p')}[v]",
            "-map", "[v]"]
     if has_audio and audio_stream(info):
         cmd += ["-map", "1:a", "-c:a", "aac", "-b:a", "192k"]
@@ -198,7 +213,7 @@ def alpha_sheet(master: Path, out_png: Path, frames: list[int] | None = None, *,
         tmp_p = Path(tmp)
         sel = "+".join(f"eq(n\\,{n})" for n in frames)
         cp = subprocess.run(["ffmpeg", "-v", "error", "-i", str(master), "-vf",
-                             f"select='{sel}',scale={thumb_w}:{th}:flags=lanczos,format=rgba", "-fps_mode", "passthrough",
+                             f"select='{sel}',{decode_rgba(v)},scale={thumb_w}:{th}:flags=lanczos", "-fps_mode", "passthrough",
                              str(tmp_p / "f-%02d.png")], capture_output=True, text=True)
         if cp.returncode != 0:
             raise RuntimeError(f"联系表抽帧失败：{cp.stderr.strip()[-300:]}")

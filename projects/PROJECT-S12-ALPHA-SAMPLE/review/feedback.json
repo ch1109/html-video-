@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "FB-001",
+      "createdAt": "2026-12-09T10:14:07",
+      "timeSec": 7.5,
+      "frame": 225,
+      "sceneId": "SC02",
+      "shotId": null,
+      "category": "color",
+      "attribution": "local-project",
+      "severity": "must",
+      "comment": "Agent 自查（S12-T5）：v001 母版没有颜色标记，Apple 解码（与 Final Cut Pro 同栈）时朱红 #DF3628 显示为 #F14F2A，偏橙。导出器需按 BT.709 矩阵编码，并写入 sRGB 传递标记。",
+      "status": "fixed",
+      "exportVersion": "v001",
+      "history": [
+        {
+          "at": "2026-12-09T10:14:07",
+          "by": "agent",
+          "from": null,
+          "to": "open"
+        },
+        {
+          "at": "2026-12-09T10:14:12",
+          "by": "agent",
+          "from": "open",
+          "to": "in_progress"
+        },
+        {
+          "at": "2026-12-09T10:15:24",
+          "by": "agent",
+          "from": "in_progress",
+          "to": "fixed",
+          "version": "v002",
+          "note": "母版写入 bt709 矩阵与 sRGB 传递标记；Apple 解码主干像素 #DF3628，与设计值一致"
+        }
+      ],
+      "author": "agent",
+      "updatedAt": "2026-12-09T10:15:24",
+      "revisionId": null,
+      "fixedIn": "v002"
+    }
+  ]
+}

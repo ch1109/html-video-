@@ -1,0 +1,22 @@
+{
+  "tool": "render",
+  "status": "pass",
+  "runId": "RUN-20261209-101433-c2cf",
+  "artifacts": [
+    "exports/v002.mp4",
+    "exports/v002.mov",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S12-ALPHA-SAMPLE/checks/render-v002.log",
+    "checks/alpha-sheet-v002.png",
+    "checks/output.json",
+    "previews/contact-sheet.png"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "version": "v002",
+    "wallSec": 26.52,
+    "outputStatus": "needs-review",
+    "durationMs": 29192
+  },
+  "nextAction": "进入 awaiting_review，待独立复核与用户验收"
+}

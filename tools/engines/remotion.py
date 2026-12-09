@@ -503,7 +503,9 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
     if _outside_repo(p, res):
         return None
     if out_rel.endswith(".mov"):  # S12：透明母版（官方要求 PNG 帧 + yuva444p10le）
-        codec = ["--codec=prores", "--prores-profile=4444", "--image-format=png", "--pixel-format=yuva444p10le"]
+        # 不指定时母版没有颜色标记，Apple 解码会偏色（S12-T5）；bt709 让矩阵与标记一致
+        codec = ["--codec=prores", "--prores-profile=4444", "--image-format=png", "--pixel-format=yuva444p10le",
+                 "--color-space=bt709"]
         extra: list[str] = []
     else:
         codec = ["--codec=h264"]

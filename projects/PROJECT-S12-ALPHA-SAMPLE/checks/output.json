@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "needs-review",
-  "runId": "RUN-20261209-095814-3d30",
+  "runId": "RUN-20261209-101459-6105",
   "artifacts": [],
   "issues": [],
   "checks": [
@@ -83,15 +83,15 @@
       "value": [
         {
           "startFrame": 0,
-          "endFrame": 23,
-          "sec": 0.8,
+          "endFrame": 22,
+          "sec": 0.767,
           "minFrame": 0
         },
         {
           "startFrame": 141,
           "endFrame": 164,
           "sec": 0.8,
-          "minFrame": 148
+          "minFrame": 147
         },
         {
           "startFrame": 283,
@@ -176,14 +176,14 @@
     {
       "name": "alpha-edges",
       "state": "needs-review",
-      "value": "alpha-sheet-v001.png",
+      "value": "alpha-sheet-v002.png",
       "detail": "看三底联系表（棋盘格 / 纯白 / 纯黑）：半透明边缘不能有黑边或白边，结论写进交付说明"
     }
   ],
   "metrics": {
-    "sha256": "9f8c008c510e2fc89b09e3b0fe5757e1f40109a053fd655e55e76a7fe9931578",
+    "sha256": "617dbe142f17fda78f7a09b2206eb9796b1a37c1d39c9326f086713af1acd8c3",
     "frames": 300,
-    "durationMs": 1964
+    "durationMs": 2069
   },
   "nextAction": "按失败项修复后重检"
 }

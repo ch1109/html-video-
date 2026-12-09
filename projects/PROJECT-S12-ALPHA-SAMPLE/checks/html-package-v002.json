@@ -1,0 +1,34 @@
+{
+  "tool": "html_package.verify",
+  "version": "v002",
+  "package": "exports/v002.html",
+  "bytes": 631659,
+  "sha256": "258d5a2b292fb91d07118a7d2eb678167dbd72170c4b76f9bc640e34b97b495e",
+  "thresholds": {
+    "ssimSource": 0.99,
+    "ssimMp4": 0.9
+  },
+  "shots": [
+    {
+      "frame": 75,
+      "time": 2.5,
+      "ssimSource": 0.9997,
+      "ssimMp4": 0.9993
+    },
+    {
+      "frame": 225,
+      "time": 7.5,
+      "ssimSource": 0.9997,
+      "ssimMp4": 0.9996
+    }
+  ],
+  "externalRequests": [],
+  "pageErrors": [],
+  "playAdvancedSec": 0.601,
+  "privacy": {
+    "leaks": [],
+    "staticUrls": []
+  },
+  "status": "pass",
+  "problems": []
+}

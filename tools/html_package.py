@@ -474,7 +474,9 @@ def _insert_tail(doc: str, snippet: str) -> str:
 # ---------------------------------------------------------------- 验证
 
 def _frame_png(video: Path, frame: int, out: Path) -> None:
-    cp = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", f"select=eq(n\\,{frame})",
+    stream = alpha_tool.video_stream(alpha_tool.probe(video))
+    cp = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf",
+                         f"select=eq(n\\,{frame}),{alpha_tool.decode_rgba(stream)}",
                          "-frames:v", "1", "-fps_mode", "passthrough", str(out)], capture_output=True, text=True)
     if cp.returncode != 0 or not out.is_file():
         raise PackageError("VERIFY_FRAME_FAILED", f"抽取 MP4 第 {frame} 帧失败：{cp.stderr.strip()[-200:]}")

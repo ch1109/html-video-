@@ -211,6 +211,12 @@ def test_director_alpha_check_render_and_output(tmp_path: Path) -> None:
     assert out["alpha-audio"]["state"] == "not-applicable"
     assert out["alpha-edges"]["state"] == "needs-review"
     assert (p / "checks/alpha-sheet-v001.png").is_file()
+    # S12-T5：母版与审片版都写明 BT.709 矩阵 + sRGB 传递，Apple 解码才不偏色
+    from tools._media import probe, video_stream
+    for rel in ("exports/v001.mov", "exports/v001.mp4"):
+        st = video_stream(probe(p / rel)) or {}
+        assert (st.get("color_space"), st.get("color_transfer"), st.get("color_primaries")) == \
+            ("bt709", "iec61966-2-1", "bt709"), (rel, st)
 
 
 def test_emit_timing_reports_malformed_cue_instead_of_crashing() -> None:
@@ -219,3 +225,11 @@ def test_emit_timing_reports_malformed_cue_instead_of_crashing() -> None:
         {"shotId": "S001", "startFrame": 0, "endFrameExclusive": 30, "cues": [{"frame": 3, "kind": "visual"}]}]}]}
     issues = emit_timing.validate(sb, None, timing_driver="visual")
     assert [i["code"] for i in issues] == ["CUE_INVALID"]
+
+
+
+def test_decode_rgba_follows_master_color_tags() -> None:
+    # ffmpeg 不会自动采用标记里的矩阵：bt709 标记必须显式按 709 解，无标记的旧母版沿用 601
+    assert "in_color_matrix=bt709" in alpha.decode_rgba({"color_space": "bt709"})
+    assert "in_color_matrix=bt601" in alpha.decode_rgba({})
+    assert "in_color_matrix=bt601" in alpha.decode_rgba(None)

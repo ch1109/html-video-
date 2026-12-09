@@ -226,7 +226,12 @@ async function run() {
       }
       if (alpha) {
         // ProRes 4444 带透明通道；vendor apl0 便于 Final Cut / Premiere 识别
-        ffArgs.push("-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0");
+        // 截图是 sRGB 像素：按 BT.709 矩阵转 YUV，并写明原色 bt709 / 传递 sRGB / 矩阵 bt709。
+        // 不写标记时 Apple 解码（Final Cut Pro 同栈）按另一套矩阵解读，朱红 #DF3628 会变成 #F14F2A（S12-T5 实测）
+        ffArgs.push(
+          "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuva444p10le,"
+            + "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv",
+          "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0");
       } else {
         ffArgs.push(
           "-c:v", "libx264",

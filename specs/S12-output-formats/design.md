@@ -146,6 +146,7 @@ ffmpeg -f lavfi -i color=c=<previewBackground>:s=WxH:r=fps -i vNNN.mov \
 | 风险 | 预案 |
 |---|---|
 | 剪辑软件把 ProRes 4444 的 alpha 当成预乘处理，出现暗边 | Chrome 截图得到的是 straight alpha；实测发现暗边时，试 ffmpeg 的 `alpha_mode` 元数据，或改为预乘输出，并把结论写进 ADR 和上下文包 |
+| （T5 实测发现）母版没有颜色标记，Apple 解码偏色（朱红 #DF3628 显示为 #F14F2A） | 已处理：导演导出器按 BT.709 矩阵编码，并写入 bt709 / sRGB / bt709 标记；Remotion 加 `--color-space=bt709`；ffmpeg 解码母版时按标记显式指定矩阵（`alpha.decode_rgba`）。详见 evidence/t5-software.md |
 | HyperFrames 的 `snapshot` 或渲染在根节点透明时仍铺黑底 | T0 先实测；不行就对 hyperframes 改用导出器截帧，或标为暂不支持 |
 | 子集化后，用户在作品包里改文字时缺字 | 说明注释写清楚；作品包另附一个「完整字体」选项（`fullFonts: true`），体积会大很多 |
 | Safari 对 AAC、`history.replaceState`（file://）的支持有差异 | T5 在 Safari 实测；replaceState 失败时作品自带控件会和外壳并存，不影响播放 |

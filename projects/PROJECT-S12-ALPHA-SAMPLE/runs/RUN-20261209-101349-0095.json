@@ -1,0 +1,24 @@
+{
+  "tool": "studio.check",
+  "status": "fail",
+  "runId": "RUN-20261209-101349-0095",
+  "artifacts": [
+    "checks/director-check.json",
+    "checks/alpha-probe.json"
+  ],
+  "issues": [
+    {
+      "code": "STATE_BACKWARD",
+      "severity": "blocking",
+      "location": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S12-ALPHA-SAMPLE",
+      "message": "awaiting_review → checked 为倒退，先 --to revising --note <原因>",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "alphaProbe": "ok",
+    "durationMs": 918
+  },
+  "nextAction": "执行 studio.py render"
+}

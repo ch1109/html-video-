@@ -35,10 +35,10 @@
 - [x] T4.2 TASK-20261208-01 v002 的作品包：verify 通过（SSIM、零外部请求、隐私扫描）
 
 ## T5 实际软件实测（R4.2、R4.3，按 Q2 决定执行人）
-- [ ] T5.1 Final Cut Pro：导入母版，放在彩色画面上方，检查透明、边缘、音画同步和时长；截图存入 `evidence/`
-- [ ] T5.2 Premiere Pro 2024：同上（如果 Q2 决定由用户来做，就标为待用户）
-- [ ] T5.3 Safari 双击打开作品包：能播放、拖动，有声音；Chrome 同样检查；截图留证
-- [ ] T5.4 每条记录都写明执行人（用户本人还是 Claude）；发现暗边或兼容问题时，按 design §5 的预案处理后重测
+- [~] T5.1 （Claude 用 Apple 解码栈替代验证，发现并修复颜色标记问题；FCP 界面实测**待用户**，见 evidence/t5-software.md）Final Cut Pro：导入母版，放在彩色画面上方，检查透明、边缘、音画同步和时长；截图存入 `evidence/`
+- [ ] T5.2 （**待用户**：本次会话 computer-use 不可用）Premiere Pro 2024：同上（如果 Q2 决定由用户来做，就标为待用户）
+- [~] T5.3 （Chrome 由 Claude 实测通过；Safari **待用户**：没有开启「允许远程自动化」）Safari 双击打开作品包：能播放、拖动，有声音；Chrome 同样检查；截图留证
+- [x] T5.4 每条记录都写明执行人（用户本人还是 Claude）；发现暗边或兼容问题时，按 design §5 的预案处理后重测
 
 ## T6 收尾
 - [ ] T6.1 全量回归：pytest、min_regression、validate_recipes、e2e_workbench

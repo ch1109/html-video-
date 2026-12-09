@@ -49,7 +49,7 @@
         "previewBackground": "#808080"
       },
       "changes": "S12 透明叠加样例首版：章节标题光束显影 + 人名条",
-      "reviewStatus": "candidate-unreviewed",
+      "reviewStatus": "superseded",
       "packages": [
         {
           "kind": "html",
@@ -68,6 +68,53 @@
           "fonts": {
             "count": 2,
             "bytes": 198048,
+            "full": false
+          }
+        }
+      ],
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "617dbe142f17fda78f7a09b2206eb9796b1a37c1d39c9326f086713af1acd8c3",
+      "compositionFingerprint": "sha256:7d3cb421c046dc17e1f6dd222ff7bd4ffc37863f15d76cde88342f84f1143ded",
+      "renderedAt": "2026-12-09T10:14:59",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v002.mov --width 1920 --height 1080 --fps 30 --duration 10.0 --alpha",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 25.21,
+        "log": "checks/render-v002.log"
+      },
+      "alphaMaster": {
+        "path": "exports/v002.mov",
+        "sha256": "9c45a65e579cbac0c203309b80c93e66a174960b2a28eb89b6df4b4e5e1a12c0",
+        "codec": "prores",
+        "profile": "4444",
+        "pixFmt": "yuva444p12le",
+        "previewBackground": "#808080"
+      },
+      "changes": "FB-001：母版写入颜色标记（BT.709 矩阵 + sRGB 传递），修正 Apple 解码下朱红偏橙",
+      "reviewStatus": "candidate-unreviewed",
+      "packages": [
+        {
+          "kind": "html",
+          "path": "exports/v002.html",
+          "sha256": "258d5a2b292fb91d07118a7d2eb678167dbd72170c4b76f9bc640e34b97b495e",
+          "bytes": 631659,
+          "builtAt": "2026-12-09T10:15:28",
+          "fingerprint": "sha256:7d3cb421c046dc17e1f6dd222ff7bd4ffc37863f15d76cde88342f84f1143ded",
+          "verify": {
+            "status": "pass",
+            "ssimSourceMin": 0.9997,
+            "ssimMp4Min": 0.9993,
+            "externalRequests": 0,
+            "report": "checks/html-package-v002.json"
+          },
+          "fonts": {
+            "count": 2,
+            "bytes": 197912,
             "full": false
           }
         }
@@ -111,6 +158,32 @@
       "status": "awaiting_review",
       "at": "2026-12-09T09:58:16",
       "runId": "RUN-20261209-095816-7ef2"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-09T10:14:31",
+      "runId": "RUN-20261209-101431-77fe",
+      "note": "FB-001：导出器写入颜色标记后重渲染母版（作品源码不变）"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-09T10:14:31",
+      "runId": "RUN-20261209-101431-3d62"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-09T10:14:33",
+      "runId": "RUN-20261209-101433-3c7d"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-09T10:14:59",
+      "runId": "RUN-20261209-101459-aec7"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-09T10:15:02",
+      "runId": "RUN-20261209-101502-305a"
     }
   ]
 }
