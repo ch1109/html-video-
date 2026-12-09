@@ -41,6 +41,6 @@
 - [x] T5.4 每条记录都写明执行人（用户本人还是 Claude）；发现暗边或兼容问题时，按 design §5 的预案处理后重测
 
 ## T6 收尾
-- [ ] T6.1 全量回归：pytest、min_regression、validate_recipes、e2e_workbench
-- [ ] T6.2 ADR-015（各引擎支持矩阵、SSIM 阈值、alpha 处理结论）、README、PROJECT.md 踩坑记录、AGENTS.md 交付一节补一句；勾选本文件
-- [ ] T6.3 向用户交付：两条样例，以及待用户审看的事项
+- [x] T6.1 全量回归：pytest、min_regression、validate_recipes、e2e_workbench
+- [x] T6.2 ADR-015（各引擎支持矩阵、SSIM 阈值、alpha 处理结论）、README、PROJECT.md 踩坑记录、AGENTS.md 交付一节补一句；勾选本文件
+- [x] T6.3 向用户交付：两条样例，以及待用户审看的事项

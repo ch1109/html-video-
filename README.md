@@ -178,3 +178,15 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 导演直写工程 | `project.preview` 自动按幕截图；`project.update_meta` 可改引擎 | 第一条真实任务全程只用接口，从建单做到交付（`evidence/t3-first-task.md`） |
 
 第一条真实任务 TASK-20261208-01：脚本由 Claude 按用户授权自拟。交付物 v002 **待用户本人验收和打分**。
+
+## 输出格式：透明 MOV 与 HTML 作品包（S12，2026-12-09）
+
+细节见 `system/decisions/ADR-015-s12-output-formats.md` 与 `specs/S12-output-formats/`。
+
+| 能力 | 入口 | 实测范围 |
+|---|---|---|
+| 透明成片 | 建项目时设 `alpha: true`，或用 `project.update_meta` 修改（已批准的项目不能改） | 三个引擎都输出 ProRes 4444 母版 `exports/vNNN.mov`，再叠在预览底色上派生审片版 MP4；渲染前铺满底色会被 `ALPHA_OPAQUE` 拦下；终检追加 alpha 五项，并生成三底联系表 |
+| 三底联系表 | 终检自动生成 `checks/alpha-sheet-vNNN.png`；也可单独调用 `project.alpha_sheet` | 交付前必须看过，确认没有黑边或白边 |
+| HTML 作品包 | `project.export_html_package`（长任务） | 单个 HTML 文件，双击离线可播；HyperFrames 和导演直写作品可用，Remotion 不支持；与源工程逐幕比较 SSIM ≥ 0.99，零外部请求；审片页可下载 |
+
+样例：`projects/PROJECT-S12-ALPHA-SAMPLE`（透明叠加片 v002）。Final Cut Pro、Premiere、Safari 中的实际效果**待用户本人查看**。

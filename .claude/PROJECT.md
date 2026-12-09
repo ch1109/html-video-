@@ -50,6 +50,13 @@
 - S10：macOS 的 flock 按打开描述生效，同进程两次 open 同一文件也互斥；`project_lock` 用线程本地深度计数避免 RLock 重入时自锁
 - S10：mcp 2.3.0 的底层 Server **不校验入参**，由注册表 jsonschema 校验；`Client(server)` 可内存直连测试，`Client(StdioServerParameters)` 测真实子进程
 - S10：`project.create` 默认生成起始分镜，之后 `first_cut --auto-draft` 须带 `overwriteStoryboard`，否则如实报 `STORYBOARD_EXISTS`
+- S12：ProRes 4444 解码为 12 位，统计 alpha 必须先 `format=rgba` 再 `alphaextract`
+- S12：prores_ks 会忽略输出端的 `-color_primaries` 等参数，颜色标记要用 `setparams` 写在帧上；ffmpeg 解码时也不会自动采用标记里的矩阵，要显式指定 `scale=in_color_matrix=…`（`alpha.decode_rgba`）
+- S12：没有颜色标记的母版在 Apple 解码（FCP 同栈）下会偏色；Chrome 截图是 sRGB，标 bt709/iec61966-2-1/bt709 才能精确还原
+- S12：字体内联时，原 `@font-face` 的 `format("opentype")` 要一起替换，否则会出现两个 format，整条 src 失效
+- S12：导演作品自带播放器，作品包要用 `history.replaceState` 补上 `?export=1`；运行时按模板字符串拼路径加载的序列帧，要按路径前缀收集后用 src 垫片映射
+- S12：项目处在 awaiting_review 时重新渲染，可以用 `tools/project_state.py --to revising --note <原因>` 回退（`project.revise` 不带 sceneId 会抛 ValueError）
+- S12：zsh 中 `$bg:s` 会被当作修饰符，要写成 `${bg}`；zsh 也不会对 `$P` 分词，多参数要放进 bash 脚本
 ## 待办 / 待用户决定
 - S0 已接受（v007，技术冒烟）
 - S1 已验收关闭（2026-12-06）：三段复刻 A v005 / B v007 / C v009 均已通过状态机推进至 `approved`（`approved-study`）；用户确认 Q1–Q4，`STYLE-001@0.1.0` 通过 L2/L3 候选初审（L5 1.0.0 待 S2 迁移验收后发布）；`LESSONS.md` 晋升 `BP-001`–`BP-030`，`LC-S1-10` 排入 S2-T1
