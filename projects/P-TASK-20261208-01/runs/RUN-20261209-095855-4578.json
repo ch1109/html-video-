@@ -1,0 +1,42 @@
+{
+  "tool": "html_package",
+  "status": "pass",
+  "runId": "RUN-20261209-095855-4578",
+  "artifacts": [
+    "exports/v002.html",
+    "checks/html-package-v002.json"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "name": "html-package",
+      "state": "pass",
+      "value": null,
+      "detail": "离线打开零外部请求、逐幕与源工程画面一致（并与 MP4 无版本错配）、无本机路径、播放器能走时"
+    }
+  ],
+  "metrics": {
+    "version": "v002",
+    "bytes": 1230435,
+    "fontBytes": 222076,
+    "ssimSource": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ssimMp4": [
+      0.9754,
+      0.9798,
+      0.9806,
+      0.9756,
+      0.978,
+      0.9734
+    ],
+    "externalRequests": 0,
+    "durationMs": 14603
+  },
+  "nextAction": "把 exports/ 下的作品包发给用户，或随 project.deliver 一起交付"
+}

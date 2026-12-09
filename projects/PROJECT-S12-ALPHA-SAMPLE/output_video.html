@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>S12 透明叠加样例 · 章节标题与人名条 · STYLE-002@1.0.0</title>
+<!-- 风格令牌：STYLE-002@1.0.0（assemble 编译，含本地字体）。透明项目：根节点与全屏层不铺底色。 -->
+<link rel="stylesheet" href="composition/tokens.css" />
+<style>
+  /* tokens.css 的字体 url 相对 composition/，这里按项目根重新声明，保证导出器能加载 */
+  @font-face { font-family: 'Noto Sans SC'; src: url('composition/assets/fonts/NotoSansSC-Regular.otf'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Noto Sans SC'; src: url('composition/assets/fonts/NotoSansSC-Black.otf'); font-weight: 900; font-display: block; }
+
+  :root {
+    --hot: 223, 54, 40;          /* crimson 的 RGB，用于发光 */
+    --ink-shadow: 0 2px 3px rgba(0, 0, 0, 0.55), 0 4px 22px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: var(--font-sans), 'PingFang SC', sans-serif; color: var(--color-ivory); }
+  /* 浏览器直接打开时用棋盘格看透明；?export=1 导出时去掉 */
+  body.preview { background: repeating-conic-gradient(#5a5a5a 0 25%, #6e6e6e 0 50%) 0 0 / 48px 48px; }
+
+  #stage { position: absolute; inset: 0; }
+
+  /* —— SC01 章节标题 —— */
+  #titleGroup { position: absolute; left: 0; right: 0; top: 0; height: 1080px; transform-origin: 960px 470px; }
+  #kicker { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 40px; font-weight: 400;
+    letter-spacing: 0.6em; color: var(--color-brass); opacity: 0; text-shadow: var(--ink-shadow); }
+  #title { position: absolute; left: 0; right: 0; top: 380px; text-align: center; white-space: nowrap;
+    font-size: 132px; font-weight: 900; line-height: 1.08; letter-spacing: 0.04em; }
+  #title .ch { display: inline-block; opacity: 0; color: var(--color-crimson);
+    text-shadow: 0 0 34px rgba(var(--hot), 0.95), 0 0 4px rgba(var(--hot), 0.9), 0 4px 22px rgba(0, 0, 0, 0); }
+
+  /* 黄铜标尺：光束扫过后留下的刻痕 */
+  #ruler { position: absolute; height: 30px; clip-path: inset(0 100% 0 0);
+    background:
+      linear-gradient(var(--color-brass), var(--color-brass)) 0 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, var(--color-brass) 0 2px, transparent 2px 24px) 0 2px / 100% 12px no-repeat,
+      repeating-linear-gradient(90deg, var(--color-brass) 0 2px, transparent 2px 120px) 0 2px / 100% 26px no-repeat;
+    opacity: 0.9; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)); }
+
+  /* —— 记忆点：朱红光束（全片同一元素） —— */
+  #beam { position: absolute; left: 0; top: 0; width: 0; height: 4px; border-radius: 3px; opacity: 0;
+    background: var(--color-crimson);
+    box-shadow: 0 0 8px rgba(var(--hot), 0.95), 0 0 30px rgba(var(--hot), 0.55), 0 0 80px rgba(var(--hot), 0.25); }
+  #flare { position: absolute; left: 0; top: 0; width: 140px; height: 140px; margin: -70px 0 0 -70px; opacity: 0; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 236, 220, 0.95) 0 6%, rgba(var(--hot), 0.75) 14%, rgba(var(--hot), 0.18) 40%, rgba(var(--hot), 0) 70%); }
+
+  /* —— SC02 人名条 —— */
+  #plate { position: absolute; left: 156px; top: 800px; width: 760px; height: 150px; clip-path: inset(0 100% 0 0);
+    background: linear-gradient(90deg, rgba(10, 13, 18, 0.84) 0%, rgba(20, 25, 34, 0.66) 58%, rgba(20, 25, 34, 0) 100%); }
+  #plateRule { position: absolute; left: 156px; top: 800px; width: 640px; height: 14px; clip-path: inset(0 100% 0 0);
+    background:
+      linear-gradient(90deg, var(--color-brass), rgba(200, 168, 107, 0)) 0 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, rgba(200, 168, 107, 0.8) 0 2px, transparent 2px 24px) 0 2px / 100% 10px no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent); mask-image: linear-gradient(90deg, #000 60%, transparent); }
+  #glint { position: absolute; left: 156px; top: 796px; width: 160px; height: 10px; opacity: 0; border-radius: 5px;
+    background: radial-gradient(ellipse at center, rgba(255, 236, 220, 0.95) 0 12%, rgba(var(--hot), 0.55) 35%, rgba(var(--hot), 0) 70%); }
+  #name { position: absolute; left: 196px; top: 818px; font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: 0.18em;
+    color: var(--color-ivory); text-shadow: var(--ink-shadow); white-space: nowrap; }
+  #role { position: absolute; left: 200px; top: 902px; font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: 0.08em;
+    color: var(--color-ivorySoft); text-shadow: var(--ink-shadow); white-space: nowrap; }
+  #name .ch, #role .ch { display: inline-block; opacity: 0; }
+
+  /* —— 浏览器播放控件（?export=1 时不出现） —— */
+  #player-ui { position: fixed; left: 24px; right: 24px; bottom: 20px; display: none; align-items: center; gap: 14px;
+    padding: 10px 14px; border-radius: 10px; background: rgba(10, 13, 18, 0.82); font: 400 18px var(--font-sans), sans-serif; color: var(--color-ivory); z-index: 99; }
+  body.preview #player-ui { display: flex; }
+  body.ui-hidden #player-ui { display: none; }
+  #player-ui button { background: var(--color-lightbox); color: var(--color-ivory); border: 1px solid rgba(200, 168, 107, 0.5);
+    border-radius: 6px; padding: 6px 14px; font: inherit; cursor: pointer; }
+  #player-ui input[type=range] { flex: 1; accent-color: var(--color-crimson); }
+  #player-ui output { font-variant-numeric: tabular-nums; min-width: 9em; text-align: right; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="titleGroup">
+    <div id="kicker">第二章 · 证据链</div>
+    <div id="title">证据在暗房里显影</div>
+    <div id="ruler"></div>
+  </div>
+  <div id="plate"></div>
+  <div id="plateRule"></div>
+  <div id="glint"></div>
+  <div id="name">沈砚</div>
+  <div id="role">跨境支付合规顾问</div>
+  <div id="beam"></div>
+  <div id="flare"></div>
+</div>
+
+<div id="player-ui" role="group" aria-label="播放控制">
+  <button id="btnPlay" type="button" aria-label="播放或暂停">播放</button>
+  <button id="btnReplay" type="button" aria-label="重播">重播</button>
+  <input id="scrub" type="range" min="0" max="10" step="0.001" value="0" aria-label="进度" />
+  <output id="tc">00:00.00 / 00:10.00</output>
+  <button id="btnHide" type="button" aria-label="隐藏控制栏（按 H 恢复）">隐藏</button>
+</div>
+
+<script src="composition/assets/vendor/gsap-3.15.0.min.js"></script>
+<script>
+(function () {
+  const DURATION = 10.0;
+  const isExport = new URLSearchParams(window.location.search).get("export") === "1";
+  if (!isExport) document.body.classList.add("preview");
+  const $ = (s) => document.querySelector(s);
+
+  // 拆字：每个字单独显影
+  function splitChars(el) {
+    const text = el.textContent;
+    el.textContent = "";
+    return Array.from(text).map((c) => {
+      const s = document.createElement("span");
+      s.className = "ch";
+      s.textContent = c;
+      el.appendChild(s);
+      return s;
+    });
+  }
+
+  // expo.out 的反函数：光束头走到比例 f 时，已经过的时间比例
+  const expoOutInverse = (f) => Math.min(1, -Math.log2(Math.max(1e-6, 1 - f)) / 10);
+
+  const COOL_SHADOW = "0 0 34px rgba(223, 54, 40, 0), 0 0 4px rgba(223, 54, 40, 0), 0 4px 22px rgba(0, 0, 0, 0.6)";
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+  function build() {
+    const titleChars = splitChars($("#title"));
+    const nameChars = splitChars($("#name"));
+    const roleChars = splitChars($("#role"));
+
+    // 标题实际字宽决定光束起止与标尺长度（字体加载后测量，结果确定）
+    const first = titleChars[0].getBoundingClientRect();
+    const last = titleChars[titleChars.length - 1].getBoundingClientRect();
+    const x0 = Math.round(first.left - 60), x1 = Math.round(last.right + 60);
+    const lineY = Math.round(first.bottom + 14);
+    const span = x1 - x0;
+    gsap.set("#ruler", { left: x0, top: lineY, width: span });
+
+    // ── SC01 0.0s 光束点燃
+    tl.set("#beam", { left: x0, top: lineY - 2, width: 0, height: 4, opacity: 1 }, 0);
+    tl.set("#flare", { left: x0, top: lineY, scale: 0.2 }, 0);
+    tl.to("#flare", { opacity: 1, scale: 1.25, duration: 0.22, ease: "power2.out" }, 0.02);
+    tl.to("#flare", { scale: 0.85, duration: 0.25, ease: "power2.inOut" }, 0.24);
+
+    // ── 0.4s 横扫：光束头带着耀斑走，身后刻出标尺
+    const SWEEP_AT = 0.4, SWEEP = 0.95;
+    tl.to("#beam", { width: span, duration: SWEEP, ease: "expo.out" }, SWEEP_AT);
+    tl.to("#flare", { left: x1, duration: SWEEP, ease: "expo.out" }, SWEEP_AT);
+    tl.to("#ruler", { clipPath: "inset(0 0% 0 0)", duration: SWEEP, ease: "expo.out" }, SWEEP_AT);
+
+    // 每个字在光束头经过它中心的那一刻被「烧亮」，随后冷却成象牙白
+    titleChars.forEach((ch) => {
+      const r = ch.getBoundingClientRect();
+      const f = (r.left + r.width / 2 - x0) / span;
+      const at = SWEEP_AT + SWEEP * expoOutInverse(f);
+      tl.fromTo(ch, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, at);
+      tl.to(ch, { color: "#EFE9DC", textShadow: COOL_SHADOW, duration: 0.85, ease: "power2.out" }, at + 0.1);
+    });
+
+    // ── 1.35s 光束尾部收拢到末端，露出完整黄铜标尺（cue ruler-etch ≈ 1.6s）
+    tl.to("#beam", { left: x1 - 56, width: 56, duration: 0.3, ease: "power3.inOut" }, 1.35);
+    tl.to("#flare", { scale: 0.55, opacity: 0.8, duration: 0.3, ease: "power2.out" }, 1.4);
+    // 章节号：字距从散开收拢到位
+    tl.fromTo("#kicker", { opacity: 0, letterSpacing: "0.9em" }, { opacity: 1, letterSpacing: "0.32em", duration: 0.75, ease: "power3.out", immediateRender: false }, 1.5);
+
+    // 停留：只有一次缓慢推近，不做呼吸微动
+    tl.fromTo("#titleGroup", { scale: 1 }, { scale: 1.02, duration: 2.6, ease: "power1.inOut", immediateRender: false }, 1.6);
+
+    // ── 4.2s 标题收束：字由实变虚上浮，标尺朝光束方向收回（cue beam-drop）
+    tl.to(titleChars, { opacity: 0, y: -14, duration: 0.42, ease: "power2.in", stagger: 0.035 }, 4.2);
+    tl.to("#kicker", { opacity: 0, letterSpacing: "0.5em", duration: 0.35, ease: "power2.in" }, 4.22);
+    tl.to("#ruler", { clipPath: "inset(0 0% 0 100%)", duration: 0.5, ease: "power3.in" }, 4.25);
+
+    // ── 4.5–5.0s 光束脱离，落到画面左下立起成主干（同一元素传递到下一幕）
+    const SPINE = { left: 150, top: 800, width: 6, height: 150 };
+    tl.to("#flare", { opacity: 0, duration: 0.2, ease: "power1.in" }, 4.5);
+    tl.to("#beam", { left: SPINE.left, top: SPINE.top, duration: 0.5, ease: "power3.inOut" }, 4.5);
+    tl.to("#beam", { width: SPINE.width, height: SPINE.height, duration: 0.24, ease: "power2.out" }, 4.76);
+    tl.set("#flare", { left: SPINE.left + 3, top: SPINE.top + SPINE.height / 2, scale: 0.4 }, 4.99);
+    tl.to("#flare", { opacity: 0.85, scale: 1.0, duration: 0.12, ease: "power2.out" }, 5.0);
+    tl.to("#flare", { opacity: 0, scale: 0.7, duration: 0.45, ease: "power2.in" }, 5.14);
+
+    // ── SC02 5.4s 衬板从主干里拉出（cue plate-draw），主干此刻增亮
+    tl.to("#beam", { boxShadow: "0 0 12px rgba(223,54,40,1), 0 0 46px rgba(223,54,40,0.75), 0 0 110px rgba(223,54,40,0.35)", duration: 0.18, ease: "power2.out" }, 5.4);
+    tl.to("#beam", { boxShadow: "0 0 8px rgba(223,54,40,0.95), 0 0 30px rgba(223,54,40,0.55), 0 0 80px rgba(223,54,40,0.25)", duration: 0.6, ease: "power2.inOut" }, 5.62);
+    tl.to("#plate", { clipPath: "inset(0 0% 0 0)", duration: 0.62, ease: "power4.out" }, 5.4);
+    tl.to("#plateRule", { clipPath: "inset(0 0% 0 0)", duration: 0.75, ease: "power3.out" }, 5.46);
+    tl.fromTo(nameChars, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out", stagger: 0.07, immediateRender: false }, 5.52);
+    tl.fromTo(roleChars, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, immediateRender: false }, 5.72);
+
+    // 停留中一次光沿黄铜刻线滑过（单次事件，不循环）
+    tl.fromTo("#glint", { left: 150, opacity: 0 }, { left: 700, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 7.1);
+    tl.to("#glint", { opacity: 1, duration: 0.25, ease: "power1.out" }, 7.1);
+    tl.to("#glint", { opacity: 0, duration: 0.35, ease: "power1.in" }, 7.75);
+
+    // ── 8.8s 收回（cue plate-retract）：文字退回主干，衬板缩回，主干收成光点熄灭
+    tl.to(roleChars, { opacity: 0, x: -24, duration: 0.3, ease: "power2.in", stagger: { each: 0.02, from: "end" } }, 8.8);
+    tl.to(nameChars, { opacity: 0, x: -36, duration: 0.32, ease: "power2.in", stagger: { each: 0.05, from: "end" } }, 8.86);
+    tl.to("#plateRule", { clipPath: "inset(0 100% 0 0)", duration: 0.45, ease: "power3.in" }, 8.95);
+    tl.to("#plate", { clipPath: "inset(0 100% 0 0)", duration: 0.5, ease: "power3.in" }, 9.0);
+    tl.to("#beam", { top: SPINE.top + SPINE.height / 2 - 3, height: 6, duration: 0.3, ease: "power3.in" }, 9.4);
+    tl.set("#flare", { left: SPINE.left + 3, top: SPINE.top + SPINE.height / 2, scale: 0.3 }, 9.69);
+    tl.to("#flare", { opacity: 1, scale: 1.1, duration: 0.1, ease: "power2.out" }, 9.7);
+    tl.set("#beam", { opacity: 0 }, 9.76);
+    tl.to("#flare", { opacity: 0, scale: 0.2, duration: 0.2, ease: "power2.in" }, 9.8);
+  }
+
+  const fmt = (t) => {
+    const m = Math.floor(t / 60), s = t - m * 60;
+    return `${String(m).padStart(2, "0")}:${s.toFixed(2).padStart(5, "0")}`;
+  };
+  const scrub = $("#scrub"), tc = $("#tc"), btnPlay = $("#btnPlay");
+
+  window.seekTo = function (sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    tl.time(t, false);
+    if (!isExport) { scrub.value = String(t); tc.value = `${fmt(t)} / ${fmt(DURATION)}`; }
+  };
+
+  // 浏览器播放（导出时不启用；作品包里由外壳播放器接管）
+  // 播放时钟取 requestAnimationFrame 回调给的时间戳；导出不走这里，画面只由 seekTo(t) 决定
+  let playing = false, t0 = null, from = 0;
+  function frame(now) {
+    if (!playing) return;
+    if (t0 === null) t0 = now;
+    const t = from + (now - t0) / 1000;
+    window.seekTo(t);
+    if (t >= DURATION) { playing = false; btnPlay.textContent = "播放"; return; }
+    requestAnimationFrame(frame);
+  }
+  function play() {
+    if (tl.time() >= DURATION) window.seekTo(0);
+    playing = true; from = tl.time(); t0 = null; btnPlay.textContent = "暂停";
+    requestAnimationFrame(frame);
+  }
+  function pause() { playing = false; btnPlay.textContent = "播放"; }
+  if (!isExport) {
+    btnPlay.addEventListener("click", () => (playing ? pause() : play()));
+    $("#btnReplay").addEventListener("click", () => { window.seekTo(0); play(); });
+    scrub.addEventListener("input", () => { pause(); window.seekTo(Number(scrub.value)); });
+    $("#btnHide").addEventListener("click", () => document.body.classList.add("ui-hidden"));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); }
+      else if (e.key === "h" || e.key === "H") document.body.classList.toggle("ui-hidden");
+    });
+  }
+
+  async function init() {
+    try {
+      await document.fonts.load("900 132px 'Noto Sans SC'");
+      await document.fonts.load("400 40px 'Noto Sans SC'");
+      await document.fonts.ready;
+    } finally {
+      build();
+      window.seekTo(0);
+      window.__ready = true;
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

@@ -167,6 +167,24 @@ def _f_none(v, ctx):
     return "", []
 
 
+def _f_alpha_frames(v, ctx):
+    if not isinstance(v, dict):
+        return str(v), []
+    return f"母版 {v.get('master')} 帧，审片版 {v.get('preview')} 帧", []
+
+
+def _f_alpha_coverage(v, ctx):
+    if not isinstance(v, list) or not v:
+        return str(v or ""), []
+    avg = [_num(x.get("avg")) for x in v if isinstance(x, dict)]
+    text = f"抽查 {len(v)} 帧，平均不透明度 {min(avg):.0f}–{max(avg):.0f}（0 全透明，255 不透明）" if avg else ""
+    return text, [{"frame": int(x["frame"])} for x in v if isinstance(x, dict) and "frame" in x][:3]
+
+
+def _f_alpha_edges(v, ctx):
+    return (f"三底联系表 checks/{v}" if v else "未生成三底联系表"), []
+
+
 # 名称 → (中文名, 一句话含义, 格式化)。按报告区分，避免同名不同义（如 hf 的 audio 与终检的 audio-present）
 DICT: dict[str, dict[str, tuple[str, str, Fmt]]] = {
     "output.json": {
@@ -181,6 +199,11 @@ DICT: dict[str, dict[str, tuple[str, str, Fmt]]] = {
         "first-frame": ("首帧", "首帧过暗时，平台封面和预览接近黑屏", _f_first_frame),
         "static-run": ("静止段", "画面长时间不动，确认是否有意落版", _f_static_run),
         "blank-run": ("空帧", "转场或片头片尾出现几乎空白的画面", _f_blank_run),
+        "alpha-spec": ("透明母版规格", "母版须为 ProRes 4444 带 alpha，分辨率帧率与交付一致", _f_spec),
+        "alpha-frames": ("母版帧数", "透明母版与审片版帧数一致", _f_alpha_frames),
+        "alpha-audio": ("母版音轨", "需要声音的项目，透明母版也要带音轨", _f_audio_present),
+        "alpha-coverage": ("透明覆盖", "抽查帧既有透明区域也有内容（不是整片不透明或全空）", _f_alpha_coverage),
+        "alpha-edges": ("透明边缘", "在棋盘格、纯白、纯黑三种底上看半透明边缘有没有黑边或白边", _f_alpha_edges),
     },
     "hf-check.result.json": {
         "lint": ("工程规范", "HyperFrames 工程静态检查", _f_hf_section),

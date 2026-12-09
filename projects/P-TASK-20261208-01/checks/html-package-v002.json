@@ -1,0 +1,58 @@
+{
+  "tool": "html_package.verify",
+  "version": "v002",
+  "package": "exports/v002.html",
+  "bytes": 1230435,
+  "sha256": "a1be372a1e5957b1b0bcf89f55ca9228bc8040b1294ead64c9adaf570c6e3b0a",
+  "thresholds": {
+    "ssimSource": 0.99,
+    "ssimMp4": 0.9
+  },
+  "shots": [
+    {
+      "frame": 70,
+      "time": 2.333,
+      "ssimSource": 1.0,
+      "ssimMp4": 0.9754
+    },
+    {
+      "frame": 201,
+      "time": 6.7,
+      "ssimSource": 1.0,
+      "ssimMp4": 0.9798
+    },
+    {
+      "frame": 320,
+      "time": 10.667,
+      "ssimSource": 1.0,
+      "ssimMp4": 0.9806
+    },
+    {
+      "frame": 445,
+      "time": 14.833,
+      "ssimSource": 1.0,
+      "ssimMp4": 0.9756
+    },
+    {
+      "frame": 578,
+      "time": 19.267,
+      "ssimSource": 1.0,
+      "ssimMp4": 0.978
+    },
+    {
+      "frame": 712,
+      "time": 23.733,
+      "ssimSource": 1.0,
+      "ssimMp4": 0.9734
+    }
+  ],
+  "externalRequests": [],
+  "pageErrors": [],
+  "playAdvancedSec": 0.535,
+  "privacy": {
+    "leaks": [],
+    "staticUrls": []
+  },
+  "status": "pass",
+  "problems": []
+}

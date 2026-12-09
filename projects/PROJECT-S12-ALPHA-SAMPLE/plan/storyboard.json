@@ -1,0 +1,69 @@
+{
+  "fps": 30,
+  "timingDriver": "visual",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "章节标题：朱红光束点亮标题",
+      "intent": "光束从左侧一点点燃并扫过，标题字被光束逐字点亮（变化而非淡入），黄铜校准标尺随后刻出",
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 150,
+          "cues": [
+            {
+              "name": "beam-ignite",
+              "frame": 0,
+              "note": "光束点燃"
+            },
+            {
+              "name": "beam-sweep",
+              "frame": 12,
+              "note": "光束扫过标题"
+            },
+            {
+              "name": "ruler-etch",
+              "frame": 48,
+              "note": "标尺刻出"
+            },
+            {
+              "name": "beam-drop",
+              "frame": 126,
+              "note": "标题收束，光束脱离下落"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "人名条：光束化作人名条的主干",
+      "intent": "上一幕的光束落到下方变成竖向主干，人名衬板从主干里拉出；结尾衬板收回主干、光束熄灭",
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 150,
+          "endFrameExclusive": 300,
+          "cues": [
+            {
+              "name": "beam-spine",
+              "frame": 150,
+              "note": "光束落位为主干"
+            },
+            {
+              "name": "plate-draw",
+              "frame": 162,
+              "note": "衬板拉出"
+            },
+            {
+              "name": "plate-retract",
+              "frame": 264,
+              "note": "衬板收回、光束熄灭"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

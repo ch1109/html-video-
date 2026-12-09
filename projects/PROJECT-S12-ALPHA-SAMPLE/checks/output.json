@@ -1,0 +1,189 @@
+{
+  "tool": "check_output",
+  "status": "needs-review",
+  "runId": "RUN-20261209-095814-3d30",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1920x1080@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 300
+      },
+      "detail": "期望 300 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "not-applicable",
+      "value": false,
+      "detail": "无声项目"
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "clipping",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "silence",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "edge-silence",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 1.0,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "static-run",
+      "state": "needs-review",
+      "value": {
+        "startFrame": 184,
+        "endFrame": 267,
+        "sec": 2.8
+      },
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "needs-review",
+      "value": [
+        {
+          "startFrame": 0,
+          "endFrame": 23,
+          "sec": 0.8,
+          "minFrame": 0
+        },
+        {
+          "startFrame": 141,
+          "endFrame": 164,
+          "sec": 0.8,
+          "minFrame": 148
+        },
+        {
+          "startFrame": 283,
+          "endFrame": 299,
+          "sec": 0.567,
+          "minFrame": 291
+        }
+      ],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+    },
+    {
+      "name": "alpha-spec",
+      "state": "pass",
+      "value": {
+        "codec": "prores",
+        "profile": "4444",
+        "pixFmt": "yuva444p12le",
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0
+      },
+      "detail": "期望 ProRes 4444 + yuva 像素格式，1920x1080@30"
+    },
+    {
+      "name": "alpha-frames",
+      "state": "pass",
+      "value": {
+        "master": 300,
+        "preview": 300
+      },
+      "detail": "母版与审片版帧数须一致"
+    },
+    {
+      "name": "alpha-audio",
+      "state": "not-applicable",
+      "value": null,
+      "detail": "无声项目"
+    },
+    {
+      "name": "alpha-coverage",
+      "state": "pass",
+      "value": [
+        {
+          "frame": 25,
+          "min": 0.0,
+          "avg": 13.63,
+          "max": 255.0
+        },
+        {
+          "frame": 75,
+          "min": 0.0,
+          "avg": 13.16,
+          "max": 255.0
+        },
+        {
+          "frame": 125,
+          "min": 0.0,
+          "avg": 13.51,
+          "max": 255.0
+        },
+        {
+          "frame": 175,
+          "min": 0.0,
+          "avg": 8.52,
+          "max": 255.0
+        },
+        {
+          "frame": 225,
+          "min": 0.0,
+          "avg": 8.71,
+          "max": 255.0
+        },
+        {
+          "frame": 275,
+          "min": 0.0,
+          "avg": 8.36,
+          "max": 255.0
+        }
+      ],
+      "detail": "抽查帧里既有透明区域也有内容"
+    },
+    {
+      "name": "alpha-edges",
+      "state": "needs-review",
+      "value": "alpha-sheet-v001.png",
+      "detail": "看三底联系表（棋盘格 / 纯白 / 纯黑）：半透明边缘不能有黑边或白边，结论写进交付说明"
+    }
+  ],
+  "metrics": {
+    "sha256": "9f8c008c510e2fc89b09e3b0fe5757e1f40109a053fd655e55e76a7fe9931578",
+    "frames": 300,
+    "durationMs": 1964
+  },
+  "nextAction": "按失败项修复后重检"
+}

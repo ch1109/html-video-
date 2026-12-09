@@ -1,0 +1,16 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261209-095737-909d",
+  "artifacts": [
+    "checks/director-check.json",
+    "checks/alpha-probe.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "alphaProbe": "ok",
+    "durationMs": 897
+  },
+  "nextAction": "执行 studio.py render"
+}

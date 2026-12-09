@@ -1,0 +1,28 @@
+{
+  "tool": "assemble",
+  "status": "fail",
+  "runId": "RUN-20261209-095333-3b27",
+  "artifacts": [
+    "composition/tokens.css",
+    "composition/tokens.js",
+    "composition/index.html"
+  ],
+  "issues": [
+    {
+      "code": "ARTIFACT_MISSING",
+      "severity": "blocking",
+      "location": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S12-ALPHA-SAMPLE",
+      "message": "[implemented] output_video.html",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "scenes": 2,
+    "totalFrames": 300,
+    "durationSec": 10.0,
+    "directMode": false,
+    "durationMs": 13
+  },
+  "nextAction": "运行 preview / check"
+}

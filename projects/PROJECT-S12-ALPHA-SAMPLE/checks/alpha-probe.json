@@ -1,0 +1,22 @@
+{
+  "tool": "alpha_probe",
+  "verdict": "ok",
+  "times": [
+    2.5,
+    7.5
+  ],
+  "frames": [
+    {
+      "file": "checks/alpha-probe/snap-01-at-2p50s.png",
+      "min": 0.0,
+      "avg": 13.15,
+      "max": 255.0
+    },
+    {
+      "file": "checks/alpha-probe/snap-02-at-7p50s.png",
+      "min": 0.0,
+      "avg": 8.67,
+      "max": 255.0
+    }
+  ]
+}

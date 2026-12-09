@@ -1,0 +1,69 @@
+{
+  "tool": "studio.plan",
+  "status": "fail",
+  "runId": "RUN-20261209-095316-1d76",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 0, 'kind': 'visual', 'note': '光束点燃'}",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 12, 'kind': 'visual', 'note': '光束扫过标题'}",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 48, 'kind': 'visual', 'note': '标尺刻出'}",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 126, 'kind': 'visual', 'note': '标题收束，光束脱离下落'}",
+      "retryable": false,
+      "shotId": "S001"
+    },
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 150, 'kind': 'visual', 'note': '光束落位为主干'}",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 162, 'kind': 'visual', 'note': '衬板拉出'}",
+      "retryable": false,
+      "shotId": "S002"
+    },
+    {
+      "code": "CUE_INVALID",
+      "severity": "blocking",
+      "location": "plan/storyboard.json",
+      "message": "cue 须含字符串 name 与整数 frame（如 {\"name\": \"beam-in\", \"frame\": 12}），实际：{'frame': 264, 'kind': 'visual', 'note': '衬板收回、光束熄灭'}",
+      "retryable": false,
+      "shotId": "S002"
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "修正非口播 storyboard 整数帧区间或 cue 后重试"
+}
