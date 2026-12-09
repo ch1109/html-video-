@@ -16,7 +16,8 @@ def _w(p: Path, data) -> None:
         p.write_text(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def output_checks(*, first_frame: str = "pass", blank: list | None = None, fail: str | None = None) -> list[dict]:
+def output_checks(*, first_frame: str = "pass", blank: list | None = None, fail: str | None = None,
+                  loudness: str | None = None) -> list[dict]:
     blank = blank or []
     checks = [
         {"name": "spec", "state": "pass", "value": {"width": 270, "height": 480, "fps": 30.0, "codec": "h264", "pixFmt": "yuv420p"}},
@@ -27,6 +28,8 @@ def output_checks(*, first_frame: str = "pass", blank: list | None = None, fail:
         {"name": "static-run", "state": "pass", "value": {"startFrame": 0, "endFrame": 3, "sec": 0.1}},
         {"name": "blank-run", "state": "needs-review" if blank else "pass", "value": blank},
     ]
+    if loudness:
+        checks.append({"name": "loudness", "state": loudness, "value": {"I": -19.1, "LRA": 6.0, "TP": -3.2}})
     if fail:
         for c in checks:
             if c["name"] == fail:

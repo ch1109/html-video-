@@ -306,6 +306,9 @@ def explain(proj_dir: str | Path) -> dict[str, Any]:
                 it["hint"] = f"已为 {cover.get('version')} 设置封面（第 {cover.get('frame')} 帧），平台封面不会用首帧"
             else:
                 it["hint"] = "建议在播放器里按 C 设置封面，避免平台用黑首帧当封面"
+        elif it["key"] == "output.json:loudness" and it["state"] in ("needs-review", "fail"):
+            it["hint"] = ("可运行 project.audio_mix（两遍 EBU R128 响度归一，同时混入分镜 sfxCues 音效）后重新渲染；"
+                          "用户提供的配音若有意保持原响度，可确认后忽略")
 
     stale = [{"code": s.split(":", 1)[0], "text": s.split(":", 1)[1]} for s in project_state.stale_checks(p, proj)]
     missing = []

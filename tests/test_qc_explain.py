@@ -125,3 +125,12 @@ def test_blank_run_jumps_to_emptiest_frame(tmp_path):
     q = qe.explain(make_review_project(tmp_path, blank=[{"startFrame": 106, "endFrame": 142, "sec": 1.233, "minFrame": 112}]))
     it = next(i for i in q["items"] if i["name"] == "blank-run")
     assert it["jumps"] == [{"frame": 112, "startFrame": 106, "endFrame": 142}]
+
+
+def test_loudness_hint_points_to_audio_mix(tmp_path):
+    """响度不达标时提示可用 project.audio_mix 归一（不自动改用户配音）。"""
+    p = make_review_project(tmp_path, loudness="needs-review")
+    it = next(i for i in qe.explain(p)["items"] if i["name"] == "loudness")
+    assert it["hint"] and "project.audio_mix" in it["hint"]
+    p2 = make_review_project(tmp_path / "ok", loudness="pass")
+    assert next(i for i in qe.explain(p2)["items"] if i["name"] == "loudness")["hint"] is None
