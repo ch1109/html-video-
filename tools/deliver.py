@@ -26,6 +26,9 @@ from tools import export_srt, qc_explain  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOCKED_LICENSES = {"unverified", "reference-only", "forbidden"}
+# 分镜里可能指向素材的字段；mediaSrc / mediaAsset / framePrefix 是配方取素材的参数（见 assemble._sync_scene_media_assets）
+ASSET_REF_KEYS = ("assetRef", "assetId", "mediaId", "footageId", "src", "videoSrc", "imageSrc", "audioSrc",
+                  "mediaSrc", "mediaAsset", "framePrefix")
 VER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 
@@ -70,6 +73,15 @@ def _collect_license_index(root: Path, proj_dir: Path) -> dict[str, dict[str, An
                         _register(str(item["file"]), item)
                     if item.get("path"):
                         _register(str(item["path"]), item)
+
+    # 项目素材登记表（assemble / 门禁 assets_ready 用的就是它）：配方参数按路径引用，所以 id 与 path 都登记
+    reg = _read_json_safe(proj_dir / "assets" / "assets.json")
+    if isinstance(reg, dict):
+        for item in reg.get("assets") or []:
+            if isinstance(item, dict):
+                _register(str(item.get("id") or item.get("assetId") or ""), item)
+                if item.get("path"):
+                    _register(str(item["path"]), item)
 
     for folder in (
         root / "media" / "footage",
@@ -155,7 +167,7 @@ def _scan_storyboard_assets(
     def _walk_obj(obj: Any, where: str) -> None:
         if isinstance(obj, dict):
             inline_lic = obj.get("license")
-            for k in ("assetRef", "assetId", "mediaId", "footageId", "src", "videoSrc", "imageSrc", "audioSrc"):
+            for k in ASSET_REF_KEYS:
                 v = obj.get(k)
                 if isinstance(v, str) and v.strip():
                     _inspect_ref(v, f"{where}.{k}", inline_license=str(inline_lic) if inline_lic else None)

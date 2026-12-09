@@ -139,6 +139,52 @@ def test_deliver_blocks_unlicensed_and_reference_assets_even_in_nested_params(tm
         assert not (proj / "deliverables").exists()
 
 
+def _set_scene_params(proj: Path, params: dict) -> None:
+    sb_path = proj / "plan" / "storyboard.json"
+    sb = json.loads(sb_path.read_text(encoding="utf-8"))
+    sb["scenes"][0]["params"] = params
+    sb_path.write_text(json.dumps(sb, ensure_ascii=False), encoding="utf-8")
+
+
+def _write_project_assets(proj: Path, rows: list[dict]) -> None:
+    (proj / "assets").mkdir(exist_ok=True)
+    (proj / "assets" / "assets.json").write_text(json.dumps({"assets": rows}, ensure_ascii=False), encoding="utf-8")
+
+
+def test_deliver_blocks_reference_paths_in_recipe_media_params(tmp_path: Path):
+    """配方实际取素材的参数 mediaSrc / mediaAsset / framePrefix 也要过授权核查。"""
+    for key, val in (("mediaSrc", "references/REF-001/keyframes/k01.jpg"),
+                     ("mediaAsset", "references/REF-001/keyframes/k02.jpg"),
+                     ("framePrefix", "references/REF-001/frames/f-")):
+        root, proj = _seed_project(tmp_path / key, status="approved")
+        _set_scene_params(proj, {"exhibitLabel": "证物", key: val})
+        res = deliver.build_delivery_bundle(proj, root=root)
+        assert res.final_status() == "blocked", key
+        assert any(i["code"] == "LICENSE_VIOLATION" for i in res.issues), key
+        assert not (proj / "deliverables").exists(), key
+
+
+def test_deliver_checks_recipe_media_against_project_asset_register(tmp_path: Path):
+    """项目 assets/assets.json 登记的授权要生效：未核实的拦下，已授权的如实进入授权清单。"""
+    root, proj = _seed_project(tmp_path / "bad", status="approved")
+    _write_project_assets(proj, [{"id": "AST-MATTE", "path": "assets/media/matte.png", "license": "unverified"}])
+    _set_scene_params(proj, {"mediaSrc": "assets/media/matte.png"})
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "blocked"
+    assert any(i["code"] == "LICENSE_VIOLATION" for i in res.issues)
+
+    root, proj = _seed_project(tmp_path / "ok", status="approved")
+    _write_project_assets(proj, [{"id": "AST-DESK", "path": "assets/media/desk.png", "license": "commercial-ok"}])
+    _set_scene_params(proj, {"mediaAsset": "assets/media/desk.png"})
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() != "blocked", res.issues
+    inv = json.loads((proj / "deliverables" / "v001" / "03-storyboard-assets" / "assets-license-inventory.json")
+                     .read_text(encoding="utf-8"))
+    rows = inv if isinstance(inv, list) else (inv.get("assets") or inv.get("inventory") or [])
+    hit = [r for r in rows if r.get("ref") == "assets/media/desk.png"]
+    assert hit and hit[0]["license"] == "commercial-ok" and hit[0]["assetId"] == "AST-DESK"
+
+
 def test_deliver_blocks_overwrite_unless_auto_increment_and_blocks_path_traversal(tmp_path: Path):
     root, proj = _seed_project(tmp_path, status="approved")
     first = deliver.build_delivery_bundle(proj, root=root)
