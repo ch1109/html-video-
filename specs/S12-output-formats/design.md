@@ -95,8 +95,13 @@ ffmpeg -f lavfi -i color=c=<previewBackground>:s=WxH:r=fps -i vNNN.mov \
 </body></html>
 ```
 
-- **资源内嵌**：字体用 fontTools 按作品实际用到的字（扫描 HTML 文本、JS 字符串、时间表 JSON）子集化成 WOFF2；音频用 `mix.wav` 转成 AAC 128 kbps 的 m4a（Safari 和 Chrome 都支持）；图片原格式 base64。数据统一放在文件末尾的 JSON 数据块里，作品源码不会被 base64 打散，便于阅读。
-- **作品读取的 JSON**（例如 `fetch("plan/audio-timestamps.json")`）在双击打开时会被浏览器拦下。打包时把作品用到的 JSON 内嵌进数据块，并给 `fetch` 加一层只读垫片：只拦截数据块里登记过的路径，其他请求一律拒绝。
+- **资源内嵌**（实现时调整，见 ADR-015）：
+  - 字体用 fontTools 按作品实际用到的字子集化成 WOFF2，以 data URL 就地写进 `@font-face`（同时替换原有的 `format(...)`，否则整条 src 失效）。不再用「末尾数据块 + 引导脚本注册字体」的方案：作品脚本在解析时同步执行，引导脚本来不及先注册字体。
+  - 图片以 data URL 就地内嵌；脚本运行时按路径加载的图片（如模板字符串拼出的序列帧）放进 `<head>` 的 `#avs-files` 图片表，由 `src` 垫片替换。
+  - 音频转成 AAC 128 kbps 放在文件末尾的播放器里；作品自带的 `<audio>` 去掉 src，避免两路声音。
+  - 作品的 CSS 和 JS 原样内联，保持可读。
+- **作品读取的 JSON**（例如 `fetch("plan/audio-timestamps.json")`）在双击打开时会被浏览器拦下。打包时把作品用到的 JSON 内嵌进 `<head>` 的数据块，并给 `fetch` 加一层只读垫片：只返回数据块里登记过的路径，其他请求一律拒绝。
+- **导出模式**：导演作品按 director-craft §5 自带播放器、`?export=1` 时隐藏。作品包在 `<head>` 最前面用 `history.replaceState` 补上 `export=1`（Chrome 实测 file:// 下可行），统一由外壳播放器控制。
 - **路径改写**：只改写资源引用（`src`、`href`、CSS 的 `url()`），改写表写进说明注释，可追溯。
 
 ### 3.2 播放器
@@ -109,18 +114,19 @@ ffmpeg -f lavfi -i color=c=<previewBackground>:s=WxH:r=fps -i vNNN.mov \
 ### 3.3 各引擎
 
 - **html-director**：直接使用 `output_video.html`。
-- **hyperframes**：把 `index.html` 和 `compositions/*.html` 展开内联，再加入 HyperFrames 运行时 `hyperframe.runtime.iife.js`（Apache-2.0，附许可声明），由它提供定位接口。**T0 先验证这条路能否离线播放、画面与 MP4 是否一致**；做不到就把 hyperframes 也标为 `ENGINE_UNSUPPORTED`，并在 ADR 里写明原因。
+- **hyperframes**：调用 HyperFrames 自带的 `bundleToSingleHtml`（运行时与子合成内联，T0 实测可离线播放），再按上面的规则内联字体和音频；播放器经 `window.__player.seek` 定位。
 - **remotion**：`ENGINE_UNSUPPORTED`，`nextAction` 建议使用 MP4 或 MOV。
 
 ### 3.4 验证（R4.1）
 
 `tools/html_package.py verify`：
 
-1. 无头 Chrome 打开 `file://…/vNNN.html`，开启请求拦截，凡不是 `file:`、`data:`、`blob:` 的请求都记为违规。
-2. 等 `__ready`，在分镜各幕中点调用 `seekTo` 并截图；从同版本 MP4 抽取同一帧（`floor(t*fps)`）。
-3. ffmpeg `ssim` 逐对比较，最小值不低于 **0.97** 才通过（MP4 有压缩损失，T0 用真实任务实测后再校准阈值，写进 ADR）。
-4. 扫描文件文本：不能出现 `/Users/`、`file://`，也不能出现除 `xmlns` 声明以外的 `http(s)://`。
-5. 体积超过 30 MB 给 `needs-review`，超过 100 MB 判 fail。
+1. 无头 Chrome 打开 `file://…/vNNN.html`，开启请求拦截：除作品包自身和 `data:`、`blob:`、`about:` 外，任何请求都记为违规（包括 file:// 下的其他文件，能发现漏内联的动态资源）。
+2. 等播放器就绪，在分镜各幕中点（取整到帧）定位并截图。
+3. **主判据**：与源工程同一时刻的无损截图比较 SSIM，不低于 **0.99**（取法与成片一致：透明项目去背景后铺预览底色）。真实任务实测 6 幕全部为 1.0。**辅助判据**：与同版本 MP4 对应帧比较，不低于 **0.90**，只用来发现版本错配。原计划直接与 MP4 比较、阈值 0.97，但颗粒质感的作品只因压缩就只有约 0.975，会误报。
+4. 播放器开始播放 0.6 秒后，时间要前进至少 0.3 秒。
+5. 扫描文件文本：出现 `/Users/`、本机用户目录或带具体路径的 `file:///…` 判失败（运行时报错文案里单独的 `file://` 不算）。其他 `http(s)://` 网址只记录在报告里（库代码和注释里常有），是否真的外连以第 1 步的请求拦截为准。
+6. 体积超过 30 MB 给 `needs-review`，超过 100 MB 判 fail。
 
 结果写入导出条目的 `packages[].verify` 和 `checks/html-package-vNNN.json`。
 
@@ -142,7 +148,7 @@ ffmpeg -f lavfi -i color=c=<previewBackground>:s=WxH:r=fps -i vNNN.mov \
 | 剪辑软件把 ProRes 4444 的 alpha 当成预乘处理，出现暗边 | Chrome 截图得到的是 straight alpha；实测发现暗边时，试 ffmpeg 的 `alpha_mode` 元数据，或改为预乘输出，并把结论写进 ADR 和上下文包 |
 | HyperFrames 的 `snapshot` 或渲染在根节点透明时仍铺黑底 | T0 先实测；不行就对 hyperframes 改用导出器截帧，或标为暂不支持 |
 | 子集化后，用户在作品包里改文字时缺字 | 说明注释写清楚；作品包另附一个「完整字体」选项（`fullFonts: true`），体积会大很多 |
-| Safari 对 Blob 字体或 AAC 的支持有差异 | T5 在 Safari 实测；失败时把字体改为 `data:` URL 直接写进 `@font-face` |
+| Safari 对 AAC、`history.replaceState`（file://）的支持有差异 | T5 在 Safari 实测；replaceState 失败时作品自带控件会和外壳并存，不影响播放 |
 | 子合成里有相互依赖的运行时脚本，展开内联后行为改变 | SSIM 比对兜底；不通过就不交付这个包 |
 
 ## 6. 测试

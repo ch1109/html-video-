@@ -167,6 +167,15 @@ def duration_sec(project: Path, proj: dict) -> float:
     raise FileNotFoundError(f"{project} 缺少 storyboard.json 或 delivery.frames/durationSec")
 
 
+def mix_rel(p: Path, proj: dict) -> str:
+    """导演工程的混音文件（项目内相对路径，可能不存在）。"""
+    audio_rel = (proj.get("audio") or {}).get("mix")
+    if not audio_rel:  # S11-T3：project.audio_mix 写在 composition/assets/mix.wav，旧导演工程放 assets/audio/
+        audio_rel = next((c for c in ("assets/audio/mix.wav", "composition/assets/mix.wav") if (p / c).exists()),
+                         "assets/audio/mix.wav")
+    return audio_rel
+
+
 def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Result,
            t0: float) -> tuple[str, dict[str, Any], float] | None:
     delivery = proj.get("delivery") or {}
@@ -177,10 +186,7 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
     audio_args: list[str] = []
     audio_mode = delivery.get("audio", "required")
     if audio_mode != "none":
-        audio_rel = (proj.get("audio") or {}).get("mix")
-        if not audio_rel:  # S11-T3：project.audio_mix 写在 composition/assets/mix.wav，旧导演工程放 assets/audio/
-            audio_rel = next((c for c in ("assets/audio/mix.wav", "composition/assets/mix.wav") if (p / c).exists()),
-                             "assets/audio/mix.wav")
+        audio_rel = mix_rel(p, proj)
         audio_file = p / audio_rel
         if audio_file.exists():
             audio_args = ["--audio", str(audio_file.resolve())]

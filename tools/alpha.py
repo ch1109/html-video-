@@ -93,8 +93,8 @@ def probe_times(p: Path, proj: dict) -> list[float]:
     return html_director.snapshot_times(p, proj)
 
 
-def _probe_pngs(p: Path, proj: dict, out_dir: Path, times: list[float]) -> list[Path]:
-    """按引擎去背景截图（保留透明通道）。"""
+def _probe_pngs(p: Path, proj: dict, out_dir: Path, times: list[float], *, keep_alpha: bool = True) -> list[Path]:
+    """按引擎截图。keep_alpha=True 去背景（保留透明通道）；False 与该引擎渲染 MP4 时的截图方式一致（导演引擎不去背景）。"""
     from tools.engines import html_director
     from tools._privacy import privacy_env
     engine = proj.get("engine", "hyperframes")
@@ -103,7 +103,8 @@ def _probe_pngs(p: Path, proj: dict, out_dir: Path, times: list[float]) -> list[
     if engine == "html-director":
         cp = subprocess.run(
             ["node", str(html_director.DIRECTOR_EXPORTER), "--html", str((p / "output_video.html").resolve()),
-             "--snapshots", str(out_dir.resolve()), "--times", ",".join(f"{t:.2f}" for t in times), "--alpha",
+             "--snapshots", str(out_dir.resolve()), "--times", ",".join(f"{t:.6f}" for t in times),
+             *(["--alpha"] if keep_alpha else []),
              "--width", str(int(d.get("width", 1080))), "--height", str(int(d.get("height", 1920)))],
             cwd=str(ROOT), env=privacy_env(), capture_output=True, text=True, timeout=300)
         if cp.returncode != 0:

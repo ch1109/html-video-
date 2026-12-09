@@ -87,6 +87,7 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "open_engine_studio",
     "export_static_review",
     "toolbox_run",
+    "html_package",
 })
 PROJECT_WRITE_ACTIONS = frozenset({
     "plan",
@@ -100,8 +101,10 @@ PROJECT_WRITE_ACTIONS = frozenset({
     "audio_mix",
     "first_cut",
     "toolbox_run",
+    "html_package",
 })
 ACTION_TIMEOUT_SEC: dict[str, float] = {
+    "html_package": 900.0,
     "render": 1200.0,
     "first_cut": 1800.0,
     "assemble": 300.0,
@@ -1840,6 +1843,14 @@ class JobManager:
 
         if action == "toolbox_run":
             return _toolbox_cli(self.root, proj_dir, params)
+
+        if action == "html_package":  # S12-R3：独立 HTML 作品包（构建 + 验证 + 登记）
+            cmd = [py, str(self.root / "tools" / "html_package.py"), "export", "--project", str(proj_dir)]
+            if params.get("version"):
+                cmd += ["--version", validate_ident(str(params["version"]), "version")]
+            if params.get("fullFonts"):
+                cmd.append("--full-fonts")
+            return cmd
 
         if action in ("plan", "assemble", "preview", "check", "render"):
             cmd = [py, str(self.root / "tools" / "studio.py"), action, "--project", str(proj_dir)]

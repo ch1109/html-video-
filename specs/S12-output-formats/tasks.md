@@ -23,12 +23,12 @@
 - [x] T2.6 单元测试与集成测试（三种合成 alpha 片段，以及 `ZZ-PYTEST-S12-ALPHA` 临时项目）
 
 ## T3 HTML 作品包（R3）
-- [ ] T3.1 `tools/html_package.py build`：资源收集、字体子集化（WOFF2）、AAC 音频、JSON 内嵌与 fetch 垫片、路径改写、说明注释
-- [ ] T3.2 播放器外壳：缩放、音频时钟、控件、键盘、首帧和播放按钮
-- [ ] T3.3 `verify`：断网打开、请求拦截、逐幕 SSIM、隐私扫描、体积判定；用真实任务校准 SSIM 阈值
-- [ ] T3.4 hyperframes：调用 HyperFrames 自带的 `bundleToSingleHtml`，再内联字体和音频；播放器走 `__player` 接口（T0.4 已通过）
-- [ ] T3.5 注册 `project.export_html_package`（长任务）和 `project.alpha_sheet`；版本绑定，指纹不一致报 `VARIANT_STALE`
-- [ ] T3.6 单元测试与集成测试
+- [x] T3.1 `tools/html_package.py build`：资源收集、字体子集化（WOFF2）、AAC 音频、JSON 内嵌与 fetch 垫片、路径改写、说明注释
+- [x] T3.2 播放器外壳：缩放、音频时钟、控件、键盘、首帧和播放按钮
+- [x] T3.3 `verify`：断网打开、请求拦截、逐幕 SSIM、隐私扫描、体积判定；用真实任务校准 SSIM 阈值（改为与源工程无损截图比较 ≥0.99，MP4 比较 ≥0.90 只防版本错配）
+- [x] T3.4 hyperframes：调用 HyperFrames 自带的 `bundleToSingleHtml`，再内联字体和音频；播放器走 `__player` 接口（T0.4 已通过）
+- [x] T3.5 注册 `project.export_html_package`（长任务）和 `project.alpha_sheet`；版本绑定，指纹不一致报 `VARIANT_STALE`
+- [x] T3.6 单元测试与集成测试
 
 ## T4 验收样例（R4.4）
 - [ ] T4.1 透明叠加片 `PROJECT-S12-ALPHA-SAMPLE`：约 10 秒，标题花字 + 人名条，STYLE-002；渲染出母版与审片版，终检通过，Agent 看过三底联系表并写下结论

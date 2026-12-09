@@ -1,0 +1,17 @@
+/* S12 作品包播放器外壳（命名空间 avs-，只作用于播放器自身与舞台缩放） */
+html.avs-pkg { background: var(--avs-bg, #000) !important; width: 100% !important; height: 100% !important; overflow: hidden !important; }
+html.avs-pkg > body { position: absolute !important; left: 0 !important; top: 0 !important; margin: 0 !important; transform-origin: 0 0 !important; }
+#avs-ui { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; font: 500 14px/1.2 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: #f4f1ea; -webkit-font-smoothing: antialiased; }
+#avs-ui[hidden] { display: none; }
+#avs-ui .avs-big { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; border: 0; cursor: pointer; pointer-events: auto; background: rgba(12, 12, 14, 0.62); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 12px 40px rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+#avs-ui .avs-big::after { content: ""; position: absolute; left: 35px; top: 27px; border-style: solid; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent #f4f1ea; }
+#avs-ui .avs-big:hover { transform: scale(1.06); }
+#avs-ui.avs-playing .avs-big, #avs-ui.avs-started .avs-big { opacity: 0; pointer-events: none; }  /* 只在首次播放前显示 */
+#avs-ui .avs-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 28px 20px 16px; pointer-events: auto; background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0)); transition: opacity 0.25s ease; }
+#avs-ui.avs-idle .avs-bar { opacity: 0; }
+#avs-ui.avs-idle { cursor: none; }
+#avs-ui button.avs-btn { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
+#avs-ui button.avs-btn:hover, #avs-ui button.avs-btn:focus-visible { background: rgba(255, 255, 255, 0.14); outline: none; }
+#avs-ui button.avs-btn svg { width: 20px; height: 20px; fill: currentColor; }
+#avs-ui .avs-time { font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0.9; min-width: 96px; }
+#avs-ui input.avs-seek { flex: 1; height: 4px; accent-color: #e8b04a; cursor: pointer; }

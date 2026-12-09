@@ -217,6 +217,23 @@ def h_frames(ctx, a):
     return _result(res)
 
 
+def h_alpha_sheet(ctx, a):
+    _, proj = _project(ctx, a)
+    from tools import alpha
+    cfg = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    exp = next((e for e in cfg.get("exports") or [] if isinstance(e, dict) and e.get("version") == a["version"]), None)
+    master = (exp or {}).get("alphaMaster") or {}
+    if not master.get("path") or not (proj / master["path"]).is_file():
+        raise OpError("ALPHA_MASTER_MISSING", f"版本 {a['version']} 没有透明母版", 404)
+    out = proj / "checks" / f"alpha-sheet-{a['version']}.png"
+    try:
+        frames = alpha.alpha_sheet(proj / master["path"], out)
+    except RuntimeError as exc:
+        raise OpError("ALPHA_SHEET_FAILED", str(exc), 500) from exc
+    return {"sheet": out.relative_to(proj).as_posix(), "frames": frames,
+            "next": "看图：棋盘格 / 纯白 / 纯黑三行里半透明边缘不能有黑边或白边"}
+
+
 def h_export_srt(ctx, a):
     _, proj = _project(ctx, a)
     from tools import export_srt
@@ -548,6 +565,10 @@ _JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = 
     ("project.draft_scene_preview", "draft_scene_preview", "对选中 Scene/Shot 抽 3 帧拼草稿预览图",
      {"sceneId": S_STR, "shotId": S_STR}, ("sceneId", "shotId")),
     ("project.export_static_review", "export_static_review", "生成离线静态审核页", {}, ()),
+    ("project.export_html_package", "html_package",
+     "把某个版本导出为双击即播的单文件 HTML 作品包（字体子集化、音频内嵌、离线；验证与源工程逐幕一致、零外部请求），"
+     "登记到该版本的 packages；仅 html-director / hyperframes；工程改过须先渲新版本（VARIANT_STALE）",
+     {"version": S_VER, "fullFonts": S_BOOL}, ("version", "fullFonts")),
 ]
 
 
@@ -616,6 +637,9 @@ def _build() -> dict[str, Op]:
                  "version": S_VER, "compare": S_VER, "around": {"type": "integer", "minimum": 0, "maximum": 60},
                  "tag": S_STR}, ("projectId", "times")),
            "project", h_frames, cli="workbench_frames.py"),
+        Op("project.alpha_sheet", "重新生成透明母版的三底联系表（同几帧叠在棋盘格、纯白、纯黑上，看边缘）",
+           _obj({"projectId": S_PID, "version": S_VER}, ("projectId", "version")), "project", h_alpha_sheet,
+           cli="alpha.py sheet"),
         Op("project.export_srt", "导出 SRT 字幕（取渲染所用 timing）",
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "project", h_export_srt, cli="export_srt.py"),
         Op("project.libs", "复制锁版本动效库到项目（长任务）", P_ONLY, "project", h_libs, long=True, cli="studio.py libs"),
