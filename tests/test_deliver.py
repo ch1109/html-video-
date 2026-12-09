@@ -185,6 +185,38 @@ def test_deliver_checks_recipe_media_against_project_asset_register(tmp_path: Pa
     assert hit and hit[0]["license"] == "commercial-ok" and hit[0]["assetId"] == "AST-DESK"
 
 
+def _inventory(proj: Path) -> list[dict]:
+    inv = json.loads((proj / "deliverables" / "v001" / "03-storyboard-assets" / "assets-license-inventory.json")
+                     .read_text(encoding="utf-8"))
+    return inv if isinstance(inv, list) else (inv.get("assets") or inv.get("inventory") or [])
+
+
+def test_deliver_resolves_catalog_preview_keyframe_to_source_asset_license(tmp_path: Path):
+    """共享库缩略图（catalog 的 previewKeyframe）继承源素材的授权。"""
+    root, proj = _seed_project(tmp_path, status="approved")
+    cat = json.loads((root / "media" / "catalog.json").read_text(encoding="utf-8"))
+    cat["assets"].append({"id": "AST-DESK", "path": "media/footage/AST-DESK.mp4", "license": "commercial-ok",
+                          "previewKeyframe": "media/footage/thumbs/AST-DESK.png"})
+    (root / "media" / "catalog.json").write_text(json.dumps(cat), encoding="utf-8")
+    _set_scene_params(proj, {"mediaSrc": "media/footage/thumbs/AST-DESK.png"})
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "pass", res.issues
+    hit = [r for r in _inventory(proj) if r["ref"] == "media/footage/thumbs/AST-DESK.png"]
+    assert hit and hit[0]["license"] == "commercial-ok" and hit[0]["assetId"] == "AST-DESK"
+
+
+def test_deliver_flags_unregistered_assets_for_review_without_blocking(tmp_path: Path):
+    """查不到授权的素材不拦截，但不能报「无违规项」：标需复核，并在交付说明里逐条列出。"""
+    root, proj = _seed_project(tmp_path, status="approved")
+    _set_scene_params(proj, {"mediaSrc": "assets/generated/unknown.png"})
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.final_status() == "needs-review", res.issues
+    chk = next(c for c in res.checks if c.name == "commercial_license")
+    assert chk.state == "needs-review"
+    md = (proj / "deliverables" / "v001" / "DELIVERY.md").read_text(encoding="utf-8")
+    assert "assets/generated/unknown.png" in md and "未登记授权" in md
+
+
 def test_deliver_blocks_overwrite_unless_auto_increment_and_blocks_path_traversal(tmp_path: Path):
     root, proj = _seed_project(tmp_path, status="approved")
     first = deliver.build_delivery_bundle(proj, root=root)

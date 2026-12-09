@@ -73,6 +73,8 @@ def _collect_license_index(root: Path, proj_dir: Path) -> dict[str, dict[str, An
                         _register(str(item["file"]), item)
                     if item.get("path"):
                         _register(str(item["path"]), item)
+                    if item.get("previewKeyframe"):   # 缩略图继承源素材授权
+                        _register(str(item["previewKeyframe"]), item)
 
     # 项目素材登记表（assemble / 门禁 assets_ready 用的就是它）：配方参数按路径引用，所以 id 与 path 都登记
     reg = _read_json_safe(proj_dir / "assets" / "assets.json")
@@ -389,12 +391,18 @@ def build_delivery_bundle(
         res.nextAction = "替换或移除未授权 / reference-only / forbidden 素材后再重试交付"
         return res
 
-    res.add_check(Check(
-        "commercial_license",
-        "pass",
-        len(inventory),
-        f"已完成 {len(inventory)} 条素材授权核查，无违规项",
-    ))
+    unregistered = sorted({r["ref"] for r in inventory if r["license"] == "unknown-unindexed"})
+    if unregistered:
+        # 查不到授权不等于没问题：不拦截，但标需复核并写进交付说明
+        res.add_check(Check("commercial_license", "needs-review", len(inventory),
+                            f"{len(inventory)} 条素材中 {len(unregistered)} 条未登记授权，交付前须人工确认"))
+    else:
+        res.add_check(Check(
+            "commercial_license",
+            "pass",
+            len(inventory),
+            f"已完成 {len(inventory)} 条素材授权核查，无违规项",
+        ))
 
     # 准备五类交付目录
     bundle_dir = proj_dir / "deliverables" / ver
@@ -429,6 +437,9 @@ def build_delivery_bundle(
                     _copy_if_exists(sp, dir_video / sp.name)
 
     notes: list[str] = []   # 写进交付说明的提醒（不阻断）
+    if unregistered:
+        notes.append(f"授权：以下 {len(unregistered)} 项素材未登记授权，交付前请确认来源与授权，"
+                     f"确认后登记到 assets/assets.json 或素材库：{'、'.join(f'`{r}`' for r in unregistered)}。")
     srt_state = None
     if pick["file"] is not None:
         sr = export_srt.build_srt(proj_dir, src_exp, out=dir_video / f"{pick['file'].stem}.srt")
