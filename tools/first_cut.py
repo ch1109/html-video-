@@ -30,7 +30,7 @@ if __package__ in (None, ""):
 from tools import _recipe, align_audio, compile_tokens, promote, project_state as ps, tts_preview  # noqa: E402
 from tools import brief as brief_tool  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
-from tools._fingerprint import composition_fingerprint, director_fingerprint  # noqa: E402
+from tools._fingerprint import composition_fingerprint, director_fingerprint_matches  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
 
@@ -325,8 +325,8 @@ def get_project_pipeline_status(root: Path | str, project_id: str) -> dict[str, 
     elif engine == "html-director":
         dc = _read_json_safe(proj_dir / "checks" / "director-check.json")
         if isinstance(dc, dict) and dc.get("status") in ("pass", "needs-review"):
-            cur_fp = director_fingerprint(proj_dir) if (proj_dir / "output_video.html").is_file() else None
-            if cur_fp and (dc.get("metrics") or {}).get("fingerprint") == cur_fp:
+            if (proj_dir / "output_video.html").is_file() and \
+                    director_fingerprint_matches(proj_dir, (dc.get("metrics") or {}).get("fingerprint")):
                 check_state = "done"
                 check_detail = f"导演检查通过（{dc.get('status')}）"
             else:

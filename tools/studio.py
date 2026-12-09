@@ -313,7 +313,7 @@ def preview_project(project: str | Path) -> Result:
     cur_fp = spec.fingerprint(p)
     fp_file = snap_dir / ".fingerprint"
     existing_snaps = [x for x in snap_dir.iterdir() if x.is_file() and not x.name.startswith(".") and x.stat().st_size > 0]
-    stale = bool(existing_snaps) and fp_file.is_file() and fp_file.read_text(encoding="utf-8").strip() != cur_fp
+    stale = bool(existing_snaps) and fp_file.is_file() and not spec.matches_fingerprint(p, fp_file.read_text(encoding="utf-8").strip())
     if stale:
         for old_f in existing_snaps:
             old_f.unlink(missing_ok=True)

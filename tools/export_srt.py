@@ -92,7 +92,7 @@ def build_srt(proj_dir: str | Path, export: dict[str, Any] | None = None, out: s
 
     ver = exp.get("version") or "v?"
     want, cur = exp.get("compositionFingerprint"), spec.fingerprint(p)
-    if not want or want != cur:
+    if not spec.matches_fingerprint(p, want):
         why = (f"{ver} 渲染后工程又改动过（指纹 {str(want)[:19]}… ≠ 当前 {cur[:19]}…），"
                "凭当前 timing 生成的字幕可能与成片错位，未生成 SRT") if want else f"{ver} 的导出记录没有工程指纹，无法确认字幕与成片一致，未生成 SRT"
         res.add_check(Check("srt", "not-tested", None, why))

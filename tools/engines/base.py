@@ -43,6 +43,13 @@ class EngineSpec:
     # clone_skip 为其中不带走的构建/缓存目录名（隐藏条目与符号链接一律不带）
     clone_sources: tuple[str, ...] = ()
     clone_skip: frozenset[str] = frozenset({"node_modules", "__pycache__"})
+    # 记录的指纹是否与当前工程一致（可选；缺省为与 fingerprint(p) 相等）。引擎升级指纹算法时用它认可旧记录
+    fingerprint_matches: "Callable[[Path, str | None], bool] | None" = None
+
+    def matches_fingerprint(self, p: Path, recorded: str | None) -> bool:
+        if self.fingerprint_matches is not None:
+            return self.fingerprint_matches(p, recorded)
+        return bool(recorded) and recorded == self.fingerprint(p)
 
     def public(self) -> dict[str, Any]:
         return {"id": self.id, "label": self.label, "description": self.description,

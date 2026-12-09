@@ -118,3 +118,14 @@ def test_srt_note_claims_burned_captions_when_caption_layer_rendered(tmp_path):
     res = es.build_srt(p)
     assert res.metrics["burned"] is True
     assert "成片已烧录字幕" in res.metrics["note"]
+
+
+def test_srt_accepts_director_version_recorded_by_previous_fingerprint_algorithm(tmp_path):
+    from tools._fingerprint import director_fingerprint_legacy
+    p = _speech_project(tmp_path)
+    (p / "output_video.html").write_text("<html>导演</html>", encoding="utf-8")
+    pj = json.loads((p / "project.json").read_text())
+    pj["engine"] = "html-director"
+    pj["exports"][0]["compositionFingerprint"] = director_fingerprint_legacy(p)
+    (p / "project.json").write_text(json.dumps(pj))
+    assert es.build_srt(p).metrics["state"] == "written"

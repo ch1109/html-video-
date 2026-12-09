@@ -42,8 +42,25 @@ def composition_fingerprint(comp: str | Path) -> str:
 
 
 def director_fingerprint(project: str | Path) -> str:
-    """html-director 工程指纹：覆盖 output_video.html、STYLE_PACK/tokens.css 与本地非 vendor 资产。"""
-    p = Path(project)
+    """html-director 工程指纹：覆盖 output_video.html、STYLE_PACK/tokens.css、本地非 vendor 资产，
+    以及 composition/（导演 HTML 从这里引用 tokens.css、字体、GSAP 与配音混音）。"""
+    return _director_fingerprint(Path(project), with_composition=True)
+
+
+def director_fingerprint_legacy(project: str | Path) -> str:
+    """2026-12-09 之前的导演指纹（不含 composition/），只用于认可旧记录。"""
+    return _director_fingerprint(Path(project), with_composition=False)
+
+
+def director_fingerprint_matches(project: str | Path, recorded: str | None) -> bool:
+    """记录的指纹是否与当前导演工程一致。旧算法记下的值按旧算法比对：保持原有强度，
+    已导出版本不会因升级算法全部变成「过期」；新渲染的版本用新算法。两种算法的值不会相同。"""
+    if not recorded:
+        return False
+    return recorded == director_fingerprint(project) or recorded == director_fingerprint_legacy(project)
+
+
+def _director_fingerprint(p: Path, *, with_composition: bool) -> str:
     h = hashlib.sha256()
     h.update(alpha_salt(p))
     targets: list[tuple[str, Path]] = []
@@ -56,6 +73,13 @@ def director_fingerprint(project: str | Path) -> str:
         for f in sorted(assets_dir.rglob("*")):
             rel = f.relative_to(p)
             if f.is_dir() or "vendor" in rel.parts or any(part in SKIP_DIRS or part.startswith(".") for part in rel.parts):
+                continue
+            targets.append((rel.as_posix(), f))
+    comp_dir = p / "composition"
+    if with_composition and comp_dir.is_dir():
+        for f in sorted(comp_dir.rglob("*")):
+            rel = f.relative_to(p)
+            if f.is_dir() or any(part in SKIP_DIRS or part.startswith(".") for part in rel.parts):
                 continue
             targets.append((rel.as_posix(), f))
     for label, f in sorted(targets, key=lambda x: x[0]):

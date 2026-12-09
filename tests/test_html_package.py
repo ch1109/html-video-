@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from tools import html_package as hp
-from tools._fingerprint import director_fingerprint
+from tools._fingerprint import director_fingerprint, director_fingerprint_legacy
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = next(iter(sorted(ROOT.glob("styles/*/*/*/assets/fonts/NotoSansSC-Black.otf"))), None)
@@ -77,6 +77,11 @@ def test_binding_errors(tmp_path: Path) -> None:
     assert e.value.code == "VARIANT_STALE"
     proj["exports"][0]["compositionFingerprint"] = director_fingerprint(p)
     hp.check_binding(p, proj, proj["exports"][0])  # 指纹一致才放行
+    # 旧算法（不含 composition/）记下的版本仍可导出作品包
+    (p / "composition").mkdir()
+    (p / "composition" / "tokens.css").write_text(":root{}", encoding="utf-8")
+    proj["exports"][0]["compositionFingerprint"] = director_fingerprint_legacy(p)
+    hp.check_binding(p, proj, proj["exports"][0])
     with pytest.raises(hp.PackageError) as e:
         hp.pick_export(proj, "v009")
     assert e.value.code == "VERSION_NOT_FOUND"

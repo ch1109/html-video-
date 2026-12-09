@@ -97,8 +97,7 @@ def check_binding(project: Path, proj: dict, exp: dict) -> None:
     if engine not in SUPPORTED:
         raise PackageError("ENGINE_UNSUPPORTED", f"{engine} 作品不是网页，不能做成 HTML 作品包",
                            "改用 MP4 或透明母版 MOV 交付")
-    cur = engine_registry.get(engine).fingerprint(project)
-    if exp.get("compositionFingerprint") != cur:
+    if not engine_registry.get(engine).matches_fingerprint(project, exp.get("compositionFingerprint")):
         raise PackageError("VARIANT_STALE", f"工程在 {exp['version']} 渲染之后改过，作品包会与该版本成片不一致",
                            "先 project.render 渲染新版本，再对新版本导出作品包")
 

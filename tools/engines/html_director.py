@@ -11,7 +11,7 @@ from typing import Any
 
 from tools import _cache
 from tools._contract import Result
-from tools._fingerprint import director_fingerprint
+from tools._fingerprint import director_fingerprint, director_fingerprint_matches
 from tools._privacy import privacy_env
 from tools.engines._common import need, read_json
 from tools.engines.base import EngineSpec
@@ -44,8 +44,7 @@ def gate_checked(p: Path, proj: dict) -> list[str]:
     out = []
     if rep.get("status") not in ("pass", "needs-review"):
         out.append("GATE_NOT_PASSED:director-check 未通过")
-    cur = director_fingerprint(p)
-    if (rep.get("metrics") or {}).get("fingerprint") != cur:
+    if not director_fingerprint_matches(p, (rep.get("metrics") or {}).get("fingerprint")):
         out.append("STALE_CHECK:director-check 报告与当前导演工程不一致（检查后工程被改动），须重跑")
     return out
 
@@ -244,4 +243,5 @@ SPEC = EngineSpec(
     studio_label="打开导演 HTML",
     # 导演 HTML 引用 composition/ 下的 tokens.css、字体、GSAP 与配音混音（旧工程放 assets/，克隆本就复制）
     clone_sources=("output_video.html", "STYLE_PACK.md", "tokens.css", "composition"),
+    fingerprint_matches=director_fingerprint_matches,
 )
