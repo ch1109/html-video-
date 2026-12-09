@@ -196,6 +196,10 @@ def validate(sb: dict, ts: dict | None = None, *, timing_driver: str = "speech")
                     issues.append({"code": "SHOT_ANCHOR_DRIFT", "shotId": sid,
                                    "message": f"镜头起点 {sh['startFrame']} ≠ 锚点 {anchor_frame(ts, sa, offset)}"})
         for cue in sh.get("cues", []):
+            if not isinstance(cue, dict) or not isinstance(cue.get("name"), str) or not isinstance(cue.get("frame"), int):
+                issues.append({"code": "CUE_INVALID", "shotId": sid,
+                               "message": f"cue 须含字符串 name 与整数 frame（如 {{\"name\": \"beam-in\", \"frame\": 12}}），实际：{str(cue)[:80]}"})
+                continue
             if speech_mode:
                 a = cue.get("anchor")
                 if not a:

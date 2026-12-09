@@ -211,3 +211,11 @@ def test_director_alpha_check_render_and_output(tmp_path: Path) -> None:
     assert out["alpha-audio"]["state"] == "not-applicable"
     assert out["alpha-edges"]["state"] == "needs-review"
     assert (p / "checks/alpha-sheet-v001.png").is_file()
+
+
+def test_emit_timing_reports_malformed_cue_instead_of_crashing() -> None:
+    from tools import emit_timing
+    sb = {"fps": 30, "scenes": [{"sceneId": "SC01", "shots": [
+        {"shotId": "S001", "startFrame": 0, "endFrameExclusive": 30, "cues": [{"frame": 3, "kind": "visual"}]}]}]}
+    issues = emit_timing.validate(sb, None, timing_driver="visual")
+    assert [i["code"] for i in issues] == ["CUE_INVALID"]
