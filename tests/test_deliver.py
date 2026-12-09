@@ -370,7 +370,9 @@ def test_deliver_generates_srt_only_when_fingerprint_matches(tmp_path: Path):
     vdir = proj / "deliverables" / "v001" / "01-video"
     assert (vdir / "v001.srt").read_text(encoding="utf-8") == "1\n00:00:00,000 --> 00:00:01,500\n你好世界\n"
     assert not (vdir / "v000.srt").exists()
-    assert "SRT 供平台字幕轨" in (proj / "deliverables" / "v001" / "DELIVERY.md").read_text(encoding="utf-8")
+    md = (proj / "deliverables" / "v001" / "DELIVERY.md").read_text(encoding="utf-8")
+    assert "字幕：SRT 与渲染所用 timing 中的字幕逐条一致" in md
+    assert "成片已烧录字幕" not in md          # 工程里没有字幕层，不能声称已烧录
     assert res.final_status() in ("pass", "needs-review")
 
     # 渲染后工程又改过：不生成，并在说明中写原因

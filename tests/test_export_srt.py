@@ -94,3 +94,27 @@ def test_cli_version_selection(tmp_path, capsys):
     assert es.main(["--project", str(p), "--version", "v009"]) == 1
     assert es.main(["--project", str(p), "--version", "v001", "--out", str(tmp_path / "o.srt")]) == 0
     assert (tmp_path / "o.srt").read_text(encoding="utf-8").startswith("1\n00:00:00,167")
+
+
+def _set_index(p: Path, html: str) -> None:
+    """改工程后同步导出指纹，模拟「成片就是用这份工程渲染的」。"""
+    (p / "composition/index.html").write_text(html, encoding="utf-8")
+    pj = json.loads((p / "project.json").read_text())
+    pj["exports"][0]["compositionFingerprint"] = composition_fingerprint(p / "composition")
+    (p / "project.json").write_text(json.dumps(pj))
+
+
+def test_srt_note_does_not_claim_burned_captions_without_caption_layer(tmp_path):
+    p = _speech_project(tmp_path)          # 工程里没有字幕层
+    res = es.build_srt(p)
+    assert res.metrics["state"] == "written"
+    assert res.metrics["burned"] is None
+    assert "成片已烧录字幕" not in res.metrics["note"]
+
+
+def test_srt_note_claims_burned_captions_when_caption_layer_rendered(tmp_path):
+    p = _speech_project(tmp_path)
+    _set_index(p, '<html><div id="captions" class="clip"></div></html>')
+    res = es.build_srt(p)
+    assert res.metrics["burned"] is True
+    assert "成片已烧录字幕" in res.metrics["note"]

@@ -422,8 +422,8 @@ def build_delivery_bundle(
         sr = export_srt.build_srt(proj_dir, src_exp, out=dir_video / f"{pick['file'].stem}.srt")
         srt_state = sr.metrics.get("state")
         if srt_state == "written":
-            res.add_check(Check("subtitle_srt", "pass", sr.metrics.get("count"), export_srt.SRT_NOTE))
-            notes.append(f"字幕：{export_srt.SRT_NOTE}。")
+            res.add_check(Check("subtitle_srt", "pass", sr.metrics.get("count"), sr.metrics["note"]))
+            notes.append(f"字幕：{sr.metrics['note']}。")
         elif srt_state == "skipped":
             res.add_check(Check("subtitle_srt", "needs-review", None, sr.metrics.get("reason")))
             notes.append(f"字幕：{sr.metrics.get('reason')}。")

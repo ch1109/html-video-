@@ -25,6 +25,21 @@ from tools.emit_timing import read_timing  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
 
 SRT_NOTE = "成片已烧录字幕，SRT 供平台字幕轨或检索用，上传时避免与平台自动字幕重复显示"
+SRT_NOTE_UNVERIFIED = ("SRT 与渲染所用 timing 中的字幕逐条一致；工具无法确认成片画面里是否烧录了字幕，请看片确认，"
+                       "若已烧录，上传时避免与平台自动字幕重复显示")
+
+
+def burned_captions(proj_dir: Path, engine_id: str) -> bool | None:
+    """成片是否烧录字幕：能确认时返回 True，确认不了返回 None（不做「未烧录」的断言）。
+
+    调用前须已核对导出指纹等于当前工程指纹，此时当前工程就是渲染时的工程。
+    目前只有 HyperFrames 配方装配的字幕层（composition/index.html 中 id="captions"）可确认。
+    """
+    if engine_id == "hyperframes":
+        idx = proj_dir / "composition" / "index.html"
+        if idx.is_file() and 'id="captions"' in idx.read_text(encoding="utf-8", errors="ignore"):
+            return True
+    return None
 
 
 def srt_time(frame: int, fps: float) -> str:
@@ -91,8 +106,11 @@ def build_srt(proj_dir: str | Path, export: dict[str, Any] | None = None, out: s
     dst.write_text(text, encoding="utf-8")
     res.artifacts.append(str(dst))
     res.add_check(Check("srt", "pass", len(timing["captions"]), f"{len(timing['captions'])} 条字幕，来自 {spec.timing_file}"))
-    res.metrics.update({"state": "written", "version": ver, "count": len(timing["captions"]), "path": str(dst)})
-    res.nextAction = SRT_NOTE
+    burned = burned_captions(p, spec.id)
+    note = SRT_NOTE if burned else SRT_NOTE_UNVERIFIED
+    res.metrics.update({"state": "written", "version": ver, "count": len(timing["captions"]), "path": str(dst),
+                        "burned": burned, "note": note})
+    res.nextAction = note
     return res
 
 
