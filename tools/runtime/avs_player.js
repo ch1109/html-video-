@@ -11,7 +11,16 @@
   doc.classList.add("avs-pkg");
   doc.style.setProperty("--avs-bg", META.background || "#000");
 
-  var audio = document.getElementById("avs-audio");
+  // 音轨数据在 JSON 里，播放器自建不入文档的 Audio：文档里的媒体元素会被 HyperFrames 运行时接管，
+  // 其元数据事件触发时间轴重新绑定，把已定位的画面拉回各幕开头
+  var audio = (function () {
+    var holder = document.getElementById("avs-audio");
+    if (!holder) return null;
+    var a = new Audio();
+    a.preload = "auto";
+    a.src = JSON.parse(holder.textContent);
+    return a;
+  })();
   var playing = false, raf = 0, clock0 = 0, pos = 0, scrubbing = false, idleTimer = 0;
   var ui, big, btn, seek, timeEl;
 

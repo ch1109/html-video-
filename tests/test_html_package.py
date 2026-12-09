@@ -155,7 +155,10 @@ def test_director_package_end_to_end(tmp_path: Path) -> None:
     assert "<title>作品包测试 · v001</title>" in doc and "原标题" not in doc
     assert 'format("woff2")' in doc and "fonts/T.otf" not in doc.split("内联记录")[1].split("-->")[1]
     assert 'format("opentype")' not in doc  # 原 format 声明被一并替换，否则整条 src 失效
-    assert 'id="avs-data"' in doc and 'id="avs-audio"' in doc and "data:audio/mp4;base64," in doc
+    assert 'id="avs-data"' in doc and "data:audio/mp4;base64," in doc
+    # 外壳音轨不能是文档里的 <audio>：HyperFrames 运行时会接管文档内所有媒体元素，
+    # 其元数据事件触发时间轴重新绑定，把已定位的画面拉回各幕开头（验证截图随机失败的根因）
+    assert '<script type="application/json" id="avs-audio">' in doc and '<audio id="avs-audio"' not in doc
     rep = json.loads((p / "checks/html-package-v001.json").read_text(encoding="utf-8"))
     assert rep["status"] == "pass" and rep["externalRequests"] == [] and rep["pageErrors"] == []
     assert min(s["ssimSource"] for s in rep["shots"]) >= hp.SSIM_MIN_SOURCE

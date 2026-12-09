@@ -415,7 +415,9 @@ def build(project: Path, version: str | None = None, *, full_fonts: bool = False
             raise PackageError("AUDIO_MISSING", "项目需要音频，但找不到混音文件", "先 project.audio_mix")
     audio_tag = ""
     if audio_src is not None:
-        audio_tag = f'<audio id="avs-audio" preload="auto" src="{_data_url(aac_bytes(audio_src), "audio/mp4")}"></audio>\n'
+        # 不放 <audio> 元素：HyperFrames 运行时会接管文档里所有媒体元素，其元数据事件会触发时间轴重新绑定、
+        # 把已定位的画面拉回各幕开头。音频数据放进 JSON，由播放器创建不入文档的 Audio 对象播放
+        audio_tag = f'<script type="application/json" id="avs-audio">"{_data_url(aac_bytes(audio_src), "audio/mp4")}"</script>\n'
         inl.rewrites.append(f"播放器音轨 ← {audio_src.relative_to(project).as_posix()}（AAC 128 kbps）")
 
     head_inject = ""
