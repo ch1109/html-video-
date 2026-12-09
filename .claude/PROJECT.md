@@ -86,3 +86,9 @@
   - `claude -p --resume <id>` 沿用原会话 ID，续跑会把整段上下文重新计费；
   - e2e 在单页路由跳转后用坐标点击会落空，改用 DOM 的 `el.click()`；
   - `tests/test_brief.py` 会校验上下文包里反引号包住的路径是否存在，模板路径不要加反引号。
+- 踩坑（2026-12-09 实机走查与修复）：
+  - 打进作品包的 HyperFrames 运行时会接管文档里所有 `<audio>`/`<video>`，它们的 `loadedmetadata`/`durationchange` 会触发约 100 ms 后的时间轴重新绑定，把已定位的各幕拉回 0；作品包外壳的音轨因此不放进文档（JSON 存数据，播放器自建 `Audio`）；
+  - HyperFrames 交互式 `__player.seek(t)` 与渲染用 `renderSeek(t, {exact: true})` 结果不完全相同（实测同帧 SSIM 0.9932 对 0.99997），作品包目前用前者；
+  - `emit_timing` 写出的是 `window.TIMING = Object.freeze(...)`，读 timing.js 一律用 `emit_timing.read_timing`，不要自写正则；
+  - 克隆带走哪些文件由 `EngineSpec.clone_sources` 决定；导演 HTML 依赖 `composition/`（tokens、字体、GSAP、混音）；
+  - 导演工程指纹已纳入 `composition/`，旧记录由 `EngineSpec.matches_fingerprint` 按旧算法认可，比较指纹一律用它而不是 `==`。
