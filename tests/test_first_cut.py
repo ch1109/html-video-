@@ -242,6 +242,45 @@ def test_draft_storyboard_splitting_timestamps_and_recipe_compat(tmp_path: Path)
     assert all("recipeRef" in sc for sc in res4["storyboard"]["scenes"])
 
 
+def _paced_timestamps(sentences: list[tuple[str, int, int]], *, fps: int = 30) -> dict:
+    """每句 (文字, 起始帧, 结束帧)，句内逐字均分，句间留停顿：模拟语速不均的真实配音。"""
+    tokens, sents = [], []
+    for text, s_f, e_f in sentences:
+        chars = [ch for ch in text if first_cut.NON_TEXT_RE.sub("", ch)]
+        step = (e_f - s_f) / len(chars)
+        t0 = len(tokens)
+        for i, ch in enumerate(chars):
+            sf = s_f + int(i * step)
+            tokens.append({"text": ch, "punct": "", "lead": "", "source": "aligned",
+                           "start": sf / fps, "end": (s_f + int((i + 1) * step)) / fps,
+                           "startFrame": sf, "endFrameExclusive": max(sf + 1, s_f + int((i + 1) * step))})
+        sents.append({"text": text, "tokenRange": [t0, len(tokens)], "startFrame": s_f, "endFrameExclusive": e_f})
+    return {"engine": "funasr", "model": "funasr/fa-zh", "fps": float(fps),
+            "audioDurationSec": (sentences[-1][2] + 10) / fps, "tokens": tokens, "sentences": sents,
+            "diffs": [], "coverage": 1.0}
+
+
+def test_draft_cuts_scenes_at_sentence_onsets_when_pacing_is_uneven(tmp_path: Path):
+    """有对齐时间戳时，每幕从对应句子的第一个字开始，锚点就是这个字；不按字数比例切到句子中间。"""
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    p = ws / "projects" / "P-PACE"
+    studio.init_project(p, title="节奏", style_ref="STYLE-001@0.1.0",
+                        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json", width=1080, height=1920, fps=30)
+    sents = [("发票和合同对不上钱就付不出去。", 3, 240),      # 慢
+             ("第一步核对金额和期限。", 251, 300),            # 快
+             ("第二步留好验收记录。", 317, 360)]
+    (p / "inputs" / "script.txt").write_text("".join(t for t, _, _ in sents), encoding="utf-8")
+    ts = _paced_timestamps(sents)
+    (p / "plan" / "audio-timestamps.json").write_text(json.dumps(ts, ensure_ascii=False), encoding="utf-8")
+
+    res = first_cut.draft_storyboard_from_script(ws, "P-PACE", max_scenes=3)
+    shots = [sc["shots"][0] for sc in res["storyboard"]["scenes"]]
+    assert [sh["startFrame"] for sh in shots] == [0, 251, 317]
+    assert [sh["cues"][0]["anchor"]["text"] for sh in shots] == ["发", "第", "第"]
+    assert [sh["cues"][0]["frame"] for sh in shots] == [3, 251, 317]
+    assert shots[-1]["endFrameExclusive"] == res["totalFrames"]
+
+
 def test_draft_synthetic_duration_sec_timestamps(tmp_path: Path):
     """验证含 durationSec/segments 的非 tokens 时间戳也能正确按字数比例切分帧区间。"""
     ws = _make_sandbox(tmp_path, with_repo_assets=True)
@@ -514,3 +553,16 @@ def test_lightbox_balance_candidate_keeps_contract():
     assert m0["paramsSchema"] == m1["paramsSchema"]
     html = (cand / "scene.html").read_text(encoding="utf-8")
     assert "opacity: 0.88" not in html
+
+
+def test_draft_falls_back_to_proportional_cuts_with_warning_when_alignment_text_differs(tmp_path: Path):
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    p = ws / "projects" / "P-PACE2"
+    studio.init_project(p, title="节奏", style_ref="STYLE-001@0.1.0",
+                        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json", width=1080, height=1920, fps=30)
+    (p / "inputs" / "script.txt").write_text("发票和合同对不上。第一步核对金额。第二步留好记录。", encoding="utf-8")
+    ts = _paced_timestamps([("发票合同不上。", 0, 100), ("第一步核对。", 110, 200), ("第二步记录。", 210, 300)])
+    (p / "plan" / "audio-timestamps.json").write_text(json.dumps(ts, ensure_ascii=False), encoding="utf-8")
+    res = first_cut.draft_storyboard_from_script(ws, "P-PACE2", max_scenes=3)
+    assert res["sceneCount"] == 3
+    assert any("按字数比例" in w for w in res["warnings"])

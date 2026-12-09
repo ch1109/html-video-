@@ -527,6 +527,37 @@ def _allocate_proportional_ranges(segments: list[str], total_frames: int) -> lis
     return ranges
 
 
+def _allocate_token_aligned_ranges(
+    segments: list[str], tokens: list[Any], total_frames: int,
+) -> list[tuple[int, int]] | None:
+    """按对齐 token 切幕：第 i 幕从它第一个字的 startFrame 开始（首幕从 0 开始，末幕到 total_frames）。
+
+    要求对齐文字与脚本逐字一致（强制对齐）；字数对不上、帧号缺失或切点不递增时返回 None，由调用方退回按比例切。
+    """
+    tok_lens: list[int] = []
+    for tok in tokens:
+        if not isinstance(tok, dict) or not isinstance(tok.get("startFrame"), int):
+            return None
+        tok_lens.append(len(NON_TEXT_RE.sub("", str(tok.get("text") or ""))))
+    seg_lens = [len(NON_TEXT_RE.sub("", seg)) for seg in segments]
+    if not tokens or sum(tok_lens) != sum(seg_lens) or 0 in seg_lens:
+        return None
+
+    starts = [0]
+    char_pos, tidx, consumed = 0, 0, 0
+    for seg_len in seg_lens[:-1]:
+        char_pos += seg_len
+        while tidx < len(tokens) and consumed < char_pos:   # 跳到累计字数到达本幕末尾的下一个 token
+            consumed += tok_lens[tidx]
+            tidx += 1
+        if consumed != char_pos or tidx >= len(tokens):      # 幕边界落在一个多字 token 中间
+            return None
+        starts.append(int(tokens[tidx]["startFrame"]))
+    if any(b <= a for a, b in zip(starts, starts[1:])) or starts[-1] >= total_frames:
+        return None
+    return list(zip(starts, starts[1:] + [total_frames]))
+
+
 def _aspect_label(width: int, height: int) -> str:
     g = math.gcd(width, height) or 1
     return f"{width // g}:{height // g}"
@@ -809,7 +840,11 @@ def draft_storyboard_from_script(
             used_ts = False
             ranges = []
         else:
-            ranges = _allocate_proportional_ranges(segments, total_audio_frames)
+            tok_arr = ts_data.get("tokens") if isinstance(ts_data.get("tokens"), list) else []
+            ranges = _allocate_token_aligned_ranges(segments, tok_arr, total_audio_frames) or []
+            if not ranges:
+                ranges = _allocate_proportional_ranges(segments, total_audio_frames)
+                warnings.append("对齐文字与脚本对不上，幕切点按字数比例估算，可能落在句子中间，请核对")
     else:
         fps_num = int(fps_raw) if float(fps_raw).is_integer() else float(fps_raw)
         max_token_end = 0
