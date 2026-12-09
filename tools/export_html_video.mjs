@@ -5,6 +5,7 @@
  * 用法：
  *   node tools/export_html_video.mjs --html <path> --snapshots <dir> --times 0,2.2,9.2
  *   node tools/export_html_video.mjs --html <path> --out <mp4> [--fps 30] [--duration 43.0] [--audio <wav>]
+ *   加 --alpha：截图去掉页面默认底色（作品自身不能铺底），--out 输出 ProRes 4444 + yuva444p10le + PCM 音频的 .mov（S12）
  */
 import http from "node:http";
 import fs from "node:fs";
@@ -135,6 +136,7 @@ async function run() {
   const height = Number(args.height || 1920);
   const fps = Number(args.fps || 30);
   const duration = Number(args.duration || 43.0);
+  const alpha = Boolean(args.alpha);
 
   const { server, port } = await startStaticServer(rootDir);
   const executablePath = findChromeExecutable();
@@ -196,7 +198,7 @@ async function run() {
         const tag = String(i + 1).padStart(2, "0");
         const secTag = t.toFixed(2).replace(".", "p");
         const outPath = path.join(snapDir, `snap-${tag}-at-${secTag}s.png`);
-        await page.screenshot({ path: outPath, type: "png" });
+        await page.screenshot({ path: outPath, type: "png", omitBackground: alpha });
         files.push(outPath);
       }
       if (pageErrors.length) {
@@ -210,7 +212,7 @@ async function run() {
       const outAbs = path.resolve(args.out);
       fs.mkdirSync(path.dirname(outAbs), { recursive: true });
       const totalFrames = Math.round(duration * fps);
-      const fmt = String(args.format || "png").toLowerCase() === "jpeg" ? "jpeg" : "png";
+      const fmt = !alpha && String(args.format || "png").toLowerCase() === "jpeg" ? "jpeg" : "png";
       const quality = Number(args.quality || 95);
       const ffArgs = [
         "-y",
@@ -222,15 +224,20 @@ async function run() {
       if (args.audio) {
         ffArgs.push("-i", path.resolve(args.audio));
       }
-      ffArgs.push(
-        "-c:v", "libx264",
-        "-pix_fmt", "yuv420p",
-        "-crf", "17",
-        "-preset", "medium",
-        "-movflags", "+faststart"
-      );
+      if (alpha) {
+        // ProRes 4444 带透明通道；vendor apl0 便于 Final Cut / Premiere 识别
+        ffArgs.push("-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0");
+      } else {
+        ffArgs.push(
+          "-c:v", "libx264",
+          "-pix_fmt", "yuv420p",
+          "-crf", "17",
+          "-preset", "medium",
+          "-movflags", "+faststart"
+        );
+      }
       if (args.audio) {
-        ffArgs.push("-c:a", "aac", "-b:a", "192k", "-t", String(duration));
+        ffArgs.push(...(alpha ? ["-c:a", "pcm_s16le", "-ar", "48000"] : ["-c:a", "aac", "-b:a", "192k"]), "-t", String(duration));
       } else {
         ffArgs.push("-an", "-t", String(duration));
       }
@@ -253,7 +260,7 @@ async function run() {
           window.seekTo(s);
           return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         }, sec);
-        const shotOpts = fmt === "jpeg" ? { type: "jpeg", quality } : { type: "png" };
+        const shotOpts = fmt === "jpeg" ? { type: "jpeg", quality } : { type: "png", omitBackground: alpha };
         const buf = await page.screenshot(shotOpts);
         if (!ff.stdin.write(buf)) {
           await new Promise((r) => ff.stdin.once("drain", r));
@@ -268,7 +275,7 @@ async function run() {
       if (pageErrors.length) {
         throw new Error(`导出过程中发生页面脚本错误: ${pageErrors.join("; ")}`);
       }
-      console.log(JSON.stringify({ mode: "video", out: outAbs, frames: totalFrames, fps, duration, elapsedMs: Date.now() - t0 }, null, 2));
+      console.log(JSON.stringify({ mode: "video", out: outAbs, alpha, frames: totalFrames, fps, duration, elapsedMs: Date.now() - t0 }, null, 2));
       return;
     }
 

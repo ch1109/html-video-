@@ -4,10 +4,10 @@
 
 ## T0 规格确认与可行性试片
 - [x] T0.1 用户确认 Q1–Q5；把三份文件的状态头改为「已确认」（2026-12-09，按建议）
-- [ ] T0.2 三个引擎各做一条 3 秒透明试片（根节点不铺底，带半透明阴影），用 ffprobe 和 alpha 统计核实输出确实透明；结果记入 `evidence/t0-spike.md`
-- [ ] T0.3 HyperFrames 的 `snapshot` 能否保留透明（决定渲染前检查的抽帧方式）
-- [ ] T0.4 HyperFrames 作品展开内联、加入运行时后，能否双击离线播放，画面与 MP4 是否一致（决定 R3.6 里 hyperframes 做还是标为不支持）
-- [ ] T0.5 安装 fontTools（须 Q4 允许），锁定版本；用 TASK-20261208-01 实测子集化后的体积
+- [x] T0.2 三个引擎各做一条 3 秒透明试片（根节点不铺底，带半透明阴影），用 ffprobe 和 alpha 统计核实输出确实透明；结果记入 `evidence/t0-spike.md`
+- [x] T0.3 HyperFrames 的 `snapshot` 能否保留透明（决定渲染前检查的抽帧方式）
+- [x] T0.4 HyperFrames 作品展开内联、加入运行时后，能否双击离线播放，画面与 MP4 是否一致（决定 R3.6 里 hyperframes 做还是标为不支持）
+- [x] T0.5 安装 fontTools（须 Q4 允许），锁定版本；用 TASK-20261208-01 实测子集化后的体积（见 `evidence/t0-spike.md`：三引擎均通过，hyperframes 作品包可行，字体 17 MB → 194 KB）
 
 ## T1 透明项目（R1）
 - [ ] T1.1 `delivery.alpha` 和 `previewBackground` 字段：schema、`project.update_meta`、指纹、已批准项目拒绝修改
@@ -26,7 +26,7 @@
 - [ ] T3.1 `tools/html_package.py build`：资源收集、字体子集化（WOFF2）、AAC 音频、JSON 内嵌与 fetch 垫片、路径改写、说明注释
 - [ ] T3.2 播放器外壳：缩放、音频时钟、控件、键盘、首帧和播放按钮
 - [ ] T3.3 `verify`：断网打开、请求拦截、逐幕 SSIM、隐私扫描、体积判定；用真实任务校准 SSIM 阈值
-- [ ] T3.4 hyperframes 子合成展开内联（T0.4 通过才做）
+- [ ] T3.4 hyperframes：调用 HyperFrames 自带的 `bundleToSingleHtml`，再内联字体和音频；播放器走 `__player` 接口（T0.4 已通过）
 - [ ] T3.5 注册 `project.export_html_package`（长任务）和 `project.alpha_sheet`；版本绑定，指纹不一致报 `VARIANT_STALE`
 - [ ] T3.6 单元测试与集成测试
 
