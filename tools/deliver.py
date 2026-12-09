@@ -186,6 +186,19 @@ def _scan_storyboard_assets(
     return inventory, violations
 
 
+def _version_variants(exp: dict[str, Any] | None) -> list[tuple[str, dict[str, Any]]]:
+    """版本的派生文件：透明母版（alphaMaster）与作品包（packages）。"""
+    if not exp:
+        return []
+    out: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(exp.get("alphaMaster"), dict):
+        out.append(("alpha", exp["alphaMaster"]))
+    for pk in exp.get("packages") or []:
+        if isinstance(pk, dict) and pk.get("kind") == "html":
+            out.append(("html", pk))
+    return out
+
+
 def _copy_if_exists(src: Path, dst: Path) -> bool:
     if not src.is_file():
         return False
@@ -437,6 +450,24 @@ def build_delivery_bundle(
         cover_state = "none"
         res.add_check(Check("cover", "not-applicable", None, "未设置封面"))
         notes.append("封面：未设置封面，平台会用首帧或自动选帧；如需指定，请在审片页按 C 设置。")
+
+    # S12：透明母版与 HTML 作品包随版本交付（核对 sha256，防止交付到被替换过的文件）
+    for kind, item in _version_variants(src_exp):
+        vf = (proj_dir / str(item.get("path") or "")).resolve()
+        if not (vf.is_file() and vf.is_relative_to(proj_dir.resolve())):
+            res.add_check(Check(f"bundle_{kind}", "needs-review", item.get("path"), "登记的文件不存在"))
+            continue
+        if item.get("sha256") and _file_sha256(vf) != item["sha256"]:
+            res.add_check(Check(f"bundle_{kind}", "fail", item.get("path"), "文件与登记的 sha256 不一致，未放入"))
+            continue
+        if kind == "html" and (item.get("verify") or {}).get("status") != "pass":
+            res.add_check(Check(f"bundle_{kind}", "needs-review", item.get("path"), "作品包验证未通过，未放入"))
+            continue
+        _copy_if_exists(vf, dir_video / vf.name)
+        res.add_check(Check(f"bundle_{kind}", "pass", vf.name,
+                            "透明母版（ProRes 4444，straight alpha）" if kind == "alpha" else "HTML 作品包（双击即播）"))
+        notes.append("透明母版：ProRes 4444 带透明通道（straight alpha），MP4 是叠在预览底色上的审片版。"
+                     if kind == "alpha" else "HTML 作品包：单个文件，浏览器双击打开即可播放，开头注释写明可编辑边界。")
 
     res.add_check(Check(
         "bundle_video",

@@ -1010,6 +1010,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const curExp = exportsList[selectedExportIdx] || exportsList[0];
     host.innerHTML = `
       ${curExp ? `<a class="btn btn-sm" id="rv-download-mp4" href="${escapeHtml(curExp.url)}" download="${escapeHtml(pid + '-' + curExp.version + '.mp4')}">下载 ${escapeHtml(curExp.version)} MP4</a>` : ""}
+      ${(curExp?.variants || []).map((v) => v.kind === "alpha-sheet"
+        ? `<a class="btn btn-sm" data-variant="${escapeHtml(v.kind)}" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" title="同几帧分别叠在棋盘格、纯白、纯黑上，检查半透明边缘">${escapeHtml(v.label)}</a>`
+        : `<a class="btn btn-sm" data-variant="${escapeHtml(v.kind)}" href="${escapeHtml(v.url)}" download="${escapeHtml(pid + '-' + v.name)}" title="${escapeHtml(v.name)}（${(v.sizeBytes / 1048576).toFixed(1)} MB）">下载${escapeHtml(v.label)}</a>`).join("")}
       ${detail.project.status === "awaiting_review"
         ? `<button class="btn btn-primary btn-sm" id="rv-btn-approve">批准为正式成片</button>`
         : (detail.project.status === "approved"

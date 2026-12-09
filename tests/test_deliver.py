@@ -379,3 +379,34 @@ def test_deliver_generates_srt_only_when_fingerprint_matches(tmp_path: Path):
     assert not (proj / "deliverables" / "v001-d2" / "01-video" / "v001.srt").exists()
     assert "未生成 SRT" in (proj / "deliverables" / "v001-d2" / "DELIVERY.md").read_text(encoding="utf-8")
     assert res2.final_status() == "needs-review"
+
+
+def test_deliver_includes_alpha_master_and_verified_package(tmp_path: Path):
+    """S12：透明母版与验证通过的作品包随版本进 01-video；sha256 不符或验证未过的不放入。"""
+    root, proj = _seed_project(tmp_path, status="approved")
+    (proj / "exports" / "v001.mov").write_bytes(b"fake-prores")
+    (proj / "exports" / "v001.html").write_bytes(b"<!DOCTYPE html>pkg")
+    pj = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    pj["exports"][0]["alphaMaster"] = {"path": "exports/v001.mov", "sha256": hashlib.sha256(b"fake-prores").hexdigest()}
+    pj["exports"][0]["packages"] = [{"kind": "html", "path": "exports/v001.html",
+                                     "sha256": hashlib.sha256(b"<!DOCTYPE html>pkg").hexdigest(), "verify": {"status": "pass"}}]
+    (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    res = deliver.build_delivery_bundle(proj, root=root)
+    checks = {c.name: c for c in res.checks}
+    assert checks["bundle_alpha"].state == "pass" and checks["bundle_html"].state == "pass"
+    vdir = proj / "deliverables" / res.metrics["version"] / "01-video"
+    assert (vdir / "v001.mov").is_file() and (vdir / "v001.html").is_file()
+
+    # 母版被替换、作品包验证未过 → 不放入
+    root2, proj2 = _seed_project(tmp_path / "b", status="approved")
+    (proj2 / "exports" / "v001.mov").write_bytes(b"tampered")
+    (proj2 / "exports" / "v001.html").write_bytes(b"x")
+    pj = json.loads((proj2 / "project.json").read_text(encoding="utf-8"))
+    pj["exports"][0]["alphaMaster"] = {"path": "exports/v001.mov", "sha256": hashlib.sha256(b"fake-prores").hexdigest()}
+    pj["exports"][0]["packages"] = [{"kind": "html", "path": "exports/v001.html", "verify": {"status": "fail"}}]
+    (proj2 / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
+    res2 = deliver.build_delivery_bundle(proj2, root=root2)
+    checks2 = {c.name: c for c in res2.checks}
+    assert checks2["bundle_alpha"].state == "fail" and checks2["bundle_html"].state == "needs-review"
+    vdir2 = proj2 / "deliverables" / res2.metrics["version"] / "01-video"
+    assert not (vdir2 / "v001.mov").exists() and not (vdir2 / "v001.html").exists()

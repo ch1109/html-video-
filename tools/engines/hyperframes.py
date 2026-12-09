@@ -80,7 +80,8 @@ def check(p: Path, proj: dict, root: Path, res: Result) -> bool:
 
 def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Result,
            t0: float) -> tuple[str, dict[str, Any], float] | None:
-    cp = _hf.run(["render", "--quality", quality, "-o", f"../{out_rel}"], cwd=p / "composition", timeout=1800)
+    fmt = ["--format", "mov"] if out_rel.endswith(".mov") else []  # S12：MOV 默认 ProRes 4444 带透明
+    cp = _hf.run(["render", *fmt, "--quality", quality, "-o", f"../{out_rel}"], cwd=p / "composition", timeout=1800)
     wall = round(time.monotonic() - t0, 2)
     log.write_text(cp.stdout + "\n--- stderr ---\n" + cp.stderr, encoding="utf-8")
     if cp.returncode != 0 or not (p / out_rel).exists():
@@ -88,7 +89,7 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
         return None
     m = re.search(r"rendered in ([0-9.]+)s", cp.stdout + cp.stderr)
     meta = {
-        "command": f"hyperframes render --quality {quality} -o ../{out_rel}",
+        "command": " ".join(["hyperframes render", *fmt, f"--quality {quality} -o ../{out_rel}"]),
         "engine": HF_VERSION,
         "reportedRenderSec": float(m.group(1)) if m else None,
         "wallSec": wall,

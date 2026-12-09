@@ -252,6 +252,29 @@ def _infer_director_meta(proj_dir: Path) -> dict[str, Any]:
     }
 
 
+def _export_variants(root: Path, proj_dir: Path, exp: dict[str, Any]) -> list[dict[str, Any]]:
+    """S12：版本的派生文件（透明母版、HTML 作品包、三底联系表），只读展示与下载。"""
+    items: list[tuple[str, str, str | None]] = []
+    am = exp.get("alphaMaster")
+    if isinstance(am, dict) and am.get("path"):
+        items.append(("alpha", str(am["path"]), "透明母版 MOV"))
+        items.append(("alpha-sheet", f"checks/alpha-sheet-{exp.get('version')}.png", "三底联系表"))
+    for pk in exp.get("packages") or []:
+        if isinstance(pk, dict) and pk.get("kind") == "html" and pk.get("path"):
+            ok = (pk.get("verify") or {}).get("status") == "pass"
+            items.append(("html", str(pk["path"]), "HTML 作品" if ok else "HTML 作品（验证未通过）"))
+    out: list[dict[str, Any]] = []
+    for kind, rel, label in items:
+        try:
+            f = safe_resolve(proj_dir, rel)
+        except WorkbenchError:
+            continue
+        if f.is_file():
+            out.append({"kind": kind, "label": label, "path": rel, "name": f.name,
+                        "url": f"/files/{_rel_posix(root, f)}", "sizeBytes": f.stat().st_size})
+    return out
+
+
 def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[dict[str, Any]]:
     by_rel: dict[str, dict[str, Any]] = {}
     for idx, exp in enumerate(cfg.get("exports") or []):
@@ -276,6 +299,7 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 "reviewStatus": exp.get("reviewStatus") or "candidate-unreviewed",
                 "render": exp.get("render"),
                 "renderedAt": exp.get("renderedAt"),
+                "variants": _export_variants(root, proj_dir, exp),
             }
 
     exp_dir = proj_dir / "exports"
@@ -687,6 +711,11 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     )
     if res.issues:
         raise WorkbenchError("INIT_FAILED", res.issues[0]["message"], 409, res.issues)
+    if payload.get("alpha") is True:  # S12-R1：透明项目
+        pj = proj_dir / "project.json"
+        cfg = json.loads(pj.read_text(encoding="utf-8"))
+        cfg.setdefault("delivery", {}).update({"alpha": True, "previewBackground": "#808080"})
+        pj.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 若选择无预设风格且引擎需要装配（hyperframes / remotion），自动初始化项目本地可编辑 style/tokens.json 以免装配/检查断链
     if not tokens_rel and engine_registry.get(engine).supports.get("assemble") and not (proj_dir / "style" / "tokens.json").is_file():

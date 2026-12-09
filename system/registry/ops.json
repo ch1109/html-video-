@@ -569,6 +569,9 @@
           },
           "createStarterStoryboard": {
             "type": "boolean"
+          },
+          "alpha": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -1154,7 +1157,7 @@
     },
     {
       "id": "project.update_meta",
-      "summary": "修改项目标题、标签、备注、归档、渲染引擎（不能改状态与审批；已批准项目不能改引擎）",
+      "summary": "修改项目标题、标签、备注、归档、渲染引擎、透明背景（alpha：渲染出 ProRes 4444 透明母版 + 预览底色上的审片 MP4；不能改状态与审批；已批准项目不能改引擎和透明设置）",
       "level": "project",
       "long": false,
       "params": {
@@ -1186,6 +1189,13 @@
               "html-director",
               "remotion"
             ]
+          },
+          "alpha": {
+            "type": "boolean"
+          },
+          "previewBackground": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
           }
         },
         "required": [

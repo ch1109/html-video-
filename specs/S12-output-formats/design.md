@@ -23,7 +23,7 @@
 
 ### 2.2 各引擎的渲染路径
 
-母版统一规格：ProRes 4444，`yuva444p10le`，音频为 PCM s16le 48 kHz（项目需要音频时）。
+母版统一规格：ProRes 4444，`yuva444p10le`（解码显示为 yuva444p12le）。音频：导演引擎写 PCM s16le 48 kHz；HyperFrames 自带 AAC，剪辑软件都能读，不再转码（T0 实测，见 `evidence/t0-spike.md`）。
 
 | 引擎 | 透明母版 | 需要改动 |
 |---|---|---|
@@ -51,8 +51,8 @@ ffmpeg -f lavfi -i color=c=<previewBackground>:s=WxH:r=fps -i vNNN.mov \
 
 ### 2.3 渲染前检查（R1.3、R1.4）
 
-- **ALPHA_OPAQUE 阻断**：渲染前按分镜每幕中点抽帧，各引擎都用去背景截图（hyperframes 用 `snapshot`，T0 核实它是否保留透明；不保留就改用导出器截图）。所有抽查帧的 alpha 最小值都等于 255 时阻断。
-- **对比度**：透明项目在中灰底上评估。导演引擎在检查时给页面注入一个临时的中灰底层；hyperframes 用 `--at` 的稳态帧，同样注入底色。报告注明「近似值，实际取决于叠放画面」。
+- **ALPHA_OPAQUE 阻断**：渲染前按分镜每幕中点抽帧，各引擎都用去背景截图（导演引擎用导出器 `--snapshots --alpha`，hyperframes 用 `snapshot --at`（T0 实测保留透明），remotion 用 `still --image-format=png`）。所有抽查帧的 alpha 最小值都高于 250 时阻断。
+- **对比度**：只有 hyperframes 引擎有对比度检查。透明项目在临时副本的 index.html 里注入预览底色（默认中灰）后再跑 `hyperframes check`，原工程不动；报告的 contrast 项注明「近似值，实际取决于叠放画面」。导演和 remotion 引擎没有对比度检查，靠三底联系表人工看。
 - 指纹函数（`_fingerprint`）把 `delivery.alpha` 和 `previewBackground` 纳入计算。
 
 ### 2.4 成片终检（R2.3、R2.4）

@@ -10,17 +10,17 @@
 - [x] T0.5 安装 fontTools（须 Q4 允许），锁定版本；用 TASK-20261208-01 实测子集化后的体积（见 `evidence/t0-spike.md`：三引擎均通过，hyperframes 作品包可行，字体 17 MB → 194 KB）
 
 ## T1 透明项目（R1）
-- [ ] T1.1 `delivery.alpha` 和 `previewBackground` 字段：schema、`project.update_meta`、指纹、已批准项目拒绝修改
-- [ ] T1.2 渲染前检查：`ALPHA_OPAQUE` 阻断；对比度检查在中灰底上评估并在报告中注明
-- [ ] T1.3 `studio.brief` 给透明项目加创作约束一节；测试：路径存在、只对透明项目出现
+- [x] T1.1 `delivery.alpha` 和 `previewBackground` 字段：schema、`project.update_meta`、指纹、已批准项目拒绝修改
+- [x] T1.2 渲染前检查：`ALPHA_OPAQUE` 阻断；对比度检查在中灰底上评估并在报告中注明
+- [x] T1.3 `studio.brief` 给透明项目加创作约束一节；测试：路径存在、只对透明项目出现
 
 ## T2 透明成片（R2）
-- [ ] T2.1 `tools/alpha.py`：由母版派生审片版、alpha 统计、三底联系表
-- [ ] T2.2 导演引擎：`export_html_video.mjs --alpha` 分支，`engines/html_director.render` 接入
-- [ ] T2.3 hyperframes 和 remotion 两个引擎接入（按 T0 结果；不通过的如实报 `ENGINE_UNSUPPORTED`）
-- [ ] T2.4 `render.py`：导出条目写入 `alphaMaster`；`check_output` 追加五项 alpha 检查，`blank-run` 改用预览底色
-- [ ] T2.5 交付包与审片页：放入母版，显示下载链接和三底联系表；e2e 断言
-- [ ] T2.6 单元测试与集成测试（三种合成 alpha 片段，以及 `ZZ-PYTEST-S12-ALPHA` 临时项目）
+- [x] T2.1 `tools/alpha.py`：由母版派生审片版、alpha 统计、三底联系表
+- [x] T2.2 导演引擎：`export_html_video.mjs --alpha` 分支，`engines/html_director.render` 接入
+- [x] T2.3 hyperframes 和 remotion 两个引擎接入（按 T0 结果；不通过的如实报 `ENGINE_UNSUPPORTED`）
+- [x] T2.4 `render.py`：导出条目写入 `alphaMaster`；`check_output` 追加五项 alpha 检查，`blank-run` 改用预览底色
+- [x] T2.5 交付包与审片页：放入母版，显示下载链接和三底联系表；e2e 断言
+- [x] T2.6 单元测试与集成测试（三种合成 alpha 片段，以及 `ZZ-PYTEST-S12-ALPHA` 临时项目）
 
 ## T3 HTML 作品包（R3）
 - [ ] T3.1 `tools/html_package.py build`：资源收集、字体子集化（WOFF2）、AAC 音频、JSON 内嵌与 fetch 垫片、路径改写、说明注释

@@ -177,6 +177,8 @@ def sec_engines(root: Path, terms: list[str]) -> list[str]:
         "- 句级时间：对齐后 plan/audio-timestamps.json 的 `sentences[]`（startFrame / endFrameExclusive）；配音、对齐、音效混音"
         "都用现成操作 project.tts_preview / align_audio / audio_mix（音效写分镜 sfxCues），无需自写脚本",
         "- STYLE-002 导演直写标杆：`projects/PROJECT-M3-DIRECTOR/output_video.html`",
+        "- 输出格式（S12）：要叠在剪辑软件里的花字、标题条、人名条、角标，建项目时设 alpha（或 `project.update_meta` 的 alpha），"
+        "render 会产出 ProRes 4444 透明母版 exports/vNNN.mov + 预览底色上的审片 MP4；网页作品可用 `project.export_html_package` 导出双击即播的单文件 HTML",
     ]
     tb = api.get_toolbox(root)
     ready = [f"{r.get('id')}（{r.get('label')}）" for r in tb.get("runners") or [] if r.get("installed")]
@@ -196,6 +198,11 @@ def sec_reading(root: Path, terms: list[str]) -> list[str]:
     return out
 
 
+ALPHA_RULES = ("- **透明项目创作约束**（S12，成片会叠在任意画面上）：根节点和全屏层不铺底色、不铺满屏纹理或暗角（渲染前检查会以 "
+               "ALPHA_OPAQUE 拦下）；阴影、发光、局部半透明衬底可以用；文字对比度按「可能叠在亮底也可能叠在暗底」设计（描边、投影或衬底）；"
+               "对比度检查只在预览底色上近似评估；交付前必须看 checks/alpha-sheet-vNNN.png 三底联系表，确认边缘没有黑边或白边")
+
+
 def sec_project(root: Path, project_id: str) -> list[str]:
     from tools import qc_explain, workbench_api as api
 
@@ -204,6 +211,9 @@ def sec_project(root: Path, project_id: str) -> list[str]:
     pl = api.get_project_pipeline(root, project_id)
     steps = " → ".join(f"{s.get('label')}[{s.get('state')}]" for s in pl.get("steps") or [])
     out.append(f"- 状态 {pl.get('status')}｜引擎 {pl.get('engine')}｜{steps}")
+    cfg = _read_json(proj / "project.json") or {}
+    if ((cfg.get("delivery") or {}).get("alpha")) is True:
+        out.append(ALPHA_RULES)
     if (proj / "project.json").is_file():
         out += [f"- {ln}" for ln in qc_explain.summary_lines(qc_explain.explain(proj))[:6]]
     pending = [it for it in fb.load(proj) if it.get("status") in fb.PENDING]

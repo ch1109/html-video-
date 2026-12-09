@@ -166,6 +166,9 @@ def expect_from_project(project: str | Path) -> dict:
     elif ce.get("captionBand"):
         out["captionBand"] = ce["captionBand"]
     bg = ((tk.get("color") or {}).get("palette") or {}).get((tk.get("background") or {}).get("color", ""))
+    if d.get("alpha") is True:  # S12：透明项目的审片版底色是 previewBackground，不是 tokens 背景
+        bg = d.get("previewBackground") or "#808080"
+        out["alpha"] = True
     if bg:
         r, g, b = (int(bg[i:i + 2], 16) for i in (1, 3, 5))
         out["bgLuma"] = round(0.299 * r + 0.587 * g + 0.114 * b)

@@ -28,7 +28,7 @@ PROJECT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$")
 CLONE_REQUIRED_DIRS = ("inputs", "plan")
 CLONE_OPTIONAL_DIRS = ("style",)
 CLONE_EMPTY_DIRS = ("checks", "exports", "previews", "runs")
-ALLOWED_META_FIELDS = frozenset({"title", "archived", "tags", "notes", "engine"})
+ALLOWED_META_FIELDS = frozenset({"title", "archived", "tags", "notes", "engine", "alpha", "previewBackground"})
 
 JOB_SUCCEEDED_STATUSES = frozenset({"done", "done-with-warnings"})
 JOB_FAILED_STATUSES = frozenset({"failed", "needs-attention", "cancelled", "interrupted"})
@@ -246,6 +246,17 @@ def _validate_meta_patch(patch: dict[str, Any]) -> dict[str, Any]:
             raise LedgerError("INVALID_PARAM", "notes 须为不超过 500 字的字符串", 400)
         cleaned["notes"] = val
 
+    if "alpha" in patch:  # S12-R1：透明背景是项目属性
+        if not isinstance(patch["alpha"], bool):
+            raise LedgerError("INVALID_PARAM", "alpha 必须为严格布尔值（true/false）", 400)
+        cleaned["alpha"] = patch["alpha"]
+
+    if "previewBackground" in patch:
+        val = patch["previewBackground"]
+        if not isinstance(val, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", val):
+            raise LedgerError("INVALID_PARAM", "previewBackground 须为 #RRGGBB 颜色", 400)
+        cleaned["previewBackground"] = val.upper()
+
     if "engine" in patch:  # S11-T3：切引擎走接口，不再手改 project.json
         from tools.engines import registry as engine_registry
         val = patch["engine"]
@@ -291,6 +302,13 @@ def update_project_meta(root: Path, project_id: str, patch: dict[str, Any]) -> d
             if cfg.get("status") == "approved":
                 raise LedgerError("ENGINE_LOCKED", f"项目 {pid} 已批准，不能改引擎；用 project.clone 另起", 409)
             cfg["engine"] = cleaned["engine"]  # 各引擎门禁按自身指纹判定，旧检查结果自然失效
+        delivery_patch = {k: cleaned[k] for k in ("alpha", "previewBackground") if k in cleaned}
+        if delivery_patch:
+            delivery = cfg.setdefault("delivery", {})
+            if any(delivery.get(k) != v for k, v in delivery_patch.items()):
+                if cfg.get("status") == "approved":
+                    raise LedgerError("ALPHA_LOCKED", f"项目 {pid} 已批准，不能改透明设置；用 project.clone 另起", 409)
+                delivery.update(delivery_patch)  # 指纹含 alpha（_fingerprint.alpha_salt），旧检查自然失效
         cfg["updatedAt"] = now_iso
 
         _atomic_write_json(pj_path, cfg)

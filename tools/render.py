@@ -19,7 +19,7 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools import _hf  # noqa: E402
+from tools import _hf, alpha as alpha_tool  # noqa: E402
 from tools import project_state as ps  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
@@ -62,11 +62,26 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
     log = p / "checks" / f"render-{ver}.log"
     engine = proj.get("engine", "hyperframes")
     t0 = time.monotonic()
+    is_alpha = alpha_tool.is_alpha(proj)
+    master_rel = f"exports/{ver}.mov" if is_alpha else None
 
-    out = engine_registry.get(engine).render(p, proj, out_rel, quality, log, res, t0)
+    out = engine_registry.get(engine).render(p, proj, master_rel or out_rel, quality, log, res, t0)
     if out is None:
         return res
     fp, render_meta, wall = out
+    alpha_meta = None
+    if master_rel:  # S12-R2：母版叠在预览底色上派生审片版，两者出自同一次渲染
+        bg = alpha_tool.preview_bg(proj)
+        try:
+            alpha_tool.derive_preview(p / master_rel, p / out_rel, bg,
+                                      has_audio=(proj.get("delivery") or {}).get("audio", "required") != "none")
+        except RuntimeError as exc:
+            res.add_issue("ALPHA_PREVIEW_FAILED", str(exc), location=master_rel, retryable=True)
+            return res
+        mv = alpha_tool.video_stream(alpha_tool.probe(p / master_rel)) or {}
+        alpha_meta = {"path": master_rel, "sha256": file_sha256(p / master_rel), "codec": mv.get("codec_name"),
+                      "profile": mv.get("profile"), "pixFmt": mv.get("pix_fmt"), "previewBackground": bg}
+        wall = round(time.monotonic() - t0, 2)
 
     for e in exports:
         if e.get("reviewStatus") == "candidate-unreviewed":
@@ -76,12 +91,13 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
                     "compositionFingerprint": fp,
                     "renderedAt": datetime.now().isoformat(timespec="seconds"),
                     "render": render_meta,
+                    **({"alphaMaster": alpha_meta} if alpha_meta else {}),
                     **({"changes": changes} if changes else {}),
                     "reviewStatus": "candidate-unreviewed"})
     (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     adv = ps.advance(p, "rendered")
     res.issues += adv.issues
-    res.artifacts += [out_rel, str(log)]
+    res.artifacts += [out_rel, *([master_rel] if master_rel else []), str(log)]
     res.metrics.update(version=ver, wallSec=wall)
     res.nextAction = "make_contact_sheet + check_output，然后推进 awaiting_review"
     return res

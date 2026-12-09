@@ -190,7 +190,10 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
             res.nextAction = "先生成或混音输出音频文件，再重新渲染"
             return None
     fmt_args: list[str] = []
-    if delivery.get("exportFormat"):
+    alpha = out_rel.endswith(".mov")  # S12：透明项目由 render.py 传入母版路径 exports/vNNN.mov
+    if alpha:
+        fmt_args = ["--alpha"]
+    elif delivery.get("exportFormat"):
         fmt_args = ["--format", str(delivery["exportFormat"])]
     cmd = [
         "node",
@@ -211,7 +214,8 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
         res.add_issue("RENDER_FAILED", f"html-director 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
         return None
     meta = {
-        "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --width {width} --height {height} --fps {fps} --duration {dur_sec}",
+        "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --width {width} --height {height} --fps {fps} --duration {dur_sec}"
+                   + (" --alpha" if alpha else ""),
         "engine": "html-director",
         "reportedRenderSec": None,
         "wallSec": wall,

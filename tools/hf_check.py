@@ -9,9 +9,11 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -109,11 +111,49 @@ def _run_check(comp: Path, extra: list[str]) -> dict:
         raise RuntimeError(f"hyperframes check 输出无法解析: {(p.stderr or p.stdout)[-600:]}") from e
 
 
+ALPHA_BG_STYLE = '<style id="avs-alpha-preview-bg">html,body{{background:{bg} !important}}</style>'
+
+
+@contextlib.contextmanager
+def _check_dir(project: Path, comp: Path):
+    """S12-R1.4：透明项目在预览底色（默认中灰）上做检查，对比度才有参照；
+    在临时副本里注入底色，原工程不动。非透明项目直接用原目录。"""
+    try:
+        d = json.loads((project / "project.json").read_text(encoding="utf-8")).get("delivery") or {}
+    except (OSError, ValueError):
+        d = {}
+    if d.get("alpha") is not True:
+        yield comp, None
+        return
+    bg = d.get("previewBackground") or "#808080"
+    with tempfile.TemporaryDirectory(prefix="avs-hfcheck-") as tmp:
+        dst = Path(tmp) / "composition"
+        shutil.copytree(comp, dst, ignore=shutil.ignore_patterns(".hyperframes", "node_modules"))
+        idx = dst / "index.html"
+        html = idx.read_text(encoding="utf-8")
+        tag = ALPHA_BG_STYLE.format(bg=bg)
+        idx.write_text(html.replace("</head>", tag + "</head>", 1) if "</head>" in html else tag + html, encoding="utf-8")
+        yield dst, bg
+
+
 def run(project: Path, tokens_file: Path, brand_zones: bool) -> Result:
+    with _check_dir(project, project / "composition") as (run_dir, alpha_bg):
+        res = _run(project, tokens_file, brand_zones, run_dir)
+        if alpha_bg:
+            res.metrics["alphaPreviewBackground"] = alpha_bg
+            for c in res.checks:
+                if c.name in ("contrast", "contrast-steady"):
+                    c.detail = ((c.detail + "；") if c.detail else "") + \
+                        f"透明项目：在预览底色 {alpha_bg} 上评估，是近似值，实际效果取决于叠放的画面"
+            (project / "checks" / "hf-check.result.json").write_text(
+                json.dumps(res.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return res
+
+
+def _run(project: Path, tokens_file: Path, brand_zones: bool, comp: Path) -> Result:
     t = load_tokens(tokens_file)
     platforms = t["safeArea"].get("platforms", [])
-    comp = project / "composition"
-    fingerprint = composition_fingerprint(comp)  # 检查前取指纹：报告只对这一版工程有效
+    fingerprint = composition_fingerprint(project / "composition")  # 检查前取指纹：报告只对这一版工程有效
     extra = ["--snapshots", "--at-transitions"]
     flag = safe_zone_flag(platforms)
     if flag:

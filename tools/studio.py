@@ -20,7 +20,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools import _cache, _hf, _remotion, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
-from tools import project_state as ps, render as render_tool, vendor_libs  # noqa: E402
+from tools import alpha as alpha_tool, project_state as ps, render as render_tool, vendor_libs  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
@@ -385,6 +385,9 @@ def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
     proj = _read_proj(p)
     if not engine_registry.for_project(proj).check(p, proj, Path(root), res):
         return res
+    if alpha_tool.is_alpha(proj) and not alpha_tool.probe_project(p, proj, res):  # S12-R1.3
+        res.nextAction = "修复 checks/alpha-probe.json 指出的问题后重跑 check"
+        return res
 
     adv = ps.advance(p, "checked")
     res.issues.extend(adv.issues)
@@ -401,7 +404,13 @@ def render_project(project: str | Path, *, changes: str | None = None, quality: 
     proj = _read_proj(p)
     latest = proj["exports"][-1]
     video = p / latest["path"]
-    co_res = check_output.inspect(video, check_output.expect_from_project(p))
+    expect = check_output.expect_from_project(p)
+    co_res = check_output.inspect(video, expect)
+    if latest.get("alphaMaster"):  # S12-R2.3：母版终检 + 三底联系表
+        for c in alpha_tool.inspect_master(p / latest["alphaMaster"]["path"], video, expect,
+                                           p / "checks" / f"alpha-sheet-{latest['version']}.png"):
+            co_res.add_check(c)
+        rres.artifacts.append(f"checks/alpha-sheet-{latest['version']}.png")
     out_json = p / "checks" / "output.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     co_dict = co_res.to_dict()

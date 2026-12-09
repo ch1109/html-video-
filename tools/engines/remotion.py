@@ -502,8 +502,13 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
            t0: float) -> tuple[str, dict[str, Any], float] | None:
     if _outside_repo(p, res):
         return None
-    extra = ["--crf=28"] if quality == "draft" else []
-    args = ["render", "src/index.ts", COMPOSITION_ID, str((p / out_rel).resolve()), "--codec=h264", *extra]
+    if out_rel.endswith(".mov"):  # S12：透明母版（官方要求 PNG 帧 + yuva444p10le）
+        codec = ["--codec=prores", "--prores-profile=4444", "--image-format=png", "--pixel-format=yuva444p10le"]
+        extra: list[str] = []
+    else:
+        codec = ["--codec=h264"]
+        extra = ["--crf=28"] if quality == "draft" else []
+    args = ["render", "src/index.ts", COMPOSITION_ID, str((p / out_rel).resolve()), *codec, *extra]
     cp = _remotion.run(args, cwd=rdir(p), timeout=3600)
     wall = round(time.monotonic() - t0, 2)
     log.write_text((cp.stdout or "") + "\n--- stderr ---\n" + (cp.stderr or ""), encoding="utf-8")
@@ -511,7 +516,7 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
         res.add_issue("RENDER_FAILED", f"Remotion 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
         return None
     meta = {
-        "command": " ".join(["remotion render src/index.ts", COMPOSITION_ID, out_rel, "--codec=h264", *extra]),
+        "command": " ".join(["remotion render src/index.ts", COMPOSITION_ID, out_rel, *codec, *extra]),
         "engine": version(),
         "reportedRenderSec": None,
         "wallSec": wall,

@@ -87,6 +87,13 @@ function setupSandbox() {
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", v1,
   ]);
   const v1Sha = sha256File(v1);
+  // S12：带透明母版与三底联系表，审片页应出现对应下载入口
+  const v1Mov = path.join(revProj, "exports/v001.mov");
+  execFileSync("ffmpeg", [
+    "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red@0.5:s=360x640:d=2:r=30,format=rgba",
+    "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", v1Mov,
+  ]);
+  fs.writeFileSync(path.join(revProj, "checks/alpha-sheet-v001.png"), tinyPng);
   fs.writeFileSync(path.join(revProj, "checks/output.json"), JSON.stringify({
     tool: "check_output",
     status: "pass",
@@ -101,7 +108,8 @@ function setupSandbox() {
     engine: "hyperframes",
     timingDriver: "visual",
     delivery: { width: 360, height: 640, fps: 30, audio: "none" },
-    exports: [{ version: "v001", path: "exports/v001.mp4", sha256: v1Sha }],
+    exports: [{ version: "v001", path: "exports/v001.mp4", sha256: v1Sha,
+      alphaMaster: { path: "exports/v001.mov", sha256: sha256File(v1Mov), codec: "prores", profile: "4444" } }],
     statusHistory: [{ status: "awaiting_review", at: "2026-12-07T00:00:00" }],
   }, null, 2));
 
@@ -194,6 +202,12 @@ async function run() {
     await page.goto(`${url}/#review/PROJECT-E2E-REV`, { waitUntil: "networkidle0" });
     await page.waitForSelector("#rv-video-main");
     await page.evaluate(() => { document.querySelector("#rv-video-main").__e2eSentinel = "alive"; });
+    await page.waitForSelector('#rv-header-actions [data-variant="alpha"]');
+    const variantHrefs = await page.$$eval("#rv-header-actions [data-variant]", (els) => els.map((e) => `${e.dataset.variant} ${e.getAttribute("href")}`));
+    assert.deepEqual(variantHrefs, [
+      "alpha /files/projects/PROJECT-E2E-REV/exports/v001.mov",
+      "alpha-sheet /files/projects/PROJECT-E2E-REV/checks/alpha-sheet-v001.png",
+    ], "S12：审片页应给出透明母版下载与三底联系表链接");
 
     await page.click("#rv-btn-safezone");
     await page.click('[data-rate="1.5"]');

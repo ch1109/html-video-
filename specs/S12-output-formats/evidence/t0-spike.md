@@ -36,3 +36,15 @@
   - NotoSansSC-Black 8.86 MB → WOFF2 子集 97.7 KB；Regular 8.33 MB → 96.5 KB；
   - mix.wav 26 秒 4.99 MB → AAC 128 kbps 383 KB。
   - 预计整包约 1 MB（base64 后约 1.3 MB），远低于 30 MB 的复核线。
+
+## T2.3 补充：经引擎接口的透明渲染实测（2026-12-09，Claude 执行）
+
+直接调用 `engines.<引擎>.render(p, proj, "exports/v001.mov", …)`，再用 `alpha.derive_preview` 和 `alpha.inspect_master` 检查：
+
+| 引擎 | 实际命令 | alpha-spec | alpha-frames | alpha-audio | alpha-coverage |
+|---|---|---|---|---|---|
+| hyperframes | `hyperframes render --format mov --quality delivery -o ../exports/v001.mov` | pass | pass（90/90） | pass（aac，3.000 s 对 3.008 s） | pass |
+| remotion | `remotion render src/index.ts Main exports/v001.mov --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le` | pass | pass（60/60） | 不适用（无声） | pass |
+| html-director | 由 `tests/test_alpha.py::test_director_alpha_check_render_and_output` 走完整的 preview → check → render 流程 | pass | pass | 不适用 | pass |
+
+导演引擎的同一测试也验证了：页面铺满底色时，check 阶段报 `ALPHA_OPAQUE`，状态停在 previewed。
