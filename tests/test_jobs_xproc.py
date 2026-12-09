@@ -128,3 +128,34 @@ def test_job_manager_mutex_across_instances(tmp_path: Path):
     assert jm1.get_job(j1["id"])["status"] == "cancelled"
     jm1.shutdown()
     jm2.shutdown()
+
+
+def test_shutdown_log_names_who_stopped_the_job(tmp_path: Path):
+    """MCP 服务退出时终止的任务，日志要写明是 MCP 服务退出，而不是「工作台关闭」。"""
+    root = tmp_path / "ws"
+    (root / "projects" / "P1").mkdir(parents=True)
+    (root / "tools").mkdir(parents=True)
+    (root / "tools" / "studio.py").write_text("import time; time.sleep(5)", encoding="utf-8")
+    jm = api.JobManager(root)
+    j = jm.start_job("plan", project_id="P1")
+    time.sleep(0.5)   # 等子进程真正跑起来（与真实场景一致：退出时任务早已在运行）
+    jm.shutdown(reason="MCP 服务退出（发起任务的 Agent 会话已结束）")
+    _wait(lambda: jm.get_job(j["id"])["status"] != "running")
+    logs = jm.get_job(j["id"])["logs"]
+    assert "MCP 服务退出" in logs and "工作台关闭" not in logs
+
+
+def test_shutdown_right_after_start_still_terminates_job(tmp_path: Path):
+    """子进程尚未登记时就关停，也不能放任它跑完（否则留下无人收尾的进程）。"""
+    root = tmp_path / "ws"
+    (root / "projects" / "P1").mkdir(parents=True)
+    (root / "tools").mkdir(parents=True)
+    (root / "tools" / "studio.py").write_text("import time; time.sleep(5)", encoding="utf-8")
+    jm = api.JobManager(root)
+    j = jm.start_job("plan", project_id="P1")
+    t0 = time.monotonic()
+    jm.shutdown(reason="MCP 服务退出")
+    _wait(lambda: jm.get_job(j["id"])["status"] != "running")
+    g = jm.get_job(j["id"])
+    assert time.monotonic() - t0 < 4, "任务没有被终止，跑完了全程"
+    assert g["status"] != "done" and "MCP 服务退出" in g["logs"]

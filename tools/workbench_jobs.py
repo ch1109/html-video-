@@ -95,6 +95,7 @@ class JobStore:
         self._jobs: dict[str, dict[str, Any]] = {}
         self._procs: dict[str, subprocess.Popen] = {}
         self._cancel_requested: set[str] = set()
+        self._shutdown_reason: str | None = None   # 已关停：之后才登记上的子进程立即终止
         self._seen_mtime: dict[str, float] = {}
         self.owners_dir = self.dir.parent / "owners"
         self.owners_dir.mkdir(parents=True, exist_ok=True)
@@ -326,6 +327,10 @@ class JobStore:
                     self._jobs[job_id]["pid"] = proc.pid
                     self._jobs[job_id]["owner"] = {"token": self.owner_token, "pid": os.getpid()}
                     self._persist(self._jobs[job_id])
+                    late_reason = self._shutdown_reason
+                if late_reason is not None and _kill_process_group(proc, signal.SIGTERM):
+                    # 关停发生在子进程登记之前：shutdown 看不到它，由这里补杀
+                    self.append_log(job_id, f"\n[{late_reason}] 任务被终止。\n")
                 if timeout_sec and timeout_sec > 0:
                     timer = threading.Timer(timeout_sec, _on_timeout)
                     timer.daemon = True
@@ -427,12 +432,14 @@ class JobStore:
         threading.Thread(target=_reaper, daemon=True).start()
         return dict(job)
 
-    def shutdown(self, *, grace_sec: float = 2.0) -> None:
+    def shutdown(self, *, grace_sec: float = 2.0, reason: str = "工作台关闭") -> None:
+        """终止本实例发起的任务；reason 写进日志，说明是谁退出导致任务终止。"""
         with self._lock:
+            self._shutdown_reason = reason
             procs = list(self._procs.items())
         for job_id, proc in procs:
             if _kill_process_group(proc, signal.SIGTERM):
-                self.append_log(job_id, "\n[工作台关闭] 任务被终止。\n")
+                self.append_log(job_id, f"\n[{reason}] 任务被终止。\n")
         deadline = time.monotonic() + grace_sec
         while time.monotonic() < deadline:
             if all(p.poll() is not None for _, p in procs):

@@ -91,7 +91,7 @@ def build_server(ctx: reg.Ctx) -> Server:
             yield {}
         finally:
             if ctx._jobs is not None:  # 服务退出：终止本服务发起的任务并释放存活凭证，避免留下无人收尾的进程
-                ctx._jobs.shutdown()
+                ctx._jobs.shutdown(reason="MCP 服务退出（发起任务的 Agent 会话已结束）")
                 ctx._jobs.store.close()
 
     return Server("avs", version="s10", instructions=INSTRUCTIONS, lifespan=lifespan,

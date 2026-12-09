@@ -2260,8 +2260,8 @@ window.__ready = true;
         self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec)
         return job
 
-    def shutdown(self) -> None:
-        self.store.shutdown()
+    def shutdown(self, *, reason: str = "工作台关闭") -> None:
+        self.store.shutdown(reason=reason)
         for pid in list(self._studio_procs):
             self._stop_studio(pid)
 
