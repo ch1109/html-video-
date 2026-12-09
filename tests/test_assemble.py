@@ -5,8 +5,10 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from tests.media import make_video
-from tools import assemble, media_ingest
+from tools import assemble, emit_timing, media_ingest
 from tools._fingerprint import file_sha256
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -150,7 +152,15 @@ def test_assemble_skips_untouched_scene_cache_on_partial_invalidation(tmp_path):
     assert "改后" in (p / "composition/params/SC02.js").read_text(encoding="utf-8")
 
 
-def test_assemble_scopes_multi_instance_recipes_and_generates_captions_without_lint_errors(tmp_path):
+_CAPTION_TIMING = {"fps": 30, "captions": [{"startFrame": 0, "endFrameExclusive": 60, "text": "穿透合规测试字幕"}]}
+
+
+@pytest.mark.parametrize("timing_js", [
+    "window.TIMING = " + json.dumps(_CAPTION_TIMING, ensure_ascii=False) + ";\n",
+    # emit_timing.py 实际写出的格式：文件头注释 + Object.freeze 包装 + 缩进 JSON
+    emit_timing.HEADER + "window.TIMING = Object.freeze(" + json.dumps(_CAPTION_TIMING, ensure_ascii=False, indent=2) + ");\n",
+], ids=["plain-object", "emit-timing-freeze"])
+def test_assemble_scopes_multi_instance_recipes_and_generates_captions_without_lint_errors(tmp_path, timing_js):
     from tools.compile_tokens import lint as lint_tokens, load_tokens
 
     p = tmp_path / "PROJECT-MULTI"
@@ -166,10 +176,7 @@ def test_assemble_scopes_multi_instance_recipes_and_generates_captions_without_l
         "delivery": {"width": 1080, "height": 1920, "fps": 30},
     }), encoding="utf-8")
     (p / "assets/assets.json").write_text(json.dumps({"assets": []}), encoding="utf-8")
-    (p / "composition/timing.js").write_text(
-        'window.TIMING = {"fps": 30, "captions": [{"startFrame": 0, "endFrameExclusive": 60, "text": "穿透合规测试字幕"}]};\n',
-        encoding="utf-8",
-    )
+    (p / "composition/timing.js").write_text(timing_js, encoding="utf-8")
     (p / "plan/storyboard.json").write_text(json.dumps({
         "fps": 30,
         "scenes": [

@@ -23,6 +23,7 @@ from tools import _cache, _recipe, promote  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
 from tools.compile_tokens import build as build_tokens  # noqa: E402
+from tools.emit_timing import read_timing  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VALID_DISPLAY_MODES = {"talk", "talk-text", "talk-media", "broll", "evidence", "motion"}
@@ -456,15 +457,8 @@ def assemble_project(
     timing_js = comp / "timing.js"
     has_captions = False
     if timing_js.is_file() and sb.get("timingDriver", proj.get("timingDriver", "speech")) == "speech":
-        t_txt = timing_js.read_text(encoding="utf-8", errors="ignore")
-        has_cap_items = False
-        m_t = re.search(r"window\.TIMING\s*=\s*(\{.*\})\s*;?", t_txt, re.DOTALL)
-        if m_t:
-            try:
-                t_obj = json.loads(m_t.group(1))
-                has_cap_items = bool(t_obj.get("captions"))
-            except json.JSONDecodeError:
-                has_cap_items = '"captions"' in t_txt and '"text"' in t_txt
+        t_obj = read_timing(timing_js)
+        has_cap_items = bool(t_obj and t_obj.get("captions"))
         if has_cap_items:
             has_captions = True
             cap_html = comp_sub / "captions.html"
