@@ -528,6 +528,15 @@ def revise_project(
     res = Result(tool="studio.revise")
     sb_path = p / "plan" / "storyboard.json"
     sb = json.loads(sb_path.read_text(encoding="utf-8")) if sb_path.is_file() else {}
+    if change_kind in ("scene_text", "shot_asset"):
+        scene_ids = [sc.get("sceneId") for sc in sb.get("scenes") or [] if isinstance(sc, dict)]
+        if not scene_id:
+            res.add_issue("REVISE_SCENE_REQUIRED", f"{change_kind} 修订须指明 sceneId（现有：{', '.join(map(str, scene_ids)) or '无'}）")
+        elif scene_id not in scene_ids:
+            res.add_issue("SCENE_NOT_FOUND", f"分镜中没有 {scene_id}（现有：{', '.join(map(str, scene_ids)) or '无'}）")
+        if res.issues:
+            res.status = "blocked"
+            return res
     plan = _cache.compute_invalidation(
         change_kind, scene_id=scene_id, shot_id=shot_id, asset_id=asset_id, storyboard=sb
     )

@@ -101,3 +101,19 @@ def test_studio_lifecycle_direct_resume_and_revise_preserves_cache_and_history(t
     assert (p / "exports/v002.mp4").is_file()
     assert file_sha256(v1) == v1_sha  # v001 只读不覆盖
     assert json.loads((p / "project.json").read_text())["exports"][0]["reviewStatus"] == "superseded"
+
+
+def test_revise_rejects_missing_or_unknown_scene_with_structured_issue(tmp_path):
+    """改文案 / 换素材须指明存在的 sceneId：给结构化错误码，不抛 Python 异常，也不改项目状态。"""
+    p = tmp_path / "P"
+    (p / "plan").mkdir(parents=True)
+    (p / "project.json").write_text(json.dumps({"projectId": "P", "status": "awaiting_review"}), encoding="utf-8")
+    _write_two_scene_storyboard(p)
+    for kind in ("scene_text", "shot_asset"):
+        r = studio.revise_project(p, change_kind=kind, reason="缺 sceneId")
+        assert r.final_status() == "blocked"
+        assert r.issues[0]["code"] == "REVISE_SCENE_REQUIRED"
+    r = studio.revise_project(p, change_kind="scene_text", scene_id="SC09", reason="不存在的幕")
+    assert r.final_status() == "blocked" and r.issues[0]["code"] == "SCENE_NOT_FOUND"
+    assert "SC01" in r.issues[0]["message"]
+    assert json.loads((p / "project.json").read_text())["status"] == "awaiting_review"
