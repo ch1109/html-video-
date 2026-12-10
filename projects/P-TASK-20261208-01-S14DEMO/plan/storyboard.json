@@ -1,0 +1,321 @@
+{
+  "fps": 30,
+  "timingDriver": "speech",
+  "audioOffsetFrames": 0,
+  "endHold": {
+    "frames": 72,
+    "reason": "证据链三环扣合后的落版停留"
+  },
+  "memoryDevice": "朱红证据线：扫描线(对不上) → 对齐标尺(合同) → 垂直背光束(实质) → 串起三件证物的红线(留痕) → 一边扣合一边断开(三天vs一个月) → 三环证据链落版",
+  "scenes": [
+    {
+      "sceneId": "SC01",
+      "title": "钩子 · 材料对不上",
+      "intensity": "high",
+      "sfxCues": [
+        {
+          "frame": 129,
+          "sound": "SFX-hit",
+          "gainDb": -11
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S001",
+          "startFrame": 0,
+          "endFrameExclusive": 141,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "slip-in",
+              "frame": 3,
+              "anchor": {
+                "token": 0,
+                "edge": "start",
+                "text": "一"
+              }
+            },
+            {
+              "name": "tax-ghost",
+              "frame": 89,
+              "anchor": {
+                "token": 18,
+                "edge": "start",
+                "text": "税"
+              }
+            },
+            {
+              "name": "mismatch",
+              "frame": 129
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC02",
+      "title": "第一步 · 看合同",
+      "intensity": "medium",
+      "sfxCues": [
+        {
+          "frame": 141,
+          "sound": "SFX-whip",
+          "gainDb": -16
+        },
+        {
+          "frame": 240,
+          "sound": "SFX-reveal",
+          "gainDb": -14
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S002",
+          "startFrame": 141,
+          "endFrameExclusive": 261,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "row-content",
+              "frame": 177,
+              "anchor": {
+                "token": 33,
+                "edge": "start",
+                "text": "服"
+              }
+            },
+            {
+              "name": "row-amount",
+              "frame": 201,
+              "anchor": {
+                "token": 37,
+                "edge": "start",
+                "text": "金"
+              }
+            },
+            {
+              "name": "row-term",
+              "frame": 219,
+              "anchor": {
+                "token": 39,
+                "edge": "start",
+                "text": "期"
+              }
+            },
+            {
+              "name": "sheets-merge",
+              "frame": 239,
+              "anchor": {
+                "token": 43,
+                "edge": "start",
+                "text": "发"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC03",
+      "title": "第二步 · 看实质",
+      "intensity": "medium",
+      "sfxCues": [
+        {
+          "frame": 262,
+          "sound": "SFX-whip",
+          "gainDb": -16
+        },
+        {
+          "frame": 366,
+          "sound": "SFX-hit",
+          "gainDb": -12
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S003",
+          "startFrame": 261,
+          "endFrameExclusive": 380,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "backlight-real",
+              "frame": 296,
+              "anchor": {
+                "token": 53,
+                "edge": "start",
+                "text": "对"
+              }
+            },
+            {
+              "name": "backlight-hollow",
+              "frame": 352,
+              "anchor": {
+                "token": 64,
+                "edge": "start",
+                "text": "只"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC04",
+      "title": "第三步 · 看留痕",
+      "intensity": "medium",
+      "sfxCues": [
+        {
+          "frame": 418,
+          "sound": "SFX-draw",
+          "gainDb": -14
+        },
+        {
+          "frame": 483,
+          "sound": "SFX-hit",
+          "gainDb": -12
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S004",
+          "startFrame": 380,
+          "endFrameExclusive": 510,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "exhibit-mail",
+              "frame": 418,
+              "anchor": {
+                "token": 75,
+                "edge": "start",
+                "text": "邮"
+              }
+            },
+            {
+              "name": "exhibit-deliverable",
+              "frame": 436,
+              "anchor": {
+                "token": 77,
+                "edge": "start",
+                "text": "交"
+              }
+            },
+            {
+              "name": "exhibit-acceptance",
+              "frame": 456,
+              "anchor": {
+                "token": 80,
+                "edge": "start",
+                "text": "验"
+              }
+            },
+            {
+              "name": "thread-taut",
+              "frame": 481,
+              "anchor": {
+                "token": 84,
+                "edge": "start",
+                "text": "一"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC05",
+      "title": "同一笔钱 · 三天 vs 一个月",
+      "intensity": "high",
+      "sfxCues": [
+        {
+          "frame": 582,
+          "sound": "SFX-hit",
+          "gainDb": -9
+        },
+        {
+          "frame": 625,
+          "sound": "SFX-hit",
+          "gainDb": -8
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S005",
+          "startFrame": 510,
+          "endFrameExclusive": 645,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "twin-slips",
+              "frame": 511,
+              "anchor": {
+                "token": 90,
+                "edge": "start",
+                "text": "同"
+              }
+            },
+            {
+              "name": "paid-stamp",
+              "frame": 582,
+              "anchor": {
+                "token": 102,
+                "edge": "start",
+                "text": "付"
+              }
+            },
+            {
+              "name": "stuck-gate",
+              "frame": 623,
+              "anchor": {
+                "token": 110,
+                "edge": "start",
+                "text": "卡"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "SC06",
+      "title": "收束 · 证据链",
+      "intensity": "high",
+      "sfxCues": [
+        {
+          "frame": 693,
+          "sound": "SFX-hit",
+          "gainDb": -9
+        }
+      ],
+      "shots": [
+        {
+          "shotId": "S006",
+          "startFrame": 645,
+          "endFrameExclusive": 780,
+          "displayMode": "motion",
+          "cues": [
+            {
+              "name": "tax-fade",
+              "frame": 666,
+              "anchor": {
+                "token": 119,
+                "edge": "start",
+                "text": "税"
+              }
+            },
+            {
+              "name": "chain-lock",
+              "frame": 689,
+              "anchor": {
+                "token": 123,
+                "edge": "start",
+                "text": "证"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -56,6 +56,24 @@
   - 所有本地字体（`document.fonts.ready`）与图片（`img.decode()`）加载完毕后设置 `window.__ready = true`；
   - 支持 `?export=1` 查询参数自动隐藏播放器控制栏，供逐帧截图导出工具（`tools/export_html_video.mjs`）合成 MP4。
 - **完整播放器 UI**：正常浏览器打开时提供播放/暂停、重播、进度条拖动、时间码显示、字幕开关与控制栏隐藏功能。
+- **可调块（S14，用户可在工作台直接微调）**：把用户最可能想「早一点 / 晚一点 / 换个字」的时间点和文字集中声明成两个 JSON 块，时间轴代码只引用它们，不再写死数字：
+  ```js
+  /* AVS:CUES */
+  const CUES = {
+    "daysR_in": {"t": 20.15, "label": "右侧数字出现", "scene": "SC05"}
+  };
+  /* /AVS:CUES */
+  /* AVS:TEXT */
+  const TEXT = {
+    "noteR": {"v": "≈ 一个月 · 卡住", "label": "右侧注释", "maxLen": 16}
+  };
+  /* /AVS:TEXT */
+  tl.fromTo("#daysR", {opacity: 0}, {opacity: 1}, CUES.daysR_in.t);
+  ```
+  - 每条写中文 `label`（用户在工作台看到的就是它）和所属 `scene`（时间点只能在该幕范围内拖动；需要跨幕时给 `min`/`max`）。
+  - 选哪些：每幕的关键出字、数字、印章、转场起点，以及与旁白词对齐的落点；一个时间点同时驱动多处时，让它们都引用同一个 cue（例如数字淡入和计数起跳）。
+  - 文字用 `TEXT.xxx.v` 在初始化时写进 DOM（`textContent`），不要只写在 HTML 里。
+  - 块内必须是合法 JSON；工作台只改 `t`、`v`，块外逐字节不变（`tools/director_cues.py`）。
 
 ---
 

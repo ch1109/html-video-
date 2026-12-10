@@ -1,0 +1,39 @@
+{
+  "projectId": "P-TASK-20261208-01-S14DEMO",
+  "title": "跨境付汇证据链 · S14 精修演示（克隆）",
+  "status": "planned",
+  "createdAt": "2026-12-10T10:35:53",
+  "engine": "html-director",
+  "audio": {
+    "voice": "inputs/voice-tts.wav",
+    "mix": "composition/assets/mix.wav",
+    "kind": "tts-preview",
+    "formal": false
+  },
+  "timingDriver": "speech",
+  "directMode": false,
+  "delivery": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "audio": "required",
+    "format": "mp4"
+  },
+  "permissions": {
+    "network": false,
+    "publicAssetSearch": false,
+    "externalUpload": false,
+    "paidGeneration": false
+  },
+  "budget": {
+    "currency": "CNY",
+    "maxExternalSpend": 0.0,
+    "maxRetryPerTransientFailure": 1
+  },
+  "exports": [],
+  "styleRef": "STYLE-002@1.0.0",
+  "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
+  "notes": "S11-T3 第一条真实任务（Claude 自拟脚本，非用户下发）。v002 已交付待用户验收；占位配音，正式发布前需换真人配音并重新对齐。过程与卡点见 specs/S11-agent-workbench/evidence/t3-first-task.md",
+  "updatedAt": "2026-12-10T10:35:53",
+  "clonedFrom": "P-TASK-20261208-01"
+}

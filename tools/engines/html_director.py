@@ -244,4 +244,7 @@ SPEC = EngineSpec(
     # 导演 HTML 引用 composition/ 下的 tokens.css、字体、GSAP 与配音混音（旧工程放 assets/，克隆本就复制）
     clone_sources=("output_video.html", "STYLE_PACK.md", "tokens.css", "composition"),
     fingerprint_matches=director_fingerprint_matches,
+    agent_brief=("导演直写：只改 output_video.html（与 STYLE_PACK.md / tokens.css / composition/ 资产）。"
+                 "把用户可能要微调的时间点和文字声明成 AVS:CUES / AVS:TEXT 可调块（system/standards/director-craft.md §五），"
+                 "用户会在工作台直接拖动它们；改动用 tools/director_cues.py 读写，块外字节不变。"),
 )
