@@ -17,13 +17,42 @@ from tools import project_meta, project_timeline
 _EVIDENCE = re.compile(r"证据|数字|对比|卷宗|账|evidence|dossier|number|balance|compar", re.I)
 
 
+_STYLE_NAME_RE = re.compile(r"《([^》]+)》|「([^」]+)」|·\s*([^（(\n·]+)")
+
+
+def style_display_name(design_md: str) -> str:
+    """design.md 第一行标题里的中文名：《暗房审片台 · Obsidian Lightbox》→「暗房审片台」。取不到返回空串。"""
+    first = next((ln for ln in design_md.splitlines() if ln.startswith("#")), "")
+    m = _STYLE_NAME_RE.search(first)
+    if not m:
+        return ""
+    name = next(g for g in m.groups() if g).strip()
+    return re.split(r"\s*[·（(—]\s*", name)[0].strip() or name
+
+
+def style_names(root: Path) -> dict[str, str]:
+    """风格中文名 → 风格 ID（取各版本 design.md 标题；同名取编号小的）。"""
+    out: dict[str, str] = {}
+    for dm in sorted(Path(root).glob("styles/STYLE-*/*/*/design.md")):
+        name = style_display_name(dm.read_text(encoding="utf-8", errors="replace")[:400])
+        sid = dm.parts[-4]
+        if len(name) >= 3 and name not in out:
+            out[name] = sid
+    return out
+
+
 def _style_of(cfg: dict[str, Any], proj: Path) -> str:
+    """项目用的风格 ID：styleRef → STYLE_PACK.md 里的编号 → STYLE_PACK.md 开头出现的风格中文名。"""
     ref = str(cfg.get("styleRef") or "")
     if not ref:
         pack = proj / "STYLE_PACK.md"
         if pack.is_file():
-            m = re.search(r"STYLE-\d{3}", pack.read_text(encoding="utf-8", errors="replace")[:2000])
-            ref = m.group(0) if m else ""
+            head = pack.read_text(encoding="utf-8", errors="replace")[:2000]
+            m = re.search(r"STYLE-\d{3}", head)
+            if m:
+                ref = m.group(0)
+            else:
+                ref = next((sid for name, sid in style_names(proj.parent.parent).items() if name in head), "")
     m = re.match(r"(STYLE-\d{3})", ref)
     return m.group(1) if m else ""
 

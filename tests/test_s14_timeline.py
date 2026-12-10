@@ -180,3 +180,18 @@ def test_style_display_name():
     assert api.style_display_name("# STYLE-001「冷灰钴蓝·图谱解说」— 候选 0.1.0") == "冷灰钴蓝"
     assert api.style_display_name("# STYLE-003@1.0.0 · 精密光学实验室（Chrono Optics Lab）") == "精密光学实验室"
     assert api.style_display_name("no heading") == ""
+
+
+def test_style_of_falls_back_to_style_name(tmp_path: Path):
+    """没有 styleRef、风格包里也没写编号时，按风格中文名认出用的是哪个风格（「参考它的风格」要用）。"""
+    from tools import style_showcase as ss
+    d = tmp_path / "styles" / "STYLE-002" / "versions" / "1.0.0"
+    d.mkdir(parents=True)
+    (d / "design.md").write_text("# STYLE-002《暗房审片台 · Obsidian Lightbox》设计规范\n", encoding="utf-8")
+    proj = tmp_path / "projects" / "P-M3"
+    proj.mkdir(parents=True)
+    (proj / "STYLE_PACK.md").write_text("# STYLE_PACK — M3《暗房审片台：离岸穿透》原创短片风格规范\n", encoding="utf-8")
+    assert ss._style_of({}, proj) == "STYLE-002"
+    assert ss._style_of({"styleRef": "STYLE-003@1.0.0"}, proj) == "STYLE-003"
+    (proj / "STYLE_PACK.md").write_text("# 无关风格\n", encoding="utf-8")
+    assert ss._style_of({}, proj) == ""

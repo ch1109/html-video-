@@ -569,7 +569,7 @@ export async function renderProjectsView(container, ctx) {
                     <div class="more-menu-list">
                       ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" data-open-review="${escapeHtml(p.projectId)}">审片与对照</button>` : ""}
                       ${primaryAction(p).act !== "sb" ? `<button type="button" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>` : ""}
-                      ${isBench(p) && p.styleRef ? `<button type="button" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
+                      ${isBench(p) && (p.styleRef || p.styleId) ? `<button type="button" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
                       ${primaryAction(p).act !== "clone" ? `<button type="button" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>` : ""}
                       <button type="button" data-meta-pid="${escapeHtml(p.projectId)}">改名与标签</button>
                       <button type="button" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
@@ -628,7 +628,11 @@ export async function renderProjectsView(container, ctx) {
       });
     });
     container.querySelectorAll("[data-ref-style]").forEach((btn) => {
-      btn.addEventListener("click", () => ctx.navigate("assets"));
+      btn.addEventListener("click", () => {
+        const proj = allProjects.find((x) => x.projectId === btn.dataset.refStyle);
+        ctx.state.styleIntent = { ref: proj?.styleRef || null, id: proj?.styleId || null };
+        ctx.navigate("assets");
+      });
     });
 
     const searchInput = container.querySelector("#proj-search");

@@ -437,6 +437,7 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
             "engine": cfg.get("engine") or "hyperframes",
             "timingDriver": cfg.get("timingDriver") or "speech",
             "styleRef": cfg.get("styleRef"),
+            "styleId": style_showcase._style_of(cfg, d) or None,  # 没有 styleRef 时从 STYLE_PACK.md 推断，供「参考它的风格」
             "delivery": cfg.get("delivery") or {"width": 1080, "height": 1920, "fps": 30},
             "createdAt": cfg.get("createdAt") or "",
             "updatedAt": cfg.get("updatedAt") or cfg.get("createdAt") or "",
@@ -1104,17 +1105,7 @@ def style_showcases(root: Path) -> dict[str, Any]:
     return out
 
 
-_STYLE_NAME_RE = re.compile(r"《([^》]+)》|「([^」]+)」|·\s*([^（(\n·]+)")
-
-
-def style_display_name(design_md: str) -> str:
-    """design.md 第一行标题里的中文名：《暗房审片台 · Obsidian Lightbox》→「暗房审片台」。取不到返回空串。"""
-    first = next((ln for ln in design_md.splitlines() if ln.startswith("#")), "")
-    m = _STYLE_NAME_RE.search(first)
-    if not m:
-        return ""
-    name = next(g for g in m.groups() if g).strip()
-    return re.split(r"\s*[·（(—]\s*", name)[0].strip() or name
+style_display_name = style_showcase.style_display_name  # S14：实现移到 style_showcase，这里保留旧名
 
 
 def list_styles(root: Path) -> list[dict[str, Any]]:

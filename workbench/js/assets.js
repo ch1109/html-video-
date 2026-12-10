@@ -349,7 +349,7 @@ export async function renderAssetsView(container, ctx) {
           const cur = vers.find((v) => v.ref === styleSel[sid]) || main;
           const sc = showcases[sid];
           return `
-            <article class="panel style-card">
+            <article class="panel style-card" id="style-card-${escapeHtml(sid)}" tabindex="-1">
               <div class="style-hero">
                 ${sc ? `
                   <video class="style-hero-video" data-style-video="${escapeHtml(sid)}" src="${escapeHtml(sc.videoUrl)}" muted playsinline preload="metadata" controls aria-label="${escapeHtml(sc.title)}"></video>
@@ -735,5 +735,15 @@ export async function renderAssetsView(container, ctx) {
     }
   }
 
+  // 从首页标杆卡「参考它的风格」进来：定位到该风格那一版，并滚到它的卡片
+  const styleIntent = ctx.state.styleIntent;
+  ctx.state.styleIntent = null;
+  const intentSid = styleIntent?.id || String(styleIntent?.ref || "").split("@")[0];
+  if (styleIntent?.ref && styles.some((x) => x.ref === styleIntent.ref)) styleSel[intentSid] = styleIntent.ref;
   draw();
+  if (intentSid) {
+    const card = container.querySelector(`#style-card-${CSS.escape(intentSid)}`);
+    card?.scrollIntoView({ block: "start" });
+    card?.focus({ preventScroll: true });
+  }
 }

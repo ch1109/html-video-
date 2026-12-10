@@ -133,9 +133,15 @@ async function ensureActiveProject() {
   const res = await api.listProjects();
   state.projectsCache = res.projects || [];
   if (!state.activeProjectId || !state.projectsCache.some((p) => p.projectId === state.activeProjectId)) {
+    // 默认选「我的作品」里最该处理的：待你确认的修订 → 最近活跃的进行中项目 → 有成片的；标杆、测试、已归档的不默认选中
+    const bench = (p) => Boolean(p.archived) || (p.tags || []).some((t) => /标杆|测试|样例/.test(t));
+    const ts = (p) => Date.parse(p.updatedAt || p.createdAt || "") || Number(p.mtime || 0) * 1000;
+    const mine = state.projectsCache.filter((p) => !bench(p)).sort((a, b) => ts(b) - ts(a));
     const preferred =
-      state.projectsCache.find((p) => p.projectId === "PROJECT-CRS-16X9-DIRECTOR") ||
-      state.projectsCache.find((p) => p.exportCount > 0) ||
+      mine.find((p) => p.fixedFeedbackCount > 0) ||
+      mine.find((p) => p.status !== "approved") ||
+      mine.find((p) => p.exportCount > 0) ||
+      mine[0] ||
       state.projectsCache[0];
     if (preferred) selectProject(preferred.projectId);
   } else {
