@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import html as html_lib
 import json
 import os
@@ -1205,6 +1206,47 @@ def _expand_query_terms(query: str) -> list[str]:
 
 
 MEDIA_SLOTS = ("mediaSrc", "mediaAsset")
+STILL_EXTS = {".mov", ".mp4", ".webm", ".m4v", ".mkv"}
+
+
+def media_still_api(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """S14-T3.5：从项目里的一段视频取一帧 PNG（保留透明通道），给去背景 / 放大的前后对照看。
+
+    只读源文件；结果缓存在 previews/stills/，同一文件同一时刻不重复取。
+    """
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"项目不存在：{pid}", 404)
+    rel = str((payload or {}).get("path") or "").strip()
+    src = (proj_dir / rel).resolve()
+    try:
+        src.relative_to(proj_dir.resolve())
+    except ValueError as exc:
+        raise WorkbenchError("PATH_OUTSIDE_PROJECT", "只能取项目目录里的视频", 400) from exc
+    if not src.is_file() or src.suffix.lower() not in STILL_EXTS:
+        raise WorkbenchError("FILE_NOT_FOUND", f"项目里没有这段视频：{rel}", 404)
+    try:
+        t = max(0.0, float((payload or {}).get("t", 0) or 0))
+    except (TypeError, ValueError) as exc:
+        raise WorkbenchError("INVALID_PARAM", "t 须为秒数", 400) from exc
+    if t == 0:
+        t = (_probe_duration(src) or 0) / 2
+    st = src.stat()
+    key = hashlib.sha1(f"{rel}|{st.st_size}|{st.st_mtime_ns}|{t:.2f}".encode()).hexdigest()[:16]
+    out = proj_dir / "previews" / "stills" / f"{key}.png"
+    if not out.is_file():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".tmp.png")
+        proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{t:.3f}", "-i", str(src), "-frames:v", "1",
+                               "-vf", "scale='min(720,iw)':-2", "-pix_fmt", "rgba", str(tmp)],
+                              capture_output=True, text=True, timeout=60, check=False)
+        if proc.returncode != 0 or not tmp.is_file():
+            tmp.unlink(missing_ok=True)
+            raise WorkbenchError("FRAME_GRAB_FAILED", f"取帧失败：{proc.stderr.strip()[-200:]}", 500)
+        os.replace(tmp, out)
+    out_rel = _rel_posix(proj_dir, out)
+    return {"path": out_rel, "url": f"/files/projects/{pid}/{out_rel}", "timeSec": round(t, 2)}
 
 
 def use_media_api(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -2636,6 +2678,11 @@ def save_cues_api(root: Path, project_id: str, body: Any) -> dict[str, Any]:
             res = director_cues.write(proj_dir, cues, text, note=note, base_version=base, author="workbench")
         except director_cues.CueError as exc:
             raise _cue_error(exc) from exc
+    if res.get("changed") and cfg.get("status") != "revising":
+        # 工程已改、成片还是旧版：走状态机旁路进入 revising（记录改了什么），出新版本后再回到审片
+        what = "、".join(str(d.get("label") or d.get("key")) for d in res.get("diff") or [])[:200]
+        st = project_state.advance(proj_dir, "revising", f"工作台精修：{what or '可调块'}（基于 {base or '无导出'}）")
+        res["status"] = "revising" if st.status not in ("blocked", "fail") else cfg.get("status")
     res["binding"] = project_timeline.build(root, pid)["binding"]
     return res
 

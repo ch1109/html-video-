@@ -113,6 +113,49 @@ function setupSandbox() {
     statusHistory: [{ status: "awaiting_review", at: "2026-12-07T00:00:00" }],
   }, null, 2));
 
+  // S14-J9：最小导演直写工程，带 AVS:CUES / AVS:TEXT 可调块与一个已导出版本
+  const j9 = path.join(root, "projects/PROJECT-E2E-J9");
+  for (const sub of ["plan", "exports", "review"]) fs.mkdirSync(path.join(j9, sub), { recursive: true });
+  fs.writeFileSync(path.join(j9, "output_video.html"), `<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:360px;height:640px;background:#111;color:#eee;font:40px sans-serif}#n{position:absolute;top:280px;left:150px;opacity:0}</style>
+</head><body><div id="n">30</div><script>
+  /* AVS:CUES */
+  const CUES = {
+    "num_in": {"t": 2.5, "label": "数字出现", "scene": "SC02"}
+  };
+  /* /AVS:CUES */
+  /* AVS:TEXT */
+  const TEXT = {
+    "num": {"v": "30", "label": "数字", "scene": "SC02", "maxLen": 4}
+  };
+  /* /AVS:TEXT */
+  window.seekTo = function (sec) {
+    const n = document.getElementById("n");
+    n.textContent = TEXT.num.v;
+    n.style.opacity = sec >= CUES.num_in.t ? 1 : 0;
+  };
+  window.seekTo(0); window.__ready = true;
+</script></body></html>
+`);
+  fs.writeFileSync(path.join(j9, "plan/storyboard.json"), JSON.stringify({
+    fps: 30,
+    scenes: [
+      { sceneId: "SC01", title: "铺垫", shots: [{ shotId: "S001", startFrame: 0, endFrameExclusive: 60 }] },
+      { sceneId: "SC02", title: "数字", shots: [{ shotId: "S002", startFrame: 60, endFrameExclusive: 120 }] },
+    ],
+  }, null, 2));
+  const j9v1 = path.join(j9, "exports/v001.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=#111111:s=360x640:d=4:r=30",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", j9v1]);
+  fs.writeFileSync(path.join(j9, "project.json"), JSON.stringify({
+    projectId: "PROJECT-E2E-J9", title: "E2E 单镜头精修", status: "awaiting_review", engine: "html-director",
+    timingDriver: "visual", delivery: { width: 360, height: 640, fps: 30, audio: "none" },
+    exports: [{ version: "v001", path: "exports/v001.mp4", sha256: sha256File(j9v1),
+      // 真实工程指纹：页头才能判断「正在编辑 v001 对应的工程」→ 改动后「出新版本」
+      compositionFingerprint: execFileSync(PY, ["-c", "import sys; from pathlib import Path; from tools._fingerprint import director_fingerprint; print(director_fingerprint(Path(sys.argv[1])))", j9], { cwd: REPO_ROOT }).toString().trim() }],
+    statusHistory: [{ status: "awaiting_review", at: "2026-12-10T00:00:00" }],
+  }, null, 2));
+
   return { tmp, root, revProj };
 }
 
@@ -559,6 +602,26 @@ async function run() {
       });
       await page.screenshot({ path: path.join(screenshotDir, "w4-studio-ledger.png"), fullPage: false });
     }
+
+    // 9. S14-J9 单镜头精修：点镜头 → 改 cue（+0.1 秒）→ 舞台带覆盖值重载 → 保存只改这个数 → 项目进入修订
+    const j9Html = path.join(sbx.root, "projects/PROJECT-E2E-J9/output_video.html");
+    const j9Before = fs.readFileSync(j9Html, "utf-8");
+    await page.goto(`${url}/#storyboard/PROJECT-E2E-J9`, { waitUntil: "networkidle0" });
+    await page.waitForSelector('#sd-script-list [data-shot="1"]', { timeout: 20000 });
+    await page.waitForFunction(() => (document.querySelector("#sd-bind")?.innerText || "").includes("正在编辑 v001"));
+    await page.click('#sd-script-list [data-shot="1"]');
+    await page.waitForSelector('[data-cue-nudge="num_in"][data-d="0.1"]:not([disabled])');
+    await page.click('[data-cue-nudge="num_in"][data-d="0.1"]');
+    await page.waitForFunction(() => document.querySelector('[data-cue-input="num_in"]')?.value === "2.60");
+    await page.waitForFunction(() => /num_in/.test(decodeURIComponent(document.querySelector("#sd-stage iframe")?.src || "")));
+    await page.waitForSelector("#sd-save:not([disabled])");
+    await page.click("#sd-save");
+    await page.waitForFunction(() => document.body.innerText.includes("已写回工程"));
+    const j9After = fs.readFileSync(j9Html, "utf-8");
+    assert.equal(j9After, j9Before.replace('"t": 2.5,', '"t": 2.6,'), "保存只应改动 num_in 的时间，其余字节不变");
+    const j9Proj = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-J9/project.json"), "utf-8"));
+    assert.equal(j9Proj.status, "revising", "改 cue 后项目应进入修订");
+    await page.waitForSelector("#sd-render");
 
     assert.deepEqual(pageErrors, [], `页面 JS 错误: ${pageErrors.join("; ")}`);
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);

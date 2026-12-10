@@ -207,6 +207,11 @@ def h_cues_get(ctx, a):
     return api.get_cues_api(ctx.root, pid)
 
 
+def h_media_still(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.media_still_api(ctx.root, pid, {k: a[k] for k in ("path", "t") if k in a})
+
+
 def h_media_use(ctx, a):
     pid, _ = _project(ctx, a)
     return api.use_media_api(ctx.root, pid, {k: a[k] for k in ("assetId", "sceneId") if k in a})
@@ -640,6 +645,10 @@ def _build() -> dict[str, Op]:
            rest=(("GET", PP + "/version-diff"),), cli="version_diff.py"),
         Op("project.cues_get", "导演直写工程的可调块：时间点（AVS:CUES）与文字（AVS:TEXT）的当前值和允许范围",
            P_ONLY, "read", h_cues_get, rest=(("GET", PP + "/cues"),), cli="director_cues.py"),
+        Op("project.media_still", "从项目里的一段视频取一帧 PNG（保留透明通道，缓存在 previews/stills/）；t 省略取中点。"
+           "用来看去背景后的 ProRes 透明母版",
+           _obj({"projectId": S_PID, "path": S_STR, "t": {"type": "number", "minimum": 0}}, ("projectId", "path")),
+           "project", h_media_still, rest=(("POST", PP + "/media-still"),)),
         Op("project.media_use", "把素材库里的一项（图片或视频，须 commercial-ok）导入项目并登记 assets.json；"
            "给 sceneId 且该幕配方有素材位（mediaSrc / mediaAsset）时只改这一幕的素材位，否则只导入",
            _obj({"projectId": S_PID, "assetId": S_STR, "sceneId": S_STR}, ("projectId", "assetId")),

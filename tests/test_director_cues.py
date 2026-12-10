@@ -116,3 +116,21 @@ def test_apply_keeps_author_formatting():
                        ('    "x": {"v": "旧\\"字", "label": "X"}', '    "x": {"v": "新\\u003c字", "label": "X"}')]
     assert dc.parse(new)["text"]["x"]["v"] == "新<字"
     assert len(diff) == 2
+
+
+def test_save_api_moves_project_to_revising(tmp_path: Path):
+    """T2.5：工作台保存有实际变化时项目进入 revising 并记原因；没变化不动状态。"""
+    from tools import workbench_api as api
+    root = tmp_path
+    p = _proj(tmp_path)
+    (root / "projects").mkdir()
+    p = p.rename(root / "projects" / "P")
+    (p / "project.json").write_text(json.dumps({"projectId": "P", "status": "awaiting_review", "engine": "html-director",
+                                                "statusHistory": []}), encoding="utf-8")
+    same = api.save_cues_api(root, "P", {"cues": {"rightIn": 20.15}})
+    assert not same["changed"]
+    assert json.loads((p / "project.json").read_text(encoding="utf-8"))["status"] == "awaiting_review"
+    out = api.save_cues_api(root, "P", {"cues": {"rightIn": 20.45}})
+    cfg = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    assert out["changed"] and out["status"] == "revising" and cfg["status"] == "revising"
+    assert "右侧数字出现" in json.dumps(cfg.get("statusHistory") or cfg, ensure_ascii=False)

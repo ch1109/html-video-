@@ -127,3 +127,23 @@ def test_media_use_imports_and_binds_only_that_scene(root: Path):
         with pytest.raises(api.WorkbenchError) as e:
             api.use_media_api(root, "P-HF", {"assetId": aid})
         assert e.value.code == code
+
+
+def test_media_still_keeps_alpha_and_stays_in_project(root: Path):
+    """T3.5：视频结果取一帧 PNG（保留透明通道、缓存复用）；项目外的路径拒绝。"""
+    p = _recipe_project(root, "P-ST", "hyperframes", "SCN-x@0.1.0")
+    (p / "assets").mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "lavfi", "-i", "color=c=red@0.5:s=64x64:d=1,format=yuva444p10le",
+                    "-c:v", "prores_ks", "-profile:v", "4444", str(p / "assets" / "a.mov")], check=True)
+    out = api.media_still_api(root, "P-ST", {"path": "assets/a.mov"})
+    png = p / out["path"]
+    assert png.is_file() and out["timeSec"] == pytest.approx(0.5, abs=0.1)
+    fmt = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=pix_fmt", "-of", "csv=p=0", str(png)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    assert fmt == "rgba"
+    mtime = png.stat().st_mtime_ns
+    assert api.media_still_api(root, "P-ST", {"path": "assets/a.mov"})["path"] == out["path"] and png.stat().st_mtime_ns == mtime
+    for bad, code in (("../../x.mov", "PATH_OUTSIDE_PROJECT"), ("assets/none.mov", "FILE_NOT_FOUND")):
+        with pytest.raises(api.WorkbenchError) as e:
+            api.media_still_api(root, "P-ST", {"path": bad})
+        assert e.value.code == code

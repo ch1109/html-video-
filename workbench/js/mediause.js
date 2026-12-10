@@ -131,16 +131,26 @@ async function openModal(ctx, asset, recipes, toolId) {
       if (j.status !== "done") throw new Error(`${tool.label}没成功（${j.status}），在任务控制台看日志`);
       const out = (String(j.logs || "").match(/"artifacts":\s*\[\s*"([^"]+)"/) || [])[1];
       if (!out) throw new Error("没找到处理结果，在任务控制台看日志");
+      const vid = /\.(mov|mp4|webm|m4v)$/i.test(out);
+      let beforeHtml = mediaHtml(imp.url, asset.type, "处理前");
+      let afterHtml = mediaHtml(`/files/projects/${pid}/${out}`, "image", "处理后");
+      let caption = "";
+      if (vid) {
+        // 视频结果（去背景是 ProRes 透明母版，浏览器放不了）：取同一时刻两帧对照
+        status.textContent = "正在取同一时刻的对照帧…";
+        const a = await api.mediaStill(pid, { path: out });
+        const b = await api.mediaStill(pid, { path: imp.path, t: a.timeSec });
+        beforeHtml = `<img src="${escapeHtml(b.url)}" alt="处理前 ${a.timeSec} 秒">`;
+        afterHtml = `<img src="${escapeHtml(a.url)}" alt="处理后 ${a.timeSec} 秒">`;
+        caption = `同一时刻 ${a.timeSec} 秒的两帧；棋盘格是透明区域`;
+      }
       status.textContent = "";
-      const after = `/files/projects/${pid}/${out}`;
-      const vid = /\.(mov|mp4|webm)$/i.test(out);
       document.getElementById("mu-compare").innerHTML = `
         <div class="mu-pair">
-          <figure><figcaption>处理前</figcaption>${mediaHtml(imp.url, asset.type, "处理前")}</figure>
-          <figure class="mu-after"><figcaption>${escapeHtml(tool.label)}后</figcaption>${vid && /\.mov$/i.test(out)
-            ? `<div class="mu-nopreview">ProRes 透明母版浏览器不能直接播放：<span class="mono">${escapeHtml(out)}</span></div>`
-            : mediaHtml(after, vid ? "video" : "image", "处理后")}</figure>
+          <figure><figcaption>处理前</figcaption>${beforeHtml}</figure>
+          <figure class="mu-after"><figcaption>${escapeHtml(tool.label)}后</figcaption>${afterHtml}</figure>
         </div>
+        ${caption ? `<p class="rc-note">${escapeHtml(caption)}</p>` : ""}
         <p class="rc-note">结果已存为项目素材（<span class="mono">${escapeHtml(out)}</span>，授权沿用源素材 ${escapeHtml(asset.license)}）。</p>
         ${sceneSel.value ? `<div class="rc-try-actions"><button class="btn btn-sm btn-primary" id="mu-place">放到 ${escapeHtml(sceneSel.value)}</button></div>` : ""}`;
       document.getElementById("mu-place")?.addEventListener("click", async (e) => {
