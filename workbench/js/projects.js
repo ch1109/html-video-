@@ -19,11 +19,30 @@ function statusLabel(st) {
   return map[st] || [st || "未知", ""];
 }
 
-function fmtUsd(val) {
+/** S14-T4.3：没有任何一轮记到费用时显示「未采集」，不把「不知道」写成 $0.00。 */
+function fmtUsd(val, knownCount = 1) {
+  if (!knownCount) return "未采集";
   if (val === "unknown" || val === null || val === undefined || Number.isNaN(Number(val))) {
-    return val === "unknown" ? "unknown" : "—";
+    return val === "unknown" ? "未知" : "—";
   }
   return `$${Number(val).toFixed(2)}`;
+}
+
+/** S14-T4.2：标杆与测试——打了标杆 / 测试标签的、或已归档的阶段样片；其余是「我的作品」。 */
+function isBench(p) {
+  const tags = Array.isArray(p.tags) ? p.tags : [];
+  return Boolean(p.archived) || tags.some((t) => /标杆|测试|样例/.test(t));
+}
+
+/** 卡片只给一个按状态决定的主按钮。 */
+function primaryAction(p) {
+  const v = p.latestExport?.version;
+  if (p.fixedFeedbackCount) return { label: `确认 ${p.fixedFeedbackCount} 处修订`, act: "inbox" };
+  if (isBench(p)) return { label: "用它开始新片", act: "clone" };
+  if (!p.exportCount) return { label: p.hasStoryboard ? "继续分镜" : "写分镜", act: "sb" };
+  if (p.status === "approved") return { label: `看成片 ${v || ""}`.trim(), act: "review" };
+  if (p.openFeedbackCount) return { label: `${p.openFeedbackCount} 条批注待 Agent 改`, act: "review" };
+  return { label: `审看 ${v || "成片"}`, act: "review" };
 }
 
 function fmtSec(sec) {
@@ -51,7 +70,8 @@ export async function renderProjectsView(container, ctx) {
   const benchmark = bmRes || { summary: {}, projects: [] };
   let inbox = inboxRes || { total: 0, projects: [] };
 
-  let viewMode = "gallery"; // gallery | benchmark | ledger
+  let viewMode = "gallery"; // gallery | analytics
+  let shelf = "mine"; // mine 我的作品 | bench 标杆与测试
   let searchKw = "";
   let engineFilter = "all";
   let statusFilter = "active"; // active(排除已批准和已归档) | approved(未归档) | archived | all
@@ -154,7 +174,7 @@ export async function renderProjectsView(container, ctx) {
         </div>
         <div class="kpi-item ledger-kpi">
           <div class="kpi-label">Agent 累计花费与耗时</div>
-          <div class="kpi-num mono">${fmtUsd(s.totalCostUsd ?? 0)}</div>
+          <div class="kpi-num mono">${fmtUsd(s.totalCostUsd ?? 0, (s.totalRevisions ?? 0) - (s.unknownCostRevisions ?? 0))}</div>
           <div class="kpi-foot">累计耗时 ${fmtSec(s.totalWallSec ?? 0)}${s.unknownCostRevisions ? ` · ${s.unknownCostRevisions} 轮未知费用` : ""}</div>
         </div>
         <div class="kpi-item ledger-kpi">
@@ -204,7 +224,7 @@ export async function renderProjectsView(container, ctx) {
                     </td>
                     <td class="mono">${r.exportCount ?? 0} 版 / ${r.deliverableCount ?? 0} 交付</td>
                     <td class="mono">${r.revisionCount ?? 0} 轮${r.wallSec ? ` (${fmtSec(r.wallSec)})` : ""}</td>
-                    <td class="mono">${fmtUsd(r.costUsd ?? 0)}${r.unknownCostRevisions ? ` <span style="color:var(--ink-muted);font-size:11px">(+${r.unknownCostRevisions}未知)</span>` : ""}</td>
+                    <td class="mono">${fmtUsd(r.costUsd ?? 0, (r.revisionCount ?? 0) - (r.unknownCostRevisions ?? 0))}${r.unknownCostRevisions ? ` <span style="color:var(--ink-muted);font-size:11px">(+${r.unknownCostRevisions}未知)</span>` : ""}</td>
                     <td class="mono">
                       ${r.openFeedbackCount ? `<span style="color:var(--status-warn);font-weight:600">${r.openFeedbackCount} 待改</span>` : `0 待改`}
                       · ${r.fixedFeedbackCount ? `<span style="color:var(--accent-crimson);font-weight:600">${r.fixedFeedbackCount} 待确认</span>` : `0 待确认`}
@@ -281,15 +301,15 @@ export async function renderProjectsView(container, ctx) {
     updateLedgerHost();
     try {
       const res = await api.ledger();
-      if (mySeq !== ledgerSeq || viewMode !== "ledger") return;
+      if (mySeq !== ledgerSeq || viewMode !== "analytics") return;
       ledgerData = res;
     } catch (err) {
-      if (mySeq !== ledgerSeq || viewMode !== "ledger") return;
+      if (mySeq !== ledgerSeq || viewMode !== "analytics") return;
       ledgerError = err.message || "账本数据加载失败";
     } finally {
       if (mySeq === ledgerSeq) {
         ledgerLoading = false;
-        if (viewMode === "ledger") updateLedgerHost();
+        if (viewMode === "analytics") updateLedgerHost();
       }
     }
   }
@@ -338,9 +358,9 @@ export async function renderProjectsView(container, ctx) {
         ctx.closeModal();
         await reloadProjects();
         ctx.selectProject(createdPid);
-        if (statusFilter === "approved" || statusFilter === "archived") {
-          statusFilter = "active";
-        }
+        shelf = "mine";
+        viewMode = "gallery";
+        statusFilter = "active";
         ctx.toast(`已克隆项目 ${createdPid}`);
         draw();
       } catch (err) {
@@ -402,13 +422,23 @@ export async function renderProjectsView(container, ctx) {
     });
   }
 
+  // 「更多」菜单：点外面或按 Esc 收起，同一时间只开一个
+  const closeMenus = (except) => container.querySelectorAll(".more-menu[open]").forEach((d) => { if (d !== except) d.open = false; });
+  container.addEventListener("toggle", (e) => { if (e.target.matches?.(".more-menu") && e.target.open) closeMenus(e.target); }, true);
+  if (window.__avsMoreMenuClose) document.removeEventListener("click", window.__avsMoreMenuClose);
+  window.__avsMoreMenuClose = (e) => { if (!e.target.closest?.(".more-menu")) closeMenus(null); };
+  document.addEventListener("click", window.__avsMoreMenuClose);
+  container.addEventListener("keydown", (e) => {
+    const d = e.target.closest?.(".more-menu[open]");
+    if (e.key === "Escape" && d) { d.open = false; d.querySelector("summary")?.focus(); }
+  });
+
   function draw() {
     const filtered = allProjects.filter((p) => {
       if (engineFilter !== "all" && p.engine !== engineFilter) return false;
-      const isArchived = Boolean(p.archived);
-      if (statusFilter === "active" && (p.status === "approved" || isArchived)) return false;
-      if (statusFilter === "approved" && (p.status !== "approved" || isArchived)) return false;
-      if (statusFilter === "archived" && !isArchived) return false;
+      if ((shelf === "bench") !== isBench(p)) return false;
+      if (shelf === "mine" && statusFilter === "active" && p.status === "approved") return false;
+      if (shelf === "mine" && statusFilter === "approved" && p.status !== "approved") return false;
       if (searchKw) {
         const hay = [
           p.projectId,
@@ -437,9 +467,11 @@ export async function renderProjectsView(container, ctx) {
       return String(a.projectId).localeCompare(String(b.projectId));
     });
 
-    const activeCnt = allProjects.filter((p) => p.status !== "approved" && !p.archived).length;
-    const approvedCnt = allProjects.filter((p) => p.status === "approved" && !p.archived).length;
-    const archivedCnt = allProjects.filter((p) => Boolean(p.archived)).length;
+    const mine = allProjects.filter((p) => !isBench(p));
+    const activeCnt = mine.filter((p) => p.status !== "approved").length;
+    const approvedCnt = mine.filter((p) => p.status === "approved").length;
+    const benchCnt = allProjects.length - mine.length;
+    const titleOf = (pid) => allProjects.find((x) => x.projectId === pid)?.title || pid;
 
     container.innerHTML = `
       ${inbox.total ? `
@@ -453,53 +485,32 @@ export async function renderProjectsView(container, ctx) {
           </div>
           <div class="inbox-chips">
             ${inbox.projects.map((p) => `
-              <button class="inbox-chip" data-inbox-pid="${escapeHtml(p.projectId)}" data-inbox-rev="${escapeHtml(p.items[0]?.revisionId || "")}">
-                <span class="mono">${escapeHtml(p.projectId)}</span><strong>${p.count} 条</strong><span aria-hidden="true">→</span>
+              <button class="inbox-chip inbox-chip--rich" data-inbox-pid="${escapeHtml(p.projectId)}" data-inbox-rev="${escapeHtml(p.items[0]?.revisionId || "")}">
+                <span class="inbox-chip-title">${escapeHtml(titleOf(p.projectId))}</span>
+                <span class="inbox-chip-sum">${escapeHtml(String(p.items[0]?.comment || "").slice(0, 46))}${String(p.items[0]?.comment || "").length > 46 ? "…" : ""}</span>
+                <span class="inbox-chip-foot"><strong>${p.count} 处</strong>${p.items[0]?.fixedIn ? ` · 新版 ${escapeHtml(p.items[0].fixedIn)}` : ""} · 进入对照 →</span>
               </button>`).join("")}
           </div>
         </section>` : ""}
-      <section class="kpi-strip">
-        <div class="kpi-item">
-          <div class="kpi-label">项目工程总数</div>
-          <div class="kpi-num mono">${stats.projects ?? allProjects.length}</div>
-          <div class="kpi-foot">兼容 HyperFrames 与 HTML 导演工程</div>
-        </div>
-        <div class="kpi-item">
-          <div class="kpi-label">风格体系（L5 已批准 / 全部）</div>
-          <div class="kpi-num mono">${stats.approvedStyles ?? 0}<span style="font-size:16px;font-weight:500;color:#71717A"> / ${stats.styles ?? 0}</span></div>
-          <div class="kpi-foot">已批准版本受只读锁定保护</div>
-        </div>
-        <div class="kpi-item">
-          <div class="kpi-label">标准化场景配方</div>
-          <div class="kpi-num mono">${stats.recipes ?? 0}</div>
-          <div class="kpi-foot">含跨画幅与 Schema 参数表单</div>
-        </div>
-        <div class="kpi-item">
-          <div class="kpi-label">私有素材目录</div>
-          <div class="kpi-num mono">${stats.media ?? 0}</div>
-          <div class="kpi-foot">支持拖拽入库与自动探针索引</div>
-        </div>
-      </section>
-
       <div class="filter-bar">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="segmented" id="proj-view-seg">
-            <button data-v="gallery" class="${viewMode === "gallery" ? "active" : ""}">项目画廊</button>
-            <button data-v="benchmark" class="${viewMode === "benchmark" ? "active" : ""}">效率与复用基线 (S4)</button>
-            <button data-v="ledger" class="${viewMode === "ledger" ? "active" : ""}">成本与运行账本 (W4)</button>
+            <button data-v="gallery" data-shelf="mine" class="${viewMode === "gallery" && shelf === "mine" ? "active" : ""}">我的作品 (${mine.length})</button>
+            <button data-v="gallery" data-shelf="bench" class="${viewMode === "gallery" && shelf === "bench" ? "active" : ""}">标杆与测试 (${benchCnt})</button>
+            <button data-v="analytics" class="${viewMode === "analytics" ? "active" : ""}">运行分析</button>
           </div>
           ${viewMode === "gallery" ? `
-            <input type="search" class="input filter-search" id="proj-search" placeholder="搜索项目 ID / 标题 / 标签…" value="${escapeHtml(searchKw)}">
+            <input type="search" class="input filter-search" id="proj-search" placeholder="搜索片名 / 标签…" value="${escapeHtml(searchKw)}">
+            ${shelf === "mine" ? `
             <div class="segmented" id="proj-status-seg">
-              <button data-val="active" class="${statusFilter === "active" ? "active" : ""}">待处理 (${activeCnt})</button>
+              <button data-val="active" class="${statusFilter === "active" ? "active" : ""}">进行中 (${activeCnt})</button>
               <button data-val="approved" class="${statusFilter === "approved" ? "active" : ""}">已批准 (${approvedCnt})</button>
-              <button data-val="archived" class="${statusFilter === "archived" ? "active" : ""}">已归档 (${archivedCnt})</button>
               <button data-val="all" class="${statusFilter === "all" ? "active" : ""}">全部</button>
-            </div>
-            <div class="segmented" id="proj-engine-seg">
-              <button data-val="all" class="${engineFilter === "all" ? "active" : ""}">全部引擎</button>
-              ${engineList.map((e) => `<button data-val="${escapeHtml(e.id)}" class="${engineFilter === e.id ? "active" : ""}">${escapeHtml(e.label)}</button>`).join("")}
-            </div>
+            </div>` : ""}
+            <select class="select" id="proj-engine-select" aria-label="按引擎筛选" style="width:auto">
+              <option value="all">全部引擎</option>
+              ${engineList.map((e) => `<option value="${escapeHtml(e.id)}" ${engineFilter === e.id ? "selected" : ""}>${escapeHtml(e.label)}</option>`).join("")}
+            </select>
             <select class="select" id="proj-sort-select" aria-label="项目排序" style="width:auto">
               <option value="updated" ${sortBy === "updated" ? "selected" : ""}>排序：最近活跃</option>
               <option value="feedback" ${sortBy === "feedback" ? "selected" : ""}>排序：待改/待确认批注优先</option>
@@ -508,10 +519,13 @@ export async function renderProjectsView(container, ctx) {
             </select>
           ` : ""}
         </div>
-        <span class="section-sub">${viewMode === "ledger" ? "跨项目修订成本、交付产出与后台任务可观测性" : "点击任意项目进入暗箱审片或分镜编排"}</span>
+        <span class="section-sub">${viewMode === "analytics" ? "渲染耗时、缓存复用、修订成本与后台任务" : (shelf === "bench" ? "标杆用来参考风格或直接克隆开新片；已归档的是早期阶段样片" : "每张卡只有一个主按钮：现在最该做的那件事")}</span>
       </div>
 
-      ${viewMode === "benchmark" ? renderBenchmarkPanel() : viewMode === "ledger" ? `<div id="proj-ledger-host">${renderLedgerInnerHtml()}</div>` : `
+      ${viewMode === "analytics" ? `
+        <p class="analytics-scope">统计范围：账本只统计有 <span class="mono">project.json</span> 的项目（${allProjects.filter((p) => !p.inferred).length} 个）；另有 ${allProjects.filter((p) => p.inferred).length} 个早期导演手工项目没有运行记录，不计入。费用只在 Agent 回报时记录，没记到的显示「未采集」而不是 $0.00。</p>
+        <div id="proj-ledger-host">${renderLedgerInnerHtml()}</div>
+        <details class="analytics-more"><summary>渲染效率与配方复用基线（S4）</summary>${renderBenchmarkPanel()}</details>` : `
       <section class="projects-grid">
         ${filtered.map((p) => {
           const [stText, stDot] = statusLabel(p.status);
@@ -529,8 +543,8 @@ export async function renderProjectsView(container, ctx) {
               </div>
               <div class="project-body">
                 <div>
-                  <div class="project-title" title="${escapeHtml(p.notes || "")}">${escapeHtml(p.title)}</div>
-                  <div class="project-id mono">${escapeHtml(p.projectId)}${p.clonedFrom ? ` · 克隆自 ${escapeHtml(p.clonedFrom)}` : ""}</div>
+                  <div class="project-title" title="${escapeHtml(p.notes || "")}">${escapeHtml(p.title || p.projectId)}</div>
+                  <div class="project-id mono" title="${escapeHtml(p.projectId)}">${p.clonedFrom ? `克隆自 ${escapeHtml(allProjects.find((x) => x.projectId === p.clonedFrom)?.title || p.clonedFrom)}` : escapeHtml(p.projectId)}</div>
                 </div>
                 ${(tags.length || p.archived) ? `
                   <div class="project-tags">
@@ -549,13 +563,18 @@ export async function renderProjectsView(container, ctx) {
                     : p.openFeedbackCount ? `<strong style="color:var(--status-warn)">${p.openFeedbackCount} 条待改批注</strong>` : escapeHtml(p.styleRef || "独立风格")}</span>
                 </div>
                 <div class="project-actions">
-                  <button class="btn btn-primary btn-sm" style="flex:1" data-open-review="${escapeHtml(p.projectId)}">审片对照</button>
-                  <button class="btn btn-sm" style="flex:1" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>
-                </div>
-                <div class="project-manage-row">
-                  <button type="button" class="btn btn-xs btn-ghost" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>
-                  <button type="button" class="btn btn-xs btn-ghost" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
-                  <button type="button" class="btn btn-xs btn-ghost" data-meta-pid="${escapeHtml(p.projectId)}">标签/标题</button>
+                  <button class="btn btn-primary btn-sm" style="flex:1" data-primary="${escapeHtml(primaryAction(p).act)}" data-pid-act="${escapeHtml(p.projectId)}">${escapeHtml(primaryAction(p).label)}</button>
+                  <details class="more-menu">
+                    <summary class="btn btn-sm" aria-label="${escapeHtml(p.title || p.projectId)} 的更多操作">更多</summary>
+                    <div class="more-menu-list" role="menu">
+                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" role="menuitem" data-open-review="${escapeHtml(p.projectId)}">审片与对照</button>` : ""}
+                      ${primaryAction(p).act !== "sb" ? `<button type="button" role="menuitem" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>` : ""}
+                      ${isBench(p) && p.styleRef ? `<button type="button" role="menuitem" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
+                      ${primaryAction(p).act !== "clone" ? `<button type="button" role="menuitem" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>` : ""}
+                      <button type="button" role="menuitem" data-meta-pid="${escapeHtml(p.projectId)}">改名与标签</button>
+                      <button type="button" role="menuitem" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
+                    </div>
+                  </details>
                 </div>
               </div>
             </article>`;
@@ -574,16 +593,43 @@ export async function renderProjectsView(container, ctx) {
     container.querySelectorAll("#proj-view-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {
         viewMode = btn.dataset.v;
+        if (btn.dataset.shelf) shelf = btn.dataset.shelf;
         draw();
-        if (viewMode === "ledger") {
+        if (viewMode === "analytics") {
           loadLedger(!ledgerData);
         }
       });
     });
 
-    if (viewMode === "ledger") {
+    if (viewMode === "analytics") {
       updateLedgerHost();
     }
+
+    container.querySelector("#proj-engine-select")?.addEventListener("change", (e) => {
+      engineFilter = e.target.value;
+      draw();
+    });
+    container.querySelectorAll("[data-primary]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.pidAct;
+        const proj = allProjects.find((x) => x.projectId === pid);
+        ctx.selectProject(pid);
+        if (btn.dataset.primary === "inbox") {
+          const it = inbox.projects.find((x) => x.projectId === pid)?.items?.[0];
+          ctx.state.reviewIntent = { pid, revisionId: it?.revisionId || null };
+          ctx.navigate("review", pid);
+        } else if (btn.dataset.primary === "clone") {
+          if (proj) openCloneModal(proj);
+        } else if (btn.dataset.primary === "sb") {
+          ctx.navigate("storyboard", pid);
+        } else {
+          ctx.navigate("review", pid);
+        }
+      });
+    });
+    container.querySelectorAll("[data-ref-style]").forEach((btn) => {
+      btn.addEventListener("click", () => ctx.navigate("assets"));
+    });
 
     const searchInput = container.querySelector("#proj-search");
     if (searchInput) {
@@ -617,12 +663,6 @@ export async function renderProjectsView(container, ctx) {
       });
     });
 
-    container.querySelectorAll("#proj-engine-seg button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        engineFilter = btn.dataset.val;
-        draw();
-      });
-    });
 
     container.querySelector("#proj-sort-select")?.addEventListener("change", (e) => {
       sortBy = e.target.value;

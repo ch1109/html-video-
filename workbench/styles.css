@@ -2013,3 +2013,19 @@ div.rev-warn { padding-left: 0; }
 .mu-pair img, .mu-pair video { width: 100%; max-height: 320px; object-fit: contain; border-radius: 6px; border: 1px solid var(--line-hair); display: block;
   background: repeating-conic-gradient(#d4d4d8 0% 25%, #f4f4f5 0% 50%) 50% / 16px 16px; }
 .mu-nopreview { font-size: 12px; color: var(--ink-muted); padding: 12px; border: 1px dashed var(--line-hair); border-radius: 6px; }
+
+/* ================= S14 首页：单一主按钮、更多菜单、待我处理摘要、运行分析范围 ================= */
+.more-menu { position: relative; }
+.more-menu > summary { list-style: none; }
+.more-menu > summary::-webkit-details-marker { display: none; }
+.more-menu-list { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; min-width: 150px; display: flex; flex-direction: column;
+  background: var(--bg-panel, #fff); border: 1px solid var(--line-hair); border-radius: 8px; box-shadow: 0 12px 30px rgba(24, 24, 27, 0.14); padding: 4px; }
+.more-menu-list button { text-align: left; font: inherit; font-size: 13px; padding: 7px 10px; border: 0; background: none; border-radius: 5px; cursor: pointer; color: var(--ink-primary); }
+.more-menu-list button:hover, .more-menu-list button:focus-visible { background: rgba(24, 24, 27, 0.06); }
+.inbox-chip--rich { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; max-width: 320px; text-align: left; }
+.inbox-chip-title { font-weight: 600; font-size: 13px; }
+.inbox-chip-sum { font-size: 12px; color: var(--ink-secondary); text-wrap: pretty; }
+.inbox-chip-foot { font-size: 11px; color: var(--ink-muted); }
+.analytics-scope { font-size: 12px; color: var(--ink-secondary); margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--status-warn, #B45309); background: rgba(180, 83, 9, 0.05); border-radius: 0 6px 6px 0; text-wrap: pretty; }
+.analytics-more { margin-top: 18px; }
+.analytics-more > summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--ink-secondary); margin-bottom: 10px; }

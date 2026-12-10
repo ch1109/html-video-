@@ -481,9 +481,14 @@ async function run() {
     // 7. W4 日常管理（克隆 / 标签 / 归档 / 恢复）与跨项目成本账本闭环
     const revBeforeCloneRaw = fs.readFileSync(path.join(sbx.revProj, "project.json"), "utf-8");
     await page.goto(`${url}/#projects`, { waitUntil: "networkidle0" });
+    // S14-T4.2：卡片只有一个主按钮，克隆 / 改名 / 归档收在「更多」里
+    const openMenu = async (pid) => {
+      await page.waitForSelector(`[data-pid="${pid}"] .more-menu summary`);
+      await page.evaluate((id) => { document.querySelector(`[data-pid="${id}"] .more-menu`).open = true; }, pid);
+    };
     await page.waitForSelector("#proj-status-seg");
     await page.click('#proj-status-seg [data-val="approved"]');
-    await page.waitForSelector('[data-clone-pid="PROJECT-E2E-REV"]');
+    await openMenu("PROJECT-E2E-REV");
     await page.click('[data-clone-pid="PROJECT-E2E-REV"]');
     await page.waitForSelector("#clone-proj-form");
     await page.evaluate(() => {
@@ -501,6 +506,7 @@ async function run() {
     assert.equal(clonedProj.status, "planned");
 
     // 编辑标签
+    await openMenu("PROJECT-E2E-CLONE");
     await page.click('[data-meta-pid="PROJECT-E2E-CLONE"]');
     await page.waitForSelector("#meta-proj-form");
     await page.evaluate(() => {
@@ -512,20 +518,23 @@ async function run() {
       return card && card.innerText.includes("W4验收");
     });
 
-    // 归档 -> 切到已归档校验标签 -> 恢复
+    // 归档 -> 归档的进「标杆与测试」-> 恢复回「我的作品」
+    await openMenu("PROJECT-E2E-CLONE");
     await page.click('[data-archive-pid="PROJECT-E2E-CLONE"]');
     await page.waitForFunction(() => document.body.innerText.includes("已归档项目 PROJECT-E2E-CLONE"));
-    await page.click('#proj-status-seg [data-val="archived"]');
+    await page.click('#proj-view-seg [data-shelf="bench"]');
     await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
     const archivedCardText = await page.evaluate(() => document.querySelector('[data-pid="PROJECT-E2E-CLONE"]')?.innerText || "");
     assert.ok(archivedCardText.includes("已归档"), "已归档筛选下应展示已归档标签");
+    await openMenu("PROJECT-E2E-CLONE");
     await page.click('[data-archive-pid="PROJECT-E2E-CLONE"]');
     await page.waitForFunction(() => document.body.innerText.includes("已恢复项目 PROJECT-E2E-CLONE"));
+    await page.click('#proj-view-seg [data-shelf="mine"]');
     await page.click('#proj-status-seg [data-val="active"]');
     await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
 
     // 切到跨项目成本与运行账本
-    await page.click('#proj-view-seg [data-v="ledger"]');
+    await page.click('#proj-view-seg [data-v="analytics"]');
     await page.waitForSelector("#proj-ledger-host .ledger-kpi");
     await page.waitForFunction(() => {
       const host = document.getElementById("proj-ledger-host");
