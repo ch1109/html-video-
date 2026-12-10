@@ -800,6 +800,20 @@ async function run() {
     await page.waitForFunction(() => (document.querySelector("#wz-qc")?.innerText || "").includes("你标了「没问题」"));
     const acks = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-S15/review/qc-acks.json"), "utf-8"));
     assert.ok(JSON.stringify(acks).includes(ackKey), "「没问题」应记进 qc-acks.json");
+    // S16-A7：窗口宽 1024 时看片页仍是两栏，「满意，验收」不用滚动就看得到；1280 同样
+    for (const [w, h] of [[1024, 768], [1280, 800]]) {
+      await page.setViewport({ width: w, height: h });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const lay = await page.evaluate(() => {
+        const cols = getComputedStyle(document.querySelector(".wz-grid")).gridTemplateColumns.split(" ").length;
+        const r = document.querySelector("#wz-accept").getBoundingClientRect();
+        return { cols, bottom: r.bottom, vh: innerHeight };
+      });
+      assert.equal(lay.cols, 2, `${w} 宽时看片页应保持两栏`);
+      assert.ok(lay.bottom <= lay.vh, `${w}×${h} 下「满意，验收」应在首屏内：${JSON.stringify(lay)}`);
+      if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `s16-watch-${w}.png`), fullPage: false });
+    }
+    await page.setViewport({ width: 1440, height: 900 });
     await page.click("#wz-accept");
     await page.waitForSelector("#ac-form");
     assert.equal(await page.$eval("#ac-submit", (el) => el.disabled), true, "未勾选看完不能验收");

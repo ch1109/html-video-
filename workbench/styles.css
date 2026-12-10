@@ -2318,10 +2318,16 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .sys-row b { font-size: 14px; }
 .sys-row p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; }
 
+/* S16-R4.1：1024 宽仍保持两栏（右栏收窄），「满意，验收」不用滚动就能看到；900 以下才改单栏 */
+@media (max-width: 1280px) {
+  .wz-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+}
 @media (max-width: 1080px) {
+  .task-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
   .wz-grid { grid-template-columns: 1fr; }
   .wz-panel { position: static; max-height: none; }
-  .task-body { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .todo-card { grid-template-columns: 64px 1fr; }
