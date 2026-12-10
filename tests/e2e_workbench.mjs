@@ -113,6 +113,19 @@ function setupSandbox() {
     statusHistory: [{ status: "awaiting_review", at: "2026-12-07T00:00:00" }],
   }, null, 2));
 
+  // S13-P2：无脚本的新项目，用于「导入配音 → 自动响度归一（派生副本、原件不改）」
+  const voiceProj = path.join(root, "projects/PROJECT-E2E-VOICE");
+  fs.mkdirSync(path.join(voiceProj, "plan"), { recursive: true });
+  fs.writeFileSync(path.join(voiceProj, "plan/storyboard.json"), JSON.stringify({
+    fps: 30, scenes: [{ sceneId: "SC01", title: "开场", shots: [{ shotId: "S001", startFrame: 0, endFrameExclusive: 60 }] }],
+  }, null, 2));
+  fs.writeFileSync(path.join(voiceProj, "project.json"), JSON.stringify({
+    projectId: "PROJECT-E2E-VOICE", title: "E2E 配音导入", status: "draft", engine: "hyperframes",
+    timingDriver: "voice", delivery: { width: 360, height: 640, fps: 30, audio: "voice" },
+  }, null, 2));
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=330:duration=1.5",
+    "-af", "volume=-30dB", path.join(root, "e2e-voice.wav")]);
+
   // S14-J9：最小导演直写工程，带 AVS:CUES / AVS:TEXT 可调块与一个已导出版本
   const j9 = path.join(root, "projects/PROJECT-E2E-J9");
   for (const sub of ["plan", "exports", "review"]) fs.mkdirSync(path.join(j9, sub), { recursive: true });
@@ -622,6 +635,23 @@ async function run() {
     const j9Proj = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-J9/project.json"), "utf-8"));
     assert.equal(j9Proj.status, "revising", "改 cue 后项目应进入修订");
     await page.waitForSelector("#sd-render");
+
+    // 10. S13-P2 导入配音：上传 → 自动 voice_prepare → 派生 voice-norm.wav，原件字节不变，徽标显示「真人配音 · 已归一」
+    const vDir = path.join(sbx.root, "projects/PROJECT-E2E-VOICE/inputs");
+    await page.evaluate(() => { location.hash = "#storyboard/PROJECT-E2E-VOICE"; });  // 仅改 hash；J9 舞台 iframe 会让 networkidle 等不到
+    const vInput = await page.waitForSelector("#sb-audio-upload", { timeout: 20000 });
+    await vInput.uploadFile(path.join(sbx.root, "e2e-voice.wav"));
+    const vDeadline = Date.now() + 60000;
+    while (!fs.existsSync(path.join(vDir, "voice-norm.json")) && Date.now() < vDeadline) {
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    const vMeta = JSON.parse(fs.readFileSync(path.join(vDir, "voice-norm.json"), "utf-8"));
+    assert.equal(vMeta.sourceSha256, sha256File(path.join(sbx.root, "e2e-voice.wav")), "原件应保持原样，派生版按原件指纹绑定");
+    assert.equal(sha256File(path.join(vDir, "voice.wav")), sha256File(path.join(sbx.root, "e2e-voice.wav")), "上传的原件不应被改写");
+    assert.ok(fs.existsSync(path.join(vDir, "voice-norm.wav")), "应派生响度归一版");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.innerText.includes("真人配音 · 已归一"), { timeout: 20000 });
+    if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, "s13-voice-import.png"), fullPage: false });
 
     assert.deepEqual(pageErrors, [], `页面 JS 错误: ${pageErrors.join("; ")}`);
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);
