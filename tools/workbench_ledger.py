@@ -119,6 +119,25 @@ def _copy_tree_safe(src: Path, dst: Path, src_root_resolved: Path, skip: frozens
                 shutil.copy2(entry, dst / entry.name)
 
 
+# S15：带这些字样的标签表示「系统样片 / 开发测试片」，工作台把它们收进「样片与测试」（见 workbench/js/ui.js isBench）
+BENCH_TAG_RE = re.compile(r"标杆|测试|样例")
+
+
+def _normalize_tags(val: Any) -> list[str]:
+    if not isinstance(val, list) or not all(isinstance(t, str) for t in val):
+        raise LedgerError("INVALID_PARAM", "tags 必须为字符串数组", 400)
+    normalized_tags: list[str] = []
+    for item in val:
+        tag = item.strip()
+        if not (1 <= len(tag) <= 32):
+            raise LedgerError("INVALID_PARAM", "tags 每项去空白后长度须在 1..32 之间", 400)
+        normalized_tags.append(tag)
+    deduped = list(dict.fromkeys(normalized_tags))
+    if len(deduped) > 12:
+        raise LedgerError("INVALID_PARAM", "tags 去重后最多允许 12 项", 400)
+    return deduped
+
+
 def clone_project(root: Path, source_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     """从现有项目克隆干净副本，保留前置设计资产并剥离运行/审片/交付/审批状态。"""
     src_pid = _validate_project_id(source_id, "sourceId")
@@ -196,6 +215,11 @@ def clone_project(root: Path, source_id: str, payload: dict[str, Any]) -> dict[s
         new_cfg["status"] = "planned" if (dst_dir / "plan" / "storyboard.json").is_file() else "created"
         new_cfg["exports"] = []
         new_cfg["clonedFrom"] = src_pid
+        # 副本是用户自己的新视频：不继承来源的「标杆 / 测试」身份（否则副本被收进「样片与测试」）；调用方给了 tags 就用调用方的
+        if "tags" in payload:
+            new_cfg["tags"] = _normalize_tags(payload["tags"])
+        elif isinstance(src_cfg.get("tags"), list):
+            new_cfg["tags"] = [t for t in src_cfg["tags"] if isinstance(t, str) and not BENCH_TAG_RE.search(t)]
         new_cfg["createdAt"] = now_iso
         new_cfg["updatedAt"] = now_iso
 
@@ -241,19 +265,7 @@ def _validate_meta_patch(patch: dict[str, Any]) -> dict[str, Any]:
         cleaned["archived"] = val
 
     if "tags" in patch:
-        val = patch["tags"]
-        if not isinstance(val, list) or not all(isinstance(t, str) for t in val):
-            raise LedgerError("INVALID_PARAM", "tags 必须为字符串数组", 400)
-        normalized_tags: list[str] = []
-        for item in val:
-            tag = item.strip()
-            if not (1 <= len(tag) <= 32):
-                raise LedgerError("INVALID_PARAM", "tags 每项去空白后长度须在 1..32 之间", 400)
-            normalized_tags.append(tag)
-        deduped = list(dict.fromkeys(normalized_tags))
-        if len(deduped) > 12:
-            raise LedgerError("INVALID_PARAM", "tags 去重后最多允许 12 项", 400)
-        cleaned["tags"] = deduped
+        cleaned["tags"] = _normalize_tags(patch["tags"])
 
     if "notes" in patch:
         val = patch["notes"]

@@ -148,6 +148,26 @@ def test_clone_project_clean_copy_and_source_untouched(tmp_path: Path) -> None:
         assert list(d.iterdir()) == []
 
 
+
+def test_clone_drops_bench_tags_and_honors_given_tags(tmp_path: Path) -> None:
+    """S15 自测：复制标杆 / 测试片得到的是用户自己的视频，不能继承「标杆 / 测试」被收进「样片与测试」。"""
+    src = _make_rich_source_project(tmp_path, "PROJ-BENCH")
+    cfg = json.loads((src / "project.json").read_text(encoding="utf-8"))
+    cfg["tags"] = ["标杆", "开发测试", "财税"]
+    _write_json(src / "project.json", cfg)
+
+    inherited = clone_project(tmp_path, "PROJ-BENCH", {"newProjectId": "PROJ-MINE"})["project"]
+    assert inherited["tags"] == ["财税"]
+
+    given = clone_project(tmp_path, "PROJ-BENCH", {"newProjectId": "PROJ-MINE-2", "tags": []})["project"]
+    assert given["tags"] == []
+
+    with pytest.raises(LedgerError):
+        clone_project(tmp_path, "PROJ-BENCH", {"newProjectId": "PROJ-BAD", "tags": "标杆"})
+    assert not (tmp_path / "projects" / "PROJ-BAD").exists()
+    # 来源项目的标签不动
+    assert json.loads((src / "project.json").read_text(encoding="utf-8"))["tags"] == ["标杆", "开发测试", "财税"]
+
 def _set_engine(proj: Path, engine: str) -> None:
     cfg = json.loads((proj / "project.json").read_text(encoding="utf-8"))
     cfg["engine"] = engine
