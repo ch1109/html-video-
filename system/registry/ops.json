@@ -1184,6 +1184,31 @@
       }
     },
     {
+      "id": "project.timeline",
+      "summary": "项目时间线：镜头、旁白短句（逐字对齐按标点切句并归属镜头）、导出版本、批注，以及所选版本与当前工程是否一致（binding：in-sync / edited-since / no-record / no-export）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.tts_local",
       "summary": "本机中文 AI 配音（Qwen3-TTS 预置音色等，离线、可商用授权、不克隆真人）：按句合成、语速调到目标字/秒、读音词表 inputs/pronounce.json、逐句回听字错率；产出 inputs/voice-tts.wav + voice-tts.json，之后再 align_audio（长任务）",
       "level": "project",

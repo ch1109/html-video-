@@ -192,6 +192,11 @@ def h_pipeline(ctx, a):
     return api.get_project_pipeline(ctx.root, pid)
 
 
+def h_timeline(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.get_project_timeline(ctx.root, pid, a.get("version"))
+
+
 def h_status(ctx, a):
     _, proj = _project(ctx, a)
     return _result(api.studio.status_project(proj))
@@ -603,6 +608,10 @@ def _build() -> dict[str, Op]:
         Op("project.list", "列出项目", NONE, "read", h_project_list, rest=(("GET", "/api/projects"),)),
         Op("project.get", "项目详情（配置、导出版本、状态）", P_ONLY, "read", h_project_get, rest=(("GET", PP),)),
         Op("project.pipeline", "项目流水线各步骤状态", P_ONLY, "read", h_pipeline, rest=(("GET", PP + "/pipeline"),)),
+        Op("project.timeline", "项目时间线：镜头、旁白短句（逐字对齐按标点切句并归属镜头）、导出版本、批注，"
+           "以及所选版本与当前工程是否一致（binding：in-sync / edited-since / no-record / no-export）",
+           _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "read", h_timeline,
+           rest=(("GET", PP + "/timeline"),), cli="project_timeline.py"),
         Op("project.status", "项目状态机与断点（studio.py status）", P_ONLY, "read", h_status, cli="studio.py status"),
         Op("project.qc_explain", "质检结论：一句话结论 + 逐项中文解释 + 跳帧时间", P_ONLY, "read", h_qc, cli="qc_explain.py"),
         Op("project.create", "新建项目（等同 studio.py init）",
