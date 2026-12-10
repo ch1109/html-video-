@@ -1,6 +1,6 @@
 # S15 工作台易用性改版 — 任务（tasks.md）
 
-> 状态：**草案，待用户确认 Q1–Q5 后开工** ｜ 需求：`requirements.md` ｜ 设计：`design.md`
+> 状态：**已确认（2026-12-10 用户「按推荐来」：Q1–Q5 全按推荐）** ｜ 需求：`requirements.md` ｜ 设计：`design.md`
 > 规则：
 > - 每个功能单元一次原子提交，只 `git add` 本阶段的文件（可能有并发会话在做 S13-P2）。
 > - 改完 UI 跑 `baseline-ui`；涉及弹窗和表单跑 `fixing-accessibility`。

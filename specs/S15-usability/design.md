@@ -1,6 +1,6 @@
 # S15 工作台易用性改版 — 设计（design.md）
 
-> 状态：**草案，待用户确认**（requirements.md §7 的 Q1–Q5） ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
+> 状态：**已确认（2026-12-10 用户「按推荐来」：Q1–Q5 全按推荐）** ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
 > ADR 编号：收尾写 **ADR-018**（ADR-017 已被 S14 占用）。
 > 原型：`prototype/index.html`。工作台开着时，可在 `http://127.0.0.1:4173/files/specs/S15-usability/prototype/index.html` 打开。本设计以原型为准，原型没画的部分以本文为准。
 
