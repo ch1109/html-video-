@@ -108,7 +108,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
               <span class="wz-time" id="wz-time">0:00.0</span>
             </div>
             <div class="wz-under">
-              <span>暂停后点画面，就在那个位置记一条意见</span>
+              <span>暂停后点画面，就在那个位置记一条意见；或者 <button class="wz-link" type="button" id="wz-note-here">在这一刻记一条</button></span>
               ${exps().length > 1 ? `<button class="btn btn-sm" type="button" id="wz-cmp">和上一版并排看</button>` : ""}
             </div>
             <details class="wz-tools">
@@ -163,8 +163,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       <form class="wz-compose" id="wz-compose" hidden>
         <p class="wz-where" id="wz-where"></p>
         <label class="sr-only" for="wz-text">要怎么改</label>
-        <textarea id="wz-text" rows="3" placeholder="说一句要怎么改，例如：这里的数字太小，手机上看不清" required></textarea>
+        <textarea id="wz-text" rows="3" aria-describedby="wz-where wz-err" placeholder="说一句要怎么改，例如：这里的数字太小，手机上看不清" required></textarea>
         <label class="wz-scope"><input type="checkbox" id="wz-scope"> 以后同类视频也这样做</label>
+        <p class="form-err" id="wz-err" role="alert" hidden></p>
         <div class="form-foot"><button class="btn btn-ghost btn-sm" type="button" id="wz-cancel">取消</button>
           <button class="btn btn-primary btn-sm" type="submit">记下</button></div>
       </form>
@@ -285,6 +286,12 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       layer.innerHTML = `<span class="wz-pin" style="left:${x * 100}%;top:${y * 100}%"></span>`;
       openCompose();
     });
+    el.querySelector("#wz-note-here").addEventListener("click", () => {
+      v.pause();
+      clearPin();
+      pendingSec = v.currentTime;
+      openCompose();
+    });
     el.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
       v.pause();
       v.currentTime = Math.max(0, v.currentTime + Number(b.dataset.step) / fps);
@@ -344,7 +351,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     if (!f) return;
     f.hidden = false;
     el.querySelector("#wz-empty")?.setAttribute("hidden", "");
-    el.querySelector("#wz-where").textContent = `位置：${clock(pendingSec)}，画面上红点处。会自动带上这一帧截图和这时的口播。`;
+    el.querySelector("#wz-where").textContent = `位置：${clock(pendingSec)}${point ? "，画面上红点处" : ""}。会自动带上这一帧截图和这时的口播。`;
     el.querySelector("#wz-text").focus();
   }
 
@@ -376,18 +383,33 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         refreshSide();
         ctx.toast("记下了。可以继续提，最后一起交给 Agent");
       } catch (err) {
-        ctx.toast(err.message || "没记下，请再试一次", true);
+        const box = el.querySelector("#wz-err");
+        if (box) {
+          box.textContent = `没记下：${err.message || "请再试一次"}`;
+          box.hidden = false;
+          el.querySelector("#wz-text")?.setAttribute("aria-invalid", "true");
+        }
       }
     });
-    el.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
+    el.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+      const f = fb().find((x) => x.id === b.dataset.del);
+      ctx.openModal("删掉这条意见？", `
+        <div class="form-stack"><p class="say-lead">删掉后不能恢复：</p>${userText(f?.comment || "", "p", "wz-note")}
+          <div class="form-foot"><button class="btn btn-ghost" type="button" id="del-no">留着</button>
+            <button class="btn btn-crimson" type="button" id="del-yes">删掉</button></div></div>`);
+      document.getElementById("del-no").addEventListener("click", () => ctx.closeModal());
+      document.getElementById("del-yes").addEventListener("click", () => removeDraft(b.dataset.del));
+    }));
+    async function removeDraft(id) {
+      ctx.closeModal();
       try {
-        const out = await api.deleteFeedback(pid, b.dataset.del);
+        const out = await api.deleteFeedback(pid, id);
         detail.feedback = out.items || (await api.listFeedback(pid)).items || [];
         refreshSide();
       } catch (err) {
         ctx.toast(err.message || "删除失败", true);
       }
-    }));
+    }
     el.querySelectorAll("[data-ack]").forEach((b) => b.addEventListener("click", async () => {
       try {
         detail.qc = await api.qcAck(pid, latest().version, b.dataset.ack);
@@ -576,7 +598,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         try {
           await api.updateFeedback(pid, f.id, { status: "reopened", note });
           ctx.closeModal();
-          await after("已退回。到对话里跟 Agent 说「改一下《" + title + "》的意见」");
+          await after("已退回给 Agent");
+          sayToAgent(ctx, {
+            title: "已退回", lead: "到 Claude 对话里发这句话，Agent 会接着改：",
+            line: `改一下《${title}》的意见（${pid}）`,
+          });
         } catch (err) {
           ctx.toast(err.message || "退回失败", true);
         }
@@ -599,13 +625,18 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         ${unacked.length ? `<div class="warn-note">还有 ${unacked.length} 处自动检查你没看：${unacked.map((it) => escapeHtml(qcSentence(it)[0])).join("；")}。勾选下面的框就算你看过了。</div>` : ""}
         ${voice ? `<div class="warn-note">现在是电脑合成的占位配音。可以先验收画面，配音换好后再出一版。</div>` : ""}
         <label class="check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我从头到尾看完了，这一版可以用</label>
+        <p class="wz-muted" id="ac-why">${blockers.length ? "有问题没处理，暂时不能验收。" : "勾选上面这一项后才能验收。"}</p>
         <details><summary>写一句备注（可不填）</summary><input class="input" id="ac-note" maxlength="200" placeholder="例如：画面可以，配音之后换"></details>
+        <p class="form-err" id="ac-err" role="alert" hidden></p>
         <div class="form-foot"><button class="btn btn-ghost" type="button" id="ac-cancel">再看看</button>
-          <button class="btn btn-primary" type="submit" id="ac-submit" disabled>验收</button></div>
+          <button class="btn btn-primary" type="submit" id="ac-submit" disabled aria-describedby="ac-why ac-err">验收</button></div>
       </form>`);
     const box = document.getElementById("ac-ok");
     const submit = document.getElementById("ac-submit");
-    box.addEventListener("change", () => { submit.disabled = !box.checked; });
+    box.addEventListener("change", () => {
+      submit.disabled = !box.checked;
+      document.getElementById("ac-why").hidden = box.checked;
+    });
     document.getElementById("ac-cancel").addEventListener("click", () => ctx.closeModal());
     document.getElementById("ac-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -625,7 +656,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         openDownloads();
       } catch (err) {
         submit.disabled = false;
-        ctx.toast(err.message || "验收没成功", true);
+        const box = document.getElementById("ac-err");
+        box.textContent = `验收没成功：${err.message || "请再试一次"}`;
+        box.hidden = false;
       }
     });
   }

@@ -57,8 +57,8 @@ export async function renderVideosView(el, ctx) {
           <h2 class="page-h">全部视频</h2>
           <p class="page-lede">你交给 Agent 做过的视频都在这里。点封面打开看片。</p>
         </header>
-        <div class="filter-row" role="tablist" aria-label="按状态筛选">
-          ${FILTERS.map(([k, name, f]) => `<button type="button" role="tab" class="filter-chip ${filter === k ? "on" : ""}" aria-selected="${filter === k}" data-filter="${k}">${name} ${mine.filter(f).length}</button>`).join("")}
+        <div class="filter-row" role="group" aria-label="按状态筛选">
+          ${FILTERS.map(([k, name, f]) => `<button type="button" class="filter-chip ${filter === k ? "on" : ""}" aria-pressed="${filter === k}" data-filter="${k}">${name} ${mine.filter(f).length}</button>`).join("")}
         </div>
         <div class="vid-grid">${shown.map((p) => tile(p, styles)).join("") || `<div class="empty-note">这个分类下没有视频。</div>`}</div>
         <details class="samples">

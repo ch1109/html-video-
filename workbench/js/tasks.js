@@ -38,7 +38,7 @@ function jobHtml(job) {
     <div class="run-bar" role="status">
       <span class="status-dot dot-warn is-pulsing" aria-hidden="true"></span>
       <span>正在${escapeHtml(job.label)}${f ? ` · 已生成 ${f.done} / ${f.total} 帧` : ""}${mins ? ` · ${mins}` : ""}</span>
-      ${pct != null ? `<span class="run-track" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="run-pct">${pct}%</span>` : ""}
+      ${pct != null ? `<span class="run-track" aria-hidden="true"><i style="transform:scaleX(${pct / 100})"></i></span><span class="run-pct">${pct}%</span>` : ""}
     </div>`;
 }
 
@@ -103,8 +103,8 @@ export async function renderTasksView(el, ctx) {
           <span class="sync-text"><span class="sync-dot" aria-hidden="true"></span><span id="tk-sync">自动同步 · 刚刚更新</span></span>
         </header>
         <div class="howto">要做新视频？直接在对话里跟 Agent 说，比如 <b>做个 30 秒竖屏，讲……</b>，这里会自动多出一条。</div>
-        <div class="filter-row" role="tablist" aria-label="按状态筛选">
-          ${FILTERS.map(([k, name]) => `<button type="button" role="tab" class="filter-chip ${filter === k ? "on" : ""}" aria-selected="${filter === k}" data-filter="${k}">${name} ${counts[k]}</button>`).join("")}
+        <div class="filter-row" role="group" aria-label="按状态筛选">
+          ${FILTERS.map(([k, name]) => `<button type="button" class="filter-chip ${filter === k ? "on" : ""}" aria-pressed="${filter === k}" data-filter="${k}">${name} ${counts[k]}</button>`).join("")}
         </div>
         <div id="tk-list"></div>
       </div>`;

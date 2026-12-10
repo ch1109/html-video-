@@ -58,6 +58,7 @@ function modalFocusables() {
 
 function openModal(title, htmlContent) {
   if (modalBackdrop.hidden) modalReturnFocus = document.activeElement;
+  document.getElementById("modal-dialog").classList.remove("modal-wide");
   modalTitle.textContent = title;
   modalBody.innerHTML = htmlContent;
   modalBackdrop.hidden = false;
