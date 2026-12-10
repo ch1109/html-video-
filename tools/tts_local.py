@@ -7,7 +7,7 @@
   来源标记由 voice_source_kind 判定：engine 不是 say 即 tts-local（AI 合成），否则 tts-preview（占位）。
 - 读音词表：项目 inputs/pronounce.json（{"原文": "读法"}），只改送去合成的文字，字幕仍按原脚本。
 
-用法：tts_local.py --project P [--engine qwen3-tts|cosyvoice3] [--voice Serena] [--rate 4.5] [--instruct "…"]
+用法：tts_local.py --project P [--engine qwen3-tts|cosyvoice3] [--voice serena] [--rate 4.5] [--instruct "…"]
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ ENGINES: dict[str, dict[str, str]] = {
                    "modelId": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512@29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
                    "license": "Apache-2.0"},
 }
-DEFAULT_ENGINE, DEFAULT_VOICE, DEFAULT_RATE = "qwen3-tts", "Serena", 4.5
+DEFAULT_ENGINE, DEFAULT_VOICE, DEFAULT_RATE = "qwen3-tts", "serena", 4.5
 
 
 class TTSError(RuntimeError):

@@ -26,6 +26,7 @@ def main() -> int:
                                           attn_implementation="sdpa")
     load_sec = time.time() - t0
     speakers = model.get_supported_speakers() or []
+    job["speaker"] = str(job["speaker"]).lower()  # 模型的音色名是小写（serena、uncle_fu…），不区分大小写接受
     if job["speaker"] not in speakers:
         print(json.dumps({"ok": False, "code": "SPEAKER_UNKNOWN", "speakers": speakers}, ensure_ascii=False))
         return 2

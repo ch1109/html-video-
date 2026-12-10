@@ -1,6 +1,6 @@
 # S13 打磨阶段 P2：声音达标 — 需求（p2-requirements.md）
 
-> 状态：**草案，待用户确认 Q1–Q5** ｜ 设计：`p2-design.md` ｜ 任务：`p2-tasks.md`
+> 状态：**用户已确认**（2026-12-10，用户原话「P2 全按推荐」：Q1 授权下载、Q2 两个都试、Q3 不克隆、Q4 派生归一原件不动、Q5 用户本人盲听）；实现中 ｜ 设计：`p2-design.md` ｜ 任务：`p2-tasks.md`
 > 前置：S13 P1（`decisions.md`）；ADR-011（本机重依赖工具：`~/.avs-tools` + 断网沙箱）；`tools/tts_preview.py`（macOS say 占位）
 
 ## 1. 目标
