@@ -8,22 +8,36 @@ import { renderReviewView } from "./js/review.js";
 import { renderStoryboardView } from "./js/storyboard.js";
 import { renderAssetsView } from "./js/assets.js";
 import { renderTasksView } from "./js/tasks.js";
+import { renderInboxView, collectTodos } from "./js/inbox.js";
+import { renderVideosView } from "./js/videos.js";
+import { renderWatchView } from "./js/watch.js";
+import { renderSystemView } from "./js/system.js";
 
 const mainCanvas = document.getElementById("main-canvas");
 const topbarTitle = document.getElementById("topbar-title");
 const topbarCrumb = document.getElementById("topbar-crumb");
 const topbarActions = document.getElementById("topbar-actions");
-const sidebarName = document.getElementById("sidebar-project-name");
-const sidebarMeta = document.getElementById("sidebar-project-meta");
+const navBadge = document.getElementById("nav-badge");
+const navAdv = document.getElementById("nav-adv");
+const advSwitch = document.getElementById("adv-switch");
+const advHint = document.getElementById("adv-hint");
 const modalBackdrop = document.getElementById("modal-backdrop");
 const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-body");
 const toastStack = document.getElementById("toast-stack");
 
+// S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们并自动打开高级功能）
+const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch"]);
+const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "system"]);
+const ROUTE_ALIAS = { shot: "storyboard", library: "assets" };
+const ADV_KEY = "avs.advanced";
+
 const state = {
-  route: "projects",
+  route: "inbox",
   activeProjectId: null,
   projectsCache: [],
+  params: {},
+  advanced: localStorage.getItem(ADV_KEY) === "1",
 };
 
 function toast(message, isError = false) {
@@ -86,6 +100,47 @@ modalBackdrop.addEventListener("click", (e) => {
   if (e.target === modalBackdrop) closeModal();
 });
 
+let pollTimer = null;
+
+/** 页面级轮询：只在页面可见时跑，切换页面时自动停止。 */
+function setPoller(fn, ms = 5000) {
+  clearInterval(pollTimer);
+  pollTimer = null;
+  if (!fn) return;
+  pollTimer = setInterval(() => {
+    if (document.visibilityState === "visible") fn();
+  }, ms);
+}
+
+async function refreshBadge(pre = null) {
+  try {
+    const [projects, tasks, inbox] = pre || await Promise.all([
+      api.listProjects().then((r) => { state.projectsCache = r.projects || []; return state.projectsCache; }), api.listTasks().then((r) => r.tasks || []), api.inbox(),
+    ]);
+    const n = collectTodos(projects, tasks, inbox).length;
+    navBadge.textContent = String(n);
+    navBadge.hidden = !n;
+    navBadge.setAttribute("aria-label", `${n} 件事等你`);
+  } catch {
+    // 角标只是提示，失败不打扰
+  }
+}
+
+function setAdvanced(on, { silent = false } = {}) {
+  state.advanced = Boolean(on);
+  localStorage.setItem(ADV_KEY, state.advanced ? "1" : "0");
+  document.body.classList.toggle("is-advanced", state.advanced);
+  navAdv.hidden = !state.advanced;
+  advHint.hidden = state.advanced;
+  advSwitch.setAttribute("aria-pressed", String(state.advanced));
+  if (state.advanced && !silent) toast("已打开高级功能：左侧多了分镜精修、完整审片台、作品管理、风格与素材库、运行环境");
+}
+
+advSwitch.addEventListener("click", () => {
+  setAdvanced(!state.advanced);
+  if (!state.advanced && ADV_ROUTES.has(state.route)) navigate("inbox");
+});
+
 const ctx = {
   state,
   toast,
@@ -93,6 +148,9 @@ const ctx = {
   closeModal,
   selectProject,
   navigate,
+  setPoller,
+  refreshBadge,
+  setAdvanced,
   jobs: null,
   onJobRefresh: null,
   onJobCompleted: async () => {
@@ -104,7 +162,7 @@ const ctx = {
         // 回退完整重绘
       }
     }
-    if (state.route !== "assets") {
+    if (!["assets", "watch"].includes(state.route)) {
       renderCurrentRoute();
     }
   },
@@ -114,19 +172,7 @@ const jobs = createJobController(ctx);
 ctx.jobs = jobs;
 
 function selectProject(pid) {
-  state.activeProjectId = pid;
-  const found = state.projectsCache.find((p) => p.projectId === pid);
-  if (found) {
-    sidebarName.textContent = found.title || found.projectId;
-    const d = found.delivery || {};
-    sidebarMeta.textContent = `${found.projectId} · ${d.width || 1080}×${d.height || 1920}`;
-  } else if (pid) {
-    sidebarName.textContent = pid;
-    sidebarMeta.textContent = pid;
-  } else {
-    sidebarName.textContent = "未选择项目";
-    sidebarMeta.textContent = "—";
-  }
+  state.activeProjectId = pid || null;
 }
 
 async function ensureActiveProject() {
@@ -150,51 +196,57 @@ async function ensureActiveProject() {
   return state.projectsCache;
 }
 
+const TITLES = {
+  inbox: "待我处理", tasks: "任务进度", videos: "全部视频", watch: "看片",
+  storyboard: "分镜精修", review: "完整审片台", projects: "作品管理", assets: "风格与素材库", system: "运行环境",
+};
+
 function updateTopbar() {
   document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.route === state.route);
+    const r = btn.dataset.route;
+    btn.classList.toggle("active", r === state.route || (state.route === "watch" && r === "inbox" && state.params.from !== "videos")
+      || (state.route === "watch" && r === "videos" && state.params.from === "videos"));
+    if (btn.classList.contains("active")) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   });
-
+  // 默认四页自带大标题，顶栏只在高级功能页显示（避免标题重复、腾出首屏）
+  document.body.classList.toggle("is-main-route", MAIN_ROUTES.has(state.route));
+  topbarTitle.textContent = TITLES[state.route] || "";
+  topbarCrumb.textContent = "";
+  topbarActions.innerHTML = "";
   const pid = state.activeProjectId;
+  const projTitle = (state.projectsCache.find((p) => p.projectId === pid) || {}).title || "";
+
   if (state.route === "projects") {
-    topbarTitle.textContent = "项目总览";
-    topbarCrumb.textContent = "projects/";
-    topbarActions.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="tb-sync">刷新索引</button>
-      <button class="btn btn-primary btn-sm" id="tb-new">+ 新建项目</button>
-    `;
-    document.getElementById("tb-sync").addEventListener("click", () => jobs.trigger("sync_registry"));
+    topbarActions.innerHTML = `<button class="btn btn-primary btn-sm" id="tb-new">新建空白项目</button>`;
     document.getElementById("tb-new").addEventListener("click", () => openNewProjectModal(ctx));
   } else if (state.route === "review") {
-    topbarTitle.textContent = "审片与对照";
-    topbarCrumb.textContent = pid ? `projects/${pid}/exports/` : "未选择项目";
+    topbarCrumb.textContent = projTitle;
     topbarActions.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="tb-static">导出离线审核页</button>
-      <button class="btn btn-ghost btn-sm" id="tb-studio" hidden>引擎 Studio</button>
-      <button class="btn btn-primary btn-sm" id="tb-check">执行质检 (check)</button>
+      <button class="btn btn-ghost btn-sm" id="tb-static">导出离线看片页</button>
+      <button class="btn btn-ghost btn-sm" id="tb-studio" hidden>打开制作工具</button>
+      <button class="btn btn-primary btn-sm" id="tb-check">重新自动检查</button>
     `;
     document.getElementById("tb-static").addEventListener("click", () => pid && jobs.trigger("export_static_review", pid));
     const studioBtn = document.getElementById("tb-studio");
     studioBtn.addEventListener("click", () => pid && jobs.trigger("open_engine_studio", pid));
-    // 按项目引擎显示对应 Studio（HyperFrames 预览 / Remotion Studio / 打开导演 HTML）；引擎不提供则隐藏
     const proj = state.projectsCache.find((p) => p.projectId === pid);
     api.engines().then((res) => {
       const eng = (res.engines || []).find((e) => e.id === ((proj && proj.engine) || res.default || "hyperframes"));
       if (eng && eng.studioLabel && document.body.contains(studioBtn)) {
-        studioBtn.textContent = eng.studioLabel;
+        studioBtn.title = eng.studioLabel;
         studioBtn.hidden = false;
       }
     }).catch(() => {});
     document.getElementById("tb-check").addEventListener("click", () => pid && jobs.trigger("check", pid));
   } else if (state.route === "storyboard") {
-    topbarTitle.textContent = "分镜与配方编排";
-    topbarCrumb.textContent = pid ? `projects/${pid}/plan/storyboard.json` : "未选择项目";
+    topbarCrumb.textContent = projTitle;
     topbarActions.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="tb-plan">编译时间轴 (plan)</button>
-      <button class="btn btn-ghost btn-sm" id="tb-asm">配方装配 (assemble)</button>
-      <button class="btn btn-ghost btn-sm" id="tb-chk">检查 (check)</button>
-      <button class="btn btn-ghost btn-sm" id="tb-revise">进入修订 (revise)</button>
-      <button class="btn btn-primary btn-sm" id="tb-rnd">导出成片 (render)</button>
+      <button class="btn btn-ghost btn-sm" id="tb-plan" title="plan：改了稿子或分镜后，让每一幕重新对齐口播">重新排时间</button>
+      <button class="btn btn-ghost btn-sm" id="tb-asm" title="assemble：按选好的镜头模板把画面拼出来">按模板生成画面</button>
+      <button class="btn btn-ghost btn-sm" id="tb-chk" title="check">自动检查</button>
+      <button class="btn btn-ghost btn-sm" id="tb-revise" title="revise：把这一版标为要改，之后出新版本">开始修改</button>
+      <button class="btn btn-primary btn-sm" id="tb-rnd" title="render：把画面渲染成视频文件">生成视频</button>
     `;
     document.getElementById("tb-plan").addEventListener("click", () => pid && jobs.trigger("plan", pid));
     document.getElementById("tb-asm").addEventListener("click", () => pid && jobs.trigger("assemble", pid));
@@ -204,16 +256,8 @@ function updateTopbar() {
       jobs.trigger("revise", pid, { kind: "scene_text", reason: "工作台手动修改分镜后触发局部修订" });
     });
     document.getElementById("tb-rnd").addEventListener("click", () => pid && jobs.trigger("render", pid));
-  } else if (state.route === "tasks") {
-    topbarTitle.textContent = "任务";
-    topbarCrumb.textContent = "tasks/ · inbox/<任务号>/";
-    topbarActions.innerHTML = "";
   } else if (state.route === "assets") {
-    topbarTitle.textContent = "资产与基因库";
-    topbarCrumb.textContent = "styles/ · scenes/ · media/catalog.json";
-    topbarActions.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="tb-sync2">同步目录索引</button>
-    `;
+    topbarActions.innerHTML = `<button class="btn btn-ghost btn-sm" id="tb-sync2" title="sync_registry">重新整理目录</button>`;
     document.getElementById("tb-sync2").addEventListener("click", () => jobs.trigger("sync_registry"));
   }
 }
@@ -222,11 +266,21 @@ async function renderCurrentRoute() {
   // 连续触发（如双击）时只让最后一次渲染落地，过期的渲染在异步加载后自行退出
   const seq = (ctx.renderSeq = (ctx.renderSeq || 0) + 1);
   ctx.onJobRefresh = null;
+  setPoller(null);
   await ensureActiveProject();
   if (seq !== ctx.renderSeq) return;
   updateTopbar();
+  if (state.route !== "inbox") refreshBadge();
   try {
-    if (state.route === "projects") {
+    if (state.route === "inbox") {
+      await renderInboxView(mainCanvas, ctx);
+    } else if (state.route === "videos") {
+      await renderVideosView(mainCanvas, ctx);
+    } else if (state.route === "watch") {
+      await renderWatchView(mainCanvas, ctx, seq);
+    } else if (state.route === "system") {
+      await renderSystemView(mainCanvas, ctx);
+    } else if (state.route === "projects") {
       await renderProjectsView(mainCanvas, ctx);
     } else if (state.route === "review") {
       await renderReviewView(mainCanvas, ctx, seq);
@@ -245,13 +299,22 @@ async function renderCurrentRoute() {
 // 由 navigate() 主动改写的 hash：对应的 hashchange 不再重复渲染（否则同一页面渲染两次，后一次会冲掉跳转意图）
 let selfSetHash = null;
 
-function navigate(route, projectId = null, updateHash = true) {
+function buildHash(route, projectId, params) {
+  const q = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== undefined && v !== null && v !== "")).toString();
+  const base = projectId && !["inbox", "tasks", "videos", "projects", "assets", "system"].includes(route)
+    ? `#${route}/${encodeURIComponent(projectId)}`
+    : `#${route}`;
+  return q ? `${base}?${q}` : base;
+}
+
+function navigate(route, projectId = null, updateHash = true, params = {}) {
+  route = ROUTE_ALIAS[route] || route;
+  if (ADV_ROUTES.has(route) && !state.advanced) setAdvanced(true);
   state.route = route;
+  state.params = params || {};
   if (projectId) selectProject(projectId);
   if (updateHash) {
-    const hash = projectId && !["projects", "assets", "tasks"].includes(route)
-      ? `#${route}/${encodeURIComponent(projectId)}`
-      : `#${route}`;
+    const hash = buildHash(route, projectId || (route === "watch" ? state.activeProjectId : null), state.params);
     if (window.location.hash !== hash) {
       selfSetHash = hash;
       window.location.hash = hash;
@@ -266,27 +329,28 @@ function parseHash() {
     return;
   }
   selfSetHash = null;
-  const raw = (window.location.hash || "#projects").slice(1);
-  const [routePart, pidPart] = raw.split("/");
-  const validRoutes = new Set(["tasks", "projects", "review", "storyboard", "assets"]);
-  const route = validRoutes.has(routePart) ? routePart : "projects";
+  const raw = (window.location.hash || "#inbox").slice(1);
+  const [pathPart, queryPart] = raw.split("?");
+  const [routePart, pidPart] = pathPart.split("/");
+  const r = ROUTE_ALIAS[routePart] || routePart;
+  const route = MAIN_ROUTES.has(r) || ADV_ROUTES.has(r) ? r : "inbox";
   const pid = pidPart ? decodeURIComponent(pidPart) : null;
-  navigate(route, pid, false);
+  const params = Object.fromEntries(new URLSearchParams(queryPart || ""));
+  if (route === "watch" && !pid) {
+    navigate("inbox");
+    return;
+  }
+  navigate(route, pid, false, params);
 }
 
 document.querySelectorAll(".nav-item").forEach((btn) => {
   btn.addEventListener("click", () => navigate(btn.dataset.route, state.activeProjectId));
 });
 
-document.getElementById("btn-run-doctor").addEventListener("click", () => {
-  jobs.trigger("doctor");
-});
-document.getElementById("btn-run-regression").addEventListener("click", () => {
-  jobs.trigger("min_regression");
-});
 
 window.addEventListener("hashchange", parseHash);
 
 // 初始化
+setAdvanced(state.advanced, { silent: true });
 parseHash();
 jobs.refresh();

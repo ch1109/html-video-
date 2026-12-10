@@ -95,6 +95,9 @@ export const api = {
     method: "PATCH",
     body: JSON.stringify(patch),
   }),
+  qcAck: (id, version, key) => request(`/api/projects/${encodeURIComponent(id)}/qc-ack`, {
+    method: "POST", body: JSON.stringify({ version, key }),
+  }),
   deleteFeedback: (id, fbId) => request(`/api/projects/${encodeURIComponent(id)}/feedback/${encodeURIComponent(fbId)}`, {
     method: "DELETE",
   }),

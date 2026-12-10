@@ -1,0 +1,63 @@
+/**
+ * S15 默认页面共用的小部件：封面、状态标签、七步进度条、可复制的一句话。
+ * 用户写的内容（片名、口播稿、意见原文、Agent 进展）一律包在 data-user-text 里，术语扫描会跳过它们。
+ */
+import { escapeHtml } from "./api.js";
+import { STAGES } from "./words.js";
+
+/** 封面：优先用设置好的封面图，没有就取成片中间某一帧。 */
+export function thumbHtml({ img, video, t = 3, label = "" } = {}) {
+  if (img) return `<img src="${escapeHtml(img)}" alt="" loading="lazy">`;
+  if (video) return `<video muted playsinline preload="metadata" src="${escapeHtml(video)}#t=${Number(t) || 3}" aria-hidden="true"></video>`;
+  return `<span class="thumb-empty">${escapeHtml(label || "还没有画面")}</span>`;
+}
+
+export function chip(text, tone = "making") {
+  return `<span class="state-chip tone-${escapeHtml(tone)}">${escapeHtml(text)}</span>`;
+}
+
+export function userText(text, tag = "span", cls = "") {
+  return `<${tag} data-user-text${cls ? ` class="${cls}"` : ""}>${escapeHtml(text || "")}</${tag}>`;
+}
+
+/** 七步进度条：stage 0–6；waiting=第 5 步等用户（红色），done=全部完成。 */
+export function stepsHtml(stage, { done = false, cancelled = false } = {}) {
+  if (cancelled) return "";
+  return `<ol class="steps7" aria-label="进度：${escapeHtml(STAGES[stage] || "")}">${STAGES.map((name, i) => {
+    let cls = "";
+    if (done || i < stage) cls = "ok";
+    else if (i === stage) cls = stage === 5 ? "wait" : "now";
+    return `<li class="${cls}"${i === stage && !done ? ' aria-current="step"' : ""}>${name}</li>`;
+  }).join("")}</ol>`;
+}
+
+/** 弹出一句可复制的话（发到 Claude 对话里）。工作台不会自己叫醒 Agent（ADR-013）。 */
+export function sayToAgent(ctx, { title, lead, line, after = "" }) {
+  ctx.openModal(title, `
+    <div class="say">
+      <p class="say-lead">${escapeHtml(lead)}</p>
+      <div class="say-line"><code data-user-text id="say-text">${escapeHtml(line)}</code>
+        <button class="btn btn-primary btn-sm" id="say-copy" type="button">复制</button></div>
+      ${after ? `<p class="say-after">${escapeHtml(after)}</p>` : ""}
+      <div class="say-foot"><button class="btn" type="button" id="say-ok">知道了</button></div>
+    </div>`);
+  document.getElementById("say-copy")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(line);
+      ctx.toast("已复制，去 Claude 对话里粘贴发送");
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById("say-text"));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      ctx.toast("已选中，按 ⌘C 复制");
+    }
+  });
+  document.getElementById("say-ok")?.addEventListener("click", () => ctx.closeModal());
+}
+
+export function isBench(p) {
+  const tags = Array.isArray(p?.tags) ? p.tags : [];
+  return Boolean(p?.archived) || tags.some((t) => /标杆|测试|样例/.test(t));
+}

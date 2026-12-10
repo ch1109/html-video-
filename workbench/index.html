@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Video Studio · 本地创作工作台</title>
+  <title>视频工作台</title>
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
@@ -13,46 +13,37 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"></div>
         <div class="brand-text">
-          <div class="brand-title">AI VIDEO STUDIO</div>
-          <div class="brand-sub">本地创作工作台</div>
+          <div class="brand-title">视频工作台</div>
+          <div class="brand-sub">看进度 · 看片 · 验收</div>
         </div>
       </div>
 
       <nav class="nav-list" aria-label="主导航">
+        <button class="nav-item" data-route="inbox">
+          <span>待我处理</span>
+          <span class="nav-badge" id="nav-badge" hidden></span>
+        </button>
         <button class="nav-item" data-route="tasks">
-          <span class="nav-index">00</span>
-          <span>任务</span>
+          <span>任务进度</span>
+          <span class="sync-dot" aria-hidden="true" title="自动同步中"></span>
         </button>
-        <button class="nav-item active" data-route="projects">
-          <span class="nav-index">01</span>
-          <span>项目总览</span>
-        </button>
-        <button class="nav-item" data-route="review">
-          <span class="nav-index">02</span>
-          <span>审片与对照</span>
-        </button>
-        <button class="nav-item" data-route="storyboard">
-          <span class="nav-index">03</span>
-          <span>分镜与配方</span>
-        </button>
-        <button class="nav-item" data-route="assets">
-          <span class="nav-index">04</span>
-          <span>资产与基因库</span>
+        <button class="nav-item" data-route="videos">
+          <span>全部视频</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="active-project-card" id="sidebar-project-pill">
-          <div class="pill-label">当前项目</div>
-          <div class="pill-name" id="sidebar-project-name">未选择项目</div>
-          <div class="pill-meta mono" id="sidebar-project-meta">—</div>
-        </div>
-        <button class="btn btn-ghost btn-sm btn-block" id="btn-run-doctor">
-          <span>环境自检 (doctor)</span>
+        <nav class="nav-list nav-adv" id="nav-adv" aria-label="高级功能" hidden>
+          <button class="nav-item" data-route="storyboard" title="原「分镜与配方」">分镜精修</button>
+          <button class="nav-item" data-route="review" title="原「审片与对照」：并排对照、网页实时预览、关键帧、意见归类、交付包">完整审片台</button>
+          <button class="nav-item" data-route="projects" title="原「项目总览」：复制、标签、归档、新建空白项目">作品管理</button>
+          <button class="nav-item" data-route="assets" title="原「资产与基因库」">风格与素材库</button>
+          <button class="nav-item" data-route="system">运行环境</button>
+        </nav>
+        <button class="adv-switch" id="adv-switch" type="button" aria-pressed="false">
+          <span>高级功能</span><i aria-hidden="true"></i>
         </button>
-        <button class="btn btn-ghost btn-sm btn-block" id="btn-run-regression">
-          <span>最小回归集 (AT-11/12/30)</span>
-        </button>
+        <p class="adv-hint" id="adv-hint">平时用不到：自己动手调镜头、管理风格素材、排查问题时再打开</p>
       </div>
     </aside>
 
@@ -60,29 +51,28 @@
     <div class="workspace-col">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 class="page-title" id="topbar-title">项目总览</h1>
-          <span class="topbar-crumb mono" id="topbar-crumb">projects/</span>
+          <h1 class="page-title" id="topbar-title">待我处理</h1>
+          <span class="topbar-crumb" id="topbar-crumb"></span>
         </div>
-        <div class="topbar-actions" id="topbar-actions">
-          <button class="btn btn-ghost btn-sm" id="btn-sync-registry">刷新索引</button>
-          <button class="btn btn-primary btn-sm" id="btn-new-project">+ 新建项目</button>
-        </div>
+        <div class="topbar-actions" id="topbar-actions"></div>
       </header>
 
       <main class="main-canvas" id="main-canvas">
-        <div class="loading-state">正在连接本地工作室数据层…</div>
+        <div class="loading-state">正在打开…</div>
       </main>
 
+      <!-- S15：后台任务默认只显示右下角小胶囊；高级功能打开或点胶囊时才显示完整日志 -->
+      <button class="job-pill" id="job-pill" type="button" hidden aria-live="polite"></button>
       <!-- 底部可折叠任务控制台 -->
       <section class="job-drawer" id="job-drawer">
         <div class="job-drawer-bar" id="job-drawer-toggle">
           <div class="job-bar-left">
             <span class="status-dot" id="job-bar-dot"></span>
-            <span class="job-bar-title">任务控制台</span>
-            <span class="job-bar-summary mono" id="job-bar-summary">就绪 · 点击展开实时日志</span>
+            <span class="job-bar-title">后台任务</span>
+            <span class="job-bar-summary" id="job-bar-summary">就绪</span>
           </div>
           <div class="job-bar-right">
-            <span class="mono" id="job-drawer-chevron">展开 ▲</span>
+            <span id="job-drawer-chevron">展开 ▲</span>
           </div>
         </div>
         <div class="job-drawer-body" id="job-drawer-body" hidden>

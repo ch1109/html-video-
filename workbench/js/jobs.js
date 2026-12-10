@@ -2,6 +2,7 @@
  * 底部受控任务控制台抽屉 + 实时轮询器。
  */
 import { api, escapeHtml } from "./api.js";
+import { jobName } from "./words.js";
 
 export function createJobController(ctx) {
   const drawer = document.getElementById("job-drawer");
@@ -12,6 +13,13 @@ export function createJobController(ctx) {
   const summary = document.getElementById("job-bar-summary");
   const listCol = document.getElementById("job-list-col");
   const logOut = document.getElementById("job-log-output");
+  const pill = document.getElementById("job-pill");
+
+  // S15：高级功能关闭时不显示抽屉，只在有任务运行时显示右下角小胶囊；点胶囊临时展开日志
+  pill.addEventListener("click", () => {
+    document.body.classList.add("show-jobs");
+    setOpen(true);
+  });
 
   let isOpen = false;
   let jobs = [];
@@ -40,8 +48,31 @@ export function createJobController(ctx) {
   };
 
   function jobLabel(j) {
-    if (j.action === "agent_revise") return `Agent 修订 ${j.revisionId || ""}`.trim();
-    return j.action;
+    return jobName(j.action);
+  }
+
+  function projTitle(pid) {
+    const p = (ctx.state.projectsCache || []).find((x) => x.projectId === pid);
+    return p?.title || "";
+  }
+
+  function mins(iso) {
+    const t = Date.parse(String(iso || ""));
+    if (Number.isNaN(t)) return "";
+    const m = Math.floor((Date.now() - t) / 60000);
+    return m < 1 ? "刚开始" : `已 ${m} 分钟`;
+  }
+
+  function renderPill(running) {
+    if (!running.length) {
+      pill.hidden = true;
+      return;
+    }
+    const j = running[0];
+    pill.hidden = false;
+    pill.innerHTML = `<span class="status-dot dot-warn is-pulsing" aria-hidden="true"></span>`
+      + `<span>正在${escapeHtml(jobLabel(j))}${running.length > 1 ? ` 等 ${running.length} 项` : ""} · ${escapeHtml(mins(j.startedAt))}</span>`;
+    pill.title = projTitle(j.projectId) || "";
   }
 
   // 标签页标题提示：任务在后台结束时提醒，回到页面后恢复
@@ -65,12 +96,13 @@ export function createJobController(ctx) {
 
   function render() {
     const running = jobs.filter((j) => j.status === "running");
+    renderPill(running);
     const latest = jobs[0];
     dot.className = `status-dot ${latest ? statusDotClass(latest.status) : ""}`;
     if (running.length > 0) {
-      summary.textContent = `运行中 (${running.length}) · ${jobLabel(running[0])} ${running[0].projectId || ""}`;
+      summary.textContent = `运行中 (${running.length}) · ${jobLabel(running[0])} ${projTitle(running[0].projectId)}`;
     } else if (latest) {
-      summary.textContent = `最近：${jobLabel(latest)}（${STATUS_LABEL[latest.status] || latest.status}）· 点击查看日志`;
+      summary.textContent = `最近：${jobLabel(latest)}（${STATUS_LABEL[latest.status] || latest.status}）`;
     } else {
       summary.textContent = "就绪 · 点击展开实时日志";
     }
@@ -97,7 +129,7 @@ export function createJobController(ctx) {
                 : `<span class="mono" style="font-size:11px;color:#71717A">${escapeHtml(STATUS_LABEL[j.status] || j.status)}</span>`}
             </div>
             <div class="mono" style="font-size:11px;color:#71717A;margin-top:2px">
-              ${escapeHtml(j.projectId || "global")} · ${escapeHtml((j.startedAt || "").slice(11))}
+              ${escapeHtml(projTitle(j.projectId) || j.projectId || "全局")} · ${escapeHtml((j.startedAt || "").slice(11, 16))}
             </div>
           </div>`;
       })
@@ -134,7 +166,7 @@ export function createJobController(ctx) {
     try {
       const res = await api.listJobs();
       const prevRunning = new Set(jobs.filter((j) => j.status === "running").map((j) => j.id));
-      jobs = res.jobs || [];
+      jobs = (res.jobs || []).filter((j) => !String(j.projectId || "").startsWith("ZZ-PYTEST-"));
       render();
       const stillRunning = jobs.some((j) => j.status === "running");
       const finished = jobs.filter((j) => prevRunning.has(j.id) && j.status !== "running");
@@ -159,7 +191,7 @@ export function createJobController(ctx) {
       const res = await api.runJob(action, projectId, params);
       const job = res.job;
       selectedJobId = job.id;
-      setOpen(true);
+      if (ctx.state.advanced) setOpen(true);
       await refresh();
       if (job.studioUrl) {
         ctx.toast(`已就绪：${job.studioUrl}`);
@@ -176,7 +208,7 @@ export function createJobController(ctx) {
         ctx.toast(`已生成离线审核页`);
         window.open(job.artifactUrl, "_blank", "noopener");
       } else {
-        ctx.toast(`已启动任务：${action}`);
+        ctx.toast(`已开始：${jobLabel({ action })}`);
       }
       return job;
     } catch (err) {

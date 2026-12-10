@@ -23,7 +23,7 @@ export function createStage(host, opts) {
   const total = Number(duration) || 0;
 
   host.innerHTML = `
-    <div class="stage-frame" style="aspect-ratio:${width} / ${height}">
+    <div class="stage-frame" style="aspect-ratio:${width} / ${height};--fw:${width};--fh:${height}">
       ${mode === "html"
         ? `<iframe class="stage-iframe" title="实时舞台" sandbox="allow-scripts" referrerpolicy="no-referrer"
              style="width:${width}px;height:${height}px"></iframe>`

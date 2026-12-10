@@ -197,7 +197,7 @@ def test_http_server_range_upload_and_jobs(tmp_path: Path):
         # 1. HTML 首页与 Overview
         st, _, html_bytes = _http_req(f"{base}/")
         assert st == 200
-        assert b"AI VIDEO STUDIO" in html_bytes
+        assert "视频工作台".encode() in html_bytes  # S15：品牌改为大白话
 
         st, _, ov_raw = _http_req(f"{base}/api/overview")
         assert st == 200
