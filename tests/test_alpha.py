@@ -233,3 +233,24 @@ def test_decode_rgba_follows_master_color_tags() -> None:
     assert "in_color_matrix=bt709" in alpha.decode_rgba({"color_space": "bt709"})
     assert "in_color_matrix=bt601" in alpha.decode_rgba({})
     assert "in_color_matrix=bt601" in alpha.decode_rgba(None)
+
+
+@pytest.mark.skipif(not _chrome_ok(), reason="需要 node 与 headless Chrome")
+def test_director_plain_mp4_tagged_bt709_and_color_accurate(tmp_path: Path) -> None:
+    """S13-B2：导演普通 MP4 与透明母版一致，按 BT.709 矩阵编码并写明 bt709 / sRGB 标记，按标记解码能还原设计色。"""
+    from tools._media import video_stream
+    page = tmp_path / "solid.html"
+    page.write_text(DIRECTOR_PAGE.replace("#bar{", "#bar{display:none;") % "#DF3628", encoding="utf-8")
+    out = tmp_path / "plain.mp4"
+    subprocess.run(["node", "tools/export_html_video.mjs", "--html", str(page), "--out", str(out),
+                    "--width", str(W), "--height", str(H), "--fps", str(FPS), "--duration", "0.2"],
+                   check=True, capture_output=True)
+    st = video_stream(probe(out)) or {}
+    assert (st.get("color_space"), st.get("color_transfer"), st.get("color_primaries")) == \
+        ("bt709", "iec61966-2-1", "bt709"), st
+    assert st.get("pix_fmt") == "yuv420p"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-frames:v", "1",
+                          "-vf", f"crop=8:8:{W // 2}:{H // 2},{alpha.decode_rgba(st)}", "-f", "rawvideo", "-"],
+                         check=True, capture_output=True).stdout
+    r, g, b = raw[0], raw[1], raw[2]
+    assert max(abs(r - 0xDF), abs(g - 0x36), abs(b - 0x28)) <= 4, (r, g, b)

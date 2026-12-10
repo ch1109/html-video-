@@ -233,7 +233,11 @@ async function run() {
             + "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv",
           "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0");
       } else {
+        // S13-B2：普通 MP4 与透明母版一致，按 BT.709 矩阵编码并写明 bt709 / sRGB 标记。
+        // 原先走 ffmpeg 默认的 BT.601 矩阵且无标记，按 BT.709 解读的播放器会轻微偏色（ADR-015 §7）
         ffArgs.push(
+          "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,"
+            + "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv",
           "-c:v", "libx264",
           "-pix_fmt", "yuv420p",
           "-crf", "17",
