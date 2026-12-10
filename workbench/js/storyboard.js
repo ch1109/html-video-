@@ -45,7 +45,8 @@ export async function renderStoryboardView(container, ctx) {
   const pid = ctx.state.activeProjectId || projects[0].projectId;
   const tl = await api.getTimeline(pid).catch(() => null);
   ctx.state.sbMode = ctx.state.sbMode || {};
-  const mode = ctx.state.sbMode[pid] || (tl && tl.shots.length ? "desk" : "structure");
+  // 有成片或导演 HTML 才有东西可精修；新建项目先落在结构编辑
+  const mode = ctx.state.sbMode[pid] || (tl && tl.shots.length && ((tl.exports || []).length || tl.hasDirectorHtml) ? "desk" : "structure");
   const cur = projects.find((p) => p.projectId === pid);
 
   container.innerHTML = `
@@ -80,7 +81,9 @@ async function renderStructureEditor(container, ctx, pid, tl) {
   const recipes = recipesRes.recipes || [];
   const readonly = tl?.readonly || null;
   // S14-T1.4：没有分镜时不再把默认模板当成真实时间线显示，明确提示并让用户自己选
-  let sbMissing = !detail.storyboard;
+  // 只在「会被误读成成片结构」时显示缺失态：已有成片、只读、或镜头来自 timing.json；全新项目照常给可编辑草稿
+  let sbMissing = !detail.storyboard
+    && ((detail.exports || []).length > 0 || Boolean(readonly) || tl?.shotSource === "timing-acts");
 
   let scriptDraft = detail.script || "";
   let sb = detail.storyboard

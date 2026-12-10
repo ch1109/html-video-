@@ -85,7 +85,6 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     audioUrl: tl.audio ? `/files/projects/${pid}/${tl.audio}` : null,
     videoUrl: latest ? `/files/projects/${pid}/${latest.path}` : null,
   });
-  stage.seek(curT);
 
   // ---------- 顶部版本绑定条 ----------
   function drawBinding() {
@@ -462,6 +461,12 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     if (head && duration) head.style.left = `${(t / duration) * 100}%`;
     $("#sd-play-shot").textContent = stage.playing ? "❚❚ 暂停" : "▶ 本镜及前后";
   });
+  stage.seek(curT);
+  {
+    const list = $("#sd-script-list");
+    const el = host.querySelector(`.sd-shot[data-shot="${selShot}"]`);
+    if (list && el) list.scrollTop += el.getBoundingClientRect().top - list.getBoundingClientRect().top - 8;
+  }
 
   $("#sd-play-shot").addEventListener("click", () => {
     if (stage.playing) { stage.pause(); return; }

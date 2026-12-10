@@ -144,3 +144,17 @@ def test_version_diff_ranges_and_summary():
     assert [x["changedFrames"] for x in s["byShot"]] == [2, 3]
     assert s["headline"].startswith("画面改动只在 SC01")
     assert vd.summarize([1.0] * 5, shots, 30)["headline"] == "两版画面逐帧一致"
+
+
+def test_feedback_carries_point_line_and_prompt(root: Path):
+    """T1.6：批注自动带上画面位置与所在旁白句；位置越界丢弃；修订指令里能看到它们。截图失败（假 mp4）不影响记录。"""
+    _director_project(root)
+    out = api.add_feedback(root, "P-NEW-DIR", {"timeSec": 2.0, "fps": 30, "comment": "右侧晚半拍",
+                                               "exportVersion": "v001", "point": {"x": 0.72, "y": 0.55}})
+    it = out["item"]
+    assert it["point"] == {"x": 0.72, "y": 0.55}
+    assert it["line"] == "三天付出"
+    assert "screenshot" not in it
+    assert "旁白「三天付出」" in out["agentPrompt"] and "横 72%、纵 55%" in out["agentPrompt"]
+    bad = api.add_feedback(root, "P-NEW-DIR", {"timeSec": 0.1, "fps": 30, "comment": "x", "point": {"x": 3, "y": 0.2}})["item"]
+    assert "point" not in bad

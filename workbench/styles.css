@@ -1900,3 +1900,46 @@ div.rev-warn { padding-left: 0; }
   .sd-grid { grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); }
   .sd-inspector { grid-column: 1 / -1; }
 }
+
+/* ================= S14 审片页：点选批注、版本差异、按用途交付、全片关键帧 ================= */
+.fb-ctx { font-size: 11px; color: var(--ink-muted); }
+.fb-howto { font-size: 12px; color: var(--ink-secondary); margin: 0 0 8px; text-wrap: pretty; }
+.fb-scope { border: 0; padding: 0; margin: 0; display: flex; gap: 14px; font-size: 12px; color: var(--ink-secondary); }
+.fb-scope label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.fb-more summary { font-size: 12px; color: var(--ink-muted); cursor: pointer; margin-bottom: 8px; }
+.fb-more[open] { display: flex; flex-direction: column; gap: 9px; }
+.fb-point-layer { position: absolute; inset: 0; cursor: crosshair; }
+.fb-point-dot, .fb-shot-dot {
+  position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+  border: 2px solid #fff; background: rgba(201, 59, 43, 0.85); box-shadow: 0 0 0 3px rgba(201, 59, 43, 0.35);
+  pointer-events: none;
+}
+.fb-shot-dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-width: 1.5px; box-shadow: none; }
+.fb-ctx-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; }
+.fb-shot { position: relative; flex: none; width: 54px; padding: 0; border: 1px solid var(--line-hair); border-radius: 4px; overflow: hidden; background: #000; cursor: zoom-in; }
+.fb-shot img { display: block; width: 100%; height: auto; }
+.fb-line { font-size: 12px; color: var(--ink-muted); text-wrap: pretty; }
+.cmp-diff { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; background: var(--bg-stage-panel); color: var(--ink-on-dark); font-size: 12px; border-top: 1px solid var(--line-on-dark); }
+.cmp-diff-text { flex: 1; min-width: 200px; }
+.cmp-diff-note { color: #A1A1AA; font-weight: 400; margin-left: 6px; }
+.deliver-purposes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.deliver-purposes li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line-hair); font-size: 13px; }
+.deliver-purposes li:last-child { border-bottom: 0; }
+.deliver-purposes li.is-off .dp-name { color: var(--ink-muted); }
+.dp-name { font-weight: 500; }
+.dp-why { font-size: 11px; color: var(--ink-muted); text-align: right; text-wrap: pretty; }
+.keyframes { padding: 12px; overflow: auto; max-height: 100%; width: 100%; align-self: stretch; box-sizing: border-box; }
+.keyframes-head { color: #A1A1AA; font-size: 12px; margin-bottom: 10px; }
+.keyframes-grid { display: grid; grid-template-columns: repeat(auto-fill, 132px); gap: 14px 12px; justify-content: center; }
+.kf { display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink-on-dark); text-align: left; cursor: pointer; font: inherit; }
+.kf-img { display: block; border-radius: 3px; background-repeat: no-repeat; background-color: #000; outline: 1px solid var(--line-on-dark); transition: outline-color 120ms ease; }
+.kf:hover .kf-img, .kf:focus-visible .kf-img { outline: 2px solid var(--accent-crimson); }
+.kf-meta { font-size: 10px; color: #A1A1AA; }
+.kf-line { font-size: 11px; line-height: 1.4; color: var(--ink-on-dark); text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) { .kf-img { transition: none; } }
+.rv-html-stage { display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.rv-html-stage-host { width: 100%; display: flex; justify-content: center; }
+.rv-html-stage-host .stage-frame { height: 520px; width: auto; max-width: 100%; }
+.rv-html-transport { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rv-html-note { font-size: 11px; color: #A1A1AA; }
+.rv-html-scrub { width: 100%; }

@@ -913,6 +913,35 @@ def _locate_shot(proj_dir: Path, frame: int) -> tuple[str | None, str | None]:
     return None, None
 
 
+def _feedback_context(root: Path, project_id: str, proj_dir: Path, entry: dict[str, Any], point: Any) -> dict[str, Any]:
+    """S14-T1.6：批注自动带上画面位置、所在旁白句与截图（截图失败不影响记批注）。"""
+    extra: dict[str, Any] = {}
+    if isinstance(point, dict):
+        try:
+            x, y = float(point.get("x")), float(point.get("y"))
+        except (TypeError, ValueError):
+            x = y = -1.0
+        if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0:
+            extra["point"] = {"x": round(x, 4), "y": round(y, 4)}
+    try:
+        tl = project_timeline.build(root, project_id)
+        t = float(entry["timeSec"])
+        line = next((s for s in tl["sentences"] if s["startSec"] - 0.05 <= t < s["endSec"] + 0.25), None)
+        if line:
+            extra["line"] = line["text"]
+    except (project_timeline.TimelineError, OSError, KeyError, ValueError):
+        pass
+    ver = entry.get("exportVersion")
+    if ver and re.fullmatch(r"v\d{3,}", str(ver)):
+        try:
+            res = workbench_frames.grab(root.resolve(), f"projects/{project_id}", [float(entry["timeSec"])], version=str(ver), tag=entry["id"])
+            if res.artifacts:
+                extra["screenshot"] = (root.resolve() / res.artifacts[0]).resolve().relative_to(proj_dir.resolve()).as_posix()
+        except Exception:  # noqa: BLE001 — 截图是锦上添花，任何失败都只是不带图
+            pass
+    return extra
+
+
 def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise WorkbenchError("INVALID_PAYLOAD", "批注内容须为 JSON 对象", 400)
@@ -961,6 +990,7 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
             "exportVersion": str(payload.get("exportVersion") or "").strip() or None,
             "history": [{"at": now, "by": "user", "from": None, "to": "open"}],
         }
+        entry.update(_feedback_context(root, project_id, proj_dir, entry, payload.get("point")))
         items.append(entry)
         workbench_feedback.save(proj_dir, items)
         items = workbench_feedback.load(proj_dir)
@@ -1029,6 +1059,18 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[s
         sev = "必改" if it.get("severity") == "must" else "建议"
         attr_tag = it.get("attribution") or "local-project"
         lines.append(f"- [{it.get('id')}][{sev}][{it.get('category', '质感')} · {attr_tag}] {loc} · {scope}：{it.get('comment')}")
+        ctx_bits = []
+        if it.get("exportVersion"):
+            ctx_bits.append(f"看的是 {it['exportVersion']}")
+        if it.get("line"):
+            ctx_bits.append(f"旁白「{it['line']}」")
+        pt = it.get("point")
+        if isinstance(pt, dict) and "x" in pt and "y" in pt:
+            ctx_bits.append(f"用户点在画面横 {round(float(pt['x']) * 100)}%、纵 {round(float(pt['y']) * 100)}% 处")
+        if it.get("screenshot"):
+            ctx_bits.append(f"截图 `{proj}/{it['screenshot']}`")
+        if ctx_bits:
+            lines.append("  - " + "；".join(ctx_bits))
         reopen_notes = [h.get("note") for h in it.get("history") or [] if h.get("to") == "reopened" and h.get("note")]
         if reopen_notes:
             lines.append(f"  - 用户退回说明：{reopen_notes[-1]}")
