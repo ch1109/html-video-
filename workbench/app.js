@@ -12,6 +12,7 @@ import { renderInboxView, collectTodos } from "./js/inbox.js";
 import { renderVideosView } from "./js/videos.js";
 import { renderWatchView } from "./js/watch.js";
 import { renderSystemView } from "./js/system.js";
+import { renderToolboxView } from "./js/toolbox.js";
 
 const mainCanvas = document.getElementById("main-canvas");
 const topbarTitle = document.getElementById("topbar-title");
@@ -28,7 +29,7 @@ const toastStack = document.getElementById("toast-stack");
 
 // S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们并自动打开高级功能）
 const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch"]);
-const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "system"]);
+const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "toolbox", "system"]);
 const ROUTE_ALIAS = { shot: "storyboard", library: "assets" };
 const ADV_KEY = "avs.advanced";
 
@@ -165,7 +166,7 @@ const ctx = {
         // 回退完整重绘
       }
     }
-    if (!["assets", "watch"].includes(state.route)) {
+    if (!["assets", "toolbox", "watch"].includes(state.route)) {
       renderCurrentRoute();
     }
   },
@@ -201,7 +202,7 @@ async function ensureActiveProject() {
 
 const TITLES = {
   inbox: "待我处理", tasks: "任务进度", videos: "全部视频", watch: "看片",
-  storyboard: "分镜精修", review: "完整审片台", projects: "作品管理", assets: "风格与素材库", system: "运行环境",
+  storyboard: "分镜精修", review: "完整审片台", projects: "作品管理", assets: "风格与素材库", toolbox: "工具箱", system: "运行环境",
 };
 
 function updateTopbar() {
@@ -291,6 +292,8 @@ async function renderCurrentRoute() {
       await renderStoryboardView(mainCanvas, ctx);
     } else if (state.route === "assets") {
       await renderAssetsView(mainCanvas, ctx);
+    } else if (state.route === "toolbox") {
+      await renderToolboxView(mainCanvas, ctx);
     } else if (state.route === "tasks") {
       await renderTasksView(mainCanvas, ctx);
     }
@@ -304,7 +307,7 @@ let selfSetHash = null;
 
 function buildHash(route, projectId, params) {
   const q = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== undefined && v !== null && v !== "")).toString();
-  const base = projectId && !["inbox", "tasks", "videos", "projects", "assets", "system"].includes(route)
+  const base = projectId && !["inbox", "tasks", "videos", "projects", "assets", "toolbox", "system"].includes(route)
     ? `#${route}/${encodeURIComponent(projectId)}`
     : `#${route}`;
   return q ? `${base}?${q}` : base;

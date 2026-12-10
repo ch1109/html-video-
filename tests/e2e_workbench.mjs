@@ -32,6 +32,8 @@ function setupSandbox() {
   fs.cpSync(path.join(REPO_ROOT, "scenes/SCN-lightbox-steps"), path.join(root, "scenes/SCN-lightbox-steps"), { recursive: true });
   fs.cpSync(path.join(REPO_ROOT, "scenes/SCN-lightbox-balance"), path.join(root, "scenes/SCN-lightbox-balance"), { recursive: true });
   fs.symlinkSync(path.join(REPO_ROOT, "tools"), path.join(root, "tools"));
+  // 工具箱页读开源工具目录（只读）
+  fs.cpSync(path.join(REPO_ROOT, "system/toolbox/catalog.json"), path.join(root, "system/toolbox/catalog.json"));
   const gsapSrc = path.join(REPO_ROOT, "node_modules/gsap/dist/gsap.min.js");
   const gsapDst = path.join(root, "node_modules/gsap/dist/gsap.min.js");
   fs.mkdirSync(path.dirname(gsapDst), { recursive: true });
@@ -451,10 +453,15 @@ async function run() {
       document.getElementById("prm-confirm-lock").checked = true;
     });
     await page.click("#prm-submit");
-    await page.waitForFunction(() => document.body.innerText.includes("STYLE-E2E-CAND@1.0.0"));
-    const promotedText = await page.evaluate(() => document.body.innerText);
-    assert.ok(promotedText.includes("STYLE-E2E-CAND@1.0.0"), "晋升后列表应展示 STYLE-E2E-CAND@1.0.0");
-    assert.ok(promotedText.includes("正式版 · 已锁定"), "晋升版本应展示正式版锁定状态（S15 大白话）");
+    // 版本号显示在版本切换里，风格编号只在悬停提示（S15 用语表）
+    await page.waitForSelector('[data-style-ver="STYLE-E2E-CAND"][data-ref="STYLE-E2E-CAND@1.0.0"]');
+    // 只看界面文字（版本切换、状态、标题），风格说明是内容，原样显示
+    const promotedText = await page.$eval("#style-card-STYLE-E2E-CAND", (el) =>
+      [...el.querySelectorAll(".style-vers, .status-pill, .section-title, .style-main")].map((n) => n.innerText).join(" | "));
+    assert.ok(promotedText.includes("正式版（不能再改）"), "晋升版本应展示正式版锁定状态（S15 大白话）");
+    assert.ok(!/STYLE-E2E-CAND|L5|候选/.test(promotedText), `风格卡不应出现编号或旧说法：${promotedText}`);
+    const libTabs = await page.$eval("#ast-subtabs", (el) => el.innerText);
+    assert.ok(libTabs.includes("镜头模板") && libTabs.includes("我的素材") && !libTabs.includes("工具箱"), `素材库标签应为大白话且不含工具箱：${libTabs}`);
 
     // 6. W2 从脚本到首版闭环：新建 PROJECT-E2E-W2 → 智能拆幕配参 → 首版向导 stopAfter="check"
     const screenshotDir = process.env.E2E_SCREENSHOT_DIR ? path.resolve(process.env.E2E_SCREENSHOT_DIR) : "";
@@ -723,6 +730,7 @@ async function run() {
       if (hit) scanErrs.push(`${hash}: ${hit}`);
     }
     assert.deepEqual(scanErrs, [], `默认页面出现术语：${scanErrs.join("；")}`);
+
     const visibleBtns = await page.$$eval("#main-canvas button", (els) => els.filter((b) => {
       const r = b.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && !b.closest("details:not([open])");
@@ -807,6 +815,24 @@ async function run() {
     await page.waitForFunction(() => [...document.querySelectorAll(".todo-card.is-done")].some((c) => c.innerText.includes("E2E 横屏看片") && c.innerText.includes("第 3 版")));
 
     assert.deepEqual(pageErrors, [], `页面 JS 错误: ${pageErrors.join("; ")}`);
+    // 12b. 高级功能 · 工具箱独立成页（#toolbox）：侧栏有入口，界面文字不带开发代号（工具目录里的开源项目名、视频名、安装命令除外）
+    await page.evaluate(() => { location.hash = "#toolbox"; });
+    await page.waitForSelector(".tbx-runner", { timeout: 20000 });
+    const tbx = await page.evaluate(async () => {
+      const { CODE_RE } = await import("/assets/js/words.js");
+      const root = document.getElementById("main-canvas").cloneNode(true);
+      root.querySelectorAll(".tbx-table, select, code, script, style").forEach((n) => n.remove());
+      const text = root.textContent.replace(/\s+/g, " ");
+      const m = text.match(CODE_RE) || text.match(/toolbox\.run|S\d+-J\d|观望|不采用|产物/);
+      return {
+        nav: Boolean(document.querySelector('#nav-adv [data-route="toolbox"][aria-current="page"]')),
+        h: document.querySelector("#main-canvas .page-h")?.textContent || "",
+        hit: m ? `${m[0]} @ …${text.slice(Math.max(0, m.index - 30), m.index + 30)}…` : "",
+      };
+    });
+    assert.ok(tbx.nav && tbx.h === "工具箱", `工具箱应是高级功能里的独立页：${JSON.stringify(tbx)}`);
+    assert.equal(tbx.hit, "", `工具箱页出现术语：${tbx.hit}`);
+
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);
     console.log(JSON.stringify({
       ok: true,
