@@ -330,6 +330,8 @@ function parseHash() {
     return;
   }
   selfSetHash = null;
+  // 不带地址打开时，地址栏补成 #inbox（与页面一致，刷新也回到这里）
+  if (!window.location.hash) history.replaceState(null, "", "#inbox");
   const raw = (window.location.hash || "#inbox").slice(1);
   const [pathPart, queryPart] = raw.split("?");
   const [routePart, pidPart] = pathPart.split("/");

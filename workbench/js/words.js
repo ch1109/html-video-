@@ -117,6 +117,18 @@ export function jobName(action) {
   return JOB[action] || "后台处理";
 }
 
+/** 不能验收的原因（qc_explain 的 stale / missing）→ 大白话；原文是工程说明，只放在悬停提示里。 */
+const BLOCKER = {
+  OUTPUT_CHECK_MISSING: "最新一版还没做自动检查",
+  NO_EXPORT: "还没有生成视频",
+  STALE_CHECK: "画面改过之后还没重新检查",
+  ARTIFACT_MISSING: "缺少一个需要的文件",
+  GATE_NOT_PASSED: "有一项素材没通过检查",
+};
+export function blockerSentence(b) {
+  return BLOCKER[b?.code] || "有一项检查没通过";
+}
+
 /** 自动检查项 → 一句问题 + 一句说明（数据仍来自 qc_explain）。 */
 export function qcSentence(it) {
   const raw = it?.raw;
@@ -132,7 +144,10 @@ export function qcSentence(it) {
         "一般建议开头不超过 1 秒、结尾不超过 1.5 秒。如果是故意留给观众看结论的落版画面，可以不管。"];
     }
     case "first-frame":
-      return ["第一帧几乎全黑", `平台用第一帧当预览时会是黑的。${it.hint ? it.hint.replace(/v0*(\d+)/g, "第 $1 版") : ""}`];
+      // 新看片页没有快捷键 C，指到「更多看片工具」里的按钮
+      return ["第一帧几乎全黑", `平台用第一帧当预览时会是黑的。${!it.hint ? ""
+        : /按 ?C/.test(it.hint) ? "可以在「更多看片工具」里把好看的一帧设成封面。"
+          : it.hint.replace(/v0*(\d+)/g, "第 $1 版")}`];
     case "static-run":
       return [`有 ${n(raw?.sec)} 秒画面不动`, "确认是不是故意停在这里（比如结尾落版）。"];
     case "blank-run":

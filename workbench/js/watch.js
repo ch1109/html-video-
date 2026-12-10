@@ -5,7 +5,7 @@
  */
 import { api, escapeHtml } from "./api.js";
 import { chip, sayToAgent, userText } from "./ui.js";
-import { aspectName, clock, durText, fbState, qcSentence, styleName, ver, verNum } from "./words.js";
+import { aspectName, blockerSentence, clock, durText, fbState, qcSentence, styleName, ver, verNum } from "./words.js";
 
 const SENT = new Set(["open", "reopened", "in_progress"]);
 
@@ -186,14 +186,14 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const q = detail.qc;
     if (!q) return `<h3 class="wz-h">自动检查</h3><p class="wz-muted">还没有检查记录。</p>`;
     const onLatest = curExp() === latest();
-    const blockers = [...(q.stale || []), ...(q.missing || []),
-      ...(q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: qcSentence(it)[0] }))];
+    const blockers = [...(q.stale || []), ...(q.missing || [])].map((b) => ({ text: blockerSentence(b), raw: b.text }))
+      .concat((q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: qcSentence(it)[0], raw: it.title })));
     const review = (q.items || []).filter((it) => it.state === "needs-review");
     const open = review.filter((it) => !it.acked);
     return `
       <h3 class="wz-h">自动检查 <small>${blockers.length ? "有问题要先处理" : (open.length ? `${open.length} 处请你判断` : "没有问题")}</small></h3>
       ${!onLatest ? `<p class="wz-muted">自动检查针对最新一版。</p>` : ""}
-      ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => escapeHtml(b.text)).join("；")}
+      ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}
         <button class="btn btn-sm" type="button" id="wz-recheck">重新检查</button></div>` : ""}
       ${review.map((it) => {
         const [q1, why] = qcSentence(it);
@@ -614,14 +614,14 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   function openAccept() {
     const q = detail.qc || { items: [], stale: [], missing: [], needsReview: [] };
     const target = latest();
-    const blockers = [...(q.stale || []), ...(q.missing || []), ...(q.items || []).filter((it) => it.state === "fail")
-      .map((it) => ({ text: qcSentence(it)[0] }))];
+    const blockers = [...(q.stale || []), ...(q.missing || [])].map((b) => ({ text: blockerSentence(b), raw: b.text }))
+      .concat((q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: qcSentence(it)[0], raw: it.title })));
     const unacked = (q.items || []).filter((it) => it.state === "needs-review" && !it.acked);
     const voice = task?.projectView?.placeholderVoice || task?.voice === "placeholder";
     ctx.openModal(`验收${ver(target.version)}`, `
       <form id="ac-form" class="form-stack">
         <p class="say-lead">${userText(title)} · ${escapeHtml(aspectName(W, H))}</p>
-        ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => escapeHtml(b.text)).join("；")}。请让 Agent 先处理。</div>` : ""}
+        ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}。请让 Agent 先处理。</div>` : ""}
         ${unacked.length ? `<div class="warn-note">还有 ${unacked.length} 处自动检查你没看：${unacked.map((it) => escapeHtml(qcSentence(it)[0])).join("；")}。勾选下面的框就算你看过了。</div>` : ""}
         ${voice ? `<div class="warn-note">现在是电脑合成的占位配音。可以先验收画面，配音换好后再出一版。</div>` : ""}
         <label class="check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我从头到尾看完了，这一版可以用</label>
