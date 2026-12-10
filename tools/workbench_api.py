@@ -1190,6 +1190,62 @@ def _expand_query_terms(query: str) -> list[str]:
     return expanded
 
 
+MEDIA_SLOTS = ("mediaSrc", "mediaAsset")
+
+
+def use_media_api(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """S14-T3.4：把素材库里的一项用到项目里。
+
+    先复制进项目并登记 assets.json（沿用 asset_acquire：授权不是 commercial-ok 的拒绝）；
+    给了 sceneId 且该幕配方有素材位（mediaSrc / mediaAsset）时，再把素材位指向它——只改这一幕。
+    没有素材位（或导演直写项目）时只导入，由前端记一条批注交给 Agent。
+    """
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    _ensure_writable(proj_dir)
+    cfg = _read_json_safe(proj_dir / "project.json") or {}
+    if cfg.get("status") == "approved":
+        raise WorkbenchError("PROJECT_APPROVED", "项目已批准，不能再换素材；要改请先克隆一份", 409)
+    asset_id = validate_ident(str(payload.get("assetId") or ""), "assetId")
+    cat = (_read_json_safe(root / "media" / "catalog.json") or {}).get("assets") or []
+    asset = next((a for a in cat if isinstance(a, dict) and a.get("id") == asset_id), None)
+    if asset is None:
+        raise WorkbenchError("ASSET_NOT_FOUND", f"素材库里没有 {asset_id}", 404)
+    if asset.get("type") not in ("image", "video"):
+        raise WorkbenchError("ASSET_TYPE_UNSUPPORTED", "只有图片和视频能放进镜头；音效、字体请在批注里告诉 Agent", 400)
+    res = asset_acquire.acquire({"provider": "local", "path": asset.get("path"), "license": asset.get("license"),
+                                 "tags": asset.get("tags") or [], "remoteId": asset_id},
+                                project=proj_dir, root=root, asset_id=asset_id, purpose="工作台「加入本镜」")
+    if res.status in ("blocked", "fail") or not res.artifacts:
+        msg = "；".join(str(i.get("message") or "") for i in res.issues) or "导入失败"
+        raise WorkbenchError(str(res.issues[0].get("code")) if res.issues else "ASSET_IMPORT_FAILED", msg, 400)
+    rel = res.artifacts[0]
+    out: dict[str, Any] = {"assetId": asset_id, "path": rel, "url": f"/files/projects/{pid}/{rel}",
+                           "license": asset.get("license"), "bound": None}
+    scene_id = str(payload.get("sceneId") or "").strip()
+    if not scene_id:
+        return out
+    scene_id = validate_ident(scene_id, "sceneId")
+    sb = _read_json_safe(proj_dir / "plan" / "storyboard.json")
+    scene = next((sc for sc in (sb or {}).get("scenes") or [] if sc.get("sceneId") == scene_id), None)
+    if scene is None:
+        raise WorkbenchError("SCENE_NOT_FOUND", f"分镜里没有 {scene_id}", 404)
+    ref = scene.get("recipeRef")
+    recipe_dir = _recipe.resolve_recipe_dir(root, str(ref)) if ref else None
+    props = ((_read_json_safe(recipe_dir / "manifest.json") or {}).get("paramsSchema") or {}).get("properties") if recipe_dir else None
+    slot = next((k for k in MEDIA_SLOTS if isinstance(props, dict) and k in props), None)
+    if slot is None:
+        out["reason"] = "这一幕的配方没有素材位" if ref else "这一幕没有绑定配方（导演直写），画面由 Agent 写"
+        return out
+    params = scene.setdefault("params", {})
+    out["bound"] = {"sceneId": scene_id, "slot": slot, "from": params.get(slot) or None, "to": rel}
+    params[slot] = rel
+    save_storyboard(root, pid, sb)
+    return out
+
+
 def list_media(root: Path, *, query: str = "", media_type: str = "", license_filter: str = "") -> dict[str, Any]:
     cat_path = root / "media" / "catalog.json"
     data = _read_json_safe(cat_path) or {}

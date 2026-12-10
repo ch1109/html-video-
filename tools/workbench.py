@@ -338,6 +338,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.version_diff_api(self.root, m.group(1), (qs.get("a") or [None])[0], (qs.get("b") or [None])[0]))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/media-use", path)
+        if m and method == "POST":
+            self._send_json(200, api.use_media_api(self.root, m.group(1), self._read_json_body()))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/cues", path)
         if m and method == "GET":
             self._send_json(200, api.get_cues_api(self.root, m.group(1)))

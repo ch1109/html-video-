@@ -1,0 +1,166 @@
+/**
+ * S14-T3.4 / T3.5：素材卡的两个主动作。
+ * - 加入本镜：导入项目并登记；目标幕的配方有素材位就直接换上，否则记一条批注交给 Agent。
+ * - 去背景 / 放大：先导入项目，再在断网沙箱跑本机工具，完成后左右对照；可直接换到某一幕。
+ */
+import { api, escapeHtml } from "./api.js";
+
+const TOOLS = {
+  matte: { label: "去背景", params: { model: "general" } },
+  upscale: { label: "放大 2×", params: { model: "photo", scale: 2 } },
+};
+
+async function writableProjects(ctx) {
+  const list = (await api.listProjects().catch(() => ({ projects: [] }))).projects || [];
+  return list.filter((p) => !p.archived && !p.inferred && p.status !== "approved");
+}
+
+function projectSelectHtml(ctx, projects) {
+  return projects.length
+    ? projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === ctx.state.activeProjectId ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}</option>`).join("")
+    : `<option value="">没有可修改的项目（已批准、已归档的不能改）</option>`;
+}
+
+function mediaHtml(url, type, alt) {
+  return type === "video"
+    ? `<video src="${escapeHtml(url)}" muted loop playsinline autoplay controls aria-label="${escapeHtml(alt)}"></video>`
+    : `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}">`;
+}
+
+async function sceneOptions(pid, recipes) {
+  const d = await api.getProject(pid);
+  const scenes = d.storyboard?.scenes || [];
+  return scenes.map((s) => {
+    const r = recipes.find((x) => s.recipeRef && String(s.recipeRef).startsWith(`${x.id}@`));
+    const props = r?.paramsSchema?.properties || {};
+    const slot = ["mediaSrc", "mediaAsset"].find((k) => k in props);
+    return { id: s.sceneId, title: s.title || "", recipe: r?.title || s.recipeRef || "导演直写", slot, cur: slot ? s.params?.[slot] : null };
+  });
+}
+
+/** 选好幕以后：有素材位就换，没有就记批注。返回给用户看的一句话。 */
+async function placeInScene(pid, sceneId, asset, path, note) {
+  const out = await api.useMedia(pid, { assetId: asset.id, sceneId });
+  if (out.bound) {
+    return `${sceneId} 的素材位已${out.bound.from ? "替换" : "填上"}为 ${asset.id}，其他幕没动；重新装配后生效`;
+  }
+  const fb = await api.addFeedback(pid, {
+    timeSec: 0, fps: 30, frame: 0, category: "构图", severity: "suggest", attribution: "local-project",
+    sceneId,
+    comment: `${sceneId} 用素材 ${asset.id}（已导入项目：${path || out.path}，授权 ${asset.license}）。${out.reason || ""}。${note || ""}`.replace(/。+/g, "。"),
+  });
+  return `${out.reason || "这一幕没有素材位"}，已导入项目并记批注 ${fb.item.id}，复制修订指令给 Agent 即可`;
+}
+
+export function openUseModal(ctx, asset, recipes) {
+  return openModal(ctx, asset, recipes, null);
+}
+
+export function openToolModal(ctx, asset, recipes, toolId) {
+  return openModal(ctx, asset, recipes, toolId);
+}
+
+async function openModal(ctx, asset, recipes, toolId) {
+  const tool = toolId ? TOOLS[toolId] : null;
+  const projects = await writableProjects(ctx);
+  ctx.openModal(tool ? `${tool.label} · ${asset.id}` : `加入本镜 · ${asset.id}`, `
+    <div class="mu">
+      <div class="form-grid-2">
+        <div class="field"><label class="field-label" for="mu-proj">项目</label><select class="select" id="mu-proj">${projectSelectHtml(ctx, projects)}</select></div>
+        <div class="field"><label class="field-label" for="mu-scene">${tool ? "处理后放到哪一幕（可不选）" : "哪一幕"}</label><select class="select" id="mu-scene"></select></div>
+      </div>
+      <p class="rc-note" id="mu-plan" aria-live="polite"></p>
+      <div class="rc-try-actions">
+        <button class="btn btn-sm btn-primary" id="mu-go" ${projects.length ? "" : "disabled"}>${tool ? `导入并${tool.label}` : "加入"}</button>
+        <span class="rc-status" id="mu-status" aria-live="polite"></span>
+      </div>
+      <div class="mu-compare" id="mu-compare"></div>
+    </div>`);
+
+  const projSel = document.getElementById("mu-proj");
+  const sceneSel = document.getElementById("mu-scene");
+  const plan = document.getElementById("mu-plan");
+  const status = document.getElementById("mu-status");
+  const goBtn = document.getElementById("mu-go");
+  let scenes = [];
+
+  const explain = () => {
+    const sc = scenes.find((s) => s.id === sceneSel.value);
+    if (!sc) {
+      plan.textContent = tool ? "只导入并处理，不放进镜头；处理完可以在对照里再选一幕。" : "先选一幕。";
+      return;
+    }
+    plan.textContent = sc.slot
+      ? `${sc.id} 用的是「${sc.recipe}」，有素材位 ${sc.slot}${sc.cur ? `（现在是 ${sc.cur}）→ 会被替换` : "（现在空着）→ 会填上"}；只改这一幕。`
+      : `${sc.id} 是「${sc.recipe}」，没有可直接替换的素材位：素材会导入项目，再记一条批注交给 Agent。`;
+  };
+  async function loadScenes() {
+    scenes = projSel.value ? await sceneOptions(projSel.value, recipes).catch(() => []) : [];
+    sceneSel.innerHTML = `${tool ? `<option value="">先不放</option>` : ""}${scenes.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.id)} · ${escapeHtml(s.title)}（${escapeHtml(s.recipe)}）</option>`).join("")}`;
+    if (!tool && !scenes.length) plan.textContent = "这个项目还没有分镜，素材会只导入项目。";
+    else explain();
+  }
+  projSel.addEventListener("change", loadScenes);
+  sceneSel.addEventListener("change", explain);
+  await loadScenes();
+
+  goBtn.addEventListener("click", async () => {
+    const pid = projSel.value;
+    if (!pid) return;
+    goBtn.disabled = true;
+    try {
+      if (!tool) {
+        status.textContent = "正在导入…";
+        const msg = sceneSel.value
+          ? await placeInScene(pid, sceneSel.value, asset, null, "")
+          : `已导入项目：${(await api.useMedia(pid, { assetId: asset.id })).path}`;
+        ctx.closeModal();
+        ctx.toast(msg);
+        return;
+      }
+      status.textContent = "正在导入…";
+      const imp = await api.useMedia(pid, { assetId: asset.id });
+      status.textContent = `正在${tool.label}（断网沙箱，本机运行，视频会久一些）…`;
+      const name = `${asset.id}-${toolId}`.replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 60);
+      const { job } = await api.runJob("toolbox_run", pid, { tool: toolId, input: imp.path, name, ...tool.params });
+      let j = job;
+      while (["queued", "running"].includes(j.status)) {
+        await new Promise((r) => setTimeout(r, 1500));
+        j = (await api.getJob(job.id)).job || j;
+      }
+      if (j.status !== "done") throw new Error(`${tool.label}没成功（${j.status}），在任务控制台看日志`);
+      const out = (String(j.logs || "").match(/"artifacts":\s*\[\s*"([^"]+)"/) || [])[1];
+      if (!out) throw new Error("没找到处理结果，在任务控制台看日志");
+      status.textContent = "";
+      const after = `/files/projects/${pid}/${out}`;
+      const vid = /\.(mov|mp4|webm)$/i.test(out);
+      document.getElementById("mu-compare").innerHTML = `
+        <div class="mu-pair">
+          <figure><figcaption>处理前</figcaption>${mediaHtml(imp.url, asset.type, "处理前")}</figure>
+          <figure class="mu-after"><figcaption>${escapeHtml(tool.label)}后</figcaption>${vid && /\.mov$/i.test(out)
+            ? `<div class="mu-nopreview">ProRes 透明母版浏览器不能直接播放：<span class="mono">${escapeHtml(out)}</span></div>`
+            : mediaHtml(after, vid ? "video" : "image", "处理后")}</figure>
+        </div>
+        <p class="rc-note">结果已存为项目素材（<span class="mono">${escapeHtml(out)}</span>，授权沿用源素材 ${escapeHtml(asset.license)}）。</p>
+        ${sceneSel.value ? `<div class="rc-try-actions"><button class="btn btn-sm btn-primary" id="mu-place">放到 ${escapeHtml(sceneSel.value)}</button></div>` : ""}`;
+      document.getElementById("mu-place")?.addEventListener("click", async (e) => {
+        e.currentTarget.disabled = true;
+        try {
+          const fb = await api.addFeedback(pid, {
+            timeSec: 0, fps: 30, frame: 0, category: "构图", severity: "suggest", attribution: "local-project", sceneId: sceneSel.value,
+            comment: `${sceneSel.value} 换用处理后的素材 ${out}（由 ${asset.id} ${tool.label}得到）。`,
+          });
+          ctx.closeModal();
+          ctx.toast(`已记批注 ${fb.item.id}：处理后的素材交给 Agent 放进 ${sceneSel.value}`);
+        } catch (err) {
+          e.currentTarget.disabled = false;
+          ctx.toast(err.message || "记批注失败", true);
+        }
+      });
+    } catch (err) {
+      status.textContent = err.message || "失败";
+    } finally {
+      goBtn.disabled = false;
+    }
+  });
+}

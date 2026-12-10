@@ -86,3 +86,44 @@ def test_references_carry_video_and_shot_table(root: Path):
     assert r["shots"] == [{"i": 0, "startSec": 0, "endSec": 2.5, "keyframeUrl": "/files/references/REF-X/keyframes/shot-00.jpg", "text": "第一句第二句"}]
     urls = {e["id"]: e["videoUrl"] for e in out["examples"]}
     assert urls == {"GEX-1": "/files/references/REF-X/source/ref.mp4", "GEX-2": "/files/projects/P-HF/exports/v001.mp4", "GEX-3": None}
+
+
+def _media_root(root: Path) -> None:
+    import shutil
+    shutil.copytree(Path(__file__).resolve().parents[1] / "scenes" / "SCN-lightbox-broll", root / "scenes" / "SCN-lightbox-broll")
+    (root / "media" / "footage").mkdir(parents=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "lavfi", "-i", "color=c=blue:s=64x64", "-frames:v", "1",
+                    str(root / "media" / "footage" / "AST-PIC.png")], check=True)
+    (root / "media" / "footage" / "AST-REF.png").write_bytes((root / "media" / "footage" / "AST-PIC.png").read_bytes())
+    (root / "media" / "catalog.json").write_text(json.dumps({"assets": [
+        {"id": "AST-PIC", "type": "image", "path": "media/footage/AST-PIC.png", "license": "commercial-ok"},
+        {"id": "AST-REF", "type": "image", "path": "media/footage/AST-REF.png", "license": "reference-only"},
+        {"id": "SFX-x", "type": "sfx", "path": "media/sfx/x.wav", "license": "commercial-ok"}]}), encoding="utf-8")
+
+
+def test_media_use_imports_and_binds_only_that_scene(root: Path):
+    """T3.4：导入项目并登记；有素材位的幕只改这一幕；授权与类型不对的拒绝。"""
+    _media_root(root)
+    p = _recipe_project(root, "P-HF", "hyperframes", "SCN-lightbox-broll@0.1.0")
+    sb = json.loads((p / "plan" / "storyboard.json").read_text(encoding="utf-8"))
+    sample = json.loads((root / "scenes" / "SCN-lightbox-broll" / "examples" / "short.json").read_text(encoding="utf-8"))
+    sample = {k: v for k, v in sample.items() if k not in ("mediaSrc", "mediaAsset", "framePrefix", "frameStart", "frameEnd")}
+    sb["scenes"][0]["params"] = dict(sample)
+    sb["scenes"].append({"sceneId": "SC02", "recipeRef": "SCN-lightbox-broll@0.1.0",
+                         "shots": [{"shotId": "S002", "startFrame": 90, "endFrameExclusive": 150}], "params": {**sample, "mediaSrc": "keep.png"}})
+    (p / "plan" / "storyboard.json").write_text(json.dumps(sb), encoding="utf-8")
+
+    only = api.use_media_api(root, "P-HF", {"assetId": "AST-PIC"})
+    assert only["bound"] is None and (p / only["path"]).is_file()
+    assert any(a["id"] == "AST-PIC" for a in json.loads((p / "assets" / "assets.json").read_text(encoding="utf-8"))["assets"])
+
+    out = api.use_media_api(root, "P-HF", {"assetId": "AST-PIC", "sceneId": "SC01"})
+    assert out["bound"] == {"sceneId": "SC01", "slot": "mediaSrc", "from": None, "to": only["path"]}
+    after = json.loads((p / "plan" / "storyboard.json").read_text(encoding="utf-8"))
+    assert after["scenes"][0]["params"]["mediaSrc"] == only["path"]
+    assert after["scenes"][1]["params"]["mediaSrc"] == "keep.png"
+
+    for aid, code in (("AST-REF", "LICENSE_UNVERIFIED"), ("SFX-x", "ASSET_TYPE_UNSUPPORTED"), ("AST-NOPE", "ASSET_NOT_FOUND")):
+        with pytest.raises(api.WorkbenchError) as e:
+            api.use_media_api(root, "P-HF", {"assetId": aid})
+        assert e.value.code == code

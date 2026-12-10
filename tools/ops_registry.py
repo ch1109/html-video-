@@ -207,6 +207,11 @@ def h_cues_get(ctx, a):
     return api.get_cues_api(ctx.root, pid)
 
 
+def h_media_use(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.use_media_api(ctx.root, pid, {k: a[k] for k in ("assetId", "sceneId") if k in a})
+
+
 def h_cues_set(ctx, a):
     pid, _ = _project(ctx, a)
     return api.save_cues_api(ctx.root, pid, {k: a[k] for k in ("cues", "text", "note") if k in a})
@@ -632,6 +637,10 @@ def _build() -> dict[str, Op]:
            rest=(("GET", PP + "/version-diff"),), cli="version_diff.py"),
         Op("project.cues_get", "导演直写工程的可调块：时间点（AVS:CUES）与文字（AVS:TEXT）的当前值和允许范围",
            P_ONLY, "read", h_cues_get, rest=(("GET", PP + "/cues"),), cli="director_cues.py"),
+        Op("project.media_use", "把素材库里的一项（图片或视频，须 commercial-ok）导入项目并登记 assets.json；"
+           "给 sceneId 且该幕配方有素材位（mediaSrc / mediaAsset）时只改这一幕的素材位，否则只导入",
+           _obj({"projectId": S_PID, "assetId": S_STR, "sceneId": S_STR}, ("projectId", "assetId")),
+           "project", h_media_use, rest=(("POST", PP + "/media-use"),)),
         Op("project.cues_set", "改导演可调块：cues 为 {key: 秒}，text 为 {key: 文字}；时间点限所属幕内、文字限长，"
            "块外字节不变；改动记入 review/local-edits.json。写完工程与成片不再一致，要出新版本请走 project.revise",
            _obj({"projectId": S_PID, "cues": {"type": "object", "additionalProperties": {"type": "number"}},

@@ -5,6 +5,7 @@ import { api, escapeHtml, safeColorCss } from "./api.js";
 import { mountToolbox } from "./toolbox.js";
 import { bindRecipeCards, renderRecipeCardsHtml } from "./recipetry.js";
 import { bindRefStudy, renderRefStudyHtml } from "./refstudy.js";
+import { openToolModal, openUseModal } from "./mediause.js";
 
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
@@ -383,76 +384,6 @@ export async function renderAssetsView(container, ctx) {
   function renderMediaTab() {
     return `
       <div style="display:flex;flex-direction:column;gap:16px">
-        <!-- 统一供应链路线真实状态 (asset_acquire) -->
-        <section class="panel panel-tight">
-          <div class="section-head" style="margin-bottom:8px">
-            <h3 class="section-title">多源供应路线真实状态（asset_acquire）</h3>
-            <span class="section-sub">无授权或无密钥路线严格保持阻塞，绝不假冒就绪</span>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            ${providers.map((pv) => `
-              <div class="status-pill" title="${escapeHtml(pv.detail)}">
-                <span class="status-dot ${pv.state === "ready" ? "dot-pass" : "dot-fail"}"></span>
-                <strong>${escapeHtml(pv.label)}</strong>
-                <span class="mono" style="color:#71717A">${escapeHtml(pv.detail)}</span>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        <!-- 拖拽上传入库区 -->
-        <section class="dropzone" id="media-dropzone">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-            <div>
-              <h3 class="section-title">拖拽或选择素材入库（自动探针 + 缩略图 + catalog 索引）</h3>
-              <div class="section-sub">支持 MP4 / MOV / PNG / JPG / WEBP / WAV / MP3；实际调用 tools/media_ingest.py 落盘至 media/footage/</div>
-            </div>
-            <label class="btn btn-primary btn-sm" style="cursor:pointer">
-              选择本地文件
-              <input type="file" id="media-file-input" hidden accept=".mp4,.mov,.mkv,.webm,.png,.jpg,.jpeg,.webp,.wav,.mp3,.m4a,.aac">
-            </label>
-          </div>
-
-          <form id="media-upload-form" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(24,24,27,0.08);${pendingFile ? "" : "display:none"}">
-            <div class="form-grid-3" style="margin-bottom:10px">
-              <div class="field">
-                <label class="field-label">已选文件</label>
-                <input class="input mono" id="up-filename" readonly value="${escapeHtml(pendingFile?.name || "")}">
-              </div>
-              <div class="field">
-                <label class="field-label">资产 ID (唯一)</label>
-                <input class="input mono" name="assetId" required value="${escapeHtml(pendingFile ? `AST-${pendingFile.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]/g, "-").toUpperCase()}` : "")}">
-              </div>
-              <div class="field">
-                <label class="field-label">授权许可</label>
-                <select class="select" name="license">
-                  <option value="commercial-ok">commercial-ok（可商用）</option>
-                  <option value="reference-only">reference-only（仅参考）</option>
-                  <option value="restricted">restricted（受限）</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-grid-3" style="margin-bottom:10px">
-              <div class="field">
-                <label class="field-label">标签 (逗号分隔)</label>
-                <input class="input" name="tags" placeholder="broll, macro, darkroom">
-              </div>
-              <div class="field">
-                <label class="field-label">可选 VFR 转 CFR (fps)</label>
-                <input class="input mono" name="cfrFps" type="number" step="1" placeholder="留空保持原帧率">
-              </div>
-              <div class="field">
-                <label class="field-label">备注说明</label>
-                <input class="input" name="notes" placeholder="用途或拍摄来源">
-              </div>
-            </div>
-            <div style="display:flex;justify-content:flex-end;gap:8px">
-              <button type="button" class="btn btn-ghost btn-sm" id="up-cancel">取消</button>
-              <button type="submit" class="btn btn-primary btn-sm">探针校验并写入素材库</button>
-            </div>
-          </form>
-        </section>
-
         <!-- 搜索过滤 -->
         <div class="filter-bar" style="margin-bottom:0">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -506,14 +437,98 @@ export async function renderAssetsView(container, ctx) {
                   </div>
                   <div class="mono" style="font-size:11px;color:#71717A;display:flex;justify-content:space-between;align-items:center;gap:6px">
                     <span>${m.width ? `${m.width}×${m.height}` : ""} ${m.fps ? `@${m.fps}fps` : ""} ${m.durationSec ? `· ${m.durationSec}s` : ""}</span>
-                    <button class="btn btn-xs btn-ghost" data-copy-path="${escapeHtml(a.path || "")}">复制路径</button>
+                    <button class="btn btn-xs btn-ghost" data-copy-path="${escapeHtml(a.path || "")}" title="复制给 Agent 用">复制路径</button>
                   </div>
                   ${a.notes ? `<div style="font-size:12px;color:#52525B">${escapeHtml(a.notes)}</div>` : ""}
                   <div class="tag-row">${(a.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
+                  ${["image", "video"].includes(a.type) ? `
+                    <div class="mu-actions">
+                      ${a.license === "commercial-ok"
+                        ? `<button class="btn btn-xs btn-primary" data-media-use="${escapeHtml(a.id)}">加入本镜</button>`
+                        : `<span class="mu-why" title="只有 commercial-ok 的素材能进成片">${escapeHtml(a.license)}：不能进成片</span>`}
+                      <button class="btn btn-xs" data-media-tool="matte" data-asset="${escapeHtml(a.id)}">去背景</button>
+                      <button class="btn btn-xs" data-media-tool="upscale" data-asset="${escapeHtml(a.id)}">放大</button>
+                    </div>` : ""}
                 </div>
               </article>`;
           }).join("") || `<div class="empty-state">无匹配素材。</div>`}
         </section>
+        <details class="mu-fold" ${pendingFile ? "open" : ""}>
+          <summary>上传新素材</summary>
+        <!-- 拖拽上传入库区 -->
+        <section class="dropzone" id="media-dropzone">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div>
+              <h3 class="section-title">拖拽或选择素材入库（自动探针 + 缩略图 + catalog 索引）</h3>
+              <div class="section-sub">支持 MP4 / MOV / PNG / JPG / WEBP / WAV / MP3；实际调用 tools/media_ingest.py 落盘至 media/footage/</div>
+            </div>
+            <label class="btn btn-primary btn-sm" style="cursor:pointer">
+              选择本地文件
+              <input type="file" id="media-file-input" hidden accept=".mp4,.mov,.mkv,.webm,.png,.jpg,.jpeg,.webp,.wav,.mp3,.m4a,.aac">
+            </label>
+          </div>
+
+          <form id="media-upload-form" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(24,24,27,0.08);${pendingFile ? "" : "display:none"}">
+            <div class="form-grid-3" style="margin-bottom:10px">
+              <div class="field">
+                <label class="field-label">已选文件</label>
+                <input class="input mono" id="up-filename" readonly value="${escapeHtml(pendingFile?.name || "")}">
+              </div>
+              <div class="field">
+                <label class="field-label">资产 ID (唯一)</label>
+                <input class="input mono" name="assetId" required value="${escapeHtml(pendingFile ? `AST-${pendingFile.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]/g, "-").toUpperCase()}` : "")}">
+              </div>
+              <div class="field">
+                <label class="field-label">授权许可</label>
+                <select class="select" name="license">
+                  <option value="commercial-ok">commercial-ok（可商用）</option>
+                  <option value="reference-only">reference-only（仅参考）</option>
+                  <option value="restricted">restricted（受限）</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-3" style="margin-bottom:10px">
+              <div class="field">
+                <label class="field-label">标签 (逗号分隔)</label>
+                <input class="input" name="tags" placeholder="broll, macro, darkroom">
+              </div>
+              <div class="field">
+                <label class="field-label">可选 VFR 转 CFR (fps)</label>
+                <input class="input mono" name="cfrFps" type="number" step="1" placeholder="留空保持原帧率">
+              </div>
+              <div class="field">
+                <label class="field-label">备注说明</label>
+                <input class="input" name="notes" placeholder="用途或拍摄来源">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px">
+              <button type="button" class="btn btn-ghost btn-sm" id="up-cancel">取消</button>
+              <button type="submit" class="btn btn-primary btn-sm">探针校验并写入素材库</button>
+            </div>
+          </form>
+        </section>
+
+        </details>
+        <details class="panel panel-tight mu-fold">
+          <summary>素材来源（${providers.filter((pv) => pv.state === "ready").length} 条可用 / ${providers.length} 条）</summary>
+        <!-- 统一供应链路线真实状态 (asset_acquire) -->
+        <section>
+          <div class="section-head" style="margin-bottom:8px">
+            <h3 class="section-title">多源供应路线真实状态（asset_acquire）</h3>
+            <span class="section-sub">无授权或无密钥路线严格保持阻塞，绝不假冒就绪</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            ${providers.map((pv) => `
+              <div class="status-pill" title="${escapeHtml(pv.detail)}">
+                <span class="status-dot ${pv.state === "ready" ? "dot-pass" : "dot-fail"}"></span>
+                <strong>${escapeHtml(pv.label)}</strong>
+                <span class="mono" style="color:#71717A">${escapeHtml(pv.detail)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        </details>
       </div>
     `;
   }
@@ -551,6 +566,14 @@ export async function renderAssetsView(container, ctx) {
     if (subTab === "toolbox") mountToolbox(container.querySelector("#toolbox-mount"), ctx);
     if (subTab === "recipes") bindRecipeCards(container, ctx, recipes);
     if (subTab === "refs") bindRefStudy(container, ctx, refs, examples);
+    container.querySelectorAll("[data-media-use]").forEach((b) => b.addEventListener("click", () => {
+      const a = mediaList.find((x) => x.id === b.dataset.mediaUse);
+      if (a) openUseModal(ctx, a, recipes);
+    }));
+    container.querySelectorAll("[data-media-tool]").forEach((b) => b.addEventListener("click", () => {
+      const a = mediaList.find((x) => x.id === b.dataset.asset);
+      if (a) openToolModal(ctx, a, recipes, b.dataset.mediaTool);
+    }));
     container.querySelector("#btn-mix-check")?.addEventListener("click", openMixModal);
     container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
     container.querySelectorAll("[data-promote-style]").forEach((el) => {

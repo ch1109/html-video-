@@ -997,6 +997,33 @@
       }
     },
     {
+      "id": "project.media_use",
+      "summary": "把素材库里的一项（图片或视频，须 commercial-ok）导入项目并登记 assets.json；给 sceneId 且该幕配方有素材位（mediaSrc / mediaAsset）时只改这一幕的素材位，否则只导入",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "assetId": {
+            "type": "string"
+          },
+          "sceneId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "assetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.pipeline",
       "summary": "项目流水线各步骤状态",
       "level": "read",
