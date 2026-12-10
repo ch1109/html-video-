@@ -62,6 +62,33 @@ def _kill_process_group(proc: subprocess.Popen[Any], sig: int) -> bool:
         return False
 
 
+def summarize_failure(log_text: str) -> dict[str, Any] | None:
+    """从任务日志里找最后一个工具结果 JSON（Result.emit 的输出），取第一条阻断问题作为失败原因。
+
+    返回 {code, message, nextAction}；找不到结构化结果时返回 None（前端退回「看日志」）。
+    """
+    dec = json.JSONDecoder()
+    starts = [i for i in range(len(log_text)) if log_text[i] == "{" and (i == 0 or log_text[i - 1] == "\n")]
+    for i in reversed(starts):
+        try:
+            obj, _ = dec.raw_decode(log_text[i:])
+        except ValueError:
+            continue
+        if not isinstance(obj, dict) or not isinstance(obj.get("issues"), list):
+            continue
+        issues = [x for x in obj["issues"] if isinstance(x, dict)]
+        top = next((x for x in issues if x.get("severity") == "blocking"), None) or (issues[0] if issues else None)
+        if not top and not obj.get("nextAction"):
+            continue
+        return {
+            "code": str((top or {}).get("code") or ""),
+            "message": str((top or {}).get("message") or ""),
+            "nextAction": str(obj.get("nextAction") or ""),
+            "count": sum(1 for x in issues if x.get("severity") == "blocking"),
+        }
+    return None
+
+
 def owner_alive(owners_dir: Path, token: str | None) -> bool:
     """属主凭证锁仍被持有 → 属主存活。拿得到锁（或凭证文件不存在）→ 属主已不存在。"""
     if not token or not isinstance(token, str) or "/" in token:
@@ -371,6 +398,10 @@ class JobStore:
                     self.append_log(job_id, f"\n[收尾异常] {exc}\n")
                     fields["status"] = "failed"
             fields["finishedAt"] = _now()
+            if fields.get("status") == "failed" and "failure" not in fields:
+                fail = summarize_failure(self._read_log_tail(job_id))
+                if fail:
+                    fields["failure"] = fail
             self.update(job_id, **fields)
 
         threading.Thread(target=_worker, daemon=True, name=f"job-{job_id}").start()

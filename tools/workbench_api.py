@@ -2039,6 +2039,11 @@ class JobManager:
                 cmd.append("--full-fonts")
             return cmd
 
+        if action == "render" and params.get("auto"):
+            # 工作台「生成视频」：按当前状态补齐装配 / 检查后再渲染（studio rebuild），不要求用户先手动走到 checked
+            return [py, str(self.root / "tools" / "studio.py"), "rebuild", "--project", str(proj_dir),
+                    "--reason", str(params.get("changes") or "工作台重新生成视频")]
+
         if action in ("plan", "assemble", "preview", "check", "render"):
             cmd = [py, str(self.root / "tools" / "studio.py"), action, "--project", str(proj_dir)]
             if action == "plan" and params.get("force"):

@@ -289,9 +289,30 @@ def plan_project(project: str | Path, *, rebase: bool = False, force: bool = Fal
     return res
 
 
+def _storyboard_uses_recipes(p: Path) -> bool:
+    try:
+        sb = json.loads((p / "plan" / "storyboard.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return any(sc.get("recipeRef") or any(sh.get("recipeRef") for sh in sc.get("shots") or [])
+               for sc in sb.get("scenes") or [] if isinstance(sc, dict))
+
+
 def assemble_cmd(project: str | Path, *, root: str | Path = ROOT, direct: bool = False) -> Result:
     p = Path(project)
     spec = engine_registry.for_project(_read_proj(p))
+    if not spec.assemble and not spec.supports.get("assemble", True) and not _storyboard_uses_recipes(p):
+        # 导演直写等工程且分镜里一个模板都没用：画面由 Agent 手写，没有可装配的内容
+        # （硬装配会改写 composition/ 下被引用的 tokens 等文件）；分镜里用了模板的照常装配
+        ares = Result(tool="studio.assemble")
+        ares.metrics["skipped"] = f"{spec.label}不需要按模板装配"
+        adv = ps.advance(p, "implemented")
+        if any(i["code"] == "STATE_BACKWARD" for i in adv.issues):
+            ares.metrics["statusHeld"] = _read_proj(p).get("status")
+        else:
+            ares.issues.extend(adv.issues)
+        ares.nextAction = "这类工程的画面由 Agent 直接写，跳过装配；接着 preview / check"
+        return ares
     if spec.assemble:
         ares = spec.assemble(p, Path(root))
     else:
@@ -389,9 +410,63 @@ def check_project(project: str | Path, *, root: str | Path = ROOT) -> Result:
         res.nextAction = "修复 checks/alpha-probe.json 指出的问题后重跑 check"
         return res
 
+    cur = proj.get("status")
+    if cur in ps.ORDER and ps.ORDER.index(cur) > ps.ORDER.index("checked"):
+        # 已出片 / 待验收 / 已批准的项目重新检查：只更新检查结果，不把状态往回拨（否则主线倒退被拒，检查本身也算失败）
+        res.metrics["statusHeld"] = cur
+        res.nextAction = f"检查完成，项目保持 {cur}"
+        return res
     adv = ps.advance(p, "checked")
     res.issues.extend(adv.issues)
     res.nextAction = "执行 studio.py render"
+    return res
+
+
+def rebuild_project(project: str | Path, *, reason: str = "工作台重新生成视频", root: str | Path = ROOT) -> Result:
+    """按当前状态补齐剩下的步骤并出新版本（工作台「生成视频」）：checked 直接渲染；已出片 / 待验收先进 revising，
+    再装配（引擎需要时）→ 预览 → 检查 → 渲染。已批准的项目不改；还没排好时间的项目先 plan。"""
+    p = Path(project)
+    res = Result(tool="studio.rebuild")
+    if not (p / "project.json").is_file():
+        res.add_issue("PROJECT_MISSING", f"缺少 {p / 'project.json'}", location=str(p))
+        return res
+    cur = _read_proj(p).get("status", "created")
+    res.metrics.update(fromStatus=cur, executedSteps=[])
+    if cur == "approved":
+        res.add_issue("PROJECT_APPROVED", "已验收的视频不能再改：先在作品管理里复制一份再改", location=str(p))
+        res.nextAction = "用 project.clone 复制后再改"
+        return res
+    if cur in ("created", "preflight", "timing_ready"):
+        res.add_issue("NOT_PLANNED", "这个视频还没排好时间，先「重新排时间」或让 Agent 做首版", location=str(p))
+        res.nextAction = "先 plan"
+        return res
+    if cur in ("rendered", "awaiting_review", "needs_review", "failed", "blocked"):
+        adv = ps.advance(p, "revising", note=reason)
+        res.issues.extend(adv.issues)
+        if adv.issues:
+            return res
+    if _read_proj(p).get("status") != "checked":
+        for name, step in (("assemble", lambda: assemble_cmd(p, root=root)),
+                           ("preview", lambda: preview_project(p)),
+                           ("check", lambda: check_project(p, root=root))):
+            st = _read_proj(p).get("status")
+            if name == "assemble" and st not in ("planned", "assets_ready", "revising"):
+                continue
+            if name == "preview" and st not in ("implemented", "revising"):
+                continue
+            r = step()
+            res.metrics["executedSteps"].append(name)
+            res.issues.extend(r.issues)
+            res.artifacts.extend(r.artifacts)
+            if r.status in ("blocked", "fail") or any(i["severity"] == "blocking" for i in r.issues):
+                res.nextAction = r.nextAction or f"{name} 未通过，修正后再生成"
+                return res
+    r_rnd = render_project(p, changes=reason)
+    res.metrics["executedSteps"].append("render")
+    res.issues.extend(r_rnd.issues)
+    res.artifacts.extend(r_rnd.artifacts)
+    res.metrics["finalStatus"] = _read_proj(p).get("status")
+    res.nextAction = r_rnd.nextAction
     return res
 
 
@@ -561,7 +636,7 @@ def revise_project(
             rp = plan_project(p, force=True)
             res.metrics["executedSteps"].append("plan")
             res.issues.extend(rp.issues)
-        r_asm = assemble_cmd(p, root=root)
+        r_asm = assemble_cmd(p, root=root)  # 不需要装配的引擎会自行跳过
         res.metrics["executedSteps"].append("assemble")
         res.issues.extend(r_asm.issues)
         if not any(i["severity"] == "blocking" for i in res.issues):
@@ -713,6 +788,10 @@ def main(argv: list[str] | None = None) -> int:
     p_rnd.add_argument("--changes")
     p_rnd.add_argument("--quality", default="delivery")
 
+    p_reb = sub.add_parser("rebuild", help="按当前状态补齐步骤并出新版本（工作台「生成视频」）")
+    p_reb.add_argument("--project", required=True)
+    p_reb.add_argument("--reason", default="工作台重新生成视频")
+
     p_res = sub.add_parser("resume", help="读取工程断点并可选接续执行")
     p_res.add_argument("--project", required=True)
     p_res.add_argument("--execute", action="store_true")
@@ -792,6 +871,8 @@ def main(argv: list[str] | None = None) -> int:
         return libs_project(a.project).emit(a.project)
     if a.cmd == "render":
         return render_project(a.project, changes=a.changes, quality=a.quality).emit(a.project)
+    if a.cmd == "rebuild":
+        return rebuild_project(a.project, reason=a.reason).emit(a.project)
     if a.cmd == "resume":
         return resume_project(a.project, execute=a.execute).emit(a.project)
     if a.cmd == "revise":
