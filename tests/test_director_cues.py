@@ -103,3 +103,16 @@ def test_preview_does_not_touch_disk(tmp_path: Path):
     html = dc.preview_html(p, {"rightIn": 20.5}, None)
     assert dc.parse(html)["cues"]["rightIn"]["t"] == 20.5
     assert (p / "output_video.html").read_text(encoding="utf-8") == HTML
+
+
+def test_apply_keeps_author_formatting():
+    """写回只动改掉的那个值：作者的缩进、换行、注释位置保持不变，diff 只有一行。"""
+    html = ('<script>\n/* AVS:CUES */ const CUES = {\n    "a": {"t": 1.5, "label": "A"},\n    "b": {"t": 2.0, "label": "B"}\n  }; /* /AVS:CUES */\n'
+            '/* AVS:TEXT */ const TEXT = {\n    "x": {"v": "旧\\"字", "label": "X"}\n  }; /* /AVS:TEXT */\n</script>')
+    new, diff = dc.apply(html, {"b": 2.4}, {"x": "新<字"})
+    changed = [(o, n) for o, n in zip(html.splitlines(), new.splitlines()) if o != n]
+    assert len(html.splitlines()) == len(new.splitlines())
+    assert changed == [('    "b": {"t": 2.0, "label": "B"}', '    "b": {"t": 2.4, "label": "B"}'),
+                       ('    "x": {"v": "旧\\"字", "label": "X"}', '    "x": {"v": "新\\u003c字", "label": "X"}')]
+    assert dc.parse(new)["text"]["x"]["v"] == "新<字"
+    assert len(diff) == 2

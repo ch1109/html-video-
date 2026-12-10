@@ -87,6 +87,29 @@ def _serialize(kind: str, data: dict[str, Any]) -> str:
     return "{\n" + ",\n".join(lines) + "\n}" if lines else "{}"
 
 
+def _patch_body(body: str, kind: str, data: dict[str, Any], diff: list[dict[str, Any]]) -> str:
+    """只替换改动的那几个值，保留作者原来的排版（diff 只有一行）；对不上时退回整块重排。"""
+    field = "t" if kind == "CUES" else "v"
+    value_re = r"-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?" if kind == "CUES" else r'"(?:[^"\\]|\\.)*"'
+    out = body
+    for d in diff:
+        if d["kind"] != ("cue" if kind == "CUES" else "text"):
+            continue
+        k = d["key"]
+        pat = re.compile(r'("' + re.escape(k) + r'"\s*:\s*\{[^{}]*?"' + field + r'"\s*:\s*)(' + value_re + r")")
+        hits = pat.findall(out)
+        if len(hits) != 1:
+            return _serialize(kind, data)
+        js = json.dumps(data[k][field], ensure_ascii=False).replace("<", "\\u003c")
+        out = pat.sub(lambda m: m.group(1) + js, out, count=1)
+    try:
+        if json.loads(out) != data:
+            return _serialize(kind, data)
+    except json.JSONDecodeError:
+        return _serialize(kind, data)
+    return out
+
+
 def _scene_ranges(proj_dir: Path) -> tuple[dict[str, tuple[float, float]], float | None]:
     sb_p = proj_dir / "plan" / "storyboard.json"
     pj_p = proj_dir / "project.json"
@@ -210,7 +233,7 @@ def apply(html: str, cue_changes: dict[str, Any] | None, text_changes: dict[str,
     new = html
     for kind in sorted(blocks, key=lambda k: blocks[k].start("body"), reverse=True):
         m = blocks[kind]
-        body = _serialize(kind, cues if kind == "CUES" else texts)
+        body = _patch_body(m.group("body"), kind, cues if kind == "CUES" else texts, diff)
         new = new[:m.start("body")] + body + new[m.end("body"):]
     _assert_outside_unchanged(html, new)
     return new, diff
