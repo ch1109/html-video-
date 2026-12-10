@@ -50,7 +50,7 @@ def gate_checked(p: Path, proj: dict) -> list[str]:
 
 
 def snapshot_times(p: Path, proj: dict) -> list[float]:
-    """取样时刻：有分镜按每幕中点；否则在全片均匀取 6 点（避开首尾各 0.1 s）。"""
+    """取样时刻：首帧 + 每幕中点（无分镜时全片均匀 6 点）+ 末帧，去重后按时间排序。"""
     fps = float((proj.get("delivery") or {}).get("fps", 30))
     sb = read_json(p / "plan" / "storyboard.json") or {}
     pts = []
@@ -58,10 +58,12 @@ def snapshot_times(p: Path, proj: dict) -> list[float]:
         shots = sc.get("shots") or []
         if shots and "startFrame" in shots[0] and "endFrameExclusive" in shots[-1]:
             pts.append(round((shots[0]["startFrame"] + shots[-1]["endFrameExclusive"]) / 2 / fps, 2))
-    if pts:
-        return pts
     dur = duration_sec(p, proj)
-    return [round(0.1 + (dur - 0.2) * i / 5, 2) for i in range(6)]
+    if not pts:
+        pts = [round(0.1 + (dur - 0.2) * i / 5, 2) for i in range(6)]
+    # S16-R2.3：再取首帧与末帧——片头露头、片尾残字这类问题在渲染前就能看到（S11-T3 v001 片尾残字）
+    last = round(max(0.0, dur - 1 / fps), 2)
+    return sorted({0.0, *pts, last})
 
 
 def make_snapshots(p: Path, snap_dir: Path, res: Result) -> bool | None:
@@ -212,6 +214,9 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
         *fmt_args,
         *audio_args,
     ]
+    workers = delivery.get("renderWorkers")  # S16：个别工程 seekTo 依赖播放历史时设 1 退回串行；不设则导出器自动选
+    if workers is not None:
+        cmd += ["--workers", str(workers)]
     # S15：stderr（逐帧进度「[export] n/m frames」）边渲染边写进日志，工作台「任务进度」据此显示百分比
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", encoding="utf-8") as lf:
@@ -223,9 +228,15 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
     if cp.returncode != 0 or not (p / out_rel).exists():
         res.add_issue("RENDER_FAILED", f"html-director 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
         return None
+    try:  # 导出器最后在 stdout 打一段 JSON（含 workers / framesPerSec）
+        out_info = json.loads((cp.stdout or "")[(cp.stdout or "").index("{"):])
+    except ValueError:
+        out_info = {}
     meta = {
         "command": f"node tools/export_html_video.mjs --html output_video.html --out {out_rel} --width {width} --height {height} --fps {fps} --duration {dur_sec}"
-                   + (" --alpha" if alpha else ""),
+                   + (" --alpha" if alpha else "") + (f" --workers {workers}" if workers is not None else ""),
+        "workers": out_info.get("workers"),
+        "framesPerSec": out_info.get("framesPerSec"),
         "engine": "html-director",
         "reportedRenderSec": None,
         "wallSec": wall,

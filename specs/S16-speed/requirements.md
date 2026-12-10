@@ -1,6 +1,6 @@
 # S16 提速 — 需求（requirements.md）
 
-> 状态：**草案，等用户确认 Q1–Q5**｜设计见 `design.md`｜任务见 `tasks.md`｜规格前测速见 `evidence/t0-probe.md`
+> 状态：**已确认（2026-12-10 用户「按推荐」：Q1–Q5 全按推荐）**｜设计见 `design.md`｜任务见 `tasks.md`｜规格前测速见 `evidence/t0-probe.md`
 >
 > 来源：S13 打磨路线的 P3（`~/.claude/plans/fizzy-launching-nautilus-*.md`）。2026-12-10 用户说「按你的建议继续」，于是先写规格。
 >

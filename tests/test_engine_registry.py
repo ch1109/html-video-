@@ -97,7 +97,7 @@ def test_preview_hyperframes_calls_snapshot_and_html_director_requires_snapshots
     assert (p / "checks/snapshots/.fingerprint").read_text() == composition_fingerprint(p / "composition")
     assert all(i["code"] != "PREVIEW_SNAPSHOT_FAILED" for i in res.issues)
 
-    # S11-T3：导演工程按分镜每幕中点（无分镜则均匀 6 点）用导出器自动截图
+    # S11-T3：导演工程按分镜每幕中点（无分镜则均匀 6 点）用导出器自动截图；S16-R2.3 再加首帧与末帧
     d = _dir_proj(tmp_path / "D", status="implemented")
     shots = []
 
@@ -112,8 +112,8 @@ def test_preview_hyperframes_calls_snapshot_and_html_director_requires_snapshots
     monkeypatch.setattr(html_director.shutil, "which", lambda _: "/usr/bin/node")
     res = studio.preview_project(d)
     assert all(i["code"] not in ("PREVIEW_SNAPSHOTS_EMPTY", "PREVIEW_SNAPSHOT_FAILED") for i in res.issues)
-    assert shots[0][shots[0].index("--times") + 1] == "0.10,0.46,0.82,1.18,1.54,1.90"
-    assert len(list((d / "checks/snapshots").glob("snap-*.png"))) == 6
+    assert shots[0][shots[0].index("--times") + 1] == "0.00,0.10,0.46,0.82,1.18,1.54,1.90,1.97"
+    assert len(list((d / "checks/snapshots").glob("snap-*.png"))) == 8
 
     (d / "output_video.html").unlink()
     for f in (d / "checks/snapshots").iterdir():
