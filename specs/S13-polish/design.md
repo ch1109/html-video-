@@ -1,6 +1,6 @@
 # S13 打磨阶段 P1：清账与减负 — 设计（design.md）
 
-> 状态：**草案，随 requirements.md 一起待确认** ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
+> 状态：**已实施（2026-12-10）** ｜ 需求：`requirements.md` ｜ 任务：`tasks.md`
 
 ## 1. 决策清单（R1）
 
