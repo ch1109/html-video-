@@ -75,13 +75,27 @@ function mergeParams(recipe, current) {
   return { params: out, kept, fromSample: Object.keys(out).filter((k) => !kept.includes(k)) };
 }
 
-/** 真正写进分镜时，样例里的文字不能混进成片：字符串标〔待填〕（装配会拦住），其余类型保留供参考。 */
-function paramsForApply(merged) {
+/**
+ * 真正写进分镜时，样例里的文字不能混进成片：自由文字标〔待填〕（装配会拦住）；
+ * 有固定选项（enum）、格式或正则约束的参数标了会过不了分镜校验，保留样例值，其余类型也保留供参考。
+ */
+function paramsForApply(merged, recipe) {
+  const props = recipe?.paramsSchema?.properties || {};
   const out = { ...merged.params };
   for (const k of merged.fromSample) {
-    if (typeof out[k] === "string") out[k] = PLACEHOLDER;
+    const sch = props[k] || {};
+    const constrained = Array.isArray(sch.enum) || sch.const !== undefined || sch.pattern || sch.format;
+    if (typeof out[k] === "string" && !constrained) out[k] = PLACEHOLDER;
   }
   return out;
+}
+
+/** 能改的视频在前；已验收的放进单独分组，只能出草稿看效果。 */
+function candOptions(cands, activeId) {
+  const opt = (p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === activeId ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}</option>`;
+  const open = cands.filter((p) => p.status !== "approved");
+  const done = cands.filter((p) => p.status === "approved");
+  return `${open.map(opt).join("")}${done.length ? `<optgroup label="已验收（只能看草稿，不能改）">${done.map(opt).join("")}</optgroup>` : ""}`;
 }
 
 async function openTryModal(ctx, recipe, recipes) {
@@ -94,7 +108,7 @@ async function openTryModal(ctx, recipe, recipes) {
         <div class="field">
           <label class="field-label" for="rc-proj">哪个视频</label>
           <select class="select" id="rc-proj">
-            ${cands.length ? cands.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === ctx.state.activeProjectId ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}</option>`).join("")
+            ${cands.length ? candOptions(cands, ctx.state.activeProjectId)
               : `<option value="">没有能直接换模板的视频</option>`}
           </select>
         </div>
@@ -157,21 +171,22 @@ async function openTryModal(ctx, recipe, recipes) {
       cmp.innerHTML = `
         ${a ? `<figure><figcaption>现在：${escapeHtml(curName)}</figcaption><img src="${escapeHtml(a.job.artifactUrl)}?t=${t}" alt="现在这一幕的草稿"></figure>` : ""}
         <figure><figcaption>试用：${escapeHtml(recipe.title || recipe.id)}</figcaption><img src="${escapeHtml(b.job.artifactUrl)}?t=${t}" alt="换模板后的草稿"></figure>
-        <p class="rc-note">沿用了本幕的 ${merged.kept.length} 项参数${merged.fromSample.length ? `；${merged.fromSample.length} 项（${escapeHtml(merged.fromSample.join("、"))}）用的是模板样例，仅供看效果——选用后这些文字会标「${PLACEHOLDER}」，填好前不会进成片` : ""}。</p>
+        <p class="rc-note">沿用了本幕的 ${merged.kept.length} 项参数${merged.fromSample.length ? `；<span title="${escapeHtml(merged.fromSample.join("、"))}">另外 ${merged.fromSample.length} 项</span>用的是模板自带的样例文字，仅供看效果——选用后这些文字会标「${PLACEHOLDER}」，填好前不会进成片` : ""}。</p>
         <div class="rc-try-actions">
-          <button class="btn btn-sm btn-primary" id="rc-apply" ${detail.project?.status === "approved" ? "disabled title=\"已批准的项目不能改\"" : ""}>用这个模板（只改${escapeHtml(sceneName(scene.sceneId))}）</button>
+          <button class="btn btn-sm btn-primary" id="rc-apply" ${detail.project?.status === "approved" ? "disabled title=\"已验收的视频不能改\"" : ""}>用这个模板（只改${escapeHtml(sceneName(scene.sceneId))}）</button>
           <button class="btn btn-sm btn-ghost" id="rc-keep">保持现状</button>
-          ${detail.project?.status === "approved" ? `<span class="rc-note">这部片已批准，不能直接改；要换请先克隆一份。</span>` : ""}
+          ${detail.project?.status === "approved" ? `<span class="rc-note">这部片已验收，不能直接改；要换请先在「作品管理」里复制一份，再对复制出来的那份试。</span>` : ""}
         </div>`;
       status.textContent = "";
       document.getElementById("rc-keep")?.addEventListener("click", () => ctx.closeModal());
       document.getElementById("rc-apply")?.addEventListener("click", async (e) => {
-        e.currentTarget.disabled = true;
+        const applyBtn = e.currentTarget; // await 之后 currentTarget 会变成 null，先存下来
+        applyBtn.disabled = true;
         try {
           const fresh = (await api.getProject(pid)).storyboard;
           const sc = (fresh?.scenes || []).find((s) => s.sceneId === scene.sceneId);
           if (!sc) throw new Error("这一幕已经不在分镜里了，请刷新后再试");
-          const params = paramsForApply(merged);
+          const params = paramsForApply(merged, recipe);
           if (sc.recipeRef || !(sc.shots || []).some((x) => x.recipeRef)) {
             sc.recipeRef = recipe.ref;
             sc.params = params;
@@ -182,8 +197,9 @@ async function openTryModal(ctx, recipe, recipes) {
           ctx.closeModal();
           ctx.toast(`${sceneName(scene.sceneId)}已换成「${recipe.title || recipe.id}」${merged.fromSample.length ? "，标〔待填〕的参数在分镜页填好" : ""}，其他幕没动`);
         } catch (err) {
-          e.currentTarget.disabled = false;
-          ctx.toast(err.message || "保存失败", true);
+          applyBtn.disabled = false;
+          const why = (err.details || []).slice(0, 2).join("；");
+          ctx.toast(`没换成：${err.message || "保存失败"}${why ? `（${why}）` : ""}`, true);
         }
       });
     } catch (err) {

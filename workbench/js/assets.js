@@ -14,6 +14,14 @@ function styleLabel(s) {
   return `${s.displayName || s.id} ${s.version}（${s.locked ? "正式版" : "试用版"}）`;
 }
 
+const LICENSE_NAMES = { "commercial-ok": "可商用", "reference-only": "仅供参考", restricted: "受限", forbidden: "禁止使用", unverified: "授权没核实" };
+
+/** 素材卡标题：有中文说明就取第一句当名字，编号放悬停提示。 */
+function mediaTitle(a) {
+  const first = String(a.title || a.notes || "").split(/[（(，,。；;]/)[0].trim();
+  return first && first.length <= 18 ? first : a.id;
+}
+
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格、镜头模板和素材…</div>`;
   const [stylesRes0, recipesRes, mediaRes, refsRes, provRes] = await Promise.all([
@@ -33,7 +41,9 @@ export async function renderAssetsView(container, ctx) {
   const examples = refsRes.examples || [];
   const providers = provRes.providers || [];
 
-  let subTab = "styles"; // styles | recipes | media | refs
+  // 其他页可以指定打开哪个子页签（如工具箱「去素材库」→ 我的素材），用一次就清掉
+  let subTab = ["styles", "recipes", "media", "refs"].includes(ctx.state.assetsTab) ? ctx.state.assetsTab : "styles"; // styles | recipes | media | refs
+  ctx.state.assetsTab = null;
   let mediaFilterType = "";
   let mediaQuery = "";
   let pendingFile = null;
@@ -46,20 +56,23 @@ export async function renderAssetsView(container, ctx) {
   }
 
   function openNewStyleCandidateModal() {
+    // 默认给一个还没被占用的编号（取已有 STYLE-NNN 的最大值 + 1）
+    const maxNo = Math.max(0, ...styles.map((st) => Number((String(st.id || "").match(/^STYLE-(\d+)$/) || [])[1] || 0)));
+    const nextId = `STYLE-${String(maxNo + 1).padStart(3, "0")}`;
     const html = `
       <form id="new-style-form" style="display:flex;flex-direction:column;gap:12px">
         <div class="form-grid-2">
           <div class="field">
-            <label class="field-label">新风格 ID <span class="field-hint" title="不可与已批准的 L5 正式版重名">不能和已有正式版重名</span></label>
-            <input class="input mono" name="styleId" required value="STYLE-003" placeholder="STYLE-003">
+            <label class="field-label">风格编号 <span class="field-hint" title="不可与已批准的 L5 正式版重名">已自动取一个没用过的</span></label>
+            <input class="input mono" name="styleId" required value="${nextId}" placeholder="${nextId}">
           </div>
           <div class="field">
-            <label class="field-label">试用版版本号</label>
+            <label class="field-label">试用版本号</label>
             <input class="input mono" name="version" required value="0.1.0">
           </div>
         </div>
         <div class="field">
-          <label class="field-label">美学定位与说明</label>
+          <label class="field-label">风格名称和一句说明</label>
           <input class="input" name="note" required placeholder="例如：S5 暖纸编辑部 · 极简矢量曲线与杂志排版">
         </div>
         <div class="form-grid-2">
@@ -71,21 +84,21 @@ export async function renderAssetsView(container, ctx) {
             </select>
           </div>
           <div class="field">
-            <label class="field-label">主强调色 (Accent)</label>
+            <label class="field-label">强调色（重点、高亮）</label>
             <input class="input mono" name="accentColor" value="#1D4ED8">
           </div>
         </div>
         <div class="form-grid-3">
           <div class="field">
-            <label class="field-label">背景底色</label>
+            <label class="field-label">背景色</label>
             <input class="input mono" name="bgColor" value="#F2F0EB">
           </div>
           <div class="field">
-            <label class="field-label">表面/卡片色</label>
+            <label class="field-label">卡片色</label>
             <input class="input mono" name="surfaceColor" value="#FFFFFF">
           </div>
           <div class="field">
-            <label class="field-label">主文本色</label>
+            <label class="field-label">文字色</label>
             <input class="input mono" name="inkColor" value="#141619">
           </div>
         </div>
@@ -120,7 +133,7 @@ export async function renderAssetsView(container, ctx) {
         const refreshed = await api.listStyles();
         styles = refreshed.styles || styles;
         ctx.closeModal();
-        ctx.toast(`候选风格 ${res.style?.ref || ""} 已创建并编译 tokens.css`);
+        ctx.toast("新风格的试用版建好了，可以在新建视频时选用");
         draw();
       } catch (err) {
         errBox.textContent = err.message || "创建失败";
@@ -439,20 +452,20 @@ export async function renderAssetsView(container, ctx) {
                 <div class="${previewCls}">${previewEl}</div>
                 <div class="media-body">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-                    <strong class="mono" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(a.id)}</strong>
-                    <span class="tag">${escapeHtml(a.license)}</span>
+                    <strong style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(a.id)}">${escapeHtml(mediaTitle(a))}</strong>
+                    <span class="tag" title="${escapeHtml(a.license)}">${escapeHtml(LICENSE_NAMES[a.license] || a.license)}</span>
                   </div>
                   <div class="mono" style="font-size:11px;color:#71717A;display:flex;justify-content:space-between;align-items:center;gap:6px">
-                    <span>${m.width ? `${m.width}×${m.height}` : ""} ${m.fps ? `@${m.fps}fps` : ""} ${m.durationSec ? `· ${m.durationSec}s` : ""}</span>
-                    <button class="btn btn-xs btn-ghost" data-copy-path="${escapeHtml(a.path || "")}" title="复制给 Agent 用">复制路径</button>
+                    <span>${[m.width ? (m.width < m.height ? "竖" : m.width > m.height ? "横" : "方") + ` ${m.width}×${m.height}` : "", m.durationSec ? `${Number(m.durationSec).toFixed(m.durationSec < 10 ? 1 : 0)} 秒` : ""].filter(Boolean).join(" · ")}</span>
+                    <button class="btn btn-xs btn-ghost" data-copy-path="${escapeHtml(a.path || "")}" title="复制素材位置，发给 Agent 时用">复制位置</button>
                   </div>
-                  ${a.notes ? `<div style="font-size:12px;color:#52525B">${escapeHtml(a.notes)}</div>` : ""}
+                  ${a.notes ? `<div style="font-size:12px;color:#52525B" title="${escapeHtml(a.notes)}">${escapeHtml(String(a.notes).replace(/[，,]?\s*provider:\S+/g, "").replace(/（\s*）/g, ""))}</div>` : ""}
                   <div class="tag-row">${(a.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
                   ${["image", "video"].includes(a.type) ? `
                     <div class="mu-actions">
                       ${a.license === "commercial-ok"
                         ? `<button class="btn btn-xs btn-primary" data-media-use="${escapeHtml(a.id)}">加入本镜</button>`
-                        : `<span class="mu-why" title="只有 commercial-ok 的素材能进成片">${escapeHtml(a.license)}：不能进成片</span>`}
+                        : `<span class="mu-why" title="只有可商用的素材能进成片">${escapeHtml(LICENSE_NAMES[a.license] || a.license)}：不能进成片</span>`}
                       <button class="btn btn-xs" data-media-tool="matte" data-asset="${escapeHtml(a.id)}">去背景</button>
                       <button class="btn btn-xs" data-media-tool="upscale" data-asset="${escapeHtml(a.id)}">放大</button>
                     </div>` : ""}
@@ -466,8 +479,8 @@ export async function renderAssetsView(container, ctx) {
         <section class="dropzone" id="media-dropzone">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
             <div>
-              <h3 class="section-title">拖拽或选择素材入库（自动探针 + 缩略图 + catalog 索引）</h3>
-              <div class="section-sub">支持 MP4 / MOV / PNG / JPG / WEBP / WAV / MP3；实际调用 tools/media_ingest.py 落盘至 media/footage/</div>
+              <h3 class="section-title">把文件拖到这里，或选择本地文件</h3>
+              <div class="section-sub">视频、图片、音频都可以（MP4 / MOV / PNG / JPG / WEBP / WAV / MP3）。会自动读出尺寸和时长、生成缩略图。</div>
             </div>
             <label class="btn btn-primary btn-sm" style="cursor:pointer">
               选择本地文件
@@ -482,26 +495,26 @@ export async function renderAssetsView(container, ctx) {
                 <input class="input mono" id="up-filename" readonly value="${escapeHtml(pendingFile?.name || "")}">
               </div>
               <div class="field">
-                <label class="field-label">资产 ID (唯一)</label>
+                <label class="field-label">素材编号（不能重复）</label>
                 <input class="input mono" name="assetId" required value="${escapeHtml(pendingFile ? `AST-${pendingFile.name.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]/g, "-").toUpperCase()}` : "")}">
               </div>
               <div class="field">
-                <label class="field-label">授权许可</label>
+                <label class="field-label">能不能商用</label>
                 <select class="select" name="license">
-                  <option value="commercial-ok">commercial-ok（可商用）</option>
-                  <option value="reference-only">reference-only（仅参考）</option>
-                  <option value="restricted">restricted（受限）</option>
+                  <option value="commercial-ok">可商用</option>
+                  <option value="reference-only">仅供参考（不进成片）</option>
+                  <option value="restricted">受限（不进成片）</option>
                 </select>
               </div>
             </div>
             <div class="form-grid-3" style="margin-bottom:10px">
               <div class="field">
-                <label class="field-label">标签 (逗号分隔)</label>
+                <label class="field-label">标签（用逗号隔开）</label>
                 <input class="input" name="tags" placeholder="broll, macro, darkroom">
               </div>
               <div class="field">
-                <label class="field-label">可选 VFR 转 CFR (fps)</label>
-                <input class="input mono" name="cfrFps" type="number" step="1" placeholder="留空保持原帧率">
+                <label class="field-label">统一成每秒几帧（可不填）</label>
+                <input class="input mono" name="cfrFps" type="number" step="1" placeholder="手机录的视频建议填 30">
               </div>
               <div class="field">
                 <label class="field-label">备注说明</label>
@@ -510,7 +523,7 @@ export async function renderAssetsView(container, ctx) {
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px">
               <button type="button" class="btn btn-ghost btn-sm" id="up-cancel">取消</button>
-              <button type="submit" class="btn btn-primary btn-sm">探针校验并写入素材库</button>
+              <button type="submit" class="btn btn-primary btn-sm">检查并放进素材库</button>
             </div>
           </form>
         </section>
@@ -723,7 +736,7 @@ export async function renderAssetsView(container, ctx) {
           const p = btn.dataset.copyPath;
           try {
             await navigator.clipboard.writeText(p);
-            ctx.toast(`已复制路径 ${p}`);
+            ctx.toast("已复制素材位置，可以发给 Agent");
           } catch {
             ctx.toast(p);
           }

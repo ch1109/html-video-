@@ -4,6 +4,10 @@
  * - 去背景 / 放大：先导入项目，再在断网沙箱跑本机工具，完成后左右对照；可直接换到某一幕。
  */
 import { api, escapeHtml } from "./api.js";
+import { sceneName } from "./words.js";
+
+const LIC = { "commercial-ok": "可商用", "reference-only": "仅供参考", restricted: "受限" };
+const lic = (l) => LIC[l] || l;
 
 const TOOLS = {
   matte: { label: "去背景", params: { model: "general" } },
@@ -42,14 +46,14 @@ async function sceneOptions(pid, recipes) {
 async function placeInScene(pid, sceneId, asset, path, note) {
   const out = await api.useMedia(pid, { assetId: asset.id, sceneId });
   if (out.bound) {
-    return `${sceneId} 的素材位已${out.bound.from ? "替换" : "填上"}为 ${asset.id}，其他幕没动；重新装配后生效`;
+    return `${sceneName(sceneId)}的画面素材已${out.bound.from ? "换成" : "填上"}这个，其他幕没动；下次「生成视频」时生效`;
   }
   const fb = await api.addFeedback(pid, {
     timeSec: 0, fps: 30, frame: 0, category: "构图", severity: "suggest", attribution: "local-project",
     sceneId,
-    comment: `${sceneId} 用素材 ${asset.id}（已导入项目：${path || out.path}，授权 ${asset.license}）。${out.reason || ""}。${note || ""}`.replace(/。+/g, "。"),
+    comment: `${sceneName(sceneId)}用素材 ${asset.id}（已导入项目：${path || out.path}，授权 ${lic(asset.license)}）。${out.reason || ""}。${note || ""}`.replace(/。+/g, "。"),
   });
-  return `${out.reason || "这一幕没有素材位"}，已导入项目并记批注 ${fb.item.id}，复制修订指令给 Agent 即可`;
+  return `这一幕的模板没有可直接换的素材位，已把素材放进这个视频并记了一条意见，复制修订指令给 Agent 即可`;
 }
 
 export function openUseModal(ctx, asset, recipes) {
@@ -63,10 +67,10 @@ export function openToolModal(ctx, asset, recipes, toolId) {
 async function openModal(ctx, asset, recipes, toolId) {
   const tool = toolId ? TOOLS[toolId] : null;
   const projects = await writableProjects(ctx);
-  ctx.openModal(tool ? `${tool.label} · ${asset.id}` : `加入本镜 · ${asset.id}`, `
+  ctx.openModal(tool ? `${tool.label}` : "加入本镜", `
     <div class="mu">
       <div class="form-grid-2">
-        <div class="field"><label class="field-label" for="mu-proj">项目</label><select class="select" id="mu-proj">${projectSelectHtml(ctx, projects)}</select></div>
+        <div class="field"><label class="field-label" for="mu-proj">哪个视频</label><select class="select" id="mu-proj">${projectSelectHtml(ctx, projects)}</select></div>
         <div class="field"><label class="field-label" for="mu-scene">${tool ? "处理后放到哪一幕（可不选）" : "哪一幕"}</label><select class="select" id="mu-scene"></select></div>
       </div>
       <p class="rc-note" id="mu-plan" aria-live="polite"></p>
@@ -91,13 +95,13 @@ async function openModal(ctx, asset, recipes, toolId) {
       return;
     }
     plan.textContent = sc.slot
-      ? `${sc.id} 用的是「${sc.recipe}」，有素材位 ${sc.slot}${sc.cur ? `（现在是 ${sc.cur}）→ 会被替换` : "（现在空着）→ 会填上"}；只改这一幕。`
-      : `${sc.id} 是「${sc.recipe}」，没有可直接替换的素材位：素材会导入项目，再记一条批注交给 Agent。`;
+      ? `${sceneName(sc.id)}用的是「${sc.recipe}」模板，${sc.cur && !String(sc.cur).includes("〔待填〕") ? "现有的画面素材会被换掉" : "画面素材位现在空着，会直接填上"}；只改这一幕。`
+      : `${sceneName(sc.id)}是「${sc.recipe}」，不能直接换素材：会把素材放进这个视频，再记一条意见交给 Agent。`;
   };
   async function loadScenes() {
     scenes = projSel.value ? await sceneOptions(projSel.value, recipes).catch(() => []) : [];
-    sceneSel.innerHTML = `${tool ? `<option value="">先不放</option>` : ""}${scenes.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.id)} · ${escapeHtml(s.title)}（${escapeHtml(s.recipe)}）</option>`).join("")}`;
-    if (!tool && !scenes.length) plan.textContent = "这个项目还没有分镜，素材会只导入项目。";
+    sceneSel.innerHTML = `${tool ? `<option value="">先不放</option>` : ""}${scenes.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(sceneName(s.id))} · ${escapeHtml(s.title)}（${escapeHtml(s.recipe)}）</option>`).join("")}`;
+    if (!tool && !scenes.length) plan.textContent = "这个视频还没有分镜，素材会先放进这个视频备用。";
     else explain();
   }
   projSel.addEventListener("change", loadScenes);
@@ -113,7 +117,7 @@ async function openModal(ctx, asset, recipes, toolId) {
         status.textContent = "正在导入…";
         const msg = sceneSel.value
           ? await placeInScene(pid, sceneSel.value, asset, null, "")
-          : `已导入项目：${(await api.useMedia(pid, { assetId: asset.id })).path}`;
+          : (await api.useMedia(pid, { assetId: asset.id }), "已放进这个视频备用");
         ctx.closeModal();
         ctx.toast(msg);
         return;
@@ -128,9 +132,9 @@ async function openModal(ctx, asset, recipes, toolId) {
         await new Promise((r) => setTimeout(r, 1500));
         j = (await api.getJob(job.id)).job || j;
       }
-      if (j.status !== "done") throw new Error(`${tool.label}没成功（${j.status}），在任务控制台看日志`);
+      if (j.status !== "done") throw new Error(`${tool.label}没成功，在底部「后台任务」里看详情`);
       const out = (String(j.logs || "").match(/"artifacts":\s*\[\s*"([^"]+)"/) || [])[1];
-      if (!out) throw new Error("没找到处理结果，在任务控制台看日志");
+      if (!out) throw new Error("没找到处理结果，在底部「后台任务」里看详情");
       const vid = /\.(mov|mp4|webm|m4v)$/i.test(out);
       let beforeHtml = mediaHtml(imp.url, asset.type, "处理前");
       let afterHtml = mediaHtml(`/files/projects/${pid}/${out}`, "image", "处理后");
@@ -151,19 +155,20 @@ async function openModal(ctx, asset, recipes, toolId) {
           <figure class="mu-after"><figcaption>${escapeHtml(tool.label)}后</figcaption>${afterHtml}</figure>
         </div>
         ${caption ? `<p class="rc-note">${escapeHtml(caption)}</p>` : ""}
-        <p class="rc-note">结果已存为项目素材（<span class="mono">${escapeHtml(out)}</span>，授权沿用源素材 ${escapeHtml(asset.license)}）。</p>
-        ${sceneSel.value ? `<div class="rc-try-actions"><button class="btn btn-sm btn-primary" id="mu-place">放到 ${escapeHtml(sceneSel.value)}</button></div>` : ""}`;
+        <p class="rc-note" title="${escapeHtml(out)}">处理结果已存进这个视频的素材里，能不能商用跟原素材一样（${escapeHtml(lic(asset.license))}）。</p>
+        ${sceneSel.value ? `<div class="rc-try-actions"><button class="btn btn-sm btn-primary" id="mu-place">放到${escapeHtml(sceneName(sceneSel.value))}</button></div>` : ""}`;
       document.getElementById("mu-place")?.addEventListener("click", async (e) => {
-        e.currentTarget.disabled = true;
+        const btn = e.currentTarget;
+        btn.disabled = true;
         try {
           const fb = await api.addFeedback(pid, {
             timeSec: 0, fps: 30, frame: 0, category: "构图", severity: "suggest", attribution: "local-project", sceneId: sceneSel.value,
-            comment: `${sceneSel.value} 换用处理后的素材 ${out}（由 ${asset.id} ${tool.label}得到）。`,
+            comment: `${sceneName(sceneSel.value)}换用处理后的素材 ${out}（由 ${asset.id} ${tool.label}得到）。`,
           });
           ctx.closeModal();
-          ctx.toast(`已记批注 ${fb.item.id}：处理后的素材交给 Agent 放进 ${sceneSel.value}`);
+          ctx.toast(`已记一条意见：让 Agent 把处理后的素材放进${sceneName(sceneSel.value)}`);
         } catch (err) {
-          e.currentTarget.disabled = false;
+          btn.disabled = false;
           ctx.toast(err.message || "记批注失败", true);
         }
       });

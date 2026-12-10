@@ -67,3 +67,11 @@ export function isSampleTagged(p) {
 export function isBench(p) {
   return Boolean(p?.archived) || isSampleTagged(p);
 }
+
+/** 视频下拉：进行中的在前，已归档的收进「已归档」分组；只显示片名，编号放悬停提示。 */
+export function projectOptions(projects, pid) {
+  const opt = (p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""} title="${escapeHtml(p.projectId)}">${escapeHtml(p.title || p.projectId)}</option>`;
+  const live = projects.filter((p) => !p.archived);
+  const arch = projects.filter((p) => p.archived);
+  return `${live.map(opt).join("")}${arch.length ? `<optgroup label="已归档">${arch.map(opt).join("")}</optgroup>` : ""}`;
+}

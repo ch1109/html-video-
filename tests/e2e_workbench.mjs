@@ -399,9 +399,9 @@ async function run() {
     assert.ok(qcText.includes("首帧") && qcText.includes("空帧") && !qcText.includes('"startFrame"'), "质检页应显示中文解释而非原始 JSON");
     await domClick('[data-qc-jump="0"]');
     await page.waitForSelector("#rv-video-main");
-    await page.waitForFunction(() => (document.querySelector("#rv-tc-readout")?.textContent || "").includes("F0000"));
+    await page.waitForFunction(() => (document.querySelector("#rv-tc-readout")?.title || "") === "第 0 帧");
     const verSel = await page.$eval("#rv-ver-select", (el) => el.options[el.selectedIndex].textContent);
-    assert.ok(verSel.startsWith("v002"), `跳帧应定位到质检对应的版本，实际：${verSel}`);
+    assert.ok(verSel.startsWith("第 2 版"), `跳帧应定位到质检对应的版本，实际：${verSel}`);
     await page.click("#rv-step-fwd");
     await page.click("#rv-step-fwd");
     await page.keyboard.press("c");
@@ -499,10 +499,10 @@ async function run() {
 
     // 智能拆幕配参
     await page.click("#sb-btn-draft-sb");
-    await page.waitForFunction(() => document.body.innerText.includes("智能拆幕完成"));
+    await page.waitForFunction(() => document.body.innerText.includes("分好了："));
     await page.waitForFunction(() => {
       const steps = document.querySelectorAll("#sb-pipeline-strip .pipeline-step");
-      return steps.length === 7 && steps[3].classList.contains("is-done") && document.body.innerText.includes("2 幕 / 2 镜");
+      return steps.length === 7 && steps[3].classList.contains("is-done") && document.body.innerText.includes("2 幕 · 2 个镜头");
     });
     const draftedSb = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-W2/plan/storyboard.json"), "utf-8"));
     assert.equal(draftedSb.scenes.length, 2, "智能拆幕应生成 2 幕");
@@ -625,18 +625,17 @@ async function run() {
       return card && card.innerText.includes("W4验收");
     });
 
-    // 归档 -> 归档的进「标杆与测试」-> 恢复回「我的作品」
+    // 归档 -> 归档的在「我的作品 › 已归档」-> 恢复回「进行中」
     await openMenu("PROJECT-E2E-CLONE");
     await page.click('[data-archive-pid="PROJECT-E2E-CLONE"]');
-    await page.waitForFunction(() => document.body.innerText.includes("已归档项目 PROJECT-E2E-CLONE"));
-    await page.click('#proj-view-seg [data-shelf="bench"]');
+    await page.waitForFunction(() => document.body.innerText.includes("在「我的作品 › 已归档」里可以恢复"));
+    await page.click('#proj-status-seg [data-val="archived"]');
     await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
     const archivedCardText = await page.evaluate(() => document.querySelector('[data-pid="PROJECT-E2E-CLONE"]')?.innerText || "");
     assert.ok(archivedCardText.includes("已归档"), "已归档筛选下应展示已归档标签");
     await openMenu("PROJECT-E2E-CLONE");
     await page.click('[data-archive-pid="PROJECT-E2E-CLONE"]');
-    await page.waitForFunction(() => document.body.innerText.includes("已恢复项目 PROJECT-E2E-CLONE"));
-    await page.click('#proj-view-seg [data-shelf="mine"]');
+    await page.waitForFunction(() => document.body.innerText.includes("已恢复「"));
     await page.click('#proj-status-seg [data-val="active"]');
     await page.waitForSelector('[data-pid="PROJECT-E2E-CLONE"]');
 

@@ -1,20 +1,27 @@
 /**
- * 01 项目总览视图 + 新建项目向导 Modal。
+ * 高级功能 · 作品管理（原 01 项目总览）+ 新建项目向导 Modal。
+ * S15：界面文字用大白话（版本「第 N 版」、风格中文名、画幅说法），项目编号、引擎名只放悬停提示。
  */
 import { api, escapeHtml, getEngines } from "./api.js";
+import { ver, aspectName } from "./words.js";
 
 function statusLabel(st) {
   const map = {
-    created: ["已建档", ""],
-    planned: ["已规划", ""],
-    assembled: ["已装配", ""],
-    previewed: ["已预览", ""],
-    checked: ["门禁通过", "dot-pass"],
-    rendered: ["已导出", "dot-pass"],
-    awaiting_review: ["待验收", "dot-warn"],
-    approved: ["已批准", "dot-pass"],
-    revising: ["修订中", "dot-warn"],
-    blocked: ["已阻塞", "dot-fail"],
+    created: ["刚建好", ""],
+    preflight: ["准备中", ""],
+    timing_ready: ["口播已对齐", ""],
+    planned: ["已排好时间", ""],
+    assets_ready: ["素材齐了", ""],
+    implemented: ["画面做好了", ""],
+    previewed: ["画面做好了", ""],
+    checked: ["检查通过", "dot-pass"],
+    rendered: ["已出片", "dot-pass"],
+    awaiting_review: ["等你看", "dot-warn"],
+    approved: ["已验收", "dot-pass"],
+    revising: ["修改中", "dot-warn"],
+    needs_review: ["要你看一下", "dot-warn"],
+    failed: ["出错了", "dot-fail"],
+    blocked: ["卡住了", "dot-fail"],
   };
   return map[st] || [st || "未知", ""];
 }
@@ -28,10 +35,10 @@ function fmtUsd(val, knownCount = 1) {
   return `$${Number(val).toFixed(2)}`;
 }
 
-/** S14-T4.2：标杆与测试——打了标杆 / 测试标签的、或已归档的阶段样片；其余是「我的作品」。 */
+/** S14-T4.2：标杆与测试——打了标杆 / 测试 / 样例标签的；其余是「我的作品」（归档的在「我的作品 › 已归档」里，可恢复）。 */
 function isBench(p) {
   const tags = Array.isArray(p.tags) ? p.tags : [];
-  return Boolean(p.archived) || tags.some((t) => /标杆|测试|样例/.test(t));
+  return tags.some((t) => /标杆|测试|样例/.test(t));
 }
 
 /** 卡片只给一个按状态决定的主按钮。 */
@@ -40,9 +47,9 @@ function primaryAction(p) {
   if (p.fixedFeedbackCount) return { label: `确认 ${p.fixedFeedbackCount} 处修订`, act: "inbox" };
   if (isBench(p)) return { label: "用它开始新片", act: "clone" };
   if (!p.exportCount) return { label: p.hasStoryboard ? "继续分镜" : "写分镜", act: "sb" };
-  if (p.status === "approved") return { label: `看成片 ${v || ""}`.trim(), act: "review" };
-  if (p.openFeedbackCount) return { label: `${p.openFeedbackCount} 条批注待 Agent 改`, act: "review" };
-  return { label: `审看 ${v || "成片"}`, act: "review" };
+  if (p.status === "approved") return { label: `看成片${v ? `（${ver(v)}）` : ""}`, act: "review" };
+  if (p.openFeedbackCount) return { label: `${p.openFeedbackCount} 条意见待 Agent 改`, act: "review" };
+  return { label: v ? `看${ver(v)}` : "看成片", act: "review" };
 }
 
 function fmtSec(sec) {
@@ -60,11 +67,20 @@ function projectActivityTs(p) {
 
 export async function renderProjectsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在读取项目目录与工作室概览…</div>`;
-  const [ovRes, projRes, bmRes, inboxRes, engRes] = await Promise.all([
+  const [ovRes, projRes, bmRes, inboxRes, engRes, styleRes] = await Promise.all([
     api.overview(), api.listProjects(), api.benchmark(), api.inbox().catch(() => ({ total: 0, projects: [] })),
     getEngines().catch(() => ({ engines: [] })),
+    api.listStyles().catch(() => ({ styles: [] })),
   ]);
   const engineList = engRes.engines || [];
+  const engineLabel = (id) => (engineList.find((e) => e.id === id) || {}).label || id || "";
+  // 和其他数据一起取回再画，避免第一遍画完又整页重画（正在点的按钮会被换掉）
+  const styleNames = {};
+  for (const st of styleRes.styles || []) if (st.displayName) styleNames[st.id] = st.displayName;
+  const styleLabelOf = (p) => {
+    const id = p.styleId || String(p.styleRef || "").split("@")[0];
+    return id ? (styleNames[id] || id) : "独立风格";
+  };
   let stats = ovRes.stats || {};
   let allProjects = projRes.projects || [];
   const benchmark = bmRes || { summary: {}, projects: [] };
@@ -316,27 +332,27 @@ export async function renderProjectsView(container, ctx) {
 
   function openCloneModal(p) {
     const pid = p.projectId;
-    ctx.openModal(`克隆项目 · ${pid}`, `
+    ctx.openModal(`复制一份 · ${escapeHtml(p.title || pid)}`, `
       <form id="clone-proj-form" style="display:flex;flex-direction:column;gap:14px">
         <div class="form-grid-2">
           <div class="field">
-            <label class="field-label">新项目 ID <span class="field-hint">字母/数字/-/_</span></label>
+            <label class="field-label">编号 <span class="field-hint">英文字母、数字、-、_，用作文件夹名</span></label>
             <input class="input mono" name="newProjectId" required value="${escapeHtml(`${pid}-COPY`)}">
           </div>
           <div class="field">
-            <label class="field-label">新项目标题</label>
+            <label class="field-label">片名</label>
             <input class="input" name="title" value="${escapeHtml(`${p.title || pid}（副本）`)}">
           </div>
         </div>
         <label class="agent-check">
           <input type="checkbox" name="includeAssets" checked>
-          复制私有素材目录 (assets/)；不勾选则生成空素材索引
+          连素材一起复制（不勾选就从空素材开始）
         </label>
-        <div class="agent-guard">仅复制脚本、分镜与风格设计资产，自动剥离旧版成片、审片批注与审批锁定状态。</div>
+        <div class="agent-guard">只复制脚本、分镜和风格；旧的成片、看片意见和验收状态都不带过去，原视频保持不变。</div>
         <div id="clone-proj-err" class="error-banner" hidden></div>
         <div style="display:flex;justify-content:flex-end;gap:8px">
           <button type="button" class="btn btn-sm btn-ghost" id="clone-cancel">取消</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="clone-submit">确认克隆</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="clone-submit">复制</button>
         </div>
       </form>
     `);
@@ -361,7 +377,7 @@ export async function renderProjectsView(container, ctx) {
         shelf = "mine";
         viewMode = "gallery";
         statusFilter = "active";
-        ctx.toast(`已克隆项目 ${createdPid}`);
+        ctx.toast(`已复制一份：「${title || createdPid}」`);
         draw();
       } catch (err) {
         btn.disabled = false;
@@ -374,18 +390,18 @@ export async function renderProjectsView(container, ctx) {
   function openMetaModal(p) {
     const pid = p.projectId;
     const tagsStr = Array.isArray(p.tags) ? p.tags.join(", ") : "";
-    ctx.openModal(`编辑项目标签与标题 · ${pid}`, `
+    ctx.openModal(`改名与标签 · ${escapeHtml(p.title || pid)}`, `
       <form id="meta-proj-form" style="display:flex;flex-direction:column;gap:14px">
         <div class="field">
-          <label class="field-label">项目标题 <span class="field-hint">1–120 字</span></label>
+          <label class="field-label">片名 <span class="field-hint">1–120 字</span></label>
           <input class="input" name="title" required maxlength="120" value="${escapeHtml(p.title || pid)}">
         </div>
         <div class="field">
-          <label class="field-label">标签 (tags) <span class="field-hint">逗号分隔，最多 12 项</span></label>
+          <label class="field-label">标签 <span class="field-hint">逗号分隔，最多 12 个；打「标杆」「测试」的会放进「标杆与测试」</span></label>
           <input class="input" name="tags" placeholder="例如：跨境合规, 竖屏口播, 模板" value="${escapeHtml(tagsStr)}">
         </div>
         <div class="field">
-          <label class="field-label">项目备注 (notes) <span class="field-hint">≤ 500 字</span></label>
+          <label class="field-label">备注 <span class="field-hint">最多 500 字</span></label>
           <textarea class="textarea" name="notes" rows="3" maxlength="500" placeholder="记录受众、客户要求或复用说明…">${escapeHtml(p.notes || "")}</textarea>
         </div>
         <div id="meta-proj-err" class="error-banner" hidden></div>
@@ -412,7 +428,7 @@ export async function renderProjectsView(container, ctx) {
         await api.updateProjectMeta(pid, { title, tags, notes });
         ctx.closeModal();
         await reloadProjects();
-        ctx.toast(`已更新 ${pid} 标签与信息`);
+        ctx.toast(`已保存「${title || pid}」的名字和标签`);
         draw();
       } catch (err) {
         btn.disabled = false;
@@ -437,8 +453,9 @@ export async function renderProjectsView(container, ctx) {
     const filtered = allProjects.filter((p) => {
       if (engineFilter !== "all" && p.engine !== engineFilter) return false;
       if ((shelf === "bench") !== isBench(p)) return false;
-      if (shelf === "mine" && statusFilter === "active" && p.status === "approved") return false;
-      if (shelf === "mine" && statusFilter === "approved" && p.status !== "approved") return false;
+      if (shelf === "mine" && statusFilter === "active" && (p.status === "approved" || p.archived)) return false;
+      if (shelf === "mine" && statusFilter === "approved" && (p.status !== "approved" || p.archived)) return false;
+      if (shelf === "mine" && statusFilter === "archived" && !p.archived) return false;
       if (searchKw) {
         const hay = [
           p.projectId,
@@ -468,8 +485,9 @@ export async function renderProjectsView(container, ctx) {
     });
 
     const mine = allProjects.filter((p) => !isBench(p));
-    const activeCnt = mine.filter((p) => p.status !== "approved").length;
-    const approvedCnt = mine.filter((p) => p.status === "approved").length;
+    const activeCnt = mine.filter((p) => p.status !== "approved" && !p.archived).length;
+    const approvedCnt = mine.filter((p) => p.status === "approved" && !p.archived).length;
+    const archivedCnt = mine.filter((p) => p.archived).length;
     const benchCnt = allProjects.length - mine.length;
     const titleOf = (pid) => allProjects.find((x) => x.projectId === pid)?.title || pid;
 
@@ -488,7 +506,7 @@ export async function renderProjectsView(container, ctx) {
               <button class="inbox-chip inbox-chip--rich" data-inbox-pid="${escapeHtml(p.projectId)}" data-inbox-rev="${escapeHtml(p.items[0]?.revisionId || "")}">
                 <span class="inbox-chip-title">${escapeHtml(titleOf(p.projectId))}</span>
                 <span class="inbox-chip-sum">${escapeHtml(String(p.items[0]?.comment || "").slice(0, 46))}${String(p.items[0]?.comment || "").length > 46 ? "…" : ""}</span>
-                <span class="inbox-chip-foot"><strong>${p.count} 处</strong>${p.items[0]?.fixedIn ? ` · 新版 ${escapeHtml(p.items[0].fixedIn)}` : ""} · 进入对照 →</span>
+                <span class="inbox-chip-foot"><strong>${p.count} 处</strong>${p.items[0]?.fixedIn ? ` · 新版是${escapeHtml(ver(p.items[0].fixedIn))}` : ""} · 进入对照 →</span>
               </button>`).join("")}
           </div>
         </section>` : ""}
@@ -504,11 +522,12 @@ export async function renderProjectsView(container, ctx) {
             ${shelf === "mine" ? `
             <div class="segmented" id="proj-status-seg">
               <button data-val="active" class="${statusFilter === "active" ? "active" : ""}">进行中 (${activeCnt})</button>
-              <button data-val="approved" class="${statusFilter === "approved" ? "active" : ""}">已批准 (${approvedCnt})</button>
+              <button data-val="approved" class="${statusFilter === "approved" ? "active" : ""}">已验收 (${approvedCnt})</button>
+              <button data-val="archived" class="${statusFilter === "archived" ? "active" : ""}" title="归档的视频在这里，点「更多 › 恢复」放回">已归档 (${archivedCnt})</button>
               <button data-val="all" class="${statusFilter === "all" ? "active" : ""}">全部</button>
             </div>` : ""}
             <select class="select" id="proj-engine-select" aria-label="按引擎筛选" style="width:auto">
-              <option value="all">全部引擎</option>
+              <option value="all">全部制作方式</option>
               ${engineList.map((e) => `<option value="${escapeHtml(e.id)}" ${engineFilter === e.id ? "selected" : ""}>${escapeHtml(e.label)}</option>`).join("")}
             </select>
             <select class="select" id="proj-sort-select" aria-label="项目排序" style="width:auto">
@@ -519,7 +538,7 @@ export async function renderProjectsView(container, ctx) {
             </select>
           ` : ""}
         </div>
-        <span class="section-sub">${viewMode === "analytics" ? "渲染耗时、缓存复用、修订成本与后台任务" : (shelf === "bench" ? "标杆用来参考风格或直接克隆开新片；已归档的是早期阶段样片" : "每张卡只有一个主按钮：现在最该做的那件事")}</span>
+        <span class="section-sub">${viewMode === "analytics" ? "渲染耗时、缓存复用、修订成本与后台任务" : (shelf === "bench" ? "标杆和测试片：用来参考风格，或者复制一份开新片" : (statusFilter === "archived" ? "归档的视频：点「更多 › 恢复」放回进行中" : "每张卡只有一个主按钮：现在最该做的那件事"))}</span>
       </div>
 
       ${viewMode === "analytics" ? `
@@ -538,13 +557,12 @@ export async function renderProjectsView(container, ctx) {
               <div class="project-thumb" data-open-review="${escapeHtml(p.projectId)}">
                 ${p.previewUrl
                   ? `<img src="${escapeHtml(p.previewUrl)}" alt="${escapeHtml(p.title)} 预览" loading="lazy">`
-                  : `<div class="project-thumb-empty mono">${del.width || 1080}×${del.height || 1920} · ${p.hasHtmlPlayer ? "HTML 可播放" : "待渲染"}</div>`}
-                <span class="project-thumb-tag mono">${escapeHtml(p.engine)}</span>
+                  : `<div class="project-thumb-empty">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))} · ${p.hasHtmlPlayer ? "网页可预览" : "还没出片"}</div>`}
               </div>
               <div class="project-body">
                 <div>
                   <div class="project-title" title="${escapeHtml(p.notes || "")}">${escapeHtml(p.title || p.projectId)}</div>
-                  <div class="project-id mono" title="${escapeHtml(p.projectId)}">${p.clonedFrom ? `克隆自 ${escapeHtml(allProjects.find((x) => x.projectId === p.clonedFrom)?.title || p.clonedFrom)}` : escapeHtml(p.projectId)}</div>
+                  <div class="project-id" title="${escapeHtml(p.projectId)} · ${escapeHtml(engineLabel(p.engine))}">${p.clonedFrom ? `复制自「${escapeHtml(allProjects.find((x) => x.projectId === p.clonedFrom)?.title || p.clonedFrom)}」` : escapeHtml(engineLabel(p.engine))}</div>
                 </div>
                 ${(tags.length || p.archived) ? `
                   <div class="project-tags">
@@ -554,23 +572,23 @@ export async function renderProjectsView(container, ctx) {
                 ` : ""}
                 <div class="project-meta-row">
                   <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(stText)}</span>
-                  <span class="mono" style="color:#71717A">${del.width || 1080}×${del.height || 1920} · ${del.fps || 30}fps</span>
+                  <span style="color:#71717A" title="${del.width || 1080}×${del.height || 1920} · ${del.fps || 30}fps">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
                 </div>
                 <div class="project-meta-row" style="font-size:12px;color:#71717A">
-                  <span>导出 ${p.exportCount || 0} 版${p.latestExport ? ` (${escapeHtml(p.latestExport.version)})` : ""}</span>
+                  <span>${p.exportCount ? `已出 ${p.exportCount} 版` : "还没出片"}</span>
                   <span>${p.fixedFeedbackCount
                     ? `<strong style="color:var(--accent-crimson)">${p.fixedFeedbackCount} 条待你确认</strong>`
-                    : p.openFeedbackCount ? `<strong style="color:var(--status-warn)">${p.openFeedbackCount} 条待改批注</strong>` : escapeHtml(p.styleRef || "独立风格")}</span>
+                    : p.openFeedbackCount ? `<strong style="color:var(--status-warn)">${p.openFeedbackCount} 条意见待改</strong>` : `<span title="${escapeHtml(p.styleRef || "")}">${escapeHtml(styleLabelOf(p))}</span>`}</span>
                 </div>
                 <div class="project-actions">
                   <button class="btn btn-primary btn-sm" style="flex:1" data-primary="${escapeHtml(primaryAction(p).act)}" data-pid-act="${escapeHtml(p.projectId)}">${escapeHtml(primaryAction(p).label)}</button>
                   <details class="more-menu">
                     <summary class="btn btn-sm" aria-label="${escapeHtml(p.title || p.projectId)} 的更多操作">更多</summary>
                     <div class="more-menu-list">
-                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" data-open-review="${escapeHtml(p.projectId)}">审片与对照</button>` : ""}
+                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" data-open-review="${escapeHtml(p.projectId)}">在完整审片台打开</button>` : ""}
                       ${primaryAction(p).act !== "sb" ? `<button type="button" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>` : ""}
                       ${isBench(p) && (p.styleRef || p.styleId) ? `<button type="button" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
-                      ${primaryAction(p).act !== "clone" ? `<button type="button" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>` : ""}
+                      ${primaryAction(p).act !== "clone" ? `<button type="button" data-clone-pid="${escapeHtml(p.projectId)}">复制一份</button>` : ""}
                       <button type="button" data-meta-pid="${escapeHtml(p.projectId)}">改名与标签</button>
                       <button type="button" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
                     </div>
@@ -701,7 +719,7 @@ export async function renderProjectsView(container, ctx) {
         try {
           await api.updateProjectMeta(proj.projectId, { archived: nextArchived });
           await reloadProjects();
-          ctx.toast(`${nextArchived ? "已归档" : "已恢复"}项目 ${proj.projectId}`);
+          ctx.toast(nextArchived ? `已归档「${proj.title || proj.projectId}」，在「我的作品 › 已归档」里可以恢复` : `已恢复「${proj.title || proj.projectId}」`);
           draw();
         } catch (err) {
           btn.disabled = false;
@@ -734,77 +752,77 @@ export async function openNewProjectModal(ctx) {
     <form id="new-proj-form" style="display:flex;flex-direction:column;gap:14px">
       <div class="form-grid-2">
         <div class="field">
-          <label class="field-label">项目 ID <span class="field-hint">英文/数字/-</span></label>
+          <label class="field-label">编号 <span class="field-hint">英文字母、数字、-，用作文件夹名</span></label>
           <input class="input mono" name="projectId" required value="${escapeHtml(defaultId)}">
         </div>
         <div class="field">
-          <label class="field-label">项目名称</label>
+          <label class="field-label">片名</label>
           <input class="input" name="title" required placeholder="例如：跨境合规实操第二期">
         </div>
       </div>
 
       <div class="form-grid-3">
         <div class="field">
-          <label class="field-label">画幅预设</label>
+          <label class="field-label">画幅</label>
           <select class="select" name="aspect">
-            <option value="1080x1920">9:16 竖屏 (1080×1920)</option>
-            <option value="1920x1080" selected>16:9 横屏 (1920×1080)</option>
-            <option value="1080x1080">1:1 方屏 (1080×1080)</option>
+            <option value="1080x1920">竖屏 9:16</option>
+            <option value="1920x1080" selected>横屏 16:9</option>
+            <option value="1080x1080">方形 1:1</option>
           </select>
         </div>
         <div class="field">
-          <label class="field-label">渲染引擎</label>
+          <label class="field-label">制作方式</label>
           <select class="select" name="engine">
             ${engineList.map((e) => `<option value="${escapeHtml(e.id)}" title="${escapeHtml(e.description)}"${e.id === engineDefault ? " selected" : ""}>${escapeHtml(e.label)}</option>`).join("")}
           </select>
         </div>
         <div class="field">
-          <label class="field-label">主时间驱动</label>
+          <label class="field-label">节奏跟着什么走</label>
           <select class="select" name="timingDriver">
-            <option value="speech">speech（口播对齐）</option>
-            <option value="music">music（音乐节拍）</option>
-            <option value="action">action（动作节点）</option>
-            <option value="visual">visual（纯粹视觉）</option>
+            <option value="speech">口播</option>
+            <option value="music">音乐节拍</option>
+            <option value="action">画面里的动作</option>
+            <option value="visual">纯视觉，不跟声音</option>
           </select>
         </div>
       </div>
 
       <div class="form-grid-3">
         <div class="field">
-          <label class="field-label">绑定风格规范</label>
+          <label class="field-label">风格</label>
           <select class="select" name="styleRef">
-            <option value="">不预设（自动生成本地可编辑风格）</option>
-            ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "候选"}）</option>`).join("")}
+            <option value="">先不定（为这条片子单独生成一套）</option>
+            ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "试用版"}）</option>`).join("")}
           </select>
         </div>
         <div class="field">
-          <label class="field-label">音频交付策略</label>
+          <label class="field-label">声音</label>
           <select class="select" name="audioPolicy">
-            <option value="required" selected>必需（口播/混音）</option>
-            <option value="optional">可选</option>
-            <option value="none">无音频（纯视觉）</option>
+            <option value="required" selected>必须有（口播或配乐）</option>
+            <option value="optional">可有可无</option>
+            <option value="none">不要声音</option>
           </select>
         </div>
         <div class="field">
-          <label class="field-label">帧率 (fps)</label>
+          <label class="field-label">每秒帧数</label>
           <input class="input mono" type="number" name="fps" value="30" min="24" max="60">
         </div>
       </div>
 
       <div class="field">
-        <label class="field-label">粘贴口播/旁白脚本 <span class="field-hint">将写入 inputs/script.txt</span></label>
+        <label class="field-label" title="写入 inputs/script.txt">口播稿 <span class="field-hint">可以先空着</span></label>
         <textarea class="textarea" name="script" rows="5" placeholder="直接粘贴完整旁白脚本或分幕大纲…"></textarea>
       </div>
 
       <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#52525B">
         <input type="checkbox" name="starter" checked>
-        同时生成可编辑的初始分镜骨架（plan/storyboard.json）
+        同时生成一份可以改的分镜草稿
       </label>
 
       <div id="new-proj-err" class="error-banner" hidden></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px">
         <button type="button" class="btn btn-ghost" id="np-cancel">取消</button>
-        <button type="submit" class="btn btn-primary">创建并进入分镜编辑</button>
+        <button type="submit" class="btn btn-primary">新建并去写分镜</button>
       </div>
     </form>
   `;
@@ -838,7 +856,7 @@ export async function openNewProjectModal(ctx) {
       });
       const newPid = created.project.projectId;
       ctx.closeModal();
-      ctx.toast(`项目 ${newPid} 已创建`);
+      ctx.toast(`已新建「${created.project.title || newPid}」`);
       ctx.selectProject(newPid);
       ctx.navigate("storyboard", newPid);
     } catch (err) {

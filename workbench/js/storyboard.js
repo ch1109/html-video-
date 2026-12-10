@@ -4,6 +4,7 @@
 import { sceneName, durText } from "./words.js";
 import { api, escapeHtml } from "./api.js";
 import { renderShotDesk } from "./shotdesk.js";
+import { projectOptions } from "./ui.js";
 
 const DISPLAY_MODES = [
   "motion",
@@ -61,7 +62,7 @@ export async function renderStoryboardView(container, ctx) {
       <label class="sb-head-proj">
         <span class="visually-hidden">切换项目</span>
         <select class="select" id="sb-proj-switch">
-          ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}${p.archived ? "（已归档）" : ""}</option>`).join("")}
+          ${projectOptions(projects, pid)}
         </select>
       </label>
       <span class="sb-head-meta" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
@@ -121,11 +122,17 @@ async function renderStructureEditor(container, ctx, pid, tl) {
   const PIPELINE_STEP_LABELS = {
     script: "脚本",
     audio: "配音",
-    align: "对齐",
+    align: "对齐口播",
     storyboard: "分镜",
-    assemble: "装配",
-    check: "质检",
-    render: "首版成片",
+    assemble: "生成画面",
+    check: "自动检查",
+    render: "第一版视频",
+  };
+  // 向导「推荐下一步」：按后端 nextAction 取大白话，取不到再用后端原文
+  const NEXT_LABELS = {
+    write_script: "写口播稿", prepare_audio: "导入配音，或先点「占位音」", align_audio: "点「对齐口播」",
+    draft_storyboard: "按脚本自动分幕，或自己写分镜", assemble: "生成画面", check: "自动检查",
+    render: "生成第一版视频", review: "第一版已经好了，去看片",
   };
   const DEFAULT_PIPELINE_KEYS = ["script", "audio", "align", "storyboard", "assemble", "check", "render"];
 
@@ -140,7 +147,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     const steps = Array.isArray(pipe?.steps) && pipe.steps.length
       ? pipe.steps
       : DEFAULT_PIPELINE_KEYS.map((key) => ({ key, label: PIPELINE_STEP_LABELS[key], state: "pending", detail: "" }));
-    const nextLabel = pipe?.nextLabel || "";
+    const nextLabel = NEXT_LABELS[pipe?.nextAction] || pipe?.nextLabel || "";
     const renderStep = steps.find((s) => s.key === "render");
     const renderDone = renderStep?.state === "done"
       || ["rendered", "awaiting_review", "approved"].includes(pipe?.status);
@@ -148,12 +155,12 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     return `
       <div class="pipeline-strip-head">
         <div class="pipeline-strip-title">
-          <strong>从脚本到首版 · 7 步向导</strong>
+          <strong>从脚本到第一版 · 7 步</strong>
           <span class="pipeline-strip-meta" title="${escapeHtml(pipe?.engine || detail.project?.engine || "hyperframes")} · ${escapeHtml(pipe?.timingDriver || detail.project?.timingDriver || "speech")}">${(pipe?.timingDriver || detail.project?.timingDriver || "speech") === "speech" ? "按口播排时间" : "不按口播排时间"}</span>
         </div>
         <div class="pipeline-strip-next">
           ${pipe
-            ? (nextLabel ? `<span class="mono">推荐下一步：<strong>${escapeHtml(nextLabel)}</strong></span>` : `<span class="mono">状态已同步</span>`)
+            ? (nextLabel ? `<span>推荐下一步：<strong>${escapeHtml(nextLabel)}</strong></span>` : `<span>状态已同步</span>`)
             : `<span class="mono" style="color:var(--ink-muted)">正在检测流程进度…</span>`}
         </div>
       </div>
@@ -168,7 +175,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       </div>
       ${!isDirty && renderDone ? `
         <div class="pipeline-goto-bar" id="sb-goto-review-bar">
-          <span>首版成片已就绪${detail.exports?.length ? `（共 ${detail.exports.length} 版导出）` : ""}，可立即进入暗箱审片与逐条批注对照。</span>
+          <span>第一版已经做好${detail.exports?.length ? `（已出 ${detail.exports.length} 版）` : ""}，可以去看片、提意见了。</span>
           <button type="button" class="btn btn-primary btn-xs" id="sb-btn-goto-review">去看片 →</button>
         </div>
       ` : ""}
@@ -376,7 +383,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     const warnHint = [holes ? `${holes} 幕有参数标「〔待填〕」，补写后才能装配` : "", others ? `${others} 条提醒` : ""]
       .filter(Boolean).join("；");
     const warnText = warnHint ? `（${warnHint}）` : "";
-    ctx.toast(`智能拆幕完成：${res.sceneCount ?? sb.scenes.length} 幕 / ${res.shotCount ?? 0} 镜${warnText}`);
+    ctx.toast(`分好了：${res.sceneCount ?? sb.scenes.length} 幕 · ${res.shotCount ?? 0} 个镜头${warnText}`);
     draw();
     return res;
   }
@@ -384,21 +391,21 @@ async function renderStructureEditor(container, ctx, pid, tl) {
   function openDraftConfirmModal() {
     ctx.openModal("按脚本自动分幕 · 会覆盖现有分镜", `
       <form id="draft-sb-form" class="agent-modal">
-        <p class="agent-lead">当前项目已存在分镜（${sb.scenes.length} 幕）${isDirty ? "或有未保存改动" : ""}。系统将依据当前脚本切分幕次、估算帧区间并匹配兼容场景配方。</p>
+        <p class="agent-lead">现在已有 ${sb.scenes.length} 幕分镜${isDirty ? "，还有没保存的改动" : ""}。会按口播稿重新分幕、估算每幕时长，并给每幕挑一个合适的镜头模板。</p>
         <div class="form-grid-2">
           <div class="field">
-            <label class="field-label" for="dsb-max-scenes">最大分幕数</label>
+            <label class="field-label" for="dsb-max-scenes">最多分几幕</label>
             <input class="input mono" id="dsb-max-scenes" type="number" min="2" max="12" value="6">
           </div>
           <div class="field">
-            <label class="field-label">覆盖策略</label>
-            <label class="agent-check"><input type="checkbox" id="dsb-overwrite" checked> 覆盖已有分镜 (overwrite)</label>
+            <label class="field-label">现有分镜</label>
+            <label class="agent-check"><input type="checkbox" id="dsb-overwrite" checked> 用新的替换掉</label>
           </div>
         </div>
         <div id="dsb-err" class="error-banner" hidden></div>
         <div class="agent-foot">
           <button type="button" class="btn btn-sm btn-ghost" id="dsb-cancel">取消</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="dsb-go">确认拆幕配参</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="dsb-go">开始分幕</button>
         </div>
       </form>
     `);
@@ -417,7 +424,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
         ctx.closeModal();
       } catch (err) {
         btn.disabled = false;
-        errBox.textContent = err.message || "拆幕失败";
+        errBox.textContent = err.message || "分幕失败";
         errBox.hidden = false;
       }
     });
@@ -445,23 +452,23 @@ async function renderStructureEditor(container, ctx, pid, tl) {
             </div>
           </div>
           <div class="form-grid-3">
-            <label class="agent-check"><input type="checkbox" id="fc-auto-tts" checked> 自动生成占位音 (autoTts)</label>
-            <label class="agent-check"><input type="checkbox" id="fc-auto-draft" checked> 按脚本补全分镜 (autoDraft)</label>
-            <label class="agent-check"><input type="checkbox" id="fc-overwrite-sb"> 覆盖已有分镜</label>
+            <label class="agent-check" title="autoTts：没有配音时才生成"><input type="checkbox" id="fc-auto-tts" checked> 没有配音就先配占位音</label>
+            <label class="agent-check" title="autoDraft"><input type="checkbox" id="fc-auto-draft" ${hasSavedSb ? "" : "checked"}> 按脚本重新分幕${hasSavedSb ? "（已有分镜，默认不重分）" : ""}</label>
+            <label class="agent-check"><input type="checkbox" id="fc-overwrite-sb"> 重新分幕时覆盖现有分镜</label>
           </div>
         </div>
 
         <div class="field">
-          <label class="field-label" for="fc-note">本次说明 <span class="field-hint">写进版本记录（--changes）</span></label>
+          <label class="field-label" for="fc-note">这一版的说明 <span class="field-hint">会写进版本记录</span></label>
           <textarea class="textarea" id="fc-note" rows="2" placeholder="例如：开场 3 秒用高对比标题，中段节奏紧凑…"></textarea>
         </div>
 
-        <div class="agent-guard">这是确定性流水线（配音 → 对齐 → 草拟分镜 → 装配 → 检查 → 渲染），不做导演判断。要 Agent 导演首版，请在本仓库打开 Codex / Claude Code，告诉它脚本和想要的效果。</div>
+        <div class="agent-guard">这是按模板自动拼出来的一版（配音 → 对齐口播 → 分幕 → 生成画面 → 检查 → 出片），不做导演判断。想要精心设计的第一版，请在 Claude 对话里把脚本和想要的效果交代给 Agent。</div>
         ${isDirty ? `<div class="agent-guard">提示：当前存在未保存的分镜草稿，建议先点击「校验并保存分镜」再执行${hasSavedSb ? "。" : "（未保存草稿不会自动写入磁盘）。"}</div>` : ""}
         <div id="fc-err" class="error-banner" hidden></div>
         <div class="agent-foot">
           <button type="button" class="btn btn-sm btn-ghost" id="fc-cancel">取消</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="fc-go">开始生成首版</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="fc-go">开始</button>
         </div>
       </form>
     `);
@@ -478,6 +485,9 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       const note = document.getElementById("fc-note").value.trim();
       try {
         await syncScriptIfChanged();
+        if (hasSavedSb && document.getElementById("fc-auto-draft").checked && !document.getElementById("fc-overwrite-sb").checked) {
+          throw new Error("已经有分镜了：要按脚本重新分幕，请同时勾选「重新分幕时覆盖现有分镜」；想保留现有分镜就取消「按脚本重新分幕」");
+        }
         const payload = {
           autoTts: document.getElementById("fc-auto-tts").checked,
           alignEngine: document.getElementById("fc-align-engine").value || "funasr",
@@ -511,11 +521,12 @@ async function renderStructureEditor(container, ctx, pid, tl) {
             </div>`}
       </div>`;
     container.querySelector("#sb-missing-draft")?.addEventListener("click", async (e) => {
-      e.currentTarget.disabled = true;
+      const btn = e.currentTarget;
+      btn.disabled = true;
       try {
         await runDraftStoryboard({ overwrite: false });
       } catch (err) {
-        e.currentTarget.disabled = false;
+        btn.disabled = false;
         ctx.toast(err.message || "草拟分镜失败", true);
       }
     });
@@ -545,7 +556,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     container.innerHTML = `
       <div class="filter-bar" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span class="mono" style="font-size:12px;color:#71717A">fps: ${fps} · 总帧数: ${totalFrames} (${(totalFrames / fps).toFixed(1)}s)</span>
+          <span style="font-size:12px;color:#71717A" title="${fps} fps · ${totalFrames} 帧">全片 ${(totalFrames / fps).toFixed(1)} 秒</span>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <div class="segmented" id="sb-mode-seg">

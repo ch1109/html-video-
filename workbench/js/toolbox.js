@@ -3,6 +3,7 @@
  * 运行走通用任务 toolbox_run（后端逐项白名单校验，断网沙箱执行）；产物登记到项目 assets.json。
  * 界面只用大白话，工具代号、仓库路径放在悬停提示里。
  */
+import { projectOptions } from "./ui.js";
 import { api, escapeHtml } from "./api.js";
 
 const CATS = { engine: "引擎", motion: "动效", edit: "剪辑、音频与素材处理", style: "风格学习", font: "字体", skill: "Agent 技能", index: "索引" };
@@ -59,11 +60,12 @@ export async function mountToolbox(el, ctx) {
           <div class="field">
             <label class="field-label">用在哪个视频</label>
             <select class="select" name="projectId" required>
-              ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}${p.archived ? "（已归档）" : ""}</option>`).join("")}
+              ${projectOptions(projects, pid)}
             </select>
           </div>
           <div class="field">
             <label class="field-label">${r.input === "media" ? "要处理的素材" : "脚本"} <span class="field-hint">视频文件夹里的路径</span></label>
+            ${r.input === "media" ? `<p class="field-hint tbx-easier">不知道路径？去「风格与素材库 › 我的素材」，在素材卡上直接点「去背景」或「放大」，会自动带入文件。<a href="#assets" data-tbx-to-media>去素材库</a></p>` : ""}
             <input class="input mono" name="input" required placeholder="${escapeHtml(r.input === "script" && r.exts?.includes(".jsx") ? "视频文件夹里的 .jsx 脚本，如 assets/effectcraft/title.jsx" : INPUT_HINT[r.input])}">
           </div>
           <div class="field">
@@ -131,6 +133,11 @@ export async function mountToolbox(el, ctx) {
 
     el.querySelectorAll("[data-runner]").forEach((b) => b.addEventListener("click", () => { runnerId = b.dataset.runner; draw(); }));
     el.querySelectorAll("#tbx-rating button").forEach((b) => b.addEventListener("click", () => { rating = b.dataset.rating; draw(); }));
+    el.querySelector("[data-tbx-to-media]")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      ctx.state.assetsTab = "media";
+      ctx.navigate("assets");
+    });
     el.querySelector("#tbx-run-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);

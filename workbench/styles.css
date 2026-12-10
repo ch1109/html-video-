@@ -2317,6 +2317,12 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .sys-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; background: var(--bg-surface); border: 1px solid var(--line-hair); border-radius: var(--radius-md); }
 .sys-row b { font-size: 14px; }
 .sys-row p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; }
+.sys-result:empty { display: none; }
+.sys-result { margin-top: 8px; font-size: 12.5px; }
+.sys-verdict { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bg-canvas); color: var(--ink-secondary); }
+.sys-verdict--ok { color: #166534; background: #DCFCE7; }
+.sys-verdict--bad { color: #991B1B; background: #FEE2E2; }
+.sys-bad { margin: 6px 0 0; padding-left: 18px; color: var(--ink-secondary); line-height: 1.6; }
 
 /* S16-R4.1：1024 宽仍保持两栏（右栏收窄），「满意，验收」不用滚动就能看到；900 以下才改单栏 */
 @media (max-width: 1280px) {

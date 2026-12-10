@@ -137,7 +137,7 @@ function setAdvanced(on, { silent = false } = {}) {
   navAdv.hidden = !state.advanced;
   advHint.hidden = state.advanced;
   advSwitch.setAttribute("aria-pressed", String(state.advanced));
-  if (state.advanced && !silent) toast("已打开高级功能：左侧多了分镜精修、完整审片台、作品管理、风格与素材库、运行环境");
+  if (state.advanced && !silent) toast("已打开高级功能：左侧多了分镜精修、完整审片台、作品管理、风格与素材库、工具箱、运行环境");
 }
 
 advSwitch.addEventListener("click", () => {
@@ -245,21 +245,30 @@ function updateTopbar() {
     document.getElementById("tb-check").addEventListener("click", () => pid && jobs.trigger("check", pid));
   } else if (state.route === "storyboard") {
     topbarCrumb.textContent = projTitle;
+    const proj = state.projectsCache.find((p) => p.projectId === pid) || {};
+    const approved = proj.status === "approved";
+    // 「生成视频」按当前状态补齐装配 / 检查再出片（studio rebuild）；已验收的视频不能改
     topbarActions.innerHTML = `
-      <button class="btn btn-ghost btn-sm" id="tb-plan" title="plan：改了稿子或分镜后，让每一幕重新对齐口播">重新排时间</button>
-      <button class="btn btn-ghost btn-sm" id="tb-asm" title="assemble：按选好的镜头模板把画面拼出来">按模板生成画面</button>
-      <button class="btn btn-ghost btn-sm" id="tb-chk" title="check">自动检查</button>
-      <button class="btn btn-ghost btn-sm" id="tb-revise" title="revise：把这一版标为要改，之后出新版本">开始修改</button>
-      <button class="btn btn-primary btn-sm" id="tb-rnd" title="render：把画面渲染成视频文件">生成视频</button>
+      <button class="btn btn-ghost btn-sm" id="tb-plan" title="plan：改了稿子或分镜后，让每一幕重新对齐口播" hidden>重新排时间</button>
+      <button class="btn btn-ghost btn-sm" id="tb-asm" title="assemble：按选好的镜头模板把画面拼出来" hidden>按模板生成画面</button>
+      <button class="btn btn-ghost btn-sm" id="tb-chk" title="check：检查画面、声音、时长有没有问题">自动检查</button>
+      <button class="btn btn-primary btn-sm" id="tb-rnd" ${approved ? "disabled" : ""}
+        title="${approved ? "已验收的视频不能再改：先在「作品管理」里复制一份" : "按需要补齐前面的步骤，再生成新的一版视频（几分钟）"}">生成视频</button>
     `;
+    // 「重新排时间 / 按模板生成画面」只对按镜头模板装配的视频有意义；Agent 手写画面的视频不显示
+    api.engines().then((res) => {
+      const eng = (res.engines || []).find((e) => e.id === (proj.engine || res.default || "hyperframes"));
+      const canAsm = Boolean(eng?.supports?.assemble);
+      for (const id of ["tb-plan", "tb-asm"]) {
+        const b = document.getElementById(id);
+        if (b) b.hidden = !canAsm;
+      }
+    }).catch(() => {});
     document.getElementById("tb-plan").addEventListener("click", () => pid && jobs.trigger("plan", pid));
     document.getElementById("tb-asm").addEventListener("click", () => pid && jobs.trigger("assemble", pid));
     document.getElementById("tb-chk").addEventListener("click", () => pid && jobs.trigger("check", pid));
-    document.getElementById("tb-revise").addEventListener("click", () => {
-      if (!pid) return;
-      jobs.trigger("revise", pid, { kind: "scene_text", reason: "工作台手动修改分镜后触发局部修订" });
-    });
-    document.getElementById("tb-rnd").addEventListener("click", () => pid && jobs.trigger("render", pid));
+    document.getElementById("tb-rnd").addEventListener("click", () => pid && !approved
+      && jobs.trigger("render", pid, { auto: true, changes: "工作台：重新生成视频" }));
   } else if (state.route === "assets") {
     topbarActions.innerHTML = `<button class="btn btn-ghost btn-sm" id="tb-sync2" title="sync_registry">重新整理目录</button>`;
     document.getElementById("tb-sync2").addEventListener("click", () => jobs.trigger("sync_registry"));

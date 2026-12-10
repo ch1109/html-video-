@@ -4,6 +4,8 @@
  */
 import { api, escapeHtml, fmtTimecode, FEEDBACK_STATUS, PENDING_STATUSES } from "./api.js";
 import { createStage } from "./stage.js";
+import { projectOptions } from "./ui.js";
+import { ver, aspectName, sceneName } from "./words.js";
 
 function fmtCost(v) {
   return typeof v === "number" ? `$${v.toFixed(2)}` : "花费未知";
@@ -145,7 +147,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const totalFb = Number(triageData?.total || 0);
     return `
       <div class="section-head" style="margin-bottom:8px">
-        <h3 class="section-title">审片六类归因分诊 (PRD §14.1)</h3>
+        <h3 class="section-title" title="PRD §14.1 六类归因">意见归类</h3>
         <button class="btn btn-xs" id="rv-triage-refresh">${triageLoading ? "刷新中…" : "刷新分诊"}</button>
       </div>
       ${triageLoading && !triageData ? `<div style="font-size:12px;color:#71717A">正在按六类归因统计批注…</div>` : `
@@ -332,7 +334,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     currentSec = Math.max(0, Number(sec || 0));
     const frame = Math.round(currentSec * fps);
     const tcEl = container.querySelector("#rv-tc-readout");
-    if (tcEl) tcEl.textContent = `${fmtTimecode(currentSec, fps)} · F${String(frame).padStart(4, "0")}`;
+    if (tcEl) { tcEl.textContent = fmtTimecode(currentSec, fps); tcEl.title = `第 ${frame} 帧`; }
     const scrub = container.querySelector("#rv-scrubber");
     const vid = getActiveVideoEl();
     if (scrub && vid && vid.duration) {
@@ -647,7 +649,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     htmlStage.onTime((t, playing) => {
       currentSec = t;
       const tc = container.querySelector("#rv-html-tc");
-      if (tc) tc.textContent = `${fmtTimecode(t, fps)} · F${String(Math.round(t * fps)).padStart(4, "0")}`;
+      if (tc) { tc.textContent = fmtTimecode(t, fps); tc.title = `第 ${Math.round(t * fps)} 帧`; }
       if (playBtn) playBtn.textContent = playing ? "暂停" : "播放";
       const scrub = container.querySelector("#rv-html-scrub");
       if (scrub && dur && document.activeElement !== scrub) scrub.value = String((t / dur) * 1000);
@@ -669,7 +671,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const curExp = exportsList[selectedExportIdx] || exportsList[0];
 
     if (stageMode === "single") {
-      if (!curExp) return `<div class="empty-state" style="color:#A1A1AA">该项目暂无导出 MP4，可切换到「HTML 实时」或点击右上角运行渲染。</div>`;
+      if (!curExp) return `<div class="empty-state" style="color:#A1A1AA">这个视频还没出片。可以切到「网页实时预览」先看，或者去分镜精修点「生成视频」。</div>`;
       return `
         <div class="video-frame-wrap">
           <video id="rv-video-main" src="${escapeHtml(curExp.url)}" playsinline preload="metadata"></video>
@@ -684,11 +686,11 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       return `
         <div class="rv-html-stage">
           <div id="rv-html-stage-host" class="rv-html-stage-host"></div>
-          <input type="range" class="scrubber rv-html-scrub" id="rv-html-scrub" min="0" max="1000" value="0" aria-label="HTML 实时播放进度">
-          <div class="rv-html-transport" role="toolbar" aria-label="HTML 实时播放">
+          <input type="range" class="scrubber rv-html-scrub" id="rv-html-scrub" min="0" max="1000" value="0" aria-label="网页实时预览进度">
+          <div class="rv-html-transport" role="toolbar" aria-label="网页实时预览">
             <button class="btn btn-dark btn-xs" id="rv-html-play">播放</button>
-            <button class="btn btn-dark btn-xs mono" id="rv-html-back" aria-label="后退一帧">-1f</button>
-            <button class="btn btn-dark btn-xs mono" id="rv-html-fwd" aria-label="前进一帧">+1f</button>
+            <button class="btn btn-dark btn-xs" id="rv-html-back" aria-label="后退一帧">‹ 帧</button>
+            <button class="btn btn-dark btn-xs" id="rv-html-fwd" aria-label="前进一帧">帧 ›</button>
             <span class="timecode-readout mono" id="rv-html-tc">${fmtTimecode(currentSec, fps)}</span>
             <span class="rv-html-note">作品实时运行，带旁白；和成片逐帧一致才算导出正确</span>
           </div>
@@ -768,12 +770,12 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const pad = 6;
       const tw = (img.naturalWidth - 2 * margin - (cols - 1) * pad) / cols;
       const th = (img.naturalHeight - 2 * margin - (rows - 1) * pad) / rows;
-      const ver = (String(meta.video || "").match(/(v\d{3,})/) || [])[1] || "";
+      const vtag = (String(meta.video || "").match(/(v\d{3,})/) || [])[1] || "";
       const lineAt = (sec) => (tl?.sentences || []).find((x) => sec >= x.startSec - 0.05 && sec < x.endSec + 0.25)?.text || "";
       const cellW = 132;
       const scale = cellW / tw;
       host.innerHTML = `
-        <div class="keyframes-head">${ver ? `${escapeHtml(ver)} 的` : ""}全片关键帧 · ${n} 张 · 点一张回到那一刻</div>
+        <div class="keyframes-head">${vtag ? `${escapeHtml(ver(vtag))}的` : ""}全片关键帧 · ${n} 张 · 点一张回到那一刻</div>
         <div class="keyframes-grid">
           ${meta.samples.map((smp, i) => {
             const c = i % cols;
@@ -782,14 +784,14 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             return `
               <button type="button" class="kf" data-kf-sec="${sec}" aria-label="${fmtTimecode(sec, fps)} ${escapeHtml(lineAt(sec))}">
                 <span class="kf-img" style="width:${cellW}px;height:${Math.round(th * scale)}px;background-image:url('${escapeHtml(sheet.url)}');background-size:${img.naturalWidth * scale}px ${img.naturalHeight * scale}px;background-position:-${(margin + c * (tw + pad)) * scale}px -${(margin + r * (th + pad)) * scale}px"></span>
-                <span class="kf-meta mono">${escapeHtml(smp.sceneId)} · ${fmtTimecode(sec, fps)}</span>
+                <span class="kf-meta mono" title="${escapeHtml(smp.sceneId)}">${escapeHtml(sceneName(smp.sceneId))} · ${fmtTimecode(sec, fps)}</span>
                 <span class="kf-line">${escapeHtml(lineAt(sec))}</span>
               </button>`;
           }).join("")}
         </div>`;
       host.querySelectorAll("[data-kf-sec]").forEach((b) => b.addEventListener("click", () => {
         const sec = Number(b.dataset.kfSec);
-        const idx = (detail.exports || []).findIndex((e) => e.version === ver);
+        const idx = (detail.exports || []).findIndex((e) => e.version === vtag);
         if (idx >= 0) selectedExportIdx = idx;
         stageMode = "single";
         currentSec = sec;
@@ -1052,11 +1054,11 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           ${purposes}
           <div class="panel panel-tight">
             <div class="section-head" style="margin-bottom:8px">
-              <h3 class="section-title">五类交付物归档 (PRD §12.3)</h3>
-              <span class="status-pill"><span class="status-dot ${isApproved ? "dot-pass" : "dot-warn"}"></span>${isApproved ? "已批准 approved" : escapeHtml(detail.project?.status || "created")}</span>
+              <h3 class="section-title" title="PRD §12.3 五类交付物">交付包</h3>
+              <span class="status-pill"><span class="status-dot ${isApproved ? "dot-pass" : "dot-warn"}"></span>${isApproved ? "已验收" : "还没验收（先出草案）"}</span>
             </div>
             <p style="font-size:12px;color:#52525B;margin:0 0 10px 0;line-height:1.5">
-              打包成片、可编辑工程与 Tokens、分镜及授权清单、质检报告与 DELIVERY.md；自动校验商业版权（禁止 unverified / reference-only / forbidden）。
+              把成片、可编辑工程、分镜、素材授权清单和检查报告打成一个压缩包；授权不清楚或仅供参考的素材会被拦下，不会混进商用交付。
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               ${isApproved ? `
@@ -1109,7 +1111,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         </div>
         <div style="font-size:12px;color:#52525B;line-height:1.7">
           <div>项目：<strong style="color:#18181B">${escapeHtml(detail.project.title)}</strong></div>
-          <div class="mono">ID: ${escapeHtml(pid)} · 引擎: ${escapeHtml(detail.project.engine)} · 驱动: ${escapeHtml(detail.project.timingDriver)}</div>
+          <div title="${escapeHtml(pid)} · ${escapeHtml(detail.project.engine)} · ${escapeHtml(detail.project.timingDriver)}">${escapeHtml(aspectName(detail.project?.delivery?.width, detail.project?.delivery?.height))} · ${detail.project.timingDriver === "speech" ? "跟着口播走" : "不跟口播"}</div>
           <div class="mono">风格: ${escapeHtml(detail.project.styleRef || "项目独立风格")}</div>
         </div>
         <div>
@@ -1291,7 +1293,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     const exportsList = detail.exports || [];
     const curExp = exportsList[selectedExportIdx] || exportsList[0];
     host.innerHTML = `
-      ${curExp ? `<a class="btn btn-sm" id="rv-download-mp4" href="${escapeHtml(curExp.url)}" download="${escapeHtml(pid + '-' + curExp.version + '.mp4')}">下载 ${escapeHtml(curExp.version)} MP4</a>` : ""}
+      ${curExp ? `<a class="btn btn-sm" id="rv-download-mp4" href="${escapeHtml(curExp.url)}" download="${escapeHtml(pid + '-' + curExp.version + '.mp4')}">下载${escapeHtml(ver(curExp.version))}</a>` : ""}
       ${(curExp?.variants || []).map((v) => v.kind === "alpha-sheet"
         ? `<a class="btn btn-sm" data-variant="${escapeHtml(v.kind)}" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" title="同几帧分别叠在棋盘格、纯白、纯黑上，检查半透明边缘">${escapeHtml(v.label)}</a>`
         : `<a class="btn btn-sm" data-variant="${escapeHtml(v.kind)}" href="${escapeHtml(v.url)}" download="${escapeHtml(pid + '-' + v.name)}" title="${escapeHtml(v.name)}（${(v.sizeBytes / 1048576).toFixed(1)} MB）">下载${escapeHtml(v.label)}</a>`).join("")}
@@ -1323,7 +1325,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       ctx.openModal("批准成片为正式交付版本", `
         <form id="rv-approve-form" style="display:flex;flex-direction:column;gap:12px">
           <div class="approve-target">
-            <div class="approve-target-ver mono">${escapeHtml(target?.version || "—")}</div>
+            <div class="approve-target-ver">${escapeHtml(ver(target?.version || "") || "—")}</div>
             <div class="approve-target-meta">
               ${durSec ? `时长 ${fmtTimecode(durSec, fps)}` : "时长未知"} · ${escapeHtml(whenText)}
               <div>质检：${escapeHtml(q.headline)}</div>
@@ -1355,7 +1357,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px">
             <span id="rv-ap-why" class="approve-why" aria-live="polite">${escapeHtml(whyDisabled)}</span>
             <button type="button" class="btn btn-ghost" id="rv-ap-cancel">取消</button>
-            <button type="submit" class="btn btn-primary" id="rv-ap-submit" aria-describedby="rv-ap-why" ${canSubmit && !reviewItems.length ? "" : "disabled"}>批准 ${escapeHtml(target?.version || "")}</button>
+            <button type="submit" class="btn btn-primary" id="rv-ap-submit" aria-describedby="rv-ap-why" ${canSubmit && !reviewItems.length ? "" : "disabled"}>批准${escapeHtml(ver(target?.version || ""))}</button>
           </div>
         </form>
       `);
@@ -1380,7 +1382,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           });
           ctx.closeModal();
           const acc = out.acceptedTasks || [];
-          ctx.toast(`已批准 ${target.version}${acc.length ? `，任务 ${acc.join("、")} 已验收` : ""}`);
+          ctx.toast(`已批准${ver(target.version)}${acc.length ? `，对应的任务也已验收` : ""}`);
           if (out.detail) detail = out.detail;
           else detail.project = out.project;
           refreshHeaderActions();
@@ -1492,9 +1494,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         <div class="controls-row">
           <div class="controls-group">
             <button class="btn btn-dark btn-xs" id="rv-btn-play">${isPlaying ? "暂停" : "播放"}</button>
-            <button class="btn btn-dark btn-xs mono" id="rv-step-back">-1f</button>
-            <button class="btn btn-dark btn-xs mono" id="rv-step-fwd">+1f</button>
-            <span class="timecode-readout mono" id="rv-tc-readout">${fmtTimecode(currentSec, fps)} · F${String(Math.round(currentSec * fps)).padStart(4, "0")}</span>
+            <button class="btn btn-dark btn-xs" id="rv-step-back" aria-label="后退一帧">‹ 帧</button>
+            <button class="btn btn-dark btn-xs" id="rv-step-fwd" aria-label="前进一帧">帧 ›</button>
+            <span class="timecode-readout mono" id="rv-tc-readout" title="第 ${Math.round(currentSec * fps)} 帧">${fmtTimecode(currentSec, fps)}</span>
           </div>
           <div class="controls-group">
             ${stageMode === "compare" ? `
@@ -1595,7 +1597,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (verHost) {
       verHost.innerHTML = (stageMode === "single" && exportsList.length)
         ? `<select class="select" id="rv-ver-select" style="width:auto;background:#18181B;color:#F4F4F5;border-color:rgba(255,255,255,0.16);padding:4px 10px;font-size:12px">
-            ${exportsList.map((e, i) => `<option value="${i}" ${i === selectedExportIdx ? "selected" : ""}>${escapeHtml(e.version)} · ${escapeHtml(e.path)} (${(e.sizeBytes / 1048576).toFixed(1)} MB)</option>`).join("")}
+            ${exportsList.map((e, i) => `<option value="${i}" ${i === selectedExportIdx ? "selected" : ""} title="${escapeHtml(e.path)}">${escapeHtml(ver(e.version))}${i === exportsList.length - 1 ? "（最新）" : ""} · ${(e.sizeBytes / 1048576).toFixed(1)} MB</option>`).join("")}
           </select>`
         : "";
       verHost.querySelector("#rv-ver-select")?.addEventListener("change", (e) => {
@@ -1622,8 +1624,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       <div class="segmented" id="rv-side-tabs" style="width:100%">
         <button data-tab="feedback" class="${rightTab === "feedback" ? "active" : ""}" style="flex:1">批注 (${(detail.feedback || []).length})</button>
         <button data-tab="checks" class="${rightTab === "checks" ? "active" : ""}" style="flex:1">质检${detail.qc ? ` <span class="status-dot ${{ pass: "dot-pass", review: "dot-warn", blocked: "dot-fail" }[detail.qc.verdict] || ""}" aria-hidden="true"></span>${detail.qc.verdict === "review" ? (detail.qc.needsReview || []).length : ""}<span class="sr-only">${escapeHtml(detail.qc.headline)}</span>` : ""}</button>
-        <button data-tab="delivery" class="${rightTab === "delivery" ? "active" : ""}" style="flex:1">交付与分诊 (${(detail.deliverables || []).length})</button>
-        <button data-tab="info" class="${rightTab === "info" ? "active" : ""}" style="flex:1">脚本与规范</button>
+        <button data-tab="delivery" class="${rightTab === "delivery" ? "active" : ""}" style="flex:1">交付 (${(detail.deliverables || []).length})</button>
+        <button data-tab="info" class="${rightTab === "info" ? "active" : ""}" style="flex:1">脚本</button>
       </div>
       ${renderRightPanelHtml()}
     `;
@@ -1781,8 +1783,8 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         const out = await api.deliverProject(pid, { allowDraft });
         if (out.detail) detail = out.detail;
         else if (out.deliverables) detail.deliverables = out.deliverables;
-        const ver = out.result?.metrics?.version || detail.deliverables?.[0]?.version || "";
-        ctx.toast(`已生成${allowDraft ? "草案" : "正式"}交付包 ${ver}`);
+        const dv = out.result?.metrics?.version || detail.deliverables?.[0]?.version || "";
+        ctx.toast(`已生成${dv ? ver(dv) : ""}的${allowDraft ? "草案" : "正式"}交付包`);
       } catch (err) {
         ctx.toast(err.message || "导出交付包失败", true);
       } finally {
@@ -1804,9 +1806,9 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       <div class="filter-bar" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <select class="select" id="rv-proj-switch" style="width:auto;min-width:250px;font-weight:500">
-            ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.projectId)} · ${escapeHtml(p.title)}</option>`).join("")}
+            ${projectOptions(projects, pid)}
           </select>
-          <span class="mono" style="font-size:12px;color:#71717A">${del.width || 1080}×${del.height || 1920} @${fps}fps · ${escapeHtml(detail.project.engine)}</span>
+          <span style="font-size:12px;color:#71717A" title="${del.width || 1080}×${del.height || 1920} · ${fps}fps · ${escapeHtml(detail.project.engine)}">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
         </div>
         <div id="rv-header-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
       </div>
@@ -1817,7 +1819,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             <div class="segmented segmented-dark" id="rv-mode-seg">
               <button data-mode="single" class="${stageMode === "single" ? "active" : ""}">成片播放</button>
               <button data-mode="compare" class="${stageMode === "compare" ? "active" : ""}">并排对照</button>
-              <button data-mode="html" class="${stageMode === "html" ? "active" : ""}" ${detail.htmlPlayerUrl ? "" : "disabled"}>HTML 实时</button>
+              <button data-mode="html" class="${stageMode === "html" ? "active" : ""}" ${detail.htmlPlayerUrl ? "" : `disabled title="这类视频没有网页版画面，只能看出片后的视频"`}>网页实时预览</button>
               <button data-mode="contacts" class="${stageMode === "contacts" ? "active" : ""}">全片关键帧</button>
             </div>
             <div id="rv-ver-host"></div>

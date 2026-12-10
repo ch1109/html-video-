@@ -47,9 +47,39 @@ export function createJobController(ctx) {
     failed: "失败", cancelled: "已取消", interrupted: "已中断",
   };
 
+  // 用语表里还没收录的任务名（高级功能里才会触发）
+  const MORE_JOB_NAMES = {
+    preview: "截预览画面", tts_preview: "生成占位音", tts_local: "AI 配音", voice_prepare: "整理配音",
+    align_audio: "对齐口播", audio_mix: "混音", compare_variants: "对比两种做法", draft_scene_preview: "单镜草稿",
+    toolbox_run: "工具箱处理",
+  };
   function jobLabel(j) {
-    return jobName(j.action);
+    const name = jobName(j.action);
+    return name === "后台处理" ? (MORE_JOB_NAMES[j.action] || name) : name;
   }
+
+  // 失败原因（后端从日志里的工具结果提取 failure.code / message）→ 一句大白话；原文放在日志里
+  const FAIL_PLAIN = {
+    STATE_BACKWARD: "这一版已经出片，不能单独重跑这一步；要改就点「生成视频」，会自动补齐前面的步骤",
+    STATE_NOT_CHECKED: "还没通过自动检查，先点「自动检查」",
+    PROJECT_APPROVED: "已验收的视频不能再改，先在「作品管理」里复制一份再改",
+    NOT_PLANNED: "还没排好时间，先点「重新排时间」或让 Agent 做首版",
+    CUE_ANCHOR_DRIFT: "分镜里的时间点和口播对不上，需要重新对齐口播或调整分镜",
+    PROJECT_READONLY: "这个视频是只读的（已归档或不是工作台建的），不能在这里改",
+    ARTIFACT_MISSING: "缺少需要的文件",
+    REVISE_SCENE_REQUIRED: "没说明要改哪一幕",
+    PARAM_PLACEHOLDER: "有几幕的模板参数还标着「〔待填〕」：在分镜精修 ›「脚本与结构」里填好再生成",
+    STORYBOARD_EXISTS: "已经有分镜了：要重新分幕请勾选「覆盖现有分镜」，否则取消「按脚本重新分幕」",
+    NO_VOICE: "还没有配音：导入配音，或勾选「没有配音就先配占位音」",
+  };
+  function failText(j) {
+    const f = j.failure || {};
+    const plain = FAIL_PLAIN[f.code] || f.message || "";
+    const more = f.count > 1 ? `（另有 ${f.count - 1} 个问题，见日志）` : "";
+    return plain ? `${plain}${more}` : "详情见底部「后台任务」日志";
+  }
+  // 本页发起的任务：结束时都提示一句结果（其余任务只有渲染、Agent 修改会提示）
+  const mine = new Set();
 
   function projTitle(pid) {
     const p = (ctx.state.projectsCache || []).find((x) => x.projectId === pid);
@@ -80,7 +110,9 @@ export function createJobController(ctx) {
   window.addEventListener("focus", () => { document.title = baseTitle; });
 
   function announce(j) {
-    const label = `${jobLabel(j)} · ${STATUS_LABEL[j.status] || j.status}`;
+    const label = j.status === "failed"
+      ? `${jobLabel(j)}没成功：${failText(j)}`
+      : `${jobLabel(j)} · ${STATUS_LABEL[j.status] || j.status}`;
     const extra = j.toVersion ? `，新版本 ${j.toVersion}` : "";
     if (!document.hasFocus()) document.title = `● ${label} · ${baseTitle}`;
     if (typeof Notification !== "undefined" && Notification.permission === "granted") {
@@ -158,7 +190,8 @@ export function createJobController(ctx) {
 
     const cur = jobs.find((j) => j.id === selectedJobId);
     const nearBottom = logOut.scrollHeight - logOut.scrollTop - logOut.clientHeight < 40;
-    logOut.textContent = cur ? cur.logs || "(无日志输出)" : "";
+    const why = cur?.status === "failed" ? `没成功：${failText(cur)}\n\n` : "";
+    logOut.textContent = cur ? `${why}${cur.logs || "(无日志输出)"}` : "";
     if (nearBottom) logOut.scrollTop = logOut.scrollHeight;
   }
 
@@ -170,7 +203,7 @@ export function createJobController(ctx) {
       render();
       const stillRunning = jobs.some((j) => j.status === "running");
       const finished = jobs.filter((j) => prevRunning.has(j.id) && j.status !== "running");
-      finished.filter((j) => j.action === "agent_revise" || j.action === "render").forEach(announce);
+      finished.filter((j) => j.action === "agent_revise" || j.action === "render" || mine.has(j.id)).forEach(announce);
       const finishedNow = finished.length > 0;
       if (finishedNow && typeof ctx.onJobCompleted === "function") {
         ctx.onJobCompleted();
@@ -190,9 +223,16 @@ export function createJobController(ctx) {
     try {
       const res = await api.runJob(action, projectId, params);
       const job = res.job;
+      mine.add(job.id);
       selectedJobId = job.id;
       if (ctx.state.advanced) setOpen(true);
       await refresh();
+      // 秒失败（参数或状态不对）在第一次轮询前就结束了，轮询看不到「从运行到结束」，这里直接提示
+      const now = jobs.find((x) => x.id === job.id);
+      if (now && now.status === "failed") {
+        announce(now);
+        return now;
+      }
       if (job.studioUrl) {
         ctx.toast(`已就绪：${job.studioUrl}`);
         window.open(job.studioUrl, "_blank", "noopener");
