@@ -73,3 +73,5 @@
 8. T7.3 走查发现提示条遮挡按钮、真实项目按钮超标，已修复（见 `evidence/walkthrough.md`）。
 
 验证：全量 pytest、`scripts/min_regression.py` 10/10、`scripts/validate_recipes.py`、`tests/e2e_workbench.mjs` 通过。
+
+自测与实机走查（2026-12-10，Claude 执行，非用户本人）：在仓库副本上把 U1–U9 九条旅程全部走了一遍，发现 10 个问题，已全部修复并补了测试（提交 `456887c` `a488262` `caa012c` `aff3ea3`），记录见 `evidence/selftest.md`。修复后全量 pytest、min_regression 10/10、validate_recipes、e2e 全部通过。A7（用户本人走查）仍待做。
