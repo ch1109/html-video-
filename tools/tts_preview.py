@@ -45,6 +45,7 @@ def make_voice(text: str | Path, out: str | Path, voice: str, rate: int) -> Resu
     res = Result(tool="tts_preview")
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix(".json").unlink(missing_ok=True)  # S13-P2：旧的 AI 配音说明（tts_local）不能挂在占位音上
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw.aiff"
         subprocess.run(["say", "-v", voice, "-r", str(rate), "-f", str(text), "-o", str(raw)], check=True)

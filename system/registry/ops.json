@@ -1184,6 +1184,43 @@
       }
     },
     {
+      "id": "project.tts_local",
+      "summary": "本机中文 AI 配音（Qwen3-TTS 预置音色等，离线、可商用授权、不克隆真人）：按句合成、语速调到目标字/秒、读音词表 inputs/pronounce.json、逐句回听字错率；产出 inputs/voice-tts.wav + voice-tts.json，之后再 align_audio（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "engine": {
+            "enum": [
+              "qwen3-tts",
+              "cosyvoice3"
+            ]
+          },
+          "voice": {
+            "type": "string"
+          },
+          "rate": {
+            "type": "number",
+            "minimum": 3.0,
+            "maximum": 6.5
+          },
+          "instruct": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.tts_preview",
       "summary": "用本机语音生成占位配音（仅预览，非正式配音）（长任务）",
       "level": "project",
@@ -1250,6 +1287,26 @@
           "previewBackground": {
             "type": "string",
             "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.voice_prepare",
+      "summary": "用户上传配音一步到位：派生响度归一版 inputs/voice-norm.wav（原件不改）并与脚本回听核对，对不上报 SCRIPT_MISMATCH（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
           }
         },
         "required": [

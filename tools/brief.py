@@ -175,7 +175,9 @@ def sec_engines(root: Path, terms: list[str]) -> list[str]:
         "- 字体与 GSAP：跑一次 `project.assemble` 会把风格 tokens、字体、gsap 编进项目的 composition 目录，导演页面按"
         " composition/assets/fonts/… 与 composition/assets/vendor/gsap-*.min.js 引用；动效库另见 `tools/vendor_libs.py`",
         "- 句级时间：对齐后 plan/audio-timestamps.json 的 `sentences[]`（startFrame / endFrameExclusive）；配音、对齐、音效混音"
-        "都用现成操作 project.tts_preview / align_audio / audio_mix（音效写分镜 sfxCues），无需自写脚本",
+        "都用现成操作 project.tts_local（本机 AI 配音，未安装时退回 project.tts_preview 占位）/ align_audio / audio_mix"
+        "（音效写分镜 sfxCues），无需自写脚本；用户上传配音先 project.voice_prepare（派生响度归一版、核对脚本，原件不改）；"
+        "多音字、英文缩写的读法写 inputs/pronounce.json",
         "- STYLE-002 导演直写标杆：`projects/PROJECT-M3-DIRECTOR/output_video.html`",
         "- 输出格式（S12）：要叠在剪辑软件里的花字、标题条、人名条、角标，建项目时设 alpha（或 `project.update_meta` 的 alpha），"
         "render 会产出 ProRes 4444 透明母版 exports/vNNN.mov + 预览底色上的审片 MP4；网页作品可用 `project.export_html_package` 导出双击即播的单文件 HTML",

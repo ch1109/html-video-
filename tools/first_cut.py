@@ -27,7 +27,7 @@ from typing import Any, Callable
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _recipe, align_audio, compile_tokens, promote, project_state as ps, tts_preview  # noqa: E402
+from tools import _recipe, align_audio, compile_tokens, promote, project_state as ps, tts_local, tts_preview, voice_prepare  # noqa: E402
 from tools import brief as brief_tool  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, director_fingerprint_matches  # noqa: E402
@@ -155,19 +155,10 @@ def _find_script_file(proj_dir: Path) -> tuple[Path | None, str]:
 
 def _resolve_audio_track(proj_dir: Path, cfg: dict[str, Any]) -> tuple[Path | None, str | None]:
     """按优先级解析音轨：inputs/voice.* > project.audio.{voice,mix} > assets/audio/mix.wav > inputs/voice-tts.*。"""
-    inputs_dir = proj_dir / "inputs"
-    real_voices: list[Path] = []
-    tts_voices: list[Path] = []
-    if inputs_dir.is_dir():
-        for p in sorted(inputs_dir.glob("voice*")):
-            if p.is_file() and p.suffix.lower() in ALLOWED_AUDIO_EXTS:
-                if p.stem.startswith("voice-tts"):
-                    tts_voices.append(p)
-                else:
-                    real_voices.append(p)
-
-    if real_voices:
-        return real_voices[0], "uploaded"
+    up_path, up_kind = voice_prepare.pick_uploaded(proj_dir)  # 有新鲜的 voice-norm 派生版则用它（S13-P2）
+    _, tts_voices = voice_prepare.classify(proj_dir)
+    if up_path is not None:
+        return up_path, up_kind
 
     audio_cfg = cfg.get("audio") or {}
     for key in ("voice", "mix"):
@@ -175,7 +166,7 @@ def _resolve_audio_track(proj_dir: Path, cfg: dict[str, Any]) -> tuple[Path | No
         if isinstance(rel, str) and rel.strip():
             cand = (proj_dir / rel.strip()).resolve()
             if cand.is_relative_to(proj_dir.resolve()) and cand.is_file() and cand.suffix.lower() in ALLOWED_AUDIO_EXTS:
-                kind = "tts-preview" if cand.stem.startswith("voice-tts") else "uploaded"
+                kind = voice_prepare.tts_kind(proj_dir) if cand.stem.startswith("voice-tts") else "uploaded"
                 return cand, kind
 
     mix_wav = proj_dir / "assets" / "audio" / "mix.wav"
@@ -183,7 +174,7 @@ def _resolve_audio_track(proj_dir: Path, cfg: dict[str, Any]) -> tuple[Path | No
         return mix_wav, "uploaded"
 
     if tts_voices:
-        return tts_voices[0], "tts-preview"
+        return tts_voices[0], voice_prepare.tts_kind(proj_dir)
     return None, None
 
 
@@ -1049,8 +1040,16 @@ def run_first_cut(
         res.nextAction = "编写 inputs/script.txt 后重试"
         return res
 
-    audio_path, _ = _resolve_audio_track(proj_dir, cfg)
+    audio_path, audio_kind = _resolve_audio_track(proj_dir, cfg)
     if driver == "speech" and audio_policy != "none":
+        # S13-P2：用户上传的原始录音先派生响度归一版并与脚本核对，原件不改；对不上就停下，不强行对齐
+        if audio_kind == "uploaded" and audio_path is not None and audio_path.parent == proj_dir / "inputs" \
+                and audio_path.name != voice_prepare.NORM_NAME and audio_path.stem.startswith("voice"):
+            _log(f"正在为上传配音生成响度归一版并核对脚本：{audio_path.name}...")
+            prep = voice_prepare.prepare(proj_dir)
+            if _merge_step(res, "voice_prepare", prep, fail_next_action="核对录音与脚本是否一致，改脚本或重录后重试"):
+                return res
+            audio_path = voice_prepare.fresh_norm(proj_dir, audio_path) or audio_path
         if audio_path is None:
             if not auto_tts:
                 res.status = "blocked"
@@ -1061,16 +1060,21 @@ def run_first_cut(
                 )
                 res.nextAction = "上传 inputs/voice.* 或传入 auto_tts=True 生成占位配音"
                 return res
-            _log("正在生成占位 TTS 配音 inputs/voice-tts.wav...")
             tts_out = proj_dir / "inputs" / "voice-tts.wav"
+            use_local = tts_local.installed().get(tts_local.DEFAULT_ENGINE, False)
+            step = "tts_local" if use_local else "tts_preview"
+            _log(f"正在生成{'本机 AI' if use_local else '占位'}配音 inputs/voice-tts.wav...")
             try:
-                tts_res = tts_preview.make_voice(script_path, tts_out, voice="Tingting", rate=200)
+                if use_local:  # S13-P2：本机中文 TTS 已安装时优先，否则退回 macOS say 占位
+                    tts_res = tts_local.synthesize(proj_dir)
+                else:
+                    tts_res = tts_preview.make_voice(script_path, tts_out, voice="Tingting", rate=200)
             except Exception as exc:
                 res.status = "blocked"
-                res.add_issue("TTS_FAILED", f"TTS 占位配音生成失败：{exc}", location=str(tts_out))
-                res.nextAction = "检查本机 say/ffmpeg 环境或直接上传 inputs/voice.* 配音"
+                res.add_issue("TTS_FAILED", f"配音生成失败：{exc}", location=str(tts_out))
+                res.nextAction = "检查本机 TTS / say / ffmpeg 环境或直接上传 inputs/voice.* 配音"
                 return res
-            if _merge_step(res, "tts_preview", tts_res, fail_next_action="修复 TTS 环境或上传真实配音"):
+            if _merge_step(res, step, tts_res, fail_next_action="修复 TTS 环境或上传真实配音"):
                 return res
             if not tts_out.is_file():
                 res.status = "blocked"

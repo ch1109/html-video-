@@ -372,6 +372,7 @@ def test_run_first_cut_gates_and_full_pipeline(tmp_path: Path, monkeypatch):
         return subprocess.CompletedProcess(args, 1, stdout="", stderr=f"unexpected {args}")
 
     monkeypatch.setattr(first_cut.tts_preview, "make_voice", fake_make_voice)
+    monkeypatch.setattr(first_cut.tts_local, "installed", lambda: {})  # 与本机是否装了 TTS 无关，走占位路径
     monkeypatch.setattr(first_cut.align_audio, "main", fake_align_main)
     monkeypatch.setattr(studio._hf, "run", fake_hf_run)
     monkeypatch.setattr(studio.hf_check._hf, "run", fake_hf_run)
@@ -427,9 +428,13 @@ def test_run_first_cut_gates_and_full_pipeline(tmp_path: Path, monkeypatch):
         return fake_align_main(argv)
 
     monkeypatch.setattr(first_cut.align_audio, "main", spy_align_main)
+    from tools import voice_prepare
+    monkeypatch.setattr(voice_prepare, "asr_text", lambda f: script)
     r_prio = first_cut.run_first_cut(ws, "P-AUDIO-PRIO", stop_after="plan")
     assert r_prio.final_status() in ("pass", "needs-review"), r_prio.issues
-    assert len(seen_audio) == 1 and Path(seen_audio[0]).name == "voice.wav"
+    # S13-P2：真人配音仍优先于占位；对齐用它的响度归一派生版（原件不改）
+    assert len(seen_audio) == 1 and Path(seen_audio[0]).name == "voice-norm.wav"
+    assert json.loads((p_prio / "inputs" / "voice-norm.json").read_text())["source"] == "inputs/voice.wav"
 
 
 def test_cli_studio_draft_storyboard_and_first_cut_standalone(tmp_path: Path):
@@ -566,3 +571,75 @@ def test_draft_falls_back_to_proportional_cuts_with_warning_when_alignment_text_
     res = first_cut.draft_storyboard_from_script(ws, "P-PACE2", max_scenes=3)
     assert res["sceneCount"] == 3
     assert any("按字数比例" in w for w in res["warnings"])
+
+
+def _speech_project(tmp_path: Path, pid: str, script: str) -> tuple[Path, Path]:
+    ws = _make_sandbox(tmp_path, with_repo_assets=True)
+    p = ws / "projects" / pid
+    studio.init_project(p, title="配音路径", style_ref="STYLE-001@0.1.0",
+                        tokens_rel="styles/STYLE-001/candidates/0.1.0/tokens.json",
+                        width=270, height=480, fps=30, audio="required")
+    (p / "inputs" / "script.txt").write_text(script, encoding="utf-8")
+    return ws, p
+
+
+def _fake_align(script: str):
+    def fake(argv=None):
+        ts_out = Path(argv[argv.index("--out") + 1])
+        ts_out.parent.mkdir(parents=True, exist_ok=True)
+        ts_out.write_text(json.dumps(_fake_timestamps(script, fps=30, dur_sec=4.0), ensure_ascii=False), encoding="utf-8")
+        fake.audio = argv[argv.index("--audio") + 1]
+        print(json.dumps(Result(tool="align_audio.funasr").to_dict(), ensure_ascii=False))
+        return 0
+    return fake
+
+
+def test_first_cut_auto_tts_prefers_local_tts_when_installed(tmp_path: Path, monkeypatch) -> None:
+    """S13-P2：本机 TTS 已安装时 autoTts 走 tts_local，不再用 say 占位。"""
+    script = "新政策第三条明确提出重点支持五类科技企业。"
+    ws, p = _speech_project(tmp_path, "P-LOCALTTS", script)
+    calls: list[str] = []
+
+    def fake_synth(project, **kw):
+        calls.append(str(project))
+        _make_wav(Path(project) / "inputs" / "voice-tts.wav", seconds=4.0)
+        (Path(project) / "inputs" / "voice-tts.json").write_text(json.dumps({"engine": "qwen3-tts"}), encoding="utf-8")
+        r = Result(tool="tts_local")
+        r.add_check(Check("loudness", "pass", -16.0, "mocked"))
+        return r
+
+    monkeypatch.setattr(first_cut.tts_local, "installed", lambda: {first_cut.tts_local.DEFAULT_ENGINE: True})
+    monkeypatch.setattr(first_cut.tts_local, "synthesize", fake_synth)
+    monkeypatch.setattr(first_cut.tts_preview, "make_voice", lambda *a, **k: pytest.fail("不应走 say 占位"))
+    monkeypatch.setattr(first_cut.align_audio, "main", _fake_align(script))
+    res = first_cut.run_first_cut(ws, "P-LOCALTTS", auto_tts=True, auto_draft=True, stop_after="plan")
+    assert calls and res.metrics["executedSteps"][:2] == ["tts_local", "align_audio"], (res.metrics, res.issues)
+    assert first_cut._resolve_audio_track(p, json.loads((p / "project.json").read_text()))[1] == "tts-local"
+
+
+def test_first_cut_prepares_uploaded_voice_and_aligns_normalized(tmp_path: Path, monkeypatch) -> None:
+    """S13-P2：上传录音先派生响度归一版并核对脚本，对齐用派生版；原件不改。"""
+    from tools import voice_prepare
+    script = "新政策第三条明确提出重点支持五类科技企业。"
+    ws, p = _speech_project(tmp_path, "P-UPLOAD", script)
+    src = _make_wav(p / "inputs" / "voice.wav", seconds=4.0)
+    before = src.read_bytes()
+    monkeypatch.setattr(voice_prepare, "asr_text", lambda f: "新政策第三条明确提出重点支持五类科技企业")
+    fake = _fake_align(script)
+    monkeypatch.setattr(first_cut.align_audio, "main", fake)
+    res = first_cut.run_first_cut(ws, "P-UPLOAD", auto_draft=True, stop_after="plan")
+    assert res.metrics["executedSteps"][:2] == ["voice_prepare", "align_audio"], (res.metrics, res.issues)
+    assert Path(fake.audio).name == "voice-norm.wav"
+    assert src.read_bytes() == before
+
+
+def test_first_cut_stops_on_script_mismatch(tmp_path: Path, monkeypatch) -> None:
+    from tools import voice_prepare
+    script = "新政策第三条明确提出重点支持五类科技企业。"
+    ws, p = _speech_project(tmp_path, "P-MISMATCH", script)
+    _make_wav(p / "inputs" / "voice.wav", seconds=4.0)
+    monkeypatch.setattr(voice_prepare, "asr_text", lambda f: "今天天气不错我们出去走走")
+    monkeypatch.setattr(first_cut.align_audio, "main", lambda argv=None: pytest.fail("对不上不应对齐"))
+    res = first_cut.run_first_cut(ws, "P-MISMATCH", auto_draft=True, stop_after="plan")
+    assert any(i["code"] == "SCRIPT_MISMATCH" for i in res.issues)
+    assert res.metrics["executedSteps"] == ["voice_prepare"]

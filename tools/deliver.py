@@ -22,7 +22,7 @@ if __package__ in (None, ""):
 
 from tools._contract import Check, Result  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
-from tools import export_srt, qc_explain  # noqa: E402
+from tools import export_srt, qc_explain, voice_prepare  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOCKED_LICENSES = {"unverified", "reference-only", "forbidden"}
@@ -601,6 +601,9 @@ def build_delivery_bundle(
         limitations.append("checks/ 下暂无自动化质检 JSON 记录，未覆盖项不得视同通过。")
     if pick["note"]:
         limitations.append(pick["note"])
+    voice_line, voice_limit = voice_prepare.describe_voice(proj_dir)  # S13-P2：如实写配音来源
+    if voice_limit:
+        limitations.append(voice_limit)
     qc = qc_explain.explain(proj_dir)
 
     manifest_path = bundle_dir / "delivery-manifest.json"
@@ -619,6 +622,7 @@ def build_delivery_bundle(
         f"- **生成时间**：{created_at}",
         f"- **目标规格**：{delivery_spec.get('width', '?')}x{delivery_spec.get('height', '?')} @ {delivery_spec.get('fps', '?')}fps（引擎 `{cfg.get('engine', 'hyperframes')}`）",
         f"- **风格基准**：`{cfg.get('styleRef') or '项目独立风格'}`",
+        *([f"- **配音**：{voice_line}"] if voice_line else []),
         f"- **商业授权核查**：已核查 {len(inventory)} 项引用（违规 0 项）",
         "",
         "## 五类交付物清单（PRD §12.3）",

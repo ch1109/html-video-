@@ -16,6 +16,19 @@ function cloneJson(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+// S13-P2：配音来源徽标——真人 / AI 合成 / 占位
+const VOICE_BADGE = {
+  uploaded: ["真人配音", "#DCFCE7;color:#166534"],
+  "tts-local": ["AI 配音", "#E0E7FF;color:#3730A3"],
+  "tts-preview": ["占位音", "#FEF3C7;color:#92400E"],
+};
+
+function voiceBadge(a) {
+  const [label, colors] = VOICE_BADGE[a.source] || VOICE_BADGE.uploaded;
+  const extra = a.source === "tts-local" && a.tts?.voice ? ` · ${a.tts.voice}` : a.normalized ? " · 已归一" : "";
+  return `<span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:${colors}">${escapeHtml(label + extra)}</span>`;
+}
+
 export async function renderStoryboardView(container, ctx) {
   const projects = ctx.state.projectsCache || [];
   if (!projects.length) {
@@ -483,7 +496,8 @@ export async function renderStoryboardView(container, ctx) {
                   导入配音
                   <input type="file" id="sb-audio-upload" hidden accept=".wav,.mp3,.m4a,.aac,.aiff">
                 </label>
-                <button class="btn btn-xs btn-ghost" id="sb-btn-tts">占位音</button>
+                <button class="btn btn-xs" id="sb-btn-tts-local" title="本机离线中文 AI 配音（预置音色，不克隆真人）">AI 配音</button>
+                <button class="btn btn-xs btn-ghost" id="sb-btn-tts" title="macOS 系统语音，仅供预览">占位音</button>
                 <select class="select mono" id="sb-align-engine" style="width:auto;padding:2px 6px;font-size:11px">
                   <option value="funasr">funasr</option>
                   <option value="whisperx">whisperx</option>
@@ -502,7 +516,7 @@ export async function renderStoryboardView(container, ctx) {
               <div style="margin-top:8px;padding:6px 8px;background:#F7F6F3;border-radius:6px">
                 <div class="mono" style="font-size:11px;color:#52525B;margin-bottom:4px">
                   当前配音：${escapeHtml(detail.audioInput.name)}
-                  <span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:${detail.audioInput.source === "tts-preview" ? "#FEF3C7;color:#92400E" : "#DCFCE7;color:#166534"}">${detail.audioInput.source === "tts-preview" ? "占位音" : "真实配音"}</span>
+                  ${voiceBadge(detail.audioInput)}
                 </div>
                 <audio controls src="${escapeHtml(detail.audioInput.url)}" style="width:100%;height:28px"></audio>
               </div>` : ""}
@@ -702,13 +716,15 @@ export async function renderStoryboardView(container, ctx) {
       try {
         const res = await api.uploadProjectAudio(pid, fd);
         detail.audioInput = res;
-        ctx.toast(`已导入配音 ${res.name}（${res.meta?.durationSec || 0}s）`);
+        ctx.toast(`已导入配音 ${res.name}（${res.meta?.durationSec || 0}s），正在做响度归一并与脚本核对…`);
         draw();
+        ctx.jobs.trigger("voice_prepare", pid);  // S13-P2：派生归一版、原件不改；对不上脚本会报 SCRIPT_MISMATCH
       } catch (err) {
         ctx.toast(err.message || "导入配音失败", true);
       }
     });
     container.querySelector("#sb-btn-tts")?.addEventListener("click", () => ctx.jobs.trigger("tts_preview", pid));
+    container.querySelector("#sb-btn-tts-local")?.addEventListener("click", () => ctx.jobs.trigger("tts_local", pid));
     container.querySelector("#sb-btn-align")?.addEventListener("click", () => {
       const eng = container.querySelector("#sb-align-engine")?.value || "funasr";
       ctx.jobs.trigger("align_audio", pid, { engine: eng });

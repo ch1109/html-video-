@@ -33,6 +33,7 @@ from tools.engines import registry as engine_registry  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 from tools import tasks as tasks_tool  # noqa: E402
+from tools import tts_local, voice_prepare  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -78,6 +79,8 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "render",
     "revise",
     "tts_preview",
+    "tts_local",
+    "voice_prepare",
     "align_audio",
     "audio_mix",
     "first_cut",
@@ -97,6 +100,8 @@ PROJECT_WRITE_ACTIONS = frozenset({
     "render",
     "revise",
     "tts_preview",
+    "tts_local",
+    "voice_prepare",
     "align_audio",
     "audio_mix",
     "first_cut",
@@ -115,6 +120,8 @@ ACTION_TIMEOUT_SEC: dict[str, float] = {
     "audio_mix": 300.0,
     "align_audio": 300.0,
     "tts_preview": 180.0,
+    "tts_local": 1800.0,  # 本机 TTS 首次加载模型较慢（S13-P2 实测见 ADR-016）
+    "voice_prepare": 300.0,
     "compare_variants": 300.0,
     "doctor": 180.0,
     "sync_registry": 180.0,
@@ -507,37 +514,41 @@ def _find_script_path(proj_dir: Path) -> tuple[Path, str]:
 
 
 def resolve_project_audio(root: Path, proj_dir: Path, cfg: dict[str, Any] | None = None) -> dict[str, Any] | None:
-    """按优先级解析项目配音：真实上传 voice.* > project.audio.voice > 占位 voice-tts.*。"""
+    """按优先级解析项目配音：真实上传 voice.*（有新鲜的 voice-norm 派生版则用它）> project.audio.voice > voice-tts.*。
+
+    source：uploaded（真人）/ tts-local（本机 AI 合成，S13-P2）/ tts-preview（macOS say 占位）。
+    """
     inputs_dir = proj_dir / "inputs"
     candidates: list[tuple[Path, str]] = []
     if inputs_dir.is_dir():
-        all_voices = [
-            p for p in sorted(inputs_dir.glob("voice*"))
-            if p.is_file() and p.suffix.lower() in ALLOWED_AUDIO_EXTS
-        ]
-        for p in all_voices:
-            if not p.stem.startswith("voice-tts"):
-                candidates.append((p, "uploaded"))
+        up_path, _ = voice_prepare.pick_uploaded(proj_dir)
+        if up_path is not None:
+            candidates.append((up_path, "uploaded"))
+        tts_kind = voice_prepare.tts_kind(proj_dir)
         audio_cfg = (cfg or {}).get("audio") or {}
         if isinstance(audio_cfg.get("voice"), str) and audio_cfg["voice"].strip():
             try:
                 vp = safe_resolve(proj_dir, audio_cfg["voice"].strip())
                 if vp.is_file() and vp.suffix.lower() in ALLOWED_AUDIO_EXTS:
-                    src_kind = "tts-preview" if vp.stem.startswith("voice-tts") else "uploaded"
+                    src_kind = tts_kind if vp.stem.startswith("voice-tts") else "uploaded"
                     candidates.append((vp, src_kind))
             except WorkbenchError:
                 pass
-        for p in all_voices:
-            if p.stem.startswith("voice-tts"):
-                candidates.append((p, "tts-preview"))
+        _, tts_voices = voice_prepare.classify(proj_dir)
+        candidates += [(p, tts_kind) for p in tts_voices]
     for cand, src_kind in candidates:
-        return {
+        info = {
             "path": _rel_posix(root, cand),
             "url": f"/files/{_rel_posix(root, cand)}",
             "name": cand.name,
             "sizeBytes": cand.stat().st_size,
             "source": src_kind,
+            "normalized": cand.name == voice_prepare.NORM_NAME,
         }
+        if src_kind == "tts-local":
+            meta = tts_local.read_meta(proj_dir) or {}
+            info["tts"] = {k: meta.get(k) for k in ("engine", "voice", "model", "license")}
+        return info
     return None
 
 
@@ -1913,6 +1924,32 @@ class JobManager:
                 "--project",
                 str(proj_dir),
             ]
+
+        if action == "tts_local":  # S13-P2：本机中文 TTS（断网沙箱），产出 AI 配音 voice-tts.wav + voice-tts.json
+            sp, _ = _find_script_path(proj_dir)
+            if not sp.is_file():
+                raise WorkbenchError("SCRIPT_MISSING", "请先保存项目脚本再生成配音", 400)
+            engine = str(params.get("engine") or tts_local.DEFAULT_ENGINE)
+            if engine not in tts_local.ENGINES:
+                raise WorkbenchError("INVALID_PARAM", f"engine 须为 {'/'.join(tts_local.ENGINES)} 之一", 400)
+            voice = str(params.get("voice") or tts_local.DEFAULT_VOICE).strip()
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}", voice):
+                raise WorkbenchError("INVALID_PARAM", f"非法音色参数：{voice!r}", 400)
+            try:
+                rate = float(params.get("rate") or tts_local.DEFAULT_RATE)
+            except (TypeError, ValueError) as exc:
+                raise WorkbenchError("INVALID_PARAM", "语速 rate 须为数字（字/秒）", 400) from exc
+            if not 3.0 <= rate <= 6.5:
+                raise WorkbenchError("INVALID_PARAM", "语速 rate 须在 3.0–6.5 字/秒", 400)
+            instruct = str(params.get("instruct") or "")
+            if len(instruct) > 200 or "\n" in instruct:
+                raise WorkbenchError("INVALID_PARAM", "语气指令须为 200 字以内的单行文字", 400)
+            cmd = [py, str(self.root / "tools" / "tts_local.py"), "--project", str(proj_dir),
+                   "--engine", engine, "--voice", voice, "--rate", str(rate)]
+            return cmd + (["--instruct", instruct] if instruct else [])
+
+        if action == "voice_prepare":  # S13-P2：上传配音派生响度归一版并与脚本核对，原件不改
+            return [py, str(self.root / "tools" / "voice_prepare.py"), "--project", str(proj_dir)]
 
         if action == "align_audio":
             sp, _ = _find_script_path(proj_dir)
