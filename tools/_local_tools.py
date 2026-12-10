@@ -26,6 +26,9 @@ TOOLS: dict[str, tuple[str, str, str]] = {
     "rembg": ("2.0.89", "rembg/venv/bin/python", "scripts/install/rembg.sh"),
     "realesrgan": ("0.2.5.0", "realesrgan/realesrgan-ncnn-vulkan", "scripts/install/realesrgan.sh"),
     "effectcraft": ("0.26.0", "effectcraft/bin/effectcraft-cli", "scripts/install/effectcraft.sh"),
+    # S13-P2 本机中文 TTS（Apache-2.0；模型 revision 见 tools/tts_local.ENGINES）
+    "qwen3tts": ("0.1.1", "qwen3tts/venv/bin/python", "scripts/install/qwen3tts.sh"),
+    "cosyvoice3": ("074ca6d", "cosyvoice3/venv/bin/python", "scripts/install/cosyvoice3.sh"),
 }
 
 
