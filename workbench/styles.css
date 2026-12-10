@@ -2285,6 +2285,8 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .modal-dialog.modal-wide { width: min(1040px, 100%); }
 .cf-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding: 16px; background: var(--bg-surface); border: 1px solid var(--line-hair); border-radius: var(--radius-lg); }
 .cf-ask { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.55; }
+.cf-again { margin-top: 4px; font-weight: 500; color: var(--ink-secondary); }
+.page-lede + .cmp2 { margin-top: 12px; }
 .cf-how { margin: 6px 0 0; font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
 .cf-acts { display: flex; gap: 8px; }
 

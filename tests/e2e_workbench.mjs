@@ -755,6 +755,21 @@ async function run() {
     await page.waitForSelector("#cf-ok");
     const cfText = await page.$eval("#main-canvas", (el) => el.innerText);
     assert.ok(cfText.includes("改之前 · 第 1 版") && cfText.includes("改之后 · 第 2 版") && cfText.includes("背景太灰"), cfText);
+    // S15 自测：先退回一次——看完这一轮才提示发给 Agent；Agent 再改后「改之前」是被退回的第 2 版，并显示你补的那句话
+    await page.click("#cf-no");
+    await page.waitForSelector("#cf-why");
+    await page.type("#cf-why", "E2E 还是偏灰");
+    await page.click('#cf-form button[type="submit"]');
+    await page.waitForFunction(() => (document.querySelector(".modal-dialog")?.innerText || "").includes("看完了，1 处退回"));
+    await page.click("#say-ok");
+    assert.equal(s15Fb()[0].status, "reopened");
+    execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-S15", "--ids", "FB-001"]);
+    await page.evaluate(() => { location.hash = "#inbox"; });
+    await page.waitForSelector('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]', { timeout: 15000 });
+    await page.click('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]');
+    await page.waitForSelector("#cf-ok");
+    const cfText2 = await page.$eval("#main-canvas", (el) => el.innerText);
+    assert.ok(cfText2.includes("改之前 · 第 2 版") && cfText2.includes("改之后 · 第 3 版") && cfText2.includes("E2E 还是偏灰"), cfText2);
     await page.click("#cf-ok");
     await page.waitForFunction(() => location.hash === "#watch/PROJECT-E2E-S15" && document.querySelector("#wz-accept"));
     assert.equal(s15Fb()[0].status, "verified");
@@ -780,11 +795,16 @@ async function run() {
     await page.waitForFunction(() => (document.querySelector(".modal-dialog")?.innerText || "").includes("下载文件"));
     const s15Proj = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-S15/project.json"), "utf-8"));
     assert.equal(s15Proj.status, "approved");
-    assert.equal(s15Proj.approval.version, "v002");
+    assert.equal(s15Proj.approval.version, "v003");
     const dlHref = await page.$eval('.dl-list a[download$=".mp4"]', (el) => el.getAttribute("href"));
-    assert.equal(dlHref, "/files/projects/PROJECT-E2E-S15/exports/v002.mp4");
+    assert.equal(dlHref, "/files/projects/PROJECT-E2E-S15/exports/v003.mp4");
+    const dlText = await page.$eval(".modal-dialog", (el) => el.innerText);
+    assert.ok(dlText.includes("字幕文件"), `下载面板应单列字幕文件：${dlText}`);
     if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, "s15-download.png"), fullPage: false });
     await page.click("#dl-done");
+    // 首页「最近完成」写的是验收的那一版
+    await page.evaluate(() => { location.hash = "#inbox"; });
+    await page.waitForFunction(() => [...document.querySelectorAll(".todo-card.is-done")].some((c) => c.innerText.includes("E2E 横屏看片") && c.innerText.includes("第 3 版")));
 
     assert.deepEqual(pageErrors, [], `页面 JS 错误: ${pageErrors.join("; ")}`);
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);

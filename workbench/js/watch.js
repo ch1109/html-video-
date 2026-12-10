@@ -52,6 +52,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   let pendingSec = 0;
   let safeOn = false;
   let confirmIdx = 0;
+  let rejectedInRound = 0; // 这一轮确认里退回了几处：全部看完后才提示发给 Agent
   const backRoute = params.from === "videos" ? "videos" : "inbox";
 
   const fb = () => detail.feedback || [];
@@ -236,6 +237,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       sub = "改好后会回到「待我处理」，到时只看改了的地方";
     } else if (fixed().length) {
       main = `<button class="btn btn-primary btn-lg btn-block" type="button" id="wz-to-confirm">看改动（${fixed().length} 处）</button>`;
+    } else if (task && ["rejected", "queued", "in_progress"].includes(task.status)) {
+      main = `<button class="btn btn-lg btn-block" type="button" disabled>${task.status === "rejected" ? "Agent 重做中…" : "Agent 还在做…"}</button>`;
+      sub = "做好后会回到「待我处理」";
     } else if (curExp() !== latest()) {
       main = `<button class="btn btn-lg btn-block" type="button" id="wz-to-latest">切到最新版再验收</button>`;
     } else {
@@ -290,6 +294,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     play.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause()));
     scrub.addEventListener("input", () => { if (v.duration) v.currentTime = (Number(scrub.value) / 1000) * v.duration; });
     layer.addEventListener("pointerdown", (e) => {
+      // 不阻止的话，紧随其后的 mousedown 会把焦点从意见输入框挪回页面
+      e.preventDefault();
       if (!v.paused) {
         v.pause();
         return;
@@ -533,8 +539,15 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     confirmIdx = Math.min(confirmIdx, items.length - 1);
     const f = items[confirmIdx];
     const to = exps().find((e) => e.version === f.fixedIn) || latest();
-    const fromVer = f.exportVersion && f.exportVersion !== to.version ? f.exportVersion
-      : (exps()[exps().indexOf(to) - 1] || {}).version;
+    // 退回过的意见：「改之前」是你上次退回的那一版，并带上你退回时补的那句话
+    const hist = f.history || [];
+    const lastReopen = hist.map((h) => h.to).lastIndexOf("reopened");
+    const again = lastReopen >= 0 ? String(hist[lastReopen].note || "") : "";
+    const rejectedVer = lastReopen > 0
+      ? [...hist.slice(0, lastReopen)].reverse().find((h) => h.to === "fixed" && h.version)?.version : null;
+    const fromVer = rejectedVer && rejectedVer !== to.version ? rejectedVer
+      : f.exportVersion && f.exportVersion !== to.version ? f.exportVersion
+        : (exps()[exps().indexOf(to) - 1] || {}).version;
     const from = exps().find((e) => e.version === fromVer) || null;
     const t = Number(f.timeSec) || 0;
     const how = [...(f.history || [])].reverse().find((h) => h.to === "fixed" && h.note)?.note || "";
@@ -556,6 +569,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         <div class="cf-card">
           <div>
             <p class="cf-ask">${mine ? "你说的" : "问题（Agent 自查发现）"}：${userText(f.comment)}</p>
+            ${again ? `<p class="cf-ask cf-again">你退回时补了一句：${userText(again)}</p>` : ""}
             ${how ? `<p class="cf-how">Agent 怎么改的：${userText(how)}</p>` : ""}
           </div>
           <div class="cf-acts">
@@ -587,12 +601,23 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const after = async (msg) => {
       await reload();
       ctx.refreshBadge();
-      ctx.toast(msg);
       if (!fixed().length) {
-        // 都确认完：回到普通看片（地址栏去掉 mode=confirm）
+        // 都确认完：回到普通看片（地址栏去掉 mode=confirm）；这一轮有退回的，这时才请你发给 Agent
         ctx.navigate("watch", pid, true, params.from ? { from: params.from } : {});
+        if (rejectedInRound) {
+          const n = rejectedInRound;
+          rejectedInRound = 0;
+          sayToAgent(ctx, {
+            title: `看完了，${n} 处退回`, lead: "到 Claude 对话里发这句话，Agent 会接着改：",
+            line: `改一下《${title}》的意见（${pid}）`,
+            after: "改好后，这个视频会回到「待我处理」。",
+          });
+        } else {
+          ctx.toast(msg);
+        }
         return;
       }
+      ctx.toast(msg);
       draw();
     };
     el.querySelector("#cf-ok").addEventListener("click", async () => {
@@ -620,11 +645,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         try {
           await api.updateFeedback(pid, f.id, { status: "reopened", note });
           ctx.closeModal();
-          await after("已退回给 Agent");
-          sayToAgent(ctx, {
-            title: "已退回", lead: "到 Claude 对话里发这句话，Agent 会接着改：",
-            line: `改一下《${title}》的意见（${pid}）`,
-          });
+          rejectedInRound += 1;
+          await after(`记下了。还有 ${fixed().length - 1} 处，看完再一起发给 Agent`);
         } catch (err) {
           ctx.toast(err.message || "退回失败", true);
         }
@@ -695,6 +717,13 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const vertical = H > W;
     const zips = detail.deliverables || [];
     const zip = zips.find((z) => !z.draft && z.version === e.version) || null;
+    // 字幕文件在「全部打包」时生成（只有口播视频有）
+    const speech = (proj.timingDriver || "speech") === "speech";
+    const subRow = zip?.srtUrl
+      ? `<li><div><b>字幕文件</b><span>上传到平台当字幕轨；画面里已经有字幕时可以不传</span></div>
+          <a class="btn btn-sm" href="${escapeHtml(zip.srtUrl)}" download>下载</a></li>`
+      : `<li class="is-off"><div><b>字幕文件</b><span>${!speech ? "这个视频没有口播，不需要字幕"
+        : zip ? "这一版做不出单独的字幕文件" : "点下面的「全部打包」时一起生成"}</span></div></li>`;
     const htmlWhy = proj.inferred ? "早期手工项目做不了" : (["html-director", "hyperframes"].includes(proj.engine) ? "" : "这类视频做不了网页版");
     ctx.openModal("下载文件", `
       <div class="dl">
@@ -702,6 +731,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         <ul class="dl-list">
           <li><div><b>视频</b><span>${vertical ? "竖屏，适合视频号、抖音、小红书" : "横屏，适合 B 站、网页、发布会"}</span></div>
             <a class="btn btn-primary btn-sm" href="${escapeHtml(e.url)}" download="${escapeHtml(title)}-${escapeHtml(ver(e.version))}.mp4">下载</a></li>
+          ${subRow}
           <li class="${cover ? "" : "is-off"}"><div><b>封面图</b><span>${cover ? `${clock(Number(cover.frame) / fps)} 那一帧` : "还没设封面：看片时在「更多看片工具」里设"}</span></div>
             ${cover ? `<a class="btn btn-sm" href="${escapeHtml(cover.url)}" download>下载</a>` : ""}</li>
           <li><div><b>全部打包</b><span>视频、字幕、封面、可编辑工程和检查报告，一个压缩包</span></div>
@@ -755,7 +785,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       if (!note) return;
       try {
         await api.reviewTask(task.id, { to: "rejected", note });
+        task.status = "rejected";
         ctx.closeModal();
+        draw();
         sayToAgent(ctx, {
           title: "已退回", lead: "到 Claude 对话里发这句话，Agent 会重做：", line: `重做任务 ${task.id}（《${title}》）：${note}`,
         });

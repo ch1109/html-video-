@@ -72,7 +72,9 @@ function closeModal() {
   modalBody.innerHTML = "";
   const back = modalReturnFocus;
   modalReturnFocus = null;
-  if (back && document.contains(back)) back.focus({ preventScroll: true });
+  if (back && back !== document.body && document.contains(back)) back.focus({ preventScroll: true });
+  // 触发按钮已随页面重画消失（如交出意见后决定区换了按钮）：焦点落到决定区，不丢回页面顶端
+  else document.querySelector("#wz-decide button:not([disabled]), #wz-decide summary")?.focus({ preventScroll: true });
 }
 
 document.addEventListener("keydown", (e) => {
