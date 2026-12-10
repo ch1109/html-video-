@@ -68,7 +68,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
           </div>
           <div class="sd-stage-note">${isDirector
             ? (editable ? "舞台实时运行作品本身；改动先在这里预览，保存后才写回工程。" : "舞台实时运行作品本身。")
-            : `这类工程（${escapeHtml(tl.engine)}）暂不能即时预览改动，舞台播放的是最新成片 ${escapeHtml(latest?.version || "")}。`}</div>
+            : `<span title="${escapeHtml(tl.engine)}">这类视频暂时不能即时预览改动</span>，这里播放的是最新成片${latest?.version ? `（${escapeHtml(ver(latest.version))}）` : ""}。`}</div>
         </section>
         <aside class="sd-inspector panel panel-tight" id="sd-inspector" aria-label="当前镜头"></aside>
       </div>
@@ -143,8 +143,8 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
   function drawScript() {
     const list = $("#sd-script-list");
     if (!tl.shots.length) {
-      list.innerHTML = `<div class="sd-empty">这个项目还没有镜头划分（没有分镜，也没有 timing.json 的幕）。
-        ${readonly ? "" : `<button type="button" class="btn btn-xs" id="sd-to-structure">去「结构与配方」草拟分镜</button>`}</div>`;
+      list.innerHTML = `<div class="sd-empty">这个视频还没分好镜头（既没有分镜，也没有按口播排好的幕）。
+        ${readonly ? "" : `<button type="button" class="btn btn-xs" id="sd-to-structure">去「脚本与结构」草拟分镜</button>`}</div>`;
       $("#sd-to-structure")?.addEventListener("click", onSwitchToStructure);
       return;
     }
@@ -206,10 +206,10 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     const frame = (1 / fps);
     let editHtml = "";
     if (!isDirector) {
-      editHtml = `<p class="sd-hint">这类工程的参数在「结构与配方」里改（配方参数、帧区间）。</p>
-        <button type="button" class="btn btn-xs" id="sd-to-structure2">打开结构与配方</button>`;
+      editHtml = `<p class="sd-hint">这类视频的镜头模板和参数在「脚本与结构」里改。</p>
+        <button type="button" class="btn btn-xs" id="sd-to-structure2">打开脚本与结构</button>`;
     } else if (!cuesInfo?.declared) {
-      editHtml = `<p class="sd-hint">${escapeHtml(cuesInfo?.reason || "这部片没有声明可调块")}</p>`;
+      editHtml = `<p class="sd-hint" title="${escapeHtml(cuesInfo?.reason || "未声明 AVS:CUES / AVS:TEXT")}">这一镜的时间和文字还不能在这里直接改。用下面「其他改动交给 Agent」写一句，Agent 会帮你改。</p>`;
     } else if (!cues.length && !texts.length) {
       editHtml = `<p class="sd-hint">这一镜没有可调时间点或文字。需要改的话，在下面写给 Agent。</p>`;
     } else {

@@ -1,7 +1,7 @@
 /**
  * 03 可视化分镜与配方编辑器：脚本保存 + Scene/Shot 增删排 + 基于 paramsSchema 动态渲染表单 + 私有素材挑选。
  */
-import { sceneName } from "./words.js";
+import { sceneName, durText } from "./words.js";
 import { api, escapeHtml } from "./api.js";
 import { renderShotDesk } from "./shotdesk.js";
 
@@ -13,6 +13,12 @@ const DISPLAY_MODES = [
   "broll",
   "evidence",
 ];
+// 界面名；取值仍写回原代号
+const DISPLAY_MODE_LABELS = {
+  motion: "纯动效", talk: "口播人像", "talk-text": "口播 + 文字", "talk-media": "口播 + 素材", broll: "空镜 / 素材", evidence: "证据展示",
+};
+const INTENSITY_LABELS = { low: "平缓", medium: "中等", high: "强烈" };
+const ALIGN_LABELS = { funasr: "中文识别（FunASR）", whisperx: "多语种识别（WhisperX）", "hf-transcribe": "HyperFrames 转写" };
 
 function cloneJson(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -33,7 +39,7 @@ function voiceBadge(a) {
 
 const SB_MODES = [
   ["desk", "镜头精修"],
-  ["structure", "脚本、结构与配方"],
+  ["structure", "脚本与结构"],
 ];
 
 /** S14：分镜页分两种模式——镜头精修（默认，有镜头时）与原来的结构编辑；项目切换只有一处。 */
@@ -58,7 +64,7 @@ export async function renderStoryboardView(container, ctx) {
           ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}${p.archived ? "（已归档）" : ""}</option>`).join("")}
         </select>
       </label>
-      <span class="sb-head-meta mono">${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}${tl?.durationSec ? ` · ${tl.durationSec.toFixed(1)}s` : ""}</span>
+      <span class="sb-head-meta" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
       <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
         ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
       </div>
@@ -143,7 +149,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       <div class="pipeline-strip-head">
         <div class="pipeline-strip-title">
           <strong>从脚本到首版 · 7 步向导</strong>
-          <span class="mono pipeline-strip-meta">${escapeHtml(pipe?.engine || detail.project?.engine || "hyperframes")} · ${escapeHtml(pipe?.timingDriver || detail.project?.timingDriver || "speech")}</span>
+          <span class="pipeline-strip-meta" title="${escapeHtml(pipe?.engine || detail.project?.engine || "hyperframes")} · ${escapeHtml(pipe?.timingDriver || detail.project?.timingDriver || "speech")}">${(pipe?.timingDriver || detail.project?.timingDriver || "speech") === "speech" ? "按口播排时间" : "不按口播排时间"}</span>
         </div>
         <div class="pipeline-strip-next">
           ${pipe
@@ -163,7 +169,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       ${!isDirty && renderDone ? `
         <div class="pipeline-goto-bar" id="sb-goto-review-bar">
           <span>首版成片已就绪${detail.exports?.length ? `（共 ${detail.exports.length} 版导出）` : ""}，可立即进入暗箱审片与逐条批注对照。</span>
-          <button type="button" class="btn btn-primary btn-xs" id="sb-btn-goto-review">前往审片对照 →</button>
+          <button type="button" class="btn btn-primary btn-xs" id="sb-btn-goto-review">去看片 →</button>
         </div>
       ` : ""}
     `;
@@ -285,13 +291,13 @@ async function renderStructureEditor(container, ctx, pid, tl) {
 
   function renderSchemaParams(recipe, paramsObj) {
     if (!recipe) {
-      return `<div style="font-size:12px;color:#71717A;padding:8px 0">当前镜头未绑定配方，将按导演自定义实现或原生 HTML 处理。</div>`;
+      return `<div style="font-size:12px;color:#71717A;padding:8px 0">这一幕没用镜头模板，画面由 Agent 原创。</div>`;
     }
     const schema = recipe.paramsSchema || {};
     const props = schema.properties || {};
     const requiredSet = new Set(schema.required || []);
     const keys = Object.keys(props);
-    if (!keys.length) return `<div style="font-size:12px;color:#71717A">该配方无参数字段。</div>`;
+    if (!keys.length) return `<div style="font-size:12px;color:#71717A">这个模板没有可填的参数。</div>`;
 
     return `
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
@@ -376,7 +382,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
   }
 
   function openDraftConfirmModal() {
-    ctx.openModal("智能拆幕配参 · 确认覆盖", `
+    ctx.openModal("按脚本自动分幕 · 会覆盖现有分镜", `
       <form id="draft-sb-form" class="agent-modal">
         <p class="agent-lead">当前项目已存在分镜（${sb.scenes.length} 幕）${isDirty ? "或有未保存改动" : ""}。系统将依据当前脚本切分幕次、估算帧区间并匹配兼容场景配方。</p>
         <div class="form-grid-2">
@@ -420,23 +426,21 @@ async function renderStructureEditor(container, ctx, pid, tl) {
   function openFirstCutModal() {
     const defaultAlign = container.querySelector("#sb-align-engine")?.value || "funasr";
     const hasSavedSb = Boolean(detail.storyboard && Array.isArray(detail.storyboard.scenes) && detail.storyboard.scenes.length > 0);
-    ctx.openModal(`一键生成首版 · ${pid}`, `
+    ctx.openModal(`一键生成第一版 · ${escapeHtml((ctx.state.projectsCache.find((p) => p.projectId === pid) || {}).title || pid)}`, `
       <form id="first-cut-form" class="agent-modal">
         <div id="fc-det-opts" style="display:flex;flex-direction:column;gap:10px">
           <div class="form-grid-2">
             <div class="field">
-              <label class="field-label" for="fc-stop-after">目标截止步骤</label>
+              <label class="field-label" for="fc-stop-after">做到哪一步停下</label>
               <select class="select" id="fc-stop-after">
-                <option value="render" selected>render · 生成完整首版成片</option>
-                <option value="check">check · 仅完成装配与质检</option>
+                <option value="render" selected>生成第一版视频</option>
+                <option value="check">做好画面并自动检查，先不生成视频</option>
               </select>
             </div>
             <div class="field">
-              <label class="field-label" for="fc-align-engine">对齐引擎</label>
-              <select class="select mono" id="fc-align-engine">
-                <option value="funasr" ${defaultAlign === "funasr" ? "selected" : ""}>funasr</option>
-                <option value="whisperx" ${defaultAlign === "whisperx" ? "selected" : ""}>whisperx</option>
-                <option value="hf-transcribe" ${defaultAlign === "hf-transcribe" ? "selected" : ""}>hf-transcribe</option>
+              <label class="field-label" for="fc-align-engine">口播识别方式</label>
+              <select class="select" id="fc-align-engine">
+                ${Object.entries(ALIGN_LABELS).map(([v, l]) => `<option value="${v}" ${defaultAlign === v ? "selected" : ""}>${l}</option>`).join("")}
               </select>
             </div>
           </div>
@@ -496,9 +500,9 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     const acts = tl?.shotSource === "timing-acts" ? tl.shots.length : 0;
     container.innerHTML = `
       <div class="panel sb-missing">
-        <h3 class="section-title">这个项目还没有分镜</h3>
-        <p>没有 <span class="mono">plan/storyboard.json</span>，下面不会显示任何「默认」时间线，以免误以为那就是成片的结构。
-          ${acts ? `成片的镜头划分来自 <span class="mono">timing.json</span> 的 ${acts} 幕，可以在「镜头精修」里按幕查看和播放。` : ""}</p>
+        <h3 class="section-title">这个视频还没有分镜</h3>
+        <p title="缺 plan/storyboard.json">还没写分镜，这里不显示「默认」时间线，以免误以为那就是成片的结构。
+          ${acts ? `成片已按口播分成 ${acts} 幕，可以在「镜头精修」里按幕查看和播放。` : ""}</p>
         ${readonly
           ? `<p class="sd-hint">${escapeHtml(readonly)}</p>`
           : `<div class="sb-missing-actions">
@@ -545,8 +549,8 @@ async function renderStructureEditor(container, ctx, pid, tl) {
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <div class="segmented" id="sb-mode-seg">
-            <button data-mode="form" class="${editMode === "form" ? "active" : ""}">可视化表单</button>
-            <button data-mode="json" class="${editMode === "json" ? "active" : ""}">JSON 源码</button>
+            <button data-mode="form" class="${editMode === "form" ? "active" : ""}">表单</button>
+            <button data-mode="json" class="${editMode === "json" ? "active" : ""}" title="plan/storyboard.json">原始数据</button>
           </div>
           <button class="btn btn-primary btn-sm" id="sb-save-btn" ${readonly ? `disabled title="${escapeHtml(readonly)}"` : ""}>校验并保存分镜</button>
         </div>
@@ -575,19 +579,17 @@ async function renderStructureEditor(container, ctx, pid, tl) {
                 </label>
                 <button class="btn btn-xs" id="sb-btn-tts-local" title="本机离线中文 AI 配音（预置音色，不克隆真人）">AI 配音</button>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-tts" title="macOS 系统语音，仅供预览">占位音</button>
-                <select class="select mono" id="sb-align-engine" style="width:auto;padding:2px 6px;font-size:11px">
-                  <option value="funasr">funasr</option>
-                  <option value="whisperx">whisperx</option>
-                  <option value="hf-transcribe">hf-transcribe</option>
+                <select class="select" id="sb-align-engine" aria-label="口播识别方式" style="width:auto;padding:2px 6px;font-size:11px">
+                  ${Object.entries(ALIGN_LABELS).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}
                 </select>
-                <button class="btn btn-xs btn-ghost" id="sb-btn-align">对齐</button>
+                <button class="btn btn-xs btn-ghost" id="sb-btn-align" title="识别口播里每个字的时间">对齐口播</button>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-mix">混音</button>
               </div>
               <button class="btn btn-sm" id="sb-save-script">保存脚本</button>
             </div>
             <div class="sb-workflow-bar">
-              <button type="button" class="btn btn-sm" id="sb-btn-draft-sb">智能拆幕配参</button>
-              <button type="button" class="btn btn-primary btn-sm" id="sb-btn-first-cut">一键生成首版</button>
+              <button type="button" class="btn btn-sm" id="sb-btn-draft-sb" title="按脚本拆成几幕，并给每幕配好镜头模板和参数">按脚本自动分幕</button>
+              <button type="button" class="btn btn-primary btn-sm" id="sb-btn-first-cut">一键生成第一版</button>
             </div>
             ${detail.audioInput ? `
               <div style="margin-top:8px;padding:6px 8px;background:#F7F6F3;border-radius:6px">
@@ -601,7 +603,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
 
           <section class="panel panel-tight">
             <div class="section-head" style="margin-bottom:8px">
-              <h3 class="section-title">时间线序列 (${sb.scenes.length} 幕 / ${allShots.length} 镜)</h3>
+              <h3 class="section-title">分镜时间线（${sb.scenes.length} 幕 · ${allShots.length} 个镜头）</h3>
               <button class="btn btn-xs" id="sb-add-scene">+ 加一幕</button>
             </div>
 
@@ -655,70 +657,70 @@ async function renderStructureEditor(container, ctx, pid, tl) {
           ` : `
             <div class="section-head">
               <div>
-                <h3 class="section-title">镜头属性 · <span class="mono">${escapeHtml(curScene.sceneId)} / ${escapeHtml(curShot.shotId)}</span></h3>
+                <h3 class="section-title" title="${escapeHtml(curScene.sceneId)} / ${escapeHtml(curShot.shotId)}">${escapeHtml(sceneName(curScene.sceneId))} · 第 ${curScene.shots.indexOf(curShot) + 1} 个镜头</h3>
                 <div class="section-sub">时长 ${((curShot.endFrameExclusive - curShot.startFrame) / fps).toFixed(2)} 秒</div>
               </div>
               <div style="display:flex;gap:6px">
-                <button class="btn btn-xs" id="sb-draft-shot">草稿快渲 (3帧)</button>
+                <button class="btn btn-xs" id="sb-draft-shot" title="只渲染开头、中间、结尾 3 帧">出 3 张草稿图</button>
                 ${curScene.shots.length > 1 ? `<button class="btn btn-xs btn-ghost" id="sb-del-shot">删除此镜头</button>` : ""}
               </div>
             </div>
 
             <div class="form-grid-3" style="margin-bottom:12px">
               <div class="field">
-                <label class="field-label">Scene ID</label>
+                <label class="field-label" title="Scene ID">幕编号</label>
                 <input class="input mono" id="inp-scene-id" value="${escapeHtml(curScene.sceneId)}">
               </div>
               <div class="field">
-                <label class="field-label">场景名称</label>
+                <label class="field-label">这一幕叫什么</label>
                 <input class="input" id="inp-scene-title" value="${escapeHtml(curScene.title || "")}">
               </div>
               <div class="field">
-                <label class="field-label">情绪强度</label>
+                <label class="field-label">节奏强弱</label>
                 <select class="select" id="inp-scene-int">
-                  ${["low", "medium", "high"].map((v) => `<option value="${v}" ${curScene.intensity === v ? "selected" : ""}>${v}</option>`).join("")}
+                  ${["low", "medium", "high"].map((v) => `<option value="${v}" ${curScene.intensity === v ? "selected" : ""}>${INTENSITY_LABELS[v]}</option>`).join("")}
                 </select>
               </div>
             </div>
 
             <div class="form-grid-3" style="margin-bottom:14px">
               <div class="field">
-                <label class="field-label">Shot ID</label>
+                <label class="field-label" title="Shot ID">镜头编号</label>
                 <input class="input mono" id="inp-shot-id" value="${escapeHtml(curShot.shotId)}">
               </div>
               <div class="field">
-                <label class="field-label">起始帧 (含)</label>
+                <label class="field-label">从第几帧开始</label>
                 <input class="input mono" type="number" min="0" id="inp-start-frame" value="${curShot.startFrame}">
               </div>
               <div class="field">
-                <label class="field-label">结束帧 (不含)</label>
+                <label class="field-label" title="不含这一帧">到第几帧结束</label>
                 <input class="input mono" type="number" min="1" id="inp-end-frame" value="${curShot.endFrameExclusive}">
               </div>
             </div>
 
             <div class="form-grid-2" style="margin-bottom:16px">
               <div class="field">
-                <label class="field-label">混装模式 (displayMode)</label>
-                <select class="select mono" id="inp-display-mode">
-                  ${DISPLAY_MODES.map((m) => `<option value="${m}" ${curShot.displayMode === m ? "selected" : ""}>${m}</option>`).join("")}
+                <label class="field-label" title="displayMode">画面类型</label>
+                <select class="select" id="inp-display-mode">
+                  ${DISPLAY_MODES.map((m) => `<option value="${m}" ${curShot.displayMode === m ? "selected" : ""}>${DISPLAY_MODE_LABELS[m]}</option>`).join("")}
                 </select>
               </div>
               <div class="field">
-                <label class="field-label">当前幕绑定配方 (Scene recipeRef)</label>
-                <select class="select mono" id="inp-recipe-ref">
-                  <option value="">无绑定（自由/原创实现）</option>
-                  ${recipes.map((r) => `<option value="${escapeHtml(r.ref)}" ${(activeRecipeRef === r.ref || activeRecipeRef === r.id) ? "selected" : ""}>${escapeHtml(r.ref)} (${r.motionLevel})</option>`).join("")}
+                <label class="field-label" title="Scene recipeRef">这一幕用的镜头模板</label>
+                <select class="select" id="inp-recipe-ref">
+                  <option value="">不用模板（Agent 原创）</option>
+                  ${recipes.map((r) => `<option value="${escapeHtml(r.ref)}" ${(activeRecipeRef === r.ref || activeRecipeRef === r.id) ? "selected" : ""}>${escapeHtml(r.title || r.id)} · ${escapeHtml(r.version || "")}</option>`).join("")}
                 </select>
               </div>
             </div>
 
             <div style="border-top:1px solid rgba(24,24,27,0.08);padding-top:14px">
               <div class="section-head" style="margin-bottom:6px">
-                <h4 class="section-title">当前幕配方参数 (Scene paramsSchema)</h4>
+                <h4 class="section-title" title="Scene paramsSchema">这一幕的模板参数</h4>
                 ${matchedRecipe ? `
                   <div style="display:flex;gap:6px">
-                    ${matchedRecipe.examples?.short ? `<button class="btn btn-xs" id="sb-fill-short">填入 short 示例</button>` : ""}
-                    ${matchedRecipe.examples?.long ? `<button class="btn btn-xs" id="sb-fill-long">填入 long 示例</button>` : ""}
+                    ${matchedRecipe.examples?.short ? `<button class="btn btn-xs" id="sb-fill-short">填入短样例</button>` : ""}
+                    ${matchedRecipe.examples?.long ? `<button class="btn btn-xs" id="sb-fill-long">填入长样例</button>` : ""}
                   </div>` : ""}
               </div>
               ${renderSchemaParams(matchedRecipe, activeParams)}
@@ -771,7 +773,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
         if (err.status === 409 || err.code === "STORYBOARD_EXISTS") {
           openDraftConfirmModal();
         } else {
-          ctx.toast(err.message || "智能拆幕配参失败", true);
+          ctx.toast(err.message || "自动分幕失败", true);
         }
       }
     });

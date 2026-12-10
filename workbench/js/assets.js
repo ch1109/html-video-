@@ -1,14 +1,21 @@
 /**
- * 04 资产与基因库中心：风格只读画廊 / 配方参数库 / 私有素材库与拖拽上传入库 / 参考与范例 / 工具箱（S8-J5）。
+ * 高级功能 · 风格与素材库（原「资产与基因库」）：风格画廊 / 镜头模板（场景配方）/ 我的素材与上传 / 参考片。
+ * 工具箱 S15 起独立成页（#toolbox，见 toolbox.js）。
  */
 import { api, escapeHtml, safeColorCss } from "./api.js";
-import { mountToolbox } from "./toolbox.js";
 import { bindRecipeCards, renderRecipeCardsHtml } from "./recipetry.js";
 import { bindRefStudy, renderRefStudyHtml } from "./refstudy.js";
 import { openToolModal, openUseModal } from "./mediause.js";
 
+// 兼容 / 混用检查的结论（promote.py）；原值放悬停提示
+const VERDICTS = { compatible: "可以直接用", adaptable: "能用，但要先补一次检查", rejected: "不能混用", conflict: "有冲突，不能这样借用" };
+/** 风格的界面名：中文名 + 版本 + 正式版 / 试用版；编号放悬停提示。 */
+function styleLabel(s) {
+  return `${s.displayName || s.id} ${s.version}（${s.locked ? "正式版" : "试用版"}）`;
+}
+
 export async function renderAssetsView(container, ctx) {
-  container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
+  container.innerHTML = `<div class="loading-state">正在加载风格、镜头模板和素材…</div>`;
   const [stylesRes0, recipesRes, mediaRes, refsRes, provRes] = await Promise.all([
     api.listStyles(),
     api.listRecipes(),
@@ -26,7 +33,7 @@ export async function renderAssetsView(container, ctx) {
   const examples = refsRes.examples || [];
   const providers = provRes.providers || [];
 
-  let subTab = "styles"; // styles | recipes | media | refs | toolbox
+  let subTab = "styles"; // styles | recipes | media | refs
   let mediaFilterType = "";
   let mediaQuery = "";
   let pendingFile = null;
@@ -43,11 +50,11 @@ export async function renderAssetsView(container, ctx) {
       <form id="new-style-form" style="display:flex;flex-direction:column;gap:12px">
         <div class="form-grid-2">
           <div class="field">
-            <label class="field-label">新风格 ID <span class="field-hint">不可与已批准 L5 重名</span></label>
+            <label class="field-label">新风格 ID <span class="field-hint" title="不可与已批准的 L5 正式版重名">不能和已有正式版重名</span></label>
             <input class="input mono" name="styleId" required value="STYLE-003" placeholder="STYLE-003">
           </div>
           <div class="field">
-            <label class="field-label">候选版本号</label>
+            <label class="field-label">试用版版本号</label>
             <input class="input mono" name="version" required value="0.1.0">
           </div>
         </div>
@@ -85,11 +92,11 @@ export async function renderAssetsView(container, ctx) {
         <div id="ns-err" class="error-banner" hidden></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
           <button type="button" class="btn btn-ghost" id="ns-cancel">取消</button>
-          <button type="submit" class="btn btn-primary">创建候选并编译 Tokens</button>
+          <button type="submit" class="btn btn-primary">新建试用版</button>
         </div>
       </form>
     `;
-    ctx.openModal("新建 S5 多风格候选 (0.1.0)", html);
+    ctx.openModal("新建风格（先作为试用版）", html);
     const form = document.getElementById("new-style-form");
     const errBox = document.getElementById("ns-err");
     document.getElementById("ns-cancel").addEventListener("click", () => ctx.closeModal());
@@ -126,11 +133,11 @@ export async function renderAssetsView(container, ctx) {
     const html = `
       <form id="promote-style-form" style="display:flex;flex-direction:column;gap:12px">
         <div class="report-box" style="margin:0;font-size:12px;color:#52525B">
-          源候选风格：<strong class="mono" style="color:#18181B">${escapeHtml(styleItem.ref)}</strong>
+          要设为正式版的风格：<strong class="mono" style="color:#18181B">${escapeHtml(styleItem.ref)}</strong>
         </div>
         <div class="form-grid-2">
           <div class="field">
-            <label class="field-label">目标 L5 正式版本号 (SemVer)</label>
+            <label class="field-label">正式版版本号 <span class="field-hint">如 1.0.0</span></label>
             <input class="input mono" name="toVersion" required value="1.0.0" placeholder="1.0.0">
           </div>
           <div class="field">
@@ -139,25 +146,25 @@ export async function renderAssetsView(container, ctx) {
           </div>
         </div>
         <div class="field">
-          <label class="field-label">晋升理由与审美验收说明</label>
-          <input class="input" name="reason" placeholder="例如：已完成实测验证与审片闭环，固化为 L5 不可变正式版">
+          <label class="field-label">为什么可以定下来</label>
+          <input class="input" name="reason" placeholder="例如：用它做完两条片子，看片没问题">
         </div>
         <div class="field">
-          <label class="field-label">可选证据基准目录 <span class="field-hint">仅候选自带 tokens.evidence.json 时需要</span></label>
+          <label class="field-label">证据文件夹（可不填） <span class="field-hint" title="仅候选自带 tokens.evidence.json 时需要">一般不用填</span></label>
           <input class="input mono" name="evidenceBase" placeholder="留空默认仓库根目录">
         </div>
         <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#18181B;background:#FEF3C7;padding:10px;border-radius:6px;cursor:pointer">
           <input type="checkbox" id="prm-confirm-lock" name="confirmLock" style="margin-top:2px">
-          <span>我确认将该候选风格晋升为 <strong>L5 不可变正式版</strong>：目标版本创建后只读锁定、永久不可原地覆写，既有正式版本与历史项目引用保持不变（AT-12）。</span>
+          <span title="L5 不可变正式版（AT-12）">我确认把它设为<strong>正式版</strong>：设好后不能再改，只能另出新版本；已有的正式版和用过它的视频都不受影响。</span>
         </label>
         <div id="prm-err" class="error-banner" hidden></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
           <button type="button" class="btn btn-ghost" id="prm-cancel">取消</button>
-          <button type="submit" class="btn btn-primary" id="prm-submit">确认晋升并锁定</button>
+          <button type="submit" class="btn btn-primary" id="prm-submit">设为正式版</button>
         </div>
       </form>
     `;
-    ctx.openModal(`晋升候选风格为 L5 正式版 · ${styleItem.id}`, html);
+    ctx.openModal(`把试用版设为正式版 · ${styleItem.displayName || styleItem.id}`, html);
     const form = document.getElementById("promote-style-form");
     const errBox = document.getElementById("prm-err");
     document.getElementById("prm-cancel").addEventListener("click", () => ctx.closeModal());
@@ -199,18 +206,18 @@ export async function renderAssetsView(container, ctx) {
     const html = `
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="field">
-          <label class="field-label">选择目标风格进行变量兼容检查 (AT-11)</label>
+          <label class="field-label" title="变量兼容检查（AT-11）">选一个风格，看这个镜头模板能不能用在它上面</label>
           <div style="display:flex;gap:8px">
             <select class="select mono" id="cmp-style-sel">
-              ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "候选"}）</option>`).join("")}
+              ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "试用版"}）</option>`).join("")}
             </select>
-            <button type="button" class="btn btn-primary btn-sm" id="cmp-run-btn">执行校验</button>
+            <button type="button" class="btn btn-primary btn-sm" id="cmp-run-btn">开始检查</button>
           </div>
         </div>
-        <div id="cmp-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选择目标风格并点击「执行校验」。</div>
+        <div id="cmp-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选好风格后点「开始检查」。</div>
       </div>
     `;
-    ctx.openModal(`跨风格兼容性检查 · ${recipeId}`, html);
+    ctx.openModal(`能不能用在别的风格上 · ${(recipes.find((r) => r.id === recipeId) || {}).title || recipeId}`, html);
     document.getElementById("cmp-run-btn").addEventListener("click", async () => {
       const targetStyle = document.getElementById("cmp-style-sel").value;
       const box = document.getElementById("cmp-result-box");
@@ -219,7 +226,7 @@ export async function renderAssetsView(container, ctx) {
         const res = await api.checkCompat(recipeId, targetStyle);
         const m = res.metrics || {};
         box.innerHTML = `
-          <div style="margin-bottom:6px"><strong>结论：</strong><span class="mono">${escapeHtml(m.verdict || res.status)}</span></div>
+          <div style="margin-bottom:6px"><strong>结论：</strong><span title="${escapeHtml(m.verdict || res.status || "")}">${escapeHtml(VERDICTS[m.verdict] || m.verdict || res.status)}</span></div>
           <div>${escapeHtml(m.adaptationHint || "")}</div>
           ${(m.missingRequired || []).length ? `<div class="error-banner" style="margin-top:8px">缺失必需变量：${escapeHtml(m.missingRequired.join(", "))}</div>` : ""}
         `;
@@ -235,24 +242,24 @@ export async function renderAssetsView(container, ctx) {
         <div class="form-grid-3">
           <div class="field">
             <label class="field-label">主风格</label>
-            <select class="select mono" id="mix-pri">${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.ref)}</option>`).join("")}</select>
+            <select class="select" id="mix-pri">${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(styleLabel(s))}</option>`).join("")}</select>
           </div>
           <div class="field">
-            <label class="field-label">借用参考风格</label>
-            <select class="select mono" id="mix-bor">${styles.map((s, idx) => `<option value="${escapeHtml(s.ref)}" ${idx === styles.length - 1 ? "selected" : ""}>${escapeHtml(s.ref)}</option>`).join("")}</select>
+            <label class="field-label">想借用的风格</label>
+            <select class="select" id="mix-bor">${styles.map((s, idx) => `<option value="${escapeHtml(s.ref)}" ${idx === styles.length - 1 ? "selected" : ""}>${escapeHtml(styleLabel(s))}</option>`).join("")}</select>
           </div>
           <div class="field">
-            <label class="field-label">借用维度</label>
-            <select class="select mono" id="mix-asp">
-              <option value="motion">motion (动效)</option>
-              <option value="layout">layout (版式)</option>
-              <option value="typography">typography (字阶)</option>
-              <option value="color">color (色板)</option>
+            <label class="field-label">借用哪方面</label>
+            <select class="select" id="mix-asp">
+              <option value="motion">动效</option>
+              <option value="layout">版式</option>
+              <option value="typography">字号层级</option>
+              <option value="color">配色</option>
             </select>
           </div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="mix-run-btn" title="AT-30">检查多个参考能不能混用</button>
-        <div id="mix-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选择主风格与借用维度后点击评估。</div>
+        <div id="mix-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选好两个风格和借用哪方面，再点上面的按钮。</div>
       </div>
     `;
     ctx.openModal("检查多个参考能不能混用", html);
@@ -266,7 +273,7 @@ export async function renderAssetsView(container, ctx) {
         );
         const m = res.metrics || {};
         box.innerHTML = `
-          <div><strong>结论：</strong><span class="mono">${escapeHtml(m.verdict || res.status)}</span>（主风格锁定：${m.primaryLocked ? "是" : "否"}）</div>
+          <div><strong>结论：</strong><span title="${escapeHtml(m.verdict || res.status || "")}">${escapeHtml(VERDICTS[m.verdict] || m.verdict || res.status)}</span>（主风格${m.primaryLocked ? "是正式版" : "还是试用版"}）</div>
           ${(m.conflicts || []).length ? `<div class="error-banner" style="margin-top:8px">${escapeHtml(m.conflicts.join("；"))}</div>` : ""}
           ${(m.warnings || []).length ? `<div style="margin-top:8px;color:#B45309">${escapeHtml(m.warnings.join("；"))}</div>` : ""}
         `;
@@ -283,15 +290,15 @@ export async function renderAssetsView(container, ctx) {
             <div class="style-ver">
               <div class="section-head">
                 <div>
-                  <h3 class="section-title mono">${escapeHtml(s.ref)}</h3>
+                  <h3 class="section-title" title="${escapeHtml(s.ref)}">${escapeHtml(styleLabel(s))}</h3>
                   <div class="section-sub">${escapeHtml(s.note || s.path)}</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                   <span class="status-pill">
                     <span class="status-dot ${s.locked ? "dot-pass" : "dot-warn"}"></span>
-                    ${s.locked ? `<span title="L5">正式版 · 已锁定</span>` : `<span title="${escapeHtml(s.status)}">候选</span>`}
+                    ${s.locked ? `<span title="L5 · 只读锁定">正式版（不能再改）</span>` : `<span title="${escapeHtml(s.status)}">试用版</span>`}
                   </span>
-                  ${!s.locked ? `<button class="btn btn-xs btn-primary" data-promote-style="${escapeHtml(s.ref)}" title="晋升为 L5">升为正式版</button>` : ""}
+                  ${!s.locked ? `<button class="btn btn-xs btn-primary" data-promote-style="${escapeHtml(s.ref)}" title="晋升为 L5">设为正式版</button>` : ""}
                 </div>
               </div>
 
@@ -309,16 +316,16 @@ export async function renderAssetsView(container, ctx) {
 
               <div class="form-grid-2" style="margin-top:10px;padding-top:12px;border-top:1px solid rgba(24,24,27,0.08)">
                 <div>
-                  <div class="field-label" style="margin-bottom:6px">字阶尺度 (px) · ${escapeHtml(s.canvas.width || 1080)}×${escapeHtml(s.canvas.height || 1920)}</div>
+                  <div class="field-label" style="margin-bottom:6px">字号层级（像素）· ${escapeHtml(s.canvas.width || 1080)}×${escapeHtml(s.canvas.height || 1920)}</div>
                   <div class="tag-row">
                     ${scaleEntries.map(([k, v]) => `<span class="tag mono">${escapeHtml(k)}: ${escapeHtml(v)}px</span>`).join("")}
                   </div>
                 </div>
                 <div>
-                  <div class="field-label" style="margin-bottom:6px">动效曲线与证据锚点</div>
+                  <div class="field-label" style="margin-bottom:6px">动效曲线</div>
                   <div class="tag-row">
                     ${Object.entries((s.motion || {}).eases || {}).map(([ek, ev]) => `<span class="tag mono">${escapeHtml(ek)}: ${escapeHtml(ev)}</span>`).join("")}
-                    <span class="tag mono">证据覆盖: ${s.evidenceChecks} 项</span>
+                    <span class="tag mono">有依据的规则 ${s.evidenceChecks} 条</span>
                   </div>
                 </div>
               </div>
@@ -364,10 +371,10 @@ export async function renderAssetsView(container, ctx) {
               <div class="style-body">
                 <div class="style-head">
                   <h3 class="section-title" title="${escapeHtml(sid)}">${escapeHtml(main.displayName || sid)}</h3>
-                  <span class="style-main">主版本 ${escapeHtml(main.version)}${main.locked ? " · 已批准" : " · 候选"}</span>
+                  <span class="style-main">主版本 ${escapeHtml(main.version)}${main.locked ? " · 正式版" : " · 试用版"}</span>
                 </div>
                 <div class="segmented style-vers" role="tablist" aria-label="${escapeHtml(sid)} 的版本">
-                  ${vers.map((v) => `<button type="button" role="tab" aria-selected="${v.ref === cur.ref}" class="${v.ref === cur.ref ? "active" : ""}" data-style-ver="${escapeHtml(sid)}" data-ref="${escapeHtml(v.ref)}">${escapeHtml(v.version)}${v.locked ? "" : " 候选"}</button>`).join("")}
+                  ${vers.map((v) => `<button type="button" role="tab" aria-selected="${v.ref === cur.ref}" class="${v.ref === cur.ref ? "active" : ""}" data-style-ver="${escapeHtml(sid)}" data-ref="${escapeHtml(v.ref)}">${escapeHtml(v.version)}${v.locked ? "" : " 试用版"}</button>`).join("")}
                 </div>
                 ${renderStyleDetail(cur)}
               </div>
@@ -378,7 +385,7 @@ export async function renderAssetsView(container, ctx) {
   }
 
   function renderRecipesTab() {
-    return renderRecipeCardsHtml(recipes);
+    return renderRecipeCardsHtml(recipes, ctx.state.projectsCache || []);
   }
 
   function renderMediaTab() {
@@ -542,28 +549,25 @@ export async function renderAssetsView(container, ctx) {
     if (subTab === "styles") inner = renderStylesTab();
     else if (subTab === "recipes") inner = renderRecipesTab();
     else if (subTab === "media") inner = renderMediaTab();
-    else if (subTab === "toolbox") inner = `<div id="toolbox-mount"></div>`;
     else inner = renderRefsTab();
 
     container.innerHTML = `
       <div class="filter-bar">
         <div class="segmented" id="ast-subtabs">
-          <button data-tab="styles" class="${subTab === "styles" ? "active" : ""}">风格系统 (${styles.length})</button>
-          <button data-tab="recipes" class="${subTab === "recipes" ? "active" : ""}">场景配方 (${recipes.length})</button>
-          <button data-tab="media" class="${subTab === "media" ? "active" : ""}">私有素材与上传 (${mediaList.length})</button>
-          <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}">参考与范例 (${examples.length})</button>
-          <button data-tab="toolbox" class="${subTab === "toolbox" ? "active" : ""}">工具箱</button>
+          <button data-tab="styles" class="${subTab === "styles" ? "active" : ""}">风格 (${styles.length})</button>
+          <button data-tab="recipes" class="${subTab === "recipes" ? "active" : ""}" title="原「场景配方」">镜头模板 (${recipes.length})</button>
+          <button data-tab="media" class="${subTab === "media" ? "active" : ""}" title="原「私有素材与上传」">我的素材 (${mediaList.length})</button>
+          <button data-tab="refs" class="${subTab === "refs" ? "active" : ""}" title="原「参考与范例」">参考片 (${examples.length})</button>
         </div>
         ${subTab === "styles" ? `
           <div style="display:flex;gap:8px">
             <button class="btn btn-sm" id="btn-mix-check" title="AT-30">检查多个参考能不能混用</button>
-            <button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格候选</button>
+            <button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格</button>
           </div>` : ""}
       </div>
       ${inner}
     `;
 
-    if (subTab === "toolbox") mountToolbox(container.querySelector("#toolbox-mount"), ctx);
     if (subTab === "recipes") bindRecipeCards(container, ctx, recipes);
     if (subTab === "refs") bindRefStudy(container, ctx, refs, examples);
     container.querySelectorAll("[data-media-use]").forEach((b) => b.addEventListener("click", () => {
@@ -622,15 +626,15 @@ export async function renderAssetsView(container, ctx) {
       el.addEventListener("click", () => {
         const r = recipes.find((x) => x.id === el.dataset.recipeDetail);
         if (!r) return;
-        ctx.openModal(`配方详情 · ${r.ref}`, `
+        ctx.openModal(`镜头模板 · ${r.title || r.id}`, `
           <div style="display:flex;flex-direction:column;gap:12px">
-            <div class="mono" style="font-size:12px;color:#52525B">兼容风格：${escapeHtml((r.compatibleStyles || []).join(", "))}</div>
+            <div style="font-size:12px;color:#52525B" title="${escapeHtml((r.compatibleStyles || []).join(", "))}">适用风格：${escapeHtml((r.compatibleStyles || []).map((ref) => (styles.find((x) => x.id === String(ref).split("@")[0]) || {}).displayName || ref).join("、") || "不限")}</div>
             <div>
-              <div class="field-label">paramsSchema</div>
+              <div class="field-label" title="paramsSchema">可以填的参数</div>
               <pre class="mono" style="background:#F7F6F3;padding:12px;border-radius:6px;font-size:11px;overflow:auto;max-height:220px">${escapeHtml(JSON.stringify(r.paramsSchema, null, 2))}</pre>
             </div>
             <div>
-              <div class="field-label">short.json 示例</div>
+              <div class="field-label" title="examples/short.json">填好的样例</div>
               <pre class="mono" style="background:#F7F6F3;padding:12px;border-radius:6px;font-size:11px;overflow:auto;max-height:180px">${escapeHtml(JSON.stringify(r.examples?.short || {}, null, 2))}</pre>
             </div>
           </div>
