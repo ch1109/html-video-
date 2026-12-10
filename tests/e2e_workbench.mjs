@@ -242,15 +242,19 @@ async function run() {
     await page.waitForSelector("#task-form");
     await page.type("#tf-title", "标题卡提亮");
     await page.type("#tf-brief", "把标题卡片调亮，其余不变。");
-    await page.click("#tf-go");
+    // S14-T4.1：主按钮三选一，这里选「先做小样」；未领取时卡片给出可复制的「做任务 TASK-…」
+    await page.click('#task-form [data-go][value="sample"]');
     await page.waitForFunction(() => document.querySelectorAll(".task-card").length === 1
-      && document.querySelector(".task-card").innerText.includes("待办"));
+      && document.querySelector(".task-card").innerText.includes("待办")
+      && document.querySelector(".task-card").innerText.includes("等待 Agent 接手")
+      && /做任务 TASK-\d{8}-\d{2}/.test(document.querySelector(".task-card .task-cmd")?.textContent || "")
+      && document.querySelector(".task-card").innerText.includes("先做 20–30 秒小样"));
     const taskOut = JSON.parse(execFileSync(PY, [FAKE_TASK_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-REV",
       "--version", "v002"]).toString());
     assert.equal(taskOut.status, "delivered");
     await page.reload({ waitUntil: "networkidle0" });
     await page.waitForFunction(() => (document.querySelector(".task-card")?.innerText || "").includes("已交付，待你验收"));
-    const taskCardText = await page.$eval(".task-card", (el) => el.innerText);
+    const taskCardText = await page.$eval(".task-card", (el) => el.textContent);
     assert.ok(taskCardText.includes("交付 v002") && taskCardText.includes("Agent 交付说明"), taskCardText);
     await page.click('.task-card [data-act="review"]');
     await page.waitForFunction((u) => window.location.href === u, {}, reviewUrl);

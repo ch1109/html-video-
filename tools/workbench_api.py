@@ -1103,6 +1103,19 @@ def style_showcases(root: Path) -> dict[str, Any]:
     return out
 
 
+_STYLE_NAME_RE = re.compile(r"《([^》]+)》|「([^」]+)」|·\s*([^（(\n·]+)")
+
+
+def style_display_name(design_md: str) -> str:
+    """design.md 第一行标题里的中文名：《暗房审片台 · Obsidian Lightbox》→「暗房审片台」。取不到返回空串。"""
+    first = next((ln for ln in design_md.splitlines() if ln.startswith("#")), "")
+    m = _STYLE_NAME_RE.search(first)
+    if not m:
+        return ""
+    name = next(g for g in m.groups() if g).strip()
+    return re.split(r"\s*[·（(—]\s*", name)[0].strip() or name
+
+
 def list_styles(root: Path) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     paths = sorted(root.glob("styles/*/versions/*/tokens.json")) + sorted(root.glob("styles/*/candidates/*/tokens.json"))
@@ -1127,6 +1140,7 @@ def list_styles(root: Path) -> list[dict[str, Any]]:
             "candidate": "candidates" in tp.parts,
             "path": _rel_posix(root, style_dir),
             "note": tok.get("note") or "",
+            "displayName": style_display_name(design_md),
             "canvas": tok.get("canvas") or {},
             "palette": (tok.get("color") or {}).get("palette") or {},
             "typography": tok.get("typography") or {},
@@ -2778,7 +2792,44 @@ def _task_call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
 def list_tasks_api(root: Path, status: str | None = None) -> dict[str, Any]:
     if status and status not in tasks_tool.STATUSES:
         raise WorkbenchError("INVALID_STATUS", f"未知任务状态：{status}", 400)
-    return {"tasks": _task_call(tasks_tool.list_tasks, root, status)}
+    return {"tasks": [_task_view(root, t) for t in _task_call(tasks_tool.list_tasks, root, status)]}
+
+
+def _task_view(root: Path, task: dict[str, Any]) -> dict[str, Any]:
+    """S14-T4.1：任务卡要的项目现状——封面、当前版本、时长、占位配音、流水线走到哪一步。只读。"""
+    pid = task.get("projectId")
+    proj_dir = root / "projects" / str(pid or "")
+    if not pid or not (proj_dir / "project.json").is_file():
+        return task
+    view: dict[str, Any] = {}
+    try:
+        detail = get_project_detail(root, pid)
+        exports = detail.get("exports") or []
+        latest = exports[-1] if exports else None
+        view["previewUrl"] = (detail.get("cover") or {}).get("url")
+        if latest:
+            view["latestVersion"] = latest.get("version")
+            dur = _probe_duration(proj_dir / latest["path"]) if latest.get("path") else None
+            view["durationSec"] = round(float(dur), 1) if dur else None
+        pl = get_project_pipeline(root, pid)
+        cur = next((s for s in pl.get("steps") or [] if s.get("state") != "done"), None)
+        view["step"] = {"label": cur.get("label"), "detail": cur.get("detail")} if cur else {"label": "已导出", "detail": pl.get("nextLabel")}
+        audio = next((s for s in pl.get("steps") or [] if s.get("key") == "audio"), None)
+        view["placeholderVoice"] = bool(audio and "占位" in str(audio.get("detail") or ""))
+    except WorkbenchError:
+        return task
+    return {**task, "projectView": view}
+
+
+def _probe_duration(path: Path) -> float | None:
+    if not path.is_file():
+        return None
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                             capture_output=True, text=True, timeout=15, check=False).stdout.strip()
+        return float(out) if out else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
 
 
 def get_task_api(root: Path, task_id: str) -> dict[str, Any]:

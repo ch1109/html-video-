@@ -218,6 +218,10 @@ def sec_project(root: Path, project_id: str) -> list[str]:
         out.append(ALPHA_RULES)
     if (proj / "project.json").is_file():
         out += [f"- {ln}" for ln in qc_explain.summary_lines(qc_explain.explain(proj))[:6]]
+    from tools import tasks as task_tool
+    linked = [t for t in task_tool.list_tasks(root) if t.get("projectId") == project_id and t.get("status") in task_tool.OPEN]
+    for t in linked[:1]:
+        out.append(f"- 任务 {t['id']}（{t.get('status')}）：{task_tool.first_step_text(t)}")
     pending = [it for it in fb.load(proj) if it.get("status") in fb.PENDING]
     if pending:
         out.append(f"- 待处理批注 {len(pending)} 条：" + "；".join(_clip(f"{it['id']} {it.get('comment')}", 40) for it in pending[:5]))

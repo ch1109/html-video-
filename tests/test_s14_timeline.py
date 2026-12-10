@@ -158,3 +158,25 @@ def test_feedback_carries_point_line_and_prompt(root: Path):
     assert "旁白「三天付出」" in out["agentPrompt"] and "横 72%、纵 55%" in out["agentPrompt"]
     bad = api.add_feedback(root, "P-NEW-DIR", {"timeSec": 0.1, "fps": 30, "comment": "x", "point": {"x": 3, "y": 0.2}})["item"]
     assert "point" not in bad
+
+
+def test_task_first_deliverable_and_sample_range(tmp_path: Path):
+    """T4.1：第一步交付三选一；小样时长校验；Agent 的提示里写明第一步做什么。"""
+    from tools import tasks
+    t = tasks.create(tmp_path, {"title": "小样", "firstDeliverable": "sample", "sampleRange": "20–30"}, by="user", source="workbench")
+    assert t["firstDeliverable"] == "sample" and t["sampleRange"] == {"minSec": 20.0, "maxSec": 30.0}
+    assert "20–30 秒小样" in tasks.first_step_text(t)
+    d = tasks.create(tmp_path, {"title": "默认"}, by="user", source="workbench")
+    assert d["firstDeliverable"] == "full" and "sampleRange" not in d
+    assert tasks.create(tmp_path, {"title": "分镜", "firstDeliverable": "storyboard"}, by="user", source="workbench")["firstDeliverable"] == "storyboard"
+    for bad in ({"firstDeliverable": "x"}, {"firstDeliverable": "sample", "sampleRange": "30-20"},
+                {"firstDeliverable": "sample", "sampleRange": "abc"}, {"firstDeliverable": "full", "sampleRange": "20-30"}):
+        with pytest.raises(tasks.TaskError):
+            tasks.create(tmp_path, {"title": "坏", **bad}, by="user", source="workbench")
+
+
+def test_style_display_name():
+    assert api.style_display_name("# STYLE-002《暗房审片台 · Obsidian Lightbox》设计规范") == "暗房审片台"
+    assert api.style_display_name("# STYLE-001「冷灰钴蓝·图谱解说」— 候选 0.1.0") == "冷灰钴蓝"
+    assert api.style_display_name("# STYLE-003@1.0.0 · 精密光学实验室（Chrono Optics Lab）") == "精密光学实验室"
+    assert api.style_display_name("no heading") == ""

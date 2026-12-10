@@ -30,6 +30,43 @@ OPEN = frozenset({"queued", "in_progress", "delivered", "rejected"})
 TASK_ID_RE = re.compile(r"^TASK-\d{8}-\d{2,}$")
 ASPECTS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
 VOICES = ("user-audio", "placeholder", "none")
+# S14-T4.1：第一步交付什么。storyboard 先看分镜；sample 先做一段小样（默认 20–30 秒）；full 直接做完整初稿
+FIRST_DELIVERABLES = {"storyboard": "先看分镜", "sample": "先做小样", "full": "做完整初稿"}
+DEFAULT_SAMPLE = (20.0, 30.0)
+
+
+def _sample_range(raw: Any) -> dict[str, float]:
+    """小样时长范围：接受 "20-30"、[20, 30] 或 {minSec, maxSec}；校验 1 ≤ min ≤ max ≤ 120。"""
+    if raw in (None, ""):
+        lo, hi = DEFAULT_SAMPLE
+    else:
+        try:
+            if isinstance(raw, dict):
+                lo, hi = float(raw.get("minSec")), float(raw.get("maxSec"))
+            elif isinstance(raw, (list, tuple)) and len(raw) == 2:
+                lo, hi = float(raw[0]), float(raw[1])
+            else:
+                parts = re.split(r"\s*[-–~至到]\s*", str(raw).replace("秒", "").strip())
+                lo, hi = (float(parts[0]), float(parts[-1])) if len(parts) in (1, 2) else (None, None)
+        except (TypeError, ValueError):
+            lo = hi = None
+        if lo is None or hi is None:
+            raise TaskError("INVALID_PARAM", f"小样时长写成「20-30」这样的秒数范围：{raw!r}", 400)
+    if not (1 <= lo <= hi <= 120):
+        raise TaskError("INVALID_PARAM", f"小样时长须在 1–120 秒之间且前小后大：{lo}–{hi}", 400)
+    return {"minSec": lo, "maxSec": hi}
+
+
+def first_step_text(task: dict[str, Any]) -> str:
+    """给 Agent 看的一句话：第一步交付什么。"""
+    fd = task.get("firstDeliverable") or "full"
+    if fd == "storyboard":
+        return "第一步只交分镜（plan/storyboard.json + 关键帧草图），等用户在工作台看过再装配渲染"
+    if fd == "sample":
+        r = task.get("sampleRange") or {"minSec": DEFAULT_SAMPLE[0], "maxSec": DEFAULT_SAMPLE[1]}
+        return (f"第一步先做 {r['minSec']:g}–{r['maxSec']:g} 秒小样（挑最能代表风格的一段，完整走到导出），"
+                "用 task.deliver 交付，用户看过再做全片")
+    return "直接做完整初稿并交付"
 
 # (谁, 从, 到)
 _RULES: frozenset[tuple[str, str, str]] = frozenset({
@@ -138,7 +175,20 @@ def _clean(fields: dict[str, Any]) -> dict[str, Any]:
         "materials": [str(x) for x in fields.get("materials") or []], "voice": voice,
         "dueAt": (str(fields.get("dueAt")).strip() or None) if fields.get("dueAt") else None,
         "notes": str(fields.get("notes") or "").strip(),
+        **_first_deliverable(fields),
     }
+
+
+def _first_deliverable(fields: dict[str, Any]) -> dict[str, Any]:
+    fd = str(fields.get("firstDeliverable") or "full")
+    if fd not in FIRST_DELIVERABLES:
+        raise TaskError("INVALID_PARAM", f"第一步交付只能是 {'/'.join(FIRST_DELIVERABLES)}", 400)
+    out: dict[str, Any] = {"firstDeliverable": fd}
+    if fd == "sample":
+        out["sampleRange"] = _sample_range(fields.get("sampleRange"))
+    elif fields.get("sampleRange") not in (None, ""):
+        raise TaskError("INVALID_PARAM", "只有「先做小样」才能填小样时长", 400)
+    return out
 
 
 def create(root: Path, fields: dict[str, Any], *, by: str, source: str) -> dict[str, Any]:

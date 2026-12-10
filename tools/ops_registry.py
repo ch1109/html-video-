@@ -294,6 +294,9 @@ TASK_FIELDS = {
     "targetSec": {"type": "number", "minimum": 1, "maximum": 3600}, "styleRef": S_STR, "reference": S_STR,
     "materials": {"type": "array", "items": S_STR, "maxItems": 200}, "voice": {"enum": list(task_tool.VOICES)},
     "dueAt": S_STR, "notes": {"type": "string", "maxLength": 4000},
+    "firstDeliverable": {"enum": list(task_tool.FIRST_DELIVERABLES),
+                         "description": "第一步交付：storyboard 先看分镜 / sample 先做小样 / full 完整初稿（默认）"},
+    "sampleRange": {"type": "string", "maxLength": 20, "description": "小样时长范围（秒），如 20-30；只用于 sample"},
 }
 
 
@@ -314,7 +317,7 @@ def h_task_next(ctx, a):
     _task_scope(ctx)
     t = task_tool.next_task(ctx.root)
     return {"task": t, "hint": "没有待办任务" if t is None else
-            "先 studio.brief（query 用任务 brief），再 task.claim 开工；做完 render 导出后 task.deliver"}
+            f"先 studio.brief（query 用任务 brief），再 task.claim 开工；{task_tool.first_step_text(t)}；做完 render 导出后 task.deliver"}
 
 
 def h_task_create(ctx, a):

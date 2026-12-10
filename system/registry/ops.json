@@ -1968,6 +1968,19 @@
             "type": "string",
             "maxLength": 4000
           },
+          "firstDeliverable": {
+            "enum": [
+              "storyboard",
+              "sample",
+              "full"
+            ],
+            "description": "第一步交付：storyboard 先看分镜 / sample 先做小样 / full 完整初稿（默认）"
+          },
+          "sampleRange": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "小样时长范围（秒），如 20-30；只用于 sample"
+          },
           "claim": {
             "type": "boolean"
           }
