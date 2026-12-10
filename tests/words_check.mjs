@@ -1,7 +1,8 @@
 // S15-T1.1：用语表单测（node 直接跑，由 tests/test_words_js.py 纳入 pytest）
 import assert from "node:assert/strict";
 import {
-  CODE_RE, aspectName, blockerSentence, clock, fbState, jobName, projectState, qcSentence, sceneName, taskState, ver, verNum,
+  CODE_RE, aspectName, blockerSentence, clock, etaText, fbState, jobName, projectState, qcSentence, renderSpanText, sceneName, spanText,
+  taskState, timingText, ver, verNum,
 } from "../workbench/js/words.js";
 
 assert.equal(ver("v002"), "第 2 版");
@@ -30,4 +31,20 @@ for (const bad of ["STYLE-002", "SC03", "v002", "AT-30", "L5", "render", "checks
 for (const ok of ["第 2 版做好了，等你看", "竖屏 9:16 · 26 秒", "把 1 条意见交给 Agent 改", "生成视频"]) {
   assert.ok(!CODE_RE.test(ok), `不应误报：${ok}`);
 }
+// S16 用时与「大约还要」
+assert.equal(spanText(30), "不到 1 分钟");
+assert.equal(spanText(720), "12 分钟");
+assert.equal(spanText(12430), "3 小时 27 分钟");
+assert.equal(spanText(null), "");
+assert.equal(renderSpanText(40.4), "40 秒");
+assert.equal(renderSpanText(645), "11 分钟");
+assert.equal(renderSpanText(0), "");
+assert.equal(etaText(24), "大约还要 25 秒");
+assert.equal(etaText(2), "大约还要 5 秒");
+assert.equal(etaText(198), "大约还要 3 分钟");
+assert.equal(timingText({ sec: 720, renderSec: 40 }), "用了 12 分钟，其中生成视频 40 秒");
+assert.equal(timingText({ sec: 480, renderSec: 0 }), "用了 8 分钟");
+assert.equal(timingText(null), "");
+assert.equal(timingText({ sec: 20, renderSec: 0 }), "用了不到 1 分钟");
+for (const ok of [timingText({ sec: 720, renderSec: 40 }), etaText(24)]) assert.ok(!CODE_RE.test(ok), ok);
 console.log("words.js ok");

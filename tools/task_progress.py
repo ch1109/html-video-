@@ -8,7 +8,8 @@
 - `tasks/<任务号>.json`（状态与 history）；
 - `projects/<项目>/project.json` 的 status / statusHistory；
 - `.workbench/jobs/*.json`（工作台与 MCP 共用的跨进程任务库）里属于该项目、仍在运行的任务；
-- 生成视频时 html-director 实时写入的 `checks/render-vNNN.log`（`[export] n/m frames`）。
+- 生成视频时 html-director 实时写入的 `checks/render-vNNN.log`（`[export] n/m frames (t s)`）；
+- S16 用时：任务 history 的交付时间、意见交出时间（feedback 的 submittedAt / createdAt）、`project.json` exports[] 的渲染时间。
 """
 from __future__ import annotations
 
@@ -27,7 +28,8 @@ _WRITE_STORYBOARD = {"created", "preflight", "timing_ready"}
 _VISUALS = {"planned", "assets_ready", "implemented", "previewed", "revising", "needs_review"}
 _JOB_LABEL = {"render": "生成视频", "check": "自动检查", "plan": "重新排时间", "assemble": "按模板生成画面",
               "revise": "开始修改", "first_cut": "做首版", "snapshot": "截关键画面", "align": "对齐口播"}
-_FRAMES_RE = re.compile(r"\[export\] (\d+)/(\d+) frames")
+_FRAMES_RE = re.compile(r"\[export\] (\d+)/(\d+) frames(?: \(([\d.]+)s\))?")
+_ETA_MIN_FRAMES = 30  # 少于 30 帧时速度还不稳，不给「大约还要」
 TEST_PREFIX = "ZZ-PYTEST-"
 _RECENT_SEC = 3 * 3600  # 只看最近 3 小时内动过的任务记录（渲染超时上限 30 分钟）
 
@@ -83,8 +85,9 @@ def running_jobs(root: Path, project_id: str) -> list[dict[str, Any]]:
     return out
 
 
-def render_frames(proj_dir: Path, since: float) -> dict[str, int] | None:
-    """读生成视频时实时写入的日志，取最后一条帧进度；拿不到返回 None（非 html-director 引擎）。"""
+def render_frames(proj_dir: Path, since: float) -> dict[str, Any] | None:
+    """读生成视频时实时写入的日志，取最后一条帧进度；拿不到返回 None（非 html-director 引擎）。
+    S16：日志带已用秒数时按当前速度估「大约还要」etaSec（≥30 帧后才给）。"""
     logs = [p for p in (proj_dir / "checks").glob("render-*.log") if p.is_file()]
     logs = [p for p in logs if p.stat().st_mtime >= since - 1]
     if not logs:
@@ -92,8 +95,14 @@ def render_frames(proj_dir: Path, since: float) -> dict[str, int] | None:
     hits = _FRAMES_RE.findall(_tail(max(logs, key=lambda p: p.stat().st_mtime)))
     if not hits:
         return None
-    done, total = (int(x) for x in hits[-1])
-    return {"done": done, "total": total} if total > 0 else None
+    d, t, el = hits[-1]
+    done, total = int(d), int(t)
+    if total <= 0:
+        return None
+    out: dict[str, Any] = {"done": done, "total": total}
+    if el and _ETA_MIN_FRAMES <= done < total:
+        out["etaSec"] = round(float(el) / done * (total - done))
+    return out
 
 
 def _job_view(root: Path, pid: str, job: dict[str, Any]) -> dict[str, Any]:
@@ -140,8 +149,72 @@ def timeline(task: dict[str, Any]) -> list[dict[str, Any]]:
             else:
                 text = note or str(to)
         if text:
-            out.append({"at": h.get("at"), "by": h.get("by"), "kind": kind, "text": text})
+            item = {"at": h.get("at"), "by": h.get("by"), "kind": kind, "text": text}
+            if kind == "status" and h.get("to") == "delivered" and h.get("version"):
+                item["version"] = h["version"]  # S16：界面按版本号对上这一轮的用时
+            out.append(item)
     out.reverse()
+    return out
+
+
+# ---- S16-M3 用时：只从已有记录推算，缺记录的项为 None，不估算 ----
+
+def _render_runs(proj_dir: Path) -> list[tuple[float, float]]:
+    """项目里每次成功生成视频的（完成时刻, 墙钟秒数），取自 project.json 的 exports[]。
+    不读 runs/：修改（studio.revise）与续跑里的渲染只记在外层运行记录里，没有单独的 render 记录。"""
+    proj = _read_json(proj_dir / "project.json") or {}
+    out = []
+    for e in proj.get("exports") or []:
+        if not isinstance(e, dict):
+            continue
+        at = _ts(e.get("renderedAt"))
+        sec = (e.get("render") or {}).get("wallSec")
+        if at and isinstance(sec, (int, float)) and sec > 0:
+            out.append((at, float(sec)))
+    return out
+
+
+def _handoff_times(proj_dir: Path) -> list[float]:
+    """用户把意见交给 Agent 的时刻：提交草稿（submittedAt），非草稿意见按新建时间；对照确认时退回（reopened）。"""
+    data = _read_json(proj_dir / "review" / "feedback.json")
+    items = data.get("items") if isinstance(data, dict) else data
+    out = []
+    for f in items if isinstance(items, list) else []:
+        if not isinstance(f, dict) or f.get("draft"):
+            continue
+        out.append(_ts(f.get("submittedAt") or f.get("createdAt")))
+        out += [_ts(h.get("at")) for h in f.get("history") or []
+                if isinstance(h, dict) and h.get("to") == "reopened" and h.get("by") == "user"]
+    return [t for t in out if t]
+
+
+def timing(root: Path, task: dict[str, Any]) -> dict[str, Any]:
+    """第一版用时、每轮修改用时，以及各段里生成视频花的时间（秒）。"""
+    hist = task.get("history") or []
+    deliveries = [(_ts(h.get("at")), h.get("version")) for h in hist
+                  if h.get("to") == "delivered" and (h.get("kind") or "status") == "status" and _ts(h.get("at"))]
+    created = _ts(task.get("createdAt"))
+    pid = task.get("projectId")
+    proj_dir = Path(root) / "projects" / str(pid) if pid else None
+    renders = _render_runs(proj_dir) if proj_dir and proj_dir.is_dir() else []
+
+    def render_sec(a: float, b: float) -> int:
+        return round(sum(sec for done, sec in renders if a <= done <= b))
+
+    out: dict[str, Any] = {"firstCut": None, "rounds": []}
+    if not deliveries:
+        return out
+    t1, v1 = deliveries[0]
+    if created and t1 >= created:
+        out["firstCut"] = {"sec": round(t1 - created), "renderSec": render_sec(created, t1), "version": v1}
+    rejects = [_ts(h.get("at")) for h in hist if h.get("to") == "rejected"]
+    handoffs = (_handoff_times(proj_dir) if proj_dir else []) + [t for t in rejects if t]
+    for (prev, _), (cur, ver) in zip(deliveries, deliveries[1:]):
+        starts = [t for t in handoffs if prev <= t <= cur]
+        if not starts:  # Agent 没等意见就自己出了新版：起点按上一次交付算
+            starts = [prev]
+        a = min(starts)
+        out["rounds"].append({"version": ver, "sec": round(cur - a), "renderSec": render_sec(a, cur)})
     return out
 
 
@@ -168,7 +241,8 @@ def progress(root: Path, task: dict[str, Any]) -> dict[str, Any]:
     jobs = running_jobs(root, pid) if pid else []
     job = next((j for j in jobs if j.get("action") == "render"), None) or (jobs[0] if jobs else None)
     out: dict[str, Any] = {"waitingFor": "agent", "job": _job_view(root, pid, job) if job else None,
-                           "blocked": None, "cancelled": False, "timeline": timeline(task)}
+                           "blocked": None, "cancelled": False, "timeline": timeline(task),
+                           "timing": timing(root, task)}
 
     def stage(i: int, label: str | None = None) -> dict[str, Any]:
         out.update(stage=i, stageKey=STAGE_KEYS[i], label=label or STAGES[i])

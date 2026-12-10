@@ -38,6 +38,40 @@ export function durText(sec) {
   return s ? `${m} 分 ${s} 秒` : `${m} 分钟`;
 }
 
+/** S16 用了多久：不到 1 分钟 / 12 分钟 / 3 小时 27 分钟。 */
+export function spanText(sec) {
+  const n = Number(sec);
+  if (sec == null || Number.isNaN(n)) return "";
+  if (n < 60) return "不到 1 分钟";
+  const m = Math.round(n / 60);
+  if (m < 60) return `${m} 分钟`;
+  const h = Math.floor(m / 60);
+  return m % 60 ? `${h} 小时 ${m % 60} 分钟` : `${h} 小时`;
+}
+
+/** S16 生成视频用时：90 秒以内按秒说。 */
+export function renderSpanText(sec) {
+  const n = Number(sec);
+  if (!n || Number.isNaN(n)) return "";
+  return n < 90 ? `${Math.max(1, Math.round(n))} 秒` : spanText(n);
+}
+
+/** S16 生成视频还要多久：取整到 5 秒，超过 90 秒按分钟。 */
+export function etaText(sec) {
+  const n = Number(sec);
+  if (sec == null || Number.isNaN(n)) return "";
+  if (n < 90) return `大约还要 ${Math.max(5, Math.round(n / 5) * 5)} 秒`;
+  return `大约还要 ${Math.round(n / 60)} 分钟`;
+}
+
+/** S16 一段用时：「用了 12 分钟，其中生成视频 40 秒」。 */
+export function timingText(t) {
+  if (!t || t.sec == null) return "";
+  const r = renderSpanText(t.renderSec);
+  const span = spanText(t.sec);
+  return `用了${/^\d/.test(span) ? " " : ""}${span}${r ? `，其中生成视频 ${r}` : ""}`;
+}
+
 /** 0:12.0 形式的时间（不带帧号）。 */
 export function clock(sec) {
   const t = Math.max(0, Number(sec) || 0);

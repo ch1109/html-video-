@@ -345,6 +345,11 @@ async function run() {
     }, { timeout: 15000 });
     const steps = await page.$$eval(".task-card .steps7 li", (els) => els.map((e) => e.className));
     assert.deepEqual(steps, ["ok", "ok", "ok", "ok", "ok", "wait", ""], "交付后七步进度应停在「等你看」");
+    // S16-A6：交付后卡片显示用时（从任务单时间推算），时间线的交付记录带「这一版用了…」
+    const timingLine = await page.$eval(".task-card .task-timing", (el) => el.textContent);
+    assert.match(timingLine, /^从交代到第 2 版，用了/, `交付后应显示用时：${timingLine}`);
+    const tlSpan = await page.$eval(".task-card .tl-span", (el) => el.textContent);
+    assert.match(tlSpan, /^这一版用了/, tlSpan);
     await page.click(".task-card [data-watch]");
     await page.waitForSelector("#wz-decide");
     assert.ok(page.url().includes("#watch/PROJECT-E2E-REV"), page.url());

@@ -105,7 +105,7 @@ def test_running_render_with_frames(root: Path):
             "--- stderr（实时） ---\n[export] 150/780 frames (60.0s)\n[export] 300/780 frames (124.0s)\n", encoding="utf-8")
         out = tp.progress(root, tasks.get(root, t["id"]))
         assert out["stage"] == 4 and out["job"]["label"] == "生成视频"
-        assert out["job"]["frames"] == {"done": 300, "total": 780}
+        assert out["job"]["frames"] == {"done": 300, "total": 780, "etaSec": 198}  # S16：带大约还要
     finally:
         os.close(fd)
 
@@ -235,3 +235,92 @@ def test_delivered_then_feedback_sent_is_agent_turn(root: Path):
     assert tp.progress(root, tasks.get(root, t["id"]))["stage"] == 2
     write([{"id": "FB-001", "status": "fixed"}])
     assert tp.progress(root, tasks.get(root, t["id"]))["waitingFor"] == "user"
+
+
+# ---- S16：大约还要、用时 ----
+
+def test_render_eta_after_30_frames(root: Path):
+    p = _project(root, "checked")
+    log = p / "checks" / "render-v001.log"
+    log.write_text("[export] 0/780 frames (0.0s) workers=6\n[export] 20/780 frames (1.0s)\n", encoding="utf-8")
+    assert tp.render_frames(p, time.time() - 5) == {"done": 20, "total": 780}
+    log.write_text("[export] 0/780 frames (0.0s) workers=6\n[export] 156/780 frames (6.0s)\n", encoding="utf-8")
+    assert tp.render_frames(p, time.time() - 5) == {"done": 156, "total": 780, "etaSec": 24}
+    log.write_text("[export] 780/780 frames (30.0s)\n", encoding="utf-8")
+    assert tp.render_frames(p, time.time() - 5) == {"done": 780, "total": 780}
+
+
+def _hist(task_id: str, root: Path, entries: list[dict]) -> dict:
+    """直接改写任务 history，构造指定时刻的交付 / 退回记录。"""
+    path = root / "tasks" / f"{task_id}.json"
+    t = json.loads(path.read_text(encoding="utf-8"))
+    t["createdAt"] = "2026-12-10T10:00:00"
+    t["history"] = [{"at": "2026-12-10T10:00:00", "by": "agent", "to": "queued"}] + entries
+    path.write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8")
+    return t
+
+
+def _exports(p: Path, renders: list[tuple[str, float]]) -> None:
+    cfg = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    cfg["exports"] = [{"version": f"v{i + 1:03d}", "renderedAt": at, "render": {"wallSec": sec}}
+                      for i, (at, sec) in enumerate(renders)]
+    (p / "project.json").write_text(json.dumps(cfg), encoding="utf-8")
+
+
+def _feedback(p: Path, items: list[dict]) -> None:
+    (p / "review").mkdir(exist_ok=True)
+    (p / "review" / "feedback.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+
+
+def test_timing_first_cut_only(root: Path):
+    t = _task(root)
+    p = _project(root, "awaiting_review")
+    _exports(p, [("2026-12-10T10:11:00", 40.0)])
+    t = _hist(t["id"], root, [{"at": "2026-12-10T10:12:00", "by": "agent", "to": "delivered", "version": "v001"}])
+    assert tp.timing(root, t) == {"firstCut": {"sec": 720, "renderSec": 40, "version": "v001"}, "rounds": []}
+    assert tp.progress(root, t)["timing"]["firstCut"]["sec"] == 720
+
+
+def test_timing_two_rounds_with_feedback_reject_and_reopen(root: Path):
+    t = _task(root)
+    p = _project(root, "awaiting_review")
+    _exports(p, [("2026-12-10T10:11:00", 40.0), ("2026-12-10T10:31:00", 30.0), ("2026-12-10T11:05:00", 35.0),
+                 ("2026-12-10T11:06:00", 33.0)])
+    _feedback(p, [
+        # 草稿 10:15 记下、10:20 才交出：按交出时间算
+        {"id": "FB-001", "createdAt": "2026-12-10T10:15:00", "submittedAt": "2026-12-10T10:20:00", "status": "fixed",
+         "history": [{"at": "2026-12-10T10:15:00", "by": "user", "to": "open"},
+                     # 第 2 版对照时退回（reopened）
+                     {"at": "2026-12-10T10:50:00", "by": "user", "from": "fixed", "to": "reopened"}]},
+        {"id": "FB-002", "createdAt": "2026-12-10T10:25:00", "draft": True, "status": "open"},  # 草稿不算
+    ])
+    t = _hist(t["id"], root, [
+        {"at": "2026-12-10T10:12:00", "by": "agent", "to": "delivered", "version": "v001"},
+        {"at": "2026-12-10T10:32:00", "by": "agent", "to": "delivered", "version": "v002"},
+        {"at": "2026-12-10T10:40:00", "by": "agent", "kind": "note", "note": "顺手记一句"},
+        {"at": "2026-12-10T10:45:00", "by": "user", "to": "rejected", "note": "整体太暗"},
+        {"at": "2026-12-10T11:07:00", "by": "agent", "to": "delivered", "version": "v003"},
+    ])
+    got = tp.timing(root, t)
+    assert got["firstCut"] == {"sec": 720, "renderSec": 40, "version": "v001"}
+    # 第 1 轮：10:20 交出意见 → 10:32 交付第 2 版
+    # 第 2 轮：10:45 退回（早于 10:50 的 reopened）→ 11:07 交付第 3 版，其间渲染两次
+    assert got["rounds"] == [{"version": "v002", "sec": 720, "renderSec": 30},
+                             {"version": "v003", "sec": 1320, "renderSec": 68}]
+
+
+def test_timing_round_without_handoff_starts_at_previous_delivery(root: Path):
+    t = _task(root)
+    _project(root, "awaiting_review")
+    t = _hist(t["id"], root, [
+        {"at": "2026-12-10T10:12:00", "by": "agent", "to": "delivered", "version": "v001"},
+        {"at": "2026-12-10T10:20:00", "by": "agent", "to": "delivered", "version": "v002"},
+    ])
+    assert tp.timing(root, t)["rounds"] == [{"version": "v002", "sec": 480, "renderSec": 0}]
+
+
+def test_timing_missing_records_are_none(root: Path):
+    t = _task(root, claimed=False)
+    assert tp.timing(root, t) == {"firstCut": None, "rounds": []}
+    t2 = dict(t, createdAt=None, history=[{"at": "2026-12-10T10:12:00", "to": "delivered", "version": "v001"}])
+    assert tp.timing(root, t2)["firstCut"] is None

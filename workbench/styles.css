@@ -2146,6 +2146,7 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .todo-title { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; text-wrap: balance; }
 .todo-desc { margin: 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .todo-desc-label { color: var(--ink-muted); }
+.task-timing { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; text-wrap: pretty; }
 
 .making-card {
   display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
@@ -2186,6 +2187,7 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .tl li::before { content: ""; position: absolute; left: -18px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--bg-surface); border: 2px solid var(--ink-muted); }
 .tl li:first-child::before { border-color: var(--ink-primary); background: var(--ink-primary); }
 .tl time { display: block; font-size: 11px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.tl-span { display: block; font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .tl li.is-new { animation: s15-in 0.2s ease-out; }
 @keyframes s15-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .brief-box { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-canvas); font-size: 13px; line-height: 1.6; white-space: pre-wrap; max-height: 160px; overflow: auto; }
