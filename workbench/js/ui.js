@@ -57,7 +57,13 @@ export function sayToAgent(ctx, { title, lead, line, after = "" }) {
   document.getElementById("say-ok")?.addEventListener("click", () => ctx.closeModal());
 }
 
-export function isBench(p) {
+/** 系统样片 / 开发测试片（标签判断，与 tools/workbench_ledger.py BENCH_TAG_RE 一致）。 */
+export function isSampleTagged(p) {
   const tags = Array.isArray(p?.tags) ? p.tags : [];
-  return Boolean(p?.archived) || tags.some((t) => /标杆|测试|样例/.test(t));
+  return tags.some((t) => /标杆|测试|样例/.test(t));
+}
+
+/** 不算「你的视频」的：样片、测试片和你归档收起来的。 */
+export function isBench(p) {
+  return Boolean(p?.archived) || isSampleTagged(p);
 }

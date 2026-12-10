@@ -3,8 +3,8 @@
  * 复制、标签、新建空白项目等管理功能在高级功能的「作品管理」里。
  */
 import { api, escapeHtml } from "./api.js";
-import { chip, isBench, thumbHtml, userText } from "./ui.js";
-import { aspectName, projectState, styleName, ver } from "./words.js";
+import { chip, isBench, isSampleTagged, thumbHtml, userText } from "./ui.js";
+import { aspectName, durText, projectState, styleName, ver } from "./words.js";
 
 const FILTERS = [
   ["all", "全部", () => true],
@@ -13,7 +13,7 @@ const FILTERS = [
   ["done", "已完成", (p) => p.status === "approved"],
 ];
 
-function tile(p, styles, { sample = false } = {}) {
+function tile(p, styles, { sample = false, shelved = false } = {}) {
   const [st, tone] = projectState(p);
   const d = p.delivery || {};
   const meta = [aspectName(d.width, d.height), styleName(p.styleRef, styles)].filter(Boolean).join(" · ");
@@ -24,12 +24,14 @@ function tile(p, styles, { sample = false } = {}) {
         <div class="vid-thumb">${thumbHtml({ video: latest?.url, t: 4, label: "还没有成片" })}</div>
       </button>
       <div class="vid-body">
-        ${sample ? "" : chip(st, tone)}
+        ${sample || shelved ? "" : chip(st, tone)}
         <h3 class="vid-title">${userText(p.title || p.projectId)}</h3>
-        <p class="vid-meta">${escapeHtml(meta)}${latest ? ` · ${escapeHtml(ver(latest.version))}` : ""}</p>
+        <p class="vid-meta">${escapeHtml(meta)}<span data-dur></span>${latest ? ` · ${escapeHtml(ver(latest.version))}` : ""}</p>
         <div class="vid-acts">
-          ${sample
-            ? `<button class="btn btn-sm" type="button" data-like="${escapeHtml(p.projectId)}">照这个风格做一个</button>`
+          ${shelved
+            ? `<button class="btn btn-sm" type="button" data-archive="${escapeHtml(p.projectId)}" aria-label="把《${escapeHtml(p.title || "")}》放回我的视频">放回我的视频</button>`
+            : sample
+            ? `<button class="btn btn-sm" type="button" data-like="${escapeHtml(p.projectId)}" aria-label="照《${escapeHtml(p.title || "")}》的风格做一个">照这个风格做一个</button>`
             : `<details class="more-menu"><summary class="btn btn-sm btn-ghost">更多</summary>
                 <div class="more-pop">
                   <button type="button" data-rename="${escapeHtml(p.projectId)}">改名</button>
@@ -48,7 +50,8 @@ export async function renderVideosView(el, ctx) {
   function draw() {
     const all = ctx.state.projectsCache || [];
     const mine = all.filter((p) => !isBench(p));
-    const samples = all.filter((p) => isBench(p) && p.latestExport);
+    const samples = all.filter((p) => isSampleTagged(p) && p.latestExport);
+    const shelved = all.filter((p) => p.archived && !isSampleTagged(p));
     const fn = FILTERS.find(([k]) => k === filter)[2];
     const shown = mine.filter(fn);
     el.innerHTML = `
@@ -65,9 +68,22 @@ export async function renderVideosView(el, ctx) {
           <summary><span class="sec-h-inline">样片与测试</span> <small>系统自带的标杆片和开发测试片（${samples.length} 个），可以当作风格参考</small></summary>
           <div class="vid-grid">${samples.map((p) => tile(p, styles, { sample: true })).join("")}</div>
         </details>
+        ${shelved.length ? `<details class="samples">
+          <summary><span class="sec-h-inline">收起来的视频</span> <small>你归档的视频（${shelved.length} 个），随时可以放回</small></summary>
+          <div class="vid-grid">${shelved.map((p) => tile(p, styles, { shelved: true })).join("")}</div>
+        </details>` : ""}
       </div>`;
 
     el.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.filter; draw(); }));
+    // 时长取封面视频的元数据（项目列表里没有时长字段）
+    el.querySelectorAll(".vid-tile").forEach((t) => {
+      const v = t.querySelector(".vid-thumb video");
+      const slot = t.querySelector("[data-dur]");
+      if (!v || !slot) return;
+      const fill = () => { const d = durText(v.duration); slot.textContent = d ? ` · ${d}` : ""; };
+      if (v.readyState >= 1) fill();
+      else v.addEventListener("loadedmetadata", fill, { once: true });
+    });
     el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
       ctx.navigate("watch", b.dataset.open, true, { from: "videos" });
     }));
@@ -109,7 +125,7 @@ export async function renderVideosView(el, ctx) {
         await api.updateProjectMeta(pid, { archived: !p?.archived });
         const res = await api.listProjects();
         ctx.state.projectsCache = res.projects || [];
-        ctx.toast(p?.archived ? "已放回我的视频" : "已收起来，可以在「样片与测试」里找到");
+        ctx.toast(p?.archived ? "已放回我的视频" : "已收起来，可以在页面最下面「收起来的视频」里找到");
         draw();
       } catch (err) {
         ctx.toast(err.message || "操作失败", true);
