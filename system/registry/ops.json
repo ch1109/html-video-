@@ -2104,6 +2104,32 @@
       }
     },
     {
+      "id": "task.note",
+      "summary": "给任务写一句进展（不改状态），用户在工作台「任务进度」里看到；大白话、不带代号，在分镜写好、画面做好、开始生成视频、遇到卡点时各写一句",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "pattern": "^TASK-\\d{8}-\\d{2,}$",
+            "description": "任务号，如 TASK-20261209-01"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "taskId",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "task.release",
       "summary": "放弃已认领的任务（退回待办，须写原因）",
       "level": "project",

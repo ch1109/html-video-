@@ -310,12 +310,22 @@ def _task_scope(ctx: Ctx) -> None:
         raise OpError("SCOPE_DENIED", "本会话限定单个项目，不能操作任务单", 403)
 
 
+def _with_progress(ctx, t):
+    from tools import task_progress  # S15：七步进度与时间线，与工作台「任务进度」页同源
+    return {**t, "progress": task_progress.progress(ctx.root, t)}
+
+
 def h_task_list(ctx, a):
-    return {"tasks": task_tool.list_tasks(ctx.root, a.get("status"))}
+    return {"tasks": [_with_progress(ctx, t) for t in task_tool.list_tasks(ctx.root, a.get("status"))]}
 
 
 def h_task_get(ctx, a):
-    return task_tool.get(ctx.root, a["taskId"])
+    return _with_progress(ctx, task_tool.get(ctx.root, a["taskId"]))
+
+
+def h_task_note(ctx, a):
+    _task_scope(ctx)
+    return task_tool.note(ctx.root, a["taskId"], a["text"], by="agent")
 
 
 def h_task_next(ctx, a):
@@ -791,6 +801,10 @@ def _build() -> dict[str, Op]:
         Op("task.deliver", "交付任务待用户验收：须带已导出版本与一句说明，项目须处于 awaiting_review",
            _obj({"taskId": S_TASK, "version": S_VER, "note": {"type": "string", "minLength": 1}}, ("taskId", "version", "note")),
            "project", h_task_deliver),
+        Op("task.note", "给任务写一句进展（不改状态），用户在工作台「任务进度」里看到；大白话、不带代号，"
+           "在分镜写好、画面做好、开始生成视频、遇到卡点时各写一句",
+           _obj({"taskId": S_TASK, "text": {"type": "string", "minLength": 1, "maxLength": 300}}, ("taskId", "text")),
+           "project", h_task_note, rest=(("POST", "/api/tasks/([^/]+)/notes"),)),
         Op("task.release", "放弃已认领的任务（退回待办，须写原因）",
            _obj({"taskId": S_TASK, "note": {"type": "string", "minLength": 1}}, ("taskId", "note")), "project", h_task_release),
         Op("task.attach", "把 inbox/ 或 projects/ 下的文件登记为任务素材（复制到 inbox/<任务号>/）",
@@ -837,7 +851,7 @@ SCOPED_EXCLUDE = frozenset({"studio.overview", "studio.ledger", "studio.benchmar
                             "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
-                            "task.deliver", "task.release", "task.attach"})
+                            "task.deliver", "task.release", "task.attach", "task.note"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

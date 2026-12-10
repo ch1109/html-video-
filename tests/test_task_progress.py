@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""S15-T2.1/T2.2：任务七步进度推断、帧进度、时间线与 task.note。"""
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import time
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+from tools import ops_registry as reg
+from tools import task_progress as tp
+from tools import tasks
+
+
+@pytest.fixture()
+def root(tmp_path: Path) -> Path:
+    r = tmp_path / "ws"
+    (r / "projects").mkdir(parents=True)
+    (r / ".workbench" / "jobs").mkdir(parents=True)
+    (r / ".workbench" / "owners").mkdir(parents=True)
+    return r
+
+
+def _task(root: Path, **kw) -> dict:
+    t = tasks.create(root, {"title": "个税三个误区", "brief": "做个 40 秒竖屏。", "aspect": "9:16"}, by="agent", source="chat")
+    if kw.get("claimed", True):
+        t = tasks.transition(root, t["id"], "in_progress", by="agent", projectId="P-X")
+    return t
+
+
+def _project(root: Path, status: str, history: list | None = None) -> Path:
+    p = root / "projects" / "P-X"
+    (p / "checks").mkdir(parents=True, exist_ok=True)
+    (p / "project.json").write_text(json.dumps({"projectId": "P-X", "status": status,
+                                                "statusHistory": history or [{"status": status, "at": "2026-12-10T10:00:00"}]}),
+                                    encoding="utf-8")
+    return p
+
+
+def _job(root: Path, action: str, *, pid: str = "P-X", alive: bool = True) -> int | None:
+    """写一条 running 任务记录；alive=True 时持有属主凭证锁（模拟属主进程存活），返回需关闭的 fd。"""
+    token = f"t-{action}-{pid}"
+    fd = None
+    if alive:
+        fd = os.open(str(root / ".workbench" / "owners" / f"{token}.lock"), os.O_RDWR | os.O_CREAT, 0o600)
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    (root / ".workbench" / "jobs" / f"JOB-{action}-{pid}.json").write_text(json.dumps({
+        "id": f"JOB-{action}-{pid}", "action": action, "projectId": pid, "status": "running",
+        "startedAt": datetime.now().isoformat(timespec="seconds"), "owner": {"token": token}}), encoding="utf-8")
+    return fd
+
+
+def test_stage_mapping_by_project_state(root: Path):
+    t = _task(root)
+    for pst, stage in (("created", 1), ("timing_ready", 1), ("planned", 2), ("implemented", 2), ("previewed", 2),
+                       ("checked", 3), ("rendered", 4), ("awaiting_review", 5)):
+        _project(root, pst)
+        out = tp.progress(root, tasks.get(root, t["id"]))
+        assert out["stage"] == stage, (pst, out)
+    _project(root, "revising")
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["stage"] == 2 and out["label"] == "按意见修改"
+    _project(root, "awaiting_review")
+    assert tp.progress(root, tasks.get(root, t["id"]))["waitingFor"] == "user"
+
+
+def test_task_status_wins(root: Path):
+    t = _task(root, claimed=False)
+    out = tp.progress(root, t)
+    assert out["stage"] == 0 and out["label"] == "等 Agent 开工" and out["waitingFor"] == "agent"
+    tasks.transition(root, t["id"], "in_progress", by="agent", projectId="P-X")
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["stage"] == 0  # 认领了但项目还没建
+    p = _project(root, "awaiting_review")
+    (p / "exports").mkdir()
+    tasks.transition(root, t["id"], "delivered", by="agent", deliveredVersion="v001", note="第一版")
+    assert tp.progress(root, tasks.get(root, t["id"]))["stage"] == 5
+    tasks.transition(root, t["id"], "rejected", by="user", note="节奏太慢")
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["stage"] == 0 and "退回" in out["label"]
+    tasks.transition(root, t["id"], "in_progress", by="agent")
+    tasks.transition(root, t["id"], "delivered", by="agent", deliveredVersion="v002", note="改了节奏")
+    tasks.transition(root, t["id"], "accepted", by="user")
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["stage"] == 6 and out["waitingFor"] is None
+
+
+def test_cancelled(root: Path):
+    t = _task(root, claimed=False)
+    tasks.transition(root, t["id"], "cancelled", by="user", note="不做了")
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["cancelled"] and out["waitingFor"] is None
+
+
+def test_running_render_with_frames(root: Path):
+    t = _task(root)
+    p = _project(root, "checked")
+    fd = _job(root, "render")
+    try:
+        (p / "checks" / "render-v001.log").write_text(
+            "--- stderr（实时） ---\n[export] 150/780 frames (60.0s)\n[export] 300/780 frames (124.0s)\n", encoding="utf-8")
+        out = tp.progress(root, tasks.get(root, t["id"]))
+        assert out["stage"] == 4 and out["job"]["label"] == "生成视频"
+        assert out["job"]["frames"] == {"done": 300, "total": 780}
+    finally:
+        os.close(fd)
+
+
+def test_old_render_log_not_used_and_no_frames_is_none(root: Path):
+    t = _task(root)
+    p = _project(root, "checked")
+    old = p / "checks" / "render-v001.log"
+    old.write_text("[export] 780/780 frames\n", encoding="utf-8")
+    past = time.time() - 3600
+    os.utime(old, (past, past))
+    fd = _job(root, "render")
+    try:
+        out = tp.progress(root, tasks.get(root, t["id"]))
+        assert out["stage"] == 4 and out["job"]["frames"] is None  # 上一次渲染的日志不算
+    finally:
+        os.close(fd)
+
+
+def test_dead_owner_and_test_projects_ignored(root: Path):
+    t = _task(root)
+    _project(root, "checked")
+    _job(root, "render", alive=False)  # 属主已退出：不算运行中
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["job"] is None and out["stage"] == 3
+    assert tp.running_jobs(root, "ZZ-PYTEST-OPS-1") == []
+
+
+def test_running_check_job(root: Path):
+    t = _task(root)
+    _project(root, "previewed")
+    fd = _job(root, "check")
+    try:
+        out = tp.progress(root, tasks.get(root, t["id"]))
+        assert out["stage"] == 3 and out["job"]["label"] == "自动检查" and out["job"]["frames"] is None
+    finally:
+        os.close(fd)
+
+
+def test_blocked_reason(root: Path):
+    t = _task(root)
+    _project(root, "blocked", [{"status": "planned", "at": "x"}, {"status": "blocked", "at": "y", "note": "缺口播音频"}])
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["blocked"] == {"reason": "缺口播音频"}
+    _project(root, "failed")
+    assert "问它" in tp.progress(root, tasks.get(root, t["id"]))["blocked"]["reason"]
+
+
+def test_note_and_timeline(root: Path):
+    t = _task(root)
+    out = tasks.note(root, t["id"], "  分镜写好了：6 幕，约 42 秒  ")
+    assert out["status"] == "in_progress" and out["history"][-1] == {**out["history"][-1], "kind": "note", "by": "agent",
+                                                                       "note": "分镜写好了：6 幕，约 42 秒"}
+    tl = tp.timeline(tasks.get(root, t["id"]))
+    assert [x["text"] for x in tl] == ["分镜写好了：6 幕，约 42 秒", "开工", "从对话里记下任务"]
+    for bad, code in (("", "NOTE_REQUIRED"), ("字" * 301, "NOTE_TOO_LONG")):
+        with pytest.raises(tasks.TaskError) as e:
+            tasks.note(root, t["id"], bad)
+        assert e.value.code == code
+    _project(root, "awaiting_review")
+    tasks.transition(root, t["id"], "delivered", by="agent", deliveredVersion="v002", note="修了结尾")
+    assert tp.timeline(tasks.get(root, t["id"]))[0]["text"] == "交付第 2 版，等你看：修了结尾"
+    tasks.transition(root, t["id"], "accepted", by="user")
+    with pytest.raises(tasks.TaskError) as e:
+        tasks.note(root, t["id"], "补一句")
+    assert e.value.code == "TASK_CLOSED"
+
+
+def test_timeline_legacy_history_without_kind():
+    task = {"source": "chat", "history": [
+        {"at": "1", "by": "agent", "to": "queued", "note": "对话建单"},
+        {"at": "2", "by": "agent", "from": "queued", "to": "in_progress", "note": "认领并新建项目 P-1"},
+        {"at": "3", "by": "agent", "from": "in_progress", "to": "delivered", "note": "第一版", "version": "v001"}]}
+    assert [x["text"] for x in tp.timeline(task)] == ["交付第 1 版，等你看：第一版", "开工", "从对话里记下任务"]
+
+
+def test_task_note_op_and_progress_in_list(root: Path):
+    t = _task(root)
+    _project(root, "planned")
+    ctx = reg.Ctx(root=root, caller="test")
+    out = reg.call("task.note", {"taskId": t["id"], "text": "画面做好了"}, ctx)
+    assert out["ok"], out
+    listed = reg.call("task.list", {}, ctx)["result"]["tasks"][0]
+    assert listed["progress"]["stage"] == 2 and listed["progress"]["timeline"][0]["text"] == "画面做好了"
+    assert reg.call("task.get", {"taskId": t["id"]}, ctx)["result"]["progress"]["stage"] == 2
+    scoped = reg.Ctx(root=root, caller="test", scope_project="P-X")
+    with pytest.raises(reg.OpError):
+        reg.call("task.note", {"taskId": t["id"], "text": "x"}, scoped)

@@ -263,6 +263,27 @@ def transition(root: Path, task_id: str, to: str, *, by: str, note: str = "", **
     return get(root, task_id)
 
 
+NOTE_MAX = 300
+
+
+def note(root: Path, task_id: str, text: str, *, by: str = "agent") -> dict[str, Any]:
+    """S15：给任务时间线追加一句进展（不改状态）。Agent 在分镜写好、画面做好、开始生成、遇到卡点时写给用户看。"""
+    if by not in ("user", "agent"):
+        raise TaskError("INVALID_PARAM", "by 须为 user/agent", 400)
+    text = (text or "").strip()
+    if not text:
+        raise TaskError("NOTE_REQUIRED", "进展不能为空", 400)
+    if len(text) > NOTE_MAX:
+        raise TaskError("NOTE_TOO_LONG", f"进展最多 {NOTE_MAX} 字（现在 {len(text)} 字）", 400)
+    with _lock(root):
+        task = _read(root, task_id)
+        if task.get("status") in ("accepted", "cancelled"):
+            raise TaskError("TASK_CLOSED", f"任务已{'验收' if task['status'] == 'accepted' else '取消'}，不能再写进展", 409)
+        task.setdefault("history", []).append({"at": _now(), "by": by, "kind": "note", "note": text})
+        _write(root, task)
+    return get(root, task_id)
+
+
 def _project_id_for(task_id: str) -> str:
     return f"P-{task_id}"
 

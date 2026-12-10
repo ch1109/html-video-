@@ -2835,6 +2835,9 @@ def list_tasks_api(root: Path, status: str | None = None) -> dict[str, Any]:
 
 def _task_view(root: Path, task: dict[str, Any]) -> dict[str, Any]:
     """S14-T4.1：任务卡要的项目现状——封面、当前版本、时长、占位配音、流水线走到哪一步。只读。"""
+    from tools import task_progress  # S15：七步进度、正在跑的后台任务与时间线
+
+    task = {**task, "progress": task_progress.progress(root, task)}
     pid = task.get("projectId")
     proj_dir = root / "projects" / str(pid or "")
     if not pid or not (proj_dir / "project.json").is_file():
@@ -2859,9 +2862,21 @@ def _task_view(root: Path, task: dict[str, Any]) -> dict[str, Any]:
     return {**task, "projectView": view}
 
 
+_DURATION_CACHE: dict[tuple[str, float, int], float | None] = {}
+
+
 def _probe_duration(path: Path) -> float | None:
+    """成片时长；按 (路径, mtime, 大小) 缓存——任务进度页每 5 秒刷新，不能每次都起 ffprobe。"""
     if not path.is_file():
         return None
+    st = path.stat()
+    key = (str(path), st.st_mtime, st.st_size)
+    if key not in _DURATION_CACHE:
+        _DURATION_CACHE[key] = _probe_duration_raw(path)
+    return _DURATION_CACHE[key]
+
+
+def _probe_duration_raw(path: Path) -> float | None:
     try:
         out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                              capture_output=True, text=True, timeout=15, check=False).stdout.strip()
@@ -2871,7 +2886,7 @@ def _probe_duration(path: Path) -> float | None:
 
 
 def get_task_api(root: Path, task_id: str) -> dict[str, Any]:
-    return _task_call(tasks_tool.get, root, task_id)
+    return _task_view(root, _task_call(tasks_tool.get, root, task_id))
 
 
 def create_task_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
@@ -2885,6 +2900,12 @@ def upload_task_material_api(root: Path, task_id: str, *, filename: str, data: b
         raise WorkbenchError("FILE_TOO_LARGE", "文件超过上传上限", 413)
     path = _task_call(tasks_tool.save_upload, root, task_id, filename, data)
     return {"path": path, "task": _task_call(tasks_tool.get, root, task_id)}
+
+
+def note_task_api(root: Path, task_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """S15：从工作台给任务写一句备注（记为用户）。Agent 走操作 task.note（记为 Agent）。"""
+    body = payload if isinstance(payload, dict) else {}
+    return _task_view(root, _task_call(tasks_tool.note, root, task_id, str(body.get("text") or ""), by="user"))
 
 
 def review_task_api(root: Path, task_id: str, payload: dict[str, Any]) -> dict[str, Any]:

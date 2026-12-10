@@ -397,6 +397,10 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if m and method == "GET":
             self._send_json(200, api.get_task_api(self.root, m.group(1)))
             return
+        m = re.fullmatch(r"/api/tasks/([^/]+)/notes", path)
+        if m and method == "POST":
+            self._send_json(201, api.note_task_api(self.root, m.group(1), self._read_json_body()))
+            return
         m = re.fullmatch(r"/api/tasks/([^/]+)/review", path)
         if m and method == "POST":
             self._send_json(200, api.review_task_api(self.root, m.group(1), self._read_json_body()))

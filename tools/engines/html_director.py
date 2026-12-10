@@ -212,9 +212,14 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
         *fmt_args,
         *audio_args,
     ]
-    cp = subprocess.run(cmd, cwd=ROOT, env=privacy_env(), capture_output=True, text=True, timeout=1800)
+    # S15：stderr（逐帧进度「[export] n/m frames」）边渲染边写进日志，工作台「任务进度」据此显示百分比
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("w", encoding="utf-8") as lf:
+        lf.write("--- stderr（实时） ---\n")
+        lf.flush()
+        cp = subprocess.run(cmd, cwd=ROOT, env=privacy_env(), stdout=subprocess.PIPE, stderr=lf, text=True, timeout=1800)
+        lf.write("\n--- stdout ---\n" + (cp.stdout or ""))
     wall = round(time.monotonic() - t0, 2)
-    log.write_text((cp.stdout or "") + "\n--- stderr ---\n" + (cp.stderr or ""), encoding="utf-8")
     if cp.returncode != 0 or not (p / out_rel).exists():
         res.add_issue("RENDER_FAILED", f"html-director 渲染失败（退出码 {cp.returncode}），见日志", location=str(log), retryable=True)
         return None
