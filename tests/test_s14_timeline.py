@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""S14-M1：元数据推断统一、只读保护、项目时间线与版本绑定。全部在 tmp_path 沙箱里跑。"""
+from __future__ import annotations
+
+import json
+import os
+import time
+from pathlib import Path
+
+import pytest
+
+from tools import first_cut, project_meta, project_timeline, workbench_api as api
+from tools._fingerprint import director_fingerprint, director_fingerprint_matches, director_fingerprint_pre_s14
+
+
+def _legacy_director(root: Path) -> Path:
+    """无 project.json 的老导演项目（CRS 形态）：根目录 script.txt + timing.json acts。"""
+    p = root / "projects" / "PROJECT-OLD-DIR"
+    (p / "exports").mkdir(parents=True)
+    (p / "output_video.html").write_text("<title>老导演片</title>", encoding="utf-8")
+    (p / "script.txt").write_text("第一句旁白。第二句旁白。\n", encoding="utf-8")
+    (p / "timing.json").write_text(json.dumps({"fps": 30, "totalSec": 10, "acts": [
+        {"id": "ACT1", "startSec": 0, "endSec": 4}, {"id": "ACT2", "startSec": 4, "endSec": 10}]}), encoding="utf-8")
+    (p / "exports" / "old-v003.mp4").write_bytes(b"x" * 64)
+    return p
+
+
+def _tokens(text: str, start: float, step: float, fps: int = 30) -> list[dict]:
+    out, t = [], start
+    for ch in text:
+        if ch in "，。":
+            out[-1]["punct"] = ch
+            continue
+        out.append({"text": ch, "punct": "", "start": round(t, 3), "end": round(t + step, 3),
+                    "startFrame": int(t * fps), "endFrameExclusive": int((t + step) * fps) + 1})
+        t += step
+    return out
+
+
+def _director_project(root: Path) -> Path:
+    p = root / "projects" / "P-NEW-DIR"
+    (p / "plan").mkdir(parents=True)
+    (p / "exports").mkdir()
+    (p / "output_video.html").write_text("<title>新导演片</title><script>/*v1*/</script>", encoding="utf-8")
+    (p / "STYLE_PACK.md").write_text("STYLE-002@1.0.0", encoding="utf-8")
+    sb = {"fps": 30, "timingDriver": "speech", "scenes": [
+        {"sceneId": "SC01", "title": "开场", "shots": [{"shotId": "S001", "startFrame": 0, "endFrameExclusive": 60}]},
+        {"sceneId": "SC02", "title": "对比", "shots": [{"shotId": "S002", "startFrame": 60, "endFrameExclusive": 150,
+                                                       "cues": [{"name": "right-in", "frame": 90}]}]}]}
+    (p / "plan" / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False), encoding="utf-8")
+    ts = {"tokens": _tokens("同一笔钱，三天付出。卡了一个月。", 0.5, 0.3)}
+    (p / "plan" / "audio-timestamps.json").write_text(json.dumps(ts, ensure_ascii=False), encoding="utf-8")
+    (p / "exports" / "v001.mp4").write_bytes(b"y" * 64)
+    cfg = {"projectId": "P-NEW-DIR", "title": "新导演片", "engine": "html-director", "timingDriver": "speech",
+           "status": "awaiting_review", "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "required"},
+           "exports": [{"version": "v001", "path": "exports/v001.mp4", "compositionFingerprint": director_fingerprint(p)}]}
+    (p / "project.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+@pytest.fixture()
+def root(tmp_path: Path) -> Path:
+    r = tmp_path / "ws"
+    (r / "projects").mkdir(parents=True)
+    return r
+
+
+def test_legacy_director_inferred_once(root: Path):
+    p = _legacy_director(root)
+    detail_cfg = project_meta.load_cfg(p)
+    pipe = first_cut.get_project_pipeline_status(root, "PROJECT-OLD-DIR")
+    assert detail_cfg["timingDriver"] == pipe["timingDriver"] == "speech"
+    steps = {s["key"]: s for s in pipe["steps"]}
+    assert steps["script"]["state"] == "done"          # 根目录 script.txt 也算
+    assert steps["render"]["state"] == "done"          # 扫描到 exports/*.mp4
+
+
+def test_readonly_guards(root: Path):
+    p = _legacy_director(root)
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.save_storyboard(root, "PROJECT-OLD-DIR", {"fps": 30, "scenes": []})
+    assert ei.value.status == 409 and ei.value.code == "PROJECT_READONLY"
+    assert not (p / "plan" / "storyboard.json").exists()
+    with pytest.raises(api.WorkbenchError) as ei:
+        api.draft_storyboard_api(root, "PROJECT-OLD-DIR", {})
+    assert ei.value.code == "PROJECT_READONLY"
+    # 归档的正式项目也只读
+    q = _director_project(root)
+    cfg = json.loads((q / "project.json").read_text(encoding="utf-8"))
+    cfg["archived"] = True
+    (q / "project.json").write_text(json.dumps(cfg), encoding="utf-8")
+    assert "归档" in (project_meta.readonly_reason(q) or "")
+
+
+def test_timeline_from_acts_for_legacy(root: Path):
+    _legacy_director(root)
+    tl = project_timeline.build(root, "PROJECT-OLD-DIR")
+    assert tl["shotSource"] == "timing-acts"
+    assert [s["sceneId"] for s in tl["shots"]] == ["ACT1", "ACT2"]
+    assert tl["binding"]["state"] == "no-record"
+    assert tl["readonly"]
+
+
+def test_timeline_sentences_and_binding(root: Path):
+    p = _director_project(root)
+    tl = project_timeline.build(root, "P-NEW-DIR")
+    assert tl["shotSource"] == "storyboard" and tl["sentenceSource"] == "audio-timestamps"
+    assert [s["text"] for s in tl["sentences"]] == ["同一笔钱", "三天付出", "卡了一个月"]
+    assert tl["sentences"][0]["sceneId"] == "SC01" and tl["sentences"][2]["sceneId"] == "SC02"
+    assert tl["binding"] == {"version": "v001", "state": "in-sync", "detail": "正在编辑 v001 对应的工程"}
+    assert tl["shots"][1]["cues"][0]["name"] == "right-in"
+    # 改分镜 → 已改动
+    sb_path = p / "plan" / "storyboard.json"
+    sb = json.loads(sb_path.read_text(encoding="utf-8"))
+    sb["scenes"][1]["shots"][0]["cues"][0]["frame"] = 99
+    sb_path.write_text(json.dumps(sb), encoding="utf-8")
+    assert project_timeline.build(root, "P-NEW-DIR")["binding"]["state"] == "edited-since"
+    with pytest.raises(project_timeline.TimelineError):
+        project_timeline.build(root, "P-NEW-DIR", "v009")
+
+
+def test_pre_s14_fingerprint_still_matches_but_storyboard_edit_detected(root: Path):
+    p = _director_project(root)
+    old_fp = director_fingerprint_pre_s14(p)
+    assert old_fp != director_fingerprint(p)
+    assert director_fingerprint_matches(p, old_fp)
+    cfg = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    cfg["exports"][0]["compositionFingerprint"] = old_fp
+    (p / "project.json").write_text(json.dumps(cfg), encoding="utf-8")
+    assert project_timeline.build(root, "P-NEW-DIR")["binding"]["state"] == "in-sync"
+    later = time.time() + 5
+    os.utime(p / "plan" / "storyboard.json", (later, later))
+    assert project_timeline.build(root, "P-NEW-DIR")["binding"]["state"] == "edited-since"

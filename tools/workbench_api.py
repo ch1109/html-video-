@@ -34,6 +34,7 @@ from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 from tools import tasks as tasks_tool  # noqa: E402
 from tools import tts_local, voice_prepare  # noqa: E402
+from tools import project_meta, project_timeline  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -214,54 +215,8 @@ def _rel_posix(root: Path, p: Path) -> str:
 
 
 def _infer_director_meta(proj_dir: Path) -> dict[str, Any]:
-    """为未建 project.json 的导演手工项目（如 M1/M2/M3/CRS）推断一致的项目元数据。"""
-    timing = _read_json_safe(proj_dir / "timing.json") or {}
-    fps = int(timing.get("fps") or 30)
-    frames = int(timing.get("totalFrames") or 0)
-    width, height = 1080, 1920
-    title = proj_dir.name
-
-    html_file = proj_dir / "output_video.html"
-    if html_file.is_file():
-        head = html_file.read_text(encoding="utf-8", errors="ignore")[:5000]
-        m_title = re.search(r"<title>([^<]+)</title>", head)
-        if m_title:
-            title = m_title.group(1).strip()
-        if "1920" in head and ("1080px" in head or "1920px" in head or "16:9" in proj_dir.name.upper()):
-            if "1920" in proj_dir.name or "16X9" in proj_dir.name.upper() or re.search(r"--w\s*:\s*1920|width\s*:\s*1920px", head):
-                width, height = 1920, 1080
-    if "16X9" in proj_dir.name.upper():
-        width, height = 1920, 1080
-
-    style_pack = proj_dir / "STYLE_PACK.md"
-    style_ref = None
-    if style_pack.is_file():
-        sp_text = style_pack.read_text(encoding="utf-8", errors="ignore")[:1500]
-        m_style = re.search(r"STYLE-\d+@[0-9.]+", sp_text)
-        if m_style:
-            style_ref = m_style.group(0)
-
-    return {
-        "projectId": proj_dir.name,
-        "title": title,
-        "status": "awaiting_review" if list((proj_dir / "exports").glob("*.mp4")) else "created",
-        "createdAt": datetime.fromtimestamp(proj_dir.stat().st_mtime).strftime("%Y-%m-%d"),
-        "engine": "html-director",
-        "timingDriver": "speech" if (proj_dir / "script.txt").is_file() else "visual",
-        "directMode": False,
-        "styleRef": style_ref,
-        "delivery": {
-            "width": width,
-            "height": height,
-            "fps": fps,
-            "audio": "required",
-            "format": "mp4",
-            **({"frames": frames} if frames else {}),
-        },
-        "inferred": True,
-        # S13-T1：工作台元数据（归档、标签、备注、标题）来自旁挂文件，覆盖推断值
-        **workbench_ledger.read_sidecar_meta(proj_dir),
-    }
+    """为未建 project.json 的导演手工项目推断元数据；口径统一在 tools/project_meta.py（S14-T1.1）。"""
+    return project_meta.infer_director_meta(proj_dir)
 
 
 def _export_variants(root: Path, proj_dir: Path, exp: dict[str, Any]) -> list[dict[str, Any]]:
@@ -787,11 +742,19 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     return get_project_detail(root, pid)
 
 
+def _ensure_writable(proj_dir: Path) -> None:
+    """S14-T1.2：归档项目与无 project.json 的导演手工项目，工作台一律只读。"""
+    reason = project_meta.readonly_reason(proj_dir)
+    if reason:
+        raise WorkbenchError("PROJECT_READONLY", reason, 409)
+
+
 def save_script(root: Path, project_id: str, text: str) -> dict[str, Any]:
     pid = validate_ident(project_id, "projectId")
     proj_dir = safe_resolve(root, f"projects/{pid}")
     if not proj_dir.is_dir():
         raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    _ensure_writable(proj_dir)
     if not isinstance(text, str):
         raise WorkbenchError("INVALID_SCRIPT", "script 必须为字符串", 400)
 
@@ -902,6 +865,7 @@ def save_storyboard(root: Path, project_id: str, storyboard: Any) -> dict[str, A
     proj_dir = safe_resolve(root, f"projects/{pid}")
     if not proj_dir.is_dir():
         raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    _ensure_writable(proj_dir)
 
     errors = validate_storyboard_payload(root, storyboard)
     if errors:
@@ -2060,6 +2024,7 @@ class JobManager:
         shot_id_raw = str(params.get("shotId") or "").strip()
         scene_id = validate_ident(scene_id_raw, "sceneId") if scene_id_raw else ""
         shot_id = validate_ident(shot_id_raw, "shotId") if shot_id_raw else ""
+        _ensure_writable(proj_dir)  # S14-T1.2：草稿图会写进项目 previews/，只读项目不写
         target_scene = None
         target_shot = None
         for sc in sb.get("scenes") or []:
@@ -2423,6 +2388,18 @@ def acquire_search_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     return res.to_dict()
 
 
+def get_project_timeline(root: Path, project_id: str, version: str | None = None) -> dict[str, Any]:
+    """S14-T1.3：版本、镜头、旁白短句、批注的统一只读视图（tools/project_timeline.py）。"""
+    pid = validate_ident(project_id, "projectId")
+    safe_resolve(root, f"projects/{pid}")
+    if version is not None and not re.fullmatch(r"v\d{3,}", version):
+        raise WorkbenchError("INVALID_PARAM", "version 须形如 v002", 400)
+    try:
+        return project_timeline.build(root, pid, version)
+    except project_timeline.TimelineError as exc:
+        raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
 def get_project_pipeline(root: Path, project_id: str) -> dict[str, Any]:
     pid = validate_ident(project_id, "projectId")
     safe_resolve(root, f"projects/{pid}")
@@ -2434,7 +2411,7 @@ def get_project_pipeline(root: Path, project_id: str) -> dict[str, Any]:
 
 def draft_storyboard_api(root: Path, project_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
     pid = validate_ident(project_id, "projectId")
-    safe_resolve(root, f"projects/{pid}")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
     body = {} if payload is None else payload
     if not isinstance(body, dict):
         raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
@@ -2457,6 +2434,8 @@ def draft_storyboard_api(root: Path, project_id: str, payload: dict[str, Any] | 
         if not isinstance(raw_prefer, list) or not all(isinstance(x, str) and x.strip() for x in raw_prefer):
             raise WorkbenchError("INVALID_PARAM", "preferRecipes 必须为非空字符串数组", 400)
         prefer_recipes = [x.strip() for x in raw_prefer]
+    if raw_write:
+        _ensure_writable(proj_dir)
 
     try:
         return first_cut.draft_storyboard_from_script(

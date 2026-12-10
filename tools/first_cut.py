@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 
 from tools import _recipe, align_audio, compile_tokens, promote, project_state as ps, tts_local, tts_preview, voice_prepare  # noqa: E402
 from tools import brief as brief_tool  # noqa: E402
+from tools import project_meta  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, director_fingerprint_matches  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
@@ -122,18 +123,10 @@ def _resolve_project_dir(root: Path, project_id: str) -> tuple[Path, str, Path]:
 
 
 def _load_project_cfg(proj_dir: Path, pid: str) -> dict[str, Any]:
-    pj = _read_json_safe(proj_dir / "project.json")
-    if isinstance(pj, dict):
-        return pj
-    if (proj_dir / "output_video.html").is_file():
-        return {
-            "projectId": pid,
-            "title": pid,
-            "status": "created",
-            "engine": "html-director",
-            "timingDriver": "silent",
-            "delivery": {"width": 1080, "height": 1920, "fps": 30, "audio": "none"},
-        }
+    """project.json；导演手工项目按 tools/project_meta.py 的统一口径推断（S14-T1.1，不再硬写 silent）。"""
+    cfg = project_meta.load_cfg(proj_dir)
+    if cfg:
+        return cfg
     return {
         "projectId": pid,
         "title": pid,
@@ -145,12 +138,7 @@ def _load_project_cfg(proj_dir: Path, pid: str) -> dict[str, Any]:
 
 
 def _find_script_file(proj_dir: Path) -> tuple[Path | None, str]:
-    for cand in (proj_dir / "inputs" / "script.txt", proj_dir / "inputs" / "script.md"):
-        if cand.is_file():
-            txt = cand.read_text(encoding="utf-8", errors="replace").strip()
-            if txt:
-                return cand, txt
-    return None, ""
+    return project_meta.find_script(proj_dir)
 
 
 def _resolve_audio_track(proj_dir: Path, cfg: dict[str, Any]) -> tuple[Path | None, str | None]:
@@ -354,7 +342,7 @@ def get_project_pipeline_status(root: Path | str, project_id: str) -> dict[str, 
             check_detail = "尚未执行质量检查"
 
     # 7. render
-    exports = cfg.get("exports") or []
+    exports = cfg.get("exports") or (project_meta.scanned_exports(proj_dir) if cfg.get("inferred") else [])
     latest_export = exports[-1] if exports else None
     export_rel = latest_export.get("path") or latest_export.get("file") if isinstance(latest_export, dict) else None
     if export_rel and (proj_dir / export_rel).is_file():
