@@ -1,0 +1,20 @@
+{
+  "tool": "studio.preview",
+  "status": "pass",
+  "runId": "RUN-20261210-104738-679c",
+  "artifacts": [],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "snapshotTimes": [
+      2.35,
+      6.7,
+      10.68,
+      14.83,
+      19.25,
+      23.75
+    ],
+    "durationMs": 2820
+  },
+  "nextAction": "执行 studio.py check"
+}

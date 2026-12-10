@@ -1,7 +1,7 @@
 {
   "projectId": "P-TASK-20261208-01-S14DEMO",
   "title": "跨境付汇证据链 · S14 精修演示（克隆）",
-  "status": "planned",
+  "status": "awaiting_review",
   "createdAt": "2026-12-10T10:35:53",
   "engine": "html-director",
   "audio": {
@@ -30,10 +30,49 @@
     "maxExternalSpend": 0.0,
     "maxRetryPerTransientFailure": 1
   },
-  "exports": [],
+  "exports": [
+    {
+      "version": "v001",
+      "path": "exports/v001.mp4",
+      "sha256": "5644455944bb6f0a8277eebe8af2662e4ed04bb62e792bc3427ae4e6f73c131c",
+      "compositionFingerprint": "sha256:abad88db730b100e9504510a79b6635685029e375d50008ae7b8aac3c25295d1",
+      "renderedAt": "2026-12-10T10:53:07",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v001.mp4 --width 1080 --height 1920 --fps 30 --duration 26.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 325.26,
+        "log": "checks/render-v001.log"
+      },
+      "changes": "S14 演示基线：SC05 迁移为可调块后的首版（画面与原项目 v002 一致）",
+      "reviewStatus": "candidate-unreviewed"
+    }
+  ],
   "styleRef": "STYLE-002@1.0.0",
   "tokensPath": "styles/STYLE-002/versions/1.0.0/tokens.json",
   "notes": "S11-T3 第一条真实任务（Claude 自拟脚本，非用户下发）。v002 已交付待用户验收；占位配音，正式发布前需换真人配音并重新对齐。过程与卡点见 specs/S11-agent-workbench/evidence/t3-first-task.md",
   "updatedAt": "2026-12-10T10:35:53",
-  "clonedFrom": "P-TASK-20261208-01"
+  "clonedFrom": "P-TASK-20261208-01",
+  "statusHistory": [
+    {
+      "status": "previewed",
+      "at": "2026-12-10T10:47:41",
+      "runId": "RUN-20261210-104741-c994"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-10T10:47:41",
+      "runId": "RUN-20261210-104741-ae34"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-10T10:53:07",
+      "runId": "RUN-20261210-105307-b79b"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-10T10:53:14",
+      "runId": "RUN-20261210-105314-1940"
+    }
+  ]
 }

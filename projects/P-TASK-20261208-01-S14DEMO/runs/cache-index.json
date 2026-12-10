@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "steps": {
+    "check": {
+      "inputHash": "sha256:abad88db730b100e9504510a79b6635685029e375d50008ae7b8aac3c25295d1",
+      "outputs": [
+        {
+          "path": "checks/director-check.json",
+          "sha256": "e40328a0f32b94605ba28178f23b50dc21040171536b6fa20777b07a8df7192f"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T10:47:41"
+    },
+    "output_check": {
+      "inputHash": "5644455944bb6f0a8277eebe8af2662e4ed04bb62e792bc3427ae4e6f73c131c",
+      "outputs": [
+        {
+          "path": "checks/output.json",
+          "sha256": "56d0e4c064483f8a3454fb27aac9a816456c9fb5676d70cbabdda9be7e3e7751"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T10:53:10"
+    }
+  }
+}
