@@ -67,6 +67,12 @@ export function styleName(ref, styles = []) {
   return hit?.displayName || "自定风格";
 }
 
+/** 幕编号 SC02 → 「第 2 幕」；认不出的原样返回。 */
+export function sceneName(id) {
+  const m = /^SC0*(\d+)$/i.exec(String(id || ""));
+  return m ? `第 ${m[1]} 幕` : String(id || "");
+}
+
 export const STAGES = ["记下任务", "写分镜", "做画面", "自动检查", "生成视频", "等你看", "验收"];
 
 const PROJECT_STATE = {

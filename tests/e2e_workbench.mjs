@@ -454,7 +454,7 @@ async function run() {
     await page.waitForFunction(() => document.body.innerText.includes("STYLE-E2E-CAND@1.0.0"));
     const promotedText = await page.evaluate(() => document.body.innerText);
     assert.ok(promotedText.includes("STYLE-E2E-CAND@1.0.0"), "晋升后列表应展示 STYLE-E2E-CAND@1.0.0");
-    assert.ok(promotedText.includes("L5 已批准 · 只读锁定"), "晋升版本应展示 L5 只读锁定状态");
+    assert.ok(promotedText.includes("正式版 · 已锁定"), "晋升版本应展示正式版锁定状态（S15 大白话）");
 
     // 6. W2 从脚本到首版闭环：新建 PROJECT-E2E-W2 → 智能拆幕配参 → 首版向导 stopAfter="check"
     const screenshotDir = process.env.E2E_SCREENSHOT_DIR ? path.resolve(process.env.E2E_SCREENSHOT_DIR) : "";
@@ -656,7 +656,7 @@ async function run() {
     const j9Before = fs.readFileSync(j9Html, "utf-8");
     await page.goto(`${url}/#storyboard/PROJECT-E2E-J9`, { waitUntil: "networkidle0" });
     await page.waitForSelector('#sd-script-list [data-shot="1"]', { timeout: 20000 });
-    await page.waitForFunction(() => (document.querySelector("#sd-bind")?.innerText || "").includes("正在编辑 v001"));
+    await page.waitForFunction(() => (document.querySelector("#sd-bind")?.innerText || "").includes("正在编辑 第 1 版"));
     await page.click('#sd-script-list [data-shot="1"]');
     await page.waitForSelector('[data-cue-nudge="num_in"][data-d="0.1"]:not([disabled])');
     await page.click('[data-cue-nudge="num_in"][data-d="0.1"]');

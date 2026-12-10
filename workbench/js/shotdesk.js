@@ -3,6 +3,7 @@
  * 围绕同一句话、同一个镜头、同一个版本工作：点一句跳到镜头，拖动时间点或改字后立刻带声音回放，
  * 保存写回工程（只改导演可调块），出新版本后直接与旧版并排对照。其他改动写成批注交给 Agent。
  */
+import { sceneName, ver } from "./words.js";
 import { api, escapeHtml, fmtTimecode } from "./api.js";
 import { createStage, loadPeaks } from "./stage.js";
 
@@ -94,11 +95,11 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     $("#sd-bind").className = `sd-bind ${b.cls}`;
     $("#sd-bind").innerHTML = `
       <span class="sd-bind-dot" aria-hidden="true"></span>
-      <span>${escapeHtml(b.text)}</span>
+      <span>${escapeHtml(String(b.text || "").replace(/\bv0*(\d+)\b/g, (_, n) => `第 ${n} 版`))}</span>
       ${readonly ? `<span class="sd-bind-ro">${escapeHtml(readonly)}</span>` : ""}
       <span class="sd-bind-actions">
         ${canRender ? `<button type="button" class="btn btn-xs btn-primary" id="sd-render" ${renderingJob ? "disabled" : ""}>${renderingJob ? "正在出新版本…" : "出新版本（约 5 分钟）"}</button>` : ""}
-        ${prev && tl.binding?.state === "in-sync" ? `<button type="button" class="btn btn-xs" id="sd-compare">并排对照 ${escapeHtml(prev.version)} ↔ ${escapeHtml(latest.version)}</button>` : ""}
+        ${prev && tl.binding?.state === "in-sync" ? `<button type="button" class="btn btn-xs" id="sd-compare">并排对照${escapeHtml(ver(prev.version))}和${escapeHtml(ver(latest.version))}</button>` : ""}
         <button type="button" class="btn btn-xs btn-ghost" id="sd-goto-review">在审片中看此镜</button>
       </span>`;
     $("#sd-render")?.addEventListener("click", startRender);
@@ -153,7 +154,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
       return `
         <div class="sd-shot ${i === selShot ? "is-active" : ""}" data-shot="${i}">
           <button type="button" class="sd-shot-head" data-shot-go="${i}" aria-pressed="${i === selShot}">
-            <span class="mono sd-shot-id">${escapeHtml(sh.sceneId)}</span>
+            <span class="sd-shot-id" title="${escapeHtml(sh.sceneId)}">${escapeHtml(sceneName(sh.sceneId))}</span>
             <span class="sd-shot-title">${escapeHtml(sh.title || "")}</span>
             <span class="mono sd-shot-range">${sh.startSec.toFixed(1)}–${sh.endSec.toFixed(1)}s</span>
           </button>
@@ -249,7 +250,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     const sents = tl.sentences.filter((s) => s.sceneId === sh.sceneId && s.shotId === sh.shotId);
     box.innerHTML = `
       <div class="sd-col-head">
-        <h3 class="section-title"><span class="mono">${escapeHtml(sh.sceneId)}</span> ${escapeHtml(sh.title || "")}</h3>
+        <h3 class="section-title"><span title="${escapeHtml(sh.sceneId)}">${escapeHtml(sceneName(sh.sceneId))}</span> ${escapeHtml(sh.title || "")}</h3>
         <span class="sd-sub mono">${fmtSec(sh.startSec)}–${fmtSec(sh.endSec)} · ${(sh.endSec - sh.startSec).toFixed(1)}s</span>
       </div>
       ${sents.length ? `<p class="sd-quote">${sents.map((s) => escapeHtml(s.text)).join("，")}</p>` : ""}
@@ -401,7 +402,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
         <div class="sd-tl-row sd-tl-shots">${tl.shots.map((s, i) => `
           <button type="button" class="sd-tl-shot ${i === selShot ? "is-active" : ""}" data-tl-shot="${i}"
             style="left:${(s.startSec / duration) * 100}%;width:${((s.endSec - s.startSec) / duration) * 100}%"
-            title="${escapeHtml(s.sceneId)} ${escapeHtml(s.title || "")}">${escapeHtml(s.sceneId)}</button>`).join("")}</div>
+            title="${escapeHtml(s.sceneId)} ${escapeHtml(s.title || "")}">${escapeHtml(sceneName(s.sceneId))}</button>`).join("")}</div>
         <div class="sd-tl-row sd-tl-wave"><canvas id="sd-wave" aria-hidden="true"></canvas>
           ${sh ? `<div class="sd-tl-region" style="left:${(Math.max(0, sh.startSec - CONTEXT_SEC) / duration) * 100}%;width:${((Math.min(duration, sh.endSec + CONTEXT_SEC) - Math.max(0, sh.startSec - CONTEXT_SEC)) / duration) * 100}%"></div>` : ""}
         </div>
@@ -517,7 +518,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     if (tl.exports.length > prevCount) {
       const a = tl.exports[tl.exports.length - 2];
       const b = tl.exports[tl.exports.length - 1];
-      ctx.toast(`新版本 ${b.version} 已出，可以并排对照 ${a.version} ↔ ${b.version}`);
+      ctx.toast(`${ver(b.version)}已出，可以和${ver(a.version)}并排对照`);
       stage.reload();
     }
     return true;

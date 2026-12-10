@@ -774,7 +774,7 @@ export async function openNewProjectModal(ctx) {
           <label class="field-label">绑定风格规范</label>
           <select class="select" name="styleRef">
             <option value="">不预设（自动生成本地可编辑风格）</option>
-            ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.ref)} (${s.locked ? "L5 已批准" : "候选"})</option>`).join("")}
+            ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "候选"}）</option>`).join("")}
           </select>
         </div>
         <div class="field">

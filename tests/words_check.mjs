@@ -1,0 +1,33 @@
+// S15-T1.1：用语表单测（node 直接跑，由 tests/test_words_js.py 纳入 pytest）
+import assert from "node:assert/strict";
+import {
+  CODE_RE, aspectName, blockerSentence, clock, fbState, jobName, projectState, qcSentence, sceneName, taskState, ver, verNum,
+} from "../workbench/js/words.js";
+
+assert.equal(ver("v002"), "第 2 版");
+assert.equal(verNum("v010"), 10);
+assert.equal(sceneName("SC02"), "第 2 幕");
+assert.equal(sceneName("开场"), "开场");
+assert.equal(aspectName(1080, 1920), "竖屏 9:16");
+assert.equal(aspectName(1920, 1080), "横屏 16:9");
+assert.equal(clock(65.3), "1:05.3");
+assert.deepEqual(projectState({ status: "awaiting_review" }), ["做好了，等你看", "review"]);
+assert.equal(projectState({ status: "awaiting_review", fixedFeedbackCount: 2 })[1], "confirm");
+assert.equal(projectState({ status: "awaiting_review", sentFeedbackCount: 1 })[1], "making");
+assert.equal(taskState({ status: "delivered", progress: { waitingFor: "agent" } })[0], "Agent 按意见修改中");
+assert.equal(taskState({ status: "delivered", progress: { waitingFor: "user" } })[1], "review");
+assert.equal(fbState({ draft: true, status: "open" })[0], "还没交给 Agent");
+assert.equal(fbState({ status: "fixed" })[1], "confirm");
+assert.equal(jobName("render"), "生成视频");
+assert.equal(blockerSentence({ code: "OUTPUT_CHECK_MISSING", text: "…（checks/output.json）…" }), "最新一版还没做自动检查");
+assert.equal(blockerSentence({ code: "SOMETHING_NEW" }), "有一项检查没通过");
+assert.match(qcSentence({ name: "edge-silence", raw: { headSec: 0.2, tailSec: 2.5 } })[0], /结尾有 2.5 秒没有声音/);
+assert.ok(!/按 ?C/.test(qcSentence({ name: "first-frame", hint: "建议在播放器里按 C 设置封面" })[1]));
+// 术语扫描：代号、命令、路径要能抓到；大白话不误报
+for (const bad of ["STYLE-002", "SC03", "v002", "AT-30", "L5", "render", "checks/output.json", "html-director", "@1.0.0"]) {
+  assert.ok(CODE_RE.test(bad), `应识别为术语：${bad}`);
+}
+for (const ok of ["第 2 版做好了，等你看", "竖屏 9:16 · 26 秒", "把 1 条意见交给 Agent 改", "生成视频"]) {
+  assert.ok(!CODE_RE.test(ok), `不应误报：${ok}`);
+}
+console.log("words.js ok");

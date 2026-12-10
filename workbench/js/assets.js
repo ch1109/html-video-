@@ -185,7 +185,7 @@ export async function renderAssetsView(container, ctx) {
         });
         styles = res.styles || (await api.listStyles()).styles || styles;
         ctx.closeModal();
-        ctx.toast(`风格 ${styleItem.id}@${String(fd.get("toVersion") || "").trim()} 已晋升为 L5 正式版并锁定`);
+        ctx.toast(`风格 ${styleItem.id}@${String(fd.get("toVersion") || "").trim()} 已升为正式版并锁定`);
         draw();
       } catch (err) {
         if (btn) btn.disabled = false;
@@ -202,7 +202,7 @@ export async function renderAssetsView(container, ctx) {
           <label class="field-label">选择目标风格进行变量兼容检查 (AT-11)</label>
           <div style="display:flex;gap:8px">
             <select class="select mono" id="cmp-style-sel">
-              ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.ref)} (${s.locked ? "L5 已批准" : "候选"})</option>`).join("")}
+              ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "候选"}）</option>`).join("")}
             </select>
             <button type="button" class="btn btn-primary btn-sm" id="cmp-run-btn">执行校验</button>
           </div>
@@ -251,11 +251,11 @@ export async function renderAssetsView(container, ctx) {
             </select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="mix-run-btn">评估多参考混合冲突 (AT-30)</button>
+        <button type="button" class="btn btn-primary btn-sm" id="mix-run-btn" title="AT-30">检查多个参考能不能混用</button>
         <div id="mix-result-box" class="panel panel-tight" style="background:#F7F6F3;font-size:12px">选择主风格与借用维度后点击评估。</div>
       </div>
     `;
-    ctx.openModal("多参考混合规则检查 (AT-30)", html);
+    ctx.openModal("检查多个参考能不能混用", html);
     document.getElementById("mix-run-btn").addEventListener("click", async () => {
       const box = document.getElementById("mix-result-box");
       try {
@@ -289,9 +289,9 @@ export async function renderAssetsView(container, ctx) {
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                   <span class="status-pill">
                     <span class="status-dot ${s.locked ? "dot-pass" : "dot-warn"}"></span>
-                    ${s.locked ? "L5 已批准 · 只读锁定" : `候选 (${escapeHtml(s.status)})`}
+                    ${s.locked ? `<span title="L5">正式版 · 已锁定</span>` : `<span title="${escapeHtml(s.status)}">候选</span>`}
                   </span>
-                  ${!s.locked ? `<button class="btn btn-xs btn-primary" data-promote-style="${escapeHtml(s.ref)}">晋升为 L5 正式版</button>` : ""}
+                  ${!s.locked ? `<button class="btn btn-xs btn-primary" data-promote-style="${escapeHtml(s.ref)}" title="晋升为 L5">升为正式版</button>` : ""}
                 </div>
               </div>
 
@@ -363,7 +363,7 @@ export async function renderAssetsView(container, ctx) {
               </div>
               <div class="style-body">
                 <div class="style-head">
-                  <h3 class="section-title mono">${escapeHtml(sid)}</h3>
+                  <h3 class="section-title" title="${escapeHtml(sid)}">${escapeHtml(main.displayName || sid)}</h3>
                   <span class="style-main">主版本 ${escapeHtml(main.version)}${main.locked ? " · 已批准" : " · 候选"}</span>
                 </div>
                 <div class="segmented style-vers" role="tablist" aria-label="${escapeHtml(sid)} 的版本">
@@ -556,8 +556,8 @@ export async function renderAssetsView(container, ctx) {
         </div>
         ${subTab === "styles" ? `
           <div style="display:flex;gap:8px">
-            <button class="btn btn-sm" id="btn-mix-check">多参考混合校验 (AT-30)</button>
-            <button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格候选 (S5)</button>
+            <button class="btn btn-sm" id="btn-mix-check" title="AT-30">检查多个参考能不能混用</button>
+            <button class="btn btn-sm btn-primary" id="btn-new-style-cand">+ 新建风格候选</button>
           </div>` : ""}
       </div>
       ${inner}

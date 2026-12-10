@@ -1,6 +1,7 @@
 /**
  * 03 可视化分镜与配方编辑器：脚本保存 + Scene/Shot 增删排 + 基于 paramsSchema 动态渲染表单 + 私有素材挑选。
  */
+import { sceneName } from "./words.js";
 import { api, escapeHtml } from "./api.js";
 import { renderShotDesk } from "./shotdesk.js";
 
@@ -617,7 +618,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               ${sb.scenes.map((sc, si) => `
                 <div class="scene-group">
                   <div class="scene-head">
-                    <span class="mono">${escapeHtml(sc.sceneId)} · ${escapeHtml(sc.title || "未命名")}</span>
+                    <span title="${escapeHtml(sc.sceneId)}">${escapeHtml(sceneName(sc.sceneId))} · ${escapeHtml(sc.title || "未命名")}</span>
                     <div style="display:flex;gap:4px">
                       ${si > 0 ? `<button class="btn btn-xs btn-ghost" data-move-scene="${si}:-1" title="上移一幕">↑</button>` : ""}
                       ${si < sb.scenes.length - 1 ? `<button class="btn btn-xs btn-ghost" data-move-scene="${si}:1" title="下移一幕">↓</button>` : ""}
