@@ -333,6 +333,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.get_project_detail(self.root, m.group(1)))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/version-diff", path)
+        if m and method == "GET":
+            self._send_json(200, api.version_diff_api(self.root, m.group(1), (qs.get("a") or [None])[0], (qs.get("b") or [None])[0]))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/cues", path)
         if m and method == "GET":
             self._send_json(200, api.get_cues_api(self.root, m.group(1)))

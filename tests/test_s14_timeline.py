@@ -131,3 +131,16 @@ def test_pre_s14_fingerprint_still_matches_but_storyboard_edit_detected(root: Pa
     later = time.time() + 5
     os.utime(p / "plan" / "storyboard.json", (later, later))
     assert project_timeline.build(root, "P-NEW-DIR")["binding"]["state"] == "edited-since"
+
+
+def test_version_diff_ranges_and_summary():
+    from tools import version_diff as vd
+    scores = [1.0] * 10 + [0.98, 0.97] + [1.0] * 8 + [0.999] * 3
+    assert vd.ranges_from(scores) == [(10, 12), (20, 23)]
+    shots = [{"sceneId": "SC01", "shotId": "S1", "startFrame": 0, "endFrameExclusive": 15},
+             {"sceneId": "SC02", "shotId": "S2", "startFrame": 15, "endFrameExclusive": 23}]
+    s = vd.summarize(scores, shots, 30)
+    assert s["changedFrames"] == 5
+    assert [x["changedFrames"] for x in s["byShot"]] == [2, 3]
+    assert s["headline"].startswith("画面改动只在 SC01")
+    assert vd.summarize([1.0] * 5, shots, 30)["headline"] == "两版画面逐帧一致"

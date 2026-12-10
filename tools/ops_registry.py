@@ -197,6 +197,11 @@ def h_timeline(ctx, a):
     return api.get_project_timeline(ctx.root, pid, a.get("version"))
 
 
+def h_version_diff(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.version_diff_api(ctx.root, pid, a.get("a"), a.get("b"))
+
+
 def h_cues_get(ctx, a):
     pid, _ = _project(ctx, a)
     return api.get_cues_api(ctx.root, pid)
@@ -622,6 +627,9 @@ def _build() -> dict[str, Op]:
            "以及所选版本与当前工程是否一致（binding：in-sync / edited-since / no-record / no-export）",
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "read", h_timeline,
            rest=(("GET", PP + "/timeline"),), cli="project_timeline.py"),
+        Op("project.version_diff", "两个版本逐帧画面差异（SSIM）按镜头汇总：改动在哪几幕、多少帧；用来核对返修是否只改了该改的地方（不比较声音）",
+           _obj({"projectId": S_PID, "a": S_VER, "b": S_VER}, ("projectId", "a", "b")), "read", h_version_diff,
+           rest=(("GET", PP + "/version-diff"),), cli="version_diff.py"),
         Op("project.cues_get", "导演直写工程的可调块：时间点（AVS:CUES）与文字（AVS:TEXT）的当前值和允许范围",
            P_ONLY, "read", h_cues_get, rest=(("GET", PP + "/cues"),), cli="director_cues.py"),
         Op("project.cues_set", "改导演可调块：cues 为 {key: 秒}，text 为 {key: 文字}；时间点限所属幕内、文字限长，"

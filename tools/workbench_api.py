@@ -34,7 +34,7 @@ from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 from tools import tasks as tasks_tool  # noqa: E402
 from tools import tts_local, voice_prepare  # noqa: E402
-from tools import director_cues, project_meta, project_timeline  # noqa: E402
+from tools import director_cues, project_meta, project_timeline, version_diff  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -2397,6 +2397,19 @@ def get_project_timeline(root: Path, project_id: str, version: str | None = None
     try:
         return project_timeline.build(root, pid, version)
     except project_timeline.TimelineError as exc:
+        raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
+def version_diff_api(root: Path, project_id: str, va: str | None, vb: str | None) -> dict[str, Any]:
+    """S14-T1.7：两个版本逐帧画面差异按镜头汇总。"""
+    pid = validate_ident(project_id, "projectId")
+    safe_resolve(root, f"projects/{pid}")
+    for v in (va, vb):
+        if not v or not re.fullmatch(r"v\d{3,}", v):
+            raise WorkbenchError("INVALID_PARAM", "a、b 须为版本号，如 v002", 400)
+    try:
+        return version_diff.diff_versions(root, pid, va, vb)
+    except (version_diff.DiffError, project_timeline.TimelineError) as exc:
         raise WorkbenchError(exc.code, exc.message, exc.status) from exc
 
 
