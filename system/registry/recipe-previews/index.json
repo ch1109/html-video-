@@ -1,0 +1,86 @@
+{
+  "SCN-lightbox-balance": {
+    "clip": "system/registry/recipe-previews/SCN-lightbox-balance.mp4",
+    "durationSec": 4.5,
+    "source": {
+      "projectId": "PROJECT-S5-V100-BASE",
+      "sceneId": "SC02",
+      "video": "projects/PROJECT-S5-V100-BASE/exports/v003.mp4",
+      "startSec": 4.167,
+      "endSec": 8.667
+    },
+    "usedIn": 12
+  },
+  "SCN-lightbox-broll": {
+    "clip": "system/registry/recipe-previews/SCN-lightbox-broll.mp4",
+    "durationSec": 4.633,
+    "source": {
+      "projectId": "PROJECT-S4-C",
+      "sceneId": "SC03",
+      "video": "projects/PROJECT-S4-C/exports/v004.mp4",
+      "startSec": 9.3,
+      "endSec": 13.933
+    },
+    "usedIn": 2
+  },
+  "SCN-lightbox-dossier": {
+    "clip": "system/registry/recipe-previews/SCN-lightbox-dossier.mp4",
+    "durationSec": 4.833,
+    "source": {
+      "projectId": "PROJECT-S4-C",
+      "sceneId": "SC01",
+      "video": "projects/PROJECT-S4-C/exports/v004.mp4",
+      "startSec": 0.0,
+      "endSec": 4.833
+    },
+    "usedIn": 14
+  },
+  "SCN-lightbox-steps": {
+    "clip": "system/registry/recipe-previews/SCN-lightbox-steps.mp4",
+    "durationSec": 4.833,
+    "source": {
+      "projectId": "PROJECT-S4-B",
+      "sceneId": "SC07",
+      "video": "projects/PROJECT-S4-B/exports/v003.mp4",
+      "startSec": 23.9,
+      "endSec": 28.733
+    },
+    "usedIn": 7
+  },
+  "SCN-optics-matrix": {
+    "clip": "system/registry/recipe-previews/SCN-optics-matrix.mp4",
+    "durationSec": 5.0,
+    "source": {
+      "projectId": "PROJECT-S5-OPTICS-FULL",
+      "sceneId": "SC03",
+      "video": "projects/PROJECT-S5-OPTICS-FULL/exports/v004.mp4",
+      "startSec": 10.0,
+      "endSec": 15.0
+    },
+    "usedIn": 1
+  },
+  "SCN-optics-telemetry": {
+    "clip": "system/registry/recipe-previews/SCN-optics-telemetry.mp4",
+    "durationSec": 5.0,
+    "source": {
+      "projectId": "PROJECT-S5-OPTICS-FULL",
+      "sceneId": "SC01",
+      "video": "projects/PROJECT-S5-OPTICS-FULL/exports/v004.mp4",
+      "startSec": 0.0,
+      "endSec": 5.0
+    },
+    "usedIn": 3
+  },
+  "SCN-optics-waveform": {
+    "clip": "system/registry/recipe-previews/SCN-optics-waveform.mp4",
+    "durationSec": 5.0,
+    "source": {
+      "projectId": "PROJECT-S5-OPTICS-FULL",
+      "sceneId": "SC02",
+      "video": "projects/PROJECT-S5-OPTICS-FULL/exports/v004.mp4",
+      "startSec": 5.0,
+      "endSec": 10.0
+    },
+    "usedIn": 1
+  }
+}

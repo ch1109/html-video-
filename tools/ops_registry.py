@@ -425,7 +425,7 @@ def h_rev_get(ctx, a):
     return {"revision": api.get_revision_api(ctx.root, pid, str(a.get("revisionId") or ""))}
 
 
-def h_styles(ctx, a): return {"styles": api.list_styles(ctx.root)}
+def h_styles(ctx, a): return {"styles": api.list_styles(ctx.root), "showcases": api.style_showcases(ctx.root)}
 def h_recipes(ctx, a): return {"recipes": api.list_recipes(ctx.root)}
 def h_refs(ctx, a): return api.list_references_and_examples(ctx.root)
 

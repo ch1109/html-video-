@@ -1,0 +1,19 @@
+{
+  "_comment": "S14-T3.1：配方在工作台里的中文名与创作意图。只用于展示和挑选，不属于配方包本身（配方包按 sha256 归档，已批准版本不可改）。",
+  "cards": {
+    "SCN-editorial-callout": {"title": "编辑标尺要点", "intent": "一句结论配一条刻度标尺，把要点钉在画面上"},
+    "SCN-evidence-to-number": {"title": "从证据里拎出数字", "intent": "文档高亮 → 提取关键数字 → 展开成清单"},
+    "SCN-graph-anchor": {"title": "穿透图谱", "intent": "关系层层展开，右缘留一个常驻锚点让观众不迷路"},
+    "SCN-hybrid-broll-frame": {"title": "实拍光学视窗", "intent": "把实拍素材装进带刻度的视窗，和图形包装混在一起"},
+    "SCN-keyword-label": {"title": "关键词黑标签", "intent": "一个词被黑底标签揭开，停够时间让人读完"},
+    "SCN-lightbox-balance": {"title": "两组数字对比（天平）", "intent": "黄铜天平与双柱失衡，直观看出哪边更重"},
+    "SCN-lightbox-broll": {"title": "暗房实景视窗", "intent": "实拍或底图放进暗房光学视窗，避开主体安全区"},
+    "SCN-lightbox-dossier": {"title": "机密卷宗揭示", "intent": "卷宗打开，朱红光束穿透到那一条关键证据"},
+    "SCN-lightbox-steps": {"title": "多步流程阶梯", "intent": "2–4 步方法或审批路径，一级一级亮起"},
+    "SCN-metaphor-meter": {"title": "隐喻度量表", "intent": "用一只表盘或扫描条，把抽象风险量化成读数"},
+    "SCN-optics-matrix": {"title": "四通道校准矩阵", "intent": "四路信号同屏自校准，适合横屏音乐驱动"},
+    "SCN-optics-telemetry": {"title": "游标遥测", "intent": "游标卡尺式读数推进，展示精密测量过程"},
+    "SCN-optics-waveform": {"title": "双频示波对照", "intent": "两条波形共路对照，看出相位或幅度差"},
+    "SCN-person-card": {"title": "人物身份卡", "intent": "三拍亮出人物、角色与立场，可做决策对照"}
+  }
+}

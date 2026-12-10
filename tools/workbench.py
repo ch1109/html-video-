@@ -513,7 +513,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             return
 
         if method == "GET" and path == "/api/styles":
-            self._send_json(200, {"styles": api.list_styles(self.root)})
+            self._send_json(200, {"styles": api.list_styles(self.root), "showcases": api.style_showcases(self.root)})
             return
         if method == "POST" and path == "/api/styles/candidate":
             body = self._read_json_body()

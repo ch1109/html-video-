@@ -34,7 +34,7 @@ from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 from tools import tasks as tasks_tool  # noqa: E402
 from tools import tts_local, voice_prepare  # noqa: E402
-from tools import director_cues, project_meta, project_timeline, version_diff  # noqa: E402
+from tools import director_cues, project_meta, project_timeline, recipe_cards, style_showcase, version_diff  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -1089,6 +1089,20 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[s
     return "\n".join(lines)
 
 
+def style_showcases(root: Path) -> dict[str, Any]:
+    """S14-T3.2：每个风格 ID 一部代表成片与三个值得看的时刻（同 ID 的各版本合成一张卡时用）。"""
+    ids = sorted({p.parts[-4] for p in root.glob("styles/*/*/*/tokens.json")})
+    out: dict[str, Any] = {}
+    for sid in ids:
+        try:
+            sc = style_showcase.pick(root, sid)
+        except (OSError, ValueError):
+            sc = None
+        if sc:
+            out[sid] = sc
+    return out
+
+
 def list_styles(root: Path) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     paths = sorted(root.glob("styles/*/versions/*/tokens.json")) + sorted(root.glob("styles/*/candidates/*/tokens.json"))
@@ -1157,6 +1171,7 @@ def list_recipes(root: Path) -> list[dict[str, Any]]:
             "previewUrl": prev_url,
             "examples": {"short": short_ex, "long": long_ex},
             "readme": readme,
+            **recipe_cards.card_for(root, str(mf.get("id") or d.name)),
         })
     return out
 
@@ -2085,7 +2100,19 @@ class JobManager:
         sf = int(target_shot.get("startFrame", 0)) if target_shot else 0
         ef = int(target_shot.get("endFrameExclusive", fps * 3)) if target_shot else fps * 9
         recipe_ref = (target_scene or {}).get("recipeRef") or (target_shot or {}).get("recipeRef")
-        out_name = f"draft-{scene_id or 'SC'}-{shot_id or 'S00'}.png"
+        # S14-T3.1：「套到这一镜试试」——临时换配方和参数出草稿图，不改分镜
+        try_ref = str(params.get("tryRecipeRef") or "").strip()
+        try_params = params.get("tryParams")
+        if try_ref:
+            if not re.fullmatch(r"SCN-[A-Za-z0-9-]+@\d+\.\d+\.\d+", try_ref):
+                raise WorkbenchError("INVALID_PARAM", f"tryRecipeRef 格式不对：{try_ref}", 400)
+            if try_params is not None and not isinstance(try_params, dict):
+                raise WorkbenchError("INVALID_PARAM", "tryParams 必须是对象", 400)
+            if not target_shot:
+                raise WorkbenchError("DRAFT_TARGET_MISSING", "试用配方需要指定分镜里的一幕", 400)
+            recipe_ref = try_ref
+        out_name = (f"draft-{scene_id or 'SC'}-{shot_id or 'S00'}"
+                    + (f"-try-{_strip_recipe_version(try_ref)}" if try_ref else "") + ".png")
         out_png = safe_resolve(proj_dir / "previews", out_name)
         out_png.parent.mkdir(parents=True, exist_ok=True)
         exporter = self.root / "tools" / "export_html_video.mjs"
@@ -2125,7 +2152,8 @@ class JobManager:
 
                 dur_frames = max(30, ef - sf)
                 dur_sec = f"{dur_frames / fps:.2f}"
-                shot_params = (target_scene or {}).get("params") or (target_shot or {}).get("params") or {}
+                shot_params = (try_params if try_ref and try_params is not None
+                               else (target_scene or {}).get("params") or (target_shot or {}).get("params") or {})
                 (comp / "timing.js").write_text(
                     f"window.TIMING = {json.dumps({'fps': fps, 'totalFrames': dur_frames, 'cues': {}, 'shots': {shot_id or 'S001': [0, dur_frames]}}, ensure_ascii=False)};\n",
                     encoding="utf-8",

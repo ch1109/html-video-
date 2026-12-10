@@ -3,6 +3,7 @@
  */
 import { api, escapeHtml, safeColorCss } from "./api.js";
 import { mountToolbox } from "./toolbox.js";
+import { bindRecipeCards, renderRecipeCardsHtml } from "./recipetry.js";
 
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
@@ -14,6 +15,8 @@ export async function renderAssetsView(container, ctx) {
     api.getProviders(ctx.state.activeProjectId || ""),
   ]);
   let styles = stylesRes0.styles || [];
+  const showcases = stylesRes0.showcases || {};
+  const styleSel = {}; // 风格 ID → 当前展开的版本 ref
   const recipes = recipesRes.recipes || [];
   let mediaList = mediaRes.assets || [];
   let expandedTerms = mediaRes.expandedTerms || [];
@@ -271,14 +274,11 @@ export async function renderAssetsView(container, ctx) {
     });
   }
 
-  function renderStylesTab() {
-    return `
-      <div style="display:flex;flex-direction:column;gap:16px">
-        ${styles.map((s) => {
+  function renderStyleDetail(s) {
           const paletteEntries = Object.entries(s.palette || {});
           const scaleEntries = Object.entries((s.typography || {}).scale || {});
           return `
-            <article class="panel">
+            <div class="style-ver">
               <div class="section-head">
                 <div>
                   <h3 class="section-title mono">${escapeHtml(s.ref)}</h3>
@@ -328,6 +328,47 @@ export async function renderAssetsView(container, ctx) {
                 </div>
                 <span class="mono" style="font-size:11px;padding:3px 9px;border-radius:4px;background:${safeColorCss(s.palette?.crimson || s.palette?.cobalt, "#C93B2B")};color:#FFFFFF">ACCENT</span>
               </div>
+            </div>`;
+  }
+
+  /** S14-T3.2：同一风格 ID 的各版本合成一张卡；主视觉是一部用该风格做的成片，可直接跳到三个时刻。 */
+  function renderStylesTab() {
+    const groups = new Map();
+    for (const s of styles) {
+      if (!groups.has(s.id)) groups.set(s.id, []);
+      groups.get(s.id).push(s);
+    }
+    const rank = (s) => (s.locked ? 1 : 0);
+    return `
+      <div class="style-cards">
+        ${[...groups.entries()].map(([sid, vers]) => {
+          vers.sort((a, b) => rank(b) - rank(a) || String(b.version).localeCompare(String(a.version), undefined, { numeric: true }));
+          const main = vers.find((v) => v.locked) || vers[0];
+          const cur = vers.find((v) => v.ref === styleSel[sid]) || main;
+          const sc = showcases[sid];
+          return `
+            <article class="panel style-card">
+              <div class="style-hero">
+                ${sc ? `
+                  <video class="style-hero-video" data-style-video="${escapeHtml(sid)}" src="${escapeHtml(sc.videoUrl)}" muted playsinline preload="metadata" controls aria-label="${escapeHtml(sc.title)}"></video>
+                  <div class="style-hero-cap">
+                    <div class="style-hero-title">${escapeHtml(sc.title)} <span class="mono">${escapeHtml(sc.version || "")}</span></div>
+                    <div class="style-moments" role="group" aria-label="跳到值得看的时刻">
+                      ${(sc.moments || []).map((m) => `<button type="button" class="btn btn-xs" data-style-seek="${escapeHtml(sid)}" data-sec="${m.sec}">${escapeHtml(m.label)}</button>`).join("")}
+                    </div>
+                    <div class="style-hero-note">${escapeHtml(sc.momentsNote || "")}</div>
+                  </div>` : `<div class="style-hero-empty">还没有用这个风格做完的成片</div>`}
+              </div>
+              <div class="style-body">
+                <div class="style-head">
+                  <h3 class="section-title mono">${escapeHtml(sid)}</h3>
+                  <span class="style-main">主版本 ${escapeHtml(main.version)}${main.locked ? " · 已批准" : " · 候选"}</span>
+                </div>
+                <div class="segmented style-vers" role="tablist" aria-label="${escapeHtml(sid)} 的版本">
+                  ${vers.map((v) => `<button type="button" role="tab" aria-selected="${v.ref === cur.ref}" class="${v.ref === cur.ref ? "active" : ""}" data-style-ver="${escapeHtml(sid)}" data-ref="${escapeHtml(v.ref)}">${escapeHtml(v.version)}${v.locked ? "" : " 候选"}</button>`).join("")}
+                </div>
+                ${renderStyleDetail(cur)}
+              </div>
             </article>`;
         }).join("")}
       </div>
@@ -335,33 +376,7 @@ export async function renderAssetsView(container, ctx) {
   }
 
   function renderRecipesTab() {
-    return `
-      <div class="projects-grid">
-        ${recipes.map((r) => `
-          <article class="project-card">
-            <div class="project-thumb" data-recipe-detail="${escapeHtml(r.id)}">
-              ${r.previewUrl
-                ? `<img src="${escapeHtml(r.previewUrl)}" alt="${escapeHtml(r.id)}" loading="lazy">`
-                : `<div class="project-thumb-empty mono">${escapeHtml(r.id)}</div>`}
-              <span class="project-thumb-tag mono">${escapeHtml(r.motionLevel)}</span>
-            </div>
-            <div class="project-body">
-              <div>
-                <div class="project-title mono">${escapeHtml(r.ref)}</div>
-                <div class="project-id mono">画幅：${escapeHtml((r.aspectRatios || []).join(" / "))} · 时长：${r.durationFrames?.min || 0}–${r.durationFrames?.max || 0}f</div>
-              </div>
-              <div class="tag-row">
-                ${(r.semanticTags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-              </div>
-              <div class="project-actions">
-                <button class="btn btn-sm" style="flex:1" data-recipe-detail="${escapeHtml(r.id)}">Schema 样例</button>
-                <button class="btn btn-sm" style="flex:1" data-recipe-compat="${escapeHtml(r.id)}">兼容校验</button>
-              </div>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-    `;
+    return renderRecipeCardsHtml(recipes);
   }
 
   function renderMediaTab() {
@@ -574,6 +589,7 @@ export async function renderAssetsView(container, ctx) {
     `;
 
     if (subTab === "toolbox") mountToolbox(container.querySelector("#toolbox-mount"), ctx);
+    if (subTab === "recipes") bindRecipeCards(container, ctx, recipes);
     container.querySelector("#btn-mix-check")?.addEventListener("click", openMixModal);
     container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
     container.querySelectorAll("[data-promote-style]").forEach((el) => {
@@ -593,6 +609,20 @@ export async function renderAssetsView(container, ctx) {
       });
     });
 
+    container.querySelectorAll("[data-style-ver]").forEach((el) => {
+      el.addEventListener("click", () => {
+        styleSel[el.dataset.styleVer] = el.dataset.ref;
+        draw();
+      });
+    });
+    container.querySelectorAll("[data-style-seek]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const v = container.querySelector(`[data-style-video="${el.dataset.styleSeek}"]`);
+        if (!v) return;
+        v.currentTime = Number(el.dataset.sec);
+        v.play().catch(() => {});
+      });
+    });
     container.querySelectorAll("[data-copy-hex]").forEach((el) => {
       el.addEventListener("click", async () => {
         try {
