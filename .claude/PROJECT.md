@@ -67,7 +67,18 @@
   - Result 只有失败时才设 status，issues 是 dict，判断成功要用 `status not in ("blocked", "fail") and artifacts`；
   - 首页卡片的克隆、改名、归档在「更多」里，e2e 要先展开菜单再点；折叠的 `<details>` 里的文字不在 innerText 里，要用 textContent；
   - HTML 的 `pattern` 属性按 v 标志解析，字符类里的 `-` 必须转义，而且会拦下同一表单里所有提交按钮。
+- 踩坑（S15）：
+  - 同时给 `.stage-frame` 固定高度和 `max-width` 会让 `aspect-ratio` 失效，横屏被塞进竖屏框；改为宽度 `min(100%, 高度 × W / H)`、高度 auto；
+  - 右下角提示条会盖住看片页的决定按钮，自动化点击落在提示条上；提示条放顶部居中并 `pointer-events: none`；
+  - e2e 夹具「一个版本、没有需复核项」测不出按钮超标，真实项目要另算一次；
+  - puppeteer 跳到只差 hash 的地址不会重新加载页面，改了前端模块要 `location.reload()`；
+  - 沙箱用软链接引用 `media/`、`styles/` 时，服务器会拒绝（403 / 路径不在根目录下），走查沙箱要复制 `styles/`；
+  - `qc_explain` 的 stale / missing 文案是工程说明（含路径），前端按 code 转大白话。
 ## 待办 / 待用户决定
+
+### S15 工作台易用性改版（2026-12-10，ADR-018）
+- 已实施并通过全量 pytest、min_regression、validate_recipes、e2e；Claude 模拟走查见 `specs/S15-usability/evidence/walkthrough.md`。
+- **待用户本人走查（A7）**：不开高级功能，从「待我处理」走一遍看片 → 提意见 → 确认修改 → 验收下载，按反馈迭代。
 
 ### S13-P2 声音（2026-12-10，ADR-016）
 - 已实施 T0–T4：Qwen3-TTS（MPS，48 秒）和 CosyVoice3（CPU，69 秒）都在断网沙箱里跑通；用户配音自动派生归一版；来源分三种；e2e 覆盖导入配音。

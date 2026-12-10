@@ -1,9 +1,9 @@
 # AI Video Studio V2.2
 
 > **从这里开始**（2026-12-10）
-> 1. 启动审片工作台：`.venv/bin/python tools/workbench.py --open`（只监听本机）。
-> 2. 下任务：在本仓库打开 Claude Code 或 Codex，直接说需求；也可以在工作台「任务」页填任务单，再对 Agent 说「做下一个任务」。
-> 3. 审片验收：工作台 → 任务 → 打开项目审片页，批注、确认修订、批准、下载交付包。
+> 1. 启动工作台：`.venv/bin/python tools/workbench.py --open`（只监听本机）。
+> 2. 下任务：在本仓库打开 Claude Code 或 Codex，直接说要做什么视频。Agent 会记成任务单，工作台「任务进度」自动同步显示进度（网页不下单，S15）。
+> 3. 看片验收：工作台首页「待我处理」→ 去看片 → 暂停点画面写意见 → 交给 Agent（复制一句话发到对话里）→ 看改动 → 满意就验收、下载。自己调镜头、管理风格素材等在左下角「高级功能」里。
 >
 > 当前在做的事和等你决定的事见 `specs/S13-polish/decisions.md`；PRD 开头有一页「当前状态」。
 
@@ -163,7 +163,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 88 个操作（S14 后），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
+| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 90 个操作（S15 后），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
 | 通用 CLI | `tools/ops.py list \| describe \| call <op> --json '{…}'` | 对克隆的临时项目跑通 plan → render → 质检结论，结果与 `studio.py` 一致；拒绝类错误码结构化返回 |
 | MCP 服务 | `tools/mcp_server.py`（`.mcp.json` 登记为 `avs`，`mcp==2.3.0`，`scripts/install/mcp.sh`） | stdio 传输，自身零网络连接；长任务返回 jobId，`job.get` 可带 `waitSec` 等待；只挂 MCP 的全新 Claude 会话从零做到 checked |
 | 与工作台同时运行 | `.workbench/jobs/` 跨进程共享 | 任务互相可见；同项目写任务跨进程互斥；任意一方重启都不误标另一方的运行中任务 |
