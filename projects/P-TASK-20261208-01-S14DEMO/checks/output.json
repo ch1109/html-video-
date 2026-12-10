@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "needs-review",
-  "runId": "RUN-20261210-105307-852c",
+  "runId": "RUN-20261210-143521-68d5",
   "artifacts": [],
   "issues": [],
   "checks": [
@@ -97,9 +97,9 @@
     }
   ],
   "metrics": {
-    "sha256": "5644455944bb6f0a8277eebe8af2662e4ed04bb62e792bc3427ae4e6f73c131c",
+    "sha256": "56f343d4a432ac01741bd6c7eb3ee0770fa359dbe22110dc23fd515ac1fe93f8",
     "frames": 780,
-    "durationMs": 3464
+    "durationMs": 3571
   },
   "nextAction": "按失败项修复后重检"
 }

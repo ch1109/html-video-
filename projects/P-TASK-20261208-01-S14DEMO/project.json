@@ -45,6 +45,23 @@
         "log": "checks/render-v001.log"
       },
       "changes": "S14 演示基线：SC05 迁移为可调块后的首版（画面与原项目 v002 一致）",
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "56f343d4a432ac01741bd6c7eb3ee0770fa359dbe22110dc23fd515ac1fe93f8",
+      "compositionFingerprint": "sha256:a0c812b555c843f50639b77dcb90981d2e881a6b719237e66829e19d73c4c8c1",
+      "renderedAt": "2026-12-10T14:35:21",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v002.mp4 --width 1080 --height 1920 --fps 30 --duration 26.0",
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 327.52,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "工作台精修：右侧数字出现并开始计数 20.15 → 20.467",
       "reviewStatus": "candidate-unreviewed"
     }
   ],
@@ -73,6 +90,37 @@
       "status": "awaiting_review",
       "at": "2026-12-10T10:53:14",
       "runId": "RUN-20261210-105314-1940"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-10T14:29:50",
+      "runId": "RUN-20261210-142950-0894",
+      "note": "工作台精修：右侧数字出现并开始计数 20.15 → 20.467"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-10T14:29:50",
+      "runId": "RUN-20261210-142950-149b"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-10T14:29:53",
+      "runId": "RUN-20261210-142953-1e9c"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-10T14:29:53",
+      "runId": "RUN-20261210-142953-9ab9"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-10T14:35:21",
+      "runId": "RUN-20261210-143521-99f4"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-10T14:35:29",
+      "runId": "RUN-20261210-143529-c20e"
     }
   ]
 }

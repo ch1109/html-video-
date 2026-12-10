@@ -2,28 +2,136 @@
   "version": 1,
   "steps": {
     "check": {
-      "inputHash": "sha256:abad88db730b100e9504510a79b6635685029e375d50008ae7b8aac3c25295d1",
+      "inputHash": "sha256:a0c812b555c843f50639b77dcb90981d2e881a6b719237e66829e19d73c4c8c1",
       "outputs": [
         {
           "path": "checks/director-check.json",
-          "sha256": "e40328a0f32b94605ba28178f23b50dc21040171536b6fa20777b07a8df7192f"
+          "sha256": "d5268ea6087b3545e085a51007420547499ab5dbdacbd087f387ebae4bf910c3"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-10T10:47:41"
+      "updatedAt": "2026-12-10T14:29:53"
     },
     "output_check": {
-      "inputHash": "5644455944bb6f0a8277eebe8af2662e4ed04bb62e792bc3427ae4e6f73c131c",
+      "inputHash": "56f343d4a432ac01741bd6c7eb3ee0770fa359dbe22110dc23fd515ac1fe93f8",
       "outputs": [
         {
           "path": "checks/output.json",
-          "sha256": "56d0e4c064483f8a3454fb27aac9a816456c9fb5676d70cbabdda9be7e3e7751"
+          "sha256": "0d4f0ba2293a3307dc9622a9af187d385cd429f9131a39085a3eedb51ae8d174"
         }
       ],
       "valid": true,
       "meta": {},
-      "updatedAt": "2026-12-10T10:53:10"
+      "updatedAt": "2026-12-10T14:35:24"
+    },
+    "scene:SC01": {
+      "inputHash": "sha256:148dba921596a1cc2ef900fdc0b7c989a2295f113d40da4355e2b26e54139ae7",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC01.html",
+          "sha256": "adbc79641b824f2dd0cd98447ec3dae80e0e91177aff8e72fc37373dff603dcf"
+        },
+        {
+          "path": "composition/params/SC01.js",
+          "sha256": "b853a2cf51485539ce7c664f519025b96193139e5f3ec4624103ebe6fb795318"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
+    },
+    "scene:SC02": {
+      "inputHash": "sha256:d90ea5aeedfe1df6e021e9b53d70a0e8259f1ffdeedf50f53a62b6858d187ba6",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC02.html",
+          "sha256": "c3838cafbc9853e548e71180e6d160eea8d8378816f0e801f1257f80226b5e18"
+        },
+        {
+          "path": "composition/params/SC02.js",
+          "sha256": "a1e812a033bfa97bf0f4d6fa1e8d79389119a55cfaa2d8c4cb307182a92b8541"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
+    },
+    "scene:SC03": {
+      "inputHash": "sha256:c6c65666f080cc5411df1ace574107ea11b06ae9cead90cad97e782e283e60aa",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC03.html",
+          "sha256": "52600686fc59f6b59b607b49c7b2097c1c47148482853ada6c8bb64638ede481"
+        },
+        {
+          "path": "composition/params/SC03.js",
+          "sha256": "a6a1adf7c7c1ef604e49658e6a8eeae269174a965e3276593a7680d9691bd935"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
+    },
+    "scene:SC04": {
+      "inputHash": "sha256:89d77dbdc735f1948258e53a665f91910f9b9658820bffb4472e5c515a653fa2",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC04.html",
+          "sha256": "519964b9bc0d6c69a7eb4fb987298f3dfa847d8aef93c8ff4be29aff897cbfc3"
+        },
+        {
+          "path": "composition/params/SC04.js",
+          "sha256": "94e1092461995306a3286ca389f6c2446f02da5065b5d888f57d2e619fd97471"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
+    },
+    "scene:SC05": {
+      "inputHash": "sha256:df27e9c81e07d3b8808891017f2836faad5cceb85ff7cf43e70c3e53ba89f68c",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC05.html",
+          "sha256": "e5753f1010066620caa9abab7ffe28a9a587080ae53173152f06416e61657559"
+        },
+        {
+          "path": "composition/params/SC05.js",
+          "sha256": "21ffeff8f65ad4364ba137be77a3f463e0990fc145e38aa64d26b3c9e4d2fe17"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
+    },
+    "scene:SC06": {
+      "inputHash": "sha256:f82dde38befa4f8e80d7202404f3daf7f0df411c4f115f53c5ac023d760c000e",
+      "outputs": [
+        {
+          "path": "composition/compositions/SC06.html",
+          "sha256": "476404150f811ba059217d59eeff8fcf4ebf4082cdc6a0827b305e36f0390a13"
+        },
+        {
+          "path": "composition/params/SC06.js",
+          "sha256": "565e9bc79dfe6e41fd9ce7d7da6756e7f8db9aeba4a6ef0ff864fcc5be90c488"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
+    },
+    "assemble": {
+      "inputHash": "sha256:002ba937729bc996d09d68f63d0e8558d2c45d978f2502404c1d3a9594456c36",
+      "outputs": [
+        {
+          "path": "composition/index.html",
+          "sha256": "3de4cbdc840d8234d0fd490cbb78cac2af0f03b4c8e43e8f1a0d386e0019dd59"
+        }
+      ],
+      "valid": true,
+      "meta": {},
+      "updatedAt": "2026-12-10T14:29:50"
     }
   }
 }
