@@ -28,7 +28,7 @@
 - 生产链路：任务单 → 开工上下文包 → 配音与对齐（FunASR）→ 分镜 → 三引擎实现 → 门禁检查 → 渲染 → 成片终检 → 交付。三引擎是 HyperFrames、导演直写 HTML 和 Remotion。
 - 审片与修订：审片批注 → 复制修订指令 → Agent 修订 → 逐条对照确认 → 批准（绑定版本）→ 交付包（含 SRT、封面）。
 - 输出：MP4、透明 ProRes 4444 母版、离线单文件 HTML 作品包。
-- Agent 接口：80 个操作（MCP `avs` / `tools/ops.py`），`human` 级决策不开放给 Agent。
+- Agent 接口：88 个操作（S13 声音、S14 工作台改版后；MCP `avs` / `tools/ops.py`），`human` 级决策不开放给 Agent。
 - 资产：L5 风格 STYLE-002@1.0.0、STYLE-003@1.0.0；14 个配方；范例 GEX-007/008/009 已由用户批准。
 
 **已知差距**（S13 打磨的对象）：

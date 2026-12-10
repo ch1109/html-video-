@@ -16,7 +16,7 @@
 - [ ] **T4 盲听**：`tools/listen_test.py`；生成 3–4 个版本的盲听页（已生成：现状占位 / Qwen3 / CosyVoice3）→ **等用户本人打分** → 结果写入证据
   - [x] 提交（4fbd009）：`feat(S13-P2-T4): 盲听页`；打分后另提交 `docs(S13-P2-T4): 盲听结果（用户本人评分）`
 - [ ] **T5 收尾**：
-  - [ ] 写 ADR-016，记录选型、实测数据和用户评分；
+  - [x] 写 ADR-016，记录选型和实测数据（用户评分一节待补）；
   - [ ] 按评分决定默认 TTS 引擎（用户本人分数不够时保留 `say` 为默认，并照实写明）；
-  - [ ] 更新 README、PROJECT.md 和 `decisions.md`；
-  - [ ] 全量回归
+  - [x] 更新 README、PROJECT.md 和 `decisions.md`；
+  - [x] 全量回归（2026-12-10：pytest 全绿、min_regression 10/10、配方校验、注册表同步、e2e 含导入配音）
