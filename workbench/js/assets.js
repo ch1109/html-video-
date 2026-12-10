@@ -4,6 +4,7 @@
 import { api, escapeHtml, safeColorCss } from "./api.js";
 import { mountToolbox } from "./toolbox.js";
 import { bindRecipeCards, renderRecipeCardsHtml } from "./recipetry.js";
+import { bindRefStudy, renderRefStudyHtml } from "./refstudy.js";
 
 export async function renderAssetsView(container, ctx) {
   container.innerHTML = `<div class="loading-state">正在加载风格系统、配方与私有素材库…</div>`;
@@ -518,48 +519,7 @@ export async function renderAssetsView(container, ctx) {
   }
 
   function renderRefsTab() {
-    return `
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <section class="panel">
-          <h3 class="section-title" style="margin-bottom:8px">已导入参考片（references/ · 仅学习拆解，禁止直接商用）</h3>
-          ${refs.map((r) => `
-            <div style="padding:10px 0;border-bottom:1px solid rgba(24,24,27,0.08)">
-              <div class="mono" style="font-weight:600">${escapeHtml(r.id)} · ${r.hasMotionMd ? "已生成 motion.md" : "待拆解"}</div>
-              <div style="display:flex;gap:8px;overflow-x:auto;margin-top:8px">
-                ${(r.keyframes || []).map((kf) => `<img src="${escapeHtml(kf)}" style="height:88px;border-radius:4px;border:1px solid #e4e4e7">`).join("")}
-              </div>
-              ${(r.palette || []).length ? `
-                <div class="ref-palette" aria-label="${escapeHtml(r.id)} 关键帧主色候选">
-                  <span class="ref-palette-label">主色候选 · 自动提取，需人工筛选</span>
-                  ${r.palette.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c.hex)).map((c) => `
-                    <span class="ref-swatch" title="${escapeHtml(c.hex)} · 出现于 ${Math.round((c.share || 0) * 100)}% 关键帧">
-                      <span class="ref-swatch-chip" style="background:${c.hex}"></span>
-                      <span class="mono">${escapeHtml(c.hex)}</span>
-                    </span>`).join("")}
-                </div>` : ""}
-            </div>
-          `).join("") || `<div class="empty-state">暂无参考片目录。</div>`}
-        </section>
-
-        <section class="panel">
-          <h3 class="section-title" style="margin-bottom:8px">审美范例库（golden-examples/index.json）</h3>
-          <div class="projects-grid">
-            ${examples.map((ex) => `
-              <article class="project-card">
-                <div class="project-thumb">
-                  ${ex.previewUrl ? `<img src="${escapeHtml(ex.previewUrl)}" loading="lazy">` : `<div class="project-thumb-empty mono">${escapeHtml(ex.id)}</div>`}
-                  <span class="project-thumb-tag mono">${escapeHtml(ex.status)}</span>
-                </div>
-                <div class="project-body">
-                  <div class="project-title mono">${escapeHtml(ex.id)} · ${escapeHtml(ex.displayMode)}</div>
-                  <div style="font-size:12px;color:#52525B">${escapeHtml(ex.visualReason)}</div>
-                </div>
-              </article>
-            `).join("")}
-          </div>
-        </section>
-      </div>
-    `;
+    return renderRefStudyHtml(refs, examples);
   }
 
   function draw() {
@@ -590,6 +550,7 @@ export async function renderAssetsView(container, ctx) {
 
     if (subTab === "toolbox") mountToolbox(container.querySelector("#toolbox-mount"), ctx);
     if (subTab === "recipes") bindRecipeCards(container, ctx, recipes);
+    if (subTab === "refs") bindRefStudy(container, ctx, refs, examples);
     container.querySelector("#btn-mix-check")?.addEventListener("click", openMixModal);
     container.querySelector("#btn-new-style-cand")?.addEventListener("click", openNewStyleCandidateModal);
     container.querySelectorAll("[data-promote-style]").forEach((el) => {

@@ -61,3 +61,28 @@ def test_try_recipe_param_validation(root: Path):
     with pytest.raises(api.WorkbenchError) as e:
         runner._run_draft_preview("P-HF", {"sceneId": "SC01", "tryRecipeRef": "SCN-a@0.1.0", "tryParams": [1]})
     assert e.value.code == "INVALID_PARAM"
+
+
+def test_references_carry_video_and_shot_table(root: Path):
+    """T3.3：参考片带原片地址和逐镜时间段；范例按 referenceRef 解析到原片或项目成片。"""
+    ref = root / "references" / "REF-X"
+    (ref / "source").mkdir(parents=True)
+    (ref / "analysis").mkdir()
+    (ref / "keyframes").mkdir()
+    (ref / "source" / "ref.mp4").write_bytes(b"x")
+    (ref / "keyframes" / "shot-00.jpg").write_bytes(b"x")
+    (ref / "source.json").write_text(json.dumps({"path": "source/ref.mp4", "license": "study-only"}), encoding="utf-8")
+    (ref / "analysis" / "shot-table.json").write_text(json.dumps({"shots": [
+        {"i": 0, "start": 0, "end": 2.5, "keyframe": "keyframes/shot-00.jpg", "lines": ["第一句", "第二句"]}]}, ensure_ascii=False), encoding="utf-8")
+    _recipe_project(root, "P-HF", "hyperframes", "SCN-a@0.1.0")
+    (root / "golden-examples").mkdir()
+    (root / "golden-examples" / "index.json").write_text(json.dumps({"examples": [
+        {"id": "GEX-1", "referenceRef": "references/REF-X/source.json", "timeRange": {"startSec": 0, "endSec": 2}},
+        {"id": "GEX-2", "referenceRef": "projects/P-HF/project.json", "timeRange": {"startSec": 1, "endSec": 3}},
+        {"id": "GEX-3", "referenceRef": "../../etc/passwd"}]}), encoding="utf-8")
+    out = api.list_references_and_examples(root)
+    r = out["references"][0]
+    assert r["videoUrl"] == "/files/references/REF-X/source/ref.mp4"
+    assert r["shots"] == [{"i": 0, "startSec": 0, "endSec": 2.5, "keyframeUrl": "/files/references/REF-X/keyframes/shot-00.jpg", "text": "第一句第二句"}]
+    urls = {e["id"]: e["videoUrl"] for e in out["examples"]}
+    assert urls == {"GEX-1": "/files/references/REF-X/source/ref.mp4", "GEX-2": "/files/projects/P-HF/exports/v001.mp4", "GEX-3": None}

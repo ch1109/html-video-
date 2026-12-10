@@ -1616,6 +1616,25 @@ def upload_and_ingest_media(
 _HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
+def _example_video_url(root: Path, ex: dict[str, Any]) -> str | None:
+    """S14-T3.3：范例 timeRange 对应的视频——参考片原片，或项目的最新成片。"""
+    ref = str(ex.get("referenceRef") or "")
+    m = re.fullmatch(r"references/([A-Za-z0-9_-]+)/source\.json", ref)
+    if m:
+        src = _read_json_safe(root / ref) or {}
+        p = root / "references" / m.group(1) / str(src.get("path") or "")
+        return f"/files/{_rel_posix(root, p)}" if src.get("path") and p.is_file() else None
+    m = re.fullmatch(r"projects/([A-Za-z0-9_-]+)/project\.json", ref)
+    if m:
+        proj = root / "projects" / m.group(1)
+        recs = [e for e in (project_meta.load_cfg(proj).get("exports") or []) if isinstance(e, dict) and e.get("path")]
+        for rec in reversed(recs):
+            p = proj / str(rec["path"])
+            if p.is_file():
+                return f"/files/{_rel_posix(root, p)}"
+    return None
+
+
 def list_references_and_examples(root: Path) -> dict[str, Any]:
     refs: list[dict[str, Any]] = []
     ref_root = root / "references"
@@ -1634,11 +1653,27 @@ def list_references_and_examples(root: Path) -> dict[str, Any]:
                 else []
             )
             pal = _read_json_safe(d / "analysis" / "palette.json") or {}
+            # S14-T3.3：原片与镜头表（只在本机播放；授权仅学习）
+            src_rel = src.get("path")
+            video_url = f"/files/{_rel_posix(root, d / str(src_rel))}" if src_rel and (d / str(src_rel)).is_file() else None
+            table = _read_json_safe(d / "analysis" / "shot-table.json") or {}
+            shots = []
+            for sh in table.get("shots") or []:
+                if not isinstance(sh, dict):
+                    continue
+                kf = sh.get("keyframe")
+                shots.append({
+                    "i": sh.get("i"), "startSec": sh.get("start"), "endSec": sh.get("end"),
+                    "keyframeUrl": f"/files/{_rel_posix(root, d / str(kf))}" if kf and (d / str(kf)).is_file() else None,
+                    "text": "".join(sh.get("lines") or [])[:80],
+                })
             refs.append({
                 "id": d.name,
                 "source": src,
                 "hasMotionMd": (d / "motion.md").is_file(),
                 "keyframes": kfs,
+                "videoUrl": video_url,
+                "shots": shots,
                 # S8-E4：关键帧主色候选（ref_analyze palette 步骤产出；仅为证据，需人工筛选）
                 "palette": [{"hex": c["hex"], "share": c.get("share")} for c in pal.get("colors") or []
                             if isinstance(c, dict) and _HEX_RE.match(str(c.get("hex", "")))],
@@ -1651,7 +1686,7 @@ def list_references_and_examples(root: Path) -> dict[str, Any]:
         prev_url = None
         if prev and (root / str(prev)).is_file():
             prev_url = f"/files/{prev}"
-        examples.append({**ex, "previewUrl": prev_url})
+        examples.append({**ex, "previewUrl": prev_url, "videoUrl": _example_video_url(root, ex)})
 
     return {"references": refs, "goldenPolicy": gex.get("policy"), "examples": examples}
 
