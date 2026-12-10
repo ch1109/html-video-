@@ -34,16 +34,52 @@ function toast(message, isError = false) {
   setTimeout(() => el.remove(), 3400);
 }
 
+// 弹窗可访问性：记住触发点、初始焦点进弹窗、Tab 不出弹窗、Esc 关闭、关闭后焦点回到触发点
+let modalReturnFocus = null;
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+
+function modalFocusables() {
+  return [...document.getElementById("modal-dialog").querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+}
+
 function openModal(title, htmlContent) {
+  if (modalBackdrop.hidden) modalReturnFocus = document.activeElement;
   modalTitle.textContent = title;
   modalBody.innerHTML = htmlContent;
   modalBackdrop.hidden = false;
+  // 调用方随后若自行 focus（如确认框聚焦「继续编辑」）会覆盖这里
+  (modalFocusables().find((el) => el.id !== "modal-close") || document.getElementById("modal-close")).focus({ preventScroll: true });
 }
 
 function closeModal() {
+  if (modalBackdrop.hidden) return;
   modalBackdrop.hidden = true;
   modalBody.innerHTML = "";
+  const back = modalReturnFocus;
+  modalReturnFocus = null;
+  if (back && document.contains(back)) back.focus({ preventScroll: true });
 }
+
+document.addEventListener("keydown", (e) => {
+  if (modalBackdrop.hidden) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeModal();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  const els = modalFocusables();
+  if (!els.length) return;
+  const first = els[0];
+  const last = els[els.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !modalBackdrop.contains(document.activeElement))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (document.activeElement === last || !modalBackdrop.contains(document.activeElement))) {
+    e.preventDefault();
+    first.focus();
+  }
+});
 
 document.getElementById("modal-close").addEventListener("click", closeModal);
 modalBackdrop.addEventListener("click", (e) => {

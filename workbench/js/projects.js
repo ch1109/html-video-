@@ -566,13 +566,13 @@ export async function renderProjectsView(container, ctx) {
                   <button class="btn btn-primary btn-sm" style="flex:1" data-primary="${escapeHtml(primaryAction(p).act)}" data-pid-act="${escapeHtml(p.projectId)}">${escapeHtml(primaryAction(p).label)}</button>
                   <details class="more-menu">
                     <summary class="btn btn-sm" aria-label="${escapeHtml(p.title || p.projectId)} 的更多操作">更多</summary>
-                    <div class="more-menu-list" role="menu">
-                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" role="menuitem" data-open-review="${escapeHtml(p.projectId)}">审片与对照</button>` : ""}
-                      ${primaryAction(p).act !== "sb" ? `<button type="button" role="menuitem" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>` : ""}
-                      ${isBench(p) && p.styleRef ? `<button type="button" role="menuitem" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
-                      ${primaryAction(p).act !== "clone" ? `<button type="button" role="menuitem" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>` : ""}
-                      <button type="button" role="menuitem" data-meta-pid="${escapeHtml(p.projectId)}">改名与标签</button>
-                      <button type="button" role="menuitem" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
+                    <div class="more-menu-list">
+                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" data-open-review="${escapeHtml(p.projectId)}">审片与对照</button>` : ""}
+                      ${primaryAction(p).act !== "sb" ? `<button type="button" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>` : ""}
+                      ${isBench(p) && p.styleRef ? `<button type="button" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
+                      ${primaryAction(p).act !== "clone" ? `<button type="button" data-clone-pid="${escapeHtml(p.projectId)}">克隆</button>` : ""}
+                      <button type="button" data-meta-pid="${escapeHtml(p.projectId)}">改名与标签</button>
+                      <button type="button" data-archive-pid="${escapeHtml(p.projectId)}">${p.archived ? "恢复" : "归档"}</button>
                     </div>
                   </details>
                 </div>

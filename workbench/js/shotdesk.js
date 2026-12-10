@@ -297,9 +297,26 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
       afterEdit(sh.startSec);
     }));
     $("#sd-discard")?.addEventListener("click", () => {
-      pending.cues = {};
-      pending.text = {};
-      afterEdit(null);
+      // 放弃未保存的改动不可撤销：先确认
+      const n = Object.keys(pending.cues).length + Object.keys(pending.text).length;
+      ctx.openModal("放弃未保存的改动？", `
+        <div class="agent-modal">
+          <p class="agent-lead">这 ${n} 处改动还没写回工程，放弃后无法找回；工程文件保持原样。</p>
+          <div class="agent-foot">
+            <button type="button" class="btn btn-sm btn-ghost" id="sd-discard-no">继续编辑</button>
+            <button type="button" class="btn btn-sm btn-primary" id="sd-discard-yes">放弃改动</button>
+          </div>
+        </div>`);
+      const no = document.getElementById("sd-discard-no");
+      no.addEventListener("click", () => ctx.closeModal());
+      no.focus();
+      const yes = document.getElementById("sd-discard-yes");
+      yes.addEventListener("click", () => {
+        ctx.closeModal();
+        pending.cues = {};
+        pending.text = {};
+        afterEdit(null);
+      });
     });
     $("#sd-save")?.addEventListener("click", save);
     $("#sd-agent-send")?.addEventListener("click", sendToAgent);

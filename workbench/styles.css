@@ -1851,7 +1851,7 @@ div.rev-warn { padding-left: 0; }
 
 /* 右：检视器 */
 .sd-quote { font-size: 13px; color: var(--ink-secondary); border-left: 2px solid var(--accent-crimson); padding: 2px 0 2px 10px; margin: 0 0 10px; text-wrap: pretty; }
-.sd-h4 { font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin: 12px 0 6px; letter-spacing: 0.02em; }
+.sd-h4 { font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin: 12px 0 6px; }
 .sd-cues { display: flex; flex-direction: column; gap: 6px; }
 .sd-cue { border: 1px solid var(--line-hair); border-radius: var(--radius-sm); padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
 .sd-cue.is-changed { border-color: rgba(201, 59, 43, 0.45); background: #FFF7F5; }
@@ -2051,3 +2051,13 @@ div.rev-warn { padding-left: 0; }
 @media (prefers-reduced-motion: reduce) { .task-cover img { transition: none; } }
 .task-actions { align-items: center; }
 .task-actions .tag { align-self: center; }
+
+/* baseline-ui：标题避免孤字，正文断行更匀 */
+.section-title, .rc-title, .inbox-chip-title, .project-title { text-wrap: balance; }
+.inbox-chip-sum, .task-brief, .task-note, .analytics-scope, .mu-why { text-wrap: pretty; }
+/* fixing-accessibility：批注位置的键盘等价操作 */
+.fb-cells > summary { cursor: pointer; font-size: 12px; color: var(--ink-secondary); }
+.fb-cells-grid { display: grid; grid-template-columns: repeat(3, 56px); gap: 4px; margin: 8px 0 4px; }
+.fb-cells-grid button { font: inherit; font-size: 12px; padding: 6px 0; border: 1px solid var(--line-hair); border-radius: 4px; background: var(--bg-panel, #fff); cursor: pointer; }
+.fb-cells-grid button[aria-pressed="true"] { border-color: var(--accent-crimson); color: var(--accent-crimson); font-weight: 600; }
+.fb-cells-grid button:focus-visible { outline: 2px solid var(--accent-crimson); outline-offset: 1px; }

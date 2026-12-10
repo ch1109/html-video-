@@ -815,6 +815,10 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             <span class="mono fb-ctx" id="fb-ctx" aria-live="polite"></span>
           </div>
           <p class="fb-howto">暂停 → 在画面上点要改的位置 → 说一句。版本、镜头、旁白和截图会自动带上。</p>
+          <details class="fb-cells">
+            <summary>不用鼠标标位置</summary>
+            <div class="fb-cells-grid" role="group" aria-label="在画面上标出大致位置（可选）"><button type="button" data-fb-cell="0.1667,0.1667" aria-label="位置：左上">左上</button><button type="button" data-fb-cell="0.5000,0.1667" aria-label="位置：中上">中上</button><button type="button" data-fb-cell="0.8333,0.1667" aria-label="位置：右上">右上</button><button type="button" data-fb-cell="0.1667,0.5000" aria-label="位置：左中">左中</button><button type="button" data-fb-cell="0.5000,0.5000" aria-label="位置：正中">正中</button><button type="button" data-fb-cell="0.8333,0.5000" aria-label="位置：右中">右中</button><button type="button" data-fb-cell="0.1667,0.8333" aria-label="位置：左下">左下</button><button type="button" data-fb-cell="0.5000,0.8333" aria-label="位置：中下">中下</button><button type="button" data-fb-cell="0.8333,0.8333" aria-label="位置：右下">右下</button></div>
+          </details>
           <form id="fb-form" style="display:flex;flex-direction:column;gap:9px">
             <div class="field">
               <label class="visually-hidden" for="fb-comment-input">意见</label>
@@ -1256,6 +1260,22 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       container.querySelector("#fb-comment-input")?.focus();
     });
     v.addEventListener("play", () => { fbPoint = null; drawPointMarker(); updateFbContext(); });
+    // 键盘等价操作：九宫格按钮标大致位置（暂停当前画面）
+    // 委托在侧栏宿主上：它随审片页每次渲染重建，切侧栏标签只换内容，监听不丢也不重复
+    const sideHost = container.querySelector("#rv-side-host");
+    if (!sideHost || sideHost.dataset.fbCellsBound) return;
+    sideHost.dataset.fbCellsBound = "1";
+    sideHost.addEventListener("click", (e) => {
+      const b = e.target.closest?.("[data-fb-cell]");
+      if (!b) return;
+      const vid = container.querySelector("#rv-video-main");
+      if (vid && !vid.paused) vid.pause();
+      const [x, y] = b.dataset.fbCell.split(",").map(Number);
+      fbPoint = { x, y };
+      container.querySelectorAll("[data-fb-cell]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      drawPointMarker();
+      updateFbContext();
+    });
   }
 
   function updateFbContext() {

@@ -45,7 +45,7 @@ function executorHtml(t) {
         <span class="task-exec-lead">${t.status === "rejected" ? "已退回，等 Agent 重做" : "等待 Agent 接手"}</span>
         <span class="task-exec-sub">在 Agent 会话里发这句：</span>
         <code class="task-cmd">${escapeHtml(cmd)}</code>
-        <button type="button" class="btn btn-xs" data-act="copy-cmd" data-cmd="${escapeHtml(cmd)}">复制</button>
+        <button type="button" class="btn btn-xs" data-act="copy-cmd" data-cmd="${escapeHtml(cmd)}" aria-label="复制指令：${escapeHtml(cmd)}">复制</button>
       </div>`;
   }
   if (t.status === "in_progress") {
