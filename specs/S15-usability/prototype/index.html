@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台改版原型 · 下单 → 看片提意见 → 验收</title>
+<style>
+@font-face { font-family: "Noto Sans SC"; src: url("/files/media/fonts/NotoSansSC-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans SC"; src: url("/files/media/fonts/NotoSansSC-Black.otf") format("opentype"); font-weight: 900; font-display: swap; }
+:root {
+  --bg: #F7F6F3; --surface: #FFFFFF; --side: #F1EFEA; --subtle: #EAE7E0; --stage: #111113;
+  --ink: #18181B; --ink-2: #52525B; --ink-3: #71717A;
+  --line: rgba(24,24,27,.08); --line-2: rgba(24,24,27,.16);
+  --red: #C93B2B; --red-soft: #FBEDEA; --green: #15803D; --green-soft: #E8F4EC; --amber: #B45309; --amber-soft: #FBF1E4;
+  --font: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+.shell { display: grid; grid-template-columns: 232px 1fr; height: 100vh; }
+
+/* 侧栏 */
+.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 22px 14px; gap: 6px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; }
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); position: relative; }
+.brand-mark::after { content: ""; position: absolute; right: 5px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.brand b { font-size: 15px; letter-spacing: .02em; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; padding: 11px 12px; border-radius: var(--r-md); color: var(--ink-2); font-size: 15px; }
+.nav:hover { background: rgba(255,255,255,.6); }
+.nav.on { background: var(--surface); color: var(--ink); font-weight: 900; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.nav .badge { background: var(--red); color: #fff; font-size: 12px; min-width: 20px; height: 20px; border-radius: 10px; display: grid; place-items: center; padding: 0 6px; font-weight: 900; }
+.side-gap { flex: 1; }
+.adv-group { border-top: 1px solid var(--line-2); padding-top: 12px; margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
+.adv-group .nav { font-size: 14px; padding: 8px 12px; }
+.switch { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: var(--r-md); color: var(--ink-2); font-size: 14px; border: 1px solid var(--line-2); background: transparent; width: 100%; }
+.switch i { width: 34px; height: 20px; border-radius: 10px; background: var(--line-2); position: relative; transition: background .2s; }
+.switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.switch[aria-pressed="true"] i { background: var(--ink); }
+.switch[aria-pressed="true"] i::after { transform: translateX(14px); }
+.switch-hint { font-size: 12px; color: var(--ink-3); padding: 4px 12px 0; }
+
+/* 主区 */
+.main { overflow: auto; position: relative; }
+.proto-bar { position: sticky; top: 0; z-index: 5; background: #FFF8E6; border-bottom: 1px solid #F0E2B6; color: #6B5414; font-size: 13px; padding: 7px 28px; display: flex; justify-content: space-between; gap: 16px; }
+.proto-bar button { border: 0; background: transparent; color: inherit; text-decoration: underline; padding: 0; }
+.page { max-width: 1120px; margin: 0 auto; padding: 36px 40px 80px; }
+h1 { font-size: 28px; font-weight: 900; margin: 0 0 6px; letter-spacing: -.01em; }
+.lede { color: var(--ink-2); margin: 0 0 28px; }
+h2 { font-size: 15px; font-weight: 900; margin: 36px 0 12px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+h2 small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+
+.btn { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); padding: 9px 16px; border-radius: var(--r-md); font-size: 14px; white-space: nowrap; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 900; }
+.btn.primary:hover { background: #000; }
+.btn.big { padding: 13px 22px; font-size: 15px; }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--ink-2); }
+.btn.ghost:hover { color: var(--ink); background: var(--subtle); }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; font-weight: 900; }
+.btn:focus-visible, .nav:focus-visible, .switch:focus-visible, .chip-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* 待办卡 */
+.todo { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px 16px 16px; margin-bottom: 12px; transition: border-color .15s, transform .15s; }
+.todo:hover { border-color: var(--line-2); }
+.thumb { width: 96px; height: 96px; border-radius: var(--r-md); background: var(--stage); overflow: hidden; display: grid; place-items: center; }
+.thumb video, .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.todo h3 { margin: 0 0 4px; font-size: 17px; font-weight: 900; }
+.todo p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+.state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-review { color: var(--red); background: var(--red-soft); }
+.s-confirm { color: var(--amber); background: var(--amber-soft); }
+.s-making { color: var(--ink-2); background: var(--subtle); }
+.s-done { color: var(--green); background: var(--green-soft); }
+
+.making { background: var(--surface); border: 1px dashed var(--line-2); border-radius: var(--r-lg); padding: 18px 20px; }
+.steps { display: flex; gap: 0; margin-top: 12px; }
+.step { flex: 1; font-size: 13px; color: var(--ink-3); position: relative; padding-top: 16px; }
+.step::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 3px; background: var(--subtle); }
+.step.ok { color: var(--ink-2); }
+.step.ok::before { background: var(--ink); }
+.step.now { color: var(--ink); font-weight: 900; }
+.step.now::before { background: linear-gradient(90deg, var(--ink) 50%, var(--subtle) 50%); }
+.empty { color: var(--ink-3); font-size: 14px; padding: 18px 20px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); }
+
+/* 新视频 */
+.form { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
+.field { margin-bottom: 22px; }
+.field label, .field .lab { display: block; font-weight: 900; margin-bottom: 8px; }
+.field .hint { font-weight: 400; color: var(--ink-3); font-size: 13px; margin-left: 6px; }
+input[type=text], textarea { width: 100%; border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 11px 13px; font: inherit; background: var(--surface); color: var(--ink); }
+textarea { min-height: 150px; resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+.pick { display: grid; gap: 10px; }
+.pick.two { grid-template-columns: 1fr 1fr; }
+.pick.three { grid-template-columns: repeat(3, 1fr); }
+.opt { border: 1.5px solid var(--line-2); border-radius: var(--r-md); padding: 12px 14px; background: var(--surface); text-align: left; color: var(--ink); }
+.opt:hover { border-color: var(--ink-3); }
+.opt[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.opt { display: flex; flex-direction: column; justify-content: flex-start; }
+.opt b { display: block; font-size: 15px; }
+.opt span { color: var(--ink-3); font-size: 13px; }
+.opt .sw { display: flex; gap: 3px; margin: 8px 0 6px; }
+.opt .sw i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line); }
+.ratio { display: flex; align-items: center; gap: 12px; }
+.ratio i { border: 2px solid currentColor; border-radius: 3px; display: block; }
+details.more { border-top: 1px solid var(--line); padding-top: 16px; }
+details.more summary { cursor: pointer; color: var(--ink-2); font-weight: 900; }
+.side-note { position: sticky; top: 60px; }
+.side-note ol { padding-left: 20px; margin: 10px 0 0; color: var(--ink-2); font-size: 14px; }
+.side-note li { margin-bottom: 8px; }
+
+/* 看片 */
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; align-items: start; }
+.back { border: 0; background: transparent; color: var(--ink-2); padding: 0; margin-bottom: 14px; font-size: 14px; }
+.back:hover { color: var(--ink); }
+.watch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.ver { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.ver button { border: 0; background: transparent; padding: 7px 14px; font-size: 14px; color: var(--ink-2); }
+.ver button.on { background: var(--ink); color: #fff; font-weight: 900; }
+.stage { background: var(--stage); border-radius: var(--r-lg); padding: 18px; display: grid; place-items: center; position: relative; }
+.stage video { max-height: 62vh; max-width: 100%; border-radius: 4px; display: block; cursor: crosshair; }
+.stage .pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(201,59,43,.35); pointer-events: none; }
+.stage-tip { color: var(--ink-3); font-size: 13px; margin: 10px 2px 0; display: flex; justify-content: space-between; }
+.tools { margin-top: 10px; }
+.tools summary { cursor: pointer; color: var(--ink-3); font-size: 13px; }
+.tools .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip-btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--ink-2); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: auto; position: sticky; top: 50px; max-height: calc(100vh - 220px); min-height: 420px; }
+.panel-sec { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.panel-sec:last-child { border-bottom: 0; }
+.panel-sec h4 { margin: 0 0 10px; font-size: 15px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+.panel-sec h4 small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.note { background: var(--bg); border-radius: var(--r-md); padding: 12px 14px; font-size: 14px; color: var(--ink-2); }
+.cm { padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cm:first-of-type { border-top: 0; padding-top: 0; }
+.cm-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.tc { font-variant-numeric: tabular-nums; color: var(--ink-3); font-size: 13px; border: 0; background: transparent; padding: 0; text-decoration: underline dotted; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; font-weight: 900; }
+.t-draft { background: var(--subtle); color: var(--ink-2); }
+.t-fix { background: var(--amber-soft); color: var(--amber); }
+.t-ok { background: var(--green-soft); color: var(--green); }
+.qc { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.qc:first-of-type { border-top: 0; padding-top: 0; }
+.qc b { font-weight: 900; }
+.qc p { margin: 0; color: var(--ink-2); font-size: 13px; }
+.qc .acts { display: flex; gap: 6px; }
+.qc .acts .btn { padding: 5px 10px; font-size: 13px; }
+.qc.resolved { opacity: .55; }
+.compose textarea { min-height: 80px; }
+.compose .where { font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
+.decide { padding: 18px 20px; background: var(--bg); position: sticky; bottom: 0; border-top: 1px solid var(--line); }
+.decide .btn { width: 100%; }
+.decide p { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; text-align: center; }
+
+/* 对比 */
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cmp figure { margin: 0; background: var(--stage); border-radius: var(--r-lg); padding: 14px; }
+.cmp figcaption { color: #E4E4E7; font-size: 13px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.cmp video { width: 100%; border-radius: 4px; display: block; }
+.cmp-q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 24px; margin-top: 18px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+.cmp-q blockquote { margin: 0 0 8px; font-size: 16px; font-weight: 900; }
+.cmp-q p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 网格 */
+.filters { display: flex; gap: 6px; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; text-align: left; padding: 0; color: var(--ink); }
+.tile:hover { border-color: var(--line-2); }
+.tile .tthumb { aspect-ratio: 4 / 3; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
+.tile .tthumb video, .tile .tthumb img { width: 100%; height: 100%; object-fit: contain; }
+.tile .tbody { padding: 12px 14px 14px; }
+.tile b { display: block; font-size: 15px; margin: 4px 0 2px; }
+.tile span.meta { color: var(--ink-3); font-size: 13px; }
+
+/* 高级 */
+.adv-page .card { margin-bottom: 14px; }
+.rename { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rename th, .rename td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rename th { color: var(--ink-3); font-weight: 400; font-size: 13px; }
+.rename td:first-child { color: var(--ink-3); text-decoration: line-through; white-space: nowrap; }
+.rename td:nth-child(2) { font-weight: 900; white-space: nowrap; }
+
+/* 弹窗 */
+.backdrop { position: fixed; inset: 0; background: rgba(24,24,27,.45); display: grid; place-items: center; z-index: 20; padding: 24px; }
+.backdrop[hidden] { display: none; }
+.dialog { background: var(--surface); border-radius: var(--r-lg); width: min(560px, 100%); padding: 26px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.25); max-height: 90vh; overflow: auto; }
+.dialog h3 { margin: 0 0 6px; font-size: 20px; font-weight: 900; }
+.dialog .sub { color: var(--ink-2); margin: 0 0 18px; font-size: 14px; }
+.dialog .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+.files { list-style: none; padding: 0; margin: 0; }
+.files li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.files li span { color: var(--ink-3); font-size: 13px; }
+.warn { background: var(--amber-soft); color: #7A3E06; border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; margin: 14px 0 0; }
+.copy { display: flex; gap: 8px; align-items: center; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 10px 12px; margin-top: 10px; }
+.copy code { flex: 1; font-size: 15px; font-family: inherit; font-weight: 900; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-top: 16px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: var(--r-md); font-size: 14px; z-index: 30; }
+.toast[hidden] { display: none; }
+
+/* 改动说明抽屉 */
+.why { position: fixed; right: 0; top: 0; bottom: 0; width: 380px; background: var(--surface); border-left: 1px solid var(--line-2); box-shadow: -10px 0 40px rgba(0,0,0,.08); z-index: 15; padding: 22px 24px; overflow: auto; font-size: 14px; }
+.why[hidden] { display: none; }
+.why h3 { margin: 0 0 12px; font-size: 17px; }
+.why ul { padding-left: 18px; color: var(--ink-2); }
+.why li { margin-bottom: 8px; }
+.why .was { color: var(--ink-3); text-decoration: line-through; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="导航">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"></div><b>视频工作台</b></div>
+    <button class="nav" data-go="inbox"><span>待我处理</span><span class="badge" id="badge">3</span></button>
+    <button class="nav" data-go="new"><span>做新视频</span></button>
+    <button class="nav" data-go="all"><span>全部视频</span></button>
+    <div class="side-gap"></div>
+    <div class="adv-group" id="adv-group" hidden>
+      <button class="nav" data-go="adv-shot">分镜精修</button>
+      <button class="nav" data-go="adv-lib">风格与素材库</button>
+      <button class="nav" data-go="adv-tools">工具箱</button>
+      <button class="nav" data-go="adv-sys">运行环境</button>
+    </div>
+    <button class="switch" id="adv-switch" aria-pressed="false"><span>高级功能</span><i aria-hidden="true"></i></button>
+    <div class="switch-hint" id="adv-hint">平时用不到：自己动手调镜头、管理风格素材时再打开</div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="proto-bar">
+      <span>原型：用的是你项目里的真实视频和检查结果，按钮只演示流程，不会改动任何文件。</span>
+      <button id="why-btn">这一页改了什么？</button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<aside class="why" id="why" hidden aria-label="改动说明">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="why-title">改了什么</h3><button class="btn ghost" id="why-close" aria-label="关闭">关闭</button></div>
+  <div id="why-body"></div>
+</aside>
+
+<div class="backdrop" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" id="dialog"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const F = "/files/projects/";
+const V = {
+  task: {
+    id: "P-TASK-20261208-01", title: "跨境付汇证据链小科普", meta: "视频号竖屏 · 26 秒 · 暗房审片台风格",
+    aspect: "9:16", latest: 2, poster: F + "P-TASK-20261208-01/review/covers/v002-f612.png",
+    src: { 1: F + "P-TASK-20261208-01/exports/v001.mp4", 2: F + "P-TASK-20261208-01/exports/v002.mp4" },
+    change: { 2: "修了结尾背景里残留的「税」字（和「差别不在税率」这句话矛盾）。", 1: "第一版。" },
+    voice: "电脑合成的占位配音",
+    qc: [
+      { id: "q1", t: 23.5, title: "结尾有 2.5 秒没有声音", why: "一般建议不超过 1.5 秒。如果是故意留给观众看结论的落版画面，可以不管。" },
+      { id: "q2", t: 0, title: "第一帧几乎全黑", why: "视频号用第一帧当预览时会是黑的。已经单独设了封面（20.4 秒那一帧），一般不影响。" }
+    ]
+  },
+  alpha: {
+    id: "PROJECT-S12-ALPHA-SAMPLE", title: "透明叠加样例：章节标题与人名条", meta: "横屏 · 10 秒 · 透明底，可叠在别的视频上",
+    aspect: "16:9", latest: 2,
+    src: { 1: F + "PROJECT-S12-ALPHA-SAMPLE/exports/v001.mp4", 2: F + "PROJECT-S12-ALPHA-SAMPLE/exports/v002.mp4" },
+    fix: { t: 7.5, ask: "朱红色在苹果设备（Final Cut Pro、预览）里偏橙。", reply: "给视频补上了颜色标记。现在苹果设备上看到的朱红色和设计值一致。" }
+  },
+  demo: {
+    id: "P-TASK-20261208-01-S14DEMO", title: "跨境付汇证据链 · 精修演示", meta: "竖屏 · 26 秒 · 演示「直接改时间点」的副本",
+    aspect: "9:16", latest: 2,
+    src: { 1: F + "P-TASK-20261208-01-S14DEMO/exports/v001.mp4", 2: F + "P-TASK-20261208-01-S14DEMO/exports/v002.mp4" },
+    change: { 2: "右侧数字晚 0.3 秒出现，跟上口播。", 1: "第一版。" }, voice: "电脑合成的占位配音", qc: []
+  }
+};
+const SAMPLES = [
+  { title: "1203 美国对外投资安全审查全稿深度解析", meta: "竖屏 · 暗房审片台 · 标杆", src: F + "PROJECT-S3-FULL-OISP/exports/v003.mp4" },
+  { title: "精密光学双波长干涉校准系统", meta: "横屏 · 精密光学实验室 · 标杆", src: F + "PROJECT-S5-OPTICS-FULL/exports/v004.mp4" },
+  { title: "时序脉冲：精密光学机械动力学", meta: "横屏 · 标杆", src: F + "PROJECT-S3-VISUAL-16X9/exports/v002.mp4" },
+  { title: "暗房审片台：离岸穿透误区", meta: "竖屏 · 暗房审片台 · 标杆", src: F + "PROJECT-M3-DIRECTOR/exports/m3-director-v002.mp4" }
+];
+
+const S = { adv: false, notes: { task: [], demo: [] }, qcDone: {}, sent: {}, accepted: {}, confirmed: false, ver: {} };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (t) => { const m = Math.floor(t / 60), s = (t % 60).toFixed(1); return `${m}:${s.padStart(4, "0")}`; };
+const thumb = (src, t = 8) => `<video muted preload="metadata" playsinline src="${src}#t=${t}" aria-hidden="true"></video>`;
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); }
+function modal(html) { $("#dialog").innerHTML = html; $("#modal").hidden = false; const f = $("#dialog button, #dialog input"); f && f.focus(); }
+function closeModal() { $("#modal").hidden = true; }
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.dataset.close != null) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); $("#why").hidden = true; } });
+
+function todoCount() {
+  let n = 0;
+  if (!S.accepted.task) n++;
+  if (!S.confirmed) n++;
+  if (!S.accepted.demo) n++;
+  return n;
+}
+
+/* ---------- 页面 ---------- */
+const pages = {};
+
+pages.inbox = () => {
+  const items = [];
+  if (!S.accepted.task) items.push(`
+    <div class="todo">
+      <div class="thumb"><img src="${V.task.poster}" alt=""></div>
+      <div><span class="state s-review">第 2 版做好了，等你看</span><h3>${V.task.title}</h3><p>${V.task.change[2]}</p></div>
+      <button class="btn primary big" data-go="watch/task">去看片</button>
+    </div>`);
+  if (!S.confirmed) items.push(`
+    <div class="todo">
+      <div class="thumb">${thumb(V.alpha.src[2], 7.5)}</div>
+      <div><span class="state s-confirm">改好了 1 处，等你确认</span><h3>${V.alpha.title}</h3><p>问题（Agent 自查发现）：${V.alpha.fix.ask}</p></div>
+      <button class="btn primary big" data-go="confirm">看改动</button>
+    </div>`);
+  if (!S.accepted.demo) items.push(`
+    <div class="todo">
+      <div class="thumb">${thumb(V.demo.src[2], 20.5)}</div>
+      <div><span class="state s-review">第 2 版做好了，等你看</span><h3>${V.demo.title}</h3><p>${V.demo.change[2]}</p></div>
+      <button class="btn primary big" data-go="watch/demo">去看片</button>
+    </div>`);
+  return `
+  <div class="page">
+    <h1>${items.length ? `有 ${items.length} 件事等你` : "暂时没有要你处理的事"}</h1>
+    <p class="lede">每件事只有一个按钮：点它就是现在该做的那一步。</p>
+    ${items.join("") || `<div class="empty">都处理完了。要做新视频，点左边「做新视频」。</div>`}
+
+    <h2>Agent 正在做 <small>不用你操作，做好了会出现在上面</small></h2>
+    <div class="making">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b>（示例）个税年度汇算三个误区</b><span class="state s-making">制作中 · 约 10 分钟后可看小样</span></div>
+      <div class="steps" aria-label="进度">
+        <div class="step ok">理解需求</div><div class="step ok">写分镜</div><div class="step now">做画面</div><div class="step">自动检查</div><div class="step">给你看</div>
+      </div>
+    </div>
+
+    <h2>最近完成 <small>验收过的视频，随时可以重新下载</small></h2>
+    ${S.accepted.task || S.accepted.demo ? doneList() : `<div class="empty">还没有验收过的视频。</div>`}
+  </div>`;
+};
+function doneList() {
+  return [["task", V.task], ["demo", V.demo]].filter(([k]) => S.accepted[k]).map(([k, v]) => `
+    <div class="todo"><div class="thumb">${thumb(v.src[2], 20)}</div>
+    <div><span class="state s-done">已完成 · 第 ${v.latest} 版</span><h3>${v.title}</h3><p>${v.meta}</p></div>
+    <button class="btn" data-act="deliver" data-k="${k}">下载</button></div>`).join("");
+}
+
+pages.new = () => `
+  <div class="page">
+    <h1>做新视频</h1>
+    <p class="lede">写清楚要什么，交给 Agent。只有前三项必填，其余不填 Agent 会自己判断。</p>
+    <div class="form">
+      <div class="card">
+        <div class="field"><label for="f-title">视频叫什么</label><input type="text" id="f-title" placeholder="例如：名义税率对比"></div>
+        <div class="field"><label for="f-script">口播稿，或者你想要什么<span class="hint">有现成的稿子就直接贴</span></label><textarea id="f-script" placeholder="一笔跨境服务费要付出去，财务最怕的不是税多，而是材料对不上……"></textarea></div>
+        <div class="field"><span class="lab">发在哪种屏幕上</span>
+          <div class="pick two" role="radiogroup">
+            <button class="opt" role="radio" aria-checked="true" data-pick="ratio"><div class="ratio"><i style="width:18px;height:30px"></i><div><b>竖屏 9:16</b><span>视频号、抖音、小红书</span></div></div></button>
+            <button class="opt" role="radio" aria-checked="false" data-pick="ratio"><div class="ratio"><i style="width:32px;height:18px"></i><div><b>横屏 16:9</b><span>B 站、发布会、网页</span></div></div></button>
+          </div>
+        </div>
+        <div class="field"><span class="lab">画面风格</span>
+          <div class="pick three" role="radiogroup">
+            <button class="opt" role="radio" aria-checked="false" data-pick="style"><b>暗房审片台</b><div class="sw"><i style="background:#0A0D12"></i><i style="background:#EFE9DC"></i><i style="background:#DF3628"></i><i style="background:#C8A86B"></i></div><span>深色底、朱红证据线，适合财税法规</span></button>
+            <button class="opt" role="radio" aria-checked="false" data-pick="style"><b>精密光学实验室</b><div class="sw"><i style="background:#0B0F14"></i><i style="background:#E2E8F0"></i><i style="background:#38BDF8"></i><i style="background:#D4A72C"></i></div><span>冷色科技感，适合技术原理</span></button>
+            <button class="opt" role="radio" aria-checked="true" data-pick="style"><b>让 Agent 选</b><div class="sw"><i style="background:var(--subtle)"></i><i style="background:var(--subtle)"></i></div><span>按内容自动挑最合适的</span></button>
+          </div>
+        </div>
+        <details class="more">
+          <summary>更多要求（可不填）</summary>
+          <div style="margin-top:16px">
+            <div class="field"><label for="f-len">大概多长</label><input type="text" id="f-len" placeholder="例如：30 秒左右；不填按稿子长度"></div>
+            <div class="field"><span class="lab">配音</span>
+              <div class="pick three" role="radiogroup">
+                <button class="opt" role="radio" aria-checked="true" data-pick="voice"><b>先用电脑配音</b><span>最快，之后可换</span></button>
+                <button class="opt" role="radio" aria-checked="false" data-pick="voice"><b>AI 真人感配音</b><span>本机生成，慢一些</span></button>
+                <button class="opt" role="radio" aria-checked="false" data-pick="voice"><b>我上传录音</b><span>你自己录好的</span></button>
+              </div>
+            </div>
+            <div class="field"><label for="f-files">要用到的图片、视频、Logo</label><input type="file" id="f-files" multiple></div>
+            <div class="field"><label for="f-note">其他要求</label><input type="text" id="f-note" placeholder="参考哪个片子、不要出现什么、什么时候要"></div>
+          </div>
+        </details>
+      </div>
+      <div class="side-note">
+        <div class="card">
+          <div class="field" style="margin-bottom:16px"><span class="lab">Agent 先给你看什么</span>
+            <div class="pick" role="radiogroup">
+              <button class="opt" role="radio" aria-checked="false" data-pick="first"><b>文字分镜</b><span>几分钟。先确认每一幕讲什么、怎么表现</span></button>
+              <button class="opt" role="radio" aria-checked="true" data-pick="first"><b>先做 20 秒小样（推荐）</b><span>先看风格对不对，再做全片，返工最少</span></button>
+              <button class="opt" role="radio" aria-checked="false" data-pick="first"><b>直接做完整版</b><span>最省事，但方向不对时返工最多</span></button>
+            </div>
+          </div>
+          <button class="btn primary big" style="width:100%" data-act="submit">交给 Agent</button>
+          <ol>
+            <li>你点「交给 Agent」</li>
+            <li>到 Claude 对话里发一句话让它开工</li>
+            <li>做好了出现在「待我处理」</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+pages.watch = (k) => {
+  const v = V[k];
+  const ver = S.ver[k] || v.latest;
+  const notes = S.notes[k];
+  const draft = notes.filter((n) => n.st === "draft");
+  const qcOpen = v.qc.filter((q) => !S.qcDone[q.id]);
+  const accepted = S.accepted[k];
+  let decide;
+  if (accepted) decide = `<button class="btn big" data-act="deliver" data-k="${k}">已验收 · 下载文件</button><p>验收的是第 ${v.latest} 版</p>`;
+  else if (S.sent[k]) decide = `<button class="btn big" disabled>Agent 修改中…</button><p>改好后会回到「待我处理」，到时只看改了的地方</p>`;
+  else if (draft.length) decide = `<button class="btn red big" data-act="send" data-k="${k}">把 ${draft.length} 条意见交给 Agent 改</button><p>还想再加意见可以继续点画面</p>`;
+  else decide = `<button class="btn primary big" data-act="accept" data-k="${k}">满意，验收第 ${v.latest} 版</button><p>不满意？暂停视频，点画面上要改的地方写一句</p>`;
+
+  return `
+  <div class="page" style="max-width:1280px">
+    <button class="back" data-go="inbox">← 回到待我处理</button>
+    <div class="watch-head">
+      <div><h1 style="font-size:24px">${v.title}</h1><div style="color:var(--ink-3);font-size:14px">${v.meta}</div></div>
+      <div class="ver" role="group" aria-label="版本">${[...Array(v.latest)].map((_, i) => `<button data-ver="${i + 1}" data-k="${k}" class="${ver === i + 1 ? "on" : ""}">第 ${i + 1} 版${i + 1 === v.latest ? "（最新）" : ""}</button>`).join("")}</div>
+    </div>
+    <div class="watch">
+      <div>
+        <div class="stage" id="stage"><video id="vid" src="${v.src[ver]}" controls playsinline preload="metadata"></video></div>
+        <div class="stage-tip"><span>暂停后点画面，就在那个位置记一条意见</span><button class="chip-btn" data-act="compare" data-k="${k}">和上一版并排看</button></div>
+        <details class="tools"><summary>更多看片工具</summary>
+          <div class="row">
+            <button class="chip-btn" data-act="step" data-d="-1">后退一帧</button>
+            <button class="chip-btn" data-act="step" data-d="1">前进一帧</button>
+            <button class="chip-btn" data-act="rate" data-r="0.5">慢放</button>
+            <button class="chip-btn" data-act="rate" data-r="1">正常速度</button>
+            <button class="chip-btn" data-act="fake" data-msg="已显示平台遮挡区（按钮、字幕会被盖住的位置）">显示平台遮挡区</button>
+            <button class="chip-btn" data-act="fake" data-msg="已把当前画面设为封面">用这一帧当封面</button>
+          </div>
+        </details>
+      </div>
+      <div class="panel">
+        <div class="panel-sec"><h4>这一版改了什么</h4><div class="note">${v.change[ver]}</div>
+          ${v.voice ? `<div class="warn" style="margin-top:10px">现在是${v.voice}。正式发布前建议换配音，在「全部视频」里可以换。</div>` : ""}
+        </div>
+        <div class="panel-sec">
+          <h4>我的意见 <small>${notes.length ? `${notes.length} 条` : "还没有"}</small></h4>
+          <div id="compose" class="compose" hidden>
+            <div class="where" id="where"></div>
+            <textarea id="cm-text" placeholder="说一句要怎么改，例如：这里的数字太小，看不清"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end"><button class="btn ghost" data-act="cancel-note">取消</button><button class="btn primary" data-act="save-note" data-k="${k}">记下</button></div>
+          </div>
+          ${notes.map((n) => `<div class="cm"><div class="cm-top"><button class="tc" data-seek="${n.t}">${fmt(n.t)}</button><span class="tag ${n.st === "draft" ? "t-draft" : "t-fix"}">${n.st === "draft" ? "还没交给 Agent" : "Agent 修改中"}</span></div>${esc(n.text)}</div>`).join("") || `<div style="color:var(--ink-3);font-size:14px" id="no-notes">暂停视频，点画面上想改的地方。</div>`}
+        </div>
+        <div class="panel-sec">
+          <h4>自动检查 <small>${qcOpen.length ? `${qcOpen.length} 处请你判断` : "没有问题"}</small></h4>
+          ${v.qc.map((q) => `<div class="qc ${S.qcDone[q.id] ? "resolved" : ""}"><b>${q.title} <button class="tc" data-seek="${q.t}">${fmt(q.t)}</button></b><p>${q.why}</p>
+            ${S.qcDone[q.id] ? `<p>${S.qcDone[q.id]}</p>` : `<div class="acts"><button class="btn" data-act="qc" data-q="${q.id}" data-v="ok" data-k="${k}">没问题</button><button class="btn" data-act="qc" data-q="${q.id}" data-v="fix" data-k="${k}">请 Agent 改</button></div>`}</div>`).join("") || `<div style="color:var(--ink-3);font-size:14px">画面、声音、时长都检查过了。</div>`}
+        </div>
+        <div class="decide">${decide}</div>
+      </div>
+    </div>
+  </div>`;
+};
+
+pages.confirm = () => {
+  const v = V.alpha;
+  return `
+  <div class="page" style="max-width:1280px">
+    <button class="back" data-go="inbox">← 回到待我处理</button>
+    <h1 style="font-size:24px">${v.title}</h1>
+    <p class="lede">Agent 改了 1 处。左右两边自动跳到同一时刻（${fmt(v.fix.t)}），一起播放。</p>
+    <div class="cmp">
+      <figure><figcaption><span>改之前 · 第 1 版</span><span>${fmt(v.fix.t)}</span></figcaption><video id="ca" src="${v.src[1]}#t=${v.fix.t}" muted playsinline preload="auto"></video></figure>
+      <figure><figcaption><span>改之后 · 第 2 版</span><span>${fmt(v.fix.t)}</span></figcaption><video id="cb" src="${v.src[2]}#t=${v.fix.t}" muted playsinline preload="auto"></video></figure>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="chip-btn" data-act="both-play">两边一起播放</button><button class="chip-btn" data-act="both-reset">回到改动处</button></div>
+    <div class="cmp-q">
+      <div><blockquote>问题：${v.fix.ask}</blockquote><p style="margin-bottom:6px">这条是 Agent 自查时发现的；你提的意见也会这样显示「你说的」。</p><p>Agent 怎么改的：${v.fix.reply}</p></div>
+      <div style="display:flex;gap:8px">${S.confirmed ? `<span class="state s-done">已确认</span>` : `<button class="btn" data-act="reject">还不行，再说一句</button><button class="btn primary big" data-act="confirm-ok">改好了</button>`}</div>
+    </div>
+  </div>`;
+};
+
+pages.all = () => {
+  const mine = [["task", V.task], ["alpha", V.alpha], ["demo", V.demo]].map(([k, v]) => {
+    const st = S.accepted[k] ? ["s-done", "已完成"] : k === "alpha" && !S.confirmed ? ["s-confirm", "等你确认修改"] : S.sent[k] ? ["s-making", "Agent 修改中"] : ["s-review", "等你看"];
+    return `<button class="tile" data-go="${k === "alpha" ? "confirm" : "watch/" + k}"><div class="tthumb">${thumb(v.src[v.latest], k === "alpha" ? 7.5 : 20)}</div><div class="tbody"><span class="state ${st[0]}">${st[1]}</span><b>${v.title}</b><span class="meta">${v.meta}</span></div></button>`;
+  }).join("");
+  return `
+  <div class="page">
+    <h1>全部视频</h1>
+    <p class="lede">你下过单的视频都在这里。</p>
+    <div class="filters"><button class="chip-btn" style="background:var(--ink);color:#fff;border-color:var(--ink)">全部 3</button><button class="chip-btn">等我处理 3</button><button class="chip-btn">制作中 0</button><button class="chip-btn">已完成 0</button></div>
+    <div class="grid">${mine}</div>
+    <h2>样片与测试 <small>系统自带的标杆片和开发测试片（26 个），可以当作风格参考</small></h2>
+    <details><summary style="cursor:pointer;color:var(--ink-2)">展开看看</summary>
+      <div class="grid" style="margin-top:14px">${SAMPLES.map((s) => `<div class="tile"><div class="tthumb">${thumb(s.src, 10)}</div><div class="tbody"><b>${s.title}</b><span class="meta">${s.meta}</span><div style="margin-top:8px"><button class="chip-btn" data-act="fake" data-msg="会打开「做新视频」，并预选这个风格">照这个风格做一个</button></div></div></div>`).join("")}</div>
+    </details>
+  </div>`;
+};
+
+const ADV = {
+  "adv-shot": ["分镜精修", "自己动手改某一镜：直接改出现时间、改文字；其余改动写成意见交给 Agent。功能和现在的「镜头精修」一样，只换说法。", [
+    ["编译时间轴 (plan)", "重新排时间", "改了稿子或分镜后，让每一幕重新对齐口播"],
+    ["配方装配 (assemble)", "按模板生成画面", "按选好的镜头模板把画面拼出来"],
+    ["检查 (check)", "自动检查", "检查画面、声音、时长有没有问题"],
+    ["进入修订 (revise)", "开始修改", "把这一版标为「要改」，之后出新版本"],
+    ["导出成片 (render)", "生成视频文件", "把画面渲染成 MP4"],
+    ["SC01", "第 1 镜", "镜头编号"],
+    ["AVS:CUES / director-craft.md", "（不显示）", "提示改成「这一镜的时间还不能在这里直接改，交给 Agent」"]]],
+  "adv-lib": ["风格与素材库", "风格、镜头模板、素材和参考片都放在这里。Agent 做片时会自己来这里取。", [
+    ["资产与基因库", "风格与素材库", ""],
+    ["风格系统 / STYLE-002@1.0.0", "风格「暗房审片台」· 正式版", "编号只在悬停时显示"],
+    ["场景配方", "镜头模板", "可复用的一镜做法，例如「标题怎么进场」"],
+    ["L5 已批准 · 只读锁定", "正式版（不能再改）", ""],
+    ["1.1.0 候选 / 晋升为 L5 正式版", "试用版 / 设为正式版", ""],
+    ["新建风格候选 (S5)", "新建风格", ""],
+    ["多参考混合校验 (AT-30)", "检查两个风格能不能混用", ""],
+    ["私有素材与上传", "我的素材", ""]]],
+  "adv-tools": ["工具箱", "本机安装的辅助工具，例如去背景、放大、提取主色。由你手动运行。", [
+    ["工具箱 · watch / trial / adopt", "可用 / 试用中 / 不推荐", ""]]],
+  "adv-sys": ["运行环境", "排查问题时才用：检查电脑上需要的软件是否齐全，或跑一遍系统自测。", [
+    ["环境自检 (doctor)", "检查运行环境", ""],
+    ["最小回归集 (AT-11/12/30)", "跑一遍系统自测", "约几分钟，只在系统出问题时用"],
+    ["任务控制台", "后台任务", "默认收起；有任务在跑时右下角显示一个小进度点"],
+    ["刷新索引 / 同步目录索引", "（自动完成，不显示按钮）", ""]]]
+};
+for (const [key, [title, desc, rows]] of Object.entries(ADV)) {
+  pages[key] = () => `
+  <div class="page adv-page">
+    <h1>${title}</h1><p class="lede">${desc}</p>
+    <div class="card"><b>原型里这一页只列出「改名对照」</b>，功能本身保持现状，正式改版时逐个替换说法。
+      <table class="rename" style="margin-top:14px"><thead><tr><th>现在</th><th>改成</th><th>说明</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+  </div>`;
+}
+
+/* ---------- 改动说明 ---------- */
+const WHY = {
+  inbox: ["首页：待我处理", [
+    "<span class='was'>任务 / 项目总览两个入口</span> → 合并成「待我处理」，打开就知道该干什么",
+    "<span class='was'>待验收 · 导出 2 版 (v002) · STYLE-002@1.0.0 · html-director</span> → 「第 2 版做好了，等你看」，再写一句这版改了什么",
+    "每张卡只有一个按钮，按钮名就是下一步",
+    "Agent 在做的事单独一栏，写明「不用你操作」",
+    "<span class='was'>标杆与测试 (26)</span> 从首页移走，放到「全部视频」最下面并默认折叠"]],
+  new: ["做新视频", [
+    "<span class='was'>下发新任务</span> → 做新视频",
+    "必填只剩 3 项；时长、配音、素材、备注收进「更多要求」",
+    "<span class='was'>风格下拉框：STYLE-002@1.0.0</span> → 带色块的风格卡片，写明适合什么内容",
+    "<span class='was'>先看分镜 / 先做小样 / 做完整初稿三个并列按钮</span> → 先选「Agent 先给你看什么」，再点唯一的「交给 Agent」",
+    "提交后明确告诉你下一步：复制一句话发给 Claude（因为工作台不会自己启动 Agent）"]],
+  watch: ["看片提意见", [
+    "按钮从 <b>40 个</b>减到常驻 <b>3–4 个</b>",
+    "<span class='was'>成片播放 / 并排对照 / HTML 实时 / 全片关键帧</span> → 默认只有播放；并排对比是一个按钮；逐帧、慢放、遮挡区、封面收进「更多看片工具」",
+    "<span class='was'>批注 / 质检 / 交付与分诊 / 脚本与规范四个标签页</span> → 一栏从上往下：这一版改了什么 → 我的意见 → 自动检查 → 决定",
+    "<span class='was'>edge-silence needs-review tailSec 2.498</span> → 「结尾有 2.5 秒没有声音」，附说明和「没问题 / 请 Agent 改」",
+    "<span class='was'>仅此处 / 以后同风格都这样做 / 维度 / 级别 / 所属幕 / 归因</span> → 只写一句话；分类由 Agent 自己判断",
+    "<span class='was'>复制修订指令</span> → 「把 N 条意见交给 Agent 改」",
+    "<span class='was'>批准为正式成片 + 下载 MP4 / MOV / 三底联系表 / HTML 作品</span> → 底部唯一的决定按钮；验收后才出现下载"]],
+  confirm: ["确认修改", [
+    "<span class='was'>FIX-v002 · 完成 · v001 → v002 · 已修复 1 / 1 条 · 逐条对照确认</span> → 左右并排，自动跳到改动那一刻",
+    "上面写「你说的」，下面写「Agent 怎么改的」，只有两个按钮：改好了 / 还不行",
+    "<span class='was'>color · local-project · 必改 · 待你确认</span> 这类标签不再显示"]],
+  all: ["全部视频", [
+    "<span class='was'>我的作品 / 标杆与测试 / 运行分析 + 进行中 / 已批准 / 全部 + 引擎下拉 + 排序下拉</span> → 一排按状态的筛选",
+    "引擎名（html-director、remotion、hyperframes）不再显示",
+    "样片可以「照这个风格做一个」"]],
+  adv: ["高级功能", [
+    "左下角开关，默认关闭；打开后多出四项：分镜精修、风格与素材库、工具箱、运行环境",
+    "<span class='was'>环境自检 (doctor)、最小回归集 (AT-11/12/30)</span> 从侧栏常驻位置移到「运行环境」",
+    "<span class='was'>顶栏 plan / assemble / check / revise / render</span> 只在「分镜精修」里出现，并改成中文动作",
+    "<span class='was'>左下角「当前项目」卡片 + 每页一个项目下拉框</span> → 去掉；从哪个视频点进来就是哪个"]]
+};
+function openWhy() {
+  const key = location.hash.slice(1).split("/")[0] || "inbox";
+  const w = WHY[key.startsWith("adv") ? "adv" : key] || WHY.inbox;
+  $("#why-title").textContent = w[0];
+  $("#why-body").innerHTML = `<ul>${w[1].map((x) => `<li>${x}</li>`).join("")}</ul><p style="color:var(--ink-3);font-size:13px">划线的是现在工作台上的写法。</p>`;
+  $("#why").hidden = false;
+}
+$("#why-btn").onclick = openWhy;
+$("#why-close").onclick = () => ($("#why").hidden = true);
+
+/* ---------- 路由与交互 ---------- */
+function render() {
+  const old = $("#vid"); const keep = old ? { t: old.currentTime, src: old.getAttribute("src") } : null;
+  const [route, arg] = (location.hash.slice(1) || "inbox").split("/");
+  const fn = pages[route] || pages.inbox;
+  $("#view").innerHTML = fn(arg);
+  document.querySelectorAll(".nav").forEach((b) => b.classList.toggle("on", b.dataset.go === route || (route === "watch" || route === "confirm") && b.dataset.go === "inbox"));
+  const n = todoCount();
+  $("#badge").textContent = n; $("#badge").hidden = !n;
+  const nv = $("#vid");
+  if (keep && nv && nv.getAttribute("src") === keep.src) nv.addEventListener("loadedmetadata", () => (nv.currentTime = keep.t), { once: true });
+  else $("#main").scrollTop = 0;
+  if (!$("#why").hidden) openWhy();
+  if (route === "watch") bindStage(arg);
+}
+window.addEventListener("hashchange", render);
+
+let pending = null;
+function bindStage(k) {
+  const vid = $("#vid"), stage = $("#stage");
+  vid.addEventListener("click", (e) => {
+    if (!vid.paused) return;
+    const r = vid.getBoundingClientRect();
+    if (e.clientY > r.bottom - 48) return;
+    e.preventDefault();
+    const sr = stage.getBoundingClientRect();
+    stage.querySelectorAll(".pin").forEach((p) => p.remove());
+    const pin = document.createElement("div"); pin.className = "pin";
+    pin.style.left = e.clientX - sr.left + "px"; pin.style.top = e.clientY - sr.top + "px";
+    stage.appendChild(pin);
+    pending = { t: vid.currentTime };
+    const nn = $("#no-notes"); nn && (nn.hidden = true);
+    $("#compose").hidden = false;
+    $("#where").textContent = `位置：${fmt(vid.currentTime)}，画面上红点处。会自动带上这一帧截图和这时的口播。`;
+    $("#cm-text").focus();
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-go],[data-act],[data-ver],[data-seek],[data-pick]");
+  if (!t) return;
+  if (t.dataset.go) { location.hash = t.dataset.go; return; }
+  if (t.dataset.ver) { S.ver[t.dataset.k] = +t.dataset.ver; render(); return; }
+  if (t.dataset.seek != null) { const v = $("#vid"); if (v) { v.currentTime = +t.dataset.seek; v.pause(); } return; }
+  if (t.dataset.pick) { t.parentElement.querySelectorAll("[data-pick]").forEach((o) => o.setAttribute("aria-checked", o === t ? "true" : "false")); return; }
+  const a = t.dataset.act, k = t.dataset.k;
+  const vid = $("#vid");
+  switch (a) {
+    case "step": if (vid) { vid.pause(); vid.currentTime += (+t.dataset.d) / 30; } break;
+    case "rate": if (vid) vid.playbackRate = +t.dataset.r; toast(t.dataset.r === "1" ? "正常速度" : "慢放 0.5 倍"); break;
+    case "fake": toast(t.dataset.msg); break;
+    case "cancel-note": $("#compose").hidden = true; $("#stage").querySelectorAll(".pin").forEach((p) => p.remove()); break;
+    case "save-note": {
+      const text = $("#cm-text").value.trim();
+      if (!text) { $("#cm-text").focus(); return; }
+      S.notes[k].push({ t: pending ? pending.t : 0, text, st: "draft" }); pending = null; render(); toast("记下了。可以继续提，最后一起交给 Agent"); break;
+    }
+    case "qc": {
+      const q = t.dataset.q;
+      if (t.dataset.v === "ok") S.qcDone[q] = "你标了「没问题」";
+      else { S.qcDone[q] = "已转成一条意见"; const item = V[k].qc.find((x) => x.id === q); S.notes[k].push({ t: item.t, text: `自动检查：${item.title}，请处理`, st: "draft" }); }
+      render(); break;
+    }
+    case "send": {
+      const n = S.notes[k].filter((x) => x.st === "draft").length;
+      modal(`<h3>${n} 条意见已记下</h3><p class="sub">工作台不会自己叫醒 Agent。到 Claude 对话里发下面这句话，它就会开始改：</p>
+        <div class="copy"><code>改一下「${V[k].title}」的意见</code><button class="btn" data-act="copy">复制</button></div>
+        <p class="sub" style="margin-top:14px">改好后，这个视频会回到「待我处理」，到时只需要看改过的地方。</p>
+        <div class="foot"><button class="btn primary" data-act="sent-ok" data-k="${k}">知道了</button></div>`);
+      break;
+    }
+    case "copy": toast("已复制，去 Claude 对话里粘贴发送"); break;
+    case "sent-ok": S.notes[k].forEach((x) => (x.st = "sent")); S.sent[k] = true; closeModal(); render(); break;
+    case "accept": {
+      const v = V[k];
+      const openQc = v.qc.filter((q) => !S.qcDone[q.id]).length;
+      modal(`<h3>验收第 ${v.latest} 版</h3><p class="sub">${v.title} · ${v.meta}</p>
+        ${openQc ? `<div class="warn">还有 ${openQc} 处自动检查你没看。验收前建议先点「没问题」或「请 Agent 改」。</div>` : ""}
+        ${v.voice ? `<div class="warn">现在是${v.voice}。可以先验收画面，配音换好后再出一版。</div>` : ""}
+        <label class="check"><input type="checkbox" id="ok-box"> <span>我从头到尾看完了，这一版可以用</span></label>
+        <div class="foot"><button class="btn ghost" data-close>再看看</button><button class="btn primary" data-act="accept-ok" data-k="${k}">验收</button></div>`);
+      break;
+    }
+    case "accept-ok": if (!$("#ok-box").checked) { toast("先勾选「我从头到尾看完了」"); return; } S.accepted[k] = true; closeModal(); render(); setTimeout(() => deliver(k), 60); break;
+    case "deliver": deliver(k); break;
+    case "dl": toast("原型：这里会下载文件"); break;
+    case "compare": {
+      const v = V[k];
+      if (v.latest < 2) { toast("只有一版，没有可对比的"); return; }
+      modal(`<h3>第 ${v.latest - 1} 版和第 ${v.latest} 版并排看</h3><p class="sub">这一版改了：${v.change[v.latest]}</p>
+        <div class="cmp" style="grid-template-columns:1fr 1fr"><figure><figcaption>第 ${v.latest - 1} 版</figcaption><video src="${v.src[v.latest - 1]}#t=20" controls muted preload="metadata" style="max-height:52vh;width:auto;margin:auto"></video></figure>
+        <figure><figcaption>第 ${v.latest} 版</figcaption><video src="${v.src[v.latest]}#t=20" controls muted preload="metadata" style="max-height:52vh;width:auto;margin:auto"></video></figure></div>
+        <div class="foot"><button class="btn primary" data-close>关闭</button></div>`);
+      $("#dialog").style.width = "min(900px,100%)";
+      break;
+    }
+    case "both-play": { const A = $("#ca"), B = $("#cb"); [A, B].forEach((x) => { x.currentTime = Math.max(0, V.alpha.fix.t - 1.5); x.play(); }); break; }
+    case "both-reset": { [$("#ca"), $("#cb")].forEach((x) => { x.pause(); x.currentTime = V.alpha.fix.t; }); break; }
+    case "confirm-ok": S.confirmed = true; render(); toast("已确认。这个视频回到「等你看」，可以去验收"); break;
+    case "reject": modal(`<h3>哪里还不行？</h3><p class="sub">说一句就行，会和改之后的画面一起交给 Agent。</p><textarea placeholder="例如：还是有点偏橙，再红一点"></textarea>
+      <div class="foot"><button class="btn ghost" data-close>取消</button><button class="btn primary" data-act="fake-close" data-msg="已退回给 Agent">退回给 Agent</button></div>`); break;
+    case "fake-close": closeModal(); toast(t.dataset.msg); break;
+    case "submit": {
+      const title = $("#f-title").value.trim() || "未命名视频";
+      modal(`<h3>已交给 Agent</h3><p class="sub">「${esc(title)}」已经建好。到 Claude 对话里发下面这句话，Agent 就开工：</p>
+        <div class="copy"><code>做任务 TASK-20261210-01</code><button class="btn" data-act="copy">复制</button></div>
+        <p class="sub" style="margin-top:14px">做好小样后会出现在「待我处理」。</p>
+        <div class="foot"><button class="btn primary" data-act="fake-close" data-msg="原型：不会真的建任务">知道了</button></div>`);
+      break;
+    }
+  }
+});
+function deliver(k) {
+  const v = V[k];
+  const vertical = v.aspect === "9:16";
+  modal(`<h3>验收完成，下载文件</h3><p class="sub">${v.title} · 第 ${v.latest} 版</p>
+    <ul class="files">
+      <li><div>视频<br><span>${vertical ? "竖屏 1080×1920，适合视频号 / 抖音" : "横屏 1920×1080"}</span></div><button class="btn primary" data-act="dl">下载</button></li>
+      <li><div>字幕文件<br><span>上传平台时可选，方便搜索</span></div><button class="btn" data-act="dl">下载</button></li>
+      <li><div>封面图<br><span>20.4 秒那一帧</span></div><button class="btn" data-act="dl">下载</button></li>
+    </ul>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ink-2);font-size:14px">其他格式</summary>
+      <ul class="files"><li><div>透明底视频<br><span>叠在别的视频上用（剪辑软件）</span></div><button class="btn" data-act="dl">下载</button></li>
+      <li><div>网页版<br><span>一个文件，双击用浏览器打开就能播放</span></div><button class="btn" data-act="dl">下载</button></li></ul>
+    </details>
+    <div class="foot"><button class="btn primary" data-close>完成</button></div>`);
+}
+
+$("#adv-switch").onclick = () => {
+  S.adv = !S.adv;
+  $("#adv-switch").setAttribute("aria-pressed", S.adv);
+  $("#adv-group").hidden = !S.adv;
+  $("#adv-hint").hidden = S.adv;
+  if (!S.adv && location.hash.startsWith("#adv")) location.hash = "inbox";
+};
+render();
+</script>
+</body>
+</html>
