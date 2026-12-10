@@ -758,6 +758,12 @@ async function run() {
     await page.click("#cf-ok");
     await page.waitForFunction(() => location.hash === "#watch/PROJECT-E2E-S15" && document.querySelector("#wz-accept"));
     assert.equal(s15Fb()[0].status, "verified");
+    // A2 在真实情形下也要成立：两个版本 + 两处需要你判断的检查项
+    const visibleBtns2 = await page.$$eval("#main-canvas button", (els) => els.filter((b) => {
+      const r = b.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && !b.closest("details:not([open])");
+    }).length);
+    assert.ok(visibleBtns2 <= 10, `改过一轮后看片页可见按钮应 ≤ 10，实际 ${visibleBtns2}`);
 
     // 15. S15-J7：自动检查「没问题」→ 验收（勾选看完）→ 下载面板
     await page.waitForSelector("[data-ack]");

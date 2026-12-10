@@ -74,7 +74,10 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       <button class="wz-back" type="button" id="wz-back">← 回到${backRoute === "videos" ? "全部视频" : "待我处理"}</button>
       <div class="wz-head">
         <div><h2 class="page-h">${userText(title)}</h2><p class="page-lede">${escapeHtml(meta)}</p></div>
-        ${exps().length > 1 ? `<div class="seg-ver" role="group" aria-label="版本">${verBtns}</div>` : ""}
+        ${exps().length === 2 ? `<div class="seg-ver" role="group" aria-label="版本">${verBtns}</div>` : ""}
+        ${exps().length > 2 ? `<label class="ver-pick"><span>版本</span><select class="select" id="wz-ver" aria-label="版本">
+          ${exps().map((e) => `<option value="${escapeHtml(e.version)}"${e.version === curVer ? " selected" : ""}>${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}</option>`).join("")}
+        </select></label>` : ""}
       </div>`;
   }
 
@@ -109,11 +112,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
             </div>
             <div class="wz-under">
               <span>暂停后点画面，就在那个位置记一条意见；或者 <button class="wz-link" type="button" id="wz-note-here">在这一刻记一条</button></span>
-              ${exps().length > 1 ? `<button class="btn btn-sm" type="button" id="wz-cmp">和上一版并排看</button>` : ""}
             </div>
             <details class="wz-tools">
               <summary>更多看片工具</summary>
               <div class="wz-tool-row">
+                ${exps().length > 1 ? `<button class="btn btn-sm" type="button" id="wz-cmp">和上一版并排看</button>` : ""}
                 <button class="btn btn-sm" type="button" data-step="-1">后退一帧</button>
                 <button class="btn btn-sm" type="button" data-step="1">前进一帧</button>
                 <button class="btn btn-sm" type="button" data-rate="0.5">慢放</button>
@@ -195,7 +198,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       ${!onLatest ? `<p class="wz-muted">自动检查针对最新一版。</p>` : ""}
       ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}
         <button class="btn btn-sm" type="button" id="wz-recheck">重新检查</button></div>` : ""}
-      ${review.map((it) => {
+      ${review.filter((it) => it.acked || it === open[0]).map((it) => {
         const [q1, why] = qcSentence(it);
         const j = (it.jumps || [])[0];
         return `<div class="wz-qc ${it.acked ? "is-ok" : ""}">
@@ -206,6 +209,15 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
             <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button></div>` : "")}
         </div>`;
       }).join("")}
+      ${open.length > 1 ? `<details class="wz-qc-more"><summary>还有 ${open.length - 1} 处：${open.slice(1).map((it) => escapeHtml(qcSentence(it)[0])).join("；")}</summary>
+        ${open.slice(1).map((it) => {
+          const [q1, why] = qcSentence(it);
+          const j = (it.jumps || [])[0];
+          return `<div class="wz-qc"><b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
+            <p>${escapeHtml(why)}</p>${onLatest ? `<div class="wz-qc-acts">
+            <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
+            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button></div>` : ""}</div>`;
+        }).join("")}</details>` : ""}
       ${!blockers.length && !review.length ? `<p class="wz-muted">画面、声音、时长都检查过了。</p>` : ""}`;
   }
 
@@ -256,6 +268,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       point = null;
       draw();
     }));
+    el.querySelector("#wz-ver")?.addEventListener("change", (e) => {
+      curVer = e.target.value;
+      point = null;
+      draw();
+    });
     const v = el.querySelector("#wz-video");
     const play = el.querySelector("#wz-play");
     const scrub = el.querySelector("#wz-scrub");
@@ -553,6 +570,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       params.mode = "";
       draw();
     }));
+    el.querySelector("#wz-ver")?.addEventListener("change", (e) => {
+      curVer = e.target.value;
+      params.mode = "";
+      draw();
+    });
     const vids = () => [el.querySelector("#cf-a"), el.querySelector("#cf-b")].filter(Boolean);
     el.querySelector("#cf-play").addEventListener("click", () => vids().forEach((v) => {
       v.currentTime = Math.max(0, t - 1.5);
