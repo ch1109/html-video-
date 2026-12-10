@@ -344,8 +344,12 @@ def _collect_deliverables(root: Path, proj_dir: Path) -> list[dict[str, Any]]:
             for k, v in cats.items()
         } if isinstance(cats, dict) else {}
         mtime = sub.stat().st_mtime
+        # S15：下载面板单列「字幕文件」：打包时生成的 SRT（口播项目才有）；没有时带上打包记下的原因状态
+        srts = sorted(p for p in sub.rglob("*.srt") if p.is_file())
         rows.append({
             "version": man.get("version") or ver,
+            "srtUrl": f"/files/{_rel_posix(root, srts[0])}" if srts else None,
+            "subtitles": man.get("subtitles"),
             "draft": bool(man.get("draft", False)),
             "approved": bool(man.get("approved", False)),
             "status": man.get("status") or "",
@@ -458,6 +462,8 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
             "openFeedbackCount": open_fb,
             "fixedFeedbackCount": fixed_fb,
             "sentFeedbackCount": sent_fb,
+            # S15：首页「最近完成」写验收的是第几版（任务单只记得第一次交付的版本）
+            "approvedVersion": (cfg.get("approval") or {}).get("version") if isinstance(cfg.get("approval"), dict) else None,
             "mtime": d.stat().st_mtime,
         })
     rows.sort(key=lambda r: (-float(r["mtime"]), r["projectId"]))

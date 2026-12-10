@@ -59,7 +59,7 @@ function card(t, styles) {
         <div class="todo-main">
           ${chip(label, pg.blocked ? "stuck" : tone)}
           <h3 class="todo-title">${userText(t.title)}</h3>
-          <p class="todo-desc">你在 ${escapeHtml(whenText(t.createdAt))} 交代</p>
+          <p class="todo-desc">你在${/^\d/.test(whenText(t.createdAt)) ? " " : ""}${escapeHtml(whenText(t.createdAt))} 交代</p>
         </div>
         ${act}
       </div>

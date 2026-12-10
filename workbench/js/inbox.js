@@ -37,11 +37,14 @@ export function collectTodos(projects, tasks, inbox) {
     const pid = t.projectId;
     if (!pid || out.has(pid)) continue;
     if (t.status === "delivered" && t.progress?.waitingFor === "user") {
-      const v = t.deliveredVersion;
+      // 交付后 Agent 按意见又改出新版本时，任务单只记得第一次交付的版本：以项目最新一版为准
+      const p = projectOf(projects, pid);
+      const newer = p?.latestExport?.version && p.latestExport.version !== t.deliveredVersion ? p.latestExport : null;
+      const v = newer?.version || t.deliveredVersion;
       out.set(pid, {
-        kind: "review", pid, title: t.title, task: t, p: projectOf(projects, pid),
+        kind: "review", pid, title: t.title, task: t, p,
         state: `${ver(v) || "新版本"}做好了，等你看`, tone: "review",
-        desc: t.deliveryNote || "", descLabel: "这一版", btn: "去看片", params: {},
+        desc: (newer ? newer.changes : t.deliveryNote) || "", descLabel: "这一版", btn: "去看片", params: {},
         ts: Date.parse(t.metrics?.deliveredAt || "") || 0,
       });
     } else if (t.progress?.blocked && t.status === "in_progress") {
@@ -105,7 +108,7 @@ function doneRow(item) {
       <div class="todo-main">
         ${chip(`已完成${item.v ? ` · ${ver(item.v)}` : ""}`, "done")}
         <h3 class="todo-title">${userText(item.title)}</h3>
-        ${item.when ? `<p class="todo-desc">${escapeHtml(item.when)}验收</p>` : ""}
+        ${item.when ? `<p class="todo-desc">${escapeHtml(item.when)} 验收</p>` : ""}
       </div>
       <button class="btn" type="button" data-go="${escapeHtml(item.pid)}" data-kind="done">看片 / 下载</button>
     </article>`;
@@ -134,11 +137,12 @@ export async function renderInboxView(el, ctx) {
       || (t.status === "delivered" && t.progress?.waitingFor === "agent")) && !t.progress?.blocked);
     const done = [
       ...tasksNow.filter((t) => t.status === "accepted" && t.projectId).map((t) => ({
-        pid: t.projectId, title: t.title, task: t, p: projectOf(projects, t.projectId), v: t.deliveredVersion,
+        pid: t.projectId, title: t.title, task: t, p: projectOf(projects, t.projectId),
+        v: projectOf(projects, t.projectId)?.approvedVersion || t.deliveredVersion,
         when: whenText(t.metrics?.closedAt), ts: Date.parse(t.metrics?.closedAt || "") || 0,
       })),
       ...projects.filter((p) => !isBench(p) && p.status === "approved" && !tasksNow.some((t) => t.projectId === p.projectId))
-        .map((p) => ({ pid: p.projectId, title: p.title || p.projectId, p, v: p.latestExport?.version, when: "", ts: Date.parse(p.updatedAt || "") || 0 })),
+        .map((p) => ({ pid: p.projectId, title: p.title || p.projectId, p, v: p.approvedVersion || p.latestExport?.version, when: "", ts: Date.parse(p.updatedAt || "") || 0 })),
     ].sort((a, b) => b.ts - a.ts).slice(0, 5);
 
     el.innerHTML = `

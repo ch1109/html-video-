@@ -70,6 +70,30 @@ def test_safe_resolve_blocks_traversal_and_sensitive_dirs(tmp_path: Path):
     assert ok_p.is_file()
 
 
+
+def test_list_projects_approved_version_and_deliverable_srt(tmp_path: Path):
+    """S15 自测：首页写「验收的是第几版」要用项目的批准版本；下载面板单列打包时生成的字幕文件。"""
+    root = _build_isolated_workspace(tmp_path)
+    proj = root / "projects" / "PROJECT-APPROVED"
+    (proj / "exports").mkdir(parents=True)
+    (proj / "exports" / "v004.mp4").write_bytes(b"0" * 64)
+    (proj / "project.json").write_text(json.dumps({
+        "projectId": "PROJECT-APPROVED", "title": "验收版本号", "status": "approved", "engine": "hyperframes",
+        "exports": [{"version": "v004", "path": "exports/v004.mp4"}],
+        "approval": {"version": "v004", "approvedBy": "user"},
+    }, ensure_ascii=False), encoding="utf-8")
+    rows = {r["projectId"]: r for r in api.list_projects(root)}
+    assert rows["PROJECT-APPROVED"]["approvedVersion"] == "v004"
+    assert rows["PROJECT-DEMO-DIR"]["approvedVersion"] is None
+
+    deliv = proj / "deliverables" / "v004"
+    (deliv / "01-video").mkdir(parents=True)
+    (deliv / "delivery-manifest.json").write_text(json.dumps({"version": "v004", "subtitles": "written"}), encoding="utf-8")
+    (deliv / "01-video" / "v004.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\n测试\n", encoding="utf-8")
+    rows = api._collect_deliverables(root, proj)
+    assert rows[0]["srtUrl"] == "/files/projects/PROJECT-APPROVED/deliverables/v004/01-video/v004.srt"
+    assert rows[0]["subtitles"] == "written"
+
 def test_list_and_create_project_and_script(tmp_path: Path):
     root = _build_isolated_workspace(tmp_path)
     listed = api.list_projects(root)
