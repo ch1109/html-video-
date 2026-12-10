@@ -145,6 +145,19 @@ def timeline(task: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
+_SENT = {"open", "reopened", "in_progress"}
+
+
+def sent_feedback(proj_dir: Path) -> int:
+    """已交给 Agent、还没改好的意见条数（草稿不算）。"""
+    data = _read_json(proj_dir / "review" / "feedback.json")
+    items = data.get("items") if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        return 0
+    return sum(1 for f in items if isinstance(f, dict) and not f.get("draft")
+               and f.get("status", "open") in _SENT)
+
+
 def progress(root: Path, task: dict[str, Any]) -> dict[str, Any]:
     """七步进度（规格 design.md §4.1，按顺序匹配，命中即停）。"""
     root = Path(root)
@@ -169,6 +182,13 @@ def progress(root: Path, task: dict[str, Any]) -> dict[str, Any]:
         return stage(0, "已取消")
     if pst in ("blocked", "failed"):
         out["blocked"] = {"reason": _blocked_reason(proj or {})}
+    # 看片后把意见交给了 Agent：轮到 Agent 按意见修改，而不是继续等你看
+    if st in ("delivered", "in_progress") and proj is not None and sent_feedback(root / "projects" / str(pid)):
+        if job and job.get("action") == "render":
+            return stage(4)
+        if job and job.get("action") == "check":
+            return stage(3)
+        return stage(2, "按你的意见修改")
     if st == "delivered" or (st == "in_progress" and pst == "awaiting_review" and not job):
         out["waitingFor"] = "user"
         return stage(5, "做好了，等你看")

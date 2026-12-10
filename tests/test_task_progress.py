@@ -212,3 +212,26 @@ def test_feedback_draft_not_in_handoff_until_submitted(tmp_path: Path):
     out = api.update_feedback(root, "P-FB", fid, {"submit": True})
     assert "draft" not in out["item"] and out["item"]["submittedAt"]
     assert api.handoff_api(root, "P-FB")["feedbackIds"] == [fid]
+
+
+def test_delivered_then_feedback_sent_is_agent_turn(root: Path):
+    """交付后你把意见交给了 Agent：轮到 Agent 改（第 2 步），草稿意见不算；意见改好后回到等你看。"""
+    t = _task(root)
+    p = _project(root, "awaiting_review")
+    tasks.transition(root, t["id"], "delivered", by="agent", deliveredVersion="v001", note="第一版")
+    (p / "review").mkdir()
+    fb = p / "review" / "feedback.json"
+
+    def write(items):
+        fb.write_text(json.dumps({"items": items}), encoding="utf-8")
+
+    write([{"id": "FB-001", "status": "open", "draft": True}])
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["stage"] == 5 and out["waitingFor"] == "user"  # 只有草稿：仍是等你看
+    write([{"id": "FB-001", "status": "open"}])
+    out = tp.progress(root, tasks.get(root, t["id"]))
+    assert out["stage"] == 2 and out["waitingFor"] == "agent" and out["label"] == "按你的意见修改"
+    write([{"id": "FB-001", "status": "in_progress"}])
+    assert tp.progress(root, tasks.get(root, t["id"]))["stage"] == 2
+    write([{"id": "FB-001", "status": "fixed"}])
+    assert tp.progress(root, tasks.get(root, t["id"]))["waitingFor"] == "user"

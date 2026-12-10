@@ -423,6 +423,9 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
         feedback = list_feedback(root, d.name)
         open_fb = sum(1 for f in feedback if f.get("status", "open") in workbench_feedback.PENDING)
         fixed_fb = sum(1 for f in feedback if f.get("status") == "fixed")
+        # S15：已交给 Agent、还没改好的意见（草稿不算），首页据此判断「轮到 Agent」
+        sent_fb = sum(1 for f in feedback if not f.get("draft")
+                      and f.get("status", "open") in (workbench_feedback.PENDING | {"in_progress"}))
 
         thumb_url = previews[-1]["url"] if previews else None
         latest_exp = exports[-1] if exports else None
@@ -454,6 +457,7 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
             "hasStoryboard": has_sb,
             "openFeedbackCount": open_fb,
             "fixedFeedbackCount": fixed_fb,
+            "sentFeedbackCount": sent_fb,
             "mtime": d.stat().st_mtime,
         })
     rows.sort(key=lambda r: (-float(r["mtime"]), r["projectId"]))
