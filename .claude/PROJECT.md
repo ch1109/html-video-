@@ -57,7 +57,21 @@
 - S12：导演作品自带播放器，作品包要用 `history.replaceState` 补上 `?export=1`；运行时按模板字符串拼路径加载的序列帧，要按路径前缀收集后用 src 垫片映射
 - S12：项目处在 awaiting_review 时重新渲染，可以用 `tools/project_state.py --to revising --note <原因>` 回退（`project.revise` 不带 sceneId 会抛 ValueError）
 - S12：zsh 中 `$bg:s` 会被当作修饰符，要写成 `${bg}`；zsh 也不会对 `$P` 分词，多参数要放进 bash 脚本
+- 踩坑（S14）：
+  - 导演可调块必须写成纯对象字面量 `const CUES = {…};`，舞台靠改写这一块注入覆盖值；包在 `Object.assign` 里解析不出来；
+  - `workbench_frames.grab` 的 project 参数是 `projects/<id>`；root 要先 `resolve()`，否则 macOS 上 `/private/var` 和 `/var` 做 relative_to 会失败；
+  - 沙箱 iframe（只开 allow-scripts）跨源调用 `seekTo` 会被静默吞掉，要走 postMessage 桥；
+  - `.stage-viewport iframe` 的旧样式会覆盖舞台尺寸，舞台框要给固定高度；
+  - 精修台从审片页跳入时，`seek` 要在注册 `onTime` 之后调用，否则时间码不更新；
+  - 已批准的配方包不可变，中文名和意图放在旁路登记 `system/registry/recipe-cards.json`；
+  - Result 只有失败时才设 status，issues 是 dict，判断成功要用 `status not in ("blocked", "fail") and artifacts`；
+  - 首页卡片的克隆、改名、归档在「更多」里，e2e 要先展开菜单再点；折叠的 `<details>` 里的文字不在 innerText 里，要用 textContent；
+  - HTML 的 `pattern` 属性按 v 标志解析，字符类里的 `-` 必须转义，而且会拦下同一表单里所有提交按钮。
 ## 待办 / 待用户决定
+
+### S14 工作台改版（2026-12-10，ADR-017）
+- 已实施 M1–M4 和 e2e J9。走查全部由 Claude 模拟，**工作台好不好用、演示片 v002 好不好看，待用户本人走查**。
+- 遗留：演示片分镜边界（21.5 秒）与画面实际切换点（约 22.6 秒）不一致；风格卡的三处时刻是估计值；素材库没有可商用图片，图片的去背景和放大没有做浏览器实测。
 
 ### 当前（2026-12-10，S13 打磨阶段，单一来源：`specs/S13-polish/decisions.md`）
 - 路线：P1 清账减负（进行中）→ P2 声音（本地中文 TTS / 真人配音）→ P3 提速 → P4 真实任务 → P5 审片台减法。使用者主要是用户本人加 Agent，不做安装包和多人审片。

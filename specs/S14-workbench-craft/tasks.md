@@ -1,6 +1,6 @@
 # S14 工作台改版 — 任务（tasks.md）
 
-> 状态：**已确认，实施中** ｜ 需求：`requirements.md` ｜ 设计：`design.md`
+> 状态：**已实施**（走查由 Claude 模拟，待用户本人走查） ｜ 需求：`requirements.md` ｜ 设计：`design.md`
 > 规则：每个功能单元一次原子提交，只 `git add` 本阶段文件（同日另一会话在并发实现 S13-P2）。改 UI 后跑 `baseline-ui`，表单与弹窗跑 `fixing-accessibility`。
 
 ## M1 打通版本、分镜、旁白、批注
@@ -36,4 +36,4 @@
 - [x] T4.3 运行分析：统计范围说明、「未采集」与 `$0.00` 分开
 
 ## 收尾
-- [ ] ADR-017、README、PROJECT.md、全量回归（pytest、min_regression、recipes、e2e）
+- [x] ADR-017、README、PROJECT.md、全量回归（2026-12-10：pytest 576 通过；min_regression 10/10；validate_recipes 15 个配方 0 错误；e2e 含 J9 通过）

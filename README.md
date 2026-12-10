@@ -163,7 +163,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 67 个操作（ADR-013 后），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
+| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 88 个操作（S14 后），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
 | 通用 CLI | `tools/ops.py list \| describe \| call <op> --json '{…}'` | 对克隆的临时项目跑通 plan → render → 质检结论，结果与 `studio.py` 一致；拒绝类错误码结构化返回 |
 | MCP 服务 | `tools/mcp_server.py`（`.mcp.json` 登记为 `avs`，`mcp==2.3.0`，`scripts/install/mcp.sh`） | stdio 传输，自身零网络连接；长任务返回 jobId，`job.get` 可带 `waitSec` 等待；只挂 MCP 的全新 Claude 会话从零做到 checked |
 | 与工作台同时运行 | `.workbench/jobs/` 跨进程共享 | 任务互相可见；同项目写任务跨进程互斥；任意一方重启都不误标另一方的运行中任务 |
@@ -197,3 +197,19 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | HTML 作品包 | `project.export_html_package`（长任务） | 单个 HTML 文件，双击离线可播；HyperFrames 和导演直写作品可用，Remotion 不支持；与源工程逐幕比较 SSIM ≥ 0.99，零外部请求；审片页可下载 |
 
 样例：`projects/PROJECT-S12-ALPHA-SAMPLE`（透明叠加片 v002）。Final Cut Pro、Premiere、Safari 中的实际效果**待用户本人查看**。
+
+## 工作台改版：同一句话、同一个镜头、同一个版本（S14，2026-12-10）
+
+细节见 `system/decisions/ADR-017-s14-workbench-craft.md` 与 `specs/S14-workbench-craft/`。精修用混合方式：时间点、文字在工作台里直接改并写回工程，其他改动生成批注交给 Agent。
+
+| 能力 | 入口 | 说明 |
+|---|---|---|
+| 项目时间线 | `project.timeline` | 版本、镜头、旁白短句、cue、批注和版本绑定状态的只读视图，审片、分镜、精修台共用 |
+| 镜头精修台 | 分镜与配方 → 镜头精修 | 分四个区：脚本、带声音的实时舞台、检视器、时间线。导演工程可直接调 `AVS:CUES` / `AVS:TEXT`（写法见 `system/standards/director-craft.md`）；保存只改动过的值，项目进入修订，点「出新版本」 |
+| 版本差异 | `project.version_diff`；对照页差异条 | 两版逐帧比较 SSIM，按镜头汇总改动落在哪里 |
+| 批注 | 审片页暂停后点画面 | 自动带上正在看的版本、镜头、旁白、截图和点击位置；没有鼠标时用九宫格 |
+| 配方 / 风格 / 参考 | 资产与基因库 | 配方有中文意图和循环预览，可套到一镜试；风格合成一张卡，配成片片段；参考条目对应原片时间段，可只借用部分维度 |
+| 素材 | `project.media_use`、`project.media_still` | 「加入本镜」：有素材位就只换这一幕，没有就导入并记批注。「去背景 / 放大」完成后前后对照 |
+| 任务与首页 | 任务页、项目总览 | 任务第一步三选一（`firstDeliverable` / `sampleRange`）；首页分「我的作品」和「标杆与测试」，每张卡一个主按钮；运行分析写明统计范围，未记到的费用显示「未采集」 |
+
+验收演示在克隆项目 `P-TASK-20261208-01-S14DEMO` 上做（Claude 执行，非用户本人）。原项目 v002 仍**待用户本人打分**。
