@@ -255,6 +255,44 @@ def _cover(proj_dir: Path) -> dict | None:
     return c.get("current") if c and isinstance(c.get("current"), dict) else None
 
 
+ACKS_REL = "review/qc-acks.json"
+
+
+class AckError(ValueError):
+    def __init__(self, code: str, message: str, status: int = 400):
+        super().__init__(message)
+        self.code, self.message, self.status = code, message, status
+
+
+def _acks(p: Path, version: str | None, sha: str | None) -> set[str]:
+    """用户点过「没问题」的需复核项；只对同一版本、同一文件（sha256）有效，换了版本就作废。"""
+    d = _read(p / ACKS_REL) or {}
+    if not version or d.get("version") != version or d.get("videoSha256") != sha:
+        return set()
+    return {str(k) for k in (d.get("items") or {})}
+
+
+def ack(proj_dir: str | Path, version: str, key: str, *, by: str = "user") -> dict[str, Any]:
+    """S15：用户在看片页对某个需复核项点「没问题」。只接受最新版本里当前为需复核的项。"""
+    p = Path(proj_dir)
+    q = explain(p)
+    if not q.get("version") or version != q["version"]:
+        raise AckError("QC_ACK_VERSION", f"只能确认最新一版（{q.get('version') or '无'}）的检查项", 409)
+    if key not in q["needsReview"]:
+        raise AckError("QC_ACK_KEY", f"这一项不需要确认：{key}", 400)
+    from datetime import datetime
+    d = _read(p / ACKS_REL) or {}
+    if d.get("version") != version or d.get("videoSha256") != q.get("sha256"):
+        d = {"version": version, "videoSha256": q.get("sha256"), "items": {}}
+    d.setdefault("items", {})[key] = {"decision": "ok", "by": by, "at": datetime.now().isoformat(timespec="seconds")}
+    out = p / ACKS_REL
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(out)
+    return explain(p)
+
+
 def explain(proj_dir: str | Path) -> dict[str, Any]:
     p = Path(proj_dir)
     proj = _read(p / "project.json") or {}
@@ -317,6 +355,9 @@ def explain(proj_dir: str | Path) -> dict[str, Any]:
     if not exports:
         missing.append({"code": "NO_EXPORT", "text": "项目还没有登记导出成片"})
 
+    acked = _acks(p, latest.get("version"), latest.get("sha256"))
+    for it in items:
+        it["acked"] = it["state"] == "needs-review" and it["key"] in acked
     items.sort(key=lambda it: STATE_ORDER.get(it["state"], 9))
     fails = [it for it in items if it["state"] == "fail"]
     reviews = [it for it in items if it["state"] == "needs-review"]

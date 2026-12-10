@@ -478,6 +478,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(201, api.upload_project_audio(self.root, m.group(1), filename=filename, data=data))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/qc-ack", path)
+        if m and method == "POST":
+            self._send_json(200, api.qc_ack_api(self.root, m.group(1), self._read_json_body()))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/feedback", path)
         if m:
             pid = m.group(1)

@@ -194,3 +194,21 @@ def test_task_note_op_and_progress_in_list(root: Path):
     scoped = reg.Ctx(root=root, caller="test", scope_project="P-X")
     with pytest.raises(reg.OpError):
         reg.call("task.note", {"taskId": t["id"], "text": "x"}, scoped)
+
+
+def test_feedback_draft_not_in_handoff_until_submitted(tmp_path: Path):
+    from tests.w3b_fixture import make_review_project
+    from tools import workbench_api as api
+    root = tmp_path / "ws2"
+    make_review_project(root, "P-FB")
+    d = api.add_feedback(root, "P-FB", {"timeSec": 1.0, "comment": "数字太小", "draft": True})
+    fid = d["item"]["id"]
+    assert d["item"]["draft"] is True
+    assert api.handoff_api(root, "P-FB")["feedbackIds"] == []
+    ctx = reg.Ctx(root=root, caller="test")
+    with pytest.raises(reg.OpError) as e:
+        reg.call("feedback.mark", {"projectId": "P-FB", "feedbackId": fid, "status": "in_progress"}, ctx)
+    assert e.value.code == "FEEDBACK_DRAFT"
+    out = api.update_feedback(root, "P-FB", fid, {"submit": True})
+    assert "draft" not in out["item"] and out["item"]["submittedAt"]
+    assert api.handoff_api(root, "P-FB")["feedbackIds"] == [fid]

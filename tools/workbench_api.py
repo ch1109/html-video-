@@ -992,6 +992,8 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
             "exportVersion": str(payload.get("exportVersion") or "").strip() or None,
             "history": [{"at": now, "by": "user", "from": None, "to": "open"}],
         }
+        if payload.get("draft") is True:  # S15：看片页先记下，点「交给 Agent 改」才提交；草稿不进修订指令
+            entry["draft"] = True
         entry.update(_feedback_context(root, project_id, proj_dir, entry, payload.get("point")))
         items.append(entry)
         workbench_feedback.save(proj_dir, items)
@@ -1018,6 +1020,9 @@ def update_feedback(root: Path, project_id: str, fb_id: str, patch: dict[str, An
             found["comment"] = str(patch["comment"]).strip()
         if "severity" in patch and patch["severity"] in ("must", "suggest"):
             found["severity"] = patch["severity"]
+        if patch.get("submit") is True and found.get("draft"):
+            found.pop("draft", None)
+            found["submittedAt"] = datetime.now().isoformat(timespec="seconds")
         found["updatedAt"] = datetime.now().isoformat(timespec="seconds")
         workbench_feedback.save(proj_dir, items)
         items = workbench_feedback.load(proj_dir)
@@ -1041,7 +1046,7 @@ def delete_feedback(root: Path, project_id: str, fb_id: str) -> dict[str, Any]:
 
 def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[str] | None = None) -> str:
     """生成「修订交接指令」：用户复制到自己的 Codex / Claude Code 会话（ADR-013，工作台不拉起 Agent）。"""
-    chosen = [it for it in items if it.get("status", "open") in workbench_feedback.PENDING
+    chosen = [it for it in items if it.get("status", "open") in workbench_feedback.PENDING and not it.get("draft")
               and (not ids or it.get("id") in ids)]
     if not chosen:
         return f"项目 `{project_id}` 当前没有待处理的批注。"
@@ -1417,7 +1422,7 @@ def approve_project(root: Path, project_id: str, *, approved_by: str = "user", n
         raise WorkbenchError("APPROVE_STALE_CHECK", f"{why}；请先重新检查再批准", 409, q["stale"])
     if q["verdict"] == "blocked":
         raise WorkbenchError("APPROVE_BLOCKED", f"质检{q['headline']}，处理后才能批准", 409, q["missing"])
-    ack = {str(x) for x in (acknowledged or [])}
+    ack = {str(x) for x in (acknowledged or [])} | {it["key"] for it in q["items"] if it.get("acked")}
     not_ack = [k for k in q["needsReview"] if k not in ack]
     if not_ack:
         titles = [it["title"] for it in q["items"] if it["key"] in not_ack]
@@ -2492,7 +2497,8 @@ def handoff_api(root: Path, project_id: str, ids: list[str] | None = None) -> di
         if missing:
             raise WorkbenchError("FEEDBACK_NOT_FOUND", f"未找到批注：{'、'.join(missing)}", 404)
     text = build_agent_prompt(project_id, items, ids)
-    picked = [it["id"] for it in items if it.get("status", "open") in workbench_feedback.PENDING and (not ids or it["id"] in ids)]
+    picked = [it["id"] for it in items if it.get("status", "open") in workbench_feedback.PENDING and not it.get("draft")
+              and (not ids or it["id"] in ids)]
     return {"text": text, "feedbackIds": picked}
 
 
@@ -2510,6 +2516,19 @@ def get_revision_api(root: Path, project_id: str, revision_id: str) -> dict[str,
     try:
         return workbench_revisions.read_revision(proj_dir, revision_id)
     except workbench_revisions.RevisionError as exc:
+        raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
+def qc_ack_api(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """S15：用户对需复核的检查项点「没问题」（绑定版本与成片 sha256）。返回更新后的质检结论。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not (proj_dir / "project.json").is_file():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    body = payload if isinstance(payload, dict) else {}
+    try:
+        return qc_explain.ack(proj_dir, str(body.get("version") or ""), str(body.get("key") or ""))
+    except qc_explain.AckError as exc:
         raise WorkbenchError(exc.code, exc.message, exc.status) from exc
 
 

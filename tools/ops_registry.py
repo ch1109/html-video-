@@ -424,6 +424,8 @@ def h_fb_mark(ctx, a):
         it = next((x for x in items if x.get("id") == fid), None)
         if it is None:
             raise OpError("FEEDBACK_NOT_FOUND", f"未找到批注 {fid}", 404)
+        if it.get("draft"):
+            raise OpError("FEEDBACK_DRAFT", f"{fid} 是用户还没提交的草稿，等用户点「交给 Agent 改」后再处理", 409)
         try:
             fb.transition(it, to, by="agent", note=a.get("note"), version=a.get("version"))
         except fb.FeedbackError as exc:
@@ -821,6 +823,8 @@ def _build() -> dict[str, Op]:
            cli="promote.py promote-recipe", human_reason="配方批准是用户的决策权：须用户本人看过用到它的成片（ADR-014 §4）"),
         Op("feedback.review", "用户确认/退回/忽略/重开批注", NONE, "human", None, rest=(("PATCH", PP + "/feedback/([^/]+)"),),
            human_reason="批注是否真的修好由用户判断（workbench_feedback：agent 永远不能 → verified）"),
+        Op("qc.ack", "对需复核的检查项确认「没问题」（绑定版本）", NONE, "human", None, rest=(("POST", PP + "/qc-ack"),),
+           human_reason="检查结果是否可以接受由用户判断；Agent 看到的 project.qc_explain 会带上用户的确认"),
         Op("feedback.delete", "删除批注", NONE, "human", None, rest=(("DELETE", PP + "/feedback/([^/]+)"),),
            human_reason="批注是用户的审片记录，Agent 不得删除"),
         Op("studio.open_engine", "打开 HyperFrames / Remotion 图形界面 Studio", NONE, "human", None, rest=(("POST", J),),

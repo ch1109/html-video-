@@ -1550,6 +1550,19 @@
       }
     },
     {
+      "id": "qc.ack",
+      "summary": "对需复核的检查项确认「没问题」（绑定版本）",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "检查结果是否可以接受由用户判断；Agent 看到的 project.qc_explain 会带上用户的确认"
+    },
+    {
       "id": "recipe.list",
       "summary": "Scene 配方库",
       "level": "read",

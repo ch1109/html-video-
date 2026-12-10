@@ -134,3 +134,22 @@ def test_loudness_hint_points_to_audio_mix(tmp_path):
     assert it["hint"] and "project.audio_mix" in it["hint"]
     p2 = make_review_project(tmp_path / "ok", loudness="pass")
     assert next(i for i in qe.explain(p2)["items"] if i["name"] == "loudness")["hint"] is None
+
+
+def test_s15_qc_ack_binds_version_and_sha(tmp_path):
+    p = make_review_project(tmp_path, "P-ACK", first_frame="needs-review")
+    q = qe.explain(p)
+    assert q["needsReview"] == ["output.json:first-frame"] and not any(it["acked"] for it in q["items"])
+    out = qe.ack(p, "v001", "output.json:first-frame")
+    assert next(it for it in out["items"] if it["key"] == "output.json:first-frame")["acked"] is True
+    for ver, key, code in (("v009", "output.json:first-frame", "QC_ACK_VERSION"), ("v001", "output.json:spec", "QC_ACK_KEY")):
+        try:
+            qe.ack(p, ver, key)
+            raise AssertionError("应拒绝")
+        except qe.AckError as exc:
+            assert exc.code == code
+    # 成片换了（sha 变化）→ 之前的确认作废
+    acks = json.loads((p / qe.ACKS_REL).read_text(encoding="utf-8"))
+    acks["videoSha256"] = "0" * 64
+    (p / qe.ACKS_REL).write_text(json.dumps(acks), encoding="utf-8")
+    assert not any(it["acked"] for it in qe.explain(p)["items"])
