@@ -37,3 +37,7 @@
    - `BP-039`：通过 SVG 视窗 `[24, 1626]` 内 `gsap.to(..., onUpdate)` 重绘与 `clipPath` 揭示，彻底根除 `container_overflow` 与半透淡入阶段引发的 `contrast_aa_failure`；
    - `BP-040`：`promote_style_version` 在 `from_candidate == to_version` 转正并校验历史版本无损后自动清理源候选目录，防止 `sync_registry.py` 报 `DUPLICATE_ID`，同时沙箱回归隔离占用版本号；
    - `BP-041`：S5 多轮独立盲审对 `STYLE-002@1.1.0` 仅作微调且未形成明显超越的客观判定，按真实等价留档为 `candidate` 并保持 `1.0.0` 主基线，坚守“未经验证超越不得改写历史基准”。
+
+## 2026-12-10 后续决定（S13，用户授权 Claude 按推荐，见 `specs/S13-polish/decisions.md`）
+
+- STYLE-003@1.0.0（由另一会话在 50f172b 发布）**保留**：GEX-009 有用户 2026-12-06 实播验收记录。

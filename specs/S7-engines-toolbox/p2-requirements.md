@@ -1,6 +1,6 @@
 # S7 二期 · Remotion TSX 配方 — 需求（p2-requirements.md）
 
-> 状态：**草案，待用户确认**（2026-12-08）｜ 前置：S7 一期（ADR-010）｜ 规范来源：`specs/S7-engines-toolbox/design.md` §2.4「第二期」
+> 状态：**搁置**（2026-12-10，S13 决策 B4，用户授权 Claude 按推荐：冻结工具扩张，等真实任务证明需要再议）；原为草案（2026-12-08）｜ 前置：S7 一期（ADR-010）｜ 规范来源：`specs/S7-engines-toolbox/design.md` §2.4「第二期」
 
 ## 0. 背景
 

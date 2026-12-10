@@ -96,3 +96,7 @@ args = ["/绝对路径/AI_Video_Studio_V2.2/tools/mcp_server.py"]
   - 3：已批准配方的数值字对比度不足；
   - 4：先 assemble 后 plan 会触发状态回退。
 - `/files/*` 静态路由没有对应操作。Codex 和 Claude Code 都能直接读文件；纯远程、没有文件系统的客户端需要时再加只读操作。
+
+## 2026-12-10 后续决定（S13，用户授权 Claude 按推荐，见 `specs/S13-polish/decisions.md`）
+
+- **不写** `~/.codex/config.toml`，只提供配置片段，不改用户全局配置。

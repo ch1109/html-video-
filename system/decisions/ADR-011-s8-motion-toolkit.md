@@ -130,3 +130,7 @@
 - 云端生成与在线资产工具（`generate_*`、`search_assets`、`import_asset`）仍保留在工具列表里，需要在 Blender addon 中填 API key 并打开开关才可用；按 E3 不开启，使用前须用户对具体操作明确授权。
 - 工作台 Agent 仍不能使用（不在其工具白名单中）。
 
+
+## 2026-12-10 后续决定（S13，用户授权 Claude 按推荐，见 `specs/S13-polish/decisions.md`）
+
+- 用人像素材测试 human 抠像模型：**搁置**，等出现真实人像任务、并有授权素材时再测。

@@ -58,6 +58,26 @@
 - S12：项目处在 awaiting_review 时重新渲染，可以用 `tools/project_state.py --to revising --note <原因>` 回退（`project.revise` 不带 sceneId 会抛 ValueError）
 - S12：zsh 中 `$bg:s` 会被当作修饰符，要写成 `${bg}`；zsh 也不会对 `$P` 分词，多参数要放进 bash 脚本
 ## 待办 / 待用户决定
+
+### 当前（2026-12-10，S13 打磨阶段，单一来源：`specs/S13-polish/decisions.md`）
+- 路线：P1 清账减负（进行中）→ P2 声音（本地中文 TTS / 真人配音）→ P3 提速 → P4 真实任务 → P5 审片台减法。使用者主要是用户本人加 Agent，不做安装包和多人审片。
+- **待用户本人**：A1 TASK-20261208-01 v002 打分（必做）；A2–A4 可选；C1 配音样本、C2 背景音乐来源、C3 真实脚本。
+- 已按推荐定下（用户授权）：
+  - Remotion 不设默认；
+  - 导演普通 MP4 改为 BT.709 标记；
+  - balance@0.1.1 不晋升；
+  - TSX 配方搁置；
+  - 平台预设等 P4；
+  - 不写 `~/.codex`；
+  - STYLE-003 保留，STYLE-001@1.0.0 继续暂缓；
+  - human 抠像搁置；
+  - 作品包 seek 精度记为局限；
+  - 22 个阶段样片已归档。
+- 留给 P5：
+  - M3 标杆仍出现在「待处理」视图（推断状态为待验收）；
+  - 工作台「当前项目」默认选中已归档项目。
+
+### 历史记录（S0–S12，仅供查阅；若与上面冲突，以上面为准）
 - S0 已接受（v007，技术冒烟）
 - S1 已验收关闭（2026-12-06）：三段复刻 A v005 / B v007 / C v009 均已通过状态机推进至 `approved`（`approved-study`）；用户确认 Q1–Q4，`STYLE-001@0.1.0` 通过 L2/L3 候选初审（L5 1.0.0 待 S2 迁移验收后发布）；`LESSONS.md` 晋升 `BP-001`–`BP-030`，`LC-S1-10` 排入 S2-T1
 - S2 已验收收口（2026-12-06，见 `system/decisions/ADR-003-s2-migration.md`）：T1–T7 全部完成；工具补强、`PROJECT-S2-{MIG-1..3,EVOLVE}` 门禁、盲序对照及 `scenes/SCN-*`（10/10 边界）均已验证。用户审看旧版 `STYLE-001@0.1.0` 样片后指出质感偏廉价与动效呆板（沉淀 `AP-013`/`AP-014` 与 `system/standards/director-craft.md`），**暂缓 `STYLE-001@1.0.0` L5 发布**，四 S2 工程记入 `revising` 基线、6 条 `golden-examples` 保持 `validated`/`approval: null`；已晋升 `LC-S1-10` → `BP-031`，并补齐新审美标杆 `PROJECT-M3-DIRECTOR (v002)` 的 `check_output` 终检与同脚本并排对照。下一步由用户单独确认：先对齐暗房审片台风格工艺资产化方案，再决定启动 S3（核心自动生产闭环）。
@@ -92,3 +112,7 @@
   - `emit_timing` 写出的是 `window.TIMING = Object.freeze(...)`，读 timing.js 一律用 `emit_timing.read_timing`，不要自写正则；
   - 克隆带走哪些文件由 `EngineSpec.clone_sources` 决定；导演 HTML 依赖 `composition/`（tokens、字体、GSAP、混音）；
   - 导演工程指纹已纳入 `composition/`，旧记录由 `EngineSpec.matches_fingerprint` 按旧算法认可，比较指纹一律用它而不是 `==`。
+- 踩坑（S13）：
+  - 没有 `project.json` 的导演手工项目，元数据写旁挂文件 `workbench-meta.json`（`workbench_ledger.read_sidecar_meta`），不要补写 `project.json`；
+  - `ops.py call` 的返回在 `metrics.result` 里；
+  - ffmpeg 7.1 解码带 bt709 标记的 libx264 yuv420p 时，默认就按标记处理，不需要显式 `in_color_matrix`（ProRes yuva 仍需要）。
