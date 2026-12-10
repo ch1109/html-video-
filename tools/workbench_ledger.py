@@ -282,6 +282,50 @@ def _validate_meta_patch(patch: dict[str, Any]) -> dict[str, Any]:
     return cleaned
 
 
+# S13-T1：早期导演手工项目（如 M1/M2/M3/CRS）没有 project.json，元数据由工作台推断。
+# 归档、标签等工作台元数据写进旁挂文件，不补写 project.json（会改变引擎识别与推断逻辑）；
+# 旁挂文件在项目根目录，不在导演指纹覆盖范围内（_fingerprint._director_fingerprint）。
+SIDECAR_META_NAME = "workbench-meta.json"
+SIDECAR_META_KEYS = frozenset({"title", "archived", "archivedAt", "tags", "notes", "updatedAt"})
+
+
+def is_legacy_director(proj_dir: Path) -> bool:
+    """无 project.json、靠 output_video.html 推断的导演手工项目。"""
+    return not (proj_dir / "project.json").exists() and (proj_dir / "output_video.html").is_file()
+
+
+def read_sidecar_meta(proj_dir: Path) -> dict[str, Any]:
+    """读旁挂元数据，只保留白名单键；有 project.json 的项目一律返回空（以 project.json 为准）。"""
+    if not is_legacy_director(proj_dir):
+        return {}
+    data = _read_json_safe(proj_dir / SIDECAR_META_NAME)
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if k in SIDECAR_META_KEYS}
+
+
+def _update_sidecar_meta(proj_dir: Path, pid: str, cleaned: dict[str, Any]) -> dict[str, Any]:
+    unsupported = sorted(k for k in cleaned if k not in {"title", "archived", "tags", "notes"})
+    if unsupported:
+        raise LedgerError("UNSUPPORTED_PROJECT",
+                          f"项目 {pid} 是没有 project.json 的导演手工项目，只能改 title/archived/tags/notes，不能改 {', '.join(unsupported)}", 400)
+    with workbench_feedback.project_lock(proj_dir):
+        meta = read_sidecar_meta(proj_dir)
+        now_iso = _now_iso()
+        for key in ("title", "tags", "notes"):
+            if key in cleaned:
+                meta[key] = cleaned[key]
+        if "archived" in cleaned:
+            meta["archived"] = cleaned["archived"]
+            if cleaned["archived"]:
+                meta["archivedAt"] = now_iso
+            else:
+                meta.pop("archivedAt", None)
+        meta["updatedAt"] = now_iso
+        _atomic_write_json(proj_dir / SIDECAR_META_NAME, meta)
+    return {"ok": True, "projectId": pid, "project": {"projectId": pid, "inferred": True, **meta}}
+
+
 def update_project_meta(root: Path, project_id: str, patch: dict[str, Any]) -> dict[str, Any]:
     """按白名单原子更新项目元数据，禁止触碰 status / exports / approval 等核心状态。"""
     pid = _validate_project_id(project_id, "projectId")
@@ -293,6 +337,9 @@ def update_project_meta(root: Path, project_id: str, patch: dict[str, Any]) -> d
         raise LedgerError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
 
     cleaned = _validate_meta_patch(patch)
+
+    if is_legacy_director(proj_dir):
+        return _update_sidecar_meta(proj_dir, pid, cleaned)
 
     with workbench_feedback.project_lock(proj_dir):
         pj_path = proj_dir / "project.json"

@@ -538,3 +538,66 @@ def test_collect_studio_ledger_aggregation_accuracy(tmp_path: Path) -> None:
     assert recent[0]["costUsd"] == "unknown"
     assert recent[1]["revisionId"] == "REV-001"
     assert recent[1]["costUsd"] == 0.42
+
+
+# ── S13-T1：没有 project.json 的导演手工项目用旁挂元数据归档与打标签 ──
+
+def _make_legacy_director(root: Path, pid: str = "PROJECT-LEGACY-DIRECTOR") -> Path:
+    proj = root / "projects" / pid
+    (proj / "assets").mkdir(parents=True)
+    (proj / "output_video.html").write_text("<html><head><title>手工导演片</title></head></html>", encoding="utf-8")
+    (proj / "STYLE_PACK.md").write_text("STYLE-002@1.0.0", encoding="utf-8")
+    (proj / "assets" / "a.svg").write_text("<svg/>", encoding="utf-8")
+    return proj
+
+
+def test_legacy_director_meta_archive_tags_and_unarchive(tmp_path: Path) -> None:
+    from tools import workbench_api
+    from tools._fingerprint import director_fingerprint
+
+    proj = _make_legacy_director(tmp_path)
+    fp_before = director_fingerprint(proj)
+
+    res = update_project_meta(tmp_path, proj.name, {"archived": True, "tags": ["标杆"], "notes": "S13 归档"})
+    assert res["ok"] is True
+    assert res["project"]["archived"] is True and res["project"]["archivedAt"]
+    assert not (proj / "project.json").exists()  # 不补写 project.json，推断逻辑不变
+    side = json.loads((proj / "workbench-meta.json").read_text(encoding="utf-8"))
+    assert set(side) <= {"title", "archived", "archivedAt", "tags", "notes", "updatedAt"}
+    assert director_fingerprint(proj) == fp_before  # 旁挂文件不进导演指纹
+
+    row = next(r for r in workbench_api.list_projects(tmp_path) if r["projectId"] == proj.name)
+    assert row["archived"] is True and row["tags"] == ["标杆"] and row["notes"] == "S13 归档"
+    assert row["inferred"] is True and row["engine"] == "html-director"
+    assert row["title"] == "手工导演片"  # 未改 title 时沿用推断值
+
+    res2 = update_project_meta(tmp_path, proj.name, {"archived": False})
+    assert res2["project"]["archived"] is False and "archivedAt" not in res2["project"]
+    row2 = next(r for r in workbench_api.list_projects(tmp_path) if r["projectId"] == proj.name)
+    assert row2["archived"] is False and row2["tags"] == ["标杆"]
+
+
+@pytest.mark.parametrize("patch", [{"engine": "hyperframes"}, {"alpha": True}, {"previewBackground": "#808080"}])
+def test_legacy_director_meta_rejects_engine_fields(tmp_path: Path, patch: dict[str, Any]) -> None:
+    proj = _make_legacy_director(tmp_path)
+    with pytest.raises(LedgerError) as exc:
+        update_project_meta(tmp_path, proj.name, patch)
+    assert exc.value.code == "UNSUPPORTED_PROJECT"
+    assert not (proj / "workbench-meta.json").exists()
+
+
+def test_dir_without_project_json_or_director_html_still_unsupported(tmp_path: Path) -> None:
+    (tmp_path / "projects" / "PROJ-EMPTY").mkdir(parents=True)
+    with pytest.raises(LedgerError) as exc:
+        update_project_meta(tmp_path, "PROJ-EMPTY", {"archived": True})
+    assert exc.value.code == "UNSUPPORTED_PROJECT"
+
+
+def test_sidecar_ignored_when_project_json_exists(tmp_path: Path) -> None:
+    from tools import workbench_api
+
+    proj = tmp_path / "projects" / "PROJ-REAL"
+    _write_json(proj / "project.json", {"projectId": "PROJ-REAL", "title": "真项目", "status": "created"})
+    _write_json(proj / "workbench-meta.json", {"archived": True, "title": "旁挂不该生效"})
+    row = next(r for r in workbench_api.list_projects(tmp_path) if r["projectId"] == "PROJ-REAL")
+    assert row["archived"] is False and row["title"] == "真项目"

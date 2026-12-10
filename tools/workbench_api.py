@@ -252,6 +252,8 @@ def _infer_director_meta(proj_dir: Path) -> dict[str, Any]:
             **({"frames": frames} if frames else {}),
         },
         "inferred": True,
+        # S13-T1：工作台元数据（归档、标签、备注、标题）来自旁挂文件，覆盖推断值
+        **workbench_ledger.read_sidecar_meta(proj_dir),
     }
 
 
