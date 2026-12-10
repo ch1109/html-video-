@@ -58,6 +58,13 @@ export const api = {
     body: JSON.stringify(payload),
   }),
   getProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`),
+  // S14：版本、镜头、旁白短句、批注的统一视图；导演可调块读写
+  getTimeline: (id, version) => request(`/api/projects/${encodeURIComponent(id)}/timeline${version ? `?version=${encodeURIComponent(version)}` : ""}`),
+  getCues: (id) => request(`/api/projects/${encodeURIComponent(id)}/cues`),
+  saveCues: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/cues`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  }),
   saveScript: (id, script) => request(`/api/projects/${encodeURIComponent(id)}/script`, {
     method: "PUT",
     body: JSON.stringify({ script }),

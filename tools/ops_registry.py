@@ -197,6 +197,16 @@ def h_timeline(ctx, a):
     return api.get_project_timeline(ctx.root, pid, a.get("version"))
 
 
+def h_cues_get(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.get_cues_api(ctx.root, pid)
+
+
+def h_cues_set(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.save_cues_api(ctx.root, pid, {k: a[k] for k in ("cues", "text", "note") if k in a})
+
+
 def h_status(ctx, a):
     _, proj = _project(ctx, a)
     return _result(api.studio.status_project(proj))
@@ -612,6 +622,14 @@ def _build() -> dict[str, Op]:
            "以及所选版本与当前工程是否一致（binding：in-sync / edited-since / no-record / no-export）",
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "read", h_timeline,
            rest=(("GET", PP + "/timeline"),), cli="project_timeline.py"),
+        Op("project.cues_get", "导演直写工程的可调块：时间点（AVS:CUES）与文字（AVS:TEXT）的当前值和允许范围",
+           P_ONLY, "read", h_cues_get, rest=(("GET", PP + "/cues"),), cli="director_cues.py"),
+        Op("project.cues_set", "改导演可调块：cues 为 {key: 秒}，text 为 {key: 文字}；时间点限所属幕内、文字限长，"
+           "块外字节不变；改动记入 review/local-edits.json。写完工程与成片不再一致，要出新版本请走 project.revise",
+           _obj({"projectId": S_PID, "cues": {"type": "object", "additionalProperties": {"type": "number"}},
+                 "text": {"type": "object", "additionalProperties": {"type": "string", "maxLength": 200}},
+                 "note": {"type": "string", "maxLength": 500}}, ("projectId",)),
+           "project", h_cues_set, rest=(("PUT", PP + "/cues"),), cli="director_cues.py"),
         Op("project.status", "项目状态机与断点（studio.py status）", P_ONLY, "read", h_status, cli="studio.py status"),
         Op("project.qc_explain", "质检结论：一句话结论 + 逐项中文解释 + 跳帧时间", P_ONLY, "read", h_qc, cli="qc_explain.py"),
         Op("project.create", "新建项目（等同 studio.py init）",

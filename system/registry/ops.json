@@ -607,6 +607,63 @@
       }
     },
     {
+      "id": "project.cues_get",
+      "summary": "导演直写工程的可调块：时间点（AVS:CUES）与文字（AVS:TEXT）的当前值和允许范围",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.cues_set",
+      "summary": "改导演可调块：cues 为 {key: 秒}，text 为 {key: 文字}；时间点限所属幕内、文字限长，块外字节不变；改动记入 review/local-edits.json。写完工程与成片不再一致，要出新版本请走 project.revise",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "cues": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "text": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.deliver",
       "summary": "导出五类交付包与 ZIP（正式交付须项目已被用户批准；草案用 allowDraft）",
       "level": "project",

@@ -27,6 +27,8 @@ from tools import workbench_api as api  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CHUNK_SIZE = 65536
+# 沙箱 iframe（不透明源）里 @font-face 需要 CORS；字体不含隐私，只对它们放开（S14 实时舞台）
+FONT_CORS_EXTS = frozenset({".woff", ".woff2", ".ttf", ".otf"})
 
 EXTRA_MIME = {
     ".mp4": "video/mp4",
@@ -216,6 +218,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             return
         size = target.stat().st_size
         mime = _guess_mime(target)
+        cors_font = target.suffix.lower() in FONT_CORS_EXTS
         range_hdr = self.headers.get("Range") if allow_range else None
 
         try:
@@ -236,6 +239,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
             self.send_header("Content-Length", str(length))
             self.send_header("Cache-Control", "no-cache")
+            if cors_font:
+                self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
         else:
             start, length = 0, size
@@ -244,6 +249,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Length", str(length))
             self.send_header("Cache-Control", "no-cache")
+            if cors_font:
+                self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
 
         if self.command == "HEAD":
@@ -280,6 +287,19 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             return
 
         # 2. 仓内文件与 Range 视频流
+        m = re.fullmatch(r"/preview/([^/]+)/stage\.html", path)
+        if m and method in ("GET", "HEAD"):
+            html = api.stage_html(self.root, m.group(1), (qs.get("cues") or [None])[0], (qs.get("text") or [None])[0])
+            raw = html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(raw)
+            return
+
         if method in ("GET", "HEAD") and path.startswith("/files/"):
             rel = path[len("/files/"):]
             target = api.safe_resolve(self.root, rel)
@@ -311,6 +331,15 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/projects/([^/]+)", path)
         if m and method == "GET":
             self._send_json(200, api.get_project_detail(self.root, m.group(1)))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/cues", path)
+        if m and method == "GET":
+            self._send_json(200, api.get_cues_api(self.root, m.group(1)))
+            return
+        if m and method == "PUT":
+            body = self._read_json_body()
+            self._send_json(200, api.save_cues_api(self.root, m.group(1), body))
             return
 
         m = re.fullmatch(r"/api/projects/([^/]+)/timeline", path)

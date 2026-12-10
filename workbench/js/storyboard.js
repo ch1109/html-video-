@@ -2,6 +2,7 @@
  * 03 可视化分镜与配方编辑器：脚本保存 + Scene/Shot 增删排 + 基于 paramsSchema 动态渲染表单 + 私有素材挑选。
  */
 import { api, escapeHtml } from "./api.js";
+import { renderShotDesk } from "./shotdesk.js";
 
 const DISPLAY_MODES = [
   "motion",
@@ -29,17 +30,57 @@ function voiceBadge(a) {
   return `<span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:${colors}">${escapeHtml(label + extra)}</span>`;
 }
 
+const SB_MODES = [
+  ["desk", "镜头精修"],
+  ["structure", "脚本、结构与配方"],
+];
+
+/** S14：分镜页分两种模式——镜头精修（默认，有镜头时）与原来的结构编辑；项目切换只有一处。 */
 export async function renderStoryboardView(container, ctx) {
   const projects = ctx.state.projectsCache || [];
   if (!projects.length) {
     container.innerHTML = `<div class="panel empty-state">暂无项目，请先新建项目。</div>`;
     return;
   }
+  const pid = ctx.state.activeProjectId || projects[0].projectId;
+  const tl = await api.getTimeline(pid).catch(() => null);
+  ctx.state.sbMode = ctx.state.sbMode || {};
+  const mode = ctx.state.sbMode[pid] || (tl && tl.shots.length ? "desk" : "structure");
+  const cur = projects.find((p) => p.projectId === pid);
 
-  let pid = ctx.state.activeProjectId || projects[0].projectId;
+  container.innerHTML = `
+    <div class="sb-head">
+      <label class="sb-head-proj">
+        <span class="visually-hidden">切换项目</span>
+        <select class="select" id="sb-proj-switch">
+          ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.title || p.projectId)}${p.archived ? "（已归档）" : ""}</option>`).join("")}
+        </select>
+      </label>
+      <span class="sb-head-meta mono">${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}${tl?.durationSec ? ` · ${tl.durationSec.toFixed(1)}s` : ""}</span>
+      <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
+        ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
+      </div>
+    </div>
+    <div id="sb-body"></div>`;
+  container.querySelector("#sb-proj-switch").addEventListener("change", (e) => ctx.navigate("storyboard", e.target.value));
+  const setMode = (m) => { ctx.state.sbMode[pid] = m; renderStoryboardView(container, ctx); };
+  container.querySelectorAll("[data-sbmode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.sbmode)));
+  const body = container.querySelector("#sb-body");
+
+  if (mode === "desk" && tl) {
+    await renderShotDesk(body, ctx, { pid, timeline: tl, onSwitchToStructure: () => setMode("structure") });
+    return;
+  }
+  await renderStructureEditor(body, ctx, pid, tl);
+}
+
+async function renderStructureEditor(container, ctx, pid, tl) {
   const [detailRes, recipesRes] = await Promise.all([api.getProject(pid), api.listRecipes()]);
   let detail = detailRes;
   const recipes = recipesRes.recipes || [];
+  const readonly = tl?.readonly || null;
+  // S14-T1.4：没有分镜时不再把默认模板当成真实时间线显示，明确提示并让用户自己选
+  let sbMissing = !detail.storyboard;
 
   let scriptDraft = detail.script || "";
   let sb = detail.storyboard
@@ -315,6 +356,7 @@ export async function renderStoryboardView(container, ctx) {
     const res = await api.draftStoryboard(pid, { overwrite, maxScenes });
     sb = cloneJson(res.storyboard);
     detail.storyboard = cloneJson(res.storyboard);
+    sbMissing = false;
     isDirty = false;
     saveErrors = [];
     selSceneIdx = 0;
@@ -446,7 +488,41 @@ export async function renderStoryboardView(container, ctx) {
     });
   }
 
+  function drawMissing() {
+    const acts = tl?.shotSource === "timing-acts" ? tl.shots.length : 0;
+    container.innerHTML = `
+      <div class="panel sb-missing">
+        <h3 class="section-title">这个项目还没有分镜</h3>
+        <p>没有 <span class="mono">plan/storyboard.json</span>，下面不会显示任何「默认」时间线，以免误以为那就是成片的结构。
+          ${acts ? `成片的镜头划分来自 <span class="mono">timing.json</span> 的 ${acts} 幕，可以在「镜头精修」里按幕查看和播放。` : ""}</p>
+        ${readonly
+          ? `<p class="sd-hint">${escapeHtml(readonly)}</p>`
+          : `<div class="sb-missing-actions">
+              <button type="button" class="btn btn-sm btn-primary" id="sb-missing-draft">按脚本草拟分镜</button>
+              <button type="button" class="btn btn-sm" id="sb-missing-blank">从一个空白幕开始</button>
+            </div>`}
+      </div>`;
+    container.querySelector("#sb-missing-draft")?.addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        await runDraftStoryboard({ overwrite: false });
+      } catch (err) {
+        e.currentTarget.disabled = false;
+        ctx.toast(err.message || "草拟分镜失败", true);
+      }
+    });
+    container.querySelector("#sb-missing-blank")?.addEventListener("click", () => {
+      sbMissing = false;
+      markDirty();
+      draw();
+    });
+  }
+
   function draw() {
+    if (sbMissing) {
+      drawMissing();
+      return;
+    }
     ensureSelection();
     const curScene = sb.scenes[selSceneIdx];
     const curShot = curScene.shots[selShotIdx];
@@ -461,9 +537,6 @@ export async function renderStoryboardView(container, ctx) {
     container.innerHTML = `
       <div class="filter-bar" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <select class="select" id="sb-proj-switch" style="width:auto;min-width:250px;font-weight:500">
-            ${projects.map((p) => `<option value="${escapeHtml(p.projectId)}" ${p.projectId === pid ? "selected" : ""}>${escapeHtml(p.projectId)} · ${escapeHtml(p.title)}</option>`).join("")}
-          </select>
           <span class="mono" style="font-size:12px;color:#71717A">fps: ${fps} · 总帧数: ${totalFrames} (${(totalFrames / fps).toFixed(1)}s)</span>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
@@ -471,7 +544,7 @@ export async function renderStoryboardView(container, ctx) {
             <button data-mode="form" class="${editMode === "form" ? "active" : ""}">可视化表单</button>
             <button data-mode="json" class="${editMode === "json" ? "active" : ""}">JSON 源码</button>
           </div>
-          <button class="btn btn-primary btn-sm" id="sb-save-btn">校验并保存分镜</button>
+          <button class="btn btn-primary btn-sm" id="sb-save-btn" ${readonly ? `disabled title="${escapeHtml(readonly)}"` : ""}>校验并保存分镜</button>
         </div>
       </div>
 
@@ -655,11 +728,6 @@ export async function renderStoryboardView(container, ctx) {
     container.querySelector("#sb-btn-goto-review")?.addEventListener("click", () => {
       ctx.selectProject(pid);
       ctx.navigate("review", pid);
-    });
-
-    // 切换项目（同步 hash 避免刷新丢失）
-    container.querySelector("#sb-proj-switch").addEventListener("change", (e) => {
-      ctx.navigate("storyboard", e.target.value);
     });
 
     // 脚本保存与实时字数统计

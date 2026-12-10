@@ -34,7 +34,7 @@ from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 from tools import tasks as tasks_tool  # noqa: E402
 from tools import tts_local, voice_prepare  # noqa: E402
-from tools import project_meta, project_timeline  # noqa: E402
+from tools import director_cues, project_meta, project_timeline  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -2398,6 +2398,108 @@ def get_project_timeline(root: Path, project_id: str, version: str | None = None
         return project_timeline.build(root, pid, version)
     except project_timeline.TimelineError as exc:
         raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
+def _cue_error(exc: director_cues.CueError) -> WorkbenchError:
+    return WorkbenchError(exc.code, exc.message, exc.status, exc.details)
+
+
+def get_cues_api(root: Path, project_id: str) -> dict[str, Any]:
+    """S14-T2.5：导演可调块（时间点与文字）当前值与允许范围。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    try:
+        out = director_cues.describe(proj_dir)
+    except director_cues.CueError as exc:
+        raise _cue_error(exc) from exc
+    out["readonly"] = project_meta.readonly_reason(proj_dir)
+    return out
+
+
+def _cue_changes(body: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    cues, text = body.get("cues") or {}, body.get("text") or {}
+    if not isinstance(cues, dict) or not isinstance(text, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "cues 与 text 须为对象（key → 新值）", 400)
+    if len(cues) + len(text) > 200:
+        raise WorkbenchError("INVALID_PAYLOAD", "一次改动不能超过 200 项", 400)
+    return cues, text
+
+
+def save_cues_api(root: Path, project_id: str, body: Any) -> dict[str, Any]:
+    """写回可调块：只读项目 409；已批准项目 409（先克隆）；写入后成片与工程不再一致，等用户点「出新版本」。"""
+    if not isinstance(body, dict):
+        raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not proj_dir.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    _ensure_writable(proj_dir)
+    cfg = project_meta.load_cfg(proj_dir)
+    if cfg.get("status") == "approved":
+        raise WorkbenchError("PROJECT_APPROVED", "已批准的项目不能再改；要改请先克隆一份", 409)
+    cues, text = _cue_changes(body)
+    note = str(body.get("note") or "").strip()[:500]
+    exports = [e for e in cfg.get("exports") or [] if isinstance(e, dict)]
+    base = exports[-1].get("version") if exports else None
+    with workbench_feedback.project_lock(proj_dir):
+        try:
+            res = director_cues.write(proj_dir, cues, text, note=note, base_version=base, author="workbench")
+        except director_cues.CueError as exc:
+            raise _cue_error(exc) from exc
+    res["binding"] = project_timeline.build(root, pid)["binding"]
+    return res
+
+
+_STAGE_BRIDGE = """<script>
+/* S14 实时舞台桥：父页面用 postMessage 驱动 seek；沙箱 iframe 里只接受父窗口的消息 */
+(function () {
+  function engine() {
+    if (window.__player && window.__playerReady === true && typeof window.__player.seek === "function") return "hf";
+    if (window.__ready === true && typeof window.seekTo === "function") return "dir";
+    return null;
+  }
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent) return;
+    var d = e.data || {};
+    if (d.avs !== "seek") return;
+    var en = engine();
+    if (!en) return;
+    var t = Number(d.t) || 0;
+    if (en === "hf") window.__player.seek(t); else window.seekTo(t);
+  });
+  var n = 0;
+  (function poll() {
+    if (engine()) { window.parent.postMessage({ avs: "ready" }, "*"); return; }
+    if (++n < 600) setTimeout(poll, 50);
+  })();
+})();
+</script>"""
+
+
+def stage_html(root: Path, project_id: str, cues_raw: str | None, text_raw: str | None) -> str:
+    """S14-T2.3：实时舞台。读 output_video.html，在内存里套用未保存的可调块改动（不写盘），
+    注入 <base> 让相对资源从 /files/projects/<pid>/ 取，再注入 postMessage 桥。"""
+    pid = validate_ident(project_id, "projectId")
+    proj_dir = safe_resolve(root, f"projects/{pid}")
+    if not (proj_dir / "output_video.html").is_file():
+        raise WorkbenchError("NOT_DIRECTOR_PROJECT", "实时舞台目前只支持导演直写工程（output_video.html）", 404)
+    try:
+        cues = json.loads(cues_raw) if cues_raw else {}
+        text = json.loads(text_raw) if text_raw else {}
+    except json.JSONDecodeError as exc:
+        raise WorkbenchError("INVALID_PARAM", f"cues / text 不是合法 JSON：{exc}", 400) from exc
+    cues, text = _cue_changes({"cues": cues, "text": text})
+    try:
+        html = director_cues.preview_html(proj_dir, cues, text)
+    except director_cues.CueError as exc:
+        raise _cue_error(exc) from exc
+    base = f'<base href="/files/projects/{pid}/">'
+    m = re.search(r"<head[^>]*>", html, re.I)
+    if m:
+        return html[:m.end()] + base + _STAGE_BRIDGE + html[m.end():]
+    return base + _STAGE_BRIDGE + html
 
 
 def get_project_pipeline(root: Path, project_id: str) -> dict[str, Any]:
