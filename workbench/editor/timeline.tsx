@@ -1,3 +1,4 @@
+import { cloneClips } from "./clipboard";
 import { Ripple } from "./ripple";
 import { catalog } from "./motion";
 import React, { memo, useEffect, useRef, useState } from "react";
@@ -11,6 +12,8 @@ import {
   Maximize,
   Scissors,
   Copy,
+  ClipboardPaste,
+  CopyPlus,
   Trash2,
   Magnet,
   Link2,
@@ -111,7 +114,9 @@ type Props = {
   selected: string;
   select: (s: string) => void;
   seek: (f: number) => void;
-  apply: (o: Op[], n: string) => void;
+  apply: (o: Op[], n: string, next?: string) => void;
+  snapshot: (ids: Set<string>) => Promise<Clip[]>;
+  notify: (message: string) => void;
   cmd: (s: string) => void;
   drop: (asset: Asset, start: number, track: string) => void;
   disabled: boolean;
@@ -129,6 +134,8 @@ export function Tracks({
   seek,
   apply,
   cmd,
+  snapshot,
+  notify,
   drop,
   disabled,
   fold,
@@ -326,9 +333,50 @@ export function Tracks({
       () => setGhosts(undefined),
     );
   }
+  const [buffer, setBuffer] = useState<Clip[]>([]);
+  function paste(source: Clip[], at: number) {
+    if (!source.length || disabled) return;
+    const blocked = t.tracks.find(tr => tr.locked && source.some(x => x.track === tr.id));
+    if (blocked) return notify(`${blocked.name}轨已锁定，未粘贴任何片段`);
+    const clips = cloneClips(source, at);
+    apply(clips.map(clip => ({ op: "add", clip })), `粘贴 ${clips.length} 个片段`, clips[0].id);
+  }
+  async function command(action: string) {
+    if (disabled) return;
+    if (action === "paste") return paste(buffer, frame);
+    if (action !== "copy" && action !== "duplicate") return cmd(action);
+    if (!picked.size) return;
+    const source = await snapshot(picked);
+    if (!source.length) return;
+    if (action === "duplicate") {
+      paste(source, Math.max(...source.map(x => x.start + x.duration)));
+    } else {
+      setBuffer(source);
+      notify(`已复制 ${source.length} 个片段，移动播放头后粘贴`);
+    }
+  }
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (disabled || e.defaultPrevented || e.shiftKey || e.altKey || !(e.ctrlKey || e.metaKey) ||
+          document.querySelector("dialog[open], .modal, .recover") ||
+          (e.target as HTMLElement)?.closest?.("input,textarea,select,[contenteditable]")) return;
+      const key = e.key.toLowerCase();
+      if (key === "c" && picked.size && !window.getSelection()?.toString()) {
+        e.preventDefault();
+        if (!e.repeat) void command("copy");
+      } else if (key === "v" && buffer.length) {
+        e.preventDefault();
+        if (!e.repeat) void command("paste");
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  });
   const controls = [
     ["split", "分割", Scissors],
     ["copy", "复制", Copy],
+    ["paste", "粘贴", ClipboardPaste],
+    ["duplicate", "紧接复制", CopyPlus],
     ["delete", "删除", Trash2],
     ["lock", c?.locked ? "解锁" : "锁定", c?.locked ? Lock : Unlock],
   ] as const;
@@ -341,15 +389,15 @@ export function Tracks({
             key={action}
             title={name}
             disabled={
-              !c ||
+              (action === "paste" ? !buffer.length : !c) ||
               disabled ||
-              (action === "split" &&
+              (action === "split" && c &&
                 !(frame > c.start && frame < c.start + c.duration))
             }
-            onClick={() => cmd(action)}
+            onClick={() => void command(action)}
           >
             <Icon />
-            {name}
+            {action !== "duplicate" && name}
           </button>
         ))}
         {c && <Ripple key={`${t.revision}:${c.id}`} t={t} clip={c}
@@ -379,7 +427,7 @@ export function Tracks({
             {clock(ghost.start + ghost.duration, fps)} · {ghost.duration} 帧
           </small>
         ) : picked.size > 1 ? (
-          <small className="timing">已选 {picked.size} 个 · 仅批移未锁定片段</small>
+          <small className="timing">已选 {picked.size} 个 · 可复制 · 仅移动未锁定片段</small>
         ) : range ? (
           <small className="timing active">
             循环 {range[0]} – {range[1] - 1} 帧 · 共 {range[1] - range[0]} 帧

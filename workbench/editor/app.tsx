@@ -380,16 +380,6 @@ function App({ initial }: { initial: Doc }) {
   function cmd(action: string) {
     if (!c || disabled) return;
     const id = c.id;
-    if (action === "copy")
-      add({
-        ...c,
-        locked: false,
-        transition: undefined,
-        transitionFrames: undefined,
-        previous: undefined,
-        start: c.start + c.duration,
-        name: (c.name || "片段") + " 副本",
-      });
     if (action === "lock") patch({ locked: !c.locked });
     if (action === "delete") apply([{ op: "delete", id }], "删除 · " + c.name);
     if (action === "split")
@@ -1057,6 +1047,17 @@ function App({ initial }: { initial: Doc }) {
           select={choose}
           seek={seek}
           apply={apply}
+          snapshot={async ids => {
+            const saved = await drafts.flush();
+            if (!saved) return [];
+            const clips = saved.timeline.clips.filter(x => ids.has(x.id));
+            if (clips.length !== ids.size) {
+              notify("选中的片段已变化，请重新选择");
+              return [];
+            }
+            return structuredClone(clips);
+          }}
+          notify={notify}
           cmd={cmd}
           drop={(a, n, tr) => insert(a, false, n, tr)}
           disabled={disabled}

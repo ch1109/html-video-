@@ -1,3 +1,4 @@
+import { checkClipboard } from "./editor_clipboard.mjs";
 import { checkRipple } from "./editor_ripple.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs/promises";
@@ -117,7 +118,8 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlySelection = process.argv.includes("--selection-only");
   const onlySnap = process.argv.includes("--snap-only");
   const onlyRipple = process.argv.includes("--ripple-only");
-  const sizes = onlyRipple || onlySnap || onlySelection || process.argv.includes("--concurrency-only") ? [] : [
+  const onlyClipboard = process.argv.includes("--clipboard-only");
+  const sizes = onlyClipboard || onlyRipple || onlySnap || onlySelection || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
@@ -352,7 +354,11 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     await page.setViewport({ width: 1440, height: 1000 });
     await checkRipple(page, api, cases.landscape, open);
   }
-  if (!onlyRipple && !onlySnap && !onlySelection) await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
+  if (onlyClipboard || sizes.length) {
+    await page.setViewport({ width: 1440, height: 1000 });
+    await checkClipboard(page, api, cases.landscape, open);
+  }
+  if (!onlyClipboard && !onlyRipple && !onlySnap && !onlySelection) await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
   assert.deepEqual(errors, []);
 } catch (e) {
   console.error(
