@@ -818,3 +818,99 @@ def test_field_lock_restore_and_atomic_batch(project):
     result = change(project, 3, visual(12,28,x=24))
     assert result['clips'][0]['text'] == '保留'
     assert edit.get(project)['clips'][0]['fieldLocks'] == ['text']
+
+
+def test_detach_link_move_and_lock(project):
+    import subprocess
+    path = project/'assets/av.mp4'
+    path.parent.mkdir(exist_ok=True)
+    subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=size=128x72:rate=30:duration=3',
+                    '-f','lavfi','-i','sine=frequency=440:duration=3','-c:v','libx264','-c:a','aac',str(path)],check=True)
+    c = dict(audio_clip()['clip'], id='film', track='video', kind='video', src='projects/P/assets/av.mp4',
+             offset=7, duration=60, gainRanges=[dict(start=5,end=20,gain=0.5)], ease='smooth')
+    change(project,0,dict(op='add',clip=c))
+    detach = dict(op='detachAudio',id='film',newId='sound')
+    plan = request(project,'plan',revision=1,operations=[detach])
+    assert plan['ids'] == ['film','sound']
+    t = change(project,1,detach)
+    film,sound = t['clips']
+    assert film['muted'] and not sound.get('muted') and not sound.get('group')
+    for k in ('offset','src','duration','start','gainRanges','keyframes','fadeIn','fadeOut','ease'):
+        assert sound[k] == c[k]
+    with pytest.raises(edit.Error):
+        change(project,2,dict(detach,newId='again'))
+    change(project,2,dict(op='move',id='sound',start=25))
+    linked = change(project,3,dict(op='linkAudio',id='film',audioId='sound'))
+    a,b = linked['clips']
+    assert a['start']==b['start']==10 and a['group']==b['group']
+    move = dict(op='moveLinked',id='sound',start=32)
+    moved = change(project,4,move)
+    assert [(x['start'],x['offset']) for x in moved['clips']] == [(32,7),(32,7)]
+    assert request(project,'undo',revision=5)['timeline']['clips']==linked['clips']
+    locked = change(project,6,field_lock('film','timing'),human=True)
+    with pytest.raises(edit.Error) as exc:
+        change(project,7,move)
+    assert exc.value.code=='EDIT_LOCKED' and edit.get(project)==locked
+
+
+def test_caption_operations_and_srt(project):
+    from tools import export_srt, project_timeline
+    from tools._fingerprint import file_sha256
+    sub = dict(id='sub',track='caption',kind='text',text='春风🌱又绿',start=3,duration=60)
+    change(project,0,dict(op='add',clip=sub))
+    split=dict(op='splitCaption',id='sub',frame=23,index=3,newId='second')
+    merge=dict(op='mergeCaption',id='sub',nextId='second')
+    parts=change(project,1,split)
+    assert [c['text'] for c in parts['clips']]==['春风🌱','又绿']
+    joined=change(project,2,merge)
+    assert joined['clips'][0]['text']==sub['text'] and joined['clips'][0]['duration']==60
+    request(project,'undo',revision=3)
+    batch=dict(op='captions',ids=['sub','second'],delta=6,style=dict(fontSize=34,color='#123456'))
+    t=change(project,4,batch)
+    assert all(c['fontSize']==34 and c['color']=='#123456' for c in t['clips'])
+    _,content=edit_render.review(t)
+    dst=project/'exports/v001.mp4'
+    dst.parent.mkdir(exist_ok=True)
+    dst.write_bytes(b'snapshot fixture')
+    record=dict(version='v001',path='exports/v001.mp4',sha256=file_sha256(dst),render=dict(engine='remotion-edit'))
+    project_timeline.save_snapshot(project,record,content)
+    change(project,5,merge)
+    result=export_srt.build_srt(project,record)
+    assert result.metrics['count']==2
+    assert (project/'exports/v001.srt').read_text()=='1\n00:00:00,300 --> 00:00:00,967\n春风🌱\n\n2\n00:00:00,967 --> 00:00:02,300\n又绿\n'
+    locked=change(project,6,field_lock('sub','text'),human=True)
+    with pytest.raises(edit.Error) as exc:
+        change(project,7,split)
+    assert exc.value.code=='EDIT_LOCKED' and edit.get(project)==locked
+
+
+def test_caption_batch_atomic_scope_and_style(project):
+    subs = [dict(op='add',clip=dict(id=k,track='caption',kind='text',text='文字',start=i*30,duration=30))
+            for i,k in enumerate(('one','two'))]
+    initial=change(project,0,*subs)
+    batch=dict(op='captions',ids=['one','two'],style={'fontSize':42})
+    for op in [dict(batch,delta=-1),dict(batch,ids=['one','one']),dict(batch,style={'locked':False}),
+               dict(op='splitCaption',id='one',index=0,frame=10),dict(op='mergeCaption',id='two',nextId='one')]:
+        with pytest.raises(edit.Error):
+            change(project,1,op)
+    with pytest.raises(edit.Error) as exc:
+        request(project,'apply',revision=1,scope={'start':0,'end':30},operations=[batch])
+    assert exc.value.code=='EDIT_OUT_OF_SCOPE' and edit.get(project)==initial
+    locked=change(project,1,dict(op='update',id='two',patch={'locked':True}),human=True)
+    with pytest.raises(edit.Error) as exc:
+        change(project,2,batch)
+    assert exc.value.code=='EDIT_LOCKED' and edit.get(project)==locked
+
+
+def test_detach_missing_and_silent(project):
+    import subprocess
+    c=dict(id='v',track='video',kind='video',start=0,duration=20,src='projects/P/assets/silent.mp4')
+    original=change(project,0,dict(op='add',clip=c))
+    for exists in (False, True):
+        if exists:
+            dst=project/'assets/silent.mp4'
+            dst.parent.mkdir(exist_ok=True)
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=size=128x72:rate=30:duration=1',str(dst)],check=True)
+        with pytest.raises(edit.Error,match='没有音轨'):
+            change(project,1,dict(op='detachAudio',id='v'))
+        assert edit.get(project)==original

@@ -475,6 +475,97 @@ def ripple_shift(t, target, selected):
         clip["start"] -= target["duration"]
 
 
+def edit_audio_pair(t, c, o):
+    clips = t['clips']
+    if o['op'] == 'moveLinked':
+        require(c.get('group'), '请先关联片段')
+        delta = integer(o['start']) - c['start']
+        members = [x for x in clips if x.get('group') == c['group']]
+        require(len(members) > 1, '找不到关联片段')
+        for x in members:
+            x['start'] = integer(x['start'] + delta)
+        return
+    require(c['kind'] == 'video', '请选择视频片段')
+    if o['op'] == 'detachAudio':
+        require(not c.get('muted'), '视频已静音，请核对已有音轨')
+        tracks = index(t['tracks'])
+        target = o.get('track', 'voice')
+        require(target in ('voice','music','sfx'), '请选择音频轨道')
+        require(not any(tracks[k].get(flag) for k in (target,c['track']) for flag in ('muted','hidden')),
+                '源轨或目标轨已静音或隐藏')
+        sound = {k: copy.deepcopy(c[k]) for k in ('src','offset','duration','start','volume','fadeIn','fadeOut',
+                 'gainRanges','ease','curve','stiffness','damping') if k in c}
+        if 'volume' in c.get('keyframes', {}):
+            sound['keyframes'] = dict(volume=copy.deepcopy(c['keyframes']['volume']))
+        sound.update(id=o.get('newId') or uuid.uuid4().hex, kind='audio', track=target,
+                     name=(c.get('name') or c['id']) + ' · 原声')
+        c['muted'] = True
+        clips.append(sound)
+        return
+    audio = index(clips)[o['audioId']]
+    require(c.get('muted') and audio['kind'] == 'audio' and
+            all(audio.get(k) == c.get(k) for k in ('src','offset','duration')),
+            '请选择同源、入点和时长一致的原声，画面须静音')
+    if o['op'] == 'unlinkAudio':
+        require(c.get('group') and audio.get('group') == c['group'], '音画未关联')
+        audio.pop('group')
+        if not any(x is not c and x.get('group') == c['group'] for x in clips):
+            c.pop('group')
+    else:
+        require(not audio.get('group'), '请先解除原声的现有关联')
+        require(not any(x['kind'] == 'audio' and x.get('group') and x['group'] == c.get('group')
+                        and x.get('src') == c.get('src') for x in clips), '该画面已关联同源原声')
+        c['group'] = audio['group'] = c.get('group') or uuid.uuid4().hex
+        audio['start'] = c['start']
+
+
+def edit_captions(t, o, human):
+    items = index(t['clips'])
+    def caption(key):
+        c = items[key]
+        require(c['kind'] == 'text' and c['track'] == 'caption', '请选择独立字幕')
+        return c
+    if o['op'] == 'captions':
+        ids = o['ids']
+        style = o.get('style', {})
+        delta = integer(o.get('delta', 0), -100000000)
+        require(isinstance(ids,list) and ids and len(set(ids)) == len(ids), '请选择不重复的字幕')
+        require(isinstance(style,dict) and set(style) <= {'font','fontSize','color','x','y','titleStyle'}
+                and (style or delta), '需要平移帧数或字幕样式')
+        for key in ids:
+            c = caption(key)
+            require(not any(c.get('keyframes',{}).get(k) or c.get('visualRanges',{}).get(k) for k in style),
+                    '所选属性已有关键帧或区间覆盖，请单独核对')
+            operation(t,dict(op='update',id=key,patch=dict(style,start=integer(c['start']+delta))),human)
+        return
+    c = caption(o['id'])
+    if o['op'] == 'splitCaption':
+        text = c['text']
+        at = integer(o['index'], 1, len(text)-1)
+        require(text[:at].strip() and text[at:].strip(), '请在两段文字之间拆分')
+        right = o.get('newId') or uuid.uuid4().hex
+        operation(t,dict(op='split',id=c['id'],frame=o['frame'],newId=right),human)
+        c['text'] = text[:at]
+        index(t['clips'])[right]['text'] = text[at:]
+        return
+    other = caption(o['nextId'])
+    require(c['start']+c['duration'] == other['start'], '只能合并首尾相接的字幕')
+    require(not any(x.get('previous') == other['id'] for x in t['clips']), '请先移除相邻转场')
+    for x in (c, other):
+        require(not any(x.get(k) for k in ('keyframes','visualRanges','previous','transitionFrames')),
+                '字幕含曲线、区间覆盖或转场，请先单独核对')
+    require(not any(x['id'] not in (c['id'], other['id']) and x['track'] == 'caption'
+                    and x['start'] < other['start'] + other['duration'] and x['start'] + x['duration'] > c['start']
+                    for x in t['clips']), '字幕区间存在重叠，请先核对')
+    require(not c.get('fadeOut') and not other.get('fadeIn'), '请先移除接缝处的淡入淡出')
+    ignored = {'id','name','text','duration','start','offset','fadeIn','fadeOut','shotId','sceneId'}
+    require(all(c.get(k) == other.get(k) for k in (c.keys() | other.keys()) - ignored), '请先统一字幕样式和关联')
+    c['text'] += other['text']
+    c['duration'] += other['duration']
+    c['fadeOut'] = other.get('fadeOut',0)
+    t['clips'].remove(other)
+
+
 def operation(t, o, human):
     op = o["op"]
     clips = t["clips"]
@@ -484,6 +575,8 @@ def operation(t, o, human):
     require(isinstance(patch, dict) and "id" not in patch)
     if not human and ("locked" in patch or "fieldLocks" in patch):
         raise Error("EDIT_LOCKED", "锁定由用户管理", 409)
+    if op in ("captions", "splitCaption", "mergeCaption"):
+        return edit_captions(t, o, human)
     if op == "track":
         tr = index(tracks)[cid]
         require(
@@ -506,6 +599,8 @@ def operation(t, o, human):
         human and op == "update" and patch == {"locked": False}
     ):
         raise Error("EDIT_LOCKED", f"片段 {cid} 已锁定", 409)
+    if op in ("detachAudio", "linkAudio", "unlinkAudio", "moveLinked"):
+        return edit_audio_pair(t, c, o)
     if op == "rangeVisual":
         visual_edit(c, o)
     elif op == "rangeGain":
@@ -768,6 +863,9 @@ def commit(p, t, action, a, human, *, dry_run=False):
         ops = a["operations"]
         require(isinstance(ops, list) and 0 < len(ops) <= 1000, "需要一批剪辑操作")
         for o in ops:
+            if o['op'] == 'detachAudio':
+                src = media.source(p, index(new['clips'])[o['id']]['src'])
+                require(src.is_file() and media.meta(src)['audio'], '源文件缺失或没有音轨')
             operation(new, o, human)
     else:
         if action == "restore":

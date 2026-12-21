@@ -116,6 +116,7 @@ def main():
     if args.full:
         checks.extend([('editor', ['node', 'tests/e2e_editor.mjs']),
                        ('workbench', ['node', 'tests/e2e_workbench.mjs']),
+                       ('pair', [PYTHON, '-m', 'tests.editor_pair_render']),
                        ('visual', [PYTHON, '-m', 'tests.editor_visual_render']),
                        ('gain', [PYTHON, '-m', 'tests.editor_gain']),
                        ('delivery', [PYTHON, 'tests/editor_delivery.py']),

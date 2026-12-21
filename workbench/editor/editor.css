@@ -1186,3 +1186,8 @@ article summary { cursor: pointer; margin: 8px 0; color: #97efda; }
 .fieldLocks button svg { width: 12px; height: 12px; }
 .rangeVisual input { width: 72px; }
 .rangeVisual select { flex: 1; min-width: 0; }
+.clipActions label { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.clipActions input:not([type="checkbox"]) { width: 85px; margin-left: auto; }
+.clipActions select { max-width: 100%; }
+.clipActions .captionList { max-height: 150px; overflow: auto; overflow-wrap: anywhere; }
+.clipActions .captionList input { flex: none; width: auto; }

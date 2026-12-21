@@ -1,3 +1,4 @@
+import { ClipActions } from "./clipActions";
 import { FieldDiff } from "./comparison";
 import { Gallery, MotionControls } from "./gallery";
 import type { Drafts } from "./drafts";
@@ -29,6 +30,7 @@ import {
   type Change,
 } from "./composition";
 import {
+  type Op,
   type AiScope,
   type Asset,
   api,
@@ -377,6 +379,7 @@ export function animated(
   return { ...result, keyframes: keys };
 }
 export function Inspector({
+  apply,
   range,
   applyGain,
   applyVisual,
@@ -393,6 +396,7 @@ export function Inspector({
   t: Timeline;
   frame: number;
   range?: [number, number];
+  apply: (ops: Op[], note: string) => void;
   applyVisual: (start: number, end: number, values: Record<string, number | null>) => void;
   applyGain: (start: number, end: number, gain: number, rampFrames?: number) => void;
   patch: (x: Partial<Clip>) => void;
@@ -510,6 +514,7 @@ export function Inspector({
           t.tracks.some((x) => x.id === c.track && x.locked)
         }
       >
+        <ClipActions key={c.id} c={c} t={t} frame={frame} apply={apply} />
         <div className="groups fieldLocks" aria-label="属性锁">
           {Object.entries({text:"文字",position:"位置",timing:"时间",volume:"音量"}).map(([key, name]) => {
             if ((key === "text" && !["text", "canvas"].includes(c.kind)) ||

@@ -779,7 +779,7 @@ def _edit_ops():
     from tools import edit
     rest = (("POST", r"/api/projects/([^/]+)/edit/([a-z]+)"),)
     rev = {"revision": S_INT}
-    batch = {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","rippleDelete","track","rangeGain","rangeVisual"]}},("op",),True)}}
+    batch = {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","rippleDelete","track","rangeGain","rangeVisual","detachAudio","linkAudio","unlinkAudio","moveLinked","splitCaption","mergeCaption","captions"]}},("op",),True)}}
     def handle(action):
         def run(ctx, args):
             pid, _ = _project(ctx, args)

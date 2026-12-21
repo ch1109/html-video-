@@ -1,0 +1,43 @@
+"""Compare a moved video with the same video moved after sound separation."""
+from pathlib import Path
+import subprocess
+import tempfile
+from tools import edit, edit_render, workbench_api
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve()
+        workbench_api.create_project(root, dict(projectId='AV', title='音画同步', width=320, height=180,
+                                               fps=30, timingDriver='silent', createStarterStoryboard=False))
+        p = root/'projects/AV'
+        src = p/'assets/test.mp4'
+        src.parent.mkdir(exist_ok=True)
+        subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=320x180:rate=30:duration=3',
+                        '-f','lavfi','-i','sine=frequency=731:duration=3:sample_rate=48000',
+                        '-af',"volume='if(between(t,0.8,1.2),1,0)':eval=frame",'-c:v','libx264','-c:a','aac',str(src)],check=True)
+        def change(*ops):
+            return edit.dispatch(root,'AV','apply',dict(revision=edit.get(p)['revision'],operations=list(ops)))['timeline']
+        def sample(t):
+            rev=t['revision']
+            edit_render.run(p,'preview',rev,0,60)
+            out,=(p/'previews').glob(f'edit-{rev}-0-60-*.mp4')
+            def decode(*args):
+                return subprocess.check_output(['ffmpeg','-v','error','-i',str(out),*args,'-'])
+            video=decode('-map','0:v','-f','framemd5')
+            pcm=decode('-map','0:a','-ac','1','-ar','48000','-f','s16le')
+            assert len(pcm)>=60*3200 and any(pcm) and len([x for x in video.splitlines() if not x.startswith(b'#')])==60
+            return video,pcm
+        clip=dict(id='v',kind='video',track='video',src='projects/AV/assets/test.mp4',offset=9,start=12,duration=48,
+                  volume=0.7,fadeIn=3,fadeOut=3,gainRanges=[dict(start=15,end=26,gain=0.5)])
+        before=sample(change(dict(op='add',clip=clip)))
+        after=sample(change(dict(op='move',id='v',start=3),dict(op='detachAudio',id='v',newId='a'),
+                            dict(op='move',id='a',start=8),dict(op='linkAudio',id='v',audioId='a'),
+                            dict(op='moveLinked',id='a',start=12)))
+        assert before[0]==after[0], 'video mismatch'
+        assert before[1]==after[1], 'PCM mismatch'
+        print('60 frames and',len(after[1])//2,'mono samples matched after detach, realign and linked move')
+
+
+if __name__=='__main__':
+    main()

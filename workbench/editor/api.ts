@@ -20,6 +20,12 @@ export type Asset = { name: string; src: string; kind: string; group: string;
 };
 export type Op = {
   op: string;
+  newId?: string;
+  nextId?: string;
+  audioId?: string;
+  ids?: string[];
+  delta?: number;
+  style?: object;
   values?: Record<string, number | null>;
   gain?: number;
   rampFrames?: number;

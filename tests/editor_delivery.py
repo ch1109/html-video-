@@ -44,7 +44,11 @@ def check_draft(p, revision):
     board = edit.read(bundle / '03-storyboard-assets/storyboard.json')
     assert [s['shots'][0]['shotId'] for s in board['scenes']] == ['desk', 'second']
     assert timing['totalFrames'] == 150 and timing['sentences'][0]['text'] == '测试新版字幕'
-    assert '测试新版字幕' in (bundle / f"01-video/{record['version']}.srt").read_text()
+    srt = (bundle / f"01-video/{record['version']}.srt").read_text()
+    assert '测试新版字幕' in srt
+    assert srt.startswith('1\n00:00:00,100 --> 00:00:01,100\n测试新版字幕\n\n2\n00:00:01,100 --> 00:00:02,500\n补充\n')
+    assert [(s['startFrame'],s['endFrameExclusive']) for s in timing['sentences'][:2]] == [(3,33),(33,75)]
+    print('caption delivery SRT matched [3,33) [33,75) after split and batch move')
     assert file_sha256(bundle / '01-video' / Path(record['path']).name) == record['sha256']
     assert edit.read(bundle / '04-quality-reports/edit-check.json') == data['editCheck']
     info = result.metrics['backup']
@@ -90,7 +94,9 @@ def main():
                 imported = edit.upload(root, p.name, font.name, font.read_bytes())
                 t = edit.dispatch(root, p.name, 'apply', dict(revision=t['revision'], operations=[
                     dict(op='split', id='desk', frame=60, newId='second'),
-                    dict(op='update', id='caption', patch={'text': '测试新版字幕', 'fontSrc': imported['src']})]))['timeline']
+                    dict(op='update', id='caption', patch={'text': '测试新版字幕补充', 'fontSrc': imported['src'], 'duration':72}),
+                    dict(op='splitCaption',id='caption',frame=30,index=6,newId='sub2'),
+                    dict(op='captions',ids=['caption','sub2'],delta=3,style={'fontSize':34})]))['timeline']
             reduced = preview(p, t['revision'], start)
             with patch.object(edit_render, 'preview_window', lambda timeline, *_: timeline):
                 full = preview(p, t['revision'], start)

@@ -251,7 +251,12 @@ export function Tracks({
     const groups = new Set(targets.map(x => x.group).filter(Boolean));
     if (mode === "move" && linked && groups.size) {
       for (const x of t.clips) {
-        if (x.group && groups.has(x.group) && !targets.includes(x) && !locked(x)) targets.push(x);
+        if (!x.group || !groups.has(x.group)) continue;
+        if (locked(x) || x.fieldLocks?.includes("timing")) {
+          notify("关联片段或时间已锁定，未移动整组");
+          return;
+        }
+        if (!targets.includes(x)) targets.push(x);
       }
     }
     const moving = new Set(targets.map(x => x.id));

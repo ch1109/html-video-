@@ -998,6 +998,7 @@ function App({ initial }: { initial: Doc }) {
                   frame={frame}
                   patch={patch}
                   range={range}
+                  apply={apply}
                   applyVisual={(start, end, values) => apply(
                     [{op: "rangeVisual", id: c.id, start, end, values}],
                     `区间画面 · ${start}–${end - 1} 帧`,

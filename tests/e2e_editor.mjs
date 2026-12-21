@@ -1,3 +1,4 @@
+import { checkPair } from "./editor_pair.mjs";
 import { checkVisual } from "./editor_visual.mjs";
 import { checkCompare } from "./editor_compare.mjs";
 import { checkShortcuts } from "./editor_shortcuts.mjs";
@@ -130,11 +131,16 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyShortcuts = process.argv.includes("--shortcuts-only");
   const onlyCompare = process.argv.includes("--compare-only");
   const onlyVisual = process.argv.includes("--visual-only");
-  const focused = onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const onlyPair = process.argv.includes("--pair-only");
+  const focused = onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
+  if (onlyPair || sizes.length) {
+    await page.setViewport({width:1440,height:900});
+    await checkPair(page, api, cases.landscape, open, root);
+  }
   if (onlyVisual || sizes.length) {
     await page.setViewport({width:1440,height:900});
     await checkVisual(page, api, cases.landscape, open);

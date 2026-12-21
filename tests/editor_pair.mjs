@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+export async function checkPair(page, api, id, open, root) {
+  const pid = 'EDIT-PAIR-CHECK';
+  assert.equal(api(id,'clone',{newProjectId:pid,title:'音画字幕'}).projectId,pid);
+  const read = () => api(pid,'get',{}).timeline;
+  const file = path.join(root,'projects',pid,'assets','test.mp4');
+  await fs.mkdir(path.dirname(file),{recursive:true});
+  await fs.copyFile(path.join(root,'projects',id,'exports','v003.mp4'),file);
+  const setup = api(pid,'apply',{revision:0,operations:[{op:'update',id:'desk',patch:{src:`projects/${pid}/assets/test.mp4`,muted:false,duration:90,offset:8}}]});
+  assert.equal(setup.timeline.revision,1);
+  await open(pid);
+  const action = async fn => {
+    const [reply] = await Promise.all([page.waitForResponse(r=>r.url().endsWith('/edit/apply')),fn()]);
+    assert.equal(reply.status(),200,await reply.text());
+    await page.waitForSelector('button[title="撤销"]:enabled');
+  };
+  const click = selector => action(()=>page.click(selector));
+  const video='.lane [data-id="desk"]';
+  await page.click(video);
+  await click('[data-detach]');
+  const audio = read().clips.find(c=>c.track==='voice' && c.kind==='audio');
+  assert.equal(audio.offset,8);
+  await click('[data-link-audio]');
+  const drag = async () => {
+    const b=await page.$eval(video,e=>e.getBoundingClientRect().toJSON());
+    await page.mouse.move(b.x+50,b.y+b.height/2);
+    await page.mouse.down();
+    await page.mouse.move(b.x+50+(b.width+1)/6,b.y+b.height/2,{steps:5});
+    await page.mouse.up();
+  };
+  await action(drag);
+  const pair=read().clips.filter(c=>[audio.id,'desk'].includes(c.id));
+  assert.deepEqual(pair.map(c=>[c.start,c.offset]),[[15,8],[15,8]]);
+  await click('[data-track="voice"] [title="锁定轨道"]');
+  const locked=read();
+  await drag();
+  await page.waitForFunction(()=>document.body.innerText.includes('未移动整组'));
+  assert.deepEqual(read(),locked);
+  await click('[data-track="voice"] [title="锁定轨道"]');
+  await click('[data-link-audio]');
+  assert.ok(!read().clips.find(c=>c.id===audio.id).group);
+  await page.click('.lane [data-id="caption"]');
+  await page.evaluate(()=>document.activeElement.blur());
+  await page.keyboard.press('ArrowRight');
+  await page.click('details.clipActions summary');
+  await page.type('[aria-label="字幕分字"]','3');
+  const original = read().clips.find(c=>c.id==='caption').text;
+  await click('[data-split-caption]');
+  assert.equal(read().clips.find(c=>c.id==='caption').text, original.slice(0,3));
+  await click('[data-merge-caption]');
+  assert.equal(read().clips.find(c=>c.id==='caption').text,original);
+  await page.click('[aria-label="全选字幕"]');
+  await page.type('[aria-label="批量字号"]','36');
+  await page.$eval('[aria-label="字幕平移"]',e=>e.select());
+  await page.keyboard.type('4');
+  await click('[data-batch-caption]');
+  assert.deepEqual(read().clips.filter(c=>c.track==='caption').map(c=>[c.start,c.fontSize]),[[4,36],[79,36]]);
+  console.log('detach, link, drag +15, locked peer, unlink, split, merge, +4 captions and style ok');
+}
