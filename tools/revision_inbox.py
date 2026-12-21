@@ -87,9 +87,10 @@ def claim(root, project_id, wait_sec=0, *, ids=None):
                                   revision_id=claim_id, version=current)
                     result['claimed'].append(item)
                 if result['claimed']:
-                    fb.save(proj, items)
                     result['claimId'] = claim_id
                     result['references'] = [_card(item) for item in result['claimed']]
+                    _editing(proj, result, result['references'], items)
+                    fb.save(proj, items)
                     return result
         if not _wait(stop):
             return result
@@ -121,13 +122,21 @@ def _card(item):
     return row
 
 
+def _editing(project, result, cards, items):
+    from tools import revision_selection
+    result['preserve'] = [_card(it) for it in items if it.get('preserve') and not it.get('draft')
+                          and it.get('author') != 'agent' and it['status'] != 'ignored']
+    revision_selection.attach(project, result, cards)
+
+
 def resume(project):
     """One read to recover where a production session stopped, without claiming again."""
     with fb.project_lock(project):
         versions = api.export_versions(project)
         current = versions[-1] if versions else None
         result = dict(projectId=project.name, version=current, ready=[], review=[], working=[], waitingForUser=[])
-        for item in fb.load(project):
+        items = fb.load(project)
+        for item in items:
             if item.get('draft') or item.get('author') == 'agent':
                 continue
             if item['status'] in fb.PENDING:
@@ -139,6 +148,8 @@ def resume(project):
             else:
                 continue
             result[key].append(_card(item))
+        cards = [row for key in ('ready', 'review', 'working', 'waitingForUser') for row in result[key]]
+        _editing(project, result, cards, items)
         if result['ready']:
             result['claimArgs'] = dict(projectId=project.name, ids=[r['id'] for r in result['ready']])
         return result
