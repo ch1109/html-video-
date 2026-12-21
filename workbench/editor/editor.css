@@ -1084,3 +1084,10 @@ header .unsaved {
 .importDialog small, .importNames { color: #bfc6d4; line-height: 1.6; }
 .importNames { overflow-wrap: anywhere; max-height: 12vh; overflow: auto; }
 .importStatus { display: block; margin-top: 5px; color: #d1dae6; font-size: 11px; }
+.selectionBox {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}

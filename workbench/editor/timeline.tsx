@@ -139,7 +139,9 @@ export function Tracks({
   const [zoom, setZoom] = useState(() => recall<number>("zoom", 1)),
     [snap, setSnap] = useState(true),
     [size, setSize] = useState(innerWidth - label - 20),
-    [ghost, setGhost] = useState<Clip>(),
+    [ghosts, setGhosts] = useState<Map<string, Clip>>(),
+    [group, setGroup] = useState<string[]>([]),
+    [box, setBox] = useState<React.CSSProperties>(),
     [linked, setLinked] = useState(true);
   useEffect(() => remember("zoom", zoom), [zoom]);
   const ref = useRef<HTMLDivElement>(null),
@@ -178,24 +180,74 @@ export function Tracks({
     seek(point(e.clientX));
     drag((ev) => seek(point(ev.clientX)));
   }
+  const ghost = ghosts?.values().next().value;
+  const picked = new Set(group[0] === selected ? group : selected ? [selected] : []);
+  useEffect(() => {
+    setGroup(ids => ids[0] === selected || !ids.length ? ids : []);
+  }, [selected]);
+  function pick(ids: string[]) {
+    setGroup(ids);
+    select(ids[0] || "");
+  }
+  function marquee(e: React.PointerEvent) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const { clientX: x, clientY: y } = e;
+    const items = Array.from(ref.current!.querySelectorAll<HTMLElement>(".lane .clip"),
+      el => ({ id: el.dataset.id!, rect: el.getBoundingClientRect() }));
+    let hits: string[] | undefined;
+    drag(ev => {
+      const left = Math.min(x, ev.clientX), top = Math.min(y, ev.clientY);
+      const width = Math.abs(x - ev.clientX), height = Math.abs(y - ev.clientY);
+      if (!hits && width + height < 4) return;
+      setBox({ left, top, width, height });
+      hits = items.filter(({rect}) => rect.right >= left && rect.left <= left + width &&
+        rect.bottom >= top && rect.top <= top + height).map(item => item.id);
+    }, () => {
+      setBox(undefined);
+      if (hits) pick(e.shiftKey ? [...new Set([...picked, ...hits])] : hits);
+      else {
+        pick([]);
+        seek(point(x));
+      }
+    }, () => setBox(undefined));
+  }
+  function locked(x: Clip) {
+    return x.locked || t.tracks.find(tr => tr.id === x.track)?.locked;
+  }
   function move(e: React.PointerEvent, b: Clip, mode: string) {
     e.preventDefault();
     e.stopPropagation();
-    select(b.id);
-    if (frame < b.start || frame >= b.start + b.duration) seek(b.start);
-    if (
-      disabled ||
-      b.locked ||
-      t.tracks.find((tr) => tr.id === b.track)?.locked
-    )
+    if (e.shiftKey && mode === "move") {
+      pick(picked.has(b.id) ? [...picked].filter(id => id !== b.id) : [b.id, ...picked]);
       return;
+    }
+    const batch = mode === "move" && picked.has(b.id) && picked.size > 1;
+    if (!batch || disabled || locked(b)) pick([b.id]);
+    if (frame < b.start || frame >= b.start + b.duration) seek(b.start);
+    if (disabled || locked(b)) return;
+    const targets = [b];
+    if (batch) {
+      for (const x of t.clips) {
+        if (x !== b && picked.has(x.id) && !locked(x)) targets.push(x);
+      }
+    }
+    const groups = new Set(targets.map(x => x.group).filter(Boolean));
+    if (mode === "move" && linked && groups.size) {
+      for (const x of t.clips) {
+        if (x.group && groups.has(x.group) && !targets.includes(x) && !locked(x)) targets.push(x);
+      }
+    }
+    const moving = new Set(targets.map(x => x.id));
+    const earliest = Math.min(...targets.map(x => x.start));
+    let preview = new Map<string, Clip>();
     const origin = e.clientX;
     let next: Clip | undefined;
     const stops = [
       0,
       frame,
       ...t.clips
-        .filter((x) => x !== b)
+        .filter((x) => !moving.has(x.id))
         .flatMap((x) => [x.start, x.start + x.duration]),
     ];
     drag(
@@ -221,8 +273,8 @@ export function Tracks({
         }
         next = { ...b };
         if (mode === "move") {
-          next.start = Math.max(0, b.start + delta);
-          next.track = track;
+          next.start = b.start + Math.max(-earliest, delta);
+          if (!batch) next.track = track;
         }
         if (mode === "left") {
           delta = clamp(
@@ -240,39 +292,31 @@ export function Tracks({
           next.offset = Math.max(0, b.offset + delta);
         }
         if (mode === "right") next.duration = Math.max(1, b.duration + delta);
-        setGhost(next);
+        preview = new Map<string, Clip>();
+        if (mode === "move") {
+          for (const x of targets) {
+            preview.set(x.id, { ...x, start: x.start + next.start - b.start });
+          }
+        }
+        preview.set(b.id, next);
+        setGhosts(preview);
       },
       () => {
-        setGhost(undefined);
-        if (!next) return;
-        const ops: Op[] =
-          mode === "move"
-            ? [{ op: "move", id: b.id, start: next.start, track: next.track }]
-            : [
-                {
-                  op: "trim",
-                  id: b.id,
-                  start: next.start,
-                  end: next.start + next.duration,
-                },
-              ];
-        if (mode === "move" && linked && b.group)
-          for (const x of t.clips.filter(
-            (x) => x.id !== b.id && x.group === b.group,
-          ))
-            ops.push({
-              op: "move",
-              id: x.id,
-              start: x.start + next.start - b.start,
-            });
-        apply(
-          ops,
-          (mode === "move" ? "移动" : "裁剪") +
-            " · " +
-            (b.name || b.text || "片段"),
-        );
+        setGhosts(undefined);
+        if (!next) {
+          if (batch) pick([b.id]);
+          return;
+        }
+        if (mode === "move" && next.start === b.start && next.track === b.track) return;
+        const ops: Op[] = mode === "move"
+          ? Array.from(preview.values(), ({ id, start, track }) => ({ op: "move", id, start, track }))
+          : [{ op: "trim", id: b.id, start: next.start, end: next.start + next.duration }];
+        const action = mode === "move" ? "移动" : "裁剪";
+        apply(ops, ops.length > 1
+          ? `移动 ${ops.length} 个片段`
+          : `${action} · ${b.name || b.text || "片段"}`);
       },
-      () => setGhost(undefined),
+      () => setGhosts(undefined),
     );
   }
   const controls = [
@@ -283,6 +327,7 @@ export function Tracks({
   ] as const;
   return (
     <section className={"timeline " + (fold ? "fold" : "")}>
+      {box && <div className="selectionBox" style={box} />}
       <div className="toolbar">
         {controls.map(([action, name, Icon]) => (
           <button
@@ -319,6 +364,8 @@ export function Tracks({
             {clock(ghost.start, fps)} –{" "}
             {clock(ghost.start + ghost.duration, fps)} · {ghost.duration} 帧
           </small>
+        ) : picked.size > 1 ? (
+          <small className="timing">已选 {picked.size} 个 · 仅批移未锁定片段</small>
         ) : range ? (
           <small className="timing active">
             循环 {range[0]} – {range[1] - 1} 帧 · 共 {range[1] - range[0]} 帧
@@ -466,7 +513,8 @@ export function Tracks({
                 </div>
                 <div
                   className="lane"
-                  onPointerDown={scrub}
+                  title="拖动空白处框选，Shift 点击增减选择。批移保留原轨道，跳过锁定片段。"
+                  onPointerDown={marquee}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
                     e.preventDefault();
@@ -475,7 +523,7 @@ export function Tracks({
                   }}
                 >
                   {t.clips
-                    .map((x) => (x.id === ghost?.id ? ghost : x))
+                    .map((x) => ghosts?.get(x.id) ?? x)
                     .filter((x) => x.track === tr.id)
                     .map((x) => (
                       <div
@@ -483,7 +531,7 @@ export function Tracks({
                         data-id={x.id}
                         title={`${x.name || x.text} · ${x.duration} 帧`}
                         onPointerDown={(e) => move(e, x, "move")}
-                        className={`clip ${x.kind} ${x.id === selected ? "selected" : ""}`}
+                        className={`clip ${x.kind} ${picked.has(x.id) ? "selected" : ""}`}
                         style={{
                           left: x.start * k,
                           width: Math.max(2, x.duration * k - 1),

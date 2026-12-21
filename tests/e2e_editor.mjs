@@ -2,6 +2,7 @@ import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { selection } from "./editor_selection.mjs";
 import { concurrentEditors } from "./editor_concurrency.mjs";
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer-core";
@@ -111,7 +112,8 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
         { encoding: "utf8" },
       ),
     );
-  const sizes = process.argv.includes("--concurrency-only") ? [] : [
+  const onlySelection = process.argv.includes("--selection-only");
+  const sizes = onlySelection || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
@@ -332,7 +334,12 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     assert.equal(cfg.status, "awaiting_review");
     console.log(width, exp.version, "ok");
   }
-  await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
+  if (onlySelection || sizes.length) {
+    await page.setViewport({ width: 1440, height: 1000 });
+    await open(cases.landscape);
+    await selection(page, () => api(cases.landscape, "get", {}).timeline);
+  }
+  if (!onlySelection) await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
   assert.deepEqual(errors, []);
 } catch (e) {
   console.error(
