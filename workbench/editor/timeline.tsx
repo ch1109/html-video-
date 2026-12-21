@@ -1,3 +1,4 @@
+import { useMarkers } from "./markers";
 import { cloneClips } from "./clipboard";
 import { Ripple } from "./ripple";
 import { catalog } from "./motion";
@@ -155,6 +156,7 @@ export function Tracks({
   const ref = useRef<HTMLDivElement>(null),
     bar = useRef<HTMLDivElement>(null);
   const { fps, duration } = t;
+  const markers = useMarkers(frame, duration, fps, seek);
   const k = Math.max(0.04, (zoom * (size - 24)) / duration),
     width = Math.max(size, Math.ceil(duration * k + 24)),
     unit =
@@ -382,6 +384,7 @@ export function Tracks({
   ] as const;
   return (
     <section className={"timeline " + (fold ? "fold" : "")}>
+      {markers.panel}
       {box && <div className="selectionBox" style={box} />}
       <div className="toolbar">
         {controls.map(([action, name, Icon]) => (
@@ -438,6 +441,7 @@ export function Tracks({
           </small>
         ) : null}
         <span className="spacer" />
+        {markers.button}
         <button title="缩小" onClick={() => setZoom(Math.max(0.5, zoom / 1.5))}>
           <Minus />
         </button>
@@ -516,6 +520,7 @@ export function Tracks({
                   }}
                 />
               )}
+              {markers.pins(k)}
               <b style={{ left: k * frame }} />
             </div>
           </div>

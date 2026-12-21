@@ -1113,3 +1113,32 @@ header .unsaved {
 .ripple small { margin-left: auto; color: var(--faint); }
 .ripple footer { justify-content: flex-end; }
 .toolbar .ripple input { width: 16px; height: 16px; accent-color: var(--accent); }
+.markers {
+  width: min(420px, 94vw);
+  padding: 18px;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+}
+.markers::backdrop { background: #0009; }
+.markers h3 { margin: 0 0 12px; }
+.markers form, .markers div, .markers footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.markers input { flex: 1; min-width: 0; }
+.markers div button:first-child { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.markers [role="alert"] { color: #ffab91; }
+.bar .markerPin {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  transform: translateX(-50%);
+  padding: 0;
+  color: #ffcc65;
+}
+.markerPin svg.lucide { width: 12px; height: 14px; fill: currentColor; }
