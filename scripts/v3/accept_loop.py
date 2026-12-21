@@ -118,7 +118,8 @@ def main():
                        ('workbench', ['node', 'tests/e2e_workbench.mjs']),
                        ('gain', [PYTHON, '-m', 'tests.editor_gain']),
                        ('delivery', [PYTHON, 'tests/editor_delivery.py']),
-                       ('interrupt', [PYTHON, '-m', 'tests.editor_interrupt'])])
+                       ('interrupt', [PYTHON, '-m', 'tests.editor_interrupt']),
+                       ('migration', [PYTHON, '-m', 'tests.editor_migration'])])
     save()
     try:
         with tempfile.TemporaryDirectory(prefix='avs-accept-') as temp:
