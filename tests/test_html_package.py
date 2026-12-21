@@ -187,3 +187,26 @@ def test_dynamic_images_from_template_prefix(tmp_path: Path) -> None:
     assert sorted(imgs) == ["frames/f-001.jpg", "frames/f-002.jpg", "img/dot.png"]  # 只收图片
     assert imgs["frames/f-001.jpg"].startswith("data:image/jpeg;base64,")
     assert hp.Inliner(p, p).dynamic_images("x = '../outside/'; y = 'nope/'") == {}
+
+
+def test_safari_fixture_embeds_resources_and_audible_signal(tmp_path: Path) -> None:
+    """Inspect the standalone file after deleting the source. Safari still needs a live check."""
+    import base64
+    from array import array
+    from tests.safari_fixture import build_fixture
+
+    pkg = build_fixture(tmp_path)
+    assert list(tmp_path.iterdir()) == [pkg]
+    doc = pkg.read_text(encoding="utf-8")
+    assert 'data:font/woff2;base64,' in doc
+    assert 'data:image/png;base64,' in doc
+    assert json.loads(doc.split('id="avs-data">')[1].split('</script>')[0])['plan/cues.json'] == {'value': 42}
+    url = json.loads(doc.split('id="avs-audio">')[1].split('</script>')[0])
+    assert url.startswith('data:audio/mp4;base64,')
+    track = tmp_path / 'track.m4a'
+    track.write_bytes(base64.b64decode(url.split(',', 1)[1], validate=True))
+    pcm = array('h', subprocess.check_output([
+        'ffmpeg', '-v', 'error', '-i', str(track), '-ac', '1', '-ar', '48000', '-f', 's16le', '-']))
+    assert abs(len(pcm) / 48000 - 12) < 1 / 30
+    for start in range(0, 12 * 48000, 48000):
+        assert 100 < max(map(abs, pcm[start:start + 48000])) < 1000
