@@ -330,15 +330,22 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const blockers = [...(q.stale || []), ...(q.missing || [])].map((b) => ({ text: blockerSentence(b), raw: b.text }))
       .concat((q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: qcSentence(it)[0], raw: it.title })));
     const review = (q.items || []).filter((it) => it.state === "needs-review");
+    const events = q.stale?.length || q.missing?.length || invalidExport() ? [] : (q.items || [])
+      .filter(it => ["frame-events", "audio-events"].includes(it.name)).flatMap(it => it.jumps || [])
+      .sort((a,b) => a.frame-b.frame);
     const open = review.filter((it) => !it.acked);
     return `
       <h3 class="wz-h">自动检查 <small>${blockers.length ? "有问题要先处理" : (open.length ? `${open.length} 处请你判断` : "没有问题")}</small></h3>
       ${!onLatest ? `<p class="wz-muted">自动检查针对最新一版。</p>` : ""}
       ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}
         <button class="btn btn-sm" type="button" id="wz-recheck">重新检查</button></div>` : ""}
+      ${events.length ? `<details class="wz-qc-more" id="wz-events"><summary>查看或复听 ${events.length} 处异常</summary>
+        ${events.map(j => `<p>${escapeHtml(j.label)} · 第 ${Number(j.frame)} 帧
+          <button class="btn btn-sm" type="button" data-seek="${(Number(j.frame)+0.25)/fps}">定位</button>
+          ${j.listenFrom != null ? `<button class="btn btn-sm" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}">复听</button>` : ""}</p>`).join("")}</details>` : ""}
       ${review.filter((it) => it.acked || it === open[0]).map((it) => {
         const [q1, why] = qcSentence(it);
-        const j = (it.jumps || [])[0];
+        const j = ["audio-events", "frame-events"].includes(it.name) ? null : it.jumps?.[0];
         return `<div class="wz-qc ${it.acked ? "is-ok" : ""}">
           <b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
           <p>${escapeHtml(why)}</p>
@@ -350,7 +357,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       ${open.length > 1 ? `<details class="wz-qc-more"><summary>还有 ${open.length - 1} 处：${open.slice(1).map((it) => escapeHtml(qcSentence(it)[0])).join("；")}</summary>
         ${open.slice(1).map((it) => {
           const [q1, why] = qcSentence(it);
-          const j = (it.jumps || [])[0];
+          const j = ["audio-events", "frame-events"].includes(it.name) ? null : it.jumps?.[0];
           return `<div class="wz-qc"><b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
             <p>${escapeHtml(why)}</p>${onLatest ? `<div class="wz-qc-acts">
             <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
@@ -638,6 +645,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   }
 
   // ---------------------------------------------------------------- 右栏交互
+  let stopListening = () => {};
   function bindSide() {
     const v = el.querySelector("#wz-video");
     const textField = el.querySelector('#wz-text');
@@ -661,6 +669,30 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       v.pause();
       v.currentTime = Number(f.timeSec);
       showPin(f.point);
+    }));
+    el.querySelectorAll("[data-listen]").forEach(b => b.addEventListener("click", () => {
+      if (!v) return;
+      stopListening();
+      v.pause();
+      v.currentTime = Number(b.dataset.listen);
+      const stop = () => {
+        if (!v.isConnected || v.currentTime >= Number(b.dataset.until)) {
+          stopListening();
+          v.pause();
+        }
+      };
+      const timer = setInterval(stop, 40);
+      stopListening = () => {
+        clearInterval(timer);
+        v.removeEventListener("pause", onPause);
+        v.removeEventListener("seeking", onSeek);
+        stopListening = () => {};
+      };
+      const onPause = () => { if (v.paused) stopListening(); };
+      const onSeek = () => { if (Math.abs(v.currentTime - Number(b.dataset.listen)) > 0.1) stopListening(); };
+      v.addEventListener("pause", onPause);
+      v.addEventListener("seeking", onSeek);
+      v.play().catch(() => { stopListening(); ctx.toast("无法播放，请检查成片文件。", true); });
     }));
     el.querySelectorAll("[data-seek]").forEach((b) => b.addEventListener("click", () => {
       if (!v) return;

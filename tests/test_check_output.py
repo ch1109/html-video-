@@ -197,3 +197,50 @@ def test_static_run_ignores_caption_band_changes(tmp_path):
 def test_expect_reads_caption_band_and_bg_luma_from_shared_tokens():
     e = co.expect_from_project("projects/PROJECT-S1-REPRO-B")
     assert e["bgLuma"] == 197 and abs(e["captionBand"][0] - 1360 / 1920) < 1e-6
+
+
+def test_frame_events_across_timestamp_gap(tmp_path):
+    import subprocess
+    video = tmp_path/'gap.mp4'
+    subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=270x480:rate=30:duration=4',
+                    '-vf',"drawbox=c=black:t=fill:enable='eq(n,15)',select='not(eq(n,20))',tpad=stop_mode=clone:stop=80",
+                    '-fps_mode','vfr','-c:v','libx264',str(video)],check=True)
+    result = co.inspect(video, _expect(frames=200, audio='none', cuts=[15]))
+    checks = {c.name:c for c in result.checks}
+    assert checks['frame-events'].state == 'fail'
+    events = checks['frame-events'].value
+    assert [(e['kind'],e['frame'],e['end']) for e in events if e['kind']!='freeze'] == [
+        ('black',15,16),('missing',20,21)]
+    assert events[0]['cut']==15
+    assert any(e['kind']=='freeze' and e['frame']==119 and e['end']==200 for e in events)
+    assert checks['audio-events'].state=='not-applicable'
+
+
+def test_audio_events_and_cut_mapping(tmp_path):
+    from tools import qc_explain
+    video = _lavfi(tmp_path/'cut.mp4','testsrc2=size=270x480',
+                   'aevalsrc=if(lt(t\\,1)\\,0.025*sin(2*PI*440*t)\\,if(lt(t\\,2)\\,0.85*cos(2*PI*440*t)\\,2.0*sin(2*PI*440*t))):s=48000')
+    timeline = dict(background='#000000',duration=90,tracks=[dict(id='voice'),dict(id='title')],clips=[
+        dict(id='one',kind='audio',track='voice',start=0,duration=30),
+        dict(id='two',kind='audio',track='voice',start=30,duration=60),
+        dict(id='t',kind='text',track='title',start=15,duration=30)])
+    expect = co.edit_expectation(_expect(),timeline)
+    assert expect['audioCuts']==[30]
+    result = co.inspect(video,expect)
+    checks = {c.name:c for c in result.checks}
+    assert checks['clipping'].state=='fail'
+    events = checks['audio-events'].value
+    assert any(e['kind']=='peak' and 57<=e['frame']<=63 for e in events)
+    assert any(e['kind']=='level' and abs(e['frame']-30)<=2 for e in events)
+    assert any(e['kind']=='click' and e['frame']==30 for e in events)
+    _, jumps = qc_explain.DICT['output.json']['audio-events'][2](events,dict(fps=30))
+    assert len(jumps)==len(events) and all(j['listenFrom']<=j['frame']/30<j['listenTo'] for j in jumps)
+
+
+def test_clean_output_and_muted_boundaries(tmp_path):
+    from tools.output_events import boundaries
+    assert boundaries(dict(duration=60,tracks=[dict(id='music',muted=True),dict(id='video',hidden=True)],
+                           clips=[dict(track='music',kind='audio',start=7,duration=20),
+                                  dict(track='video',kind='video',start=5,duration=12)])) == dict(cuts=[],audioCuts=[])
+    states = _states(co.inspect(make_video(tmp_path/'clean.mp4'),_expect(audioCuts=[10,30])))
+    assert states['frame-events']==states['audio-events']=='pass'

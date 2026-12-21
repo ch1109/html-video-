@@ -17,6 +17,7 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools import output_events
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
@@ -182,7 +183,7 @@ def edit_expectation(delivery, timeline):
     if bg == "transparent":
         bg = delivery.get("previewBackground") or "#808080"
     r, g, b = (int(bg[i:i+2], 16) for i in (1, 3, 5))
-    return {**delivery, "frames": timeline["duration"], "audio": delivery.get("audio", "required"),
+    return {**delivery, **output_events.boundaries(timeline), "frames": timeline["duration"], "audio": delivery.get("audio", "required"),
             "bgLuma": round(0.299*r + 0.587*g + 0.114*b)}
 
 
@@ -220,7 +221,7 @@ def inspect(video: str | Path, expect: dict) -> Result:
     res.add_check(Check("decode", "fail" if err else "pass", None, err[-500:] or "完整解码 0 错误"))
 
     if a is None or want == "none":
-        for name in ("loudness", "clipping", "silence", "edge-silence"):
+        for name in ("loudness", "clipping", "silence", "edge-silence", "audio-events"):
             res.add_check(Check(name, "not-applicable"))
     else:
         duration = float(info["format"].get("duration", 0))
@@ -236,6 +237,17 @@ def inspect(video: str | Path, expect: dict) -> Result:
             res.add_check(Check("loudness", loudness_state(m), m,
                                 f"S0 暂定目标 {TARGET_I}±{TOL_I} LUFS，TP ≤ {MAX_TP} dBTP"))
             res.add_check(Check("clipping", "fail" if m["TP"] >= 0 else "pass", m["TP"], "真峰值 ≥ 0 dBFS 判削波"))
+        try:
+            if p.returncode or not m:
+                raise ValueError('真峰值测量不完整')
+            offset = float(a.get('start_time',0)) - float(info['format'].get('start_time',0))
+            events = output_events.sound(video, expect, p.stderr, offset)
+            if m['TP']>=0 and not any(e['kind']=='peak' for e in events):
+                raise ValueError('真峰值超限但缺少对应时间窗')
+            res.add_check(Check('audio-events', 'fail' if m['TP']>=0 else 'needs-review' if events else 'pass',
+                                events, '真峰值、相邻 50 毫秒音量突变及剪辑切点附近的波形跳变'))
+        except (OSError, ValueError) as exc:
+            res.add_check(Check('audio-events','not-tested',None,str(exc)))
         sil = parse_silence(p.stderr, duration)
         inner = [s for s in sil if s[0] > EDGE_TOL and s[1] < duration - EDGE_TOL]
         res.add_check(Check("silence", "needs-review" if inner else "pass", sil,
@@ -252,6 +264,13 @@ def inspect(video: str | Path, expect: dict) -> Result:
     fps = fps_of(v) or expect.get("fps") or 30
     scale = "480:270" if got["width"] > got["height"] else "270:480"
     diffs = frame_diffs(video, band, scale=scale)
+    try:
+        events = output_events.picture(video, expect, diffs, STATIC_EPS, STATIC_MAX_SEC)
+        broken = any(e['kind'] in ('missing','duplicate') for e in events)
+        res.add_check(Check('frame-events','fail' if broken else 'needs-review' if events else 'pass',
+                            events, '逐帧检查黑屏、持续静止及时间戳缺口或重复'))
+    except (OSError, ValueError) as exc:
+        res.add_check(Check('frame-events','not-tested',None,str(exc)))
     if diffs:
         run = longest_static(diffs, fps)
         res.add_check(Check("static-run", "needs-review" if run["sec"] > STATIC_MAX_SEC else "pass", run,

@@ -190,8 +190,9 @@ function setupSandbox() {
     "-c:v", "libx264", "-pix_fmt", "yuv420p", s15v1]);
   fs.mkdirSync(path.join(s15, "checks"));
   fs.writeFileSync(path.join(s15, "checks/output.json"), JSON.stringify({
-    status: "pass", metrics: { sha256: sha256File(s15v1), frames: 120 },
-    checks: [{ name: "decode", state: "pass" }],
+    status: "needs-review", metrics: { sha256: sha256File(s15v1), frames: 120 },
+    checks: [{ name: "decode", state: "pass" },
+      {name:"audio-events",state:"needs-review",value:[{kind:"level",frame:60,end:61}]}],
   }));
   fs.writeFileSync(path.join(s15, "project.json"), JSON.stringify({
     projectId: "PROJECT-E2E-S15", title: "E2E 横屏看片", status: "awaiting_review", engine: "html-director",
@@ -805,6 +806,14 @@ async function run() {
     }).length);
     assert.ok(visibleBtns <= 10, `看片页默认可见按钮应 ≤ 10，实际 ${visibleBtns}`);
 
+    await page.click("#wz-events summary");
+    await page.click("#wz-events [data-seek]");
+    await page.waitForFunction(()=>Math.abs(document.querySelector('#wz-video').currentTime-2)<0.03);
+    await page.click("#wz-events [data-listen]");
+    await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return !v.paused && v.currentTime<1.9;});
+    await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return v.paused && v.currentTime>=2.63 && v.currentTime<2.95;});
+    await page.click("#wz-events summary");
+    console.log('QC audio seek and bounded replay passed');
     // S19：只操作沙箱里的偏好和预览，不改变正式版本。
     await page.$eval("#wz-video", (v) => { v.pause(); v.currentTime = 0.5; });
     await page.click(".wz-tools summary");

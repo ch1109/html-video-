@@ -192,6 +192,9 @@ export function qcSentence(it) {
       return ["第一帧几乎全黑", `平台用第一帧当预览时会是黑的。${!it.hint ? ""
         : /按 ?C/.test(it.hint) ? "可以在「更多看片工具」里把好看的一帧设成封面。"
           : it.hint.replace(/v0*(\d+)/g, "第 $1 版")}`];
+    case "frame-events":
+    case "audio-events":
+      return [it.title, it.text || it.detail];
     case "static-run":
       return [`有 ${n(raw?.sec)} 秒画面不动`, "确认是不是故意停在这里（比如结尾落版）。"];
     case "blank-run":

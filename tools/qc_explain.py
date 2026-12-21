@@ -108,6 +108,22 @@ def _f_first_frame(v, ctx):
     return f"首帧亮像素占比 {_num(v) * 100:.1f}%", [{"frame": 0}]
 
 
+def _f_events(values, ctx):
+    labels = {'peak':'真峰值超限', 'level':'音量突变', 'click':'切点波形跳变',
+              'missing':'缺帧', 'duplicate':'重复时间戳', 'black':'黑帧', 'freeze':'画面静止'}
+    jumps = []
+    for item in values or []:
+        frame, end = int(item['frame']), int(item['end'])
+        label = labels[item['kind']]
+        if 'cut' in item:
+            label += '（切点附近）'
+        jump = dict(frame=frame, endFrame=end-1, label=label)
+        if item['kind'] in ('peak','level','click'):
+            jump.update(listenFrom=max(0,frame/ctx['fps']-0.6), listenTo=end/ctx['fps']+0.6)
+        jumps.append(jump)
+    return '、'.join(f"{j['label']} 第 {j['frame']} 帧" for j in jumps[:6]), jumps
+
+
 def _f_static_run(v, ctx):
     if not isinstance(v, dict) or "startFrame" not in v:
         return "没有统计到静止段", []
@@ -197,6 +213,8 @@ DICT: dict[str, dict[str, tuple[str, str, Fmt]]] = {
         "silence": ("中段静音", "片中出现 1 秒以上静音，确认是否有意留白", _f_silence),
         "edge-silence": ("首尾静音", "片头片尾静音过长，平台上会像卡住", _f_edge_silence),
         "first-frame": ("首帧", "首帧过暗时，平台封面和预览接近黑屏", _f_first_frame),
+        "frame-events": ("画面异常位置", "逐帧核对黑屏、静止和缺帧", _f_events),
+        "audio-events": ("声音异常位置", "复听音量变化、切点和真峰值超限位置", _f_events),
         "static-run": ("静止段", "画面长时间不动，确认是否有意落版", _f_static_run),
         "blank-run": ("空帧", "转场或片头片尾出现几乎空白的画面", _f_blank_run),
         "alpha-spec": ("透明母版规格", "母版须为 ProRes 4444 带 alpha，分辨率帧率与交付一致", _f_spec),
