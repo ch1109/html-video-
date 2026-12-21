@@ -94,3 +94,16 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 正式商用默认开启。交付时重查 `media/catalog.json`、项目 `assets/assets.json` 和对应素材元数据。逐项登记 `commercial-ok`，或为 `restricted` 登记含 `approvedBy`、`projectId` 和 `purpose` 的 `commercialApproval`。项目编号、用途必须与项目一致。缺失、冲突或仅在分镜内声明商用许可均无法通过正式商用检查。技术检查无法证明授权材料本身真实有效。
 
 商用组装与素材就绪检查使用同一套授权规则。审批人、项目编号、用途必须为非空白字符串。编号、路径或缩略图的登记冲突会同时阻止关联引用。剪辑送审导出和草案可保留未登记或用途不匹配的素材，剪辑报告用 `pendingCommercialRefs` 列出，交付清单用 `licenseCheck.pending` 列出并设置 `passed=false`。冲突、禁止、仅供参考及明确标为未核实的素材仍会阻止送审导出和打包。正式商用交付重新读取登记表，不沿用送审时的结论。
+
+
+### 剪辑版本的本地备份和恢复
+
+审片页「交付包」可勾选「另存本地剪辑备份」。默认关闭。命令行 `tools/studio.py deliver` 和 `tools/deliver.py` 接受 `--full-backup`，`project.deliver` 接受 `fullBackup: true`。仅支持带版本清单的剪辑台导出。先核对该版素材和渲染环境，再把引用原件、`fontSrc` 字体、时间线、分镜、相关登记和必要画布保存在 `.workbench/backups/项目编号/交付版本/`。交付 ZIP 不额外加入这份备份。原件和字体可能限制转交，备份只在本机使用。备份与工作区在同一块盘，不能防止整盘损坏。
+
+从交付目录 `delivery-manifest.json` 的 `localBackup` 读取 `path`、`manifestSha256`、`external`。在仓库根目录运行以下命令，替换对应值。选择已有父目录下尚不存在的目标目录。
+
+```sh
+.venv/bin/python -m tools.export_manifest --restore '<path>' --target '/新位置/恢复工作区' --sha256 '<manifestSha256>'
+```
+
+命令逐文件验证摘要并重新计算剪辑指纹，成功后输出新项目目录。使用本仓库 `tools/workbench.py --root '/新位置/恢复工作区'` 打开副本。副本沿用原项目编号与修订号，从未审批状态开始，不继承历史撤销栈、发布记录或操作授权。恢复需要匹配的渲染代码、依赖锁和已安装的运行环境。系统字体、隐式字体回退和 HTML 内部依赖需另行核对，备份不含系统安装包。旧版缺少环境记录时请先在副本重导出。

@@ -164,6 +164,7 @@ def build_delivery_bundle(
     version: str | None = None,
     allow_draft: bool = False,
     auto_increment: bool = False,
+    full_backup: bool = False,
 ) -> Result:
     """按 PRD §12.3 生成五类交付物归档与 ZIP。校验不通过时绝不落盘脏目录。"""
     root_p = Path(root).resolve()
@@ -295,6 +296,15 @@ def build_delivery_bundle(
             res.status = "blocked"
             res.add_issue("REVIEW_EVIDENCE_MISSING", "本版缺少有效的独立评审或人工替代确认")
             return res
+    if full_backup:
+        from tools.workbench_api import WorkbenchError
+        try:
+            backup = export_manifest.create_backup(proj_dir, cfg, evidence, lic_index, ver)
+        except (OSError, ValueError, KeyError, TypeError, WorkbenchError) as exc:
+            res.status = "blocked"
+            res.add_issue("BACKUP_FAILED", str(exc))
+            return res
+        res.metrics["backup"] = backup
     # 准备五类交付目录
     bundle_dir = proj_dir / "deliverables" / ver
     dir_video = bundle_dir / "01-video"
@@ -508,6 +518,8 @@ def build_delivery_bundle(
     delivery_spec = cfg.get("delivery") or {"width": 1080, "height": 1920, "fps": 30}
     draft_flag = not is_approved
     limitations: list[str] = []
+    if full_backup and backup["external"]:
+        limitations.append("本地备份需另行核对系统字体或画布依赖：" + "、".join(backup["external"]))
     if draft_flag:
         limitations.append(f"【草案未签收】当前项目状态为 `{status}`，仅作内部评审/预交付草案，不得直接替代 approved 正式交付。")
     if not video_copied:
@@ -604,6 +616,8 @@ def build_delivery_bundle(
         "zipFile": zip_name,
         "categories": categories,
     }
+    if full_backup:
+        manifest_data["localBackup"] = backup
     manifest_path.write_text(json.dumps(manifest_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 打包 ZIP（以 <pid>-<ver>/ 为根目录前缀）
@@ -649,8 +663,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--project", required=True, help="项目目录或名称（如 projects/PROJECT-01）")
     ap.add_argument("--version", default=None, help="交付版本号（缺省自动取最新导出版本号或 v1）")
     ap.add_argument("--allow-draft", action="store_true", help="允许非 approved 项目导出带草案标示的交付包")
+    ap.add_argument("--full-backup", action="store_true", help="另存本地剪辑备份，原件不放入交付 ZIP")
     a = ap.parse_args(argv)
-    return build_delivery_bundle(a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft).emit(a.project)
+    return build_delivery_bundle(a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft, full_backup=a.full_backup).emit(a.project)
 
 
 if __name__ == "__main__":

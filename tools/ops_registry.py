@@ -930,7 +930,7 @@ def _build() -> dict[str, Op]:
            _obj({"projectId": S_PID, "version": S_VER, "frame": S_INT}, ("projectId", "version", "frame")),
            "project", _payload_call(api.set_project_cover), rest=(("POST", PP + "/cover"),)),
         Op("project.deliver", "导出五类交付包与 ZIP（正式交付须项目已被用户批准；草案用 allowDraft）",
-           _obj({"projectId": S_PID, "version": S_VER, "allowDraft": S_BOOL}, ("projectId",)),
+           _obj({"projectId": S_PID, "version": S_VER, "allowDraft": S_BOOL, "fullBackup": S_BOOL}, ("projectId",)),
            "project", _payload_call(api.deliver_project_api), rest=(("POST", PP + "/deliver"),), cli="studio.py deliver"),
         Op("project.save_script", "保存项目脚本", _obj({"projectId": S_PID, "script": S_STR}, ("projectId", "script")),
            "project", h_save_script, rest=(("PUT", PP + "/script"),)),

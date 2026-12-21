@@ -84,3 +84,67 @@ def test_edit_delivery_uses_immutable_version(project,monkeypatch):
     (p/'exports/v001.manifest.json').write_text('{}')
     assert project_state.stale_checks(p,cfg)
     assert deliver.build_delivery_bundle(p,version='retry').final_status()=='blocked'
+
+
+def test_optional_backup_roundtrip(project, tmp_path):
+    p = project
+    font = edit.upload(p.parent.parent, p.name, 'demo.ttf', b'fixture-font')
+    edit.dispatch(p.parent.parent, p.name, 'apply', dict(revision=1, operations=[
+        dict(op='update', id='sub', patch={'fontSrc': font['src']})]))
+    edit_render.run(p, 'render', 2, 0, 150)
+    root = p.parent.parent
+    result = deliver.build_delivery_bundle(p, root=root, allow_draft=True)
+    assert 'backup' not in result.metrics and not (root / '.workbench/backups').exists()
+    result = deliver.build_delivery_bundle(p, root=root, allow_draft=True, version='archive', full_backup=True)
+    assert result.final_status() == 'needs-review', result.issues
+    backup = root / result.metrics['backup']['path']
+    import zipfile
+    with zipfile.ZipFile(root / result.metrics['zipPath']) as z:
+        assert not any(name.endswith('.ttf') for name in z.namelist())
+    target = tmp_path / 'restored'
+    restored = export_manifest.restore_backup(backup, target)
+    assert edit.get(restored)['revision'] == 2
+    assert (target / font['src']).read_bytes() == b'fixture-font'
+    assert edit.read(restored / 'project.json')['status'] == 'created'
+    assert 'approval' not in edit.read(restored / 'project.json')
+    with pytest.raises(FileExistsError):
+        export_manifest.restore_backup(backup, target)
+    (backup / font['src']).write_bytes(b'changed')
+    with pytest.raises(ValueError, match='demo.ttf'):
+        export_manifest.restore_backup(backup, tmp_path / 'bad')
+    assert not (tmp_path / 'bad').exists()
+
+
+def test_backup_failure_does_not_publish_partial_tree(project, monkeypatch):
+    import shutil
+    p = project
+    font = edit.upload(p.parent.parent, p.name, 'demo.ttf', b'fixture-font')
+    edit.dispatch(p.parent.parent, p.name, 'apply', dict(revision=1, operations=[
+        dict(op='update', id='sub', patch={'fontSrc': font['src']})]))
+    edit_render.run(p, 'render', 2, 0, 150)
+    root = p.parent.parent
+    def interrupt(*args):
+        raise OSError('copy interrupted')
+    with monkeypatch.context() as ctx:
+        ctx.setattr(shutil, 'copyfile', interrupt)
+        result = deliver.build_delivery_bundle(p, root=root, allow_draft=True, full_backup=True)
+    assert result.final_status() == 'blocked' and result.issues[0]['code'] == 'BACKUP_FAILED'
+    assert not (p / 'deliverables/v001').exists()
+    assert not list((root / '.workbench/backups/P').iterdir())
+    assert (root / font['src']).read_bytes() == b'fixture-font'
+
+
+def test_backup_requires_matching_environment_and_manifest(project, tmp_path, monkeypatch):
+    p = project
+    edit_render.run(p, 'render', 1, 0, 150)
+    result = deliver.build_delivery_bundle(p, root=p.parent.parent, allow_draft=True, full_backup=True)
+    details = result.metrics['backup']
+    assert 'PingFang SC, sans-serif' in details['external']
+    backup = p.parent.parent / details['path']
+    target = tmp_path / 'restored'
+    with pytest.raises(ValueError, match='清单摘要'):
+        export_manifest.restore_backup(backup, target, 'incorrect')
+    monkeypatch.setattr(export_manifest, 'environment', lambda: {})
+    with pytest.raises(ValueError, match='依赖锁'):
+        export_manifest.restore_backup(backup, target, details['manifestSha256'])
+    assert not target.exists()

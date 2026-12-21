@@ -1750,6 +1750,7 @@ def deliver_project_api(root: Path, project_id: str, payload: dict[str, Any] | N
         root=root,
         version=version_raw,
         allow_draft=allow_draft,
+        full_backup=body.get("fullBackup") is True,
         auto_increment=not bool(version_raw),
     )
     if res.issues:

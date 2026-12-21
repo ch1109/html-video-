@@ -37,7 +37,7 @@ def check_draft(p, revision):
     record = cfg['exports'][-1]
     assert cfg['status'] == 'awaiting_review' and not project_state.stale_checks(p, cfg)
     data = export_manifest.load(p, record)
-    result = deliver.build_delivery_bundle(p, root=p.parent.parent, allow_draft=True)
+    result = deliver.build_delivery_bundle(p, root=p.parent.parent, allow_draft=True, full_backup=True)
     assert result.final_status() not in ('fail', 'blocked'), result.issues
     bundle = p / 'deliverables' / record['version']
     timing = edit.read(bundle / '03-storyboard-assets/timing.json')
@@ -47,6 +47,25 @@ def check_draft(p, revision):
     assert '测试新版字幕' in (bundle / f"01-video/{record['version']}.srt").read_text()
     assert file_sha256(bundle / '01-video' / Path(record['path']).name) == record['sha256']
     assert edit.read(bundle / '04-quality-reports/edit-check.json') == data['editCheck']
+    info = result.metrics['backup']
+    restored = export_manifest.restore_backup(p.parent.parent / info['path'], p.parent.parent / 'restored',
+                                               info['manifestSha256'])
+    assert edit_render.fingerprint(restored, edit.get(restored)) == record['contentFingerprint']
+    assert any(c.get('fontSrc') for c in edit.get(restored)['clips'])
+    edit_render.run(restored, 'render', revision, 0, 150)
+    new = edit.read(restored / 'project.json')['exports'][-1]
+    old_file, new_file = p / record['path'], restored / new['path']
+    for stream, args in [('video', ['-map', '0:v', '-f', 'framemd5']),
+                         ('audio', ['-map', '0:a:0', '-ar', '48000', '-ac', '2', '-f', 's16le'])]:
+        before, after = [subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(f), *args, '-'])
+                         for f in (old_file, new_file)]
+        assert before and before == after, stream
+        if stream == 'video':
+            assert len([line for line in after.splitlines() if not line.startswith(b'#')]) == 150
+        else:
+            assert any(after)
+    print('backup render matched', 150, 'frames, stereo samples', len(after) // 4,
+          'assets', info['assets'], 'same MP4 digest', new['sha256'] == record['sha256'])
     return record['version']
 
 
@@ -67,9 +86,11 @@ def main():
             assert file_sha256(p / record['path']) == record['sha256']
             assert any('旧版未保存独立环境记录' in s for s in project_state.stale_checks(p, cfg))
             if kind == 'landscape':
+                font = next(Path('node_modules/hyperframes').rglob('Inter-400.woff2'))
+                imported = edit.upload(root, p.name, font.name, font.read_bytes())
                 t = edit.dispatch(root, p.name, 'apply', dict(revision=t['revision'], operations=[
                     dict(op='split', id='desk', frame=60, newId='second'),
-                    dict(op='update', id='caption', patch={'text': '测试新版字幕'})]))['timeline']
+                    dict(op='update', id='caption', patch={'text': '测试新版字幕', 'fontSrc': imported['src']})]))['timeline']
             reduced = preview(p, t['revision'], start)
             with patch.object(edit_render, 'preview_window', lambda timeline, *_: timeline):
                 full = preview(p, t['revision'], start)

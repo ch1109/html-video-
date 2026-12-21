@@ -847,6 +847,7 @@ def main(argv: list[str] | None = None) -> int:
     p_del = sub.add_parser("deliver", help="导出五类正式交付物与 ZIP 归档 (PRD §12.3 / W3)")
     p_del.add_argument("--project", required=True)
     p_del.add_argument("--version", default=None)
+    p_del.add_argument("--full-backup", action="store_true")
     p_del.add_argument("--allow-draft", action="store_true")
 
     p_ds = sub.add_parser("draft-storyboard", help="由脚本与时间戳草拟 plan/storyboard.json (S6-W2)")
@@ -913,7 +914,7 @@ def main(argv: list[str] | None = None) -> int:
         ).emit()
     if a.cmd == "deliver":
         return deliver_tool.build_delivery_bundle(
-            a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft
+            a.project, root=ROOT, version=a.version, allow_draft=a.allow_draft, full_backup=a.full_backup
         ).emit(a.project)
     if a.cmd == "draft-storyboard":
         _, _, proj_dir = _resolve_root_and_pid(a.project, a.root)

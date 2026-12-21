@@ -1060,6 +1060,11 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             <p style="font-size:12px;color:#52525B;margin:0 0 10px 0;line-height:1.5">
               把成片、可编辑工程、分镜、素材授权清单和检查报告打成一个压缩包；授权不清楚或仅供参考的素材会被拦下，不会混进商用交付。
             </p>
+            ${exps.find(x => x.version === deliverVer)?.render?.engine === "remotion-edit" ? `
+              <label style="display:block;margin:8px 0;font-size:12px">
+                <input type="checkbox" id="rv-full-backup" ${delivering ? "disabled" : ""}>
+                另存本地剪辑备份（含引用原件和字体文件，占用额外磁盘，不放入交付 ZIP）
+              </label>` : ""}
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               ${isApproved ? `
                 <button class="btn btn-primary btn-sm" id="rv-deliver-official" ${delivering ? "disabled" : ""}>${delivering ? "正在归档…" : "生成正式交付包 (ZIP)"}</button>
@@ -1779,14 +1784,17 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     side.querySelector("#rv-triage-refresh")?.addEventListener("click", () => loadTriage(true));
     const triggerDeliver = async (allowDraft) => {
       if (delivering) return;
+      const fullBackup = !!side.querySelector("#rv-full-backup")?.checked;
       delivering = true;
       refreshSidePanel();
       try {
-        const out = await api.deliverProject(pid, { allowDraft });
+        const out = await api.deliverProject(pid, { allowDraft, fullBackup });
         if (out.detail) detail = out.detail;
         else if (out.deliverables) detail.deliverables = out.deliverables;
         const dv = out.result?.metrics?.version || detail.deliverables?.[0]?.version || "";
-        ctx.toast(`已生成${dv ? ver(dv) : ""}的${allowDraft ? "草案" : "正式"}交付包`);
+        const backup = out.result?.metrics?.backup;
+        const note = backup ? ` · 本地备份 ${backup.path}${backup.external.length ? " · 需另核对 " + backup.external.join("、") : ""}` : "";
+        ctx.toast(`已生成${dv ? ver(dv) : ""}的${allowDraft ? "草案" : "正式"}交付包${note}`);
       } catch (err) {
         ctx.toast(err.message || "导出交付包失败", true);
       } finally {

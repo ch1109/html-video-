@@ -1,9 +1,9 @@
 // Measure native text with the player evaluator and browser line wrapping.
-import { readFileSync } from "node:fs";
+import { json } from "node:stream/consumers";
 import { build } from "esbuild";
 import puppeteer from "puppeteer-core";
 import { findChromeExecutable } from "./export_html_video.mjs";
-const { timeline, policy, fonts } = JSON.parse(readFileSync(0, "utf8"));
+const { timeline, policy, fonts } = await json(process.stdin);
 const compiled = await build({
   entryPoints: ["workbench/editor/composition.tsx"],
   bundle: true,

@@ -89,3 +89,123 @@ def review_evidence(project, record, human=False):
         except (OSError, ValueError):
             pass
     return None
+
+
+def _backup_file(root, rel):
+    path = root / rel
+    if (Path(rel).is_absolute() or '..' in Path(rel).parts or path.resolve() != path
+            or not path.is_relative_to(root) or not path.is_file()):
+        raise ValueError(f'无法打包或恢复文件：{rel}')
+    return path
+
+
+def create_backup(project, cfg, evidence, index, version):
+    """Stage only the selected edit's inputs. Never put raw sources in the delivery ZIP."""
+    import shutil
+    import tempfile
+    from tools import edit, edit_render
+    from tools import edit_media as media
+    root = project.parent.parent
+    if project.parent.name != 'projects' or not evidence:
+        raise ValueError('完整备份需要 projects 下带版本清单的剪辑台导出，请在副本重新导出')
+    if evidence['environment'] != environment():
+        raise ValueError('当前渲染环境与所选版本不同，请先恢复对应代码与依赖锁')
+    pid = edit.api.validate_ident(project.name)
+    parent = root / '.workbench/backups' / pid
+    dest = parent / edit.api.validate_ident(version)
+    if parent.resolve() != parent or dest.exists() or dest.is_symlink():
+        raise ValueError(f'备份目录无效或已存在，请更换交付版本：{version}')
+    timeline = evidence['timeline']
+    refs = sorted(edit.refs(timeline))
+    if refs != evidence['assets']:
+        raise ValueError('版本素材清单不一致')
+    parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=parent) as temp:
+        stage = Path(temp) / 'workspace'
+        p = stage / 'projects' / pid
+        rows, shared = [], []
+        for ref in refs:
+            source = _backup_file(root, ref)
+            if media.source(project, ref) != source:
+                raise ValueError(f'素材引用不一致：{ref}')
+            out = stage / ref
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, out)
+            meta = index.get(ref)
+            if meta:
+                row = {k: meta[k] for k in ('id', 'assetId', 'source', 'provider', 'license', 'purpose',
+                       'commercialApproval', 'sha256', 'originalName', 'type') if k in meta}
+                if ref.startswith('media/'):
+                    shared.append(dict(row, path=ref))
+                else:
+                    row.setdefault('id', row.get('assetId') or 'AST-' + file_sha256(out)[:20])
+                    rows.append(dict(row, path=out.relative_to(p).as_posix()))
+        external = sorted({c.get('font') or 'PingFang SC, sans-serif' for c in timeline['clips']
+                           if c['kind'] == 'text' and not c.get('fontSrc')})
+        if any(c['kind'] == 'canvas' for c in timeline['clips']):
+            p.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(_backup_file(project, 'output_video.html'), p / 'output_video.html')
+            external.append('画布 HTML 内部引用需人工核对')
+        base = {k: cfg[k] for k in ('title', 'engine', 'delivery', 'timingDriver', 'purpose', 'commercial',
+                                    'commercialBlocked', 'license', 'editPolicy') if k in cfg}
+        edit.write(p / 'project.json', dict(base, projectId=pid, status='created', exports=[]))
+        edit.write(p / 'edit/timeline.json', dict(timeline, history=[], undo=[], redo=[]))
+        edit.write(p / 'plan/storyboard.json', evidence['storyboard'])
+        edit.write(p / 'assets/assets.json', {'assets': rows})
+        edit.write(stage / 'media/catalog.json', {'assets': shared})
+        if edit_render.fingerprint(p, edit.get(p)) != evidence['content']:
+            raise ValueError('备份期间素材发生变化，请重新核对')
+        hashes = {f.relative_to(stage).as_posix(): file_sha256(f) for f in stage.rglob('*') if f.is_file()}
+        info = dict(projectId=pid, version=evidence['version'], content=evidence['content'],
+                    environment=evidence['environment'], external=external, files=hashes)
+        edit.write(stage / 'backup.json', info)
+        stage.rename(dest)
+    return dict(path=dest.relative_to(root).as_posix(), external=external, assets=len(refs),
+                manifestSha256=file_sha256(dest / 'backup.json'))
+
+
+def restore_backup(backup, target, expected_sha256=None):
+    """Restore into a new workspace without merging files or inheriting approval."""
+    import shutil
+    import tempfile
+    from tools import edit, edit_render
+    backup, target = Path(backup).resolve(), Path(target).absolute()
+    if target.exists() or target.is_symlink():
+        raise FileExistsError(target)
+    manifest = _backup_file(backup, 'backup.json')
+    if expected_sha256 and file_sha256(manifest) != expected_sha256:
+        raise ValueError('备份清单摘要不匹配')
+    info = edit.read(manifest)
+    pid = edit.api.validate_ident(info['projectId'])
+    if info['environment'] != environment():
+        raise ValueError('渲染源文件或依赖锁版本与导出时不同，请先恢复对应版本')
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        stage = Path(temp) / 'workspace'
+        for rel, digest in info['files'].items():
+            src = _backup_file(backup, rel)
+            dst = stage / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            if file_sha256(dst) != digest:
+                raise ValueError(f'备份文件摘要不匹配：{rel}')
+        p = stage / 'projects' / pid
+        cfg = edit.read(p / 'project.json')
+        if cfg.get('status') != 'created' or cfg.get('approval') or cfg.get('exports'):
+            raise ValueError('恢复工程必须为未审批的新副本')
+        if edit_render.fingerprint(p, edit.read(p / 'edit/timeline.json')) != info['content']:
+            raise ValueError('恢复后的剪辑内容不匹配')
+        stage.rename(target)
+    return target / 'projects' / pid
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='从本地剪辑备份恢复至不存在的新工作区')
+    parser.add_argument('--restore', required=True, type=Path)
+    parser.add_argument('--target', required=True, type=Path)
+    parser.add_argument('--sha256', required=True, help='交付清单 localBackup.manifestSha256')
+    args = parser.parse_args()
+    try:
+        print(restore_backup(args.restore, args.target, args.sha256))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        parser.error(str(exc))
