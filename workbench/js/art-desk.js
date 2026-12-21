@@ -147,11 +147,18 @@ export async function visualReview(ctx, pid, exp, video) {
       ${report.cuts.map(c=>`<button class="vr-flag" type="button" data-time="${c.replay[0]}">
         <time>${clock(c.sec)}</time><span>${esc(c.previous)} → ${esc(c.following)}
         <small>${c.abrupt ? "变化明显 · " : ""}切点 ${c.atCut}　附近中位数 ${c.nearby}　区间峰值 ${c.peak}</small></span></button>`).join("")}</details>` : ""}
+      ${report.shots.length ? `<details class="vr-cuts vr-shots"><summary>镜头与动效 · ${report.shots.length} 个镜头，${report.coverage.sampledShots} 个有画面样本，${report.coverage.comparableShots} 个可比较构图</summary>
+        ${report.shots.map((s,i)=>`<button type="button" class="vr-flag" data-time="${s.sec}">
+          <time>${clock(s.sec)}</time><span>${esc(s.title || `第 ${i+1} 镜`)} · ${s.endFrameExclusive-s.frame} 帧
+          <small>${s.motion.map(m=>`${esc(m.name)} · 第 ${m.frame} 帧`).join("，") || "没有记录动效落点"}</small></span></button>`).join("")}</details>` : ""}
+      ${report.coverage.layers ? "" : '<p class="wz-muted">缺少可核验的剪辑清单，未检查完整图层堆叠。</p>'}
+      ${report.coverage.captions ? "" : '<p class="wz-muted">缺少可核验的字幕时段，未检查字幕密度。</p>'}
       <h3>${flags.length ? flags.length+" 段值得回看" : "抽样未触发提醒"}</h3>
       <p class="wz-muted">${esc(report.limitations)}${report.hasTimeline ? "" : " 缺少可靠的对应分镜，已跳过台词检查。"}</p>
-      ${flags.map(f=>`<button type="button" class="vr-flag" data-time="${f.sec}">
+      ${flags.map(f=>`<button type="button" class="vr-flag" data-time="${(f.frame+.25)/fps}">
         <time>${clock(f.sec)} – ${clock(f.endSec)}</time>
-        <span><b>${esc(f.title)}</b>　${esc(f.shot)}<small>${esc(f.note)}</small></span></button>`).join("")}
+        <span><b>${esc(f.title)}</b>　${esc(f.shot)}<small>${esc(f.note)}</small></span></button>
+        ${f.referenceFrame!=null ? `<button class="btn btn-sm" type="button" data-time="${(f.referenceFrame+.25)/fps}">对照第 ${f.referenceFrame} 帧</button>` : ""}`).join("")}
       <p class="wz-muted">有意留白或切黑可以保留。请完整观看后判断构图、节奏与可读性。</p>`;
     host.onclick=e=>{
       const b=e.target.closest("[data-time]");

@@ -962,6 +962,13 @@ async function run() {
     await page.click("#modal-close");
     await page.click("#wz-visual");
     await page.waitForSelector(".vr-plot button");
+    await page.click(".vr-shots summary");
+    assert.equal(await page.$$eval(".vr-shots button",buttons=>buttons.length),2);
+    await page.click('.vr-shots button[data-time="2"]');
+    await page.waitForFunction(()=>Math.abs(document.querySelector("#wz-video").currentTime-2)<.05);
+    await page.click("#wz-visual");
+    await page.waitForSelector(".vr-plot button");
+    console.log("verified shot navigation passed");
     await page.click(".vr-plot button");
     await page.waitForFunction(() => document.querySelector("#wz-video").currentTime < .05);
     await page.click(".wz-tools summary");

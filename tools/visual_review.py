@@ -3,7 +3,7 @@ import math
 import re
 import subprocess
 
-from tools import _media, continuity, project_meta, project_timeline
+from tools import _media, continuity, project_meta, project_timeline, visual_patterns
 from tools._fingerprint import file_sha256
 
 
@@ -51,17 +51,20 @@ def inspect(project, version):
     if src_tl and (src_tl["fps"] != fps or src_tl.get("totalFrames") != frames):
         src_tl = None
     points, flags, prev = [], [], None
+    samples = {}
     for i in range(0,len(raw),w*h):
         data = raw[i:i+w*h]
         frame = len(points)*stride
         points.append({"frame": frame, "sec": round(frame/fps,3), **_features(data,prev,w)})
+        if src_tl:
+            samples[frame] = visual_patterns.signature(data,w,h)
         prev = data
 
-    def add(code, start, end, title, note):
+    def add(code, start, end, title, note, **extra):
         shot = next((s for s in (src_tl or {}).get("shots", [])
                      if s["startFrame"] <= start < s["endFrameExclusive"]), None)
         flags.append({"code": code,"title": title,"note": note,"frame": start,"sec": round(start/fps,3),
-                      "endSec": round(min(end,frames)/fps,3),"shot": shot["title"] if shot else ""})
+                      "endFrameExclusive":min(end,frames), **extra, "endSec": round(min(end,frames)/fps,3),"shot": shot["title"] if shot else ""})
 
     def runs(test, duration, code, title, advice):
         begin = None
@@ -81,6 +84,12 @@ def inspect(project, version):
     runs(lambda s:s["edges"]>.24,.9,"busy","细节密集","确认第一眼看哪里，可尝试让次要信息延后出现。")
     runs(lambda s:s["lowerEdges"]>.25,.9,"lower","底部细节密集","检查字幕与底部纹理是否争抢注意力，必要时压暗背景。")
     runs(lambda s:(s["change"] or 0)>38,1,"rush","明暗连续大幅变化","检查是否刚读到关键词就切走，考虑在结论处停一拍。")
+    clips = visual_patterns.layers(project, rec, frames, fps) if src_tl else None
+    rows = visual_patterns.compare(src_tl or {},clips,samples,fps,add)
+    visual_patterns.reading(src_tl or {},clips,fps,add)
+    coverage = dict(layers=clips is not None, comparableShots=sum(r['comparable'] for r in rows),
+                    sampledShots=sum(r['sampleFrame'] is not None for r in rows),
+                    captions=clips is not None or (src_tl or {}).get('sentenceSource') in ('edit','director-captions','timing-captions'))
     for s in (src_tl or {}).get("sentences", []):
         a,b = s["startSec"], s["endSec"]
         n = len(re.sub(r"[\s，。！？；、]", "",s["text"]))
@@ -99,5 +108,5 @@ def inspect(project, version):
         raise ValueError("检查期间成片已变化，请重新检查")
     flags.sort(key=lambda f:f["sec"])
     return {"version":version, "sha256":rec["sha256"], "fps":fps, "frames":frames, "stride":stride,
-            "cuts":cuts,"hasTimeline":bool(src_tl), "points":points, "flags":flags,
-            "limitations":"低分辨率亮度抽样可能遗漏短暂变化。台词取自对应版本的时间记录，未识别画面文字。"}
+            "shots":rows,"coverage":coverage,"cuts":cuts,"hasTimeline":bool(src_tl), "points":points, "flags":flags,
+            "limitations":"构图只比较抽样帧上部四分之三的明暗布局。文字按登记时段统计，未识别画面内嵌文字、遮挡及逐字显隐。"}

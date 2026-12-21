@@ -871,7 +871,7 @@ def _build() -> dict[str, Op]:
                 ("projectId", "revision", "frame")), "project", h_art_frames),
         Op("project.choose_art", "记录用户为当前项目选择的美术方向、主词和动作点", NONE, "human", None,
            rest=(("PUT", PP + "/art-direction"),), human_reason="仅用户决定本项目的美术选稿"),
-        Op("project.visual_review", "核对实际成片分界处的相邻帧变化，返回回看区间、亮度、细节密度与运动量。无审美评分",
+        Op("project.visual_review", "核对成片转场、重复构图、镜头结构与动效位置，定位字幕密度、停留与图层堆叠。只读回看提示",
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId", "version")), "read", h_visual_review,
            rest=(("GET", PP + "/visual-review"),)),
         Op("project.animatic", "读取导演预演时间线、逐镜动作点、衔接建议、用户选稿与声音信息。只有脚本时自动估时，不写入分镜",

@@ -98,3 +98,69 @@ def test_shot_actions_are_editable_and_stay_inside_current_project(tmp_path, pro
     assert "pair" == new["shots"][1]["direction"]["defaults"]["blocking"]
     with pytest.raises(api.WorkbenchError,match="镜头动作"):
         api.choose_art_api(tmp_path,proj.name,{**body,"revision":new["revision"],"overrides":{"1":{"blocking":"other"}}})
+
+
+def test_composition_structure_motion_and_density(tmp_path, proj):
+    import subprocess
+    from tools import edit_render, export_manifest, project_timeline
+    from tools._fingerprint import file_sha256
+    video = proj/'exports/v001.mp4'
+    subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=black:s=320x180:r=30:d=3',
+                    '-vf',"drawbox=x=10:y=12:w=90:h=110:c=white:t=fill:enable='not(between(n,30,59))',"
+                          "drawbox=x=200:y=12:w=90:h=110:c=white:t=fill:enable='between(n,30,59)'",
+                    '-c:v','libx264',str(video)],check=True)
+    clips = [dict(id=f'v{i}',track='video',kind='video',start=i*30,duration=30,enter='zoom',enterFrames=6)
+             for i in range(3)]
+    clips.extend([dict(id='sub',track='caption',kind='text',text='这句话的字数明显太多了',start=30,duration=12),
+                  dict(id='title',track='title',kind='text',text='标题',start=20,duration=30),
+                  dict(id='tag',track='motion',kind='shape',graphic='callout',data='标签',start=34,duration=20),
+                  dict(id='secret',track='hidden',kind='text',text='不可见',start=0,duration=90),
+                  dict(id='next',track='caption',kind='text',text='好',start=42,duration=30)])
+    t = dict(width=320,height=180,duration=90,fps=30,clips=clips,
+             tracks=[dict(id=k,hidden=k=='hidden') for k in ['video','title','motion','caption','hidden']])
+    board, content = edit_render.review(t)
+    rec = dict(version='v001',path='exports/v001.mp4',sha256=file_sha256(video),
+               contentFingerprint='test',compositionFingerprint='test')
+    project_timeline.save_snapshot(proj,rec,content)
+    export_manifest.save(proj,rec,t,board,{}, {})
+    meta = proj/'project.json'
+    meta.write_text(json.dumps(dict(json.loads(meta.read_text()),exports=[rec])))
+    def inspect():
+        return api.visual_review_api(tmp_path,proj.name,'v001')
+    report = inspect()
+    flags = report['flags']
+    assert [(f['frame'],f['referenceFrame']) for f in flags if f['code']=='composition-repeat']==[(60,0)]
+    assert [f['frame'] for f in flags if f['code']=='structure-repeat']==[30,60]
+    assert [f['frame'] for f in flags if f['code']=='motion-repeat']==[30,60]
+    assert [f['frame'] for f in flags if f['code']=='caption-dense']==[30]
+    assert [f['frame'] for f in flags if f['code']=='short-hold']==[30]
+    assert [(f['frame'],f['endFrameExclusive']) for f in flags if f['code']=='text-stack']==[(34,42),(42,50)]
+    assert all('secret' not in f.get('ids',[]) for f in flags)
+    (proj/'exports/v001.manifest.json').write_text('{}')
+    fallback = inspect()
+    assert not fallback['coverage']['layers'] and not any(f['code']=='text-stack' for f in fallback['flags'])
+    (proj/'exports/v001.review.json').write_text('{}')
+    assert not inspect()['shots']
+
+
+def test_pattern_thresholds_and_unavailable_input():
+    from tools import visual_patterns as patterns
+    assert patterns.signature(bytes([90]*64),8,8) is None
+    issues = []
+    def flag(code,start,end,*args,**kwargs):
+        issues.append((code,start,end))
+    timeline = dict(totalFrames=120, sentenceSource='audio-timestamps', sentences=[
+        dict(startSec=0,endSec=.1,text='只有口播没有字幕')])
+    patterns.reading(timeline,None,30,flag)
+    assert issues==[]
+    clips = [dict(id='a',kind='text',track='caption',text='一二三四，五六七八！',start=0,duration=30),
+             dict(id='b',kind='text',track='title',text='字',start=30,duration=17),
+             dict(id='c',kind='text',track='title',text='字',start=47,duration=16)]
+    patterns.reading(timeline,clips,30,flag)
+    assert issues==[('short-hold',47,63)]
+    timeline.update(shots=[dict(shotId=str(i),startFrame=i,endFrameExclusive=i+10,
+                                cues=[dict(name='进入',frame=i+2)]) for i in (0,10)])
+    rows = patterns.compare(timeline,None,{},30,flag)
+    assert all(s['sampleFrame'] is None for s in rows)
+    assert ('motion-repeat',12,20) in issues
+    assert not any(code=='composition-repeat' for code,_,_ in issues)
