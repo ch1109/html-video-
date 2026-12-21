@@ -2261,6 +2261,15 @@ class JobManager:
         return j
 
     def cancel_job(self, job_id: str) -> dict[str, Any]:
+        job = self.get_job(job_id)
+        if job.get('action') == 'edit_render' and job['status'] == 'running':
+            gate = self.store.dir / (validate_ident(job_id)+'.publish')
+            try:
+                with gate.open('x') as out:
+                    out.write('cancelled')
+            except FileExistsError:
+                if gate.read_text() != 'cancelled':
+                    raise WorkbenchError('EDIT_PUBLISHING','正在登记版本和终检，已停止接受取消请求',409)
         j = self.store.cancel(job_id)
         if not j:
             raise WorkbenchError("JOB_NOT_FOUND", f"未找到任务：{job_id}", 404)
@@ -2804,6 +2813,14 @@ window.__ready = true;
             job = self.store.add(job)
         if action in ("export_animatic", "reframe", "repair_preview", "director_trials", "edit_render", "edit_preview", "edit_separate"):
             output = {}
+            if action == 'edit_render':
+                gate = self.store.dir / (job_id+'.publish')
+                cmd = [*cmd, str(gate.absolute())]
+
+            def finish_command(code, cancelled):
+                if action == 'edit_render' and gate.is_file() and gate.read_text() == 'cancelled':
+                    return {'status':'cancelled'}
+                return output if code == 0 and not cancelled else {}
 
             def collect(line):
                 if line.startswith("AVS_OUTPUT "):
@@ -2813,7 +2830,7 @@ window.__ready = true;
                 return line
 
             self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec, on_line=collect,
-                             on_exit=lambda code, cancelled: output if code == 0 and not cancelled else {})
+                             on_exit=finish_command)
         else:
             self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec)
         return job

@@ -18,7 +18,7 @@ def tree(root):
 
 
 def preview(p, revision, start):
-    edit_render.run(p, 'preview', revision, start, start + 12)
+    edit_render.run(p, 'preview', revision, start, start + 12, use_cache=False)
     path = max((p / 'previews').glob('edit-*.mp4'), key=lambda f: f.stat().st_mtime_ns)
     lines = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:v',
                                      '-f', 'framemd5', '-']).splitlines()

@@ -1131,3 +1131,51 @@ def test_usage_shared_catalog_font(project):
     assert request(p,'assets')['assets'][0]['assetId']=='FONT-1'
     use, = request(p,'usage',assetId='FONT-1')['uses']
     assert (use['projectId'],use['id'],use['track'],use['frame'],use['end'])==('P','a','title',0,90)
+
+
+def test_preview_key_changes_only_with_window_inputs(project):
+    p = project
+    t = change(p,0,title())
+    def key():
+        return edit_render.preview_key(p,edit_render.preview_window(t,0,30),0,30,{'render':'one'})
+    first = key()
+    t = change(p,1,dict(op='add',clip=dict(id='later',track='title',kind='text',start=90,duration=60,text='later')))
+    assert key()==first
+    t = change(p,2,dict(op='rangeVisual',id='a',start=45,end=60,values={'opacity':0.3}))
+    assert key()==first
+    t = change(p,3,dict(op='rangeVisual',id='a',start=15,end=20,values={'opacity':0.5}))
+    assert key()!=first
+    current = key()
+    t['clips'][0]['keyframes']['x'][1]['value']=50
+    assert key()!=current
+    assert key()!=edit_render.preview_key(p,edit_render.preview_window(t,0,30),0,30,{'render':'two'})
+
+
+def test_cancel_may_not_interrupt_publication(project):
+    jobs = workbench_api.JobManager(project.parent.parent)
+    job = jobs.store.add(dict(id='JOB-000000-abc123',action='edit_render',projectId='P',status='running'))
+    gate = jobs.store.dir/(job['id']+'.publish')
+    gate.write_text('publishing')
+    with pytest.raises(edit.Error,match='登记'):
+        jobs.cancel_job(job['id'])
+    assert jobs.get_job(job['id'])['status']=='running'
+    assert not jobs.get_job(job['id']).get('cancelRequested')
+    jobs.store.close()
+
+
+def test_cancel_before_encoder_start(project):
+    gate = project.parent.parent/'early.publish'
+    gate.write_text('cancelled')
+    with pytest.raises(edit.Error, match='取消'):
+        edit_render.run(project,'render',0,0,1,publish_gate=gate)
+    assert not list((project/'exports').glob('*'))
+
+
+def test_preview_receipt_wrong_key(project):
+    key = 'b'*64
+    path = project/'previews'/('edit-1-0-30-'+'a'*64+'.mp4')
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(b'other preview')
+    receipt = project/'edit/cache/preview.json'
+    edit.write(receipt,dict(path=path.relative_to(project).as_posix(),sha256=edit.file_sha256(path)))
+    assert edit_render.cached_preview(project,receipt,key) is None

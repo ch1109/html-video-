@@ -53,3 +53,7 @@
 真人口播遵循 [混合剪辑规范](../../system/standards/editing-grammar.md)。准备授权粗剪底片后，在副本登记 `inputMode=edited-talk`、素材路径和摘要、`safeZones.subject`、分镜 `sourceMapping`、镜头 `displayMode` 和归一化的 `overlayBox`。使用 B-roll、花字、证据或动态图形，按语义选镜头。运行 `.venv/bin/python -m tests.edited_talk projects/<项目编号> <底片素材编号>`。该命令只读，适用于单条同帧率、同速且完整保留的底片，检查当前分镜与最新成片。变帧率、裁切变速、主体移动或多来源需要另核映射。
 
 `tests/test_edited_talk.py` 用测试图和正弦音验证检查程序。合成音不能作为真人实测。静音检测无法识别被背景音乐掩盖的口播断点。仍需逐段听审口型与主音连续性，看片核对真实遮挡。独立画布内部、文字图形模板和完整动画过程也需要人工核对。
+
+### 大时间线交互、预览复用和取消
+
+`node tests/e2e_editor.mjs --scale-only` 在临时工程用 1440×960 Chrome 窗口测 100、500、1000 个文字片段。每档各测一次标尺定位、6 倍到 9 倍缩放，以及 12 倍时拖动首片段 60 像素并等待保存响应。各项等待两次动画帧回调，包含浏览器控制开销。记录值用于复测，不设单次机器耗时门槛。`--cancel-only` 在真实渲染输出进度后取消，核对登记与文件目录，然后再导出。`tests.editor_pair_render` 禁止命中缓存时启动编码器，并在临时副本破坏缓存验证重算。`tests/editor_delivery.py` 强制独立编码完整时间线和裁剪窗口，避免两者复用同一缓存掩盖差异。

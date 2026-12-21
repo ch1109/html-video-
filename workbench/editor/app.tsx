@@ -78,6 +78,7 @@ function App({ initial }: { initial: Doc }) {
     [busy, save] = useState(false),
     [toast, tell] = useState(""),
     [job, setJob] = useState(""),
+    [cancelId, setCancelId] = useState(""),
     [output, setOutput] = useState(""),
     [preview, setPreview] = useState<Clip>(),
     [proxy, setProxy] = useState(true);
@@ -632,6 +633,7 @@ function App({ initial }: { initial: Doc }) {
           ? { start: range[0], end: range[1] }
           : {}),
       });
+      if (action === "render") setCancelId(j.id);
       for (;;) {
         await new Promise((r) => setTimeout(r, 850));
         const { job: x } = await (await fetch("/api/jobs/" + j.id)).json();
@@ -642,6 +644,7 @@ function App({ initial }: { initial: Doc }) {
             : "生成中…",
         );
         if (x.status === "running") continue;
+        if (x.status === "cancelled") { notify("已取消导出"); return; }
         if (!x.status.startsWith("done"))
           throw Error(
             "未完成 · " +
@@ -655,12 +658,16 @@ function App({ initial }: { initial: Doc }) {
         if (action === "separate") {
           update(await api("get"));
           notify("镜头与字幕已分离");
-        } else setOutput(x.artifactUrl);
+        } else {
+          setOutput(x.artifactUrl);
+          if (x.metrics?.cacheHit) notify("已复用相同区间的预览");
+        }
         break;
       }
     } catch (e) {
       error(e);
     } finally {
+      setCancelId("");
       startingJob.current = false;
       setJob("");
     }
@@ -754,6 +761,14 @@ function App({ initial }: { initial: Doc }) {
             <MonitorPlay />
             <span>审片</span>
           </a>
+          {cancelId && <button onClick={async () => {
+            setCancelId("");
+            try {
+              const response = await fetch(`/api/jobs/${cancelId}/cancel`, {method:"POST"});
+              if (!response.ok) throw Error((await response.json()).error || "取消失败");
+              notify("已请求取消，正在等待导出结束");
+            } catch (e:any) { error(e); }
+          }}>取消导出</button>}
           {doc.approved ? (
             <button className="primary" onClick={clone}>
               复制后编辑

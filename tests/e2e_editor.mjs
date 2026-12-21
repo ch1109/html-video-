@@ -133,11 +133,45 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyVisual = process.argv.includes("--visual-only");
   const onlyPair = process.argv.includes("--pair-only");
   const onlyRecovery = process.argv.includes("--recovery-only");
-  const focused = onlyRecovery || onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const onlyScale = process.argv.includes("--scale-only");
+  const onlyCancel = process.argv.includes("--cancel-only");
+  const focused = onlyCancel || onlyScale || onlyRecovery || onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
+  if (onlyCancel || sizes.length) {
+    await page.setViewport({width:1440,height:900});
+    const pid="EDIT-CANCEL";
+    assert.equal(api(cases.landscape,"clone",{newProjectId:pid,title:"取消验证"}).projectId,pid);
+    const config = ()=>read(`projects/${pid}/project.json`);
+    const before = await config();
+    await open(pid);
+    const started = page.waitForResponse(r=>r.url().endsWith('/edit/render'));
+    await button("导出");
+    const job = await (await started).json();
+    const status = async ()=>(await (await fetch(`${url}/api/jobs/${job.id}`)).json()).job;
+    const deadline=Date.now()+60000;
+    let running=await status();
+    while (running.status==='running' && !/Rendered [1-9]/.test(running.logs) && Date.now()<deadline) {
+      await new Promise(resolve=>setTimeout(resolve,50));
+      running=await status();
+    }
+    assert.equal(running.status,'running');
+    assert.match(running.logs,/Rendered [1-9]/);
+    await button("取消导出");
+    await page.waitForFunction(()=>document.body.innerText.includes("已取消导出"),{timeout:15000});
+    assert.equal((await status()).status,'cancelled');
+    assert.deepEqual(await config(),before);
+    assert.deepEqual(await fs.readdir(path.join(root,'projects',pid,'exports')),[]);
+    await button("导出");
+    await page.waitForFunction(()=>document.body.innerText.includes("进入审片"),{timeout:110000});
+    const after=await config();
+    assert.deepEqual(after.exports.map(x=>x.version),['v001']);
+    assert.equal(after.status,'awaiting_review');
+    console.log('render cancelled before publication, retry v001 passed');
+  }
+  if (onlyScale || sizes.length) await (await import("./editor_scale.mjs")).scaleCheck(page, root, py, open);
   if (onlyRecovery || sizes.length) {
     await page.setViewport({width:1280,height:720});
     const id = "EDIT-RECOVERY";

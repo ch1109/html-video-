@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import copy
+import re
 import hashlib
 import json
 import os
@@ -170,6 +172,34 @@ def preview_window(t, start, end):
     return dict(t, clips=selected)
 
 
+def preview_key(p, window, start, end, environment):
+    # Keep interpolation endpoints, track order, transitions and media digests.
+    t = copy.deepcopy(edit.snapshot(window))
+    for field in ('revision', 'duration'):
+        t.pop(field,None)
+    tracks = {c['track'] for c in t['clips']}
+    t['tracks'] = [tr for tr in t['tracks'] if tr['id'] in tracks]
+    for clip in t['clips']:
+        lo,hi = start-clip['start'], end-clip['start']
+        if lo < clip['duration']:
+            edit.crop_ranges(clip,lo,hi)
+    key = [start,end,fingerprint(p,t),environment]
+    return hashlib.sha256(json.dumps(key,sort_keys=True).encode()).hexdigest()
+
+
+def cached_preview(p,receipt,key):
+    try:
+        item = edit.read(receipt)
+        rel = item['path']
+        if not re.fullmatch(r'previews/edit-\d+-\d+-\d+-'+key+r'\.mp4',rel):
+            return None
+        path = edit.api.safe_resolve(p,rel)
+        if path == p/rel and file_sha256(path)==item['sha256']:
+            return rel
+    except (OSError, ValueError, TypeError, KeyError, edit.Error):
+        return None
+
+
 def check_assets(p, cfg, refs):
     # An edit export is for review. Recheck approved commercial delivery against live registrations.
     shots = [dict(shotId=str(i), src=r) for i, r in enumerate(sorted(refs))]
@@ -178,7 +208,9 @@ def check_assets(p, cfg, refs):
     )
 
 
-def run(p, action, rev, start, end):
+def run(p, action, rev, start, end, *, publish_gate=None, use_cache=True):
+    if publish_gate and publish_gate.exists():
+        raise edit.Error('EDIT_CANCELLED','已取消导出')
     began = time.monotonic()
     edit.require(action in ("preview", "render"))
     preview = action == "preview"
@@ -253,8 +285,20 @@ def run(p, action, rev, start, end):
     for d in ("checks", "exports", "previews", "edit/cache"):
         edit.api.safe_resolve(p, d).mkdir(parents=True, exist_ok=True)
     is_alpha = alpha.is_alpha(cfg) and not preview
+    if preview:
+        key = preview_key(p,t,start,end,env_files)
+        receipt = edit.api.safe_resolve(p,f'edit/cache/preview-{key}.json')
+        if use_cache and (hit := cached_preview(p,receipt,key)):
+            with project_lock(p):
+                edit.writable(p)
+                live = preview_window(edit.get(p),start,end)
+                edit.require(fingerprint(p,live)==fp and export_manifest.environment()==env_files,
+                             '预览期间工程已变化')
+                print('AVS_OUTPUT '+json.dumps(dict(url=f'/files/projects/{p.name}/{hit}',
+                       revision=rev,version=None,frames=end-start,cacheHit=True)))
+                return
     rel = (
-        f"previews/edit-{rev}-{start}-{end}-{fp.split(':')[-1][:8]}.mp4"
+        f"previews/edit-{rev}-{start}-{end}-{key}.mp4"
         if preview
         else f"exports/{ver}.mp4"
     )
@@ -324,7 +368,9 @@ def run(p, action, rev, start, end):
         )
         if preview:
             edit.require(unchanged(), "预览期间工程已变化")
+            digest = file_sha256(target)
             os.replace(target, p / rel)
+            edit.write(receipt,dict(path=rel,sha256=digest))
         else:
             master = None
             alpha_meta = None
@@ -358,6 +404,10 @@ def run(p, action, rev, start, end):
                     ),
                     "版本文件已存在，已停止覆盖",
                 )
+                if publish_gate:
+                    # Cancellation and publication compete for the same exclusive file.
+                    with publish_gate.open('x') as gate:
+                        gate.write('publishing')
                 sb, content = review(t)
                 sb_path = edit.api.safe_resolve(p, f"edit/exports/{ver}.json")
                 edit.require(not sb_path.exists(), "版本分镜已存在")
@@ -405,10 +455,17 @@ def run(p, action, rev, start, end):
                 revision=rev,
                 version=None if preview else ver,
                 frames=end - start,
+                cacheHit=False,
             )
         )
     )
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]), sys.argv[2], *map(int, sys.argv[3:]))
+    if len(sys.argv)>6:
+        import signal
+        def cancelled(*_):
+            raise SystemExit(143)
+        signal.signal(signal.SIGTERM,cancelled)
+    run(Path(sys.argv[1]), sys.argv[2], *map(int, sys.argv[3:6]),
+        publish_gate=Path(sys.argv[6]) if len(sys.argv)>6 else None)

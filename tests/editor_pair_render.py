@@ -2,6 +2,7 @@
 from pathlib import Path
 import subprocess
 import shutil
+from unittest.mock import patch
 import tempfile
 from tools import edit, edit_render, workbench_api
 
@@ -35,6 +36,20 @@ def main():
         clip=dict(id='v',kind='video',track='video',src=item['src'],offset=9,start=12,duration=48,
                   volume=0.7,fadeIn=3,fadeOut=3,gainRanges=[dict(start=15,end=26,gain=0.5)])
         before=sample(change(dict(op='add',clip=clip)))
+        preview, = (p/'previews').glob('edit-1-0-60-*.mp4')
+        prior = preview.stat().st_mtime_ns
+        with patch.object(edit_render._remotion,'build_cmd',side_effect=AssertionError('unexpected re-encode')):
+            edit_render.run(p,'preview',1,0,60)
+            later = change(dict(op='add',clip=dict(id='outside',kind='text',track='title',text='outside',start=60,duration=30)))
+            edit_render.run(p,'preview',later['revision'],0,60)
+        assert preview.stat().st_mtime_ns == prior
+        print('Verified repeat and disjoint edit skipped encoder')
+        original_preview = edit.file_sha256(preview)
+        preview.write_bytes(b'corrupt')
+        assert sample(later)==before
+        repaired,=(p/'previews').glob('edit-2-0-60-*.mp4')
+        assert edit.file_sha256(repaired)==original_preview
+        change(dict(op='delete',id='outside'))
         after=sample(change(dict(op='move',id='v',start=3),dict(op='detachAudio',id='v',newId='a'),
                             dict(op='move',id='a',start=8),dict(op='linkAudio',id='v',audioId='a'),
                             dict(op='moveLinked',id='a',start=12)))
