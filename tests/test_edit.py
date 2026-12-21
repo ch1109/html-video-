@@ -992,3 +992,61 @@ def test_relink_scope_revision_and_unregistered(project):
     with pytest.raises(edit.Error):
         request(p,'relink',human=True,revision=1,items=plan['items'])
     assert not dest.exists()
+
+
+def test_layout_rotating_text_midway_blocks_export(project):
+    clip = dict(id='spin', kind='text', track='title', start=20, duration=40,
+                text='MMMMMMMM', y=250, loopMotion='rotate', period=40)
+    change(project, 0, dict(op='add', clip=clip))
+    with pytest.raises(edit.Error, match='文字超出画布'):
+        edit_render.run(project, 'render', 1, 0, 60)
+    report = edit.read(project/'edit/checks/1.json')
+    layout = report['metrics']['layout']
+    assert layout['native']['state'] == 'fail' and layout['native']['frames'] == 40
+    spans = layout['failures']
+    assert len(spans) == 2 and all(r['id']=='spin' for r in spans)
+    assert 20 < spans[0]['frame'] <= 30 < spans[0]['end'] <= 40
+    assert 40 < spans[1]['frame'] <= 50 < spans[1]['end'] <= 59
+    assert report['issues'][0]['frame'] == spans[0]['frame']
+    assert report['issues'][0]['end'] == spans[0]['end'] and report['issues'][0]['track']=='title'
+    assert not list((project/'exports').glob('*.mp4'))
+
+
+def test_layout_graphic_and_canvas_coverage(project):
+    t = request(project)['timeline']
+    t['clips'] = [dict(id='g', kind='shape', graphic='callout', data='标注', track='motion',
+                       width=360,height=200,x=800,start=4,duration=6),
+                  dict(id='world',kind='canvas',track='video',start=0,duration=10)]
+    result = edit_render.text_layout(project,t,{})
+    assert result['graphic']['state']=='fail' and result['graphic']['frames']==6
+    assert result['canvas']['state']=='not-tested' and result['canvas']['ids']==['world']
+    assert result['native']['state']=='not-applicable'
+    assert result['failures'][0]['id']=='g' and result['failures'][0]['frame']==4
+    t['clips'][0]['x']=0
+    result = edit_render.text_layout(project,t,{})
+    assert result['graphic']['state']=='pass' and result['state']=='partial'
+    t['clips'] = t['clips'][1:]
+    assert edit_render.text_layout(project,t,{})['state']=='not-tested'
+
+
+def test_caption_protected_intervals(project):
+    t = request(project)['timeline']
+    t['clips'] = [dict(id='sub', kind='text', track='caption', text='字幕', start=50,
+                       duration=20, x=-350, visualRanges={'x':[dict(start=a,end=b,value=0)
+                                                            for a,b in [(2,6),(9,10)]]})]
+    box = [.4,.4,.2,.2]
+    result = edit_render.text_layout(project,t,dict(editPolicy=dict(protectedAreas=[box,box])))
+    assert [(r['id'],r['track'],r['frame'],r['end']) for r in result['failures']] == [
+        ('sub','caption',52,56),('sub','caption',59,60)]
+
+
+def test_layout_hidden_and_transparent_layers(project):
+    t = request(project)['timeline']
+    next(tr for tr in t['tracks'] if tr['id']=='title')['hidden'] = True
+    t['clips'] = [dict(id='hidden',kind='text',track='title',text='A',x=1000,start=0,duration=10),
+                  dict(id='fade',kind='text',track='caption',text='B',x=1000,start=0,duration=4,opacity=0),
+                  dict(id='letters',kind='text',track='caption',text='C',x=1000,start=4,duration=1,titleStyle='cascade'),
+                  dict(id='percent',kind='shape',track='motion',graphic='ring',width=160,height=100,start=4,duration=4)]
+    result = edit_render.text_layout(project,t,{})
+    assert result['native']['ids'] == ['fade','letters']
+    assert result['graphic']['frames'] == 4 and not result['failures']

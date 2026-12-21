@@ -119,15 +119,38 @@ def review(t):
 
 
 def text_layout(p, t, cfg):
-    texts = [c for c in t["clips"] if c["kind"] == "text" and c.get("text")]
-    if not texts:
-        return {"samples": [], "failures": []}
-    fonts = {c["fontSrc"] for c in texts if c.get("fontSrc")}
-    request = dict(timeline={**edit.snapshot(t), "clips": texts}, policy=cfg.get("editPolicy") or {},
-                   fonts={r: base64.b64encode(media.source(p, r).read_bytes()).decode() for r in fonts})
-    cp = subprocess.run(["node", "tools/edit_layout.mjs"], input=json.dumps(request), text=True,
-                        capture_output=True, cwd=ROOT, env=_remotion.env(), timeout=90, check=True)
-    return json.loads(cp.stdout)
+    visible = {tr['id'] for tr in t['tracks'] if not tr.get('hidden')}
+    clips = [c for c in t['clips'] if c['track'] in visible]
+    texts = [c for c in clips if c.get('graphic') in ('ring', 'callout') or
+             (c['kind'] == 'text' and c.get('text') and not c.get('graphic'))]
+    canvas = [c['id'] for c in clips if c['kind'] == 'canvas']
+    result = dict(samples=[], failures=[], measured={})
+    if texts:
+        fonts = {c['fontSrc'] for c in texts if c.get('fontSrc')}
+        request = dict(timeline={**edit.snapshot(t), 'clips': texts}, policy=cfg.get('editPolicy') or {},
+                       fonts={r: base64.b64encode(media.source(p, r).read_bytes()).decode() for r in fonts})
+        cp = subprocess.run(['node', 'tools/edit_layout.mjs'], input=json.dumps(request), text=True,
+                            capture_output=True, cwd=ROOT, env=_remotion.env(), timeout=90, check=True)
+        result = json.loads(cp.stdout)
+    measured = result.pop('measured')
+    failed = {r['id'] for r in result['failures']}
+    transitions = {cid for c in clips if c.get('transitionFrames') for cid in (c['id'], c.get('previous'))}
+    for key in ('native', 'graphic'):
+        group = [c for c in texts if bool(c.get('graphic')) == (key == 'graphic')]
+        ids = [c['id'] for c in group]
+        frames = sum(measured.get(cid, 0) for cid in ids)
+        expected = sum(c['duration'] for c in group)
+        state = ('not-applicable' if not ids else 'fail' if failed.intersection(ids) else
+                 'not-tested' if not frames else 'partial' if frames != expected else 'pass')
+        result[key] = dict(state=state, ids=ids, frames=frames, expected=expected)
+    result['canvas'] = dict(state='not-tested' if canvas else 'not-applicable', ids=canvas,
+                            reason='独立画布内部文字需人工复核' if canvas else '')
+    result['transition'] = dict(state='not-tested' if transitions else 'not-applicable',
+                                ids=sorted(transitions - {None}))
+    states = {result[k]['state'] for k in ('native', 'graphic', 'canvas', 'transition')} - {'not-applicable'}
+    result['state'] = ('fail' if 'fail' in states else 'partial' if 'partial' in states or len(states)>1
+                       else next(iter(states), 'not-applicable'))
+    return result
 
 
 def preview_window(t, start, end):
@@ -207,7 +230,6 @@ def run(p, action, rev, start, end):
             inventory, violations = check_assets(p, cfg, refs)
             edit.require(not violations, "素材授权未通过 " + str(violations))
             report = Result(tool="edit.check")
-            report.metrics["layout"] = {"state": "not-tested", "reason": "仅抽查原生文字，未覆盖画布内部及全部动效过程"}
             report.metrics.update(
                 revision=rev,
                 compositionFingerprint=fp,
@@ -220,11 +242,10 @@ def run(p, action, rev, start, end):
         ver = export_manifest.available_version(p, cfg.get("exports", []))
     if not preview:
         layout = text_layout(p, t, cfg)
-        if layout["samples"] or layout["failures"]:
-            report.metrics["layout"] = dict(layout, state="fail" if layout["failures"] else "sampled",
-                                            animation="not-tested", canvas="not-tested")
+        report.metrics["layout"] = layout
         for problem in layout["failures"]:
-            report.add_issue("EDIT_LAYOUT", problem["reason"], location=problem["id"], frame=problem["frame"])
+            report.add_issue("EDIT_LAYOUT", problem["reason"], location=problem["id"], frame=problem["frame"],
+                             end=problem["end"], track=problem["track"])
         edit.write(edit.api.safe_resolve(p, f"edit/checks/{rev}.json"), report.to_dict())
         if report.issues:
             issue = report.issues[0]

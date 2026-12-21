@@ -243,8 +243,17 @@ function RampAudio({ c, src }: { c: Clip; src: string }) {
   })}</>;
 }
 function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
-  const f = useCurrentFrame(),
-    { fps, width, height } = useVideoConfig(),
+  const f = useCurrentFrame();
+  const config = useVideoConfig();
+  return <LayerFrame c={c} p={p} tr={tr} f={f} config={config} />;
+}
+
+// The offline layout checker supplies the same frame and preloads fonts itself.
+export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
+  c: Clip; p: Props; tr: Track; f: number;
+  config: Pick<Timeline, "fps" | "width" | "height">; fontsLoaded?: boolean;
+}) {
+  const { fps, width, height } = config,
     v = (k: string, d = 0) => value(c, k, f, d);
   const render = getRemotionEnvironment().isRendering;
   const url = (ref: string) =>
@@ -391,7 +400,7 @@ function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
               maxWidth: "100%",
             }}
           >
-            {c.fontSrc && !p.missing?.includes(c.fontSrc) && (
+            {!fontsLoaded && c.fontSrc && !p.missing?.includes(c.fontSrc) && (
               <Font url={url(c.fontSrc)} family={font} />
             )}
             <Lettering c={c} f={f} fps={fps} />

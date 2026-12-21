@@ -146,7 +146,9 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 
 ## 导出、复核和交付
 
-`project.json` 可配置 `editPolicy.forbiddenFonts` 字体列表和 `editPolicy.protectedAreas` 矩形列表。每个矩形依次给出左上角横坐标、纵坐标、宽、高，均用画幅比例。导出前抽查原生文字首、中、末及可见关键帧。命中禁用字体、出界或遮挡保护区会阻止导出。`edit/checks/<修订>.json` 记录抽样结果。请人工检查独立画布和完整动画过程。
+`project.json` 可配置 `editPolicy.forbiddenFonts` 字体列表和 `editPolicy.protectedAreas` 矩形列表。每个矩形依次给出左上角横坐标、纵坐标、宽、高，均用画幅比例。导出前，离线浏览器复用播放器图层，逐帧核对可见轨道的原生文字、字幕、标注和环形百分比。命中禁用字体、文字框出界或遮挡保护区会阻止导出。`edit/checks/<修订>.json` 的 `metrics.layout` 按 `native`、`graphic`、`canvas`、`transition` 分项记录。`frames` 统计片段帧数，重叠片段分别计数。`samples` 仅保留首尾定位，`failures` 按片段、轨道和原因合并相邻帧，`[frame,end)` 使用时间线绝对帧号，不含结束帧。
+
+独立画布内部与转场合成标 `not-tested`，不存在的类别标 `not-applicable`。只覆盖部分内容时标 `partial`，命中问题优先标 `fail`。检查依据为变换后的文字矩形，未按像素扣除遮罩、裁剪和上层遮挡，刻意滑出画面的标题也可能触发拦截。请人工核对实际成片。
 
 每次剪辑导出在 `exports/vNNN.manifest.json` 保存时间线、分镜、当次剪辑检查与素材授权盘点、成片和审片时间线摘要、渲染源文件与依赖清单摘要。请另行保留源素材和运行环境。系统跳过中断残留的版本号。旧版无法核对环境时，请复制项目再导出，不补写历史证据。
 
