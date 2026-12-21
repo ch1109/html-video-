@@ -439,3 +439,68 @@ def test_three_editors_and_ai_preserve_lock_and_reject_entire_batch(project, loc
         list(pool.map(attempt, range(4)))
     assert request(project)['timeline'] == locked
     assert not (project / 'edit/history/3.ops.json').exists()
+
+
+def ripple_fixture(p):
+    # A gap of 10 frames after a must survive the ripple.
+    change(p, 0, title(), dict(op='split', id='a', frame=30, newId='b'),
+           dict(op='move', id='b', start=40),
+           dict(op='add', clip=dict(id='sub', kind='text', track='caption',
+                                    text='字幕', start=30, duration=20)),
+           dict(op='add', clip=dict(id='static', kind='text', track='overlay',
+                                    text='保持', start=60, duration=20)))
+    return dict(op='rippleDelete', id='a', tracks=['title', 'caption'])
+
+
+def test_ripple_tracks_and_history(project):
+    op = ripple_fixture(project)
+    before = request(project)['timeline']
+    after = change(project, 1, op)
+    assert after['revision'] == 2 and after['duration'] == 80
+    assert after['clips'] == [dict(c, start=c['start'] - 30) if c['id'] != 'static' else c
+                              for c in before['clips'] if c['id'] != 'a']
+    assert after['history'][-1]['ids'] == ['a', 'b', 'sub']
+    assert request(project, 'undo', revision=2)['timeline']['clips'] == before['clips']
+    assert request(project, 'redo', revision=3)['timeline']['clips'] == after['clips']
+
+
+@pytest.mark.parametrize('kind,ident', [('update','a'), ('update','sub'), ('track','title'), ('track','caption')])
+def test_ripple_lock_is_atomic(project, kind, ident):
+    op = ripple_fixture(project)
+    change(project, 1, dict(op=kind, id=ident, patch={'locked': True}), human=True)
+    before = request(project)['timeline']
+    with pytest.raises(edit.Error) as err:
+        change(project, 2, op, human=True)
+    assert err.value.code == 'EDIT_LOCKED'
+    assert request(project)['timeline'] == before
+
+
+def test_ripple_scope_overlap_and_bad_tracks(project):
+    op = ripple_fixture(project)
+    with pytest.raises(edit.Error) as err:
+        request(project, 'apply', revision=1, operations=[op], scope=dict(start=0, end=30))
+    assert err.value.code == 'EDIT_OUT_OF_SCOPE'
+    for bad in ([], ['caption'], ['title', 'unknown'], 'title', ['title', 'title']):
+        with pytest.raises(edit.Error):
+            change(project, 1, dict(op, tracks=bad))
+    change(project, 1, dict(op='move', id='sub', start=29))
+    before = request(project)['timeline']
+    with pytest.raises(edit.Error, match='重叠'):
+        change(project, 2, op)
+    assert request(project)['timeline'] == before
+
+
+def test_ripple_middle_retains_prefix_and_unselected_track(project):
+    before = change(project, 0, title(),
+                    dict(op='split', id='a', frame=30, newId='b'),
+                    dict(op='split', id='b', frame=60, newId='c'),
+                    dict(op='update', id='c', patch=dict(previous='b', transition='left',
+                                                         transitionMode='motion', transitionFrames=5)),
+                    dict(op='add', clip=dict(id='sub', kind='text', track='caption',
+                                             start=60, duration=30, text='原位')))
+    after = change(project, 1, dict(op='rippleDelete', id='b', tracks=['title']))
+    a, c, sub = after['clips']
+    assert a == before['clips'][0] and sub == before['clips'][-1]
+    assert c['start'] == 30 and c['offset'] == 60
+    assert not {'previous', 'transition', 'transitionMode', 'transitionFrames'}.intersection(c)
+    assert request(project, 'undo', revision=2)['timeline']['clips'] == before['clips']

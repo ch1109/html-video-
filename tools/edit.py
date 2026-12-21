@@ -334,6 +334,30 @@ def shift_keys(c, delta):
             point["frame"] -= delta
 
 
+def ripple_shift(t, target, selected):
+    tracks = index(t["tracks"])
+    require(isinstance(selected, list) and target["track"] in selected
+            and all(isinstance(k, str) and k in tracks for k in selected)
+            and len(set(selected)) == len(selected), "请选择包含当前轨道的有效轨道列表")
+    for key in selected:
+        if tracks[key].get("locked"):
+            raise Error("EDIT_LOCKED", f"{tracks[key]['name']}轨已锁定", 409)
+    end = target["start"] + target["duration"]
+    following = []
+    for clip in t["clips"]:
+        if clip is target or clip["track"] not in selected:
+            continue
+        if clip["start"] + clip["duration"] <= target["start"]:
+            continue
+        name = tracks[clip["track"]]["name"]
+        if clip.get("locked"):
+            raise Error("EDIT_LOCKED", f"{name}轨的片段 {clip['id']} 已锁定", 409)
+        require(clip["start"] >= end, f"{name}轨有片段与删除区间重叠，请先调整或取消勾选该轨")
+        following.append(clip)
+    for clip in following:
+        clip["start"] -= target["duration"]
+
+
 def operation(t, o, human):
     op = o["op"]
     clips = t["clips"]
@@ -367,7 +391,9 @@ def operation(t, o, human):
         raise Error("EDIT_LOCKED", f"片段 {cid} 已锁定", 409)
     if op == "rangeGain":
         set_gain(c, o)
-    elif op == "delete":
+    elif op in ("delete", "rippleDelete"):
+        if op == "rippleDelete":
+            ripple_shift(t, c, o.get("tracks"))
         for neighbor in clips:
             if neighbor.get('previous')==cid:
                 for k in ('transition','transitionFrames','transitionMode','previous'): neighbor.pop(k,None)

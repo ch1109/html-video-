@@ -1,3 +1,4 @@
+import { checkRipple } from "./editor_ripple.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -115,7 +116,8 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     );
   const onlySelection = process.argv.includes("--selection-only");
   const onlySnap = process.argv.includes("--snap-only");
-  const sizes = onlySnap || onlySelection || process.argv.includes("--concurrency-only") ? [] : [
+  const onlyRipple = process.argv.includes("--ripple-only");
+  const sizes = onlyRipple || onlySnap || onlySelection || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
@@ -346,7 +348,11 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     await open(cases.landscape);
     await checkSnap(page, () => api(cases.landscape, "get", {}).timeline);
   }
-  if (!onlySnap && !onlySelection) await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
+  if (onlyRipple || sizes.length) {
+    await page.setViewport({ width: 1440, height: 1000 });
+    await checkRipple(page, api, cases.landscape, open);
+  }
+  if (!onlyRipple && !onlySnap && !onlySelection) await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
   assert.deepEqual(errors, []);
 } catch (e) {
   console.error(

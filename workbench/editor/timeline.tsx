@@ -1,3 +1,4 @@
+import { Ripple } from "./ripple";
 import { catalog } from "./motion";
 import React, { memo, useEffect, useRef, useState } from "react";
 import {
@@ -351,6 +352,8 @@ export function Tracks({
             {name}
           </button>
         ))}
+        {c && <Ripple key={`${t.revision}:${c.id}`} t={t} clip={c}
+          disabled={disabled || picked.size > 1} apply={apply} />}
         <i />
         <button
           className={snap ? "active" : ""}

@@ -28,6 +28,7 @@ export type Op = {
   end?: number;
   frame?: number;
   track?: string;
+  tracks?: string[];
   index?: number;
 };
 export async function api(action: string, body: object = {}) {
