@@ -2,7 +2,7 @@
 
 [六条原创片初稿与改稿](quality/v3/index.html) · [使用和恢复指南](specs/V3/README.md) · [看片与中断续改](specs/V3/comfort.md) · [七阶段实测](quality/v3/STATUS.md) · [看片与返修验证](quality/comfort/README.md)
 
-[三片初稿与改稿对照](specs/V3/review-three.html) · [剪辑、复核与交付验证](specs/V3/editor-validation.md)
+[三片初稿与改稿对照](specs/V3/review-three.html) · [剪辑、复核与交付验证](specs/V3/editor-validation.md) · [持续研发与验收台账](specs/V3/loop.md)
 
 本机直接打开对照页，记录偏好后点「导出我的记录」。页面需要本地作品文件。更新代码后请重启已运行的工作台，重新打开剪辑页。
 
