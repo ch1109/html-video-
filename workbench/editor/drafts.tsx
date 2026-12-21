@@ -218,7 +218,9 @@ export function useDrafts(doc: Doc, update: (d: Doc) => void) {
     flush,
     resolve,
     revise,
-    dirty: () => !!edits.current,
+    // Recovery stores local input separately. Keep the project side and locks live,
+    // but never refresh while editing normally or resubmitting a recovered draft.
+    canRefresh: () => !edits.current || (blocked.current && !inFlight.current),
     composition: (active: boolean) => {
       composing.current = active;
       if (!active) schedule();

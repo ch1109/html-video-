@@ -181,7 +181,7 @@ function App({ initial }: { initial: Doc }) {
       if (
         doc.approved ||
         pending.current ||
-        drafts.dirty() ||
+        !drafts.canRefresh() ||
         dragging.current ||
         document.hidden ||
         document.activeElement?.matches(
@@ -194,7 +194,7 @@ function App({ initial }: { initial: Doc }) {
         if (
           !active ||
           pending.current ||
-          drafts.dirty() ||
+          !drafts.canRefresh() ||
           dragging.current ||
           document.activeElement?.matches(
             ".inspector fieldset input,.inspector fieldset textarea,.inspector fieldset select",

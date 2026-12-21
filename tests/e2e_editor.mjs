@@ -2,6 +2,7 @@ import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { concurrentEditors } from "./editor_concurrency.mjs";
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer-core";
 import { findChromeExecutable } from "../tools/export_html_video.mjs";
@@ -110,10 +111,11 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
         { encoding: "utf8" },
       ),
     );
-  for (const [width, height] of [
+  const sizes = process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
-  ]) {
+  ];
+  for (const [width, height] of sizes) {
     await page.setViewport({ width, height });
     await open(cases.template);
     const filename = `登记-${width}.svg`;
@@ -330,6 +332,7 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     assert.equal(cfg.status, "awaiting_review");
     console.log(width, exp.version, "ok");
   }
+  await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
   assert.deepEqual(errors, []);
 } catch (e) {
   console.error(

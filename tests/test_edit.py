@@ -416,3 +416,26 @@ def test_legacy_import_visible_without_writing_registry(project):
     item = next(a for a in request(project, 'assets')['assets'] if a['name'] == 'old.jpg')
     assert item['missingFields'] == ['来源', '用途', '文件摘要', '授权']
     assert (registry.read_bytes() if registry.exists() else None) == before
+
+
+@pytest.mark.parametrize('lock_op', [dict(op='track', id='title', patch={'locked': True}),
+                                     dict(op='update', id='a', patch={'locked': True})])
+def test_three_editors_and_ai_preserve_lock_and_reject_entire_batch(project, lock_op):
+    from threading import Barrier
+    change(project, 0, title())
+    locked = change(project, 1, lock_op, human=True)
+    barrier = Barrier(4, timeout=10)
+
+    def attempt(writer):
+        add = title()
+        add['clip'].update(id=f'new-{writer}', track='caption')
+        barrier.wait()
+        with pytest.raises(edit.Error) as exc:
+            change(project, locked['revision'], add,
+                   dict(op='update', id='a', patch={'text': str(writer)}), human=writer != 3)
+        assert exc.value.code == 'EDIT_LOCKED'
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(attempt, range(4)))
+    assert request(project)['timeline'] == locked
+    assert not (project / 'edit/history/3.ops.json').exists()
