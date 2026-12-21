@@ -494,11 +494,7 @@ def finish_render(p: Path, rres: Result, *, edit_board=None, frames=None) -> Res
     expect = check_output.expect_from_project(p) if frames is None else {**proj["delivery"], "frames": frames, "audio": proj["delivery"].get("audio", "required")}
     if edit_board:
         from tools import edit
-        bg = edit.get(p)["background"]
-        if bg == "transparent":
-            bg = expect.get("previewBackground") or "#808080"
-        r, g, b = (int(bg[i:i+2], 16) for i in (1, 3, 5))
-        expect["bgLuma"] = round(0.299*r + 0.587*g + 0.114*b)
+        expect = check_output.edit_expectation(proj["delivery"], edit.get(p))
     co_res = check_output.inspect(video, expect)
     if latest.get("alphaMaster"):  # S12-R2.3：母版终检 + 三底联系表
         for c in alpha_tool.inspect_master(p / latest["alphaMaster"]["path"], video, expect,
@@ -507,16 +503,21 @@ def finish_render(p: Path, rres: Result, *, edit_board=None, frames=None) -> Res
         rres.artifacts.append(f"checks/alpha-sheet-{latest['version']}.png")
     out_json = p / "checks" / "output.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
-    co_dict = co_res.to_dict()
-    out_json.write_text(json.dumps(co_dict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    rres.artifacts.append("checks/output.json")
-    _cache.record_step(p, "output_check", latest["sha256"], [out_json])
-
     sb_path = edit_board or p / "plan" / "storyboard.json"
+    cs_res = None
     if sb_path.is_file():
         cs_res = make_contact_sheet.make(video, sb_path, p / "previews/contact-sheet.png")
         rres.issues.extend(cs_res.issues)
         rres.artifacts.extend(["previews/contact-sheet.png"])
+
+    # Publish a version-bound report only after the contact sheet completes.
+    from tools._atomic import write_json
+    if latest.get("versionedOutputCheck") and cs_res is not None and not cs_res.issues:
+        co_res.metrics["exportVersion"] = latest["version"]
+    co_dict = co_res.to_dict()
+    write_json(out_json, co_dict)
+    rres.artifacts.append("checks/output.json")
+    _cache.record_step(p, "output_check", latest["sha256"], [out_json])
 
     adv = ps.advance(p, "awaiting_review", note="直出模式：待人工验收" if proj.get("directMode") else None)
     rres.issues.extend(adv.issues)

@@ -177,6 +177,15 @@ def expect_from_project(project: str | Path) -> dict:
     return out
 
 
+def edit_expectation(delivery, timeline):
+    bg = timeline["background"]
+    if bg == "transparent":
+        bg = delivery.get("previewBackground") or "#808080"
+    r, g, b = (int(bg[i:i+2], 16) for i in (1, 3, 5))
+    return {**delivery, "frames": timeline["duration"], "audio": delivery.get("audio", "required"),
+            "bgLuma": round(0.299*r + 0.587*g + 0.114*b)}
+
+
 def inspect(video: str | Path, expect: dict) -> Result:
     res = Result(tool="check_output")
     video = Path(video)
@@ -266,12 +275,35 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--video", required=True)
     ap.add_argument("--project", required=True)
     a = ap.parse_args(argv)
-    res = inspect(a.video, expect_from_project(a.project))
     out = Path(a.project) / "checks" / "output.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
+    from tools._atomic import write_json
+    project = Path(a.project)
+    cfg = json.loads((project / "project.json").read_text())
+    latest = (cfg.get("exports") or [{}])[-1]
+    if latest.get("versionedOutputCheck"):
+        # A standalone recheck cannot complete an interrupted edit export.
+        from tools.project_state import output_check_stale
+        from tools import export_manifest
+        try:
+            previous = json.loads(out.read_text())
+        except (OSError, ValueError):
+            previous = {}
+        if (Path(a.video).resolve() != (project / latest["path"]).resolve()
+                or not isinstance(previous, dict) or output_check_stale(cfg, previous)):
+            res = Result(tool="check_output")
+            res.add_issue("STALE_OUTPUT_CHECK", "缺少本版完整终检或视频版本不符，请从剪辑台重新导出")
+            return res.emit(a.project)
+        timeline = export_manifest.load(project, latest)["timeline"]
+        res = inspect(a.video, edit_expectation(cfg["delivery"], timeline))
+        if latest.get("alphaMaster"):
+            # Checking the MP4 alone must not replace a report covering the transparent master.
+            return res.emit(a.project)
+        res.metrics["exportVersion"] = latest["version"]
+    else:
+        res = inspect(a.video, expect_from_project(a.project))
     res.artifacts.append(str(out))
     code = res.emit(a.project)
-    out.write_text(json.dumps(res.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(out, res.to_dict())
     return code
 
 

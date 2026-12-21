@@ -117,7 +117,9 @@ def _select_export(proj_dir: Path, cfg: dict[str, Any], is_approved: bool) -> di
                 "issue": ("DELIVERY_VIDEO_MISMATCH", "导出记录与验收时的成片不一致，请核对版本。")}
     if approved_sha:
         report = _read_json_safe(proj_dir / "checks/output.json") or {}
-        if (report.get("metrics") or {}).get("sha256") != approved_sha or report.get("status") not in ("pass", "needs-review"):
+        from tools.project_state import output_check_stale
+        if (output_check_stale({"exports": [exp]}, report) or (report.get("metrics") or {}).get("sha256") != approved_sha
+                or report.get("status") not in ("pass", "needs-review")):
             return {"export": exp, "file": cand, "note": note,
                     "issue": ("DELIVERY_CHECK_MISMATCH", "缺少与验收版本一致的有效终检报告，请核对成片。")}
     if want and _file_sha256(cand) != want:

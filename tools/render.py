@@ -128,6 +128,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
             res.add_issue("EDIT_SNAPSHOT_MISSING", "审片快照未保存，请重新导出")
             return res
         exports[-1]["contentFingerprint"] = fp
+        exports[-1]["versionedOutputCheck"] = True
         export_manifest.save(p, exports[-1], *edit_inputs)
         if proj.get("status") not in ("created", "planned", "checked"):
             proj.setdefault("statusHistory", []).append(dict(status="revising", runId=res.runId,

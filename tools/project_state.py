@@ -40,8 +40,13 @@ def _need(p: Path, *rels: str) -> list[str]:
 def output_check_stale(proj: dict, co: dict) -> str | None:
     """成片终检报告（checks/output.json）是否对应最新导出版本；不对应时返回 issue 文本。"""
     exports = proj.get("exports") or []
-    latest_sha = (exports[-1] or {}).get("sha256") if exports else None
-    co_sha = (co.get("metrics") or {}).get("sha256")
+    latest = (exports[-1] or {}) if exports else {}
+    latest_sha = latest.get("sha256")
+    metrics = co.get("metrics") or {}
+    co_sha = metrics.get("sha256")
+    if latest.get("versionedOutputCheck") and (not latest_sha or not latest.get("version")
+            or metrics.get("exportVersion") != latest["version"] or co_sha != latest_sha):
+        return "STALE_OUTPUT_CHECK:本版剪辑终检未完成或与版本不一致，请重新导出"
     if latest_sha and co_sha and latest_sha != co_sha:
         return "STALE_OUTPUT_CHECK:成片终检报告与最新导出版本 sha256 不一致，须重跑 check_output"
     return None
@@ -137,6 +142,10 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         from tools.export_manifest import verified_review
         approval = proj.get("approval") or {}
         latest = (proj.get("exports") or [{}])[-1]
+        if latest.get("versionedOutputCheck"):
+            problems = _gate(p, "awaiting_review", proj)
+            if problems:
+                return problems
         if not approval.get("approvedBy"):
             return ["GATE_NOT_PASSED:无用户批准记录"]
         if latest.get("reviewRequired") and not verified_review(p, latest, approval.get("reviewEvidence")):

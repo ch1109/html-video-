@@ -117,7 +117,8 @@ def main():
         checks.extend([('editor', ['node', 'tests/e2e_editor.mjs']),
                        ('workbench', ['node', 'tests/e2e_workbench.mjs']),
                        ('gain', [PYTHON, '-m', 'tests.editor_gain']),
-                       ('delivery', [PYTHON, 'tests/editor_delivery.py'])])
+                       ('delivery', [PYTHON, 'tests/editor_delivery.py']),
+                       ('interrupt', [PYTHON, '-m', 'tests.editor_interrupt'])])
     save()
     try:
         with tempfile.TemporaryDirectory(prefix='avs-accept-') as temp:

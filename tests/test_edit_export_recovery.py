@@ -148,3 +148,41 @@ def test_backup_requires_matching_environment_and_manifest(project, tmp_path, mo
     with pytest.raises(ValueError, match='依赖锁'):
         export_manifest.restore_backup(backup, target, details['manifestSha256'])
     assert not target.exists()
+
+
+def test_interrupted_repeat_cannot_reuse_identical_previous_check(project, monkeypatch):
+    p = project
+    edit_render.run(p, 'render', 1, 0, 150)
+    old = (p / 'checks/output.json').read_bytes()
+    def interrupt(*args, **kwargs):
+        raise InterruptedError('inspect')
+    monkeypatch.setattr(studio.check_output, 'inspect', interrupt)
+    with pytest.raises(InterruptedError):
+        edit_render.run(p, 'render', 1, 0, 150)
+    cfg = edit.read(p / 'project.json')
+    assert cfg['exports'][0]['sha256'] == cfg['exports'][1]['sha256']
+    assert (p / 'checks/output.json').read_bytes() == old
+    assert project_state.advance(p, 'awaiting_review').final_status() == 'fail'
+    assert project_state.advance(p, 'approved').issues[0]['code'] == 'STALE_OUTPUT_CHECK'
+    assert edit.read(p / 'project.json')['status'] == 'rendered'
+
+
+def test_versioned_output_recheck_and_failed_sheet(project, monkeypatch):
+    p = project
+    edit_render.run(p, 'render', 1, 0, 150)
+    args = ['--project', str(p), '--video', str(p / 'exports/v001.mp4')]
+    assert studio.check_output.main(args) == 0
+    report = p / 'checks/output.json'
+    assert edit.read(report)['metrics']['exportVersion'] == 'v001'
+    def failed_sheet(*args):
+        result = Result(tool='sheet')
+        result.add_issue('CONTACT_PLAN_EMPTY', 'no samples')
+        return result
+    monkeypatch.setattr(studio.make_contact_sheet, 'make', failed_sheet)
+    with pytest.raises(edit.Error):
+        edit_render.run(p, 'render', 1, 0, 150)
+    assert edit.read(p / 'project.json')['status'] == 'rendered'
+    before = report.read_bytes()
+    assert studio.check_output.main(args[:-1] + [str(p / 'exports/v002.mp4')]) != 0
+    assert report.read_bytes() == before
+    assert project_state.advance(p, 'awaiting_review').final_status() == 'fail'
