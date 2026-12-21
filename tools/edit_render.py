@@ -19,6 +19,7 @@ from tools import (
     _media,
     _remotion,
     alpha,
+    asset_licenses,
     edit,
     export_manifest,
     project_timeline,
@@ -146,6 +147,14 @@ def preview_window(t, start, end):
     return dict(t, clips=selected)
 
 
+def check_assets(p, cfg, refs):
+    # An edit export is for review. Recheck approved commercial delivery against live registrations.
+    shots = [dict(shotId=str(i), src=r) for i, r in enumerate(sorted(refs))]
+    return asset_licenses.scan_assets(
+        {"scenes": [{"shots": shots}]}, cfg, asset_licenses.collect_index(p.parent.parent, p)
+    )
+
+
 def run(p, action, rev, start, end):
     began = time.monotonic()
     edit.require(action in ("preview", "render"))
@@ -194,16 +203,8 @@ def run(p, action, rev, start, end):
                 any(c["kind"] != "audio" and c["track"] in visible for c in t["clips"]),
                 "没有可见画面",
             )
-            from tools import deliver
-
-            refs = [
-                dict(shotId=str(i), src=r) for i, r in enumerate(sorted(edit.refs(t)))
-            ]
-            inventory, violations = deliver._scan_storyboard_assets(
-                {"scenes": [{"shots": refs}]},
-                cfg,
-                deliver._collect_license_index(p.parent.parent, p),
-            )
+            refs = edit.refs(t)
+            inventory, violations = check_assets(p, cfg, refs)
             edit.require(not violations, "素材授权未通过 " + str(violations))
             report = Result(tool="edit.check")
             report.metrics["layout"] = {"state": "not-tested", "reason": "仅抽查原生文字，未覆盖画布内部及全部动效过程"}
@@ -213,6 +214,7 @@ def run(p, action, rev, start, end):
                 frames=t["duration"],
                 assetCount=len(refs),
                 licenseInventory=inventory,
+                pendingCommercialRefs=[r["ref"] for r in inventory if not r["commercialEligible"]],
             )
 
         ver = export_manifest.available_version(p, cfg.get("exports", []))

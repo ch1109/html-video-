@@ -17,6 +17,7 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools import asset_licenses  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
 from tools._contract import Result  # noqa: E402
 
@@ -87,12 +88,23 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         if miss:
             return miss
         out = []
-        for a in (_json(p / "assets/assets.json") or {}).get("assets", []):
+        registry = _json(p / "assets/assets.json")
+        if not isinstance(registry, dict) or not isinstance(registry.get("assets"), list):
+            return ["GATE_NOT_PASSED:素材登记表无法读取"]
+        index = asset_licenses.collect_index(p.parent.parent, p)
+        for a in registry["assets"]:
+            if not isinstance(a, dict) or not isinstance(a.get("path"), str) or not a.get("id"):
+                out.append("GATE_NOT_PASSED:素材缺少编号或路径")
+                continue
             f = p / a["path"]
-            if not f.exists():
+            if not f.is_file():
                 out.append(f"ARTIFACT_MISSING:{a['path']}")
             elif a.get("sha256") and hashlib.sha256(f.read_bytes()).hexdigest() != a["sha256"]:
                 out.append(f"GATE_NOT_PASSED:{a['id']} sha256 不符")
+            elif proj.get("commercial") is not False:
+                meta = index.get(str(a["id"]).strip(), {})
+                if a["path"].startswith("references/") or not asset_licenses.eligible(meta, proj):
+                    out.append(f"GATE_NOT_PASSED:{a['id']} 授权为 {meta.get('license')}，请核对项目和用途")
             elif a.get("license") not in ("commercial-ok", "restricted"):
                 out.append(f"GATE_NOT_PASSED:{a['id']} 授权为 {a.get('license')}")
         return out

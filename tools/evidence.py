@@ -8,7 +8,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from tools import deliver, project_meta
+from tools import asset_licenses, project_meta
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*(?:%|％|万|亿|天|年|元|个月)?|[零〇一二两三四五六七八九十百千万亿]+(?:成|倍|天|年|元|次|小时|分钟|秒|个月|周|日|月|%|％)")
 MARKERS = re.compile(r"必须|禁止|不得|严禁|唯一|最高|最低|第一名|全部|一定|总是|从不|都不能|根据|数据显示|研究表明")
@@ -48,9 +48,9 @@ def inspect(project: Path) -> dict:
     active = {row["id"] for row in lines}
     stale = [dict(value, id=key) for key, value in records.items() if key not in active]
     plan = project / "plan/storyboard.json"
-    sb = deliver._read_json_safe(plan)
-    assets, violations = deliver._scan_storyboard_assets(sb, cfg, deliver._collect_license_index(project.parent.parent, project))
-    missing = [row for row in assets if row["license"] != "commercial-ok" or not row["source"]]
+    sb = asset_licenses._read_json_safe(plan)
+    assets, violations = asset_licenses.scan_assets(sb, cfg, asset_licenses.collect_index(project.parent.parent, project))
+    missing = [row for row in assets if not row["commercialEligible"] or not row["source"]]
     gaps = sum(bool(row["flags"]) and not row["source"] for row in lines)
     readonly = project_meta.readonly_reason(project)
     if cfg.get("status") == "approved":

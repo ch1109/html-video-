@@ -85,3 +85,5 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 独立评审在 `review/vNNN.independent.json` 写入 `version`、匹配成片的 `videoSha256`、`reviewer`、`conclusion` 和 `status`。仅 `pass` 可用。没有可用独立评审时，用户实际看片并勾选人工复核后才能批准。新导出绑定复核记录，旧批准记录保留原有兼容逻辑。
 
 正式商用默认开启。交付时重查 `media/catalog.json`、项目 `assets/assets.json` 和对应素材元数据。逐项登记 `commercial-ok`，或为 `restricted` 登记含 `approvedBy`、`projectId` 和 `purpose` 的 `commercialApproval`。项目编号、用途必须与项目一致。缺失、冲突或仅在分镜内声明商用许可均无法通过正式商用检查。技术检查无法证明授权材料本身真实有效。
+
+商用组装与素材就绪检查使用同一套授权规则。审批人、项目编号、用途必须为非空白字符串。编号、路径或缩略图的登记冲突会同时阻止关联引用。剪辑送审导出和草案可保留未登记或用途不匹配的素材，剪辑报告用 `pendingCommercialRefs` 列出，交付清单用 `licenseCheck.pending` 列出并设置 `passed=false`。冲突、禁止、仅供参考及明确标为未核实的素材仍会阻止送审导出和打包。正式商用交付重新读取登记表，不沿用送审时的结论。

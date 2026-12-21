@@ -19,7 +19,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools import _cache, _recipe, promote  # noqa: E402
+from tools import _cache, _recipe, asset_licenses, promote  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
 from tools.compile_tokens import build as build_tokens  # noqa: E402
@@ -152,6 +152,7 @@ def validate_source_mappings(
     sb: dict[str, Any],
     *,
     commercial: bool = True,
+    root: Path | None = None,
 ) -> list[dict[str, Any]]:
     """校验 storyboard 中的 displayMode、sourceMapping 与 assetEdits（AT-19）。"""
     proj_p = Path(project)
@@ -160,10 +161,18 @@ def validate_source_mappings(
     by_id = {str(a.get("id")): a for a in asset_rows if "id" in a}
 
     issues: list[dict[str, Any]] = []
+    if commercial:
+        cfg = asset_licenses._read_json_safe(proj_p / "project.json") or {}
+        base = proj_p.parent.parent if proj_p.parent.name == "projects" else (root or ROOT)
+        index = asset_licenses.collect_index(base, proj_p)
+        _, violations = asset_licenses.scan_assets(sb, cfg, index, strict=True)
+        for v in violations:
+            issues.append({"code": "ASSET_LICENSE_INVALID", "severity": "blocking",
+                           "location": v["location"], "message": f"{v['ref']} [{v['license']}] {v['reason']}"})
     for sc in sb.get("scenes", []):
         sid = sc.get("sceneId", "<scene>")
         for idx, sm in enumerate(sc.get("sourceMapping") or []):
-            _check_asset_ref(by_id, sm, where=f"{sid}.sourceMapping[{idx}]", commercial=commercial, issues=issues)
+            _check_asset_ref(by_id, sm, where=f"{sid}.sourceMapping[{idx}]", issues=issues)
 
         for sh in sc.get("shots", []):
             shid = sh.get("shotId", "<shot>")
@@ -177,7 +186,7 @@ def validate_source_mappings(
                 })
             overlay = sh.get("overlayBox")
             for idx, edit in enumerate(sh.get("assetEdits") or []):
-                asset = _check_asset_ref(by_id, edit, where=f"{shid}.assetEdits[{idx}]", commercial=commercial, issues=issues)
+                asset = _check_asset_ref(by_id, edit, where=f"{shid}.assetEdits[{idx}]", issues=issues)
                 policy = edit.get("audio")
                 if policy is not None and policy not in VALID_AUDIO_POLICIES:
                     issues.append({
@@ -203,7 +212,6 @@ def _check_asset_ref(
     ref: dict[str, Any],
     *,
     where: str,
-    commercial: bool,
     issues: list[dict[str, Any]],
 ) -> dict[str, Any] | None:
     aid = str(ref.get("assetId", ""))
@@ -216,13 +224,6 @@ def _check_asset_ref(
             "message": f"引用的素材 {aid!r} 未在 assets/assets.json 登记",
         })
         return None
-    if commercial and asset.get("license") != "commercial-ok":
-        issues.append({
-            "code": "ASSET_LICENSE_INVALID",
-            "severity": "blocking",
-            "location": where,
-            "message": f"商用成片禁用授权为 {asset.get('license')!r} 的素材 {aid}",
-        })
     s0 = ref.get("sourceStartFrame")
     s1 = ref.get("sourceEndFrameExclusive")
     if s0 is not None or s1 is not None:
@@ -363,7 +364,7 @@ def assemble_project(
                 "durSec": sc_dur_sec,
             })
 
-    for iss in validate_source_mappings(proj_p, sb, commercial=bool(proj.get("commercial", True))):
+    for iss in validate_source_mappings(proj_p, sb, commercial=proj.get("commercial") is not False, root=root_p):
         res.add_issue(iss.pop("code"), iss.pop("message"), severity=iss.pop("severity", "blocking"), **iss)
 
     if any(i["severity"] == "blocking" for i in res.issues):

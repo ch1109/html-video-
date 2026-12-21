@@ -22,21 +22,11 @@ if __package__ in (None, ""):
 
 from tools._contract import Check, Result  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
+from tools.asset_licenses import _read_json_safe, collect_index, scan_assets  # noqa: E402
 from tools import export_srt, qc_explain, voice_prepare  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BLOCKED_LICENSES = {"unverified", "reference-only", "forbidden"}
-# 分镜里可能指向素材的字段；mediaSrc / mediaAsset / framePrefix 是配方取素材的参数（见 assemble._sync_scene_media_assets）
-ASSET_REF_KEYS = ("assetRef", "assetId", "mediaId", "footageId", "src", "videoSrc", "imageSrc", "audioSrc",
-                  "mediaSrc", "mediaAsset", "framePrefix")
 VER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-
-
-def _read_json_safe(path: Path) -> Any:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
 
 
 def _file_sha256(path: Path) -> str:
@@ -52,168 +42,6 @@ def _rel_posix(base: Path, target: Path) -> str:
         return target.resolve().relative_to(base.resolve()).as_posix()
     except ValueError:
         return target.as_posix()
-
-
-def _collect_license_index(root: Path, proj_dir: Path) -> dict[str, dict[str, Any]]:
-    """从全局与项目级 catalog / meta 收集素材 ID 与路径的授权索引。"""
-    index: dict[str, dict[str, Any]] = {}
-
-    def _register(key: str, meta: dict[str, Any]) -> None:
-        if not key:
-            return
-        previous = index.get(key)
-        if previous and any(previous.get(k) != meta.get(k) for k in ("license", "commercialApproval")):
-            # Never let a later catalog silently relax a conflicting restriction.
-            index[key] = {"license": "unverified", "notes": "授权登记冲突"}
-            return
-        index[key] = meta
-
-    for cat_path in (root / "media" / "catalog.json", proj_dir / "media" / "catalog.json"):
-        cat = _read_json_safe(cat_path)
-        if isinstance(cat, dict):
-            for item in cat.get("assets") or []:
-                if isinstance(item, dict):
-                    aid = str(item.get("assetId") or item.get("id") or "")
-                    _register(aid, item)
-                    if item.get("file"):
-                        _register(str(item["file"]), item)
-                    if item.get("path"):
-                        _register(str(item["path"]), item)
-                    if item.get("previewKeyframe"):   # 缩略图继承源素材授权
-                        _register(str(item["previewKeyframe"]), item)
-
-    # 项目素材登记表（assemble / 门禁 assets_ready 用的就是它）：配方参数按路径引用，所以 id 与 path 都登记
-    reg = _read_json_safe(proj_dir / "assets" / "assets.json")
-    if isinstance(reg, dict):
-        for item in reg.get("assets") or []:
-            if isinstance(item, dict):
-                _register(str(item.get("id") or item.get("assetId") or ""), item)
-                if item.get("path"):
-                    _register(str(item["path"]), item)
-                    _register(f"projects/{proj_dir.name}/" + str(item["path"]), item)
-
-    for folder in (
-        root / "media" / "footage",
-        root / "media" / "sfx",
-        proj_dir / "media" / "footage",
-        proj_dir / "assets",
-    ):
-        if not folder.is_dir():
-            continue
-        for mp in sorted(folder.glob("*.meta.json")):
-            meta = _read_json_safe(mp)
-            if isinstance(meta, dict):
-                aid = str(meta.get("assetId") or meta.get("id") or mp.stem.removesuffix(".meta"))
-                _register(aid, meta)
-                if meta.get("file"):
-                    _register(str(meta["file"]), meta)
-
-    return index
-
-
-def _scan_storyboard_assets(
-    storyboard: Any,
-    proj_cfg: dict[str, Any],
-    license_index: dict[str, dict[str, Any]],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """抽取分镜与工程内素材引用并检查商业授权。返回 (inventory, violations)。"""
-    inventory: list[dict[str, Any]] = []
-    violations: list[dict[str, Any]] = []
-    seen: set[tuple[str, str]] = set()
-
-    def _inspect_ref(ref_val: str, where: str, inline_license: str | None = None) -> None:
-        ref_str = str(ref_val or "").strip()
-        if not ref_str and not inline_license:
-            return
-        meta = license_index.get(ref_str) or {}
-        lic = str(meta.get("license") or "").strip().lower()
-        inline = (inline_license or "").strip().lower()
-        if inline in BLOCKED_LICENSES or (inline and inline != "commercial-ok" and lic == "commercial-ok"):
-            lic = inline
-        key = (where, ref_str or inline_license or "")
-        if key in seen:
-            return
-        seen.add(key)
-
-        entry = {
-            "location": where,
-            "ref": ref_str,
-            "assetId": meta.get("assetId") or meta.get("id") or ref_str,
-            "license": lic or "unknown-unindexed",
-            "source": meta.get("source") or meta.get("provider") or "",
-            "notes": meta.get("notes") or "",
-        }
-        if lic == "restricted":
-            permit = meta.get("commercialApproval") or {}
-            entry["confirmed"] = bool(isinstance(permit, dict) and permit.get("approvedBy") and
-                permit.get("projectId") == proj_cfg.get("projectId") and proj_cfg.get("purpose") and
-                permit.get("purpose") == proj_cfg["purpose"])
-        inventory.append(entry)
-
-        if lic in BLOCKED_LICENSES:
-            violations.append({
-                "location": where,
-                "ref": ref_str or "(inline)",
-                "license": lic,
-                "reason": f"素材授权为 {lic}，禁止进入正式商用交付包",
-            })
-        elif ref_str.startswith("references/"):
-            violations.append({
-                "location": where,
-                "ref": ref_str,
-                "license": lic or "reference-only",
-                "reason": "references/ 参考拆解目录素材严禁直接进入交付成片",
-            })
-
-    if proj_cfg.get("commercialBlocked") is True:
-        violations.append({
-            "location": "project.json",
-            "ref": proj_cfg.get("projectId") or "project",
-            "license": str(proj_cfg.get("license") or "forbidden"),
-            "reason": "project.json 已标记 commercialBlocked=true",
-        })
-    proj_lic = str(proj_cfg.get("license") or "").strip().lower()
-    if proj_lic in BLOCKED_LICENSES:
-        violations.append({
-            "location": "project.json",
-            "ref": proj_cfg.get("projectId") or "project",
-            "license": proj_lic,
-            "reason": f"project.json 授权状态为 {proj_lic}，禁止交付",
-        })
-
-    def _walk_obj(obj: Any, where: str) -> None:
-        if isinstance(obj, dict):
-            inline_lic = obj.get("license")
-            for k in ASSET_REF_KEYS:
-                v = obj.get(k)
-                if isinstance(v, str) and v.strip():
-                    _inspect_ref(v, f"{where}.{k}", inline_license=str(inline_lic) if inline_lic else None)
-            if (isinstance(inline_lic, str) and inline_lic.strip().lower() in BLOCKED_LICENSES
-                    and not any(isinstance(obj.get(k), str) and obj[k].strip() for k in ASSET_REF_KEYS)):
-                _inspect_ref(str(obj.get("id") or obj.get("path") or where), where, inline_license=inline_lic)
-            for k, v in obj.items():
-                if k == "shots":
-                    continue
-                if isinstance(v, (dict, list)):
-                    _walk_obj(v, f"{where}.{k}")
-        elif isinstance(obj, list):
-            for idx, item in enumerate(obj):
-                if isinstance(item, (dict, list)):
-                    _walk_obj(item, f"{where}[{idx}]")
-
-    if isinstance(storyboard, dict):
-        for si, sc in enumerate(storyboard.get("scenes") or []):
-            if not isinstance(sc, dict):
-                continue
-            sid = sc.get("sceneId") or f"scenes[{si}]"
-            _walk_obj(sc, sid)
-            for hi, sh in enumerate(sc.get("shots") or []):
-                if not isinstance(sh, dict):
-                    continue
-                sh_id = sh.get("shotId") or f"{sid}.shots[{hi}]"
-                _walk_obj(sh, sh_id)
-
-    return inventory, violations
 
 
 def _version_variants(exp: dict[str, Any] | None) -> list[tuple[str, dict[str, Any]]]:
@@ -431,12 +259,9 @@ def build_delivery_bundle(
             return res
         storyboard = {"scenes": [{"sceneId": "edit", "shots": [{"shotId": str(i), "src": r}
                        for i, r in enumerate(sorted(edit.refs(edited)))]}]}
-    lic_index = _collect_license_index(proj_dir.parent.parent if proj_dir.parent.name == "projects" else root_p, proj_dir)
-    inventory, violations = _scan_storyboard_assets(storyboard, cfg, lic_index)
-    if is_approved and cfg.get("commercial", True) is not False:
-        for item in inventory:
-            if item["license"] not in BLOCKED_LICENSES | {"commercial-ok"} and not item.get("confirmed"):
-                violations.append(dict(item, reason="缺少与当前项目用途匹配的商业授权"))
+    lic_index = collect_index(proj_dir.parent.parent if proj_dir.parent.name == "projects" else root_p, proj_dir)
+    inventory, violations = scan_assets(storyboard, cfg, lic_index,
+                                        strict=is_approved and cfg.get("commercial") is not False)
     if violations:
         res.status = "blocked"
         res.add_check(Check("commercial_license", "fail", len(violations), "存在禁止商用的未授权/参考素材"))
@@ -450,11 +275,11 @@ def build_delivery_bundle(
         res.nextAction = "替换或移除未授权 / reference-only / forbidden 素材后再重试交付"
         return res
 
-    unregistered = sorted({r["ref"] for r in inventory if r["license"] == "unknown-unindexed"})
-    if unregistered:
+    pending = sorted({r["ref"] for r in inventory if not r["commercialEligible"]})
+    if pending:
         # 查不到授权不等于没问题：不拦截，但标需复核并写进交付说明
         res.add_check(Check("commercial_license", "needs-review", len(inventory),
-                            f"{len(inventory)} 条素材中 {len(unregistered)} 条未登记授权，交付前须人工确认"))
+                            f"{len(inventory)} 条素材中 {len(pending)} 条未登记授权或许可不匹配，交付前须人工确认"))
     else:
         res.add_check(Check(
             "commercial_license",
@@ -503,9 +328,9 @@ def build_delivery_bundle(
                     _copy_if_exists(sp, dir_video / sp.name)
 
     notes: list[str] = []   # 写进交付说明的提醒（不阻断）
-    if unregistered:
-        notes.append(f"授权：以下 {len(unregistered)} 项素材未登记授权，交付前请确认来源与授权，"
-                     f"确认后登记到 assets/assets.json 或素材库：{'、'.join(f'`{r}`' for r in unregistered)}。")
+    if pending:
+        notes.append(f"授权：以下 {len(pending)} 项素材未登记授权或许可不匹配，交付前请确认来源与授权，"
+                     f"确认后登记到 assets/assets.json 或素材库：{'、'.join(f'`{r}`' for r in pending)}。")
     srt_state = None
     if pick["file"] is not None:
         sr = export_srt.build_srt(proj_dir, src_exp, out=dir_video / f"{pick['file'].stem}.srt")
@@ -770,7 +595,7 @@ def build_delivery_bundle(
         "delivery": delivery_spec,
         "engine": cfg.get("engine") or "hyperframes",
         "styleRef": cfg.get("styleRef"),
-        "licenseCheck": {"passed": True, "checkedAssets": len(inventory), "violations": []},
+        "licenseCheck": {"passed": not pending, "pending": pending, "checkedAssets": len(inventory), "violations": []},
         "qualityCheck": {"verdict": qc["verdict"], "headline": qc["headline"], "version": qc.get("version")},
         "subtitles": srt_state,
         "cover": cover_state,

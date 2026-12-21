@@ -109,7 +109,7 @@ def main():
     xml = out / 'pytest.xml'
     suite = [PYTHON, '-m', 'pytest', '-q', '-o', 'addopts=', '--tb=short', '--junitxml', str(xml)]
     if not args.full:
-        suite.extend('tests/test_accept_loop.py tests/test_edit.py tests/test_edit_export_recovery.py tests/test_deliver.py tests/test_workbench.py tests/test_edited_talk.py tests/test_ops_parity.py'.split())
+        suite.extend('tests/test_accept_loop.py tests/test_asset_licenses.py tests/test_edit.py tests/test_edit_export_recovery.py tests/test_deliver.py tests/test_workbench.py tests/test_edited_talk.py tests/test_ops_parity.py'.split())
     checks = [('pytest', suite), ('types', ['node_modules/.bin/tsc', '-p', 'workbench/editor', '--noEmit']),
               ('registry', [PYTHON, 'tools/ops.py', 'export', '--check']),
               ('curves', ['node', 'tests/editor_keyframes.mjs'])]
