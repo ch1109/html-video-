@@ -779,6 +779,7 @@ def _edit_ops():
     from tools import edit
     rest = (("POST", r"/api/projects/([^/]+)/edit/([a-z]+)"),)
     rev = {"revision": S_INT}
+    batch = {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","rippleDelete","track","rangeGain"]}},("op",),True)}}
     def handle(action):
         def run(ctx, args):
             pid, _ = _project(ctx, args)
@@ -804,7 +805,8 @@ def _edit_ops():
         ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy"]}}, ("src", "mode")),
         ("upload", "导入剪辑素材，登记来源、用途和许可。默认待确认，不代填批准记录",
          {"path": S_STR, "source": S_STR, "purpose": S_STR, "license": {"enum": list(edit.media.UPLOAD_LICENSES)}}, ("path",)),
-        ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","rippleDelete","track","rangeGain"]}},("op",),True)}}, ("revision", "operations")),
+        ("plan", "只读预演 AI 剪辑，列出受影响片段、高影响改动与回退修订", batch, ("revision", "operations")),
+        ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", batch, ("revision", "operations")),
         ("history", "查看剪辑修订和受影响区间", {}, ()),
         ("restore", "将历史剪辑恢复为新修订", {**rev, "target": S_INT}, ("revision", "target")),
         ("undo", "撤销一批操作", rev, ("revision",)),
@@ -815,7 +817,7 @@ def _edit_ops():
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
-                 "read" if action in ("get", "inspect", "selection", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 "read" if action in ("get", "inspect", "selection", "plan", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
                  long=action in ("preview", "render", "separate"), rest=rest)
 
 

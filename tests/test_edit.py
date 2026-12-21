@@ -591,3 +591,61 @@ def test_selection_empty_invalid_and_stale(project):
         request(p, 'selection', start=0, end=1, revision=0)
     assert exc.value.code == 'EDIT_CONFLICT'
     assert request(p, 'inspect', frame=0)['clips'] == edit.get(p)['clips']
+
+
+def test_plan_readonly_ripple_matches_apply(project):
+    p = project
+    op = ripple_fixture(p)
+    def files():
+        return {f.relative_to(p): f.read_bytes() for f in p.rglob('*') if f.is_file()}
+    before = files()
+    ctx = ops_registry.Ctx(root=p.parent.parent, scope_project='P', levels=('read',))
+    args = dict(projectId='P', revision=1, operations=[op])
+    plan = ops_registry.call('edit.plan', args, ctx)['result']
+    assert files() == before and plan['revision'] == 1
+    assert plan['affectedClips'] == ['a', 'b', 'sub']
+    assert plan['highImpact']['rippleDelete'] == ['a']
+    assert plan['highImpact']['timing'] == ['b', 'sub']
+    assert plan['highImpact']['delete'] == ['a']
+    assert plan['rollbackRevision'] == 1 and plan['durationAfter'] == 80
+    event = change(p, 1, op)['history'][-1]
+    for key in ('ids', 'start', 'end'):
+        assert plan[key] == event[key]
+
+
+def test_plan_scope_locks_and_no_initialization(project):
+    p = project
+    assert request(p, 'plan', revision=0, operations=[title()])['ids'] == ['a']
+    assert not (p / 'edit/timeline.json').exists()
+    change(p, 0, title(), audio_clip(), dict(op='update', id='a', patch={'locked': True}), human=True)
+    track = request(p, 'plan', revision=1, operations=[dict(op='track', id='voice', patch={'muted': True})])
+    assert track['highImpact']['track'] == ['voice'] and track['affectedClips'] == ['voice']
+    scope = dict(start=20, end=40)
+    bound = request(p, 'scope', human=True, revision=1, **scope)['aiScope']
+    before = edit.get(p)
+    args = dict(revision=1, scope=scope, operations=[gain(20, 40)])
+    plan = request(p, 'plan', **args)
+    assert (plan['start'], plan['end'], plan['highImpact']) == (20, 40, {})
+    for patch, code in [({'revision': 0}, 'EDIT_CONFLICT'), ({'scope': None}, 'EDIT_OUT_OF_SCOPE'),
+                        ({'operations': [gain(19, 40)]}, 'EDIT_OUT_OF_SCOPE'),
+                        ({'operations': [gain(20, 40), dict(op='delete', id='a')]}, 'EDIT_LOCKED')]:
+        with pytest.raises(edit.Error) as exc:
+            request(p, 'plan', **(args | patch))
+        assert exc.value.code == code
+    assert edit.get(p) == before and edit.active_scope(p) == bound
+
+
+def test_plan_adjacent_transition_and_ai_permissions(project):
+    p = project
+    change(p, 0, title(), dict(op='split', id='a', frame=45, newId='b'),
+           dict(op='update', id='b', patch=dict(previous='a', transition='left', transitionFrames=14)))
+    args = dict(revision=1, operations=[dict(op='update', id='a', patch=dict(text='预演'))])
+    plan = request(p, 'plan', **args)
+    assert plan['ids'] == ['a'] and plan['affectedClips'] == ['a', 'b']
+    assert plan['highImpact']['adjacentTransition'] == ['b']
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'plan', human=True, scope=dict(start=0, end=45), **args)
+    assert exc.value.code == 'EDIT_OUT_OF_SCOPE'
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'plan', human=True, revision=1, operations=[dict(op='update', id='a', patch={'locked': True})])
+    assert exc.value.code == 'EDIT_LOCKED'

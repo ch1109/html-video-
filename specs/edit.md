@@ -39,6 +39,18 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 .venv/bin/python tools/ops.py call edit.render --json '{"projectId":"PROJECT-X","revision":1}'
 ```
 
+### 提交前预演
+
+`edit.plan` 使用与 `edit.apply` 相同的参数。先读取 `edit.get`，有绑定时原样带回 `revision` 和 `scope`。工作台调用预演也按 AI 权限检查。修订过期、锁定冲突或越界时返回对应错误，不写时间线、撤销记录或交接文件。
+
+```sh
+.venv/bin/python tools/ops.py call edit.plan --json '{"projectId":"PROJECT-X","revision":1,"operations":[{"op":"trim","id":"intro","end":75}]}'
+```
+
+- `ids` 和 `[start, end)` 对应提交历史的直接变更，`affectedClips` 另计轨道联动与相邻转场。`durationAfter` 是预计总帧数。
+- `highImpact` 按删除、波纹删除、轨道变化、时间或轨道移动、换源、静音开关、转场变化及相邻转场列出相关 ID。清单只提示结构性影响，仍需核对内容和声音。
+- 预演不占用修订。新增或拆分时指定 `clip.id` 或 `newId` 可使两次生成的编号一致。提交前再次检查范围，按相同参数调用 `edit.apply`。若需回退，核对后续修改和授权后再用 `edit.restore` 指向 `rollbackRevision`，避免覆盖其他人的编辑。
+
 示例中的编号和修订号按实际返回值填写。`edit.get` 可带 `since` 或 `target`。`edit.apply` 中每批 `operations` 是一次撤销单位。遇到 `EDIT_CONFLICT` 先读最新工程并核对 `details.ids`，不能自动覆盖。遇到 `EDIT_LOCKED` 保留锁定内容。`edit.history` 查询历史，`edit.undo` 和 `edit.redo` 需要当前 `revision`，`edit.restore` 另带目标 `target`。`edit.clone` 接受 `newProjectId`。MCP 长任务用 `job.get` 查询，CLI 等待完成。
 
 `edit.selection` 只读查询时间线整数帧 `[start, end)`。可传 `revision`，修订不符返回 `EDIT_CONFLICT`。返回工程修订、帧率、总帧数、全部轨道和当前 `aiScope`。查询不会绑定或扩大授权范围。

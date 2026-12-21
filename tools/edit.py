@@ -554,7 +554,29 @@ def source_change(p, t, cfg):
                 ids=[c["id"] for c in t["clips"] if c.get("src") in old])
 
 
-def commit(p, t, action, a, human):
+def plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors):
+    old, cur = index(t["clips"]), index(new["clips"])
+    impact = {
+        "delete": sorted(old.keys() - cur.keys()),
+        "rippleDelete": sorted({o["id"] for o in ops if o["op"] == "rippleDelete"}),
+        "track": sorted(trdiff),
+        "adjacentTransition": sorted({c["id"] for c in neighbors}),
+    }
+    for reason, fields in {
+        "timing": ("start", "duration", "offset", "track"),
+        "source": ("kind", "src", "cue"),
+        "transition": ("previous", "transition", "transitionFrames", "transitionMode"),
+        "mute": ("muted",),
+    }.items():
+        impact[reason] = sorted(i for i in diff & old.keys() & cur.keys()
+                                if any(old[i].get(k) != cur[i].get(k) for k in fields))
+    return dict(revision=t["revision"], rollbackRevision=t["revision"], durationAfter=new["duration"],
+                ids=event["ids"], start=event["start"], end=event["end"],
+                affectedClips=sorted({c["id"] for c in affected + neighbors}),
+                highImpact={k: v for k, v in impact.items() if v})
+
+
+def commit(p, t, action, a, human, *, dry_run=False):
     writable(p)
     rev = t["revision"]
     if integer(a["revision"]) != rev:
@@ -650,19 +672,22 @@ def commit(p, t, action, a, human):
         start=min((c["start"] for c in affected), default=0),
         end=max((c["start"] + c["duration"] for c in affected), default=t["duration"]),
     )
+    neighbors = [c for c in t["clips"] + new["clips"]
+                 if c.get("previous") in whole and c.get("transitionFrames")]
     if action == "apply" and "scope" in a:
         scope = a["scope"]
         require(isinstance(scope, dict), "需要剪辑授权范围")
         lo = integer(scope["start"], 0, t["duration"] - 1)
         hi = integer(scope["end"], lo + 1, t["duration"])
         # Include the incoming transition of every changed outgoing clip.
-        neighbors = [c for c in t["clips"] + new["clips"] if c.get("previous") in whole and c.get("transitionFrames")]
         outside = {c["id"] for c in affected if c["start"] < lo or c["start"] + c["duration"] > hi}
         outside.update(c["id"] for c in neighbors if c["start"] < lo or c["start"] + c["transitionFrames"] > hi)
         if outside or (trdiff and (lo or hi != t["duration"])):
             raise Error("EDIT_OUT_OF_SCOPE", "改动超出指定范围，请先确认是否扩大范围", 409,
                         dict(ids=sorted(outside | trdiff), start=lo, end=hi))
         event["scope"] = dict(start=lo, end=hi)
+    if dry_run:
+        return plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors)
     new["revision"] = rev + 1
     new["history"].append(event)
     write(api.safe_resolve(p, f"edit/history/{rev}.json"), snapshot(t))
@@ -729,6 +754,9 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 return {"aiScope": bound}
             if action == "history":
                 return {"revision": t["revision"], "history": t["history"]}
+            if action == "plan":
+                # Always simulate AI permissions, including requests from the workbench.
+                return commit(p, t, "apply", a, human=False, dry_run=True)
             if action == "selection":
                 return selection(p, t, a)
             if action == "inspect":
