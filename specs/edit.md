@@ -12,7 +12,7 @@
 
 ## 工程和操作
 
-`projects/<id>/edit/timeline.json` 保存轨道、片段、修订号和历史索引。每次写操作在项目锁内核对修订、锁定、帧范围和素材路径，先写入 `edit/history/` 的快照和操作，最后原子替换工程。时间线内区间含起始帧，不含结束帧。`offset` 是素材入点。`x`、`y` 是相对画布中心的像素偏移，`scale`、`opacity`、`volume` 用比例。关键帧以片段内局部帧递增排列，使用线性插值。
+`projects/<id>/edit/timeline.json` 保存轨道、片段、修订号和历史索引。每次写操作在项目锁内核对修订、锁定、帧范围和素材路径，先写入 `edit/history/` 的快照和操作，最后原子替换工程。时间线内区间含起始帧，不含结束帧。`offset` 是素材入点。`x`、`y` 是相对画布中心的像素偏移，`scale`、`opacity`、`volume` 用比例。关键帧以片段内局部帧递增排列，播放器按原有缓动曲线插值。切分与裁剪仅平移控制点的局部帧坐标。负帧或超过可见时长的控制点仍参与求值。界面只显示可见点。
 
 CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_apply`。工作台以 POST 调用 `/api/projects/<id>/edit/<action>`，来源按接口记为人工或 AI。仅工作台支持解锁。浏览器接口按本机单用户信任，未提供多用户身份鉴别。Agent 通过 MCP 或 CLI 调用，勿改写 JSON 或伪装成人工操作。
 
@@ -40,7 +40,7 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 
 ## 已支持的工程范围
 
-旧项目首次打开时按当时分镜和成片建立工程。之后使用 `edit.apply` 更新片段。旧制作流程重新生成的成片需要手动替换引用。具备 `AVS independent canvas v1` 和 `seekTo` 的独立 HTML 动画使用沙箱画布，文字字段位于 `params`。现有 Remotion 模板可在重排前通过「分离场景和字幕」或 `edit.separate` 生成无字幕画面并单列 `TIMING.captions`。这需要完整的模板源码和本地资源。复杂动效仍需修改源组件后重新生成。其他视频包括 Blender 成片可以切分、移动、重新配音或叠加，已烧录字幕和混合音轨无法自动拆开。透明视频的实时播放取决于浏览器解码能力。素材和源文件独立存放，历史恢复只还原引用及参数，保留旧版素材才能回看原效果。
+旧项目首次打开时按当时分镜和成片建立工程。之后使用 `edit.apply` 更新片段。当旧制作流程生成新版且工程仍引用旧导出时，点「来源有新版」可保留旧来源或更新同一来源的视频和音频片段。锁定片段不允许替换。多来源和独立动画需逐段核对。换源后请核对入点、可用时长和音画同步。具备 `AVS independent canvas v1` 和 `seekTo` 的独立 HTML 动画使用沙箱画布，文字字段位于 `params`。现有 Remotion 模板可在重排前通过「分离场景和字幕」或 `edit.separate` 生成无字幕画面并单列 `TIMING.captions`。这需要完整的模板源码和本地资源。复杂动效仍需修改源组件后重新生成。其他视频包括 Blender 成片可以切分、移动、重新配音或叠加，已烧录字幕和混合音轨无法自动拆开。透明视频的实时播放取决于浏览器解码能力。素材和源文件独立存放，历史恢复只还原引用及参数，保留旧版素材才能回看原效果。
 
 ## 效果库与双镜头转场
 
@@ -51,3 +51,20 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 点击「动效 → 保存组合」会将动画和效果参数存为共享预设。应用预设后，工程持有独立参数。AI 可通过 `edit.effects` 获取内置名称和共享组合，用 `edit.publish` 新增组合，例如 `{"projectId":"PROJECT-X","name":"夜色浮光","patch":{"enter":"rise","loopMotion":"float","fx":"spark"}}`。写入 `media/edit-presets/` 的是声明式效果参数。预设不含任意脚本、原始媒体、锁定或工程内片段引用。
 
 给前后相接的 A、B 加入动态推移，在 `edit.apply` 的 operations 中提交 `{"op":"update","id":"B","patch":{"previous":"A","transition":"left","transitionMode":"motion","transitionFrames":18,"ease":"smooth"}}`。移除时给 B 提交 `{"transition":"none"}`。效果标识清单见 `workbench/editor/motion.json`。
+
+## 单次交接
+
+点「复制修改指令」后，工作台把修订和帧范围写入 `edit/ai-scope.json`。即使系统拒绝写剪贴板，范围也已生效，可从弹窗复制。`edit.get` 返回的 `aiScope` 包含 `revision` 和 `scope`。Agent 必须在同一批 `edit.apply` 中原样传回两项。
+
+- 例如 `[361,418)` 允许修改第 361 到 417 帧。系统检查修改前后的完整片段和受影响的相邻转场。修改跨界片段时，请先由人工分段或扩大范围。局部范围不能更改整轨。
+- 越界时整批返回 `EDIT_OUT_OF_SCOPE`。修订变化后旧范围不再接受提交。继续交接请重新复制，取消限制请点「解除 AI 范围限制」。没有绑定的旧工程仍支持原有调用。
+
+## 导出、复核和交付
+
+`project.json` 可配置 `editPolicy.forbiddenFonts` 字体列表和 `editPolicy.protectedAreas` 矩形列表。每个矩形依次给出左上角横坐标、纵坐标、宽、高，均用画幅比例。导出前抽查原生文字首、中、末及可见关键帧。命中禁用字体、出界或遮挡保护区会阻止导出。`edit/checks/<修订>.json` 记录抽样结果。请人工检查独立画布和完整动画过程。
+
+每次剪辑导出在 `exports/vNNN.manifest.json` 保存时间线、分镜、当次剪辑检查与素材授权盘点、成片和审片时间线摘要、渲染源文件与依赖清单摘要。请另行保留源素材和运行环境。系统跳过中断残留的版本号。旧版无法核对环境时，请复制项目再导出，不补写历史证据。
+
+独立评审在 `review/vNNN.independent.json` 写入 `version`、匹配成片的 `videoSha256`、`reviewer`、`conclusion` 和 `status`。仅 `pass` 可用。没有可用独立评审时，用户实际看片并勾选人工复核后才能批准。新导出绑定复核记录，旧批准记录保留原有兼容逻辑。
+
+正式商用默认开启。交付时重查 `media/catalog.json`、项目 `assets/assets.json` 和对应素材元数据。逐项登记 `commercial-ok`，或为 `restricted` 登记含 `approvedBy`、`projectId` 和 `purpose` 的 `commercialApproval`。项目编号、用途必须与项目一致。缺失、冲突或仅在分镜内声明商用许可均无法通过正式商用检查。技术检查无法证明授权材料本身真实有效。

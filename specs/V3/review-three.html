@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>三片对照 · AI Video Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101417;
+      color: #f0f1ed;
+      max-width: 1140px;
+      margin: auto;
+      padding: 4vw 3vw;
+      font:
+        16px/1.65 system-ui,
+        sans-serif;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    header {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 44px);
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+    p,
+    small {
+      color: #b2bfbd;
+    }
+    small {
+      letter-spacing: 0.1em;
+    }
+    nav {
+      margin: 24px 0 12px;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #3c484d;
+      border-radius: 8px;
+      background: #192025;
+      padding: 8px 12px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button[aria-pressed="true"],
+    #download {
+      background: #a0efdb;
+      color: #10211b;
+      border-color: #a0efdb;
+    }
+    button:hover {
+      border-color: #a0efdb;
+    }
+    main,
+    section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    video {
+      background: #050607;
+      width: 100%;
+      height: min(41vh, 31vw);
+      border-radius: 9px;
+      display: block;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    figcaption {
+      padding: 8px 0;
+      color: #9dd4c8;
+    }
+    section {
+      margin: 18px 0;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+    footer {
+      justify-content: space-between;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+    }
+    #mark {
+      color: #a0efdb;
+    }
+    #status {
+      color: #a0efdb;
+      font-size: 14px;
+    }
+    @media (max-width: 680px) {
+      main,
+      section {
+        grid-template-columns: 1fr;
+      }
+      video {
+        height: 34vh;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>AI VIDEO STUDIO　/　作品复核</small>
+      <h1>三片对照</h1>
+    </div>
+    <button id="download">导出我的记录 ↓</button>
+  </header>
+  <p>
+    切换作品，分别播放初稿和改稿。记录只留在当前浏览器，导出后可交给制作人。这里不会批准作品。
+  </p>
+  <nav></nav>
+  <div id="focus"></div>
+  <main>
+    <figure>
+      <figcaption>初稿</figcaption>
+      <video controls preload="metadata"></video>
+    </figure>
+    <figure>
+      <figcaption>改稿</figcaption>
+      <video controls preload="metadata"></video>
+    </figure>
+  </main>
+  <footer>
+    <button id="mark">记下正在看的时间</button
+    ><button id="sync">对齐两个播放位置</button
+    ><span id="status" role="status"></span>
+  </footer>
+  <section>
+    <label
+      >更喜欢哪版<select id="choice">
+        <option value="">待选择</option>
+        <option>初稿</option>
+        <option>改稿</option>
+        <option>两版都需修改</option>
+        <option>无明显差异</option>
+      </select></label
+    ><label>片段位置<input id="time" placeholder="例如 改稿 00:18.43" /></label
+    ><label>希望保留的处理<textarea id="keep"></textarea></label
+    ><label>希望调整的地方与原因<textarea id="change"></textarea></label>
+  </section>
+  <script>
+    const films = [
+      ["01", "潮汐来信", "v002", "开头的碎光是否抢走了纸船的注意力？"],
+      [
+        "04",
+        "一百杯之后",
+        "v003",
+        "从 33 秒开始看，逐项扣减开销时能否跟上心算？",
+      ],
+      [
+        "05",
+        "来信如何变成声音",
+        "v003",
+        "从 17 秒开始看，剪辑动作和声音之间的关系是否清楚？",
+      ],
+    ];
+    const $ = (id) => document.getElementById(id),
+      video = [...document.querySelectorAll("video")],
+      fields = ["choice", "time", "keep", "change"];
+    let index = 0,
+      active = 1,
+      data = [];
+    const key = "avs:review-three:20261221";
+    try {
+      data = JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {}
+    const rows = films.map(([n, title, revision], i) => ({
+      projectId: "P-TASK-20261216-" + n,
+      title,
+      versions: ["v001", revision],
+      ...Object.fromEntries(fields.map((k) => [k, data?.[i]?.[k] || ""])),
+    }));
+    function save() {
+      for (const k of fields) rows[index][k] = $(k).value;
+      try {
+        localStorage.setItem(key, JSON.stringify(rows));
+        $("status").textContent = "已暂存在本机";
+      } catch {
+        $("status").textContent = "请导出记录，浏览器未能暂存";
+      }
+    }
+    function show(i) {
+      index = i;
+      active = 1;
+      const r = rows[i];
+      $("status").textContent = "";
+      $("focus").textContent = films[i][3];
+      document
+        .querySelectorAll("nav button")
+        .forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+      for (const k of fields) $(k).value = r[k];
+      video.forEach((v, j) => {
+        v.pause();
+        v.src = `../../projects/${r.projectId}/exports/${r.versions[j]}.mp4`;
+        v.previousElementSibling.textContent =
+          (j ? "改稿" : "初稿") + " · " + r.versions[j];
+      });
+    }
+    films.forEach((f, i) => {
+      const b = document.createElement("button");
+      b.textContent = `0${i + 1}　${f[1]}`;
+      b.onclick = () => show(i);
+      document.querySelector("nav").append(b);
+    });
+    for (const k of fields) $(k).oninput = save;
+    video.forEach((v, i) => {
+      v.onplay = () => {
+        active = i;
+        video[1 - i].pause();
+      };
+      v.onpointerdown = () => (active = i);
+      v.onerror = () => {
+        $("status").textContent = "成片不可读，请从本机原仓库打开本页";
+      };
+    });
+    $("sync").onclick = () => {
+      const t = video[active].currentTime;
+      video.forEach((v) => {
+        v.pause();
+        v.currentTime = Math.min(t, v.duration || t);
+      });
+    };
+    $("mark").onclick = () => {
+      const v = video[active];
+      v.pause();
+      $("time").value =
+        (active ? "改稿 " : "初稿 ") +
+        new Date(Math.round(v.currentTime * 1000)).toISOString().slice(14, 22);
+      save();
+    };
+    $("download").onclick = () => {
+      save();
+      const a = document.createElement("a");
+      a.download = "三片复核记录.json";
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" }),
+      );
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    show(0);
+  </script>
+</html>

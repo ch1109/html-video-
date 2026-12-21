@@ -23,6 +23,13 @@ function sha256File(p) {
 }
 
 function setupSandbox() {
+  // Fail before launching the browser if Git-ignored font binaries are missing.
+  const fontManifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "media/fonts/fonts.json"), "utf8"));
+  for (const font of fontManifest.fonts) {
+    const src = path.join(REPO_ROOT, font.path);
+    assert.ok(fs.existsSync(src), `请按 media/fonts/fonts.json 恢复字体 ${font.path}`);
+    assert.equal(sha256File(src), font.sha256, `字体摘要不匹配 ${font.path}`);
+  }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wb-e2e-"));
   const root = path.join(tmp, "ws");
   fs.mkdirSync(path.join(root, "projects"), { recursive: true });
