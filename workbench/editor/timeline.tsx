@@ -224,8 +224,13 @@ export function Tracks({
     }
     const batch = mode === "move" && picked.has(b.id) && picked.size > 1;
     if (!batch || disabled || locked(b)) pick([b.id]);
-    if (frame < b.start || frame >= b.start + b.duration) seek(b.start);
-    if (disabled || locked(b)) return;
+    const outside = frame < b.start || frame >= b.start + b.duration;
+    if (disabled || locked(b)) {
+      if (outside) seek(b.start);
+      return;
+    }
+    // Freeze the same playhead used by the snap calculation until release.
+    seek(frame);
     const targets = [b];
     if (batch) {
       for (const x of t.clips) {
@@ -304,6 +309,7 @@ export function Tracks({
       () => {
         setGhosts(undefined);
         if (!next) {
+          if (outside) seek(b.start);
           if (batch) pick([b.id]);
           return;
         }
@@ -346,7 +352,12 @@ export function Tracks({
           </button>
         ))}
         <i />
-        <button className={snap ? "active" : ""} onClick={() => setSnap(!snap)}>
+        <button
+          className={snap ? "active" : ""}
+          aria-pressed={snap}
+          title="移动或裁剪时吸附到播放头和其他片段边界"
+          onClick={() => setSnap(!snap)}
+        >
           <Magnet />
           吸附
         </button>
