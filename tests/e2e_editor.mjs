@@ -1,3 +1,4 @@
+import { checkVisual } from "./editor_visual.mjs";
 import { checkCompare } from "./editor_compare.mjs";
 import { checkShortcuts } from "./editor_shortcuts.mjs";
 import { checkMarkers } from "./editor_markers.mjs";
@@ -98,7 +99,10 @@ try {
     console.log(d.message());
     await d.dismiss();
   });
-  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("pageerror", (e) => {
+    console.error("Editor page error", page.url(), e.stack || e.message);
+    errors.push(e.message);
+  });
   const api = (pid, action, body) =>
     JSON.parse(
       execFileSync(
@@ -125,11 +129,16 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyMarkers = process.argv.includes("--markers-only");
   const onlyShortcuts = process.argv.includes("--shortcuts-only");
   const onlyCompare = process.argv.includes("--compare-only");
-  const focused = onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const onlyVisual = process.argv.includes("--visual-only");
+  const focused = onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
+  if (onlyVisual || sizes.length) {
+    await page.setViewport({width:1440,height:900});
+    await checkVisual(page, api, cases.landscape, open);
+  }
   if (onlyCompare || sizes.length) {
     await page.setViewport({width: 1280, height: 720});
     await checkCompare(page, api, cases.landscape, open, button);

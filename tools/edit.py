@@ -37,7 +37,7 @@ NUMBERS = {
     "strength": (0, 1),
 }
 FIELDS = set(NUMBERS) | set(
-    "id kind track name start duration offset src text color font fontSrc muted locked keyframes gainRanges fadeIn fadeOut animation shape sceneId shotId params cue group".split()
+    "id kind track name start duration offset src text color font fontSrc muted locked fieldLocks keyframes visualRanges gainRanges fadeIn fadeOut animation shape sceneId shotId params cue group".split()
 )
 
 
@@ -138,6 +138,77 @@ def numeric(k, n):
     )
 
 
+LOCK_FIELDS = {
+    'text': ('text', 'params'),
+    'position': ('x', 'y'),
+    'timing': ('start', 'duration', 'offset'),
+    'volume': ('volume', 'muted', 'gainRanges', 'fadeIn', 'fadeOut'),
+}
+VISUAL_KEYS = {'x', 'y', 'opacity', 'scale'}
+
+
+def validate_layers(c):
+    locks = c.get('fieldLocks', [])
+    require(isinstance(locks, list) and all(k in LOCK_FIELDS for k in locks)
+            and len(locks) == len(set(locks)), '属性锁无效')
+    ranges = c.get('visualRanges', {})
+    require(isinstance(ranges, dict) and set(ranges) <= VISUAL_KEYS)
+    if ranges:
+        require(c['kind'] not in ('audio', 'pending'), '需要可见画面片段')
+    for k, spans in ranges.items():
+        require(isinstance(spans, list))
+        end = 0
+        for r in spans:
+            require(isinstance(r, dict) and set(r) == {'start','end','value'})
+            start = integer(r['start'], end, c['duration'] - 1)
+            end = integer(r['end'], start + 1, c['duration'])
+            numeric(k, r['value'])
+
+
+def check_fields(x, y, old, new, human):
+    locks = x.get('fieldLocks', [])
+    if not human and locks != y.get('fieldLocks', []):
+        raise Error('EDIT_LOCKED', '属性锁由用户管理', 409)
+    for group in locks:
+        fields = LOCK_FIELDS[group]
+        changed = not y or x['kind'] != y.get('kind') or any(x.get(k) != y.get(k) for k in fields)
+        for k in fields:
+            for layer in ('keyframes', 'visualRanges'):
+                changed |= x.get(layer, {}).get(k) != y.get(layer, {}).get(k)
+            if len(x.get('keyframes', {}).get(k, [])) > 1:
+                changed |= any(x.get(prop) != y.get(prop) for prop in ('ease','curve','damping','stiffness'))
+        if group == 'volume' and y:
+            changed |= any(bool(old[x['track']].get(k)) != bool(new[y['track']].get(k)) for k in ('muted','hidden'))
+        if changed:
+            label = {'text':'文字','position':'位置','timing':'时间','volume':'音量'}[group]
+            raise Error('EDIT_LOCKED', f"片段 {x['id']} 的{label}已锁定", 409)
+
+
+def visual_edit(c, op):
+    lo = integer(op['start'], c['start'], c['start'] + c['duration'] - 1) - c['start']
+    hi = integer(op['end'], c['start'] + lo + 1, c['start'] + c['duration']) - c['start']
+    values = op['values']
+    require(isinstance(values, dict) and values and set(values) <= VISUAL_KEYS, '需要指定区间画面属性')
+    require(c['kind'] not in ('audio','pending'))
+    ranges = c.setdefault('visualRanges', {})
+    for k, value in values.items():
+        spans = []
+        for r in ranges.get(k, []):
+            if r['start'] < lo:
+                spans.append(dict(r, end=min(r['end'], lo)))
+            if r['end'] > hi:
+                spans.append(dict(r, start=max(r['start'], hi)))
+        if value is not None:
+            numeric(k, value)
+            spans.append(dict(start=lo, end=hi, value=value))
+        if spans:
+            ranges[k] = sorted(spans, key=lambda r: r['start'])
+        else:
+            ranges.pop(k, None)
+    if not ranges:
+        c.pop('visualRanges', None)
+
+
 def validate(p, t):
     tracks = index(t["tracks"])
     require(
@@ -153,6 +224,7 @@ def validate(p, t):
     items=index(t['clips'])
     for c in t["clips"]:
         validate_motion(c)
+        validate_layers(c)
         if c.get('transition','none')!='none':
             prev=items.get(c.get('previous'))
             require(prev and prev['track']==c['track'] and prev['start']+prev['duration']==c['start'] and all(x['kind'] not in ('audio','pending') for x in (c,prev)), '转场需要同轨相邻的两个画面，请先移除转场或对齐剪辑点')
@@ -281,6 +353,7 @@ def check_locks(before, after, human):
             raise Error("EDIT_LOCKED", f"{x['name']}轨已锁定", 409)
     for i in a.keys() | b.keys():
         x, y = a.get(i, {}), b.get(i, {})
+        check_fields(x, y, old, new, human)
         if protected(x, y) or (
             x != y and any(old.get(c.get("track"), {}).get("locked") for c in (x, y))
         ):
@@ -298,8 +371,17 @@ def check_locks(before, after, human):
         raise Error("EDIT_LOCKED", "锁定由用户管理", 409)
 
 
-def crop_gain(c, start, end):
+def crop_ranges(c, start, end):
     """Keep half-open ranges in clip-local coordinates when the clip is cut."""
+    for key, spans in list(c.get('visualRanges', {}).items()):
+        kept = [dict(r, start=max(start,r['start'])-start, end=min(end,r['end'])-start)
+                for r in spans if r['end'] > start and r['start'] < end]
+        if kept:
+            c['visualRanges'][key] = kept
+        else:
+            del c['visualRanges'][key]
+    if not c.get('visualRanges'):
+        c.pop('visualRanges', None)
     ranges = []
     for r in c.get("gainRanges", []):
         if r["end"] <= start or r["start"] >= end:
@@ -400,7 +482,7 @@ def operation(t, o, human):
     cid = o.get("id")
     patch = o.get("patch", {})
     require(isinstance(patch, dict) and "id" not in patch)
-    if not human and "locked" in patch:
+    if not human and ("locked" in patch or "fieldLocks" in patch):
         raise Error("EDIT_LOCKED", "锁定由用户管理", 409)
     if op == "track":
         tr = index(tracks)[cid]
@@ -424,7 +506,9 @@ def operation(t, o, human):
         human and op == "update" and patch == {"locked": False}
     ):
         raise Error("EDIT_LOCKED", f"片段 {cid} 已锁定", 409)
-    if op == "rangeGain":
+    if op == "rangeVisual":
+        visual_edit(c, o)
+    elif op == "rangeGain":
         set_gain(c, o)
     elif op in ("delete", "rippleDelete"):
         if op == "rippleDelete":
@@ -447,8 +531,8 @@ def operation(t, o, human):
         for k in ('transition','transitionFrames','transitionMode','previous'): right.pop(k,None)
         for neighbor in clips:
             if neighbor.get('previous')==cid: neighbor['previous']=right['id']
-        crop_gain(right, delta, c["duration"])
-        crop_gain(c, 0, delta)
+        crop_ranges(right, delta, c["duration"])
+        crop_ranges(c, 0, delta)
         shift_keys(right, delta)
         c.update(duration=delta, fadeOut=0)
         clips.insert(clips.index(c) + 1, right)
@@ -458,7 +542,7 @@ def operation(t, o, human):
         lo = o.get("start", c["start"])
         delta = lo - c["start"]
         end = o.get("end", c["start"] + c["duration"])
-        crop_gain(c, delta, end - c["start"])
+        crop_ranges(c, delta, end - c["start"])
         shift_keys(c, delta)
         c.update(
             start=lo,
@@ -712,20 +796,19 @@ def commit(p, t, action, a, human, *, dry_run=False):
         if v != index(new["tracks"])[k]
         or list(index(t["tracks"])).index(k) != list(index(new["tracks"])).index(k)
     }
-    # Only exempt dedicated gain operations. A mixed edit to the same clip
-    # still needs permission for the entire clip and its adjacent transition.
-    gain_ops = [o for o in ops if o["op"] == "rangeGain"]
-    gain_only = {o["id"] for o in gain_ops} - {o.get("id") for o in ops if o["op"] != "rangeGain"}
-    for cid in list(gain_only):
+    # A mixed batch still needs whole-clip permission for any non-local edit.
+    local_ops = [o for o in ops if o['op'] in ('rangeGain', 'rangeVisual')]
+    local_only = {o['id'] for o in local_ops} - {o.get('id') for o in ops if o['op'] not in ('rangeGain','rangeVisual')}
+    for cid in list(local_only):
         if (cid not in old or cid not in cur or
                 any(old[cid].get(k) != cur[cid].get(k) for k in
-                    (old[cid].keys() | cur[cid].keys()) - {"gainRanges"})):
-            gain_only.remove(cid)
-    whole = diff - gain_only
+                    (old[cid].keys() | cur[cid].keys()) - {'gainRanges','visualRanges'})):
+            local_only.remove(cid)
+    whole = diff - local_only
     affected = [
         c for c in t["clips"] + new["clips"] if c["id"] in whole or c["track"] in trdiff
     ]
-    affected.extend(dict(id=o["id"], start=o["start"], duration=o["end"] - o["start"]) for o in gain_ops)
+    affected.extend(dict(id=o["id"], start=o["start"], duration=o["end"] - o["start"]) for o in local_ops)
     event = dict(
         revision=rev + 1,
         source="human" if human else "ai",

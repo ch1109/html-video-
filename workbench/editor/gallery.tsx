@@ -477,6 +477,7 @@ export function MotionControls({
       {label}
       <select
         aria-label={label}
+        disabled={key === "ease" && curveLocked}
         value={String(c[key] || (key === "ease" ? "linear" : "none"))}
         onChange={(e) => patch({ [key]: e.target.value })}
       >
@@ -489,7 +490,20 @@ export function MotionControls({
       </select>
     </label>
   );
-  const a = c.curve || [0.25, 0.1, 0.25, 1];
+  const [dragCurve, setDragCurve] = useState<number[]>();
+  const a = dragCurve || c.curve || [0.25, 0.1, 0.25, 1];
+  const curveLocked = c.fieldLocks?.some(group =>
+    (group === "position" ? ["x", "y"] : group === "volume" ? ["volume"] : [])
+      .some(key => (c.keyframes?.[key]?.length || 0) > 1));
+  const point = (e: React.PointerEvent<SVGCircleElement>, i: number) => {
+    const matrix = e.currentTarget.ownerSVGElement!.getScreenCTM()!;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+    const unit = (n: number) => Math.round(Math.max(0, Math.min(1, n)) * 100) / 100;
+    const next = [...a];
+    next[i] = unit((p.x - 10) / 200);
+    next[i + 1] = unit((80 - p.y) / 70);
+    return next;
+  };
   return (
     <div className="motionPanel">
       {c.transition && (
@@ -585,9 +599,30 @@ export function MotionControls({
             strokeWidth="2"
             points={Array.from(
               { length: 101 },
-              (_, i) => `${10 + i * 2},${80 - ease(c, i / 100) * 70}`,
+              (_, i) => `${10 + i * 2},${80 - ease({ ...c, curve: a }, i / 100) * 70}`,
             ).join(" ")}
           />
+          {c.ease === "bezier" && [0, 2].map(i => {
+            const cx = 10 + a[i] * 200, cy = 80 - a[i+1] * 70;
+            return <g key={i}>
+              <line x1={i ? 210 : 10} y1={i ? 10 : 80} x2={cx} y2={cy} stroke="#9cabb9" />
+              <circle data-knot={i} cx={cx} cy={cy} r="6" fill={i ? "#ffc183" : "#58e1cb"}
+                style={{ touchAction: "none", cursor: curveLocked ? "not-allowed" : "grab" }}
+                onPointerDown={e => {
+                  if (curveLocked || e.currentTarget.closest("fieldset:disabled") || e.button !== 0) return;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={e => {
+                  if (e.currentTarget.hasPointerCapture(e.pointerId)) setDragCurve(point(e, i));
+                }}
+                onLostPointerCapture={() => setDragCurve(undefined)}
+                onPointerUp={e => {
+                  if (!e.currentTarget.hasPointerCapture(e.pointerId) || !dragCurve) return;
+                  patch({curve: point(e, i)});
+                  setDragCurve(undefined);
+                }} />
+            </g>;
+          })}
         </svg>
         {c.ease === "bezier" &&
           a.map((v, i) => (
@@ -598,6 +633,7 @@ export function MotionControls({
                 min="0"
                 max="1"
                 step="0.01"
+                disabled={curveLocked}
                 defaultValue={v}
                 key={v}
                 onPointerUp={(e) =>

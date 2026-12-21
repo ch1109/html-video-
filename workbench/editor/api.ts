@@ -20,6 +20,7 @@ export type Asset = { name: string; src: string; kind: string; group: string;
 };
 export type Op = {
   op: string;
+  values?: Record<string, number | null>;
   gain?: number;
   rampFrames?: number;
   id?: string;

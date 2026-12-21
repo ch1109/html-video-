@@ -395,17 +395,23 @@ function App({ initial }: { initial: Doc }) {
     player.current?.pause();
     if (
       x.locked ||
+      (mode === "move" && x.fieldLocks?.includes("position")) ||
       disabled ||
       t.tracks.find((tr) => tr.id === x.track)?.locked
     )
       return;
+    const f = (player.current?.getCurrentFrame() ?? frame) - x.start;
+    const keys = mode === "move" ? ["x", "y"] : [mode];
+    if (keys.some(k => x.visualRanges?.[k]?.some(r => r.start <= f && f < r.end))) {
+      notify("该帧有区间覆盖，请在「区间画面」中修改或恢复");
+      return;
+    }
     dragging.current = true;
     const box = e.currentTarget
       .closest<HTMLElement>("[data-layer]")!
       .getBoundingClientRect();
     const u = viewer.current!.getBoundingClientRect();
     const ratio = Math.min(u.width / t.width, u.height / t.height);
-    const f = (player.current?.getCurrentFrame() ?? frame) - x.start;
     const sx = e.clientX,
       sy = e.clientY,
       cx = box.x + box.width / 2,
@@ -456,7 +462,7 @@ function App({ initial }: { initial: Doc }) {
     );
   }
   function editText(x: Clip) {
-    if (disabled || x.kind !== "text" || x.locked) return;
+    if (disabled || x.kind !== "text" || x.locked || x.fieldLocks?.includes("text")) return;
     const text = prompt("编辑文字", x.text);
     if (text !== null && text !== x.text) {
       drafts.edit(x, { key: "text", label: "文字内容", raw: text });
@@ -992,6 +998,10 @@ function App({ initial }: { initial: Doc }) {
                   frame={frame}
                   patch={patch}
                   range={range}
+                  applyVisual={(start, end, values) => apply(
+                    [{op: "rangeVisual", id: c.id, start, end, values}],
+                    `区间画面 · ${start}–${end - 1} 帧`,
+                  )}
                   applyGain={(start, end, gain, rampFrames) =>
                     apply(
                       [{ op: "rangeGain", id: c.id, start, end, gain, rampFrames }],

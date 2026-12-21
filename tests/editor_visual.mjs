@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+
+export async function checkVisual(page, api, id, open) {
+  const pid = 'EDIT-VISUAL-CHECK';
+  assert.equal(api(id,'clone',{newProjectId:pid,title:'曲线测试'}).projectId,pid);
+  const read = () => api(pid,'get',{}).timeline;
+  const setup = api(pid,'apply',{revision:0,operations:[{op:'update',id:'caption',patch:{ease:'bezier',keyframes:{x:[{frame:0,value:0},{frame:74,value:200}]}}}]});
+  assert.equal(setup.timeline.revision,1);
+  await open(pid);
+  await page.click('.lane [data-id="caption"]');
+  const control = await page.waitForSelector('.curve [data-knot="0"]');
+  await control.scrollIntoView();
+  const rect = await page.$eval('svg.curve', e => {const {x,y,width,height}=e.getBoundingClientRect();return {x,y,width,height}});
+  const box = await control.boundingBox();
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.mouse.down();
+  await page.mouse.move(rect.x+rect.width*110/220,rect.y+rect.height*24/90,{steps:6});
+  assert.equal(read().revision,1);
+  await page.mouse.up();
+  const saved = n => page.waitForFunction(rev => document.body.innerText.includes(`已自动保存 · R${rev}`),{},n);
+  await saved(2);
+  await page.reload();
+  await page.waitForSelector('.curve [data-knot="0"]');
+  const clip = () => read().clips.find(c=>c.id==='caption');
+  assert.deepEqual(clip().curve,[0.5,0.8,0.25,1]);
+  await page.click('[data-lock="position"]');
+  await saved(3);
+  assert.equal(await page.$eval('[aria-label="位置 X"]',e=>e.disabled),true);
+  assert.equal(await page.$eval('.inspector textarea',e=>e.disabled),false);
+  assert.equal(api(pid,'apply',{revision:3,operations:[{op:'update',id:'caption',patch:{y:1}}]}).code,'EDIT_LOCKED');
+  await page.click('[data-lock="position"]');
+  await saved(4);
+  await page.evaluate(()=>document.activeElement.blur());
+  await page.keyboard.press('i');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('o');
+  await page.select('.rangeVisual select','opacity');
+  await page.$eval('.rangeVisual input', e=>e.select());
+  await page.keyboard.type('40');
+  await page.click('[data-visual-apply]');
+  await saved(5);
+  assert.deepEqual(clip().visualRanges.opacity,[{start:0,end:2,value:0.4}]);
+  await page.click('[data-visual-reset]');
+  await saved(6);
+  assert.ok(!clip().visualRanges);
+  console.log('drag saved once, reload, independent lock, range opacity and reset ok');
+}

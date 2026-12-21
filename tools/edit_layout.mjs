@@ -85,6 +85,7 @@ try {
           0,
           Math.floor(c.duration / 2),
           c.duration - 1,
+          ...Object.values(c.visualRanges || {}).flat().flatMap(r => [r.start, r.end - 1]),
           ...Object.values(c.keyframes || {})
             .flat()
             .map((pt) => pt.frame),

@@ -19,6 +19,11 @@ new Function("require", "module", "exports", bundle.outputFiles[0].text)(
   mod.exports,
 );
 const { value } = mod.exports;
+if (process.argv[2] === "--sample") {
+  const clip = JSON.parse(process.argv[3]);
+  console.log(JSON.stringify(Array.from({length:clip.duration}, (_,i) => value(clip,"x",i))));
+  process.exit(0);
+}
 const rows = JSON.parse(
   execFileSync(
     ".venv/bin/python",
@@ -111,3 +116,29 @@ for (const part of parts)
   for (let f = 0; f < part.duration; f++)
     assert.equal(gainAt(part, f), expected[part.start - 10 + f]);
 console.log('ramp: 90 frames, overlay, trim and split matched');
+
+const [baseVisual, editedVisual, cutVisual] = JSON.parse(execFileSync('.venv/bin/python', ['-c', `
+import copy,json
+from tools.edit import operation
+c=dict(id='a',kind='shape',offset=0,start=11,duration=101,
+       keyframes={k:[dict(frame=0,value=0.2),dict(frame=100,value=v)] for k,v in [('x',100),('y',-75),('opacity',1),('scale',3)]})
+t=dict(clips=[c],tracks=[])
+base=copy.deepcopy(c)
+operation(t,dict(op='rangeVisual',id='a',start=30,end=62,values=dict(x=16,y=20,opacity=0,scale=1.5)),True)
+operation(t,dict(op='rangeVisual',id='a',start=39,end=45,values=dict(x=None)),True)
+edited=copy.deepcopy(c)
+operation(t,dict(op='trim',id='a',start=14,end=110),True)
+operation(t,dict(op='split',id='a',frame=46,newId='b'),True)
+print(json.dumps([base,edited,t['clips']]))
+`], {encoding:'utf8'}));
+for (const ease of ['linear','smooth','bezier','spring','in','out']) {
+  for (const clip of [baseVisual,editedVisual,...cutVisual]) Object.assign(clip,{ease,curve:[0.5,0.8,0.25,1]});
+  for (const clip of [editedVisual,...cutVisual]) for (let f=0; f<clip.duration; f++) {
+    const n = f+clip.start;
+    for (const [key,replacement] of Object.entries({x:16,y:20,opacity:0,scale:1.5})) {
+      const inside = n>=30 && n<62 && !(key==='x' && n>=39 && n<45);
+      assert.equal(value(clip,key,f),inside ? replacement : value(baseVisual,key,n-11));
+    }
+  }
+}
+console.log('rangeVisual: 6 curves, 4 properties, partial restore, trim and split matched');

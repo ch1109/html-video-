@@ -379,6 +379,7 @@ export function animated(
 export function Inspector({
   range,
   applyGain,
+  applyVisual,
   c,
   t,
   frame,
@@ -392,6 +393,7 @@ export function Inspector({
   t: Timeline;
   frame: number;
   range?: [number, number];
+  applyVisual: (start: number, end: number, values: Record<string, number | null>) => void;
   applyGain: (start: number, end: number, gain: number, rampFrames?: number) => void;
   patch: (x: Partial<Clip>) => void;
   seek: (f: number) => void;
@@ -401,6 +403,15 @@ export function Inspector({
 }) {
   const f = clamp(frame - c.start, 0, c.duration - 1),
     audio = c.kind === "audio";
+  const locks = c.fieldLocks || [];
+  const [visualKey, chooseVisual] = useState("opacity");
+  const [amount, setAmount] = useState("");
+  const percent = visualKey === "scale" || visualKey === "opacity";
+  const locked = (key: string) => locks.includes(
+    key === "x" || key === "y" ? "position" : key === "text" || key.startsWith("params.") ? "text" :
+    ["volume", "fadeIn", "fadeOut"].includes(key) ? "volume" : "");
+  const overridden = (k: string) => c.visualRanges?.[k]?.some(r => r.start <= f && f < r.end);
+  useEffect(() => setAmount(""), [visualKey, c.id, range?.[0], range?.[1]]);
   const [smoothGain, setSmoothGain] = useState(false);
   const lo = Math.max(c.start, range?.[0] ?? 0);
   const hi = Math.min(c.start + c.duration, range?.[1] ?? 0);
@@ -414,6 +425,7 @@ export function Inspector({
       (e) => e.key === key && e.id === c.id && e.frame === number?.frame,
     );
     return {
+      disabled: locked(key) || overridden(key),
       value: draft?.raw ?? base,
       onChange: (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -452,6 +464,7 @@ export function Inspector({
         </div>
         {key ? (
           <button
+            disabled={locked(k) || overridden(k)}
             title={kf.some((x) => x.frame === f) ? "删除关键帧" : "添加关键帧"}
             onClick={() => patch(animated(c, f, { [k]: n }, true))}
           >
@@ -497,6 +510,17 @@ export function Inspector({
           t.tracks.some((x) => x.id === c.track && x.locked)
         }
       >
+        <div className="groups fieldLocks" aria-label="属性锁">
+          {Object.entries({text:"文字",position:"位置",timing:"时间",volume:"音量"}).map(([key, name]) => {
+            if ((key === "text" && !["text", "canvas"].includes(c.kind)) ||
+                (key === "volume" && !audio && c.kind !== "video") || (key === "position" && audio)) return null;
+            const held = locks.includes(key);
+            return <button key={key} data-lock={key} aria-pressed={held} title={`${held ? "解锁" : "锁定"}${name}`}
+              disabled={!!drafts.batch} onClick={() => patch({fieldLocks: held ? locks.filter(x => x !== key) : [...locks,key]})}>
+              {held ? <Lock /> : <Unlock />}{name}
+            </button>;
+          })}
+        </div>
         {["video", "audio", "image", "canvas", "pending"].includes(c.kind) && (
           <button className="tint" onClick={replace}>
             <Replace />
@@ -559,6 +583,28 @@ export function Inspector({
               {num("旋转", "rotation", 0, 1, "°")}
               {num("不透明度", "opacity", 1, 100, "%")}
             </details>
+            {c.kind !== "pending" && <details className="rangeVisual" open={!!range || !!c.visualRanges}>
+              <summary>区间画面</summary>
+              {!range || lo >= hi ? <small>用 I 和 O 标记片段内的区间。</small> : <>
+                <p>仅覆盖 {lo} – {hi-1} 帧，恢复后沿用原曲线。</p>
+                <label className="line">
+                  <select aria-label="区间属性" value={visualKey} onChange={e => chooseVisual(e.target.value)}>
+                    <option value="opacity">不透明度</option><option value="scale">缩放</option>
+                    <option value="x">位置 X</option><option value="y">位置 Y</option>
+                  </select>
+                  <input aria-label="区间数值" type="number" step="any" disabled={locked(visualKey)}
+                    value={amount} onChange={e => setAmount(e.target.value)} />{percent ? "%" : "px"}
+                </label>
+                <button data-visual-apply disabled={locked(visualKey) || !!drafts.batch || !amount}
+                  onClick={() => applyVisual(lo, hi, {[visualKey]: Number(amount) / (percent ? 100 : 1)})}>应用到选区</button>
+                <button data-visual-reset disabled={locked(visualKey) || !!drafts.batch || !c.visualRanges?.[visualKey]}
+                  onClick={() => applyVisual(lo, hi, {[visualKey]: null})}>恢复该属性</button>
+              </>}
+              {Object.entries(c.visualRanges || {}).map(([key, spans]) => spans.map(r =>
+                <button key={`${key}-${r.start}`} onClick={() => seek(c.start+r.start)}>
+                  {({x:"位置 X",y:"位置 Y",scale:"缩放",opacity:"不透明度"} as Record<string,string>)[key]} · {c.start+r.start}–{c.start+r.end-1} 帧 · {key === "x" || key === "y" ? `${r.value}px` : `${+(100*r.value).toFixed(2)}%`}
+                </button>))}
+            </details>}
             <details>
               <summary>尺寸与裁切</summary>
               {num(
@@ -590,6 +636,7 @@ export function Inspector({
               静音
               <input
                 type="checkbox"
+                disabled={locked("volume")}
                 checked={!!c.muted}
                 onChange={(e) => patch({ muted: e.target.checked })}
               />
@@ -618,7 +665,7 @@ export function Inspector({
                     {[0, 0.25, 0.5, 0.75, 1].map((gain) => (
                       <button
                         key={gain}
-                        disabled={!!drafts.batch}
+                        disabled={!!drafts.batch || locked("volume")}
                         title={
                           gain === 1
                             ? "恢复原音量"
@@ -643,7 +690,7 @@ export function Inspector({
                     {+(r.gain * 100).toFixed(2)}%{r.ramp && " · 渐变"}
                   </button>
                   <button
-                    disabled={!!drafts.batch}
+                    disabled={!!drafts.batch || locked("volume")}
                     onClick={() =>
                       applyGain(c.start + r.start, c.start + r.end, 1)
                     }
@@ -857,7 +904,7 @@ export function Records({
             disabled={!note.trim() || readonly || saving}
             onClick={async () => {
               if (!(await changeScope({ start: from, end }))) return;
-              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，先用 edit.plan 预演并核对影响和回退修订，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
+              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，先用 edit.plan 预演并核对影响和回退修订，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部画面用 rangeVisual，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
               try {
                 await navigator.clipboard.writeText(prompt);
                 notify("已复制，请粘贴给 Codex 或 Claude Code");

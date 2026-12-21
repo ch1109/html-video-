@@ -727,3 +727,94 @@ def test_revert_ai_missing_snapshot_and_later_lock(project):
             request(p, op, human=True, target=2, revision=3)
         assert exc.value.code == 'EDIT_INVALID'
     assert edit.get(p) == locked
+
+
+def field_lock(cid, *keys):
+    return dict(op='update', id=cid, patch=dict(fieldLocks=list(keys)))
+
+
+@pytest.mark.parametrize('key,allowed,blocked', [
+    ('text', {'y': 18}, {'text': '不允许'}),
+    ('position', {'text': '可修改'}, {'x': 123}),
+    ('timing', {'color': '#223344'}, {'duration': 70}),
+    ('volume', {'name': '配音'}, {'volume': 0.5}),
+])
+def test_field_lock_independent(project, key, allowed, blocked):
+    cid = 'voice' if key == 'volume' else 'a'
+    change(project, 0, title(), audio_clip())
+    change(project, 1, field_lock(cid, key), human=True)
+    current = change(project, 2, dict(op='update', id=cid, patch=allowed))
+    for op in [dict(op='update', id=cid, patch=blocked), field_lock(cid), dict(op='delete', id=cid)]:
+        for action in ('plan', 'apply'):
+            with pytest.raises(edit.Error) as exc:
+                request(project, action, revision=3, operations=[op])
+            assert exc.value.code == 'EDIT_LOCKED'
+    assert edit.get(project) == current
+    change(project, 3, field_lock(cid), human=True)
+    change(project, 4, dict(op='update', id=cid, patch=blocked))
+
+
+def test_field_lock_indirect_changes(project):
+    change(project, 0, title(), audio_clip())
+    change(project, 1, field_lock('a', 'position', 'timing'), field_lock('voice', 'volume'), human=True)
+    for op in [dict(op='update', id='a', patch={'keyframes': {}}),
+               dict(op='update', id='a', patch={'ease':'in'}),
+               dict(op='split', id='a', frame=30), dict(op='move', id='a', start=1),
+               dict(op='track', id='voice', patch={'muted':True}), gain(20,30),
+               dict(op='update', id='voice', patch={'fadeIn':0})]:
+        with pytest.raises(edit.Error) as exc:
+            change(project, 2, op, human=True)
+        assert exc.value.code == 'EDIT_LOCKED'
+    with pytest.raises(edit.Error):
+        request(project, 'undo', revision=2)
+    assert not request(project, 'undo', revision=2, human=True)['timeline']['clips'][0].get('fieldLocks')
+
+
+def visual(start, end, **values):
+    return dict(op='rangeVisual', id='a', start=start, end=end, values=values)
+
+
+def test_visual_scope_split_overlay_and_restore(project):
+    change(project, 0, title(), dict(op='move', id='a', start=10))
+    scope = dict(start=30, end=55)
+    request(project, 'scope', revision=1, human=True, **scope)
+    args = dict(revision=1, scope=scope, operations=[visual(30,55,x=40,y=5,opacity=0.4,scale=1.2)])
+    for extra in [visual(29,35,x=1),dict(op='update', id='a', patch={'text':'越界'})]:
+        with pytest.raises(edit.Error) as exc:
+            request(project, 'plan', **dict(args, operations=args['operations']+[extra]))
+        assert exc.value.code == 'EDIT_OUT_OF_SCOPE'
+    plan = request(project, 'plan', **args)
+    assert (plan['start'],plan['end']) == (30,55)
+    first = request(project, 'apply', **args)['timeline']
+    assert first['clips'][0]['keyframes'] == title()['clip']['keyframes']
+    t = change(project, 2, visual(35,45,x=None), visual(38,40,x=99), human=True)
+    assert t['clips'][0]['visualRanges']['x'] == [dict(start=20,end=25,value=40),dict(start=28,end=30,value=99),dict(start=35,end=45,value=40)]
+    t = change(project, 3, dict(op='split', id='a', frame=42, newId='b'), human=True)
+    assert t['clips'][1]['visualRanges']['opacity'] == [dict(start=0,end=13,value=0.4)]
+    t = change(project, 4, dict(op='trim', id='b', start=45), human=True)
+    assert t['clips'][1]['visualRanges']['x'] == [dict(start=0,end=10,value=40)]
+    assert request(project, 'undo', revision=5, human=True)['timeline']['clips'][1]['start']==42
+
+
+def test_visual_locks_and_invalid(project):
+    change(project, 0, title(), field_lock('a','position'), human=True)
+    for op in [visual(0,5,x=8),visual(0,5,y=0),visual(0,5,scale=0),visual(0,5,opacity=1.2),
+               visual(0,5,text='x'),visual(0,0,x=8),visual(0,91,y=2),visual(0,1)]:
+        with pytest.raises(edit.Error):
+            change(project, 1, op)
+    change(project, 1, visual(0,5,scale=2,opacity=0))
+
+
+def test_field_lock_restore_and_atomic_batch(project):
+    change(project, 0, title())
+    change(project, 1, dict(op='update', id='a', patch={'text':'保留'}))
+    locked = change(project, 2, field_lock('a','text'), human=True)
+    for action, body in [('restore', dict(target=1)), ('revertai', dict(target=2)),
+                         ('apply', dict(operations=[visual(12,28,x=24),dict(op='update', id='a', patch={'text':'更改'})]))]:
+        with pytest.raises(edit.Error) as exc:
+            request(project, action, revision=3, human=True, **body)
+        assert exc.value.code in ('EDIT_LOCKED','EDIT_CONFLICT')
+    assert edit.get(project) == locked
+    result = change(project, 3, visual(12,28,x=24))
+    assert result['clips'][0]['text'] == '保留'
+    assert edit.get(project)['clips'][0]['fieldLocks'] == ['text']

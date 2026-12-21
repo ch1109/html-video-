@@ -1182,3 +1182,7 @@ article summary { cursor: pointer; margin: 8px 0; color: #97efda; }
 .fieldDiff div { white-space: pre-wrap; font-size: 12px; }
 .fieldDiff del { color: #ffb7ab; }
 .fieldDiff ins { color: #97efda; text-decoration: none; }
+.fieldLocks button[aria-pressed="true"] { background: #97efda; color: #142420; }
+.fieldLocks button svg { width: 12px; height: 12px; }
+.rangeVisual input { width: 72px; }
+.rangeVisual select { flex: 1; min-width: 0; }

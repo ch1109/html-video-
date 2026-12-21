@@ -38,6 +38,8 @@ def _bounds(point):
 
 def _hit(c, t, box):
     # Match Layer's layout in composition.tsx. Dynamic geometry needs the player.
+    if any(k in c.get('visualRanges', {}) for k in ('x','y','scale')):
+        return None
     if any(c.get(k, 'none') not in (None, 'none', '') for k in
            ('animation', 'enter', 'exit', 'loopMotion', 'transition', 'fx')) or any(
             k in c.get('keyframes', {}) for k in ('width','height','fontSize','scale','x','y','rotation')):

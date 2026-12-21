@@ -25,7 +25,7 @@ export function mix(pair: Pair) {
 }
 
 const labels: Record<string, string> = {
-  x: "横向位置", y: "纵向位置", text: "文字", volume: "音量", duration: "时长（帧）",
+  visualRanges: "区间画面", fieldLocks: "属性锁", x: "横向位置", y: "纵向位置", text: "文字", volume: "音量", duration: "时长（帧）",
   start: "开始帧", offset: "素材入点", gainRanges: "区间音量（局部帧）", muted: "静音",
   track: "轨道", order: "轨道顺序", name: "名称", kind: "类型", src: "来源", params: "动画文字",
   locked: "锁定", hidden: "隐藏", fadeIn: "淡入帧数", fadeOut: "淡出帧数",

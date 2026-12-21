@@ -53,6 +53,8 @@ export type Clip = Motion & {
   rotation?: number;
   opacity?: number;
   volume?: number;
+  fieldLocks?: string[];
+  visualRanges?: Record<string, {start: number; end: number; value: number}[]>;
   gainRanges?: {
     start: number; end: number; gain: number;
     ramp?: { start: number; end: number; frames: number; left: number; right: number };
@@ -108,6 +110,8 @@ export const file = (s: string) =>
 export const clamp = (n: number, min: number, max: number) =>
   Math.max(min, Math.min(max, n));
 export function value(c: Clip, k: string, f: number, d = 0): number {
+  const span = c.visualRanges?.[k]?.find(r => r.start <= f && f < r.end);
+  if (span) return span.value;
   const a = c.keyframes?.[k];
   if (!a?.length) return Number(c[k as keyof Clip] ?? d);
   const i = a.findIndex((x) => x.frame >= f);
@@ -479,8 +483,9 @@ function Joined({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
     prev = t.clips.find((x) => x.id === c.previous),
     n = c.transitionFrames!;
   const visual = { ...tr, muted: true };
+  // The outgoing layer runs beyond its clip. Local overrides end at the cut.
   const outgoing = prev && (
-    <Layer p={{ ...p, selected: "", onDrag: undefined }} tr={visual} c={prev} />
+    <Layer p={{ ...p, selected: "", onDrag: undefined }} tr={visual} c={{ ...prev, visualRanges: undefined }} />
   );
   return (
     <>
