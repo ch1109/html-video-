@@ -1068,3 +1068,19 @@ header .unsaved {
   padding: 5px;
   font-variant-numeric: tabular-nums;
 }
+.importDialog {
+  width: min(400px, 85vw);
+  padding: 22px;
+  border: 1px solid #414550;
+  border-radius: 14px;
+  color: #eef0f4;
+  background: var(--paper);
+}
+.importDialog::backdrop { background: #030406b8; }
+.importDialog form, .importDialog label { display: grid; gap: 10px; }
+.importDialog form { gap: 16px; }
+.importDialog strong { font-size: 16px; }
+.importDialog input, .importDialog select { width: 100%; min-height: 34px; }
+.importDialog small, .importNames { color: #bfc6d4; line-height: 1.6; }
+.importNames { overflow-wrap: anywhere; max-height: 12vh; overflow: auto; }
+.importStatus { display: block; margin-top: 5px; color: #d1dae6; font-size: 11px; }

@@ -39,6 +39,13 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 
 八条轨道为 `title caption motion overlay video voice music sfx`。上方轨道覆盖下方轨道。片段支持 `video image audio text shape canvas pending`。通过 `edit.assets` 查本项目和共享库路径，`edit.upload` 从 `inbox/` 或项目目录导入。新分镜占位 `pending` 需要替换或删除后方可完整导出。`edit.media` 支持 `info wave strip proxy`。高分辨率 MP4 可自动使用本地代理，正式合成读取原件。生成素材可放在项目的 `edit/generated/` 下。导出检查记录位于 `edit/checks/`，成片、审片快照、字幕和质检沿用版本流程。验收由用户决定。
 
+### 剪辑台素材登记
+
+在「素材 → 导入」选择文件。多选时整批共用来源、用途和许可，授权不同请分批。`edit.upload` 保留 `projectId` 和 `path`，可附 `source`、`purpose`、`license`。来源和用途各限 500 字。许可默认 `unknown`，可先做草案。仅在已有有效凭证且填写来源、用途后选择 `commercial-ok`。`restricted` 另需与项目及用途匹配的 `commercialApproval`，上传不生成批准记录。`reference-only` 和 `forbidden` 不能用于送审或交付。
+
+原件写入 `edit/imports/`，项目登记表 `assets/assets.json` 保存文件摘要、原名及登记信息。素材卡和 `edit.assets` 显示待核对项。单文件重新导入时可勾选「仅补齐」补录相同内容的待确认登记，保留时间线引用。不能覆盖已填信息或已确定的许可。相同内容与登记复用原件，不同内容分别保存。旧版未登记导入项只提示缺项，不自动补写。商用组装和正式商用交付重新核对导入原件 SHA-256。
+
+
 ## 已支持的工程范围
 
 旧项目首次打开时按当时分镜和成片建立工程。之后使用 `edit.apply` 更新片段。当旧制作流程生成新版且工程仍引用旧导出时，点「来源有新版」可保留旧来源或更新同一来源的视频和音频片段。锁定片段不允许替换。多来源和独立动画需逐段核对。换源后请核对入点、可用时长和音画同步。具备 `AVS independent canvas v1` 和 `seekTo` 的独立 HTML 动画使用沙箱画布，文字字段位于 `params`。现有 Remotion 模板可在重排前通过「分离场景和字幕」或 `edit.separate` 生成无字幕画面并单列 `TIMING.captions`。这需要完整的模板源码和本地资源。复杂动效仍需修改源组件后重新生成。其他视频包括 Blender 成片可以切分、移动、重新配音或叠加，已烧录字幕和混合音轨无法自动拆开。透明视频的实时播放取决于浏览器解码能力。素材和源文件独立存放，历史恢复只还原引用及参数，保留旧版素材才能回看原效果。

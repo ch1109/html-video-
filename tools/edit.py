@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import hashlib
+import os
 import json
 import math
 import re
@@ -15,6 +17,7 @@ from pathlib import Path
 from tools import edit_media as media
 from tools import project_meta
 from tools._atomic import write_json as write
+from tools._fingerprint import file_sha256
 from tools import workbench_api as api
 from tools.workbench_feedback import project_lock
 
@@ -698,7 +701,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
         raise Error("EDIT_INVALID", f"剪辑参数或文件无效 {exc}") from exc
 
 
-def upload(root, pid, name, data):
+def upload(root, pid, name, data, *, source="", purpose="", license="unknown", supplement=False):
     p = api.safe_resolve(root, f"projects/{api.validate_ident(pid)}")
     name = Path(name).name
     require(
@@ -710,16 +713,53 @@ def upload(root, pid, name, data):
     )
     with project_lock(p):
         writable(p)
-        dest = api.safe_resolve(p, "edit/imports/" + uuid.uuid4().hex[:8] + "-" + name)
+        require(all(isinstance(v, str) and len(v) <= 500 for v in (source, purpose)),
+                f"{name} 的来源和用途各限 500 字")
+        require(license in media.UPLOAD_LICENSES, f"{name} 的授权类型无效")
+        fields = dict(source=source.strip(), purpose=purpose.strip(), license=license)
+        if license == "commercial-ok":
+            require(fields["source"] and fields["purpose"], f"{name} 标为可商用前，请填写来源和用途")
+        registry = api.safe_resolve(p, "assets/assets.json")
+        try:
+            doc = read(registry) if registry.exists() else {"assets": []}
+        except (OSError, ValueError) as exc:
+            raise Error("EDIT_MEDIA", f"{name} 未导入，素材登记表无法读取") from exc
+        require(isinstance(doc, dict) and isinstance(doc.get("assets"), list)
+                and all(isinstance(x, dict) for x in doc["assets"]), f"{name} 未导入，素材登记表格式无效")
+        digest = hashlib.sha256(data).hexdigest()
+        cfg = project_meta.load_cfg(p)
+        for row in doc["assets"]:
+            if row.get("provider") != "edit-upload" or row.get("sha256") != digest:
+                continue
+            require(isinstance(row.get("path"), str) and row["path"].startswith("edit/imports/"),
+                    f"{name} 的原登记路径无效")
+            old = api.safe_resolve(p, row["path"])
+            require(old.is_file() and file_sha256(old) == digest, f"{old.name} 已丢失或改变，请先恢复原件")
+            if supplement is True and row.get("license") == "unknown":
+                require(all(not row.get(k) or row[k] == fields[k] for k in ("source", "purpose")),
+                        f"{old.name} 已有来源或用途与本次不同，未覆盖")
+                row.update(fields)
+                write(registry, doc)
+            require(all(row.get(k) == v for k, v in fields.items()),
+                    f"{name} 与 {old.name} 内容相同但登记不同，未覆盖原授权")
+            return media.import_item(p, old, row, cfg)
+        require(not supplement, f"{name} 没有匹配的待确认文件，请核对原件")
+        uid = uuid.uuid4().hex
+        dest = api.safe_resolve(p, "edit/imports/" + uid[:8] + "-" + name)
+        row = dict(id="AST-" + uid, path=dest.relative_to(p).as_posix(), type=media.kind(name),
+                   provider="edit-upload", originalName=name, sha256=digest, **fields)
+        doc["assets"].append(row)
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as f:
-            f.write(data)
-        return dict(
-            src=media.reference(p, dest),
-            kind=media.kind(name),
-            name=dest.name,
-            group="导入",
-        )
+            try:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+                write(registry, doc)
+            except Exception:
+                dest.unlink(missing_ok=True)
+                raise
+        return media.import_item(p, dest, row, cfg)
 
 
 def build_ui():

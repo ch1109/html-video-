@@ -324,10 +324,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 length = int(self.headers.get("Content-Length") or 0)
                 if not 0 < length <= api.MAX_UPLOAD_BYTES + 1048576:
                     raise api.WorkbenchError("UPLOAD_SIZE", "文件为空或超出上传限制", 413)
-                _, files = parse_multipart_form(self.headers.get("Content-Type", ""), self.rfile.read(length))
+                fields, files = parse_multipart_form(self.headers.get("Content-Type", ""), self.rfile.read(length))
                 if "file" not in files:
                     raise api.WorkbenchError("FILE_MISSING", "请选择文件")
-                data = edit.upload(self.root, pid, *files["file"])
+                data = edit.upload(self.root, pid, *files["file"], supplement=fields.get("supplement") == "on",
+                                   **{k: fields[k] for k in ("source", "purpose", "license") if k in fields})
             else:
                 data = edit.dispatch(self.root, pid, action, self._read_json_body(), human=True, jobs=self.jobs)
             self._send_json(200, data)

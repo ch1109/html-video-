@@ -786,7 +786,8 @@ def _edit_ops():
                 f = _import_source(ctx, args["path"])
                 if f.stat().st_size > api.MAX_UPLOAD_BYTES:
                     raise OpError("UPLOAD_SIZE", "超出上传限制")
-                return edit.upload(ctx.root, pid, f.name, f.read_bytes())
+                return edit.upload(ctx.root, pid, f.name, f.read_bytes(),
+                                   **{k: args[k] for k in ("source", "purpose", "license") if k in args})
             jobs = ctx.jobs() if action in ("render", "preview", "separate") else None
             result = edit.dispatch(ctx.root, pid, action, args, jobs=jobs)
             return _tag_job(ctx, result) if jobs else result
@@ -799,7 +800,8 @@ def _edit_ops():
         ("publish", "新增可复用的共享剪辑效果组合", {"name":S_STR,"patch":_obj({},(),True)}, ("name","patch")),
         ("assets", "列出项目和共享素材", {}, ()),
         ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy"]}}, ("src", "mode")),
-        ("upload", "将投放区或项目文件导入剪辑台", {"path": S_STR}, ("path",)),
+        ("upload", "导入剪辑素材，登记来源、用途和许可。默认待确认，不代填批准记录",
+         {"path": S_STR, "source": S_STR, "purpose": S_STR, "license": {"enum": list(edit.media.UPLOAD_LICENSES)}}, ("path",)),
         ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","track","rangeGain"]}},("op",),True)}}, ("revision", "operations")),
         ("history", "查看剪辑修订和受影响区间", {}, ()),
         ("restore", "将历史剪辑恢复为新修订", {**rev, "target": S_INT}, ("revision", "target")),

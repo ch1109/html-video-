@@ -81,3 +81,31 @@ def test_explicit_noncommercial_keeps_restricted_assembly(tmp_path):
     assert result.final_status() != 'blocked'
     inventory, _ = edit_render.check_assets(p, cfg, [path])
     assert not inventory[0]['commercialEligible']
+
+
+@pytest.mark.parametrize('case', ['ok', 'changed', 'unknown', 'missing-source'])
+def test_formal_bundle_rechecks_import(tmp_path, case):
+    from tools import edit
+    root, p = _seed_project(tmp_path, status='awaiting_review')
+    args = {} if case == 'unknown' else dict(source='owner', purpose='demo', license='commercial-ok')
+    item = edit.upload(root, p.name, 'cover.png', b'bytes', **args)
+    _set_scene_params(p, dict(mediaSrc=item['src']))
+    if case == 'changed':
+        (root / item['src']).write_bytes(b'other')
+    if case == 'missing-source':
+        reg = edit.read(p / 'assets/assets.json')
+        reg['assets'][0]['source'] = ' '
+        edit.write(p / 'assets/assets.json', reg)
+    cfg = edit.read(p / 'project.json')
+    cfg.update(status='approved', approval={'approvedBy': 'fixture', 'version': 'v001'})
+    edit.write(p / 'project.json', cfg)
+    result = deliver.build_delivery_bundle(p, root=root)
+    if case == 'ok':
+        assert result.final_status() == 'pass', result.issues
+        inv = edit.read(p / 'deliverables/v001/03-storyboard-assets/assets-license-inventory.json')['assets']
+        assert inv[0]['sha256'] == item['sha256'] and inv[0]['purpose'] == 'demo'
+    else:
+        assert result.final_status() == 'blocked'
+        violation = result.metrics['violations'][0]
+        assert violation['ref'] == item['src']
+        assert ('文件已改变' if case == 'changed' else '来源') in violation['reason']

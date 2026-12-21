@@ -328,3 +328,91 @@ def test_local_gain_validation_and_lock(project):
     with pytest.raises(edit.Error) as exc:
         change(p, 2, gain(30, 40))
     assert exc.value.code == 'EDIT_LOCKED'
+
+
+def test_upload_default_is_draft_only(project):
+    p = project
+    item = edit.upload(p.parent.parent, p.name, '封面.png', b'cover')
+    assert item['license'] == 'unknown'
+    assert item['missingFields'] == ['来源', '用途', '授权']
+    assert item in request(p, 'assets')['assets']
+    inventory, violations = edit_render.check_assets(p, edit.read(p / 'project.json'), [item['src']])
+    assert not violations and not inventory[0]['commercialEligible']
+    assert inventory[0]['missingFields'] == item['missingFields']
+
+
+def test_upload_preserves_registry_and_deduplicates(project):
+    p = project
+    registry = p / 'assets/assets.json'
+    legacy = dict(id='first', path='assets/keep.png', license='restricted')
+    edit.write(registry, dict(assets=[legacy], version=42))
+    args = (p.parent.parent, p.name, '同名.png', b'content')
+    with ThreadPoolExecutor(3) as pool:
+        results = list(pool.map(lambda _: edit.upload(*args), range(3)))
+    assert len({item['src'] for item in results}) == 1
+    with pytest.raises(edit.Error, match='登记不同'):
+        edit.upload(*args, source='new')
+    edit.upload(*args[:-1], b'different')
+    doc = edit.read(registry)
+    assert doc['assets'][0] == legacy and doc['version'] == 42
+    assert len(doc['assets']) == 3 and len(list((p / 'edit/imports').iterdir())) == 2
+
+
+def test_upload_supplement_is_explicit_and_only_fills_gaps(project):
+    args = (project.parent.parent, project.name, 'a.jpg', b'abc')
+    item = edit.upload(*args, source='作者')
+    with pytest.raises(edit.Error, match='未覆盖'):
+        edit.upload(*args, source='不同', supplement=True)
+    with pytest.raises(edit.Error, match='没有匹配'):
+        edit.upload(*args[:-1], b'other', supplement=True)
+    updated = edit.upload(*args, source='作者', purpose='展示', license='commercial-ok', supplement=True)
+    assert updated['src'] == item['src'] and updated['missingFields'] == []
+    with pytest.raises(edit.Error, match='登记不同'):
+        edit.upload(*args, supplement=True)
+
+
+def test_upload_registration_failure_leaves_no_media(project, monkeypatch):
+    p = project
+    reg = p / 'assets/assets.json'
+    edit.write(reg, {'assets': []})
+    before = reg.read_bytes()
+    def fail(*args):
+        raise OSError('full')
+    monkeypatch.setattr(edit, 'write', fail)
+    with pytest.raises(OSError):
+        edit.upload(p.parent.parent, p.name, 'a.jpg', b'a')
+    assert reg.read_bytes() == before and not list((p / 'edit/imports').iterdir())
+    reg.write_text('{')
+    with pytest.raises(edit.Error, match='无法读取'):
+        edit.upload(p.parent.parent, p.name, 'a.jpg', b'a')
+    assert reg.read_text() == '{'
+
+
+@pytest.mark.parametrize('fields', [dict(license='commercial-ok', source='  ', purpose='demo'),
+                                    dict(license='commercial-ok', source='me'), dict(license='invalid')])
+def test_upload_rejects_invalid_fields(project, fields):
+    with pytest.raises(edit.Error, match='a.jpg'):
+        edit.upload(project.parent.parent, project.name, 'a.jpg', b'a', **fields)
+
+
+def test_upload_cli_roundtrip(project):
+    root = project.parent.parent
+    (root / 'inbox').mkdir(exist_ok=True)
+    (root / 'inbox/a.jpg').write_bytes(b'jpg')
+    ctx = ops_registry.Ctx(root=root, scope_project=project.name)
+    args = dict(projectId=project.name, path='inbox/a.jpg', source='作者', purpose='展示', license='restricted')
+    item = ops_registry.call('edit.upload', args, ctx)['result']
+    assert item['missingFields'] == ['匹配项目和用途的受限许可']
+    assert item in request(project, 'assets')['assets']
+    assert 'commercialApproval' not in edit.read(project / 'assets/assets.json')['assets'][-1]
+
+
+def test_legacy_import_visible_without_writing_registry(project):
+    legacy = project / 'edit/imports/old.jpg'
+    legacy.parent.mkdir(parents=True, exist_ok=True)
+    legacy.write_bytes(b'old')
+    registry = project / 'assets/assets.json'
+    before = registry.read_bytes() if registry.exists() else None
+    item = next(a for a in request(project, 'assets')['assets'] if a['name'] == 'old.jpg')
+    assert item['missingFields'] == ['来源', '用途', '文件摘要', '授权']
+    assert (registry.read_bytes() if registry.exists() else None) == before

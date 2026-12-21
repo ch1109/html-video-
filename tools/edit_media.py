@@ -12,7 +12,7 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from tools import _media, project_timeline
+from tools import _media, asset_licenses, project_meta, project_timeline
 from tools import workbench_api as api
 
 TYPES = {
@@ -74,8 +74,20 @@ def meta(f):
     return metadata(f, st.st_mtime_ns, st.st_size)
 
 
+UPLOAD_LICENSES = ("unknown", "commercial-ok", "restricted", "reference-only", "forbidden")
+
+
+def import_item(p, path, row, cfg):
+    return dict(src=reference(p, path), kind=kind(path), name=path.name, group="导入",
+                assetId=row.get("id"), source=row.get("source", ""), purpose=row.get("purpose", ""),
+                license=row.get("license", "unknown"), sha256=row.get("sha256", ""),
+                missingFields=asset_licenses.import_gaps(row, cfg))
+
+
 def catalog(p):
     out = []
+    cfg = project_meta.load_cfg(p)
+    index = asset_licenses.collect_index(p.parent.parent, p)
     for folder in [
         "assets",
         "inputs",
@@ -109,7 +121,10 @@ def catalog(p):
                 if "generated" in f.parts or "storyboard" in f.parts
                 else "项目"
             )
-            out.append(dict(src=ref, kind=kind(f), name=f.name, group=group))
+            if group == "导入":
+                out.append(import_item(p, f, index.get(ref, {}), cfg))
+            else:
+                out.append(dict(src=ref, kind=kind(f), name=f.name, group=group))
     return sorted(
         out,
         key=lambda a: (

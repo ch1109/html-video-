@@ -116,6 +116,34 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   ]) {
     await page.setViewport({ width, height });
     await open(cases.template);
+    const filename = `登记-${width}.svg`;
+    const assetFile = path.join(root, filename);
+    await fs.writeFile(assetFile, `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="24"/>`);
+    const picker = await page.waitForSelector('.library input[type="file"]', { visible: false });
+    await picker.uploadFile(assetFile);
+    await page.waitForSelector('.importDialog[open]');
+    assert.equal(await page.$eval('.importDialog select', (el) => el.value), 'unknown');
+    await page.click('.importDialog button[type="button"]');
+    await page.waitForSelector('.importDialog', { hidden: true });
+    await picker.uploadFile(assetFile);
+    await button('确认导入');
+    await page.waitForFunction((f) => Array.from(document.querySelectorAll('.asset')).some(
+      (el) => el.title.endsWith(f) && el.innerText.includes('核对来源')), {}, filename);
+    await picker.uploadFile(assetFile);
+    await page.type('.importDialog [name=source]', 'fixture');
+    await page.type('.importDialog [name=purpose]', 'demo');
+    await page.select('.importDialog select', 'commercial-ok');
+    await page.click('.importDialog [name=supplement]');
+    await button('确认导入');
+    await page.waitForFunction((f) => Array.from(document.querySelectorAll('.asset')).some(
+      (el) => el.title.endsWith(f) && el.innerText.includes('已确认可商用')), {}, filename);
+    const registry = await read(`projects/${cases.template}/assets/assets.json`);
+    const entries = registry.assets.filter((a) => a.originalName === filename);
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0].source, 'fixture');
+    assert.equal(entries[0].purpose, 'demo');
+    assert.match(entries[0].sha256, /^[a-f0-9]{64}$/);
+    console.log('upload', width, 'ok');
     const p = cases.portrait;
     await page.evaluate(
       (id) =>

@@ -38,6 +38,61 @@ import {
   remember,
 } from "./api";
 import { Art } from "./timeline";
+const licenses: Record<string, string> = {
+  unknown: "待确认", "commercial-ok": "已确认可商用", restricted: "限项目和用途",
+  "reference-only": "仅供参考", forbidden: "禁止使用", unverified: "未通过核验",
+};
+
+function ImportDialog({ files, close, done }: {
+  files: File[]; close: () => void; done: (message: string) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [license, setLicense] = useState("unknown");
+  useEffect(() => { dialog.current?.showModal(); }, []);
+  return (
+    <dialog className="importDialog" ref={dialog} aria-label="登记素材" onCancel={(e) => {
+      if (busy) e.preventDefault(); else close();
+    }} onKeyDown={(e) => e.stopPropagation()}>
+      <form onSubmit={async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        const body = new FormData(e.currentTarget);
+        setBusy(true);
+        const failed: string[] = [];
+        const pending: string[] = [];
+        for (const f of files) {
+          body.set("file", f);
+          try {
+            const item: Asset = await api("upload", body);
+            if (item.missingFields?.length) pending.push(`${f.name} · 请核对${item.missingFields.join("、")}`);
+          } catch (err) { failed.push(`${f.name} · ${String(err)}`); }
+        }
+        done([...failed, ...pending].join("；") || `已登记 ${files.length} 个文件`);
+      }}>
+        <strong>登记素材 · {files.length} 个文件</strong>
+        <div className="importNames">{files.map((f) => f.name).join("、")}</div>
+        {files.length > 1 && <small>以下登记适用于本批全部文件。授权不同请分批导入。</small>}
+        <label>来源<input name="source" maxLength={500} placeholder="作者、素材库或来源说明" required={license === "commercial-ok"} /></label>
+        <label>用途<input name="purpose" maxLength={500} placeholder="本项目中的实际用途" required={license === "commercial-ok"} /></label>
+        <label>授权<select name="license" value={license} onChange={(e) => setLicense(e.target.value)}>
+          {Object.entries(licenses).filter(([key]) => key !== "unverified").map(([key, label]) =>
+            <option key={key} value={key}>{label}</option>)}
+        </select></label>
+        <small>{license === "restricted" ? "还需核对与项目和用途匹配的批准记录。" :
+          license === "commercial-ok" ? "请确认已有有效商用许可，并填写来源和用途。" :
+          license === "unknown" ? "可先做草案。正式商用交付前需补齐登记。" : "仅作登记，不能用于送审导出或交付。"}</small>
+        {files.length === 1 && <label className="line" style={{display: "flex"}}>
+          <input type="checkbox" name="supplement" style={{width: "auto", minHeight: 0}} />
+          仅补齐同一文件的待确认登记，已引用的片段同步生效
+        </label>}
+        <div className="line"><button type="button" disabled={busy} onClick={close}>取消</button>
+          <button className="primary" disabled={busy}>{busy ? "正在导入…" : "确认导入"}</button></div>
+      </form>
+    </dialog>
+  );
+}
+
 const tabs = [
   ["素材", FolderOpen],
   ["文字", Type],
@@ -85,6 +140,7 @@ export function Library({
     [q, query] = useState(""),
     [peek, view] = useState<Asset>();
   const upload = useRef<HTMLInputElement>(null);
+  const [files, choose] = useState<File[]>([]);
   const [durations, setDurations] = useState<Record<string, string>>({});
   useEffect(() => {
     if (replacing) {
@@ -164,25 +220,15 @@ export function Library({
                 hidden
                 ref={upload}
                 multiple
-                onChange={async (e) => {
-                  try {
-                    for (const f of Array.from(e.target.files || [])) {
-                      const body = new FormData();
-                      body.append("file", f);
-                      await api("upload", body);
-                    }
-                    setTab("素材");
-                    setGroup("导入");
-                    query("");
-                  } catch (err) {
-                    notify(String(err));
-                  } finally {
-                    refresh();
-                    e.target.value = "";
-                  }
+                onChange={(e) => {
+                  choose(Array.from(e.target.files || []));
+                  e.target.value = "";
                 }}
               />
             </div>
+            {files.length > 0 && <ImportDialog files={files} close={() => choose([])} done={(message) => {
+              choose([]); setTab("素材"); setGroup("导入"); query(""); refresh(); notify(message);
+            }} />}
             {tab === "素材" && (
               <div className="groups">
                 {["项目", "共享", "AI", "导入"].map((g) => (
@@ -264,6 +310,8 @@ export function Library({
                       </button>
                     )}
                   </div>
+                  {a.license && <small className="importStatus">{licenses[a.license] || "待确认"}
+                    {!!a.missingFields?.length && ` · 核对${a.missingFields.join("、")}`}</small>}
                   <div>{a.name}</div>
                 </div>
               ))}
@@ -281,6 +329,10 @@ export function Library({
                 <X />
               </button>
             </div>
+            {peek.license && <div className="importNames">
+              {peek.source || "来源待填"} · {peek.purpose || "用途待填"} · {licenses[peek.license] || "待确认"}
+              {peek.sha256 && <div>SHA-256 · {peek.sha256}</div>}
+            </div>}
             {peek.kind === "audio" ? (
               <audio autoPlay controls src={file(peek.src)} />
             ) : peek.kind === "video" ? (

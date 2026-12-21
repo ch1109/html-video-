@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from tools._fingerprint import file_sha256
+
 BLOCKED_LICENSES = {"unverified", "reference-only", "forbidden"}
 # 分镜里可能指向素材的字段；mediaSrc / mediaAsset / framePrefix 是配方取素材的参数（见 assemble._sync_scene_media_assets）
 ASSET_REF_KEYS = ("assetRef", "assetId", "mediaId", "footageId", "src", "videoSrc", "imageSrc", "audioSrc",
@@ -33,7 +35,7 @@ def collect_index(root: Path, proj_dir: Path) -> dict[str, dict[str, Any]]:
                 conflicts.add(name)
             if name.startswith(("projects/", "media/")):
                 keys.add(str(root / name))
-            elif name.startswith("assets/"):
+            elif name.startswith(("assets/", "edit/imports/")):
                 keys.add(str(proj_dir / name))
         for key in keys:
             aliases.setdefault(key, set()).update(keys)
@@ -81,14 +83,31 @@ def collect_index(root: Path, proj_dir: Path) -> dict[str, dict[str, Any]]:
     return index
 
 
+def import_gaps(meta: dict, cfg: dict) -> list[str]:
+    gaps = [label for key, label in (("source", "来源"), ("purpose", "用途"), ("sha256", "文件摘要"))
+            if not isinstance(meta.get(key), str) or not meta[key].strip()]
+    if meta.get("license") == "restricted":
+        if not permit_matches(meta, cfg) or meta.get("purpose") != cfg.get("purpose"):
+            gaps.append("匹配项目和用途的受限许可")
+    elif meta.get("license") != "commercial-ok":
+        gaps.append("授权")
+    return gaps
+
+
 def eligible(meta: dict, cfg: dict) -> bool:
     if cfg.get("commercialBlocked") is True or str(cfg.get("license")).strip().lower() in BLOCKED_LICENSES:
+        return False
+    if meta.get("provider") == "edit-upload" and import_gaps(meta, cfg):
         return False
     lic = str(meta.get("license")).strip().lower()
     if lic == "commercial-ok":
         return True
+    return lic == "restricted" and permit_matches(meta, cfg)
+
+
+def permit_matches(meta, cfg):
     permit = meta.get("commercialApproval")
-    if lic != "restricted" or not isinstance(permit, dict):
+    if not isinstance(permit, dict):
         return False
     return (all(isinstance(permit.get(k), str) and permit[k].strip()
                 for k in ("approvedBy", "projectId", "purpose"))
@@ -99,12 +118,26 @@ def scan_assets(
     storyboard: Any,
     proj_cfg: dict[str, Any],
     license_index: dict[str, dict[str, Any]],
-    *, strict: bool = False,
+    *, strict: bool = False, project: Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """抽取分镜与工程内素材引用并检查商业授权。返回 (inventory, violations)。"""
     inventory: list[dict[str, Any]] = []
     violations: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
+    digests = {}
+
+    def matches_upload(meta):
+        if project is None:
+            return False
+        try:
+            path = (project / meta["path"]).resolve()
+            if not path.is_relative_to(project.resolve() / "edit/imports"):
+                return False
+            if path not in digests:
+                digests[path] = file_sha256(path)
+            return digests[path] == meta.get("sha256")
+        except (OSError, KeyError, TypeError, ValueError):
+            return False
 
     def _inspect_ref(ref_val: str, where: str, inline_license: str | None = None) -> None:
         ref_str = str(ref_val or "").strip()
@@ -133,6 +166,13 @@ def scan_assets(
         entry["commercialEligible"] = (not ref_str.startswith("references/")
                                        and lic == str(meta.get("license") or "").strip().lower()
                                        and eligible(meta, proj_cfg))
+        if meta.get("provider") == "edit-upload":
+            gaps = import_gaps(meta, proj_cfg)
+            entry.update(source=meta.get("source", ""), purpose=meta.get("purpose", ""),
+                         sha256=meta.get("sha256", ""), missingFields=gaps)
+            if strict and meta.get("sha256") and not matches_upload(meta):
+                gaps.append("文件已改变或丢失，请核对原件")
+                entry["commercialEligible"] = False
         if lic == "restricted":
             entry["confirmed"] = entry["commercialEligible"]
         inventory.append(entry)
@@ -152,7 +192,8 @@ def scan_assets(
                 "reason": "references/ 参考拆解目录素材严禁直接进入交付成片",
             })
         elif strict and not entry["commercialEligible"]:
-            violations.append(dict(entry, reason="缺少与当前项目用途匹配的商业授权"))
+            reason = "请核对" + "、".join(entry["missingFields"]) if entry.get("missingFields") else "缺少与当前项目用途匹配的商业授权"
+            violations.append(dict(entry, reason=reason))
 
     if proj_cfg.get("commercialBlocked") is True:
         violations.append({

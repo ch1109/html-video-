@@ -503,7 +503,7 @@
     },
     {
       "id": "edit.upload",
-      "summary": "将投放区或项目文件导入剪辑台",
+      "summary": "导入剪辑素材，登记来源、用途和许可。默认待确认，不代填批准记录",
       "level": "project",
       "long": false,
       "params": {
@@ -516,6 +516,21 @@
           },
           "path": {
             "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "license": {
+            "enum": [
+              "unknown",
+              "commercial-ok",
+              "restricted",
+              "reference-only",
+              "forbidden"
+            ]
           }
         },
         "required": [

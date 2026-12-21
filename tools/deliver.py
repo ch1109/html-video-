@@ -260,7 +260,7 @@ def build_delivery_bundle(
         storyboard = {"scenes": [{"sceneId": "edit", "shots": [{"shotId": str(i), "src": r}
                        for i, r in enumerate(sorted(edit.refs(edited)))]}]}
     lic_index = collect_index(proj_dir.parent.parent if proj_dir.parent.name == "projects" else root_p, proj_dir)
-    inventory, violations = scan_assets(storyboard, cfg, lic_index,
+    inventory, violations = scan_assets(storyboard, cfg, lic_index, project=proj_dir,
                                         strict=is_approved and cfg.get("commercial") is not False)
     if violations:
         res.status = "blocked"

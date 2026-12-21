@@ -15,7 +15,9 @@ export type Doc = {
   approved: boolean;
   engine: string;
 };
-export type Asset = { name: string; src: string; kind: string; group: string };
+export type Asset = { name: string; src: string; kind: string; group: string;
+  source?: string; purpose?: string; license?: string; sha256?: string; missingFields?: string[];
+};
 export type Op = {
   op: string;
   gain?: number;

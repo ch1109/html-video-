@@ -104,7 +104,9 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
             elif proj.get("commercial") is not False:
                 meta = index.get(str(a["id"]).strip(), {})
                 if a["path"].startswith("references/") or not asset_licenses.eligible(meta, proj):
-                    out.append(f"GATE_NOT_PASSED:{a['id']} 授权为 {meta.get('license')}，请核对项目和用途")
+                    gaps = asset_licenses.import_gaps(meta, proj) if meta.get("provider") == "edit-upload" else []
+                    reason = "、".join(gaps) or "项目和用途"
+                    out.append(f"GATE_NOT_PASSED:{a['id']} {a['path']} 授权为 {meta.get('license')}，请核对{reason}")
             elif a.get("license") not in ("commercial-ok", "restricted"):
                 out.append(f"GATE_NOT_PASSED:{a['id']} 授权为 {a.get('license')}")
         return out

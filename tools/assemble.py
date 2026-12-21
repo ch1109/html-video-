@@ -165,7 +165,7 @@ def validate_source_mappings(
         cfg = asset_licenses._read_json_safe(proj_p / "project.json") or {}
         base = proj_p.parent.parent if proj_p.parent.name == "projects" else (root or ROOT)
         index = asset_licenses.collect_index(base, proj_p)
-        _, violations = asset_licenses.scan_assets(sb, cfg, index, strict=True)
+        _, violations = asset_licenses.scan_assets(sb, cfg, index, strict=True, project=proj_p)
         for v in violations:
             issues.append({"code": "ASSET_LICENSE_INVALID", "severity": "blocking",
                            "location": v["location"], "message": f"{v['ref']} [{v['license']}] {v['reason']}"})
