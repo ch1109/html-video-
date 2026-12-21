@@ -853,7 +853,7 @@ export function Records({
             disabled={!note.trim() || readonly || saving}
             onClick={async () => {
               if (!(await changeScope({ start: from, end }))) return;
-              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
+              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
               try {
                 await navigator.clipboard.writeText(prompt);
                 notify("已复制，请粘贴给 Codex 或 Claude Code");

@@ -455,6 +455,37 @@
       }
     },
     {
+      "id": "edit.selection",
+      "summary": "读取剪辑选区 [start, end) 的片段、关键帧、锁定和相邻转场，可核对修订号",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "edit.separate",
       "summary": "分离 Remotion 场景和已声明字幕",
       "level": "project",

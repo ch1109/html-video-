@@ -536,3 +536,58 @@ def test_gain_ramp_short_and_disabled(project):
     assert t['clips'][0]['gainRanges'] == [dict(start=10, end=13, gain=0.5)]
     t = change(project, 3, dict(gain(20, 22, 0), rampFrames=3))
     assert t['clips'][0]['gainRanges'][0] == dict(start=10, end=12, gain=0)
+
+
+def test_selection_readonly_context_and_boundaries(project):
+    p = project
+    caption = dict(op='add', clip=dict(id='sub', track='caption', kind='text', text='原字幕',
+                                      start=20, duration=30))
+    change(p, 0, title(), audio_clip(), caption, gain(30, 60),
+           dict(op='split', id='a', frame=45, newId='b'),
+           dict(op='update', id='b', patch=dict(previous='a', transition='left',
+                                                transitionMode='motion', transitionFrames=14)),
+           dict(op='update', id='a', patch=dict(locked=True)),
+           dict(op='track', id='voice', patch=dict(locked=True, muted=True)), human=True)
+    bound = request(p, 'scope', human=True, revision=1, start=10, end=45)['aiScope']
+    def files():
+        return {f.relative_to(p): f.read_bytes() for f in p.rglob('*') if f.is_file()}
+    before = files()
+    ctx = ops_registry.Ctx(root=p.parent.parent, scope_project='P', levels=('read',))
+    result = ops_registry.call('edit.selection', dict(projectId='P', start=10, end=45, revision=1), ctx)['result']
+    assert result['revision'] == 1 and result['aiScope'] == bound
+    clips = edit.index(result['clips'])
+    assert set(clips) == {'a', 'voice', 'sub'}
+    assert clips['sub']['text'] == '原字幕' and clips['sub']['track'] == 'caption'
+    assert clips['sub']['overlap'] == dict(start=20, end=45)
+    assert clips['a']['locked'] and clips['a']['effectiveLocked']
+    assert clips['voice']['effectiveLocked'] and clips['voice']['effectiveMuted']
+    assert clips['voice']['gainRanges'] == [dict(start=20, end=50, gain=0.5)]
+    assert clips['voice']['selectedKeys'] == {'volume': [dict(frame=10, value=1)]}
+    assert clips['a']['selectedKeys'] == {}
+    assert result['transitions'] == [dict(previous='a', id='b', start=45, end=59,
+                                          transition='left', transitionMode='motion',
+                                          overlaps=False, effectiveLocked=True)]
+    incoming = request(p, 'selection', start=45, end=50)
+    assert incoming['transitions'][0]['overlaps'] and incoming['transitions'][0]['effectiveLocked']
+    assert set(edit.index(incoming['clips'])) == {'b', 'sub', 'voice'}
+    assert not request(p, 'selection', start=59, end=60)['transitions'][0]['overlaps']
+    tail = request(p, 'selection', start=50, end=90)
+    assert edit.index(tail['clips'])['b']['selectedKeys'] == {'x': [dict(frame=80, value=160)]}
+    assert 'sub' not in edit.index(tail['clips'])
+    assert files() == before
+
+
+def test_selection_empty_invalid_and_stale(project):
+    p = project
+    empty = request(p, 'selection', start=0, end=1)
+    assert empty['clips'] == [] and empty['transitions'] == []
+    assert not (p / 'edit/timeline.json').exists()
+    change(p, 0, title())
+    for lo, hi in [(-1, 1), (1, 1), (15, 12), (0, 91), (True, 3), (0, 1.5)]:
+        with pytest.raises(edit.Error) as exc:
+            request(p, 'selection', start=lo, end=hi)
+        assert exc.value.code == 'EDIT_INVALID'
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'selection', start=0, end=1, revision=0)
+    assert exc.value.code == 'EDIT_CONFLICT'
+    assert request(p, 'inspect', frame=0)['clips'] == edit.get(p)['clips']

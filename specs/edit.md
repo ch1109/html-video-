@@ -34,11 +34,18 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 .venv/bin/python tools/ops.py call edit.open --json '{"projectId":"PROJECT-X"}'
 .venv/bin/python tools/ops.py call edit.inspect --json '{"projectId":"PROJECT-X","frame":0}'
 .venv/bin/python tools/ops.py call edit.apply --json '{"projectId":"PROJECT-X","revision":0,"note":"添加开场标题","operations":[{"op":"add","clip":{"id":"intro","track":"title","kind":"text","start":0,"duration":90,"text":"开场","keyframes":{"y":[{"frame":0,"value":80},{"frame":15,"value":0}]}}}]}'
+.venv/bin/python tools/ops.py call edit.selection --json '{"projectId":"PROJECT-X","revision":1,"start":10,"end":45}'
 .venv/bin/python tools/ops.py call edit.preview --json '{"projectId":"PROJECT-X","revision":1,"start":0,"end":60}'
 .venv/bin/python tools/ops.py call edit.render --json '{"projectId":"PROJECT-X","revision":1}'
 ```
 
 示例中的编号和修订号按实际返回值填写。`edit.get` 可带 `since` 或 `target`。`edit.apply` 中每批 `operations` 是一次撤销单位。遇到 `EDIT_CONFLICT` 先读最新工程并核对 `details.ids`，不能自动覆盖。遇到 `EDIT_LOCKED` 保留锁定内容。`edit.history` 查询历史，`edit.undo` 和 `edit.redo` 需要当前 `revision`，`edit.restore` 另带目标 `target`。`edit.clone` 接受 `newProjectId`。MCP 长任务用 `job.get` 查询，CLI 等待完成。
+
+`edit.selection` 只读查询时间线整数帧 `[start, end)`。可传 `revision`，修订不符返回 `EDIT_CONFLICT`。返回工程修订、帧率、总帧数、全部轨道和当前 `aiScope`。查询不会绑定或扩大授权范围。
+
+- `clips` 返回与选区相交的完整片段，包括字幕文字和音轨参数。`overlap` 标出实际交集。`keyframes` 和 `gainRanges` 保留片段局部坐标，`selectedKeys` 只列片段内且落在选区的关键帧，使用时间线绝对帧。
+- `effectiveLocked` 合并片段锁与轨道锁。`effectiveMuted` 反映轨道隐藏、轨道静音或片段静音开关，不检测声音信号。
+- `transitions` 列出关联片段的入场和出场转场。`previous` 和 `id` 分别指向前后片段。任一端锁定即标记锁定。`overlaps` 区分选区内转场和仅相邻的转场。
 
 | 操作 | 参数 |
 | --- | --- |

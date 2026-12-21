@@ -192,6 +192,18 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     await button("复制修改指令");
     console.log("copy");
     await page.waitForFunction(() => window.copied?.includes("[361, 418)"));
+    const query = { projectId: p, revision: t.revision, start: 361, end: 418 };
+    const copied = await page.evaluate(() => window.copied);
+    assert.ok(copied.includes(`edit.selection ${JSON.stringify(query)}`));
+    const response = await fetch(`${url}/api/projects/${p}/edit/selection`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(query),
+    });
+    assert.equal(response.status, 200);
+    const context = await response.json();
+    assert.equal(context.revision, t.revision);
+    assert.deepEqual(context.aiScope.scope, { start: 361, end: 418 });
     assert.deepEqual(api(p, "get", {}).aiScope.scope, { start: 361, end: 418 });
     await page.waitForSelector('.handoff[data-state="active"]');
     await button("当前帧");

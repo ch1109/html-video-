@@ -489,6 +489,57 @@ def active_scope(p):
     return read(path) if path.is_file() else None
 
 
+def selection(p, t, args):
+    """Describe a half-open timeline interval without changing the AI handoff."""
+    rev = t["revision"]
+    if "revision" in args and integer(args["revision"]) != rev:
+        raise Error("EDIT_CONFLICT", "工程已更新，请重新读取选区", 409, dict(revision=rev))
+    lo = integer(args["start"], 0, t["duration"] - 1)
+    hi = integer(args["end"], lo + 1, t["duration"])
+    tracks = index(t["tracks"])
+    items = index(t["clips"])
+
+    def locked(clip):
+        return bool(clip.get("locked") or tracks[clip["track"]].get("locked"))
+
+    clips = []
+    for clip in t["clips"]:
+        start = clip["start"]
+        first, last = max(lo, start), min(hi, start + clip["duration"])
+        if first >= last:
+            continue
+        track = tracks[clip["track"]]
+        # Original curves retain off-clip anchors. Only visible points get
+        # timeline coordinates in selectedKeys, including after a split.
+        keys = {}
+        for name, points in clip.get("keyframes", {}).items():
+            visible = [dict(pt, frame=start + pt["frame"]) for pt in points
+                       if first <= start + pt["frame"] < last]
+            if visible:
+                keys[name] = visible
+        clips.append(dict(clip, overlap=dict(start=first, end=last), selectedKeys=keys,
+                          effectiveLocked=locked(clip),
+                          effectiveMuted=bool(track.get("hidden") or track.get("muted") or clip.get("muted"))))
+
+    # Editing an outgoing clip also affects the incoming transition, even
+    # when that transition starts exactly at the selection's exclusive end.
+    selected = {c["id"] for c in clips}
+    transitions = []
+    for c in t["clips"]:
+        prev = c.get("previous")
+        if not prev or not c.get("transitionFrames") or c.get("transition", "none") == "none":
+            continue
+        if c["id"] not in selected and prev not in selected:
+            continue
+        end = c["start"] + c["transitionFrames"]
+        transitions.append(dict(previous=prev, id=c["id"], start=c["start"], end=end,
+                                transition=c["transition"], transitionMode=c.get("transitionMode", "hold"),
+                                overlaps=c["start"] < hi and end > lo,
+                                effectiveLocked=locked(c) or locked(items[prev])))
+    return dict(revision=rev, fps=t["fps"], duration=t["duration"], start=lo, end=hi,
+                aiScope=active_scope(p), tracks=t["tracks"], clips=clips, transitions=transitions)
+
+
 def source_change(p, t, cfg):
     # Only replace references that can be mapped without flattening manual layers.
     latest = (cfg.get("exports") or [{}])[-1]
@@ -678,6 +729,8 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 return {"aiScope": bound}
             if action == "history":
                 return {"revision": t["revision"], "history": t["history"]}
+            if action == "selection":
+                return selection(p, t, a)
             if action == "inspect":
                 frame = integer(a["frame"], 0, t["duration"] - 1)
                 return dict(

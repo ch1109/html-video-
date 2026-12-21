@@ -795,6 +795,8 @@ def _edit_ops():
     for action, label, params, required in [
         ("get", "读取剪辑工程，可按修订号查询", {"since": S_INT, "target": S_INT}, ()),
         ("open", "建立共享剪辑工程", {}, ()),
+        ("selection", "读取剪辑选区 [start, end) 的片段、关键帧、锁定和相邻转场，可核对修订号",
+         {**rev, "start": S_INT, "end": S_INT}, ("start", "end")),
         ("inspect", "检查指定帧的图层", {"frame": S_INT}, ("frame",)),
         ("effects", "查看内置效果和共享预设", {}, ()),
         ("publish", "新增可复用的共享剪辑效果组合", {"name":S_STR,"patch":_obj({},(),True)}, ("name","patch")),
@@ -813,7 +815,7 @@ def _edit_ops():
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
-                 "read" if action in ("get", "inspect", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 "read" if action in ("get", "inspect", "selection", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
                  long=action in ("preview", "render", "separate"), rest=rest)
 
 
