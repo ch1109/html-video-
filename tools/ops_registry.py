@@ -802,6 +802,10 @@ def _edit_ops():
         ("effects", "查看内置效果和共享预设", {}, ()),
         ("publish", "新增可复用的共享剪辑效果组合", {"name":S_STR,"patch":_obj({},(),True)}, ("name","patch")),
         ("assets", "列出项目和共享素材", {}, ()),
+        ("storage", "统计原件、代理与剪辑缓存占用", {}, ()),
+        ("relinkcheck", "按登记摘要查找 inputs 内可恢复的缺失素材", rev, ("revision",)),
+        ("relink", "按预检结果批量补回缺失导入件，保留原授权", {**rev, "items": {"type": "array", "minItems": 1,
+            "items": _obj({k: S_STR for k in ("src", "candidate", "sha256", "status")}, ("src", "candidate", "sha256", "status"))}}, ("revision", "items")),
         ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy"]}}, ("src", "mode")),
         ("upload", "导入剪辑素材，登记来源、用途和许可。默认待确认，不代填批准记录",
          {"path": S_STR, "source": S_STR, "purpose": S_STR, "license": {"enum": list(edit.media.UPLOAD_LICENSES)}}, ("path",)),
@@ -818,7 +822,7 @@ def _edit_ops():
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
-                 "read" if action in ("get", "inspect", "selection", "plan", "diff", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 "read" if action in ("get", "inspect", "selection", "plan", "diff", "assets", "storage", "relinkcheck", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
                  long=action in ("preview", "render", "separate"), rest=rest)
 
 

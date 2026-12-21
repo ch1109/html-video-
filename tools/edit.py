@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from tools import edit_media as media
-from tools import project_meta
+from tools import project_meta, edit_recovery
 from tools._atomic import write_json as write
 from tools._fingerprint import file_sha256
 from tools import workbench_api as api
@@ -993,6 +993,22 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
         with project_lock(p):
             t = get(p, init=action == "open")
             cfg = project_meta.load_cfg(p)
+            if action in ('storage', 'relinkcheck', 'relink'):
+                try:
+                    if action == 'storage':
+                        return edit_recovery.storage(p, refs(t))
+                    require(integer(a['revision']) == t['revision'], '修订已变化，请刷新')
+                    plan = edit_recovery.plan(p, missing(p, t))
+                    if action == 'relinkcheck':
+                        return plan
+                    writable(p)
+                    if not human and active_scope(p):
+                        raise Error('EDIT_OUT_OF_SCOPE', '当前交接范围不允许恢复项目文件', 409)
+                    require(plan['ready'] and a['items'] == plan['items'], '素材或摘要已变化，请重新核对')
+                    edit_recovery.restore(p, plan['items'])
+                    return {'restored': len(plan['items'])}
+                except OSError as exc:
+                    raise Error('EDIT_MEDIA', f'素材读取或恢复失败，请检查文件和空间 {exc}') from exc
             if action == "scope" and human:
                 writable(p)
                 require(a["revision"] == t["revision"], "修订已变化，请刷新")

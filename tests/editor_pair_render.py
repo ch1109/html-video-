@@ -1,6 +1,7 @@
 """Compare a moved video with the same video moved after sound separation."""
 from pathlib import Path
 import subprocess
+import shutil
 import tempfile
 from tools import edit, edit_render, workbench_api
 
@@ -37,6 +38,22 @@ def main():
         assert before[0]==after[0], 'video mismatch'
         assert before[1]==after[1], 'PCM mismatch'
         print('60 frames and',len(after[1])//2,'mono samples matched after detach, realign and linked move')
+
+        # Only this synthetic project is eligible for the destructive cache test.
+        for mode in ('proxy', 'strip', 'wave'):
+            edit.media.prepare(p, clip['src'], mode)
+        stats = edit.dispatch(root,'AV','storage',{})
+        assert stats['proxies']['files']==1 and stats['cache']['files']==2, stats
+        assert stats['originals']['bytes']==src.stat().st_size, stats
+        original = edit.file_sha256(src)
+        shutil.rmtree(p/'edit/cache')
+        cleared = edit.dispatch(root,'AV','storage',{})
+        assert not cleared['proxies']['bytes'] and not cleared['cache']['bytes']
+        edit_render.run(p,'render',edit.get(p)['revision'],0,60)
+        output, = (p/'exports').glob('*.mp4')
+        frames = subprocess.check_output(['ffmpeg','-v','error','-i',str(output),'-map','0:v','-f','framemd5','-'])
+        assert frames == after[0] and edit.file_sha256(src)==original
+        print('Cache removed, original unchanged, 60 exported frames matched', stats)
 
 
 if __name__=='__main__':

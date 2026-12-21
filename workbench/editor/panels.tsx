@@ -110,6 +110,42 @@ export const animations = {
   pulse: "呼吸",
   wipe: "横向揭示",
 };
+function Recovery({revision, close, done}: {revision: number; close: () => void; done: () => void}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [summary, setSummary] = useState("正在统计文件…");
+  const [plan, setPlan] = useState<{ready: boolean; items: {src: string; candidate?: string; status: string}[]}>();
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    dialog.current?.showModal();
+    api("storage").then(stats => setSummary(["原件", "代理", "缓存"].map((label, i) => {
+      const row = stats[["originals", "proxies", "cache"][i]];
+      return `${label} ${row.files} 个 · ${(row.bytes / 1048576).toFixed(2)} MiB`;
+    }).join("　"))).catch(e => setSummary(e.message));
+  }, []);
+  return <dialog className="importDialog" ref={dialog} aria-label="素材管理" onKeyDown={e => e.stopPropagation()}
+    onCancel={e => { if (busy) e.preventDefault(); else close(); }}>
+    <strong>素材管理</strong>
+    <p>{summary}</p>
+    <small>将丢失的导入原件放进项目的 inputs 文件夹。按内容查找，允许改名。全部匹配后复制回登记位置，保留原授权和时间线。</small>
+    {plan && !plan.items.length && <p>没有缺失素材</p>}
+    {plan?.items.map(item => <p key={item.src} style={{overflowWrap:"anywhere"}}>
+      {item.src} · {item.status}{item.candidate && ` ← ${item.candidate}`}</p>)}
+    <div className="line">
+      <button disabled={busy} onClick={close}>关闭</button>
+      <button disabled={busy} onClick={async () => {
+        setBusy(true); setPlan(undefined);
+        try { setPlan(await api("relinkcheck", {revision})); }
+        catch (e: any) { setSummary(e.message); } finally { setBusy(false); }
+      }}>查找缺失原件</button>
+      {plan?.ready && <button className="tint" disabled={busy} onClick={async () => {
+        setBusy(true);
+        try { await api("relink", {revision, items: plan.items}); done(); }
+        catch (e: any) { setSummary(e.message); setPlan(undefined); } finally { setBusy(false); }
+      }}>确认批量恢复</button>}
+    </div>
+  </dialog>;
+}
+
 export function Library({
   assets,
   t,
@@ -137,6 +173,7 @@ export function Library({
   refresh: () => void;
   notify: (s: string) => void;
 }) {
+  const [manage, setManage] = useState(false);
   const [tab, setTab] = useState("素材"),
     [group, setGroup] = useState("项目"),
     [q, query] = useState(""),
@@ -228,6 +265,9 @@ export function Library({
                 }}
               />
             </div>
+            <button onClick={() => setManage(true)}>素材管理</button>
+            {manage && <Recovery key={t.revision} revision={t.revision} close={() => setManage(false)}
+              done={() => { setManage(false); refresh(); notify("已恢复原件，原授权和时间线未改动"); }} />}
             {files.length > 0 && <ImportDialog files={files} close={() => choose([])} done={(message) => {
               choose([]); setTab("素材"); setGroup("导入"); query(""); refresh(); notify(message);
             }} />}

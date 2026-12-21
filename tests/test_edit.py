@@ -914,3 +914,81 @@ def test_detach_missing_and_silent(project):
         with pytest.raises(edit.Error,match='没有音轨'):
             change(project,1,dict(op='detachAudio',id='v'))
         assert edit.get(project)==original
+
+
+def test_relink_batch_digest_and_rollback(project, monkeypatch):
+    p = project
+    inputs = p / 'inputs'
+    inputs.mkdir(exist_ok=True)
+    paths = []
+    ops = []
+    for i, name in enumerate(('a.png', 'b.png')):
+        item = edit.upload(p.parent.parent, p.name, name, name.encode())
+        paths.append(edit.media.source(p, item['src']))
+        op = title()
+        op['clip'].update(id=name[0], kind='image', start=i*90, src=item['src'])
+        ops.append(op)
+    t = change(p, 0, *ops)
+    registry = (p/'assets/assets.json').read_bytes()
+    paths[0].rename(inputs/'renamed.png')
+    paths[1].rename(inputs/'b.png')
+    plan = request(p, 'relinkcheck', revision=1)
+    assert plan['ready'] and len(plan['items']) == 2
+    (inputs/'b.png').write_bytes(b'wrong')
+    bad = request(p, 'relinkcheck', revision=1)
+    assert not bad['ready'] and any('摘要不符' in r['status'] for r in bad['items'])
+    with pytest.raises(edit.Error):
+        request(p, 'relink', revision=1, items=plan['items'])
+    assert not any(x.exists() for x in paths)
+    (inputs/'b.png').write_bytes(b'b.png')
+    with monkeypatch.context() as m:
+        link = edit.os.link
+        def fail_second(src, dest):
+            if any(x.exists() for x in paths):
+                raise OSError('disk full')
+            link(src, dest)
+        m.setattr(edit.os, 'link', fail_second)
+        with pytest.raises(edit.Error):
+            request(p, 'relink', revision=1, items=plan['items'])
+    assert not any(x.exists() for x in paths)
+    request(p, 'relink', revision=1, items=plan['items'])
+    assert request(p)['missing'] == [] and edit.get(p) == t
+    assert registry == (p/'assets/assets.json').read_bytes()
+    assert [x.read_bytes() for x in paths] == [b'a.png', b'b.png']
+    assert (inputs/'renamed.png').is_file()
+
+
+def test_editor_storage_counts(project):
+    p = project
+    edit.upload(p.parent.parent, p.name, 'a.png', b'abc')
+    for folder in (p/'edit/cache', p.parent.parent/'previews/edit-cache/P'):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder/('a'*24+'.mp4')).write_bytes(b'1234')
+        (folder/('b'*24+'.json')).write_bytes(b'12')
+        (folder/'unrelated.mp4').write_bytes(b'other')
+    assert request(p,'storage') == dict(originals=dict(files=1,bytes=3),
+                                         proxies=dict(files=2,bytes=8),cache=dict(files=2,bytes=4))
+
+
+def test_relink_scope_revision_and_unregistered(project):
+    p = project
+    item = edit.upload(p.parent.parent, p.name, 'a.png', b'a')
+    op = title()
+    op['clip'].update(kind='image', src=item['src'])
+    change(p, 0, op)
+    dest = edit.media.source(p, item['src'])
+    (p/'inputs').mkdir(exist_ok=True)
+    dest.rename(p/'inputs/new.png')
+    plan = request(p, 'relinkcheck', revision=1)
+    assert plan['ready']
+    with pytest.raises(edit.Error, match='修订'):
+        request(p, 'relink', revision=0, items=plan['items'])
+    request(p, 'scope', human=True, revision=1, start=0, end=30)
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'relink', revision=1, items=plan['items'])
+    assert exc.value.code == 'EDIT_OUT_OF_SCOPE' and not dest.exists()
+    (p/'assets/assets.json').unlink()
+    assert not request(p,'relinkcheck',revision=1)['ready']
+    with pytest.raises(edit.Error):
+        request(p,'relink',human=True,revision=1,items=plan['items'])
+    assert not dest.exists()

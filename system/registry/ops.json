@@ -513,6 +513,83 @@
       }
     },
     {
+      "id": "edit.relink",
+      "summary": "按预检结果批量补回缺失导入件，保留原授权",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "candidate": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "src",
+                "candidate",
+                "sha256",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "revision",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.relinkcheck",
+      "summary": "按登记摘要查找 inputs 内可恢复的缺失素材",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "edit.render",
       "summary": "从当前剪辑修订生成待审新版本",
       "level": "project",
@@ -615,6 +692,26 @@
         "required": [
           "projectId",
           "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.storage",
+      "summary": "统计原件、代理与剪辑缓存占用",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
         ],
         "additionalProperties": false
       }

@@ -132,11 +132,34 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyCompare = process.argv.includes("--compare-only");
   const onlyVisual = process.argv.includes("--visual-only");
   const onlyPair = process.argv.includes("--pair-only");
-  const focused = onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const onlyRecovery = process.argv.includes("--recovery-only");
+  const focused = onlyRecovery || onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
+  if (onlyRecovery || sizes.length) {
+    await page.setViewport({width:1280,height:720});
+    const id = "EDIT-RECOVERY";
+    assert.equal(api(cases.landscape,"clone",{newProjectId:id,title:"找回原件"}).projectId,id);
+    const folder = path.join(root,"projects",id);
+    const ref = execFileSync(py,["-c",`from tools import edit
+from pathlib import Path
+import sys
+print(edit.upload(Path(sys.argv[1]),sys.argv[2],"recover.mp4",Path(sys.argv[3]).read_bytes())["src"])`,
+      root,id,path.join(root,"projects",cases.landscape,"exports/v003.mp4")],{encoding:"utf8"}).trim();
+    assert.equal(api(id,"apply",{revision:0,operations:[{op:"update",id:"desk",patch:{src:ref}}]}).timeline.revision,1);
+    await fs.mkdir(path.join(folder,"inputs"),{recursive:true});
+    await fs.rename(path.join(root,ref),path.join(folder,"inputs","moved.mp4"));
+    await open(id);
+    await button("素材管理");
+    await page.waitForFunction(()=>document.querySelector("dialog[open]")?.innerText.includes("代理"));
+    await button("查找缺失原件");
+    await button("确认批量恢复");
+    await page.waitForSelector('dialog[aria-label="素材管理"]',{hidden:true});
+    assert.deepEqual(api(id,"get",{}).missing,[]);
+    console.log("storage and verified import recovery ok");
+  }
   if (onlyPair || sizes.length) {
     await page.setViewport({width:1440,height:900});
     await checkPair(page, api, cases.landscape, open, root);
