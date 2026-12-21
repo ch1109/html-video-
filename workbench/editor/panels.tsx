@@ -28,7 +28,15 @@ import {
   type Clip,
   type Change,
 } from "./composition";
-import { type Asset, api, clock, pid, recall, remember } from "./api";
+import {
+  type AiScope,
+  type Asset,
+  api,
+  clock,
+  pid,
+  recall,
+  remember,
+} from "./api";
 import { Art } from "./timeline";
 const tabs = [
   ["素材", FolderOpen],
@@ -582,6 +590,8 @@ export function Inspector({
   );
 }
 export function Records({
+  bound,
+  setBound,
   t,
   c,
   frame,
@@ -596,6 +606,8 @@ export function Records({
   c?: Clip;
   frame: number;
   ai: boolean;
+  bound: AiScope | null;
+  setBound: (value: AiScope | null) => void;
   range?: [number, number];
   readonly: boolean;
   compare: (n: number, x: Change) => void;
@@ -604,6 +616,28 @@ export function Records({
 }) {
   const [note, set] = useState(() => recall("note", ""));
   const [scope, choose] = useState("");
+  const [saving, setSaving] = useState(false);
+  async function changeScope(
+    action: { clear: true } | { start: number; end: number },
+  ) {
+    setSaving(true);
+    try {
+      const result = await api("scope", {
+        revision: t.revision,
+        expectedScope: bound,
+        ...action,
+      });
+      setBound(result.aiScope);
+      return true;
+    } catch (err: any) {
+      if (err.code === "EDIT_SCOPE_CHANGED" && err.details)
+        setBound(err.details.aiScope);
+      notify(err.message);
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }
   useEffect(() => choose(""), [range?.[0], range?.[1], c?.id, ai]);
   const list = [...t.history].reverse().filter((x) => !ai || x.source === "ai");
   const mode = scope || (range ? "range" : c ? "clip" : "frame");
@@ -613,6 +647,13 @@ export function Records({
       : mode === "clip" && c
         ? [c.start, c.start + c.duration]
         : [frame, frame + 1];
+  const stale = bound && bound.revision !== t.revision;
+  const crossing = t.clips.filter((item) => {
+    const until = item.start + item.duration;
+    return (
+      item.start < end && until > from && (item.start < from || until > end)
+    );
+  });
   const target =
     mode === "clip" && c
       ? "片段 " + c.id
@@ -624,6 +665,30 @@ export function Records({
       {ai && (
         <>
           <h3>交给 AI 修改</h3>
+          <div
+            className="handoff"
+            role="status"
+            data-state={!bound ? "free" : stale ? "stale" : "active"}
+          >
+            {bound ? (
+              <>
+                <strong>
+                  {stale ? "上次交接已失效" : "已交接"} · 第 {bound.revision}{" "}
+                  次修订
+                </strong>
+                <div>
+                  {bound.scope.start} – {bound.scope.end - 1} 帧
+                </div>
+                <small>
+                  {stale
+                    ? "AI 暂时无法提交。请重新复制指令或解除限制。"
+                    : "仅允许提交一次。重新复制会替换此范围。"}
+                </small>
+              </>
+            ) : (
+              "尚未限制 AI 修改范围"
+            )}
+          </div>
           <div className="groups scope">
             {[
               ["range", "循环区间"],
@@ -642,8 +707,20 @@ export function Records({
             ))}
           </div>
           <p className="interval">
-            {from} – {end - 1} 帧 · 共 {end - from} 帧
+            待交接 · {from} – {end - 1} 帧 · 共 {end - from} 帧
           </p>
+          {crossing.length > 0 && (
+            <details className="crossing">
+              <summary>{crossing.length} 个片段跨出选区</summary>
+              <p>若要修改这些片段，请先分割或扩选。仍可在选区内新增内容。</p>
+              {crossing.map((item) => (
+                <div key={item.id}>
+                  {item.name || item.id} · {item.start} –{" "}
+                  {item.start + item.duration - 1} 帧
+                </div>
+              ))}
+            </details>
+          )}
           {mode === "clip" && <small>{c?.name || c?.text}</small>}
           {!range && <small>用 I 和 O 标记循环区间</small>}
           <textarea
@@ -656,14 +733,9 @@ export function Records({
           />
           <button
             className="tint"
-            disabled={!note.trim() || readonly}
+            disabled={!note.trim() || readonly || saving}
             onClick={async () => {
-              try {
-                await api("scope", { revision: t.revision, start: from, end });
-              } catch (err: any) {
-                notify(err.message);
-                return;
-              }
+              if (!(await changeScope({ start: from, end }))) return;
               const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，超出范围先向我确认。`;
               try {
                 await navigator.clipboard.writeText(prompt);
@@ -677,14 +749,10 @@ export function Records({
             复制修改指令
           </button>
           <button
-            disabled={readonly}
+            disabled={!bound || readonly || saving}
             onClick={async () => {
-              try {
-                await api("scope", { revision: t.revision, clear: true });
+              if (await changeScope({ clear: true }))
                 notify("已解除 AI 修改范围限制");
-              } catch (err: any) {
-                notify(err.message);
-              }
             }}
           >
             解除 AI 范围限制

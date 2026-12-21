@@ -538,6 +538,10 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
             if action == "scope" and human:
                 writable(p)
                 require(a["revision"] == t["revision"], "修订已变化，请刷新")
+                current = active_scope(p)
+                if a.get("expectedScope") != current:
+                    raise Error("EDIT_SCOPE_CHANGED", "其他窗口已调整 AI 范围，请核对后重试", 409,
+                                dict(aiScope=current))
                 bound = None
                 if a.get("clear") is not True:
                     start = integer(a["start"], 0, t["duration"] - 1)
@@ -600,7 +604,8 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     and not cfg.get("status") == "approved"
                 ):
                     return dict(
-                        revision=t["revision"], unchanged=True, missing=missing(p, t), sourceChange=source_change(p,t,cfg)
+                        revision=t["revision"], unchanged=True, missing=missing(p, t),
+                        aiScope=active_scope(p), sourceChange=source_change(p, t, cfg),
                     )
                 result = dict(
                     timeline=t,

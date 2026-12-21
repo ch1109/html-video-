@@ -225,7 +225,7 @@ def test_bound_handoff_cannot_be_omitted_or_expanded(project):
         with pytest.raises(edit.Error) as e:
             request(p,'apply',revision=1,operations=[dict(op='delete',id='a')],**args)
         assert e.value.code=='EDIT_OUT_OF_SCOPE'
-    request(p,'scope',human=True,revision=1,clear=True)
+    request(p,'scope',human=True,revision=1,clear=True,expectedScope=request(p)['aiScope'])
     assert change(p,1,dict(op='delete',id='a'))['revision']==2
 
 
@@ -252,3 +252,24 @@ def test_text_layout_in_browser(project):
     out=edit_render.text_layout(project,t,dict(editPolicy=dict(forbiddenFonts=['Forbidden'],protectedAreas=[[.4,.4,.2,.2]])))
     assert {(r['id'],r['reason']) for r in out['failures']}=={('0','文字超出画布'),('1','禁用字体'),('2','遮挡保护区')}
     assert all(50<=r['frame']<110 for r in out['failures'])
+
+
+def test_scope_poll_and_concurrent_windows(project):
+    p = project
+    change(p, 0, title())
+    first = request(p, 'scope', human=True, revision=1, start=10, end=20)['aiScope']
+    assert request(p, since=1)['aiScope'] == first
+    second = request(p, 'scope', human=True, revision=1, start=30, end=40, expectedScope=first)['aiScope']
+    for update in (dict(clear=True), dict(start=0, end=90)):
+        with pytest.raises(edit.Error) as exc:
+            request(p, 'scope', human=True, revision=1, expectedScope=first, **update)
+        assert exc.value.code == 'EDIT_SCOPE_CHANGED' and exc.value.details['aiScope'] == second
+    assert request(p, since=1)['aiScope'] == second
+    request(p, 'apply', revision=1, scope=second['scope'], operations=[
+        dict(op='add', clip=dict(id='local', kind='text', track='caption', text='局部', start=30, duration=10))])
+    assert request(p, since=2)['aiScope']['revision'] == 1
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'apply', revision=2, scope=second['scope'], operations=[dict(op='delete', id='local')])
+    assert exc.value.code == 'EDIT_OUT_OF_SCOPE'
+    request(p, 'scope', human=True, revision=2, expectedScope=second, clear=True)
+    assert request(p, since=2)['aiScope'] is None

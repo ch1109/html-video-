@@ -211,11 +211,13 @@ function App({ initial }: { initial: Doc }) {
           );
         } else if (
           String(d.missing) !== String(doc.missing) ||
-          d.sourceChange?.src !== doc.sourceChange?.src
+          d.sourceChange?.src !== doc.sourceChange?.src ||
+          JSON.stringify(d.aiScope) !== JSON.stringify(doc.aiScope)
         )
           setDoc((x) => ({
             ...x,
             missing: d.missing,
+            aiScope: d.aiScope,
             sourceChange: d.sourceChange,
           }));
       } catch (e) {
@@ -226,7 +228,15 @@ function App({ initial }: { initial: Doc }) {
       active = false;
       clearInterval(id);
     };
-  }, [rev, doc.missing, old, selected, doc.approved, doc.sourceChange?.src]);
+  }, [
+    rev,
+    doc.missing,
+    old,
+    selected,
+    doc.approved,
+    doc.sourceChange?.src,
+    doc.aiScope,
+  ]);
   useEffect(() => {
     let active = true;
     if (!proxy) setFiles({});
@@ -1003,7 +1013,9 @@ function App({ initial }: { initial: Doc }) {
                 c={c}
                 ai={tab === "AI 编辑"}
                 range={range}
-                readonly={!!old || !!drafts.batch || busy}
+                readonly={disabled || !!drafts.batch}
+                bound={doc.aiScope}
+                setBound={(aiScope) => setDoc((d) => ({ ...d, aiScope }))}
                 frame={frame}
                 compare={compare}
                 restore={(n) => {

@@ -24,7 +24,11 @@ def preview(p, revision, start):
                                      '-f', 'framemd5', '-']).splitlines()
     frames = [line for line in lines if not line.startswith(b'#')]
     assert len(frames) == 12
-    return frames
+    # Compare decoded samples rather than encoded packets or MP4 metadata.
+    pcm = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0',
+                                   '-ac', '2', '-ar', '48000', '-f', 's16le', '-'])
+    assert pcm and len(pcm) % 4 == 0
+    return frames, pcm
 
 
 def check_draft(p, revision):
@@ -68,8 +72,11 @@ def main():
                     dict(op='update', id='caption', patch={'text': '测试新版字幕'})]))['timeline']
             reduced = preview(p, t['revision'], start)
             with patch.object(edit_render, 'preview_window', lambda timeline, *_: timeline):
-                assert preview(p, t['revision'], start) == reduced
-            proof[kind] = dict(matched=len(reduced), start=start)
+                full = preview(p, t['revision'], start)
+            assert full[0] == reduced[0], f'{kind}: preview video differs'
+            assert full[1] == reduced[1], f'{kind}: preview audio differs'
+            proof[kind] = dict(matched=len(reduced[0]), start=start,
+                               stereoSamples=len(reduced[1]) // 4, nonSilent=any(reduced[1]))
             if kind == 'landscape':
                 proof[kind]['draft'] = check_draft(p, t['revision'])
     assert tree(source) == original

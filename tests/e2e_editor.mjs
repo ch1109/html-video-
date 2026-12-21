@@ -76,13 +76,17 @@ try {
     Object.defineProperty(navigator, "clipboard", {
       value: {
         writeText: async (text) => {
+          if (window.denyCopy)
+            throw new DOMException("denied", "NotAllowedError");
           window.copied = text;
         },
       },
     }),
   );
   page.setDefaultTimeout(7000);
+  let fallback = "";
   page.on("dialog", async (d) => {
+    if (d.type() === "prompt") fallback = d.defaultValue();
     console.log(d.message());
     await d.dismiss();
   });
@@ -146,7 +150,70 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     console.log("copy");
     await page.waitForFunction(() => window.copied?.includes("[361, 418)"));
     assert.deepEqual(api(p, "get", {}).aiScope.scope, { start: 361, end: 418 });
+    await page.waitForSelector('.handoff[data-state="active"]');
+    await button("当前帧");
+    assert.match(await page.$eval(".interval", (x) => x.innerText), /共 1 帧/);
+    assert.match(await page.$eval(".handoff", (x) => x.innerText), /361.*417/);
+    await page.waitForSelector(".crossing");
+    // Simulate a second window changing the binding without advancing the revision.
+    const expectedScope = api(p, "get", {}).aiScope;
+    const res = await fetch(`${url}/api/projects/${p}/edit/scope`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        revision: t.revision,
+        expectedScope,
+        start: 366,
+        end: 380,
+      }),
+    });
+    assert.equal(res.status, 200);
+    await page.waitForFunction(() =>
+      document.querySelector(".handoff")?.innerText.includes("366 – 379"),
+    );
+    await button("循环区间");
+    fallback = "";
+    await page.evaluate(() => {
+      window.denyCopy = true;
+    });
+    const dialog = new Promise((resolve, reject) => {
+      const timeout = setTimeout(
+        () => reject(Error("未显示手动复制弹窗")),
+        7000,
+      );
+      page.once("dialog", () => {
+        clearTimeout(timeout);
+        resolve();
+      });
+    });
+    await button("复制修改指令");
+    await dialog;
+    assert.match(fallback, /\[361, 418\)/);
+    const applied = api(p, "apply", {
+      revision: t.revision,
+      scope: { start: 361, end: 418 },
+      operations: [
+        {
+          op: "add",
+          clip: {
+            kind: "text",
+            text: "标记",
+            track: "caption",
+            start: 362,
+            duration: 5,
+          },
+        },
+      ],
+    });
+    assert.equal(
+      applied.timeline?.revision,
+      t.revision + 1,
+      JSON.stringify(applied),
+    );
+    await page.waitForSelector('.handoff[data-state="stale"]');
     await button("解除 AI 范围限制");
+    await page.waitForSelector('.handoff[data-state="free"]');
+    assert.equal(api(p, "get", {}).aiScope, null);
     await page.waitForFunction(() =>
       document.body.innerText.includes("已解除"),
     );

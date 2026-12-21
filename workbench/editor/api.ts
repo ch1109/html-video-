@@ -1,6 +1,11 @@
 import type { Timeline, Clip } from "./composition";
 export const pid = new URLSearchParams(location.search).get("project") || "";
+export type AiScope = {
+  revision: number;
+  scope: { start: number; end: number };
+};
 export type Doc = {
+  aiScope: AiScope | null;
   timeline: Timeline;
   title: string;
   sourceChange?: { src: string; version: string; ids: string[] };

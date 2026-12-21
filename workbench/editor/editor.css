@@ -1039,3 +1039,23 @@ header .unsaved {
 .clip .edge {
   z-index: 2;
 }
+.handoff,
+.crossing {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  background: var(--paper);
+}
+.handoff[data-state="active"] strong {
+  color: var(--accent);
+}
+.handoff[data-state="stale"] strong,
+.crossing summary {
+  color: #f6c480;
+}
+.crossing summary {
+  cursor: pointer;
+}
