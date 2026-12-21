@@ -325,6 +325,8 @@ export function animated(
   return { ...result, keyframes: keys };
 }
 export function Inspector({
+  range,
+  applyGain,
   c,
   t,
   frame,
@@ -337,6 +339,8 @@ export function Inspector({
   c: Clip;
   t: Timeline;
   frame: number;
+  range?: [number, number];
+  applyGain: (start: number, end: number, gain: number) => void;
   patch: (x: Partial<Clip>) => void;
   seek: (f: number) => void;
   drafts: Drafts;
@@ -345,6 +349,8 @@ export function Inspector({
 }) {
   const f = clamp(frame - c.start, 0, c.duration - 1),
     audio = c.kind === "audio";
+  const lo = Math.max(c.start, range?.[0] ?? 0);
+  const hi = Math.min(c.start + c.duration, range?.[1] ?? 0);
   function field(
     label: string,
     key: string,
@@ -536,6 +542,59 @@ export function Inspector({
               />
             </label>
             {num("音量", "volume", 1, 100, "%")}
+            <details
+              className="range-gain"
+              open={!!range || !!c.gainRanges?.length}
+            >
+              <summary>区间音量</summary>
+              {!range ? (
+                <small>用 I 和 O 标记需要调整的区间。</small>
+              ) : lo >= hi ? (
+                <small>选区与这个片段没有重叠。</small>
+              ) : (
+                <>
+                  <p>
+                    仅调整 {lo} – {hi - 1} 帧，保留原有音量曲线。
+                  </p>
+                  <div className="groups">
+                    {[0, 0.25, 0.5, 0.75, 1].map((gain) => (
+                      <button
+                        key={gain}
+                        disabled={!!drafts.batch}
+                        title={
+                          gain === 1
+                            ? "恢复原音量"
+                            : `保留原音量的 ${gain * 100}%`
+                        }
+                        onClick={() => applyGain(lo, hi, gain)}
+                      >
+                        {gain === 1
+                          ? "恢复"
+                          : gain === 0
+                            ? "静音"
+                            : `${gain * 100}%`}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {c.gainRanges?.map((r) => (
+                <div className="line" key={r.start}>
+                  <button onClick={() => seek(c.start + r.start)}>
+                    {c.start + r.start} – {c.start + r.end - 1} 帧 ·{" "}
+                    {+(r.gain * 100).toFixed(2)}%
+                  </button>
+                  <button
+                    disabled={!!drafts.batch}
+                    onClick={() =>
+                      applyGain(c.start + r.start, c.start + r.end, 1)
+                    }
+                  >
+                    恢复此段
+                  </button>
+                </div>
+              ))}
+            </details>
           </>
         )}
         <details open>
@@ -712,7 +771,7 @@ export function Records({
           {crossing.length > 0 && (
             <details className="crossing">
               <summary>{crossing.length} 个片段跨出选区</summary>
-              <p>若要修改这些片段，请先分割或扩选。仍可在选区内新增内容。</p>
+              <p>区间音量可直接调整。修改整个片段请先分割或扩选。</p>
               {crossing.map((item) => (
                 <div key={item.id}>
                   {item.name || item.id} · {item.start} –{" "}
@@ -736,7 +795,7 @@ export function Records({
             disabled={!note.trim() || readonly || saving}
             onClick={async () => {
               if (!(await changeScope({ start: from, end }))) return;
-              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，超出范围先向我确认。`;
+              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
               try {
                 await navigator.clipboard.writeText(prompt);
                 notify("已复制，请粘贴给 Codex 或 Claude Code");

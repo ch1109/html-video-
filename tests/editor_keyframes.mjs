@@ -59,3 +59,26 @@ for (const ease of ["linear", "in", "out", "smooth", "bezier", "spring"])
     }
   }
 console.log({ count });
+const { volumeAt } = mod.exports;
+let gainChecks = 0;
+for (const ease of ["linear", "in", "out", "smooth", "bezier", "spring"]) {
+  const clip = { ...rows[0][0], ease, fadeIn: 30, fadeOut: 30 };
+  const changed = {
+    ...clip,
+    gainRanges: [
+      { start: 8, end: 40, gain: 0.5 },
+      { start: 40, end: 89, gain: 0 },
+    ],
+  };
+  for (let f = 0; f < clip.duration; f++) {
+    const original =
+      value(clip, "volume", f, 1) *
+      Math.min(1, f / 30, (clip.duration - f) / 30);
+    assert.equal(
+      volumeAt(changed, f),
+      original * (f < 8 || f >= 89 ? 1 : f < 40 ? 0.5 : 0),
+    );
+    gainChecks++;
+  }
+}
+console.log({ gainChecks });

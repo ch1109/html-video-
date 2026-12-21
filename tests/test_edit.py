@@ -273,3 +273,58 @@ def test_scope_poll_and_concurrent_windows(project):
     assert exc.value.code == 'EDIT_OUT_OF_SCOPE'
     request(p, 'scope', human=True, revision=2, expectedScope=second, clear=True)
     assert request(p, since=2)['aiScope'] is None
+
+
+def audio_clip():
+    return dict(op='add', clip=dict(id='voice', track='voice', kind='audio', start=10, duration=90,
+                                    src='projects/P/assets/voice.wav', fadeIn=10, fadeOut=10,
+                                    keyframes={'volume': [dict(frame=0, value=1), dict(frame=89, value=0.4)]}))
+
+
+def gain(start, end, factor=0.5):
+    return dict(op='rangeGain', id='voice', start=start, end=end, gain=factor)
+
+
+def test_local_gain_scope_and_history(project):
+    p = project
+    t = change(p, 0, audio_clip())
+    scope = dict(start=30, end=50)
+    request(p, 'scope', human=True, revision=1, **scope)
+    def submit(*ops):
+        return request(p, 'apply', revision=1, operations=list(ops), scope=scope)['timeline']
+    for op in (gain(29, 40), gain(30, 51), dict(op='update', id='voice', patch={'volume': 0.2}),
+               dict(op='update', id='voice', patch={'gainRanges': []})):
+        with pytest.raises(edit.Error) as exc:
+            submit(gain(30, 50), op)
+        assert exc.value.code == 'EDIT_OUT_OF_SCOPE'
+        assert edit.get(p) == t
+    after = submit(gain(30, 50))
+    assert after['clips'][0] == dict(t['clips'][0], gainRanges=[dict(start=20, end=40, gain=0.5)])
+    event = after['history'][-1]
+    assert (event['start'], event['end']) == (30, 50)
+    assert request(p, 'undo', revision=2, human=True)['timeline']['clips'] == t['clips']
+    assert request(p, 'redo', revision=3, human=True)['timeline']['clips'] == after['clips']
+
+
+def test_local_gain_overlap_trim_split(project):
+    p = project
+    change(p, 0, audio_clip(), gain(20, 80), gain(30, 40, 0))
+    t = change(p, 1, gain(30, 40), gain(50, 60, 1))
+    assert t['clips'][0]['gainRanges'] == [dict(start=10, end=40, gain=0.5), dict(start=50, end=70, gain=0.5)]
+    left, right = change(p, 2, dict(op='trim', id='voice', start=25, end=75),
+                         dict(op='split', id='voice', frame=45))['clips']
+    assert left['gainRanges'] == [dict(start=0, end=20, gain=0.5)]
+    assert right['gainRanges'] == [dict(start=0, end=5, gain=0.5), dict(start=15, end=30, gain=0.5)]
+
+
+def test_local_gain_validation_and_lock(project):
+    p = project
+    change(p, 0, audio_clip())
+    for op in (gain(9, 50), gain(30, 101), gain(30, 30), gain(30, 40, -1), gain(30, 40, 1.1), gain(30, 40, True)):
+        with pytest.raises(edit.Error) as exc:
+            change(p, 1, op)
+        assert exc.value.code == 'EDIT_INVALID'
+    change(p, 1, dict(op='track', id='voice', patch={'locked': True}), human=True)
+    with pytest.raises(edit.Error) as exc:
+        change(p, 2, gain(30, 40))
+    assert exc.value.code == 'EDIT_LOCKED'

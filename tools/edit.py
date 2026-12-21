@@ -34,7 +34,7 @@ NUMBERS = {
     "strength": (0, 1),
 }
 FIELDS = set(NUMBERS) | set(
-    "id kind track name start duration offset src text color font fontSrc muted locked keyframes fadeIn fadeOut animation shape sceneId shotId params cue group".split()
+    "id kind track name start duration offset src text color font fontSrc muted locked keyframes gainRanges fadeIn fadeOut animation shape sceneId shotId params cue group".split()
 )
 
 
@@ -167,6 +167,14 @@ def validate(p, t):
         require("start" in c and "offset" in c, "片段需要起始帧和素材入点")
         for k in ("start", "duration", "offset", "fadeIn", "fadeOut", "cue"):
             integer(c.get(k, 0), int(k == "duration"))
+        if "gainRanges" in c:
+            require(c["kind"] in ("audio", "video") and isinstance(c["gainRanges"], list), "区间音量仅适用于音视频")
+            last_end = 0
+            for span in c["gainRanges"]:
+                require(isinstance(span, dict) and set(span) == {"start", "end", "gain"})
+                start = integer(span["start"], last_end, c["duration"] - 1)
+                last_end = integer(span["end"], start + 1, c["duration"])
+                numeric("volume", span["gain"])
         if "params" in c:
             require(
                 c["kind"] == "canvas" and isinstance(c["params"], dict), "镜头参数无效"
@@ -278,6 +286,43 @@ def check_locks(before, after, human):
         raise Error("EDIT_LOCKED", "锁定由用户管理", 409)
 
 
+def crop_gain(c, start, end):
+    """Keep half-open ranges in clip-local coordinates when the clip is cut."""
+    ranges = [dict(start=max(start, r["start"]) - start, end=min(end, r["end"]) - start, gain=r["gain"])
+              for r in c.get("gainRanges", []) if r["end"] > start and r["start"] < end]
+    if ranges:
+        c["gainRanges"] = ranges
+    else:
+        c.pop("gainRanges", None)
+
+
+def set_gain(c, op):
+    require(c["kind"] in ("audio", "video"), "区间音量仅适用于音视频")
+    limit = c["start"] + c["duration"]
+    start = integer(op["start"], c["start"], limit - 1)
+    end = integer(op["end"], start + 1, limit)
+    numeric("volume", op["gain"])
+    lo, hi = start - c["start"], end - c["start"]
+    spans = []
+    for r in c.get("gainRanges", []):
+        if r["start"] < lo:
+            spans.append(dict(r, end=min(lo, r["end"])))
+        if r["end"] > hi:
+            spans.append(dict(r, start=max(hi, r["start"])))
+    if op["gain"] != 1:
+        spans.append(dict(start=lo, end=hi, gain=op["gain"]))
+    merged = []
+    for r in sorted(spans, key=lambda item: item["start"]):
+        if merged and merged[-1]["end"] == r["start"] and merged[-1]["gain"] == r["gain"]:
+            merged[-1]["end"] = r["end"]
+        else:
+            merged.append(r)
+    if merged:
+        c["gainRanges"] = merged
+    else:
+        c.pop("gainRanges", None)
+
+
 def shift_keys(c, delta):
     # Translate the original knots, including those outside the visible window.
     # A new knot at the cut would restart the easing curve on the right.
@@ -317,7 +362,9 @@ def operation(t, o, human):
         human and op == "update" and patch == {"locked": False}
     ):
         raise Error("EDIT_LOCKED", f"片段 {cid} 已锁定", 409)
-    if op == "delete":
+    if op == "rangeGain":
+        set_gain(c, o)
+    elif op == "delete":
         for neighbor in clips:
             if neighbor.get('previous')==cid:
                 for k in ('transition','transitionFrames','transitionMode','previous'): neighbor.pop(k,None)
@@ -336,6 +383,8 @@ def operation(t, o, human):
         for k in ('transition','transitionFrames','transitionMode','previous'): right.pop(k,None)
         for neighbor in clips:
             if neighbor.get('previous')==cid: neighbor['previous']=right['id']
+        crop_gain(right, delta, c["duration"])
+        crop_gain(c, 0, delta)
         shift_keys(right, delta)
         c.update(duration=delta, fadeOut=0)
         clips.insert(clips.index(c) + 1, right)
@@ -345,6 +394,7 @@ def operation(t, o, human):
         lo = o.get("start", c["start"])
         delta = lo - c["start"]
         end = o.get("end", c["start"] + c["duration"])
+        crop_gain(c, delta, end - c["start"])
         shift_keys(c, delta)
         c.update(
             start=lo,
@@ -359,6 +409,8 @@ def operation(t, o, human):
         if "params" in patch:
             patch = {**patch, "params": {**c.get("params", {}), **patch["params"]}}
         if "kind" in patch and c["kind"] != patch["kind"]:
+            if patch["kind"] not in ("audio", "video"):
+                c.pop("gainRanges", None)
             for k in ("cue", "params", "text", "fontSrc", "shape", "src"):
                 c.pop(k, None)
         c.update(patch)
@@ -450,9 +502,20 @@ def commit(p, t, action, a, human):
         if v != index(new["tracks"])[k]
         or list(index(t["tracks"])).index(k) != list(index(new["tracks"])).index(k)
     }
+    # Only exempt dedicated gain operations. A mixed edit to the same clip
+    # still needs permission for the entire clip and its adjacent transition.
+    gain_ops = [o for o in ops if o["op"] == "rangeGain"]
+    gain_only = {o["id"] for o in gain_ops} - {o.get("id") for o in ops if o["op"] != "rangeGain"}
+    for cid in list(gain_only):
+        if (cid not in old or cid not in cur or
+                any(old[cid].get(k) != cur[cid].get(k) for k in
+                    (old[cid].keys() | cur[cid].keys()) - {"gainRanges"})):
+            gain_only.remove(cid)
+    whole = diff - gain_only
     affected = [
-        c for c in t["clips"] + new["clips"] if c["id"] in diff or c["track"] in trdiff
+        c for c in t["clips"] + new["clips"] if c["id"] in whole or c["track"] in trdiff
     ]
+    affected.extend(dict(id=o["id"], start=o["start"], duration=o["end"] - o["start"]) for o in gain_ops)
     event = dict(
         revision=rev + 1,
         source="human" if human else "ai",
@@ -478,7 +541,7 @@ def commit(p, t, action, a, human):
         lo = integer(scope["start"], 0, t["duration"] - 1)
         hi = integer(scope["end"], lo + 1, t["duration"])
         # Include the incoming transition of every changed outgoing clip.
-        neighbors = [c for c in t["clips"] + new["clips"] if c.get("previous") in diff and c.get("transitionFrames")]
+        neighbors = [c for c in t["clips"] + new["clips"] if c.get("previous") in whole and c.get("transitionFrames")]
         outside = {c["id"] for c in affected if c["start"] < lo or c["start"] + c["duration"] > hi}
         outside.update(c["id"] for c in neighbors if c["start"] < lo or c["start"] + c["transitionFrames"] > hi)
         if outside or (trdiff and (lo or hi != t["duration"])):

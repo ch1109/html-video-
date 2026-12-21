@@ -1059,3 +1059,12 @@ header .unsaved {
 .crossing summary {
   cursor: pointer;
 }
+.range-gain .groups {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+}
+.range-gain button {
+  padding: 5px;
+  font-variant-numeric: tabular-nums;
+}

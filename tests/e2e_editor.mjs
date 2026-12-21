@@ -218,7 +218,31 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
       document.body.innerText.includes("已解除"),
     );
     const id = cases.landscape;
+    await page.evaluate(
+      (pid) =>
+        localStorage.setItem(
+          `avs:${pid}:workspace`,
+          JSON.stringify({ frame: 60, loop: [60, 90] }),
+        ),
+      id,
+    );
     await open(id);
+    await page.click('[data-id="music"]');
+    await page.waitForSelector(".range-gain[open]");
+    await page.click('.range-gain [title="保留原音量的 50%"]');
+    await page.waitForFunction(() =>
+      document.querySelector(".range-gain")?.innerText.includes("恢复此段"),
+    );
+    const music = () =>
+      api(id, "get", {}).timeline.clips.find((c) => c.id === "music");
+    assert.deepEqual(music().gainRanges, [{ start: 60, end: 90, gain: 0.5 }]);
+    await button("恢复此段");
+    await page.waitForFunction(
+      () =>
+        !document.querySelector(".range-gain")?.innerText.includes("恢复此段"),
+    );
+    assert.equal(music().gainRanges, undefined);
+    await page.keyboard.press("Escape");
     await page.click('[data-id="caption"]');
     await fill(`save${width}`);
     await new Promise((r) => setTimeout(r, 1000));

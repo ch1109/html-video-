@@ -964,6 +964,13 @@ function App({ initial }: { initial: Doc }) {
                   t={t}
                   frame={frame}
                   patch={patch}
+                  range={range}
+                  applyGain={(start, end, gain) =>
+                    apply(
+                      [{ op: "rangeGain", id: c.id, start, end, gain }],
+                      `区间音量 · ${start}–${end - 1} 帧 · ${Math.round(gain * 100)}%`,
+                    )
+                  }
                   seek={seek}
                   disabled={disabled}
                 />

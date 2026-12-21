@@ -53,6 +53,7 @@ export type Clip = Motion & {
   rotation?: number;
   opacity?: number;
   volume?: number;
+  gainRanges?: { start: number; end: number; gain: number }[];
   crop?: number;
   fadeIn?: number;
   fadeOut?: number;
@@ -193,6 +194,21 @@ function Font({ url, family }: { url: string; family: string }) {
   }, [url, family]);
   return null;
 }
+export function gainAt(c: Clip, frame: number) {
+  return (
+    c.gainRanges?.find((r) => r.start <= frame && frame < r.end)?.gain ?? 1
+  );
+}
+function fadeAt(c: Clip, frame: number) {
+  return Math.min(
+    1,
+    c.fadeIn ? frame / c.fadeIn : 1,
+    c.fadeOut ? (c.duration - frame) / c.fadeOut : 1,
+  );
+}
+export function volumeAt(c: Clip, frame: number) {
+  return value(c, "volume", frame, 1) * fadeAt(c, frame) * gainAt(c, frame);
+}
 function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
   const f = useCurrentFrame(),
     { fps, width, height } = useVideoConfig(),
@@ -202,17 +218,11 @@ function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
     render ? staticFile(p.files![ref]) : file(p.files?.[ref] || ref);
   const src = c.src ? url(c.src) : "",
     missing = !!c.src && p.missing?.includes(c.src);
-  const fade = (frame: number) =>
-    Math.min(
-      1,
-      c.fadeIn ? frame / c.fadeIn : 1,
-      c.fadeOut ? (c.duration - frame) / c.fadeOut : 1,
-    );
   const sound = {
     src,
     trimBefore: c.offset,
     muted: !!(tr.muted || c.muted),
-    volume: (frame: number) => value(c, "volume", frame, 1) * fade(frame),
+    volume: (frame: number) => volumeAt(c, frame),
   };
   if (c.kind === "audio") return missing ? null : <Audio {...sound} />;
   const t =
@@ -293,7 +303,7 @@ function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
           opacity:
             Number(motion.opacity) *
             v("opacity", 1) *
-            fade(f) *
+            fadeAt(c, f) *
             (anim === "rise" ? t : 1),
           clipPath:
             motion.clipPath ??

@@ -18,6 +18,7 @@ export type Doc = {
 export type Asset = { name: string; src: string; kind: string; group: string };
 export type Op = {
   op: string;
+  gain?: number;
   id?: string;
   clip?: Partial<Clip>;
   patch?: object;

@@ -34,6 +34,7 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 | split | `id`、`frame` 和可选的 `newId` |
 | update | `id` 和 `patch`，替换素材时同时设置 `kind`、`src`、`offset` 和可用时长 |
 | delete | `id` |
+| rangeGain | 音视频片段 `id`、时间线整数帧 `start` 和 `end`、原音量倍率 `gain`（0 到 1） |
 | track | 轨道 `id`、`patch` 中的 `hidden`、`muted` 或排序 `index`，排序序号位于操作顶层 |
 
 八条轨道为 `title caption motion overlay video voice music sfx`。上方轨道覆盖下方轨道。片段支持 `video image audio text shape canvas pending`。通过 `edit.assets` 查本项目和共享库路径，`edit.upload` 从 `inbox/` 或项目目录导入。新分镜占位 `pending` 需要替换或删除后方可完整导出。`edit.media` 支持 `info wave strip proxy`。高分辨率 MP4 可自动使用本地代理，正式合成读取原件。生成素材可放在项目的 `edit/generated/` 下。导出检查记录位于 `edit/checks/`，成片、审片快照、字幕和质检沿用版本流程。验收由用户决定。
@@ -52,6 +53,18 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 
 给前后相接的 A、B 加入动态推移，在 `edit.apply` 的 operations 中提交 `{"op":"update","id":"B","patch":{"previous":"A","transition":"left","transitionMode":"motion","transitionFrames":18,"ease":"smooth"}}`。移除时给 B 提交 `{"transition":"none"}`。效果标识清单见 `workbench/editor/motion.json`。
 
+## 区间音量
+
+选中音频或带声音的视频，用 I、O 标出区间。在「属性 → 区间音量」选择静音、25%、50%、75% 或恢复。面板显示选区与当前片段重叠的实际帧范围。点已有记录可定位，点「恢复此段」清除该条倍率。锁定片段或轨道不能修改。
+
+播放器将原音量关键帧、淡入淡出和区间倍率相乘。重复设置会覆盖重叠部分，不叠乘。选区以外保留原值。恢复倍率不会解除整轨静音。切分时左右两段分别继承对应区间，裁剪会移除裁掉的范围。静音或音量跳变的边界请用耳机复听。
+
+下面的操作只改变 `music` 片段第 60 至 89 帧的声音。`operations` 使用时间线帧，且必须落在对应片段内。按实际交接填入修订号和 `scope`。一个选区跨越多个音频片段时，分别计算交集，再用一批操作提交。
+
+```json
+{"revision":6,"scope":{"start":60,"end":90},"operations":[{"op":"rangeGain","id":"music","start":60,"end":90,"gain":0.5}]}
+```
+
 ## 单次交接
 
 「已交接」显示实际生效的修订和范围。「待交接」随选区变化，只有再次复制指令才会替换已交接范围。展开「片段跨出选区」可核对片段名称和起止帧。提交一次或人工改动修订后，面板显示「上次交接已失效」。
@@ -60,7 +73,7 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 
 点「复制修改指令」后，工作台把修订和帧范围写入 `edit/ai-scope.json`。即使系统拒绝写剪贴板，范围也已生效，可从弹窗复制。`edit.get` 返回的 `aiScope` 包含 `revision` 和 `scope`。Agent 必须在同一批 `edit.apply` 中原样传回两项。
 
-- 例如 `[361,418)` 允许修改第 361 到 417 帧。系统检查修改前后的完整片段和受影响的相邻转场。修改跨界片段时，请先由人工分段或扩大范围。局部范围不能更改整轨。
+- 例如 `[361,418)` 允许修改第 361 到 417 帧。系统检查修改前后的完整片段和受影响的相邻转场。单独使用 `rangeGain` 可以在跨界片段内只调选区音量。其他跨界修改请先由人工分段或扩大范围。局部范围不能更改整轨。
 - 越界时整批返回 `EDIT_OUT_OF_SCOPE`。修订变化后旧范围不再接受提交。继续交接请重新复制，取消限制请点「解除 AI 范围限制」。没有绑定的旧工程仍支持原有调用。
 
 ## 导出、复核和交付

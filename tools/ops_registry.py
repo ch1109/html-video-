@@ -800,7 +800,7 @@ def _edit_ops():
         ("assets", "列出项目和共享素材", {}, ()),
         ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy"]}}, ("src", "mode")),
         ("upload", "将投放区或项目文件导入剪辑台", {"path": S_STR}, ("path",)),
-        ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","track"]}},("op",),True)}}, ("revision", "operations")),
+        ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","track","rangeGain"]}},("op",),True)}}, ("revision", "operations")),
         ("history", "查看剪辑修订和受影响区间", {}, ()),
         ("restore", "将历史剪辑恢复为新修订", {**rev, "target": S_INT}, ("revision", "target")),
         ("undo", "撤销一批操作", rev, ("revision",)),
