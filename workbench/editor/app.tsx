@@ -1,3 +1,4 @@
+import { mix, type Pair, type Side } from "./comparison";
 import { editorShortcut, ShortcutHelp } from "./shortcuts";
 import { useDrafts, Recovery } from "./drafts";
 import React, { useState, useRef, useEffect, useMemo } from "react";
@@ -61,7 +62,7 @@ function App({ initial }: { initial: Doc }) {
   );
   const [replaceId, replacing] = useState("");
   const [doc, setDoc] = useState(initial),
-    [old, setOld] = useState<Doc>(),
+    [pair, setPair] = useState<Pair>(),
     [selected, select] = useState(
       initial.timeline.clips.find((x) => x.id === workspace.selected)?.id || "",
     ),
@@ -101,6 +102,8 @@ function App({ initial }: { initial: Doc }) {
     startingJob = useRef(false),
     pending = useRef(false),
     dragging = useRef(false);
+  const old = pair?.[pair.picture];
+  const playback = useMemo(() => pair ? mix(pair) : doc, [pair, doc]);
   const shown = old || doc,
     t = shown.timeline,
     live = doc.timeline,
@@ -462,14 +465,14 @@ function App({ initial }: { initial: Doc }) {
   }
   const props = useMemo(
     () => ({
-      timeline: preview
+      timeline: preview && !old
         ? {
             ...t,
             clips: t.clips.map((x) => (x.id === preview.id ? preview : x)),
           }
-        : t,
+        : playback.timeline,
       canvas: shown.canvas,
-      missing: shown.missing,
+      missing: playback.missing,
       selected: playing || old ? "" : selected,
       safe,
       onDrag,
@@ -478,6 +481,7 @@ function App({ initial }: { initial: Doc }) {
     }),
     [
       shown,
+      playback,
       selected,
       safe,
       preview,
@@ -497,8 +501,8 @@ function App({ initial }: { initial: Doc }) {
       switch (action) {
         case "clear":
           select("");
-          setOld(undefined);
-          setLoop(undefined);
+          if (pair) switchPair();
+          else { compareRequest.current++; setLoop(undefined); }
           break;
         case "in":
           setLoop([frame, loop && loop[1] > frame ? loop[1] : t.duration]);
@@ -520,18 +524,45 @@ function App({ initial }: { initial: Doc }) {
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
   });
-  async function compare(n: number, event: Change) {
+  const compareRequest = useRef(0);
+  const savedLoop = useRef<[number, number] | undefined>(undefined);
+  function switchPair(next?: Pair) {
+    compareRequest.current++;
+    const duration = next ? next[next.picture].timeline.duration : live.duration;
+    const at = player.current?.getCurrentFrame() ?? frame;
+    if (at >= duration) {
+      seek(duration - 1);
+      notify("该版本较短，已停在最后一帧");
+    }
+    if (!pair && next) {
+      savedLoop.current = loop;
+      setLoop(undefined);
+    } else if (!next) {
+      player.current?.pause();
+      setLoop(savedLoop.current);
+    }
+    setPair(next);
+  }
+  async function compare(n: number, event: Change, replay = false) {
+    const ticket = ++compareRequest.current;
+    player.current?.pause();
     try {
-      const d = await api("get", { target: n });
-      setOld(d);
-      const lo = Math.min(event.start, d.timeline.duration - 1);
-      setLoop([lo, Math.min(event.end, d.timeline.duration)]);
-      requestAnimationFrame(() => {
-        player.current?.seekTo(lo);
-        player.current?.play();
-      });
+      const [before, after] = await Promise.all([event.revision - 1, event.revision].map(target => api("get", {target})));
+      if (ticket !== compareRequest.current) return;
+      const side = n === event.revision ? "after" : "before";
+      switchPair({before, after, picture: side, audio: side});
+      if (replay) {
+        const lo = Math.min(event.start, after.timeline.duration - 1);
+        setLoop([lo, Math.min(event.end, after.timeline.duration)]);
+        const current = compareRequest.current;
+        requestAnimationFrame(() => {
+          if (compareRequest.current !== current) return;
+          player.current?.seekTo(lo);
+          player.current?.play();
+        });
+      }
     } catch (e) {
-      error(e);
+      if (ticket === compareRequest.current) error(e);
     }
   }
   async function clone() {
@@ -829,7 +860,7 @@ function App({ initial }: { initial: Doc }) {
             </div>
             <div className="viewer" ref={viewer}>
               <Player
-                initialFrame={firstFrame.current}
+                initialFrame={Math.min(firstFrame.current, t.duration - 1)}
                 component={Film}
                 inputProps={props}
                 ref={player}
@@ -903,17 +934,21 @@ function App({ initial }: { initial: Doc }) {
                 </button>
               </div>
             </div>
-            {old && (
-              <button
-                className="compare"
-                onClick={() => {
-                  setOld(undefined);
-                  setLoop(undefined);
-                  player.current?.pause();
-                }}
-              >
-                对比中 · R{old.timeline.revision}　返回当前版本 <X />
-              </button>
+            {pair && (
+              <div className="compare">
+                {(["picture", "audio"] as const).map(kind => <span key={kind}>
+                  {kind === "picture" ? "画面" : "声音"}
+                  {(["before", "after"] as Side[]).map(side => <button key={side}
+                    data-picture={kind === "picture" ? side : undefined}
+                    data-audio={kind === "audio" ? side : undefined}
+                    aria-pressed={pair[kind] === side}
+                    title={`修改${side === "before" ? "前" : "后"} · R${pair[side].timeline.revision}`}
+                    onClick={() => switchPair({...pair, [kind]: side})}>
+                    {side === "before" ? "前" : "后"} R{pair[side].timeline.revision}
+                  </button>)}
+                </span>)}
+                <button title="返回当前版本" onClick={() => switchPair()}><X /></button>
+              </div>
             )}
           </section>
           <div
@@ -1017,9 +1052,11 @@ function App({ initial }: { initial: Doc }) {
                 setBound={(aiScope) => setDoc((d) => ({ ...d, aiScope }))}
                 frame={frame}
                 compare={compare}
+                revert={(target) => change("revertai", {target, revision: rev})}
                 restore={(n) => {
                   if (confirm(`将第 ${n} 次修订恢复为新版本？`)) {
-                    setOld(undefined);
+                    compareRequest.current++;
+                    setPair(undefined);
                     setLoop(undefined);
                     if (old) {
                       api("restore", { revision: rev, target: n })
@@ -1066,7 +1103,7 @@ function App({ initial }: { initial: Doc }) {
           fold={fold}
           toggle={() => foldBottom(!fold)}
           range={range}
-          replay={(x) => compare(x.revision, x)}
+          replay={(x) => compare(x.revision, x, true)}
           compare={old?.timeline.revision}
         />
         {(toast || shown.missing.length > 0 || doc.readonly) && (

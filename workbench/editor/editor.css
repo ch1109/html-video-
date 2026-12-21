@@ -1164,3 +1164,21 @@ header .unsaved {
 }
 .shortcutHelp kbd { color: var(--accent); white-space: nowrap; }
 .shortcutHelp button { float: right; margin-top: 12px; }
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 96%;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.compare span { display: flex; align-items: center; gap: 3px; }
+.compare button[aria-pressed="true"] { background: #97efda; color: #142420; }
+article summary { cursor: pointer; margin: 8px 0; color: #97efda; }
+.fieldDiff, .revertPrompt { padding: 6px 8px; margin: 4px 0; background: #15191d; border-radius: 6px; }
+.fieldDiff div { white-space: pre-wrap; font-size: 12px; }
+.fieldDiff del { color: #ffb7ab; }
+.fieldDiff ins { color: #97efda; text-decoration: none; }

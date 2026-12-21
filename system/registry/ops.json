@@ -175,6 +175,30 @@
       }
     },
     {
+      "id": "edit.diff",
+      "summary": "对比指定剪辑修订与上一版的字段",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "target": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "edit.effects",
       "summary": "查看内置效果和共享预设",
       "level": "read",

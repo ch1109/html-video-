@@ -554,6 +554,76 @@ def source_change(p, t, cfg):
                 ids=[c["id"] for c in t["clips"] if c.get("src") in old])
 
 
+def field_changes(before, after):
+    rows = []
+    for group in ("clips", "tracks"):
+        left, right = index(before[group]), index(after[group])
+        defaults = {"x": 0, "y": 0, "volume": 1, "gainRanges": [], "muted": False}
+        for ident in sorted(left.keys() | right.keys()):
+            a, b = left.get(ident, {}), right.get(ident, {})
+            if a == b:
+                continue
+            def fields(item):
+                if not item:
+                    return {}
+                result = {k: v for k, v in item.items() if k not in ("id", "keyframes")}
+                if group == "clips":
+                    for k, v in defaults.items():
+                        result.setdefault(k, v)
+                result.update({"keyframes." + k: v for k, v in item.get("keyframes", {}).items()})
+                return result
+            x, y = fields(a), fields(b)
+            for key in sorted(x.keys() | y.keys()):
+                if x.get(key) != y.get(key):
+                    rows.append(dict(group=group, id=ident, field=key, before=x.get(key), after=y.get(key)))
+        if group == "tracks" and list(left) != list(right):
+            rows.append(dict(group=group, id="*", field="order", before=list(left), after=list(right)))
+    return rows
+
+
+def revision_pair(p, t, target):
+    integer(target, 1, t["revision"])
+    try:
+        return historical(p, t, target - 1), historical(p, t, target)
+    except FileNotFoundError as exc:
+        raise Error("EDIT_INVALID", "缺少修订快照，无法比较或回退") from exc
+
+
+def revert_ai(p, t, new, target):
+    before, after = revision_pair(p, t, target)
+    require(any(e["revision"] == target and e["source"] == "ai" and e.get("action") == "apply"
+                for e in t["history"]), "只能回退 AI 提交的剪辑批次")
+    a, b, live = (index(doc["clips"]) for doc in (before, after, t))
+    changed = {i for i in a.keys() | b.keys() if a.get(i) != b.get(i)}
+    later = {i for e in t["history"] if e["revision"] > target for i in e["ids"]}
+    affected = changed | {c["track"] for c in before["clips"] + after["clips"] if c["id"] in changed}
+    affected.update(c["id"] for c in t["clips"] if c.get("previous") in changed)
+    conflicts = (affected & later) | {i for i in changed if live.get(i) != b.get(i)}
+    if before["tracks"] != after["tracks"]:
+        # Track order, visibility and sound can affect later clips without changing their IDs.
+        conflicts.update(later)
+        new["tracks"] = before["tracks"]
+    if conflicts:
+        raise Error("EDIT_CONFLICT", "后续修改与该批次冲突，未回退", 409,
+                    dict(revision=t["revision"], ids=sorted(conflicts)))
+    # Preserve later layers. Restore deleted layers alongside their original siblings.
+    inserts = {}
+    anchor = None
+    for ident in a:
+        if ident in changed and ident not in b:
+            inserts.setdefault(anchor, []).append(a[ident])
+        elif ident in live:
+            anchor = ident
+    clips = inserts.get(None, [])
+    for c in new["clips"]:
+        ident = c["id"]
+        if ident in changed and ident not in a:
+            continue
+        clips.append(a[ident] if ident in changed else c)
+        clips.extend(inserts.get(ident, []))
+    new["clips"] = clips
+
+
 def plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors):
     old, cur = index(t["clips"]), index(new["clips"])
     impact = {
@@ -571,7 +641,7 @@ def plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors):
         impact[reason] = sorted(i for i in diff & old.keys() & cur.keys()
                                 if any(old[i].get(k) != cur[i].get(k) for k in fields))
     return dict(revision=t["revision"], rollbackRevision=t["revision"], durationAfter=new["duration"],
-                ids=event["ids"], start=event["start"], end=event["end"],
+                changes=field_changes(t, new), ids=event["ids"], start=event["start"], end=event["end"],
                 affectedClips=sorted({c["id"] for c in affected + neighbors}),
                 highImpact={k: v for k, v in impact.items() if v})
 
@@ -607,6 +677,9 @@ def commit(p, t, action, a, human, *, dry_run=False):
                     require(clip["kind"] in ("video", "audio"), "独立动画请逐镜核对后替换")
                     operation(new, dict(op="update", id=clip["id"], patch=dict(src=change["src"])), human)
             new.pop("keptSource", None)
+    elif action == "revertai" and human:
+        target = a["target"]
+        revert_ai(p, t, new, target)
     elif action == "apply":
         ops = a["operations"]
         require(isinstance(ops, list) and 0 < len(ops) <= 1000, "需要一批剪辑操作")
@@ -628,7 +701,7 @@ def commit(p, t, action, a, human, *, dry_run=False):
             raise Error('EDIT_LOCKED','相邻镜头已锁定',409)
     check_locks(t, new, human)
     validate(p, new)
-    if action in ("apply", "restore", "source"):
+    if action in ("apply", "restore", "source", "revertai"):
         new["undo"].append(rev)
         new["redo"] = []
     old, cur = index(t["clips"]), index(new["clips"])
@@ -664,6 +737,7 @@ def commit(p, t, action, a, human, *, dry_run=False):
                 "undo": "撤销",
                 "redo": "重做",
                 "restore": "恢复历史版本",
+                "revertai": f"回退 AI 第 {a.get('target')} 次修订",
                 "apply": "调整剪辑",
             }[action]
         )[:500],
@@ -754,6 +828,8 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 return {"aiScope": bound}
             if action == "history":
                 return {"revision": t["revision"], "history": t["history"]}
+            if action == "diff":
+                return dict(target=a["target"], changes=field_changes(*revision_pair(p, t, a["target"])))
             if action == "plan":
                 # Always simulate AI permissions, including requests from the workbench.
                 return commit(p, t, "apply", a, human=False, dry_run=True)
@@ -801,7 +877,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 if not (p / "edit/timeline.json").exists():
                     write(p / "edit/timeline.json", t)
             else:
-                if action in ("apply", "restore", "undo", "redo") or (human and action == "source"):
+                if action in ("apply", "restore", "undo", "redo") or (human and action in ("source", "revertai")):
                     t = commit(p, t, action, a, human)
                 elif action not in ("get", "open"):
                     raise Error("EDIT_INVALID", "未知剪辑指令")

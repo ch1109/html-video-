@@ -649,3 +649,81 @@ def test_plan_adjacent_transition_and_ai_permissions(project):
     with pytest.raises(edit.Error) as exc:
         request(p, 'plan', human=True, revision=1, operations=[dict(op='update', id='a', patch={'locked': True})])
     assert exc.value.code == 'EDIT_LOCKED'
+
+
+def test_diff_matches_plan_and_preserves_history(project):
+    p = project
+    change(p, 0, title(), audio_clip())
+    ops = [dict(op='update', id='a', patch=dict(y=12, text='新字幕', duration=85)),
+           dict(op='update', id='voice', patch=dict(volume=0.4)), gain(20, 35)]
+    plan = request(p, 'plan', revision=1, operations=ops)
+    change(p, 1, *ops)
+    change(p, 2, dict(op='update', id='a', patch=dict(text='后来')))
+    ctx = ops_registry.Ctx(root=p.parent.parent, scope_project='P', levels=('read',))
+    result = ops_registry.call('edit.diff', dict(projectId='P', target=2), ctx)['result']
+    assert result['changes'] == plan['changes']
+    fields = {(row['id'], row['field']): (row['before'], row['after']) for row in result['changes']}
+    assert fields['a', 'text'] == ('标题', '新字幕') and fields['a', 'duration'] == (90, 85)
+    assert fields['a', 'y'] == (0, 12) and fields['voice', 'volume'] == (1, 0.4)
+    assert fields['voice', 'gainRanges'] == ([], [dict(start=10, end=25, gain=0.5)])
+    assert edit.get(p)['revision'] == 3
+
+
+def test_revert_ai_preserves_later_edits_and_undo(project):
+    p = project
+    op = ripple_fixture(p)
+    original = edit.get(p)
+    change(p, 1, op)
+    later = change(p, 2, dict(op='update', id='static', patch=dict(text='人工保留')), human=True)
+    result = request(p, 'revertai', human=True, revision=3, target=2)['timeline']
+    assert result['clips'] == [dict(c, text='人工保留') if c['id'] == 'static' else c for c in original['clips']]
+    assert result['revision'] == 4 and result['history'][-1]['action'] == 'revertai'
+    assert request(p, 'undo', revision=4)['timeline']['clips'] == later['clips']
+
+
+def test_revert_ai_conflict_is_atomic(project):
+    p = project
+    change(p, 0, title(), audio_clip())
+    change(p, 1, dict(op='update', id='a', patch=dict(text='AI')), gain(20, 40))
+    latest = change(p, 2, dict(op='update', id='a', patch=dict(text='人工')), human=True)
+    for human, target, rev, code in [(True, 2, 3, 'EDIT_CONFLICT'), (True, 3, 3, 'EDIT_INVALID'),
+                                     (True, 2, 2, 'EDIT_CONFLICT'), (False, 2, 3, 'EDIT_INVALID')]:
+        with pytest.raises(edit.Error) as exc:
+            request(p, 'revertai', human=human, revision=rev, target=target)
+        assert exc.value.code == code
+        if code == 'EDIT_CONFLICT':
+            assert 'a' in exc.value.details['ids']
+    assert edit.get(p) == latest and not (p / 'edit/history/4.ops.json').exists()
+
+
+def test_revert_ai_track_and_deleted_order(project):
+    p = project
+    ripple_fixture(p)
+    old = edit.get(p)
+    change(p, 1, dict(op='delete', id='b'), dict(op='delete', id='sub'),
+           dict(op='track', id='caption', index=0))
+    changes = request(p, 'diff', target=2)['changes']
+    assert any(row['field'] == 'order' for row in changes)
+    restored = request(p, 'revertai', human=True, target=2, revision=2)['timeline']
+    assert restored['tracks'] == old['tracks'] and restored['clips'] == old['clips']
+    change(p, 3, dict(op='track', id='title', patch={'hidden': True}))
+    current = change(p, 4, dict(op='update', id='a', patch={'text': '保留'}), human=True)
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'revertai', human=True, target=4, revision=4)
+    assert exc.value.code == 'EDIT_CONFLICT' and edit.get(p) == current
+
+
+def test_revert_ai_missing_snapshot_and_later_lock(project):
+    p = project
+    change(p, 0, title())
+    change(p, 1, dict(op='update', id='a', patch={'text': '新版'}))
+    locked = change(p, 2, dict(op='update', id='a', patch={'locked': True}), human=True)
+    with pytest.raises(edit.Error) as exc:
+        request(p, 'revertai', human=True, target=2, revision=3)
+    assert exc.value.code == 'EDIT_CONFLICT'
+    (p / 'edit/history/1.json').unlink()
+    for op in ('diff', 'revertai'):
+        with pytest.raises(edit.Error) as exc:
+            request(p, op, human=True, target=2, revision=3)
+        assert exc.value.code == 'EDIT_INVALID'
+    assert edit.get(p) == locked

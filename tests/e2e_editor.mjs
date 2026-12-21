@@ -1,3 +1,4 @@
+import { checkCompare } from "./editor_compare.mjs";
 import { checkShortcuts } from "./editor_shortcuts.mjs";
 import { checkMarkers } from "./editor_markers.mjs";
 import { checkClipboard } from "./editor_clipboard.mjs";
@@ -123,11 +124,16 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyClipboard = process.argv.includes("--clipboard-only");
   const onlyMarkers = process.argv.includes("--markers-only");
   const onlyShortcuts = process.argv.includes("--shortcuts-only");
-  const focused = onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const onlyCompare = process.argv.includes("--compare-only");
+  const focused = onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
   ];
+  if (onlyCompare || sizes.length) {
+    await page.setViewport({width: 1280, height: 720});
+    await checkCompare(page, api, cases.landscape, open, button);
+  }
   for (const [width, height] of sizes) {
     await page.setViewport({ width, height });
     await open(cases.template);

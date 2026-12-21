@@ -71,6 +71,7 @@ export type Track = {
   muted?: boolean;
 };
 export type Change = {
+  action?: string;
   revision: number;
   source: string;
   ids: string[];

@@ -807,6 +807,7 @@ def _edit_ops():
          {"path": S_STR, "source": S_STR, "purpose": S_STR, "license": {"enum": list(edit.media.UPLOAD_LICENSES)}}, ("path",)),
         ("plan", "只读预演 AI 剪辑，列出受影响片段、高影响改动与回退修订", batch, ("revision", "operations")),
         ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", batch, ("revision", "operations")),
+        ("diff", "对比指定剪辑修订与上一版的字段", {"target": S_INT}, ("target",)),
         ("history", "查看剪辑修订和受影响区间", {}, ()),
         ("restore", "将历史剪辑恢复为新修订", {**rev, "target": S_INT}, ("revision", "target")),
         ("undo", "撤销一批操作", rev, ("revision",)),
@@ -817,7 +818,7 @@ def _edit_ops():
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
-                 "read" if action in ("get", "inspect", "selection", "plan", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 "read" if action in ("get", "inspect", "selection", "plan", "diff", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
                  long=action in ("preview", "render", "separate"), rest=rest)
 
 

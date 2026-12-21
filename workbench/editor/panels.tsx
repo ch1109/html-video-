@@ -1,3 +1,4 @@
+import { FieldDiff } from "./comparison";
 import { Gallery, MotionControls } from "./gallery";
 import type { Drafts } from "./drafts";
 import { useState, useRef, useEffect } from "react";
@@ -17,7 +18,6 @@ import {
   Unlock,
   Diamond,
   Copy,
-  Play,
   RotateCcw,
 } from "lucide-react";
 import {
@@ -716,6 +716,7 @@ export function Records({
   range,
   readonly,
   compare,
+  revert,
   restore,
   notify,
 }: {
@@ -728,9 +729,12 @@ export function Records({
   range?: [number, number];
   readonly: boolean;
   compare: (n: number, x: Change) => void;
+  revert: (n: number) => void;
   restore: (n: number) => void;
   notify: (s: string) => void;
 }) {
+  const [confirmBatch, confirmRevert] = useState<number>();
+  useEffect(() => confirmRevert(undefined), [t.revision, readonly]);
   const [note, set] = useState(() => recall("note", ""));
   const [scope, choose] = useState("");
   const [saving, setSaving] = useState(false);
@@ -853,7 +857,7 @@ export function Records({
             disabled={!note.trim() || readonly || saving}
             onClick={async () => {
               if (!(await changeScope({ start: from, end }))) return;
-              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
+              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订、交接范围与锁定状态，用 edit.selection ${JSON.stringify({ projectId: pid, revision: t.revision, start: from, end })} 读取选区和相邻转场，先用 edit.plan 预演并核对影响和回退修订，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，局部降低音量用 rangeGain，start 和 end 用时间线帧，gain 为 0 到 1 的倍率。超出范围先向我确认。`;
               try {
                 await navigator.clipboard.writeText(prompt);
                 notify("已复制，请粘贴给 Codex 或 Claude Code");
@@ -899,16 +903,25 @@ export function Records({
           <p>
             {clock(x.start, t.fps)} — {clock(x.end, t.fps)}
           </p>
+          <FieldDiff target={x.revision} />
           <div>
             <button onClick={() => compare(x.revision - 1, x)}>修改前</button>
             <button onClick={() => compare(x.revision, x)}>
-              <Play />
               修改后
             </button>
             <button title="恢复这一版" onClick={() => restore(x.revision)}>
               <RotateCcw />
             </button>
           </div>
+          {x.source === "ai" && x.action === "apply" && (confirmBatch === x.revision ?
+            <div className="revertPrompt">
+              <p>只回退第 {x.revision} 次 AI 修改？后续冲突会中止回退。可撤销本次回退。</p>
+              <button disabled={readonly} data-revert-confirm onClick={() => {
+                confirmRevert(undefined);
+                revert(x.revision);
+              }}>确认回退</button>
+              <button onClick={() => confirmRevert(undefined)}>取消</button>
+            </div> : <button disabled={readonly} onClick={() => confirmRevert(x.revision)}>回退此批</button>)}
         </article>
       ))}
       {!ai && t.revision > 0 && (
