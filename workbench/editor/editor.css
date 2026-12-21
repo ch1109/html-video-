@@ -1142,3 +1142,25 @@ header .unsaved {
   color: #ffcc65;
 }
 .markerPin svg.lucide { width: 12px; height: 14px; fill: currentColor; }
+.shortcutHelp {
+  width: min(460px, 94vw);
+  max-height: 90vh;
+  padding: 20px;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  white-space: normal;
+}
+.shortcutHelp::backdrop { background: #0009; }
+.shortcutHelp h3 { margin: 0; }
+.shortcutHelp p { color: var(--faint); line-height: 1.6; }
+.shortcutHelp div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+}
+.shortcutHelp kbd { color: var(--accent); white-space: nowrap; }
+.shortcutHelp button { float: right; margin-top: 12px; }

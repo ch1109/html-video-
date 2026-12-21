@@ -1,3 +1,4 @@
+import { checkShortcuts } from "./editor_shortcuts.mjs";
 import { checkMarkers } from "./editor_markers.mjs";
 import { checkClipboard } from "./editor_clipboard.mjs";
 import { checkRipple } from "./editor_ripple.mjs";
@@ -121,7 +122,8 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyRipple = process.argv.includes("--ripple-only");
   const onlyClipboard = process.argv.includes("--clipboard-only");
   const onlyMarkers = process.argv.includes("--markers-only");
-  const focused = onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const onlyShortcuts = process.argv.includes("--shortcuts-only");
+  const focused = onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
@@ -379,6 +381,10 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   if (onlyMarkers || sizes.length) {
     await page.setViewport({ width: 1280, height: 720 });
     await checkMarkers(page, api, cases, open);
+  }
+  if (onlyShortcuts || sizes.length) {
+    await page.setViewport({ width: 1280, height: 720 });
+    await checkShortcuts(page, api, cases.landscape, open);
   }
   if (!focused) await concurrentEditors({browser, root, url, py, pid:cases.landscape, api});
   assert.deepEqual(errors, []);

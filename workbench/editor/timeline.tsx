@@ -1,3 +1,4 @@
+import { editorShortcut } from "./shortcuts";
 import { useMarkers } from "./markers";
 import { cloneClips } from "./clipboard";
 import { Ripple } from "./ripple";
@@ -359,16 +360,12 @@ export function Tracks({
   }
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
-      if (disabled || e.defaultPrevented || e.shiftKey || e.altKey || !(e.ctrlKey || e.metaKey) ||
-          document.querySelector("dialog[open], .modal, .recover") ||
-          (e.target as HTMLElement)?.closest?.("input,textarea,select,[contenteditable]")) return;
-      const key = e.key.toLowerCase();
-      if (key === "c" && picked.size && !window.getSelection()?.toString()) {
+      if (disabled) return;
+      const action = editorShortcut(e);
+      if ((action === "copy" && picked.size && !window.getSelection()?.toString()) ||
+          (action === "paste" && buffer.length)) {
         e.preventDefault();
-        if (!e.repeat) void command("copy");
-      } else if (key === "v" && buffer.length) {
-        e.preventDefault();
-        if (!e.repeat) void command("paste");
+        void command(action);
       }
     }
     window.addEventListener("keydown", shortcut);

@@ -1,3 +1,4 @@
+import { editorShortcut, ShortcutHelp } from "./shortcuts";
 import { useDrafts, Recovery } from "./drafts";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { createRoot } from "react-dom/client";
@@ -489,32 +490,32 @@ function App({ initial }: { initial: Doc }) {
   useEffect(() => {
     function keys(e: KeyboardEvent) {
       if (drafts.issue || output) return;
-      if ((e.target as HTMLElement)?.matches("input,textarea,select")) return;
-      if (e.key === "Escape" && !document.fullscreenElement) {
-        select("");
-        setOld(undefined);
-        setLoop(undefined);
-        return;
+      const action = editorShortcut(e);
+      if (!action || action === "copy" || action === "paste") return;
+      if (action === "clear" && document.fullscreenElement) return;
+      e.preventDefault();
+      switch (action) {
+        case "clear":
+          select("");
+          setOld(undefined);
+          setLoop(undefined);
+          break;
+        case "in":
+          setLoop([frame, loop && loop[1] > frame ? loop[1] : t.duration]);
+          break;
+        case "out":
+          setLoop([loop && loop[0] <= frame ? loop[0] : 0, frame + 1]);
+          break;
+        case "play": player.current?.toggle(); break;
+        case "back": seek(frame - 1); break;
+        case "forward": seek(frame + 1); break;
+        case "delete":
+        case "split": cmd(action); break;
+        case "undo":
+        case "redo":
+          if (!disabled && live[action].length) void change(action);
+          break;
       }
-      if (e.key.toLowerCase() === "i" && !e.metaKey && !e.ctrlKey) {
-        setLoop([frame, loop && loop[1] > frame ? loop[1] : t.duration]);
-        return;
-      }
-      if (e.key.toLowerCase() === "o" && !e.metaKey && !e.ctrlKey) {
-        setLoop([loop && loop[0] <= frame ? loop[0] : 0, frame + 1]);
-        return;
-      }
-      if (e.code === "Space") {
-        e.preventDefault();
-        player.current?.toggle();
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        e.preventDefault();
-        seek(frame + (e.key === "ArrowLeft" ? -1 : 1));
-      } else if (e.key === "Backspace" || e.key === "Delete") cmd("delete");
-      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
-        e.preventDefault();
-        change(e.shiftKey ? "redo" : "undo");
-      } else if (e.key === "s" && !e.metaKey && !e.ctrlKey) cmd("split");
     }
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
@@ -703,6 +704,7 @@ function App({ initial }: { initial: Doc }) {
             <Redo2 />
           </button>
           <span className="spacer" />
+          <ShortcutHelp />
           <button onClick={() => show("历史")}>
             <History />
             <span>历史版本</span>
