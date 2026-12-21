@@ -392,7 +392,7 @@ export function Inspector({
   t: Timeline;
   frame: number;
   range?: [number, number];
-  applyGain: (start: number, end: number, gain: number) => void;
+  applyGain: (start: number, end: number, gain: number, rampFrames?: number) => void;
   patch: (x: Partial<Clip>) => void;
   seek: (f: number) => void;
   drafts: Drafts;
@@ -401,6 +401,7 @@ export function Inspector({
 }) {
   const f = clamp(frame - c.start, 0, c.duration - 1),
     audio = c.kind === "audio";
+  const [smoothGain, setSmoothGain] = useState(false);
   const lo = Math.max(c.start, range?.[0] ?? 0);
   const hi = Math.min(c.start + c.duration, range?.[1] ?? 0);
   function field(
@@ -608,6 +609,11 @@ export function Inspector({
                   <p>
                     仅调整 {lo} – {hi - 1} 帧，保留原有音量曲线。
                   </p>
+                  <label className="line">
+                    <input type="checkbox" checked={smoothGain} disabled={hi - lo < 3}
+                      onChange={e => setSmoothGain(e.target.checked)} />
+                    {hi - lo < 3 ? "短渐变至少需 3 帧" : `短渐变 · 两端各 ${Math.min(3, Math.floor((hi - lo - 1) / 2))} 帧`}
+                  </label>
                   <div className="groups">
                     {[0, 0.25, 0.5, 0.75, 1].map((gain) => (
                       <button
@@ -618,7 +624,7 @@ export function Inspector({
                             ? "恢复原音量"
                             : `保留原音量的 ${gain * 100}%`
                         }
-                        onClick={() => applyGain(lo, hi, gain)}
+                        onClick={() => applyGain(lo, hi, gain, smoothGain && gain !== 1 ? 3 : 0)}
                       >
                         {gain === 1
                           ? "恢复"
@@ -634,7 +640,7 @@ export function Inspector({
                 <div className="line" key={r.start}>
                   <button onClick={() => seek(c.start + r.start)}>
                     {c.start + r.start} – {c.start + r.end - 1} 帧 ·{" "}
-                    {+(r.gain * 100).toFixed(2)}%
+                    {+(r.gain * 100).toFixed(2)}%{r.ramp && " · 渐变"}
                   </button>
                   <button
                     disabled={!!drafts.batch}

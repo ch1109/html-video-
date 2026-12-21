@@ -47,7 +47,7 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 | update | `id` 和 `patch`，替换素材时同时设置 `kind`、`src`、`offset` 和可用时长 |
 | delete | `id` |
 | rippleDelete | `id` 指定一个片段，`tracks` 为含其所在轨道的非重复轨道 ID 数组。例如 `{"op":"rippleDelete","id":"intro","tracks":["title","caption"]}`。锁定、重叠或越权时拒绝整批。 |
-| rangeGain | 音视频片段 `id`、时间线整数帧 `start` 和 `end`、原音量倍率 `gain`（0 到 1） |
+| rangeGain | 音视频片段 `id`、时间线整数帧 `start` 和 `end`、原音量倍率 `gain`（0 到 1），可选 `rampFrames`（0 到 3 的整数，默认 0） |
 | track | 轨道 `id`、`patch` 中的 `hidden`、`muted` 或排序 `index`，排序序号位于操作顶层 |
 
 八条轨道为 `title caption motion overlay video voice music sfx`。上方轨道覆盖下方轨道。片段支持 `video image audio text shape canvas pending`。通过 `edit.assets` 查本项目和共享库路径，`edit.upload` 从 `inbox/` 或项目目录导入。新分镜占位 `pending` 需要替换或删除后方可完整导出。`edit.media` 支持 `info wave strip proxy`。高分辨率 MP4 可自动使用本地代理，正式合成读取原件。生成素材可放在项目的 `edit/generated/` 下。导出检查记录位于 `edit/checks/`，成片、审片快照、字幕和质检沿用版本流程。验收由用户决定。
@@ -76,6 +76,8 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 ## 区间音量
 
 选中音频或带声音的视频，用 I、O 标出区间。在「属性 → 区间音量」选择静音、25%、50%、75% 或恢复。面板显示选区与当前片段重叠的实际帧范围。点已有记录可定位，点「恢复此段」清除该条倍率。锁定片段或轨道不能修改。
+
+勾选「短渐变」后再点倍率，选区内两端各用最多 3 帧从相邻倍率线性过渡，中间至少保留 1 帧目标倍率。选区不足 3 帧时直接切换。渐变静音的边缘仍有声音，需要整段无声时关闭渐变再点静音。取消勾选后重新点倍率可去掉渐变。「恢复」直接清除所选范围的倍率。开关默认关闭，不回写旧工程。CLI 和 MCP 在 `rangeGain` 操作中传 `rampFrames` 指定每端过渡帧数，省略或传 0 保持直接切换。
 
 播放器将原音量关键帧、淡入淡出和区间倍率相乘。重复设置会覆盖重叠部分，不叠乘。选区以外保留原值。恢复倍率不会解除整轨静音。切分时左右两段分别继承对应区间，裁剪会移除裁掉的范围。静音或音量跳变的边界请用耳机复听。
 

@@ -53,7 +53,10 @@ export type Clip = Motion & {
   rotation?: number;
   opacity?: number;
   volume?: number;
-  gainRanges?: { start: number; end: number; gain: number }[];
+  gainRanges?: {
+    start: number; end: number; gain: number;
+    ramp?: { start: number; end: number; frames: number; left: number; right: number };
+  }[];
   crop?: number;
   fadeIn?: number;
   fadeOut?: number;
@@ -195,9 +198,15 @@ function Font({ url, family }: { url: string; family: string }) {
   return null;
 }
 export function gainAt(c: Clip, frame: number) {
-  return (
-    c.gainRanges?.find((r) => r.start <= frame && frame < r.end)?.gain ?? 1
-  );
+  const span = c.gainRanges?.find(r => r.start <= frame && frame < r.end);
+  if (!span) return 1;
+  const { ramp, gain } = span;
+  if (!ramp) return gain;
+  const left = frame - ramp.start, right = ramp.end - 1 - frame;
+  const distance = Math.min(left, right);
+  if (distance >= ramp.frames) return gain;
+  const edge = left < right ? ramp.left : ramp.right;
+  return gain + (edge - gain) * (ramp.frames - distance) / (ramp.frames + 1);
 }
 function fadeAt(c: Clip, frame: number) {
   return Math.min(
@@ -208,6 +217,25 @@ function fadeAt(c: Clip, frame: number) {
 }
 export function volumeAt(c: Clip, frame: number) {
   return value(c, "volume", frame, 1) * fadeAt(c, frame) * gainAt(c, frame);
+}
+// Renderers evaluate variable volume per audio packet. Give each short ramp
+// step its own exact trim so a packet cannot carry the previous step over.
+function RampAudio({ c, src }: { c: Clip; src: string }) {
+  const cuts = new Set([0, c.duration]);
+  for (const span of c.gainRanges || []) {
+    if (!span.ramp) continue;
+    for (let i = 0; i <= span.ramp.frames; i++) {
+      cuts.add(Math.min(span.end, span.start + i));
+      cuts.add(Math.max(span.start, span.end - i));
+    }
+  }
+  const points = [...cuts].sort((a, b) => a - b);
+  return <>{points.slice(1).map((end, i) => {
+    const start = points[i];
+    return <Sequence layout="none" key={start} from={start} durationInFrames={end - start}>
+      <Audio src={src} trimBefore={c.offset + start} volume={f => volumeAt(c, start + f)} />
+    </Sequence>;
+  })}</>;
 }
 function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
   const f = useCurrentFrame(),
@@ -224,7 +252,8 @@ function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
     muted: !!(tr.muted || c.muted),
     volume: (frame: number) => volumeAt(c, frame),
   };
-  if (c.kind === "audio") return missing ? null : <Audio {...sound} />;
+  const ramped = render && !missing && !sound.muted && c.gainRanges?.some(r => r.ramp);
+  if (c.kind === "audio") return missing ? null : ramped ? <RampAudio c={c} src={src} /> : <Audio {...sound} />;
   const t =
       1 -
       Math.pow(
@@ -294,6 +323,7 @@ function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
         outline: selected ? `3px solid #57f3da` : undefined,
       }}
     >
+      {ramped && c.kind === "video" && <RampAudio c={c} src={src} />}
       <div
         style={{
           ...style,
@@ -325,6 +355,7 @@ function Layer({ c, p, tr }: { c: Clip; p: Props; tr: Track }) {
         ) : c.kind === "video" || c.kind === "canvas" ? (
           <OffthreadVideo
             {...sound}
+            muted={sound.muted || !!ramped}
             transparent={/\.(webm|mov)$/i.test(src)}
             style={style}
           />

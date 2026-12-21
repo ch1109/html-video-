@@ -504,3 +504,35 @@ def test_ripple_middle_retains_prefix_and_unselected_track(project):
     assert c['start'] == 30 and c['offset'] == 60
     assert not {'previous', 'transition', 'transitionMode', 'transitionFrames'}.intersection(c)
     assert request(project, 'undo', revision=2)['timeline']['clips'] == before['clips']
+
+
+def test_gain_ramp_scope_and_preserved_edges(project):
+    change(project, 0, audio_clip(), gain(20, 60, 0.25))
+    scope = dict(start=30, end=50)
+    after = request(project, 'apply', revision=1, scope=scope,
+                    operations=[dict(gain(30, 50), rampFrames=3)])['timeline']
+    left, mid, right = after['clips'][0]['gainRanges']
+    assert left == dict(start=10, end=20, gain=0.25)
+    assert right == dict(start=40, end=50, gain=0.25)
+    assert mid['ramp'] == dict(start=20, end=40, frames=3, left=0.25, right=0.25)
+    assert after['history'][-1]['scope'] == scope
+    assert request(project, 'undo', revision=2)['timeline']['clips'][0]['gainRanges'] == [
+        dict(start=10, end=50, gain=0.25)]
+
+
+@pytest.mark.parametrize('invalid', [-1, 4, 1.5, True])
+def test_gain_ramp_rejects_invalid_length(project, invalid):
+    before = change(project, 0, audio_clip())
+    with pytest.raises(edit.Error):
+        change(project, 1, dict(gain(30, 50), rampFrames=invalid))
+    assert edit.get(project) == before
+
+
+def test_gain_ramp_short_and_disabled(project):
+    change(project, 0, audio_clip())
+    t = change(project, 1, dict(gain(20, 23), rampFrames=3))
+    assert t['clips'][0]['gainRanges'][0]['ramp']['frames'] == 1
+    t = change(project, 2, dict(gain(20, 23), rampFrames=0))
+    assert t['clips'][0]['gainRanges'] == [dict(start=10, end=13, gain=0.5)]
+    t = change(project, 3, dict(gain(20, 22, 0), rampFrames=3))
+    assert t['clips'][0]['gainRanges'][0] == dict(start=10, end=12, gain=0)

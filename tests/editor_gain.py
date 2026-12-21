@@ -41,6 +41,9 @@ def main():
         picture, before = sample(p, t['revision'])
         scope = dict(start=60, end=90)
         dispatch('scope', **scope)
+        alternate = root / 'smooth'
+        shutil.copytree(root / 'projects', alternate / 'projects')
+        shutil.copytree(root / 'media', alternate / 'media')
         after = dispatch('apply', scope=scope, operations=[dict(op='rangeGain', id='music', gain=0.5, **scope)])
         adjusted, audio = sample(p, after['timeline']['revision'])
         assert adjusted == picture and len(before) == len(audio)
@@ -48,6 +51,19 @@ def main():
         ratios = [rms(audio, a, b)/rms(before, a, b) for a, b in [(36, 54), (66, 84), (96, 114)]]
         print(json.dumps(dict(ratios=ratios)))
         assert all(abs(actual-expected) < 0.03 for actual, expected in zip(ratios, [1, 0.5, 1]))
+
+        # Separate fixture at the same revision, one scoped edit per copy.
+        root = alternate
+        p = root / 'projects' / pid
+        smooth = dispatch('apply', scope=scope, operations=[
+            dict(op='rangeGain', id='music', gain=0.5, rampFrames=3, **scope)])
+        image, ramped = sample(p, smooth['timeline']['revision'])
+        assert image == picture and len(ramped) == len(before)
+        levels = [rms(ramped, f, f+1)/rms(before, f, f+1) for f in (60,61,62,87,88,89)]
+        print(json.dumps(dict(ramp=levels)), flush=True)
+        assert all(abs(a-b) < 0.08 for a,b in zip(levels, [0.875,0.75,0.625,0.625,0.75,0.875]))
+        for a,b,factor in [(36,54,1), (66,84,0.5), (96,114,1)]:
+            assert abs(rms(ramped,a,b)/rms(before,a,b)-factor) < 0.03
 
 
 if __name__ == '__main__':

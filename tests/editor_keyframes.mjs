@@ -82,3 +82,32 @@ for (const ease of ["linear", "in", "out", "smooth", "bezier", "spring"]) {
   }
 }
 console.log({ gainChecks });
+
+// Use the service's real serialized ranges, including clipped ramp anchors.
+const ramps = JSON.parse(execFileSync('.venv/bin/python', ['-c', `
+import copy,json
+from tools.edit import operation, gain_at
+c=dict(id='a', kind='audio', offset=0, start=10, duration=90, volume=0.8, fadeIn=5, fadeOut=5)
+t=dict(clips=[c], tracks=[])
+def apply(op, **args): operation(t, dict(op=op,id='a',**args), True)
+apply('rangeGain', start=30, end=60, gain=0.5, rampFrames=3)
+original=copy.deepcopy(c)
+apply('rangeGain', start=32, end=39, gain=0, rampFrames=3)
+changed=copy.deepcopy(c)
+apply('trim', start=31, end=60)
+apply('split', frame=58, newId='b')
+print(json.dumps([original,changed,t['clips'],[gain_at(changed,f) for f in range(90)]]))
+`], {encoding:'utf8'}));
+const [original, changed, parts, expected] = ramps;
+const {gainAt} = mod.exports;
+for (let f = 0; f < 90; f++) {
+  const factor = f < 20 || f >= 50 ? 1 : 0.5 + Math.max(0, 23-f, f-46) / 8;
+  assert.equal(gainAt(original, f), factor);
+  assert.equal(volumeAt(original, f), 0.8 * Math.min(1, f/5, (90-f)/5) * factor);
+  assert.equal(gainAt(changed, f), expected[f]);
+  if (f < 22 || f >= 29) assert.equal(expected[f], factor);
+}
+for (const part of parts)
+  for (let f = 0; f < part.duration; f++)
+    assert.equal(gainAt(part, f), expected[part.start - 10 + f]);
+console.log('ramp: 90 frames, overlay, trim and split matched');

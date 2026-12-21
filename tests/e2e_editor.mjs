@@ -277,6 +277,21 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
     const music = () =>
       api(id, "get", {}).timeline.clips.find((c) => c.id === "music");
     assert.deepEqual(music().gainRanges, [{ start: 60, end: 90, gain: 0.5 }]);
+    const toggle = '.range-gain input[type="checkbox"]';
+    assert.equal(await page.$eval(toggle, e => e.checked), false);
+    for (const enabled of [true, false]) {
+      await page.click(toggle);
+      const [response] = await Promise.all([
+        page.waitForResponse(r => r.url().endsWith('/edit/apply')),
+        page.click('.range-gain [title="保留原音量的 50%"]'),
+      ]);
+      assert.equal(response.status(), 200);
+      const span = {start:60, end:90, gain:0.5};
+      if (enabled) span.ramp = {start:60, end:90, frames:3, left:1, right:1};
+      assert.deepEqual(music().gainRanges, [span]);
+      await page.waitForFunction(on => document.querySelector('.range-gain button:not([title])')?.innerText.includes('渐变') === on, {}, enabled);
+    }
+    console.log('gain ramp on/off', width, 'ok');
     await button("恢复此段");
     await page.waitForFunction(
       () =>

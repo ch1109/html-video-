@@ -174,10 +174,19 @@ def validate(p, t):
             require(c["kind"] in ("audio", "video") and isinstance(c["gainRanges"], list), "区间音量仅适用于音视频")
             last_end = 0
             for span in c["gainRanges"]:
-                require(isinstance(span, dict) and set(span) == {"start", "end", "gain"})
+                require(isinstance(span, dict) and set(span) in ({"start", "end", "gain"}, {"start", "end", "gain", "ramp"}))
                 start = integer(span["start"], last_end, c["duration"] - 1)
                 last_end = integer(span["end"], start + 1, c["duration"])
                 numeric("volume", span["gain"])
+                if "ramp" in span:
+                    ramp = span["ramp"]
+                    require(isinstance(ramp, dict) and set(ramp) == {"start", "end", "frames", "left", "right"})
+                    integer(ramp["start"], -100000000, start)
+                    integer(ramp["end"], last_end, 200000000)
+                    integer(ramp["frames"], 1, min(3, (ramp["end"] - ramp["start"] - 1) // 2))
+                    for side in ("left", "right"):
+                        numeric("volume", ramp[side])
+                        require(ramp[side] <= 1)
         if "params" in c:
             require(
                 c["kind"] == "canvas" and isinstance(c["params"], dict), "镜头参数无效"
@@ -291,12 +300,32 @@ def check_locks(before, after, human):
 
 def crop_gain(c, start, end):
     """Keep half-open ranges in clip-local coordinates when the clip is cut."""
-    ranges = [dict(start=max(start, r["start"]) - start, end=min(end, r["end"]) - start, gain=r["gain"])
-              for r in c.get("gainRanges", []) if r["end"] > start and r["start"] < end]
+    ranges = []
+    for r in c.get("gainRanges", []):
+        if r["end"] <= start or r["start"] >= end:
+            continue
+        part = dict(r, start=max(start, r["start"]) - start, end=min(end, r["end"]) - start)
+        # Keep original ramp coordinates even if a cut lands inside a fade.
+        if "ramp" in r:
+            ramp = r["ramp"]
+            part["ramp"] = dict(ramp, start=ramp["start"] - start, end=ramp["end"] - start)
+        ranges.append(part)
     if ranges:
         c["gainRanges"] = ranges
     else:
         c.pop("gainRanges", None)
+
+
+def gain_at(c, frame):
+    for span in c.get("gainRanges", []):
+        if span["start"] <= frame < span["end"]:
+            target = span["gain"]
+            if ramp := span.get("ramp"):
+                for side, distance in (("left", frame - ramp["start"]), ("right", ramp["end"] - 1 - frame)):
+                    if distance < ramp["frames"]:
+                        return target + (ramp[side] - target) * (ramp["frames"] - distance) / (ramp["frames"] + 1)
+            return target
+    return 1
 
 
 def set_gain(c, op):
@@ -306,6 +335,7 @@ def set_gain(c, op):
     end = integer(op["end"], start + 1, limit)
     numeric("volume", op["gain"])
     lo, hi = start - c["start"], end - c["start"]
+    frames = min(integer(op.get("rampFrames", 0), 0, 3), (hi - lo - 1) // 2)
     spans = []
     for r in c.get("gainRanges", []):
         if r["start"] < lo:
@@ -313,10 +343,15 @@ def set_gain(c, op):
         if r["end"] > hi:
             spans.append(dict(r, start=max(hi, r["start"])))
     if op["gain"] != 1:
-        spans.append(dict(start=lo, end=hi, gain=op["gain"]))
+        span = dict(start=lo, end=hi, gain=op["gain"])
+        if frames:
+            span["ramp"] = dict(start=lo, end=hi, frames=frames,
+                                left=gain_at(c, lo - 1), right=gain_at(c, hi))
+        spans.append(span)
     merged = []
     for r in sorted(spans, key=lambda item: item["start"]):
-        if merged and merged[-1]["end"] == r["start"] and merged[-1]["gain"] == r["gain"]:
+        if (merged and "ramp" not in r and "ramp" not in merged[-1]
+                and merged[-1]["end"] == r["start"] and merged[-1]["gain"] == r["gain"]):
             merged[-1]["end"] = r["end"]
         else:
             merged.append(r)
