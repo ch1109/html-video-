@@ -28,12 +28,9 @@ def fingerprint(p: Path) -> str:
 
 
 def gate_implemented(p: Path, proj: dict) -> list[str]:
-    miss = need(p, "output_video.html")
-    if miss:
-        return miss
-    if not ((p / "STYLE_PACK.md").exists() or (p / "tokens.css").exists()):
-        return ["ARTIFACT_MISSING:STYLE_PACK.md 或 tokens.css"]
-    return []
+    # A self-contained director page has no dependency on a separate style guide.
+    # When supplied, both tokens and the guide still participate in the fingerprint.
+    return need(p, "output_video.html")
 
 
 def gate_checked(p: Path, proj: dict) -> list[str]:
@@ -184,6 +181,7 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
     height = int(delivery.get("height", 1920))
     fps = int(delivery.get("fps", 30))
     dur_sec = duration_sec(p, proj)
+    initial_fingerprint = director_fingerprint(p)
     audio_args: list[str] = []
     audio_mode = delivery.get("audio", "required")
     if audio_mode != "none":
@@ -220,6 +218,21 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
     # S15：stderr（逐帧进度「[export] n/m frames」）边渲染边写进日志，工作台「任务进度」据此显示百分比
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", encoding="utf-8") as lf:
+        from tools import shot_cache
+        try:
+            info = shot_cache.encode(p, proj, p / out_rel, lf, audio=audio_args[-1] if audio_args else None)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            # Preserve completed shots and use normal export for unsupported codecs.
+            if director_fingerprint(p) != initial_fingerprint:
+                res.add_issue("STALE_CHECK", "工程已改变，请重新检查", location=str(p))
+                return None
+            lf.write(f"\n片段合成未完成，转为整片渲染 {exc}\n")
+            info = None
+        if info:
+            fp = info.pop("fingerprint")
+            meta = {"command": "studio.py render (independent canvas)", "engine": "html-director",
+                    "log": str(log.relative_to(p)), "wallSec": info["wallSec"], "segments": info}
+            return fp, meta, info["wallSec"]
         lf.write("--- stderr（实时） ---\n")
         lf.flush()
         cp = subprocess.run(cmd, cwd=ROOT, env=privacy_env(), stdout=subprocess.PIPE, stderr=lf, text=True, timeout=1800)
@@ -242,7 +255,10 @@ def render(p: Path, proj: dict, out_rel: str, quality: str, log: Path, res: Resu
         "wallSec": wall,
         "log": str(log.relative_to(p)),
     }
-    return director_fingerprint(p), meta, wall
+    if director_fingerprint(p) != initial_fingerprint:
+        res.add_issue("STALE_CHECK", "生成视频期间工程已改变，请重新检查", location=str(p))
+        return None
+    return initial_fingerprint, meta, wall
 
 
 SPEC = EngineSpec(

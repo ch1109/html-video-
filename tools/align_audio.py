@@ -27,7 +27,7 @@ from zhconv import convert
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools import _hf, _privacy  # noqa: E402
+from tools import _hf, _privacy, voice_book  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,7 +133,8 @@ def project(script: str, units: list[dict], fps: float, audio_duration: float | 
         t["startFrame"], t["endFrameExclusive"] = to_frames(t["start"], t["end"], fps)
     cov = matched / len(tokens) if tokens else 0.0
     return {"fps": fps, "rounding": ROUNDING, "tokens": tokens, "sentences": _sentences(tokens),
-            "diffs": diffs, "coverage": round(cov, 4)}
+            "diffs": diffs, "coverage": round(cov, 4),
+            "diffTokenRanges": [[i, j] for op, i, j, _, _ in sm.get_opcodes() if op != "equal"]}
 
 
 def _sentences(tokens: list[dict]) -> list[dict]:
@@ -290,7 +291,9 @@ def content_check(script: str, asr_units: list[dict], fps: float) -> dict:
     real = [d for d in r["diffs"] if d["op"] != "insert" or d["transcript"].strip()]
     # 内容差异不按比例放行：一个数字念错就是事实错误（S0 实测 37 字错 1 字覆盖率仍 0.97）
     state = "pass" if not real else ("fail" if coverage_state(r["coverage"]) == "fail" else "needs-review")
-    return {"state": state, "coverage": r["coverage"], "diffs": real}
+    return {"state": state, "coverage": r["coverage"], "diffs": real,
+            "diffTokenRanges": [span for d, span in zip(r["diffs"], r["diffTokenRanges"])
+                                if d["op"] != "insert" or d["transcript"].strip()]}
 
 
 ENGINES = {"funasr": engine_funasr, "whisperx": engine_whisperx, "hf-transcribe": engine_hf_transcribe}
@@ -322,6 +325,7 @@ def main(argv: list[str] | None = None) -> int:
     if not audio.exists():
         res.add_issue("AUDIO_MISSING", "音频文件不存在", location=str(audio))
         return res.emit(a.project)
+    audio_hash = voice_book.file_sha256(audio)
     script = Path(a.script).read_text(encoding="utf-8").strip()
     try:
         units, model = ENGINES[a.engine](audio, script)
@@ -333,9 +337,8 @@ def main(argv: list[str] | None = None) -> int:
     dur = probe_duration(audio)
     out = project(script, units, a.fps, dur)
     out = {"engine": a.engine, "model": model, "audio": str(audio), "audioDurationSec": dur,
-           "rawUnits": units, **out}
+           "rawUnits": units, "audioSha256": audio_hash, "scriptSha256": voice_book.script_hash(script), **out}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     res.artifacts.append(a.out)
     res.add_check(Check("coverage", coverage_state(out["coverage"]), out["coverage"],
                         f"{len(out['diffs'])} 处转写差异，已以原脚本为准"))
@@ -350,7 +353,15 @@ def main(argv: list[str] | None = None) -> int:
         except EngineUnavailable as e:
             res.add_check(Check("content-match", "not-tested", None, f"{CONTENT_ENGINE} 不可用: {e}"))
     pa = pause_agreement(out["tokens"], detect_silences(audio), a.fps)
+    if voice_book.file_sha256(audio) != audio_hash:
+        res.add_issue("AUDIO_CHANGED", "对齐期间录音被替换，请重新对齐")
+        return res.emit(a.project)
     out["pauseAgreement"] = pa
+    if a.project and audio.resolve().is_relative_to(Path(a.project).resolve()):
+        try:
+            voice_book.archive(Path(a.project), audio, out)
+        except (OSError, ValueError) as exc:
+            res.metrics["archiveWarning"] = str(exc)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     res.add_check(Check("pause-agreement", pa["state"],
                         None if pa["maxErrorSec"] is None else round(pa["maxErrorSec"] * a.fps, 1),

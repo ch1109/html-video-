@@ -105,11 +105,11 @@ def render_frames(proj_dir: Path, since: float) -> dict[str, Any] | None:
     return out
 
 
-def _job_view(root: Path, pid: str, job: dict[str, Any]) -> dict[str, Any]:
+def job_view(root: Path, pid: str, job: dict[str, Any]) -> dict[str, Any]:
     started = _ts(job.get("startedAt"))
     action = str(job.get("action") or "")
-    frames = render_frames(Path(root) / "projects" / pid, started) if action == "render" else None
-    return {"action": action, "label": _JOB_LABEL.get(action, "处理中"), "startedAt": job.get("startedAt"),
+    frames = render_frames(Path(root) / "projects" / pid, started) if action in ("render", "revise", "first_cut") else None
+    return {"action": action, "label": "生成视频" if frames else _JOB_LABEL.get(action, "处理中"), "startedAt": job.get("startedAt"),
             "elapsedSec": int(max(0, time.time() - started)) if started else None, "frames": frames}
 
 
@@ -221,14 +221,19 @@ def timing(root: Path, task: dict[str, Any]) -> dict[str, Any]:
 _SENT = {"open", "reopened", "in_progress"}
 
 
-def sent_feedback(proj_dir: Path) -> int:
-    """已交给 Agent、还没改好的意见条数（草稿不算）。"""
+def _revision_counts(proj_dir: Path) -> tuple[int, int]:
+    """Count user submissions and actual claims separately."""
     data = _read_json(proj_dir / "review" / "feedback.json")
     items = data.get("items") if isinstance(data, dict) else data
     if not isinstance(items, list):
-        return 0
-    return sum(1 for f in items if isinstance(f, dict) and not f.get("draft")
-               and f.get("status", "open") in _SENT)
+        return 0, 0
+    pending = [f for f in items if isinstance(f, dict) and not f.get("draft")
+               and f.get("author") != "agent" and f.get("status", "open") in _SENT]
+    return len(pending), sum(f.get("status") == "in_progress" for f in pending)
+
+
+def sent_feedback(proj_dir: Path) -> int:
+    return _revision_counts(proj_dir)[0]
 
 
 def progress(root: Path, task: dict[str, Any]) -> dict[str, Any]:
@@ -240,7 +245,7 @@ def progress(root: Path, task: dict[str, Any]) -> dict[str, Any]:
     pst = (proj or {}).get("status")
     jobs = running_jobs(root, pid) if pid else []
     job = next((j for j in jobs if j.get("action") == "render"), None) or (jobs[0] if jobs else None)
-    out: dict[str, Any] = {"waitingFor": "agent", "job": _job_view(root, pid, job) if job else None,
+    out: dict[str, Any] = {"waitingFor": "agent", "job": job_view(root, pid, job) if job else None,
                            "blocked": None, "cancelled": False, "timeline": timeline(task),
                            "timing": timing(root, task)}
 
@@ -256,14 +261,23 @@ def progress(root: Path, task: dict[str, Any]) -> dict[str, Any]:
         return stage(0, "已取消")
     if pst in ("blocked", "failed"):
         out["blocked"] = {"reason": _blocked_reason(proj or {})}
+    if out["job"] and out["job"]["frames"]:
+        return stage(4)
     # 看片后把意见交给了 Agent：轮到 Agent 按意见修改，而不是继续等你看
-    if st in ("delivered", "in_progress") and proj is not None and sent_feedback(root / "projects" / str(pid)):
+    if st in ("delivered", "in_progress") and proj is not None:
+        pending, claimed = _revision_counts(root / "projects" / str(pid))
+    else:
+        pending, claimed = 0, 0
+    if pending:
+        out["inProgressFeedbackCount"] = claimed
         if job and job.get("action") == "render":
             return stage(4)
         if job and job.get("action") == "check":
             return stage(3)
-        return stage(2, "按你的意见修改")
-    if st == "delivered" or (st == "in_progress" and pst == "awaiting_review" and not job):
+        return stage(2, "按你的意见修改" if claimed else "已提交，等待返修")
+    if st == "in_progress" and pst == "awaiting_review" and not job:
+        return stage(4, "已生成，等 Agent 交付")
+    if st == "delivered" and not out["blocked"]:
         out["waitingFor"] = "user"
         return stage(5, "做好了，等你看")
     if st in ("queued", "rejected") or not pid or proj is None:

@@ -1,0 +1,714 @@
+import { Gallery, MotionControls } from "./gallery";
+import type { Drafts } from "./drafts";
+import { useState, useRef, useEffect } from "react";
+import {
+  FolderOpen,
+  Type,
+  Music2,
+  Shapes,
+  WandSparkles,
+  Blend,
+  Upload,
+  Plus,
+  Replace,
+  Search,
+  X,
+  Lock,
+  Unlock,
+  Diamond,
+  Copy,
+  Play,
+  RotateCcw,
+} from "lucide-react";
+import {
+  file,
+  value,
+  clamp,
+  type Timeline,
+  type Clip,
+  type Change,
+} from "./composition";
+import { type Asset, api, clock, pid, recall, remember } from "./api";
+import { Art } from "./timeline";
+const tabs = [
+  ["素材", FolderOpen],
+  ["文字", Type],
+  ["音频", Music2],
+  ["动效", Shapes],
+  ["特效", WandSparkles],
+  ["转场", Blend],
+] as const;
+export const animations = {
+  none: "无动画",
+  rise: "向上浮现",
+  zoom: "放大入场",
+  pulse: "呼吸",
+  wipe: "横向揭示",
+};
+export function Library({
+  assets,
+  t,
+  frame,
+  effect,
+  selected,
+  replacing,
+  cancel,
+  add,
+  insert,
+  patch,
+  refresh,
+  notify,
+}: {
+  assets: Asset[];
+  t: Timeline;
+  frame: number;
+  effect: (c: Clip, p: Partial<Clip>, label: string, f: number) => void;
+  selected?: Clip;
+  replacing: boolean;
+  cancel: () => void;
+  add: (c: Partial<Clip>) => void;
+  insert: (a: Asset, replace?: boolean) => void;
+  patch: (x: Partial<Clip>) => void;
+  refresh: () => void;
+  notify: (s: string) => void;
+}) {
+  const [tab, setTab] = useState("素材"),
+    [group, setGroup] = useState("项目"),
+    [q, query] = useState(""),
+    [peek, view] = useState<Asset>();
+  const upload = useRef<HTMLInputElement>(null);
+  const [durations, setDurations] = useState<Record<string, string>>({});
+  useEffect(() => {
+    if (replacing) {
+      setTab("素材");
+      query("");
+      if (!assets.some((a) => a.group === group && compatible(a))) {
+        const available = assets.find(compatible);
+        if (available) setGroup(available.group);
+      }
+    }
+  }, [replacing, selected?.id]);
+  const compatible = (a: Asset) =>
+    selected &&
+    !selected.locked &&
+    ["video", "audio", "canvas", "image", "pending"].includes(selected.kind) &&
+    (selected.kind === "audio"
+      ? ["audio", "video"]
+      : ["video", "image"]
+    ).includes(a.kind);
+  const list = assets.filter(
+    (x) =>
+      (!replacing || compatible(x)) &&
+      (tab === "音频" ? x.kind === "audio" : q || x.group === group) &&
+      x.name.toLowerCase().includes(q.toLowerCase()),
+  );
+  return (
+    <aside className="library">
+      <div className="tools">
+        {tabs.map(([s, I]) => (
+          <button
+            className={tab === s ? "active" : ""}
+            key={s}
+            onClick={() => {
+              cancel();
+              setTab(s);
+            }}
+          >
+            <I />
+            {s}
+          </button>
+        ))}
+      </div>
+      <div className="pad">
+        {tab !== "素材" && tab !== "音频" ? (
+          <Gallery
+            key={tab}
+            tab={tab}
+            c={selected}
+            t={t}
+            frame={frame}
+            apply={effect}
+            add={add}
+            notify={notify}
+            patch={patch}
+          />
+        ) : (
+          <>
+            {replacing && (
+              <div className="line replaceHint">
+                <span>替换「{selected?.name}」</span>
+                <button onClick={cancel}>取消</button>
+              </div>
+            )}
+            <div className="search">
+              <Search />
+              <input
+                placeholder={replacing ? "搜索可替换素材" : "搜索全部素材"}
+                value={q}
+                onChange={(e) => query(e.target.value)}
+              />
+              <button className="tint" onClick={() => upload.current?.click()}>
+                <Upload />
+                导入
+              </button>
+              <input
+                type="file"
+                hidden
+                ref={upload}
+                multiple
+                onChange={async (e) => {
+                  try {
+                    for (const f of Array.from(e.target.files || [])) {
+                      const body = new FormData();
+                      body.append("file", f);
+                      await api("upload", body);
+                    }
+                    setTab("素材");
+                    setGroup("导入");
+                    query("");
+                  } catch (err) {
+                    notify(String(err));
+                  } finally {
+                    refresh();
+                    e.target.value = "";
+                  }
+                }}
+              />
+            </div>
+            {tab === "素材" && (
+              <div className="groups">
+                {["项目", "共享", "AI", "导入"].map((g) => (
+                  <button
+                    className={group === g && !q ? "on" : ""}
+                    key={g}
+                    onClick={() => {
+                      query("");
+                      setGroup(g);
+                    }}
+                  >
+                    {g === "AI" ? "AI 生成" : g}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="grid">
+              {list.map((a) => (
+                <div
+                  className="asset"
+                  key={a.src}
+                  title={a.name}
+                  draggable
+                  onDragStart={(e) =>
+                    e.dataTransfer.setData("application/avs", JSON.stringify(a))
+                  }
+                >
+                  <button
+                    className="thumb"
+                    title={"预览 · " + a.name}
+                    onClick={() => view(a)}
+                  >
+                    {a.kind === "video" ? (
+                      <video
+                        preload="metadata"
+                        onLoadedMetadata={(e) => {
+                          const seconds = Math.round(e.currentTarget.duration);
+                          if (Number.isFinite(seconds))
+                            setDurations((d) => ({
+                              ...d,
+                              [a.src]: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
+                            }));
+                        }}
+                        muted
+                        src={file(a.src) + "#t=0.1"}
+                      />
+                    ) : a.kind === "image" ? (
+                      <img loading="lazy" src={file(a.src)} />
+                    ) : a.kind === "audio" ? (
+                      <Art src={a.src} wave width={140} />
+                    ) : (
+                      <span>Aa 字</span>
+                    )}
+                  </button>
+                  <span className="assetType">
+                    {durations[a.src] ||
+                      (
+                        {
+                          video: "视频",
+                          audio: "音频",
+                          image: "图片",
+                          font: "字体",
+                        } as Record<string, string>
+                      )[a.kind]}
+                  </span>
+                  <div className="assetBtns">
+                    {!replacing && (
+                      <button title="添加到时间线" onClick={() => insert(a)}>
+                        <Plus />
+                      </button>
+                    )}
+                    {compatible(a) && (
+                      <button
+                        title="替换选中素材"
+                        onClick={() => insert(a, true)}
+                      >
+                        <Replace />
+                        {replacing ? "替换" : ""}
+                      </button>
+                    )}
+                  </div>
+                  <div>{a.name}</div>
+                </div>
+              ))}
+            </div>
+            {!list.length && <p>这里还没有素材</p>}
+          </>
+        )}
+      </div>
+      {peek && (
+        <div className="modal" onClick={() => view(undefined)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <div className="line">
+              {peek.name}
+              <button onClick={() => view(undefined)}>
+                <X />
+              </button>
+            </div>
+            {peek.kind === "audio" ? (
+              <audio autoPlay controls src={file(peek.src)} />
+            ) : peek.kind === "video" ? (
+              <video autoPlay controls src={file(peek.src)} />
+            ) : peek.kind === "image" ? (
+              <img src={file(peek.src)} />
+            ) : (
+              <p>选中文字后可应用此字体</p>
+            )}
+            <button
+              className="primary"
+              onClick={() => {
+                insert(peek, replacing);
+                view(undefined);
+              }}
+            >
+              {replacing ? "替换选中素材" : "使用素材"}
+            </button>
+          </div>
+        </div>
+      )}
+    </aside>
+  );
+}
+export function animated(
+  c: Clip,
+  f: number,
+  patch: Partial<Clip>,
+  toggle = false,
+) {
+  const keys = { ...c.keyframes };
+  const result = { ...patch };
+  for (const [k, n] of Object.entries(patch)) {
+    if (typeof n !== "number" || (!toggle && !keys[k]?.length)) continue;
+    const pts = keys[k] || [];
+    keys[k] = pts.filter((x) => x.frame !== f);
+    if (!toggle || keys[k].length === pts.length)
+      keys[k].push({ frame: f, value: n });
+    keys[k].sort((a, b) => a.frame - b.frame);
+    delete (result as Record<string, unknown>)[k];
+  }
+  return { ...result, keyframes: keys };
+}
+export function Inspector({
+  c,
+  t,
+  frame,
+  patch,
+  seek,
+  drafts,
+  replace,
+  disabled,
+}: {
+  c: Clip;
+  t: Timeline;
+  frame: number;
+  patch: (x: Partial<Clip>) => void;
+  seek: (f: number) => void;
+  drafts: Drafts;
+  replace: () => void;
+  disabled: boolean;
+}) {
+  const f = clamp(frame - c.start, 0, c.duration - 1),
+    audio = c.kind === "audio";
+  function field(
+    label: string,
+    key: string,
+    base: string,
+    number?: { factor: number; frame?: number; fallback: number },
+  ) {
+    const draft = drafts.batch?.fields.findLast(
+      (e) => e.key === key && e.id === c.id && e.frame === number?.frame,
+    );
+    return {
+      value: draft?.raw ?? base,
+      onChange: (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+      ) => drafts.edit(c, { label, key, raw: e.target.value, ...number }),
+    };
+  }
+  function num(
+    label: string,
+    k: string,
+    initial = 0,
+    factor = 1,
+    unit = "",
+    key = true,
+  ) {
+    const n = value(c, k, f, initial),
+      kf = c.keyframes?.[k] || [];
+    const shown = +(n * factor).toFixed(2);
+    return (
+      <label className="param" key={k}>
+        <span>{label}</span>
+        <div>
+          <input
+            aria-label={label}
+            type="number"
+            {...field(label, k, String(shown), {
+              factor,
+              frame: key ? f : undefined,
+              fallback: initial,
+            })}
+            step="any"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur();
+            }}
+          />
+          <small>{unit}</small>
+        </div>
+        {key ? (
+          <button
+            title={kf.some((x) => x.frame === f) ? "删除关键帧" : "添加关键帧"}
+            onClick={() => patch(animated(c, f, { [k]: n }, true))}
+          >
+            <Diamond
+              className={kf.length ? "active" : ""}
+              fill={kf.some((x) => x.frame === f) ? "currentColor" : "none"}
+            />
+          </button>
+        ) : (
+          <i />
+        )}
+      </label>
+    );
+  }
+  function text(label: string, s: string, key: string) {
+    return (
+      <label key={key} className="field">
+        {label}
+        <textarea {...field(label, key, s)} />
+      </label>
+    );
+  }
+  return (
+    <div className="pad">
+      <div className="line">
+        <h3>{c.name || c.text || "片段"}</h3>
+        <button
+          className={c.locked ? "active" : ""}
+          disabled={disabled}
+          title="锁定片段"
+          onClick={() => patch({ locked: !c.locked })}
+        >
+          {c.locked ? <Lock /> : <Unlock />}
+        </button>
+      </div>
+      <fieldset
+        onBlur={() => void drafts.flush()}
+        onCompositionStart={() => drafts.composition(true)}
+        onCompositionEnd={() => drafts.composition(false)}
+        disabled={
+          disabled ||
+          c.locked ||
+          t.tracks.some((x) => x.id === c.track && x.locked)
+        }
+      >
+        {["video", "audio", "image", "canvas", "pending"].includes(c.kind) && (
+          <button className="tint" onClick={replace}>
+            <Replace />
+            替换素材
+          </button>
+        )}
+
+        {c.kind === "text" && (
+          <>
+            {text("文字内容", c.text || "", "text")}
+            <label className="field">
+              字体
+              <input {...field("字体", "font", c.font || "PingFang SC")} />
+            </label>
+            {num("字号", "fontSize", 64)}
+          </>
+        )}
+        {["text", "shape"].includes(c.kind) && (
+          <label className="line">
+            颜色
+            <input
+              type="color"
+              {...field(
+                "颜色",
+                "color",
+                c.color || (c.kind === "shape" ? "#50dfcb" : "#ffffff"),
+              )}
+            />
+          </label>
+        )}
+        {c.kind === "canvas" && (
+          <details open>
+            <summary>镜头文字</summary>
+            {Object.entries(c.params || {}).map(([k, s]) =>
+              text(
+                (
+                  {
+                    title: "标题",
+                    sub: "字幕",
+                    metric: "重点",
+                    formula: "说明",
+                  } as Record<string, string>
+                )[k] || k,
+                s,
+                "params." + k,
+              ),
+            )}
+          </details>
+        )}
+        {!audio && c.kind !== "pending" && (
+          <MotionControls c={c} patch={patch} num={num} field={field} />
+        )}
+        {!audio && (
+          <>
+            <details open>
+              <summary>变换</summary>
+              {num("位置 X", "x")}
+              {num("位置 Y", "y")}
+              {num("缩放", "scale", 1, 100, "%")}
+              {num("旋转", "rotation", 0, 1, "°")}
+              {num("不透明度", "opacity", 1, 100, "%")}
+            </details>
+            <details>
+              <summary>尺寸与裁切</summary>
+              {num(
+                "宽度",
+                "width",
+                c.kind === "shape"
+                  ? t.width * 0.23
+                  : c.kind === "text"
+                    ? t.width * 0.9
+                    : t.width,
+              )}
+              {num(
+                "高度",
+                "height",
+                c.kind === "shape"
+                  ? t.width * 0.23
+                  : c.kind === "text"
+                    ? (c.fontSize || 64) * 1.6
+                    : t.height,
+              )}
+              {num("裁切", "crop", 0, 1, "%")}
+              {num("模糊", "blur")}
+            </details>
+          </>
+        )}
+        {(audio || c.kind === "video") && (
+          <>
+            <label className="line">
+              静音
+              <input
+                type="checkbox"
+                checked={!!c.muted}
+                onChange={(e) => patch({ muted: e.target.checked })}
+              />
+            </label>
+            {num("音量", "volume", 1, 100, "%")}
+          </>
+        )}
+        <details open>
+          <summary>{audio ? "音频过渡" : "动画与关键帧"}</summary>
+          {!audio && c.animation && c.animation !== "none" && (
+            <select
+              value={c.animation || "none"}
+              onChange={(e) => patch({ animation: e.target.value })}
+            >
+              {Object.entries(animations).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          )}
+          {num("淡入", "fadeIn", 0, 1, "帧", false)}
+          {num("淡出", "fadeOut", 0, 1, "帧", false)}
+          {Array.from(
+            new Set(
+              Object.values(c.keyframes || {})
+                .flat()
+                .map((x) => x.frame),
+            ),
+          )
+            .sort((a, b) => a - b)
+            .map((n) => (
+              <button
+                key={n}
+                className="tint"
+                onClick={() => seek(c.start + n)}
+              >
+                ◇ {n}
+              </button>
+            ))}
+        </details>
+        <details>
+          <summary>时间与关联</summary>
+          {num("起始帧", "start", 0, 1, "帧", false)}
+          {num("时长", "duration", 0, 1, "帧", false)}
+          <label className="field">
+            关联组
+            <input
+              placeholder="同名组一起移动"
+              {...field("关联组", "group", c.group || "")}
+            />
+          </label>
+        </details>
+      </fieldset>
+    </div>
+  );
+}
+export function Records({
+  t,
+  c,
+  frame,
+  ai,
+  range,
+  readonly,
+  compare,
+  restore,
+  notify,
+}: {
+  t: Timeline;
+  c?: Clip;
+  frame: number;
+  ai: boolean;
+  range?: [number, number];
+  readonly: boolean;
+  compare: (n: number, x: Change) => void;
+  restore: (n: number) => void;
+  notify: (s: string) => void;
+}) {
+  const [note, set] = useState(() => recall("note", ""));
+  const [scope, choose] = useState("");
+  useEffect(() => choose(""), [range?.[0], range?.[1], c?.id, ai]);
+  const list = [...t.history].reverse().filter((x) => !ai || x.source === "ai");
+  const mode = scope || (range ? "range" : c ? "clip" : "frame");
+  const [from, end] =
+    mode === "range" && range
+      ? range
+      : mode === "clip" && c
+        ? [c.start, c.start + c.duration]
+        : [frame, frame + 1];
+  const target =
+    mode === "clip" && c
+      ? "片段 " + c.id
+      : mode === "range"
+        ? "循环区间"
+        : "播放头";
+  return (
+    <div className="pad">
+      {ai && (
+        <>
+          <h3>交给 AI 修改</h3>
+          <div className="groups scope">
+            {[
+              ["range", "循环区间"],
+              ["clip", "选中片段"],
+              ["frame", "当前帧"],
+            ].map(([id, title]) => (
+              <button
+                key={id}
+                className={mode === id ? "on" : ""}
+                disabled={(id === "clip" && !c) || (id === "range" && !range)}
+                aria-pressed={mode === id}
+                onClick={() => choose(id)}
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+          <p className="interval">
+            {from} – {end - 1} 帧 · 共 {end - from} 帧
+          </p>
+          {mode === "clip" && <small>{c?.name || c?.text}</small>}
+          {!range && <small>用 I 和 O 标记循环区间</small>}
+          <textarea
+            placeholder="希望如何调整这个区间？"
+            value={note}
+            onChange={(e) => {
+              set(e.target.value);
+              remember("note", e.target.value);
+            }}
+          />
+          <button
+            className="tint"
+            disabled={!note.trim() || readonly}
+            onClick={async () => {
+              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 提交一批操作，保留其他内容。`;
+              try {
+                await navigator.clipboard.writeText(prompt);
+                notify("已复制，请粘贴给 Codex 或 Claude Code");
+              } catch {
+                window.prompt("复制修改指令", prompt);
+              }
+            }}
+          >
+            <Copy />
+            复制修改指令
+          </button>
+          {note && (
+            <button
+              onClick={() => {
+                set("");
+                remember("note", "");
+              }}
+            >
+              清空
+            </button>
+          )}
+          {readonly && <p>请先返回当前版本并保存修改</p>}
+        </>
+      )}
+      <h3>{ai ? "AI 修改记录" : "历史版本"}</h3>
+      {!list.length && <p>暂无修改记录</p>}
+      {list.map((x) => (
+        <article key={x.revision}>
+          <small>
+            {x.source === "ai" ? "AI" : "人工"} · 第 {x.revision} 次 ·{" "}
+            {x.at.slice(11)}
+          </small>
+          <h4>{x.note}</h4>
+          <p>
+            {clock(x.start, t.fps)} — {clock(x.end, t.fps)}
+          </p>
+          <div>
+            <button onClick={() => compare(x.revision - 1, x)}>修改前</button>
+            <button onClick={() => compare(x.revision, x)}>
+              <Play />
+              修改后
+            </button>
+            <button title="恢复这一版" onClick={() => restore(x.revision)}>
+              <RotateCcw />
+            </button>
+          </div>
+        </article>
+      ))}
+      {!ai && t.revision > 0 && (
+        <button onClick={() => restore(0)}>恢复初始工程</button>
+      )}
+    </div>
+  );
+}

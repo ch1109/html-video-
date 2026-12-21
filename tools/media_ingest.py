@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -308,6 +309,10 @@ def search_local_catalog(
     syn_lower = _expand_semantic_terms(kw_lower) if (semantic and kw_lower) else []
     req_tags = {t.strip().lower() for t in tags if t and t.strip()}
 
+    # Discover existing material described in a sentence without weakening license or tag filters.
+    def fragments(t):
+        return set(re.findall(r'[a-z0-9]{3,}|(?=([\u4e00-\u9fff]{2}))',t)) - {''} | set(re.findall(r'[a-z0-9]{3,}',t))
+    fuzzy = fragments(' '.join(kw_lower)) if semantic else set()
     scored: list[tuple[int, dict[str, Any]]] = []
     for a in assets:
         if commercial_only and a.get("license") != "commercial-ok":
@@ -331,7 +336,8 @@ def search_local_catalog(
         ]).lower()
         exact_hits = sum(2 for kw in kw_lower if kw in hay)
         syn_hits = sum(1 for sk in syn_lower if sk in hay)
-        hits = exact_hits + syn_hits
+        tokens = fuzzy.intersection(fragments(hay + ' ' + str(a.get('path', '')).lower())) if fuzzy else set()
+        hits = 10 * exact_hits + 4 * syn_hits + min(3, len(tokens))
         if kw_lower and hits == 0:
             continue
         scored.append((hits, a))

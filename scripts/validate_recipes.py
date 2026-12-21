@@ -77,6 +77,12 @@ def check_recipe_boundary_hf(recipe_dir: Path, example_name: str, root: Path = R
         shutil.copy2(gsap_src, comp / "assets/vendor/gsap-3.15.0.min.js")
         kit_css_tag = ""
         kit_js_tags = ""
+        if manifest.get("id") == "SCN-style-plate":
+            from tools import style_plates
+            style_plates.attach(comp, tokens_path.parent, "动效试样")
+            shutil.move(comp / "style/plate.js", comp / "assets/plate.js")
+            shutil.rmtree(comp / "style")
+            kit_js_tags = '\n    <script src="assets/plate.js"></script>'
         if has_kit:
             (comp / "kit").mkdir()
             for fn in ("kit.css", "kit.js", "art.js", "grain.png"):

@@ -38,6 +38,7 @@ def classify(project: Path) -> tuple[list[Path], list[Path]]:
     files = sorted(p for p in d.glob("voice*") if p.is_file() and p.suffix.lower() in AUDIO_EXTS) if d.is_dir() else []
     uploaded = [p for p in files if not p.stem.startswith(DERIVED_PREFIXES)]
     tts = [p for p in files if p.stem.startswith("voice-tts")]
+    uploaded.sort(key=lambda p: p.stem != "voice")
     return uploaded, tts
 
 

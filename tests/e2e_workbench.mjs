@@ -179,14 +179,30 @@ function setupSandbox() {
   fs.copyFileSync(path.join(j9, "plan/storyboard.json"), path.join(s15, "plan/storyboard.json"));
   const s15v1 = path.join(s15, "exports/v001.mp4");
   execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=#223344:s=640x360:d=4:r=30",
+    "-f", "lavfi", "-i", "sine=frequency=220:duration=4", "-c:a", "aac",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", s15v1]);
+  fs.mkdirSync(path.join(s15, "checks"));
+  fs.writeFileSync(path.join(s15, "checks/output.json"), JSON.stringify({
+    status: "pass", metrics: { sha256: sha256File(s15v1), frames: 120 },
+    checks: [{ name: "decode", state: "pass" }],
+  }));
   fs.writeFileSync(path.join(s15, "project.json"), JSON.stringify({
     projectId: "PROJECT-E2E-S15", title: "E2E 横屏看片", status: "awaiting_review", engine: "html-director",
-    timingDriver: "visual", delivery: { width: 640, height: 360, fps: 30, audio: "none" },
+    timingDriver: "visual", delivery: { width: 640, height: 360, fps: 30, audio: "required" },
     exports: [{ version: "v001", path: "exports/v001.mp4", sha256: sha256File(s15v1), changes: "第一版",
       compositionFingerprint: execFileSync(PY, ["-c", "import sys; from pathlib import Path; from tools._fingerprint import director_fingerprint; print(director_fingerprint(Path(sys.argv[1])))", s15], { cwd: REPO_ROOT }).toString().trim() }],
     statusHistory: [{ status: "awaiting_review", at: "2026-12-10T00:00:00" }],
   }, null, 2));
+
+  execFileSync(PY, ["-c", `
+import json, sys
+from pathlib import Path
+from tools import project_timeline
+p = Path(sys.argv[1])
+cfg = json.loads((p / "project.json").read_text())
+project_timeline.save_snapshot(p, cfg["exports"][0], project_timeline.timeline_content(p, cfg))
+(p / "project.json").write_text(json.dumps(cfg))
+`, s15], { cwd: REPO_ROOT });
 
   return { tmp, root, revProj };
 }
@@ -243,15 +259,15 @@ async function run() {
     });
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
-    // 0. S15-J11：默认首页是「待我处理」，高级功能默认关闭
+    // 0. S15-J11：默认首页是「待我处理」，高级功能常显
     await page.goto(url, { waitUntil: "networkidle0" });
     await page.waitForFunction(() => location.hash === "#inbox" && document.querySelector(".page-h"));
-    assert.equal(await page.$eval("#nav-adv", (el) => el.hidden), true, "高级功能默认应关闭");
+    assert.equal(await page.$eval("#nav-adv", (el) => el.hidden), false, "高级功能应常显");
 
-    // 1. 作品管理（高级功能）新建项目：直接打开旧地址会自动打开高级功能
+    // 1. 作品管理（高级功能）新建项目：直接打开旧地址
     await page.goto(`${url}/#projects`, { waitUntil: "networkidle0" });
     await page.waitForSelector("#tb-new");
-    assert.equal(await page.$eval("#nav-adv", (el) => el.hidden), false, "打开高级页面时应自动打开高级功能");
+    assert.equal(await page.$eval("#nav-adv", (el) => el.hidden), false, "打开高级页面时导航应保持可见");
     await page.click("#tb-new");
     await page.waitForSelector("#new-proj-form");
     await page.evaluate(() => {
@@ -327,12 +343,12 @@ async function run() {
     const reviewUrl = page.url();
     opsCall("task.create", { title: "标题卡提亮", brief: "把标题卡片调亮，其余不变。", aspect: "16:9" });
     await page.click('.nav-item[data-route="tasks"]');
-    await page.waitForFunction(() => (document.querySelector(".task-card")?.innerText || "").includes("等 Agent 开工"));
+    await page.waitForFunction(() => (document.querySelector(".task-card")?.innerText || "").includes("等待 AI 接手"));
     assert.equal(await page.$("#task-form"), null, "S15：任务进度页不应再有下单表单");
     await page.click(".task-card [data-start]");
     await page.waitForSelector("#say-text");
     const startLine = await page.$eval("#say-text", (el) => el.textContent);
-    assert.match(startLine, /^做任务 TASK-\d{8}-\d{2}$/, "未开工的任务应给出可复制的一句话");
+    assert.match(startLine, /^请制作任务 TASK-\d{8}-\d{2}《标题卡提亮》/, "未开工的任务应给出可复制的一句话");
     await page.click("#say-ok");
     const taskOut = JSON.parse(execFileSync(PY, [FAKE_TASK_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-REV",
       "--version", "v002"]).toString());
@@ -402,8 +418,8 @@ async function run() {
     await page.waitForFunction(() => (document.querySelector("#rv-tc-readout")?.title || "") === "第 0 帧");
     const verSel = await page.$eval("#rv-ver-select", (el) => el.options[el.selectedIndex].textContent);
     assert.ok(verSel.startsWith("第 2 版"), `跳帧应定位到质检对应的版本，实际：${verSel}`);
-    await page.click("#rv-step-fwd");
-    await page.click("#rv-step-fwd");
+    await page.locator("#rv-step-fwd").click();
+    await page.locator("#rv-step-fwd").click();
     await page.keyboard.press("c");
     const coverJson = path.join(sbx.revProj, "review/cover.json");
     for (let i = 0; i < 50 && !fs.existsSync(coverJson); i += 1) await new Promise((r) => setTimeout(r, 100));
@@ -699,6 +715,46 @@ async function run() {
     await page.waitForFunction(() => document.body.innerText.includes("真人配音 · 已归一"), { timeout: 20000 });
     if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, "s13-voice-import.png"), fullPage: false });
 
+    // 测试录音用固定起止点核对浏览器逐句播放和回听顺序。
+    const cueFile = path.join(vDir, "../plan/audio-timestamps.json");
+    fs.writeFileSync(path.join(vDir, "script.txt"), "第 3 天交付。");
+    fs.writeFileSync(cueFile, JSON.stringify({
+      audioSha256: sha256File(path.join(vDir, "voice-norm.wav")),
+      sentences: [{ text: "第 3 天交付。", start: 0.45, end: 0.96, tokenRange: [0, 5] }],
+      contentCheck: { diffs: [{ script: "3", transcript: "4" }], diffTokenRanges: [[1, 2]] },
+    }));
+    const refHash = sha256File(path.join(vDir, "voice.wav"));
+    fs.mkdirSync(path.join(vDir, "takes"), { recursive: true });
+    fs.copyFileSync(path.join(vDir, "voice.wav"), path.join(vDir, "takes", refHash + ".wav"));
+    fs.writeFileSync(path.join(vDir, "takes", refHash + ".json"), JSON.stringify({
+      audioSha256: refHash, sentences: [{ text: "第 3 天交付。", start: 0.25, end: 0.85 }],
+    }));
+    await page.click("#sb-voice-book");
+    await page.waitForSelector(".voice-line [data-clip]");
+    assert.match(await page.$eval(".voice-line", (e) => e.innerText), /起点 \+200 毫秒/);
+    assert.match(await page.$eval(".voice-check", (e) => e.innerText), /识别「4」/);
+    await page.click(".voice-line [data-clip='1']");
+    await page.waitForFunction(() => !document.querySelectorAll(".voice-track audio")[1].paused);
+    await page.click(".voice-line [data-clip='0']");
+    await page.waitForFunction(() => !document.querySelector(".voice-track audio").paused);
+    assert.ok(await page.$$eval(".voice-track audio", (els) => els[1].paused));
+    await page.waitForFunction(() => {
+      const audio = document.querySelector(".voice-track audio");
+      return audio.paused && audio.currentTime >= 0.96 && audio.currentTime < 1.38;
+    }, { timeout: 6000 });
+    await page.click("#modal-close");
+    await page.click("#sb-sources");
+    await page.waitForSelector(".source-row summary");
+    await page.click(".source-row summary");
+    await page.type(".source-row textarea", "演示稿第 2 页");
+    await page.click(".source-row button");
+    await page.waitForFunction(() => document.querySelector(".source-status")?.textContent === "已登记");
+    await page.click("#modal-close");
+    await page.click("#sb-sources");
+    await page.waitForSelector(".source-row textarea");
+    assert.equal(await page.$eval(".source-row textarea", (e) => e.value), "演示稿第 2 页");
+    await page.click("#modal-close");
+
     // 11. S15-J13：横屏项目在分镜精修舞台里保持 16:9（修复前被塞进竖屏画框）
     await page.evaluate(() => { location.hash = "#storyboard/PROJECT-E2E-S15"; });
     await page.waitForSelector(".stage-frame", { timeout: 20000 });
@@ -725,7 +781,7 @@ async function run() {
     };
     const scanErrs = [];
     for (const [hash, ready] of [
-      ["#inbox", () => document.querySelector(".page-h")?.textContent.includes("等你") || document.querySelector(".page-h")?.textContent.includes("没有")],
+      ["#inbox", () => document.querySelector("#creation-form #idea")],
       ["#tasks", () => document.querySelector("#tk-list")],
       ["#videos", () => document.querySelector(".vid-grid")],
       ["#watch/PROJECT-E2E-S15", () => document.querySelector("#wz-decide")],
@@ -741,39 +797,288 @@ async function run() {
     }).length);
     assert.ok(visibleBtns <= 10, `看片页默认可见按钮应 ≤ 10，实际 ${visibleBtns}`);
 
+    // S19：只操作沙箱里的偏好和预览，不改变正式版本。
+    await page.$eval("#wz-video", (v) => { v.pause(); v.currentTime = 0.5; });
+    await page.click(".wz-tools summary");
+    await page.click("#wz-pref");
+    await page.waitForSelector("#pref-form textarea");
+    await page.type("#pref-form textarea", "片尾保留两拍");
+    await page.click("#pref-form button");
+    await page.waitForSelector(".pref-note");
+    await page.click('.pref-note [data-action="pause"]');
+    await page.waitForSelector('.pref-note [data-action="resume"]');
+    await page.click("#modal-close");
+    await page.click("#wz-board");
+    await page.waitForSelector("#board-play");
+    await page.click('[data-shot-index="1"]');
+    assert.equal(await page.$eval("#board-panel input[type=range]", (e) => e.value), "60");
+    await page.click("#board-art");
+    await page.waitForSelector("#ad-play");
+    assert.equal((await page.$$("#art-desk canvas")).length, 3);
+    await page.click("[data-look=optics]");
+    await page.click("#ad-mark");
+    await page.select("#ad-block","pair");
+    await page.type("#ad-note", "让扫描线变成下划线");
+    await page.click("#ad-save");
+    await page.waitForSelector("#board-play");
+    assert.match(await page.$eval("#board-panel",(e)=>e.innerText), /暗房光圈/);
+    await page.click("#board-art");
+    assert.equal(await page.$eval("#ad-note",e=>e.value),"让扫描线变成下划线");
+    assert.equal(await page.$eval("#ad-block",e=>e.value),"pair");
+    await page.click("#ad-back");
+    await page.waitForSelector("#board-play");
+    // S21：试渲染不更改选稿，显式保存后进入连续预演。
+    await page.click("#board-cuts");
+    await page.waitForSelector("#cut-mode");
+    await page.click("#cut-render");
+    await page.waitForSelector("#cut-report video",{timeout:30000});
+    assert.ok(await page.$eval("#cut-report video",v=>v.src.includes("/previews/cuts/")));
+    assert.equal(await page.$$eval("#cut-report tbody tr",rows=>rows.length),3);
+    await page.click("#cut-repair");
+    await page.waitForSelector("#cut-report video",{timeout:45000});
+    assert.ok(await page.$eval("#cut-report video",v=>v.src.includes("/previews/animatic/")));
+    assert.equal(await page.$$eval("#cut-report tbody tr",rows=>rows.length),1);
+    await page.click("#cut-take");
+    await page.select("#cut-mode","match");
+    await page.click("#cut-keep");
+    await page.click("#cut-save");
+    await page.waitForSelector("#board-cuts");
+    await page.click("#board-cuts");
+    assert.equal(await page.$eval("#cut-mode",s=>s.value),"match");
+    await page.click("#cut-back");
+    await page.waitForSelector("#board-play");
+    await page.select("#board-panel select", "9:16");
+    assert.ok(await page.$eval("#board-panel canvas", (c) => c.width < c.height));
+    await page.click("#board-play");
+    await page.waitForFunction(() => Number(document.querySelector("#board-panel input[type=range]").value) > 64);
+    await page.click("#board-play");
+    for (const kind of ["animatic", "formats"]) {
+      if (kind === "formats") {
+        await page.click("#wz-formats");
+        await page.select("#formats-panel select", "1:1");
+      }
+      await page.click(".direction-export");
+      await page.waitForFunction(() => document.querySelector(".direction-export")?.disabled === false, { timeout: 30000 });
+      const result = await page.$eval(".direction-result", (e) => [e.querySelector("a")?.href || "", e.textContent]);
+      assert.ok(result[0].includes(`/previews/${kind}/`) && result[0].endsWith(".mp4"), result[1]);
+      await page.click("#modal-close");
+      await page.click(kind === "animatic" ? "#wz-board" : "#wz-formats");
+      await page.waitForSelector(".direction-recent a");
+      assert.equal(await page.$eval(".direction-recent a", (link) => link.href), result[0]);
+      await page.click("#modal-close");
+    }
+    // S25：仅在临时工程生成候选，手动选一镜后返回仍保留原稿。
+    await page.click("#wz-board");
+    await page.waitForSelector("#board-trials");
+    await page.click("#board-trials");
+    await page.waitForSelector("#dt-run:not([disabled])");
+    await page.click("#dt-run");
+    await page.waitForSelector("#dt-source",{timeout:150000});
+    assert.equal(await page.$$eval(".dt-list article",a=>a.length),2);
+    await page.select('[data-choice="0"]',"2");
+    assert.equal(await page.$eval("#dt-source",s=>s.value),"4");
+    await page.click("#dt-edit");
+    await page.waitForSelector("#studio-back");
+    assert.ok(await page.$eval("#lens-zoom",e=>Number(e.value)>1));
+    await page.click("#studio-back");
+    await page.waitForSelector("#board-play");
+    assert.match(await page.$eval(".board-side",e=>e.innerText), /暗房光圈/);
+    await page.click("#modal-close");
+    // S22：三维试拍、放弃草稿、保存后重开，并保留原转场。
+    await page.click("#wz-board");
+    await page.waitForSelector("#board-cinema");
+    await page.click("#board-cinema");
+    await page.waitForSelector("#studio-prop");
+    await page.select("#studio-prop","compass");
+    await page.click("#studio-back");
+    await page.waitForSelector("#board-cinema");
+    assert.match(await page.$eval("#board-panel",e=>e.innerText), /暗房光圈/);
+    await page.click("#board-cinema");
+    await page.waitForSelector("#studio-prop");
+    await page.select("#studio-prop","scale");
+    await page.select("#studio-space","hall");
+    await page.click("#space-fit");
+    assert.equal(await page.$eval("#lens-zoom",s=>s.value),"0.93");
+    await page.select("#studio-light","moon");
+    await page.select("#studio-view","top");
+    await page.click("#world-compare");
+    assert.equal(await page.$$eval("#world-strip canvas",els=>new Set(els.map(c=>c.toDataURL())).size),3);
+    await page.click('#world-strip [data-world="scroll"]');
+    await page.click("#scene-add");
+    await page.select("#scene-shape","ring");
+    await page.select("#scene-finish","silver");
+    await page.click("#lens-panel summary");
+    await page.click("#lens-auto");
+    await page.click("#light-auto");
+    assert.equal(await page.$eval("#lens-spot",s=>s.value),"0.74");
+    const lit=await page.$eval("#cinema-desk canvas",c=>c.toDataURL());
+    await page.click("#light-off");
+    assert.notEqual(await page.$eval("#cinema-desk canvas",c=>c.toDataURL()),lit);
+    await page.click("#light-off");
+    assert.equal(await page.$eval("#cinema-desk canvas",c=>c.toDataURL()),lit);
+    await page.click("#lens-end");
+    await page.click("#cinema-desk canvas");
+    assert.match(await page.$eval("#lens-hint",el=>el.textContent),/已对焦/);
+    await page.click("#studio-trial");
+    await page.waitForSelector(".direction-recent button",{timeout:45000});
+    assert.match(await page.$eval(".board-side",e=>e.innerText), /暗房光圈/);
+    await page.waitForSelector(".direction-recent .scene-audit details");
+    await page.click(".direction-recent button");
+    await page.waitForSelector("#studio-prop");
+    assert.deepEqual(await page.$$eval(".studio-controls select",els=>els.map(s=>s.value)),["scale","hall","moon","top","scroll"]);
+    assert.ok(await page.$eval("#lens-aperture",e=>Number(e.value)>0));
+    assert.equal(await page.$eval("#scene-shape",e=>e.value),"ring");
+    assert.equal(await page.$eval("#scene-finish",e=>e.value),"silver");
+    assert.equal(await page.$eval("#lens-contact",e=>e.value),"0.59");
+    await page.click("#studio-save");
+    await page.waitForSelector("#board-cinema");
+    assert.match(await page.$eval(".board-side",e=>e.innerText), /三维摄影棚/);
+    await page.click("#board-cuts");
+    assert.equal(await page.$eval("#cut-route",s=>s.value),"cinema");
+    assert.equal(await page.$eval("#cut-mode",s=>s.value),"match");
+    await page.click("#cut-back");
+    await page.waitForSelector("#board-cinema");
+    await page.click("#board-cinema");
+    await page.waitForSelector("#studio-prop");
+    await page.select("#studio-shot","0");
+    assert.deepEqual(await page.$$eval(".studio-controls select",els=>els.map(s=>s.value)),["scale","hall","moon","top","scroll"]);
+    await page.click("#modal-close");
+    await page.click("#wz-visual");
+    await page.waitForSelector(".vr-plot button");
+    await page.click(".vr-plot button");
+    await page.waitForFunction(() => document.querySelector("#wz-video").currentTime < .05);
+    await page.click(".wz-tools summary");
+
     // 13. S15-J4：看片提意见（草稿）→ 一次交给 Agent → 复制短句；草稿不进修订指令
     const s15Fb = () => JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-S15/review/feedback.json"), "utf-8")).items;
-    await page.click("#wz-layer");
+    await page.click(".chapter-menu summary");
+    await page.type(".chapter-menu input", "数字");
+    await page.click('[data-shot="1"]');
+    await page.waitForFunction(() => Math.abs(document.querySelector("#wz-video").currentTime - 2) < 0.05);
+    await page.click(".chapter-loop");
+    await page.waitForFunction(() => !document.querySelector("#wz-video").paused);
+    await page.waitForFunction(() => document.querySelector("#wz-video").currentTime > 3.3);
+    await page.waitForFunction(() => {
+      const v = document.querySelector("#wz-video");
+      return !v.paused && v.currentTime >= 2 && v.currentTime < 2.6;
+    });
+    await page.click(".chapter-loop");
+    await page.click("#wz-play");
+    await page.click('#wz-layer');
+    await page.waitForSelector('#wz-compose:not([hidden])');
+    assert.ok(await page.$('.wz-pin'));
+    await page.click('#wz-cancel');
+    const region=await (await page.$('#wz-layer')).boundingBox();
+    await page.mouse.move(region.x+region.width*.26,region.y+region.height*.25);
+    await page.mouse.down();
+    await page.mouse.move(region.x+region.width*.67,region.y+region.height*.55,{steps:5});
+    await page.mouse.up();
+
     await page.waitForSelector("#wz-compose:not([hidden])");
     await page.type("#wz-text", "背景太灰，换成更深的蓝");
+    await page.reload({waitUntil: "networkidle0"});
+    await page.waitForSelector("#wz-compose:not([hidden])");
+    assert.equal(await page.$eval("#wz-text", (n) => n.value), "背景太灰，换成更深的蓝");
     await page.click('#wz-compose button[type="submit"]');
     await page.waitForSelector("#wz-send");
     assert.equal(s15Fb()[0].draft, true, "记下的意见应先是草稿");
     assert.ok(s15Fb()[0].point && s15Fb()[0].exportVersion === "v001", "意见应带画面位置与版本");
+    const originalPoint = s15Fb()[0].point;
+    await page.$eval('#wz-video', video => {video.pause(); video.currentTime = 1.25;});
+    await page.waitForFunction(() => !document.querySelector('#wz-video').seeking && document.querySelector('#wz-video').currentTime >= 1.24);
+    await page.reload({waitUntil:'networkidle0'});
+    await page.waitForSelector('#wz-resume:not([hidden])');
+    await page.click('#wz-resume');
+    await page.waitForFunction(() => document.querySelector('#wz-video').currentTime >= 1.24);
+    await page.$eval('#wz-video', video => video.pause());
+    await page.click('[data-edit-draft]');
+    await page.waitForSelector('#draft-content');
+    await page.$eval('#draft-content', field => { field.value = '背景太灰，换成更深的蓝，保留白字'; });
+    await page.click('#note-update-save');
+    await page.waitForFunction(() => document.querySelector('.wz-fb-text')?.innerText.includes('保留白字'));
+    assert.deepEqual(s15Fb()[0].point, originalPoint);
+    assert.equal(s15Fb()[0].draft, true);
     const draftHandoff = await page.evaluate(async () => (await (await fetch("/api/projects/PROJECT-E2E-S15/handoff")).json()));
     assert.ok(!JSON.stringify(draftHandoff).includes("背景太灰"), "草稿不应进入修订指令");
+    const stale = await browser.newPage();
+    await stale.goto(page.url());
+    await stale.waitForSelector("#wz-send");
+    await page.click("[data-locate]");
+    assert.ok(await page.$('.wz-region'));
+    assert.ok(Math.abs(s15Fb()[0].point.box.width-.41)<.015);
     await page.click("#wz-send");
-    await page.waitForSelector("#say-text");
-    assert.equal(await page.$eval("#say-text", (el) => el.textContent), "改一下《E2E 横屏看片》的意见（PROJECT-E2E-S15）");
+    await page.waitForSelector("#wz-pending");
+    assert.equal(await page.$("#say-text"), null);
     assert.equal(s15Fb()[0].draft, undefined, "交给 Agent 后不再是草稿");
-    await page.click("#say-ok");
-    await page.waitForFunction(() => (document.querySelector("#wz-decide")?.innerText || "").includes("Agent 修改中"));
+    const sent = s15Fb();
+    const [conflict] = await Promise.all([
+      stale.waitForResponse((r) => r.url().endsWith("/submit-drafts")),
+      stale.click("#wz-send"),
+    ]);
+    assert.equal(conflict.status(), 409);
+    await stale.waitForFunction(() => document.querySelector("#toast-stack").textContent.includes("请刷新后核对"));
+    assert.deepEqual(s15Fb(), sent, "过期窗口不能重复提交或覆盖已提交的意见");
+    await stale.close();
+    await page.waitForFunction(() => (document.querySelector("#wz-decide")?.innerText || "").includes("等待接手"));
 
+    const handoffProject = { projectId: 'PROJECT-E2E-S15' };
+    const recovery = opsCall('feedback.resume', handoffProject).result;
+    assert.equal(recovery.ready[0].comment, '背景太灰，换成更深的蓝，保留白字');
+    const activeBatch = opsCall('feedback.claim', recovery.claimArgs).result;
+    assert.equal(activeBatch.claimed.length, 1, JSON.stringify(activeBatch));
+    assert.equal(activeBatch.references[0].id, 'FB-001');
+    await page.waitForSelector('[data-take-back]', { timeout: 14000 });
+    await page.setViewport({width:390, height:844});
+    await page.click('[data-take-back]');
+    await page.waitForSelector('#note-update-save');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    if (process.env.AVS_SCREEN_PROOF) await page.screenshot({path: path.join(process.env.AVS_SCREEN_PROOF, 'recover-mobile.png')});
+    await page.click('#note-update-save');
+    await page.waitForFunction(() => !document.querySelector('[data-take-back]'));
+    assert.equal(opsCall('feedback.resume',handoffProject).result.ready.length, 1);
+    await page.setViewport({width:1440, height:920});
+    await page.$eval('#wz-video', video => { video.pause(); video.currentTime = 1.05; });
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press('m');
+    await page.waitForSelector('#wz-compose:not([hidden])');
+    await page.type('#wz-text', '临时核对键盘保存');
+    await page.keyboard.down('Control');
+    await page.keyboard.press('Enter');
+    await page.keyboard.up('Control');
+    await page.waitForSelector('[data-del]');
+    assert.ok(s15Fb().some(row => row.draft && row.comment.includes('键盘保存')));
+    await page.click('[data-del]');
+    await page.click('#del-yes');
+    await page.waitForFunction(() => !document.querySelector('[data-del]'));
+    assert.equal(s15Fb().length, 1);
     // 14. S15-J5：Agent 改好 → 待我处理出现「看改动」→ 并排确认「改好了」
     execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-S15", "--ids", "FB-001"]);
-    await page.evaluate(() => { location.hash = "#inbox"; });
-    await page.waitForSelector('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]', { timeout: 15000 });
-    await page.click('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]');
+    await page.waitForSelector("#wz-to-confirm", {timeout: 14000});
+    assert.ok(await page.$('#wz-jump-latest'));
+    if (process.env.AVS_SCREEN_PROOF) await page.screenshot({path:path.join(process.env.AVS_SCREEN_PROOF, 'changed-desktop.png')});
+    await page.click("#wz-to-confirm");
     await page.waitForSelector("#cf-ok");
     const cfText = await page.$eval("#main-canvas", (el) => el.innerText);
     assert.ok(cfText.includes("改之前 · 第 1 版") && cfText.includes("改之后 · 第 2 版") && cfText.includes("背景太灰"), cfText);
+    await page.click(".impact-host button");
+    await page.waitForSelector(".impact-report");
+    const impact = await page.$eval(".impact-report", (e) => e.textContent);
+    assert.ok(impact.includes("未检测到明显音轨变化") && impact.includes("缺少可核验的两版台词"), impact);
+    await page.click("#cf-play");
+    await page.waitForFunction(() => [...document.querySelectorAll(".cmp2 video")].every((v) => !v.paused && v.readyState >= 2));
+    for (const side of ["a", "mute", "b"]) {
+      await page.click(`[data-listen="${side}"]`);
+      const muted = await page.$$eval(".cmp2 video", (pair) => pair.map((v) => v.muted));
+      assert.deepEqual(muted, [side !== "a", side !== "b"]);
+    }
+    await page.click("#cf-reset");
+    assert.ok(await page.$$eval(".cmp2 video", (pair) => pair.every((v) => v.paused)));
     // S15 自测：先退回一次——看完这一轮才提示发给 Agent；Agent 再改后「改之前」是被退回的第 2 版，并显示你补的那句话
     await page.click("#cf-no");
     await page.waitForSelector("#cf-why");
     await page.type("#cf-why", "E2E 还是偏灰");
     await page.click('#cf-form button[type="submit"]');
-    await page.waitForFunction(() => (document.querySelector(".modal-dialog")?.innerText || "").includes("看完了，1 处退回"));
-    await page.click("#say-ok");
+    await page.waitForSelector("#wz-pending");
     assert.equal(s15Fb()[0].status, "reopened");
     execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-S15", "--ids", "FB-001"]);
     await page.evaluate(() => { location.hash = "#inbox"; });
@@ -785,12 +1090,31 @@ async function run() {
     await page.click("#cf-ok");
     await page.waitForFunction(() => location.hash === "#watch/PROJECT-E2E-S15" && document.querySelector("#wz-accept"));
     assert.equal(s15Fb()[0].status, "verified");
+    assert.equal(await page.$(".chapter-menu"), null, "模拟修订未带工程指纹，不能沿用首版分镜");
+    await page.click(".wz-history summary");
+    await page.locator(".wz-history[open] [data-locate]").click();
+    await page.waitForFunction(() => document.querySelector("#wz-video")?.src.endsWith("/v001.mp4"));
+    await page.waitForFunction((sec) => {
+      const v = document.querySelector("#wz-video");
+      return v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - sec) < 1 / 30;
+    }, {}, s15Fb()[0].timeSec);
+    await page.waitForSelector('.wz-region');
+    const restored=await page.$eval('.wz-region',node=>[node.style.left,node.style.top,node.style.width,node.style.height].map(parseFloat));
+    assert.ok(restored.every((x,i)=>Math.abs(x-[26,25,41,30][i])<1.5), '旧版定位必须还原框选坐标');
+    await page.click("#wz-to-latest");
+    await page.waitForSelector("#wz-accept");
     // A2 在真实情形下也要成立：两个版本 + 两处需要你判断的检查项
     const visibleBtns2 = await page.$$eval("#main-canvas button", (els) => els.filter((b) => {
       const r = b.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && !b.closest("details:not([open])");
     }).length);
     assert.ok(visibleBtns2 <= 10, `改过一轮后看片页可见按钮应 ≤ 10，实际 ${visibleBtns2}`);
+
+    await page.select("#wz-ver", "v001");
+    await page.waitForSelector(".chapter-menu [data-shot='1']");
+    assert.match(await page.$eval(".chapter-menu [data-shot='1']", (el) => el.textContent), /数字/);
+    await page.select("#wz-ver", "v003");
+    await page.waitForSelector("#wz-accept");
 
     // 15. S15-J7：自动检查「没问题」→ 验收（勾选看完）→ 下载面板
     await page.waitForSelector("[data-ack]");
@@ -813,6 +1137,9 @@ async function run() {
       if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, `s16-watch-${w}.png`), fullPage: false });
     }
     await page.setViewport({ width: 1440, height: 900 });
+    // 先导出预览包占用 v003 目录。批准后必须选中同一版的新正式包。
+    const preview = opsCall("project.deliver", {projectId: "PROJECT-E2E-S15", allowDraft: true});
+    assert.equal(preview.result.result.metrics.draft, true);
     await page.click("#wz-accept");
     await page.waitForSelector("#ac-form");
     assert.equal(await page.$eval("#ac-submit", (el) => el.disabled), true, "未勾选看完不能验收");
@@ -826,6 +1153,10 @@ async function run() {
     assert.equal(dlHref, "/files/projects/PROJECT-E2E-S15/exports/v003.mp4");
     const dlText = await page.$eval(".modal-dialog", (el) => el.innerText);
     assert.ok(dlText.includes("字幕文件"), `下载面板应单列字幕文件：${dlText}`);
+    await page.click("#dl-zip");
+    await page.waitForSelector('.dl-list a[href$=".zip"]');
+    const formal = await page.$eval('.dl-list a[href$=".zip"]', (el) => el.getAttribute("href"));
+    assert.match(formal, /\/v003-d2\/PROJECT-E2E-S15-v003-d2-delivery\.zip$/);
     if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, "s15-download.png"), fullPage: false });
     await page.click("#dl-done");
     // 首页「最近完成」写的是验收的那一版
@@ -852,6 +1183,33 @@ async function run() {
     assert.equal(tbx.hit, "", `工具箱页出现术语：${tbx.hit}`);
 
     assert.deepEqual(consoleErrors, [], `控制台错误: ${consoleErrors.join("; ")}`);
+    // 在同一个临时工作区中验证首页建单、附件、指令和实际状态。
+    await page.goto(url + '/#inbox');
+    await page.waitForSelector('#idea');
+    await page.type('#idea', '给小店做一条账单科普');
+    await page.select('[name="firstDeliverable"]', 'storyboard');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForSelector('#idea');
+    assert.equal(await page.$eval('#idea', e => e.value), '给小店做一条账单科普');
+    await page.$eval('#attachments',input=>{
+      const dt=new DataTransfer();
+      dt.items.add(new File(['hello'], 'lines.txt', {type:'text/plain'}));
+      input.files=dt.files; input.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    await page.click('#creation-form button[type="submit"]');
+    await page.waitForSelector('#confirm-idea');
+    const createdResponse = page.waitForResponse(r=>r.url().endsWith('/api/tasks') && r.request().method()==='POST');
+    await page.click('#confirm-idea .btn-primary');
+    const createdTask=await (await createdResponse).json();
+    assert.equal(createdTask.firstDeliverable, 'storyboard');
+    await page.waitForFunction(()=>document.querySelector('#say-text') || document.querySelector('#resume-upload'));
+    assert.equal(await page.$eval('#creation-status',el=>el.textContent), '');
+    assert.ok((await page.$eval('#say-text',el=>el.textContent)).includes(createdTask.id));
+    const stored=await page.evaluate(async id=>(await fetch('/api/tasks/'+id)).json(),createdTask.id);
+    assert.equal(stored.status,'queued');
+    assert.equal(stored.materials.length,1);
+    await page.click('#say-ok');
+    await page.waitForFunction(id=>[...document.querySelectorAll('.task-card')].some(e=>e.dataset.task===id && e.innerText.includes('等待 AI 接手')),{},createdTask.id);
     console.log(JSON.stringify({
       ok: true,
       e2e: "workbench-w4-full-passed",

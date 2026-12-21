@@ -12,7 +12,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -22,9 +24,10 @@ if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
 from tools import project_meta  # noqa: E402
-from tools._fingerprint import director_fingerprint, director_fingerprint_pre_s14  # noqa: E402
+from tools._fingerprint import director_fingerprint, director_fingerprint_pre_s14, file_sha256  # noqa: E402
 from tools.emit_timing import read_timing  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
+from tools.export_srt import director_captions  # noqa: E402
 
 PHRASE_PUNCT = set("，。！？；：,.!?;:")
 MAX_PHRASE_CHARS = 22
@@ -122,10 +125,24 @@ def phrases_from_tokens(tokens: list[dict[str, Any]], fps: int) -> list[dict[str
 
 
 def _sentences(proj_dir: Path, sb: dict | None, spec, fps: int) -> tuple[list[dict[str, Any]], str]:
+    embedded = director_captions(proj_dir, fps) if spec.id == "html-director" else []
+    if embedded:
+        return [dict(c, index=i, startSec=round(c["startFrame"] / fps, 3),
+                     endSec=round(c["endFrameExclusive"] / fps, 3))
+                for i, c in enumerate(embedded)], "director-captions"
     ts_rel = (sb or {}).get("timestampsRef") or "plan/audio-timestamps.json"
     ts = _read_json(proj_dir / str(ts_rel))
     if isinstance(ts, dict) and isinstance(ts.get("tokens"), list) and ts["tokens"]:
-        return phrases_from_tokens(ts["tokens"], fps), "audio-timestamps"
+        # 逐字时间相对原录音。分镜落点、已编译字幕都已经包含音轨偏移。
+        phrases = phrases_from_tokens(ts["tokens"], fps)
+        offset = int((sb or {}).get("audioOffsetFrames") or 0)
+        if offset:
+            for phrase in phrases:
+                for key in ("startFrame", "endFrameExclusive"):
+                    phrase[key] += offset
+                phrase["startSec"] = round(phrase["startFrame"] / fps, 3)
+                phrase["endSec"] = round(phrase["endFrameExclusive"] / fps, 3)
+        return phrases, "audio-timestamps"
     tm = read_timing(proj_dir / spec.timing_file)
     if isinstance(tm, dict) and tm.get("captions"):
         out = []
@@ -152,7 +169,11 @@ def _binding(proj_dir: Path, cfg: dict[str, Any], spec, rec: dict[str, Any] | No
     if not recorded:
         return {"version": ver, "state": "no-record",
                 "detail": f"{ver} 没有工程指纹记录，无法确认当前工程是否就是这一版"}
-    in_sync = spec.matches_fingerprint(proj_dir, recorded)
+    if (rec.get("render") or {}).get("engine") == "remotion-edit":
+        from tools.edit_render import matches
+        in_sync = matches(proj_dir, recorded)
+    else:
+        in_sync = spec.matches_fingerprint(proj_dir, recorded)
     # 旧算法（不含分镜）记下的版本：分镜在渲染之后又改过，也算改动
     if in_sync and spec.id == "html-director" and recorded != director_fingerprint(proj_dir) \
             and recorded == director_fingerprint_pre_s14(proj_dir):
@@ -165,12 +186,8 @@ def _binding(proj_dir: Path, cfg: dict[str, Any], spec, rec: dict[str, Any] | No
     return {"version": ver, "state": "edited-since", "detail": f"工程在 {ver} 之后已改动，尚未渲染新版本"}
 
 
-def build(root: Path | str, project_id: str, version: str | None = None) -> dict[str, Any]:
-    root_p = Path(root).resolve()
-    proj_dir = (root_p / "projects" / project_id).resolve()
-    if not proj_dir.is_relative_to(root_p / "projects") or not proj_dir.is_dir():
-        raise TimelineError("PROJECT_NOT_FOUND", f"未找到项目：{project_id}", 404)
-    cfg = project_meta.load_cfg(proj_dir)
+def timeline_content(proj_dir: Path, cfg: dict) -> dict[str, Any]:
+    """仅采集渲染关联的分镜和台词，不含用户意见、任务或其他版本。"""
     delivery = cfg.get("delivery") or {}
     spec = engine_registry.for_project(cfg)
 
@@ -190,6 +207,71 @@ def build(root: Path | str, project_id: str, version: str | None = None) -> dict
         sh = _locate(shots, s["startFrame"])
         s["sceneId"], s["shotId"] = (sh["sceneId"], sh["shotId"]) if sh else (None, None)
 
+    total_frames = int(delivery.get("frames") or 0)
+    if shots:
+        total_frames = max(total_frames, max(s["endFrameExclusive"] for s in shots))
+    if not total_frames and isinstance(timing, dict) and timing.get("totalSec"):
+        total_frames = int(round(float(timing["totalSec"]) * fps))
+
+    return {
+        "fps": fps,
+        "width": int(delivery.get("width") or 1080),
+        "height": int(delivery.get("height") or 1920),
+        "totalFrames": total_frames,
+        "durationSec": round(total_frames / fps, 3) if total_frames else None,
+        "shotSource": shot_source,
+        "shots": shots,
+        "sentenceSource": sent_source,
+        "sentences": sentences,
+    }
+
+
+def save_snapshot(proj_dir: Path, record: dict, content: dict) -> str:
+    version = record["version"]
+    if not re.fullmatch(r"v[0-9]{3,}", version) or (proj_dir / "exports").is_symlink():
+        raise ValueError("无法确定快照保存位置")
+    rel = f"exports/{version}.review.json"
+    data = dict(content, version=version, videoSha256=record["sha256"])
+    raw = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
+    with (proj_dir / rel).open("xb") as out:
+        out.write(raw)
+    record["reviewTimelineSha256"] = hashlib.sha256(raw).hexdigest()
+    record["reviewFormat"] = {k: content[k] for k in ("width", "height", "fps", "durationSec")}
+    return rel
+
+
+def read_snapshot(proj_dir: Path, record: dict, *, video_checked: bool = False) -> dict | None:
+    """只有登记版本、快照及视频内容均匹配时才采用。"""
+    version = str(record.get("version") or "")
+    digest = record.get("reviewTimelineSha256")
+    if not digest or not re.fullmatch(r"v[0-9]{3,}", version):
+        return None
+    try:
+        video = (proj_dir / record["path"]).resolve()
+        snapshot = (proj_dir / "exports" / f"{version}.review.json").resolve()
+        if not all(p.is_relative_to(proj_dir.resolve()) and p.is_file() for p in (video, snapshot)):
+            return None
+        raw = snapshot.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            return None
+        data = json.loads(raw)
+        if data["version"] != version or data["videoSha256"] != record["sha256"]:
+            return None
+        if not video_checked and file_sha256(video) != record["sha256"]:
+            return None
+        return data
+    except (ValueError, OSError, KeyError, TypeError, RuntimeError):
+        return None
+
+
+def build(root: Path | str, project_id: str, version: str | None = None) -> dict[str, Any]:
+    root_p = Path(root).resolve()
+    proj_dir = (root_p / "projects" / project_id).resolve()
+    if not proj_dir.is_relative_to(root_p / "projects") or not proj_dir.is_dir():
+        raise TimelineError("PROJECT_NOT_FOUND", f"未找到项目：{project_id}", 404)
+    cfg = project_meta.load_cfg(proj_dir)
+    spec = engine_registry.for_project(cfg)
+    content = timeline_content(proj_dir, cfg)
     recs = _export_records(proj_dir, cfg)
     exports = [{"version": e.get("version"), "path": e.get("path"),
                 "reviewStatus": e.get("reviewStatus"), "renderedAt": e.get("renderedAt")} for e in recs]
@@ -201,17 +283,16 @@ def build(root: Path | str, project_id: str, version: str | None = None) -> dict
     elif recs:
         rec = recs[-1]
 
-    total_frames = int(delivery.get("frames") or 0)
-    if shots:
-        total_frames = max(total_frames, max(s["endFrameExclusive"] for s in shots))
-    if not total_frames and isinstance(timing, dict) and timing.get("totalSec"):
-        total_frames = int(round(float(timing["totalSec"]) * fps))
-
+    if rec and (rec.get("render") or {}).get("engine") == "remotion-edit":
+        snap = read_snapshot(proj_dir, rec)
+        if snap:
+            content = {k: snap[k] for k in content}
     fb = _read_json(proj_dir / "review" / "feedback.json") or {}
     feedback = [{"id": f.get("id"), "timeSec": f.get("timeSec"), "comment": f.get("comment"),
                  "status": f.get("status"), "exportVersion": f.get("exportVersion"),
                  "sceneId": f.get("sceneId"), "shotId": f.get("shotId")}
-                for f in (fb.get("items") or []) if isinstance(f, dict)]
+                for f in (fb if isinstance(fb, list) else fb.get("items") or [])
+                if isinstance(f, dict) and not f.get("draft")]
 
     audio_cfg = cfg.get("audio") or {}
     audio_rel = None
@@ -229,16 +310,10 @@ def build(root: Path | str, project_id: str, version: str | None = None) -> dict
         "title": cfg.get("title") or project_id,
         "engine": spec.id,
         "timingDriver": cfg.get("timingDriver"),
-        "fps": fps,
-        "width": int(delivery.get("width") or 1080),
-        "height": int(delivery.get("height") or 1920),
-        "totalFrames": total_frames,
-        "durationSec": round(total_frames / fps, 3) if total_frames else None,
+        **content,
         "readonly": readonly,
-        "shotSource": shot_source,
-        "shots": shots,
-        "sentenceSource": sent_source,
-        "sentences": sentences,
+        "snapshot": read_snapshot(proj_dir, rec) if version and rec else None,
+        "snapshotExpected": bool(version and rec and (rec.get("reviewTimelineSha256") or rec.get("reviewTimelineUnavailable"))),
         "exports": exports,
         "binding": _binding(proj_dir, cfg, spec, rec),
         "feedback": feedback,

@@ -57,7 +57,7 @@ def _job(root: Path, action: str, *, pid: str = "P-X", alive: bool = True) -> in
 def test_stage_mapping_by_project_state(root: Path):
     t = _task(root)
     for pst, stage in (("created", 1), ("timing_ready", 1), ("planned", 2), ("implemented", 2), ("previewed", 2),
-                       ("checked", 3), ("rendered", 4), ("awaiting_review", 5)):
+                       ("checked", 3), ("rendered", 4), ("awaiting_review", 4)):
         _project(root, pst)
         out = tp.progress(root, tasks.get(root, t["id"]))
         assert out["stage"] == stage, (pst, out)
@@ -65,7 +65,7 @@ def test_stage_mapping_by_project_state(root: Path):
     out = tp.progress(root, tasks.get(root, t["id"]))
     assert out["stage"] == 2 and out["label"] == "按意见修改"
     _project(root, "awaiting_review")
-    assert tp.progress(root, tasks.get(root, t["id"]))["waitingFor"] == "user"
+    assert tp.progress(root, tasks.get(root, t["id"]))["waitingFor"] == "agent"
 
 
 def test_task_status_wins(root: Path):
@@ -96,16 +96,18 @@ def test_cancelled(root: Path):
     assert out["cancelled"] and out["waitingFor"] is None
 
 
-def test_running_render_with_frames(root: Path):
+@pytest.mark.parametrize("action", ["render", "revise", "first_cut"])
+def test_running_render_with_frames(root: Path, action):
     t = _task(root)
     p = _project(root, "checked")
-    fd = _job(root, "render")
+    fd = _job(root, action)
     try:
         (p / "checks" / "render-v001.log").write_text(
             "--- stderr（实时） ---\n[export] 150/780 frames (60.0s)\n[export] 300/780 frames (124.0s)\n", encoding="utf-8")
         out = tp.progress(root, tasks.get(root, t["id"]))
         assert out["stage"] == 4 and out["job"]["label"] == "生成视频"
         assert out["job"]["frames"] == {"done": 300, "total": 780, "etaSec": 198}  # S16：带大约还要
+        assert reg.Ctx(root=root).jobs().list_jobs()[0]["frames"] == out["job"]["frames"]
     finally:
         os.close(fd)
 
@@ -230,8 +232,11 @@ def test_delivered_then_feedback_sent_is_agent_turn(root: Path):
     assert out["stage"] == 5 and out["waitingFor"] == "user"  # 只有草稿：仍是等你看
     write([{"id": "FB-001", "status": "open"}])
     out = tp.progress(root, tasks.get(root, t["id"]))
-    assert out["stage"] == 2 and out["waitingFor"] == "agent" and out["label"] == "按你的意见修改"
+    assert out["stage"] == 2 and out["waitingFor"] == "agent" and out["label"] == "已提交，等待返修"
+    assert out["inProgressFeedbackCount"] == 0
     write([{"id": "FB-001", "status": "in_progress"}])
+    active = tp.progress(root, tasks.get(root, t["id"]))
+    assert active["inProgressFeedbackCount"] == 1 and active["label"] == "按你的意见修改"
     assert tp.progress(root, tasks.get(root, t["id"]))["stage"] == 2
     write([{"id": "FB-001", "status": "fixed"}])
     assert tp.progress(root, tasks.get(root, t["id"]))["waitingFor"] == "user"

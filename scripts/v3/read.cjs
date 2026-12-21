@@ -1,0 +1,5 @@
+const fs=require('fs'),cp=require('child_process'),run=require('util').promisify(cp.execFile);
+const get=f=>fs.readFileSync(f,'utf8'),put=(f,s)=>fs.writeFileSync(f,s),edit=(f,a,b)=>{const s=get(f);if(!s.includes(a))throw Error(f+' missing '+a.slice(0,80));put(f,s.replace(a,()=>b))};
+async function reads(jobs){const rows=await Promise.allSettled(jobs.map(([n,c,...a])=>run(c,a,{maxBuffer:20000000})));rows.forEach((r,i)=>{const s=r.status==='fulfilled'?r.value.stdout:(r.reason.stdout||'')+(r.reason.stderr||r.reason.message);console.log(jobs[i].at(-1),s.slice(0,jobs[i][0]))})}
+function execute(...args){const r=cp.spawnSync(args[0],args.slice(1),{stdio:'inherit'});if(r.status!==0)throw Error('exit '+r.status)}
+const py=s=>execute('.venv/bin/python','-c',"import sys;sys.path.insert(0,'scripts/v3')\n"+s);module.exports={reads,get,put,edit,execute,py};

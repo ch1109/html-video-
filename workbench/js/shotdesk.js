@@ -25,9 +25,10 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
   let tl = timeline;
   const isDirector = tl.engine === "html-director" && tl.hasDirectorHtml;
   let cuesInfo = isDirector ? await api.getCues(pid).catch(() => null) : null;
-  const latest = tl.exports[tl.exports.length - 1] || null;
+
+  let latest = tl.exports.at(-1);
   const fps = tl.fps || 30;
-  const duration = tl.durationSec || (latest ? 0 : 0);
+  const duration = tl.durationSec || 0;
   const readonly = tl.readonly;
   const editable = Boolean(isDirector && cuesInfo?.declared && !readonly);
 
@@ -98,7 +99,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
       <span>${escapeHtml(String(b.text || "").replace(/\bv0*(\d+)\b/g, (_, n) => `第 ${n} 版`))}</span>
       ${readonly ? `<span class="sd-bind-ro">${escapeHtml(readonly)}</span>` : ""}
       <span class="sd-bind-actions">
-        ${canRender ? `<button type="button" class="btn btn-xs btn-primary" id="sd-render" ${renderingJob ? "disabled" : ""}>${renderingJob ? "正在出新版本…" : "出新版本（约 5 分钟）"}</button>` : ""}
+        ${canRender ? `<button type="button" class="btn btn-xs btn-primary" id="sd-render" ${renderingJob ? "disabled" : ""}>${renderingJob ? "正在出新版本…" : "出新版本"}</button>` : ""}
         ${prev && tl.binding?.state === "in-sync" ? `<button type="button" class="btn btn-xs" id="sd-compare">并排对照${escapeHtml(ver(prev.version))}和${escapeHtml(ver(latest.version))}</button>` : ""}
         <button type="button" class="btn btn-xs btn-ghost" id="sd-goto-review">在审片中看此镜</button>
       </span>`;
@@ -129,9 +130,13 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     renderingJob = true;
     drawBinding();
     try {
-      await ctx.jobs.trigger("revise", pid, {
+      const job = await ctx.jobs.trigger("revise", pid, {
         kind: "scene_text", sceneId: scenes[0] || sh?.sceneId, reason, execute: true,
       });
+      if (job.status !== "running" && host.isConnected) {
+        renderingJob = false;
+        drawBinding();
+      }
     } catch (err) {
       renderingJob = false;
       drawBinding();
@@ -499,6 +504,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
 
   function onKey(e) {
     if (!document.body.contains(host)) { document.removeEventListener("keydown", onKey); stage.destroy(); return; }
+    if (!document.getElementById("modal-backdrop").hidden) return;
     const t = e.target;
     if (e.metaKey || e.ctrlKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName)))) return;
     if (e.code === "Space") { e.preventDefault(); $("#sd-play-shot").click(); }
@@ -508,14 +514,16 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
   document.addEventListener("keydown", onKey);
 
   // 后台任务完成（出新版本）：刷新时间线；有新版本就提示对照
-  const prevCount = tl.exports.length;
+  let prevCount = tl.exports.length;
   ctx.onJobRefresh = async () => {
     tl = await api.getTimeline(pid);
+    latest = tl.exports.at(-1);
     cuesInfo = isDirector ? await api.getCues(pid).catch(() => cuesInfo) : null;
     renderingJob = false;
     drawBinding();
     drawInspector();
     if (tl.exports.length > prevCount) {
+      prevCount = tl.exports.length;
       const a = tl.exports[tl.exports.length - 2];
       const b = tl.exports[tl.exports.length - 1];
       ctx.toast(`${ver(b.version)}已出，可以和${ver(a.version)}并排对照`);
@@ -532,5 +540,5 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     loadPeaks(`/files/projects/${pid}/${tl.audio}`).then((p) => { peaks = p; drawWave(); });
   }
   window.addEventListener("resize", drawWave);
-  return { destroy: () => { stage.destroy(); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", drawWave); } };
+  return { pause: () => stage.pause(), destroy: () => { stage.destroy(); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", drawWave); } };
 }

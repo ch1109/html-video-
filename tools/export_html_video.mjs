@@ -199,6 +199,8 @@ async function run() {
   const fps = Number(args.fps || 30);
   const duration = Number(args.duration || 43.0);
   const alpha = Boolean(args.alpha);
+  const startFrame = Number(args['start-frame'] ?? 0);
+  if (!Number.isSafeInteger(startFrame) || startFrame < 0) throw new Error('起始帧须为非负整数');
   const totalFrames = Math.round(duration * fps);
   // 只有导出视频才并行；快照与 check-only 仍用一个页面
   const K = args.out ? resolveWorkers(args, totalFrames) : 1;
@@ -336,11 +338,12 @@ async function run() {
       const workerLoop = async (w) => {
         for (let f = 0; f < totalFrames; f++) {
           const mine = f % K === w.k;
+          if (!mine && args.independent) continue;
           while (mine && !failure && f - written >= LOOKAHEAD) await changed();
           if (failure) return;
           let buf = null;
           try {
-            await seekFrame(w.page, f / fps);
+            await seekFrame(w.page, (startFrame + f) / fps);
             if (mine) buf = await w.page.screenshot(shotOpts);
           } catch (err) {
             fail(`[worker ${w.k}] frame ${f}: ${String(err && err.message || err).split("\n")[0]}`);
@@ -403,7 +406,9 @@ async function run() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
-  run().catch((err) => {
+  if (process.argv.length === 3 && process.argv[2] === '--browser-path') {
+    console.log(findChromeExecutable());
+  } else run().catch((err) => {
     console.error(err);
     process.exit(1);
   });

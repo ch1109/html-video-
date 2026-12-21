@@ -1,0 +1,44 @@
+import puppeteer from 'puppeteer-core';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const out=process.env.AVS_EVIDENCE;
+if(out)await fs.mkdir(out,{recursive:true});
+const b=await puppeteer.launch({channel:'chrome',headless:true});
+const page=await b.newPage();page.setDefaultTimeout(4500);
+const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});
+await page.setRequestInterception(true);
+page.on('request',r=>['GET','HEAD'].includes(r.method())?r.continue():r.abort());
+const fill=(selector,v)=>page.$eval(selector,(e,x)=>{e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+const hashes=async()=> (await page.$$eval('[data-shot] canvas',els=>els.map(c=>c.toDataURL()))).map(d=>createHash('sha256').update(d).digest('hex').slice(0,12));
+const snap=async(name,sel)=>{if(out)await (await page.$(sel)).screenshot({path:out+'/'+name+'.png'});};
+const ready=()=>page.waitForFunction(()=>document.querySelector('#fast-style')?.options.length>3);
+const go=async()=>{await page.goto((process.env.AVS_URL||'http://127.0.0.1:4173/')+'#inbox');await ready();};
+try{
+ await page.setViewport({width:1440,height:970});await go();await page.click('#plan-example');await page.waitForSelector('[data-shot="2"]');
+ const original=await hashes();assert.equal(original.length,3);await snap('billing','#shot-plan');
+ await page.click('[data-shot="2"]');await fill('#shot-note','左侧 1000 元，右侧 900 元，旁边突出少了 100 元。');await page.click('[data-layout="2"]');await snap('compare','.plan-edit');
+ assert.match(await page.$eval('[data-layout="2"]',e=>e.innerText),/1000.*900.*100/);
+ await fill('#shot-note','去掉票据，改成一座桥，左边是客户，右边是商家，中间有红色箭头。');await page.click('[data-layout="1"]');await page.click('#shot-lock');await page.click('#adopt-shot');await snap('bridge','#shot-plan');
+ const changed=await hashes();assert.deepEqual(changed.slice(0,2),original.slice(0,2));assert.notEqual(changed[2],original[2]);
+ await page.reload();await ready();await page.waitForSelector('[data-shot="2"]');assert.deepEqual(await hashes(),changed);
+ const text=await page.$eval('#idea',e=>e.value);await fill('#idea',text.replace('找出','看看'));await page.click('#make-shots');assert.deepEqual(await hashes(),changed);
+ await page.click('#finish-plan');await page.waitForSelector('.plan-summary');const notes=await page.$eval('.plan-summary',x=>x.textContent);assert.match(notes,/客户 → 商家/);assert.match(notes,/看看/);assert.match(notes,/红色箭头/);await page.click('#revise-idea');
+ const next=await page.$eval('#fast-style',s=>s.options[7].value);await page.select('#fast-style',next);assert.equal((await hashes())[2],changed[2]);
+ await page.click('[data-shot="2"]');assert.ok(await page.$eval('#shot-note',e=>e.disabled));await page.click('#shot-lock');await fill('#shot-note','更换为城市夜景');await page.click('#restore-shot');assert.match(await page.$eval('#shot-note',e=>e.value),/红色箭头/);await page.click('#adopt-shot');
+ await fill('#idea','A cup falls. The owner catches it. The girl smiles.');await page.click('#make-shots');await page.waitForSelector('#commit-shots');await page.click('#commit-shots');assert.equal((await hashes()).length,3);await page.click('#undo-plan');assert.equal((await hashes())[2],changed[2]);
+ await page.evaluate(()=>localStorage.removeItem('avs.composer.v1'));await page.reload();await ready();await page.click('[data-demo="coffee"]');await page.waitForSelector('[data-shot="3"]');await snap('coffee','#shot-plan');assert.equal(new Set(await hashes()).size,4);
+ await page.click('#play-plan');await page.waitForFunction(()=>Number(document.querySelector('#plan-seek')?.value)>.12);await page.click('#plan-pause');await page.click('[data-jump="2"]');assert.match(await page.$eval('.player-readout',e=>e.innerText),/热水/);await page.click('#plan-edit-at');assert.match(await page.$eval('.plan-edit',e=>e.innerText),/热水/);await page.click('#modal-close');
+ await page.setViewport({width:390,height:844});await page.click('[data-shot="1"]');assert.ok(await page.$eval('[data-layout="0"] canvas',e=>e.clientWidth>150));assert.ok(await page.$eval('.plan-edit',e=>e.scrollWidth<=e.clientWidth+1));await snap('mobile','.plan-edit');
+ await page.click('#modal-close');await page.setViewport({width:1366,height:900});
+ await page.click('[data-shot="1"]');const beforeArt=await hashes();
+ await page.$eval('#drawing-file',async input=>{
+  const c=document.createElement('canvas');c.width=360;c.height=240;const x=c.getContext('2d');x.fillStyle='#146A63';x.fillRect(0,0,360,240);x.fillStyle='#f7dfcd';x.beginPath();x.arc(120,80,46,0,Math.PI*2);x.fill();
+  const blob=await new Promise(res=>c.toBlob(res));const dt=new DataTransfer();dt.items.add(new File([blob],'sample.png',{type:'image/png'}));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+ await page.waitForSelector('#remove-drawing',{visible:true});await page.click('[data-layout="2"]');await page.click('#adopt-shot');const withArt=await hashes();assert.notEqual(withArt[1],beforeArt[1]);assert.equal(withArt[0],beforeArt[0]);
+ await page.reload();await ready();await page.waitForFunction(()=>document.querySelector('[data-shot="1"] canvas')?.width===504);assert.deepEqual(await hashes(),withArt);
+ await page.click('#finish-plan');await page.waitForSelector('.plan-summary');assert.match(await page.$eval('.plan-summary',x=>x.textContent),/shot-02-reference.jpg/);await page.click('#revise-idea');
+ await page.click('[data-shot="1"]');await page.click('#remove-drawing');await page.click('#modal-close');assert.equal((await hashes())[1],beforeArt[1]);
+ assert.deepEqual(errors,[]);console.log('PASS: amounts, bridge, isolated edit, reload, lock, relink, undo, coffee preview, mobile, handoff');
+}finally{await b.close();}

@@ -75,8 +75,9 @@ export function timingText(t) {
 /** 0:12.0 形式的时间（不带帧号）。 */
 export function clock(sec) {
   const t = Math.max(0, Number(sec) || 0);
-  const m = Math.floor(t / 60);
-  const s = (t - m * 60).toFixed(1).padStart(4, "0");
+  const tenths = Math.round(t * 10);
+  const m = Math.floor(tenths / 600);
+  const s = ((tenths % 600) / 10).toFixed(1).padStart(4, "0");
   return `${m}:${s}`;
 }
 
@@ -110,40 +111,43 @@ export function sceneName(id) {
 export const STAGES = ["记下任务", "写分镜", "做画面", "自动检查", "生成视频", "等你看", "验收"];
 
 const PROJECT_STATE = {
-  created: ["Agent 在做", "making"], preflight: ["Agent 在做", "making"], timing_ready: ["Agent 在做", "making"],
-  planned: ["Agent 在做", "making"], assets_ready: ["Agent 在做", "making"], implemented: ["Agent 在做", "making"],
-  previewed: ["Agent 在做", "making"], assembled: ["Agent 在做", "making"],
-  checked: ["Agent 在做 · 最后检查", "making"], rendered: ["Agent 在做 · 最后检查", "making"],
-  awaiting_review: ["做好了，等你看", "review"], needs_review: ["Agent 在做", "making"],
-  revising: ["Agent 按意见修改中", "making"], approved: ["已完成", "done"],
+  created: ["制作中", "making"], preflight: ["制作中", "making"], timing_ready: ["制作中", "making"],
+  planned: ["制作中", "making"], assets_ready: ["制作中", "making"], implemented: ["制作中", "making"],
+  previewed: ["制作中", "making"], assembled: ["制作中", "making"],
+  checked: ["最后检查", "making"], rendered: ["最后检查", "making"],
+  awaiting_review: ["做好了，等你看", "review"], needs_review: ["制作中", "making"],
+  revising: ["已提交，等待返修", "making"], approved: ["已完成", "done"],
   blocked: ["卡住了", "stuck"], failed: ["卡住了", "stuck"],
 };
 
 /** 项目状态 → [大白话, 色调 making|review|confirm|done|stuck]。 */
 export function projectState(p) {
   if (p?.fixedFeedbackCount) return [`改好了 ${p.fixedFeedbackCount} 处，等你确认`, "confirm"];
-  if (p?.sentFeedbackCount && p.status !== "approved") return ["Agent 按意见修改中", "making"];
-  return PROJECT_STATE[p?.status] || ["Agent 在做", "making"];
+  if (p?.inProgressFeedbackCount && p.status !== "approved") return ["AI 修改中", "making"];
+  if (p?.sentFeedbackCount && p.status !== "approved") return ["已提交，等待返修", "making"];
+  return PROJECT_STATE[p?.status] || ["制作中", "making"];
 }
 
 const TASK_STATE = {
-  queued: ["等 Agent 开工", "making"], in_progress: ["Agent 在做", "making"], delivered: ["做好了，等你看", "review"],
+  queued: ["等 Agent 开工", "making"], in_progress: ["制作中", "making"], delivered: ["做好了，等你看", "review"],
   accepted: ["已验收", "done"], rejected: ["已退回，等 Agent 重做", "making"], cancelled: ["已取消", "idle"],
 };
 
 export function taskState(t) {
   // 交付后你又提了意见：轮到 Agent，不再显示「等你看」
-  if (t?.status === "delivered" && t.progress?.waitingFor === "agent") return ["Agent 按意见修改中", "making"];
-  return TASK_STATE[t?.status] || ["Agent 在做", "making"];
+  if (t?.status === "delivered" && t.progress?.waitingFor === "agent") {
+    return [t.progress.inProgressFeedbackCount ? "AI 修改中" : "已提交，等待返修", "making"];
+  }
+  return TASK_STATE[t?.status] || ["制作中", "making"];
 }
 
-/** 意见状态。草稿（draft）是「还没交给 Agent」。 */
+/** 意见状态。草稿（draft）是「草稿 · 待提交」。 */
 export function fbState(fb) {
-  if (fb?.draft) return ["还没交给 Agent", "draft"];
+  if (fb?.draft) return ["草稿 · 待提交", "draft"];
   return ({
-    open: ["已交给 Agent", "sent"], reopened: ["退回重改", "sent"], in_progress: ["Agent 修改中", "sent"],
+    open: ["已提交，等待接手", "sent"], reopened: ["退回重改", "sent"], in_progress: ["AI 修改中", "sent"],
     fixed: ["改好了，等你确认", "confirm"], verified: ["已确认", "done"], ignored: ["不改了", "idle"],
-  })[fb?.status] || ["已交给 Agent", "sent"];
+  })[fb?.status] || ["已提交，等待接手", "sent"];
 }
 
 const JOB = {
@@ -210,3 +214,9 @@ export function qcSentence(it) {
 
 /** 术语扫描（测试与开发期自检共用）：默认页面里不该出现的开发代号、命令、引擎名、路径。 */
 export const CODE_RE = /\b(S\d{1,2}(-T\d+)?|AT-\d+|L[1-5]|STYLE-\d{3}|SC\d{2}|F\d{4}|v\d{3}|html-director|remotion|hyperframes|plan|assemble|revise|render|doctor|check|json)\b|projects\/|\.json\b|@\d+\.\d+\.\d+/i;
+
+/** 老任务里由 Agent 写入的版本和风格代号。用户原文和已存记录保持不变。 */
+export function deliveryText(text) {
+  return String(text || "").replace(/\bSTYLE-\d{3}(?:@\d+\.\d+\.\d+)?\s*/gi, "")
+    .replace(/\bv\d{3,}\b/gi, (v) => ver(v)).replace(/\bSC\d{2,}\b/g, (id) => sceneName(id));
+}

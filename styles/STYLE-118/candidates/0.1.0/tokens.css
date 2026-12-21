@@ -1,0 +1,94 @@
+/* 自动生成：tools/compile_tokens.py ← tokens.json（STYLE-118@0.1.0）。禁止手改，修改 tokens.json 后重新编译。 */
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('assets/fonts/NotoSansSC-Regular.otf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('assets/fonts/NotoSansSC-Black.otf');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --canvas-w: 1080px;
+  --canvas-h: 1920px;
+  --safe-top: 156px;
+  --safe-bottom: 235px;
+  --safe-left: 76px;
+  --safe-right: 76px;
+  --caption-top: 1497px;
+  --caption-bottom: 1728px;
+  --caption-left: 76px;
+  --caption-right: 76px;
+  --font-sans: 'Noto Sans SC';
+  --fs-caption: 42px;
+  --fs-label: 75px;
+  --fs-labelXL: 360px;
+  --fs-node: 40px;
+  --fs-tag: 48px;
+  --fs-min: 40px;
+  --lh-normal: 1.48;
+  --lh-tight: 1.12;
+  --color-accent: #a32e59;
+  --color-ground: #f9d7c9;
+  --color-hairline: #cba1a0;
+  --color-ink: #612342;
+  --color-muted: #824b60;
+  --color-surface: #f1cdc2;
+  --space-1: 12px;
+  --space-2: 20px;
+  --space-3: 32px;
+  --space-4: 48px;
+  --space-5: 72px;
+  --space-6: 112px;
+  --dur-block: 0.3s;
+  --dur-exit: 0.45s;
+  --dur-overlap: 0.12s;
+  --dur-reveal: 0.4s;
+  --dur-swap: 0.4s;
+  --bg-color: var(--color-ground);
+  --bg-texture-strength: 0;
+  --el-caption-text: var(--color-ink);
+  --el-caption-stroke: var(--color-ground);
+  --el-caption-stroke-width: 0px;
+  --el-caption-font-size: var(--fs-caption);
+  --el-flowLine-stroke: var(--color-accent);
+  --el-flowLine-stroke-width: 3px;
+  --el-label-fill: var(--color-surface);
+  --el-label-text: var(--color-ink);
+  --el-label-radius: 4px;
+  --el-label-padding: 24px 32px;
+  --el-label-font-size: var(--fs-label);
+  --el-tag-fill: var(--color-surface);
+  --el-tag-text: var(--color-accent);
+  --el-tag-radius: 2px;
+  --el-tag-padding: 12px 20px;
+  --el-tag-font-size: var(--fs-tag);
+  --region-main-x: 76px;
+  --region-main-y: 334px;
+  --region-main-w: 928px;
+  --region-main-h: 791px;
+}
+
+.safe-box {
+  position: absolute;
+  top: var(--safe-top);
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+}
+
+.caption-band {
+  position: absolute;
+  left: var(--caption-left);
+  right: var(--caption-right);
+  top: var(--caption-top);
+  height: calc(var(--caption-bottom) - var(--caption-top));
+}

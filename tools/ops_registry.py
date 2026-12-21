@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
@@ -167,7 +168,7 @@ def h_toolbox(ctx, a): return api.get_toolbox(ctx.root)
 
 def h_brief(ctx, a):
     pid = _project(ctx, a)[0] if a.get("projectId") else None
-    return brief_tool.build(ctx.root, query=a.get("query"), project_id=pid,
+    return brief_tool.build(ctx.root, focus=a.get("focus", "full"), query=a.get("query"), project_id=pid,
                             max_chars=int(a.get("maxChars") or brief_tool.DEFAULT_MAX_CHARS))
 def h_engines(ctx, a): return api.list_engines()
 def h_benchmark(ctx, a): return api.benchmark_s4.collect_benchmark(ctx.root)
@@ -184,7 +185,9 @@ def h_project_list(ctx, a):
 
 def h_project_get(ctx, a):
     pid, _ = _project(ctx, a)
-    return api.get_project_detail(ctx.root, pid)
+    detail = api.get_project_detail(ctx.root, pid)
+    detail["feedback"] = [f for f in detail["feedback"] if not f.get("draft")]
+    return detail
 
 
 def h_pipeline(ctx, a):
@@ -195,6 +198,54 @@ def h_pipeline(ctx, a):
 def h_timeline(ctx, a):
     pid, _ = _project(ctx, a)
     return api.get_project_timeline(ctx.root, pid, a.get("version"))
+
+
+def h_preferences(ctx, a):
+    if a.get("projectId"):
+        pid, _ = _project(ctx, a)
+        return {"items": api.taste.applicable(ctx.root, pid)}
+    if ctx.scope_project:
+        return {"items": api.taste.applicable(ctx.root, ctx.scope_project)}
+    return {"items": [r for r in api.preferences_api(ctx.root)["items"] if r["active"]]}
+
+
+def h_art_frames(ctx, a):
+    _, proj = _project(ctx, a)
+    try:
+        return api.animatic.art_frames(proj, a["frame"], a["revision"], a.get("focus"), a.get("landing"),
+                                       route=a.get("route"),prop=a.get("prop"),light=a.get("light"),view=a.get("view"),lens=a.get("lens"),world=a.get("world"),space=a.get("space"))
+    except (ValueError, OSError, RuntimeError, KeyError, subprocess.TimeoutExpired) as exc:
+        raise OpError("ART_FRAMES_FAILED", str(exc)) from exc
+
+
+def h_visual_review(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.visual_review_api(ctx.root, pid, a["version"])
+
+
+def h_animatic(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.animatic_api(ctx.root, pid)
+
+
+def h_voice_book(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.voice_book_api(ctx.root, pid)
+
+
+def h_evidence(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.evidence_api(ctx.root, pid)
+
+
+def h_cite(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.evidence_api(ctx.root, pid, a, write=True)
+
+
+def h_review_map(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.review_map_api(ctx.root, pid)
 
 
 def h_version_diff(ctx, a):
@@ -332,7 +383,7 @@ def h_task_next(ctx, a):
     _task_scope(ctx)
     t = task_tool.next_task(ctx.root)
     return {"task": t, "hint": "没有待办任务" if t is None else
-            f"先 studio.brief（query 用任务 brief），再 task.claim 开工；{task_tool.first_step_text(t)}；做完 render 导出后 task.deliver"}
+            f"先 studio.brief（query 用任务 brief），再 task.claim 开工；{task_tool.first_step_text(t)}；导出后用 project.review_map 核对并完整看片，再 task.deliver"}
 
 
 def h_task_create(ctx, a):
@@ -391,14 +442,15 @@ def h_import_audio(ctx, a):
 
 def h_fb_list(ctx, a):
     pid, _ = _project(ctx, a)
-    return {"items": api.list_feedback(ctx.root, pid)}
+    return {"items": [f for f in api.list_feedback(ctx.root, pid) if not f.get("draft")]}
 
 
 def h_fb_add(ctx, a):
     pid, proj = _project(ctx, a)
-    out = api.add_feedback(ctx.root, pid, {k: v for k, v in a.items() if k != "projectId"})
-    fid = out["item"]["id"]
-    with fb.project_lock(proj):  # 记为 Agent 自查批注，不冒充用户
+    # Creation and authorship tagging must be invisible to a waiting producer until both are done.
+    with fb.project_lock(proj):
+        out = api.add_feedback(ctx.root, pid, {k: v for k, v in a.items() if k != "projectId"})
+        fid = out["item"]["id"]
         items = fb.load(proj)
         for it in items:
             if it.get("id") == fid:
@@ -426,12 +478,105 @@ def h_fb_mark(ctx, a):
             raise OpError("FEEDBACK_NOT_FOUND", f"未找到批注 {fid}", 404)
         if it.get("draft"):
             raise OpError("FEEDBACK_DRAFT", f"{fid} 是用户还没提交的草稿，等用户点「交给 Agent 改」后再处理", 409)
+        if (a.get('claimId') or (it.get('releasedFromVersion') and it.get('revisionId'))) and to in ('fixed', 'open', 'reopened'):
+            if a.get('claimId') != it.get('revisionId'):
+                raise OpError('CLAIM_CHANGED', '这条意见已重新接手，请使用当前 claimId', 409)
+        if to == "fixed" and it.get("preserve"):
+            from tools.protected_area import compare
+            it["areaReview"] = compare(proj, it, a["version"])
         try:
             fb.transition(it, to, by="agent", note=a.get("note"), version=a.get("version"))
         except fb.FeedbackError as exc:
             raise OpError(exc.code, str(exc), 409) from exc
         fb.save(proj, items)
     return {"item": it}
+
+
+def h_fb_resume(ctx, a):
+    from tools import revision_inbox
+    _, proj = _project(ctx, a)
+    return revision_inbox.resume(proj)
+
+
+def h_fb_complete(ctx, a):
+    """Validate before sampling and again before a single atomic write. Never hold the lock during FFmpeg."""
+    from tools import revision_inbox
+    from tools.protected_area import compare
+    _, proj = _project(ctx, a)
+    version, claim = a['version'], a['claimId']
+    notes = {x['feedbackId']: x['note'].strip() for x in a['fixes']}
+    if not notes or len(notes) != len(a['fixes']) or not all(notes.values()):
+        raise OpError('INVALID_FIXES', '请为每条意见填写一次具体的改动说明', 400)
+
+    def validate():
+        versions = api.export_versions(proj)
+        if not versions or version != versions[-1]:
+            raise OpError('STALE_VERSION', '请先核对最新成片版本', 409)
+        items = fb.load(proj)
+        matches = {f['id']: f for f in items if f['id'] in notes and not f.get('draft') and f.get('author') != 'agent'}
+        if set(matches) != set(notes):
+            raise OpError('CLAIM_CHANGED', '意见已变化，请用 feedback.resume 重新核对', 409)
+        done = []
+        for key, item in matches.items():
+            last = (item.get('history') or [{}])[-1]
+            if (item['status'] == 'fixed' and last.get('claimId') == claim and last.get('note') == notes[key]
+                    and item.get('fixedIn') == version):
+                done.append(key)
+                continue
+            if item['status'] != 'in_progress' or item.get('revisionId') != claim:
+                raise OpError('CLAIM_CHANGED', '意见已收回或重新接手，请用 feedback.resume 重新核对', 409)
+            if revision_inbox._base(item) not in versions[:-1]:
+                raise OpError('NEW_CUT_REQUIRED', '需要在接手时的版本之后导出新片', 409)
+        return items, matches, done
+
+    def latest_media():
+        cfg = api.project_meta.load_cfg(proj)
+        last = (cfg.get('exports') or [{}])[-1]
+        if last.get('version') != version or not last.get('path') or not last.get('sha256'):
+            raise OpError('EXPORT_NOT_READY', '请先核对最新导出文件和校验摘要', 409)
+        media = (proj / last['path']).resolve()
+        if not media.is_relative_to(proj.resolve()) or not media.is_file():
+            raise OpError('EXPORT_NOT_READY', '找不到本项目的成片，请核对导出记录', 409)
+        stat = media.stat()
+        return media, last['sha256'], stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+    with fb.project_lock(proj):
+        _, initial, previous = validate()
+        stamp = latest_media()
+    if api.file_sha256(stamp[0]) != stamp[1]:
+        raise OpError('EXPORT_CHANGED', '成片文件与导出记录不一致，已保留全部意见', 409)
+    areas = {k: compare(proj, r, version) for k, r in initial.items() if k not in previous and r.get('preserve')}
+    with fb.project_lock(proj):
+        items, selected, done = validate()
+        if latest_media() != stamp:
+            raise OpError('EXPORT_CHANGED', '对照期间成片变动，请重新核对', 409)
+        for key, row in selected.items():
+            if key in done:
+                continue
+            if row != initial[key]:
+                raise OpError('CLAIM_CHANGED', '比对过程中意见有更新，请重新核对', 409)
+            if key in areas:
+                row['areaReview'] = areas[key]
+            fb.transition(row, 'fixed', by='agent', note=notes[key], version=version)
+            row['history'][-1]['claimId'] = claim
+        if len(done) != len(selected):
+            fb.save(proj, items)
+    return dict(projectId=proj.name, version=version, fixed=list(selected), alreadyFixed=done,
+                areaReviews={key: it['areaReview'] for key, it in selected.items() if it.get('areaReview')})
+
+
+def h_fb_claim(ctx, a):
+    from tools import revision_inbox
+    pid, _ = _project(ctx, a)
+    return revision_inbox.claim(ctx.root, pid, a.get("waitSec", 0), ids=a.get("ids"))
+
+
+def h_fb_inbox(ctx, a):
+    from tools import revision_inbox
+    pid = a.get("projectId") or ctx.scope_project
+    if pid:
+        _project(ctx, {"projectId": pid})
+    return revision_inbox.read(ctx.root, pid, int(a.get("waitSec", 0)))
 
 
 def h_fb_handoff(ctx, a):
@@ -615,6 +760,11 @@ _JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = 
      ("autoTts", "autoDraft", "overwriteStoryboard", "alignEngine", "stopAfter", "changes")),
     ("project.compare_variants", "compare_variants", "与另一个项目做并排/盲序对照",
      {"otherProjectId": S_PID, "blind": S_BOOL, "seed": S_INT}, ("otherProjectId", "blind", "seed")),
+    ("project.export_animatic", "export_animatic", "导出动态分镜 MP4，按镜头复用预演缓存。可传 project.animatic 的 revision 防止错版。route=cinema 试拍三维副本，可附 revision 和 studio 光位、机位、逐镜 lenses、完整道具清单（props 键为从 0 起的镜头下标），quality=hd 长边 1920",
+     {"aspect": {"enum": ["original", *api.animatic.FORMATS]}, "revision": S_STR, "route":{"enum":["cinema"]},
+      "studio":_obj({"lenses":{"type":"object","additionalProperties":{"type":"object"}}, "scenes":{"type":"object","additionalProperties":{"type":"object"}}, "light":{"enum":list(api.animatic.cinema.LIGHTS)}, "view":{"enum":list(api.animatic.cinema.VIEWS)},
+                     "props":{"type":"object","additionalProperties":{"enum":list(api.animatic.cinema.SETS)}}}),
+      "quality":{"enum":["preview","hd"]}}, ("aspect", "revision","route","quality","studio")),
     ("project.draft_scene_preview", "draft_scene_preview", "对选中 Scene/Shot 抽 3 帧拼草稿预览图",
      {"sceneId": S_STR, "shotId": S_STR}, ("sceneId", "shotId")),
     ("project.export_static_review", "export_static_review", "生成离线静态审核页", {}, ()),
@@ -625,13 +775,53 @@ _JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = 
 ]
 
 
+def _edit_ops():
+    from tools import edit
+    rest = (("POST", r"/api/projects/([^/]+)/edit/([a-z]+)"),)
+    rev = {"revision": S_INT}
+    def handle(action):
+        def run(ctx, args):
+            pid, _ = _project(ctx, args)
+            if action == "upload":
+                f = _import_source(ctx, args["path"])
+                if f.stat().st_size > api.MAX_UPLOAD_BYTES:
+                    raise OpError("UPLOAD_SIZE", "超出上传限制")
+                return edit.upload(ctx.root, pid, f.name, f.read_bytes())
+            jobs = ctx.jobs() if action in ("render", "preview", "separate") else None
+            result = edit.dispatch(ctx.root, pid, action, args, jobs=jobs)
+            return _tag_job(ctx, result) if jobs else result
+        return run
+    for action, label, params, required in [
+        ("get", "读取剪辑工程，可按修订号查询", {"since": S_INT, "target": S_INT}, ()),
+        ("open", "建立共享剪辑工程", {}, ()),
+        ("inspect", "检查指定帧的图层", {"frame": S_INT}, ("frame",)),
+        ("effects", "查看内置效果和共享预设", {}, ()),
+        ("publish", "新增可复用的共享剪辑效果组合", {"name":S_STR,"patch":_obj({},(),True)}, ("name","patch")),
+        ("assets", "列出项目和共享素材", {}, ()),
+        ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy"]}}, ("src", "mode")),
+        ("upload", "将投放区或项目文件导入剪辑台", {"path": S_STR}, ("path",)),
+        ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", {**rev, "note": S_STR, "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","track"]}},("op",),True)}}, ("revision", "operations")),
+        ("history", "查看剪辑修订和受影响区间", {}, ()),
+        ("restore", "将历史剪辑恢复为新修订", {**rev, "target": S_INT}, ("revision", "target")),
+        ("undo", "撤销一批操作", rev, ("revision",)),
+        ("redo", "重做一批操作", rev, ("revision",)),
+        ("preview", "试渲染帧区间，含起始帧，不含结束帧", {**rev, "start": S_INT, "end": S_INT}, ("revision",)),
+        ("separate", "分离 Remotion 场景和已声明字幕", rev, ("revision",)),
+        ("render", "从当前剪辑修订生成待审新版本", rev, ("revision",)),
+        ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
+    ]:
+        yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
+                 "read" if action in ("get", "inspect", "assets", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 long=action in ("preview", "render", "separate"), rest=rest)
+
+
 def _build() -> dict[str, Op]:
     ops: list[Op] = [
         # 总览与维护
         Op("studio.brief", "开工上下文包：用户审美红线、风格、素材、引擎与工具、阅读索引、范例、配方的摘要（附原文路径）；"
            "接到视频任务先调它，query 写任务描述可把相关条目排前，projectId 附项目现状",
            _obj({"query": {"type": "string", "maxLength": 2000}, "projectId": S_PID,
-                 "maxChars": {"type": "integer", "minimum": 2000, "maximum": 30000}}),
+                 "focus": {"enum": ["sketch", "revise", "full"]}, "maxChars": {"type": "integer", "minimum": 2000, "maximum": 30000}}),
            "read", h_brief, cli="brief.py"),
         Op("studio.overview", "工作台总览（项目数、待办、近期任务）", NONE, "read", h_overview, rest=(("GET", "/api/overview"),)),
         Op("studio.engines", "可用渲染引擎及其能力", NONE, "read", h_engines, rest=(("GET", "/api/engines"),)),
@@ -648,11 +838,56 @@ def _build() -> dict[str, Op]:
         Op("project.list", "列出项目", NONE, "read", h_project_list, rest=(("GET", "/api/projects"),)),
         Op("project.get", "项目详情（配置、导出版本、状态）", P_ONLY, "read", h_project_get, rest=(("GET", PP),)),
         Op("project.pipeline", "项目流水线各步骤状态", P_ONLY, "read", h_pipeline, rest=(("GET", PP + "/pipeline"),)),
+        Op("studio.preferences", "读取用户主动保存且启用的审美偏好。传项目编号仅返回适用的偏好。",
+           _obj({"projectId": S_PID}), "read", h_preferences, rest=(("GET", "/api/preferences"),)),
+        Op("studio.edit_preferences", "保存、暂停、恢复或删除偏好", NONE, "human", None,
+           rest=(("POST", "/api/preferences"),), human_reason="只有用户能决定哪些做法可以作为后续创作偏好"),
+        Op("project.director_trials","按 project.animatic 的 revision 试拍三种摄影方案，逐镜选择并复核。job.get 返回三版对比、组合稿与选稿报告，不改用户选择",
+           _obj({"projectId":S_PID,"revision":S_STR},("projectId","revision")), "project",
+           _job_start("director_trials",extra_params=("revision",)),long=True,
+           rest=(("POST",J),),job_actions=("director_trials",)),
+        Op("project.repair_preview", "用当前工程的美术方向在副本中试修转场，比较解码帧并复核全片。传入分界 frame 只做局部并排试片。不会替用户保存选择",
+           _obj({"projectId":S_PID,"revision":S_STR,"route":{"enum":list(api.animatic.art_direction.RENDER_ROUTES)},"frame":S_INT},
+                ("projectId","revision","route")), "project",
+           _job_start("repair_preview",extra_params=("revision","route","frame")),long=True,
+           rest=(("POST",J),),job_actions=("repair_preview",)),
+        Op("project.art_frames", "按 project.animatic 的 revision 和绝对帧生成三种美术方向的同帧对照 PNG。可试排主词 focus 和重音绝对帧 landing。route=cinema 单独试拍空间 space、美术 world、道具 prop、光位 light、机位 view 和镜头 lens，不保存选择",
+           _obj({"projectId": S_PID, "revision": S_STR, "frame": S_INT, "focus": S_STR, "landing": S_INT,
+                 "route":{"enum":["cinema"]}, "prop":{"enum":list(api.animatic.cinema.SETS)},
+                 "space":{"enum":list(api.animatic.cinema.scenography.SPACES)},
+                 "world":{"enum":list(api.animatic.cinema.WORLDS)}, "lens":{"type":"object"}, "light":{"enum":list(api.animatic.cinema.LIGHTS)},
+                 "view":{"enum":list(api.animatic.cinema.VIEWS)}},
+                ("projectId", "revision", "frame")), "project", h_art_frames),
+        Op("project.choose_art", "记录用户为当前项目选择的美术方向、主词和动作点", NONE, "human", None,
+           rest=(("PUT", PP + "/art-direction"),), human_reason="仅用户决定本项目的美术选稿"),
+        Op("project.visual_review", "核对实际成片分界处的相邻帧变化，返回回看区间、亮度、细节密度与运动量。无审美评分",
+           _obj({"projectId": S_PID, "version": S_VER}, ("projectId", "version")), "read", h_visual_review,
+           rest=(("GET", PP + "/visual-review"),)),
+        Op("project.animatic", "读取导演预演时间线、逐镜动作点、衔接建议、用户选稿与声音信息。只有脚本时自动估时，不写入分镜",
+           P_ONLY, "read", h_animatic, rest=(("GET", PP + "/animatic"),)),
+        Op("project.reframe", "将已登记视频完整保留在指定画幅内，模糊填充留白，生成独立 MP4 副本（长任务）",
+           _obj({"projectId": S_PID, "version": S_VER, "aspect": {"enum": list(api.animatic.FORMATS)}},
+                ("projectId", "version", "aspect")), "project",
+           _job_start("reframe", extra_params=("version", "aspect")), long=True,
+           rest=(("POST", J),), job_actions=("reframe",)),
+        Op("project.voice_book", "配音历史、逐句回听区间、识别差异和同句相对旧版的时间偏移（毫秒）", P_ONLY,
+           "read", h_voice_book, rest=(("GET", PP + "/voice-book"),)),
+        Op("project.evidence", "核对当前脚本数字与事实措辞、已登记来源和分镜素材授权缺口，非自动事实核实", P_ONLY,
+           "read", h_evidence, rest=(("GET", PP + "/evidence"),)),
+        Op("project.cite", "登记或修正一句脚本的来源，先查 project.evidence 取 revision、scriptSha256 和原句 id。仅填写实际依据",
+           _obj({"projectId": S_PID, "revision": S_STR, "scriptSha256": S_STR, "lineId": S_STR, "source": S_STR},
+                ("projectId", "revision", "scriptSha256", "lineId", "source")), "project", h_cite,
+           rest=(("PUT", PP + "/evidence"),)),
+        Op("project.review_map", "导演审片清单：核对最新成片、工程和终检，汇总任务、镜头、台词、待复核项、已提交意见和下一步。"
+           "frameBatches 各项可直接传给 project.frames，抽帧后仍需完整观看", P_ONLY, "read", h_review_map,
+           rest=(("GET", PP + "/review-map"),)),
+        Op("feedback.submit_drafts", "一次交出用户核对过的草稿", NONE, "human", None,
+           rest=(("POST", PP + "/submit-drafts"),), human_reason="只有用户能决定何时交出草稿"),
         Op("project.timeline", "项目时间线：镜头、旁白短句（逐字对齐按标点切句并归属镜头）、导出版本、批注，"
-           "以及所选版本与当前工程是否一致（binding：in-sync / edited-since / no-record / no-export）",
+           "以及版本绑定状态 binding。指定 version 时，snapshot 是校验通过的该版分镜和台词，顶层时间线仍为当前工程",
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "read", h_timeline,
            rest=(("GET", PP + "/timeline"),), cli="project_timeline.py"),
-        Op("project.version_diff", "两个版本逐帧画面差异（SSIM）按镜头汇总：改动在哪几幕、多少帧；用来核对返修是否只改了该改的地方（不比较声音）",
+        Op("project.version_diff", "两个版本画面、音轨、台词与时间变化，按后版镜头列出影响范围。台词比对需要两版的导出记录，unknown 代表无法验证",
            _obj({"projectId": S_PID, "a": S_VER, "b": S_VER}, ("projectId", "a", "b")), "read", h_version_diff,
            rest=(("GET", PP + "/version-diff"),), cli="version_diff.py"),
         Op("project.cues_get", "导演直写工程的可调块：时间点（AVS:CUES）与文字（AVS:TEXT）的当前值和允许范围",
@@ -720,6 +955,18 @@ def _build() -> dict[str, Op]:
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "project", h_export_srt, cli="export_srt.py"),
         Op("project.libs", "复制锁版本动效库到项目（长任务）", P_ONLY, "project", h_libs, long=True, cli="studio.py libs"),
         # 批注与修订记录
+        Op("feedback.resume", "只读恢复一部片的返修现场，列出可接手、待核版、修改中和待用户确认的意见，附定位与退回说明。",
+           P_ONLY, "read", h_fb_resume),
+        Op("feedback.complete", "按 claimId 将本轮改好的意见一起交给用户对比。需要最新导出版本和逐条说明，冲突时整批保持原状。",
+           _obj({"projectId": S_PID, "claimId": {"type": "string", "pattern": "^[a-f0-9]{32}$"}, "version": S_VER,
+                 "fixes": {"type": "array", "minItems": 1, "items": _obj({"feedbackId": S_STR, "note": S_STR}, ("feedbackId", "note"))}},
+                ("projectId", "claimId", "version", "fixes")), "project", h_fb_complete),
+        Op("feedback.claim", "等待并接手本项目最新成片的已提交意见；旧版和来源不明意见留给制作人核对。",
+           _obj({"projectId": S_PID, "waitSec": {"type": "integer", "minimum": 0, "maximum": 30},
+                 "ids": {"type": "array", "items": S_STR, "uniqueItems": True, "minItems": 1}}, ("projectId",)),
+           "project", h_fb_claim),
+        Op("feedback.inbox", "按项目查待接手的用户意见，排除草稿和自查。可等待提交，handoff 参数用于接手前复核。",
+           _obj({"projectId": S_PID, "waitSec": {"type": "integer", "minimum": 0, "maximum": 30}}), "read", h_fb_inbox),
         Op("feedback.list", "列出审片批注", P_ONLY, "read", h_fb_list, rest=(("GET", PP + "/feedback"),)),
         Op("feedback.add", "新增批注（记为 Agent 自查，不冒充用户）",
            _obj({"projectId": S_PID, "comment": S_STR, "timeSec": S_NUM, "frame": S_INT, "fps": S_INT,
@@ -727,7 +974,7 @@ def _build() -> dict[str, Op]:
                  "severity": {"enum": ["must", "suggest"]}, "exportVersion": S_VER}, ("projectId", "comment")),
            "project", h_fb_add, rest=(("POST", PP + "/feedback"),)),
         Op("feedback.mark", "Agent 更新批注进度：in_progress（开始改）→ fixed（已在某版本修复，待用户确认）",
-           _obj({"projectId": S_PID, "feedbackId": S_STR, "status": {"enum": ["in_progress", "fixed", "open", "reopened"]},
+           _obj({"projectId": S_PID, "feedbackId": S_STR, "claimId": S_STR, "status": {"enum": ["in_progress", "fixed", "open", "reopened"]},
                  "version": S_VER, "note": S_STR}, ("projectId", "feedbackId", "status")),
            "project", h_fb_mark, rest=(("PATCH", PP + "/feedback/([^/]+)"),)),
         Op("feedback.handoff", "修订交接指令：把待处理批注整理成一段给 Agent 会话的话（ids 缺省为全部待处理）",
@@ -836,6 +1083,7 @@ def _build() -> dict[str, Op]:
                       _job_start(action, extra_params=passthrough), long=True, rest=(("POST", J),),
                       cli=f"studio.py {action}" if action in ("plan", "assemble", "preview", "check", "render", "revise") else None,
                       job_actions=(action,)))
+    ops.extend(_edit_ops())
     table = {o.id: o for o in ops}
     assert len(table) == len(ops), "操作 id 重复"
     return table
@@ -851,7 +1099,7 @@ EXEMPT_ROUTES: tuple[tuple[str, str], ...] = (
 
 # ---------------------------------------------------------------- 调用入口
 # 限定单项目的会话（--scope-project）不提供的全局操作：跨项目总览、新建/克隆项目、全仓维护
-SCOPED_EXCLUDE = frozenset({"studio.overview", "studio.ledger", "studio.benchmark", "studio.inbox", "project.list",
+SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "studio.benchmark", "studio.inbox", "project.list",
                             "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",

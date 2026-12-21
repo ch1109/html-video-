@@ -14,45 +14,33 @@
         <div class="brand-mark" aria-hidden="true"></div>
         <div class="brand-text">
           <div class="brand-title">视频工作台</div>
-          <div class="brand-sub">看进度 · 看片 · 验收</div>
+          <div class="brand-sub">创作 · 制作 · 审阅</div>
         </div>
       </div>
 
-      <nav class="nav-list" aria-label="主导航">
-        <button class="nav-item" data-route="inbox">
-          <span>待我处理</span>
-          <span class="nav-badge" id="nav-badge" hidden></span>
-        </button>
-        <button class="nav-item" data-route="tasks">
-          <span>任务进度</span>
-          <span class="sync-dot" aria-hidden="true" title="自动同步中"></span>
-        </button>
-        <button class="nav-item" data-route="videos">
-          <span>全部视频</span>
-        </button>
+      <nav class="nav-list" aria-label="创作">
+        <button class="nav-item" data-route="inbox"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11H3z M9 21v-7h6v7"/></svg>首页<span class="nav-badge" id="nav-badge" hidden></span></button>
+        <button class="nav-item" data-route="videos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg>我的作品</button>
+        <button class="nav-item" data-route="tasks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg>制作进度<span class="sync-dot" aria-hidden="true"></span></button>
       </nav>
-
-      <div class="sidebar-footer">
-        <nav class="nav-list nav-adv" id="nav-adv" aria-label="高级功能" hidden>
-          <button class="nav-item" data-route="storyboard" title="原「分镜与配方」">分镜精修</button>
-          <button class="nav-item" data-route="review" title="原「审片与对照」：并排对照、网页实时预览、关键帧、意见归类、交付包">完整审片台</button>
-          <button class="nav-item" data-route="projects" title="原「项目总览」：复制、标签、归档、新建空白项目">作品管理</button>
-          <button class="nav-item" data-route="assets" title="原「资产与基因库」">风格与素材库</button>
-          <button class="nav-item" data-route="toolbox" title="去背景、放大画质、三维与公式动画镜头">工具箱</button>
-          <button class="nav-item" data-route="system">运行环境</button>
-        </nav>
-        <button class="adv-switch" id="adv-switch" type="button" aria-pressed="false">
-          <span>高级功能</span><i aria-hidden="true"></i>
-        </button>
-        <p class="adv-hint" id="adv-hint">平时用不到：自己动手调镜头、管理风格素材、排查问题时再打开</p>
-      </div>
+      <nav class="nav-list nav-tools nav-adv" id="nav-adv" aria-label="资源、专业制作与系统">
+        <div class="nav-heading">资源</div>
+        <button class="nav-item" data-route="assets">风格库</button>
+        <button class="nav-item" data-route="media">素材与参考片</button>
+        <div class="nav-heading">专业制作</div>
+        <button class="nav-item" data-route="storyboard">分镜与画面</button>
+        <button class="nav-item" data-route="review">审片与对照</button>
+        <button class="nav-item" data-route="toolbox">工具箱</button>
+        <div class="nav-heading">系统</div>
+        <button class="nav-item" data-route="system">运行环境</button>
+      </nav>
     </aside>
 
     <!-- 主工作区 -->
     <div class="workspace-col">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 class="page-title" id="topbar-title">待我处理</h1>
+          <h1 class="page-title" id="topbar-title">首页</h1>
           <span class="topbar-crumb" id="topbar-crumb"></span>
         </div>
         <div class="topbar-actions" id="topbar-actions"></div>
@@ -62,7 +50,7 @@
         <div class="loading-state">正在打开…</div>
       </main>
 
-      <!-- S15：后台任务默认只显示右下角小胶囊；高级功能打开或点胶囊时才显示完整日志 -->
+      <!-- S15：后台任务默认只显示右下角小胶囊；进入高级页面或点胶囊时才显示完整日志 -->
       <button class="job-pill" id="job-pill" type="button" hidden aria-live="polite"></button>
       <!-- 底部可折叠任务控制台 -->
       <section class="job-drawer" id="job-drawer">

@@ -1,0 +1,120 @@
+{
+  "id": "SCN-style-plate",
+  "title": "风格集锦 · 动态主词",
+  "version": "0.1.0",
+  "status": "draft",
+  "motionLevel": "M2",
+  "capabilityKind": "component",
+  "semanticTags": [
+    "集锦",
+    "主词",
+    "标题",
+    "数据"
+  ],
+  "compatibleStyles": [
+    "STYLE-101@0.1.0",
+    "STYLE-102@0.1.0",
+    "STYLE-103@0.1.0",
+    "STYLE-104@0.1.0",
+    "STYLE-105@0.1.0",
+    "STYLE-106@0.1.0",
+    "STYLE-107@0.1.0",
+    "STYLE-108@0.1.0",
+    "STYLE-109@0.1.0",
+    "STYLE-110@0.1.0",
+    "STYLE-111@0.1.0",
+    "STYLE-112@0.1.0",
+    "STYLE-113@0.1.0",
+    "STYLE-114@0.1.0",
+    "STYLE-115@0.1.0",
+    "STYLE-116@0.1.0",
+    "STYLE-117@0.1.0",
+    "STYLE-118@0.1.0",
+    "STYLE-119@0.1.0",
+    "STYLE-120@0.1.0",
+    "STYLE-121@0.1.0",
+    "STYLE-122@0.1.0",
+    "STYLE-123@0.1.0",
+    "STYLE-124@0.1.0",
+    "STYLE-125@0.1.0",
+    "STYLE-126@0.1.0",
+    "STYLE-127@0.1.0",
+    "STYLE-128@0.1.0",
+    "STYLE-129@0.1.0",
+    "STYLE-130@0.1.0"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "durationFrames": {
+    "min": 45,
+    "max": 240,
+    "fps": 30
+  },
+  "entry": "scene.html",
+  "paramsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "value"
+    ],
+    "properties": {
+      "value": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8
+      },
+      "title": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 18
+      },
+      "kicker": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 30
+      },
+      "headline": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 18
+      },
+      "detail": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 25
+      },
+      "tag": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 10
+      },
+      "badge": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 2
+      },
+      "footer": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 22
+      },
+      "ratio": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  },
+  "dependencies": [
+    "style/plate.js"
+  ],
+  "output": {
+    "sharedElements": [
+      "scn-plate"
+    ],
+    "timeOrigin": "scene-local",
+    "audioPolicy": "no-implicit-audio"
+  },
+  "previewRef": "scenes/SCN-style-plate/preview.jpg"
+}

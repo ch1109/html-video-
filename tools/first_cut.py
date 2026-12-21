@@ -29,7 +29,7 @@ if __package__ in (None, ""):
 
 from tools import _recipe, align_audio, compile_tokens, promote, project_state as ps, tts_local, tts_preview, voice_prepare  # noqa: E402
 from tools import brief as brief_tool  # noqa: E402
-from tools import project_meta  # noqa: E402
+from tools import project_meta, voice_book  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 from tools._fingerprint import composition_fingerprint, director_fingerprint_matches  # noqa: E402
 from tools._project import tokens_path  # noqa: E402
@@ -166,6 +166,19 @@ def _resolve_audio_track(proj_dir: Path, cfg: dict[str, Any]) -> tuple[Path | No
     return None, None
 
 
+def _matches_inputs(ts, audio: Path | None, script: str, path: Path) -> bool:
+    if not _has_valid_timestamps(ts):
+        return False
+    if ts.get("scriptSha256") and ts["scriptSha256"] != voice_book.script_hash(script):
+        return False
+    if ts.get("audioSha256"):
+        return bool(audio and audio.is_file() and voice_book.file_sha256(audio) == ts["audioSha256"])
+    if audio and audio.stem in ("voice", "voice-norm") and audio.is_file():
+        return audio.stat().st_mtime_ns <= path.stat().st_mtime_ns and (
+            not ts.get("audio") or Path(str(ts["audio"])).name == audio.name)
+    return True
+
+
 def _has_valid_timestamps(ts: Any) -> bool:
     if not isinstance(ts, dict):
         return False
@@ -235,13 +248,13 @@ def get_project_pipeline_status(root: Path | str, project_id: str) -> dict[str, 
         else:
             align_state = "optional"
             align_detail = "非口播或静音项目，无需语音对齐"
-    elif _has_valid_timestamps(ts_data):
+    elif _matches_inputs(ts_data, audio_path, script_text, ts_path):
         tok_n = len(ts_data.get("tokens") or ts_data.get("words") or ts_data.get("segments") or [])
         align_state = "done"
         align_detail = f"已对齐 {tok_n} 个时间单元（{ts_data.get('engine', 'timestamps')}）"
     else:
         align_state = "pending"
-        align_detail = "缺少 plan/audio-timestamps.json"
+        align_detail = "配音或脚本已变更，请重新对齐" if ts_data else "缺少 plan/audio-timestamps.json"
 
     # 4. storyboard
     if isinstance(sb, dict) and isinstance(sb.get("scenes"), list) and len(sb["scenes"]) > 0:
@@ -567,6 +580,7 @@ def _select_compatible_recipes(
         return []
 
     style_ref = str(cfg.get("styleRef") or "").strip()
+    use_plate = (proj_dir / "style/plate.js").is_file() and not cfg.get("delivery", {}).get("alpha")
     has_resolved_style = bool(style_ref and promote.resolve_style_dir(root_p, style_ref) is not None)
     local_tokens = proj_dir / "style" / "tokens.json"
     resolved_tokens: Path | None = None
@@ -584,6 +598,8 @@ def _select_compatible_recipes(
         if not isinstance(manifest, dict):
             continue
         rid = str(manifest.get("id") or mf_path.parent.name)
+        if rid == "SCN-style-plate" and (not use_plate or style_ref not in manifest.get("compatibleStyles", [])):
+            continue
         ratios = manifest.get("aspectRatios") or []
         if ratios and aspect not in ratios:
             continue
@@ -603,6 +619,10 @@ def _select_compatible_recipes(
         candidates.append((pref_rank, compat_rank, rid, {"dir": mf_path.parent, "manifest": manifest}))
 
     candidates.sort(key=lambda item: (item[0], item[1], item[2]))
+    if use_plate and not prefer_order:
+        plates = [c[-1] for c in candidates if c[2] == "SCN-style-plate"]
+        if plates:
+            return plates
     return [item[3] for item in candidates]
 
 
@@ -716,6 +736,9 @@ def _build_scene_params(
 ) -> tuple[dict[str, Any], list[str]]:
     """返回 (参数, 需要导演补写的占位字段)。配方示例只借结构，不借文案（A7 卡点 K2）。"""
     manifest = recipe_info["manifest"]
+    if manifest.get("id") == "SCN-style-plate":
+        from tools import style_plates
+        return style_plates.params(seg_text), []
     schema = manifest.get("paramsSchema") or {}
     props = schema.get("properties") or {}
     base = _load_short_base_params(recipe_info["dir"], manifest)
@@ -805,7 +828,7 @@ def draft_storyboard_from_script(
 
     ts_path = proj_dir / "plan" / "audio-timestamps.json"
     ts_data = _read_json_safe(ts_path)
-    used_ts = _has_valid_timestamps(ts_data)
+    used_ts = _matches_inputs(ts_data, _resolve_audio_track(proj_dir, cfg)[0], script_text, ts_path)
     warnings: list[str] = []
 
     if used_ts and isinstance(ts_data, dict):
@@ -1021,7 +1044,7 @@ def run_first_cut(
     fps = int(delivery.get("fps") or 30)
 
     # 1. 口播模式校验脚本与配音门禁
-    script_path, _ = _find_script_file(proj_dir)
+    script_path, script_text = _find_script_file(proj_dir)
     if driver == "speech" and script_path is None:
         res.status = "blocked"
         res.add_issue("SCRIPT_MISSING", "speech 模式缺少有效口播脚本 inputs/script.txt", location=str(proj_dir / "inputs"))
@@ -1075,7 +1098,7 @@ def run_first_cut(
 
         # 2. 缺时间戳时优先用真实音轨（否则 voice-tts.wav）运行 align_audio
         ts_path = proj_dir / "plan" / "audio-timestamps.json"
-        if not _has_valid_timestamps(_read_json_safe(ts_path)):
+        if not _matches_inputs(_read_json_safe(ts_path), audio_path, script_text, ts_path):
             if audio_path is None:
                 res.status = "blocked"
                 res.add_issue("AUDIO_MISSING", "缺少可用于对齐的音频文件", location=str(proj_dir / "inputs"))

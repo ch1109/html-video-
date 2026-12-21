@@ -1,3 +1,4 @@
+import { useStyle } from "./composer.js";
 /**
  * 高级功能 · 风格与素材库（原「资产与基因库」）：风格画廊 / 镜头模板（场景配方）/ 我的素材与上传 / 参考片。
  * 工具箱 S15 起独立成页（#toolbox，见 toolbox.js）。
@@ -6,6 +7,7 @@ import { api, escapeHtml, safeColorCss } from "./api.js";
 import { bindRecipeCards, renderRecipeCardsHtml } from "./recipetry.js";
 import { bindRefStudy, renderRefStudyHtml } from "./refstudy.js";
 import { openToolModal, openUseModal } from "./mediause.js";
+import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
 
 // 兼容 / 混用检查的结论（promote.py）；原值放悬停提示
 const VERDICTS = { compatible: "可以直接用", adaptable: "能用，但要先补一次检查", rejected: "不能混用", conflict: "有冲突，不能这样借用" };
@@ -357,11 +359,13 @@ export async function renderAssetsView(container, ctx) {
   function renderStylesTab() {
     const groups = new Map();
     for (const s of styles) {
+      if (s.plate) continue;
       if (!groups.has(s.id)) groups.set(s.id, []);
       groups.get(s.id).push(s);
     }
     const rank = (s) => (s.locked ? 1 : 0);
     return `
+      ${plateGallery(styles)}
       <div class="style-cards">
         ${[...groups.entries()].map(([sid, vers]) => {
           vers.sort((a, b) => rank(b) - rank(a) || String(b.version).localeCompare(String(a.version), undefined, { numeric: true }));
@@ -389,7 +393,7 @@ export async function renderAssetsView(container, ctx) {
                 <div class="segmented style-vers" role="tablist" aria-label="${escapeHtml(sid)} 的版本">
                   ${vers.map((v) => `<button type="button" role="tab" aria-selected="${v.ref === cur.ref}" class="${v.ref === cur.ref ? "active" : ""}" data-style-ver="${escapeHtml(sid)}" data-ref="${escapeHtml(v.ref)}">${escapeHtml(v.version)}${v.locked ? "" : " 试用版"}</button>`).join("")}
                 </div>
-                ${renderStyleDetail(cur)}
+                <button class="btn btn-primary" data-choose-style="${escapeHtml(cur.ref)}">用这个风格创作</button>${renderStyleDetail(cur)}
               </div>
             </article>`;
         }).join("")}
@@ -581,6 +585,8 @@ export async function renderAssetsView(container, ctx) {
       ${inner}
     `;
 
+    container.querySelectorAll("[data-choose-style]").forEach(b=>b.onclick=()=>useStyle(ctx,styles.find(s=>s.ref===b.dataset.chooseStyle)));
+    if (subTab === "styles") bindPlateGallery(container, ctx, styles, renderStyleDetail, openPromoteStyleModal);
     if (subTab === "recipes") bindRecipeCards(container, ctx, recipes);
     if (subTab === "refs") bindRefStudy(container, ctx, refs, examples);
     container.querySelectorAll("[data-media-use]").forEach((b) => b.addEventListener("click", () => {
@@ -606,6 +612,9 @@ export async function renderAssetsView(container, ctx) {
     container.querySelectorAll("#ast-subtabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
         subTab = btn.dataset.tab;
+        const target=["refs","media"].includes(subTab) ? "media" : "assets";
+        if(ctx.state.route!==target) return ctx.navigate(target,null,true,{tab:subTab});
+        history.replaceState(null,"",`#${target}?tab=${subTab}`);
         draw();
       });
     });

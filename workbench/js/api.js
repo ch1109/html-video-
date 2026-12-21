@@ -40,6 +40,11 @@ export function getEngines() {
 }
 
 export const api = {
+  preferences: () => request("/api/preferences"),
+  updatePreferences: (payload) => request("/api/preferences", { method: "POST", body: JSON.stringify(payload) }),
+  chooseArt: (id, body) => request(`/api/projects/${encodeURIComponent(id)}/art-direction`, {method:"PUT", body:JSON.stringify(body)}),
+  visualReview: (id, v) => request(`/api/projects/${encodeURIComponent(id)}/visual-review?version=${encodeURIComponent(v)}`),
+  animatic: (id) => request(`/api/projects/${encodeURIComponent(id)}/animatic`),
   overview: () => request("/api/overview"),
   engines: () => getEngines(),
   benchmark: () => request("/api/benchmark"),
@@ -59,6 +64,15 @@ export const api = {
   }),
   getProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`),
   // S14：版本、镜头、旁白短句、批注的统一视图；导演可调块读写
+  voiceBook: (id) => request(`/api/projects/${encodeURIComponent(id)}/voice-book`),
+  evidence: (id) => request(`/api/projects/${encodeURIComponent(id)}/evidence`),
+  cite: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/evidence`, {
+    method: "PUT", body: JSON.stringify(payload),
+  }),
+  reviewMap: (id) => request(`/api/projects/${encodeURIComponent(id)}/review-map`),
+  submitDrafts: (id, drafts) => request(`/api/projects/${encodeURIComponent(id)}/submit-drafts`, {
+    method: "POST", body: JSON.stringify({ drafts }),
+  }),
   getTimeline: (id, version) => request(`/api/projects/${encodeURIComponent(id)}/timeline${version ? `?version=${encodeURIComponent(version)}` : ""}`),
   versionDiff: (id, a, b) => request(`/api/projects/${encodeURIComponent(id)}/version-diff?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`),
   mediaStill: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/media-still`, {

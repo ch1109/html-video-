@@ -396,6 +396,26 @@ def _approved_w3b(tmp_path: Path, **kw) -> tuple[Path, Path]:
     return root, proj
 
 
+def test_signed_bundle_requires_matching_approval_and_report(tmp_path):
+    root, proj = _approved_w3b(tmp_path)
+    cfg = proj / "project.json"
+    pj = json.loads(cfg.read_text())
+    pj["approval"]["sha256"] = "a" * 64
+    cfg.write_text(json.dumps(pj))
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.issues[0]["code"] == "DELIVERY_VIDEO_MISMATCH"
+    pj["approval"]["sha256"] = pj["exports"][0]["sha256"]
+    cfg.write_text(json.dumps(pj))
+    (proj / "checks/output.json").write_text("{}")
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.issues[0]["code"] == "DELIVERY_CHECK_MISMATCH"
+    pj["exports"] = []
+    cfg.write_text(json.dumps(pj))
+    res = deliver.build_delivery_bundle(proj, root=root)
+    assert res.issues[0]["code"] == "DELIVERY_VIDEO_MISSING"
+    assert not (proj / "deliverables").exists()
+
+
 def test_deliver_includes_cover_of_same_version_and_qc_summary(tmp_path: Path):
     from tests.media import make_video
     from tools import workbench_frames
@@ -422,6 +442,11 @@ def test_deliver_skips_cover_from_other_version(tmp_path: Path):
     _add_export(proj, "v002", b"v2-final", approve=None)
     pj = json.loads((proj / "project.json").read_text(encoding="utf-8"))
     pj["approval"]["version"] = "v002"
+    pj["approval"]["sha256"] = pj["exports"][-1]["sha256"]
+    report = proj / "checks/output.json"
+    data = json.loads(report.read_text())
+    data["metrics"]["sha256"] = pj["approval"]["sha256"]
+    report.write_text(json.dumps(data))
     (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
     res = deliver.build_delivery_bundle(proj, root=root)
     assert res.final_status() == "needs-review"
@@ -431,7 +456,7 @@ def test_deliver_skips_cover_from_other_version(tmp_path: Path):
 
 
 def test_deliver_generates_srt_only_when_fingerprint_matches(tmp_path: Path):
-    from tools import emit_timing
+    from tools import emit_timing, workbench_api
     from tools._fingerprint import composition_fingerprint
     root, proj = _approved_w3b(tmp_path)
     timing = {"fps": 30, "captions": [{"text": "你好世界", "startFrame": 0, "endFrameExclusive": 45}]}
@@ -443,11 +468,17 @@ def test_deliver_generates_srt_only_when_fingerprint_matches(tmp_path: Path):
     pj["exports"][0]["compositionFingerprint"] = composition_fingerprint(proj / "composition")
     (proj / "project.json").write_text(json.dumps(pj, ensure_ascii=False), encoding="utf-8")
     (proj / "exports" / "v000.srt").write_text("别的版本的字幕", encoding="utf-8")   # 不应被整目录带进去
+    (proj / "inputs").mkdir(exist_ok=True)
+    (proj / "inputs/aaa.srt").write_text("用户提供的字幕")
 
     res = deliver.build_delivery_bundle(proj, root=root)
     vdir = proj / "deliverables" / "v001" / "01-video"
     assert (vdir / "v001.srt").read_text(encoding="utf-8") == "1\n00:00:00,000 --> 00:00:01,500\n你好世界\n"
     assert not (vdir / "v000.srt").exists()
+    entry = workbench_api._collect_deliverables(root, proj)[0]
+    assert entry["srtUrl"].endswith("/v001/01-video/v001.srt")
+    (vdir / "v001.srt").write_text("错版字幕")
+    assert workbench_api._collect_deliverables(root, proj)[0]["srtUrl"] is None
     md = (proj / "deliverables" / "v001" / "DELIVERY.md").read_text(encoding="utf-8")
     assert "字幕：SRT 与渲染所用 timing 中的字幕逐条一致" in md
     assert "成片已烧录字幕" not in md          # 工程里没有字幕层，不能声称已烧录
@@ -457,6 +488,8 @@ def test_deliver_generates_srt_only_when_fingerprint_matches(tmp_path: Path):
     (proj / "composition" / "index.html").write_text("<html>改过</html>", encoding="utf-8")
     res2 = deliver.build_delivery_bundle(proj, root=root, version="v001-d2")
     assert not (proj / "deliverables" / "v001-d2" / "01-video" / "v001.srt").exists()
+    second = next(r for r in workbench_api._collect_deliverables(root, proj) if r["version"] == "v001-d2")
+    assert second["srtUrl"] is None and second["sourceExport"]["version"] == "v001"
     assert "未生成 SRT" in (proj / "deliverables" / "v001-d2" / "DELIVERY.md").read_text(encoding="utf-8")
     assert res2.final_status() == "needs-review"
 

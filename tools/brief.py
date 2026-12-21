@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import media_ingest, workbench_feedback as fb  # noqa: E402
+from tools import media_ingest, taste, workbench_feedback as fb  # noqa: E402
+from tools import style_plates  # noqa: E402
 
 DEFAULT_MAX_CHARS = 8000
 _SPLIT = re.compile(r"[\s,，。；;、:：!！?？/|()（）「」“”\"'《》]+")
@@ -52,24 +53,31 @@ def _hits(terms: list[str], *texts: Any) -> int:
 
 # ---------------------------------------------------------------- 各节
 
-def sec_taste(root: Path, terms: list[str]) -> list[str]:
-    """用户审美红线：已批准反模式 + 用户原话 + 跨项目的全局审美 / 风格批注。"""
-    out = ["## 用户审美红线与偏好", "来源：`quality/LESSONS.md`、各项目 `projects/<ID>/review/feedback.json`（归因 global-aesthetic / style-spec）"]
+def sec_taste(root: Path, terms: list[str], project_id: str | None = None) -> list[str]:
+    """汇总授权范围内的用户偏好与已确认案例。待处理意见仅进入项目返修流程。"""
+    out = ["## 用户审美红线与偏好", "来源：`quality/LESSONS.md`、各项目 `projects/<ID>/review/feedback.json`（仅取本项目或同风格已确认案例）"]
     text = (root / "quality" / "LESSONS.md").read_text(encoding="utf-8") if (root / "quality" / "LESSONS.md").is_file() else ""
     for m in re.finditer(r"^\| (AP-\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", text, re.M):
         out.append(f"- {m.group(1)} {m.group(2).strip()}：{_clip(m.group(4), 44)}")
     for m in re.finditer(r"^- \*\*用户反馈\*\*：(.+)$", text, re.M):
         out.append(f"- 用户原话：{_clip(m.group(1), 80)}")
-    rows = []
-    pdir = root / "projects"
-    for proj in sorted(pdir.iterdir()) if pdir.is_dir() else []:
-        if not proj.is_dir() or proj.name.startswith("ZZ-"):
-            continue
-        for it in fb.load(proj):
-            if it.get("attribution") in ("global-aesthetic", "style-spec") and it.get("status") != "ignored":
-                rows.append((str(it.get("createdAt") or ""), proj.name, it))
-    for _, pid, it in sorted(rows, reverse=True)[:8]:
-        out.append(f"- 批注 {pid}/{it.get('id')}［{it.get('attribution')}·{it.get('status')}］：{_clip(it.get('comment'), 70)}")
+    try:
+        prefs, examples = taste.lessons(root, project_id, terms)
+    except (ValueError, OSError):
+        prefs, examples = [], []
+        out.append("- 用户保存的偏好暂时无法读取，请检查本地偏好文件。")
+    if prefs:
+        out.append("### 用户主动记下的偏好（仅作审美参考，本次需求优先）")
+        prefs.sort(key=lambda p: (p["scope"] == "project", _hits(terms, p["category"], p["note"])), reverse=True)
+        for p in prefs[:12]:
+            direction = "保留" if p["direction"] == "keep" else "避免"
+            out.append(f'- {p["category"]} · {direction} · {p["note"]}（{p["projectId"]} {p["version"]} {p["timeSec"]} 秒）')
+        if len(prefs) > 12:
+            out.append("- 其他偏好见 studio.preferences。")
+    if examples:
+        out.append('### 已由用户确认的修改案例（可参考，不能据此推定长期偏好）')
+        for row in examples:
+            out.append(f"- {row['projectId']} {row['before']} → {row['after']} · {row['timeSec']} 秒：{_clip(row['note'],80)} / {_clip(row['change'],80)}")
     return out
 
 
@@ -78,8 +86,15 @@ def sec_styles(root: Path, terms: list[str]) -> list[str]:
     out = ["## 风格", "来源：`system/registry/index.json` 与各版本 `design.md`。approved = L5 可直接用；candidate 须标注为候选，不得当作已批准风格交付"]
     styles = idx.get("styles") or []
     styles = sorted(styles, key=lambda s: (s.get("status") != "approved", s.get("ref", "")))
+    plates = []
     for s in styles:
         design = root / str(s.get("path")) / "design.md"
+        if plate := style_plates.metadata(design.parent):
+            label = f'{plate["index"]:02} {plate["name"]}'
+            plates.append(label)
+            if not any(plate["name"] in term or s["ref"].lower().split("@")[0] in term
+                       or re.search(rf'(?<!\d)0?{plate["index"]}号', term) for term in terms):
+                continue
         title, ident = s.get("ref"), ""
         if design.is_file():
             lines = design.read_text(encoding="utf-8").splitlines()
@@ -88,6 +103,10 @@ def sec_styles(root: Path, terms: list[str]) -> list[str]:
                 bullets = [ln for ln in lines if ln.startswith("- **")][:3]
                 ident = "；".join(_clip(re.sub(r"\*\*", "", b[2:]), 56) for b in bullets)
         out.append(f"- `{s.get('path')}` {s.get('ref')}［{s.get('status')}］{_clip(title, 40)}" + (f"：{ident}" if ident else ""))
+    if plates:
+        out.append("- 集锦试用风格供用户点选。task.create / project.create 的 styleRef 可填集锦编号或名称。"
+                   "30 号为暗房审片台票据变体。用对应 design.md 和项目 style/plate.js 迁移到新稿。")
+        out.append("、".join(sorted(plates)))
     return out
 
 
@@ -214,6 +233,28 @@ def sec_project(root: Path, project_id: str) -> list[str]:
     steps = " → ".join(f"{s.get('label')}[{s.get('state')}]" for s in pl.get("steps") or [])
     out.append(f"- 状态 {pl.get('status')}｜引擎 {pl.get('engine')}｜{steps}")
     cfg = _read_json(proj / "project.json") or {}
+    if (proj / "review/art-direction.json").is_file():
+        try:
+            art = api.animatic_api(root, project_id)["art"]
+            name = art["routes"].get(art["route"], {}).get("name", "节奏示意")
+            if art["route"]=="cinema":
+                studio = art["studio"]
+                settings = studio["settings"]
+                name = f'三维摄影棚 · {studio["worlds"][settings.get("world","archive")]["name"]} · {studio["lights"][settings["light"]]} · {studio["views"][settings["view"]]}'
+                out.append("- 优先核对各镜 studio 的道具、原文依据和动作点。空间建议见 art.studio.spacePlan，已选空间见 studio.settings.spaces。可用 project.art_frames 的 cinema 试拍，不改用户选择。")
+            if art["stale"]:
+                out.append("- 工程有变化，旧选稿待重新核对，请勿直接沿用。")
+            else:
+                out.append(f'- 用户选择的预演方向「{name}」，说明「{_clip(art["note"], 400)}」。'
+                           f'用 project.animatic 查看逐镜主词、动作点和衔接建议，正式制作须独立设计。')
+                if art.get("links") and art["route"] != "board":
+                    links = [f'第 {j["frame"]} 帧{art["modes"][j["mode"]]}' for j in art["joins"] if j["mode"] != "cut"]
+                    out.append(f'- 已选连续衔接 {len(links)} 处，其他分界保留硬切。{_clip("、".join(links), 180)}。另做试修副本时检查原动作点。')
+        except api.WorkbenchError:
+            out.append("- 选稿暂时无法核对，请检查工程。")
+    if cfg.get("styleRef") and (proj / "style/plate.js").is_file():
+        out.append(f"- 选定集锦 {cfg['styleRef']}，先读项目 style/design.md，打开 style/preview.html 试字。"
+                   "竖屏可用 SCN-style-plate 或在导演页引入 style/plate.js 调用 drawPlate。")
     if ((cfg.get("delivery") or {}).get("alpha")) is True:
         out.append(ALPHA_RULES)
     if (proj / "project.json").is_file():
@@ -222,7 +263,7 @@ def sec_project(root: Path, project_id: str) -> list[str]:
     linked = [t for t in task_tool.list_tasks(root) if t.get("projectId") == project_id and t.get("status") in task_tool.OPEN]
     for t in linked[:1]:
         out.append(f"- 任务 {t['id']}（{t.get('status')}）：{task_tool.first_step_text(t)}")
-    pending = [it for it in fb.load(proj) if it.get("status") in fb.PENDING]
+    pending = [it for it in fb.load(proj) if not it.get("draft") and it.get("status") in fb.PENDING]
     if pending:
         out.append(f"- 待处理批注 {len(pending)} 条：" + "；".join(_clip(f"{it['id']} {it.get('comment')}", 40) for it in pending[:5]))
     return out
@@ -235,7 +276,7 @@ SECTIONS: list[tuple[str, Callable[[Path, list[str]], list[str]]]] = [
 
 
 def build(root: Path = ROOT, *, query: str | None = None, project_id: str | None = None,
-          max_chars: int = DEFAULT_MAX_CHARS) -> dict[str, Any]:
+          focus: str = "full", max_chars: int = DEFAULT_MAX_CHARS) -> dict[str, Any]:
     terms = query_terms(query)
     head = ["# 开工上下文包（tools/brief.py 即时生成）",
             "先看这里，再按每节给出的路径展开原文。规则以 `AGENTS.md` 为准；本包只是摘要。"]
@@ -244,8 +285,16 @@ def build(root: Path = ROOT, *, query: str | None = None, project_id: str | None
     blocks: list[tuple[str, list[str]]] = []
     if project_id:
         blocks.append(("project", sec_project(root, project_id)))
-    blocks += [(name, fn(root, terms)) for name, fn in SECTIONS]
+    sections = SECTIONS
+    if focus in ("sketch", "revise"):
+        head.append("先试最能说明想法的一段，按需要展开素材、风格或工具。" if focus == "sketch" else
+                    "先核对意见指向的原版，再按改动范围检查画面与音轨。")
+        sections = [(name, fn) for name, fn in SECTIONS if name == "taste" or (focus == "sketch" and name == "media")]
+    blocks += [(name, sec_taste(root, terms, project_id) if name == "taste" else fn(root, terms)) for name, fn in sections]
 
+    if focus != "full":
+        # Preserve explicit choices, omit generic lessons from quick takes.
+        blocks = [(name, [ln for ln in lines if not ln.startswith("- AP-")] if name == "taste" else lines) for name, lines in blocks]
     budget = max_chars - len("\n".join(head)) - 2 - 120  # 预留「已省略」提示行
     parts, truncated, omitted = [], [], []
     for name, lines in blocks:
@@ -276,8 +325,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--query", default=None, help="任务描述，用于把相关风格、配方、素材排在前面")
     ap.add_argument("--project", default=None, help="已有项目编号")
     ap.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
+    ap.add_argument("--focus", choices=("sketch", "revise", "full"), default="full")
     a = ap.parse_args(argv)
-    print(build(ROOT, query=a.query, project_id=a.project, max_chars=a.max_chars)["text"])
+    print(build(ROOT, focus=a.focus, query=a.query, project_id=a.project, max_chars=a.max_chars)["text"])
     return 0
 
 

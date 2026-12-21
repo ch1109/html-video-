@@ -86,3 +86,18 @@ projects/PROJECT-S8-TOOL-SAMPLES/assets/media/
 
 # S11 任务单含用户需求原文，与 inbox/ 一样不入库
 tasks/
+
+# 可再生的独立镜头、局部试拍、备料与制作进程锁
+projects/*/.render-cache/
+projects/*/.production.lock
+projects/*/previews/prepared/
+projects/*/previews/takes/
+
+# 可由 scripts/v3/portable.py 从已核验成片生成的本机看片包
+quality/v3/AVS-V3-screening.zip
+
+# 本机剪辑工作台生成的预览与浏览器包
+projects/*/edit/cache/
+workbench/editor/build/
+output/playwright/
+.playwright-cli/

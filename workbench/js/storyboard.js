@@ -3,6 +3,8 @@
  */
 import { sceneName, durText } from "./words.js";
 import { api, escapeHtml } from "./api.js";
+import { openBoard } from "./direction.js";
+import { voicePanel, evidencePanel } from "./creator.js";
 import { renderShotDesk } from "./shotdesk.js";
 import { projectOptions } from "./ui.js";
 
@@ -54,7 +56,7 @@ export async function renderStoryboardView(container, ctx) {
   const tl = await api.getTimeline(pid).catch(() => null);
   ctx.state.sbMode = ctx.state.sbMode || {};
   // 有成片或导演 HTML 才有东西可精修；新建项目先落在结构编辑
-  const mode = ctx.state.sbMode[pid] || (tl && tl.shots.length && ((tl.exports || []).length || tl.hasDirectorHtml) ? "desk" : "structure");
+  const mode = ctx.state.params?.step === "script" ? "structure" : ctx.state.params?.step === "storyboard" && tl?.shots?.length ? "desk" : ctx.state.sbMode[pid] || (tl && tl.shots.length && ((tl.exports || []).length || tl.hasDirectorHtml) ? "desk" : "structure");
   const cur = projects.find((p) => p.projectId === pid);
 
   container.innerHTML = `
@@ -66,18 +68,26 @@ export async function renderStoryboardView(container, ctx) {
         </select>
       </label>
       <span class="sb-head-meta" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
+      <a class="btn btn-sm" href="/assets/editor/index.html?project=${encodeURIComponent(pid)}">打开剪辑台</a>
+      <button class="btn btn-sm" type="button" id="sb-board">导演预演</button>
       <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
         ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
       </div>
     </div>
     <div id="sb-body"></div>`;
   container.querySelector("#sb-proj-switch").addEventListener("change", (e) => ctx.navigate("storyboard", e.target.value));
-  const setMode = (m) => { ctx.state.sbMode[pid] = m; renderStoryboardView(container, ctx); };
+  const setMode = (m) => { delete ctx.state.params.step; ctx.state.sbMode[pid] = m; renderStoryboardView(container, ctx); };
   container.querySelectorAll("[data-sbmode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.sbmode)));
   const body = container.querySelector("#sb-body");
 
+  let desk;
+  container.querySelector("#sb-board").onclick = () => {
+    desk?.pause();
+    container.querySelectorAll("audio").forEach((player) => player.pause());
+    openBoard(ctx, pid);
+  };
   if (mode === "desk" && tl) {
-    await renderShotDesk(body, ctx, { pid, timeline: tl, onSwitchToStructure: () => setMode("structure") });
+    desk = await renderShotDesk(body, ctx, { pid, timeline: tl, onSwitchToStructure: () => setMode("structure") });
     return;
   }
   await renderStructureEditor(body, ctx, pid, tl);
@@ -463,7 +473,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
           <textarea class="textarea" id="fc-note" rows="2" placeholder="例如：开场 3 秒用高对比标题，中段节奏紧凑…"></textarea>
         </div>
 
-        <div class="agent-guard">这是按模板自动拼出来的一版（配音 → 对齐口播 → 分幕 → 生成画面 → 检查 → 出片），不做导演判断。想要精心设计的第一版，请在 Claude 对话里把脚本和想要的效果交代给 Agent。</div>
+        <div class="agent-guard">这是按模板自动拼出来的一版（配音 → 对齐口播 → 分幕 → 生成画面 → 检查 → 出片），不做导演判断。想要精心设计的第一版，请在对话里把脚本和想要的效果交代给 Agent。</div>
         ${isDirty ? `<div class="agent-guard">提示：当前存在未保存的分镜草稿，建议先点击「校验并保存分镜」再执行${hasSavedSb ? "。" : "（未保存草稿不会自动写入磁盘）。"}</div>` : ""}
         <div id="fc-err" class="error-banner" hidden></div>
         <div class="agent-foot">
@@ -594,6 +604,8 @@ async function renderStructureEditor(container, ctx, pid, tl) {
                   ${Object.entries(ALIGN_LABELS).map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}
                 </select>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-align" title="识别口播里每个字的时间">对齐口播</button>
+                <button class="btn btn-xs btn-ghost" id="sb-voice-book">逐句听配音</button>
+                <button class="btn btn-xs btn-ghost" id="sb-sources">脚本和素材来源</button>
                 <button class="btn btn-xs btn-ghost" id="sb-btn-mix">混音</button>
               </div>
               <button class="btn btn-sm" id="sb-save-script">保存脚本</button>
@@ -793,6 +805,14 @@ async function renderStructureEditor(container, ctx, pid, tl) {
       openFirstCutModal();
     });
 
+    container.querySelector("#sb-voice-book")?.addEventListener("click", () => {
+      container.querySelectorAll("audio").forEach((player) => player.pause());
+      voicePanel(ctx, pid);
+    });
+    container.querySelector("#sb-sources")?.addEventListener("click", () => {
+      if (scriptDraft !== (detail.script || "")) return ctx.toast("请先保存脚本，再核对原句。", true);
+      evidencePanel(ctx, pid);
+    });
     container.querySelector("#sb-audio-upload")?.addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;

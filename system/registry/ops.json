@@ -56,6 +56,459 @@
       }
     },
     {
+      "id": "edit.apply",
+      "summary": "原子提交一批整数帧剪辑操作，格式见 specs/edit.md",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "enum": [
+                    "add",
+                    "move",
+                    "trim",
+                    "split",
+                    "update",
+                    "delete",
+                    "track"
+                  ]
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "revision",
+          "operations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.assets",
+      "summary": "列出项目和共享素材",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.clone",
+      "summary": "复制剪辑工程继续制作",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "newProjectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "newProjectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.effects",
+      "summary": "查看内置效果和共享预设",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.get",
+      "summary": "读取剪辑工程，可按修订号查询",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "since": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.history",
+      "summary": "查看剪辑修订和受影响区间",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.inspect",
+      "summary": "检查指定帧的图层",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "frame": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "frame"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.media",
+      "summary": "读取素材信息，生成缩略图、波形或代理",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "src": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "info",
+              "strip",
+              "wave",
+              "proxy"
+            ]
+          }
+        },
+        "required": [
+          "projectId",
+          "src",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.open",
+      "summary": "建立共享剪辑工程",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.preview",
+      "summary": "试渲染帧区间，含起始帧，不含结束帧",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.publish",
+      "summary": "新增可复用的共享剪辑效果组合",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "name": {
+            "type": "string"
+          },
+          "patch": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "projectId",
+          "name",
+          "patch"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.redo",
+      "summary": "重做一批操作",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.render",
+      "summary": "从当前剪辑修订生成待审新版本",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.restore",
+      "summary": "将历史剪辑恢复为新修订",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.separate",
+      "summary": "分离 Remotion 场景和已声明字幕",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.undo",
+      "summary": "撤销一批操作",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.upload",
+      "summary": "将投放区或项目文件导入剪辑台",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "feedback.add",
       "summary": "新增批注（记为 Agent 自查，不冒充用户）",
       "level": "project",
@@ -112,6 +565,91 @@
       }
     },
     {
+      "id": "feedback.claim",
+      "summary": "等待并接手本项目最新成片的已提交意见；旧版和来源不明意见留给制作人核对。",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "waitSec": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "feedback.complete",
+      "summary": "按 claimId 将本轮改好的意见一起交给用户对比。需要最新导出版本和逐条说明，冲突时整批保持原状。",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "claimId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "fixes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "feedbackId": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "feedbackId",
+                "note"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "claimId",
+          "version",
+          "fixes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "feedback.delete",
       "summary": "删除批注",
       "level": "human",
@@ -145,6 +683,29 @@
         "required": [
           "projectId"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "feedback.inbox",
+      "summary": "按项目查待接手的用户意见，排除草稿和自查。可等待提交，handoff 参数用于接手前复核。",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "waitSec": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          }
+        },
+        "required": [],
         "additionalProperties": false
       }
     },
@@ -184,6 +745,9 @@
           "feedbackId": {
             "type": "string"
           },
+          "claimId": {
+            "type": "string"
+          },
           "status": {
             "enum": [
               "in_progress",
@@ -210,6 +774,26 @@
       }
     },
     {
+      "id": "feedback.resume",
+      "summary": "只读恢复一部片的返修现场，列出可接手、待核版、修改中和待用户确认的意见，附定位与退回说明。",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "feedback.review",
       "summary": "用户确认/退回/忽略/重开批注",
       "level": "human",
@@ -221,6 +805,19 @@
         "additionalProperties": false
       },
       "humanReason": "批注是否真的修好由用户判断（workbench_feedback：agent 永远不能 → verified）"
+    },
+    {
+      "id": "feedback.submit_drafts",
+      "summary": "一次交出用户核对过的草稿",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "只有用户能决定何时交出草稿"
     },
     {
       "id": "job.cancel",
@@ -400,6 +997,26 @@
       }
     },
     {
+      "id": "project.animatic",
+      "summary": "读取导演预演时间线、逐镜动作点、衔接建议、用户选稿与声音信息。只有脚本时自动估时，不写入分镜",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.approve",
       "summary": "批准某一版为正式成片",
       "level": "human",
@@ -419,6 +1036,91 @@
         "additionalProperties": false
       },
       "humanReason": "成片验收是用户的决策权（PRD §2、AT-15）；Agent 渲染后项目进入 awaiting_review，会出现在工作台「待你确认」"
+    },
+    {
+      "id": "project.art_frames",
+      "summary": "按 project.animatic 的 revision 和绝对帧生成三种美术方向的同帧对照 PNG。可试排主词 focus 和重音绝对帧 landing。route=cinema 单独试拍空间 space、美术 world、道具 prop、光位 light、机位 view 和镜头 lens，不保存选择",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "frame": {
+            "type": "integer"
+          },
+          "focus": {
+            "type": "string"
+          },
+          "landing": {
+            "type": "integer"
+          },
+          "route": {
+            "enum": [
+              "cinema"
+            ]
+          },
+          "prop": {
+            "enum": [
+              "loupe",
+              "folio",
+              "scale",
+              "thread",
+              "dates",
+              "chain",
+              "compass",
+              "orbit"
+            ]
+          },
+          "space": {
+            "enum": [
+              "bare",
+              "harbor",
+              "files",
+              "hall",
+              "dial",
+              "vault"
+            ]
+          },
+          "world": {
+            "enum": [
+              "archive",
+              "scroll",
+              "atlas"
+            ]
+          },
+          "lens": {
+            "type": "object"
+          },
+          "light": {
+            "enum": [
+              "amber",
+              "moon",
+              "window"
+            ]
+          },
+          "view": {
+            "enum": [
+              "sweep",
+              "top",
+              "still"
+            ]
+          }
+        },
+        "required": [
+          "projectId",
+          "revision",
+          "frame"
+        ],
+        "additionalProperties": false
+      }
     },
     {
       "id": "project.assemble",
@@ -476,6 +1178,55 @@
         },
         "required": [
           "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.choose_art",
+      "summary": "记录用户为当前项目选择的美术方向、主词和动作点",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "仅用户决定本项目的美术选稿"
+    },
+    {
+      "id": "project.cite",
+      "summary": "登记或修正一句脚本的来源，先查 project.evidence 取 revision、scriptSha256 和原句 id。仅填写实际依据",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "scriptSha256": {
+            "type": "string"
+          },
+          "lineId": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision",
+          "scriptSha256",
+          "lineId",
+          "source"
         ],
         "additionalProperties": false
       }
@@ -692,6 +1443,30 @@
       }
     },
     {
+      "id": "project.director_trials",
+      "summary": "按 project.animatic 的 revision 试拍三种摄影方案，逐镜选择并复核。job.get 返回三版对比、组合稿与选稿报告，不改用户选择",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.draft_scene_preview",
       "summary": "对选中 Scene/Shot 抽 3 帧拼草稿预览图（长任务）",
       "level": "project",
@@ -744,6 +1519,117 @@
             "items": {
               "type": "string"
             }
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.evidence",
+      "summary": "核对当前脚本数字与事实措辞、已登记来源和分镜素材授权缺口，非自动事实核实",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.export_animatic",
+      "summary": "导出动态分镜 MP4，按镜头复用预演缓存。可传 project.animatic 的 revision 防止错版。route=cinema 试拍三维副本，可附 revision 和 studio 光位、机位、逐镜 lenses、完整道具清单（props 键为从 0 起的镜头下标），quality=hd 长边 1920（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "aspect": {
+            "enum": [
+              "original",
+              "9:16",
+              "16:9",
+              "1:1",
+              "4:5"
+            ]
+          },
+          "revision": {
+            "type": "string"
+          },
+          "route": {
+            "enum": [
+              "cinema"
+            ]
+          },
+          "studio": {
+            "type": "object",
+            "properties": {
+              "lenses": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object"
+                }
+              },
+              "scenes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object"
+                }
+              },
+              "light": {
+                "enum": [
+                  "amber",
+                  "moon",
+                  "window"
+                ]
+              },
+              "view": {
+                "enum": [
+                  "sweep",
+                  "top",
+                  "still"
+                ]
+              },
+              "props": {
+                "type": "object",
+                "additionalProperties": {
+                  "enum": [
+                    "loupe",
+                    "folio",
+                    "scale",
+                    "thread",
+                    "dates",
+                    "chain",
+                    "compass",
+                    "orbit"
+                  ]
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "quality": {
+            "enum": [
+              "preview",
+              "hd"
+            ]
           }
         },
         "required": [
@@ -1135,6 +2021,41 @@
       }
     },
     {
+      "id": "project.reframe",
+      "summary": "将已登记视频完整保留在指定画幅内，模糊填充留白，生成独立 MP4 副本（长任务）",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          },
+          "aspect": {
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1",
+              "4:5"
+            ]
+          }
+        },
+        "required": [
+          "projectId",
+          "version",
+          "aspect"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "project.render",
       "summary": "门禁渲染并自动成片终检，产出新版本（长任务）",
       "level": "project",
@@ -1149,6 +2070,62 @@
           },
           "changes": {
             "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.repair_preview",
+      "summary": "用当前工程的美术方向在副本中试修转场，比较解码帧并复核全片。传入分界 frame 只做局部并排试片。不会替用户保存选择",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "route": {
+            "enum": [
+              "optics",
+              "ridge",
+              "fold",
+              "cinema"
+            ]
+          },
+          "frame": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "revision",
+          "route"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.review_map",
+      "summary": "导演审片清单：核对最新成片、工程和终检，汇总任务、镜头、台词、待复核项、已提交意见和下一步。frameBatches 各项可直接传给 project.frames，抽帧后仍需完整观看",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
           }
         },
         "required": [
@@ -1297,7 +2274,7 @@
     },
     {
       "id": "project.timeline",
-      "summary": "项目时间线：镜头、旁白短句（逐字对齐按标点切句并归属镜头）、导出版本、批注，以及所选版本与当前工程是否一致（binding：in-sync / edited-since / no-record / no-export）",
+      "summary": "项目时间线：镜头、旁白短句（逐字对齐按标点切句并归属镜头）、导出版本、批注，以及版本绑定状态 binding。指定 version 时，snapshot 是校验通过的该版分镜和台词，顶层时间线仍为当前工程",
       "level": "read",
       "long": false,
       "params": {
@@ -1434,7 +2411,7 @@
     },
     {
       "id": "project.version_diff",
-      "summary": "两个版本逐帧画面差异（SSIM）按镜头汇总：改动在哪几幕、多少帧；用来核对返修是否只改了该改的地方（不比较声音）",
+      "summary": "两个版本画面、音轨、台词与时间变化，按后版镜头列出影响范围。台词比对需要两版的导出记录，unknown 代表无法验证",
       "level": "read",
       "long": false,
       "params": {
@@ -1460,6 +2437,52 @@
           "projectId",
           "a",
           "b"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.visual_review",
+      "summary": "核对实际成片分界处的相邻帧变化，返回回看区间、亮度、细节密度与运动量。无审美评分",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d{3,}$",
+            "description": "成片版本，如 v002"
+          }
+        },
+        "required": [
+          "projectId",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "project.voice_book",
+      "summary": "配音历史、逐句回听区间、识别差异和同句相对旧版的时间偏移（毫秒）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
         ],
         "additionalProperties": false
       }
@@ -1735,6 +2758,13 @@
             "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
             "description": "项目 ID（projects/ 下的目录名）"
           },
+          "focus": {
+            "enum": [
+              "sketch",
+              "revise",
+              "full"
+            ]
+          },
           "maxChars": {
             "type": "integer",
             "minimum": 2000,
@@ -1756,6 +2786,19 @@
         "required": [],
         "additionalProperties": false
       }
+    },
+    {
+      "id": "studio.edit_preferences",
+      "summary": "保存、暂停、恢复或删除偏好",
+      "level": "human",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "humanReason": "只有用户能决定哪些做法可以作为后续创作偏好"
     },
     {
       "id": "studio.engines",
@@ -1826,6 +2869,24 @@
       "params": {
         "type": "object",
         "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "studio.preferences",
+      "summary": "读取用户主动保存且启用的审美偏好。传项目编号仅返回适用的偏好。",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
         "required": [],
         "additionalProperties": false
       }

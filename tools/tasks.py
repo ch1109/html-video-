@@ -195,6 +195,10 @@ def create(root: Path, fields: dict[str, Any], *, by: str, source: str) -> dict[
     if by not in ("user", "agent") or source not in ("workbench", "chat"):
         raise TaskError("INVALID_PARAM", "by 须为 user/agent，source 须为 workbench/chat", 400)
     body = _clean(fields)
+    if ref := (body["style"] or {}).get("styleRef"):
+        from tools import style_plates
+        if plate := style_plates.resolve(Path(root), ref):
+            body["style"]["styleRef"] = plate[0]
     with _lock(root):
         tid = _next_id(root)
         (Path(root) / "inbox" / tid).mkdir(parents=True, exist_ok=True)
@@ -324,10 +328,44 @@ def deliver(root: Path, task_id: str, *, version: str, note: str) -> dict[str, A
     proj_dir = Path(root) / "projects" / pid
     if version not in api.export_versions(proj_dir):
         raise TaskError("VERSION_REQUIRED", f"项目 {pid} 没有导出版本 {version}，先 render 导出", 409)
-    status = (json.loads((proj_dir / "project.json").read_text(encoding="utf-8")) or {}).get("status")
+    cfg = json.loads((proj_dir / "project.json").read_text(encoding="utf-8"))
+    status = cfg.get("status")
     if status != "awaiting_review":
         raise TaskError("PROJECT_NOT_READY", f"项目 {pid} 处于 {status}，须为 awaiting_review 才能交付验收", 409)
-    return transition(root, task_id, "delivered", by="agent", note=note, deliveredVersion=version, deliveryNote=note.strip())
+    latest = cfg["exports"][-1]
+    if version != latest.get("version"):
+        raise TaskError("VERSION_NOT_LATEST", "交付版本必须是已登记的最新一版，请重新核对。", 409)
+    review = api.review_map_api(root, pid)
+    if review["version"] != version or review["projectStatus"] != status:
+        raise TaskError("PROJECT_NOT_READY", "审片期间项目有变化，请重新核对。", 409)
+    errors = review["errors"]
+    if errors:
+        raise TaskError(errors[0]["code"], errors[0]["text"], 409)
+    if task.get('status') == 'delivered':
+        # A new cut can supersede one awaiting user review. Preserve the previous
+        # delivery and never turn an accepted/cancelled task back into a draft.
+        with _lock(root):
+            delivered = _read(root, task_id)
+            if delivered.get('status') != 'delivered' or delivered.get('projectId') != pid:
+                raise TaskError('TASK_CHANGED', '任务已变化，请重新核对。', 409)
+            now_cfg = json.loads((proj_dir / 'project.json').read_text(encoding='utf-8'))
+            if now_cfg.get('status') != 'awaiting_review' or (now_cfg.get('exports') or [None])[-1] != latest:
+                raise TaskError('PROJECT_NOT_READY', '版本已变，请重新核对。', 409)
+            if delivered.get('deliveredVersion') == version:
+                raise TaskError('TASK_ALREADY_DELIVERED', '这个版本已在等待审片。', 409)
+            at = _now()
+            delivered.setdefault('history', []).append({'at': at, 'by': 'agent', 'from': 'delivered',
+                'to': 'delivered', 'note': note.strip(), 'version': version})
+            delivered.update(deliveredVersion=version, deliveryNote=note.strip(), updatedAt=at)
+            metrics = delivered.setdefault('metrics', {})
+            metrics.update(deliveredAt=at, rounds=int(metrics.get('rounds', 0)) + 1)
+            _write(root, delivered)
+    else:
+        delivered = transition(root, task_id, "delivered", by="agent", note=note,
+                               deliveredVersion=version, deliveryNote=note.strip())
+    # 复核提示只随本次操作返回，不把会过期的检查结果写入任务单。
+    return {**delivered, "preDeliveryReview": {k: review[k] for k in (
+        "version", "verdict", "timelineMatched", "warnings", "attention")}}
 
 
 def accept_for_project(root: Path, project_id: str, version: str | None) -> list[str]:

@@ -70,6 +70,10 @@ def cmd_call(op_id: str, raw: str, ctx: reg.Ctx) -> int:
                           f"任务 {job['id']} 结束状态为 {job.get('status')}，详见 logTail")
     res.metrics["result"] = result
     data = res.to_dict()
+    if op_id == "project.review_map":
+        data["status"] = result["verdict"]
+        data["nextAction"] = result["nextAction"]
+        data["issues"] = [{**err, "message": err["text"], "severity": "blocking"} for err in result["errors"]]
     # 工具本身的契约结果（含 status）原样上浮，避免「pass 包着 fail」
     if isinstance(result, dict) and result.get("status") in ("fail", "blocked", "needs-review") and "runId" in result:
         data["status"] = result["status"]

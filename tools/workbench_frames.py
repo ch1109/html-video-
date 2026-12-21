@@ -26,6 +26,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools._contract import Check, Result  # noqa: E402
+from tools._fingerprint import file_sha256  # noqa: E402
 from tools._media import fps_of, frame_count, probe, video_stream  # noqa: E402
 from tools.make_contact_sheet import LABEL_FONT, timecode  # noqa: E402
 
@@ -191,6 +192,8 @@ def grab_cover(root: Path, project: str, version: str, frame: int) -> dict:
     video = (proj / str((exp or {}).get("path") or "")).resolve()
     if exp is None or not video.is_relative_to(proj) or not video.is_file():
         raise FramesError("EXPORT_NOT_FOUND", f"导出记录中找不到版本 {ver} 的成片")
+    if exp.get("sha256") and file_sha256(video) != exp["sha256"]:
+        raise FramesError("VIDEO_MISMATCH", "成片与导出记录不一致，无法设置封面。")
     total = frame_count(probe(video))
     if isinstance(frame, bool) or not isinstance(frame, int) or not 0 <= frame < max(total, 1):
         raise FramesError("INVALID_FRAME", f"帧号应在 0–{max(total - 1, 0)} 之间：{frame}")

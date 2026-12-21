@@ -322,6 +322,11 @@ def assemble_project(
                               "草拟分镜只填得出脚本里有的内容，其余须导演补写", location=f"plan/storyboard.json:{sc_id}")
                 continue
             style_ref = proj.get("styleRef")
+            if rid == "SCN-style-plate":
+                if style_ref not in manifest["compatibleStyles"] or not (proj_p / "style/plate.js").is_file():
+                    res.add_issue("RECIPE_STYLE_INCOMPATIBLE", "动态主词需要选用集锦风格和项目对应的 style/plate.js", location=sc_id)
+                    continue
+                params = {**params, "_seconds": sc_dur_sec}
             if isinstance(style_ref, str) and style_ref.strip() and promote.resolve_style_dir(root_p, style_ref.strip()) is not None:
                 compat = promote.check_recipe_compatibility(root_p, rid, style_ref.strip())
                 verdict = compat.metrics.get("verdict")
@@ -548,6 +553,10 @@ def assemble_project(
         if (comp / "kit" / "art.js").is_file():
             kit_js_tag += '\n    <script src="kit/art.js"></script>'
     tokens_js_tag = '\n    <script src="tokens.js"></script>' if (comp / "tokens.js").is_file() else ""
+    if any(item["recipeId"] == "SCN-style-plate" for item in staged_scenes):
+        shutil.copyfile(proj_p / "style/plate.js", comp / "assets/plate.js")
+        tokens_js_tag += '\n    <script src="assets/plate.js"></script>'
+        res.artifacts.append("composition/assets/plate.js")
     params_block = ("\n" + "\n".join(param_scripts)) if param_scripts else ""
 
     index_html = comp / "index.html"

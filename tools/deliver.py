@@ -173,7 +173,8 @@ def _scan_storyboard_assets(
                 v = obj.get(k)
                 if isinstance(v, str) and v.strip():
                     _inspect_ref(v, f"{where}.{k}", inline_license=str(inline_lic) if inline_lic else None)
-            if isinstance(inline_lic, str) and str(inline_lic).strip().lower() in BLOCKED_LICENSES:
+            if (isinstance(inline_lic, str) and inline_lic.strip().lower() in BLOCKED_LICENSES
+                    and not any(isinstance(obj.get(k), str) and obj[k].strip() for k in ASSET_REF_KEYS)):
                 _inspect_ref(str(obj.get("id") or obj.get("path") or where), where, inline_license=inline_lic)
             for k, v in obj.items():
                 if k == "shots":
@@ -247,6 +248,9 @@ def _select_export(proj_dir: Path, cfg: dict[str, Any], is_approved: bool) -> di
     """
     exports = [e for e in (cfg.get("exports") or []) if isinstance(e, dict)]
     if not exports:
+        if is_approved and (cfg.get("approval") or {}).get("sha256"):
+            return {"export": None, "file": None, "note": None,
+                    "issue": ("DELIVERY_VIDEO_MISSING", "缺少验收版本的导出记录，请核对成片。")}
         return {"export": None, "file": None, "issue": None, "note": None}
     note = None
     target = None
@@ -264,6 +268,15 @@ def _select_export(proj_dir: Path, cfg: dict[str, Any], is_approved: bool) -> di
         return {"export": exp, "file": None, "note": note,
                 "issue": ("DELIVERY_VIDEO_MISSING", f"{exp.get('version')} 的成片文件不存在或不在项目目录内：{rel or '（未记录路径）'}")}
     want = exp.get("sha256")
+    approved_sha = (cfg.get("approval") or {}).get("sha256") if is_approved else None
+    if approved_sha and approved_sha != want:
+        return {"export": exp, "file": cand, "note": note,
+                "issue": ("DELIVERY_VIDEO_MISMATCH", "导出记录与验收时的成片不一致，请核对版本。")}
+    if approved_sha:
+        report = _read_json_safe(proj_dir / "checks/output.json") or {}
+        if (report.get("metrics") or {}).get("sha256") != approved_sha or report.get("status") not in ("pass", "needs-review"):
+            return {"export": exp, "file": cand, "note": note,
+                    "issue": ("DELIVERY_CHECK_MISMATCH", "缺少与验收版本一致的有效终检报告，请核对成片。")}
     if want and _file_sha256(cand) != want:
         return {"export": exp, "file": cand, "note": note,
                 "issue": ("DELIVERY_VIDEO_MISMATCH", f"{exp.get('version')} 的成片文件与导出记录的 sha256 不一致，文件在登记后被改动过")}
@@ -376,6 +389,18 @@ def build_delivery_bundle(
         return res
 
     storyboard = _read_json_safe(proj_dir / "plan" / "storyboard.json")
+    edited = None
+    if ((src_exp or {}).get("render") or {}).get("engine") == "remotion-edit":
+        from tools import edit, edit_render
+        try:
+            edited = edit.historical(proj_dir, edit.get(proj_dir), src_exp["render"]["editRevision"])
+            if edit_render.fingerprint(proj_dir, edited) != src_exp["compositionFingerprint"]:
+                raise ValueError("剪辑素材或合成代码已变化")
+        except (OSError, ValueError, KeyError, edit.Error) as exc:
+            res.add_issue("EDIT_SNAPSHOT_MISMATCH", str(exc))
+            return res
+        storyboard = {"scenes": [{"sceneId": "edit", "shots": [{"shotId": str(i), "src": r}
+                       for i, r in enumerate(sorted(edit.refs(edited)))]}]}
     lic_index = _collect_license_index(root_p, proj_dir)
     inventory, violations = _scan_storyboard_assets(storyboard, cfg, lic_index)
     if violations:
@@ -530,6 +555,10 @@ def build_delivery_bundle(
             else "项目独立风格令牌随工程打包于 02-editable/style/"
         ),
     }
+    if edited:
+        edit.write(dir_edit / "edit/timeline.json", dict(edited, revision=0, history=[], undo=[], redo=[]))
+        boundaries["editableScope"].append("edit/timeline.json（本版多轨剪辑与关键帧，依赖本地项目和素材库原件）")
+        _copy_if_exists(proj_dir / f"edit/exports/{src_exp['version']}.json", dir_edit / "edit/storyboard.json")
     (dir_edit / "editable-boundaries.json").write_text(
         json.dumps(boundaries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

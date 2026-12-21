@@ -14,31 +14,29 @@ import { renderWatchView } from "./js/watch.js";
 import { renderSystemView } from "./js/system.js";
 import { renderToolboxView } from "./js/toolbox.js";
 
+import { mountStages, projectPicker } from "./js/space.js";
+
 const mainCanvas = document.getElementById("main-canvas");
 const topbarTitle = document.getElementById("topbar-title");
 const topbarCrumb = document.getElementById("topbar-crumb");
 const topbarActions = document.getElementById("topbar-actions");
 const navBadge = document.getElementById("nav-badge");
-const navAdv = document.getElementById("nav-adv");
-const advSwitch = document.getElementById("adv-switch");
-const advHint = document.getElementById("adv-hint");
 const modalBackdrop = document.getElementById("modal-backdrop");
 const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-body");
 const toastStack = document.getElementById("toast-stack");
 
-// S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们并自动打开高级功能）
+// S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们）
 const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch"]);
-const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "toolbox", "system"]);
+const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "media", "toolbox", "system"]);
 const ROUTE_ALIAS = { shot: "storyboard", library: "assets" };
-const ADV_KEY = "avs.advanced";
 
 const state = {
   route: "inbox",
   activeProjectId: null,
   projectsCache: [],
   params: {},
-  advanced: localStorage.getItem(ADV_KEY) === "1",
+  advanced: false,
 };
 
 function toast(message, isError = false) {
@@ -111,15 +109,19 @@ function setPoller(fn, ms = 5000) {
   clearInterval(pollTimer);
   pollTimer = null;
   if (!fn) return;
-  pollTimer = setInterval(() => {
-    if (document.visibilityState === "visible") fn();
+  let busy = false;
+  pollTimer = setInterval(async () => {
+    if (busy || document.visibilityState !== "visible") return;
+    busy = true;
+    try { await fn(); } finally { busy = false; }
   }, ms);
 }
 
-async function refreshBadge(pre = null) {
+async function refreshBadge(pre = null, { projects: knownProjects, tasks: knownTasks } = {}) {
   try {
     const [projects, tasks, inbox] = pre || await Promise.all([
-      api.listProjects().then((r) => { state.projectsCache = r.projects || []; return state.projectsCache; }), api.listTasks().then((r) => r.tasks || []), api.inbox(),
+      knownProjects || api.listProjects().then((r) => r.projects || []),
+      knownTasks || api.listTasks().then((r) => r.tasks || []), api.inbox(),
     ]);
     const n = collectTodos(projects, tasks, inbox).length;
     navBadge.textContent = String(n);
@@ -130,21 +132,6 @@ async function refreshBadge(pre = null) {
   }
 }
 
-function setAdvanced(on, { silent = false } = {}) {
-  state.advanced = Boolean(on);
-  localStorage.setItem(ADV_KEY, state.advanced ? "1" : "0");
-  document.body.classList.toggle("is-advanced", state.advanced);
-  navAdv.hidden = !state.advanced;
-  advHint.hidden = state.advanced;
-  advSwitch.setAttribute("aria-pressed", String(state.advanced));
-  if (state.advanced && !silent) toast("已打开高级功能：左侧多了分镜精修、完整审片台、作品管理、风格与素材库、工具箱、运行环境");
-}
-
-advSwitch.addEventListener("click", () => {
-  setAdvanced(!state.advanced);
-  if (!state.advanced && ADV_ROUTES.has(state.route)) navigate("inbox");
-});
-
 const ctx = {
   state,
   toast,
@@ -154,7 +141,6 @@ const ctx = {
   navigate,
   setPoller,
   refreshBadge,
-  setAdvanced,
   jobs: null,
   onJobRefresh: null,
   onJobCompleted: async () => {
@@ -166,7 +152,7 @@ const ctx = {
         // 回退完整重绘
       }
     }
-    if (!["assets", "toolbox", "watch"].includes(state.route)) {
+    if (!["inbox", "assets", "media", "toolbox", "watch"].includes(state.route)) {
       renderCurrentRoute();
     }
   },
@@ -182,33 +168,23 @@ function selectProject(pid) {
 async function ensureActiveProject() {
   const res = await api.listProjects();
   state.projectsCache = res.projects || [];
-  if (!state.activeProjectId || !state.projectsCache.some((p) => p.projectId === state.activeProjectId)) {
-    // 默认选「我的作品」里最该处理的：待你确认的修订 → 最近活跃的进行中项目 → 有成片的；标杆、测试、已归档的不默认选中
-    const bench = (p) => Boolean(p.archived) || (p.tags || []).some((t) => /标杆|测试|样例/.test(t));
-    const ts = (p) => Date.parse(p.updatedAt || p.createdAt || "") || Number(p.mtime || 0) * 1000;
-    const mine = state.projectsCache.filter((p) => !bench(p)).sort((a, b) => ts(b) - ts(a));
-    const preferred =
-      mine.find((p) => p.fixedFeedbackCount > 0) ||
-      mine.find((p) => p.status !== "approved") ||
-      mine.find((p) => p.exportCount > 0) ||
-      mine[0] ||
-      state.projectsCache[0];
-    if (preferred) selectProject(preferred.projectId);
-  } else {
-    selectProject(state.activeProjectId);
+  if (state.activeProjectId && !state.projectsCache.some(p => p.projectId === state.activeProjectId)) {
+    selectProject(null);
+    if (["watch", "storyboard", "review"].includes(state.route)) throw new Error("找不到这部作品，请从「我的作品」重新选择。");
   }
   return state.projectsCache;
 }
 
 const TITLES = {
-  inbox: "待我处理", tasks: "任务进度", videos: "全部视频", watch: "看片",
-  storyboard: "分镜精修", review: "完整审片台", projects: "作品管理", assets: "风格与素材库", toolbox: "工具箱", system: "运行环境",
+  inbox: "首页", tasks: "制作进度", videos: "我的作品", media: "素材与参考片", watch: "看片",
+  storyboard: "分镜与画面", review: "审片与对照", projects: "我的作品 · 批量管理", assets: "风格库", toolbox: "工具箱", system: "运行环境",
 };
 
 function updateTopbar() {
   document.querySelectorAll(".nav-item").forEach((btn) => {
     const r = btn.dataset.route;
-    btn.classList.toggle("active", r === state.route || (state.route === "watch" && r === "inbox" && state.params.from !== "videos")
+    btn.classList.toggle("active", r === state.route || (state.route === "projects" && r === "videos") || (state.route === "watch" && r === "inbox" && !["videos", "tasks"].includes(state.params.from)
+      || state.route === "watch" && r === "tasks" && state.params.from === "tasks")
       || (state.route === "watch" && r === "videos" && state.params.from === "videos"));
     if (btn.classList.contains("active")) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
@@ -221,6 +197,7 @@ function updateTopbar() {
   const pid = state.activeProjectId;
   const projTitle = (state.projectsCache.find((p) => p.projectId === pid) || {}).title || "";
 
+  if (!pid && ["review", "storyboard"].includes(state.route)) return;
   if (state.route === "projects") {
     topbarActions.innerHTML = `<button class="btn btn-primary btn-sm" id="tb-new">新建空白项目</button>`;
     document.getElementById("tb-new").addEventListener("click", () => openNewProjectModal(ctx));
@@ -269,7 +246,7 @@ function updateTopbar() {
     document.getElementById("tb-chk").addEventListener("click", () => pid && jobs.trigger("check", pid));
     document.getElementById("tb-rnd").addEventListener("click", () => pid && !approved
       && jobs.trigger("render", pid, { auto: true, changes: "工作台：重新生成视频" }));
-  } else if (state.route === "assets") {
+  } else if (["assets", "media"].includes(state.route)) {
     topbarActions.innerHTML = `<button class="btn btn-ghost btn-sm" id="tb-sync2" title="sync_registry">重新整理目录</button>`;
     document.getElementById("tb-sync2").addEventListener("click", () => jobs.trigger("sync_registry"));
   }
@@ -280,11 +257,14 @@ async function renderCurrentRoute() {
   const seq = (ctx.renderSeq = (ctx.renderSeq || 0) + 1);
   ctx.onJobRefresh = null;
   setPoller(null);
-  await ensureActiveProject();
-  if (seq !== ctx.renderSeq) return;
-  updateTopbar();
-  if (state.route !== "inbox") refreshBadge();
   try {
+    await ensureActiveProject();
+    if (seq !== ctx.renderSeq) return;
+    updateTopbar();
+    if (!["inbox", "tasks", "watch"].includes(state.route)) refreshBadge(null, { projects: state.projectsCache });
+    if (!state.activeProjectId && ["review", "storyboard"].includes(state.route)) {
+      return projectPicker(mainCanvas, ctx);
+    }
     if (state.route === "inbox") {
       await renderInboxView(mainCanvas, ctx);
     } else if (state.route === "videos") {
@@ -299,15 +279,18 @@ async function renderCurrentRoute() {
       await renderReviewView(mainCanvas, ctx, seq);
     } else if (state.route === "storyboard") {
       await renderStoryboardView(mainCanvas, ctx);
-    } else if (state.route === "assets") {
+    } else if (["assets", "media"].includes(state.route)) {
       await renderAssetsView(mainCanvas, ctx);
     } else if (state.route === "toolbox") {
       await renderToolboxView(mainCanvas, ctx);
     } else if (state.route === "tasks") {
       await renderTasksView(mainCanvas, ctx);
     }
+    if (seq === ctx.renderSeq && ["watch", "review", "storyboard"].includes(state.route)) mountStages(mainCanvas, ctx);
   } catch (err) {
-    mainCanvas.innerHTML = `<div class="panel"><div class="error-banner">${escapeHtml(err.message || "页面加载失败")}</div></div>`;
+    if (seq !== ctx.renderSeq) return;
+    mainCanvas.innerHTML = `<div class="panel"><div class="error-banner">${escapeHtml(err.message || "页面加载失败")}</div><button class="btn" id="retry-view">重新加载</button></div>`;
+    mainCanvas.querySelector("#retry-view").addEventListener("click", renderCurrentRoute);
   }
 }
 
@@ -316,7 +299,7 @@ let selfSetHash = null;
 
 function buildHash(route, projectId, params) {
   const q = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== undefined && v !== null && v !== "")).toString();
-  const base = projectId && !["inbox", "tasks", "videos", "projects", "assets", "toolbox", "system"].includes(route)
+  const base = projectId && !["inbox", "tasks", "videos", "projects", "assets", "media", "toolbox", "system"].includes(route)
     ? `#${route}/${encodeURIComponent(projectId)}`
     : `#${route}`;
   return q ? `${base}?${q}` : base;
@@ -324,7 +307,17 @@ function buildHash(route, projectId, params) {
 
 function navigate(route, projectId = null, updateHash = true, params = {}) {
   route = ROUTE_ALIAS[route] || route;
-  if (ADV_ROUTES.has(route) && !state.advanced) setAdvanced(true);
+  const video = mainCanvas.querySelector("#wz-video");
+  if (video && state.route === "watch" && state.activeProjectId) {
+    state.playheads ||= new Map();
+    const v = mainCanvas.querySelector('[data-ver].on')?.dataset.ver || mainCanvas.querySelector('#wz-ver')?.value || state.projectsCache.find(p => p.projectId === state.activeProjectId)?.latestExport?.version;
+    state.playheads.set(state.activeProjectId, { v, t: video.currentTime });
+  }
+  if (route === "media") state.assetsTab = params.tab === "refs" ? "refs" : "media";
+  if (route === "assets" && params.tab) state.assetsTab = params.tab;
+  state.advanced = ADV_ROUTES.has(route);
+  document.body.classList.toggle("is-advanced", state.advanced);
+  mainCanvas.scrollTop = 0;
   state.route = route;
   state.params = params || {};
   if (projectId) selectProject(projectId);
@@ -357,17 +350,25 @@ function parseHash() {
     navigate("inbox");
     return;
   }
+  if (!pid && ["review", "storyboard"].includes(route)) selectProject(null);
   navigate(route, pid, false, params);
 }
 
 document.querySelectorAll(".nav-item").forEach((btn) => {
-  btn.addEventListener("click", () => navigate(btn.dataset.route, state.activeProjectId));
+  btn.addEventListener("click", () => {
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      btn.blur();
+    }
+    const route = btn.dataset.route;
+    const inProject = ["watch", "review", "storyboard"].includes(state.route);
+    if (!inProject && ["review", "storyboard"].includes(route)) selectProject(null);
+    navigate(route, inProject ? state.activeProjectId : null);
+  });
 });
 
 
 window.addEventListener("hashchange", parseHash);
 
 // 初始化
-setAdvanced(state.advanced, { silent: true });
 parseHash();
 jobs.refresh();

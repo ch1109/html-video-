@@ -6,9 +6,9 @@ import { escapeHtml } from "./api.js";
 import { STAGES } from "./words.js";
 
 /** 封面：优先用设置好的封面图，没有就取成片中间某一帧。 */
-export function thumbHtml({ img, video, t = 3, label = "" } = {}) {
+export function thumbHtml({ img, video, t = 3, label = "", lazy = false } = {}) {
   if (img) return `<img src="${escapeHtml(img)}" alt="" loading="lazy">`;
-  if (video) return `<video muted playsinline preload="metadata" src="${escapeHtml(video)}#t=${Number(t) || 3}" aria-hidden="true"></video>`;
+  if (video) return `<video muted playsinline preload="metadata" ${lazy ? "data-src" : "src"}="${escapeHtml(video)}#t=${Number(t) || 3}" aria-hidden="true"></video>`;
   return `<span class="thumb-empty">${escapeHtml(label || "还没有画面")}</span>`;
 }
 
@@ -31,7 +31,7 @@ export function stepsHtml(stage, { done = false, cancelled = false } = {}) {
   }).join("")}</ol>`;
 }
 
-/** 弹出一句可复制的话（发到 Claude 对话里）。工作台不会自己叫醒 Agent（ADR-013）。 */
+/** 弹出一句可复制的话（发到对话里）。工作台不会自己叫醒 Agent（ADR-013）。 */
 export function sayToAgent(ctx, { title, lead, line, after = "" }) {
   ctx.openModal(title, `
     <div class="say">
@@ -44,7 +44,7 @@ export function sayToAgent(ctx, { title, lead, line, after = "" }) {
   document.getElementById("say-copy")?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(line);
-      ctx.toast("已复制，去 Claude 对话里粘贴发送");
+      ctx.toast("已复制，去对话里粘贴发送");
     } catch {
       const r = document.createRange();
       r.selectNodeContents(document.getElementById("say-text"));

@@ -20,7 +20,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tools import _hf, alpha as alpha_tool  # noqa: E402
-from tools import project_state as ps  # noqa: E402
+from tools import project_timeline, project_state as ps  # noqa: E402
 from tools._contract import Result  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
 from tools.engines import html_director as html_director_engine, hyperframes as hyperframes_engine  # noqa: E402
@@ -65,6 +65,12 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
     is_alpha = alpha_tool.is_alpha(proj)
     master_rel = f"exports/{ver}.mov" if is_alpha else None
 
+    try:
+        timeline = project_timeline.timeline_content(p, proj)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError) as exc:
+        timeline = None
+        res.metrics["snapshotWarning"] = f"无法采集审片时间线：{exc}"
+
     out = engine_registry.get(engine).render(p, proj, master_rel or out_rel, quality, log, res, t0)
     if out is None:
         return res
@@ -83,6 +89,17 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
                       "profile": mv.get("profile"), "pixFmt": mv.get("pix_fmt"), "previewBackground": bg}
         wall = round(time.monotonic() - t0, 2)
 
+    return register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline)
+
+
+def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline, *, editing=False):
+    if editing:
+        from tools import edit, edit_render
+        report = edit.read(p / f"edit/checks/{render_meta['editRevision']}.json")
+        if report.get("status") != "pass" or report["metrics"]["compositionFingerprint"] != fp or not edit_render.matches(p, fp):
+            res.add_issue("STALE_CHECK", "剪辑工程检查已过期，请重新导出")
+            return res
+    exports = proj.setdefault("exports", [])
     for e in exports:
         if e.get("reviewStatus") == "candidate-unreviewed":
             e["reviewStatus"] = "superseded"
@@ -94,10 +111,28 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
                     **({"alphaMaster": alpha_meta} if alpha_meta else {}),
                     **({"changes": changes} if changes else {}),
                     "reviewStatus": "candidate-unreviewed"})
-    (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    res.artifacts += [out_rel, *([master_rel] if master_rel else []), str(log)]
+    if timeline is not None:
+        try:
+            if not editing and timeline != project_timeline.timeline_content(p, proj):
+                raise ValueError("渲染期间分镜或台词发生变化")
+            res.artifacts.append(project_timeline.save_snapshot(p, exports[-1], timeline))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError) as exc:
+            res.metrics["snapshotWarning"] = f"未保存审片时间线：{exc}"
+    if "snapshotWarning" in res.metrics:
+        exports[-1]["reviewTimelineUnavailable"] = True
+    if editing:
+        if proj.get("status") not in ("created", "planned", "checked"):
+            proj.setdefault("statusHistory", []).append(dict(status="revising", runId=res.runId,
+                at=datetime.now().isoformat(timespec="seconds"), note="从剪辑台提交修订"))
+        proj["status"] = "checked"
+        proj.setdefault("statusHistory", []).append(dict(status="checked", runId=res.runId,
+            at=datetime.now().isoformat(timespec="seconds"), note="剪辑素材、修订指纹及合成帧数已核对"))
+        edit.write(p / "project.json", proj)
+    else:
+        (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     adv = ps.advance(p, "rendered")
     res.issues += adv.issues
-    res.artifacts += [out_rel, *([master_rel] if master_rel else []), str(log)]
     res.metrics.update(version=ver, wallSec=wall)
     res.nextAction = "make_contact_sheet + check_output，然后推进 awaiting_review"
     return res

@@ -48,7 +48,12 @@ def output_check_stale(proj: dict, co: dict) -> str | None:
 
 def stale_checks(p: Path, proj: dict) -> list[str]:
     """所有过期报告（门禁与质检面板共用，S6-W3b）：引擎检查指纹与当前工程不符，或终检不对应最新导出。"""
-    out = [x for x in engine_registry.for_project(proj).gate_checked(p, proj) if x.startswith("STALE_CHECK:")]
+    latest = (proj.get("exports") or [{}])[-1]
+    if (latest.get("render") or {}).get("engine") == "remotion-edit":
+        from tools.edit_render import matches
+        out = [] if matches(p, latest.get("compositionFingerprint")) else ["STALE_CHECK:剪辑工程或素材已变化，请重新导出"]
+    else:
+        out = [x for x in engine_registry.for_project(proj).gate_checked(p, proj) if x.startswith("STALE_CHECK:")]
     co = _json(p / "checks/output.json")
     if co is not None:
         stale = output_check_stale(proj, co)

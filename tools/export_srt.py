@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SRT 字幕导出（S6-W3b R4）：从渲染所用的 timing 文件取字幕，与成片中烧录的字幕逐条一致。
 
-- 字幕来源：引擎 timing 文件（HyperFrames 为 composition/timing.js，Remotion 为 remotion/src/generated/timing.ts）
+- 字幕来源：导演直写工程的静态 SUBTITLES 表，或引擎 timing 文件（HyperFrames 为 composition/timing.js，Remotion 为 remotion/src/generated/timing.ts）
   中的 captions，即 emit_timing.build_timing 的分组结果；
 - **只在一致时生成**：要导出的那一版的 compositionFingerprint 必须等于当前工程指纹。
   不一致说明渲染后工程又改过，timing 可能已变，凭它出字幕会错位，所以跳过并说明原因；
@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -27,6 +29,35 @@ from tools.engines import registry as engine_registry  # noqa: E402
 SRT_NOTE = "成片已烧录字幕，SRT 供平台字幕轨或检索用，上传时避免与平台自动字幕重复显示"
 SRT_NOTE_UNVERIFIED = ("SRT 与渲染所用 timing 中的字幕逐条一致；工具无法确认成片画面里是否烧录了字幕，请看片确认，"
                        "若已烧录，上传时避免与平台自动字幕重复显示")
+
+
+def director_captions(project: Path, fps: float) -> list[dict]:
+    """只读导演 HTML 中的静态 [开始秒, 结束秒, 文字] 表，不执行工程脚本。"""
+    page = project / "output_video.html"
+    if not page.is_file() or fps <= 0:
+        return []
+    tables = re.findall(r"^\s*const\s+SUBTITLES\s*=\s*(\[.*?\])\s*;", page.read_text(encoding="utf-8"), re.M | re.S)
+    if len(tables) != 1:
+        return []
+    try:
+        rows = json.loads(re.sub(r",\s*\]$", "]", tables[0]))
+    except ValueError:
+        return []
+    captions = []
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 3:
+            return []
+        start, end, text = row
+        if not isinstance(text, str) or not text.strip():
+            return []
+        if not all(type(t) in (float, int) and 0 <= t < 86400 for t in (start, end)):
+            return []
+        # seekTo(t) 使用左闭右开区间，首个满足 t >= start 的采样帧向上取整。
+        a, b = (math.ceil(t * fps - 1e-8) for t in (start, end))
+        if b <= a or (captions and a < captions[-1]["endFrameExclusive"]):
+            return []
+        captions.append({"startFrame": a, "endFrameExclusive": b, "text": text})
+    return captions
 
 
 def burned_captions(proj_dir: Path, engine_id: str) -> bool | None:
@@ -76,6 +107,19 @@ def build_srt(proj_dir: str | Path, export: dict[str, Any] | None = None, out: s
         return res
     exports = [e for e in proj.get("exports") or [] if isinstance(e, dict)]
     exp = export or (exports[-1] if exports else None)
+    if ((exp or {}).get("render") or {}).get("engine") == "remotion-edit":
+        from tools.project_timeline import read_snapshot
+        snap = read_snapshot(p, exp)
+        if not snap or not snap.get("sentences"):
+            return _na(res, "该版本没有已校验的独立字幕记录")
+        dst = Path(out) if out else p / "exports" / f"{exp['version']}.srt"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(render_srt(snap["sentences"], snap["fps"]), encoding="utf-8")
+        res.artifacts.append(str(dst))
+        res.add_check(Check("srt", "pass", len(snap["sentences"]), "来自成片的剪辑快照"))
+        res.metrics.update(state="written", version=exp["version"], count=len(snap["sentences"]),
+                           path=str(dst), burned=True, note="字幕来自这版剪辑快照，画面上已有字幕。")
+        return res
     if (proj.get("timingDriver") or "speech") != "speech":
         return _na(res, f"非口播项目（timingDriver={proj.get('timingDriver')}），没有口播字幕")
     try:
@@ -83,7 +127,12 @@ def build_srt(proj_dir: str | Path, export: dict[str, Any] | None = None, out: s
     except ValueError as exc:
         return _na(res, str(exc))
     tf = p / spec.timing_file
-    timing = read_timing(tf) if tf.is_file() else None
+    fps = float((proj.get("delivery") or {}).get("fps") or 30)
+    embedded = director_captions(p, fps) if spec.id == "html-director" else []
+    if embedded:
+        timing = {"captions": embedded, "fps": fps}
+    else:
+        timing = read_timing(tf) if tf.is_file() else None
     if not timing or not timing.get("captions"):
         return _na(res, f"没有带字幕的 timing 文件（{spec.timing_file}）")
     if exp is None:
@@ -105,9 +154,12 @@ def build_srt(proj_dir: str | Path, export: dict[str, Any] | None = None, out: s
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(text, encoding="utf-8")
     res.artifacts.append(str(dst))
-    res.add_check(Check("srt", "pass", len(timing["captions"]), f"{len(timing['captions'])} 条字幕，来自 {spec.timing_file}"))
+    source = "output_video.html 的 SUBTITLES" if embedded else spec.timing_file
+    res.add_check(Check("srt", "pass", len(timing["captions"]), f"{len(timing['captions'])} 条字幕，来自 {source}"))
     burned = burned_captions(p, spec.id)
     note = SRT_NOTE if burned else SRT_NOTE_UNVERIFIED
+    if embedded:
+        note = "字幕来自这一版导演工程的内嵌字幕表，按成片帧率定位。上传时请避免字幕重复显示。"
     res.metrics.update({"state": "written", "version": ver, "count": len(timing["captions"]), "path": str(dst),
                         "burned": burned, "note": note})
     res.nextAction = note

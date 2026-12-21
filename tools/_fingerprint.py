@@ -71,7 +71,7 @@ def _director_fingerprint(p: Path, *, with_composition: bool, with_storyboard: b
     h = hashlib.sha256()
     h.update(alpha_salt(p))
     targets: list[tuple[str, Path]] = []
-    for name in ("output_video.html", "STYLE_PACK.md", "tokens.css"):
+    for name in ("output_video.html", "STYLE_PACK.md", "tokens.css", "style/plate.js"):
         f = p / name
         if f.is_file():
             targets.append((name, f))

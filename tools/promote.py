@@ -440,7 +440,7 @@ def triage_feedback(root: str | Path, project_id: str | None = None) -> dict[str
         data = _read_json(fb_p)
         items = data.get("items") if isinstance(data, dict) else (data if isinstance(data, list) else [])
         for it in items or []:
-            if not isinstance(it, dict):
+            if not isinstance(it, dict) or it.get("draft"):
                 continue
             total += 1
             attr = it.get("attribution") if it.get("attribution") in ATTRIBUTION_CATEGORIES else "local-project"

@@ -1,0 +1,644 @@
+"""Frame based editing. A revision becomes visible only after timeline.json is replaced."""
+
+from __future__ import annotations
+
+import copy
+import json
+import math
+import os
+import re
+import shutil
+import sys
+import tempfile
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+from tools import edit_media as media
+from tools import project_meta
+from tools import workbench_api as api
+from tools.workbench_feedback import project_lock
+
+Error = api.WorkbenchError
+NUMBERS = {
+    "x": (-50000, 50000),
+    "y": (-50000, 50000),
+    "scale": (0.01, 20),
+    "rotation": (-36000, 36000),
+    "opacity": (0, 1),
+    "volume": (0, 1),
+    "fontSize": (1, 3000),
+    "width": (1, 30000),
+    "height": (1, 30000),
+    "crop": (0, 49),
+    "blur": (0, 100),
+    "strength": (0, 1),
+}
+FIELDS = set(NUMBERS) | set(
+    "id kind track name start duration offset src text color font fontSrc muted locked keyframes fadeIn fadeOut animation shape sceneId shotId params cue group".split()
+)
+
+
+CATALOG = json.loads((Path(__file__).resolve().parents[1]/"workbench/editor/motion.json").read_text())
+EFFECT_FIELDS = set("transition transitionFrames transitionMode enter exit loopMotion enterFrames exitFrames period fx strength ease curve damping stiffness animation fadeIn fadeOut blur".split())
+FIELDS.update(EFFECT_FIELDS | set("previous data keyword graphic titleStyle".split()))
+
+
+def validate_motion(c):
+    require(c.get('transitionMode','hold') in ('motion','hold'))
+    for k, group in [("transition","transition"),("enter","enter"),("exit","exit"),("loopMotion","loop"),("graphic","graphic"),("titleStyle","title"),("fx","fx")]:
+        require(c.get(k,"none")=="none" or c[k] in CATALOG[group],f"未知效果 {k}")
+    for k in ("enterFrames","exitFrames","period","transitionFrames"):
+        if k in c: integer(c[k], 2 if k=='transitionFrames' else 1, 36000)
+    for k in ("keyword","data","previous"):
+        require(isinstance(c.get(k,''),str) and len(c.get(k,''))<=500)
+    require(c.get('ease','linear') in ('linear','in','out','smooth','spring','bezier'))
+    for k,hi in [('damping',100),('stiffness',1000)]:
+        if k in c: integer(c[k],1,hi)
+    if 'curve' in c:
+        a=c['curve']; require(isinstance(a,list) and len(a)==4 and all(type(n) in (float,int) and 0<=n<=1 for n in a),'控制点应为 0 至 1')
+    if 'strength' in c: numeric('strength',c['strength'])
+    require(c.get('animation','none') in ('none','rise','zoom','pulse','wipe'))
+    for k in ('fadeIn','fadeOut'):
+        if k in c: integer(c[k])
+    if 'blur' in c: numeric('blur',c['blur'])
+
+
+def presets(root,action,a):
+    folder=api.safe_resolve(root,'media/edit-presets')
+    if action=='effects':
+        return {'catalog':CATALOG,'shared':[read(f) for f in sorted(folder.glob('*.json')) if not f.is_symlink()]}
+    patch=a['patch'];name=a['name'].strip()
+    require(isinstance(patch,dict) and bool(patch) and set(patch)<=EFFECT_FIELDS and 0<len(name)<=40,'请提供名称和有效的效果参数')
+    validate_motion(patch)
+    item=dict(name=name,id=uuid.uuid4().hex,patch=patch)
+    write(folder/(item['id']+'.json'),item)
+    return item
+
+
+def require(cond, msg="剪辑参数无效"):
+    if not cond:
+        raise Error("EDIT_INVALID", msg)
+
+
+def integer(n, lo=0, hi=100000000):
+    require(type(n) is int and lo <= n <= hi, f"需要 {lo} 至 {hi} 之间的整数帧或序号")
+    return n
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        try:
+            f.write(
+                json.dumps(
+                    value, ensure_ascii=False, allow_nan=False, indent=2
+                ).encode()
+            )
+            f.flush()
+            os.fsync(f.fileno())
+            os.replace(f.name, path)
+        finally:
+            Path(f.name).unlink(missing_ok=True)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def writable(p):
+    api._ensure_writable(p)
+    if project_meta.load_cfg(p).get("status") == "approved":
+        raise Error("EDIT_APPROVED", "已验收，请复制后编辑", 409)
+
+
+def get(p, init=False):
+    path = api.safe_resolve(p, "edit/timeline.json")
+    if path.exists():
+        return read(path)
+    cfg = project_meta.load_cfg(p)
+    require(cfg, "找不到项目")
+    t = media.seed(p, cfg)
+    if init and not project_meta.readonly_reason(p) and cfg.get("status") != "approved":
+        write(path, t)
+    return t
+
+
+def snapshot(t):
+    return {k: v for k, v in t.items() if k not in ("history", "undo", "redo")}
+
+
+def historical(p, t, r):
+    integer(r, 0, t["revision"])
+    return (
+        snapshot(t)
+        if r == t["revision"]
+        else read(api.safe_resolve(p, f"edit/history/{r}.json"))
+    )
+
+
+def index(items):
+    return {c["id"]: c for c in items}
+
+
+def numeric(k, n):
+    require(
+        k in NUMBERS
+        and type(n) in (float, int)
+        and math.isfinite(n)
+        and NUMBERS[k][0] <= n <= NUMBERS[k][1],
+        f"{k} 超出有效范围",
+    )
+
+
+def validate(p, t):
+    tracks = index(t["tracks"])
+    require(
+        set(tracks) == set(media.TRACKS) and len(tracks) == len(t["tracks"]), "轨道无效"
+    )
+    for k in ("width", "height", "fps"):
+        integer(t[k], 1)
+    require(
+        t["background"] == "transparent"
+        or re.fullmatch(r"#[A-Fa-f0-9]{6}", t["background"])
+    )
+    require(len(index(t["clips"])) == len(t["clips"]), "片段 ID 重复")
+    items=index(t['clips'])
+    for c in t["clips"]:
+        validate_motion(c)
+        if c.get('transition','none')!='none':
+            prev=items.get(c.get('previous'))
+            require(prev and prev['track']==c['track'] and prev['start']+prev['duration']==c['start'] and all(x['kind'] not in ('audio','pending') for x in (c,prev)), '转场需要同轨相邻的两个画面，请先移除转场或对齐剪辑点')
+            integer(c['transitionFrames'],2,min(prev['duration'],c['duration']))
+        require(not (set(c) - FIELDS), f"未知属性 {set(c) - FIELDS}")
+        require(
+            re.fullmatch(r"[A-Za-z0-9_-]{1,100}", c["id"]) and c["track"] in tracks,
+            "片段 ID 或轨道无效",
+        )
+        require(
+            c["kind"]
+            in ("video", "image", "canvas", "audio", "shape", "text", "pending"),
+            "片段类型无效",
+        )
+        require("start" in c and "offset" in c, "片段需要起始帧和素材入点")
+        for k in ("start", "duration", "offset", "fadeIn", "fadeOut", "cue"):
+            integer(c.get(k, 0), int(k == "duration"))
+        if "params" in c:
+            require(
+                c["kind"] == "canvas" and isinstance(c["params"], dict), "镜头参数无效"
+            )
+        for k in ("muted", "locked"):
+            require(type(c.get(k, False)) is bool)
+        for k in ("name", "font", "text", "group", "sceneId", "shotId"):
+            require(isinstance(c.get(k, ""), (str, type(None))))
+        for k in set(c) & NUMBERS.keys():
+            numeric(k, c[k])
+        require(
+            re.fullmatch(r"#[0-9a-fA-F]{6}", c.get("color", "#ffffff")), "颜色格式错误"
+        )
+        require(c.get("animation", "none") in ("none", "rise", "zoom", "pulse", "wipe"))
+        require(c.get("shape", "circle") in ("circle", "rect", "line"))
+        require(isinstance(c.get("keyframes", {}), dict))
+        for k, points in c.get("keyframes", {}).items():
+            require(isinstance(points, list))
+            last = -1
+            for point in points:
+                last = integer(point["frame"], last + 1)
+                numeric(k, point["value"])
+        if c["kind"] in ("video", "image", "audio"):
+            require(c.get("src"), "片段缺少素材引用")
+        for key in ("src", "fontSrc"):
+            if key not in c:
+                continue
+            f = media.source(p, c[key])
+            typ = media.kind(f)
+            require(
+                (typ == "font")
+                if key == "fontSrc"
+                else typ == c["kind"]
+                or (typ == "video" and c["kind"] in ("audio", "canvas")),
+                "素材类型不匹配",
+            )
+            if key == "src" and typ in ("audio", "video") and f.exists():
+                info = media.meta(f)
+                require(c["kind"] != "audio" or info["audio"], "视频没有音轨")
+                require(
+                    c["offset"] + c["duration"]
+                    <= round(info["seconds"] * t["fps"]) + 1,
+                    "片段超过素材时长",
+                )
+        if c["kind"] == "canvas":
+            _, cues = media.canvas(p)
+            require(c.get("cue", -1) in range(len(cues)), "找不到动画镜头")
+            begin = sum(q["frames"] for q in cues[: c["cue"]])
+            require(
+                begin <= c["offset"]
+                and c["offset"] + c["duration"] <= begin + cues[c["cue"]]["frames"],
+                "裁剪超出动画镜头范围",
+            )
+            require(
+                all(
+                    isinstance(v, str) and isinstance(cues[c["cue"]].get(k), str)
+                    for k, v in c["params"].items()
+                ),
+                "只能调整公开的动画字段",
+            )
+    t["duration"] = max(
+        [c["start"] + c["duration"] for c in t["clips"]] or [t["fps"] * 5]
+    )
+
+
+def refs(t):
+    return {c[k] for c in t["clips"] for k in ("src", "fontSrc") if k in c}
+
+
+def missing(p, t):
+    return sorted(r for r in refs(t) if not media.source(p, r).is_file())
+
+
+def check_locks(before, after, human):
+    old, new = index(before["tracks"]), index(after["tracks"])
+    a, b = index(before["clips"]), index(after["clips"])
+
+    def protected(x, y):
+        if not x.get("locked"):
+            return False
+        return x != y and not (
+            human
+            and not y.get("locked")
+            and {k: v for k, v in x.items() if k != "locked"}
+            == {k: v for k, v in y.items() if k != "locked"}
+        )
+
+    for i, x in old.items():
+        if protected(x, new.get(i)) or (
+            x.get("locked") and list(old).index(i) != list(new).index(i)
+        ):
+            raise Error("EDIT_LOCKED", f"{x['name']}轨已锁定", 409)
+    for i in a.keys() | b.keys():
+        x, y = a.get(i, {}), b.get(i, {})
+        if protected(x, y) or (
+            x != y and any(old.get(c.get("track"), {}).get("locked") for c in (x, y))
+        ):
+            raise Error("EDIT_LOCKED", f"片段 {i} 或所在轨道已锁定", 409)
+        if x.get("locked") and any(
+            old[x["track"]].get(k) != new[x["track"]].get(k)
+            for k in ("hidden", "muted")
+        ):
+            raise Error("EDIT_LOCKED", f"片段 {i} 已锁定", 409)
+    if not human and any(
+        c.get("locked") and not index(before[k]).get(c["id"], {}).get("locked")
+        for k in ("tracks", "clips")
+        for c in after[k]
+    ):
+        raise Error("EDIT_LOCKED", "锁定由用户管理", 409)
+
+
+def shift_keys(c, delta):
+    for pts in c.get("keyframes", {}).values():
+        if not pts:
+            continue
+        left = [x for x in pts if x["frame"] <= delta]
+        right = [x for x in pts if x["frame"] > delta]
+        if left:
+            a = left[-1]
+            v = a["value"]
+            if right:
+                v += (
+                    (right[0]["value"] - v)
+                    * (delta - a["frame"])
+                    / (right[0]["frame"] - a["frame"])
+                )
+            pts[:] = [dict(frame=delta, value=v), *right]
+        for x in pts:
+            x["frame"] -= delta
+
+
+def operation(t, o, human):
+    op = o["op"]
+    clips = t["clips"]
+    tracks = t["tracks"]
+    cid = o.get("id")
+    patch = o.get("patch", {})
+    require(isinstance(patch, dict) and "id" not in patch)
+    if not human and "locked" in patch:
+        raise Error("EDIT_LOCKED", "锁定由用户管理", 409)
+    if op == "track":
+        tr = index(tracks)[cid]
+        require(
+            set(patch) <= set(("muted", "hidden", "locked"))
+            and all(type(v) is bool for v in patch.values())
+        )
+        tr.update(patch)
+        if "index" in o:
+            tracks.remove(tr)
+            tracks.insert(integer(o["index"], 0, len(tracks)), tr)
+        return
+    if op == "add":
+        c = dict(offset=0) | o["clip"]
+        c.setdefault("id", uuid.uuid4().hex)
+        require(c["id"] not in index(clips), "片段 ID 重复")
+        clips.append(c)
+        return
+    c = index(clips)[cid]
+    if c.get("locked") and not (
+        human and op == "update" and patch == {"locked": False}
+    ):
+        raise Error("EDIT_LOCKED", f"片段 {cid} 已锁定", 409)
+    if op == "delete":
+        for neighbor in clips:
+            if neighbor.get('previous')==cid:
+                for k in ('transition','transitionFrames','transitionMode','previous'): neighbor.pop(k,None)
+        clips.remove(c)
+    elif op == "split":
+        at = integer(o["frame"], c["start"] + 1, c["start"] + c["duration"] - 1)
+        delta = at - c["start"]
+        right = copy.deepcopy(c)
+        right.update(
+            id=o.get("newId") or uuid.uuid4().hex,
+            start=at,
+            offset=c["offset"] + delta,
+            duration=c["duration"] - delta,
+            fadeIn=0,
+        )
+        for k in ('transition','transitionFrames','transitionMode','previous'): right.pop(k,None)
+        for neighbor in clips:
+            if neighbor.get('previous')==cid: neighbor['previous']=right['id']
+        shift_keys(right, delta)
+        c.update(duration=delta, fadeOut=0)
+        clips.insert(clips.index(c) + 1, right)
+    elif op == "move":
+        c.update(start=integer(o["start"]), track=o.get("track", c["track"]))
+    elif op == "trim":
+        lo = o.get("start", c["start"])
+        delta = lo - c["start"]
+        end = o.get("end", c["start"] + c["duration"])
+        shift_keys(c, delta)
+        c.update(
+            start=lo,
+            duration=end - lo,
+            offset=max(0, c["offset"] + delta)
+            if c["kind"] in ("image", "text", "shape", "pending")
+            else c["offset"] + delta,
+        )
+    elif op == "update":
+        if "font" in patch and "fontSrc" not in patch:
+            c.pop("fontSrc", None)
+        if "params" in patch:
+            patch = {**patch, "params": {**c.get("params", {}), **patch["params"]}}
+        if "kind" in patch and c["kind"] != patch["kind"]:
+            for k in ("cue", "params", "text", "fontSrc", "shape", "src"):
+                c.pop(k, None)
+        c.update(patch)
+        if patch.get('transition')=='none':
+            for k in ('transition','transitionFrames','transitionMode','previous'): c.pop(k,None)
+    else:
+        raise Error("EDIT_INVALID", f"未知操作 {op}")
+
+
+def commit(p, t, action, a, human):
+    writable(p)
+    rev = t["revision"]
+    if integer(a["revision"]) != rev:
+        changed = sorted(
+            {i for e in t["history"] if e["revision"] > a["revision"] for i in e["ids"]}
+        )
+        raise Error(
+            "EDIT_CONFLICT",
+            "工程已更新，未覆盖其他人的修改",
+            409,
+            dict(revision=rev, ids=changed),
+        )
+    new = copy.deepcopy(t)
+    ops = []
+    if action == "apply":
+        ops = a["operations"]
+        require(isinstance(ops, list) and 0 < len(ops) <= 1000, "需要一批剪辑操作")
+        for o in ops:
+            operation(new, o, human)
+    else:
+        if action == "restore":
+            target = a["target"]
+        else:
+            require(new[action], "没有可撤销或重做的操作")
+            target = new[action].pop()
+            new["undo" if action == "redo" else "redo"].append(rev)
+        new.update(historical(p, t, target))
+    before=index(t['clips'])
+    for x in new['clips']:
+        old=before.get(x['id'],{})
+        if any(x.get(k)!=old.get(k) for k in ('transition','previous','transitionFrames','transitionMode')) and any(before.get(i,{}).get('locked') for i in (x.get('previous'),old.get('previous'))):
+            raise Error('EDIT_LOCKED','相邻镜头已锁定',409)
+    check_locks(t, new, human)
+    validate(p, new)
+    if action in ("apply", "restore"):
+        new["undo"].append(rev)
+        new["redo"] = []
+    old, cur = index(t["clips"]), index(new["clips"])
+    diff = {i for i in old.keys() | cur.keys() if old.get(i) != cur.get(i)}
+    trdiff = {
+        k
+        for k, v in index(t["tracks"]).items()
+        if v != index(new["tracks"])[k]
+        or list(index(t["tracks"])).index(k) != list(index(new["tracks"])).index(k)
+    }
+    affected = [
+        c for c in t["clips"] + new["clips"] if c["id"] in diff or c["track"] in trdiff
+    ]
+    event = dict(
+        revision=rev + 1,
+        source="human" if human else "ai",
+        at=datetime.now().isoformat(timespec="seconds"),
+        note=str(
+            a.get("note")
+            or {
+                "undo": "撤销",
+                "redo": "重做",
+                "restore": "恢复历史版本",
+                "apply": "调整剪辑",
+            }[action]
+        )[:500],
+        action=action,
+        ids=sorted(diff | trdiff),
+        start=min((c["start"] for c in affected), default=0),
+        end=max((c["start"] + c["duration"] for c in affected), default=t["duration"]),
+    )
+    new["revision"] = rev + 1
+    new["history"].append(event)
+    write(api.safe_resolve(p, f"edit/history/{rev}.json"), snapshot(t))
+    write(
+        api.safe_resolve(p, f"edit/history/{rev + 1}.ops.json"),
+        dict(event=event, operations=ops, target=None if ops else target),
+    )
+    write(api.safe_resolve(p, "edit/timeline.json"), new)
+    return new
+
+
+def clone(root, p, t, a):
+    pid = api.validate_ident(a["newProjectId"])
+    require(not missing(p, t), "缺少素材，请先补齐后复制")
+    api.clone_project_api(root, p.name, a)
+    dest = root / "projects" / pid
+    doc = copy.deepcopy(snapshot(t))
+    doc.update(revision=0, history=[], undo=[], redo=[])
+    for c in doc["clips"]:
+        for key in ("src", "fontSrc"):
+            if key not in c or c[key].startswith("media/"):
+                continue
+            src = media.source(p, c[key])
+            rel = src.relative_to(p)
+            if rel.parts[0] == "exports":
+                rel = Path("edit/imports/original") / src.name
+            f = api.safe_resolve(dest, str(rel))
+            f.parent.mkdir(parents=True, exist_ok=True)
+            if not f.exists():
+                shutil.copy2(src, f)
+            c[key] = media.reference(dest, f)
+    write(dest / "edit/timeline.json", doc)
+    return {"projectId": pid}
+
+
+def dispatch(root, pid, action, a, *, human=False, jobs=None):
+    p = api.safe_resolve(root, f"projects/{api.validate_ident(pid)}")
+    if not p.is_dir() or p.parent != root.resolve() / "projects" or p.name != pid:
+        raise Error("PROJECT_NOT_FOUND", "找不到项目", 404)
+    try:
+        require(isinstance(a, dict))
+        if action in ('effects','publish'):
+            return presets(root,action,a)
+        if action == "media":
+            return media.prepare(p, a["src"], a["mode"])
+        if action == "assets":
+            return {"assets": media.catalog(p)}
+        with project_lock(p):
+            t = get(p, init=action == "open")
+            cfg = project_meta.load_cfg(p)
+            if action == "history":
+                return {"revision": t["revision"], "history": t["history"]}
+            if action == "inspect":
+                frame = integer(a["frame"], 0, t["duration"] - 1)
+                return dict(
+                    revision=t["revision"],
+                    frame=frame,
+                    tracks=t["tracks"],
+                    clips=[
+                        c
+                        for c in t["clips"]
+                        if c["start"] <= frame < c["start"] + c["duration"]
+                    ],
+                )
+            if action == "clone":
+                return clone(root, p, t, a)
+            if action == "separate":
+                writable(p)
+                require(
+                    integer(a["revision"]) == t["revision"]
+                    and cfg.get("engine") == "remotion",
+                    "仅支持当前 Remotion 修订",
+                )
+                cmd = [
+                    sys.executable,
+                    str(Path(__file__).with_name("edit_scenes.py")),
+                    str(p),
+                    str(t["revision"]),
+                    "human" if human else "ai",
+                ]
+            elif action in ("render", "preview"):
+                writable(p)
+                require(
+                    integer(a["revision"]) == t["revision"],
+                    "修订号已变化，请刷新后重试",
+                )
+                start = integer(a.get("start", 0), 0, t["duration"] - 1)
+                end = integer(a.get("end", t["duration"]), start + 1, t["duration"])
+                require(action == "preview" or (start == 0 and end == t["duration"]))
+                if not (p / "edit/timeline.json").exists():
+                    write(p / "edit/timeline.json", t)
+            else:
+                if action in ("apply", "restore", "undo", "redo"):
+                    t = commit(p, t, action, a, human)
+                elif action not in ("get", "open"):
+                    raise Error("EDIT_INVALID", "未知剪辑指令")
+                elif "target" in a:
+                    t = historical(p, t, a["target"])
+                elif (
+                    a.get("since") == t["revision"]
+                    and not cfg.get("status") == "approved"
+                ):
+                    return dict(
+                        revision=t["revision"], unchanged=True, missing=missing(p, t)
+                    )
+                result = dict(
+                    timeline=t,
+                    engine=cfg.get("engine"),
+                    title=cfg.get("title", pid),
+                    approved=cfg.get("status") == "approved",
+                    readonly=project_meta.readonly_reason(p),
+                    missing=missing(p, t),
+                )
+                if human and any(c["kind"] == "canvas" for c in t["clips"]):
+                    result["canvas"] = media.canvas(p)[0]
+                return result
+        if action != "separate":
+            cmd = [
+                sys.executable,
+                str(Path(__file__).with_name("edit_render.py")),
+                str(p),
+                action,
+                str(t["revision"]),
+                str(start),
+                str(end),
+            ]
+        return jobs.start_command("edit_" + action, pid, cmd, timeout_sec=3600)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+        raise Error("EDIT_INVALID", f"剪辑参数或文件无效 {exc}") from exc
+
+
+def upload(root, pid, name, data):
+    p = api.safe_resolve(root, f"projects/{api.validate_ident(pid)}")
+    name = Path(name).name
+    require(
+        p.name == pid
+        and p.parent == root.resolve() / "projects"
+        and media.kind(name)
+        and 0 < len(data) <= api.MAX_UPLOAD_BYTES,
+        "无效的文件或类型",
+    )
+    with project_lock(p):
+        writable(p)
+        dest = api.safe_resolve(p, "edit/imports/" + uuid.uuid4().hex[:8] + "-" + name)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("xb") as f:
+            f.write(data)
+        return dict(
+            src=media.reference(p, dest),
+            kind=media.kind(name),
+            name=dest.name,
+            group="导入",
+        )
+
+
+def build_ui():
+    import subprocess
+
+    from tools._privacy import node_offline_env
+
+    root = Path(__file__).resolve().parents[1]
+    src = root / "workbench/editor"
+    out = src / "build/app.js"
+    if out.exists() and all(
+        f.stat().st_mtime_ns < out.stat().st_mtime_ns for f in [*src.glob("*.ts*"),src / "motion.json"]
+    ):
+        return
+    subprocess.run(
+        [
+            str(root / "node_modules/.bin/esbuild"),
+            str(src / "app.tsx"),
+            "--bundle",
+            "--minify",
+            "--jsx=automatic",
+            "--outfile=" + str(out),
+        ],
+        env=node_offline_env(),
+        check=True,
+    )

@@ -57,3 +57,27 @@ def test_render_registers_export(tmp_path, monkeypatch):
     assert d["status"] == "rendered"
     e = d["exports"][0]
     assert e["version"] == "v001" and e["render"]["reportedRenderSec"] == 7.3 and e["compositionFingerprint"] == fp
+    assert res.artifacts[0] == "exports/v001.mp4"
+    assert "exports/v001.review.json" in res.artifacts
+    assert r.project_timeline.read_snapshot(p, e)["version"] == "v001"
+
+
+def test_changed_timeline_is_not_silently_bound(tmp_path, monkeypatch):
+    from tests.w3b_fixture import make_review_project
+    from tools import workbench_api
+    p = make_review_project(tmp_path, "P-EDIT", status="checked")
+    (p / "checks/snapshots").mkdir()
+    (p / "checks/snapshots/a.png").write_bytes(b"png")
+    (p / "plan").mkdir()
+
+    def fake_run(args, cwd, timeout):
+        (p / "exports/v002.mp4").write_bytes(b"fake-mp4-v001")
+        (p / "plan/storyboard.json").write_text(json.dumps({"scenes": [
+            {"sceneId": "new", "shots": [{"shotId": "new", "startFrame": 0, "endFrameExclusive": 30}]}]}))
+        return subprocess.CompletedProcess(args, 0, "rendered in 2.0s", "")
+
+    monkeypatch.setattr(r._hf, "run", fake_run)
+    res = r.render(p)
+    assert res.final_status() == "pass" and "snapshotWarning" in res.metrics
+    assert not (p / "exports/v002.review.json").exists()
+    assert not workbench_api.review_map_api(tmp_path, "P-EDIT")["timelineMatched"]

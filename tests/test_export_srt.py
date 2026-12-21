@@ -129,3 +129,30 @@ def test_srt_accepts_director_version_recorded_by_previous_fingerprint_algorithm
     pj["exports"][0]["compositionFingerprint"] = director_fingerprint_legacy(p)
     (p / "project.json").write_text(json.dumps(pj))
     assert es.build_srt(p).metrics["state"] == "written"
+
+
+def test_director_embedded_subtitles_match_chapter_frames(tmp_path):
+    from tools._fingerprint import director_fingerprint
+    from tools import project_timeline
+
+    p = _speech_project(tmp_path)
+    (p / "composition/timing.js").unlink()
+    page = p / "output_video.html"
+    page.write_text('<script>\nconst SUBTITLES = [\n  [0.09, 1.01, "等一个月。"],\n];\n</script>')
+    pj = json.loads((p / "project.json").read_text())
+    pj["engine"] = "html-director"
+    pj["exports"][0]["compositionFingerprint"] = director_fingerprint(p)
+    (p / "project.json").write_text(json.dumps(pj))
+    assert es.build_srt(p).metrics["count"] == 1
+    assert _parse_srt((p / "exports/v001.srt").read_text()) == [("00:00:00,100", "00:00:01,033", "等一个月。")]
+    lines, _ = project_timeline._sentences(p, SB, es.engine_registry.for_project(pj), 30)
+    assert [(c["startFrame"], c["endFrameExclusive"], c["text"]) for c in lines] == [(3, 31, "等一个月。")]
+    page.write_text(page.read_text().replace("一个月", "两个月"))
+    assert es.build_srt(p).metrics["state"] == "skipped"
+    assert "等一个月。" in (p / "exports/v001.srt").read_text()
+
+
+def test_director_rejects_ambiguous_or_dynamic_subtitles(tmp_path):
+    for table in ['[[0,1,"甲"], [0.5,2,"乙"]]', '[[0,1,getText()]]', '[[1,1,"甲"]]', '[[0,1,""]]']:
+        (tmp_path / "output_video.html").write_text(f"const SUBTITLES = {table};")
+        assert es.director_captions(tmp_path, 30) == []

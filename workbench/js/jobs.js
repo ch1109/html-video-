@@ -2,7 +2,7 @@
  * 底部受控任务控制台抽屉 + 实时轮询器。
  */
 import { api, escapeHtml } from "./api.js";
-import { jobName } from "./words.js";
+import { etaText, jobName } from "./words.js";
 
 export function createJobController(ctx) {
   const drawer = document.getElementById("job-drawer");
@@ -15,7 +15,7 @@ export function createJobController(ctx) {
   const logOut = document.getElementById("job-log-output");
   const pill = document.getElementById("job-pill");
 
-  // S15：高级功能关闭时不显示抽屉，只在有任务运行时显示右下角小胶囊；点胶囊临时展开日志
+  // S15：主页面上不显示抽屉，只在有任务运行时显示右下角小胶囊；点胶囊临时展开日志
   pill.addEventListener("click", () => {
     document.body.classList.add("show-jobs");
     setOpen(true);
@@ -49,7 +49,7 @@ export function createJobController(ctx) {
 
   // 用语表里还没收录的任务名（高级功能里才会触发）
   const MORE_JOB_NAMES = {
-    preview: "截预览画面", tts_preview: "生成占位音", tts_local: "AI 配音", voice_prepare: "整理配音",
+    director_trials: "导演选稿", repair_preview: "转场试修", export_animatic: "导出分镜预演", reframe: "适配画幅", preview: "截预览画面", tts_preview: "生成占位音", tts_local: "AI 配音", voice_prepare: "整理配音",
     align_audio: "对齐口播", audio_mix: "混音", compare_variants: "对比两种做法", draft_scene_preview: "单镜草稿",
     toolbox_run: "工具箱处理",
   };
@@ -101,7 +101,7 @@ export function createJobController(ctx) {
     const j = running[0];
     pill.hidden = false;
     pill.innerHTML = `<span class="status-dot dot-warn is-pulsing" aria-hidden="true"></span>`
-      + `<span>正在${escapeHtml(jobLabel(j))}${running.length > 1 ? ` 等 ${running.length} 项` : ""} · ${escapeHtml(mins(j.startedAt))}</span>`;
+      + `<span>正在${escapeHtml(jobLabel(j))}${running.length > 1 ? ` 等 ${running.length} 项` : ""} · ${escapeHtml(etaText(j.frames?.etaSec) || mins(j.startedAt))}</span>`;
     pill.title = projTitle(j.projectId) || "";
   }
 
@@ -132,7 +132,9 @@ export function createJobController(ctx) {
     const latest = jobs[0];
     dot.className = `status-dot ${latest ? statusDotClass(latest.status) : ""}`;
     if (running.length > 0) {
-      summary.textContent = `运行中 (${running.length}) · ${jobLabel(running[0])} ${projTitle(running[0].projectId)}`;
+      const active = running.find((job) => job.id === selectedJobId) || running[0];
+      const eta = etaText(active.frames?.etaSec);
+      summary.textContent = `运行中 (${running.length}) · ${jobLabel(active)} ${projTitle(active.projectId)}${eta ? " · " + eta : ""}`;
     } else if (latest) {
       summary.textContent = `最近：${jobLabel(latest)}（${STATUS_LABEL[latest.status] || latest.status}）`;
     } else {
@@ -162,13 +164,16 @@ export function createJobController(ctx) {
             </div>
             <div class="mono" style="font-size:11px;color:#71717A;margin-top:2px">
               ${escapeHtml(projTitle(j.projectId) || j.projectId || "全局")} · ${escapeHtml((j.startedAt || "").slice(11, 16))}
+              ${j.status === "done" && j.artifactUrl?.startsWith("/files/projects/") && ["export_animatic", "reframe", "repair_preview", "director_trials"].includes(j.action)
+                ? `<a href="${escapeHtml(j.artifactUrl)}" download>下载 MP4</a>` : ""}
             </div>
           </div>`;
       })
       .join("");
 
     listCol.querySelectorAll(".job-row").forEach((el) => {
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
         selectedJobId = el.dataset.jobId;
         render();
       });

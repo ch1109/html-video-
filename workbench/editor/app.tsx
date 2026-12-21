@@ -1,0 +1,1052 @@
+import { useDrafts, Recovery } from "./drafts";
+import React, { useState, useRef, useEffect, useMemo } from "react";
+import { createRoot } from "react-dom/client";
+import { Player, type PlayerRef } from "@remotion/player";
+import {
+  ArrowLeft,
+  CheckCheck,
+  Clock3,
+  ZoomIn,
+  ZoomOut,
+  Undo2,
+  Redo2,
+  History,
+  Sparkles,
+  ArrowUpFromLine,
+  PanelLeft,
+  PanelRight,
+  Scan,
+  Maximize,
+  SkipBack,
+  SkipForward,
+  Play,
+  Pause,
+  Repeat,
+  Film as FilmIcon,
+  X,
+  MonitorPlay,
+  Clapperboard,
+  ChevronRight,
+} from "lucide-react";
+import { Film, clamp, value, type Clip, type Change } from "./composition";
+import {
+  api,
+  recall,
+  remember,
+  pid,
+  uuid,
+  media,
+  clock,
+  drag,
+  type Doc,
+  type Op,
+  type Asset,
+} from "./api";
+import { Tracks } from "./timeline";
+import { animated, Inspector, Library, Records } from "./panels";
+function App({ initial }: { initial: Doc }) {
+  const [workspace] = useState(() =>
+    recall<
+      Partial<{
+        frame: number;
+        selected: string;
+        L: number;
+        R: number;
+        B: number;
+        fold: boolean;
+        loop: [number, number];
+      }>
+    >("workspace", {}),
+  );
+  const [replaceId, replacing] = useState("");
+  const [doc, setDoc] = useState(initial),
+    [old, setOld] = useState<Doc>(),
+    [selected, select] = useState(
+      initial.timeline.clips.find((x) => x.id === workspace.selected)?.id || "",
+    ),
+    [frame, setFrame] = useState(
+      clamp(workspace.frame ?? 0, 0, initial.timeline.duration - 1),
+    ),
+    [playing, play] = useState(false),
+    [safe, setSafe] = useState(false),
+    [loop, setLoop] = useState<[number, number] | undefined>(workspace.loop),
+    [files, setFiles] = useState<Record<string, string>>({}),
+    [tab, setTab] = useState("属性"),
+    [assets, setAssets] = useState<Asset[]>([]),
+    [busy, save] = useState(false),
+    [toast, tell] = useState(""),
+    [job, setJob] = useState(""),
+    [output, setOutput] = useState(""),
+    [preview, setPreview] = useState<Clip>(),
+    [proxy, setProxy] = useState(true);
+  const portrait = initial.timeline.height > initial.timeline.width;
+  const [L, left] = useState(
+      innerWidth < 900 ? 0 : Math.min(workspace.L ?? 300, innerWidth * 0.4),
+    ),
+    [R, right] = useState(
+      innerWidth < 730 ? 0 : Math.min(workspace.R ?? 282, innerWidth * 0.4),
+    ),
+    [B, bottom] = useState(
+      clamp(
+        workspace.B ?? Math.min(393, innerHeight * (portrait ? 0.34 : 0.465)),
+        145,
+        innerHeight - 310,
+      ),
+    ),
+    [fold, foldBottom] = useState(workspace.fold ?? false);
+  const player = useRef<PlayerRef>(null),
+    viewer = useRef<HTMLDivElement>(null),
+    timer = useRef(0),
+    startingJob = useRef(false),
+    pending = useRef(false),
+    dragging = useRef(false);
+  const shown = old || doc,
+    t = shown.timeline,
+    live = doc.timeline,
+    rev = live.revision,
+    disabled = !!(doc.approved || doc.readonly || old || busy),
+    c = t.clips.find((x) => x.id === selected),
+    fps = t.fps;
+  const drafts = useDrafts(doc, update);
+  const firstFrame = useRef(frame);
+  useEffect(() => {
+    if (old) return;
+    const persist = () =>
+      remember("workspace", { frame, selected, L, R, B, fold, loop });
+    if (!playing || frame % fps === 0) persist();
+    window.addEventListener("pagehide", persist);
+    return () => window.removeEventListener("pagehide", persist);
+  }, [frame, selected, L, R, B, fold, loop, old, playing, fps]);
+  useEffect(() => {
+    const resize = () => {
+      bottom((n) => clamp(n, 145, innerHeight - 310));
+      if (innerWidth < 900) left(0);
+      if (innerWidth < 730) right(0);
+    };
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
+  function notify(msg: string) {
+    tell(msg);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => tell(""), 4800);
+  }
+  function error(err: any) {
+    notify(
+      [err.message, err.details?.ids?.join("、")].filter(Boolean).join(" · "),
+    );
+  }
+  function refresh() {
+    api("assets")
+      .then((x) => setAssets(x.assets))
+      .catch(error);
+  }
+  function seek(n: number) {
+    const f = clamp(n, 0, t.duration - 1);
+    player.current?.pause();
+    player.current?.seekTo(f);
+    setFrame(f);
+  }
+  function show(s: string) {
+    setTab(s);
+    if (innerWidth < 850) left(0);
+    if (!R) right(282);
+  }
+  function choose(id: string) {
+    replacing("");
+    select(id);
+    if (tab !== "AI 编辑" && !old) setTab("属性");
+  }
+  function update(d: Doc) {
+    setDoc(d);
+    if (!old) {
+      if (selected && !d.timeline.clips.some((x) => x.id === selected))
+        select("");
+      if ((player.current?.getCurrentFrame() ?? 0) >= d.timeline.duration)
+        seek(d.timeline.duration - 1);
+    }
+  }
+  useEffect(() => {
+    refresh();
+    document.title = doc.title + " · 剪辑台";
+    const pl = player.current!;
+    pl.addEventListener("frameupdate", (e) => setFrame(e.detail.frame));
+    pl.addEventListener("pause", () => play(false));
+    pl.addEventListener("play", () => play(true));
+    pl.addEventListener("ended", () => play(false));
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const id = setInterval(async () => {
+      if (
+        doc.approved ||
+        pending.current ||
+        drafts.dirty() ||
+        dragging.current ||
+        document.hidden ||
+        document.activeElement?.matches(
+          ".inspector fieldset input,.inspector fieldset textarea,.inspector fieldset select",
+        )
+      )
+        return;
+      try {
+        const d = await api("get", { since: rev });
+        if (
+          !active ||
+          pending.current ||
+          drafts.dirty() ||
+          dragging.current ||
+          document.activeElement?.matches(
+            ".inspector fieldset input,.inspector fieldset textarea,.inspector fieldset select",
+          )
+        )
+          return;
+        if (!d.unchanged) {
+          update(d);
+          refresh();
+          const last = d.timeline.history.at(-1);
+          notify(
+            (last?.source === "ai" ? "AI 已更新 · " : "工程已更新 · ") +
+              (last?.note || ""),
+          );
+        } else if (String(d.missing) !== String(doc.missing))
+          setDoc((x) => ({ ...x, missing: d.missing }));
+      } catch (e) {
+        error(e);
+      }
+    }, 1350);
+    return () => {
+      active = false;
+      clearInterval(id);
+    };
+  }, [rev, doc.missing, old, selected, doc.approved]);
+  useEffect(() => {
+    let active = true;
+    if (!proxy) setFiles({});
+    if (proxy)
+      for (const src of new Set(
+        t.clips
+          .filter(
+            (x) =>
+              x.kind === "video" &&
+              x.src?.endsWith(".mp4") &&
+              !shown.missing.includes(x.src),
+          )
+          .map((x) => x.src!),
+      )) {
+        media(src, "info")
+          .then(async (m) => {
+            if (Math.max(m.width, m.height) < 1600) return;
+            const data = await media(src, "proxy");
+            if (active)
+              setFiles((x) =>
+                x[src] === data.src ? x : { ...x, [src]: data.src },
+              );
+          })
+          .catch(() => notify("代理生成失败，继续使用原片"));
+      }
+    return () => {
+      active = false;
+    };
+  }, [t, proxy, shown.missing]);
+  async function change(action: string, body: object = {}, next?: string) {
+    if (disabled || pending.current) {
+      notify(old ? "请先返回当前版本" : "当前暂不可编辑");
+      return;
+    }
+    const saved = await drafts.flush();
+    if (!saved || pending.current) return;
+    pending.current = true;
+    save(true);
+    try {
+      const d = await api(action, {
+        revision: saved.timeline.revision,
+        ...body,
+      });
+      update(d);
+      if (next) choose(next);
+    } catch (e: any) {
+      error(e);
+      if (e.code === "EDIT_CONFLICT") update(await api("get"));
+    } finally {
+      save(false);
+      pending.current = false;
+    }
+  }
+  function apply(operations: Op[], note: string, next?: string) {
+    return change("apply", { operations, note }, next);
+  }
+  function patch(x: Partial<Clip>, target = c) {
+    if (target)
+      apply(
+        [{ op: "update", id: target.id, patch: x }],
+        "调整 · " + (target.name || target.text || "片段"),
+      );
+  }
+  function add(x: Partial<Clip>) {
+    if (disabled) return;
+    const id = uuid();
+    const clip = {
+      start: frame,
+      duration: fps * 3,
+      offset: 0,
+      ...(x.track === "caption" ? { y: Math.round(t.height * 0.33) } : {}),
+      ...x,
+      id,
+    };
+    apply([{ op: "add", clip }], "添加 · " + (x.name || "片段"), id);
+  }
+  async function insert(
+    a: Asset,
+    replace = false,
+    start = frame,
+    track?: string,
+  ) {
+    try {
+      if (a.kind === "font") {
+        if (c?.kind !== "text") return notify("请先选中文字");
+        return patch({ fontSrc: a.src, font: a.name });
+      }
+      const m = ["video", "audio"].includes(a.kind)
+        ? await media(a.src, "info")
+        : null;
+      const duration = m ? Math.max(1, Math.round(m.seconds * fps)) : fps * 3;
+      const x = { kind: a.kind, name: a.name, src: a.src, duration, offset: 0 };
+      const pending = t.clips.find(
+        (x) =>
+          x.kind === "pending" &&
+          x.track === (track || "video") &&
+          start >= x.start &&
+          start < x.start + x.duration,
+      );
+      if (!replace && pending && a.kind !== "audio") {
+        patch(
+          {
+            ...x,
+            duration: m
+              ? Math.min(pending.duration, duration)
+              : pending.duration,
+          },
+          pending,
+        );
+        return;
+      }
+      if (replace && c) {
+        if (c.kind === "audio") {
+          if (a.kind !== "audio" && !m?.audio)
+            return notify("该素材没有音轨，请选择带声音的素材");
+          x.kind = "audio";
+        } else if (!["video", "image"].includes(a.kind))
+          return notify("请选择视频或图片替换画面");
+        replacing("");
+        patch({
+          ...x,
+          duration: m ? Math.min(c.duration, duration) : c.duration,
+        });
+        return;
+      }
+      add({
+        ...x,
+        start,
+        track:
+          track ||
+          (a.kind === "audio"
+            ? "music"
+            : a.kind === "video" && !t.clips.some((x) => x.track === "video")
+              ? "video"
+              : "overlay"),
+      });
+    } catch (e) {
+      error(e);
+    }
+  }
+  function cmd(action: string) {
+    if (!c || disabled) return;
+    const id = c.id;
+    if (action === "copy")
+      add({
+        ...c,
+        locked: false,
+        transition: undefined,
+        transitionFrames: undefined,
+        previous: undefined,
+        start: c.start + c.duration,
+        name: (c.name || "片段") + " 副本",
+      });
+    if (action === "lock") patch({ locked: !c.locked });
+    if (action === "delete") apply([{ op: "delete", id }], "删除 · " + c.name);
+    if (action === "split")
+      apply([{ op: "split", id, frame }], "分割 · " + c.name);
+  }
+  function onDrag(e: React.PointerEvent, x: Clip, mode: string) {
+    e.preventDefault();
+    choose(x.id);
+    player.current?.pause();
+    if (
+      x.locked ||
+      disabled ||
+      t.tracks.find((tr) => tr.id === x.track)?.locked
+    )
+      return;
+    dragging.current = true;
+    const box = e.currentTarget
+      .closest<HTMLElement>("[data-layer]")!
+      .getBoundingClientRect();
+    const u = viewer.current!.getBoundingClientRect();
+    const ratio = Math.min(u.width / t.width, u.height / t.height);
+    const f = (player.current?.getCurrentFrame() ?? frame) - x.start;
+    const sx = e.clientX,
+      sy = e.clientY,
+      cx = box.x + box.width / 2,
+      cy = box.y + box.height / 2;
+    let part: Partial<Clip> | undefined;
+    drag(
+      (ev) => {
+        const dx = ev.clientX - sx,
+          dy = ev.clientY - sy;
+        if (Math.hypot(dx, dy) < 2) return;
+        const diff =
+          mode === "scale"
+            ? {
+                scale: clamp(
+                  (value(x, "scale", f, 1) *
+                    Math.hypot(ev.clientX - cx, ev.clientY - cy)) /
+                    Math.max(1, Math.hypot(sx - cx, sy - cy)),
+                  0.01,
+                  20,
+                ),
+              }
+            : mode === "rotation"
+              ? {
+                  rotation: Math.round(
+                    value(x, "rotation", f) +
+                      ((Math.atan2(ev.clientY - cy, ev.clientX - cx) -
+                        Math.atan2(sy - cy, sx - cx)) *
+                        180) /
+                        Math.PI,
+                  ),
+                }
+              : {
+                  x: Math.round(value(x, "x", f) + dx / ratio),
+                  y: Math.round(value(x, "y", f) + dy / ratio),
+                };
+        part = animated(x, f, diff);
+        setPreview({ ...x, ...part });
+      },
+      () => {
+        dragging.current = false;
+        setPreview(undefined);
+        if (part) patch(part, x);
+      },
+      () => {
+        dragging.current = false;
+        setPreview(undefined);
+      },
+    );
+  }
+  function editText(x: Clip) {
+    if (disabled || x.kind !== "text" || x.locked) return;
+    const text = prompt("编辑文字", x.text);
+    if (text !== null && text !== x.text) {
+      drafts.edit(x, { key: "text", label: "文字内容", raw: text });
+      void drafts.flush();
+    }
+  }
+  const props = useMemo(
+    () => ({
+      timeline: preview
+        ? {
+            ...t,
+            clips: t.clips.map((x) => (x.id === preview.id ? preview : x)),
+          }
+        : t,
+      canvas: shown.canvas,
+      missing: shown.missing,
+      selected: playing || old ? "" : selected,
+      safe,
+      onDrag,
+      onText: editText,
+      files,
+    }),
+    [
+      shown,
+      selected,
+      safe,
+      preview,
+      files,
+      playing,
+      playing ? 0 : frame,
+      disabled,
+    ],
+  );
+  useEffect(() => {
+    function keys(e: KeyboardEvent) {
+      if (drafts.issue || output) return;
+      if ((e.target as HTMLElement)?.matches("input,textarea,select")) return;
+      if (e.key === "Escape" && !document.fullscreenElement) {
+        select("");
+        setOld(undefined);
+        setLoop(undefined);
+        return;
+      }
+      if (e.key.toLowerCase() === "i" && !e.metaKey && !e.ctrlKey) {
+        setLoop([frame, loop && loop[1] > frame ? loop[1] : t.duration]);
+        return;
+      }
+      if (e.key.toLowerCase() === "o" && !e.metaKey && !e.ctrlKey) {
+        setLoop([loop && loop[0] <= frame ? loop[0] : 0, frame + 1]);
+        return;
+      }
+      if (e.code === "Space") {
+        e.preventDefault();
+        player.current?.toggle();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        seek(frame + (e.key === "ArrowLeft" ? -1 : 1));
+      } else if (e.key === "Backspace" || e.key === "Delete") cmd("delete");
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        change(e.shiftKey ? "redo" : "undo");
+      } else if (e.key === "s" && !e.metaKey && !e.ctrlKey) cmd("split");
+    }
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  });
+  async function compare(n: number, event: Change) {
+    try {
+      const d = await api("get", { target: n });
+      setOld(d);
+      const lo = Math.min(event.start, d.timeline.duration - 1);
+      setLoop([lo, Math.min(event.end, d.timeline.duration)]);
+      requestAnimationFrame(() => {
+        player.current?.seekTo(lo);
+        player.current?.play();
+      });
+    } catch (e) {
+      error(e);
+    }
+  }
+  async function clone() {
+    try {
+      const d = await api("clone", {
+        newProjectId: "EDIT-" + uuid(),
+        title: doc.title + "（剪辑副本）",
+      });
+      location.search = "?project=" + d.projectId;
+    } catch (e) {
+      error(e);
+    }
+  }
+  async function exportJob(action: string) {
+    if (startingJob.current) return;
+    startingJob.current = true;
+    try {
+      const saved = await drafts.flush();
+      if (!saved) return;
+      const incomplete = saved.timeline.clips.find(
+        (x) =>
+          x.kind === "pending" &&
+          (action === "render" ||
+            (action === "preview" &&
+              (!range ||
+                (x.start < range[1] && x.start + x.duration > range[0])))),
+      );
+      const missing =
+        action !== "separate" &&
+        saved.timeline.clips.find(
+          (x) => x.src && saved.missing.includes(x.src),
+        );
+      if (missing) {
+        show("属性");
+        select(missing.id);
+        seek(missing.start);
+        foldBottom(false);
+        return notify(
+          `「${missing.name || "片段"}」缺少素材，请恢复原文件或选择「替换素材」`,
+        );
+      }
+      if (incomplete) {
+        show("属性");
+        select(incomplete.id);
+        seek(incomplete.start);
+        foldBottom(false);
+        return notify(
+          `「${incomplete.name || "镜头"}」还缺画面，点击右侧「替换素材」补齐后再试`,
+        );
+      }
+
+      setJob("准备中…");
+      const j = await api(action, {
+        revision: saved.timeline.revision,
+        ...(action === "preview" && range
+          ? { start: range[0], end: range[1] }
+          : {}),
+      });
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 850));
+        const { job: x } = await (await fetch("/api/jobs/" + j.id)).json();
+        const count = [...x.logs.matchAll(/Rendered (\d+)\/(\d+)/g)].at(-1);
+        setJob(
+          count
+            ? `合成 ${Math.round((100 * +count[1]) / +count[2])}%`
+            : "生成中…",
+        );
+        if (x.status === "running") continue;
+        if (!x.status.startsWith("done"))
+          throw Error(
+            "未完成 · " +
+              x.logs
+                .trim()
+                .split("\n")
+                .at(-1)
+                ?.replace(/^[\w.]+(?:Error|Exception):\s*/, ""),
+          );
+        refresh();
+        if (action === "separate") {
+          update(await api("get"));
+          notify("镜头与字幕已分离");
+        } else setOutput(x.artifactUrl);
+        break;
+      }
+    } catch (e) {
+      error(e);
+    } finally {
+      startingJob.current = false;
+      setJob("");
+    }
+  }
+  const range =
+    loop && loop[0] < t.duration && loop[1] <= t.duration ? loop : undefined;
+  const back = `/#watch/${encodeURIComponent(pid)}`;
+  return (
+    <>
+      <main
+        inert={!!drafts.issue}
+        style={{
+          gridTemplateRows: `50px minmax(0,1fr) 5px ${fold ? 44 : B}px`,
+        }}
+      >
+        <header>
+          <a href="/#videos" title="我的作品">
+            <ArrowLeft />
+          </a>
+          <span className="brand">
+            <Clapperboard />
+          </span>
+          <h2>{doc.title}</h2>
+          <small role="status" className={drafts.batch ? "unsaved" : ""}>
+            {drafts.batch || busy ? <Clock3 /> : <CheckCheck />}
+            {drafts.issue
+              ? "待处理"
+              : busy || drafts.saving
+                ? "保存中"
+                : drafts.batch
+                  ? "待保存"
+                  : doc.approved
+                    ? "已验收"
+                    : doc.readonly
+                      ? "只读"
+                      : "已自动保存"}{" "}
+            · R{rev}
+          </small>
+          <i />
+          <button
+            title="撤销"
+            disabled={disabled || !live.undo.length}
+            onClick={() => change("undo")}
+          >
+            <Undo2 />
+          </button>
+          <button
+            title="重做"
+            disabled={disabled || !live.redo.length}
+            onClick={() => change("redo")}
+          >
+            <Redo2 />
+          </button>
+          <span className="spacer" />
+          <button onClick={() => show("历史")}>
+            <History />
+            <span>历史版本</span>
+          </button>
+          <button onClick={() => show("AI 编辑")}>
+            <Sparkles />
+            <span>AI 动态</span>
+          </button>
+          <a href={back}>
+            <MonitorPlay />
+            <span>审片</span>
+          </a>
+          {doc.approved ? (
+            <button className="primary" onClick={clone}>
+              复制后编辑
+            </button>
+          ) : (
+            <button
+              className="primary"
+              disabled={disabled || !!job}
+              onClick={() => exportJob("render")}
+            >
+              <ArrowUpFromLine />
+              {job || "导出"}
+            </button>
+          )}
+        </header>
+        <div
+          className="top"
+          style={{ gridTemplateColumns: `${L}px 5px minmax(0,1fr) 5px ${R}px` }}
+        >
+          <Library
+            replacing={!!c && c.id === replaceId}
+            cancel={() => replacing("")}
+            assets={assets}
+            t={t}
+            frame={frame}
+            effect={(target, props, label, f) => {
+              if (disabled) return notify("当前不可编辑");
+              seek(f);
+              show("属性");
+              void apply(
+                [{ op: "update", id: target.id, patch: props }],
+                label,
+                target.id,
+              );
+            }}
+            selected={c}
+            add={add}
+            insert={insert}
+            patch={patch}
+            refresh={refresh}
+            notify={notify}
+          />
+          <div
+            className="resize"
+            onPointerDown={() =>
+              drag((e) => left(clamp(e.clientX, 235, innerWidth * 0.4)))
+            }
+          />
+          <section className="stage">
+            <div className="line">
+              <button
+                title="素材区"
+                onClick={() => {
+                  if (innerWidth < 850) right(0);
+                  left(L ? 0 : 290);
+                }}
+              >
+                <PanelLeft />
+              </button>
+              <button
+                title="全屏素材区"
+                onClick={() =>
+                  document.querySelector(".library")?.requestFullscreen()
+                }
+              >
+                <Maximize />
+              </button>
+              <small>
+                {t.width} × {t.height} · {fps} fps
+              </small>
+              <button
+                className="tint enlarge"
+                title={fold ? "展开时间线" : "放大预览，收起时间线"}
+                onClick={() => foldBottom(!fold)}
+              >
+                {fold ? <ZoomOut /> : <ZoomIn />}
+                <span>{fold ? "恢复布局" : "放大预览"}</span>
+              </button>
+              <button
+                className={proxy ? "active" : ""}
+                title="高分辨率视频使用本地代理"
+                onClick={() => setProxy(!proxy)}
+              >
+                代理{Object.keys(files).length || ""}
+              </button>
+              <button
+                className={safe ? "active" : ""}
+                title="安全区"
+                onClick={() => setSafe(!safe)}
+              >
+                <Scan />
+              </button>
+              <button
+                title="全屏属性区"
+                onClick={() =>
+                  document.querySelector(".inspector")?.requestFullscreen()
+                }
+              >
+                <Maximize />
+              </button>
+              <button
+                title="属性区"
+                onClick={() => {
+                  if (innerWidth < 850) left(0);
+                  right(R ? 0 : 282);
+                }}
+              >
+                <PanelRight />
+              </button>
+            </div>
+            <div className="viewer" ref={viewer}>
+              <Player
+                initialFrame={firstFrame.current}
+                component={Film}
+                inputProps={props}
+                ref={player}
+                fps={fps}
+                compositionWidth={t.width}
+                compositionHeight={t.height}
+                durationInFrames={t.duration}
+                style={{ width: "100%", height: "100%" }}
+                clickToPlay={false}
+                doubleClickToFullscreen={false}
+                spaceKeyToPlayOrPause={false}
+                loop={!!range}
+                inFrame={range?.[0] ?? null}
+                outFrame={range ? range[1] - 1 : null}
+                moveToBeginningWhenEnded={false}
+                errorFallback={({ error }) => <p>{error.message}</p>}
+              />
+            </div>
+            <div className="transport">
+              <div>
+                <strong>{clock(frame, fps)}</strong> / {clock(t.duration, fps)}
+              </div>
+              <div>
+                <button title="上一帧" onClick={() => seek(frame - 1)}>
+                  <SkipBack />
+                </button>
+                <button
+                  className="play"
+                  title={playing ? "暂停" : "播放"}
+                  onClick={() => player.current?.toggle()}
+                >
+                  {playing ? <Pause /> : <Play />}
+                </button>
+                <button title="下一帧" onClick={() => seek(frame + 1)}>
+                  <SkipForward />
+                </button>
+              </div>
+              <div>
+                <button
+                  className={range ? "active" : ""}
+                  title={
+                    range
+                      ? `取消循环 · ${range[0]} 至 ${range[1] - 1} 帧`
+                      : "循环选中片段或全片 · I 设起点，O 设终点"
+                  }
+                  onClick={() => {
+                    setLoop(
+                      range
+                        ? undefined
+                        : c
+                          ? [c.start, c.start + c.duration]
+                          : [0, t.duration],
+                    );
+                    if (!range && c) seek(c.start);
+                  }}
+                >
+                  <Repeat />
+                </button>
+                <button
+                  title="试渲染循环区间或全片"
+                  disabled={disabled || !!job}
+                  onClick={() => exportJob("preview")}
+                >
+                  <FilmIcon />
+                </button>
+                <button
+                  title="全屏预览"
+                  onClick={() => player.current?.requestFullscreen()}
+                >
+                  <Maximize />
+                </button>
+              </div>
+            </div>
+            {old && (
+              <button
+                className="compare"
+                onClick={() => {
+                  setOld(undefined);
+                  setLoop(undefined);
+                  player.current?.pause();
+                }}
+              >
+                对比中 · R{old.timeline.revision}　返回当前版本 <X />
+              </button>
+            )}
+          </section>
+          <div
+            className="resize"
+            onPointerDown={() =>
+              drag((e) =>
+                right(clamp(innerWidth - e.clientX, 240, innerWidth * 0.4)),
+              )
+            }
+          />
+          <aside
+            className="inspector"
+            onFocusCapture={(e) => {
+              if ((e.target as HTMLElement).closest("fieldset"))
+                player.current?.pause();
+            }}
+          >
+            <div className="tabs">
+              {["属性", "AI 编辑", "历史"].map((s) => (
+                <button
+                  key={s}
+                  className={tab === s ? "on" : ""}
+                  onClick={() => show(s)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            {tab === "属性" ? (
+              c ? (
+                <Inspector
+                  key={c.id}
+                  drafts={drafts}
+                  replace={() => {
+                    replacing(c.id);
+                    if (!L) left(300);
+                    if (innerWidth < 850) right(0);
+                  }}
+                  c={c}
+                  t={t}
+                  frame={frame}
+                  patch={patch}
+                  seek={seek}
+                  disabled={disabled}
+                />
+              ) : (
+                <div className="pad">
+                  <h3>工程信息</h3>
+                  <p>
+                    {t.width} × {t.height}　{fps} 帧 / 秒
+                  </p>
+                  <p>
+                    {t.tracks.length} 条轨道 · {t.clips.length} 个片段
+                  </p>
+                  {doc.engine === "remotion" &&
+                    !t.clips.some((x) => x.track === "caption") && (
+                      <button
+                        className="tint"
+                        disabled={disabled || !!job}
+                        onClick={() => exportJob("separate")}
+                      >
+                        分离场景和字幕
+                      </button>
+                    )}
+                  <h3>当前画面</h3>
+                  {t.clips
+                    .filter(
+                      (x) => frame >= x.start && frame < x.start + x.duration,
+                    )
+                    .map((x) => (
+                      <button
+                        className="preset"
+                        key={x.id}
+                        onClick={() => choose(x.id)}
+                      >
+                        {x.name || x.text}
+                        <ChevronRight />
+                      </button>
+                    ))}
+                  <p>选择画面或时间线片段，调整属性。</p>
+                  <a href={`/#storyboard/${pid}`}>
+                    打开分镜 <ChevronRight />
+                  </a>
+                </div>
+              )
+            ) : (
+              <Records
+                t={live}
+                c={c}
+                ai={tab === "AI 编辑"}
+                range={range}
+                readonly={!!old || !!drafts.batch || busy}
+                frame={frame}
+                compare={compare}
+                restore={(n) => {
+                  if (confirm(`将第 ${n} 次修订恢复为新版本？`)) {
+                    setOld(undefined);
+                    setLoop(undefined);
+                    if (old) {
+                      api("restore", { revision: rev, target: n })
+                        .then(update)
+                        .catch(error);
+                    } else change("restore", { target: n });
+                  }
+                }}
+                notify={notify}
+              />
+            )}
+          </aside>
+        </div>
+        <div
+          className="resize horizontal"
+          onPointerDown={() => {
+            foldBottom(false);
+            drag((e) =>
+              bottom(clamp(innerHeight - e.clientY, 145, innerHeight - 310)),
+            );
+          }}
+        />
+        <Tracks
+          t={t}
+          frame={frame}
+          selected={selected}
+          select={choose}
+          seek={seek}
+          apply={apply}
+          cmd={cmd}
+          drop={(a, n, tr) => insert(a, false, n, tr)}
+          disabled={disabled}
+          fold={fold}
+          toggle={() => foldBottom(!fold)}
+          range={range}
+          replay={(x) => compare(x.revision, x)}
+          compare={old?.timeline.revision}
+        />
+        {(toast || shown.missing.length > 0 || doc.readonly) && (
+          <div className="toast" onClick={() => tell("")}>
+            {toast || doc.readonly || "素材缺失 · " + shown.missing.join("，")}
+          </div>
+        )}
+
+        {output && (
+          <div className="modal">
+            <div>
+              <div className="line">
+                {output.includes("/exports/") ? "已导出 · 待审片" : "区间预览"}
+                <button onClick={() => setOutput("")}>
+                  <X />
+                </button>
+              </div>
+              <video controls src={output} />
+              <a
+                className="primary"
+                href={output.includes("/exports/") ? back : output}
+              >
+                {output.includes("/exports/") ? "进入审片" : "打开预览文件"}
+              </a>
+            </div>
+          </div>
+        )}
+      </main>
+      <Recovery drafts={drafts} doc={doc} />
+    </>
+  );
+}
+const root = createRoot(document.getElementById("root")!);
+api("open")
+  .then((initial) => root.render(<App initial={initial} />))
+  .catch((e) =>
+    root.render(
+      <div className="pad">
+        {e.message}
+        <a href="/#videos">返回我的作品</a>
+      </div>,
+    ),
+  );

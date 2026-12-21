@@ -330,114 +330,6 @@ export async function renderProjectsView(container, ctx) {
     }
   }
 
-  function openCloneModal(p) {
-    const pid = p.projectId;
-    ctx.openModal(`复制一份 · ${escapeHtml(p.title || pid)}`, `
-      <form id="clone-proj-form" style="display:flex;flex-direction:column;gap:14px">
-        <div class="form-grid-2">
-          <div class="field">
-            <label class="field-label">编号 <span class="field-hint">英文字母、数字、-、_，用作文件夹名</span></label>
-            <input class="input mono" name="newProjectId" required value="${escapeHtml(`${pid}-COPY`)}">
-          </div>
-          <div class="field">
-            <label class="field-label">片名</label>
-            <input class="input" name="title" value="${escapeHtml(`${p.title || pid}（副本）`)}">
-          </div>
-        </div>
-        <label class="agent-check">
-          <input type="checkbox" name="includeAssets" checked>
-          连素材一起复制（不勾选就从空素材开始）
-        </label>
-        <div class="agent-guard">只复制脚本、分镜和风格；旧的成片、看片意见和验收状态都不带过去，原视频保持不变。</div>
-        <div id="clone-proj-err" class="error-banner" hidden></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px">
-          <button type="button" class="btn btn-sm btn-ghost" id="clone-cancel">取消</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="clone-submit">复制</button>
-        </div>
-      </form>
-    `);
-    const form = document.getElementById("clone-proj-form");
-    const errBox = document.getElementById("clone-proj-err");
-    document.getElementById("clone-cancel").addEventListener("click", () => ctx.closeModal());
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errBox.hidden = true;
-      const btn = document.getElementById("clone-submit");
-      btn.disabled = true;
-      const fd = new FormData(form);
-      const newProjectId = String(fd.get("newProjectId") || "").trim();
-      const title = String(fd.get("title") || "").trim();
-      const includeAssets = form.elements.includeAssets.checked;
-      try {
-        const res = await api.cloneProject(pid, { newProjectId, title, includeAssets });
-        const createdPid = res.projectId || newProjectId;
-        ctx.closeModal();
-        await reloadProjects();
-        ctx.selectProject(createdPid);
-        shelf = "mine";
-        viewMode = "gallery";
-        statusFilter = "active";
-        ctx.toast(`已复制一份：「${title || createdPid}」`);
-        draw();
-      } catch (err) {
-        btn.disabled = false;
-        errBox.textContent = err.message || "克隆项目失败";
-        errBox.hidden = false;
-      }
-    });
-  }
-
-  function openMetaModal(p) {
-    const pid = p.projectId;
-    const tagsStr = Array.isArray(p.tags) ? p.tags.join(", ") : "";
-    ctx.openModal(`改名与标签 · ${escapeHtml(p.title || pid)}`, `
-      <form id="meta-proj-form" style="display:flex;flex-direction:column;gap:14px">
-        <div class="field">
-          <label class="field-label">片名 <span class="field-hint">1–120 字</span></label>
-          <input class="input" name="title" required maxlength="120" value="${escapeHtml(p.title || pid)}">
-        </div>
-        <div class="field">
-          <label class="field-label">标签 <span class="field-hint">逗号分隔，最多 12 个；打「标杆」「测试」的会放进「标杆与测试」</span></label>
-          <input class="input" name="tags" placeholder="例如：跨境合规, 竖屏口播, 模板" value="${escapeHtml(tagsStr)}">
-        </div>
-        <div class="field">
-          <label class="field-label">备注 <span class="field-hint">最多 500 字</span></label>
-          <textarea class="textarea" name="notes" rows="3" maxlength="500" placeholder="记录受众、客户要求或复用说明…">${escapeHtml(p.notes || "")}</textarea>
-        </div>
-        <div id="meta-proj-err" class="error-banner" hidden></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px">
-          <button type="button" class="btn btn-sm btn-ghost" id="meta-cancel">取消</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="meta-submit">保存修改</button>
-        </div>
-      </form>
-    `);
-    const form = document.getElementById("meta-proj-form");
-    const errBox = document.getElementById("meta-proj-err");
-    document.getElementById("meta-cancel").addEventListener("click", () => ctx.closeModal());
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errBox.hidden = true;
-      const btn = document.getElementById("meta-submit");
-      btn.disabled = true;
-      const fd = new FormData(form);
-      const title = String(fd.get("title") || "").trim();
-      const rawTags = String(fd.get("tags") || "");
-      const tags = rawTags.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-      const notes = String(fd.get("notes") || "");
-      try {
-        await api.updateProjectMeta(pid, { title, tags, notes });
-        ctx.closeModal();
-        await reloadProjects();
-        ctx.toast(`已保存「${title || pid}」的名字和标签`);
-        draw();
-      } catch (err) {
-        btn.disabled = false;
-        errBox.textContent = err.message || "保存失败";
-        errBox.hidden = false;
-      }
-    });
-  }
-
   // 「更多」菜单：点外面或按 Esc 收起，同一时间只开一个
   const closeMenus = (except) => container.querySelectorAll(".more-menu[open]").forEach((d) => { if (d !== except) d.open = false; });
   container.addEventListener("toggle", (e) => { if (e.target.matches?.(".more-menu") && e.target.open) closeMenus(e.target); }, true);
@@ -447,6 +339,12 @@ export async function renderProjectsView(container, ctx) {
   container.addEventListener("keydown", (e) => {
     const d = e.target.closest?.(".more-menu[open]");
     if (e.key === "Escape" && d) { d.open = false; d.querySelector("summary")?.focus(); }
+  });
+
+  const { openCloneModal, openMetaModal } = projectForms(ctx, async createdPid=>{
+    await reloadProjects();
+    if(createdPid){ctx.selectProject(createdPid);shelf="mine";viewMode="gallery";statusFilter="active";}
+    draw();
   });
 
   function draw() {
@@ -738,7 +636,7 @@ export async function renderProjectsView(container, ctx) {
   draw();
 }
 
-export async function openNewProjectModal(ctx) {
+export async function openNewProjectModal(ctx, selectedRef = "") {
   const [stylesRes, engRes] = await Promise.all([
     api.listStyles().catch(() => ({ styles: [] })),
     getEngines().catch(() => ({ engines: [{ id: "hyperframes", label: "HyperFrames", description: "默认引擎" }], default: "hyperframes" })),
@@ -792,8 +690,9 @@ export async function openNewProjectModal(ctx) {
           <label class="field-label">风格</label>
           <select class="select" name="styleRef">
             <option value="">先不定（为这条片子单独生成一套）</option>
-            ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "试用版"}）</option>`).join("")}
+            ${styles.map((s) => `<option value="${escapeHtml(s.ref)}">${s.plate ? String(s.plate.index).padStart(2, "0") + " · " : ""}${escapeHtml(s.displayName || s.id)} ${escapeHtml(s.version)}（${s.locked ? "正式版" : "试用版"}）</option>`).join("")}
           </select>
+          <span class="field-hint" id="np-style-hint" hidden>集锦动效适配竖屏，默认制作方式可直接装配。</span>
         </div>
         <div class="field">
           <label class="field-label">声音</label>
@@ -829,6 +728,18 @@ export async function openNewProjectModal(ctx) {
 
   ctx.openModal("新建视频项目", html);
   const form = document.getElementById("new-proj-form");
+  const updateStyle = () => {
+    const plate = styles.find((s) => s.ref === form.elements.styleRef.value)?.plate;
+    document.getElementById("np-style-hint").hidden = !plate;
+    if (plate && !form.elements.aspect.dataset.manual) form.elements.aspect.value = "1080x1920";
+  };
+  form.elements.aspect.addEventListener("change", () => { form.elements.aspect.dataset.manual = "1"; });
+  form.elements.styleRef.addEventListener("change", updateStyle);
+  if (selectedRef) {
+    form.elements.styleRef.value = selectedRef;
+    updateStyle();
+    form.elements.title.focus();
+  }
   const errBox = document.getElementById("new-proj-err");
   document.getElementById("np-cancel").addEventListener("click", () => ctx.closeModal());
   form.elements.timingDriver.addEventListener("change", (e) => {
@@ -864,4 +775,112 @@ export async function openNewProjectModal(ctx) {
       errBox.hidden = false;
     }
   });
+}
+
+export function projectForms(ctx,refresh){
+  function openCloneModal(p) {
+    const pid = p.projectId;
+    ctx.openModal(`复制一份 · ${escapeHtml(p.title || pid)}`, `
+      <form id="clone-proj-form" style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="field-label">编号 <span class="field-hint">英文字母、数字、-、_，用作文件夹名</span></label>
+            <input class="input mono" name="newProjectId" required value="${escapeHtml(`${pid}-COPY`)}">
+          </div>
+          <div class="field">
+            <label class="field-label">片名</label>
+            <input class="input" name="title" value="${escapeHtml(`${p.title || pid}（副本）`)}">
+          </div>
+        </div>
+        <label class="agent-check">
+          <input type="checkbox" name="includeAssets" checked>
+          连素材一起复制（不勾选就从空素材开始）
+        </label>
+        <div class="agent-guard">只复制脚本、分镜和风格；旧的成片、看片意见和验收状态都不带过去，原视频保持不变。</div>
+        <div id="clone-proj-err" class="error-banner" hidden></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-sm btn-ghost" id="clone-cancel">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="clone-submit">复制</button>
+        </div>
+      </form>
+    `);
+    const form = document.getElementById("clone-proj-form");
+    const errBox = document.getElementById("clone-proj-err");
+    document.getElementById("clone-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const btn = document.getElementById("clone-submit");
+      btn.disabled = true;
+      const fd = new FormData(form);
+      const newProjectId = String(fd.get("newProjectId") || "").trim();
+      const title = String(fd.get("title") || "").trim();
+      const includeAssets = form.elements.includeAssets.checked;
+      try {
+        const res = await api.cloneProject(pid, { newProjectId, title, includeAssets });
+        const createdPid = res.projectId || newProjectId;
+        ctx.closeModal();
+        await refresh(createdPid);
+        ctx.toast(`已复制一份：「${title || createdPid}」`);
+
+      } catch (err) {
+        btn.disabled = false;
+        errBox.textContent = err.message || "克隆项目失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
+  function openMetaModal(p) {
+    const pid = p.projectId;
+    const tagsStr = Array.isArray(p.tags) ? p.tags.join(", ") : "";
+    ctx.openModal(`改名与标签 · ${escapeHtml(p.title || pid)}`, `
+      <form id="meta-proj-form" style="display:flex;flex-direction:column;gap:14px">
+        <div class="field">
+          <label class="field-label">片名 <span class="field-hint">1–120 字</span></label>
+          <input class="input" name="title" required maxlength="120" value="${escapeHtml(p.title || pid)}">
+        </div>
+        <div class="field">
+          <label class="field-label">标签 <span class="field-hint">逗号分隔，最多 12 个；打「标杆」「测试」的会放进「标杆与测试」</span></label>
+          <input class="input" name="tags" placeholder="例如：跨境合规, 竖屏口播, 模板" value="${escapeHtml(tagsStr)}">
+        </div>
+        <div class="field">
+          <label class="field-label">备注 <span class="field-hint">最多 500 字</span></label>
+          <textarea class="textarea" name="notes" rows="3" maxlength="500" placeholder="记录受众、客户要求或复用说明…">${escapeHtml(p.notes || "")}</textarea>
+        </div>
+        <div id="meta-proj-err" class="error-banner" hidden></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn btn-sm btn-ghost" id="meta-cancel">取消</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="meta-submit">保存修改</button>
+        </div>
+      </form>
+    `);
+    const form = document.getElementById("meta-proj-form");
+    const errBox = document.getElementById("meta-proj-err");
+    document.getElementById("meta-cancel").addEventListener("click", () => ctx.closeModal());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      const btn = document.getElementById("meta-submit");
+      btn.disabled = true;
+      const fd = new FormData(form);
+      const title = String(fd.get("title") || "").trim();
+      const rawTags = String(fd.get("tags") || "");
+      const tags = rawTags.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+      const notes = String(fd.get("notes") || "");
+      try {
+        await api.updateProjectMeta(pid, { title, tags, notes });
+        ctx.closeModal();
+        await refresh();
+        ctx.toast(`已保存「${title || pid}」的名字和标签`);
+
+      } catch (err) {
+        btn.disabled = false;
+        errBox.textContent = err.message || "保存失败";
+        errBox.hidden = false;
+      }
+    });
+  }
+
+  return {openCloneModal, openMetaModal};
 }

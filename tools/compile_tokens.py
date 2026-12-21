@@ -104,15 +104,54 @@ def evidence_missing(tokens: dict, evidence: dict) -> list[str]:
 GEN_ID = re.compile(r"^GEN-\d{3,}$")
 
 
+def _resolve_plate_sources(folder: Path, base: Path, ev: dict) -> dict:
+    """旧集锦把来源写成带时间码的说明。只接受与实际导出快照逐项一致的引用。"""
+    from tools import project_timeline, style_plates
+    meta = style_plates.metadata(folder)
+    if not meta:
+        return ev
+    source = str(meta.get("source") or "")
+    match = re.fullmatch(r"projects/([a-zA-Z0-9][a-zA-Z0-9_-]*)/exports/(v[0-9]{3,})\.mp4", source)
+    if not match or not (base / source).resolve().is_relative_to(base.resolve()):
+        return ev
+    pid, ver = match.groups()
+    project = base / "projects" / pid
+    try:
+        cfg = json.loads((project / "project.json").read_text(encoding="utf-8"))
+        rec = next(e for e in cfg["exports"] if e["version"] == ver and e["path"] == f"exports/{ver}.mp4")
+        snapshot = project_timeline.read_snapshot(project, rec)
+        num = str(meta["index"]).zfill(2)
+        a, b = meta["start"], meta["end"]
+        if not snapshot or not any(s["startSec"] == a and s["endSec"] == b and
+                                   s["title"] == f'{num} · {meta["name"]}' for s in snapshot["shots"]):
+            return ev
+    except (OSError, ValueError, KeyError, TypeError, StopIteration):
+        return ev
+    label = f"GEN-PLATE-{num} · {source} {a}–{b} 秒，参考原片主视觉与时序"
+    defaults = {"/rules", "/elements", "/safeArea", "/spacing", "/audio", "/typography/minSize", "/typography/lineHeight"}
+    resolved = dict(ev)
+    for ptr, item in ev.items():
+        if item == label:
+            resolved[ptr] = [source, f"projects/{pid}/exports/{ver}.review.json"]
+        elif ptr in defaults and item == "工作台候选默认值，可按新稿调整":
+            resolved[ptr] = ["tools/workbench_api.py"]
+    return resolved
+
+
 def check_evidence(tokens_path: str | Path, evidence_path: str | Path, base: str | Path) -> Result:
     """tokens.evidence.json：{"/json/pointer": ["GEN-001", "analysis/measures/x.json", ...]}。
     文件类证据相对 base（参考档案目录）解析，必须存在；GEN-xxx 须在 base/motion.md 中有同名标题。"""
     res = Result(tool="compile_tokens.evidence")
     t = load_tokens(tokens_path)
     ev = json.loads(Path(evidence_path).read_text(encoding="utf-8"))
+    if any(isinstance(v, str) for v in ev.values()):
+        ev = _resolve_plate_sources(Path(tokens_path).parent, Path(base), ev)
     motion = Path(base) / "motion.md"
     known = set(re.findall(r"^#+\s*(GEN-\d{3,})\b", motion.read_text(encoding="utf-8"), re.M)) if motion.exists() else None
     for ptr, items in ev.items():
+        if not isinstance(items, list) or not all(isinstance(it, str) and it.strip() for it in items):
+            res.add_issue("EVIDENCE_FORMAT", f"{ptr} 请提供有效的证据列表或可核对的集锦来源", location=str(evidence_path))
+            continue
         for it in items:
             if GEN_ID.match(it):
                 if known is not None and it not in known:
@@ -126,7 +165,7 @@ def check_evidence(tokens_path: str | Path, evidence_path: str | Path, base: str
                 if not leaf.startswith(EVIDENCE_EXEMPT))
     res.add_check(Check("evidence-coverage", "fail" if missing else "pass",
                         {"covered": total - len(missing), "total": total}))
-    res.add_check(Check("evidence-files", "fail" if any(i["code"] in ("EVIDENCE_FILE_MISSING", "EVIDENCE_GEN_UNKNOWN")
+    res.add_check(Check("evidence-files", "fail" if any(i["code"] in ("EVIDENCE_FILE_MISSING", "EVIDENCE_GEN_UNKNOWN", "EVIDENCE_FORMAT")
                                                         for i in res.issues) else "pass"))
     return res
 

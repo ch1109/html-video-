@@ -235,6 +235,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             length = end - start + 1
             self.send_response(206)
             self.send_header("Content-Type", mime)
+            if target.suffix.lower()=='.svg':
+                self.send_header('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:")
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
             self.send_header("Content-Length", str(length))
@@ -246,6 +248,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             start, length = 0, size
             self.send_response(200)
             self.send_header("Content-Type", mime)
+            if target.suffix.lower()=='.svg':
+                self.send_header('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:")
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Length", str(length))
             self.send_header("Cache-Control", "no-cache")
@@ -282,7 +286,13 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             return
         if method in ("GET", "HEAD") and path.startswith("/assets/"):
             rel = path[len("/assets/"):]
-            target = api.safe_resolve(self.ui_dir, rel)
+            if rel == "editor/build/app.js":
+                from tools.edit import build_ui
+                build_ui()
+            if rel in ("three/three.core.js","three/three.module.js"):
+                target = ROOT / "node_modules/three/build" / Path(rel).name
+            else:
+                target = api.safe_resolve(self.ui_dir, rel)
             self._serve_file(target, allow_range=False)
             return
 
@@ -306,7 +316,45 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._serve_file(target, allow_range=True)
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/edit/([a-z]+)", path)
+        if m and method == "POST":
+            from tools import edit
+            pid, action = m.groups()
+            if action == "upload":
+                length = int(self.headers.get("Content-Length") or 0)
+                if not 0 < length <= api.MAX_UPLOAD_BYTES + 1048576:
+                    raise api.WorkbenchError("UPLOAD_SIZE", "文件为空或超出上传限制", 413)
+                _, files = parse_multipart_form(self.headers.get("Content-Type", ""), self.rfile.read(length))
+                if "file" not in files:
+                    raise api.WorkbenchError("FILE_MISSING", "请选择文件")
+                data = edit.upload(self.root, pid, *files["file"])
+            else:
+                data = edit.dispatch(self.root, pid, action, self._read_json_body(), human=True, jobs=self.jobs)
+            self._send_json(200, data)
+            return
+
         # 3. REST API 路由
+        if method == "GET" and path == "/api/preferences":
+            self._send_json(200, api.preferences_api(self.root))
+            return
+        if method == "POST" and path == "/api/preferences":
+            self._send_json(200, api.preferences_api(self.root, self._read_json_body(), write=True))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/art-direction", path)
+        if m and method == "PUT":
+            self._send_json(200, api.choose_art_api(self.root, m.group(1), self._read_json_body()))
+            return
+        m = re.fullmatch(r"/api/projects/([^/]+)/visual-review", path)
+        if m and method == "GET":
+            self._send_json(200, api.visual_review_api(self.root, m.group(1), (qs.get("version") or [""])[0]))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/animatic", path)
+        if m and method == "GET":
+            self._send_json(200, api.animatic_api(self.root, m.group(1)))
+            return
+
         if method == "GET" and path == "/api/overview":
             self._send_json(200, api.get_overview(self.root, self.jobs))
             return
@@ -354,6 +402,29 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if m and method == "PUT":
             body = self._read_json_body()
             self._send_json(200, api.save_cues_api(self.root, m.group(1), body))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/voice-book", path)
+        if m and method == "GET":
+            self._send_json(200, api.voice_book_api(self.root, m.group(1)))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/evidence", path)
+        if m and method == "GET":
+            self._send_json(200, api.evidence_api(self.root, m.group(1)))
+            return
+        if m and method == "PUT":
+            self._send_json(200, api.evidence_api(self.root, m.group(1), self._read_json_body(), write=True))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/review-map", path)
+        if m and method == "GET":
+            self._send_json(200, api.review_map_api(self.root, m.group(1)))
+            return
+
+        m = re.fullmatch(r"/api/projects/([^/]+)/submit-drafts", path)
+        if m and method == "POST":
+            self._send_json(200, api.submit_drafts(self.root, m.group(1), self._read_json_body()))
             return
 
         m = re.fullmatch(r"/api/projects/([^/]+)/timeline", path)

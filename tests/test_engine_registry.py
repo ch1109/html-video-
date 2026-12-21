@@ -67,7 +67,7 @@ def test_gate_texts_html_director(tmp_path):
     cfg = {"engine": "html-director"}
     assert ps._gate(p, "implemented", cfg) == ["ARTIFACT_MISSING:output_video.html"]
     (p / "output_video.html").write_text("x")
-    assert ps._gate(p, "implemented", cfg) == ["ARTIFACT_MISSING:STYLE_PACK.md 或 tokens.css"]
+    assert ps._gate(p, "implemented", cfg) == []  # self-contained pages
     (p / "tokens.css").write_text("x")
     assert ps._gate(p, "implemented", cfg) == []
     assert ps._gate(p, "checked", cfg) == ["ARTIFACT_MISSING:checks/director-check.json"]

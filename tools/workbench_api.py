@@ -34,8 +34,9 @@ from tools.engines import registry as engine_registry  # noqa: E402
 from tools._fingerprint import file_sha256  # noqa: E402
 from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4, compile_tokens, deliver as deliver_tool, first_cut, media_ingest, promote, project_state, qc_explain, studio, sync_registry, workbench_frames, workbench_feedback, workbench_jobs, workbench_ledger, workbench_revisions  # noqa: E402
 from tools import tasks as tasks_tool  # noqa: E402
-from tools import tts_local, voice_prepare  # noqa: E402
+from tools import tts_local, voice_book, voice_prepare, task_progress, animatic, taste  # noqa: E402
 from tools import director_cues, project_meta, project_timeline, recipe_cards, style_showcase, version_diff  # noqa: E402
+from tools import style_plates  # noqa: E402
 
 VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 FORBIDDEN_TOP_PARTS = frozenset({
@@ -93,6 +94,7 @@ ALLOWED_JOB_ACTIONS = frozenset({
     "export_static_review",
     "toolbox_run",
     "html_package",
+    "export_animatic", "reframe", "repair_preview", "director_trials",
 })
 PROJECT_WRITE_ACTIONS = frozenset({
     "plan",
@@ -109,9 +111,11 @@ PROJECT_WRITE_ACTIONS = frozenset({
     "first_cut",
     "toolbox_run",
     "html_package",
+    "export_animatic", "reframe", "repair_preview", "director_trials",
 })
 ACTION_TIMEOUT_SEC: dict[str, float] = {
     "html_package": 900.0,
+    "director_trials": 7200.0, "repair_preview": 3600.0, "export_animatic": 1800.0, "reframe": 900.0,
     "render": 1200.0,
     "first_cut": 1800.0,
     "assemble": 300.0,
@@ -263,6 +267,8 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 "sizeBytes": st.st_size,
                 "mtime": st.st_mtime,
                 "sha256": exp.get("sha256"),
+                "hasReviewTimeline": bool(exp.get("reviewTimelineSha256")),
+                "reviewFormat": exp.get("reviewFormat"),
                 "changes": exp.get("changes") or "",
                 "reviewStatus": exp.get("reviewStatus") or "candidate-unreviewed",
                 "render": exp.get("render"),
@@ -270,6 +276,7 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 "variants": _export_variants(root, proj_dir, exp),
             }
 
+    registered = {e.get("version") for e in cfg.get("exports") or []}
     exp_dir = proj_dir / "exports"
     if exp_dir.is_dir():
         for p in sorted(exp_dir.glob("*.mp4"), key=lambda x: x.stat().st_mtime):
@@ -278,6 +285,8 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 continue
             st = p.stat()
             m_ver = re.search(r"(v\d+)", p.stem, re.IGNORECASE)
+            if m_ver and m_ver.group(1).lower() in registered:
+                continue  # 同号散片不能代替已登记的成片，即使原文件丢失
             by_rel[repo_rel] = {
                 "version": m_ver.group(1).lower() if m_ver else p.stem,
                 "path": p.relative_to(proj_dir).as_posix(),
@@ -290,8 +299,10 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 "render": None,
             }
 
+    # 登记顺序与批准门禁、终检一致。复制旧文件或新放入的散片不能抢占最新版。
+    versions = {e.get("path"): i for i, e in enumerate(cfg.get("exports") or [])}
     items = list(by_rel.values())
-    items.sort(key=lambda x: (x.get("mtime") or 0.0, str(x.get("version") or "")))
+    items.sort(key=lambda x: (versions.get(x["path"], -1), x.get("mtime") or 0.0, str(x.get("version") or "")))
     return items
 
 
@@ -344,11 +355,21 @@ def _collect_deliverables(root: Path, proj_dir: Path) -> list[dict[str, Any]]:
             for k, v in cats.items()
         } if isinstance(cats, dict) else {}
         mtime = sub.stat().st_mtime
-        # S15：下载面板单列「字幕文件」：打包时生成的 SRT（口播项目才有）；没有时带上打包记下的原因状态
-        srts = sorted(p for p in sub.rglob("*.srt") if p.is_file())
+        # 包名可带 -d2 后缀。只公开交付时为来源成片生成的字幕，用户自带的字幕仍留在包内。
+        source = man.get("sourceExport") if isinstance(man.get("sourceExport"), dict) else {}
+        stem = Path(source.get("path") or ver).stem
+        srt = sub / "01-video" / f"{stem}.srt"
+        srt_url = None
+        if man.get("subtitles") == "written" and srt.is_file():
+            files = cats.get("video") if isinstance(cats, dict) else None
+            entry = next((item for item in (files if isinstance(files, list) else []) if isinstance(item, dict)
+                          and item.get("path") == srt.relative_to(sub).as_posix()), None)
+            if not source or (entry and entry.get("sha256") == file_sha256(srt)):
+                srt_url = f"/files/{_rel_posix(root, srt)}"
         rows.append({
             "version": man.get("version") or ver,
-            "srtUrl": f"/files/{_rel_posix(root, srts[0])}" if srts else None,
+            "sourceExport": source or None,
+            "srtUrl": srt_url,
             "subtitles": man.get("subtitles"),
             "draft": bool(man.get("draft", False)),
             "approved": bool(man.get("approved", False)),
@@ -412,6 +433,9 @@ def _collect_checks(proj_dir: Path) -> list[dict[str, Any]]:
     return out
 
 
+from tools.board_images import collect as _board_images
+
+
 def list_projects(root: Path) -> list[dict[str, Any]]:
     proj_root = root / "projects"
     if not proj_root.is_dir():
@@ -428,11 +452,16 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
         open_fb = sum(1 for f in feedback if f.get("status", "open") in workbench_feedback.PENDING)
         fixed_fb = sum(1 for f in feedback if f.get("status") == "fixed")
         # S15：已交给 Agent、还没改好的意见（草稿不算），首页据此判断「轮到 Agent」
-        sent_fb = sum(1 for f in feedback if not f.get("draft")
-                      and f.get("status", "open") in (workbench_feedback.PENDING | {"in_progress"}))
+        submitted = [f for f in feedback if not f.get("draft") and f.get("author") != "agent"
+                     and f.get("status", "open") in (workbench_feedback.PENDING | {"in_progress"})]
+        sent_fb = len(submitted)
 
         thumb_url = previews[-1]["url"] if previews else None
         latest_exp = exports[-1] if exports else None
+        cover = _cover_info(root, d) or {}
+        duration = None
+        if latest_exp and cover.get("version") == latest_exp["version"]:
+            duration = _probe_duration(d / latest_exp["path"])
         has_html = (d / "output_video.html").is_file()
         has_comp = (d / "composition" / "index.html").is_file()
         has_sb = (d / "plan" / "storyboard.json").is_file()
@@ -455,13 +484,18 @@ def list_projects(root: Path) -> list[dict[str, Any]]:
             "inferred": bool(cfg.get("inferred")),
             "exportCount": len(exports),
             "latestExport": latest_exp,
+            "boardImages": _board_images(root, d),
             "previewUrl": thumb_url,
+            "durationSec": duration,
+            "coverUrl": cover.get("url") if latest_exp and cover.get("version") == latest_exp["version"] else None,
+            "draftFeedbackCount": sum(1 for f in feedback if f.get("draft")),
             "hasHtmlPlayer": has_html,
             "hasComposition": has_comp,
             "hasStoryboard": has_sb,
             "openFeedbackCount": open_fb,
             "fixedFeedbackCount": fixed_fb,
             "sentFeedbackCount": sent_fb,
+            "inProgressFeedbackCount": sum(f.get("status") == "in_progress" for f in submitted),
             # S15：首页「最近完成」写验收的是第几版（任务单只记得第一次交付的版本）
             "approvedVersion": (cfg.get("approval") or {}).get("version") if isinstance(cfg.get("approval"), dict) else None,
             "mtime": d.stat().st_mtime,
@@ -675,7 +709,12 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
         raise WorkbenchError("INVALID_PARAM", f"不支持的音频策略：{audio!r}", 400)
     direct = bool(payload.get("directMode") or False)
     style_ref = str(payload.get("styleRef") or "").strip() or None
-    tokens_rel = _resolve_style_tokens_rel(root, style_ref)
+    plate = style_plates.resolve(root, style_ref) if style_ref else None
+    if plate:
+        style_ref, folder = plate
+        tokens_rel = _rel_posix(root, folder / "tokens.json")
+    else:
+        tokens_rel = _resolve_style_tokens_rel(root, style_ref)
 
     proj_dir = safe_resolve(root, f"projects/{pid}")
     res = studio.init_project(
@@ -747,6 +786,10 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
                 }
             ],
         }
+        if (plate and engine == "hyperframes" and (width, height) == (1080, 1920) and not payload.get("alpha")
+                and (root / "scenes/SCN-style-plate/manifest.json").is_file()):
+            starter["scenes"][0].update(recipeRef="SCN-style-plate@0.1.0",
+                                        params=style_plates.params(script_text or title))
         (proj_dir / "plan" / "storyboard.json").write_text(
             json.dumps(starter, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -935,12 +978,31 @@ def _feedback_context(root: Path, project_id: str, proj_dir: Path, entry: dict[s
             x = y = -1.0
         if 0.0 <= x <= 1.0 and 0.0 <= y <= 1.0:
             extra["point"] = {"x": round(x, 4), "y": round(y, 4)}
+            box = point.get("box")
+            if isinstance(box, dict):
+                try:
+                    left, top, width, height = [float(box[k]) for k in ("left", "top", "width", "height")]
+                except (ValueError, TypeError, KeyError):
+                    raise WorkbenchError("INVALID_PARAM", "请重新框选画面。", 400)
+                if not (0 <= left < left + width <= 1.000001 and 0 <= top < top + height <= 1.000001):
+                    raise WorkbenchError("INVALID_PARAM", "框选范围超出画面。", 400)
+                extra["point"]["box"] = dict(left=left, top=top, width=width, height=height)
     try:
-        tl = project_timeline.build(root, project_id)
-        t = float(entry["timeSec"])
-        line = next((s for s in tl["sentences"] if s["startSec"] - 0.05 <= t < s["endSec"] + 0.25), None)
-        if line:
-            extra["line"] = line["text"]
+        version = entry.get("exportVersion")
+        tl = project_timeline.build(root, project_id, version)
+        snapshot = tl.get("snapshot")
+        if snapshot or (not tl.get("snapshotExpected") and (not version or tl["binding"]["state"] == "in-sync")):
+            t = float(entry["timeSec"])
+            line = next((s for s in (snapshot or tl)["sentences"] if s["startSec"] <= t < s["endSec"]), None)
+            if line:
+                extra["line"] = line["text"]
+            if snapshot:
+                extra["frame"] = round(t * snapshot["fps"])
+                shot = next((sh for sh in snapshot["shots"] if sh["startFrame"] <= extra["frame"] < sh["endFrameExclusive"]), None)
+                if shot and not entry.get("sceneId"):
+                    extra.update(sceneId=shot["sceneId"], shotId=shot["shotId"])
+            elif not entry.get("sceneId"):
+                extra["sceneId"], extra["shotId"] = _locate_shot(proj_dir, entry["frame"])
     except (project_timeline.TimelineError, OSError, KeyError, ValueError):
         pass
     ver = entry.get("exportVersion")
@@ -983,8 +1045,6 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
 
         scene_id = str(payload.get("sceneId") or "").strip() or None
         shot_id = str(payload.get("shotId") or "").strip() or None
-        if not scene_id:  # 「自动」：按分镜帧区间推断，给 Agent 更准的上下文
-            scene_id, shot_id = _locate_shot(proj_dir, frame)
 
         now = datetime.now().isoformat(timespec="seconds")
         entry = {
@@ -1002,6 +1062,18 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
             "exportVersion": str(payload.get("exportVersion") or "").strip() or None,
             "history": [{"at": now, "by": "user", "from": None, "to": "open"}],
         }
+        if payload.get("preserve") is True:
+            entry["preserve"] = True
+        if payload.get("range") == "range":
+            try:
+                end = float(payload.get("endSec"))
+            except (TypeError, ValueError):
+                end = -1
+            if not time_sec < end < float('inf'):
+                raise WorkbenchError("INVALID_PARAM", "请选择有效的结束时间。", 400)
+            entry.update(range="range", endSec=end)
+        elif payload.get("range") == "all":
+            entry["range"] = "all"
         if payload.get("draft") is True:  # S15：看片页先记下，点「交给 Agent 改」才提交；草稿不进修订指令
             entry["draft"] = True
         entry.update(_feedback_context(root, project_id, proj_dir, entry, payload.get("point")))
@@ -1009,6 +1081,26 @@ def add_feedback(root: Path, project_id: str, payload: dict[str, Any]) -> dict[s
         workbench_feedback.save(proj_dir, items)
         items = workbench_feedback.load(proj_dir)
     return {"item": entry, "items": items, "agentPrompt": build_agent_prompt(project_id, items)}
+
+
+def submit_drafts(root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """只交出用户看到的那批草稿。另一窗口修改、删除或提交过任一条，整批保留。"""
+    expected = payload.get("drafts") if isinstance(payload, dict) else None
+    if not isinstance(expected, list) or not expected or not all(isinstance(f, dict) for f in expected):
+        raise WorkbenchError("INVALID_PARAM", "请选择要提交的意见。", 400)
+    proj_dir = _feedback_proj_dir(root, project_id)
+    with workbench_feedback.project_lock(proj_dir):
+        items = workbench_feedback.load(proj_dir)
+        drafts = {it["id"]: it for it in items if it.get("draft") and it["status"] == "open"}
+        now = datetime.now().isoformat(timespec="seconds")
+        for snapshot in expected:
+            item = drafts.pop(str(snapshot.get("id")), None)
+            if item is None or item != snapshot:
+                raise WorkbenchError("DRAFT_CHANGED", "意见已在其他窗口变动，本次没有提交。请刷新后核对。", 409)
+            item.pop("draft")
+            item.update(submittedAt=now, updatedAt=now)
+        workbench_feedback.save(proj_dir, items)
+    return {"items": items}
 
 
 def update_feedback(root: Path, project_id: str, fb_id: str, patch: dict[str, Any]) -> dict[str, Any]:
@@ -1020,6 +1112,28 @@ def update_feedback(root: Path, project_id: str, fb_id: str, patch: dict[str, An
         items = workbench_feedback.load(proj_dir)
         try:
             found = workbench_feedback.find(items, fb_id)
+            if "expected" in patch and found != patch["expected"]:
+                raise WorkbenchError("FEEDBACK_CHANGED", "这条意见已在其他窗口变动。请刷新后核对。", 409)
+            if patch.get("discardDraft") is True:
+                if (set(patch) != {"discardDraft", "expected"} or not found.get("draft") or found["status"] != "open"):
+                    raise WorkbenchError("DRAFT_CHANGED", "草稿已变化，请刷新后核对。", 409)
+                items.remove(found)
+                workbench_feedback.save(proj_dir, items)
+                return {"items": items}
+            if patch.get("editDraft") is True:
+                if (not found.get("draft") or set(patch) != {"expected", "editDraft", "comment"}
+                        or found["status"] != "open"):
+                    raise WorkbenchError("DRAFT_CHANGED", "草稿已变化，请刷新后核对。", 409)
+                if not str(patch.get("comment") or "").strip():
+                    raise WorkbenchError("EMPTY_COMMENT", "请写下要改的内容。", 400)
+            if patch.get("takeBack") is True:
+                if (set(patch) != {"takeBack", "expected"} or found["status"] != "in_progress"
+                        or found.get("draft") or found.get("author") == "agent"):
+                    raise WorkbenchError("FEEDBACK_CHANGED", "只能收回正在处理的本人意见，请刷新后核对。", 409)
+                from tools.revision_inbox import _base
+                found["releasedFromVersion"] = _base(found)
+                workbench_feedback.transition(found, "open", by="user", note="已收回，等待重新接手。")
+                found.pop("revisionId", None)
             if found["status"] == "in_progress" and any(k in patch for k in ("status", "comment", "severity")):
                 raise workbench_feedback.FeedbackError("FEEDBACK_LOCKED", f"{fb_id} 正在修订中，任务结束后再操作", 409)
             if "status" in patch and patch["status"]:
@@ -1084,6 +1198,16 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[s
         pt = it.get("point")
         if isinstance(pt, dict) and "x" in pt and "y" in pt:
             ctx_bits.append(f"用户点在画面横 {round(float(pt['x']) * 100)}%、纵 {round(float(pt['y']) * 100)}% 处")
+        if it.get("range") == "range" and it.get("endSec") is not None:
+            ctx_bits.append(f"区间结束于 {it['endSec']} 秒")
+        elif it.get("range") == "all":
+            ctx_bits.append("适用于全片")
+        if it.get("preserve"):
+            ctx_bits.append("请保留所选内容，交付前对照原版")
+        if isinstance(pt, dict) and isinstance(pt.get("box"), dict):
+            rect = pt["box"]
+            if all(k in rect for k in ("left", "top", "width", "height")):
+                ctx_bits.append("框选区域（左、上、宽、高）" + "、".join(f"{rect[k]:.1%}" for k in ("left", "top", "width", "height")))
         if it.get("screenshot"):
             ctx_bits.append(f"截图 `{proj}/{it['screenshot']}`")
         if ctx_bits:
@@ -1108,7 +1232,8 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[s
 
 def style_showcases(root: Path) -> dict[str, Any]:
     """S14-T3.2：每个风格 ID 一部代表成片与三个值得看的时刻（同 ID 的各版本合成一张卡时用）。"""
-    ids = sorted({p.parts[-4] for p in root.glob("styles/*/*/*/tokens.json")})
+    ids = sorted({p.parts[-4] for p in root.glob("styles/*/*/*/tokens.json")
+                  if not (p.parent / "plate.json").is_file()})
     out: dict[str, Any] = {}
     for sid in ids:
         try:
@@ -1138,7 +1263,9 @@ def list_styles(root: Path) -> list[dict[str, Any]]:
         rules = tok.get("rules") or {}
         locked = tok.get("status") == "approved" or bool(rules.get("locked"))
         ref = f"{tok.get('id')}@{tok.get('version')}"
+        plate = style_plates.metadata(style_dir)
         out.append({
+            **({"plate": plate} if plate else {}),
             "ref": ref,
             "id": tok.get("id"),
             "version": tok.get("version"),
@@ -1147,7 +1274,7 @@ def list_styles(root: Path) -> list[dict[str, Any]]:
             "candidate": "candidates" in tp.parts,
             "path": _rel_posix(root, style_dir),
             "note": tok.get("note") or "",
-            "displayName": style_display_name(design_md),
+            "displayName": "暗房审片台（票据）" if plate and plate["index"] == 30 else style_display_name(design_md),
             "canvas": tok.get("canvas") or {},
             "palette": (tok.get("color") or {}).get("palette") or {},
             "typography": tok.get("typography") or {},
@@ -1345,6 +1472,79 @@ def list_media(root: Path, *, query: str = "", media_type: str = "", license_fil
     return {"count": len(out), "assets": out, "expandedTerms": terms}
 
 
+def preferences_api(root: Path, body=None, *, write=False) -> dict:
+    try:
+        return taste.change(root, body) if write else taste.load(root)
+    except FileExistsError as exc:
+        raise WorkbenchError("PREFERENCES_CHANGED", str(exc), 409) from exc
+    except (ValueError, OSError, KeyError, RuntimeError) as exc:
+        raise WorkbenchError("INVALID_PREFERENCE", str(exc), 400) from exc
+
+
+def choose_art_api(root: Path, project_id: str, body):
+    from tools import art_direction
+    project = safe_resolve(root, "projects/" + validate_ident(project_id, "projectId"))
+    try:
+        with workbench_feedback.project_lock(project):
+            current = animatic_api(root, project_id)
+            art_direction.save(project, current, body)
+            return animatic_api(root, project_id)
+    except FileExistsError as exc:
+        raise WorkbenchError("ART_CHANGED", str(exc), 409) from exc
+    except PermissionError as exc:
+        raise WorkbenchError("PROJECT_READONLY", str(exc), 403) from exc
+    except (ValueError, OSError) as exc:
+        raise WorkbenchError("INVALID_ART", str(exc), 400) from exc
+
+
+def visual_review_api(root: Path, project_id: str, version: str):
+    from tools import visual_review
+    project = safe_resolve(root, "projects/" + validate_ident(project_id, "projectId"))
+    try:
+        return visual_review.inspect(project, version)
+    except (ValueError, OSError, RuntimeError, KeyError, ArithmeticError, TypeError, subprocess.TimeoutExpired) as exc:
+        raise WorkbenchError("VISUAL_REVIEW_FAILED", str(exc), 400) from exc
+
+
+def animatic_api(root: Path, project_id: str) -> dict:
+    project = safe_resolve(root, "projects/" + validate_ident(project_id, "projectId"))
+    try:
+        return animatic.plan(project)
+    except (ValueError, OSError, RuntimeError, KeyError, ArithmeticError, TypeError) as exc:
+        raise WorkbenchError("INVALID_ANIMATIC", str(exc), 400) from exc
+
+
+def evidence_api(root: Path, project_id: str, body: Any = None, *, write: bool = False) -> dict:
+    from tools import evidence
+    project = safe_resolve(root, "projects/" + validate_ident(project_id, "projectId"))
+    if not project.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", "找不到项目", 404)
+    try:
+        if not write:
+            return evidence.inspect(project)
+        if not isinstance(body, dict):
+            raise ValueError("需要逐句来源记录")
+        with workbench_feedback.project_lock(project):
+            return evidence.update(project, body)
+    except FileExistsError as exc:
+        raise WorkbenchError("EVIDENCE_CHANGED", str(exc), 409) from exc
+    except PermissionError as exc:
+        raise WorkbenchError("PROJECT_READONLY", str(exc), 409) from exc
+    except (ValueError, OSError) as exc:
+        raise WorkbenchError("INVALID_EVIDENCE", str(exc), 400) from exc
+
+
+def voice_book_api(root: Path, project_id: str) -> dict:
+    project = safe_resolve(root, "projects/" + validate_ident(project_id, "projectId"))
+    if not project.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", "找不到项目", 404)
+    current = resolve_project_audio(root, project, project_meta.load_cfg(project))
+    try:
+        return voice_book.describe(project, safe_resolve(root, current["path"]) if current else None)
+    except (ValueError, OSError) as exc:
+        raise WorkbenchError("VOICE_READ_FAILED", "无法读取配音历史，请检查录音目录", 409) from exc
+
+
 def upload_project_audio(
     root: Path,
     project_id: str,
@@ -1366,19 +1566,53 @@ def upload_project_audio(
     if ext not in ALLOWED_AUDIO_EXTS:
         raise WorkbenchError("UNSUPPORTED_AUDIO_EXT", f"不支持的音频格式：{ext or '(无后缀)'}", 400)
 
-    inputs_dir = proj_dir / "inputs"
+    if (proj_dir / "project.json").exists():
+        _ensure_writable(proj_dir)
+    inputs_dir = safe_resolve(proj_dir, "inputs")
     inputs_dir.mkdir(parents=True, exist_ok=True)
     dst = inputs_dir / f"voice{ext}"
-    dst.write_bytes(data)
-
-    try:
-        meta = media_ingest.probe_media_meta(dst)
-    except Exception as exc:
-        dst.unlink(missing_ok=True)
-        raise WorkbenchError("INVALID_AUDIO", f"音频流探测失败：{exc}", 400)
-    if meta.get("mediaType") != "audio":
-        dst.unlink(missing_ok=True)
-        raise WorkbenchError("INVALID_AUDIO", "上传文件不包含有效音频流", 400)
+    with tempfile.TemporaryDirectory(dir=inputs_dir, prefix=".audio-") as stage:
+        incoming = Path(stage) / dst.name
+        incoming.write_bytes(data)
+        try:
+            meta = media_ingest.probe_media_meta(incoming)
+            if meta.get("mediaType") != "audio" or not meta.get("durationSec"):
+                raise ValueError("缺少有效音轨")
+            subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-i", str(incoming),
+                            "-map", "0:a:0", "-f", "null", "-"], check=True, timeout=120, capture_output=True)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            raise WorkbenchError("INVALID_AUDIO", "录音无法完整解码，已保留原配音", 400) from exc
+        with workbench_feedback.project_lock(proj_dir):
+            if (proj_dir / "project.json").exists():
+                _ensure_writable(proj_dir)
+            if project_meta.load_cfg(proj_dir).get("status") == "approved":
+                raise WorkbenchError("PROJECT_APPROVED", "已验收，请复制项目后再换配音", 409)
+            if task_progress.running_jobs(root, pid):
+                raise WorkbenchError("PROJECT_BUSY", "项目有任务正在执行，请完成后再换配音", 409)
+            previous = [p for p in voice_prepare.classify(proj_dir)[0] if p.stem == "voice"]
+            if dst.is_symlink() or any(p.is_symlink() for p in previous):
+                raise WorkbenchError("INVALID_AUDIO", "配音路径不能是符号链接", 409)
+            alignment = _read_json_safe(safe_resolve(proj_dir, "plan/audio-timestamps.json"))
+            try:
+                for old in previous:
+                    voice_book.archive(proj_dir, old, alignment if isinstance(alignment, dict) else None)
+                if previous:
+                    norm = voice_prepare.fresh_norm(proj_dir, previous[0])
+                    if norm:
+                        voice_book.archive(proj_dir, norm, alignment if isinstance(alignment, dict) else None)
+            except (OSError, ValueError) as exc:
+                raise WorkbenchError("ARCHIVE_FAILED", "旧录音备份失败，未替换配音", 409) from exc
+            # 跨格式导入时移走旧的标准文件名，避免音轨选择器继续使用它。
+            moved = []
+            try:
+                for old in previous:
+                    if old != dst:
+                        moved.append((old.rename(Path(stage) / old.name), old))
+                incoming.replace(dst)
+            except OSError:
+                for backup, original in moved:
+                    backup.replace(original)
+                raise
 
     rel = _rel_posix(root, dst)
     return {
@@ -1854,6 +2088,8 @@ def export_static_review_page(root: Path, project_id: str) -> Path:
 
     fb_html = ""
     for fb in detail["feedback"]:
+        if fb.get("draft"):
+            continue
         fb_html += (
             f"<li><strong>[{html_lib.escape(fb['id'])}]</strong> "
             f"{fb.get('timeSec', 0):.2f}s (F{fb.get('frame', 0)}) · "
@@ -1998,7 +2234,13 @@ class JobManager:
         return done(f"已在隔离遥测关闭状态下启动 HyperFrames Studio：{studio_url}（PID {proc.pid}）", studio_url)
 
     def list_jobs(self) -> list[dict[str, Any]]:
-        return self.store.list(30)
+        from tools import task_progress
+
+        jobs = self.store.list(30)
+        for job in jobs:
+            if job.get("status") == "running" and job.get("projectId"):
+                job["frames"] = task_progress.job_view(self.root, job["projectId"], job)["frames"]
+        return jobs
 
     def get_job(self, job_id: str) -> dict[str, Any]:
         j = self.store.get(job_id)
@@ -2027,6 +2269,65 @@ class JobManager:
         proj_dir = safe_resolve(self.root, f"projects/{pid}")
         if not proj_dir.is_dir():
             raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+
+        if action in ("export_animatic", "reframe", "repair_preview", "director_trials"):
+            _ensure_writable(proj_dir)
+            aspect = str(params.get("aspect", "original"))
+            if action == "director_trials":
+                revision=params.get("revision")
+                if not isinstance(revision,str) or not re.fullmatch(r"sha256:[0-9a-f]{64}",revision):
+                    raise WorkbenchError("INVALID_REVISION","请核对分镜版本",400)
+                return [py,str(self.root/"tools/animatic.py"),"--project",str(proj_dir),
+                        "--director-trials","--revision",revision]
+            if action == "repair_preview":
+                route = params.get("route")
+                revision = params.get("revision")
+                if not isinstance(route,str) or route not in animatic.art_direction.RENDER_ROUTES or not isinstance(revision,str) or not re.fullmatch(r"sha256:[0-9a-f]{64}",revision):
+                    raise WorkbenchError("INVALID_TRIAL", "请核对美术方向与预演版本", 400)
+                cmd = [py, str(self.root/"tools/animatic.py"), "--project", str(proj_dir),
+                       "--repair", route, "--revision", revision]
+                if "frame" in params:
+                    if type(params["frame"]) is not int or params["frame"] < 1:
+                        raise WorkbenchError("INVALID_CUT", "请选择有效的镜头分界", 400)
+                    cmd += ["--cut",str(params["frame"])]
+                return cmd
+            if aspect not in animatic.FORMATS and not (aspect == "original" and action == "export_animatic"):
+                raise WorkbenchError("INVALID_ASPECT", "请选择有效画幅", 400)
+            cmd = [py, str(self.root / "tools/animatic.py"), "--project", str(proj_dir), "--aspect", aspect]
+            if action == "reframe":
+                version = str(params.get("version", ""))
+                if not re.fullmatch(r"v[0-9]{3,}", version):
+                    raise WorkbenchError("INVALID_VERSION", "请选择已登记的成片版本", 400)
+                cmd += ["--version", version]
+            elif "revision" in params:
+                revision = str(params["revision"])
+                if not re.fullmatch(r"sha256:[0-9a-f]{64}", revision):
+                    raise WorkbenchError("INVALID_REVISION", "预演记录无效，请刷新", 400)
+                cmd += ["--revision", revision]
+            if action == "export_animatic":
+                quality=params.get("quality","preview")
+                if quality not in ("preview","hd") or params.get("route") not in (None,"cinema"):
+                    raise WorkbenchError("INVALID_PREVIEW", "预演画质或方向无效", 400)
+                if quality=="hd":
+                    cmd += ["--quality","hd"]
+                if params.get("route")=="cinema":
+                    cmd.append("--cinema")
+                if "studio" in params:
+                    config = params["studio"]
+                    if not isinstance(config,dict) or not params.get("revision") or params.get("route")!="cinema":
+                        raise WorkbenchError("INVALID_PREVIEW", "试拍设置需要三维方向和当前预演版本", 400)
+                    encoded = json.dumps(config,ensure_ascii=True,separators=(",",":"))
+                    if len(encoded)>64000:
+                        raise WorkbenchError("INVALID_PREVIEW", "试拍设置过长", 400)
+                    try:
+                        plan = animatic.plan(proj_dir)
+                        animatic.cinema.settings(config,plan["shots"])
+                    except (ValueError,OSError) as exc:
+                        raise WorkbenchError("INVALID_PREVIEW", str(exc), 400) from exc
+                    if plan["revision"]!=params["revision"]:
+                        raise WorkbenchError("INVALID_REVISION","预演内容已变更，请重新打开再试拍",409)
+                    cmd += ["--studio",encoded]
+            return cmd
 
         if action == "toolbox_run":
             return _toolbox_cli(self.root, proj_dir, params)
@@ -2489,7 +2790,20 @@ window.__ready = true;
                 job = self.store.add(job)
         else:
             job = self.store.add(job)
-        self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec)
+        if action in ("export_animatic", "reframe", "repair_preview", "director_trials", "edit_render", "edit_preview", "edit_separate"):
+            output = {}
+
+            def collect(line):
+                if line.startswith("AVS_OUTPUT "):
+                    data = json.loads(line[len("AVS_OUTPUT "):])
+                    output.update(artifactUrl=data["url"], metrics=data)
+                    return None
+                return line
+
+            self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec, on_line=collect,
+                             on_exit=lambda code, cancelled: output if code == 0 and not cancelled else {})
+        else:
+            self.store.spawn(job_id, cmd, cwd=self.root, timeout_sec=timeout_sec)
         return job
 
     def shutdown(self, *, reason: str = "工作台关闭") -> None:
@@ -2640,6 +2954,15 @@ def get_project_timeline(root: Path, project_id: str, version: str | None = None
         return project_timeline.build(root, pid, version)
     except project_timeline.TimelineError as exc:
         raise WorkbenchError(exc.code, exc.message, exc.status) from exc
+
+
+def review_map_api(root: Path, project_id: str) -> dict[str, Any]:
+    from tools import review_map
+
+    timeline = get_project_timeline(root, project_id)
+    proj = safe_resolve(root, f"projects/{project_id}")
+    cfg = project_meta.load_cfg(proj)
+    return review_map.build(proj, cfg, timeline, qc_explain.explain(proj), resolve_project_audio(root, proj, cfg))
 
 
 def version_diff_api(root: Path, project_id: str, va: str | None, vb: str | None) -> dict[str, Any]:
@@ -2881,7 +3204,10 @@ def _task_view(root: Path, task: dict[str, Any]) -> dict[str, Any]:
         detail = get_project_detail(root, pid)
         exports = detail.get("exports") or []
         latest = exports[-1] if exports else None
-        view["previewUrl"] = (detail.get("cover") or {}).get("url")
+        cover = detail.get("cover") or {}
+        view["previewUrl"] = cover.get("url") if latest and cover.get("version") == latest["version"] else None
+        view["reviewCount"] = sum(1 for it in (detail.get("qc") or {}).get("items", [])
+                                  if it["state"] == "needs-review" and not it.get("acked"))
         if latest:
             view["latestVersion"] = latest.get("version")
             dur = _probe_duration(proj_dir / latest["path"]) if latest.get("path") else None
@@ -2889,8 +3215,8 @@ def _task_view(root: Path, task: dict[str, Any]) -> dict[str, Any]:
         pl = get_project_pipeline(root, pid)
         cur = next((s for s in pl.get("steps") or [] if s.get("state") != "done"), None)
         view["step"] = {"label": cur.get("label"), "detail": cur.get("detail")} if cur else {"label": "已导出", "detail": pl.get("nextLabel")}
-        audio = next((s for s in pl.get("steps") or [] if s.get("key") == "audio"), None)
-        view["placeholderVoice"] = bool(audio and "占位" in str(audio.get("detail") or ""))
+        source = (detail.get("audioInput") or {}).get("source")
+        view["placeholderVoice"] = source == "tts-preview" if source else task.get("voice") == "placeholder"
     except WorkbenchError:
         return task
     return {**task, "projectView": view}

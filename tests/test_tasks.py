@@ -85,7 +85,9 @@ def test_ops_claim_deliver_and_approve_accepts(root: Path):
     assert e.value.code == "HUMAN_ONLY"
 
     # 模拟渲染导出完成：登记一个导出版本并进入 awaiting_review
-    cfg["exports"] = [{"version": "v001", "path": "exports/v001.mp4"}]
+    from tests.w3b_fixture import make_review_project
+    proj = make_review_project(root, pid)
+    cfg["exports"] = json.loads((proj / "project.json").read_text())["exports"]
     cfg["status"] = "awaiting_review"
     (root / "projects" / pid / "project.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
     d = reg.call("task.deliver", {"taskId": t["id"], "version": "v001", "note": "首版，缺真实数据"}, ctx)["result"]

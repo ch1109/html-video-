@@ -22,6 +22,7 @@ if __package__ in (None, ""):
 from tools import _cache, _hf, _remotion, assemble as assemble_tool, check_output, deliver as deliver_tool, emit_timing, first_cut, hf_check, make_contact_sheet, promote  # noqa: E402
 from tools import alpha as alpha_tool, project_state as ps, render as render_tool, vendor_libs  # noqa: E402
 from tools.engines import registry as engine_registry  # noqa: E402
+from tools import style_plates  # noqa: E402
 from tools._budget import load_ledger  # noqa: E402
 from tools._contract import Check, Result  # noqa: E402
 
@@ -168,6 +169,13 @@ def init_project(
     }
     if direct:
         cfg["reviewNotice"] = "直出模式：全部强制门禁保留，待人工验收"
+    workspace = p.resolve().parent.parent
+    plate = style_plates.resolve(workspace, style_ref) if style_ref else None
+    if plate:
+        style_ref, folder = plate
+        tokens_rel = tokens_rel or (folder / "tokens.json").relative_to(workspace).as_posix()
+        style_plates.attach(p, folder, title)
+        res.artifacts.extend(["style/plate.js", "style/preview.html", "style/design.md"])
     if style_ref:
         cfg["styleRef"] = style_ref
     if tokens_rel:
@@ -476,10 +484,21 @@ def render_project(project: str | Path, *, changes: str | None = None, quality: 
     if rres.status in ("blocked", "fail") or any(i["severity"] == "blocking" for i in rres.issues):
         return rres
 
+    return finish_render(p, rres)
+
+
+def finish_render(p: Path, rres: Result, *, edit_board=None, frames=None) -> Result:
     proj = _read_proj(p)
     latest = proj["exports"][-1]
     video = p / latest["path"]
-    expect = check_output.expect_from_project(p)
+    expect = check_output.expect_from_project(p) if frames is None else {**proj["delivery"], "frames": frames, "audio": proj["delivery"].get("audio", "required")}
+    if edit_board:
+        from tools import edit
+        bg = edit.get(p)["background"]
+        if bg == "transparent":
+            bg = expect.get("previewBackground") or "#808080"
+        r, g, b = (int(bg[i:i+2], 16) for i in (1, 3, 5))
+        expect["bgLuma"] = round(0.299*r + 0.587*g + 0.114*b)
     co_res = check_output.inspect(video, expect)
     if latest.get("alphaMaster"):  # S12-R2.3：母版终检 + 三底联系表
         for c in alpha_tool.inspect_master(p / latest["alphaMaster"]["path"], video, expect,
@@ -493,7 +512,7 @@ def render_project(project: str | Path, *, changes: str | None = None, quality: 
     rres.artifacts.append("checks/output.json")
     _cache.record_step(p, "output_check", latest["sha256"], [out_json])
 
-    sb_path = p / "plan" / "storyboard.json"
+    sb_path = edit_board or p / "plan" / "storyboard.json"
     if sb_path.is_file():
         cs_res = make_contact_sheet.make(video, sb_path, p / "previews/contact-sheet.png")
         rres.issues.extend(cs_res.issues)
