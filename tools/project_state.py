@@ -51,7 +51,16 @@ def stale_checks(p: Path, proj: dict) -> list[str]:
     latest = (proj.get("exports") or [{}])[-1]
     if (latest.get("render") or {}).get("engine") == "remotion-edit":
         from tools.edit_render import matches
-        out = [] if matches(p, latest.get("compositionFingerprint")) else ["STALE_CHECK:剪辑工程或素材已变化，请重新导出"]
+        from tools import export_manifest
+        out = []
+        try:
+            if "contentFingerprint" in latest:
+                export_manifest.load(p, latest)
+            if not matches(p, latest.get("compositionFingerprint")):
+                out.append("STALE_CHECK:" + ("剪辑工程或素材已变化，请重新导出" if "contentFingerprint" in latest
+                                             else "旧版未保存独立环境记录，无法核对工程，请在副本重新导出"))
+        except (ValueError, OSError, KeyError, TypeError):
+            out.append("STALE_CHECK:版本清单或审片快照不一致，请重新导出")
     else:
         out = [x for x in engine_registry.for_project(proj).gate_checked(p, proj) if x.startswith("STALE_CHECK:")]
     co = _json(p / "checks/output.json")
@@ -111,7 +120,14 @@ def _gate(p: Path, state: str, proj: dict) -> list[str]:
         stale = output_check_stale(proj, co)
         return [stale] if stale else []
     if state == "approved":
-        return [] if (proj.get("approval") or {}).get("approvedBy") else ["GATE_NOT_PASSED:无用户批准记录"]
+        from tools.export_manifest import verified_review
+        approval = proj.get("approval") or {}
+        latest = (proj.get("exports") or [{}])[-1]
+        if not approval.get("approvedBy"):
+            return ["GATE_NOT_PASSED:无用户批准记录"]
+        if latest.get("reviewRequired") and not verified_review(p, latest, approval.get("reviewEvidence")):
+            return ["GATE_NOT_PASSED:无本版复核记录"]
+        return []
     raise ValueError(state)
 
 
@@ -154,7 +170,8 @@ def advance(project: str | Path, target: str, note: str | None = None) -> Result
     proj.setdefault("statusHistory", []).append(
         {"status": target, "at": datetime.now().isoformat(timespec="seconds"), "runId": res.runId,
          **({"note": note} if note else {})})
-    (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from tools._atomic import write_json
+    write_json(p / "project.json", proj)
     res.artifacts.append(str(p / "project.json"))
     return res
 

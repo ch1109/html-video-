@@ -1,0 +1,226 @@
+import { execFileSync, spawn } from "node:child_process";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import assert from "node:assert/strict";
+import puppeteer from "puppeteer-core";
+import { findChromeExecutable } from "../tools/export_html_video.mjs";
+const root = await fs.mkdtemp(path.join(os.tmpdir(), "avs-edit-"));
+const source = process.env.AVS_EDITOR_FIXTURES || "../剪辑台验证";
+const cases = JSON.parse(await fs.readFile("tests/fixtures/editor/cases.json"));
+const py = ".venv/bin/python";
+let server,
+  browser,
+  page,
+  errors = [],
+  log = "";
+const read = async (f) => JSON.parse(await fs.readFile(path.join(root, f)));
+const button = async (text) => {
+  const b = await page.waitForFunction(
+    (s) =>
+      Array.from(document.querySelectorAll("button")).find(
+        (x) => x.innerText.trim() === s,
+      ),
+    {},
+    text,
+  );
+  await b.click();
+};
+const input = ".inspector .field textarea";
+const fill = async (text) => {
+  await page.waitForSelector(input);
+  await page.$eval(input, (x) => x.select());
+  await page.keyboard.type(text);
+};
+const open = async (id) => {
+  console.log("open", id);
+  await page.goto(`${url}/assets/editor/index.html?project=${id}`, {
+    waitUntil: "domcontentloaded",
+  });
+  await page.waitForSelector(".clip");
+};
+let url;
+try {
+  for (const dir of ["media", "projects"])
+    await fs.cp(path.join(source, dir), path.join(root, dir), {
+      recursive: true,
+    });
+  server = spawn(py, [
+    "-u",
+    "tools/workbench.py",
+    "--port",
+    "0",
+    "--root",
+    root,
+  ]);
+  server.stderr.on("data", (b) => (log = (log + b).slice(-1600)));
+  url = await new Promise((ok, fail) => {
+    const timer = setTimeout(() => fail(Error("server timeout")), 10000);
+    server.stdout.on("data", (b) => {
+      const m = b.toString().match(/http:\/\/127\.0\.0\.1:\d+/);
+      if (m) {
+        clearTimeout(timer);
+        ok(m[0]);
+      }
+    });
+  });
+  console.log("launch", url);
+  browser = await puppeteer.launch({
+    executablePath: findChromeExecutable(),
+    headless: true,
+    args: ["--mute-audio", "--disable-background-networking"],
+  });
+
+  page = await browser.newPage();
+  await page.evaluateOnNewDocument(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          window.copied = text;
+        },
+      },
+    }),
+  );
+  page.setDefaultTimeout(7000);
+  page.on("dialog", async (d) => {
+    console.log(d.message());
+    await d.dismiss();
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  const api = (pid, action, body) =>
+    JSON.parse(
+      execFileSync(
+        py,
+        [
+          "-c",
+          `from tools import edit
+from pathlib import Path
+import sys,json
+try: print(json.dumps(edit.dispatch(Path(sys.argv[1]),sys.argv[2],sys.argv[3],json.loads(sys.argv[4]))))
+except edit.Error as e:print(json.dumps({'code':e.code}))`,
+          root,
+          pid,
+          action,
+          JSON.stringify(body),
+        ],
+        { encoding: "utf8" },
+      ),
+    );
+  for (const [width, height] of [
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    await page.setViewport({ width, height });
+    await open(cases.template);
+    const p = cases.portrait;
+    await page.evaluate(
+      (id) =>
+        localStorage.setItem(
+          `avs:${id}:workspace`,
+          JSON.stringify({ frame: 361 }),
+        ),
+      p,
+    );
+    await open(p);
+    const t = api(p, "get", {}).timeline,
+      locked = t.clips.find((c) => c.locked);
+    assert.equal(
+      api(p, "apply", {
+        revision: t.revision,
+        operations: [{ op: "delete", id: locked.id }],
+      }).code,
+      "EDIT_LOCKED",
+    );
+    console.log("range");
+    await page.keyboard.press("i");
+    for (let n = 0; n < 56; n++) await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("o");
+    await button("AI 编辑");
+    await page.waitForSelector(".interval");
+    assert.match(
+      await page.$eval(".interval", (x) => x.innerText),
+      /361.*417.*57/,
+    );
+    await page.type("textarea[placeholder*=区间]", "调整");
+    await button("复制修改指令");
+    console.log("copy");
+    await page.waitForFunction(() => window.copied?.includes("[361, 418)"));
+    assert.deepEqual(api(p, "get", {}).aiScope.scope, { start: 361, end: 418 });
+    await button("解除 AI 范围限制");
+    await page.waitForFunction(() =>
+      document.body.innerText.includes("已解除"),
+    );
+    const id = cases.landscape;
+    await open(id);
+    await page.click('[data-id="caption"]');
+    await fill(`save${width}`);
+    await new Promise((r) => setTimeout(r, 1000));
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector(input);
+    assert.equal(await page.$eval(input, (x) => x.value), `save${width}`);
+    const before = api(id, "get", {}).timeline;
+    const src = path.join(root, before.clips.find((c) => c.id === "desk").src);
+    await fs.rename(src, src + ".hold");
+    await page.evaluate(() => document.activeElement.blur());
+    await page.waitForFunction(
+      () =>
+        document.body.innerText.includes("素材丢失") ||
+        document.body.innerText.includes("缺少素材"),
+    );
+    await button("导出");
+    await page.waitForFunction(() =>
+      document.body.innerText.includes("桌面日光」缺少素材"),
+    );
+    await fs.rename(src + ".hold", src);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector('[data-id="caption"]');
+    await page.click('[data-id="caption"]');
+    await fill("manual");
+    assert.ok(
+      api(id, "apply", {
+        revision: before.revision,
+        operations: [{ op: "update", id: "caption", patch: { text: "other" } }],
+      }).timeline,
+    );
+    await page.waitForSelector(".recover");
+    assert.match(await page.$eval(".recover", (x) => x.innerText), /other/);
+    assert.equal(
+      await page.$eval(".recover textarea", (x) => x.value),
+      "manual",
+    );
+    await button("采用工程内容");
+    let requests = [];
+    const capture = (r) => {
+      if (r.url().endsWith("/edit/render"))
+        requests.push(JSON.parse(r.postData()));
+    };
+    page.on("request", capture);
+    await fill(`export${width}`);
+    await button("导出");
+    await page.waitForFunction(
+      () => document.body.innerText.includes("进入审片"),
+      { timeout: 110000 },
+    );
+    page.off("request", capture);
+    const cfg = await read(`projects/${id}/project.json`),
+      exp = cfg.exports.at(-1);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].revision, before.revision + 2);
+    assert.equal(exp.render.editRevision, requests[0].revision);
+    assert.ok(exp.manifestSha256);
+    assert.equal(cfg.status, "awaiting_review");
+    console.log(width, exp.version, "ok");
+  }
+  assert.deepEqual(errors, []);
+} catch (e) {
+  console.error(
+    errors,
+    log,
+    await page?.evaluate(() => document.body.innerText.slice(-650)),
+  );
+  throw e;
+} finally {
+  await browser?.close();
+  server?.kill();
+  await fs.rm(root, { recursive: true, force: true });
+}

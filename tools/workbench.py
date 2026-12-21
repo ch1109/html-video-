@@ -503,6 +503,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 approved_by=str(body.get("approvedBy") or "user"),
                 note=str(body.get("note") or ""),
                 version=str(body.get("version") or "") or None,
+                human_review=body.get("humanReview") is True,
                 acknowledged=[str(x) for x in body.get("acknowledged") or [] if isinstance(x, (str, int))],
             ))
             return

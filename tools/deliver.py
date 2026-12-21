@@ -59,8 +59,14 @@ def _collect_license_index(root: Path, proj_dir: Path) -> dict[str, dict[str, An
     index: dict[str, dict[str, Any]] = {}
 
     def _register(key: str, meta: dict[str, Any]) -> None:
-        if key:
-            index[str(key)] = meta
+        if not key:
+            return
+        previous = index.get(key)
+        if previous and any(previous.get(k) != meta.get(k) for k in ("license", "commercialApproval")):
+            # Never let a later catalog silently relax a conflicting restriction.
+            index[key] = {"license": "unverified", "notes": "授权登记冲突"}
+            return
+        index[key] = meta
 
     for cat_path in (root / "media" / "catalog.json", proj_dir / "media" / "catalog.json"):
         cat = _read_json_safe(cat_path)
@@ -84,6 +90,7 @@ def _collect_license_index(root: Path, proj_dir: Path) -> dict[str, dict[str, An
                 _register(str(item.get("id") or item.get("assetId") or ""), item)
                 if item.get("path"):
                     _register(str(item["path"]), item)
+                    _register(f"projects/{proj_dir.name}/" + str(item["path"]), item)
 
     for folder in (
         root / "media" / "footage",
@@ -118,8 +125,11 @@ def _scan_storyboard_assets(
         ref_str = str(ref_val or "").strip()
         if not ref_str and not inline_license:
             return
-        meta = license_index.get(ref_str) or license_index.get(Path(ref_str).name) or {}
-        lic = str(inline_license or meta.get("license") or "").strip().lower()
+        meta = license_index.get(ref_str) or {}
+        lic = str(meta.get("license") or "").strip().lower()
+        inline = (inline_license or "").strip().lower()
+        if inline in BLOCKED_LICENSES or (inline and inline != "commercial-ok" and lic == "commercial-ok"):
+            lic = inline
         key = (where, ref_str or inline_license or "")
         if key in seen:
             return
@@ -133,6 +143,11 @@ def _scan_storyboard_assets(
             "source": meta.get("source") or meta.get("provider") or "",
             "notes": meta.get("notes") or "",
         }
+        if lic == "restricted":
+            permit = meta.get("commercialApproval") or {}
+            entry["confirmed"] = bool(isinstance(permit, dict) and permit.get("approvedBy") and
+                permit.get("projectId") == proj_cfg.get("projectId") and proj_cfg.get("purpose") and
+                permit.get("purpose") == proj_cfg["purpose"])
         inventory.append(entry)
 
         if lic in BLOCKED_LICENSES:
@@ -390,19 +405,38 @@ def build_delivery_bundle(
 
     storyboard = _read_json_safe(proj_dir / "plan" / "storyboard.json")
     edited = None
+    evidence = None
+    from tools import export_manifest
     if ((src_exp or {}).get("render") or {}).get("engine") == "remotion-edit":
         from tools import edit, edit_render
         try:
-            edited = edit.historical(proj_dir, edit.get(proj_dir), src_exp["render"]["editRevision"])
-            if edit_render.fingerprint(proj_dir, edited) != src_exp["compositionFingerprint"]:
-                raise ValueError("剪辑素材或合成代码已变化")
-        except (OSError, ValueError, KeyError, edit.Error) as exc:
+            if "contentFingerprint" in src_exp:
+                evidence = export_manifest.load(proj_dir, src_exp)
+                edited = evidence["timeline"]
+                board = evidence["storyboard"]
+                if edit_render.fingerprint(proj_dir, edited) != src_exp["contentFingerprint"]:
+                    raise ValueError("剪辑素材已变化")
+            else:
+                edited = edit.historical(proj_dir, edit.get(proj_dir), src_exp["render"]["editRevision"])
+                if edit_render.fingerprint(proj_dir, edited, legacy=True) != src_exp["compositionFingerprint"]:
+                    raise ValueError("旧版缺少独立环境记录，无法核对工程，请在副本重新导出")
+                board, _ = edit_render.review(edited)
+            from tools.project_timeline import read_snapshot
+            timing = read_snapshot(proj_dir, src_exp)
+            if not timing:
+                raise ValueError("缺少对应版本的审片时间线")
+        except (OSError, ValueError, KeyError, TypeError, edit.Error) as exc:
+            res.status = "blocked"
             res.add_issue("EDIT_SNAPSHOT_MISMATCH", str(exc))
             return res
         storyboard = {"scenes": [{"sceneId": "edit", "shots": [{"shotId": str(i), "src": r}
                        for i, r in enumerate(sorted(edit.refs(edited)))]}]}
-    lic_index = _collect_license_index(root_p, proj_dir)
+    lic_index = _collect_license_index(proj_dir.parent.parent if proj_dir.parent.name == "projects" else root_p, proj_dir)
     inventory, violations = _scan_storyboard_assets(storyboard, cfg, lic_index)
+    if is_approved and cfg.get("commercial", True) is not False:
+        for item in inventory:
+            if item["license"] not in BLOCKED_LICENSES | {"commercial-ok"} and not item.get("confirmed"):
+                violations.append(dict(item, reason="缺少与当前项目用途匹配的商业授权"))
     if violations:
         res.status = "blocked"
         res.add_check(Check("commercial_license", "fail", len(violations), "存在禁止商用的未授权/参考素材"))
@@ -429,6 +463,13 @@ def build_delivery_bundle(
             f"已完成 {len(inventory)} 条素材授权核查，无违规项",
         ))
 
+    approval = cfg.get("approval") or {}
+    if is_approved and src_exp and (evidence or src_exp.get("reviewRequired") or "reviewEvidence" in approval):
+        checked = approval.get("reviewEvidence") or {}
+        if not export_manifest.verified_review(proj_dir, src_exp, checked):
+            res.status = "blocked"
+            res.add_issue("REVIEW_EVIDENCE_MISSING", "本版缺少有效的独立评审或人工替代确认")
+            return res
     # 准备五类交付目录
     bundle_dir = proj_dir / "deliverables" / ver
     dir_video = bundle_dir / "01-video"
@@ -455,7 +496,7 @@ def build_delivery_bundle(
         video_copied = True
 
     # 用户自备字幕原样带上；exports/ 下的 SRT 可能属于其他版本，不再整目录复制，改为按交付版本现生成
-    for sub_glob in ("*.srt", "*.vtt"):
+    for sub_glob in (() if edited else ("*.srt", "*.vtt")):
         for sub_dir in (proj_dir / "inputs", proj_dir / "build"):
             if sub_dir.is_dir():
                 for sp in sorted(sub_dir.glob(sub_glob)):
@@ -525,9 +566,9 @@ def build_delivery_bundle(
     ))
 
     # 2. 02-editable：可编辑工程源码、tokens 样式与可编辑边界声明
-    if (proj_dir / "composition").is_dir():
+    if not edited and (proj_dir / "composition").is_dir():
         _copy_tree_filtered(proj_dir / "composition", dir_edit / "composition")
-    if (proj_dir / "output_video.html").is_file():
+    if (not edited or any(c["kind"] == "canvas" for c in edited["clips"])) and (proj_dir / "output_video.html").is_file():
         _copy_if_exists(proj_dir / "output_video.html", dir_edit / "output_video.html")
     if (proj_dir / "style").is_dir():
         _copy_tree_filtered(proj_dir / "style", dir_edit / "style")
@@ -558,14 +599,23 @@ def build_delivery_bundle(
     if edited:
         edit.write(dir_edit / "edit/timeline.json", dict(edited, revision=0, history=[], undo=[], redo=[]))
         boundaries["editableScope"].append("edit/timeline.json（本版多轨剪辑与关键帧，依赖本地项目和素材库原件）")
-        _copy_if_exists(proj_dir / f"edit/exports/{src_exp['version']}.json", dir_edit / "edit/storyboard.json")
+        boundaries["engine"] = "remotion-edit"
+        boundaries["editableScope"] = boundaries["editableScope"][-1:]
+        edit.write(dir_edit / "edit/storyboard.json", board)
+        if evidence:
+            _copy_if_exists(proj_dir / f"exports/{src_exp['version']}.manifest.json", dir_edit / "edit/export-manifest.json")
     (dir_edit / "editable-boundaries.json").write_text(
         json.dumps(boundaries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     # 3. 03-storyboard-assets：分镜、时间轴、脚本文本与素材授权清单
-    _copy_if_exists(proj_dir / "plan" / "storyboard.json", dir_sb / "storyboard.json")
-    _copy_if_exists(proj_dir / "plan" / "timing.json", dir_sb / "timing.json")
+    if edited:
+        edit.write(dir_sb / "storyboard.json", board)
+        edit.write(dir_sb / "timing.json", timing)
+        notes.append("分镜和时间轴来自本版剪辑，原始脚本只供追溯。")
+    else:
+        _copy_if_exists(proj_dir / "plan" / "storyboard.json", dir_sb / "storyboard.json")
+        _copy_if_exists(proj_dir / "plan" / "timing.json", dir_sb / "timing.json")
     for sc_cand in (proj_dir / "inputs" / "script.txt", proj_dir / "script.txt"):
         if _copy_if_exists(sc_cand, dir_sb / "script.txt"):
             break
@@ -579,6 +629,8 @@ def build_delivery_bundle(
     checks_dir = proj_dir / "checks"
     if checks_dir.is_dir():
         for cp in sorted(checks_dir.glob("*.json")):
+            if edited and cp.name != "output.json":
+                continue
             _copy_if_exists(cp, dir_qc / "checks" / cp.name)
             cdata = _read_json_safe(cp)
             if isinstance(cdata, dict):
@@ -588,8 +640,17 @@ def build_delivery_bundle(
                     "status": cdata.get("status"),
                     "issueCount": len(cdata.get("issues") or []),
                 })
+    if evidence and evidence.get("editCheck"):
+        check = evidence["editCheck"]
+        (dir_qc / "edit-check.json").write_text(json.dumps(check, ensure_ascii=False, indent=2), encoding="utf-8")
+        qc_summary.append(dict(file="edit-check.json", tool=check.get("tool"), status=check.get("status"),
+                               issueCount=len(check.get("issues") or [])))
+    if approval.get("reviewEvidence") and is_approved:
+        (dir_qc / "review-evidence.json").write_text(json.dumps(approval["reviewEvidence"], indent=2))
+        if approval["reviewEvidence"]["kind"] == "independent":
+            _copy_if_exists(proj_dir / "review" / f"{src_exp['version']}.independent.json", dir_qc / "independent.json")
     review_dir = proj_dir / "review"
-    if review_dir.is_dir():
+    if not edited and review_dir.is_dir():
         for rp in sorted(review_dir.glob("*.md")):
             _copy_if_exists(rp, dir_qc / "review" / rp.name)
         if (review_dir / "frames").is_dir():

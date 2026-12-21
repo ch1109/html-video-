@@ -1347,6 +1347,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           ${unverified.length
             ? `<div class="qc-item-hint">还有 ${unverified.length} 条批注没有确认「已修好」，批准不会阻止，但请确认它们不影响交付。</div>` : ""}
           <div class="field">
+            <label><input type="checkbox" id="rv-human-review"> 我已人工复核本版画面、内容和适用的声音（没有独立评审时必选）</label>
             <label class="field-label" for="rv-ap-by">批准人</label>
             <input class="input" id="rv-ap-by" name="approvedBy" value="user" required>
           </div>
@@ -1378,6 +1379,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             approvedBy: String(fd.get("approvedBy") || "user").trim(),
             note: String(fd.get("note") || "").trim(),
             version: target.version,
+            humanReview: document.getElementById("rv-human-review").checked,
             acknowledged: acked ? (q.needsReview || []) : [],
           });
           ctx.closeModal();

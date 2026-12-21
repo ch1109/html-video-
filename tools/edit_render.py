@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -19,6 +20,7 @@ from tools import (
     _remotion,
     alpha,
     edit,
+    export_manifest,
     project_timeline,
     render,
     studio,
@@ -32,24 +34,24 @@ ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "workbench/editor/render.tsx"
 
 
-def fingerprint(p, t):
+def fingerprint(p, t, *, legacy=False):
     h = hashlib.sha256(json.dumps(edit.snapshot(t), sort_keys=True).encode())
-    for path in [
+    sources = [
         ENTRY,
         ENTRY.with_name("composition.tsx"),
         ENTRY.with_name("motion.tsx"),
         ENTRY.with_name("motion.json"),
-        *(media.source(p, ref) for ref in sorted(edit.refs(t))),
-    ]:
+    ] if legacy else []
+    for path in sources + [media.source(p, ref) for ref in sorted(edit.refs(t))]:
         h.update(file_sha256(path).encode())
     if any(c["kind"] == "canvas" for c in t["clips"]):
         h.update(file_sha256(p / "output_video.html").encode())
-    return "sha256:" + h.hexdigest()
+    return ("sha256:" if legacy else "edit-v2:") + h.hexdigest()
 
 
 def matches(p, recorded):
     try:
-        return fingerprint(p, edit.get(p)) == recorded
+        return fingerprint(p, edit.get(p), legacy=str(recorded).startswith("sha256:")) == recorded
     except (OSError, ValueError, KeyError, edit.Error):
         return False
 
@@ -115,6 +117,35 @@ def review(t):
     return sb, content
 
 
+def text_layout(p, t, cfg):
+    texts = [c for c in t["clips"] if c["kind"] == "text" and c.get("text")]
+    if not texts:
+        return {"samples": [], "failures": []}
+    fonts = {c["fontSrc"] for c in texts if c.get("fontSrc")}
+    request = dict(timeline={**edit.snapshot(t), "clips": texts}, policy=cfg.get("editPolicy") or {},
+                   fonts={r: base64.b64encode(media.source(p, r).read_bytes()).decode() for r in fonts})
+    cp = subprocess.run(["node", "tools/edit_layout.mjs"], input=json.dumps(request), text=True,
+                        capture_output=True, cwd=ROOT, env=_remotion.env(), timeout=90, check=True)
+    return json.loads(cp.stdout)
+
+
+def preview_window(t, start, end):
+    visible = {tr["id"] for tr in t["tracks"] if not tr.get("hidden")}
+    clips = [c for c in t["clips"] if c["track"] in visible and c["start"] < end
+             and c["start"] + c["duration"] > start]
+    previous = {c.get("previous") for c in clips if c.get("transitionFrames")}
+    ids = previous | {c["id"] for c in clips}
+    # A preceding clip may itself carry an earlier transition. It is only
+    # sampled as an outgoing layer here, never as a new incoming transition.
+    selected = []
+    for c in t["clips"]:
+        if c["id"] in ids:
+            if c["start"] + c["duration"] <= start:
+                c = {k:v for k,v in c.items() if k not in ("previous", "transition", "transitionMode", "transitionFrames")}
+            selected.append(c)
+    return dict(t, clips=selected)
+
+
 def run(p, action, rev, start, end):
     began = time.monotonic()
     edit.require(action in ("preview", "render"))
@@ -124,7 +155,6 @@ def run(p, action, rev, start, end):
         cfg = edit.read(p / "project.json")
         t = edit.get(p)
         edit.require(t["revision"] == rev, "修订号已变化")
-        edit.validate(p, t)
         edit.require(
             0 <= start < end <= t["duration"]
             and (preview or (start == 0 and end == t["duration"])),
@@ -134,7 +164,18 @@ def run(p, action, rev, start, end):
             all(cfg["delivery"].get(k) == t[k] for k in ("width", "height", "fps")),
             "工程与交付规格不一致",
         )
-        edit.require(not edit.missing(p, t), f"素材丢失 {edit.missing(p, t)}")
+        if preview:
+            t = preview_window(t, start, end)
+            # The player needs the original length even if this window ends earlier.
+            duration = t["duration"]
+            edit.validate(p, t)
+            t["duration"] = duration
+        else:
+            edit.validate(p, t)
+        missing = edit.missing(p, t)
+        if missing:
+            clip = next(c for c in t["clips"] if any(c.get(k) in missing for k in ("src", "fontSrc")))
+            raise edit.Error("EDIT_INVALID", f"{clip['id']} 第 {clip['start']} 帧 · 缺少素材 {missing}")
         edit.require(
             bool(t["clips"])
             and not any(
@@ -145,6 +186,7 @@ def run(p, action, rev, start, end):
             ),
             "仍有未制作的镜头",
         )
+        env_files = export_manifest.environment()
         fp = fingerprint(p, t)
         if not preview:
             visible = {tr["id"] for tr in t["tracks"] if not tr.get("hidden")}
@@ -157,28 +199,39 @@ def run(p, action, rev, start, end):
             refs = [
                 dict(shotId=str(i), src=r) for i, r in enumerate(sorted(edit.refs(t)))
             ]
-            _, violations = deliver._scan_storyboard_assets(
+            inventory, violations = deliver._scan_storyboard_assets(
                 {"scenes": [{"shots": refs}]},
                 cfg,
                 deliver._collect_license_index(p.parent.parent, p),
             )
             edit.require(not violations, "素材授权未通过 " + str(violations))
             report = Result(tool="edit.check")
+            report.metrics["layout"] = {"state": "not-tested", "reason": "仅抽查原生文字，未覆盖画布内部及全部动效过程"}
             report.metrics.update(
                 revision=rev,
                 compositionFingerprint=fp,
                 frames=t["duration"],
                 assetCount=len(refs),
+                licenseInventory=inventory,
             )
-            edit.write(
-                edit.api.safe_resolve(p, f"edit/checks/{rev}.json"), report.to_dict()
-            )
-        ver = render.next_version(cfg.get("exports", []))
+
+        ver = export_manifest.available_version(p, cfg.get("exports", []))
+    if not preview:
+        layout = text_layout(p, t, cfg)
+        if layout["samples"] or layout["failures"]:
+            report.metrics["layout"] = dict(layout, state="fail" if layout["failures"] else "sampled",
+                                            animation="not-tested", canvas="not-tested")
+        for problem in layout["failures"]:
+            report.add_issue("EDIT_LAYOUT", problem["reason"], location=problem["id"], frame=problem["frame"])
+        edit.write(edit.api.safe_resolve(p, f"edit/checks/{rev}.json"), report.to_dict())
+        if report.issues:
+            issue = report.issues[0]
+            raise edit.Error("EDIT_LAYOUT", f"{issue['location']} 第 {issue['frame']} 帧 · {issue['message']}")
     for d in ("checks", "exports", "previews", "edit/cache"):
         edit.api.safe_resolve(p, d).mkdir(parents=True, exist_ok=True)
     is_alpha = alpha.is_alpha(cfg) and not preview
     rel = (
-        f"previews/edit-{rev}-{start}-{end}-{fp[7:15]}.mp4"
+        f"previews/edit-{rev}-{start}-{end}-{fp.split(':')[-1][:8]}.mp4"
         if preview
         else f"exports/{ver}.mp4"
     )
@@ -205,7 +258,10 @@ def run(p, action, rev, start, end):
                 file_sha256(public / filename) == file_sha256(media.source(p, ref)),
                 "复制期间素材变化",
             )
-        edit.require(matches(p, fp), "准备期间剪辑工程已变化")
+        def unchanged():
+            live = edit.get(p)
+            return fingerprint(p, preview_window(live, start, end) if preview else live) == fp and export_manifest.environment() == env_files
+        edit.require(unchanged(), "准备期间剪辑工程已变化")
         target = tmp / ("master.mov" if is_alpha else "output.mp4")
         args = [
             "render",
@@ -244,6 +300,7 @@ def run(p, action, rev, start, end):
             "渲染帧数与选区不一致",
         )
         if preview:
+            edit.require(unchanged(), "预览期间工程已变化")
             os.replace(target, p / rel)
         else:
             master = None
@@ -268,7 +325,7 @@ def run(p, action, rev, start, end):
             with project_lock(p):
                 edit.writable(p)
                 edit.require(
-                    cfg == edit.read(p / "project.json") and matches(p, fp),
+                    cfg == edit.read(p / "project.json") and unchanged(),
                     "渲染期间工程有变化，请重新导出",
                 )
                 edit.require(
@@ -280,6 +337,7 @@ def run(p, action, rev, start, end):
                 )
                 sb, content = review(t)
                 sb_path = edit.api.safe_resolve(p, f"edit/exports/{ver}.json")
+                edit.require(not sb_path.exists(), "版本分镜已存在")
                 edit.write(sb_path, sb)
                 if master:
                     os.replace(target, p / master)
@@ -305,7 +363,7 @@ def run(p, action, rev, start, end):
                     wall,
                     f"剪辑台第 {rev} 次修订",
                     content,
-                    editing=True,
+                    editing=True, edit_inputs=(t, sb, env_files, report.to_dict()),
                 )
                 edit.require(not res.issues, str(res.issues))
                 res = studio.finish_render(

@@ -205,11 +205,14 @@ def test_deliver_resolves_catalog_preview_keyframe_to_source_asset_license(tmp_p
     assert hit and hit[0]["license"] == "commercial-ok" and hit[0]["assetId"] == "AST-DESK"
 
 
-def test_deliver_flags_unregistered_assets_for_review_without_blocking(tmp_path: Path):
-    """查不到授权的素材不拦截，但不能报「无违规项」：标需复核，并在交付说明里逐条列出。"""
+def test_deliver_unregistered_assets_only_in_draft(tmp_path: Path):
     root, proj = _seed_project(tmp_path, status="approved")
     _set_scene_params(proj, {"mediaSrc": "assets/generated/unknown.png"})
-    res = deliver.build_delivery_bundle(proj, root=root)
+    assert deliver.build_delivery_bundle(proj, root=root).final_status() == "blocked"
+    assert not (proj / "deliverables").exists()
+    root, proj = _seed_project(tmp_path / "draft", status="awaiting_review")
+    _set_scene_params(proj, {"mediaSrc": "assets/generated/unknown.png"})
+    res = deliver.build_delivery_bundle(proj, root=root, allow_draft=True)
     assert res.final_status() == "needs-review", res.issues
     chk = next(c for c in res.checks if c.name == "commercial_license")
     assert chk.state == "needs-review"
@@ -523,3 +526,26 @@ def test_deliver_includes_alpha_master_and_verified_package(tmp_path: Path):
     assert checks2["bundle_alpha"].state == "fail" and checks2["bundle_html"].state == "needs-review"
     vdir2 = proj2 / "deliverables" / res2.metrics["version"] / "01-video"
     assert not (vdir2 / "v001.mov").exists() and not (vdir2 / "v001.html").exists()
+
+
+def test_project_license_paths_restricted_purpose(tmp_path):
+    root,proj=_seed_project(tmp_path)
+    cfg=json.loads((proj/'project.json').read_text());cfg['purpose']='demo';(proj/'project.json').write_text(json.dumps(cfg))
+    _set_scene_params(proj,dict(mediaSrc=f'projects/{proj.name}/assets/media/x.png'))
+    item=dict(id='X',path='assets/media/x.png',license='restricted',commercialApproval=dict(approvedBy='fixture',projectId=proj.name,purpose='other'))
+    _write_project_assets(proj,[item]);assert deliver.build_delivery_bundle(proj,root=root).final_status()=='blocked'
+    item['commercialApproval']['purpose']='demo';_write_project_assets(proj,[item]);assert deliver.build_delivery_bundle(proj,root=root).final_status()=='pass'
+
+
+def test_inline_claim_cannot_replace_registration(tmp_path):
+    root, proj = _seed_project(tmp_path)
+    _set_scene_params(proj, dict(mediaSrc='assets/media/unknown.png', license='commercial-ok'))
+    assert deliver.build_delivery_bundle(proj, root=root).final_status() == 'blocked'
+
+
+def test_conflicting_license_entries_block_delivery(tmp_path):
+    root, proj = _seed_project(tmp_path)
+    _set_scene_params(proj, dict(mediaSrc='assets/media/x.png'))
+    _write_project_assets(proj, [dict(id='X', path='assets/media/x.png', license=lic)
+                                 for lic in ('forbidden', 'commercial-ok')])
+    assert deliver.build_delivery_bundle(proj, root=root).final_status() == 'blocked'

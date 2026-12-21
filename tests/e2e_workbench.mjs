@@ -433,6 +433,7 @@ async function run() {
     const apDisabled = await page.$eval("#rv-ap-submit", (el) => el.disabled);
     assert.equal(apDisabled, true, "有需复核项时未勾选「已看过」不能提交");
     await page.click("#rv-ap-ack");
+    await page.click("#rv-human-review");
     await page.click("#rv-ap-submit");
     await page.waitForFunction(() => document.body.innerText.includes("已批准"));
     const acceptedTask = JSON.parse(fs.readFileSync(path.join(sbx.root, "tasks", `${taskOut.taskId}.json`), "utf-8"));

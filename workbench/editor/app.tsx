@@ -209,8 +209,15 @@ function App({ initial }: { initial: Doc }) {
             (last?.source === "ai" ? "AI 已更新 · " : "工程已更新 · ") +
               (last?.note || ""),
           );
-        } else if (String(d.missing) !== String(doc.missing))
-          setDoc((x) => ({ ...x, missing: d.missing }));
+        } else if (
+          String(d.missing) !== String(doc.missing) ||
+          d.sourceChange?.src !== doc.sourceChange?.src
+        )
+          setDoc((x) => ({
+            ...x,
+            missing: d.missing,
+            sourceChange: d.sourceChange,
+          }));
       } catch (e) {
         error(e);
       }
@@ -219,7 +226,7 @@ function App({ initial }: { initial: Doc }) {
       active = false;
       clearInterval(id);
     };
-  }, [rev, doc.missing, old, selected, doc.approved]);
+  }, [rev, doc.missing, old, selected, doc.approved, doc.sourceChange?.src]);
   useEffect(() => {
     let active = true;
     if (!proxy) setFiles({});
@@ -554,7 +561,12 @@ function App({ initial }: { initial: Doc }) {
       const missing =
         action !== "separate" &&
         saved.timeline.clips.find(
-          (x) => x.src && saved.missing.includes(x.src),
+          (x) =>
+            (action !== "preview" ||
+              !range ||
+              (x.start < range[1] && x.start + x.duration > range[0])) &&
+            ((x.src && saved.missing.includes(x.src)) ||
+              (x.fontSrc && saved.missing.includes(x.fontSrc))),
         );
       if (missing) {
         show("属性");
@@ -634,6 +646,32 @@ function App({ initial }: { initial: Doc }) {
             <Clapperboard />
           </span>
           <h2>{doc.title}</h2>
+          {doc.sourceChange && !doc.approved && (
+            <button
+              disabled={disabled || !!drafts.batch}
+              onClick={async () => {
+                const change = doc.sourceChange!;
+                const replace = confirm(
+                  `来源已有新版本，更新 ${change.ids.length} 个片段？取消后可选择保留旧来源。`,
+                );
+                if (!replace && !confirm("继续使用旧来源并关闭本次提醒？"))
+                  return;
+                try {
+                  update(
+                    await api("source", {
+                      revision: rev,
+                      src: change.src,
+                      keep: !replace,
+                    }),
+                  );
+                } catch (e) {
+                  error(e);
+                }
+              }}
+            >
+              来源有新版
+            </button>
+          )}
           <small role="status" className={drafts.batch ? "unsaved" : ""}>
             {drafts.batch || busy ? <Clock3 /> : <CheckCheck />}
             {drafts.issue

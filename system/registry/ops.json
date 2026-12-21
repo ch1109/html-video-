@@ -74,6 +74,22 @@
           "note": {
             "type": "string"
           },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
           "operations": {
             "type": "array",
             "minItems": 1,

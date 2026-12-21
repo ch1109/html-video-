@@ -535,6 +535,7 @@ export function Tracks({
                           .flat()
                           .map(
                             (pt, i) =>
+                              pt.frame >= 0 &&
                               pt.frame < x.duration && (
                                 <b key={i} style={{ left: k * pt.frame }} />
                               ),

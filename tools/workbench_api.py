@@ -1625,7 +1625,12 @@ def upload_project_audio(
     }
 
 
-def approve_project(root: Path, project_id: str, *, approved_by: str = "user", note: str = "",
+def approve_project(root: Path, project_id: str, **kwargs) -> dict[str, Any]:
+    with workbench_feedback.project_lock(safe_resolve(root, f"projects/{validate_ident(project_id)}")):
+        return _approve_project(root, project_id, **kwargs)
+
+
+def _approve_project(root: Path, project_id: str, *, human_review: bool = False, approved_by: str = "user", note: str = "",
                     version: str | None = None, acknowledged: list[str] | None = None) -> dict[str, Any]:
     """经项目状态机门禁校验后，在工作台正式签收批准成片（S6-W3b R2：批准绑定到具体版本）。
 
@@ -1672,9 +1677,14 @@ def approve_project(root: Path, project_id: str, *, approved_by: str = "user", n
         titles = [it["title"] for it in q["items"] if it["key"] in not_ack]
         raise WorkbenchError("APPROVE_NOT_ACKNOWLEDGED", f"还有需复核项未确认已看过：{'、'.join(titles)}", 409, not_ack)
 
+    from tools.export_manifest import review_evidence
+    evidence = review_evidence(proj_dir, latest) or review_evidence(proj_dir, latest, human_review)
+    if not evidence:
+        raise WorkbenchError("APPROVE_REVIEW_REQUIRED", "没有本版独立评审，请先完成人工复核并勾选确认", 409)
     who = str(approved_by or "user").strip() or "user"
     backup = json.loads(json.dumps(pj, ensure_ascii=False))
     pj["approval"] = {
+        "reviewEvidence": evidence,
         "approvedBy": who,
         "approvedAt": datetime.now().isoformat(timespec="seconds"),
         "version": ver,
@@ -1685,11 +1695,12 @@ def approve_project(root: Path, project_id: str, *, approved_by: str = "user", n
         **({"note": note.strip()} if note and note.strip() else {}),
     }
     latest["reviewStatus"] = "approved"
-    pj_path.write_text(json.dumps(pj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from tools._atomic import write_json
+    write_json(pj_path, pj)
 
     adv = project_state.advance(proj_dir, "approved", note=note.strip() or f"工作台人工批准 {ver}")
     if adv.issues:
-        pj_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_json(pj_path, backup)
         raise WorkbenchError("APPROVE_GATE_FAILED", adv.issues[0]["message"], 409, adv.issues)
 
     accepted = tasks_tool.accept_for_project(root, pid, ver)  # S11-R1：批准成片即验收关联任务

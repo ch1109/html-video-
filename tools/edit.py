@@ -5,17 +5,16 @@ from __future__ import annotations
 import copy
 import json
 import math
-import os
 import re
 import shutil
 import sys
-import tempfile
 import uuid
 from datetime import datetime
 from pathlib import Path
 
 from tools import edit_media as media
 from tools import project_meta
+from tools._atomic import write_json as write
 from tools import workbench_api as api
 from tools.workbench_feedback import project_lock
 
@@ -85,21 +84,6 @@ def integer(n, lo=0, hi=100000000):
     require(type(n) is int and lo <= n <= hi, f"需要 {lo} 至 {hi} 之间的整数帧或序号")
     return n
 
-
-def write(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-        try:
-            f.write(
-                json.dumps(
-                    value, ensure_ascii=False, allow_nan=False, indent=2
-                ).encode()
-            )
-            f.flush()
-            os.fsync(f.fileno())
-            os.replace(f.name, path)
-        finally:
-            Path(f.name).unlink(missing_ok=True)
 
 
 def read(path):
@@ -201,7 +185,7 @@ def validate(p, t):
         require(isinstance(c.get("keyframes", {}), dict))
         for k, points in c.get("keyframes", {}).items():
             require(isinstance(points, list))
-            last = -1
+            last = -100000001
             for point in points:
                 last = integer(point["frame"], last + 1)
                 numeric(k, point["value"])
@@ -295,23 +279,11 @@ def check_locks(before, after, human):
 
 
 def shift_keys(c, delta):
-    for pts in c.get("keyframes", {}).values():
-        if not pts:
-            continue
-        left = [x for x in pts if x["frame"] <= delta]
-        right = [x for x in pts if x["frame"] > delta]
-        if left:
-            a = left[-1]
-            v = a["value"]
-            if right:
-                v += (
-                    (right[0]["value"] - v)
-                    * (delta - a["frame"])
-                    / (right[0]["frame"] - a["frame"])
-                )
-            pts[:] = [dict(frame=delta, value=v), *right]
-        for x in pts:
-            x["frame"] -= delta
+    # Translate the original knots, including those outside the visible window.
+    # A new knot at the cut would restart the easing curve on the right.
+    for points in c.get("keyframes", {}).values():
+        for point in points:
+            point["frame"] -= delta
 
 
 def operation(t, o, human):
@@ -396,6 +368,25 @@ def operation(t, o, human):
         raise Error("EDIT_INVALID", f"未知操作 {op}")
 
 
+def active_scope(p):
+    path = api.safe_resolve(p, "edit/ai-scope.json")
+    return read(path) if path.is_file() else None
+
+
+def source_change(p, t, cfg):
+    # Only replace references that can be mapped without flattening manual layers.
+    latest = (cfg.get("exports") or [{}])[-1]
+    if not latest.get("path") or (latest.get("render") or {}).get("engine") == "remotion-edit":
+        return None
+    prefix = f"projects/{p.name}/exports/"
+    current = f"projects/{p.name}/{latest['path']}"
+    old = sorted({c["src"] for c in t["clips"] if (c.get("src") or "").startswith(prefix) and c["src"] != current})
+    if not old or t.get("keptSource") == current:
+        return None
+    return dict(old=old, src=current, version=latest.get("version"),
+                ids=[c["id"] for c in t["clips"] if c.get("src") in old])
+
+
 def commit(p, t, action, a, human):
     writable(p)
     rev = t["revision"]
@@ -409,9 +400,25 @@ def commit(p, t, action, a, human):
             409,
             dict(revision=rev, ids=changed),
         )
+    if not human and (bound := active_scope(p)):
+        if action != "apply" or bound["revision"] != rev or a.get("scope") != bound["scope"]:
+            raise Error("EDIT_OUT_OF_SCOPE", "请按用户交接的修订和范围提交，或请用户重新指定范围", 409, bound)
     new = copy.deepcopy(t)
     ops = []
-    if action == "apply":
+    if action == "source" and human:
+        change = source_change(p, t, project_meta.load_cfg(p))
+        require(change and change["src"] == a.get("src"), "来源已变化，请刷新")
+        if a.get("keep") is True:
+            new["keptSource"] = change["src"]
+        else:
+            require(len(change["old"]) == 1, "有多个旧来源，请逐段替换")
+            require(media.source(p, change["src"]).is_file(), "新版成片不存在，请先恢复")
+            for clip in new["clips"]:
+                if clip["id"] in change["ids"]:
+                    require(clip["kind"] in ("video", "audio"), "独立动画请逐镜核对后替换")
+                    operation(new, dict(op="update", id=clip["id"], patch=dict(src=change["src"])), human)
+            new.pop("keptSource", None)
+    elif action == "apply":
         ops = a["operations"]
         require(isinstance(ops, list) and 0 < len(ops) <= 1000, "需要一批剪辑操作")
         for o in ops:
@@ -423,6 +430,7 @@ def commit(p, t, action, a, human):
             require(new[action], "没有可撤销或重做的操作")
             target = new[action].pop()
             new["undo" if action == "redo" else "redo"].append(rev)
+        new.pop("keptSource", None)
         new.update(historical(p, t, target))
     before=index(t['clips'])
     for x in new['clips']:
@@ -431,7 +439,7 @@ def commit(p, t, action, a, human):
             raise Error('EDIT_LOCKED','相邻镜头已锁定',409)
     check_locks(t, new, human)
     validate(p, new)
-    if action in ("apply", "restore"):
+    if action in ("apply", "restore", "source"):
         new["undo"].append(rev)
         new["redo"] = []
     old, cur = index(t["clips"]), index(new["clips"])
@@ -452,6 +460,7 @@ def commit(p, t, action, a, human):
         note=str(
             a.get("note")
             or {
+                "source": "保留原素材" if a.get("keep") else "更新来源成片",
                 "undo": "撤销",
                 "redo": "重做",
                 "restore": "恢复历史版本",
@@ -463,12 +472,25 @@ def commit(p, t, action, a, human):
         start=min((c["start"] for c in affected), default=0),
         end=max((c["start"] + c["duration"] for c in affected), default=t["duration"]),
     )
+    if action == "apply" and "scope" in a:
+        scope = a["scope"]
+        require(isinstance(scope, dict), "需要剪辑授权范围")
+        lo = integer(scope["start"], 0, t["duration"] - 1)
+        hi = integer(scope["end"], lo + 1, t["duration"])
+        # Include the incoming transition of every changed outgoing clip.
+        neighbors = [c for c in t["clips"] + new["clips"] if c.get("previous") in diff and c.get("transitionFrames")]
+        outside = {c["id"] for c in affected if c["start"] < lo or c["start"] + c["duration"] > hi}
+        outside.update(c["id"] for c in neighbors if c["start"] < lo or c["start"] + c["transitionFrames"] > hi)
+        if outside or (trdiff and (lo or hi != t["duration"])):
+            raise Error("EDIT_OUT_OF_SCOPE", "改动超出指定范围，请先确认是否扩大范围", 409,
+                        dict(ids=sorted(outside | trdiff), start=lo, end=hi))
+        event["scope"] = dict(start=lo, end=hi)
     new["revision"] = rev + 1
     new["history"].append(event)
     write(api.safe_resolve(p, f"edit/history/{rev}.json"), snapshot(t))
     write(
         api.safe_resolve(p, f"edit/history/{rev + 1}.ops.json"),
-        dict(event=event, operations=ops, target=None if ops else target),
+        dict(event=event, operations=ops, target=None if ops or action == "source" else target),
     )
     write(api.safe_resolve(p, "edit/timeline.json"), new)
     return new
@@ -513,6 +535,16 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
         with project_lock(p):
             t = get(p, init=action == "open")
             cfg = project_meta.load_cfg(p)
+            if action == "scope" and human:
+                writable(p)
+                require(a["revision"] == t["revision"], "修订已变化，请刷新")
+                bound = None
+                if a.get("clear") is not True:
+                    start = integer(a["start"], 0, t["duration"] - 1)
+                    end = integer(a["end"], start + 1, t["duration"])
+                    bound = dict(revision=t["revision"], scope=dict(start=start, end=end))
+                write(api.safe_resolve(p, "edit/ai-scope.json"), bound)
+                return {"aiScope": bound}
             if action == "history":
                 return {"revision": t["revision"], "history": t["history"]}
             if action == "inspect":
@@ -531,6 +563,8 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 return clone(root, p, t, a)
             if action == "separate":
                 writable(p)
+                if not human and active_scope(p):
+                    raise Error("EDIT_OUT_OF_SCOPE", "拆分场景会修改整片，请先由用户解除范围限制", 409)
                 require(
                     integer(a["revision"]) == t["revision"]
                     and cfg.get("engine") == "remotion",
@@ -555,7 +589,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 if not (p / "edit/timeline.json").exists():
                     write(p / "edit/timeline.json", t)
             else:
-                if action in ("apply", "restore", "undo", "redo"):
+                if action in ("apply", "restore", "undo", "redo") or (human and action == "source"):
                     t = commit(p, t, action, a, human)
                 elif action not in ("get", "open"):
                     raise Error("EDIT_INVALID", "未知剪辑指令")
@@ -566,10 +600,12 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     and not cfg.get("status") == "approved"
                 ):
                     return dict(
-                        revision=t["revision"], unchanged=True, missing=missing(p, t)
+                        revision=t["revision"], unchanged=True, missing=missing(p, t), sourceChange=source_change(p,t,cfg)
                     )
                 result = dict(
                     timeline=t,
+                    aiScope=active_scope(p),
+                    sourceChange=source_change(p, t, cfg),
                     engine=cfg.get("engine"),
                     title=cfg.get("title", pid),
                     approved=cfg.get("status") == "approved",

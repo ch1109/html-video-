@@ -550,7 +550,8 @@ export function Inspector({
             new Set(
               Object.values(c.keyframes || {})
                 .flat()
-                .map((x) => x.frame),
+                .map((x) => x.frame)
+                .filter((n) => n >= 0 && n < c.duration),
             ),
           )
             .sort((a, b) => a - b)
@@ -657,7 +658,13 @@ export function Records({
             className="tint"
             disabled={!note.trim() || readonly}
             onClick={async () => {
-              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 提交一批操作，保留其他内容。`;
+              try {
+                await api("scope", { revision: t.revision, start: from, end });
+              } catch (err: any) {
+                notify(err.message);
+                return;
+              }
+              const prompt = `项目 ${pid}，第 ${t.revision} 次修订，${target}，帧区间 [${from}, ${end})。${note}。先用 edit.get 核对修订与锁定状态，再用 edit.apply 携带 "scope":{"start":${from},"end":${end}} 提交，超出范围先向我确认。`;
               try {
                 await navigator.clipboard.writeText(prompt);
                 notify("已复制，请粘贴给 Codex 或 Claude Code");
@@ -668,6 +675,19 @@ export function Records({
           >
             <Copy />
             复制修改指令
+          </button>
+          <button
+            disabled={readonly}
+            onClick={async () => {
+              try {
+                await api("scope", { revision: t.revision, clear: true });
+                notify("已解除 AI 修改范围限制");
+              } catch (err: any) {
+                notify(err.message);
+              }
+            }}
+          >
+            解除 AI 范围限制
           </button>
           {note && (
             <button

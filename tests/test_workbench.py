@@ -543,7 +543,7 @@ def test_storyboard_save_to_assemble_and_voice_priority_and_approve(tmp_path: Pa
     pj["exports"] = [{"version": "v001", "path": "exports/v001.mp4", "sha256": sha}]
     (proj_dir / "project.json").write_text(json.dumps(pj, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    ap = api.approve_project(root, "PROJECT-WB-E2E", approved_by="tester", note="验收签收", version="v001")
+    ap = api.approve_project(root, "PROJECT-WB-E2E", approved_by="tester", human_review=True, note="验收签收", version="v001")
     assert ap["ok"] is True
     assert ap["project"]["status"] == "approved"
     assert ap["project"]["approval"]["approvedBy"] == "tester"
@@ -871,7 +871,7 @@ def test_approve_rejects_stale_check_and_unacknowledged_items(tmp_path: Path):
 
 def test_approve_success_records_version_sha_and_acknowledged(tmp_path: Path):
     root, proj = _w3b_ws(tmp_path, first_frame="needs-review")
-    out = api.approve_project(root, "PROJECT-W3B", approved_by="tester", version="v001",
+    out = api.approve_project(root, "PROJECT-W3B", approved_by="tester", human_review=True, version="v001",
                               acknowledged=["output.json:first-frame"])
     pj = out["project"]
     apv = pj["approval"]
@@ -897,3 +897,16 @@ def test_set_cover_api_validates_and_records(tmp_path: Path):
         with pytest.raises(api.WorkbenchError) as ei:
             api.set_project_cover(root, "PROJECT-W3B", body)
         assert ei.value.code == code
+
+
+def test_independent_or_explicit_human_review(tmp_path):
+    root, proj = _w3b_ws(tmp_path)
+    assert _approve_err(root, version='v001').code == 'APPROVE_REVIEW_REQUIRED'
+    path = proj / 'review/v001.independent.json'
+    path.parent.mkdir(exist_ok=True)
+    report = dict(version='v001',videoSha256='old',reviewer='fixture',conclusion='checked',status='pass')
+    path.write_text(json.dumps(report))
+    assert _approve_err(root, version='v001').code == 'APPROVE_REVIEW_REQUIRED'
+    report['videoSha256'] = json.loads((proj/'project.json').read_text())['exports'][0]['sha256']
+    path.write_text(json.dumps(report))
+    assert api.approve_project(root,'PROJECT-W3B',version='v001')['project']['approval']['reviewEvidence']['kind']=='independent'

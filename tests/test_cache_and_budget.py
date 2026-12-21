@@ -153,3 +153,36 @@ def test_cache_relative_project_path_no_double_prefix_and_preserves_emit_timing(
 
     res_text = _cache.compute_invalidation("scene_text", scene_id="SC01", storyboard={"scenes": [{"sceneId": "SC01"}]})
     assert "emit_timing" in res_text["preservedSteps"]
+
+
+def test_process_reservations_and_unknown_settlement(tmp_path):
+    import subprocess, sys
+    p = _make_proj(tmp_path)
+    code = '''from tools import _budget as b
+import sys
+try: print(b.reserve(sys.argv[1], provider='fixture', action='test', estimated_cost=8))
+except b.BudgetExceededError: print('blocked')'''
+    workers = [subprocess.Popen([sys.executable, '-c', code, str(p)],stdout=subprocess.PIPE,text=True) for _ in range(2)]
+    results = [w.communicate(timeout=10)[0].strip() for w in workers]
+    assert results.count('blocked') == 1
+    cid = next(v for v in results if v != 'blocked')
+    _budget.settle(p, cid, actual_cost=None)
+    with pytest.raises(_budget.BudgetExceededError):
+        _budget.reserve(p,provider='test',action='test',estimated_cost=3)
+    for _ in range(2):
+        _budget.settle(p,cid,actual_cost=6)
+    ledger = _budget.load_ledger(p)
+    assert ledger['spent']==6 and ledger['unresolved']==0
+
+
+def test_legacy_unknown_call_still_occupies_budget(tmp_path):
+    project = _make_proj(tmp_path)
+    call = _budget.reserve(project, provider='fixture', action='test', estimated_cost=8)
+    _budget.settle(project, call, actual_cost=None)
+    old = _budget.load_ledger(project)
+    del old['unresolved']
+    _budget.save_ledger(project, old)
+    with pytest.raises(_budget.BudgetExceededError):
+        _budget.reserve(project, provider='fixture', action='test', estimated_cost=3)
+    _budget.settle(project, call, actual_cost=5)
+    assert _budget.load_ledger(project)['unresolved'] == 0

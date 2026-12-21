@@ -55,7 +55,8 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
         res.nextAction = "修复后重跑检查并推进到 checked"
         return res
     exports = proj.setdefault("exports", [])
-    ver = next_version(exports)
+    from tools.export_manifest import available_version
+    ver = available_version(p, exports)
     out_rel = f"exports/{ver}.mp4"
     (p / "exports").mkdir(exist_ok=True)
     (p / "checks").mkdir(exist_ok=True)
@@ -92,7 +93,7 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
     return register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline)
 
 
-def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline, *, editing=False):
+def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline, *, editing=False, edit_inputs=None):
     if editing:
         from tools import edit, edit_render
         report = edit.read(p / f"edit/checks/{render_meta['editRevision']}.json")
@@ -104,7 +105,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
         if e.get("reviewStatus") == "candidate-unreviewed":
             e["reviewStatus"] = "superseded"
             e.setdefault("supersededReason", f"被 {ver} 取代")
-    exports.append({"version": ver, "path": out_rel, "sha256": file_sha256(p / out_rel),
+    exports.append({"reviewRequired": True, "version": ver, "path": out_rel, "sha256": file_sha256(p / out_rel),
                     "compositionFingerprint": fp,
                     "renderedAt": datetime.now().isoformat(timespec="seconds"),
                     "render": render_meta,
@@ -122,15 +123,20 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
     if "snapshotWarning" in res.metrics:
         exports[-1]["reviewTimelineUnavailable"] = True
     if editing:
+        from tools import export_manifest
+        if not edit_inputs or "snapshotWarning" in res.metrics:
+            res.add_issue("EDIT_SNAPSHOT_MISSING", "审片快照未保存，请重新导出")
+            return res
+        exports[-1]["contentFingerprint"] = fp
+        export_manifest.save(p, exports[-1], *edit_inputs)
         if proj.get("status") not in ("created", "planned", "checked"):
             proj.setdefault("statusHistory", []).append(dict(status="revising", runId=res.runId,
                 at=datetime.now().isoformat(timespec="seconds"), note="从剪辑台提交修订"))
         proj["status"] = "checked"
         proj.setdefault("statusHistory", []).append(dict(status="checked", runId=res.runId,
             at=datetime.now().isoformat(timespec="seconds"), note="剪辑素材、修订指纹及合成帧数已核对"))
-        edit.write(p / "project.json", proj)
-    else:
-        (p / "project.json").write_text(json.dumps(proj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from tools._atomic import write_json
+    write_json(p / "project.json", proj)
     adv = ps.advance(p, "rendered")
     res.issues += adv.issues
     res.metrics.update(version=ver, wallSec=wall)

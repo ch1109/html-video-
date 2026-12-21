@@ -68,7 +68,7 @@ def test_edit_history_and_frame_precision(project):
         a["duration"] == 30
         and b["duration"] == 60
         and b["offset"] == 30
-        and b["keyframes"]["x"][0]["value"] == 60
+        and b["keyframes"]["x"] == [dict(frame=-30, value=0), dict(frame=50, value=160)]
     )
     assert request(p, "inspect", frame=32)["clips"] == []
     assert request(p, "undo", revision=2)["timeline"]["duration"] == 90
@@ -187,3 +187,68 @@ def test_paired_transition_and_shared_presets(project):
     assert request(p, 'effects')['shared']==[preset]
     with pytest.raises(edit.Error):
         request(p, 'publish', name='无效', patch=dict(locked=False))
+
+
+def test_scope_and_curve_history(project):
+    p = project
+    op = title()
+    op['clip'].update(ease='in',start=361,duration=57)
+    t = change(p, 0, op, dict(op='add',clip=dict(id='out',track='title',kind='text',text='old',start=0,duration=90)))
+    scope = dict(start=361,end=418)
+    inside = dict(op='update',id='a',patch=dict(text='new'))
+    with pytest.raises(edit.Error) as ex:
+        request(p,'apply',revision=1,scope=scope,operations=[inside,dict(op='delete',id='out')])
+    assert ex.value.code == 'EDIT_OUT_OF_SCOPE' and ex.value.details['ids'] == ['out']
+    assert edit.get(p) == t
+    request(p,'apply',revision=1,scope=scope,operations=[inside])
+    cut = change(p,2,dict(op='split',id='a',newId='b',frame=391))
+    assert cut['clips'][1]['keyframes']['x'][0]['frame'] == -30
+    request(p,'undo',revision=3)
+    request(p,'redo',revision=4)
+    assert edit.get(p)['clips'] == cut['clips']
+
+
+def test_preview_dependency_filter():
+    t = dict(tracks=[dict(id='video')], clips=[dict(id=str(i),track='video',start=i*10,duration=10,
+        src=f'media/{i}.mp4') for i in range(100)])
+    assert len(edit.refs(edit_render.preview_window(t,100,120))) == 2
+    t['clips'][10].update(previous='9',transitionFrames=3,transition='left')
+    assert edit.refs(edit_render.preview_window(t,100,120)) == {'media/9.mp4','media/10.mp4','media/11.mp4'}
+
+
+def test_bound_handoff_cannot_be_omitted_or_expanded(project):
+    p = project
+    change(p,0,title())
+    request(p,'scope',human=True,revision=1,start=10,end=20)
+    assert request(p)['aiScope']['scope']==dict(start=10,end=20)
+    for args in ({},dict(scope=dict(start=0,end=90)),dict(scope=dict(start=10,end=20))):
+        with pytest.raises(edit.Error) as e:
+            request(p,'apply',revision=1,operations=[dict(op='delete',id='a')],**args)
+        assert e.value.code=='EDIT_OUT_OF_SCOPE'
+    request(p,'scope',human=True,revision=1,clear=True)
+    assert change(p,1,dict(op='delete',id='a'))['revision']==2
+
+
+def test_new_production_source_preserves_manual_layer(project,monkeypatch):
+    p=project
+    request(p,"open",human=True)
+    original=title();original['clip']['locked']=True
+    monkeypatch.setattr(edit.media,'meta',lambda path:dict(seconds=5,audio=True))
+    for n in ['v001','v002']:
+        (p/'exports').mkdir(exist_ok=True);(p/f'exports/{n}.mp4').write_bytes(b'fixture')
+    change(p,0,original,dict(op='add',clip=dict(id='film',kind='video',track='video',start=0,duration=90,src='projects/P/exports/v001.mp4')),human=True)
+    cfg=edit.read(p/'project.json');cfg['exports']=[dict(version='v002',path='exports/v002.mp4')];edit.write(p/'project.json',cfg)
+    new=request(p)['sourceChange']['src']
+    assert not request(p,'source',human=True,revision=1,src=new,keep=True)['sourceChange']
+    request(p,'undo',human=True,revision=2)
+    t=request(p,'source',human=True,revision=3,src=new)['timeline']
+    assert t['clips'][0]['locked'] and t['clips'][1]['src']==new
+
+
+def test_text_layout_in_browser(project):
+    t=request(project)['timeline']
+    t['clips']=[dict(id=str(i),kind='text',track='title',text='A',start=50,duration=60,**props)
+                for i,props in enumerate([dict(x=900),dict(font='Forbidden'),dict(x=0)])]
+    out=edit_render.text_layout(project,t,dict(editPolicy=dict(forbiddenFonts=['Forbidden'],protectedAreas=[[.4,.4,.2,.2]])))
+    assert {(r['id'],r['reason']) for r in out['failures']}=={('0','文字超出画布'),('1','禁用字体'),('2','遮挡保护区')}
+    assert all(50<=r['frame']<110 for r in out['failures'])

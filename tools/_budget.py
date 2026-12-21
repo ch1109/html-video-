@@ -8,6 +8,9 @@
 from __future__ import annotations
 
 import json
+import math
+import fcntl
+from functools import wraps
 import os
 import secrets
 from datetime import datetime
@@ -50,7 +53,14 @@ def load_ledger(project: str | Path) -> dict[str, Any]:
     proj_path = Path(project)
     p = proj_path / LEDGER_REL
     if p.exists():
-        return json.loads(p.read_text(encoding="utf-8"))
+        ledger = json.loads(p.read_text(encoding="utf-8"))
+        # Older ledgers recorded unknown costs only on individual calls.
+        if "unresolved" not in ledger:
+            ledger["unresolved"] = round(sum(
+                float(call.get("estimatedCost", 0)) for call in ledger.get("calls", [])
+                if call.get("costNote") == "unknown"
+            ), 6)
+        return ledger
     cfg = _read_project_cfg(proj_path)
     budget = cfg.get("budget") or {}
     return {
@@ -58,6 +68,7 @@ def load_ledger(project: str | Path) -> dict[str, Any]:
         "maxExternalSpend": float(budget.get("maxExternalSpend", 0.0) or 0.0),
         "spent": 0.0,
         "reserved": 0.0,
+        "unresolved": 0.0,
         "maxRetryPerTransientFailure": int(
             1 if budget.get("maxRetryPerTransientFailure") is None else budget.get("maxRetryPerTransientFailure")
         ),
@@ -83,6 +94,18 @@ def check_permission(project_cfg: dict[str, Any], capability: str) -> None:
         raise PermissionDeniedError(f"项目未授权 {capability}=true，禁止执行外部/敏感操作")
 
 
+def _serialized(fn):
+    @wraps(fn)
+    def locked(project, *args, **kwargs):
+        folder = Path(project) / LEDGER_REL.parent
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / ".budget.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return fn(project, *args, **kwargs)
+    return locked
+
+
+@_serialized
 def reserve(
     project: str | Path,
     *,
@@ -92,7 +115,7 @@ def reserve(
     required_permissions: tuple[str, ...] = (),
 ) -> str:
     """在外部调用前原子校验权限与预算余量并预留额度，返回 callId。"""
-    if estimated_cost < 0:
+    if not math.isfinite(estimated_cost) or estimated_cost < 0:
         raise ValueError("estimated_cost 不能为负数")
     proj_path = Path(project)
     cfg = _read_project_cfg(proj_path)
@@ -101,7 +124,7 @@ def reserve(
 
     ledger = load_ledger(proj_path)
     limit = float(ledger.get("maxExternalSpend", 0.0))
-    projected = float(ledger.get("spent", 0.0)) + float(ledger.get("reserved", 0.0)) + float(estimated_cost)
+    projected = float(ledger.get("spent", 0.0)) + float(ledger.get("reserved", 0.0)) + float(ledger.get("unresolved", 0)) + float(estimated_cost)
     if projected > limit + 1e-9:
         raise BudgetExceededError(
             f"预算不足：{provider}/{action} 预估 {estimated_cost} 将使累计占用 {projected:.4f} 超过上限 {limit:.4f}"
@@ -122,6 +145,7 @@ def reserve(
     return call_id
 
 
+@_serialized
 def settle(
     project: str | Path,
     call_id: str,
@@ -136,14 +160,21 @@ def settle(
     target = next((c for c in ledger.get("calls", []) if c.get("callId") == call_id), None)
     if target is None:
         raise KeyError(f"未找到预算预留记录: {call_id}")
-    if target.get("status") != "reserved":
+    pending = target.get("costNote") == "unknown"
+    if (pending and actual_cost is None) or (not pending and target.get("status") != "reserved"):
         return target
-
+    if status == "reserved":
+        raise ValueError("结算后不可继续处于预留状态")
+    if actual_cost is not None and (not math.isfinite(actual_cost) or actual_cost < 0):
+        raise ValueError("实际费用无效")
     est = float(target.get("estimatedCost", 0.0))
-    ledger["reserved"] = max(0.0, round(float(ledger.get("reserved", 0.0)) - est, 6))
+    bucket = "unresolved" if pending else "reserved"
+    ledger[bucket] = max(0.0, round(float(ledger.get(bucket, 0.0)) - est, 6))
+    target.pop("costNote", None)
     if actual_cost is None:
         target["actualCost"] = None
         target["costNote"] = "unknown"
+        ledger["unresolved"] = round(ledger.get("unresolved", 0) + est, 6)
     else:
         target["actualCost"] = float(actual_cost)
         ledger["spent"] = round(float(ledger.get("spent", 0.0)) + float(actual_cost), 6)
@@ -155,6 +186,7 @@ def settle(
     return target
 
 
+@_serialized
 def record_retry(project: str | Path, *, category: str, root_cause: str) -> int:
     """记录故障或修订次数；transient 与 deterministic 超限抛 RetryExhaustedError，aesthetic 永不阻断。"""
     if category not in RETRY_CATEGORIES:

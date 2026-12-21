@@ -1123,7 +1123,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}。请让 Agent 先处理。</div>` : ""}
         ${unacked.length ? `<div class="warn-note">还有 ${unacked.length} 处自动检查你没看：${unacked.map((it) => escapeHtml(qcSentence(it)[0])).join("；")}。勾选下面的框就算你看过了。</div>` : ""}
         ${voice ? `<div class="warn-note">现在是电脑合成的占位配音。可以先验收画面，配音换好后再出一版。</div>` : ""}
-        <label class="check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我从头到尾看完了，这一版可以用</label>
+        <label class="check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我已从头到尾复核本版画面、内容和适用的声音，确认可以交付</label>
         <p class="wz-muted" id="ac-why">${blockers.length ? "有问题没处理，暂时不能验收。" : "勾选上面这一项后才能验收。"}</p>
         <details><summary>写一句备注（可不填）</summary><input class="input" id="ac-note" maxlength="200" placeholder="例如：画面可以，配音之后换"></details>
         <p class="form-err" id="ac-err" role="alert" hidden></p>
@@ -1144,7 +1144,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       try {
         const out = await api.approveProject(pid, {
           approvedBy: "user", note: (document.getElementById("ac-note").value || "").trim(),
-          version: target.version, acknowledged: q.needsReview || [],
+          version: target.version, humanReview: box.checked, acknowledged: q.needsReview || [],
         });
         if (out.detail) detail = out.detail;
         else await reload();

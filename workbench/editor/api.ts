@@ -3,6 +3,7 @@ export const pid = new URLSearchParams(location.search).get("project") || "";
 export type Doc = {
   timeline: Timeline;
   title: string;
+  sourceChange?: { src: string; version: string; ids: string[] };
   canvas?: string;
   missing: string[];
   readonly?: string;
