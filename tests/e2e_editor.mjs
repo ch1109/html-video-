@@ -158,6 +158,29 @@ print(edit.upload(Path(sys.argv[1]),sys.argv[2],"recover.mp4",Path(sys.argv[3]).
     await button("确认批量恢复");
     await page.waitForSelector('dialog[aria-label="素材管理"]',{hidden:true});
     assert.deepEqual(api(id,"get",{}).missing,[]);
+    const picker = await page.waitForSelector('.library input[type="file"]');
+    const mp4 = path.join(folder,"inputs","moved.mp4");
+    const image = path.join(root,"still.png");
+    execFileSync("ffmpeg",["-v","error","-i",mp4,"-frames:v","1",image]);
+    await picker.uploadFile(mp4,image);
+    await page.waitForSelector('.importDialog[open] [name=tags]');
+    await page.type('.importDialog[open] [name=tags]',"demo,cut,demo");
+    await button("确认导入");
+    await page.waitForSelector('.importDialog[open]',{hidden:true});
+    await page.type('.library .search input:not([type=file])',"demo");
+    await page.waitForFunction(()=>document.querySelectorAll('.asset .thumb img[src*="edit/cache"]').length===2);
+    const rows = (await read(`projects/${id}/assets/assets.json`)).assets.filter(x=>x.tags?.includes('demo'));
+    assert.equal(rows.length,2);
+    const video = rows.find(x=>x.type==='video');
+    assert.deepEqual(video.tags,['demo','cut']);
+    assert.ok(video.seconds>0);
+    await button("素材管理");
+    await page.type('dialog[open] input[aria-label="素材 ID"]',video.id);
+    await button("查引用");
+    await page.waitForFunction(()=>document.querySelector('dialog[open] [data-usage]')?.innerText.includes('desk'));
+    await page.keyboard.press("Escape");
+    await page.waitForSelector('dialog[aria-label="素材管理"]',{hidden:true});
+    console.log("batch tags, thumbnails, duration, dedup and usage passed");
     console.log("storage and verified import recovery ok");
   }
   if (onlyPair || sizes.length) {

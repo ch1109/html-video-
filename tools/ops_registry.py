@@ -783,12 +783,14 @@ def _edit_ops():
     def handle(action):
         def run(ctx, args):
             pid, _ = _project(ctx, args)
+            if action == 'usage' and ctx.scope_project:
+                args = {**args, 'currentOnly': True}
             if action == "upload":
                 f = _import_source(ctx, args["path"])
                 if f.stat().st_size > api.MAX_UPLOAD_BYTES:
                     raise OpError("UPLOAD_SIZE", "超出上传限制")
                 return edit.upload(ctx.root, pid, f.name, f.read_bytes(),
-                                   **{k: args[k] for k in ("source", "purpose", "license") if k in args})
+                                   **{k: args[k] for k in ("source", "purpose", "license", "tags") if k in args})
             jobs = ctx.jobs() if action in ("render", "preview", "separate") else None
             result = edit.dispatch(ctx.root, pid, action, args, jobs=jobs)
             return _tag_job(ctx, result) if jobs else result
@@ -802,13 +804,14 @@ def _edit_ops():
         ("effects", "查看内置效果和共享预设", {}, ()),
         ("publish", "新增可复用的共享剪辑效果组合", {"name":S_STR,"patch":_obj({},(),True)}, ("name","patch")),
         ("assets", "列出项目和共享素材", {}, ()),
+        ("usage", "按素材 ID 核对项目、当前片段与已校验的导出版本", {"assetId": S_STR, "currentOnly":{"type":"boolean"}}, ("assetId",)),
         ("storage", "统计原件、代理与剪辑缓存占用", {}, ()),
         ("relinkcheck", "按登记摘要查找 inputs 内可恢复的缺失素材", rev, ("revision",)),
         ("relink", "按预检结果批量补回缺失导入件，保留原授权", {**rev, "items": {"type": "array", "minItems": 1,
             "items": _obj({k: S_STR for k in ("src", "candidate", "sha256", "status")}, ("src", "candidate", "sha256", "status"))}}, ("revision", "items")),
-        ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy"]}}, ("src", "mode")),
+        ("media", "读取素材信息，生成缩略图、波形或代理", {"src": S_STR, "mode": {"enum": ["info", "strip", "wave", "proxy", "thumbnail"]}}, ("src", "mode")),
         ("upload", "导入剪辑素材，登记来源、用途和许可。默认待确认，不代填批准记录",
-         {"path": S_STR, "source": S_STR, "purpose": S_STR, "license": {"enum": list(edit.media.UPLOAD_LICENSES)}}, ("path",)),
+         {"path": S_STR, "source": S_STR, "purpose": S_STR, "tags": S_STR, "license": {"enum": list(edit.media.UPLOAD_LICENSES)}}, ("path",)),
         ("plan", "只读预演 AI 剪辑，列出受影响片段、高影响改动与回退修订", batch, ("revision", "operations")),
         ("apply", "原子提交一批整数帧剪辑操作，格式见 specs/edit.md", batch, ("revision", "operations")),
         ("diff", "对比指定剪辑修订与上一版的字段", {"target": S_INT}, ("target",)),
@@ -822,7 +825,7 @@ def _edit_ops():
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
-                 "read" if action in ("get", "inspect", "selection", "plan", "diff", "assets", "storage", "relinkcheck", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 "read" if action in ("get", "inspect", "selection", "plan", "diff", "assets", "usage", "storage", "relinkcheck", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
                  long=action in ("preview", "render", "separate"), rest=rest)
 
 

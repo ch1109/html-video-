@@ -63,20 +63,24 @@ function ImportDialog({ files, close, done }: {
         setBusy(true);
         const failed: string[] = [];
         const pending: string[] = [];
+        const ids = new Set<string>();
         for (const f of files) {
           body.set("file", f);
           try {
             const item: Asset = await api("upload", body);
+            ids.add(item.assetId || item.src);
+            if (item.previewError) pending.push(`${f.name} · ${item.previewError}`);
             if (item.missingFields?.length) pending.push(`${f.name} · 请核对${item.missingFields.join("、")}`);
           } catch (err) { failed.push(`${f.name} · ${String(err)}`); }
         }
-        done([...failed, ...pending].join("；") || `已登记 ${files.length} 个文件`);
+        done([...failed, ...pending].join("；") || `已核对 ${files.length} 个文件，共 ${ids.size} 个不同素材`);
       }}>
         <strong>登记素材 · {files.length} 个文件</strong>
         <div className="importNames">{files.map((f) => f.name).join("、")}</div>
         {files.length > 1 && <small>以下登记适用于本批全部文件。授权不同请分批导入。</small>}
         <label>来源<input name="source" maxLength={500} placeholder="作者、素材库或来源说明" required={license === "commercial-ok"} /></label>
         <label>用途<input name="purpose" maxLength={500} placeholder="本项目中的实际用途" required={license === "commercial-ok"} /></label>
+        <label>标签<input name="tags" maxLength={500} placeholder="多个标签用逗号分隔" /></label>
         <label>授权<select name="license" value={license} onChange={(e) => setLicense(e.target.value)}>
           {Object.entries(licenses).filter(([key]) => key !== "unverified").map(([key, label]) =>
             <option key={key} value={key}>{label}</option>)}
@@ -110,6 +114,32 @@ export const animations = {
   pulse: "呼吸",
   wipe: "横向揭示",
 };
+function Usage({id = ""}: {id?: string}) {
+  const [assetId, setId] = useState(id);
+  const [busy, setBusy] = useState(false);
+  const [rows, setRows] = useState<string[]>([]);
+  return <div>
+    <div className="line">
+      <input aria-label="素材 ID" placeholder="输入素材 ID" value={assetId} disabled={busy}
+        onChange={e=>{ setId(e.target.value); setRows([]); }} />
+      <button disabled={busy || !assetId.trim()} onClick={async ()=>{
+        setBusy(true);
+        try {
+          const data = await api("usage",{assetId:assetId.trim()});
+          type Hit = {projectId:string; version?:string; id:string; track:string; frame:number; end:number};
+          setRows([
+            ...(data.projects.length ? [`登记项目 · ${data.projects.join("、")}`] : []),
+            ...data.uses.map((r:Hit)=>`${r.projectId} · ${r.version || "当前剪辑"} · ${r.track} / ${r.id} · 第 ${r.frame}–${r.end-1} 帧`),
+            ...(!data.uses.length ? ["未找到可核验的引用"] : []),
+            ...data.unverified.map((r:Hit)=>`${r.projectId} · ${r.version || "当前剪辑"} · 无法核验`),
+          ]);
+        } catch (e:any) { setRows([e.message]); } finally { setBusy(false); }
+      }}>{busy ? "核对中…" : "查引用"}</button>
+    </div>
+    <div className="importNames" data-usage>{rows.map((row,i)=><div key={i}>{row}</div>)}</div>
+  </div>;
+}
+
 function Recovery({revision, close, done}: {revision: number; close: () => void; done: () => void}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [summary, setSummary] = useState("正在统计文件…");
@@ -126,6 +156,7 @@ function Recovery({revision, close, done}: {revision: number; close: () => void;
     onCancel={e => { if (busy) e.preventDefault(); else close(); }}>
     <strong>素材管理</strong>
     <p>{summary}</p>
+    <Usage />
     <small>将丢失的导入原件放进项目的 inputs 文件夹。按内容查找，允许改名。全部匹配后复制回登记位置，保留原授权和时间线。</small>
     {plan && !plan.items.length && <p>没有缺失素材</p>}
     {plan?.items.map(item => <p key={item.src} style={{overflowWrap:"anywhere"}}>
@@ -203,7 +234,7 @@ export function Library({
     (x) =>
       (!replacing || compatible(x)) &&
       (tab === "音频" ? x.kind === "audio" : q || x.group === group) &&
-      x.name.toLowerCase().includes(q.toLowerCase()),
+      [x.name, x.assetId, ...(x.tags || [])].some(v=>v?.toLowerCase().includes(q.toLowerCase())),
   );
   return (
     <aside className="library">
@@ -303,7 +334,7 @@ export function Library({
                     title={"预览 · " + a.name}
                     onClick={() => view(a)}
                   >
-                    {a.kind === "video" ? (
+                    {a.thumbnail ? <img loading="lazy" src={file(a.thumbnail)} alt="" /> : a.kind === "video" ? (
                       <video
                         preload="metadata"
                         onLoadedMetadata={(e) => {
@@ -326,7 +357,7 @@ export function Library({
                     )}
                   </button>
                   <span className="assetType">
-                    {durations[a.src] ||
+                    {(a.seconds ? `${a.seconds.toFixed(1)} 秒` : durations[a.src]) ||
                       (
                         {
                           video: "视频",
@@ -373,8 +404,11 @@ export function Library({
             </div>
             {peek.license && <div className="importNames">
               {peek.source || "来源待填"} · {peek.purpose || "用途待填"} · {licenses[peek.license] || "待确认"}
+              {peek.tags?.length ? <div>标签 · {peek.tags.join("、")}</div> : null}
+              {peek.previewError && <div>{peek.previewError}</div>}
               {peek.sha256 && <div>SHA-256 · {peek.sha256}</div>}
             </div>}
+            {peek.assetId && <Usage key={peek.assetId} id={peek.assetId} />}
             {peek.kind === "audio" ? (
               <audio autoPlay controls src={file(peek.src)} />
             ) : peek.kind === "video" ? (

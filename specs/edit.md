@@ -86,11 +86,11 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 | rangeGain | 音视频片段 `id`、时间线整数帧 `start` 和 `end`、原音量倍率 `gain`（0 到 1），可选 `rampFrames`（0 到 3 的整数，默认 0） |
 | track | 轨道 `id`、`patch` 中的 `hidden`、`muted` 或排序 `index`，排序序号位于操作顶层 |
 
-八条轨道为 `title caption motion overlay video voice music sfx`。上方轨道覆盖下方轨道。片段支持 `video image audio text shape canvas pending`。通过 `edit.assets` 查本项目和共享库路径，`edit.upload` 从 `inbox/` 或项目目录导入。新分镜占位 `pending` 需要替换或删除后方可完整导出。`edit.media` 支持 `info wave strip proxy`。高分辨率 MP4 可自动使用本地代理，正式合成读取原件。生成素材可放在项目的 `edit/generated/` 下。导出检查记录位于 `edit/checks/`，成片、审片快照、字幕和质检沿用版本流程。验收由用户决定。
+八条轨道为 `title caption motion overlay video voice music sfx`。上方轨道覆盖下方轨道。片段支持 `video image audio text shape canvas pending`。通过 `edit.assets` 查本项目和共享库路径，`edit.upload` 从 `inbox/` 或项目目录导入。新分镜占位 `pending` 需要替换或删除后方可完整导出。`edit.media` 支持 `info wave strip proxy thumbnail`。高分辨率 MP4 可自动使用本地代理，正式合成读取原件。生成素材可放在项目的 `edit/generated/` 下。导出检查记录位于 `edit/checks/`，成片、审片快照、字幕和质检沿用版本流程。验收由用户决定。
 
 ### 剪辑台素材登记
 
-在「素材 → 导入」选择文件。多选时整批共用来源、用途和许可，授权不同请分批。`edit.upload` 保留 `projectId` 和 `path`，可附 `source`、`purpose`、`license`。来源和用途各限 500 字。许可默认 `unknown`，可先做草案。仅在已有有效凭证且填写来源、用途后选择 `commercial-ok`。`restricted` 另需与项目及用途匹配的 `commercialApproval`，上传不生成批准记录。`reference-only` 和 `forbidden` 不能用于送审或交付。
+在「素材 → 导入」选择文件。多选时整批共用来源、用途和许可，授权不同请分批。`edit.upload` 保留 `projectId` 和 `path`，可附 `source`、`purpose`、`license`、`tags`。来源和用途各限 500 字。许可默认 `unknown`，可先做草案。仅在已有有效凭证且填写来源、用途后选择 `commercial-ok`。`restricted` 另需与项目及用途匹配的 `commercialApproval`，上传不生成批准记录。`reference-only` 和 `forbidden` 不能用于送审或交付。
 
 原件写入 `edit/imports/`，项目登记表 `assets/assets.json` 保存文件摘要、原名及登记信息。素材卡和 `edit.assets` 显示待核对项。单文件重新导入时可勾选「仅补齐」补录相同内容的待确认登记，保留时间线引用。不能覆盖已填信息或已确定的许可。相同内容与登记复用原件，不同内容分别保存。旧版未登记导入项只提示缺项，不自动补写。商用组装和正式商用交付重新核对导入原件 SHA-256。
 
@@ -201,3 +201,11 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 - 字幕每秒超过 8 个非空白、非标点字符，文字停留不足 0.55 秒，或至少三层文字同时出现时提示回看。剪辑台统计可见轨道的原生文字、标注、环形数字与显式画布字幕。仅有口播时间戳时不推断字幕密度。位置以片段时段为准，无法识别内嵌文字、逐字透明度和遮罩。
 
 以上阈值用于定位人工复核区间，不修改作品、偏好或验收状态。
+
+### 批量标签与素材引用
+
+在「素材 → 导入」多选文件。每个文件单独登记，个别失败保留其余成功项。用中英文逗号分隔标签，最多 20 个，每个不超过 40 字，单次输入最多 500 字。内容和登记相同的文件复用 ID，合并标签。授权冲突时不更新标签。搜索框支持文件名、标签和素材 ID。
+
+视频和位图生成 320×180 缩略图，音频生成波形图，音视频记录秒数。SVG 和字体沿用原生预览。预览失败时保留登记并提示核对文件。清理缓存后可用 `edit.media` 的 `thumbnail` 模式重建预览。
+
+在素材预览点「查引用」，或打开「素材管理」输入素材 ID。只读接口 `edit.usage` 接受 `projectId`、`assetId`，默认扫描本地项目，`currentOnly` 为真或会话限定项目时仅查本项目。`projects` 列出登记项目，`uses` 列出时间线和可核验版本中的片段、轨道及绝对帧段 `[frame,end)`，`version` 为空表示当前剪辑。核对已保存时间线的素材与字体引用，包含隐藏和静音轨，无法证明实际可见或可听。历史引用按导出清单中的许可盘点查找，校验成片与审片快照。`unverified` 标明无法确认的关联版本。未保存时间线、旧版无清单和画布内部引用可能不完整，请勿据此删除素材。

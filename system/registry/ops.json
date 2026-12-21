@@ -317,7 +317,8 @@
               "info",
               "strip",
               "wave",
-              "proxy"
+              "proxy",
+              "thumbnail"
             ]
           }
         },
@@ -762,6 +763,9 @@
           "purpose": {
             "type": "string"
           },
+          "tags": {
+            "type": "string"
+          },
           "license": {
             "enum": [
               "unknown",
@@ -775,6 +779,33 @@
         "required": [
           "projectId",
           "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.usage",
+      "summary": "按素材 ID 核对项目、当前片段与已校验的导出版本",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "assetId": {
+            "type": "string"
+          },
+          "currentOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId",
+          "assetId"
         ],
         "additionalProperties": false
       }

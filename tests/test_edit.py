@@ -1050,3 +1050,84 @@ def test_layout_hidden_and_transparent_layers(project):
     result = edit_render.text_layout(project,t,{})
     assert result['native']['ids'] == ['fade','letters']
     assert result['graphic']['frames'] == 4 and not result['failures']
+
+
+def test_import_tags_duration_thumbnail_and_duplicates(project):
+    from tests.media import make_video
+    p = project
+    data = make_video(p.parent.parent/'sample.mp4',seconds=1).read_bytes()
+    fields = dict(license='restricted',source='自摄',purpose='预演')
+    result = edit.upload(p.parent.parent,p.name,'片段.mp4',data,tags=' 夜景，街道,夜景 ',**fields)
+    assert result['tags']==['夜景','街道'] and result['seconds']==pytest.approx(1)
+    thumb = p.parent.parent/result['thumbnail']
+    assert thumb.read_bytes().startswith(b'\xff\xd8')
+    duplicate = edit.upload(p.parent.parent,p.name,'副本.mp4',data,tags='备用',**fields)
+    assert duplicate['assetId']==result['assetId'] and duplicate['tags']==['夜景','街道','备用']
+    assert duplicate in request(p,'assets')['assets']
+    with pytest.raises(edit.Error, match='登记不同'):
+        edit.upload(p.parent.parent,p.name,'副本.mp4',data,tags='冲突')
+    assert edit.read(p/'assets/assets.json')['assets'][0]['tags']==duplicate['tags']
+    thumb.unlink()
+    assert not request(p,'assets')['assets'][0].get('thumbnail')
+    assert request(p,'media',src=result['src'],mode='thumbnail')['src']==result['thumbnail']
+    assert thumb.exists()
+
+
+def test_asset_usage_bound_to_snapshot_and_scope(project):
+    from tools import export_manifest, project_timeline
+    p = project
+    item = edit.upload(p.parent.parent,p.name,'图.png',b'fixture')
+    op = title()
+    op['clip'].update(kind='image',src=item['src'])
+    t = change(p,0,op)
+    request(p,'clone',newProjectId='P-COPY')
+    video = p/'exports/v001.mp4'
+    video.parent.mkdir(exist_ok=True)
+    video.write_bytes(b'fixture export')
+    rec = dict(version='v001',path='exports/v001.mp4',sha256=edit.file_sha256(video),
+               contentFingerprint='test',compositionFingerprint='test')
+    board, content = edit_render.review(t)
+    project_timeline.save_snapshot(p,rec,content)
+    export_manifest.save(p,rec,t,board,{},dict(metrics=dict(licenseInventory=[item|dict(ref=item['src'])])))
+    cfg = edit.read(p/'project.json')
+    edit.write(p/'project.json',dict(cfg,exports=[rec]))
+    change(p,1,dict(op='delete',id='a'))
+    args = dict(projectId='P',assetId=item['assetId'])
+    def lookup(scope=None):
+        ctx = ops_registry.Ctx(root=p.parent.parent,scope_project=scope)
+        return ops_registry.call('edit.usage',args,ctx)['result']
+    found = lookup()
+    assert [(r['projectId'],r['version'],r['id']) for r in found['uses']]==[('P','v001','a'),('P-COPY',None,'a')]
+    assert len(lookup('P')['uses'])==1
+    video.write_bytes(b'different')
+    assert lookup('P')['uses']==[] and lookup('P')['unverified']==[dict(projectId='P',version='v001')]
+
+
+def test_audio_thumbnail_bad_preview_and_tag_limits(project):
+    import subprocess
+    p = project
+    wav = subprocess.check_output(['ffmpeg','-v','error','-f','lavfi','-i','sine=duration=1','-f','wav','-'])
+    item = edit.upload(p.parent.parent,p.name,'音效.wav',wav,tags='声音')
+    assert item['seconds']==pytest.approx(1) and not item['previewError']
+    assert (p.parent.parent/item['thumbnail']).read_bytes().startswith(b'\xff\xd8')
+    broken = edit.upload(p.parent.parent,p.name,'损坏.mp4',b'bad')
+    assert broken['previewError'] and not broken['thumbnail'] and not broken['seconds']
+    before = (p/'assets/assets.json').read_bytes()
+    with pytest.raises(edit.Error,match='标签'):
+        edit.upload(p.parent.parent,p.name,'音效.wav',wav,tags=','.join(map(str,range(21))))
+    assert before==(p/'assets/assets.json').read_bytes()
+
+
+def test_usage_shared_catalog_font(project):
+    p = project
+    root = p.parent.parent
+    font = root/'media/fonts/sample.ttf'
+    font.parent.mkdir(parents=True)
+    font.write_bytes(b'font fixture')
+    edit.write(root/'media/catalog.json',dict(assets=[dict(assetId='FONT-1',file='media/fonts/sample.ttf')]))
+    op = title()
+    op['clip']['fontSrc']='media/fonts/sample.ttf'
+    change(p,0,op)
+    assert request(p,'assets')['assets'][0]['assetId']=='FONT-1'
+    use, = request(p,'usage',assetId='FONT-1')['uses']
+    assert (use['projectId'],use['id'],use['track'],use['frame'],use['end'])==('P','a','title',0,90)

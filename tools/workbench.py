@@ -328,7 +328,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 if "file" not in files:
                     raise api.WorkbenchError("FILE_MISSING", "请选择文件")
                 data = edit.upload(self.root, pid, *files["file"], supplement=fields.get("supplement") == "on",
-                                   **{k: fields[k] for k in ("source", "purpose", "license") if k in fields})
+                                   **{k: fields[k] for k in ("source", "purpose", "license", "tags") if k in fields})
             else:
                 data = edit.dispatch(self.root, pid, action, self._read_json_body(), human=True, jobs=self.jobs)
             self._send_json(200, data)

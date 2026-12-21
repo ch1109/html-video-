@@ -988,6 +988,9 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
             return presets(root,action,a)
         if action == "media":
             return media.prepare(p, a["src"], a["mode"])
+        if action == 'usage':
+            from tools import edit_usage
+            return edit_usage.lookup(root,a['assetId'],pid if a.get('currentOnly') else None)
         if action == "assets":
             return {"assets": media.catalog(p)}
         with project_lock(p):
@@ -1116,7 +1119,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
         raise Error("EDIT_INVALID", f"剪辑参数或文件无效 {exc}") from exc
 
 
-def upload(root, pid, name, data, *, source="", purpose="", license="unknown", supplement=False):
+def upload(root, pid, name, data, *, source="", purpose="", license="unknown", supplement=False, tags=""):
     p = api.safe_resolve(root, f"projects/{api.validate_ident(pid)}")
     name = Path(name).name
     require(
@@ -1131,6 +1134,9 @@ def upload(root, pid, name, data, *, source="", purpose="", license="unknown", s
         require(all(isinstance(v, str) and len(v) <= 500 for v in (source, purpose)),
                 f"{name} 的来源和用途各限 500 字")
         require(license in media.UPLOAD_LICENSES, f"{name} 的授权类型无效")
+        require(isinstance(tags,str) and len(tags)<=500, '标签总长度不能超过 500 字')
+        labels = list(dict.fromkeys(t.strip() for t in re.split('[,，]',tags) if t.strip()))
+        require(len(labels)<=20 and all(len(t)<=40 for t in labels), '最多 20 个标签，每个不超过 40 字')
         fields = dict(source=source.strip(), purpose=purpose.strip(), license=license)
         if license == "commercial-ok":
             require(fields["source"] and fields["purpose"], f"{name} 标为可商用前，请填写来源和用途")
@@ -1150,19 +1156,26 @@ def upload(root, pid, name, data, *, source="", purpose="", license="unknown", s
                     f"{name} 的原登记路径无效")
             old = api.safe_resolve(p, row["path"])
             require(old.is_file() and file_sha256(old) == digest, f"{old.name} 已丢失或改变，请先恢复原件")
+            original = row.copy()
             if supplement is True and row.get("license") == "unknown":
                 require(all(not row.get(k) or row[k] == fields[k] for k in ("source", "purpose")),
                         f"{old.name} 已有来源或用途与本次不同，未覆盖")
                 row.update(fields)
-                write(registry, doc)
             require(all(row.get(k) == v for k, v in fields.items()),
                     f"{name} 与 {old.name} 内容相同但登记不同，未覆盖原授权")
+            if labels:
+                row['tags'] = list(dict.fromkeys(row.get('tags',[])+labels))
+                require(len(row['tags'])<=20, '合并后超过 20 个标签')
+            if not media.thumbnail_path(p,media.reference(p,old)).is_file():
+                media.describe_import(p,old,row)
+            if row != original:
+                write(registry,doc)
             return media.import_item(p, old, row, cfg)
         require(not supplement, f"{name} 没有匹配的待确认文件，请核对原件")
         uid = uuid.uuid4().hex
         dest = api.safe_resolve(p, "edit/imports/" + uid[:8] + "-" + name)
         row = dict(id="AST-" + uid, path=dest.relative_to(p).as_posix(), type=media.kind(name),
-                   provider="edit-upload", originalName=name, sha256=digest, **fields)
+                   provider="edit-upload", originalName=name, sha256=digest, tags=labels, **fields)
         doc["assets"].append(row)
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as f:
@@ -1170,6 +1183,7 @@ def upload(root, pid, name, data, *, source="", purpose="", license="unknown", s
                 f.write(data)
                 f.flush()
                 os.fsync(f.fileno())
+                media.describe_import(p,dest,row)
                 write(registry, doc)
             except Exception:
                 dest.unlink(missing_ok=True)

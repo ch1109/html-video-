@@ -77,8 +77,19 @@ def meta(f):
 UPLOAD_LICENSES = ("unknown", "commercial-ok", "restricted", "reference-only", "forbidden")
 
 
+def thumbnail_path(p, ref):
+    f = source(p,ref)
+    st = f.stat()
+    key = hashlib.sha256(f'thumb1:{ref}:{st.st_mtime_ns}:{st.st_size}'.encode()).hexdigest()[:24]
+    return api.safe_resolve(p, f'edit/cache/{key}.jpg')
+
+
 def import_item(p, path, row, cfg):
-    return dict(src=reference(p, path), kind=kind(path), name=path.name, group="导入",
+    ref = reference(p,path)
+    thumb = thumbnail_path(p,ref)
+    return dict(tags=row.get('tags',[]), seconds=row.get('seconds'),
+                thumbnail=reference(p,thumb) if thumb.is_file() else None,
+                previewError=row.get('previewError'), src=reference(p, path), kind=kind(path), name=path.name, group="导入",
                 assetId=row.get("id"), source=row.get("source", ""), purpose=row.get("purpose", ""),
                 license=row.get("license", "unknown"), sha256=row.get("sha256", ""),
                 missingFields=asset_licenses.import_gaps(row, cfg))
@@ -124,7 +135,12 @@ def catalog(p):
             if group == "导入":
                 out.append(import_item(p, f, index.get(ref, {}), cfg))
             else:
-                out.append(dict(src=ref, kind=kind(f), name=f.name, group=group))
+                item = dict(src=ref, kind=kind(f), name=f.name, group=group)
+                if row := index.get(ref):
+                    item['assetId'] = row.get('assetId') or row.get('id')
+                    if isinstance(row.get('tags'),list):
+                        item['tags'] = [tag for tag in row['tags'] if isinstance(tag,str)]
+                out.append(item)
     return sorted(
         out,
         key=lambda a: (
@@ -251,12 +267,30 @@ def seed(p, cfg):
     )
 
 
+def describe_import(p, path, row):
+    if kind(path)=='font' or path.suffix.lower()=='.svg':
+        return
+    try:
+        preview = prepare(p,reference(p,path),'thumbnail')
+        if preview.get('seconds'):
+            row['seconds'] = preview['seconds']
+        row.pop('previewError',None)
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError, api.WorkbenchError):
+        row['previewError'] = '无法生成预览，请核对格式或文件内容'
+
+
 def prepare(p, ref, mode):
     f = source(p, ref)
     typ = kind(f)
     if not f.is_file():
         raise api.WorkbenchError("MISSING_MEDIA", "素材已丢失", 404)
-    info = meta(f) if typ in ("audio", "video") else {}
+    if mode == 'thumbnail' and typ in ('audio','video'):
+        raw = subprocess.check_output(['ffprobe','-v','error','-protocol_whitelist','file,pipe',
+                                       '-show_entries','format=duration','-of','json',str(f)],
+                                      timeout=20,stderr=subprocess.DEVNULL)
+        info = dict(seconds=float(json.loads(raw)['format'].get('duration') or 0))
+    else:
+        info = meta(f) if typ in ("audio", "video") else {}
     if mode == "info":
         return info
     stamp = f"strip2:{ref}:{f.stat().st_mtime_ns}:{f.stat().st_size}:{mode}"
@@ -269,10 +303,12 @@ def prepare(p, ref, mode):
         else api.safe_resolve(p.parent.parent, "previews/edit-cache/" + p.name)
     )
     cache.mkdir(parents=True, exist_ok=True)
-    ext = {"wave": "json", "proxy": "mp4", "strip": "jpg"}.get(mode)
+    ext = {"wave": "json", "proxy": "mp4", "strip": "jpg", "thumbnail":"jpg"}.get(mode)
     if not ext:
         raise api.WorkbenchError("EDIT_MEDIA", "未知预览类型")
     dest = cache / f"{key}.{ext}"
+    if mode == 'thumbnail':
+        dest = cache / thumbnail_path(p,ref).name
     if not dest.exists():
         cmd = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(f)]
         with tempfile.NamedTemporaryFile(
@@ -280,7 +316,16 @@ def prepare(p, ref, mode):
         ) as tmp:
             temp = Path(tmp.name)
         try:
-            if mode == "wave":
+            if mode == 'thumbnail':
+                if typ == 'font' or f.suffix.lower()=='.svg':
+                    raise api.WorkbenchError('EDIT_MEDIA','字体和矢量图使用原生预览')
+                args = (['-filter_complex','showwavespic=s=320x180:colors=0x57f3da'] if typ=='audio' else
+                        ['-vf','scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:(oh-ih)/2'])
+                subprocess.run(cmd[:5]+['-protocol_whitelist','file,pipe']+cmd[5:]+args+
+                               ['-frames:v','1','-q:v','4',str(temp)],check=True,timeout=60,capture_output=True)
+                if not temp.stat().st_size:
+                    raise api.WorkbenchError('EDIT_MEDIA','未解码出预览画面')
+            elif mode == "wave":
                 if not info.get("audio"):
                     return {"peaks": []}
                 data = subprocess.check_output(

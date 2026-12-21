@@ -16,6 +16,7 @@ export type Doc = {
   engine: string;
 };
 export type Asset = { name: string; src: string; kind: string; group: string;
+  assetId?: string; tags?: string[]; thumbnail?: string; seconds?: number; previewError?: string;
   source?: string; purpose?: string; license?: string; sha256?: string; missingFields?: string[];
 };
 export type Op = {
