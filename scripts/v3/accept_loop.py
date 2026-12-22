@@ -120,6 +120,8 @@ def main():
                        ('pair', [PYTHON, '-m', 'tests.editor_pair_render']),
                        ('visual', [PYTHON, '-m', 'tests.editor_visual_render']),
                        ('gain', [PYTHON, '-m', 'tests.editor_gain']),
+                       ('variants', [PYTHON, '-m', 'tests.editor_variants']),
+                       ('canvas', [PYTHON, '-m', 'tests.test_edit_canvas']),
                        ('delivery', [PYTHON, 'tests/editor_delivery.py']),
                        ('interrupt', [PYTHON, '-m', 'tests.editor_interrupt']),
                        ('migration', [PYTHON, '-m', 'tests.editor_migration'])])
