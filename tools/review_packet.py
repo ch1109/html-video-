@@ -225,6 +225,45 @@ def build(project: str | Path, out: Path | None = None, previous: str | None = N
     return res
 
 
+def record_review(project: str | Path, version: str, video_sha: str, reviewer: str, status: str, conclusion: str,
+                  issues: list[dict] | None = None) -> dict:
+    """把独立评审结论写到 review/<版本>.independent.json。评审者须给出所看视频的摘要，与登记和实际文件不符时不采信。
+
+    只有最新版可写，已批准的版本不可改写。同版重评时旧结论保留在 history。
+    """
+    from datetime import datetime
+
+    from tools._atomic import write_json
+    from tools._workspace import WorkbenchError, _ensure_writable, safe_resolve
+    from tools.workbench_feedback import project_lock
+
+    p = Path(project)
+    reviewer, conclusion = str(reviewer).strip(), str(conclusion).strip()
+    if not reviewer or not conclusion or status not in ("pass", "needs-changes"):
+        raise WorkbenchError("REVIEW_INVALID", "评审须写明评审者、结论和是否通过", 400)
+    with project_lock(p):
+        _ensure_writable(p)
+        cfg = _j(p / "project.json") or {}
+        exports = cfg.get("exports") or []
+        latest = exports[-1] if exports else {}
+        if not latest or latest.get("version") != version:
+            raise WorkbenchError("STALE_VERSION", "只能评审最新一版成片", 409)
+        if cfg.get("status") == "approved":
+            raise WorkbenchError("PROJECT_APPROVED", "作品已由用户批准，评审记录不能再改", 409)
+        video = safe_resolve(p, str(latest.get("path") or ""))
+        if not video.is_file() or not latest.get("sha256") or not video_sha == latest["sha256"] == file_sha256(video):
+            raise WorkbenchError("REVIEW_VIDEO_MISMATCH", "评审所看的视频与本版成片不是同一个文件，未采信", 409)
+        out = safe_resolve(p, f"review/{version}.independent.json")
+        old = _j(out)
+        history = [*(old.pop("history", None) or []), old] if isinstance(old, dict) else []
+        data = {"version": version, "videoSha256": video_sha, "reviewer": reviewer, "status": status,
+                "conclusion": conclusion, "issues": issues or [],
+                "createdAt": datetime.now().isoformat(timespec="seconds"), **({"history": history} if history else {})}
+        out.parent.mkdir(exist_ok=True)
+        write_json(out, data)
+    return {"path": out.relative_to(p.resolve()).as_posix(), "review": data}
+
+
 def build_compare(compare_dir: str | Path, out: Path | None = None,
                   not_covered: list[str] | None = None) -> Result:
     """组装双版本盲序对照复核包（S2 R1.4）：绝不暴露 blind-key.json、项目 ID 或创作假设。"""

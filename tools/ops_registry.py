@@ -492,6 +492,13 @@ def h_fb_mark(ctx, a):
     return {"item": it}
 
 
+def h_review_record(ctx, a):
+    from tools import review_packet
+    _, proj = _project(ctx, a)
+    return review_packet.record_review(proj, a["version"], a["videoSha256"], a["reviewer"], a["status"],
+                                       a["conclusion"], a.get("issues"))
+
+
 def h_fb_resume(ctx, a):
     from tools import revision_inbox
     _, proj = _project(ctx, a)
@@ -999,6 +1006,12 @@ def _build() -> dict[str, Op]:
            _obj({"projectId": S_PID, "feedbackId": S_STR, "claimId": S_STR, "status": {"enum": ["in_progress", "fixed", "open", "reopened"]},
                  "version": S_VER, "note": S_STR}, ("projectId", "feedbackId", "status")),
            "project", h_fb_mark, rest=(("PATCH", PP + "/feedback/([^/]+)"),)),
+        Op("review.record", "独立评审者提交对最新一版的结论。制作者不得自评，也不得代用户填写人工复核。videoSha256 由评审者对所看文件计算，不符即拒收；是否批准仍由用户决定",
+           _obj({"projectId": S_PID, "version": S_VER, "videoSha256": S_STR, "reviewer": S_STR,
+                 "status": {"enum": ["pass", "needs-changes"]}, "conclusion": S_STR,
+                 "issues": {"type": "array", "items": _obj({"frame": S_INT, "note": S_STR}, ("note",))}},
+                ("projectId", "version", "videoSha256", "reviewer", "status", "conclusion")),
+           "project", h_review_record),
         Op("feedback.handoff", "修订交接指令：把待处理批注整理成一段给 Agent 会话的话（ids 缺省为全部待处理）",
            _obj({"projectId": S_PID, "ids": {"type": "string", "description": "逗号分隔的批注编号，如 FB-001,FB-003"}},
                 ("projectId",)),

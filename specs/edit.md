@@ -170,7 +170,7 @@ CLI 通过 `tools/ops.py` 调用，MCP 将点号换成下划线，例如 `edit_a
 
 每次剪辑导出在 `exports/vNNN.manifest.json` 保存时间线、分镜、当次剪辑检查与素材授权盘点、成片和审片时间线摘要、渲染源文件与依赖清单摘要。请另行保留源素材和运行环境。系统跳过中断残留的版本号。旧版无法核对环境时，请复制项目再导出，不补写历史证据。
 
-独立评审在 `review/vNNN.independent.json` 写入 `version`、匹配成片的 `videoSha256`、`reviewer`、`conclusion` 和 `status`。仅 `pass` 可用。没有可用独立评审时，用户实际看片并勾选人工复核后才能批准。新导出绑定复核记录，旧批准记录保留原有兼容逻辑。
+独立评审者用 `review.record` 提交结论。评审者须对自己所看的文件计算 `videoSha256`，与登记或实际成片不符时拒收。只能评审最新一版，已批准的版本不能改写，同版重评时旧结论留在 `history`。制作者不得自评。记录在 `review/vNNN.independent.json` 写入 `version`、匹配成片的 `videoSha256`、`reviewer`、`conclusion` 和 `status`。仅 `pass` 可用。没有可用独立评审时，用户实际看片并勾选人工复核后才能批准。新导出绑定复核记录，旧批准记录保留原有兼容逻辑。
 
 正式商用默认开启。交付时重查 `media/catalog.json`、项目 `assets/assets.json` 和对应素材元数据。逐项登记 `commercial-ok`，或为 `restricted` 登记含 `approvedBy`、`projectId` 和 `purpose` 的 `commercialApproval`。项目编号、用途必须与项目一致。缺失、冲突或仅在分镜内声明商用许可均无法通过正式商用检查。技术检查无法证明授权材料本身真实有效。
 
