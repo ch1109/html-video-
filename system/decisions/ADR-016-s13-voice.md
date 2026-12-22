@@ -1,7 +1,7 @@
 # ADR-016 · S13-P2 声音达标：本机离线中文 AI 配音，用户配音一步到位
 
 - **日期**：2026-12-10
-- **状态**：已实施，见 T0–T4；**默认引擎等用户本人盲听打分后再定**，见 §5
+- **状态**：已实施，见 T0–T4；默认引擎 2026-12-23 由 Claude 受用户委托选定，真人听审未做，见 §5
 - **前置**：规格 `specs/S13-polish/p2-*.md`。用户原话「P2 全按推荐」，即授权 Claude 按推荐执行 Q1–Q5，记录见 `specs/S13-polish/decisions.md`
 - **证据**：`specs/S13-polish/evidence/p2-t0-tts.md`
 - **与既有决定的关系**：`tools/tts_preview.py`（macOS `say`）不删除，降级为「占位配音」，没装本机 TTS 时作兜底。对齐仍走 FunASR。
@@ -39,7 +39,18 @@
 - CosyVoice 的 hyperpyyaml 会顺带导入训练模块，`lightning`、`gdown`、`matplotlib`、`wget` 不能省。`openai-whisper` 和 `wget` 需要 `--no-build-isolation`。
 - Qwen3 的音色名是小写。导入时的「SoX could not be found」只是警告。
 
-## 5. 待用户决定
+## 5. 默认引擎（2026-12-23，Claude 代评）
 
-- **盲听打分**：`projects/P-TASK-20261208-01/review/listen-test/index.html`，A/B/C 是现状占位、Qwen3、CosyVoice3。用户把页面给出的一行评分交给 Agent，由 `tools/listen_test.py reveal` 揭晓并写 `result.json`（`ratedBy: user`）。
-- 默认引擎目前代码里是 `qwen3-tts`（快，不需要参考声）。打分后照分数定：用户给的最高分仍然不够发布，就照实写明 AI 配音只供预览，等 C1 真人配音样本。
+用户要求 Claude 代为测试评分。Claude 听不到声音，只能测量，因此**不代表音色自然度已经确认**。分数在揭晓前写入 `projects/P-TASK-20261208-01/review/listen-test/agent-rating.json`，没有走 `listen_test.py reveal`（它只记用户本人的分）。
+
+| 盲测标签 | 引擎 | 代评分 | 字错率 | 停顿起伏（标准差） | 99% 能量频带上限 |
+|---|---|---|---|---|---|
+| A | CosyVoice3 | 4 | 0% | 0.34 s | 5.6 kHz |
+| B | Qwen3-TTS | 3 | 1.59% | 0.20 s | 10.0 kHz |
+| C | 占位 `say` | 2 | 0.79% | 0.02 s | 7.9 kHz |
+
+揭晓后另用两份脚本复核（字错率，Qwen3 / CosyVoice3）：《一百杯之后》1.53% / 0%，《来信如何变成声音》4.92% / 1.64%。Qwen3 把「剪辑师把它们」读成了「简直是把他们」。
+
+- **决定**：默认 `cosyvoice3`。未安装时退回 `qwen3-tts`。带语气指令或使用其他音色时自动用 `qwen3-tts`。
+- **代价**：合成更慢（62 秒的配音约 215 秒，Qwen3 约 148 秒，两者同时运行时测得），高频偏少，声音可能偏闷。
+- **仍待用户**：听一遍 `review/listen-test/index.html`。用户的评分优先于本次代评。

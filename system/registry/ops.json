@@ -2747,7 +2747,7 @@
     },
     {
       "id": "project.tts_local",
-      "summary": "本机中文 AI 配音（Qwen3-TTS 预置音色等，离线、可商用授权、不克隆真人）：按句合成、语速调到目标字/秒、读音词表 inputs/pronounce.json、逐句回听字错率；产出 inputs/voice-tts.wav + voice-tts.json，之后再 align_audio（长任务）",
+      "summary": "本机中文 AI 配音（默认 CosyVoice3，带语气指令或换音色时用 Qwen3-TTS，离线、可商用授权、不克隆真人）：按句合成、语速调到目标字/秒、读音词表 inputs/pronounce.json、逐句回听字错率；产出 inputs/voice-tts.wav + voice-tts.json，之后再 align_audio（长任务）",
       "level": "project",
       "long": true,
       "params": {

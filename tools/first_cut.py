@@ -1072,7 +1072,7 @@ def run_first_cut(
                 res.nextAction = "上传 inputs/voice.* 或传入 auto_tts=True 生成占位配音"
                 return res
             tts_out = proj_dir / "inputs" / "voice-tts.wav"
-            use_local = tts_local.installed().get(tts_local.DEFAULT_ENGINE, False)
+            use_local = any(tts_local.installed().values())
             step = "tts_local" if use_local else "tts_preview"
             _log(f"正在生成{'本机 AI' if use_local else '占位'}配音 inputs/voice-tts.wav...")
             try:

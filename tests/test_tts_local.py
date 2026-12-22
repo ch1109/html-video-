@@ -69,3 +69,12 @@ def test_voice_source_kind() -> None:
     assert tl.voice_source_kind({"engine": "cosyvoice3"}) == "tts-local"
     assert tl.voice_source_kind({"engine": "say"}) == "tts-preview"
     assert tl.voice_source_kind(None) == "tts-preview"  # 没有旁挂说明的历史 voice-tts 一律按占位
+
+
+def test_pick_engine_prefers_default_and_falls_back(monkeypatch):
+    both = {"qwen3-tts": True, "cosyvoice3": True}
+    monkeypatch.setattr(tl, "installed", lambda: both)
+    assert tl.pick_engine() == tl.pick_engine("serena") == "cosyvoice3"
+    assert tl.pick_engine("vivian") == tl.pick_engine("serena", "语气平静") == "qwen3-tts"
+    monkeypatch.setattr(tl, "installed", lambda: both | {"cosyvoice3": False})
+    assert tl.pick_engine() == "qwen3-tts"

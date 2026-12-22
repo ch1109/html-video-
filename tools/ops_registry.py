@@ -750,7 +750,7 @@ _JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = 
     ("project.tts_preview", "tts_preview", "用本机语音生成占位配音（仅预览，非正式配音）",
      {"voice": S_STR, "rate": S_INT}, ("voice", "rate")),
     ("project.tts_local", "tts_local",
-     "本机中文 AI 配音（Qwen3-TTS 预置音色等，离线、可商用授权、不克隆真人）：按句合成、语速调到目标字/秒、"
+     "本机中文 AI 配音（默认 CosyVoice3，带语气指令或换音色时用 Qwen3-TTS，离线、可商用授权、不克隆真人）：按句合成、语速调到目标字/秒、"
      "读音词表 inputs/pronounce.json、逐句回听字错率；产出 inputs/voice-tts.wav + voice-tts.json，之后再 align_audio",
      {"engine": {"enum": ["qwen3-tts", "cosyvoice3"]}, "voice": S_STR, "rate": {"type": "number", "minimum": 3.0, "maximum": 6.5},
       "instruct": S_STR}, ("engine", "voice", "rate", "instruct")),

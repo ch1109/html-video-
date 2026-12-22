@@ -48,7 +48,7 @@ ENGINES: dict[str, dict[str, str]] = {
                    "modelId": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512@29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
                    "license": "Apache-2.0"},
 }
-DEFAULT_ENGINE, DEFAULT_VOICE, DEFAULT_RATE = "qwen3-tts", "serena", 4.5
+DEFAULT_ENGINE, DEFAULT_VOICE, DEFAULT_RATE = "cosyvoice3", "serena", 4.5
 
 
 class TTSError(RuntimeError):
@@ -151,6 +151,14 @@ def installed() -> dict[str, bool]:
             for name, spec in ENGINES.items()}
 
 
+def pick_engine(voice: str = "", instruct: str = "") -> str:
+    """未指定引擎时的选择：语气指令和其他预置音色只有 Qwen3 支持；默认引擎没装就用另一个。"""
+    if instruct or (voice and voice != DEFAULT_VOICE):
+        return "qwen3-tts"
+    have = installed()
+    return next((e for e in (DEFAULT_ENGINE, *ENGINES) if have.get(e)), DEFAULT_ENGINE)
+
+
 def _lev(a: str, b: str) -> int:
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
@@ -241,8 +249,9 @@ def _worker_job(engine: str, voice: str, instruct: str, out_dir: Path, spoken: l
     return job
 
 
-def synthesize(project: str | Path, *, engine: str = DEFAULT_ENGINE, voice: str = DEFAULT_VOICE,
+def synthesize(project: str | Path, *, engine: str = "", voice: str = DEFAULT_VOICE,
                rate: float = DEFAULT_RATE, instruct: str = "", qc: bool = True) -> Result:
+    engine = engine or pick_engine(voice, instruct)
     res = Result(tool="tts_local")
     proj = Path(project).resolve()
     try:
@@ -318,7 +327,7 @@ def synthesize(project: str | Path, *, engine: str = DEFAULT_ENGINE, voice: str 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", required=True)
-    ap.add_argument("--engine", default=DEFAULT_ENGINE, choices=sorted(ENGINES))
+    ap.add_argument("--engine", default="", choices=["", *sorted(ENGINES)], help="不填则自动选择，优先 cosyvoice3")
     ap.add_argument("--voice", default=DEFAULT_VOICE)
     ap.add_argument("--rate", type=float, default=DEFAULT_RATE, help="目标语速（字/秒）")
     ap.add_argument("--instruct", default="", help="语气指令（仅 qwen3-tts）")

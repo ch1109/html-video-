@@ -233,11 +233,11 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 | 能力 | 入口 | 说明 |
 |---|---|---|
 | 安装 | `scripts/install/qwen3tts.sh`，再运行 `scripts/install/cosyvoice3.sh` | 两个模型都是 Apache-2.0；版本固定、依赖带哈希锁定、大文件可续传并核对 sha256；装到 `~/.avs-tools/` |
-| AI 配音 | `project.tts_local`；工作台「AI 配音」按钮 | 默认 Qwen3-TTS 音色 serena，目标语速 4.5 字/秒，读音词表写在 `inputs/pronounce.json`，逐句回听字错率；产出 `inputs/voice-tts.wav` 和 `.json` |
+| AI 配音 | `project.tts_local`；工作台「AI 配音」按钮 | 默认 CosyVoice3 音色 serena，没装时用 Qwen3-TTS；带语气指令或换音色时用 Qwen3-TTS。目标语速 4.5 字/秒，读音词表写在 `inputs/pronounce.json`，逐句回听字错率；产出 `inputs/voice-tts.wav` 和 `.json` |
 | 真人配音 | 工作台「导入配音」；`project.voice_prepare` | 自动派生响度归一版 `voice-norm.wav`，原件不动；有脚本时核对内容，对不上就停下 |
 | 盲听 | `tools/listen_test.py build/reveal` | 随机标成 A/B/C，评分只记用户本人给的分 |
 
-配音来源在工作台和交付说明里分成三种：真人 / AI / 占位。默认引擎**待用户盲听打分**（`projects/P-TASK-20261208-01/review/listen-test/`）。
+配音来源在工作台和交付说明里分成三种：真人 / AI / 占位。默认引擎由 Claude 受用户委托按客观测量选定，**没有真人听过**，用户可随时改听后再定（见 ADR-016 §5）。
 
 ## 工作台改版：同一句话、同一个镜头、同一个版本（S14，2026-12-10）
 

@@ -2360,9 +2360,6 @@ class JobManager:
             sp, _ = _find_script_path(proj_dir)
             if not sp.is_file():
                 raise WorkbenchError("SCRIPT_MISSING", "请先保存项目脚本再生成配音", 400)
-            engine = str(params.get("engine") or tts_local.DEFAULT_ENGINE)
-            if engine not in tts_local.ENGINES:
-                raise WorkbenchError("INVALID_PARAM", f"engine 须为 {'/'.join(tts_local.ENGINES)} 之一", 400)
             voice = str(params.get("voice") or tts_local.DEFAULT_VOICE).strip()
             if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}", voice):
                 raise WorkbenchError("INVALID_PARAM", f"非法音色参数：{voice!r}", 400)
@@ -2375,6 +2372,9 @@ class JobManager:
             instruct = str(params.get("instruct") or "")
             if len(instruct) > 200 or "\n" in instruct:
                 raise WorkbenchError("INVALID_PARAM", "语气指令须为 200 字以内的单行文字", 400)
+            engine = str(params.get("engine") or tts_local.pick_engine(voice, instruct))
+            if engine not in tts_local.ENGINES:
+                raise WorkbenchError("INVALID_PARAM", f"engine 须为 {'/'.join(tts_local.ENGINES)} 之一", 400)
             cmd = [py, str(self.root / "tools" / "tts_local.py"), "--project", str(proj_dir),
                    "--engine", engine, "--voice", voice, "--rate", str(rate)]
             return cmd + (["--instruct", instruct] if instruct else [])
