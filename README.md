@@ -33,7 +33,7 @@
 >
 > **[导演预演、创作偏好与画幅副本](specs/S19-direction/README.md)**　先听分镜节奏，记下希望保留或避免的做法，再试多种画幅。
 >
-> 当前在做的事和等你决定的事见 `specs/S13-polish/decisions.md`；PRD 开头有一页「当前状态」。
+> 当前在做的事和等你决定的事见 [持续研发台账](specs/V3/loop.md)；范围见 PRD 开头的「V3.0 本地候选范围」。S13 的决定记录保留在 `specs/S13-polish/decisions.md`。
 
 通用 Agent-First 视频创作工作室：**学习优秀作品的风格基因 → 面向新内容独立创作 → 忠实迁移与创造性演进 → 用实际视频验证质量**。质量优先，效率仅优化无效重复。所有已实现能力、适用范围与超越结论须真实验证。
 
@@ -191,7 +191,7 @@ V2.2 保留 V2.1 原文件与版本；本目录是新的完整文档基线。合
 
 | 能力 | 入口 | 实测范围 |
 |---|---|---|
-| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 90 个操作（S15 后），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
+| 操作注册表 | `tools/ops_registry.py` → `system/registry/ops.json` | 138 个操作（V3.0），分五级：read / project / library-add / external / human；`tests/test_ops_parity.py` 保证工作台每条路由都已登记 |
 | 通用 CLI | `tools/ops.py list \| describe \| call <op> --json '{…}'` | 对克隆的临时项目跑通 plan → render → 质检结论，结果与 `studio.py` 一致；拒绝类错误码结构化返回 |
 | MCP 服务 | `tools/mcp_server.py`（`.mcp.json` 登记为 `avs`，`mcp==2.3.0`，`scripts/install/mcp.sh`） | stdio 传输，自身零网络连接；长任务返回 jobId，`job.get` 可带 `waitSec` 等待；只挂 MCP 的全新 Claude 会话从零做到 checked |
 | 与工作台同时运行 | `.workbench/jobs/` 跨进程共享 | 任务互相可见；同项目写任务跨进程互斥；任意一方重启都不误标另一方的运行中任务 |

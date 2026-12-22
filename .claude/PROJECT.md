@@ -83,6 +83,16 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
+### V3 剪辑台（2026-12-23，单一来源：`specs/V3/loop.md`，协议：`specs/edit.md`）
+- 人工剪辑写在 `edit/timeline.json`，引擎出片不读它。引擎版会记 `omitsEdit`，看片页标「不含人工剪辑」，批准前须确认。
+- 独立动画按片段固定画面版本（`canvasSrc`，快照在 `edit/canvas/`）。改 `output_video.html` 前先 `edit.open`，改完逐镜 `upgradeCanvas`。工程尚未固定时先改源文件，旧画面找不回来。
+- 踩坑：
+  - 按键连发时每次 `seek` 都同步渲染，嵌套超过 50 次触发 React #185 并丢一帧。连续步进一律走 `step()` 合并。核对命令 `node tests/editor_seek_stress.mjs`；
+  - Remotion 默认从 3000 端口探测，`node_loopback_only.cjs` 会让探测误判空闲。`_remotion.build_cmd` 已自动传随机空闲端口，不要自己拼 `remotion render`；
+  - `tools/edit*.py` 只依赖 `tools/_workspace.py`，不要再引入 `workbench_api`；
+  - 改了操作注册表要跑 `tools/ops.py export`。
+- **待用户本人**：真实作品签收、配音盲听、授权底片与录音、Safari / FCP / Premiere 实测环境。
+
 ### S15 工作台易用性改版（2026-12-10，ADR-018）
 - 已实施并通过全量 pytest、min_regression、validate_recipes、e2e；Claude 模拟走查见 `specs/S15-usability/evidence/walkthrough.md`。
 - **待用户本人走查（A7）**：不开高级功能，从「待我处理」走一遍看片 → 提意见 → 确认修改 → 验收下载，按反馈迭代。
@@ -96,7 +106,7 @@
 - 已实施 M1–M4 和 e2e J9。走查全部由 Claude 模拟，**工作台好不好用、演示片 v002 好不好看，待用户本人走查**。
 - 遗留：演示片分镜边界（21.5 秒）与画面实际切换点（约 22.6 秒）不一致；风格卡的三处时刻是估计值；素材库没有可商用图片，图片的去背景和放大没有做浏览器实测。
 
-### 当前（2026-12-10，S13 打磨阶段，单一来源：`specs/S13-polish/decisions.md`）
+### S13 打磨阶段（2026-12-10，历史记录：`specs/S13-polish/decisions.md`）
 - 路线：P1 清账减负（已完成）→ P2 声音（T0–T4 已完成，等盲听）（本地中文 TTS / 真人配音）→ P3 提速 → P4 真实任务 → P5 审片台减法。使用者主要是用户本人加 Agent，不做安装包和多人审片。
 - **待用户本人**：A1 TASK-20261208-01 v002 打分（必做）；A2–A4 可选；C1 配音样本、C2 背景音乐来源、C3 真实脚本。
 - 已按推荐定下（用户授权）：

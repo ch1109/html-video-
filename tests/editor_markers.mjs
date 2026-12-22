@@ -34,6 +34,7 @@ export async function checkMarkers(page, api, cases, open) {
   await page.waitForFunction(() => document.querySelector('.ruler .tracklabel').textContent === '00:01:15');
   await page.click(button);
   await page.click('.markers [aria-label="删除 节拍点"]');
+  await page.waitForSelector('.markers [aria-label="删除 节拍点"]', {hidden: true});
   await page.click('.markers [aria-label="跳转 结尾"]');
   await page.waitForFunction(() => document.querySelector('.ruler .tracklabel').textContent === '00:03:00');
   await open(cases.template);
