@@ -144,7 +144,10 @@ def create_backup(project, cfg, evidence, index, version):
                            if c['kind'] == 'text' and not c.get('fontSrc')})
         if any(c['kind'] == 'canvas' for c in timeline['clips']):
             p.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(_backup_file(project, 'output_video.html'), p / 'output_video.html')
+            pages = media.canvas_ids(timeline)
+            if pages & {None, media.live_canvas(project)}:
+                shutil.copyfile(_backup_file(project, 'output_video.html'), p / 'output_video.html')
+            media.save_canvas(p, timeline, source=project)
             external.append('画布 HTML 内部引用需人工核对')
         base = {k: cfg[k] for k in ('title', 'engine', 'delivery', 'timingDriver', 'purpose', 'commercial',
                                     'commercialBlocked', 'license', 'editPolicy') if k in cfg}

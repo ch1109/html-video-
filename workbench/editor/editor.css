@@ -1112,6 +1112,13 @@ header .unsaved {
 }
 .ripple small { margin-left: auto; color: var(--faint); }
 .ripple footer { justify-content: flex-end; }
+.canvasUpdate ul { max-height: 50vh; margin: 12px 0; padding: 0; overflow: auto; list-style: none; }
+.canvasUpdate li { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.canvasUpdate li { padding: 4px 0; }
+.canvasUpdate li small { flex: 0 1 65%; text-align: right; line-height: 1.5; white-space: normal; }
+.canvasNew { color: var(--accent); }
+.canvasUpdate li > button:last-child:not(.shot) { margin-left: auto; }
+.canvasUpdate .shot { overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .toolbar .ripple input { width: 16px; height: 16px; accent-color: var(--accent); }
 .markers {
   width: min(420px, 94vw);

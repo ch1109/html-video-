@@ -45,6 +45,7 @@ import {
   type Asset,
 } from "./api";
 import { Tracks } from "./timeline";
+import { CanvasUpdate } from "./canvasUpdate";
 import { animated, Inspector, Library, Records } from "./panels";
 function App({ initial }: { initial: Doc }) {
   const [workspace] = useState(() =>
@@ -217,6 +218,7 @@ function App({ initial }: { initial: Doc }) {
         } else if (
           String(d.missing) !== String(doc.missing) ||
           d.sourceChange?.src !== doc.sourceChange?.src ||
+          JSON.stringify(d.canvasChange) !== JSON.stringify(doc.canvasChange ?? null) ||
           JSON.stringify(d.aiScope) !== JSON.stringify(doc.aiScope)
         )
           setDoc((x) => ({
@@ -224,6 +226,7 @@ function App({ initial }: { initial: Doc }) {
             missing: d.missing,
             aiScope: d.aiScope,
             sourceChange: d.sourceChange,
+            canvasChange: d.canvasChange,
           }));
       } catch (e) {
         error(e);
@@ -240,6 +243,7 @@ function App({ initial }: { initial: Doc }) {
     selected,
     doc.approved,
     doc.sourceChange?.src,
+    doc.canvasChange,
     doc.aiScope,
   ]);
   useEffect(() => {
@@ -479,6 +483,7 @@ function App({ initial }: { initial: Doc }) {
           }
         : playback.timeline,
       canvas: shown.canvas,
+      canvases: shown.canvases,
       missing: playback.missing,
       selected: playing || old ? "" : selected,
       safe,
@@ -716,6 +721,17 @@ function App({ initial }: { initial: Doc }) {
             >
               来源有新版
             </button>
+          )}
+          {doc.canvasChange && !doc.approved && !doc.readonly && (
+            <CanvasUpdate
+              change={doc.canvasChange}
+              disabled={disabled || !!drafts.batch}
+              locate={(id, frame) => {
+                select(id);
+                seek(frame);
+              }}
+              apply={apply}
+            />
           )}
           <small role="status" className={drafts.batch ? "unsaved" : ""}>
             {drafts.batch || busy ? <Clock3 /> : <CheckCheck />}

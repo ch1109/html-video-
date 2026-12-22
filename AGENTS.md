@@ -11,6 +11,7 @@
 ## 剪辑交接与批准
 
 - 先读 `edit.get` 的 `aiScope`、当前修订与锁定状态。有绑定时按原修订和原 `scope` 一次提交 `edit.apply`。遇到 `EDIT_OUT_OF_SCOPE` 请用户重选范围。禁止改写范围文件、绕过工作台锁定或代用户解除范围。
+- 改 `output_video.html` 前，已有剪辑工程的项目先调 `edit.open` 固定现有画面。改完用 `edit.apply` 的 `upgradeCanvas` 逐镜更新，人工文字会保留。
 - 剪辑台已有修订时，引擎渲染仍可出片，但新版不含人工剪辑，导出记录会写 `omitsEdit`。要保留剪辑就用 `edit.render`。交付引擎版时须向用户说明这一点。
 - 用户决定是否批准作品。检查独立评审的版本与视频摘要。人工复核仅由实际看片的用户确认，Agent 不填写 `humanReview`。旧版无法核验时保留原件并在副本重新导出。详见 `specs/edit.md`。
 

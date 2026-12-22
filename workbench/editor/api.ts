@@ -4,12 +4,19 @@ export type AiScope = {
   revision: number;
   scope: { start: number; end: number };
 };
+export type CanvasChange = {
+  src: string;
+  items: { id: string; name: string; start: number; reason: string;
+    status: "ready" | "locked" | "short" | "text" | "missing" }[];
+};
 export type Doc = {
   aiScope: AiScope | null;
   timeline: Timeline;
   title: string;
   sourceChange?: { src: string; version: string; ids: string[] };
   canvas?: string;
+  canvases?: Record<string, string>;
+  canvasChange?: CanvasChange | null;
   missing: string[];
   readonly?: string;
   approved: boolean;

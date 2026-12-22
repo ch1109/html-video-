@@ -4,6 +4,7 @@ import { checkCompare } from "./editor_compare.mjs";
 import { checkShortcuts } from "./editor_shortcuts.mjs";
 import { checkMarkers } from "./editor_markers.mjs";
 import { checkClipboard } from "./editor_clipboard.mjs";
+import { checkCanvas } from "./editor_canvas.mjs";
 import { checkRipple } from "./editor_ripple.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs/promises";
@@ -124,6 +125,7 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
       ),
     );
   const onlySelection = process.argv.includes("--selection-only");
+  const onlyCanvas = process.argv.includes("--canvas-only");
   const onlySnap = process.argv.includes("--snap-only");
   const onlyRipple = process.argv.includes("--ripple-only");
   const onlyClipboard = process.argv.includes("--clipboard-only");
@@ -135,7 +137,7 @@ except edit.Error as e:print(json.dumps({'code':e.code}))`,
   const onlyRecovery = process.argv.includes("--recovery-only");
   const onlyScale = process.argv.includes("--scale-only");
   const onlyCancel = process.argv.includes("--cancel-only");
-  const focused = onlyCancel || onlyScale || onlyRecovery || onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
+  const focused = onlyCanvas || onlyCancel || onlyScale || onlyRecovery || onlyPair || onlyVisual || onlyCompare || onlyShortcuts || onlyMarkers || onlyClipboard || onlyRipple || onlySnap || onlySelection;
   const sizes = focused || process.argv.includes("--concurrency-only") ? [] : [
     [1280, 720],
     [1440, 900],
@@ -486,6 +488,10 @@ print(edit.upload(Path(sys.argv[1]),sys.argv[2],"recover.mp4",Path(sys.argv[3]).
   if (onlyRipple || sizes.length) {
     await page.setViewport({ width: 1440, height: 1000 });
     await checkRipple(page, api, cases.landscape, open);
+  }
+  if (onlyCanvas || sizes.length) {
+    await page.setViewport({ width: 1280, height: 720 });
+    await checkCanvas(page, api, cases.portrait, open, root);
   }
   if (onlyClipboard || sizes.length) {
     await page.setViewport({ width: 1440, height: 1000 });

@@ -37,7 +37,7 @@ NUMBERS = {
     "strength": (0, 1),
 }
 FIELDS = set(NUMBERS) | set(
-    "id kind track name start duration offset src text color font fontSrc muted locked fieldLocks keyframes visualRanges gainRanges fadeIn fadeOut animation shape sceneId shotId params cue group".split()
+    "id kind track name start duration offset src text color font fontSrc muted locked fieldLocks keyframes visualRanges gainRanges fadeIn fadeOut animation shape sceneId shotId params cue canvasSrc group".split()
 )
 
 
@@ -101,14 +101,27 @@ def writable(p):
 
 def get(p, init=False):
     path = api.safe_resolve(p, "edit/timeline.json")
-    if path.exists():
-        return read(path)
     cfg = project_meta.load_cfg(p)
+    keep = init and not project_meta.readonly_reason(p) and cfg.get("status") != "approved"
+    if path.exists():
+        t = read(path)
+        # Content is unchanged, so the revision and the export fingerprint stay the same.
+        if keep and media.pin_canvas(p, t, legacy=True):
+            media.save_canvas(p, t, migrated=True)
+            write(path, t)
+        return t
     require(cfg, "找不到项目")
     t = media.seed(p, cfg)
-    if init and not project_meta.readonly_reason(p) and cfg.get("status") != "approved":
-        write(path, t)
+    if keep:
+        store(p, t)
     return t
+
+
+def store(p, t):
+    """First write of a seeded timeline."""
+    media.pin_canvas(p, t)
+    media.save_canvas(p, t)
+    write(api.safe_resolve(p, "edit/timeline.json"), t)
 
 
 def snapshot(t):
@@ -117,11 +130,13 @@ def snapshot(t):
 
 def historical(p, t, r):
     integer(r, 0, t["revision"])
-    return (
-        snapshot(t)
+    doc = (
+        copy.deepcopy(snapshot(t))
         if r == t["revision"]
         else read(api.safe_resolve(p, f"edit/history/{r}.json"))
     )
+    media.pin_canvas(p, doc, legacy=True)
+    return doc
 
 
 def index(items):
@@ -303,8 +318,9 @@ def validate(p, t):
                     <= round(info["seconds"] * t["fps"]) + 1,
                     "片段超过素材时长",
                 )
+        require("canvasSrc" not in c or c["kind"] == "canvas", "只有独立动画可以固定画布版本")
         if c["kind"] == "canvas":
-            _, cues = media.canvas(p)
+            _, cues = media.canvas(p, c.get("canvasSrc"))
             require(c.get("cue", -1) in range(len(cues)), "找不到动画镜头")
             begin = sum(q["frames"] for q in cues[: c["cue"]])
             require(
@@ -654,7 +670,7 @@ def operation(t, o, human):
         if "kind" in patch and c["kind"] != patch["kind"]:
             if patch["kind"] not in ("audio", "video"):
                 c.pop("gainRanges", None)
-            for k in ("cue", "params", "text", "fontSrc", "shape", "src"):
+            for k in ("cue", "params", "canvasSrc", "text", "fontSrc", "shape", "src"):
                 c.pop(k, None)
         c.update(patch)
         if patch.get('transition')=='none':
@@ -726,11 +742,13 @@ def source_change(p, t, cfg):
         return None
     prefix = f"projects/{p.name}/exports/"
     current = f"projects/{p.name}/{latest['path']}"
-    old = sorted({c["src"] for c in t["clips"] if (c.get("src") or "").startswith(prefix) and c["src"] != current})
+    # Canvas pictures come from the pinned page and are upgraded shot by shot.
+    clips = [c for c in t["clips"] if c["kind"] != "canvas"]
+    old = sorted({c["src"] for c in clips if (c.get("src") or "").startswith(prefix) and c["src"] != current})
     if not old or t.get("keptSource") == current:
         return None
     return dict(old=old, src=current, version=latest.get("version"),
-                ids=[c["id"] for c in t["clips"] if c.get("src") in old])
+                ids=[c["id"] for c in clips if c.get("src") in old])
 
 
 def field_changes(before, after):
@@ -813,7 +831,7 @@ def plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors):
     }
     for reason, fields in {
         "timing": ("start", "duration", "offset", "track"),
-        "source": ("kind", "src", "cue"),
+        "source": ("kind", "src", "cue", "canvasSrc"),
         "transition": ("previous", "transition", "transitionFrames", "transitionMode"),
         "mute": ("muted",),
     }.items():
@@ -823,6 +841,19 @@ def plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors):
                 changes=field_changes(t, new), ids=event["ids"], start=event["start"], end=event["end"],
                 affectedClips=sorted({c["id"] for c in affected + neighbors}),
                 highImpact={k: v for k, v in impact.items() if v})
+
+
+def upgrade_canvas(p, t, o):
+    c = index(t["clips"])[o["id"]]
+    live = media.live_canvas(p)
+    require(c["kind"] == "canvas" and c.get("canvasSrc"), "请选择独立动画片段")
+    require("src" not in o or o["src"] == live, "动画源文件又有变化，请刷新后核对")
+    require(c["canvasSrc"] != live, f"片段 {c['id']} 已是最新画面")
+    status, reason, patch = media.canvas_upgrade(p, t, c)
+    if status == "locked":
+        raise Error("EDIT_LOCKED", f"片段 {c['id']} 未更新：{reason}", 409)
+    require(patch, f"片段 {c['id']} 未更新：{reason}")
+    c.update(patch)
 
 
 def commit(p, t, action, a, human, *, dry_run=False):
@@ -841,6 +872,8 @@ def commit(p, t, action, a, human, *, dry_run=False):
     if not human and (bound := active_scope(p)):
         if action != "apply" or bound["revision"] != rev or a.get("scope") != bound["scope"]:
             raise Error("EDIT_OUT_OF_SCOPE", "请按用户交接的修订和范围提交，或请用户重新指定范围", 409, bound)
+    t = copy.deepcopy(t)
+    migrated = media.pin_canvas(p, t, legacy=True)
     new = copy.deepcopy(t)
     ops = []
     if action == "source" and human:
@@ -853,7 +886,7 @@ def commit(p, t, action, a, human, *, dry_run=False):
             require(media.source(p, change["src"]).is_file(), "新版成片不存在，请先恢复")
             for clip in new["clips"]:
                 if clip["id"] in change["ids"]:
-                    require(clip["kind"] in ("video", "audio"), "独立动画请逐镜核对后替换")
+                    require(clip["kind"] in ("video", "audio"), "请逐段核对后替换")
                     operation(new, dict(op="update", id=clip["id"], patch=dict(src=change["src"])), human)
             new.pop("keptSource", None)
     elif action == "revertai" and human:
@@ -866,7 +899,11 @@ def commit(p, t, action, a, human, *, dry_run=False):
             if o['op'] == 'detachAudio':
                 src = media.source(p, index(new['clips'])[o['id']]['src'])
                 require(src.is_file() and media.meta(src)['audio'], '源文件缺失或没有音轨')
-            operation(new, o, human)
+            if o['op'] == 'upgradeCanvas':
+                upgrade_canvas(p, new, o)
+            else:
+                operation(new, o, human)
+        media.pin_canvas(p, new)
     else:
         if action == "restore":
             target = a["target"]
@@ -945,6 +982,8 @@ def commit(p, t, action, a, human, *, dry_run=False):
         return plan_summary(t, new, event, ops, diff, trdiff, affected, neighbors)
     new["revision"] = rev + 1
     new["history"].append(event)
+    media.save_canvas(p, t, migrated=migrated)
+    media.save_canvas(p, new)
     write(api.safe_resolve(p, f"edit/history/{rev}.json"), snapshot(t))
     write(
         api.safe_resolve(p, f"edit/history/{rev + 1}.ops.json"),
@@ -974,6 +1013,8 @@ def clone(root, p, t, a):
             if not f.exists():
                 shutil.copy2(src, f)
             c[key] = media.reference(dest, f)
+    media.pin_canvas(p, doc, legacy=True)
+    media.save_canvas(dest, doc, source=p)
     write(dest / "edit/timeline.json", doc)
     return {"projectId": pid}
 
@@ -1075,7 +1116,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 end = integer(a.get("end", t["duration"]), start + 1, t["duration"])
                 require(action == "preview" or (start == 0 and end == t["duration"]))
                 if not (p / "edit/timeline.json").exists():
-                    write(p / "edit/timeline.json", t)
+                    store(p, t)
             else:
                 if action in ("apply", "restore", "undo", "redo") or (human and action in ("source", "revertai")):
                     t = commit(p, t, action, a, human)
@@ -1090,11 +1131,13 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     return dict(
                         revision=t["revision"], unchanged=True, missing=missing(p, t),
                         aiScope=active_scope(p), sourceChange=source_change(p, t, cfg),
+                        canvasChange=media.canvas_change(p, t),
                     )
                 result = dict(
                     timeline=t,
                     aiScope=active_scope(p),
                     sourceChange=source_change(p, t, cfg),
+                    canvasChange=media.canvas_change(p, t),
                     engine=cfg.get("engine"),
                     title=cfg.get("title", pid),
                     approved=cfg.get("status") == "approved",
@@ -1102,7 +1145,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     missing=missing(p, t),
                 )
                 if human and any(c["kind"] == "canvas" for c in t["clips"]):
-                    result["canvas"] = media.canvas(p)[0]
+                    result.update(media.canvas_props(p, t, strict=False))
                 return result
         if action != "separate":
             cmd = [

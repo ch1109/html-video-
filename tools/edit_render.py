@@ -38,7 +38,12 @@ ENTRY = ROOT / "workbench/editor/render.tsx"
 
 
 def fingerprint(p, t, *, legacy=False):
-    h = hashlib.sha256(json.dumps(edit.snapshot(t), sort_keys=True).encode())
+    pages = media.canvas_ids(t)
+    doc = edit.snapshot(t)
+    if len(pages) == 1:
+        # Pinning a whole timeline to one page does not change its content.
+        doc = dict(doc, clips=[{k: v for k, v in c.items() if k != "canvasSrc"} for c in t["clips"]])
+    h = hashlib.sha256(json.dumps(doc, sort_keys=True).encode())
     sources = [
         ENTRY,
         ENTRY.with_name("composition.tsx"),
@@ -47,8 +52,10 @@ def fingerprint(p, t, *, legacy=False):
     ] if legacy else []
     for path in sources + [media.source(p, ref) for ref in sorted(edit.refs(t))]:
         h.update(file_sha256(path).encode())
-    if any(c["kind"] == "canvas" for c in t["clips"]):
-        h.update(file_sha256(p / "output_video.html").encode())
+    for sha in sorted(pages, key=str):
+        if sha:
+            media.canvas(p, sha)  # Reject a missing or altered pinned page.
+        h.update((sha or file_sha256(p / "output_video.html")).encode())
     return ("sha256:" if legacy else "edit-v2:") + h.hexdigest()
 
 
@@ -315,9 +322,7 @@ def run(p, action, rev, start, end, *, publish_gate=None, use_cache=True):
         props = dict(
             timeline=edit.snapshot(t),
             files=files,
-            canvas=media.canvas(p)[0]
-            if any(c["kind"] == "canvas" for c in t["clips"])
-            else "",
+            **media.canvas_props(p, t),
         )
         edit.write(tmp / "props.json", props)
         for ref, filename in files.items():

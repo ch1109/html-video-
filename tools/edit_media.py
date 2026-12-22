@@ -12,6 +12,7 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
+from tools._atomic import write_json
 from tools import _media, asset_licenses, project_meta, project_timeline
 from tools import workbench_api as api
 
@@ -150,17 +151,163 @@ def catalog(p):
     )
 
 
-def canvas(p):
-    f = p / "output_video.html"
-    if not f.is_file():
-        return "", []
-    text = f.read_text()
+@lru_cache(64)
+def _canvas_file(path, mtime, size):
+    raw = Path(path).read_bytes()
+    text = raw.decode("utf-8")
     m = re.search(
         r"/\* AVS independent canvas v1 \*/(.*?)/\* end AVS shots \*/", text, re.S
     )
-    if not m or "window.seekTo" not in text:
-        return "", []
-    return text, json.loads(m[1])
+    found = bool(m) and "window.seekTo" in text
+    return hashlib.sha256(raw).hexdigest(), text if found else "", json.loads(m[1]) if found else []
+
+
+def _read_canvas(f):
+    if not f.is_file():
+        return "", "", []
+    st = f.stat()
+    return _canvas_file(f, st.st_mtime_ns, st.st_size)
+
+
+def canvas_path(p, sha):
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise api.WorkbenchError("EDIT_MEDIA", "画布版本编号无效")
+    return api.safe_resolve(p, f"edit/canvas/{sha}.html")
+
+
+def canvas(p, sha=None):
+    """Read the project's live page, or the immutable copy a clip is pinned to."""
+    live = _read_canvas(p / "output_video.html")
+    if sha is None:
+        return live[1:]
+    path = canvas_path(p, sha)
+    if path.is_file():
+        pinned = _read_canvas(path)
+        if pinned[0] != sha:
+            raise api.WorkbenchError("EDIT_MEDIA", "固定的画布文件已变化，请先恢复原件", 409)
+        return pinned[1:]
+    if live[0] == sha:  # Referenced in memory, not yet persisted by a write.
+        return live[1:]
+    raise api.WorkbenchError("EDIT_MEDIA", "固定的画布文件已丢失，请先恢复原件", 404)
+
+
+def live_canvas(p):
+    sha, text, _ = _read_canvas(p / "output_video.html")
+    return sha if text else None
+
+
+def canvas_ids(t):
+    """Pinned page digests in use. None stands for clips still following the live page."""
+    return {c.get("canvasSrc") for c in t["clips"] if c["kind"] == "canvas"}
+
+
+def pin_canvas(p, t, *, legacy=False):
+    """Bind unpinned canvas clips in memory. Old revisions use the page recorded at migration."""
+    if None not in canvas_ids(t):
+        return False
+    base = api.safe_resolve(p, "edit/canvas/base.json")
+    sha = json.loads(base.read_text())["sha256"] if legacy and base.is_file() else live_canvas(p)
+    if not sha:
+        return False
+    for c in t["clips"]:
+        if c["kind"] == "canvas":
+            c.setdefault("canvasSrc", sha)
+    return True
+
+
+def save_canvas(p, t, *, source=None, migrated=False):
+    """Persist every page the timeline is pinned to, before the timeline itself is written."""
+    ids = canvas_ids(t) - {None}
+    for sha in ids:
+        dest = canvas_path(p, sha)
+        if dest.is_file():
+            continue
+        origin = canvas_path(source, sha) if source else p / "output_video.html"
+        if source and not origin.is_file():
+            origin = source / "output_video.html"
+        raw = origin.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != sha:
+            raise api.WorkbenchError("EDIT_CONFLICT", "保存期间动画源文件已变化，请重试", 409)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=dest.parent, suffix=".tmp", delete=False) as tmp:
+            tmp.write(raw)
+        os.replace(tmp.name, dest)
+    base = api.safe_resolve(p, "edit/canvas/base.json")
+    if migrated and len(ids) == 1 and not base.exists():
+        write_json(base, dict(sha256=next(iter(ids))))
+
+
+def canvas_props(p, t, *, strict=True):
+    ids = canvas_ids(t)
+    pages = {}
+    for sha in ids - {None}:
+        try:
+            pages[sha] = canvas(p, sha)[0]
+        except api.WorkbenchError:
+            if strict:
+                raise
+    return dict(canvas=canvas(p)[0] if None in ids else "", canvases=pages)
+
+
+def canvas_upgrade(p, t, c, shots=None):
+    """Map one pinned clip to the live page. Return (status, reason, patch)."""
+    _, old = canvas(p, c["canvasSrc"])
+    sha = live_canvas(p)
+    _, new = canvas(p)
+    if not sha:
+        return "missing", "当前动画源文件不可用", None
+    ids = shots if shots is not None else shot_ids(p)
+    if c.get("shotId") and len(ids) == len(new):
+        i = ids.index(c["shotId"]) if ids.count(c["shotId"]) == 1 else None
+    else:
+        i = c["cue"] if len(old) == len(new) else None
+    if i is None:
+        return "missing", "新版动画里找不到这一镜", None
+    was, cue = old[c["cue"]], new[i]
+    inside = c["offset"] - sum(q["frames"] for q in old[: c["cue"]])
+    if inside + c["duration"] > cue["frames"]:
+        room = max(0, cue["frames"] - inside)
+        return "short", (f"新镜头从当前入点起只有 {room} 帧，这一段需要 {c['duration']} 帧，请先缩短"
+                         if room else "新镜头短于当前入点，请先调整入点"), None
+    params = {k: v for k, v in cue.items() if isinstance(v, str)}
+    for k, v in c.get("params", {}).items():
+        if v == was.get(k):
+            continue
+        if k not in params:
+            return "text", f"新镜头没有「{k}」字段，人工改过的文字放不进去", None
+        params[k] = v
+    patch = dict(canvasSrc=sha, cue=i, params=params,
+                 offset=sum(q["frames"] for q in new[:i]) + inside)
+    locks = c.get("fieldLocks", [])
+    track = next(tr for tr in t["tracks"] if tr["id"] == c["track"])
+    if (c.get("locked") or track.get("locked") or ("text" in locks and params != c.get("params", {}))
+            or ("timing" in locks and patch["offset"] != c["offset"])):
+        return "locked", "片段、轨道或相关属性已锁定", None
+    return "ready", "", patch
+
+
+def shot_ids(p):
+    try:
+        return [s["shotId"] for s in project_timeline.timeline_content(p, project_meta.load_cfg(p))["shots"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError):
+        return []
+
+
+def canvas_change(p, t):
+    """List clips pinned to an older page, with the reason when one cannot be upgraded yet."""
+    sha = live_canvas(p)
+    stale = [c for c in t["clips"] if c["kind"] == "canvas" and c.get("canvasSrc") not in (None, sha)]
+    if not sha or not stale:
+        return None
+    shots = shot_ids(p)
+    items = []
+    for c in sorted(stale, key=lambda c: c["start"]):
+        try:
+            status, reason, _ = canvas_upgrade(p, t, c, shots)
+        except (api.WorkbenchError, IndexError, KeyError) as exc:
+            status, reason = "missing", getattr(exc, "message", None) or "旧画面无法读取"
+        items.append(dict(id=c["id"], name=c.get("name") or c["id"], start=c["start"], status=status, reason=reason))
+    return dict(src=sha, items=items)
 
 
 def seed(p, cfg):

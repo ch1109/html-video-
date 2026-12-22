@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api, type Doc } from "./api";
+import { page } from "./composition";
 
 export type Side = "before" | "after";
 export type Pair = Record<Side, Doc> & { picture: Side; audio: Side };
@@ -11,7 +12,7 @@ export function mix(pair: Pair) {
   const t = visual.timeline, audio = sound.timeline;
   const audible = new Set(audio.tracks.filter(tr => !tr.hidden && !tr.muted).map(tr => tr.id));
   const layers = audio.clips.filter(c => audible.has(c.track) && !c.muted &&
-    (c.kind === "audio" || c.kind === "video" || (c.kind === "canvas" && !sound.canvas && c.src)));
+    (c.kind === "audio" || c.kind === "video" || (c.kind === "canvas" && !page(sound, c) && c.src)));
   return {
     ...visual,
     missing: [...new Set([...visual.missing, ...sound.missing])],
@@ -27,7 +28,7 @@ export function mix(pair: Pair) {
 const labels: Record<string, string> = {
   visualRanges: "区间画面", fieldLocks: "属性锁", x: "横向位置", y: "纵向位置", text: "文字", volume: "音量", duration: "时长（帧）",
   start: "开始帧", offset: "素材入点", gainRanges: "区间音量（局部帧）", muted: "静音",
-  track: "轨道", order: "轨道顺序", name: "名称", kind: "类型", src: "来源", params: "动画文字",
+  track: "轨道", order: "轨道顺序", name: "名称", kind: "类型", src: "来源", params: "动画文字", canvasSrc: "画面版本", cue: "镜头序号",
   locked: "锁定", hidden: "隐藏", fadeIn: "淡入帧数", fadeOut: "淡出帧数",
 };
 type Row = {group: string; id: string; field: string; before: unknown; after: unknown};

@@ -43,6 +43,7 @@ export type Clip = Motion & {
   shape?: string;
   animation?: string;
   params?: Record<string, string>;
+  canvasSrc?: string;
   cue?: number;
   keyframes?: Record<string, Point[]>;
   x?: number;
@@ -98,6 +99,7 @@ export type Timeline = {
 export type Props = {
   timeline: Timeline;
   canvas?: string;
+  canvases?: Record<string, string>;
   missing?: string[];
   files?: Record<string, string>;
   selected?: string;
@@ -107,6 +109,9 @@ export type Props = {
 };
 export const file = (s: string) =>
   "/files/" + s.split("/").map(encodeURIComponent).join("/");
+// Pinned clips never fall back to the live page.
+export const page = (p: { canvas?: string; canvases?: Record<string, string> }, c: Clip) =>
+  c.canvasSrc ? p.canvases?.[c.canvasSrc] : p.canvas;
 export const clamp = (n: number, min: number, max: number) =>
   Math.max(min, Math.min(max, n));
 export function value(c: Clip, k: string, f: number, d = 0): number {
@@ -364,8 +369,8 @@ export function LayerFrame({ c, p, tr, f, config, fontsLoaded }: {
           <div style={{ fontSize: width / 25, color: "white" }}>
             {missing ? "素材丢失" : "制作中"} · {c.name}
           </div>
-        ) : c.kind === "canvas" && p.canvas ? (
-          <Canvas html={p.canvas} c={c} />
+        ) : c.kind === "canvas" && page(p, c) ? (
+          <Canvas html={page(p, c)!} c={c} />
         ) : c.kind === "video" || c.kind === "canvas" ? (
           <OffthreadVideo
             {...sound}

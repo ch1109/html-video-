@@ -405,8 +405,13 @@ def build_delivery_bundle(
     # 2. 02-editable：可编辑工程源码、tokens 样式与可编辑边界声明
     if not edited and (proj_dir / "composition").is_dir():
         _copy_tree_filtered(proj_dir / "composition", dir_edit / "composition")
-    if (not edited or any(c["kind"] == "canvas" for c in edited["clips"])) and (proj_dir / "output_video.html").is_file():
+    # 剪辑版固定了画布版本：只带本版用到的画面，不夹带后来改过的源文件
+    from tools import edit_media
+    pages = edit_media.canvas_ids(edited) if edited else {None}
+    if pages & {None, edit_media.live_canvas(proj_dir)} and (proj_dir / "output_video.html").is_file():
         _copy_if_exists(proj_dir / "output_video.html", dir_edit / "output_video.html")
+    if edited:
+        edit_media.save_canvas(dir_edit, edited, source=proj_dir)
     if (proj_dir / "style").is_dir():
         _copy_tree_filtered(proj_dir / "style", dir_edit / "style")
     else:
