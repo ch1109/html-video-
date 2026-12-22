@@ -159,3 +159,30 @@ def test_shutdown_right_after_start_still_terminates_job(tmp_path: Path):
     g = jm.get_job(j["id"])
     assert time.monotonic() - t0 < 4, "任务没有被终止，跑完了全程"
     assert g["status"] != "done" and "MCP 服务退出" in g["logs"]
+
+
+@pytest.mark.parametrize("own", [True, False])
+def test_cancel_before_child_is_registered(tmp_path: Path, monkeypatch, own):
+    """取消早于子进程登记时不能丢：本实例和其他实例发起的取消都算数。"""
+    from tools import workbench_jobs
+    root = tmp_path / "ws"
+    (root / "projects" / "P1").mkdir(parents=True)
+    (root / "tools").mkdir(parents=True)
+    (root / "tools" / "studio.py").write_text("import time; time.sleep(3)", encoding="utf-8")
+    real = workbench_jobs.subprocess.Popen
+
+    def slow(*a, **k):
+        time.sleep(0.6)
+        return real(*a, **k)
+
+    jm1, jm2 = api.JobManager(root), api.JobManager(root)
+    monkeypatch.setattr(workbench_jobs.subprocess, "Popen", slow)
+    job = jm1.start_job("plan", project_id="P1")
+    time.sleep(0.2)
+    t0 = time.monotonic()
+    (jm1 if own else jm2).cancel_job(job["id"])
+    _wait(lambda: jm1.get_job(job["id"])["status"] != "running")
+    assert jm1.get_job(job["id"])["status"] == "cancelled" and time.monotonic() - t0 < 2.5
+    assert not list(root.rglob("*.cancel"))
+    jm1.shutdown()
+    jm2.shutdown()

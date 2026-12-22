@@ -13,7 +13,8 @@
   由本实例 spawn 的任务记录 `owner`（token / pid）。重新加载时只把**属主已不存活**的 running 任务
   标为 interrupted；没有 owner 的 running 任务（旧数据、或从未 spawn）沿用原行为直接标 interrupted。
 - list / get / find_running 会合并其他实例写入磁盘的任务（只读跟随），并把属主已死的 running 任务补标中断。
-- 取消他人任务：写入 cancelRequested 并向其子进程组发信号；属主在收尾时读到标记后记为 cancelled。
+- 取消他人任务，或子进程还没登记的任务：写 `<任务号>.cancel` 标记，再向子进程组发信号（如已登记）；属主登记子进程后
+  和收尾时都会查看标记。标记单独成文件，属主改写任务状态时不会把它覆盖掉。
 """
 from __future__ import annotations
 
@@ -355,6 +356,12 @@ class JobStore:
                     self._jobs[job_id]["owner"] = {"token": self.owner_token, "pid": os.getpid()}
                     self._persist(self._jobs[job_id])
                     late_reason = self._shutdown_reason
+                    late_cancel = self._cancel_mark(job_id).exists()
+                    if late_cancel:
+                        self._cancel_requested.add(job_id)
+                if late_cancel:
+                    # 取消发生在子进程登记之前：对方没有 pid 可发信号，由这里终止
+                    self._terminate(proc.pid, 5.0)
                 if late_reason is not None and _kill_process_group(proc, signal.SIGTERM):
                     # 关停发生在子进程登记之前：shutdown 看不到它，由这里补杀
                     self.append_log(job_id, f"\n[{late_reason}] 任务被终止。\n")
@@ -378,12 +385,8 @@ class JobStore:
                     cancelled = job_id in self._cancel_requested
                     self._cancel_requested.discard(job_id)
 
-            if not cancelled:
-                try:
-                    disk = json.loads(self._meta_path(job_id).read_text(encoding="utf-8"))
-                    cancelled = bool(disk.get("cancelRequested"))
-                except (OSError, json.JSONDecodeError):
-                    pass
+            mark = self._cancel_mark(job_id)
+            cancelled = cancelled or mark.exists()
             if timed_out and not cancelled:
                 rc = -15
             fields: dict[str, Any] = {
@@ -403,6 +406,7 @@ class JobStore:
                 if fail:
                     fields["failure"] = fail
             self.update(job_id, **fields)
+            mark.unlink(missing_ok=True)
 
         threading.Thread(target=_worker, daemon=True, name=f"job-{job_id}").start()
 
@@ -435,17 +439,15 @@ class JobStore:
         threading.Thread(target=_reaper, daemon=True).start()
         return self.get(job_id)
 
-    def _cancel_foreign(self, job: dict[str, Any], grace_sec: float) -> dict[str, Any]:
-        """取消其他实例发起的任务（调用方持有 self._lock）：写取消标记 → 向其子进程组发 SIGTERM，宽限后 SIGKILL。"""
-        child = job.get("pid")
-        if not job.get("owner") or self._owner_dead(job) or not isinstance(child, int):
-            return dict(job)
-        job["cancelRequested"] = True
-        self._persist(job)
+    def _cancel_mark(self, job_id: str) -> Path:
+        return self.dir / f"{job_id}.cancel"
+
+    def _terminate(self, child: int, grace_sec: float) -> None:
+        """向子进程组发 SIGTERM，宽限后 SIGKILL。"""
         try:
             os.killpg(child, signal.SIGTERM)
         except OSError:
-            return dict(job)
+            return
 
         def _reaper() -> None:
             deadline = time.monotonic() + grace_sec
@@ -461,7 +463,22 @@ class JobStore:
                 pass
 
         threading.Thread(target=_reaper, daemon=True).start()
-        return dict(job)
+
+    def _cancel_foreign(self, job: dict[str, Any], grace_sec: float) -> dict[str, Any]:
+        """取消其他实例的任务，或子进程尚未登记的任务（调用方持有 self._lock）。
+
+        先写标记再读 pid，属主则先登记 pid 再查标记，两边无论谁先都不会漏掉。
+        """
+        if job.get("owner") and self._owner_dead(job):
+            return dict(job)
+        self._cancel_mark(job["id"]).touch()
+        try:
+            child = json.loads(self._meta_path(job["id"]).read_text(encoding="utf-8")).get("pid")
+        except (OSError, json.JSONDecodeError):
+            child = job.get("pid")
+        if isinstance(child, int):
+            self._terminate(child, grace_sec)
+        return {**job, "cancelRequested": True}
 
     def shutdown(self, *, grace_sec: float = 2.0, reason: str = "工作台关闭") -> None:
         """终止本实例发起的任务；reason 写进日志，说明是谁退出导致任务终止。"""
