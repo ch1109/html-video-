@@ -1112,6 +1112,8 @@ header .unsaved {
 }
 .ripple small { margin-left: auto; color: var(--faint); }
 .ripple footer { justify-content: flex-end; }
+.batch p { margin: 2px 0 12px; color: var(--faint); font-size: 12px; line-height: 1.5; }
+.batch fieldset > button { width: 100%; margin-top: 8px; justify-content: center; }
 .issues {
   position: fixed;
   z-index: 15;

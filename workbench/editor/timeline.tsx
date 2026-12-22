@@ -114,6 +114,9 @@ type Props = {
   t: Timeline;
   frame: number;
   selected: string;
+  /** Multi-selection. The first ID is the primary clip. */
+  picked: Set<string>;
+  setGroup: (ids: string[]) => void;
   select: (s: string) => void;
   seek: (f: number) => void;
   apply: (o: Op[], n: string, next?: string) => void;
@@ -132,6 +135,8 @@ export function Tracks({
   t,
   frame,
   selected,
+  picked,
+  setGroup,
   select,
   seek,
   apply,
@@ -150,7 +155,6 @@ export function Tracks({
     [snap, setSnap] = useState(true),
     [size, setSize] = useState(innerWidth - label - 20),
     [ghosts, setGhosts] = useState<Map<string, Clip>>(),
-    [group, setGroup] = useState<string[]>([]),
     [box, setBox] = useState<React.CSSProperties>(),
     [linked, setLinked] = useState(true);
   useEffect(() => remember("zoom", zoom), [zoom]);
@@ -192,10 +196,6 @@ export function Tracks({
     drag((ev) => seek(point(ev.clientX)));
   }
   const ghost = ghosts?.values().next().value;
-  const picked = new Set(group[0] === selected ? group : selected ? [selected] : []);
-  useEffect(() => {
-    setGroup(ids => ids[0] === selected || !ids.length ? ids : []);
-  }, [selected]);
   function pick(ids: string[]) {
     setGroup(ids);
     select(ids[0] || "");
@@ -432,7 +432,7 @@ export function Tracks({
             {clock(ghost.start + ghost.duration, fps)} · {ghost.duration} 帧
           </small>
         ) : picked.size > 1 ? (
-          <small className="timing">已选 {picked.size} 个 · 可复制 · 仅移动未锁定片段</small>
+          <small className="timing">已选 {picked.size} 个 · 锁定片段不移动、不删除</small>
         ) : range ? (
           <small className="timing active">
             循环 {range[0]} – {range[1] - 1} 帧 · 共 {range[1] - range[0]} 帧

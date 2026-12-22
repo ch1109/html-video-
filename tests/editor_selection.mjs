@@ -51,5 +51,49 @@ export async function selection(page, read) {
   await action('apply', () => page.click(lock));
   await page.click(clip('caption'));
   await action('apply', () => page.click('.toolbar [title="解锁"]'));
+  await checkBatch(page, read, {clip, shift, action});
   console.log('Shift toggle, box, +15 frames, clip/track locks, single undo ok');
+}
+
+// 5 个片段里锁定 1 个：批量删除只删 4 个，批量音量只改音视频，每次一个修订、一次撤销还原。
+async function checkBatch(page, read, {clip, shift, action}) {
+  await page.click(clip('caption'));
+  await action('apply', () => page.click('.toolbar [title="锁定"]'));
+  const base = read();
+  const others = ['name', 'shade', 'fx', base.clips.find(c => c.kind === 'video').id];
+  await page.click(clip('name'));
+  for (const id of ['caption', ...others.slice(1)]) await shift(id);
+  assert.match(await page.$eval('.batch h3', e => e.innerText), /已选 5 个/);
+  const undo = async () => {
+    const before = read();
+    await action('undo', () => page.click('button[title="撤销"]'));
+    assert.deepEqual(read().clips, base.clips);
+    assert.equal(before.revision, read().revision - 1);
+  };
+  const rev = read().revision;
+  await action('apply', () => page.keyboard.press('Delete'));
+  let now = read();
+  assert.equal(now.revision, rev + 1);
+  assert.deepEqual(now.clips, base.clips.filter(c => !others.includes(c.id)));
+  await undo();
+  await page.click(clip('name'));
+  for (const id of ['caption', ...others.slice(1)]) await shift(id);
+  await page.type('[aria-label="批量音量"]', '40');
+  await page.type('[aria-label="批量不透明度"]', '50');
+  if (process.env.AVS_SHOT) await page.screenshot({path: process.env.AVS_SHOT});
+  const applied = read().revision;
+  await action('apply', () => page.click('.batch .primary'));
+  now = read();
+  assert.equal(now.revision, applied + 1);
+  for (const c of now.clips) {
+    const old = base.clips.find(x => x.id === c.id), hit = others.includes(c.id);
+    const sound = hit && ['audio', 'video'].includes(c.kind);
+    const picture = hit && c.kind !== 'audio' && !old.keyframes?.opacity;
+    assert.equal(c.volume, sound ? 0.4 : old.volume, c.id);
+    assert.equal(c.opacity, picture ? 0.5 : old.opacity, c.id);
+  }
+  await undo();
+  await page.click(clip('caption'));
+  await action('apply', () => page.click('.toolbar [title="解锁"]'));
+  console.log('batch delete keeps the locked clip, batch volume hits audio and video only');
 }

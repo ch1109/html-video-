@@ -45,6 +45,7 @@ import {
   type Asset,
 } from "./api";
 import { Tracks } from "./timeline";
+import { batchDelete, BatchInspector } from "./batch";
 import { Issues, type Issue } from "./issues";
 import { CanvasUpdate } from "./canvasUpdate";
 import { animated, Inspector, Library, Records } from "./panels";
@@ -83,6 +84,7 @@ function App({ initial }: { initial: Doc }) {
     [cancelId, setCancelId] = useState(""),
     [output, setOutput] = useState(""),
     [issues, setIssues] = useState<Issue[]>([]),
+    [group, setGroup] = useState<string[]>([]),
     [preview, setPreview] = useState<Clip>(),
     [proxy, setProxy] = useState(true);
   const portrait = initial.timeline.height > initial.timeline.width;
@@ -115,6 +117,10 @@ function App({ initial }: { initial: Doc }) {
     disabled = !!(doc.approved || doc.readonly || old || busy),
     c = t.clips.find((x) => x.id === selected),
     fps = t.fps;
+  // Any single selection replaces the group. Deleted clips drop out of it.
+  const chosen = group.length > 1 && group[0] === selected
+    ? t.clips.filter((x) => group.includes(x.id)) : c ? [c] : [];
+  const picked = new Set(chosen.map((x) => x.id));
   const drafts = useDrafts(doc, update);
   const firstFrame = useRef(frame);
   useEffect(() => {
@@ -410,6 +416,11 @@ function App({ initial }: { initial: Doc }) {
   }
   function cmd(action: string) {
     if (!c || disabled) return;
+    if (action === "delete" && chosen.length > 1) {
+      const { ops, note } = batchDelete(t, chosen);
+      if (!ops.length) return notify("所选片段都已锁定，未删除");
+      return void apply(ops, note);
+    }
     const id = c.id;
     if (action === "lock") patch({ locked: !c.locked });
     if (action === "delete") apply([{ op: "delete", id }], "删除 · " + c.name);
@@ -1044,7 +1055,16 @@ function App({ initial }: { initial: Doc }) {
               ))}
             </div>
             {tab === "属性" ? (
-              c ? (
+              chosen.length > 1 ? (
+                <BatchInspector
+                  key={group.join()}
+                  t={t}
+                  clips={chosen}
+                  disabled={disabled}
+                  apply={apply}
+                  remove={() => cmd("delete")}
+                />
+              ) : c ? (
                 <Inspector
                   key={c.id}
                   drafts={drafts}
@@ -1154,6 +1174,8 @@ function App({ initial }: { initial: Doc }) {
           t={t}
           frame={frame}
           selected={selected}
+          picked={picked}
+          setGroup={setGroup}
           select={choose}
           seek={seek}
           apply={apply}
