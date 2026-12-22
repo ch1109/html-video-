@@ -776,7 +776,7 @@ _JOB_PROJECT_OPS: list[tuple[str, str, str, dict[str, Any], tuple[str, ...]]] = 
 
 
 def _edit_ops():
-    from tools import edit
+    from tools import edit, edit_locate
     rest = (("POST", r"/api/projects/([^/]+)/edit/([a-z]+)"),)
     rev = {"revision": S_INT}
     batch = {**rev, "note": S_STR, "scope": _obj({"start": S_INT, "end": S_INT}, ("start", "end")), "operations": {"type":"array", "minItems":1,"items":_obj({"op":{"enum":["add","move","trim","split","update","delete","rippleDelete","track","rangeGain","rangeVisual","detachAudio","linkAudio","unlinkAudio","moveLinked","splitCaption","mergeCaption","captions","upgradeCanvas"]}},("op",),True)}}
@@ -801,6 +801,9 @@ def _edit_ops():
         ("selection", "读取剪辑选区 [start, end) 的片段、关键帧、锁定和相邻转场，可核对修订号",
          {**rev, "start": S_INT, "end": S_INT}, ("start", "end")),
         ("inspect", "检查指定帧的图层", {"frame": S_INT}, ("frame",)),
+        ("locate", "把某版成片的质检问题对应到当前剪辑片段，已移动或删除时说明",
+         {"version": S_STR, "frame": S_INT, "kind": {"enum": sorted(edit_locate.SOUND | edit_locate.PICTURE)}}, ("version", "frame", "kind")),
+        ("issues", "列出当前修订上次导出时拦下的文字越界和遮挡", {}, ()),
         ("effects", "查看内置效果和共享预设", {}, ()),
         ("publish", "新增可复用的共享剪辑效果组合", {"name":S_STR,"patch":_obj({},(),True)}, ("name","patch")),
         ("assets", "列出项目和共享素材", {}, ()),
@@ -825,7 +828,7 @@ def _edit_ops():
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
-                 "read" if action in ("get", "inspect", "selection", "plan", "diff", "assets", "usage", "storage", "relinkcheck", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
+                 "read" if action in ("get", "inspect", "locate", "issues", "selection", "plan", "diff", "assets", "usage", "storage", "relinkcheck", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
                  long=action in ("preview", "render", "separate"), rest=rest)
 
 

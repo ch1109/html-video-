@@ -298,6 +298,71 @@
       }
     },
     {
+      "id": "edit.issues",
+      "summary": "列出当前修订上次导出时拦下的文字越界和遮挡",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "edit.locate",
+      "summary": "把某版成片的质检问题对应到当前剪辑片段，已移动或删除时说明",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string"
+          },
+          "frame": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "black",
+              "blank-run",
+              "click",
+              "duplicate",
+              "edge-silence",
+              "first-frame",
+              "freeze",
+              "level",
+              "missing",
+              "peak",
+              "silence",
+              "static-run"
+            ]
+          }
+        },
+        "required": [
+          "projectId",
+          "version",
+          "frame",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "edit.media",
       "summary": "读取素材信息，生成缩略图、波形或代理",
       "level": "project",

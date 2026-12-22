@@ -139,6 +139,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
 
   const invalidExport = () => !proj.inferred && reviewMap &&
     (reviewMap.version !== latest()?.version || reviewMap.errors.length > 0);
+  // 检查没通过或工程后来又改过时，问题位置仍对应这一版成片；文件或报告对不上才不可信。
+  const badEvidence = () => invalidExport() && (reviewMap.version !== latest()?.version ||
+    reviewMap.errors.some((e) => e.code !== "CHECK_BLOCKED"));
   const fb = () => detail.feedback || [];
   const drafts = () => fb().filter(isDraft);
   const sent = () => fb().filter((f) => !isDraft(f) && f.author !== "agent" && SENT.has(f.status));
@@ -246,6 +249,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   }
 
   // ---------------------------------------------------------------- 右栏各段
+  // 剪辑台导出的版本能追到片段；其他版本只能定位时间，不给入口。
+  const editLink = (j, kind) => curExp()?.render?.engine !== "remotion-edit" ? "" :
+    `<a class="btn btn-sm" href="/assets/editor/index.html?${escapeHtml(new URLSearchParams({
+      project: pid, version: curExp().version, frame: j.startFrame ?? j.frame, kind }).toString())}">去剪辑台修</a>`;
+
   function changesHtml() {
     const e = curExp();
     const isLatest = e === latest();
@@ -331,7 +339,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const blockers = [...(q.stale || []), ...(q.missing || [])].map((b) => ({ text: blockerSentence(b), raw: b.text }))
       .concat((q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: qcSentence(it)[0], raw: it.title })));
     const review = (q.items || []).filter((it) => it.state === "needs-review");
-    const events = q.stale?.length || q.missing?.length || invalidExport() ? [] : (q.items || [])
+    const events = q.missing?.length || badEvidence() || (proj.inferred && q.stale?.length) ? [] : (q.items || [])
       .filter(it => ["frame-events", "audio-events"].includes(it.name)).flatMap(it => it.jumps || [])
       .sort((a,b) => a.frame-b.frame);
     const open = review.filter((it) => !it.acked);
@@ -343,7 +351,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       ${events.length ? `<details class="wz-qc-more" id="wz-events"><summary>查看或复听 ${events.length} 处异常</summary>
         ${events.map(j => `<p>${escapeHtml(j.label)} · 第 ${Number(j.frame)} 帧
           <button class="btn btn-sm" type="button" data-seek="${(Number(j.frame)+0.25)/fps}">定位</button>
-          ${j.listenFrom != null ? `<button class="btn btn-sm" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}">复听</button>` : ""}</p>`).join("")}</details>` : ""}
+          ${j.listenFrom != null ? `<button class="btn btn-sm" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}">复听</button>` : ""}
+          ${editLink(j, j.kind)}</p>`).join("")}</details>` : ""}
       ${review.filter((it) => it.acked || it === open[0]).map((it) => {
         const [q1, why] = qcSentence(it);
         const j = ["audio-events", "frame-events"].includes(it.name) ? null : it.jumps?.[0];
@@ -352,7 +361,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
           <p>${escapeHtml(why)}</p>
           ${it.acked ? `<p class="wz-muted">你标了「没问题」</p>` : (onLatest ? `<div class="wz-qc-acts">
             <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
-            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button></div>` : "")}
+            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button>${j ? editLink(j, it.name) : ""}</div>` : "")}
         </div>`;
       }).join("")}
       ${open.length > 1 ? `<details class="wz-qc-more"><summary>还有 ${open.length - 1} 处：${open.slice(1).map((it) => escapeHtml(qcSentence(it)[0])).join("；")}</summary>
@@ -362,7 +371,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
           return `<div class="wz-qc"><b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
             <p>${escapeHtml(why)}</p>${onLatest ? `<div class="wz-qc-acts">
             <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
-            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button></div>` : ""}</div>`;
+            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button>${j ? editLink(j, it.name) : ""}</div>` : ""}</div>`;
         }).join("")}</details>` : ""}
       ${!blockers.length && !review.length ? `<p class="wz-muted">画面、声音、时长都检查过了。</p>` : ""}`;
   }

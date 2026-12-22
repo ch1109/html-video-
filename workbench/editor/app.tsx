@@ -45,6 +45,7 @@ import {
   type Asset,
 } from "./api";
 import { Tracks } from "./timeline";
+import { Issues, type Issue } from "./issues";
 import { CanvasUpdate } from "./canvasUpdate";
 import { animated, Inspector, Library, Records } from "./panels";
 function App({ initial }: { initial: Doc }) {
@@ -81,6 +82,7 @@ function App({ initial }: { initial: Doc }) {
     [job, setJob] = useState(""),
     [cancelId, setCancelId] = useState(""),
     [output, setOutput] = useState(""),
+    [issues, setIssues] = useState<Issue[]>([]),
     [preview, setPreview] = useState<Clip>(),
     [proxy, setProxy] = useState(true);
   const portrait = initial.timeline.height > initial.timeline.width;
@@ -153,6 +155,26 @@ function App({ initial }: { initial: Doc }) {
     player.current?.seekTo(f);
     setFrame(f);
   }
+  function reveal(id: string, at: number) {
+    foldBottom(false);
+    choose(id);
+    seek(at);
+  }
+  // Opened from a finding on the review page. Drop the parameters so a reload keeps the user's place.
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const [version, at, kind] = ["version", "frame", "kind"].map(k => q.get(k));
+    if (!version || !at || !kind) return;
+    history.replaceState(null, "", "?" + new URLSearchParams({ project: pid }));
+    api("locate", { version, frame: Number(at), kind }).then(d => {
+      if (d.clipId) reveal(d.clipId, d.frame);
+      else {
+        select("");
+        seek(d.frame);
+      }
+      if (d.note) notify(d.note);
+    }).catch(error);
+  }, []);
   function show(s: string) {
     setTab(s);
     if (innerWidth < 850) left(0);
@@ -591,6 +613,7 @@ function App({ initial }: { initial: Doc }) {
   async function exportJob(action: string) {
     if (startingJob.current) return;
     startingJob.current = true;
+    setIssues([]);
     try {
       const saved = await drafts.flush();
       if (!saved) return;
@@ -650,7 +673,12 @@ function App({ initial }: { initial: Doc }) {
         );
         if (x.status === "running") continue;
         if (x.status === "cancelled") { notify("已取消导出"); return; }
-        if (!x.status.startsWith("done"))
+        if (!x.status.startsWith("done")) {
+          const found = action === "render" ? (await api("issues")).issues : [];
+          if (found.length) {
+            setIssues(found);
+            return;
+          }
           throw Error(
             "未完成 · " +
               x.logs
@@ -659,6 +687,7 @@ function App({ initial }: { initial: Doc }) {
                 .at(-1)
                 ?.replace(/^[\w.]+(?:Error|Exception):\s*/, ""),
           );
+        }
         refresh();
         if (action === "separate") {
           update(await api("get"));
@@ -1154,6 +1183,11 @@ function App({ initial }: { initial: Doc }) {
           </div>
         )}
 
+        {issues.length > 0 && <Issues items={issues} close={() => setIssues([])}
+          locate={x => {
+            if (!live.clips.some(c => c.id === x.id)) return notify(`「${x.name}」已被删除`);
+            reveal(x.id, x.frame);
+          }} />}
         {output && (
           <div className="modal">
             <div>

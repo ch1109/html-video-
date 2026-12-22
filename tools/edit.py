@@ -1076,6 +1076,12 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 return commit(p, t, "apply", a, human=False, dry_run=True)
             if action == "selection":
                 return selection(p, t, a)
+            if action == "locate":
+                from tools import edit_locate
+                return edit_locate.locate(p, t, a["version"], integer(a["frame"]), a["kind"])
+            if action == "issues":
+                from tools import edit_locate
+                return {"revision": t["revision"], "issues": edit_locate.layout_issues(p, t)}
             if action == "inspect":
                 frame = integer(a["frame"], 0, t["duration"] - 1)
                 return dict(

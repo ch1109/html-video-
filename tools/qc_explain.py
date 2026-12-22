@@ -117,7 +117,7 @@ def _f_events(values, ctx):
         label = labels[item['kind']]
         if 'cut' in item:
             label += '（切点附近）'
-        jump = dict(frame=frame, endFrame=end-1, label=label)
+        jump = dict(frame=frame, endFrame=end-1, label=label, kind=item['kind'])
         if item['kind'] in ('peak','level','click'):
             jump.update(listenFrom=max(0,frame/ctx['fps']-0.6), listenTo=end/ctx['fps']+0.6)
         jumps.append(jump)
