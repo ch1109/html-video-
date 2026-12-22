@@ -115,6 +115,7 @@ def main():
               ('curves', ['node', 'tests/editor_keyframes.mjs'])]
     if args.full:
         checks.extend([('editor', ['node', 'tests/e2e_editor.mjs']),
+                       ('seek', ['node', 'tests/editor_seek_stress.mjs']),
                        ('workbench', ['node', 'tests/e2e_workbench.mjs']),
                        ('pair', [PYTHON, '-m', 'tests.editor_pair_render']),
                        ('visual', [PYTHON, '-m', 'tests.editor_visual_render']),

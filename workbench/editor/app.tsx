@@ -155,11 +155,32 @@ function App({ initial }: { initial: Doc }) {
       .then((x) => setAssets(x.assets))
       .catch(error);
   }
+  // Where the playhead is going, which can be ahead of the last render.
+  const playhead = useRef(frame);
+  const stepping = useRef(0);
   function seek(n: number) {
+    clearTimeout(stepping.current);
+    stepping.current = 0;
     const f = clamp(n, 0, t.duration - 1);
+    playhead.current = f;
     player.current?.pause();
     player.current?.seekTo(f);
     setFrame(f);
+  }
+  // Key repeat can outrun rendering. One seek per key would nest over 50 updates,
+  // so React throws #185 and that step is lost. Seek on the first key, then count
+  // the keys that arrive before the browser is free and seek once for all of them.
+  function step(delta: number) {
+    const next = clamp(playhead.current + delta, 0, t.duration - 1);
+    if (stepping.current) {
+      playhead.current = next;
+      return;
+    }
+    seek(next);
+    stepping.current = window.setTimeout(() => {
+      stepping.current = 0;
+      if (playhead.current !== next) seek(playhead.current);
+    });
   }
   function reveal(id: string, at: number) {
     foldBottom(false);
@@ -204,7 +225,10 @@ function App({ initial }: { initial: Doc }) {
     refresh();
     document.title = doc.title + " · 剪辑台";
     const pl = player.current!;
-    pl.addEventListener("frameupdate", (e) => setFrame(e.detail.frame));
+    pl.addEventListener("frameupdate", (e) => {
+      if (!stepping.current) playhead.current = e.detail.frame;
+      setFrame(e.detail.frame);
+    });
     pl.addEventListener("pause", () => play(false));
     pl.addEventListener("play", () => play(true));
     pl.addEventListener("ended", () => play(false));
@@ -425,7 +449,7 @@ function App({ initial }: { initial: Doc }) {
     if (action === "lock") patch({ locked: !c.locked });
     if (action === "delete") apply([{ op: "delete", id }], "删除 · " + c.name);
     if (action === "split")
-      apply([{ op: "split", id, frame }], "分割 · " + c.name);
+      apply([{ op: "split", id, frame: playhead.current }], "分割 · " + c.name);
   }
   function onDrag(e: React.PointerEvent, x: Clip, mode: string) {
     e.preventDefault();
@@ -543,6 +567,9 @@ function App({ initial }: { initial: Doc }) {
       if (!action || action === "copy" || action === "paste") return;
       if (action === "clear" && document.fullscreenElement) return;
       e.preventDefault();
+      if (action === "back" || action === "forward") return step(action === "back" ? -1 : 1);
+      if (stepping.current) seek(playhead.current);
+      const frame = playhead.current;
       switch (action) {
         case "clear":
           select("");
@@ -556,8 +583,6 @@ function App({ initial }: { initial: Doc }) {
           setLoop([loop && loop[0] <= frame ? loop[0] : 0, frame + 1]);
           break;
         case "play": player.current?.toggle(); break;
-        case "back": seek(frame - 1); break;
-        case "forward": seek(frame + 1); break;
         case "delete":
         case "split": cmd(action); break;
         case "undo":
