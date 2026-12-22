@@ -791,7 +791,7 @@ def _edit_ops():
                     raise OpError("UPLOAD_SIZE", "超出上传限制")
                 return edit.upload(ctx.root, pid, f.name, f.read_bytes(),
                                    **{k: args[k] for k in ("source", "purpose", "license", "tags") if k in args})
-            jobs = ctx.jobs() if action in ("render", "preview", "separate") else None
+            jobs = ctx.jobs() if action in ("render", "preview", "separate", "variant") else None
             result = edit.dispatch(ctx.root, pid, action, args, jobs=jobs)
             return _tag_job(ctx, result) if jobs else result
         return run
@@ -825,11 +825,13 @@ def _edit_ops():
         ("preview", "试渲染帧区间，含起始帧，不含结束帧", {**rev, "start": S_INT, "end": S_INT}, ("revision",)),
         ("separate", "分离 Remotion 场景和已声明字幕", rev, ("revision",)),
         ("render", "从当前剪辑修订生成待审新版本", rev, ("revision",)),
+        ("variant", "从剪辑台导出的某一版另存无字幕版或无配音版，登记在该版本下，不占新版本号；字幕或配音无法干净去除时拒绝",
+         {"version": S_STR, "kind": {"enum": ["no-subtitle", "no-voice"]}}, ("version", "kind")),
         ("clone", "复制剪辑工程继续制作", {"newProjectId": S_PID, "title": S_STR}, ("newProjectId",)),
     ]:
         yield Op("edit." + action, label, _obj({"projectId": S_PID, **params}, ("projectId", *required)),
                  "read" if action in ("get", "inspect", "locate", "issues", "selection", "plan", "diff", "assets", "usage", "storage", "relinkcheck", "history", "effects") else "library-add" if action=="publish" else "project", handle(action),
-                 long=action in ("preview", "render", "separate"), rest=rest)
+                 long=action in ("preview", "render", "separate", "variant"), rest=rest)
 
 
 def _build() -> dict[str, Op]:

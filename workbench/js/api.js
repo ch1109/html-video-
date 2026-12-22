@@ -146,6 +146,10 @@ export const api = {
   listJobs: () => request("/api/jobs"),
   getJob: (jobId) => request(`/api/jobs/${encodeURIComponent(jobId)}`),
   cancelJob: (jobId) => request(`/api/jobs/${encodeURIComponent(jobId)}/cancel`, { method: "POST", body: "{}" }),
+  editVariant: (id, version, kind) => request(`/api/projects/${encodeURIComponent(id)}/edit/variant`, {
+    method: "POST",
+    body: JSON.stringify({ version, kind }),
+  }),
   runJob: (action, projectId = null, params = {}) => request("/api/jobs", {
     method: "POST",
     body: JSON.stringify({ action, projectId, params }),

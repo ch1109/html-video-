@@ -1219,6 +1219,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const variants = e.variants || [];
     const alpha = variants.find((x) => x.kind === "alpha");
     const html = variants.find((x) => x.kind === "html");
+    const plain = [["no-subtitle", "无字幕版", "画面去掉字幕，声音不变"], ["no-voice", "无配音版", "去掉配音，保留音乐和音效"]]
+      .map(([kind, name, about]) => ({ kind, name, about, file: variants.find((x) => x.kind === kind) }));
+    const cutHere = e.render?.engine === "remotion-edit";
     const vertical = H > W;
     const zips = detail.deliverables || [];
     const zip = zips.find((z) => {
@@ -1253,11 +1256,24 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
               ${alpha ? `<a class="btn btn-sm" href="${escapeHtml(alpha.url)}" download>下载</a>` : ""}</li>
             <li class="${html || !htmlWhy ? "" : "is-off"}"><div><b>网页版</b><span>${html ? "一个文件，双击用浏览器打开就能播放" : (htmlWhy || "一个文件，双击用浏览器打开就能播放")}</span></div>
               ${html ? `<a class="btn btn-sm" href="${escapeHtml(html.url)}" download>下载</a>` : (htmlWhy ? "" : `<button class="btn btn-sm" type="button" id="dl-html">生成</button>`)}</li>
+            ${plain.map((x) => `<li class="${x.file || cutHere ? "" : "is-off"}"><div><b>${x.name}</b><span>${x.file || cutHere ? x.about : "从剪辑台导出的版本才能另存"}</span></div>
+              ${x.file ? `<a class="btn btn-sm" href="${escapeHtml(x.file.url)}" download="${escapeHtml(title)}-${escapeHtml(ver(e.version))}-${x.name}.mp4">下载</a>`
+                : cutHere ? `<button class="btn btn-sm" type="button" data-variant="${x.kind}" aria-label="生成${x.name}">生成</button>` : ""}</li>`).join("")}
           </ul>
         </details>
         <div class="form-foot"><button class="btn" type="button" id="dl-done">完成</button></div>
       </div>`);
     document.getElementById("dl-done").addEventListener("click", () => ctx.closeModal());
+    document.querySelectorAll("[data-variant]").forEach((b) => b.addEventListener("click", async () => {
+      b.disabled = true;
+      try {
+        await ctx.jobs.track(await api.editVariant(pid, e.version, b.dataset.variant));
+        ctx.closeModal();
+      } catch (err) {
+        ctx.toast(err.message || "没有生成", true);
+        b.disabled = false;
+      }
+    }));
     document.getElementById("dl-html")?.addEventListener("click", () => {
       ctx.jobs.trigger("html_package", pid, { version: e.version });
       ctx.closeModal();

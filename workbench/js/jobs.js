@@ -262,6 +262,14 @@ export function createJobController(ctx) {
     }
   }
 
+  /** 其他接口发起的任务也按「我发起的」跟踪，完成或失败时提示。 */
+  async function track(job) {
+    mine.add(job.id);
+    selectedJobId = job.id;
+    await refresh();
+    ctx.toast(`已开始：${jobLabel(job)}`);
+  }
+
   /** 打开控制台并选中指定任务（如 Agent 修订）。 */
   async function watch(jobId) {
     selectedJobId = jobId;
@@ -269,5 +277,5 @@ export function createJobController(ctx) {
     await refresh();
   }
 
-  return { refresh, trigger, setOpen, watch };
+  return { refresh, trigger, track, setOpen, watch };
 }

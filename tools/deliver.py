@@ -44,6 +44,9 @@ def _rel_posix(base: Path, target: Path) -> str:
         return target.as_posix()
 
 
+PLAIN_VARIANTS = {"no-subtitle": "无字幕版", "no-voice": "无配音版"}
+
+
 def _version_variants(exp: dict[str, Any] | None) -> list[tuple[str, dict[str, Any]]]:
     """版本的派生文件：透明母版（alphaMaster）与作品包（packages）。"""
     if not exp:
@@ -54,6 +57,9 @@ def _version_variants(exp: dict[str, Any] | None) -> list[tuple[str, dict[str, A
     for pk in exp.get("packages") or []:
         if isinstance(pk, dict) and pk.get("kind") == "html":
             out.append(("html", pk))
+    for item in exp.get("variants") or []:
+        if isinstance(item, dict) and item.get("kind") in PLAIN_VARIANTS and item.get("sourceSha256") == exp.get("sha256"):
+            out.append((item["kind"], item))
     return out
 
 
@@ -390,6 +396,10 @@ def build_delivery_bundle(
             res.add_check(Check(f"bundle_{kind}", "needs-review", item.get("path"), "作品包验证未通过，未放入"))
             continue
         _copy_if_exists(vf, dir_video / vf.name)
+        if kind in PLAIN_VARIANTS:
+            res.add_check(Check(f"bundle_{kind}", "pass", vf.name, PLAIN_VARIANTS[kind]))
+            notes.append(f"{PLAIN_VARIANTS[kind]}：与主版本同一修订、同样长度，供二次剪辑使用，未单独审片。")
+            continue
         res.add_check(Check(f"bundle_{kind}", "pass", vf.name,
                             "透明母版（ProRes 4444，straight alpha）" if kind == "alpha" else "HTML 作品包（双击即播）"))
         notes.append("透明母版：ProRes 4444 带透明通道（straight alpha），MP4 是叠在预览底色上的审片版。"

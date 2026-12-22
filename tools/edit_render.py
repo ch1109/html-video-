@@ -215,6 +215,54 @@ def check_assets(p, cfg, refs):
     )
 
 
+def stage(p, t, tmp):
+    """Copy every input next to the props, so later edits cannot reach a running render."""
+    public = tmp / "public"
+    public.mkdir()
+    files = {}
+    for i, ref in enumerate(sorted(edit.refs(t))):
+        f = media.source(p, ref)
+        files[ref] = f"asset{i}{f.suffix.lower()}"
+        shutil.copyfile(f, public / files[ref])
+    edit.write(tmp / "props.json", dict(timeline=edit.snapshot(t), files=files, **media.canvas_props(p, t)))
+    for ref, filename in files.items():
+        edit.require(
+            file_sha256(public / filename) == file_sha256(media.source(p, ref)),
+            "复制期间素材变化",
+        )
+
+
+def encode(tmp, target, start, end, log, codec):
+    args = [
+        "render",
+        str(ENTRY),
+        "Edit",
+        str(target),
+        f"--props={tmp}/props.json",
+        f"--public-dir={tmp}/public",
+        f"--frames={start}-{end - 1}",
+        "--concurrency=4",
+        "--image-format=png",
+        *codec,
+    ]
+    with (
+        log.open("w") as out,
+        subprocess.Popen(
+            _remotion.build_cmd(args),
+            env=_remotion.env(),
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        ) as proc,
+    ):
+        for line in proc.stdout:
+            out.write(line)
+            print(line, end="", flush=True)
+        if proc.wait():
+            raise RuntimeError("Remotion 渲染失败，详见 " + str(log))
+
+
 def run(p, action, rev, start, end, *, publish_gate=None, use_cache=True):
     if publish_gate and publish_gate.exists():
         raise edit.Error('EDIT_CANCELLED','已取消导出')
@@ -312,61 +360,15 @@ def run(p, action, rev, start, end, *, publish_gate=None, use_cache=True):
     log = p / "checks" / ("edit-preview.log" if preview else f"render-{ver}.log")
     with tempfile.TemporaryDirectory(dir=p / "edit/cache") as scratch:
         tmp = Path(scratch)
-        public = tmp / "public"
-        public.mkdir()
-        files = {}
-        for i, ref in enumerate(sorted(edit.refs(t))):
-            f = media.source(p, ref)
-            files[ref] = f"asset{i}{f.suffix.lower()}"
-            shutil.copyfile(f, public / files[ref])
-        props = dict(
-            timeline=edit.snapshot(t),
-            files=files,
-            **media.canvas_props(p, t),
-        )
-        edit.write(tmp / "props.json", props)
-        for ref, filename in files.items():
-            edit.require(
-                file_sha256(public / filename) == file_sha256(media.source(p, ref)),
-                "复制期间素材变化",
-            )
+        stage(p, t, tmp)
         def unchanged():
             live = edit.get(p)
             return fingerprint(p, preview_window(live, start, end) if preview else live) == fp and export_manifest.environment() == env_files
         edit.require(unchanged(), "准备期间剪辑工程已变化")
         target = tmp / ("master.mov" if is_alpha else "output.mp4")
-        args = [
-            "render",
-            str(ENTRY),
-            "Edit",
-            str(target),
-            f"--props={tmp}/props.json",
-            f"--public-dir={public}",
-            f"--frames={start}-{end - 1}",
-            "--concurrency=4",
-            "--image-format=png",
-        ]
-        args += (
-            ["--codec=prores", "--prores-profile=4444", "--pixel-format=yuva444p10le"]
-            if is_alpha
-            else ["--codec=h264", "--crf=16"]
-        )
-        with (
-            log.open("w") as out,
-            subprocess.Popen(
-                _remotion.build_cmd(args),
-                env=_remotion.env(),
-                cwd=ROOT,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-            ) as proc,
-        ):
-            for line in proc.stdout:
-                out.write(line)
-                print(line, end="", flush=True)
-            if proc.wait():
-                raise RuntimeError("Remotion 渲染失败，详见 " + str(log))
+        encode(tmp, target, start, end, log,
+               ["--codec=prores", "--prores-profile=4444", "--pixel-format=yuva444p10le"]
+               if is_alpha else ["--codec=h264", "--crf=16"])
         edit.require(
             _media.frame_count(_media.probe(target)) == end - start,
             "渲染帧数与选区不一致",

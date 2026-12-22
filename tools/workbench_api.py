@@ -235,6 +235,10 @@ def _export_variants(root: Path, proj_dir: Path, exp: dict[str, Any]) -> list[di
         if isinstance(pk, dict) and pk.get("kind") == "html" and pk.get("path"):
             ok = (pk.get("verify") or {}).get("status") == "pass"
             items.append(("html", str(pk["path"]), "HTML 作品" if ok else "HTML 作品（验证未通过）"))
+    for item in exp.get("variants") or []:
+        if isinstance(item, dict) and item.get("path") and item.get("sourceSha256") == exp.get("sha256"):
+            items.append((str(item.get("kind")), str(item["path"]),
+                          {"no-subtitle": "无字幕版", "no-voice": "无配音版"}.get(str(item.get("kind")))))
     out: list[dict[str, Any]] = []
     for kind, rel, label in items:
         try:
@@ -2812,7 +2816,7 @@ window.__ready = true;
                 job = self.store.add(job)
         else:
             job = self.store.add(job)
-        if action in ("export_animatic", "reframe", "repair_preview", "director_trials", "edit_render", "edit_preview", "edit_separate"):
+        if action in ("export_animatic", "reframe", "repair_preview", "director_trials", "edit_render", "edit_preview", "edit_separate", "edit_variant"):
             output = {}
             if action == 'edit_render':
                 gate = self.store.dir / (job_id+'.publish')

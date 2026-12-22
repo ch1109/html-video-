@@ -74,6 +74,8 @@ export async function checkIssues(page, api, root, url, py) {
   assert.ok(loud >= 63 && loud <= 69, `peak ${loud}`);
   await settled(loud, 'loud');
 
+  await checkVariants(page, url, pid, dir);
+
   // 之后移动和删除片段，旧版本的问题仍要说清楚。
   const revision = api(pid, 'get', {}).timeline.revision;
   assert.ok(api(pid, 'apply', {revision, operations: [{op: 'trim', id: 'dark', start: 45}]}).timeline);
@@ -85,4 +87,45 @@ export async function checkIssues(page, api, root, url, py) {
   await toast('已被删除');
   assert.equal((await head()).selected, '');
   console.log('layout, black and peak findings open the right clip', loud);
+}
+
+// 从看片页的下载窗口另存：没有字幕时说明原因，无配音版生成后可下载，主版本不变。
+async function checkVariants(page, url, pid, dir) {
+  const record = async () => JSON.parse(await fs.readFile(path.join(dir, 'project.json'))).exports.at(-1);
+  // 下载窗口在验收后才出现。这里只改临时项目的状态，结束后还原。
+  const file = path.join(dir, 'project.json');
+  const status = async (value, approval) => {
+    const cfg = JSON.parse(await fs.readFile(file));
+    const old = [cfg.status, cfg.approval];
+    Object.assign(cfg, {status: value, approval});
+    await fs.writeFile(file, JSON.stringify(cfg));
+    return old;
+  };
+  const before = await record();
+  const old = await status('approved', {version: before.version, sha256: before.sha256});
+  const dialog = async () => {
+    await page.goto('about:blank');
+    await page.goto(`${url}/#watch/${pid}`);
+    await page.waitForSelector('#wz-dl');
+    await page.evaluate(() => document.querySelector('#wz-dl').click());
+    await page.waitForSelector('.dl-more summary');
+    await page.click('.dl-more summary');
+  };
+  await dialog();
+  if (process.env.AVS_SHOT_DL) await page.screenshot({path: process.env.AVS_SHOT_DL});
+  await page.click('[data-variant="no-subtitle"]');
+  await page.waitForFunction(() => document.body.innerText.includes('没有独立字幕'));
+  await page.click('[data-variant="no-voice"]');
+  for (let i = 0; !(await record()).variants; i++) {
+    assert.ok(i < 120, '无配音版未生成');
+    await new Promise(done => setTimeout(done, 500));
+  }
+  const {variants, ...rest} = await record();
+  assert.deepEqual(rest, before);
+  assert.deepEqual(variants.map(v => v.kind), ['no-voice']);
+  await dialog();
+  const href = await page.$eval('.dl-more a[href*="no-voice"]', a => a.href);
+  assert.equal(await page.evaluate(async u => (await fetch(u)).status, href), 200);
+  await status(...old);
+  console.log('no-voice file made and downloadable from the watch page');
 }

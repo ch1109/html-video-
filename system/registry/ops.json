@@ -878,6 +878,37 @@
       }
     },
     {
+      "id": "edit.variant",
+      "summary": "从剪辑台导出的某一版另存无字幕版或无配音版，登记在该版本下，不占新版本号；字幕或配音无法干净去除时拒绝",
+      "level": "project",
+      "long": true,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "version": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "no-subtitle",
+              "no-voice"
+            ]
+          }
+        },
+        "required": [
+          "projectId",
+          "version",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "feedback.add",
       "summary": "新增批注（记为 Agent 自查，不冒充用户）",
       "level": "project",

@@ -1094,6 +1094,12 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                         if c["start"] <= frame < c["start"] + c["duration"]
                     ],
                 )
+            if action == "variant":
+                from tools import edit_variant
+                api._ensure_writable(p)
+                edit_variant.plan(p, a["version"], a["kind"])  # Refuse before starting a job.
+                cmd = [sys.executable, str(Path(__file__).with_name("edit_variant.py")), str(p), a["version"], a["kind"]]
+                return jobs.start_command("edit_variant", pid, cmd, timeout_sec=3600)
             if action == "clone":
                 return clone(root, p, t, a)
             if action == "separate":

@@ -153,7 +153,7 @@ export function fbState(fb) {
 const JOB = {
   render: "生成视频", check: "自动检查", plan: "重新排时间", assemble: "按模板生成画面", revise: "开始修改",
   doctor: "检查运行环境", min_regression: "系统自测", sync_registry: "整理素材目录", export_static_review: "导出离线看片页",
-  html_package: "生成网页版", first_cut: "做首版", agent_revise: "Agent 修改", snapshot: "截关键画面",
+  html_package: "生成网页版", edit_variant: "另存无字幕或无配音版", first_cut: "做首版", agent_revise: "Agent 修改", snapshot: "截关键画面",
   open_engine_studio: "打开制作工具", open_hf_studio: "打开制作工具", draft_render: "单镜草稿",
 };
 
