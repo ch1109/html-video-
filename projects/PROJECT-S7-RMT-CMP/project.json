@@ -38,7 +38,82 @@
         "log": "checks/render-v001.log"
       },
       "changes": "S7 对照片首版：朱红光束跨幕变形为天平横梁",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v002 取代"
+    },
+    {
+      "reviewRequired": true,
+      "version": "v002",
+      "path": "exports/v002.mp4",
+      "sha256": "21885f991dbf19ae2975fa732b8b9030c48ec5ff35259e6187b40f4594936e6c",
+      "compositionFingerprint": "sha256:d48a95120e29243facd70f603f00e31789e29bd3d140c4aaaa929b563b8df3ca",
+      "renderedAt": "2026-12-23T01:16:10",
+      "render": {
+        "command": "remotion render src/index.ts Main exports/v002.mp4 --codec=h264",
+        "engine": "remotion@4.0.549",
+        "reportedRenderSec": null,
+        "wallSec": 14.94,
+        "log": "checks/render-v002.log"
+      },
+      "changes": "开场第一帧就有卡片，红线移到数字下方，大数字不再短暂出画，停留时画面缓慢推近。",
+      "reviewStatus": "superseded",
+      "reviewTimelineSha256": "d8d1c77e9cdba9462805dce53c7e3c411c2921db29c506c5e505189de172cf67",
+      "reviewFormat": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "durationSec": 7.333
+      },
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "reviewRequired": true,
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "e47db8cee0b55ec22e9abfd9596beb8c1c26d30c6501bfbf394a171676893f52",
+      "compositionFingerprint": "sha256:b58be838255f96b99fbd99c98064692fffb9d1eaeed76deb7724ce47e18e72c2",
+      "renderedAt": "2026-12-23T01:18:34",
+      "render": {
+        "command": "remotion render src/index.ts Main exports/v003.mp4 --codec=h264",
+        "engine": "remotion@4.0.549",
+        "reportedRenderSec": null,
+        "wallSec": 26.71,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "红线与数字、说明文字都不再重叠，开场第一帧卡片完整。",
+      "reviewStatus": "superseded",
+      "reviewTimelineSha256": "ebd86c9b2ffa057aa4ca145208b013eba76b85ef423b2989b9055d7f9bbfe896",
+      "reviewFormat": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "durationSec": 7.333
+      },
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "reviewRequired": true,
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "83227eddc5732d72f11b14db6e5eed6dd9cec7611750186bc33449c0d427e0d6",
+      "compositionFingerprint": "sha256:6ef8963ae6f8e42c1d716d6e029d719dac5d4901b004773e16908c5790879080",
+      "renderedAt": "2026-12-23T01:21:46",
+      "render": {
+        "command": "remotion render src/index.ts Main exports/v004.mp4 --codec=h264",
+        "engine": "remotion@4.0.549",
+        "reportedRenderSec": null,
+        "wallSec": 7.17,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "卡片加高，说明文字完整留在卡片内。",
+      "reviewStatus": "candidate-unreviewed",
+      "reviewTimelineSha256": "023ec04ed602cba38a450d1c3155f225e459a5cce0f9c5249ffc71d9f03eeafe",
+      "reviewFormat": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "durationSec": 7.333
+      }
     }
   ],
   "styleRef": "STYLE-002@1.0.0",
@@ -78,6 +153,99 @@
       "status": "awaiting_review",
       "at": "2026-12-07T20:42:41",
       "runId": "RUN-20261207-204241-7561"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-23T01:15:38",
+      "runId": "RUN-20261223-011538-ac38",
+      "note": "开场第一帧就有卡片，红线移到数字下方，大数字不再短暂出画，停留时画面缓慢推近。"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-23T01:15:38",
+      "runId": "RUN-20261223-011538-077b"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-23T01:15:48",
+      "runId": "RUN-20261223-011548-5e78"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-23T01:15:55",
+      "runId": "RUN-20261223-011555-c81a"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-23T01:16:10",
+      "runId": "RUN-20261223-011610-8ae4"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-23T01:16:16",
+      "runId": "RUN-20261223-011616-c9ab"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-23T01:17:48",
+      "runId": "RUN-20261223-011748-12e1",
+      "note": "红线与数字、说明文字都不再重叠，开场第一帧卡片完整。"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-23T01:17:48",
+      "runId": "RUN-20261223-011748-2efd"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-23T01:17:56",
+      "runId": "RUN-20261223-011756-9e4d"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-23T01:18:07",
+      "runId": "RUN-20261223-011807-5489"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-23T01:18:34",
+      "runId": "RUN-20261223-011834-1a6f"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-23T01:18:48",
+      "runId": "RUN-20261223-011848-7064"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-23T01:21:33",
+      "runId": "RUN-20261223-012133-0d95",
+      "note": "卡片加高，说明文字完整留在卡片内。"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-23T01:21:33",
+      "runId": "RUN-20261223-012133-65fd"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-23T01:21:37",
+      "runId": "RUN-20261223-012137-126e"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-23T01:21:39",
+      "runId": "RUN-20261223-012139-cfb1"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-23T01:21:46",
+      "runId": "RUN-20261223-012146-a51c"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-23T01:21:49",
+      "runId": "RUN-20261223-012149-8d6f"
     }
   ],
   "tags": [

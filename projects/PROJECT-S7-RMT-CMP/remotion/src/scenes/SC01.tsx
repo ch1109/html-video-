@@ -4,19 +4,20 @@ import { FONT, TOKENS } from "../generated/tokens";
 import { CUE, EASE_EXIT, EASE_SLAM, ramp, shake } from "../components/motion";
 
 // SC01「跨境资金池 · 名义口径」：棉纸卷宗在灯箱上带空气阻尼落位 → 朱红光束扫过 → 名义税率钢印砸落 → 卷宗向左抽离，光束留下
-const CARD = { x: 76, y: 520, w: 928, h: 600 };
+const CARD = { x: 76, y: 520, w: 928, h: 700 };
 
 export default function SC01() {
   const frame = useCurrentFrame();
-  const enter = ramp(frame, CUE.dossierEnter - 4, CUE.dossierEnter + 20);
+  const enter = ramp(frame, CUE.dossierEnter - 34, CUE.dossierEnter);
   const metric = ramp(frame, CUE.metricHit - 6, CUE.metricHit, EASE_SLAM);
   const exit = ramp(frame, CUE.sc02Start - 20, CUE.sc02Start, EASE_EXIT);
   const sub = ramp(frame, CUE.metricHit + 8, CUE.metricHit + 26);
+  const push = ramp(frame, CUE.metricHit, CUE.sc02Start, (t) => t);
   const sk = shake(frame, CUE.metricHit);
   const stamp = ramp(frame, CUE.metricHit + 14, CUE.metricHit + 20, EASE_SLAM);
 
   return (
-    <AbsoluteFill style={{ translate: `${sk.x}px ${sk.y}px` }}>
+    <AbsoluteFill style={{ translate: `${sk.x}px ${sk.y}px`, scale: 1 + 0.035 * push }}>
       {/* 深层衬卡（cardBlockDeep 偏移），给卷宗实体厚度 */}
       <div
         style={{
@@ -92,7 +93,7 @@ export default function SC01() {
             lineHeight: 1,
             letterSpacing: -2,
             opacity: metric,
-            scale: interpolate(metric, [0, 1], [1.35, 1]),
+            scale: interpolate(metric, [0, 1], [1.1, 1]),
             transformOrigin: "left center",
           }}
         >
@@ -100,7 +101,7 @@ export default function SC01() {
         </div>
         <div
           style={{
-            marginTop: 56,
+            marginTop: 104,
             fontFamily: FONT.sans,
             fontWeight: 400,
             fontSize: TOKENS.scale.node,

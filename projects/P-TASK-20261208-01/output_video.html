@@ -94,7 +94,7 @@
   .step { position: absolute; left: 76px; top: 262px; height: 200px; display: flex; align-items: flex-end; gap: 30px; opacity: 0; }
   .step .n { font-family: var(--serif); font-size: 190px; line-height: 0.82; color: var(--color-brass); }
   .step .w { font-size: 100px; font-weight: 900; line-height: 1; padding-bottom: 6px; }
-  .step .k { font-family: var(--mono); font-size: 26px; letter-spacing: 0.2em; color: var(--color-ivorySoft); position: absolute; left: 4px; top: -36px; }
+  .step .k { font-family: var(--mono); font-size: 26px; letter-spacing: 0.2em; color: var(--color-ivorySoft); position: absolute; left: 4px; top: -8px; }
 
   /* SC03 实质 */
   .stk { width: 450px; height: 700px; }
@@ -102,10 +102,10 @@
   #thin .t { font-size: 56px; font-weight: 900; border-bottom: 2px solid rgba(26,24,21,0.75); padding-bottom: 14px; }
   #thin .l { font-size: 40px; margin-top: 34px; }
   #thin .a { font-family: var(--serif); font-size: 50px; margin-top: 12px; }
-  .colLabel { position: absolute; top: 1200px; width: 420px; font-size: 52px; font-weight: 900; opacity: 0; }
+  .colLabel { position: absolute; top: 1258px; width: 420px; font-size: 52px; font-weight: 900; opacity: 0; }
   #labReal { left: 80px; color: var(--color-ivory); }
   #labHollow { left: 600px; color: var(--color-crimson); }
-  .layerList { position: absolute; left: 80px; top: 1280px; font-size: 40px; color: var(--color-ivorySoft); display: flex; gap: 22px; }
+  .layerList { position: absolute; left: 80px; top: 1336px; font-size: 40px; color: var(--color-ivorySoft); display: flex; gap: 22px; }
   .layerList span { opacity: 0; }
   .layerList span::before { content: "▮ "; color: var(--color-brass); font-size: 28px; vertical-align: 4px; }
   #emptyList { left: 600px; }
@@ -116,11 +116,11 @@
     text-shadow: 0 0 24px rgba(223,54,40,0.35); }
 
   /* SC04 留痕证物 */
-  .card { position: absolute; width: 560px; height: 210px; padding: 30px 40px 30px 132px; opacity: 0; }
+  .card { position: absolute; z-index: 5; width: 560px; height: 210px; padding: 30px 40px 30px 132px; opacity: 0; }
   .card .ic { position: absolute; left: 36px; top: 50%; margin-top: -40px; width: 72px; height: 80px; }
   .card .t { font-size: 60px; font-weight: 900; line-height: 1.1; }
   .card .s { font-family: var(--mono); font-size: 26px; color: #6A5D47; margin-top: 14px; letter-spacing: 0.04em; }
-  .pin { position: absolute; width: 34px; height: 34px; border-radius: 50%; left: 263px; top: 4px; z-index: 3;
+  .pin { position: absolute; width: 34px; height: 34px; border-radius: 50%; left: 420px; top: 8px; z-index: 3;
     background: radial-gradient(circle at 35% 30%, #F2DDA8, var(--color-brass) 55%, #6E5830); box-shadow: 0 6px 10px rgba(0,0,0,0.55); }
   #cardMail { left: 90px; top: 590px; } #cardDeliv { left: 430px; top: 850px; } #cardAcc { left: 90px; top: 1110px; }
   #traceCount { position: absolute; right: 76px; top: 392px; font-family: var(--mono); font-size: 40px; color: var(--color-brass); opacity: 0; letter-spacing: 0.1em; }
@@ -141,9 +141,9 @@
   #daysR .d { text-shadow: 0 0 40px var(--crimson-glow); }
   .daysNote { position: absolute; top: 1250px; font-size: 44px; opacity: 0; }
   #noteL { left: 74px; color: var(--color-brass); } #noteR { left: 564px; color: var(--color-ivorySoft); }
-  #stampPaid { position: absolute; left: 210px; top: 560px; padding: 10px 26px; border: 7px double var(--color-crimson); color: var(--color-crimson);
-    font-size: 76px; font-weight: 900; letter-spacing: 0.14em; opacity: 0; transform: rotate(-9deg); background: rgba(223,54,40,0.06); }
-  #gate { position: absolute; left: 530px; top: 600px; width: 510px; height: 54px; opacity: 0; border-radius: 3px;
+  #stampPaid { position: absolute; left: 292px; top: 700px; padding: 4px 18px; border: 6px double var(--color-crimson); color: var(--color-crimson);
+    font-size: 50px; font-weight: 900; letter-spacing: 0.14em; opacity: 0; transform: rotate(-6deg); background: rgba(223,54,40,0.06); }
+  #gate { position: absolute; left: 530px; top: 712px; width: 510px; height: 54px; opacity: 0; border-radius: 3px;
     background: repeating-linear-gradient(135deg, var(--color-crimson) 0 26px, #8F1E15 26px 52px);
     box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 0 40px var(--crimson-glow); }
 
@@ -165,7 +165,7 @@
   #capBand { position: absolute; left: 0; right: 0; top: 1380px; height: 540px;
     background: linear-gradient(180deg, rgba(10,13,18,0) 0%, rgba(10,13,18,0.92) 34%, rgba(10,13,18,0.96) 100%); z-index: 30; }
   #cap { position: absolute; left: var(--caption-left); right: var(--caption-right); top: 1530px; text-align: center;
-    font-size: var(--fs-caption); line-height: 1.48; font-weight: 400; color: var(--color-ivory); letter-spacing: 0.04em; z-index: 31; }
+    font-size: 50px; line-height: 1.48; font-weight: 400; color: var(--color-ivory); letter-spacing: 0.04em; z-index: 31; }
 
   #grain { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; opacity: 0.075; mix-blend-mode: screen; pointer-events: none; z-index: 40; }
   #vignette { position: absolute; inset: 0; pointer-events: none; z-index: 41;
@@ -209,10 +209,10 @@
       <div class="row r3"><div class="mono-s">期限</div><div class="v"><span class="num bad" id="termBad">2026.01–06</span><span class="num" id="termOk" style="opacity:0">2026.03–08</span></div></div>
       <div class="lit"></div>
     </div>
-    <svg class="ring" id="ringAmt" style="left:580px;top:1000px" width="400" height="110" viewBox="0 0 400 110">
+    <svg class="ring" id="ringAmt" style="left:538px;top:973px" width="400" height="110" viewBox="0 0 400 110">
       <ellipse cx="200" cy="55" rx="190" ry="46" fill="none" stroke="#DF3628" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 200 55)"/>
     </svg>
-    <svg class="ring" id="ringTerm" style="left:580px;top:1160px" width="400" height="110" viewBox="0 0 400 110">
+    <svg class="ring" id="ringTerm" style="left:512px;top:1141px" width="400" height="110" viewBox="0 0 400 110">
       <ellipse cx="200" cy="55" rx="180" ry="44" fill="none" stroke="#DF3628" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(2 200 55)"/>
     </svg>
     <div class="tick" id="tk1" style="left:510px;top:800px">✓</div>
@@ -251,7 +251,7 @@
       <svg class="ic" viewBox="0 0 72 80"><rect x="8" y="6" width="56" height="68" rx="3" fill="none" stroke="#1A1815" stroke-width="4"/><path d="M20 40 L32 52 L54 26" fill="none" stroke="#B3261A" stroke-width="6"/></svg>
       <div class="t">验收记录</div><div class="s">签字 · 盖章 · 日期</div></div>
     <svg id="thread" viewBox="0 0 1080 1920">
-      <path id="threadPath" d="M540 470 Q430 640 370 610 Q520 860 710 870 Q560 1110 370 1130 Q430 1330 540 1330"
+      <path id="threadPath" d="M760 470 Q660 560 527 615 Q640 860 867 875 Q720 1110 527 1135 Q500 1330 540 1330"
         fill="none" stroke="#DF3628" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"
         style="filter: drop-shadow(0 0 8px rgba(223,54,40,0.8))"/>
     </svg>
@@ -342,8 +342,8 @@
   tl.fromTo("#taxGhost", { opacity: 0, scale: 1.25, filter: "blur(18px)" }, { opacity: 0.9, scale: 1, filter: "blur(0px)", duration: 0.42 }, 2.95);
   // 「不是税多」——税字退后成背景，不是消失
   tl.to("#taxGhost", { opacity: 0.06, scale: 0.86, filter: "blur(8px)", duration: 0.5, ease: "power2.out" }, 3.42);
-  tl.to("#slip", { y: -900, rotation: -6, opacity: 0, duration: 0.5, ease: "power2.in" }, 3.38);
-  tl.fromTo("#headline1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 3.5);
+  tl.to("#slip", { y: -900, rotation: -6, opacity: 0, duration: 0.34, ease: "power2.in" }, 3.3);
+  tl.fromTo("#headline1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.64);
   tl.fromTo("#docC", { x: -620, rotation: -14, opacity: 1 }, { x: 0, rotation: -4, duration: 0.6 }, 3.5);
   tl.fromTo("#docI", { x: 620, rotation: 14, opacity: 1 }, { x: 0, rotation: 4.5, duration: 0.6 }, 3.6);
   // 朱红扫描线诞生：横扫到金额行，错位暴露
@@ -388,13 +388,13 @@
   tl.to("#docC, #docI", { x: (i) => (i === 0 ? 10 : -480), y: (i) => (i === 0 ? 40 : 0), scale: 0.84, transformOrigin: "0% 0%", duration: 0.6, ease: "power3.inOut" }, 8.8);
   tl.to("#docI", { opacity: 0, duration: 0.2 }, 9.3);
   tl.set("#stk1, #stk2, #stk3", { opacity: 1, scale: 0.84, transformOrigin: "0% 0%", x: 10, y: 40 }, 9.05);
-  tl.to("#stk1", { x: 26, y: 56, rotation: 1.6, duration: 0.5 }, 9.1);
-  tl.to("#stk2", { x: 42, y: 72, rotation: 3.2, duration: 0.5 }, 9.16);
-  tl.to("#stk3", { x: 58, y: 88, rotation: 4.8, duration: 0.5 }, 9.22);
+  tl.to("#stk1", { x: 24, y: 48, rotation: 1.2, duration: 0.5 }, 9.1);
+  tl.to("#stk2", { x: 38, y: 56, rotation: 2.4, duration: 0.5 }, 9.16);
+  tl.to("#stk3", { x: 52, y: 64, rotation: 3.6, duration: 0.5 }, 9.22);
   tl.fromTo("#thin", { opacity: 0, y: -60, rotation: 6 }, { opacity: 1, y: 0, rotation: 2, duration: 0.6 }, 9.2);
   // 光束旋转为垂直背光，并沉到纸张背后：档案堆挡光（有实质），单张发票透光（空单）
   tl.set(beam, { zIndex: -1 }, 9.0);
-  tl.to(beam, { left: 255, top: 470, width: 6, height: 900, duration: 0.55, ease: "power3.inOut" }, 9.0);
+  tl.to(beam, { left: 255, top: 490, width: 6, height: 740, duration: 0.55, ease: "power3.inOut" }, 9.0);
   tl.set("#beamHalo", { left: 0, top: 420 }, 9.0);
   tl.to("#beamHalo", { opacity: 0.55, duration: 0.5 }, 9.7);
   tl.to("#tableGlow", { opacity: 1, duration: 0.6 }, 9.7);
@@ -419,7 +419,7 @@
   tl.to("#docC, #stk1, #stk2, #stk3, #thin, #labReal, #labHollow, #realList, #emptyList, #stampHollow",
     { y: "+=260", opacity: 0, duration: 0.45, ease: "power2.in", stagger: 0.02 }, 12.66);
   tl.to("#beamHalo, #tableGlow", { opacity: 0, duration: 0.4 }, 12.66);
-  tl.to(beam, { left: 537, top: 440, height: 34, duration: 0.5, ease: "power3.inOut" }, 12.75);
+  tl.to(beam, { left: 757, top: 440, height: 34, duration: 0.5, ease: "power3.inOut" }, 12.75);
   tl.to("#traceCount", { opacity: 1, duration: 0.3 }, 13.2);
   const drop = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, y: -90, rotation: rot * 3, scale: 1.06 }, { opacity: 1, y: 0, rotation: rot, scale: 1, duration: 0.45 }, at);
   drop("#cardMail", 13.88, -2.5);
@@ -429,7 +429,7 @@
   drop("#cardAcc", 15.14, -1.5);
   tl.to("#threadPath", { attr: { "stroke-dashoffset": 0.2 }, duration: 0.4, ease: "power2.out" }, 15.2);
   // 「一样都不能少」：红线收紧，三件证物被拉成一条链
-  tl.to("#threadPath", { attr: { "stroke-dashoffset": 0, d: "M540 470 Q455 540 370 610 Q540 740 710 870 Q540 1000 370 1130 Q455 1230 540 1330" }, duration: 0.3, ease: "power4.in" }, 15.98);
+  tl.to("#threadPath", { attr: { "stroke-dashoffset": 0, d: "M760 470 Q650 540 527 615 Q697 745 867 875 Q697 1005 527 1135 Q530 1230 540 1330" }, duration: 0.3, ease: "power4.in" }, 15.98);
   tl.to("#threadPath", { attr: { "stroke-width": 7 }, duration: 0.2 }, 16.25);
   tl.to(".pin", { boxShadow: "0 0 0 6px rgba(223,54,40,0.35), 0 0 30px rgba(223,54,40,0.8)", duration: 0.25 }, 16.25);
   tl.to("#cardMail", { rotation: 0, duration: 0.3, ease: "back.out(2)" }, 16.25);

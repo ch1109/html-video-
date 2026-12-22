@@ -1,0 +1,31 @@
+{
+  "tool": "studio.rebuild",
+  "status": "pass",
+  "runId": "RUN-20261223-012133-bb42",
+  "artifacts": [
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/generated/scenes.ts",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/generated/project.ts",
+    "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/PROJECT-S7-RMT-CMP/remotion/src/generated/seeded.ts",
+    "checks/tokens-lint.json",
+    "checks/remotion-check.json",
+    "exports/v004.mp4",
+    "projects/PROJECT-S7-RMT-CMP/checks/render-v004.log",
+    "exports/v004.review.json",
+    "previews/contact-sheet.png",
+    "checks/output.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "fromStatus": "awaiting_review",
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "finalStatus": "awaiting_review",
+    "durationMs": 16751
+  },
+  "nextAction": "进入 awaiting_review，待独立复核与用户验收"
+}

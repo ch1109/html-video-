@@ -1,0 +1,16 @@
+{
+  "tool": "studio.check",
+  "status": "pass",
+  "runId": "RUN-20261223-010833-eeac",
+  "artifacts": [
+    "checks/tokens-lint.json",
+    "checks/remotion-check.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "statusHeld": "awaiting_review",
+    "durationMs": 4103
+  },
+  "nextAction": "检查完成，项目保持 awaiting_review"
+}

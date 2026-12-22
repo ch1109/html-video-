@@ -62,7 +62,34 @@
         "log": "checks/render-v002.log"
       },
       "changes": "工作台精修：右侧数字出现并开始计数 20.15 → 20.467",
-      "reviewStatus": "candidate-unreviewed"
+      "reviewStatus": "superseded",
+      "supersededReason": "被 v003 取代"
+    },
+    {
+      "reviewRequired": true,
+      "version": "v003",
+      "path": "exports/v003.mp4",
+      "sha256": "e719c5b2853567e9c071d9dda908e1f7f3aa9d5b47f7d4cfa1566da5baba7882",
+      "compositionFingerprint": "sha256:0c092bbe08a1387289513410cf7c52cf2c2784f8364b87502eb920b4e534bd3b",
+      "renderedAt": "2026-12-23T01:13:14",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v003.mp4 --width 1080 --height 1920 --fps 30 --duration 26.0",
+        "workers": 6,
+        "framesPerSec": 14.18,
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 56.74,
+        "log": "checks/render-v003.log"
+      },
+      "changes": "单据离场后标题再出现，印章和警示条不再盖住金额，红线走在卡片后面，字幕加大。",
+      "reviewStatus": "candidate-unreviewed",
+      "reviewTimelineSha256": "09363852bcf3ea3cc28202d9a4ee072dafc0490eb18f2c5eb6a9a5b558b4b1b6",
+      "reviewFormat": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "durationSec": 26.0
+      }
     }
   ],
   "styleRef": "STYLE-002@1.0.0",
@@ -121,6 +148,37 @@
       "status": "awaiting_review",
       "at": "2026-12-10T14:35:29",
       "runId": "RUN-20261210-143529-c20e"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-23T01:12:14",
+      "runId": "RUN-20261223-011214-88b8",
+      "note": "单据离场后标题再出现，印章和警示条不再盖住金额，红线走在卡片后面，字幕加大。"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-23T01:12:14",
+      "runId": "RUN-20261223-011214-db06"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-23T01:12:16",
+      "runId": "RUN-20261223-011216-a089"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-23T01:12:17",
+      "runId": "RUN-20261223-011217-43cf"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-23T01:13:14",
+      "runId": "RUN-20261223-011314-fa2e"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-23T01:13:30",
+      "runId": "RUN-20261223-011330-136d"
     }
   ],
   "tags": [

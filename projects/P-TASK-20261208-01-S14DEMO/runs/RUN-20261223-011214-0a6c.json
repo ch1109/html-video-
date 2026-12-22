@@ -1,0 +1,27 @@
+{
+  "tool": "studio.rebuild",
+  "status": "pass",
+  "runId": "RUN-20261223-011214-0a6c",
+  "artifacts": [
+    "checks/director-check.json",
+    "exports/v003.mp4",
+    "projects/P-TASK-20261208-01-S14DEMO/checks/render-v003.log",
+    "exports/v003.review.json",
+    "previews/contact-sheet.png",
+    "checks/output.json"
+  ],
+  "issues": [],
+  "checks": [],
+  "metrics": {
+    "fromStatus": "awaiting_review",
+    "executedSteps": [
+      "assemble",
+      "preview",
+      "check",
+      "render"
+    ],
+    "finalStatus": "awaiting_review",
+    "durationMs": 75579
+  },
+  "nextAction": "进入 awaiting_review，待独立复核与用户验收"
+}

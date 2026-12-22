@@ -46,7 +46,7 @@ export const beamAt = (frame: number) => {
     easing: Easing.back(1.2),
   });
   const cx = interpolate(travel, [0, 1], [540, ARM.cx]);
-  const cy = interpolate(travel, [0, 1], [1004, ARM.cy]);
+  const cy = interpolate(travel, [0, 1], [1044, ARM.cy]);
   const half = interpolate(travel, [0, 1], [464, ARM.half]) * draw;
   const angle = interpolate(travel, [0, 1], [-3, 0]) + TILT_DEG * tilt;
   const flash = Math.max(

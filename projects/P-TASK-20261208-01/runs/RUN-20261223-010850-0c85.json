@@ -1,0 +1,20 @@
+{
+  "tool": "render",
+  "status": "blocked",
+  "runId": "RUN-20261223-010850-0c85",
+  "artifacts": [],
+  "issues": [
+    {
+      "code": "STATE_NOT_CHECKED",
+      "severity": "blocking",
+      "location": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01",
+      "message": "当前状态 awaiting_review，须先通过 checked 门禁",
+      "retryable": false
+    }
+  ],
+  "checks": [],
+  "metrics": {
+    "durationMs": 0
+  },
+  "nextAction": "修复后重跑检查并推进到 checked"
+}

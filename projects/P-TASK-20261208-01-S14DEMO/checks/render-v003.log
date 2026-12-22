@@ -1,0 +1,40 @@
+--- stderr（实时） ---
+[export] 0/780 frames (0.0s) workers=6
+[export] 27/780 frames (2.1s)
+[export] 67/780 frames (4.2s)
+[export] 100/780 frames (6.4s)
+[export] 125/780 frames (8.5s)
+[export] 154/780 frames (10.5s)
+[export] 184/780 frames (12.6s)
+[export] 212/780 frames (14.7s)
+[export] 248/780 frames (17.0s)
+[export] 278/780 frames (19.0s)
+[export] 300/780 frames (21.2s)
+[export] 340/780 frames (23.5s)
+[export] 370/780 frames (25.9s)
+[export] 404/780 frames (27.9s)
+[export] 436/780 frames (30.1s)
+[export] 472/780 frames (32.4s)
+[export] 504/780 frames (34.4s)
+[export] 538/780 frames (36.8s)
+[export] 568/780 frames (38.9s)
+[export] 592/780 frames (40.9s)
+[export] 622/780 frames (43.0s)
+[export] 652/780 frames (45.1s)
+[export] 682/780 frames (47.4s)
+[export] 708/780 frames (49.5s)
+[export] 742/780 frames (51.5s)
+[export] 780/780 frames (53.5s)
+
+--- stdout ---
+{
+  "mode": "video",
+  "out": "/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2/projects/P-TASK-20261208-01-S14DEMO/exports/v003.mp4",
+  "alpha": false,
+  "frames": 780,
+  "fps": 30,
+  "duration": 26,
+  "elapsedMs": 55011,
+  "workers": 6,
+  "framesPerSec": 14.18
+}

@@ -1,7 +1,7 @@
 {
   "tool": "check_output",
   "status": "needs-review",
-  "runId": "RUN-20261207-204239-43d1",
+  "runId": "RUN-20261223-012146-e517",
   "artifacts": [],
   "issues": [],
   "checks": [
@@ -54,6 +54,73 @@
       "detail": "真峰值 ≥ 0 dBFS 判削波"
     },
     {
+      "name": "audio-events",
+      "state": "needs-review",
+      "value": [
+        {
+          "kind": "level",
+          "frame": 2,
+          "end": 3
+        },
+        {
+          "kind": "level",
+          "frame": 18,
+          "end": 19
+        },
+        {
+          "kind": "level",
+          "frame": 20,
+          "end": 21
+        },
+        {
+          "kind": "level",
+          "frame": 34,
+          "end": 35
+        },
+        {
+          "kind": "level",
+          "frame": 36,
+          "end": 37
+        },
+        {
+          "kind": "level",
+          "frame": 61,
+          "end": 62
+        },
+        {
+          "kind": "level",
+          "frame": 88,
+          "end": 89
+        },
+        {
+          "kind": "level",
+          "frame": 150,
+          "end": 151
+        },
+        {
+          "kind": "level",
+          "frame": 162,
+          "end": 163
+        },
+        {
+          "kind": "level",
+          "frame": 176,
+          "end": 178
+        },
+        {
+          "kind": "level",
+          "frame": 190,
+          "end": 191
+        },
+        {
+          "kind": "level",
+          "frame": 192,
+          "end": 193
+        }
+      ],
+      "detail": "真峰值、相邻 50 毫秒音量突变及剪辑切点附近的波形跳变"
+    },
+    {
       "name": "silence",
       "state": "pass",
       "value": [],
@@ -70,17 +137,23 @@
     },
     {
       "name": "first-frame",
-      "state": "needs-review",
-      "value": 0.0,
+      "state": "pass",
+      "value": 0.0142,
       "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "frame-events",
+      "state": "pass",
+      "value": [],
+      "detail": "逐帧检查黑屏、持续静止及时间戳缺口或重复"
     },
     {
       "name": "static-run",
       "state": "pass",
       "value": {
-        "startFrame": 46,
-        "endFrame": 100,
-        "sec": 1.833
+        "startFrame": 166,
+        "endFrame": 219,
+        "sec": 1.8
       },
       "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
     },
@@ -90,22 +163,24 @@
       "value": [
         {
           "startFrame": 0,
-          "endFrame": 11,
-          "sec": 0.4
+          "endFrame": 9,
+          "sec": 0.333,
+          "minFrame": 1
         },
         {
           "startFrame": 118,
-          "endFrame": 124,
-          "sec": 0.233
+          "endFrame": 123,
+          "sec": 0.2,
+          "minFrame": 120
         }
       ],
       "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
     }
   ],
   "metrics": {
-    "sha256": "8225ce5a477e20507615471437352e3445d8f87bdfc258c1b3f1ea66eae4068e",
+    "sha256": "83227eddc5732d72f11b14db6e5eed6dd9cec7611750186bc33449c0d427e0d6",
     "frames": 220,
-    "durationMs": 1060
+    "durationMs": 3066
   },
   "nextAction": "按失败项修复后重检"
 }
