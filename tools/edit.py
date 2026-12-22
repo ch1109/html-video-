@@ -1018,7 +1018,40 @@ def clone(root, p, t, a):
     media.pin_canvas(p, doc, legacy=True)
     media.save_canvas(dest, doc, source=p)
     write(dest / "edit/timeline.json", doc)
+    if (p / "edit/markers.json").is_file():
+        shutil.copy2(p / "edit/markers.json", dest / "edit/markers.json")
     return {"projectId": pid}
+
+
+def markers(p):
+    """Notes on the ruler. Kept beside the timeline, so they never change a revision or a render."""
+    f = p / "edit/markers.json"
+    if not f.is_file():
+        return []
+    try:
+        rows = read(f)["items"]
+        return sorted(({"frame": int(x["frame"]), "name": str(x["name"])} for x in rows), key=lambda x: x["frame"])
+    except (OSError, ValueError, KeyError, TypeError):
+        raise Error("EDIT_MARKERS", "时间线标记文件无法读取，请检查 edit/markers.json", 409) from None
+
+
+def change_markers(p, a):
+    """Change only the named frames, so two windows can add markers without replacing each other's."""
+    api._ensure_writable(p)
+    items = {x["frame"]: x["name"] for x in markers(p)}
+    for frame in a.get("remove") or []:
+        items.pop(integer(frame), None)
+    for x in a.get("set") or []:
+        name = x["name"].strip()
+        require(0 < len(name) <= 60, "标记名称需要 1 至 60 个字")
+        frame = integer(x["frame"])
+        if not (a.get("keep") and frame in items):
+            items[frame] = name
+    require(len(items) <= 500, "最多保存 500 个时间线标记")
+    f = api.safe_resolve(p, "edit/markers.json")
+    f.parent.mkdir(exist_ok=True)
+    write(f, {"items": [{"frame": k, "name": v} for k, v in sorted(items.items())]})
+    return {"markers": markers(p)}
 
 
 def dispatch(root, pid, action, a, *, human=False, jobs=None):
@@ -1069,6 +1102,8 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     bound = dict(revision=t["revision"], scope=dict(start=start, end=end))
                 write(api.safe_resolve(p, "edit/ai-scope.json"), bound)
                 return {"aiScope": bound}
+            if action == "markers":
+                return change_markers(p, a)
             if action == "history":
                 return {"revision": t["revision"], "history": t["history"]}
             if action == "diff":
@@ -1145,7 +1180,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     return dict(
                         revision=t["revision"], unchanged=True, missing=missing(p, t),
                         aiScope=active_scope(p), sourceChange=source_change(p, t, cfg),
-                        canvasChange=media.canvas_change(p, t),
+                        canvasChange=media.canvas_change(p, t), markers=markers(p),
                     )
                 result = dict(
                     timeline=t,
@@ -1157,6 +1192,7 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                     approved=cfg.get("status") == "approved",
                     readonly=project_meta.readonly_reason(p),
                     missing=missing(p, t),
+                    markers=markers(p),
                 )
                 if human and any(c["kind"] == "canvas" for c in t["clips"]):
                     result.update(media.canvas_props(p, t, strict=False))

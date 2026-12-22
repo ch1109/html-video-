@@ -40,13 +40,29 @@ export async function checkMarkers(page, api, cases, open) {
   assert.equal(await page.$(pin), null);
   await open(cases.landscape);
   assert.deepEqual(await page.$$eval(pin, els => els.map(e => e.title)), ['00:03:00 结尾']);
-  // The isolated browser discards this injected storage failure on navigation.
+  // 换一个没有任何本地数据的浏览器仍可见；对方新增的标记自动出现。
+  const context = await page.browser().createBrowserContext();
+  const other = await context.newPage();
+  await other.goto(page.url());
+  await other.waitForSelector(pin);
+  assert.deepEqual(await other.$$eval(pin, els => els.map(e => e.title)), ['00:03:00 结尾']);
+  api(cases.landscape, 'markers', {set: [{frame: 30, name: '对方添加'}]});
+  await other.waitForFunction(s => document.querySelectorAll(s).length === 2, {}, pin);
+  await context.close();
+  // 以前只存在浏览器里的标记首次打开时搬进工程，工程里已有的名称优先。
+  await page.evaluate(id => {
+    localStorage.setItem(`avs:${id}:marker:60`, '旧标记');
+    localStorage.setItem(`avs:${id}:marker:90`, '旧名称');
+  }, cases.landscape);
+  await open(cases.landscape);
+  await page.waitForFunction(() => !Object.keys(localStorage).some(k => k.includes(':marker:')));
+  const all = ['00:01:00 对方添加', '00:02:00 旧标记', '00:03:00 结尾'];
+  await page.waitForFunction(s => document.querySelectorAll(s).length === 3, {}, pin);
+  assert.deepEqual(await page.$$eval(pin, els => els.map(e => e.title)), all);
   await page.evaluate(() => {
-    const save = Storage.prototype.setItem;
-    Storage.prototype.setItem = function(key, value) {
-      if (key.includes(':marker:')) throw new DOMException('full', 'QuotaExceededError');
-      return save.call(this, key, value);
-    };
+    const send = window.fetch;
+    window.fetch = (url, ...rest) => String(url).endsWith('/edit/markers')
+      ? Promise.reject(new TypeError('offline')) : send(url, ...rest);
   });
   await page.click(button);
   await page.$eval(input, e => e.select());
@@ -54,7 +70,7 @@ export async function checkMarkers(page, api, cases, open) {
   await page.keyboard.press('Enter');
   await page.waitForSelector('.markers[open] [role="alert"]');
   await open(cases.landscape);
-  assert.deepEqual(await page.$$eval(pin, els => els.map(e => e.title)), ['00:03:00 结尾']);
+  assert.deepEqual(await page.$$eval(pin, els => els.map(e => e.title)), all);
   assert.deepEqual(read(), before);
-  console.log('markers 45/90, rename, blank, reload, pin/list seek, deletion, project isolation, quota failure, unchanged timeline ok');
+  console.log('markers rename, blank, reload, seek, deletion, second browser, local import, failed save, unchanged timeline ok');
 }

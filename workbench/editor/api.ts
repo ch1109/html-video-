@@ -9,6 +9,7 @@ export type CanvasChange = {
   items: { id: string; name: string; start: number; reason: string;
     status: "ready" | "locked" | "short" | "text" | "missing" }[];
 };
+export type Marker = { frame: number; name: string };
 export type Doc = {
   aiScope: AiScope | null;
   timeline: Timeline;
@@ -18,6 +19,7 @@ export type Doc = {
   canvases?: Record<string, string>;
   canvasChange?: CanvasChange | null;
   missing: string[];
+  markers?: Marker[];
   readonly?: string;
   approved: boolean;
   engine: string;

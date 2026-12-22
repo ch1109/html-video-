@@ -271,7 +271,8 @@ function App({ initial }: { initial: Doc }) {
           String(d.missing) !== String(doc.missing) ||
           d.sourceChange?.src !== doc.sourceChange?.src ||
           JSON.stringify(d.canvasChange) !== JSON.stringify(doc.canvasChange ?? null) ||
-          JSON.stringify(d.aiScope) !== JSON.stringify(doc.aiScope)
+          JSON.stringify(d.aiScope) !== JSON.stringify(doc.aiScope) ||
+          JSON.stringify(d.markers) !== JSON.stringify(doc.markers)
         )
           setDoc((x) => ({
             ...x,
@@ -279,6 +280,7 @@ function App({ initial }: { initial: Doc }) {
             aiScope: d.aiScope,
             sourceChange: d.sourceChange,
             canvasChange: d.canvasChange,
+            markers: d.markers,
           }));
       } catch (e) {
         error(e);
@@ -297,6 +299,7 @@ function App({ initial }: { initial: Doc }) {
     doc.sourceChange?.src,
     doc.canvasChange,
     doc.aiScope,
+    doc.markers,
   ]);
   useEffect(() => {
     let active = true;
@@ -1200,6 +1203,14 @@ function App({ initial }: { initial: Doc }) {
           frame={frame}
           selected={selected}
           picked={picked}
+          markers={{
+            items: doc.markers ?? [],
+            readonly: !!doc.readonly,
+            change: async (body) => {
+              const { markers } = await api("markers", body);
+              setDoc((x) => ({ ...x, markers }));
+            },
+          }}
           setGroup={setGroup}
           select={choose}
           seek={seek}

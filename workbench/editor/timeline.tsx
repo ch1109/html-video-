@@ -1,5 +1,5 @@
 import { editorShortcut } from "./shortcuts";
-import { useMarkers } from "./markers";
+import { useMarkers, type MarkerStore } from "./markers";
 import { cloneClips } from "./clipboard";
 import { Ripple } from "./ripple";
 import { catalog } from "./motion";
@@ -130,6 +130,7 @@ type Props = {
   compare?: number;
   range?: [number, number];
   replay: (x: Change) => void;
+  markers: MarkerStore;
 };
 export function Tracks({
   t,
@@ -150,6 +151,7 @@ export function Tracks({
   compare,
   replay,
   range,
+  markers: store,
 }: Props) {
   const [zoom, setZoom] = useState(() => recall<number>("zoom", 1)),
     [snap, setSnap] = useState(true),
@@ -161,7 +163,7 @@ export function Tracks({
   const ref = useRef<HTMLDivElement>(null),
     bar = useRef<HTMLDivElement>(null);
   const { fps, duration } = t;
-  const markers = useMarkers(frame, duration, fps, seek);
+  const markers = useMarkers(frame, duration, fps, seek, store);
   const k = Math.max(0.04, (zoom * (size - 24)) / duration),
     width = Math.max(size, Math.ceil(duration * k + 24)),
     unit =
