@@ -6,6 +6,7 @@
 - 禁止 `--license-key` / `--api-key`：不传 licenseKey 时渲染不向 remotion.pro 上报（见 _privacy.NODE_OFFLINE 注释）；
 - 环境来自 `_privacy.node_offline_env()`：一切非本机外连立即失败；Studio 经 `--ipv4` + 预加载
   `node_loopback_only.cjs` 只监听 127.0.0.1；
+- render/still/compositions 自动追加 `--port`，避开本机其他开发服务；
 - render/still/compositions/benchmark 自动追加 `--browser-executable`，用本机已有的 Chrome Headless Shell，
   避免 Remotion 首次运行时联网下载浏览器。
 """
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import glob
 import os
+import socket
 import subprocess
 from pathlib import Path
 
@@ -55,6 +57,25 @@ def browser_executable() -> Path:
     raise BrowserMissing("未找到本机 Chrome Headless Shell；请设置 AVS_REMOTION_BROWSER（不允许 Remotion 自动下载）")
 
 
+def free_port() -> int:
+    """IPv4 与 IPv6 都空闲的随机端口。
+
+    Remotion 默认从 3000 起自行探测，但 node_loopback_only.cjs 会把它对 '::' 的探测改到 127.0.0.1，
+    于是别的开发服务占着 [::]:3000 时仍判为空闲，浏览器经 localhost 连到那个服务，渲染失败。
+    """
+    for _ in range(20):
+        with socket.create_server(("127.0.0.1", 0)) as s:
+            port = s.getsockname()[1]
+            if not socket.has_ipv6:
+                return port
+            try:
+                with socket.create_server(("::", port), family=socket.AF_INET6):
+                    return port
+            except OSError:
+                continue
+    raise RuntimeError("找不到空闲的本机端口")
+
+
 def build_cmd(args: list[str], *, browser: Path | None = None) -> list[str]:
     if not args:
         raise ValueError("缺少 Remotion 子命令")
@@ -64,6 +85,8 @@ def build_cmd(args: list[str], *, browser: Path | None = None) -> list[str]:
         if any(a == f or a.startswith(f + "=") for f in FORBIDDEN_FLAGS):
             raise ForbiddenCommand(f"禁止传入 {a.split('=')[0]}：会触发向 remotion.pro 的使用量上报")
     cmd = [str(REMOTION_BIN), *args]
+    if args[0] in NEEDS_BROWSER and not any(a == "--port" or a.startswith("--port=") for a in args):
+        cmd.append(f"--port={free_port()}")
     if args[0] in NEEDS_BROWSER and not any(a.startswith("--browser-executable") for a in args):
         cmd.append(f"--browser-executable={browser or browser_executable()}")
     return cmd

@@ -82,3 +82,15 @@ def test_offline_env_blocks_external_https():
           "r=>{console.log('REACHED');process.exit(0)}).on('error',e=>{console.log('BLOCKED',e.code);process.exit(0)})")
     cp = subprocess.run(["node", "-e", js], env=_privacy.node_offline_env(), capture_output=True, text=True, timeout=30)
     assert cp.stdout.startswith("BLOCKED"), cp.stdout + cp.stderr
+
+
+def test_render_commands_get_a_free_port(tmp_path):
+    fake = tmp_path / "chrome"
+    fake.write_text("x")
+    for sub in ("render", "still", "compositions"):
+        cmd = _remotion.build_cmd([sub, "src/index.ts"], browser=fake)
+        port = int(next(a for a in cmd if a.startswith("--port=")).split("=")[1])
+        assert port >= 1024 and port != 3000
+    given = _remotion.build_cmd(["render", "a", "--port=4100"], browser=fake)
+    assert [a for a in given if a.startswith("--port")] == ["--port=4100"]
+    assert not any(a.startswith("--port") for a in _remotion.build_cmd(["bundle", "src/index.ts"]))
