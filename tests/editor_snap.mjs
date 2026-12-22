@@ -21,10 +21,13 @@ export async function checkSnap(page, read) {
   const bar = await rect('.ruler .bar');
   await page.mouse.click(bar.x + 100 * k, bar.y + 5);
   assert.equal(await clock(), '00:03:10');
+  // A step may show one event loop later, but must settle on the exact frame.
+  const settle = text => page.waitForFunction(
+    s => document.querySelector('.ruler .tracklabel').textContent === s, {}, text);
   await page.keyboard.press('ArrowRight');
-  assert.equal(await clock(), '00:03:11');
+  await settle('00:03:11');
   await page.keyboard.press('ArrowLeft');
-  assert.equal(await clock(), '00:03:10');
+  await settle('00:03:10');
   const original = read();
   const check = async (edge, delta, start, end) => {
     const r = await rect(edge ? `${clip} .edge.${edge}` : clip);
