@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from tools import edit_media as media, workbench_api as api
+from tools import _workspace as api, edit_media as media
 from tools._fingerprint import file_sha256
 
 

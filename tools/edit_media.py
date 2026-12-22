@@ -14,7 +14,7 @@ from pathlib import Path
 
 from tools._atomic import write_json
 from tools import _media, asset_licenses, project_meta, project_timeline
-from tools import workbench_api as api
+from tools import _workspace as api
 
 TYPES = {
     ext: kind

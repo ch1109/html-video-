@@ -305,7 +305,7 @@ def build_delivery_bundle(
             res.add_issue("REVIEW_EVIDENCE_MISSING", "本版缺少有效的独立评审或人工替代确认")
             return res
     if full_backup:
-        from tools.workbench_api import WorkbenchError
+        from tools._workspace import WorkbenchError
         try:
             backup = export_manifest.create_backup(proj_dir, cfg, evidence, lic_index, ver)
         except (OSError, ValueError, KeyError, TypeError, WorkbenchError) as exc:

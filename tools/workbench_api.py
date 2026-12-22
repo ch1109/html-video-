@@ -37,24 +37,17 @@ from tools import tasks as tasks_tool  # noqa: E402
 from tools import tts_local, voice_book, voice_prepare, task_progress, animatic, taste  # noqa: E402
 from tools import director_cues, project_meta, project_timeline, recipe_cards, style_showcase, version_diff  # noqa: E402
 from tools import style_plates  # noqa: E402
+from tools._workspace import (  # noqa: E402,F401  其他模块仍从这里取用
+    FORBIDDEN_TOP_PARTS, MAX_UPLOAD_BYTES, VALID_ID_RE, WorkbenchError, _ensure_writable, _read_json_safe, export_versions,
+    safe_resolve, validate_ident,
+)
 
-VALID_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
-FORBIDDEN_TOP_PARTS = frozenset({
-    ".git",
-    ".venv",
-    ".venv-logs",
-    ".venv-whisperx",
-    "node_modules",
-    "__pycache__",
-    ".pytest_cache",
-})
 ALLOWED_UPLOAD_EXTS = frozenset({
     ".mp4", ".mov", ".mkv", ".webm",
     ".png", ".jpg", ".jpeg", ".webp",
     ".wav", ".mp3", ".m4a", ".aac",
 })
 ALLOWED_AUDIO_EXTS = frozenset({".wav", ".mp3", ".m4a", ".aac", ".aiff"})
-MAX_UPLOAD_BYTES = 500 * 1024 * 1024  # 500 MB
 
 MEDIA_SYNONYM_MAP: dict[str, tuple[str, ...]] = {
     "暗房": ("darkroom", "obsidian", "macro", "lightbox"),
@@ -150,69 +143,8 @@ TOOLBOX_RUNNERS: dict[str, dict[str, Any]] = {
 }
 
 
-class WorkbenchError(Exception):
-    """工作台可预期业务/校验/权限异常，附带 HTTP 状态码与错误码。"""
-
-    def __init__(self, code: str, message: str, status: int = 400, details: Any = None):
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.status = status
-        self.details = details
-
-    def to_dict(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"ok": False, "code": self.code, "error": self.message}
-        if self.details is not None:
-            out["details"] = self.details
-        return out
-
-
 def _wrap_domain_error(exc: first_cut.FirstCutError | workbench_ledger.LedgerError) -> WorkbenchError:
     return WorkbenchError(exc.code, exc.message, exc.status, exc.details)
-
-
-def validate_ident(value: str, label: str = "ID") -> str:
-    if not isinstance(value, str) or not VALID_ID_RE.match(value):
-        raise WorkbenchError("INVALID_ID", f"非法 {label}：{value!r}（仅允许字母数字与 . _ -）", 400)
-    return value
-
-
-def safe_resolve(root: Path, rel_path: str) -> Path:
-    """将相对路径安全解析到 root 下，阻断目录穿越、符号链接逃逸与敏感内部目录。"""
-    if not isinstance(rel_path, str) or not rel_path.strip():
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", "空路径不允许访问", 403)
-    raw = rel_path.strip().replace("\\", "/")
-    if raw.startswith("/") or raw.startswith("~"):
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止绝对路径：{rel_path}", 403)
-    rel_obj = Path(raw)
-    if ".." in rel_obj.parts:
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止路径穿越：{rel_path}", 403)
-    if any(
-        part in FORBIDDEN_TOP_PARTS or (part.startswith(".") and part not in (".", ""))
-        for part in rel_obj.parts
-    ):
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止访问内部或隐藏路径：{rel_path}", 403)
-
-    root_resolved = root.resolve()
-    target = (root_resolved / rel_obj).resolve()
-    if target != root_resolved and not target.is_relative_to(root_resolved):
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"路径越界：{rel_path}", 403)
-    rel_resolved = target.relative_to(root_resolved)
-    if any(
-        part in FORBIDDEN_TOP_PARTS or (part.startswith(".") and part not in (".", ""))
-        for part in rel_resolved.parts
-    ):
-        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"符号链接指向禁止路径：{rel_path}", 403)
-    return target
-
-
-def _read_json_safe(path: Path) -> Any:
-    if not path.is_file():
-        return None
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return None
 
 
 def _rel_posix(root: Path, p: Path) -> str:
@@ -800,13 +732,6 @@ def create_project(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
         )
 
     return get_project_detail(root, pid)
-
-
-def _ensure_writable(proj_dir: Path) -> None:
-    """S14-T1.2：归档项目与无 project.json 的导演手工项目，工作台一律只读。"""
-    reason = project_meta.readonly_reason(proj_dir)
-    if reason:
-        raise WorkbenchError("PROJECT_READONLY", reason, 409)
 
 
 def save_script(root: Path, project_id: str, text: str) -> dict[str, Any]:
@@ -2844,11 +2769,6 @@ window.__ready = true;
         self.store.shutdown(reason=reason)
         for pid in list(self._studio_procs):
             self._stop_studio(pid)
-
-
-def export_versions(proj_dir: Path) -> list[str]:
-    cfg = _read_json_safe(proj_dir / "project.json")
-    return [str(e.get("version")) for e in (cfg or {}).get("exports") or [] if isinstance(e, dict) and e.get("version")]
 
 
 def handoff_api(root: Path, project_id: str, ids: list[str] | None = None) -> dict[str, Any]:

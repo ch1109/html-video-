@@ -18,7 +18,7 @@ from tools import edit_media as media
 from tools import project_meta, edit_recovery
 from tools._atomic import write_json as write
 from tools._fingerprint import file_sha256
-from tools import workbench_api as api
+from tools import _workspace as api
 from tools.workbench_feedback import project_lock
 
 Error = api.WorkbenchError
@@ -996,7 +996,9 @@ def commit(p, t, action, a, human, *, dry_run=False):
 def clone(root, p, t, a):
     pid = api.validate_ident(a["newProjectId"])
     require(not missing(p, t), "缺少素材，请先补齐后复制")
-    api.clone_project_api(root, p.name, a)
+    from tools.workbench_api import clone_project_api  # 复制工程属于工作台业务，用到时才加载
+
+    clone_project_api(root, p.name, a)
     dest = root / "projects" / pid
     doc = copy.deepcopy(snapshot(t))
     doc.update(revision=0, history=[], undo=[], redo=[])

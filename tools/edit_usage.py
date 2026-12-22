@@ -1,5 +1,5 @@
 """Read-only usage of registered media IDs, preserving per-export identity."""
-from tools import export_manifest, workbench_api as api
+from tools import _workspace as api, export_manifest
 
 
 def lookup(root, asset_id, scope=None):
