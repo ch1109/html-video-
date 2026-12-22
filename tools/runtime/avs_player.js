@@ -51,7 +51,12 @@
 
   function now() {
     if (!playing) return pos;
-    if (audio) return audio.currentTime;
+    // 音轨可能比画面短（Safari 会停在 11.98 / 12 秒）：播完后用时钟走完余下的画面
+    if (audio && !audio.ended) {
+      pos = audio.currentTime;
+      clock0 = performance.now();
+      return pos;
+    }
     return pos + (performance.now() - clock0) / 1000;
   }
 
@@ -85,7 +90,7 @@
     if (ui) ui.classList.add("avs-started");
     clock0 = performance.now();
     var p = Promise.resolve();
-    if (audio) {
+    if (audio && !(pos >= audio.duration)) {
       audio.currentTime = pos;
       p = audio.play().catch(function () {
         audio = null;  // 浏览器拒绝出声时退回浏览器时钟，画面照常播放

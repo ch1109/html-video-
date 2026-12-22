@@ -31,7 +31,7 @@ Promise.all([document.fonts.load('900 20px T'),document.getElementById('tile').d
 </script></body></html>'''
 
 
-def build_fixture(folder):
+def build_fixture(folder, audio_sec=12):
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp).resolve()
         for name in ('exports','assets/audio','plan'):
@@ -41,7 +41,7 @@ def build_fixture(folder):
         (p/'plan/cues.json').write_text('{"value":42}')
         (p/'output_video.html').write_text(PAGE)
         subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=0x59d9bb:s=60x60','-frames:v','1',str(p/'tile.png')],check=True)
-        subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','sine=frequency=330:duration=12:sample_rate=48000',
+        subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i',f'sine=frequency=330:duration={audio_sec}:sample_rate=48000',
                         '-af','volume=0.08',str(p/'assets/audio/mix.wav')],check=True)
         cfg = dict(projectId='F07',title='离线验证',engine='html-director',delivery=dict(width=640,height=360,fps=30,frames=360,audio='required'),
                    exports=[dict(version='v001',path='exports/v001.mp4',compositionFingerprint=director_fingerprint(p))])
