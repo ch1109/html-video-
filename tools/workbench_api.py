@@ -272,6 +272,7 @@ def _collect_exports(root: Path, proj_dir: Path, cfg: dict[str, Any]) -> list[di
                 "changes": exp.get("changes") or "",
                 "reviewStatus": exp.get("reviewStatus") or "candidate-unreviewed",
                 "render": exp.get("render"),
+                "omitsEdit": exp.get("omitsEdit"),
                 "renderedAt": exp.get("renderedAt"),
                 "variants": _export_variants(root, proj_dir, exp),
             }

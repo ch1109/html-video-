@@ -355,6 +355,14 @@ def explain(proj_dir: str | Path) -> dict[str, Any]:
                           "meaning": "报告整体判定失败", "text": str(iss.get("message") or iss.get("code") or ""),
                           "detail": None, "jumps": [], "hint": None, "raw": rep.get("issues"), "known": True})
 
+    if omits := latest.get("omitsEdit"):
+        rev = omits.get("revision") if isinstance(omits, dict) else None
+        items.append({"key": "export:omits-edit", "report": "project.json", "reportLabel": "导出记录", "name": "omits-edit",
+                      "state": "needs-review", "stateLabel": STATE_LABEL["needs-review"], "title": "不含人工剪辑",
+                      "meaning": "这一版由制作引擎直接生成，剪辑台里的修改没有合进来",
+                      "text": f"剪辑台已有第 {rev} 次修订，未包含在这一版" if rev else "剪辑台已有修改，未包含在这一版",
+                      "detail": None, "jumps": [], "hint": "需要保留剪辑时，请从剪辑台导出", "raw": omits, "known": True})
+
     cover = _cover(p)
     for it in items:
         if it["key"] == "output.json:first-frame" and it["state"] == "needs-review":

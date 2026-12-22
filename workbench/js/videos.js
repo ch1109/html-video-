@@ -7,7 +7,7 @@ import { reuseProject } from "./composer.js";
  */
 import { api, escapeHtml } from "./api.js";
 import { chip, isBench, isSampleTagged, thumbHtml, userText } from "./ui.js";
-import { aspectName, durText, projectState, styleName, ver } from "./words.js";
+import { aspectName, durText, editNote, projectState, styleName, ver } from "./words.js";
 
 const FILTERS = [
   ["all", "全部", () => true],
@@ -30,7 +30,7 @@ function tile(p, styles, { sample = false, shelved = false } = {}) {
       <div class="vid-body">
         ${sample || shelved ? "" : chip(st, tone)}
         <h3 class="vid-title">${userText(p.title || p.projectId)}</h3>
-        <p class="vid-meta">${escapeHtml(meta)}<span data-dur>${p.durationSec ? ` · ${durText(p.durationSec)}` : ""}</span>${latest ? ` · ${escapeHtml(ver(latest.version))}` : ""}</p>
+        <p class="vid-meta">${escapeHtml(meta)}<span data-dur>${p.durationSec ? ` · ${durText(p.durationSec)}` : ""}</span>${latest ? ` · ${escapeHtml(ver(latest.version))}${editNote(latest)}` : ""}</p>
         <div class="vid-acts">
           ${shelved ? "" : `<a class="btn btn-sm" href="/assets/editor/index.html?project=${encodeURIComponent(p.projectId)}">剪辑台</a>`}
           ${shelved

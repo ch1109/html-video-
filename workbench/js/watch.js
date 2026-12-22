@@ -9,7 +9,7 @@ import { voicePanel, evidencePanel, bindImpact } from "./creator.js";
 import { bindChapters } from "./chapters.js";
 import { api, escapeHtml } from "./api.js";
 import { chip, sayToAgent, userText } from "./ui.js";
-import { aspectName, blockerSentence, clock, deliveryText, durText, fbState, qcSentence, styleName, ver, verNum } from "./words.js";
+import { aspectName, blockerSentence, clock, deliveryText, durText, editNote, fbState, qcSentence, styleName, ver, verNum } from "./words.js";
 
 const SENT = new Set(["open", "reopened", "in_progress"]);
 
@@ -156,14 +156,14 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const meta = [aspectName(W, H), duration ? durText(duration) : "",
       styleName(proj.styleRef, styles)].filter(Boolean).join(" · ");
     const verBtns = exps().map((e) => `<button type="button" data-ver="${escapeHtml(e.version)}" class="${e.version === curVer ? "on" : ""}"
-      aria-pressed="${e.version === curVer}">${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}</button>`).join("");
+      aria-pressed="${e.version === curVer}">${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}${editNote(e)}</button>`).join("");
     return `
       <button class="wz-back" type="button" id="wz-back">← 回到${backLabel}</button>
       <div class="wz-head">
         <div><h2 class="page-h">${userText(title)}</h2><p class="page-lede">${escapeHtml(meta)}</p></div>
         ${exps().length === 2 ? `<div class="seg-ver" role="group" aria-label="版本">${verBtns}</div>` : ""}
         ${exps().length > 2 ? `<label class="ver-pick"><span>版本</span><select class="select" id="wz-ver" aria-label="版本">
-          ${exps().map((e) => `<option value="${escapeHtml(e.version)}"${e.version === curVer ? " selected" : ""}>${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}</option>`).join("")}
+          ${exps().map((e) => `<option value="${escapeHtml(e.version)}"${e.version === curVer ? " selected" : ""}>${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}${editNote(e)}</option>`).join("")}
         </select></label>` : ""}
       </div>`;
   }
@@ -256,6 +256,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       <section class="wz-sec">
         <h3 class="wz-h">这一版改了什么</h3>
         ${note ? userText(deliveryText(note), "p", "wz-note") : `<p class="wz-note">没有记下说明。</p>`}
+        ${e.omitsEdit ? '<p class="warn-note">这一版不含人工剪辑。剪辑台里的修改没有合进来，需要保留时请从剪辑台导出。</p>' : ""}
         ${voice ? `<p class="warn-note">现在用的是电脑合成的占位配音。正式发布前建议换配音：在对话里跟 Agent 说「换成 AI 配音」或把录音发给它。</p>` : ""}
         ${isLatest && reviewMap?.errors?.length && !proj.inferred ? `<p class="stuck-note">${escapeHtml(reviewMap.errors[0].text)}</p>` : ""}
         ${isLatest && reviewMap && !reviewMap.timelineMatched && !reviewMap.errors.length ? '<p class="wz-muted">当前分镜与这一版的关系无法确认，已隐藏镜头定位。</p>' : ""}

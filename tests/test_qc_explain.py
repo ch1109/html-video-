@@ -153,3 +153,22 @@ def test_s15_qc_ack_binds_version_and_sha(tmp_path):
     acks["videoSha256"] = "0" * 64
     (p / qe.ACKS_REL).write_text(json.dumps(acks), encoding="utf-8")
     assert not any(it["acked"] for it in qe.explain(p)["items"])
+
+
+def test_omitted_edit_must_be_acknowledged_before_approval(tmp_path):
+    from tools import workbench_api as api
+    p = make_review_project(tmp_path, "P-OMIT")
+    cfg = json.loads((p / "project.json").read_text(encoding="utf-8"))
+    cfg["exports"][-1]["omitsEdit"] = {"revision": 3}
+    (p / "project.json").write_text(json.dumps(cfg), encoding="utf-8")
+    q = qe.explain(p)
+    assert q["verdict"] == "review" and q["needsReview"] == ["export:omits-edit"]
+    assert "第 3 次修订" in q["items"][0]["text"]
+    assert api.get_project_detail(tmp_path, "P-OMIT")["exports"][-1]["omitsEdit"] == {"revision": 3}
+    try:
+        api.approve_project(tmp_path, "P-OMIT", human_review=True, version="v001")
+        raise AssertionError("未确认时应拒绝")
+    except api.WorkbenchError as exc:
+        assert exc.code == "APPROVE_NOT_ACKNOWLEDGED" and exc.details == ["export:omits-edit"]
+    out = api.approve_project(tmp_path, "P-OMIT", human_review=True, version="v001", acknowledged=["export:omits-edit"])
+    assert out["project"]["status"] == "approved"

@@ -93,6 +93,18 @@ def render(project: str | Path, changes: str | None = None, quality: str = "deli
     return register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline)
 
 
+def omitted_edit(p: Path) -> dict | None:
+    """引擎直接出片时，剪辑台里已有的修订不会进入成片；返回要写进导出记录的标记。"""
+    f = p / "edit/timeline.json"
+    if not f.is_file():
+        return None
+    try:
+        revision = int(json.loads(f.read_text(encoding="utf-8")).get("revision") or 0)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {"revision": None}  # 读不出修订号时不能当作没剪过
+    return {"revision": revision} if revision > 0 else None
+
+
 def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp, render_meta, wall, changes, timeline, *, editing=False, edit_inputs=None):
     if editing:
         from tools import edit, edit_render
@@ -100,6 +112,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
         if report.get("status") != "pass" or report["metrics"]["compositionFingerprint"] != fp or not edit_render.matches(p, fp):
             res.add_issue("STALE_CHECK", "剪辑工程检查已过期，请重新导出")
             return res
+    omits = None if editing else omitted_edit(p)
     exports = proj.setdefault("exports", [])
     for e in exports:
         if e.get("reviewStatus") == "candidate-unreviewed":
@@ -111,6 +124,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
                     "render": render_meta,
                     **({"alphaMaster": alpha_meta} if alpha_meta else {}),
                     **({"changes": changes} if changes else {}),
+                    **({"omitsEdit": omits} if omits else {}),
                     "reviewStatus": "candidate-unreviewed"})
     res.artifacts += [out_rel, *([master_rel] if master_rel else []), str(log)]
     if timeline is not None:
@@ -140,7 +154,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
     write_json(p / "project.json", proj)
     adv = ps.advance(p, "rendered")
     res.issues += adv.issues
-    res.metrics.update(version=ver, wallSec=wall)
+    res.metrics.update(version=ver, wallSec=wall, **({"omitsEdit": omits} if omits else {}))
     res.nextAction = "make_contact_sheet + check_output，然后推进 awaiting_review"
     return res
 

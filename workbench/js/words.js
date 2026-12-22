@@ -208,12 +208,17 @@ export function qcSentence(it) {
     case "contrast":
     case "contrast-steady":
       return ["有文字和背景太接近，可能看不清", "建议看一下对应画面的文字是否清楚。"];
+    case "omits-edit":
+      return ["这一版不含人工剪辑", "它由制作引擎直接生成，剪辑台里的修改没有合进来。要保留剪辑，请从剪辑台导出。"];
     case "brand-safe-area":
       return ["有内容压到了画面边缘", "平台按钮或字幕可能会挡住它。"];
     default:
       return [it?.title || "需要你看一下", it?.meaning || it?.text || ""];
   }
 }
+
+/** 版本名后的提示：引擎直接出片时不含剪辑台里的修改。 */
+export const editNote = (e) => (e?.omitsEdit ? "（不含人工剪辑）" : "");
 
 /** 术语扫描（测试与开发期自检共用）：默认页面里不该出现的开发代号、命令、引擎名、路径。 */
 export const CODE_RE = /\b(S\d{1,2}(-T\d+)?|AT-\d+|L[1-5]|STYLE-\d{3}|SC\d{2}|F\d{4}|v\d{3}|html-director|remotion|hyperframes|plan|assemble|revise|render|doctor|check|json)\b|projects\/|\.json\b|@\d+\.\d+\.\d+/i;

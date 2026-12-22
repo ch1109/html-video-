@@ -5,7 +5,7 @@
 import { api, escapeHtml, fmtTimecode, FEEDBACK_STATUS, PENDING_STATUSES } from "./api.js";
 import { createStage } from "./stage.js";
 import { projectOptions } from "./ui.js";
-import { ver, aspectName, sceneName } from "./words.js";
+import { editNote, ver, aspectName, sceneName } from "./words.js";
 
 function fmtCost(v) {
   return typeof v === "number" ? `$${v.toFixed(2)}` : "花费未知";
@@ -1604,7 +1604,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     if (verHost) {
       verHost.innerHTML = (stageMode === "single" && exportsList.length)
         ? `<select class="select" id="rv-ver-select" style="width:auto;background:#18181B;color:#F4F4F5;border-color:rgba(255,255,255,0.16);padding:4px 10px;font-size:12px">
-            ${exportsList.map((e, i) => `<option value="${i}" ${i === selectedExportIdx ? "selected" : ""} title="${escapeHtml(e.path)}">${escapeHtml(ver(e.version))}${i === exportsList.length - 1 ? "（最新）" : ""} · ${(e.sizeBytes / 1048576).toFixed(1)} MB</option>`).join("")}
+            ${exportsList.map((e, i) => `<option value="${i}" ${i === selectedExportIdx ? "selected" : ""} title="${escapeHtml(e.path)}">${escapeHtml(ver(e.version))}${i === exportsList.length - 1 ? "（最新）" : ""}${editNote(e)} · ${(e.sizeBytes / 1048576).toFixed(1)} MB</option>`).join("")}
           </select>`
         : "";
       verHost.querySelector("#rv-ver-select")?.addEventListener("change", (e) => {
