@@ -1,5 +1,4 @@
 import { renderProduced } from "./board-images.js";
-import { handoff } from "./composer.js";
 /**
  * S15「任务进度」：同步显示你在对话里交给 Agent 的任务（不从网页下单，D4）。
  * 每条任务：对话原话与要点、七步进度、正在跑的后台任务（生成视频时显示帧进度）、Agent 的进展时间线。
@@ -7,16 +6,17 @@ import { handoff } from "./composer.js";
  */
 import { openBoard } from "./direction.js";
 import { api, escapeHtml } from "./api.js";
-import { chip, sayToAgent, stepsHtml, thumbHtml, userText } from "./ui.js";
-import { STAGES, aspectName, deliveryText, durText, etaText, styleName, taskState, timingText, ver, whenText } from "./words.js";
+import { activityHtml, bindWork, stepsHtml, thumbHtml, userText, workButton, workChip } from "./ui.js";
+import { STAGES, aspectName, deliveryText, durText, etaText, styleName, timingText, ver, whenText } from "./words.js";
 
 const VOICE = { placeholder: "电脑合成的占位配音", "user-audio": "你提供的录音", none: "不要配音" };
+const PENDING = new Set(["queued", "sent", "rejected"]);
 const FILTERS = [
   ["all", "全部", () => true],
-  ["pending", "等待接手", (t) => ["queued", "rejected"].includes(t.status) || (t.status === "delivered" && t.progress?.waitingFor === "agent")],
-  ["making", "制作中", (t) => t.status === "in_progress"],
-  ["review", "等你看", (t) => t.status === "delivered" && t.progress?.waitingFor !== "agent"],
-  ["done", "已验收", (t) => t.status === "accepted"],
+  ["review", "等我", (t) => t.workState.actor === "user"],
+  ["pending", "等待接手", (t) => PENDING.has(t.workState.key)],
+  ["making", "制作中", (t) => ["agent", "machine"].includes(t.workState.actor) && !PENDING.has(t.workState.key)],
+  ["done", "已验收", (t) => t.workState.key === "approved"],
 ];
 
 function facts(t, styles) {
@@ -50,18 +50,11 @@ function jobHtml(job) {
 
 function card(t, styles) {
   const pg = t.progress || { stage: 0, timeline: [] };
-  const [stText, tone] = taskState(t);
-  const agentTurn = t.status === "in_progress";
-  const label = t.status==="queued" ? "已创建，等待 AI 接手" : pg.blocked ? "卡住了" : agentTurn ? `Agent 在做 · ${pg.label || STAGES[pg.stage]}` : stText;
-  let act = `<span class="no-act">不用你操作</span>`;
-  if (pg.blocked) act = `<button class="btn" type="button" data-help>问问 Agent</button>`;
-  else if (pg.waitingFor === "user") act = `<button class="btn btn-primary btn-lg" type="button" data-watch="${escapeHtml(t.projectId)}">去看片</button>`;
-  else if (t.status === "accepted" && t.projectId) act = `<button class="btn" type="button" data-watch="${escapeHtml(t.projectId)}">看片 / 下载</button>`;
-  else if (t.status === "queued" || t.status === "rejected") act = `<button class="btn" type="button" data-start="${escapeHtml(t.id)}">复制制作指令</button>`;
-  if (t.status==="delivered" && t.projectId && pg.waitingFor==="agent" && !pg.blocked) act=`<button class="btn" data-watch="${escapeHtml(t.projectId)}">查看返修意见</button>`;
-  if (agentTurn && t.projectId && pg.stage >= 1 && !pg.blocked) {
-    act = `<button class="btn" type="button" data-board="${escapeHtml(t.projectId)}">导演预演</button>`;
-  }
+  const ws = t.workState;
+  // 主操作就是「看进度」时，人已经在这一页，不再放按钮
+  const here = ws.primary?.href?.startsWith("#tasks");
+  let act = here || !ws.primary ? `<span class="no-act">不用你操作</span>` : workButton(ws, ws.actor === "user" ? "btn-lg" : "");
+  if (here && t.projectId && pg.stage >= 1) act = `<button class="btn" type="button" data-board="${escapeHtml(t.projectId)}">导演预演</button>`;
   const tl = pg.timeline || [];
   // S16：每次交付这一轮用了多久（第一版从交代算起，之后从你交出意见或退回算起）
   const tm = pg.timing || {};
@@ -70,19 +63,20 @@ function card(t, styles) {
   return `
     <article class="task-card" data-task="${escapeHtml(t.id)}">
       <div class="task-head">
-        <div class="todo-thumb">${thumbHtml({ img: t.projectView?.previewUrl, label: t.projectView?.latestVersion ? "未设封面" : "还没有画面" })}</div>
+        <div class="todo-thumb">${thumbHtml({ img: t.projectView?.previewUrl, label: ws.latest.version ? "未设封面" : ws.latest.kind === "none" ? "还没有画面" : "还没有成片" })}</div>
         <div class="todo-main">
-          ${chip(label, pg.blocked ? "stuck" : tone)}
+          ${workChip(ws)}
           <h3 class="todo-title">${userText(t.title)}</h3>
           <p class="todo-desc">你在${/^\d/.test(whenText(t.createdAt)) ? " " : ""}${escapeHtml(whenText(t.createdAt))} 交代</p>
           ${first ? `<p class="task-timing">${escapeHtml(first)}</p>` : ""}
+          ${activityHtml(ws)}
         </div>
         <div class="task-acts">
         ${t.projectId ? `<a class="btn btn-sm" href="/assets/editor/index.html?project=${encodeURIComponent(t.projectId)}">剪辑台</a>` : ""}
         ${act}
         </div>
       </div>
-      ${stepsHtml(pg.stage || 0, { done: t.status === "accepted", cancelled: pg.cancelled })}
+      ${stepsHtml(pg.stage || 0, { done: ws.key === "approved", cancelled: pg.cancelled })}
       ${pg.blocked ? `<div class="stuck-note" role="alert">卡住了：${userText(pg.blocked.reason)}</div>` : ""}
       ${jobHtml(pg.job)}
       <div class="task-body">
@@ -106,13 +100,13 @@ export async function renderTasksView(el, ctx) {
   const styles = stylesRes.styles || [];
   const names = rows => rows.map(t=>({...t,title:ctx.state.projectsCache.find(p=>p.projectId===t.projectId)?.title || t.title}));
   let tasks = names(res.tasks || []);
-  ctx.refreshBadge(null, { projects: ctx.state.projectsCache, tasks });
+  ctx.refreshBadge(ctx.state.projectsCache);
   let filter = "all";
   let lastSync = Date.now();
   let offline = false;
   const sigs = new Map();
 
-  const sigOf = (t) => JSON.stringify([t.title, t.status, (t.history || []).length, t.progress, t.projectView]);
+  const sigOf = (t) => JSON.stringify([t.title, t.status, (t.history || []).length, t.progress, t.projectView, t.workState]);
   const ordered = () => [...tasks].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 
   function drawFrame() {
@@ -143,15 +137,7 @@ export async function renderTasksView(el, ctx) {
 
   function bindCard(node) {
     node.querySelector("[data-board]")?.addEventListener("click", (e) => openBoard(ctx, e.currentTarget.dataset.board));
-    node.querySelector("[data-watch]")?.addEventListener("click", (e) => ctx.navigate("watch", e.currentTarget.dataset.watch, true, { from: "tasks" }));
-    node.querySelector("[data-help]")?.addEventListener("click", () => sayToAgent(ctx, {
-      title: "问问 Agent", lead: "在对话里发这句话。",
-      line: `《${tasks.find((t) => t.id === node.dataset.task)?.title}》卡在哪里？请检查任务 ${node.dataset.task}，告诉我下一步。`,
-    }));
-    node.querySelector("[data-start]")?.addEventListener("click", (e) => {
-      const id = e.currentTarget.dataset.start;
-      handoff(ctx,tasks.find(t=>t.id===id));
-    });
+    bindWork(node, ctx, tasks.find((t) => t.id === node.dataset.task).workState, { from: "tasks" });
   }
 
   function drawList() {
@@ -204,7 +190,7 @@ export async function renderTasksView(el, ctx) {
       });
       drawList();
       renderProduced(el,ctx,ctx.state.projectsCache,tasks);
-      ctx.refreshBadge(null, { tasks, projects: ctx.state.projectsCache });
+      ctx.refreshBadge(ctx.state.projectsCache);
     } catch {
       offline = true;
     }

@@ -44,11 +44,10 @@ function isBench(p) {
 /** 卡片只给一个按状态决定的主按钮。 */
 function primaryAction(p) {
   const v = p.latestExport?.version;
-  if (p.fixedFeedbackCount) return { label: `确认 ${p.fixedFeedbackCount} 处修订`, act: "inbox" };
+  if (p.workState.key === "confirm") return { label: p.workState.primary.label, act: "inbox" };
   if (isBench(p)) return { label: "用它开始新片", act: "clone" };
   if (!p.exportCount) return { label: p.hasStoryboard ? "继续分镜" : "写分镜", act: "sb" };
-  if (p.status === "approved") return { label: `看成片${v ? `（${ver(v)}）` : ""}`, act: "review" };
-  if (p.openFeedbackCount) return { label: `${p.openFeedbackCount} 条意见待 Agent 改`, act: "review" };
+  if (p.workState.key === "approved") return { label: `看成片${v ? `（${ver(v)}）` : ""}`, act: "review" };
   return { label: v ? `看${ver(v)}` : "看成片", act: "review" };
 }
 
@@ -445,7 +444,7 @@ export async function renderProjectsView(container, ctx) {
         <details class="analytics-more"><summary>渲染效率与配方复用基线（S4）</summary>${renderBenchmarkPanel()}</details>` : `
       <section class="projects-grid">
         ${filtered.map((p) => {
-          const [stText, stDot] = statusLabel(p.status);
+          const stDot = { user: "dot-warn", agent: "", machine: "" }[p.workState.actor] ?? "dot-pass";
           const del = p.delivery || {};
           const selectedCls = ctx.state.activeProjectId === p.projectId ? "is-selected" : "";
           const archivedCls = p.archived ? "is-archived" : "";
@@ -469,7 +468,7 @@ export async function renderProjectsView(container, ctx) {
                   </div>
                 ` : ""}
                 <div class="project-meta-row">
-                  <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(stText)}</span>
+                  <span class="status-pill"><span class="status-dot ${stDot}"></span>${escapeHtml(p.workState.label)}</span>
                   <span style="color:#71717A" title="${del.width || 1080}×${del.height || 1920} · ${del.fps || 30}fps">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
                 </div>
                 <div class="project-meta-row" style="font-size:12px;color:#71717A">

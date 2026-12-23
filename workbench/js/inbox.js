@@ -6,83 +6,28 @@ import { mountComposer, inspiration } from "./composer.js";
  */
 import { openTaste } from "./direction.js";
 import { api, escapeHtml } from "./api.js";
-import { chip, isBench, sayToAgent, stepsHtml, thumbHtml, userText } from "./ui.js";
-import { STAGES, aspectName, deliveryText, durText, ver, whenText } from "./words.js";
-
-function projectOf(projects, pid) {
-  return (projects || []).find((p) => p.projectId === pid) || null;
-}
+import { activityHtml, bindWork, chip, isBench, stepsHtml, thumbHtml, userText, workButton, workChip } from "./ui.js";
+import { aspectName, deliveryText, durText, ver, whenText } from "./words.js";
 
 function thumbFor(p, t) {
   const img = p?.coverUrl || t?.projectView?.previewUrl;
   return thumbHtml({ img, video: !img && p?.latestExport?.url, t: 3 });
 }
 
-/** 需要你动手的事（首页与侧栏角标共用）。同一个视频只出一条，确认修改优先于看新版。 */
-export function collectTodos(projects, tasks, inbox) {
-  const out = new Map();
-  const mine = (pid) => {
-    const p = projectOf(projects, pid);
-    return p && !isBench(p);
-  };
-  for (const row of inbox?.projects || []) {
-    if (!mine(row.projectId)) continue;
-    const p = projectOf(projects, row.projectId);
-    const first = (row.items || [])[0] || {};
-    out.set(row.projectId, {
-      kind: "confirm", pid: row.projectId, title: p?.title || row.projectId, p,
-      state: `改好了 ${row.count} 处，等你确认`, tone: "confirm",
-      desc: first.comment || "", descLabel: "要改的地方", btn: "看改动", params: { mode: "confirm" },
-      ts: Date.parse(p?.updatedAt || "") || 0,
-    });
-  }
-  for (const t of tasks || []) {
-    const pid = t.projectId;
-    if (!pid || out.has(pid) || !mine(pid)) continue;
-    if (t.status === "delivered" && t.progress?.waitingFor === "user" && !t.progress?.blocked) {
-      // 交付后 Agent 按意见又改出新版本时，任务单只记得第一次交付的版本：以项目最新一版为准
-      const p = projectOf(projects, pid);
-      const newer = p?.latestExport?.version && p.latestExport.version !== t.deliveredVersion ? p.latestExport : null;
-      const v = newer?.version || t.deliveredVersion;
-      out.set(pid, {
-        kind: "review", pid, title: p?.title || t.title, task: t, p,
-        state: `${ver(v) || "新版本"}做好了，等你看`, tone: "review",
-        desc: (newer ? newer.changes : t.deliveryNote) || "", descLabel: "这一版", btn: "去看片", params: {},
-        ts: Date.parse(t.metrics?.deliveredAt || "") || 0,
-      });
-    } else if (t.progress?.blocked && ["delivered", "in_progress"].includes(t.status)) {
-      out.set(pid, {
-        kind: "stuck", pid, title: projectOf(projects,pid)?.title || t.title, task: t, p: projectOf(projects, pid), state: "卡住了", tone: "stuck",
-        desc: t.progress.blocked.reason, descLabel: "原因", btn: "在对话里问 Agent", ts: Date.now(),
-      });
-    }
-  }
-  const taskPids = new Set((tasks || []).map((t) => t.projectId).filter(Boolean));
-  for (const p of projects || []) {
-    if (isBench(p) || out.has(p.projectId)) continue;
-    if (p.status === "awaiting_review" && p.exportCount && !p.sentFeedbackCount && !taskPids.has(p.projectId)) {
-      out.set(p.projectId, {
-        kind: "review", pid: p.projectId, title: p.title || p.projectId, p,
-        state: `${ver(p.latestExport?.version) || "新版本"}做好了，等你看`, tone: "review",
-        desc: p.latestExport?.changes || "", descLabel: "这一版", btn: "去看片", params: {},
-        ts: Date.parse(p.updatedAt || "") || 0,
-      });
-    } else if (["blocked", "failed"].includes(p.status)) {
-      out.set(p.projectId, {
-        kind: "stuck", pid: p.projectId, title: p.title || p.projectId, p, state: "卡住了", tone: "stuck",
-        desc: "Agent 报告卡住了", descLabel: "原因", btn: "在对话里问 Agent", ts: Date.parse(p.updatedAt || "") || 0,
-      });
-    }
-  }
-  for (const p of projects || []) {
-    if (isBench(p) || !p.draftFeedbackCount || !p.latestExport || p.status === 'approved') continue;
-    const existing = out.get(p.projectId);
-    if (existing && existing.kind !== 'review') continue;
-    out.set(p.projectId, { ...existing, kind: 'draft', pid:p.projectId, p, title: p.title || p.projectId,
-      state: '草稿待提交', tone: 'review', btn: '继续写意见', desc: '', params: {},
-      ts: Date.parse(p.updatedAt || '') || 0 });
-  }
-  return [...out.values()].sort((a, b) => Number(b.kind === 'draft') - Number(a.kind === 'draft') || b.ts - a.ts);
+/** 需要你动手的事（首页与侧栏角标共用）：状态由后端算好，这里只挑出轮到你的。先确认改动和提交意见，再看新片。 */
+const ORDER = ["confirm", "draft", "stuck"];
+export function collectTodos(projects, tasks = [], inbox = null) {
+  const rank = (it) => (ORDER.indexOf(it.kind) + ORDER.length + 1) % (ORDER.length + 1);
+  return (projects || []).filter((p) => !isBench(p) && p.workState.actor === "user").map((p) => {
+    const ws = p.workState;
+    const task = tasks.find((t) => t.projectId === p.projectId);
+    const pid = p.projectId;
+    const asked = inbox?.projects?.find((r) => r.projectId === pid)?.items?.[0]?.comment;
+    const same = task?.deliveredVersion === p.latestExport?.version;
+    const [descLabel, desc] = ws.key === "confirm" ? ["要改的地方", asked] : ws.key === "stuck" ? ["原因", ws.reason]
+      : ws.key === "draft" ? ["", ""] : ["这一版", same ? task.deliveryNote : p.latestExport?.changes];
+    return { kind: ws.key, pid, title: p.title || pid, p, task, ws, desc: desc || "", descLabel, ts: Date.parse(ws.activity?.at || p.updatedAt || "") || 0 };
+  }).sort((a, b) => rank(a) - rank(b) || b.ts - a.ts);
 }
 
 function todoCard(it) {
@@ -90,46 +35,43 @@ function todoCard(it) {
   const view = it.task?.projectView || {};
   const meta = [aspectName(d.width, d.height), durText(view.durationSec),
     it.p?.exportCount > 1 && `共 ${it.p.exportCount} 版`].filter(Boolean).join("　·　");
-  const hints = [it.p?.draftFeedbackCount && `${it.p.draftFeedbackCount} 条意见尚未提交`,
+  const hints = [it.kind !== "draft" && it.p?.draftFeedbackCount && `${it.p.draftFeedbackCount} 条意见尚未提交`,
     view.reviewCount && `${view.reviewCount} 项需要判断`, view.placeholderVoice && "占位配音"].filter(Boolean);
   return `
     <article class="todo-card inbox-feature ${d.width > d.height ? "wide-cover" : ""}" data-todo="${escapeHtml(it.pid)}">
       <div class="todo-thumb">${thumbFor(it.p, it.task)}</div>
       <div class="todo-main">
-        ${chip(it.state, it.tone)}
+        ${workChip(it.ws)}
         <h3 class="todo-title">${userText(it.title)}</h3>
         ${meta ? `<span class="inbox-meta">${escapeHtml(meta)}</span>` : ""}
-        ${it.desc ? `<p class="todo-desc"><span class="todo-desc-label">${escapeHtml(it.descLabel)}：</span>${userText(it.kind === "review" ? deliveryText(it.desc) : it.desc)}</p>` : ""}
+        ${it.desc ? `<p class="todo-desc"><span class="todo-desc-label">${escapeHtml(it.descLabel)}：</span>${userText(["review", "direction"].includes(it.kind) ? deliveryText(it.desc) : it.desc)}</p>` : ""}
         ${hints.length ? `<div class="inbox-hints">${hints.map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</div>` : ""}
       </div>
-      <button class="btn btn-primary btn-lg" type="button" data-go="${escapeHtml(it.pid)}" data-kind="${it.kind}"
-        data-mode="${escapeHtml(it.params?.mode || "")}">${escapeHtml(it.btn)}</button>
+      ${workButton(it.ws, "btn-lg")}
     </article>`;
 }
 
-function makingCard(t) {
-  const pg = t.progress || {};
+/** 轮到 Agent 或正在跑的：一张卡，状态、进度、最近活动，点「看进度」或复制续接话。 */
+function makingCard({ ws, t, title, ref }) {
   return `
-    <button class="making-card" type="button" data-to-tasks="${escapeHtml(t.id)}">
-      <div class="making-head">
-        <b>${userText(t.title)}</b>
-        ${chip(pg.label || STAGES[pg.stage || 0], "making")}
-      </div>
-      ${stepsHtml(pg.stage || 0)}
-      <span class="making-more">看 Agent 的进展 →</span>
-    </button>`;
+    <div class="making-card" data-making="${escapeHtml(ref)}" ${t ? `data-to-tasks="${escapeHtml(t.id)}"` : `data-resume="${escapeHtml(ref)}"`}>
+      <div class="making-head"><b>${userText(title)}</b>${workChip(ws)}</div>
+      ${t && ["running", "making", "revising"].includes(ws.key) ? stepsHtml(t.progress?.stage || 0) : ""}
+      ${activityHtml(ws)}
+      ${workButton(ws, "btn-sm")}
+    </div>`;
 }
 
 function doneRow(item) {
   return `
-    <article class="todo-card is-done">
+    <article class="todo-card is-done" data-done="${escapeHtml(item.pid)}">
       <div class="todo-thumb">${thumbFor(item.p, item.task)}</div>
       <div class="todo-main">
-        ${chip(`已完成${item.v ? ` · ${ver(item.v)}` : ""}`, "done")}
+        ${chip(`${item.p.workState.label}${item.v ? ` · ${ver(item.v)}` : ""}`, "done")}
         <h3 class="todo-title">${userText(item.title)}</h3>
         ${item.when ? `<p class="todo-desc">${escapeHtml(item.when)} 验收</p>` : ""}
       </div>
-      <button class="btn" type="button" data-go="${escapeHtml(item.pid)}" data-kind="done">看片 / 下载</button>
+      ${workButton(item.p.workState)}
     </article>`;
 }
 
@@ -160,56 +102,39 @@ export async function renderInboxView(el, ctx, seq = ctx.renderSeq) {
   function draw(tasksNow, inboxNow) {
     if (seq !== ctx.renderSeq) return;
     // 轮询拿到的数据没变就不重画（避免封面视频反复重载闪烁）
-    const sig = JSON.stringify([projects.map((p) => [p.projectId, p.status, p.title, p.coverUrl, p.archived, p.draftFeedbackCount, p.sentFeedbackCount, p.inProgressFeedbackCount, p.fixedFeedbackCount, p.boardImages, p.exportCount, (p.tags || []).join()]),
-      tasksNow.map((t) => [t.id, t.projectId, t.status, (t.history || []).length, t.progress?.stage, t.progress?.label, t.progress?.inProgressFeedbackCount, t.deliveredVersion, t.deliveryNote, t.projectView]),
-      (inboxNow?.projects || []).map((r) => [r.projectId, r.count])]);
+    const sig = JSON.stringify([projects.filter((p) => !isBench(p)).map((p) => [p.projectId, p.title, p.coverUrl, p.workState, p.draftFeedbackCount, p.boardImages, p.exportCount]),
+      tasksNow.map((t) => [t.id, t.projectId, t.title, t.workState, t.progress?.stage, t.deliveryNote, t.projectView]), inboxNow?.projects]);
     if (sig === lastSig) return;
     lastSig = sig;
     const todos = collectTodos(projects, tasksNow, inboxNow);
     const reviewLink = el.querySelector('#home-review');
     reviewLink.textContent = todos.length ? '等我处理 · ' + todos.length : '等我处理';
-    const making = tasksNow.filter((t) => (["queued", "in_progress", "rejected"].includes(t.status)
-      || (t.status === "delivered" && t.progress?.waitingFor === "agent")) && !t.progress?.blocked);
-    const done = [
-      ...tasksNow.filter((t) => t.status === "accepted" && t.projectId && !isBench(projectOf(projects, t.projectId))).map((t) => ({
-        pid: t.projectId, title: projectOf(projects, t.projectId)?.title || t.title, task: t, p: projectOf(projects, t.projectId),
-        v: projectOf(projects, t.projectId)?.approvedVersion || t.deliveredVersion,
-        when: whenText(t.metrics?.closedAt), ts: Date.parse(t.metrics?.closedAt || "") || 0,
-      })),
-      ...projects.filter((p) => !isBench(p) && p.status === "approved" && !tasksNow.some((t) => t.projectId === p.projectId))
-        .map((p) => ({ pid: p.projectId, title: p.title || p.projectId, p, v: p.approvedVersion || p.latestExport?.version, when: "", ts: Date.parse(p.updatedAt || "") || 0 })),
-    ].sort((a, b) => b.ts - a.ts).slice(0, 5);
+    const mine = projects.filter((p) => !isBench(p));
+    const taskOf = (pid) => tasksNow.find((t) => t.projectId === pid);
+    const making = [
+      ...tasksNow.filter((t) => !t.projectId && t.workState.actor === "agent").map((t) => ({ ws: t.workState, t, title: t.title, ref: t.id })),
+      ...mine.filter((p) => ["agent", "machine"].includes(p.workState.actor))
+        .map((p) => ({ ws: p.workState, t: taskOf(p.projectId), title: p.title || p.projectId, ref: p.projectId })),
+    ];
+    const done = mine.filter((p) => p.workState.key === "approved").map((p) => {
+      const t = taskOf(p.projectId);
+      const at = t?.metrics?.closedAt;
+      return { pid: p.projectId, title: p.title || p.projectId, task: t, p, v: p.approvedVersion || p.latestExport?.version,
+        when: whenText(at), ts: Date.parse(at || p.updatedAt || "") || 0 };
+    }).sort((a, b) => b.ts - a.ts).slice(0, 5);
 
-    const pending = making.filter(t=>t.status!=="in_progress" && !todos.some(it => it.pid === t.projectId));
-    const running = making.filter(t=>t.status==="in_progress");
-    const recent = projects.filter(p=>!isBench(p) && !todos.some(t=>t.pid===p.projectId) && !making.some(t=>t.projectId===p.projectId) && p.status!=="approved").slice(0,3);
     el.querySelector("#home-work").innerHTML = `
       <div class="studio-line"><h2>继续创作 ${todos.length ? `<small>${todos.length} 件等你处理</small>` : ""}</h2><button class="btn btn-sm" id="all-work">我的作品 →</button></div>
       <div class="home-cards">${todos.map(todoCard).join("")}</div>
-      ${pending.map(t=>`<button class="making-card" data-to-tasks="${escapeHtml(t.id)}">${userText(projectOf(projects,t.projectId)?.title || t.title)} · ${t.status==="queued" ? "等待 AI 接手 · 查看制作指令" : t.progress?.inProgressFeedbackCount ? "AI 修改中 · 查看进度" : "等待返修 · 查看进度"} →</button>`).join("")}
-      ${running.map(t=>makingCard({...t,title:projectOf(projects,t.projectId)?.title || t.title})).join("")}
-      ${recent.map(p=>`<button class="making-card" data-resume="${escapeHtml(p.projectId)}">${userText(p.title || p.projectId)} · ${p.latestExport ? "继续看片" : "继续编辑"} →</button>`).join("")}
+      ${making.map(makingCard).join("")}
       ${done.length ? `<h3 class="sec-h">最近完成</h3>${done.map(doneRow).join("")}` : ""}
-      ${!todos.length && !making.length && !done.length && !recent.length ? '<p class="empty-note">第一条视频建单后，可以在这里跟进制作、看片和下载。</p>' : ""}`;
+      ${!todos.length && !making.length && !done.length ? '<p class="empty-note">第一条视频建单后，可以在这里跟进制作、看片和下载。</p>' : ""}`;
     el.querySelector("#all-work").onclick=()=>ctx.navigate("videos");
-    el.querySelectorAll("[data-resume]").forEach(b=>b.onclick=()=>ctx.navigate(projectOf(projects,b.dataset.resume)?.latestExport ? "watch" : "storyboard",b.dataset.resume));
-    el.querySelectorAll("[data-go]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pid = btn.dataset.go;
-        if (btn.dataset.kind === "stuck") {
-          const p = projectOf(projects, pid);
-          sayToAgent(ctx, {
-            title: "问问 Agent 卡在哪", lead: "工作台不会自己叫醒 Agent。到对话里发这句话：",
-            line: `《${p?.title || pid}》卡住了，说说卡在哪、需要我做什么（${pid}）`,
-          });
-          return;
-        }
-        ctx.navigate("watch", pid, true, btn.dataset.mode ? { mode: btn.dataset.mode } : {});
-      });
-    });
-    el.querySelectorAll("[data-to-tasks]").forEach((btn) => btn.addEventListener("click", () => ctx.navigate("tasks", null, true, { focus: btn.dataset.toTasks })));
+    for (const it of todos) bindWork(el.querySelector(`[data-todo="${CSS.escape(it.pid)}"]`), ctx, it.ws);
+    for (const it of making) bindWork(el.querySelector(`[data-making="${CSS.escape(it.ref)}"]`), ctx, it.ws);
+    for (const it of done) bindWork(el.querySelector(`[data-done="${CSS.escape(it.pid)}"]`), ctx, it.p.workState);
     renderProduced(el.querySelector("#home-work"),ctx,projects,tasksNow);
-    ctx.refreshBadge([projects, tasksNow, inboxNow]);
+    ctx.refreshBadge(projects);
   }
 
   draw(tasks, inbox);

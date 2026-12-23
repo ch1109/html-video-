@@ -434,6 +434,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self._send_json(200, api.get_project_timeline(self.root, m.group(1), ver))
             return
 
+        m = re.fullmatch(r"/api/projects/([^/]+)/work-state", path)
+        if m and method == "GET":
+            self._send_json(200, api.work_state_api(self.root, m.group(1)))
+            return
+
         m = re.fullmatch(r"/api/projects/([^/]+)/pipeline", path)
         if m and method == "GET":
             self._send_json(200, api.get_project_pipeline(self.root, m.group(1)))

@@ -67,7 +67,7 @@ try {
   await page.waitForSelector('#wz-send');
   assert.equal(op('resume').ready.length,0);
   await page.goto(url+'/#inbox');
-  await page.waitForSelector('[data-go][data-kind=draft]');
+  await page.waitForSelector('[data-todo] [data-work]');
   await page.click('#home-review');
   await page.waitForFunction(()=>document.querySelector('.todo-thumb video')?.readyState>=2 || !!document.querySelector('.todo-thumb img'));
   await snapshot('home-draft');

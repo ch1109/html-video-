@@ -248,6 +248,11 @@ def h_review_map(ctx, a):
     return api.review_map_api(ctx.root, pid)
 
 
+def h_work_state(ctx, a):
+    pid, _ = _project(ctx, a)
+    return api.work_state_api(ctx.root, pid)
+
+
 def h_version_diff(ctx, a):
     pid, _ = _project(ctx, a)
     return api.version_diff_api(ctx.root, pid, a.get("a"), a.get("b"))
@@ -954,6 +959,8 @@ def _build() -> dict[str, Op]:
            "以及版本绑定状态 binding。指定 version 时，snapshot 是校验通过的该版分镜和台词，顶层时间线仍为当前工程",
            _obj({"projectId": S_PID, "version": S_VER}, ("projectId",)), "read", h_timeline,
            rest=(("GET", PP + "/timeline"),), cli="project_timeline.py"),
+        Op("project.work_state", "这部作品现在怎样、轮到谁、下一步是什么、最近一次活动（与工作台各页显示的状态相同）",
+           P_ONLY, "read", h_work_state, rest=(("GET", PP + "/work-state"),)),
         Op("project.version_diff", "两个版本画面、音轨、台词与时间变化，按后版镜头列出影响范围。台词比对需要两版的导出记录，unknown 代表无法验证",
            _obj({"projectId": S_PID, "a": S_VER, "b": S_VER}, ("projectId", "a", "b")), "read", h_version_diff,
            rest=(("GET", PP + "/version-diff"),), cli="version_diff.py"),
@@ -1201,7 +1208,7 @@ def _audit(ctx: Ctx, op_id: str, args: dict[str, Any], ok: bool, code: str | Non
         log.parent.mkdir(parents=True, exist_ok=True)
         digest = hashlib.sha256(json.dumps(args, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()[:16]
         row = {"ts": datetime.now().isoformat(timespec="seconds"), "caller": ctx.caller, "op": op_id,
-               "projectId": args.get("projectId"), "paramKeys": sorted(args), "paramsDigest": digest,
+               "projectId": args.get("projectId"), **({"taskId": args["taskId"]} if args.get("taskId") else {}), "paramKeys": sorted(args), "paramsDigest": digest,
                "ok": ok, "code": code, "ms": ms}
         with log.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")

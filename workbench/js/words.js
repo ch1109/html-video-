@@ -110,36 +110,10 @@ export function sceneName(id) {
 
 export const STAGES = ["记下任务", "写分镜", "做画面", "自动检查", "生成视频", "等你看", "验收"];
 
-const PROJECT_STATE = {
-  created: ["制作中", "making"], preflight: ["制作中", "making"], timing_ready: ["制作中", "making"],
-  planned: ["制作中", "making"], assets_ready: ["制作中", "making"], implemented: ["制作中", "making"],
-  previewed: ["制作中", "making"], assembled: ["制作中", "making"],
-  checked: ["最后检查", "making"], rendered: ["最后检查", "making"],
-  awaiting_review: ["做好了，等你看", "review"], needs_review: ["制作中", "making"],
-  revising: ["已提交，等待返修", "making"], approved: ["已完成", "done"],
-  blocked: ["卡住了", "stuck"], failed: ["卡住了", "stuck"],
-};
-
-/** 项目状态 → [大白话, 色调 making|review|confirm|done|stuck]。 */
-export function projectState(p) {
-  if (p?.fixedFeedbackCount) return [`改好了 ${p.fixedFeedbackCount} 处，等你确认`, "confirm"];
-  if (p?.inProgressFeedbackCount && p.status !== "approved") return ["AI 修改中", "making"];
-  if (p?.sentFeedbackCount && p.status !== "approved") return ["已提交，等待返修", "making"];
-  return PROJECT_STATE[p?.status] || ["制作中", "making"];
-}
-
-const TASK_STATE = {
-  queued: ["等 Agent 开工", "making"], in_progress: ["制作中", "making"], delivered: ["做好了，等你看", "review"],
-  accepted: ["已验收", "done"], rejected: ["已退回，等 Agent 重做", "making"], cancelled: ["已取消", "idle"],
-};
-
-export function taskState(t) {
-  // 交付后你又提了意见：轮到 Agent，不再显示「等你看」
-  if (t?.status === "delivered" && t.progress?.waitingFor === "agent") {
-    return [t.progress.inProgressFeedbackCount ? "AI 修改中" : "已提交，等待返修", "making"];
-  }
-  return TASK_STATE[t?.status] || ["制作中", "making"];
-}
+/** 作品状态的颜色。状态文字、轮到谁和主操作都由后端给出（tools/work_state.py），页面不再自己推导。 */
+const WORK_TONE = { confirm: "confirm", review: "review", direction: "review", draft: "review", stuck: "stuck", blocked: "stuck",
+  approved: "done", cancelled: "idle" };
+export const workTone = (ws) => WORK_TONE[ws?.key] || "making";
 
 /** 意见状态。草稿（draft）是「草稿 · 待提交」。 */
 export function fbState(fb) {

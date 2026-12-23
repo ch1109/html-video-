@@ -1,8 +1,8 @@
 // S15-T1.1：用语表单测（node 直接跑，由 tests/test_words_js.py 纳入 pytest）
 import assert from "node:assert/strict";
 import {
-  CODE_RE, aspectName, blockerSentence, clock, etaText, fbState, jobName, projectState, qcSentence, renderSpanText, sceneName, spanText,
-  changeEvidence, taskState, timingText, ver, verNum,
+  CODE_RE, aspectName, blockerSentence, clock, etaText, fbState, jobName, qcSentence, renderSpanText, sceneName, spanText,
+  changeEvidence, timingText, ver, verNum, workTone,
 } from "../workbench/js/words.js";
 
 assert.equal(ver("v002"), "第 2 版");
@@ -12,13 +12,6 @@ assert.equal(sceneName("开场"), "开场");
 assert.equal(aspectName(1080, 1920), "竖屏 9:16");
 assert.equal(aspectName(1920, 1080), "横屏 16:9");
 assert.equal(clock(65.3), "1:05.3");
-assert.deepEqual(projectState({ status: "awaiting_review" }), ["做好了，等你看", "review"]);
-assert.equal(projectState({ status: "awaiting_review", fixedFeedbackCount: 2 })[1], "confirm");
-assert.equal(projectState({ status: "awaiting_review", sentFeedbackCount: 1 })[1], "making");
-assert.equal(taskState({ status: "delivered", progress: { waitingFor: "agent" } })[0], "已提交，等待返修");
-assert.equal(taskState({ status: "delivered", progress: { waitingFor: "agent", inProgressFeedbackCount: 1 } })[0], "AI 修改中");
-assert.equal(projectState({ status: "awaiting_review", sentFeedbackCount: 2, inProgressFeedbackCount: 1 })[0], "AI 修改中");
-assert.equal(taskState({ status: "delivered", progress: { waitingFor: "user" } })[1], "review");
 assert.equal(fbState({ draft: true, status: "open" })[0], "草稿 · 待提交");
 assert.equal(fbState({ status: "open" })[0], "已提交，等待接手");
 assert.equal(fbState({ status: "in_progress" })[0], "AI 修改中");
@@ -50,6 +43,7 @@ assert.equal(timingText({ sec: 720, renderSec: 40 }), "用了 12 分钟，其中
 assert.equal(timingText({ sec: 480, renderSec: 0 }), "用了 8 分钟");
 assert.equal(timingText(null), "");
 assert.equal(timingText({ sec: 20, renderSec: 0 }), "用了不到 1 分钟");
+assert.deepEqual(["confirm", "review", "stuck", "approved", "making"].map((key) => workTone({ key })), ["confirm", "review", "stuck", "done", "making"]);
 // S29-AC2.3：申报区间与逐帧对比
 const part = { startSec: 0, endSec: 3 };
 const rep = (o) => ({ state: "changed", frames: 300, changedFrames: 60, ranges: [{ startSec: 0, endSec: 2 }], audio: { ranges: [] },

@@ -1,13 +1,13 @@
 import { followProduced } from "./board-images.js";
 import { api, escapeHtml as esc } from "./api.js";
 import { isBench, thumbHtml } from "./ui.js";
-import { ver, projectState, styleName } from "./words.js";
+import { ver, styleName } from "./words.js";
 import { reuseProject } from "./composer.js";
 
 export function projectPicker(el,ctx) {
   const {route,projectsCache} = ctx.state;
   const works = projectsCache.filter(p => !isBench(p));
-  el.innerHTML=`<div class="page-wide"><h2>选择要${route === "review" ? "审阅" : "编辑"}的作品</h2><div class="vid-grid">${works.map(p=>`<button class="vid-tile pick-project" data-choose="${esc(p.projectId)}"><div class="vid-thumb">${thumbHtml({img:p.coverUrl,video:p.latestExport?.url,t:3,label:"尚未生成成片"})}</div><div class="vid-body">${esc(p.title || p.projectId)} · ${esc(projectState(p)[0])}</div></button>`).join("") || "还没有作品，先创建一条视频。"}</div><button class="btn" id="picker-start">开始新视频</button> <button class="btn" id="picker-all">查看归档与样片</button></div>`;
+  el.innerHTML=`<div class="page-wide"><h2>选择要${route === "review" ? "审阅" : "编辑"}的作品</h2><div class="vid-grid">${works.map(p=>`<button class="vid-tile pick-project" data-choose="${esc(p.projectId)}"><div class="vid-thumb">${thumbHtml({img:p.coverUrl,video:p.latestExport?.url,t:3,label:"尚未生成成片"})}</div><div class="vid-body">${esc(p.title || p.projectId)} · ${esc(p.workState.label)}</div></button>`).join("") || "还没有作品，先创建一条视频。"}</div><button class="btn" id="picker-start">开始新视频</button> <button class="btn" id="picker-all">查看归档与样片</button></div>`;
   el.querySelectorAll("[data-choose]").forEach(b=>b.onclick=()=>ctx.navigate(route,b.dataset.choose));
   el.querySelector("#picker-start").onclick=()=>ctx.navigate("inbox");
   el.querySelector("#picker-all").onclick=()=>ctx.navigate("videos");
@@ -24,7 +24,7 @@ export function mountStages(el,ctx) {
   const active = state.route==="review" ? "watch" : state.params.step || state.route;
   const encoded=encodeURIComponent(pid);
   const routes={script:'#storyboard/'+encoded+'?step=script',storyboard:'#storyboard/'+encoded+'?step=storyboard',watch:'#watch/'+encoded+'?from=videos',delivery:'#watch/'+encoded+'?from=videos&step=delivery'};
-  strip.innerHTML=`<div class="stage-title"><a href="#videos" data-step="videos">← 我的作品</a><strong>${esc(p.title || pid)}</strong><span>${esc([ver(p.latestExport?.version),projectState(p)[0]].filter(Boolean).join(" · "))}</span></div>
+  strip.innerHTML=`<div class="stage-title"><a href="#videos" data-step="videos">← 我的作品</a><strong>${esc(p.title || pid)}</strong><span>${esc([ver(p.latestExport?.version),p.workState.label].filter(Boolean).join(" · "))}</span></div>
     <div class="stage-row">${Object.entries(stages).map(([k,v])=>{
       const tag=routes[k]?"a":"button";
       return `<${tag} ${routes[k]?`href="${routes[k]}"`:""} data-step="${k}" ${active===k?'aria-current="step"':''}>${v}</${tag}>`;

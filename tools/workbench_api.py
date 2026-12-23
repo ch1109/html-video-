@@ -36,7 +36,7 @@ from tools import _hf, _remotion, _recipe, assemble, asset_acquire, benchmark_s4
 from tools import tasks as tasks_tool  # noqa: E402
 from tools import tts_local, voice_book, voice_prepare, task_progress, animatic, taste  # noqa: E402
 from tools import director_cues, project_meta, project_timeline, recipe_cards, style_showcase, version_diff  # noqa: E402
-from tools import style_plates  # noqa: E402
+from tools import style_plates, work_state  # noqa: E402
 from tools._workspace import (  # noqa: E402,F401  其他模块仍从这里取用
     FORBIDDEN_TOP_PARTS, MAX_UPLOAD_BYTES, VALID_ID_RE, WorkbenchError, _ensure_writable, _read_json_safe, export_versions,
     safe_resolve, validate_ident,
@@ -373,72 +373,88 @@ def _collect_checks(proj_dir: Path) -> list[dict[str, Any]]:
 from tools.board_images import collect as _board_images
 
 
+def _project_row(root: Path, d: Path, states: work_state.Reader, task: dict[str, Any] | None = None) -> dict[str, Any]:
+    pj = _read_json_safe(d / "project.json")
+    cfg = pj if isinstance(pj, dict) else _infer_director_meta(d)
+    exports = _collect_exports(root, d, cfg)
+    previews = _collect_previews(root, d)
+    feedback = list_feedback(root, d.name)
+    open_fb = sum(1 for f in feedback if f.get("status", "open") in workbench_feedback.PENDING)
+    fixed_fb = sum(1 for f in feedback if f.get("status") == "fixed")
+    # 已交给 Agent、还没改好的意见（草稿不算）
+    submitted = [f for f in feedback if not f.get("draft") and f.get("author") != "agent"
+                 and f.get("status", "open") in (workbench_feedback.PENDING | {"in_progress"})]
+    sent_fb = len(submitted)
+
+    thumb_url = previews[-1]["url"] if previews else None
+    latest_exp = exports[-1] if exports else None
+    cover = _cover_info(root, d) or {}
+    duration = None
+    if latest_exp and cover.get("version") == latest_exp["version"]:
+        duration = _probe_duration(d / latest_exp["path"])
+    has_html = (d / "output_video.html").is_file()
+    has_comp = (d / "composition" / "index.html").is_file()
+    has_sb = (d / "plan" / "storyboard.json").is_file()
+
+    row = {
+        "projectId": d.name,  # 目录名是接口寻址的唯一依据（复制项目时 project.json 里的旧 ID 不可信）
+        "title": cfg.get("title") or d.name,
+        "status": cfg.get("status") or "created",
+        "engine": cfg.get("engine") or "hyperframes",
+        "timingDriver": cfg.get("timingDriver") or "speech",
+        "styleRef": cfg.get("styleRef"),
+        "styleId": style_showcase._style_of(cfg, d) or None,  # 没有 styleRef 时从 STYLE_PACK.md 推断，供「参考它的风格」
+        "delivery": cfg.get("delivery") or {"width": 1080, "height": 1920, "fps": 30},
+        "createdAt": cfg.get("createdAt") or "",
+        "updatedAt": cfg.get("updatedAt") or cfg.get("createdAt") or "",
+        "archived": bool(cfg.get("archived", False)),
+        "tags": cfg.get("tags") if isinstance(cfg.get("tags"), list) else [],
+        "notes": str(cfg.get("notes") or ""),
+        "directMode": bool(cfg.get("directMode")),
+        "inferred": bool(cfg.get("inferred")),
+        "exportCount": len(exports),
+        "latestExport": latest_exp,
+        "boardImages": _board_images(root, d),
+        "previewUrl": thumb_url,
+        "durationSec": duration,
+        "coverUrl": cover.get("url") if latest_exp and cover.get("version") == latest_exp["version"] else None,
+        "draftFeedbackCount": sum(1 for f in feedback if f.get("draft")),
+        "hasHtmlPlayer": has_html,
+        "hasComposition": has_comp,
+        "hasStoryboard": has_sb,
+        "openFeedbackCount": open_fb,
+        "fixedFeedbackCount": fixed_fb,
+        "sentFeedbackCount": sent_fb,
+        "inProgressFeedbackCount": sum(f.get("status") == "in_progress" for f in submitted),
+        # S15：首页「最近完成」写验收的是第几版（任务单只记得第一次交付的版本）
+        "approvedVersion": (cfg.get("approval") or {}).get("version") if isinstance(cfg.get("approval"), dict) else None,
+        "mtime": d.stat().st_mtime,
+    }
+    row["workState"] = states.state(row, cfg, feedback, task)
+    return row
+
+
 def list_projects(root: Path) -> list[dict[str, Any]]:
     proj_root = root / "projects"
     if not proj_root.is_dir():
         return []
     rows: list[dict[str, Any]] = []
+    states = work_state.Reader(root)
     for d in sorted(proj_root.iterdir()):
         if not d.is_dir() or d.name.startswith("."):
             continue
-        pj = _read_json_safe(d / "project.json")
-        cfg = pj if isinstance(pj, dict) else _infer_director_meta(d)
-        exports = _collect_exports(root, d, cfg)
-        previews = _collect_previews(root, d)
-        feedback = list_feedback(root, d.name)
-        open_fb = sum(1 for f in feedback if f.get("status", "open") in workbench_feedback.PENDING)
-        fixed_fb = sum(1 for f in feedback if f.get("status") == "fixed")
-        # S15：已交给 Agent、还没改好的意见（草稿不算），首页据此判断「轮到 Agent」
-        submitted = [f for f in feedback if not f.get("draft") and f.get("author") != "agent"
-                     and f.get("status", "open") in (workbench_feedback.PENDING | {"in_progress"})]
-        sent_fb = len(submitted)
-
-        thumb_url = previews[-1]["url"] if previews else None
-        latest_exp = exports[-1] if exports else None
-        cover = _cover_info(root, d) or {}
-        duration = None
-        if latest_exp and cover.get("version") == latest_exp["version"]:
-            duration = _probe_duration(d / latest_exp["path"])
-        has_html = (d / "output_video.html").is_file()
-        has_comp = (d / "composition" / "index.html").is_file()
-        has_sb = (d / "plan" / "storyboard.json").is_file()
-
-        rows.append({
-            "projectId": d.name,  # 目录名是接口寻址的唯一依据（复制项目时 project.json 里的旧 ID 不可信）
-            "title": cfg.get("title") or d.name,
-            "status": cfg.get("status") or "created",
-            "engine": cfg.get("engine") or "hyperframes",
-            "timingDriver": cfg.get("timingDriver") or "speech",
-            "styleRef": cfg.get("styleRef"),
-            "styleId": style_showcase._style_of(cfg, d) or None,  # 没有 styleRef 时从 STYLE_PACK.md 推断，供「参考它的风格」
-            "delivery": cfg.get("delivery") or {"width": 1080, "height": 1920, "fps": 30},
-            "createdAt": cfg.get("createdAt") or "",
-            "updatedAt": cfg.get("updatedAt") or cfg.get("createdAt") or "",
-            "archived": bool(cfg.get("archived", False)),
-            "tags": cfg.get("tags") if isinstance(cfg.get("tags"), list) else [],
-            "notes": str(cfg.get("notes") or ""),
-            "directMode": bool(cfg.get("directMode")),
-            "inferred": bool(cfg.get("inferred")),
-            "exportCount": len(exports),
-            "latestExport": latest_exp,
-            "boardImages": _board_images(root, d),
-            "previewUrl": thumb_url,
-            "durationSec": duration,
-            "coverUrl": cover.get("url") if latest_exp and cover.get("version") == latest_exp["version"] else None,
-            "draftFeedbackCount": sum(1 for f in feedback if f.get("draft")),
-            "hasHtmlPlayer": has_html,
-            "hasComposition": has_comp,
-            "hasStoryboard": has_sb,
-            "openFeedbackCount": open_fb,
-            "fixedFeedbackCount": fixed_fb,
-            "sentFeedbackCount": sent_fb,
-            "inProgressFeedbackCount": sum(f.get("status") == "in_progress" for f in submitted),
-            # S15：首页「最近完成」写验收的是第几版（任务单只记得第一次交付的版本）
-            "approvedVersion": (cfg.get("approval") or {}).get("version") if isinstance(cfg.get("approval"), dict) else None,
-            "mtime": d.stat().st_mtime,
-        })
+        rows.append(_project_row(root, d, states))
     rows.sort(key=lambda r: (-float(r["mtime"]), r["projectId"]))
     return rows
+
+
+def work_state_api(root: Path, project_id: str) -> dict[str, Any]:
+    """一部作品现在怎样、轮到谁、下一步是什么（与列表里的 workState 相同）。"""
+    pid = validate_ident(project_id, "projectId")
+    d = safe_resolve(root, f"projects/{pid}")
+    if not d.is_dir():
+        raise WorkbenchError("PROJECT_NOT_FOUND", f"未找到项目：{pid}", 404)
+    return _project_row(root, d, work_state.Reader(root))["workState"]
 
 
 def _find_script_path(proj_dir: Path) -> tuple[Path, str]:
@@ -3142,18 +3158,22 @@ def _task_call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
 def list_tasks_api(root: Path, status: str | None = None) -> dict[str, Any]:
     if status and status not in tasks_tool.STATUSES:
         raise WorkbenchError("INVALID_STATUS", f"未知任务状态：{status}", 400)
-    return {"tasks": [_task_view(root, t) for t in _task_call(tasks_tool.list_tasks, root, status)]}
+    tasks = _task_call(tasks_tool.list_tasks, root, status)
+    states = work_state.Reader(root, tasks)
+    return {"tasks": [_task_view(root, t, states) for t in tasks]}
 
 
-def _task_view(root: Path, task: dict[str, Any]) -> dict[str, Any]:
+def _task_view(root: Path, task: dict[str, Any], states: work_state.Reader | None = None) -> dict[str, Any]:
     """S14-T4.1：任务卡要的项目现状——封面、当前版本、时长、占位配音、流水线走到哪一步。只读。"""
     from tools import task_progress  # S15：七步进度、正在跑的后台任务与时间线
 
     task = {**task, "progress": task_progress.progress(root, task)}
     pid = task.get("projectId")
     proj_dir = root / "projects" / str(pid or "")
+    states = states or work_state.Reader(root, [task])
     if not pid or not (proj_dir / "project.json").is_file():
-        return task
+        return {**task, "workState": states.state(None, task=task)}
+    task["workState"] = _project_row(root, proj_dir, states, task)["workState"]
     view: dict[str, Any] = {}
     try:
         detail = get_project_detail(root, pid)
@@ -3207,7 +3227,7 @@ def get_task_api(root: Path, task_id: str) -> dict[str, Any]:
 def create_task_api(root: Path, payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise WorkbenchError("INVALID_PAYLOAD", "请求体须为 JSON 对象", 400)
-    return _task_call(tasks_tool.create, root, payload, by="user", source="workbench")
+    return _task_view(root, _task_call(tasks_tool.create, root, payload, by="user", source="workbench"))
 
 
 def upload_task_material_api(root: Path, task_id: str, *, filename: str, data: bytes) -> dict[str, Any]:

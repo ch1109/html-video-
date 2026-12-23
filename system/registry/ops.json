@@ -3010,6 +3010,26 @@
       }
     },
     {
+      "id": "project.work_state",
+      "summary": "这部作品现在怎样、轮到谁、下一步是什么、最近一次活动（与工作台各页显示的状态相同）",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "promote.compat",
       "summary": "校验配方对目标风格的兼容性（AT-11）",
       "level": "read",

@@ -43,7 +43,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     api.getProject(pid), api.listTasks().catch(() => ({ tasks: [] })), api.listStyles().catch(() => ({ styles: [] })),
   ]);
   if (seq !== ctx.renderSeq) return;
-  ctx.refreshBadge(null, { projects: ctx.state.projectsCache, tasks: tasksRes.tasks });
+  ctx.refreshBadge(ctx.state.projectsCache);
   const styles = stylesRes.styles || [];
   let task = (tasksRes.tasks || []).filter((t) => t.projectId === pid).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0] || null;
   let proj = detail.project || {};
@@ -406,6 +406,10 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     if (approved) {
       main = `<button class="btn btn-lg btn-block" type="button" id="wz-dl">已验收 · 下载文件</button>`;
       sub = `验收的是${escapeHtml(ver(proj.approval?.version || latest()?.version))}`;
+    } else if (fixed().length && !drafts().length) {
+      main = `<button class="btn btn-primary btn-lg btn-block" type="button" id="wz-to-confirm">确认改动（${fixed().length} 处）</button>`;
+      if (sent().length) main += '<button class="btn btn-block" type="button" id="wz-pending">刷新返修进度</button>';
+      sub = sent().length ? `还有 ${sent().length} 条意见没改完` : "";
     } else if (drafts().length) {
       main = `<button class="btn btn-crimson btn-lg btn-block" type="button" id="wz-send">提交 ${drafts().length} 条修改意见</button>`;
       sub = "意见已保存，尚未开始修改";
@@ -413,9 +417,6 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       const working=sent().filter(f=>f.status==="in_progress").length;
       main = `<button class="btn btn-lg btn-block" type="button" id="wz-pending">刷新返修进度</button>`;
       sub = `${working ? `正在修改 ${working} 条。` : ""}${working<sent().length ? `${sent().length-working} 条已提交，等待接手。制作会话已结束时，在对话里说「接着改」即可。` : "改好后可在这里看变化。"}`;
-      if (fixed().length) main += '<button class="btn btn-primary btn-block" type="button" id="wz-to-confirm">查看已改的部分</button>';
-    } else if (fixed().length) {
-      main = `<button class="btn btn-primary btn-lg btn-block" type="button" id="wz-to-confirm">看改动（${fixed().length} 处）</button>`;
     } else if (task && ["rejected", "queued", "in_progress"].includes(task.status)) {
       main = `<button class="btn btn-lg btn-block" type="button" disabled>${task.status === "in_progress" ? "AI 制作中…" : "等待 AI 接手"}</button>`;
       sub = "做好后会回到首页";
@@ -440,15 +441,18 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       </div></details>`;
   }
 
+  /** 阶段栏的状态以后端为准：意见增删、提交、确认之后重新取一次。 */
+  async function syncState() {
+    const ws = await api.workState(pid).catch(() => null);
+    if (!ws || seq !== ctx.renderSeq) return;
+    const cached = ctx.state.projectsCache.find((p) => p.projectId === pid);
+    if (cached) cached.workState = ws;
+    const status = el.querySelector(".stage-title span");
+    if (status) status.textContent = [ver(latest()?.version), ws.label].filter(Boolean).join(" · ");
+  }
+
   function refreshSide() {
-    const status = el.querySelector('.stage-title span');
-    if (status && latest()) {
-      const working = sent().filter(f => f.status === 'in_progress').length;
-      const state = fixed().length ? '有 ' + fixed().length + ' 处改动等你确认'
-        : working ? '正在修改 ' + working + ' 条' : sent().length ? '等待接手'
-        : drafts().length ? '草稿待提交' : proj.status === 'approved' ? '已验收' : '等你看';
-      status.textContent = '最新 ' + ver(latest().version) + ' · ' + state;
-    }
+    syncState();
     const n = el.querySelector("#wz-notes");
     if (n) n.innerHTML = notesHtml();
     const q = el.querySelector("#wz-qc");
@@ -1164,7 +1168,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
           rejectedInRound = 0;
           ctx.toast(`${n} 处已退回，等待接手`);
         } else {
-          ctx.toast(msg);
+          ctx.toast(sent().length ? `这几处确认完了，还有 ${sent().length} 条意见在改` : msg);
         }
         return;
       }

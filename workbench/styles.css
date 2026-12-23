@@ -2153,13 +2153,10 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .task-timing { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; text-wrap: pretty; }
 
 .making-card {
-  display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
   padding: 14px 16px; margin-bottom: 10px; background: var(--bg-surface);
   border: 1px solid var(--line-hair); border-radius: var(--radius-lg);
 }
-.making-card:hover { border-color: var(--line-strong); }
 .making-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.making-more { display: block; margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
 
 /* 七步进度 */
 .steps7 { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
@@ -2185,6 +2182,9 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .task-head .todo-thumb { width: 64px; height: 64px; }
 .task-acts { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .no-act { font-size: 12px; color: var(--ink-muted); }
+.work-activity { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-muted); overflow-wrap: anywhere; }
+.making-card > .btn { margin-top: 10px; }
+.work-activity.is-quiet { color: var(--ink-primary); }
 .task-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-top: 16px; }
 .mini-h { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 .tl { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--bg-subtle); max-height: 240px; overflow: auto; }
@@ -2356,7 +2356,7 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 body.is-main-route .topbar { display: none; }
 
 /* S15 可访问性：新控件统一的键盘焦点 */
-:is(.filter-chip, .seg-ver button, .making-card, .vid-open, .wz-tc, .wz-link, .wz-back, .job-pill, .more-pop button, .wz-tools > summary, .wz-more > summary, .samples > summary, .dl-more > summary):focus-visible {
+:is(.filter-chip, .seg-ver button, .vid-open, .wz-tc, .wz-link, .wz-back, .job-pill, .more-pop button, .wz-tools > summary, .wz-more > summary, .samples > summary, .dl-more > summary):focus-visible {
   outline: 2px solid var(--accent-crimson); outline-offset: 2px;
 }
 .ver-pick { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-secondary); }

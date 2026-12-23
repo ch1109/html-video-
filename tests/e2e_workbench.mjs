@@ -351,9 +351,9 @@ async function run() {
     const reviewUrl = page.url();
     opsCall("task.create", { title: "标题卡提亮", brief: "把标题卡片调亮，其余不变。", aspect: "16:9" });
     await page.click('.nav-item[data-route="tasks"]');
-    await page.waitForFunction(() => (document.querySelector(".task-card")?.innerText || "").includes("等待 AI 接手"));
+    await page.waitForFunction(() => (document.querySelector(".task-card")?.innerText || "").includes("等待接手"));
     assert.equal(await page.$("#task-form"), null, "S15：任务进度页不应再有下单表单");
-    await page.click(".task-card [data-start]");
+    await page.click(".task-card [data-work]");
     await page.waitForSelector("#say-text");
     const startLine = await page.$eval("#say-text", (el) => el.textContent);
     assert.match(startLine, /^请制作任务 TASK-\d{8}-\d{2}《标题卡提亮》/, "未开工的任务应给出可复制的一句话");
@@ -365,7 +365,7 @@ async function run() {
     // 不刷新页面：5 秒轮询内同步出交付状态、Agent 交付说明与进展记录
     await page.waitForFunction(() => {
       const t = document.querySelector(".task-card")?.innerText || "";
-      return t.includes("做好了，等你看") && t.includes("交付第 2 版") && t.includes("E2E 进展：标题卡已提亮");
+      return t.includes("改好了 1 处，等你确认") && t.includes("交付第 2 版") && t.includes("E2E 进展：标题卡已提亮");
     }, { timeout: 15000 });
     const steps = await page.$$eval(".task-card .steps7 li", (els) => els.map((e) => e.className));
     assert.deepEqual(steps, ["ok", "ok", "ok", "ok", "ok", "wait", ""], "交付后七步进度应停在「等你看」");
@@ -374,11 +374,14 @@ async function run() {
     assert.match(timingLine, /^从交代到第 2 版，用了/, `交付后应显示用时：${timingLine}`);
     const tlSpan = await page.$eval(".task-card .tl-span", (el) => el.textContent);
     assert.match(tlSpan, /^这一版用了/, tlSpan);
-    await page.click(".task-card [data-watch]");
+    // S29：有改动待确认时，主操作直接进确认页
+    await page.click(".task-card [data-work]");
+    await page.waitForSelector("#cf-ok");
+    await page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-REV?from=tasks"; });
     await page.waitForSelector("#wz-decide");
     assert.ok(page.url().includes("#watch/PROJECT-E2E-REV"), page.url());
     const decideText = await page.$eval("#wz-decide", (el) => el.innerText);
-    assert.ok(decideText.includes("看改动（1 处）"), `Agent 改好的意见应先确认：${decideText}`);
+    assert.ok(decideText.includes("确认改动（1 处）"), `Agent 改好的意见应先确认：${decideText}`);
     await page.goto(reviewUrl, { waitUntil: "networkidle0" });
     await page.waitForSelector("#rev-compare", { timeout: 25000 });
     const revCard = await page.$eval(".rev-card", (el) => el.innerText);
@@ -1107,8 +1110,8 @@ async function run() {
     execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-S15", "--ids", "FB-001",
       "--change", JSON.stringify({ startSec: 0, endSec: 0.9, viewSec: 0.5, kept: "背景没动" })]);
     await page.evaluate(() => { location.hash = "#inbox"; });
-    await page.waitForSelector('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]', { timeout: 15000 });
-    await page.click('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]');
+    await page.waitForFunction(() => document.querySelector('[data-todo="PROJECT-E2E-S15"]')?.innerText.includes("改好了 1 处"), { timeout: 15000 });
+    await page.click('[data-todo="PROJECT-E2E-S15"] [data-work]');
     await page.waitForSelector("#cf-ok");
     const cfText2 = await page.$eval("#main-canvas", (el) => el.innerText);
     assert.ok(cfText2.includes("改之前 · 第 2 版") && cfText2.includes("改之后 · 第 3 版") && cfText2.includes("E2E 还是偏灰"), cfText2);
@@ -1298,7 +1301,7 @@ async function run() {
     assert.equal(stored.status,'queued');
     assert.equal(stored.materials.length,1);
     await page.click('#say-ok');
-    await page.waitForFunction(id=>[...document.querySelectorAll('.task-card')].some(e=>e.dataset.task===id && e.innerText.includes('等待 AI 接手')),{},createdTask.id);
+    await page.waitForFunction(id=>[...document.querySelectorAll('.task-card')].some(e=>e.dataset.task===id && e.innerText.includes('等待接手')),{},createdTask.id);
     console.log(JSON.stringify({
       ok: true,
       e2e: "workbench-w4-full-passed",

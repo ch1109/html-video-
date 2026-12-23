@@ -3,7 +3,7 @@
  * 用户写的内容（片名、口播稿、意见原文、Agent 进展）一律包在 data-user-text 里，术语扫描会跳过它们。
  */
 import { escapeHtml } from "./api.js";
-import { STAGES } from "./words.js";
+import { STAGES, whenText, workTone } from "./words.js";
 
 /** 封面：优先用设置好的封面图，没有就取成片中间某一帧。 */
 export function thumbHtml({ img, video, t = 3, label = "", lazy = false } = {}) {
@@ -55,6 +55,36 @@ export function sayToAgent(ctx, { title, lead, line, after = "" }) {
     }
   });
   document.getElementById("say-ok")?.addEventListener("click", () => ctx.closeModal());
+}
+
+export const workChip = (ws) => chip(ws?.label || "制作中", workTone(ws));
+
+/** 作品的主操作：跳转，或弹出一句可复制给 Agent 的话。 */
+export function workButton(ws, cls = "") {
+  if (!ws?.primary) return "";
+  return `<button class="btn ${ws.actor === "user" ? "btn-primary" : ""} ${cls}" type="button" data-work>${escapeHtml(ws.primary.label)}</button>`;
+}
+
+/** 最近一次活动；轮到 Agent 又很久没动静时提示，并给出续接话。 */
+export function activityHtml(ws) {
+  const a = ws?.activity;
+  if (!a) return "";
+  const extra = a.quiet && !ws.primary?.say ? ' <button type="button" class="wz-link" data-work-say>复制续接话</button>' : "";
+  return `<p class="work-activity${a.quiet ? " is-quiet" : ""}">最近：${escapeHtml(whenText(a.at))} ${userText(a.text)}${a.quiet ? `<br>${escapeHtml(a.hint)}${extra}` : ""}</p>`;
+}
+
+/** 绑定上面两种按钮。stop：按钮放在可点的卡片里时不触发卡片自己的跳转。 */
+export function bindWork(host, ctx, ws, { from = "" } = {}) {
+  const say = (line) => sayToAgent(ctx, { title: "把这句话发给 Agent", lead: "工作台不会自己叫醒 Agent。复制下面这句话，发到当前项目的 AI 对话里：", line });
+  const main = host.querySelector("[data-work]");
+  if (main) main.onclick = () => {
+    if (ws.primary.say) return say(ws.primary.say);
+    const [path, query = ""] = ws.primary.href.slice(1).split("?");
+    const [route, pid = ""] = path.split("/");
+    ctx.navigate(route, pid ? decodeURIComponent(pid) : null, true, { ...(from && route === "watch" ? { from } : {}), ...Object.fromEntries(new URLSearchParams(query)) });
+  };
+  const resume = host.querySelector("[data-work-say]");
+  if (resume) resume.onclick = () => say(ws.activity.say);
 }
 
 /** 系统样片 / 开发测试片（标签判断，与 tools/workbench_ledger.py BENCH_TAG_RE 一致）。 */

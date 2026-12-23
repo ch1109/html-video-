@@ -74,6 +74,7 @@ export const api = {
     method: "POST", body: JSON.stringify({ drafts }),
   }),
   getTimeline: (id, version) => request(`/api/projects/${encodeURIComponent(id)}/timeline${version ? `?version=${encodeURIComponent(version)}` : ""}`),
+  workState: (id) => request(`/api/projects/${encodeURIComponent(id)}/work-state`),
   versionDiff: (id, a, b) => request(`/api/projects/${encodeURIComponent(id)}/version-diff?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`),
   mediaStill: (id, payload) => request(`/api/projects/${encodeURIComponent(id)}/media-still`, {
     method: "POST",

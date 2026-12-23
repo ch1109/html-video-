@@ -117,13 +117,10 @@ function setPoller(fn, ms = 5000) {
   }, ms);
 }
 
-async function refreshBadge(pre = null, { projects: knownProjects, tasks: knownTasks } = {}) {
+async function refreshBadge(known = null) {
   try {
-    const [projects, tasks, inbox] = pre || await Promise.all([
-      knownProjects || api.listProjects().then((r) => r.projects || []),
-      knownTasks || api.listTasks().then((r) => r.tasks || []), api.inbox(),
-    ]);
-    const n = collectTodos(projects, tasks, inbox).length;
+    const projects = known || (await api.listProjects()).projects || [];
+    const n = collectTodos(projects).length;
     navBadge.textContent = String(n);
     navBadge.hidden = !n;
     navBadge.setAttribute("aria-label", `${n} 件事等你`);
@@ -261,7 +258,7 @@ async function renderCurrentRoute() {
     await ensureActiveProject();
     if (seq !== ctx.renderSeq) return;
     updateTopbar();
-    if (!["inbox", "tasks", "watch"].includes(state.route)) refreshBadge(null, { projects: state.projectsCache });
+    if (!["inbox", "tasks", "watch"].includes(state.route)) refreshBadge(state.projectsCache);
     if (!state.activeProjectId && ["review", "storyboard"].includes(state.route)) {
       return projectPicker(mainCanvas, ctx);
     }
