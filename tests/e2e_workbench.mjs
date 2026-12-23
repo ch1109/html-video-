@@ -802,17 +802,16 @@ async function run() {
 
     const visibleBtns = await page.$$eval("#main-canvas button", (els) => els.filter((b) => {
       const r = b.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && !b.closest("details:not([open])");
+      return r.width > 0 && r.height > 0 && !b.closest("details:not([open])") && !b.closest(".qc-spots");
     }).length);
     assert.ok(visibleBtns <= 10, `看片页默认可见按钮应 ≤ 10，实际 ${visibleBtns}`);
+    // 检查位置随内容多少变化，不算固定操作，单独限制为默认最多 5 处
+    const spotCount = await page.$$eval("#wz-qc .qc-spots li", (els) => els.filter((e) => !e.closest("details:not([open])")).length);
+    assert.ok(spotCount >= 1 && spotCount <= 5, `默认列出的检查位置应为 1–5 处，实际 ${spotCount}`);
 
-    await page.click("#wz-events summary");
-    await page.click("#wz-events [data-seek]");
-    await page.waitForFunction(()=>Math.abs(document.querySelector('#wz-video').currentTime-2)<0.03);
-    await page.click("#wz-events [data-listen]");
-    await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return !v.paused && v.currentTime<1.9;});
-    await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return v.paused && v.currentTime>=2.63 && v.currentTime<2.95;});
-    await page.click("#wz-events summary");
+    await page.click(".qc-spots [data-listen]");
+    await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return !v.paused && v.currentTime<1.5;});
+    await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return v.paused && v.currentTime>=3.03 && v.currentTime<3.35;});
     console.log('QC audio seek and bounded replay passed');
     // S19：只操作沙箱里的偏好和预览，不改变正式版本。
     await page.$eval("#wz-video", (v) => { v.pause(); v.currentTime = 0.5; });
@@ -1130,7 +1129,7 @@ async function run() {
     // A2 在真实情形下也要成立：两个版本 + 两处需要你判断的检查项
     const visibleBtns2 = await page.$$eval("#main-canvas button", (els) => els.filter((b) => {
       const r = b.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && !b.closest("details:not([open])");
+      return r.width > 0 && r.height > 0 && !b.closest("details:not([open])") && !b.closest(".qc-spots");
     }).length);
     assert.ok(visibleBtns2 <= 10, `改过一轮后看片页可见按钮应 ≤ 10，实际 ${visibleBtns2}`);
 

@@ -9,7 +9,7 @@ import { voicePanel, evidencePanel, bindImpact } from "./creator.js";
 import { bindChapters } from "./chapters.js";
 import { api, escapeHtml } from "./api.js";
 import { chip, sayToAgent, userText } from "./ui.js";
-import { aspectName, blockerSentence, clock, deliveryText, durText, editNote, fbState, qcSentence, styleName, ver, verNum } from "./words.js";
+import { aspectName, blockerSentence, clock, deliveryText, durText, editNote, fbState, qcSentence, styleName, untestedSentence, ver, verNum } from "./words.js";
 
 const SENT = new Set(["open", "reopened", "in_progress"]);
 
@@ -28,6 +28,8 @@ function safeZoneSvg(w, h) {
     <rect x="76" y="1460" width="928" height="230" fill="rgba(223,54,40,.12)" stroke="rgba(223,54,40,.8)" stroke-width="3"/>
     <rect x="930" y="700" width="150" height="700" fill="rgba(223,54,40,.12)" stroke="rgba(223,54,40,.8)" stroke-width="3"/></svg>`;
 }
+
+const SPOTS = 5; // 自动检查默认列出的位置数，其余展开看
 
 export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   const pid = ctx.state.activeProjectId;
@@ -340,41 +342,55 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const blockers = [...(q.stale || []), ...(q.missing || [])].map((b) => ({ text: blockerSentence(b), raw: b.text }))
       .concat((q.items || []).filter((it) => it.state === "fail").map((it) => ({ text: qcSentence(it)[0], raw: it.title })));
     const review = (q.items || []).filter((it) => it.state === "needs-review");
-    const events = q.missing?.length || badEvidence() || (proj.inferred && q.stale?.length) ? [] : (q.items || [])
-      .filter(it => ["frame-events", "audio-events"].includes(it.name)).flatMap(it => it.jumps || [])
-      .sort((a,b) => a.frame-b.frame);
     const open = review.filter((it) => !it.acked);
+    // 报告对不上这一版时，旧报告里的位置不能当证据
+    const located = !(q.missing?.length || badEvidence() || (proj.inferred && q.stale?.length));
+    const isEvents = (it) => ["frame-events", "audio-events"].includes(it.name);
+    const info = located ? (q.items || []).flatMap((it) => it.infoJumps || []) : [];
+    const untested = (q.items || []).filter((it) => it.state === "not-tested");
+    // 一处一个按钮：声音点了从前 1 秒播到后 1 秒，画面点了定位
+    const spot = (j) => {
+      const at = clock(Number(j.frame) / fps);
+      return `<li>${j.listenFrom != null
+        ? `<button class="wz-tc" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}" aria-label="听 ${at} 前后">▶ ${at}</button>`
+        : `<button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}" aria-label="看 ${at}">${at}</button>`}
+        ${escapeHtml(j.label)}${editLink(j, j.kind)}</li>`;
+    };
+    let room = SPOTS; // 整片默认最多列这么多处，先列严重的
+    const spots = (it) => {
+      const all = located && isEvents(it) ? it.jumps || [] : [];
+      if (!all.length) return "";
+      const first = new Set([...all].sort((a, b) => b.weight - a.weight).slice(0, room));
+      room -= first.size;
+      const rest = all.filter((j) => !first.has(j));
+      return `${first.size ? `<ul class="qc-spots">${all.filter((j) => first.has(j)).map(spot).join("")}</ul>` : ""}
+        ${rest.length ? `<details class="wz-qc-more"><summary>${first.size ? "还有" : "共"} ${rest.length} 处</summary><ul class="qc-spots">${rest.map(spot).join("")}</ul></details>` : ""}`;
+    };
+    const card = (it) => {
+      const [q1, why] = qcSentence(it);
+      const j = isEvents(it) ? null : it.jumps?.[0];
+      return `<div class="wz-qc ${it.acked ? "is-ok" : ""}">
+        <b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
+        ${it.acked ? `<p class="wz-muted">你标了「没问题」</p>` : `<p>${escapeHtml(why)}</p>${spots(it)}<div class="wz-qc-acts">
+          <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
+          <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button>${j ? editLink(j, it.name) : ""}</div>`}
+      </div>`;
+    };
     return `
-      <h3 class="wz-h">自动检查 <small>${blockers.length ? "有问题要先处理" : (open.length ? `${open.length} 处请你判断` : "没有问题")}</small></h3>
-      ${!onLatest ? `<p class="wz-muted">自动检查针对最新一版。</p>` : ""}
+      <h3 class="wz-h">自动检查 <small>${blockers.length ? "有问题要先处理" : open.length ? `${open.length} 项请你判断`
+        : untested.length ? `${untested.length} 项没检查` : "没有问题"}</small></h3>
       ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}
         <button class="btn btn-sm" type="button" id="wz-recheck">重新检查</button></div>` : ""}
-      ${events.length ? `<details class="wz-qc-more" id="wz-events"><summary>查看或复听 ${events.length} 处异常</summary>
-        ${events.map(j => `<p>${escapeHtml(j.label)} · 第 ${Number(j.frame)} 帧
-          <button class="btn btn-sm" type="button" data-seek="${(Number(j.frame)+0.25)/fps}">定位</button>
-          ${j.listenFrom != null ? `<button class="btn btn-sm" type="button" data-listen="${Number(j.listenFrom)}" data-until="${Number(j.listenTo)}">复听</button>` : ""}
-          ${editLink(j, j.kind)}</p>`).join("")}</details>` : ""}
-      ${review.filter((it) => it.acked || it === open[0]).map((it) => {
-        const [q1, why] = qcSentence(it);
-        const j = ["audio-events", "frame-events"].includes(it.name) ? null : it.jumps?.[0];
-        return `<div class="wz-qc ${it.acked ? "is-ok" : ""}">
-          <b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
-          <p>${escapeHtml(why)}</p>
-          ${it.acked ? `<p class="wz-muted">你标了「没问题」</p>` : (onLatest ? `<div class="wz-qc-acts">
-            <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
-            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button>${j ? editLink(j, it.name) : ""}</div>` : "")}
-        </div>`;
-      }).join("")}
-      ${open.length > 1 ? `<details class="wz-qc-more"><summary>还有 ${open.length - 1} 处：${open.slice(1).map((it) => escapeHtml(qcSentence(it)[0])).join("；")}</summary>
-        ${open.slice(1).map((it) => {
-          const [q1, why] = qcSentence(it);
-          const j = ["audio-events", "frame-events"].includes(it.name) ? null : it.jumps?.[0];
-          return `<div class="wz-qc"><b>${escapeHtml(q1)}${j ? ` <button class="wz-tc" type="button" data-seek="${(Number(j.frame) + 0.25) / fps}">${clock(Number(j.frame) / fps)}</button>` : ""}</b>
-            <p>${escapeHtml(why)}</p>${onLatest ? `<div class="wz-qc-acts">
-            <button class="btn btn-sm" type="button" data-ack="${escapeHtml(it.key)}">没问题</button>
-            <button class="btn btn-sm" type="button" data-qcfix="${escapeHtml(it.key)}">请 Agent 改</button>${j ? editLink(j, it.name) : ""}</div>` : ""}</div>`;
-        }).join("")}</details>` : ""}
-      ${!blockers.length && !review.length ? `<p class="wz-muted">画面、声音、时长都检查过了。</p>` : ""}`;
+      ${(q.items || []).filter((it) => it.state === "fail" && isEvents(it)).map(spots).join("")}
+      ${open.slice(0, 1).map(card).join("")}
+      ${open.length > 1 ? `<details class="wz-qc-more"><summary>还有 ${open.length - 1} 项：${open.slice(1).map((it) => escapeHtml(qcSentence(it)[0])).join("；")}</summary>
+        ${open.slice(1).map(card).join("")}</details>` : ""}
+      ${review.filter((it) => it.acked).map(card).join("")}
+      ${!blockers.length && !review.length ? `<p class="wz-muted">${untested.length ? "其他项目检查过，没发现问题。" : "画面、声音、时长都检查过，没发现问题。"}</p>` : ""}
+      ${untested.length ? `<details class="wz-qc-more"><summary>未检查 ${untested.length} 项</summary>
+        ${untested.map((it) => `<p class="wz-muted">${escapeHtml(untestedSentence(it))}</p>`).join("")}</details>` : ""}
+      ${info.length ? `<details class="wz-qc-more" id="wz-info"><summary>仅供参考 ${info.length} 处</summary>
+        <p class="wz-muted">说话起落、节拍这类正常变化，不用处理。</p><ul class="qc-spots qc-info">${info.map(spot).join("")}</ul></details>` : ""}`;
   }
 
   function decideHtml() {
@@ -1164,7 +1180,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       <form id="ac-form" class="form-stack">
         <p class="say-lead">${userText(title)} · ${escapeHtml(aspectName(W, H))}</p>
         ${blockers.length ? `<div class="stuck-note">这一版还不能验收：${blockers.map((b) => `<span title="${escapeHtml(b.raw || "")}">${escapeHtml(b.text)}</span>`).join("；")}。请让 Agent 先处理。</div>` : ""}
-        ${unacked.length ? `<div class="warn-note">还有 ${unacked.length} 处自动检查你没看：${unacked.map((it) => escapeHtml(qcSentence(it)[0])).join("；")}。勾选下面的框就算你看过了。</div>` : ""}
+        ${unacked.length ? `<div class="warn-note">还有 ${unacked.length} 项自动检查你没看：${unacked.map((it) => escapeHtml(qcSentence(it)[0])).join("；")}。勾选下面的框就算你看过了。</div>` : ""}
         ${voice ? `<div class="warn-note">现在是电脑合成的占位配音。可以先验收画面，配音换好后再出一版。</div>` : ""}
         <label class="check-row"><input type="checkbox" id="ac-ok" ${blockers.length ? "disabled" : ""}> 我已从头到尾复核本版画面、内容和适用的声音，确认可以交付</label>
         <p class="wz-muted" id="ac-why">${blockers.length ? "有问题没处理，暂时不能验收。" : "勾选上面这一项后才能验收。"}</p>

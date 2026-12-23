@@ -32,6 +32,9 @@ REPORTS: dict[str, str] = {
     "director-check.json": "导演工程检查",
 }
 STATE_ORDER = {"fail": 0, "needs-review": 1, "pass": 2, "not-tested": 3, "not-applicable": 4}
+TIER = {"fail": "must", "needs-review": "judge", "pass": "ok", "not-tested": "untested", "not-applicable": "na"}
+# 成片终检里没跑完就不能验收的项。空帧检查要项目登记过底色，不在此列。
+REQUIRED = {"decode", "loudness", "audio-events", "frame-events", "static-run"}
 STATE_LABEL = {"fail": "失败", "needs-review": "需复核", "pass": "通过", "not-tested": "未测", "not-applicable": "不适用"}
 
 
@@ -109,19 +112,34 @@ def _f_first_frame(v, ctx):
 
 
 def _f_events(values, ctx):
-    labels = {'peak':'真峰值超限', 'level':'音量突变', 'click':'切点波形跳变',
+    labels = {'peak':'真峰值超限', 'level':'音量突变', 'click':'短促爆音',
               'missing':'缺帧', 'duplicate':'重复时间戳', 'black':'黑帧', 'freeze':'画面静止'}
-    jumps = []
+    fps = ctx['fps']
+    groups = []
     for item in values or []:
-        frame, end = int(item['frame']), int(item['end'])
+        # 旧报告没有分档，一律请人判断，不能悄悄放行
+        row = dict(item, frame=int(item['frame']), end=int(item['end']), tier=item.get('tier') or 'judge')
+        same = next((g for g in reversed(groups) if (g['kind'],g['tier'])==(row['kind'],row['tier'])), None)
+        if row['kind'] in ('level','click') and same and row['frame']-same['frame']<=fps:
+            same['end'] = max(same['end'], row['end'])
+            if abs(row.get('db') or 0) > abs(same.get('db') or 0):
+                same['db'] = row['db']
+        else:
+            groups.append(row)
+    jumps = []
+    for item in groups:
+        frame, end = item['frame'], item['end']
         label = labels[item['kind']]
+        if item['kind']=='level' and item.get('db'):
+            label = '声音突然变大' if item['db']>0 else '声音突然变小'
         if 'cut' in item:
             label += '（切点附近）'
-        jump = dict(frame=frame, endFrame=end-1, label=label, kind=item['kind'])
+        jump = dict(frame=frame, endFrame=end-1, label=label, kind=item['kind'], tier=item['tier'],
+                    weight=abs(item.get('db') or 0) if item['kind']=='level' else 100 if item['kind']!='freeze' else (end-frame)/fps)
         if item['kind'] in ('peak','level','click'):
-            jump.update(listenFrom=max(0,frame/ctx['fps']-0.6), listenTo=end/ctx['fps']+0.6)
+            jump.update(listenFrom=max(0,frame/fps-1), listenTo=end/fps+1)
         jumps.append(jump)
-    return '、'.join(f"{j['label']} 第 {j['frame']} 帧" for j in jumps[:6]), jumps
+    return '、'.join(f"{j['label']} 第 {j['frame']} 帧" for j in [j for j in jumps if j['tier']!='info'][:6]), jumps
 
 
 def _f_static_run(v, ctx):
@@ -344,7 +362,9 @@ def explain(proj_dir: str | Path) -> dict[str, Any]:
                 "key": f"{fname}:{name}", "report": fname, "reportLabel": label, "name": name,
                 "state": state if state in STATE_ORDER else "not-tested",
                 "stateLabel": STATE_LABEL.get(state, state), "title": title, "meaning": meaning,
-                "text": text, "detail": c.get("detail"), "jumps": jumps if state != "pass" else [],
+                "text": text, "detail": c.get("detail"),
+                "jumps": [j for j in jumps if j.get("tier") != "info"] if state != "pass" else [],
+                "infoJumps": [j for j in jumps if j.get("tier") == "info"],
                 "hint": None, "raw": c.get("value"), "known": name in DICT.get(fname, {}),
             })
         # 报告整体失败但没有失败的检查项（如只有阻断 issue）：补一条，避免结论漏掉
@@ -363,8 +383,15 @@ def explain(proj_dir: str | Path) -> dict[str, Any]:
                       "text": f"剪辑台已有第 {rev} 次修订，未包含在这一版" if rev else "剪辑台已有修改，未包含在这一版",
                       "detail": None, "jumps": [], "hint": "需要保留剪辑时，请从剪辑台导出", "raw": omits, "known": True})
 
+    # 最长静止段已经列在画面异常位置里时，不让用户为同一处判断两次
+    frozen = {j["frame"] for it in items if it["key"] == "output.json:frame-events" and it["state"] == "needs-review"
+              for j in it["jumps"] if j["kind"] == "freeze"}
+    items = [it for it in items if not (it["key"] == "output.json:static-run" and it["state"] == "needs-review"
+                                        and any(abs(j["frame"] - f) <= 2 for j in it["jumps"] for f in frozen))]
+
     cover = _cover(p)
     for it in items:
+        it["tier"] = TIER.get(it["state"], "untested")
         if it["key"] == "output.json:first-frame" and it["state"] == "needs-review":
             if cover and cover.get("version") == latest.get("version"):
                 it["hint"] = f"已为 {cover.get('version')} 设置封面（第 {cover.get('frame')} 帧），平台封面不会用首帧"
@@ -378,6 +405,9 @@ def explain(proj_dir: str | Path) -> dict[str, Any]:
     missing = []
     if exports and co is None:
         missing.append({"code": "OUTPUT_CHECK_MISSING", "text": "最新成片还没有终检报告（checks/output.json），请先运行检查"})
+    unrun = [it["title"] for it in items if it["report"] == "output.json" and it["name"] in REQUIRED and it["state"] == "not-tested"]
+    if unrun:
+        missing.append({"code": "CHECK_NOT_RUN", "text": f"{'、'.join(unrun)}没有检查完，请重新检查"})
     if not exports:
         missing.append({"code": "NO_EXPORT", "text": "项目还没有登记导出成片"})
 

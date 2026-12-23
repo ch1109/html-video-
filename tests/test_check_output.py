@@ -244,3 +244,66 @@ def test_clean_output_and_muted_boundaries(tmp_path):
                                   dict(track='video',kind='video',start=5,duration=12)])) == dict(cuts=[],audioCuts=[])
     states = _states(co.inspect(make_video(tmp_path/'clean.mp4'),_expect(audioCuts=[10,30])))
     assert states['frame-events']==states['audio-events']=='pass'
+
+
+def _talk(tmp_path, name, change=None):
+    """合成一段像说话的声轨：每 0.25 秒一个音节，隔几个字停顿一下，底下有很轻的底噪。"""
+    import math
+    import random
+    import wave
+    from array import array
+    rng = random.Random(29)
+    rate, total = 48000, 15 * 48000
+    pcm = [0.004 * math.sin(i * 0.05) for i in range(total)]
+    for n in range(2, 56):
+        if n % 7 == 0:
+            continue
+        gain, tone = rng.uniform(0.16, 0.24), rng.uniform(0.02, 0.05)
+        start = n * rate // 4
+        for i in range(int(rate * 0.19)):
+            pcm[start + i] += gain * min(1, i / 480, (rate * 0.19 - i) / 480) * math.sin(i * tone)
+    if change:
+        change(pcm)
+    path = tmp_path / name
+    with wave.open(str(path), 'wb') as w:
+        w.setparams((1, 2, rate, 0, 'NONE', ''))
+        w.writeframes(array('h', [round(max(-1, min(1, x)) * 32767) for x in pcm]).tobytes())
+    return path
+
+
+def _sound(path):
+    from tools import output_events
+    return output_events.sound(path, dict(fps=30, frames=450), '', 0)
+
+
+def test_normal_speech_is_reference_only(tmp_path):
+    events = _sound(_talk(tmp_path, 'ok.wav'))
+    assert len(events) > 20 and {e['tier'] for e in events} == {'info'}
+
+
+def test_injected_sound_faults_are_always_judged(tmp_path):
+    def gain(at, ratio):
+        def f(pcm):
+            for i in range(int(at * 48000), int((at + 2.5) * 48000)):
+                pcm[i] *= ratio
+        return f
+
+    def pop(at):
+        def f(pcm):
+            for i in range(int(at * 48000), int(at * 48000) + 480):
+                pcm[i] = 0.7 if i % 2 else -0.7
+        return f
+
+    for at in (3.1, 5.6, 8.35):
+        for name, change, kind, sign in (('down', gain(at, 0.2), 'level', -1), ('up', gain(at, 4), 'level', 1), ('pop', pop(at), 'click', 0)):
+            found = [e for e in _sound(_talk(tmp_path, f'{name}{at}.wav', change)) if e['tier'] == 'judge' and e['kind'] == kind]
+            assert any(abs(e['frame'] / 30 - at) <= 1 and (not sign or e['db'] * sign > 0) for e in found), (name, at, found)
+
+
+def test_injected_clipping_is_must(tmp_path):
+    for at in (1, 2, 3):
+        video = _lavfi(tmp_path / f'clip{at}.mp4', 'testsrc2=size=270x480',
+                       f'aevalsrc=if(between(t\\,{at - .5}\\,{at - .3})\\,2.0\\,0.1)*sin(2*PI*440*t):s=48000')
+        checks = {c.name: c for c in co.inspect(video, _expect()).checks}
+        assert checks['clipping'].state == checks['audio-events'].state == 'fail'
+        assert any(e['kind'] == 'peak' and e['tier'] == 'must' for e in checks['audio-events'].value)

@@ -172,3 +172,47 @@ def test_omitted_edit_must_be_acknowledged_before_approval(tmp_path):
         assert exc.code == "APPROVE_NOT_ACKNOWLEDGED" and exc.details == ["export:omits-edit"]
     out = api.approve_project(tmp_path, "P-OMIT", human_review=True, version="v001", acknowledged=["export:omits-edit"])
     assert out["project"]["status"] == "approved"
+
+
+def _add(p, *checks):
+    path = p / "checks" / "output.json"
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    names = {c["name"] for c in checks}
+    rep["checks"] = [c for c in rep["checks"] if c["name"] not in names] + list(checks)
+    path.write_text(json.dumps(rep), encoding="utf-8")
+    return {i["name"]: i for i in qe.explain(p)["items"]}
+
+
+def test_sound_tiers_group_and_legacy_stays_judged(tmp_path):
+    events = [{"kind": "level", "frame": f, "end": f + 1, "tier": t, "db": db}
+              for f, t, db in ((30, "info", 2), (90, "judge", -7), (110, "judge", -9), (200, "judge", 8))]
+    p = make_review_project(tmp_path, "P-TIER")
+    it = _add(p, {"name": "audio-events", "state": "needs-review", "value": events})["audio-events"]
+    assert it["tier"] == "judge" and len(it["raw"]) == 4
+    assert [(j["frame"], j["label"]) for j in it["jumps"]] == [(90, "声音突然变小"), (200, "声音突然变大")]
+    assert [j["frame"] for j in it["infoJumps"]] == [30]
+    # 只剩参考项时算通过，但仍能展开看
+    it = _add(p, {"name": "audio-events", "state": "pass", "value": events[:1]})["audio-events"]
+    assert it["tier"] == "ok" and not it["jumps"] and len(it["infoJumps"]) == 1
+    # 旧报告没有分档：照样要人判断
+    it = _add(p, {"name": "audio-events", "state": "needs-review", "value": [{"kind": "level", "frame": 9, "end": 10}]})["audio-events"]
+    assert it["tier"] == "judge" and len(it["jumps"]) == 1 and not it["infoJumps"]
+
+
+def test_unrun_required_check_blocks(tmp_path):
+    p = make_review_project(tmp_path, "P-UNRUN")
+    items = _add(p, {"name": "audio-events", "state": "not-tested", "value": None})
+    q = qe.explain(p)
+    assert items["audio-events"]["tier"] == "untested" and q["verdict"] == "blocked"
+    assert q["missing"][0]["code"] == "CHECK_NOT_RUN"
+    _add(p, {"name": "audio-events", "state": "pass", "value": []}, {"name": "blank-run", "state": "not-tested", "value": None})
+    assert qe.explain(p)["verdict"] == "pass"   # 空帧检查缺底色信息，不阻断，但仍标未检查
+
+
+def test_static_run_is_not_asked_twice(tmp_path):
+    p = make_review_project(tmp_path, "P-STILL")
+    still = {"name": "static-run", "state": "needs-review", "value": {"startFrame": 61, "endFrame": 142, "sec": 2.7}}
+    freeze = {"name": "frame-events", "state": "needs-review", "value": [{"kind": "freeze", "frame": 60, "end": 143}]}
+    assert "static-run" in _add(p, still)
+    items = _add(p, still, freeze)
+    assert "static-run" not in items and items["frame-events"]["tier"] == "judge"

@@ -2277,6 +2277,9 @@ body:not(.is-advanced):not(.show-jobs) .job-drawer { display: none; }
 .wz-qc { padding: 9px 0; border-top: 1px dashed var(--line-hair); }
 .wz-qc b { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .wz-qc p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-secondary); }
+.qc-spots { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; }
+.qc-spots li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 3px 0; }
+.qc-info { max-height: 220px; overflow: auto; }
 .wz-qc.is-ok b { color: var(--ink-muted); }
 .wz-qc-acts { display: flex; gap: 6px; margin-top: 8px; }
 .wz-decide { padding: 14px 16px; border-top: 1px solid var(--line-hair); background: var(--bg-surface); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }

@@ -91,7 +91,7 @@ function todoCard(it) {
   const meta = [aspectName(d.width, d.height), durText(view.durationSec),
     it.p?.exportCount > 1 && `共 ${it.p.exportCount} 版`].filter(Boolean).join("　·　");
   const hints = [it.p?.draftFeedbackCount && `${it.p.draftFeedbackCount} 条意见尚未提交`,
-    view.reviewCount && `${view.reviewCount} 处需要判断`, view.placeholderVoice && "占位配音"].filter(Boolean);
+    view.reviewCount && `${view.reviewCount} 项需要判断`, view.placeholderVoice && "占位配音"].filter(Boolean);
   return `
     <article class="todo-card inbox-feature ${d.width > d.height ? "wide-cover" : ""}" data-todo="${escapeHtml(it.pid)}">
       <div class="todo-thumb">${thumbFor(it.p, it.task)}</div>

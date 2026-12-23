@@ -244,8 +244,9 @@ def inspect(video: str | Path, expect: dict) -> Result:
             events = output_events.sound(video, expect, p.stderr, offset)
             if m['TP']>=0 and not any(e['kind']=='peak' for e in events):
                 raise ValueError('真峰值超限但缺少对应时间窗')
-            res.add_check(Check('audio-events', 'fail' if m['TP']>=0 else 'needs-review' if events else 'pass',
-                                events, '真峰值、相邻 50 毫秒音量突变及剪辑切点附近的波形跳变'))
+            res.add_check(Check('audio-events', 'fail' if m['TP']>=0 else
+                                'needs-review' if any(e['tier']=='judge' for e in events) else 'pass',
+                                events, '真峰值、前后音量突变与短促爆音。正常说话起落和节拍只作参考，不要求处理'))
         except (OSError, ValueError) as exc:
             res.add_check(Check('audio-events','not-tested',None,str(exc)))
         sil = parse_silence(p.stderr, duration)

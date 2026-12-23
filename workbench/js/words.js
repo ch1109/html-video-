@@ -168,6 +168,7 @@ const BLOCKER = {
   STALE_CHECK: "画面改过之后还没重新检查",
   ARTIFACT_MISSING: "缺少一个需要的文件",
   GATE_NOT_PASSED: "有一项素材没通过检查",
+  CHECK_NOT_RUN: "有一项必要的检查没跑完，请重新检查",
 };
 export function blockerSentence(b) {
   return BLOCKER[b?.code] || "有一项检查没通过";
@@ -193,8 +194,11 @@ export function qcSentence(it) {
         : /按 ?C/.test(it.hint) ? "可以在「更多看片工具」里把好看的一帧设成封面。"
           : it.hint.replace(/v0*(\d+)/g, "第 $1 版")}`];
     case "frame-events":
+      if (it.state === "fail") return ["有缺帧或重复的画面", "播放时会跳一下，需要重新生成。"];
+      return [`画面有 ${it.jumps?.length || 1} 处请你看一下`, "检查到画面停住、变黑或缺了几帧。如果是故意停留，可以不管。"];
     case "audio-events":
-      return [it.title, it.text || it.detail];
+      if (it.state === "fail") return ["有破音的位置", "音量顶到了上限。"];
+      return [`声音有 ${it.jumps?.length || 1} 处请你听一下`, "音量或波形突然变了。每处从前 1 秒开始播。"];
     case "static-run":
       return [`有 ${n(raw?.sec)} 秒画面不动`, "确认是不是故意停在这里（比如结尾落版）。"];
     case "blank-run":
@@ -215,6 +219,11 @@ export function qcSentence(it) {
     default:
       return [it?.title || "需要你看一下", it?.meaning || it?.text || ""];
   }
+}
+
+/** 没检查的项 → 一句说明。没检查不等于没问题。 */
+export function untestedSentence(it) {
+  return it?.name === "blank-run" ? "空画面：这部作品没登记底色，机器判断不了" : `${it?.title || "有一项"}：没有跑完，可以重新检查`;
 }
 
 /** 版本名后的提示：引擎直接出片时不含剪辑台里的修改。 */
