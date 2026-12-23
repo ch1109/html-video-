@@ -112,6 +112,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
         if report.get("status") != "pass" or report["metrics"]["compositionFingerprint"] != fp or not edit_render.matches(p, fp):
             res.add_issue("STALE_CHECK", "剪辑工程检查已过期，请重新导出")
             return res
+    from tools import look_resolve
     omits = None if editing else omitted_edit(p)
     exports = proj.setdefault("exports", [])
     for e in exports:
@@ -125,6 +126,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
                     **({"alphaMaster": alpha_meta} if alpha_meta else {}),
                     **({"changes": changes} if changes else {}),
                     **({"omitsEdit": omits} if omits else {}),
+                    **({"look": stamp} if (stamp := look_resolve.export_stamp(p)) else {}),
                     "reviewStatus": "candidate-unreviewed"})
     res.artifacts += [out_rel, *([master_rel] if master_rel else []), str(log)]
     if timeline is not None:
@@ -152,6 +154,7 @@ def register_export(p, proj, res, ver, out_rel, master_rel, alpha_meta, log, fp,
             at=datetime.now().isoformat(timespec="seconds"), note="剪辑素材、修订指纹及合成帧数已核对"))
     from tools._atomic import write_json
     write_json(p / "project.json", proj)
+    look_resolve.note_export(p, ver)
     adv = ps.advance(p, "rendered")
     res.issues += adv.issues
     res.metrics.update(version=ver, wallSec=wall, **({"omitsEdit": omits} if omits else {}))

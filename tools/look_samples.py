@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""样片装配与导出（S30）。预览页和导出页由同一个函数拼成，只有字体与素材的前缀不同。
+
+用法：
+    .venv/bin/python tools/look_samples.py sheet S203 --size 1920x1080          # 逐帧联系表
+    .venv/bin/python tools/look_samples.py render S203 --size 1080x1920 --out a.mp4 [--params '{…}']
+    .venv/bin/python tools/look_samples.py loops [S203 …]                        # 重做放映墙用的循环预览
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools import look_library as lib  # noqa: E402
+from tools._privacy import privacy_env  # noqa: E402
+
+LookError = lib.LookError
+SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
+VENDOR = {"matter": "node_modules/matter-js/build/matter.min.js"}
+# 样片页：没有网络、没有表单、没有同源身份；图片、字体、音频只能取自本机工作台
+CSP = ("sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+       "img-src {origin} data: blob:; font-src {origin}; media-src {origin}; connect-src 'none'; form-action 'none'; "
+       "base-uri 'none'; frame-src 'none'; worker-src 'none'; frame-ancestors 'self'")
+# 用户粘贴的代码更严：不能取任何地址，包括本机
+CSP_UNTRUSTED = ("sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; "
+                 "font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; "
+                 "worker-src 'none'; frame-ancestors 'self'")
+
+
+def manifest(root: Path, sample_id: str) -> dict[str, Any]:
+    m = lib.samples(root).get(sample_id)
+    if not m:
+        raise LookError("SAMPLE_NOT_FOUND", f"{sample_id} 还没有样片", 404)
+    return m
+
+
+def clean_params(m: dict[str, Any], raw: dict[str, Any] | None) -> dict[str, Any]:
+    raw = raw or {}
+    if not isinstance(raw, dict):
+        raise LookError("INVALID_PARAM", "参数须为对象")
+    known = {p["key"]: p for p in m.get("params") or []}
+    if bad := set(raw) - set(known):
+        raise LookError("INVALID_PARAM", f"样片没有参数 {'、'.join(sorted(bad))}")
+    out = {}
+    for k, p in known.items():
+        v = raw.get(k, p.get("default"))
+        if p["type"] == "text":
+            if not isinstance(v, str) or len(v) > p.get("max", 200):
+                raise LookError("INVALID_PARAM", f"「{p['label']}」最多 {p.get('max', 200)} 字")
+        elif p["type"] == "choice":
+            if v not in p["options"]:
+                raise LookError("INVALID_PARAM", f"「{p['label']}」没有这个选项")
+        elif p["type"] == "number":
+            if type(v) not in (int, float) or not p["min"] <= v <= p["max"]:
+                raise LookError("INVALID_PARAM", f"「{p['label']}」须在 {p['min']} 到 {p['max']} 之间")
+        out[k] = v
+    return out
+
+
+def test_params(root: Path, m: dict[str, Any], test: dict[str, Any]) -> dict[str, Any]:
+    """把统一测试内容按角色填进样片参数；样片没有的角色忽略，样片独有的参数保持默认。"""
+    out = {}
+    for p in m.get("params") or []:
+        v = (test.get("text") or {}).get(p.get("role") or "")
+        if isinstance(v, str) and v and p["type"] == "text":
+            out[p["key"]] = v[: p.get("max", 200)]
+    if (test.get("text") or {}).get("quote") and "quote" in out:
+        for k in ("before", "after"):  # 换了原句，默认的上下文就不再属于同一份文件
+            if any(p["key"] == k for p in m["params"]):
+                out[k] = test["text"].get(k, "")
+    return out
+
+
+def _json(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def html(root: Path, sample_id: str, *, params: dict | None = None, width: int = 1920, height: int = 1080,
+         fps: int = 30, duration: float | None = None, fonts: str = "/files/media/fonts/", assets: str | None = None) -> str:
+    m = manifest(root, sample_id)
+    if not (200 <= width <= 3840 and 200 <= height <= 3840):
+        raise LookError("INVALID_PARAM", "画幅尺寸超出范围")
+    if duration is not None and not 1 <= duration <= 60:
+        raise LookError("INVALID_PARAM", "时长须在 1 到 60 秒之间")
+    folder = lib.base(root) / "samples"
+    files = ([ROOT / VENDOR[v] for v in m.get("vendor") or []] + [folder / "_runtime/runtime.js"]
+             + [folder / u / "effect.js" for u in m.get("uses") or []] + [folder / sample_id / "sample.js"])
+    code = [f.read_text(encoding="utf-8").replace("</script", "<\\/script") for f in files]
+    scripts = "\n".join(f"<script>{c}</script>" for c in code)
+    cfg = {"id": sample_id, "width": width, "height": height, "fps": fps, "params": clean_params(m, params),
+           "duration": duration, "assetBase": assets if assets is not None else f"/files/library/samples/{sample_id}/assets/"}
+    page = (folder / "_runtime/stage.html").read_text(encoding="utf-8")
+    for k, v in {"__FONTS__": fonts, "__W__": str(width), "__H__": str(height), "__CONFIG__": _json(cfg), "__SCRIPTS__": scripts}.items():
+        page = page.replace(k, v)
+    return page
+
+
+def write_page(root: Path, sample_id: str, out: Path, **kw: Any) -> dict[str, Any]:
+    """写成自带素材的导出目录，交给现有逐帧导出器。"""
+    m = manifest(root, sample_id)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "fonts").mkdir(exist_ok=True)
+    for f in ("NotoSansSC-Regular.otf", "NotoSansSC-Black.otf"):
+        if not (out / "fonts" / f).exists():
+            shutil.copyfile(ROOT / "media/fonts" / f, out / "fonts" / f)
+    src = lib.base(root) / "samples" / sample_id / "assets"
+    if src.is_dir():
+        shutil.copytree(src, out / "assets", dirs_exist_ok=True)
+    (out / "index.html").write_text(html(root, sample_id, fonts="fonts/", assets="assets/", **kw), encoding="utf-8")
+    return m
+
+
+def _export(page: Path, args: list[str], timeout: int = 600) -> None:
+    cp = subprocess.run(["node", str(ROOT / "tools/export_html_video.mjs"), "--html", str(page), *args],
+                        cwd=ROOT, env=privacy_env(), capture_output=True, text=True, timeout=timeout)
+    if cp.returncode:
+        raise LookError("EXPORT_FAILED", (cp.stderr or cp.stdout)[-600:], 500)
+
+
+def render(root: Path, sample_id: str, out: Path, *, params: dict | None = None, width: int = 1920, height: int = 1080,
+           fps: int = 30, duration: float | None = None, lossless: bool = False, workers: str = "auto") -> dict[str, Any]:
+    with tempfile.TemporaryDirectory(prefix="look-") as tmp:
+        m = write_page(root, sample_id, Path(tmp), params=params, width=width, height=height, fps=fps, duration=duration)
+        dur = duration or m["duration"]
+        audio = lib.base(root) / "samples" / sample_id / "assets" / str(m.get("audio") or "")
+        extra = ["--lossless"] if lossless else (["--audio", str(audio)] if m.get("audio") and duration in (None, m["duration"]) else [])
+        _export(Path(tmp) / "index.html", ["--out", str(out), "--width", str(width), "--height", str(height), "--fps", str(fps),
+                                           "--duration", str(dur), "--workers", workers, *extra])
+    return {"sample": sample_id, "out": str(out), "width": width, "height": height, "fps": fps, "duration": dur,
+            "sampleSha": lib.sample_sha(root, sample_id)}
+
+
+def snapshots(root: Path, sample_id: str, folder: Path, times: list[float], **kw: Any) -> list[Path]:
+    with tempfile.TemporaryDirectory(prefix="look-") as tmp:
+        write_page(root, sample_id, Path(tmp), **kw)
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in folder.glob("snap-*.png"):
+            old.unlink()
+        _export(Path(tmp) / "index.html", ["--snapshots", str(folder), "--times", ",".join(f"{t:.3f}" for t in times),
+                                           "--width", str(kw.get("width", 1920)), "--height", str(kw.get("height", 1080))])
+    return sorted(folder.glob("snap-*.png"))
+
+
+def sheet(root: Path, sample_id: str, out: Path, *, count: int = 12, times: list[float] | None = None, cols: int = 4, tile: int = 480, **kw: Any) -> Path:
+    dur = kw.get("duration") or manifest(root, sample_id)["duration"]
+    times = times or [round(dur * (i + 0.5) / count, 3) for i in range(count)]
+    with tempfile.TemporaryDirectory(prefix="look-sheet-") as tmp:
+        shots = snapshots(root, sample_id, Path(tmp), times, **kw)
+        for i, s in enumerate(shots):
+            s.rename(Path(tmp) / f"f{i:03}.png")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/f%03d.png", "-vf",
+                        f"scale={tile}:-2,tile={cols}x{-(-len(shots) // cols)}:padding=6:color=white", "-frames:v", "1", str(out)], check=True)
+    return out
+
+
+def loops(root: Path, ids: list[str] | None = None) -> list[dict[str, Any]]:
+    """放映墙用的轻量循环：样片真实渲染后压成 640 宽 WebM，附一张海报帧。"""
+    rows = []
+    for sid in ids or sorted(lib.samples(root)):
+        m = manifest(root, sid)
+        aspect = m.get("wall") or "16:9"
+        w, h = SIZES[aspect]
+        folder = lib.base(root) / "samples" / sid
+        with tempfile.TemporaryDirectory(prefix="look-loop-") as tmp:
+            raw = Path(tmp) / "raw.mkv"
+            render(root, sid, raw, width=w, height=h, lossless=True)
+            size = "640:-2" if w >= h else "480:-2"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-an", "-vf", f"scale={size}:flags=lanczos,format=yuv420p",
+                            "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1", str(folder / "loop.webm")], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(m.get("poster", m["duration"] / 2)), "-i", str(raw), "-frames:v", "1",
+                            "-vf", f"scale={size}", "-q:v", "4", str(folder / "poster.jpg")], check=True)
+        lib._cache._atomic_write_json(folder / "loop.json", {"sampleSha": lib.sample_sha(root, sid), "aspect": aspect})
+        rows.append({"id": sid, "bytes": (folder / "loop.webm").stat().st_size})
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="样片装配与导出")
+    ap.add_argument("cmd", choices=("sheet", "render", "loops"))
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--size", default="1920x1080")
+    ap.add_argument("--out", default="")
+    ap.add_argument("--params", default="{}")
+    ap.add_argument("--times", default="")
+    ap.add_argument("--duration", type=float)
+    ap.add_argument("--lossless", action="store_true")
+    a = ap.parse_args(argv)
+    w, h = map(int, a.size.split("x"))
+    kw = {"params": json.loads(a.params), "width": w, "height": h, "duration": a.duration}
+    try:
+        if a.cmd == "loops":
+            print(json.dumps(loops(ROOT, a.ids or None), ensure_ascii=False))
+        elif a.cmd == "render":
+            print(json.dumps(render(ROOT, a.ids[0], Path(a.out).resolve(), lossless=a.lossless, **kw), ensure_ascii=False))
+        else:
+            t = [float(x) for x in a.times.split(",") if x] or None
+            print(sheet(ROOT, a.ids[0], Path(a.out).resolve(), times=t, **kw))
+    except LookError as exc:
+        print(f"{exc.code}: {exc.message}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

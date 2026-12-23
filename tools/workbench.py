@@ -273,6 +273,16 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
 
+    def _send_sandboxed(self, page: str, csp: str) -> None:
+        raw = page.encode("utf-8")
+        self.send_response(200)
+        for k, v in (("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(raw))), ("Cache-Control", "no-store"),
+                     ("Content-Security-Policy", csp), ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer")):
+            self.send_header(k, v)
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(raw)
+
     def _dispatch(self, method: str) -> None:
         if method not in ("GET", "HEAD", "OPTIONS"):
             _verify_local_origin(self.headers)
@@ -314,6 +324,36 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             rel = path[len("/files/"):]
             target = api.safe_resolve(self.root, rel)
             self._serve_file(target, allow_range=True)
+            return
+
+        # S30 风格与动效库：样片页与外部代码页都带沙箱响应头，直接打开地址也拿不到工作台身份
+        m = re.fullmatch(r"/looks/(stage|code)/([SET][0-9]{3,5})\.html", path)
+        if m and method == "GET":
+            from tools import look_api, look_samples
+            q = {k: v[0] for k, v in qs.items()}
+            own = m.group(1) == "stage"
+            page = look_api.stage(self.root, m.group(2), q) if own else look_api.code_page(self.root, m.group(2))
+            origin = f"http://{self.headers.get('Host')}"
+            self._send_sandboxed(page, look_samples.CSP.format(origin=origin) if own else look_samples.CSP_UNTRUSTED)
+            return
+        if method == "GET" and path == "/api/looks":
+            from tools import look_api
+            self._send_json(200, look_api.catalog(self.root, {k: v[0] for k, v in qs.items()}))
+            return
+        m = re.fullmatch(r"/api/looks/([SET][0-9]{3,5})", path)
+        if m and method == "GET":
+            from tools import look_api
+            self._send_json(200, look_api.detail(self.root, m.group(1), int((qs.get("revision") or ["0"])[0]) or None))
+            return
+        m = re.fullmatch(r"/api/looks/([a-z]+)", path)
+        if m and method == "POST":
+            from tools import look_api
+            self._send_json(200, look_api.act(self.root, m.group(1), self._read_json_body()))
+            return
+        m = re.fullmatch(r"/api/projects/([^/]+)/look/([a-z]+)", path)
+        if m and method == "POST":
+            from tools import look_api
+            self._send_json(200, look_api.project_act(self.root, m.group(1), m.group(2), self._read_json_body()))
             return
 
         m = re.fullmatch(r"/api/projects/([^/]+)/edit/([a-z]+)", path)

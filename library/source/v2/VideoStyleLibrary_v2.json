@@ -1,0 +1,5907 @@
+{
+  "schemaVersion": "2.0",
+  "styles": [
+    {
+      "id": "S001",
+      "name": "极简留白",
+      "category": "极简与现代设计",
+      "visual": "大面积空白、细字体、缓慢淡入",
+      "use": "品牌理念",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S001「极简留白」的画面特征——大面积空白、细字体、缓慢淡入。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S002",
+      "name": "瑞士国际主义",
+      "category": "极简与现代设计",
+      "visual": "严格网格、无衬线大字、红黑白",
+      "use": "展览、报告",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S002「瑞士国际主义」的画面特征——严格网格、无衬线大字、红黑白。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S003",
+      "name": "包豪斯",
+      "category": "极简与现代设计",
+      "visual": "圆方三角、三原色拼合运动",
+      "use": "设计科普",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S003「包豪斯」的画面特征——圆方三角、三原色拼合运动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S004",
+      "name": "发布会极简",
+      "category": "极简与现代设计",
+      "visual": "纯黑背景、居中大字、柔光",
+      "use": "新品亮相",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S004「发布会极简」的画面特征——纯黑背景、居中大字、柔光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S005",
+      "name": "扁平插画",
+      "category": "极简与现代设计",
+      "visual": "纯色块、圆润造型",
+      "use": "产品讲解",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S005「扁平插画」的画面特征——纯色块、圆润造型。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S006",
+      "name": "孟菲斯",
+      "category": "极简与现代设计",
+      "visual": "波点、锯齿线、撞色",
+      "use": "年轻化营销",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S006「孟菲斯」的画面特征——波点、锯齿线、撞色。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S007",
+      "name": "玻璃拟态",
+      "category": "极简与现代设计",
+      "visual": "磨砂半透明卡片、彩色光斑",
+      "use": "App 介绍",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S007「玻璃拟态」的画面特征——磨砂半透明卡片、彩色光斑。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S008",
+      "name": "新拟态",
+      "category": "极简与现代设计",
+      "visual": "同色系柔和凹凸阴影",
+      "use": "界面演示",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S008「新拟态」的画面特征——同色系柔和凹凸阴影。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S009",
+      "name": "便当格布局",
+      "category": "极简与现代设计",
+      "visual": "圆角分格依次点亮",
+      "use": "功能总览",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S009「便当格布局」的画面特征——圆角分格依次点亮。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S010",
+      "name": "大字报排版",
+      "category": "极简与现代设计",
+      "visual": "超大字号快速切换",
+      "use": "观点表达",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S010「大字报排版」的画面特征——超大字号快速切换。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S011",
+      "name": "单线条",
+      "category": "极简与现代设计",
+      "visual": "一根线连续画出所有场景",
+      "use": "故事串联",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S011「单线条」的画面特征——一根线连续画出所有场景。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S012",
+      "name": "赛博朋克",
+      "category": "科技与未来",
+      "visual": "紫青霓虹、故障干扰、雨夜都市",
+      "use": "游戏、潮流",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S012「赛博朋克」的画面特征——紫青霓虹、故障干扰、雨夜都市。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S013",
+      "name": "HUD 全息界面",
+      "category": "科技与未来",
+      "visual": "扫描圈、数据框、蓝色光线",
+      "use": "技术展示",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S013「HUD 全息界面」的画面特征——扫描圈、数据框、蓝色光线。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S014",
+      "name": "深色科技",
+      "category": "科技与未来",
+      "visual": "深蓝底、发光节点与连线",
+      "use": "AI、云服务",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S014「深色科技」的画面特征——深蓝底、发光节点与连线。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S015",
+      "name": "终端黑客",
+      "category": "科技与未来",
+      "visual": "黑底绿字、逐行输出",
+      "use": "开发者内容",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S015「终端黑客」的画面特征——黑底绿字、逐行输出。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S016",
+      "name": "电路板",
+      "category": "科技与未来",
+      "visual": "光点沿走线流动",
+      "use": "芯片、硬件",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S016「电路板」的画面特征——光点沿走线流动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S017",
+      "name": "太空科幻",
+      "category": "科技与未来",
+      "visual": "星云、轨道、飞船仪表",
+      "use": "航天科普",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S017「太空科幻」的画面特征——星云、轨道、飞船仪表。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S018",
+      "name": "线框蓝图",
+      "category": "科技与未来",
+      "visual": "蓝底白线、尺寸标注",
+      "use": "结构拆解",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S018「线框蓝图」的画面特征——蓝底白线、尺寸标注。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S019",
+      "name": "数据大屏",
+      "category": "科技与未来",
+      "visual": "多图表实时跳动",
+      "use": "运营汇报",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S019「数据大屏」的画面特征——多图表实时跳动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S020",
+      "name": "粒子科技",
+      "category": "科技与未来",
+      "visual": "万千光点聚散成形",
+      "use": "开场、发布",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S020「粒子科技」的画面特征——万千光点聚散成形。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S021",
+      "name": "液态金属",
+      "category": "科技与未来",
+      "visual": "银色流体、反光变形",
+      "use": "高端科技品牌",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S021「液态金属」的画面特征——银色流体、反光变形。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S022",
+      "name": "全息镭射",
+      "category": "科技与未来",
+      "visual": "彩虹偏光渐变",
+      "use": "时尚科技",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S022「全息镭射」的画面特征——彩虹偏光渐变。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S023",
+      "name": "8 位像素",
+      "category": "复古与怀旧",
+      "visual": "低分辨率方块画面",
+      "use": "游戏化讲解",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S023「8 位像素」的画面特征——低分辨率方块画面。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S024",
+      "name": "16 位街机",
+      "category": "复古与怀旧",
+      "visual": "鲜艳像素角色、血条",
+      "use": "挑战类内容",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S024「16 位街机」的画面特征——鲜艳像素角色、血条。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S025",
+      "name": "蒸汽波",
+      "category": "复古与怀旧",
+      "visual": "粉紫渐变、网格地平线、雕像",
+      "use": "音乐氛围",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S025「蒸汽波」的画面特征——粉紫渐变、网格地平线、雕像。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S026",
+      "name": "合成器浪潮",
+      "category": "复古与怀旧",
+      "visual": "落日、霓虹网格、镀铬字",
+      "use": "派对预热",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S026「合成器浪潮」的画面特征——落日、霓虹网格、镀铬字。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S027",
+      "name": "VHS 录像带",
+      "category": "复古与怀旧",
+      "visual": "色散、雪花、时间码",
+      "use": "回忆向内容",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S027「VHS 录像带」的画面特征——色散、雪花、时间码。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S028",
+      "name": "老电影默片",
+      "category": "复古与怀旧",
+      "visual": "黑白颗粒、字幕卡",
+      "use": "搞笑短剧",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S028「老电影默片」的画面特征——黑白颗粒、字幕卡。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S029",
+      "name": "复古报纸",
+      "category": "复古与怀旧",
+      "visual": "铅字版面、剪报推移",
+      "use": "大事回顾",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S029「复古报纸」的画面特征——铅字版面、剪报推移。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S030",
+      "name": "旧系统桌面",
+      "category": "复古与怀旧",
+      "visual": "灰色窗口、弹窗叙事",
+      "use": "怀旧梗",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S030「旧系统桌面」的画面特征——灰色窗口、弹窗叙事。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S031",
+      "name": "装饰艺术",
+      "category": "复古与怀旧",
+      "visual": "金色几何线条、对称构图",
+      "use": "典礼盛会",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S031「装饰艺术」的画面特征——金色几何线条、对称构图。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S032",
+      "name": "70 年代迷幻",
+      "category": "复古与怀旧",
+      "visual": "波浪字、橙棕配色",
+      "use": "音乐节",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S032「70 年代迷幻」的画面特征——波浪字、橙棕配色。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S033",
+      "name": "丝网印刷",
+      "category": "复古与怀旧",
+      "visual": "有限套色、网点、轻微错版",
+      "use": "文创海报",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S033「丝网印刷」的画面特征——有限套色、网点、轻微错版。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S034",
+      "name": "白板手绘",
+      "category": "手绘与手工质感",
+      "visual": "边画边讲",
+      "use": "课程",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S034「白板手绘」的画面特征——边画边讲。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S035",
+      "name": "黑板粉笔",
+      "category": "手绘与手工质感",
+      "visual": "粉笔笔触与公式",
+      "use": "数理教学",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S035「黑板粉笔」的画面特征——粉笔笔触与公式。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S036",
+      "name": "铅笔素描",
+      "category": "手绘与手工质感",
+      "visual": "线稿抖动、逐步成形",
+      "use": "创意过程",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S036「铅笔素描」的画面特征——线稿抖动、逐步成形。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S037",
+      "name": "水彩晕染",
+      "category": "手绘与手工质感",
+      "visual": "颜色柔和扩散",
+      "use": "文艺内容",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S037「水彩晕染」的画面特征——颜色柔和扩散。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S038",
+      "name": "蜡笔童画",
+      "category": "手绘与手工质感",
+      "visual": "稚拙线条、明亮色彩",
+      "use": "儿童主题",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S038「蜡笔童画」的画面特征——稚拙线条、明亮色彩。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S039",
+      "name": "剪纸层叠",
+      "category": "手绘与手工质感",
+      "visual": "多层纸片与投影",
+      "use": "绘本故事",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S039「剪纸层叠」的画面特征——多层纸片与投影。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S040",
+      "name": "定格拼贴",
+      "category": "手绘与手工质感",
+      "visual": "撕纸、胶带、跳帧运动",
+      "use": "Vlog 包装",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S040「定格拼贴」的画面特征——撕纸、胶带、跳帧运动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S041",
+      "name": "手账",
+      "category": "手绘与手工质感",
+      "visual": "贴纸、便签、手写字",
+      "use": "生活记录",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S041「手账」的画面特征——贴纸、便签、手写字。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S042",
+      "name": "版画木刻",
+      "category": "手绘与手工质感",
+      "visual": "粗犷刻线、黑白对比",
+      "use": "历史人文",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S042「版画木刻」的画面特征——粗犷刻线、黑白对比。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S043",
+      "name": "毛毡布艺",
+      "category": "手绘与手工质感",
+      "visual": "缝线与绒面质感",
+      "use": "温馨祝福",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S043「毛毡布艺」的画面特征——缝线与绒面质感。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S044",
+      "name": "折纸",
+      "category": "手绘与手工质感",
+      "visual": "平面折叠成立体造型",
+      "use": "变化过程",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S044「折纸」的画面特征——平面折叠成立体造型。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S045",
+      "name": "水墨写意",
+      "category": "东方与传统美学",
+      "visual": "墨迹晕开、远山留白",
+      "use": "诗意叙事",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S045「水墨写意」的画面特征——墨迹晕开、远山留白。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S046",
+      "name": "工笔重彩",
+      "category": "东方与传统美学",
+      "visual": "细线勾勒、矿物色",
+      "use": "文博内容",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S046「工笔重彩」的画面特征——细线勾勒、矿物色。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S047",
+      "name": "国潮",
+      "category": "东方与传统美学",
+      "visual": "传统纹样、高饱和现代色",
+      "use": "节庆营销",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S047「国潮」的画面特征——传统纹样、高饱和现代色。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S048",
+      "name": "剪纸窗花",
+      "category": "东方与传统美学",
+      "visual": "红色镂空图案展开",
+      "use": "春节",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S048「剪纸窗花」的画面特征——红色镂空图案展开。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S049",
+      "name": "皮影戏",
+      "category": "东方与传统美学",
+      "visual": "关节人偶、暖光幕布",
+      "use": "民间故事",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S049「皮影戏」的画面特征——关节人偶、暖光幕布。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S050",
+      "name": "敦煌壁画",
+      "category": "东方与传统美学",
+      "visual": "土红石青、飘带流动",
+      "use": "文化主题",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S050「敦煌壁画」的画面特征——土红石青、飘带流动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S051",
+      "name": "青花瓷",
+      "category": "东方与传统美学",
+      "visual": "蓝白纹样生长",
+      "use": "器物、茶文化",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S051「青花瓷」的画面特征——蓝白纹样生长。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S052",
+      "name": "卷轴长卷",
+      "category": "东方与传统美学",
+      "visual": "画面横向徐徐展开",
+      "use": "发展历程",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S052「卷轴长卷」的画面特征——画面横向徐徐展开。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S053",
+      "name": "浮世绘",
+      "category": "东方与传统美学",
+      "visual": "平涂色块、装饰性海浪",
+      "use": "旅行主题",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S053「浮世绘」的画面特征——平涂色块、装饰性海浪。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S054",
+      "name": "日式和风",
+      "category": "东方与传统美学",
+      "visual": "和纸纹理、樱花、竖排字",
+      "use": "季节内容",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S054「日式和风」的画面特征——和纸纹理、樱花、竖排字。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S055",
+      "name": "低多边形",
+      "category": "3D 与空间",
+      "visual": "棱面化造型",
+      "use": "场景漫游",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S055「低多边形」的画面特征——棱面化造型。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S056",
+      "name": "等距微缩",
+      "category": "3D 与空间",
+      "visual": "斜俯视小世界逐块搭建",
+      "use": "业务流程",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S056「等距微缩」的画面特征——斜俯视小世界逐块搭建。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S057",
+      "name": "黏土 3D",
+      "category": "3D 与空间",
+      "visual": "圆润哑光、柔和打光",
+      "use": "亲和型产品",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S057「黏土 3D」的画面特征——圆润哑光、柔和打光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S058",
+      "name": "充气气球",
+      "category": "3D 与空间",
+      "visual": "鼓胀高光的字体与图形",
+      "use": "促销",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S058「充气气球」的画面特征——鼓胀高光的字体与图形。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S059",
+      "name": "体素积木",
+      "category": "3D 与空间",
+      "visual": "小方块堆出世界",
+      "use": "游戏化叙事",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S059「体素积木」的画面特征——小方块堆出世界。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S060",
+      "name": "纸艺立体书",
+      "category": "3D 与空间",
+      "visual": "翻页弹出场景",
+      "use": "故事开篇",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S060「纸艺立体书」的画面特征——翻页弹出场景。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S061",
+      "name": "产品影棚",
+      "category": "3D 与空间",
+      "visual": "单体旋转、聚光、倒影",
+      "use": "硬件展示",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S061「产品影棚」的画面特征——单体旋转、聚光、倒影。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S062",
+      "name": "超现实梦境",
+      "category": "3D 与空间",
+      "visual": "漂浮几何体、无尽阶梯",
+      "use": "概念短片",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S062「超现实梦境」的画面特征——漂浮几何体、无尽阶梯。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S063",
+      "name": "景深穿梭",
+      "category": "3D 与空间",
+      "visual": "镜头在多层元素间飞行",
+      "use": "年度回顾",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S063「景深穿梭」的画面特征——镜头在多层元素间飞行。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S064",
+      "name": "MG 动画",
+      "category": "讲解与信息传达",
+      "visual": "图形流畅变换、配解说节奏",
+      "use": "企业宣传",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S064「MG 动画」的画面特征——图形流畅变换、配解说节奏。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S065",
+      "name": "信息图",
+      "category": "讲解与信息传达",
+      "visual": "图标和数字依次生长",
+      "use": "数据解读",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S065「信息图」的画面特征——图标和数字依次生长。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S066",
+      "name": "数学演示",
+      "category": "讲解与信息传达",
+      "visual": "深色底、公式连续变形",
+      "use": "原理推导",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S066「数学演示」的画面特征——深色底、公式连续变形。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S067",
+      "name": "纪录片图解",
+      "category": "讲解与信息传达",
+      "visual": "地图推进、标注线",
+      "use": "地理历史",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S067「纪录片图解」的画面特征——地图推进、标注线。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S068",
+      "name": "财经解说",
+      "category": "讲解与信息传达",
+      "visual": "走势图、关键词高亮",
+      "use": "市场分析",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S068「财经解说」的画面特征——走势图、关键词高亮。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S069",
+      "name": "医学科普",
+      "category": "讲解与信息传达",
+      "visual": "剖面示意、柔和蓝绿",
+      "use": "健康知识",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S069「医学科普」的画面特征——剖面示意、柔和蓝绿。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S070",
+      "name": "新闻播报包装",
+      "category": "讲解与信息传达",
+      "visual": "标题条、分屏",
+      "use": "资讯汇总",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S070「新闻播报包装」的画面特征——标题条、分屏。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S071",
+      "name": "档案调查",
+      "category": "讲解与信息传达",
+      "visual": "线索板、红线、印章",
+      "use": "深度故事",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S071「档案调查」的画面特征——线索板、红线、印章。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S072",
+      "name": "PPT 发布",
+      "category": "讲解与信息传达",
+      "visual": "分页推进、重点放大",
+      "use": "工作汇报",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S072「PPT 发布」的画面特征——分页推进、重点放大。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S073",
+      "name": "聊天记录叙事",
+      "category": "讲解与信息传达",
+      "visual": "气泡逐条弹出",
+      "use": "情景短剧",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S073「聊天记录叙事」的画面特征——气泡逐条弹出。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S074",
+      "name": "快闪",
+      "category": "商业与营销",
+      "visual": "文字色块高频切换",
+      "use": "招聘、预热",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S074「快闪」的画面特征——文字色块高频切换。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S075",
+      "name": "轻奢黑金",
+      "category": "商业与营销",
+      "visual": "黑底金线、慢节奏",
+      "use": "高端品牌",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S075「轻奢黑金」的画面特征——黑底金线、慢节奏。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S076",
+      "name": "清新田园",
+      "category": "商业与营销",
+      "visual": "浅绿米白、植物生长",
+      "use": "食品、环保",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S076「清新田园」的画面特征——浅绿米白、植物生长。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S077",
+      "name": "大促爆款",
+      "category": "商业与营销",
+      "visual": "红黄撞色、价格弹跳",
+      "use": "电商",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S077「大促爆款」的画面特征——红黄撞色、价格弹跳。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S078",
+      "name": "杂志编辑",
+      "category": "商业与营销",
+      "visual": "衬线标题、版面滑动",
+      "use": "时尚生活",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S078「杂志编辑」的画面特征——衬线标题、版面滑动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S079",
+      "name": "潮流街头",
+      "category": "商业与营销",
+      "visual": "涂鸦、贴纸、粗描边",
+      "use": "运动服饰",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S079「潮流街头」的画面特征——涂鸦、贴纸、粗描边。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S080",
+      "name": "企业蓝商务",
+      "category": "商业与营销",
+      "visual": "稳重配色、整齐图表",
+      "use": "招商路演",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S080「企业蓝商务」的画面特征——稳重配色、整齐图表。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S081",
+      "name": "竖屏种草",
+      "category": "商业与营销",
+      "visual": "卡片、标签、评分动画",
+      "use": "好物推荐",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S081「竖屏种草」的画面特征——卡片、标签、评分动画。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S082",
+      "name": "体育竞技",
+      "category": "商业与营销",
+      "visual": "斜切色带、比分牌冲击",
+      "use": "赛事预告",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S082「体育竞技」的画面特征——斜切色带、比分牌冲击。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S083",
+      "name": "生成艺术",
+      "category": "艺术与实验",
+      "visual": "算法实时生成图案",
+      "use": "展陈背景",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S083「生成艺术」的画面特征——算法实时生成图案。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S084",
+      "name": "抽象表现",
+      "category": "艺术与实验",
+      "visual": "泼洒色块随节奏扩散",
+      "use": "音乐视觉",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S084「抽象表现」的画面特征——泼洒色块随节奏扩散。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S085",
+      "name": "欧普艺术",
+      "category": "艺术与实验",
+      "visual": "条纹产生视错觉",
+      "use": "抓眼开场",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S085「欧普艺术」的画面特征——条纹产生视错觉。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S086",
+      "name": "构成主义",
+      "category": "艺术与实验",
+      "visual": "红黑斜线、强烈构图",
+      "use": "号召类主题",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S086「构成主义」的画面特征——红黑斜线、强烈构图。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S087",
+      "name": "超现实拼贴",
+      "category": "艺术与实验",
+      "visual": "比例错位的剪影组合",
+      "use": "观念表达",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S087「超现实拼贴」的画面特征——比例错位的剪影组合。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S088",
+      "name": "故障艺术",
+      "category": "艺术与实验",
+      "visual": "画面撕裂、通道错位",
+      "use": "先锋内容",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S088「故障艺术」的画面特征——画面撕裂、通道错位。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S089",
+      "name": "ASCII 字符画",
+      "category": "艺术与实验",
+      "visual": "用字符组成画面",
+      "use": "极客创意",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S089「ASCII 字符画」的画面特征——用字符组成画面。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S090",
+      "name": "分形迷幻",
+      "category": "艺术与实验",
+      "visual": "无限嵌套缩放",
+      "use": "冥想视觉",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S090「分形迷幻」的画面特征——无限嵌套缩放。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S091",
+      "name": "光绘",
+      "category": "艺术与实验",
+      "visual": "光束在暗处留下轨迹",
+      "use": "夜间主题",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S091「光绘」的画面特征——光束在暗处留下轨迹。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S092",
+      "name": "流体渐变",
+      "category": "艺术与实验",
+      "visual": "色彩缓慢交融",
+      "use": "歌单、背景",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S092「流体渐变」的画面特征——色彩缓慢交融。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S093",
+      "name": "剪影光影",
+      "category": "艺术与实验",
+      "visual": "逆光轮廓叙事",
+      "use": "情感短片",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S093「剪影光影」的画面特征——逆光轮廓叙事。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S094",
+      "name": "治愈系",
+      "category": "叙事与节日",
+      "visual": "奶油色、慢动作、小动物",
+      "use": "晚安内容",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S094「治愈系」的画面特征——奶油色、慢动作、小动物。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S095",
+      "name": "热血漫画",
+      "category": "叙事与节日",
+      "visual": "速度线、分镜冲击",
+      "use": "励志燃向",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S095「热血漫画」的画面特征——速度线、分镜冲击。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S096",
+      "name": "四格漫画",
+      "category": "叙事与节日",
+      "visual": "分格讲段子",
+      "use": "日常趣事",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S096「四格漫画」的画面特征——分格讲段子。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S097",
+      "name": "童话绘本",
+      "category": "叙事与节日",
+      "visual": "柔和场景逐页展开",
+      "use": "睡前故事",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S097「童话绘本」的画面特征——柔和场景逐页展开。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S098",
+      "name": "暗黑哥特",
+      "category": "叙事与节日",
+      "visual": "暗红、藤蔓、烛光",
+      "use": "奇幻设定",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S098「暗黑哥特」的画面特征——暗红、藤蔓、烛光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S099",
+      "name": "悬疑惊悚",
+      "category": "叙事与节日",
+      "visual": "低照度、闪烁、打字记录",
+      "use": "解谜预告",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S099「悬疑惊悚」的画面特征——低照度、闪烁、打字记录。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S100",
+      "name": "浪漫告白",
+      "category": "叙事与节日",
+      "visual": "暖粉光斑、花瓣",
+      "use": "纪念日",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S100「浪漫告白」的画面特征——暖粉光斑、花瓣。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S101",
+      "name": "电影预告片",
+      "category": "叙事与节日",
+      "visual": "黑场字幕、宽银幕、节奏递进",
+      "use": "大事件",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S101「电影预告片」的画面特征——黑场字幕、宽银幕、节奏递进。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S102",
+      "name": "游戏任务",
+      "category": "叙事与节日",
+      "visual": "对话框、经验条、关卡地图",
+      "use": "成长记录",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S102「游戏任务」的画面特征——对话框、经验条、关卡地图。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S103",
+      "name": "回忆相册",
+      "category": "叙事与节日",
+      "visual": "照片堆叠翻动",
+      "use": "毕业、年会",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S103「回忆相册」的画面特征——照片堆叠翻动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S104",
+      "name": "圣诞雪夜",
+      "category": "叙事与节日",
+      "visual": "雪花、暖窗、彩灯",
+      "use": "节日祝福",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S104「圣诞雪夜」的画面特征——雪花、暖窗、彩灯。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S105",
+      "name": "新年烟火",
+      "category": "叙事与节日",
+      "visual": "倒计时、烟花绽放",
+      "use": "跨年",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S105「新年烟火」的画面特征——倒计时、烟花绽放。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S106",
+      "name": "中秋月夜",
+      "category": "叙事与节日",
+      "visual": "圆月、桂花、灯笼",
+      "use": "团圆祝福",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S106「中秋月夜」的画面特征——圆月、桂花、灯笼。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S107",
+      "name": "万圣节搞怪",
+      "category": "叙事与节日",
+      "visual": "南瓜、蝙蝠、橙紫配色",
+      "use": "派对",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S107「万圣节搞怪」的画面特征——南瓜、蝙蝠、橙紫配色。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S108",
+      "name": "夏日海滨",
+      "category": "叙事与节日",
+      "visual": "亮蓝明黄、波浪",
+      "use": "旅游促销",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S108「夏日海滨」的画面特征——亮蓝明黄、波浪。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S109",
+      "name": "极地静谧",
+      "category": "叙事与节日",
+      "visual": "冰蓝、极光、缓慢推移",
+      "use": "公益环保",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S109「极地静谧」的画面特征——冰蓝、极光、缓慢推移。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S110",
+      "name": "国风节气",
+      "category": "叙事与节日",
+      "visual": "应季物候、竖排题字",
+      "use": "二十四节气",
+      "originalTech": "SVG",
+      "tech": [
+        "SVG"
+      ],
+      "effects": [],
+      "prompt": "参考S110「国风节气」的画面特征——应季物候、竖排题字。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S111",
+      "name": "流场丝线",
+      "category": "p5.js 治愈生成",
+      "visual": "千万条细线顺无形的风游走",
+      "use": "冥想背景",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S111「流场丝线」的画面特征——千万条细线顺无形的风游走。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S112",
+      "name": "水面涟漪",
+      "category": "p5.js 治愈生成",
+      "visual": "雨滴落下、波纹交叠",
+      "use": "助眠内容",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S112「水面涟漪」的画面特征——雨滴落下、波纹交叠。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S113",
+      "name": "萤火虫夏夜",
+      "category": "p5.js 治愈生成",
+      "visual": "光点呼吸明灭",
+      "use": "晚安问候",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S113「萤火虫夏夜」的画面特征——光点呼吸明灭。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S114",
+      "name": "蒲公英飘散",
+      "category": "p5.js 治愈生成",
+      "visual": "绒毛随风离开花托",
+      "use": "毕业告别",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S114「蒲公英飘散」的画面特征——绒毛随风离开花托。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S115",
+      "name": "生长之树",
+      "category": "p5.js 治愈生成",
+      "visual": "枝条分形伸展、最后开花",
+      "use": "成长叙事",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S115「生长之树」的画面特征——枝条分形伸展、最后开花。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S116",
+      "name": "锦鲤池",
+      "category": "p5.js 治愈生成",
+      "visual": "鱼群游动、拨开落叶",
+      "use": "国风祝福",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S116「锦鲤池」的画面特征——鱼群游动、拨开落叶。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S117",
+      "name": "水母漂游",
+      "category": "p5.js 治愈生成",
+      "visual": "半透明触须缓缓摆动",
+      "use": "放松音乐",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S117「水母漂游」的画面特征——半透明触须缓缓摆动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S118",
+      "name": "呼吸圆环",
+      "category": "p5.js 治愈生成",
+      "visual": "图形随呼吸节拍胀缩",
+      "use": "呼吸练习",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S118「呼吸圆环」的画面特征——图形随呼吸节拍胀缩。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S119",
+      "name": "曼陀罗绽放",
+      "category": "p5.js 治愈生成",
+      "visual": "对称花纹层层展开",
+      "use": "冥想视觉",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S119「曼陀罗绽放」的画面特征——对称花纹层层展开。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S120",
+      "name": "沙画流沙",
+      "category": "p5.js 治愈生成",
+      "visual": "彩沙堆积成层叠山丘",
+      "use": "时间主题",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S120「沙画流沙」的画面特征——彩沙堆积成层叠山丘。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S121",
+      "name": "毛线缠绕",
+      "category": "p5.js 治愈生成",
+      "visual": "线条慢慢织出轮廓",
+      "use": "手作品牌",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S121「毛线缠绕」的画面特征——线条慢慢织出轮廓。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S122",
+      "name": "点彩成画",
+      "category": "p5.js 治愈生成",
+      "visual": "色点逐渐聚成风景",
+      "use": "旅行回忆",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S122「点彩成画」的画面特征——色点逐渐聚成风景。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S123",
+      "name": "气泡上浮",
+      "category": "p5.js 治愈生成",
+      "visual": "彩膜光泽、轻轻破裂",
+      "use": "轻松背景",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S123「气泡上浮」的画面特征——彩膜光泽、轻轻破裂。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S124",
+      "name": "云层漫步",
+      "category": "p5.js 治愈生成",
+      "visual": "噪声生成的柔软云海",
+      "use": "文字衬底",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S124「云层漫步」的画面特征——噪声生成的柔软云海。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S125",
+      "name": "苔藓蔓延",
+      "category": "p5.js 治愈生成",
+      "visual": "绿色斑块有机扩张",
+      "use": "自然主题",
+      "originalTech": "p5",
+      "tech": [
+        "p5.js"
+      ],
+      "effects": [],
+      "prompt": "参考S125「苔藓蔓延」的画面特征——绿色斑块有机扩张。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S126",
+      "name": "云海日出",
+      "category": "Three.js 沉浸场景",
+      "visual": "云层翻涌、晨光渐亮",
+      "use": "早安、开场",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S126「云海日出」的画面特征——云层翻涌、晨光渐亮。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S127",
+      "name": "发光深海",
+      "category": "Three.js 沉浸场景",
+      "visual": "幽蓝水体、生物荧光",
+      "use": "放松、科普",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S127「发光深海」的画面特征——幽蓝水体、生物荧光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S128",
+      "name": "风吹草原",
+      "category": "Three.js 沉浸场景",
+      "visual": "草浪起伏、低角度阳光",
+      "use": "文艺短片",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S128「风吹草原」的画面特征——草浪起伏、低角度阳光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S129",
+      "name": "漂浮空岛",
+      "category": "Three.js 沉浸场景",
+      "visual": "悬空岛屿、瀑布坠入云间",
+      "use": "奇幻开篇",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S129「漂浮空岛」的画面特征——悬空岛屿、瀑布坠入云间。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S130",
+      "name": "樱花隧道",
+      "category": "Three.js 沉浸场景",
+      "visual": "花树夹道、花瓣飞舞",
+      "use": "春季内容",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S130「樱花隧道」的画面特征——花树夹道、花瓣飞舞。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S131",
+      "name": "雨夜窗景",
+      "category": "Three.js 沉浸场景",
+      "visual": "玻璃雨滴、暖灯、虚化城市光斑",
+      "use": "学习陪伴、晚安",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S131「雨夜窗景」的画面特征——玻璃雨滴、暖灯、虚化城市光斑。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S132",
+      "name": "雪中小屋",
+      "category": "Three.js 沉浸场景",
+      "visual": "落雪、炉火暖光",
+      "use": "冬日祝福",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S132「雪中小屋」的画面特征——落雪、炉火暖光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S133",
+      "name": "星河泛舟",
+      "category": "Three.js 沉浸场景",
+      "visual": "小舟划过倒映星空的水面",
+      "use": "浪漫、梦境",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S133「星河泛舟」的画面特征——小舟划过倒映星空的水面。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S134",
+      "name": "镜面湖泊",
+      "category": "Three.js 沉浸场景",
+      "visual": "山影倒映、水纹轻动",
+      "use": "静心内容",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S134「镜面湖泊」的画面特征——山影倒映、水纹轻动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S135",
+      "name": "卡通渲染田园",
+      "category": "Three.js 沉浸场景",
+      "visual": "色阶分明、描边、蓝天白云",
+      "use": "故事短片",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S135「卡通渲染田园」的画面特征——色阶分明、描边、蓝天白云。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S136",
+      "name": "玻璃折射花园",
+      "category": "Three.js 沉浸场景",
+      "visual": "透明花叶、彩色折射",
+      "use": "美妆、艺术",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S136「玻璃折射花园」的画面特征——透明花叶、彩色折射。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S137",
+      "name": "体积光森林",
+      "category": "Three.js 沉浸场景",
+      "visual": "光束穿过树冠、浮尘",
+      "use": "自然公益",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S137「体积光森林」的画面特征——光束穿过树冠、浮尘。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S138",
+      "name": "旋转微缩星球",
+      "category": "Three.js 沉浸场景",
+      "visual": "小星球上的房屋与树木",
+      "use": "品牌片头",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S138「旋转微缩星球」的画面特征——小星球上的房屋与树木。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S139",
+      "name": "四季列车",
+      "category": "Three.js 沉浸场景",
+      "visual": "列车穿行、窗外季节更替",
+      "use": "年度回顾",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S139「四季列车」的画面特征——列车穿行、窗外季节更替。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S140",
+      "name": "天灯升空",
+      "category": "Three.js 沉浸场景",
+      "visual": "暖色灯笼缓缓上升",
+      "use": "节日许愿",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S140「天灯升空」的画面特征——暖色灯笼缓缓上升。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S141",
+      "name": "极简沙丘",
+      "category": "Three.js 沉浸场景",
+      "visual": "柔和沙脊、长投影",
+      "use": "品牌意境",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S141「极简沙丘」的画面特征——柔和沙脊、长投影。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S142",
+      "name": "光之海洋",
+      "category": "Three.js 沉浸场景",
+      "visual": "鼠标拨动发光波浪",
+      "use": "互动展示",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S142「光之海洋」的画面特征——鼠标拨动发光波浪。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S143",
+      "name": "音乐粒子山脉",
+      "category": "Three.js 沉浸场景",
+      "visual": "粒子地形随音乐起伏",
+      "use": "音乐视觉",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S143「音乐粒子山脉」的画面特征——粒子地形随音乐起伏。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S144",
+      "name": "黏土定格小镇",
+      "category": "Blender 渲染",
+      "visual": "手捏质感、跳帧运动",
+      "use": "亲子故事",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S144「黏土定格小镇」的画面特征——手捏质感、跳帧运动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S145",
+      "name": "毛绒玩偶世界",
+      "category": "Blender 渲染",
+      "visual": "蓬松毛发、柔光",
+      "use": "萌系 IP",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S145「毛绒玩偶世界」的画面特征——蓬松毛发、柔光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S146",
+      "name": "果冻软体",
+      "category": "Blender 渲染",
+      "visual": "半透明弹跳、挤压回弹",
+      "use": "解压短视频",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S146「果冻软体」的画面特征——半透明弹跳、挤压回弹。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S147",
+      "name": "解压切割",
+      "category": "Blender 渲染",
+      "visual": "切割、挤压、整齐分离",
+      "use": "解压短视频",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S147「解压切割」的画面特征——切割、挤压、整齐分离。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S148",
+      "name": "弹珠轨道",
+      "category": "Blender 渲染",
+      "visual": "弹珠沿轨道循环滚动",
+      "use": "循环背景",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S148「弹珠轨道」的画面特征——弹珠沿轨道循环滚动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S149",
+      "name": "多米诺连锁",
+      "category": "Blender 渲染",
+      "visual": "依次倒下、拼出图案",
+      "use": "揭晓时刻",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S149「多米诺连锁」的画面特征——依次倒下、拼出图案。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S150",
+      "name": "移轴微缩城市",
+      "category": "Blender 渲染",
+      "visual": "浅景深、玩具般比例",
+      "use": "城市宣传",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S150「移轴微缩城市」的画面特征——浅景深、玩具般比例。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S151",
+      "name": "玻璃水晶焦散",
+      "category": "Blender 渲染",
+      "visual": "通透折射、光斑投影",
+      "use": "奢侈品",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S151「玻璃水晶焦散」的画面特征——通透折射、光斑投影。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S152",
+      "name": "液体倾倒融合",
+      "category": "Blender 渲染",
+      "visual": "液体流动、飞溅",
+      "use": "饮品广告",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S152「液体倾倒融合」的画面特征——液体流动、飞溅。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S153",
+      "name": "布料飘动",
+      "category": "Blender 渲染",
+      "visual": "丝绸随风翻卷",
+      "use": "时尚、艺术",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S153「布料飘动」的画面特征——丝绸随风翻卷。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S154",
+      "name": "烟雾体积光",
+      "category": "Blender 渲染",
+      "visual": "烟气弥漫、光束切割",
+      "use": "悬念开场",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S154「烟雾体积光」的画面特征——烟气弥漫、光束切割。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S155",
+      "name": "马卡龙几何装置",
+      "category": "Blender 渲染",
+      "visual": "糖果色几何体循环运动",
+      "use": "品牌背景",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S155「马卡龙几何装置」的画面特征——糖果色几何体循环运动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S156",
+      "name": "温馨等距房间",
+      "category": "Blender 渲染",
+      "visual": "小房间、台灯、生活细节",
+      "use": "学习陪伴",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S156「温馨等距房间」的画面特征——小房间、台灯、生活细节。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S157",
+      "name": "美食微距",
+      "category": "Blender 渲染",
+      "visual": "食材特写、浅景深",
+      "use": "餐饮宣传",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S157「美食微距」的画面特征——食材特写、浅景深。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S158",
+      "name": "写实产品广告",
+      "category": "Blender 渲染",
+      "visual": "真实材质、影棚布光",
+      "use": "产品发布",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S158「写实产品广告」的画面特征——真实材质、影棚布光。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S159",
+      "name": "古建筑复原",
+      "category": "Blender 渲染",
+      "visual": "镜头漫游复原建筑",
+      "use": "历史科普",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S159「古建筑复原」的画面特征——镜头漫游复原建筑。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S160",
+      "name": "机械爆炸拆解",
+      "category": "Blender 渲染",
+      "visual": "零件依次分离与归位",
+      "use": "结构讲解",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S160「机械爆炸拆解」的画面特征——零件依次分离与归位。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S161",
+      "name": "卡通三渲二",
+      "category": "Blender 渲染",
+      "visual": "3D 模型呈现手绘平涂",
+      "use": "剧情短片",
+      "originalTech": "Blender",
+      "tech": [
+        "Blender"
+      ],
+      "effects": [],
+      "prompt": "参考S161「卡通三渲二」的画面特征——3D 模型呈现手绘平涂。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S162",
+      "name": "低多边形开放世界",
+      "category": "游戏画风与类型",
+      "visual": "棱面地形、自由探索",
+      "use": "冒险游戏",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S162「低多边形开放世界」的画面特征——棱面地形、自由探索。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S163",
+      "name": "治愈农场",
+      "category": "游戏画风与类型",
+      "visual": "田地、动物、暖色调",
+      "use": "经营养成",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S163「治愈农场」的画面特征——田地、动物、暖色调。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S164",
+      "name": "便利店或咖啡馆",
+      "category": "游戏画风与类型",
+      "visual": "小店内景、顾客往来",
+      "use": "模拟经营",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S164「便利店或咖啡馆」的画面特征——小店内景、顾客往来。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S165",
+      "name": "钓鱼休闲",
+      "category": "游戏画风与类型",
+      "visual": "静水、浮标、慢节奏",
+      "use": "放松游戏",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S165「钓鱼休闲」的画面特征——静水、浮标、慢节奏。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S166",
+      "name": "花园种植",
+      "category": "游戏画风与类型",
+      "visual": "播种、浇水、植物长成",
+      "use": "养成游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S166「花园种植」的画面特征——播种、浇水、植物长成。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S167",
+      "name": "滑雪滑翔漫游",
+      "category": "游戏画风与类型",
+      "visual": "第三人称速度感、开阔地形",
+      "use": "运动游戏",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S167「滑雪滑翔漫游」的画面特征——第三人称速度感、开阔地形。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S168",
+      "name": "复古街机竞速",
+      "category": "游戏画风与类型",
+      "visual": "伪 3D 赛道、霓虹色",
+      "use": "竞速游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S168「复古街机竞速」的画面特征——伪 3D 赛道、霓虹色。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S169",
+      "name": "横版平台跳跃",
+      "category": "游戏画风与类型",
+      "visual": "卷轴场景、机关平台",
+      "use": "动作游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S169「横版平台跳跃」的画面特征——卷轴场景、机关平台。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S170",
+      "name": "像素地牢",
+      "category": "游戏画风与类型",
+      "visual": "俯视像素、房间探索",
+      "use": "冒险游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S170「像素地牢」的画面特征——俯视像素、房间探索。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S171",
+      "name": "暗黑奇幻动作",
+      "category": "游戏画风与类型",
+      "visual": "哥特场景、技能光效",
+      "use": "动作游戏",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S171「暗黑奇幻动作」的画面特征——哥特场景、技能光效。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S172",
+      "name": "赛博都市跑酷",
+      "category": "游戏画风与类型",
+      "visual": "霓虹楼顶、高速移动",
+      "use": "跑酷游戏",
+      "originalTech": "Three",
+      "tech": [
+        "Three.js"
+      ],
+      "effects": [],
+      "prompt": "参考S172「赛博都市跑酷」的画面特征——霓虹楼顶、高速移动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S173",
+      "name": "塔防",
+      "category": "游戏画风与类型",
+      "visual": "俯视路径、炮塔与敌潮",
+      "use": "策略游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S173「塔防」的画面特征——俯视路径、炮塔与敌潮。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S174",
+      "name": "类幸存者割草",
+      "category": "游戏画风与类型",
+      "visual": "海量敌人、自动攻击",
+      "use": "生存游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S174「类幸存者割草」的画面特征——海量敌人、自动攻击。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S175",
+      "name": "物理解谜",
+      "category": "游戏画风与类型",
+      "visual": "重力、碰撞、机关联动",
+      "use": "益智游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S175「物理解谜」的画面特征——重力、碰撞、机关联动。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S176",
+      "name": "节奏音游",
+      "category": "游戏画风与类型",
+      "visual": "音符下落、命中特效",
+      "use": "音乐游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S176「节奏音游」的画面特征——音符下落、命中特效。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S177",
+      "name": "卡牌对战",
+      "category": "游戏画风与类型",
+      "visual": "卡面翻转、出牌特效",
+      "use": "策略游戏",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S177「卡牌对战」的画面特征——卡面翻转、出牌特效。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S178",
+      "name": "视觉小说",
+      "category": "游戏画风与类型",
+      "visual": "立绘、对话框、分支选项",
+      "use": "剧情游戏",
+      "originalTech": "CSS",
+      "tech": [
+        "CSS"
+      ],
+      "effects": [],
+      "prompt": "参考S178「视觉小说」的画面特征——立绘、对话框、分支选项。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S179",
+      "name": "水墨武侠闯关",
+      "category": "游戏画风与类型",
+      "visual": "墨色山水、刀光留痕",
+      "use": "动作游戏",
+      "originalTech": "Canvas",
+      "tech": [
+        "Canvas 2D"
+      ],
+      "effects": [],
+      "prompt": "参考S179「水墨武侠闯关」的画面特征——墨色山水、刀光留痕。依据本段文案设计动作起因、阅读停顿与出场衔接，勿直接照搬题材。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S180",
+      "name": "动词剧场",
+      "category": "文字与版式",
+      "visual": "推拉拆合等动词占满米白画幅，让字义决定字形运动",
+      "use": "观点口播",
+      "tech": [
+        "GSAP",
+        "GSAP SplitText",
+        "CSS 可变字体"
+      ],
+      "effects": [
+        "E001"
+      ],
+      "prompt": "采用「动词剧场」。推拉拆合等动词占满米白画幅，让字义决定字形运动。两侧字向中心挤压关键词，再释放至标准字宽。字宽下限75%，阅读时复原。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S181",
+      "name": "活字印房",
+      "category": "文字与版式",
+      "visual": "墨黑字块共用铅字格，空格像抽屉一样交换位置",
+      "use": "片头",
+      "tech": [
+        "Anime.js v4",
+        "SplitType",
+        "Web Animations API (WAAPI)",
+        "CSS"
+      ],
+      "effects": [
+        "E002"
+      ],
+      "prompt": "采用「活字印房」。墨黑字块共用铅字格，空格像抽屉一样交换位置。旧字沿基线滑出，邻格新字垂直落锁。每格错开2帧，标点跟随前字。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S182",
+      "name": "双语对位谱",
+      "category": "文字与版式",
+      "visual": "中文粗体压底，英文细体沿同一轴做短句回声",
+      "use": "出海Vlog",
+      "tech": [
+        "GSAP",
+        "SVG.js",
+        "GSAP SplitText",
+        "CSS"
+      ],
+      "effects": [
+        "E003"
+      ],
+      "prompt": "采用「双语对位谱」。中文粗体压底，英文细体沿同一轴做短句回声。中文读完后下划线缩成英文首字母旁的短杠。延迟6帧，两行不抢读。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S183",
+      "name": "负形字窗",
+      "category": "文字与版式",
+      "visual": "极粗标题镂空，纪实镜头只在笔画里流动",
+      "use": "城市短片",
+      "tech": [
+        "Fabric.js",
+        "SVG clipPath"
+      ],
+      "effects": [
+        "E004"
+      ],
+      "prompt": "采用「负形字窗」。极粗标题镂空，纪实镜头只在笔画里流动。选最大闭合字腔推进，边界越过画框时接全景。先停读再放大，细字禁用。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S184",
+      "name": "窄栏校样",
+      "category": "文字与版式",
+      "visual": "红色校对符与灰黑双栏正文构成编辑现场",
+      "use": "政策修订",
+      "tech": [
+        "GSAP",
+        "AutoAnimate",
+        "SplitType",
+        "Web Animations API (WAAPI)"
+      ],
+      "effects": [
+        "E005"
+      ],
+      "prompt": "采用「窄栏校样」。红色校对符与灰黑双栏正文构成编辑现场。在两行间撑出空白，侧批沿引线滑入成为正文。先换行再移动，保留原文。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S185",
+      "name": "可变字体潮汐",
+      "category": "文字与版式",
+      "visual": "同一行标题靠粗细和宽窄交替分出主次",
+      "use": "音乐片头",
+      "tech": [
+        "CSS 可变字体",
+        "CSS"
+      ],
+      "effects": [
+        "E006"
+      ],
+      "prompt": "采用「可变字体潮汐」。同一行标题靠粗细和宽窄交替分出主次。重音落点向左右传递字重变化，只让一处达到峰值。检测字体轴，固定行盒。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S186",
+      "name": "接触印样台",
+      "category": "实拍与剪辑",
+      "visual": "同一动作的连续底片铺满暗桌，选中帧带白边",
+      "use": "幕后花絮",
+      "tech": [
+        "Remotion",
+        "FFmpeg.wasm",
+        "Diffusion Studio",
+        "WebCodecs API",
+        "PixiJS"
+      ],
+      "effects": [
+        "E007"
+      ],
+      "prompt": "采用「接触印样台」。同一动作的连续底片铺满暗桌，选中帧带白边。实拍停在动作顶点，抽出该帧露出前后两张。保持帧序，停0.45秒。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S187",
+      "name": "双城同刻",
+      "category": "实拍与剪辑",
+      "visual": "两侧实景由一根时间刻度连接，共享地平线",
+      "use": "跨国出差",
+      "tech": [
+        "FFmpeg.wasm",
+        "WebAV",
+        "WebCodecs API"
+      ],
+      "effects": [
+        "E008"
+      ],
+      "prompt": "采用「双城同刻」。两侧实景由一根时间刻度连接，共享地平线。左侧关车门切到右侧开门，切点对齐手腕方向。对齐动作峰值，保留环境声尾。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S188",
+      "name": "长镜批注",
+      "category": "实拍与剪辑",
+      "visual": "摄影机跟随人物，极细注释留在场景里的原物旁",
+      "use": "探店走访",
+      "tech": [
+        "Diffusion Studio",
+        "Konva.js",
+        "Vivus.js",
+        "SVG"
+      ],
+      "effects": [
+        "E009"
+      ],
+      "prompt": "采用「长镜批注」。摄影机跟随人物，极细注释留在场景里的原物旁。引线跟随预标坐标，被遮挡时缩为点。丢失目标就隐藏，避开人脸。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S189",
+      "name": "声先画后",
+      "category": "实拍与剪辑",
+      "visual": "黑场声源先建立空间，窄条影像随人声逐步开放",
+      "use": "人物纪录",
+      "tech": [
+        "Remotion",
+        "FFmpeg.wasm",
+        "WebAV"
+      ],
+      "effects": [
+        "E010"
+      ],
+      "prompt": "采用「声先画后」。黑场声源先建立空间，窄条影像随人声逐步开放。下一场环境音提前进入，画面在第一重音后切换。提前0.35秒，避免双人声。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S190",
+      "name": "分色暗房",
+      "category": "实拍与剪辑",
+      "visual": "单色底片与局部彩色显影形成时间对照",
+      "use": "老照片故事",
+      "tech": [
+        "Fabric.js",
+        "Canvas 2D"
+      ],
+      "effects": [
+        "E011"
+      ],
+      "prompt": "采用「分色暗房」。单色底片与局部彩色显影形成时间对照。用噪声阈值让彩色从证物边缘向外扩散。遮罩羽化，勿改变证物形状。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S191",
+      "name": "画幅日记",
+      "category": "实拍与剪辑",
+      "visual": "手机竖片居于宽画面，左右空区记录日期与地点",
+      "use": "旅行记录",
+      "tech": [
+        "Revideo",
+        "WebAV",
+        "Diffusion Studio"
+      ],
+      "effects": [
+        "E012"
+      ],
+      "prompt": "采用「画幅日记」。手机竖片居于宽画面，左右空区记录日期与地点。中央主体位置不变，两侧依次揭开同场全景。需匹配横版素材，禁止拉伸。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S192",
+      "name": "焦点工作台",
+      "category": "产品与界面",
+      "visual": "大面积中性底，只有操作区域保持原色和清晰度",
+      "use": "软件教程",
+      "tech": [
+        "React Spring",
+        "Konva.js",
+        "CSS @starting-style + transition-behavior:allow-discrete"
+      ],
+      "effects": [
+        "E013"
+      ],
+      "prompt": "采用「焦点工作台」。大面积中性底，只有操作区域保持原色和清晰度。指针停稳后复制局部放大，完成后原路收回。倍率1.6，避开下一步按钮。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S193",
+      "name": "对象接力",
+      "category": "产品与界面",
+      "visual": "同一份文档依次成为缩略图、编辑页和成果页",
+      "use": "AI产品演示",
+      "tech": [
+        "Motion",
+        "Barba.js",
+        "View Transitions API"
+      ],
+      "effects": [
+        "E014"
+      ],
+      "prompt": "采用「对象接力」。同一份文档依次成为缩略图、编辑页和成果页。记录前后边界，插值位置和圆角，内部文字独立重排。禁止缩扁字体。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S194",
+      "name": "弹性工具坞",
+      "category": "产品与界面",
+      "visual": "侧边工具沿一条弧线让位，选中项贴近内容区",
+      "use": "创意工具",
+      "tech": [
+        "Motion",
+        "React Spring"
+      ],
+      "effects": [
+        "E015"
+      ],
+      "prompt": "采用「弹性工具坞」。侧边工具沿一条弧线让位，选中项贴近内容区。以选中点为中心按距离衰减推开邻项。回弹一次，保留间隙。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S195",
+      "name": "桌面编舞",
+      "category": "产品与界面",
+      "visual": "多窗口像舞台布景交替前后，任务对象始终可见",
+      "use": "工作流展示",
+      "tech": [
+        "Motion",
+        "React Spring",
+        "CSS @starting-style + transition-behavior:allow-discrete",
+        "View Transitions API"
+      ],
+      "effects": [
+        "E016"
+      ],
+      "prompt": "采用「桌面编舞」。多窗口像舞台布景交替前后，任务对象始终可见。后窗先缩成页签，前窗沿空位展开。保持层序，前景最多三层。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S196",
+      "name": "搜索显微镜",
+      "category": "产品与界面",
+      "visual": "搜索词占据中心，候选结果沿词根逐层展开",
+      "use": "知识检索",
+      "tech": [
+        "AutoAnimate",
+        "Typed.js",
+        "CSS @starting-style + transition-behavior:allow-discrete"
+      ],
+      "effects": [
+        "E017"
+      ],
+      "prompt": "采用「搜索显微镜」。搜索词占据中心，候选结果沿词根逐层展开。筛掉不匹配行，剩余行沿纵轴补位，命中词保持亮色。次序稳定，空结果单独设计。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S197",
+      "name": "任务回执带",
+      "category": "产品与界面",
+      "visual": "横向细轨串联输入、处理、交付，每站只留一个凭证",
+      "use": "自动化展示",
+      "tech": [
+        "Revideo",
+        "AutoAnimate",
+        "Lottie (lottie-web)",
+        "dotLottie",
+        "Rive"
+      ],
+      "effects": [
+        "E018"
+      ],
+      "prompt": "采用「任务回执带」。横向细轨串联输入、处理、交付，每站只留一个凭证。上一步完成标记拉长成下一步进度线。完成信号来自事件或标注演示。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S198",
+      "name": "百点人口图",
+      "category": "数据与证据",
+      "visual": "一百枚等大圆点按十列排列，强调部分从群体中分离",
+      "use": "比例解释",
+      "tech": [
+        "Motion Canvas",
+        "PixiJS",
+        "Two.js",
+        "D3.js"
+      ],
+      "effects": [
+        "E019"
+      ],
+      "prompt": "采用「百点人口图」。一百枚等大圆点按十列排列，强调部分从群体中分离。保留每点身份，分类后沿短弧分到两侧。说明取整方式，保留总数。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S199",
+      "name": "坡度对照",
+      "category": "数据与证据",
+      "visual": "两个时间截面由细线连接，空白区仅标异常项",
+      "use": "年度对比",
+      "tech": [
+        "Anime.js v4",
+        "D3.js",
+        "ECharts",
+        "Chart.js"
+      ],
+      "effects": [
+        "E020"
+      ],
+      "prompt": "采用「坡度对照」。两个时间截面由细线连接，空白区仅标异常项。固定左端，右端移到新值，再显示差额。单位一致，处理同值重叠。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S200",
+      "name": "流量账本",
+      "category": "数据与证据",
+      "visual": "纸白画面上彩带宽度编码去向，末端列出金额",
+      "use": "成本拆分",
+      "tech": [
+        "SVG.js",
+        "D3.js",
+        "ECharts"
+      ],
+      "effects": [
+        "E021"
+      ],
+      "prompt": "采用「流量账本」。纸白画面上彩带宽度编码去向，末端列出金额。总带在节点处分叉，按占比分配子带宽度。核对合计，差异单列。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S201",
+      "name": "排名赛道",
+      "category": "数据与证据",
+      "visual": "名称与色条成组沿刻度跑动，基准线固定",
+      "use": "排行变化",
+      "tech": [
+        "NumberFlow",
+        "D3.js",
+        "ECharts",
+        "Chart.js"
+      ],
+      "effects": [
+        "E022"
+      ],
+      "prompt": "采用「排名赛道」。名称与色条成组沿刻度跑动，基准线固定。数值交叉时交换纵向位置，标签随条移动。同值规则固定，时间清晰。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S202",
+      "name": "不确定性图谱",
+      "category": "数据与证据",
+      "visual": "实线止于观测点，预测带向远处渐宽",
+      "use": "趋势说明",
+      "tech": [
+        "D3.js",
+        "ECharts",
+        "Chart.js"
+      ],
+      "effects": [
+        "E023"
+      ],
+      "prompt": "采用「不确定性图谱」。实线止于观测点，预测带向远处渐宽。先画历史，再以竖线分隔预测，展开上下界。仅使用已有区间数据。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S203",
+      "name": "证据放映机",
+      "category": "数据与证据",
+      "visual": "文件原页占主画面，边栏保留来源和页码",
+      "use": "条文解读",
+      "tech": [
+        "Revideo",
+        "Konva.js"
+      ],
+      "effects": [
+        "E024"
+      ],
+      "prompt": "采用「证据放映机」。文件原页占主画面，边栏保留来源和页码。在原文下划线后把原句复制到侧栏，原位保留定位框。字符逐字核对，禁改数字。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S204",
+      "name": "航路沙盘",
+      "category": "空间叙事",
+      "visual": "深海蓝地球配暖色航线，城市名始终朝向镜头",
+      "use": "海外业务",
+      "tech": [
+        "Vivus.js",
+        "CesiumJS",
+        "MapLibre GL JS"
+      ],
+      "effects": [
+        "E025"
+      ],
+      "prompt": "采用「航路沙盘」。深海蓝地球配暖色航线，城市名始终朝向镜头。先抬升见全程，再沿弧线下降到终点。标明示意路线，锁定地平线。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S205",
+      "name": "地貌切片",
+      "category": "空间叙事",
+      "visual": "等高线叠成薄片，侧面露出高度标尺",
+      "use": "地理科普",
+      "tech": [
+        "Three.js",
+        "CesiumJS"
+      ],
+      "effects": [
+        "E026"
+      ],
+      "prompt": "采用「地貌切片」。等高线叠成薄片，侧面露出高度标尺。同心轮廓按高程抬起，最后切成侧视。标注垂直夸张倍率。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S206",
+      "name": "街区年轮",
+      "category": "空间叙事",
+      "visual": "正交街区按建成年份由浅变深，镜头不旋转",
+      "use": "城市变迁",
+      "tech": [
+        "Babylon.js",
+        "PlayCanvas",
+        "CesiumJS",
+        "MapLibre GL JS"
+      ],
+      "effects": [
+        "E027"
+      ],
+      "prompt": "采用「街区年轮」。正交街区按建成年份由浅变深，镜头不旋转。时间指针到达时挤出对应建筑轮廓。缺失年份留灰。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S207",
+      "name": "纵深展廊",
+      "category": "空间叙事",
+      "visual": "长轴上每扇框陈列一项成果，穿框后改换章节",
+      "use": "作品集",
+      "tech": [
+        "Theatre.js",
+        "Three.js",
+        "React Three Fiber",
+        "Drei",
+        "PlayCanvas"
+      ],
+      "effects": [
+        "E028"
+      ],
+      "prompt": "采用「纵深展廊」。长轴上每扇框陈列一项成果，穿框后改换章节。前框四边与下一场画框重合时切换。素材提前加载，保持消失点。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S208",
+      "name": "轴测剖屋",
+      "category": "空间叙事",
+      "visual": "墙体沿轴测方向打开，每个房间承担一个流程节点",
+      "use": "流程科普",
+      "tech": [
+        "Theatre.js",
+        "Zdog",
+        "React Three Fiber",
+        "Babylon.js",
+        "Spline (@splinetool/runtime)",
+        "Blender"
+      ],
+      "effects": [
+        "E029"
+      ],
+      "prompt": "采用「轴测剖屋」。墙体沿轴测方向打开，每个房间承担一个流程节点。屋顶先沿法线升起，侧墙再滑走露出内部。固定正交投影。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S209",
+      "name": "尺度旅行",
+      "category": "空间叙事",
+      "visual": "一枚实物从桌面过渡到材料微观结构，角落有比例尺",
+      "use": "科学教育",
+      "tech": [
+        "Drei"
+      ],
+      "effects": [
+        "E030"
+      ],
+      "prompt": "采用「尺度旅行」。一枚实物从桌面过渡到材料微观结构，角落有比例尺。用圆口对齐下层圆形结构，越过边界时更新比例尺。示意图注明非等比例。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S210",
+      "name": "棱镜排版",
+      "category": "材质与光学",
+      "visual": "竖向玻璃条只折射背景，标题像印在最前层上",
+      "use": "新品片头",
+      "tech": [
+        "@react-three/postprocessing",
+        "OGL",
+        "Curtains.js"
+      ],
+      "effects": [
+        "E031"
+      ],
+      "prompt": "采用「棱镜排版」。竖向玻璃条只折射背景，标题像印在最前层上。分条偏移纹理坐标，光带经过后归零。位移不超过画宽3%。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S211",
+      "name": "液态印相",
+      "category": "材质与光学",
+      "visual": "两张照片共享一层水膜，边界带有细碎折光",
+      "use": "摄影集",
+      "tech": [
+        "OGL",
+        "regl",
+        "Curtains.js"
+      ],
+      "effects": [
+        "E032"
+      ],
+      "prompt": "采用「液态印相」。两张照片共享一层水膜，边界带有细碎折光。噪声前沿推进同时反向扭曲两张图，结束归位。两端完全清晰。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S212",
+      "name": "热成像诗",
+      "category": "材质与光学",
+      "visual": "黑底上暖色轮廓按声音强弱扩张",
+      "use": "音乐视觉",
+      "tech": [
+        "p5.js",
+        "regl",
+        "Web Audio API"
+      ],
+      "effects": [
+        "E033"
+      ],
+      "prompt": "采用「热成像诗」。黑底上暖色轮廓按声音强弱扩张。低频控制等值线范围，高频只影响细边。使用预采样包络，标注艺术效果。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S213",
+      "name": "偏振薄膜",
+      "category": "材质与光学",
+      "visual": "暗色物体沿掠射角出现局部虹彩，留出无光文字区",
+      "use": "材料广告",
+      "tech": [
+        "Theatre.js",
+        "Three.js",
+        "Drei",
+        "@react-three/postprocessing",
+        "OGL",
+        "Blender"
+      ],
+      "effects": [
+        "E034"
+      ],
+      "prompt": "采用「偏振薄膜」。暗色物体沿掠射角出现局部虹彩，留出无光文字区。转动物体时按视线与法线夹角移动色带。限制高光面积。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S214",
+      "name": "长曝书法",
+      "category": "材质与光学",
+      "visual": "黑场中的动作轨迹由亮到暗，笔锋保留实拍颜色",
+      "use": "舞蹈片头",
+      "tech": [
+        "WebCodecs API",
+        "regl",
+        "Canvas 2D"
+      ],
+      "effects": [
+        "E035"
+      ],
+      "prompt": "采用「长曝书法」。黑场中的动作轨迹由亮到暗，笔锋保留实拍颜色。取连续多帧的窄列拼成一幅随时间滚动的画面。窗长12帧，人物另保清晰层。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S215",
+      "name": "磨砂窥窗",
+      "category": "材质与光学",
+      "visual": "柔雾遮住全幅，少量透明圆窗逐个揭示细节",
+      "use": "悬念开场",
+      "tech": [
+        "PixiJS",
+        "Fabric.js",
+        "@react-three/postprocessing",
+        "Curtains.js",
+        "SVG clipPath"
+      ],
+      "effects": [
+        "E036"
+      ],
+      "prompt": "采用「磨砂窥窗」。柔雾遮住全幅，少量透明圆窗逐个揭示细节。圆窗跟随主体后扩大到画面对角线。先备清晰与模糊双层。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S216",
+      "name": "曲线制图台",
+      "category": "生成绘图",
+      "visual": "冷白纸面上保留控制柄和少量基准线",
+      "use": "设计教学",
+      "tech": [
+        "Motion Canvas",
+        "Rough.js",
+        "Paper.js",
+        "Two.js",
+        "GSAP MorphSVG",
+        "SVG"
+      ],
+      "effects": [
+        "E037"
+      ],
+      "prompt": "采用「曲线制图台」。冷白纸面上保留控制柄和少量基准线。控制点先移动，曲线随动，最后收起辅助柄。保持相邻段切线连续。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S217",
+      "name": "孔版套色",
+      "category": "生成绘图",
+      "visual": "两层半透明专色纸保留少量套印误差",
+      "use": "文化海报",
+      "tech": [
+        "Anime.js v4"
+      ],
+      "effects": [
+        "E038"
+      ],
+      "prompt": "采用「孔版套色」。两层半透明专色纸保留少量套印误差。两版从相反方向合拢，交叠生成第三色。末帧错位1至2像素。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S218",
+      "name": "铅笔工程簿",
+      "category": "生成绘图",
+      "visual": "靛蓝手绘轮廓配稀疏斜线，标注保持印刷体",
+      "use": "原理解释",
+      "tech": [
+        "Rough.js",
+        "Paper.js",
+        "Vivus.js",
+        "SVG clipPath"
+      ],
+      "effects": [
+        "E039"
+      ],
+      "prompt": "采用「铅笔工程簿」。靛蓝手绘轮廓配稀疏斜线，标注保持印刷体。外轮廓闭合后在轮廓内依次裁出平行短线。固定随机种子。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S219",
+      "name": "圆头玩具厂",
+      "category": "生成绘图",
+      "visual": "圆端几何杆件与扁平圆盘组成可旋转小装置",
+      "use": "儿童教育",
+      "tech": [
+        "Zdog",
+        "Spline (@splinetool/runtime)",
+        "CSS 3D transforms"
+      ],
+      "effects": [
+        "E040"
+      ],
+      "prompt": "采用「圆头玩具厂」。圆端几何杆件与扁平圆盘组成可旋转小装置。围绕偏置轴翻转部件，背面显露另一种图形。保持遮挡顺序。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S220",
+      "name": "机织纹样",
+      "category": "生成绘图",
+      "visual": "经纬线交叠成图案，边缘留有未织完的线头",
+      "use": "工艺展示",
+      "tech": [
+        "p5.js",
+        "Two.js"
+      ],
+      "effects": [
+        "E041"
+      ],
+      "prompt": "采用「机织纹样」。经纬线交叠成图案，边缘留有未织完的线头。每行移动梭子，按奇偶交替遮挡经线。锁定格距，避免摩尔纹。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S221",
+      "name": "负空间标志",
+      "category": "生成绘图",
+      "visual": "两块实色轮廓相交，留白逐渐形成品牌符号",
+      "use": "标识演绎",
+      "tech": [
+        "Paper.js",
+        "SVG.js",
+        "GSAP MorphSVG"
+      ],
+      "effects": [
+        "E042"
+      ],
+      "prompt": "采用「负空间标志」。两块实色轮廓相交，留白逐渐形成品牌符号。移动剪切路径从实心图形挖出轮廓，最终定格。检查孔洞方向。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S222",
+      "name": "铅字重力场",
+      "category": "物理与角色",
+      "visual": "带重量的字块落在基线上，正文始终平稳",
+      "use": "观点片头",
+      "tech": [
+        "Matter.js",
+        "Rapier",
+        "Planck.js",
+        "Cannon-es"
+      ],
+      "effects": [
+        "E043"
+      ],
+      "prompt": "采用「铅字重力场」。带重量的字块落在基线上，正文始终平稳。分批释放字块，碰撞减速后吸附到可读网格。固定步长，防止叠字。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S223",
+      "name": "悬挂牌戏",
+      "category": "物理与角色",
+      "visual": "纸牌挂在细绳上，以摆角交替露出内容",
+      "use": "问答揭晓",
+      "tech": [
+        "Matter.js",
+        "Rapier",
+        "Planck.js",
+        "Cannon-es",
+        "Ammo.js",
+        "Spine"
+      ],
+      "effects": [
+        "E044"
+      ],
+      "prompt": "采用「悬挂牌戏」。纸牌挂在细绳上，以摆角交替露出内容。第一张受冲量，碰到下一张后逐个传递。限制摆角，读字时停稳。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S224",
+      "name": "滚珠分拣厂",
+      "category": "物理与角色",
+      "visual": "彩球穿过透明漏斗进入不同标签槽",
+      "use": "分类讲解",
+      "tech": [
+        "React Three Fiber",
+        "Babylon.js",
+        "PlayCanvas",
+        "Matter.js",
+        "Rapier",
+        "Cannon-es",
+        "Ammo.js",
+        "Blender"
+      ],
+      "effects": [
+        "E045"
+      ],
+      "prompt": "采用「滚珠分拣厂」。彩球穿过透明漏斗进入不同标签槽。球接近开关时转动挡板，将其导向目标槽。检查每颗落点。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S225",
+      "name": "桌面机械偶",
+      "category": "物理与角色",
+      "visual": "硬纸关节人物用手臂指向旁边的插画",
+      "use": "课程讲解",
+      "tech": [
+        "Rough.js",
+        "Zdog",
+        "Planck.js",
+        "Ammo.js",
+        "Spine",
+        "DragonBones",
+        "Live2D"
+      ],
+      "effects": [
+        "E046"
+      ],
+      "prompt": "采用「桌面机械偶」。硬纸关节人物用手臂指向旁边的插画。先转头再抬臂，指尖停在标注外侧。关节限位，检查穿插。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S226",
+      "name": "表情播报间",
+      "category": "物理与角色",
+      "visual": "半身立绘居角落，视线带观众看数据",
+      "use": "虚拟讲师",
+      "tech": [
+        "Rive",
+        "Spine",
+        "DragonBones",
+        "Live2D"
+      ],
+      "effects": [
+        "E047"
+      ],
+      "prompt": "采用「表情播报间」。半身立绘居角落，视线带观众看数据。眼球先移，头部跟随，随后出现目标图表。提前4帧，需已绑定模型。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S227",
+      "name": "会呼吸的图标",
+      "category": "物理与角色",
+      "visual": "单色图标以轮廓变化表达等待、成功和重试",
+      "use": "产品反馈",
+      "tech": [
+        "Spline (@splinetool/runtime)",
+        "Lottie (lottie-web)",
+        "dotLottie",
+        "Rive",
+        "GSAP MorphSVG"
+      ],
+      "effects": [
+        "E048"
+      ],
+      "prompt": "采用「会呼吸的图标」。单色图标以轮廓变化表达等待、成功和重试。同一起始循环按事件切入成功或异常，再回静止。固定事件时间，准备两条路径。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S228",
+      "name": "固定舞台长文案",
+      "category": "滚动与连续叙事",
+      "visual": "左侧主物件保持在场，右侧章节沿纵向接力",
+      "use": "产品长页视频",
+      "tech": [
+        "Barba.js",
+        "Lenis",
+        "GSAP ScrollTrigger",
+        "Locomotive Scroll",
+        "CSS Scroll-Driven Animations"
+      ],
+      "effects": [
+        "E049"
+      ],
+      "prompt": "采用「固定舞台长文案」。左侧主物件保持在场，右侧章节沿纵向接力。文案过中心线才触发物件换态，末章一起离场。以时间模拟滚动，预留读秒。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S229",
+      "name": "景片剧场",
+      "category": "滚动与连续叙事",
+      "visual": "前景窗棂、中景人物与远景城市分层横移",
+      "use": "城市故事",
+      "tech": [
+        "Lenis",
+        "Locomotive Scroll",
+        "CSS Scroll-Driven Animations"
+      ],
+      "effects": [
+        "E050"
+      ],
+      "prompt": "采用「景片剧场」。前景窗棂、中景人物与远景城市分层横移。同一进度驱动近中远三层位移，末段同步减速。位移比1比0.5比0.15，补足边缘。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S230",
+      "name": "横向时间长桌",
+      "category": "滚动与连续叙事",
+      "visual": "事件沿一张展开的桌面铺陈，镜头逐站停靠",
+      "use": "历史回顾",
+      "tech": [
+        "Lenis",
+        "GSAP ScrollTrigger",
+        "CSS Scroll-Driven Animations"
+      ],
+      "effects": [
+        "E051"
+      ],
+      "prompt": "采用「横向时间长桌」。事件沿一张展开的桌面铺陈，镜头逐站停靠。纵向进入时间轴后将剩余进度映射为横移。每站停留按字数分配。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S231",
+      "name": "章节门户",
+      "category": "滚动与连续叙事",
+      "visual": "每章的末尾小图标成为下一章的大背景",
+      "use": "系列教程",
+      "tech": [
+        "GSAP",
+        "Barba.js",
+        "dotLottie",
+        "View Transitions API"
+      ],
+      "effects": [
+        "E052"
+      ],
+      "prompt": "采用「章节门户」。每章的末尾小图标成为下一章的大背景。图标从行尾脱离，扩大遮住画面后显出下一章。只使用轮廓简洁的符号。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S232",
+      "name": "折页说明书",
+      "category": "滚动与连续叙事",
+      "visual": "一张连续纸折成多个章节，折缝作为阅读方向提示",
+      "use": "使用指南",
+      "tech": [
+        "Web Animations API (WAAPI)",
+        "CSS 3D transforms"
+      ],
+      "effects": [
+        "E053"
+      ],
+      "prompt": "采用「折页说明书」。一张连续纸折成多个章节，折缝作为阅读方向提示。相邻两页围绕同一折线反向旋转，背面切换内容。过90度隐藏背字。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S233",
+      "name": "纵向深井",
+      "category": "滚动与连续叙事",
+      "visual": "狭长画幅从地表经管线下潜至地下设施",
+      "use": "供应链追踪",
+      "tech": [
+        "GSAP ScrollTrigger",
+        "Locomotive Scroll",
+        "NumberFlow"
+      ],
+      "effects": [
+        "E054"
+      ],
+      "prompt": "采用「纵向深井」。狭长画幅从地表经管线下潜至地下设施。固定中心读数，深度刻度反向上滑，关键层减速。标明流程示意或真实深度。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S234",
+      "name": "语气字幕谱",
+      "category": "声音与文本",
+      "visual": "按语义短句排成阶梯，停顿形成可见空拍",
+      "use": "口播包装",
+      "tech": [
+        "Remotion",
+        "GSAP SplitText",
+        "SplitType"
+      ],
+      "effects": [
+        "E055"
+      ],
+      "prompt": "采用「语气字幕谱」。按语义短句排成阶梯，停顿形成可见空拍。在词音开始时铺出短色块，音节结束后退成细线。按词级时间码，避免逐字蹦跳。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S235",
+      "name": "数值仪表纸",
+      "category": "声音与文本",
+      "visual": "等宽数字与单位印在同一刻度纸上，变化位单独滚动",
+      "use": "业绩复盘",
+      "tech": [
+        "Remotion",
+        "NumberFlow"
+      ],
+      "effects": [
+        "E056"
+      ],
+      "prompt": "采用「数值仪表纸」。等宽数字与单位印在同一刻度纸上，变化位单独滚动。低位越界带动高位，符号和小数点保持固定。末帧核对负数与千分位。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S236",
+      "name": "改稿现场",
+      "category": "声音与文本",
+      "visual": "光标保留犹豫和回删，最终句独占一行",
+      "use": "写作分享",
+      "tech": [
+        "Typed.js"
+      ],
+      "effects": [
+        "E057"
+      ],
+      "prompt": "采用「改稿现场」。光标保留犹豫和回删，最终句独占一行。只删除待改短语，短暂停顿后补入新词。按字素切分，别拆表情。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S237",
+      "name": "环形声纹盘",
+      "category": "声音与文本",
+      "visual": "声音沿圆盘刻出一圈圈短线，中央放章节号",
+      "use": "播客切片",
+      "tech": [
+        "p5.js",
+        "Web Audio API",
+        "Canvas 2D"
+      ],
+      "effects": [
+        "E058"
+      ],
+      "prompt": "采用「环形声纹盘」。声音沿圆盘刻出一圈圈短线，中央放章节号。将频带映射到半径，低频在内高频在外。预计算音频，限制峰值。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S238",
+      "name": "节拍印章",
+      "category": "声音与文本",
+      "visual": "每个小节留下一个印记，最后拼成完整图案",
+      "use": "音乐节预告",
+      "tech": [
+        "PixiJS",
+        "Lottie (lottie-web)",
+        "Web Audio API"
+      ],
+      "effects": [
+        "E059"
+      ],
+      "prompt": "采用「节拍印章」。每个小节留下一个印记，最后拼成完整图案。强拍压下主形，弱拍补边，末拍退镜看全图。使用节拍表，避免全屏闪烁。",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "S239",
+      "name": "图解代码剧场",
+      "category": "声音与文本",
+      "visual": "源码与执行结果左右呼应，当前语句连接到输出",
+      "use": "编程教学",
+      "tech": [
+        "Motion Canvas",
+        "Typed.js",
+        "SVG"
+      ],
+      "effects": [
+        "E060"
+      ],
+      "prompt": "采用「图解代码剧场」。源码与执行结果左右呼应，当前语句连接到输出。高亮从代码行移向对应图元，值改变后返回下一行。使用真实执行记录或标为示例。",
+      "status": "reference_only",
+      "revision": 1
+    }
+  ],
+  "effects": [
+    {
+      "id": "E001",
+      "name": "字义挤压",
+      "action": "两侧字向中心挤压关键词，再释放至标准字宽",
+      "constraint": "字宽下限75%，阅读时复原",
+      "tech": [
+        "GSAP",
+        "GSAP SplitText",
+        "CSS 可变字体"
+      ],
+      "exampleStyle": "S180",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E002",
+      "name": "字模换轨",
+      "action": "旧字沿基线滑出，邻格新字垂直落锁",
+      "constraint": "每格错开2帧，标点跟随前字",
+      "tech": [
+        "Anime.js v4",
+        "SplitType",
+        "Web Animations API (WAAPI)",
+        "CSS"
+      ],
+      "exampleStyle": "S181",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E003",
+      "name": "译文接棒",
+      "action": "中文读完后下划线缩成英文首字母旁的短杠",
+      "constraint": "延迟6帧，两行不抢读",
+      "tech": [
+        "GSAP",
+        "SVG.js",
+        "GSAP SplitText",
+        "CSS"
+      ],
+      "exampleStyle": "S182",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E004",
+      "name": "字腔穿越",
+      "action": "选最大闭合字腔推进，边界越过画框时接全景",
+      "constraint": "先停读再放大，细字禁用",
+      "tech": [
+        "Fabric.js",
+        "SVG clipPath"
+      ],
+      "exampleStyle": "S183",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E005",
+      "name": "行间插句",
+      "action": "在两行间撑出空白，侧批沿引线滑入成为正文",
+      "constraint": "先换行再移动，保留原文",
+      "tech": [
+        "GSAP",
+        "AutoAnimate",
+        "SplitType",
+        "Web Animations API (WAAPI)"
+      ],
+      "exampleStyle": "S184",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E006",
+      "name": "字重波峰",
+      "action": "重音落点向左右传递字重变化，只让一处达到峰值",
+      "constraint": "检测字体轴，固定行盒",
+      "tech": [
+        "CSS 可变字体",
+        "CSS"
+      ],
+      "exampleStyle": "S185",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E007",
+      "name": "定帧抽片",
+      "action": "实拍停在动作顶点，抽出该帧露出前后两张",
+      "constraint": "保持帧序，停0.45秒",
+      "tech": [
+        "Remotion",
+        "FFmpeg.wasm",
+        "Diffusion Studio",
+        "WebCodecs API",
+        "PixiJS"
+      ],
+      "exampleStyle": "S186",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E008",
+      "name": "动作接剪",
+      "action": "左侧关车门切到右侧开门，切点对齐手腕方向",
+      "constraint": "对齐动作峰值，保留环境声尾",
+      "tech": [
+        "FFmpeg.wasm",
+        "WebAV",
+        "WebCodecs API"
+      ],
+      "exampleStyle": "S187",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E009",
+      "name": "锚点跟标",
+      "action": "引线跟随预标坐标，被遮挡时缩为点",
+      "constraint": "丢失目标就隐藏，避开人脸",
+      "tech": [
+        "Diffusion Studio",
+        "Konva.js",
+        "Vivus.js",
+        "SVG"
+      ],
+      "exampleStyle": "S188",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E010",
+      "name": "J形声桥",
+      "action": "下一场环境音提前进入，画面在第一重音后切换",
+      "constraint": "提前0.35秒，避免双人声",
+      "tech": [
+        "Remotion",
+        "FFmpeg.wasm",
+        "WebAV"
+      ],
+      "exampleStyle": "S189",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E011",
+      "name": "局部显影",
+      "action": "用噪声阈值让彩色从证物边缘向外扩散",
+      "constraint": "遮罩羽化，勿改变证物形状",
+      "tech": [
+        "Fabric.js",
+        "Canvas 2D"
+      ],
+      "exampleStyle": "S190",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E012",
+      "name": "竖幅展宽",
+      "action": "中央主体位置不变，两侧依次揭开同场全景",
+      "constraint": "需匹配横版素材，禁止拉伸",
+      "tech": [
+        "Revideo",
+        "WebAV",
+        "Diffusion Studio"
+      ],
+      "exampleStyle": "S191",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E013",
+      "name": "局部放大镜",
+      "action": "指针停稳后复制局部放大，完成后原路收回",
+      "constraint": "倍率1.6，避开下一步按钮",
+      "tech": [
+        "React Spring",
+        "Konva.js",
+        "CSS @starting-style + transition-behavior:allow-discrete"
+      ],
+      "exampleStyle": "S192",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E014",
+      "name": "共享边界变形",
+      "action": "记录前后边界，插值位置和圆角，内部文字独立重排",
+      "constraint": "禁止缩扁字体",
+      "tech": [
+        "Motion",
+        "Barba.js",
+        "View Transitions API"
+      ],
+      "exampleStyle": "S193",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E015",
+      "name": "邻项让位",
+      "action": "以选中点为中心按距离衰减推开邻项",
+      "constraint": "回弹一次，保留间隙",
+      "tech": [
+        "Motion",
+        "React Spring"
+      ],
+      "exampleStyle": "S194",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E016",
+      "name": "窗口归栈",
+      "action": "后窗先缩成页签，前窗沿空位展开",
+      "constraint": "保持层序，前景最多三层",
+      "tech": [
+        "Motion",
+        "React Spring",
+        "CSS @starting-style + transition-behavior:allow-discrete",
+        "View Transitions API"
+      ],
+      "exampleStyle": "S195",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E017",
+      "name": "匹配词留位",
+      "action": "筛掉不匹配行，剩余行沿纵轴补位，命中词保持亮色",
+      "constraint": "次序稳定，空结果单独设计",
+      "tech": [
+        "AutoAnimate",
+        "Typed.js",
+        "CSS @starting-style + transition-behavior:allow-discrete"
+      ],
+      "exampleStyle": "S196",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E018",
+      "name": "状态交棒",
+      "action": "上一步完成标记拉长成下一步进度线",
+      "constraint": "完成信号来自事件或标注演示",
+      "tech": [
+        "Revideo",
+        "AutoAnimate",
+        "Lottie (lottie-web)",
+        "dotLottie",
+        "Rive"
+      ],
+      "exampleStyle": "S197",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E019",
+      "name": "点阵分群",
+      "action": "保留每点身份，分类后沿短弧分到两侧",
+      "constraint": "说明取整方式，保留总数",
+      "tech": [
+        "Motion Canvas",
+        "PixiJS",
+        "Two.js",
+        "D3.js"
+      ],
+      "exampleStyle": "S198",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E020",
+      "name": "端点牵引",
+      "action": "固定左端，右端移到新值，再显示差额",
+      "constraint": "单位一致，处理同值重叠",
+      "tech": [
+        "Anime.js v4",
+        "D3.js",
+        "ECharts",
+        "Chart.js"
+      ],
+      "exampleStyle": "S199",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E021",
+      "name": "守恒分流",
+      "action": "总带在节点处分叉，按占比分配子带宽度",
+      "constraint": "核对合计，差异单列",
+      "tech": [
+        "SVG.js",
+        "D3.js",
+        "ECharts"
+      ],
+      "exampleStyle": "S200",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E022",
+      "name": "越位换道",
+      "action": "数值交叉时交换纵向位置，标签随条移动",
+      "constraint": "同值规则固定，时间清晰",
+      "tech": [
+        "NumberFlow",
+        "D3.js",
+        "ECharts",
+        "Chart.js"
+      ],
+      "exampleStyle": "S201",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E023",
+      "name": "区间揭示",
+      "action": "先画历史，再以竖线分隔预测，展开上下界",
+      "constraint": "仅使用已有区间数据",
+      "tech": [
+        "D3.js",
+        "ECharts",
+        "Chart.js"
+      ],
+      "exampleStyle": "S202",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E024",
+      "name": "原句牵出",
+      "action": "在原文下划线后把原句复制到侧栏，原位保留定位框",
+      "constraint": "字符逐字核对，禁改数字",
+      "tech": [
+        "Revideo",
+        "Konva.js"
+      ],
+      "exampleStyle": "S203",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E025",
+      "name": "弧线跟飞",
+      "action": "先抬升见全程，再沿弧线下降到终点",
+      "constraint": "标明示意路线，锁定地平线",
+      "tech": [
+        "Vivus.js",
+        "CesiumJS",
+        "MapLibre GL JS"
+      ],
+      "exampleStyle": "S204",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E026",
+      "name": "等高逐层抬升",
+      "action": "同心轮廓按高程抬起，最后切成侧视",
+      "constraint": "标注垂直夸张倍率",
+      "tech": [
+        "Three.js",
+        "CesiumJS"
+      ],
+      "exampleStyle": "S205",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E027",
+      "name": "年份扫建",
+      "action": "时间指针到达时挤出对应建筑轮廓",
+      "constraint": "缺失年份留灰",
+      "tech": [
+        "Babylon.js",
+        "PlayCanvas",
+        "CesiumJS",
+        "MapLibre GL JS"
+      ],
+      "exampleStyle": "S206",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E028",
+      "name": "门框接景",
+      "action": "前框四边与下一场画框重合时切换",
+      "constraint": "素材提前加载，保持消失点",
+      "tech": [
+        "Theatre.js",
+        "Three.js",
+        "React Three Fiber",
+        "Drei",
+        "PlayCanvas"
+      ],
+      "exampleStyle": "S207",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E029",
+      "name": "剖面揭盖",
+      "action": "屋顶先沿法线升起，侧墙再滑走露出内部",
+      "constraint": "固定正交投影",
+      "tech": [
+        "Theatre.js",
+        "Zdog",
+        "React Three Fiber",
+        "Babylon.js",
+        "Spline (@splinetool/runtime)",
+        "Blender"
+      ],
+      "exampleStyle": "S208",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E030",
+      "name": "同形跨尺度",
+      "action": "用圆口对齐下层圆形结构，越过边界时更新比例尺",
+      "constraint": "示意图注明非等比例",
+      "tech": [
+        "Drei"
+      ],
+      "exampleStyle": "S209",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E031",
+      "name": "柱镜扫移",
+      "action": "分条偏移纹理坐标，光带经过后归零",
+      "constraint": "位移不超过画宽3%",
+      "tech": [
+        "@react-three/postprocessing",
+        "OGL",
+        "Curtains.js"
+      ],
+      "exampleStyle": "S210",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E032",
+      "name": "水膜换片",
+      "action": "噪声前沿推进同时反向扭曲两张图，结束归位",
+      "constraint": "两端完全清晰",
+      "tech": [
+        "OGL",
+        "regl",
+        "Curtains.js"
+      ],
+      "exampleStyle": "S211",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E033",
+      "name": "频段染色",
+      "action": "低频控制等值线范围，高频只影响细边",
+      "constraint": "使用预采样包络，标注艺术效果",
+      "tech": [
+        "p5.js",
+        "regl",
+        "Web Audio API"
+      ],
+      "exampleStyle": "S212",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E034",
+      "name": "掠角变色",
+      "action": "转动物体时按视线与法线夹角移动色带",
+      "constraint": "限制高光面积",
+      "tech": [
+        "Theatre.js",
+        "Three.js",
+        "Drei",
+        "@react-three/postprocessing",
+        "OGL",
+        "Blender"
+      ],
+      "exampleStyle": "S213",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E035",
+      "name": "时间切片",
+      "action": "取连续多帧的窄列拼成一幅随时间滚动的画面",
+      "constraint": "窗长12帧，人物另保清晰层",
+      "tech": [
+        "WebCodecs API",
+        "regl",
+        "Canvas 2D"
+      ],
+      "exampleStyle": "S214",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E036",
+      "name": "清晰孔径",
+      "action": "圆窗跟随主体后扩大到画面对角线",
+      "constraint": "先备清晰与模糊双层",
+      "tech": [
+        "PixiJS",
+        "Fabric.js",
+        "@react-three/postprocessing",
+        "Curtains.js",
+        "SVG clipPath"
+      ],
+      "exampleStyle": "S215",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E037",
+      "name": "贝塞尔接力",
+      "action": "控制点先移动，曲线随动，最后收起辅助柄",
+      "constraint": "保持相邻段切线连续",
+      "tech": [
+        "Motion Canvas",
+        "Rough.js",
+        "Paper.js",
+        "Two.js",
+        "GSAP MorphSVG",
+        "SVG"
+      ],
+      "exampleStyle": "S216",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E038",
+      "name": "双版对准",
+      "action": "两版从相反方向合拢，交叠生成第三色",
+      "constraint": "末帧错位1至2像素",
+      "tech": [
+        "Anime.js v4"
+      ],
+      "exampleStyle": "S217",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E039",
+      "name": "排线填面",
+      "action": "外轮廓闭合后在轮廓内依次裁出平行短线",
+      "constraint": "固定随机种子",
+      "tech": [
+        "Rough.js",
+        "Paper.js",
+        "Vivus.js",
+        "SVG clipPath"
+      ],
+      "exampleStyle": "S218",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E040",
+      "name": "轴心翻面",
+      "action": "围绕偏置轴翻转部件，背面显露另一种图形",
+      "constraint": "保持遮挡顺序",
+      "tech": [
+        "Zdog",
+        "Spline (@splinetool/runtime)",
+        "CSS 3D transforms"
+      ],
+      "exampleStyle": "S219",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E041",
+      "name": "经纬交替",
+      "action": "每行移动梭子，按奇偶交替遮挡经线",
+      "constraint": "锁定格距，避免摩尔纹",
+      "tech": [
+        "p5.js",
+        "Two.js"
+      ],
+      "exampleStyle": "S220",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E042",
+      "name": "布尔开孔",
+      "action": "移动剪切路径从实心图形挖出轮廓，最终定格",
+      "constraint": "检查孔洞方向",
+      "tech": [
+        "Paper.js",
+        "SVG.js",
+        "GSAP MorphSVG"
+      ],
+      "exampleStyle": "S221",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E043",
+      "name": "刚体落字",
+      "action": "分批释放字块，碰撞减速后吸附到可读网格",
+      "constraint": "固定步长，防止叠字",
+      "tech": [
+        "Matter.js",
+        "Rapier",
+        "Planck.js",
+        "Cannon-es"
+      ],
+      "exampleStyle": "S222",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E044",
+      "name": "摆锤传力",
+      "action": "第一张受冲量，碰到下一张后逐个传递",
+      "constraint": "限制摆角，读字时停稳",
+      "tech": [
+        "Matter.js",
+        "Rapier",
+        "Planck.js",
+        "Cannon-es",
+        "Ammo.js",
+        "Spine"
+      ],
+      "exampleStyle": "S223",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E045",
+      "name": "分岔导流",
+      "action": "球接近开关时转动挡板，将其导向目标槽",
+      "constraint": "检查每颗落点",
+      "tech": [
+        "React Three Fiber",
+        "Babylon.js",
+        "PlayCanvas",
+        "Matter.js",
+        "Rapier",
+        "Cannon-es",
+        "Ammo.js",
+        "Blender"
+      ],
+      "exampleStyle": "S224",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E046",
+      "name": "关节指向",
+      "action": "先转头再抬臂，指尖停在标注外侧",
+      "constraint": "关节限位，检查穿插",
+      "tech": [
+        "Rough.js",
+        "Zdog",
+        "Planck.js",
+        "Ammo.js",
+        "Spine",
+        "DragonBones",
+        "Live2D"
+      ],
+      "exampleStyle": "S225",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E047",
+      "name": "眼神预告",
+      "action": "眼球先移，头部跟随，随后出现目标图表",
+      "constraint": "提前4帧，需已绑定模型",
+      "tech": [
+        "Rive",
+        "Spine",
+        "DragonBones",
+        "Live2D"
+      ],
+      "exampleStyle": "S226",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E048",
+      "name": "事件分支",
+      "action": "同一起始循环按事件切入成功或异常，再回静止",
+      "constraint": "固定事件时间，准备两条路径",
+      "tech": [
+        "Spline (@splinetool/runtime)",
+        "Lottie (lottie-web)",
+        "dotLottie",
+        "Rive",
+        "GSAP MorphSVG"
+      ],
+      "exampleStyle": "S227",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E049",
+      "name": "钉住换章",
+      "action": "文案过中心线才触发物件换态，末章一起离场",
+      "constraint": "以时间模拟滚动，预留读秒",
+      "tech": [
+        "Barba.js",
+        "Lenis",
+        "GSAP ScrollTrigger",
+        "Locomotive Scroll",
+        "CSS Scroll-Driven Animations"
+      ],
+      "exampleStyle": "S228",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E050",
+      "name": "三层视差",
+      "action": "同一进度驱动近中远三层位移，末段同步减速",
+      "constraint": "位移比1比0.5比0.15，补足边缘",
+      "tech": [
+        "Lenis",
+        "Locomotive Scroll",
+        "CSS Scroll-Driven Animations"
+      ],
+      "exampleStyle": "S229",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E051",
+      "name": "纵转横行",
+      "action": "纵向进入时间轴后将剩余进度映射为横移",
+      "constraint": "每站停留按字数分配",
+      "tech": [
+        "Lenis",
+        "GSAP ScrollTrigger",
+        "CSS Scroll-Driven Animations"
+      ],
+      "exampleStyle": "S230",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E052",
+      "name": "图标扩幕",
+      "action": "图标从行尾脱离，扩大遮住画面后显出下一章",
+      "constraint": "只使用轮廓简洁的符号",
+      "tech": [
+        "GSAP",
+        "Barba.js",
+        "dotLottie",
+        "View Transitions API"
+      ],
+      "exampleStyle": "S231",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E053",
+      "name": "折缝翻转",
+      "action": "相邻两页围绕同一折线反向旋转，背面切换内容",
+      "constraint": "过90度隐藏背字",
+      "tech": [
+        "Web Animations API (WAAPI)",
+        "CSS 3D transforms"
+      ],
+      "exampleStyle": "S232",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E054",
+      "name": "刻度下潜",
+      "action": "固定中心读数，深度刻度反向上滑，关键层减速",
+      "constraint": "标明流程示意或真实深度",
+      "tech": [
+        "GSAP ScrollTrigger",
+        "Locomotive Scroll",
+        "NumberFlow"
+      ],
+      "exampleStyle": "S233",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E055",
+      "name": "重音托底",
+      "action": "在词音开始时铺出短色块，音节结束后退成细线",
+      "constraint": "按词级时间码，避免逐字蹦跳",
+      "tech": [
+        "Remotion",
+        "GSAP SplitText",
+        "SplitType"
+      ],
+      "exampleStyle": "S234",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E056",
+      "name": "进位滚轮",
+      "action": "低位越界带动高位，符号和小数点保持固定",
+      "constraint": "末帧核对负数与千分位",
+      "tech": [
+        "Remotion",
+        "NumberFlow"
+      ],
+      "exampleStyle": "S235",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E057",
+      "name": "局部回删",
+      "action": "只删除待改短语，短暂停顿后补入新词",
+      "constraint": "按字素切分，别拆表情",
+      "tech": [
+        "Typed.js"
+      ],
+      "exampleStyle": "S236",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E058",
+      "name": "径向频谱",
+      "action": "将频带映射到半径，低频在内高频在外",
+      "constraint": "预计算音频，限制峰值",
+      "tech": [
+        "p5.js",
+        "Web Audio API",
+        "Canvas 2D"
+      ],
+      "exampleStyle": "S237",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E059",
+      "name": "分拍盖印",
+      "action": "强拍压下主形，弱拍补边，末拍退镜看全图",
+      "constraint": "使用节拍表，避免全屏闪烁",
+      "tech": [
+        "PixiJS",
+        "Lottie (lottie-web)",
+        "Web Audio API"
+      ],
+      "exampleStyle": "S238",
+      "status": "reference_only",
+      "revision": 1
+    },
+    {
+      "id": "E060",
+      "name": "执行游标",
+      "action": "高亮从代码行移向对应图元，值改变后返回下一行",
+      "constraint": "使用真实执行记录或标为示例",
+      "tech": [
+        "Motion Canvas",
+        "Typed.js",
+        "SVG"
+      ],
+      "exampleStyle": "S239",
+      "status": "reference_only",
+      "revision": 1
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Remotion",
+      "category": "视频与剪辑",
+      "role": "按帧合成字幕、镜头与音轨",
+      "effects": [
+        "E007",
+        "E010",
+        "E055",
+        "E056"
+      ],
+      "styles": [
+        "S186",
+        "S189",
+        "S234",
+        "S235"
+      ]
+    },
+    {
+      "name": "Motion Canvas",
+      "category": "视频与剪辑",
+      "role": "编排图形推导和代码讲解",
+      "effects": [
+        "E019",
+        "E037",
+        "E060"
+      ],
+      "styles": [
+        "S198",
+        "S216",
+        "S239"
+      ]
+    },
+    {
+      "name": "Revideo",
+      "category": "视频与剪辑",
+      "role": "参数化生成多版本片段，先核对维护状态",
+      "effects": [
+        "E012",
+        "E018",
+        "E024"
+      ],
+      "styles": [
+        "S191",
+        "S197",
+        "S203"
+      ]
+    },
+    {
+      "name": "FFmpeg.wasm",
+      "category": "视频与剪辑",
+      "role": "转码、定帧、剪接与混音，复杂画面先渲染",
+      "effects": [
+        "E007",
+        "E008",
+        "E010"
+      ],
+      "styles": [
+        "S186",
+        "S187",
+        "S189"
+      ]
+    },
+    {
+      "name": "WebAV",
+      "category": "视频与剪辑",
+      "role": "浏览器素材切片、多轨合成",
+      "effects": [
+        "E008",
+        "E010",
+        "E012"
+      ],
+      "styles": [
+        "S187",
+        "S189",
+        "S191"
+      ]
+    },
+    {
+      "name": "Diffusion Studio",
+      "category": "视频与剪辑",
+      "role": "浏览器图层编排与时间线合成",
+      "effects": [
+        "E007",
+        "E009",
+        "E012"
+      ],
+      "styles": [
+        "S186",
+        "S188",
+        "S191"
+      ]
+    },
+    {
+      "name": "WebCodecs API",
+      "category": "视频与剪辑",
+      "role": "编解码底层，另配封装与解封装",
+      "effects": [
+        "E007",
+        "E008",
+        "E035"
+      ],
+      "styles": [
+        "S186",
+        "S187",
+        "S214"
+      ]
+    },
+    {
+      "name": "GSAP",
+      "category": "动效编排",
+      "role": "管理重叠时间线、形变和文字节奏",
+      "effects": [
+        "E001",
+        "E003",
+        "E005",
+        "E052"
+      ],
+      "styles": [
+        "S180",
+        "S182",
+        "S184",
+        "S231"
+      ]
+    },
+    {
+      "name": "Motion",
+      "category": "动效编排",
+      "role": "声明式布局过渡与组件状态",
+      "effects": [
+        "E014",
+        "E015",
+        "E016"
+      ],
+      "styles": [
+        "S193",
+        "S194",
+        "S195"
+      ]
+    },
+    {
+      "name": "Anime.js v4",
+      "category": "动效编排",
+      "role": "路径、错峰与属性编排",
+      "effects": [
+        "E002",
+        "E020",
+        "E038"
+      ],
+      "styles": [
+        "S181",
+        "S199",
+        "S217"
+      ]
+    },
+    {
+      "name": "Theatre.js",
+      "category": "动效编排",
+      "role": "美术手调镜头关键帧与对象参数",
+      "effects": [
+        "E028",
+        "E029",
+        "E034"
+      ],
+      "styles": [
+        "S207",
+        "S208",
+        "S213"
+      ]
+    },
+    {
+      "name": "React Spring",
+      "category": "动效编排",
+      "role": "阻尼跟随与邻项回弹",
+      "effects": [
+        "E013",
+        "E015",
+        "E016"
+      ],
+      "styles": [
+        "S192",
+        "S194",
+        "S195"
+      ]
+    },
+    {
+      "name": "AutoAnimate",
+      "category": "动效编排",
+      "role": "快速预演列表增删，导出改显式插值",
+      "effects": [
+        "E005",
+        "E017",
+        "E018"
+      ],
+      "styles": [
+        "S184",
+        "S196",
+        "S197"
+      ]
+    },
+    {
+      "name": "Barba.js",
+      "category": "动效编排",
+      "role": "页面切换生命周期，需自定义转场",
+      "effects": [
+        "E014",
+        "E049",
+        "E052"
+      ],
+      "styles": [
+        "S193",
+        "S228",
+        "S231"
+      ]
+    },
+    {
+      "name": "PixiJS",
+      "category": "二维绘制",
+      "role": "批量精灵与滤镜合成",
+      "effects": [
+        "E007",
+        "E019",
+        "E036",
+        "E059"
+      ],
+      "styles": [
+        "S186",
+        "S198",
+        "S215",
+        "S238"
+      ]
+    },
+    {
+      "name": "p5.js",
+      "category": "二维绘制",
+      "role": "生成纹样、频谱和轨迹",
+      "effects": [
+        "E033",
+        "E041",
+        "E058"
+      ],
+      "styles": [
+        "S083",
+        "S084",
+        "S111",
+        "S112",
+        "S113",
+        "S114",
+        "S115",
+        "S116",
+        "S117",
+        "S118",
+        "S119",
+        "S120",
+        "S121",
+        "S122",
+        "S123",
+        "S124",
+        "S125",
+        "S212",
+        "S220",
+        "S237"
+      ]
+    },
+    {
+      "name": "Rough.js",
+      "category": "二维绘制",
+      "role": "带种子的手绘轮廓与填充",
+      "effects": [
+        "E037",
+        "E039",
+        "E046"
+      ],
+      "styles": [
+        "S216",
+        "S218",
+        "S225"
+      ]
+    },
+    {
+      "name": "Konva.js",
+      "category": "二维绘制",
+      "role": "分层画布与可编辑标注",
+      "effects": [
+        "E009",
+        "E013",
+        "E024"
+      ],
+      "styles": [
+        "S188",
+        "S192",
+        "S203"
+      ]
+    },
+    {
+      "name": "Fabric.js",
+      "category": "二维绘制",
+      "role": "对象编辑、蒙版与选区",
+      "effects": [
+        "E004",
+        "E011",
+        "E036"
+      ],
+      "styles": [
+        "S183",
+        "S190",
+        "S215"
+      ]
+    },
+    {
+      "name": "Paper.js",
+      "category": "二维绘制",
+      "role": "曲线编辑和路径布尔运算",
+      "effects": [
+        "E037",
+        "E039",
+        "E042"
+      ],
+      "styles": [
+        "S216",
+        "S218",
+        "S221"
+      ]
+    },
+    {
+      "name": "Two.js",
+      "category": "二维绘制",
+      "role": "基础几何、路径与分组运动",
+      "effects": [
+        "E019",
+        "E037",
+        "E041"
+      ],
+      "styles": [
+        "S198",
+        "S216",
+        "S220"
+      ]
+    },
+    {
+      "name": "Zdog",
+      "category": "二维绘制",
+      "role": "圆润伪立体图形与旋转",
+      "effects": [
+        "E029",
+        "E040",
+        "E046"
+      ],
+      "styles": [
+        "S208",
+        "S219",
+        "S225"
+      ]
+    },
+    {
+      "name": "SVG.js",
+      "category": "二维绘制",
+      "role": "矢量节点及遮罩控制",
+      "effects": [
+        "E003",
+        "E021",
+        "E042"
+      ],
+      "styles": [
+        "S182",
+        "S200",
+        "S221"
+      ]
+    },
+    {
+      "name": "Vivus.js",
+      "category": "二维绘制",
+      "role": "轮廓循序描绘，填面另做",
+      "effects": [
+        "E009",
+        "E025",
+        "E039"
+      ],
+      "styles": [
+        "S188",
+        "S204",
+        "S218"
+      ]
+    },
+    {
+      "name": "Three.js",
+      "category": "空间与着色",
+      "role": "相机、材质和立体几何",
+      "effects": [
+        "E026",
+        "E028",
+        "E034"
+      ],
+      "styles": [
+        "S012",
+        "S017",
+        "S020",
+        "S021",
+        "S025",
+        "S026",
+        "S044",
+        "S055",
+        "S056",
+        "S059",
+        "S060",
+        "S062",
+        "S063",
+        "S126",
+        "S127",
+        "S128",
+        "S129",
+        "S130",
+        "S131",
+        "S132",
+        "S133",
+        "S134",
+        "S135",
+        "S136",
+        "S137",
+        "S138",
+        "S139",
+        "S140",
+        "S141",
+        "S142",
+        "S143",
+        "S162",
+        "S163",
+        "S164",
+        "S165",
+        "S167",
+        "S171",
+        "S172",
+        "S205",
+        "S207",
+        "S213"
+      ]
+    },
+    {
+      "name": "React Three Fiber",
+      "category": "空间与着色",
+      "role": "React组织三维场景",
+      "effects": [
+        "E028",
+        "E029",
+        "E045"
+      ],
+      "styles": [
+        "S207",
+        "S208",
+        "S224"
+      ]
+    },
+    {
+      "name": "Drei",
+      "category": "空间与着色",
+      "role": "三维辅助组件与场景组织",
+      "effects": [
+        "E028",
+        "E030",
+        "E034"
+      ],
+      "styles": [
+        "S207",
+        "S209",
+        "S213"
+      ]
+    },
+    {
+      "name": "@react-three/postprocessing",
+      "category": "空间与着色",
+      "role": "场景后期，自定义通道按需实现",
+      "effects": [
+        "E031",
+        "E034",
+        "E036"
+      ],
+      "styles": [
+        "S210",
+        "S213",
+        "S215"
+      ]
+    },
+    {
+      "name": "Babylon.js",
+      "category": "空间与着色",
+      "role": "立体场景与物理集成",
+      "effects": [
+        "E027",
+        "E029",
+        "E045"
+      ],
+      "styles": [
+        "S206",
+        "S208",
+        "S224"
+      ]
+    },
+    {
+      "name": "Spline (@splinetool/runtime)",
+      "category": "空间与着色",
+      "role": "播放预制三维资产，需验证时间控制",
+      "effects": [
+        "E029",
+        "E040",
+        "E048"
+      ],
+      "styles": [
+        "S208",
+        "S219",
+        "S227"
+      ]
+    },
+    {
+      "name": "PlayCanvas",
+      "category": "空间与着色",
+      "role": "实时三维镜头与场景",
+      "effects": [
+        "E027",
+        "E028",
+        "E045"
+      ],
+      "styles": [
+        "S206",
+        "S207",
+        "S224"
+      ]
+    },
+    {
+      "name": "OGL",
+      "category": "空间与着色",
+      "role": "自写着色器与纹理采样",
+      "effects": [
+        "E031",
+        "E032",
+        "E034"
+      ],
+      "styles": [
+        "S210",
+        "S211",
+        "S213"
+      ]
+    },
+    {
+      "name": "regl",
+      "category": "空间与着色",
+      "role": "组织绘制命令与多通道缓存",
+      "effects": [
+        "E032",
+        "E033",
+        "E035"
+      ],
+      "styles": [
+        "S211",
+        "S212",
+        "S214"
+      ]
+    },
+    {
+      "name": "Curtains.js",
+      "category": "空间与着色",
+      "role": "媒体平面与着色器变形",
+      "effects": [
+        "E031",
+        "E032",
+        "E036"
+      ],
+      "styles": [
+        "S210",
+        "S211",
+        "S215"
+      ]
+    },
+    {
+      "name": "CesiumJS",
+      "category": "空间与着色",
+      "role": "地理坐标、地形与镜头",
+      "effects": [
+        "E025",
+        "E026",
+        "E027"
+      ],
+      "styles": [
+        "S204",
+        "S205",
+        "S206"
+      ]
+    },
+    {
+      "name": "Matter.js",
+      "category": "物理模拟",
+      "role": "二维刚体与约束",
+      "effects": [
+        "E043",
+        "E044",
+        "E045"
+      ],
+      "styles": [
+        "S222",
+        "S223",
+        "S224"
+      ]
+    },
+    {
+      "name": "Rapier",
+      "category": "物理模拟",
+      "role": "二维或三维刚体模拟",
+      "effects": [
+        "E043",
+        "E044",
+        "E045"
+      ],
+      "styles": [
+        "S222",
+        "S223",
+        "S224"
+      ]
+    },
+    {
+      "name": "Planck.js",
+      "category": "物理模拟",
+      "role": "二维关节与碰撞",
+      "effects": [
+        "E043",
+        "E044",
+        "E046"
+      ],
+      "styles": [
+        "S222",
+        "S223",
+        "S225"
+      ]
+    },
+    {
+      "name": "Cannon-es",
+      "category": "物理模拟",
+      "role": "三维刚体与约束",
+      "effects": [
+        "E043",
+        "E044",
+        "E045"
+      ],
+      "styles": [
+        "S222",
+        "S223",
+        "S224"
+      ]
+    },
+    {
+      "name": "Ammo.js",
+      "category": "物理模拟",
+      "role": "三维碰撞与关节",
+      "effects": [
+        "E044",
+        "E045",
+        "E046"
+      ],
+      "styles": [
+        "S223",
+        "S224",
+        "S225"
+      ]
+    },
+    {
+      "name": "Lottie (lottie-web)",
+      "category": "资产与角色",
+      "role": "预制矢量动画按帧播放",
+      "effects": [
+        "E018",
+        "E048",
+        "E059"
+      ],
+      "styles": [
+        "S197",
+        "S227",
+        "S238"
+      ]
+    },
+    {
+      "name": "dotLottie",
+      "category": "资产与角色",
+      "role": "打包动画资源并经运行时播放",
+      "effects": [
+        "E018",
+        "E048",
+        "E052"
+      ],
+      "styles": [
+        "S197",
+        "S227",
+        "S231"
+      ]
+    },
+    {
+      "name": "Rive",
+      "category": "资产与角色",
+      "role": "输入与状态机驱动",
+      "effects": [
+        "E018",
+        "E047",
+        "E048"
+      ],
+      "styles": [
+        "S197",
+        "S226",
+        "S227"
+      ]
+    },
+    {
+      "name": "Spine",
+      "category": "资产与角色",
+      "role": "已绑定角色的骨骼轨道",
+      "effects": [
+        "E044",
+        "E046",
+        "E047"
+      ],
+      "styles": [
+        "S223",
+        "S225",
+        "S226"
+      ]
+    },
+    {
+      "name": "DragonBones",
+      "category": "资产与角色",
+      "role": "既有骨骼资产，先核对运行时兼容性",
+      "effects": [
+        "E046",
+        "E047"
+      ],
+      "styles": [
+        "S225",
+        "S226"
+      ]
+    },
+    {
+      "name": "Live2D",
+      "category": "资产与角色",
+      "role": "立绘参数和表情，需模型授权",
+      "effects": [
+        "E046",
+        "E047"
+      ],
+      "styles": [
+        "S225",
+        "S226"
+      ]
+    },
+    {
+      "name": "Lenis",
+      "category": "滚动叙事",
+      "role": "交互预演平滑滚动，配外部动画",
+      "effects": [
+        "E049",
+        "E050",
+        "E051"
+      ],
+      "styles": [
+        "S228",
+        "S229",
+        "S230"
+      ]
+    },
+    {
+      "name": "GSAP ScrollTrigger",
+      "category": "滚动叙事",
+      "role": "固定舞台与进度映射",
+      "effects": [
+        "E049",
+        "E051",
+        "E054"
+      ],
+      "styles": [
+        "S228",
+        "S230",
+        "S233"
+      ]
+    },
+    {
+      "name": "Locomotive Scroll",
+      "category": "滚动叙事",
+      "role": "滚动预演和分层视差",
+      "effects": [
+        "E049",
+        "E050",
+        "E054"
+      ],
+      "styles": [
+        "S228",
+        "S229",
+        "S233"
+      ]
+    },
+    {
+      "name": "GSAP SplitText",
+      "category": "文字与数据",
+      "role": "分行分词后错峰编排",
+      "effects": [
+        "E001",
+        "E003",
+        "E055"
+      ],
+      "styles": [
+        "S180",
+        "S182",
+        "S234"
+      ]
+    },
+    {
+      "name": "SplitType",
+      "category": "文字与数据",
+      "role": "拆分文本供时间轴驱动",
+      "effects": [
+        "E002",
+        "E005",
+        "E055"
+      ],
+      "styles": [
+        "S181",
+        "S184",
+        "S234"
+      ]
+    },
+    {
+      "name": "NumberFlow",
+      "category": "文字与数据",
+      "role": "数值变化过渡",
+      "effects": [
+        "E022",
+        "E054",
+        "E056"
+      ],
+      "styles": [
+        "S201",
+        "S233",
+        "S235"
+      ]
+    },
+    {
+      "name": "Typed.js",
+      "category": "文字与数据",
+      "role": "打字、停顿和回删",
+      "effects": [
+        "E017",
+        "E057",
+        "E060"
+      ],
+      "styles": [
+        "S196",
+        "S236",
+        "S239"
+      ]
+    },
+    {
+      "name": "D3.js",
+      "category": "文字与数据",
+      "role": "数据映射、布局与形态插值",
+      "effects": [
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E023"
+      ],
+      "styles": [
+        "S198",
+        "S199",
+        "S200",
+        "S201",
+        "S202"
+      ]
+    },
+    {
+      "name": "ECharts",
+      "category": "文字与数据",
+      "role": "图表系列更新及标注",
+      "effects": [
+        "E020",
+        "E021",
+        "E022",
+        "E023"
+      ],
+      "styles": [
+        "S199",
+        "S200",
+        "S201",
+        "S202"
+      ]
+    },
+    {
+      "name": "Chart.js",
+      "category": "文字与数据",
+      "role": "常规图表，定制标签另绘",
+      "effects": [
+        "E020",
+        "E022",
+        "E023"
+      ],
+      "styles": [
+        "S199",
+        "S201",
+        "S202"
+      ]
+    },
+    {
+      "name": "CSS @starting-style + transition-behavior:allow-discrete",
+      "category": "浏览器原生",
+      "role": "进出场原型，逐帧版另控显隐",
+      "effects": [
+        "E013",
+        "E016",
+        "E017"
+      ],
+      "styles": [
+        "S192",
+        "S195",
+        "S196"
+      ]
+    },
+    {
+      "name": "CSS Scroll-Driven Animations",
+      "category": "浏览器原生",
+      "role": "绑定视口和滚动进度",
+      "effects": [
+        "E049",
+        "E050",
+        "E051"
+      ],
+      "styles": [
+        "S228",
+        "S229",
+        "S230"
+      ]
+    },
+    {
+      "name": "View Transitions API",
+      "category": "浏览器原生",
+      "role": "同名元素在视图间衔接",
+      "effects": [
+        "E014",
+        "E016",
+        "E052"
+      ],
+      "styles": [
+        "S193",
+        "S195",
+        "S231"
+      ]
+    },
+    {
+      "name": "Web Animations API (WAAPI)",
+      "category": "浏览器原生",
+      "role": "暂停并写入时间位置",
+      "effects": [
+        "E002",
+        "E005",
+        "E053"
+      ],
+      "styles": [
+        "S181",
+        "S184",
+        "S232"
+      ]
+    },
+    {
+      "name": "Web Audio API",
+      "category": "补充路线",
+      "role": "离线分析音频包络，节拍需另提取",
+      "effects": [
+        "E033",
+        "E058",
+        "E059"
+      ],
+      "styles": [
+        "S212",
+        "S237",
+        "S238"
+      ]
+    },
+    {
+      "name": "MapLibre GL JS",
+      "category": "补充路线",
+      "role": "地图样式、轨迹和建筑层",
+      "effects": [
+        "E025",
+        "E027"
+      ],
+      "styles": [
+        "S204",
+        "S206"
+      ]
+    },
+    {
+      "name": "Canvas 2D",
+      "category": "补充路线",
+      "role": "像素切片和逐帧绘制",
+      "effects": [
+        "E011",
+        "E035",
+        "E058"
+      ],
+      "styles": [
+        "S014",
+        "S023",
+        "S024",
+        "S027",
+        "S028",
+        "S033",
+        "S035",
+        "S036",
+        "S037",
+        "S038",
+        "S043",
+        "S045",
+        "S050",
+        "S085",
+        "S088",
+        "S089",
+        "S090",
+        "S091",
+        "S092",
+        "S098",
+        "S100",
+        "S102",
+        "S104",
+        "S105",
+        "S106",
+        "S109",
+        "S166",
+        "S168",
+        "S169",
+        "S170",
+        "S173",
+        "S174",
+        "S175",
+        "S176",
+        "S179",
+        "S190",
+        "S214",
+        "S237"
+      ]
+    },
+    {
+      "name": "CSS 3D transforms",
+      "category": "补充路线",
+      "role": "折面与透视",
+      "effects": [
+        "E040",
+        "E053"
+      ],
+      "styles": [
+        "S219",
+        "S232"
+      ]
+    },
+    {
+      "name": "SVG clipPath",
+      "category": "补充路线",
+      "role": "矢量裁切与开窗",
+      "effects": [
+        "E004",
+        "E036",
+        "E039"
+      ],
+      "styles": [
+        "S183",
+        "S215",
+        "S218"
+      ]
+    },
+    {
+      "name": "GSAP MorphSVG",
+      "category": "补充路线",
+      "role": "轮廓路径插值",
+      "effects": [
+        "E037",
+        "E042",
+        "E048"
+      ],
+      "styles": [
+        "S216",
+        "S221",
+        "S227"
+      ]
+    },
+    {
+      "name": "CSS 可变字体",
+      "category": "补充路线",
+      "role": "用字族轴驱动字形",
+      "effects": [
+        "E001",
+        "E006"
+      ],
+      "styles": [
+        "S180",
+        "S185"
+      ]
+    },
+    {
+      "name": "CSS",
+      "category": "补充路线",
+      "role": "网格、字距与基础变换",
+      "effects": [
+        "E002",
+        "E003",
+        "E006"
+      ],
+      "styles": [
+        "S001",
+        "S002",
+        "S004",
+        "S007",
+        "S008",
+        "S009",
+        "S010",
+        "S015",
+        "S022",
+        "S029",
+        "S030",
+        "S040",
+        "S041",
+        "S052",
+        "S054",
+        "S070",
+        "S071",
+        "S072",
+        "S073",
+        "S074",
+        "S077",
+        "S078",
+        "S081",
+        "S082",
+        "S087",
+        "S099",
+        "S101",
+        "S103",
+        "S177",
+        "S178",
+        "S181",
+        "S182",
+        "S185"
+      ]
+    },
+    {
+      "name": "SVG",
+      "category": "补充路线",
+      "role": "线条、图解与路径",
+      "effects": [
+        "E009",
+        "E037",
+        "E060"
+      ],
+      "styles": [
+        "S003",
+        "S005",
+        "S006",
+        "S011",
+        "S013",
+        "S016",
+        "S018",
+        "S019",
+        "S031",
+        "S032",
+        "S034",
+        "S039",
+        "S042",
+        "S046",
+        "S047",
+        "S048",
+        "S049",
+        "S051",
+        "S053",
+        "S064",
+        "S065",
+        "S066",
+        "S067",
+        "S068",
+        "S069",
+        "S075",
+        "S076",
+        "S079",
+        "S080",
+        "S086",
+        "S093",
+        "S094",
+        "S095",
+        "S096",
+        "S097",
+        "S107",
+        "S108",
+        "S110",
+        "S188",
+        "S216",
+        "S239"
+      ]
+    },
+    {
+      "name": "Blender",
+      "category": "补充路线",
+      "role": "离线预渲染场景后合成",
+      "effects": [
+        "E029",
+        "E034",
+        "E045"
+      ],
+      "styles": [
+        "S057",
+        "S058",
+        "S061",
+        "S144",
+        "S145",
+        "S146",
+        "S147",
+        "S148",
+        "S149",
+        "S150",
+        "S151",
+        "S152",
+        "S153",
+        "S154",
+        "S155",
+        "S156",
+        "S157",
+        "S158",
+        "S159",
+        "S160",
+        "S161",
+        "S208",
+        "S213",
+        "S224"
+      ]
+    }
+  ]
+}

@@ -224,6 +224,17 @@ ALPHA_RULES = ("- **透明项目创作约束**（S12，成片会叠在任意画�
                "对比度检查只在预览底色上近似评估；交付前必须看 checks/alpha-sheet-vNNN.png 三底联系表，确认边缘没有黑边或白边")
 
 
+def sec_look(root: Path, project_id: str) -> str:
+    from tools import look_library, look_resolve
+    project = root / "projects" / project_id
+    if not look_resolve.current(project):
+        return ""
+    try:
+        return look_resolve.context(root, project)["text"]
+    except look_library.LookError as exc:
+        return f"# 视觉创作指令\n风格选择暂时用不了：{exc.message}。请用户在「风格与动效」里重新确认，不要沿用旧要求。"
+
+
 def sec_project(root: Path, project_id: str) -> list[str]:
     from tools import qc_explain, workbench_api as api
 
@@ -283,6 +294,10 @@ def build(root: Path = ROOT, *, query: str | None = None, project_id: str | None
     if query:
         head.append(f"任务：{_clip(query, 200)}")
     blocks: list[tuple[str, list[str]]] = []
+    chosen = sec_look(root, project_id) if project_id else ""
+    if chosen:
+        head.append("\n" + chosen)  # 用户选定的画面要求：任何 focus 都带，不参与截断
+        max_chars += len(chosen)
     if project_id:
         blocks.append(("project", sec_project(root, project_id)))
     sections = SECTIONS

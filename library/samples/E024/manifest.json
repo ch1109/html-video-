@@ -1,0 +1,6 @@
+{
+  "id": "E024", "title": "原句牵出", "kind": "effect", "effect": true, "uses": ["E024"], "duration": 5,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["DOM", "CSS transform"],
+  "note": "中性底版，只演示动作本身。",
+  "params": [{"key": "quote", "label": "原句", "type": "text", "max": 90, "role": "quote", "default": "本法所称数据，是指任何以电子或者其他方式对信息的记录。"}]
+}

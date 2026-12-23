@@ -175,6 +175,7 @@ def _clean(fields: dict[str, Any]) -> dict[str, Any]:
         "materials": [str(x) for x in fields.get("materials") or []], "voice": voice,
         "dueAt": (str(fields.get("dueAt")).strip() or None) if fields.get("dueAt") else None,
         "notes": str(fields.get("notes") or "").strip(),
+        **({"look": fields["look"]} if fields.get("look") else {}),
         **_first_deliverable(fields),
     }
 
@@ -199,6 +200,15 @@ def create(root: Path, fields: dict[str, Any], *, by: str, source: str) -> dict[
         from tools import style_plates
         if plate := style_plates.resolve(Path(root), ref):
             body["style"]["styleRef"] = plate[0]
+    if body.get("look"):  # 建单时就校验并固定版本；此时还没有分镜，只能整片应用
+        from tools import look_library, look_resolve
+        try:
+            res = look_resolve.resolve(Path(root), None, body["look"])
+        except look_library.LookError as exc:
+            raise TaskError(exc.code, exc.message, exc.status) from exc
+        if res["blocked"]:
+            raise TaskError("LOOK_CONFLICT", "；".join(c["message"] for c in res["conflicts"] if c["block"]), 409)
+        body["look"] = res["selection"]
     request_id = str(fields.get("requestId") or "")[:64]
     with _lock(root):
         # 网页没收到回应会带同一个编号重试：已经建好就返回那一条
@@ -330,6 +340,11 @@ def claim(root: Path, task_id: str, *, project_id: str | None = None, note: str 
         created = True
         if task.get("brief"):
             api.save_script(Path(root), pid, task["brief"])
+    if task.get("look"):
+        from tools import look_resolve
+        proj = Path(root) / "projects" / pid
+        if not look_resolve.history(proj):  # 作品里已经选过就以作品为准
+            look_resolve.apply(Path(root), proj, task["look"], base_revision=0)
     out = transition(root, task_id, "in_progress", by="agent",
                      note=note or (f"认领并新建项目 {pid}" if created else f"认领，关联项目 {pid}"), projectId=pid)
     return {**out, "projectCreated": created}

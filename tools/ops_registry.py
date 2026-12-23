@@ -362,6 +362,7 @@ TASK_FIELDS = {
     "firstDeliverable": {"enum": list(task_tool.FIRST_DELIVERABLES),
                          "description": "第一步交付：storyboard 先看分镜 / sample 先做小样 / full 完整初稿（默认）"},
     "sampleRange": {"type": "string", "maxLength": 20, "description": "小样时长范围（秒），如 20-30；只用于 sample"},
+    "look": {"type": "object", "description": "风格选择，结构同 look.apply 的 selection；建单时只能作用于整部作品，认领后写进作品"},
 }
 
 
@@ -887,6 +888,78 @@ def _edit_ops():
                  long=action in ("preview", "render", "separate", "variant"), rest=rest)
 
 
+def _look_ops() -> list[Op]:
+    """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
+    from tools import look_api, look_library, look_recommend, look_resolve
+    L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
+    aid = {"type": "string", "pattern": r"^[SET]\d{3,5}$", "description": "资产编号，如 S203、E024"}
+    ref = {"type": "string", "pattern": r"^[SE]\d{3,5}(@\d+)?$"}
+    dims = {"enum": list(look_library.DIMS)}
+    scope = {**_obj({"level": {"enum": list(look_resolve.LEVELS)}, "sceneId": S_STR, "shotId": S_STR, "start": S_INT, "end": S_INT}, ("level",)),
+             "description": "整部 project / 一幕 scene / 镜头 shot / 时间段 range（整数帧，不含末帧）"}
+    selection = {**_obj({
+        "entries": {"type": "array", "maxItems": 40, "items": _obj({
+            "scope": scope, "style": ref, "effect": ref, "params": {"type": "object"},
+            "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}}, ("asset", "dims"))}}, extra=True)},
+        "locks": {"type": "array", "items": _obj({"dim": {"enum": list(look_resolve.LOCKS)}, "asset": ref, "note": S_STR}, ("dim",))},
+        "note": {"type": "string", "maxLength": 400}}, ("entries",)),
+        "description": "主风格 + 借用维度 + 动效 + 锁定。优先级：锁定 > 时间段 > 镜头 > 幕 > 整部"}
+    intent = {**_obj({k: {"type": "array", "items": {"enum": list(v)}} for k, v in (
+        ("contents", look_recommend.CONTENTS), ("moods", look_recommend.MOODS), ("keep", look_recommend.KEEP), ("avoid", look_recommend.CONCEPTS))}
+        | {"avoidFeel": {"type": "array", "items": S_STR}, "aspect": S_STR}),
+        "description": "你对用户意图的理解；不填则用本地规则从 text 里识别"}
+
+    def lib_op(action):
+        return lambda ctx, a: look_api.act(ctx.root, action, a, by="agent")
+
+    def proj_op(action):
+        def run(ctx, a):
+            pid, _ = _project(ctx, a)
+            return look_api.project_act(ctx.root, pid, action, a, by="agent")
+        return run
+
+    def h_search(ctx, a):
+        rows = look_recommend.search(ctx.root, a.get("query", ""), **{k: a.get(k, "") for k in ("kind", "category", "mood", "content", "tech")})
+        return {"total": len(rows), "items": rows[:a.get("limit", 20)]}
+
+    pid = {"projectId": S_PID}
+    return [
+        Op("library.search", "检索风格与动效库（239 风格、60 动效、70 技术）：编号直达，或按名称、气质、内容、技术查",
+           _obj({"query": S_STR, "kind": {"enum": list(look_library.KINDS)}, "category": S_STR, "mood": {"enum": list(look_recommend.MOODS)},
+                 "content": {"enum": list(look_recommend.CONTENTS)}, "tech": S_STR, "limit": {"type": "integer", "minimum": 1, "maximum": 100}}),
+           "read", h_search, rest=(("GET", "/api/looks"),)),
+        Op("library.get", "一条资产的完整规格、样片参数、完成状态、相关资产与历史", _obj({"id": aid, "revision": S_INT}, ("id",)), "read",
+           lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SET][0-9]{3,5})"),
+           ("GET", "/looks/(stage|code)/([SET][0-9]{3,5})\\.html"))),
+        Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
+           _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent}), "read", lib_op("recommend"), rest=L),
+        Op("library.add", "把用户说的一句灵感收录成新资产（编号自动续编，标为尚未验证）",
+           _obj({"text": {"type": "string", "minLength": 1, "maxLength": 4000}, "kind": {"enum": ["style", "effect"]}}, ("text",)),
+           "library-add", lib_op("add"), rest=L),
+        Op("library.propose", "对某条资产提修改建议（例如拆解出的规格）。只进待确认，用户采纳后才生效",
+           _obj({"id": aid, "patch": {"type": "object"}, "reason": {"type": "string", "minLength": 1, "maxLength": 800}, "evidence": {}}, ("id", "patch", "reason")),
+           "library-add", lib_op("propose"), rest=L),
+        Op("library.edit", "编辑、恢复、收藏资产，采纳或拒绝建议，批量导入，另存配方", NONE, "human", None, rest=L,
+           human_reason="库里的内容代表用户的审美判断；Agent 用 library.propose 提建议"),
+        Op("look.get", "作品当前的风格选择、解析结果、历史与读取回执", _obj(pid, ("projectId",)), "read", proj_op("state"), rest=P),
+        Op("look.preview", "试算一份选择：会改什么、保留什么、有何冲突，以及最终指令全文。不写文件",
+           _obj({**pid, "selection": selection, "external": S_BOOL}, ("projectId", "selection")), "read", proj_op("preview"), rest=P),
+        Op("look.apply", "按用户的明确要求为作品应用风格选择（保存为新一版，可撤销）；有冲突会拒绝",
+           _obj({**pid, "selection": selection, "baseRevision": S_INT}, ("projectId", "selection", "baseRevision")), "project", proj_op("apply"), rest=P),
+        Op("look.undo", "撤销最近一次风格选择", _obj({**pid, "baseRevision": S_INT}, ("projectId", "baseRevision")), "project", proj_op("undo"), rest=P),
+        Op("look.redo", "恢复刚撤销的风格选择", _obj({**pid, "baseRevision": S_INT}, ("projectId", "baseRevision")), "project", proj_op("redo"), rest=P),
+        Op("look.context", "作品的视觉创作指令全文（studio.brief 带 projectId 时已包含）。external=true 给别的工具用：展开编号、附动效源码",
+           _obj({**pid, "external": S_BOOL}, ("projectId",)), "read", proj_op("context"), rest=P),
+        Op("look.ack", "读完视觉创作指令后的回执：带上 contextSha 和一句准备怎么用。选择变过会拒收",
+           _obj({**pid, "contextSha": S_STR, "note": {"type": "string", "minLength": 1, "maxLength": 400}}, ("projectId", "contextSha", "note")), "project", proj_op("ack"), rest=P),
+        Op("look.install", "把动效模块复制进作品 assets/look/，返回引用方式",
+           _obj({**pid, "effectId": {"type": "string", "pattern": r"^E\d{3,5}$"}}, ("projectId", "effectId")), "project", proj_op("install"), rest=P),
+        Op("look.evaluate", "核对成片是否符合选择：客观项给出通过、偏差或无法判断；审美项只列问题等用户看片",
+           _obj({**pid, "version": S_VER}, ("projectId",)), "read", proj_op("evaluate"), rest=P),
+        Op("look.answer", "看片后填写审美判断", NONE, "human", None, rest=P, human_reason="审美是否达标由看过片子的用户判断，Agent 不得代填"),
+    ]
+
+
 def _build() -> dict[str, Op]:
     ops: list[Op] = [
         # 总览与维护
@@ -1169,6 +1242,7 @@ def _build() -> dict[str, Op]:
                       cli=f"studio.py {action}" if action in ("plan", "assemble", "preview", "check", "render", "revise") else None,
                       job_actions=(action,)))
     ops.extend(_edit_ops())
+    ops.extend(_look_ops())
     table = {o.id: o for o in ops}
     assert len(table) == len(ops), "操作 id 重复"
     return table
@@ -1188,7 +1262,7 @@ SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "s
                             "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
-                            "task.deliver", "task.release", "task.attach", "task.note"})
+                            "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

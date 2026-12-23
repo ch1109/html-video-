@@ -1,0 +1,17 @@
+{
+  "id": "S203", "title": "证据放映机", "kind": "style", "effect": false, "uses": ["E024"], "duration": 9, "poster": 5.8,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["DOM", "CSS transform"],
+  "note": "原页为按原文重排的版式，不是扫描件。",
+  "tests": ["policy", "long"],
+  "params": [
+    {"key": "quote", "label": "原句（须与原件逐字一致）", "type": "text", "max": 90, "role": "quote", "default": "本法所称数据，是指任何以电子或者其他方式对信息的记录。"},
+    {"key": "source", "label": "文件名", "type": "text", "max": 30, "role": "source", "default": "《中华人民共和国数据安全法》"},
+    {"key": "article", "label": "条目", "type": "text", "max": 8, "role": "article", "default": "第三条"},
+    {"key": "page", "label": "位置", "type": "text", "max": 16, "role": "page", "default": "第一章　总则"},
+    {"key": "note", "label": "标注", "type": "text", "max": 20, "role": "note", "default": "原文重排，非扫描件"},
+    {"key": "before", "label": "上文", "type": "text", "max": 160, "default": ""},
+    {"key": "after", "label": "下文", "type": "text", "max": 260, "default": "数据处理，包括数据的收集、存储、使用、加工、传输、提供、公开等。\n数据安全，是指通过采取必要措施，确保数据处于有效保护和合法利用的状态，以及具备保障持续安全状态的能力。"},
+    {"key": "takeaway", "label": "解读（你自己的话）", "type": "text", "max": 60, "role": "body", "default": "纸质记录也算。定义看的是记录，不只看电子文件。"},
+    {"key": "layout", "label": "版式", "type": "choice", "options": {"film": "放映窗", "grid": "瑞士网格"}, "default": "film"}
+  ]
+}
