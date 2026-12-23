@@ -90,7 +90,8 @@
   - 导演页面的 `window.__ready` 必须是布尔 `true`，给 Promise 会让检查等满 60 秒；
   - 已出过片的导演工程改稿，先 `project_state.py --to revising` 再预览、检查、渲染；
   - 用 puppeteer 查内存泄漏时，`waitForSelector` 返回的句柄会自己留住整页节点，要用 `waitForFunction`；
-  - `tests/e2e_work_state.mjs` 的“制作中”一步在改动前的提交上同样失败，与 S30 无关。
+  - e2e 里取任务卡要带任务号；任务页第一张不一定是刚建的那条；
+  - 样片的数字参数要写 `role`，换上没有数字的测试内容时才会归零。
 
 ### S29 以作品为中心的工作台改版（2026-12-23，阶段 0–4 完成）
 - 入口 `specs/S29-work-centric/README.md`，进度只记在同目录 `TASKS.md`。
