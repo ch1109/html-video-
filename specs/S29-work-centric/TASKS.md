@@ -30,12 +30,12 @@ S29 进度的唯一来源。方案见 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)
 | T1-3 | 检查分四档并归并 | G2 | R-Q7 R-P1-10 | AC-1.3 | T1-2 | M | 已完成 | c5e970b，`tests/test_qc_explain.py` |
 | T1-4 | 看片页按四档呈现 | G2 | R-Q7 R-P1-11 | AC-1.4 | T1-3 | M | 已完成 | c5e970b，端到端测试通过，`evidence/stage1/watch-1440.jpg` |
 | T1-5 | 重新检查现有作品 | G2 | N-01 | AC-1.5 | T1-4 | S | 已完成 | 421 → 2 处请你听；成片校验值未变；旧报告在 `evidence/checks-before/` |
-| T2-1 | 交回时申报改动区间 | G3 | R-P0-08 | AC-2.1 | T1-4 | M | 待开始 | |
-| T2-2 | 确认页停在改动处 | G3 | R-Q5 R-A04 | AC-2.2 | T2-1 | M | 待开始 | |
-| T2-3 | 用版本对比佐证 | G3 | R-P0-08 R-P2-04 | AC-2.3 | T2-2 | S | 待开始 | |
-| T2-4 | 显示 Agent 的修改理解 | G3 | R-AI5 | AC-2.4 | T2-1 | S | 待开始 | |
-| T2-5 | 人工剪辑整链回归 | G3 | R-Q6 R-P0-07 | AC-2.5 | — | S | 待开始 | 在副本上做 |
-| T2-6 | 真实模型写入验证 | G3 | R-P0-09 | AC-2.6 | — | S | 待开始 | 在副本上做 |
+| T2-1 | 交回时申报改动区间 | G3 | R-P0-08 | AC-2.1 | T1-4 | M | 已完成 | 99299f6，`tests/test_v3_claim.py`：7 种不合法区间整批不写、旧调用与重试照常 |
+| T2-2 | 确认页停在改动处 | G3 | R-Q5 R-A04 | AC-2.2 | T2-1 | M | 已完成 | c955370，端到端测试（先停在申报处、播完区间即停、旧意见不变），`evidence/stage2/confirm-*.jpg` |
+| T2-3 | 用版本对比佐证 | G3 | R-P0-08 R-P2-04 | AC-2.3 | T2-2 | S | 已完成 | c955370，`tests/words_check.mjs` 各文案一例；《潮汐来信》第 2、3 版真实对比见 `evidence/stage2/README.md` |
+| T2-4 | 显示 Agent 的修改理解 | G3 | R-AI5 | AC-2.4 | T2-1 | S | 已完成 | 99299f6 c955370，`evidence/stage2/plan-1440.jpg` |
+| T2-5 | 人工剪辑整链回归 | G3 | R-Q6 R-P0-07 | AC-2.5 | — | S | 已完成 | c955370，`tests/editor_handoff.mjs`（剪辑台端到端测试通过）与 `tests/test_qc_explain.py` |
+| T2-6 | 真实模型写入验证 | G3 | R-P0-09 | AC-2.6 | — | S | 已完成 | `evidence/stage2/agent-write-log.json`，在副本上由 Agent 经公开接口写入 |
 | T3-1 | 统一状态计算 | G1 | R-P0-02 R-Q2 | AC-3.1 | T2-3 | M | 待开始 | |
 | T3-2 | 最近活动 | G1 | R-P0-03 N-07 | AC-3.2 | T3-1 | S | 待开始 | |
 | T3-3 | 各页改读统一状态 | G1 | R-P0-02 R-A02 | AC-3.3 | T3-1 | M | 待开始 | |
