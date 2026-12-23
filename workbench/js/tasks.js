@@ -70,15 +70,17 @@ function card(t, styles) {
   return `
     <article class="task-card" data-task="${escapeHtml(t.id)}">
       <div class="task-head">
-        <div class="todo-thumb">${thumbHtml({ img: t.projectView?.previewUrl, label: t.projectView?.latestVersion ? "未设封面" : "制作中" })}</div>
+        <div class="todo-thumb">${thumbHtml({ img: t.projectView?.previewUrl, label: t.projectView?.latestVersion ? "未设封面" : "还没有画面" })}</div>
         <div class="todo-main">
           ${chip(label, pg.blocked ? "stuck" : tone)}
           <h3 class="todo-title">${userText(t.title)}</h3>
           <p class="todo-desc">你在${/^\d/.test(whenText(t.createdAt)) ? " " : ""}${escapeHtml(whenText(t.createdAt))} 交代</p>
           ${first ? `<p class="task-timing">${escapeHtml(first)}</p>` : ""}
         </div>
+        <div class="task-acts">
         ${t.projectId ? `<a class="btn btn-sm" href="/assets/editor/index.html?project=${encodeURIComponent(t.projectId)}">剪辑台</a>` : ""}
         ${act}
+        </div>
       </div>
       ${stepsHtml(pg.stage || 0, { done: t.status === "accepted", cancelled: pg.cancelled })}
       ${pg.blocked ? `<div class="stuck-note" role="alert">卡住了：${userText(pg.blocked.reason)}</div>` : ""}

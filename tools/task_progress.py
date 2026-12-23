@@ -211,8 +211,9 @@ def timing(root: Path, task: dict[str, Any]) -> dict[str, Any]:
     handoffs = (_handoff_times(proj_dir) if proj_dir else []) + [t for t in rejects if t]
     for (prev, _), (cur, ver) in zip(deliveries, deliveries[1:]):
         starts = [t for t in handoffs if prev <= t <= cur]
-        if not starts:  # Agent 没等意见就自己出了新版：起点按上一次交付算
-            starts = [prev]
+        if not starts:  # 要求是在对话里提的，没有记录起点：不拿上次交付充数，间隔可能有好几天
+            out["rounds"].append({"version": ver, "sec": None, "renderSec": render_sec(prev, cur)})
+            continue
         a = min(starts)
         out["rounds"].append({"version": ver, "sec": round(cur - a), "renderSec": render_sec(a, cur)})
     return out

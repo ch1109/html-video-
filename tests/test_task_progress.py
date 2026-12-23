@@ -314,14 +314,14 @@ def test_timing_two_rounds_with_feedback_reject_and_reopen(root: Path):
                              {"version": "v003", "sec": 1320, "renderSec": 68}]
 
 
-def test_timing_round_without_handoff_starts_at_previous_delivery(root: Path):
+def test_timing_round_without_handoff_has_no_duration(root: Path):
     t = _task(root)
     _project(root, "awaiting_review")
     t = _hist(t["id"], root, [
         {"at": "2026-12-10T10:12:00", "by": "agent", "to": "delivered", "version": "v001"},
         {"at": "2026-12-10T10:20:00", "by": "agent", "to": "delivered", "version": "v002"},
     ])
-    assert tp.timing(root, t)["rounds"] == [{"version": "v002", "sec": 480, "renderSec": 0}]
+    assert tp.timing(root, t)["rounds"] == [{"version": "v002", "sec": None, "renderSec": 0}]
 
 
 def test_timing_missing_records_are_none(root: Path):

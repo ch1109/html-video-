@@ -1140,10 +1140,57 @@ async function run() {
     await page.select("#wz-ver", "v003");
     await page.waitForSelector("#wz-accept");
 
+    // S29-AC0.2/0.3：同作品、跨作品、换页面、换版本连续切换 50 次，阶段栏始终 1 条且属于当前作品，没有脚本错误
+    const errorsBefore = pageErrors.length;
+    const oneStrip = async (pid, where) => {
+      await page.waitForFunction((id) => document.querySelector(`.stage-strip[data-project="${id}"]`), {}, pid);
+      await new Promise((r) => setTimeout(r, 120)); // 等观察器和旧页面的回调跑完
+      const strips = await page.$$eval(".stage-strip", (els) => els.map((x) => x.dataset.project));
+      assert.deepEqual(strips, [pid], `${where} 后阶段栏应只有当前作品的 1 条`);
+    };
+    const S15 = "PROJECT-E2E-S15";
+    const hops = [
+      ["换到另一部", "PROJECT-E2E-REV", () => page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-REV"; })],
+      ["回到本作品", S15, () => page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-S15"; })],
+      ["换旧版", S15, async () => { await page.waitForSelector("#wz-ver"); await page.select("#wz-ver", "v001"); }],
+      ["点创作需求", S15, async () => {
+        await page.click('.stage-strip [data-step="brief"]');
+        await page.waitForSelector("#modal-backdrop:not([hidden]) .brief-box");
+        await page.click("#modal-close");
+      }],
+      ["去分镜", S15, async () => {
+        await page.click('.stage-strip [data-step="storyboard"]');
+        await page.waitForFunction(() => location.hash.startsWith("#storyboard/"));
+      }],
+      ["回成片", S15, async () => {
+        await page.click('.stage-strip [data-step="watch"]');
+        await page.waitForSelector("#wz-video");
+      }],
+    ];
+    for (let i = 0; i < 50; i += 1) {
+      const [where, pid, go] = hops[i % hops.length];
+      await go();
+      await oneStrip(pid, `第 ${i + 1} 次（${where}）`);
+    }
+    assert.deepEqual(pageErrors.slice(errorsBefore), [], "切换期间不应有脚本错误");
+    await page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-S15?v=v003"; });
+    await page.waitForFunction(() => document.querySelector("#wz-ver")?.value === "v003" && document.querySelector("#wz-video")?.readyState >= 1);
+    const frameHop = await page.evaluate(async () => {
+      const v = document.querySelector("#wz-video");
+      const seeked = () => new Promise((r) => v.addEventListener("seeked", r, { once: true }));
+      let p = seeked(); v.currentTime = 1; await p;
+      p = seeked(); document.querySelector('[data-frame-step="1"]').click(); await p;
+      const fwd = v.currentTime;
+      p = seeked(); document.querySelector('[data-frame-step="-1"]').click(); await p;
+      return { fwd, back: v.currentTime };
+    });
+    assert.ok(Math.abs(frameHop.fwd - 1 - 1 / 30) < 0.002 && Math.abs(frameHop.back - 1) < 0.002, `逐帧应各走 1 帧：${JSON.stringify(frameHop)}`);
+    await page.waitForSelector("#wz-accept");
+
     // 15. S15-J7：自动检查「没问题」→ 验收（勾选看完）→ 下载面板
     await page.waitForSelector("[data-ack]");
     const ackKey = await page.$eval("[data-ack]", (el) => el.dataset.ack);
-    await page.click("[data-ack]");
+    await page.$eval("[data-ack]", (el) => el.click()); // 侧栏刚载入会重绘，坐标点击可能落在旧节点上
     await page.waitForFunction(() => (document.querySelector("#wz-qc")?.innerText || "").includes("你标了「没问题」"));
     const acks = JSON.parse(fs.readFileSync(path.join(sbx.root, "projects/PROJECT-E2E-S15/review/qc-acks.json"), "utf-8"));
     assert.ok(JSON.stringify(acks).includes(ackKey), "「没问题」应记进 qc-acks.json");

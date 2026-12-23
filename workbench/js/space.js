@@ -19,6 +19,7 @@ export function mountStages(el,ctx) {
   if(!p) return;
   const strip=document.createElement("div");
   strip.className="stage-strip";
+  strip.dataset.project=pid;
   const stages={brief:"创作需求",script:"脚本",style:"风格",storyboard:"分镜",watch:"成片",delivery:"交付"};
   const active = state.route==="review" ? "watch" : state.params.step || state.route;
   const encoded=encodeURIComponent(pid);
@@ -28,6 +29,8 @@ export function mountStages(el,ctx) {
       const tag=routes[k]?"a":"button";
       return `<${tag} ${routes[k]?`href="${routes[k]}"`:""} data-step="${k}" ${active===k?'aria-current="step"':''}>${v}</${tag}>`;
     }).join("")}<button class="reuse-style" data-step="reuse">沿用风格做新视频</button></div>`;
+  // 阶段栏只由这里负责，先清掉重画时留下的旧栏。
+  el.querySelectorAll(".stage-strip").forEach(x=>x.remove());
   el.prepend(strip);
   if(state.route==="storyboard") followProduced(el,ctx);
   const script = () => {

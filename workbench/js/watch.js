@@ -172,7 +172,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   }
 
   function draw() {
-    const strip = el.querySelector('.stage-strip');
+    // 只留本作品的阶段栏；换作品时旧栏绑着上一部，留下会跳错。
+    const strip = [...el.querySelectorAll('.stage-strip')].find((x) => x.dataset.project === pid);
     const format = curExp()?.reviewFormat || del;
     W = Number(format.width || 1080);
     H = Number(format.height || 1920);
@@ -217,8 +218,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
               <summary>更多看片工具</summary>
               <div class="wz-tool-row">
                 ${exps().indexOf(curExp()) > 0 ? `<button class="btn btn-sm" type="button" id="wz-cmp">和上一版并排看</button>` : ""}
-                <button class="btn btn-sm" type="button" data-step="-1">后退一帧</button>
-                <button class="btn btn-sm" type="button" data-step="1">前进一帧</button>
+                <button class="btn btn-sm" type="button" data-frame-step="-1">后退一帧</button>
+                <button class="btn btn-sm" type="button" data-frame-step="1">前进一帧</button>
                 <button class="btn btn-sm" type="button" data-rate="0.5">慢放</button>
                 <button class="btn btn-sm" type="button" data-rate="1">正常速度</button>
                 <button class="btn btn-sm" type="button" id="wz-safe">显示平台遮挡区</button>
@@ -563,9 +564,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       pendingSec = v.currentTime;
       openCompose();
     });
-    el.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    el.querySelectorAll("[data-frame-step]").forEach((b) => b.addEventListener("click", () => {
       v.pause();
-      v.currentTime = Math.max(0, v.currentTime + Number(b.dataset.step) / fps);
+      v.currentTime = Math.max(0, v.currentTime + Number(b.dataset.frameStep) / fps);
     }));
     el.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", () => {
       v.playbackRate = Number(b.dataset.rate);

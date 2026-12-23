@@ -30,7 +30,7 @@ flowchart LR
 - **T0-2 时间异常**：`workbench/js/watch.js:566` 的 `[data-step]` 会选中阶段栏按钮。改成只选播放控制区内的按钮，属性改名 `data-frame-step`；同步检查该文件里其他读取 `data-step` 的地方。`cut-room.js` 用的是自己的容器，不动。
 - **T0-3 双阶段栏**：`watch.js:175` 的 `draw()` 会把旧栏插回，`space.js` 的 `mountStages()` 又加一条。改为 `mountStages()` 是唯一负责人：插入前先移除容器内已有的 `.stage-strip`；`draw()` 只在旧栏属于当前作品时保留。栏上加 `data-project`，点击时核对。
 - **T0-4 任务卡**：`tasks.js` 的 `card()` 把“去看片”“剪辑台”包进一个操作容器，`.task-head` 恢复三列，同时核对 `styles.css` 里两处窄屏规则。封面文案改为：没有成果时写“还没有画面”。
-- **T0-5 返修用时**：`task_progress.timing()` 找不到起点时，`sec` 返回空并标 `selfStarted: true`；页面写“Agent 主动更新”，不显示时长。
+- **T0-5 返修用时**：`task_progress.timing()` 找不到起点时，`sec` 返回空，页面不显示时长。（原计划写“Agent 主动更新”，实际多为用户在对话里提的要求，已取消。）
 - **T0-6 自动测试**：在 `tests/e2e_workbench.mjs` 加一段，跨作品、同作品、跨页面切换共 50 次，断言阶段栏始终 1 条、作品编号正确、脚本错误为 0。
 
 **成果**：不再有错跳、重复栏和离谱用时。
