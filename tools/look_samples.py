@@ -26,6 +26,8 @@ from tools._privacy import privacy_env  # noqa: E402
 
 LookError = lib.LookError
 SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
+# 预览与导出允许的差别：字形边缘抗锯齿受浏览器栅格缓存影响，色差超过 16/255 的像素最多占千分之一
+TOLERANCE = 0.001
 VENDOR = {"matter": "node_modules/matter-js/build/matter.min.js"}
 # 样片页：没有网络、没有表单、没有同源身份；图片、字体、音频只能取自本机工作台
 CSP = ("sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
@@ -146,7 +148,7 @@ def snapshots(root: Path, sample_id: str, folder: Path, times: list[float], **kw
         folder.mkdir(parents=True, exist_ok=True)
         for old in folder.glob("snap-*.png"):
             old.unlink()
-        _export(Path(tmp) / "index.html", ["--snapshots", str(folder), "--times", ",".join(f"{t:.3f}" for t in times),
+        _export(Path(tmp) / "index.html", ["--snapshots", str(folder), "--times", ",".join(f"{t:.9f}" for t in times),
                                            "--width", str(kw.get("width", 1920)), "--height", str(kw.get("height", 1080))])
     return sorted(folder.glob("snap-*.png"))
 
@@ -185,9 +187,50 @@ def loops(root: Path, ids: list[str] | None = None) -> list[dict[str, Any]]:
     return rows
 
 
+def verify(root: Path, sample_id: str, *, aspect: str = "16:9") -> dict[str, Any]:
+    """真实导出核对：乱序跳播的截图，与顺序无损导出的同一帧逐像素比较（容差见 TOLERANCE）。通过才记“真实导出已验证”。"""
+    m = manifest(root, sample_id)
+    w, h = SIZES[aspect]
+    fps, n = 30, round(m["duration"] * 30)
+    picks = [round(n * k) for k in (0.12, 0.27, 0.41, 0.58, 0.73, 0.94)]
+    shuffled = [picks[i] for i in (4, 1, 5, 0, 3, 2)]
+    worst, exact = 0.0, True
+    with tempfile.TemporaryDirectory(prefix="look-verify-") as tmp:
+        t = Path(tmp)
+        shots = snapshots(root, sample_id, t / "s", [f / fps for f in shuffled], width=w, height=h)
+        render(root, sample_id, t / "v.mkv", width=w, height=h, lossless=True)
+        got = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(t / "v.mkv")],
+                             capture_output=True, text=True, check=True).stdout.strip().strip(",")
+        order = {f: i for i, f in enumerate(sorted(shuffled))}
+        expr = "+".join(f"eq(n\\,{f})" for f in sorted(shuffled))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(t / "v.mkv"), "-vf", f"select={expr}", "-fps_mode", "passthrough", str(t / "e%02d.png")], check=True)
+        by_time = _snap_times(shots, [f / fps for f in shuffled])
+        for f in shuffled:
+            a, b = _rgb(by_time[f / fps]), _rgb(t / f"e{order[f] + 1:02}.png")
+            if a != b:
+                off = len(a) if len(a) != len(b) else sum(abs(x - y) > 16 for x, y in zip(a, b)) / 3
+                worst, exact = max(worst, off / (w * h)), False
+    ok = int(got) == n and worst <= TOLERANCE
+    row = {"id": sample_id, "aspect": aspect, "frames": int(got), "expected": n, "exact": exact, "offShare": round(worst, 6), "pass": ok}
+    if ok:
+        lib.add_evidence(root, sample_id, {"type": "export", **{k: row[k] for k in ("aspect", "frames", "exact", "offShare")}, "fps": fps})
+    return row
+
+
+def _rgb(path: Path) -> bytes:
+    return subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+
+
+def _snap_times(shots: list[Path], times: list[float]) -> dict[float, Path]:
+    """导出器按传入次序编号截图。"""
+    if len(shots) != len(times):
+        raise LookError("EXPORT_FAILED", f"应有 {len(times)} 张截图，实际 {len(shots)} 张", 500)
+    return dict(zip(times, shots))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="样片装配与导出")
-    ap.add_argument("cmd", choices=("sheet", "render", "loops"))
+    ap.add_argument("cmd", choices=("sheet", "render", "loops", "verify"))
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--out", default="")
@@ -201,6 +244,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.cmd == "loops":
             print(json.dumps(loops(ROOT, a.ids or None), ensure_ascii=False))
+        elif a.cmd == "verify":
+            rows = [verify(ROOT, i, aspect="9:16" if h > w else "16:9") for i in a.ids or sorted(lib.samples(ROOT))]
+            print(json.dumps(rows, ensure_ascii=False))
+            return 0 if all(r["pass"] for r in rows) else 1
         elif a.cmd == "render":
             print(json.dumps(render(ROOT, a.ids[0], Path(a.out).resolve(), lossless=a.lossless, **kw), ensure_ascii=False))
         else:

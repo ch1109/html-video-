@@ -1,0 +1,5 @@
+{
+  "id": "E014", "title": "共享边界变形", "kind": "effect", "effect": true, "uses": ["E014"], "duration": 4, "poster": 1.65,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["DOM"], "note": "中性底版，只演示动作本身。",
+  "params": [{"key": "title", "label": "标题", "type": "text", "max": 12, "role": "title", "default": "同一份文档"}]
+}

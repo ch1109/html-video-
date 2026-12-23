@@ -1,0 +1,8 @@
+{
+  "id": "E031", "title": "柱镜扫移", "kind": "effect", "effect": true, "uses": ["E031"], "duration": 4, "poster": 1.9,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["WebGL"], "note": "中性底版，只演示动作本身。",
+  "params": [
+    {"key": "ribs", "label": "玻璃条数", "type": "number", "min": 8, "max": 60, "step": 1, "default": 26},
+    {"key": "shift", "label": "位移（画宽的百分之几）", "type": "number", "min": 0.5, "max": 3, "step": 0.1, "default": 3}
+  ]
+}

@@ -22,7 +22,7 @@ AVSLook.effect("E024", {
     const frames = lines.map((l) => el(stage, { position: "absolute", left: l.x - 6, top: l.y - 2, width: l.x2 - l.x + 12, height: l.h + 6, border: `2px solid ${mark}`, zIndex: 5 }));
     const srcSize = parseFloat(getComputedStyle(source[0]).fontSize);
     const ink = getComputedStyle(source[0]).color, out = getComputedStyle(target).color;
-    const fly = source.map((s, i) => el(stage, { position: "absolute", left: 0, top: 0, fontWeight: 900, fontSize: size, lineHeight: to[i].h + "px", whiteSpace: "pre", transformOrigin: "0 0", zIndex: 6, willChange: "transform" }, s.textContent));
+    const fly = source.map((s, i) => el(stage, { position: "absolute", left: 0, top: 0, fontWeight: 900, fontSize: size, lineHeight: to[i].h + "px", whiteSpace: "pre", transformOrigin: "0 0", zIndex: 6 }, s.textContent));
     // 按「落点行 × 原文行」分成短语，每条短语是一张荧光纸条：飞行途中整句可读，字不会互相穿过
     const rows = [], groups = [];
     to.forEach((r, i) => {

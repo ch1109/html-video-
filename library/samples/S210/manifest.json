@@ -1,0 +1,11 @@
+{
+  "id": "S210", "title": "棱镜排版", "kind": "style", "effect": false, "uses": ["E031"], "duration": 8, "poster": 2.6,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["WebGL"], "note": "背景为程序绘制的几何静物，正式使用时换成你的产品画面。",
+  "tests": ["graphic", "bilingual"],
+  "params": [
+    {"key": "title", "label": "标题（用 / 换行）", "type": "text", "max": 16, "role": "headline", "default": "看清/形状"},
+    {"key": "sub", "label": "说明", "type": "text", "max": 44, "role": "sub", "default": "光扫过去之前，你只看见颜色。扫过去之后，才看见东西本身。"},
+    {"key": "date", "label": "落款", "type": "text", "max": 14, "role": "stamp", "default": "新系列"},
+    {"key": "tone", "label": "配色", "type": "choice", "options": {"ember": "橙与钴蓝", "moss": "黄与墨绿"}, "default": "ember"}
+  ]
+}

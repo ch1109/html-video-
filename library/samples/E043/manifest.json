@@ -1,0 +1,5 @@
+{
+  "id": "E043", "title": "刚体落字", "kind": "effect", "effect": true, "uses": ["E043"], "vendor": ["matter"], "duration": 5, "poster": 1.5,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["Matter.js"], "note": "中性底版，只演示动作本身。",
+  "params": [{"key": "text", "label": "文字", "type": "text", "max": 8, "role": "close", "default": "字有重量"}]
+}

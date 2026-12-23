@@ -1,0 +1,14 @@
+{
+  "id": "S187", "title": "双城同刻", "kind": "style", "effect": false, "uses": ["E008"], "duration": 7, "poster": 2.3,
+  "mode": "prerendered", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["Blender 预渲染", "Canvas 2D"], "audio": "ambience.ogg",
+  "note": "车与城市是三维示意，不是实拍。正式使用时换成你自己的两段同方向动作素材。画面内容固定，只能改文字。",
+  "tests": ["person", "bilingual"],
+  "params": [
+    {"key": "placeA", "label": "左城", "type": "text", "max": 10, "role": "placeA", "default": "上海"},
+    {"key": "timeA", "label": "左城时间", "type": "text", "max": 5, "role": "timeA", "default": "18:42"},
+    {"key": "placeB", "label": "右城", "type": "text", "max": 10, "role": "placeB", "default": "里斯本"},
+    {"key": "timeB", "label": "右城时间", "type": "text", "max": 5, "role": "timeB", "default": "10:42"},
+    {"key": "line", "label": "合拢时的一句话", "type": "text", "max": 20, "role": "close", "default": "关上一扇，推开一扇"},
+    {"key": "note", "label": "画面说明", "type": "text", "max": 16, "default": "三维示意，非实拍"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "S222", "title": "铅字重力场", "kind": "style", "effect": false, "uses": ["E043"], "vendor": ["matter"], "duration": 8, "poster": 1.55,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["Matter.js", "DOM"], "note": "物理轨迹提前算好，拖动和导出结果一致。",
+  "tests": ["long", "policy", "graphic"],
+  "params": [
+    {"key": "title", "label": "标题（用 / 分行，每行最多 7 字）", "type": "text", "max": 22, "role": "headline", "default": "话说得重/不如落得稳"},
+    {"key": "key", "label": "标红的字", "type": "text", "max": 3, "role": "key", "default": "稳"},
+    {"key": "body", "label": "正文", "type": "text", "max": 70, "role": "body", "default": "观点要站得住，先看它落在哪条事实上。没有基线的重话，只会砸到自己。"},
+    {"key": "by", "label": "署名", "type": "text", "max": 14, "role": "stamp", "default": "观点"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "S180", "title": "动词剧场", "kind": "style", "effect": false, "uses": ["E001"], "duration": 10, "poster": 1.2,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["DOM", "CSS transform", "clip-path"],
+  "note": "动作由句子里的动词决定，认识推、拉、拆、合、挤及近义字；没有这些字时按挤压处理。",
+  "tests": ["long", "policy", "graphic"],
+  "params": [
+    {"key": "beat1", "label": "第一句", "type": "text", "max": 8, "role": "beat1", "default": "先拆开问题"},
+    {"key": "beat2", "label": "第二句", "type": "text", "max": 8, "role": "beat2", "default": "再拉近客户"},
+    {"key": "beat3", "label": "第三句", "type": "text", "max": 8, "role": "beat3", "default": "推掉旧流程"},
+    {"key": "beat4", "label": "第四句", "type": "text", "max": 8, "role": "beat4", "default": "把时间挤出来"},
+    {"key": "close", "label": "结论", "type": "text", "max": 12, "role": "close", "default": "方案都是动词"}
+  ]
+}

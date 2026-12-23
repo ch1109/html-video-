@@ -1,0 +1,14 @@
+{
+  "id": "S193", "title": "对象接力", "kind": "style", "effect": false, "uses": ["E014"], "duration": 10, "poster": 7.6,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16"], "tech": ["DOM"], "note": "界面为示意，不对应某个真实产品。",
+  "tests": ["long", "bilingual", "data"],
+  "params": [
+    {"key": "folder", "label": "文件夹名", "type": "text", "max": 12, "default": "本周材料"},
+    {"key": "title", "label": "文档标题", "type": "text", "max": 14, "role": "title", "default": "客户回访记录"},
+    {"key": "p1", "label": "要点一", "type": "text", "max": 24, "role": "p1", "default": "多数人卡在第二步的身份核对"},
+    {"key": "p2", "label": "要点二", "type": "text", "max": 24, "role": "p2", "default": "提示写得太长，没有人读完"},
+    {"key": "p3", "label": "要点三", "type": "text", "max": 24, "role": "p3", "default": "改成一次只问一个问题"},
+    {"key": "ask", "label": "给 AI 的话", "type": "text", "max": 20, "role": "ask", "default": "把重点整理成一页汇报"},
+    {"key": "result", "label": "成果页副标题", "type": "text", "max": 24, "role": "result", "default": "从原文划线处整理，共三条"}
+  ]
+}

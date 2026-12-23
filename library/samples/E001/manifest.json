@@ -1,0 +1,9 @@
+{
+  "id": "E001", "title": "字义挤压", "kind": "effect", "effect": true, "uses": ["E001"], "duration": 3, "poster": 1.1,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["DOM", "CSS transform"], "note": "中性底版，只演示动作本身。",
+  "params": [
+    {"key": "left", "label": "左侧字", "type": "text", "max": 4, "default": "把时间"},
+    {"key": "key", "label": "被挤压的字", "type": "text", "max": 2, "default": "挤"},
+    {"key": "right", "label": "右侧字", "type": "text", "max": 4, "default": "出来"}
+  ]
+}
