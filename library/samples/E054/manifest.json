@@ -1,0 +1,49 @@
+{
+  "id": "E054",
+  "title": "刻度下潜",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E054"
+  ],
+  "duration": 6.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "DOM",
+    "CSS transform"
+  ],
+  "note": "中性底版，只演示动作本身。",
+  "tests": [],
+  "params": [
+    {
+      "key": "a",
+      "label": "第一层",
+      "type": "text",
+      "max": 12,
+      "role": "p1",
+      "default": "第一层"
+    },
+    {
+      "key": "b",
+      "label": "第二层",
+      "type": "text",
+      "max": 12,
+      "role": "p2",
+      "default": "第二层"
+    },
+    {
+      "key": "c",
+      "label": "第三层",
+      "type": "text",
+      "max": 12,
+      "role": "p3",
+      "default": "第三层"
+    }
+  ]
+}

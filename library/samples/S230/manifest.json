@@ -1,0 +1,108 @@
+{
+  "id": "S230",
+  "title": "横向时间长桌",
+  "kind": "style",
+  "effect": false,
+  "uses": [
+    "E051"
+  ],
+  "duration": 13,
+  "poster": 3.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "CSS 3D"
+  ],
+  "note": "桌上物件是示意道具，不是历史实物。",
+  "tests": [
+    "long",
+    "data"
+  ],
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "max": 20,
+      "role": "title",
+      "default": "一家小店的一年"
+    },
+    {
+      "key": "tag",
+      "label": "角标",
+      "type": "text",
+      "max": 12,
+      "role": "stamp",
+      "default": "虚构示例"
+    },
+    {
+      "key": "d1",
+      "label": "第 1 站时间",
+      "type": "text",
+      "max": 6,
+      "role": "mark1",
+      "default": "三月"
+    },
+    {
+      "key": "t1",
+      "label": "第 1 站内容",
+      "type": "text",
+      "max": 30,
+      "role": "p1",
+      "default": "租下街角铺面，先收到一封房东来信"
+    },
+    {
+      "key": "d2",
+      "label": "第 2 站时间",
+      "type": "text",
+      "max": 6,
+      "role": "mark2",
+      "default": "六月"
+    },
+    {
+      "key": "t2",
+      "label": "第 2 站内容",
+      "type": "text",
+      "max": 30,
+      "role": "p2",
+      "default": "账本第一次对不上，少了三百块"
+    },
+    {
+      "key": "d3",
+      "label": "第 3 站时间",
+      "type": "text",
+      "max": 6,
+      "role": "mark3",
+      "default": "九月"
+    },
+    {
+      "key": "t3",
+      "label": "第 3 站内容",
+      "type": "text",
+      "max": 30,
+      "role": "p3",
+      "default": "停业三天，把流程重写成四步"
+    },
+    {
+      "key": "d4",
+      "label": "第 4 站时间",
+      "type": "text",
+      "max": 6,
+      "role": "mark4",
+      "default": "十二月"
+    },
+    {
+      "key": "t4",
+      "label": "第 4 站内容",
+      "type": "text",
+      "max": 30,
+      "role": "result",
+      "default": "换了新锁，也换了新的记账办法"
+    }
+  ]
+}

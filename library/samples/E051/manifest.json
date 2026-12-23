@@ -1,0 +1,49 @@
+{
+  "id": "E051",
+  "title": "纵转横行",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E051"
+  ],
+  "duration": 7,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "DOM",
+    "CSS transform"
+  ],
+  "note": "中性底版，只演示动作本身。",
+  "tests": [],
+  "params": [
+    {
+      "key": "a",
+      "label": "第一站",
+      "type": "text",
+      "max": 16,
+      "role": "p1",
+      "default": "从上面进来"
+    },
+    {
+      "key": "b",
+      "label": "第二站",
+      "type": "text",
+      "max": 16,
+      "role": "p2",
+      "default": "字多的地方停得久一点"
+    },
+    {
+      "key": "c",
+      "label": "第三站",
+      "type": "text",
+      "max": 16,
+      "role": "p3",
+      "default": "到头停住"
+    }
+  ]
+}

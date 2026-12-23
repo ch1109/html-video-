@@ -1,0 +1,123 @@
+{
+  "id": "S233",
+  "title": "纵向深井",
+  "kind": "style",
+  "effect": false,
+  "uses": [
+    "E054"
+  ],
+  "duration": 11,
+  "poster": 4.3,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "CSS transform"
+  ],
+  "note": "金额为示例；深度是流程示意，不是真实深度。",
+  "tests": [
+    "data",
+    "long"
+  ],
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "max": 16,
+      "role": "title",
+      "default": "一千元去了哪"
+    },
+    {
+      "key": "tag",
+      "label": "标注",
+      "type": "text",
+      "max": 12,
+      "default": "示例账单",
+      "role": "stamp"
+    },
+    {
+      "key": "start",
+      "label": "起始金额（0 为不显示金额）",
+      "type": "number",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "role": "start",
+      "default": 1000
+    },
+    {
+      "key": "unit",
+      "label": "单位",
+      "type": "text",
+      "max": 3,
+      "default": "元"
+    },
+    {
+      "key": "n1",
+      "label": "第 1 层",
+      "type": "text",
+      "max": 20,
+      "role": "p1",
+      "default": "顾客退款"
+    },
+    {
+      "key": "v1",
+      "label": "第 1 层扣掉",
+      "type": "number",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "role": "v1",
+      "default": 60
+    },
+    {
+      "key": "n2",
+      "label": "第 2 层",
+      "type": "text",
+      "max": 20,
+      "role": "p2",
+      "default": "平台手续费"
+    },
+    {
+      "key": "v2",
+      "label": "第 2 层扣掉",
+      "type": "number",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "role": "v2",
+      "default": 25
+    },
+    {
+      "key": "n3",
+      "label": "第 3 层",
+      "type": "text",
+      "max": 20,
+      "role": "p3",
+      "default": "运费补差"
+    },
+    {
+      "key": "v3",
+      "label": "第 3 层扣掉",
+      "type": "number",
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "role": "v3",
+      "default": 15
+    },
+    {
+      "key": "close",
+      "label": "井底的话",
+      "type": "text",
+      "max": 14,
+      "role": "close",
+      "default": "到账 900 元"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "S002",
+  "title": "瑞士国际主义",
+  "kind": "style",
+  "effect": false,
+  "uses": [],
+  "duration": 8,
+  "poster": 6.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "DOM",
+    "CSS transform"
+  ],
+  "note": "数量为示例，请换成你自己的数字。",
+  "tests": [
+    "data",
+    "long"
+  ],
+  "params": [
+    {
+      "key": "headline",
+      "label": "标题（用 / 分两行）",
+      "type": "text",
+      "max": 16,
+      "role": "headline",
+      "default": "每一千元/少了一百"
+    },
+    {
+      "key": "sub",
+      "label": "说明",
+      "type": "text",
+      "max": 48,
+      "role": "sub",
+      "default": "示例账单：分成十份，有一份没有到账。"
+    },
+    {
+      "key": "stamp",
+      "label": "左上角小字",
+      "type": "text",
+      "max": 16,
+      "role": "stamp",
+      "default": "示例账单"
+    },
+    {
+      "key": "total",
+      "label": "一共几份",
+      "type": "number",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "role": "total",
+      "default": 10
+    },
+    {
+      "key": "part",
+      "label": "其中几份落下（0 为不画）",
+      "type": "number",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "role": "part",
+      "default": 1
+    }
+  ]
+}

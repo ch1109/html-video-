@@ -316,3 +316,19 @@ def test_palette_check_accepts_dimmed_palette_but_not_foreign_color(tmp_path):
         f = tmp_path / f"{name}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={color}:s=128x128:d=1", "-pix_fmt", "yuv420p", str(f)], check=True)
         assert low <= look_review._palette_share(f, colors, 0, 1) <= high
+
+
+def test_shared_copy_never_keeps_example_numbers():
+    """换上没有数字的测试内容时，样片自带的示例金额要归零。"""
+    from tools import look_samples
+    m = {"params": [{"key": "start", "type": "number", "role": "start", "min": 0, "max": 9999, "default": 1000},
+                    {"key": "total", "type": "number", "role": "total", "min": 4, "max": 12, "default": 10},
+                    {"key": "size", "type": "number", "min": 0, "max": 9, "default": 5}]}
+    assert look_samples.test_params(ROOT, m, {"text": {}}) == {"start": 0, "total": 4}
+    assert look_samples.test_params(ROOT, m, {"text": {"start": 12000, "total": 8}}) == {"start": 9999, "total": 8}
+
+
+def test_recommend_understands_everyday_wording():
+    from tools import look_recommend
+    for q in ("解释月食怎么发生，给小学生", "合同条款里的坑，提醒老板"):
+        assert look_recommend.recommend(ROOT, q)["items"], q

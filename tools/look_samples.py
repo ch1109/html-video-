@@ -76,6 +76,9 @@ def test_params(root: Path, m: dict[str, Any], test: dict[str, Any]) -> dict[str
         v = (test.get("text") or {}).get(p.get("role") or "")
         if isinstance(v, str) and v and p["type"] == "text":
             out[p["key"]] = v[: p.get("max", 200)]
+        elif p["type"] == "number" and p.get("role") and "max" in p:
+            # 测试内容没给数字就归零，样片据此不显示数量；不能让示例数字配上别的文案
+            out[p["key"]] = min(p["max"], max(p["min"], v if type(v) in (int, float) else 0))
     if (test.get("text") or {}).get("quote") and "quote" in out:
         for k in ("before", "after"):  # 换了原句，默认的上下文就不再属于同一份文件
             if any(p["key"] == k for p in m["params"]):
