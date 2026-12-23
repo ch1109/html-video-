@@ -83,6 +83,9 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
+### S29 以作品为中心的工作台改版（2026-12-23，规划完成，未开发）
+- 入口 `specs/S29-work-centric/README.md`，进度只记在同目录 `TASKS.md`。先做阶段 0 和 1。
+
 ### V3 剪辑台（2026-12-23，单一来源：`specs/V3/loop.md`，协议：`specs/edit.md`）
 - 人工剪辑写在 `edit/timeline.json`，引擎出片不读它。引擎版会记 `omitsEdit`，看片页标「不含人工剪辑」，批准前须确认。
 - 独立动画按片段固定画面版本（`canvasSrc`，快照在 `edit/canvas/`）。改 `output_video.html` 前先 `edit.open`，改完逐镜 `upgradeCanvas`。工程尚未固定时先改源文件，旧画面找不回来。
