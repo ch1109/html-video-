@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>什么算数据</title>
+<style>
+  /* 字号只有三档：30 / 52 / 150；字重只有两档：400 / 900 */
+  :root { --bg:#0b1e20; --paper:#f1ebdd; --ink:#17282a; --mark:#e9ff3d; --red:#d6362b; --read:#a9c7c4; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:var(--bg); overflow:hidden; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--paper);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+    font-size:30px; font-weight:400; font-kerning:none; transform-origin:0 0; }
+  .a { position:absolute; white-space:nowrap; }
+  .m { font-size:52px; }
+  .b { font-weight:900; }
+
+  /* 原页窗口：第 1–7 栏 */
+  #win { left:70px; top:70px; width:1030px; height:940px; overflow:hidden; background:var(--paper); color:var(--ink); }
+  #page { position:absolute; left:0; top:0; width:1030px; height:940px; }
+  #page .a { left:46px; line-height:66px; }
+  #page .wrap { width:938px; white-space:normal; line-break:strict; }
+  .bar { position:absolute; left:46px; height:12px; background:#cfc8b8; }
+  #light { position:absolute; top:-100px; width:150px; height:1140px; background:#fff; opacity:.28; }
+  #foot { position:absolute; left:0; bottom:0; width:1030px; height:64px; background:var(--paper); border-top:2px solid var(--ink); padding-left:46px; line-height:62px; }
+  #dim { left:70px; top:70px; width:1030px; height:940px; background:var(--bg); opacity:0; z-index:3; }
+
+  /* 侧栏：第 8–12 栏，x = 1120 */
+  .side { left:1120px; }
+  #title { top:66px; font-size:150px; line-height:170px; letter-spacing:-5px; }
+  #rule { top:255px; width:730px; height:12px; background:var(--paper); transform-origin:0 50%; }
+  #meta { top:290px; line-height:46px; }
+  #qlabel { top:407px; line-height:44px; color:var(--mark); font-weight:900; }
+  #ghost { top:465px; width:730px; line-height:1.42; visibility:hidden; }
+  #split { top:644px; width:730px; height:2px; background:var(--read); transform-origin:0 50%; }
+  #rlabel { top:676px; width:92px; line-height:46px; padding-left:16px; background:var(--red); color:#fff; font-weight:900; }
+  .read { color:var(--read); letter-spacing:-1px; }
+  #ex1 { top:744px; line-height:74px; }
+  #ex2 { top:818px; line-height:74px; }
+  #why { top:926px; line-height:46px; }
+  #squeeze { left:1270px; top:765px; line-height:80px; color:var(--read); }
+  #squeeze span { display:inline-block; }
+  #sum { top:910px; line-height:46px; }
+
+  .mark { position:absolute; background:var(--mark); transform-origin:0 50%; mix-blend-mode:multiply; z-index:4; }
+  .frame { position:absolute; border:3px solid var(--ink); outline:3px solid var(--mark); z-index:5; }
+  .fly { position:absolute; left:0; top:0; white-space:pre; font-size:52px; font-weight:900; transform-origin:0 0; z-index:6; }
+  .fly i { display:block; font-style:normal; }
+  .fly .slip { position:absolute; left:0; top:0; width:100%; height:100%; background:var(--mark); color:var(--ink); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="a" id="win">
+    <div id="page">
+      <div class="a m b" style="top:-360px">中华人民共和国数据安全法</div>
+      <div class="a b" style="top:-262px">第一章　总则</div>
+      <div class="a" style="top:-182px">（前文从略）</div>
+      <div class="bar" style="top:-84px;width:930px"></div>
+      <div class="bar" style="top:-34px;width:880px"></div>
+      <div class="bar" style="top:16px;width:930px"></div>
+      <div class="bar" style="top:66px;width:610px"></div>
+      <div class="bar" style="top:146px;width:900px"></div>
+      <div class="a" style="top:230px"><b>第三条</b>　<span class="src">本法所称数据，是指任何以电子</span><span class="src">或者其他方式对信息的记录。</span></div>
+      <div class="a wrap" style="top:320px">数据处理，包括数据的收集、存储、使用、加工、传输、提供、公开等。</div>
+      <div class="a wrap" style="top:476px">数据安全，是指通过采取必要措施，确保数据处于有效保护和合法利用的状态，以及具备保障持续安全状态的能力。</div>
+      <div class="a" style="top:646px">（后文从略）</div>
+      <div class="bar" style="top:744px;width:930px"></div>
+      <div class="bar" style="top:794px;width:720px"></div>
+    </div>
+    <div id="light"></div>
+    <div id="foot">重排页 · 非扫描件</div>
+  </div>
+  <div class="a" id="dim"></div>
+
+  <div class="a side b" id="title">什么算数据</div>
+  <div class="a side" id="rule"></div>
+  <div class="a side" id="meta">《中华人民共和国数据安全法》<br>第一章 总则 · 第三条第一款</div>
+  <div class="a side" id="qlabel">原文</div>
+  <div class="a side m b" id="ghost"><div><span></span></div><div><span></span></div></div>
+
+  <div class="a side" id="split"></div>
+  <div class="a side" id="rlabel">解读</div>
+  <div class="a side m read" id="ex1"><span class="ex">纸质表格、</span><span class="ex">聊天记录、</span></div>
+  <div class="a side m read" id="ex2"><span class="ex">录音</span><span class="ex">都算。</span></div>
+  <div class="a side read" id="why">理由：无论电子还是其他方式，都是记录。</div>
+
+  <div class="a m" id="squeeze"><span id="sl">信息的</span><span id="sk" class="b">记录</span><span id="sr">都算数据</span></div>
+  <div class="a side read" id="sum">纸质表格、聊天记录、录音都算。</div>
+</div>
+
+<script>
+(async () => {
+  "use strict";
+  const DURATION = 14;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = {
+    lin: (x) => x, in: (x) => x ** 3, out: (x) => 1 - (1 - x) ** 3,
+    io: (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2),
+    sine: (x) => 0.5 - Math.cos(Math.PI * x) / 2,
+    back: (x) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2,
+  };
+  const seg = (t, a, b, fn = ease.io) => fn(clamp((t - a) / (b - a)));
+
+  await document.fonts.ready;
+
+  const stage = $("#stage");
+  const make = (cls, css) => {
+    const n = document.createElement("div");
+    n.className = cls;
+    Object.assign(n.style, css);
+    stage.appendChild(n);
+    return n;
+  };
+  const rect = (n) => { const r = n.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+
+  /* 测量：此时原页处于停稳位置，舞台未缩放 */
+  const source = $$(".src");
+  const slots = $$("#ghost span");
+  source.forEach((s, i) => { slots[i].textContent = s.textContent; });
+  const from = source.map(rect);
+  const to = slots.map(rect);
+  const x1 = from[0].x, x2 = from[1].x + from[1].w, ly = from[0].y, lh = from[0].h;
+
+  const under = make("mark", { left: x1 + "px", top: ly + lh * 0.62 + "px", width: x2 - x1 + "px", height: lh * 0.36 + "px" });
+  const frame = make("frame", { left: x1 - 8 + "px", top: ly - 4 + "px", width: x2 - x1 + 16 + "px", height: lh + 8 + "px" });
+
+  /* 纸条：文字直接取自原页节点。下层是落点字色，上层是荧光纸条，纸条退去即换色 */
+  const fly = source.map((s, i) => {
+    const n = make("fly", { lineHeight: to[i].h + "px" });
+    const base = document.createElement("i");
+    const slip = document.createElement("i");
+    slip.className = "slip";
+    base.textContent = slip.textContent = s.textContent;
+    n.append(base, slip);
+    return { n, base, slip };
+  });
+  /* 下半句先走，上半句随后，两张纸条途中不相叠 */
+  const startAt = [3.30, 2.87];
+  const small = parseFloat(getComputedStyle(source[0]).fontSize) / 52;
+
+  const exs = $$(".ex");
+  const sl = $("#sl"), sk = $("#sk"), sr = $("#sr");
+  const kw = sk.getBoundingClientRect().width;
+  sk.style.transformOrigin = "50% 60%";
+
+  const op = (sel, v) => { const n = $(sel); n.style.opacity = v; n.style.visibility = v > 0 ? "visible" : "hidden"; };
+  const wipe = (n, k) => { n.style.clipPath = `inset(0 ${100 * (1 - k)}% 0 0)`; n.style.visibility = k > 0 ? "visible" : "hidden"; };
+
+  function seek(time) {
+    const t = clamp(+time || 0, 0, DURATION);
+
+    /* 放映窗打开，原页上移到条文处停稳（机位固定） */
+    $("#win").style.clipPath = `inset(0 0 ${100 * (1 - seg(t, 0, 0.45, ease.out))}% 0)`;
+    $("#page").style.transform = `translateY(${560 * (1 - seg(t, 0.45, 1.65))}px)`;
+    const sweep = seg(t, 0.1, 1.2, ease.sine);
+    $("#light").style.transform = `translateX(${lerp(-260, 1140, sweep)}px) rotate(8deg)`;
+
+    $("#rule").style.transform = `scaleX(${seg(t, 0.1, 0.7, ease.out)})`;
+    op("#meta", seg(t, 1.07, 1.8, ease.out));
+
+    /* 原句牵出：划线 → 定位框 → 纸条移动放大 → 换字色 */
+    under.style.transform = `scaleX(${seg(t, 1.9, 2.7, ease.sine)})`;
+    frame.style.opacity = seg(t, 2.63, 2.9, ease.out);
+    op("#qlabel", seg(t, 2.87, 3.2, ease.out));
+    fly.forEach((f, i) => {
+      const at = startAt[i];
+      const k = seg(t, at, at + 0.9);
+      const land = seg(t, at + 0.9, at + 1.6, ease.io);
+      f.n.style.visibility = t > at ? "visible" : "hidden";
+      f.n.style.transform = `translate(${lerp(from[i].x, to[i].x, k)}px,${lerp(from[i].y, to[i].y, k)}px) scale(${lerp(small, 1, k)})`;
+      f.base.style.visibility = land > 0 ? "inherit" : "hidden";
+      f.slip.style.clipPath = `inset(${100 * land}% 0 0 0)`;
+    });
+
+    /* 原页压暗，视线交给侧栏 */
+    $("#dim").style.opacity = 0.26 * seg(t, 4.23, 5.23);
+
+    /* 解读 */
+    $("#split").style.transform = `scaleX(${seg(t, 6.6, 7.0, ease.out)})`;
+    op("#rlabel", seg(t, 6.6, 6.9, ease.out));
+    [6.9, 7.6, 8.3, 9.0].forEach((at, i) => wipe(exs[i], seg(t, at, at + 0.35, ease.out)));
+    const leave = 1 - seg(t, 10.7, 11.0);
+    op("#ex1", leave);
+    op("#ex2", leave);
+    op("#why", seg(t, 9.4, 9.8, ease.out) * leave);
+
+    /* 字义挤压：冲入 → 压到 75% → 顶住 → 松开复原 */
+    const appear = seg(t, 11.0, 11.3, ease.out);
+    op("#squeeze", appear);
+    op("#sum", appear);
+    const width = t < 11.8 ? 1
+      : t < 12.4 ? lerp(1, 0.75, seg(t, 11.8, 12.03, ease.out))
+      : lerp(0.75, 1, seg(t, 12.4, 12.87, ease.back));
+    const s = clamp(width, 0.75, 1.04);
+    const gap = (kw * (1 - s)) / 2;
+    const come = (1 - seg(t, 11.33, 11.8, ease.in)) * 110;
+    sk.style.transform = `scaleX(${s})`;
+    sl.style.transform = `translateX(${gap - come}px)`;
+    sr.style.transform = `translateX(${come - gap}px)`;
+
+    /* 收线：荧光退成细线，定位框留下 */
+    const end = seg(t, 13.4, 13.9);
+    under.style.clipPath = `inset(${80 * end}% 0 0 0)`;
+  }
+
+  window.seekTo = seek;
+  seek(0);
+
+  /* 仅预览用：窗口较小时整体缩放；地址后加 #play 可实时播放 */
+  const fitView = () => {
+    const k = Math.min(1, innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = k < 1 ? `scale(${k})` : "none";
+  };
+  addEventListener("resize", fitView);
+  fitView();
+  window.__ready = true;
+  if (location.hash === "#play") {
+    let t0 = null;
+    const tick = (now) => {
+      if (t0 === null) t0 = now;
+      seek(((now - t0) / 1000) % DURATION);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

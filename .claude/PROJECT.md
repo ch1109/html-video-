@@ -83,6 +83,15 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
+### S30 风格与动效库（2026-12-24，见 ADR-020 与 `specs/S30-look-library/`）
+- 库在 `library/`，作品选择在 `projects/<ID>/review/look/`。改样片源码后跑 `tools/look_samples.py verify <ID>`（竖屏加 `--size 1080x1920`）和 `loops <ID>`，否则“已验证”自动失效、循环预览过期。
+- 待用户：真人测试与审美验收四项（`tasks.md` 末尾）；28 条旧集锦对应关系确认。
+- 踩坑：
+  - 导演页面的 `window.__ready` 必须是布尔 `true`，给 Promise 会让检查等满 60 秒；
+  - 已出过片的导演工程改稿，先 `project_state.py --to revising` 再预览、检查、渲染；
+  - 用 puppeteer 查内存泄漏时，`waitForSelector` 返回的句柄会自己留住整页节点，要用 `waitForFunction`；
+  - `tests/e2e_work_state.mjs` 的“制作中”一步在改动前的提交上同样失败，与 S30 无关。
+
 ### S29 以作品为中心的工作台改版（2026-12-23，阶段 0–4 完成）
 - 入口 `specs/S29-work-centric/README.md`，进度只记在同目录 `TASKS.md`。
 - 作品状态只在 `tools/work_state.py` 算一次，接口里是 `workState`；页面用 `ui.js` 的 `workChip` / `workButton` / `bindWork`，不要再在前端推导。改了 Python 要重启工作台，否则新页面拿不到字段。

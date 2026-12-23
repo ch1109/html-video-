@@ -17,6 +17,8 @@ NM = ROOT / "node_modules"
 
 # id → npm 包、(源文件, 目标文件) 列表、import map、依赖、许可。源路径相对 node_modules（seeded 相对仓库根）。
 LIBS: dict[str, dict] = {
+    "matter-js": {"package": "matter-js", "files": [("matter-js/build/matter.min.js", "matter.min.js")],
+                  "imports": {}, "requires": [], "license": "MIT"},
     "three": {"package": "three", "files": [("three/build/three.module.js", "three.module.js"),
                                             ("three/build/three.core.js", "three.core.js")],
               "imports": {"three": "three.module.js"}, "requires": [], "license": "MIT"},

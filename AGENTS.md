@@ -37,6 +37,14 @@
 - 接手后保存 claimId，按 references 中的 baseVersion、位置、保留范围和退回补充说明修订。导出新版后，用 feedback.complete 带 projectId、claimId、version、fixes（每项含 feedbackId、note 和 change）批量回填。change 写新版里真正改动的 startSec、endSec，viewSec 写最能看清改动的一刻，kept 写没动的地方，用户确认时会先停在 viewSec。改动贯穿全片时照实写全片。接手后动手前用 feedback.mark 的 in_progress 加 note 和 claimId 写一句准备怎么改、哪里不动，用户能在看片页看到。冲突时重新读取 feedback.resume。既有单条流程可用 feedback.mark，重新接手的意见带上本轮 claimId。有关联任务时用 task.deliver 同步最新版本。验收仍由本人决定。
 - 明确在线等候审片时，用 feedback.claim 按项目带 waitSec 30 续等。只处理已提交的用户意见。工作台不会唤醒已结束的制作会话。详见 specs/V3/comfort.md。
 
+## 风格与动效（S30）
+
+- `studio.brief` 带 projectId 时，最前面就是这部作品的「视觉创作指令」。照它做，读完调 `look.ack` 写一句准备怎么用，再动手。选择变了要重读重签。
+- 用户说想要什么感觉时，用 `library.recommend`（把理解写进 intent，含不要什么）给 2–3 个方向；定了用 `look.preview` 看冲突，再 `look.apply`。动效尽量限定到镜头或时间段，不铺满全片。
+- 要用现成动效，调 `look.install` 复制模块，不改库里的源码。用户锁定的项不能动。
+- 出片后调 `look.evaluate`，把偏差如实告诉用户。看片判断由用户填，不代填。
+- 改进资产只能用 `library.propose`，由用户在工作台决定是否采纳。
+
 ## 按需查阅
 
 试拍可用 tools/quick_take.py，预览只写入项目 previews。需要镜头与灯光、文字与声音、审片和交接细节时查 system/standards/director-tools.md。

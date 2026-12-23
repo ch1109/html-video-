@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>什么算数据</title>
+<style>
+@font-face{font-family:"Noto Sans SC";src:url("assets/fonts/NotoSansSC-Regular.otf") format("opentype");font-weight:400;font-display:block}
+@font-face{font-family:"Noto Sans SC";src:url("assets/fonts/NotoSansSC-Black.otf") format("opentype");font-weight:900;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#0E181C}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#17252A;color:#F6EFDF;font-family:"Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+</style></head><body><div id="stage"></div>
+<script src="assets/look/runtime.js"></script><script src="assets/look/E024.js"></script><script src="assets/look/E001.js"></script>
+<script>
+// 12 栏网格：左右页边 72，每栏 148。全片只用三档字号。
+const COL = 148, MG = 72, X = (n) => MG + COL * n, S = 36, M = 60, L = 190;
+const C = { room: "#17252A", paper: "#EFE8D8", ink: "#20231F", mark: "#F2BF3A", light: "#F6EFDF", soft: "#9DB0B0", red: "#E4573D" };
+// 原文：《中华人民共和国数据安全法》第三条，三款全部逐字录入
+const QUOTE = "本法所称数据，是指任何以电子或者其他方式对信息的记录。";
+const REST = ["数据处理，包括数据的收集、存储、使用、加工、传输、提供、公开等。", "数据安全，是指通过采取必要措施，确保数据处于有效保护和合法利用的状态，以及具备保障持续安全状态的能力。"];
+const { el, set, seg, ease, lerp, spans, rect } = AVSLook;
+const abs = (left, top, width, height, css = {}) => ({ position: "absolute", left, top, width, height, ...css });
+let seek = () => {};
+
+function build() {
+  const root = document.getElementById("stage");
+  const grid = Array.from({ length: 13 }, (_, i) => el(root, abs(X(i), 0, 1, 1080, { background: "rgba(246,239,223,.12)", transformOrigin: "0 0" })));
+  // 原件
+  const win = el(root, abs(X(0), 0, COL * 7 - 20, 1080, { overflow: "hidden", background: C.paper }));
+  const page = el(win, abs(0, 0, COL * 7 - 20, null, { padding: "96px 72px", color: C.ink, fontSize: S, lineHeight: 1.95, textAlign: "justify", wordBreak: "break-all" }));
+  el(page, { borderBottom: `2px solid ${C.ink}`, marginBottom: 130, lineHeight: 1.7 }, "第一章　总则");
+  el(page, { fontSize: M, fontWeight: 900, lineHeight: 1.3, marginBottom: 140, textAlign: "left" }, "中华人民共和国数据安全法");
+  const para = el(page, { textIndent: "2em", marginBottom: 26 });
+  el(para, { fontWeight: 900, marginRight: "1em" }, "第三条", "span");
+  const src = spans(para, QUOTE);
+  REST.forEach((x) => el(page, { textIndent: "2em", marginBottom: 26 }, x));
+  const stop = -(rect(src[0]).y - 296);
+  page.style.transform = `translateY(${stop}px)`;
+  // 边栏：出处在上，条目号最大，原句在下
+  const meta = el(root, abs(X(7), 566, COL * 5, null, { fontSize: S, lineHeight: 1.4, color: C.soft }));
+  el(meta, { color: C.light }, "《中华人民共和国数据安全法》"); el(meta, {}, "第一章　总则　原文重排，非扫描件");
+  const no = el(root, abs(X(7) - 8, 50, COL * 5, null, { fontSize: L, fontWeight: 900, lineHeight: 1.1, whiteSpace: "nowrap" }), "第三条");
+  const quote = el(root, abs(X(7), 288, COL * 5, 270));
+  const fx = AVSLook.effects.E024.create({ stage: root, source: src, target: quote, mark: C.mark, maxSize: M, minSize: M, height: 270 });
+  const dim = el(root, abs(X(0), 0, COL * 7 - 20, 1080, { background: C.room, zIndex: 3 }));
+  // 第二幕：三样东西落进同一条线上
+  const TOP = 692;
+  const deck = el(root, abs(0, TOP, 1920, 1080 - TOP, { background: C.room, zIndex: 8, overflow: "hidden" }));
+  const rule = el(deck, abs(X(0), 0, COL * 12, 6, { background: C.light, transformOrigin: "0 0" }));
+  const cells = ["纸质表格", "聊天记录", "一段录音"].map((name, i) => {
+    const box = el(deck, abs(X(i * 4), 34, COL * 4, 340));
+    const label = el(box, { fontSize: M, fontWeight: 900, lineHeight: 1.3, whiteSpace: "nowrap" }, name);
+    el(label, { fontSize: S, fontWeight: 400, color: C.soft, marginLeft: 18 }, "示意", "span");
+    const tag = el(box, abs(COL * 3 - 8, 4, null, null, { fontSize: M, fontWeight: 900, lineHeight: 1.2, padding: "0 14px", background: C.mark, color: C.ink }), "算");
+    return { box, label, tag, art: el(box, abs(0, 108, COL * 4 - 32, 214)) };
+  });
+  // 表格：真实的格线和逐格填入的记录
+  const form = el(cells[0].art, abs(0, 0, 560, 214, { background: C.paper }));
+  const lines = [0, 1, 2, 3].map((r) => el(form, abs(24, 22 + r * 56, 512, 2, { background: C.ink, transformOrigin: "0 0" })));
+  const cols = [0, 1, 2, 3].map((c) => el(form, abs([24, 134, 384, 534][c], 22, 2, 170, { background: C.ink, transformOrigin: "0 0" })));
+  const marks = [0, 1, 2].flatMap((r) => [[46, 62], [156, [190, 140, 206][r]], [406, [84, 104, 64][r]]].map(([x, w]) => el(form, abs(x, 42 + r * 56, w, 18, { background: C.ink, transformOrigin: "0 0" }))));
+  // 聊天：左右两侧交替出现
+  const talk = [[0, 0, 340, C.paper], [220, 74, 340, C.soft], [0, 148, 250, C.paper]].map(([x, y, w, c]) => {
+    const b = el(cells[1].art, abs(x, y, w, 60, { background: c, transformOrigin: x ? "100% 0" : "0 0" }));
+    el(b, abs(22, 21, w - 90, 18, { background: C.ink })); return b;
+  });
+  // 录音：波形由固定公式给出，播放头扫过才变亮
+  const bars = Array.from({ length: 47 }, (_, i) => { const h = 18 + 176 * Math.abs(Math.sin(i * 0.61) * Math.sin(i * 0.137 + 0.5)); return el(cells[2].art, abs(i * 12, 107 - h / 2, 6, h, { background: C.paper })); });
+  const head = el(cells[2].art, abs(0, 0, 4, 214, { background: C.mark }));
+  // 第三幕：解读，用红色标签和原文分开
+  const say = el(deck, abs(X(0), 34, COL * 12, 360));
+  el(say, { fontSize: S, fontWeight: 900, color: C.red, lineHeight: 1.4 }, "解读");
+  const words = el(say, { fontSize: L, fontWeight: 900, lineHeight: 1.2, whiteSpace: "nowrap", marginLeft: -8 });
+  const parts = ["记下来，", "就算数据"].map((x) => el(words, { display: "inline-block" }, x, "span"));
+  const [left, key, right] = ["记下来，", "就算", "数据"].map((x, i) => { const n = i ? (i === 1 ? (parts[1].textContent = "", el(parts[1], { display: "inline-block" }, x, "span")) : el(parts[1], { display: "inline-block" }, x, "span")) : parts[0]; return n; });
+  const push = AVSLook.effects.E001.create({ left: [left], key, right: [right], travel: 900 });
+  const bar = el(say, abs(0, 306, COL * 12, 26, { background: C.mark, transformOrigin: "0 0" }));
+
+  seek = (t) => {
+    grid.forEach((g, i) => { g.style.transform = `scaleY(${seg(t, 0.03 * i, 0.5 + 0.03 * i, ease.out)})`; });
+    set(win, { clipPath: `inset(0 0 ${100 * (1 - seg(t, 0.1, 0.8, ease.io))}% 0)` });
+    page.style.transform = `translateY(${lerp(0, stop, seg(t, 0.7, 1.7, ease.io))}px)`;
+    const id = seg(t, 1.0, 1.6, ease.out5);
+    set(no, { transform: `translateY(${(1 - id) * 80}px)`, clipPath: `inset(0 0 ${100 * (1 - id)}% 0)` });
+    meta.style.opacity = seg(t, 1.3, 1.7, ease.out);
+    fx.seek(t - 1.9);
+    fx.settle(seg(t, 6.4, 7.0, ease.io));
+    dim.style.opacity = 0.34 * seg(t, 4.4, 5.2, ease.sine);
+    const up = seg(t, 6.6, 7.2, ease.io);
+    set(deck, { visibility: up > 0 ? "visible" : "hidden", clipPath: `inset(${100 * (1 - up)}% 0 0 0)` });
+    rule.style.transform = `scaleX(${seg(t, 6.9, 7.5, ease.out)})`;
+    const out = seg(t, 10.9, 11.35, ease.in || ease.io);
+    cells.forEach((c, i) => {
+      const at = 7.2 + i * 0.95, k = seg(t, at, at + 0.4, ease.out5), a = seg(t, at + 0.75, at + 0.95, ease.out);
+      set(c.box, { visibility: t < 11.35 ? "visible" : "hidden", clipPath: `inset(0 0 ${100 * out}% 0)` });
+      set(c.label, { transform: `translateY(${(1 - k) * 40}px)`, clipPath: `inset(0 0 ${100 * (1 - k)}% 0)` });
+      set(c.tag, { clipPath: `inset(0 ${100 * (1 - a)}% 0 0)` });
+    });
+    const f = (a, b) => seg(t, a, b, ease.out);
+    form.style.clipPath = `inset(0 ${100 * (1 - f(7.3, 7.7))}% 0 0)`;
+    lines.forEach((l, i) => { l.style.transform = `scaleX(${f(7.4 + i * 0.05, 7.75 + i * 0.05)})`; });
+    cols.forEach((l, i) => { l.style.transform = `scaleY(${f(7.45 + i * 0.05, 7.8 + i * 0.05)})`; });
+    marks.forEach((m, i) => { m.style.transform = `scaleX(${f(7.7 + i * 0.05, 7.85 + i * 0.05)})`; });
+    talk.forEach((b, i) => { b.style.transform = `scaleX(${f(8.3 + i * 0.22, 8.6 + i * 0.22)})`; });
+    const p = seg(t, 9.2, 10.6, ease.linear || ((x) => x)) * 560;
+    bars.forEach((b, i) => { b.style.transform = `scaleY(${f(9.15 + i * 0.008, 9.45 + i * 0.008)})`; b.style.background = i * 12 < p ? C.mark : C.paper; });
+    set(head, { transform: `translateX(${p}px)`, opacity: seg(t, 9.15, 9.2) });
+    say.style.visibility = t >= 11.3 ? "visible" : "hidden";
+    say.firstChild.style.opacity = f(11.3, 11.6);
+    words.style.visibility = t >= 11.35 ? "inherit" : "hidden";
+    push.seek(t - 11.35);
+    bar.style.transform = `scaleX(${seg(t, 12.0, 12.6, ease.io)})`;
+  };
+  window.__facts = { quoteExact: fx.copied() === QUOTE && src.map((s) => s.textContent).join("") === QUOTE, size: fx.size };
+}
+window.seekTo = (t) => seek(t);
+window.__ready = false;
+document.fonts.load('900 40px "Noto Sans SC"', "数").then(() => document.fonts.load('400 40px "Noto Sans SC"', "数")).then(() => { build(); seek(0); window.__ready = true; });
+</script></body></html>
