@@ -1,0 +1,116 @@
+[
+ {
+  "op": "edit.apply",
+  "args": {
+   "revision": 1,
+   "scope": {
+    "start": 0,
+    "end": 240
+   },
+   "note": "放大一点",
+   "operations": [
+    {
+     "op": "update",
+     "id": "shot-0",
+     "patch": {
+      "scale": 1.08
+     }
+    }
+   ]
+  },
+  "exit": 1,
+  "result": {
+   "tool": "ops:edit.apply",
+   "status": "fail",
+   "runId": "RUN-20261223-151054-8897",
+   "artifacts": [],
+   "issues": [
+    {
+     "code": "EDIT_LOCKED",
+     "severity": "blocking",
+     "location": null,
+     "message": "片段 shot-0 已锁定",
+     "retryable": false
+    }
+   ],
+   "checks": [],
+   "metrics": {
+    "durationMs": 0
+   },
+   "nextAction": null
+  }
+ },
+ {
+  "op": "edit.apply",
+  "args": {
+   "revision": 1,
+   "scope": {
+    "start": 0,
+    "end": 240
+   },
+   "note": "放大一点",
+   "operations": [
+    {
+     "op": "update",
+     "id": "shot-480",
+     "patch": {
+      "scale": 1.08
+     }
+    }
+   ]
+  },
+  "exit": 1,
+  "result": {
+   "tool": "ops:edit.apply",
+   "status": "fail",
+   "runId": "RUN-20261223-151054-caf5",
+   "artifacts": [],
+   "issues": [
+    {
+     "code": "EDIT_OUT_OF_SCOPE",
+     "severity": "blocking",
+     "location": null,
+     "message": "改动超出指定范围，请先确认是否扩大范围",
+     "retryable": false
+    }
+   ],
+   "checks": [],
+   "metrics": {
+    "details": {
+     "ids": [
+      "shot-480"
+     ],
+     "start": 0,
+     "end": 240
+    },
+    "durationMs": 0
+   },
+   "nextAction": null
+  }
+ },
+ {
+  "op": "edit.apply",
+  "args": {
+   "revision": 1,
+   "scope": {
+    "start": 0,
+    "end": 240
+   },
+   "note": "第 2 幕画面放大一点",
+   "operations": [
+    {
+     "op": "update",
+     "id": "shot-120",
+     "patch": {
+      "scale": 1.08
+     }
+    }
+   ]
+  },
+  "exit": 0,
+  "result": {
+   "ok": null,
+   "revision": 2
+  }
+ }
+]
