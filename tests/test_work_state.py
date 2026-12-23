@@ -133,3 +133,13 @@ def test_unclaimed_task_and_leftover_feedback(tmp_path):
     item = dict(status="open", createdAt="2026-12-01T10:00:00")
     assert ws.feedback_facts([item])["sent"] == 1
     assert ws.feedback_facts([item], "2026-12-02T10:00:00")["sent"] == 0  # 验收前留下的，已随验收了结
+
+
+def test_retry_keeps_one_task_and_one_file(tmp_path):
+    fields = {"title": "咖啡", "requestId": "r1"}
+    a, b = (api.create_task_api(tmp_path, fields) for _ in range(2))
+    assert a["id"] == b["id"] and len(tasks.list_tasks(tmp_path)) == 1
+    assert api.create_task_api(tmp_path, {"title": "咖啡"})["id"] != a["id"]
+    save = lambda data: tasks.save_upload(tmp_path, a["id"], "图.png", data)
+    assert save(b"1") == save(b"1") and save(b"2").endswith("图-2.png") and save(b"2").endswith("图-2.png")
+    assert len(tasks.get(tmp_path, a["id"])["materials"]) == 2

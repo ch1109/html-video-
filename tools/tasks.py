@@ -199,10 +199,14 @@ def create(root: Path, fields: dict[str, Any], *, by: str, source: str) -> dict[
         from tools import style_plates
         if plate := style_plates.resolve(Path(root), ref):
             body["style"]["styleRef"] = plate[0]
+    request_id = str(fields.get("requestId") or "")[:64]
     with _lock(root):
+        # 网页没收到回应会带同一个编号重试：已经建好就返回那一条
+        if request_id and (same := next((t for t in list_tasks(root) if t.get("requestId") == request_id), None)):
+            return same
         tid = _next_id(root)
         (Path(root) / "inbox" / tid).mkdir(parents=True, exist_ok=True)
-        task = {"id": tid, "createdBy": by, "source": source, "createdAt": _now(), **body,
+        task = {"id": tid, "createdBy": by, "source": source, "createdAt": _now(), **body, **({"requestId": request_id} if request_id else {}),
                 "status": "queued", "projectId": None, "deliveredVersion": None, "deliveryNote": None,
                 "history": [{"at": _now(), "by": by, "to": "queued", "note": f"{'工作台' if source == 'workbench' else '对话'}建单"}],
                 "metrics": {"claimedAt": None, "deliveredAt": None, "closedAt": None, "rounds": 0}}
@@ -379,7 +383,8 @@ def accept_for_project(root: Path, project_id: str, version: str | None) -> list
 
 
 def save_upload(root: Path, task_id: str, filename: str, data: bytes) -> str:
-    """工作台上传的任务素材落到 `inbox/<任务号>/`（同名不覆盖，自动加序号）。"""
+    """工作台上传的任务素材落到 `inbox/<任务号>/`（同名不覆盖，自动加序号）。
+    断网重试会把同一个文件再传一次：同名且内容相同就用已有的那份。"""
     get(root, task_id)
     name = Path(str(filename or "")).name
     if not name or name.startswith(".") or not re.match(r"^[^/\\\x00]{1,160}$", name):
@@ -388,8 +393,13 @@ def save_upload(root: Path, task_id: str, filename: str, data: bytes) -> str:
     box.mkdir(parents=True, exist_ok=True)
     dest = box / name
     stem, suf, n = dest.stem, dest.suffix, 2
-    while dest.exists():
-        dest = box / f"{stem}-{n}{suf}"
-        n += 1
-    dest.write_bytes(data)
+    with _lock(root):
+        while dest.exists():
+            if dest.stat().st_size == len(data) and dest.read_bytes() == data:
+                return f"inbox/{task_id}/{dest.name}"
+            dest = box / f"{stem}-{n}{suf}"
+            n += 1
+        tmp = box / f".{dest.name}.part"  # 写完再改名，中途断掉不留半个文件
+        tmp.write_bytes(data)
+        tmp.replace(dest)
     return f"inbox/{task_id}/{dest.name}"

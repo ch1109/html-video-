@@ -117,6 +117,7 @@ def main():
         checks.extend([('editor', ['node', 'tests/e2e_editor.mjs']),
                        ('seek', ['node', 'tests/editor_seek_stress.mjs']),
                        ('workbench', ['node', 'tests/e2e_workbench.mjs']),
+                       ('workstate', ['node', 'tests/e2e_work_state.mjs']),
                        ('pair', [PYTHON, '-m', 'tests.editor_pair_render']),
                        ('visual', [PYTHON, '-m', 'tests.editor_visual_render']),
                        ('gain', [PYTHON, '-m', 'tests.editor_gain']),

@@ -29,10 +29,9 @@ export function reuseProject(ctx, p) {
   useStyle(ctx, null, `参考作品《${p.title || p.projectId}》（${p.projectId}）的节奏与视觉风格`);
 }
 export function handoff(ctx, task) {
-  const line = `请制作任务 ${task.id}《${task.title}》，先读取任务单里的需求、风格和素材，按指定的首版要求制作。关联项目后将每张实际分镜图及时保存到项目的 previews/storyboard/，按镜头编号命名并同步进度。`;
+  const line = task.say || `请制作任务 ${task.id}《${task.title}》，先读取任务单里的需求、风格和素材。`;
   sayToAgent(ctx, { title: "任务已创建，等待 AI 接手", lead: "复制下面这句话，发到当前项目的 AI 对话里启动制作。", line, after: "发送后，在「制作进度」查看 AI 是否已接手。" });
   const ok = document.getElementById("say-ok");
-  if(ctx.state.route==="tasks") return;
   ok.textContent = "查看制作进度";
   ok.addEventListener("click", () => ctx.navigate("tasks", null, true, { focus: task.id }));
 }
@@ -124,9 +123,13 @@ export function mountComposer(host, ctx) {
     try {
       if (!draft.taskId) {
         status.textContent="正在创建任务…";
-        const task = await api.createTask(payload);
+        // 内容没变就沿用同一个编号重试：上次其实建好了，也不会多出一条任务
+        const sig = JSON.stringify(payload);
+        if (draft.request?.sig !== sig) draft.request = { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, sig };
+        save();
+        const task = await api.createTask({ ...payload, requestId: draft.request.id });
         if (!task.id) throw new Error("请在制作进度中核对建单结果");
-        draft.taskId=task.id; draft.taskTitle=task.title;
+        draft.taskId=task.id; draft.taskTitle=task.title; draft.taskSay=task.workState?.primary?.say;
         files.push(...planFiles(draft));save();
       }
       while (files.length) {
@@ -135,7 +138,7 @@ export function mountComposer(host, ctx) {
         await api.uploadTaskMaterial(draft.taskId, data);
         files.shift(); draft.pending=[]; save();
       }
-      const task = {id:draft.taskId,title:draft.taskTitle};
+      const task = {id:draft.taskId,title:draft.taskTitle,say:draft.taskSay};
       draft={}; save();
       if (ctx.state.route === "inbox") handoff(ctx,task);
       else ctx.toast("任务已保存，请在制作进度复制制作指令");
