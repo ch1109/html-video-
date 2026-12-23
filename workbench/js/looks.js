@@ -3,6 +3,9 @@ import { looks, esc } from "./look-api.js";
 import { lookStage, transport } from "./look-stage.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, loadSelection } from "./look-mix.js";
 import { openApply } from "./look-apply.js";
+import { api } from "./api.js";
+import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
+import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
 
 const KIND = { style: "风格", effect: "动效", tech: "技术" };
 const memory = { q: "", kind: "", mood: "", content: "", only: "", category: "", ready: "", scroll: 0, found: null, compare: [] };
@@ -12,7 +15,9 @@ export async function renderLooksView(container, ctx) {
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
+  if (p.plates) memory.only = "plates";
   await mountLooks(container, ctx, {
+    plate: String(p.plates || ""),
     id: p.id, compare: p.compare, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     go: (params) => ctx.navigate("looks", null, true, { ...pick, ...params }),
@@ -60,6 +65,7 @@ async function adoptOldFavorites(data) {
 
 function discover(v) {
   const { data, body, env, ctx } = v, m = memory;
+  if (env.embedded && m.only === "plates") m.only = "";
   const option = (list, cur, all) => `<option value="">${all}</option>` + list.map((x) => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
   body.innerHTML = `
     <header class="lk-top">
@@ -80,6 +86,7 @@ function discover(v) {
         <div class="lk-tabs" role="group" aria-label="范围">
           ${[["", "全部"], ["style", "风格"], ["effect", "动效"], ["tech", "技术"]].map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${m.kind === k && !m.only}">${n}</button>`).join("")}
           <button type="button" data-only="favorites" aria-pressed="${m.only === "favorites"}">收藏</button><button type="button" data-only="recent" aria-pressed="${m.only === "recent"}">最近用过</button>
+          ${env.embedded ? "" : `<button type="button" data-only="plates" aria-pressed="${m.only === "plates"}">旧集锦</button>`}
         </div>
         <select aria-label="分类" data-f="category">${option(data.categories, m.category, "全部分类")}</select>
         <select aria-label="气质" data-f="mood">${option(data.moods, m.mood, "全部气质")}</select>
@@ -96,7 +103,23 @@ function discover(v) {
       && (!s || i.states[s]) && (!m.only || data.user[m.only].includes(i.id));
   };
   let hits = null, seq = 0;
+  /** 旧集锦：另一套画法的 30 张试样，整块搬来，按需才加载。 */
+  async function plates() {
+    wall.replaceChildren(); v.wallStop?.();
+    body.querySelector(".lk-count").textContent = "30 款旧版试样";
+    list.innerHTML = `<div class="loading-state">正在打开旧集锦…</div>`;
+    let styles;
+    try { styles = (await api.listStyles()).styles || []; } catch (e) { list.innerHTML = `<p class="lk-list-note">旧集锦没能打开：${esc(e.message)}</p>`; return; }
+    if (!body.isConnected || m.only !== "plates") return;
+    list.innerHTML = `<p class="lk-list-note">这些是早期做的试样，画面比上面的样片简单，可以直接拿来开新片。与新风格的对应关系还没经你确认。</p>${plateGallery(styles)}`;
+    bindPlateGallery(list, ctx, styles, renderStyleDetail, (st) => openPromoteStyleModal(ctx, st, plates));
+    const card = env.plate && list.querySelector(`#style-card-${CSS.escape(env.plate)}`);
+    if (card) { card.scrollIntoView({ block: "center" }); card.focus({ preventScroll: true }); }
+  }
   function draw() {
+    const old = m.only === "plates" && !env.embedded;
+    body.querySelectorAll(".lk-filter select").forEach((x) => { x.hidden = old; });
+    if (old) return plates();
     const rows = (hits || data.items).filter(local), plain = !hits && !m.only && !m.category && !m.mood && !m.content && !m.ready;
     if (m.only) rows.sort((a, b) => data.user[m.only].indexOf(a.id) - data.user[m.only].indexOf(b.id));
     const live = rows.filter((i) => data.samples[i.id]), rest = rows.filter((i) => !data.samples[i.id]);
@@ -135,6 +158,7 @@ function discover(v) {
     if ("kind" in b.dataset || b.dataset.only) {
       m.kind = b.dataset.kind || ""; m.only = b.dataset.only || "";
       body.querySelectorAll(".lk-tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      if (m.only !== "plates") env.plate = "";
       draw();
     }
     if (b.dataset.a === "reset") { Object.assign(m, { q: "", kind: "", mood: "", content: "", only: "", category: "", ready: "", found: null }); discover(v); }
@@ -187,6 +211,13 @@ function drawFound(host, v) {
 
 // ---------------------------------------------------------------- 详情
 
+/** 换上统一测试内容；与后端 test_params 同一规则：数字没给就归零，不让旧数字配上新文案。 */
+function testValue(p, t) {
+  const x = t && p.role ? t.text[p.role] : undefined;
+  if (p.type === "number") return t && p.role && "max" in p ? Math.min(p.max, Math.max(p.min, typeof x === "number" ? x : 0)) : null;
+  return x ? String(x).slice(0, p.max || 200) : t && p.role === "quote" ? "" : null;
+}
+
 async function detailView(v, id) {
   const { body, data, env, ctx } = v;
   const d = await looks.get(id), a = d.asset, s = d.sample, spec = a.spec || {};
@@ -206,7 +237,7 @@ async function detailView(v, id) {
           </div><p class="lk-fine lk-testnote">${esc(s.note)}</p>`
         : d.hasCode ? `<div class="lk-stage lk-code"><div class="lk-blank"><p>这条收录了外部代码</p><small>会在隔离环境里运行：不能联网，也读不到工作台的内容。如果代码卡死，关掉这一页即可。</small><button type="button" class="btn" data-a="run">运行代码</button></div></div>`
         : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role)}</p><small>还没有动态样片，这里只展示文字资料</small></div></div>`}
-        ${d.bindings.map((b) => `<p class="lk-fine">旧集锦里有一张同类试样「${esc(b.name)}」，关联待你确认。<button type="button" class="lk-link" data-a="plate">去看</button></p>`).join("")}
+        ${d.bindings.map((b) => `<p class="lk-fine">旧集锦里有一张同类试样「${esc(b.name)}」，关联待你确认。<button type="button" class="lk-link" data-a="plate" data-ref="${esc(b.ref)}">去看</button></p>`).join("")}
       </div>
       <div class="lk-info">
         <p class="lk-id"><span class="mono">${id}</span> ${esc(a.category || KIND[a.kind])} · 第 ${a.revision} 版</p>
@@ -244,7 +275,7 @@ async function detailView(v, id) {
     const test = body.querySelector("[data-test]");
     if (test) test.onchange = () => {
       const t = data.tests.find((x) => x.id === test.value);
-      s.params.forEach((p) => { const el = form.elements[p.key]; el.value = (p.role && t?.text[p.role] ? t.text[p.role].slice(0, p.max || 200) : t && p.role === "quote" ? "" : null) ?? p.default; });
+      s.params.forEach((p) => { const el = form.elements[p.key]; el.value = testValue(p, t) ?? p.default; });
       if (t?.text.quote) for (const k of ["before", "after"]) if (form.elements[k]) form.elements[k].value = t.text[k] || "";
       body.querySelector(".lk-testnote").textContent = [t?.note, s.note].filter(Boolean).join(" ");
       form.oninput();
@@ -269,14 +300,14 @@ async function detailView(v, id) {
       if (act === "fav") { const on = b.getAttribute("aria-pressed") !== "true"; data.user = await looks.act("favorite", { id, on }); b.setAttribute("aria-pressed", on); b.textContent = on ? "已收藏" : "收藏"; }
       if (act === "cmp") { const other = [...memory.compare.filter((x) => x !== id), ...Object.keys(data.samples).filter((x) => x[0] === id[0] && x !== id)].slice(0, 1); return env.go({ compare: [id, ...other].join(",") }); }
       if (act === "edit") editDialog(v, a);
-      if (act === "plate") { env.close?.(); ctx.navigate("assets", null, true, { tab: "styles" }); }
+      if (act === "plate") { env.close?.(); ctx.navigate("looks", null, true, { plates: b.dataset.ref }); }
       if (act === "run") { const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.title = "外部代码"; f.src = `/looks/code/${id}.html`; const box = body.querySelector(".lk-code"); box.replaceChildren(f); v.cleanups.push(() => f.remove()); }
     } catch (err) { ctx.toast(err.message, true); }
   };
   body.onkeydown = (e) => { if (bar && e.key === " " && !/INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)) { e.preventDefault(); bar.toggle(); } };
 }
 const field = (p) => p.type === "choice" ? `<label>${esc(p.label)}<select name="${p.key}">${Object.entries(p.options).map(([k, n]) => `<option value="${k}"${k === p.default ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>`
-  : p.type === "number" ? `<label>${esc(p.label)}<input type="range" name="${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.default}"></label>`
+  : p.type === "number" ? `<label>${esc(p.label)}<input type="${p.max > 100 ? "number" : "range"}" name="${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.default}"></label>`
   : (p.max || 0) > 40 ? `<label>${esc(p.label)}<textarea name="${p.key}" rows="2" maxlength="${p.max}">${esc(p.default)}</textarea></label>` : `<label>${esc(p.label)}<input name="${p.key}" maxlength="${p.max}" value="${esc(p.default)}"></label>`;
 const readParams = (form, params) => Object.fromEntries(params.map((p) => [p.key, p.type === "number" ? Number(form.elements[p.key].value) : form.elements[p.key].value]));
 const changedParams = (form, params) => Object.fromEntries(Object.entries(readParams(form, params)).filter(([k, x]) => x !== params.find((p) => p.key === k).default));
