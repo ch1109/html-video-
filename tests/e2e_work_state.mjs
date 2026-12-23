@@ -306,6 +306,144 @@ print(edit.dispatch(root, pid, "apply", dict(revision=t["revision"], operations=
   assert.deepEqual(errors, []);
 }
 
+// 可见文字与底色的对比度，低于 4.5（大字 3）的列出来；叠在画面上的不算
+const lowContrast = () => {
+  const rgb = c => { const m = c.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1]; };
+  const over = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const bad = new Set();
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const el = walk.currentNode.parentElement;
+    if (!walk.currentNode.textContent.trim() || !el.checkVisibility({opacityProperty: true, visibilityProperty: true}) || el.closest(':disabled, option, script, style, canvas, .toast-stack')) continue;
+    const css = getComputedStyle(el), layers = [];
+    let image = false;
+    for (let node = el; node; node = node.parentElement) {
+      const c = getComputedStyle(node);
+      if (c.backgroundImage !== 'none') { image = true; break; }
+      const bg = rgb(c.backgroundColor);
+      if (bg[3]) layers.push(bg);
+      if (bg[3] === 1) break;
+    }
+    if (image) continue;
+    const bg = layers.reverse().reduce((a, b) => over(b, a), [255, 255, 255, 1]);
+    const a = lum(over(rgb(css.color), bg)), b = lum(bg), ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const size = parseFloat(css.fontSize), big = size >= 24 || (size >= 18.66 && css.fontWeight >= 700);
+    if (ratio < (big ? 3 : 4.5)) bad.add(`${el.className || el.tagName} ${ratio.toFixed(2)} ${el.textContent.trim().slice(0, 12)}`);
+  }
+  return [...bad];
+};
+
+// 首页、作品列表、来源标识、创作方案、交付说明、键盘与对比度
+async function pages(url) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(15000);
+  await page.setViewport({width: 1440, height: 866});
+  const errors = [], faint = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const go = async (hash, sel) => { await page.goto('about:blank'); await page.goto(`${url}/${hash}`); await page.waitForSelector(sel); };
+  const snap = async name => { if (shots) await page.screenshot({path: path.join(shots, `pages-${name}.png`)}); };
+  const controls = () => page.evaluate(() => [...document.querySelectorAll('#main-canvas :is(button, a[href], input, select, textarea, summary)')]
+    .filter(e => e.checkVisibility() && e.getBoundingClientRect().top < innerHeight).length);
+  const contrast = async name => { for (const x of await page.evaluate(lowContrast)) faint.push(`${name}：${x}`); };
+  await go('#inbox', '#idea');
+  assert.equal(await page.$('[data-todo]'), null);
+  assert.ok(await page.evaluate(() => document.querySelector('#idea').getBoundingClientRect().top < 300), '没有待办时输入框应在最前');
+  await snap('home-empty');
+  const pid = run(FILM.replace('print(', `import shutil
+c = json.loads((p / "project.json").read_text()); c.update(status="awaiting_review", exports=rows); (p / "project.json").write_text(json.dumps(c))
+(p / "checks").mkdir(exist_ok=True); (p / "checks" / "output.json").write_text(json.dumps(dict(status="pass", metrics=dict(sha256=rows[-1]["sha256"]), checks=[dict(name=n, state="pass", value=None) for n in ("spec", "decode")])))
+for i in range(11):
+    q = root / "projects" / f"COPY-{i}"; shutil.copytree(p, q); (q / "project.json").write_text(json.dumps({**c, "projectId": q.name, "title": f"第 {i} 部作品"}))
+b = root / "projects" / "BOARD"; (b / "previews/storyboard").mkdir(parents=True); (b / "inputs").mkdir()
+(b / "project.json").write_text(json.dumps(dict(projectId="BOARD", title="只有分镜", status="created", delivery=c["delivery"])))
+subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180", "-frames:v", "1", str(b / "previews/storyboard/S1.png")], check=True)
+(b / "inputs/script.txt").write_text("画完以后改过的脚本")
+call("task.note", taskId=t["id"], text="想好了", plan=dict(understanding="给店主看", approach="一张账单讲完"))
+print(`)).trim();
+  await go('#inbox', '[data-todo]');
+  assert.equal((await page.$$('[data-todo]')).length, 5);
+  assert.ok(await page.evaluate(() => document.querySelector('[data-todo]').compareDocumentPosition(document.querySelector('#idea')) & 4), '待办应在输入框前');
+  let n = await controls();
+  assert.ok(n <= 15, `首页首屏控件 ${n}`);
+  console.log('ok 首页控件', n);
+  await contrast('首页');
+  await snap('home');
+  await page.click('#all-todos');
+  await page.waitForSelector('.filter-chip.on[data-filter=todo]');
+  await page.click('[data-filter=all]');
+  n = await controls();
+  assert.ok(n <= 30, `作品页首屏控件 ${n}`);
+  console.log('ok 作品页控件', n);
+  assert.ok((await page.$$eval('.vid-tile .vid-acts', all => all.map(a => a.querySelectorAll(':scope > .btn').length))).every(k => k <= 1), '每卡一个主操作');
+  assert.equal(await page.$eval('[data-pid="BOARD"] .thumb-src', e => e.textContent), '旧脚本分镜图');
+  await contrast('作品页');
+  await page.click(`[data-pid="${pid}"] .more-menu summary`);
+  const menu = await page.$eval(`[data-pid="${pid}"] .more-pop`, e => e.innerText);
+  for (const x of ['打开作品', '剪辑台', '沿用风格', '复制一份', '标签和备注', '改名', '收起来']) assert.ok(menu.includes(x), x);
+  await snap('videos');
+  await go('#storyboard/BOARD', '.made-title');
+  assert.match(await page.$eval('.made-title', e => e.innerText), /不是成片[\s\S]*按旧脚本画的/);
+  await contrast('分镜页');
+  await snap('board');
+  await go('#brief/BOARD', '.brief-page');
+  assert.equal(await page.$('#brief-plan'), null);
+  await go(`#brief/${pid}`, '#brief-plan');
+  assert.match(await page.$eval('#brief-plan', e => e.innerText), /给店主看[\s\S]*一张账单讲完/);
+  await contrast('需求页');
+  await snap('plan');
+  await go('#tasks', '.task-card');
+  await contrast('制作进度');
+  console.log('ok 来源与方案');
+
+  // 只用键盘：提意见，再验收另一部
+  const tabTo = async sel => {
+    for (let i = 0; i < 90; i++) {
+      if (await page.evaluate(s => document.activeElement?.matches(s), sel)) return;
+      await page.keyboard.press('Tab');
+    }
+    assert.fail(`键盘走不到 ${sel}，停在 ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120))}`);
+  };
+  await go('#watch/COPY-0', '#wz-video');
+  await contrast('看片页');
+  await page.keyboard.press('m');
+  await page.keyboard.type('标题再大一点');
+  await page.keyboard.down('Control');
+  await page.keyboard.press('Enter');
+  await page.keyboard.up('Control');
+  await page.waitForSelector('#wz-send');
+  await tabTo('#wz-send');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#wz-pending');
+  await go('#watch/COPY-1', '#wz-accept');
+  await tabTo('#wz-accept');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#ac-form');
+  await contrast('验收弹窗');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.activeElement?.id === 'wz-accept');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#ac-form');
+  await tabTo('#ac-ok');
+  await page.keyboard.press('Space');
+  await tabTo('#ac-submit');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#dl-state');
+  assert.match(await page.$eval('#dl-state', e => e.innerText), /第 2 版已验收，可以发布/);
+  console.log('ok 键盘');
+  run(`f = root / "projects/COPY-2/project.json"; c = json.loads(f.read_text()); c["exports"][-1]["omitsEdit"] = 3; f.write_text(json.dumps(c))`);
+  await go('#watch/COPY-2?step=delivery', '#dl-state');
+  assert.match(await page.$eval('#dl-state', e => e.innerText), /不含人工剪辑/);
+  await contrast('交付页');
+  await snap('delivery');
+  await fetch(`${url}/api/jobs`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: 'export_static_review', projectId: 'COPY-3'})});
+  const sheet = await fs.readFile(path.join(root, 'projects/COPY-3/review/index.html'), 'utf8');
+  assert.match(sheet, /最新版 v002，导出于 2026-12-23 10:00/);
+  console.log('ok 交付说明与离线审片页');
+  assert.deepEqual(errors, []);
+  assert.deepEqual(faint, [], '对比度不足');
+}
+
 try {
   execFileSync(py, ['-c', 'from tools import edit; edit.build_ui()']);
   await fs.cp('workbench', path.join(root, 'workbench'), {recursive: true});
@@ -316,6 +454,7 @@ try {
   const only = process.argv[2];
   if (!only || only === 'attach') await attachments(url, port);
   if (!only || only === 'state') await sameEverywhere(url);
+  if (only === 'pages') await pages(url); // 要从空工作区开始，单独跑
   if (!only || only === 'shell') await shell(url);
   console.log('{"ok":true,"e2e":"work-state"}');
 } finally {

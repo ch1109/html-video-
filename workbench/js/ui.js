@@ -12,6 +12,22 @@ export function thumbHtml({ img, video, t = 3, label = "", lazy = false } = {}) 
   return `<span class="thumb-empty">${escapeHtml(label || "还没有画面")}</span>`;
 }
 
+/** 不是成片的画面要标明来源，免得把草图当成片。 */
+const SOURCE = { frames: "分镜图", draft: "草稿图", sample: "小样" };
+export function sourceTag(ws, stale = false) {
+  const name = SOURCE[ws?.latest?.kind];
+  return name ? `<span class="thumb-src">${stale ? "旧脚本" : ""}${name}</span>` : "";
+}
+
+/** 作品封面：有成片用成片，没有就用最近的分镜图或草稿图，并标明来源。 */
+export function workThumb(p, opts = {}) {
+  const video = p.latestExport?.url;
+  const board = p.boardImages?.[0];
+  const drawn = video ? "" : board?.url || p.previewUrl;
+  const none = p.workState.latest.kind === "none" ? "还没有画面" : "还没有成片";
+  return thumbHtml({ img: p.coverUrl || drawn, video, label: none, ...opts }) + sourceTag(p.workState, !video && board?.stale);
+}
+
 export function chip(text, tone = "making") {
   return `<span class="state-chip tone-${escapeHtml(tone)}">${escapeHtml(text)}</span>`;
 }

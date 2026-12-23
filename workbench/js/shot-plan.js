@@ -111,6 +111,7 @@ export function mountPlan(host,ctx,d,save){
     generate.textContent=!d.board?'生成分镜图':stale?'更新分镜图':'查看分镜图';
     const banner=root.querySelector('.plan-stale');if(banner)banner.hidden=!stale;
     root.querySelectorAll('[data-shot],#finish-plan,#play-plan').forEach(b=>b.disabled=stale);
+    generate.hidden=!idea.value.trim();
     for(const button of host.querySelectorAll('[data-demo],#plan-example'))button.hidden=!!idea.value.trim();
     return stale;
   }
@@ -246,7 +247,7 @@ export function mountPlan(host,ctx,d,save){
     commit();
   }
   generate.onclick=generateShots;
-  const other=document.createElement('button');other.type='button';other.className='btn btn-ghost';other.dataset.demo='coffee';other.textContent='咖啡店示例';$('#plan-example').after(other);
+  const other=document.createElement('button');other.type='button';other.dataset.demo='coffee';other.textContent='咖啡店示例';$('#plan-example').after(other);
   function demo(text){if(idea.value.trim())return;idea.value=text;idea.dispatchEvent(new Event('input',{bubbles:true}));generateShots();}
   $('#plan-example').textContent='账单示例';$('#plan-example').onclick=()=>demo(sample);other.onclick=()=>demo(coffee);
   $('#creation-form').addEventListener('input',refresh);

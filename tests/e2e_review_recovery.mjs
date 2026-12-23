@@ -68,12 +68,11 @@ try {
   assert.equal(op('resume').ready.length,0);
   await page.goto(url+'/#inbox');
   await page.waitForSelector('[data-todo] [data-work]');
-  await page.click('#home-review');
   await page.waitForFunction(()=>document.querySelector('.todo-thumb video')?.readyState>=2 || !!document.querySelector('.todo-thumb img'));
   await snapshot('home-draft');
-  await page.click('#home-films');
-  await page.waitForSelector('[data-filter=draft]');
-  await page.click('[data-filter=draft]');
+  await page.click('[data-route=videos]');
+  await page.waitForSelector('[data-filter=todo]');
+  await page.click('[data-filter=todo]');
   assert.equal(await page.$$eval('.vid-grid .vid-tile',nodes=>nodes.length),1);
   await page.click('[data-open]');
   await page.waitForSelector('#wz-send');

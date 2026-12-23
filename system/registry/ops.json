@@ -3765,7 +3765,7 @@
     },
     {
       "id": "task.note",
-      "summary": "给任务写一句进展（不改状态），用户在工作台「任务进度」里看到；大白话、不带代号，在分镜写好、画面做好、开始生成视频、遇到卡点时各写一句",
+      "summary": "给任务写一句进展（不改状态），用户在工作台「任务进度」里看到；大白话、不带代号，在分镜写好、画面做好、开始生成视频、遇到卡点时各写一句。接手时可以带 plan 写回创作方案，用户在作品的「需求与脚本」里看到，再写会覆盖上一次",
       "level": "project",
       "long": false,
       "params": {
@@ -3780,6 +3780,32 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 300
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "understanding": {
+                "type": "string",
+                "maxLength": 600,
+                "description": "怎么理解这条片：给谁看、要让人记住什么"
+              },
+              "approach": {
+                "type": "string",
+                "maxLength": 600,
+                "description": "准备怎么做：结构、画面、声音"
+              },
+              "open": {
+                "type": "string",
+                "maxLength": 600,
+                "description": "还没定、想请用户拿主意的"
+              }
+            },
+            "required": [
+              "understanding",
+              "approach"
+            ],
+            "additionalProperties": false,
+            "description": "创作方案，可不填"
           }
         },
         "required": [

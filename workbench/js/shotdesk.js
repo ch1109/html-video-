@@ -68,7 +68,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
             <label class="sd-check"><input type="checkbox" id="sd-safe"> 安全区</label>
           </div>
           <div class="sd-stage-note">${isDirector
-            ? (editable ? "舞台实时运行作品本身；改动先在这里预览，保存后才写回工程。" : "舞台实时运行作品本身。")
+            ? (editable ? "实时预览，不是成片。改动先在这里预览，保存后才写回工程。" : "实时预览，不是成片。")
             : `<span title="${escapeHtml(tl.engine)}">这类视频暂时不能即时预览改动</span>，这里播放的是最新成片${latest?.version ? `（${escapeHtml(ver(latest.version))}）` : ""}。`}</div>
         </section>
         <aside class="sd-inspector panel panel-tight" id="sd-inspector" aria-label="当前镜头"></aside>

@@ -149,7 +149,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
         <h3 class="section-title" title="PRD §14.1 六类归因">意见归类</h3>
         <button class="btn btn-xs" id="rv-triage-refresh">${triageLoading ? "刷新中…" : "刷新分诊"}</button>
       </div>
-      ${triageLoading && !triageData ? `<div style="font-size:12px;color:#71717A">正在按六类归因统计批注…</div>` : `
+      ${triageLoading && !triageData ? `<div style="font-size:12px;color:var(--ink-muted)">正在按六类归因统计批注…</div>` : `
         <div style="display:flex;flex-direction:column;gap:6px">
           ${ATTR_LABELS.map(([key, label, hint]) => {
             const n = Number(counts[key] || 0);
@@ -163,7 +163,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                 <div style="height:5px;background:#F4F4F5;border-radius:3px;overflow:hidden;margin:3px 0 2px">
                   <div style="height:100%;width:${pct}%;background:${n > 0 ? "#18181B" : "transparent"}"></div>
                 </div>
-                <div style="font-size:11px;color:#71717A">${escapeHtml(hint)}</div>
+                <div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(hint)}</div>
               </div>
             `;
           }).join("")}
@@ -489,7 +489,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           </div>` : ""}
         ${reopenNote ? `<div class="fb-reopen-note">退回说明：${escapeHtml(reopenNote.note)}</div>` : ""}
         ${agentNote && it.status !== "open" ? `<div class="fb-agent-note"><span>Agent</span><span class="cmp-clamp" title="点击展开全文">${escapeHtml(agentNote.note)}</span></div>` : ""}
-        ${it.sceneId ? `<div class="mono" style="font-size:11px;color:#71717A;margin-top:4px">${escapeHtml(it.sceneId)}${it.shotId ? " / " + escapeHtml(it.shotId) : ""}</div>` : ""}
+        ${it.sceneId ? `<div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:4px">${escapeHtml(it.sceneId)}${it.shotId ? " / " + escapeHtml(it.shotId) : ""}</div>` : ""}
       </div>`;
   }
 
@@ -554,7 +554,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
           </details>` : ""}
         ${frames.length ? `
           <div style="margin-top:8px">
-            <div class="mono" style="font-size:11px;color:#71717A">审片抽帧对照 (${frames.length})</div>
+            <div class="mono" style="font-size:11px;color:var(--ink-muted)">审片抽帧对照 (${frames.length})</div>
             <div class="rev-frames-grid">
               ${frames.map((fr) => `
                 <button type="button" class="rev-frame-thumb" data-zoom-img="${escapeHtml(fr.url)}" data-zoom-title="${escapeHtml(rev.id + ' · ' + fr.name)}">
@@ -698,6 +698,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       setTimeout(mountHtmlStage, 0);
       return `
         <div class="rv-html-stage">
+          <p class="rv-src-note">实时预览当前工程，不是成片</p>
           <div id="rv-html-stage-host" class="rv-html-stage-host"></div>
           <input type="range" class="scrubber rv-html-scrub" id="rv-html-scrub" min="0" max="1000" value="0" aria-label="网页实时预览进度">
           <div class="rv-html-transport" role="toolbar" aria-label="网页实时预览">
@@ -986,7 +987,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
             </div>`}
 
           ${rs.runCount || rs.cacheEntries ? `
-            <div class="mono" style="font-size:11px;color:#71717A;margin-top:10px">
+            <div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:10px">
               执行记录 ${rs.runCount || 0} 次 · 累计耗时 ${rs.totalDurationMs || 0} ms · 缓存 ${rs.cacheValidEntries || 0}/${rs.cacheEntries || 0}
             </div>` : ""}
           ${checks.length ? `
@@ -1032,7 +1033,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                 <div class="cover-meta">
                   <div class="mono">${escapeHtml(cv.version)} · 第 ${Number(cv.frame)} 帧（${fmtTimecode(Number(cv.frame) / fps, fps)}）</div>
                   <div>${Number(cv.width) || "?"}×${Number(cv.height) || "?"} 原尺寸 PNG</div>
-                  <div style="color:#71717A">${escapeHtml(String(cv.setAt || "").replace("T", " "))}</div>
+                  <div style="color:var(--ink-muted)">${escapeHtml(String(cv.setAt || "").replace("T", " "))}</div>
                   ${deliverVer && cv.version !== deliverVer ? `<div class="qc-item-hint">封面来自 ${escapeHtml(cv.version)}，交付的是 ${escapeHtml(deliverVer)}，交付包不会放入；请对 ${escapeHtml(deliverVer)} 重新设置。</div>` : ""}
                 </div>
               </div>` : `<p class="cover-empty">还没有设置封面。不设时平台会用首帧或自动选帧。</p>`}
@@ -1049,7 +1050,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       const purposes = `
           <div class="panel panel-tight">
             <div class="section-head" style="margin-bottom:8px"><h3 class="section-title">按用途交付</h3>
-              <span class="mono" style="font-size:11px;color:#71717A">${lastExp ? `最新 ${escapeHtml(lastExp.version)}` : "暂无成片"}</span></div>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)">${lastExp ? `最新 ${escapeHtml(lastExp.version)}` : "暂无成片"}</span></div>
             <ul class="deliver-purposes">
               <li class="${lastExp ? "" : "is-off"}"><span class="dp-name">发审片 MP4</span>
                 ${lastExp ? `<a class="btn btn-xs" href="${escapeHtml(lastExp.url)}" download="${escapeHtml(pid + "-" + lastExp.version + ".mp4")}">下载</a>` : `<span class="dp-why">还没有成片</span>`}</li>
@@ -1101,7 +1102,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
                     <span class="mono" style="font-weight:600">${escapeHtml(d.version)}</span>
                     <span class="status-pill"><span class="status-dot ${d.draft ? "dot-warn" : "dot-pass"}"></span>${d.draft ? "草案 draft" : "正式 approved"}</span>
                   </div>
-                  <div class="mono" style="font-size:11px;color:#71717A;margin:4px 0">
+                  <div class="mono" style="font-size:11px;color:var(--ink-muted);margin:4px 0">
                     ${escapeHtml((d.createdAt || "").replace("T", " "))} · ${fmtSize(d.zipBytes)} · 成片${cc.video || 0}/工程${cc.editable || 0}/清单${cc.storyboardAssets || 0}/质检${cc.qualityReports || 0}
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
@@ -1717,7 +1718,7 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       <div class="filter-bar" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <button class="btn btn-sm" type="button" id="rv-back">← 回到看片</button>
-          <span style="font-size:12px;color:#71717A" title="${del.width || 1080}×${del.height || 1920} · ${fps}fps · ${escapeHtml(detail.project.engine)}">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
+          <span style="font-size:12px;color:var(--ink-muted)" title="${del.width || 1080}×${del.height || 1920} · ${fps}fps · ${escapeHtml(detail.project.engine)}">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
         </div>
         <div id="rv-header-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
       </div>

@@ -279,7 +279,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
               ${a.thumbUrl || a.url ? `<img src="${escapeHtml(a.thumbUrl || a.url)}" style="width:100%;height:100%;object-fit:cover">` : escapeHtml(a.type)}
             </div>
             <div class="mono" style="font-size:11px;font-weight:600">${escapeHtml(a.id)}</div>
-            <div style="font-size:11px;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.path)}</div>
+            <div style="font-size:11px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.path)}</div>
           </button>
         `).join("") || `<div class="empty-state">私有库暂无可用视频或图片，请先前往「资产与基因库」上传入库。</div>`}
       </div>
@@ -308,13 +308,13 @@ async function renderStructureEditor(container, ctx, pid, tl) {
 
   function renderSchemaParams(recipe, paramsObj) {
     if (!recipe) {
-      return `<div style="font-size:12px;color:#71717A;padding:8px 0">这一幕没用镜头模板，画面由 Agent 原创。</div>`;
+      return `<div style="font-size:12px;color:var(--ink-muted);padding:8px 0">这一幕没用镜头模板，画面由 Agent 原创。</div>`;
     }
     const schema = recipe.paramsSchema || {};
     const props = schema.properties || {};
     const requiredSet = new Set(schema.required || []);
     const keys = Object.keys(props);
-    if (!keys.length) return `<div style="font-size:12px;color:#71717A">这个模板没有可填的参数。</div>`;
+    if (!keys.length) return `<div style="font-size:12px;color:var(--ink-muted)">这个模板没有可填的参数。</div>`;
 
     return `
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
@@ -566,7 +566,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     container.innerHTML = `
       <div class="filter-bar" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:12px;color:#71717A" title="${fps} fps · ${totalFrames} 帧">全片 ${(totalFrames / fps).toFixed(1)} 秒</span>
+          <span style="font-size:12px;color:var(--ink-muted)" title="${fps} fps · ${totalFrames} 帧">全片 ${(totalFrames / fps).toFixed(1)} 秒</span>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <div class="segmented" id="sb-mode-seg">
@@ -589,7 +589,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
           <section class="panel panel-tight">
             <div class="section-head" style="margin-bottom:8px">
               <h3 class="section-title">口播 / 旁白脚本</h3>
-              <span class="mono" id="sb-script-stat" style="font-size:11px;color:#71717A">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
+              <span class="mono" id="sb-script-stat" style="font-size:11px;color:var(--ink-muted)">${charCount} 字 · 约 ${(charCount / 4.5).toFixed(1)}s</span>
             </div>
             <textarea class="textarea" id="sb-script-box" rows="6" placeholder="粘贴或编辑项目脚本…">${escapeHtml(scriptDraft)}</textarea>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap">
@@ -658,9 +658,9 @@ async function renderStructureEditor(container, ctx, pid, tl) {
                       <div class="shot-pill ${active}" data-sel-si="${si}" data-sel-hi="${hi}">
                         <div>
                           <strong class="mono">${escapeHtml(sh.shotId)}</strong>
-                          <span style="color:#71717A;margin-left:6px">${escapeHtml(rLabel ? String(rLabel).split("@")[0] : (sh.displayMode || "自定义"))}</span>
+                          <span style="color:var(--ink-muted);margin-left:6px">${escapeHtml(rLabel ? String(rLabel).split("@")[0] : (sh.displayMode || "自定义"))}</span>
                         </div>
-                        <span class="mono" style="font-size:11px;color:#71717A">${sh.startFrame}–${sh.endFrameExclusive}f</span>
+                        <span class="mono" style="font-size:11px;color:var(--ink-muted)">${sh.startFrame}–${sh.endFrameExclusive}f</span>
                       </div>`;
                   }).join("")}
                 </div>

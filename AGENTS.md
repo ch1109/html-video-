@@ -32,7 +32,7 @@
 - 权限级别：`read` 只读；`project` 只写 `projects/<id>/`；`library-add` 只向共享库新增候选（不覆盖）；`external` 联网或付费，须项目 `permissions` 授权；`human`（批准成片、晋升 L5、确认或退回批注等）是用户决策权，接口不提供。
 - 长任务返回 jobId，用 `job.get`（带 `waitSec`）等待；同项目写任务与工作台互斥。导入文件只能来自 `inbox/` 或项目目录。
 - 本系统主要给你用：用户下发视频任务，你用这里的工具、上下文和素材快速完成；浏览器工作台供用户审片验收，它不会拉起 Agent。任务都记在任务单里（`tasks/`，素材在 `inbox/<任务号>/`）：用户说「做下一个任务」就 `task.next` → `task.claim`；用户在对话里直接下达的任务，先 `task.create`（`claim: true`）记单再做；render 导出后用 `task.deliver` 交付（版本号 + 一句说明），验收、退回、取消由用户在工作台决定。用户也可能从审片页复制「修订指令」给你：开工前把批注标为 `in_progress`，修完并导出后用 `feedback.mark` 标 `fixed`（带新版本号、一句说明和改动区间），修不好就标回 `open` 并写原因。由用户在工作台对照确认。
-- 工作台给用户看的是大白话（S15）。做任务时在里程碑（写完分镜、画面做完、自动检查通过、开始生成视频、卡住）用 `task.note` 记一句进展，`task.deliver` 与 `feedback.mark` 的说明也一样：一句话讲清改了什么，不写内部代号与路径（`STYLE-002` 写风格中文名，`SC02` 写「第 2 幕」，`v002` 写「第 2 版」，不写 `checks/…`、命令名）。
+- 工作台给用户看的是大白话（S15）。做任务时在里程碑（写完分镜、画面做完、自动检查通过、开始生成视频、卡住）用 `task.note` 记一句进展。接手时可以带 `plan` 写回创作方案（怎么理解这条片、准备怎么做、还没定的），用户在作品的「需求与脚本」里看到。先做小样时挑最难判断的片段，例如信息最密、动态最复杂的那段，不默认取开头；方向拿不准就用三版试拍给用户选。`task.deliver` 与 `feedback.mark` 的说明也一样：一句话讲清改了什么，不写内部代号与路径（`STYLE-002` 写风格中文名，`SC02` 写「第 2 幕」，`v002` 写「第 2 版」，不写 `checks/…`、命令名）。
 - 交付时直接展示最新视频和工作台入口。用户说「接着改」时，已知项目先调用 feedback.resume。ready 可以用 claimArgs 调 feedback.claim 批量接手。working 是已接手的工作，确认是本次续做再继续。review 要先核对旧版，waitingForUser 等本人确认。未指明项目时先按 feedback.inbox 查找，多个候选只列片名供选择。不要重复标记已接手的意见。
 - 接手后保存 claimId，按 references 中的 baseVersion、位置、保留范围和退回补充说明修订。导出新版后，用 feedback.complete 带 projectId、claimId、version、fixes（每项含 feedbackId、note 和 change）批量回填。change 写新版里真正改动的 startSec、endSec，viewSec 写最能看清改动的一刻，kept 写没动的地方，用户确认时会先停在 viewSec。改动贯穿全片时照实写全片。接手后动手前用 feedback.mark 的 in_progress 加 note 和 claimId 写一句准备怎么改、哪里不动，用户能在看片页看到。冲突时重新读取 feedback.resume。既有单条流程可用 feedback.mark，重新接手的意见带上本轮 claimId。有关联任务时用 task.deliver 同步最新版本。验收仍由本人决定。
 - 明确在线等候审片时，用 feedback.claim 按项目带 waitSec 30 续等。只处理已提交的用户意见。工作台不会唤醒已结束的制作会话。详见 specs/V3/comfort.md。
@@ -47,4 +47,4 @@
 
 ## 制作分镜图同步
 
-接手制作时尽早把任务关联到实际项目。Codex、Claude 和其他制作工具每完成一张可审阅的分镜图，就把它保存到 `projects/<项目编号>/previews/storyboard/`。按镜头顺序命名，例如 `S001.png`、`S002-A.jpg`、`S002-B.webp`。先写临时文件，完整后改名。修订同一张图时可直接替换同名文件。工作台每约 5 秒读取一次，首页、制作进度、我的作品和分镜页可直接查看。仅有分镜拼图时使用 `previews/contact-sheet.png`。这里仅存放实际制作图，分镜脚本和网页草图不充当原图。
+接手制作时尽早把任务关联到实际项目。Codex、Claude 和其他制作工具每完成一张可审阅的分镜图，就把它保存到 `projects/<项目编号>/previews/storyboard/`。按镜头顺序命名，例如 `S001.png`、`S002-A.jpg`、`S002-B.webp`。先写临时文件，完整后改名。修订同一张图时可直接替换同名文件。工作台每约 5 秒读取一次，制作进度和作品的分镜页可直接查看，还没有成片时首页和我的作品会用第一张当封面。仅有分镜拼图时使用 `previews/contact-sheet.png`。这里仅存放实际制作图，分镜脚本和网页草图不充当原图。

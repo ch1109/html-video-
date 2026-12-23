@@ -14,6 +14,9 @@ def _key(name):
 def collect(root: Path, project: Path) -> list[dict]:
     """Prefer individual frames. Retain existing contact sheets as a labelled fallback."""
     frames, sheets = [], []
+    # 与工作台取脚本的顺序一致；画面比脚本旧，就是按旧脚本画的
+    script = next((f for f in (project / 'inputs' / 'script.txt', project / 'script.txt') if f.is_file()), None)
+    drawn_for = script.stat().st_mtime_ns if script else 0
     base = (root / 'projects').resolve()
     if project.is_symlink() or project.resolve().parent != base:
         return []
@@ -37,7 +40,8 @@ def collect(root: Path, project: Path) -> list[dict]:
                         continue
                     path = image.relative_to(root).as_posix()
                     row = {'name': image.stem, 'sheet': sheet,
-                           'url': '/files/' + quote(path) + '?rev=' + str(stat.st_mtime_ns) + '-' + str(stat.st_size)}
+                           'url': '/files/' + quote(path) + '?rev=' + str(stat.st_mtime_ns) + '-' + str(stat.st_size),
+                           **({'stale': True} if stat.st_mtime_ns < drawn_for else {})}
                     (sheets if sheet else frames).append(row)
                 except (OSError, ValueError):
                     continue

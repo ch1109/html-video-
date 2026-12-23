@@ -1,3 +1,5 @@
+import os
+
 from tools.board_images import collect
 
 
@@ -14,5 +16,10 @@ def test_production_artwork(tmp_path):
     rows = collect(tmp_path, project)
     assert [r['name'] for r in rows] == ['S1 开头', 'S2', 'S10', 'contact-sheet']
     assert '%20' in rows[0]['url']
+    (project / 'script.txt').write_text('改过的脚本')
+    os.utime(project / 'script.txt', ns=(2 * 10 ** 18, 2 * 10 ** 18))
+    assert all(r['stale'] for r in collect(tmp_path, project))
+    os.utime(project / 'script.txt', ns=(1, 1))
+    assert not any('stale' in r for r in collect(tmp_path, project))
     (folder / 'S2.jpg').write_bytes(b'replacement')
     assert collect(tmp_path, project)[1]['url'] != rows[1]['url']

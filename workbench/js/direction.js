@@ -276,6 +276,7 @@ export async function openBoard(ctx, pid, start = 0, compare = false) {
     <div class="board-grid">
       <div>
         <div class="board-stage"><canvas aria-label="分镜节奏示意"></canvas></div>
+        <p class="wz-muted">预演草图，不是成片。</p>
         <div class="wz-controls">
           <button type="button" class="btn btn-primary btn-sm" id="board-play">播放</button>
           <input type="range" aria-label="预演时间" min="0" max="${total-1}" step="1" value="0">

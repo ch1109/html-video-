@@ -1,18 +1,14 @@
-import { renderProduced } from "./board-images.js";
-import { mountComposer, inspiration } from "./composer.js";
 /**
- * S15「待我处理」（默认首页）：只列需要你动手的事，每件事一个按钮；下面是 Agent 正在做的、最近完成的。
- * 数据全部来自已有接口：/api/projects、/api/tasks（带 progress）、/api/inbox（Agent 改好待确认的意见）。
+ * 首页：先列等你处理的作品，再是创作输入。没有待办时输入框在最前。
+ * 数据来自 /api/projects、/api/tasks（带 progress）、/api/inbox（Agent 改好待确认的意见）。
  */
+import { mountComposer, inspiration } from "./composer.js";
 import { openTaste } from "./direction.js";
 import { api, escapeHtml } from "./api.js";
-import { activityHtml, bindWork, chip, isBench, stepsHtml, thumbHtml, userText, workButton, workChip } from "./ui.js";
-import { aspectName, deliveryText, durText, ver, whenText } from "./words.js";
+import { activityHtml, bindWork, chip, isBench, stepsHtml, userText, workButton, workChip, workThumb } from "./ui.js";
+import { deliveryText, durText, ver, whenText } from "./words.js";
 
-function thumbFor(p, t) {
-  const img = p?.coverUrl || t?.projectView?.previewUrl;
-  return thumbHtml({ img, video: !img && p?.latestExport?.url, t: 3 });
-}
+const TODO_MAX = 5;
 
 /** 需要你动手的事（首页与侧栏角标共用）：状态由后端算好，这里只挑出轮到你的。先确认改动和提交意见，再看新片。 */
 const ORDER = ["confirm", "draft", "stuck"];
@@ -30,24 +26,19 @@ export function collectTodos(projects, tasks = [], inbox = null) {
   }).sort((a, b) => rank(a) - rank(b) || b.ts - a.ts);
 }
 
-function todoCard(it) {
-  const d = it.p?.delivery || {};
+function todoRow(it) {
   const view = it.task?.projectView || {};
-  const meta = [aspectName(d.width, d.height), durText(view.durationSec),
-    it.p?.exportCount > 1 && `共 ${it.p.exportCount} 版`].filter(Boolean).join("　·　");
-  const hints = [it.kind !== "draft" && it.p?.draftFeedbackCount && `${it.p.draftFeedbackCount} 条意见尚未提交`,
-    view.reviewCount && `${view.reviewCount} 项需要判断`, view.placeholderVoice && "占位配音"].filter(Boolean);
+  const facts = [durText(view.durationSec), it.kind !== "draft" && it.p.draftFeedbackCount && `${it.p.draftFeedbackCount} 条意见尚未提交`,
+    view.reviewCount && `${view.reviewCount} 项需要判断`, view.placeholderVoice && "占位配音"].filter(Boolean).join(" · ");
   return `
-    <article class="todo-card inbox-feature ${d.width > d.height ? "wide-cover" : ""}" data-todo="${escapeHtml(it.pid)}">
-      <div class="todo-thumb">${thumbFor(it.p, it.task)}</div>
+    <article class="todo-card" data-todo="${escapeHtml(it.pid)}">
+      <div class="todo-thumb">${workThumb(it.p)}</div>
       <div class="todo-main">
-        ${workChip(it.ws)}
-        <h3 class="todo-title">${userText(it.title)}</h3>
-        ${meta ? `<span class="inbox-meta">${escapeHtml(meta)}</span>` : ""}
+        <div class="todo-line"><h3 class="todo-title">${userText(it.title)}</h3>${workChip(it.ws)}</div>
         ${it.desc ? `<p class="todo-desc"><span class="todo-desc-label">${escapeHtml(it.descLabel)}：</span>${userText(["review", "direction"].includes(it.kind) ? deliveryText(it.desc) : it.desc)}</p>` : ""}
-        ${hints.length ? `<div class="inbox-hints">${hints.map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</div>` : ""}
+        ${facts ? `<p class="todo-facts">${escapeHtml(facts)}</p>` : ""}
       </div>
-      ${workButton(it.ws, "btn-lg")}
+      ${workButton(it.ws)}
     </article>`;
 }
 
@@ -65,7 +56,7 @@ function makingCard({ ws, t, title, ref }) {
 function doneRow(item) {
   return `
     <article class="todo-card is-done" data-done="${escapeHtml(item.pid)}">
-      <div class="todo-thumb">${thumbFor(item.p, item.task)}</div>
+      <div class="todo-thumb">${workThumb(item.p)}</div>
       <div class="todo-main">
         ${chip(`${item.p.workState.label}${item.v ? ` · ${ver(item.v)}` : ""}`, "done")}
         <h3 class="todo-title">${userText(item.title)}</h3>
@@ -86,15 +77,13 @@ export async function renderInboxView(el, ctx, seq = ctx.renderSeq) {
   const [tasks, inbox] = await fetchAll(true);
   if (seq !== ctx.renderSeq) return;
 
-  el.innerHTML = `<div class="page-wide studio-home"><nav class="home-shortcuts" aria-label="创作与审片"><button class="btn btn-sm" id="home-new">新建作品</button><button class="btn btn-sm" id="home-progress">制作进度</button><button class="btn btn-sm" id="home-review">等我处理</button><button class="btn btn-sm" id="home-films">我的作品</button></nav><section id="composer-root"></section>
+  el.innerHTML = `<div class="page-wide studio-home">
+    <div id="home-todos"></div>
+    <section id="composer-root"></section>
     <div id="home-work"></div>
     <div class="studio-line"><h2>找找灵感</h2><button class="btn btn-sm" id="all-styles">浏览风格库 →</button></div>
     <div id="inspiration"></div><button type="button" id="inbox-pref" class="btn btn-ghost">我的创作偏好</button></div>`;
-  mountComposer(el.querySelector("#composer-root"),ctx);
-  el.querySelector('#home-progress').onclick=()=>ctx.navigate('tasks');
-  el.querySelector('#home-films').onclick=()=>ctx.navigate('videos');
-  el.querySelector('#home-new').onclick=()=>{el.querySelector('#composer-root').scrollIntoView({block:'start'});el.querySelector('#composer-root textarea')?.focus()};
-  el.querySelector('#home-review').onclick=()=>el.querySelector('#home-work').scrollIntoView({block:'start'});
+  mountComposer(el.querySelector("#composer-root"), ctx);
   el.querySelector("#inbox-pref").onclick = () => openTaste(ctx);
   el.querySelector("#all-styles").onclick = () => ctx.navigate("assets");
   inspiration(el.querySelector("#inspiration"),ctx).catch(()=>{const box=el.querySelector("#inspiration");if(box)box.textContent="风格预览暂时无法加载，可进入风格库重试。";});
@@ -107,8 +96,6 @@ export async function renderInboxView(el, ctx, seq = ctx.renderSeq) {
     if (sig === lastSig) return;
     lastSig = sig;
     const todos = collectTodos(projects, tasksNow, inboxNow);
-    const reviewLink = el.querySelector('#home-review');
-    reviewLink.textContent = todos.length ? '等我处理 · ' + todos.length : '等我处理';
     const mine = projects.filter((p) => !isBench(p));
     const taskOf = (pid) => tasksNow.find((t) => t.projectId === pid);
     const making = [
@@ -123,21 +110,25 @@ export async function renderInboxView(el, ctx, seq = ctx.renderSeq) {
         when: whenText(at), ts: Date.parse(at || p.updatedAt || "") || 0 };
     }).sort((a, b) => b.ts - a.ts).slice(0, 5);
 
+    const shown = todos.slice(0, TODO_MAX);
+    el.querySelector("#home-todos").innerHTML = todos.length ? `
+      <div class="studio-line"><h2>等你处理 ${todos.length}</h2>${todos.length > TODO_MAX ? '<button class="btn btn-sm btn-ghost" id="all-todos">查看全部</button>' : ""}</div>
+      ${shown.map(todoRow).join("")}` : "";
     el.querySelector("#home-work").innerHTML = `
-      <div class="studio-line"><h2>继续创作 ${todos.length ? `<small>${todos.length} 件等你处理</small>` : ""}</h2><button class="btn btn-sm" id="all-work">我的作品 →</button></div>
-      <div class="home-cards">${todos.map(todoCard).join("")}</div>
-      ${making.map(makingCard).join("")}
+      ${making.length ? `<div class="studio-line"><h2>正在做 ${making.length}</h2></div>${making.map(makingCard).join("")}` : ""}
       ${done.length ? `<h3 class="sec-h">最近完成</h3>${done.map(doneRow).join("")}` : ""}
       ${!todos.length && !making.length && !done.length ? '<p class="empty-note">第一条视频建单后，可以在这里跟进制作、看片和下载。</p>' : ""}`;
-    el.querySelector("#all-work").onclick=()=>ctx.navigate("videos");
-    for (const it of todos) bindWork(el.querySelector(`[data-todo="${CSS.escape(it.pid)}"]`), ctx, it.ws);
+    const all = el.querySelector("#all-todos");
+    if (all) all.onclick = () => { ctx.state.videoFilter = "todo"; ctx.navigate("videos"); };
+    for (const it of shown) bindWork(el.querySelector(`[data-todo="${CSS.escape(it.pid)}"]`), ctx, it.ws);
     for (const it of making) bindWork(el.querySelector(`[data-making="${CSS.escape(it.ref)}"]`), ctx, it.ws);
     for (const it of done) bindWork(el.querySelector(`[data-done="${CSS.escape(it.pid)}"]`), ctx, it.p.workState);
-    renderProduced(el.querySelector("#home-work"),ctx,projects,tasksNow);
     ctx.refreshBadge(projects);
   }
 
   draw(tasks, inbox);
+  // 从「创作视频」进来：待办在上面，直接停到输入框
+  if (ctx.state.params.start) el.querySelector("#composer-root").scrollIntoView({ block: "start" });
   ctx.setPoller(async () => {
     try {
       const [t, i] = await fetchAll();

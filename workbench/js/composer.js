@@ -8,6 +8,7 @@ let draft = {};
 try { draft = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* 私密浏览只在本页保留 */ }
 let files = [];
 let busy = false;
+let specsOpen = false;
 function save() {
   if(files.length) draft.pending = files.map(f=>f.name);
   const hint = document.querySelector("#draft-hint");
@@ -30,7 +31,7 @@ export function reuseProject(ctx, p) {
 }
 export function handoff(ctx, task) {
   const line = task.say || `请制作任务 ${task.id}《${task.title}》，先读取任务单里的需求、风格和素材。`;
-  sayToAgent(ctx, { title: "任务已创建，等待 AI 接手", lead: "复制下面这句话，发到当前项目的 AI 对话里启动制作。", line, after: "发送后，在「制作进度」查看 AI 是否已接手。" });
+  sayToAgent(ctx, { title: "已保存，还没开始", lead: "把这句话发到当前项目的 AI 对话里，才会开始做：", line, after: "发送后，在「制作进度」查看 AI 是否已接手。" });
   const ok = document.getElementById("say-ok");
   ok.textContent = "查看制作进度";
   ok.addEventListener("click", () => ctx.navigate("tasks", null, true, { focus: task.id }));
@@ -39,6 +40,10 @@ const examples = ["给第一次做跨境电商的人讲清楚，为什么收款�
 const goals = { full: "完整初稿", storyboard: "先看分镜", sample: "先做小样" };
 const voices = { "": "交给 AI 判断", placeholder: "占位配音", "user-audio": "使用我的录音", none: "无需配音" };
 const options = (values, chosen) => Object.entries(values).map(([k,v]) => `<option value="${k}" ${k === chosen ? "selected" : ""}>${v}</option>`).join("");
+
+/** 「设置」按钮上写出已经定下的，没定的交给 AI。 */
+const chosen = () => [draft.styleLabel, draft.aspect, draft.targetSec && `${draft.targetSec} 秒`, draft.voice && voices[draft.voice],
+  draft.firstDeliverable && draft.firstDeliverable !== "full" && goals[draft.firstDeliverable]].filter(Boolean).join(" · ") || "都交给 AI 判断";
 
 export function mountComposer(host, ctx) {
   const mine = ctx.state.projectsCache.filter(p => !isBench(p));
@@ -56,15 +61,17 @@ export function mountComposer(host, ctx) {
         <div class="studio-actions">
           <button type="button" class="btn btn-sm" id="add-file">＋ 添加素材</button>
           <input type="file" hidden multiple id="attachments">
-          <button type="button" class="btn btn-sm" id="pick-style">${esc(draft.styleLabel || "选择风格")}</button>
-          <button type="button" class="btn btn-sm" id="specs-toggle" aria-expanded="false">视频规格${draft.aspect ? ` · ${esc(draft.aspect)}` : ""}</button>
-          <select name="firstDeliverable" class="select" aria-label="首次交付">${options(goals,draft.firstDeliverable)}</select>
-          <button class="btn btn-primary" type="submit">整理创作需求 →</button>
+          <button type="button" class="btn btn-sm" id="specs-toggle" aria-expanded="${specsOpen}" aria-controls="studio-specs">设置 · <span>${esc(chosen())}</span></button>
+          <button type="button" class="btn btn-sm" id="make-shots" ${draft.brief ? "" : "hidden"}>生成分镜图</button>
+          <button class="btn btn-primary" type="submit">保存任务</button>
         </div>
-        <div id="studio-specs" hidden>
+        <div id="studio-specs" ${specsOpen ? "" : "hidden"}>
           <label>画幅<select name="aspect" class="select">${options({"":"交给 AI 判断","9:16":"竖屏 9:16","16:9":"横屏 16:9","1:1":"方形 1:1","4:5":"竖屏 4:5"},draft.aspect)}</select></label>
           <label>时长（秒）<input name="targetSec" type="number" min="1" class="input" value="${esc(draft.targetSec || "")}" placeholder="交给 AI 判断"></label>
           <label>配音<select name="voice" class="select">${options(voices,draft.voice)}</select></label>
+          <label>先交什么<select name="firstDeliverable" class="select">${options(goals,draft.firstDeliverable)}</select></label>
+          <label>风格<select class="select" id="fast-style"><option>载入风格…</option></select></label>
+          <div class="studio-links"><button type="button" id="pick-style">${esc(draft.styleLabel || "选择风格")}</button><button type="button" id="import-script">导入脚本</button><input hidden id="script-file" type="file" accept=".txt,.md,.srt,.vtt"><button type="button" id="use-ref">参考视频</button><button type="button" id="reuse-work">沿用已有作品</button><button id="plan-example" type="button">试试示例脚本</button></div>
         </div>
         <div id="reference-field" ${draft.reference ? "" : "hidden"}><input class="input" name="reference" aria-label="参考片及想借鉴的细节" placeholder="参考片名称、链接或想借鉴的细节，也可用「添加素材」上传" value="${esc(draft.reference || "")}"></div>
       </fieldset>
@@ -74,17 +81,15 @@ export function mountComposer(host, ctx) {
       <p id="creation-status" role="status">${draft.taskId ? "任务已保存，素材尚未上传完成。" : ""}</p>
       ${draft.taskId ? `<button type="button" class="btn btn-primary" id="resume-upload" ${missing || busy ? "disabled" : ""}>${files.length ? "继续上传" : "查看制作指令"}</button>` : ""}
     </form>
-    <div class="plan-bar" ${busy || draft.taskId ? "hidden" : ""}><label>快速选风格 <select class="select" aria-label="快速选风格" id="fast-style"><option>载入风格…</option></select></label><button class="btn btn-primary" type="button" id="make-shots">生成分镜图</button><button class="btn btn-ghost" id="plan-example" type="button">试试示例脚本</button></div>
-    <div class="studio-links"><button id="idea-focus">写想法</button><button id="import-script">导入脚本</button><input hidden id="script-file" type="file" accept=".txt,.md,.srt,.vtt"><button id="use-ref">参考视频</button><button id="reuse-work">沿用已有作品</button></div>
     <section id="shot-plan" ${busy || draft.taskId ? "hidden" : ""}></section>
     ${!mine.length ? `<div class="starter-examples">${examples.map((x,i)=>`<button data-example="${i}">${esc(x)}</button>`).join("")}</div>` : ""}`;
   const $ = sel => host.querySelector(sel);
   const form = $("form"), idea = $("#idea"), status = $("#creation-status");
-  form.oninput = () => { Object.assign(draft, Object.fromEntries(new FormData(form))); save(); };
-  const staleBoard = busy || draft.taskId ? () => false : mountPlan(host,ctx,draft,save);
+  const keep = () => { const kept = save(); $("#specs-toggle span").textContent = chosen(); return kept; };
+  form.oninput = () => { Object.assign(draft, Object.fromEntries(new FormData(form))); keep(); };
+  const staleBoard = busy || draft.taskId ? () => false : mountPlan(host,ctx,draft,keep);
   const insert = text => { idea.value += (idea.value ? "\n" : "") + text; form.oninput(); idea.focus(); };
   host.querySelectorAll("[data-example]").forEach(b => b.onclick = () => insert(examples[b.dataset.example]));
-  $("#idea-focus").onclick = () => idea.focus();
   $("#import-script").onclick = () => $("#script-file").click();
   $("#script-file").onchange = async e => {
     try { const f = e.target.files[0]; if (f) insert(await f.text()); }
@@ -96,7 +101,7 @@ export function mountComposer(host, ctx) {
     ctx.openModal("沿用哪部作品的风格？", `<div class="reuse-list">${works.map((p,i)=>`<button class="btn" data-reuse="${i}">${esc(p.title || p.projectId)}</button>`).join("") || "还没有作品。可先在风格库选一种风格。"}</div>`);
     document.querySelectorAll("[data-reuse]").forEach(b=> b.onclick=()=>{ctx.closeModal();reuseProject(ctx,works[b.dataset.reuse]);});
   };
-  $("#specs-toggle").onclick = e => { const panel = $("#studio-specs"); panel.hidden = !panel.hidden; e.currentTarget.setAttribute("aria-expanded",String(!panel.hidden)); };
+  $("#specs-toggle").onclick = e => { specsOpen = !specsOpen; $("#studio-specs").hidden = !specsOpen; e.currentTarget.setAttribute("aria-expanded",String(specsOpen)); };
   $("#pick-style").onclick = () => ctx.navigate("assets");
   if ($("[data-unset]")) $("[data-unset]").onclick = () => useStyle(ctx,null);
   const attach = $("#attachments");

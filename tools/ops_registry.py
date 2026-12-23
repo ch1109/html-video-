@@ -385,7 +385,7 @@ def h_task_get(ctx, a):
 
 def h_task_note(ctx, a):
     _task_scope(ctx)
-    return task_tool.note(ctx.root, a["taskId"], a["text"], by="agent")
+    return task_tool.note(ctx.root, a["taskId"], a["text"], by="agent", plan=a.get("plan"))
 
 
 def h_task_next(ctx, a):
@@ -1131,8 +1131,13 @@ def _build() -> dict[str, Op]:
            _obj({"taskId": S_TASK, "version": S_VER, "note": {"type": "string", "minLength": 1}}, ("taskId", "version", "note")),
            "project", h_task_deliver),
         Op("task.note", "给任务写一句进展（不改状态），用户在工作台「任务进度」里看到；大白话、不带代号，"
-           "在分镜写好、画面做好、开始生成视频、遇到卡点时各写一句",
-           _obj({"taskId": S_TASK, "text": {"type": "string", "minLength": 1, "maxLength": 300}}, ("taskId", "text")),
+           "在分镜写好、画面做好、开始生成视频、遇到卡点时各写一句。接手时可以带 plan 写回创作方案，"
+           "用户在作品的「需求与脚本」里看到，再写会覆盖上一次",
+           _obj({"taskId": S_TASK, "text": {"type": "string", "minLength": 1, "maxLength": 300},
+                 "plan": {**_obj({k: {"type": "string", "maxLength": task_tool.PLAN_MAX, "description": d} for k, d in (
+                     ("understanding", "怎么理解这条片：给谁看、要让人记住什么"), ("approach", "准备怎么做：结构、画面、声音"),
+                     ("open", "还没定、想请用户拿主意的"))}, ("understanding", "approach")),
+                     "description": "创作方案，可不填"}}, ("taskId", "text")),
            "project", h_task_note, rest=(("POST", "/api/tasks/([^/]+)/notes"),)),
         Op("task.release", "放弃已认领的任务（退回待办，须写原因）",
            _obj({"taskId": S_TASK, "note": {"type": "string", "minLength": 1}}, ("taskId", "note")), "project", h_task_release),

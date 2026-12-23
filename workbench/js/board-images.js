@@ -4,9 +4,10 @@ function gallery(p) {
   const images=p?.boardImages||[];
   if(!images.length)return '';
   const total=images.filter(item=>!item.sheet).length;
+  const old=images.filter(item=>item.stale).length;
   return `<section class="made-boards" data-produced="${esc(p.projectId)}" aria-label="制作分镜">
-    <div class="made-title"><strong>${!total?'分镜总览':'制作分镜 · '+total+' 张'}</strong><small>点图放大</small></div>
-    <div class="made-row">${images.map((item,i)=>`<button type="button" data-frame-index="${i}" title="${esc(item.name)}"><img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy"><span>${item.sheet?'总览':esc(item.name)}</span></button>`).join('')}</div>
+    <div class="made-title"><strong>${!total?'分镜总览':'制作分镜 · '+total+' 张'}</strong><small>静态分镜图，不是成片${old?`。脚本改过，${old===images.length?'这些':`其中 ${old} 张`}是按旧脚本画的`:''}。点图放大</small></div>
+    <div class="made-row">${images.map((item,i)=>`<button type="button" data-frame-index="${i}" title="${esc(item.name)}"><img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy"><span>${item.stale?'旧脚本 · ':''}${item.sheet?'总览':esc(item.name)}</span></button>`).join('')}</div>
   </section>`;
 }
 function bind(block,p,ctx){
@@ -36,18 +37,16 @@ export function renderProduced(host,ctx,projects,tasks=[]){
   const records=new Map(projects.map(p=>[p.projectId,p]));
   const linked=new Map(tasks.map(t=>[t.id,t.projectId]));
   const seen=new Set();
-  for(const card of host.querySelectorAll('[data-todo],[data-resume],[data-to-tasks],.task-card[data-task],.vid-tile[data-pid],.board-host')){
-    const pid=card.classList.contains('board-host')?ctx.state.activeProjectId:card.dataset.todo||card.dataset.resume||card.dataset.pid||linked.get(card.dataset.task||card.dataset.toTasks);
+  for(const card of host.querySelectorAll('.task-card[data-task],.board-host')){
+    const pid=card.classList.contains('board-host')?ctx.state.activeProjectId:linked.get(card.dataset.task);
     const p=records.get(pid);
     if(!p?.boardImages?.length)continue;
-    const after=card.matches('button');
-    const sibling=after?card.nextElementSibling:card.querySelector(':scope > .made-boards');
-    let block=sibling?.matches('.made-boards')?sibling:null;
+    let block=card.querySelector(':scope > .made-boards');
     const rev=JSON.stringify(p.boardImages);
     if(!block||block.dataset.produced!==pid||block._rev!==rev){
       const offset=block?.querySelector('.made-row')?.scrollLeft||0;
-      block?.remove();card.insertAdjacentHTML(after?'afterend':'beforeend',gallery(p));
-      block=after?card.nextElementSibling:card.lastElementChild;block._rev=rev;
+      block?.remove();card.insertAdjacentHTML('beforeend',gallery(p));
+      block=card.lastElementChild;block._rev=rev;
       block.querySelector('.made-row').scrollLeft=offset;bind(block,p,ctx);
     }
     seen.add(block);

@@ -64,7 +64,7 @@ def first_step_text(task: dict[str, Any]) -> str:
         return "第一步只交分镜（plan/storyboard.json + 关键帧草图），等用户在工作台看过再装配渲染"
     if fd == "sample":
         r = task.get("sampleRange") or {"minSec": DEFAULT_SAMPLE[0], "maxSec": DEFAULT_SAMPLE[1]}
-        return (f"第一步先做 {r['minSec']:g}–{r['maxSec']:g} 秒小样（挑最能代表风格的一段，完整走到导出），"
+        return (f"第一步先做 {r['minSec']:g}–{r['maxSec']:g} 秒小样（挑最难判断的片段，例如信息最密、动态最复杂的那段，不默认取开头，完整走到导出），"
                 "用 task.deliver 交付，用户看过再做全片")
     return "直接做完整初稿并交付"
 
@@ -272,9 +272,21 @@ def transition(root: Path, task_id: str, to: str, *, by: str, note: str = "", **
 
 
 NOTE_MAX = 300
+PLAN_MAX = 600
 
 
-def note(root: Path, task_id: str, text: str, *, by: str = "agent") -> dict[str, Any]:
+def _plan(raw: Any) -> dict[str, Any]:
+    """S29：Agent 写回的创作方案。怎么理解、准备怎么做必填，还没定的可以没有。"""
+    raw = raw if isinstance(raw, dict) else {}
+    out = {k: str(raw.get(k) or "").strip() for k in ("understanding", "approach", "open")}
+    if not out["understanding"] or not out["approach"]:
+        raise TaskError("INVALID_PARAM", "创作方案要写明怎么理解这条片、准备怎么做", 400)
+    if max(map(len, out.values())) > PLAN_MAX:
+        raise TaskError("NOTE_TOO_LONG", f"创作方案每一项最多 {PLAN_MAX} 字", 400)
+    return {**out, "at": _now()}
+
+
+def note(root: Path, task_id: str, text: str, *, by: str = "agent", plan: Any = None) -> dict[str, Any]:
     """S15：给任务时间线追加一句进展（不改状态）。Agent 在分镜写好、画面做好、开始生成、遇到卡点时写给用户看。"""
     if by not in ("user", "agent"):
         raise TaskError("INVALID_PARAM", "by 须为 user/agent", 400)
@@ -283,11 +295,14 @@ def note(root: Path, task_id: str, text: str, *, by: str = "agent") -> dict[str,
         raise TaskError("NOTE_REQUIRED", "进展不能为空", 400)
     if len(text) > NOTE_MAX:
         raise TaskError("NOTE_TOO_LONG", f"进展最多 {NOTE_MAX} 字（现在 {len(text)} 字）", 400)
+    plan = _plan(plan) if plan is not None else None
     with _lock(root):
         task = _read(root, task_id)
         if task.get("status") in ("accepted", "cancelled"):
             raise TaskError("TASK_CLOSED", f"任务已{'验收' if task['status'] == 'accepted' else '取消'}，不能再写进展", 409)
         task.setdefault("history", []).append({"at": _now(), "by": by, "kind": "note", "note": text})
+        if plan:
+            task["plan"] = plan
         _write(root, task)
     return get(root, task_id)
 

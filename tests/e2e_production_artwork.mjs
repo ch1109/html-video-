@@ -22,7 +22,7 @@ try {
   });
   browser=await puppeteer.launch({channel:'chrome',headless:true});const page=await browser.newPage();page.setDefaultTimeout(13000);const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url+'/#videos');await page.waitForSelector('[data-pid="DEMO"]');
+  await page.goto(url+'/#storyboard/DEMO');await page.waitForSelector('.board-host',{timeout:13000});
   const render=async(name,width,color)=>{
     const png=await page.evaluate(({width,color})=>{const c=document.createElement('canvas');c.width=width;c.height=140;const x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,width,140);return c.toDataURL().split(',')[1];},{width,color});
     await fs.writeFile(path.join(folder,name),Buffer.from(png,'base64'));

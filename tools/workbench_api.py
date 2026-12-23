@@ -769,7 +769,8 @@ def save_script(root: Path, project_id: str, text: str) -> dict[str, Any]:
 
     target, _ = _find_script_path(proj_dir)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    if not target.is_file() or target.read_text(encoding="utf-8", errors="replace") != text:  # 没改就不动文件，分镜图不会被误标成旧的
+        target.write_text(text, encoding="utf-8")
     chars = len(re.sub(r"\s+", "", text))
     return {
         "ok": True,
@@ -2030,11 +2031,12 @@ def export_static_review_page(root: Path, project_id: str) -> Path:
         exports_html += (
             f"<tr><td>{html_lib.escape(str(ex.get('version')))}</td>"
             f"<td><a href='{html_lib.escape(href or '')}'>{html_lib.escape(ex['path'])}</a></td>"
+            f"<td>{html_lib.escape(str(ex.get('renderedAt') or '没有记录').replace('T', ' ')[:16])}</td>"
             f"<td>{round((ex.get('sizeBytes') or 0) / (1024 * 1024), 2)} MB</td>"
             f"<td>{html_lib.escape(str(ex.get('reviewStatus')))}</td></tr>"
         )
     if not exports_html:
-        exports_html = "<tr><td colspan='4'>暂无导出成片</td></tr>"
+        exports_html = "<tr><td colspan='5'>暂无导出成片</td></tr>"
 
     previews_html = ""
     for pv in detail["previews"]:
@@ -2068,6 +2070,10 @@ def export_static_review_page(root: Path, project_id: str) -> Path:
         fb_html = "<li>暂无审核批注</li>"
 
     delivery = proj.get("delivery") or {}
+    newest = detail["exports"][-1] if detail["exports"] else None
+    latest_text = "还没有成片。" if not newest else html_lib.escape(
+        f"最新版 {newest.get('version')}，导出于 {str(newest.get('renderedAt') or '没有记录').replace('T', ' ')[:16]}。"
+        "这一页是生成时的快照，之后的新版不会出现在这里。")
     html_doc = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -2088,8 +2094,9 @@ def export_static_review_page(root: Path, project_id: str) -> Path:
 <body>
   <h1>{html_lib.escape(str(proj.get('title') or pid))}</h1>
   <div class="meta">项目 ID：{html_lib.escape(pid)} · 引擎：{html_lib.escape(str(proj.get('engine')))} · 画幅：{delivery.get('width', '-')}×{delivery.get('height', '-')} @{delivery.get('fps', 30)}fps · 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</div>
+  <p>{latest_text}</p>
   <h2>导出成片</h2>
-  <table><thead><tr><th>版本</th><th>文件</th><th>大小</th><th>审核状态</th></tr></thead><tbody>{exports_html}</tbody></table>
+  <table><thead><tr><th>版本</th><th>文件</th><th>导出时间</th><th>大小</th><th>审核状态</th></tr></thead><tbody>{exports_html}</tbody></table>
   <h2>质检门禁汇总</h2>
   <div class="grid">{checks_html or '<div class="card">暂无质检报告</div>'}</div>
   <h2>结构化批注（review/feedback.json）</h2>

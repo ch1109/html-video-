@@ -1,4 +1,3 @@
-import { followProduced } from "./board-images.js";
 import { projectForms, openNewProjectModal } from "./projects.js";
 import { reuseProject } from "./composer.js";
 /**
@@ -6,13 +5,12 @@ import { reuseProject } from "./composer.js";
  * 复制、标签、新建空白项目等管理功能在高级功能的「作品管理」里。
  */
 import { api, escapeHtml } from "./api.js";
-import { bindWork, isBench, isSampleTagged, thumbHtml, userText, workButton, workChip } from "./ui.js";
+import { bindWork, isBench, isSampleTagged, userText, workButton, workChip, workThumb } from "./ui.js";
 import { aspectName, durText, editNote, styleName, ver } from "./words.js";
 
 const FILTERS = [
   ["all", "全部", () => true],
-  ["todo", "等我处理", (p) => p.workState.actor === "user"],
-  ["draft", "有草稿", (p) => p.draftFeedbackCount > 0],
+  ["todo", "等我", (p) => p.workState.actor === "user"],
   ["making", "制作中", (p) => ["agent", "machine"].includes(p.workState.actor)],
   ["done", "已验收", (p) => p.workState.key === "approved"],
 ];
@@ -21,30 +19,28 @@ function tile(p, styles, { sample = false, shelved = false } = {}) {
   const d = p.delivery || {};
   const meta = [aspectName(d.width, d.height), styleName(p.styleRef, styles)].filter(Boolean).join(" · ");
   const latest = p.latestExport;
+  const open = `<button type="button" data-open="${escapeHtml(p.projectId)}">打开作品</button>`;
+  const edit = `<a href="/assets/editor/index.html?project=${encodeURIComponent(p.projectId)}">剪辑台</a>`;
+  const more = (items) => `<details class="more-menu"><summary class="btn btn-sm btn-ghost" aria-label="《${escapeHtml(p.title || "")}》的更多操作">⋯</summary><div class="more-pop">${items}</div></details>`;
   return `
     <article class="vid-tile" data-pid="${escapeHtml(p.projectId)}">
-      <button class="vid-open" type="button" data-open="${escapeHtml(p.projectId)}" aria-label="打开 ${escapeHtml(p.title || "")}">
-        <div class="vid-thumb">${thumbHtml({ img: p.coverUrl, video: latest?.url, t: 4, label: p.workState.latest.kind === "none" ? "还没有画面" : "还没有成片", lazy: true })}</div>
-      </button>
+      <div class="vid-open vid-thumb" data-open="${escapeHtml(p.projectId)}">${workThumb(p, { t: 4, lazy: true })}</div>
       <div class="vid-body">
         ${sample || shelved ? "" : workChip(p.workState)}
         <h3 class="vid-title">${userText(p.title || p.projectId)}</h3>
         <p class="vid-meta">${escapeHtml(meta)}<span data-dur>${p.durationSec ? ` · ${durText(p.durationSec)}` : ""}</span>${latest ? ` · ${escapeHtml(ver(latest.version))}${editNote(latest)}` : ""}</p>
         <div class="vid-acts">
-          ${shelved ? "" : `<a class="btn btn-sm" href="/assets/editor/index.html?project=${encodeURIComponent(p.projectId)}">剪辑台</a>`}
           ${shelved
-            ? `<button class="btn btn-sm" type="button" data-archive="${escapeHtml(p.projectId)}" aria-label="把《${escapeHtml(p.title || "")}》放回我的视频">放回我的视频</button>`
+            ? `<button class="btn btn-sm" type="button" data-archive="${escapeHtml(p.projectId)}" aria-label="把《${escapeHtml(p.title || "")}》放回我的视频">放回我的视频</button>${more(open)}`
             : sample
-            ? `<button class="btn btn-sm" type="button" data-like="${escapeHtml(p.projectId)}" aria-label="照《${escapeHtml(p.title || "")}》的风格做一个">照这个风格做一个</button>`
-            : `${workButton(p.workState, "btn-sm")}<details class="more-menu"><summary class="btn btn-sm btn-ghost">更多</summary>
-                <div class="more-pop">
+            ? `<button class="btn btn-sm" type="button" data-like="${escapeHtml(p.projectId)}" aria-label="照《${escapeHtml(p.title || "")}》的风格做一个">照这个风格做一个</button>${more(open + edit)}`
+            : `${workButton(p.workState, "btn-sm")}${more(`${open}${edit}
                   <button type="button" data-like="${escapeHtml(p.projectId)}">沿用风格做新视频</button>
                   <button type="button" data-copy-work="${escapeHtml(p.projectId)}">复制一份</button>
                   <button type="button" data-meta-work="${escapeHtml(p.projectId)}">标签和备注</button>
                   ${p.workState.key==="approved" && latest ? `<button type="button" data-download-work="${escapeHtml(p.projectId)}">下载交付文件</button>` : ""}
                   <button type="button" data-rename="${escapeHtml(p.projectId)}">改名</button>
-                  <button type="button" data-archive="${escapeHtml(p.projectId)}">${p.archived ? "放回我的视频" : "收起来（归档）"}</button>
-                </div></details>`}
+                  <button type="button" data-archive="${escapeHtml(p.projectId)}">${p.archived ? "放回我的视频" : "收起来（归档）"}</button>`)}`}
         </div>
       </div>
     </article>`;
@@ -71,7 +67,7 @@ export async function renderVideosView(el, ctx) {
           <h2 class="page-h">我的作品</h2>
           <p class="page-lede">点封面继续编辑或审阅。</p>
           </div>
-          <div class="studio-actions"><button class="btn btn-primary" id="start-work">＋ 创作视频</button><button class="btn" id="empty-work">新建空白项目</button><button class="btn" id="manage-work">批量管理与分析</button></div>
+          <div class="studio-actions"><button class="btn btn-primary" id="start-work">＋ 创作视频</button><details class="more-menu"><summary class="btn btn-ghost" aria-label="更多">⋯</summary><div class="more-pop"><button type="button" id="empty-work">新建空白项目</button><button type="button" id="manage-work">批量管理与分析</button></div></details></div>
           <input type="search" class="input vid-search" id="vid-search" aria-label="搜索视频" placeholder="搜索片名、风格、标签或画幅" value="${escapeHtml(query)}">
         </header>
         <div class="filter-row" role="group" aria-label="按状态筛选">
@@ -136,14 +132,13 @@ export async function renderVideosView(el, ctx) {
     });
     el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
       const p=all.find(x=>x.projectId===b.dataset.open);
-      ctx.navigate(p.latestExport ? "watch" : "storyboard", p.projectId, true, {from:"videos",...(p.workState.key === "confirm" && filter !== 'draft' ? {mode:"confirm"} : {})});
+      ctx.navigate(p.latestExport ? "watch" : "storyboard", p.projectId, true, {from:"videos",...(p.workState.key === "confirm" ? {mode:"confirm"} : {})});
     }));
     el.querySelectorAll("[data-like]").forEach((b) => b.addEventListener("click", () => {
       const p = all.find((x) => x.projectId === b.dataset.like);
       reuseProject(ctx,p);
     }));
     tiles.forEach((tile) => bindWork(tile, ctx, byId.get(tile.dataset.pid).workState, { from: "videos" }));
-    followProduced(el,ctx);
     const forms=projectForms(ctx,async created=>{
       ctx.state.projectsCache=(await api.listProjects()).projects || [];
       if(created){filter="all";query="";}

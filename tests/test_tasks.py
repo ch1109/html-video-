@@ -108,3 +108,17 @@ def test_review_api_and_scope(root: Path):
     with pytest.raises(reg.OpError) as e:
         reg.call("task.next", {}, scoped)
     assert e.value.code == "SCOPE_DENIED"
+
+
+def test_plan_written_back(root: Path):
+    """S29：接手时写回创作方案，可不填；再写覆盖；缺项拒绝。"""
+    t = tasks.create(root, {"title": "方案"}, by="agent", source="chat")
+    ctx = reg.Ctx(root=root, caller="test")
+    call = lambda **a: reg.call("task.note", {"taskId": t["id"], "text": "想好了", **a}, ctx)["result"]
+    assert "plan" not in call()
+    call(plan={"understanding": "给店主看", "approach": "一张账单讲完", "open": "要不要真人配音"})
+    call()
+    saved = tasks.get(root, t["id"])["plan"]
+    assert saved["understanding"] == "给店主看" and saved["open"] and saved["at"]
+    with pytest.raises(tasks.TaskError):
+        tasks.note(root, t["id"], "x", plan={"understanding": "只有一半"})

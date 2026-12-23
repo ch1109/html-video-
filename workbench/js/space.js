@@ -54,6 +54,7 @@ export function drawShell(ctx) {
     <h1 title="${esc(p.title || pid)}">${esc(p.title || pid)}</h1>
     ${picker}
     ${list.length > 1 && cur !== last ? '<button type="button" class="stage-old" id="wz-jump-latest">这是旧版 · 回到最新</button>' : ""}
+    ${p.workState.latest.kind === "sample" && (!cur || cur === last) ? '<span class="stage-src">这是小样，不是全片</span>' : ""}
     <span class="stage-state" role="status">${esc(p.workState.label)}</span>
     <details class="more-menu"><summary aria-label="更多操作">⋯</summary><div class="more-pop">
       <button type="button" data-step="pro">专业工具</button>

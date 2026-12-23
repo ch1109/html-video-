@@ -6,7 +6,7 @@ import { renderProduced } from "./board-images.js";
  */
 import { openBoard } from "./direction.js";
 import { api, escapeHtml } from "./api.js";
-import { activityHtml, bindWork, stepsHtml, thumbHtml, userText, workButton, workChip } from "./ui.js";
+import { activityHtml, bindWork, sourceTag, stepsHtml, thumbHtml, userText, workButton, workChip } from "./ui.js";
 import { STAGES, aspectName, deliveryText, durText, etaText, styleName, timingText, ver, whenText } from "./words.js";
 
 const VOICE = { placeholder: "电脑合成的占位配音", "user-audio": "你提供的录音", none: "不要配音" };
@@ -63,7 +63,7 @@ function card(t, styles) {
   return `
     <article class="task-card" data-task="${escapeHtml(t.id)}">
       <div class="task-head">
-        <div class="todo-thumb">${thumbHtml({ img: t.projectView?.previewUrl, label: ws.latest.version ? "未设封面" : ws.latest.kind === "none" ? "还没有画面" : "还没有成片" })}</div>
+        <div class="todo-thumb">${thumbHtml({ img: t.projectView?.previewUrl, label: ws.latest.version ? "未设封面" : ws.latest.kind === "none" ? "还没有画面" : "还没有成片" })}${t.projectView?.previewUrl ? sourceTag(ws) : ""}</div>
         <div class="todo-main">
           ${workChip(ws)}
           <h3 class="todo-title">${userText(t.title)}</h3>

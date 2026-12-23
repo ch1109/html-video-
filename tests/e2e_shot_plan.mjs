@@ -13,9 +13,10 @@ const fill=(selector,v)=>page.$eval(selector,(e,x)=>{e.value=x;e.dispatchEvent(n
 const hashes=async()=> (await page.$$eval('[data-shot] canvas',els=>els.map(c=>c.toDataURL()))).map(d=>createHash('sha256').update(d).digest('hex').slice(0,12));
 const snap=async(name,sel)=>{if(out)await (await page.$(sel)).screenshot({path:out+'/'+name+'.png'});};
 const ready=()=>page.waitForFunction(()=>document.querySelector('#fast-style')?.options.length>3);
+const settings=async()=>{if(await page.$eval('#specs-toggle',b=>b.getAttribute('aria-expanded'))!=='true')await page.click('#specs-toggle');};
 const go=async()=>{await page.goto((process.env.AVS_URL||'http://127.0.0.1:4173/')+'#inbox');await ready();};
 try{
- await page.setViewport({width:1440,height:970});await go();await page.click('#plan-example');await page.waitForSelector('[data-shot="2"]');
+ await page.setViewport({width:1440,height:970});await go();await settings();await page.click('#plan-example');await page.waitForSelector('[data-shot="2"]');
  const original=await hashes();assert.equal(original.length,3);await snap('billing','#shot-plan');
  await page.click('[data-shot="2"]');await fill('#shot-note','左侧 1000 元，右侧 900 元，旁边突出少了 100 元。');await page.click('[data-layout="2"]');await snap('compare','.plan-edit');
  assert.match(await page.$eval('[data-layout="2"]',e=>e.innerText),/1000.*900.*100/);
@@ -27,7 +28,7 @@ try{
  const next=await page.$eval('#fast-style',s=>s.options[7].value);await page.select('#fast-style',next);assert.equal((await hashes())[2],changed[2]);
  await page.click('[data-shot="2"]');assert.ok(await page.$eval('#shot-note',e=>e.disabled));await page.click('#shot-lock');await fill('#shot-note','更换为城市夜景');await page.click('#restore-shot');assert.match(await page.$eval('#shot-note',e=>e.value),/红色箭头/);await page.click('#adopt-shot');
  await fill('#idea','A cup falls. The owner catches it. The girl smiles.');await page.click('#make-shots');await page.waitForSelector('#commit-shots');await page.click('#commit-shots');assert.equal((await hashes()).length,3);await page.click('#undo-plan');assert.equal((await hashes())[2],changed[2]);
- await page.evaluate(()=>localStorage.removeItem('avs.composer.v1'));await page.reload();await ready();await page.click('[data-demo="coffee"]');await page.waitForSelector('[data-shot="3"]');await snap('coffee','#shot-plan');assert.equal(new Set(await hashes()).size,4);
+ await page.evaluate(()=>localStorage.removeItem('avs.composer.v1'));await page.reload();await ready();await settings();await page.click('[data-demo="coffee"]');await page.waitForSelector('[data-shot="3"]');await snap('coffee','#shot-plan');assert.equal(new Set(await hashes()).size,4);
  await page.click('#play-plan');await page.waitForFunction(()=>Number(document.querySelector('#plan-seek')?.value)>.12);await page.click('#plan-pause');await page.click('[data-jump="2"]');assert.match(await page.$eval('.player-readout',e=>e.innerText),/热水/);await page.click('#plan-edit-at');assert.match(await page.$eval('.plan-edit',e=>e.innerText),/热水/);await page.click('#modal-close');
  await page.setViewport({width:390,height:844});await page.click('[data-shot="1"]');assert.ok(await page.$eval('[data-layout="0"] canvas',e=>e.clientWidth>150));assert.ok(await page.$eval('.plan-edit',e=>e.scrollWidth<=e.clientWidth+1));await snap('mobile','.plan-edit');
  await page.click('#modal-close');await page.setViewport({width:1366,height:900});
