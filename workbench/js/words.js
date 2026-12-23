@@ -221,6 +221,21 @@ export function qcSentence(it) {
   }
 }
 
+/** 申报的改动区间与逐帧对比是否对得上。对比只作佐证，不替用户下结论。返回 [一句话, 是否需要留意]。 */
+export function changeEvidence(change, report) {
+  const hits = (r) => Number(r.startSec) < change.endSec && Number(r.endSec) > change.startSec;
+  const video = report?.state !== "unknown" && Number(report?.frames) > 0;
+  const heard = [...(report?.audio?.ranges || []), ...(report?.speech?.ranges || [])].some(hits);
+  if (!video && !heard) return ["两版没法逐帧比，请自己对照。", true];
+  if (video && report.changedFrames / report.frames >= 0.9) return ["整片都有细微变化，无法单独指出其他改动。", false];
+  if (!heard && !(report.ranges || []).some(hits)) return ["这一段没有测到变化，请留意。", true];
+  const others = (report.affectedShots || []).filter((s) => !hits(s)).map((s) => s.title || "").filter(Boolean);
+  const count = (report.affectedShots || []).filter((s) => !hits(s)).length;
+  if (count) return [`这一段测到了变化。另外还有 ${count} 个镜头也变了${others.length ? `：${others.slice(0, 3).join("、")}${count > 3 ? "等" : ""}` : ""}。`, true];
+  if (!report.shotsMatched && (report.ranges || []).some((r) => !hits(r))) return ["这一段测到了变化，别处也有变化。", true];
+  return ["这一段测到了变化，其他地方没测到。", false];
+}
+
 /** 没检查的项 → 一句说明。没检查不等于没问题。 */
 export function untestedSentence(it) {
   return it?.name === "blank-run" ? "空画面：这部作品没登记底色，机器判断不了" : `${it?.title || "有一项"}：没有跑完，可以重新检查`;

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {
   CODE_RE, aspectName, blockerSentence, clock, etaText, fbState, jobName, projectState, qcSentence, renderSpanText, sceneName, spanText,
-  taskState, timingText, ver, verNum,
+  changeEvidence, taskState, timingText, ver, verNum,
 } from "../workbench/js/words.js";
 
 assert.equal(ver("v002"), "第 2 版");
@@ -50,5 +50,15 @@ assert.equal(timingText({ sec: 720, renderSec: 40 }), "用了 12 分钟，其中
 assert.equal(timingText({ sec: 480, renderSec: 0 }), "用了 8 分钟");
 assert.equal(timingText(null), "");
 assert.equal(timingText({ sec: 20, renderSec: 0 }), "用了不到 1 分钟");
+// S29-AC2.3：申报区间与逐帧对比
+const part = { startSec: 0, endSec: 3 };
+const rep = (o) => ({ state: "changed", frames: 300, changedFrames: 60, ranges: [{ startSec: 0, endSec: 2 }], audio: { ranges: [] },
+  speech: { ranges: [] }, affectedShots: [{ title: "开场", startSec: 0, endSec: 3 }], shotsMatched: true, ...o });
+assert.deepEqual(changeEvidence(part, rep()), ["这一段测到了变化，其他地方没测到。", false]);
+assert.match(changeEvidence(part, rep({ ranges: [{ startSec: 5, endSec: 6 }] }))[0], /没有测到变化，请留意/);
+assert.match(changeEvidence(part, rep({ changedFrames: 300 }))[0], /整片都有细微变化/);
+assert.match(changeEvidence(part, rep({ affectedShots: [{ title: "结尾", startSec: 8, endSec: 10 }] }))[0], /另外还有 1 个镜头也变了：结尾/);
+assert.match(changeEvidence(part, rep({ ranges: [], changedFrames: 0, audio: { ranges: [{ startSec: 1, endSec: 2 }] }, affectedShots: [] }))[0], /测到了变化/);
+assert.match(changeEvidence(part, { state: "unknown", frames: null, ranges: [] })[0], /请自己对照/);
 for (const ok of [timingText({ sec: 720, renderSec: 40 }), etaText(24)]) assert.ok(!CODE_RE.test(ok), ok);
 console.log("words.js ok");

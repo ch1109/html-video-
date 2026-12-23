@@ -283,11 +283,17 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     if(status==='review') return '<p class="warn-note">要保留的区域有画面变化，请重点对照。</p>';
     return '<p class="warn-note">这次未能核对保留区域，请查看前后两版。</p>';
   }
+  /** 接手后 Agent 写的打算：只取这一次接手的，上一轮的不算。 */
+  function planHtml(f) {
+    const hist = f.history || [];
+    const said = hist.slice(hist.map((h) => h.to).lastIndexOf('in_progress')).reverse().find((h) => h.by === 'agent' && h.note);
+    return said ? `<p class="wz-muted note-plan">Agent 的打算：${userText(said.note)}</p>` : '';
+  }
   function noteActions(f) {
     const id = escapeHtml(f.id);
     if (isDraft(f)) return `<div class="note-actions"><button type="button" class="wz-link" data-edit-draft="${id}">编辑文字</button><button type="button" class="wz-link" data-del="${id}">删掉这条</button></div>`;
     if (f.author === 'agent') return '';
-    if (f.status === 'in_progress') return `<button type="button" class="wz-link note-take-back" data-take-back="${id}">制作中断了？收回重派</button>`;
+    if (f.status === 'in_progress') return `${planHtml(f)}<button type="button" class="wz-link note-take-back" data-take-back="${id}">制作中断了？收回重派</button>`;
     const change = [...(f.history || [])].reverse().find(h => h.to === 'fixed' && h.note);
     const again = [...(f.history || [])].reverse().find(h => h.to === 'reopened' && h.note);
     if (f.status === 'reopened' && again) return userText('补充要求 · ' + again.note, 'p', 'note-response');
@@ -963,7 +969,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     </div>`;
   }
 
-  function bindPair(root, prefix, start, reset, from, to) {
+  function bindPair(root, prefix, start, reset, from, to, change = null) {
     const a = root.querySelector(`#${prefix}-a`);
     const b = root.querySelector(`#${prefix}-b`);
     const play = root.querySelector(`#${prefix}-play`);
@@ -987,8 +993,18 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       resume = true;
       play.textContent = "从这里播放";
       b.closest(".cmp2").scrollIntoView({ block: "nearest" });
-    }, prefix === "cf" ? reset : null);
-    b.addEventListener("timeupdate", () => { if (!b.paused) align(); });
+    }, prefix === "cf" ? reset : null, change);
+    // 有申报区间时播到区间结束就停；用户从别处接着播则不拦
+    let until = null;
+    b.addEventListener("timeupdate", () => {
+      if (b.paused) return;
+      align();
+      if (until != null && b.currentTime >= until) {
+        until = null;
+        pause();
+        resume = false;
+      }
+    });
     videos.forEach((v) => v.addEventListener("ended", () => {
       pause();
       resume = false;
@@ -1010,6 +1026,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         play.textContent = "继续播放";
         return;
       }
+      until = change && !resume ? change.endSec : null;
       seek(resume ? b.currentTime : start);
       play.textContent = "暂停";
       Promise.all(videos.map((v) => v.play())).catch((err) => {
@@ -1072,23 +1089,28 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       : f.exportVersion && f.exportVersion !== to.version ? f.exportVersion
         : (exps()[exps().indexOf(to) - 1] || {}).version;
     const from = exps().find((e) => e.version === fromVer) || null;
-    const t = Number(f.timeSec) || 0;
+    // 先停在 Agent 申报的改动处；没有申报或申报的不是这一版，就停在你提意见的时刻
+    const change = f.change?.version === to.version ? f.change : null;
+    const asked = Number(f.timeSec) || 0;
+    const t = change ? Number(change.viewSec ?? change.startSec) : asked;
     const how = [...(f.history || [])].reverse().find((h) => h.to === "fixed" && h.note)?.note || "";
     const mine = f.author !== "agent";
     el.innerHTML = `
       <div class="page-wide">
         ${headHtml()}
-        <p class="page-lede">Agent 改了 ${items.length} 处${items.length > 1 ? `，这是第 ${confirmIdx + 1} / ${items.length} 处` : ""}。左右两边停在同一时刻（${clock(t)}），可以一起播放。</p>
+        <p class="page-lede">Agent 改了 ${items.length} 处${items.length > 1 ? `，这是第 ${confirmIdx + 1} / ${items.length} 处` : ""}。${change ? `Agent 说改在 ${clock(change.startSec)}–${clock(change.endSec)}，先停在 ${clock(t)}。` : `左右两边停在同一时刻（${clock(t)}），可以一起播放。`}</p>
         <div class="cmp2" style="--ar:${W} / ${H}">
           <figure><figcaption>改之前${from ? ` · ${escapeHtml(ver(from.version))}` : ""}</figcaption>
             ${from ? `<video id="cf-a" src="${escapeHtml(from.url)}#t=${t}" muted playsinline preload="auto"></video>` : `<div class="thumb-empty">没有旧版本可对比</div>`}</figure>
           <figure><figcaption>改之后 · ${escapeHtml(ver(to.version))}</figcaption>
             <video id="cf-b" src="${escapeHtml(to.url)}#t=${t}" playsinline preload="auto"></video></figure>
         </div>
+        ${change ? `<div class="cf-track" role="img" aria-label="改动在 ${clock(change.startSec)} 到 ${clock(change.endSec)}，你的意见在 ${clock(asked)}"><i></i><b></b></div>` : ""}
         <div class="wz-tool-row">
           ${listenHtml(from, to)}
-          <button class="btn btn-sm" type="button" id="cf-play">${from ? "两边一起播放" : "播放"}（从改动前 1.5 秒）</button>
+          <button class="btn btn-sm" type="button" id="cf-play">${from ? "两边一起播放" : "播放"}（${change ? "只播改动这一段" : "从改动前 1.5 秒"}）</button>
           <button class="btn btn-sm" type="button" id="cf-reset">回到改动处</button>
+          ${change && Math.abs(asked - t) > 0.1 ? `<button class="btn btn-sm" type="button" id="cf-asked">看你提意见的 ${clock(asked)}</button>` : ""}
         </div>
         <div class="impact-host"></div>
         <div class="cf-card">
@@ -1096,6 +1118,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
             <p class="cf-ask">${mine ? "你说的" : "问题（Agent 自查发现）"}：${userText(f.comment)}</p>${protection(f)}
             ${again ? `<p class="cf-ask cf-again">你退回时补了一句：${userText(again)}</p>` : ""}
             ${how ? `<p class="cf-how">Agent 怎么改的：${userText(how)}</p>` : ""}
+            ${change?.kept ? `<p class="cf-how">Agent 说没动的地方：${userText(change.kept)}</p>` : ""}
           </div>
           <div class="cf-acts">
             <button class="btn" type="button" id="cf-no">还不行，再说一句</button>
@@ -1114,7 +1137,22 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       params.mode = "";
       draw();
     });
-    bindPair(el, "cf", Math.max(0, t - 1.5), t, from, to);
+    bindPair(el, "cf", change ? Math.max(0, change.startSec - 0.5) : Math.max(0, t - 1.5), t, from, to, change);
+    if (change) {
+      const b = el.querySelector("#cf-b");
+      const place = () => {
+        const at = (sec) => `${Math.min(100, (sec / b.duration) * 100)}%`;
+        const bar = el.querySelector(".cf-track i");
+        if (!bar || !(b.duration > 0)) return;
+        bar.style.left = at(change.startSec);
+        bar.style.right = `${100 - parseFloat(at(change.endSec))}%`;
+        el.querySelector(".cf-track b").style.left = at(asked);
+      };
+      if (b.readyState >= 1) place(); else b.addEventListener("loadedmetadata", place, { once: true });
+      el.querySelector("#cf-asked")?.addEventListener("click", () => {
+        el.querySelectorAll(".cmp2 video").forEach((v) => { v.pause(); v.currentTime = asked; });
+      });
+    }
     const after = async (msg) => {
       await reload();
       ctx.refreshBadge();

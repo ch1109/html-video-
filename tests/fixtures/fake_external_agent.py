@@ -22,7 +22,9 @@ def main() -> int:
     ap.add_argument("--root", required=True)
     ap.add_argument("--project", required=True)
     ap.add_argument("--ids", required=True, help="逗号分隔的批注编号")
+    ap.add_argument("--change", help="改动区间 JSON，随 fixed 一起申报")
     a = ap.parse_args()
+    extra = {"change": json.loads(a.change)} if a.change else {}
     root, pid, ids = Path(a.root), a.project, [x for x in a.ids.split(",") if x]
     ctx = reg.Ctx(root=root, caller="test")
     for fid in ids:
@@ -50,7 +52,7 @@ def main() -> int:
 
     for fid in ids:
         reg.call("feedback.mark", {"projectId": pid, "feedbackId": fid, "status": "fixed", "version": ver,
-                                   "note": "已提亮标题卡片"}, ctx)
+                                   "note": "已提亮标题卡片", **extra}, ctx)
     print(json.dumps({"ok": True, "version": ver, "fixed": ids}, ensure_ascii=False))
     return 0
 

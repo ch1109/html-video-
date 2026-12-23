@@ -2493,6 +2493,11 @@ body.is-main-route .topbar { display: none; }
 .source-row textarea { margin-block: 4px 8px; font-size: 13px; }
 .source-row small, .source-asset small, .voice-line small { font-size: 12px; display: block; color: var(--ink-secondary); }
 .source-row small, .voice-line .voice-check { color: #93410a; }
+.cf-track { position: relative; height: 8px; margin: 10px 0 4px; border-radius: 4px; background: var(--bg-subtle); }
+.cf-track i { position: absolute; inset: 0 100% 0 0; min-width: 4px; border-radius: 4px; background: var(--ink-primary); }
+.cf-track b { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--accent-crimson); }
+.cf-evidence { margin: 0; }
+.note-plan { margin: 6px 0 0; }
 .impact-host:not(:empty) { margin-top: 8px; }
 .impact-part { display: grid; grid-template-columns: 42px 1fr; padding-block: 6px; }
 .impact-part:first-child { border: 0; }

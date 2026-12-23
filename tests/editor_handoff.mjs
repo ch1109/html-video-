@@ -53,6 +53,15 @@ export async function checkHandoff(page, api, root, url, py) {
   await page.goto('about:blank');
   await page.goto(`${url}/#watch/${pid}`);
   await page.waitForFunction(() => document.body.innerText.includes('这一版不含人工剪辑'));
+  // S29-AC2.5：没确认“不含人工剪辑”时不能验收，剪辑草稿也还在
+  const refused = await page.evaluate(async (id, version) => {
+    const r = await fetch(`/api/projects/${id}/approve`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({version, humanReview: true, acknowledged: []})});
+    return {status: r.status, text: await r.text()};
+  }, pid, versions.at(-1).version);
+  assert.equal(refused.status, 409, refused.text);
+  assert.match(refused.text, /APPROVE_(NOT_ACKNOWLEDGED|BLOCKED|STALE_CHECK)/);
+  assert.equal(read().revision, t.revision);
   if (process.env.AVS_SHOT) await page.screenshot({path: process.env.AVS_SHOT});
   console.log('handoff title kept through upgrade and export, engine version marked');
 }

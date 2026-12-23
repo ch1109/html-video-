@@ -1103,13 +1103,27 @@ async function run() {
     await page.click('#cf-form button[type="submit"]');
     await page.waitForSelector("#wz-pending");
     assert.equal(s15Fb()[0].status, "reopened");
-    execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-S15", "--ids", "FB-001"]);
+    // S29-AC2.2：上一轮没有申报区间，沿用意见时刻；这一轮申报 0–0.9 秒，确认页应先停在 0.5 秒
+    execFileSync(PY, [FAKE_AGENT, "--root", sbx.root, "--project", "PROJECT-E2E-S15", "--ids", "FB-001",
+      "--change", JSON.stringify({ startSec: 0, endSec: 0.9, viewSec: 0.5, kept: "背景没动" })]);
     await page.evaluate(() => { location.hash = "#inbox"; });
     await page.waitForSelector('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]', { timeout: 15000 });
     await page.click('[data-go="PROJECT-E2E-S15"][data-mode="confirm"]');
     await page.waitForSelector("#cf-ok");
     const cfText2 = await page.$eval("#main-canvas", (el) => el.innerText);
     assert.ok(cfText2.includes("改之前 · 第 2 版") && cfText2.includes("改之后 · 第 3 版") && cfText2.includes("E2E 还是偏灰"), cfText2);
+    assert.ok(cfText2.includes("先停在 0:00.5") && cfText2.includes("Agent 说没动的地方：背景没动"), cfText2);
+    const pairAt = (sec) => page.waitForFunction((want) => [...document.querySelectorAll(".cmp2 video")]
+      .every((v) => v.paused && !v.seeking && Math.abs(v.currentTime - want) < 0.05), {}, sec);
+    await pairAt(0.5);
+    // 两版文件相同：自动对比应如实提醒没测到变化
+    await page.waitForFunction(() => document.querySelector(".cf-evidence")?.textContent.includes("没有测到变化"));
+    await page.click("#cf-asked");
+    await pairAt(s15Fb()[0].timeSec);
+    await page.click("#cf-reset");
+    await pairAt(0.5);
+    await page.click("#cf-play");
+    await page.waitForFunction(() => { const v = document.querySelector("#cf-b"); return v.paused && v.currentTime >= 0.9 && v.currentTime < 1.4; });
     await page.click("#cf-ok");
     await page.waitForFunction(() => location.hash === "#watch/PROJECT-E2E-S15" && document.querySelector("#wz-accept"));
     assert.equal(s15Fb()[0].status, "verified");
@@ -1172,8 +1186,13 @@ async function run() {
       await oneStrip(pid, `第 ${i + 1} 次（${where}）`);
     }
     assert.deepEqual(pageErrors.slice(errorsBefore), [], "切换期间不应有脚本错误");
-    await page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-S15?v=v003"; });
-    await page.waitForFunction(() => document.querySelector("#wz-ver")?.value === "v003" && document.querySelector("#wz-video")?.readyState >= 1);
+    // 旧页面本来就停在第 3 版：先给它的播放器做记号，等换成新页面再操作
+    await page.evaluate(() => {
+      const old = document.querySelector("#wz-video");
+      if (old) old.dataset.old = "1";
+      location.hash = "#watch/PROJECT-E2E-S15?v=v003";
+    });
+    await page.waitForFunction(() => document.querySelector("#wz-ver")?.value === "v003" && document.querySelector("#wz-video:not([data-old])")?.readyState >= 1);
     const frameHop = await page.evaluate(async () => {
       const v = document.querySelector("#wz-video");
       const seeked = () => new Promise((r) => v.addEventListener("seeked", r, { once: true }));

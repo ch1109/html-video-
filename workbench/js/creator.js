@@ -1,6 +1,6 @@
 /** 配音与原始资料属于当前工程。两版成片的比对只使用相应的导出记录。 */
 import { api, escapeHtml as esc } from "./api.js";
-import { clock } from "./words.js";
+import { changeEvidence, clock } from "./words.js";
 import { userText } from "./ui.js";
 
 const signed = (ms) => `${ms > 0 ? "+" : ""}${ms} 毫秒`;
@@ -142,7 +142,19 @@ export async function evidencePanel(ctx, pid) {
   };
 }
 
-export function bindImpact(host, pid, a, b, seek, focusSec) {
+const diffs = new Map(); // 同一对版本只比一次；逐条确认时会重画页面
+function versionDiff(pid, a, b) {
+  const key = [pid, a.version, a.sha256, b.version, b.sha256].join("|");
+  if (!diffs.has(key)) {
+    const job = api.versionDiff(pid, a.version, b.version);
+    diffs.set(key, job);
+    job.catch(() => diffs.delete(key));
+  }
+  return diffs.get(key);
+}
+
+/** change：制作端申报的改动区间。有它就自动在后台核对，不挡住播放。 */
+export function bindImpact(host, pid, a, b, seek, focusSec, change = null) {
   if (!a || !b) return;
   host.innerHTML = '<button class="btn btn-sm" type="button">检查改动范围</button>';
   const btn = host.querySelector("button");
@@ -150,14 +162,16 @@ export function bindImpact(host, pid, a, b, seek, focusSec) {
     btn.disabled = true;
     btn.textContent = "正在比对画面、声音和台词…";
     try {
-      const report = await api.versionDiff(pid, a.version, b.version);
+      const report = await versionDiff(pid, a, b);
       if (!host.isConnected) return;
       const parts = [["画面", report.headline, report.ranges], ["声音", report.audio.text, report.audio.ranges],
         ["台词", report.speech.text, report.speech.ranges]];
       const affected = report.affectedShots.map((s) => s.title || s.shotId).join("、");
-      const outside = focusSec == null ? [] : report.affectedShots.filter((s) =>
+      const outside = focusSec == null || change ? [] : report.affectedShots.filter((s) =>
         focusSec < s.startSec || focusSec >= s.endSec);
-      host.innerHTML = `<div class="impact-report">
+      const [said, warn] = change ? changeEvidence(change, report) : [];
+      host.innerHTML = `${said ? `<p class="${warn ? "warn-note" : "wz-muted"} cf-evidence" role="status">自动对比：${esc(said)}</p>` : ""}
+        ${said ? '<details class="wz-qc-more"><summary>看对比明细</summary>' : ""}<div class="impact-report">
         ${affected ? `<strong>涉及镜头 · ${esc(affected)}</strong>` : ""}
         ${outside.length ? `<p class="warn-note">按新版时间，另有 ${outside.length} 个镜头在批注所在时刻之外也发生变化，请核对是否符合预期。</p>` : ""}
         ${!report.shotsMatched ? note("缺少可核对的镜头记录，按时间查找变化。") : ""}
@@ -166,7 +180,7 @@ export function bindImpact(host, pid, a, b, seek, focusSec) {
           <div class="impact-ranges">${ranges.map((r) => `<button type="button" class="wz-tc" data-impact="${Number(r.startSec)}">
             ${clock(r.startSec)}–${clock(r.endSec)} ${esc(r.kind === "timing" ? r.text + " · 句尾 " + signed(r.endShiftMs)
               : r.kind ? (r.before || "空") + " → " + (r.after || "空") : "")}</button>`).join("")}</div></div></div>`).join("")}
-        ${note(report.note)}</div>`;
+        ${note(report.note)}</div>${said ? "</details>" : ""}`;
       host.querySelectorAll("[data-impact]").forEach((el) => el.onclick = () => seek(Number(el.dataset.impact)));
     } catch (err) {
       btn.disabled = false;
@@ -175,4 +189,5 @@ export function bindImpact(host, pid, a, b, seek, focusSec) {
       host.insertAdjacentHTML("beforeend", note(err.message));
     }
   };
+  if (change) btn.click();
 }
