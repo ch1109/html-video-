@@ -180,7 +180,7 @@ i = fb.load(p)[0]; call("feedback.complete", projectId=pid, claimId=i["revisionI
     assert.equal(ws.label, label, name);
     const home = await at('#inbox', `[data-todo="${pid}"], [data-making="${pid}"]`);
     const film = await at('#videos', `.vid-tile[data-pid="${pid}"]`);
-    const task = await at('#tasks', '.task-card');
+    const task = await at('#tasks', `.task-card[data-task="${pid.slice(2)}"]`);
     for (const seen of [home, film]) assert.deepEqual(seen, {label, act: ws.primary.label}, name);
     assert.equal(task.label, label);
     if (!ws.primary.href?.startsWith('#tasks')) assert.equal(task.act, ws.primary.label, name);
