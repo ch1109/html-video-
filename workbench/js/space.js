@@ -2,6 +2,7 @@
  * 作品外壳：一部作品的顶栏（返回、片名、版本、状态、更多）和五个模式。
  * 它在页面内容之外，各页重画时不受影响；换模式时作品、版本和时间点保留。
  */
+import { openProjectLook } from "./look-apply.js";
 import { escapeHtml as esc } from "./api.js";
 import { editNote, ver } from "./words.js";
 import { reuseProject } from "./composer.js";
@@ -57,6 +58,7 @@ export function drawShell(ctx) {
     ${p.workState.latest.kind === "sample" && (!cur || cur === last) ? '<span class="stage-src">这是小样，不是全片</span>' : ""}
     <span class="stage-state" role="status">${esc(p.workState.label)}</span>
     <details class="more-menu"><summary aria-label="更多操作">⋯</summary><div class="more-pop">
+      <button type="button" data-step="look">风格与动效</button>
       <button type="button" data-step="pro">专业工具</button>
       <button type="button" data-step="reuse">沿用风格做新视频</button>
       <button type="button" data-step="copy">复制作品编号</button>
@@ -82,6 +84,7 @@ async function go(ctx, p, step, from) {
   const { state } = ctx;
   const pid = p.projectId;
   const at = playhead(ctx);
+  if (step === "look") return openProjectLook(ctx, pid);
   if (step === "back") return ctx.navigate(from);
   if (step === "reuse") return reuseProject(ctx, p);
   if (step === "copy") {

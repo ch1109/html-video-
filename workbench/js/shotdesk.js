@@ -539,5 +539,5 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
     loadPeaks(`/files/projects/${pid}/${tl.audio}`).then((p) => { peaks = p; drawWave(); });
   }
   window.addEventListener("resize", drawWave);
-  return { pause: () => stage.pause(), destroy: () => { stage.destroy(); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", drawWave); } };
+  return { pause: () => stage.pause(), shot: () => tl.shots[selShot], destroy: () => { stage.destroy(); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", drawWave); } };
 }

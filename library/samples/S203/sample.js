@@ -19,9 +19,11 @@ AVSLook.sample("S203", {
     el(page, { fontSize: fs * 0.62, color: "#7b776c", display: "flex", justifyContent: "space-between", borderBottom: "1px solid #b9b2a1", paddingBottom: 12 * unit, marginBottom: gate.h * 0.09, textAlign: "left" }).append(p.source, `${p.page}`);
     const name = el(page, { fontWeight: 900, lineHeight: 1.3, textAlign: "center", whiteSpace: "nowrap", marginBottom: gate.h * 0.09 }, p.source.replace(/[《》]/g, ""));
     fit(name, gate.w - 2 * pad, 999, fs * 1.75, fs);
-    if (p.before) el(page, { textIndent: "2em", marginBottom: fs * 0.7 }, p.before);
+    // 条目号属于这一条的第一款：有上文就放在上文前面
+    const lead = (host) => p.article && el(host, { fontWeight: 900, marginRight: "1em" }, p.article, "span");
+    if (p.before) { const b = el(page, { textIndent: "2em", marginBottom: fs * 0.7 }); lead(b); b.append(p.before); }
     const para = el(page, { textIndent: "2em", marginBottom: fs * 0.7 });
-    if (p.article) el(para, { fontWeight: 900, marginRight: "1em" }, p.article, "span");
+    if (!p.before) lead(para);
     const src = spans(para, p.quote);
     for (const line of String(p.after || "").split("\n").filter(Boolean)) el(page, { textIndent: "2em", marginBottom: fs * 0.7 }, line);
     // 停机位：条文停在窗口中上部；牵出期间页面不动，量到的字位才准

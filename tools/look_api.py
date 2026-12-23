@@ -28,6 +28,7 @@ def _wall(root: Path, m: dict[str, Any]) -> dict[str, Any]:
             "mode": m.get("mode"), "note": m.get("note") or "", "kind": m.get("kind"), "tests": m.get("tests") or [], "params": m.get("params") or [],
             "loop": f"/files/library/samples/{m['id']}/loop.webm" if has else None,
             "poster": f"/files/library/samples/{m['id']}/poster.jpg" if has else None,
+            "audio": f"/files/library/samples/{m['id']}/assets/{m['audio']}" if m.get("audio") else None,
             "loopStale": bool(has and loop.get("sampleSha") != lib.sample_sha(root, m["id"]))}
 
 
@@ -42,7 +43,7 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
     return {"items": rows, "samples": {i: _wall(root, m) for i, m in lib.samples(root).items()}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "locks": look.LOCKS, "basis": lib.BASIS,
-            "tests": tests(root), "recipes": look.recipes(root), "pending": len([p for p in lib.proposals(root) if p["status"] == "pending"])}
+            "tests": tests(root), "bindings": lib.read_json(lib.base(root) / "bindings.json", {}) or {}, "recipes": look.recipes(root), "pending": len([p for p in lib.proposals(root) if p["status"] == "pending"])}
 
 
 def tests(root: Path) -> list[dict[str, Any]]:
@@ -107,6 +108,8 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return lib.bulk_add(root, b.get("rows"), by=by)
     if action == "propose":
         return lib.propose(root, b.get("id"), b.get("patch") or {}, reason=b.get("reason") or "", by=by, evidence=b.get("evidence"))
+    if action == "proposals":
+        return lib.proposals(root, b.get("id"))
     if action == "decide":
         return lib.decide(root, b.get("proposalId"), bool(b.get("accept")))
     if action == "preview":

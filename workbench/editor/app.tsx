@@ -45,6 +45,7 @@ import {
 } from "./api";
 import { Tracks } from "./timeline";
 import { batchDelete, BatchInspector } from "./batch";
+import { LookButton } from "./looks";
 import { Issues, type Issue } from "./issues";
 import { CanvasUpdate } from "./canvasUpdate";
 import { animated, Inspector, Library, Records } from "./panels";
@@ -847,6 +848,12 @@ function App({ initial }: { initial: Doc }) {
             <Redo2 />
           </button>
           <span className="spacer" />
+          <LookButton
+            project={pid}
+            label={range ? "循环区间" : c ? "选中的片段" : "整部作品"}
+            span={range ? [range[0] / fps, range[1] / fps] : c ? [c.start / fps, (c.start + c.duration) / fps] : [0, t.duration / fps]}
+            onOpen={() => player.current?.pause()}
+          />
           <ShortcutHelp />
           <button onClick={() => show("历史")}>
             <History />

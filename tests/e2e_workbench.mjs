@@ -270,7 +270,7 @@ async function run() {
     // 0. S15-J11：默认首页是「待我处理」，高级功能常显
     await page.goto(url, { waitUntil: "networkidle0" });
     await page.waitForFunction(() => location.hash === "#inbox" && document.querySelector(".page-h"));
-    assert.equal((await page.$$(".nav-item")).length, 5, "S29：导航 5 项");
+    assert.equal((await page.$$(".nav-item")).length, 6, "S30：导航 6 项（新增风格与动效）");
 
     // 1. 作品管理（高级功能）新建项目：直接打开旧地址
     await page.goto(`${url}/#projects`, { waitUntil: "networkidle0" });

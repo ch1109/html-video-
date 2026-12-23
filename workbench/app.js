@@ -9,6 +9,7 @@ import { renderStoryboardView } from "./js/storyboard.js";
 import { renderAssetsView } from "./js/assets.js";
 import { renderTasksView } from "./js/tasks.js";
 import { renderInboxView, collectTodos } from "./js/inbox.js";
+import { renderLooksView } from "./js/looks.js";
 import { renderVideosView } from "./js/videos.js";
 import { renderWatchView } from "./js/watch.js";
 import { renderSystemView } from "./js/system.js";
@@ -29,7 +30,7 @@ const modalBody = document.getElementById("modal-body");
 const toastStack = document.getElementById("toast-stack");
 
 // S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们）
-const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch", "brief"]);
+const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch", "brief", "looks"]);
 const ADV_ROUTES = new Set(["storyboard", "projects", "assets", "media", "toolbox", "system"]);
 const ROUTE_ALIAS = { shot: "storyboard", library: "assets" };
 // 原「审片与对照」并入看片页的专业工具，旧地址照常能打开
@@ -155,7 +156,7 @@ const ctx = {
         // 回退完整重绘
       }
     }
-    if (!["inbox", "assets", "media", "toolbox", "watch"].includes(state.route) || state.params.step === PRO) {
+    if (!["inbox", "assets", "media", "toolbox", "watch", "looks"].includes(state.route) || state.params.step === PRO) {
       renderCurrentRoute();
     }
   },
@@ -266,6 +267,8 @@ async function renderCurrentRoute() {
     drawShell(ctx);
     if (state.route === "inbox") {
       await renderInboxView(mainCanvas, ctx);
+    } else if (state.route === "looks") {
+      await renderLooksView(mainCanvas, ctx);
     } else if (state.route === "videos") {
       await renderVideosView(mainCanvas, ctx);
     } else if (state.route === "watch") {
@@ -297,7 +300,7 @@ let selfSetHash = null;
 
 function buildHash(route, projectId, params) {
   const q = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== undefined && v !== null && v !== "")).toString();
-  const base = projectId && !["inbox", "tasks", "videos", "projects", "assets", "media", "toolbox", "system"].includes(route)
+  const base = projectId && !["inbox", "tasks", "videos", "looks", "projects", "assets", "media", "toolbox", "system"].includes(route)
     ? `#${route}/${encodeURIComponent(projectId)}`
     : `#${route}`;
   return q ? `${base}?${q}` : base;

@@ -1,6 +1,7 @@
 /**
  * 03 可视化分镜与配方编辑器：脚本保存 + Scene/Shot 增删排 + 基于 paramsSchema 动态渲染表单 + 私有素材挑选。
  */
+import { openLookPicker } from "./look-picker.js";
 import { sceneName, durText } from "./words.js";
 import { api, escapeHtml } from "./api.js";
 import { openBoard } from "./direction.js";
@@ -62,6 +63,7 @@ export async function renderStoryboardView(container, ctx) {
   container.innerHTML = `
     <div class="sb-head">
       <span class="sb-head-meta" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
+      <button class="btn btn-sm" type="button" id="sb-look">风格与动效</button>
       <button class="btn btn-sm" type="button" id="sb-board">导演预演</button>
       <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
         ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
@@ -75,6 +77,11 @@ export async function renderStoryboardView(container, ctx) {
   const body = container.querySelector("#sb-body");
 
   let desk;
+  container.querySelector("#sb-look").onclick = () => {
+    desk?.pause();
+    const cut = desk?.shot?.();
+    openLookPicker(ctx, { pid, ...(cut ? { seconds: [cut.startSec, cut.endSec], scopeLabel: "当前镜头" } : {}) });
+  };
   container.querySelector("#sb-board").onclick = () => {
     desk?.pause();
     container.querySelectorAll("audio").forEach((player) => player.pause());

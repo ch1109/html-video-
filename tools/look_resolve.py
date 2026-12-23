@@ -279,7 +279,8 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
     for s in (before or {}).get("segments") or []:
         for d, r in s["dims"].items():
             old.setdefault(d, []).append((s["start"], s["end"], r["asset"]))
-    change, keep = [], []
+    changed: dict[tuple[str, str], list[str]] = {}  # (来源, 范围) → 维度，同一来源并成一行
+    keep = []
     fps = after["timeline"]["fps"]
     whole = after["timeline"]["total"]
 
@@ -302,11 +303,12 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
                 keep.append(f"{name}：继续用「{_name(after, ref)}」")
             else:
                 span = "整部作品" if len(parts) == 1 else "、".join(spans)
-                change.append(f"{name} → 「{_name(after, ref)}」（{span}）")
+                changed.setdefault((_name(after, ref), span), []).append(name)
         if not parts:
             keep.append(f"{name}：没有指定，由 Agent 按内容决定")
     fx = [f"「{_name(after, s['effect']['asset'])}」（{where(s)}）" for s in after["segments"] if s["effect"]]
     keep += [f"{LOCKS[k['dim']]}：已锁定" for k in after["selection"]["locks"] if k["dim"] not in lib.DIMS]
+    change = [f"{'、'.join(names)} → 「{src}」（{span}）" for (src, span), names in changed.items()]
     return {"change": change, "keep": keep, "effects": list(dict.fromkeys(fx))}
 
 

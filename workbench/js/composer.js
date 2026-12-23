@@ -1,6 +1,8 @@
 import { mountPlan, planNotes, planFiles } from "./shot-plan.js";
 import { api, escapeHtml as esc } from "./api.js";
 import { sayToAgent, isBench } from "./ui.js";
+import { openLookPicker } from "./look-picker.js";
+import { mixEntry, getMix, clearMix } from "./look-mix.js";
 import "./style-motion.js";
 
 const key = "avs.composer.v1";
@@ -42,7 +44,7 @@ const voices = { "": "交给 AI 判断", placeholder: "占位配音", "user-audi
 const options = (values, chosen) => Object.entries(values).map(([k,v]) => `<option value="${k}" ${k === chosen ? "selected" : ""}>${v}</option>`).join("");
 
 /** 「设置」按钮上写出已经定下的，没定的交给 AI。 */
-const chosen = () => [draft.styleLabel, draft.aspect, draft.targetSec && `${draft.targetSec} 秒`, draft.voice && voices[draft.voice],
+const chosen = () => [draft.lookLabel, draft.styleLabel, draft.aspect, draft.targetSec && `${draft.targetSec} 秒`, draft.voice && voices[draft.voice],
   draft.firstDeliverable && draft.firstDeliverable !== "full" && goals[draft.firstDeliverable]].filter(Boolean).join(" · ") || "都交给 AI 判断";
 
 export function mountComposer(host, ctx) {
@@ -71,11 +73,11 @@ export function mountComposer(host, ctx) {
           <label>配音<select name="voice" class="select">${options(voices,draft.voice)}</select></label>
           <label>先交什么<select name="firstDeliverable" class="select">${options(goals,draft.firstDeliverable)}</select></label>
           <label>风格<select class="select" id="fast-style"><option>载入风格…</option></select></label>
-          <div class="studio-links"><button type="button" id="pick-style">${esc(draft.styleLabel || "选择风格")}</button><button type="button" id="import-script">导入脚本</button><input hidden id="script-file" type="file" accept=".txt,.md,.srt,.vtt"><button type="button" id="use-ref">参考视频</button><button type="button" id="reuse-work">沿用已有作品</button><button id="plan-example" type="button">试试示例脚本</button></div>
+          <div class="studio-links"><button type="button" id="pick-look">挑风格与动效</button><button type="button" id="pick-style">${esc(draft.styleLabel || "选择风格")}</button><button type="button" id="import-script">导入脚本</button><input hidden id="script-file" type="file" accept=".txt,.md,.srt,.vtt"><button type="button" id="use-ref">参考视频</button><button type="button" id="reuse-work">沿用已有作品</button><button id="plan-example" type="button">试试示例脚本</button></div>
         </div>
         <div id="reference-field" ${draft.reference ? "" : "hidden"}><input class="input" name="reference" aria-label="参考片及想借鉴的细节" placeholder="参考片名称、链接或想借鉴的细节，也可用「添加素材」上传" value="${esc(draft.reference || "")}"></div>
       </fieldset>
-      <div class="studio-tags">${draft.source || draft.styleRef ? `<button type="button" data-unset="style">${esc(draft.source || draft.styleLabel)} ×</button>` : ""}
+      <div class="studio-tags">${draft.look ? `<button type="button" data-unlook>${esc(draft.lookLabel)} ×</button>` : ""}${draft.source || draft.styleRef ? `<button type="button" data-unset="style">${esc(draft.source || draft.styleLabel)} ×</button>` : ""}
       ${files.map((f,i)=>`<button type="button" data-remove-file="${i}">${esc(f.name)} ×</button>`).join("")}</div>
       ${missing ? `<p>刷新后请重新选择文件：${esc(draft.pending.join("、"))} <button type="button" class="btn" id="reselect">重新选择</button> <button type="button" class="btn" id="omit">不附加这些文件</button></p>` : ""}
       <p id="creation-status" role="status">${draft.taskId ? "任务已保存，素材尚未上传完成。" : ""}</p>
@@ -102,6 +104,13 @@ export function mountComposer(host, ctx) {
     document.querySelectorAll("[data-reuse]").forEach(b=> b.onclick=()=>{ctx.closeModal();reuseProject(ctx,works[b.dataset.reuse]);});
   };
   $("#specs-toggle").onclick = e => { specsOpen = !specsOpen; $("#studio-specs").hidden = !specsOpen; e.currentTarget.setAttribute("aria-expanded",String(specsOpen)); };
+  $("#pick-look").onclick = () => openLookPicker(ctx, { onChoose: (names) => {
+    const m = getMix();
+    draft.look = { entries: [mixEntry()], locks: m.locks.map((dim) => ({ dim })), note: m.note };
+    draft.lookLabel = names;
+    clearMix(); save(); restart();
+  } });
+  if ($("[data-unlook]")) $("[data-unlook]").onclick = () => { delete draft.look; delete draft.lookLabel; save(); restart(); };
   $("#pick-style").onclick = () => ctx.navigate("assets");
   if ($("[data-unset]")) $("[data-unset]").onclick = () => useStyle(ctx,null);
   const attach = $("#attachments");
@@ -117,7 +126,7 @@ export function mountComposer(host, ctx) {
     files.push(...attach.files); save(); restart();
   };
   host.querySelectorAll("[data-remove-file]").forEach(b=>b.onclick=()=>{files.splice(Number(b.dataset.removeFile),1);draft.pending=[];save();restart();});
-  if (draft.taskId || busy) host.querySelectorAll(".studio-links button,[data-example],[data-unset]").forEach(b=>b.disabled=true);
+  if (draft.taskId || busy) host.querySelectorAll(".studio-links button,[data-example],[data-unset],[data-unlook]").forEach(b=>b.disabled=true);
   if (busy) host.querySelectorAll("button,input,textarea,select").forEach(b=>b.disabled=true);
   async function submit(payload) {
     if (busy) return;
@@ -171,11 +180,11 @@ export function mountComposer(host, ctx) {
     const reference = [draft.source,draft.reference].filter(Boolean).join("\n");
     const notes = [plan,reference, !draft.aspect && "画幅由 AI 按内容决定，系统预填画幅可调整", !draft.voice && "配音由 AI 按内容决定，系统预填占位配音可调整"].filter(Boolean).join("\n");
     const summary = [draft.aspect || "AI 选择画幅", draft.targetSec ? draft.targetSec+" 秒" : "AI 决定时长", "配音 · "+voices[draft.voice || ""], goals[draft.firstDeliverable || "full"]];
-    ctx.openModal("确认创作需求", `<form id="confirm-idea" class="form-stack"><label>作品名称<input name="title" required class="input" maxlength="120" value="${esc(brief.split("\n")[0].slice(0,32))}"></label><p class="brief-box">${esc(brief)}</p><p>${esc(summary.join(" · "))}</p><p>${esc([draft.styleLabel || "AI 选择风格",reference,...files.map(f=>f.name)].filter(Boolean).join(" · "))}</p>${plan ? `<details class="plan-summary"><summary>随任务提交 ${draft.board.shots.length} 镜${draft.board.shots.some(s=>s.art)?"（含参考画稿）":""} · 查看选稿和意见</summary><p>${esc(plan)}</p></details>` : ""}<p>建单后需要把制作指令发到 AI 对话里，才会开始制作。</p><div class="form-foot"><button class="btn" type="button" id="revise-idea">继续编辑</button><button class="btn btn-primary">确认并创建任务</button></div></form>`);
+    ctx.openModal("确认创作需求", `<form id="confirm-idea" class="form-stack"><label>作品名称<input name="title" required class="input" maxlength="120" value="${esc(brief.split("\n")[0].slice(0,32))}"></label><p class="brief-box">${esc(brief)}</p><p>${esc(summary.join(" · "))}</p><p>${esc([draft.lookLabel || draft.styleLabel || "AI 选择风格",reference,...files.map(f=>f.name)].filter(Boolean).join(" · "))}</p>${plan ? `<details class="plan-summary"><summary>随任务提交 ${draft.board.shots.length} 镜${draft.board.shots.some(s=>s.art)?"（含参考画稿）":""} · 查看选稿和意见</summary><p>${esc(plan)}</p></details>` : ""}<p>建单后需要把制作指令发到 AI 对话里，才会开始制作。</p><div class="form-foot"><button class="btn" type="button" id="revise-idea">继续编辑</button><button class="btn btn-primary">确认并创建任务</button></div></form>`);
     document.getElementById("revise-idea").onclick=ctx.closeModal;
     document.getElementById("confirm-idea").onsubmit=event=>{
       event.preventDefault();
-      submit({ title:event.target.elements.title.value.trim(),brief,reference,notes,styleRef:draft.styleRef,aspect:draft.aspect,voice:draft.voice,targetSec:draft.targetSec,firstDeliverable:draft.firstDeliverable });
+      submit({ title:event.target.elements.title.value.trim(),brief,reference,notes,styleRef:draft.styleRef,...(draft.look ? { look:draft.look } : {}),aspect:draft.aspect,voice:draft.voice,targetSec:draft.targetSec,firstDeliverable:draft.firstDeliverable });
     };
   };
   if (ctx.state.params.start) idea.focus({preventScroll:true});
