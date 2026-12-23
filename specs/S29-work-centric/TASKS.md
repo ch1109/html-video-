@@ -41,18 +41,18 @@ S29 进度的唯一来源。方案见 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)
 | T3-3 | 各页改读统一状态 | G1 | R-P0-02 R-A02 | AC-3.3 | T3-1 | M | 已完成 | 3e5c1e1，`tests/e2e_work_state.mjs`：8 种状态下四处一致；新旧对照见 `evidence/stage3/README.md` |
 | T3-4 | 中断提示与续接话 | G1 | R-Q1 R-P0-03 R-D02 | AC-3.4 | T3-2 T3-3 | S | 已完成 | 3e5c1e1，`tests/test_work_state.py`：45 分钟才提示，轮到用户不提示 |
 | T3-5 | 附件中断测试 | G1 | R-P0-10 R-A01 | AC-3.5 | — | S | 已完成 | 4cf5386，`tests/e2e_work_state.mjs`：6 种中断；先复现 4 种重复，修后全过 |
-| T4-1 | 作品外壳 | G4 | R-P1-03 R-Q4 R-V02 R-C01 | AC-4.1 | T3-3 | L | 待开始 | |
-| T4-2 | 导航收到 5 项 | G4 | R-P1-01 R-A05 R-D01 R-D02 | AC-4.2 | T4-1 | M | 待开始 | |
-| T4-3 | 剪辑台往返定位 | G4 | R-P1-08 R-C03 | AC-4.3 | T4-1 | M | 待开始 | |
-| T4-4 | 审片页功能盘点 | G4 | R-P1-04 R-C02 | AC-4.4 | T4-1 | S | 待开始 | |
-| T4-5 | 审片功能并入看片 | G4 | R-P1-04 R-C02 | AC-4.4 | T4-4 | L | 待开始 | |
-| T4-6 | 首页待办优先 | G1 | R-P1-02 R-A01 R-V01 | AC-4.5 | T4-2 | M | 待开始 | |
-| T4-7 | 作品卡精简 | G1 | R-A03 R-V01 | AC-4.6 | T4-2 | M | 待开始 | |
-| T4-8 | 画面来源标识 | G1 | R-P0-06 R-Q3 R-E01 R-E04 | AC-4.7 | T4-1 | S | 待开始 | |
-| T4-9 | 创作方案与小样说明 | G1 | R-P1-05 R-P1-06 R-P2-05 | AC-4.8 | T4-1 | M | 待开始 | |
-| T4-10 | 创作资产合并入口 | G4 | R-P1-12 R-B01 R-B03 | AC-4.2 | T4-2 | S | 待开始 | |
-| T4-11 | 样式变量收敛 | G4 | R-P1-14 R-V03 | AC-4.9 | T4-6 T4-7 | S | 待开始 | |
-| T4-12 | 交付状态说明 | G1 | R-F1 | AC-4.10 | T4-1 | S | 待开始 | |
+| T4-1 | 作品外壳 | G4 | R-P1-03 R-Q4 R-V02 R-C01 | AC-4.1 | T3-3 | L | 已完成 | 15687e8，`tests/e2e_work_state.mjs` shell：五个模式往返版本与时间不变、三种宽度不溢出、画面区 844 px |
+| T4-2 | 导航收到 5 项 | G4 | R-P1-01 R-A05 R-D01 R-D02 | AC-4.2 | T4-1 | M | 已完成 | 15687e8 c56739c，同上：14 个旧地址逐个打开正确 |
+| T4-3 | 剪辑台往返定位 | G4 | R-P1-08 R-C03 | AC-4.3 | T4-1 | M | 已完成 | 15687e8，同上：移动过片段后往返误差 ≤1 帧；`tests/test_edit_locate.py` |
+| T4-4 | 审片页功能盘点 | G4 | R-P1-04 R-C02 | AC-4.4 | T4-1 | S | 已完成 | c56739c，`evidence/review-inventory.md` |
+| T4-5 | 审片功能并入看片 | G4 | R-P1-04 R-C02 | AC-4.4 | T4-4 | L | 已完成 | c56739c，`tests/e2e_work_state.mjs` shell 与 `tests/e2e_workbench.mjs`：专业工具四种画面、四个页签走通 |
+| T4-6 | 首页待办优先 | G1 | R-P1-02 R-A01 R-V01 | AC-4.5 | T4-2 | M | 已完成 | dea523c，`tests/e2e_work_state.mjs` pages 与 attach：首屏控件真实数据 11 个（原 35）；`evidence/stage4/home-1440.jpg` |
+| T4-7 | 作品卡精简 | G1 | R-A03 R-V01 | AC-4.6 | T4-2 | M | 已完成 | dea523c，`tests/e2e_work_state.mjs` pages：首屏控件真实数据 24 个（原 64），原有操作都在“⋯”里 |
+| T4-8 | 画面来源标识 | G1 | R-P0-06 R-Q3 R-E01 R-E04 | AC-4.7 | T4-1 | S | 已完成 | dea523c，`tests/e2e_work_state.mjs` pages、`tests/test_board_images.py`：来源、旧脚本标识、离线审片页时间 |
+| T4-9 | 创作方案与小样说明 | G1 | R-P1-05 R-P1-06 R-P2-05 | AC-4.8 | T4-1 | M | 已完成 | dea523c，`tests/test_tasks.py`、`tests/e2e_work_state.mjs` pages：有方案才显示，旧任务单照常 |
+| T4-10 | 创作资产合并入口 | G4 | R-P1-12 R-B01 R-B03 | AC-4.2 | T4-2 | S | 已完成 | 15687e8，`tests/e2e_work_state.mjs` shell：资产旧地址都落在同一入口的对应页签 |
+| T4-11 | 样式变量收敛 | G4 | R-P1-14 R-V03 | AC-4.9 | T4-6 T4-7 | S | 已完成 | dea523c，`tests/e2e_work_state.mjs` pages：8 处页面对比度 ≥4.5:1，只用键盘提意见并验收 |
+| T4-12 | 交付状态说明 | G1 | R-F1 | AC-4.10 | T4-1 | S | 已完成 | 15687e8 dea523c，`tests/e2e_work_state.mjs` shell 与 pages：四种情况文案 |
 | T5-1 | 处理 8 部待看作品 | G2 | R-P0-01 R-M3 N-01 | AC-5.1 | T1-5 | M | 待开始 | 用户本人 |
 | T5-2 | 一条真实脚本走到验收 | 全部 | R-P0-01 R-M3 R-S02 | AC-5.2 | T4-5 T4-12 | M | 待开始 | 用户本人 |
 | T5-3 | 汇总真实指标 | 全部 | R-M1 R-M2 R-D4 | AC-5.3 | T5-2 | S | 待开始 | |
