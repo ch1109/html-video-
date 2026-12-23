@@ -30,8 +30,10 @@ const toastStack = document.getElementById("toast-stack");
 
 // S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们）
 const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch", "brief"]);
-const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "media", "toolbox", "system"]);
+const ADV_ROUTES = new Set(["storyboard", "projects", "assets", "media", "toolbox", "system"]);
 const ROUTE_ALIAS = { shot: "storyboard", library: "assets" };
+// 原「审片与对照」并入看片页的专业工具，旧地址照常能打开
+const PRO = "pro";
 
 const state = {
   route: "inbox",
@@ -153,7 +155,7 @@ const ctx = {
         // 回退完整重绘
       }
     }
-    if (!["inbox", "assets", "media", "toolbox", "watch"].includes(state.route)) {
+    if (!["inbox", "assets", "media", "toolbox", "watch"].includes(state.route) || state.params.step === PRO) {
       renderCurrentRoute();
     }
   },
@@ -200,7 +202,7 @@ function updateTopbar() {
   if (state.route === "projects") {
     topbarActions.innerHTML = `<button class="btn btn-primary btn-sm" id="tb-new">新建空白项目</button>`;
     document.getElementById("tb-new").addEventListener("click", () => openNewProjectModal(ctx));
-  } else if (state.route === "review") {
+  } else if (state.route === "watch" && state.params.step === PRO) {
     workActions.innerHTML = `
       <button class="btn btn-ghost btn-sm" id="tb-static">导出离线看片页</button>
       <button class="btn btn-ghost btn-sm" id="tb-studio" hidden>打开制作工具</button>
@@ -267,15 +269,13 @@ async function renderCurrentRoute() {
     } else if (state.route === "videos") {
       await renderVideosView(mainCanvas, ctx);
     } else if (state.route === "watch") {
-      await renderWatchView(mainCanvas, ctx, seq);
+      await (state.params.step === PRO ? renderReviewView : renderWatchView)(mainCanvas, ctx, seq);
     } else if (state.route === "brief") {
       await renderBriefView(mainCanvas, ctx, seq);
     } else if (state.route === "system") {
       await renderSystemView(mainCanvas, ctx);
     } else if (state.route === "projects") {
       await renderProjectsView(mainCanvas, ctx);
-    } else if (state.route === "review") {
-      await renderReviewView(mainCanvas, ctx, seq);
     } else if (state.route === "storyboard") {
       await renderStoryboardView(mainCanvas, ctx);
     } else if (["assets", "media"].includes(state.route)) {
@@ -305,12 +305,16 @@ function buildHash(route, projectId, params) {
 
 function navigate(route, projectId = null, updateHash = true, params = {}) {
   route = ROUTE_ALIAS[route] || route;
+  if (route === "review") {
+    route = "watch";
+    params = { ...params, step: PRO };
+  }
   if (ctx.work) (state.playheads ||= new Map()).set(ctx.work.pid, playhead(ctx, ctx.work.pid));
   const before = state.shown;
   state.shown = route;
   if (route === "media") state.assetsTab = params.tab === "refs" ? "refs" : "media";
   if (route === "assets" && params.tab) state.assetsTab = params.tab;
-  state.advanced = ADV_ROUTES.has(route);
+  state.advanced = ADV_ROUTES.has(route) || params?.step === PRO;
   document.body.classList.toggle("is-advanced", state.advanced);
   mainCanvas.scrollTop = 0;
   state.route = route;
@@ -343,11 +347,16 @@ function parseHash() {
   const raw = (window.location.hash || "#inbox").slice(1);
   const [pathPart, queryPart] = raw.split("?");
   const [routePart, pidPart] = pathPart.split("/");
-  const r = ROUTE_ALIAS[routePart] || routePart;
+  const old = routePart === "review";
+  const r = old ? "watch" : ROUTE_ALIAS[routePart] || routePart;
   const route = MAIN_ROUTES.has(r) || ADV_ROUTES.has(r) ? r : "inbox";
   const pid = pidPart ? decodeURIComponent(pidPart) : null;
   const params = Object.fromEntries(new URLSearchParams(queryPart || ""));
   if (!pid && WORK_ROUTES.has(route)) return navigate("videos");
+  if (old) {
+    params.step = PRO;
+    history.replaceState(null, "", buildHash("watch", pid, params));
+  }
   navigate(route, pid, false, params);
 }
 

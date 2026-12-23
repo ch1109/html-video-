@@ -101,14 +101,13 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
       <span class="sd-bind-actions">
         ${canRender ? `<button type="button" class="btn btn-xs btn-primary" id="sd-render" ${renderingJob ? "disabled" : ""}>${renderingJob ? "正在出新版本…" : "出新版本"}</button>` : ""}
         ${prev && tl.binding?.state === "in-sync" ? `<button type="button" class="btn btn-xs" id="sd-compare">并排对照${escapeHtml(ver(prev.version))}和${escapeHtml(ver(latest.version))}</button>` : ""}
-        <button type="button" class="btn btn-xs btn-ghost" id="sd-goto-review">在审片中看此镜</button>
+        <button type="button" class="btn btn-xs btn-ghost" id="sd-goto-review">看片时看这一镜</button>
       </span>`;
     $("#sd-render")?.addEventListener("click", startRender);
     $("#sd-compare")?.addEventListener("click", () => openCompare(prev.version, latest.version));
     $("#sd-goto-review").addEventListener("click", () => {
       const sh = tl.shots[selShot];
-      ctx.state.reviewIntent = { pid, seekSec: sh ? sh.startSec : stage.time };
-      ctx.navigate("review", pid);
+      ctx.navigate("watch", pid, true, { t: sh ? sh.startSec : stage.time });
     });
   }
 
@@ -384,7 +383,7 @@ export async function renderShotDesk(host, ctx, { pid, timeline, onSwitchToStruc
         exportVersion: latest?.version || "",
       });
       ta.value = "";
-      ctx.toast(`已记为批注 ${res.item?.id || ""}；在审片页可复制给 Agent 的修订指令`);
+      ctx.toast(`已记为批注 ${res.item?.id || ""}；在看片页提交后 Agent 就能接手`);
     } catch (err) {
       ctx.toast(err.message || "记批注失败", true);
     }

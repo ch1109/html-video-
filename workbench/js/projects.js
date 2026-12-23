@@ -143,7 +143,7 @@ export async function renderProjectsView(container, ctx) {
             ${rows.map((r) => `
               <tr>
                 <td>
-                  <a href="#review/${escapeHtml(r.projectId)}" style="color:#18181B;font-weight:600;text-decoration:none" class="mono">${escapeHtml(r.projectId)}</a>
+                  <a href="#watch/${escapeHtml(r.projectId)}" style="color:#18181B;font-weight:600;text-decoration:none" class="mono">${escapeHtml(r.projectId)}</a>
                   <div style="font-size:11px;color:#71717A">${escapeHtml(r.title)}</div>
                 </td>
                 <td class="mono">${escapeHtml(r.cohort || "—")} · ${escapeHtml(r.creativeMode || "—")}</td>
@@ -230,7 +230,7 @@ export async function renderProjectsView(container, ctx) {
                 return `
                   <tr>
                     <td>
-                      <a href="#review/${escapeHtml(r.projectId)}" data-ledger-review="${escapeHtml(r.projectId)}" class="mono" style="color:var(--ink-primary);font-weight:600;text-decoration:none">${escapeHtml(r.projectId)}</a>
+                      <a href="#watch/${escapeHtml(r.projectId)}" data-ledger-review="${escapeHtml(r.projectId)}" class="mono" style="color:var(--ink-primary);font-weight:600;text-decoration:none">${escapeHtml(r.projectId)}</a>
                       <div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(r.title || r.projectId)}</div>
                     </td>
                     <td>
@@ -275,7 +275,7 @@ export async function renderProjectsView(container, ctx) {
                 <tr>
                   <td class="mono" style="font-weight:600">${escapeHtml(rv.revisionId || "—")}</td>
                   <td>
-                    <a href="#review/${escapeHtml(rv.projectId)}" data-ledger-review="${escapeHtml(rv.projectId)}" class="mono" style="color:var(--ink-primary);text-decoration:none">${escapeHtml(rv.projectId || "—")}</a>
+                    <a href="#watch/${escapeHtml(rv.projectId)}" data-ledger-review="${escapeHtml(rv.projectId)}" class="mono" style="color:var(--ink-primary);text-decoration:none">${escapeHtml(rv.projectId || "—")}</a>
                     ${rv.projectTitle ? `<div style="font-size:11px;color:var(--ink-muted)">${escapeHtml(rv.projectTitle)}</div>` : ""}
                   </td>
                   <td class="mono">${escapeHtml(rv.model || "default")}</td>
@@ -303,7 +303,7 @@ export async function renderProjectsView(container, ctx) {
         e.preventDefault();
         const targetPid = el.dataset.ledgerReview;
         ctx.selectProject(targetPid);
-        ctx.navigate("review", targetPid);
+        ctx.navigate("watch", targetPid);
       });
     });
   }
@@ -400,7 +400,7 @@ export async function renderProjectsView(container, ctx) {
           </div>
           <div class="inbox-chips">
             ${inbox.projects.map((p) => `
-              <button class="inbox-chip inbox-chip--rich" data-inbox-pid="${escapeHtml(p.projectId)}" data-inbox-rev="${escapeHtml(p.items[0]?.revisionId || "")}">
+              <button class="inbox-chip inbox-chip--rich" data-inbox-pid="${escapeHtml(p.projectId)}">
                 <span class="inbox-chip-title">${escapeHtml(titleOf(p.projectId))}</span>
                 <span class="inbox-chip-sum">${escapeHtml(String(p.items[0]?.comment || "").slice(0, 46))}${String(p.items[0]?.comment || "").length > 46 ? "…" : ""}</span>
                 <span class="inbox-chip-foot"><strong>${p.count} 处</strong>${p.items[0]?.fixedIn ? ` · 新版是${escapeHtml(ver(p.items[0].fixedIn))}` : ""} · 进入对照 →</span>
@@ -482,7 +482,7 @@ export async function renderProjectsView(container, ctx) {
                   <details class="more-menu">
                     <summary class="btn btn-sm" aria-label="${escapeHtml(p.title || p.projectId)} 的更多操作">更多</summary>
                     <div class="more-menu-list">
-                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" data-open-review="${escapeHtml(p.projectId)}">在完整审片台打开</button>` : ""}
+                      ${primaryAction(p).act !== "review" && p.exportCount ? `<button type="button" data-open-review="${escapeHtml(p.projectId)}">专业工具</button>` : ""}
                       ${primaryAction(p).act !== "sb" ? `<button type="button" data-open-sb="${escapeHtml(p.projectId)}">分镜与脚本</button>` : ""}
                       ${isBench(p) && (p.styleRef || p.styleId) ? `<button type="button" data-ref-style="${escapeHtml(p.projectId)}">参考它的风格</button>` : ""}
                       ${primaryAction(p).act !== "clone" ? `<button type="button" data-clone-pid="${escapeHtml(p.projectId)}">复制一份</button>` : ""}
@@ -500,8 +500,7 @@ export async function renderProjectsView(container, ctx) {
 
     container.querySelectorAll("[data-inbox-pid]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ctx.state.reviewIntent = { pid: btn.dataset.inboxPid, revisionId: btn.dataset.inboxRev || null };
-        ctx.navigate("review", btn.dataset.inboxPid);
+        ctx.navigate("watch", btn.dataset.inboxPid, true, { mode: "confirm" });
       });
     });
 
@@ -530,15 +529,13 @@ export async function renderProjectsView(container, ctx) {
         const proj = allProjects.find((x) => x.projectId === pid);
         ctx.selectProject(pid);
         if (btn.dataset.primary === "inbox") {
-          const it = inbox.projects.find((x) => x.projectId === pid)?.items?.[0];
-          ctx.state.reviewIntent = { pid, revisionId: it?.revisionId || null };
-          ctx.navigate("review", pid);
+          ctx.navigate("watch", pid, true, { mode: "confirm" });
         } else if (btn.dataset.primary === "clone") {
           if (proj) openCloneModal(proj);
         } else if (btn.dataset.primary === "sb") {
           ctx.navigate("storyboard", pid);
         } else {
-          ctx.navigate("review", pid);
+          ctx.navigate("watch", pid);
         }
       });
     });

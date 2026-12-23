@@ -1,7 +1,7 @@
 /**
  * S15「看片」：一栏决策面板（这一版改了什么 → 我的意见 → 自动检查 → 决定按钮），
  * 以及「确认修改」模式（?mode=confirm：改之前 / 改之后并排）、验收与下载。
- * 复用已有接口：项目详情、意见（draft / submit）、qc-ack、批准、交付包、封面。完整功能在高级功能「完整审片台」。
+ * 复用已有接口：项目详情、意见（draft / submit）、qc-ack、批准、交付包、封面。叠加对比、关键帧、归因等在「专业工具」（review.js）。
  */
 import { visualReview } from "./art-desk.js";
 import { openBoard, openTaste, openFormats } from "./direction.js";
@@ -626,7 +626,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       ctx.navigate("storyboard", pid);
     });
     el.querySelector("#wz-side").addEventListener("click", () => setSide(!sideHidden()));
-    el.querySelector("#wz-full").addEventListener("click", () => ctx.navigate("review", pid));
+    el.querySelector("#wz-full").addEventListener("click", () => ctx.navigate("watch", pid, true, { v: curVer, t: v.currentTime, step: "pro" }));
     el.querySelector("#wz-cmp")?.addEventListener("click", openCompare);
     // 空格播放 / 暂停：全局只挂一个监听，离开看片页自动失效
     if (document._wzKey) document.removeEventListener("keydown", document._wzKey);

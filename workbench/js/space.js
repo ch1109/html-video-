@@ -6,14 +6,14 @@ import { escapeHtml as esc } from "./api.js";
 import { editNote, ver } from "./words.js";
 import { reuseProject } from "./composer.js";
 
-export const WORK_ROUTES = new Set(["brief", "storyboard", "watch", "review"]);
+export const WORK_ROUTES = new Set(["brief", "storyboard", "watch"]);
 const MODES = { brief: "需求与脚本", storyboard: "分镜", watch: "看片", edit: "剪辑", delivery: "交付" };
 const BACK = { videos: "我的作品", tasks: "制作进度", inbox: "首页" };
 
 function activeMode({ route, params }) {
   if (route === "storyboard") return params.step === "script" ? "brief" : "storyboard";
   if (route === "watch") return params.step === "delivery" ? "delivery" : "watch";
-  return route === "review" ? "watch" : route;
+  return route;
 }
 
 /** 当前停在哪一版、哪一刻：正在看片就取播放器，否则取离开看片时记下的。 */
@@ -56,7 +56,7 @@ export function drawShell(ctx) {
     ${list.length > 1 && cur !== last ? '<button type="button" class="stage-old" id="wz-jump-latest">这是旧版 · 回到最新</button>' : ""}
     <span class="stage-state" role="status">${esc(p.workState.label)}</span>
     <details class="more-menu"><summary aria-label="更多操作">⋯</summary><div class="more-pop">
-      <button type="button" data-step="review">专业工具</button>
+      <button type="button" data-step="pro">专业工具</button>
       <button type="button" data-step="reuse">沿用风格做新视频</button>
       <button type="button" data-step="copy">复制作品编号</button>
     </div></details>`;
@@ -97,6 +97,7 @@ async function go(ctx, p, step, from) {
     if (Number.isFinite(at.t)) state.storyboardIntent = { pid, sec: at.t };
     return ctx.navigate("storyboard", pid, true, { step });
   }
+  if (step === "pro") return ctx.navigate("watch", pid, true, { ...at, step });
   if (step === "delivery") return ctx.navigate("watch", pid, true, { v: at.v, step });
   ctx.navigate(step, pid, true, step === "watch" ? at : {});
 }

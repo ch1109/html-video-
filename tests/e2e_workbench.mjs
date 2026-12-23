@@ -426,7 +426,7 @@ async function run() {
     await domClick('[data-qc-jump="0"]');
     await page.waitForSelector("#rv-video-main");
     await page.waitForFunction(() => (document.querySelector("#rv-tc-readout")?.title || "") === "第 0 帧");
-    const verSel = await page.$eval("#rv-ver-select", (el) => el.options[el.selectedIndex].textContent);
+    const verSel = await page.$eval("#wz-ver", (el) => el.options[el.selectedIndex].textContent);
     assert.ok(verSel.startsWith("第 2 版"), `跳帧应定位到质检对应的版本，实际：${verSel}`);
     await page.locator("#rv-step-fwd").click();
     await page.locator("#rv-step-fwd").click();
@@ -437,15 +437,20 @@ async function run() {
     assert.equal(cover.version, "v002");
     assert.ok(cover.frame >= 1 && cover.frame <= 3, `封面帧应为当前帧附近，实际：${cover.frame}`);
 
-    await page.waitForSelector("#rv-btn-approve");
-    await page.click("#rv-btn-approve");
-    await page.waitForSelector("#rv-approve-form");
-    const apDisabled = await page.$eval("#rv-ap-submit", (el) => el.disabled);
-    assert.equal(apDisabled, true, "有需复核项时未勾选「已看过」不能提交");
-    await page.click("#rv-ap-ack");
-    await page.click("#rv-human-review");
-    await page.click("#rv-ap-submit");
-    await page.waitForFunction(() => document.body.innerText.includes("已批准"));
+    // S29：验收只在看片页，专业工具里不再有第二个入口
+    assert.equal(await page.$("#rv-btn-approve"), null);
+    await page.click("#rv-back");
+    await page.waitForSelector("#wz-accept");
+    await page.evaluate(() => document.querySelector("#wz-accept").click());
+    await page.waitForSelector("#ac-form");
+    assert.equal(await page.$eval("#ac-submit", (el) => el.disabled), true, "未勾选看完不能提交");
+    await page.click("#ac-ok");
+    await page.click("#ac-submit");
+    await page.waitForSelector("#dl-done");
+    await page.click("#dl-done");
+    await page.click('#work-shell .more-menu summary');
+    await page.click('#work-shell [data-step="pro"]');
+    await page.waitForSelector("#rv-side-tabs");
     const acceptedTask = JSON.parse(fs.readFileSync(path.join(sbx.root, "tasks", `${taskOut.taskId}.json`), "utf-8"));
     assert.equal(acceptedTask.status, "accepted", "审片页批准成片时应同时验收关联任务");
 

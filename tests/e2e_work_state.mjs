@@ -233,7 +233,23 @@ print(`)).trim();
     await step('watch');
     await at('v001', 1.5);
   }
-  console.log('ok 五个模式');
+  await page.click('#work-shell .more-menu summary');
+  await step('pro');
+  await page.waitForSelector('#rv-video-main');
+  await page.waitForFunction(() => document.querySelector('#rv-video-main').readyState >= 1 && Math.abs(document.querySelector('#rv-video-main').currentTime - 1.5) < 0.04);
+  assert.equal(await page.$eval('#wz-ver', s => s.value), 'v001');
+  for (const [mode, sel] of [['compare', '#rv-video-b'], ['contacts', '#rv-mode-seg [data-mode=contacts].active'], ['single', '#rv-video-main']]) {
+    await page.click(`#rv-mode-seg [data-mode="${mode}"]`);
+    await page.waitForSelector(sel);
+  }
+  for (const [tab, sel] of [['feedback', '#fb-form'], ['checks', '#rv-rerun-check'], ['delivery', '#rv-deliver-draft'], ['info', '#rv-open-static']]) {
+    await page.click(`#rv-side-tabs [data-tab="${tab}"]`);
+    await page.waitForSelector(sel);
+  }
+  if (shots) await page.screenshot({path: path.join(shots, 'shell-pro.png')});
+  await page.click('#rv-back');
+  await at('v001', 1.5);
+  console.log('ok 五个模式与专业工具');
   assert.match(await page.$eval('.stage-old', b => b.textContent), /回到最新/);
   await page.click('.stage-old');
   await at('v002', 1.5);
@@ -256,6 +272,7 @@ print(`)).trim();
     await page.goto(`${url}/${hash}`);
     await page.waitForSelector(sel).catch(() => assert.fail(`${hash} 没打开`));
     assert.equal(await page.$eval('.nav-item.active', b => b.dataset.route), nav, hash);
+    if (hash.startsWith('#review/')) assert.ok(page.url().includes('step=pro'), page.url());
   }
   console.log('ok 旧地址');
   const roundTrip = async t => {
