@@ -319,7 +319,7 @@
     },
     {
       "id": "edit.locate",
-      "summary": "把某版成片的质检问题对应到当前剪辑片段，已移动或删除时说明",
+      "summary": "把某版成片的质检问题对应到当前剪辑片段，已移动或删除时说明。不带 kind 时换算播放位置，back 为 true 表示从剪辑台换回成片",
       "level": "read",
       "long": false,
       "params": {
@@ -335,6 +335,9 @@
           },
           "frame": {
             "type": "integer"
+          },
+          "back": {
+            "type": "boolean"
           },
           "kind": {
             "enum": [
@@ -355,9 +358,7 @@
         },
         "required": [
           "projectId",
-          "version",
-          "frame",
-          "kind"
+          "frame"
         ],
         "additionalProperties": false
       }

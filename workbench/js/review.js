@@ -4,7 +4,6 @@
  */
 import { api, escapeHtml, fmtTimecode, FEEDBACK_STATUS, PENDING_STATUSES } from "./api.js";
 import { createStage } from "./stage.js";
-import { projectOptions } from "./ui.js";
 import { editNote, ver, aspectName, sceneName } from "./words.js";
 
 function fmtCost(v) {
@@ -1815,9 +1814,6 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
     container.innerHTML = `
       <div class="filter-bar" style="margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <select class="select" id="rv-proj-switch" style="width:auto;min-width:250px;font-weight:500">
-            ${projectOptions(projects, pid)}
-          </select>
           <span style="font-size:12px;color:#71717A" title="${del.width || 1080}×${del.height || 1920} · ${fps}fps · ${escapeHtml(detail.project.engine)}">${escapeHtml(aspectName(del.width || 1080, del.height || 1920))}</span>
         </div>
         <div id="rv-header-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
@@ -1844,9 +1840,6 @@ export async function renderReviewView(container, ctx, seq = ctx.renderSeq) {
       </div>
     `;
 
-    container.querySelector("#rv-proj-switch").addEventListener("change", (e) => {
-      ctx.navigate("review", e.target.value);
-    });
     container.querySelectorAll("#rv-mode-seg button").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;

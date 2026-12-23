@@ -1,97 +1,102 @@
-import { followProduced } from "./board-images.js";
-import { api, escapeHtml as esc } from "./api.js";
-import { isBench, thumbHtml } from "./ui.js";
-import { ver, styleName } from "./words.js";
+/**
+ * 作品外壳：一部作品的顶栏（返回、片名、版本、状态、更多）和五个模式。
+ * 它在页面内容之外，各页重画时不受影响；换模式时作品、版本和时间点保留。
+ */
+import { escapeHtml as esc } from "./api.js";
+import { editNote, ver } from "./words.js";
 import { reuseProject } from "./composer.js";
 
-export function projectPicker(el,ctx) {
-  const {route,projectsCache} = ctx.state;
-  const works = projectsCache.filter(p => !isBench(p));
-  el.innerHTML=`<div class="page-wide"><h2>选择要${route === "review" ? "审阅" : "编辑"}的作品</h2><div class="vid-grid">${works.map(p=>`<button class="vid-tile pick-project" data-choose="${esc(p.projectId)}"><div class="vid-thumb">${thumbHtml({img:p.coverUrl,video:p.latestExport?.url,t:3,label:"尚未生成成片"})}</div><div class="vid-body">${esc(p.title || p.projectId)} · ${esc(p.workState.label)}</div></button>`).join("") || "还没有作品，先创建一条视频。"}</div><button class="btn" id="picker-start">开始新视频</button> <button class="btn" id="picker-all">查看归档与样片</button></div>`;
-  el.querySelectorAll("[data-choose]").forEach(b=>b.onclick=()=>ctx.navigate(route,b.dataset.choose));
-  el.querySelector("#picker-start").onclick=()=>ctx.navigate("inbox");
-  el.querySelector("#picker-all").onclick=()=>ctx.navigate("videos");
+export const WORK_ROUTES = new Set(["brief", "storyboard", "watch", "review"]);
+const MODES = { brief: "需求与脚本", storyboard: "分镜", watch: "看片", edit: "剪辑", delivery: "交付" };
+const BACK = { videos: "我的作品", tasks: "制作进度", inbox: "首页" };
+
+function activeMode({ route, params }) {
+  if (route === "storyboard") return params.step === "script" ? "brief" : "storyboard";
+  if (route === "watch") return params.step === "delivery" ? "delivery" : "watch";
+  return route === "review" ? "watch" : route;
 }
 
-export function mountStages(el,ctx) {
-  const {state}=ctx;
-  const pid=state.activeProjectId, p=state.projectsCache.find(x=>x.projectId===pid);
-  if(!p) return;
-  const strip=document.createElement("div");
-  strip.className="stage-strip";
-  strip.dataset.project=pid;
-  const stages={brief:"创作需求",script:"脚本",style:"风格",storyboard:"分镜",watch:"成片",delivery:"交付"};
-  const active = state.route==="review" ? "watch" : state.params.step || state.route;
-  const encoded=encodeURIComponent(pid);
-  const routes={script:'#storyboard/'+encoded+'?step=script',storyboard:'#storyboard/'+encoded+'?step=storyboard',watch:'#watch/'+encoded+'?from=videos',delivery:'#watch/'+encoded+'?from=videos&step=delivery'};
-  strip.innerHTML=`<div class="stage-title"><a href="#videos" data-step="videos">← 我的作品</a><strong>${esc(p.title || pid)}</strong><span>${esc([ver(p.latestExport?.version),p.workState.label].filter(Boolean).join(" · "))}</span></div>
-    <div class="stage-row">${Object.entries(stages).map(([k,v])=>{
-      const tag=routes[k]?"a":"button";
-      return `<${tag} ${routes[k]?`href="${routes[k]}"`:""} data-step="${k}" ${active===k?'aria-current="step"':''}>${v}</${tag}>`;
-    }).join("")}<button class="reuse-style" data-step="reuse">沿用风格做新视频</button></div>`;
-  // 阶段栏只由这里负责，先清掉重画时留下的旧栏。
-  el.querySelectorAll(".stage-strip").forEach(x=>x.remove());
-  el.prepend(strip);
-  if(state.route==="storyboard") followProduced(el,ctx);
-  const script = () => {
-    const box=el.querySelector("#sb-script-box");
-    if(!box) return ctx.toast("当前作品暂未开放脚本编辑");
-    for(let n=box.parentElement;n;n=n.parentElement) if(n.tagName==="DETAILS") n.open=true;
-    box.scrollIntoView({block:"center"});box.focus({preventScroll:true});
-  };
-  if(state.route==="storyboard" && active==="script") script();
-  strip.onclick=async e=>{
-    const step=e.target.closest("[data-step]")?.dataset.step;
-    if(!step || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    try {
-      if(step==="reuse") return reuseProject(ctx,p);
-      if(step==="videos") return ctx.navigate("videos");
-      if(step==="brief") {
-        const res=await api.listTasks();
-        if(!strip.isConnected) return;
-        const t=res.tasks.find(t=>t.projectId===pid);
-        ctx.openModal("创作需求", `<div class="brief-box">${esc(t?.brief || p.notes || "这部作品未记录创作需求。")}</div><p>${esc(t?.notes || "")}</p>${t?'<button class="btn" id="space-task">查看制作进度</button>':""}`);
-        if(t) document.getElementById("space-task").onclick=()=>{ctx.closeModal();ctx.navigate("tasks",null,true,{focus:t.id});};
-        return;
-      }
-      if(step==="style") {
-        const {styles}=await api.listStyles();
-        if(!strip.isConnected) return;
-        ctx.openModal("作品风格", `<p>${esc(styleName(p.styleRef,styles) || "自定风格")}</p><button class="btn" id="reuse-style">沿用风格做新视频</button> <button class="btn" id="visit-styles">浏览风格库</button>`);
-        document.getElementById("reuse-style").onclick=()=>{ctx.closeModal();reuseProject(ctx,p);};
-        document.getElementById("visit-styles").onclick=()=>{ctx.closeModal();ctx.navigate("assets");};
-        return;
-      }
-      if(step==="script" || step==="storyboard") {
-        if(state.route==="storyboard" && (step==="script" ? el.querySelector("#sb-script-box") : el.querySelector(".sd-script"))) {
-          strip.querySelector("[aria-current]")?.removeAttribute("aria-current");
-          e.target.setAttribute("aria-current","step");
-          if(step==="script") script(); else el.scrollTop=0;
-          return;
-        }
-        const video=el.querySelector("#wz-video");
-        if(video) state.storyboardIntent={pid,sec:video.currentTime};
-        return ctx.navigate("storyboard",pid,true,{step});
-      }
-      if(step==="delivery" && el.querySelector("#wz-dl")) return el.querySelector("#wz-dl").click();
-      if(!p.latestExport) return ctx.toast("还没有成片，请先在分镜页生成视频。");
-      if(state.route==="watch") {
-        el.querySelector(step==="delivery"?"#wz-decide":"#wz-video")?.scrollIntoView({block:"center"});
-        if(step==="delivery") ctx.toast("请先审阅并验收成片，再下载交付文件。");
-        return;
-      }
-      ctx.navigate("watch",pid,true,{from:"videos",...state.playheads?.get(pid),step});
-    } catch(err){ctx.toast(err.message,true);}
-  };
-  if(active==="delivery") {
-    if(el.querySelector("#wz-dl")) el.querySelector("#wz-dl").click();
-    else ctx.toast("请先审阅并验收成片，再下载交付文件。");
+/** 当前停在哪一版、哪一刻：正在看片就取播放器，否则取离开看片时记下的。 */
+export function playhead(ctx, pid = ctx.state.activeProjectId) {
+  if (ctx.work?.pid === pid) return { v: ctx.work.version(), t: ctx.work.sec() };
+  return ctx.state.playheads?.get(pid) || {};
+}
+
+/** 进剪辑台的地址，带上版本和帧，剪辑台会换算到现在的时间线。 */
+export function editHref(pid, { v, t } = {}, fps = 30) {
+  const q = new URLSearchParams({ project: pid });
+  if (v) {
+    q.set("version", v);
+    q.set("frame", String(Math.floor((Number(t) || 0) * fps + 1e-3)));
   }
-  const observer=new MutationObserver(()=>{
-    if(state.activeProjectId!==pid || !["watch","review","storyboard"].includes(state.route) || ctx.renderSeq!==seq){observer.disconnect();return;}
-    if(!strip.isConnected)el.prepend(strip);
-  });
-  const seq=ctx.renderSeq;
-  observer.observe(el,{childList:true});
+  return `/assets/editor/index.html?${q}`;
+}
+
+export function drawShell(ctx) {
+  const { state } = ctx;
+  const host = document.getElementById("work-shell");
+  const pid = state.activeProjectId;
+  const p = WORK_ROUTES.has(state.route) && state.projectsCache.find((x) => x.projectId === pid);
+  host.hidden = !p;
+  if (!p) return;
+  host.dataset.project = pid;
+  const work = ctx.work?.pid === pid ? ctx.work : null;
+  const from = BACK[state.workFrom] ? state.workFrom : "videos";
+  const list = work?.versions() || [];
+  const cur = work?.version();
+  const last = list.at(-1)?.version;
+  const name = (e) => `${ver(e.version)}${e.version === last ? "（最新）" : ""}${editNote(e)}`;
+  const picker = list.length > 1
+    ? `<select class="select" id="wz-ver" aria-label="版本">${list.map((e) => `<option value="${esc(e.version)}"${e.version === cur ? " selected" : ""}>${esc(name(e))}</option>`).join("")}</select>`
+    : list.length ? `<span class="stage-ver">${esc(name(list[0]))}</span>` : "";
+  host.querySelector(".stage-title").innerHTML = `
+    <button type="button" data-step="back">← ${BACK[from]}</button>
+    <h1 title="${esc(p.title || pid)}">${esc(p.title || pid)}</h1>
+    ${picker}
+    ${list.length > 1 && cur !== last ? '<button type="button" class="stage-old" id="wz-jump-latest">这是旧版 · 回到最新</button>' : ""}
+    <span class="stage-state" role="status">${esc(p.workState.label)}</span>
+    <details class="more-menu"><summary aria-label="更多操作">⋯</summary><div class="more-pop">
+      <button type="button" data-step="review">专业工具</button>
+      <button type="button" data-step="reuse">沿用风格做新视频</button>
+      <button type="button" data-step="copy">复制作品编号</button>
+    </div></details>`;
+  const active = activeMode(state);
+  const enc = encodeURIComponent(pid);
+  const href = { brief: `#brief/${enc}`, storyboard: `#storyboard/${enc}?step=storyboard`, watch: `#watch/${enc}`,
+    edit: editHref(pid), delivery: `#watch/${enc}?step=delivery` };
+  host.querySelector(".stage-row").innerHTML = Object.entries(MODES).map(([k, label]) =>
+    `<a href="${href[k]}" data-step="${k}"${active === k ? ' aria-current="page"' : ""}>${label}</a>`).join("");
+  host.querySelector("#wz-ver")?.addEventListener("change", (e) => work.setVersion(e.target.value));
+  host.querySelector("#wz-jump-latest")?.addEventListener("click", () => work.setVersion(last));
+  host.onclick = (e) => {
+    const step = e.target.closest("[data-step]")?.dataset.step;
+    if (!step || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    host.querySelector(".more-menu").open = false;
+    go(ctx, p, step, from);
+  };
+}
+
+async function go(ctx, p, step, from) {
+  const { state } = ctx;
+  const pid = p.projectId;
+  const at = playhead(ctx);
+  if (step === "back") return ctx.navigate(from);
+  if (step === "reuse") return reuseProject(ctx, p);
+  if (step === "copy") {
+    try {
+      await navigator.clipboard.writeText(pid);
+      return ctx.toast("已复制作品编号");
+    } catch { return ctx.toast(`作品编号 ${pid}`); }
+  }
+  if (step === "edit") {
+    window.location.href = editHref(pid, at, ctx.work?.fps() || p.delivery?.fps || 30);
+    return;
+  }
+  if (step === "storyboard") {
+    if (Number.isFinite(at.t)) state.storyboardIntent = { pid, sec: at.t };
+    return ctx.navigate("storyboard", pid, true, { step });
+  }
+  if (step === "delivery") return ctx.navigate("watch", pid, true, { v: at.v, step });
+  ctx.navigate(step, pid, true, step === "watch" ? at : {});
 }

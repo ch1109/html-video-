@@ -6,7 +6,7 @@ import { api, escapeHtml } from "./api.js";
 import { openBoard } from "./direction.js";
 import { voicePanel, evidencePanel } from "./creator.js";
 import { renderShotDesk } from "./shotdesk.js";
-import { projectOptions } from "./ui.js";
+import { followProduced } from "./board-images.js";
 
 const DISPLAY_MODES = [
   "motion",
@@ -61,22 +61,16 @@ export async function renderStoryboardView(container, ctx) {
 
   container.innerHTML = `
     <div class="sb-head">
-      <label class="sb-head-proj">
-        <span class="visually-hidden">切换项目</span>
-        <select class="select" id="sb-proj-switch">
-          ${projectOptions(projects, pid)}
-        </select>
-      </label>
       <span class="sb-head-meta" title="${escapeHtml(pid)}${cur?.engine ? ` · ${escapeHtml(cur.engine)}` : ""}">${tl?.durationSec ? escapeHtml(durText(tl.durationSec)) : ""}</span>
-      <a class="btn btn-sm" href="/assets/editor/index.html?project=${encodeURIComponent(pid)}">打开剪辑台</a>
       <button class="btn btn-sm" type="button" id="sb-board">导演预演</button>
       <div class="segmented" id="sb-view-seg" role="tablist" aria-label="分镜页模式">
         ${SB_MODES.map(([k, label]) => `<button type="button" role="tab" data-sbmode="${k}" aria-selected="${mode === k}" class="${mode === k ? "active" : ""}">${label}</button>`).join("")}
       </div>
     </div>
+    <div class="board-host"></div>
     <div id="sb-body"></div>`;
-  container.querySelector("#sb-proj-switch").addEventListener("change", (e) => ctx.navigate("storyboard", e.target.value));
-  const setMode = (m) => { delete ctx.state.params.step; ctx.state.sbMode[pid] = m; renderStoryboardView(container, ctx); };
+  followProduced(container, ctx);
+  const setMode = (m) => { delete ctx.state.params.step; ctx.state.sbMode[pid] = m; ctx.drawShell(); renderStoryboardView(container, ctx); };
   container.querySelectorAll("[data-sbmode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.sbmode)));
   const body = container.querySelector("#sb-body");
 
@@ -91,6 +85,12 @@ export async function renderStoryboardView(container, ctx) {
     return;
   }
   await renderStructureEditor(body, ctx, pid, tl);
+  const box = ctx.state.params?.step === "script" && body.querySelector("#sb-script-box");
+  if (box) {
+    for (let n = box.parentElement; n; n = n.parentElement) if (n.tagName === "DETAILS") n.open = true;
+    box.scrollIntoView({ block: "center" });
+    box.focus({ preventScroll: true });
+  }
 }
 
 async function renderStructureEditor(container, ctx, pid, tl) {
@@ -198,7 +198,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     strip.innerHTML = renderPipelineInnerHtml(pipe);
     strip.querySelector("#sb-btn-goto-review")?.addEventListener("click", () => {
       ctx.selectProject(pid);
-      ctx.navigate("review", pid);
+      ctx.navigate("watch", pid);
     });
   }
 
@@ -756,7 +756,7 @@ async function renderStructureEditor(container, ctx, pid, tl) {
     // 绑定向导条内的前往审片按钮（初次缓存渲染时）
     container.querySelector("#sb-btn-goto-review")?.addEventListener("click", () => {
       ctx.selectProject(pid);
-      ctx.navigate("review", pid);
+      ctx.navigate("watch", pid);
     });
 
     // 脚本保存与实时字数统计

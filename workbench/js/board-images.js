@@ -36,11 +36,11 @@ export function renderProduced(host,ctx,projects,tasks=[]){
   const records=new Map(projects.map(p=>[p.projectId,p]));
   const linked=new Map(tasks.map(t=>[t.id,t.projectId]));
   const seen=new Set();
-  for(const card of host.querySelectorAll('[data-todo],[data-resume],[data-to-tasks],.task-card[data-task],.vid-tile[data-pid],.stage-strip')){
-    const pid=card.classList.contains('stage-strip')?ctx.state.activeProjectId:card.dataset.todo||card.dataset.resume||card.dataset.pid||linked.get(card.dataset.task||card.dataset.toTasks);
+  for(const card of host.querySelectorAll('[data-todo],[data-resume],[data-to-tasks],.task-card[data-task],.vid-tile[data-pid],.board-host')){
+    const pid=card.classList.contains('board-host')?ctx.state.activeProjectId:card.dataset.todo||card.dataset.resume||card.dataset.pid||linked.get(card.dataset.task||card.dataset.toTasks);
     const p=records.get(pid);
     if(!p?.boardImages?.length)continue;
-    const after=card.matches('button,.stage-strip');
+    const after=card.matches('button');
     const sibling=after?card.nextElementSibling:card.querySelector(':scope > .made-boards');
     let block=sibling?.matches('.made-boards')?sibling:null;
     const rev=JSON.stringify(p.boardImages);

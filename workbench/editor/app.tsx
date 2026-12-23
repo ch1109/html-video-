@@ -26,7 +26,6 @@ import {
   Repeat,
   Film as FilmIcon,
   X,
-  MonitorPlay,
   Clapperboard,
   ChevronRight,
 } from "lucide-react";
@@ -191,10 +190,11 @@ function App({ initial }: { initial: Doc }) {
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     const [version, at, kind] = ["version", "frame", "kind"].map(k => q.get(k));
-    if (!version || !at || !kind) return;
-    history.replaceState(null, "", "?" + new URLSearchParams({ project: pid }));
-    api("locate", { version, frame: Number(at), kind }).then(d => {
-      if (d.clipId) reveal(d.clipId, d.frame);
+    if (!version || !at) return;
+    // Keep the version so the way back opens the same cut.
+    history.replaceState(null, "", "?" + new URLSearchParams({ project: pid, version }));
+    api("locate", { version, frame: Number(at), ...(kind ? { kind } : {}) }).then(d => {
+      if (d.clipId && kind) reveal(d.clipId, d.frame);
       else {
         select("");
         seek(d.frame);
@@ -748,6 +748,20 @@ function App({ initial }: { initial: Doc }) {
   const range =
     loop && loop[0] < t.duration && loop[1] <= t.duration ? loop : undefined;
   const back = `/#watch/${encodeURIComponent(pid)}`;
+  // 回看片时带上版本和时间。时间线改动过就由后端换算，换算不了也照样能回去。
+  async function goBack(e: { preventDefault(): void; metaKey: boolean; ctrlKey: boolean }, latest = false) {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const version = latest ? null : new URLSearchParams(location.search).get("version");
+    let to = back;
+    try {
+      const d = await api("locate", { ...(version ? { version } : {}), frame: playhead.current, back: true });
+      to += "?" + new URLSearchParams({ v: d.version, t: ((d.frame + 0.25) / fps).toFixed(4), ...(d.note ? { note: d.note } : {}) });
+    } catch {
+      if (version) to += "?" + new URLSearchParams({ v: version });
+    }
+    location.href = to;
+  }
   return (
     <>
       <main
@@ -757,8 +771,9 @@ function App({ initial }: { initial: Doc }) {
         }}
       >
         <header>
-          <a href="/#videos" title="我的作品">
+          <a href={back} onClick={goBack} title="回看片">
             <ArrowLeft />
+            <span>回看片</span>
           </a>
           <span className="brand">
             <Clapperboard />
@@ -841,10 +856,6 @@ function App({ initial }: { initial: Doc }) {
             <Sparkles />
             <span>AI 动态</span>
           </button>
-          <a href={back}>
-            <MonitorPlay />
-            <span>审片</span>
-          </a>
           {cancelId && <button onClick={async () => {
             setCancelId("");
             try {
@@ -1259,6 +1270,7 @@ function App({ initial }: { initial: Doc }) {
               <a
                 className="primary"
                 href={output.includes("/exports/") ? back : output}
+                onClick={(e) => { if (output.includes("/exports/")) goBack(e, true); }}
               >
                 {output.includes("/exports/") ? "进入审片" : "打开预览文件"}
               </a>

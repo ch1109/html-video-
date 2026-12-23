@@ -59,8 +59,6 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   let safeOn = false;
   let confirmIdx = 0;
   let rejectedInRound = 0; // 这一轮确认里退回了几处：全部看完后才提示发给 Agent
-  const backRoute = ["tasks", "videos"].includes(params.from) ? params.from : "inbox";
-  const backLabel = { videos: "我的作品", tasks: "制作进度", inbox: "首页" }[backRoute];
   const hasPlaceholder = (detail.audioInput?.source
     ? detail.audioInput.source === "tts-preview" : (task?.projectView?.placeholderVoice ?? task?.voice === "placeholder"));
   const scratchKey = (exp = curExp()) => JSON.stringify(["avs.writing", pid, exp.version, exp.sha256]);
@@ -121,11 +119,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   }
   function switchVersion(version, sec = null, pin = null) {
     if (saving) return;
-    const previous = el.querySelector("#wz-video");
-    const time = sec ?? previous?.currentTime ?? 0;
+    const time = sec ?? ctx.work.sec();
     curVer = version;
     const query = new URLSearchParams(params);
     query.delete("mode");
+    params.mode = "";
     query.delete("t");
     query.set("v", version);
     history.replaceState(null, "", `#watch/${encodeURIComponent(pid)}?${query}`);
@@ -155,37 +153,34 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   }
 
   // ---------------------------------------------------------------- 外框
-  function headHtml() {
+  function metaText() {
     const duration = curExp() === latest() && detail.qc?.frames ? detail.qc.frames / fps
       : curExp()?.reviewFormat?.durationSec || (curExp() === latest() ? task?.projectView?.durationSec : null);
-    const meta = [aspectName(W, H), duration ? durText(duration) : "",
-      styleName(proj.styleRef, styles)].filter(Boolean).join(" · ");
-    const verBtns = exps().map((e) => `<button type="button" data-ver="${escapeHtml(e.version)}" class="${e.version === curVer ? "on" : ""}"
-      aria-pressed="${e.version === curVer}">${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}${editNote(e)}</button>`).join("");
-    return `
-      <button class="wz-back" type="button" id="wz-back">← 回到${backLabel}</button>
-      <div class="wz-head">
-        <div><h2 class="page-h">${userText(title)}</h2><p class="page-lede">${escapeHtml(meta)}</p></div>
-        ${exps().length === 2 ? `<div class="seg-ver" role="group" aria-label="版本">${verBtns}</div>` : ""}
-        ${exps().length > 2 ? `<label class="ver-pick"><span>版本</span><select class="select" id="wz-ver" aria-label="版本">
-          ${exps().map((e) => `<option value="${escapeHtml(e.version)}"${e.version === curVer ? " selected" : ""}>${escapeHtml(ver(e.version))}${e === latest() ? "（最新）" : ""}${editNote(e)}</option>`).join("")}
-        </select></label>` : ""}
-      </div>`;
+    return [aspectName(W, H), duration ? durText(duration) : "", styleName(proj.styleRef, styles)].filter(Boolean).join(" · ");
   }
+  // 版本、时间点交给作品外壳，换模式时带过去
+  let lastSec = 0;
+  ctx.work = {
+    pid, versions: exps, version: () => curVer, setVersion: (v) => switchVersion(v), fps: () => fps || 30,
+    sec: () => el.querySelector("#wz-video, #cf-b")?.currentTime ?? lastSec,
+  };
 
   function draw() {
-    // 只留本作品的阶段栏；换作品时旧栏绑着上一部，留下会跳错。
-    const strip = [...el.querySelectorAll('.stage-strip')].find((x) => x.dataset.project === pid);
+    lastSec = ctx.work?.pid === pid ? ctx.work.sec() : 0;
+    ctx.drawShell();
     const format = curExp()?.reviewFormat || del;
     W = Number(format.width || 1080);
     H = Number(format.height || 1920);
     fps = Number(format.fps || 30);
     el.querySelectorAll("video").forEach((v) => v.pause());
     if (!exps().length) {
-      el.innerHTML = `<div class="page-wide">${headHtml()}<div class="empty-note">还没有生成视频。Agent 做好后会出现在首页。
+      el.innerHTML = `<div class="page-wide"><div class="empty-note">还没有生成视频。Agent 做好后会出现在首页。
         <button class="btn btn-sm" type="button" id="wz-to-tasks">看任务进度</button></div></div>`;
-      el.querySelector("#wz-back").addEventListener("click", () => ctx.navigate(backRoute));
       el.querySelector("#wz-to-tasks")?.addEventListener("click", () => ctx.navigate("tasks"));
+      return;
+    }
+    if (params.step === "delivery") {
+      drawDelivery();
       return;
     }
     if (params.mode === "confirm" && fixed().length) {
@@ -193,9 +188,8 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       return;
     }
     el.innerHTML = `
-      <div class="page-wide">
-        <div id="wz-heading">${headHtml()}</div>
-        <div class="wz-grid">
+      <div class="page-watch">
+        <div class="wz-grid${sideHidden() ? " no-side" : ""}">
           <div class="wz-left">
             <div class="wz-stage" style="--ar:${W} / ${H}">
               <div class="wz-frame" style="aspect-ratio:${W} / ${H}">
@@ -215,6 +209,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
               ${proj.status === "approved" ? "<span>已验收。要继续修改，请先在作品管理里复制一份。</span>"
                 : '<span>暂停后点画面标记位置，或 <button class="wz-link" type="button" id="wz-note-here">在这一刻记一条</button></span>'}
               <span class="key-hint">空格播放 · ← → 逐帧</span>
+              <button class="wz-link" type="button" id="wz-side" aria-expanded="${!sideHidden()}">${sideHidden() ? "展开右栏" : "收起右栏"}</button>
             </div>
             <details class="wz-tools">
               <summary>更多看片工具</summary>
@@ -233,7 +228,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
                 <button class="btn btn-sm" type="button" id="wz-voice">逐句听配音</button>
                 <button class="btn btn-sm" type="button" id="wz-sources">脚本和素材来源</button>
                 <button class="btn btn-sm" type="button" id="wz-desk">在分镜精修中打开此处</button>
-                <button class="btn btn-sm" type="button" id="wz-full">在完整审片台打开</button>
+                <button class="btn btn-sm" type="button" id="wz-full">专业工具</button>
               </div>
             </details>
           </div>
@@ -247,8 +242,19 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
           </aside>
         </div>
       </div>`;
-    if (strip) el.prepend(strip);
     bindMain();
+  }
+
+  // 右栏收起是个人习惯，记在本机
+  function sideHidden() {
+    try { return localStorage.getItem("avs.watch.side") === "off"; } catch { return false; }
+  }
+  function setSide(hidden) {
+    try { localStorage.setItem("avs.watch.side", hidden ? "off" : "on"); } catch { /* 只影响这一次 */ }
+    el.querySelector(".wz-grid").classList.toggle("no-side", hidden);
+    const b = el.querySelector("#wz-side");
+    b.textContent = hidden ? "展开右栏" : "收起右栏";
+    b.setAttribute("aria-expanded", String(!hidden));
   }
 
   // ---------------------------------------------------------------- 右栏各段
@@ -265,9 +271,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const voice = isLatest && hasPlaceholder;
     return `
       <section class="wz-sec">
+        <p class="wz-muted">${escapeHtml(metaText())}</p>
         <h3 class="wz-h">这一版改了什么</h3>
         ${note ? userText(deliveryText(note), "p", "wz-note") : `<p class="wz-note">没有记下说明。</p>`}
         ${e.omitsEdit ? '<p class="warn-note">这一版不含人工剪辑。剪辑台里的修改没有合进来，需要保留时请从剪辑台导出。</p>' : ""}
+        ${isLatest && detail.editPending && !e.omitsEdit ? '<p class="warn-note">剪辑台有还没导出的改动，这一版里没有。</p>' : ""}
         ${voice ? `<p class="warn-note">现在用的是电脑合成的占位配音。正式发布前建议换配音：在对话里跟 Agent 说「换成 AI 配音」或把录音发给它。</p>` : ""}
         ${isLatest && reviewMap?.errors?.length && !proj.inferred ? `<p class="stuck-note">${escapeHtml(reviewMap.errors[0].text)}</p>` : ""}
         ${isLatest && reviewMap && !reviewMap.timelineMatched && !reviewMap.errors.length ? '<p class="wz-muted">当前分镜与这一版的关系无法确认，已隐藏镜头定位。</p>' : ""}
@@ -432,9 +440,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       sub = "不满意？暂停视频，点画面上要改的地方写一句";
     }
     const canReject = task?.status === "delivered";
-    const newer = curVer !== latest()?.version && latest() && (fixed().length || sent().length || drafts().length) ? `<button type="button" class="btn btn-block wz-jump-latest" id="wz-jump-latest">打开最新的${escapeHtml(ver(latest().version))}</button>` : '';
-    return `${newer}${main}${sub ? `<p class="wz-sub">${sub}</p>` : ""}
-      <a class="btn btn-block" href="/assets/editor/index.html?project=${encodeURIComponent(pid)}">打开剪辑台</a>
+    return `${main}${sub ? `<p class="wz-sub">${sub}</p>` : ""}
       <details class="wz-more"><summary>更多</summary><div class="more-pop">
         ${canReject ? `<button type="button" id="wz-reject">整片不行，退回重做</button>` : ""}
         <button type="button" id="wz-handoff">复制完整修订指令</button>
@@ -447,11 +453,11 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     if (!ws || seq !== ctx.renderSeq) return;
     const cached = ctx.state.projectsCache.find((p) => p.projectId === pid);
     if (cached) cached.workState = ws;
-    const status = el.querySelector(".stage-title span");
-    if (status) status.textContent = [ver(latest()?.version), ws.label].filter(Boolean).join(" · ");
+    ctx.drawShell();
   }
 
   function refreshSide() {
+    ctx.drawShell();
     syncState();
     const n = el.querySelector("#wz-notes");
     if (n) n.innerHTML = notesHtml();
@@ -464,18 +470,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   }
 
   // ---------------------------------------------------------------- 播放与点位
-  function bindHeading() {
-    el.querySelector("#wz-back").addEventListener("click", () => ctx.navigate(backRoute));
-    el.querySelectorAll("[data-ver]").forEach((b) => b.addEventListener("click", () => {
-      switchVersion(b.dataset.ver);
-    }));
-    el.querySelector("#wz-ver")?.addEventListener("change", (e) => {
-      switchVersion(e.target.value);
-    });
-  }
-
   function bindMain() {
-    bindHeading();
     const v = el.querySelector("#wz-video");
     const cut = curExp();
     const key = JSON.stringify(['avs.position', pid, cut.version, cut.sha256]);
@@ -630,6 +625,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       ctx.state.sbMode = { ...(ctx.state.sbMode || {}), [pid]: "desk" };
       ctx.navigate("storyboard", pid);
     });
+    el.querySelector("#wz-side").addEventListener("click", () => setSide(!sideHidden()));
     el.querySelector("#wz-full").addEventListener("click", () => ctx.navigate("review", pid));
     el.querySelector("#wz-cmp")?.addEventListener("click", openCompare);
     // 空格播放 / 暂停：全局只挂一个监听，离开看片页自动失效
@@ -675,6 +671,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
   function openCompose(focus = true) {
     const f = el.querySelector("#wz-compose");
     if (!f) return;
+    if (el.querySelector(".no-side")) setSide(false);
     f.hidden = false;
     el.querySelector("#wz-empty")?.setAttribute("hidden", "");
     el.querySelector("#wz-where").textContent = `位置：${clock(pendingSec)}${point?.box ? "，已框选区域" : point ? "，画面上红点处" : ""}。记下前仅在此标签页暂存。`;
@@ -877,7 +874,6 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       }
     }));
     el.querySelector("#wz-recheck")?.addEventListener("click", () => ctx.jobs.trigger("check", pid));
-    el.querySelector('#wz-jump-latest')?.addEventListener('click', () => switchVersion(latest().version));
     el.querySelector("#wz-send")?.addEventListener("click", sendToAgent);
     el.querySelector("#wz-pending")?.addEventListener("click", () => checkChanges(true));
     el.querySelector("#wz-reload")?.addEventListener("click", () => ctx.navigate("watch", pid, true, { from: params.from }));
@@ -919,18 +915,12 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         ]);
         if (seq !== ctx.renderSeq || before !== fb() || el.querySelector("#wz-compose:not([hidden])")) return;
         if (document.getElementById('note-update')) return;
-        const lastVersion = latest()?.version;
         detail = fresh;
         proj = fresh.project || proj;
         reviewMap = nextMap;
         task = nextTasks?.tasks?.find(t => t.id === task?.id) || task;
         const summary = el.querySelector('#wz-cut-summary');
         if (summary) summary.innerHTML = changesHtml();
-        const heading = el.querySelector('#wz-heading');
-        if (heading && lastVersion !== latest()?.version) {
-          heading.innerHTML = headHtml();
-          bindHeading();
-        }
         refreshSide();
         ctx.refreshBadge();
       } else if (manual) ctx.toast("暂时没有新进展");
@@ -1101,7 +1091,6 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     const mine = f.author !== "agent";
     el.innerHTML = `
       <div class="page-wide">
-        ${headHtml()}
         <p class="page-lede">Agent 改了 ${items.length} 处${items.length > 1 ? `，这是第 ${confirmIdx + 1} / ${items.length} 处` : ""}。${change ? `Agent 说改在 ${clock(change.startSec)}–${clock(change.endSec)}，先停在 ${clock(t)}。` : `左右两边停在同一时刻（${clock(t)}），可以一起播放。`}</p>
         <div class="cmp2" style="--ar:${W} / ${H}">
           <figure><figcaption>改之前${from ? ` · ${escapeHtml(ver(from.version))}` : ""}</figcaption>
@@ -1130,17 +1119,6 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
           </div>
         </div>
       </div>`;
-    el.querySelector("#wz-back").addEventListener("click", () => ctx.navigate(backRoute));
-    el.querySelectorAll("[data-ver]").forEach((b) => b.addEventListener("click", () => {
-      curVer = b.dataset.ver;
-      params.mode = "";
-      draw();
-    }));
-    el.querySelector("#wz-ver")?.addEventListener("change", (e) => {
-      curVer = e.target.value;
-      params.mode = "";
-      draw();
-    });
     bindPair(el, "cf", change ? Math.max(0, change.startSec - 0.5) : Math.max(0, t - 1.5), t, from, to, change);
     if (change) {
       const b = el.querySelector("#cf-b");
@@ -1263,16 +1241,44 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
     });
   }
 
+  const approvedVer = () => (proj.status === "approved" ? proj.approval?.version || latest()?.version : null);
+  /** 这一版不能下载的原因。 */
+  function downloadBlock(e) {
+    if (!e) return "验收的版本已找不到，请检查原文件。";
+    if (reviewMap?.version === e.version && reviewMap.errors.some((it) => it.code.startsWith("VIDEO_"))) return "成片文件已变动，请先核对验收版本。";
+    if (approvedVer() === e.version && proj.approval?.sha256 && proj.approval.sha256 !== e.sha256) return "成片与验收记录不一致，请先核对文件。";
+    return "";
+  }
+  /** 交付前先说清楚：是不是最新、验收了没有、含不含人工剪辑。 */
+  function deliveryState(e) {
+    const isLatest = e === latest();
+    const ok = approvedVer() === e.version;
+    const lines = [ok ? `${ver(e.version)}已验收，可以发布。` : isLatest ? `${ver(e.version)}是最新版，还没验收。可以先下载看，发布前请先验收。`
+      : `这是旧版（${ver(e.version)}），最新的是${ver(latest().version)}。`];
+    if (ok && !isLatest) lines.push(`验收之后又出了${ver(latest().version)}。`);
+    if (e.omitsEdit) lines.push("这一版不含人工剪辑，需要保留时请从剪辑台导出。");
+    else if (isLatest && detail.editPending) lines.push("剪辑台有还没导出的改动，这一版里没有。");
+    else if (e.render?.engine === "remotion-edit") lines.push("含剪辑台里的人工剪辑。");
+    return `<p class="dl-state${ok && isLatest && !e.omitsEdit && !detail.editPending ? " is-ok" : ""}" id="dl-state">${lines.map(escapeHtml).join("<br>")}</p>`;
+  }
   function openDownloads() {
-    const v = proj.approval?.version || latest()?.version;
-    const e = exps().find((x) => x.version === v);
-    if (!e) return ctx.toast("验收的版本已找不到，请检查原文件。", true);
-    if (reviewMap?.version === v && reviewMap.errors.some((it) => it.code.startsWith("VIDEO_"))) {
-      return ctx.toast("成片文件已变动，请先核对验收版本。", true);
-    }
-    if (proj.approval?.sha256 && proj.approval.sha256 !== e.sha256) {
-      return ctx.toast("成片与验收记录不一致，请先核对文件。", true);
-    }
+    const e = exps().find((x) => x.version === (approvedVer() || latest()?.version));
+    const bad = downloadBlock(e);
+    if (bad) return ctx.toast(bad, true);
+    ctx.openModal("下载文件", `${deliveryHtml(e)}<div class="form-foot"><button class="btn" type="button" id="dl-done">完成</button></div>`);
+    document.getElementById("dl-done").addEventListener("click", () => ctx.closeModal());
+    bindDelivery(document.getElementById("modal-dialog"), e, openDownloads, () => ctx.closeModal());
+  }
+  function drawDelivery() {
+    const e = curExp();
+    const bad = downloadBlock(e);
+    el.innerHTML = `<div class="page-narrow">${bad ? `<p class="stuck-note">${escapeHtml(bad)}</p>` : deliveryHtml(e)}
+      ${proj.status === "approved" ? "" : '<button class="btn btn-primary" type="button" id="dl-watch">去看片验收</button>'}</div>`;
+    el.querySelector("#dl-watch")?.addEventListener("click", () => ctx.navigate("watch", pid, true, { v: curVer }));
+    if (!bad) bindDelivery(el, e, drawDelivery, () => {});
+  }
+  function deliveryHtml(e) {
+    const isApproved = approvedVer() === e.version;
     const cover = detail.cover?.url && detail.cover.version === e.version &&
       detail.cover.videoSha256 === e.sha256 ? detail.cover : null;
     const variants = e.variants || [];
@@ -1296,9 +1302,9 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
       : `<li class="is-off"><div><b>字幕文件</b><span>${!speech ? "这个视频没有口播，不需要字幕"
         : zip ? "这一版做不出单独的字幕文件" : "点下面的「全部打包」时一起生成"}</span></div></li>`;
     const htmlWhy = proj.inferred ? "早期手工项目做不了" : (["html-director", "hyperframes"].includes(proj.engine) ? "" : "这类视频做不了网页版");
-    ctx.openModal("下载文件", `
+    return `
       <div class="dl">
-        <p class="say-lead">${userText(title)} · ${escapeHtml(ver(e.version))}</p>
+        ${deliveryState(e)}
         <ul class="dl-list">
           <li><div><b>视频</b><span>${vertical ? "竖屏，适合视频号、抖音、小红书" : "横屏，适合 B 站、网页、发布会"}</span></div>
             <a class="btn btn-primary btn-sm" href="${escapeHtml(e.url)}" download="${escapeHtml(title)}-${escapeHtml(ver(e.version))}.mp4">下载</a></li>
@@ -1307,7 +1313,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
             ${cover ? `<a class="btn btn-sm" href="${escapeHtml(cover.url)}" download>下载</a>` : ""}</li>
           <li><div><b>全部打包</b><span>视频、字幕、封面、可编辑工程和检查报告，一个压缩包</span></div>
             ${zip?.zipUrl ? `<a class="btn btn-sm" href="${escapeHtml(zip.zipUrl)}" download="${escapeHtml(zip.zipName || "")}">下载</a>`
-              : `<button class="btn btn-sm" type="button" id="dl-zip" ${proj.status === "approved" ? "" : "disabled"}>打包</button>`}</li>
+              : `<button class="btn btn-sm" type="button" id="dl-zip" ${isApproved ? "" : 'disabled title="验收这一版后才能打包"'}>打包</button>`}</li>
         </ul>
         <details class="dl-more"><summary>其他格式</summary>
           <ul class="dl-list">
@@ -1320,24 +1326,24 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
                 : cutHere ? `<button class="btn btn-sm" type="button" data-variant="${x.kind}" aria-label="生成${x.name}">生成</button>` : ""}</li>`).join("")}
           </ul>
         </details>
-        <div class="form-foot"><button class="btn" type="button" id="dl-done">完成</button></div>
-      </div>`);
-    document.getElementById("dl-done").addEventListener("click", () => ctx.closeModal());
-    document.querySelectorAll("[data-variant]").forEach((b) => b.addEventListener("click", async () => {
+      </div>`;
+  }
+  function bindDelivery(root, e, redraw, done) {
+    root.querySelectorAll("[data-variant]").forEach((b) => b.addEventListener("click", async () => {
       b.disabled = true;
       try {
         await ctx.jobs.track(await api.editVariant(pid, e.version, b.dataset.variant));
-        ctx.closeModal();
+        done();
       } catch (err) {
         ctx.toast(err.message || "没有生成", true);
         b.disabled = false;
       }
     }));
-    document.getElementById("dl-html")?.addEventListener("click", () => {
+    root.querySelector("#dl-html")?.addEventListener("click", () => {
       ctx.jobs.trigger("html_package", pid, { version: e.version });
-      ctx.closeModal();
+      done();
     });
-    document.getElementById("dl-zip")?.addEventListener("click", async (ev) => {
+    root.querySelector("#dl-zip")?.addEventListener("click", async (ev) => {
       const pack = ev.currentTarget;
       pack.disabled = true;
       pack.textContent = "正在打包…";
@@ -1345,7 +1351,7 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
         const out = await api.deliverProject(pid, { allowDraft: false });
         if (out.detail) detail = out.detail;
         else if (out.deliverables) detail.deliverables = out.deliverables;
-        openDownloads();
+        redraw();
       } catch (err) {
         ctx.toast(err.message || "打包失败", true);
         pack.disabled = false;
@@ -1385,8 +1391,13 @@ export async function renderWatchView(el, ctx, seq = ctx.renderSeq) {
 
   draw();
   const targetVideo = el.querySelector("#wz-video");
-  if (params.t != null && targetVideo && curVer === params.v && !scratch() && Number.isFinite(Number(params.t))) {
+  if (params.t != null && targetVideo && (!params.v || curVer === params.v) && !scratch() && Number.isFinite(Number(params.t))) {
     targetVideo.currentTime = Math.max(0, Number(params.t));
+  }
+  if (params.note) {
+    ctx.toast(params.note);
+    delete params.note;
+    history.replaceState(null, "", `#watch/${encodeURIComponent(pid)}?${new URLSearchParams(params)}`);
   }
   if (params.mode === "confirm" && !fixed().length) ctx.toast("没有等你确认的修改了");
 }

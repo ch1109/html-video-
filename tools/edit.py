@@ -1115,6 +1115,8 @@ def dispatch(root, pid, action, a, *, human=False, jobs=None):
                 return selection(p, t, a)
             if action == "locate":
                 from tools import edit_locate
+                if a.get("kind") is None:
+                    return edit_locate.place(p, t, a.get("version"), integer(a["frame"]), a.get("back") is True)
                 return edit_locate.locate(p, t, a["version"], integer(a["frame"]), a["kind"])
             if action == "issues":
                 from tools import edit_locate

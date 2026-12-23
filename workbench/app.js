@@ -14,12 +14,14 @@ import { renderWatchView } from "./js/watch.js";
 import { renderSystemView } from "./js/system.js";
 import { renderToolboxView } from "./js/toolbox.js";
 
-import { mountStages, projectPicker } from "./js/space.js";
+import { renderBriefView } from "./js/brief.js";
+import { WORK_ROUTES, drawShell, playhead } from "./js/space.js";
 
 const mainCanvas = document.getElementById("main-canvas");
 const topbarTitle = document.getElementById("topbar-title");
-const topbarCrumb = document.getElementById("topbar-crumb");
+const topbarTabs = document.getElementById("topbar-tabs");
 const topbarActions = document.getElementById("topbar-actions");
+const workActions = document.getElementById("work-actions");
 const navBadge = document.getElementById("nav-badge");
 const modalBackdrop = document.getElementById("modal-backdrop");
 const modalTitle = document.getElementById("modal-title");
@@ -27,7 +29,7 @@ const modalBody = document.getElementById("modal-body");
 const toastStack = document.getElementById("toast-stack");
 
 // S15：默认三页 + 看片；高级功能里是原来的完整页面（旧地址直接打开它们）
-const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch"]);
+const MAIN_ROUTES = new Set(["inbox", "tasks", "videos", "watch", "brief"]);
 const ADV_ROUTES = new Set(["storyboard", "review", "projects", "assets", "media", "toolbox", "system"]);
 const ROUTE_ALIAS = { shot: "storyboard", library: "assets" };
 
@@ -138,6 +140,8 @@ const ctx = {
   navigate,
   setPoller,
   refreshBadge,
+  work: null, // 看片页登记：当前版本、时间点、换版本
+  drawShell: () => drawShell(ctx),
   jobs: null,
   onJobRefresh: null,
   onJobCompleted: async () => {
@@ -167,40 +171,37 @@ async function ensureActiveProject() {
   state.projectsCache = res.projects || [];
   if (state.activeProjectId && !state.projectsCache.some(p => p.projectId === state.activeProjectId)) {
     selectProject(null);
-    if (["watch", "storyboard", "review"].includes(state.route)) throw new Error("找不到这部作品，请从「我的作品」重新选择。");
+    if (WORK_ROUTES.has(state.route)) throw new Error("找不到这部作品，请从「我的作品」重新选择。");
   }
   return state.projectsCache;
 }
 
-const TITLES = {
-  inbox: "首页", tasks: "制作进度", videos: "我的作品", media: "素材与参考片", watch: "看片",
-  storyboard: "分镜与画面", review: "审片与对照", projects: "我的作品 · 批量管理", assets: "风格库", toolbox: "工具箱", system: "运行环境",
-};
+const TITLES = { assets: "创作资产", media: "创作资产", toolbox: "系统", system: "系统", projects: "系统" };
+const SYSTEM = { toolbox: "工具箱", system: "运行环境", projects: "批量与分析" };
 
 function updateTopbar() {
   document.querySelectorAll(".nav-item").forEach((btn) => {
-    const r = btn.dataset.route;
-    btn.classList.toggle("active", r === state.route || (state.route === "projects" && r === "videos") || (state.route === "watch" && r === "inbox" && !["videos", "tasks"].includes(state.params.from)
-      || state.route === "watch" && r === "tasks" && state.params.from === "tasks")
-      || (state.route === "watch" && r === "videos" && state.params.from === "videos"));
+    const at = WORK_ROUTES.has(state.route) ? state.workFrom || "videos" : state.route === "media" ? "assets" : SYSTEM[state.route] ? "toolbox" : state.route;
+    btn.classList.toggle("active", btn.dataset.route === at);
     if (btn.classList.contains("active")) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
-  // 默认四页自带大标题，顶栏只在高级功能页显示（避免标题重复、腾出首屏）
+  // 默认几页自带大标题，作品内用作品外壳；这条顶栏只在资产和系统页显示
   document.body.classList.toggle("is-main-route", MAIN_ROUTES.has(state.route));
   topbarTitle.textContent = TITLES[state.route] || "";
-  topbarCrumb.textContent = "";
+  document.body.classList.toggle("is-work", WORK_ROUTES.has(state.route));
   topbarActions.innerHTML = "";
+  workActions.innerHTML = "";
+  topbarTabs.hidden = !SYSTEM[state.route];
+  topbarTabs.innerHTML = topbarTabs.hidden ? "" : Object.entries(SYSTEM).map(([k, name]) =>
+    `<button type="button" data-tab="${k}" class="${k === state.route ? "active" : ""}"${k === state.route ? ' aria-current="page"' : ""}>${name}</button>`).join("");
+  topbarTabs.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => navigate(b.dataset.tab)));
   const pid = state.activeProjectId;
-  const projTitle = (state.projectsCache.find((p) => p.projectId === pid) || {}).title || "";
-
-  if (!pid && ["review", "storyboard"].includes(state.route)) return;
   if (state.route === "projects") {
     topbarActions.innerHTML = `<button class="btn btn-primary btn-sm" id="tb-new">新建空白项目</button>`;
     document.getElementById("tb-new").addEventListener("click", () => openNewProjectModal(ctx));
   } else if (state.route === "review") {
-    topbarCrumb.textContent = projTitle;
-    topbarActions.innerHTML = `
+    workActions.innerHTML = `
       <button class="btn btn-ghost btn-sm" id="tb-static">导出离线看片页</button>
       <button class="btn btn-ghost btn-sm" id="tb-studio" hidden>打开制作工具</button>
       <button class="btn btn-primary btn-sm" id="tb-check">重新自动检查</button>
@@ -218,11 +219,10 @@ function updateTopbar() {
     }).catch(() => {});
     document.getElementById("tb-check").addEventListener("click", () => pid && jobs.trigger("check", pid));
   } else if (state.route === "storyboard") {
-    topbarCrumb.textContent = projTitle;
     const proj = state.projectsCache.find((p) => p.projectId === pid) || {};
     const approved = proj.status === "approved";
     // 「生成视频」按当前状态补齐装配 / 检查再出片（studio rebuild）；已验收的视频不能改
-    topbarActions.innerHTML = `
+    workActions.innerHTML = `
       <button class="btn btn-ghost btn-sm" id="tb-plan" title="plan：改了稿子或分镜后，让每一幕重新对齐口播" hidden>重新排时间</button>
       <button class="btn btn-ghost btn-sm" id="tb-asm" title="assemble：按选好的镜头模板把画面拼出来" hidden>按模板生成画面</button>
       <button class="btn btn-ghost btn-sm" id="tb-chk" title="check：检查画面、声音、时长有没有问题">自动检查</button>
@@ -254,20 +254,22 @@ async function renderCurrentRoute() {
   const seq = (ctx.renderSeq = (ctx.renderSeq || 0) + 1);
   ctx.onJobRefresh = null;
   setPoller(null);
+  ctx.work = null;
   try {
     await ensureActiveProject();
     if (seq !== ctx.renderSeq) return;
     updateTopbar();
     if (!["inbox", "tasks", "watch"].includes(state.route)) refreshBadge(state.projectsCache);
-    if (!state.activeProjectId && ["review", "storyboard"].includes(state.route)) {
-      return projectPicker(mainCanvas, ctx);
-    }
+    if (!state.activeProjectId && WORK_ROUTES.has(state.route)) return navigate("videos");
+    drawShell(ctx);
     if (state.route === "inbox") {
       await renderInboxView(mainCanvas, ctx);
     } else if (state.route === "videos") {
       await renderVideosView(mainCanvas, ctx);
     } else if (state.route === "watch") {
       await renderWatchView(mainCanvas, ctx, seq);
+    } else if (state.route === "brief") {
+      await renderBriefView(mainCanvas, ctx, seq);
     } else if (state.route === "system") {
       await renderSystemView(mainCanvas, ctx);
     } else if (state.route === "projects") {
@@ -283,7 +285,6 @@ async function renderCurrentRoute() {
     } else if (state.route === "tasks") {
       await renderTasksView(mainCanvas, ctx);
     }
-    if (seq === ctx.renderSeq && ["watch", "review", "storyboard"].includes(state.route)) mountStages(mainCanvas, ctx);
   } catch (err) {
     if (seq !== ctx.renderSeq) return;
     mainCanvas.innerHTML = `<div class="panel"><div class="error-banner">${escapeHtml(err.message || "页面加载失败")}</div><button class="btn" id="retry-view">重新加载</button></div>`;
@@ -304,12 +305,9 @@ function buildHash(route, projectId, params) {
 
 function navigate(route, projectId = null, updateHash = true, params = {}) {
   route = ROUTE_ALIAS[route] || route;
-  const video = mainCanvas.querySelector("#wz-video");
-  if (video && state.route === "watch" && state.activeProjectId) {
-    state.playheads ||= new Map();
-    const v = mainCanvas.querySelector('[data-ver].on')?.dataset.ver || mainCanvas.querySelector('#wz-ver')?.value || state.projectsCache.find(p => p.projectId === state.activeProjectId)?.latestExport?.version;
-    state.playheads.set(state.activeProjectId, { v, t: video.currentTime });
-  }
+  if (ctx.work) (state.playheads ||= new Map()).set(ctx.work.pid, playhead(ctx, ctx.work.pid));
+  const before = state.shown;
+  state.shown = route;
   if (route === "media") state.assetsTab = params.tab === "refs" ? "refs" : "media";
   if (route === "assets" && params.tab) state.assetsTab = params.tab;
   state.advanced = ADV_ROUTES.has(route);
@@ -318,6 +316,12 @@ function navigate(route, projectId = null, updateHash = true, params = {}) {
   state.route = route;
   state.params = params || {};
   if (projectId) selectProject(projectId);
+  if (WORK_ROUTES.has(route)) {
+    // 从哪一页进来就回哪一页；在作品内切换时不变
+    const pages = ["inbox", "tasks", "videos"];
+    if (pages.includes(params?.from)) state.workFrom = params.from;
+    else if (!WORK_ROUTES.has(before)) state.workFrom = pages.includes(before) ? before : "videos";
+  }
   if (updateHash) {
     const hash = buildHash(route, projectId || (route === "watch" ? state.activeProjectId : null), state.params);
     if (window.location.hash !== hash) {
@@ -343,11 +347,7 @@ function parseHash() {
   const route = MAIN_ROUTES.has(r) || ADV_ROUTES.has(r) ? r : "inbox";
   const pid = pidPart ? decodeURIComponent(pidPart) : null;
   const params = Object.fromEntries(new URLSearchParams(queryPart || ""));
-  if (route === "watch" && !pid) {
-    navigate("inbox");
-    return;
-  }
-  if (!pid && ["review", "storyboard"].includes(route)) selectProject(null);
+  if (!pid && WORK_ROUTES.has(route)) return navigate("videos");
   navigate(route, pid, false, params);
 }
 
@@ -356,10 +356,7 @@ document.querySelectorAll(".nav-item").forEach((btn) => {
     if (window.matchMedia("(max-width: 900px)").matches) {
       btn.blur();
     }
-    const route = btn.dataset.route;
-    const inProject = ["watch", "review", "storyboard"].includes(state.route);
-    if (!inProject && ["review", "storyboard"].includes(route)) selectProject(null);
-    navigate(route, inProject ? state.activeProjectId : null);
+    navigate(btn.dataset.route);
   });
 });
 

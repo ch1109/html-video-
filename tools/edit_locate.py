@@ -68,6 +68,35 @@ def locate(p, t, version, frame, kind):
     return result
 
 
+def shown(t, frame):
+    """The picture clip on the main track at a frame. Falls back to any other visible picture clip."""
+    tracks = edit.index(t["tracks"])
+    here = [c for c in t["clips"] if c["start"] <= frame < c["start"] + c["duration"]
+            and c["kind"] not in ("audio", "text") and not tracks[c["track"]].get("hidden")]
+    return next((c for c in here if c["track"] == "video"), here[0] if here else None)
+
+
+def place(p, t, version, frame, back=False):
+    """Carry a playhead between an exported version and the current timeline. back=True goes timeline -> version."""
+    exports = [e for e in project_meta.load_cfg(p).get("exports") or [] if e.get("version")]
+    edit.require(exports, "还没有成片")
+    version = version or exports[-1]["version"]
+    # 引擎出的版本没有剪辑记录：剪辑工程刚建立时的样子就是它
+    source = exported(p, t, version) or edit.historical(p, t, 0)
+    a, b = (t, source) if back else (source, t)
+    result = dict(version=version, frame=max(0, min(frame, b["duration"] - 1)), clipId=None, note="")
+    old = shown(a, frame)
+    now = old and edit.index(b["clips"]).get(old["id"])
+    if not now:
+        if old and a["clips"] != b["clips"]:
+            result["note"] = f"「{old.get('name') or old['id']}」在{'那一版' if back else '剪辑台'}里没有，先停在相同时间"
+        return result
+    at = now["start"] + frame - old["start"] + old["offset"] - now["offset"]
+    if now["start"] <= at < now["start"] + now["duration"]:
+        return dict(result, frame=at, clipId=now["id"])
+    return dict(result, frame=now["start"], clipId=now["id"], note="这一刻在另一边已被剪掉，先停在这个镜头的开头")
+
+
 def layout_issues(p, t):
     """Text layout failures recorded by the last export attempt of this revision."""
     report = edit.api.safe_resolve(p, f"edit/checks/{t['revision']}.json")

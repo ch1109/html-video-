@@ -506,6 +506,13 @@ def resolve_project_audio(root: Path, proj_dir: Path, cfg: dict[str, Any] | None
     return None
 
 
+def _edit_pending(proj_dir: Path, cfg: dict[str, Any]) -> bool:
+    """剪辑台里有还没导出成片的改动。"""
+    revision = (_read_json_safe(proj_dir / "edit" / "timeline.json") or {}).get("revision") or 0
+    done = [(e.get("render") or {}).get("editRevision") or 0 for e in cfg.get("exports") or [] if isinstance(e, dict)]
+    return revision > max(done, default=0)
+
+
 def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
     pid = validate_ident(project_id, "projectId")
     proj_dir = safe_resolve(root, f"projects/{pid}")
@@ -567,6 +574,7 @@ def get_project_detail(root: Path, project_id: str) -> dict[str, Any]:
         "revisionFrames": _collect_revision_frames(root, proj_dir),
         "deliverables": _collect_deliverables(root, proj_dir),
         "agentPrompt": build_agent_prompt(pid, feedback),
+        "editPending": _edit_pending(proj_dir, cfg),
         "stylePackMd": style_pack_md,
     }
 

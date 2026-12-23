@@ -90,13 +90,13 @@ try {
   await page.click('#wz-pending');
   await page.waitForSelector('#wz-to-confirm');
   assert.ok(await page.evaluate(()=>document.querySelector('#wz-video')===window.originalPlayer && Math.abs(window.originalPlayer.currentTime-8.5)<.03));
-  assert.equal(await page.$eval('[data-ver="v001"]', b=>b.getAttribute('aria-pressed')), 'true');
-  assert.ok(await page.$eval('[data-ver="v002"]', b=>b.textContent.includes('最新')));
+  assert.equal(await page.$eval('#wz-ver', s=>s.value), 'v001');
+  assert.ok(await page.$eval('#wz-ver option[value="v002"]', o=>o.textContent.includes('最新')));
   await page.waitForFunction(() => !document.querySelector('#toast-stack')?.innerText.trim());
   assert.ok(await page.$eval('#wz-cut-summary', n => n.innerText.includes('旧版本') && !n.innerText.includes('终检报告')));
   await snapshot('new-cut');
   await page.click('#wz-jump-latest');
-  await page.waitForSelector('[data-ver="v002"].on');
+  await page.waitForFunction(()=>document.querySelector('#wz-ver').value==='v002');
   await page.waitForFunction(()=>{const v=document.querySelector('#wz-video');return v.readyState>=2 && !v.seeking && Math.abs(v.currentTime-8.5)<.04});
   assert.ok(await page.$eval('#wz-resume',b=>b.hidden));
   for(const width of [390, 768, 1440]) {

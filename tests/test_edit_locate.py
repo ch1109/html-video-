@@ -75,3 +75,22 @@ def test_sound_jump_considers_both_sides_of_a_cut():
     ids = lambda frame, kind: [c["id"] for c in edit_locate.candidates(t, frame, kind)]
     assert ids(30, "click") == ["a"] and ids(70, "click") == ["b", "c"]
     assert ids(48, "peak") == ["b"] and ids(30, "peak") == []
+
+
+def test_playhead_round_trip(cut):
+    p = cut
+    def go(frame, **kw):
+        return request(p, "locate", frame=frame, **kw)
+    assert go(45, version="v002")["frame"] == 45
+    change(p, 1, dict(op="move", id="b", start=100))
+    there = go(45, version="v002")
+    assert there["frame"] == 105 and not there["note"]
+    back = go(105, back=True)  # 不写版本就按最新一版
+    assert (back["version"], back["frame"]) == ("v002", 45)
+    change(p, 2, dict(op="trim", id="b", start=110))
+    cutoff = go(45, version="v002")
+    assert cutoff["frame"] == 110 and "已被剪掉" in cutoff["note"]
+    change(p, 3, dict(op="delete", id="b"))
+    gone = go(45, version="v002")
+    assert gone["frame"] == 45 and "没有" in gone["note"]
+    assert go(9999, version="v001")["frame"] < 9999  # 引擎出的版本按剪辑工程刚建立时换算

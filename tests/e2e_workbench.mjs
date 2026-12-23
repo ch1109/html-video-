@@ -270,12 +270,11 @@ async function run() {
     // 0. S15-J11：默认首页是「待我处理」，高级功能常显
     await page.goto(url, { waitUntil: "networkidle0" });
     await page.waitForFunction(() => location.hash === "#inbox" && document.querySelector(".page-h"));
-    assert.equal(await page.$eval("#nav-adv", (el) => el.hidden), false, "高级功能应常显");
+    assert.equal((await page.$$(".nav-item")).length, 5, "S29：导航 5 项");
 
     // 1. 作品管理（高级功能）新建项目：直接打开旧地址
     await page.goto(`${url}/#projects`, { waitUntil: "networkidle0" });
     await page.waitForSelector("#tb-new");
-    assert.equal(await page.$eval("#nav-adv", (el) => el.hidden), false, "打开高级页面时导航应保持可见");
     await page.click("#tb-new");
     await page.waitForSelector("#new-proj-form");
     await page.evaluate(() => {
@@ -1169,10 +1168,9 @@ async function run() {
       ["换到另一部", "PROJECT-E2E-REV", () => page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-REV"; })],
       ["回到本作品", S15, () => page.evaluate(() => { location.hash = "#watch/PROJECT-E2E-S15"; })],
       ["换旧版", S15, async () => { await page.waitForSelector("#wz-ver"); await page.select("#wz-ver", "v001"); }],
-      ["点创作需求", S15, async () => {
+      ["去需求与脚本", S15, async () => {
         await page.click('.stage-strip [data-step="brief"]');
-        await page.waitForSelector("#modal-backdrop:not([hidden]) .brief-box");
-        await page.click("#modal-close");
+        await page.waitForSelector(".brief-page");
       }],
       ["去分镜", S15, async () => {
         await page.click('.stage-strip [data-step="storyboard"]');
@@ -1266,7 +1264,7 @@ async function run() {
       const text = root.textContent.replace(/\s+/g, " ");
       const m = text.match(CODE_RE) || text.match(/toolbox\.run|S\d+-J\d|观望|不采用|产物/);
       return {
-        nav: Boolean(document.querySelector('#nav-adv [data-route="toolbox"][aria-current="page"]')),
+        nav: Boolean(document.querySelector('.nav-item[data-route="toolbox"][aria-current="page"]')),
         h: document.querySelector("#main-canvas .page-h")?.textContent || "",
         hit: m ? `${m[0]} @ …${text.slice(Math.max(0, m.index - 30), m.index + 30)}…` : "",
       };
