@@ -39,7 +39,10 @@ def _export(project: Path, version: str | None) -> dict[str, Any]:
 
 def _palette_share(video: Path, colors: list[str], start: float, end: float) -> float | None:
     """在作用区间内均匀取 6 帧，统计贴近色板的像素比例。"""
-    rgb = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in colors]
+    base = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in colors]
+    # “压暗”是常用处理：色板颜色叠上色板里最深的那一色，仍算同一套色
+    dark = min(base, key=sum)
+    rgb = base + [tuple(a + (d - a) * k for a, d in zip(c, dark)) for c in base if c != dark for k in (0.25, 0.5)]
     near = total = 0
     for k in range(6):
         t = start + (end - start) * (k + 0.5) / 6

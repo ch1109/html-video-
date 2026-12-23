@@ -642,7 +642,7 @@ def install(root: Path, project: Path, effect_id: str) -> dict[str, Any]:
             (out / f"{v}.js").write_bytes((lib.ROOT / VENDOR[v]).read_bytes())
             files.insert(0, f"assets/look/{v}.js")
     _cache._atomic_write_json(out / f"{effect_id}.json", {"id": effect_id, "sampleSha": lib.sample_sha(root, effect_id), "at": lib.now(), "files": files})
-    return {"files": files, "usage": "页面里按顺序引入这些脚本（没有 #look-config 时运行时不会自动启动），再调用 AVSLook.effects." + effect_id + ".create({...})，在 seekTo(t) 里调用返回值的 seek(t - 起点秒数)。"}
+    return {"files": files, "usage": "页面里按顺序引入这些脚本（没有 #look-config 时运行时不会自动启动），再调用 AVSLook.effects." + effect_id + ".create({...})，在 seekTo(t) 里调用返回值的 seek(t - 起点秒数)；页面准备好后设 window.__ready = true（须是布尔值，不能是 Promise）。"}
 
 
 # ---------------------------------------------------------------- 配方

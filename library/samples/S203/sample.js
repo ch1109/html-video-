@@ -27,7 +27,10 @@ AVSLook.sample("S203", {
     const src = spans(para, p.quote);
     for (const line of String(p.after || "").split("\n").filter(Boolean)) el(page, { textIndent: "2em", marginBottom: fs * 0.7 }, line);
     // 停机位：条文停在窗口中上部；牵出期间页面不动，量到的字位才准
-    const qr = rect(src[0]), stop = -Math.max(0, qr.y - gate.y - gate.h * (wide ? 0.32 : 0.3));
+    const qr = rect(src[0]), nr = rect(name);
+    let stop = -Math.max(0, qr.y - gate.y - gate.h * (wide ? 0.32 : 0.3));
+    // 文件名要么完整留在窗口里，要么完全移出去，不停在半截
+    if (nr.y + stop < gate.y + 8 * unit && nr.y + nr.h + stop > gate.y) stop = gate.y - nr.y - nr.h - 8 * unit;
     page.style.transform = `translateY(${stop}px)`;
 
     const side = wide

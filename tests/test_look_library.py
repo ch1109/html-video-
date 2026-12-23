@@ -305,3 +305,14 @@ def test_stage_escapes_text_and_rejects_bad_params(root):
         with pytest.raises(lib.LookError):
             look_samples.html(root, "S203", params=bad)
 
+
+
+def test_palette_check_accepts_dimmed_palette_but_not_foreign_color(tmp_path):
+    """压暗后的纸色仍算同一套色；换成别的颜色就不算。"""
+    import subprocess
+    from tools import look_review
+    colors = ["#EFE8D8", "#17252A", "#F2BF3A"]
+    for name, color, low, high in (("dim", "0xA5A698", 0.99, 1), ("foreign", "0xC02090", 0, 0.01)):
+        f = tmp_path / f"{name}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={color}:s=128x128:d=1", "-pix_fmt", "yuv420p", str(f)], check=True)
+        assert low <= look_review._palette_share(f, colors, 0, 1) <= high
