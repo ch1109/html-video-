@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import fcntl
 import json
+import math
 import os
 import threading
 from contextlib import contextmanager
@@ -138,6 +139,37 @@ def status_before_in_progress(item: dict[str, Any]) -> str:
     return "open"
 
 
+def clean_change(change: Any, duration: float | None = None) -> dict[str, Any] | None:
+    """制作端申报的改动区间：{startSec, endSec, viewSec?, kept?}。用户确认时先停在 viewSec，没有就停在 startSec。"""
+    if change is None:
+        return None
+    bad = lambda text: FeedbackError("INVALID_CHANGE", text)
+    if not isinstance(change, dict):
+        raise bad("改动区间须写成 startSec、endSec")
+    out: dict[str, Any] = {}
+    for key in ("startSec", "endSec", "viewSec"):
+        value = change.get(key)
+        if value is None and key == "viewSec":
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise bad(f"改动区间的 {key} 须是秒数")
+        out[key] = round(float(value), 3)
+    if not 0 <= out["startSec"] < out["endSec"]:
+        raise bad("改动区间须从 0 秒或之后开始，并且结束晚于开始")
+    if duration is not None and out["endSec"] > duration + 0.05:
+        raise bad(f"改动区间超出片长（{duration:.2f} 秒）")
+    if not out["startSec"] <= out.get("viewSec", out["startSec"]) <= out["endSec"]:
+        raise bad("viewSec 须在改动区间内")
+    kept = str(change.get("kept") or "").strip()
+    return {**out, **({"kept": kept} if kept else {})}
+
+
+def add_plan(item: dict[str, Any], note: str) -> None:
+    """修改中补一句「准备怎么改、哪里不动」。不带 to，不影响状态推断与收回。"""
+    item["history"].append({"at": _now(), "by": "agent", "kind": "plan", "note": note.strip()})
+    item["updatedAt"] = item["history"][-1]["at"]
+
+
 def transition(
     item: dict[str, Any],
     to: str,
@@ -146,6 +178,7 @@ def transition(
     note: str | None = None,
     version: str | None = None,
     revision_id: str | None = None,
+    change: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """校验并执行一次状态变化；不合法时抛 FeedbackError。"""
     to = LEGACY_STATUS.get(to, to)
@@ -183,6 +216,10 @@ def transition(
     item["updatedAt"] = entry["at"]
     if to == "fixed":
         item["fixedIn"] = version
+        item.pop("change", None)  # 上一轮申报的区间不能带到新版本
+        if change:
+            entry["change"] = change
+            item["change"] = {**change, "version": version}
         item["revisionId"] = revision_id
     if to == "in_progress":
         item["revisionId"] = revision_id

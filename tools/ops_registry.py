@@ -344,6 +344,10 @@ def h_clone(ctx, a):
 
 # ---------------------------------------------------------------- 任务单（S11-R1）
 S_TASK = {"type": "string", "pattern": r"^TASK-\d{8}-\d{2,}$", "description": "任务号，如 TASK-20261209-01"}
+S_CHANGE = {"type": "object", "additionalProperties": False, "required": ["startSec", "endSec"],
+            "description": "新版里这处改动的起止秒。viewSec 是最能看清改动的一刻，kept 用一句话写哪里没动",
+            "properties": {"startSec": {"type": "number", "minimum": 0}, "endSec": {"type": "number", "minimum": 0},
+                           "viewSec": {"type": "number", "minimum": 0}, "kept": {"type": "string", "maxLength": 200}}}
 TASK_FIELDS = {
     "title": {"type": "string", "maxLength": 120}, "brief": {"type": "string", "maxLength": 20000},
     "purpose": {"type": "string", "maxLength": 200}, "aspect": {"enum": list(task_tool.ASPECTS)},
@@ -462,6 +466,22 @@ def h_fb_add(ctx, a):
     return {"item": out["item"]}
 
 
+def _video_seconds(path) -> float:
+    from tools import _media
+    try:
+        info = _media.probe(path)
+        return _media.frame_count(info) / _media.fps_of(_media.video_stream(info))
+    except (RuntimeError, OSError, ValueError, TypeError, ZeroDivisionError) as exc:
+        raise OpError("EXPORT_NOT_READY", "读不到成片时长，无法核对改动区间", 409) from exc
+
+
+def _clean_change(raw, duration=None):
+    try:
+        return fb.clean_change(raw, duration)
+    except fb.FeedbackError as exc:
+        raise OpError(exc.code, str(exc), 400) from exc
+
+
 def h_fb_mark(ctx, a):
     pid, proj = _project(ctx, a)
     fid, to = str(a.get("feedbackId") or ""), str(a.get("status") or "")
@@ -471,6 +491,12 @@ def h_fb_mark(ctx, a):
             raise OpError("VERSION_REQUIRED",
                           f"标记 fixed 须给出修复所在的已导出版本（当前导出：{'、'.join(known) or '无'}），"
                           "用户要在工作台对照这个版本确认", 409)
+    elif a.get("change"):
+        raise OpError("INVALID_CHANGE", "改动区间只在标记 fixed 时填写", 400)
+    change = _clean_change(a.get("change"))
+    if change:
+        rec = next((e for e in reversed(api.project_meta.load_cfg(proj).get("exports") or []) if e.get("version") == a["version"]), {})
+        change = _clean_change(change, _video_seconds(proj / str(rec.get("path") or "")))
     with fb.project_lock(proj):
         items = fb.load(proj)
         it = next((x for x in items if x.get("id") == fid), None)
@@ -481,11 +507,18 @@ def h_fb_mark(ctx, a):
         if (a.get('claimId') or (it.get('releasedFromVersion') and it.get('revisionId'))) and to in ('fixed', 'open', 'reopened'):
             if a.get('claimId') != it.get('revisionId'):
                 raise OpError('CLAIM_CHANGED', '这条意见已重新接手，请使用当前 claimId', 409)
+        if to == "in_progress" and it.get("status") == "in_progress" and str(a.get("note") or "").strip():
+            # feedback.claim 接手后意见已在修改中，用同一个操作补一句打算
+            if it.get("revisionId") and a.get("claimId") != it["revisionId"]:
+                raise OpError('CLAIM_CHANGED', '这条意见已由另一次接手处理，请使用当前 claimId', 409)
+            fb.add_plan(it, a["note"])
+            fb.save(proj, items)
+            return {"item": it}
         if to == "fixed" and it.get("preserve"):
             from tools.protected_area import compare
             it["areaReview"] = compare(proj, it, a["version"])
         try:
-            fb.transition(it, to, by="agent", note=a.get("note"), version=a.get("version"))
+            fb.transition(it, to, by="agent", note=a.get("note"), version=a.get("version"), change=change)
         except fb.FeedbackError as exc:
             raise OpError(exc.code, str(exc), 409) from exc
         fb.save(proj, items)
@@ -514,6 +547,7 @@ def h_fb_complete(ctx, a):
     notes = {x['feedbackId']: x['note'].strip() for x in a['fixes']}
     if not notes or len(notes) != len(a['fixes']) or not all(notes.values()):
         raise OpError('INVALID_FIXES', '请为每条意见填写一次具体的改动说明', 400)
+    changes = {x['feedbackId']: _clean_change(x.get('change')) for x in a['fixes']}
 
     def validate():
         versions = api.export_versions(proj)
@@ -527,7 +561,7 @@ def h_fb_complete(ctx, a):
         for key, item in matches.items():
             last = (item.get('history') or [{}])[-1]
             if (item['status'] == 'fixed' and last.get('claimId') == claim and last.get('note') == notes[key]
-                    and item.get('fixedIn') == version):
+                    and last.get('change') == changes[key] and item.get('fixedIn') == version):
                 done.append(key)
                 continue
             if item['status'] != 'in_progress' or item.get('revisionId') != claim:
@@ -552,6 +586,10 @@ def h_fb_complete(ctx, a):
         stamp = latest_media()
     if api.file_sha256(stamp[0]) != stamp[1]:
         raise OpError('EXPORT_CHANGED', '成片文件与导出记录不一致，已保留全部意见', 409)
+    if any(changes.values()):
+        seconds = _video_seconds(stamp[0])
+        for change in changes.values():
+            _clean_change(change, seconds)
     areas = {k: compare(proj, r, version) for k, r in initial.items() if k not in previous and r.get('preserve')}
     with fb.project_lock(proj):
         items, selected, done = validate()
@@ -564,7 +602,7 @@ def h_fb_complete(ctx, a):
                 raise OpError('CLAIM_CHANGED', '比对过程中意见有更新，请重新核对', 409)
             if key in areas:
                 row['areaReview'] = areas[key]
-            fb.transition(row, 'fixed', by='agent', note=notes[key], version=version)
+            fb.transition(row, 'fixed', by='agent', note=notes[key], version=version, change=changes[key])
             row['history'][-1]['claimId'] = claim
         if len(done) != len(selected):
             fb.save(proj, items)
@@ -986,9 +1024,9 @@ def _build() -> dict[str, Op]:
         # 批注与修订记录
         Op("feedback.resume", "只读恢复一部片的返修现场，列出可接手、待核版、修改中和待用户确认的意见，附剪辑修订、框选候选片段、授权交集、保留项和退回说明。",
            P_ONLY, "read", h_fb_resume),
-        Op("feedback.complete", "按 claimId 将本轮改好的意见一起交给用户对比。需要最新导出版本和逐条说明，冲突时整批保持原状。",
+        Op("feedback.complete", "按 claimId 将本轮改好的意见一起交给用户对比。需要最新导出版本和逐条说明，change 写新版里改动的起止秒，用户确认时会先停在那里。冲突时整批保持原状。",
            _obj({"projectId": S_PID, "claimId": {"type": "string", "pattern": "^[a-f0-9]{32}$"}, "version": S_VER,
-                 "fixes": {"type": "array", "minItems": 1, "items": _obj({"feedbackId": S_STR, "note": S_STR}, ("feedbackId", "note"))}},
+                 "fixes": {"type": "array", "minItems": 1, "items": _obj({"feedbackId": S_STR, "note": S_STR, "change": S_CHANGE}, ("feedbackId", "note"))}},
                 ("projectId", "claimId", "version", "fixes")), "project", h_fb_complete),
         Op("feedback.claim", "等待并接手本项目最新成片的已提交意见，附框选定位与剪辑范围。旧版和来源不明意见留给制作人核对。",
            _obj({"projectId": S_PID, "waitSec": {"type": "integer", "minimum": 0, "maximum": 30},
@@ -1002,9 +1040,9 @@ def _build() -> dict[str, Op]:
                  "sceneId": S_STR, "shotId": S_STR, "category": S_STR, "attribution": S_STR,
                  "severity": {"enum": ["must", "suggest"]}, "exportVersion": S_VER}, ("projectId", "comment")),
            "project", h_fb_add, rest=(("POST", PP + "/feedback"),)),
-        Op("feedback.mark", "Agent 更新批注进度：in_progress（开始改）→ fixed（已在某版本修复，待用户确认）",
+        Op("feedback.mark", "Agent 更新批注进度：in_progress（开始改，note 写准备怎么改、哪里不动；已接手的可再补一句）→ fixed（已在某版本修复，待用户确认，change 写改动起止秒）",
            _obj({"projectId": S_PID, "feedbackId": S_STR, "claimId": S_STR, "status": {"enum": ["in_progress", "fixed", "open", "reopened"]},
-                 "version": S_VER, "note": S_STR}, ("projectId", "feedbackId", "status")),
+                 "version": S_VER, "note": S_STR, "change": S_CHANGE}, ("projectId", "feedbackId", "status")),
            "project", h_fb_mark, rest=(("PATCH", PP + "/feedback/([^/]+)"),)),
         Op("review.record", "独立评审者提交对最新一版的结论。制作者不得自评，也不得代用户填写人工复核。videoSha256 由评审者对所看文件计算，不符即拒收；是否批准仍由用户决定",
            _obj({"projectId": S_PID, "version": S_VER, "videoSha256": S_STR, "reviewer": S_STR,

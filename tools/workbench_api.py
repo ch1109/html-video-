@@ -1148,12 +1148,13 @@ def build_agent_prompt(project_id: str, items: list[dict[str, Any]], ids: list[s
     lines += [
         "",
         "## 做法（工具用 MCP 服务 avs 或 tools/ops.py，二者等价）",
-        f"1. 开工前把上面每条批注标为修订中：feedback.mark status=in_progress（命令行：{mark}）。",
+        f"1. 开工前把上面每条批注标为修订中：feedback.mark status=in_progress，note 写准备怎么改、哪里不动（命令行：{mark}）。",
         "2. 修改工程 → project.check 通过 → project.render 导出新版本；读 render 写出的 checks/output.json，"
         "与批注相关的 needs-review / fail 要继续修，无关的也要如实告诉用户。",
         f"3. 抽帧自查：project.frames，times={times}，compare=<旧版本>，around=6，tag=FIX-<新版本>，逐张看图，"
         "确认问题解决且没有引入新问题。",
-        "4. 修好的批注：feedback.mark status=fixed，version=<新版本>，note=一句话说明做了什么；"
+        "4. 修好的批注：feedback.mark status=fixed，version=<新版本>，note=一句话说明做了什么，"
+        "change={startSec, endSec, viewSec, kept} 写新版里改动的起止秒、最能看清的一刻和没动的地方；"
         "修不好的：status=open，note 写明原因。不要带着自己已发现的缺陷标 fixed。",
         "5. 不要把批注标为 verified，也不要批准项目：用户会在工作台审片页逐条对照确认。",
     ]

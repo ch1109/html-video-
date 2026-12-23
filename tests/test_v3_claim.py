@@ -70,3 +70,62 @@ def test_reopened_uses_returned_version_for_inbox_and_claim(tmp_path):
                      history=[{'to': 'fixed', 'version': 'v002'}, {'to': 'reopened', 'note': '多停一秒'}])])
     assert revision_inbox.read(tmp_path, 'A')['projects'][0]['checkVersion'] == []
     assert revision_inbox.claim(tmp_path, 'A')['claimed'][0]['id'] == 'x'
+
+
+def _cut(tmp_path):
+    """两版 4 秒成片，v002 已导出，意见 m1、m2 已由同一次接手处理。"""
+    import subprocess
+    from tools._fingerprint import file_sha256
+    p = tmp_path / 'projects' / 'A'
+    (p / 'review').mkdir(parents=True)
+    exports = []
+    for v, color in (('v001', 'black'), ('v002', 'white')):
+        path = p / f'{v}.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', f'color={color}:s=160x90:r=30:d=4', str(path)], check=True)
+        exports.append(dict(version=v, path=path.name, sha256=file_sha256(path)))
+    (p / 'project.json').write_text(json.dumps(dict(exports=exports[:1])))
+    fb.save(p, [dict(id=i, status='open', exportVersion='v001', timeSec=3.05) for i in ('m1', 'm2')])
+    ctx = reg.Ctx(caller='test', root=tmp_path)
+    call = lambda op, **a: reg.call('feedback.' + op, dict(projectId='A', **a), ctx)['result']
+    claim = call('claim')['claimed'][0]['revisionId']
+    (p / 'project.json').write_text(json.dumps(dict(exports=exports)))
+    return p, call, claim
+
+
+def test_complete_records_change_and_rejects_whole_batch(tmp_path):
+    import pytest
+    p, call, claim = _cut(tmp_path)
+    good = dict(startSec=0, endSec=3, viewSec=1.5, kept='背景')
+    fix = lambda c: [dict(feedbackId='m1', note='标题放大'), dict(feedbackId='m2', note='提亮', **({'change': c} if c else {}))]
+    for bad in (dict(startSec=-1, endSec=2), dict(startSec=3, endSec=1), dict(startSec=0, endSec=9), dict(startSec=1, endSec=2, viewSec=3),
+                dict(startSec='0', endSec=2), dict(startSec=0, endSec=float('nan')), dict(startSec=0)):
+        with pytest.raises(reg.OpError):
+            call('complete', claimId=claim, version='v002', fixes=fix(bad))
+        assert {i['status'] for i in fb.load(p)} == {'in_progress'}
+    done = call('complete', claimId=claim, version='v002', fixes=fix(good))
+    assert sorted(done['fixed']) == ['m1', 'm2'] and not done['alreadyFixed']
+    m1, m2 = fb.load(p)
+    assert 'change' not in m1 and m2['change'] == {**good, 'version': 'v002'} and m2['history'][-1]['change'] == good
+    assert sorted(call('complete', claimId=claim, version='v002', fixes=fix(good))['alreadyFixed']) == ['m1', 'm2']
+
+
+def test_plan_note_after_claim_and_change_cleared_on_next_round(tmp_path):
+    import pytest
+    p, call, claim = _cut(tmp_path)
+    with pytest.raises(reg.OpError, match='claimId'):
+        call('mark', feedbackId='m1', status='in_progress', note='放大标题')
+    call('mark', feedbackId='m1', status='in_progress', claimId=claim, note='放大标题，背景不动')
+    item = fb.load(p)[0]
+    assert item['history'][-1]['kind'] == 'plan' and item['status'] == 'in_progress'
+    assert fb.status_before_in_progress(item) == 'open'   # 仍能正确收回
+    with pytest.raises(reg.OpError, match='只在标记 fixed'):
+        call('mark', feedbackId='m1', status='open', claimId=claim, change=dict(startSec=0, endSec=1))
+    with pytest.raises(reg.OpError, match='超出片长'):
+        call('mark', feedbackId='m1', status='fixed', claimId=claim, version='v002', change=dict(startSec=0, endSec=9))
+    call('mark', feedbackId='m1', status='fixed', claimId=claim, version='v002', change=dict(startSec=0, endSec=3))
+    rows = fb.load(p)
+    assert rows[0]['change']['version'] == 'v002'
+    fb.transition(rows[0], 'reopened', by='user', note='再大一点')
+    fb.transition(rows[0], 'in_progress', by='agent')
+    fb.transition(rows[0], 'fixed', by='agent', version='v003', note='又放大')
+    assert 'change' not in rows[0]

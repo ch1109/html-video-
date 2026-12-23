@@ -1044,7 +1044,7 @@
     },
     {
       "id": "feedback.complete",
-      "summary": "按 claimId 将本轮改好的意见一起交给用户对比。需要最新导出版本和逐条说明，冲突时整批保持原状。",
+      "summary": "按 claimId 将本轮改好的意见一起交给用户对比。需要最新导出版本和逐条说明，change 写新版里改动的起止秒，用户确认时会先停在那里。冲突时整批保持原状。",
       "level": "project",
       "long": false,
       "params": {
@@ -1075,6 +1075,33 @@
                 },
                 "note": {
                   "type": "string"
+                },
+                "change": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "startSec",
+                    "endSec"
+                  ],
+                  "description": "新版里这处改动的起止秒。viewSec 是最能看清改动的一刻，kept 用一句话写哪里没动",
+                  "properties": {
+                    "startSec": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "endSec": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "viewSec": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "kept": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  }
                 }
               },
               "required": [
@@ -1176,7 +1203,7 @@
     },
     {
       "id": "feedback.mark",
-      "summary": "Agent 更新批注进度：in_progress（开始改）→ fixed（已在某版本修复，待用户确认）",
+      "summary": "Agent 更新批注进度：in_progress（开始改，note 写准备怎么改、哪里不动；已接手的可再补一句）→ fixed（已在某版本修复，待用户确认，change 写改动起止秒）",
       "level": "project",
       "long": false,
       "params": {
@@ -1208,6 +1235,33 @@
           },
           "note": {
             "type": "string"
+          },
+          "change": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "startSec",
+              "endSec"
+            ],
+            "description": "新版里这处改动的起止秒。viewSec 是最能看清改动的一刻，kept 用一句话写哪里没动",
+            "properties": {
+              "startSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "endSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "viewSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kept": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
           }
         },
         "required": [

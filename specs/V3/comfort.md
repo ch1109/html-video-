@@ -33,7 +33,7 @@
 
 ~~~sh
 .venv/bin/python tools/ops.py call feedback.claim --json '{"projectId":"BAY","ids":["FB-001","FB-002"]}'
-.venv/bin/python tools/ops.py call feedback.complete --json '{"projectId":"BAY","claimId":"替换为接手时返回的标识","version":"v002","fixes":[{"feedbackId":"FB-001","note":"减少开头水面亮斑。"},{"feedbackId":"FB-002","note":"保留后半段船的运动。"}]}'
+.venv/bin/python tools/ops.py call feedback.complete --json '{"projectId":"BAY","claimId":"替换为接手时返回的标识","version":"v002","fixes":[{"feedbackId":"FB-001","note":"减少开头水面亮斑。","change":{"startSec":0,"endSec":4,"viewSec":1.5,"kept":"船速和构图"}},{"feedbackId":"FB-002","note":"保留后半段船的运动。"}]}'
 ~~~
 
 收到冲突提示时重新读取现场。成片须有新的版本和对应文件，摘要与项目导出记录一致。有人收回意见、更新了成片或改了说明时，整批本次写入会停止。保留区域在锁外抽样，抽样后会再校验一次意见和成片。单条旧流程依然能用 feedback.mark。返修结果还需同步关联任务的交付版本。
