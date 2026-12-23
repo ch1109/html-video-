@@ -36,11 +36,11 @@ S29 进度的唯一来源。方案见 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)
 | T2-4 | 显示 Agent 的修改理解 | G3 | R-AI5 | AC-2.4 | T2-1 | S | 已完成 | 99299f6 c955370，`evidence/stage2/plan-1440.jpg` |
 | T2-5 | 人工剪辑整链回归 | G3 | R-Q6 R-P0-07 | AC-2.5 | — | S | 已完成 | c955370，`tests/editor_handoff.mjs`（剪辑台端到端测试通过）与 `tests/test_qc_explain.py` |
 | T2-6 | 真实模型写入验证 | G3 | R-P0-09 | AC-2.6 | — | S | 已完成 | `evidence/stage2/agent-write-log.json`，在副本上由 Agent 经公开接口写入 |
-| T3-1 | 统一状态计算 | G1 | R-P0-02 R-Q2 | AC-3.1 | T2-3 | M | 待开始 | |
-| T3-2 | 最近活动 | G1 | R-P0-03 N-07 | AC-3.2 | T3-1 | S | 待开始 | |
-| T3-3 | 各页改读统一状态 | G1 | R-P0-02 R-A02 | AC-3.3 | T3-1 | M | 待开始 | |
-| T3-4 | 中断提示与续接话 | G1 | R-Q1 R-P0-03 R-D02 | AC-3.4 | T3-2 T3-3 | S | 待开始 | |
-| T3-5 | 附件中断测试 | G1 | R-P0-10 R-A01 | AC-3.5 | — | S | 待开始 | 复现问题才修 |
+| T3-1 | 统一状态计算 | G1 | R-P0-02 R-Q2 | AC-3.1 | T2-3 | M | 已完成 | 3e5c1e1，`tests/test_work_state.py`：14 行状态、优先顺序、特殊组合 |
+| T3-2 | 最近活动 | G1 | R-P0-03 N-07 | AC-3.2 | T3-1 | S | 已完成 | 3e5c1e1，同上：只读不算，日志损坏或缺失时正常 |
+| T3-3 | 各页改读统一状态 | G1 | R-P0-02 R-A02 | AC-3.3 | T3-1 | M | 已完成 | 3e5c1e1，`tests/e2e_work_state.mjs`：8 种状态下四处一致；新旧对照见 `evidence/stage3/README.md` |
+| T3-4 | 中断提示与续接话 | G1 | R-Q1 R-P0-03 R-D02 | AC-3.4 | T3-2 T3-3 | S | 已完成 | 3e5c1e1，`tests/test_work_state.py`：45 分钟才提示，轮到用户不提示 |
+| T3-5 | 附件中断测试 | G1 | R-P0-10 R-A01 | AC-3.5 | — | S | 已完成 | 4cf5386，`tests/e2e_work_state.mjs`：6 种中断；先复现 4 种重复，修后全过 |
 | T4-1 | 作品外壳 | G4 | R-P1-03 R-Q4 R-V02 R-C01 | AC-4.1 | T3-3 | L | 待开始 | |
 | T4-2 | 导航收到 5 项 | G4 | R-P1-01 R-A05 R-D01 R-D02 | AC-4.2 | T4-1 | M | 待开始 | |
 | T4-3 | 剪辑台往返定位 | G4 | R-P1-08 R-C03 | AC-4.3 | T4-1 | M | 待开始 | |

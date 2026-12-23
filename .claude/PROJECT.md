@@ -83,8 +83,9 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
-### S29 以作品为中心的工作台改版（2026-12-23，阶段 0、1、2 完成）
+### S29 以作品为中心的工作台改版（2026-12-23，阶段 0–3 完成）
 - 入口 `specs/S29-work-centric/README.md`，进度只记在同目录 `TASKS.md`。
+- 作品状态只在 `tools/work_state.py` 算一次，接口里是 `workState`；页面用 `ui.js` 的 `workChip` / `workButton` / `bindWork`，不要再在前端推导。改了 Python 要重启工作台，否则新页面拿不到字段。
 - 声音检查分档在 `tools/output_events.py`：相邻 50 毫秒差 12 dB 只作候选，前后正常音量真的变了才请人听。调参前先看同目录 `evidence/audio-calibration.md`，改后必须重跑注入测试。
 
 ### V3 剪辑台（2026-12-23，单一来源：`specs/V3/loop.md`，协议：`specs/edit.md`）
