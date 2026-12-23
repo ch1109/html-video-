@@ -1,0 +1,105 @@
+{
+  "tool": "check_output",
+  "status": "pass",
+  "runId": "RUN-20261223-011407-7c71",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1920x1080@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 540
+      },
+      "detail": "期望 540 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "not-applicable",
+      "value": false,
+      "detail": "无声项目"
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "clipping",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "silence",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "edge-silence",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "audio-events",
+      "state": "not-applicable",
+      "value": null,
+      "detail": null
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.7627,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "frame-events",
+      "state": "pass",
+      "value": [],
+      "detail": "逐帧检查黑屏、持续静止及时间戳缺口或重复"
+    },
+    {
+      "name": "static-run",
+      "state": "pass",
+      "value": {
+        "startFrame": 2,
+        "endFrame": 4,
+        "sec": 0.1
+      },
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "pass",
+      "value": [],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+    }
+  ],
+  "metrics": {
+    "sha256": "5100bf990d134ddf2bd60169b55a40cd64df263fa2ad63673925f63d03962793",
+    "frames": 540,
+    "durationMs": 9489
+  },
+  "nextAction": "全部 pass 后进入人工/Reviewer 审阅"
+}

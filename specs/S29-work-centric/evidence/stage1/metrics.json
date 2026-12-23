@@ -1,0 +1,132 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "project": "P-TASK-20261212-01",
+  "pages": {
+    "home-1440": {
+      "firstScreenControls": 35,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "tasks-1440": {
+      "firstScreenControls": 14,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "videos-1440": {
+      "firstScreenControls": 64,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "watch-1440": {
+      "firstScreenControls": 21,
+      "stageWidth": 700,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "storyboard-1440": {
+      "firstScreenControls": 29,
+      "stageWidth": null,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "review-1440": {
+      "firstScreenControls": 29,
+      "stageWidth": null,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "home-1100": {
+      "firstScreenControls": 21,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "tasks-1100": {
+      "firstScreenControls": 14,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "videos-1100": {
+      "firstScreenControls": 41,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "watch-1100": {
+      "firstScreenControls": 20,
+      "stageWidth": 420,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "storyboard-1100": {
+      "firstScreenControls": 21,
+      "stageWidth": null,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "review-1100": {
+      "firstScreenControls": 28,
+      "stageWidth": null,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "home-700": {
+      "firstScreenControls": 21,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "tasks-700": {
+      "firstScreenControls": 8,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "videos-700": {
+      "firstScreenControls": 41,
+      "stageWidth": null,
+      "stageStrips": 0,
+      "overflowX": false
+    },
+    "watch-700": {
+      "firstScreenControls": 12,
+      "stageWidth": 656,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "storyboard-700": {
+      "firstScreenControls": 21,
+      "stageWidth": null,
+      "stageStrips": 1,
+      "overflowX": false
+    },
+    "review-700": {
+      "firstScreenControls": 28,
+      "stageWidth": null,
+      "stageStrips": 1,
+      "overflowX": false
+    }
+  },
+  "api": {
+    "/api/projects": 57,
+    "/api/tasks": 240
+  },
+  "audioEvents": {
+    "P-TASK-20261208-01": 56,
+    "P-TASK-20261212-01": 99,
+    "P-TASK-20261216-01": null,
+    "P-TASK-20261216-02": 48,
+    "P-TASK-20261216-03": 7,
+    "P-TASK-20261216-04": 137,
+    "P-TASK-20261216-05": 66,
+    "P-TASK-20261216-06": 9
+  },
+  "errors": [],
+  "taskStatus": {
+    "delivered": 8
+  }
+}

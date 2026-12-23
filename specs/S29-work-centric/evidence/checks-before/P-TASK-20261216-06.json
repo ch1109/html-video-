@@ -1,0 +1,158 @@
+{
+  "tool": "check_output",
+  "status": "needs-review",
+  "runId": "RUN-20261223-011632-a6a6",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1920x1080@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 960
+      },
+      "detail": "期望 960 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "I": -16.1,
+        "LRA": 0.7,
+        "TP": -2.9
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -2.9,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "audio-events",
+      "state": "needs-review",
+      "value": [
+        {
+          "kind": "level",
+          "frame": 96,
+          "end": 97
+        },
+        {
+          "kind": "level",
+          "frame": 192,
+          "end": 193
+        },
+        {
+          "kind": "level",
+          "frame": 288,
+          "end": 289
+        },
+        {
+          "kind": "level",
+          "frame": 384,
+          "end": 385
+        },
+        {
+          "kind": "level",
+          "frame": 480,
+          "end": 481
+        },
+        {
+          "kind": "level",
+          "frame": 576,
+          "end": 577
+        },
+        {
+          "kind": "level",
+          "frame": 672,
+          "end": 673
+        },
+        {
+          "kind": "level",
+          "frame": 768,
+          "end": 769
+        },
+        {
+          "kind": "level",
+          "frame": 864,
+          "end": 865
+        }
+      ],
+      "detail": "真峰值、相邻 50 毫秒音量突变及剪辑切点附近的波形跳变"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [],
+      "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.0,
+        "tailSec": 0.059
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.015,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "frame-events",
+      "state": "pass",
+      "value": [],
+      "detail": "逐帧检查黑屏、持续静止及时间戳缺口或重复"
+    },
+    {
+      "name": "static-run",
+      "state": "pass",
+      "value": {
+        "startFrame": 0,
+        "endFrame": 0,
+        "sec": 0.033
+      },
+      "detail": "最长画面静止段（排除颗粒）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "not-tested",
+      "value": null,
+      "detail": "tokens 未声明 background 底色，无法判定空帧"
+    }
+  ],
+  "metrics": {
+    "sha256": "93ca3ff9d545cf75304431072d47091eb99a0219e5c26ab6b6086796ac962997",
+    "frames": 960,
+    "durationMs": 7081
+  },
+  "nextAction": "按失败项修复后重检"
+}

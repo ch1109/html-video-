@@ -1,0 +1,804 @@
+{
+  "tool": "check_output",
+  "status": "needs-review",
+  "runId": "RUN-20261223-012040-6683",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1920x1080@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 2052
+      },
+      "detail": "期望 2052 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "I": -16.1,
+        "LRA": 2.1,
+        "TP": -1.8
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -1.8,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "audio-events",
+      "state": "needs-review",
+      "value": [
+        {
+          "kind": "level",
+          "frame": 6,
+          "end": 7
+        },
+        {
+          "kind": "level",
+          "frame": 27,
+          "end": 28
+        },
+        {
+          "kind": "level",
+          "frame": 40,
+          "end": 41
+        },
+        {
+          "kind": "level",
+          "frame": 42,
+          "end": 43
+        },
+        {
+          "kind": "level",
+          "frame": 48,
+          "end": 49
+        },
+        {
+          "kind": "level",
+          "frame": 52,
+          "end": 53
+        },
+        {
+          "kind": "level",
+          "frame": 60,
+          "end": 61
+        },
+        {
+          "kind": "level",
+          "frame": 69,
+          "end": 70
+        },
+        {
+          "kind": "level",
+          "frame": 111,
+          "end": 113
+        },
+        {
+          "kind": "level",
+          "frame": 129,
+          "end": 130
+        },
+        {
+          "kind": "level",
+          "frame": 135,
+          "end": 136
+        },
+        {
+          "kind": "level",
+          "frame": 178,
+          "end": 179
+        },
+        {
+          "kind": "level",
+          "frame": 198,
+          "end": 199
+        },
+        {
+          "kind": "level",
+          "frame": 207,
+          "end": 208
+        },
+        {
+          "kind": "level",
+          "frame": 260,
+          "end": 261
+        },
+        {
+          "kind": "level",
+          "frame": 266,
+          "end": 267
+        },
+        {
+          "kind": "level",
+          "frame": 284,
+          "end": 285
+        },
+        {
+          "kind": "level",
+          "frame": 288,
+          "end": 289
+        },
+        {
+          "kind": "level",
+          "frame": 294,
+          "end": 295
+        },
+        {
+          "kind": "level",
+          "frame": 324,
+          "end": 325
+        },
+        {
+          "kind": "level",
+          "frame": 333,
+          "end": 334
+        },
+        {
+          "kind": "level",
+          "frame": 338,
+          "end": 339
+        },
+        {
+          "kind": "level",
+          "frame": 340,
+          "end": 341
+        },
+        {
+          "kind": "level",
+          "frame": 360,
+          "end": 361
+        },
+        {
+          "kind": "level",
+          "frame": 381,
+          "end": 382
+        },
+        {
+          "kind": "level",
+          "frame": 386,
+          "end": 387
+        },
+        {
+          "kind": "level",
+          "frame": 399,
+          "end": 400
+        },
+        {
+          "kind": "level",
+          "frame": 406,
+          "end": 407
+        },
+        {
+          "kind": "level",
+          "frame": 420,
+          "end": 421
+        },
+        {
+          "kind": "level",
+          "frame": 428,
+          "end": 429
+        },
+        {
+          "kind": "level",
+          "frame": 448,
+          "end": 449
+        },
+        {
+          "kind": "level",
+          "frame": 454,
+          "end": 455
+        },
+        {
+          "kind": "level",
+          "frame": 472,
+          "end": 473
+        },
+        {
+          "kind": "level",
+          "frame": 482,
+          "end": 483
+        },
+        {
+          "kind": "level",
+          "frame": 486,
+          "end": 487
+        },
+        {
+          "kind": "level",
+          "frame": 499,
+          "end": 500
+        },
+        {
+          "kind": "level",
+          "frame": 501,
+          "end": 502
+        },
+        {
+          "kind": "level",
+          "frame": 508,
+          "end": 509
+        },
+        {
+          "kind": "level",
+          "frame": 525,
+          "end": 526
+        },
+        {
+          "kind": "level",
+          "frame": 534,
+          "end": 535
+        },
+        {
+          "kind": "level",
+          "frame": 554,
+          "end": 555
+        },
+        {
+          "kind": "level",
+          "frame": 560,
+          "end": 561
+        },
+        {
+          "kind": "level",
+          "frame": 584,
+          "end": 585
+        },
+        {
+          "kind": "level",
+          "frame": 592,
+          "end": 593
+        },
+        {
+          "kind": "level",
+          "frame": 597,
+          "end": 599
+        },
+        {
+          "kind": "level",
+          "frame": 645,
+          "end": 647
+        },
+        {
+          "kind": "level",
+          "frame": 648,
+          "end": 649
+        },
+        {
+          "kind": "level",
+          "frame": 654,
+          "end": 655
+        },
+        {
+          "kind": "level",
+          "frame": 687,
+          "end": 688
+        },
+        {
+          "kind": "level",
+          "frame": 708,
+          "end": 709
+        },
+        {
+          "kind": "level",
+          "frame": 720,
+          "end": 721
+        },
+        {
+          "kind": "level",
+          "frame": 724,
+          "end": 725
+        },
+        {
+          "kind": "level",
+          "frame": 728,
+          "end": 729
+        },
+        {
+          "kind": "level",
+          "frame": 742,
+          "end": 743
+        },
+        {
+          "kind": "level",
+          "frame": 746,
+          "end": 747
+        },
+        {
+          "kind": "level",
+          "frame": 764,
+          "end": 765
+        },
+        {
+          "kind": "level",
+          "frame": 770,
+          "end": 772
+        },
+        {
+          "kind": "level",
+          "frame": 790,
+          "end": 791
+        },
+        {
+          "kind": "level",
+          "frame": 798,
+          "end": 799
+        },
+        {
+          "kind": "level",
+          "frame": 802,
+          "end": 803
+        },
+        {
+          "kind": "level",
+          "frame": 813,
+          "end": 814
+        },
+        {
+          "kind": "level",
+          "frame": 840,
+          "end": 841
+        },
+        {
+          "kind": "level",
+          "frame": 861,
+          "end": 862
+        },
+        {
+          "kind": "level",
+          "frame": 892,
+          "end": 893
+        },
+        {
+          "kind": "level",
+          "frame": 930,
+          "end": 931
+        },
+        {
+          "kind": "level",
+          "frame": 954,
+          "end": 955
+        },
+        {
+          "kind": "level",
+          "frame": 989,
+          "end": 990
+        },
+        {
+          "kind": "level",
+          "frame": 1008,
+          "end": 1009
+        },
+        {
+          "kind": "level",
+          "frame": 1010,
+          "end": 1011
+        },
+        {
+          "kind": "level",
+          "frame": 1035,
+          "end": 1036
+        },
+        {
+          "kind": "level",
+          "frame": 1041,
+          "end": 1042
+        },
+        {
+          "kind": "level",
+          "frame": 1072,
+          "end": 1073
+        },
+        {
+          "kind": "level",
+          "frame": 1080,
+          "end": 1081
+        },
+        {
+          "kind": "level",
+          "frame": 1082,
+          "end": 1083
+        },
+        {
+          "kind": "level",
+          "frame": 1089,
+          "end": 1090
+        },
+        {
+          "kind": "level",
+          "frame": 1100,
+          "end": 1102
+        },
+        {
+          "kind": "level",
+          "frame": 1128,
+          "end": 1129
+        },
+        {
+          "kind": "level",
+          "frame": 1137,
+          "end": 1138
+        },
+        {
+          "kind": "level",
+          "frame": 1180,
+          "end": 1181
+        },
+        {
+          "kind": "level",
+          "frame": 1197,
+          "end": 1198
+        },
+        {
+          "kind": "level",
+          "frame": 1218,
+          "end": 1219
+        },
+        {
+          "kind": "level",
+          "frame": 1239,
+          "end": 1241
+        },
+        {
+          "kind": "level",
+          "frame": 1252,
+          "end": 1253
+        },
+        {
+          "kind": "level",
+          "frame": 1272,
+          "end": 1273
+        },
+        {
+          "kind": "level",
+          "frame": 1310,
+          "end": 1311
+        },
+        {
+          "kind": "level",
+          "frame": 1317,
+          "end": 1318
+        },
+        {
+          "kind": "level",
+          "frame": 1340,
+          "end": 1341
+        },
+        {
+          "kind": "level",
+          "frame": 1360,
+          "end": 1361
+        },
+        {
+          "kind": "level",
+          "frame": 1364,
+          "end": 1365
+        },
+        {
+          "kind": "level",
+          "frame": 1377,
+          "end": 1378
+        },
+        {
+          "kind": "level",
+          "frame": 1396,
+          "end": 1397
+        },
+        {
+          "kind": "level",
+          "frame": 1413,
+          "end": 1415
+        },
+        {
+          "kind": "level",
+          "frame": 1425,
+          "end": 1427
+        },
+        {
+          "kind": "level",
+          "frame": 1432,
+          "end": 1433
+        },
+        {
+          "kind": "level",
+          "frame": 1440,
+          "end": 1441
+        },
+        {
+          "kind": "level",
+          "frame": 1458,
+          "end": 1459
+        },
+        {
+          "kind": "level",
+          "frame": 1460,
+          "end": 1461
+        },
+        {
+          "kind": "level",
+          "frame": 1470,
+          "end": 1471
+        },
+        {
+          "kind": "level",
+          "frame": 1472,
+          "end": 1473
+        },
+        {
+          "kind": "level",
+          "frame": 1488,
+          "end": 1489
+        },
+        {
+          "kind": "level",
+          "frame": 1491,
+          "end": 1492
+        },
+        {
+          "kind": "level",
+          "frame": 1504,
+          "end": 1505
+        },
+        {
+          "kind": "level",
+          "frame": 1526,
+          "end": 1527
+        },
+        {
+          "kind": "level",
+          "frame": 1530,
+          "end": 1531
+        },
+        {
+          "kind": "level",
+          "frame": 1532,
+          "end": 1533
+        },
+        {
+          "kind": "level",
+          "frame": 1546,
+          "end": 1547
+        },
+        {
+          "kind": "level",
+          "frame": 1548,
+          "end": 1549
+        },
+        {
+          "kind": "level",
+          "frame": 1554,
+          "end": 1555
+        },
+        {
+          "kind": "level",
+          "frame": 1562,
+          "end": 1563
+        },
+        {
+          "kind": "level",
+          "frame": 1575,
+          "end": 1576
+        },
+        {
+          "kind": "level",
+          "frame": 1586,
+          "end": 1587
+        },
+        {
+          "kind": "level",
+          "frame": 1608,
+          "end": 1609
+        },
+        {
+          "kind": "level",
+          "frame": 1610,
+          "end": 1611
+        },
+        {
+          "kind": "level",
+          "frame": 1626,
+          "end": 1627
+        },
+        {
+          "kind": "level",
+          "frame": 1654,
+          "end": 1655
+        },
+        {
+          "kind": "level",
+          "frame": 1666,
+          "end": 1667
+        },
+        {
+          "kind": "level",
+          "frame": 1682,
+          "end": 1683
+        },
+        {
+          "kind": "level",
+          "frame": 1702,
+          "end": 1703
+        },
+        {
+          "kind": "level",
+          "frame": 1719,
+          "end": 1720
+        },
+        {
+          "kind": "level",
+          "frame": 1743,
+          "end": 1744
+        },
+        {
+          "kind": "level",
+          "frame": 1749,
+          "end": 1750
+        },
+        {
+          "kind": "level",
+          "frame": 1786,
+          "end": 1787
+        },
+        {
+          "kind": "level",
+          "frame": 1792,
+          "end": 1793
+        },
+        {
+          "kind": "level",
+          "frame": 1815,
+          "end": 1816
+        },
+        {
+          "kind": "level",
+          "frame": 1836,
+          "end": 1837
+        },
+        {
+          "kind": "level",
+          "frame": 1838,
+          "end": 1839
+        },
+        {
+          "kind": "level",
+          "frame": 1842,
+          "end": 1843
+        },
+        {
+          "kind": "level",
+          "frame": 1863,
+          "end": 1864
+        },
+        {
+          "kind": "level",
+          "frame": 1872,
+          "end": 1873
+        },
+        {
+          "kind": "level",
+          "frame": 1911,
+          "end": 1913
+        },
+        {
+          "kind": "level",
+          "frame": 1918,
+          "end": 1919
+        },
+        {
+          "kind": "level",
+          "frame": 1926,
+          "end": 1927
+        },
+        {
+          "kind": "level",
+          "frame": 1934,
+          "end": 1935
+        },
+        {
+          "kind": "level",
+          "frame": 1966,
+          "end": 1967
+        },
+        {
+          "kind": "level",
+          "frame": 1972,
+          "end": 1973
+        },
+        {
+          "kind": "level",
+          "frame": 2007,
+          "end": 2008
+        },
+        {
+          "kind": "level",
+          "frame": 2037,
+          "end": 2039
+        }
+      ],
+      "detail": "真峰值、相邻 50 毫秒音量突变及剪辑切点附近的波形跳变"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [],
+      "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.0,
+        "tailSec": 0.276
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.9928,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "frame-events",
+      "state": "needs-review",
+      "value": [
+        {
+          "kind": "freeze",
+          "frame": 620,
+          "end": 702
+        }
+      ],
+      "detail": "逐帧检查黑屏、持续静止及时间戳缺口或重复"
+    },
+    {
+      "name": "static-run",
+      "state": "needs-review",
+      "value": {
+        "startFrame": 620,
+        "endFrame": 701,
+        "sec": 2.733
+      },
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "pass",
+      "value": [],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+    }
+  ],
+  "metrics": {
+    "sha256": "8d75977f2132efffd91d0495cb89df259c9c4ae5e3199c5091d4d987db749e94",
+    "frames": 2052,
+    "durationMs": 19503
+  },
+  "nextAction": "按失败项修复后重检"
+}

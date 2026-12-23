@@ -83,8 +83,9 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
-### S29 以作品为中心的工作台改版（2026-12-23，规划完成，未开发）
-- 入口 `specs/S29-work-centric/README.md`，进度只记在同目录 `TASKS.md`。先做阶段 0 和 1。
+### S29 以作品为中心的工作台改版（2026-12-23，阶段 0、1 完成）
+- 入口 `specs/S29-work-centric/README.md`，进度只记在同目录 `TASKS.md`。
+- 声音检查分档在 `tools/output_events.py`：相邻 50 毫秒差 12 dB 只作候选，前后正常音量真的变了才请人听。调参前先看同目录 `evidence/audio-calibration.md`，改后必须重跑注入测试。
 
 ### V3 剪辑台（2026-12-23，单一来源：`specs/V3/loop.md`，协议：`specs/edit.md`）
 - 人工剪辑写在 `edit/timeline.json`，引擎出片不读它。引擎版会记 `omitsEdit`，看片页标「不含人工剪辑」，批准前须确认。

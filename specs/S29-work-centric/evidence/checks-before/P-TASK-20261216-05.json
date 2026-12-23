@@ -1,0 +1,443 @@
+{
+  "tool": "check_output",
+  "status": "needs-review",
+  "runId": "RUN-20261223-011618-faab",
+  "artifacts": [],
+  "issues": [],
+  "checks": [
+    {
+      "name": "spec",
+      "state": "pass",
+      "value": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "codec": "h264",
+        "pixFmt": "yuv420p"
+      },
+      "detail": "期望 1080x1920@30"
+    },
+    {
+      "name": "duration",
+      "state": "pass",
+      "value": {
+        "frames": 1025
+      },
+      "detail": "期望 1025 帧（容差 1 帧）"
+    },
+    {
+      "name": "audio-present",
+      "state": "pass",
+      "value": true,
+      "detail": null
+    },
+    {
+      "name": "decode",
+      "state": "pass",
+      "value": null,
+      "detail": "完整解码 0 错误"
+    },
+    {
+      "name": "loudness",
+      "state": "pass",
+      "value": {
+        "I": -16.0,
+        "LRA": 2.3,
+        "TP": -1.8
+      },
+      "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
+    },
+    {
+      "name": "clipping",
+      "state": "pass",
+      "value": -1.8,
+      "detail": "真峰值 ≥ 0 dBFS 判削波"
+    },
+    {
+      "name": "audio-events",
+      "state": "needs-review",
+      "value": [
+        {
+          "kind": "level",
+          "frame": 6,
+          "end": 7
+        },
+        {
+          "kind": "level",
+          "frame": 12,
+          "end": 13
+        },
+        {
+          "kind": "level",
+          "frame": 42,
+          "end": 43
+        },
+        {
+          "kind": "level",
+          "frame": 51,
+          "end": 52
+        },
+        {
+          "kind": "level",
+          "frame": 61,
+          "end": 62
+        },
+        {
+          "kind": "level",
+          "frame": 63,
+          "end": 64
+        },
+        {
+          "kind": "level",
+          "frame": 70,
+          "end": 71
+        },
+        {
+          "kind": "level",
+          "frame": 117,
+          "end": 118
+        },
+        {
+          "kind": "level",
+          "frame": 146,
+          "end": 147
+        },
+        {
+          "kind": "level",
+          "frame": 176,
+          "end": 177
+        },
+        {
+          "kind": "level",
+          "frame": 200,
+          "end": 201
+        },
+        {
+          "kind": "level",
+          "frame": 207,
+          "end": 208
+        },
+        {
+          "kind": "level",
+          "frame": 220,
+          "end": 221
+        },
+        {
+          "kind": "level",
+          "frame": 243,
+          "end": 244
+        },
+        {
+          "kind": "level",
+          "frame": 249,
+          "end": 250
+        },
+        {
+          "kind": "level",
+          "frame": 279,
+          "end": 280
+        },
+        {
+          "kind": "level",
+          "frame": 292,
+          "end": 293
+        },
+        {
+          "kind": "level",
+          "frame": 294,
+          "end": 295
+        },
+        {
+          "kind": "level",
+          "frame": 306,
+          "end": 307
+        },
+        {
+          "kind": "level",
+          "frame": 344,
+          "end": 345
+        },
+        {
+          "kind": "level",
+          "frame": 360,
+          "end": 361
+        },
+        {
+          "kind": "level",
+          "frame": 362,
+          "end": 363
+        },
+        {
+          "kind": "level",
+          "frame": 376,
+          "end": 377
+        },
+        {
+          "kind": "level",
+          "frame": 396,
+          "end": 397
+        },
+        {
+          "kind": "level",
+          "frame": 402,
+          "end": 403
+        },
+        {
+          "kind": "level",
+          "frame": 404,
+          "end": 405
+        },
+        {
+          "kind": "level",
+          "frame": 406,
+          "end": 407
+        },
+        {
+          "kind": "level",
+          "frame": 410,
+          "end": 411
+        },
+        {
+          "kind": "level",
+          "frame": 426,
+          "end": 427
+        },
+        {
+          "kind": "level",
+          "frame": 428,
+          "end": 429
+        },
+        {
+          "kind": "level",
+          "frame": 435,
+          "end": 436
+        },
+        {
+          "kind": "level",
+          "frame": 441,
+          "end": 442
+        },
+        {
+          "kind": "level",
+          "frame": 448,
+          "end": 449
+        },
+        {
+          "kind": "level",
+          "frame": 465,
+          "end": 467
+        },
+        {
+          "kind": "level",
+          "frame": 499,
+          "end": 500
+        },
+        {
+          "kind": "level",
+          "frame": 530,
+          "end": 531
+        },
+        {
+          "kind": "level",
+          "frame": 570,
+          "end": 571
+        },
+        {
+          "kind": "level",
+          "frame": 592,
+          "end": 593
+        },
+        {
+          "kind": "level",
+          "frame": 596,
+          "end": 597
+        },
+        {
+          "kind": "level",
+          "frame": 604,
+          "end": 605
+        },
+        {
+          "kind": "level",
+          "frame": 606,
+          "end": 607
+        },
+        {
+          "kind": "level",
+          "frame": 618,
+          "end": 619
+        },
+        {
+          "kind": "level",
+          "frame": 628,
+          "end": 629
+        },
+        {
+          "kind": "level",
+          "frame": 648,
+          "end": 649
+        },
+        {
+          "kind": "level",
+          "frame": 656,
+          "end": 657
+        },
+        {
+          "kind": "level",
+          "frame": 686,
+          "end": 687
+        },
+        {
+          "kind": "level",
+          "frame": 705,
+          "end": 706
+        },
+        {
+          "kind": "level",
+          "frame": 714,
+          "end": 715
+        },
+        {
+          "kind": "level",
+          "frame": 726,
+          "end": 727
+        },
+        {
+          "kind": "level",
+          "frame": 728,
+          "end": 729
+        },
+        {
+          "kind": "level",
+          "frame": 754,
+          "end": 755
+        },
+        {
+          "kind": "level",
+          "frame": 762,
+          "end": 763
+        },
+        {
+          "kind": "level",
+          "frame": 772,
+          "end": 773
+        },
+        {
+          "kind": "level",
+          "frame": 792,
+          "end": 793
+        },
+        {
+          "kind": "level",
+          "frame": 810,
+          "end": 811
+        },
+        {
+          "kind": "level",
+          "frame": 822,
+          "end": 823
+        },
+        {
+          "kind": "level",
+          "frame": 850,
+          "end": 851
+        },
+        {
+          "kind": "level",
+          "frame": 856,
+          "end": 857
+        },
+        {
+          "kind": "level",
+          "frame": 858,
+          "end": 859
+        },
+        {
+          "kind": "level",
+          "frame": 864,
+          "end": 865
+        },
+        {
+          "kind": "level",
+          "frame": 891,
+          "end": 893
+        },
+        {
+          "kind": "level",
+          "frame": 940,
+          "end": 941
+        },
+        {
+          "kind": "level",
+          "frame": 963,
+          "end": 964
+        },
+        {
+          "kind": "level",
+          "frame": 972,
+          "end": 973
+        },
+        {
+          "kind": "level",
+          "frame": 1002,
+          "end": 1003
+        },
+        {
+          "kind": "level",
+          "frame": 1004,
+          "end": 1005
+        }
+      ],
+      "detail": "真峰值、相邻 50 毫秒音量突变及剪辑切点附近的波形跳变"
+    },
+    {
+      "name": "silence",
+      "state": "pass",
+      "value": [],
+      "detail": "无中段长静音"
+    },
+    {
+      "name": "edge-silence",
+      "state": "pass",
+      "value": {
+        "headSec": 0.0,
+        "tailSec": 0.136
+      },
+      "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
+    },
+    {
+      "name": "first-frame",
+      "state": "pass",
+      "value": 0.9469,
+      "detail": "首帧亮像素占比；过低时平台封面/首帧预览接近黑屏"
+    },
+    {
+      "name": "frame-events",
+      "state": "pass",
+      "value": [],
+      "detail": "逐帧检查黑屏、持续静止及时间戳缺口或重复"
+    },
+    {
+      "name": "static-run",
+      "state": "pass",
+      "value": {
+        "startFrame": 57,
+        "endFrame": 86,
+        "sec": 1.0
+      },
+      "detail": "最长画面静止段（排除颗粒与字幕带）；> 2.5s 需确认是否有意落版"
+    },
+    {
+      "name": "blank-run",
+      "state": "pass",
+      "value": [],
+      "detail": "去掉字幕带后内容像素 < 2.5% 且连续 ≥ 3 帧（转场空帧，GEN-007 反例）"
+    }
+  ],
+  "metrics": {
+    "sha256": "ca984083c9c37e06011e16a8a27551ae65205d781bf8c74cc482a65f5b52792c",
+    "frames": 1025,
+    "durationMs": 17770
+  },
+  "nextAction": "按失败项修复后重检"
+}

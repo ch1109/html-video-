@@ -221,7 +221,7 @@ flowchart TD
 | 数据 | 变化 | 旧数据 |
 |---|---|---|
 | 意见 `review/feedback.json` | 新增可选 `change: {startSec, endSec, viewSec, kept}` | 没有就用意见时刻 |
-| 检查 `checks/output.json` | 声音事件新增可选 `db`、`tier` | 没有 `tier` 的按“请你判断”处理 |
+| 检查 `checks/output.json` | 声音事件新增可选 `db`、`tier`（已实现） | 没有 `tier` 的按“请你判断”处理 |
 | 任务 `tasks/*.json` | 新增可选 `plan: {understanding, approach, open, at}` | 没有就不显示 |
 | 操作日志 | 新增可选 `taskId` | 旧行忽略 |
 
