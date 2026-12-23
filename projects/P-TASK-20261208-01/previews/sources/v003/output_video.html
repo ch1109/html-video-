@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>跨境付汇证据链 · STYLE-002@1.0.0 暗房审片台</title>
+<!-- 风格令牌：STYLE-002@1.0.0（assemble 从 styles/STYLE-002/versions/1.0.0 编译，含本地字体） -->
+<link rel="stylesheet" href="composition/tokens.css" />
+<style>
+  /* tokens.css 的字体 url 相对 composition/，这里按项目根重新声明一次，保证导出器能加载 */
+  @font-face { font-family: 'Noto Sans SC'; src: url('composition/assets/fonts/NotoSansSC-Regular.otf'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Noto Sans SC'; src: url('composition/assets/fonts/NotoSansSC-Black.otf'); font-weight: 900; font-display: block; }
+
+  :root {
+    --serif: Georgia, 'Times New Roman', serif;
+    --mono: 'SF Mono', SFNSMono, Menlo, monospace;
+    --crimson-glow: rgba(223, 54, 40, 0.42);
+    --paper-tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--color-obsidian); }
+  body { font-family: var(--font-sans), 'PingFang SC', sans-serif; color: var(--color-ivory); }
+
+  #frame { position: absolute; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse 62% 44% at 50% 44%, #1c2330 0%, var(--color-lightbox) 46%, var(--color-obsidian) 100%); }
+  #stage { position: absolute; inset: 0; will-change: transform; }
+
+  /* 审片灯箱台面：磨砂玻璃 + 黄铜刻度 */
+  #table { position: absolute; left: 40px; top: 236px; width: 1000px; height: 1190px; border-radius: 22px;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255, 244, 226, 0.085), rgba(255, 244, 226, 0.018) 62%, rgba(255,244,226,0) 100%),
+      linear-gradient(180deg, rgba(255,255,255,0.025), rgba(0,0,0,0.18));
+    border: 1px solid rgba(255, 248, 236, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255,248,236,0.08), inset 0 -40px 80px rgba(0,0,0,0.35), 0 40px 120px rgba(0,0,0,0.6); }
+  #table::before, #table::after { content: ""; position: absolute; top: 40px; bottom: 40px; width: 18px; opacity: 0.4;
+    background: repeating-linear-gradient(180deg, var(--color-brass) 0 2px, transparent 2px 24px); }
+  #table::before { left: 14px; }
+  #table::after { right: 14px; background: repeating-linear-gradient(180deg, var(--color-brass) 0 2px, transparent 2px 48px); }
+  #tableGlow { position: absolute; left: 40px; top: 236px; width: 1000px; height: 1190px; border-radius: 22px; opacity: 0;
+    background: radial-gradient(ellipse 55% 45% at 50% 50%, rgba(255, 236, 205, 0.16), rgba(255,236,205,0) 70%); }
+
+  /* HUD */
+  .hud { position: absolute; top: 160px; font-family: var(--mono); font-size: 28px; letter-spacing: 0.14em; color: var(--color-brass); opacity: 0.85; }
+  #hudL { left: 76px; }
+  #hudR { right: 76px; text-align: right; }
+  #hudR b { color: var(--color-ivory); font-weight: 400; }
+
+  /* 棉纸 */
+  .paper { position: absolute; border-radius: 3px; color: var(--color-paperInk); overflow: hidden;
+    background: linear-gradient(160deg, #F1EADB 0%, var(--color-paper) 55%, #DCD2BE 100%);
+    box-shadow: 0 2px 0 rgba(255,255,255,0.35) inset, 0 34px 70px rgba(0,0,0,0.55), 0 8px 18px rgba(0,0,0,0.35); }
+  .paper::after { content: ""; position: absolute; inset: 0; background-image: var(--paper-tex); opacity: 0.32; mix-blend-mode: multiply; pointer-events: none; }
+  .paper .lit { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255, 250, 238, 0.75), rgba(255,250,238,0) 75%); }
+  .mono-s { font-family: var(--mono); font-size: 24px; letter-spacing: 0.12em; color: #7A6A4F; }
+  .ink-b { font-weight: 900; }
+
+  /* SC01 付汇申请单 */
+  #slip { left: 130px; top: 640px; width: 820px; height: 470px; padding: 48px 56px; }
+  #slip .amt { font-family: var(--serif); font-size: 104px; letter-spacing: -0.01em; margin-top: 26px; }
+  #slip .amt small { font-size: 52px; margin-right: 14px; color: #5A4E3C; }
+  #slip .ttl { font-size: 54px; font-weight: 900; margin-top: 20px; }
+  #slip .foot { position: absolute; left: 56px; right: 56px; bottom: 44px; display: flex; justify-content: space-between; align-items: center; }
+  #slip .seal-slot { width: 128px; height: 128px; border-radius: 50%; border: 2px dashed rgba(122,106,79,0.55); }
+
+  #taxGhost { position: absolute; left: 0; width: 1080px; top: 700px; text-align: center; font-weight: 900; font-size: 520px; line-height: 1;
+    color: var(--color-ivory); opacity: 0; }
+
+  #headline1 { position: absolute; left: 76px; top: 300px; font-size: 112px; font-weight: 900; line-height: 1.08; opacity: 0; letter-spacing: 0.02em; }
+  #headline1 em { font-style: normal; color: var(--color-crimson); text-shadow: 0 0 40px var(--crimson-glow); }
+
+  /* 合同 / 发票 */
+  .doc { width: 450px; height: 700px; padding: 40px 36px; }
+  .doc .head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid rgba(26,24,21,0.75); padding-bottom: 18px; }
+  .doc .head .t { font-size: 60px; font-weight: 900; }
+  .doc .row { position: absolute; left: 36px; right: 36px; height: 130px; }
+  .doc .row .v { position: relative; height: 64px; margin-top: 12px; perspective: 400px; }
+  .doc .row .v span { position: absolute; left: 0; top: 0; font-size: 44px; white-space: nowrap; backface-visibility: hidden; }
+  .doc .row .v span.num { font-family: var(--serif); font-size: 50px; }
+  .doc .r1 { top: 200px; } .doc .r2 { top: 360px; } .doc .r3 { top: 520px; }
+  .bad { color: #B3261A; }
+  .ring { position: absolute; pointer-events: none; overflow: visible; }
+
+  .tick { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E8CF95, var(--color-brass) 60%, #8E7442);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5); color: #1A1815; font-size: 38px; font-weight: 900; text-align: center; line-height: 60px; opacity: 0; }
+
+  #sealMatch { position: absolute; width: 210px; height: 210px; border-radius: 50%; border: 6px solid var(--color-brass); color: var(--color-brass);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
+    box-shadow: 0 0 0 10px rgba(200,168,107,0.12), inset 0 0 0 3px rgba(200,168,107,0.5); background: rgba(10,13,18,0.55); }
+  #sealMatch b { font-size: 72px; font-weight: 900; line-height: 1; }
+  #sealMatch i { font-style: normal; font-family: var(--mono); font-size: 22px; letter-spacing: 0.2em; margin-top: 8px; }
+
+  /* 步骤标题（共享位置，号码滚动） */
+  .step { position: absolute; left: 76px; top: 262px; height: 200px; display: flex; align-items: flex-end; gap: 30px; opacity: 0; }
+  .step .n { font-family: var(--serif); font-size: 190px; line-height: 0.82; color: var(--color-brass); }
+  .step .w { font-size: 100px; font-weight: 900; line-height: 1; padding-bottom: 6px; }
+  .step .k { font-family: var(--mono); font-size: 26px; letter-spacing: 0.2em; color: var(--color-ivorySoft); position: absolute; left: 4px; top: -8px; }
+
+  /* SC03 实质 */
+  .stk { width: 450px; height: 700px; }
+  #thin { left: 600px; top: 600px; width: 380px; height: 560px; padding: 36px 32px; opacity: 0; }
+  #thin .t { font-size: 56px; font-weight: 900; border-bottom: 2px solid rgba(26,24,21,0.75); padding-bottom: 14px; }
+  #thin .l { font-size: 40px; margin-top: 34px; }
+  #thin .a { font-family: var(--serif); font-size: 50px; margin-top: 12px; }
+  .colLabel { position: absolute; top: 1258px; width: 420px; font-size: 52px; font-weight: 900; opacity: 0; }
+  #labReal { left: 80px; color: var(--color-ivory); }
+  #labHollow { left: 600px; color: var(--color-crimson); }
+  .layerList { position: absolute; left: 80px; top: 1336px; font-size: 40px; color: var(--color-ivorySoft); display: flex; gap: 22px; }
+  .layerList span { opacity: 0; }
+  .layerList span::before { content: "▮ "; color: var(--color-brass); font-size: 28px; vertical-align: 4px; }
+  #emptyList { left: 600px; }
+  #emptyList span { width: 104px; height: 52px; border: 2px dashed rgba(184,176,162,0.45); border-radius: 4px; }
+  #emptyList span::before { content: ""; }
+  #stampHollow { position: absolute; left: 650px; top: 800px; padding: 14px 30px; border: 7px double var(--color-crimson); color: var(--color-crimson);
+    font-size: 110px; font-weight: 900; letter-spacing: 0.12em; opacity: 0; transform: rotate(-12deg); background: rgba(234,226,209,0.06);
+    text-shadow: 0 0 24px rgba(223,54,40,0.35); }
+
+  /* SC04 留痕证物 */
+  .card { position: absolute; z-index: 5; width: 560px; height: 210px; padding: 30px 40px 30px 132px; opacity: 0; }
+  .card .ic { position: absolute; left: 36px; top: 50%; margin-top: -40px; width: 72px; height: 80px; }
+  .card .t { font-size: 60px; font-weight: 900; line-height: 1.1; }
+  .card .s { font-family: var(--mono); font-size: 26px; color: #6A5D47; margin-top: 14px; letter-spacing: 0.04em; }
+  .pin { position: absolute; width: 34px; height: 34px; border-radius: 50%; left: 420px; top: 8px; z-index: 3;
+    background: radial-gradient(circle at 35% 30%, #F2DDA8, var(--color-brass) 55%, #6E5830); box-shadow: 0 6px 10px rgba(0,0,0,0.55); }
+  #cardMail { left: 90px; top: 590px; } #cardDeliv { left: 430px; top: 850px; } #cardAcc { left: 90px; top: 1110px; }
+  #traceCount { position: absolute; right: 76px; top: 392px; font-family: var(--mono); font-size: 40px; color: var(--color-brass); opacity: 0; letter-spacing: 0.1em; }
+
+  /* SC05 同一笔钱 */
+  #twinHead { position: absolute; left: 76px; top: 290px; font-size: 104px; font-weight: 900; opacity: 0; }
+  .mini { width: 450px; height: 300px; padding: 30px 34px; opacity: 0; }
+  .mini .h { font-family: var(--mono); font-size: 22px; letter-spacing: 0.14em; color: #7A6A4F; }
+  .mini .t { font-size: 44px; font-weight: 900; margin-top: 16px; }
+  .mini .a { font-family: var(--serif); font-size: 56px; margin-top: 14px; white-space: nowrap; }
+  #miniL { left: 70px; top: 480px; } #miniR { left: 560px; top: 480px; }
+  .twinLab { position: absolute; top: 810px; width: 450px; font-size: 58px; font-weight: 900; opacity: 0; }
+  #twinLabL { left: 70px; color: var(--color-brass); } #twinLabR { left: 560px; color: var(--color-ivorySoft); }
+  .days { position: absolute; top: 1000px; width: 450px; opacity: 0; display: flex; align-items: baseline; gap: 14px; }
+  .days .d { font-family: var(--serif); font-size: 230px; line-height: 0.9; }
+  .days .u { font-size: 72px; font-weight: 900; }
+  #daysL { left: 70px; color: var(--color-ivory); } #daysR { left: 560px; color: var(--color-crimson); }
+  #daysR .d { text-shadow: 0 0 40px var(--crimson-glow); }
+  .daysNote { position: absolute; top: 1250px; font-size: 44px; opacity: 0; }
+  #noteL { left: 74px; color: var(--color-brass); } #noteR { left: 564px; color: var(--color-ivorySoft); }
+  #stampPaid { position: absolute; left: 292px; top: 700px; padding: 4px 18px; border: 6px double var(--color-crimson); color: var(--color-crimson);
+    font-size: 50px; font-weight: 900; letter-spacing: 0.14em; opacity: 0; transform: rotate(-6deg); background: rgba(223,54,40,0.06); }
+  #gate { position: absolute; left: 530px; top: 712px; width: 510px; height: 54px; opacity: 0; border-radius: 3px;
+    background: repeating-linear-gradient(135deg, var(--color-crimson) 0 26px, #8F1E15 26px 52px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 0 40px var(--crimson-glow); }
+
+  /* SC06 证据链 */
+  #taxRate { position: absolute; left: 0; width: 1080px; top: 600px; text-align: center; font-size: 230px; font-weight: 900; color: var(--color-ivorySoft); opacity: 0; }
+  #finalKicker { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; font-family: var(--mono); font-size: 30px; letter-spacing: 0.4em; color: var(--color-brass); opacity: 0; }
+  #finalTitle { position: absolute; left: 0; width: 1080px; top: 390px; text-align: center; font-size: 172px; font-weight: 900; letter-spacing: 0.08em; opacity: 0; }
+  #chainSvg { position: absolute; left: 0; top: 640px; width: 1080px; height: 400px; overflow: visible; }
+  .chainLab { position: absolute; top: 1060px; width: 240px; text-align: center; font-size: 60px; font-weight: 900; opacity: 0; }
+
+  /* 朱红证据线（全片记忆点，单一 DOM 元素跨幕变形） */
+  #beam { position: absolute; left: 70px; top: 970px; width: 0; height: 5px; border-radius: 3px; background: var(--color-crimson); opacity: 0; z-index: 20;
+    box-shadow: 0 0 10px rgba(223,54,40,0.9), 0 0 34px var(--crimson-glow), 0 0 90px rgba(223,54,40,0.22); }
+  #beamHalo { position: absolute; width: 520px; height: 1000px; left: 0; top: 0; opacity: 0; pointer-events: none;
+    background: radial-gradient(ellipse 45% 50% at 50% 50%, rgba(255,214,190,0.55), rgba(223,54,40,0.18) 45%, rgba(223,54,40,0) 72%); }
+  #thread { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; z-index: 4; }
+
+  /* 字幕：底部暗角托底 + 暖象牙纤细字，无描边 */
+  #capBand { position: absolute; left: 0; right: 0; top: 1380px; height: 540px;
+    background: linear-gradient(180deg, rgba(10,13,18,0) 0%, rgba(10,13,18,0.92) 34%, rgba(10,13,18,0.96) 100%); z-index: 30; }
+  #cap { position: absolute; left: var(--caption-left); right: var(--caption-right); top: 1530px; text-align: center;
+    font-size: 50px; line-height: 1.48; font-weight: 400; color: var(--color-ivory); letter-spacing: 0.04em; z-index: 31; }
+
+  #grain { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; opacity: 0.075; mix-blend-mode: screen; pointer-events: none; z-index: 40; }
+  #vignette { position: absolute; inset: 0; pointer-events: none; z-index: 41;
+    background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="stage">
+    <div id="table"></div>
+    <div id="tableGlow"></div>
+
+    <div class="hud" id="hudL">FX-REMIT · 付汇核验</div>
+    <div class="hud" id="hudR">STEP <b id="stepNo">00</b> / 03</div>
+
+    <!-- SC01 -->
+    <div id="taxGhost">税</div>
+    <div class="paper" id="slip">
+      <div class="mono-s">OUTWARD REMITTANCE · 境外付汇申请</div>
+      <div class="ttl">跨境服务费</div>
+      <div class="amt"><small>USD</small>128,000.00</div>
+      <div class="foot"><span class="mono-s">SWIFT · PENDING</span><span class="seal-slot"></span></div>
+    </div>
+    <div id="headline1">材料<em>对不上</em></div>
+
+    <!-- 共享：合同 / 发票 -->
+    <div class="paper doc stk" id="stk3" style="left:70px;top:560px;opacity:0"></div>
+    <div class="paper doc stk" id="stk2" style="left:70px;top:560px;opacity:0"></div>
+    <div class="paper doc stk" id="stk1" style="left:70px;top:560px;opacity:0"></div>
+    <div class="paper doc" id="docC" style="left:70px;top:560px;opacity:0">
+      <div class="head"><span class="t">合同</span><span class="mono-s">CONTRACT</span></div>
+      <div class="row r1"><div class="mono-s">服务内容</div><div class="v"><span>技术咨询服务</span></div></div>
+      <div class="row r2"><div class="mono-s">金额</div><div class="v"><span class="num">USD 128,000</span></div></div>
+      <div class="row r3"><div class="mono-s">期限</div><div class="v"><span class="num">2026.03–08</span></div></div>
+      <div class="lit"></div>
+    </div>
+    <div class="paper doc" id="docI" style="left:560px;top:600px;opacity:0">
+      <div class="head"><span class="t">发票</span><span class="mono-s">INVOICE</span></div>
+      <div class="row r1"><div class="mono-s">服务内容</div><div class="v"><span>技术咨询服务</span></div></div>
+      <div class="row r2"><div class="mono-s">金额</div><div class="v"><span class="num bad" id="amtBad">USD 182,000</span><span class="num" id="amtOk" style="opacity:0">USD 128,000</span></div></div>
+      <div class="row r3"><div class="mono-s">期限</div><div class="v"><span class="num bad" id="termBad">2026.01–06</span><span class="num" id="termOk" style="opacity:0">2026.03–08</span></div></div>
+      <div class="lit"></div>
+    </div>
+    <svg class="ring" id="ringAmt" style="left:538px;top:973px" width="400" height="110" viewBox="0 0 400 110">
+      <ellipse cx="200" cy="55" rx="190" ry="46" fill="none" stroke="#DF3628" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 200 55)"/>
+    </svg>
+    <svg class="ring" id="ringTerm" style="left:512px;top:1141px" width="400" height="110" viewBox="0 0 400 110">
+      <ellipse cx="200" cy="55" rx="180" ry="44" fill="none" stroke="#DF3628" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(2 200 55)"/>
+    </svg>
+    <div class="tick" id="tk1" style="left:510px;top:800px">✓</div>
+    <div class="tick" id="tk2" style="left:510px;top:960px">✓</div>
+    <div class="tick" id="tk3" style="left:510px;top:1120px">✓</div>
+    <div id="sealMatch" style="left:640px;top:1060px"><b>一致</b><i>MATCHED</i></div>
+
+    <!-- 步骤标题 -->
+    <div class="step" id="step1"><span class="k">STEP 01 · CONTRACT</span><span class="n">01</span><span class="w">看合同</span></div>
+    <div class="step" id="step2"><span class="k">STEP 02 · SUBSTANCE</span><span class="n">02</span><span class="w">看实质</span></div>
+    <div class="step" id="step3"><span class="k">STEP 03 · TRACE</span><span class="n">03</span><span class="w">看留痕</span></div>
+
+    <!-- SC03 -->
+    <div id="beamHalo"></div>
+    <div class="paper" id="thin">
+      <div class="t">发票</div>
+      <div class="l">技术咨询服务</div>
+      <div class="a">USD 128,000</div>
+      <div class="lit"></div>
+    </div>
+    <div class="colLabel" id="labReal">真提供了服务</div>
+    <div class="colLabel" id="labHollow">只开了张单</div>
+    <div class="layerList" id="realList"><span>工时</span><span>纪要</span><span>交付</span></div>
+    <div class="layerList" id="emptyList"><span></span><span></span><span></span></div>
+    <div id="stampHollow">空单</div>
+
+    <!-- SC04 -->
+    <div id="traceCount">0 / 3</div>
+    <div class="paper card" id="cardMail"><div class="pin"></div>
+      <svg class="ic" viewBox="0 0 72 80"><rect x="4" y="16" width="64" height="48" rx="3" fill="none" stroke="#1A1815" stroke-width="4"/><path d="M6 20 L36 44 L66 20" fill="none" stroke="#1A1815" stroke-width="4"/></svg>
+      <div class="t">邮件</div><div class="s">RE: 交付确认 · 05-18</div></div>
+    <div class="paper card" id="cardDeliv"><div class="pin"></div>
+      <svg class="ic" viewBox="0 0 72 80"><path d="M12 6 H46 L62 22 V74 H12 Z" fill="none" stroke="#1A1815" stroke-width="4"/><path d="M46 6 V22 H62" fill="none" stroke="#1A1815" stroke-width="4"/><path d="M22 40 H52 M22 52 H52 M22 64 H40" stroke="#1A1815" stroke-width="4"/></svg>
+      <div class="t">交付物</div><div class="s">咨询报告_终版.pdf</div></div>
+    <div class="paper card" id="cardAcc"><div class="pin"></div>
+      <svg class="ic" viewBox="0 0 72 80"><rect x="8" y="6" width="56" height="68" rx="3" fill="none" stroke="#1A1815" stroke-width="4"/><path d="M20 40 L32 52 L54 26" fill="none" stroke="#B3261A" stroke-width="6"/></svg>
+      <div class="t">验收记录</div><div class="s">签字 · 盖章 · 日期</div></div>
+    <svg id="thread" viewBox="0 0 1080 1920">
+      <path id="threadPath" d="M760 470 Q660 560 527 615 Q640 860 867 875 Q720 1110 527 1135 Q500 1330 540 1330"
+        fill="none" stroke="#DF3628" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"
+        style="filter: drop-shadow(0 0 8px rgba(223,54,40,0.8))"/>
+    </svg>
+
+    <!-- SC05 -->
+    <div id="twinHead">同一笔钱</div>
+    <div class="paper mini" id="miniL"><div class="h">OUTWARD REMITTANCE</div><div class="t">跨境服务费</div><div class="a">USD 128,000</div></div>
+    <div class="paper mini" id="miniR"><div class="h">OUTWARD REMITTANCE</div><div class="t">跨境服务费</div><div class="a">USD 128,000</div></div>
+    <div class="twinLab" id="twinLabL">材料齐</div>
+    <div class="twinLab" id="twinLabR">材料缺</div>
+    <svg class="ring" id="miniChainL" style="left:70px;top:900px;opacity:0" width="450" height="70" viewBox="0 0 450 70">
+      <line x1="40" y1="35" x2="320" y2="35" stroke="#DF3628" stroke-width="4"/>
+      <circle cx="60" cy="35" r="22" fill="#0A0D12" stroke="#DF3628" stroke-width="5"/><circle cx="180" cy="35" r="22" fill="#0A0D12" stroke="#DF3628" stroke-width="5"/><circle cx="300" cy="35" r="22" fill="#0A0D12" stroke="#DF3628" stroke-width="5"/>
+    </svg>
+    <svg class="ring" id="miniChainR" style="left:560px;top:900px;opacity:0" width="450" height="70" viewBox="0 0 450 70">
+      <line x1="40" y1="35" x2="120" y2="35" stroke="#B8B0A2" stroke-width="4"/><line x1="240" y1="35" x2="320" y2="35" stroke="#B8B0A2" stroke-width="4" stroke-opacity="0.5"/>
+      <circle cx="60" cy="35" r="22" fill="#0A0D12" stroke="#B8B0A2" stroke-width="5"/><circle cx="180" cy="35" r="22" fill="none" stroke="#B8B0A2" stroke-width="3" stroke-dasharray="6 7" stroke-opacity="0.6"/><circle cx="300" cy="35" r="22" fill="#0A0D12" stroke="#B8B0A2" stroke-width="5" stroke-opacity="0.5"/>
+    </svg>
+    <div class="days" id="daysL"><span class="d">3</span><span class="u">天</span></div>
+    <div class="days" id="daysR"><span class="d" id="daysRNum">1</span><span class="u">天</span></div>
+    <div class="daysNote" id="noteL">已付出</div>
+    <div class="daysNote" id="noteR">≈ 一个月 · 卡住</div>
+    <div id="stampPaid">已付汇</div>
+    <div id="gate"></div>
+
+    <!-- SC06 -->
+    <div id="taxRate">税率</div>
+    <div id="finalKicker">EVIDENCE CHAIN</div>
+    <div id="finalTitle">证据链</div>
+    <svg id="chainSvg" viewBox="0 640 1080 400">
+      <g id="links" fill="none" stroke-width="16" stroke-linecap="round">
+        <rect id="lk1" x="140" y="760" width="320" height="170" rx="85" stroke="#EFE9DC" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <rect id="lk2" x="380" y="760" width="320" height="170" rx="85" stroke="#EFE9DC" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <rect id="lk3" x="620" y="760" width="320" height="170" rx="85" stroke="#EFE9DC" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </g>
+    </svg>
+    <div class="chainLab" id="cl1" style="left:180px">合同</div>
+    <div class="chainLab" id="cl2" style="left:420px">实质</div>
+    <div class="chainLab" id="cl3" style="left:660px">留痕</div>
+
+    <div id="beam"></div>
+  </div>
+
+  <div id="capBand"></div>
+  <div id="cap"></div>
+  <svg id="grain" viewBox="0 0 1200 2040"><filter id="gf"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1200" height="2040" filter="url(#gf)"/></svg>
+  <div id="vignette"></div>
+</div>
+
+<script src="composition/assets/vendor/gsap-3.15.0.min.js"></script>
+<script>
+(function () {
+  const DURATION = 26.0;
+  const $ = (s) => document.querySelector(s);
+
+  // 词级对齐（plan/audio-timestamps.json，funasr）得到的短语起止
+  const SUBTITLES = [
+    [0.09, 1.86, "一笔跨境服务费要付出去，"],
+    [1.86, 3.43, "财务最怕的不是税多，"],
+    [3.43, 4.72, "而是材料对不上。"],
+    [4.72, 5.85, "第一步看合同，"],
+    [5.85, 8.70, "服务内容、金额、期限要和发票一致。"],
+    [8.70, 9.80, "第二步看实质，"],
+    [9.80, 11.40, "对方是真提供了服务，"],
+    [11.40, 12.64, "还是只开了张单。"],
+    [12.64, 13.86, "第三步看留痕，"],
+    [13.86, 15.98, "邮件、交付物、验收记录，"],
+    [15.98, 17.02, "一样都不能少。"],
+    [17.02, 17.92, "同一笔钱，"],
+    [17.92, 19.72, "材料齐的那份三天付出，"],
+    [19.72, 21.52, "材料缺的那份卡了一个月。"],
+    [21.52, 22.55, "差别不在税率，"],
+    [22.55, 25.20, "而在证据链。"],
+  ];
+  const STEPS = [[0, "00"], [4.73, "01"], [8.73, "02"], [12.67, "03"], [17.03, "03"]];
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+  const shake = (at, amp) => {
+    tl.to("#stage", { keyframes: [
+      { x: amp, y: -amp * 0.6, duration: 0.035 }, { x: -amp * 0.8, y: amp * 0.5, duration: 0.035 },
+      { x: amp * 0.4, y: -amp * 0.3, duration: 0.04 }, { x: 0, y: 0, duration: 0.06 } ], ease: "none" }, at);
+  };
+  const beam = "#beam";
+
+  // ============ SC01 钩子：付汇单 → 税的幽灵 → 材料对不上 ============
+  tl.fromTo("#slip", { y: -520, rotation: -9, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.85 }, 0.08);
+  tl.to("#slip", { y: -250, scale: 0.78, rotation: 1.5, duration: 0.7, ease: "power2.inOut" }, 1.9);
+  tl.fromTo("#taxGhost", { opacity: 0, scale: 1.25, filter: "blur(18px)" }, { opacity: 0.9, scale: 1, filter: "blur(0px)", duration: 0.42 }, 2.95);
+  // 「不是税多」——税字退后成背景，不是消失
+  tl.to("#taxGhost", { opacity: 0.06, scale: 0.86, filter: "blur(8px)", duration: 0.5, ease: "power2.out" }, 3.42);
+  tl.to("#slip", { y: -900, rotation: -6, opacity: 0, duration: 0.34, ease: "power2.in" }, 3.3);
+  tl.fromTo("#headline1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.64);
+  tl.fromTo("#docC", { x: -620, rotation: -14, opacity: 1 }, { x: 0, rotation: -4, duration: 0.6 }, 3.5);
+  tl.fromTo("#docI", { x: 620, rotation: 14, opacity: 1 }, { x: 0, rotation: 4.5, duration: 0.6 }, 3.6);
+  // 朱红扫描线诞生：横扫到金额行，错位暴露
+  tl.set(beam, { left: 60, top: 880, width: 0, height: 5, opacity: 1 }, 3.92);
+  tl.to(beam, { width: 960, duration: 0.22, ease: "expo.out" }, 3.92);
+  tl.to(beam, { top: 1040, duration: 0.28, ease: "power4.in" }, 4.1);
+  tl.to("#ringAmt ellipse", { attr: { "stroke-dashoffset": 0 }, duration: 0.28, ease: "power2.out" }, 4.3);
+  tl.to("#ringTerm ellipse", { attr: { "stroke-dashoffset": 0 }, duration: 0.28, ease: "power2.out" }, 4.42);
+  shake(4.3, 4);
+
+  // ============ SC02 第一步 · 看合同：扫描线变对齐标尺 ============
+  tl.to("#headline1", { y: -60, opacity: 0, duration: 0.25, ease: "power2.in" }, 4.48);
+  tl.fromTo("#step1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 4.75);
+  tl.to("#docC", { rotation: 0, duration: 0.5, ease: "power2.inOut" }, 4.8);
+  tl.to("#docI", { rotation: 0, y: -40, duration: 0.55, ease: "power2.inOut" }, 4.8); // 发票抬升对齐行
+  tl.to("#ringAmt, #ringTerm", { y: -40, rotation: -4, duration: 0.55, ease: "power2.inOut" }, 4.8);
+  tl.to(beam, { top: 885, duration: 0.4, ease: "power2.inOut" }, 5.75);
+  tl.fromTo("#tk1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 5.95);
+  tl.to(beam, { top: 1045, duration: 0.35, ease: "power2.inOut" }, 6.55);
+  tl.to("#amtBad", { rotationX: 90, opacity: 0, duration: 0.22, ease: "power2.in" }, 6.75);
+  tl.fromTo("#amtOk", { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 6.95);
+  tl.to("#ringAmt", { opacity: 0, scale: 1.15, duration: 0.3 }, 6.95);
+  tl.fromTo("#tk2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 7.05);
+  tl.to(beam, { top: 1205, duration: 0.32, ease: "power2.inOut" }, 7.2);
+  tl.to("#termBad", { rotationX: 90, opacity: 0, duration: 0.22, ease: "power2.in" }, 7.38);
+  tl.fromTo("#termOk", { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 7.56);
+  tl.to("#ringTerm", { opacity: 0, scale: 1.15, duration: 0.3 }, 7.56);
+  tl.fromTo("#tk3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 7.62);
+  // 「和发票一致」：两张纸合成一张
+  tl.to("#tk1, #tk2, #tk3", { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 7.9);
+  tl.to("#docC", { x: 245, duration: 0.45, ease: "power3.inOut" }, 7.92);
+  tl.to("#docI", { x: -245, duration: 0.45, ease: "power3.inOut" }, 7.92);
+  tl.to(beam, { left: 315, width: 450, top: 1290, duration: 0.45, ease: "power3.inOut" }, 7.92);
+  tl.fromTo("#sealMatch", { opacity: 0, scale: 1.8, rotation: -20 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.3, ease: "power4.in" }, 8.05);
+  shake(8.35, 3);
+
+  // ============ SC03 第二步 · 看实质：标尺立起成背光束 ============
+  tl.to("#step1", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 8.46);
+  tl.fromTo("#step2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 8.78);
+  tl.to("#sealMatch", { opacity: 0, scale: 0.7, duration: 0.3, ease: "power2.in" }, 8.7);
+  // 合同+发票成为「真服务」档案堆的顶层
+  tl.to("#docC, #docI", { x: (i) => (i === 0 ? 10 : -480), y: (i) => (i === 0 ? 40 : 0), scale: 0.84, transformOrigin: "0% 0%", duration: 0.6, ease: "power3.inOut" }, 8.8);
+  tl.to("#docI", { opacity: 0, duration: 0.2 }, 9.3);
+  tl.set("#stk1, #stk2, #stk3", { opacity: 1, scale: 0.84, transformOrigin: "0% 0%", x: 10, y: 40 }, 9.05);
+  tl.to("#stk1", { x: 24, y: 48, rotation: 1.2, duration: 0.5 }, 9.1);
+  tl.to("#stk2", { x: 38, y: 56, rotation: 2.4, duration: 0.5 }, 9.16);
+  tl.to("#stk3", { x: 52, y: 64, rotation: 3.6, duration: 0.5 }, 9.22);
+  tl.fromTo("#thin", { opacity: 0, y: -60, rotation: 6 }, { opacity: 1, y: 0, rotation: 2, duration: 0.6 }, 9.2);
+  // 光束旋转为垂直背光，并沉到纸张背后：档案堆挡光（有实质），单张发票透光（空单）
+  tl.set(beam, { zIndex: -1 }, 9.0);
+  tl.to(beam, { left: 255, top: 490, width: 6, height: 740, duration: 0.55, ease: "power3.inOut" }, 9.0);
+  tl.set("#beamHalo", { left: 0, top: 420 }, 9.0);
+  tl.to("#beamHalo", { opacity: 0.55, duration: 0.5 }, 9.7);
+  tl.to("#tableGlow", { opacity: 1, duration: 0.6 }, 9.7);
+  tl.to("#docC .lit", { opacity: 0.6, duration: 0.5 }, 9.9);
+  tl.to("#labReal", { opacity: 1, y: 0, duration: 0.4 }, 10.3);
+  tl.to("#realList span", { opacity: 1, duration: 0.3, stagger: 0.18 }, 10.5);
+  // 「只开了张单」：光束横移到单张发票背后，光直接穿透——背后什么都没有
+  tl.to(beam, { left: 787, duration: 0.5, ease: "power3.inOut" }, 11.5);
+  tl.to("#beamHalo", { left: 530, duration: 0.5, ease: "power3.inOut" }, 11.5);
+  tl.to("#docC .lit", { opacity: 0, duration: 0.3 }, 11.5);
+  tl.to("#thin", { opacity: 0.42, duration: 0.35 }, 11.85);
+  tl.to("#thin .lit", { opacity: 1, duration: 0.35 }, 11.85);
+  tl.to("#labHollow", { opacity: 1, duration: 0.3 }, 11.9);
+  tl.to("#emptyList span", { opacity: 1, duration: 0.2, stagger: 0.08 }, 11.95);
+  tl.fromTo("#stampHollow", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, 12.0);
+  shake(12.22, 5);
+
+  // ============ SC04 第三步 · 看留痕：光束收成针，拉出一根红线串证物 ============
+  tl.to("#step2", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 12.42);
+  tl.set(beam, { zIndex: 20 }, 12.66);
+  tl.fromTo("#step3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 12.72);
+  tl.to("#docC, #stk1, #stk2, #stk3, #thin, #labReal, #labHollow, #realList, #emptyList, #stampHollow",
+    { y: "+=260", opacity: 0, duration: 0.45, ease: "power2.in", stagger: 0.02 }, 12.66);
+  tl.to("#beamHalo, #tableGlow", { opacity: 0, duration: 0.4 }, 12.66);
+  tl.to(beam, { left: 757, top: 440, height: 34, duration: 0.5, ease: "power3.inOut" }, 12.75);
+  tl.to("#traceCount", { opacity: 1, duration: 0.3 }, 13.2);
+  const drop = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, y: -90, rotation: rot * 3, scale: 1.06 }, { opacity: 1, y: 0, rotation: rot, scale: 1, duration: 0.45 }, at);
+  drop("#cardMail", 13.88, -2.5);
+  tl.to("#threadPath", { attr: { "stroke-dashoffset": 0.74 }, duration: 0.4, ease: "power2.out" }, 13.95);
+  drop("#cardDeliv", 14.48, 2);
+  tl.to("#threadPath", { attr: { "stroke-dashoffset": 0.46 }, duration: 0.4, ease: "power2.out" }, 14.55);
+  drop("#cardAcc", 15.14, -1.5);
+  tl.to("#threadPath", { attr: { "stroke-dashoffset": 0.2 }, duration: 0.4, ease: "power2.out" }, 15.2);
+  // 「一样都不能少」：红线收紧，三件证物被拉成一条链
+  tl.to("#threadPath", { attr: { "stroke-dashoffset": 0, d: "M760 470 Q650 540 527 615 Q697 745 867 875 Q697 1005 527 1135 Q530 1230 540 1330" }, duration: 0.3, ease: "power4.in" }, 15.98);
+  tl.to("#threadPath", { attr: { "stroke-width": 7 }, duration: 0.2 }, 16.25);
+  tl.to(".pin", { boxShadow: "0 0 0 6px rgba(223,54,40,0.35), 0 0 30px rgba(223,54,40,0.8)", duration: 0.25 }, 16.25);
+  tl.to("#cardMail", { rotation: 0, duration: 0.3, ease: "back.out(2)" }, 16.25);
+  tl.to("#cardDeliv", { rotation: 0, duration: 0.3, ease: "back.out(2)" }, 16.27);
+  tl.to("#cardAcc", { rotation: 0, duration: 0.3, ease: "back.out(2)" }, 16.29);
+  shake(16.27, 4);
+
+  // ============ SC05 同一笔钱：一边链完整，一边断开 ============
+  tl.to("#step3, #traceCount", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 16.78);
+  tl.to("#cardMail, #cardDeliv, #cardAcc", { opacity: 0, y: -120, scale: 0.9, duration: 0.4, ease: "power2.in", stagger: 0.03 }, 16.98);
+  // 红线收回成一根横线，下一幕分给两份付汇单
+  tl.to("#threadPath", { opacity: 0, duration: 0.25 }, 17.0);
+  tl.to(beam, { left: 70, top: 935, width: 940, height: 5, opacity: 0.0, duration: 0.45, ease: "power3.inOut" }, 17.0);
+  tl.fromTo("#twinHead", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45 }, 17.08);
+  tl.fromTo("#miniL", { opacity: 0, y: -120, rotation: -5 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.55 }, 17.15);
+  tl.fromTo("#miniR", { opacity: 0, y: -120, rotation: 5 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.55 }, 17.25);
+  tl.fromTo("#twinLabL", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35 }, 17.98);
+  tl.to("#miniChainL", { opacity: 1, duration: 0.3 }, 18.15);
+  tl.fromTo("#daysL", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, 18.85);
+  tl.fromTo("#stampPaid", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.in" }, 19.2);
+  shake(19.42, 6);
+  tl.to("#noteL", { opacity: 1, duration: 0.3 }, 19.45);
+  tl.fromTo("#twinLabR", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35 }, 19.78);
+  tl.to("#miniChainR", { opacity: 1, duration: 0.3 }, 19.95);
+  tl.fromTo("#daysR", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, 20.15);
+  tl.set("#gate", { y: -620, rotation: -6 }, 0);
+  tl.set("#gate", { opacity: 1 }, 20.6);
+  tl.to("#gate", { y: 0, rotation: -3, duration: 0.24, ease: "power4.in" }, 20.6);
+  shake(20.84, 8);
+  tl.to("#miniR", { filter: "brightness(0.55) saturate(0.6)", duration: 0.4 }, 20.84);
+  tl.to("#noteR", { opacity: 1, duration: 0.3 }, 21.1);
+
+  // ============ SC06 收束：不在税率，而在证据链 ============
+  tl.to("#twinHead, #miniL, #miniR, #twinLabL, #twinLabR, #miniChainL, #miniChainR, #daysL, #daysR, #noteL, #noteR, #stampPaid, #gate",
+    { opacity: 0, y: "+=80", filter: "blur(6px)", duration: 0.45, ease: "power2.in" }, 21.5);
+  tl.fromTo("#taxRate", { opacity: 0, scale: 1.2 }, { opacity: 0.85, scale: 1, duration: 0.35 }, 21.85);
+  tl.set(beam, { left: 540, top: 735, width: 0, height: 8, opacity: 1 }, 22.2);
+  tl.to(beam, { left: 250, width: 580, duration: 0.2, ease: "expo.out" }, 22.2);
+  tl.to("#taxRate", { opacity: 0.12, y: 30, filter: "blur(5px)", duration: 0.35, ease: "power2.out" }, 22.38);
+  // 开场那个「税」的幽灵在这里被一并划掉，证据链落版时不再留在背景里
+  tl.to("#taxGhost", { opacity: 0, duration: 0.35, ease: "power2.out" }, 22.38);
+  // 划线的朱红光束下沉，成为证据链第一环的起笔
+  tl.to(beam, { left: 300, top: 845, width: 0, duration: 0.3, ease: "power3.in" }, 22.55);
+  tl.to(beam, { opacity: 0, duration: 0.05 }, 22.85);
+  tl.to("#taxRate", { opacity: 0, duration: 0.3 }, 22.6);
+  tl.fromTo("#finalKicker", { opacity: 0, letterSpacing: "0.8em" }, { opacity: 1, letterSpacing: "0.4em", duration: 0.6 }, 22.6);
+  tl.fromTo("#finalTitle", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, 22.92);
+  tl.to("#lk1", { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power2.out" }, 22.62);
+  tl.to("#lk2", { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power2.out" }, 22.78);
+  tl.to("#lk3", { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power2.out" }, 22.94);
+  tl.to("#lk1, #lk2, #lk3", { attr: { stroke: "#DF3628" }, duration: 0.12, ease: "none" }, 23.12);
+  tl.to("#links", { filter: "drop-shadow(0 0 14px rgba(223,54,40,0.85)) drop-shadow(0 0 50px rgba(223,54,40,0.35))", duration: 0.3 }, 23.12);
+  tl.fromTo("#chainSvg", { scale: 1.06, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "power4.in" }, 22.95);
+  shake(23.18, 6);
+  tl.to("#cl1", { opacity: 1, duration: 0.3 }, 23.3);
+  tl.to("#cl2", { opacity: 1, duration: 0.3 }, 23.42);
+  tl.to("#cl3", { opacity: 1, duration: 0.3 }, 23.54);
+  tl.to("#tableGlow", { opacity: 0.7, duration: 1.2, ease: "power1.inOut" }, 23.3);
+  tl.set({}, {}, DURATION);
+
+  // ============ 确定性跳转 ============
+  const capEl = $("#cap"), stepEl = $("#stepNo"), daysR = $("#daysRNum"), grain = $("#grain"), traceEl = $("#traceCount");
+  function daysAt(t) {
+    if (t < 20.2) return 1;
+    const k = Math.min(1, (t - 20.2) / 1.05);
+    const e = 1 - Math.pow(1 - k, 3);
+    return Math.max(1, Math.round(1 + e * 29));
+  }
+  window.seekTo = function (sec) {
+    const t = Math.max(0, Math.min(DURATION, Number(sec) || 0));
+    tl.time(t, false);
+    let sub = "";
+    for (const [a, b, s] of SUBTITLES) { if (t >= a && t < b) { sub = s; break; } }
+    if (capEl.textContent !== sub) capEl.textContent = sub;
+    let st = "00";
+    for (const [a, s] of STEPS) if (t >= a) st = s;
+    stepEl.textContent = st;
+    daysR.textContent = String(daysAt(t));
+    traceEl.textContent = `${t >= 15.14 ? 3 : t >= 14.48 ? 2 : t >= 13.88 ? 1 : 0} / 3`;
+    // 胶片颗粒：按帧号确定性抖动
+    const f = Math.floor(t * 30);
+    grain.style.transform = `translate(${(f * 37) % 60 - 30}px, ${(f * 53) % 60 - 30}px)`;
+  };
+
+  async function init() {
+    try { await document.fonts.load("900 100px 'Noto Sans SC'"); await document.fonts.load("400 42px 'Noto Sans SC'"); await document.fonts.ready; }
+    finally { window.seekTo(0); window.__ready = true; }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

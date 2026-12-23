@@ -104,8 +104,35 @@
         "log": "checks/render-v003.log"
       },
       "changes": "单据离场后标题再出现，印章和警示条不再盖住金额，红线走在卡片后面，字幕加大。",
-      "reviewStatus": "candidate-unreviewed",
+      "reviewStatus": "superseded",
       "reviewTimelineSha256": "5f31836766e375a3a734dc84e9ccad73b9f6cb33ca93d96470f31ceb92f2a1a4",
+      "reviewFormat": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "durationSec": 26.0
+      },
+      "supersededReason": "被 v004 取代"
+    },
+    {
+      "reviewRequired": true,
+      "version": "v004",
+      "path": "exports/v004.mp4",
+      "sha256": "066767c31a777e56b9e00c816d4b08cec48089bb6cdf88c978021ca735a4125f",
+      "compositionFingerprint": "sha256:38abe6bbf9764946f8dcfd777278ca3d38b012b82ef278d472255933e6f305bb",
+      "renderedAt": "2026-12-23T21:07:28",
+      "render": {
+        "command": "node tools/export_html_video.mjs --html output_video.html --out exports/v004.mp4 --width 1080 --height 1920 --fps 30 --duration 26.0",
+        "workers": 6,
+        "framesPerSec": 17.92,
+        "engine": "html-director",
+        "reportedRenderSec": null,
+        "wallSec": 44.56,
+        "log": "checks/render-v004.log"
+      },
+      "changes": "发票完整留在画面里，去掉第二步开头的红色方块，加低声配乐和收尾尾音，「税率」不再和背景字重叠。",
+      "reviewStatus": "candidate-unreviewed",
+      "reviewTimelineSha256": "09e557240e9c2314a4d8d80e020e0fd005e74b598dd460078a692795820961e6",
       "reviewFormat": {
         "width": 1080,
         "height": 1920,
@@ -203,6 +230,37 @@
       "status": "awaiting_review",
       "at": "2026-12-23T01:12:14",
       "runId": "RUN-20261223-011214-ade1"
+    },
+    {
+      "status": "revising",
+      "at": "2026-12-23T21:06:41",
+      "runId": "RUN-20261223-210641-1b7a",
+      "note": "发票完整留在画面里，去掉第二步开头的红色方块，加低声配乐和收尾尾音，「税率」不再和背景字重叠。"
+    },
+    {
+      "status": "implemented",
+      "at": "2026-12-23T21:06:41",
+      "runId": "RUN-20261223-210641-b8cc"
+    },
+    {
+      "status": "previewed",
+      "at": "2026-12-23T21:06:43",
+      "runId": "RUN-20261223-210643-6a91"
+    },
+    {
+      "status": "checked",
+      "at": "2026-12-23T21:06:43",
+      "runId": "RUN-20261223-210643-d810"
+    },
+    {
+      "status": "rendered",
+      "at": "2026-12-23T21:07:28",
+      "runId": "RUN-20261223-210728-1cff"
+    },
+    {
+      "status": "awaiting_review",
+      "at": "2026-12-23T21:07:37",
+      "runId": "RUN-20261223-210737-bf05"
     }
   ],
   "notes": "S11-T3 第一条真实任务（Claude 自拟脚本，非用户下发）。v002 已交付待用户验收；占位配音，正式发布前需换真人配音并重新对齐。过程与卡点见 specs/S11-agent-workbench/evidence/t3-first-task.md",

@@ -1,10 +1,8 @@
 {
   "tool": "check_output",
   "status": "needs-review",
-  "runId": "RUN-20261223-145527-def5",
-  "artifacts": [
-    "projects/P-TASK-20261208-01/checks/output.json"
-  ],
+  "runId": "RUN-20261223-210728-ca5d",
+  "artifacts": [],
   "issues": [],
   "checks": [
     {
@@ -43,16 +41,16 @@
       "name": "loudness",
       "state": "pass",
       "value": {
-        "I": -16.0,
-        "LRA": 1.2,
-        "TP": -3.7
+        "I": -15.9,
+        "LRA": 1.0,
+        "TP": -3.1
       },
       "detail": "S0 暂定目标 -16.0±2.0 LUFS，TP ≤ -1.0 dBTP"
     },
     {
       "name": "clipping",
       "state": "pass",
-      "value": -3.7,
+      "value": -3.1,
       "detail": "真峰值 ≥ 0 dBFS 判削波"
     },
     {
@@ -61,45 +59,17 @@
       "value": [
         {
           "kind": "level",
-          "frame": 8,
+          "frame": 3,
+          "end": 5,
+          "tier": "info",
+          "db": 1.0
+        },
+        {
+          "kind": "level",
+          "frame": 9,
           "end": 10,
           "tier": "info",
-          "db": 0.4
-        },
-        {
-          "kind": "level",
-          "frame": 18,
-          "end": 19,
-          "tier": "info",
-          "db": -0.6
-        },
-        {
-          "kind": "level",
-          "frame": 38,
-          "end": 39,
-          "tier": "info",
-          "db": -1.3
-        },
-        {
-          "kind": "level",
-          "frame": 58,
-          "end": 59,
-          "tier": "info",
-          "db": -0.3
-        },
-        {
-          "kind": "level",
-          "frame": 70,
-          "end": 71,
-          "tier": "info",
-          "db": -0.1
-        },
-        {
-          "kind": "level",
-          "frame": 72,
-          "end": 73,
-          "tier": "info",
-          "db": -0.1
+          "db": 1.4
         },
         {
           "kind": "level",
@@ -117,143 +87,17 @@
         },
         {
           "kind": "level",
-          "frame": 105,
-          "end": 106,
-          "tier": "info",
-          "db": 0.4
-        },
-        {
-          "kind": "level",
-          "frame": 112,
-          "end": 113,
-          "tier": "info",
-          "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 138,
-          "end": 139,
-          "tier": "info",
-          "db": -0.6
-        },
-        {
-          "kind": "level",
-          "frame": 142,
-          "end": 143,
+          "frame": 164,
+          "end": 165,
           "tier": "info",
           "db": -0.0
         },
         {
           "kind": "level",
-          "frame": 153,
-          "end": 154,
-          "tier": "info",
-          "db": -0.3
-        },
-        {
-          "kind": "level",
-          "frame": 164,
-          "end": 166,
-          "tier": "info",
-          "db": -0.1
-        },
-        {
-          "kind": "level",
-          "frame": 170,
-          "end": 171,
-          "tier": "info",
-          "db": 0.0
-        },
-        {
-          "kind": "level",
-          "frame": 178,
-          "end": 179,
-          "tier": "info",
-          "db": 0.6
-        },
-        {
-          "kind": "level",
-          "frame": 195,
-          "end": 196,
-          "tier": "info",
-          "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 202,
-          "end": 203,
-          "tier": "info",
-          "db": 0.3
-        },
-        {
-          "kind": "level",
-          "frame": 232,
-          "end": 233,
-          "tier": "info",
-          "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 234,
-          "end": 235,
-          "tier": "info",
-          "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 237,
+          "frame": 238,
           "end": 239,
           "tier": "info",
           "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 242,
-          "end": 243,
-          "tier": "info",
-          "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 256,
-          "end": 257,
-          "tier": "info",
-          "db": 0.1
-        },
-        {
-          "kind": "level",
-          "frame": 276,
-          "end": 277,
-          "tier": "info",
-          "db": -0.3
-        },
-        {
-          "kind": "level",
-          "frame": 297,
-          "end": 298,
-          "tier": "info",
-          "db": 0.3
-        },
-        {
-          "kind": "level",
-          "frame": 328,
-          "end": 329,
-          "tier": "info",
-          "db": -0.2
-        },
-        {
-          "kind": "level",
-          "frame": 338,
-          "end": 339,
-          "tier": "info",
-          "db": -0.2
-        },
-        {
-          "kind": "level",
-          "frame": 345,
-          "end": 346,
-          "tier": "info",
-          "db": -0.1
         },
         {
           "kind": "level",
@@ -267,161 +111,28 @@
           "frame": 376,
           "end": 377,
           "tier": "info",
-          "db": 0.2
-        },
-        {
-          "kind": "level",
-          "frame": 394,
-          "end": 395,
-          "tier": "info",
           "db": 0.3
         },
         {
           "kind": "level",
-          "frame": 405,
-          "end": 407,
-          "tier": "info",
-          "db": -0.2
-        },
-        {
-          "kind": "level",
-          "frame": 411,
-          "end": 412,
-          "tier": "info",
-          "db": 0.1
-        },
-        {
-          "kind": "level",
-          "frame": 418,
-          "end": 419,
-          "tier": "info",
-          "db": 0.4
-        },
-        {
-          "kind": "level",
-          "frame": 429,
-          "end": 430,
-          "tier": "info",
-          "db": 0.1
-        },
-        {
-          "kind": "level",
-          "frame": 436,
-          "end": 437,
-          "tier": "info",
-          "db": 0.1
-        },
-        {
-          "kind": "level",
-          "frame": 440,
-          "end": 441,
-          "tier": "info",
-          "db": -0.6
-        },
-        {
-          "kind": "level",
-          "frame": 442,
-          "end": 443,
-          "tier": "info",
-          "db": -0.0
-        },
-        {
-          "kind": "level",
-          "frame": 458,
-          "end": 459,
-          "tier": "info",
-          "db": 0.4
-        },
-        {
-          "kind": "level",
-          "frame": 483,
-          "end": 484,
-          "tier": "info",
-          "db": 0.9
-        },
-        {
-          "kind": "level",
-          "frame": 494,
+          "frame": 495,
           "end": 496,
           "tier": "info",
-          "db": -0.3
-        },
-        {
-          "kind": "level",
-          "frame": 514,
-          "end": 515,
-          "tier": "info",
-          "db": -0.1
+          "db": -0.4
         },
         {
           "kind": "level",
           "frame": 520,
           "end": 521,
           "tier": "info",
-          "db": -0.5
-        },
-        {
-          "kind": "level",
-          "frame": 522,
-          "end": 523,
-          "tier": "info",
-          "db": -0.5
-        },
-        {
-          "kind": "level",
-          "frame": 542,
-          "end": 543,
-          "tier": "info",
-          "db": -0.0
-        },
-        {
-          "kind": "level",
-          "frame": 561,
-          "end": 563,
-          "tier": "info",
-          "db": -0.5
-        },
-        {
-          "kind": "level",
-          "frame": 572,
-          "end": 573,
-          "tier": "info",
-          "db": -0.3
-        },
-        {
-          "kind": "level",
-          "frame": 578,
-          "end": 579,
-          "tier": "info",
-          "db": -0.3
-        },
-        {
-          "kind": "level",
-          "frame": 590,
-          "end": 592,
-          "tier": "info",
-          "db": -0.1
-        },
-        {
-          "kind": "level",
-          "frame": 596,
-          "end": 598,
-          "tier": "info",
-          "db": 0.4
+          "db": -0.6
         },
         {
           "kind": "level",
           "frame": 622,
           "end": 623,
           "tier": "info",
-          "db": 0.1
-        },
-        {
-          "kind": "level",
-          "frame": 624,
-          "end": 625,
-          "tier": "info",
-          "db": 0.1
+          "db": 0.0
         },
         {
           "kind": "level",
@@ -429,27 +140,6 @@
           "end": 643,
           "tier": "info",
           "db": -0.0
-        },
-        {
-          "kind": "level",
-          "frame": 648,
-          "end": 649,
-          "tier": "info",
-          "db": 0.3
-        },
-        {
-          "kind": "level",
-          "frame": 688,
-          "end": 689,
-          "tier": "info",
-          "db": 0.0
-        },
-        {
-          "kind": "level",
-          "frame": 705,
-          "end": 706,
-          "tier": "info",
-          "db": -101.4
         }
       ],
       "detail": "真峰值、前后音量突变与短促爆音。正常说话起落和节拍只作参考，不要求处理"
@@ -457,20 +147,15 @@
     {
       "name": "silence",
       "state": "pass",
-      "value": [
-        [
-          23.507625,
-          26.005333
-        ]
-      ],
+      "value": [],
       "detail": "无中段长静音"
     },
     {
       "name": "edge-silence",
-      "state": "needs-review",
+      "state": "pass",
       "value": {
         "headSec": 0.0,
-        "tailSec": 2.498
+        "tailSec": 0.068
       },
       "detail": "首 ≤ 1.0s、尾 ≤ 1.5s；有意的落版/静帧须在 storyboard 说明"
     },
@@ -504,9 +189,9 @@
     }
   ],
   "metrics": {
-    "sha256": "eb0d99bbd15cd00fe5cd1e65322f9f945668b5b9299c5c4ca7a1b3d66b1fa0ca",
+    "sha256": "066767c31a777e56b9e00c816d4b08cec48089bb6cdf88c978021ca735a4125f",
     "frames": 780,
-    "durationMs": 8252
+    "durationMs": 8602
   },
   "nextAction": "按失败项修复后重检"
 }
