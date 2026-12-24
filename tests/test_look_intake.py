@@ -207,6 +207,28 @@ def test_unsafe_or_unsteady_html_is_refused(html_env, old, new, say):
     assert say in "；".join(r["bad"]), r["bad"]
 
 
+def test_comment_does_not_count_as_unsteady(html_env):
+    root, work, f = html_env
+    f.write_text(HTML.read_text("utf-8").replace("window.DURATION = 6;", "window.DURATION = 6; // 没有用 Math.random"), "utf-8")
+    assert not intake.scan(root, work, "EX03")[0]["items"][0]["bad"]
+
+
+def test_progress_follows_delivery(env):
+    """交了、退回、重新交，进度都跟着变；没有变化就不重写。"""
+    root, work, out = env
+    say = lambda: next(x for x in (work / "任务总表.csv").read_text("utf-8-sig").splitlines() if x.startswith("EX01"))
+    seen = intake.refresh(root, work)
+    assert "已交付，待审核" in say() and "EX01" not in (work / "现在发给Gemini.txt").read_text("utf-8")
+    intake.reject(root, work, "EX01", "重做")
+    assert "要返工" in say() and not (out / "完成.txt").exists() and "EX01_返工指令" in (work / "现在发给Gemini.txt").read_text("utf-8")
+    seen = intake.refresh(root, work, seen)
+    (work / "任务总表.csv").unlink()
+    assert intake.refresh(root, work, seen) == seen and not (work / "任务总表.csv").exists()
+    (out / "完成.txt").write_text("EX01 返工完成", "utf-8")
+    intake.refresh(root, work, seen)
+    assert "已交付，待审核" in say()
+
+
 def test_pairs_and_videos_say_what_must_be_seen():
     """对照图和视频要列出能答“是”或“否”的条件，提示词写结果，不写“其他不变，改成某某”。"""
     for t in intake.plan(ROOT)["tasks"]:

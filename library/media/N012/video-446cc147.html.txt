@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>人物条</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #d6dfd8; }
+  .stage { position: relative; width: 1920px; height: 1080px; }
+  .bg-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+  .lower-third { position: absolute; left: 130px; bottom: 130px; height: 156px; }
+  .accent-line {
+    position: absolute; left: 0; top: 4px; width: 8px; height: 148px;
+    background: #b44a32; transform-origin: bottom center;
+  }
+  .text-col { position: absolute; left: 32px; top: 0; width: 780px; }
+  .mask { overflow: hidden; }
+  .name-mask { height: 84px; margin-bottom: 10px; }
+  .role-mask { height: 62px; }
+  .name {
+    display: block; font-family: "Songti SC", "Noto Serif SC", serif;
+    font-size: 68px; line-height: 84px; font-weight: 700; color: #1c2520;
+    white-space: nowrap;
+  }
+  .role {
+    display: block; font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 42px; line-height: 62px; font-weight: 400; color: #415047;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- 代替采访画面的浅灰绿底与右侧人物半身剪影（人物区域 x: 1120..1760，与左下人物条留白超过 170px） -->
+  <svg class="bg-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="1920" height="1080" fill="#d6dfd8" />
+    <!-- 简洁室内墙面层次 -->
+    <rect x="0" y="0" width="660" height="1080" fill="#cdd7cf" />
+    <rect x="0" y="840" width="1920" height="240" fill="#c7d2ca" />
+    <!-- 右侧受访者半身剪影 -->
+    <g fill="#4a5850">
+      <!-- 头部 -->
+      <ellipse cx="1435" cy="370" rx="112" ry="136" />
+      <!-- 发际轮廓 -->
+      <path d="M1328,350 C1326,265 1378,220 1445,222 C1515,224 1554,274 1550,358 C1530,310 1495,286 1435,288 C1378,290 1344,316 1328,350 Z" />
+      <!-- 颈部 -->
+      <rect x="1390" y="485" width="90" height="85" />
+      <!-- 肩部与上半身 -->
+      <path d="M1125,1080 L1145,735 C1155,635 1235,580 1355,556 L1515,556 C1635,580 1715,635 1728,735 L1750,1080 Z" />
+    </g>
+  </svg>
+
+  <!-- 左下安全区内的人物条（x: 130..942, y: 794..950） -->
+  <div class="lower-third">
+    <div class="accent-line" id="bar"></div>
+    <div class="text-col">
+      <div class="mask name-mask"><span class="name" id="nameText">林晚舟</span></div>
+      <div class="mask role-mask"><span class="role" id="roleText">旧书修复师，从业二十六年</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  window.DURATION = 6;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));  // 这段时间走了多少，0 到 1
+  const out = (x) => 1 - Math.pow(1 - x, 4);                      // 先快后慢，用于进场
+  const inn = (x) => x * x * x;                                   // 先慢后快，用于退场
+
+  const bar = document.getElementById("bar");
+  const nameText = document.getElementById("nameText");
+  const roleText = document.getElementById("roleText");
+
+  window.render = (t) => {
+    // 进场：0.4-0.9 竖线长出；0.8-1.4 姓名揭开；1.1-1.7 身份揭开
+    // 静止：1.7-4.8 完全静止（3.1 秒）
+    // 退场（与进场相反）：4.8-5.15 身份收回；4.9-5.25 姓名收回；5.2-5.5 竖线缩短消失
+    const barIn = out(span(t, 0.4, 0.9));
+    const barOut = inn(span(t, 5.2, 5.5));
+    const barScale = barIn * (1 - barOut);
+
+    const nameIn = out(span(t, 0.8, 1.4));
+    const nameOut = inn(span(t, 4.9, 5.25));
+    const nameX = -105 * (1 - nameIn) - 105 * nameOut;
+
+    const roleIn = out(span(t, 1.1, 1.7));
+    const roleOut = inn(span(t, 4.8, 5.15));
+    const roleX = -105 * (1 - roleIn) - 105 * roleOut;
+
+    bar.style.transform = `scaleY(${barScale.toFixed(4)})`;
+    nameText.style.transform = `translateX(${nameX.toFixed(2)}%)`;
+    roleText.style.transform = `translateX(${roleX.toFixed(2)}%)`;
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

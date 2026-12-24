@@ -25,6 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
@@ -138,17 +139,25 @@ def _state(root: Path, work: Path, t: dict[str, Any], p: dict[str, Any], st: dic
     if p["types"][t["type"]].get("off"):
         return "不派给 Gemini"
     note = d / "交付/完成.txt"
-    if got == "rejected":  # 返工完成以后算重新交付
-        return "已交付，待审核" if note.is_file() and "返工" in note.read_text("utf-8", errors="ignore") and note.stat().st_mtime > (work / "审核结果" / f"{t['id']}_返工指令.txt").stat().st_mtime else "要返工"
-    if note.is_file():
+    if note.is_file():  # 退回时会删掉旧的完成标记，所以有它就是新交的
         return "已交付，待审核"
-    return "未展开" if not d.is_dir() else "可以开始" if _open(p, t) else "等试产通过"
+    if got == "rejected":
+        return "要返工"
+    if not d.is_dir():
+        return "未展开"
+    return "等试产通过" if not _open(p, t) else "做到一半" if any(x for x in (d / "交付").glob("*") if not x.name.startswith(".")) else "可以开始"
+
+
+def _got(root: Path, work: Path, t: dict[str, Any]) -> int:
+    """要交的文件已经有几个。"""
+    have = {x.stem for x in (task_dir(root, work, t) / "交付").glob("*") if x.is_file()}
+    return sum(Path(f["file"]).stem in have for it in t["items"] for f in _wants(t, it))
 
 
 def _launch(root: Path, work: Path) -> None:
     """现在该发给 Gemini 的话，全在一个文件里。一段管一批，做完的自动不再出现。"""
     p, st, segs = plan(root), ledger(root)["tasks"], []
-    todo = [(t, s) for t in p["tasks"] if (s := _state(root, work, t, p, st)) in ("可以开始", "要返工")]
+    todo = [(t, s) for t in p["tasks"] if (s := _state(root, work, t, p, st)) in ("可以开始", "做到一半", "要返工")]
     packs: list[list[Any]] = []  # 批次 0 自成一段，其余按批次拼到 12 个任务以内
     for b in sorted({t["batch"] for t, _ in todo}):
         part = [x for x in todo if x[0]["batch"] == b]
@@ -160,7 +169,9 @@ def _launch(root: Path, work: Path) -> None:
         rows = [f"{n}. {t['id']} {t['title']}：" + (f"返工，读「审核结果/{t['id']}_返工指令.txt」" if s == "要返工" else f"读「{task_dir(root, work, t).relative_to(work)}/任务.md」") for n, (t, s) in enumerate(pack, 1)]
         segs.append(f"请连续完成下面 {len(rows)} 个任务，中间不用等我确认。先读「00_先读我.md」。\n\n" + "\n".join(rows) + "\n\n每开始一个任务，都重新读它自己的那份要求，不要沿用上一个任务的做法。文件只写进那个任务的「交付」文件夹。一个任务全部做完，写好它的 完成.txt，再做下一个。"
                     "额度用完就停下，告诉我做到哪个任务的哪一条。我说“继续”时，从还没做完的那条接着做。全部做完后，列出每个任务做完几条、哪些没做到。")
-    L = ["把虚线之间的整段发给 Gemini，一段做完再发下一段。最好每段新开一个对话。这几行说明不用发。\n" if segs else "现在没有要发给 Gemini 的任务。\n"]
+    count = Counter(_state(root, work, t, p, st) for t in p["tasks"])
+    L = ["进度：" + "，".join(f"{k} {count[k]} 个" for k in ("已导入", "已交付，待审核", "要返工", "做到一半", "可以开始", "等试产通过", "未展开") if count[k]) + "。每个任务的情况看「任务总表.csv」。\n",
+         "把虚线之间的整段发给 Gemini，一段做完再发下一段。最好每段新开一个对话。这几行说明不用发。\n" if segs else "现在没有要发给 Gemini 的任务。\n"]
     L += [f"【第 {n} 段】\n----------\n{x}\n----------\n" for n, x in enumerate(segs, 1)]
     (work / "现在发给Gemini.txt").write_text("\n".join(L), "utf-8")
 
@@ -209,16 +220,26 @@ def table(root: Path, work: Path) -> Path:
     """任务总表。每次派任务、审核后重写，用户只看这一张。"""
     p, st, buf = plan(root), ledger(root)["tasks"], io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["任务号", "批次", "优先级", "类型", "任务", "目标库", "条数", "文件数", "谁来做", "状态", "任务文件夹"])
+    w.writerow(["任务号", "批次", "优先级", "类型", "任务", "目标库", "条数", "文件数", "已交文件", "谁来做", "状态", "任务文件夹"])
     for t in p["tasks"]:
         d = task_dir(root, work, t)
         state = _state(root, work, t, p, st)
         w.writerow([t["id"], f"{t['batch']} {p['batches'][str(t['batch'])]['name']}", p["batches"][str(t["batch"])]["priority"], p["types"][t["type"]]["name"], t["title"], f"{t['lib']} {tax.libs(root)[t['lib']]['name']}",
-                    len(t["items"]), sum(len(x.get("files") or []) for x in t["items"]), t.get("who", "Gemini"), state, str(d.relative_to(work)) if d.is_dir() else ""])
+                    len(t["items"]), sum(len(x.get("files") or []) for x in t["items"]), _got(root, work, t), t.get("who", "Gemini"), state, str(d.relative_to(work)) if d.is_dir() else ""])
     f = work / "任务总表.csv"
     f.write_text("\ufeff" + buf.getvalue(), "utf-8")
     _launch(root, work)
     return f
+
+
+def refresh(root: Path, work: Path, seen: Any = None) -> Any:
+    """交付文件有变化才重写任务总表。工作台每半分钟调一次，Gemini 做完一个，进度就跟着变。"""
+    if not (work / "任务").is_dir():
+        return seen
+    now = (hash(tuple(sorted(str(x.relative_to(work)) for x in (work / "任务").glob("*/*/交付/*")))), (lib.base(root) / "production/plan.json").stat().st_mtime_ns)
+    if now != seen:
+        table(root, work)
+    return now
 
 
 # ---------------------------------------------------------------- 查交付
@@ -276,7 +297,7 @@ def record(work: Path, f: Path) -> tuple[Path | None, list[str]]:
             return None, [f"{f.name} 录不出来，可能卡死"]
         note.write_text(json.dumps(d, ensure_ascii=False), "utf-8")
     d = lib.read_json(note, {}) or {}
-    bad = [f"{f.name}：{x}" for x in d.get("problems") or []] + ([f"{f.name} 用了不稳定的写法：{'、'.join(sorted(hit))}"] if (hit := {m[0] for m in UNSTEADY.finditer(code)}) else [])
+    bad = [f"{f.name}：{x}" for x in d.get("problems") or []] + ([f"{f.name} 用了不稳定的写法：{'、'.join(sorted(hit))}"] if (hit := {m[0] for m in UNSTEADY.finditer(re.sub(r"/\*.*?\*/|<!--.*?-->|(?<![:\"'])//[^\n]*", "", code, flags=re.S))}) else [])
     return (out if d.get("ok") else None), bad or ([] if d.get("ok") else [f"{f.name} 录不出来"])
 
 
@@ -537,7 +558,8 @@ def reject(root: Path, work: Path, task_id: str, why: str) -> Path:
     f = work / "审核结果" / f"{task_id}_返工指令.txt"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(f"请返工任务 {task_id}。先读「{where}/任务.md」，只改下面列出的问题，其他文件不要动。\n\n审核意见：\n{why.strip()}\n" + (f"\n自动检查发现：\n" + "\n".join(rows) + "\n" if rows else "")
-                 + f"\n改好后覆盖「{where}/交付/」里的同名文件，更新 条目.json，再把 完成.txt 的内容改成“{task_id} 返工完成”。\n", "utf-8")
+                 + f"\n改好后覆盖「{where}/交付/」里的同名文件，更新 条目.json，最后在「{where}/交付/」里新建 完成.txt，写一行：{task_id} 返工完成。没改好就不要建。\n", "utf-8")
+    (work / where / "交付/完成.txt").unlink(missing_ok=True)  # 旧标记留着，会被当成已经做完
     led = ledger(root)
     led["tasks"][task_id] = {"state": "rejected", "why": why.strip(), "at": lib.now()}
     _save_ledger(root, led)

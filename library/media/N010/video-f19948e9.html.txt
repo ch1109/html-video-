@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>缓慢推近</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #1c1a1f; }
+  svg { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景层：傍晚墙面、地板与蓝色窗户（放大约 1.5 倍） -->
+  <g id="bgLayer">
+    <rect x="-400" y="-250" width="2720" height="1000" fill="#29272e" />
+    <rect x="-400" y="750" width="2720" height="600" fill="#1d1b20" />
+    <rect x="-400" y="742" width="2720" height="16" fill="#35323b" />
+    <!-- 墙面柔和挂画轮廓（低对比中性色） -->
+    <rect x="440" y="250" width="160" height="210" fill="#232128" stroke="#36333d" stroke-width="5" />
+    <!-- 蓝色傍晚窗户 -->
+    <g id="window">
+      <rect x="740" y="170" width="440" height="350" fill="#365578" />
+      <!-- 窗外傍晚天色分层（纯色块） -->
+      <rect x="740" y="170" width="440" height="145" fill="#2b4566" />
+      <rect x="740" y="395" width="440" height="125" fill="#46698c" />
+      <!-- 窗外远景建筑剪影 -->
+      <path d="M740,520 L740,445 L805,445 L805,418 L868,418 L868,458 L935,458 L935,405 L1010,405 L1010,442 L1085,442 L1085,424 L1180,424 L1180,520 Z" fill="#1e3147" />
+      <!-- 窗框与窗格 -->
+      <rect x="740" y="170" width="440" height="350" fill="none" stroke="#1b1a20" stroke-width="18" />
+      <rect x="954" y="170" width="12" height="350" fill="#1b1a20" />
+      <rect x="740" y="348" width="440" height="12" fill="#1b1a20" />
+      <!-- 窗台 -->
+      <rect x="720" y="520" width="480" height="18" fill="#393640" />
+    </g>
+  </g>
+
+  <!-- 中景层：木桌与亮着的台灯（放大约 3.15 倍，台灯高由 155px 增至约 488px） -->
+  <g id="midLayer">
+    <!-- 台灯洒在桌面与后方的柔和暖光锥（低透明度平涂，无发光滤镜） -->
+    <polygon points="942,516 1018,516 1110,602 850,602" fill="#f3c978" fill-opacity="0.18" />
+    <!-- 木桌 -->
+    <rect x="735" y="600" width="450" height="22" rx="2" fill="#6d4c36" />
+    <rect x="735" y="616" width="450" height="6" fill="#4e3424" />
+    <rect x="768" y="622" width="18" height="210" fill="#4e3424" />
+    <rect x="1134" y="622" width="18" height="210" fill="#4e3424" />
+    <!-- 桌上一本合上的书 -->
+    <rect x="820" y="586" width="84" height="14" rx="2" fill="#3e4b59" />
+    <rect x="824" y="590" width="76" height="4" fill="#d9d2c5" />
+    <!-- 台灯（y: 445..600，高 155px，居中于 x=980） -->
+    <g id="lamp">
+      <!-- 底座 -->
+      <rect x="944" y="588" width="72" height="12" rx="4" fill="#2d292d" />
+      <rect x="960" y="581" width="40" height="8" rx="3" fill="#3d383e" />
+      <!-- 灯杆 -->
+      <rect x="976" y="512" width="8" height="70" fill="#8b7968" />
+      <!-- 拉线开关 -->
+      <line x1="996" y1="516" x2="996" y2="546" stroke="#b5a390" stroke-width="2" />
+      <circle cx="996" cy="549" r="3.5" fill="#d8c3a5" />
+      <!-- 亮着的暖黄灯罩 -->
+      <polygon points="948,445 1012,445 1034,516 926,516" fill="#f2c46d" />
+      <polygon points="948,445 972,445 960,516 926,516" fill="#f7d58d" />
+      <!-- 灯罩下沿暗边与灯泡微亮 -->
+      <ellipse cx="980" cy="516" rx="54" ry="6" fill="#ffe4a3" />
+      <rect x="946" y="443" width="68" height="4" rx="2" fill="#b88940" />
+    </g>
+  </g>
+
+  <!-- 前景层：左侧深绿色盆栽植物（初始高 760px 占画面七成，放大 3.6 倍并从左边滑出） -->
+  <g id="fgLayer">
+    <!-- 陶土花盆 -->
+    <polygon points="180,820 430,820 395,1020 215,1020" fill="#593c2e" />
+    <rect x="165" y="795" width="280" height="32" rx="4" fill="#6b4938" />
+    <rect x="180" y="827" width="250" height="8" fill="#422b20" />
+    <!-- 植物主茎与叶片（y: 260..800，x: 110..560） -->
+    <path d="M305,795 Q295,620 260,460" stroke="#183324" stroke-width="14" fill="none" stroke-linecap="round" />
+    <path d="M315,795 Q340,610 400,450" stroke="#1d3d2b" stroke-width="14" fill="none" stroke-linecap="round" />
+    <path d="M295,795 Q240,660 190,540" stroke="#152b1e" stroke-width="12" fill="none" stroke-linecap="round" />
+    <!-- 后排深绿大叶 -->
+    <path d="M290,520 C210,430 160,330 230,260 C310,300 345,420 305,520 Z" fill="#183625" />
+    <path d="M345,510 C390,390 455,310 520,285 C525,380 460,475 360,525 Z" fill="#1d402c" />
+    <!-- 中排叶片 -->
+    <path d="M265,640 C165,575 110,490 128,415 C220,440 285,530 280,635 Z" fill="#234c35" />
+    <path d="M335,625 C430,555 510,500 560,465 C545,560 465,635 345,650 Z" fill="#28573d" />
+    <!-- 前排近景叶片 -->
+    <path d="M280,745 C180,705 120,645 115,585 C205,600 275,660 295,740 Z" fill="#1b3b29" />
+    <path d="M330,745 C425,695 495,650 535,610 C515,695 445,755 340,765 Z" fill="#204530" />
+    <path d="M300,680 C275,550 285,410 345,320 C395,415 390,565 320,685 Z" fill="#2b5e42" />
+  </g>
+</svg>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));  // 这段时间走了多少，0 到 1
+  const out = (x) => 1 - Math.pow(1 - x, 4);                      // 先快后慢，用于进场
+  const inn = (x) => x * x * x;                                   // 先慢后快，用于退场
+
+  const bgLayer = document.getElementById("bgLayer");
+  const midLayer = document.getElementById("midLayer");
+  const fgLayer = document.getElementById("fgLayer");
+
+  // 以画面中心 (960, 540) 为光轴中心做缩放
+  const scaleAroundCenter = (s) => `translate(960 540) scale(${s.toFixed(4)}) translate(-960 -540)`;
+
+  window.render = (t) => {
+    // 0-1s 静止，1-7s 匀速向前推进，7-8s 停稳
+    const p = span(t, 1, 7);
+    const bgScale = 1 + 0.5 * p;    // 1.0 -> 1.5 倍（窗和墙）
+    const midScale = 1 + 2.15 * p;  // 1.0 -> 3.15 倍（木桌和台灯）
+    const fgScale = 1 + 2.6 * p;    // 1.0 -> 3.6 倍（左侧前景植物，4.6s 前彻底从左侧滑出）
+
+    bgLayer.setAttribute("transform", scaleAroundCenter(bgScale));
+    midLayer.setAttribute("transform", scaleAroundCenter(midScale));
+    fgLayer.setAttribute("transform", scaleAroundCenter(fgScale));
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

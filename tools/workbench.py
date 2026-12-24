@@ -12,6 +12,8 @@ import json
 import mimetypes
 import re
 import sys
+import time
+import threading
 import urllib.parse
 import webbrowser
 from email.parser import BytesParser
@@ -790,6 +792,18 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         self._safe_handle("DELETE")
 
 
+def _watch_intake(root: Path) -> None:
+    """灵感库外部内容的进度表：交付文件有变化就重写。出错不影响工作台。"""
+    from tools import look_intake
+    seen = None
+    while True:
+        try:
+            seen = look_intake.refresh(root, root.parent / look_intake.WORK, seen)
+        except Exception as e:  # noqa: BLE001
+            print(f"灵感库进度没更新：{e}", file=sys.stderr, flush=True)
+        time.sleep(30)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1", help="监听主机（默认仅本机回环 127.0.0.1）")
@@ -816,6 +830,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"工作区根目录：{root}", flush=True)
     if args.open:
         webbrowser.open(url)
+    threading.Thread(target=_watch_intake, args=(root,), daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

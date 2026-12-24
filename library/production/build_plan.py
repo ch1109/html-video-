@@ -6,13 +6,13 @@ from pathlib import Path
 NO = "画面里不要出现任何文字、标志、水印、名人或真实品牌。"
 A = "山脚下的小车站，一个人提着旧箱子等车，长椅上坐着一只猫，远处有山"  # 所有图片风格共用的主体，方便横向比较
 BATCHES = {"0": ("试产", "最高"), "1": ("图片风格补图", "高"), "2": ("运镜转场剪辑特效", "高"), "3": ("构图平面色彩摄影灯光", "中"), "4": ("节奏叙事音乐音效", "中"), "5": ("案例线索", "低"), "6": ("HTML效果", "高")}
-OPEN = "01234"  # 开放的批次。html 类型试产（G009、G010）通过后，把 TYPES 里的 trial 去掉
+OPEN = "012346"  # 开放的批次。没试产过的新类型在 TYPES 里标 trial，只放批次 0，通过后去掉
 # off：不派给 Gemini（用户 2026-12-24 定：视频和音频不让它做）。编号保留，以后由本方或用户处理
 TYPES = {
     "style-image": {"name": "图片风格补图", "template": "image", "minSide": 1024},
     "image": {"name": "静态示例图", "template": "still", "minSide": 1024},
     "pair-image": {"name": "同主体两张对照", "template": "pair", "minSide": 1024},
-    "html": {"name": "HTML 效果加详情文字", "template": "html", "seconds": [4, 12], "trial": True},
+    "html": {"name": "HTML 效果加详情文字", "template": "html", "seconds": [4, 12]},
     "ab-video": {"name": "前后两段镜头", "template": "ab", "off": True, "seconds": [2, 12]},
     "text": {"name": "只写文字", "template": "structure"},
     "music": {"name": "音乐片段", "template": "music", "off": True, "seconds": [10, 90]},
