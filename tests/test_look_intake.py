@@ -229,6 +229,13 @@ def test_progress_follows_delivery(env):
     assert "已交付，待审核" in say()
 
 
+def test_samples_say_why_worth_using():
+    """样例要让人看完就明白为什么值得用。已有风格补图的说明在库里，不重复写。"""
+    p = json.loads((ROOT / "library/production/plan.json").read_text("utf-8"))
+    bare = [f"{t['id']} {x['name']}" for t in p["tasks"] if t["batch"] and t["type"] in ("html", "image", "pair-image") for x in t["items"] if not x.get("why")]
+    assert not bare
+
+
 def test_pairs_and_videos_say_what_must_be_seen():
     """对照图和视频要列出能答“是”或“否”的条件，提示词写结果，不写“其他不变，改成某某”。"""
     for t in intake.plan(ROOT)["tasks"]:

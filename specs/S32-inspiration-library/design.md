@@ -20,7 +20,7 @@
 
 先读 `library/production/pitfalls.md`。
 
-1. `look_intake.py scan <批次>`，再 `sheet <批次>` 打开审核页，**逐条真看、真听**。
+1. `look_intake.py scan <批次>`，再 `sheet <批次>` 打开审核页，**逐条真看、真听**。先不看说明只看样例：看完能不能明白为什么值得用这个手法？不能就返工，其他都对也不算合格。每条该让人明白什么，写在清单的 `why` 里。
 2. 文字要改的，把整份 `条目.json` 改好存到 `审核结果/定稿/<任务号>.json`，导入时优先用它。
 3. 合格的 `accept <任务号>`，不合格的 `reject <任务号> --why "…"`，把返工指令交给用户。
 4. 返工原因若是指令没写清，改 `library/production/templates/` 里的模板，不要只改这一次。

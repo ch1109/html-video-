@@ -45,7 +45,7 @@ ROLE = {v: k for k, v in media.ROLES.items()}
 # 交付用中文键，外部工具和用户都看得懂；这里对到库里的字段
 LISTS = {"识别特征": "core", "常见错误": "mistakes", "常见叫法": "aliases", "不适合": "unfit", "前提": "limits"}
 DIM = {v: k for k, v in lib.DIMS.items()}
-KNOWN = {"自查", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的"}
+KNOWN = {"自查", "为什么值得用", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的"}
 # 说了等于没说的词。出现就要求换成看得见的描述
 FLUFF = ("高级感", "质感拉满", "视觉冲击力", "氛围感拉满", "赋能", "打造", "极致", "完美呈现", "引人入胜", "令人惊叹", "淋漓尽致", "独特魅力", "无缝衔接", "沉浸式体验", "震撼", "赏心悦目")
 # HTML 效果里不许有的东西：联网、存数据、开窗口、嵌别的页面、运行拼出来的代码
@@ -97,6 +97,8 @@ def _example(t: dict[str, Any], rules: dict[str, Any], known: dict[str, Any]) ->
     row["文件"] = [{"文件名": f["file"], "用途": media.ROLES[f["role"]], "主体": f["subject"], "画面说明": "……", "生成提示词": "……", "工具": "……"} for f in _wants(t, it)]
     if it.get("check"):
         row["自查"] = {x: "是 / 否，在画面哪里看到的" for x in it["check"]}
+    if it.get("why"):
+        row["为什么值得用"] = "只看成品，用一两句话写：没用它会怎样，用了以后哪里变好"
     return {"任务": t["id"], "条目": [{**row, "没做到的": ""}]}
 
 
@@ -113,6 +115,8 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
         if old:
             core = (old.get("spec") or {}).get("core") or []
             L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。`参考/` 里如果有图，那是用网页画的示意，只看画法，不要照抄它的构图和主体。")
+        if it.get("why"):
+            L.append(f"- **看完要明白**：{it['why']}。")
         for f in _wants(t, it):
             L.append(f"- 文件 `{f['file']}`，用途「{media.ROLES[f['role']]}」，主体「{f['subject']}」。\n  生成提示词：{f['prompt']}")
         if it.get("check"):
@@ -431,6 +435,8 @@ def scan_task(root: Path, work: Path, t: dict[str, Any], every: dict[str, Any], 
                     seen.append((h, f.name))
             files.append({"path": str(f), "code": str(code) if code else "", "want": want, "meta": {k: str(meta.get(k) or "") for k in ("主体", "画面说明", "生成提示词", "工具")}, "info": info})
         seen_it = row.get("自查") if isinstance(row.get("自查"), dict) else {}
+        if it.get("why"):
+            warn.append(f"看完要明白：{it['why']}。对方看出的：{str(row.get('为什么值得用') or '没写')[:200]}")
         if it.get("check"):
             if miss := [x for x in it["check"] if not str(seen_it.get(x) or "").strip().startswith("是")]:
                 warn.append(f"自查没写“是”的：{'；'.join(miss)}，看图时重点核对")
