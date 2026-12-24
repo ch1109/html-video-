@@ -1,0 +1,293 @@
+{
+  "id": "S002",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "oneLine": "十根黑柱站在同一条横线上，其中一根直落到线下变成红色，大标题随后顶出",
+      "plain": "白底上先展开浅灰竖线，再画出一条粗横线。{t:0.9} 起十根黑柱从线后依次升起，排成一排。停一下后，最右边一根沿自己的栏位直直落到线下，落的同时变成红色。{t:3.7} 起两行大标题从下往上顶出，最后出现一行说明，画面停住供人读。",
+      "pro": "十二栏网格上的平面排印。柱、横线、标题和说明共用同一组栏线，只有展开、升起、直落三种位移，全部沿水平或垂直方向。红色是唯一强调色，只给发生变化的那一份。",
+      "principle": "一排相同的形状建立规则，一个离开队列的形状立刻被看见。数量、位置和颜色同时指向同一个事实，所以不用箭头也能读懂少了多少。",
+      "attention": "先被柱列吸引，再跟着落下的一根往下走，落点正好在标题右侧，视线顺势转向左边的大字。",
+      "mood": "冷静、准确，像一份排得很清楚的账。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "full",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "白底黑字红块的大字排版",
+        "用网格排得很整齐",
+        "少掉的那一份掉下来",
+        "海报一样的数据画面",
+        "一根柱子落下去"
+      ],
+      "terms": [
+        {
+          "zh": "栏线网格",
+          "en": "column grid",
+          "note": "把画面竖着分成等宽的栏，所有元素的边都落在栏线上"
+        },
+        {
+          "zh": "左齐右不齐",
+          "en": "flush left, ragged right",
+          "note": "每行从同一条左边开始，右边任其长短不一"
+        },
+        {
+          "zh": "遮罩顶出",
+          "en": "masked reveal",
+          "note": "文字从一条看不见的边后面升上来"
+        }
+      ],
+      "mistakes": [
+        "每样东西都用红色，看不出重点",
+        "标题居中，和栏线对不上",
+        "柱子弹跳或倾斜，失去准确感",
+        "柱高不一样，被当成柱状图去读数值",
+        "元素一起出现，看不出先后"
+      ],
+      "build": [
+        "纯白背景；左右页边为短边的 6.7%，页边之间等分 12 栏，13 条 1 像素浅灰 #dadada 竖线贯穿上下",
+        "粗横线：黑色 #111111，从左页边到右页边，y 43% 起，粗约画面高 1.1%",
+        "柱列：共 {p:total} 根，靠右排，每根占一栏，间隔约画面宽 0.6%，顶到 y 6.7%，底到横线；颜色 #111111",
+        "落下的柱：最右 {p:part} 根，落到横线下方同样高的位置，变为红 #e30613，占 x 89% 到 96%、y 44% 到 80%",
+        "左上角小字：“{p:stamp}”，x 3.7%、y 6%，字高约 3.1%",
+        "标题两行：“{p:headline}”（斜杠处换行），左缘 x 3.7%，从 y 47% 开始，特粗黑体，字高约 17% 到 22%，行距 1.12，宽度不越过落下的红柱",
+        "说明：“{p:sub}”，左缘同标题，底边 y 94%，字高约 3.1%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.12,
+          "action": "网格与横线展开",
+          "state": "竖线自上而下，横线自左向右",
+          "purpose": "先立规则",
+          "how": "竖线每条晚 0.03 秒，横线在 {t:0.2-0.9} 画完"
+        },
+        {
+          "from": 0.11,
+          "to": 0.26,
+          "action": "柱列依次升起",
+          "trigger": "横线画完",
+          "how": "每根 0.5 秒，依次晚 0.07 秒，快出慢停，从横线后面升上来"
+        },
+        {
+          "from": 0.26,
+          "to": 0.34,
+          "action": "停住",
+          "state": "一排完整的柱子",
+          "purpose": "让人数清原来有几份"
+        },
+        {
+          "from": 0.34,
+          "to": 0.42,
+          "action": "最右一根直落到线下",
+          "trigger": "停顿结束",
+          "state": "{t:2.75} 开始变红并下落",
+          "how": "0.55 秒，三次缓入缓出，只有垂直位移"
+        },
+        {
+          "from": 0.46,
+          "to": 0.6,
+          "action": "两行标题顶出",
+          "purpose": "先看见事实再读结论",
+          "how": "每行 0.5 秒，第二行晚 0.55 秒，从遮罩下方升入"
+        },
+        {
+          "from": 0.63,
+          "to": 0.69,
+          "action": "说明展开"
+        },
+        {
+          "from": 0.69,
+          "to": 1.0,
+          "action": "停住供阅读"
+        }
+      ],
+      "fit": {
+        "types": "数据说明、报告摘要、展览信息",
+        "topics": "财务、公共议题、调研结论",
+        "stage": "开场抛出一个数字，或段落结论",
+        "seconds": "6 到 10 秒",
+        "density": "一个数量关系、一个标题、一句说明",
+        "assets": "不需要图片，准备总份数和变化份数",
+        "pace": "慢而稳，适合配音为主"
+      },
+      "unfit": [
+        "需要讲故事或展现人物的内容",
+        "份数超过 12 或变化量很小的数据",
+        "需要热闹气氛的促销"
+      ],
+      "cases": [
+        {
+          "title": "房租占收入多少",
+          "scene": "十根柱子代表一个月工资",
+          "motion": "三根落到线下变红，标题写“三成工资给了房子”",
+          "use": "居住成本短片开头"
+        },
+        {
+          "title": "食堂剩饭统计",
+          "scene": "十个餐盘简化成十根黑条",
+          "motion": "一根落下，说明写出每天倒掉的份数",
+          "use": "校园公告屏"
+        },
+        {
+          "title": "展览导视",
+          "scene": "只留网格、横线和大标题",
+          "motion": "份数设为 0，线先展开再出字",
+          "use": "展厅入口循环屏"
+        }
+      ],
+      "variants": [
+        {
+          "name": "栏位拼图",
+          "keep": "网格、三色、直线位移",
+          "change": "柱子换成贴齐栏线的黑白照片块",
+          "fit": "作品集目录",
+          "how": "照片沿栏线滑入，落下的一张翻成纯红"
+        },
+        {
+          "name": "倒计时版",
+          "keep": "粗横线、红色只给一个元素",
+          "change": "每秒落下一根，剩余数量写成大数字",
+          "fit": "活动倒数",
+          "how": "每次只动一根，落完停住"
+        },
+        {
+          "name": "深色反转",
+          "keep": "网格、字号对比、运动",
+          "change": "底改近黑，柱与字改白，红色保留",
+          "fit": "夜间放映的屏幕"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "S201",
+          "why": "说完比例后，用排名对比各部分",
+          "order": "比例在前，排名在后"
+        },
+        {
+          "id": "E043",
+          "why": "想让落下更有重量时替换直落",
+          "order": "只用在落下的那一根"
+        }
+      ],
+      "en": {
+        "name": "Swiss International",
+        "oneLine": "Ten black bars stand on one rule; one drops below it and turns red, then a huge headline slides up",
+        "plain": "Pale column lines unfold on white and a heavy horizontal rule draws across. From {t:0.9} ten black bars rise one after another. After a pause the rightmost bar drops straight below the rule and turns red. From {t:3.7} a two-line headline slides up from behind an edge, a caption follows, and everything holds.",
+        "core": [
+          "A strict column grid shared by every element",
+          "Flush-left, ragged-right sans-serif text",
+          "Extreme contrast between the largest and smallest type",
+          "Large areas of empty white"
+        ],
+        "mistakes": [
+          "Using red on more than the one changed item",
+          "Centring the headline off the grid",
+          "Bouncing or tilting bars",
+          "Bars of different heights that read as a chart",
+          "Everything appearing at once"
+        ],
+        "build": [
+          "White background; side margins 6.7% of the short edge, 12 equal columns marked by thirteen 1 px lines #dadada",
+          "Heavy rule: #111111, margin to margin, top at y 43%, about 1.1% of frame height thick",
+          "Bars: {p:total} bars aligned to the right, one per column, from y 6.7% down to the rule, #111111, gaps about 0.6% of the width",
+          "Dropped bar: the rightmost {p:part}, landing at x 89–96%, y 44–80%, red #e30613",
+          "Small text top-left \"{p:stamp}\" at x 3.7%, y 6%, about 3.1% high",
+          "Headline \"{p:headline}\" (slash = line break), left edge x 3.7%, from y 47%, extra-bold, 17–22% high, line height 1.12",
+          "Caption \"{p:sub}\" at the same left edge, bottom at y 94%, about 3.1% high"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.12,
+            "action": "Column lines and rule unfold"
+          },
+          {
+            "from": 0.11,
+            "to": 0.26,
+            "action": "Bars rise in sequence",
+            "how": "0.5 s each, 0.07 s apart, fast out and slow stop"
+          },
+          {
+            "from": 0.26,
+            "to": 0.34,
+            "action": "Hold the complete row"
+          },
+          {
+            "from": 0.34,
+            "to": 0.42,
+            "action": "The rightmost bar drops and turns red",
+            "how": "0.55 s, cubic ease-in-out, vertical only"
+          },
+          {
+            "from": 0.46,
+            "to": 0.6,
+            "action": "The two headline lines slide up",
+            "how": "0.5 s each, the second 0.55 s later"
+          },
+          {
+            "from": 0.63,
+            "to": 0.69,
+            "action": "The caption unfolds"
+          },
+          {
+            "from": 0.69,
+            "to": 1.0,
+            "action": "Hold for reading"
+          }
+        ],
+        "dims": {
+          "layout": "Everything snaps to one 12-column grid (6 in portrait); margins 6–7% of the short edge; left-aligned, never centred; a heavy rule separates headline from evidence",
+          "type": "One sans-serif in regular and heaviest weights only; the largest size is at least five times the body size",
+          "color": "White ground, black type, one red covering less than a tenth of the frame",
+          "motion": "Elements only slide or unmask along the grid axes; no rotation or bounce",
+          "rhythm": "One element enters at a time; pauses are longer than moves"
+        },
+        "variants": [
+          {
+            "name": "Column collage",
+            "keep": "grid, three colours, straight moves",
+            "change": "bars become black-and-white photos fitted to columns",
+            "fit": "portfolio index"
+          },
+          {
+            "name": "Countdown",
+            "keep": "heavy rule, one red element",
+            "change": "one bar drops every second while a large numeral counts",
+            "fit": "event countdown"
+          },
+          {
+            "name": "Dark reverse",
+            "keep": "grid, scale contrast, motion",
+            "change": "near-black ground with white bars and type",
+            "fit": "evening projection"
+          }
+        ],
+        "checks": [
+          "Every edge falls on a column line",
+          "Red appears on the dropped bar only",
+          "The headline never touches the red bar",
+          "Each element enters alone"
+        ]
+      }
+    }
+  }
+}

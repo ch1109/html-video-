@@ -1,0 +1,230 @@
+{
+  "id": "S210",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "冷灰色空间里有几件打好光的几何物体，外面隔着一排竖条玻璃，只能看出颜色和大致形状。“看清形状”几个大字印在玻璃前面，始终清楚。{t:0.9} 起一道光从左扫到右，扫过的地方玻璃失去折射，物体露出真实轮廓。停几秒后玻璃又从左到右盖回来。",
+      "oneLine": "竖条玻璃把背景物体切成一段段，光带扫过后恢复清晰，大标题始终不受影响",
+      "pro": "竖向柱面折射加遮罩揭示。背景按每条玻璃的横向曲率偏移取样，标题在独立图层最前方。扫光位置决定折射强度从满到零。",
+      "principle": "先给颜色、后给形状，观众会主动去猜，清晰的一刻就有收获感。标题一直不变形，画面再乱也有稳定的阅读点。",
+      "attention": "先读左侧大标题，再被右侧重复的彩色竖条吸引，跟着光带从左到右看清物体，最后看左下说明。",
+      "mood": "好奇，然后豁然看清。",
+      "traits": {
+        "dir": "right",
+        "space": "layered",
+        "focus": "right",
+        "tone": "light",
+        "tempo": "slow"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "隔着条纹玻璃看东西",
+        "长虹玻璃效果",
+        "一道光扫过去就变清楚",
+        "背景被切成竖条",
+        "新品先遮住再揭开"
+      ],
+      "terms": [
+        {
+          "zh": "长虹玻璃",
+          "en": "reeded glass",
+          "note": "表面是一排竖直圆柱的玻璃，会把背后画面切成条"
+        },
+        {
+          "zh": "折射",
+          "en": "refraction",
+          "note": "光线穿过玻璃后方向改变，看到的位置偏移"
+        },
+        {
+          "zh": "色散",
+          "en": "dispersion",
+          "note": "边缘处红绿蓝轻微分开"
+        }
+      ],
+      "mistakes": [
+        "标题也被折射，读不清",
+        "只加半透明竖纹，背景没有真正偏移",
+        "位移太大，物体碎成噪点",
+        "背景是细碎照片，折射后一片杂乱",
+        "扫光之后仍残留条纹"
+      ],
+      "build": [
+        "背景为浅冷灰 #d4dae3，从上到下略变亮，物体站在同色地面上，左上方主光，右下有柔和落影",
+        "物体：蓝色圆环在 x 48% 到 72%、y 14% 到 82%，略侧转；橙色圆球在右后方约 x 86%、y 55%；米色圆柱在右侧，部分出画；一颗小米色球在圆环后",
+        "颜色：圆环深蓝约 #1a3a9e，球橙 #ed5c29，圆柱米白 #f2cc9e；表面半哑光，有一处小高光",
+        "玻璃：28 条等宽竖条铺满全宽，每条把背景向中心偏移，最大为画面宽的 3%；每条左侧一线白色高光，右缘略暗，边缘有很轻的红蓝分离",
+        "标题：“{p:title}”（斜杠处换行），左缘 x 4.2%，上缘 y 6%，近黑 #0e0f12，特粗，字高约 27%，行距 1.02，字距略收紧，压在玻璃前面",
+        "说明：左下“{p:sub}”，宽 27%，字高约 3.4%，底边 y 92.5%；上方落款“{p:date}”，特粗，字高约 5%"
+      ],
+      "fit": {
+        "types": "新品片头、展览预告、品牌视觉",
+        "topics": "设计产品、香水、灯具、眼镜、艺术活动",
+        "stage": "开场揭示",
+        "seconds": "6 到 10 秒",
+        "density": "一个标题、一件主体、一句说明",
+        "assets": "轮廓清楚、大色块的产品图或视频",
+        "pace": "慢，光带扫过对应一段持续音"
+      },
+      "unfit": [
+        "需要看清细节参数的画面",
+        "背景是人群、树林等细碎素材",
+        "要连续展示很多件产品"
+      ],
+      "cases": [
+        {
+          "title": "眼镜新品",
+          "scene": "一副粗框眼镜躲在玻璃条后",
+          "motion": "光扫过后镜框轮廓完整出现，标题写“看清楚”",
+          "use": "发布预告"
+        },
+        {
+          "title": "陶艺展海报动起来",
+          "scene": "三只彩色花瓶叠成色带",
+          "motion": "玻璃打开三秒又合上，露出展期",
+          "use": "展馆门口屏幕"
+        },
+        {
+          "title": "调香师访谈开头",
+          "scene": "琥珀色瓶身化成几条竖纹",
+          "motion": "随旁白说到瓶名时揭开",
+          "use": "品牌纪录片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "横向百叶",
+          "keep": "折射背景、标题不变形",
+          "change": "玻璃条改为水平，光从上往下扫",
+          "fit": "建筑、窗景主题",
+          "how": "偏移改为上下方向"
+        },
+        {
+          "name": "揭开日期",
+          "keep": "遮蔽与揭示节奏",
+          "change": "背景物体换成巨大数字",
+          "fit": "活动倒数",
+          "how": "数字颜色要与底有明显明暗差"
+        },
+        {
+          "name": "夜色霓灯",
+          "keep": "竖条折射与扫光",
+          "change": "背景换成深色中的几块彩色灯光",
+          "fit": "音乐现场预告"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E031",
+          "why": "扫光折射直接使用这条动效",
+          "order": "标题出现后开始"
+        },
+        {
+          "id": "S213",
+          "why": "揭开之后用旋转展示同一件物体",
+          "order": "玻璃在前，旋转在后"
+        }
+      ],
+      "en": {
+        "name": "Prism Typography",
+        "oneLine": "Reeded glass slices the background objects into strips until a sweep of light clears them; the headline never distorts",
+        "plain": "Lit geometric objects sit in a cool grey space behind a row of vertical glass ribs, readable only as colour. A huge headline is printed in front and stays sharp. From {t:0.9} a band of light sweeps left to right; behind it the glass stops refracting and the real shapes appear. After a clear hold the glass closes again from left to right.",
+        "core": [
+          "The headline sits in front and is never refracted",
+          "Only the background passes through the glass",
+          "The background is completely clear after the sweep"
+        ],
+        "mistakes": [
+          "Refracting the headline",
+          "Only drawing translucent stripes with no real offset",
+          "Offsets so large that objects break into noise",
+          "Busy photographic backgrounds",
+          "Stripes left behind after the sweep"
+        ],
+        "build": [
+          "Pale cool grey background #d4dae3, slightly lighter towards the bottom, objects on a floor of the same colour, key light from upper left, soft shadows to the lower right",
+          "Objects: a blue torus at x 48–72%, y 14–82%, turned slightly; an orange sphere behind it near (86%, 55%); a cream cylinder partly leaving the right edge; a small cream ball behind the ring",
+          "Colours: torus about #1a3a9e, sphere #ed5c29, cylinder #f2cc9e; satin surfaces with one small highlight",
+          "Glass: 28 equal vertical ribs across the full width; each shifts the background toward its centre by up to 3% of the width; a thin white highlight on the left of each rib, a slightly darker right edge and faint red-blue fringing",
+          "Headline \"{p:title}\" (slash = line break): left x 4.2%, top y 6%, #0e0f12, extra-bold, about 27% high, line height 1.02",
+          "Caption \"{p:sub}\" bottom left, 27% wide, 3.4% high, bottom at y 92.5%; \"{p:date}\" above it, extra-bold, 5% high"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.11,
+            "action": "Glass covers the background, the headline is already there"
+          },
+          {
+            "from": 0.11,
+            "to": 0.51,
+            "action": "The light sweeps and the ribs clear one after another",
+            "how": "constant speed from left to right"
+          },
+          {
+            "from": 0.41,
+            "to": 0.53,
+            "action": "Caption and signature appear",
+            "trigger": "the light has passed the object"
+          },
+          {
+            "from": 0.53,
+            "to": 0.86,
+            "action": "Clear hold"
+          },
+          {
+            "from": 0.86,
+            "to": 1.0,
+            "action": "The glass covers the frame again"
+          }
+        ],
+        "dims": {
+          "layout": "Headline upper left, objects right or below, never overlapping dark parts of the object; caption lower left",
+          "material": "Softly lit objects with clean shadows; reeded glass with one highlight per rib and slight fringing",
+          "motion": "A band of light moves left to right at constant speed; offsets fall to zero behind it",
+          "camera": "The view slowly widens by about 10%",
+          "rhythm": "1 s covered, 3 s sweeping, at least 2.5 s clear"
+        },
+        "variants": [
+          {
+            "name": "Horizontal blinds",
+            "keep": "refracted background, stable headline",
+            "change": "horizontal ribs, light moves downward",
+            "fit": "architecture"
+          },
+          {
+            "name": "Reveal a date",
+            "keep": "cover and reveal rhythm",
+            "change": "a giant numeral replaces the objects",
+            "fit": "countdowns"
+          },
+          {
+            "name": "Night lights",
+            "keep": "ribs and sweep",
+            "change": "coloured lights in the dark as background",
+            "fit": "music events"
+          }
+        ],
+        "checks": [
+          "The headline is identical in every frame",
+          "Offsets stay below 3% of the width",
+          "No refraction during the clear hold",
+          "Object outlines are complete when clear"
+        ]
+      }
+    }
+  }
+}

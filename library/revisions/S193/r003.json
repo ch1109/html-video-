@@ -1,0 +1,240 @@
+{
+  "id": "S193",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "文件夹里摆着许多缩略图，指针移到其中一份并点下。这份缩略图原地长大，变成可以编辑的页面，其他文件向下让开。底部打出一句要求，原文里的重点依次被荧光划出。{t:5.7} 起同一张纸再次变形成横向成果页，三条要点依次落位，绿色底面铺满。",
+      "oneLine": "同一份文档从缩略图长成编辑页，再变成成果页，标题一路跟着移动放大，镜头不切",
+      "pro": "共享元素变形。文档外壳的位置、宽高、圆角、阴影在一条时间线上连续插值，旧内容先退、新内容后进，标题作为同一个元素贯穿三种状态。",
+      "principle": "物体连续存在时，观众会把前后状态看成同一件东西的变化，而不是三个页面。操作的结果直接发生在原物上，因果关系不需要解释。",
+      "attention": "指针先把人带到目标文件，变形期间盯住白色文档，标题的移动提供定位，最后落到三条要点。",
+      "mood": "省事、可靠，像看着事情一步步自己做完。",
+      "traits": {
+        "dir": "none",
+        "space": "layered",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "一个文件变成另一个页面",
+        "卡片点开放大成页面",
+        "不切镜头的产品演示",
+        "同一个东西一直变形",
+        "界面之间无缝衔接"
+      ],
+      "terms": [
+        {
+          "zh": "共享元素变形",
+          "en": "shared element transition",
+          "note": "同一个元素从一个界面连续变到另一个界面"
+        },
+        {
+          "zh": "容器变形",
+          "en": "container transform",
+          "note": "外框的位置、大小和圆角一起变化"
+        },
+        {
+          "zh": "逐字输入",
+          "en": "typewriter input",
+          "note": "文字一个个出现，像有人在打字"
+        }
+      ],
+      "mistakes": [
+        "旧页面淡出、新页面淡入，看不出是同一份",
+        "标题在两页里各有一份，中间闪一下",
+        "内容被一起拉伸，字变形",
+        "变形时其他元素也在乱动",
+        "成果页出现原文没有的内容"
+      ],
+      "build": [
+        "第一屏背景浅灰绿 #dde3df；左上“{p:folder}”，左缘 x 3.3%，字高约 3.7%；五列缩略图从 y 15% 开始铺满，卡片 #edf1ee、宽约 17%、高约宽的 1.28 倍，圆角 14 像素，内容用灰条代替",
+        "目标缩略图：第一行第二张，白底，选中时有 5 像素绿色 #0b6b4c 描边",
+        "编辑页：白色文档居中，占 x 30% 到 70%，上边 y 6.5%，下边伸出画面；左侧 4.5% 宽的白色工具栏；标题“{p:title}”字高约 6%；三段要点“{p:p1}”“{p:p2}”“{p:p3}”字高约 3.7%，各跟三条灰色正文条",
+        "指令条：深色 #14211c 圆角条，底部居中，y 约 91%，白字“{p:ask}”，字高约 3.1%",
+        "划线：荧光黄绿 #d6f26b，从左到右铺在要点文字后面，高约字高的 72%",
+        "成果页：底色深绿 #0b6b4c，自下而上铺满；白色文档占 x 9% 到 91%、y 10% 到 90%，圆角 26 像素；标题在左上，字高约 12%；副标题“{p:result}”；三栏要点各有一条黑色粗线、绿色大号序号和一段粗体字"
+      ],
+      "fit": {
+        "types": "AI 产品演示、软件介绍、操作教程",
+        "topics": "办公、文档、设计工具、数据整理",
+        "stage": "演示核心操作的一整段",
+        "seconds": "8 到 14 秒",
+        "density": "2 到 4 个状态，三条以内要点",
+        "assets": "产品界面样式、真实文档标题和要点",
+        "pace": "平稳，每次变形后停 2 秒"
+      },
+      "unfit": [
+        "前后界面没有共同对象的功能",
+        "需要展示许多按钮的完整教程",
+        "没有真实结果可展示的概念产品"
+      ],
+      "cases": [
+        {
+          "title": "会议录音变纪要",
+          "scene": "一条音频文件长成逐字稿，再变成一页纪要",
+          "motion": "录音波形的标题始终不离开画面",
+          "use": "办公软件发布片"
+        },
+        {
+          "title": "照片变相册",
+          "scene": "手机里的一张照片放大成编辑界面，再变成相册内页",
+          "motion": "照片本身位置连续，边框换掉",
+          "use": "影像应用演示"
+        },
+        {
+          "title": "订单追踪",
+          "scene": "购物车里的商品卡变成物流单，再变成签收单",
+          "motion": "商品图一直在左上角",
+          "use": "电商服务介绍"
+        }
+      ],
+      "variants": [
+        {
+          "name": "数据表接力",
+          "keep": "同一对象、外壳变形",
+          "change": "文档换成一行数据，依次变成图表和结论卡",
+          "fit": "数据产品"
+        },
+        {
+          "name": "实物接力",
+          "keep": "连续在场、镜头不切",
+          "change": "纸质信封展开成信纸，再折成纸飞机",
+          "fit": "品牌故事",
+          "how": "用折痕代替圆角变化"
+        },
+        {
+          "name": "深色界面",
+          "keep": "变形节奏与标题连续",
+          "change": "环境改深灰，文档改浅灰，划线改青绿",
+          "fit": "开发者工具"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E014",
+          "why": "外壳变形直接使用这条动效",
+          "order": "点按后触发"
+        },
+        {
+          "id": "E024",
+          "why": "从原文里把一句牵出来放到成果页",
+          "order": "划线之后、变形之前"
+        }
+      ],
+      "en": {
+        "name": "Object Relay",
+        "oneLine": "One document grows from a thumbnail into an editor, then into a finished page, its title travelling along without a cut",
+        "plain": "A pointer moves across a folder of thumbnails and clicks one. That card grows in place into an editing page while the others drop away. A request is typed below and key sentences are highlighted in turn. From {t:5.7} the same sheet reshapes into a wide result page, three points settle in, and a green ground fills the frame.",
+        "core": [
+          "The document stays on screen from start to end with no cut",
+          "The title is one element that only moves and scales",
+          "Each interface does one job",
+          "Everything on the result page can be traced to the editor"
+        ],
+        "mistakes": [
+          "Cross-fading between pages",
+          "Two copies of the title that flicker",
+          "Stretching the content together with the frame",
+          "Other elements moving during the change",
+          "Results that were not in the source"
+        ],
+        "build": [
+          "Folder view on pale grey-green #dde3df; \"{p:folder}\" at x 3.3%, 3.7% high; five columns of cards #edf1ee from y 15%, each about 17% wide and 1.28 times as tall, with grey bars as content",
+          "Target card: first row, second column, white, with a 5 px green #0b6b4c outline when selected",
+          "Editor: white sheet at x 30–70%, top y 6.5%, running off the bottom; a white tool rail 4.5% wide on the left; title \"{p:title}\" 6% high; points \"{p:p1}\", \"{p:p2}\", \"{p:p3}\" 3.7% high with grey text bars",
+          "Request bar: dark #14211c rounded bar, centred at y 91%, white text \"{p:ask}\"",
+          "Highlight: lime #d6f26b behind each point, growing left to right",
+          "Result: deep green #0b6b4c rises from below; white sheet at x 9–91%, y 10–90%, radius 26 px; title 12% high at top left; subtitle \"{p:result}\"; three columns with a heavy black rule, a green numeral and a bold sentence"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.15,
+            "action": "The pointer reaches the file and clicks"
+          },
+          {
+            "from": 0.15,
+            "to": 0.24,
+            "action": "The thumbnail becomes the editor",
+            "trigger": "the click is released"
+          },
+          {
+            "from": 0.24,
+            "to": 0.36,
+            "action": "A request is typed"
+          },
+          {
+            "from": 0.37,
+            "to": 0.55,
+            "action": "Key sentences are highlighted one by one"
+          },
+          {
+            "from": 0.57,
+            "to": 0.67,
+            "action": "The editor becomes the result page",
+            "trigger": "highlighting is complete"
+          },
+          {
+            "from": 0.63,
+            "to": 0.75,
+            "action": "The points settle in"
+          },
+          {
+            "from": 0.75,
+            "to": 1.0,
+            "action": "Hold for reading"
+          }
+        ],
+        "dims": {
+          "layout": "The document is the only large white area; the rest recedes into low-contrast grey-green; the result page fills 80%",
+          "type": "One typeface; the title grows about three times from thumbnail to result",
+          "motion": "Position, size and corner radius change together; old content leaves before new content enters",
+          "camera": "The camera is still; the document itself grows",
+          "rhythm": "Each change takes 0.9–1 s, followed by at least 2 s of rest"
+        },
+        "variants": [
+          {
+            "name": "Data relay",
+            "keep": "one object, shell transform",
+            "change": "a table row becomes a chart and then a conclusion card",
+            "fit": "data products"
+          },
+          {
+            "name": "Paper relay",
+            "keep": "continuous presence, no cuts",
+            "change": "an envelope unfolds into a letter and folds into a plane",
+            "fit": "brand stories"
+          },
+          {
+            "name": "Dark interface",
+            "keep": "timing and title continuity",
+            "change": "dark grey surroundings, light grey document, teal highlight",
+            "fit": "developer tools"
+          }
+        ],
+        "checks": [
+          "The title is never duplicated",
+          "Text is never stretched",
+          "The three points match the highlighted source",
+          "Rest lasts at least 2 s after each change"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "S180",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "第一句的“拆”字占满红色画面，猛地横向裂开，整句话从裂口里露出。随后硬切，每句换一种底色和动作：远处的词被绷紧的线拽到面前，动词撞上来把后半句顶走，两侧黑墙把中间的词挤窄再松开。最后四句并排回看，结论从下方顶入。",
+      "oneLine": "每句话里的动词占满画面，并真的做出它说的动作：拆就裂开，拉就拽近，推就顶走",
+      "pro": "语义驱动的动态字体排印。动作类型由动词决定，力的方向、接触和回弹都用字块自身的裁切、平移与横向压缩表现。每镜硬切并换底色，结尾归为整齐的列表。",
+      "principle": "字义和字形运动指向同一件事，观众读和看得到同一个信息，所以记得更牢。动词放到最大，其他字退后，一句话只留一个重点。",
+      "attention": "先落在占满画面的动词上，动作方向把视线带到句子的其余部分，静止后完整读一遍。",
+      "mood": "干脆、有力，像有人边说边比划。",
+      "traits": {
+        "dir": "none",
+        "space": "flat",
+        "focus": "full",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "字自己会动，说推就推",
+        "大字口播",
+        "文字裂开露出下一句",
+        "字被挤扁",
+        "用文字表演动作"
+      ],
+      "terms": [
+        {
+          "zh": "动态字体排印",
+          "en": "kinetic typography",
+          "note": "让文字的运动本身表达意思"
+        },
+        {
+          "zh": "硬切",
+          "en": "hard cut",
+          "note": "两个画面直接相接，没有过渡"
+        },
+        {
+          "zh": "横向压缩",
+          "en": "horizontal squash",
+          "note": "字宽变窄、高度不变，表现受力"
+        }
+      ],
+      "mistakes": [
+        "所有句子用同一种弹入，动作和字义没有关系",
+        "动作结束后字仍是压扁的，读不清",
+        "每镜颜色都不同，散成几支片子",
+        "动作占满整句时间，没有静止阅读",
+        "动词只比旁边的字大一点"
+      ],
+      "build": [
+        "三种颜色轮换：米白 #f4efe4、墨黑 #14120f、朱红 #e2371c；全部使用特粗黑体；页边为短边的 7%",
+        "第一句“{p:beat1}”：朱红底，动词米白，字高约画面高 98%，居中；沿画面中线横切成上下两半，各退开画面高 15%，中间露出米白横带，带内是整句黑字，字高约 20%",
+        "第二句“{p:beat2}”：米白底，动词黑色，字高 74%，靠左 x 2% 起；后半句朱红，字高最多 34%，右缘距边 4%；一根 8 像素黑线连着两者；前缀小字在左上，字高约 10%",
+        "第三句“{p:beat3}”：墨黑底，动词米白，字高 78%，从左侧画外撞入；后半句朱红，被顶到动词右侧",
+        "第四句“{p:beat4}”：米白底，整句一行居中占宽 88%，动词朱红；两侧墨黑竖墙向内压",
+        "结尾：米白底，四句左对齐自 y 8% 起排，字高约 9.8%，行距 1.36，动词标红；结论“{p:close}”在下方，左缘 x 4%，字高最多 27%，底边 y 92%"
+      ],
+      "fit": {
+        "types": "观点口播、短视频开头、演讲提要",
+        "topics": "职场方法、产品主张、行动号召",
+        "stage": "开场三秒，或逐条讲要点",
+        "seconds": "每句约 1.9 秒，全片 6 到 12 秒",
+        "density": "每句 4 到 8 字，3 到 5 句",
+        "assets": "只需要文案，每句要有一个能演出来的动词",
+        "pace": "快，对准口播里动词的重音"
+      },
+      "unfit": [
+        "没有动作的抽象句子",
+        "需要慢慢体会的抒情内容",
+        "每句超过 10 个字的长文案"
+      ],
+      "cases": [
+        {
+          "title": "健身教练开场",
+          "scene": "“蹲下去”“撑起来”占满画面",
+          "motion": "字真的压低再顶回，结论写一组动作名",
+          "use": "课程宣传片头"
+        },
+        {
+          "title": "会议效率提醒",
+          "scene": "“砍掉一半会议”",
+          "motion": "“砍”字斜切一刀，后半句缩短一半",
+          "use": "内部分享"
+        },
+        {
+          "title": "新功能口号",
+          "scene": "“合并两张表”",
+          "motion": "两个词从两侧撞到一起，中间接缝消失",
+          "use": "功能发布短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "单色剧场",
+          "keep": "动词决定动作、动词最大",
+          "change": "只留黑白两色，靠反转底色区分句子",
+          "fit": "严肃议题、访谈金句",
+          "how": "每句黑白互换"
+        },
+        {
+          "name": "实物代演",
+          "keep": "字义对应动作、硬切",
+          "change": "动词旁加一件简单物体承受力，例如被推的箱子",
+          "fit": "儿童识字、语言课"
+        },
+        {
+          "name": "竖排版本",
+          "keep": "力的方向和节奏",
+          "change": "句子改竖排，推拉改为上下方向",
+          "fit": "手机竖屏金句"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E001",
+          "why": "挤压镜头直接使用这条动效",
+          "order": "动作先完成，再停读"
+        },
+        {
+          "id": "S222",
+          "why": "结论需要更重时换成砸落的字块",
+          "order": "放在最后一句"
+        }
+      ],
+      "en": {
+        "name": "Verb Theatre",
+        "oneLine": "The verb in each line fills the frame and performs its own meaning: split tears open, pull drags closer, push shoves away",
+        "plain": "The first verb fills a red frame, then splits sideways to reveal the full sentence in the gap. Each hard cut brings a new ground colour and a new action: a word is hauled in by a taut line, a verb slams in and shoves the rest aside, two walls squeeze a word and let go. Finally all lines sit in a list and the conclusion rises from below.",
+        "core": [
+          "The verb decides how each shot moves",
+          "The verb is the largest shape and fills the frame",
+          "No more than three colours on screen",
+          "All letters return to normal width when the motion stops"
+        ],
+        "mistakes": [
+          "Using the same pop-in for every line",
+          "Leaving letters squashed after the action",
+          "A different palette for each shot",
+          "Filling the whole beat with motion and leaving no reading time",
+          "A verb only slightly larger than its neighbours"
+        ],
+        "build": [
+          "Three rotating colours: cream #f4efe4, ink #14120f, vermilion #e2371c; heaviest sans throughout; margins 7% of the short edge",
+          "Line 1 \"{p:beat1}\": red ground, cream verb about 98% of frame height; cut along the horizontal centre, halves part by 15% each, a cream band shows the whole line about 20% high",
+          "Line 2 \"{p:beat2}\": cream ground, black verb 74% high from x 2%; the rest in red, up to 34% high, ending 4% from the right edge, joined by an 8 px black line",
+          "Line 3 \"{p:beat3}\": black ground, cream verb 78% high enters from off-screen left and pushes the red remainder to its right",
+          "Line 4 \"{p:beat4}\": cream ground, one centred line 88% wide, red verb, black walls pressing in from both sides",
+          "Ending: cream ground, four left-aligned lines from y 8%, 9.8% high, verbs red; conclusion \"{p:close}\" below at x 4%, up to 27% high, bottom at y 92%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.19,
+            "action": "Line one: the verb appears and acts",
+            "trigger": "the voice reaches the verb"
+          },
+          {
+            "from": 0.19,
+            "to": 0.76,
+            "action": "The other lines each get a new ground and their own action",
+            "how": "1.9 s per line, motion within the first second, the rest still"
+          },
+          {
+            "from": 0.76,
+            "to": 0.84,
+            "action": "All lines return as a list with red verbs"
+          },
+          {
+            "from": 0.8,
+            "to": 1.0,
+            "action": "The conclusion slides up and holds"
+          }
+        ],
+        "dims": {
+          "layout": "The verb takes over 70% of the height and may bleed off the edges; other words follow the direction of the force",
+          "type": "Heaviest weight only; verb to text ratio at least 2.5 to 1",
+          "color": "Cream, ink and vermilion, only swapping roles",
+          "motion": "Slow start, fast contact, abrupt stop; the direction follows the meaning",
+          "rhythm": "About 1.9 s per line: act in the first second, hold for the rest"
+        },
+        "variants": [
+          {
+            "name": "Two-tone",
+            "keep": "verb-led motion, giant verb",
+            "change": "black and white only, inverted for each line",
+            "fit": "serious topics"
+          },
+          {
+            "name": "With a prop",
+            "keep": "meaning equals motion, hard cuts",
+            "change": "a simple object receives the force",
+            "fit": "language lessons"
+          },
+          {
+            "name": "Vertical text",
+            "keep": "force and rhythm",
+            "change": "vertical lines, pushes become up and down",
+            "fit": "phone portrait"
+          }
+        ],
+        "checks": [
+          "Each action matches its verb",
+          "Letters are undistorted when still",
+          "Three colours at most",
+          "Every line holds for at least 0.9 s"
+        ]
+      }
+    }
+  }
+}
