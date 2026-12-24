@@ -35,6 +35,9 @@ DIM_ZH = {"构图": "layout", "字体": "type", "色彩": "color", "材质": "ma
 FIT_ZH = {"类型": "types", "主题": "topics", "阶段": "stage", "时长": "seconds", "密度": "density", "素材": "assets", "节奏": "pace"}
 TECH_ZH = {"原理": "principle", "何时用": "when", "何时不用": "whenNot", "参数": "params", "坑": "pitfalls", "计时": "timing", "导出": "export"}
 FIELDS = {"文字": TEXT, "列表": LIST, "对象": {k: v[0] for k, v in ROWS.items()}, "维度": DIM_ZH, "适合": FIT_ZH, "技术": TECH_ZH}
+# 稿件没单独写依据时的默认标注：构造和时间来自源码，观感类是推断，案例和变体是建议
+CLAIMS = {"tech": {"oneLine": "source", "cases": "idea", "fit": "inferred"},
+          **dict.fromkeys(("style", "effect"), {"oneLine": "observed", "build": "source", "phases": "source", "principle": "inferred", "cases": "idea", "variants": "idea", "fit": "inferred"})}
 PHASE = re.compile(r"^(\d*\.?\d+)-(\d*\.?\d+)\s+(.*)$")
 split = lambda s, sep="|": [x.strip() for x in s.split(sep) if x.strip()]
 
@@ -122,8 +125,8 @@ def import_drafts(root: Path, drafts: dict[str, dict[str, Any]], *, dry_run: boo
     rep: dict[str, Any] = {"saved": [], "same": [], "kept": {}, "failed": {}}
     for aid, raw in drafts.items():
         try:
-            clean = lib._spec(raw)
             cur = lib.get(root, aid)
+            clean = lib._spec({"claims": CLAIMS[cur["kind"]], **raw})
             have = cur.get("spec") or {}
             human = human_keys(root, aid)
             patch = {}
