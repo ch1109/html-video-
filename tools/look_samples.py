@@ -29,7 +29,7 @@ LookError = lib.LookError
 SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
 # 预览与导出允许的差别：字形边缘抗锯齿受浏览器栅格缓存影响，色差超过 16/255 的像素最多占千分之一
 TOLERANCE = 0.001
-VENDOR = {"matter": "node_modules/matter-js/build/matter.min.js", "three": "library/samples/_runtime/three.min.js"}
+VENDOR = {"matter": "node_modules/matter-js/build/matter.min.js", "three": "library/samples/_runtime/three.min.js", "draw": "library/samples/_runtime/draw.js"}
 MAX_IMAGE = 6_000_000  # 一张替换图片的上限（data URL 字数）
 # 样片页：没有网络、没有表单、没有同源身份；图片、字体、音频只能取自本机工作台
 CSP = ("sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
@@ -277,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "loops":
             print(json.dumps(loops(ROOT, a.ids or None), ensure_ascii=False))
         elif a.cmd == "verify":
-            rows = [verify(ROOT, i, aspect="9:16" if h > w else "16:9") for i in a.ids or sorted(lib.samples(ROOT))]
+            rows = [verify(ROOT, i, aspect="9:16" if h > w else "1:1" if h == w else "16:9") for i in a.ids or sorted(lib.samples(ROOT))]
             print(json.dumps(rows, ensure_ascii=False))
             return 0 if all(r["pass"] for r in rows) else 1
         elif a.cmd == "render":
