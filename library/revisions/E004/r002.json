@@ -1,0 +1,241 @@
+{
+  "id": "E004",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "镜头对准一个大字的空心部分往里冲，笔画越过画框，后面的场景就成了全屏",
+      "plain": "先看见一个字，笔画和空心里透着后面的街景。字从正中开始放大，越放越快，粗笔画贴着画边冲出去。最后一块米白底消失，只剩完整街景。",
+      "pro": "以字形镂空作遮罩，绕字腔中心加速放大。1.5 秒内底板退出画外，影像层保持独立运动，不随遮罩缩放。",
+      "principle": "字的洞就是下一场的窗户。观众先认识窗户，再穿过去，换场便不突兀。",
+      "traits": {
+        "dir": "in",
+        "space": "layered",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "穿过文字进入画面",
+        "字里透出视频",
+        "文字放大转场",
+        "从字的空洞里钻过去",
+        "镂空标题"
+      ],
+      "terms": [
+        {
+          "zh": "字腔",
+          "en": "counter",
+          "note": "字中间空出来的部分"
+        },
+        {
+          "zh": "遮罩",
+          "en": "mask",
+          "note": "决定哪里能看见的形状"
+        },
+        {
+          "zh": "离框",
+          "en": "exit frame",
+          "note": "图形完全移出画面"
+        }
+      ],
+      "core": [
+        "放大中心落在空心处",
+        "放大之前先停够时间读字",
+        "影像不跟着字一起变大",
+        "出画后没有残留底板"
+      ],
+      "mistakes": [
+        "从字的笔画中心放大，结果先被实心挡住",
+        "用细体字，看不见里面的画面",
+        "影像同步放大变糊",
+        "一出字就开始冲"
+      ],
+      "build": [
+        "米白底板 {c:#f3efe6} 挖出一个极粗“回”字",
+        "字中心 (50%, 52%)，占画面高约 90%；笔画内透明，内部再有一块透明小方形",
+        "后层为夕阳街景，天空 {c:#e8a05a} 到 {c:#f6d0a0}，太阳约 (63%, 36%)，地面 {c:#231a26} 在底部",
+        "行人剪影高约画面 23%，一直从右往左走"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.3,
+          "action": "停住读字，影像在里面动",
+          "purpose": "先交代入口"
+        },
+        {
+          "from": 0.3,
+          "to": 0.675,
+          "action": "从字腔放大到出画",
+          "how": "1.5 秒持续加速"
+        },
+        {
+          "from": 0.675,
+          "to": 0.8875,
+          "action": "新场景全屏停留"
+        },
+        {
+          "from": 0.8875,
+          "to": 0.995,
+          "action": "底板回来",
+          "purpose": "仅供循环"
+        }
+      ],
+      "dims": {
+        "layout": "选字腔最大的字，如回、口、国；放大点对准空洞中心",
+        "type": "只用特粗字，空洞至少占字宽三分之一",
+        "motion": "遮罩放大，后层维持自己的正常速度",
+        "transition": "字框即门框，完全出画后才切走遮罩层",
+        "rhythm": "读字至少 1.2 秒，穿越约 1.5 秒",
+        "sound": "接近时环境声从闷变清楚，出画一刻放开"
+      },
+      "fit": {
+        "types": "影片片头、城市宣传、展览开场",
+        "stage": "从标题进入正片",
+        "seconds": "3 到 5 秒",
+        "assets": "一段稳定影像和一个带空洞的字"
+      },
+      "unfit": [
+        "笔画很细的长标题",
+        "影像里已有大量文字"
+      ],
+      "cases": [
+        {
+          "title": "回家",
+          "scene": "从“回”字中心进入老家的门口",
+          "motion": "穿过后听见锅铲声",
+          "use": "春节短片"
+        },
+        {
+          "title": "展览入口",
+          "scene": "“口”字里先看见展厅灯光",
+          "motion": "字框贴合真实门框",
+          "use": "美术馆"
+        },
+        {
+          "title": "杯中海",
+          "scene": "圆形字母的空洞里是海浪",
+          "motion": "放大后变成海面航拍",
+          "use": "饮品广告"
+        }
+      ],
+      "variants": [
+        {
+          "name": "数字穿越",
+          "keep": "从空洞进入",
+          "change": "用 0、6、8 的圆洞",
+          "fit": "年份回顾"
+        },
+        {
+          "name": "反向收字",
+          "keep": "影像不缩放",
+          "change": "全屏先出现，再被字框收住",
+          "fit": "片尾"
+        },
+        {
+          "name": "图标窗口",
+          "keep": "遮罩放大",
+          "change": "字换成品牌图形的空心处",
+          "fit": "品牌片"
+        }
+      ],
+      "checks": [
+        "放大中心在空心内",
+        "影像保持清晰",
+        "出画后无边缘残留"
+      ],
+      "limits": [
+        "影像分辨率至少与成片相同；空洞很小的字先换字体"
+      ],
+      "free": [
+        "底板颜色和影像内容都可以换"
+      ],
+      "shows": "完整展示穿越与返回；街景和人物只是替换用的内容",
+      "en": {
+        "name": "Counter Fly-through",
+        "oneLine": "The camera pushes through the hollow part of a giant character until its strokes leave the frame and the scene behind fills the screen",
+        "plain": "A character stands on a plain board with a street visible through its cut-out. It scales from the hollow centre, faster and faster, until the board has left the frame and only the street remains.",
+        "core": [
+          "The scale origin sits inside the hollow",
+          "Hold long enough to read before moving",
+          "Footage does not scale with the mask",
+          "No board remains after the exit"
+        ],
+        "mistakes": [
+          "Scaling from a solid stroke",
+          "Using a thin typeface",
+          "Enlarging the footage until it blurs",
+          "Starting the push immediately"
+        ],
+        "build": [
+          "Cream board {c:#f3efe6} with an extra-heavy cut-out character containing a large counter",
+          "Character centre (50%, 52%), about 90% of frame height; strokes and inner square are transparent",
+          "Behind it: sunset street, sky {c:#e8a05a} to {c:#f6d0a0}, sun near (63%, 36%), dark ground {c:#231a26} at the bottom",
+          "Walking silhouettes about 23% high move right to left throughout"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.3,
+            "action": "Hold for reading while the footage moves inside"
+          },
+          {
+            "from": 0.3,
+            "to": 0.675,
+            "action": "Scale from the counter until it exits",
+            "how": "1.5 s ease-in"
+          },
+          {
+            "from": 0.675,
+            "to": 0.8875,
+            "action": "Full scene holds"
+          },
+          {
+            "from": 0.8875,
+            "to": 0.995,
+            "action": "Board returns for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Choose a character with a large hollow and aim the scale origin at its centre",
+          "motion": "Only the mask scales; the footage keeps its own speed",
+          "rhythm": "At least 1.2 s to read, about 1.5 s to pass through"
+        },
+        "variants": [
+          {
+            "name": "Number gateway",
+            "keep": "enter through a hollow",
+            "change": "use the holes of 0, 6 or 8",
+            "fit": "yearly reviews"
+          },
+          {
+            "name": "Reverse close",
+            "keep": "footage never scales",
+            "change": "the full scene is gathered back into the letter",
+            "fit": "end titles"
+          }
+        ],
+        "checks": [
+          "Origin lies inside the hollow",
+          "Footage stays sharp",
+          "No residue at the edges"
+        ]
+      }
+    }
+  }
+}

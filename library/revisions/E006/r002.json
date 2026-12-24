@@ -1,0 +1,228 @@
+{
+  "id": "E006",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一处粗细高峰沿文字走过，走到谁，谁就变重变大，两旁慢慢过渡",
+      "plain": "一行细字站着不动，左边第一个先变粗。这个“浪头”往右走，邻近的字也稍微鼓起，过去后又回细。最后停在要强调的字上，或让整行恢复安静。",
+      "pro": "以单一移动中心计算每个字的字重、字号和颜色，按距离平滑衰减。演示用 3.2 秒匀速通过六个字，保证同一时刻只有一处峰值。",
+      "principle": "粗的地方就是现在该听的地方。旁边逐渐变化，看起来是力道传过去，不是一字一字闪。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "字的粗细像波浪",
+        "重音沿文字移动",
+        "可变字体动画",
+        "念到哪个字哪个变粗",
+        "字重跳动"
+      ],
+      "terms": [
+        {
+          "zh": "可变字体",
+          "en": "variable font",
+          "note": "同一字体能连续变粗细"
+        },
+        {
+          "zh": "字重",
+          "en": "font weight",
+          "note": "笔画的轻重"
+        },
+        {
+          "zh": "衰减",
+          "en": "falloff",
+          "note": "离中心越远影响越小"
+        }
+      ],
+      "core": [
+        "任一时刻只有一处最高峰",
+        "左右邻字平滑过渡",
+        "文字顺序不变",
+        "行高固定，不挤到别的行"
+      ],
+      "mistakes": [
+        "用阴影假装字变粗",
+        "每个字独立随机跳",
+        "变宽时撞到邻字",
+        "波峰走得比口播还快"
+      ],
+      "build": [
+        "演示底深蓝 {c:#12263a}",
+        "六字标题在 y 49%，整行宽约画面 65% 到 75%；平时细体 {c:#7fa0b8}，字高约 18%",
+        "峰值字用暖黄 {c:#ffd27a} 和最粗字重，字号约为平时一倍半",
+        "辅助波线 {c:#4a7a98} 横贯 100%，y 81%；峰处抬高约 9%，与文字峰值同一位置"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.05,
+          "action": "全行细体"
+        },
+        {
+          "from": 0.05,
+          "to": 0.85,
+          "action": "峰值从左走到右",
+          "how": "3.2 秒匀速，每字约半秒"
+        },
+        {
+          "from": 0.85,
+          "to": 1.0,
+          "action": "全行恢复，留一拍"
+        }
+      ],
+      "dims": {
+        "layout": "预留变粗后的宽度，整行中心固定",
+        "type": "使用真正支持连续字重的字体；不支持时改用粗细叠层并如实说明",
+        "motion": "字重、字号和颜色由同一峰值距离控制",
+        "rhythm": "按逐字录音时间移动，停顿时波峰也停",
+        "sound": "跟人声重音，不为每个字加提示音"
+      },
+      "fit": {
+        "types": "诗歌、口播、歌词、发布会一句话",
+        "stage": "突出语气或逐字阅读",
+        "seconds": "1.5 到 5 秒",
+        "assets": "可变字体和逐字时间"
+      },
+      "unfit": [
+        "小号正文",
+        "必须保持统一重量的法律文字"
+      ],
+      "cases": [
+        {
+          "title": "一句慢歌",
+          "scene": "“还没说再见”，波峰在“再”上多停半秒",
+          "motion": "歌手换气时停住",
+          "use": "歌词视频"
+        },
+        {
+          "title": "发音课",
+          "scene": "重音走到不同字，意思跟着变",
+          "motion": "同一句播放三次",
+          "use": "语言教学"
+        },
+        {
+          "title": "潮汐展",
+          "scene": "标题像海面起伏，底下是真实潮高",
+          "motion": "只在高潮时停住",
+          "use": "展览短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "停在关键词",
+          "keep": "单一波峰",
+          "change": "走到一半停住，不再继续",
+          "fit": "广告语"
+        },
+        {
+          "name": "随声音强弱",
+          "keep": "平滑衰减",
+          "change": "峰值高低来自录音响度",
+          "fit": "播客"
+        },
+        {
+          "name": "中英两行",
+          "keep": "先后传递",
+          "change": "中文峰值走完后传给译文",
+          "fit": "双语诗"
+        }
+      ],
+      "checks": [
+        "字体支持所需字重",
+        "只有一处峰值",
+        "最粗时没有重叠"
+      ],
+      "limits": [
+        "单行 4 到 12 个字较合适；宽度变化须提前留空"
+      ],
+      "free": [
+        "颜色变化可以省略，只保留字重"
+      ],
+      "shows": "完整演示从左到右的一次波峰；下方波线是帮助理解的附加图形",
+      "en": {
+        "name": "Weight Wave",
+        "oneLine": "One peak of font weight travels through a line; the current character grows heavy and its neighbours ease back to light",
+        "plain": "A thin line stays in place while a peak moves from left to right. The current character becomes heavier and larger, the ones beside it respond a little, and everything behind returns to normal.",
+        "core": [
+          "Only one maximum at a time",
+          "Neighbours fall off smoothly",
+          "Reading order never changes",
+          "The line box stays fixed"
+        ],
+        "mistakes": [
+          "Faking weight with a shadow",
+          "Random pops on separate letters",
+          "Heavy letters collide",
+          "The wave outruns the voice"
+        ],
+        "build": [
+          "Demo ground is dark blue {c:#12263a}",
+          "Six characters at y 49%, line width about 65% to 75%; resting colour {c:#7fa0b8}, height about 18%",
+          "Peak colour {c:#ffd27a}, heaviest weight and about 1.5 times the resting size",
+          "Guide wave {c:#4a7a98} spans 100% at y 81%, rising about 9% beneath the active character"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.05,
+            "action": "All light"
+          },
+          {
+            "from": 0.05,
+            "to": 0.85,
+            "action": "Peak travels left to right",
+            "how": "3.2 s linear, about half a second per character"
+          },
+          {
+            "from": 0.85,
+            "to": 1.0,
+            "action": "The line rests"
+          }
+        ],
+        "dims": {
+          "layout": "Reserve space for the widest state and keep the line centred",
+          "motion": "Weight, size and colour share one distance-based value",
+          "rhythm": "Follow spoken timing and pause the peak when the voice pauses"
+        },
+        "variants": [
+          {
+            "name": "Stop on a word",
+            "keep": "one peak",
+            "change": "it settles on the key word",
+            "fit": "slogans"
+          },
+          {
+            "name": "Voice-led height",
+            "keep": "smooth falloff",
+            "change": "recorded loudness controls the peak",
+            "fit": "podcasts"
+          }
+        ],
+        "checks": [
+          "The font supports the needed weights",
+          "Exactly one maximum",
+          "No collision at the widest state"
+        ]
+      }
+    }
+  }
+}

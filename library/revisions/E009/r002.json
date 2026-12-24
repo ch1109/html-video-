@@ -1,0 +1,218 @@
+{
+  "id": "E009",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "短标签用细线跟着画面里的物件走，被挡住时缩成一个小点，露出来再展开",
+      "plain": "镜头移动时，红点始终压在路灯和树上。细线从红点拉到文字，两边一起走。前面有柱子经过，标签先收起，柱子走后再出现，不会贴到柱子上。",
+      "pro": "将标注锚点绑定到物件坐标，引线端点与文本位置按固定偏移更新。由可见性遮罩控制收缩；目标丢失时整组隐藏。",
+      "principle": "标签的点真正在物件上，观众就相信说的是它。遮挡时先收起，文字不会凭空浮在别的东西前面。",
+      "traits": {
+        "dir": "path",
+        "space": "layered",
+        "focus": "moving",
+        "tone": "mid",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "标签跟着物体走",
+        "标注路灯",
+        "引线追踪",
+        "遮挡后标签收起",
+        "实拍注释"
+      ],
+      "terms": [
+        {
+          "zh": "锚点",
+          "en": "anchor point",
+          "note": "连线对准的真实位置"
+        },
+        {
+          "zh": "遮挡",
+          "en": "occlusion",
+          "note": "前面的东西挡住后面的东西"
+        },
+        {
+          "zh": "引线",
+          "en": "leader line",
+          "note": "从物件到文字的线"
+        }
+      ],
+      "core": [
+        "锚点一直压在目标",
+        "线和文字跟随同一目标",
+        "遮挡时收起",
+        "不挡人脸和重要动作"
+      ],
+      "mistakes": [
+        "目标丢了标签还留在空中",
+        "文字贴着镜头不动",
+        "引线穿过人脸",
+        "每个物件都标，画面塞满"
+      ],
+      "build": [
+        "演示为侧移街景，背景 {c:#d9c4a4} 到 {c:#efe2cc}",
+        "目标一在约 (23%, 53%)，目标二在约 (66%, 53%)；位置随镜头横移",
+        "红锚点 {c:#c8321e} 直径约 1.5% 画高，细黑线拉到标题；文字高约 5%",
+        "前景柱 {c:#6a5238} 宽约 11%，经过目标时先隐藏线与文字，只留小点"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.5,
+          "action": "镜头向一边移，前柱掠过，标签收起再展开",
+          "how": "物件坐标持续更新"
+        },
+        {
+          "from": 0.5,
+          "to": 1.0,
+          "action": "镜头返回，关系仍对应",
+          "purpose": "示例使用往返路径"
+        }
+      ],
+      "dims": {
+        "layout": "标签放在目标附近的空处，靠边时换另一侧",
+        "motion": "锚点跟目标，引线跟锚点，文字保留少量缓冲避免抖动",
+        "camera": "只借用标签跟随时可用于静止或横移镜头；目标出画立即隐藏",
+        "rhythm": "先看见目标约半秒，再展开标签；读完再收",
+        "sound": "第一次出现可有轻点，持续跟随时不加声音"
+      },
+      "fit": {
+        "types": "实景讲解、体育解析、展览导览",
+        "stage": "指出两到四个画面细节",
+        "seconds": "2 到 8 秒",
+        "assets": "稳定画面、逐帧坐标或可追踪特征点"
+      },
+      "unfit": [
+        "目标模糊且位置不明",
+        "每帧都有大量标签"
+      ],
+      "cases": [
+        {
+          "title": "老街修复",
+          "scene": "标签指向新换的门环，走近时缩成点",
+          "motion": "行人经过后重新展开",
+          "use": "城市纪录"
+        },
+        {
+          "title": "鸟类观察",
+          "scene": "标签跟着树枝上的白尾巴",
+          "motion": "鸟飞走就停止标注",
+          "use": "自然课"
+        },
+        {
+          "title": "厨房安全",
+          "scene": "锅把、刀架、隔热手套依次标出",
+          "motion": "不挡住操作手",
+          "use": "教学"
+        }
+      ],
+      "variants": [
+        {
+          "name": "固定界面",
+          "keep": "锚点对准目标",
+          "change": "屏幕录制里追踪按钮位置",
+          "fit": "软件教学"
+        },
+        {
+          "name": "单点对话",
+          "keep": "标签跟随",
+          "change": "一次只标人物手里的物件",
+          "fit": "访谈"
+        },
+        {
+          "name": "路线标注",
+          "keep": "目标连接",
+          "change": "物件变成地图路径上的地点",
+          "fit": "旅行"
+        }
+      ],
+      "checks": [
+        "锚点对准目标",
+        "遮挡时及时隐藏",
+        "文字没有挡住主体"
+      ],
+      "limits": [
+        "缺少可靠跟踪数据时改用固定标注并手动校正"
+      ],
+      "free": [
+        "文字框可以跟随，也可以靠边停住，只要引线始终对应"
+      ],
+      "shows": "完整演示两个目标的跟随与遮挡；街景只是用来看清关系",
+      "en": {
+        "name": "Anchored Callout",
+        "oneLine": "A label follows an object by its anchor point, shrinking when blocked and returning when the object is visible",
+        "plain": "Labels stay attached to a lamp and tree as the view moves. Their red anchor points, thin leaders and text move together. A foreground post hides the labels for a moment, then they expand again.",
+        "core": [
+          "Keep the anchor on the target",
+          "Move leader and label together",
+          "Hide when the target is blocked",
+          "Avoid faces and important actions"
+        ],
+        "mistakes": [
+          "Leaving a label floating after the target disappears",
+          "Fixing text to the camera",
+          "Crossing a face with the leader",
+          "Labelling every object"
+        ],
+        "build": [
+          "Demo street ground shifts from {c:#d9c4a4} to {c:#efe2cc}",
+          "Target one near (23%, 53%), target two near (66%, 53%), both moving with the view",
+          "Red anchor {c:#c8321e}, about 1.5% of frame height, thin black leader and text about 5% high",
+          "Foreground post {c:#6a5238} is about 11% wide; blocked labels reduce to their anchor"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.5,
+            "action": "View moves one way; a post hides and reveals labels"
+          },
+          {
+            "from": 0.5,
+            "to": 1.0,
+            "action": "View returns while the target relationship stays exact"
+          }
+        ],
+        "dims": {
+          "layout": "Place labels in empty space and flip sides near frame edges",
+          "motion": "Anchor follows object, leader follows anchor, label uses light smoothing",
+          "rhythm": "Show the target for half a second before expanding its label"
+        },
+        "variants": [
+          {
+            "name": "Static interface",
+            "keep": "anchor to a control",
+            "change": "follow a button in a screen recording",
+            "fit": "software lessons"
+          },
+          {
+            "name": "One object only",
+            "keep": "stable callout",
+            "change": "label the object held by a speaker",
+            "fit": "interviews"
+          }
+        ],
+        "checks": [
+          "Anchor stays on target",
+          "Hidden targets do not keep floating labels",
+          "Text never covers the subject"
+        ]
+      }
+    }
+  }
+}

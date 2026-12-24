@@ -1,0 +1,262 @@
+{
+  "id": "E001",
+  "kind": "effect",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "左右两组字冲进来，把中间的“挤”压窄，顶住片刻再一起松开",
+      "plain": "一行字从两边合拢，撞上中间那个字。它被压得只剩原来的四分之三宽，左右的字还微微斜着使劲。顶住一小会儿后三部分同时松开，字宽恢复，整行可以正常读。",
+      "pro": "对向位移触发横向形变。两侧字组加速入场并带最多 7 度倾斜，接触后关键词横向缩放到 0.75，保持 0.3 秒，再以轻微回弹复原。",
+      "principle": "先看见力，再看见变形，因果就清楚了。字最后还原，意思留下，阅读也不受影响。",
+      "traits": {
+        "dir": "converge",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "把字挤扁再弹回",
+        "两边的字夹住中间",
+        "文字被压缩",
+        "挤一挤的字",
+        "字被夹住"
+      ],
+      "terms": [
+        {
+          "zh": "横向缩放",
+          "en": "horizontal scale",
+          "note": "只改变宽度"
+        },
+        {
+          "zh": "倾斜",
+          "en": "skew",
+          "note": "字朝用力方向歪一点"
+        },
+        {
+          "zh": "回摆",
+          "en": "overshoot",
+          "note": "稍微超过再回来"
+        }
+      ],
+      "core": [
+        "两侧字先到，关键词后变窄",
+        "变窄时两侧紧贴它的边缘",
+        "结束时每个字都回到标准宽度"
+      ],
+      "mistakes": [
+        "关键词自己先缩，像呼吸",
+        "压到四分之三以下，认不出字",
+        "停下后还歪着",
+        "上下也一起压小，变成普通缩放"
+      ],
+      "build": [
+        "浅灰底 #F3F3F1，不加装饰",
+        "一行近黑 #111 特粗字，居中于 (50%, 50%)，整行宽约占画面 86%，字高最多约画面高 28%",
+        "三组文字依次为左侧字、被挤压的字、右侧字；停下时间距与正常排版相同",
+        "左右字组起点各在画外，位移约画面宽 60%；关键词以自身 (50%, 60%) 为缩放轴"
+      ],
+      "phases": [
+        {
+          "from": 0.1,
+          "to": 0.24,
+          "action": "两侧字加速冲入",
+          "how": "0.42 秒，越来越快，渐渐倾斜"
+        },
+        {
+          "from": 0.24,
+          "to": 0.307,
+          "action": "关键词压到 75% 宽",
+          "trigger": "两侧字碰到它"
+        },
+        {
+          "from": 0.307,
+          "to": 0.407,
+          "action": "顶住不动",
+          "purpose": "让人看清被压住"
+        },
+        {
+          "from": 0.407,
+          "to": 0.55,
+          "action": "一起松开",
+          "how": "0.43 秒，轻微回摆一次"
+        },
+        {
+          "from": 0.55,
+          "to": 1.0,
+          "action": "恢复标准字宽，停住阅读"
+        }
+      ],
+      "dims": {
+        "layout": "整句保持一行，关键词在中轴附近；竖屏缩短前后字数",
+        "motion": "力从两侧来，宽度变化发生在中间；左右位移与缩窄量始终对应",
+        "rhythm": "0.42 秒冲入，0.2 秒压紧，0.3 秒顶住，0.43 秒松开",
+        "sound": "接触时一声短闷响，松开时一声轻弹"
+      },
+      "fit": {
+        "types": "观点短片、综艺字幕、广告语",
+        "stage": "强调一个动词或矛盾",
+        "seconds": "1.2 到 3 秒",
+        "assets": "一行短句，关键词一到两个字"
+      },
+      "unfit": [
+        "长段正文",
+        "悼念、道歉等需要克制的句子"
+      ],
+      "cases": [
+        {
+          "title": "早高峰地铁",
+          "scene": "“我被挤到了站台”，“挤”字被两边词压窄",
+          "motion": "车门关上时顶住，开门时松开",
+          "use": "通勤短片"
+        },
+        {
+          "title": "预算不够",
+          "scene": "“房租”和“饭钱”夹住“工资”",
+          "motion": "顶住的时间比平时长一倍",
+          "use": "理财科普"
+        },
+        {
+          "title": "新书上架",
+          "scene": "书脊上的书名被左右两本书夹住",
+          "motion": "抽走一本，名字弹回",
+          "use": "书店宣传"
+        }
+      ],
+      "variants": [
+        {
+          "name": "上下夹击",
+          "keep": "接触后才变形",
+          "change": "上下两行压扁中间一行，只改高度",
+          "fit": "竖屏标题"
+        },
+        {
+          "name": "单边推挤",
+          "keep": "紧贴与还原",
+          "change": "只有左边用力，右边像墙一样不动",
+          "fit": "对抗主题"
+        },
+        {
+          "name": "换成图片",
+          "keep": "0.75 的下限",
+          "change": "两张照片夹窄中间一张，松开后露全图",
+          "fit": "图集"
+        }
+      ],
+      "checks": [
+        "最窄处不低于标准字宽的 75%",
+        "接触前关键词宽度不变",
+        "结束时缩放和倾斜都归零"
+      ],
+      "limits": [
+        "整句须排在一行，最好不超过 8 个字"
+      ],
+      "free": [
+        "倾斜角度和回摆幅度可以跟着语气变"
+      ],
+      "shows": "本动作有单独的底版演示，画面里只有这一件事",
+      "pairs": [
+        {
+          "id": "E055",
+          "why": "关键词松开后用短色块托住，方便继续读",
+          "order": "先挤压，后托底"
+        },
+        {
+          "id": "E010",
+          "why": "声音先到，两侧字再冲入",
+          "order": "先声后形"
+        }
+      ],
+      "en": {
+        "name": "Word Squeeze",
+        "oneLine": "Two groups of letters rush in, squeeze the middle word narrower, hold, then release it to normal width",
+        "plain": "The line closes in from both sides and hits the key word, which narrows to three quarters of its width while its neighbours lean into it. After a short hold all three parts let go together and the line reads normally.",
+        "core": [
+          "The side groups arrive first, the key word narrows second",
+          "Neighbours stay in contact with its edges",
+          "Every letter ends at normal width"
+        ],
+        "mistakes": [
+          "The key word shrinks on its own before contact",
+          "Squeezing below 75% so it is unreadable",
+          "Letters stay slanted after the action",
+          "Scaling height as well as width"
+        ],
+        "build": [
+          "Plain light grey ground #F3F3F1",
+          "One heavy near-black #111 line centred at (50%, 50%), about 86% of frame width, text height up to about 28%",
+          "Three groups: left text, squeezed word, right text; normal spacing at rest",
+          "Side groups start off-screen, travelling about 60% of frame width; the key word scales around its own (50%, 60%) point"
+        ],
+        "phases": [
+          {
+            "from": 0.1,
+            "to": 0.24,
+            "action": "Side groups accelerate inwards",
+            "how": "0.42 s ease-in with up to 7 degrees of skew"
+          },
+          {
+            "from": 0.24,
+            "to": 0.307,
+            "action": "Key word narrows to 75%",
+            "trigger": "contact"
+          },
+          {
+            "from": 0.307,
+            "to": 0.407,
+            "action": "Pressure holds"
+          },
+          {
+            "from": 0.407,
+            "to": 0.55,
+            "action": "Everything releases",
+            "how": "0.43 s with one small overshoot"
+          },
+          {
+            "from": 0.55,
+            "to": 1.0,
+            "action": "Normal width, reading hold"
+          }
+        ],
+        "dims": {
+          "layout": "Keep the sentence on one line with the key word near the axis",
+          "motion": "Force comes from the sides; side offset always equals the lost width",
+          "rhythm": "Rush 0.42 s, squeeze 0.2 s, hold 0.3 s, release 0.43 s"
+        },
+        "variants": [
+          {
+            "name": "Top and bottom press",
+            "keep": "deform only after contact",
+            "change": "two lines squash the middle line vertically",
+            "fit": "portrait titles"
+          },
+          {
+            "name": "One-sided push",
+            "keep": "contact and full recovery",
+            "change": "only the left group pushes, the right acts as a wall",
+            "fit": "conflict themes"
+          }
+        ],
+        "checks": [
+          "Minimum width is at least 75%",
+          "No deformation before contact",
+          "Scale and skew end at zero"
+        ]
+      }
+    }
+  }
+}

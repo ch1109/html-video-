@@ -1,0 +1,252 @@
+{
+  "id": "E013",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "指针停稳后，把刚才指过的地方放大到旁边看清，看完再沿原路收回",
+      "plain": "指针先走到一张小卡片，卡片从灰变成有颜色。随后旁边弹出大卡，仍用细线连着原来的小卡。其他内容退后，等人看完再缩回去。",
+      "pro": "局部内容放大注释。先以 0.8 秒完成光标定位，目标恢复色彩后复制到 1.6 倍以上的聚焦层，源位置与放大层通过引线维持对应。",
+      "principle": "指针告诉人看哪里，放大的副本告诉人那里写了什么。原来的小卡还在，观众不会迷路。",
+      "traits": {
+        "dir": "out",
+        "space": "layered",
+        "focus": "split",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "指针点一下放大",
+        "局部放大镜",
+        "界面讲解",
+        "小按钮看清楚",
+        "鼠标说明"
+      ],
+      "terms": [
+        {
+          "zh": "聚焦层",
+          "en": "focus layer",
+          "note": "只为看清一处而出现的大图"
+        },
+        {
+          "zh": "引线",
+          "en": "callout line",
+          "note": "连回原位置的线"
+        },
+        {
+          "zh": "上下文",
+          "en": "context",
+          "note": "旁边的原界面"
+        }
+      ],
+      "core": [
+        "指针先到目标",
+        "原位置和放大卡有连接",
+        "其他区域变淡但不消失",
+        "放大卡不挡关键操作"
+      ],
+      "mistakes": [
+        "光标还在走就弹大图",
+        "大图来自别处",
+        "放大后细节仍看不清",
+        "小卡和大卡没有关系"
+      ],
+      "build": [
+        "暖灰软件界面 {c:#e4e3e0}，主内容区 x 9% 到 91%、y 10% 到 91%",
+        "目标卡约 (58%, 53%)，占宽 17%、高 17%；指针从 (81%, 83%) 走来",
+        "放大卡约 (71%, 36%)，占宽 41%、高 41%，边框和引线蓝 {c:#2f6fe0}",
+        "目标恢复绿 {c:#ddf4e4}，其余界面保持低对比"
+      ],
+      "phases": [
+        {
+          "from": 0.025,
+          "to": 0.225,
+          "action": "指针移到目标",
+          "how": "0.8 秒缓入缓出"
+        },
+        {
+          "from": 0.2,
+          "to": 0.2625,
+          "action": "目标恢复颜色",
+          "trigger": "指针停稳"
+        },
+        {
+          "from": 0.2625,
+          "to": 0.3625,
+          "action": "大图弹出",
+          "how": "0.4 秒，轻微过冲"
+        },
+        {
+          "from": 0.3625,
+          "to": 0.725,
+          "action": "停住读细节"
+        },
+        {
+          "from": 0.725,
+          "to": 0.8125,
+          "action": "大图收回"
+        }
+      ],
+      "dims": {
+        "layout": "大图放在目标旁边，引线短且不穿过操作按钮",
+        "motion": "指针移动完成后才放大，收回时沿相同关系返回",
+        "camera": "不移动整个界面，只有局部放大",
+        "rhythm": "定位、停一下、放大、阅读、返回",
+        "sound": "指针落点可有轻敲，放大不加长音"
+      },
+      "fit": {
+        "types": "软件教学、产品讲解、数据报告",
+        "stage": "点出一个难看清的细节",
+        "seconds": "2.5 到 6 秒",
+        "assets": "目标截图、准确按钮位置、可放大原图"
+      },
+      "unfit": [
+        "目标本身占半屏",
+        "一次要看多个互相依赖的区域"
+      ],
+      "cases": [
+        {
+          "title": "找到导出按钮",
+          "scene": "小按钮放大时显示它旁边的说明",
+          "motion": "退出时回原菜单",
+          "use": "软件教程"
+        },
+        {
+          "title": "票据上的小日期",
+          "scene": "指针停在日期，再放大手写数字",
+          "motion": "原票据仍在",
+          "use": "新闻解读"
+        },
+        {
+          "title": "相机转盘",
+          "scene": "实拍手指转到档位，旁边放大刻度",
+          "motion": "声音对准咔哒",
+          "use": "产品教学"
+        }
+      ],
+      "variants": [
+        {
+          "name": "圆形放大镜",
+          "keep": "源处与大图对应",
+          "change": "大卡换成跟随指针的圆窗",
+          "fit": "地图细节"
+        },
+        {
+          "name": "分屏讲解",
+          "keep": "先指后看",
+          "change": "大图占右半边，不弹回原处",
+          "fit": "数据分析"
+        },
+        {
+          "name": "手机点按",
+          "keep": "局部说明",
+          "change": "指针换成手指，弹卡从按钮边上展开",
+          "fit": "应用演示"
+        }
+      ],
+      "checks": [
+        "指针停稳后才放大",
+        "大图与小图内容一致",
+        "引线指到正确位置"
+      ],
+      "limits": [
+        "截图应有足够分辨率，1.6 倍以上放大前先检查清晰度"
+      ],
+      "free": [
+        "旁边背景可以淡掉多少随内容复杂度决定"
+      ],
+      "shows": "完整演示定位、放大和收回；画面里的按钮属于示意软件",
+      "en": {
+        "name": "Local Magnifier",
+        "oneLine": "Move the pointer to a small area, enlarge a linked copy nearby, then return after the detail has been read",
+        "plain": "A pointer settles on one small card. The card gains colour, then a larger copy opens beside it with a line back to the source. The rest fades back until the large card returns.",
+        "core": [
+          "The pointer arrives first",
+          "Large and small views are linked",
+          "Keep the wider interface as context",
+          "Do not cover the next needed control"
+        ],
+        "mistakes": [
+          "Enlarging while the pointer is moving",
+          "Showing a different image",
+          "Making a detail larger but still unreadable",
+          "Losing the source position"
+        ],
+        "build": [
+          "Warm-grey interface {c:#e4e3e0}, content x 9% to 91%, y 10% to 91%",
+          "Target near (58%, 53%), about 17% by 17%; pointer starts near (81%, 83%)",
+          "Magnified card near (71%, 36%), about 41% by 41%, blue link and border {c:#2f6fe0}",
+          "Target returns to pale green {c:#ddf4e4}; the rest stays muted"
+        ],
+        "phases": [
+          {
+            "from": 0.025,
+            "to": 0.225,
+            "action": "Pointer reaches target",
+            "how": "0.8 s ease-in-out"
+          },
+          {
+            "from": 0.2,
+            "to": 0.2625,
+            "action": "Target regains colour",
+            "trigger": "pointer stops"
+          },
+          {
+            "from": 0.2625,
+            "to": 0.3625,
+            "action": "Large copy appears",
+            "how": "0.4 s with slight overshoot"
+          },
+          {
+            "from": 0.3625,
+            "to": 0.725,
+            "action": "Hold for reading"
+          },
+          {
+            "from": 0.725,
+            "to": 0.8125,
+            "action": "Large copy returns"
+          }
+        ],
+        "dims": {
+          "layout": "Place the large view beside its source with a short, clear leader",
+          "motion": "Pointer first, enlargement second; reverse the relation on exit",
+          "rhythm": "Find, pause, enlarge, read, return"
+        },
+        "variants": [
+          {
+            "name": "Circular lens",
+            "keep": "source-to-detail link",
+            "change": "a lens follows the pointer across a map",
+            "fit": "geography"
+          },
+          {
+            "name": "Split screen",
+            "keep": "point first",
+            "change": "the enlargement occupies the right half",
+            "fit": "data lessons"
+          }
+        ],
+        "checks": [
+          "Pointer stops before enlargement",
+          "Copies match",
+          "Leader reaches the correct source"
+        ]
+      }
+    }
+  }
+}

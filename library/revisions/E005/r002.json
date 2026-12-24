@@ -1,0 +1,262 @@
+{
+  "id": "E005",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "正文先让出一行空白，旁边的批注再沿引线飞进来，变成正式的一句",
+      "plain": "正文中间出现插入符，红线牵到旁边一张小便签。下面几行往下退，留出刚好一行的空位。便签飞过去、去掉底色、换成正文颜色，读起来像原本就在那里。",
+      "pro": "批注入文的两段式编排：先重排目标行距，再执行注释位移。便签颜色、字号在路径末段过渡到正文样式。",
+      "principle": "先腾地方，再放内容，和人整理书稿的顺序一样。引线说明它为什么去那里。",
+      "traits": {
+        "dir": "left",
+        "space": "flat",
+        "focus": "split",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "批注插入正文",
+        "两行中间加一句",
+        "改稿过程",
+        "便签飞进文章",
+        "补一句话"
+      ],
+      "terms": [
+        {
+          "zh": "插入符",
+          "en": "caret mark",
+          "note": "标出加字位置的符号"
+        },
+        {
+          "zh": "重排",
+          "en": "reflow",
+          "note": "文字给新内容让位置"
+        },
+        {
+          "zh": "侧批",
+          "en": "marginal note",
+          "note": "写在正文旁的意见"
+        }
+      ],
+      "core": [
+        "先看见插入点",
+        "空白完全打开后便签才移动",
+        "引线连到正确行",
+        "落位后变成正文样式"
+      ],
+      "mistakes": [
+        "便签盖住正文",
+        "正文瞬间跳开",
+        "新句没有对应的插入点",
+        "原文被删掉却没说明"
+      ],
+      "build": [
+        "米白稿纸 {c:#f7f4ec}，左栏正文条 {c:#6b6a68} 占 x 7% 到 42%、y 21% 到 81%",
+        "插入点约 (25%, 45%)，用红色 {c:#d8281c} 标记，引线连到约 (78%, 33%)",
+        "便签浅黄 {c:#fff6d8}，初始 x 77% 到 97%、y 27% 到 39%",
+        "插入行下面的正文整体下移约画面高 11%，新句落在空位并变深色"
+      ],
+      "phases": [
+        {
+          "from": 0.0125,
+          "to": 0.075,
+          "action": "便签出现"
+        },
+        {
+          "from": 0.0625,
+          "to": 0.2375,
+          "action": "插入符与引线出现",
+          "purpose": "说明批注属于哪里"
+        },
+        {
+          "from": 0.175,
+          "to": 0.3,
+          "action": "正文让出一行",
+          "how": "0.5 秒缓入缓出"
+        },
+        {
+          "from": 0.3,
+          "to": 0.425,
+          "action": "便签飞入并改成正文样式",
+          "trigger": "空行已打开",
+          "how": "0.5 秒"
+        },
+        {
+          "from": 0.425,
+          "to": 0.85,
+          "action": "停住对照"
+        },
+        {
+          "from": 0.85,
+          "to": 0.975,
+          "action": "复原供循环"
+        }
+      ],
+      "dims": {
+        "layout": "正文在左、批注在右，引线不穿过关键字",
+        "motion": "正文只做下移，便签沿引线移动；两件事错开",
+        "color": "批注用一处强调色，进入正文后转为正文颜色",
+        "rhythm": "点明、让位、插入、停读，每步约半秒",
+        "sound": "画线轻擦，便签落位一声纸响"
+      },
+      "fit": {
+        "types": "写作课程、文献解读、合同讲解",
+        "stage": "补充或修订一句内容",
+        "seconds": "2.5 到 5 秒",
+        "assets": "原稿、准确插入位置、补充句"
+      },
+      "unfit": [
+        "需要保持法条原貌的引用",
+        "一次插入多段内容"
+      ],
+      "cases": [
+        {
+          "title": "妈妈的信",
+          "scene": "旁注“别担心”插回两行之间",
+          "motion": "便签来自一张药盒背面",
+          "use": "家书短片"
+        },
+        {
+          "title": "菜谱补步骤",
+          "scene": "“静置十分钟”从侧边落到第三步后",
+          "motion": "后面步骤自动编号",
+          "use": "烹饪课"
+        },
+        {
+          "title": "演讲改稿",
+          "scene": "停顿提示变成一整行空白",
+          "motion": "批注不写字，只留空间",
+          "use": "表达训练"
+        }
+      ],
+      "variants": [
+        {
+          "name": "图片插行",
+          "keep": "先让位后落入",
+          "change": "批注换成一张小图，空出更多行",
+          "fit": "图文笔记"
+        },
+        {
+          "name": "删掉多余句",
+          "keep": "可追踪的修改",
+          "change": "原句沿引线退到旁边，行距再合上",
+          "fit": "编辑教学"
+        },
+        {
+          "name": "多人意见",
+          "keep": "引线归属",
+          "change": "每人一种颜色，依次插入",
+          "fit": "协作产品"
+        }
+      ],
+      "checks": [
+        "插入位置正确",
+        "新旧文字没有重叠",
+        "引用内容标明是否改动"
+      ],
+      "limits": [
+        "正文行距和分栏须可重排；引用原文须保留修改说明"
+      ],
+      "free": [
+        "引线可以弯曲，但不要绕过太多文字"
+      ],
+      "shows": "能看清引线、让行和插入；右侧校对符与另一栏文字是陪衬",
+      "en": {
+        "name": "Insert Between Lines",
+        "oneLine": "Body text opens a blank line, then a margin note travels along its leader and settles as part of the text",
+        "plain": "A caret marks a place in the copy and a red leader points to a side note. The lines below move down first. The note then travels into the gap, loses its paper background and takes on the body style.",
+        "core": [
+          "Show the insertion point first",
+          "Move the note only after the gap is open",
+          "Connect the leader to the right line",
+          "Finish in the body-text style"
+        ],
+        "mistakes": [
+          "Covering the copy with the note",
+          "Jumping the text without a transition",
+          "Adding a line without a marked source",
+          "Deleting original text without saying so"
+        ],
+        "build": [
+          "Cream manuscript {c:#f7f4ec}; left column {c:#6b6a68} covers x 7% to 42%, y 21% to 81%",
+          "Insertion point near (25%, 45%) in red {c:#d8281c}, leader to about (78%, 33%)",
+          "Note in pale yellow {c:#fff6d8}, initially x 77% to 97%, y 27% to 39%",
+          "Copy below the caret moves down by about 11% of frame height; the note fills that gap"
+        ],
+        "phases": [
+          {
+            "from": 0.0125,
+            "to": 0.075,
+            "action": "Note appears"
+          },
+          {
+            "from": 0.0625,
+            "to": 0.2375,
+            "action": "Caret and leader appear"
+          },
+          {
+            "from": 0.175,
+            "to": 0.3,
+            "action": "Lines move down",
+            "how": "0.5 s ease-in-out"
+          },
+          {
+            "from": 0.3,
+            "to": 0.425,
+            "action": "Note enters and changes style",
+            "trigger": "gap is open"
+          },
+          {
+            "from": 0.425,
+            "to": 0.85,
+            "action": "Hold for comparison"
+          },
+          {
+            "from": 0.85,
+            "to": 0.975,
+            "action": "Reset for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Copy left, note right, leader clear of important words",
+          "motion": "The text moves only down; the note follows the leader; keep the actions separate",
+          "rhythm": "Mark, open, insert, read; about half a second for each move"
+        },
+        "variants": [
+          {
+            "name": "Insert an image",
+            "keep": "open first, land second",
+            "change": "a small picture replaces the note",
+            "fit": "illustrated notes"
+          },
+          {
+            "name": "Remove a sentence",
+            "keep": "traceable editing",
+            "change": "a line leaves along the leader and the gap closes",
+            "fit": "editing lessons"
+          }
+        ],
+        "checks": [
+          "The insertion point is correct",
+          "Old and new text never overlap",
+          "Any change to a quotation is disclosed"
+        ]
+      }
+    }
+  }
+}
