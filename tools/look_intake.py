@@ -115,7 +115,7 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
         L.append(it["say"])
         if old:
             core = (old.get("spec") or {}).get("core") or []
-            L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。`参考/` 里如果有图，那是用网页画的示意，只看画法，不要照抄它的构图和主体。")
+            L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。`参考/` 里如果有图，那是用网页画的示意，只看画法，不要照抄它的构图和主体。" + ("识别特征里讲动作和先后变化的，静止图做不到，不用管，也不用写进“没做到的”。" if t["type"] == "style-image" else ""))
         if it.get("why"):
             L.append(f"- **看完要明白**：{it['why']}。")
         files = _wants(t, it)
@@ -171,6 +171,7 @@ STEPS = {
     "image": "图片：每张图都把「任务.md」里那段生成提示词整段复制去生图，不缩写、不改写。先做“先做哪张”指定的那张，放大检查合格后，再拿它作参考图做另一张。两张并排看，照“必须看得到”逐条答“是”或“否”，有“否”就重做，每张最多三次。",
     "html": "HTML：先列时间表，再写代码。坐标、颜色、字号和秒数照「任务.md」写的数字做。写完代入开头、每次变化的起止和最后一帧，算出每样东西的位置，确认不重叠、不出界、文字完整。",
     "text": "文字：先用给的举例题目列段落表，每段有秒数、画面和怎么接下一段，再写进 条目.json。",
+    "case": "案例线索：先搜索，再逐个打开链接看完，边看边记第几秒看到什么。没有真的打开过的不写，找不满就少交，不编链接。这类任务只交 条目.json 和 完成.txt，不下载、不截图。",
 }
 
 
@@ -208,7 +209,7 @@ def _launch(root: Path, work: Path) -> None:
             rows.append(f"{n}. {t['id']} {t['title']}" + ("（返工）" if redo else f"（{len(t['items'])} 条，{files} 个文件）" if files else f"（{len(t['items'])} 条，只写文字）") + ("，已经做了一部分，先看「交付」里有什么，从没做完的那条接着做" if s == "做到一半" else "")
                         + f"\n   要求：「{need}」\n   存到：「{where}/交付/」")
             k = p["types"][t["type"]]
-            kind = "html" if t["type"] == "html" else "image" if k.get("minSide") else "text"
+            kind = t["type"] if t["type"] in ("html", "case") else "image" if k.get("minSide") else "text"
             if kind not in kinds:
                 kinds.append(kind)
         text = f"""你负责下面 {len(pack)} 个任务，按顺序做完，中间不用等我确认。另外还有几个窗口在同时做别的任务，所以你只能碰名单里的这几个文件夹。

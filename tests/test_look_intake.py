@@ -157,9 +157,9 @@ def test_windows_do_not_overlap_and_stay_put(env):
     root, work, out = env
     p = json.loads((ROOT / "library/production/plan.json").read_text("utf-8"))
     write_plan(root, p["tasks"])
-    for b in "346":
+    for b in "3456789":
         intake.brief(root, work, b)
-    ids = [t["id"] for t in p["tasks"] if t["batch"] in (3, 4, 6) and not p["types"][t["type"]].get("off")]
+    ids = [t["id"] for t in p["tasks"] if t["batch"] >= 3 and not p["types"][t["type"]].get("off")]
     look = lambda: {i: [f.name for f in (work / "发给Gemini").glob("*.txt") if f". {i} " in f.read_text("utf-8")] for i in ids}
     first = look()
     assert all(len(v) == 1 for v in first.values()) and len({v[0] for v in first.values()}) >= 5
@@ -173,12 +173,12 @@ def test_open_tasks_are_written_in_detail():
     """还没做的批次：图片提示词写清场景和位置，HTML 和文字有细则，每条写明最容易做错什么。"""
     p = intake.plan(ROOT)
     for t in p["tasks"]:
-        if t["batch"] not in (3, 4, 6) or p["types"][t["type"]].get("off"):
+        if t["batch"] < 3 or p["types"][t["type"]].get("off"):
             continue
         for it in t["items"]:
             assert it.get("trap"), (t["id"], it["name"])
-            if t["batch"] == 3:
-                assert it["first"] in "ab" and len(it["check"]) >= 3 and all(len(f["prompt"]) >= 120 for f in it["files"]), (t["id"], it["name"])
+            if t["type"] in ("image", "pair-image", "style-image"):
+                assert (t["type"] == "style-image" or it["first"] in "ab") and len(it["check"]) >= 3 and all(len(f["prompt"]) >= 120 for f in it["files"]), (t["id"], it["name"])
             else:
                 assert len(it["how"]) >= 100, (t["id"], it["name"])
 
@@ -263,7 +263,7 @@ def test_progress_follows_delivery(env):
 def test_samples_say_why_worth_using():
     """样例要让人看完就明白为什么值得用。已有风格补图的说明在库里，不重复写。"""
     p = json.loads((ROOT / "library/production/plan.json").read_text("utf-8"))
-    bare = [f"{t['id']} {x['name']}" for t in p["tasks"] if t["batch"] and t["type"] in ("html", "image", "pair-image") for x in t["items"] if not x.get("why")]
+    bare = [f"{t['id']} {x['name']}" for t in p["tasks"] if (t["batch"] and t["type"] in ("html", "image", "pair-image") or t["batch"] >= 7) for x in t["items"] if not x.get("why")]
     assert not bare
 
 
