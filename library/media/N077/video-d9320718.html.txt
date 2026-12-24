@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>高潮前静一拍</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #DDE3E6; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+
+  const SERIF = '"Songti SC", "Noto Serif SC", serif';
+
+  // 16 封信封固定飞入数组：间隔从 0.58s 加速到 0.12s，全部在 t<=4.0s 落定
+  // [飞入开始t, 飞入耗时, 起点x, 起点y, 落点x, 落点y, 角度弧度]
+  const ENVELOPES = [
+    [0.00, 0.34, -220, 220, 740, 480, -0.18],
+    [0.58, 0.32, 2120, 260, 1170, 500, 0.16],
+    [1.10, 0.30, -220, 680, 810, 560, 0.12],
+    [1.56, 0.28, 2120, 720, 1110, 580, -0.14],
+    [1.96, 0.26, 480, -180, 910, 420, -0.09],
+    [2.31, 0.24, 1460, -180, 1040, 435, 0.11],
+    [2.61, 0.22, -220, 450, 770, 450, 0.08],
+    [2.86, 0.21, 2120, 440, 1140, 465, -0.12],
+    [3.07, 0.20, 660, 1180, 860, 540, -0.15],
+    [3.25, 0.19, 1280, 1180, 1050, 545, 0.14],
+    [3.41, 0.18, -220, 320, 830, 490, 0.05],
+    [3.55, 0.17, 2120, 350, 1085, 495, -0.07],
+    [3.67, 0.16, 920, -180, 945, 455, 0.04],
+    [3.78, 0.15, 980, 1180, 975, 520, -0.05],
+    [3.88, 0.12, 520, -180, 920, 495, -0.03],
+    // 最上面正中第 16 封（用来在 5.2s 打开）
+    [3.96, 0.04, 960, -160, 960, 490, 0.00]
+  ];
+
+  // 声音条基线数据（48 根）
+  const BAR_COUNT = 48;
+
+  function drawEnvelopeBody(cx, cy, angle, openProg) {
+    const w = 264, h = 172;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+
+    // 投影
+    ctx.fillStyle = 'rgba(42, 55, 66, 0.16)';
+    ctx.fillRect(-w / 2 + 6, -h / 2 + 8, w, h);
+
+    // 信封底色
+    ctx.fillStyle = '#F7F3EA';
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+
+    // 若打开，先画向上翻开的封口背面，再画升起的信纸
+    if (openProg > 0) {
+      const flapY = -h / 2 - openProg * 86;
+      ctx.beginPath();
+      ctx.moveTo(-w / 2, -h / 2);
+      ctx.lineTo(w / 2, -h / 2);
+      ctx.lineTo(0, flapY);
+      ctx.closePath();
+      ctx.fillStyle = '#E8E0D1';
+      ctx.fill();
+      ctx.strokeStyle = '#C9BEAD';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 信纸升起
+      const paperH = 210 * openProg;
+      const pw = 540 * (0.45 + 0.55 * openProg);
+      ctx.fillStyle = '#FCF9F2';
+      ctx.fillRect(-pw / 2, -h / 2 - paperH + 46, pw, paperH + 40);
+      ctx.strokeStyle = '#D6CCB9';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-pw / 2, -h / 2 - paperH + 46, pw, paperH + 40);
+
+      // 关键句："我回来了"（字号 96，深红 #8C2F2A）
+      if (openProg > 0.25) {
+        ctx.save();
+        ctx.globalAlpha = span(openProg, 0.25, 0.75);
+        ctx.font = `700 96px ${SERIF}`;
+        ctx.fillStyle = '#8C2F2A';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('我回来了', 0, -h / 2 - paperH * 0.45 + 36);
+        ctx.restore();
+      }
+    }
+
+    // 信封正面左右下折痕
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, -h / 2);
+    ctx.lineTo(0, 14);
+    ctx.lineTo(w / 2, -h / 2);
+    ctx.lineTo(w / 2, h / 2);
+    ctx.lineTo(-w / 2, h / 2);
+    ctx.closePath();
+    ctx.fillStyle = '#F2ECE0';
+    ctx.fill();
+    ctx.strokeStyle = '#CFC5B4';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 底部折线
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, h / 2);
+    ctx.lineTo(0, -4);
+    ctx.lineTo(w / 2, h / 2);
+    ctx.strokeStyle = '#D8CFC0';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 未打开时的三角封口
+    if (openProg <= 0) {
+      ctx.beginPath();
+      ctx.moveTo(-w / 2, -h / 2);
+      ctx.lineTo(w / 2, -h / 2);
+      ctx.lineTo(0, 24);
+      ctx.closePath();
+      ctx.fillStyle = '#EFE8DA';
+      ctx.fill();
+      ctx.strokeStyle = '#C9BEAD';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawSoundBar(t) {
+    const startX = 240, totalW = 1440, y = 960;
+    const step = totalW / BAR_COUNT;
+
+    // 4.0–5.2s 完全静止：声音条彻底变平为一条水平细线
+    if (t >= 4.0 && t <= 5.2) {
+      ctx.fillStyle = '#7E8E98';
+      ctx.fillRect(startX, y - 3, totalW, 6);
+      return;
+    }
+
+    if (t < 4.0) {
+      // 随已堆信封数量升高
+      let count = 0;
+      for (let i = 0; i < ENVELOPES.length; i++) {
+        if (t >= ENVELOPES[i][0]) count++;
+      }
+      const intensity = count / ENVELOPES.length;
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const wave = 0.55 + 0.45 * Math.abs(Math.sin(i * 0.72 + count * 1.1));
+        const h = 8 + intensity * 68 * wave;
+        ctx.fillStyle = '#4F6370';
+        ctx.fillRect(startX + i * step + 5, y - h / 2, step - 10, h);
+      }
+    } else {
+      // 5.2–9.0s：极平缓的一小段柔和余波
+      const p = span(t, 5.2, 6.2);
+      const amp = 14 * Math.sin(p * Math.PI);
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const dist = Math.abs(i - BAR_COUNT / 2) / (BAR_COUNT / 2);
+        const h = 4 + amp * (1 - dist);
+        ctx.fillStyle = '#8C2F2A';
+        ctx.fillRect(startX + i * step + 5, y - h / 2, step - 10, h);
+      }
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#DDE3E6';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 4.0–5.2s 之间强制把渲染时间锁死为 4.0，保证任何两帧像素完全一样
+    const effT = (t >= 4.0 && t <= 5.2) ? 4.0 : t;
+
+    // 5.2–9.0s：打开正中信封后整体缓慢微放大一点点
+    const openProg = effT > 5.2 ? out(span(effT, 5.2, 6.0)) : 0;
+    const zoom = effT > 5.2 ? 1 + 0.06 * span(effT, 5.2, 9.0) : 1;
+
+    ctx.save();
+    if (zoom !== 1) {
+      ctx.translate(960, 490);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-960, -490);
+    }
+
+    for (let i = 0; i < ENVELOPES.length; i++) {
+      const [start, dur, sx, sy, ex, ey, ang] = ENVELOPES[i];
+      if (effT < start) continue;
+      const p = out(span(effT, start, start + dur));
+      const x = sx + (ex - sx) * p;
+      const y = sy + (ey - sy) * p;
+      const isTop = (i === ENVELOPES.length - 1);
+      drawEnvelopeBody(x, y, ang, isTop ? openProg : 0);
+    }
+    ctx.restore();
+
+    drawSoundBar(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

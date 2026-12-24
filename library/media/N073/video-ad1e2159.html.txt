@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>前三秒给结果</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F4EFE6; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const SANS = '"PingFang SC", "Noto Sans SC", sans-serif';
+  const SERIF = '"Songti SC", "Noto Serif SC", serif';
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function hexToRgb(h) {
+    const v = parseInt(h.slice(1), 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  function lerpColor(h1, h2, p) {
+    const c1 = hexToRgb(h1), c2 = hexToRgb(h2);
+    const r = Math.round(lerp(c1[0], c2[0], p));
+    const g = Math.round(lerp(c1[1], c2[1], p));
+    const b = Math.round(lerp(c1[2], c2[2], p));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // 固定木屑微粒数组（无随机数）
+  const DUST = [
+    [0.08, 0.22, 6], [0.16, 0.65, 5], [0.24, 0.35, 7], [0.33, 0.78, 5],
+    [0.42, 0.28, 6], [0.51, 0.58, 7], [0.60, 0.20, 5], [0.69, 0.72, 6],
+    [0.78, 0.40, 7], [0.87, 0.62, 5], [0.92, 0.30, 6], [0.28, 0.52, 4],
+    [0.47, 0.44, 5], [0.73, 0.55, 4], [0.19, 0.48, 5], [0.83, 0.24, 5]
+  ];
+
+  // 固定木纹偏移数组
+  const GRAINS = [0.18, 0.36, 0.54, 0.72, 0.86];
+
+  function drawTable(topColor, edgeColor, legColor, legDark, paintRatio, glossPos, sandProgress) {
+    // 桌子固定位置与大小：宽 900 (x: 510..1410)，桌面中心 y=470
+    const x = 510, w = 900;
+    const topY = 420, topH = 96;      // 桌面俯视面（带透视）
+    const frontH = 38;                // 桌面厚度前缘
+    const legTop = topY + topH + frontH;
+    const legH = 220;
+
+    // 地面柔和投影
+    ctx.beginPath();
+    ctx.ellipse(960, legTop + legH + 8, 470, 26, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(58, 42, 30, 0.12)';
+    ctx.fill();
+
+    // 后两条桌腿（略窄略暗）
+    const backLegs = [x + 95, x + w - 139];
+    for (let i = 0; i < backLegs.length; i++) {
+      const lx = backLegs[i];
+      ctx.beginPath();
+      ctx.rect(lx, legTop - 10, 44, legH - 16);
+      ctx.fillStyle = legDark;
+      ctx.fill();
+    }
+
+    // 前两条桌腿（带侧面厚度）
+    const frontLegs = [x + 48, x + w - 100];
+    for (let i = 0; i < frontLegs.length; i++) {
+      const lx = frontLegs[i];
+      // 正面
+      ctx.beginPath();
+      ctx.rect(lx, legTop, 42, legH);
+      ctx.fillStyle = legColor;
+      ctx.fill();
+      // 右侧面厚度
+      ctx.beginPath();
+      ctx.rect(lx + 42, legTop, 14, legH - 4);
+      ctx.fillStyle = legDark;
+      ctx.fill();
+    }
+
+    // 桌面下的横档
+    ctx.beginPath();
+    ctx.rect(x + 90, legTop, w - 180, 26);
+    ctx.fillStyle = legDark;
+    ctx.fill();
+
+    // 桌面厚度前缘
+    ctx.beginPath();
+    ctx.rect(x, topY + topH, w, frontH);
+    ctx.fillStyle = edgeColor;
+    ctx.fill();
+
+    // 桌面顶面（微梯形表现透视）
+    ctx.beginPath();
+    ctx.moveTo(x + 36, topY);
+    ctx.lineTo(x + w - 36, topY);
+    ctx.lineTo(x + w, topY + topH);
+    ctx.lineTo(x, topY + topH);
+    ctx.closePath();
+    ctx.fillStyle = topColor;
+    ctx.fill();
+
+    // 上色阶段：蜂蜜色从左往右铺开
+    if (paintRatio !== null) {
+      const pw = w * paintRatio;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x + 36, topY);
+      ctx.lineTo(x + w - 36, topY);
+      ctx.lineTo(x + w, topY + topH);
+      ctx.lineTo(x, topY + topH);
+      ctx.closePath();
+      ctx.clip();
+      ctx.beginPath();
+      ctx.rect(x, topY, pw, topH);
+      ctx.fillStyle = '#C98B4A';
+      ctx.fill();
+      ctx.restore();
+
+      // 前缘同步上色
+      ctx.beginPath();
+      ctx.rect(x, topY + topH, pw, frontH);
+      ctx.fillStyle = '#9E6630';
+      ctx.fill();
+
+      // 刷子色带边缘
+      if (paintRatio > 0.01 && paintRatio < 0.99) {
+        const bx = x + pw;
+        ctx.beginPath();
+        ctx.rect(bx - 16, topY - 12, 32, topH + 22);
+        ctx.fillStyle = '#6E4726';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.rect(bx - 6, topY - 68, 12, 58);
+        ctx.fillStyle = '#4A2F19';
+        ctx.fill();
+      }
+    }
+
+    // 桌面木纹线条（清晰内部结构）
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x + 36, topY);
+    ctx.lineTo(x + w - 36, topY);
+    ctx.lineTo(x + w, topY + topH);
+    ctx.lineTo(x, topY + topH);
+    ctx.closePath();
+    ctx.clip();
+
+    ctx.strokeStyle = 'rgba(58, 42, 30, 0.16)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < GRAINS.length; i++) {
+      const gy = topY + topH * GRAINS[i];
+      ctx.beginPath();
+      ctx.moveTo(x, gy);
+      ctx.bezierCurveTo(x + 280, gy - 5, x + 620, gy + 5, x + w, gy);
+      ctx.stroke();
+    }
+
+    // 封蜡阶段：移动的斜向高光带
+    if (glossPos !== null) {
+      const gx = x - 180 + (w + 360) * glossPos;
+      const grad = ctx.createLinearGradient(gx - 90, topY, gx + 90, topY + topH);
+      grad.addColorStop(0, 'rgba(255, 248, 232, 0)');
+      grad.addColorStop(0.5, 'rgba(255, 248, 232, 0.65)');
+      grad.addColorStop(1, 'rgba(255, 248, 232, 0)');
+      ctx.beginPath();
+      ctx.moveTo(gx - 70, topY);
+      ctx.lineTo(gx + 90, topY);
+      ctx.lineTo(gx + 20, topY + topH);
+      ctx.lineTo(gx - 140, topY + topH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 桌面边缘描边（干净利落）
+    ctx.beginPath();
+    ctx.moveTo(x + 36, topY);
+    ctx.lineTo(x + w - 36, topY);
+    ctx.lineTo(x + w, topY + topH);
+    ctx.lineTo(x, topY + topH);
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(58, 42, 30, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 打磨阶段：木屑色砂块在桌面上来回移动 + 细木屑
+    if (sandProgress !== null) {
+      // 来回扫两次半
+      const wave = 0.5 - 0.5 * Math.cos(sandProgress * Math.PI * 5);
+      const sx = x + 90 + (w - 280) * wave;
+      const sy = topY + 26 + Math.sin(sandProgress * Math.PI * 10) * 14;
+
+      // 散落木屑点
+      ctx.fillStyle = '#D9C2A0';
+      for (let i = 0; i < DUST.length; i++) {
+        const dx = x + 60 + (w - 120) * DUST[i][0];
+        const dy = topY + 12 + (topH - 24) * DUST[i][1];
+        if (dx < sx + 120 || sandProgress > 0.35) {
+          ctx.beginPath();
+          ctx.rect(dx, dy, DUST[i][2], DUST[i][2]);
+          ctx.fill();
+        }
+      }
+
+      // 砂块主体（木屑色方块 + 顶面厚度）
+      ctx.beginPath();
+      ctx.rect(sx, sy, 110, 44);
+      ctx.fillStyle = '#D6B88C';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.rect(sx, sy - 14, 110, 14);
+      ctx.fillStyle = '#E6CFA8';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.rect(sx, sy + 44, 110, 8);
+      ctx.fillStyle = '#7A6754';
+      ctx.fill();
+    }
+  }
+
+  function drawTimeline(t) {
+    const tx = 120, ty = 930, tw = 1680, th = 70;
+    const segs = [
+      { label: '直接看成品', from: 0, to: 2.5, color: '#C98B4A' },
+      { label: '01 打磨', from: 2.5, to: 4.5, color: '#A59A8E' },
+      { label: '02 上色', from: 4.5, to: 6.5, color: '#C0925D' },
+      { label: '03 封蜡', from: 6.5, to: 8.5, color: '#D39E5C' },
+      { label: '回到成品', from: 8.5, to: 10, color: '#C98B4A' }
+    ];
+
+    // 底部时间轴底栏分隔线
+    ctx.beginPath();
+    ctx.moveTo(0, 880);
+    ctx.lineTo(1920, 880);
+    ctx.strokeStyle = 'rgba(58, 42, 30, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 五段色块
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      const sx = tx + (s.from / window.DURATION) * tw;
+      const sw = ((s.to - s.from) / window.DURATION) * tw - 4;
+      const active = (t >= s.from && t < s.to) || (i === segs.length - 1 && t >= s.to);
+
+      ctx.beginPath();
+      ctx.rect(sx, ty, sw, th);
+      ctx.fillStyle = active ? s.color : '#E4DCD0';
+      ctx.fill();
+
+      ctx.font = `600 28px ${SANS}`;
+      ctx.fillStyle = active ? '#FFFFFF' : '#5E5044';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(s.label, sx + sw / 2, ty + th / 2 + 1);
+    }
+
+    // 播放头细竖线
+    const px = tx + clamp(t / window.DURATION) * tw;
+    ctx.beginPath();
+    ctx.moveTo(px, ty - 14);
+    ctx.lineTo(px, ty + th + 12);
+    ctx.strokeStyle = '#3A2A1E';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(px, ty - 14, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#3A2A1E';
+    ctx.fill();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 背景暖白铺满全画布
+    ctx.fillStyle = '#F4EFE6';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 淡地面线（贯穿画面外）
+    ctx.fillStyle = '#EAE2D5';
+    ctx.fillRect(0, 748, 1920, 132);
+
+    if (t < 2.5) {
+      // 0–2.5s：直接出现翻新后的蜂蜜色桌子与主标题
+      drawTable('#C98B4A', '#9E6630', '#B87A3E', '#845225', null, 0.65, null);
+      const a = out(span(t, 0.0, 0.35));
+      ctx.globalAlpha = a;
+      ctx.font = `700 84px ${SERIF}`;
+      ctx.fillStyle = '#3A2A1E';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('一个下午，它变成这样', 960, 210);
+      ctx.globalAlpha = 1;
+    } else if (t < 4.5) {
+      // 2.5–4.5s：步骤一 打磨（灰褐 #8A8178 逐渐磨出浅木色 #C2B29C）
+      const p = span(t, 2.5, 4.5);
+      const topC = lerpColor('#8A8178', '#C6B49B', p);
+      const edgeC = lerpColor('#6D655E', '#A18E74', p);
+      const legC = lerpColor('#7D746C', '#B09D83', p);
+      const legD = lerpColor('#5C554F', '#877660', p);
+      drawTable(topC, edgeC, legC, legD, null, null, p);
+
+      ctx.font = `700 56px ${SANS}`;
+      ctx.fillStyle = '#3A2A1E';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('01 打磨旧漆', 120, 110);
+    } else if (t < 6.5) {
+      // 4.5–6.5s：步骤二 上色（蜂蜜色从左往右铺开）
+      const p = span(t, 4.5, 6.5);
+      const legC = lerpColor('#B09D83', '#B87A3E', p);
+      const legD = lerpColor('#877660', '#845225', p);
+      drawTable('#C6B49B', '#A18E74', legC, legD, p, null, null);
+
+      ctx.font = `700 56px ${SANS}`;
+      ctx.fillStyle = '#3A2A1E';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('02 均匀上色', 120, 110);
+    } else if (t < 8.5) {
+      // 6.5–8.5s：步骤三 封蜡（桌面出现移动高光，色泽更温润）
+      const p = span(t, 6.5, 8.5);
+      const topC = lerpColor('#C98B4A', '#D19352', p * 0.5);
+      drawTable(topC, '#9E6630', '#B87A3E', '#845225', null, p, null);
+
+      ctx.font = `700 56px ${SANS}`;
+      ctx.fillStyle = '#3A2A1E';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('03 抛光封蜡', 120, 110);
+    } else {
+      // 8.5–10s：回到开头翻新后的成品画面
+      drawTable('#C98B4A', '#9E6630', '#B87A3E', '#845225', null, 0.65, null);
+      ctx.font = `700 84px ${SERIF}`;
+      ctx.fillStyle = '#3A2A1E';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('一个下午，它变成这样', 960, 210);
+    }
+
+    drawTimeline(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

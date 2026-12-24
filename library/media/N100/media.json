@@ -1,0 +1,26 @@
+{
+  "id": "N100",
+  "items": [
+    {
+      "role": "video",
+      "subject": "地图路线",
+      "alt": "9 秒演示虚构地形图路线：0.8–6 秒用 SVG 遮罩露出砖红虚线，直径 30 像素红点沿 getPointAtLength 领跑，依次在 0%、48%（白石桥过河）、100% 处弹环并亮出“渡口村”“白石桥”“盐场”，6–9 秒静止。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "9 秒。虚构的地形图：等高线、一条河、三个站点“渡口村”“白石桥”“盐场”。0.8–6 秒：一条虚线从第一个站点沿弯曲道路画到第三个，一个小圆点走在线的最前端。经过站点时，站点圆环放大一下，地名出现。6–9 秒静止",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G604/地图路线/h",
+      "file": "video-c8430dde.mp4",
+      "poster": "video-c8430dde.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 9.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-c8430dde.html.txt",
+      "sha": "8c71869671c8d662ee15bb6386bec2c3b638dc4fdac47f8a17254a98e6ca8eff",
+      "at": "2026-12-25T01:42:48"
+    }
+  ]
+}

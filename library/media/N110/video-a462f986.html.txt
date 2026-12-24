@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>横条错位</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0A0F1A; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 6;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const inOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 两个场景共用同一套十二栋楼固定数组（x, w, h, 窗户列数/行数）
+  const BUILDINGS = [
+    { x: 0,    w: 165, h: 470, cols: 4, rows: 9 },
+    { x: 160,  w: 150, h: 610, cols: 4, rows: 12 },
+    { x: 305,  w: 190, h: 420, cols: 5, rows: 8 },
+    { x: 490,  w: 175, h: 740, cols: 4, rows: 15 },
+    { x: 660,  w: 145, h: 520, cols: 3, rows: 10 },
+    { x: 800,  w: 210, h: 820, cols: 5, rows: 17 },
+    { x: 1005, w: 160, h: 570, cols: 4, rows: 11 },
+    { x: 1160, w: 185, h: 690, cols: 5, rows: 14 },
+    { x: 1340, w: 145, h: 450, cols: 3, rows: 9 },
+    { x: 1480, w: 195, h: 640, cols: 5, rows: 13 },
+    { x: 1670, w: 130, h: 510, cols: 3, rows: 10 },
+    { x: 1795, w: 135, h: 400, cols: 3, rows: 8 }
+  ];
+
+  // 固定亮灭数组（场景一专用，不随机）
+  const LIT_PATTERN = [
+    1,1,0,1, 1,0,1,1, 0,1,1,1, 1,1,1,0,
+    1,0,1,0, 1,1,0,1, 0,1,1,0, 1,1,1,1,
+    0,1,0,1, 1,1,1,0, 1,0,1,1, 1,0,0,1
+  ];
+
+  function drawSkyline(blackout) {
+    // 天空背景
+    ctx.fillStyle = blackout ? '#090D16' : '#152540';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 天际淡色带
+    ctx.fillStyle = blackout ? '#0F1522' : '#1D3354';
+    ctx.fillRect(0, 620, 1920, 460);
+
+    // 场景二停电后右上角清冷月亮
+    if (blackout) {
+      ctx.fillStyle = 'rgba(182, 202, 224, 0.10)';
+      ctx.beginPath();
+      ctx.arc(1540, 190, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#D7E2EE';
+      ctx.beginPath();
+      ctx.arc(1540, 190, 44, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 绘制十二栋楼（楼体位置完全相同）
+    BUILDINGS.forEach((b, bi) => {
+      const topY = 1080 - b.h;
+
+      // 楼体
+      ctx.fillStyle = blackout ? '#121824' : '#1D2D46';
+      ctx.fillRect(b.x, topY, b.w, b.h);
+
+      // 场景二停电后用冷灰月光轮廓光勾勒楼顶与右侧边缘
+      if (blackout) {
+        ctx.fillStyle = '#4B5B70';
+        ctx.fillRect(b.x, topY, b.w, 4);
+        ctx.fillRect(b.x + b.w - 4, topY, 4, b.h);
+      } else {
+        ctx.strokeStyle = '#111C2E';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(b.x, topY, b.w, b.h);
+      }
+
+      // 窗户网格
+      const padX = 18;
+      const padTop = 26;
+      const cellW = (b.w - padX * 2) / b.cols;
+      const cellH = (b.h - padTop - 40) / b.rows;
+      for (let r = 0; r < b.rows; r++) {
+        for (let c = 0; c < b.cols; c++) {
+          const wx = b.x + padX + c * cellW + 5;
+          const wy = topY + padTop + r * cellH + 5;
+          const ww = Math.max(8, cellW - 12);
+          const wh = Math.max(10, cellH - 14);
+
+          if (blackout) {
+            // 停电后没有一扇窗亮着
+            ctx.fillStyle = '#182030';
+            ctx.fillRect(wx, wy, ww, wh);
+          } else {
+            const idx = (bi * 13 + r * b.cols + c) % LIT_PATTERN.length;
+            const isLit = LIT_PATTERN[idx] === 1;
+            ctx.fillStyle = isLit ? ((r + c) % 3 === 0 ? '#FCE39C' : '#F2C155') : '#243754';
+            ctx.fillRect(wx, wy, ww, wh);
+          }
+        }
+      }
+    });
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 先把场景二（停电城市）完整画在最底层，保证横条滑走时直接露出场景二
+    drawSkyline(true);
+
+    if (t >= 3.2) return;
+
+    // 画面分成九条等高横条（每条高 120 像素，0..1080 无缝隙）
+    const STRIP_COUNT = 9;
+    const STRIP_H = 120;
+
+    for (let i = 0; i < STRIP_COUNT; i++) {
+      // 2.0 秒起从上到下依次错开 0.06 秒，每条用 0.6 秒滑走
+      const start = 2.0 + i * 0.06;
+      const p = inOut(span(t, start, start + 0.6));
+      if (p >= 1) continue;
+
+      // 单数条（第 1、3、5、7、9 条，i 为偶数）向左滑走，双数条向右滑走
+      const dir = (i % 2 === 0) ? -1 : 1;
+      const dx = dir * 1920 * p;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, i * STRIP_H, 1920, STRIP_H);
+      ctx.clip();
+      ctx.translate(dx, 0);
+      drawSkyline(false);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

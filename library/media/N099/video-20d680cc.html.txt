@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>数据标注条</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F6F3EC; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 固定数据数组：最大 96 对应 1200px，长度 = 数值 / 96 * 1200
+  const DATA = [
+    { day: '周一', val: 42 }, // 525px
+    { day: '周二', val: 38 }, // 475px
+    { day: '周三', val: 45 }, // 562.5px
+    { day: '周四', val: 51 }, // 637.5px
+    { day: '周五', val: 68 }, // 850px
+    { day: '周六', val: 96 }, // 1200px (重点强调)
+    { day: '周日', val: 74 }  // 925px
+  ];
+
+  const MAX_VAL = 96;
+  const MAX_W = 1200;
+  const BAR_X = 360;
+  const BAR_Y0 = 300;
+  const BAR_H = 56;
+  const BAR_GAP = 34;
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function lerpColor(c1, c2, p) {
+    const r = Math.round(lerp(c1[0], c2[0], p));
+    const g = Math.round(lerp(c1[1], c2[1], p));
+    const b = Math.round(lerp(c1[2], c2[2], p));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const COL_BASE = [75, 93, 103];    // #4B5D67
+  const COL_DIM  = [201, 205, 206];  // #C9CDCE
+  const COL_HI   = [184, 69, 43];    // #B8452B
+  const TXT_BASE = [44, 49, 54];
+  const TXT_DIM  = [148, 152, 154];
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 背景
+    ctx.fillStyle = '#F6F3EC';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 标题（左上 200, 170，字号 76）
+    ctx.font = '700 76px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#23272B';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('一周里哪天最忙', 200, 170);
+
+    // 左侧基线
+    ctx.strokeStyle = '#D5D0C6';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(BAR_X, BAR_Y0 - 12);
+    ctx.lineTo(BAR_X, BAR_Y0 + 6 * (BAR_H + BAR_GAP) + BAR_H + 12);
+    ctx.stroke();
+
+    // 2.8–3.4 秒：周六变砖红，其余变浅灰
+    const pHi = out(span(t, 2.8, 3.4));
+
+    for (let i = 0; i < DATA.length; i++) {
+      const item = DATA[i];
+      const isSat = (i === 5);
+      const y = BAR_Y0 + i * (BAR_H + BAR_GAP);
+      const cy = y + BAR_H / 2;
+
+      // 0.6–2.2 秒：七根横条依次长出
+      const start = 0.6 + i * 0.14;
+      const pGrow = out(span(t, start, start + 0.76));
+      const targetW = (item.val / MAX_VAL) * MAX_W;
+      const curW = targetW * pGrow;
+
+      // 左侧周几标签（字号 40）
+      ctx.font = `${isSat && pHi > 0.5 ? 700 : 500} 40px "PingFang SC", "Noto Sans SC", sans-serif`;
+      ctx.fillStyle = isSat ? lerpColor(TXT_BASE, COL_HI, pHi) : lerpColor(TXT_BASE, TXT_DIM, pHi);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(item.day, BAR_X - 32, cy);
+
+      // 横条
+      if (curW > 0.5) {
+        ctx.fillStyle = isSat ? lerpColor(COL_BASE, COL_HI, pHi) : lerpColor(COL_BASE, COL_DIM, pHi);
+        ctx.beginPath();
+        ctx.roundRect(BAR_X, y, curW, BAR_H, [0, 6, 6, 0]);
+        ctx.fill();
+      }
+
+      // 条末端外 24 像素的数值（字号 40）
+      const pNum = span(pGrow, 0.35, 0.95);
+      if (pNum > 0) {
+        ctx.save();
+        ctx.globalAlpha = pNum;
+        ctx.font = `${isSat && pHi > 0.5 ? 700 : 500} 40px "PingFang SC", "Noto Sans SC", sans-serif`;
+        ctx.fillStyle = isSat ? lerpColor(TXT_BASE, COL_HI, pHi) : lerpColor(TXT_BASE, TXT_DIM, pHi);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(item.val), BAR_X + curW + 24, cy);
+        ctx.restore();
+      }
+    }
+
+    // 右下角注明“示例数据”（字号 32）
+    ctx.font = '400 32px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#7E8285';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('示例数据', 1720, 975);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "N107",
+  "items": [
+    {
+      "role": "video",
+      "subject": "水流牵引",
+      "alt": "8 秒演示浅蓝绿底青色圆、圆角渐变橙色方块与“现在出发”：全员沿同一条 S 曲线前后保持固定间距游动，五次平滑加减速无突停，5.5 秒后平滑停稳在 (560,540)、(820,540) 及 x=980 一行。",
+      "tool": "Gemini 编写 HTML，本方修正",
+      "prompt": "8 秒。浅蓝绿底。圆沿一条连续的曲线游动，方块的边角变圆，晚 0.3 秒跟着同一条曲线。文字每个字再依次晚 0.08 秒，像被水带着排成一行。整段速度连续，没有突然的开始和停止，5.5 秒后慢慢静止",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G605/水流牵引/h",
+      "file": "video-7053c7df.mp4",
+      "poster": "video-7053c7df.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-7053c7df.html.txt",
+      "sha": "992df6d6a6a8375cfceb67039150af6c2f3afa79ca6f35a345e2ff9da9e7f853",
+      "at": "2026-12-25T01:42:52"
+    }
+  ]
+}

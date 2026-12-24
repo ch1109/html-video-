@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>地图路线</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E9E4D4; }
+  svg { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 用遮罩按进度露出整条砖红虚线，避免虚线自身滑动 -->
+    <mask id="route-mask">
+      <path id="mask-path"
+            d="M 250 760 C 480 740, 620 520, 920 530 C 1180 540, 1340 340, 1650 380"
+            fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round" />
+    </mask>
+  </defs>
+
+  <!-- 地形图底色 -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#E9E4D4" />
+
+  <!-- 等高线（浅褐细线，两组丘陵共六圈） -->
+  <g fill="none" stroke="#C7BCA4" stroke-width="2.5">
+    <!-- 左上山地等高线 -->
+    <path d="M 110 210 C 260 120, 520 130, 610 250 C 690 360, 520 490, 320 470 C 130 450, 10 310, 110 210 Z" />
+    <path d="M 180 235 C 285 170, 465 180, 525 265 C 580 340, 465 425, 330 412 C 195 400, 105 295, 180 235 Z" />
+    <path d="M 255 265 C 320 225, 415 235, 448 282 C 478 325, 412 368, 338 360 C 262 352, 212 300, 255 265 Z" />
+    <!-- 右下山地等高线 -->
+    <path d="M 1220 710 C 1380 610, 1690 610, 1810 730 C 1910 830, 1790 990, 1560 1000 C 1320 1010, 1100 810, 1220 710 Z" />
+    <path d="M 1310 745 C 1430 675, 1645 680, 1725 760 C 1790 825, 1705 935, 1545 940 C 1385 945, 1230 810, 1310 745 Z" />
+    <path d="M 1410 785 C 1485 745, 1600 750, 1642 795 C 1678 832, 1625 888, 1535 890 C 1445 892, 1365 820, 1410 785 Z" />
+  </g>
+
+  <!-- 浅蓝河流（40 宽曲线，在 48% 白石桥处与道路相交） -->
+  <path id="river-bed"
+        d="M 1090 -40 C 1020 220, 960 390, 902 529 C 845 670, 770 860, 710 1120"
+        fill="none" stroke="#9AC2D6" stroke-width="40" stroke-linecap="round" />
+  <!-- 河心淡色水流细线 -->
+  <path d="M 1090 -40 C 1020 220, 960 390, 902 529 C 845 670, 770 860, 710 1120"
+        fill="none" stroke="#B7D7E6" stroke-width="8" stroke-dasharray="36 28" stroke-linecap="round" />
+
+  <!-- 浅灰道路（14 宽） -->
+  <path id="road-base"
+        d="M 250 760 C 480 740, 620 520, 920 530 C 1180 540, 1340 340, 1650 380"
+        fill="none" stroke="#BFBBB0" stroke-width="14" stroke-linecap="round" />
+
+  <!-- 白石桥（两条短横线，由脚本按 48% 处切线精确摆放） -->
+  <g id="bridge-group" stroke="#6E6A61" stroke-width="6" stroke-linecap="round">
+    <line id="bridge-top" x1="0" y1="0" x2="0" y2="0" />
+    <line id="bridge-bot" x1="0" y1="0" x2="0" y2="0" />
+  </g>
+
+  <!-- 砖红虚线路线（粗 8，沿同一条 SVG path，通过遮罩露出） -->
+  <path id="route-dash"
+        d="M 250 760 C 480 740, 620 520, 920 530 C 1180 540, 1340 340, 1650 380"
+        fill="none" stroke="#B8452B" stroke-width="8" stroke-dasharray="22 14"
+        stroke-linecap="butt" mask="url(#route-mask)" />
+
+  <!-- 三个站点圆环 -->
+  <g id="stations">
+    <g id="st-0">
+      <circle class="ring" cx="0" cy="0" r="16" fill="#E9E4D4" stroke="#7A756A" stroke-width="5" />
+    </g>
+    <g id="st-1">
+      <circle class="ring" cx="0" cy="0" r="16" fill="#E9E4D4" stroke="#7A756A" stroke-width="5" />
+    </g>
+    <g id="st-2">
+      <circle class="ring" cx="0" cy="0" r="16" fill="#E9E4D4" stroke="#7A756A" stroke-width="5" />
+    </g>
+  </g>
+
+  <!-- 路线最前端的小圆点（直径 30，半径 15） -->
+  <circle id="lead-dot" cx="250" cy="760" r="15" fill="#B8452B" stroke="#F8F4EA" stroke-width="4" opacity="0" />
+
+  <!-- 三个站名（字号 48，放在站点上方，不压路线） -->
+  <g id="labels" font-family='"PingFang SC", "Noto Sans SC", sans-serif' font-size="48" font-weight="600" fill="#2A2622" text-anchor="middle">
+    <text id="lbl-0" x="0" y="0" opacity="0">渡口村</text>
+    <text id="lbl-1" x="0" y="0" opacity="0">白石桥</text>
+    <text id="lbl-2" x="0" y="0" opacity="0">盐场</text>
+  </g>
+</svg>
+
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const roadPath = document.getElementById('road-base');
+  const maskPath = document.getElementById('mask-path');
+  const leadDot  = document.getElementById('lead-dot');
+
+  const totalLen = roadPath.getTotalLength();
+  maskPath.setAttribute('stroke-dasharray', String(totalLen + 4));
+
+  // 三个站点在路径长度的 0%、48%、100%
+  const STATION_RATIOS = [0, 0.48, 1.0];
+  const STATION_POINTS = STATION_RATIOS.map((r) => roadPath.getPointAtLength(totalLen * r));
+
+  // 定位站点圆环和上方地名
+  STATION_POINTS.forEach((pt, i) => {
+    const g = document.getElementById(`st-${i}`);
+    g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    const lbl = document.getElementById(`lbl-${i}`);
+    lbl.setAttribute('x', pt.x.toFixed(1));
+    lbl.setAttribute('y', (pt.y - 48).toFixed(1));
+  });
+
+  // 沿 48% 处道路切线放置白石桥两条短横线（跨过 40 宽河流）
+  const pMid = STATION_POINTS[1];
+  const pBefore = roadPath.getPointAtLength(totalLen * 0.465);
+  const pAfter  = roadPath.getPointAtLength(totalLen * 0.495);
+  const dx = pAfter.x - pBefore.x;
+  const dy = pAfter.y - pBefore.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const tx = dx / len, ty = dy / len; // 沿道路方向
+  const nx = -ty, ny = tx;            // 垂直道路方向
+  const halfSpan = 34;
+  const offset = 14;
+
+  const bTop = document.getElementById('bridge-top');
+  bTop.setAttribute('x1', (pMid.x - tx * halfSpan + nx * offset).toFixed(1));
+  bTop.setAttribute('y1', (pMid.y - ty * halfSpan + ny * offset).toFixed(1));
+  bTop.setAttribute('x2', (pMid.x + tx * halfSpan + nx * offset).toFixed(1));
+  bTop.setAttribute('y2', (pMid.y + ty * halfSpan + ny * offset).toFixed(1));
+
+  const bBot = document.getElementById('bridge-bot');
+  bBot.setAttribute('x1', (pMid.x - tx * halfSpan - nx * offset).toFixed(1));
+  bBot.setAttribute('y1', (pMid.y - ty * halfSpan - ny * offset).toFixed(1));
+  bBot.setAttribute('x2', (pMid.x + tx * halfSpan - nx * offset).toFixed(1));
+  bBot.setAttribute('y2', (pMid.y + ty * halfSpan - ny * offset).toFixed(1));
+
+  const ringEls = [0, 1, 2].map((i) => document.querySelector(`#st-${i} .ring`));
+  const lblEls  = [0, 1, 2].map((i) => document.getElementById(`lbl-${i}`));
+
+  window.render = (t) => {
+    // 0.8–6.0 秒画路线
+    const prog = span(t, 0.8, 6.0);
+    const drawnLen = totalLen * prog;
+
+    maskPath.setAttribute('stroke-dashoffset', String((totalLen + 4) * (1 - prog)));
+
+    // 领跑圆点始终在线的最前端
+    const headPt = roadPath.getPointAtLength(drawnLen);
+    leadDot.setAttribute('cx', headPt.x.toFixed(1));
+    leadDot.setAttribute('cy', headPt.y.toFixed(1));
+    leadDot.setAttribute('opacity', t >= 0.8 ? '1' : '0');
+
+    // 三个站点：到达时刻触发圆环放大与地名出现
+    for (let i = 0; i < 3; i++) {
+      const arriveT = 0.8 + STATION_RATIOS[i] * (6.0 - 0.8);
+      const reached = t >= arriveT;
+
+      if (!reached) {
+        ringEls[i].setAttribute('r', '16');
+        ringEls[i].setAttribute('stroke', '#7A756A');
+        ringEls[i].setAttribute('stroke-width', '5');
+        lblEls[i].setAttribute('opacity', '0');
+        lblEls[i].setAttribute('y', (STATION_POINTS[i].y - 36).toFixed(1));
+      } else {
+        // 圆环先放大到 26 再落回 19（0.45 秒）
+        const pulseU = span(t, arriveT, arriveT + 0.45);
+        let r = 19;
+        if (pulseU < 0.45) {
+          r = 16 + (26 - 16) * out(pulseU / 0.45);
+        } else {
+          r = 26 + (19 - 26) * out((pulseU - 0.45) / 0.55);
+        }
+        ringEls[i].setAttribute('r', r.toFixed(1));
+        ringEls[i].setAttribute('stroke', '#B8452B');
+        ringEls[i].setAttribute('stroke-width', '6');
+
+        // 地名淡入上移
+        const lblU = out(span(t, arriveT, arriveT + 0.35));
+        lblEls[i].setAttribute('opacity', lblU.toFixed(3));
+        lblEls[i].setAttribute('y', (STATION_POINTS[i].y - 36 - 14 * lblU).toFixed(1));
+      }
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

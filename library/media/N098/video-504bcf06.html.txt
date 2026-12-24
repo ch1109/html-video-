@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>引线注释</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ECE8DF; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 三条注释配置：每条间隔 1.3s；先点(0.2s) -> 再线(0.4s) -> 停 0.1s -> 后文字(0.25s)
+  const CALLOUTS = [
+    {
+      label: '取景窗',
+      start: 0.8,
+      dot:  { x: 725, y: 422 },
+      bend: { x: 560, y: 250 },
+      end:  { x: 430, y: 250 },
+      text: { x: 250, y: 250, align: 'left' }
+    },
+    {
+      label: '快门按钮',
+      start: 2.1,
+      dot:  { x: 1165, y: 424 },
+      bend: { x: 1330, y: 250 },
+      end:  { x: 1476, y: 250 },
+      text: { x: 1500, y: 250, align: 'left' }
+    },
+    {
+      label: '过片扳手',
+      start: 3.4,
+      dot:  { x: 1346, y: 492 },
+      bend: { x: 1418, y: 820 },
+      end:  { x: 1476, y: 820 },
+      text: { x: 1500, y: 820, align: 'left' }
+    }
+  ];
+
+  function drawCamera() {
+    // 相机中心 (960, 600)，宽 760 (x: 580..1340)，高 440 (y: 380..820)，原创外形、不写字
+    ctx.save();
+
+    // 底部轻投影
+    ctx.fillStyle = 'rgba(40, 38, 34, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(960, 826, 370, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 顶部左侧取景窗凸起 (y: 380..452)
+    ctx.fillStyle = '#9EA2A4';
+    ctx.strokeStyle = '#2B2D30';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(655, 382, 140, 74, [12, 12, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 取景窗玻璃窗口（中心 725, 422）
+    ctx.fillStyle = '#232830';
+    ctx.beginPath();
+    ctx.roundRect(682, 400, 86, 44, 6);
+    ctx.fill();
+    ctx.strokeStyle = '#58606A';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // 玻璃反光斜条
+    ctx.fillStyle = 'rgba(210, 224, 236, 0.35)';
+    ctx.beginPath();
+    ctx.moveTo(696, 402);
+    ctx.lineTo(718, 402);
+    ctx.lineTo(702, 442);
+    ctx.lineTo(686, 442);
+    ctx.closePath();
+    ctx.fill();
+
+    // 顶部中间测光/热靴台
+    ctx.fillStyle = '#878B8E';
+    ctx.strokeStyle = '#2B2D30';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(890, 412, 140, 44, [8, 8, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 顶部右侧快门按钮（中心 1165, 424）
+    // 快门底座环
+    ctx.fillStyle = '#7E8285';
+    ctx.beginPath();
+    ctx.roundRect(1134, 434, 62, 22, [6, 6, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+    // 快门按帽
+    ctx.fillStyle = '#C8CCCE';
+    ctx.beginPath();
+    ctx.roundRect(1144, 412, 42, 24, [10, 10, 2, 2]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 顶部右侧旋钮（装饰结构）
+    ctx.fillStyle = '#767A7D';
+    ctx.beginPath();
+    ctx.roundRect(1224, 426, 66, 30, [6, 6, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 右上角过片扳手（从机身右上向右外伸，末端在 1346, 492）
+    ctx.fillStyle = '#B5B9BB';
+    ctx.strokeStyle = '#2B2D30';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(1265, 468);
+    ctx.lineTo(1352, 474);
+    ctx.quadraticCurveTo(1372, 478, 1368, 496);
+    ctx.quadraticCurveTo(1364, 512, 1340, 508);
+    ctx.lineTo(1265, 498);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // 扳手防滑指托
+    ctx.fillStyle = '#3A3D41';
+    ctx.beginPath();
+    ctx.roundRect(1322, 475, 40, 32, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // 机身主体 (x: 580..1340, y: 452..820)
+    ctx.fillStyle = '#42454A';
+    ctx.strokeStyle = '#242629';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.roundRect(580, 452, 760, 368, 22);
+    ctx.fill();
+    ctx.stroke();
+
+    // 顶部金属面板
+    ctx.fillStyle = '#A6AAAD';
+    ctx.beginPath();
+    ctx.roundRect(583, 455, 754, 84, [19, 19, 0, 0]);
+    ctx.fill();
+    // 顶板高光与分界线
+    ctx.fillStyle = '#C2C6C9';
+    ctx.fillRect(590, 460, 740, 14);
+    ctx.strokeStyle = '#242629';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(580, 539);
+    ctx.lineTo(1340, 539);
+    ctx.stroke();
+
+    // 机身中段深灰饰皮
+    ctx.fillStyle = '#323539';
+    ctx.fillRect(584, 541, 752, 232);
+
+    // 底部金属底板
+    ctx.fillStyle = '#8F9396';
+    ctx.beginPath();
+    ctx.roundRect(583, 773, 754, 44, [0, 0, 19, 19]);
+    ctx.fill();
+    ctx.strokeStyle = '#242629';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(580, 773);
+    ctx.lineTo(1340, 773);
+    ctx.stroke();
+
+    // 机身右侧阴影面
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+    ctx.fillRect(1260, 455, 77, 362);
+
+    // 正面左侧小自拍杆装饰
+    ctx.fillStyle = '#9EA2A4';
+    ctx.strokeStyle = '#242629';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(652, 588, 22, 74, 11);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(663, 602, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 正面大圆镜头（中心 960, 650）
+    const lx = 960, ly = 650;
+
+    // 镜头底座投影
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+    ctx.beginPath();
+    ctx.arc(lx + 8, ly + 10, 142, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 镜头外金属环
+    ctx.fillStyle = '#B2B6B9';
+    ctx.strokeStyle = '#242629';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(lx, ly, 140, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 对焦深灰环
+    ctx.fillStyle = '#3B3E42';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 118, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 内层金属细环
+    ctx.fillStyle = '#8C9094';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 92, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 镜片玻璃深蓝灰
+    ctx.fillStyle = '#1E2730';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 72, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 内圈暗瞳
+    ctx.fillStyle = '#12181E';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 42, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 镜片反光弧
+    ctx.strokeStyle = 'rgba(214, 228, 240, 0.52)';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 52, Math.PI * 1.12, Math.PI * 1.44);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(235, 244, 250, 0.72)';
+    ctx.beginPath();
+    ctx.arc(lx - 26, ly - 26, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawCallout(c, t) {
+    const pDot  = out(span(t, c.start, c.start + 0.2));
+    const pLine = out(span(t, c.start + 0.2, c.start + 0.6)); // 0.4 秒画完折线
+    const pText = out(span(t, c.start + 0.7, c.start + 0.95)); // 线到头后 0.1 秒出现文字
+
+    if (pDot <= 0) return;
+
+    // 1. 部件上的圆点（直径 16，半径 8）
+    ctx.save();
+    ctx.fillStyle = '#B8452B';
+    ctx.strokeStyle = '#ECE8DF';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(c.dot.x, c.dot.y, 8 * pDot, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. 一弯折线（线粗 3，砖红 #B8452B）
+    if (pLine > 0) {
+      const len1 = Math.hypot(c.bend.x - c.dot.x, c.bend.y - c.dot.y);
+      const len2 = Math.hypot(c.end.x - c.bend.x, c.end.y - c.bend.y);
+      const totalLen = len1 + len2;
+      const curLen = totalLen * pLine;
+
+      ctx.save();
+      ctx.strokeStyle = '#B8452B';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(c.dot.x, c.dot.y);
+
+      if (curLen <= len1) {
+        const u = curLen / len1;
+        ctx.lineTo(c.dot.x + (c.bend.x - c.dot.x) * u, c.dot.y + (c.bend.y - c.dot.y) * u);
+      } else {
+        ctx.lineTo(c.bend.x, c.bend.y);
+        const u = (curLen - len1) / len2;
+        ctx.lineTo(c.bend.x + (c.end.x - c.bend.x) * u, c.bend.y + (c.end.y - c.bend.y) * u);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. 末端说明文字（字号 52，砖红 #B8452B）
+    if (pText > 0) {
+      ctx.save();
+      ctx.globalAlpha = pText;
+      ctx.font = '600 52px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = '#B8452B';
+      ctx.textAlign = c.text.align;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(c.label, c.text.x, c.text.y + (1 - pText) * 10);
+      ctx.restore();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#ECE8DF';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    drawCamera();
+
+    for (const c of CALLOUTS) {
+      drawCallout(c, t);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

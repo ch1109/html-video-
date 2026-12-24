@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>重音落在动作上</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EFE7DA; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+
+  const SANS = '"PingFang SC", "Noto Sans SC", sans-serif';
+  const SERIF = '"Songti SC", "Noto Serif SC", serif';
+
+  // 字幕逐字时间表："这把椅子，坐了四代人"
+  const CHARS = [
+    { ch: '这', at: 0.4 },
+    { ch: '把', at: 0.8 },
+    { ch: '椅', at: 1.2 },
+    { ch: '子', at: 1.6 },
+    { ch: '，', at: 2.0 },
+    { ch: '坐', at: 2.6 },
+    { ch: '了', at: 3.1 },
+    { ch: '四', at: 3.8, accent: true },
+    { ch: '代', at: 4.1, accent: true },
+    { ch: '人', at: 4.4, accent: true }
+  ];
+
+  // 四个人影：从左到右站在椅子后，颜色由浅到深，后出现的略大，各晚 0.3s，弹出用 0.25s
+  const PEOPLE = [
+    { x: 640, scale: 0.84, color: '#B8987A', at: 3.8 },
+    { x: 850, scale: 0.94, color: '#997353', at: 4.1 },
+    { x: 1070, scale: 1.05, color: '#785033', at: 4.4 },
+    { x: 1290, scale: 1.16, color: '#4E2F1B', at: 4.7 }
+  ];
+
+  // 固定声音条数组（56 根，覆盖 0–8s；3.8–4.95s 对应索引 27..34 最高）
+  const BARS = [
+    6, 8, 12, 22, 20, 18, 24, 28, 22, 16, 20, 24, 18, 12,
+    8, 6, 8, 10, 20, 26, 24, 18, 22, 20, 14, 10, 12,
+    68, 84, 72, 92, 78, 96, 82, 70, 32,
+    10, 8, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+  ];
+
+  function drawPerson(cx, baseY, scale, color, progress) {
+    if (progress <= 0) return;
+    const p = out(progress);
+    ctx.save();
+    ctx.translate(cx, baseY + (1 - p) * 120);
+    ctx.scale(scale * (0.85 + 0.15 * p), scale * (0.85 + 0.15 * p));
+    ctx.globalAlpha = p;
+    ctx.fillStyle = color;
+
+    // 头部
+    ctx.beginPath();
+    ctx.arc(0, -330, 44, 0, Math.PI * 2);
+    ctx.fill();
+    // 颈部
+    ctx.fillRect(-14, -290, 28, 26);
+    // 肩膀与躯干
+    ctx.beginPath();
+    ctx.moveTo(-76, -242);
+    ctx.quadraticCurveTo(-74, -274, -22, -274);
+    ctx.lineTo(22, -274);
+    ctx.quadraticCurveTo(74, -274, 76, -242);
+    ctx.lineTo(84, -75);
+    ctx.lineTo(-84, -75);
+    ctx.closePath();
+    ctx.fill();
+    // 下半身与腿部轮廓
+    ctx.fillRect(-58, -75, 48, 125);
+    ctx.fillRect(10, -75, 48, 125);
+
+    ctx.restore();
+  }
+
+  function drawChair() {
+    // 椅子中心 (960, 570)，高约 380 (y: 380..760)，给下面的声音条留出空，深棕 #5B3A24
+    const cx = 960, topY = 380;
+    // 地面投影
+    ctx.beginPath();
+    ctx.ellipse(cx, 760, 175, 18, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(58, 38, 24, 0.14)';
+    ctx.fill();
+
+    // 椅背左右立柱
+    ctx.fillStyle = '#4B2E1B';
+    ctx.fillRect(cx - 118, topY, 24, 376);
+    ctx.fillRect(cx + 94, topY, 24, 376);
+    // 椅背顶部横梁
+    ctx.fillStyle = '#5B3A24';
+    ctx.fillRect(cx - 124, topY, 248, 34);
+    // 椅背三根竖条
+    for (let i = -1; i <= 1; i++) {
+      ctx.fillRect(cx + i * 52 - 10, topY + 34, 20, 172);
+    }
+    // 椅面（带前缘厚度）
+    ctx.fillStyle = '#6D482E';
+    ctx.beginPath();
+    ctx.moveTo(cx - 126, topY + 206);
+    ctx.lineTo(cx + 126, topY + 206);
+    ctx.lineTo(cx + 144, topY + 244);
+    ctx.lineTo(cx - 144, topY + 244);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#472B19';
+    ctx.fillRect(cx - 144, topY + 244, 288, 22);
+    // 前两条椅腿与横撑
+    ctx.fillStyle = '#5B3A24';
+    ctx.fillRect(cx - 134, topY + 266, 26, 162);
+    ctx.fillRect(cx + 108, topY + 266, 26, 162);
+    ctx.fillStyle = '#472B19';
+    ctx.fillRect(cx - 110, topY + 348, 220, 16);
+  }
+
+  function drawAudioBars(t) {
+    const startX = 240, totalW = 1440, baseY = 910;
+    const step = totalW / BARS.length;
+    const progressIdx = (t / window.DURATION) * BARS.length;
+    for (let i = 0; i < BARS.length; i++) {
+      const h = BARS[i];
+      const bx = startX + i * step + 4;
+      const bw = step - 10;
+      const reached = i <= progressIdx;
+      const isPeak = h >= 60;
+      ctx.fillStyle = reached ? (isPeak ? '#8C2F2A' : '#5B3A24') : '#D4C8B6';
+      ctx.fillRect(bx, baseY - h, bw, h);
+    }
+  }
+
+  function drawSubtitle(t) {
+    ctx.font = `700 64px ${SERIF}`;
+    ctx.textBaseline = 'middle';
+    const charW = 74;
+    const totalW = CHARS.length * charW;
+    const startX = 960 - totalW / 2 + charW / 2;
+    ctx.textAlign = 'center';
+
+    for (let i = 0; i < CHARS.length; i++) {
+      const item = CHARS[i];
+      const spoken = t >= item.at;
+      if (spoken) {
+        ctx.fillStyle = item.accent ? '#8C2F2A' : '#3A2618';
+      } else {
+        ctx.fillStyle = '#BFAEA0';
+      }
+      ctx.fillText(item.ch, startX + i * charW, 975);
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#EFE7DA';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 淡地面背景带
+    ctx.fillStyle = '#E5DAC8';
+    ctx.fillRect(0, 670, 1920, 410);
+
+    // 先画椅子后面的四个人影（3.8s 前完全不可见）
+    for (let i = 0; i < PEOPLE.length; i++) {
+      const p = PEOPLE[i];
+      const prog = span(t, p.at, p.at + 0.25);
+      drawPerson(p.x, 660, p.scale, p.color, prog);
+    }
+
+    // 再画前景的椅子
+    drawChair();
+
+    // 声音条与字幕
+    drawAudioBars(t);
+    drawSubtitle(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

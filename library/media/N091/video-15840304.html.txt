@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>手写划线强调</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FBF3D6; }
+  svg { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1920" height="1080" fill="#FBF3D6"/>
+  <!-- 很淡的横线纸纹 -->
+  <g stroke="#E6DAB3" stroke-width="2" opacity="0.55">
+    <line x1="0" y1="120" x2="1920" y2="120"/>
+    <line x1="0" y1="200" x2="1920" y2="200"/>
+    <line x1="0" y1="280" x2="1920" y2="280"/>
+    <line x1="0" y1="360" x2="1920" y2="360"/>
+    <line x1="0" y1="440" x2="1920" y2="440"/>
+    <line x1="0" y1="520" x2="1920" y2="520"/>
+    <line x1="0" y1="600" x2="1920" y2="600"/>
+    <line x1="0" y1="680" x2="1920" y2="680"/>
+    <line x1="0" y1="760" x2="1920" y2="760"/>
+    <line x1="0" y1="840" x2="1920" y2="840"/>
+    <line x1="0" y1="920" x2="1920" y2="920"/>
+    <line x1="0" y1="1000" x2="1920" y2="1000"/>
+  </g>
+
+  <!-- 两行黑体 700，字号 130，左对齐 x=360，基线 y=460 和 y=690 -->
+  <text x="360" y="460" font-family='"PingFang SC", "Noto Sans SC", sans-serif' font-weight="700" font-size="130" fill="#2A2A2A">便宜<tspan dx="30">的那一把</tspan></text>
+  <text x="360" y="690" font-family='"PingFang SC", "Noto Sans SC", sans-serif' font-weight="700" font-size="130" fill="#2A2A2A">三年换了四次</text>
+
+  <!-- “四次”下方的略不直手写红线：离字底约 18px (y≈726)，起伏 <= 8px -->
+  <path id="underline"
+        d="M 874 726 Q 942 720, 1008 727 T 1148 722"
+        fill="none" stroke="#D23B2E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- “便宜”外面的不完全闭合手写圈：比字大一圈，起笔收笔错开，开口留在右上 -->
+  <path id="circle"
+        d="M 606 324 C 520 306, 376 318, 336 376 C 304 424, 326 488, 412 504 C 510 520, 618 502, 637 444 C 646 412, 642 378, 628 352"
+        fill="none" stroke="#D23B2E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<script>
+  window.DURATION = 7;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 3);
+
+  const underline = document.getElementById('underline');
+  const circle = document.getElementById('circle');
+  const uLen = underline.getTotalLength();
+  const cLen = circle.getTotalLength();
+
+  underline.style.strokeDasharray = uLen;
+  circle.style.strokeDasharray = cLen;
+
+  window.render = (t) => {
+    // 2.0–2.6s：从左到右画出“四次”下面的红线
+    const p1 = out(span(t, 2.0, 2.6));
+    underline.style.strokeDashoffset = (uLen * (1 - p1)).toFixed(2);
+    underline.style.opacity = p1 > 0 ? '1' : '0';
+
+    // 3.0–3.7s：画出“便宜”外面的不完全闭合圈
+    const p2 = out(span(t, 3.0, 3.7));
+    circle.style.strokeDashoffset = (cLen * (1 - p2)).toFixed(2);
+    circle.style.opacity = p2 > 0 ? '1' : '0';
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

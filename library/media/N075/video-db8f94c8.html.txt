@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一屏一件事</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F3EEE3; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const SANS = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  // 三屏严格不重叠，换屏间留 0.1 秒纯空白；每屏进场 0.4s，静止 >= 2.2s，退场 0.4s
+  const CARDS = [
+    { start: 0.2, holdStart: 0.6, holdEnd: 2.8, end: 3.2, text: '先摸土是不是干的', kind: 'soil' },
+    { start: 3.3, holdStart: 3.7, holdEnd: 5.9, end: 6.3, text: '再看叶子有没有垂', kind: 'leaf' },
+    { start: 6.4, holdStart: 6.8, holdEnd: 9.2, end: 9.6, text: '三看盆底有没有水', kind: 'pot' }
+  ];
+
+  function drawSoil(cx, cy) {
+    // 裂开的干土块（高约 460）
+    ctx.beginPath();
+    ctx.roundRect(cx - 260, cy + 20, 520, 190, 18);
+    ctx.fillStyle = '#B89B78';
+    ctx.fill();
+    // 顶面更浅的干土层
+    ctx.beginPath();
+    ctx.roundRect(cx - 260, cy + 20, 520, 48, [18, 18, 0, 0]);
+    ctx.fillStyle = '#CEB492';
+    ctx.fill();
+    // 干裂纹路
+    ctx.strokeStyle = '#6B5138';
+    ctx.lineWidth = 7;
+    ctx.lineJoin = 'round';
+    const cracks = [
+      [[cx - 170, cy + 24], [cx - 140, cy + 95], [cx - 165, cy + 150]],
+      [[cx - 30, cy + 24], [cx - 55, cy + 100], [cx - 15, cy + 175]],
+      [[cx + 125, cy + 24], [cx + 155, cy + 88], [cx + 115, cy + 165]],
+      [[cx - 55, cy + 100], [cx + 18, cy + 118]]
+    ];
+    for (let i = 0; i < cracks.length; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cracks[i][0][0], cracks[i][0][1]);
+      for (let j = 1; j < cracks[i].length; j++) ctx.lineTo(cracks[i][j][0], cracks[i][j][1]);
+      ctx.stroke();
+    }
+    // 伸入探土的手指（自右上方斜探下）
+    ctx.save();
+    ctx.translate(cx + 45, cy - 20);
+    ctx.rotate(-0.32);
+    // 手臂与指身
+    ctx.beginPath();
+    ctx.roundRect(-28, -220, 62, 235, 31);
+    ctx.fillStyle = '#E0B596';
+    ctx.fill();
+    // 暗侧立体感
+    ctx.beginPath();
+    ctx.roundRect(14, -220, 20, 235, [0, 31, 31, 0]);
+    ctx.fillStyle = 'rgba(145, 92, 62, 0.25)';
+    ctx.fill();
+    // 指甲
+    ctx.beginPath();
+    ctx.roundRect(-14, -26, 34, 32, 12);
+    ctx.fillStyle = '#F5DFD0';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLeaf(cx, cy) {
+    // 主枝干
+    ctx.beginPath();
+    ctx.moveTo(cx - 180, cy + 210);
+    ctx.quadraticCurveTo(cx - 140, cy - 40, cx - 20, cy - 165);
+    ctx.strokeStyle = '#4B6B47';
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+    // 下垂的叶子（明显向下弯垂）
+    ctx.beginPath();
+    ctx.moveTo(cx - 25, cy - 160);
+    ctx.bezierCurveTo(cx + 145, cy - 175, cx + 220, cy - 20, cx + 150, cy + 185);
+    ctx.bezierCurveTo(cx + 40, cy + 115, cx - 25, cy + 10, cx - 25, cy - 160);
+    ctx.closePath();
+    ctx.fillStyle = '#6A9460';
+    ctx.fill();
+    // 叶片暗半边
+    ctx.beginPath();
+    ctx.moveTo(cx - 25, cy - 160);
+    ctx.bezierCurveTo(cx + 95, cy - 45, cx + 135, cy + 65, cx + 150, cy + 185);
+    ctx.bezierCurveTo(cx + 40, cy + 115, cx - 25, cy + 10, cx - 25, cy - 160);
+    ctx.closePath();
+    ctx.fillStyle = '#537C4B';
+    ctx.fill();
+    // 主叶脉
+    ctx.beginPath();
+    ctx.moveTo(cx - 20, cy - 154);
+    ctx.quadraticCurveTo(cx + 85, cy - 45, cx + 144, cy + 170);
+    ctx.strokeStyle = '#9BC18E';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+  }
+
+  function drawPot(cx, cy) {
+    // 托盘与积水（底部）
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 175, 250, 48, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#C9BBA8';
+    ctx.fill();
+    // 一滩明显的蓝绿色积水
+    ctx.beginPath();
+    ctx.ellipse(cx + 12, cy + 175, 215, 34, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#5B98A8';
+    ctx.fill();
+    // 水面高光波纹
+    ctx.beginPath();
+    ctx.ellipse(cx - 60, cy + 174, 65, 9, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(235, 248, 252, 0.72)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    // 陶土花盆下部
+    ctx.beginPath();
+    ctx.moveTo(cx - 175, cy - 175);
+    ctx.lineTo(cx + 175, cy - 175);
+    ctx.lineTo(cx + 130, cy + 165);
+    ctx.lineTo(cx - 130, cy + 165);
+    ctx.closePath();
+    ctx.fillStyle = '#B86A47';
+    ctx.fill();
+    // 花盆右侧暗面
+    ctx.beginPath();
+    ctx.moveTo(cx + 55, cy - 175);
+    ctx.lineTo(cx + 175, cy - 175);
+    ctx.lineTo(cx + 130, cy + 165);
+    ctx.lineTo(cx + 38, cy + 165);
+    ctx.closePath();
+    ctx.fillStyle = '#995335';
+    ctx.fill();
+    // 盆沿
+    ctx.beginPath();
+    ctx.roundRect(cx - 196, cy - 210, 392, 48, 10);
+    ctx.fillStyle = '#C77854';
+    ctx.fill();
+    // 底部排水孔渗出水滴
+    ctx.beginPath();
+    ctx.arc(cx - 12, cy + 160, 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#427E8E';
+    ctx.fill();
+  }
+
+  function drawDots(activeIndex) {
+    const startX = 1690, y = 110;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(startX + i * 52, y, 13, 0, Math.PI * 2);
+      if (i === activeIndex) {
+        ctx.fillStyle = '#24402F';
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = '#24402F';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawTimeline(t) {
+    const tx = 120, ty = 955, tw = 1680, th = 22;
+    ctx.fillStyle = '#E2DACB';
+    ctx.fillRect(tx, ty, tw, th);
+    for (let i = 0; i < CARDS.length; i++) {
+      const c = CARDS[i];
+      const sx = tx + (c.start / window.DURATION) * tw;
+      const sw = ((c.end - c.start) / window.DURATION) * tw;
+      const active = t >= c.start && t <= c.end;
+      ctx.fillStyle = active ? '#24402F' : '#B9C4B8';
+      ctx.fillRect(sx, ty, sw, th);
+    }
+    const px = tx + clamp(t / window.DURATION) * tw;
+    ctx.beginPath();
+    ctx.moveTo(px, ty - 10);
+    ctx.lineTo(px, ty + th + 10);
+    ctx.strokeStyle = '#24402F';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#F3EEE3';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    let activeIdx = -1;
+    for (let i = 0; i < CARDS.length; i++) {
+      const c = CARDS[i];
+      if (t >= c.start && t <= c.end) {
+        activeIdx = i;
+        let alpha = 1;
+        let dy = 0;
+        if (t < c.holdStart) {
+          const p = out(span(t, c.start, c.holdStart));
+          alpha = p;
+          dy = (1 - p) * 42;
+        } else if (t > c.holdEnd) {
+          const p = inn(span(t, c.holdEnd, c.end));
+          alpha = 1 - p;
+          dy = -p * 42;
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(0, dy);
+        if (c.kind === 'soil') drawSoil(960, 430);
+        else if (c.kind === 'leaf') drawLeaf(960, 430);
+        else drawPot(960, 430);
+
+        ctx.font = `700 80px ${SANS}`;
+        ctx.fillStyle = '#24402F';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(c.text, 960, 830);
+        ctx.restore();
+      }
+    }
+
+    drawDots(activeIdx);
+    drawTimeline(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

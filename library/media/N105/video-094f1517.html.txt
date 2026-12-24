@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>弹跳有劲</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F6C453; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 6;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const GROUND_Y = 625;
+  const CHARS = ['现', '在', '出', '发'];
+
+  function drawCircle(t) {
+    // 0.05–0.50 下落，0.50–0.64 压扁(底边贴地面 625，sy=0.78, sx=1.18)，
+    // 0.64–1.16 第一次弹起高度 220，1.16–1.28 第二次压扁，
+    // 1.28–1.62 第二次弹起高度 80，1.62–1.74 轻微回弹落定，之后静止
+    let bottomY = GROUND_Y;
+    let sx = 1, sy = 1;
+
+    if (t < 0.05) {
+      return;
+    } else if (t < 0.50) {
+      const u = span(t, 0.05, 0.50);
+      bottomY = -40 + (GROUND_Y + 40) * (u * u);
+      sx = 1 - 0.07 * u;
+      sy = 1 + 0.08 * u;
+    } else if (t < 0.64) {
+      const u = span(t, 0.50, 0.64);
+      const s = Math.sin(u * Math.PI);
+      bottomY = GROUND_Y; // 底边始终紧贴地面线 y=625
+      sx = 1 + 0.18 * s;  // 撑到 118%
+      sy = 1 - 0.22 * s;  // 压到 78%
+    } else if (t < 1.16) {
+      const u = span(t, 0.64, 1.16);
+      const h = 4 * u * (1 - u) * 220; // 第一次弹高 220
+      bottomY = GROUND_Y - h;
+      const edge = Math.abs(2 * u - 1);
+      sx = 1 - 0.05 * edge;
+      sy = 1 + 0.06 * edge;
+    } else if (t < 1.28) {
+      const u = span(t, 1.16, 1.28);
+      const s = Math.sin(u * Math.PI);
+      bottomY = GROUND_Y;
+      sx = 1 + 0.11 * s;
+      sy = 1 - 0.13 * s;
+    } else if (t < 1.62) {
+      const u = span(t, 1.28, 1.62);
+      const h = 4 * u * (1 - u) * 80; // 第二次弹高 80
+      bottomY = GROUND_Y - h;
+      const edge = Math.abs(2 * u - 1);
+      sx = 1 - 0.03 * edge;
+      sy = 1 + 0.03 * edge;
+    } else if (t < 1.74) {
+      const u = span(t, 1.62, 1.74);
+      const s = Math.sin(u * Math.PI);
+      bottomY = GROUND_Y;
+      sx = 1 + 0.05 * s;
+      sy = 1 - 0.06 * s;
+    }
+
+    ctx.save();
+    // 以底边 (560, bottomY) 为基准缩放，确保压扁时圆底紧贴地面线
+    ctx.translate(560, bottomY);
+    ctx.scale(sx, sy);
+    ctx.fillStyle = '#C4432B';
+    ctx.beginPath();
+    ctx.arc(0, -85, 85, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSquare(t) {
+    // 0.5 秒开始从左冲入，冲过头 60 像素到 880，冲时横向拉长；回弹不超过两次，1.52 秒落定 (820, 540)
+    if (t < 0.50) return;
+
+    let cx = 820;
+    let sx = 1, sy = 1;
+
+    if (t < 0.96) {
+      const u = span(t, 0.50, 0.96);
+      cx = -120 + (880 - (-120)) * out(u);
+      const stretch = Math.sin(u * Math.PI);
+      sx = 1 + 0.22 * stretch;
+      sy = 1 - 0.14 * stretch;
+    } else if (t < 1.24) {
+      const u = span(t, 0.96, 1.24);
+      cx = 880 + (802 - 880) * out(u);
+      const squeeze = Math.sin(u * Math.PI);
+      sx = 1 - 0.09 * squeeze;
+      sy = 1 + 0.08 * squeeze;
+    } else if (t < 1.50) {
+      const u = span(t, 1.24, 1.50);
+      cx = 802 + (820 - 802) * out(u);
+      const s = Math.sin(u * Math.PI);
+      sx = 1 + 0.04 * s;
+      sy = 1 - 0.04 * s;
+    }
+
+    ctx.save();
+    ctx.translate(cx, GROUND_Y);
+    ctx.scale(sx, sy);
+    ctx.fillStyle = '#1F3F66';
+    ctx.fillRect(-85, -170, 170, 170);
+    ctx.restore();
+  }
+
+  function drawText(t) {
+    // 四个字从 1.1 秒起每个晚 0.09 秒，从下方 90 像素跳上来，过头 14 像素，回弹不超过两次
+    ctx.font = '500 120px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#1E1A16';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    for (let i = 0; i < CHARS.length; i++) {
+      const start = 1.1 + i * 0.09;
+      if (t < start) continue;
+
+      let y = 540;
+      let sx = 1, sy = 1;
+      const alpha = span(t, start, start + 0.08);
+
+      if (t < start + 0.26) {
+        const u = span(t, start, start + 0.26);
+        y = 630 + (526 - 630) * out(u); // 从下方 90 像素跳到过头 14 像素 (526)
+        const s = Math.sin(u * Math.PI);
+        sx = 1 - 0.08 * s;
+        sy = 1 + 0.10 * s;
+      } else if (t < start + 0.44) {
+        const u = span(t, start + 0.26, start + 0.44);
+        y = 526 + (545 - 526) * out(u);
+        const s = Math.sin(u * Math.PI);
+        sx = 1 + 0.05 * s;
+        sy = 1 - 0.05 * s;
+      } else if (t < start + 0.60) {
+        const u = span(t, start + 0.44, start + 0.60);
+        y = 545 + (540 - 545) * out(u);
+      }
+
+      const charCenterX = 980 + 60 + i * 120;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(charCenterX, y);
+      ctx.scale(sx, sy);
+      ctx.fillText(CHARS[i], 0, 0);
+      ctx.restore();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 暖黄底
+    ctx.fillStyle = '#F6C453';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 细地面线 y=625，清楚展示圆落地压扁贴地
+    ctx.strokeStyle = 'rgba(30, 26, 22, 0.16)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    ctx.lineTo(1920, GROUND_Y);
+    ctx.stroke();
+
+    drawCircle(t);
+    drawSquare(t);
+    drawText(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

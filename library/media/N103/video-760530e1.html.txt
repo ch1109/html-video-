@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>双语字幕条</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #222831; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 三组双语字幕：每组停留 2.7 秒，组间空 0.15 秒，中英文同一帧一起换
+  const SUBS = [
+    { from: 0.30, to: 3.00, zh: '他每天五点开门',   en: 'He opens at five every day' },
+    { from: 3.15, to: 5.85, zh: '从不提前一分钟',   en: 'Never a minute early' },
+    { from: 6.00, to: 8.70, zh: '也从不迟到',       en: 'And never late' }
+  ];
+
+  function drawMorningShop(t) {
+    // 卷帘门在 0.5–2.8 秒慢慢升起
+    const pOpen = out(span(t, 0.5, 2.8));
+
+    // 清晨天空（铺满顶部）
+    ctx.fillStyle = '#B8CAD6';
+    ctx.fillRect(0, 0, 1920, 420);
+    ctx.fillStyle = '#DDD0BE';
+    ctx.fillRect(0, 420, 1920, 380);
+
+    // 地面人行道（铺到最底边 1080，不留空白）
+    ctx.fillStyle = '#7E8285';
+    ctx.fillRect(0, 760, 1920, 320);
+    ctx.fillStyle = '#929699';
+    ctx.fillRect(0, 760, 1920, 42);
+
+    // 左右邻街灰墙
+    ctx.fillStyle = '#C9C2B4';
+    ctx.fillRect(0, 180, 400, 580);
+    ctx.fillRect(1520, 180, 400, 580);
+    ctx.strokeStyle = '#9A9386';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(0, 180, 400, 580);
+    ctx.strokeRect(1520, 180, 400, 580);
+
+    // 街角小店主体建筑
+    ctx.fillStyle = '#E5DDD0';
+    ctx.strokeStyle = '#6B6459';
+    ctx.lineWidth = 5;
+    ctx.fillRect(380, 120, 1160, 640);
+    ctx.strokeRect(380, 120, 1160, 640);
+
+    // 店面顶部檐口与木牌匾底板（不写无关文字）
+    ctx.fillStyle = '#4B5E58';
+    ctx.fillRect(360, 100, 1200, 38);
+    ctx.fillStyle = '#5E726B';
+    ctx.fillRect(520, 165, 880, 78);
+    ctx.strokeStyle = '#384742';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(520, 165, 880, 78);
+
+    // 条纹遮阳棚
+    const awnX = 430, awnY = 266, awnW = 1060, awnH = 74;
+    const stripeCount = 14;
+    const sw = awnW / stripeCount;
+    for (let i = 0; i < stripeCount; i++) {
+      ctx.fillStyle = (i % 2 === 0) ? '#5A736A' : '#EFEAE0';
+      ctx.fillRect(awnX + i * sw, awnY, sw + 0.5, awnH);
+    }
+    ctx.strokeStyle = '#3B4B45';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(awnX, awnY, awnW, awnH);
+
+    // 店门开口区域 (x: 470..1450, y: 356..760)
+    const doorX = 470, doorY = 356, doorW = 980, doorH = 404;
+
+    // 店内暖黄空间（卷帘门升起后露出）
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(doorX, doorY, doorW, doorH);
+    ctx.clip();
+
+    // 暖黄灯光底色
+    ctx.fillStyle = '#F5CF7E';
+    ctx.fillRect(doorX, doorY, doorW, doorH);
+    // 店内后墙与木架
+    ctx.fillStyle = '#E8BA62';
+    ctx.fillRect(doorX, doorY, doorW, 250);
+    ctx.fillStyle = '#9C6C3E';
+    ctx.fillRect(doorX + 80, doorY + 115, 360, 14);
+    ctx.fillRect(doorX + 80, doorY + 185, 360, 14);
+    // 架上瓶罐剪影
+    ctx.fillStyle = '#6E4C2E';
+    for (let k = 0; k < 5; k++) {
+      ctx.fillRect(doorX + 108 + k * 64, doorY + 78, 32, 37);
+    }
+    for (let k = 0; k < 4; k++) {
+      ctx.fillRect(doorX + 120 + k * 76, doorY + 150, 42, 35);
+    }
+
+    // 店内吊灯
+    ctx.strokeStyle = '#4A3828';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(960, doorY);
+    ctx.lineTo(960, doorY + 72);
+    ctx.stroke();
+    ctx.fillStyle = '#4A3828';
+    ctx.beginPath();
+    ctx.moveTo(932, doorY + 72);
+    ctx.lineTo(988, doorY + 72);
+    ctx.lineTo(1004, doorY + 100);
+    ctx.lineTo(916, doorY + 100);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#FFF3C4';
+    ctx.beginPath();
+    ctx.ellipse(960, doorY + 102, 26, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 店内木质柜台与蒸笼/点心盒
+    ctx.fillStyle = '#8F5F34';
+    ctx.fillRect(doorX + 60, doorY + 258, 860, 146);
+    ctx.fillStyle = '#B37B47';
+    ctx.fillRect(doorX + 48, doorY + 244, 884, 22);
+    // 柜台上两摞圆笼屉
+    ctx.fillStyle = '#D9B173';
+    ctx.strokeStyle = '#6E4B23';
+    ctx.lineWidth = 3;
+    ctx.fillRect(doorX + 570, doorY + 188, 120, 56);
+    ctx.strokeRect(doorX + 570, doorY + 188, 120, 56);
+    ctx.beginPath();
+    ctx.moveTo(doorX + 570, doorY + 216);
+    ctx.lineTo(doorX + 690, doorY + 216);
+    ctx.stroke();
+
+    // 卷帘门（随 pOpen 向上收起，留顶部 26px 门底边条）
+    const shutterH = doorH * (1 - pOpen * 0.92);
+    ctx.fillStyle = '#9BA3A8';
+    ctx.fillRect(doorX, doorY, doorW, shutterH);
+
+    // 卷帘门横向瓦楞条纹
+    ctx.strokeStyle = '#737B80';
+    ctx.lineWidth = 3;
+    for (let sy = doorY + 22; sy < doorY + shutterH - 12; sy += 24) {
+      ctx.beginPath();
+      ctx.moveTo(doorX, sy);
+      ctx.lineTo(doorX + doorW, sy);
+      ctx.stroke();
+    }
+    // 卷帘门底边拉手槽
+    ctx.fillStyle = '#5D656B';
+    ctx.fillRect(doorX, doorY + shutterH - 16, doorW, 16);
+    ctx.fillStyle = '#3E454A';
+    ctx.fillRect(920, doorY + shutterH - 11, 80, 6);
+
+    ctx.restore();
+
+    // 店门外框
+    ctx.strokeStyle = '#59534A';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(doorX, doorY, doorW, doorH);
+
+    // 卷帘门升起后投射在人行道上的暖黄光带
+    if (pOpen > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = pOpen * 0.34;
+      ctx.fillStyle = '#F7D27C';
+      ctx.beginPath();
+      ctx.moveTo(doorX, 760);
+      ctx.lineTo(doorX + doorW, 760);
+      ctx.lineTo(doorX + doorW + 120, 860);
+      ctx.lineTo(doorX - 120, 860);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawSubtitleBar(t) {
+    // 底部 70% 不透明深色长条，上下位置始终固定
+    ctx.fillStyle = 'rgba(18, 22, 28, 0.70)';
+    ctx.beginPath();
+    ctx.roundRect(190, 848, 1540, 152, 12);
+    ctx.fill();
+
+    // 查找当前时刻对应的字幕组（组间 0.15s 空白）
+    let active = null;
+    for (const item of SUBS) {
+      if (t >= item.from && t < item.to) {
+        active = item;
+        break;
+      }
+    }
+    if (!active) return;
+
+    // 中英文同一帧一起出现和更换，基线严格固定在 y=915 和 y=975
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.font = '600 58px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(active.zh, 960, 915);
+
+    ctx.font = '400 34px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#D9D9D9';
+    ctx.fillText(active.en, 960, 975);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    drawMorningShop(t);
+    drawSubtitleBar(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

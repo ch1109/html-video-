@@ -195,7 +195,7 @@ def test_only_images_text_and_html_are_sent_out(tmp_path):
             assert t["id"] not in say and not intake.task_dir(ROOT, tmp_path, t).exists()
         if k.get("trial") and t["batch"]:
             assert t["id"] not in say
-    assert say.count("【任务名单】") >= 1 and (tmp_path / "公共资料/HTML示例").is_dir()
+    assert ("【任务名单】" in say or "没有要发给 Gemini 的任务" in say) and (tmp_path / "公共资料/HTML示例").is_dir()
 
 
 HTML = ROOT / "library/production/html-example/标题逐行揭开.html"

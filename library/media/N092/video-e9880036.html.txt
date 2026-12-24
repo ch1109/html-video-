@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>中英大小对比</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #1F3A34; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 6;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+
+  const SERIF = '"Songti SC", "Noto Serif SC", serif';
+  const SANS = '"PingFang SC", "Noto Sans SC", sans-serif';
+  const CN_TEXT = '潮汐时刻';
+  const EN_TEXT = 'TIDE TABLE';
+
+  // 按字距绘制英文并返回总宽度与实际可见顶边高度（actualBoundingBoxAscent）
+  function measureSpacedText(text, tracking) {
+    let w = 0;
+    let maxAscent = 0;
+    for (let i = 0; i < text.length; i++) {
+      const m = ctx.measureText(text[i]);
+      w += m.width + (i < text.length - 1 ? tracking : 0);
+      const asc = m.actualBoundingBoxAscent || 32;
+      if (asc > maxAscent) maxAscent = asc;
+    }
+    return { width: w, ascent: maxAscent };
+  }
+
+  function drawSpacedText(text, x, y, tracking) {
+    let curX = x;
+    for (let i = 0; i < text.length; i++) {
+      ctx.fillText(text[i], curX, y);
+      curX += ctx.measureText(text[i]).width + tracking;
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 深墨绿底铺满全画布
+    ctx.fillStyle = '#1F3A34';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 0.3–1.2s 中文用 0.9s 从透明到清楚并上移 20 像素
+    // 0.9–1.7s 英文晚 0.6s 淡入，细线同步延伸连接两者
+    // 1.7–5.8s 静止 4.1 秒（>= 3 秒）
+    const cnP = out(span(t, 0.3, 1.2));
+    const enP = out(span(t, 0.9, 1.7));
+
+    // 测量中文实际可见字形高度，精确计算中线 y=560 对应的基线与可见顶边
+    ctx.font = `700 280px ${SERIF}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    const cnM = ctx.measureText(CN_TEXT);
+    const cnAsc = cnM.actualBoundingBoxAscent || 230;
+    const cnDesc = cnM.actualBoundingBoxDescent || 30;
+    const cnBaseY = 560 + (cnAsc - cnDesc) / 2;
+    const cnVisualTop = cnBaseY - cnAsc;
+    const cnX = 240;
+    const cnRight = cnX + cnM.width;
+
+    // 绘制中文主角（占画幅宽约六成）
+    if (cnP > 0) {
+      ctx.save();
+      ctx.globalAlpha = cnP;
+      ctx.fillStyle = '#F1EBDC';
+      ctx.fillText(CN_TEXT, cnX, cnBaseY + (1 - cnP) * 20);
+      ctx.restore();
+    }
+
+    // 测量英文实际可见字形顶边，使英文顶边与中文实际可见顶边严格齐平
+    ctx.font = `500 44px ${SANS}`;
+    const enM = measureSpacedText(EN_TEXT, 10);
+    const enX = cnRight + 92;
+    const enBaseY = cnVisualTop + enM.ascent;
+    const lineY = cnVisualTop + enM.ascent * 0.52;
+
+    // 连接中文右上角与英文左边的 2 像素细线
+    if (enP > 0) {
+      const lineStart = cnRight + 20;
+      const lineEnd = enX - 18;
+      ctx.save();
+      ctx.globalAlpha = enP * 0.72;
+      ctx.strokeStyle = '#F1EBDC';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(lineStart, lineY);
+      ctx.lineTo(lineStart + (lineEnd - lineStart) * enP, lineY);
+      ctx.stroke();
+
+      // 绘制小号宽字距英文（与中文绝不重叠，右边留足安全边距）
+      ctx.globalAlpha = enP * 0.92;
+      ctx.fillStyle = '#F1EBDC';
+      drawSpacedText(EN_TEXT, enX, enBaseY, 10);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

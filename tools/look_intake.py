@@ -37,6 +37,7 @@ if str(ROOT) not in sys.path:
 
 from tools import _cache, look_library as lib, look_media as media, look_taxonomy as tax  # noqa: E402
 from tools._privacy import privacy_env  # noqa: E402
+from tools.look_prompts import VAGUE  # noqa: E402
 
 WORK = "灵感库内容生产"
 MAX_JSON, MAX_HTML = 400_000, 300_000
@@ -457,6 +458,9 @@ def scan_task(root: Path, work: Path, t: dict[str, Any], every: dict[str, Any], 
             bad.append("还留着模板里的“……”")
         if hit := [w for w in FLUFF if any(w in x for k, v in row.items() if k != "文件" for x in _strings(v))]:
             warn.append(f"空话：{'、'.join(hit)}，要换成看得见的描述")
+        # 这份词表和提示词检查共用，带进库里会让提示词检查不过
+        if hit := sorted({m[0] for k, v in row.items() if k not in ("文件", "自查") for x in _strings(v) for m in VAGUE.finditer(x)}):
+            bad.append(f"空泛说法：{'、'.join(hit)}，要删掉或换成看得见的描述")
         if not it.get("target"):
             b, w = _words(row, known["subs"], known, rules)
             bad += b

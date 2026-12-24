@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>片尾收束</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141C28; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function lerpColor(c1, c2, p) {
+    const r = Math.round(lerp(c1[0], c2[0], p));
+    const g = Math.round(lerp(c1[1], c2[1], p));
+    const b = Math.round(lerp(c1[2], c2[2], p));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const CREDITS = [
+    { text: '撰稿 林晚舟', y: 460, from: 4.0, to: 4.5 },
+    { text: '剪辑 陈小满', y: 560, from: 4.25, to: 4.75 },
+    { text: '谢谢观看',   y: 700, from: 4.5, to: 5.0 }
+  ];
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    const pClose = out(span(t, 2.0, 3.0)); // 书合上进度 0 -> 1
+    const pDim   = out(span(t, 3.0, 4.0)); // 灭灯变暗进度 0 -> 1
+    const lightOn = 1 - pDim;
+
+    // 1. 房间墙面（铺满全屏）
+    ctx.fillStyle = lerpColor([46, 42, 39], [16, 24, 36], pDim);
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 墙面踢脚线/护墙分割（增加空间感）
+    ctx.fillStyle = lerpColor([38, 35, 33], [12, 19, 29], pDim);
+    ctx.fillRect(0, 740, 1920, 340);
+
+    // 2. 左上角窗户
+    const winX = 95, winY = 95, winW = 280, winH = 380;
+    // 窗外夜空：灭灯后透出深蓝 #1E3350
+    ctx.fillStyle = lerpColor([26, 38, 56], [30, 51, 80], pDim);
+    ctx.fillRect(winX, winY, winW, winH);
+
+    // 窗外淡淡的月光斜带
+    ctx.fillStyle = `rgba(90, 134, 186, ${lerp(0.08, 0.24, pDim)})`;
+    ctx.beginPath();
+    ctx.moveTo(winX + 40, winY);
+    ctx.lineTo(winX + 190, winY);
+    ctx.lineTo(winX + 110, winY + winH);
+    ctx.lineTo(winX, winY + winH);
+    ctx.closePath();
+    ctx.fill();
+
+    // 窗框与窗格
+    ctx.strokeStyle = lerpColor([72, 66, 60], [44, 62, 86], pDim);
+    ctx.lineWidth = 14;
+    ctx.strokeRect(winX, winY, winW, winH);
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(winX + winW / 2, winY);
+    ctx.lineTo(winX + winW / 2, winY + winH);
+    ctx.moveTo(winX, winY + winH * 0.52);
+    ctx.lineTo(winX + winW, winY + winH * 0.52);
+    ctx.stroke();
+
+    // 灭灯后从窗户斜照进室内的柔和蓝光（让书和桌子保留轮廓）
+    if (pDim > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pDim * 0.22;
+      ctx.fillStyle = '#3C6294';
+      ctx.beginPath();
+      ctx.moveTo(winX + winW, winY);
+      ctx.lineTo(1160, 780);
+      ctx.lineTo(120, 780);
+      ctx.lineTo(winX, winY + winH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 3. 书桌（左侧和中间，桌面 y=780）
+    const deskRight = 1160;
+    // 桌腿
+    ctx.fillStyle = lerpColor([72, 50, 34], [24, 34, 48], pDim);
+    ctx.fillRect(1020, 816, 42, 264);
+    ctx.fillRect(120, 816, 42, 264);
+    // 桌斗侧板
+    ctx.fillStyle = lerpColor([86, 61, 41], [28, 40, 56], pDim);
+    ctx.fillRect(0, 816, 1062, 58);
+
+    // 桌面主体
+    ctx.fillStyle = lerpColor([138, 100, 66], [36, 52, 74], pDim);
+    ctx.fillRect(0, 780, deskRight, 38);
+
+    // 桌面顶边高光（灭灯后呈冷蓝轮廓，保证能认出书桌）
+    ctx.fillStyle = lerpColor([176, 134, 92], [68, 96, 132], pDim);
+    ctx.fillRect(0, 780, deskRight, 5);
+
+    // 4. 台灯（中心参考 520, 520）
+    // 台灯底座
+    ctx.fillStyle = lerpColor([76, 78, 82], [44, 58, 76], pDim);
+    ctx.strokeStyle = lerpColor([38, 40, 44], [78, 106, 140], pDim);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(380, 756, 156, 24, [12, 12, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+
+    // 台灯立杆与折臂
+    ctx.strokeStyle = lerpColor([92, 94, 98], [62, 82, 108], pDim);
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(458, 756);
+    ctx.lineTo(418, 565);
+    ctx.lineTo(506, 482);
+    ctx.stroke();
+
+    // 关节圆点
+    ctx.fillStyle = lerpColor([124, 126, 130], [82, 108, 142], pDim);
+    ctx.beginPath();
+    ctx.arc(418, 565, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 灯光暖黄锥形（开灯时照亮桌面和书，3–4秒淡出）
+    if (lightOn > 0.005) {
+      ctx.save();
+      ctx.globalAlpha = lightOn * 0.34;
+      ctx.fillStyle = '#F7D782';
+      ctx.beginPath();
+      ctx.moveTo(488, 579);
+      ctx.lineTo(607, 520);
+      ctx.lineTo(1110, 780);
+      ctx.lineTo(295, 780);
+      ctx.closePath();
+      ctx.fill();
+
+      // 桌面暖光光斑
+      ctx.globalAlpha = lightOn * 0.28;
+      ctx.fillStyle = '#FBE29D';
+      ctx.beginPath();
+      ctx.ellipse(715, 780, 390, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 灯罩（围绕 520, 520，朝右下方微倾）
+    ctx.save();
+    ctx.translate(528, 510);
+    ctx.rotate(-0.46);
+    // 灯泡亮光
+    if (lightOn > 0.01) {
+      ctx.fillStyle = `rgba(255, 240, 185, ${lightOn})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 44, 34, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 灯罩外体
+    ctx.fillStyle = lerpColor([62, 84, 76], [36, 54, 74], pDim);
+    ctx.strokeStyle = lerpColor([32, 44, 40], [88, 120, 156], pDim);
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-28, -28);
+    ctx.lineTo(28, -28);
+    ctx.lineTo(66, 44);
+    ctx.lineTo(-66, 44);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 灯罩高光条
+    ctx.fillStyle = lerpColor([92, 120, 110], [64, 92, 124], pDim);
+    ctx.beginPath();
+    ctx.moveTo(-14, -22);
+    ctx.lineTo(4, -22);
+    ctx.lineTo(18, 38);
+    ctx.lineTo(-24, 38);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // 5. 书本（中心参考 860, 740，落于桌面 y=780）
+    const spineX = 860;
+    const baseY = 780;
+    const halfW = 148;
+    const coverCol = lerpColor([138, 62, 48], [52, 74, 102], pDim);
+    const coverDark = lerpColor([96, 40, 30], [34, 50, 72], pDim);
+    const coverEdge = lerpColor([180, 104, 86], [98, 134, 174], pDim);
+    const pageCol = lerpColor([244, 236, 220], [108, 134, 166], pDim);
+    const pageShade = lerpColor([218, 208, 190], [74, 98, 128], pDim);
+    const lineCol = lerpColor([168, 156, 138], [64, 84, 110], pDim);
+
+    // 书底阴影
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+    const shadowRight = spineX + halfW * (1 - pClose) + 12;
+    ctx.beginPath();
+    ctx.rect(spineX - halfW - 14, baseY - 2, (shadowRight - (spineX - halfW - 14)), 6);
+    ctx.fill();
+
+    // 左半本封底（始终在桌面左侧）
+    ctx.fillStyle = coverDark;
+    ctx.strokeStyle = coverEdge;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(spineX - halfW - 10, baseY - 12, halfW + 14, 12, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    // 左半本页叠（合上过程中厚度从 16 增加到 32）
+    const leftStackH = lerp(18, 34, pClose);
+    ctx.fillStyle = pageShade;
+    ctx.fillRect(spineX - halfW, baseY - 12 - leftStackH, halfW, leftStackH);
+    ctx.strokeStyle = coverEdge;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(spineX - halfW, baseY - 12 - leftStackH, halfW, leftStackH);
+
+    // 打开时的左页顶面（合上后被翻过来的封面盖住）
+    if (pClose < 0.92) {
+      ctx.save();
+      ctx.globalAlpha = 1 - span(pClose, 0.72, 0.92);
+      ctx.fillStyle = pageCol;
+      ctx.beginPath();
+      ctx.moveTo(spineX, baseY - 12 - leftStackH);
+      ctx.quadraticCurveTo(spineX - halfW * 0.5, baseY - 38 - leftStackH, spineX - halfW, baseY - 14 - leftStackH);
+      ctx.lineTo(spineX - halfW, baseY - 12 - leftStackH);
+      ctx.closePath();
+      ctx.fill();
+
+      // 左页文字示意线
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 2.5;
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(spineX - halfW + 24, baseY - 20 - leftStackH - i * 4);
+        ctx.lineTo(spineX - 24, baseY - 20 - leftStackH - i * 4);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 右半本绕书脊 (spineX, baseY - 10) 翻到左边：角度 0 -> Math.PI
+    const flipAngle = pClose * Math.PI;
+    const cosA = Math.cos(flipAngle);
+    const sinA = Math.sin(flipAngle);
+    const pivotX = spineX;
+    const pivotY = baseY - 10 - lerp(0, 34, pClose);
+
+    // 翻转中的右半书页与硬封面
+    const tipX = pivotX + cosA * halfW;
+    const tipY = pivotY - sinA * halfW;
+
+    // 当未完全合上时，画翻动中的书页厚度和右封面
+    if (pClose < 0.98) {
+      // 翻起的书页
+      ctx.fillStyle = pageCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pivotX, pivotY);
+      ctx.quadraticCurveTo(
+        (pivotX + tipX) / 2,
+        (pivotY + tipY) / 2 - 22 * (1 - pClose),
+        tipX,
+        tipY
+      );
+      ctx.lineTo(tipX, tipY + 12 * Math.max(0.2, Math.abs(cosA)));
+      ctx.lineTo(pivotX, pivotY + 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 翻动的硬封面（厚 10px）
+      ctx.strokeStyle = coverCol;
+      ctx.lineWidth = 11;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pivotX, pivotY + 6);
+      ctx.lineTo(tipX + cosA * 10, tipY - sinA * 10 + 6);
+      ctx.stroke();
+    }
+
+    // 合上后完整的厚书顶盖、书脊、右侧白页切口与书签带
+    if (pClose >= 0.78) {
+      const closedAlpha = span(pClose, 0.78, 1.0);
+      ctx.save();
+      ctx.globalAlpha = closedAlpha;
+
+      // 顶层硬封面
+      ctx.fillStyle = coverCol;
+      ctx.strokeStyle = coverEdge;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(spineX - halfW - 10, baseY - 56, halfW + 14, 12, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // 书脊（左侧圆弧）
+      ctx.fillStyle = coverDark;
+      ctx.beginPath();
+      ctx.roundRect(spineX - halfW - 14, baseY - 56, 16, 56, [6, 0, 0, 6]);
+      ctx.fill();
+      ctx.stroke();
+
+      // 书页白边切口细线（突出书的厚度）
+      ctx.fillStyle = pageCol;
+      ctx.fillRect(spineX - halfW + 2, baseY - 44, halfW - 2, 32);
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 2;
+      for (let i = 1; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(spineX - halfW + 6, baseY - 44 + i * 8);
+        ctx.lineTo(spineX - 2, baseY - 44 + i * 8);
+        ctx.stroke();
+      }
+
+      // 一截暗红书签带从书页右侧露出
+      ctx.fillStyle = lerpColor([168, 52, 42], [110, 62, 68], pDim);
+      ctx.beginPath();
+      ctx.moveTo(spineX - 2, baseY - 26);
+      ctx.lineTo(spineX + 26, baseY - 12);
+      ctx.lineTo(spineX + 18, baseY - 4);
+      ctx.lineTo(spineX - 2, baseY - 18);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // 6. 右侧淡入三行小字（4–5 秒）
+    ctx.font = '500 48px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (const item of CREDITS) {
+      const a = out(span(t, item.from, item.to));
+      if (a <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = '#D8DCE0';
+      ctx.fillText(item.text, 1260, item.y + (1 - a) * 14);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "N101",
+  "items": [
+    {
+      "role": "video",
+      "subject": "角标常驻",
+      "alt": "8 秒演示“街角调查”右上常驻角标：0–0.6 秒滑入 (1590, 90) 后完全静止，背景分别在 2.6 秒和 5.2 秒硬切浅色街道、深色夜景与彩色条纹市场，角标全程清晰不动。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "8 秒。虚构栏目“街角调查”的小角标，在右上安全区内，宽度占画面八分之一。背景每 2.6 秒硬切一次，依次是浅色街道、深色夜景、花纹复杂的市场。角标在三种背景上都清楚：有自己的底色。只在开头出现时有动作，之后完全不动",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G604/角标常驻/h",
+      "file": "video-1b6b04f5.mp4",
+      "poster": "video-1b6b04f5.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-1b6b04f5.html.txt",
+      "sha": "645cba05a1fd40297ec9b5bafe3c1002bab65e019402bb3d5343d34d1858fe95",
+      "at": "2026-12-25T01:42:49"
+    }
+  ]
+}

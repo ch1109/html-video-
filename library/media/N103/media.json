@@ -1,0 +1,26 @@
+{
+  "id": "N103",
+  "items": [
+    {
+      "role": "video",
+      "subject": "双语字幕条",
+      "alt": "9 秒演示清晨街角小店卷帘门 0.5–2.8 秒升起，底部固定 70% 不透明深色条上居中排 58px 中文（y=915）与 34px 英文（y=975），三组台词各停 2.7 秒、间隔 0.15 秒同帧切换。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "9 秒。底部安全区两行字幕，中文 58 像素，英文 34 像素，居中。三组依次出现：“他每天五点开门”“He opens at five every day”；“从不提前一分钟”“Never a minute early”；“也从不迟到”“And never late”。上方是清晨小店开门的简单画面，卷帘门随第一句慢慢升起",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G604/双语字幕条/h",
+      "file": "video-760530e1.mp4",
+      "poster": "video-760530e1.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 9.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-760530e1.html.txt",
+      "sha": "6cb032a5c3874a2f640fb26a485a32237ead6aa63e77870f8df4b0ae51758128",
+      "at": "2026-12-25T01:42:50"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>角标常驻</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E3EAEF; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 夜景亮窗固定模式（避免随机）
+  const NIGHT_LIT = [
+    [1,0,1,1,0,1, 0,1,0,1,1,0, 1,1,0,0,1,0, 0,1,1,0,0,1, 1,0,0,1,1,0],
+    [0,1,1,0,1,0, 1,0,1,0,0,1, 0,1,0,1,1,0, 1,0,1,1,0,0, 0,0,1,0,1,1, 1,1,0,1,0,0],
+    [1,1,0,1,0, 0,1,1,0,1, 1,0,0,1,0, 0,1,0,1,1, 1,0,1,0,0]
+  ];
+
+  // 市场水果堆固定排布
+  const FRUIT_COLORS = ['#E85D35', '#F2B830', '#5FA648', '#D94452', '#F08A24'];
+
+  function drawDayStreet() {
+    // 1. 浅色街道背景（三栋楼 + 一棵树）
+    ctx.fillStyle = '#E5EDF0';
+    ctx.fillRect(0, 0, 1920, 760);
+
+    // 地面人行道与马路
+    ctx.fillStyle = '#D5D0C6';
+    ctx.fillRect(0, 760, 1920, 110);
+    ctx.fillStyle = '#C2BEB5';
+    ctx.fillRect(0, 870, 1920, 210);
+    ctx.fillStyle = '#EAE6DD';
+    for (let x = 80; x < 1920; x += 260) {
+      ctx.fillRect(x, 965, 130, 14);
+    }
+
+    // 建筑一（左）
+    ctx.fillStyle = '#F2ECE0';
+    ctx.strokeStyle = '#9E978B';
+    ctx.lineWidth = 4;
+    ctx.fillRect(120, 260, 420, 500);
+    ctx.strokeRect(120, 260, 420, 500);
+    ctx.fillStyle = '#C77A5C';
+    ctx.fillRect(108, 240, 444, 24);
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        ctx.fillStyle = '#B8CCD4';
+        ctx.fillRect(166 + c * 116, 315 + r * 110, 76, 68);
+        ctx.strokeRect(166 + c * 116, 315 + r * 110, 76, 68);
+      }
+    }
+    ctx.fillStyle = '#8A6F58';
+    ctx.fillRect(284, 650, 92, 110);
+
+    // 建筑二（中，偏高）
+    ctx.fillStyle = '#ECE7DC';
+    ctx.fillRect(580, 150, 520, 610);
+    ctx.strokeRect(580, 150, 520, 610);
+    ctx.fillStyle = '#8B9A9E';
+    ctx.fillRect(566, 130, 548, 26);
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        ctx.fillStyle = '#C4D4DC';
+        ctx.fillRect(622 + c * 114, 200 + r * 110, 78, 66);
+        ctx.strokeRect(622 + c * 114, 200 + r * 110, 78, 66);
+      }
+    }
+    ctx.fillStyle = '#6D857B';
+    ctx.fillRect(770, 640, 140, 120);
+
+    // 建筑三（右，位于角标下方及背景处，保持浅色）
+    ctx.fillStyle = '#F5F0E4';
+    ctx.fillRect(1140, 230, 580, 530);
+    ctx.strokeRect(1140, 230, 580, 530);
+    ctx.fillStyle = '#B8A88E';
+    ctx.fillRect(1126, 210, 608, 24);
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 4; c++) {
+        ctx.fillStyle = '#BFD0D8';
+        ctx.fillRect(1190 + c * 124, 290 + r * 116, 82, 72);
+        ctx.strokeRect(1190 + c * 124, 290 + r * 116, 82, 72);
+      }
+    }
+
+    // 一棵树（位于楼间右侧前方）
+    ctx.fillStyle = '#75563E';
+    ctx.fillRect(1084, 590, 32, 175);
+    ctx.fillStyle = '#6D9963';
+    ctx.beginPath();
+    ctx.arc(1100, 520, 92, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#82AE77';
+    ctx.beginPath();
+    ctx.arc(1055, 550, 64, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#5B8452';
+    ctx.beginPath();
+    ctx.arc(1145, 552, 62, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawNightScene() {
+    // 2. 深色夜景背景（带亮窗）
+    ctx.fillStyle = '#0D1422';
+    ctx.fillRect(0, 0, 1920, 820);
+    ctx.fillStyle = '#141B29';
+    ctx.fillRect(0, 820, 1920, 260);
+
+    const buildings = [
+      { x: 60,   y: 260, w: 500, h: 560, cols: 6, rows: 5, col: '#182132' },
+      { x: 620,  y: 120, w: 600, h: 700, cols: 6, rows: 6, col: '#1C273B' },
+      { x: 1280, y: 190, w: 560, h: 630, cols: 5, rows: 5, col: '#151E2E' }
+    ];
+
+    buildings.forEach((b, bi) => {
+      ctx.fillStyle = b.col;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      const padX = 36, padY = 38;
+      const cellW = (b.w - padX * 2) / b.cols;
+      const cellH = (b.h - padY * 2 - 40) / b.rows;
+      for (let r = 0; r < b.rows; r++) {
+        for (let c = 0; c < b.cols; c++) {
+          const lit = NIGHT_LIT[bi][(r * b.cols + c) % NIGHT_LIT[bi].length];
+          ctx.fillStyle = lit ? '#F2C96B' : '#253147';
+          ctx.fillRect(b.x + padX + c * cellW + 10, b.y + padY + r * cellH + 10, cellW - 22, cellH - 28);
+        }
+      }
+    });
+
+    // 路灯与微弱光晕
+    for (const lx of [480, 1250]) {
+      ctx.fillStyle = '#334055';
+      ctx.fillRect(lx - 5, 580, 10, 245);
+      ctx.fillStyle = 'rgba(245, 212, 132, 0.16)';
+      ctx.beginPath();
+      ctx.arc(lx, 580, 74, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FCE29B';
+      ctx.beginPath();
+      ctx.arc(lx, 580, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawBusyMarket() {
+    // 3. 花纹复杂的市场（彩色棚布、密集条纹、水果堆，故意很花）
+    ctx.fillStyle = '#F0DFC2';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 顶层与背景密集斜纹墙布
+    for (let x = -200; x < 2120; x += 48) {
+      ctx.fillStyle = (Math.floor(x / 48) % 2 === 0) ? '#E5C69A' : '#D6A46E';
+      ctx.fillRect(x, 0, 24, 1080);
+    }
+
+    // 上方三组彩色条纹棚布（包括右上角标正后方）
+    const awnings = [
+      { x: 0,    w: 660,  c1: '#C93B2B', c2: '#F7F1E1' },
+      { x: 640,  w: 640,  c1: '#2A7A5B', c2: '#F4C944' },
+      { x: 1260, w: 660,  c1: '#D96426', c2: '#F7E7C4' }
+    ];
+    for (const a of awnings) {
+      const stripeW = 44;
+      const count = Math.ceil(a.w / stripeW);
+      for (let i = 0; i < count; i++) {
+        ctx.fillStyle = (i % 2 === 0) ? a.c1 : a.c2;
+        ctx.fillRect(a.x + i * stripeW, 0, stripeW, 290);
+        // 底部波浪边
+        ctx.beginPath();
+        ctx.arc(a.x + i * stripeW + stripeW / 2, 290, stripeW / 2, 0, Math.PI);
+        ctx.fill();
+      }
+    }
+
+    // 密集彩色三角吊旗
+    const flagColors = ['#D94436', '#F2B830', '#3885A8', '#4F9E4A', '#E67A2E'];
+    ctx.strokeStyle = '#3B3026';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 350);
+    ctx.quadraticCurveTo(960, 440, 1920, 340);
+    ctx.stroke();
+    for (let i = 0; i < 24; i++) {
+      const fx = i * 80 + 16;
+      const fy = 350 + Math.sin((fx / 1920) * Math.PI) * 44;
+      ctx.fillStyle = flagColors[i % flagColors.length];
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(fx + 56, fy);
+      ctx.lineTo(fx + 28, fy + 64);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 多个摊位木桌与密集水果堆
+    for (let stall = 0; stall < 4; stall++) {
+      const sx = 60 + stall * 465;
+      const sy = 560;
+      // 摊位格子桌布
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 10; c++) {
+          ctx.fillStyle = ((r + c) % 2 === 0) ? '#C94A38' : '#F4EAD6';
+          ctx.fillRect(sx + c * 42, sy + 120 + r * 42, 42, 42);
+        }
+      }
+      // 木箱与水果球
+      for (let box = 0; box < 2; box++) {
+        const bx = sx + 12 + box * 206;
+        ctx.fillStyle = '#9C6D3F';
+        ctx.strokeStyle = '#593A1E';
+        ctx.lineWidth = 4;
+        ctx.fillRect(bx, sy + 30, 190, 96);
+        ctx.strokeRect(bx, sy + 30, 190, 96);
+
+        const fCol = FRUIT_COLORS[(stall * 2 + box) % FRUIT_COLORS.length];
+        for (let row = 0; row < 2; row++) {
+          for (let col = 0; col < 5; col++) {
+            ctx.fillStyle = fCol;
+            ctx.strokeStyle = '#4A2B18';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(bx + 26 + col * 34, sy + 28 - row * 24 + (col % 2) * 5, 19, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+      }
+    }
+  }
+
+  function drawCornerBug(x, y) {
+    // 宽 240，高 96，深蓝底 #18324A，米白字“街角调查”44px，左侧放大镜
+    ctx.save();
+    ctx.translate(x, y);
+
+    // 极淡底影 + 深蓝不透明底块 + 细浅边框（在亮/暗/花三种背景上都清楚）
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+    ctx.beginPath();
+    ctx.roundRect(4, 6, 240, 96, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#18324A';
+    ctx.strokeStyle = 'rgba(244, 240, 230, 0.42)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 240, 96, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    // 左侧放大镜图形
+    ctx.strokeStyle = '#F4EFE4';
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(29, 43, 12, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(38, 52);
+    ctx.lineTo(48, 63);
+    ctx.stroke();
+
+    // 米白字“街角调查”（字号 44）
+    ctx.font = '600 44px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#F4EFE4';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('街角调查', 54, 49);
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 背景每 2.6 秒硬切一次
+    if (t < 2.6) {
+      drawDayStreet();
+    } else if (t < 5.2) {
+      drawNightScene();
+    } else {
+      drawBusyMarket();
+    }
+
+    // 角标只在开头 0–0.6 秒从右侧滑入，之后位置、大小、透明度完全不变
+    const pIn = out(span(t, 0.0, 0.6));
+    const bugX = 1920 + (1590 - 1920) * pIn;
+    drawCornerBug(bugX, 90);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

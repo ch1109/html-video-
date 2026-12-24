@@ -1,0 +1,26 @@
+{
+  "id": "N108",
+  "items": [
+    {
+      "role": "video",
+      "subject": "圆孔展开",
+      "alt": "6 秒演示夜里旧收音机亮黄旋钮 (1230, 560) 展开圆孔露出暖橙舞台三人乐队：0–2 秒静止，2–2.9 秒圆孔半径 70→1500 先慢后快再慢展开，6px 亮黄边铺满前消失，2.9–6 秒乐队静止。",
+      "tool": "Gemini 编写 HTML，本方修正",
+      "prompt": "6 秒。场景一：夜里的旧收音机，旋钮是亮黄色圆形。场景二：正在演奏的小乐队。0–2 秒：场景一静止。2–2.9 秒：从旋钮的位置展开一个圆，圆里是场景二，边缘清楚，直到铺满。2.9–6 秒：场景二静止",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G606/圆孔展开/h",
+      "file": "video-c9d6c0c3.mp4",
+      "poster": "video-c9d6c0c3.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 6.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-c9d6c0c3.html.txt",
+      "sha": "d1816994b9eeadc09eff1627ffd9f9b811f31bcd4a7150d8b2f4a03a3003e3b8",
+      "at": "2026-12-25T01:42:53"
+    }
+  ]
+}

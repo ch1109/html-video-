@@ -1,0 +1,26 @@
+{
+  "id": "N092",
+  "items": [
+    {
+      "role": "video",
+      "subject": "中英大小对比",
+      "alt": "1920x1080深墨绿#1F3A34舞台，米白#F1EBDC文字。中文280号粗宋体“潮汐时刻”位于左侧x=240、视觉中线y=560，0.3–1.2秒淡入并上移20像素；0.9–1.7秒右侧伸出2像素细线连向44号字距10的英文“TIDE TABLE”，代码通过Canvas measureText实测actualBoundingBoxAscent算出中文可见顶边cnVisualTop，再设英文基线enBaseY=cnVisualTop+enM.ascent实现可见字形顶边精确对齐且零重叠，1.7–6.0秒静止超4秒。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "6 秒。深墨绿底，米白字。中文“潮汐时刻”很大，占画面宽六成；英文“TIDE TABLE”很小，字距略宽，放在中文右上角，和中文顶边对齐；一条细线连接两者。中文先出现，英文晚 0.6 秒淡入，静止三秒以上",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G602/中英大小对比/h",
+      "file": "video-e9880036.mp4",
+      "poster": "video-e9880036.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 6.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-e9880036.html.txt",
+      "sha": "c61dc3247d16bfc3a2903fd08250a95413044d83197257634551585cea536e59",
+      "at": "2026-12-25T01:42:43"
+    }
+  ]
+}

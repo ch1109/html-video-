@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>片头三拍</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E2B64A; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 7;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const TITLE_CHARS = ['一', '碗', '面', '的', '来', '路'];
+
+  // 固定麦穗谷粒微调参数（避免随机）
+  const GRAIN_OFFSETS = [0, 2, -1, 1, -2, 1, 0];
+  // 固定葱花位置（相对碗中心）
+  const SCALLIONS = [
+    { x: -120, y: -56, r: 16, rot: 0.2 },
+    { x: -45,  y: -74, r: 14, rot: -0.4 },
+    { x: 35,   y: -62, r: 17, rot: 0.5 },
+    { x: 112,  y: -52, r: 15, rot: -0.2 },
+    { x: -18,  y: -36, r: 13, rot: 0.8 },
+    { x: 74,   y: -34, r: 14, rot: -0.6 },
+    { x: -86,  y: -30, r: 12, rot: 0.1 }
+  ];
+
+  // 固定石磨表面石纹点
+  const STONE_SPECKS = [
+    { x: -240, y: 12, r: 3.5 }, { x: -180, y: 38, r: 2.8 }, { x: -110, y: 18, r: 3.2 },
+    { x: -40,  y: 44, r: 2.5 }, { x: 30,   y: 22, r: 3.0 }, { x: 115,  y: 36, r: 3.4 },
+    { x: 195,  y: 15, r: 2.6 }, { x: -210, y: 125, r: 3.0 }, { x: -130, y: 142, r: 2.5 },
+    { x: -20,  y: 130, r: 3.2 }, { x: 85,   y: 148, r: 2.8 }, { x: 175,  y: 126, r: 3.1 }
+  ];
+
+  function drawWheat(cx, cy) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.24); // 斜向麦穗，总高度约 760px
+
+    // 主茎
+    ctx.strokeStyle = '#6E4617';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 355);
+    ctx.lineTo(0, -290);
+    ctx.stroke();
+
+    // 茎部高光线
+    ctx.strokeStyle = '#A8742D';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-3, 350);
+    ctx.lineTo(-3, -285);
+    ctx.stroke();
+
+    // 顶部麦芒
+    ctx.strokeStyle = '#7A501C';
+    ctx.lineWidth = 3.5;
+    for (let k = -1; k <= 1; k++) {
+      ctx.beginPath();
+      ctx.moveTo(k * 6, -295);
+      ctx.lineTo(k * 24, -385 + Math.abs(k) * 14);
+      ctx.stroke();
+    }
+
+    // 左右各七粒椭圆谷粒
+    for (let i = 0; i < 7; i++) {
+      const y = 175 - i * 74;
+      const scale = 1 - Math.abs(i - 3) * 0.045;
+      const rx = 34 * scale;
+      const ry = 62 * scale;
+
+      for (const side of [-1, 1]) {
+        const gx = side * (46 + GRAIN_OFFSETS[i]);
+        const gy = y + (side === 1 ? -14 : 0);
+        const angle = side * 0.56;
+
+        ctx.save();
+        ctx.translate(gx, gy);
+        ctx.rotate(angle);
+
+        // 麦芒
+        ctx.strokeStyle = '#7A501C';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, -ry + 4);
+        ctx.lineTo(side * 10, -ry - 68);
+        ctx.stroke();
+
+        // 谷粒主体
+        ctx.fillStyle = '#FFF0B8';
+        ctx.strokeStyle = '#6E4617';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // 右/下侧明暗阴影
+        ctx.fillStyle = '#D99E34';
+        ctx.beginPath();
+        ctx.ellipse(side * 7, 4, rx * 0.62, ry * 0.82, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 谷粒中线（内部结构）
+        ctx.strokeStyle = '#8C5B1F';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, -ry * 0.68);
+        ctx.lineTo(0, ry * 0.68);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+    }
+
+    // 下部两片细长麦叶
+    for (const side of [-1, 1]) {
+      ctx.fillStyle = '#9E6E24';
+      ctx.strokeStyle = '#6E4617';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(0, 290);
+      ctx.quadraticCurveTo(side * 78, 225, side * 126, 150);
+      ctx.quadraticCurveTo(side * 58, 245, 0, 326);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawMillstone(cx, cy) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // 整体宽约 760（石磨主体宽 600，右侧木把手延伸至 +370，左侧磨盘边 -310）
+    const shiftX = -30;
+    ctx.translate(shiftX, 0);
+
+    // 底部地面阴影
+    ctx.fillStyle = 'rgba(42, 40, 36, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 198, 330, 56, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 下磨盘（略宽）
+    const lrX = 290, lrY = 74;
+    const lowerTopY = 58, lowerBotY = 162;
+
+    // 下磨盘侧面
+    ctx.fillStyle = '#B8B4AC';
+    ctx.strokeStyle = '#403E3A';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.ellipse(0, lowerBotY, lrX, lrY, 0, 0, Math.PI);
+    ctx.lineTo(-lrX, lowerTopY);
+    ctx.ellipse(0, lowerTopY, lrX, lrY, 0, Math.PI, 0, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // 下磨盘右侧暗部
+    ctx.fillStyle = '#949088';
+    ctx.beginPath();
+    ctx.ellipse(0, lowerBotY, lrX, lrY, 0, 0, Math.PI * 0.45);
+    ctx.lineTo(0, lowerTopY + lrY);
+    ctx.ellipse(0, lowerTopY, lrX, lrY, 0, Math.PI * 0.45, 0, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // 下磨盘轮廓线
+    ctx.strokeStyle = '#403E3A';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-lrX, lowerTopY);
+    ctx.lineTo(-lrX, lowerBotY);
+    ctx.ellipse(0, lowerBotY, lrX, lrY, 0, Math.PI, 0, true);
+    ctx.lineTo(lrX, lowerTopY);
+    ctx.stroke();
+
+    // 下磨盘顶面（露出边缘和接面槽）
+    ctx.fillStyle = '#CCC8C0';
+    ctx.beginPath();
+    ctx.ellipse(0, lowerTopY, lrX, lrY, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 中间清晰的缝隙（暗缝）
+    const urX = 264, urY = 66;
+    const seamY = 44;
+    ctx.fillStyle = '#2B2A27';
+    ctx.beginPath();
+    ctx.ellipse(0, seamY + 12, urX + 2, urY + 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 上磨盘侧面
+    const upperTopY = -88, upperBotY = 36;
+    ctx.fillStyle = '#C7C3BB';
+    ctx.beginPath();
+    ctx.ellipse(0, upperBotY, urX, urY, 0, 0, Math.PI);
+    ctx.lineTo(-urX, upperTopY);
+    ctx.ellipse(0, upperTopY, urX, urY, 0, Math.PI, 0, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // 上磨盘右侧明暗
+    ctx.fillStyle = '#A19D95';
+    ctx.beginPath();
+    ctx.ellipse(0, upperBotY, urX, urY, 0, 0, Math.PI * 0.46);
+    ctx.lineTo(0, upperTopY + urY);
+    ctx.ellipse(0, upperTopY, urX, urY, 0, Math.PI * 0.46, 0, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // 上磨盘侧面竖向凿痕（石磨质感）
+    ctx.strokeStyle = 'rgba(64, 62, 58, 0.25)';
+    ctx.lineWidth = 3;
+    for (let k = -5; k <= 5; k++) {
+      const x = k * 44;
+      const yOff = Math.sqrt(Math.max(0, 1 - (x / urX) * (x / urX))) * urY;
+      ctx.beginPath();
+      ctx.moveTo(x, upperTopY + yOff + 10);
+      ctx.lineTo(x, upperBotY + yOff - 10);
+      ctx.stroke();
+    }
+
+    // 上磨盘外轮廓
+    ctx.strokeStyle = '#403E3A';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-urX, upperTopY);
+    ctx.lineTo(-urX, upperBotY);
+    ctx.ellipse(0, upperBotY, urX, urY, 0, Math.PI, 0, true);
+    ctx.lineTo(urX, upperTopY);
+    ctx.stroke();
+
+    // 上磨盘顶面
+    ctx.fillStyle = '#DCD8D0';
+    ctx.beginPath();
+    ctx.ellipse(0, upperTopY, urX, urY, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 上磨盘内凹磨盘圈与磨眼（进料孔）
+    ctx.strokeStyle = '#7D7971';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(0, upperTopY, urX - 24, urY - 8, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#383632';
+    ctx.beginPath();
+    ctx.ellipse(-62, upperTopY - 4, 34, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#595650';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // 石斑点
+    ctx.fillStyle = 'rgba(64, 62, 58, 0.35)';
+    for (const s of STONE_SPECKS) {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 侧面木把手（固定在上磨盘右侧）
+    // 榫头套座
+    ctx.fillStyle = '#7A4D24';
+    ctx.strokeStyle = '#3A230E';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.roundRect(urX - 18, -36, 48, 42, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // 横向木臂
+    ctx.fillStyle = '#8F5C2C';
+    ctx.beginPath();
+    ctx.roundRect(urX + 22, -28, 108, 26, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // 竖直木手柄
+    ctx.fillStyle = '#A66D36';
+    ctx.beginPath();
+    ctx.roundRect(urX + 102, -160, 32, 178, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // 木手柄高光
+    ctx.fillStyle = '#C48A4D';
+    ctx.beginPath();
+    ctx.roundRect(urX + 109, -148, 8, 152, 4);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawNoodleBowl(cx, cy, scale, t) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // 两条上升热气（随 t 持续摆动上升）
+    const steamOffsets = [-82, 82];
+    for (let idx = 0; idx < 2; idx++) {
+      const sx = steamOffsets[idx];
+      const phase = t * 2.4 + idx * 1.9;
+      ctx.strokeStyle = 'rgba(247, 242, 231, 0.78)';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let step = 0; step <= 24; step++) {
+        const u = step / 24;
+        const y = -126 - u * 165;
+        const x = sx + Math.sin(u * Math.PI * 2.4 - phase) * (14 + u * 8);
+        if (step === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // 碗底阴影
+    ctx.fillStyle = 'rgba(54, 14, 10, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(0, 212, 200, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 碗足（圈足）
+    ctx.fillStyle = '#DDD7CA';
+    ctx.strokeStyle = '#4B2A24';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.roundRect(-124, 168, 248, 42, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // 碗身（宽 700，即半径 350）
+    ctx.fillStyle = '#F7F4ED';
+    ctx.beginPath();
+    ctx.moveTo(-350, -32);
+    ctx.bezierCurveTo(-345, 130, -220, 184, 0, 184);
+    ctx.bezierCurveTo(220, 184, 345, 130, 350, -32);
+    ctx.closePath();
+    ctx.fill();
+
+    // 碗身右侧弧面阴影
+    ctx.fillStyle = '#E2DDD1';
+    ctx.beginPath();
+    ctx.moveTo(45, -32);
+    ctx.lineTo(350, -32);
+    ctx.bezierCurveTo(345, 130, 220, 184, 0, 184);
+    ctx.bezierCurveTo(100, 165, 165, 95, 45, -32);
+    ctx.closePath();
+    ctx.fill();
+
+    // 碗身细腰饰线
+    ctx.strokeStyle = '#C9B9A6';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-332, 34);
+    ctx.quadraticCurveTo(0, 88, 332, 34);
+    ctx.stroke();
+
+    // 碗身外轮廓
+    ctx.strokeStyle = '#4B2A24';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(-350, -32);
+    ctx.bezierCurveTo(-345, 130, -220, 184, 0, 184);
+    ctx.bezierCurveTo(220, 184, 345, 130, 350, -32);
+    ctx.stroke();
+
+    // 碗口椭圆
+    ctx.fillStyle = '#EAE4D8';
+    ctx.beginPath();
+    ctx.ellipse(0, -32, 350, 74, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 汤面
+    ctx.fillStyle = '#D99B38';
+    ctx.beginPath();
+    ctx.ellipse(0, -28, 314, 58, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 弯曲面条（层叠波浪弧线）
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, -40, 308, 78, 0, 0, Math.PI * 2);
+    ctx.clip();
+
+    for (let row = 0; row < 5; row++) {
+      const yBase = -78 + row * 19;
+      ctx.strokeStyle = '#8C5B1F';
+      ctx.lineWidth = 17;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-250, yBase);
+      ctx.bezierCurveTo(-150, yBase - 24, -60, yBase + 22, 20, yBase - 6);
+      ctx.bezierCurveTo(100, yBase - 30, 180, yBase + 18, 250, yBase - 4);
+      ctx.stroke();
+
+      ctx.strokeStyle = row % 2 === 0 ? '#F6E2AD' : '#ECD28E';
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(-250, yBase);
+      ctx.bezierCurveTo(-150, yBase - 24, -60, yBase + 22, 20, yBase - 6);
+      ctx.bezierCurveTo(100, yBase - 30, 180, yBase + 18, 250, yBase - 4);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 葱花（椭圆小环）
+    for (const sc of SCALLIONS) {
+      ctx.save();
+      ctx.translate(sc.x, sc.y);
+      ctx.rotate(sc.rot);
+      ctx.fillStyle = '#4C8C3A';
+      ctx.strokeStyle = '#2B5420';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, sc.r, sc.r * 0.62, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#8CC46E';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, sc.r * 0.45, sc.r * 0.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 前半段碗口边线，压住面条前缘
+    ctx.strokeStyle = '#4B2A24';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.ellipse(0, -32, 350, 74, 0, 0.05 * Math.PI, 0.95 * Math.PI);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t < 1.2) {
+      // 第一拍：麦穗
+      ctx.fillStyle = '#E2B64A';
+      ctx.fillRect(0, 0, 1920, 1080);
+      drawWheat(960, 520);
+    } else if (t < 2.4) {
+      // 第二拍：石磨
+      ctx.fillStyle = '#8E8B84';
+      ctx.fillRect(0, 0, 1920, 1080);
+      drawMillstone(960, 520);
+    } else {
+      // 第三拍及片名落版：深红底 + 面碗
+      ctx.fillStyle = '#7E2B22';
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      const pMove = out(span(t, 3.6, 4.4));
+      const bowlY = 520 + (340 - 520) * pMove;
+      const bowlScale = 1 + (0.6 - 1) * pMove;
+      drawNoodleBowl(960, bowlY, bowlScale, t);
+
+      // 片名逐字出现（3.7s 起，每字间隔 0.1s，至 4.4s 全部落定）
+      if (t >= 3.7) {
+        ctx.font = '700 150px "Songti SC", "Noto Serif SC", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const charStep = 166;
+        const startX = 960 - ((TITLE_CHARS.length - 1) * charStep) / 2;
+
+        for (let i = 0; i < TITLE_CHARS.length; i++) {
+          const charStart = 3.7 + i * 0.1;
+          const cp = out(span(t, charStart, charStart + 0.2));
+          if (cp <= 0) continue;
+          ctx.save();
+          ctx.globalAlpha = cp;
+          ctx.fillStyle = '#F7F2E7';
+          ctx.fillText(TITLE_CHARS[i], startX + i * charStep, 800 + (1 - cp) * 28);
+          ctx.restore();
+        }
+      }
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

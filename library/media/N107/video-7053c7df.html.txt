@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>水流牵引</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #CFE6E0; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 五次平滑插值（起止速度与加速度均为 0，没有突然开始或停止）
+  const smooth5 = (x) => {
+    const c = clamp(x);
+    return c * c * c * (c * (c * 6 - 15) + 10);
+  };
+
+  // 统一 S 形水流路径（三段光滑三次贝塞尔曲线相连，最后一段沿 y=540 水平向左收束，
+  // 依次经过 发(1400) -> 出(1280) -> 在(1160) -> 现(1040) -> 方块(820) -> 圆(560)）
+  const SEGS = [
+    // 段0：从左上入画，向下弯曲形成第一道水波
+    { p0: [-140, 380], p1: [160, 260],  p2: [320, 820],  p3: [720, 740] },
+    // 段1：向上扬起再向右绕出 S 弯
+    { p0: [720, 740],  p1: [1120, 660], p2: [1180, 200], p3: [1580, 290] },
+    // 段2：柔和回转接入 y=540 水平线
+    { p0: [1580, 290], p1: [1820, 345], p2: [1820, 540], p3: [1540, 540] },
+    // 段3：沿 y=540 直线水平滑行至最左终点 (560, 540)，供所有元素按序停稳成一行
+    { p0: [1540, 540], p1: [1220, 540], p2: [880, 540],  p3: [560, 540] }
+  ];
+
+  function evalCubic(seg, u) {
+    const m = 1 - u;
+    const x = m*m*m*seg.p0[0] + 3*m*m*u*seg.p1[0] + 3*m*u*u*seg.p2[0] + u*u*u*seg.p3[0];
+    const y = m*m*m*seg.p0[1] + 3*m*m*u*seg.p1[1] + 3*m*u*u*seg.p2[1] + u*u*u*seg.p3[1];
+    const dx = 3*m*m*(seg.p1[0]-seg.p0[0]) + 6*m*u*(seg.p2[0]-seg.p1[0]) + 3*u*u*(seg.p3[0]-seg.p2[0]);
+    const dy = 3*m*m*(seg.p1[1]-seg.p0[1]) + 6*m*u*(seg.p2[1]-seg.p1[1]) + 3*u*u*(seg.p3[1]-seg.p2[1]);
+    return { x, y, ang: Math.atan2(dy, dx) };
+  }
+
+  // 预采样为等弧长查找表，保证统一路径函数 p(s) 速度连续均匀
+  const SAMPLES = [];
+  let TOTAL_LEN = 0;
+  {
+    const stepsPerSeg = 120;
+    let prev = null;
+    for (let si = 0; si < SEGS.length; si++) {
+      for (let k = (si === 0 ? 0 : 1); k <= stepsPerSeg; k++) {
+        const pt = evalCubic(SEGS[si], k / stepsPerSeg);
+        if (prev) TOTAL_LEN += Math.hypot(pt.x - prev.x, pt.y - prev.y);
+        SAMPLES.push({ d: TOTAL_LEN, x: pt.x, y: pt.y, ang: pt.ang });
+        prev = pt;
+      }
+    }
+  }
+
+  // 统一路径函数 p(dist)：给定沿路径弧长 dist，返回位置与切线角
+  function pathAtDist(dist) {
+    const d = Math.max(0, Math.min(TOTAL_LEN, dist));
+    let lo = 0, hi = SAMPLES.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (SAMPLES[mid].d <= d) lo = mid;
+      else hi = mid;
+    }
+    const a = SAMPLES[lo], b = SAMPLES[hi];
+    const u = (b.d > a.d) ? (d - a.d) / (b.d - a.d) : 0;
+    return {
+      x: a.x + (b.x - a.x) * u,
+      y: a.y + (b.y - a.y) * u,
+      ang: a.ang + (b.ang - a.ang) * u
+    };
+  }
+
+  // 各元素在统一路径上的最终停靠弧长（均位于段3 y=540 上，且完全等于克制移动的最终位置）
+  // 段3 从 x=1540 到 x=560 共长 980px，终点 TOTAL_LEN 对应 x=560
+  const STOP_CIRCLE = TOTAL_LEN;                // x = 560, y = 540
+  const STOP_SQUARE = TOTAL_LEN - (820 - 560);  // x = 820, y = 540
+  const CHAR_STOPS = [
+    { ch: '现', stopD: TOTAL_LEN - (1040 - 560), lag: 0.38 },
+    { ch: '在', stopD: TOTAL_LEN - (1160 - 560), lag: 0.46 },
+    { ch: '出', stopD: TOTAL_LEN - (1280 - 560), lag: 0.54 },
+    { ch: '发', stopD: TOTAL_LEN - (1400 - 560), lag: 0.62 }
+  ];
+
+  // 计算任意时刻 t、滞后 lag 秒、目标弧长 stopD 的当前路径位置
+  // 5.5 秒后速度平滑降到 0（6.2 秒彻底静止）
+  function sampleAlongFlow(t, lag, stopD) {
+    // 所有元素共用一个行进距离，前后间隔固定，转弯时不会挤在一起
+    const u = smooth5(span(t, 0.0, 5.8));
+    return { u, pt: pathAtDist(u * TOTAL_LEN - (TOTAL_LEN - stopD)) };
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 浅蓝绿底
+    ctx.fillStyle = '#CFE6E0';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 极淡的水流轨迹丝带（帮助看出所有元素经过同一条 S 曲线，静止后渐淡）
+    const trailAlpha = 0.24 * (1 - smooth5(span(t, 5.2, 6.4)));
+    if (trailAlpha > 0.005) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(31, 111, 120, ${trailAlpha.toFixed(3)})`;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let i = 0; i < SAMPLES.length; i += 4) {
+        const s = SAMPLES[i];
+        if (i === 0) ctx.moveTo(s.x, s.y);
+        else ctx.lineTo(s.x, s.y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 1. 四个字：依次晚 0.08 秒跟在同一条 S 曲线后，最后排成一行“现在出发”
+    ctx.font = '500 120px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const item of CHAR_STOPS) {
+      if (t <= item.lag) continue;
+      const { u, pt } = sampleAlongFlow(t, item.lag, item.stopD);
+      const alpha = smooth5(span(t - item.lag, 0.0, 0.45));
+      // 游动中随水波轻倾，接近终点平滑归正为 0 度
+      const tilt = Math.sin(pt.ang) * 0.16 * (1 - smooth5(span(u, 0.72, 0.98)));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(tilt);
+      ctx.fillStyle = '#17464C';
+      ctx.fillText(item.ch, 0, 0);
+      ctx.restore();
+    }
+
+    // 2. 方块：晚 0.3 秒跟在同一条曲线上，圆角从 20 变到 60，沿路线方向轻微转动，最终归正
+    if (t > 0.30) {
+      const { u, pt } = sampleAlongFlow(t, 0.30, STOP_SQUARE);
+      const alpha = smooth5(span(t - 0.30, 0.0, 0.40));
+      const radius = 20 + 40 * smooth5(span(u, 0.10, 0.85)); // 圆角 20 -> 60
+      const tilt = Math.sin(pt.ang) * 0.24 * (1 - smooth5(span(u, 0.75, 0.99)));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(tilt);
+      ctx.fillStyle = '#E08D5B';
+      ctx.beginPath();
+      ctx.roundRect(-85, -85, 170, 170, radius);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 3. 圆：领头沿 S 曲线游动，最终平缓停在 (560, 540)
+    {
+      const { pt } = sampleAlongFlow(t, 0.0, STOP_CIRCLE);
+      const alpha = smooth5(span(t, 0.0, 0.35));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#1F6F78';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 85, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

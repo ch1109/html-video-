@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字幕按意思断行</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EAE2D3; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 12;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+
+  const SANS = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  // 两遍字幕时间表，中间 4.95–5.25s 空 0.3s 不显示字幕；换句硬切无动画
+  const PASS1 = [
+    { from: 0.00, to: 1.65, text: '我第一次来这里是' },
+    { from: 1.65, to: 3.30, text: '跟着外婆来买线那' },
+    { from: 3.30, to: 4.95, text: '时候柜台比我还高' }
+  ];
+  const PASS2 = [
+    { from: 5.25, to: 7.50, text: '我第一次来这里' },
+    { from: 7.50, to: 9.75, text: '是跟着外婆来买线' },
+    { from: 9.75, to: 12.00, text: '那时候柜台比我还高' }
+  ];
+
+  function drawStoreScene() {
+    // 杂货店内景：y 从 0 到 820（背景延续到 1080，四边不露白）
+    ctx.fillStyle = '#EAE2D3';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 墙面货架背板
+    ctx.fillStyle = '#DED3C0';
+    ctx.fillRect(0, 0, 1920, 740);
+    // 地面
+    ctx.fillStyle = '#C9BBA5';
+    ctx.fillRect(0, 740, 1920, 340);
+
+    // 墙上两排简洁木货架
+    ctx.fillStyle = '#9D8368';
+    ctx.fillRect(140, 190, 620, 16);
+    ctx.fillRect(140, 295, 620, 16);
+    // 货架上的线团色块
+    const spools = [
+      [180, '#B85A4A'], [240, '#5A7E6A'], [300, '#C99748'], [360, '#4E6B84'],
+      [440, '#A66B4F'], [500, '#7A6A8C'], [560, '#C47B56']
+    ];
+    for (let i = 0; i < spools.length; i++) {
+      ctx.fillStyle = spools[i][1];
+      ctx.fillRect(spools[i][0], 144, 38, 46);
+      ctx.fillRect(spools[i][0] + 18, 250, 38, 45);
+    }
+
+    // 左侧高柜台：宽 700，高 460 (x: 160..860, y: 360..820)
+    ctx.fillStyle = '#7E5A3C';
+    ctx.fillRect(160, 360, 700, 460);
+    // 柜台台面厚度
+    ctx.fillStyle = '#62432A';
+    ctx.fillRect(148, 352, 724, 28);
+    // 柜台正面木板线与明暗
+    ctx.fillStyle = '#6E4D32';
+    ctx.fillRect(190, 405, 640, 380);
+    ctx.strokeStyle = '#573B25';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(210, 425, 280, 340);
+    ctx.strokeRect(520, 425, 280, 340);
+
+    // 柜台上三只玻璃罐（带盖与罐内彩线）
+    const jars = [
+      { x: 265, fill: '#C86D52' },
+      { x: 455, fill: '#5F8D72' },
+      { x: 645, fill: '#D4A54A' }
+    ];
+    for (let i = 0; i < jars.length; i++) {
+      const jx = jars[i].x;
+      // 罐身
+      ctx.fillStyle = 'rgba(244, 249, 250, 0.72)';
+      ctx.fillRect(jx, 232, 92, 120);
+      // 罐内物品
+      ctx.fillStyle = jars[i].fill;
+      ctx.fillRect(jx + 12, 272, 68, 72);
+      // 罐身描边与高光
+      ctx.strokeStyle = '#7B8A8E';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(jx, 232, 92, 120);
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.fillRect(jx + 14, 242, 10, 96);
+      // 罐盖
+      ctx.fillStyle = '#4B3A2C';
+      ctx.fillRect(jx + 10, 214, 72, 18);
+    }
+
+    // 右侧小孩剪影：高 300 (y: 520..820)，头顶 y=520 明显低于柜台台面 y=352
+    const kx = 1040, ky = 820;
+    ctx.fillStyle = '#3B4248';
+    // 头
+    ctx.beginPath();
+    ctx.arc(kx, ky - 266, 34, 0, Math.PI * 2);
+    ctx.fill();
+    // 躯干
+    ctx.beginPath();
+    ctx.moveTo(kx - 36, ky - 224);
+    ctx.lineTo(kx + 36, ky - 224);
+    ctx.lineTo(kx + 44, ky - 110);
+    ctx.lineTo(kx - 44, ky - 110);
+    ctx.closePath();
+    ctx.fill();
+    // 双臂（一只略微扶向柜台方向）
+    ctx.fillRect(kx - 66, ky - 216, 26, 86);
+    ctx.fillRect(kx + 38, ky - 216, 24, 92);
+    // 双腿
+    ctx.fillRect(kx - 32, ky - 110, 26, 110);
+    ctx.fillRect(kx + 6, ky - 110, 26, 110);
+
+    // 旁边外婆剪影：高 520 (y: 300..820)，带发髻、衣身、四肢
+    const gx = 1265, gy = 820;
+    ctx.fillStyle = '#2F363B';
+    // 发髻与头
+    ctx.beginPath();
+    ctx.arc(gx + 34, gy - 472, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(gx, gy - 474, 44, 0, Math.PI * 2);
+    ctx.fill();
+    // 躯干与外套
+    ctx.beginPath();
+    ctx.moveTo(gx - 56, gy - 420);
+    ctx.lineTo(gx + 56, gy - 420);
+    ctx.lineTo(gx + 76, gy - 165);
+    ctx.lineTo(gx - 76, gy - 165);
+    ctx.closePath();
+    ctx.fill();
+    // 牵向小孩的左臂与自然下垂右臂
+    ctx.beginPath();
+    ctx.moveTo(gx - 52, gy - 404);
+    ctx.lineTo(gx - 125, gy - 280);
+    ctx.lineTo(gx - 102, gy - 266);
+    ctx.lineTo(gx - 38, gy - 368);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(gx + 54, gy - 404, 28, 162);
+    // 双腿
+    ctx.fillRect(gx - 42, gy - 165, 34, 165);
+    ctx.fillRect(gx + 8, gy - 165, 34, 165);
+  }
+
+  function drawCornerBadge(isPass2) {
+    const label = isPass2 ? '按意思断' : '按字数断';
+    const bg = isPass2 ? '#23593E' : '#6A6E73';
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(1590, 90, 240, 74, 10);
+    ctx.fill();
+    ctx.font = `700 40px ${SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 1590 + 120, 90 + 38);
+  }
+
+  function drawSubtitleBar(text) {
+    // 字幕条宽高和中心位置严格固定，不随字数忽宽忽窄
+    const barW = 1120, barH = 110;
+    const bx = (1920 - barW) / 2;
+    const by = 940 - barH / 2;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+    ctx.beginPath();
+    ctx.roundRect(bx, by, barW, barH, 12);
+    ctx.fill();
+
+    ctx.font = `700 60px ${SANS}`;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 960, 942);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    drawStoreScene();
+
+    const isPass2 = t >= 5.25;
+    if (t < 4.95) {
+      drawCornerBadge(false);
+      for (let i = 0; i < PASS1.length; i++) {
+        if (t >= PASS1[i].from && t < PASS1[i].to) {
+          drawSubtitleBar(PASS1[i].text);
+          break;
+        }
+      }
+    } else if (t >= 5.25) {
+      drawCornerBadge(true);
+      for (let i = 0; i < PASS2.length; i++) {
+        if (t >= PASS2[i].from && (t < PASS2[i].to || i === PASS2.length - 1)) {
+          drawSubtitleBar(PASS2[i].text);
+          break;
+        }
+      }
+    } else {
+      // 4.95–5.25s：两遍之间空 0.3 秒，不显示字幕
+      drawCornerBadge(false);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

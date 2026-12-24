@@ -38,7 +38,8 @@ try {
   const at = async (t) => { await limit(page.evaluate((x) => new Promise((done) => { window.render(x); requestAnimationFrame(() => requestAnimationFrame(done)); }), t), 8000, `第 ${t.toFixed(1)} 秒卡住`); return page.screenshot({ type: "png", optimizeForSpeed: true }); };
   const mark = (b) => crypto.createHash("sha256").update(b).digest("hex");
   const mid = mark(await at(seconds * 0.4)), seen = new Set([mid]);
-  for (const k of [0.05, 0.25, 0.6, 0.8]) seen.add(mark(await at(seconds * k)));
+  // 标题类效果大半时间是静止的，抽得太少会误判
+  for (let k = 0; k < 20; k++) seen.add(mark(await at((seconds * k) / 20)));
   if (seen.size < 3) say("画面几乎不动");
   if (mark(await at(seconds * 0.4)) !== mid) say("同一时刻两次画面不一样：render(t) 里用了随机数、系统时间或累加状态");
   const spill = await page.evaluate(() => document.documentElement.scrollWidth > 1921 || document.documentElement.scrollHeight > 1081);

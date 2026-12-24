@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>圆孔展开</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141D2E; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 6;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const inOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const KNOB_X = 1230;
+  const KNOB_Y = 560;
+
+  function drawScene1Radio() {
+    // 夜里深蓝墙面与桌面
+    ctx.fillStyle = '#141D2E';
+    ctx.fillRect(0, 0, 1920, 820);
+    ctx.fillStyle = '#1E2738';
+    ctx.fillRect(0, 820, 1920, 260);
+    ctx.fillStyle = '#2B364D';
+    ctx.fillRect(0, 820, 1920, 6);
+
+    // 桌面收音机投影
+    ctx.fillStyle = 'rgba(6, 10, 18, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(960, 848, 470, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 收音机底脚
+    ctx.fillStyle = '#2B1B12';
+    ctx.fillRect(575, 830, 80, 18);
+    ctx.fillRect(1265, 830, 80, 18);
+
+    // 收音机深木色机身：中心 (960, 580)，宽 900 (510..1410)，高 520 (320..840)
+    ctx.fillStyle = '#563623';
+    ctx.strokeStyle = '#2B1A10';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.roundRect(510, 320, 900, 520, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    // 机身顶部受光面与右侧暗面
+    ctx.fillStyle = '#6D462F';
+    ctx.beginPath();
+    ctx.roundRect(514, 324, 892, 26, [24, 24, 0, 0]);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(20, 10, 5, 0.22)';
+    ctx.beginPath();
+    ctx.roundRect(1366, 324, 40, 512, [0, 24, 24, 0]);
+    ctx.fill();
+
+    // 内面板暗色嵌框
+    ctx.fillStyle = '#382317';
+    ctx.beginPath();
+    ctx.roundRect(545, 358, 830, 444, 18);
+    ctx.fill();
+
+    // 左侧喇叭网格 (x: 570..1035, y: 386..774)
+    ctx.fillStyle = '#261C15';
+    ctx.beginPath();
+    ctx.roundRect(570, 386, 465, 388, 12);
+    ctx.fill();
+    // 喇叭横条木栅
+    ctx.fillStyle = '#6C4932';
+    for (let y = 406; y <= 752; y += 26) {
+      ctx.fillRect(576, y, 453, 9);
+    }
+    // 喇叭竖向加强筋
+    ctx.fillStyle = '#4B3120';
+    ctx.fillRect(722, 386, 12, 388);
+    ctx.fillRect(878, 386, 12, 388);
+    ctx.strokeStyle = '#1E140E';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(570, 386, 465, 388);
+
+    // 右上调频刻度窗（暖黄微光，不写文字）
+    ctx.fillStyle = '#DFB867';
+    ctx.strokeStyle = '#1F140E';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(1080, 386, 270, 74, 8);
+    ctx.fill();
+    ctx.stroke();
+    // 刻度细线与红色指针
+    ctx.strokeStyle = '#4A3820';
+    ctx.lineWidth = 3;
+    for (let x = 1102; x <= 1328; x += 22) {
+      ctx.beginPath();
+      ctx.moveTo(x, 412);
+      ctx.lineTo(x, (x % 44 === 0) ? 444 : 434);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#C43E29';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(1230, 392);
+    ctx.lineTo(1230, 454);
+    ctx.stroke();
+
+    // 右侧亮黄圆形旋钮：圆心 (1230, 560)，半径 70，亮黄 #F2B632
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.beginPath();
+    ctx.arc(KNOB_X + 6, KNOB_Y + 8, 72, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#F2B632';
+    ctx.strokeStyle = '#3A2610';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(KNOB_X, KNOB_Y, 70, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 旋钮内圈结构与指针缺口
+    ctx.fillStyle = '#D99B1E';
+    ctx.beginPath();
+    ctx.arc(KNOB_X, KNOB_Y, 48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFE08A';
+    ctx.beginPath();
+    ctx.roundRect(KNOB_X - 5, KNOB_Y - 56, 10, 28, 4);
+    ctx.fill();
+
+    // 右下两个小按键
+    ctx.fillStyle = '#8C6244';
+    ctx.beginPath();
+    ctx.arc(1165, 706, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(1295, 706, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawScene2Band() {
+    // 场景二：暖橙舞台光下的三人小乐队（鼓、低音提琴、主唱吉他；画面完全固定不缩放）
+    ctx.fillStyle = '#2B1914';
+    ctx.fillRect(0, 0, 1920, 790);
+
+    // 木质舞台地板
+    ctx.fillStyle = '#4A2B1D';
+    ctx.fillRect(0, 790, 1920, 290);
+    ctx.fillStyle = '#6B402B';
+    ctx.fillRect(0, 790, 1920, 8);
+
+    // 暖橙舞台追光光束（主追光罩住 1230, 560 附近的主唱）
+    const beams = [
+      { topX: 520,  botL: 240,  botR: 790,  a: 0.16 },
+      { topX: 900,  botL: 650,  botR: 1120, a: 0.18 },
+      { topX: 1250, botL: 980,  botR: 1560, a: 0.28 }
+    ];
+    for (const b of beams) {
+      ctx.fillStyle = `rgba(245, 168, 66, ${b.a})`;
+      ctx.beginPath();
+      ctx.moveTo(b.topX - 36, 0);
+      ctx.lineTo(b.topX + 36, 0);
+      ctx.lineTo(b.botR, 880);
+      ctx.lineTo(b.botL, 880);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 顶部灯具轮廓
+    ctx.fillStyle = '#1A100D';
+    ctx.fillRect(0, 0, 1920, 24);
+    for (const lx of [520, 900, 1250]) {
+      ctx.fillStyle = '#1E1412';
+      ctx.fillRect(lx - 26, 16, 52, 28);
+      ctx.fillStyle = '#F7C46C';
+      ctx.beginPath();
+      ctx.ellipse(lx, 46, 22, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // --- 乐手 1：左侧鼓手与爵士鼓 (x ≈ 520) ---
+    // 鼓手人物（比例正常的头、身、臂）
+    ctx.fillStyle = '#1E1818';
+    ctx.beginPath();
+    ctx.arc(515, 488, 36, 0, Math.PI * 2); // 头
+    ctx.fill();
+    ctx.fillStyle = '#8F3F2B'; // 暖红衬衫
+    ctx.beginPath();
+    ctx.roundRect(475, 528, 80, 130, 20);
+    ctx.fill();
+    // 挥舞鼓槌的双臂
+    ctx.strokeStyle = '#8F3F2B';
+    ctx.lineWidth = 20;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(482, 550); ctx.lineTo(430, 610); ctx.lineTo(465, 645);
+    ctx.moveTo(548, 550); ctx.lineTo(602, 606); ctx.lineTo(568, 642);
+    ctx.stroke();
+    ctx.strokeStyle = '#E8C98A'; // 鼓槌
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(465, 645); ctx.lineTo(498, 670);
+    ctx.moveTo(568, 642); ctx.lineTo(615, 602);
+    ctx.stroke();
+
+    // 镲片支架与铜镲
+    ctx.strokeStyle = '#B8A89A';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(395, 830); ctx.lineTo(395, 565);
+    ctx.moveTo(645, 830); ctx.lineTo(645, 552);
+    ctx.stroke();
+    ctx.fillStyle = '#E5B24C';
+    ctx.beginPath();
+    ctx.ellipse(395, 565, 58, 12, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(645, 552, 62, 12, 0.12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 军鼓与底鼓
+    ctx.fillStyle = '#D96438';
+    ctx.strokeStyle = '#1E1410';
+    ctx.lineWidth = 5;
+    ctx.fillRect(424, 650, 72, 40);
+    ctx.strokeRect(424, 650, 72, 40);
+    ctx.fillStyle = '#F2E4C8';
+    ctx.beginPath();
+    ctx.arc(522, 745, 86, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#C94D2D';
+    ctx.stroke();
+
+    // --- 乐手 2：中左低音提琴手 (x ≈ 880) ---
+    // 乐手身体与四肢
+    ctx.fillStyle = '#1E1818';
+    ctx.beginPath();
+    ctx.arc(855, 420, 38, 0, Math.PI * 2); // 头
+    ctx.fill();
+    ctx.fillStyle = '#2B3E52'; // 深蓝外套
+    ctx.beginPath();
+    ctx.roundRect(812, 462, 86, 175, 22);
+    ctx.fill();
+    // 双腿
+    ctx.fillStyle = '#1A2430';
+    ctx.fillRect(822, 632, 26, 200);
+    ctx.fillRect(862, 632, 26, 200);
+    // 左臂扶琴颈、右臂拉琴
+    ctx.strokeStyle = '#2B3E52';
+    ctx.lineWidth = 22;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(885, 490); ctx.lineTo(942, 455);
+    ctx.moveTo(824, 505); ctx.lineTo(862, 595); ctx.lineTo(930, 610);
+    ctx.stroke();
+
+    // 立式低音提琴
+    ctx.strokeStyle = '#B8A89A';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(945, 765); ctx.lineTo(945, 836); // 尾柱撑地
+    ctx.stroke();
+    ctx.fillStyle = '#A85828';
+    ctx.strokeStyle = '#2B140A';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(945, 705, 58, 72, 0, 0, Math.PI * 2); // 下共鸣箱
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(945, 595, 44, 52, 0, 0, Math.PI * 2); // 上共鸣箱
+    ctx.fill();
+    ctx.stroke();
+    // 琴颈与琴头
+    ctx.fillStyle = '#382014';
+    ctx.fillRect(937, 405, 16, 185);
+    ctx.beginPath();
+    ctx.arc(945, 398, 12, 0, Math.PI * 2);
+    ctx.fill();
+    // 琴弦
+    ctx.strokeStyle = '#F2DFC0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(945, 415); ctx.lineTo(945, 735);
+    ctx.stroke();
+
+    // --- 乐手 3：右侧主唱兼吉他手（靠近 1230, 560，旋钮圆孔最先露出此处） ---
+    // 身体与双腿
+    ctx.fillStyle = '#1E1818';
+    ctx.beginPath();
+    ctx.arc(1248, 435, 42, 0, Math.PI * 2); // 头（微微偏左对着麦克风）
+    ctx.fill();
+    // 暖黄高光勾勒侧脸轮廓
+    ctx.fillStyle = '#E8A878';
+    ctx.beginPath();
+    ctx.arc(1233, 445, 32, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#1E1818';
+    ctx.beginPath();
+    ctx.moveTo(1202, 432);
+    ctx.quadraticCurveTo(1236, 436, 1252, 462);
+    ctx.lineTo(1288, 450);
+    ctx.quadraticCurveTo(1290, 393, 1248, 393);
+    ctx.quadraticCurveTo(1208, 393, 1202, 432);
+    ctx.fill();
+
+    // 暖琥珀色演出夹克
+    ctx.fillStyle = '#D97B2B';
+    ctx.beginPath();
+    ctx.roundRect(1198, 480, 102, 182, 24);
+    ctx.fill();
+    // 夹克明暗衣襟
+    ctx.fillStyle = '#B55E1C';
+    ctx.fillRect(1254, 482, 42, 176);
+
+    // 双腿站姿
+    ctx.fillStyle = '#241C1B';
+    ctx.beginPath();
+    ctx.moveTo(1208, 658); ctx.lineTo(1188, 842); ctx.lineTo(1218, 842); ctx.lineTo(1242, 658);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(1256, 658); ctx.lineTo(1278, 842); ctx.lineTo(1308, 842); ctx.lineTo(1288, 658);
+    ctx.closePath();
+    ctx.fill();
+
+    // 木吉他（斜抱于胸前，正好落在 1230, 560 中心附近）
+    ctx.save();
+    ctx.translate(1235, 578);
+    ctx.rotate(-0.34);
+    // 琴颈
+    ctx.fillStyle = '#3B2316';
+    ctx.fillRect(-135, -10, 115, 20);
+    // 琴箱
+    ctx.fillStyle = '#E8A846';
+    ctx.strokeStyle = '#3B2010';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(25, 0, 56, 46, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(-22, 0, 38, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // 音孔
+    ctx.fillStyle = '#2A180E';
+    ctx.beginPath();
+    ctx.arc(6, 0, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 主唱双臂弹琴
+    ctx.strokeStyle = '#D97B2B';
+    ctx.lineWidth = 22;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(1205, 515); ctx.lineTo(1148, 595); // 左手按品
+    ctx.moveTo(1292, 515); ctx.lineTo(1290, 585); ctx.lineTo(1246, 580); // 右手拨弦
+    ctx.stroke();
+
+    // 立式麦克风架（紧邻主唱）
+    ctx.strokeStyle = '#C8B8A8';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(1165, 842); ctx.lineTo(1165, 470);
+    ctx.lineTo(1205, 456);
+    ctx.stroke();
+    ctx.fillStyle = '#E8DEC8';
+    ctx.beginPath();
+    ctx.ellipse(1210, 454, 14, 10, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t <= 2.0) {
+      drawScene1Radio();
+      return;
+    }
+
+    if (t >= 2.9) {
+      drawScene2Band();
+      return;
+    }
+
+    // 2.0–2.9 秒：从旋钮中心 (1230, 560) 展开圆形遮罩，半径 70 -> 1500（先慢后快再慢）
+    drawScene1Radio();
+
+    const p = inOut(span(t, 2.0, 2.9));
+    const r = 70 + (1500 - 70) * p;
+
+    // 场景二本身不动，只在圆孔内直接露出来
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(KNOB_X, KNOB_Y, r, 0, Math.PI * 2);
+    ctx.clip();
+    drawScene2Band();
+    ctx.restore();
+
+    // 圆边 6 像素亮黄细边，铺满前消失（p 0.85..0.98 淡出）
+    const borderAlpha = 1 - span(p, 0.85, 0.98);
+    if (borderAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = borderAlpha;
+      ctx.strokeStyle = '#F2B632';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(KNOB_X, KNOB_Y, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

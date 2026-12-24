@@ -1,0 +1,26 @@
+{
+  "id": "N109",
+  "items": [
+    {
+      "role": "video",
+      "subject": "推挤换页",
+      "alt": "6 秒演示春树到秋树推挤换页：两张树干底部 (960, 820) 与树冠十一圆坐标完全相同，2.0–2.8 秒共用单一 inOut 进度值整像素同步左推 1920px，边缘紧贴无缝不过头，2.8–6 秒静止。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "6 秒。场景一：春天的树，浅绿底。场景二：同一棵树的秋天，橙色底。0–2 秒静止。2–2.8 秒：场景二从右边进来，把场景一向左推走，两张的边紧贴，没有缝隙。先慢后快再慢。2.8–6 秒静止",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G606/推挤换页/h",
+      "file": "video-13bdbeb8.mp4",
+      "poster": "video-13bdbeb8.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 6.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-13bdbeb8.html.txt",
+      "sha": "6dc9ce7c5bfef113226e5cae3b8474b110fb5d5d3e0b765dc4800de0ef38b4b5",
+      "at": "2026-12-25T01:42:54"
+    }
+  ]
+}

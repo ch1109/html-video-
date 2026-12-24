@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>同色接续</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EDEBE7; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 7;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const inOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 整段保持同一个红色值，绝不变色
+  const ANCHOR_RED = '#C8352B';
+
+  // 海面波纹反射固定横条参数（避免随机）
+  const REFLECTIONS = [
+    { dy: 16,  w: 190, h: 10, a: 0.72 },
+    { dy: 40,  w: 154, h: 9,  a: 0.64 },
+    { dy: 68,  w: 128, h: 8,  a: 0.56 },
+    { dy: 98,  w: 104, h: 8,  a: 0.48 },
+    { dy: 132, w: 86,  h: 7,  a: 0.40 },
+    { dy: 170, w: 68,  h: 6,  a: 0.34 },
+    { dy: 212, w: 52,  h: 6,  a: 0.28 },
+    { dy: 258, w: 38,  h: 5,  a: 0.22 }
+  ];
+
+  function drawScene1Background(alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // 墙面浅米色
+    ctx.fillStyle = '#E6DFD2';
+    ctx.fillRect(0, 0, 1920, 725);
+
+    // 浅木色桌面（y=725..1080）
+    ctx.fillStyle = '#D2B086';
+    ctx.fillRect(0, 725, 1920, 355);
+    ctx.fillStyle = '#BC976C';
+    ctx.fillRect(0, 725, 1920, 8);
+
+    // 桌面几道柔和木纹横线
+    ctx.strokeStyle = 'rgba(138, 98, 56, 0.22)';
+    ctx.lineWidth = 3;
+    for (const wy of [785, 855, 935, 1015]) {
+      ctx.beginPath();
+      ctx.moveTo(0, wy);
+      ctx.lineTo(1920, wy);
+      ctx.stroke();
+    }
+
+    // 苹果落在桌面上的柔和阴影
+    ctx.fillStyle = 'rgba(84, 56, 32, 0.26)';
+    ctx.beginPath();
+    ctx.ellipse(736, 796, 152, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawScene2Background(alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // 天空橙粉渐变（y=0..580，与落日下缘 y=470+110=580 齐平）
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 580);
+    skyGrad.addColorStop(0, '#E39A94');
+    skyGrad.addColorStop(0.55, '#F0B28F');
+    skyGrad.addColorStop(1, '#F6CE9C');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, 1920, 580);
+
+    // 深蓝海面（y=580..1080）
+    const seaGrad = ctx.createLinearGradient(0, 580, 0, 1080);
+    seaGrad.addColorStop(0, '#1D4164');
+    seaGrad.addColorStop(1, '#11273E');
+    ctx.fillStyle = seaGrad;
+    ctx.fillRect(0, 580, 1920, 500);
+
+    // 海平线微光细线
+    ctx.fillStyle = 'rgba(246, 206, 156, 0.35)';
+    ctx.fillRect(0, 580, 1920, 3);
+
+    // 远海几条淡蓝横波
+    ctx.fillStyle = 'rgba(130, 174, 210, 0.14)';
+    ctx.fillRect(180, 640, 260, 4);
+    ctx.fillRect(520, 710, 320, 5);
+    ctx.fillRect(1420, 665, 290, 4);
+    ctx.fillRect(1560, 780, 240, 5);
+
+    // 海面上同色系红色落日倒影（垂直落在 x=1180 正下方）
+    for (const ref of REFLECTIONS) {
+      ctx.save();
+      ctx.globalAlpha = alpha * ref.a;
+      ctx.fillStyle = ANCHOR_RED;
+      ctx.beginPath();
+      ctx.roundRect(1180 - ref.w / 2, 580 + ref.dy, ref.w, ref.h, 5);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawAppleDetails(cx, cy, r, detailAlpha) {
+    if (detailAlpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = detailAlpha;
+
+    // 顶部果窝凹陷弧线
+    ctx.strokeStyle = '#7D1E18';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy - r + 24, 34, Math.PI * 0.18, Math.PI * 0.82);
+    ctx.stroke();
+
+    // 底部果脐
+    ctx.fillStyle = '#7D1E18';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + r - 12, 16, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 弯曲褐色果柄
+    ctx.strokeStyle = '#5C3A21';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r + 22);
+    ctx.quadraticCurveTo(cx + 8, cy - r - 34, cx + 30, cy - r - 58);
+    ctx.stroke();
+
+    // 绿色苹果叶
+    ctx.fillStyle = '#5B8F45';
+    ctx.strokeStyle = '#385C2A';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx + 12, cy - r - 18);
+    ctx.quadraticCurveTo(cx + 76, cy - r - 64, cx + 106, cy - r - 18);
+    ctx.quadraticCurveTo(cx + 66, cy - r + 14, cx + 12, cy - r - 18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // 叶脉
+    ctx.strokeStyle = '#80B566';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx + 18, cy - r - 18);
+    ctx.quadraticCurveTo(cx + 62, cy - r - 30, cx + 92, cy - r - 20);
+    ctx.stroke();
+
+    // 苹果左上方月牙高光
+    ctx.fillStyle = 'rgba(255, 232, 224, 0.34)';
+    ctx.beginPath();
+    ctx.ellipse(cx - 64, cy - 58, 26, 52, 0.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 过渡中立底色 #EDEBE7（2.2–2.8 秒淡入，3.6–4.6 秒被海天覆盖）
+    ctx.fillStyle = '#EDEBE7';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 阶段 1：2.2–2.8 秒场景一背景与苹果细节淡出
+    const scene1Alpha = 1 - inOut(span(t, 2.2, 2.8));
+    drawScene1Background(scene1Alpha);
+
+    // 阶段 3：3.6–4.6 秒场景二天空与海面淡入
+    const scene2Alpha = inOut(span(t, 3.6, 4.6));
+    drawScene2Background(scene2Alpha);
+
+    // 阶段 2：2.6–3.6 秒纯红圆沿平滑二次贝塞尔曲线从 (720, 620) 移至 (1180, 470)，直径 360 -> 220
+    const pMove = inOut(span(t, 2.6, 3.6));
+    const m = 1 - pMove;
+    const cx = m * m * 720 + 2 * m * pMove * 950 + pMove * pMove * 1180;
+    const cy = m * m * 620 + 2 * m * pMove * 440 + pMove * pMove * 470;
+    const radius = 180 + (110 - 180) * pMove;
+
+    // 始终在画面里的纯红圆（整段用同一个 #C8352B，绝不变色）
+    ctx.fillStyle = ANCHOR_RED;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 苹果细节随 scene1Alpha 在 2.2–2.8 秒消失
+    drawAppleDetails(cx, cy, radius, scene1Alpha);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

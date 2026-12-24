@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>竖排题签</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #E8DCC0;
+    font-family: "Songti SC", "Noto Serif SC", serif;
+  }
+  .stage {
+    position: relative; width: 1920px; height: 1080px;
+    background-color: #E8DCC0;
+    /* 极淡的旧纸纤维横纹（纯 CSS，无外部图） */
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(120, 96, 62, 0.03) 0px,
+      rgba(120, 96, 62, 0.03) 2px,
+      transparent 2px,
+      transparent 26px
+    );
+  }
+  .slip-wrap {
+    position: absolute;
+    left: 1440px; top: 160px;
+    width: 210px; height: 760px;
+    overflow: hidden;
+  }
+  .slip {
+    position: relative;
+    width: 210px; height: 760px;
+    background: #FAF6EA;
+    box-shadow: 0 10px 26px rgba(72, 54, 30, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slip-border {
+    position: absolute;
+    left: 14px; top: 14px; right: 14px; bottom: 14px;
+    border: 3px solid #2B2722;
+    pointer-events: none;
+  }
+  .v-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 124px;
+    font-weight: 700;
+    color: #231F1B;
+    letter-spacing: 24px;
+    line-height: 1;
+    padding-top: 24px;
+  }
+  .v-title span {
+    display: inline-block;
+  }
+  .sub-note {
+    position: absolute;
+    left: 300px; top: 600px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 44px;
+    font-weight: 400;
+    color: #4E4438;
+    letter-spacing: 10px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sub-note" id="subNote">第三回　渡口</div>
+  <div class="slip-wrap" id="slipWrap">
+    <div class="slip">
+      <div class="slip-border"></div>
+      <div class="v-title">
+        <span id="c1">江</span><span id="c2">边</span><span id="c3">旧</span><span id="c4">事</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.DURATION = 7;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+
+  const slipWrap = document.getElementById('slipWrap');
+  const chars = [
+    document.getElementById('c1'),
+    document.getElementById('c2'),
+    document.getElementById('c3'),
+    document.getElementById('c4')
+  ];
+  const subNote = document.getElementById('subNote');
+
+  window.render = (t) => {
+    // 0.3–1.2s：题签连同墨线边框用遮罩从上往下展开
+    const openP = out(span(t, 0.3, 1.2));
+    const cutBottom = ((1 - openP) * 100).toFixed(2);
+    slipWrap.style.clipPath = `inset(0 0 ${cutBottom}% 0)`;
+
+    // 1.0–2.2s：四个字从上到下逐字出现
+    for (let i = 0; i < 4; i++) {
+      const p = out(span(t, 1.0 + i * 0.28, 1.38 + i * 0.28));
+      chars[i].style.opacity = p.toFixed(3);
+      chars[i].style.transform = `translateY(${((1 - p) * -14).toFixed(2)}px)`;
+    }
+
+    // 左下竖排小字晚一点轻轻淡入
+    const subP = out(span(t, 1.9, 2.5));
+    subNote.style.opacity = subP.toFixed(3);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

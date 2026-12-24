@@ -1,0 +1,26 @@
+{
+  "id": "N106",
+  "items": [
+    {
+      "role": "video",
+      "subject": "机械卡位",
+      "alt": "7 秒演示浅灰 120px 网格底：圆从 x=80 按 0.4s 节拍匀速走四步到 560，带刻度线橙色方块同节拍匀速转四次 90 度，四块翻牌从中间横线逐字翻出“现在出发”，全部对齐网格锁死。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "7 秒。浅灰底加细网格线。圆沿网格走四步，每步 0.25 秒，中间停 0.15 秒，匀速、没有缓动。方块每次转 90 度，转四次。文字像翻牌一样逐字翻到位。所有动作都落在同一个 0.4 秒的节拍上",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G605/机械卡位/h",
+      "file": "video-7ec2e0b1.mp4",
+      "poster": "video-7ec2e0b1.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 7.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-7ec2e0b1.html.txt",
+      "sha": "8d295f03539aba85dc7af03a72d910496f8008a7e8882aefe9a436d2f6f65c92",
+      "at": "2026-12-25T01:42:52"
+    }
+  ]
+}
