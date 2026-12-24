@@ -170,7 +170,8 @@ def _batch(root: Path, ids: list[str], src: dict[str, dict[str, Any]]) -> dict[s
 
 
 def build(root: Path, ids: list[str] | None = None, *, everything: bool = False) -> list[str]:
-    src, old = blocks(root), lib.sketch_index(root)
+    done = lib.samples(root)  # 已经做成完整样片的不再出示意
+    src, old = {i: b for i, b in blocks(root).items() if i not in done}, lib.sketch_index(root)
     todo = [i for i in ids or src if everything or ids or (old.get(i) or {}).get("sha") != src[i]["sha"] or not (folder(root) / "media" / f"{i}.webm").is_file()]
     todo.sort(key=lambda i: (src[i]["three"], i))
     with ThreadPoolExecutor(PARALLEL) as pool:

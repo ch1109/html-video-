@@ -1,0 +1,142 @@
+{
+  "id": "S213",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:31:12",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "build": [
+        "背景近黑 {p:bg}，物体后方有极淡的亮斑，亮度不超过 5%",
+        "主体：三叶环面结（沿环绕 2 圈、绕管 3 圈），环半径与管半径之比约 1.16 比 0.4，中心约 (29%, 50%)，高约占画面高的 80%；0 秒时三叶结正面朝镜头，整体前倾约 20 度；材质近黑 #0d0d13，表面较光滑，反射固定在空间里的三条细长冷白柔光，亮度约为纯白的三到五成，物体转动时反射在表面滑动",
+        "虹彩：令 f = 1 − ｜法线·视线｜。f 低于 0.45 时无色；从 0.45 起约 0.1 的范围内渐入；0.45 为紫 #5729b8，约 0.62 为青 #1a8cb3，约 0.79 为金 #f2b85c，约 0.96 为玫瑰 #db4780，相邻两色平滑混合；颜色直接加在黑色表面上，f 从 0.95 到 1 时降到 0，轮廓线是黑的",
+        "标题：左缘 x 57.5%，标题和说明作为一组垂直居中，近白 #efeef3，特粗黑体，占宽约 34%：“{p:title}”",
+        "说明：标题下方约画面高 2.4% 处，灰色 #97979c 常规体，字高约 3.3%：“{p:sub}”"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.25,
+          "action": "转过第一个四分之一圈",
+          "state": "绳结从宽面转向窄面，彩色移到上下两端",
+          "purpose": "先让人发现颜色与角度有关",
+          "how": "先绕竖轴匀速自转，俯视为逆时针，{t:8} 一圈；再加整体倾斜：前倾角 = 20 度 + 11 度 × sin(转角)，侧倾角 = 6 度 × cos(转角)"
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "action": "转到背面",
+          "state": "约 {t:2.7} 时最窄，彩色集中在下端弯处；随后重新变宽"
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "action": "继续转到另一侧",
+          "state": "中段交叉处出现青色和金色"
+        },
+        {
+          "from": 0.75,
+          "to": 1.0,
+          "action": "回到起始角度",
+          "state": "末帧与首帧一致",
+          "purpose": "无缝循环"
+        }
+      ],
+      "dims": {
+        "layout": "物体占左侧约一半，文字占右侧，中间留暗；竖屏改为物体在上、文字在下",
+        "type": "一行特粗标题加一行小字，静止不动，颜色只用近白和灰",
+        "color": "九成画面近黑，彩色只占很小面积，用紫、青、金、玫瑰的过渡，不用纯三原色",
+        "material": "光滑近黑表面，颜色由视线夹角决定，另有细长柔光反射交代体积",
+        "motion": "匀速自转，加上与自转同周期的小幅倾斜；颜色的流动完全来自转动",
+        "camera": "相机固定，长焦感，透视很弱",
+        "rhythm": "全程匀速，没有停顿；若另配音乐，重音对准颜色最亮的时刻",
+        "transition": "入场可以让颜色强度从 0 渐升，先见黑色轮廓再见颜色；离场反过来",
+        "sound": "持续的低频底声，颜色最亮时一声很轻的泛音",
+        "narrative": "先藏后露：同一件东西，换个角度才看见另一面"
+      },
+      "en": {
+        "name": "Polarised Film",
+        "oneLine": "A nearly black object turns slowly; colour appears only where its surface reaches a grazing angle, while the text beside it stays calm",
+        "plain": "A black knot sits in the dark. Its front shows almost no colour; violet, teal, gold and rose film colours appear only along contours and bends. As it rotates at constant speed the colours flow with the angle: bright areas go dark and dark ones light up. The text on the right never moves and no coloured light touches it. One full turn loops seamlessly.",
+        "core": [
+          "Surfaces facing the camera are nearly black",
+          "Colour appears only at edges and bends and travels with rotation",
+          "No coloured light crosses the text",
+          "Constant rotation, seamless loop",
+          "The background is quieter than the object"
+        ],
+        "mistakes": [
+          "A rainbow texture glued to the object",
+          "Colour covering the whole object",
+          "Pure red, green and blue like gaming lights",
+          "Bouncing or uneven speed",
+          "Coloured light sweeping over text"
+        ],
+        "build": [
+          "Near-black background {p:bg} with an extremely faint lighter patch behind the object, below 5% brightness",
+          "Object: a trefoil torus knot (2, 3), ring to tube radius about 1.16 : 0.4, facing the camera at 0 s and pitched forward about 20°, centred at about (29%, 50%), about 80% of frame height; near-black #0d0d13, fairly smooth, reflecting three thin cool-white softboxes fixed in space",
+          "Film colour: let f = 1 − ｜normal·view｜. No colour below 0.45, fading in over about 0.1; violet #5729b8 at 0.45, teal #1a8cb3 at 0.62, gold #f2b85c at 0.79, rose #db4780 at 0.96, blended smoothly and added onto the black surface; fade to zero from 0.95 to 1",
+          "Title: left edge x 57.5%, vertically centred, off-white #efeef3, extra-bold sans, about 34% of the width: \"{p:title}\"",
+          "Subline: below the title, grey regular sans about 3.3% high: \"{p:sub}\""
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.25,
+            "action": "First quarter turn, from the wide side to the narrow side",
+            "how": "constant rotation about the vertical axis, counter-clockwise from above, one turn in {t:8}; pitch = 20° + 11° × sin(angle), roll = 6° × cos(angle)"
+          },
+          {
+            "from": 0.25,
+            "to": 0.5,
+            "action": "To the back",
+            "state": "narrowest at about {t:2.7}, colour gathered at the lower bend, then widening"
+          },
+          {
+            "from": 0.5,
+            "to": 0.75,
+            "action": "On to the other side, teal and gold at the crossings"
+          },
+          {
+            "from": 0.75,
+            "to": 1.0,
+            "action": "Back to the starting angle; last frame equals first"
+          }
+        ],
+        "dims": {
+          "layout": "Object on the left half, text on the right with darkness between; in portrait the object is above the text",
+          "type": "One extra-bold title and one small line, static, off-white and grey only",
+          "color": "Ninety percent near-black; a very small area of violet, teal, gold and rose, never pure primaries",
+          "material": "Smooth near-black surface whose colour depends on view angle, plus thin softbox reflections for volume",
+          "motion": "Constant rotation with a small synchronous sway; all colour movement comes from rotation",
+          "camera": "Locked camera, long-lens feel, weak perspective",
+          "rhythm": "Even speed throughout, no pauses"
+        },
+        "variants": [
+          {
+            "name": "White pearl",
+            "keep": "Angle-dependent colour, constant rotation",
+            "change": "Pale grey background, white object, half-strength colour",
+            "fit": "Beauty and weddings"
+          },
+          {
+            "name": "Logo reveal",
+            "keep": "Hide first, then show",
+            "change": "The object faces front exactly as the logo silhouette",
+            "fit": "Brand end cards"
+          }
+        ],
+        "checks": [
+          "Camera-facing surfaces show no colour",
+          "Colour travels across the surface during rotation",
+          "Text is static with no coloured light nearby",
+          "First and last frames match",
+          "No pure red, green or blue patches"
+        ]
+      }
+    }
+  }
+}

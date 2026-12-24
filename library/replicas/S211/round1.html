@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液态印相</title>
+<style>
+html,body{margin:0;height:100%;background:#101418;overflow:hidden}
+body{display:grid;place-items:center}
+#stage{display:block;width:1920px;height:1080px}
+body.fit #stage{width:min(100vw,177.7778vh);height:auto;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080" role="img" aria-label="一道水膜从左到右流过湖景，清晨与傍晚交替"></canvas>
+<script>
+(() => {
+'use strict';
+const W = 1920, H = 1080, DURATION = 8, FPS = 30;
+/* 可调设置 */
+const DISTORT = 1;        // 扭曲强度
+const FILM_WIDTH = 0.12;  // 水膜核心宽度（占画面宽）
+const PASS_LEN = 2.4, PASS_A = 1.3, PASS_B = 5.3;
+const EXPORT = new URLSearchParams(location.search).get('export') === '1';
+if (!EXPORT) document.body.classList.add('fit');
+
+/* ---------- 底图：同一套几何，两套配色 ---------- */
+const rngFrom = seed => () => {
+  seed = seed + 0x6D2B79F5 | 0;
+  let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+const MORNING = {
+  sky: [[0,'#4f93b8'],[.32,'#67a0b4'],[.68,'#8bbccb'],[1,'#c4e0e3']],
+  glow: [.69,.26,.40,'255,255,255',.62], disc: true,
+  far: ['#6f9fb4','#a3c8d2'], near: ['#47798f','#7fafbf'],
+  lake: [[0,'#b6d7dd'],[.3,'#8bbccb'],[.72,'#67a0b4'],[1,'#4c8aa2']],
+  glint: '240,252,252', ripple: '64,122,146',
+  hill: ['#2f5d4a','#12322b'], hillBack: ['#3f7060','#24503f'],
+  tree: '#143a31', treeLight: '#2d6350', mist: '214,236,238'
+};
+const EVENING = {
+  sky: [[0,'#5b3a63'],[.34,'#7b4c61'],[.7,'#b97568'],[1,'#e98a62']],
+  glow: [.69,.55,.46,'255,196,128',.85], disc: false,
+  far: ['#7c4867','#b06a68'], near: ['#4f2f56','#7b4560'],
+  lake: [[0,'#dc8564'],[.28,'#b97568'],[.68,'#7b4c61'],[1,'#573759']],
+  glint: '255,198,146', ripple: '84,48,86',
+  hill: ['#43294d','#211429'], hillBack: ['#5a3558','#38213f'],
+  tree: '#27172f', treeLight: '#4b2c4d', mist: '236,150,112'
+};
+const HORIZON = .62 * H;
+
+function ridge(rng, base, peaks, rough) {
+  // 山脊线：若干主峰取最大值，再叠加逐级细分的起伏
+  const n = 1025, d = new Float32Array(n);
+  let amp = rough;
+  for (let step = 256; step >= 2; step /= 2, amp *= .5) {
+    const v = Array.from({ length: 1024 / step + 2 }, () => rng() * 2 - 1);
+    for (let i = 0; i < n; i++) {
+      const k = Math.floor(i / step), f = i / step - k;
+      d[i] += amp * (v[k] * (1 - f) + v[k + 1] * f);
+    }
+  }
+  return Array.from(d, (e, i) => {
+    const x = i / 1024;
+    let h = 0;
+    for (const [px, ph, pw] of peaks) {
+      const q = Math.abs(x - px) / pw;
+      h = Math.max(h, ph * Math.max(0, 1 - Math.pow(q, 1.15)));
+    }
+    return [x * W, base - Math.max(8, (h + e * (.35 + h * 4)) * H)];
+  });
+}
+
+function paint(p) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), rng = rngFrom(20211);
+  const grad = (y0, y1, stops) => {
+    const l = g.createLinearGradient(0, y0, 0, y1);
+    stops.forEach(s => l.addColorStop(s[0], s[1])); return l;
+  };
+  g.fillStyle = grad(0, HORIZON, p.sky); g.fillRect(0, 0, W, HORIZON + 1);
+  // 光晕与太阳
+  const [gx, gy, gr, gc, ga] = p.glow;
+  const halo = g.createRadialGradient(gx*W, gy*H, 0, gx*W, gy*H, gr*W);
+  for (let i = 0; i <= 10; i++) halo.addColorStop(i/10, `rgba(${gc},${ga*Math.pow(1-i/10,2.6)})`);
+  g.fillStyle = halo; g.fillRect(0, 0, W, HORIZON);
+  if (p.disc) {
+    g.save(); g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = 50; g.fillStyle = '#fff';
+    g.beginPath(); g.arc(gx*W, gy*H, 58, 0, 7); g.fill(); g.restore();
+  }
+  // 远山两层
+  const far = ridge(rng, HORIZON, [[.12,.15,.26],[.36,.21,.24],[.58,.13,.2],[.80,.17,.24],[1.02,.2,.22]], .022);
+  const near = ridge(rng, HORIZON, [[-.02,.12,.24],[.24,.09,.2],[.50,.115,.17],[.93,.125,.25],[.72,.05,.2]], .016);
+  const mountain = (pts, cols, top) => {
+    g.beginPath(); g.moveTo(0, HORIZON); pts.forEach(q => g.lineTo(q[0], q[1])); g.lineTo(W, HORIZON); g.closePath();
+    g.fillStyle = grad(top, HORIZON, [[0, cols[0]], [1, cols[1]]]); g.fill();
+  };
+  mountain(far, p.far, .40*H); mountain(near, p.near, .49*H);
+  g.fillStyle = grad(.56*H, HORIZON, [[0,`rgba(${p.mist},0)`],[1,`rgba(${p.mist},.4)`]]);
+  g.fillRect(0, .56*H, W, HORIZON - .56*H);
+
+  // 湖面：底色、山影、横向反光
+  g.fillStyle = grad(HORIZON, H, p.lake); g.fillRect(0, HORIZON, W, H - HORIZON);
+  g.save(); g.beginPath(); g.rect(0, HORIZON, W, H); g.clip();
+  g.globalAlpha = .3; g.filter = 'blur(5px)';
+  g.beginPath(); g.moveTo(-40, HORIZON - 9); g.lineTo(-40, HORIZON + (HORIZON - near[0][1]) * .85);
+  near.forEach(q => g.lineTo(q[0], HORIZON + (HORIZON - q[1]) * .85)); g.lineTo(W + 40, HORIZON + (HORIZON - near[1024][1]) * .85); g.lineTo(W + 40, HORIZON - 9); g.closePath();
+  g.fillStyle = p.near[0]; g.fill(); g.restore();
+  const sun = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  sun.addColorStop(0, `rgba(${p.glint},.5)`); sun.addColorStop(1, `rgba(${p.glint},0)`);
+  g.save(); g.beginPath(); g.rect(0, HORIZON, W, H); g.clip();
+  g.translate(.69*W, HORIZON); g.scale(300, 340); g.fillStyle = sun; g.fillRect(-1, 0, 2, 1); g.restore();
+  g.lineCap = 'round';
+  for (let i = 0; i < 1500; i++) {
+    const v = Math.pow(rng(), 1.55), y = HORIZON + 3 + v * (H - HORIZON);
+    const inSun = rng() < .42, spread = (.035 + v * .07) * W;
+    const x = inSun ? .69*W + (rng() + rng() + rng() - 1.5) * 1.5 * spread : rng() * W;
+    const len = (8 + 58 * rng()) * (.35 + v * 1.25), light = inSun || rng() < .55;
+    const a = (inSun ? .62 : .3) * (.35 + .65 * rng());
+    g.strokeStyle = `rgba(${light ? p.glint : p.ripple},${a})`;
+    g.lineWidth = .8 + v * 2.8 * (.5 + rng() * .6);
+    g.beginPath(); g.moveTo(x - len/2, y); g.quadraticCurveTo(x, y + (rng() - .5) * 3, x + len/2, y); g.stroke();
+  }
+
+  // 左下山坡
+  const slope = (x0, y0, x1, pow) => x => y0*H + (1.02 - y0) * H * Math.pow(Math.max(0, (x/W - x0) / (x1 - x0)), pow);
+  const back = slope(-.05, .715, .50, 1.7), front = slope(-.05, .79, .41, 1.6);
+  const hill = (f, cols, y0, bumps) => {
+    g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W * .52; x += 4) g.lineTo(x, f(x) + bumps * (Math.sin(x*.021) + .5*Math.sin(x*.057+1)) - rng() * 5);
+    g.lineTo(W*.52, H); g.closePath(); g.fillStyle = grad(y0*H, H, [[0, cols[0]], [1, cols[1]]]); g.fill();
+  };
+  hill(back, p.hillBack, .7, 3);
+  // 四棵松树，朝太阳的一侧稍亮
+  const pine = (x, base, h) => {
+    const w = h * .2;
+    g.fillStyle = p.tree; g.fillRect(x - h*.012, base - h*.3, h*.024, h*.34);
+    const tiers = 12;
+    for (let k = tiers - 1; k >= 0; k--) {
+      const t = k / (tiers - 1), y = base - h * .1 - h * .78 * (1 - t), half = w * (.1 + .9 * Math.pow(t, .85)) * (.88 + rng() * .22);
+      const up = h * (.075 + .055 * t), pts = [], m = 7;
+      for (let j = 0; j <= m * 2; j++) {
+        const u = j / m - 1, tip = j % 2 === 0;
+        pts.push([x + half * u, y + (tip ? h*.022 : -h*.006) * (.7 + rng()*.6) - Math.abs(u) * h * .012]);
+      }
+      const shape = (from) => {
+        g.beginPath(); g.moveTo(x, y - up);
+        for (let j = from; j < pts.length; j++) g.lineTo(pts[j][0], pts[j][1]);
+        g.closePath();
+      };
+      g.fillStyle = p.tree; shape(0); g.fill();
+      g.globalAlpha = .55; g.fillStyle = p.treeLight; shape(m + 2); g.fill();
+      g.globalAlpha = 1;
+    }
+    g.fillStyle = p.tree; g.beginPath(); g.moveTo(x, base - h); g.lineTo(x + w*.09, base - h*.86); g.lineTo(x - w*.09, base - h*.86); g.fill();
+  };
+  pine(.262*W, back(.262*W) + 14, .27*H);
+  pine(.052*W, back(.052*W) + 30, .40*H);
+  hill(front, p.hill, .78, 4);
+  pine(.188*W, front(.188*W) + 12, .36*H);
+  pine(.118*W, front(.118*W) + 26, .50*H);
+  return c;
+}
+
+function paintText(str) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  // 先量出实际字形，再缩放到字高 11%、右缘距边 5%
+  const font = s => `900 ${s}px "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif`;
+  g.font = font(200);
+  let m = g.measureText(str);
+  const size = 200 * (.11 * H) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+  g.font = font(size); m = g.measureText(str);
+  const x = .95 * W - m.actualBoundingBoxRight, y = .92 * H - m.actualBoundingBoxDescent;
+  g.fillStyle = '#fff';
+  const draw = () => g.fillText(str, x, y);;
+  g.shadowColor = 'rgba(16,20,40,.5)'; g.shadowBlur = 34; g.shadowOffsetY = 6; draw();
+  g.shadowColor = 'transparent'; draw();
+  return c;
+}
+
+/* ---------- 水膜着色器 ---------- */
+const VS = `#version 300 es
+in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+const FS = `#version 300 es
+precision highp float; precision highp int;
+uniform sampler2D uFrom, uTo, uTextA, uTextB;
+uniform float uOn, uU, uCenter, uStrength, uWidth, uAlphaA, uAlphaB;
+out vec4 o;
+const vec2 RES = vec2(1920.,1080.);
+const float ASPECT = 16./9.;
+float hash(ivec2 q){
+  uint n = uint(q.x+4096)*1597334677u ^ uint(q.y+4096)*3812015801u;
+  n = (n ^ (n>>15u))*2246822519u; n ^= n>>13u; n *= 3266489917u; n ^= n>>16u;
+  return float(n>>8u)/16777215.;
+}
+float noise(vec2 p){
+  vec2 i=floor(p), f=p-i; ivec2 k=ivec2(i); f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(k),hash(k+ivec2(1,0)),f.x),mix(hash(k+ivec2(0,1)),hash(k+ivec2(1,1)),f.x),f.y)*2.-1.;
+}
+// 前缘位置：总起伏约画面宽 17%，相位随进度缓移，局部有快有慢
+float front(float y){
+  return uCenter + .5*uWidth
+    + .050*sin(5.5*y + .7 + 1.5*uU)
+    + .024*sin(11.7*y + 2.4 - 2.1*uU)
+    + .012*sin(23.*y + .6 + 2.7*uU);
+}
+// q: x 以画面宽为 1，y 以画面高为 1。返回离前缘的距离（画面宽），正值在膜内
+float depth(vec2 q){
+  float e=.004, s=(front(q.y+e)-front(q.y-e))/(2.*e)*ASPECT;
+  return (front(q.y)-q.x)/mix(1., sqrt(1.+s*s), .6);
+}
+float thickness(vec2 q){
+  float d = depth(q);
+  float w = uWidth*(1.+.18*noise(vec2(q.y*3.1+7., uU*1.3)));
+  float tail = w*3.;                       // 核心 1 倍 + 尾部 2 倍
+  if(d<=0. || d>=tail) return 0.;
+  float r = clamp(d/(w*.62),0.,1.);
+  float lip = sqrt(1.-(1.-r)*(1.-r));      // 圆拱形前缘
+  float bead = .42*exp(-pow((d-w*.52)/(w*.34),2.));
+  float fall = 1.-smoothstep(w*.75, tail, d);
+  fall = pow(fall,1.35);
+  vec2 f = vec2((q.x-uCenter*.62)*ASPECT, q.y);
+  float n = .70*noise(f*vec2(5.2,4.4)+vec2(0.,uU*.8)) + .34*noise(f*vec2(11.,8.5)+vec2(3.,-uU));
+  return (lip+bead)*fall*(1.+.85*n*smoothstep(w*.1,w*.8,d));
+}
+vec3 pic(sampler2D s, vec2 uv){ return textureLod(s, uv, 0.).rgb; }
+void main(){
+  vec2 uv = gl_FragCoord.xy/RES;
+  vec3 col;
+  if(uOn<.5) col = pic(uFrom, uv);
+  else {
+    vec2 q = vec2(uv.x, 1.-uv.y);
+    float d = depth(q);
+    if(d<=0.) col = pic(uFrom, uv);
+    else {
+      vec2 e = vec2(2.5/1080.,0.);
+      float h = thickness(q);
+      // 梯度统一用画面高作单位；只采样膜内一侧，避免越过前缘
+      float hx = (h-thickness(q-vec2(e.x/ASPECT,0.)))/e.x;
+      float hy = (thickness(q+e.yx)-thickness(q-e.yx))/(2.*e.x);
+      vec2 g = vec2(hx,hy);
+      vec2 k = g*.022;
+      float edge = smoothstep(0.,.0016,d);
+      vec2 disp = .055*uStrength*k/sqrt(.10+dot(k,k))*edge;
+      disp *= min(1., h*5.);
+      vec2 off = vec2(disp.x/ASPECT, -disp.y);
+      float m = smoothstep(uWidth*.55, uWidth*2.25, d + uWidth*.16*noise(q*vec2(9.,6.)+uU));
+      vec2 a=uv+off*.94, b=uv+off, c=uv+off*1.06;
+      vec3 A = vec3(pic(uFrom,a).r, pic(uFrom,b).g, pic(uFrom,c).b);
+      vec3 B = vec3(pic(uTo,a).r, pic(uTo,b).g, pic(uTo,c).b);
+      col = mix(A,B,m);
+      // 法线：陡处略暗，朝光坡面出窄高光
+      vec3 N = normalize(vec3(-g*.085, 1.));
+      float steep = 1.-N.z;
+      col *= 1.-.30*smoothstep(.03,.75,steep)*edge;
+      vec3 L = normalize(vec3(.62,-.50,.62)), Hv = normalize(L+vec3(0.,0.,1.));
+      float s = max(dot(N,Hv),0.);
+      float spec = .75*pow(s,150.) + .13*pow(s,22.);
+      float rimVar = .12+.88*smoothstep(-.35,.6,noise(vec2(q.y*6.5+2., uU*2.)));
+      float rim = smoothstep(.0008,.0022,d)*(1.-smoothstep(.0024,.0062,d))*rimVar;
+      col += (vec3(1.)-col)*clamp(spec*min(1.,h*2.)+.72*rim,0.,.92);
+    }
+  }
+  vec4 ta = textureLod(uTextA,uv,0.), tb = textureLod(uTextB,uv,0.);
+  col = col*(1.-ta.a*uAlphaA)+ta.rgb*uAlphaA;
+  col = col*(1.-tb.a*uAlphaB)+tb.rgb*uAlphaB;
+  o = vec4(col,1.);
+}`;
+
+const canvas = document.getElementById('stage');
+const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+if (!gl) throw new Error('此动画需要支持 WebGL2 的浏览器');
+const compile = (type, src) => {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+};
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p');
+gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = {};
+for (const n of ['uFrom','uTo','uTextA','uTextB','uOn','uU','uCenter','uStrength','uWidth','uAlphaA','uAlphaB'])
+  U[n] = gl.getUniformLocation(prog, n);
+
+function upload(unit, source) {
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.MIRRORED_REPEAT);
+  for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+}
+
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t*t*(3 - 2*t); };
+
+function seekTo(sec) {
+  const t = ((Number(sec) || 0) % DURATION + DURATION) % DURATION;
+  // 贴图单元：0 清晨，1 傍晚，2 清晨文字，3 傍晚文字
+  const second = t >= PASS_A + PASS_LEN && t < PASS_B + PASS_LEN;
+  const u = (t - (second ? PASS_B : PASS_A)) / PASS_LEN;
+  const on = u > 0 && u < 1;
+  const from = second ? 1 : 0;
+  const local = u * PASS_LEN;
+  const travel = .97; // 膜中心从画面左外 47% 走到右外 47%
+  gl.uniform1i(U.uFrom, from); gl.uniform1i(U.uTo, 1 - from);
+  gl.uniform1i(U.uTextA, 2 + from); gl.uniform1i(U.uTextB, 3 - from);
+  gl.uniform1f(U.uOn, on ? 1 : 0);
+  gl.uniform1f(U.uU, u);
+  gl.uniform1f(U.uCenter, .5 - travel * Math.cos(Math.PI * Math.min(1, Math.max(0, u))));
+  gl.uniform1f(U.uStrength, DISTORT);
+  gl.uniform1f(U.uWidth, FILM_WIDTH);
+  gl.uniform1f(U.uAlphaA, 1 - smooth(.6, 1.1, local));
+  gl.uniform1f(U.uAlphaB, smooth(1.6, 2.2, local));
+  gl.viewport(0, 0, W, H);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+document.fonts.ready.then(() => {
+  [paint(MORNING), paint(EVENING), paintText('清晨'), paintText('傍晚')].forEach((c, i) => upload(i, c));
+  seekTo(0);
+  window.seekTo = seekTo;
+  window.__ready = true;
+  if (EXPORT) return;
+  let start = null;
+  const tick = now => {
+    if (start === null) start = now;
+    seekTo(Math.floor((now - start) / 1000 * FPS) / FPS);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+})();
+</script>
+</body>
+</html>

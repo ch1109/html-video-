@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纵深展廊</title>
+<style>
+html,body{margin:0;height:100%;background:#f3e9da;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,177.778vh);height:auto;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="纵深展廊：镜头依次穿过起源、手艺、数据、未来四面展墙"></canvas>
+<script>
+(function(){
+'use strict';
+// ───────── 可调设置 ─────────
+var CONFIG={
+  duration:10,      // 秒
+  count:4,          // 展墙数量（4 或 5）
+  hold:0.5,         // 停留占比
+  gap:2.3,          // 相邻两墙间距（停机距离）
+  creep:0.07,       // 停留时靠近的距离
+  dip:0.045,        // 穿门时视线下移（画面高占比）
+  lean:0.008,       // 停留时先向展品偏移、再回中线（画面宽占比）
+  images:[]         // 每章一张图（data URI）；留空则用代码绘制的示例画
+};
+var CHAPTERS=[
+  {title:'起源',desc:'从一张草图开始',      wall:'#c9d6df',ink:'#24475e'},
+  {title:'手艺',desc:'把同一件事做很多遍',  wall:'#ecd0c1',ink:'#7a3322'},
+  {title:'数据',desc:'变化被一格格记下',    wall:'#cfdcc8',ink:'#2f5235'},
+  {title:'未来',desc:'下一扇门还开着',      wall:'#d9cfe2',ink:'#4b3568'},
+  {title:'回声',desc:'有人接着往下走',      wall:'#ead9b0',ink:'#66501a'}
+].slice(0,CONFIG.count);
+
+var W=1920,H=1080,CX=W/2,CY=H/2,N=CHAPTERS.length;
+var canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+var FONT='"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+var BG=hex('#f3e9da'),FLOOR=hex('#a9825c'),CEIL=hex('#fbf6ea'),DARK=hex('#3a2c22'),REVEAL=hex('#5b4636'),WHITE=[255,255,255];
+
+// 停机距离 = 1 时的尺寸，单位像素，原点在画面中心
+var HW=0.45*W, HH=0.44*H;                       // 廊道半宽、半高
+var DH=0.235*W/2, DT=-0.235*H, DB=0.44*H;       // 门洞半宽、上沿、下沿
+var CASE=0.014*W, THICK=0.13;                   // 门套宽、门厚（停机距离）
+var NEAR=0.3, DEPTH=14;                         // 近裁剪、向后绘制的墙数
+var PIC={x:(0.212-0.5)*W,y:(0.455-0.5)*H,w:0.24*W,h:0.47*H,mat:17,frame:7};
+
+function hex(s){return [1,3,5].map(function(i){return parseInt(s.substr(i,2),16);});}
+function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+function css(c,a){var s=c.map(Math.round).join(',');return a===undefined?'rgb('+s+')':'rgba('+s+','+a+')';}
+function clamp(x,a,b){return x<a?a:x>b?b:x;}
+function mod(a,n){return ((a%n)+n)%n;}
+function hash(a,b){var x=(a*374761393+b*668265263)|0;x=Math.imul(x^(x>>>13),1274126177);return ((x^(x>>>16))>>>0)/4294967296;}
+function easeCubic(p){return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+function smooth(p){return p*p*(3-2*p);}
+function fog(d){return d<=1?0:0.8*(1-Math.exp(-0.17*(d-1)));}   // 最多 80%
+
+// ───────── 相机 ─────────
+function camera(t){
+  var seg=CONFIG.duration/N, k=Math.min(N-1,Math.floor(t/seg+1e-9)), u=clamp(t/seg-k,0,1), h=CONFIG.hold;
+  var cam={z:k*CONFIG.gap,x:0,y:0},s;
+  if(u<h){
+    u/=h; cam.z+=CONFIG.creep*smooth(u);
+    s=Math.sin(Math.PI*u); cam.x=-CONFIG.lean*W*s*s;
+  }else{
+    u=(u-h)/(1-h); cam.z+=CONFIG.creep+(CONFIG.gap-CONFIG.creep)*easeCubic(u);
+    s=Math.sin(Math.PI*u); cam.y=CONFIG.dip*H*s*s;
+  }
+  return cam;
+}
+var cam;
+function X(x,d){return CX+(x-cam.x)/d;}
+function Y(y,d){return CY+(y-cam.y)/d;}
+function quad(p){ctx.beginPath();for(var i=0;i<p.length;i+=3){var a=X(p[i],p[i+2]),b=Y(p[i+1],p[i+2]);i?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.closePath();}
+
+// 沿纵深方向按透视关系取色的渐变：每个色标对应一个真实距离
+function depthGrad(axis,edge,dn,df,base,wn,wf){
+  var g=axis==='x'?ctx.createLinearGradient(X(edge,dn),0,X(edge,df),0):ctx.createLinearGradient(0,Y(edge,dn),0,Y(edge,df));
+  for(var i=0;i<=10;i++){
+    var o=i/10,d=1/(1/dn+(1/df-1/dn)*o);
+    var ao=0.13*Math.exp(-(wf-d)*5)+0.10*Math.exp(-(d-wn)*5);
+    g.addColorStop(o,css(mix(mix(base,DARK,ao),BG,fog(d))));
+  }
+  return g;
+}
+
+// ───────── 一间屋子的顶、地、侧墙 ─────────
+function drawRoom(j,wn,wf){
+  var dn=Math.max(NEAR,wn),df=wf,ch=mod(j,N),wall=hex(CHAPTERS[ch].wall),i,s;
+  if(df<=dn)return;
+  // 顶面与灯带
+  quad([-HW,-HH,dn,HW,-HH,dn,HW,-HH,df,-HW,-HH,df]);ctx.fillStyle=depthGrad('y',-HH,dn,df,CEIL,wn,wf);ctx.fill();
+  var a=Math.max(dn,wn+0.22),b=df-0.22;
+  if(b>a){
+    [[150,0.35],[112,0.5],[78,1]].forEach(function(l){
+      quad([-l[0],-HH,a,l[0],-HH,a,l[0],-HH,b,-l[0],-HH,b]);ctx.fillStyle=css(WHITE,l[1]*(1-fog(b)*0.6));ctx.fill();
+    });
+  }
+  // 地板
+  var far=df>9;
+  quad([-HW,HH,dn,HW,HH,dn,HW,HH,df,-HW,HH,df]);ctx.fillStyle=depthGrad('y',HH,dn,df,FLOOR,wn,wf);ctx.fill();
+  if(!far){
+    var P=12,pw=2*HW/P;
+    for(i=0;i<P;i++){
+      var x0=-HW+i*pw,x1=x0+pw,cut=0.25+hash(ch*31+i,7)*0.5,L=wf-wn;
+      var z=[wn,wn+L*(cut-0.22),wn+L*(cut+0.24),wf];
+      for(s=0;s<3;s++){
+        var p=Math.max(dn,z[s]),q=z[s+1];if(q<=p)continue;
+        var v=hash(ch*97+i*5+s,19)-0.5,f=1-fog((p+q)/2);
+        quad([x0,HH,p,x1,HH,p,x1,HH,q,x0,HH,q]);
+        ctx.fillStyle=v>0?css([255,226,180],v*0.24*f):css(DARK,-v*0.24*f);ctx.fill();
+        if(s<2){quad([x0,HH,q-0.006,x1,HH,q-0.006,x1,HH,q+0.006,x0,HH,q+0.006]);ctx.fillStyle=css(DARK,0.42*f);ctx.fill();}
+      }
+      if(i){quad([x0-1.6,HH,dn,x0+1.6,HH,dn,x0+1.6,HH,df,x0-1.6,HH,df]);ctx.fillStyle=css(DARK,0.4*(1-fog((dn+df)/2)));ctx.fill();}
+    }
+  }
+  // 灯带在地板上的柔和反光
+  for(i=1;i<=4;i++){quad([-i*62,HH,dn,i*62,HH,dn,i*62,HH,df,-i*62,HH,df]);ctx.fillStyle='rgba(255,240,214,0.045)';ctx.fill();}
+  // 两侧墙
+  [-1,1].forEach(function(k){
+    var x=k*HW;
+    quad([x,-HH,dn,x,HH,dn,x,HH,df,x,-HH,df]);ctx.fillStyle=depthGrad('x',x,dn,df,mix(wall,DARK,k<0?0.07:0.035),wn,wf);ctx.fill();
+    for(var m=1;m<4;m++){   // 墙板接缝，给近快远慢提供参照
+      var zz=wn+(wf-wn)*m/4;if(zz<=dn)continue;
+      quad([x,-HH,zz-0.005,x,HH,zz-0.005,x,HH,zz+0.005,x,-HH,zz+0.005]);ctx.fillStyle=css(DARK,0.16*(1-fog(zz)));ctx.fill();
+    }
+    quad([x,HH-30,dn,x,HH,dn,x,HH,df,x,HH-30,df]);ctx.fillStyle=depthGrad('x',x,dn,df,REVEAL,wn,wf);ctx.fill();
+  });
+}
+
+// ───────── 门的厚度 ─────────
+function drawReveal(d){
+  var a=Math.max(d,0.1),b=d+THICK;if(b<=a)return;
+  var c=function(m){return css(mix(m,BG,fog(b)));};
+  quad([-DH,DB,a,DH,DB,a,DH,DB,b,-DH,DB,b]);ctx.fillStyle=c(mix(FLOOR,DARK,0.35));ctx.fill();
+  quad([-DH,DT,a,-DH,DB,a,-DH,DB,b,-DH,DT,b]);ctx.fillStyle=c(REVEAL);ctx.fill();
+  quad([DH,DT,a,DH,DB,a,DH,DB,b,DH,DT,b]);ctx.fillStyle=c(mix(REVEAL,WHITE,0.05));ctx.fill();
+  quad([-DH,DT,a,DH,DT,a,DH,DT,b,-DH,DT,b]);ctx.fillStyle=c(mix(REVEAL,DARK,0.4));ctx.fill();
+}
+
+// ───────── 展墙（在停机尺寸的坐标里画，再整体按 1/距离 缩放） ─────────
+function wallPath(){
+  ctx.beginPath();ctx.rect(-HW,-HH,2*HW,2*HH);
+  ctx.moveTo(-DH,DT);ctx.lineTo(-DH,DB);ctx.lineTo(DH,DB);ctx.lineTo(DH,DT);ctx.closePath();
+}
+function drawWall(j,d){
+  if(d<0.2)return;                 // 此时门洞已大于画面，墙与门套都在画外
+  var c=CHAPTERS[mod(j,N)],wall=hex(c.wall),g,i;
+  ctx.save();
+  ctx.translate(CX,CY);ctx.scale(1/d,1/d);ctx.translate(-cam.x,-cam.y);
+  ctx.save();wallPath();ctx.clip('evenodd');
+  ctx.fillStyle=c.wall;ctx.fillRect(-HW,-HH,2*HW,2*HH);
+  g=ctx.createLinearGradient(0,-HH,0,HH);
+  g.addColorStop(0,'rgba(255,250,238,0.22)');g.addColorStop(0.45,'rgba(255,250,238,0)');g.addColorStop(1,css(DARK,0.09));
+  ctx.fillStyle=g;ctx.fillRect(-HW,-HH,2*HW,2*HH);
+  // 画框上方的暖白灯光
+  var lx=PIC.x,ly=PIC.y-PIC.h/2-40;
+  ctx.save();ctx.translate(lx,ly);ctx.scale(1,1.15);
+  g=ctx.createRadialGradient(0,0,0,0,0,330);
+  g.addColorStop(0,'rgba(255,244,214,0.95)');g.addColorStop(0.35,'rgba(255,244,214,0.45)');g.addColorStop(1,'rgba(255,244,214,0)');
+  ctx.fillStyle=g;ctx.fillRect(-330,-330,660,660);ctx.restore();
+  // 踢脚线
+  ctx.fillStyle=css(REVEAL);ctx.fillRect(-HW,HH-30,2*HW,30);
+  drawPicture(mod(j,N));
+  drawText(c);
+  // 门套
+  ctx.fillStyle=css(DARK);
+  ctx.fillRect(-DH-CASE,DT-CASE,2*(DH+CASE),CASE);
+  ctx.fillRect(-DH-CASE,DT-1,CASE,DB-DT+1);ctx.fillRect(DH,DT-1,CASE,DB-DT+1);
+  ctx.fillStyle='rgba(255,226,190,0.16)';
+  ctx.fillRect(-DH-CASE,DT-CASE,2*(DH+CASE),3);ctx.fillRect(-DH-CASE,DT-CASE,3,DB-DT+CASE);ctx.fillRect(DH+CASE-3,DT-CASE,3,DB-DT+CASE);
+  // 远处雾化
+  var f=fog(d);if(f>0){ctx.fillStyle=css(BG,f);ctx.fillRect(-HW,-HH,2*HW,2*HH);}
+  ctx.restore();ctx.restore();
+}
+
+function drawText(c){
+  var x=0.165*W;
+  ctx.fillStyle=ctx.strokeStyle=c.ink;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  var s=0.155*H;
+  ctx.font='900 '+s+'px '+FONT;ctx.lineJoin='round';ctx.lineWidth=5;
+  ctx.fillText(c.title,x-s*0.03,-0.02*H);ctx.strokeText(c.title,x-s*0.03,-0.02*H);
+  ctx.fillRect(x,0.038*H,88,7);
+  ctx.font='400 '+0.031*H+'px '+FONT;ctx.fillText(c.desc,x,0.103*H);
+}
+
+function drawPicture(n){
+  var w=PIC.w,h=PIC.h,m=PIC.mat,f=PIC.frame,o=m+f,i;
+  ctx.save();ctx.translate(PIC.x-w/2,PIC.y-h/2);
+  for(i=0;i<16;i++){ctx.fillStyle='rgba(58,44,34,0.022)';round(-o-i*2+8,-o+24-i,w+2*o+i*4-16,h+2*o+i*3,6+i*2);ctx.fill();}
+  ctx.fillStyle=css(DARK);ctx.fillRect(-o,-o,w+2*o,h+2*o);
+  ctx.fillStyle='#fbf8f0';ctx.fillRect(-m,-m,w+2*m,h+2*m);
+  // 画框上方的小射灯
+  ctx.fillStyle=css(DARK);ctx.fillRect(w/2-3,-o-34,6,20);round(w/2-52,-o-40,104,11,5);ctx.fill();
+  ctx.fillStyle='#fff3cf';ctx.fillRect(w/2-46,-o-30,92,3);
+  ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
+  var im=IMAGES[n];
+  if(im){var k=Math.max(w/im.width,h/im.height);ctx.drawImage(im,(w-im.width*k)/2,(h-im.height*k)/2,im.width*k,im.height*k);}
+  else ART[n](w,h);
+  ctx.fillStyle='rgba(58,44,34,0.10)';ctx.fillRect(0,0,w,3);ctx.fillRect(0,0,3,h);
+  ctx.restore();
+}
+function round(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+
+function ridge(w,h,base,amp,ph,col){
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,h);
+  for(var i=0;i<=60;i++){var u=i/60;
+    ctx.lineTo(u*w,h*(base-amp*(0.6*Math.abs(Math.sin(u*4.1+ph))+0.28*Math.sin(u*9.3+ph*2)+0.08*Math.sin(u*23+ph))));}
+  ctx.lineTo(w,h);ctx.fill();
+}
+var ART=[
+  function(w,h){                                         // 蓝色远山与黄日
+    var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#a9cbe0');g.addColorStop(0.7,'#e6eee6');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#f2bf3f';ctx.beginPath();ctx.arc(w*0.67,h*0.27,w*0.125,0,7);ctx.fill();
+    ridge(w,h,0.66,0.24,0.5,'#8db3cc');ridge(w,h,0.77,0.24,2.1,'#5a8bab');ridge(w,h,0.90,0.24,3.6,'#33617f');ridge(w,h,1.03,0.2,5.2,'#1d4059');
+  },
+  function(w,h){                                         // 砖红同心圆
+    ctx.fillStyle='#f2dcc8';ctx.fillRect(0,0,w,h);
+    ['#b5492f','#eec3a6','#a63d27','#e39f7c','#8f301f','#f2dcc8','#b5492f'].forEach(function(c,i){ctx.fillStyle=c;ctx.beginPath();ctx.arc(w/2,h/2,w*(0.445-i*0.061),0,7);ctx.fill();});
+  },
+  function(w,h){                                         // 绿底上升柱形，最后一根为黄色
+    ctx.fillStyle='#4f7d58';ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='rgba(255,255,255,0.13)';for(var i=1;i<6;i++)ctx.fillRect(w*0.09,h*(0.88-i*0.135),w*0.82,2);
+    [0.17,0.27,0.35,0.47,0.58,0.72].forEach(function(v,i){ctx.fillStyle=i===5?'#f2bf3f':'#dbe8cf';ctx.fillRect(w*(0.1+i*0.137),h*(0.88-v),w*0.105,h*v);});
+    ctx.fillStyle='#dbe8cf';ctx.fillRect(w*0.09,h*0.88,w*0.82,4);
+  },
+  function(w,h){arches(w,h,['#e9def1','#c9b4dc','#a88bc4','#8765aa','#674690','#4a2f6e','#f0c65a']);},   // 紫色层叠拱门
+  function(w,h){arches(w,h,['#f5ead0','#e6cd8b','#d4b05a','#b98f38','#94702a','#66501a','#fbf3da']);}
+];
+function arches(w,h,cs){
+  ctx.fillStyle=cs[0];ctx.fillRect(0,0,w,h);
+  for(var i=1;i<cs.length;i++){var r=w*(0.5-i*0.066),top=h*(0.02+i*0.088);ctx.fillStyle=cs[i];
+    ctx.beginPath();ctx.moveTo(w/2-r,h);ctx.lineTo(w/2-r,top+r);ctx.arc(w/2,top+r,r,Math.PI,0);ctx.lineTo(w/2+r,h);ctx.fill();}
+}
+
+// ───────── 主绘制：先远后近 ─────────
+function seekTo(sec){
+  var t=mod(+sec||0,CONFIG.duration);
+  cam=camera(t);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  ctx.fillStyle=css(BG);ctx.fillRect(0,0,W,H);
+  var first=Math.floor((cam.z-1-THICK)/CONFIG.gap)+1;           // 第一面尚未完全越过的墙
+  for(var j=first+DEPTH;j>=first;j--){
+    var d=1+j*CONFIG.gap-cam.z;
+    drawReveal(d);drawWall(j,d);
+    // 这面墙前方的屋子在墙之后画：两者只在交线处相接
+    drawRoom(j,d-CONFIG.gap+THICK,Math.max(d,0));
+  }
+}
+window.seekTo=seekTo;
+
+var IMAGES=[];
+function loadImages(){
+  return Promise.all(CONFIG.images.map(function(src,i){
+    if(!src)return null;
+    var im=new Image();im.src=src;return im.decode().then(function(){IMAGES[i]=im;},function(){});
+  }));
+}
+window.__ready=false;
+Promise.all([document.fonts.load('900 160px '+FONT,'起源'),document.fonts.ready,loadImages()]).catch(function(){}).then(function(){
+  seekTo(0);
+  window.__ready=true;
+  if(new URLSearchParams(location.search).get('export')==='1')return;
+  var start=null;
+  requestAnimationFrame(function tick(ts){            // 时间戳只决定播放到第几秒
+    if(start===null)start=ts;
+    seekTo((ts-start)/1000);requestAnimationFrame(tick);
+  });
+});
+})();
+</script>
+</body>
+</html>

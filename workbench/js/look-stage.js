@@ -30,9 +30,15 @@ export function lookStage(host, opts) {
       o.onReady?.(e.data);
       const over = e.data.facts?.overflow || [];
       if (over.length) { note.textContent = `文字偏长，「${over[0]}」放不下，请缩短`; note.hidden = false; }
-    } else if (e.data.avs === "error") fail(`样片没能运行：${e.data.message}`);
+    } else if (e.data.avs === "images?") post({ avs: "images", images: split().images });
+    else if (e.data.avs === "error") fail(`样片没能运行：${e.data.message}`);
   }
   window.addEventListener("message", onMessage);
+  /** 图片太大，不能写进网址；页面装好后再递进去 */
+  function split() {
+    const all = Object.entries(o.params || {}), big = ([, x]) => String(x).startsWith("data:image/");
+    return { images: Object.fromEntries(all.filter(big)), rest: Object.fromEntries(all.filter((x) => !big(x))) };
+  }
   function load() {
     const [w, h] = SIZES[o.aspect];
     ready = false;
@@ -41,7 +47,8 @@ export function lookStage(host, opts) {
     iframe.title = `${o.title || o.id} 动态样片`;
     Object.assign(iframe.style, { width: `${w}px`, height: `${h}px` });
     note.textContent = "正在载入样片…"; note.hidden = false;
-    const q = new URLSearchParams({ aspect: o.aspect, params: JSON.stringify(o.params || {}) });
+    const q = new URLSearchParams({ aspect: o.aspect, params: JSON.stringify(split().rest) });
+    if (Object.keys(split().images).length) q.set("images", 1);
     if (o.test) q.set("test", o.test);
     if (o.duration) q.set("duration", o.duration);
     clearTimeout(timer);
@@ -66,16 +73,19 @@ export function lookStage(host, opts) {
   };
 }
 
-/** 播放条。targets() 返回要带动的舞台；audio 可选，静音开始。 */
-export function transport(host, { duration, targets, fullscreen, audioUrl, autoplay = true, fps = 30 }) {
-  let total = duration, t = 0, playing = false, loop = true, last = 0, raf = 0;
+/** 播放条。targets() 返回要带动的舞台；audio 可选，静音开始。
+ *  marks 为可跳转的时刻（秒），extra 为真时多出重播、倍速和关键帧跳转；onTime 每次画面更新时回报秒数。 */
+export function transport(host, { duration, targets, fullscreen, audioUrl, autoplay = true, fps = 30, extra = false, marks = () => [], onTime }) {
+  let total = duration, t = 0, playing = false, loop = true, last = 0, raf = 0, rate = 1;
   const audio = audioUrl ? new Audio(audioUrl) : null;
   let sound = false;
   host.innerHTML = `<div class="lk-bar" role="group" aria-label="播放控制">
     <button type="button" class="lk-play" data-a="play" aria-label="播放"></button>
-    <button type="button" data-a="prev" aria-label="后退一帧">‹</button><button type="button" data-a="next" aria-label="前进一帧">›</button>
+    ${extra ? `<button type="button" data-a="again">重播</button>` : ""}
+    <button type="button" data-a="prev" aria-label="后退一帧" title="后退一帧">‹</button><button type="button" data-a="next" aria-label="前进一帧" title="前进一帧">›</button>
     <input type="range" min="0" step="0.001" value="0" aria-label="播放位置">
     <output class="mono"></output>
+    ${extra ? `<button type="button" data-a="mark" title="跳到下一个关键时刻">下一关键帧</button><label class="lk-rate"><span class="sr-only">播放速度</span><select data-rate>${[0.25, 0.5, 1, 1.5, 2].map((x) => `<option value="${x}"${x === 1 ? " selected" : ""}>${x}×</option>`).join("")}</select></label>` : ""}
     <button type="button" data-a="loop" aria-pressed="true">循环</button>
     ${audio ? `<button type="button" data-a="sound" aria-pressed="false">声音</button>` : ""}
     <button type="button" data-a="full">全屏</button></div>`;
@@ -83,20 +93,21 @@ export function transport(host, { duration, targets, fullscreen, audioUrl, autop
   const draw = () => {
     range.max = total; range.value = t;
     range.setAttribute("aria-valuetext", `${t.toFixed(1)} 秒，共 ${total.toFixed(1)} 秒`);
-    out.textContent = `${t.toFixed(1)} / ${total.toFixed(1)}`;
+    out.textContent = `${t.toFixed(extra ? 2 : 1)} / ${total.toFixed(1)}`;
+    onTime?.(t, total);
   };
   const push = () => { targets().forEach((s) => s.seek(t)); draw(); };
   const syncAudio = () => {
     if (!audio) return;
-    if (playing && sound && t < audio.duration) { audio.currentTime = t; audio.play().catch(() => {}); } else audio.pause();
+    if (playing && sound && t < audio.duration) { audio.playbackRate = rate; audio.currentTime = t; audio.play().catch(() => {}); } else audio.pause();
   };
   function tick(now) {
     if (!playing) return;
     if (!host.isConnected) return stop();
-    t += Math.min(0.1, (now - last) / 1000); last = now;
+    t += Math.min(0.1, (now - last) / 1000) * rate; last = now;
     if (t >= total) { if (loop) { t = 0; syncAudio(); } else { t = total; set(false); } }
     push();
-    raf = requestAnimationFrame(tick);
+    if (playing) raf = requestAnimationFrame(tick);
   }
   function set(on) {
     playing = on;
@@ -111,16 +122,19 @@ export function transport(host, { duration, targets, fullscreen, audioUrl, autop
   host.onclick = (e) => {
     const a = e.target.closest("[data-a]")?.dataset.a;
     if (a === "play") set(!playing);
+    if (a === "again") { go(0); set(true); }
     if (a === "prev" || a === "next") { set(false); go((Math.round(t * fps) + (a === "next" ? 1 : -1)) / fps); }
+    if (a === "mark") { const m = marks(); set(false); go(m.find((x) => x > t + 0.02) ?? m[0] ?? 0); }
     if (a === "loop") { loop = !loop; e.target.setAttribute("aria-pressed", loop); }
     if (a === "sound") { sound = !sound; e.target.setAttribute("aria-pressed", sound); syncAudio(); }
     if (a === "full") { document.fullscreenElement ? document.exitFullscreen() : fullscreen()?.requestFullscreen?.().catch(() => {}); }
   };
+  if (extra) $("[data-rate]").onchange = (e) => { rate = Number(e.target.value); syncAudio(); };
   let was = false;
   range.onpointerdown = () => { was = playing; set(false); };
   range.oninput = () => go(Number(range.value));
   range.onpointerup = () => { if (was) set(true); was = false; };
   draw();
   if (autoplay && !matchMedia("(prefers-reduced-motion: reduce)").matches) set(true);
-  return { set, go, stop, toggle: () => set(!playing), get t() { return t; }, setDuration(d) { total = d; go(Math.min(t, d)); }, refresh: push };
+  return { set, go, stop, toggle: () => set(!playing), get t() { return t; }, get playing() { return playing; }, get total() { return total; }, setDuration(d) { total = d; go(Math.min(t, d)); }, refresh: push };
 }

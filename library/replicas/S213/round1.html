@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>偏振薄膜</title>
+<style>
+html,body{margin:0;height:100%;background:#08080c;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;max-width:100vw;max-height:100vh}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="黑色绳结匀速自转，边缘浮出薄膜彩光。转过来才看见：正面近乎全黑，颜色只在边缘出现"></canvas>
+<script>
+(() => {
+'use strict';
+const DUR = 8, TAU = Math.PI * 2, RAD = Math.PI / 180;
+const CFG = { range: 0.55, gain: 0.9, hue: 0, turns: 1 };
+const TITLE = '转过来才看见', NOTE = '正面近乎全黑，颜色只在边缘出现';
+const START = -30 * RAD;              // 起始偏角：使最窄的侧面落在 2.67 秒
+const TUBE = 0.36, CAM = 17;          // 管半径、机位距离（长焦，弱透视）
+const SS = 2;                         // 超采样倍数
+
+const stage = document.getElementById('stage');
+const ctx = stage.getContext('2d');
+const glc = document.createElement('canvas');
+const gl = glc.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+if (!gl) throw new Error('需要支持 WebGL2 的浏览器');
+
+/* ---------- 绳结网格 ---------- */
+const center = u => {
+  const c = 2 + Math.cos(1.5 * u);
+  return [c * Math.cos(u) / 2, c * Math.sin(u) / 2, Math.sin(1.5 * u) / 2];
+};
+const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+const SEG = 720, RING = 72, verts = [], index = [];
+let yMax = 0;
+for (let i = 0; i <= SEG; i++) {
+  const u = (i % SEG) / SEG * 2 * TAU, p = center(u);
+  const T = norm(sub(center(u + 1e-3), center(u - 1e-3)));
+  // 以环面中心圆指向管心的方向为参考，标架首尾自然闭合
+  const ref = [Math.cos(1.5*u)*Math.cos(u), Math.cos(1.5*u)*Math.sin(u), Math.sin(1.5*u)];
+  const B = norm(cross(T, ref)), N = cross(B, T);
+  for (let j = 0; j <= RING; j++) {
+    const a = (j % RING) / RING * TAU, c = Math.cos(a), s = Math.sin(a);
+    const n = [0, 1, 2].map(k => N[k] * c + B[k] * s);
+    const q = p.map((v, k) => v + n[k] * TUBE);
+    yMax = Math.max(yMax, Math.abs(q[1]));
+    verts.push(...q, ...n);
+    if (i < SEG && j < RING) {
+      const k = i * (RING + 1) + j, m = k + RING + 1;
+      index.push(k, m, k + 1, m, m + 1, k + 1);
+    }
+  }
+}
+
+/* ---------- 着色器 ---------- */
+const program = (vs, fs) => {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+};
+const DITHER = `
+float dither(){ vec2 p=floor(gl_FragCoord.xy/${SS}.0);
+  return (fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))-.5)/255.; }`;
+
+const bg = program(`
+void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0.,1.); }`, `
+uniform vec2 uC; uniform float uR; out vec4 o; ${DITHER}
+void main(){
+  float d=length(gl_FragCoord.xy-uC)/uR;
+  o=vec4(vec3(8.,8.,12.)/255.+vec3(.0145,.0145,.016)*exp(-d*d*2.6)+dither(),1.);
+}`);
+
+const knot = program(`
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
+uniform mat3 uM; uniform vec2 uOff,uScale; out vec3 vP,vN;
+void main(){
+  vec3 p=uM*aP; vP=p; vN=uM*aN;
+  float w=${CAM}.-p.z;                       // 离轴投影：平移不改变透视形状
+  gl_Position=vec4(p.xy*uScale*${CAM}.+uOff*w, (${CAM}.-p.z-${CAM}.)*w/4., w);
+}`, `
+in vec3 vP,vN; uniform vec4 uCfg; out vec4 o; ${DITHER}
+const vec3 VIO=vec3(87.,41.,184.)/255., CYA=vec3(26.,140.,179.)/255.,
+           GOL=vec3(242.,184.,92.)/255., ROS=vec3(219.,71.,128.)/255.;
+vec3 film(float x){
+  x=clamp(x+uCfg.z,0.,1.);
+  vec3 c=mix(VIO,CYA,smoothstep(.16,.42,x));
+  c=mix(c,GOL,smoothstep(.44,.70,x));
+  return mix(c,ROS,smoothstep(.72,.93,x));
+}
+// 细长柔光箱：在反射方向上取一块边缘柔化的细长椭圆
+float strip(vec3 r,vec3 dir,vec3 along,float hw,float hl){
+  vec3 n=normalize(dir), v=normalize(along-n*dot(along,n)), u=cross(v,n);
+  float d=dot(r,n); if(d<=.05) return 0.;
+  vec2 q=abs(vec2(dot(r,u),dot(r,v))/d);
+  return 1.-smoothstep(.25,1.,length(q/vec2(hw,hl)));   // 两端收尖
+}
+void main(){
+  vec3 N=normalize(vN), V=normalize(vec3(0.,0.,${CAM}.)-vP);
+  float ndv=abs(dot(N,V)), f=1.-ndv, lo=1.-uCfg.x;
+  vec3 col=vec3(13.,13.,19.)/255.*(.72+.28*ndv);
+  float x=(f-lo)/(.95-lo);
+  float amt=smoothstep(0.,.30,x)*(1.-.82*smoothstep(.95,1.,f));
+  col=mix(col,film(x),amt*uCfg.y);
+  vec3 R=reflect(-V,N);
+  float s=.62*strip(R,vec3(-.75,.62,.55),vec3(.35,1.,0.),.16,.95)
+         +.34*strip(R,vec3(.95,.10,.42),vec3(0.,1.,.1),.10,.95)
+         +.20*strip(R,vec3(-.1,-1.,.45),vec3(1.,.1,0.),.09,.8);
+  col+=vec3(.93,.95,1.)*s*(1.-.75*amt);
+  o=vec4(min(col,1.)+dither(),1.);
+}`);
+
+const vao = gl.createVertexArray();
+gl.bindVertexArray(vao);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(index), gl.STATIC_DRAW);
+for (const k of [0, 1]) { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, 3, gl.FLOAT, false, 24, k * 12); }
+const emptyVao = gl.createVertexArray();
+const loc = (p, n) => gl.getUniformLocation(p, n);
+const U = { c: loc(bg,'uC'), r: loc(bg,'uR'), m: loc(knot,'uM'), off: loc(knot,'uOff'), s: loc(knot,'uScale'), cfg: loc(knot,'uCfg') };
+
+/* ---------- 版式 ---------- */
+let L;
+function layout() {
+  const tall = innerHeight > innerWidth;
+  L = tall
+    ? { tall, W: 1080, H: 1920, cx: 540, cy: 680, size: 864, tx: 540, ty: 1370, fs: 124, ns: 44, gap: 128 }
+    : { tall, W: 1920, H: 1080, cx: 0.29 * 1920, cy: 540, size: 864, tx: 0.575 * 1920, ty: 540, fs: 109, ns: 36, gap: 106 };
+  stage.width = L.W; stage.height = L.H;
+  glc.width = L.W * SS; glc.height = L.H * SS;
+}
+
+/* ---------- 逐帧绘制：只依赖传入时间 ---------- */
+function draw(t) {
+  t = ((Number(t) || 0) % DUR + DUR) % DUR;
+  const ph = t / DUR * TAU;
+  const y = START + ph * CFG.turns, rx = 11 * RAD * Math.sin(ph), rz = 6 * RAD * Math.sin(ph);
+  const cy = Math.cos(y), sy = Math.sin(y), cx = Math.cos(rx), sx = Math.sin(rx), cz = Math.cos(rz), sz = Math.sin(rz);
+  // M = Rz · Rx · Ry，按列存放
+  const col = (a, b, c) => {
+    const X = cy*a + sy*c, Z = -sy*a + cy*c, Y = cx*b - sx*Z, Z2 = sx*b + cx*Z;
+    return [cz*X - sz*Y, sz*X + cz*Y, Z2];
+  };
+  const M = new Float32Array([...col(1,0,0), ...col(0,1,0), ...col(0,0,1)]);
+  const W = glc.width, H = glc.height, px = L.size / 2 / yMax;
+
+  gl.viewport(0, 0, W, H);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(bg); gl.bindVertexArray(emptyVao);
+  gl.uniform2f(U.c, L.cx * SS, H - L.cy * SS); gl.uniform1f(U.r, L.size * 0.75 * SS);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.enable(gl.DEPTH_TEST);
+  gl.useProgram(knot); gl.bindVertexArray(vao);
+  gl.uniformMatrix3fv(U.m, false, M);
+  gl.uniform2f(U.off, L.cx / L.W * 2 - 1, 1 - L.cy / L.H * 2);
+  gl.uniform2f(U.s, px * 2 / L.W, px * 2 / L.H);
+  gl.uniform4f(U.cfg, CFG.range, CFG.gain, CFG.hue, 0);
+  gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_INT, 0);
+
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(glc, 0, 0, L.W, L.H);
+
+  const fam = '"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign = L.tall ? 'center' : 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = ctx.strokeStyle = '#efeef3';
+  ctx.font = `900 ${L.fs}px ${fam}`;
+  ctx.lineJoin = 'round'; ctx.lineWidth = L.fs * 0.012;   // 系统黑体最重只到半粗时补足字重
+  ctx.strokeText(TITLE, L.tx, L.ty); ctx.fillText(TITLE, L.tx, L.ty);
+  ctx.fillStyle = '#8d8d98';
+  ctx.font = `400 ${L.ns}px ${fam}`;
+  ctx.fillText(NOTE, L.tx + (L.tall ? 0 : 3), L.ty + L.gap);
+}
+
+const exporting = new URLSearchParams(location.search).get('export') === '1';
+let last = 0;
+window.seekTo = t => { last = t; draw(t); };
+addEventListener('resize', () => {
+  if ((innerHeight > innerWidth) !== L.tall) { layout(); draw(last); }
+});
+
+layout();
+document.fonts.ready.then(() => {
+  window.seekTo(0);
+  window.__ready = true;
+  if (exporting) return;
+  let t0 = null;
+  const tick = now => {               // 仅预览播放：用 rAF 回调时间推进
+    if (t0 === null) t0 = now;
+    window.seekTo((now - t0) / 1000 % DUR);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+})();
+</script>
+</body>
+</html>

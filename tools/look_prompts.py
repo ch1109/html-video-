@@ -131,18 +131,17 @@ def _curve(facts: dict[str, Any], ratio: float, lang: str) -> list[str]:
 
 def _settings(f: Fill) -> list[str]:
     """正文没提到的参数逐项列出。画面文字必须逐字给，改过的设置也不能漏。"""
-    zh, rows = f.lang == "zh", []
+    zh, words, sets = f.lang == "zh", [], []
     changed = {p["key"] for p in f.params if f.values.get(p["key"], p.get("default")) != p.get("default")}
     for p in f.params:
         v = f.value(p)
         if p["key"] in f.used and p["key"] not in changed or p["type"] == "color" and p["key"] not in changed and f.mode != "vars" or p["type"] == "image" and not v and f.mode != "vars" or v == "":
             continue
-        val = f.show(p).replace("\n", " / ")
-        rows.append((f"{p['label']}：" if zh else f"{p['key']} ({p['type']}): ") + (f"“{val}”" if p["type"] == "text" else val) + (("（已改）" if zh else " (changed)") if p["key"] in changed else ""))
-    if not rows:
-        return []
+        val, text = f.show(p).replace("\n", " / "), p["type"] == "text"
+        (words if text else sets).append((f"{p['label']}：" if zh else f"{p['key']} ({p['type']}): ") + (f"“{val}”" if text else val) + (("（已改）" if zh else " (changed)") if p["key"] in changed else ""))
     note = [("标“已改”的以这里为准，与上文默认描述不一致时改上文。" if zh else "Items marked (changed) override the default description above.")] if changed else []
-    return ["", "## 画面文字与设置（文字逐字使用）" if zh else "## On-screen text and settings (use text verbatim)", *note, *_list(rows)]
+    return [*(["", "## 画面文字（引号内逐字使用）" if zh else "## On-screen text (use verbatim)", *note, *_list(words)] if words else []),
+            *(["", "## 设置（控制画面，不要写进画面）" if zh else "## Settings (they control the picture; never print them)", *([] if words else note), *_list(sets)] if sets else [])]
 
 
 def _palette(facts: dict[str, Any], spec: dict[str, Any], f: Fill) -> str:
@@ -153,8 +152,14 @@ def _palette(facts: dict[str, Any], spec: dict[str, Any], f: Fill) -> str:
     return ("实测占比（全片平均）：" if f.lang == "zh" else "Measured share, whole clip: ") + ("、" if f.lang == "zh" else ", ").join(f"{h} {round(s * 100)}%" for h, s in rows[:5])
 
 
+def _measured(facts: dict[str, Any], spec: dict[str, Any], f: Fill) -> list[str]:
+    """程序量出来的数单独成段并写明用途，免得被当成动作指令或上屏内容。"""
+    rows = [x for x in [*_curve(facts, f.ratio, f.lang), _palette(facts, spec, f)] if x]
+    return ["", "## 实测参考（做完后核对用，与时间轴不一致时以时间轴为准）" if f.lang == "zh" else "## Measured reference (for checking only; the timeline wins)", *_list(rows)] if rows else []
+
+
 def _ready(spec: dict[str, Any], kind: str) -> bool:
-    need = {"replica": ("build", "phases"), "html": ("build", "phases"), "template": ("build", "phases"), "general": ("core", "dims"), "quick": ("oneLine",), "borrow": ("dims",), "variant": ("variants",), "negative": ("mistakes",)}[kind]
+    need = {"replica": ("build", "phases"), "html": ("build", "phases"), "template": ("build", "phases"), "general": ("oneLine", "core", "dims"), "quick": ("oneLine",), "borrow": ("dims",), "variant": ("variants",), "negative": ("mistakes",)}[kind]
     return all(spec.get(k) for k in need)
 
 
@@ -181,6 +186,8 @@ def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", param
     values = {k: v for k, v in (params or {}).items() if any(p["key"] == k for p in m.get("params") or [])}
     f = Fill(m.get("params") or [], values, sec / native, lang, {"template": "vars", "general": "plain", "borrow": "plain", "variant": "plain"}.get(kind, "value"))
     text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
+    if (aspect or "16:9") == "16:9" and kind in ("replica", "html", "template"):  # 横屏稿不夹带竖屏排法，避免两套尺寸打架
+        text = re.sub(r"[；。]竖屏[^。；\n]*(?=[。；\n])", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     text = re.sub(r"(\d 秒) (?=[\u3400-\u9fff])", r"\1", text)
     sha = hashlib.sha256(text.encode()).hexdigest()[:16]
@@ -251,7 +258,7 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
     # 复刻、网页代码、模板共用同一份正文
     size = RATIO.get(aspect, aspect)
     fps = 30 if m and not m.get("sketch") else 24
-    L = [f"制作一段名为「{name}」的动画，严格按下面的规格实现。", "", "## 输出", f"- 时长 {_num(sec)} 秒，{fps} 帧/秒，{size}{'，无缝循环' if fx.get('loop') else ''}", "- 坐标写成画面宽高的百分比，左上角为 (0, 0)，画面中心为 (50%, 50%)"]
+    L = [f"制作一段名为「{name}」的动画，严格按下面的规格实现。", "", "## 输出", f"- 时长 {_num(sec)} 秒，{fps} 帧/秒，{size}{'，无缝循环' if fx.get('loop') else ''}", "- 坐标写成画面宽高的百分比，左上角为 (0, 0)，画面中心为 (50%, 50%)；字高指字号，写成画面高的百分比"]
     if m.get("audio"):
         L.append("- 含环境声；声音要求见“声画”一节")
     else:
@@ -263,12 +270,10 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
             L.append(f"演示画面的范围：{f(spec['shows'])}")
     L += ["", "## 画面构造（从后往前）", *[f"{n}. {x}" for n, x in enumerate(F("build"), 1)]]
     look = [f"{lib.DIMS[d]}：{D[d]}" for d in ("layout", "color", "type", "material", "camera", "transition") if D.get(d)]
-    if p := _palette(fx, spec, f):
-        look.append(p)
     L += ["", "## 构图、色彩、字体、材质与镜头", *_list(look)]
     L += ["", "## 时间轴", *_list([_phase(p, sec, f) for p in spec["phases"]])]
-    move = [D.get("motion", ""), D.get("rhythm", ""), *_curve(fx, f.ratio, "zh")]
-    L += ["", "## 运动与节奏", *_list(move)]
+    L += ["", "## 运动与节奏", *_list([D.get("motion", ""), D.get("rhythm", "")])]
+    L += _measured(fx, spec, f)
     if m.get("audio") and D.get("sound"):
         L += ["", "## 声画", f"- {D['sound']}"]
     L += _settings(f)
@@ -316,10 +321,10 @@ def _en(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
         return "\n".join(["Create an animation that follows these visual rules. I will supply the subject, copy and assets; do not use any sample theme.", "", "## Effect", f(e.get("plain") or e["oneLine"]), "", "## Must hold", *_list(F("core")), "", "## Rules", *[f"- {DIM_EN[d]}: {x}" for d, x in D.items()], "", "## Avoid", *_list(F("mistakes")[:5])])
     size = {"16:9": "1920×1080 landscape", "9:16": "1080×1920 portrait", "1:1": "1080×1080 square"}.get(aspect, aspect)
     fps = 30 if m and not m.get("sketch") else 24
-    L = [f"Create an animation called \"{name}\". Follow this specification exactly.", "", "## Output", f"- {_num(sec)} seconds, {fps} fps, {size}{', seamless loop' if fx.get('loop') else ''}, {'with ambient sound' if m.get('audio') else 'silent'}", "- Coordinates are percentages of frame width and height; top-left is (0, 0), centre is (50%, 50%)",
+    L = [f"Create an animation called \"{name}\". Follow this specification exactly.", "", "## Output", f"- {_num(sec)} seconds, {fps} fps, {size}{', seamless loop' if fx.get('loop') else ''}, {'with ambient sound' if m.get('audio') else 'silent'}", "- Coordinates are percentages of frame width and height; top-left is (0, 0), centre is (50%, 50%); text height means font size",
          "", "## Overview", f(e.get("plain") or e["oneLine"]), "", "## Construction (back to front)", *[f"{n}. {x}" for n, x in enumerate(F("build"), 1)],
-         "", "## Layout, colour, type, material and camera", *_list([*[f"{DIM_EN[d]}: {D[d]}" for d in ("layout", "color", "type", "material", "camera", "transition") if D.get(d)], _palette(fx, z, f)]),
-         "", "## Timeline", *_list([_phase(p, sec, f) for p in e["phases"]]), "", "## Motion and rhythm", *_list([D.get("motion", ""), D.get("rhythm", ""), *_curve(fx, f.ratio, "en")]),
+         "", "## Layout, colour, type, material and camera", *_list([*[f"{DIM_EN[d]}: {D[d]}" for d in ("layout", "color", "type", "material", "camera", "transition") if D.get(d)]]),
+         "", "## Timeline", *_list([_phase(p, sec, f) for p in e["phases"]]), "", "## Motion and rhythm", *_list([D.get("motion", ""), D.get("rhythm", "")]), *_measured(fx, z, f),
          *_settings(f), *(["", "## Reframing", f"- Coordinates above are for 16:9. For {size}, rearrange positions and sizes following the layout rule; never stretch or simply crop"] if aspect != "16:9" else []),
          "", "## Must not be lost", *_list(F("core")), "", "## Do not", *_list(F("mistakes"))]
     if kind == "html":

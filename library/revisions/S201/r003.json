@@ -1,0 +1,164 @@
+{
+  "id": "S201",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:31:12",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "build": [
+        "纯色背景 {p:bg}，四周留白 5%；从后往前依次为底带、刻度线、色条、文字",
+        "标题在左上，左缘 x 5%，基线 y 11%，白色特粗黑体，字高约 6%：“{p:title}”",
+        "起跑线：竖直白线，x 约 11.5%，从 y 20.5% 到 y 89.6%；左侧是名称，右对齐，与起跑线间隔约 1.6%",
+        "刻度：0、25、50、75、100 五条细竖线，从起跑线排到 x 约 87.6%，颜色 #343841 左右；数字在线的上方 y 19%，浅灰，字高约 2.6%",
+        "赛道：五行等高，每行高约 13.5%；行内底带为 #1a1e27 左右，从起跑线铺到满刻度，不随数值变；色条高为行高的三分之二，右端圆角约 7 像素",
+        "色条颜色：红 #ff5a4a、黄 #ffc23a、蓝 #4a9aff、绿 #3fc98a、紫 #a87af0",
+        "数值写在条尾右侧，白色特粗，字高约 4.8%，后面跟小号单位“{p:unit}”，单位字高约 2.7%；数值四舍五入成整数，条长用未取整的值",
+        "数据（名称、起始、结束）：红队 30→64，黄队 22→88，蓝队 40→52，绿队 12→72，紫队 34→58",
+        "左下角一行小字，左缘 x 5%，基线 y 95.5%，浅灰，字高约 2.6%：“{p:source}”"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.13,
+          "action": "刻度与起始值就位",
+          "state": "{t:0.1-0.9} 刻度线自上而下画出，{t:0.3-1.05} 色条从 0 长到起始值，数字一起增长",
+          "purpose": "先交代比较的标准",
+          "how": "按起始值从大到小排：蓝、紫、红、黄、绿"
+        },
+        {
+          "from": 0.13,
+          "to": 0.15,
+          "action": "停一下",
+          "state": "起始名次静止可读"
+        },
+        {
+          "from": 0.15,
+          "to": 0.725,
+          "action": "一起赛跑并换位",
+          "trigger": "两条数值相等",
+          "state": "黄队在 {t:2.73}、{t:2.85}、{t:3} 依次超过红、紫、蓝，约 {t:3.45} 到达第一行；红、紫、绿在 {t:3.37}、{t:3.5}、{t:3.74} 先后超过蓝队，绿队再超过紫队和红队升到第二",
+          "purpose": "用位置变化标出反超",
+          "how": "进度为正弦缓入缓出，所有数值按同一进度从起始变到结束；每次换位 {p:swap} 秒，三次缓入缓出，上升者画在上层；被压住的一条在交错时把名称和数值短暂淡出，露出后再恢复；条尾内侧有四道白色斜向箭头，间隔约 42 像素，不透明度不超过两成，停下即消失"
+        },
+        {
+          "from": 0.725,
+          "to": 0.745,
+          "action": "全部停住",
+          "state": "最终顺序为黄 88、绿 72、红 64、紫 58、蓝 52"
+        },
+        {
+          "from": 0.745,
+          "to": 0.81,
+          "action": "标出领先者",
+          "state": "第一名的色条内侧右端出现一道 8 像素宽的白色竖线，竖线左边写“领先”，深色字，字高约为条高的四成；数值仍在条外右侧",
+          "how": "淡入，不改变条长"
+        },
+        {
+          "from": 0.81,
+          "to": 1.0,
+          "action": "静止供阅读",
+          "purpose": "结论要看得完"
+        }
+      ],
+      "en": {
+        "name": "Ranking Race",
+        "oneLine": "Coloured bars run right from one fixed start line; length is the value, and a bar moves up the moment its value passes another",
+        "plain": "The scale draws in and bars grow from zero to their starting values. From {t:1.2} all values change together. When two values are equal, the overtaking bar starts moving up and the other gives way. Everything stops at {t:5.8}; a line and a tag mark the leader and the result holds.",
+        "core": [
+          "All bars share one fixed zero baseline",
+          "Length is strictly proportional to value",
+          "A swap starts only when two values are equal",
+          "The scale never moves",
+          "The final result holds long enough to read"
+        ],
+        "mistakes": [
+          "A rank changes before the bar is actually longer",
+          "Two names overlap illegibly during a swap",
+          "The scale rescales continuously",
+          "Bars overshoot the true value",
+          "Cutting away as soon as the race ends"
+        ],
+        "build": [
+          "Solid background {p:bg}, 5% margins",
+          "Title top-left: left edge x 5%, baseline y 11%, white extra-bold sans, about 6% high: \"{p:title}\"",
+          "Start line: vertical white line at x ≈ 11.5%, from y 20.5% to y 89.6%; names right-aligned to its left with a 1.6% gap",
+          "Scale: five thin vertical lines for 0, 25, 50, 75, 100 up to x ≈ 87.6%, colour about #343841; numbers above at y 19%, light grey, 2.6% high",
+          "Lanes: five equal rows, each about 13.5% high, with a slightly lighter track; bars are two thirds of the row height with tiny rounded right corners",
+          "Bar colours: red #ff5a4a, yellow #ffc23a, blue #4a9aff, green #3fc98a, purple #a87af0; names 红队, 黄队, 蓝队, 绿队, 紫队",
+          "Values sit right of each bar end, white extra-bold, 4.8% high, followed by a small unit \"{p:unit}\"",
+          "Data (start→end): red 30→64, yellow 22→88, blue 40→52, green 12→72, purple 34→58",
+          "Small line bottom-left: \"{p:source}\""
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.13,
+            "action": "Scale and starting values appear",
+            "how": "bars grow from 0 over {t:0.3-1.05}, ordered blue, purple, red, yellow, green"
+          },
+          {
+            "from": 0.13,
+            "to": 0.15,
+            "action": "Brief hold"
+          },
+          {
+            "from": 0.15,
+            "to": 0.725,
+            "action": "The race",
+            "state": "yellow passes red, purple and blue, at {t:2.73}, {t:2.85} and {t:3}, reaching the top at about {t:3.45}; red, purple and green pass blue at {t:3.37}, {t:3.5} and {t:3.74}",
+            "how": "one sine ease-in-out progress for every value; each swap lasts {p:swap} s with cubic ease-in-out, the rising bar drawn on top, while the covered row briefly fades its name and value; faint chevrons near bar ends show speed"
+          },
+          {
+            "from": 0.725,
+            "to": 0.745,
+            "action": "Everything stops",
+            "state": "yellow 88, green 72, red 64, purple 58, blue 52"
+          },
+          {
+            "from": 0.745,
+            "to": 0.81,
+            "action": "A white line and the tag \"领先\" fade in on the leading bar"
+          },
+          {
+            "from": 0.81,
+            "to": 1.0,
+            "action": "Hold still for reading"
+          }
+        ],
+        "dims": {
+          "layout": "Horizontal rows with name, bar and value on one line, aligned to a left start line; in portrait names sit above the bars",
+          "type": "Names and values share one extra-bold sans; units, scale and source are small and regular",
+          "color": "One saturated flat colour per bar on a dark ground, never changing during the race",
+          "motion": "Two motions only: growing right by value and swapping rows by comparison",
+          "camera": "Locked camera",
+          "rhythm": "Quick set-up, continuous race, then at least one fifth of the duration held still"
+        },
+        "variants": [
+          {
+            "name": "One hero",
+            "keep": "Fixed baseline, length equals value, swap on equality",
+            "change": "Grey out all bars except the hero",
+            "fit": "A comeback story"
+          },
+          {
+            "name": "Year by year",
+            "keep": "Length and rank logic",
+            "change": "Advance in steps with a pause at each date",
+            "fit": "Data with several real time points"
+          }
+        ],
+        "checks": [
+          "Bar length always matches the number",
+          "Swaps begin after values are equal",
+          "Baseline and scale never move",
+          "Names, values and units are complete at the end",
+          "A source or \"sample\" label is shown"
+        ]
+      }
+    }
+  }
+}

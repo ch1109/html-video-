@@ -1,0 +1,187 @@
+{
+  "id": "S196",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:31:12",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "build": [
+        "浅灰绿纯色背景 {p:bg}",
+        "搜索框：左上，中心约 (22.4%, 13.7%)，宽 32%、高 9.6%，白底、深绿描边 {p:ink}、全圆角，左端有放大镜图标，字高约 4.8%",
+        "候选词：九个，三列三行散排，占 x 8% 到 92%、y 31% 到 87%，每个有轻微错位；深绿特粗黑体，字高约 5%。内容：光合作用、观察叶片、月光、叶绿体、光学镜头、阳光房、显微切片、荧光标记、根系",
+        "高亮：命中的字背后一块小圆角黄色 {p:accent}",
+        "镜片：圆心 (66%, 50%)，半径为画面高的 34%，白底，深绿粗边约 1.4%，右下 45 度伸出短柄，左上有一道白色反光弧",
+        "镜片内：同一列词放大 {p:zoom} 倍，中央一条淡黄竖带贯穿，黄色的字都落在带内；行距放大前为画面高的 11.3%，当前一条正好在圆心高度。放大倍数以最长的词能完整放进镜片为上限，词太长就降低倍数；上下相邻的词允许被镜片圆边裁掉一部分",
+        "左侧目录：镜片打开后，搜索框下方列出五个命中词，左缘 x 约 8%，行距约 7.8%，整体中心在 y 54%，字高约 4%，当前一条变深并在左侧出现黄色短竖条",
+        "计数：搜索框正下方，左缘 x 6.5%，y 约 26%，字高约 3.7%，特粗；数字随候选词和命中数变化"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.11,
+          "action": "搜索框出现并输入“{p:query}”",
+          "state": "光标闪烁，九个词静止",
+          "purpose": "先交代问题",
+          "how": "{t:0.4-1} 打字"
+        },
+        {
+          "from": 0.11,
+          "to": 0.15,
+          "action": "命中的字亮黄，其余变淡",
+          "trigger": "输入完成",
+          "state": "五个词命中：光合作用、月光、光学镜头、阳光房、荧光标记"
+        },
+        {
+          "from": 0.15,
+          "to": 0.24,
+          "action": "命中的词移到同一竖轴，其余下沉约画面高 2.4% 并淡出",
+          "purpose": "把共同点排成一条线",
+          "how": "每个用 0.65 秒，依次晚 0.09 秒，三次缓入缓出；镜片在最后两个词到位前就开始打开，镜片外的词同时淡出，不留半截"
+        },
+        {
+          "from": 0.21,
+          "to": 0.28,
+          "action": "镜片打开",
+          "state": "圆从 0 放大到完整，停在第一条“光合作用”",
+          "how": "{t:1.9-2.5}，快出慢停"
+        },
+        {
+          "from": 0.28,
+          "to": 0.81,
+          "action": "逐条查看",
+          "state": "列表向上移动一格就停住，五条各占约 {t:0.96}，其中移动约 {t:0.48}、静止约 {t:0.48}；左侧目录同步标出",
+          "purpose": "一次只给一个焦点",
+          "how": "每次移动约 0.48 秒，三次缓入缓出"
+        },
+        {
+          "from": 0.81,
+          "to": 0.89,
+          "action": "镜片内缩小到整列都放得下，左侧目录全部变深",
+          "state": "五条黄字对齐成一列"
+        },
+        {
+          "from": 0.84,
+          "to": 1.0,
+          "action": "写出“9 个词，命中 5 个”并停住"
+        }
+      ],
+      "dims": {
+        "layout": "左侧是问题和目录，右侧是放大的结果；竖屏改为搜索框在上、镜片居中偏下、计数在底部",
+        "type": "全部用同一款特粗黑体，只靠大小和深浅分层级；镜片内字高约 10%",
+        "color": "浅灰绿底，深绿承担文字和线条，黄色只用在命中的字、镜片内的竖带和目录里的当前条",
+        "material": "平面为主，只有镜片有一圈内侧淡影和一道反光",
+        "motion": "命中的词以共同的字为锚点归位，错峰出发；之后只有列表整体上移，一格一停",
+        "camera": "画面不动，放大只发生在圆形镜片内",
+        "rhythm": "输入、归位较快，查看阶段每条停约一秒，收尾停一秒以上",
+        "transition": "镜片可以继续放大到铺满画面，进入当前词的下一镜",
+        "sound": "打字一声轻敲，命中时一声短提示，每移动一格一声很轻的滑动",
+        "narrative": "提问、筛选、逐条看清、得出数量"
+      },
+      "en": {
+        "name": "Search Microscope",
+        "oneLine": "Type one character; words containing it leave the scatter, align on a single vertical axis, and a magnifier enlarges them one by one",
+        "plain": "Nine words are scattered. A search box types one character. Matching words highlight it in yellow while the rest fade. Matches move so that the yellow characters line up in a column. A magnifier opens and stops on one word at a time while an index on the left marks the current item. Finally it zooms out to show the whole column and states the count.",
+        "core": [
+          "Matching is decided by literal inclusion",
+          "Matched characters align on one vertical axis",
+          "The lens shows the same words enlarged, not another picture",
+          "One word is magnified at a time, with a pause",
+          "Non-matching words dim before leaving"
+        ],
+        "mistakes": [
+          "Aligning by the first character so highlights do not line up",
+          "A circle with no real magnification",
+          "All words moving at once and crossing",
+          "Half words visible at the lens rim",
+          "Highlights appearing before typing ends"
+        ],
+        "build": [
+          "Plain pale grey-green background {p:bg}",
+          "Search box: top-left, centre about (22.4%, 13.7%), 32% × 9.6%, white with a dark green outline {p:ink}, fully rounded, search icon at its left, text about 4.8% high",
+          "Candidates: nine words in a loose 3 × 3 grid across x 8–92%, y 31–87%, dark green extra-bold sans about 5% high: 光合作用, 观察叶片, 月光, 叶绿体, 光学镜头, 阳光房, 显微切片, 荧光标记, 根系",
+          "Highlight: a small rounded yellow block {p:accent} behind the matched character",
+          "Lens: centre (66%, 50%), radius 34% of frame height, white fill, dark green rim about 1.4% thick, short handle at lower right (45°), a white glint arc at upper left",
+          "Inside the lens: the same column enlarged {p:zoom}×, a pale yellow vertical band through the centre holding every highlighted character; row pitch before magnification is 11.3% of frame height; the current word sits at the lens centre. Reduce the magnification when the longest word would not fit; neighbouring words may be clipped by the round edge",
+          "Index: below the search box, the five matches left edge x 8%, row pitch 7.8%, about 4% high; the current one darkens and gains a short yellow bar on its left",
+          "Count: directly below the search box, left edge x 6.5%, y 26%, extra-bold, about 3.7% high; numbers follow the actual matches"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.11,
+            "action": "The search box appears and types \"{p:query}\"",
+            "how": "typing at {t:0.4-1}"
+          },
+          {
+            "from": 0.11,
+            "to": 0.15,
+            "action": "Matched characters turn yellow, other words dim",
+            "state": "matches: 光合作用, 月光, 光学镜头, 阳光房, 荧光标记"
+          },
+          {
+            "from": 0.15,
+            "to": 0.24,
+            "action": "Matches move onto one axis, others fade out",
+            "how": "0.65 s each, staggered by 0.09 s, cubic ease-in-out"
+          },
+          {
+            "from": 0.21,
+            "to": 0.28,
+            "action": "The lens opens on 光合作用",
+            "how": "{t:1.9-2.5}, fast start, slow stop"
+          },
+          {
+            "from": 0.28,
+            "to": 0.81,
+            "action": "Step through the five matches",
+            "state": "the list moves up one row, then takes about {t:0.96} per item, half moving and half still",
+            "how": "each step about 0.48 s, cubic ease-in-out"
+          },
+          {
+            "from": 0.81,
+            "to": 0.89,
+            "action": "Zoom out inside the lens until the whole column is visible"
+          },
+          {
+            "from": 0.84,
+            "to": 1.0,
+            "action": "Show \"9 个词，命中 5 个\" and hold"
+          }
+        ],
+        "dims": {
+          "layout": "Question and index on the left, magnified result on the right; in portrait the box is on top and the lens below",
+          "type": "One extra-bold sans; hierarchy comes only from size and depth of colour",
+          "color": "Pale grey-green ground, dark green for text and lines, yellow reserved for matches and the current item",
+          "motion": "Matches travel to a shared-character anchor with a stagger; afterwards the list moves one row at a time",
+          "camera": "The frame is locked; magnification happens only inside the circular lens",
+          "rhythm": "Fast typing and alignment, about one second per item, then a hold of more than a second"
+        },
+        "variants": [
+          {
+            "name": "Keyword in sentences",
+            "keep": "Alignment on the shared character, one-by-one pauses",
+            "change": "Use short sentences and drop the lens",
+            "fit": "Quotes or corpus analysis"
+          },
+          {
+            "name": "Specimen lens",
+            "keep": "Magnification and single focus",
+            "change": "Replace words with leaves or parts, highlights with callouts",
+            "fit": "Nature and product details"
+          }
+        ],
+        "checks": [
+          "Every match contains the query and none is missed",
+          "Yellow characters form one straight column",
+          "No half words outside the lens",
+          "The final count is correct",
+          "The longest word is fully visible when centred"
+        ]
+      }
+    }
+  }
+}

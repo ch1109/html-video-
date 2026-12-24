@@ -1,0 +1,41 @@
+[
+  {
+    "id": "S213",
+    "at": "2026-12-24T17:29:23",
+    "by": "独立子 Agent，只看提示词",
+    "round": 1,
+    "aspect": "16:9",
+    "prompt": "html",
+    "promptSha": "551647c8ed00639d",
+    "seconds": 8.0,
+    "rows": {
+      "structure": {
+        "value": 0.578,
+        "limit": 0.55,
+        "pass": true
+      },
+      "palette": {
+        "value": 0.987,
+        "limit": 0.6,
+        "pass": true
+      },
+      "motion": {
+        "value": 0.765,
+        "limit": 0.5,
+        "pass": true
+      },
+      "centre": {
+        "value": 0.023,
+        "limit": 0.08,
+        "pass": true
+      },
+      "beats": {
+        "value": 0.667,
+        "limit": 0.6,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "sheet": "/files/library/replicas/S213/round1.jpg"
+  }
+]
