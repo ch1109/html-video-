@@ -332,3 +332,29 @@ def test_recommend_understands_everyday_wording():
     from tools import look_recommend
     for q in ("解释月食怎么发生，给小学生", "合同条款里的坑，提醒老板"):
         assert look_recommend.recommend(ROOT, q)["items"], q
+
+
+# ---------------------------------------------------------------- 效果示意
+
+def test_every_style_and_effect_has_something_to_watch():
+    idx, smp, every = lib.sketch_index(ROOT), lib.samples(ROOT), lib.load_all(ROOT)
+    base = {i: a for i, a in every.items() if a.get("origin") and a["kind"] in ("style", "effect")}
+    assert [i for i, a in base.items() if i not in smp and not lib.sketch(ROOT, a, idx, smp)] == []
+    assert [i for i in idx if not all((ROOT / f"library/sketches/media/{i}.{x}").is_file() for x in ("webm", "jpg"))] == []
+    assert not set(idx) & set(smp)
+
+
+def test_sketch_never_counts_as_a_full_sample():
+    idx, smp, every = lib.sketch_index(ROOT), lib.samples(ROOT), lib.load_all(ROOT)
+    assert not set(look_api.catalog(ROOT, {})["sketches"]) & set(smp)
+    s = lib.states(ROOT, every["S001"], smp, idx)
+    assert s["sketched"] and not s["previewable"] and not s["copyable"] and not s["exported"]
+    full = next(iter(i for i in smp if every[i]["kind"] == "style"))
+    assert not lib.states(ROOT, every[full], smp, idx)["sketched"]
+
+
+def test_effect_without_own_sketch_borrows_its_example_style():
+    idx, smp, every = lib.sketch_index(ROOT), lib.samples(ROOT), lib.load_all(ROOT)
+    e = next(a for a in every.values() if a["kind"] == "effect" and a["id"] not in smp and a.get("exampleStyle") in idx)
+    assert lib.sketch(ROOT, e, idx, smp)["from"] == e["exampleStyle"]
+    assert lib.sketch(ROOT, {**e, "exampleStyle": "S999"}, idx, smp) is None
