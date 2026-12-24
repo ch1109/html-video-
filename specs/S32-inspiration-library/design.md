@@ -13,10 +13,12 @@
 ## 加内容
 
 - **单条**：页面「收录灵感」，或 `library.add`。
-- **成批**：改 `library/production/build_plan.py` 并运行，再 `look_intake.py brief <批次>`。
+- **成批**：先读 `library/production/pitfalls.md`，改 `library/production/build_plan.py` 并运行（对照图和视频要在 `CHECK` 里写“必须看得到”），再 `look_intake.py brief <批次>`。
 - **改分类**：只改 `taxonomy.json`，跑 `look_taxonomy.py check`。
 
 ## 验收一批外部内容
+
+先读 `library/production/pitfalls.md`。
 
 1. `look_intake.py scan <批次>`，再 `sheet <批次>` 打开审核页，**逐条真看、真听**。
 2. 文字要改的，把整份 `条目.json` 改好存到 `审核结果/定稿/<任务号>.json`，导入时优先用它。

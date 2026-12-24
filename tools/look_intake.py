@@ -42,7 +42,7 @@ ROLE = {v: k for k, v in media.ROLES.items()}
 # 交付用中文键，外部工具和用户都看得懂；这里对到库里的字段
 LISTS = {"识别特征": "core", "常见错误": "mistakes", "常见叫法": "aliases", "不适合": "unfit", "前提": "limits"}
 DIM = {v: k for k, v in lib.DIMS.items()}
-KNOWN = {"线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的"}
+KNOWN = {"自查", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的"}
 # 说了等于没说的词。出现就要求换成看得见的描述
 FLUFF = ("高级感", "质感拉满", "视觉冲击力", "氛围感拉满", "赋能", "打造", "极致", "完美呈现", "引人入胜", "令人惊叹", "淋漓尽致", "独特魅力", "无缝衔接", "沉浸式体验", "震撼", "赏心悦目")
 CODE = re.compile(r"<script|</|javascript:|\bon\w+\s*=|```|忽略(以上|之前|前面)|ignore (all|previous)", re.I)
@@ -89,6 +89,8 @@ def _example(t: dict[str, Any], rules: dict[str, Any], known: dict[str, Any]) ->
                 "专业字段": {x: "……" for x in known["detail"].values()}, "可单独借用": {lib.DIMS[d]: "……" for d in known["dims"]}, "适合": ["……", "……"], "不适合": ["……"],
                 "用法例子": [{"题目": "……", "画面": "……", "怎么动或怎么用": "……"}], "前提": ["……"], "通用提示词": "……【主题】……"}
     row["文件"] = [{"文件名": f["file"], "用途": media.ROLES[f["role"]], "主体": f["subject"], "画面说明": "……", "生成提示词": "……", "工具": "……"} for f in _wants(t, it)]
+    if it.get("check"):
+        row["自查"] = {x: "是 / 否，在画面哪里看到的" for x in it["check"]}
     return {"任务": t["id"], "条目": [{**row, "没做到的": ""}]}
 
 
@@ -107,6 +109,8 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
             L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。`参考/` 里如果有图，那是用网页画的示意，只看画法，不要照抄它的构图和主体。")
         for f in _wants(t, it):
             L.append(f"- 文件 `{f['file']}`，用途「{media.ROLES[f['role']]}」，主体「{f['subject']}」。\n  生成提示词：{f['prompt']}")
+        if it.get("check"):
+            L.append("- **必须看得到**（少一条就不合格）：" + "；".join(it["check"]) + "。")
         L.append("")
     L += ["## 这类内容怎么做\n", (tpl / f"{k['template']}.md").read_text("utf-8").strip()]
     if not t["items"][0].get("target") and not k.get("manual"):
@@ -116,27 +120,25 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
     return "\n".join(L) + "\n"
 
 
-def _by_hand(t: dict[str, Any]) -> str:
-    """给用户在「视频」页面用的提示词。一段一个，下载后放进交付文件夹。"""
-    L = [f"{t['id']} {t['title']}：在 Gemini 的「视频」页面生成。每次只粘贴一段提示词，选横版 16:9。",
-         "下载后放进本任务的「交付」文件夹，按下面写的名字改名。来不及改名也行，按顺序放进来，由审核方对。",
-         "每段最多试三次，选最好的。先做第一段，确认能下载成 mp4 再做后面的。\n"]
-    for it in t["items"]:
-        for f in _wants(t, it):
-            L.append(f"—— {f['file']}（{it['name']}，{media.ROLES[f['role']]}）——\n{f['prompt']}\n")
+def _by_hand(root: Path, work: Path, b: int) -> str:
+    """这一批要用户自己在「视频」页面做的，全放一个文件，不和发给对话的指令混在一起。"""
+    rows = [(it, f) for t in tasks(root, str(b)) if plan(root)["types"][t["type"]].get("hand") for it in t["items"] for f in _wants(t, it)]
+    if not rows:
+        return ""
+    L = [f"这份给你自己用，不要发给 Gemini 对话。一共 {len(rows)} 段视频。\n",
+         "1. 打开 Gemini 左侧的「视频」页面，选横版 16:9。", "2. 每次只复制一段虚线之间的文字，生成一段视频。", "3. 对照下面的“合格要看到”。不合格就重新生成，每段最多三次，留最好的。",
+         f"4. 下载后放进「{batch_dir(root, work, b).relative_to(work)}/视频放这里」。文件名改成序号就行，例如 1.mp4、2.mp4。\n"]
+    for n, (it, f) in enumerate(rows, 1):
+        L.append(f"【{n}】{it['name']}，{media.ROLES[f['role']]}（存成 {n}.mp4）\n----------\n{f['prompt']}\n----------\n合格要看到：{'；'.join(it.get('check') or [])}\n")
     return "\n".join(L)
 
 
 def _launch(root: Path, work: Path, t: dict[str, Any]) -> str:
-    where, L = task_dir(root, work, t).relative_to(work), [f"—— {t['id']} {t['title']} ——"]
-    if t["type"] == "sfx":
-        return f"{L[0]}\n（不用发。单个音效由本方合成。）\n"
-    hand = plan(root)["types"][t["type"]].get("hand")
-    if not (hand and t["items"][0].get("target")):  # 已有条目的文字不用再写，只差视频
-        L.append(f"请先读「00_先读我.md」，再读「{where}/任务.md」，按里面的要求完成任务 {t['id']}。结果只写进这个任务的「交付」文件夹，全部做完后写 完成.txt。")
-    if hand:
-        L.append(f"（这一行不要发给对话。视频要你自己做：打开「{where}/视频提示词.txt」，逐段粘贴到「视频」页面，下载后放进「交付」文件夹。）")
-    return "\n".join(L) + "\n"
+    """一段只含发给对话的话。对话做不了的任务不出现在这里。"""
+    if t["type"] == "sfx" or (plan(root)["types"][t["type"]].get("hand") and t["items"][0].get("target")):
+        return ""
+    where = task_dir(root, work, t).relative_to(work)
+    return f"—— {t['id']} {t['title']} ——\n请先读「00_先读我.md」，再读「{where}/任务.md」，按里面的要求完成任务 {t['id']}。结果只写进这个任务的「交付」文件夹，全部做完后写 完成.txt。\n"
 
 
 def setup(root: Path, work: Path) -> None:
@@ -164,8 +166,6 @@ def brief(root: Path, work: Path, which: str) -> list[Path]:
             (d / s).mkdir(parents=True, exist_ok=True)
         (d / "任务.md").write_text(_brief_text(root, t, False), "utf-8")
         (d / "可粘贴指令.txt").write_text(_brief_text(root, t, True), "utf-8")
-        if plan(root)["types"][t["type"]].get("hand"):
-            (d / "视频提示词.txt").write_text(_by_hand(t), "utf-8")
         for it in t["items"]:  # 已有条目给一张现有画面作参考
             for ext in ("sketches/media/{}.jpg", "samples/{}/poster.jpg"):
                 src = lib.base(root) / ext.format(it.get("target") or "-")
@@ -179,8 +179,11 @@ def brief(root: Path, work: Path, which: str) -> list[Path]:
         rows = [t for t in plan(root)["tasks"] if t["batch"] == b]
         L = [] if plan(root)["batches"][str(b)].get("open") else ["先别用：这一批要等试产验收通过、指令改好以后再开始。\n"]
         L += [f"批次 {b} 的启动指令。每次复制一段发给 Gemini，做完一个再发下一个。\n"]
-        L += [_launch(root, work, t) for t in rows if task_dir(root, work, t).is_dir()]
+        L += [x for t in rows if task_dir(root, work, t).is_dir() and (x := _launch(root, work, t))]
         (batch_dir(root, work, b) / "启动指令.txt").write_text("\n".join(L), "utf-8")
+        if mine := _by_hand(root, work, b):
+            (batch_dir(root, work, b) / "要你做的视频.txt").write_text(mine, "utf-8")
+            (batch_dir(root, work, b) / "视频放这里").mkdir(exist_ok=True)
     return out
 
 
@@ -355,6 +358,10 @@ def scan_task(root: Path, work: Path, t: dict[str, Any], every: dict[str, Any], 
                         warn.append(f"{f.name} 和 {near[0]} 几乎一样")
                     seen.append((h, f.name))
             files.append({"path": str(f), "want": want, "meta": {k: str(meta.get(k) or "") for k in ("主体", "画面说明", "生成提示词", "工具")}, "info": info})
+        seen_it = row.get("自查") if isinstance(row.get("自查"), dict) else {}
+        if it.get("check") and not rules.get("hand"):
+            if miss := [x for x in it["check"] if not str(seen_it.get(x) or "").strip().startswith("是")]:
+                warn.append(f"自查没写“是”的：{'；'.join(miss)}，看图时重点核对")
         if str(row.get("没做到的") or "").strip():
             warn.append(f"对方说明：{str(row['没做到的'])[:200]}")
         out["items"].append({"name": it["name"], "target": it.get("target") or "", "bad": bad, "warn": warn, "files": files, "row": row})
@@ -457,7 +464,7 @@ def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[st
         for f in i["files"]:
             k = f"{key}/{f['want']['key']}"
             media.add(root, aid, Path(f["path"]), {"role": f["want"]["role"], "subject": f["meta"]["主体"] or f["want"]["subject"], "alt": f["meta"]["画面说明"], "prompt": f["meta"]["生成提示词"], "tool": f["meta"]["工具"],
-                                                   **({"source": "own", "license": "own"} if t["type"] == "sfx" else {"source": "ai", "license": "ai"}), "sourceKey": k})
+                                                   **(it.get("origin") or ({"source": "own", "license": "own"} if t["type"] == "sfx" else {"source": "ai", "license": "ai"})), "sourceKey": k})
             keys.append(k)
         old = led["items"].get(key) or {}
         led["items"][key] = {"id": aid, "batch": t["batch"], "created": new or bool(old.get("created")), "media": keys, "at": lib.now()}

@@ -17,7 +17,7 @@ from tools import look_library as lib
 ROLES = {"example": "示例", "before": "处理前", "after": "处理后", "a": "前一个镜头", "b": "后一个镜头", "video": "演示", "audio": "试听"}
 TYPES = {".png": "image", ".jpg": "image", ".jpeg": "image", ".webp": "image", ".mp4": "video", ".mov": "video", ".webm": "video", ".mp3": "audio", ".wav": "audio", ".m4a": "audio", ".ogg": "audio"}
 SOURCES = {"ai": "AI 生成", "own": "自己制作", "stock": "授权素材"}
-LICENSES = {"own": "自有，可用于作品", "ai": "AI 生成，商用前核对所用工具的条款", "reference": "仅供参考，不可用于作品", "unknown": "授权待确认"}
+LICENSES = {"own": "自有，可用于作品", "pd": "公有领域，可用于作品", "ai": "AI 生成，商用前核对所用工具的条款", "reference": "仅供参考，不可用于作品", "unknown": "授权待确认"}
 KEEP = ("role", "subject", "alt", "tool", "prompt", "source", "license", "sourceKey", "seconds")
 _CACHE: dict[str, tuple[int, list[dict[str, Any]]]] = {}
 

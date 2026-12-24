@@ -157,6 +157,17 @@ def test_video_and_sound_tasks_say_who_does_what(tmp_path):
     intake.brief(ROOT, tmp_path, "0")
     d = tmp_path / "任务/批次0_试产"
     launch = (d / "启动指令.txt").read_text("utf-8")
-    assert "G005-01-a.mp4" in (d / "G005_动作接剪/视频提示词.txt").read_text("utf-8")
+    mine = (d / "要你做的视频.txt").read_text("utf-8")
+    assert mine.count("合格要看到：") == 4 and "4.mp4" in mine and (d / "视频放这里").is_dir()
+    assert "视频" not in launch and "G008" not in launch
     assert "G005_动作接剪/任务.md" not in launch and "G008_单个音效/任务.md" not in launch and "G004_运镜演示/任务.md" in launch
-    assert not (d / "G001_图片风格补图/视频提示词.txt").exists()
+
+
+def test_pairs_and_videos_say_what_must_be_seen():
+    """对照图和视频要列出能答“是”或“否”的条件，提示词写结果，不写“其他不变，改成某某”。"""
+    for t in intake.plan(ROOT)["tasks"]:
+        for it in t["items"]:
+            if t["type"] in ("pair-image", "video", "ab-video"):
+                assert len(it.get("check") or []) >= 3, (t["id"], it["name"])
+                assert "必须看得到" in intake._brief_text(ROOT, t, False)
+            assert not any("其他全部不变" in f["prompt"] for f in it["files"]), (t["id"], it["name"])
