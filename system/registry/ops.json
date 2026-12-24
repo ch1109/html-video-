@@ -1405,7 +1405,7 @@
     },
     {
       "id": "library.edit",
-      "summary": "编辑、恢复、收藏资产，采纳或拒绝建议，批量导入，另存配方",
+      "summary": "编辑、恢复、收藏资产，采纳或拒绝建议，批量导入，另存配方和个人变体，改提示词",
       "level": "human",
       "long": false,
       "params": {
@@ -1415,6 +1415,26 @@
         "additionalProperties": false
       },
       "humanReason": "库里的内容代表用户的审美判断；Agent 用 library.propose 提建议"
+    },
+    {
+      "id": "library.gaps",
+      "summary": "风格库的完整度清单：每条有哪种画面、缺哪些内容、哪些要重新分析",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "style",
+              "effect",
+              "tech"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     },
     {
       "id": "library.get",
@@ -1431,6 +1451,80 @@
           },
           "revision": {
             "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "library.prompt",
+      "summary": "取一条资产的完整提示词：复刻、通用、网页代码、模板、只借维度、变体、避免清单。带上参数和时长会同步写进去",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[SET]\\d{3,5}$",
+            "description": "资产编号，如 S203、E024"
+          },
+          "kind": {
+            "enum": [
+              "replica",
+              "general",
+              "quick",
+              "html",
+              "template",
+              "borrow",
+              "variant",
+              "negative"
+            ]
+          },
+          "lang": {
+            "enum": [
+              "zh",
+              "en"
+            ]
+          },
+          "params": {
+            "type": "object"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "aspect": {
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1"
+            ]
+          },
+          "dims": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "layout",
+                "type",
+                "color",
+                "material",
+                "motion",
+                "camera",
+                "rhythm",
+                "transition",
+                "sound",
+                "narrative"
+              ]
+            }
+          },
+          "variant": {
+            "type": "integer"
+          },
+          "demo": {
+            "type": "string"
           }
         },
         "required": [
@@ -1718,6 +1812,32 @@
       }
     },
     {
+      "id": "library.suit",
+      "summary": "判断一段内容适不适合某条资产、放在哪一句。本机规则匹配，只作初筛",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[SET]\\d{3,5}$",
+            "description": "资产编号，如 S203、E024"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "look.ack",
       "summary": "读完视觉创作指令后的回执：带上 contextSha 和一句准备怎么用。选择变过会拒收",
       "level": "project",
@@ -1919,6 +2039,45 @@
           "projectId",
           "selection",
           "baseRevision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "look.clone",
+      "summary": "把一条资产的原始模板连同参数复制进作品 assets/look/，得到可离线播放、可逐帧导出的网页。要一模一样时用它，不要凭提示词重做",
+      "level": "project",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[SET]\\d{3,5}$",
+            "description": "资产编号，如 S203、E024"
+          },
+          "params": {
+            "type": "object"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "aspect": {
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1"
+            ]
+          }
+        },
+        "required": [
+          "projectId",
+          "id"
         ],
         "additionalProperties": false
       }

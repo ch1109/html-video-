@@ -126,6 +126,19 @@ def html(root: Path, sample_id: str, *, params: dict | None = None, width: int =
     return page
 
 
+def wait_images(page: str) -> str:
+    """图片太大不能放进网址：先装好页面，等工作台把图片递进来再启动。只改启动顺序，画面代码不动。"""
+    a, b = page.index('<script type="application/json" id="look-config">'), page.index("</body>")
+    conf = page[a:page.index("</script>", a) + 9]
+    scripts = page[page.index("</script>", a) + 9:b]
+    late = scripts.replace("<script>", '<script type="text/plain" data-late>')
+    boot = """<script>addEventListener("message", function on(e) { if (e.source !== parent || !e.data || e.data.avs !== "images") return; removeEventListener("message", on);
+const n = document.getElementById("look-config"), c = JSON.parse(n.textContent); for (const [k, v] of Object.entries(e.data.images || {})) if (k in c.params && /^data:image\\/(png|jpeg|webp);base64,/.test(v)) c.params[k] = v; n.textContent = JSON.stringify(c);
+document.querySelectorAll("[data-late]").forEach((s) => { const x = document.createElement("script"); x.textContent = s.textContent; document.body.append(x); }); });
+addEventListener("DOMContentLoaded", () => parent.postMessage({ avs: "images?" }, "*"));</script>"""
+    return page[:a] + conf + late + boot + page[b:]
+
+
 def write_page(root: Path, sample_id: str, out: Path, **kw: Any) -> dict[str, Any]:
     """写成自带素材的导出目录，交给现有逐帧导出器。"""
     m = manifest(root, sample_id)

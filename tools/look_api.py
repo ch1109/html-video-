@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, look_recommend as rec, look_resolve as look, look_review as review, look_samples as smp
+from tools import look_library as lib, look_recommend as rec, look_analysis as ana, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_use as use
 
 LookError = lib.LookError
 
@@ -59,14 +59,46 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     name = a["name"]
     back = {"styles": [i for i, x in every.items() if x["kind"] == "style" and (aid in (x.get("effects") or []) or a["kind"] == "tech" and name in (x.get("tech") or []))],
             "effects": [i for i, x in every.items() if x["kind"] == "effect" and (x.get("exampleStyle") == aid or a["kind"] == "tech" and name in (x.get("tech") or []))]}
-    label = lambda ids: [{"id": i, "name": every[i]["name"], "hasSample": i in lib.samples(root)} for i in ids if i in every]
+    smp_index, sk_index = lib.samples(root), lib.sketch_index(root)
+
+    def label(rows):
+        out = []
+        for x in rows:
+            x = {"id": x} if isinstance(x, str) else x
+            b = every.get(x["id"])
+            if b:
+                w = smp_index.get(b["id"])
+                pic = f"/files/library/samples/{b['id']}/" if w else None
+                k = None if w else lib.sketch(root, b, sk_index, smp_index)
+                out.append({**{q: x[q] for q in ("same", "gap", "why", "order") if x.get(q)}, "id": b["id"], "name": b["name"], "kind": b["kind"], "hasSample": bool(w), "line": (b.get("spec") or {}).get("oneLine") or b.get("visual") or b.get("action") or b.get("role"),
+                            "loop": f"{pic}loop.webm" if w else (k or {}).get("loop"), "poster": f"{pic}poster.jpg" if w else (k or {}).get("poster")})
+        return out
     code = a.pop("code", None)
+    s = prompts.subject(root, aid, a["revision"])
+    live = s["manifest"] if a["kind"] != "tech" else None
+    spec = a.get("spec") or {}
+    techs = {x["name"]: i for i, x in every.items() if x["kind"] == "tech"}
     return {"asset": a, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
-            "sample": _wall(root, m) if m else None, "sketch": lib.sketch(root, a), "demos": lib.tech_demos(root, a), "evidence": lib.evidence(root, aid), "proposals": lib.proposals(root, aid),
+            "sample": _wall(root, m) if m else None,
+            "live": {**_wall(root, live), "sketch": bool(live.get("sketch")), "sharp": live.get("scale", 3) > 1, "from": s["shown"], "vendor": live.get("tech") or []} if live and (live.get("sketch") or s["shown"] != aid) else None,
+            "media": ana.media_kind(root, a, smp_index, sk_index), "mediaNames": ana.MEDIA, "facts": {k: v for k, v in s["facts"].items() if k not in ("v", "dead", "params")},
+            "prompts": {g: prompts.kinds(root, s, g) for g in ("zh", "en")}, "promptNames": prompts.KINDS, "traitNames": lib.TRAITS, "claimNames": lib.CLAIMS,
+            "missing": [ana.NEED_ZH[k] for k in ana.NEED[a["kind"]] if not spec.get(k)], "variants": use.variants(root, aid), "replica": replica.latest(root, aid),
+            "source": _source(root, s) if a["kind"] != "tech" else "", "sketch": lib.sketch(root, a), "demos": lib.tech_demos(root, a), "evidence": lib.evidence(root, aid), "proposals": lib.proposals(root, aid),
             "related": {"effects": label(a.get("effects") or []), "example": label([a["exampleStyle"]] if a.get("exampleStyle") else []),
-                        "usedByStyles": label(back["styles"])[:24], "usedByEffects": label(back["effects"])[:24], "similar": label([x["id"] for x in rec.similar(root, aid)])},
+                        "usedByStyles": label(back["styles"])[:24], "usedByEffects": label(back["effects"])[:24], "similar": label(rec.similar(root, aid)), "pairs": label(spec.get("pairs") or []), "tech": label([techs[t] for t in a.get("tech") or [] if t in techs])},
             "bindings": (lib.read_json(lib.base(root) / "bindings.json", {}) or {}).get(aid) or []}
+
+
+def _source(root: Path, s: dict[str, Any]) -> str:
+    """画面的核心源码，供学习和改写。共用工具箱不在内，完整可运行的版本用“原始模板副本”取。"""
+    from tools import look_sketch
+    d = lib.base(root) / "samples" / s["shown"]
+    if d.is_dir():
+        return "\n\n".join(f.read_text(encoding="utf-8").strip() for f in (d / "effect.js", d / "sample.js") if f.is_file())
+    b = look_sketch.blocks(root).get(s["shown"])
+    return b["code"] if b else ""
 
 
 def stage(root: Path, aid: str, q: dict[str, str]) -> str:
@@ -81,7 +113,8 @@ def stage(root: Path, aid: str, q: dict[str, str]) -> str:
         if not t:
             raise LookError("INVALID_PARAM", "没有这组测试内容")
         params = {**smp.test_params(root, smp.manifest(root, aid), t), **params}
-    return smp.html(root, aid, params=params, width=w, height=h, duration=dur)
+    page = smp.html(root, aid, params=params, width=w, height=h, duration=dur)
+    return smp.wait_images(page) if q.get("images") else page
 
 
 def code_page(root: Path, aid: str) -> str:
@@ -90,6 +123,19 @@ def code_page(root: Path, aid: str) -> str:
     if not code:
         raise LookError("NO_CODE", f"{aid} 没有收录代码", 404)
     return code if "<html" in code.lower() or "<body" in code.lower() else f"<!doctype html><meta charset=utf-8><title>{html_lib.escape(aid)}</title><body>{code}"
+
+
+def demo_source(root: Path, demo: str) -> str:
+    """一条技术示例的源码：文件开头的公用部分加这一段。"""
+    from tools import look_tech
+    b = look_tech.blocks(root).get(demo)
+    if not b:
+        raise LookError("DEMO_NOT_FOUND", "没有这条示例的源码", 404)
+    text = (look_tech.folder(root) / "src" / b["file"]).read_text(encoding="utf-8")
+    marks = list(look_tech.HEAD.finditer(text))
+    k = next(i for i, m in enumerate(marks) if m[1] == demo.split("-")[1])
+    end = marks[k + 1].start() if k + 1 < len(marks) else len(text)
+    return text[:marks[0].start()].strip() + "\n\n" + text[marks[k].start():end].strip()
 
 
 def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
@@ -116,6 +162,25 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return lib.decide(root, b.get("proposalId"), bool(b.get("accept")))
     if action == "preview":
         return preview(root, None, b)
+    if action == "prompt":
+        return prompts.make(root, b.get("id"), b.get("kind") or "replica", lang=b.get("lang") or "zh", params=b.get("params"), duration=b.get("duration"), aspect=b.get("aspect") or "", dims=b.get("dims"),
+                            variant=int(b.get("variant") or 0), demo=str(b.get("demo") or ""), original=bool(b.get("original")))
+    if action == "promptedit":
+        return prompts.save_edit(root, b.get("id"), b.get("kind"), b.get("lang") or "zh", b.get("text"))
+    if action == "variant":
+        return use.save_variant(root, b)
+    if action == "dropvariant":
+        return use.drop_variant(root, b.get("variantId"))
+    if action == "clone":
+        return use.clone(root, None, b, by=by)
+    if action == "export":
+        return use.export(root, None, b)
+    if action == "suit":
+        return use.suit(root, b.get("id"), b.get("text"))
+    if action == "demo":
+        return {"code": demo_source(root, str(b.get("demo") or ""))}
+    if action == "gaps":
+        return ana.gaps(root, b.get("kind") or "")
     if action == "recipe":
         return look.save_recipe(root, b.get("name"), b.get("selection"), note=str(b.get("note") or ""), recipe_id=b.get("recipeId"), by=by)
     raise LookError("UNKNOWN_ACTION", f"没有这个动作：{action}", 404)
@@ -151,6 +216,10 @@ def project_act(root: Path, pid: str, action: str, b: dict[str, Any], *, by: str
         return look.context(root, p, external=bool(b.get("external")))
     if action == "ack":
         return look.ack(root, p, b.get("contextSha") or "", b.get("note") or "", by=by)
+    if action == "clone":
+        return use.clone(root, p, b, by=by)
+    if action == "export":
+        return use.export(root, p, b)
     if action == "install":
         return look.install(root, p, b.get("effectId") or "")
     if action == "evaluate":

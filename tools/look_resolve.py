@@ -131,7 +131,33 @@ def _rule(a: dict[str, Any], dim: str) -> tuple[str, str]:
     text = ((a.get("spec") or {}).get("dims") or {}).get(dim)
     if text:
         return text, lib.BASIS.get(((a.get("provenance") or {}).get("spec") or {}).get("basis", "source"), "原库")
-    return a.get("visual") or a.get("action") or "", "只有原库一句话描述，这个维度还没拆出来"
+    # 没拆过就直说。拿整句描述顶替会把配色、素材等没选的特征一起带进来
+    spec = a.get("spec") or {}
+    if spec.get("dims"):
+        return f"「{a['name']}」没有这一项的专门做法，保持作品现有的{lib.DIMS[dim]}", "它的规格里没有这一项"
+    return f"还没拆解。只按「{lib.DIMS[dim]}」理解「{a.get('visual') or a.get('action') or a['name']}」，其他特征不要带入", "只有原库一句话描述，这个维度还没拆出来"
+
+
+def filled(root: Path, a: dict[str, Any], params: dict[str, Any] | None = None) -> dict[str, Any]:
+    """规格里的时间、颜色、文案占位换成当前值，供解析和指令使用。"""
+    from tools import look_prompts
+    spec = a.get("spec")
+    if not spec or not look_prompts.TOKEN.search(json.dumps(spec, ensure_ascii=False)):
+        return a
+    m = look_prompts.subject(root, a["id"], a["revision"])["manifest"] or {}
+    native = float(m.get("duration") or 5)
+    v = params or {}
+    f = look_prompts.Fill(m.get("params") or [], v, float(v.get("_duration") or native) / native, "zh")
+    walk = lambda x: f(x) if isinstance(x, str) else [walk(y) for y in x] if isinstance(x, list) else {k: walk(y) for k, y in x.items()} if isinstance(x, dict) else x
+    return {**a, "spec": walk({k: x for k, x in spec.items() if k != "en"})}
+
+
+def _params_for(sel: dict[str, Any], ref: str) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for e in sel["entries"]:
+        if e.get("params") and (e.get("effect") == ref or e.get("style") == ref and not e.get("effect")):
+            out |= e["params"]
+    return out
 
 
 def _covers(e: dict[str, Any], start: int) -> bool:
@@ -143,11 +169,13 @@ def resolve(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
     sel = normalize(root, project, raw)
     tl = timeline(project)
     cache: dict[str, dict[str, Any]] = {}
+    pure: dict[str, dict[str, Any]] = {}
 
     def asset(ref: str) -> dict[str, Any]:
         if ref not in cache:
             aid, rev = ref.split("@")
-            cache[ref] = lib.get(root, aid, int(rev))
+            pure[ref] = lib.get(root, aid, int(rev))
+            cache[ref] = filled(root, pure[ref], _params_for(sel, ref))
         return cache[ref]
 
     cuts = {0} | {x for e in sel["entries"] for x in (e["scope"]["start"], e["scope"]["end"]) if x is not None}
@@ -222,7 +250,7 @@ def resolve(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
 
     _checks(root, sel, tl, segments, asset, conflict)
     used = sorted({r["asset"] for s in segments for r in s["dims"].values() if r["asset"]} | {s["effect"]["asset"] for s in segments if s["effect"]})
-    body = {"segments": segments, "locks": sel["locks"], "assets": {r: _cache.hash_payload(asset(r)) for r in used}, "fps": tl["fps"]}
+    body = {"segments": segments, "locks": sel["locks"], "assets": {r: _cache.hash_payload(asset(r) and pure[r]) for r in used}, "fps": tl["fps"]}
     return {"selection": sel, "timeline": tl, "segments": segments, "conflicts": conflicts, "blocked": any(c["block"] for c in conflicts),
             "used": [{"ref": r, "id": asset(r)["id"], "name": asset(r)["name"], "kind": asset(r)["kind"], "specified": bool((asset(r).get("spec") or {}).get("core"))} for r in used],
             "sha": _cache.hash_payload(body)}
@@ -268,9 +296,41 @@ def _checks(root: Path, sel, tl, segments, asset, conflict) -> None:
                 hit = concepts & rec.concepts_in(word)
                 if hit:
                     conflict("STYLE_AVOIDS", False, f"「{asset(m)['name']}」明确避免：{word}", f"换掉「{asset(fx['asset'])['name']}」，或只在不用这个风格的镜头里使用", start=s["start"], end=s["end"])
+    _trait_checks(segments, asset, facets, mains, lends, conflict)
     for ref in sorted({r["asset"] for s in segments for r in s["dims"].values() if r["asset"]}):
         if not (asset(ref).get("spec") or {}).get("dims"):
             conflict("THIN_SPEC", False, f"「{asset(ref)['name']}」目前只有一句话描述", "可以用，但细节由 Agent 自行判断，建议先出小样")
+
+
+OPPOSITE = [{"in", "out"}, {"left", "right"}, {"up", "down"}, {"radial", "converge"}]
+
+
+def _trait_checks(segments, asset, facets, mains, lends, conflict) -> None:
+    """按拆解出的运动方向、空间、重心、明暗、速度找冲突。都是提醒，不替用户决定。"""
+    from tools.look_library import TRAITS
+    tr = lambda ref: (asset(ref).get("spec") or {}).get("traits") or {}
+    word = lambda k, v: TRAITS[k].get(v, v)
+    pairs = [(m, ref, d) for m in mains for ref, d in sorted(lends)] + [(r["asset"], s["effect"]["asset"], "effect") for s in segments if s["effect"] for r in s["dims"].values() if r["how"] == "style"]
+    for m, o, d in dict.fromkeys(pairs):
+        a, b = tr(m), tr(o)
+        if not a or not b:
+            continue
+        x, y = f"「{asset(m)['name']}」", f"「{asset(o)['name']}」"
+        if d in ("motion", "camera", "effect", "transition") and {a.get("dir"), b.get("dir")} in OPPOSITE:
+            conflict("DIR", False, f"{x}{word('dir', a['dir'])}，{y}{word('dir', b['dir'])}，同时出现会互相抵消", "两个动作前后错开，或把其中一个改成同向")
+        if d in ("camera", "motion", "effect", "material") and {a.get("space"), b.get("space")} == {"flat", "deep"}:
+            conflict("SPACE", False, f"{x}是{word('space', a['space'])}，{y}是{word('space', b['space'])}，空间关系对不上", "统一成一种空间：把纵深动作改写成缩放和平移，或给整个画面建立透视")
+        if d in ("layout", "camera", "effect") and a.get("focus") != b.get("focus") and "full" in (a.get("focus"), b.get("focus")) and "split" in (a.get("focus"), b.get("focus")):
+            conflict("FOCUS", False, f"{x}的重心{word('focus', a['focus'])}，{y}的重心{word('focus', b['focus'])}", "先定主画面放在哪里，再让另一方避让")
+        if d in ("color", "material") and {a.get("tone"), b.get("tone")} == {"light", "dark"}:
+            conflict("TONE", False, f"{x}是{word('tone', a['tone'])}，{y}是{word('tone', b['tone'])}，直接混用会让文字看不清", "以一方的底色为准，只取另一方的强调色，并重查文字对比度")
+        if d in ("motion", "rhythm", "effect") and {a.get("tempo"), b.get("tempo")} == {"slow", "fast"}:
+            conflict("TEMPO", False, f"{x}偏慢，{y}偏快", "快动作只放在重音处，前后留出静止")
+    for s in segments:
+        fx = s["effect"]
+        dense = max([(facets.get(r["asset"].split("@")[0]) or {}).get("density", 1) for r in s["dims"].values() if r["asset"] and r["how"] == "style"], default=1)
+        if fx and dense == 3 and tr(fx["asset"]).get("focus") == "full":
+            conflict("READ", False, f"画面信息已经很密，「{asset(fx['asset'])['name']}」又铺满全画面，文字来不及读", "动作期间隐去次要信息，停稳后再出现")
 
 
 def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list[str]]:
@@ -310,6 +370,20 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
     keep += [f"{LOCKS[k['dim']]}：已锁定" for k in after["selection"]["locks"] if k["dim"] not in lib.DIMS]
     change = [f"{'、'.join(names)} → 「{src}」（{span}）" for (src, span), names in changed.items()]
     return {"change": change, "keep": keep, "effects": list(dict.fromkeys(fx))}
+
+
+def _say_params(root: Path, seg: dict[str, Any]) -> str:
+    """参数写成人能读懂的名称；认不出的原样给出。"""
+    from tools import look_prompts
+    known: dict[str, dict[str, Any]] = {}
+    for ref in {seg["effect"]["asset"] if seg["effect"] else "", *[r["asset"] for r in seg["dims"].values() if r["how"] == "style"]} - {"", None}:
+        m = look_prompts.subject(root, ref.split("@")[0], int(ref.split("@")[1]))["manifest"] or {}
+        known |= {p["key"]: p for p in m.get("params") or []}
+    rows = []
+    for k, v in seg["params"].items():
+        p = known.get(k)
+        rows.append(f"时长 {v} 秒" if k == "_duration" else f"画幅 {v}" if k == "_aspect" else f"{p['label']} = {p['options'].get(v, v) if p['type'] == 'choice' else v}" if p else f"{k} = {json.dumps(v, ensure_ascii=False)}")
+    return "；".join(rows)
 
 
 def _name(res: dict[str, Any], ref: str) -> str:
@@ -447,7 +521,7 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
     res = resolve(root, project, raw)
     tl, fps = res["timeline"], res["timeline"]["fps"]
     info = _brief(root, project)
-    assets = {u["ref"]: lib.get(root, u["id"], int(u["ref"].split("@")[1])) for u in res["used"]}
+    assets = {u["ref"]: filled(root, lib.get(root, u["id"], int(u["ref"].split("@")[1])), _params_for(res["selection"], u["ref"])) for u in res["used"]}
     smp = lib.samples(root)
     tag = (lambda ref: f"「{assets[ref]['name']}」") if external else (lambda ref: f"{ref}「{assets[ref]['name']}」")
     mains = list(dict.fromkeys(r["asset"] for s in res["segments"] for r in s["dims"].values() if r["how"] == "style"))
@@ -496,7 +570,7 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
                 L.append(f"### {_frames(fps, s['start'], s['end'])}")
             L += rows
         if s["params"]:
-            L.append(f"- 指定参数：{json.dumps(s['params'], ensure_ascii=False)}")
+            L.append(f"- 指定参数：{_say_params(root, s)}")
 
     L += ["", "## 4. 动作时间表"]
     done = set()
