@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跟在身后</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ECE7DE; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 严格由 t 决定的前进距离：0-7s 匀速 1.0/s，7-8s 线性减速到 0
+  function getDist(t) {
+    if (t <= 7) return t;
+    const u = clamp(t - 7);
+    return 7 + u - 0.5 * u * u;
+  }
+
+  // 固定摊位配色数组（不用随机数）
+  const awningColors = ['#3B6868', '#C66B42', '#4D6B7A', '#B87A44', '#3E6B6B', '#A85838'];
+
+  const VPX = 960;
+  const VPY = 435;
+
+  function drawCorridor(dist) {
+    // 顶部天花板与墙底
+    ctx.fillStyle = '#E5DFD4';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 通道尽头亮口
+    ctx.fillStyle = '#F5F1E8';
+    ctx.fillRect(VPX - 115, VPY - 85, 230, 190);
+
+    // 地面梯形
+    ctx.fillStyle = '#D4CCC0';
+    ctx.beginPath();
+    ctx.moveTo(VPX - 115, VPY + 105);
+    ctx.lineTo(VPX + 115, VPY + 105);
+    ctx.lineTo(1920, 1080);
+    ctx.lineTo(0, 1080);
+    ctx.closePath();
+    ctx.fill();
+
+    // 地面透视纵向线
+    ctx.strokeStyle = '#B8AFA1';
+    ctx.lineWidth = 3;
+    const floorRays = [-1, -0.55, 0, 0.55, 1];
+    for (const r of floorRays) {
+      ctx.beginPath();
+      ctx.moveTo(VPX + r * 115, VPY + 105);
+      ctx.lineTo(VPX + r * 960, 1080);
+      ctx.stroke();
+    }
+
+    // 地面横向流动线条（随 dist 向后流向镜头底部）
+    const numTiles = 10;
+    for (let i = 0; i < numTiles; i++) {
+      // z 从近(0.18)到远(1.0)循环向近处靠近
+      const raw = ((i / numTiles) - (dist * 0.42)) % 1;
+      const z = 1 - (raw < 0 ? raw + 1 : raw); // 0=最远，1=最近
+      const persp = Math.pow(z, 2.3);
+      const y = VPY + 105 + persp * (1080 - (VPY + 105));
+      const halfW = 115 + persp * (960 - 115);
+      ctx.strokeStyle = 'rgba(130, 122, 110, 0.48)';
+      ctx.lineWidth = 1.5 + persp * 3;
+      ctx.beginPath();
+      ctx.moveTo(VPX - halfW, y);
+      ctx.lineTo(VPX + halfW, y);
+      ctx.stroke();
+    }
+
+    // 顶部横梁随 dist 向后滑出
+    for (let i = 0; i < 6; i++) {
+      const raw = ((i / 6) - (dist * 0.42)) % 1;
+      const z = 1 - (raw < 0 ? raw + 1 : raw);
+      const persp = Math.pow(z, 2.2);
+      const y = VPY - 85 - persp * (VPY - 40);
+      const halfW = 115 + persp * 940;
+      ctx.strokeStyle = '#B9B1A4';
+      ctx.lineWidth = 4 + persp * 14;
+      ctx.beginPath();
+      ctx.moveTo(VPX - halfW, y);
+      ctx.lineTo(VPX + halfW, y);
+      ctx.stroke();
+    }
+
+    // 两侧摊位：从远处小块不断变大，滑出左右边缘
+    const numStalls = 7;
+    const stallItems = [];
+    for (let i = 0; i < numStalls; i++) {
+      const cycle = (dist * 0.42 + i / numStalls) % 1; // 0=最远，1=滑出画面
+      stallItems.push({ z: cycle, idx: i });
+    }
+    // 远到近排序绘制
+    stallItems.sort((a, b) => a.z - b.z);
+
+    for (const item of stallItems) {
+      const p1 = Math.pow(item.z, 2.35);
+      const p2 = Math.pow(Math.min(1.08, item.z + 0.11), 2.35);
+
+      const xL1 = VPX - (115 + p1 * 960);
+      const xL2 = VPX - (115 + p2 * 960);
+      const xR1 = VPX + (115 + p1 * 960);
+      const xR2 = VPX + (115 + p2 * 960);
+
+      const yBot1 = VPY + 105 + p1 * (1080 - (VPY + 105));
+      const yBot2 = VPY + 105 + p2 * (1080 - (VPY + 105));
+      const yTop1 = VPY - 45 - p1 * 320;
+      const yTop2 = VPY - 45 - p2 * 320;
+
+      const awningCol = awningColors[item.idx % awningColors.length];
+      const awningColR = awningColors[(item.idx + 2) % awningColors.length];
+
+      // 左侧摊位墙体 + 货架 + 雨棚
+      ctx.fillStyle = '#C9C0B3';
+      ctx.beginPath();
+      ctx.moveTo(xL1, yTop1); ctx.lineTo(xL2, yTop2);
+      ctx.lineTo(xL2, yBot2); ctx.lineTo(xL1, yBot1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#9E9689';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 左侧台面
+      const yCounter1 = yBot1 - (yBot1 - yTop1) * 0.36;
+      const yCounter2 = yBot2 - (yBot2 - yTop2) * 0.36;
+      ctx.fillStyle = '#A88E71';
+      ctx.beginPath();
+      ctx.moveTo(xL1, yCounter1); ctx.lineTo(xL2, yCounter2);
+      ctx.lineTo(xL2, yBot2); ctx.lineTo(xL1, yBot1);
+      ctx.closePath();
+      ctx.fill();
+
+      // 左侧雨棚
+      const yAwn1 = yTop1 + (yBot1 - yTop1) * 0.22;
+      const yAwn2 = yTop2 + (yBot2 - yTop2) * 0.22;
+      ctx.fillStyle = awningCol;
+      ctx.beginPath();
+      ctx.moveTo(xL1, yTop1); ctx.lineTo(xL2, yTop2);
+      ctx.lineTo(xL2 + (xL1 - xL2) * -0.12, yAwn2);
+      ctx.lineTo(xL1 + (xL2 - xL1) * -0.12, yAwn1);
+      ctx.closePath();
+      ctx.fill();
+
+      // 右侧摊位墙体 + 货架 + 雨棚
+      ctx.fillStyle = '#C5BCB0';
+      ctx.beginPath();
+      ctx.moveTo(xR1, yTop1); ctx.lineTo(xR2, yTop2);
+      ctx.lineTo(xR2, yBot2); ctx.lineTo(xR1, yBot1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#9E9689';
+      ctx.stroke();
+
+      ctx.fillStyle = '#A3896C';
+      ctx.beginPath();
+      ctx.moveTo(xR1, yCounter1); ctx.lineTo(xR2, yCounter2);
+      ctx.lineTo(xR2, yBot2); ctx.lineTo(xR1, yBot1);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = awningColR;
+      ctx.beginPath();
+      ctx.moveTo(xR1, yTop1); ctx.lineTo(xR2, yTop2);
+      ctx.lineTo(xR2 + (xR1 - xR2) * -0.12, yAwn2);
+      ctx.lineTo(xR1 + (xR2 - xR1) * -0.12, yAwn1);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  function drawWalker(dist, stopBlend) {
+    // 走路轻微上下起伏（7-8s 随减速平滑归零）
+    const moveAmp = 1 - stopBlend;
+    const bob = Math.abs(Math.sin(dist * Math.PI * 1.9)) * -12 * moveAmp;
+    const stride = Math.sin(dist * Math.PI * 1.9) * 14 * moveAmp;
+
+    // 人物高度占画面一半（约 540px），始终居于画面正中，大小不变
+    ctx.save();
+    ctx.translate(960, 880 + bob);
+
+    // 脚底投影
+    ctx.fillStyle = 'rgba(42, 38, 34, 0.22)';
+    ctx.beginPath();
+    ctx.ellipse(0, 10 - bob * 0.4, 82, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 双腿（随迈步有轻微高低交替）
+    ctx.fillStyle = '#2F3B44';
+    ctx.beginPath();
+    ctx.roundRect(-52, -210 + Math.max(0, stride), 42, 210 - Math.max(0, stride), 10);
+    ctx.roundRect(10, -210 + Math.max(0, -stride), 42, 210 - Math.max(0, -stride), 10);
+    ctx.fill();
+
+    // 外套躯干
+    ctx.fillStyle = '#3B5463';
+    ctx.beginPath();
+    ctx.roundRect(-84, -420, 168, 228, 34);
+    ctx.fill();
+
+    // 双臂
+    ctx.fillStyle = '#334957';
+    ctx.beginPath();
+    ctx.roundRect(-108, -402 + stride * 0.4, 30, 162, 14);
+    ctx.roundRect(78, -402 - stride * 0.4, 30, 162, 14);
+    ctx.fill();
+
+    // 背包（暖砖红强调色，背面视觉锚点）
+    ctx.fillStyle = '#C66B42';
+    ctx.beginPath();
+    ctx.roundRect(-64, -400, 128, 174, 24);
+    ctx.fill();
+    ctx.fillStyle = '#A95632';
+    ctx.beginPath();
+    ctx.roundRect(-52, -312, 104, 72, 14);
+    ctx.fill();
+    // 背包顶盖与肩带
+    ctx.fillStyle = '#8F4628';
+    ctx.fillRect(-52, -396, 104, 14);
+
+    // 头部与短发背影
+    ctx.fillStyle = '#D9B594';
+    ctx.fillRect(-20, -456, 40, 42);
+    ctx.fillStyle = '#2C2A28';
+    ctx.beginPath();
+    ctx.arc(0, -492, 50, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.clearRect(0, 0, 1920, 1080);
+    const dist = getDist(t);
+    const stopBlend = span(t, 7.0, 8.0);
+    drawCorridor(dist);
+    drawWalker(dist, stopBlend);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

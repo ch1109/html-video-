@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>拉远交代环境</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EAE4D9; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 平滑插值
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const smooth = (x) => x * x * (3 - 2 * x);
+
+  function drawSkyAndFarStreet(scaleFar) {
+    ctx.save();
+    ctx.translate(960, 560);
+    ctx.scale(scaleFar, scaleFar);
+    ctx.translate(-960, -560);
+
+    // 暖灰天空
+    ctx.fillStyle = '#E8E2D6';
+    ctx.fillRect(-400, -300, 2720, 860);
+
+    // 远处老街建筑轮廓（低饱和蓝灰）
+    const farHouses = [
+      { x: 120, y: 290, w: 220, h: 310, roof: 50, col: '#B5AEA3' },
+      { x: 340, y: 260, w: 250, h: 340, roof: 55, col: '#A8A196' },
+      { x: 590, y: 310, w: 210, h: 290, roof: 42, col: '#BCB6AB' },
+      { x: 800, y: 330, w: 320, h: 270, roof: 36, col: '#C4BEB3' },
+      { x: 1120, y: 300, w: 230, h: 300, roof: 46, col: '#B0A99E' },
+      { x: 1350, y: 255, w: 260, h: 345, roof: 58, col: '#A49D92' },
+      { x: 1610, y: 285, w: 220, h: 315, roof: 48, col: '#B7B0A5' }
+    ];
+    for (const h of farHouses) {
+      ctx.fillStyle = h.col;
+      ctx.fillRect(h.x, h.y, h.w, h.h);
+      ctx.fillStyle = '#53606B';
+      ctx.beginPath();
+      ctx.moveTo(h.x - 16, h.y);
+      ctx.lineTo(h.x + h.w / 2, h.y - h.roof);
+      ctx.lineTo(h.x + h.w + 16, h.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawMidStreet(scaleMid) {
+    ctx.save();
+    ctx.translate(960, 620);
+    ctx.scale(scaleMid, scaleMid);
+    ctx.translate(-960, -620);
+
+    // 街道石板地面
+    ctx.fillStyle = '#D5CEC2';
+    ctx.fillRect(-400, 590, 2720, 750);
+
+    // 路面石板横线
+    ctx.strokeStyle = '#C2BAAF';
+    ctx.lineWidth = 2;
+    const rows = [625, 670, 725, 795, 880, 980];
+    for (const y of rows) {
+      ctx.beginPath();
+      ctx.moveTo(-200, y);
+      ctx.lineTo(2120, y);
+      ctx.stroke();
+    }
+
+    // 左侧紧闭卷帘门的老房子
+    ctx.fillStyle = '#CFC7BA';
+    ctx.fillRect(90, 220, 420, 470);
+    ctx.fillStyle = '#3F5263';
+    ctx.beginPath();
+    ctx.moveTo(60, 220);
+    ctx.lineTo(540, 220);
+    ctx.lineTo(500, 150);
+    ctx.lineTo(100, 150);
+    ctx.closePath();
+    ctx.fill();
+    // 紧闭木门与窗
+    ctx.fillStyle = '#8B8378';
+    ctx.fillRect(150, 420, 130, 270);
+    ctx.fillRect(320, 420, 140, 270);
+    ctx.strokeStyle = '#6D665C';
+    ctx.lineWidth = 3;
+    for (let y = 445; y < 680; y += 22) {
+      ctx.beginPath();
+      ctx.moveTo(154, y); ctx.lineTo(276, y);
+      ctx.moveTo(324, y); ctx.lineTo(456, y);
+      ctx.stroke();
+    }
+    // 二楼灰窗
+    ctx.fillStyle = '#536270';
+    ctx.fillRect(170, 270, 90, 95);
+    ctx.fillRect(340, 270, 90, 95);
+
+    // 右侧紧闭的老房子
+    ctx.fillStyle = '#CBC3B6';
+    ctx.fillRect(1410, 210, 420, 480);
+    ctx.fillStyle = '#3F5263';
+    ctx.beginPath();
+    ctx.moveTo(1380, 210);
+    ctx.lineTo(1860, 210);
+    ctx.lineTo(1820, 140);
+    ctx.lineTo(1420, 140);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#867E73';
+    ctx.fillRect(1470, 415, 145, 275);
+    ctx.fillRect(1650, 415, 130, 275);
+    ctx.strokeStyle = '#6B645A';
+    for (let y = 440; y < 680; y += 22) {
+      ctx.beginPath();
+      ctx.moveTo(1474, y); ctx.lineTo(1611, y);
+      ctx.moveTo(1654, y); ctx.lineTo(1776, y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#536270';
+    ctx.fillRect(1495, 265, 90, 95);
+    ctx.fillRect(1665, 265, 90, 95);
+
+    // 空旷街道中间的小树盆与墙影
+    ctx.fillStyle = 'rgba(46, 44, 40, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(960, 815, 260, 36, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawStallAndCobbler(scaleNear, t) {
+    // 锚点对准修鞋的手与鞋中心 (960, 680)
+    ctx.save();
+    ctx.translate(960, 650);
+    ctx.scale(scaleNear, scaleNear);
+    ctx.translate(-960, -680);
+
+    // 撑着的大布伞（主强调色暖砖红，整条灰街唯一亮色）
+    ctx.strokeStyle = '#4B443D';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(1065, 455);
+    ctx.lineTo(1065, 805);
+    ctx.stroke();
+
+    ctx.fillStyle = '#C85A32';
+    ctx.beginPath();
+    ctx.moveTo(775, 488);
+    ctx.quadraticCurveTo(960, 372, 1145, 488);
+    ctx.closePath();
+    ctx.fill();
+    // 伞面分瓣线条
+    ctx.strokeStyle = '#9F4222';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(960, 418); ctx.lineTo(860, 488);
+    ctx.moveTo(960, 418); ctx.lineTo(960, 488);
+    ctx.moveTo(960, 418); ctx.lineTo(1060, 488);
+    ctx.stroke();
+
+    // 矮木凳与修鞋匠身体（总高约 270px，占 1080 的 1/4）
+    // 木凳
+    ctx.fillStyle = '#8B6B4C';
+    ctx.fillRect(835, 742, 86, 16);
+    ctx.fillRect(845, 758, 12, 46);
+    ctx.fillRect(900, 758, 12, 46);
+
+    // 修鞋匠腿与裤子
+    ctx.fillStyle = '#334658';
+    ctx.beginPath();
+    ctx.moveTo(860, 738);
+    ctx.lineTo(936, 738);
+    ctx.lineTo(945, 798);
+    ctx.lineTo(912, 798);
+    ctx.lineTo(902, 755);
+    ctx.lineTo(860, 755);
+    ctx.closePath();
+    ctx.fill();
+
+    // 修鞋匠上身与深蓝围裙
+    ctx.fillStyle = '#465D73';
+    ctx.beginPath();
+    ctx.roundRect(845, 615, 76, 128, 18);
+    ctx.fill();
+    ctx.fillStyle = '#2E3D4B';
+    ctx.fillRect(862, 650, 56, 92);
+
+    // 头部（低头专注看手里的鞋）
+    ctx.fillStyle = '#DFB995';
+    ctx.beginPath();
+    ctx.arc(898, 588, 25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4A4743';
+    ctx.beginPath();
+    ctx.arc(893, 582, 25, Math.PI * 0.9, Math.PI * 2.05);
+    ctx.fill();
+
+    // 木质修鞋工作台
+    ctx.fillStyle = '#9D7B57';
+    ctx.fillRect(928, 695, 138, 18);
+    ctx.fillStyle = '#7E6042';
+    ctx.fillRect(940, 713, 14, 92);
+    ctx.fillRect(1042, 713, 14, 92);
+    // 工作台上的工具盒与线轴
+    ctx.fillStyle = '#536270';
+    ctx.fillRect(1018, 668, 36, 27);
+    ctx.fillStyle = '#C85A32';
+    ctx.fillRect(1002, 678, 10, 17);
+
+    // 特写核心：正在缝的旧皮鞋与修鞋的手（锚点在 960, 680 附近）
+    // 皮鞋
+    ctx.fillStyle = '#6E4832';
+    ctx.beginPath();
+    ctx.moveTo(932, 694);
+    ctx.lineTo(996, 694);
+    ctx.quadraticCurveTo(1004, 678, 984, 672);
+    ctx.lineTo(962, 665);
+    ctx.lineTo(942, 658);
+    ctx.lineTo(930, 674);
+    ctx.closePath();
+    ctx.fill();
+    // 鞋底边线
+    ctx.fillStyle = '#3B281E';
+    ctx.fillRect(931, 690, 66, 6);
+    // 缝线针脚
+    ctx.strokeStyle = '#EFE9DD';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(940, 682);
+    ctx.quadraticCurveTo(964, 680, 988, 684);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 缝鞋的手（带细微规律拉线动作）
+    const stitch = Math.sin(t * Math.PI * 2.2) * 4;
+    // 左手扶鞋
+    ctx.fillStyle = '#E0BA96';
+    ctx.beginPath();
+    ctx.roundRect(916, 664, 24, 15, 6);
+    ctx.fill();
+    // 右手拿针拉线
+    ctx.beginPath();
+    ctx.roundRect(962 + stitch, 654 - Math.abs(stitch) * 0.6, 22, 14, 6);
+    ctx.fill();
+    // 针与线
+    ctx.strokeStyle = '#EFE9DD';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(958, 680);
+    ctx.lineTo(973 + stitch, 660 - Math.abs(stitch) * 0.6);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.clearRect(0, 0, 1920, 1080);
+    // 0-1.5s 静止特写；1.5-6.5s 匀速后退；6.5-8s 停稳
+    const p = span(t, 1.5, 6.5);
+    // 近处缩小得快（9.5 -> 1.0），中景次之（2.8 -> 1.0），远景最慢（1.45 -> 1.0）
+    const scaleNear = lerp(9.5, 1.0, p);
+    // 开头镜头微微朝下，背景只有地面；退到六成时抬平，街道才露出来
+    const tilt = 620 * (1 - smooth(clamp(p / 0.6)));
+    const scaleMid  = lerp(2.8, 1.0, p);
+    const scaleFar  = lerp(1.45, 1.0, p);
+
+    ctx.save();
+    ctx.translate(0, -tilt);
+    drawSkyAndFarStreet(scaleFar);
+    drawMidStreet(scaleMid);
+    ctx.restore();
+    drawStallAndCobbler(scaleNear, t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

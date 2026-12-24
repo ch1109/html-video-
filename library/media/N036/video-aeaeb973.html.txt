@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G205-03</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #D9D5CC;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 9;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  function drawTalkingHead(t, shifted) {
+    // Warm neutral study room backdrop
+    ctx.fillStyle = '#DED9CE';
+    ctx.fillRect(0, 0, W, 720);
+    // Bookshelf in background
+    ctx.fillStyle = '#B8AD9E';
+    ctx.fillRect(210, 140, 390, 520);
+    ctx.fillStyle = '#8F8272';
+    for (var sy = 250; sy <= 550; sy += 150) {
+      ctx.fillRect(210, sy, 390, 14);
+    }
+    // Simple books on shelves
+    var bCols = ['#52697A', '#A85C45', '#6E8264', '#C49D62'];
+    for (var b = 0; b < 8; b++) {
+      ctx.fillStyle = bCols[b % bCols.length];
+      ctx.fillRect(235 + b * 42, 175 + (b % 2) * 14, 30, 75 - (b % 2) * 14);
+      ctx.fillRect(235 + b * 42, 325 + ((b + 1) % 2) * 12, 30, 75 - ((b + 1) % 2) * 12);
+    }
+
+    // Framed picture on right wall
+    ctx.fillStyle = '#8E8274';
+    ctx.fillRect(1420, 180, 260, 310);
+    ctx.fillStyle = '#F2ECE1';
+    ctx.fillRect(1436, 196, 228, 278);
+
+    // Wooden desk foreground
+    ctx.fillStyle = '#A8825C';
+    ctx.fillRect(0, 700, W, 380);
+    ctx.fillStyle = '#8D6A49';
+    ctx.fillRect(0, 700, W, 18);
+
+    // Closed notebook sitting on desk
+    ctx.fillStyle = '#4B6373';
+    ctx.fillRect(1170, 745, 220, 110);
+    ctx.fillStyle = '#EFECE4';
+    ctx.fillRect(1176, 751, 208, 98);
+
+    // Speaker position: jump cut visibly shifts head/shoulders horizontally & tilts head!
+    var dx = shifted ? 58 : -46;
+    var tilt = shifted ? 0.08 : -0.06;
+    var cx = 960 + dx;
+    var cy = 700;
+
+    // Shoulders & slate sweater
+    ctx.fillStyle = '#3C4D5C';
+    ctx.beginPath();
+    ctx.moveTo(cx - 210, cy);
+    ctx.quadraticCurveTo(cx - 190, cy - 230, cx, cy - 245);
+    ctx.quadraticCurveTo(cx + 190, cy - 230, cx + 210, cy);
+    ctx.closePath();
+    ctx.fill();
+    // Shirt collar
+    ctx.fillStyle = '#F2EFE8';
+    ctx.beginPath();
+    ctx.moveTo(cx - 56, cy - 242);
+    ctx.lineTo(cx, cy - 190);
+    ctx.lineTo(cx + 56, cy - 242);
+    ctx.closePath();
+    ctx.fill();
+
+    // Head with tilt
+    ctx.save();
+    ctx.translate(cx, cy - 255);
+    ctx.rotate(tilt);
+
+    // Neck
+    ctx.fillStyle = '#DFB394';
+    ctx.fillRect(-32, -32, 64, 52);
+    // Face
+    ctx.fillStyle = '#E6BC9E';
+    ctx.beginPath();
+    ctx.ellipse(0, -118, 92, 112, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Hair
+    ctx.fillStyle = '#2B2521';
+    ctx.beginPath();
+    ctx.arc(0, -142, 95, Math.PI * 0.95, Math.PI * 2.05);
+    ctx.fill();
+    ctx.fillRect(-94, -155, 22, 48);
+    ctx.fillRect(72, -155, 22, 48);
+    // Eyes
+    ctx.fillStyle = '#24201E';
+    ctx.beginPath();
+    ctx.arc(-34, -124, 7.5, 0, Math.PI * 2);
+    ctx.arc(34, -124, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Deterministic speaking mouth movement
+    var mouthH = 6 + Math.abs(Math.sin(t * 9.5)) * 12;
+    ctx.fillStyle = '#9C5A4C';
+    ctx.beginPath();
+    ctx.ellipse(0, -64, 24, mouthH, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawNotebookInsert(t) {
+    // 1.5s B-roll close-up (5.6-7.1s): hands opening a linen notebook on desk
+    var p = Math.max(0, Math.min(1, (t - 5.6) / 1.5));
+    var openFrac = Math.min(1, p * 1.15); // page turns smoothly from right to left
+
+    // Warm wooden desk close-up surface
+    ctx.fillStyle = '#B58E67';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(85, 58, 34, 0.14)';
+    for (var gy = 140; gy < H; gy += 160) {
+      ctx.fillRect(0, gy, W, 5);
+    }
+
+    // Pen resting on upper right of desk
+    ctx.fillStyle = '#333840';
+    ctx.fillRect(1420, 210, 260, 22);
+    ctx.fillStyle = '#D5A958';
+    ctx.fillRect(1420, 210, 42, 22);
+
+    // Notebook shadow
+    ctx.fillStyle = 'rgba(42, 28, 16, 0.22)';
+    ctx.fillRect(496, 226, 956, 560);
+
+    // Linen notebook cover & spread pages
+    var bx = 480, by = 210, bw = 960, bh = 560;
+    var spineX = bx + bw * 0.5;
+    ctx.fillStyle = '#4B6373';
+    ctx.fillRect(bx, by, bw, bh);
+
+    // Left page
+    ctx.fillStyle = '#F4EFE4';
+    ctx.fillRect(bx + 20, by + 20, bw * 0.5 - 24, bh - 40);
+    // Right page
+    ctx.fillStyle = '#FAF7F0';
+    ctx.fillRect(spineX + 4, by + 20, bw * 0.5 - 24, bh - 40);
+
+    // Ruled lines on both pages
+    ctx.strokeStyle = 'rgba(130, 142, 152, 0.30)';
+    ctx.lineWidth = 2;
+    for (var ly = by + 76; ly < by + bh - 46; ly += 42) {
+      ctx.beginPath();
+      ctx.moveTo(bx + 54, ly); ctx.lineTo(spineX - 34, ly);
+      ctx.moveTo(spineX + 34, ly); ctx.lineTo(bx + bw - 54, ly);
+      ctx.stroke();
+    }
+
+    // Turning page flap sweeping smoothly from right toward left
+    var pageW = (bw * 0.5 - 24) * Math.cos(openFrac * Math.PI);
+    ctx.fillStyle = pageW >= 0 ? '#EFE9DB' : '#F6F2E8';
+    ctx.fillRect(spineX, by + 20, pageW, bh - 40);
+    ctx.strokeStyle = '#C8C0B0';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(spineX, by + 20, pageW, bh - 40);
+
+    // Center spine shadow
+    ctx.fillStyle = 'rgba(40, 44, 48, 0.22)';
+    ctx.fillRect(spineX - 5, by + 20, 10, bh - 40);
+
+    // Left hand steadying notebook
+    ctx.fillStyle = '#DFB394';
+    ctx.beginPath();
+    ctx.ellipse(540, 620, 76, 52, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#3C4D5C';
+    ctx.fillRect(360, 640, 160, 180);
+
+    // Right hand smoothly lifting & turning the page
+    var rhX = spineX + pageW * 0.72 + 40;
+    var rhY = 580 - Math.sin(openFrac * Math.PI) * 55;
+    ctx.fillStyle = '#DFB394';
+    ctx.beginPath();
+    ctx.ellipse(rhX, rhY, 72, 48, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#3C4D5C';
+    ctx.fillRect(rhX + 45, rhY + 35, 190, 220);
+  }
+
+  function drawCornerBadge(text, isRescue) {
+    ctx.save();
+    ctx.fillStyle = isRescue ? 'rgba(46, 91, 70, 0.90)' : 'rgba(168, 72, 54, 0.90)';
+    ctx.fillRect(120, 96, 210, 62);
+    ctx.fillStyle = '#F7F5F0';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 225, 128);
+    ctx.restore();
+  }
+
+  function drawTimeline(t) {
+    var x0 = 120, y0 = 916, tw = 1680;
+    var trackH = 30;
+    var gap = 8;
+    var audioY = y0 + trackH + gap;
+    var playX = x0 + tw * (t / window.DURATION);
+
+    // Dark translucent container
+    ctx.fillStyle = 'rgba(24, 26, 30, 0.88)';
+    ctx.fillRect(x0 - 16, y0 - 14, tw + 32, trackH * 2 + gap + 28);
+
+    // === VIDEO TRACK (TOP ROW) ===
+    var x2 = x0 + tw * (2.0 / 9.0);
+    var x4 = x0 + tw * (4.0 / 9.0);
+    var x56 = x0 + tw * (5.6 / 9.0);
+    var x65 = x0 + tw * (6.5 / 9.0);
+    var x71 = x0 + tw * (7.1 / 9.0);
+    var x9 = x0 + tw;
+
+    // Pass 1 speaking clips (0-2, 2-4) with exposed jump cut at 2.0s
+    ctx.fillStyle = t < 2.0 ? '#5E7C94' : '#3C4F5E';
+    ctx.fillRect(x0, y0, x2 - x0 - 2, trackH);
+    ctx.fillStyle = (t >= 2.0 && t < 4.0) ? '#5E7C94' : '#3C4F5E';
+    ctx.fillRect(x2 + 2, y0, x4 - x2 - 6, trackH);
+
+    // Pass 2 speaking clips (4-6.5, 6.5-9) with B-roll insert covering 5.6-7.1s
+    ctx.fillStyle = (t >= 4.0 && t < 5.6) ? '#5E7C94' : '#3C4F5E';
+    ctx.fillRect(x4 + 4, y0, x56 - x4 - 4, trackH);
+    ctx.fillStyle = (t >= 7.1) ? '#5E7C94' : '#3C4F5E';
+    ctx.fillRect(x71, y0, x9 - x71, trackH);
+
+    // B-roll insert clip block (5.6-7.1s) in distinct warm green covering the cut at 6.5s
+    ctx.fillStyle = (t >= 5.6 && t < 7.1) ? '#4B8B6B' : '#315C47';
+    ctx.fillRect(x56, y0 - 4, x71 - x56, trackH + 4);
+
+    // Red jump-cut marker at t=2.0s, divider at t=4.0s
+    ctx.fillStyle = '#E0644E';
+    ctx.fillRect(x2 - 2, y0 - 4, 4, trackH + 8);
+    ctx.fillStyle = '#F5F2EA';
+    ctx.fillRect(x4 - 2, y0 - 6, 4, trackH * 2 + gap + 12);
+
+    // === CONTINUOUS AUDIO TRACK (BOTTOM ROW) ===
+    // Pass 1 audio (has a small break at 2.0s)
+    ctx.fillStyle = '#3E534A';
+    ctx.fillRect(x0, audioY, x2 - x0 - 2, trackH);
+    ctx.fillRect(x2 + 2, audioY, x4 - x2 - 6, trackH);
+
+    // Pass 2 audio: COMPLETELY CONTINUOUS UNBROKEN BAR underneath the 5.6-7.1s insert!
+    ctx.fillStyle = '#4B7A65';
+    ctx.fillRect(x4 + 4, audioY, x9 - x4 - 4, trackH);
+
+    // Deterministic continuous waveform bars inside audio track
+    ctx.fillStyle = 'rgba(235, 245, 240, 0.72)';
+    for (var wx = x0 + 10; wx < x9 - 8; wx += 14) {
+      if (Math.abs(wx - x4) < 8) continue;
+      var h = 6 + Math.abs(Math.sin(wx * 0.085) * Math.cos(wx * 0.031)) * 16;
+      ctx.fillRect(wx, audioY + (trackH - h) * 0.5, 6, h);
+    }
+
+    // Moving playhead needle across both video & audio tracks
+    ctx.fillStyle = '#E8B04A';
+    ctx.fillRect(playX - 2, y0 - 10, 4, trackH * 2 + gap + 20);
+    ctx.beginPath();
+    ctx.moveTo(playX - 8, y0 - 14);
+    ctx.lineTo(playX + 8, y0 - 14);
+    ctx.lineTo(playX, y0 - 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  window.render = function (t) {
+    if (t < 4.0) {
+      // Pass 1: Direct jump cut at t = 2.0s
+      drawTalkingHead(t, t >= 2.0);
+      drawCornerBadge('直接剪', false);
+    } else {
+      // Pass 2: Insert 1.5s close-up (5.6-7.1s) covering the jump cut
+      if (t >= 5.6 && t < 7.1) {
+        drawNotebookInsert(t);
+      } else {
+        drawTalkingHead(t, t >= 7.1);
+      }
+      drawCornerBadge('插入特写', true);
+    }
+    drawTimeline(t);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

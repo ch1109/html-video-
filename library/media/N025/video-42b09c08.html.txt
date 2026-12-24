@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G202-02</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #2C2E31;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 7;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+  var VPX = W * 0.5;
+  var VPY = H * 0.48;
+
+  // Corridor physical dimensions (meters)
+  var CORR_W = 4.6;
+  var CORR_H = 3.4;
+  var CAM_Y = 1.52;
+  var PERSON_H = 1.72;
+  var CORR_LEN = 22.0; // distance behind person to far door
+
+  // Focal constant so person height is strictly 40% of screen height (432px)
+  // screen_h = PERSON_H * f / d = 432 => f / d = 432 / 1.72
+  var F_OVER_D = (H * 0.40) / PERSON_H;
+
+  function easeInOutCubic(x) {
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+
+  function proj(x, y, z, f) {
+    return {
+      x: VPX + (x * f) / z,
+      y: VPY - ((y - CAM_Y) * f) / z
+    };
+  }
+
+  window.render = function (t) {
+    // Dolly-zoom curve: 0-1.5s still, 1.5-4.5s d shrinks 12 -> 2.1, 4.5-7s still
+    // At d=12, z_door=34 -> door scale ~ 12/34 = 0.353
+    // At d=2.1, z_door=24.1 -> door scale ~ 2.1/24.1 = 0.0871 (~1/4.05 of original!)
+    var p = 0;
+    if (t > 1.5 && t < 4.5) {
+      p = easeInOutCubic((t - 1.5) / 3.0);
+    } else if (t >= 4.5) {
+      p = 1;
+    }
+    var d = 12.0 + (2.1 - 12.0) * p;
+    var f = F_OVER_D * d;
+
+    var zNear = 0.35; // 墙和地面一直延伸到镜头跟前，画面两侧不会露空
+    var zFar = d + CORR_LEN;
+
+    // Far end wall rectangle
+    var fTL = proj(-CORR_W / 2, CORR_H, zFar, f);
+    var fTR = proj( CORR_W / 2, CORR_H, zFar, f);
+    var fBR = proj( CORR_W / 2, 0,      zFar, f);
+    var fBL = proj(-CORR_W / 2, 0,      zFar, f);
+
+    // Near outer corners (screen edges extended)
+    var nTL = proj(-CORR_W / 2, CORR_H, zNear, f);
+    var nTR = proj( CORR_W / 2, CORR_H, zNear, f);
+    var nBR = proj( CORR_W / 2, 0,      zNear, f);
+    var nBL = proj(-CORR_W / 2, 0,      zNear, f);
+
+    // Ceiling
+    var ceilGrad = ctx.createLinearGradient(0, 0, 0, fTL.y);
+    ceilGrad.addColorStop(0, '#B9B5AC');
+    ceilGrad.addColorStop(1, '#7D7A73');
+    ctx.fillStyle = ceilGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Floor
+    var floorGrad = ctx.createLinearGradient(0, fBL.y, 0, H);
+    floorGrad.addColorStop(0, '#4E5054');
+    floorGrad.addColorStop(1, '#7B7E82');
+    ctx.fillStyle = floorGrad;
+    ctx.beginPath();
+    ctx.moveTo(fBL.x, fBL.y);
+    ctx.lineTo(fBR.x, fBR.y);
+    ctx.lineTo(nBR.x, nBR.y);
+    ctx.lineTo(nBL.x, nBL.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Left wall
+    var lwGrad = ctx.createLinearGradient(0, 0, fTL.x, 0);
+    lwGrad.addColorStop(0, '#D4CEC3');
+    lwGrad.addColorStop(1, '#8F8A80');
+    ctx.fillStyle = lwGrad;
+    ctx.beginPath();
+    ctx.moveTo(nTL.x, nTL.y);
+    ctx.lineTo(fTL.x, fTL.y);
+    ctx.lineTo(fBL.x, fBL.y);
+    ctx.lineTo(nBL.x, nBL.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right wall
+    var rwGrad = ctx.createLinearGradient(W, 0, fTR.x, 0);
+    rwGrad.addColorStop(0, '#CFC9BE');
+    rwGrad.addColorStop(1, '#888379');
+    ctx.fillStyle = rwGrad;
+    ctx.beginPath();
+    ctx.moveTo(nTR.x, nTR.y);
+    ctx.lineTo(fTR.x, fTR.y);
+    ctx.lineTo(fBR.x, fBR.y);
+    ctx.lineTo(nBR.x, nBR.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ceiling & floor perspective seam lines
+    ctx.strokeStyle = 'rgba(42, 44, 48, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(nTL.x, nTL.y); ctx.lineTo(fTL.x, fTL.y);
+    ctx.moveTo(nTR.x, nTR.y); ctx.lineTo(fTR.x, fTR.y);
+    ctx.moveTo(nBL.x, nBL.y); ctx.lineTo(fBL.x, fBL.y);
+    ctx.moveTo(nBR.x, nBR.y); ctx.lineTo(fBR.x, fBR.y);
+    ctx.stroke();
+
+    // Floor tiles / baseboard perspective lines & side doorframes
+    // Doorframes placed every 2.2m behind the person (and 1 slightly ahead)
+    for (var k = 9; k >= 0; k--) {
+      var z1 = d + 1.2 + k * 2.15;
+      var z2 = z1 + 1.15;
+      if (z2 > zFar - 0.3) continue;
+
+      // Overhead ceiling beam at z1
+      var cL = proj(-CORR_W / 2, CORR_H, z1, f);
+      var cR = proj( CORR_W / 2, CORR_H, z1, f);
+      var cL2 = proj(-CORR_W / 2, CORR_H - 0.14, z1, f);
+      var cR2 = proj( CORR_W / 2, CORR_H - 0.14, z1, f);
+      ctx.fillStyle = '#6C6963';
+      ctx.beginPath();
+      ctx.moveTo(cL.x, cL.y); ctx.lineTo(cR.x, cR.y);
+      ctx.lineTo(cR2.x, cR2.y); ctx.lineTo(cL2.x, cL2.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Floor transverse joint line
+      var flL = proj(-CORR_W / 2, 0, z1, f);
+      var flR = proj( CORR_W / 2, 0, z1, f);
+      ctx.strokeStyle = 'rgba(45, 47, 50, 0.25)';
+      ctx.lineWidth = Math.max(1, 3.2 * (d / z1));
+      ctx.beginPath();
+      ctx.moveTo(flL.x, flL.y);
+      ctx.lineTo(flR.x, flR.y);
+      ctx.stroke();
+
+      // Left & right side doorframes (height 2.35m)
+      var sides = [-1, 1];
+      for (var s = 0; s < 2; s++) {
+        var wx = sides[s] * (CORR_W / 2);
+        var dBL1 = proj(wx, 0, z1, f);
+        var dTL1 = proj(wx, 2.35, z1, f);
+        var dTR2 = proj(wx, 2.35, z2, f);
+        var dBR2 = proj(wx, 0, z2, f);
+
+        // Door recess fill
+        ctx.fillStyle = s === 0 ? '#5D5A54' : '#55524D';
+        ctx.beginPath();
+        ctx.moveTo(dBL1.x, dBL1.y);
+        ctx.lineTo(dTL1.x, dTL1.y);
+        ctx.lineTo(dTR2.x, dTR2.y);
+        ctx.lineTo(dBR2.x, dBR2.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Dark doorframe outline
+        ctx.strokeStyle = '#303236';
+        ctx.lineWidth = Math.max(1.5, 5.5 * (d / z1));
+        ctx.beginPath();
+        ctx.moveTo(dBL1.x, dBL1.y);
+        ctx.lineTo(dTL1.x, dTL1.y);
+        ctx.lineTo(dTR2.x, dTR2.y);
+        ctx.lineTo(dBR2.x, dBR2.y);
+        ctx.stroke();
+      }
+    }
+
+    // Far end wall
+    ctx.fillStyle = '#6E6B65';
+    ctx.beginPath();
+    ctx.moveTo(fTL.x, fTL.y);
+    ctx.lineTo(fTR.x, fTR.y);
+    ctx.lineTo(fBR.x, fBR.y);
+    ctx.lineTo(fBL.x, fBL.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Far end glowing amber doorway (shrinks to 1/4 size!)
+    var edW = 1.45;
+    var edH = 2.45;
+    var eTL = proj(-edW / 2, edH, zFar, f);
+    var eTR = proj( edW / 2, edH, zFar, f);
+    var eBR = proj( edW / 2, 0,   zFar, f);
+    var eBL = proj(-edW / 2, 0,   zFar, f);
+
+    ctx.fillStyle = '#D6A65C';
+    ctx.beginPath();
+    ctx.moveTo(eTL.x, eTL.y);
+    ctx.lineTo(eTR.x, eTR.y);
+    ctx.lineTo(eBR.x, eBR.y);
+    ctx.lineTo(eBL.x, eBL.y);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = '#2B2D30';
+    ctx.lineWidth = Math.max(1.5, 4 * (f / zFar) / 250);
+    ctx.stroke();
+
+    // Warm light spill on floor just in front of far door
+    var spillL = proj(-edW * 0.7, 0, zFar - 2.6, f);
+    var spillR = proj( edW * 0.7, 0, zFar - 2.6, f);
+    var spGrad = ctx.createLinearGradient(0, eBL.y, 0, spillL.y);
+    spGrad.addColorStop(0, 'rgba(214, 166, 92, 0.36)');
+    spGrad.addColorStop(1, 'rgba(214, 166, 92, 0)');
+    ctx.fillStyle = spGrad;
+    ctx.beginPath();
+    ctx.moveTo(eBL.x, eBL.y);
+    ctx.lineTo(eBR.x, eBR.y);
+    ctx.lineTo(spillR.x, spillR.y);
+    ctx.lineTo(spillL.x, spillL.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Draw person (back view, centered, STRICTLY 40% screen height = 432px)
+    var pBot = proj(0, 0, d, f);
+    var pTop = proj(0, PERSON_H, d, f);
+    var ph = pBot.y - pTop.y; // exact 432px
+    var px = VPX;
+    var py = pBot.y;
+
+    // Soft shadow under feet
+    ctx.fillStyle = 'rgba(20, 22, 26, 0.32)';
+    ctx.beginPath();
+    ctx.ellipse(px, py + 4, ph * 0.16, ph * 0.028, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legs / trousers
+    ctx.fillStyle = '#1E242E';
+    ctx.fillRect(px - ph * 0.088, py - ph * 0.42, ph * 0.072, ph * 0.40);
+    ctx.fillRect(px + ph * 0.016, py - ph * 0.42, ph * 0.072, ph * 0.40);
+
+    // Shoes
+    ctx.fillStyle = '#14171C';
+    ctx.beginPath();
+    ctx.ellipse(px - ph * 0.052, py - ph * 0.012, ph * 0.044, ph * 0.016, 0, 0, Math.PI * 2);
+    ctx.ellipse(px + ph * 0.052, py - ph * 0.012, ph * 0.044, ph * 0.016, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Long dark navy coat torso (back view)
+    ctx.fillStyle = '#263140';
+    ctx.beginPath();
+    ctx.moveTo(px - ph * 0.145, py - ph * 0.78);
+    ctx.quadraticCurveTo(px, py - ph * 0.815, px + ph * 0.145, py - ph * 0.78);
+    ctx.lineTo(px + ph * 0.125, py - ph * 0.34);
+    ctx.lineTo(px - ph * 0.125, py - ph * 0.34);
+    ctx.closePath();
+    ctx.fill();
+
+    // Coat center seam & collar
+    ctx.strokeStyle = '#1B232E';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(px, py - ph * 0.77);
+    ctx.lineTo(px, py - ph * 0.35);
+    ctx.stroke();
+
+    // Left arm hanging naturally
+    ctx.fillStyle = '#202A38';
+    ctx.beginPath();
+    ctx.moveTo(px - ph * 0.142, py - ph * 0.76);
+    ctx.lineTo(px - ph * 0.175, py - ph * 0.47);
+    ctx.lineTo(px - ph * 0.125, py - ph * 0.46);
+    ctx.lineTo(px - ph * 0.105, py - ph * 0.74);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right arm (holding letter until 1.5s, slightly loosening after)
+    ctx.beginPath();
+    ctx.moveTo(px + ph * 0.142, py - ph * 0.76);
+    ctx.lineTo(px + ph * 0.182, py - ph * 0.48);
+    ctx.lineTo(px + ph * 0.132, py - ph * 0.47);
+    ctx.lineTo(px + ph * 0.105, py - ph * 0.74);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right hand
+    ctx.fillStyle = '#D9B294';
+    ctx.beginPath();
+    ctx.arc(px + ph * 0.160, py - ph * 0.468, ph * 0.022, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Neck & head (back view)
+    ctx.fillStyle = '#D0A789';
+    ctx.fillRect(px - ph * 0.032, py - ph * 0.84, ph * 0.064, ph * 0.06);
+    ctx.fillStyle = '#221E1C';
+    ctx.beginPath();
+    ctx.ellipse(px, py - ph * 0.905, ph * 0.072, ph * 0.088, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cream letter: held in right hand 0-1.5s, slips and flutters to floor 1.5-2.25s, rests on floor 2.25-7s
+    var lx, ly, lrot, lScaleY = 1;
+    if (t <= 1.5) {
+      lx = px + ph * 0.188;
+      ly = py - ph * 0.445;
+      lrot = 0.22;
+    } else if (t < 2.25) {
+      var u = (t - 1.5) / 0.75;
+      var fallY = u * u;
+      lx = px + ph * 0.188 + Math.sin(u * Math.PI * 2.2) * ph * 0.035 + u * ph * 0.04;
+      ly = (py - ph * 0.445) + (py - ph * 0.015 - (py - ph * 0.445)) * fallY;
+      lrot = 0.22 + u * 1.35 + Math.sin(u * Math.PI * 3) * 0.25;
+      lScaleY = 1 - 0.55 * u;
+    } else {
+      lx = px + ph * 0.228;
+      ly = py - ph * 0.012;
+      lrot = 0.15;
+      lScaleY = 0.36;
+    }
+
+    ctx.save();
+    ctx.translate(lx, ly);
+    ctx.rotate(lrot);
+    ctx.scale(1, lScaleY);
+    ctx.fillStyle = '#F5EFE4';
+    ctx.strokeStyle = '#C9BFA9';
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(-24, -15, 48, 30);
+    ctx.strokeRect(-24, -15, 48, 30);
+    ctx.beginPath();
+    ctx.moveTo(-24, -15);
+    ctx.lineTo(0, 3);
+    ctx.lineTo(24, -15);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

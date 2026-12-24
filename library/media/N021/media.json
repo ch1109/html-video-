@@ -1,0 +1,26 @@
+{
+  "id": "N021",
+  "items": [
+    {
+      "role": "video",
+      "subject": "升起俯看",
+      "alt": "8 秒 Canvas 演示：0–1 秒平视草帽农民背影（高 540px），地平线在 y=560；1–6.5 秒镜头垂直升高，地平线上移至 y=135，农民缩至 52px 落于下方，14 层水田与绿色田埂弧线铺满全屏；6.5–8 秒停稳。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "8 秒，梯田。0–1 秒：平视一个农民的背影，占画面高度一半，身后只见一条田埂。1–6.5 秒：镜头垂直升高，人慢慢缩小并移向画面下方，地平线上移，一层层弧形梯田从下往上铺开。6.5–8 秒：停稳，人只是一个小点，梯田的弧线铺满画面",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G201/升起俯看/h",
+      "file": "video-78a363e4.mp4",
+      "poster": "video-78a363e4.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-78a363e4.html.txt",
+      "sha": "5c1b11d5dee62939c40fb9f7465cfa1edb753ab3bd2d5bab063dd84ee6a13ff9",
+      "at": "2026-12-24T23:54:33"
+    }
+  ]
+}

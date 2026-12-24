@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G203-01</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #1B1E26;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 6;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  function drawDuskStreet() {
+    // Deep dusk sky gradient
+    var sky = ctx.createLinearGradient(0, 0, 0, 740);
+    sky.addColorStop(0, '#232A3B');
+    sky.addColorStop(0.55, '#3E465C');
+    sky.addColorStop(1, '#705D63');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, 740);
+
+    // Distant city buildings silhouette
+    ctx.fillStyle = '#2B303E';
+    var blds = [
+      [0, 310, 260, 440], [240, 250, 240, 500], [460, 340, 280, 410],
+      [720, 280, 230, 470], [930, 360, 290, 390], [1200, 240, 260, 510],
+      [1440, 320, 250, 430], [1670, 270, 260, 480]
+    ];
+    for (var i = 0; i < blds.length; i++) {
+      var b = blds[i];
+      ctx.fillRect(b[0], b[1], b[2], b[3]);
+    }
+
+    // Warm lit apartment windows
+    ctx.fillStyle = '#E0A85B';
+    var wins = [
+      [80, 420], [150, 420], [80, 500], [310, 350], [380, 350], [380, 430],
+      [560, 450], [630, 450], [800, 380], [800, 460], [1040, 460], [1110, 460],
+      [1290, 340], [1360, 340], [1290, 420], [1530, 430], [1740, 380], [1810, 460]
+    ];
+    for (var w = 0; w < wins.length; w++) {
+      ctx.fillRect(wins[w][0], wins[w][1], 36, 48);
+    }
+
+    // Wet dusk asphalt road & sidewalk
+    ctx.fillStyle = '#333640';
+    ctx.fillRect(0, 740, W, 90);
+    ctx.fillStyle = '#252831';
+    ctx.fillRect(0, 830, W, 250);
+    // Dashed center road stripe
+    ctx.fillStyle = '#6B6E75';
+    for (var rx = 90; rx < W; rx += 220) {
+      ctx.fillRect(rx, 945, 110, 10);
+    }
+
+    // Three warm streetlights with soft amber halos
+    var lamps = [340, 960, 1580];
+    for (var l = 0; l < lamps.length; l++) {
+      var lx = lamps[l];
+      ctx.fillStyle = '#1C1F27';
+      ctx.fillRect(lx - 7, 290, 14, 485);
+      ctx.fillRect(lx - 7, 290, 86, 12);
+      // Warm halo
+      var halo = ctx.createRadialGradient(lx + 72, 312, 8, lx + 72, 312, 165);
+      halo.addColorStop(0, 'rgba(244, 193, 104, 0.85)');
+      halo.addColorStop(0.35, 'rgba(235, 168, 78, 0.28)');
+      halo.addColorStop(1, 'rgba(235, 168, 78, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(lx + 72, 312, 165, 0, Math.PI * 2);
+      ctx.fill();
+      // Bulb
+      ctx.fillStyle = '#FBE2A4';
+      ctx.beginPath();
+      ctx.ellipse(lx + 72, 310, 22, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Road reflection
+      ctx.fillStyle = 'rgba(235, 175, 86, 0.16)';
+      ctx.beginPath();
+      ctx.ellipse(lx + 72, 905, 58, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawDaytimeCoast() {
+    // Bright crisp daytime sky
+    var sky = ctx.createLinearGradient(0, 0, 0, 590);
+    sky.addColorStop(0, '#A8CDE2');
+    sky.addColorStop(0.65, '#CDE2EE');
+    sky.addColorStop(1, '#E7EEF2');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, 590);
+
+    // Soft clouds
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(420, 210, 155, 38, 0, 0, Math.PI * 2);
+    ctx.ellipse(510, 195, 110, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath(); // 两朵云分开画，避免中间连出一条线
+    ctx.ellipse(1440, 185, 175, 42, 0, 0, Math.PI * 2);
+    ctx.ellipse(1540, 172, 115, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Open blue ocean
+    var sea = ctx.createLinearGradient(0, 585, 0, 1080);
+    sea.addColorStop(0, '#4F84A8');
+    sea.addColorStop(0.5, '#3E7196');
+    sea.addColorStop(1, '#325E80');
+    ctx.fillStyle = sea;
+    ctx.fillRect(0, 585, W, 495);
+
+    // Sunlit horizontal sea shimmer lines
+    ctx.fillStyle = 'rgba(235, 245, 252, 0.28)';
+    var ripples = [
+      [180, 640, 190], [520, 675, 140], [260, 735, 220], [640, 795, 160],
+      [150, 860, 240], [540, 930, 180], [920, 650, 150], [1610, 710, 180]
+    ];
+    for (var r = 0; r < ripples.length; r++) {
+      ctx.fillRect(ripples[r][0], ripples[r][1], ripples[r][2], 6);
+    }
+
+    // Coastal rocky headland on right
+    ctx.fillStyle = '#C9BA9E';
+    ctx.beginPath();
+    ctx.moveTo(960, 1080);
+    ctx.lineTo(1060, 760);
+    ctx.lineTo(1230, 680);
+    ctx.lineTo(1540, 650);
+    ctx.lineTo(1920, 685);
+    ctx.lineTo(1920, 1080);
+    ctx.closePath();
+    ctx.fill();
+
+    // Grass cap on cliff
+    ctx.fillStyle = '#7E996B';
+    ctx.beginPath();
+    ctx.moveTo(1060, 760);
+    ctx.lineTo(1230, 680);
+    ctx.lineTo(1540, 650);
+    ctx.lineTo(1920, 685);
+    ctx.lineTo(1920, 735);
+    ctx.lineTo(1520, 710);
+    ctx.lineTo(1220, 735);
+    ctx.closePath();
+    ctx.fill();
+
+    // Sea foam along cliff base
+    ctx.fillStyle = 'rgba(244, 249, 252, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(1045, 815, 76, 14, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(995, 920, 92, 16, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // White & terracotta lighthouse standing clearly at x = 1365
+    var lhX = 1365, lhBaseY = 672;
+    // Tower body (tapered trapezoid)
+    ctx.fillStyle = '#F5F2EA';
+    ctx.beginPath();
+    ctx.moveTo(lhX - 66, lhBaseY);
+    ctx.lineTo(lhX + 66, lhBaseY);
+    ctx.lineTo(lhX + 42, lhBaseY - 380);
+    ctx.lineTo(lhX - 42, lhBaseY - 380);
+    ctx.closePath();
+    ctx.fill();
+
+    // Two terracotta red bands on lighthouse
+    ctx.fillStyle = '#B84B39';
+    ctx.beginPath();
+    ctx.moveTo(lhX - 58, lhBaseY - 110);
+    ctx.lineTo(lhX + 58, lhBaseY - 110);
+    ctx.lineTo(lhX + 52, lhBaseY - 190);
+    ctx.lineTo(lhX - 52, lhBaseY - 190);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(lhX - 49, lhBaseY - 265);
+    ctx.lineTo(lhX + 49, lhBaseY - 265);
+    ctx.lineTo(lhX + 44, lhBaseY - 335);
+    ctx.lineTo(lhX - 44, lhBaseY - 335);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lantern gallery & red dome
+    ctx.fillStyle = '#2B3540';
+    ctx.fillRect(lhX - 54, lhBaseY - 392, 108, 16);
+    ctx.fillStyle = '#E8EFF2';
+    ctx.fillRect(lhX - 36, lhBaseY - 446, 72, 54);
+    ctx.strokeStyle = '#2B3540';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(lhX - 36, lhBaseY - 446, 72, 54);
+    ctx.fillStyle = '#B84B39';
+    ctx.beginPath();
+    ctx.arc(lhX, lhBaseY - 446, 38, Math.PI, 0);
+    ctx.fill();
+    ctx.fillRect(lhX - 3, lhBaseY - 504, 6, 24);
+
+    // Keeper cottage beside lighthouse
+    ctx.fillStyle = '#F2EFE6';
+    ctx.fillRect(lhX + 68, lhBaseY - 82, 145, 86);
+    ctx.fillStyle = '#9C4233';
+    ctx.beginPath();
+    ctx.moveTo(lhX + 56, lhBaseY - 82);
+    ctx.lineTo(lhX + 140, lhBaseY - 134);
+    ctx.lineTo(lhX + 225, lhBaseY - 82);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawPasserbySilhouette(t) {
+    if (t <= 2.0 || t >= 4.0) return;
+    // Continuous constant-speed sweep across 2.0..4.0s
+    // Core opaque torso width = 2400px (>1920px), ensuring full-frame dark fill during 2.9..3.1s
+    var u = (t - 2.0) / 2.0; // 0 -> 1
+    var cx = -1320 + u * 4560; // -1320 -> +3240
+    var halfW = 1200;
+
+    ctx.save();
+    ctx.fillStyle = '#14161D';
+    // Core full-height dark torso (taller than frame: y = -40..1120)
+    ctx.fillRect(cx - halfW, -40, halfW * 2, H + 80);
+
+    // Rounded human shoulder & coat contour on leading (right) and trailing (left) edges
+    // so entry (2.0-2.9s) and exit (3.1-4.0s) clearly read as a close-up person walking past
+    ctx.beginPath();
+    // Right leading edge
+    ctx.moveTo(cx + halfW - 10, -40);
+    ctx.quadraticCurveTo(cx + halfW + 90, 260, cx + halfW + 135, 520);
+    ctx.quadraticCurveTo(cx + halfW + 150, 820, cx + halfW + 95, H + 40);
+    ctx.lineTo(cx + halfW - 10, H + 40);
+    ctx.closePath();
+    ctx.fill();
+
+    // Left trailing edge
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW + 10, -40);
+    ctx.quadraticCurveTo(cx - halfW - 95, 280, cx - halfW - 135, 540);
+    ctx.quadraticCurveTo(cx - halfW - 145, 840, cx - halfW - 90, H + 40);
+    ctx.lineTo(cx - halfW + 10, H + 40);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  window.render = function (t) {
+    // Swap happens at t = 3.0s, right in the middle of full-frame dark coverage (2.9-3.1s)
+    if (t < 3.0) {
+      drawDuskStreet();
+    } else {
+      drawDaytimeCoast();
+    }
+    drawPasserbySilhouette(t);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>升起俯看</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E3EAE6; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const smooth = (x) => x * x * (3 - 2 * x);
+
+  // 14 层梯田的固定弧度参数
+  const layers = [
+    { d: 0.04, amp: 24, phase: -0.2, water: '#98B2A4', ridge: '#4F6C48' },
+    { d: 0.10, amp: 32, phase:  0.3, water: '#8DA99A', ridge: '#4A6744' },
+    { d: 0.17, amp: 40, phase: -0.4, water: '#A0B8AA', ridge: '#55734E' },
+    { d: 0.24, amp: 46, phase:  0.2, water: '#88A394', ridge: '#486442' },
+    { d: 0.32, amp: 52, phase: -0.3, water: '#9CB4A6', ridge: '#52704B' },
+    { d: 0.40, amp: 58, phase:  0.35, water: '#849F90', ridge: '#466140' },
+    { d: 0.48, amp: 64, phase: -0.25, water: '#98B0A2', ridge: '#506E49' },
+    { d: 0.56, amp: 70, phase:  0.25, water: '#809B8C', ridge: '#435E3E' },
+    { d: 0.64, amp: 74, phase: -0.3, water: '#93ABA0', ridge: '#4E6B47' },
+    { d: 0.72, amp: 78, phase:  0.2, water: '#7D9889', ridge: '#415B3C' },
+    { d: 0.80, amp: 82, phase: -0.2, water: '#8FA89B', ridge: '#4B6845' },
+    { d: 0.88, amp: 86, phase:  0.15, water: '#799384', ridge: '#3E5739' },
+    { d: 0.96, amp: 90, phase: -0.15, water: '#8AA396', ridge: '#486442' },
+    { d: 1.05, amp: 94, phase:  0.1, water: '#738E7F', ridge: '#3A5336' }
+  ];
+
+  function drawFarmer(cx, footY, h) {
+    ctx.save();
+    ctx.translate(cx, footY);
+    const s = h / 540;
+    ctx.scale(s, s);
+
+    // 脚下影子
+    ctx.fillStyle = 'rgba(38, 52, 36, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 72, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 腿与裤子（深灰蓝）
+    ctx.fillStyle = '#313F48';
+    ctx.fillRect(-46, -180, 34, 180);
+    ctx.fillRect(12, -180, 34, 180);
+
+    // 蓝布短褂背影
+    ctx.fillStyle = '#3E5362';
+    ctx.beginPath();
+    ctx.roundRect(-78, -370, 156, 205, 30);
+    ctx.fill();
+
+    // 手臂与肩扛锄头
+    ctx.strokeStyle = '#735339';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-40, -290);
+    ctx.lineTo(135, -455);
+    ctx.stroke();
+    ctx.fillStyle = '#4B5257';
+    ctx.fillRect(118, -472, 46, 18);
+
+    // 颈部与草帽（暖草黄强调色）
+    ctx.fillStyle = '#C99B72';
+    ctx.fillRect(-20, -408, 40, 44);
+    ctx.fillStyle = '#D6A14E';
+    ctx.beginPath();
+    ctx.moveTo(-118, -412);
+    ctx.quadraticCurveTo(0, -545, 118, -412);
+    ctx.quadraticCurveTo(0, -392, -118, -412);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#AD7D33';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-108, -412);
+    ctx.quadraticCurveTo(0, -395, 108, -412);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.clearRect(0, 0, 1920, 1080);
+
+    // 0-1s 平视静止；1-6.5s 垂直升高；6.5-8s 停稳
+    const p = smooth(span(t, 1.0, 6.5));
+
+    // 地平线从 y=560 上移到 y=135（无任何左右转动）
+    const horizonY = lerp(560, 135, p);
+
+    // 淡青灰天空
+    ctx.fillStyle = '#E1EAE5';
+    ctx.fillRect(0, 0, 1920, horizonY + 40);
+
+    // 远山剪影随地平线上移
+    ctx.fillStyle = '#BAC9C0';
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY + 20);
+    ctx.quadraticCurveTo(420, horizonY - 75, 860, horizonY - 12);
+    ctx.quadraticCurveTo(1360, horizonY - 85, 1920, horizonY - 10);
+    ctx.lineTo(1920, horizonY + 40);
+    ctx.lineTo(0, horizonY + 40);
+    ctx.closePath();
+    ctx.fill();
+
+    // 梯田基色底
+    ctx.fillStyle = '#738E7F';
+    ctx.fillRect(0, horizonY, 1920, 1080 - horizonY);
+
+    // 从远到近绘制一层层弧形梯田
+    // 视角越低（p 越小），弧度越平、层距被压扁；升高后弧线逐层铺开
+    const spanH = 1080 - horizonY;
+    for (let i = 0; i < layers.length; i++) {
+      const L = layers[i];
+      // 平视时只露出最前面一条田埂，升高后所有层展开
+      const baseY = horizonY + Math.pow(L.d, lerp(2.6, 1.15, p)) * spanH * lerp(1.1, 1.02, p);
+      const curveAmp = L.amp * lerp(0.12, 1.15, p);
+
+      // 水田面
+      ctx.fillStyle = L.water;
+      ctx.beginPath();
+      ctx.moveTo(-40, baseY);
+      ctx.bezierCurveTo(
+        520, baseY - curveAmp * (1 + L.phase),
+        1400, baseY + curveAmp * (1 - L.phase),
+        1960, baseY - curveAmp * 0.35
+      );
+      ctx.lineTo(1960, 1120);
+      ctx.lineTo(-40, 1120);
+      ctx.closePath();
+      ctx.fill();
+
+      // 绿色田埂弧线
+      ctx.strokeStyle = L.ridge;
+      ctx.lineWidth = lerp(4, 14, L.d) * lerp(0.65, 1.0, p);
+      ctx.beginPath();
+      ctx.moveTo(-40, baseY);
+      ctx.bezierCurveTo(
+        520, baseY - curveAmp * (1 + L.phase),
+        1400, baseY + curveAmp * (1 - L.phase),
+        1960, baseY - curveAmp * 0.35
+      );
+      ctx.stroke();
+    }
+
+    // 农民背影：开头占画面高度一半（540px），随镜头垂直升高缩小至约 52px 的小点并移向画面下方
+    const farmerH = lerp(540, 52, p);
+    const farmerY = lerp(890, 915, p);
+    drawFarmer(960, farmerY, farmerH);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

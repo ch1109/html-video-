@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G204-03</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #3A342E;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 8;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  function drawWideStudio(t) {
+    // Back plaster wall lit from left window (brighter left -> darker right)
+    var wall = ctx.createLinearGradient(0, 0, W, 0);
+    wall.addColorStop(0, '#E3D9C8');
+    wall.addColorStop(0.55, '#BEB3A2');
+    wall.addColorStop(1, '#8A8073');
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, W, 740);
+
+    // Wooden studio floor lit from left
+    var floor = ctx.createLinearGradient(0, 740, W, 980);
+    floor.addColorStop(0, '#B29674');
+    floor.addColorStop(0.6, '#876F54');
+    floor.addColorStop(1, '#5D4C3B');
+    ctx.fillStyle = floor;
+    ctx.fillRect(0, 740, W, 340);
+
+    // Tall studio window on the LEFT edge letting warm daylight stream rightward
+    ctx.fillStyle = '#FBF7EE';
+    ctx.fillRect(110, 120, 240, 540);
+    ctx.strokeStyle = '#5D4D3E';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(110, 120, 240, 540);
+    ctx.beginPath();
+    ctx.moveTo(230, 120); ctx.lineTo(230, 660);
+    ctx.moveTo(110, 300); ctx.lineTo(350, 300);
+    ctx.moveTo(110, 480); ctx.lineTo(350, 480);
+    ctx.stroke();
+
+    // Soft daylight shaft falling from left window toward center-right
+    var beam = ctx.createLinearGradient(180, 220, 1150, 820);
+    beam.addColorStop(0, 'rgba(255, 248, 228, 0.34)');
+    beam.addColorStop(1, 'rgba(255, 248, 228, 0)');
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(350, 120);
+    ctx.lineTo(1320, 740);
+    ctx.lineTo(780, 920);
+    ctx.lineTo(110, 660);
+    ctx.closePath();
+    ctx.fill();
+
+    // Wooden shelving unit on back wall filled with ceramic vessels
+    ctx.fillStyle = '#6D5540';
+    ctx.fillRect(520, 170, 860, 18);
+    ctx.fillRect(520, 325, 860, 18);
+    ctx.fillRect(520, 480, 860, 18);
+    ctx.fillRect(535, 170, 18, 570);
+    ctx.fillRect(940, 170, 18, 570);
+    ctx.fillRect(1350, 170, 18, 570);
+
+    // Shelf pottery silhouettes (left-lit highlights)
+    var pots = [
+      [600, 325, 42, 84], [690, 325, 52, 62], [790, 325, 36, 94], [875, 325, 46, 72],
+      [1020, 325, 50, 86], [1120, 325, 40, 66], [1220, 325, 54, 90],
+      [620, 480, 48, 76], [740, 480, 38, 92], [1050, 480, 56, 82], [1180, 480, 42, 74]
+    ];
+    for (var i = 0; i < pots.length; i++) {
+      var p = pots[i];
+      var pg = ctx.createLinearGradient(p[0] - p[2]/2, 0, p[0] + p[2]/2, 0);
+      pg.addColorStop(0, '#C7926E');
+      pg.addColorStop(1, '#7D543C');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.ellipse(p[0], p[1] - p[3] * 0.45, p[2] * 0.5, p[3] * 0.48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(p[0] - p[2] * 0.25, p[1] - p[3], p[2] * 0.5, p[3] * 0.35);
+    }
+
+    // Pottery wheel & stool in right-center (with shadow cast to the RIGHT)
+    var wx = 1140, wy = 780;
+    ctx.fillStyle = 'rgba(35, 28, 22, 0.25)';
+    ctx.beginPath(); ctx.ellipse(wx + 75, wy + 52, 180, 28, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Wheel stand
+    ctx.fillStyle = '#52575B';
+    ctx.fillRect(wx - 70, wy - 80, 140, 130);
+    ctx.fillStyle = '#8F9499';
+    ctx.beginPath(); ctx.ellipse(wx, wy - 80, 74, 18, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Small spinning clay pot on wheel
+    var clayG = ctx.createLinearGradient(wx - 28, 0, wx + 28, 0);
+    clayG.addColorStop(0, '#C98A63');
+    clayG.addColorStop(1, '#7B4E35');
+    ctx.fillStyle = clayG;
+    ctx.fillRect(wx - 24, wy - 134, 48, 54);
+
+    // Potter seated on stool to right of wheel, leaning toward clay
+    var px = 1350, py = 780;
+    ctx.fillStyle = '#6A533F';
+    ctx.fillRect(px - 36, py - 40, 72, 95);
+    // Apron & torso (lit on left side)
+    ctx.fillStyle = '#4B565E';
+    ctx.beginPath();
+    ctx.moveTo(px - 42, py - 240);
+    ctx.lineTo(px + 42, py - 240);
+    ctx.lineTo(px + 54, py - 20);
+    ctx.lineTo(px - 58, py - 20);
+    ctx.closePath();
+    ctx.fill();
+    // Canvas apron front
+    ctx.fillStyle = '#C9BFA9';
+    ctx.fillRect(px - 44, py - 200, 56, 170);
+    // Head
+    ctx.fillStyle = '#E0B495';
+    ctx.beginPath(); ctx.arc(px - 18, py - 278, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2B2420';
+    ctx.beginPath(); ctx.arc(px - 10, py - 286, 36, -Math.PI * 0.85, Math.PI * 0.45); ctx.fill();
+    // Arms reaching left onto the spinning clay pot
+    ctx.strokeStyle = '#D9AC8C';
+    ctx.lineWidth = 22;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(px - 22, py - 195);
+    ctx.lineTo(wx + 24, wy - 108);
+    ctx.stroke();
+  }
+
+  function drawCloseUpHands(t) {
+    // Dark studio close-up backdrop still clearly lit from LEFT
+    var bg = ctx.createLinearGradient(0, 0, W, 0);
+    bg.addColorStop(0, '#5E5348');
+    bg.addColorStop(0.5, '#3C352E');
+    bg.addColorStop(1, '#26211D');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft warm light from left
+    var leftGlow = ctx.createRadialGradient(220, 420, 60, 220, 420, 880);
+    leftGlow.addColorStop(0, 'rgba(255, 240, 210, 0.24)');
+    leftGlow.addColorStop(1, 'rgba(255, 240, 210, 0)');
+    ctx.fillStyle = leftGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Progress of clay rising taller across 3.0..8.0s
+    var p = Math.max(0, Math.min(1, (t - 3.0) / 5.0));
+    var wheelY = 825;
+    var cx = 960;
+
+    // Spinning metal wheel head (bottom)
+    var wheelG = ctx.createLinearGradient(cx - 420, 0, cx + 420, 0);
+    wheelG.addColorStop(0, '#B5B8BC');
+    wheelG.addColorStop(0.55, '#868A8E');
+    wheelG.addColorStop(1, '#585B5E');
+    ctx.fillStyle = wheelG;
+    ctx.beginPath();
+    ctx.ellipse(cx, wheelY, 420, 86, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4B4E52';
+    ctx.fillRect(cx - 420, wheelY, 840, 50);
+
+    // Concentric spinning grooves on wheel head
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(cx, wheelY, 340, 68, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, wheelY, 260, 52, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Clay pot rises smoothly taller from h=270px to h=490px while narrowing gracefully
+    var potH = 270 + p * 220;
+    var baseW = 195 - p * 22;
+    var bellyW = 225 - p * 18;
+    var neckW = 165 - p * 48;
+    var rimW = 172 - p * 36;
+    var topY = wheelY - potH;
+
+    // Shadow cast to the RIGHT on wheel head (confirming left light source!)
+    ctx.fillStyle = 'rgba(25, 20, 16, 0.36)';
+    ctx.beginPath();
+    ctx.ellipse(cx + 120, wheelY + 6, baseW * 1.05, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clay pot body shaded strictly from LEFT (bright warm clay left -> deep umber right)
+    var potG = ctx.createLinearGradient(cx - bellyW, 0, cx + bellyW, 0);
+    potG.addColorStop(0, '#DF9F74');
+    potG.addColorStop(0.28, '#C88257');
+    potG.addColorStop(0.68, '#935B3D');
+    potG.addColorStop(1, '#5E3824');
+    ctx.fillStyle = potG;
+
+    ctx.beginPath();
+    ctx.moveTo(cx - baseW, wheelY);
+    ctx.bezierCurveTo(cx - bellyW * 1.12, wheelY - potH * 0.36, cx - neckW * 1.05, topY + potH * 0.25, cx - rimW, topY);
+    ctx.lineTo(cx + rimW, topY);
+    ctx.bezierCurveTo(cx + neckW * 1.05, topY + potH * 0.25, cx + bellyW * 1.12, wheelY - potH * 0.36, cx + baseW, wheelY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Spinning horizontal throwing rings (subtle vertical motion phase)
+    ctx.strokeStyle = 'rgba(248, 215, 185, 0.20)';
+    ctx.lineWidth = 4;
+    var ringPhase = ((t - 3.0) * 18) % 26;
+    for (var ry = topY + 32 + ringPhase; ry < wheelY - 24; ry += 26) {
+      var frac = (ry - topY) / potH;
+      var rw = rimW + Math.sin(frac * Math.PI) * (bellyW - rimW) * 0.85;
+      ctx.beginPath();
+      ctx.ellipse(cx, ry, rw * 0.94, 14, 0, 0.15, Math.PI - 0.15);
+      ctx.stroke();
+    }
+
+    // Pot mouth opening at top
+    ctx.fillStyle = '#4B2D1D';
+    ctx.beginPath();
+    ctx.ellipse(cx, topY, rimW, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#D99B72';
+    ctx.lineWidth = 10;
+    ctx.stroke();
+
+    // Potter's TWO HANDS cupping the clay pot, rising smoothly upward with the pot!
+    var handY = wheelY - potH * 0.58;
+
+    // Left forearm & hand (brightly lit from left)
+    var lhG = ctx.createLinearGradient(cx - 500, 0, cx - 120, 0);
+    lhG.addColorStop(0, '#E8C0A2');
+    lhG.addColorStop(1, '#C99878');
+    ctx.fillStyle = lhG;
+    ctx.beginPath();
+    ctx.moveTo(260, handY + 135);
+    ctx.lineTo(cx - bellyW + 16, handY + 62);
+    ctx.lineTo(cx - bellyW + 46, handY - 65);
+    ctx.lineTo(310, handY - 20);
+    ctx.closePath();
+    ctx.fill();
+    // Left fingers wrapped around clay
+    for (var lf = 0; lf < 4; lf++) {
+      ctx.fillStyle = '#D8AA8A';
+      ctx.beginPath();
+      ctx.ellipse(cx - bellyW + 32, handY - 46 + lf * 34, 48, 16, 0.12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Right forearm & hand (shaded darker on right side, consistent with left light)
+    var rhG = ctx.createLinearGradient(cx + 120, 0, cx + 520, 0);
+    rhG.addColorStop(0, '#B88768');
+    rhG.addColorStop(1, '#855D45');
+    ctx.fillStyle = rhG;
+    ctx.beginPath();
+    ctx.moveTo(1660, handY + 135);
+    ctx.lineTo(cx + bellyW - 16, handY + 62);
+    ctx.lineTo(cx + bellyW - 46, handY - 65);
+    ctx.lineTo(1610, handY - 20);
+    ctx.closePath();
+    ctx.fill();
+    // Right fingers wrapped around clay
+    for (var rf = 0; rf < 4; rf++) {
+      ctx.fillStyle = '#A9785A';
+      ctx.beginPath();
+      ctx.ellipse(cx + bellyW - 32, handY - 46 + rf * 34, 48, 16, -0.12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawTimeline(t) {
+    var x0 = 120, y0 = 948, tw = 1680, th = 42;
+    var cutX = x0 + tw * (3.0 / window.DURATION);
+    var playX = x0 + tw * (t / window.DURATION);
+
+    ctx.fillStyle = 'rgba(24, 26, 30, 0.84)';
+    ctx.fillRect(x0 - 14, y0 - 12, tw + 28, th + 24);
+
+    ctx.fillStyle = t < 3.0 ? '#B58D67' : '#6F5842';
+    ctx.fillRect(x0, y0, cutX - x0 - 2, th);
+    ctx.fillStyle = t >= 3.0 ? '#C67D52' : '#7A4F36';
+    ctx.fillRect(cutX + 2, y0, x0 + tw - cutX - 2, th);
+
+    ctx.fillStyle = '#F5F2EA';
+    ctx.fillRect(cutX - 2, y0 - 6, 4, th + 12);
+
+    ctx.fillStyle = '#E8B04A';
+    ctx.fillRect(playX - 2, y0 - 10, 4, th + 20);
+    ctx.beginPath();
+    ctx.moveTo(playX - 8, y0 - 14);
+    ctx.lineTo(playX + 8, y0 - 14);
+    ctx.lineTo(playX, y0 - 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  window.render = function (t) {
+    // STRICT HARD CUT at t = 3.0s
+    if (t < 3.0) {
+      drawWideStudio(t);
+    } else {
+      drawCloseUpHands(t);
+    }
+    drawTimeline(t);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

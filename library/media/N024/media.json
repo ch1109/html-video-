@@ -1,0 +1,26 @@
+{
+  "id": "N024",
+  "items": [
+    {
+      "role": "video",
+      "subject": "环绕半圈",
+      "alt": "8 秒 Canvas 3D 渲染演示：浅木方柱木椅立于灰色圆形展台中央，背面嵌有深红色靠垫。0–1 秒静止正面；1–6.5 秒以固定半径匀速绕行 180 度，背面剔除与深度排序保证前后遮挡正确；6.5–8 秒停稳在背面露出深红靠垫。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "8 秒，纯灰背景圆形展台上的木椅，方柱结构，正面浅木，背面深红色靠垫。0–1 秒：正面静止。1–6.5 秒：绕椅子匀速转 180 度，椅子大小不变，投影留在展台上。6.5–8 秒：停稳在背面，露出深红色靠垫",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G202/环绕半圈/h",
+      "file": "video-41a5956a.mp4",
+      "poster": "video-41a5956a.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-41a5956a.html.txt",
+      "sha": "2aec7df9236ee3e53ed2d9c452994cf6bf4cc7fc5a1e79ea4e377a53979ff54c",
+      "at": "2026-12-24T23:54:35"
+    }
+  ]
+}

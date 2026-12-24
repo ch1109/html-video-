@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G205-01</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #23262B;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 9;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+  // STRICTLY IDENTICAL horizon / ground line height in BOTH scenes!
+  var HORIZON_Y = 560;
+
+  // Deterministic crowd of 14 silhouettes walking FAST left -> right in subway
+  var crowd = [
+    { x0: 80,   sp: 480, sc: 0.92, ph: 0.1, yOff: 120 },
+    { x0: 210,  sp: 540, sc: 1.05, ph: 1.4, yOff: 185 },
+    { x0: 360,  sp: 450, sc: 0.88, ph: 2.3, yOff: 95  },
+    { x0: 510,  sp: 520, sc: 1.00, ph: 0.7, yOff: 165 },
+    { x0: 660,  sp: 495, sc: 0.95, ph: 3.1, yOff: 135 },
+    { x0: 810,  sp: 560, sc: 1.12, ph: 1.9, yOff: 215 },
+    { x0: 960,  sp: 470, sc: 0.90, ph: 4.2, yOff: 105 },
+    { x0: 1120, sp: 510, sc: 1.02, ph: 0.4, yOff: 175 },
+    { x0: 1270, sp: 460, sc: 0.93, ph: 2.8, yOff: 125 },
+    { x0: 1410, sp: 535, sc: 1.08, ph: 5.0, yOff: 200 },
+    { x0: 1560, sp: 485, sc: 0.91, ph: 1.1, yOff: 110 },
+    { x0: 1700, sp: 550, sc: 1.04, ph: 3.6, yOff: 180 },
+    { x0: 1840, sp: 475, sc: 0.96, ph: 2.0, yOff: 145 },
+    { x0: 1990, sp: 515, sc: 1.00, ph: 4.7, yOff: 160 }
+  ];
+
+  function drawWalkerSilhouette(x, feetY, scale, stridePhase, color, isSlow) {
+    ctx.save();
+    ctx.translate(x, feetY);
+    ctx.scale(scale, scale);
+
+    var swing = Math.sin(stridePhase) * (isSlow ? 16 : 30);
+    var bob = Math.abs(Math.cos(stridePhase)) * (isSlow ? 4 : 8);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(20, 24, 28, 0.22)';
+    ctx.beginPath(); ctx.ellipse(0, 4, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineCap = 'round';
+
+    // Back leg
+    ctx.lineWidth = 15;
+    ctx.beginPath();
+    ctx.moveTo(0, -108 - bob);
+    ctx.lineTo(-swing, -4);
+    ctx.stroke();
+
+    // Front leg
+    ctx.beginPath();
+    ctx.moveTo(0, -108 - bob);
+    ctx.lineTo(swing, -4);
+    ctx.stroke();
+
+    // Torso (slight forward lean when walking fast)
+    var lean = isSlow ? 3 : 11;
+    ctx.beginPath();
+    ctx.moveTo(-18 + lean * 0.5, -206 - bob);
+    ctx.lineTo(20 + lean * 0.5, -206 - bob);
+    ctx.lineTo(14, -104 - bob);
+    ctx.lineTo(-16, -104 - bob);
+    ctx.closePath();
+    ctx.fill();
+
+    // Swinging arm
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(4 + lean * 0.4, -192 - bob);
+    ctx.lineTo(-swing * 0.75 + lean * 0.5, -124 - bob);
+    ctx.stroke();
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(6 + lean, -232 - bob, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawSubwayStation(t) {
+    // Cool gray tiled subway wall above HORIZON_Y (560)
+    ctx.fillStyle = '#C8CDD2';
+    ctx.fillRect(0, 0, W, HORIZON_Y);
+    // Overhead dark ceiling band & harsh fluorescent light strips
+    ctx.fillStyle = '#3B4048';
+    ctx.fillRect(0, 0, W, 118);
+    ctx.fillStyle = '#EDF3F8';
+    for (var lx = 140; lx < W; lx += 380) {
+      ctx.fillRect(lx, 74, 210, 14);
+    }
+
+    // Subway wall tile grid & steel signage band
+    ctx.strokeStyle = 'rgba(90, 98, 108, 0.22)';
+    ctx.lineWidth = 2;
+    for (var gx = 0; gx < W; gx += 120) {
+      ctx.beginPath(); ctx.moveTo(gx, 118); ctx.lineTo(gx, HORIZON_Y); ctx.stroke();
+    }
+    ctx.fillStyle = '#2F4A68';
+    ctx.fillRect(0, 230, W, 38);
+
+    // Structural columns
+    ctx.fillStyle = '#8F969E';
+    for (var cx = 220; cx < W; cx += 520) {
+      ctx.fillRect(cx, 118, 56, HORIZON_Y - 118);
+    }
+
+    // Platform floor strictly starting at HORIZON_Y = 560
+    ctx.fillStyle = '#9EA4AA';
+    ctx.fillRect(0, HORIZON_Y, W, H - HORIZON_Y);
+    // Yellow safety line along platform
+    ctx.fillStyle = '#D5A73E';
+    ctx.fillRect(0, HORIZON_Y + 42, W, 12);
+
+    // Draw 14 fast commuters sorted by depth (yOff) moving left -> right
+    var sorted = crowd.slice().sort(function (a, b) { return a.yOff - b.yOff; });
+    for (var i = 0; i < sorted.length; i++) {
+      var p = sorted[i];
+      var wrapW = W + 240;
+      var x = ((p.x0 + t * p.sp) % wrapW) - 120;
+      var col = p.yOff < 140 ? '#3A404A' : '#1F232A';
+      drawWalkerSilhouette(x, HORIZON_Y + p.yOff, p.sc, t * 11.5 + p.ph, col, false);
+    }
+  }
+
+  function drawCountryLane(t) {
+    // Open soft morning sky above HORIZON_Y = 560
+    var sky = ctx.createLinearGradient(0, 0, 0, HORIZON_Y);
+    sky.addColorStop(0, '#B9D1E0');
+    sky.addColorStop(0.7, '#D8E5EC');
+    sky.addColorStop(1, '#ECEEE6');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, HORIZON_Y);
+
+    // Gentle distant hills resting cleanly on HORIZON_Y = 560
+    ctx.fillStyle = '#9BB094';
+    ctx.beginPath();
+    ctx.moveTo(0, HORIZON_Y);
+    ctx.quadraticCurveTo(420, 445, 860, 510);
+    ctx.quadraticCurveTo(1380, 560, 1920, 465);
+    ctx.lineTo(1920, HORIZON_Y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Two calm roadside trees
+    var trees = [[420, 0.95], [1460, 1.1]];
+    for (var tr = 0; tr < trees.length; tr++) {
+      var tx = trees[tr][0], ts = trees[tr][1];
+      ctx.fillStyle = '#6E5540';
+      ctx.fillRect(tx - 10 * ts, HORIZON_Y - 125 * ts, 20 * ts, 125 * ts);
+      ctx.fillStyle = '#6B885E';
+      ctx.beginPath();
+      ctx.arc(tx, HORIZON_Y - 145 * ts, 72 * ts, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Wooden fence posts along horizon line
+    ctx.fillStyle = '#7C624A';
+    ctx.fillRect(0, HORIZON_Y - 26, W, 6);
+    for (var fx = 80; fx < W; fx += 180) {
+      ctx.fillRect(fx, HORIZON_Y - 40, 10, 42);
+    }
+
+    // Grass field & country dirt lane strictly starting at HORIZON_Y = 560
+    ctx.fillStyle = '#8FA676';
+    ctx.fillRect(0, HORIZON_Y, W, H - HORIZON_Y);
+    // Warm sunlit dirt path
+    ctx.fillStyle = '#CFC1A8';
+    ctx.fillRect(0, HORIZON_Y + 95, W, 165);
+    ctx.fillStyle = '#BFB095';
+    ctx.fillRect(0, HORIZON_Y + 252, W, 10);
+
+    // ONE single person walking SLOWLY left -> right along the country lane
+    // Continuous slow progress across the 9s duration
+    var soloX = 560 + t * 72;
+    drawWalkerSilhouette(soloX, HORIZON_Y + 195, 1.04, t * 3.1, '#4C5B4D', true);
+  }
+
+  function drawTimeline(t) {
+    var x0 = 120, y0 = 948, tw = 1680, th = 42;
+    var cuts = [0, 2.0, 5.0, 6.5, 9.0];
+    var playX = x0 + tw * (t / window.DURATION);
+
+    ctx.fillStyle = 'rgba(24, 26, 30, 0.84)';
+    ctx.fillRect(x0 - 14, y0 - 12, tw + 28, th + 24);
+
+    for (var i = 0; i < 4; i++) {
+      var sx = x0 + tw * (cuts[i] / window.DURATION);
+      var ex = x0 + tw * (cuts[i + 1] / window.DURATION);
+      var active = (t >= cuts[i] && (i === 3 ? t <= cuts[i + 1] : t < cuts[i + 1]));
+      var isSubway = (i % 2 === 0);
+      ctx.fillStyle = isSubway
+        ? (active ? '#4E6B88' : '#35485C')
+        : (active ? '#7E9C6B' : '#526646');
+      ctx.fillRect(sx + 2, y0, (ex - sx) - 4, th);
+    }
+
+    // 3 white cut markers
+    ctx.fillStyle = '#F5F2EA';
+    for (var c = 1; c <= 3; c++) {
+      var cx = x0 + tw * (cuts[c] / window.DURATION);
+      ctx.fillRect(cx - 2, y0 - 6, 4, th + 12);
+    }
+
+    // Moving playhead
+    ctx.fillStyle = '#E8B04A';
+    ctx.fillRect(playX - 2, y0 - 10, 4, th + 20);
+    ctx.beginPath();
+    ctx.moveTo(playX - 8, y0 - 14);
+    ctx.lineTo(playX + 8, y0 - 14);
+    ctx.lineTo(playX, y0 - 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  window.render = function (t) {
+    // Hard cuts: 1 (0-2), 2 (2-5), 1 (5-6.5), 2 (6.5-9)
+    var isSubway = (t < 2.0) || (t >= 5.0 && t < 6.5);
+    if (isSubway) {
+      drawSubwayStation(t);
+    } else {
+      drawCountryLane(t);
+    }
+    drawTimeline(t);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

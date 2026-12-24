@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G202-03</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #C9CDC7;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 8;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  function easeInOutSine(x) {
+    return -(Math.cos(Math.PI * x) - 1) / 2;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  window.render = function (t) {
+    // Camera transform:
+    // 0-3s: strictly static (scale=1.0, tx=0, ty=0, rot=0)
+    // 3-8s: slowly approach (scale 1.0 -> 2.0, so hands grow from ~30% to ~60% of frame)
+    //       + subtle handheld shake (sum of 3 non-harmonic sines, X/Y <= 1% screen, rot <= 0.5 deg)
+    var scale = 1.0;
+    var tx = 0, ty = 0, rotDeg = 0;
+
+    if (t > 3.0) {
+      var u = Math.min(1, (t - 3.0) / 5.0);
+      scale = 1.0 + 1.0 * easeInOutSine(u);
+      var dt = t - 3.0;
+      var amp = Math.min(1, dt / 0.65);
+      // Max X <= 14.8px (< 19.2px = 1% of 1920)
+      tx = amp * (7.2 * Math.sin(2.13 * dt + 0.35) + 4.9 * Math.sin(4.67 * dt + 1.85) + 2.5 * Math.sin(8.11 * dt + 0.72));
+      // Max Y <= 8.6px (< 10.8px = 1% of 1080)
+      ty = amp * (4.1 * Math.sin(1.73 * dt + 1.15) + 2.8 * Math.sin(3.89 * dt + 2.55) + 1.6 * Math.sin(7.07 * dt + 0.25));
+      // Max rot <= 0.44 deg (<= 0.5 deg)
+      rotDeg = amp * (0.21 * Math.sin(1.41 * dt + 0.80) + 0.14 * Math.sin(3.27 * dt + 2.10) + 0.08 * Math.sin(6.43 * dt + 1.35));
+    }
+
+    ctx.fillStyle = '#C6CAC3';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    // Zoom toward chopping center (960, 560)
+    ctx.translate(W * 0.5 + tx, H * 0.52 + ty);
+    ctx.rotate(rotDeg * Math.PI / 180);
+    ctx.scale(scale, scale);
+    ctx.translate(-W * 0.5, -H * 0.52);
+
+    // Kitchen counter tile grid (subtle)
+    ctx.fillStyle = '#CFD3CC';
+    ctx.fillRect(-300, -300, W + 600, H + 600);
+    ctx.strokeStyle = 'rgba(110, 118, 108, 0.14)';
+    ctx.lineWidth = 2;
+    for (var gx = 0; gx <= W; gx += 160) {
+      ctx.beginPath(); ctx.moveTo(gx, -200); ctx.lineTo(gx, H + 200); ctx.stroke();
+    }
+    for (var gy = 0; gy <= H; gy += 160) {
+      ctx.beginPath(); ctx.moveTo(-200, gy); ctx.lineTo(W + 200, gy); ctx.stroke();
+    }
+
+    // Terracotta kitchen towel folded on the left
+    ctx.fillStyle = '#B75E45';
+    roundRect(140, 270, 210, 540, 14);
+    ctx.fill();
+    ctx.fillStyle = '#A14D36';
+    ctx.fillRect(140, 320, 210, 16);
+    ctx.fillRect(140, 740, 210, 16);
+
+    // Small ceramic bowl at top-right
+    ctx.fillStyle = 'rgba(40,44,40,0.12)';
+    ctx.beginPath();
+    ctx.arc(1635, 290, 96, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ECEAE4';
+    ctx.beginPath();
+    ctx.arc(1625, 280, 92, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#DDDAD2';
+    ctx.beginPath();
+    ctx.arc(1625, 280, 72, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wooden cutting board centered
+    ctx.fillStyle = 'rgba(55, 45, 32, 0.16)';
+    roundRect(452, 236, 1040, 620, 28);
+    ctx.fill();
+
+    ctx.fillStyle = '#D7B280';
+    roundRect(440, 224, 1040, 620, 28);
+    ctx.fill();
+
+    // Wood grain stripes on board
+    ctx.fillStyle = 'rgba(168, 124, 72, 0.18)';
+    ctx.fillRect(468, 285, 984, 18);
+    ctx.fillRect(468, 395, 984, 12);
+    ctx.fillRect(468, 530, 984, 20);
+    ctx.fillRect(468, 695, 984, 14);
+
+    // Board handle hole on left
+    ctx.fillStyle = '#C4C8C1';
+    roundRect(475, 480, 28, 108, 14);
+    ctx.fill();
+
+    // Chopping rhythm: period = 0.8s (10 regular chops across 8s)
+    var period = 0.8;
+    var chopIndex = Math.floor(t / period);
+    var phase = (t % period) / period; // 0..1
+    // Knife lift curve: 0..0.45 smooth lift up, 0.45..0.68 crisp chop down, 0.68..1.0 rest on board
+    var lift = 0;
+    if (phase < 0.45) {
+      lift = easeInOutSine(phase / 0.45);
+    } else if (phase < 0.68) {
+      var d = (phase - 0.45) / 0.23;
+      lift = 1 - d * d;
+    } else {
+      lift = 0;
+    }
+
+    // Whole white radish (daikon) on left-center of board
+    var radY = 550;
+    var cutX = 985;
+    // Green stem end on far left
+    ctx.fillStyle = '#7E9F6A';
+    ctx.beginPath();
+    ctx.ellipse(668, radY, 44, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Main radish body
+    ctx.fillStyle = '#F5F2EA';
+    roundRect(665, radY - 40, cutX - 665, 80, 28);
+    ctx.fill();
+    // Subtle shading on lower edge of radish
+    ctx.fillStyle = '#E4DFD3';
+    ctx.fillRect(680, radY + 18, cutX - 680, 22);
+    // Fresh cut face
+    ctx.fillStyle = '#FAF8F2';
+    ctx.beginPath();
+    ctx.ellipse(cutX, radY, 12, 40, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#DDD7C8';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Already-cut radish slices accumulated neatly to the right
+    var numSlices = Math.min(8, 3 + chopIndex);
+    var freshSlide = phase >= 0.68 ? Math.min(1, (phase - 0.68) / 0.25) : 0;
+    for (var s = 0; s < numSlices; s++) {
+      var sx = cutX + 26 + s * 22 + (s === 0 ? freshSlide * 8 : 0);
+      var sy = radY + ((s % 3) - 1) * 5;
+      ctx.fillStyle = '#EAE5D9';
+      ctx.beginPath();
+      ctx.ellipse(sx + 4, sy, 12, 38, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FAF8F2';
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, 11, 38, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#D9D3C4';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Left hand holding radish (claw grip, centered left of cutX)
+    // Sleeve/wrist coming from bottom-left
+    ctx.fillStyle = '#4A5862';
+    ctx.beginPath();
+    ctx.moveTo(745, 795);
+    ctx.lineTo(845, 795);
+    ctx.lineTo(875, 650);
+    ctx.lineTo(790, 650);
+    ctx.closePath();
+    ctx.fill();
+
+    // Left hand palm & curled fingers
+    ctx.fillStyle = '#E1B08D';
+    roundRect(805, 515, 124, 145, 36);
+    ctx.fill();
+    // 4 curled fingertips resting on radish
+    ctx.fillStyle = '#D49E79';
+    for (var f = 0; f < 4; f++) {
+      roundRect(818 + f * 26, 502 + (f === 3 ? 6 : 0), 22, 42, 10);
+      ctx.fill();
+    }
+
+    // Chef knife rising & falling rhythmically
+    var knifeLiftY = -lift * 72;
+    var knifeTilt = -lift * 0.14;
+    ctx.save();
+    ctx.translate(cutX + 8, radY + 12 + knifeLiftY);
+    ctx.rotate(knifeTilt);
+
+    // Knife shadow on board (moves slightly down-right as knife lifts)
+    ctx.fillStyle = 'rgba(40, 32, 22, ' + (0.16 - lift * 0.07).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.ellipse(10 + lift * 18, 22 - knifeLiftY * 0.85, 86, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Steel blade
+    ctx.fillStyle = '#DFE3E7';
+    ctx.beginPath();
+    ctx.moveTo(-18, -110);
+    ctx.lineTo(24, -104);
+    ctx.lineTo(28, 34);
+    ctx.quadraticCurveTo(4, 46, -18, 32);
+    ctx.closePath();
+    ctx.fill();
+    // Sharp edge bevel highlight
+    ctx.fillStyle = '#F5F7F9';
+    ctx.fillRect(-17, -105, 7, 136);
+    // Blade spine
+    ctx.fillStyle = '#A9B1B9';
+    ctx.fillRect(19, -104, 6, 136);
+
+    // Charcoal handle extending down-right
+    ctx.fillStyle = '#2F3236';
+    roundRect(-8, 26, 36, 128, 12);
+    ctx.fill();
+    // Two metal rivets
+    ctx.fillStyle = '#B8BEC4';
+    ctx.beginPath();
+    ctx.arc(10, 62, 4.5, 0, Math.PI * 2);
+    ctx.arc(10, 108, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Right hand gripping knife handle (moves with knife)
+    ctx.fillStyle = '#E1B08D';
+    roundRect(-18, 44, 118, 108, 34);
+    ctx.fill();
+    // Knuckles wrapping handle
+    ctx.fillStyle = '#CE9873';
+    for (var k = 0; k < 3; k++) {
+      roundRect(-22, 54 + k * 28, 44, 22, 10);
+      ctx.fill();
+    }
+    // Right sleeve/wrist
+    ctx.fillStyle = '#4A5862';
+    ctx.beginPath();
+    ctx.moveTo(42, 146);
+    ctx.lineTo(132, 146);
+    ctx.lineTo(175, 290);
+    ctx.lineTo(75, 290);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+    ctx.restore();
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

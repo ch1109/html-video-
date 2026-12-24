@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G203-02</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #DFD9CE;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 6;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  function drawKitchenStove(ox, t) {
+    ctx.save();
+    ctx.translate(ox, 0);
+
+    // Warm cream tile kitchen wall (extended left/right so sliding never exposes blank edge)
+    ctx.fillStyle = '#E6DFD2';
+    ctx.fillRect(-2000, 0, W + 4000, 740);
+    ctx.strokeStyle = 'rgba(140, 128, 112, 0.22)';
+    ctx.lineWidth = 2;
+    for (var tx = -1800; tx <= W + 1800; tx += 120) {
+      ctx.beginPath(); ctx.moveTo(tx, 0); ctx.lineTo(tx, 740); ctx.stroke();
+    }
+    for (var ty = 120; ty <= 720; ty += 120) {
+      ctx.beginPath(); ctx.moveTo(-2000, ty); ctx.lineTo(W + 2000, ty); ctx.stroke();
+    }
+
+    // Wooden wall shelf with spice jars
+    ctx.fillStyle = '#9C734B';
+    ctx.fillRect(280, 230, 1360, 28);
+    var jars = [410, 520, 620, 1360, 1470];
+    for (var j = 0; j < jars.length; j++) {
+      ctx.fillStyle = j % 2 === 0 ? '#D4B68C' : '#C4684B';
+      ctx.fillRect(jars[j], 150, 54, 80);
+      ctx.fillStyle = '#5D4635';
+      ctx.fillRect(jars[j] - 4, 138, 62, 16);
+    }
+
+    // Countertop & stove body
+    ctx.fillStyle = '#BDB6AA';
+    ctx.fillRect(-2000, 740, W + 4000, 340);
+    ctx.fillStyle = '#383B40';
+    ctx.fillRect(420, 710, 1080, 370);
+    // Stove burner grates
+    ctx.fillStyle = '#25272B';
+    ctx.fillRect(540, 694, 340, 22);
+    ctx.fillRect(1040, 694, 340, 22);
+    // Stove knobs
+    ctx.fillStyle = '#A8AEB5';
+    for (var k = 0; k < 4; k++) {
+      ctx.beginPath();
+      ctx.arc(620 + k * 225, 830, 24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Subtle blue gas flame under main pot
+    ctx.fillStyle = '#4A89B8';
+    for (var fl = 0; fl < 7; fl++) {
+      ctx.beginPath();
+      ctx.ellipse(620 + fl * 30, 696, 10, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Terracotta Dutch oven simmering on left burner
+    ctx.fillStyle = '#B84D38';
+    ctx.fillRect(585, 505, 250, 188);
+    ctx.fillStyle = '#9E3E2C';
+    ctx.fillRect(555, 535, 32, 26);
+    ctx.fillRect(833, 535, 32, 26);
+    // Lid slightly ajar
+    ctx.fillStyle = '#C75A44';
+    ctx.beginPath();
+    ctx.ellipse(710, 505, 132, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#36383B';
+    ctx.beginPath();
+    ctx.arc(710, 480, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Soft rising steam wisps (deterministic with t)
+    ctx.strokeStyle = 'rgba(255, 252, 245, 0.55)';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    for (var s = 0; s < 3; s++) {
+      var sx = 665 + s * 46;
+      var drift = Math.sin(t * 2.4 + s * 1.5) * 14;
+      ctx.beginPath();
+      ctx.moveTo(sx, 455);
+      ctx.quadraticCurveTo(sx + drift, 385, sx - drift * 0.6, 315);
+      ctx.stroke();
+    }
+
+    // Cast-iron skillet on right burner
+    ctx.fillStyle = '#2B2D31';
+    ctx.fillRect(1080, 628, 260, 66);
+    ctx.fillRect(1340, 636, 140, 20);
+
+    ctx.restore();
+  }
+
+  function drawDiningTable(ox) {
+    ctx.save();
+    ctx.translate(ox, 0);
+
+    // Warm dining room wall
+    ctx.fillStyle = '#DDD6C9';
+    ctx.fillRect(-2000, 0, W + 4000, 640);
+    // Framed minimalist wall print
+    ctx.fillStyle = '#8C745B';
+    ctx.fillRect(360, 160, 260, 320);
+    ctx.fillStyle = '#F2ECE1';
+    ctx.fillRect(378, 178, 224, 284);
+    ctx.fillStyle = '#C59A72';
+    ctx.beginPath();
+    ctx.arc(490, 310, 62, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Warm overhead pendant lamp centered
+    ctx.fillStyle = '#35373B';
+    ctx.fillRect(956, 0, 8, 175);
+    ctx.fillStyle = '#D5A96A';
+    ctx.beginPath();
+    ctx.moveTo(860, 245);
+    ctx.quadraticCurveTo(960, 130, 1060, 245);
+    ctx.closePath();
+    ctx.fill();
+    // Soft warm lamp glow
+    var glow = ctx.createRadialGradient(960, 260, 15, 960, 340, 360);
+    glow.addColorStop(0, 'rgba(248, 224, 168, 0.34)');
+    glow.addColorStop(1, 'rgba(248, 224, 168, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(960, 340, 360, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dining chairs backs behind table
+    ctx.fillStyle = '#73543B';
+    ctx.fillRect(460, 490, 190, 210);
+    ctx.fillRect(1270, 490, 190, 210);
+
+    // Wooden dining table top
+    ctx.fillStyle = '#A87C52';
+    ctx.fillRect(-2000, 640, W + 4000, 440);
+    ctx.fillStyle = '#8F6540';
+    ctx.fillRect(-2000, 640, W + 4000, 22);
+
+    // Woven table runner
+    ctx.fillStyle = '#EAE3D5';
+    ctx.fillRect(260, 745, 1400, 210);
+    ctx.fillStyle = '#C5B8A0';
+    ctx.fillRect(260, 765, 1400, 8);
+    ctx.fillRect(260, 927, 1400, 8);
+
+    // Center serving dish with warm stew
+    ctx.fillStyle = 'rgba(45, 34, 24, 0.16)';
+    ctx.beginPath(); ctx.ellipse(968, 862, 168, 66, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F7F4EC';
+    ctx.beginPath(); ctx.ellipse(960, 846, 164, 62, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#B84D38';
+    ctx.beginPath(); ctx.ellipse(960, 842, 126, 44, 0, 0, Math.PI * 2); ctx.fill();
+    // Stew chunks & herbs
+    ctx.fillStyle = '#DF9E5B';
+    ctx.beginPath(); ctx.ellipse(925, 838, 22, 12, 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(995, 848, 24, 11, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6A8B5B';
+    ctx.beginPath(); ctx.arc(960, 836, 10, 0, Math.PI * 2); ctx.fill();
+
+    // Left plated dish & bowl
+    ctx.fillStyle = '#F7F4EC';
+    ctx.beginPath(); ctx.ellipse(575, 855, 116, 46, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#7C9B68';
+    ctx.beginPath(); ctx.ellipse(575, 852, 82, 30, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Right plated dish & two bowls
+    ctx.fillStyle = '#F7F4EC';
+    ctx.beginPath(); ctx.ellipse(1345, 855, 116, 46, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#D6A665';
+    ctx.beginPath(); ctx.ellipse(1345, 852, 82, 30, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Two rice bowls in foreground
+    var bowls = [740, 1180];
+    for (var b = 0; b < bowls.length; b++) {
+      var bx = bowls[b];
+      ctx.fillStyle = '#F7F4EC';
+      ctx.beginPath();
+      ctx.arc(bx, 935, 58, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#ECE7DC';
+      ctx.beginPath();
+      ctx.ellipse(bx, 935, 58, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Chopsticks beside bowl
+      ctx.strokeStyle = '#5E422C';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(bx + 72, 922); ctx.lineTo(bx + 150, 946);
+      ctx.moveTo(bx + 72, 934); ctx.lineTo(bx + 150, 956);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawStreaks(strength, phaseX, isScene2) {
+    if (strength <= 0.02) return;
+    ctx.save();
+    ctx.globalAlpha = Math.min(0.98, strength * 1.12);
+    var bands = isScene2 ? [
+      { y: 0,   h: 260, col: '#DDD6C9' },
+      { y: 260, h: 380, col: '#D9D1C2' },
+      { y: 640, h: 105, col: '#A87C52' },
+      { y: 745, h: 210, col: '#DED5C6' },
+      { y: 955, h: 125, col: '#A4784E' }
+    ] : [
+      { y: 0,   h: 260, col: '#E4DDD0' },
+      { y: 260, h: 245, col: '#E2DBCE' },
+      { y: 505, h: 205, col: '#C98A74' },
+      { y: 710, h: 370, col: '#5C5C5E' }
+    ];
+    for (var i = 0; i < bands.length; i++) {
+      ctx.fillStyle = bands[i].col;
+      ctx.fillRect(0, bands[i].y, W, bands[i].h);
+    }
+    // High-speed directional streaks moving strictly left (negative X)
+    var stripes = [
+      { y: 185, h: 34, col: '#C59A6B' },
+      { y: 245, h: 26, col: '#9C734B' },
+      { y: 530, h: 62, col: '#B84D38' },
+      { y: 650, h: 48, col: '#8F6540' },
+      { y: 780, h: 52, col: '#F2ECE1' },
+      { y: 840, h: 44, col: '#B84D38' },
+      { y: 910, h: 36, col: '#484A4F' }
+    ];
+    for (var k = 0; k < stripes.length; k++) {
+      var st = stripes[k];
+      var shift = ((phaseX * (1.1 + k * 0.12)) % 820);
+      if (shift > 0) shift -= 820;
+      ctx.fillStyle = st.col;
+      ctx.globalAlpha = Math.min(0.88, strength * 0.58);
+      for (var sx = shift - 820; sx < W + 820; sx += 640) {
+        ctx.fillRect(sx, st.y, 480, st.h);
+      }
+    }
+    ctx.restore();
+  }
+
+  window.render = function (t) {
+    // Continuous leftward whip-pan across t = 2.0..3.4s, cut point at t = 2.6s with zero pause
+    // Peak speed Vmax = 4200 px/s at t = 2.6s from both left and right sides
+    var Vmax = 4200;
+    if (t < 2.6) {
+      var ox1 = 0;
+      var blur1 = 0;
+      if (t > 2.0) {
+        var u1 = (t - 2.0) / 0.6;
+        ox1 = -Vmax * 0.6 * (u1 * u1 * u1) / 3.0;
+        blur1 = u1 * u1;
+      }
+      drawKitchenStove(ox1, t);
+      drawStreaks(blur1, ox1, false);
+    } else {
+      var ox2 = 0;
+      var blur2 = 0;
+      if (t < 3.4) {
+        var u2 = (t - 2.6) / 0.8;
+        var rem = 1.0 - u2;
+        ox2 = Vmax * 0.8 * (rem * rem * rem) / 3.0;
+        blur2 = rem * rem;
+      }
+      // Keep phase continuous leftward across cut
+      var phaseX = -Vmax * 0.2 - Vmax * (t - 2.6);
+      drawDiningTable(ox2);
+      drawStreaks(blur2, phaseX, true);
+    }
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

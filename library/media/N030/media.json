@@ -1,0 +1,26 @@
+{
+  "id": "N030",
+  "items": [
+    {
+      "role": "video",
+      "subject": "过曝换场",
+      "alt": "7 秒 Canvas 演示：0–2 秒老人坐在明亮窗边手持雪地木屋小照片；2–3.2 秒白光以窗户中心 (1490,420) 为起点平滑径向扩散至全白；3.2–3.5 秒全白；3.5–4.8 秒调用同一 drawWoodenCabin 函数绘出雪原木屋与红衣小孩，木屋（cabinAlpha）早于雪地（snowAlpha）浮现；4.8–7 秒静止。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "7 秒。场景一：室内窗边，老人手里拿着一张小照片，照片上是雪地里的木屋。场景二：雪地里的同一座木屋，门口站着一个小孩。0–2 秒：场景一静止。2–3.2 秒：亮光从窗户平滑扩散到全白。3.2–3.5 秒：全白。3.5–4.8 秒：白光从边缘向内退去，暗色的木屋先显出，再显出雪地。4.8–7 秒：静止",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G203/过曝换场/h",
+      "file": "video-68ec6831.mp4",
+      "poster": "video-68ec6831.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 7.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-68ec6831.html.txt",
+      "sha": "de1dc05b5894723b34a9f1a617b3ff6bd3a60148aed0de1976e4715ed6b42687",
+      "at": "2026-12-24T23:54:38"
+    }
+  ]
+}

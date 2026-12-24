@@ -1,0 +1,26 @@
+{
+  "id": "N034",
+  "items": [
+    {
+      "role": "video",
+      "subject": "平行对比",
+      "alt": "9 秒 Canvas 硬切演示，底部含 4 段清晰时间轴与播放头：地铁站（14 人剪影以 450–560px/s 向右快走）与乡间小路（1 人以 72px/s 向右慢走）共用完全相同的 HORIZON_Y=560 地平线，在 2.0、5.0、6.5 秒严格硬切交替。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "9 秒，底部带细时间轴显示四段素材和切点。镜头一：地铁站，十几个剪影从左向右快走。镜头二：乡间小路，一个人从左向右慢走，地平线高度与镜头一相同。顺序：镜头一（0–2 秒）、镜头二（2–5 秒）、镜头一（5–6.5 秒）、镜头二（6.5–9 秒），全部硬切",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G205/平行对比/h",
+      "file": "video-4e2fd213.mp4",
+      "poster": "video-4e2fd213.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 9.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-4e2fd213.html.txt",
+      "sha": "f958f2cf2d87416c3027de19465aeefb4a0c2bd80c9e1370e81af269a6384ffb",
+      "at": "2026-12-24T23:54:41"
+    }
+  ]
+}

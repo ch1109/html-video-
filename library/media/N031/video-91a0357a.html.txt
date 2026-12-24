@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G204-01</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #22201E;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 7;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+  // Exact shared circle center & diameter = 50% of screen height (540px, radius = 270px)
+  var CX = 960;
+  var CY = 490;
+  var R = 270;
+
+  function drawCoffeeShot(t) {
+    // Warm wooden cafe table top
+    ctx.fillStyle = '#B89572';
+    ctx.fillRect(0, 0, W, H);
+    // Subtle wood plank seams
+    ctx.fillStyle = 'rgba(84, 58, 36, 0.14)';
+    for (var py = 120; py < H; py += 180) {
+      ctx.fillRect(0, py, W, 4);
+    }
+
+    // Soft cup shadow on table
+    ctx.fillStyle = 'rgba(42, 28, 16, 0.24)';
+    ctx.beginPath();
+    ctx.arc(CX + 26, CY + 24, R + 78, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ceramic saucer
+    ctx.fillStyle = '#EFECE6';
+    ctx.beginPath();
+    ctx.arc(CX, CY, R + 74, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#DDD7CC';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Cup handle on right
+    ctx.fillStyle = '#F7F5F0';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(CX + R - 18, CY - 28, 92, 56, 24) : ctx.rect(CX + R - 18, CY - 28, 92, 56);
+    ctx.fill();
+    ctx.strokeStyle = '#D8D2C7';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Outer ceramic cup rim (EXACT radius R = 270 -> diameter 540px = 50% height)
+    ctx.fillStyle = '#F7F5F0';
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#D7D0C4';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Espresso liquid surface inside cup
+    var innerR = R - 26;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(CX, CY, innerR, 0, Math.PI * 2);
+    ctx.clip();
+
+    var coffeeGrad = ctx.createRadialGradient(CX - 30, CY - 30, 10, CX, CY, innerR);
+    coffeeGrad.addColorStop(0, '#5A3620');
+    coffeeGrad.addColorStop(0.7, '#3D2212');
+    coffeeGrad.addColorStop(1, '#2B160B');
+    ctx.fillStyle = coffeeGrad;
+    ctx.fillRect(CX - innerR, CY - innerR, innerR * 2, innerR * 2);
+
+    // Rotating clockwise crema swirl (matches leaf rotation direction in Shot 2)
+    ctx.translate(CX, CY);
+    ctx.rotate(t * 0.75);
+    ctx.strokeStyle = '#E5CCA8';
+    ctx.lineCap = 'round';
+    for (var arm = 0; arm < 3; arm++) {
+      ctx.save();
+      ctx.rotate(arm * (Math.PI * 2 / 3));
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      for (var s = 0; s <= 40; s++) {
+        var frac = s / 40;
+        var a = frac * 3.1;
+        var rad = 18 + frac * (innerR - 44);
+        var sx = Math.cos(a) * rad;
+        var sy = Math.sin(a) * rad;
+        if (s === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    // Inner cream foam highlight
+    ctx.fillStyle = 'rgba(235, 212, 178, 0.85)';
+    ctx.beginPath();
+    ctx.arc(0, 0, 28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawStoneWellShot(t) {
+    // Earthy courtyard flagstone ground
+    ctx.fillStyle = '#737069';
+    ctx.fillRect(0, 0, W, H);
+    // Subtle flagstone grid
+    ctx.strokeStyle = 'rgba(42, 40, 36, 0.25)';
+    ctx.lineWidth = 3;
+    for (var gx = 0; gx < W; gx += 240) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (var gy = 0; gy < H; gy += 180) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // Shadow around outer stone well rim
+    ctx.fillStyle = 'rgba(20, 22, 20, 0.30)';
+    ctx.beginPath();
+    ctx.arc(CX + 22, CY + 22, R + 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stone well outer rim (EXACT same center (CX, CY) & radius R = 270px!)
+    var stones = 16;
+    var innerR = R - 54;
+    for (var i = 0; i < stones; i++) {
+      var a1 = (i / stones) * Math.PI * 2;
+      var a2 = ((i + 1) / stones) * Math.PI * 2;
+      var shade = 132 + ((i * 19) % 28) - 14;
+      ctx.fillStyle = 'rgb(' + shade + ',' + (shade - 2) + ',' + (shade - 8) + ')';
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, a1, a2);
+      ctx.arc(CX, CY, innerR, a2, a1, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#4B4A45';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // Subtle moss patches on stone rim
+    ctx.fillStyle = 'rgba(84, 108, 66, 0.55)';
+    ctx.beginPath(); ctx.arc(CX - 210, CY - 115, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(CX + 185, CY + 150, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(CX - 70, CY + 230, 18, 0, Math.PI * 2); ctx.fill();
+
+    // Deep dark well water inside
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(CX, CY, innerR, 0, Math.PI * 2);
+    ctx.clip();
+
+    var waterGrad = ctx.createRadialGradient(CX - 20, CY - 20, 10, CX, CY, innerR);
+    waterGrad.addColorStop(0, '#2B4046');
+    waterGrad.addColorStop(0.72, '#1A2A2F');
+    waterGrad.addColorStop(1, '#101B1E');
+    ctx.fillStyle = waterGrad;
+    ctx.fillRect(CX - innerR, CY - innerR, innerR * 2, innerR * 2);
+
+    // Subtle water ripple rings
+    ctx.strokeStyle = 'rgba(140, 178, 188, 0.14)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(CX, CY, 75, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX, CY, 145, 0, Math.PI * 2); ctx.stroke();
+
+    // Fallen leaves rotating CLOCKWISE at same direction (t * 0.75)
+    ctx.translate(CX, CY);
+    ctx.rotate(t * 0.75);
+    var leaves = [
+      { r: 105, a: 0.4,  sz: 26, col: '#C47E3E', tilt: 0.5 },
+      { r: 145, a: 2.3,  sz: 22, col: '#B56335', tilt: 1.7 },
+      { r: 68,  a: 4.1,  sz: 20, col: '#CFA052', tilt: -0.4 },
+      { r: 158, a: 5.2,  sz: 18, col: '#9F6A3B', tilt: 2.2 }
+    ];
+    for (var l = 0; l < leaves.length; l++) {
+      var lf = leaves[l];
+      var lx = Math.cos(lf.a) * lf.r;
+      var ly = Math.sin(lf.a) * lf.r;
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(lf.tilt);
+      ctx.fillStyle = lf.col;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, lf.sz, lf.sz * 0.52, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(60, 32, 16, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-lf.sz * 0.8, 0); ctx.lineTo(lf.sz * 0.8, 0); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawTimeline(t) {
+    var x0 = 120, y0 = 948, tw = 1680, th = 42;
+    var cutX = x0 + tw * (3.5 / window.DURATION);
+    var playX = x0 + tw * (t / window.DURATION);
+
+    // Dark translucent bar
+    ctx.fillStyle = 'rgba(24, 26, 30, 0.84)';
+    ctx.fillRect(x0 - 14, y0 - 12, tw + 28, th + 24);
+
+    // Clip 1 block
+    ctx.fillStyle = t < 3.5 ? '#A67A52' : '#6E5640';
+    ctx.fillRect(x0, y0, cutX - x0 - 2, th);
+    // Clip 2 block
+    ctx.fillStyle = t >= 3.5 ? '#4C6B73' : '#35484E';
+    ctx.fillRect(cutX + 2, y0, x0 + tw - cutX - 2, th);
+
+    // Cut point marker
+    ctx.fillStyle = '#F5F2EA';
+    ctx.fillRect(cutX - 2, y0 - 6, 4, th + 12);
+
+    // Moving playhead needle
+    ctx.fillStyle = '#E8B04A';
+    ctx.fillRect(playX - 2, y0 - 10, 4, th + 20);
+    ctx.beginPath();
+    ctx.moveTo(playX - 8, y0 - 14);
+    ctx.lineTo(playX + 8, y0 - 14);
+    ctx.lineTo(playX, y0 - 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  window.render = function (t) {
+    // STRICT HARD CUT at t = 3.5s
+    if (t < 3.5) {
+      drawCoffeeShot(t);
+    } else {
+      drawStoneWellShot(t);
+    }
+    drawTimeline(t);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

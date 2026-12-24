@@ -1,0 +1,26 @@
+{
+  "id": "N022",
+  "items": [
+    {
+      "role": "video",
+      "subject": "跟在身后",
+      "alt": "8 秒一点透视 Canvas 演示：画面正中背包人背影高度恒占约 50%，0–7 秒随匀速前进有轻微上下起伏与迈步，两侧摊位与地面横线不断放大滑出边缘；7–8 秒人与摊位同步减速停稳。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "8 秒，室内市场通道，一点透视。一个背包的人的背影在画面正中，一直占画面高度一半，走路有轻微上下起伏。两侧摊位从远处的小块不断变大，从画面左右两边滑出去。地面线条向后流动。7–8 秒：人停下，摊位也跟着减速停住",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G201/跟在身后/h",
+      "file": "video-7d4e1009.mp4",
+      "poster": "video-7d4e1009.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-7d4e1009.html.txt",
+      "sha": "a9b33a866b06d39bee2ba9fd4493ae97490e613d7a8a74f4da2d015b7f6a9687",
+      "at": "2026-12-24T23:54:33"
+    }
+  ]
+}

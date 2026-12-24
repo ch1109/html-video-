@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>焦点从近到远</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EAE4D9; }
+  svg { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="bgBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur id="bgStd" stdDeviation="14"/>
+    </filter>
+    <filter id="fgBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur id="fgStd" stdDeviation="0"/>
+    </filter>
+  </defs>
+
+  <!-- 背景层：院子里站着等待的人（画面右侧） -->
+  <g id="bgLayer" filter="url(#bgBlur)">
+    <!-- 天空 -->
+    <rect x="0" y="0" width="1920" height="620" fill="#DDE6E3"/>
+    <!-- 院墙与远景树影 -->
+    <rect x="0" y="420" width="1920" height="260" fill="#CFC7BA"/>
+    <rect x="0" y="405" width="1920" height="22" fill="#8C8478"/>
+    <!-- 院子里的树冠 -->
+    <circle cx="1650" cy="240" r="160" fill="#637D6A"/>
+    <circle cx="1490" cy="285" r="115" fill="#738D79"/>
+    <rect x="1635" y="340" width="32" height="310" fill="#6E5A49"/>
+    <!-- 院子石板地 -->
+    <rect x="0" y="650" width="1920" height="430" fill="#C4BCB0"/>
+    <line x1="0" y1="735" x2="1920" y2="735" stroke="#B2A99C" stroke-width="3"/>
+    <line x1="0" y1="835" x2="1920" y2="835" stroke="#B2A99C" stroke-width="3"/>
+    <!-- 院门拱框 -->
+    <rect x="1030" y="455" width="170" height="205" rx="85" fill="#9D9589"/>
+    <rect x="1048" y="472" width="134" height="188" rx="67" fill="#7C756A"/>
+
+    <!-- 等待的人（画面右侧 x≈1310，静静望向窗边） -->
+    <g transform="translate(1310, 825)">
+      <!-- 投影 -->
+      <ellipse cx="0" cy="6" rx="76" ry="18" fill="rgba(42,40,36,0.2)"/>
+      <!-- 裤腿 -->
+      <rect x="-34" y="-175" width="28" height="175" rx="8" fill="#32414C"/>
+      <rect x="6" y="-175" width="28" height="175" rx="8" fill="#32414C"/>
+      <!-- 长外套（主色青灰） -->
+      <path d="M -56 -395 Q 0 -418 56 -395 L 72 -130 L -72 -130 Z" fill="#476168"/>
+      <!-- 围巾（与前景钥匙呼应的暖黄铜色） -->
+      <rect x="-32" y="-408" width="64" height="28" rx="10" fill="#C8923B"/>
+      <rect x="12" y="-390" width="22" height="82" rx="8" fill="#B5802E"/>
+      <!-- 交叠在身前的双手 -->
+      <ellipse cx="0" cy="-235" rx="28" ry="16" fill="#DDB795"/>
+      <!-- 头部与面部朝向左侧窗口 -->
+      <circle cx="0" cy="-450" r="42" fill="#DDB795"/>
+      <path d="M -42 -454 C -42 -502 44 -502 44 -448 C 28 -470 -16 -472 -42 -454 Z" fill="#2F2D2A"/>
+      <!-- 简单五官（朝左望） -->
+      <circle cx="-18" cy="-452" r="4" fill="#2F2D2A"/>
+      <circle cx="4" cy="-452" r="4" fill="#2F2D2A"/>
+      <path d="M -14 -432 Q -6 -428 2 -432" stroke="#7A5B47" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 前景层：室内窗框、窗台与左下角一串钥匙（位置完全不动） -->
+  <g id="fgLayer" filter="url(#fgBlur)">
+    <!-- 左侧与顶部室内暗色窗框 -->
+    <rect x="0" y="0" width="110" height="1080" fill="#3C3935"/>
+    <rect x="0" y="0" width="1920" height="72" fill="#3C3935"/>
+    <!-- 窗台台面 -->
+    <polygon points="0,840 1920,840 1920,1080 0,1080" fill="#B69B7D"/>
+    <rect x="0" y="840" width="1920" height="22" fill="#CBB397"/>
+    <line x1="0" y1="862" x2="1920" y2="862" stroke="#8F765B" stroke-width="4"/>
+
+    <!-- 窗台左下角的一串钥匙 -->
+    <g transform="translate(360, 910)">
+      <!-- 钥匙投影 -->
+      <ellipse cx="45" cy="36" rx="195" ry="26" fill="rgba(40,34,28,0.24)"/>
+      <!-- 大金属钥匙环 -->
+      <circle cx="-78" cy="-8" r="44" fill="none" stroke="#8C877E" stroke-width="11"/>
+      <circle cx="-78" cy="-8" r="38" fill="none" stroke="#B6B0A6" stroke-width="3"/>
+
+      <!-- 第一把钥匙（黄铜主色，斜向右上方） -->
+      <g transform="rotate(-14, -40, -10)">
+        <circle cx="6" cy="-10" r="34" fill="#C8923B" stroke="#8D611E" stroke-width="4"/>
+        <circle cx="-4" cy="-10" r="10" fill="#B69B7D"/>
+        <rect x="36" y="-20" width="175" height="20" rx="5" fill="#C8923B" stroke="#8D611E" stroke-width="3"/>
+        <rect x="135" y="0" width="18" height="24" fill="#C8923B" stroke="#8D611E" stroke-width="3"/>
+        <rect x="165" y="0" width="14" height="16" fill="#C8923B" stroke="#8D611E" stroke-width="3"/>
+        <rect x="188" y="0" width="18" height="28" fill="#C8923B" stroke="#8D611E" stroke-width="3"/>
+      </g>
+
+      <!-- 第二把钥匙（旧铁灰，斜向右下方） -->
+      <g transform="rotate(16, -38, 6)">
+        <rect x="-12" y="-12" width="54" height="44" rx="14" fill="#6F767B" stroke="#474D52" stroke-width="4"/>
+        <circle cx="6" cy="10" r="9" fill="#B69B7D"/>
+        <rect x="40" y="1" width="155" height="18" rx="4" fill="#6F767B" stroke="#474D52" stroke-width="3"/>
+        <rect x="132" y="19" width="15" height="20" fill="#6F767B" stroke="#474D52" stroke-width="3"/>
+        <rect x="162" y="19" width="22" height="24" fill="#6F767B" stroke="#474D52" stroke-width="3"/>
+      </g>
+
+      <!-- 木质钥匙扣小牌（无文字） -->
+      <g transform="rotate(-38, -110, 6)">
+        <rect x="-195" y="-12" width="84" height="36" rx="12" fill="#8A5E3B" stroke="#5E3E25" stroke-width="3"/>
+        <circle cx="-126" cy="6" r="6" fill="#B69B7D"/>
+      </g>
+    </g>
+  </g>
+</svg>
+<script>
+  window.DURATION = 7;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const bgStd = document.getElementById('bgStd');
+  const fgStd = document.getElementById('fgStd');
+  const smooth = (x) => x * x * (3 - 2 * x);
+
+  window.render = (t) => {
+    // 0-2.5s 前景钥匙清、背景人糊；2.5-3.8s 平稳换焦；3.8-7s 背景人清、前景钥匙糊
+    const p = smooth(span(t, 2.5, 3.8));
+    const maxBlur = 14;
+    fgStd.setAttribute('stdDeviation', (maxBlur * p).toFixed(2));
+    bgStd.setAttribute('stdDeviation', (maxBlur * (1 - p)).toFixed(2));
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G205-02</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #C4D6E4;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 8;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  // Fixed camera constants: bowl position & size NEVER change by even 1 pixel
+  var BOWL_CX = 960;
+  var BOWL_RIM_Y = 585;
+  var BOWL_RX = 250;
+  var BOWL_RY = 62;
+  var BOWL_H = 225;
+
+  var stages = [
+    {
+      // Stage 0: Morning pale blue light, small dough ball
+      skyTop: '#9EC0DC', skyBot: '#D6E7F5',
+      wall: '#C8D3DC', table: '#A69D93', tableEdge: '#8A8178',
+      beamCol: 'rgba(195, 224, 248, 0.34)',
+      shadowDx: 86, shadowRx: 215,
+      doughTopY: BOWL_RIM_Y + 24, doughRx: 112, doughRy: 58,
+      doughCol1: '#F1EAD9', doughCol2: '#D8CEBA',
+      bowlCol1: '#E5E7E9', bowlCol2: '#BFC6CC',
+      clipActive: '#6E99BD', clipIdle: '#456178'
+    },
+    {
+      // Stage 1: Midday crisp white light, dough half bowl height
+      skyTop: '#DDE9F2', skyBot: '#F7FAFC',
+      wall: '#E2DFD9', table: '#C2B19B', tableEdge: '#A3927D',
+      beamCol: 'rgba(255, 255, 255, 0.34)',
+      shadowDx: 28, shadowRx: 192,
+      doughTopY: BOWL_RIM_Y - 16, doughRx: 178, doughRy: 92,
+      doughCol1: '#F7EFE0', doughCol2: '#E1D4BE',
+      bowlCol1: '#F4F3F0', bowlCol2: '#CFCBC4',
+      clipActive: '#B5B2A8', clipIdle: '#73716B'
+    },
+    {
+      // Stage 2: Dusk warm orange light, dough risen fully to bowl rim
+      skyTop: '#D97B48', skyBot: '#F4BC78',
+      wall: '#D8B79A', table: '#A97B56', tableEdge: '#855E3E',
+      beamCol: 'rgba(248, 174, 96, 0.36)',
+      shadowDx: 122, shadowRx: 245,
+      doughTopY: BOWL_RIM_Y - 96, doughRx: 234, doughRy: 122,
+      doughCol1: '#F7DFB8', doughCol2: '#D9AE7C',
+      bowlCol1: '#EFE0CE', bowlCol2: '#C7A88C',
+      clipActive: '#D6894A', clipIdle: '#8A5830'
+    }
+  ];
+
+  function drawKitchenScene(st) {
+    // Back kitchen wall
+    ctx.fillStyle = st.wall;
+    ctx.fillRect(0, 0, W, 675);
+
+    // Large kitchen window on left-back wall showing changing sky color (blue -> white -> orange)
+    var wx = 180, wy = 110, ww = 490, wh = 430;
+    var skyGrad = ctx.createLinearGradient(0, wy, 0, wy + wh);
+    skyGrad.addColorStop(0, st.skyTop);
+    skyGrad.addColorStop(1, st.skyBot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(wx, wy, ww, wh);
+
+    // Window frame & mullions
+    ctx.strokeStyle = '#6C645C';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(wx, wy, ww, wh);
+    ctx.beginPath();
+    ctx.moveTo(wx + ww * 0.5, wy); ctx.lineTo(wx + ww * 0.5, wy + wh);
+    ctx.moveTo(wx, wy + wh * 0.5); ctx.lineTo(wx + ww, wy + wh * 0.5);
+    ctx.stroke();
+
+    // Wooden kitchen table
+    ctx.fillStyle = st.table;
+    ctx.fillRect(0, 675, W, 405);
+    ctx.fillStyle = st.tableEdge;
+    ctx.fillRect(0, 675, W, 16);
+
+    // Window light beam cast across wall and table
+    ctx.fillStyle = st.beamCol;
+    ctx.beginPath();
+    ctx.moveTo(wx + ww, wy);
+    ctx.lineTo(wx + ww + 740, 890);
+    ctx.lineTo(wx + 240, 920);
+    ctx.lineTo(wx, wy + wh);
+    ctx.closePath();
+    ctx.fill();
+
+    // Bowl cast shadow on table (shifts slightly with sun angle, bowl itself NEVER moves)
+    ctx.fillStyle = 'rgba(42, 34, 28, 0.22)';
+    ctx.beginPath();
+    ctx.ellipse(BOWL_CX + st.shadowDx, BOWL_RIM_Y + BOWL_H - 8, st.shadowRx, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bowl interior back rim (fixed pixel coordinates)
+    ctx.fillStyle = '#8F8D88';
+    ctx.beginPath();
+    ctx.ellipse(BOWL_CX, BOWL_RIM_Y, BOWL_RX, BOWL_RY, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Interior cavity
+    ctx.fillStyle = '#B8B4AC';
+    ctx.beginPath();
+    ctx.ellipse(BOWL_CX, BOWL_RIM_Y + 8, BOWL_RX - 14, BOWL_RY - 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rising dough mound inside bowl (clipped at front lower bowl rim so it sits naturally inside!)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(BOWL_CX - BOWL_RX, BOWL_RIM_Y - 180, BOWL_RX * 2, BOWL_H + 140);
+    ctx.clip();
+
+    var dg = ctx.createRadialGradient(
+      BOWL_CX - st.doughRx * 0.28, st.doughTopY + st.doughRy * 0.25, 16,
+      BOWL_CX, st.doughTopY + st.doughRy * 0.65, st.doughRx * 1.15
+    );
+    dg.addColorStop(0, st.doughCol1);
+    dg.addColorStop(1, st.doughCol2);
+    ctx.fillStyle = dg;
+    ctx.beginPath();
+    ctx.ellipse(BOWL_CX, st.doughTopY + st.doughRy, st.doughRx, st.doughRy, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Bowl outer front ceramic shell (FIXED pixel geometry across all 3 shots!)
+    var bg = ctx.createLinearGradient(BOWL_CX - BOWL_RX, 0, BOWL_CX + BOWL_RX, 0);
+    bg.addColorStop(0, st.bowlCol1);
+    bg.addColorStop(0.65, st.bowlCol2);
+    bg.addColorStop(1, '#8D8982');
+    ctx.fillStyle = bg;
+
+    ctx.beginPath();
+    ctx.ellipse(BOWL_CX, BOWL_RIM_Y, BOWL_RX, BOWL_RY, 0, 0, Math.PI);
+    ctx.bezierCurveTo(
+      BOWL_CX - BOWL_RX * 0.92, BOWL_RIM_Y + BOWL_H * 0.72,
+      BOWL_CX - BOWL_RX * 0.60, BOWL_RIM_Y + BOWL_H,
+      BOWL_CX, BOWL_RIM_Y + BOWL_H
+    );
+    ctx.bezierCurveTo(
+      BOWL_CX + BOWL_RX * 0.60, BOWL_RIM_Y + BOWL_H,
+      BOWL_CX + BOWL_RX * 0.92, BOWL_RIM_Y + BOWL_H * 0.72,
+      BOWL_CX + BOWL_RX, BOWL_RIM_Y
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    // Crisp front lip highlight of bowl
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.ellipse(BOWL_CX, BOWL_RIM_Y, BOWL_RX - 3, BOWL_RY - 2, 0, 0.08, Math.PI - 0.08);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawTimeline(t, idx) {
+    var x0 = 120, y0 = 948, tw = 1680, th = 42;
+    var cuts = [0, 8 / 3, 16 / 3, 8];
+    var playX = x0 + tw * (t / window.DURATION);
+
+    ctx.fillStyle = 'rgba(24, 26, 30, 0.84)';
+    ctx.fillRect(x0 - 14, y0 - 12, tw + 28, th + 24);
+
+    for (var i = 0; i < 3; i++) {
+      var sx = x0 + tw * (cuts[i] / window.DURATION);
+      var ex = x0 + tw * (cuts[i + 1] / window.DURATION);
+      ctx.fillStyle = (i === idx) ? stages[i].clipActive : stages[i].clipIdle;
+      ctx.fillRect(sx + 2, y0, (ex - sx) - 4, th);
+    }
+
+    // Two crisp cut points
+    ctx.fillStyle = '#F5F2EA';
+    for (var c = 1; c <= 2; c++) {
+      var cx = x0 + tw * (cuts[c] / window.DURATION);
+      ctx.fillRect(cx - 2, y0 - 6, 4, th + 12);
+    }
+
+    // Moving playhead
+    ctx.fillStyle = '#E8B04A';
+    ctx.fillRect(playX - 2, y0 - 10, 4, th + 20);
+    ctx.beginPath();
+    ctx.moveTo(playX - 8, y0 - 14);
+    ctx.lineTo(playX + 8, y0 - 14);
+    ctx.lineTo(playX, y0 - 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  window.render = function (t) {
+    // STRICT HARD CUTS at 8/3 (~2.67s) and 16/3 (~5.33s)
+    var idx = t < (8 / 3) ? 0 : (t < (16 / 3) ? 1 : 2);
+    drawKitchenScene(stages[idx]);
+    drawTimeline(t, idx);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G202-04</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #D7E0E6;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 6;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+  var TARGET_X = 3200;
+
+  function easeInOutQuad(x) {
+    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  }
+
+  // Camera pan X with fast whip (2.0-2.5s) and tiny overshoot + settle (2.5-2.95s)
+  function getCamX(t) {
+    if (t <= 2.0) return 0;
+    if (t >= 2.95) return TARGET_X;
+    if (t <= 2.66) {
+      // Fast whip from 0 to TARGET_X + 64px overshoot
+      var u = (t - 2.0) / 0.66;
+      // Steep S-curve: cubic ease-in-out
+      var e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      return (TARGET_X + 64) * e;
+    } else {
+      // Tiny settle back from +64px to 0
+      var u2 = (t - 2.66) / 0.29;
+      var e2 = easeInOutQuad(u2);
+      return TARGET_X + 64 * (1 - e2);
+    }
+  }
+
+  function getCamSpeed(t) {
+    var dt = 0.01;
+    return Math.abs(getCamX(t + dt) - getCamX(t - dt)) / (2 * dt);
+  }
+
+  function drawStreetWorld(camX, headTurn) {
+    ctx.save();
+    ctx.translate(-camX, 0);
+
+    // Sky
+    ctx.fillStyle = '#D7E0E6';
+    ctx.fillRect(camX - 100, 0, W + 200, 760);
+
+    // Distant warm buildings silhouette
+    ctx.fillStyle = '#C7CDD1';
+    ctx.fillRect(100, 210, 420, 560);
+    ctx.fillRect(1580, 180, 520, 590);
+    ctx.fillRect(2400, 220, 480, 550);
+    ctx.fillRect(4250, 190, 560, 580);
+
+    // Sidewalk & road
+    ctx.fillStyle = '#B8B3A8';
+    ctx.fillRect(-100, 755, 5600, 145);
+    ctx.fillStyle = '#6E7378';
+    ctx.fillRect(-100, 900, 5600, 180);
+    // Curb line
+    ctx.fillStyle = '#999489';
+    ctx.fillRect(-100, 892, 5600, 12);
+
+    // === LEFT SCENE: BAKERY (around x = 260..1400) ===
+    // Main cream facade
+    ctx.fillStyle = '#E7DEC9';
+    ctx.fillRect(240, 210, 1140, 545);
+    ctx.fillStyle = '#D3C7AE';
+    ctx.fillRect(240, 210, 1140, 28);
+    // Brick plinth
+    ctx.fillStyle = '#A67C64';
+    ctx.fillRect(240, 660, 1140, 95);
+
+    // Large bakery display window
+    ctx.fillStyle = '#4B3E34';
+    ctx.fillRect(340, 420, 560, 240);
+    ctx.fillStyle = '#F3E3C2';
+    ctx.fillRect(356, 436, 528, 208);
+    // Bread loaves on shelves inside window
+    ctx.fillStyle = '#C98A4B';
+    for (var b = 0; b < 4; b++) {
+      ctx.beginPath();
+      ctx.ellipse(425 + b * 125, 535, 42, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(425 + b * 125, 610, 46, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Shelf lines
+    ctx.fillStyle = '#8F6B4B';
+    ctx.fillRect(356, 550, 528, 10);
+    ctx.fillRect(356, 624, 528, 10);
+
+    // Bakery door
+    ctx.fillStyle = '#5D4738';
+    ctx.fillRect(980, 420, 210, 335);
+    ctx.fillStyle = '#E8D5B2';
+    ctx.fillRect(1008, 448, 154, 155);
+
+    // Terracotta striped awning
+    var awningColors = ['#B84E3A', '#EDE5D6'];
+    for (var s = 0; s < 12; s++) {
+      ctx.fillStyle = awningColors[s % 2];
+      ctx.fillRect(310 + s * 78, 335, 78, 86);
+      ctx.beginPath();
+      ctx.arc(349 + s * 78, 421, 39, 0, Math.PI);
+      ctx.fill();
+    }
+
+    // Person outside bakery (x = 1280) who turns head right at 1.2s
+    var px1 = 1260, py1 = 835;
+    ctx.fillStyle = 'rgba(30,32,36,0.20)';
+    ctx.beginPath(); ctx.ellipse(px1, py1, 56, 14, 0, 0, Math.PI * 2); ctx.fill();
+    // Legs
+    ctx.fillStyle = '#2C3440';
+    ctx.fillRect(px1 - 24, py1 - 140, 20, 136);
+    ctx.fillRect(px1 + 4, py1 - 140, 20, 136);
+    // Warm mustard jacket
+    ctx.fillStyle = '#C78E45';
+    ctx.beginPath();
+    ctx.moveTo(px1 - 44, py1 - 270);
+    ctx.lineTo(px1 + 44, py1 - 270);
+    ctx.lineTo(px1 + 38, py1 - 135);
+    ctx.lineTo(px1 - 38, py1 - 135);
+    ctx.closePath();
+    ctx.fill();
+    // Paper baguette bag in left hand
+    ctx.fillStyle = '#DFC394';
+    ctx.fillRect(px1 - 66, py1 - 190, 30, 72);
+    // Head turning right (headTurn: 0 -> 1)
+    ctx.fillStyle = '#E2B493';
+    ctx.beginPath();
+    ctx.arc(px1 + headTurn * 6, py1 - 306, 30, 0, Math.PI * 2);
+    ctx.fill();
+    // Hair & subtle profile nose indicating gaze direction
+    ctx.fillStyle = '#2B2420';
+    ctx.beginPath();
+    ctx.arc(px1 - 6 - headTurn * 8, py1 - 314, 28, Math.PI * 0.75, Math.PI * 2.05);
+    ctx.fill();
+    if (headTurn > 0.2) {
+      ctx.fillStyle = '#E2B493';
+      ctx.beginPath();
+      ctx.moveTo(px1 + 26 + headTurn * 8, py1 - 312);
+      ctx.lineTo(px1 + 36 + headTurn * 10, py1 - 303);
+      ctx.lineTo(px1 + 25 + headTurn * 8, py1 - 297);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // === MIDDLE STREET CONNECTORS (x = 1500..3300) ===
+    // Row of storefronts & trees to give rich color continuity during whip
+    ctx.fillStyle = '#C4A184';
+    ctx.fillRect(1560, 280, 620, 475);
+    ctx.fillStyle = '#D9D3C7';
+    ctx.fillRect(2280, 250, 740, 505);
+    // Trees
+    var trees = [1480, 2230, 3120];
+    for (var ti = 0; ti < trees.length; ti++) {
+      var tx = trees[ti];
+      ctx.fillStyle = '#6E5644';
+      ctx.fillRect(tx - 14, 520, 28, 240);
+      ctx.fillStyle = '#567859';
+      ctx.beginPath();
+      ctx.arc(tx, 470, 92, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // === RIGHT SCENE: MAILBOX & PERSON WAITING (around x = 3200..5120, center at 4160) ===
+    // Soft stone corner building behind mailbox
+    ctx.fillStyle = '#DDD7CC';
+    ctx.fillRect(3440, 200, 1420, 555);
+    ctx.fillStyle = '#C8C0B2';
+    ctx.fillRect(3440, 200, 1420, 26);
+    // Tall arched windows
+    ctx.fillStyle = '#5B6870';
+    for (var w = 0; w < 3; w++) {
+      var wx = 3580 + w * 400;
+      ctx.fillRect(wx, 340, 180, 260);
+      ctx.fillStyle = '#CBD6DC';
+      ctx.fillRect(wx + 14, 354, 152, 232);
+      ctx.fillStyle = '#5B6870';
+      ctx.fillRect(wx + 86, 354, 8, 232);
+      ctx.fillRect(wx + 14, 464, 152, 8);
+    }
+
+    // Classic forest-green street mailbox (x = 4010)
+    var mx = 4010, my = 838;
+    ctx.fillStyle = 'rgba(30,32,36,0.22)';
+    ctx.beginPath(); ctx.ellipse(mx, my + 2, 62, 16, 0, 0, Math.PI * 2); ctx.fill();
+    // Base & pillar
+    ctx.fillStyle = '#234736';
+    ctx.fillRect(mx - 48, my - 26, 96, 26);
+    ctx.fillStyle = '#2E5B46';
+    ctx.fillRect(mx - 42, my - 210, 84, 186);
+    // Domed top
+    ctx.beginPath();
+    ctx.arc(mx, my - 210, 42, Math.PI, 0);
+    ctx.fill();
+    // Cap rim & mail slot
+    ctx.fillStyle = '#1E3C2E';
+    ctx.fillRect(mx - 48, my - 214, 96, 12);
+    ctx.fillRect(mx - 26, my - 172, 52, 14);
+    // White schedule plate
+    ctx.fillStyle = '#EAE6DC';
+    ctx.fillRect(mx - 22, my - 134, 44, 52);
+
+    // Person waiting beside mailbox (x = 4230)
+    var px2 = 4240, py2 = 838;
+    ctx.fillStyle = 'rgba(30,32,36,0.20)';
+    ctx.beginPath(); ctx.ellipse(px2, py2, 56, 14, 0, 0, Math.PI * 2); ctx.fill();
+    // Legs
+    ctx.fillStyle = '#2B313B';
+    ctx.fillRect(px2 - 24, py2 - 142, 20, 138);
+    ctx.fillRect(px2 + 4, py2 - 142, 20, 138);
+    // Slate-blue coat
+    ctx.fillStyle = '#3B546B';
+    ctx.beginPath();
+    ctx.moveTo(px2 - 42, py2 - 274);
+    ctx.lineTo(px2 + 42, py2 - 274);
+    ctx.lineTo(px2 + 46, py2 - 125);
+    ctx.lineTo(px2 - 46, py2 - 125);
+    ctx.closePath();
+    ctx.fill();
+    // Holding a cream letter toward mailbox
+    ctx.fillStyle = '#F5EFE4';
+    ctx.fillRect(px2 - 74, py2 - 205, 42, 26);
+    ctx.strokeStyle = '#BFB6A4';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(px2 - 74, py2 - 205, 42, 26);
+    // Head facing left toward mailbox/street
+    ctx.fillStyle = '#E0B291';
+    ctx.beginPath();
+    ctx.arc(px2 - 4, py2 - 310, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2A231E';
+    ctx.beginPath();
+    ctx.arc(px2 + 6, py2 - 316, 28, -Math.PI * 0.65, Math.PI * 0.45);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawMotionBlurStreaks(strength, camX) {
+    if (strength <= 0.02) return;
+    ctx.save();
+    ctx.globalAlpha = Math.min(0.96, strength * 1.15);
+    // Horizontal color bands matching the passing street layers
+    var bands = [
+      { y: 0,   h: 210, col: '#D7E0E6' },
+      { y: 210, h: 125, col: '#D9CFC0' },
+      { y: 335, h: 86,  col: '#C36A53' },
+      { y: 421, h: 240, col: '#CFC6B6' },
+      { y: 661, h: 94,  col: '#A48470' },
+      { y: 755, h: 145, col: '#B5B0A5' },
+      { y: 900, h: 180, col: '#6D7277' }
+    ];
+    for (var i = 0; i < bands.length; i++) {
+      ctx.fillStyle = bands[i].col;
+      ctx.fillRect(0, bands[i].y, W, bands[i].h);
+    }
+    // Crisp horizontal speed streaks shifting deterministically with camX
+    var streaks = [
+      { y: 240, h: 28, col: '#E8E0D0', a: 0.55 },
+      { y: 350, h: 48, col: '#B84E3A', a: 0.60 },
+      { y: 455, h: 64, col: '#567859', a: 0.52 },
+      { y: 490, h: 44, col: '#F0DFC0', a: 0.48 },
+      { y: 580, h: 52, col: '#5B6870', a: 0.45 },
+      { y: 640, h: 36, col: '#2E5B46', a: 0.50 },
+      { y: 785, h: 24, col: '#9B968B', a: 0.55 },
+      { y: 840, h: 32, col: '#3B546B', a: 0.35 }
+    ];
+    for (var k = 0; k < streaks.length; k++) {
+      var st = streaks[k];
+      var offset = -((camX * (1.2 + k * 0.15)) % 900);
+      ctx.fillStyle = st.col;
+      ctx.globalAlpha = Math.min(0.9, strength * st.a);
+      for (var sx = offset - 900; sx < W + 900; sx += 640) {
+        ctx.fillRect(sx, st.y, 460, st.h);
+      }
+    }
+    ctx.restore();
+  }
+
+  window.render = function (t) {
+    var camX = getCamX(t);
+    var headTurn = 0;
+    if (t > 1.2 && t < 1.65) {
+      headTurn = easeInOutQuad((t - 1.2) / 0.45);
+    } else if (t >= 1.65) {
+      headTurn = 1;
+    }
+
+    var speed = getCamSpeed(t);
+    var blurStrength = Math.min(1, Math.max(0, (speed - 1400) / 4800));
+
+    drawStreetWorld(camX, headTurn);
+    drawMotionBlurStreaks(blurStrength, camX);
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

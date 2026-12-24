@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>G203-03</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+window.DURATION = 7;
+
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 1920, H = 1080;
+
+  function smoothstep(a, b, x) {
+    var u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+    return u * u * (3 - 2 * u);
+  }
+
+  // Shared cabin motif: EXACT same wooden cabin in Scene 1's small photo and Scene 2's snowfield
+  function drawWoodenCabin(cx, baseY, scale, showChild) {
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(scale, scale);
+
+    // Two dark pine trees on the left of the cabin
+    var pines = [[-225, 0, 1.0], [-162, 0, 0.78]];
+    for (var p = 0; p < pines.length; p++) {
+      var px = pines[p][0], ps = pines[p][2];
+      ctx.fillStyle = '#4B3626';
+      ctx.fillRect(px - 8 * ps, -38 * ps, 16 * ps, 38 * ps);
+      ctx.fillStyle = '#294037';
+      ctx.beginPath();
+      ctx.moveTo(px, -210 * ps); ctx.lineTo(px - 52 * ps, -95 * ps); ctx.lineTo(px + 52 * ps, -95 * ps); ctx.closePath();
+      ctx.moveTo(px, -160 * ps); ctx.lineTo(px - 62 * ps, -40 * ps); ctx.lineTo(px + 62 * ps, -40 * ps); ctx.closePath();
+      ctx.fill();
+    }
+
+    // Brick chimney on right roof slope
+    ctx.fillStyle = '#7E4638';
+    ctx.fillRect(58, -225, 34, 90);
+
+    // Dark timber cabin walls
+    ctx.fillStyle = '#5A3D29';
+    ctx.fillRect(-118, -135, 236, 135);
+    // Horizontal log lines
+    ctx.strokeStyle = '#3F291B';
+    ctx.lineWidth = 3;
+    for (var ly = -112; ly < 0; ly += 24) {
+      ctx.beginPath(); ctx.moveTo(-118, ly); ctx.lineTo(118, ly); ctx.stroke();
+    }
+
+    // Steep pitched roof (dark timber with snow cap)
+    ctx.fillStyle = '#382519';
+    ctx.beginPath();
+    ctx.moveTo(-144, -128);
+    ctx.lineTo(0, -238);
+    ctx.lineTo(144, -128);
+    ctx.closePath();
+    ctx.fill();
+    // Snow layer on roof
+    ctx.fillStyle = '#F5F7FA';
+    ctx.beginPath();
+    ctx.moveTo(-148, -130);
+    ctx.lineTo(0, -244);
+    ctx.lineTo(148, -130);
+    ctx.lineTo(132, -118);
+    ctx.lineTo(0, -222);
+    ctx.lineTo(-132, -118);
+    ctx.closePath();
+    ctx.fill();
+
+    // Central wooden door
+    ctx.fillStyle = '#3B2518';
+    ctx.fillRect(-26, -86, 52, 86);
+    // Warm lit window on left wall
+    ctx.fillStyle = '#F0C674';
+    ctx.fillRect(-92, -92, 44, 44);
+    ctx.strokeStyle = '#3B2518';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(-92, -92, 44, 44);
+    ctx.beginPath();
+    ctx.moveTo(-70, -92); ctx.lineTo(-70, -48);
+    ctx.moveTo(-92, -70); ctx.lineTo(-48, -70);
+    ctx.stroke();
+
+    // Warm lit window on right wall
+    ctx.fillStyle = '#F0C674';
+    ctx.fillRect(48, -92, 44, 44);
+    ctx.strokeRect(48, -92, 44, 44);
+
+    // Child in red winter coat standing at the cabin door (Scene 2)
+    if (showChild) {
+      // Child shadow
+      ctx.fillStyle = 'rgba(30, 42, 56, 0.22)';
+      ctx.beginPath(); ctx.ellipse(0, 6, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
+      // Boots/legs
+      ctx.fillStyle = '#2B3038';
+      ctx.fillRect(-8, -22, 6, 24);
+      ctx.fillRect(2, -22, 6, 24);
+      // Red winter coat
+      ctx.fillStyle = '#B83D32';
+      ctx.beginPath();
+      ctx.moveTo(-15, -52);
+      ctx.lineTo(15, -52);
+      ctx.lineTo(18, -20);
+      ctx.lineTo(-18, -20);
+      ctx.closePath();
+      ctx.fill();
+      // Head & knit beanie
+      ctx.fillStyle = '#E6BCA0';
+      ctx.beginPath(); ctx.arc(0, -64, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3B5468';
+      ctx.beginPath(); ctx.arc(0, -67, 11.5, Math.PI, 0); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawScene1() {
+    // Cozy dim indoor room beside a bright window on the right
+    ctx.fillStyle = '#534A42';
+    ctx.fillRect(0, 0, W, H);
+    // Wall wainscotting
+    ctx.fillStyle = '#3F3731';
+    ctx.fillRect(0, 700, W, 380);
+    ctx.fillStyle = '#685E54';
+    ctx.fillRect(0, 692, W, 12);
+
+    // Bright window on right (x = 1220..1760, y = 130..710)
+    ctx.fillStyle = '#F9FBFD';
+    ctx.fillRect(1220, 130, 540, 580);
+    // Window muntins
+    ctx.fillStyle = '#4B4139';
+    ctx.lineWidth = 18;
+    ctx.strokeStyle = '#4B4139';
+    ctx.strokeRect(1220, 130, 540, 580);
+    ctx.fillRect(1482, 130, 16, 580);
+    ctx.fillRect(1220, 412, 540, 16);
+    // Soft daylight spill onto wall & floor
+    var spill = ctx.createRadialGradient(1490, 420, 60, 1490, 420, 640);
+    spill.addColorStop(0, 'rgba(255, 253, 245, 0.35)');
+    spill.addColorStop(1, 'rgba(255, 253, 245, 0)');
+    ctx.fillStyle = spill;
+    ctx.fillRect(0, 0, W, H);
+
+    // Wooden armchair on left-center
+    ctx.fillStyle = '#362A22';
+    ctx.fillRect(260, 480, 260, 420);
+    ctx.fillRect(240, 680, 400, 240);
+
+    // Elderly person sitting in profile facing right toward window, holding small photo
+    // Cardigan torso
+    ctx.fillStyle = '#6A655D';
+    ctx.beginPath();
+    ctx.moveTo(390, 460);
+    ctx.quadraticCurveTo(475, 445, 535, 520);
+    ctx.lineTo(595, 760);
+    ctx.lineTo(360, 760);
+    ctx.closePath();
+    ctx.fill();
+    // Silver hair & head tilted slightly down toward photo
+    ctx.fillStyle = '#DEC0A8';
+    ctx.beginPath(); ctx.arc(510, 390, 66, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#DCDAD5';
+    ctx.beginPath();
+    ctx.arc(492, 376, 68, Math.PI * 0.65, Math.PI * 2.05);
+    ctx.fill();
+    // Arm & hands reaching forward holding photo
+    ctx.fillStyle = '#5A554E';
+    ctx.beginPath();
+    ctx.moveTo(475, 560);
+    ctx.lineTo(745, 620);
+    ctx.lineTo(735, 680);
+    ctx.lineTo(445, 640);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#DEC0A8';
+    ctx.beginPath(); ctx.ellipse(760, 650, 34, 24, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Small printed photograph held in hands (clearly showing the SAME snowy wooden cabin!)
+    ctx.save();
+    ctx.translate(895, 595);
+    ctx.rotate(-0.08);
+    // White photo border
+    ctx.fillStyle = '#F4F1E8';
+    ctx.fillRect(-175, -125, 350, 250);
+    ctx.strokeStyle = '#C8C2B4';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-175, -125, 350, 250);
+    // Photo inner clipped area
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-158, -108, 316, 206);
+    ctx.clip();
+    ctx.fillStyle = '#C5D5E2';
+    ctx.fillRect(-158, -108, 316, 120);
+    ctx.fillStyle = '#EEF3F7';
+    ctx.fillRect(-158, 12, 316, 86);
+    // Exact same wooden cabin inside photo
+    drawWoodenCabin(22, 54, 0.42, false);
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawScene2(reveal) {
+    // reveal: 0 (all white at 3.5s) -> 1 (full Scene 2 at 4.8s)
+    // Key requirement: wooden cabin (dark) emerges BEFORE snowfield (bright),
+    // while white veil recedes inward from edges!
+    var cabinAlpha = smoothstep(0.05, 0.58, reveal);
+    var snowAlpha  = smoothstep(0.45, 0.98, reveal);
+
+    // Base pure white
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    // Snow sky & snowfield fade in LATER (snowAlpha)
+    if (snowAlpha > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = snowAlpha;
+      var sky = ctx.createLinearGradient(0, 0, 0, 620);
+      sky.addColorStop(0, '#B9CFE0');
+      sky.addColorStop(1, '#E3EDF4');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, 620);
+
+      // Rolling snowy plain
+      ctx.fillStyle = '#EEF3F7';
+      ctx.fillRect(0, 610, W, 470);
+      ctx.fillStyle = '#DCE6EE';
+      ctx.beginPath();
+      ctx.moveTo(0, 740);
+      ctx.quadraticCurveTo(520, 680, 960, 725);
+      ctx.quadraticCurveTo(1420, 765, 1920, 700);
+      ctx.lineTo(1920, 1080);
+      ctx.lineTo(0, 1080);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle snow footprint trail leading from cabin door
+      ctx.fillStyle = 'rgba(130, 152, 172, 0.35)';
+      for (var f = 0; f < 6; f++) {
+        ctx.beginPath();
+        ctx.ellipse(980 + (f % 2 === 0 ? -12 : 12), 735 + f * 44, 14, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Wooden cabin & child emerge FIRST (cabinAlpha)
+    if (cabinAlpha > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = cabinAlpha;
+      drawWoodenCabin(980, 695, 1.55, true);
+      ctx.restore();
+    }
+
+    // Soft white overexposure veil receding inward from edges toward center
+    if (reveal < 0.999) {
+      var veilAlpha = 1 - smoothstep(0.15, 0.95, reveal);
+      var maxR = 1280 * (1 - reveal * 0.85);
+      var rad = ctx.createRadialGradient(W * 0.5, H * 0.52, maxR * 0.15, W * 0.5, H * 0.52, Math.max(20, maxR));
+      rad.addColorStop(0, 'rgba(255, 255, 255, ' + (veilAlpha * 0.82).toFixed(3) + ')');
+      rad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  window.render = function (t) {
+    if (t < 3.2) {
+      drawScene1();
+      if (t > 2.0) {
+        // Smooth overexposure light spreading outward from the indoor window (1490, 420)
+        var p = smoothstep(2.0, 3.2, t);
+        var radius = 160 + p * 2100;
+        var g = ctx.createRadialGradient(1490, 420, radius * 0.25, 1490, 420, radius);
+        g.addColorStop(0, 'rgba(255, 255, 255, ' + Math.min(1, p * 1.45).toFixed(3) + ')');
+        g.addColorStop(0.65, 'rgba(255, 255, 255, ' + Math.min(1, p * 1.15).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255, 255, 255, ' + Math.max(0, (p - 0.55) / 0.45).toFixed(3) + ')');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+    } else if (t <= 3.5) {
+      // Pure full white hold
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      var reveal = smoothstep(3.5, 4.8, t);
+      drawScene2(reveal);
+    }
+  };
+
+  var start = null;
+  function tick(now) {
+    if (window.__still) return;
+    if (start === null) start = now;
+    var t = ((now - start) / 1000) % window.DURATION;
+    window.render(t);
+    requestAnimationFrame(tick);
+  }
+  window.render(0);
+  if (!window.__still) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
