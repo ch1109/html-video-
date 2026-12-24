@@ -1,0 +1,397 @@
+{
+  "id": "S207",
+  "kind": "style",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T17:21:32",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "oneLine": "镜头沿一条直廊向前走，每面展墙停一次，读完画和标题后穿过中央门洞，走进下一章",
+      "plain": "画面一开始停在第一面展墙前，左边一幅画，右边是章节名，中间的门洞里能看见后面几间。停 {t:1.25} 左右，镜头开始加速，门洞越来越大，直到门框从画面四周擦过。进门后速度慢下来，下一面墙从远处长大，停在刚才同样的位置。每间换一种墙色，走完最后一间正好回到第一间。",
+      "pro": "一点透视的连续纵深推轨。展墙全部平行于画面，按“大小 = 1 ÷ 距离”缩放，消失点固定在画面中心。每段先以极慢速度靠近，再以三次缓入缓出穿过门洞。门框是前景遮挡，也是换章的切点。",
+      "principle": "门中有门：每个门洞都是下一幅构图的画框，远处的墙提前预告内容。观众看见目的地，再看着它变成眼前的一切，所以推进有理由，不需要另加转场。地板接缝按透视变密，提供速度参照。",
+      "attention": "停留时先看最大的画，再看右侧标题；开始推进后，视线被中心消失点拉进门洞；穿过之后，新的一面墙正好出现在视线落点。",
+      "mood": "有秩序的期待感，像逛展览。停留让人安心阅读，穿门的瞬间给出短暂的加速。",
+      "traits": {
+        "dir": "in",
+        "space": "deep",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "phases": "source",
+        "build": "source",
+        "dims": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "镜头不断向前穿越",
+        "穿过一扇又一扇门",
+        "一直往前走的展厅",
+        "画中有画",
+        "无限推进",
+        "走廊转场",
+        "一间一间看过去"
+      ],
+      "terms": [
+        {
+          "zh": "一点透视",
+          "en": "one-point perspective",
+          "note": "所有纵深线都汇向画面中心的同一点"
+        },
+        {
+          "zh": "推轨",
+          "en": "dolly in",
+          "note": "相机本身向前移动，近处放大得比远处快"
+        },
+        {
+          "zh": "画中框",
+          "en": "frame within a frame",
+          "note": "用门窗把视线框住"
+        },
+        {
+          "zh": "前景遮挡",
+          "en": "foreground wipe",
+          "note": "近处物体擦过镜头，顺势换场景"
+        }
+      ],
+      "core": [
+        "相机真的在向前移动，近处放大得比远处快",
+        "每面墙中央有门洞，透过门洞能看见后面至少两间",
+        "停稳了才读字，运动时不出新文字",
+        "穿过门框的那一刻换到下一章的墙色",
+        "消失点始终在画面中心，不左右甩"
+      ],
+      "adaptable": [
+        "展墙 3 到 5 面",
+        "停留占比 30% 到 70%",
+        "墙色、画作和标题",
+        "镜头路径可以笔直、先偏向展品再回中线、或从低处抬起"
+      ],
+      "free": [
+        "墙上可以挂照片、屏幕截图、数据图或实物剪影",
+        "门洞可以换成拱门、书页开口或屏幕边框"
+      ],
+      "limits": [
+        "每面墙只放一个标题和一句说明",
+        "章节少于 3 个时重复感明显，超过 5 个会拖沓"
+      ],
+      "avoid": [
+        "不要把整张画面放大来冒充推进，远近必须分别缩放"
+      ],
+      "mistakes": [
+        "所有东西按同一比例放大，看起来是图片缩放而不是向前走",
+        "门框没有从画面边缘擦过就换了场景，像普通叠化",
+        "每面墙的停留位置不同，节奏读不出来",
+        "门洞里是空的或纯黑，失去下一章的预告",
+        "全程匀速，没有时间读字"
+      ],
+      "build": [
+        "背景为浅米色 #f3e9da，也是远处雾化的颜色；廊道横截面宽 90%、高 88%，以画面中心为轴",
+        "展墙：平行于画面的平面，共 {p:count} 面循环，相邻两面相距 2.3 个“停机距离”。停机时一面墙占画面宽 90%、高 88%，四周露出侧墙、地面和顶面",
+        "门洞：在每面墙正中，停机时宽 23.5%，上沿在 y 26.5%，下沿到 y 94%；深棕门套 #3a2c22 宽约 1.4%，门有厚度，内侧面 #5b4636",
+        "展品：停机时中心在 (21.2%, 45.5%)，宽 24%、高 47%，外加白色卡纸边 #fbf8f0 和深棕细框，框下有柔和投影；画作依次为蓝色远山与黄日、砖红同心圆、绿底上升柱形、紫色层叠拱门",
+        "文字：左缘 x 66.5%。标题基线 y 48%，黑体特粗，字高约画面高的 15.5%，用墙色的深色版；下面一条短横线，再下面一行小字，字高约 3%",
+        "墙色依次为浅蓝 #c9d6df、浅砖粉 #ecd0c1、浅绿 #cfdcc8、浅紫 #d9cfe2；地板木色 #a9825c 带接缝，顶面 #fbf6ea，中间有白色灯带",
+        "缩放：任何平面的显示大小 = 停机时大小 ÷ 与相机的距离，先画远的再画近的；距离每增加，颜色向背景色混合，最多 80%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.125,
+          "action": "停在第一面墙前，读画和标题",
+          "state": "画在左、字在右，门洞里能看到后面三间",
+          "purpose": "先给时间认清这一章",
+          "how": "相机只靠近 7% 个停机距离，几乎察觉不到"
+        },
+        {
+          "from": 0.125,
+          "to": 0.25,
+          "action": "穿过门洞，来到第二面墙",
+          "trigger": "停留结束",
+          "state": "约 {t:1.8} 时门框擦过画面四边，墙色由浅蓝变浅砖粉",
+          "purpose": "用门框遮挡完成换章",
+          "how": "相机前进 2.3 个停机距离，三次缓入缓出，中段最快；穿门时视线略微下移，避开门楣"
+        },
+        {
+          "from": 0.25,
+          "to": 0.375,
+          "action": "停在第二面墙前",
+          "state": "构图与第一面完全一致，换成砖红同心圆",
+          "purpose": "重复的停机位让人形成预期"
+        },
+        {
+          "from": 0.375,
+          "to": 0.5,
+          "action": "穿过第二道门",
+          "state": "约 {t:4.3} 时擦过门框，进入浅绿一间",
+          "how": "同第一次"
+        },
+        {
+          "from": 0.5,
+          "to": 0.625,
+          "action": "停在第三面墙前",
+          "state": "绿底柱形，最后一根为黄色"
+        },
+        {
+          "from": 0.625,
+          "to": 0.75,
+          "action": "穿过第三道门",
+          "state": "约 {t:6.8} 时擦过门框，进入浅紫一间"
+        },
+        {
+          "from": 0.75,
+          "to": 0.875,
+          "action": "停在第四面墙前",
+          "state": "紫色层叠拱门"
+        },
+        {
+          "from": 0.875,
+          "to": 1.0,
+          "action": "穿过第四道门，回到第一面墙",
+          "state": "末帧与首帧一致",
+          "purpose": "可以无缝循环"
+        }
+      ],
+      "dims": {
+        "layout": "每面墙同一套位置：左侧画、中间门洞、右侧文字，三者互不遮挡。竖屏改为画在上、标题在中、门洞在下",
+        "type": "标题用特粗黑体，左对齐，说明用常规体，两者字高约 5 比 1；字是墙面的一部分，跟着墙一起缩放",
+        "color": "每章一种低饱和浅墙色，文字用同色相的深色；门框、地板保持同一套棕色，让各章仍属于同一座建筑",
+        "material": "哑光墙面，画框上方一处暖白灯光，框下柔和投影；远处逐渐混入背景色",
+        "motion": "只有相机在动，墙、画和字相对静止；近处变化快、远处变化慢",
+        "camera": "沿画面中心的轴线向前推，停留时极慢靠近，段落之间三次缓入缓出加速穿过开口；消失点不动",
+        "rhythm": "停和走各占一半，四次重复；停的时候只读字，走的时候不出新信息",
+        "transition": "用近处的开口边框擦过画面四边来换场，不用叠化或黑场",
+        "sound": "停留时留白，穿门时一声低而短的风声，落定时一声轻的脚步或木地板声",
+        "narrative": "一间一个章节，标题点题，门洞预告下一章；适合有先后顺序的内容"
+      },
+      "dimNotes": {
+        "layout": {
+          "why": "固定位置让人把注意力放在内容变化上",
+          "needs": "标题不超过 6 个字"
+        },
+        "color": {
+          "clash": "换成深色墙时，雾化颜色也要改深"
+        },
+        "material": {
+          "why": "明暗层次帮助判断远近"
+        },
+        "motion": {
+          "params": "大小 = 1 ÷ 距离，墙距为停机距离的 2.3 倍"
+        },
+        "camera": {
+          "why": "固定的消失点让人不晕",
+          "params": "一次停留与一次穿越各约 {t:1.25}",
+          "needs": "画面里要有能穿过去的开口，以及分层的远近物体",
+          "clash": "与环绕、横移或手持晃动同时用会失去方向感"
+        },
+        "rhythm": {
+          "params": "停留占比 30% 到 70%"
+        },
+        "transition": {
+          "needs": "前后两个场景能放在同一条轴线上"
+        }
+      },
+      "fit": {
+        "types": "作品集、品牌历程、年度回顾、课程目录",
+        "topics": "设计、文博、建筑、教育、企业介绍",
+        "stage": "开场总览，或中段的章节过渡",
+        "seconds": "每章 2 到 4 秒，全片 8 到 20 秒",
+        "density": "每章一个标题、一句话、一张图",
+        "assets": "每章一张图，横竖均可；没有图时用代码绘制的示例画",
+        "pace": "中速，配合每 2 到 3 秒一个重音的音乐"
+      },
+      "unfit": [
+        "只有一个信息点的短视频，走廊会显得空",
+        "需要并排比较的内容，前一项已经走过去了",
+        "大段文字，停留时间读不完"
+      ],
+      "cases": [
+        {
+          "title": "设计师年度作品集",
+          "scene": "四个项目各占一面墙",
+          "motion": "停在项目主图前 2 秒，穿门进入下一个项目，墙色取自该项目的主色",
+          "use": "作品集开场"
+        },
+        {
+          "title": "产品功能介绍",
+          "scene": "墙上挂的是界面截图，标题写功能名",
+          "motion": "门洞做成手机屏幕形状，穿过屏幕进入下一个功能",
+          "use": "发布会短片的功能串讲"
+        },
+        {
+          "title": "城市历史纪录片",
+          "scene": "每间一个年代，墙色由暖旧变冷新",
+          "motion": "停留时老照片，穿门后看到同一地点的下一个年代",
+          "use": "片头或章节页"
+        }
+      ],
+      "variants": [
+        {
+          "name": "屏幕穿越",
+          "keep": "直线推进、停走节奏、开口换场",
+          "change": "展墙换成一块块悬浮的产品界面，门洞换成界面里的一张卡片",
+          "fit": "软件和应用介绍",
+          "how": "推进时放大那张卡片，直到它铺满画面成为下一屏"
+        },
+        {
+          "name": "书页隧道",
+          "keep": "一点透视、开口预告下一章",
+          "change": "展墙换成立起的书页，门洞换成剪纸轮廓，侧面露出纸边",
+          "fit": "读书、儿童内容",
+          "how": "每页剪口形状取自当页主题"
+        },
+        {
+          "name": "夜间展厅",
+          "keep": "构图、镜头和停走节奏",
+          "change": "墙改成深蓝灰，只留画上的射灯，文字改浅色",
+          "fit": "悬疑、历史、音乐",
+          "how": "雾化颜色同步改成深色，避免远处发白"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "S196",
+          "why": "走到某一间时，用镜片放大墙上的一个词",
+          "order": "先停稳，再出镜片"
+        },
+        {
+          "id": "S213",
+          "why": "展厅尽头放一件暗色主体作为收尾",
+          "order": "纵深在前，单个主体在后"
+        },
+        {
+          "id": "T025",
+          "why": "需要真正的模型、阴影或转弯时，用三维场景重做这条廊道",
+          "order": "先用平面版定节奏，再换三维"
+        }
+      ],
+      "checks": [
+        "停机时展品、门洞、标题互不重叠，标题完整",
+        "穿门时门框从画面四边移出，没有突然消失",
+        "透过门洞始终能看见下一章的墙色",
+        "每次停下时构图位置一致",
+        "首尾帧相同"
+      ],
+      "judge": [
+        "推进时有没有向前走的感觉，而不是图片放大",
+        "穿门的一刻是否顺畅，有没有撞到门框的感觉"
+      ],
+      "steps": [
+        "先画好四面墙的静态图，再写“大小 = 1 ÷ 距离”的投影，最后调停走节奏",
+        "每面墙预先画成一张大图，运动时只缩放这张图，文字才不会抖"
+      ],
+      "en": {
+        "name": "Depth Gallery",
+        "oneLine": "The camera walks down a straight corridor, pauses at each exhibition wall, then passes through its central doorway into the next chapter",
+        "plain": "The shot opens on the first wall: a picture on the left, a chapter title on the right, a doorway in the middle showing the rooms beyond. After about {t:1.25} the camera accelerates; the doorway grows until its frame slides off all four edges. It then slows as the next wall grows into the same position. Each room has its own wall colour, and the last doorway returns to the first wall.",
+        "core": [
+          "The camera truly moves forward: near planes grow faster than far ones",
+          "Every wall has a central doorway showing at least two rooms beyond",
+          "Text is read only while the camera rests",
+          "The wall colour changes as the door frame leaves the screen",
+          "The vanishing point stays at frame centre"
+        ],
+        "mistakes": [
+          "Scaling the whole picture uniformly so it reads as a zoom, not a walk",
+          "Changing scene before the door frame has left the edges",
+          "Different resting positions on each wall",
+          "A doorway that is empty or black",
+          "Constant speed with no time to read"
+        ],
+        "build": [
+          "Background and distance haze: pale cream #f3e9da. Corridor cross-section is 90% of frame width and 88% of height, centred",
+          "Walls: {p:count} looping planes parallel to the screen, spaced 2.3 resting-distances apart. At rest one wall covers 90% × 88% of the frame, leaving side walls, floor and ceiling visible",
+          "Doorway: centred, 23.5% wide at rest, top at y 26.5%, bottom at y 94%; dark brown casing #3a2c22 about 1.4% wide, with visible thickness in #5b4636",
+          "Picture: centred at (21.2%, 45.5%), 24% × 47%, with an off-white mat #fbf8f0, thin dark frame and soft shadow. In order: blue mountains with a yellow sun, brick-red concentric rings, green panel with rising bars, purple nested arches",
+          "Text: left edge x 66.5%. Title baseline y 48%, extra-bold sans, about 15.5% of frame height, in a dark version of the wall colour; a short rule below, then one small line about 3% high. Titles: {p:t1}, {p:t2}, {p:t3}, {p:t4}",
+          "Wall colours in order: #c9d6df, #ecd0c1, #cfdcc8, #d9cfe2. Wooden floor #a9825c with seams, ceiling #fbf6ea with a white light strip",
+          "Projection: displayed size = size at rest ÷ distance to camera; draw far to near; blend colours toward the background with distance, up to 80%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.125,
+            "action": "Rest at wall one; read picture and title",
+            "how": "the camera creeps forward by only 7% of the resting distance"
+          },
+          {
+            "from": 0.125,
+            "to": 0.25,
+            "action": "Pass through the doorway to wall two",
+            "state": "the frame leaves the screen edges at about {t:1.8} and the wall colour changes",
+            "how": "advance 2.3 resting-distances with cubic ease-in-out"
+          },
+          {
+            "from": 0.25,
+            "to": 0.375,
+            "action": "Rest at wall two, same composition, red rings"
+          },
+          {
+            "from": 0.375,
+            "to": 0.5,
+            "action": "Pass through the second doorway into the green room"
+          },
+          {
+            "from": 0.5,
+            "to": 0.625,
+            "action": "Rest at wall three, rising bars"
+          },
+          {
+            "from": 0.625,
+            "to": 0.75,
+            "action": "Pass through the third doorway into the purple room"
+          },
+          {
+            "from": 0.75,
+            "to": 0.875,
+            "action": "Rest at wall four, nested arches"
+          },
+          {
+            "from": 0.875,
+            "to": 1.0,
+            "action": "Pass through the fourth doorway; the last frame equals the first"
+          }
+        ],
+        "dims": {
+          "layout": "The same positions on every wall: picture left, doorway centre, text right, never overlapping. In portrait: picture on top, title in the middle, doorway below",
+          "type": "Extra-bold sans title with a regular-weight line about one fifth of its height; text belongs to the wall and scales with it",
+          "color": "One pale, low-saturation wall colour per chapter with text in a dark shade of the same hue; casing and floor stay the same brown throughout",
+          "motion": "Only the camera moves. Near things change fast, distant things slowly",
+          "camera": "Dolly forward along the central axis, creeping during rests and accelerating with cubic ease-in-out through each opening; the vanishing point never moves",
+          "rhythm": "Rest and travel take equal time, repeated four times; no new information appears during travel",
+          "transition": "The edge of a near opening wipes past all four sides of the frame to change scene; no dissolve or black"
+        },
+        "variants": [
+          {
+            "name": "Through the screens",
+            "keep": "Straight push, rest-and-go rhythm, opening as transition",
+            "change": "Replace walls with floating product screens and the doorway with a card inside each screen",
+            "fit": "Software and app introductions"
+          },
+          {
+            "name": "Paper tunnel",
+            "keep": "One-point perspective and the preview through each opening",
+            "change": "Replace walls with standing book pages and die-cut shapes",
+            "fit": "Books and children's content"
+          }
+        ],
+        "checks": [
+          "Picture, doorway and title never overlap at rest",
+          "The door frame exits through all four edges",
+          "The next wall is always visible through the doorway",
+          "Resting compositions match",
+          "First and last frames are identical"
+        ]
+      }
+    }
+  }
+}

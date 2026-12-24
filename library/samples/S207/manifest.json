@@ -15,12 +15,12 @@
     {"key": "s3", "label": "第 3 面说明", "type": "text", "max": 16, "default": "变化被一格格记下"},
     {"key": "t4", "label": "第 4 面标题", "type": "text", "max": 6, "default": "未来"},
     {"key": "s4", "label": "第 4 面说明", "type": "text", "max": 16, "default": "下一扇门还开着"},
-    {"key": "t5", "label": "第 5 面标题", "type": "text", "max": 6, "default": "回声"},
-    {"key": "s5", "label": "第 5 面说明", "type": "text", "max": 16, "default": "有人接着往下走"},
+    {"key": "t5", "label": "第 5 面标题（数量为 5 时）", "type": "text", "max": 6, "default": "回声"},
+    {"key": "s5", "label": "第 5 面说明（数量为 5 时）", "type": "text", "max": 16, "default": "有人接着往下走"},
     {"key": "img1", "label": "第 1 面图片", "type": "image", "default": ""},
     {"key": "img2", "label": "第 2 面图片", "type": "image", "default": ""},
     {"key": "img3", "label": "第 3 面图片", "type": "image", "default": ""},
     {"key": "img4", "label": "第 4 面图片", "type": "image", "default": ""},
-    {"key": "img5", "label": "第 5 面图片", "type": "image", "default": ""}
+    {"key": "img5", "label": "第 5 面图片（数量为 5 时）", "type": "image", "default": ""}
   ]
 }

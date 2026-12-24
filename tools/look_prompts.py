@@ -45,7 +45,7 @@ class Fill:
     """把占位换成当前值。mode=vars 时文案和颜色写成变量名，mode=plain 时文案写成泛称。"""
 
     def __init__(self, params: list[dict[str, Any]], values: dict[str, Any], ratio: float, lang: str, mode: str = "value"):
-        self.params, self.values, self.ratio, self.lang, self.mode, self.vars = params, values, ratio, lang, mode, {}
+        self.params, self.values, self.ratio, self.lang, self.mode, self.vars, self.used = params, values, ratio, lang, mode, {}, set()
 
     def value(self, p: dict[str, Any]) -> Any:
         return self.values.get(p["key"], p.get("default"))
@@ -73,6 +73,10 @@ class Fill:
                 raise LookError("BAD_TOKEN", f"没有参数 {raw}")
         if not p:
             return raw if kind == "c" or self.mode != "plain" else ("〔你的文字〕" if self.lang == "zh" else "[your text]")
+        self.used.add(p["key"])
+        return self.show(p)
+
+    def show(self, p: dict[str, Any]) -> str:
         if self.mode == "vars":
             return self.var(p)
         if self.mode == "plain" and p["type"] == "text":
@@ -125,6 +129,22 @@ def _curve(facts: dict[str, Any], ratio: float, lang: str) -> list[str]:
     return out
 
 
+def _settings(f: Fill) -> list[str]:
+    """正文没提到的参数逐项列出。画面文字必须逐字给，改过的设置也不能漏。"""
+    zh, rows = f.lang == "zh", []
+    changed = {p["key"] for p in f.params if f.values.get(p["key"], p.get("default")) != p.get("default")}
+    for p in f.params:
+        v = f.value(p)
+        if p["key"] in f.used and p["key"] not in changed or p["type"] == "color" and p["key"] not in changed and f.mode != "vars" or p["type"] == "image" and not v and f.mode != "vars" or v == "":
+            continue
+        val = f.show(p).replace("\n", " / ")
+        rows.append((f"{p['label']}：" if zh else f"{p['key']} ({p['type']}): ") + (f"“{val}”" if p["type"] == "text" else val) + (("（已改）" if zh else " (changed)") if p["key"] in changed else ""))
+    if not rows:
+        return []
+    note = [("标“已改”的以这里为准，与上文默认描述不一致时改上文。" if zh else "Items marked (changed) override the default description above.")] if changed else []
+    return ["", "## 画面文字与设置（文字逐字使用）" if zh else "## On-screen text and settings (use text verbatim)", *note, *_list(rows)]
+
+
 def _palette(facts: dict[str, Any], spec: dict[str, Any], f: Fill) -> str:
     rows = facts.get("palette") or []
     changed = any(f.values.get(p["key"], p.get("default")) != p.get("default") for p in f.params if p["type"] == "color")
@@ -162,6 +182,7 @@ def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", param
     f = Fill(m.get("params") or [], values, sec / native, lang, {"template": "vars", "general": "plain", "borrow": "plain", "variant": "plain"}.get(kind, "value"))
     text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    text = re.sub(r"(\d 秒) (?=[\u3400-\u9fff])", r"\1", text)
     sha = hashlib.sha256(text.encode()).hexdigest()[:16]
     out = {"id": aid, "kind": kind, "lang": lang, "text": text, "sha": sha, "revision": s["asset"]["revision"], "edited": False, "outdated": False}
     # 人工改过的版本只对应默认参数；参数、维度不同就用生成的
@@ -241,15 +262,18 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
         if not own and spec.get("shows"):
             L.append(f"演示画面的范围：{f(spec['shows'])}")
     L += ["", "## 画面构造（从后往前）", *[f"{n}. {x}" for n, x in enumerate(F("build"), 1)]]
-    look = [f"{lib.DIMS[d]}：{D[d]}" for d in ("color", "type", "material", "camera", "transition") if D.get(d)]
+    look = [f"{lib.DIMS[d]}：{D[d]}" for d in ("layout", "color", "type", "material", "camera", "transition") if D.get(d)]
     if p := _palette(fx, spec, f):
         look.append(p)
-    L += ["", "## 色彩、字体、材质与镜头", *_list(look)]
+    L += ["", "## 构图、色彩、字体、材质与镜头", *_list(look)]
     L += ["", "## 时间轴", *_list([_phase(p, sec, f) for p in spec["phases"]])]
     move = [D.get("motion", ""), D.get("rhythm", ""), *_curve(fx, f.ratio, "zh")]
     L += ["", "## 运动与节奏", *_list(move)]
     if m.get("audio") and D.get("sound"):
         L += ["", "## 声画", f"- {D['sound']}"]
+    L += _settings(f)
+    if aspect != "16:9":
+        L += ["", "## 画幅重排", f"- 上面的坐标按 16:9 横屏给出。{size}须按“构图网格”的规则重新安排位置和字号，不能拉伸、压扁或直接裁切横屏画面"]
     L += ["", "## 不能丢的特征", *_list(F("core")), "", "## 禁止", *_list(list(dict.fromkeys([*F("mistakes"), *F("avoid")])))]
     tech = "、".join((m.get("tech") or a.get("tech") or [])[:4])
     if kind == "html":
@@ -263,7 +287,7 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
     L += ["", "## 素材", f"- {need if isinstance(need, str) and need else '不需要外部素材，图形全部用代码或矢量绘制'}"]
     L += ["", "## 验收", *[f"- [ ] {x}" for x in F("checks")], f"- [ ] 时长为 {_num(sec)} 秒，跳到任意时间点的画面与顺序播放时相同", "- [ ] 所有文字完整、清晰，没有意外裁切或重叠"]
     if kind == "template" and f.vars:
-        head = ["## 变量（把右侧换成你的内容）", *[f"- {v} = {f.value(p) if p['type'] != 'image' else '你的图片'}{'（最多 ' + str(p['max']) + ' 字）' if p['type'] == 'text' and p.get('max') else ''}" for v, p in f.vars.values()], ""]
+        head = ["## 变量（把右侧换成你的内容）", *[f"- {v} = {str(f.value(p)).replace(chr(10), ' / ') if p['type'] != 'image' else '你的图片'}{'（最多 ' + str(p['max']) + ' 字）' if p['type'] == 'text' and p.get('max') else ''}" for v, p in f.vars.values()], ""]
         L[2:2] = head
     return "\n".join(L)
 
@@ -294,15 +318,16 @@ def _en(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
     fps = 30 if m and not m.get("sketch") else 24
     L = [f"Create an animation called \"{name}\". Follow this specification exactly.", "", "## Output", f"- {_num(sec)} seconds, {fps} fps, {size}{', seamless loop' if fx.get('loop') else ''}, {'with ambient sound' if m.get('audio') else 'silent'}", "- Coordinates are percentages of frame width and height; top-left is (0, 0), centre is (50%, 50%)",
          "", "## Overview", f(e.get("plain") or e["oneLine"]), "", "## Construction (back to front)", *[f"{n}. {x}" for n, x in enumerate(F("build"), 1)],
-         "", "## Colour, type, material and camera", *_list([*[f"{DIM_EN[d]}: {D[d]}" for d in ("color", "type", "material", "camera", "transition") if D.get(d)], _palette(fx, z, f)]),
+         "", "## Layout, colour, type, material and camera", *_list([*[f"{DIM_EN[d]}: {D[d]}" for d in ("layout", "color", "type", "material", "camera", "transition") if D.get(d)], _palette(fx, z, f)]),
          "", "## Timeline", *_list([_phase(p, sec, f) for p in e["phases"]]), "", "## Motion and rhythm", *_list([D.get("motion", ""), D.get("rhythm", ""), *_curve(fx, f.ratio, "en")]),
+         *_settings(f), *(["", "## Reframing", f"- Coordinates above are for 16:9. For {size}, rearrange positions and sizes following the layout rule; never stretch or simply crop"] if aspect != "16:9" else []),
          "", "## Must not be lost", *_list(F("core")), "", "## Do not", *_list(F("mistakes"))]
     if kind == "html":
         L += ["", "## Code requirements", "- Deliver one self-contained HTML file with inline scripts and styles; no network requests", f"- Draw at {size.split(' ')[0]}", "- Expose `window.seekTo(seconds)`; the frame depends only on that time and repeated calls give identical pixels", "- Never drive visuals with Date.now, performance.now, Math.random or auto-running CSS animation; use a fixed seed",
               "- Set `window.__ready` to boolean true once fonts are loaded and the first frame is drawn", "- Loop automatically when opened directly; with `?export=1` in the URL, only respond to `seekTo`"]
     L += ["", "## Acceptance", *[f"- [ ] {x}" for x in F("checks")], f"- [ ] Duration is {_num(sec)} s; seeking to any time matches normal playback", "- [ ] All text is complete and legible"]
     if kind == "template" and f.vars:
-        L[2:2] = ["## Variables (replace the right-hand side)", *[f"- {v} = {f.value(p) if p['type'] != 'image' else 'your image'}" for v, p in f.vars.values()], ""]
+        L[2:2] = ["## Variables (replace the right-hand side)", *[f"- {v} = {str(f.value(p)).replace(chr(10), ' / ') if p['type'] != 'image' else 'your image'}" for v, p in f.vars.values()], ""]
     return "\n".join(L)
 
 

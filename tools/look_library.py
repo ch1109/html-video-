@@ -279,7 +279,7 @@ def _en(v: Any) -> dict[str, Any]:
     if not isinstance(v, dict) or "en" in v:
         raise LookError("INVALID_FIELD", "英文内容须为对象")
     names = {k: v[k] for k in ("name",) if v.get(k)}
-    return {**{k: _text(x, k, 80) for k, x in names.items()}, **_spec({k: x for k, x in v.items() if k not in names})}
+    return {**{k: _text(x, k, 80) for k, x in names.items()}, **_spec({k: x for k, x in v.items() if k not in names}, 3)}
 
 
 _SHAPES = {"traits": _traits, "fit": _fit, "claims": _claims, "tech": _tech, "dimNotes": _dim_notes, "terms": _rows("terms", ("zh", "en"), ("note",)),
@@ -287,7 +287,7 @@ _SHAPES = {"traits": _traits, "fit": _fit, "claims": _claims, "tech": _tech, "di
            "pairs": _rows("pairs", ("id", "why"), ("order",)), "en": lambda v: _en(v)}
 
 
-def _spec(raw: Any) -> dict[str, Any]:
+def _spec(raw: Any, room: int = 1) -> dict[str, Any]:  # room：英文同样意思要占更多字符
     if not isinstance(raw, dict):
         raise LookError("INVALID_FIELD", "规格须为对象")
     out: dict[str, Any] = {}
@@ -295,15 +295,15 @@ def _spec(raw: Any) -> dict[str, Any]:
         if k in LISTS:
             if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v):
                 raise LookError("INVALID_FIELD", f"规格的 {k} 须为文字列表")
-            out[k] = [_text(x, k, 700) for x in v]
+            out[k] = [_text(x, k, 700 * room) for x in v]
         elif k in TEXTS:
-            out[k] = _text(v, k, TEXTS[k])
+            out[k] = _text(v, k, TEXTS[k] * room)
         elif k in _SHAPES:
             out[k] = _SHAPES[k](v)
         elif k == "dims":
             if not isinstance(v, dict) or set(v) - set(DIMS):
                 raise LookError("INVALID_FIELD", f"设计维度只能是 {'、'.join(DIMS)}")
-            out[k] = {d: _text(x, d, 800) for d, x in v.items() if str(x).strip()}
+            out[k] = {d: _text(x, d, 800 * room) for d, x in v.items() if str(x).strip()}
         elif k == "phases":
             if not isinstance(v, list):
                 raise LookError("INVALID_FIELD", "动作阶段须为列表")
