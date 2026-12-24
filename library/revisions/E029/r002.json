@@ -1,0 +1,254 @@
+{
+  "id": "E029",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "房子的屋顶先升走，侧墙再滑开，里面的房间按真实位置露出来",
+      "plain": "先认清一栋房子。屋顶直直往上走，前墙和侧墙随后让开。四个房间依次亮起，外壳最后合回去，屋子还是刚才那一栋。",
+      "pro": "固定正交投影的分层剖面。屋顶沿建筑法线上移 0.7 秒，墙面在后续 0.6 秒水平滑离；内部结构坐标全程固定。",
+      "principle": "先看外形，再揭外壳，里面的位置就能和外面对上。镜头不动，观众不会把两个方向搞混。",
+      "traits": {
+        "dir": "up",
+        "space": "axon",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "房子打开看内部",
+        "掀开屋顶",
+        "建筑剖面",
+        "隐藏外墙",
+        "立体户型图"
+      ],
+      "terms": [
+        {
+          "zh": "正交投影",
+          "en": "orthographic view",
+          "note": "远近大小看起来一样"
+        },
+        {
+          "zh": "法线",
+          "en": "normal direction",
+          "note": "垂直离开表面的方向"
+        },
+        {
+          "zh": "剖面图",
+          "en": "cutaway view",
+          "note": "移走外壳看里面"
+        }
+      ],
+      "core": [
+        "外壳按结构顺序移开",
+        "房间位置不变",
+        "镜头全程固定",
+        "里面打开后标签才出现"
+      ],
+      "mistakes": [
+        "屋顶、墙和房间同时乱飞",
+        "透视角度随揭盖变化",
+        "屋内与外面对不上",
+        "标签先跳出来"
+      ],
+      "build": [
+        "地面背景 {c:#dfe9ec} 到 {c:#f3ede2}，草地 {c:#b8c8a8}",
+        "房子约占 x 29% 到 80%、y 27% 到 98%，屋顶红 {c:#c8543f}",
+        "打开后保留背墙和地板，四间内容约 x 31% 到 82%、y 32% 到 98%",
+        "收件红 {c:#e8705a}、设计蓝 {c:#5a9ac8}、制作黄 {c:#f0b84a}、发货绿 {c:#5fae7a}"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "action": "先看完整建筑"
+        },
+        {
+          "from": 0.1,
+          "to": 0.275,
+          "action": "屋顶垂直升起并淡出",
+          "how": "0.7 秒缓入缓出"
+        },
+        {
+          "from": 0.275,
+          "to": 0.425,
+          "action": "侧墙滑开",
+          "trigger": "屋顶离开内部视线"
+        },
+        {
+          "from": 0.45,
+          "to": 0.8,
+          "action": "四间房依次亮起并标名",
+          "how": "约每 0.38 秒一间"
+        },
+        {
+          "from": 0.8,
+          "to": 0.975,
+          "action": "墙与屋顶合回"
+        }
+      ],
+      "dims": {
+        "layout": "房子居中，四周留出让屋顶与墙移动的空间",
+        "color": "外壳中性，房间用四种清楚颜色，标签重复用色",
+        "motion": "屋顶只向上，墙只向外，房间保持原位",
+        "camera": "等距或正交固定角度，不能用推拉替代揭盖",
+        "rhythm": "屋顶、墙、房间三步错开，每步先读再走",
+        "sound": "揭开时轻木板声，房间亮起各一声"
+      },
+      "fit": {
+        "types": "房产、工厂流程、产品结构",
+        "stage": "说明内部怎么分区",
+        "seconds": "4 到 8 秒",
+        "assets": "分层建筑、准确平面和部件编号"
+      },
+      "unfit": [
+        "没有可分层模型的单张照片",
+        "只需要介绍外观"
+      ],
+      "cases": [
+        {
+          "title": "夜里还亮着的面包店",
+          "scene": "揭开屋顶看见备料、烤炉、收银",
+          "motion": "每一间亮灯顺序对应工作顺序",
+          "use": "品牌纪录"
+        },
+        {
+          "title": "旧公寓改造",
+          "scene": "打开墙后发现邻居共用一条走廊",
+          "motion": "新旧隔断同屏对照",
+          "use": "设计说明"
+        },
+        {
+          "title": "相机里面",
+          "scene": "机壳先离开，镜头组和快门逐层亮起",
+          "motion": "每件零件都回到原位",
+          "use": "科技科普"
+        }
+      ],
+      "variants": [
+        {
+          "name": "部件拆开",
+          "keep": "固定投影",
+          "change": "外壳不隐藏，沿上方和左右停在旁边",
+          "fit": "产品结构"
+        },
+        {
+          "name": "只开一面",
+          "keep": "空间位置不变",
+          "change": "仅前墙滑开，适合窄房子",
+          "fit": "看房视频"
+        },
+        {
+          "name": "透明墙",
+          "keep": "内外对应",
+          "change": "外壳降低不完全消失，保留轮廓",
+          "fit": "地下设施"
+        }
+      ],
+      "checks": [
+        "房间位置与外观一致",
+        "屋顶没有挡标签",
+        "每一层按正确方向移动"
+      ],
+      "limits": [
+        "部件之间要有真实层级和尺寸；不清楚时标成示意图"
+      ],
+      "free": [
+        "房间颜色和亮起顺序跟内容改"
+      ],
+      "shows": "完整展示升顶、开墙、标记和复原；房间名称为示例",
+      "en": {
+        "name": "Section Lift",
+        "oneLine": "Lift the roof, slide the walls aside, then reveal rooms inside without changing their positions",
+        "plain": "The house is recognised first. The roof rises straight up, then the outer walls slide clear. Four rooms light up in sequence before the exterior closes around the same layout.",
+        "core": [
+          "Open layers in structural order",
+          "Keep room positions fixed",
+          "Never move the camera",
+          "Label rooms after they are visible"
+        ],
+        "mistakes": [
+          "Scattering roof, wall and rooms together",
+          "Changing perspective during the reveal",
+          "Interior that does not match the exterior",
+          "Labelling rooms before opening"
+        ],
+        "build": [
+          "Pale outdoor ground {c:#dfe9ec} to {c:#f3ede2}, with grass {c:#b8c8a8}",
+          "House x 29% to 80%, y 27% to 98%, red roof {c:#c8543f}",
+          "Back walls and floor remain after opening; rooms x 31% to 82%, y 32% to 98%",
+          "Room colours: {c:#e8705a}, {c:#5a9ac8}, {c:#f0b84a}, {c:#5fae7a}"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "See the complete building"
+          },
+          {
+            "from": 0.1,
+            "to": 0.275,
+            "action": "Roof rises",
+            "how": "0.7 s ease-in-out"
+          },
+          {
+            "from": 0.275,
+            "to": 0.425,
+            "action": "Walls slide aside",
+            "trigger": "roof clears the interior"
+          },
+          {
+            "from": 0.45,
+            "to": 0.8,
+            "action": "Rooms light and label in order",
+            "how": "about 0.38 s per room"
+          },
+          {
+            "from": 0.8,
+            "to": 0.975,
+            "action": "Walls and roof close again"
+          }
+        ],
+        "dims": {
+          "layout": "Centre the building and reserve room for parts to clear the frame",
+          "motion": "Roof moves up, walls move outwards, rooms stay put",
+          "camera": "Fixed orthographic or isometric view",
+          "rhythm": "Offset roof, walls and rooms so each layer can be read"
+        },
+        "variants": [
+          {
+            "name": "Exploded product",
+            "keep": "fixed projection",
+            "change": "parts stop beside the device instead of disappearing",
+            "fit": "product design"
+          },
+          {
+            "name": "Glass wall",
+            "keep": "exact mapping",
+            "change": "walls become outlines rather than fully clear",
+            "fit": "underground systems"
+          }
+        ],
+        "checks": [
+          "Inside and outside positions match",
+          "Labels stay visible",
+          "Every part moves in the correct direction"
+        ]
+      }
+    }
+  }
+}

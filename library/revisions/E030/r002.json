@@ -1,0 +1,270 @@
+{
+  "id": "E030",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "圆口对准下一层的圆形东西，越过它时画面从厘米换到毫米，再换到微米",
+      "plain": "先看见一只杯子。中间的圆越变越大，里面露出气泡，再从其中一个圆继续走，看到更小的蜂窝形状。每过一圈，右下比例尺也换单位。",
+      "pro": "同形锚点的嵌套尺度转场。中心圆在 0.87 秒内离框，新尺度以相同圆形坐标接入；比例尺单位在边界越过画框时更新。",
+      "principle": "圆形是共用的门，尺寸虽然跳了，位置却没有乱。比例尺提醒观众现在看到的东西到底有多小。",
+      "traits": {
+        "dir": "in",
+        "space": "deep",
+        "focus": "center",
+        "tone": "mid",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "穿过圆圈到微观",
+        "从杯子看到气泡",
+        "缩小到细胞",
+        "同形缩放转场",
+        "尺度跳转"
+      ],
+      "terms": [
+        {
+          "zh": "同形锚点",
+          "en": "matching shape anchor",
+          "note": "前后形状一样的定位点"
+        },
+        {
+          "zh": "数量级",
+          "en": "order of magnitude",
+          "note": "尺寸大约差十倍的一级"
+        },
+        {
+          "zh": "比例尺",
+          "en": "scale bar",
+          "note": "告诉你实物有多长"
+        }
+      ],
+      "core": [
+        "两个场景共用同心圆",
+        "穿过边界时立即换比例尺",
+        "每层至少停一下",
+        "写明不是连续实拍"
+      ],
+      "mistakes": [
+        "杯子直接变成细胞没有共用形状",
+        "比例尺不变",
+        "把示意图说成显微影像",
+        "每层停得太短看不清"
+      ],
+      "build": [
+        "演示从木桌到咖啡，再到蜂窝微结构",
+        "第一层杯子位于 (50%, 50%)，外圆直径约画面高 58%，咖啡色 {c:#6a3d22}",
+        "第二层中央金棕气泡直径约 56%，周围是深咖底；第三层六边形线约画面高 51%",
+        "右下比例尺约 x 72% 到 97%、y 86% 到 96%，从厘米到毫米，再到微米"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.117,
+          "action": "认出杯子"
+        },
+        {
+          "from": 0.117,
+          "to": 0.333,
+          "action": "圆口放大离框，进入气泡层",
+          "trigger": "中心圆占满画面",
+          "how": "约 0.87 秒加速"
+        },
+        {
+          "from": 0.333,
+          "to": 0.45,
+          "action": "停看气泡"
+        },
+        {
+          "from": 0.45,
+          "to": 0.667,
+          "action": "再从圆形进入蜂窝结构"
+        },
+        {
+          "from": 0.667,
+          "to": 0.783,
+          "action": "停看微结构与比例尺"
+        },
+        {
+          "from": 0.783,
+          "to": 1.0,
+          "action": "接回杯子供循环"
+        }
+      ],
+      "dims": {
+        "layout": "圆心始终在 (50%, 50%)，两层圆的宽度至少在切点重合",
+        "material": "每层可有不同材质，但不能把示意纹理当真实显微图",
+        "motion": "外圆离开时下一层从中央长大，内容不突然跳位",
+        "camera": "像向内穿过，但实际是不同尺度的示意连接",
+        "transition": "相同圆形边缘就是交接处，单位在圆出框时改变",
+        "rhythm": "每层穿越约 0.9 秒，停留约 0.5 秒",
+        "sound": "尺度越小，声音越轻，跨层时低频减少"
+      },
+      "fit": {
+        "types": "微观科普、食品材料、宇宙尺度",
+        "stage": "从日常物体讲到看不见的结构",
+        "seconds": "4 到 8 秒",
+        "assets": "每个尺度的真实数据或明确示意图、比例尺"
+      },
+      "unfit": [
+        "前后形状完全不同",
+        "需要连续实拍的研究证据"
+      ],
+      "cases": [
+        {
+          "title": "一滴雨",
+          "scene": "先看到伞上的水珠，再进水面，再看到杂质",
+          "motion": "比例尺每次换一位",
+          "use": "环境科普"
+        },
+        {
+          "title": "面包为什么松软",
+          "scene": "从切面钻进气孔，再看到蛋白丝",
+          "motion": "每层都用圆孔相连",
+          "use": "食品课"
+        },
+        {
+          "title": "星球与眼睛",
+          "scene": "用瞳孔连到星球，明确写“概念比较”",
+          "motion": "尺寸不是一比一",
+          "use": "科普短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "反向放大",
+          "keep": "共用圆口",
+          "change": "从微结构退回整件物体",
+          "fit": "结论收束"
+        },
+        {
+          "name": "形状换位",
+          "keep": "同形锚点",
+          "change": "圆形改成方窗，也必须前后对齐",
+          "fit": "建筑材料"
+        },
+        {
+          "name": "太空到街道",
+          "keep": "比例尺更新",
+          "change": "地球圆逐渐变成城市环路",
+          "fit": "城市研究"
+        }
+      ],
+      "checks": [
+        "单位更新正确",
+        "中心形状真正重合",
+        "示意图与真实影像有区别"
+      ],
+      "limits": [
+        "比例尺须由实际尺寸得出；不能用这个转场暗示一次连续拍摄"
+      ],
+      "free": [
+        "每层颜色可跟真实材料变化"
+      ],
+      "shows": "完整演示圆口跨尺度、单位切换和返回；三层材质均为示意",
+      "pairs": [
+        {
+          "id": "E028",
+          "why": "从房间开始时先穿门，再从杯口进入微观",
+          "order": "先走空间，后跨尺度"
+        }
+      ],
+      "en": {
+        "name": "Same-Shape Scale Jump",
+        "oneLine": "Match a circular opening to a circular form in the next image, updating the scale as the edge leaves the frame",
+        "plain": "A cup is recognised first. The centre circle grows until it leaves the frame and reveals coffee bubbles, then another circle opens into a cellular structure. The scale unit changes with each crossing.",
+        "core": [
+          "Align the same circular shape across scenes",
+          "Update the scale bar at the crossing",
+          "Pause at every size level",
+          "State when views are illustrative"
+        ],
+        "mistakes": [
+          "Jumping from a cup to a cell without a shared form",
+          "Leaving the scale unchanged",
+          "Calling the drawing a microscope recording",
+          "Moving through all levels without a pause"
+        ],
+        "build": [
+          "Demo moves from a wooden table to coffee, then a cellular pattern",
+          "Cup centred at (50%, 50%), diameter about 58% of height, coffee {c:#6a3d22}",
+          "Second layer has a centre bubble about 56% high; third uses hexagonal lines around a 51% central form",
+          "Scale bar occupies x 72% to 97%, y 86% to 96%, changing from centimetres to millimetres to micrometres"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.117,
+            "action": "Recognise the cup"
+          },
+          {
+            "from": 0.117,
+            "to": 0.333,
+            "action": "Pass the circular rim into bubbles",
+            "trigger": "the ring clears the frame",
+            "how": "about 0.87 s ease-in"
+          },
+          {
+            "from": 0.333,
+            "to": 0.45,
+            "action": "Hold the bubbles"
+          },
+          {
+            "from": 0.45,
+            "to": 0.667,
+            "action": "Pass into the fine structure"
+          },
+          {
+            "from": 0.667,
+            "to": 0.783,
+            "action": "Hold that structure and its scale"
+          },
+          {
+            "from": 0.783,
+            "to": 1.0,
+            "action": "Return to the cup for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Keep the circle centred at (50%, 50%) and match its width at the transition",
+          "motion": "Outer ring leaves as the next scale grows from its middle",
+          "camera": "The move feels inward, but it connects illustrations at different scales",
+          "rhythm": "Each crossing takes about 0.9 s, with about 0.5 s to inspect a level"
+        },
+        "variants": [
+          {
+            "name": "Reverse journey",
+            "keep": "shared circular rim",
+            "change": "pull back from fine structure to the object",
+            "fit": "conclusions"
+          },
+          {
+            "name": "Square windows",
+            "keep": "matching shape",
+            "change": "use one identical square through every scale",
+            "fit": "architecture"
+          }
+        ],
+        "checks": [
+          "Units are correct",
+          "Matching rims align",
+          "Illustration is distinguished from real imagery"
+        ]
+      }
+    }
+  }
+}

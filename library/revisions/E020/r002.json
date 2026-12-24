@@ -1,0 +1,257 @@
+{
+  "id": "E020",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "左边旧值不动，右端拉着线走到新值，停稳后再亮出差多少",
+      "plain": "每一项开始都是平平的一条线。右边小点往上或往下移动，数字也跟着变。等四条线都停好，最重要的一条才弹出“加二十二”。",
+      "pro": "斜率图的端点插值。左端固定作基准，右端位置与数值共用同一进度，1.1 秒缓入缓出；差值在终态延后显示。",
+      "principle": "旧值留在原处，变化就有了比较的尺子。线往上往下，比两个孤立数字更快看懂。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "right",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "前后数据对比",
+        "线从平的变斜",
+        "今年比去年",
+        "端点移动",
+        "排名升降连线"
+      ],
+      "terms": [
+        {
+          "zh": "斜率图",
+          "en": "slope chart",
+          "note": "用斜线比较两个时间"
+        },
+        {
+          "zh": "端点",
+          "en": "endpoint",
+          "note": "线的一头"
+        },
+        {
+          "zh": "差值",
+          "en": "delta",
+          "note": "后值减前值"
+        }
+      ],
+      "core": [
+        "左端全程固定",
+        "右端位置与数字同步",
+        "差值停稳后出现",
+        "单位一致"
+      ],
+      "mistakes": [
+        "两端一起滑动",
+        "纵轴前后换范围",
+        "差值提前出现",
+        "几条线用同样重量看不出重点"
+      ],
+      "build": [
+        "暖白底 {c:#fbfaf7}",
+        "左轴 x 28%，右轴 x 72%，y 13% 到 92%；普通线 {c:#9a9a98}",
+        "重点线 {c:#e0452a}，左端约 y 45%，右端移到 y 27%；线宽为普通线两倍",
+        "差值胶囊在约 (88%, 27%)，数字与右端点间隔约 3% 画宽"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "action": "左右同值，先读项目名"
+        },
+        {
+          "from": 0.1,
+          "to": 0.375,
+          "action": "右端移到新值",
+          "how": "1.1 秒缓入缓出，数字同步"
+        },
+        {
+          "from": 0.4125,
+          "to": 0.5,
+          "action": "差值弹出",
+          "trigger": "端点停稳"
+        },
+        {
+          "from": 0.5,
+          "to": 0.85,
+          "action": "停住比较"
+        },
+        {
+          "from": 0.875,
+          "to": 0.9875,
+          "action": "复位供循环"
+        }
+      ],
+      "dims": {
+        "layout": "名称贴左轴，新值贴右轴，中间只留线",
+        "color": "一条重点色，其余灰；升降同时用符号说明",
+        "motion": "左端是固定支点，右端垂直移动",
+        "rhythm": "先读 0.4 秒，变化约 1.1 秒，再停一秒半",
+        "sound": "移动时一条轻滑音，停稳后差值一声点"
+      },
+      "fit": {
+        "types": "财报、调查、学习进步",
+        "stage": "比较两个时间点",
+        "seconds": "3 到 5 秒",
+        "assets": "两组同口径数据与来源"
+      },
+      "unfit": [
+        "连续多年的趋势",
+        "超过八条互相缠绕的线"
+      ],
+      "cases": [
+        {
+          "title": "睡眠前后",
+          "scene": "换掉夜班后，四个人的睡眠时长向上抬",
+          "motion": "只有一人没变，也照实留下",
+          "use": "健康纪录"
+        },
+        {
+          "title": "菜价两周",
+          "scene": "鸡蛋和青菜线交叉",
+          "motion": "交叉处停一下",
+          "use": "民生报道"
+        },
+        {
+          "title": "练琴速度",
+          "scene": "左端是第一次录音，右端是今天",
+          "motion": "线动时声音从慢切到快",
+          "use": "学习记录"
+        }
+      ],
+      "variants": [
+        {
+          "name": "哑铃图",
+          "keep": "旧值固定",
+          "change": "两点放同一水平线，右点横向离开",
+          "fit": "单项对比"
+        },
+        {
+          "name": "排名版",
+          "keep": "端点移动",
+          "change": "纵向位置代表名次而不是数值",
+          "fit": "榜单"
+        },
+        {
+          "name": "目标线",
+          "keep": "差值后出",
+          "change": "增加一条不动的目标，显示还差多少",
+          "fit": "项目复盘"
+        }
+      ],
+      "checks": [
+        "终值位置和数字一致",
+        "两端单位与口径相同",
+        "差值计算正确"
+      ],
+      "limits": [
+        "数值太接近时标签要错开，并用细线连回端点"
+      ],
+      "free": [
+        "差值可以用文字，也可以只写正负号和数字"
+      ],
+      "shows": "完整演示端点移动和差值出现；四项数值均为示例",
+      "pairs": [
+        {
+          "id": "E022",
+          "why": "需要连续比较多个时间时改用换道条形",
+          "order": "二选一"
+        }
+      ],
+      "en": {
+        "name": "Endpoint Pull",
+        "oneLine": "Old values stay fixed on the left while right-hand endpoints pull their lines to new values, followed by the difference",
+        "plain": "Every line starts flat. Its right point moves up or down while the number updates. After all endpoints stop, the main line reveals its change as a plus twenty-two label.",
+        "core": [
+          "Fix the left endpoint",
+          "Drive position and number together",
+          "Wait to show the difference",
+          "Keep units consistent"
+        ],
+        "mistakes": [
+          "Moving both endpoints",
+          "Changing the axis range between states",
+          "Showing the difference too early",
+          "Giving every line equal emphasis"
+        ],
+        "build": [
+          "Warm white ground {c:#fbfaf7}",
+          "Left axis x 28%, right axis x 72%, y 13% to 92%; normal lines {c:#9a9a98}",
+          "Key line {c:#e0452a} starts near y 45% and ends near y 27%, twice as thick",
+          "Difference label near (88%, 27%), about 3% of width from the endpoint"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "Read equal starting values"
+          },
+          {
+            "from": 0.1,
+            "to": 0.375,
+            "action": "Right endpoints move to new values",
+            "how": "1.1 s ease-in-out with matching numbers"
+          },
+          {
+            "from": 0.4125,
+            "to": 0.5,
+            "action": "Difference appears",
+            "trigger": "endpoints stop"
+          },
+          {
+            "from": 0.5,
+            "to": 0.85,
+            "action": "Hold for comparison"
+          },
+          {
+            "from": 0.875,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Names beside the left axis, new values beside the right",
+          "motion": "Left points are pivots; right points move vertically",
+          "rhythm": "Read for 0.4 s, change for 1.1 s, hold about 1.5 s"
+        },
+        "variants": [
+          {
+            "name": "Dumbbell",
+            "keep": "fixed old value",
+            "change": "the new point leaves along the same row",
+            "fit": "single comparisons"
+          },
+          {
+            "name": "Target gap",
+            "keep": "delayed difference",
+            "change": "add a fixed target and show the remaining gap",
+            "fit": "project reviews"
+          }
+        ],
+        "checks": [
+          "Positions match values",
+          "Units and definitions agree",
+          "Difference is calculated correctly"
+        ]
+      }
+    }
+  }
+}

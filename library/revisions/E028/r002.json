@@ -1,0 +1,254 @@
+{
+  "id": "E028",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "镜头穿过一扇门的四条边，前一场就在门框离开画面时换成下一场",
+      "plain": "先看清一面展墙和里面的门。门洞越来越大，门边从上下左右同时擦出去。刚穿过，下一间已经在前面，换场像走进去而不是突然跳过去。",
+      "pro": "前景门框与后景场景共享消失点。镜头以 1.25 秒推进，门洞四边接近画框时完成场景接续，随后停在同一构图位。",
+      "principle": "门是换场的理由，走过去就到了。前后场景在同一条路上，空间不会断。",
+      "traits": {
+        "dir": "in",
+        "space": "deep",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "穿门转场",
+        "镜头不断向前穿越",
+        "门洞接下一场",
+        "一间一间走进去",
+        "门框换场"
+      ],
+      "terms": [
+        {
+          "zh": "门框遮挡",
+          "en": "doorway wipe",
+          "note": "门边经过镜头时换场景"
+        },
+        {
+          "zh": "消失点",
+          "en": "vanishing point",
+          "note": "向前的线都朝向的点"
+        },
+        {
+          "zh": "停机位",
+          "en": "hold position",
+          "note": "镜头停下时固定的位置"
+        }
+      ],
+      "core": [
+        "门洞在前进方向中央",
+        "门框擦过画面四边",
+        "前后场景透视一致",
+        "穿过去后停稳看新内容"
+      ],
+      "mistakes": [
+        "门还很远就切到新场",
+        "两个场景地平线不同",
+        "只放大一张图",
+        "刚穿过又马上推进"
+      ],
+      "build": [
+        "使用真实空间或可分层场景，每间至少有前框、墙面和后方内容",
+        "起始门洞约占画面宽 23.5%，中心在 x 50%；上下约 y 26.5% 到 94%",
+        "相机沿 x 50%、y 50% 方向推进，墙面近大远小，门边最终离开四边",
+        "下一间沿同一条地面与顶线排布，停机后仍留 90% 画宽的可读区域"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.125,
+          "action": "停在前一间，看清门和主内容"
+        },
+        {
+          "from": 0.125,
+          "to": 0.25,
+          "action": "推近门洞，门框擦出，进入第二间",
+          "how": "1.25 秒缓入缓出"
+        },
+        {
+          "from": 0.25,
+          "to": 0.375,
+          "action": "停住看第二间"
+        },
+        {
+          "from": 0.375,
+          "to": 1.0,
+          "action": "重复推进和停留，依次经过第三、第四间"
+        }
+      ],
+      "dims": {
+        "layout": "起终两间的门、地面和视平线对齐",
+        "motion": "相机往前走，内容只由透视变大，不单独飞入",
+        "camera": "直线推轨，门框离开时相机继续前行一小段再停",
+        "transition": "门框就是切点；不另外使用黑场、闪白或叠化",
+        "rhythm": "走约 1.25 秒，停约 1.25 秒，至少给每间一次阅读",
+        "sound": "穿门时轻风或脚步，进新间后换环境底声",
+        "narrative": "门后面的每一间是一个章节，顺序由走廊给出"
+      },
+      "fit": {
+        "types": "展览、作品集、品牌历程",
+        "stage": "有先后顺序的章节转换",
+        "seconds": "每间约 2 到 4 秒",
+        "assets": "同尺寸的多间画面、门框与可移动镜头"
+      },
+      "unfit": [
+        "每个画面地平线都不同",
+        "主体在边缘且不能被门框擦过"
+      ],
+      "cases": [
+        {
+          "title": "设计师的十年",
+          "scene": "每扇门后是一件不同时间的作品",
+          "motion": "走到最后又见到第一张草图",
+          "use": "作品集"
+        },
+        {
+          "title": "疫情前后",
+          "scene": "同一条家门，穿过一次换一年",
+          "motion": "房间陈设轻轻改变",
+          "use": "家庭纪录"
+        },
+        {
+          "title": "线上课程目录",
+          "scene": "三扇门分别写基础、练习、作品",
+          "motion": "学员脚步穿过去",
+          "use": "教育片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "向后退出",
+          "keep": "同轴门框",
+          "change": "镜头倒退，下一间由近变远",
+          "fit": "回忆"
+        },
+        {
+          "name": "单门预告",
+          "keep": "真实入口",
+          "change": "只穿一次，后面直接进入正片",
+          "fit": "开场"
+        },
+        {
+          "name": "分支走廊",
+          "keep": "门是选择",
+          "change": "每扇门代表一个方向，走入选中的一扇",
+          "fit": "互动视频"
+        }
+      ],
+      "checks": [
+        "门洞边缘干净离框",
+        "地平线没有突跳",
+        "停留够读完标题"
+      ],
+      "limits": [
+        "需要至少两场能放在同一透视里的素材"
+      ],
+      "free": [
+        "门可以换成窗、书页开口或屏幕框"
+      ],
+      "shows": "借用纵深展廊的完整样片，穿门、停留和下一间都能看见；墙色和画作是那个风格的内容",
+      "pairs": [
+        {
+          "id": "E030",
+          "why": "穿到更小尺度时用圆口代替门框",
+          "order": "先穿空间，再穿尺度"
+        },
+        {
+          "id": "E010",
+          "why": "下一间声音先进来，穿门后再看见",
+          "order": "先声后形"
+        }
+      ],
+      "en": {
+        "name": "Doorway Match",
+        "oneLine": "Move through a doorway until all four edges leave the frame, making the next room the new scene",
+        "plain": "The viewer sees one wall and the room beyond its doorway. As the camera advances, the door expands past every side of the frame. The next room is already ahead, so entering it feels like the natural change of place.",
+        "core": [
+          "Centre the doorway in the direction of travel",
+          "Let the frame edges clear every side",
+          "Match perspective in both rooms",
+          "Stop to read after passing through"
+        ],
+        "mistakes": [
+          "Cutting while the door is still distant",
+          "Mismatched horizons",
+          "Enlarging one flat image",
+          "Moving again immediately after the change"
+        ],
+        "build": [
+          "Build at least a front frame, one wall and content behind it",
+          "Starting doorway width about 23.5%, centred at x 50%, from y 26.5% to 94%",
+          "Camera advances towards (50%, 50%); near and far planes scale at different rates",
+          "The next room follows the same floor and ceiling lines and leaves about 90% of width readable when stopped"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.125,
+            "action": "Hold the first room"
+          },
+          {
+            "from": 0.125,
+            "to": 0.25,
+            "action": "Push through the doorway into room two",
+            "how": "1.25 s ease-in-out"
+          },
+          {
+            "from": 0.25,
+            "to": 0.375,
+            "action": "Hold room two"
+          },
+          {
+            "from": 0.375,
+            "to": 1.0,
+            "action": "Repeat the same move and pause for the following rooms"
+          }
+        ],
+        "dims": {
+          "layout": "Match doorway, floor and eye level between rooms",
+          "motion": "Only camera travel makes objects grow; contents do not fly in separately",
+          "camera": "Straight dolly forward; ease to a stop shortly after clearing the frame",
+          "transition": "The door itself is the cut, with no black, white flash or dissolve",
+          "rhythm": "About 1.25 s travelling and 1.25 s reading per room"
+        },
+        "variants": [
+          {
+            "name": "Backward exit",
+            "keep": "matched frame",
+            "change": "pull back until the next room comes into view",
+            "fit": "memories"
+          },
+          {
+            "name": "One entrance",
+            "keep": "genuine doorway",
+            "change": "use the move once to begin the main scene",
+            "fit": "openings"
+          }
+        ],
+        "checks": [
+          "Door edges clear the frame",
+          "Horizon does not jump",
+          "The next title can be read"
+        ]
+      }
+    }
+  }
+}

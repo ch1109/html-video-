@@ -1,0 +1,251 @@
+{
+  "id": "E025",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一条弧线从出发地飞向目的地，镜头先看全程，再跟着降到终点",
+      "plain": "开头能看见整颗地球和出发点。小白点带着黄线飞出去，球慢慢转到另一边。快到时镜头往下靠近，终点名字出现，路线停在那里。",
+      "pro": "大圆弧示意路径的跟随镜头。线条以 2.2 秒缓动生长，镜头先轻推再于末段明显推近；路径弧高约为球半径三成。",
+      "principle": "先看见两地有多远，再靠近终点，距离就有感觉。弧线领路，球转动时也不会失去方向。",
+      "traits": {
+        "dir": "path",
+        "space": "deep",
+        "focus": "moving",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "地球航线动画",
+        "飞行路线",
+        "弧线飞到城市",
+        "镜头跟着路线走",
+        "从起点飞到终点"
+      ],
+      "terms": [
+        {
+          "zh": "大圆",
+          "en": "great circle",
+          "note": "球面两点间最短的路线"
+        },
+        {
+          "zh": "跟随镜头",
+          "en": "tracking camera",
+          "note": "镜头跟着移动的东西"
+        },
+        {
+          "zh": "示意路线",
+          "en": "illustrative route",
+          "note": "不等于真实航迹"
+        }
+      ],
+      "core": [
+        "开头同时理解起点和方向",
+        "线头领先，镜头随后",
+        "接近终点时降下来",
+        "示意路线有说明"
+      ],
+      "mistakes": [
+        "地球乱转找不到方向",
+        "路线从球内部穿过",
+        "起终点没有名字",
+        "把示意弧线说成实际航班"
+      ],
+      "build": [
+        "夜蓝背景 {c:#06142c} 到 {c:#0c2a4a}",
+        "地球 {c:#1f5f94} 居中，初始直径约画面高 72%，结尾约 118%",
+        "起点约 (40%, 50%)，终点推近后约 (58%, 42%)；路线 {c:#ffb04a} 向外拱约球半径 30%",
+        "前端白点直径约 2% 画高，地名奶白并有深蓝描边"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.175,
+          "action": "看清地球与出发地"
+        },
+        {
+          "from": 0.175,
+          "to": 0.725,
+          "action": "弧线向终点生长，镜头随动",
+          "how": "2.2 秒缓入缓出，末段推近更明显"
+        },
+        {
+          "from": 0.65,
+          "to": 0.725,
+          "action": "终点名称出现",
+          "trigger": "线头接近终点"
+        },
+        {
+          "from": 0.725,
+          "to": 0.85,
+          "action": "到达后停留"
+        },
+        {
+          "from": 0.85,
+          "to": 1.0,
+          "action": "返回全景供循环"
+        }
+      ],
+      "dims": {
+        "layout": "起点先靠一侧，终点最终移到画面中间附近",
+        "motion": "路线匀顺前进，地球只朝一个方向转",
+        "camera": "先全景，再沿弧线轻推并降低；地平方向不要翻转",
+        "rhythm": "起点停 0.7 秒，飞行约 2.2 秒，终点停半秒以上",
+        "sound": "飞行有轻风声，到达时换成目的地环境声"
+      },
+      "fit": {
+        "types": "旅行、物流、历史迁徙",
+        "stage": "交代从哪里到哪里",
+        "seconds": "3.5 到 7 秒",
+        "assets": "两地准确坐标、地名和地图数据"
+      },
+      "unfit": [
+        "起终点只隔几条街",
+        "需要精确导航的路线"
+      ],
+      "cases": [
+        {
+          "title": "一颗咖啡豆的旅程",
+          "scene": "从埃塞俄比亚飞到城市烘焙店",
+          "motion": "到达时弧线变成杯口蒸汽",
+          "use": "品牌纪录"
+        },
+        {
+          "title": "寄给弟弟的照片",
+          "scene": "路线经过三个转机地",
+          "motion": "每停一次照片盖一枚章",
+          "use": "家庭短片"
+        },
+        {
+          "title": "候鸟往返",
+          "scene": "线头换成鸟群，沿真实迁徙走廊前进",
+          "motion": "季节跟着变化",
+          "use": "自然节目"
+        }
+      ],
+      "variants": [
+        {
+          "name": "平面地图",
+          "keep": "全程再到终点",
+          "change": "地球换成平面地图，弧线从上方拱过",
+          "fit": "新闻"
+        },
+        {
+          "name": "多站接力",
+          "keep": "一条连续路线",
+          "change": "每到一站停一下再出发",
+          "fit": "物流"
+        },
+        {
+          "name": "太空轨道",
+          "keep": "线头领先",
+          "change": "两座城市换成地球与空间站",
+          "fit": "航天科普"
+        }
+      ],
+      "checks": [
+        "坐标和地名正确",
+        "地平方向稳定",
+        "示意路线已经注明"
+      ],
+      "limits": [
+        "弧线只说明方向，不能用来推断真实航程或时间"
+      ],
+      "free": [
+        "弧高和推近幅度可随两地距离调整"
+      ],
+      "shows": "完整演示全景、飞行、推近；地名为示例",
+      "en": {
+        "name": "Arc Follow",
+        "oneLine": "Show the whole globe, let an arc lead from origin to destination, then follow it down to the arrival point",
+        "plain": "The origin is visible on a full globe. A white dot travels ahead of a yellow line while the globe turns. Near the destination the camera moves closer, the place name appears and the route stops.",
+        "core": [
+          "Establish origin and direction first",
+          "Let the line tip lead the camera",
+          "Descend near arrival",
+          "Label illustrative routes"
+        ],
+        "mistakes": [
+          "Spinning the globe without orientation",
+          "Passing the route through the globe",
+          "Omitting place names",
+          "Calling an illustrative arc a real flight track"
+        ],
+        "build": [
+          "Night-blue ground {c:#06142c} to {c:#0c2a4a}",
+          "Globe {c:#1f5f94} centred, about 72% of frame height at first and 118% near arrival",
+          "Origin near (40%, 50%), destination near (58%, 42%); route {c:#ffb04a} rises about 30% of globe radius",
+          "White route tip about 2% of frame height, labels in cream with a dark outline"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.175,
+            "action": "Read the globe and origin"
+          },
+          {
+            "from": 0.175,
+            "to": 0.725,
+            "action": "Route grows and camera follows",
+            "how": "2.2 s ease-in-out, strongest push near the end"
+          },
+          {
+            "from": 0.65,
+            "to": 0.725,
+            "action": "Destination name appears",
+            "trigger": "line tip approaches"
+          },
+          {
+            "from": 0.725,
+            "to": 0.85,
+            "action": "Hold arrival"
+          },
+          {
+            "from": 0.85,
+            "to": 1.0,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Start wide and bring the destination near the centre",
+          "motion": "One smooth route and one direction of globe rotation",
+          "camera": "Wide first, then a slight push and descent; keep the horizon stable",
+          "rhythm": "Hold origin 0.7 s, travel 2.2 s, hold destination at least 0.5 s"
+        },
+        "variants": [
+          {
+            "name": "Flat map",
+            "keep": "whole route before arrival",
+            "change": "a curved line crosses a two-dimensional map",
+            "fit": "news"
+          },
+          {
+            "name": "Several stops",
+            "keep": "continuous lead line",
+            "change": "pause and mark every station",
+            "fit": "logistics"
+          }
+        ],
+        "checks": [
+          "Coordinates and names are correct",
+          "Horizon stays stable",
+          "Illustrative status is stated"
+        ]
+      }
+    }
+  }
+}

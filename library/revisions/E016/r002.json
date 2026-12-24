@@ -1,0 +1,269 @@
+{
+  "id": "E016",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "前面的窗口缩进底部标签，下一个标签从自己的位置长成窗口，同一份文件始终留在中间",
+      "plain": "橙色窗口往下收，变成底部一张橙标签。还没完全收好，蓝标签就向上长大，接住中间的位置。再换成绿色，三个窗口轮流工作，中间的文件没动过。",
+      "pro": "双向边界变形的重叠交接。离场窗口约 0.5 秒缩回停靠位，入场窗口晚约 0.16 秒从自身标签展开；层级在交接中明确切换。",
+      "principle": "每个窗口都有固定的家，收起来也知道去了哪。文件不动，说明换的是工具，不是内容。",
+      "traits": {
+        "dir": "down",
+        "space": "layered",
+        "focus": "center",
+        "tone": "mid",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "窗口收成标签",
+        "软件之间切换",
+        "最小化再打开",
+        "标签展开成窗口",
+        "同一文件换工具"
+      ],
+      "terms": [
+        {
+          "zh": "停靠位",
+          "en": "dock slot",
+          "note": "窗口收起后的位置"
+        },
+        {
+          "zh": "层序",
+          "en": "stacking order",
+          "note": "谁在前谁在后"
+        },
+        {
+          "zh": "交接",
+          "en": "hand-off",
+          "note": "一个退一个进"
+        }
+      ],
+      "core": [
+        "窗口缩回自己的标签",
+        "下一窗口从自己的标签长出来",
+        "前景最多三层",
+        "共同文件位置不变"
+      ],
+      "mistakes": [
+        "窗口原地消失",
+        "两个窗口从同一处冒出",
+        "新旧窗口同时在最前抢视线",
+        "文件跟着窗口一起缩小"
+      ],
+      "build": [
+        "背景 {c:#3a4a7a} 到 {c:#c87a8a}",
+        "主窗口白底，x 22% 到 81%、y 16% 到 78%，顶部是应用色标题栏",
+        "三个标签起点 x 约 22%、42%、63%，y 88% 到 95%，宽约 18%；橙 {c:#ff8a5a}、蓝 {c:#5a9af0}、绿 {c:#4fc09a}",
+        "文件胶囊 {c:#1f2438} 固定在 (52%, 49%)，始终在最上层"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.04,
+          "action": "橙窗停住"
+        },
+        {
+          "from": 0.04,
+          "to": 0.167,
+          "action": "橙窗缩回标签",
+          "how": "约 0.5 秒缓入缓出"
+        },
+        {
+          "from": 0.08,
+          "to": 0.233,
+          "action": "蓝标签长成窗口",
+          "trigger": "橙窗已离开中心",
+          "how": "约 0.6 秒先快后慢"
+        },
+        {
+          "from": 0.233,
+          "to": 0.333,
+          "action": "看清蓝窗"
+        },
+        {
+          "from": 0.333,
+          "to": 0.667,
+          "action": "同样换到绿窗"
+        },
+        {
+          "from": 0.667,
+          "to": 1.0,
+          "action": "换回橙窗，接上开头"
+        }
+      ],
+      "dims": {
+        "layout": "主窗口占中央六成，标签沿底边等距排列",
+        "motion": "收起向下、展开向上，两条路线各回各家",
+        "transition": "位置与大小连续变化，不用淡入淡出代替",
+        "rhythm": "收和开重叠约三分之一，每个窗口至少停 0.4 秒",
+        "sound": "收起低一点，展开高一点，各一声即可"
+      },
+      "fit": {
+        "types": "软件演示、工作流程、教程",
+        "stage": "说明同一任务换了几个工具",
+        "seconds": "3 到 6 秒",
+        "assets": "两到四个窗口画面和一个共同对象"
+      },
+      "unfit": [
+        "只有一个界面",
+        "需要同时对照两个窗口"
+      ],
+      "cases": [
+        {
+          "title": "一张照片的旅程",
+          "scene": "照片停在中央，相册、修图、打印三个窗口轮流接手",
+          "motion": "每次只换外框",
+          "use": "软件教程"
+        },
+        {
+          "title": "侦探的桌面",
+          "scene": "地图、通话记录、监控依次展开",
+          "motion": "嫌疑人照片始终不动",
+          "use": "悬疑片"
+        },
+        {
+          "title": "同一首歌",
+          "scene": "录音、混音、发行三个界面交接",
+          "motion": "波形从头到尾连着",
+          "use": "音乐制作"
+        }
+      ],
+      "variants": [
+        {
+          "name": "侧边归栈",
+          "keep": "各回各位",
+          "change": "标签改在左侧竖排",
+          "fit": "宽屏软件"
+        },
+        {
+          "name": "纸质版本",
+          "keep": "有收有放",
+          "change": "窗口换成文件夹，合上插回架子",
+          "fit": "档案主题"
+        },
+        {
+          "name": "两窗并停",
+          "keep": "层序清楚",
+          "change": "最后两个窗口各占一半做对照",
+          "fit": "评测"
+        }
+      ],
+      "checks": [
+        "每个窗口回到自己的标签",
+        "同时可见的前景不超过三层",
+        "共同文件坐标不变"
+      ],
+      "limits": [
+        "超过四个窗口时观众记不住位置，应分组"
+      ],
+      "free": [
+        "展开时可以带很小的回弹"
+      ],
+      "shows": "完整演示三次交接；窗口里的图形是示意内容",
+      "pairs": [
+        {
+          "id": "E014",
+          "why": "窗口展开后，再把里面的卡片变成详细页",
+          "order": "先换窗，后开页"
+        }
+      ],
+      "en": {
+        "name": "Window to Dock",
+        "oneLine": "The front window shrinks into its dock tab while the next tab grows into the freed space, and the shared file never moves",
+        "plain": "An orange window drops into its own tab. Before it has fully landed, the blue tab rises and becomes the main window; green follows. A small file capsule stays in the centre throughout.",
+        "core": [
+          "Each window returns to its own tab",
+          "The next window grows from its own tab",
+          "No more than three foreground layers",
+          "The shared file stays fixed"
+        ],
+        "mistakes": [
+          "Windows vanish in place",
+          "Every window emerges from one spot",
+          "Two windows compete for the front",
+          "The file shrinks with its window"
+        ],
+        "build": [
+          "Gradient ground {c:#3a4a7a} to {c:#c87a8a}",
+          "White main window x 22% to 81%, y 16% to 78%, with an app-coloured title bar",
+          "Tabs start at x 22%, 42% and 63%, y 88% to 95%, about 18% wide: {c:#ff8a5a}, {c:#5a9af0}, {c:#4fc09a}",
+          "File capsule {c:#1f2438} fixed at (52%, 49%) on the top layer"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.04,
+            "action": "Orange window holds"
+          },
+          {
+            "from": 0.04,
+            "to": 0.167,
+            "action": "It shrinks into its tab",
+            "how": "about 0.5 s ease-in-out"
+          },
+          {
+            "from": 0.08,
+            "to": 0.233,
+            "action": "Blue tab grows into a window",
+            "trigger": "the centre is being vacated",
+            "how": "about 0.6 s ease-out"
+          },
+          {
+            "from": 0.233,
+            "to": 0.333,
+            "action": "Read the blue window"
+          },
+          {
+            "from": 0.333,
+            "to": 0.667,
+            "action": "Same exchange to green"
+          },
+          {
+            "from": 0.667,
+            "to": 1.0,
+            "action": "Back to orange, joining the start"
+          }
+        ],
+        "dims": {
+          "layout": "Main window takes the central 60%; tabs sit evenly along the bottom",
+          "motion": "Closing goes down, opening comes up, each to its own home",
+          "rhythm": "Overlap closing and opening by about a third; hold each window at least 0.4 s"
+        },
+        "variants": [
+          {
+            "name": "Side dock",
+            "keep": "own slot for each window",
+            "change": "tabs stack along the left edge",
+            "fit": "wide software"
+          },
+          {
+            "name": "Paper folders",
+            "keep": "clear open and close",
+            "change": "windows become folders returning to a shelf",
+            "fit": "archives"
+          }
+        ],
+        "checks": [
+          "Every window lands on its own tab",
+          "At most three foreground layers",
+          "File position is constant"
+        ]
+      }
+    }
+  }
+}

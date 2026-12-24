@@ -1,0 +1,252 @@
+{
+  "id": "E018",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一步完成后，它的完成标记拉成一条线，走到下一步才点亮下一站",
+      "plain": "三个圆圈排成一行。第一个变绿打勾，绿色从圆边伸出去，沿轨道走向第二个。线碰到以后，第二个才开始完成，像接力棒传过去。",
+      "pro": "完成状态与路径进度串联。节点填充和画勾结束后触发 0.75 秒连线生长；下一节点以连线抵达为唯一启动条件。",
+      "principle": "线把“因为这一步完成，所以下一步开始”画了出来。观众知道顺序，也知道现在到哪里。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "步骤进度条",
+        "完成后连到下一步",
+        "打勾再走线",
+        "流程接力",
+        "订单进度"
+      ],
+      "terms": [
+        {
+          "zh": "节点",
+          "en": "step node",
+          "note": "流程里的一站"
+        },
+        {
+          "zh": "触发",
+          "en": "trigger",
+          "note": "让下一件事开始的条件"
+        },
+        {
+          "zh": "进度线",
+          "en": "progress line",
+          "note": "显示走到哪里的线"
+        }
+      ],
+      "core": [
+        "上一步完成后线才出发",
+        "线到了下一步才亮",
+        "完成状态不会退色",
+        "当前步骤清楚"
+      ],
+      "mistakes": [
+        "三个圆同时完成",
+        "线先走完，勾后来才出现",
+        "下一步提前亮",
+        "没有真实完成信号却写“已完成”"
+      ],
+      "build": [
+        "米白底 {c:#f6f3ec}",
+        "轨道 {c:#ddd6c8} 从 x 19% 到 81%，y 47%；完成线为绿 {c:#1f8a5a}",
+        "三个节点在 x 19%、50%、81%，直径约画面高 17%；完成后绿底白勾",
+        "站名约 y 32%；每站说明或凭证放在 y 59% 到 87%，宽约 15%"
+      ],
+      "phases": [
+        {
+          "from": 0.0625,
+          "to": 0.125,
+          "action": "第一站填绿、画勾"
+        },
+        {
+          "from": 0.1375,
+          "to": 0.325,
+          "action": "绿线走向第二站",
+          "trigger": "第一站完成",
+          "how": "0.75 秒缓入缓出"
+        },
+        {
+          "from": 0.35,
+          "to": 0.6125,
+          "action": "第二站完成，线继续走",
+          "trigger": "线碰到节点"
+        },
+        {
+          "from": 0.6375,
+          "to": 0.7875,
+          "action": "第三站完成"
+        },
+        {
+          "from": 0.7875,
+          "to": 0.9,
+          "action": "全部停住；随后重置供循环"
+        }
+      ],
+      "dims": {
+        "layout": "节点等距在一条线上，说明放在各自下方",
+        "motion": "状态变化和连线轮流发生，不能抢跑",
+        "color": "未完成用浅灰，完成用同一种绿色并加勾",
+        "rhythm": "每站约 0.25 秒完成，中间走线约 0.75 秒",
+        "sound": "每次完成一个短音，三站音高逐渐升高"
+      },
+      "fit": {
+        "types": "流程说明、订单跟踪、项目汇报",
+        "stage": "讲顺序或展示进度",
+        "seconds": "三步约 3 到 6 秒",
+        "assets": "真实步骤、完成条件与名称"
+      },
+      "unfit": [
+        "几件事同时进行",
+        "步骤会反复退回的复杂流程"
+      ],
+      "cases": [
+        {
+          "title": "一封挂号信",
+          "scene": "盖章、上车、敲门三步接力",
+          "motion": "线经过地图上的真实路线",
+          "use": "物流说明"
+        },
+        {
+          "title": "做豆腐",
+          "scene": "泡豆、磨浆、点卤，每站的勾由蒸汽画成",
+          "motion": "等待时间照比例拉长",
+          "use": "工艺片"
+        },
+        {
+          "title": "康复计划",
+          "scene": "每走完一天，线才向前一点",
+          "motion": "有一天没有亮，也照实留下",
+          "use": "纪录片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "竖向流程",
+          "keep": "完成后交接",
+          "change": "从上到下排列，适合手机",
+          "fit": "竖屏"
+        },
+        {
+          "name": "有失败分支",
+          "keep": "触发关系",
+          "change": "中间一步失败，线停住并绕到重试",
+          "fit": "系统讲解"
+        },
+        {
+          "name": "双人接力",
+          "keep": "线传递状态",
+          "change": "上下两条线轮流前进",
+          "fit": "协作介绍"
+        }
+      ],
+      "checks": [
+        "每站启动条件正确",
+        "线与节点严格先后",
+        "示例状态写明“演示”"
+      ],
+      "limits": [
+        "建议三到五步；真实产品须由事件触发"
+      ],
+      "free": [
+        "勾可以换成与步骤有关的图形"
+      ],
+      "shows": "完整演示三步接力；纸质凭证是画面里的附加内容",
+      "en": {
+        "name": "Step Baton",
+        "oneLine": "A completed step stretches its finish mark into a progress line, and the next step begins only when that line arrives",
+        "plain": "Three circles sit on one track. The first fills and receives a tick, then green grows from its edge along the line. When it touches the second circle, that step can finish and pass progress onwards.",
+        "core": [
+          "Start the line after completion",
+          "Start the next node on contact",
+          "Keep completed states visible",
+          "Make the current step clear"
+        ],
+        "mistakes": [
+          "Completing every circle together",
+          "Drawing the line before the tick",
+          "Lighting the next node early",
+          "Claiming completion without a real signal"
+        ],
+        "build": [
+          "Cream ground {c:#f6f3ec}",
+          "Track {c:#ddd6c8}, x 19% to 81%, y 47%; completed line {c:#1f8a5a}",
+          "Nodes at x 19%, 50% and 81%, about 17% of frame height; white tick on green when complete",
+          "Names near y 32%; supporting cards y 59% to 87%, about 15% wide"
+        ],
+        "phases": [
+          {
+            "from": 0.0625,
+            "to": 0.125,
+            "action": "First node fills and ticks"
+          },
+          {
+            "from": 0.1375,
+            "to": 0.325,
+            "action": "Line travels to node two",
+            "trigger": "node one is complete",
+            "how": "0.75 s ease-in-out"
+          },
+          {
+            "from": 0.35,
+            "to": 0.6125,
+            "action": "Node two completes and passes on",
+            "trigger": "line contact"
+          },
+          {
+            "from": 0.6375,
+            "to": 0.7875,
+            "action": "Node three completes"
+          },
+          {
+            "from": 0.7875,
+            "to": 0.9,
+            "action": "Hold, then reset for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Equal spacing on one track, notes beneath their own nodes",
+          "motion": "Alternate node changes and line travel; neither may start early",
+          "rhythm": "About 0.25 s to finish a node and 0.75 s to travel"
+        },
+        "variants": [
+          {
+            "name": "Vertical flow",
+            "keep": "completion hand-off",
+            "change": "steps run from top to bottom",
+            "fit": "phones"
+          },
+          {
+            "name": "Failure branch",
+            "keep": "event-led movement",
+            "change": "the line stops and turns towards retry",
+            "fit": "system explanations"
+          }
+        ],
+        "checks": [
+          "Trigger order is correct",
+          "Nodes and lines never overlap in time",
+          "Sample states are labelled"
+        ]
+      }
+    }
+  }
+}

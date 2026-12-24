@@ -1,0 +1,252 @@
+{
+  "id": "E023",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "过去用实线画到今天，预测从今天开始张成上下范围，越远越宽",
+      "plain": "深蓝线先画出已经发生的事，停在一条橙色竖线。过线以后变成虚线，浅蓝色像扇子一样慢慢打开。最后标出最高和最低可能，让人知道预测不是一条死线。",
+      "pro": "观测与预测分段揭示。历史折线以 1 秒路径裁切绘制；预测中线和多层区间从分界点向右展开，边界均来自已有模型输出。",
+      "principle": "实线是知道的，虚线和扇面是猜测的，两种样子不会混。扇面变宽，直接画出越来越没把握。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "right",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "预测范围张开",
+        "扇形图",
+        "历史线接虚线",
+        "上下界",
+        "未来不确定性"
+      ],
+      "terms": [
+        {
+          "zh": "预测区间",
+          "en": "prediction interval",
+          "note": "未来值可能落入的范围"
+        },
+        {
+          "zh": "分界线",
+          "en": "forecast boundary",
+          "note": "已知和预测分开的地方"
+        },
+        {
+          "zh": "中位线",
+          "en": "median forecast",
+          "note": "区间中间的预测"
+        }
+      ],
+      "core": [
+        "观测与预测样式不同",
+        "分界时间写清楚",
+        "区间使用真实模型结果",
+        "说明区间代表什么概率"
+      ],
+      "mistakes": [
+        "没有数据却自己画一把扇子",
+        "预测也用实线",
+        "只展示最好的结果",
+        "上下界没有定义"
+      ],
+      "build": [
+        "冷白底 {c:#f5f7f8}，横格线 {c:#e0e5e8}",
+        "观测线 {c:#16324a} 从 x 9% 到 58%，粗实线，末端约 y 52%",
+        "分界线 {c:#e0702a} 在 x 58%，y 13% 到 92%",
+        "预测虚线 {c:#2f6faa} 从 (58%, 52%) 到 (94%, 41%)；最外层区间末端约 y 17% 到 66%"
+      ],
+      "phases": [
+        {
+          "from": 0.025,
+          "to": 0.275,
+          "action": "历史线画到分界",
+          "how": "1 秒缓入缓出"
+        },
+        {
+          "from": 0.275,
+          "to": 0.35,
+          "action": "分界线和文字出现",
+          "trigger": "历史线到头"
+        },
+        {
+          "from": 0.35,
+          "to": 0.65,
+          "action": "虚线与区间向右展开",
+          "how": "1.2 秒缓入缓出"
+        },
+        {
+          "from": 0.625,
+          "to": 0.7,
+          "action": "上下界标签出现"
+        },
+        {
+          "from": 0.7,
+          "to": 0.8625,
+          "action": "停住解释；随后收回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "分界放在画面中间偏右，预测留足上下空间",
+        "color": "历史用深色，预测用同色较浅层，不用红绿暗示好坏",
+        "motion": "沿时间向右，区间宽度由数据决定",
+        "rhythm": "历史画完停一下，再展开未来；停读至少 1.5 秒",
+        "sound": "历史线有连续轻音，过分界后音量降低"
+      },
+      "fit": {
+        "types": "经济、天气、流行病、产量预测",
+        "stage": "解释未来有多种可能",
+        "seconds": "4 到 8 秒",
+        "assets": "历史观测、预测中值、各区间上下界和置信度"
+      },
+      "unfit": [
+        "没有模型的愿望目标",
+        "只能给一个准确日期的倒计时"
+      ],
+      "cases": [
+        {
+          "title": "台风路线",
+          "scene": "实线走过的地方，扇面是可能经过的海岸",
+          "motion": "靠近时每小时重新收窄",
+          "use": "气象播报"
+        },
+        {
+          "title": "孩子的身高",
+          "scene": "过去是门框铅笔线，未来只给范围",
+          "motion": "不预言一个准确数字",
+          "use": "科普短片"
+        },
+        {
+          "title": "果园收成",
+          "scene": "雨水不同，扇面上下变宽",
+          "motion": "最后仍写“还不知道”",
+          "use": "农业纪录"
+        }
+      ],
+      "variants": [
+        {
+          "name": "分层张开",
+          "keep": "区间来自数据",
+          "change": "先开五成范围，再开八成范围",
+          "fit": "专业报告"
+        },
+        {
+          "name": "回头验证",
+          "keep": "过去与预测分开",
+          "change": "新的实线慢慢走进旧扇面",
+          "fit": "复盘"
+        },
+        {
+          "name": "地图范围",
+          "keep": "不确定性变宽",
+          "change": "扇形换成地图上的可能区域",
+          "fit": "天气"
+        }
+      ],
+      "checks": [
+        "分界时间正确",
+        "区间数值与来源一致",
+        "概率含义写在画面或旁白中"
+      ],
+      "limits": [
+        "没有区间数据时不能使用此动作"
+      ],
+      "free": [
+        "区间可用两到四层深浅表示"
+      ],
+      "shows": "完整演示历史、分界和区间；画面数据为示例，没有真实预测含义",
+      "en": {
+        "name": "Forecast Fan",
+        "oneLine": "Solid history runs to a dividing line, then a dashed forecast opens into a range that widens with uncertainty",
+        "plain": "A dark line draws what has already happened and stops at an orange divider. Beyond it, a dashed centre line and pale blue bands spread outwards. Upper and lower limits appear last.",
+        "core": [
+          "Style observation and forecast differently",
+          "State the boundary date",
+          "Use genuine model intervals",
+          "Explain the probability represented"
+        ],
+        "mistakes": [
+          "Drawing an invented fan",
+          "Showing forecasts as solid facts",
+          "Presenting only the best case",
+          "Leaving limits undefined"
+        ],
+        "build": [
+          "Cool white ground {c:#f5f7f8} and horizontal guides {c:#e0e5e8}",
+          "Observed line {c:#16324a}, x 9% to 58%, ending near y 52%",
+          "Divider {c:#e0702a} at x 58%, y 13% to 92%",
+          "Dashed forecast {c:#2f6faa} from (58%, 52%) to (94%, 41%); outer range ends at y 17% to 66%"
+        ],
+        "phases": [
+          {
+            "from": 0.025,
+            "to": 0.275,
+            "action": "History draws to the boundary",
+            "how": "1 s ease-in-out"
+          },
+          {
+            "from": 0.275,
+            "to": 0.35,
+            "action": "Divider and labels appear",
+            "trigger": "history ends"
+          },
+          {
+            "from": 0.35,
+            "to": 0.65,
+            "action": "Forecast and range open",
+            "how": "1.2 s ease-in-out"
+          },
+          {
+            "from": 0.625,
+            "to": 0.7,
+            "action": "Limits are labelled"
+          },
+          {
+            "from": 0.7,
+            "to": 0.8625,
+            "action": "Hold, then reset for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Place the divider slightly right of centre and allow vertical room for the range",
+          "motion": "Time moves right; interval widths come only from data",
+          "rhythm": "Pause between past and future; hold the full range at least 1.5 s"
+        },
+        "variants": [
+          {
+            "name": "Layered opening",
+            "keep": "genuine intervals",
+            "change": "reveal the 50% range before the 80% range",
+            "fit": "expert reports"
+          },
+          {
+            "name": "Later check",
+            "keep": "separate past and forecast",
+            "change": "new observations travel through the old fan",
+            "fit": "reviews"
+          }
+        ],
+        "checks": [
+          "Boundary date is right",
+          "Limits match the source",
+          "Probability is explained"
+        ]
+      }
+    }
+  }
+}

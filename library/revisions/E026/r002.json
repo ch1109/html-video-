@@ -1,0 +1,254 @@
+{
+  "id": "E026",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "贴在一起的等高线从低到高一层层抬起，再切开侧面看山有多高",
+      "plain": "开头像一张平面地图，一圈套一圈。最低的先升起，后面一层接一层，山就从纸上长出来。最后从中间切开，镜头降低，右边标尺告诉你每层多高。",
+      "pro": "等高面分层挤出。九层按高程依次抬升，每层 0.45 秒并有轻微过冲；完成后剖切并转为侧视，附垂直夸张比例。",
+      "principle": "平面线先认形状，升起来再认高度，两种地图就接上了。每层错开一点，眼睛可以一层层数。",
+      "traits": {
+        "dir": "up",
+        "space": "axon",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "等高线变成山",
+        "地形一层层升起",
+        "地图长出高度",
+        "山体剖面",
+        "纸片叠成山"
+      ],
+      "terms": [
+        {
+          "zh": "等高线",
+          "en": "contour line",
+          "note": "高度相同的点连成的线"
+        },
+        {
+          "zh": "垂直夸张",
+          "en": "vertical exaggeration",
+          "note": "把高度放大以便看清"
+        },
+        {
+          "zh": "剖面",
+          "en": "section",
+          "note": "从旁边切开看"
+        }
+      ],
+      "core": [
+        "从低到高依次抬升",
+        "每层对应真实高程",
+        "剖开后标尺出现",
+        "写明垂直夸张倍率"
+      ],
+      "mistakes": [
+        "九层同时弹起",
+        "高度没有按数据计算",
+        "用好看的山代替真实地形",
+        "没有说明高度被放大"
+      ],
+      "build": [
+        "浅灰绿底 {c:#eef0ea} 到 {c:#d5dcd4}",
+        "九层不规则面片约占 x 16% 到 88%、y 36% 到 98%，越高越小",
+        "颜色由 {c:#3f7f8a}、{c:#8fbf80}、{c:#dfd08a} 到 {c:#c88f60}，最高为 {c:#f4efe6}",
+        "侧视后山体在 y 34% 到 64%；右侧 x 88% 出现标尺"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.05,
+          "action": "先看平面等高线"
+        },
+        {
+          "from": 0.05,
+          "to": 0.4225,
+          "action": "从最低层开始逐层抬升",
+          "how": "每层 0.45 秒，轻微过冲"
+        },
+        {
+          "from": 0.5,
+          "to": 0.675,
+          "action": "切开并降到侧视",
+          "trigger": "九层全部到位",
+          "how": "0.7 秒缓入缓出"
+        },
+        {
+          "from": 0.675,
+          "to": 0.8625,
+          "action": "停住对照标尺"
+        },
+        {
+          "from": 0.8625,
+          "to": 0.9875,
+          "action": "合回平面供循环"
+        }
+      ],
+      "dims": {
+        "layout": "平面时看完整边界，侧视时把标尺放在空的一侧",
+        "color": "按高度使用连续色阶，不拿颜色暗示好坏",
+        "motion": "每层只向上，间隔一致；剖切在抬升结束后开始",
+        "camera": "先斜俯视，剖开时平稳降到侧面",
+        "rhythm": "抬升约 1.5 秒，侧视停约 0.75 秒以上",
+        "sound": "每层一声纸片轻响，越高音越高"
+      },
+      "fit": {
+        "types": "地理、登山、城市防灾",
+        "stage": "从平面地图转到真实高度",
+        "seconds": "4 到 7 秒",
+        "assets": "高程数据、比例尺和区域边界"
+      },
+      "unfit": [
+        "几乎没有高差的平原",
+        "没有数据的虚构风景"
+      ],
+      "cases": [
+        {
+          "title": "上学要翻的山",
+          "scene": "等高线升起后，孩子的路线绕到半山",
+          "motion": "每抬一层脚步变慢",
+          "use": "山村纪录"
+        },
+        {
+          "title": "洪水会到哪里",
+          "scene": "低层先变蓝，再一层层升高",
+          "motion": "水位只改颜色，不改地形",
+          "use": "防灾"
+        },
+        {
+          "title": "葡萄园为什么在坡上",
+          "scene": "切面旁对照日照角度",
+          "motion": "太阳落下时一侧先暗",
+          "use": "农业科普"
+        }
+      ],
+      "variants": [
+        {
+          "name": "实体纸模",
+          "keep": "从低到高",
+          "change": "每层由手摆上，边缘能看到纸厚",
+          "fit": "课堂"
+        },
+        {
+          "name": "海底下潜",
+          "keep": "逐层对应深度",
+          "change": "最高层在上，镜头反向往深处走",
+          "fit": "海洋"
+        },
+        {
+          "name": "城市密度",
+          "keep": "分层数据",
+          "change": "高度换成人口密度，单位明确标出",
+          "fit": "城市研究"
+        }
+      ],
+      "checks": [
+        "每层高程正确",
+        "标尺方向正确",
+        "垂直夸张倍率已写"
+      ],
+      "limits": [
+        "层数建议 6 到 12；数据粗糙时不要增加不存在的细节"
+      ],
+      "free": [
+        "层间可以留小缝，也可以贴紧"
+      ],
+      "shows": "完整演示抬升、剖开和标尺；地形和高程均为示例",
+      "en": {
+        "name": "Contour Rise",
+        "oneLine": "Flat contour layers rise from low to high into a mountain, then split open to show real elevation from the side",
+        "plain": "Nested map lines begin on one plane. The lowest layer lifts first and each higher layer follows. When all have risen, a cut opens the hill and the camera lowers to a side view with a scale.",
+        "core": [
+          "Lift from low to high",
+          "Match layers to elevation data",
+          "Reveal a scale after the cut",
+          "State vertical exaggeration"
+        ],
+        "mistakes": [
+          "Raising every layer together",
+          "Inventing heights",
+          "Replacing data with a decorative mountain",
+          "Hiding the vertical exaggeration"
+        ],
+        "build": [
+          "Pale green-grey ground {c:#eef0ea} to {c:#d5dcd4}",
+          "Nine irregular layers cover x 16% to 88%, y 36% to 98%, shrinking with height",
+          "Colours run from {c:#3f7f8a}, {c:#8fbf80} and {c:#dfd08a} to {c:#c88f60}, with {c:#f4efe6} at the top",
+          "Side view sits at y 34% to 64%; scale appears near x 88%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.05,
+            "action": "Read the flat map"
+          },
+          {
+            "from": 0.05,
+            "to": 0.4225,
+            "action": "Layers rise in height order",
+            "how": "0.45 s each with slight overshoot"
+          },
+          {
+            "from": 0.5,
+            "to": 0.675,
+            "action": "Cut open and lower to side view",
+            "trigger": "all layers are in place",
+            "how": "0.7 s ease-in-out"
+          },
+          {
+            "from": 0.675,
+            "to": 0.8625,
+            "action": "Hold beside the scale"
+          },
+          {
+            "from": 0.8625,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Show the full boundary first, then leave space for a scale",
+          "motion": "Layers move only upwards; begin the cut after they finish",
+          "camera": "Start obliquely above and descend smoothly to the side",
+          "rhythm": "Rise over about 1.5 s and hold the section for at least 0.75 s"
+        },
+        "variants": [
+          {
+            "name": "Paper model",
+            "keep": "low-to-high order",
+            "change": "hands place thick paper layers",
+            "fit": "classrooms"
+          },
+          {
+            "name": "Sea depth",
+            "keep": "data-led layers",
+            "change": "the view moves down through depth bands",
+            "fit": "ocean lessons"
+          }
+        ],
+        "checks": [
+          "Elevations match the data",
+          "Scale direction is correct",
+          "Exaggeration ratio is visible"
+        ]
+      }
+    }
+  }
+}
