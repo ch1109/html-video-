@@ -17,8 +17,8 @@ from tools import look_library as lib
 
 LookError = lib.LookError
 KINDS = {
-    "replica": ("高保真复刻", "写全构图、元素、时间和验收标准，尽量做得一样"),
     "general": ("通用效果", "只留可迁移的规律，适合换成自己的题材"),
+    "replica": ("高保真复刻", "写全构图、元素、时间和验收标准，尽量做得一样"),
     "image": ("图片提示词", "给生图工具用，主题和画幅自己填"),
     "quick": ("一句话", "先快速试一版"),
     "html": ("网页代码视频", "让会写代码的 AI 直接做成可逐帧导出的网页"),
@@ -185,6 +185,9 @@ def kinds(root: Path, s: dict[str, Any], lang: str = "zh") -> list[str]:
 
 def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", params: dict[str, Any] | None = None, duration: float | None = None, aspect: str = "",
          dims: list[str] | None = None, variant: int = 0, demo: str = "", original: bool = False, revision: int | None = None) -> dict[str, Any]:
+    if kind == "main":  # 一键复制：通用、能换题材的那一份；没有就退到最完整的
+        have = kinds(root, subject(root, aid, revision), lang)
+        kind = next((k for k in ("general", "quick", "replica") if k in have), "general")
     if kind not in KINDS or lang not in ("zh", "en"):
         raise LookError("INVALID_PARAM", "没有这种提示词")
     s = subject(root, aid, revision)

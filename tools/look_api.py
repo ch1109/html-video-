@@ -49,7 +49,7 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
     return {"items": rows, "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
-            "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "locks": look.LOCKS, "basis": lib.BASIS,
+            "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "promptNames": prompts.KINDS, "locks": look.LOCKS, "basis": lib.BASIS,
             "tests": tests(root), "bindings": lib.read_json(lib.base(root) / "bindings.json", {}) or {}, "recipes": look.recipes(root), "pending": len([p for p in lib.proposals(root) if p["status"] == "pending"])}
 
 
@@ -84,6 +84,7 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     live = s["manifest"] if a["kind"] != "tech" else None
     spec = a.get("spec") or {}
     techs = {x["name"]: i for i, x in every.items() if x["kind"] == "tech"}
+    a["place"] = tax.place(root, a)
     return {"asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
             "sample": _wall(root, m) if m else None,
@@ -158,7 +159,7 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return lib.restore(root, b.get("id"), b.get("revision"), base_revision=b.get("baseRevision"), by=by)
     if action == "add":
         if b.get("text") and not b.get("fields"):
-            return lib.quick_add(root, b["text"], kind=b.get("kind") or "style", by=by, **({"code": b["code"]} if b.get("code") else {}), **({"links": b["links"]} if b.get("links") else {}))
+            return lib.quick_add(root, b["text"], kind=b.get("kind") or "style", by=by, **({"code": b["code"]} if b.get("code") else {}), **{k: b[k] for k in ("links", "lib", "sub") if b.get(k)})
         return lib.create(root, b.get("kind") or "craft", b.get("fields") or {}, by=by, basis="unverified")
     if action == "bulk":
         return lib.bulk_add(root, b.get("rows"), by=by)

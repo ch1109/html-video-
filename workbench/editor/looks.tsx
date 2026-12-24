@@ -27,12 +27,12 @@ export function LookButton({ project, label, span, onOpen }: {
       <dialog
         ref={dialog}
         className="lookDialog"
-        aria-label="风格与动效"
+        aria-label="创作灵感库"
         onKeyDown={(e) => e.stopPropagation()}
         onClose={() => setSrc("")}
       >
         <button autoFocus onClick={() => dialog.current?.close()}>关闭</button>
-        {src && <iframe src={src} title="风格与动效" allow="fullscreen; clipboard-write" />}
+        {src && <iframe src={src} title="创作灵感库" allow="fullscreen; clipboard-write" />}
       </dialog>
     </>
   );

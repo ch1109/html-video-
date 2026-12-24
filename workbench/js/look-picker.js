@@ -12,7 +12,7 @@ export async function openLookPicker(ctx, opts = {}) {
   const back = document.activeElement;
   const dlg = document.createElement("dialog");
   dlg.className = "lk-dialog";
-  dlg.setAttribute("aria-label", "风格与动效");
+  dlg.setAttribute("aria-label", "创作灵感库");
   dlg.innerHTML = `<button type="button" class="lk-close" aria-label="关闭，回到刚才的位置">关闭</button><div class="lk-dialog-body"></div><div class="lk-sub" hidden></div>`;
   document.body.append(dlg);
   const host = dlg.querySelector(".lk-dialog-body"), sub = dlg.querySelector(".lk-sub");

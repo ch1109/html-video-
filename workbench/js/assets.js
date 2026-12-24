@@ -230,7 +230,7 @@ export async function renderAssetsView(container, ctx) {
     }
     const rank = (s) => (s.locked ? 1 : 0);
     return `
-      <p class="section-sub">30 款旧集锦已移到「风格与动效」。<button type="button" class="btn btn-sm" id="btn-open-plates">去看旧集锦</button></p>
+      <p class="section-sub">30 款旧集锦已移到「创作灵感库」。<button type="button" class="btn btn-sm" id="btn-open-plates">去看旧集锦</button></p>
       <div class="style-cards">
         ${[...groups.entries()].map(([sid, vers]) => {
           vers.sort((a, b) => rank(b) - rank(a) || String(b.version).localeCompare(String(a.version), undefined, { numeric: true }));
@@ -630,7 +630,7 @@ export async function renderAssetsView(container, ctx) {
   const styleIntent = ctx.state.styleIntent;
   ctx.state.styleIntent = null;
   const intentSid = styleIntent?.id || String(styleIntent?.ref || "").split("@")[0];
-  // 旧集锦已搬到「风格与动效」，旧入口直接带过去
+  // 旧集锦已搬到「创作灵感库」，旧入口直接带过去
   if (styles.some((x) => x.plate && x.id === intentSid)) return ctx.navigate("looks", null, true, { plates: intentSid });
   if (styleIntent?.ref && styles.some((x) => x.ref === styleIntent.ref)) styleSel[intentSid] = styleIntent.ref;
   draw();

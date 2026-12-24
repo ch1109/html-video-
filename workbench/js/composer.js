@@ -73,7 +73,7 @@ export function mountComposer(host, ctx) {
           <label>配音<select name="voice" class="select">${options(voices,draft.voice)}</select></label>
           <label>先交什么<select name="firstDeliverable" class="select">${options(goals,draft.firstDeliverable)}</select></label>
           <label>风格<select class="select" id="fast-style"><option>载入风格…</option></select></label>
-          <div class="studio-links"><button type="button" id="pick-look">挑风格与动效</button><button type="button" id="pick-style">${esc(draft.styleLabel || "选择风格")}</button><button type="button" id="import-script">导入脚本</button><input hidden id="script-file" type="file" accept=".txt,.md,.srt,.vtt"><button type="button" id="use-ref">参考视频</button><button type="button" id="reuse-work">沿用已有作品</button><button id="plan-example" type="button">试试示例脚本</button></div>
+          <div class="studio-links"><button type="button" id="pick-look">去灵感库挑</button><button type="button" id="pick-style">${esc(draft.styleLabel || "选择风格")}</button><button type="button" id="import-script">导入脚本</button><input hidden id="script-file" type="file" accept=".txt,.md,.srt,.vtt"><button type="button" id="use-ref">参考视频</button><button type="button" id="reuse-work">沿用已有作品</button><button id="plan-example" type="button">试试示例脚本</button></div>
         </div>
         <div id="reference-field" ${draft.reference ? "" : "hidden"}><input class="input" name="reference" aria-label="参考片及想借鉴的细节" placeholder="参考片名称、链接或想借鉴的细节，也可用「添加素材」上传" value="${esc(draft.reference || "")}"></div>
       </fieldset>

@@ -2,7 +2,7 @@
 import { looks, esc } from "./look-api.js";
 import { copy } from "./look-apply.js";
 
-const USE = { replica: "给任何能做动画的 AI 或人看", general: "换自己的题材时用", quick: "先看一版大概", html: "给会写代码的 AI，做出来能逐帧导出", template: "文案、颜色已写成变量", borrow: "只把勾选的部分带进现有作品", variant: "保留核心，换个方向", negative: "接在任何提示词后面" };
+const USE = { image: "给生图工具，先出静态画面", replica: "给任何能做动画的 AI 或人看", general: "换自己的题材时用", quick: "先看一版大概", html: "给会写代码的 AI，做出来能逐帧导出", template: "文案、颜色已写成变量", borrow: "只把勾选的部分带进现有作品", variant: "保留核心，换个方向", negative: "接在任何提示词后面" };
 
 /** setup() 返回 {params, duration, aspect}；返回 {refresh, pick(kind, extra), text}。 */
 export function promptDesk(host, v, d, setup) {
@@ -71,9 +71,9 @@ export function promptDesk(host, v, d, setup) {
   return {
     pick, get dims() { return [...st.dims]; },
     refresh() { clearTimeout(timer); if (!st.dirty) timer = setTimeout(load, 400); else note.textContent = "你正在改这份提示词，设置的变化没有写进来"; },
-    /** 首屏一键复制：始终取当前设置下的复刻版，不受下方选中的种类影响 */
-    async copyMain() {
-      const set = setup(), kind = kinds.includes("replica") ? "replica" : kinds.includes("html") ? "html" : kinds[0];
+    /** 首屏一键复制：默认取通用版，不受下方选中的种类影响 */
+    async copyMain(want = "general") {
+      const set = setup(), kind = [want, "quick", "html"].find((k) => kinds.includes(k)) || kinds[0];
       const r = await looks.act("prompt", { id, kind, ...set, params: Object.fromEntries(Object.entries(set.params || {}).map(([k, x]) => [k, String(x).startsWith("data:") ? "1" : x])) });
       return copy(ctx, r.text, `已复制${d.promptNames[kind][0]}提示词，约 ${r.text.length} 字`);
     },

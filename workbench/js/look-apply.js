@@ -105,7 +105,7 @@ export async function openProjectLook(ctx, pid) {
   ctx.openModal("这部作品的风格与动效", `<div class="lk-state">
     ${s.selection ? `<ul class="lk-entries">${s.selection.entries.map(line).join("")}</ul>${s.selection.locks.length ? `<p>不许改：${s.selection.locks.map((k) => esc(k.note || LOCKS[k.dim] || k.dim)).join("、")}</p>` : ""}
       <p class="lk-read ${fresh ? "yes" : ""}">${fresh ? `Agent 已读过这一版：${esc(last.note)}` : "Agent 还没读到这一版。把下面这句话发到对话里，它会先读要求再动手。"}</p>
-      ${s.error ? `<p class="lk-msg" role="alert">${esc(s.error)}。请重新选择。</p>` : ""}` : `<p>还没有选。去「风格与动效」挑一个，或让 Agent 按内容决定。</p>`}
+      ${s.error ? `<p class="lk-msg" role="alert">${esc(s.error)}。请重新选择。</p>` : ""}` : `<p>还没有选。去「创作灵感库」挑一个，或让 Agent 按内容决定。</p>`}
     <div class="lk-state-acts">${s.selection ? `<button type="button" class="btn btn-primary" data-a="say">复制给 Agent 的话</button><button type="button" class="btn" data-a="ext">复制给别的工具</button><button type="button" class="btn" data-a="check">核对成片</button><button type="button" class="btn" data-a="keep">收成新风格</button>` : ""}
       <button type="button" class="btn" data-a="pick">${s.selection ? "换一个" : "去挑选"}</button>
       <button type="button" class="btn btn-ghost" data-a="undo" ${s.canUndo ? "" : "disabled"}>撤销</button><button type="button" class="btn btn-ghost" data-a="redo" ${s.canRedo ? "" : "disabled"}>恢复</button></div>

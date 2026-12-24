@@ -1,27 +1,26 @@
-/** 风格与动效：发现、详情、比较、收录。整页与弹层共用同一套代码。 */
+/** 创作灵感库：入口、比较、组合托盘、收录与修改。发现页在 look-browse.js，详情在 look-detail.js。整页与弹层共用。 */
 import { looks, esc } from "./look-api.js";
 import { lookStage, transport } from "./look-stage.js";
 import { detailView } from "./look-detail.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, loadSelection } from "./look-mix.js";
 import { openApply } from "./look-apply.js";
-import { api } from "./api.js";
-import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
-import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
+import { discover, memory, params, readParams } from "./look-browse.js";
+import { coverOf, mediaCompare } from "./look-media.js";
 
-const KIND = { style: "风格", effect: "动效", tech: "技术" };
-const memory = { q: "", kind: "", mood: "", content: "", only: "", category: "", ready: "", scroll: 0, found: null, compare: [] };
 
 export async function renderLooksView(container, ctx) {
   const p = ctx.state.params || {};
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
-  if (p.plates) memory.only = "plates";
+  if (!p.id && !p.compare) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
     id: p.id, compare: p.compare, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
-    go: (params) => ctx.navigate("looks", null, true, { ...pick, ...params }),
+    // 不带编号就是回到发现页，把原来的条件带回去
+    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare ? to : params()) }),
+    sync: (q) => history.replaceState(null, "", `#looks?${new URLSearchParams(Object.entries({ ...pick, ...q }).filter(([, x]) => x))}`.replace(/\?$/, "")),
   });
 }
 
@@ -46,9 +45,9 @@ export async function mountLooks(host, ctx, env) {
   cleanups.push(() => root.querySelectorAll("video").forEach((x) => { x.pause(); x.removeAttribute("src"); x.load(); }));
   const view = { data, names, ctx, env, cleanups, body, host, memory, edit: (a) => editDialog(view, a) };
   tray(root.querySelector(".lk-tray"), view);
-  if (env.compare) return compareView(view, env.compare.split(",").filter((i) => data.samples[i]).slice(0, 3));
+  if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
-  discover(view);
+  discover(view, { add: addDialog, pending: pendingDialog });
 }
 
 /** 旧集锦的收藏只存在浏览器里：按名称关联迁进来，只做一次，原记录不动。 */
@@ -62,171 +61,23 @@ async function adoptOldFavorites(data) {
   } catch { /* 读不到旧收藏就算了，不影响使用 */ }
 }
 
-// ---------------------------------------------------------------- 发现
-
-function discover(v) {
-  const { data, body, env, ctx } = v, m = memory;
-  if (env.embedded && m.only === "plates") m.only = "";
-  const option = (list, cur, all) => `<option value="">${all}</option>` + list.map((x) => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
-  body.innerHTML = `
-    <header class="lk-top">
-      <h1>${env.embedded ? esc(env.scopeLabel ? `给${env.scopeLabel}选风格` : "选风格与动效") : "风格与动效"}</h1>
-      <form class="lk-ask" role="search">
-        <label class="sr-only" for="lk-q">描述想要的感觉，或输入编号、名称</label>
-        <input id="lk-q" autocomplete="off" maxlength="300" value="${esc(m.q)}" placeholder="说说内容和感觉，也说说不要什么；或直接输入编号、名称">
-        <button class="btn btn-primary" type="submit">给我三个方向</button>
-      </form>
-      <div class="lk-top-acts"><button type="button" class="btn btn-ghost" data-a="add">收录灵感</button>
-        ${data.pending ? `<button type="button" class="btn btn-ghost" data-a="pending">待确认的建议 ${data.pending}</button>` : ""}</div>
-    </header>
-    <section class="lk-found" aria-live="polite"></section>
-    <section class="lk-wall" aria-label="可以直接播放的样片"></section>
-    ${data.recipes.length ? `<section class="lk-recipes"><h2>我的配方</h2>${data.recipes.map((r) => `<button type="button" data-recipe="${esc(r.id)}"><b>${esc(r.name)}</b><small>${esc(r.note || "")}</small></button>`).join("")}</section>` : ""}
-    <section class="lk-index">
-      <div class="lk-filter">
-        <div class="lk-tabs" role="group" aria-label="范围">
-          ${[["", "全部"], ["style", "风格"], ["effect", "动效"], ["tech", "技术"]].map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${m.kind === k && !m.only}">${n}</button>`).join("")}
-          <button type="button" data-only="favorites" aria-pressed="${m.only === "favorites"}">收藏</button><button type="button" data-only="recent" aria-pressed="${m.only === "recent"}">最近用过</button>
-          ${env.embedded ? "" : `<button type="button" data-only="plates" aria-pressed="${m.only === "plates"}">旧集锦</button>`}
-        </div>
-        <select aria-label="分类" data-f="category">${option(data.categories, m.category, "全部分类")}</select>
-        <select aria-label="气质" data-f="mood">${option(data.moods, m.mood, "全部气质")}</select>
-        <select aria-label="内容" data-f="content">${option(data.contents, m.content, "全部内容")}</select>
-        <select aria-label="状态" data-f="ready"><option value="">全部状态</option>${Object.entries(data.summary.stateNames).map(([k, n]) => `<option value="${k}"${m.ready === k ? " selected" : ""}>${n}</option>`).join("")}</select>
-        <output class="lk-count"></output>
-      </div>
-      <div class="lk-list"></div>
-    </section>`;
-  const input = body.querySelector("#lk-q"), list = body.querySelector(".lk-list"), wall = body.querySelector(".lk-wall"), found = body.querySelector(".lk-found");
-  const local = (i) => {
-    const s = m.ready, tags = [...(i.facets.moods || []), ...i.tags], cs = [...(i.facets.contents || []), ...i.tags];
-    return (!m.kind || i.kind === m.kind) && (!m.category || i.category === m.category) && (!m.mood || tags.includes(m.mood)) && (!m.content || cs.includes(m.content))
-      && (!s || i.states[s]) && (!m.only || data.user[m.only].includes(i.id));
-  };
-  let hits = null, seq = 0;
-  /** 旧集锦：另一套画法的 30 张试样，整块搬来，按需才加载。 */
-  async function plates() {
-    wall.replaceChildren(); v.wallStop?.();
-    body.querySelector(".lk-count").textContent = "30 款旧版试样";
-    list.innerHTML = `<div class="loading-state">正在打开旧集锦…</div>`;
-    let styles;
-    try { styles = (await api.listStyles()).styles || []; } catch (e) { list.innerHTML = `<p class="lk-list-note">旧集锦没能打开：${esc(e.message)}</p>`; return; }
-    if (!body.isConnected || m.only !== "plates") return;
-    list.innerHTML = `<p class="lk-list-note">这些是早期做的试样，画面比上面的样片简单，可以直接拿来开新片。与新风格的对应关系还没经你确认。</p>${plateGallery(styles)}`;
-    bindPlateGallery(list, ctx, styles, renderStyleDetail, (st) => openPromoteStyleModal(ctx, st, plates));
-    const card = env.plate && list.querySelector(`#style-card-${CSS.escape(env.plate)}`);
-    if (card) { card.scrollIntoView({ block: "center" }); card.focus({ preventScroll: true }); }
-  }
-  function draw() {
-    const old = m.only === "plates" && !env.embedded;
-    body.querySelectorAll(".lk-filter select").forEach((x) => { x.hidden = old; });
-    if (old) return plates();
-    const rows = (hits || data.items).filter(local), plain = !hits && !m.only && !m.category && !m.mood && !m.content && !m.ready;
-    if (m.only) rows.sort((a, b) => data.user[m.only].indexOf(a.id) - data.user[m.only].indexOf(b.id));
-    const live = rows.filter((i) => data.samples[i.id]), rest = rows.filter((i) => !data.samples[i.id]);
-    // 看得见动态的占画面；没有样片的只列文字，不做假封面
-    drawWall(wall, live, v);
-    body.querySelector(".lk-count").textContent = plain && !m.kind ? `${data.items.length} 条，${live.length} 条有完整样片` : `${rows.length} 条，${live.length} 条有完整样片`;
-    const groups = new Map();
-    rest.forEach((i) => { const g = hits || m.only ? "" : i.kind === "style" ? i.category : i.kind === "tech" ? (data.sketches[i.id] ? "技术：有动态示例" : "技术：先有提示词，视频待做") : KIND[i.kind]; groups.set(g, [...(groups.get(g) || []), i]); });
-    list.innerHTML = rest.length ? `<p class="lk-list-note">${rest.some((i) => data.sketches[i.id]) ? "以下是几秒的动态示意。点开可以实时播放，改文字和颜色；技术条目点开有五条典型示例、源码和提示词。" : "以下只有文字资料；可以推荐、借用、生成指令。"}</p>` + [...groups].map(([g, items]) =>
-      `<div class="lk-group">${g ? `<h2>${esc(g)}</h2>` : ""}<ul${items.some((i) => data.sketches[i.id]) ? ' class="lk-sketches"' : ""}>${items.map((i) => `<li><button type="button" data-open="${i.id}">${data.sketches[i.id] ? `<video muted loop playsinline preload="none" aria-hidden="true" data-poster="${data.sketches[i.id].poster}" data-src="${data.sketches[i.id].loop}"></video>` : ""}<b>${esc(i.name)}</b><span class="mono">${i.id}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>`).join("")
-      : rows.length ? "" : `<div class="lk-none"><p>${m.only === "favorites" ? "还没有收藏。打开任意一条，点“收藏”就会出现在这里。" : m.only === "recent" ? "还没有用过。应用到作品后会记在这里。" : "没有符合的条目。"}</p>${m.only ? "" : `<button type="button" class="btn" data-a="reset">清除条件</button>`}</div>`;
-    v.listStop?.();
-    v.listStop = playSeen(list);
-    if (!v.listBound) { v.listBound = true; v.cleanups.push(() => v.listStop?.()); }
-  }
-  async function lookup() {
-    const q = input.value.trim(), n = ++seq;
-    m.q = input.value;
-    // 长句是在描述需求，等按下按钮再推荐；短词和编号边输边找
-    if (!q || q.length > 14) { hits = null; if (!q) { m.found = null; found.replaceChildren(); } return draw(); }
-    try { const r = await looks.list({ q }); if (n === seq && body.isConnected) { hits = r.items; draw(); } } catch (e) { ctx.toast(e.message, true); }
-  }
-  let wait = 0;
-  input.oninput = () => { clearTimeout(wait); wait = setTimeout(lookup, 180); };
-  body.querySelector(".lk-ask").onsubmit = async (e) => {
-    e.preventDefault();
-    const q = input.value.trim();
-    clearTimeout(wait);
-    if (!q) return input.focus();
-    if (/^[set]\d{3,5}$/i.test(q) && v.names[q.toUpperCase()]) return env.go({ id: q.toUpperCase() });
-    try { m.q = q; m.found = await looks.act("recommend", { text: q }); hits = null; drawFound(found, v); draw(); found.scrollIntoView({ block: "nearest" }); } catch (err) { ctx.toast(err.message, true); }
-  };
-  body.addEventListener("change", (e) => { const f = e.target.dataset.f; if (f) { m[f] = e.target.value; draw(); } });
-  body.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if (b.dataset.open) { m.scroll = scroller(body)?.scrollTop || 0; m.dims = (b.dataset.dims || "").split(",").filter(Boolean); return env.go({ id: b.dataset.open }); }
-    if (b.dataset.cmp) { const on = m.compare.includes(b.dataset.cmp); if (!on && m.compare.length > 2) return ctx.toast("最多同时比较三个"); m.compare = on ? m.compare.filter((x) => x !== b.dataset.cmp) : [...m.compare, b.dataset.cmp]; patchMix({}); body.querySelectorAll(`[data-cmp="${b.dataset.cmp}"]`).forEach((x) => { x.setAttribute("aria-pressed", !on); x.textContent = on ? "加入比较" : "已加入比较"; }); }
-    if ("kind" in b.dataset || b.dataset.only) {
-      m.kind = b.dataset.kind || ""; m.only = b.dataset.only || "";
-      body.querySelectorAll(".lk-tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      if (m.only !== "plates") env.plate = "";
-      draw();
-    }
-    if (b.dataset.a === "reset") { Object.assign(m, { q: "", kind: "", mood: "", content: "", only: "", category: "", ready: "", found: null }); discover(v); }
-    if (b.dataset.recipe) { const r = data.recipes.find((x) => x.id === b.dataset.recipe); loadSelection(r.selection); ctx.toast(`已载入配方「${r.name}」`); }
-    if (b.dataset.a === "add") addDialog(v);
-    if (b.dataset.a === "pending") pendingDialog(v);
-    if (b.dataset.a === "cmp3") env.go({ compare: b.dataset.ids });
-  });
-  drawFound(found, v);
-  draw();
-  if (m.q && m.q.trim().length <= 14) lookup();
-  if (m.scroll) { const s = scroller(body); if (s) s.scrollTop = m.scroll; }
-}
-const scroller = (el) => { for (let n = el; n; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowY)) return n; return null; };
-
-/** 封面快滚到时才取，画面看得见才播放；离开就停并放掉视频，几百条也不会一起解码。返回停止函数。 */
-function playSeen(host) {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, films = [...host.querySelectorAll("video")];
-  const drop = (x) => { x.pause(); if (x.getAttribute("src")) { x.removeAttribute("src"); x.load(); } };
-  const near = new IntersectionObserver((es) => es.forEach(({ target: x, isIntersecting }) => {
-    if (!isIntersecting) drop(x); else if (x.dataset.poster && !x.poster) x.poster = x.dataset.poster;
-  }), { rootMargin: "400px" });
-  const seen = new IntersectionObserver((es) => es.forEach(({ target: x, isIntersecting }) => {
-    if (isIntersecting && !still) { if (!x.getAttribute("src")) x.src = x.dataset.src; x.play().catch(() => {}); } else x.pause();
-  }), { threshold: 0.25 });
-  films.forEach((x) => { near.observe(x); seen.observe(x); });
-  return () => { near.disconnect(); seen.disconnect(); films.forEach(drop); };
-}
-
-function drawWall(wall, items, v) {
-  const { samples } = v.data;
-  v.wallStop?.();
-  const styles = items.filter((i) => i.kind === "style"), effects = items.filter((i) => i.kind !== "style");
-  const tile = (i) => {
-    const s = samples[i.id], on = memory.compare.includes(i.id);
-    return `<figure class="lk-tile"><button type="button" class="lk-play-area" data-open="${i.id}" aria-label="打开 ${esc(i.name)}">
-      ${s.loop ? `<video muted loop playsinline preload="none" poster="${s.poster}" data-src="${s.loop}"></video>` : `<span class="lk-noloop">点开播放</span>`}</button>
-      <figcaption><b>${esc(i.name)}</b><span class="mono">${i.id}</span><button type="button" data-cmp="${i.id}" aria-pressed="${on}">${on ? "已加入比较" : "加入比较"}</button><small>${esc(i.line)}</small></figcaption></figure>`;
-  };
-  wall.innerHTML = (styles.length > 2 ? `<div class="lk-lead">${styles.slice(0, 3).map(tile).join("")}</div><div class="lk-films">${styles.slice(3).map(tile).join("")}</div>` : styles.length ? `<div class="lk-films">${styles.map(tile).join("")}</div>` : "") + (effects.length ? `<h2>单独的动作</h2><div class="lk-moves">${effects.map(tile).join("")}</div>` : "");
-  v.wallStop = playSeen(wall);
-  v.cleanups.push(v.wallStop);
-}
-
-function drawFound(host, v) {
-  const r = memory.found;
-  if (!r) return host.replaceChildren();
-  const films = r.items.map((i) => v.data.samples[i.id] || v.data.sketches[i.id]), canCompare = r.items.filter((i) => i.hasSample).map((i) => i.id);
-  host.innerHTML = `<div class="lk-heard">${(r.heard || []).map((h) => `<span>${esc(h)}</span>`).join("")}${r.excluded ? `<small>按“不要”排除了 ${r.excluded} 种</small>` : ""}</div>
-    ${r.message ? `<p class="lk-list-note">${esc(r.message)}</p>` : ""}
-    <div class="lk-three">${r.items.map((i, n) => `<article>
-      ${films[n]?.loop ? `<button type="button" class="lk-play-area" data-open="${i.id}" data-dims="${(i.dims || []).join(",")}" aria-label="打开 ${esc(i.name)}"><video muted loop playsinline${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} src="${films[n].loop}" poster="${films[n].poster}"></video></button>` : `<div class="lk-blank"><p>${esc(i.visual)}</p><small>还没有动态样片</small></div>`}
-      <h2><button type="button" data-open="${i.id}" data-dims="${(i.dims || []).join(",")}">${esc(i.name)}</button> <span class="mono">${i.id}</span>${!i.hasSample && films[n] ? ` <small class="lk-tag">示意</small>` : ""}</h2>
-      <p>${esc(i.why.join("；"))}。</p>
-      <dl><dt>不同在</dt><dd>${esc(i.difference)}</dd>${i.conditions.length ? `<dt>前提</dt><dd>${esc(i.conditions.join("；"))}</dd>` : ""}${i.risks.length ? `<dt>要留意</dt><dd>${esc(i.risks.join("；"))}</dd>` : ""}<dt>制作成本</dt><dd>${esc(i.cost)}，${esc(i.costNote)}</dd></dl></article>`).join("")}</div>
-    ${r.also?.length ? `<div class="lk-also"><h2>也可以单独用这些动作和技术</h2><ul>${r.also.map((i) => `<li><button type="button" data-open="${i.id}"><b>${esc(i.name)}</b> <span class="lk-tag">${KIND[i.kind]}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>` : ""}
-    <p class="lk-fine">推荐由本机规则按标签匹配，标签来自 AI 推断，未逐条经人确认。${canCompare.length > 1 ? `<button type="button" class="btn btn-sm" data-a="cmp3" data-ids="${canCompare.join(",")}">用同一段文案比较</button>` : ""}</p>`;
-}
-
 // ---------------------------------------------------------------- 比较
 
 function compareView(v, ids) {
   const { body, data, env, ctx, names } = v;
   if (!ids.length) return env.go({});
+  // 都有样片、又是同一类，才能用同一段文案比；其余并排看示例
+  if (!ids.every((i) => data.samples[i] && i[0] === ids[0][0])) {
+    body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>并排看</h1></header><div class="lk-cmpbox"></div></div>`;
+    v.cleanups.push(mediaCompare(body.querySelector(".lk-cmpbox"), ids.map((i) => ({ item: names[i], cover: coverOf(data, names[i]) }))));
+    body.onclick = (e) => {
+      const b = e.target.closest("button"), s = b?.dataset || {};
+      if (s.a === "back") env.go({});
+      if (s.open) env.go({ id: s.open });
+      if (s.drop) { memory.compare = ids.filter((x) => x !== s.drop); env.go(memory.compare.length ? { compare: memory.compare.join(",") } : {}); }
+    };
+    return;
+  }
   const kind = ids[0][0], pool = Object.keys(data.samples).filter((i) => i[0] === kind);
   const state = { test: "long", aspect: "16:9", duration: 8 };
   const common = () => ["16:9", "9:16", "1:1"].filter((x) => ids.every((i) => data.samples[i].aspects.includes(x)));
@@ -278,13 +129,13 @@ function tray(el, v) {
     const b = e.target.closest("button"), m = getMix();
     if (!b) return;
     const d = b.dataset.drop;
-    if (d === "cmp") { memory.compare = []; draw(); v.host.querySelectorAll("[data-cmp]").forEach((x) => { x.setAttribute("aria-pressed", false); x.textContent = "加入比较"; }); }
+    if (d === "cmp") { memory.compare = []; draw(); v.host.querySelectorAll("[data-cmp]").forEach((x) => { x.setAttribute("aria-pressed", false); }); }
     else if (d?.startsWith("borrow:")) toggleBorrow(d.slice(7), m.borrow[d.slice(7)]);
     else if (d) patchMix(d === "effect" ? { effect: "", params: {} } : { [d]: "" });
     if (b.dataset.lock) toggleLock(b.dataset.lock);
     if (b.dataset.a === "locks") { open = !open; draw(); el.querySelector("[data-a=locks]")?.focus(); }
     if (b.dataset.a === "clear") clearMix();
-    if (b.dataset.a === "compare") env.go({ compare: memory.compare.filter((x) => x[0] === memory.compare[0][0]).join(",") });
+    if (b.dataset.a === "compare") env.go({ compare: memory.compare.join(",") });
     if (b.dataset.a === "apply") env.onChoose ? env.onChoose([m.style, ...new Set(Object.values(m.borrow)), m.effect].filter(Boolean).map((i) => names[i]?.name || i).join(" + ")) : openApply(v);
   };
   draw();
@@ -296,7 +147,7 @@ function tray(el, v) {
 function addDialog(v) {
   const { ctx, env } = v;
   ctx.openModal("收录灵感", `<form class="form-stack lk-form" id="lk-add"><label>写一句就行<textarea name="text" class="textarea" rows="3" maxlength="4000" placeholder="例如：雨夜车窗上的字，被雨刷一下一下擦亮"></textarea></label>
-    <div class="lk-two"><label>这是<select name="kind" class="select"><option value="style">一种风格</option><option value="effect">一个动作</option></select></label><label>参考链接（可不填）<input name="link" class="input" type="url" placeholder="https://"></label></div>
+    <div class="lk-two"><label>这是<select name="kind" class="select"><option value="style">一种风格</option><option value="effect">一个动作</option><option value="craft">一种手法（构图、灯光、运镜、剪辑、声音等）</option></select></label><label>归到哪里（可以以后再定）<select name="lib" class="select"><option value="">先放待整理</option>${v.data.taxonomy.libs.filter((x) => x.media.length).map((x) => `<option value="${x.code}">${esc(x.name)}</option>`).join("")}</select></label></div><div class="lk-two"><label>参考链接（可不填）<input name="link" class="input" type="url" placeholder="https://"></label></div>
     <details><summary>附上代码</summary><label>HTML 或脚本<textarea name="code" class="textarea mono" rows="5" maxlength="200000"></textarea></label><p class="lk-fine">默认不运行，打开后点“运行代码”才会在隔离环境里执行。</p></details>
     <details><summary>一次收录多条</summary><label>每行一条，或粘贴 JSON 列表<textarea name="bulk" class="textarea" rows="5"></textarea></label></details>
     <p class="lk-msg" role="alert"></p><div class="form-foot"><button class="btn btn-primary">收录</button></div></form>`);
@@ -313,7 +164,7 @@ function addDialog(v) {
         ctx.closeModal(); return env.go({});
       }
       if (!g.text.trim()) { msg.textContent = "先写一句描述"; return; }
-      const a = await looks.act("add", { text: g.text.trim(), kind: g.kind, ...(g.code.trim() ? { code: g.code } : {}), ...(g.link ? { links: [g.link] } : {}) });
+      const a = await looks.act("add", { text: g.text.trim(), kind: g.kind, ...(g.code.trim() ? { code: g.code } : {}), ...(g.link ? { links: [g.link] } : {}), ...(g.lib ? { lib: g.lib } : {}) });
       ctx.closeModal(); ctx.toast(`已收录为 ${a.id}`); env.go({ id: a.id });
     } catch (err) { msg.textContent = err instanceof SyntaxError ? "JSON 格式不对，请检查括号和引号" : err.message; }
   };
@@ -321,18 +172,22 @@ function addDialog(v) {
 
 const LINES = { core: "不能丢的特征", adaptable: "可以调整", free: "留给 Agent 发挥", avoid: "避免", limits: "做不到的", checks: "可以客观核对的", judge: "要人看片判断的" };
 function editDialog(v, a) {
-  const { ctx, env, data } = v, spec = a.spec || {}, main = a.kind === "style" ? "visual" : a.kind === "effect" ? "action" : "role";
+  const { ctx, env, data } = v, spec = a.spec || {}, main = { style: "visual", effect: "action", tech: "role", craft: "summary" }[a.kind], tax = data.taxonomy, place = a.place || {};
   ctx.openModal(`修改 ${a.id}`, `<form class="form-stack lk-form" id="lk-edit"><label>名称<input name="name" class="input" required value="${esc(a.name)}"></label><label>一句话说明<textarea name="main" class="textarea" rows="2" required>${esc(a[main])}</textarea></label>
-    ${a.kind === "style" ? `<label>适合<input name="use" class="input" value="${esc(a.use)}"></label>` : ""}<label>标签（用顿号分开）<input name="tags" class="input" value="${esc((a.tags || []).join("、"))}"></label>
+    ${a.kind === "tech" ? "" : `<div class="lk-two"><label>主库<select name="lib" class="select"><option value="">待整理</option>${tax.libs.filter((x) => x.media.length).map((x) => `<option value="${x.code}"${x.code === place.lib ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label><label>二级分类<select name="sub" class="select"></select></label></div>`}${a.kind === "craft" ? `<label>通用提示词（要替换的内容写成【主题】这样）<textarea name="prompt" class="textarea" rows="5">${esc(a.prompt || "")}</textarea></label>` : ""}${a.kind === "style" ? `<label>适合<input name="use" class="input" value="${esc(a.use)}"></label>` : ""}<label>标签（用顿号分开）<input name="tags" class="input" value="${esc((a.tags || []).join("、"))}"></label>
     ${a.kind === "tech" ? "" : `<details><summary>规格（每行一条）</summary>${Object.entries(LINES).map(([k, n]) => `<label>${n}<textarea class="textarea" rows="3" name="s.${k}">${esc((spec[k] || []).join("\n"))}</textarea></label>`).join("")}${Object.entries(data.dims).map(([k, n]) => `<label>${n}<textarea class="textarea" rows="2" name="d.${k}">${esc(spec.dims?.[k] || "")}</textarea></label>`).join("")}</details>`}
     <p class="lk-msg" role="alert"></p><p class="lk-fine">保存后成为新的一版，旧版随时可以恢复；已经用在作品里的仍保持原来那一版。</p><div class="form-foot"><button class="btn btn-primary">保存为新版本</button></div></form>`);
   const f = document.getElementById("lk-edit");
+  const subs = (cur) => { const x = tax.libs.find((y) => y.code === f.elements.lib?.value); if (f.elements.sub) f.elements.sub.innerHTML = `<option value="">未分</option>${(x?.subs || []).map((y) => `<option${y === cur ? " selected" : ""}>${esc(y)}</option>`).join("")}`; };
+  subs(place.sub); if (f.elements.lib) f.elements.lib.onchange = () => subs("");
   f.onsubmit = async (e) => {
     e.preventDefault();
     const g = Object.fromEntries(new FormData(f)), patch = {};
     const put = (k, x, old) => { if (JSON.stringify(x) !== JSON.stringify(old)) patch[k] = x; };
     put("name", g.name.trim(), a.name); put(main, g.main.trim(), a[main]);
     if ("use" in g) put("use", g.use.trim(), a.use || "");
+    if ("prompt" in g) put("prompt", g.prompt.trim(), a.prompt || "");
+    if ("lib" in g && (g.lib !== (place.lib || "") || g.sub !== (place.sub || ""))) { patch.lib = g.lib; patch.sub = g.sub; if (g.lib) patch.also = (place.also || []).filter((x) => x !== g.lib); }
     put("tags", g.tags.split(/[、,，]/).map((x) => x.trim()).filter(Boolean), a.tags || []);
     if (a.kind !== "tech") {
       const next = { ...spec };
