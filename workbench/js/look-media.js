@@ -60,7 +60,9 @@ export function mediaStage(files, name) {
         main.innerHTML = `<div class="lk-pair" style="--ar:${f.width / f.height}"><img src="${g.url}" alt="${alt(g)}"><img class="lk-pair-top" src="${f.url}" alt="${alt(f)}"><i aria-hidden="true"></i><span>${esc(f.subject || "处理前")}</span><span>${esc(g.subject || "处理后")}</span><input type="range" min="0" max="100" value="50" aria-label="左右拖动，对照前后"></div>`;
         const p = main.firstChild; p.querySelector("input").oninput = (e) => p.style.setProperty("--x", `${e.target.value}%`);
       } else if (t.kind === "ab") {
-        main.innerHTML = `<div class="lk-ab">${[f, g].map((x, i) => `<figure><video src="${x.url}" poster="${x.poster}" muted playsinline controls aria-label="${alt(x)}"></video><figcaption>${i ? "后一个镜头" : "前一个镜头"}${x.subject ? `：${esc(x.subject)}` : ""}</figcaption></figure>`).join("")}</div>`;
+        main.innerHTML = `<div class="lk-ab">${[f, g].map((x, i) => `<figure><video src="${x.url}" poster="${x.poster}" muted playsinline controls aria-label="${alt(x)}"></video><figcaption>${i ? "后一个镜头" : "前一个镜头"}${x.subject ? `：${esc(x.subject)}` : ""}</figcaption></figure>`).join("")}</div><button type="button" class="btn btn-sm lk-joined">连着播，看切点</button>`;
+        const [x, y] = main.querySelectorAll("video");
+        main.querySelector(".lk-joined").onclick = () => { y.pause(); y.currentTime = 0; x.currentTime = 0; x.onended = () => { x.onended = null; y.play().catch(() => {}); }; x.play().catch(() => {}); };
       } else if (t.kind === "image") {
         main.innerHTML = `<button type="button" class="lk-zoom" aria-label="放大查看"><img src="${f.url}" alt="${alt(f)}" width="${f.width}" height="${f.height}"></button>`;
         main.firstChild.onclick = () => zoom(f, alt(f));

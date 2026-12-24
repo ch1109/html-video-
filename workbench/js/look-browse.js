@@ -61,6 +61,11 @@ export function discover(v, dialogs) {
   const pass = (i) => FILTERS.every(([k]) => !m[k].length || m[k].some((x) => match[k](i, x)));
   /** 当前去向里的条目。分两组：归在这里的，和只是有关联的。 */
   function scope() {
+    const [main, side] = place();
+    // 搜索时别处的结果也列出来，不让当前所在的库挡住更合适的
+    return hits && m.d !== "discover" ? [main, hits.filter((i) => !main.includes(i) && pass(i))] : [main, side];
+  }
+  function place() {
     const all = hits || data.items, own = (f) => all.filter((i) => f(i) && pass(i));
     if (m.d === "tech") return [all.filter((i) => i.kind === "tech"), []];
     if (m.d === "mine") {
@@ -116,7 +121,7 @@ export function discover(v, dialogs) {
     count.textContent = [`${main.length} 条`, full && `${full} 条有完整样片`, ai && `${ai} 条有 AI 示例`, m.d === "discover" && !hits && `另有 ${techs} 项技术`].filter(Boolean).join("，");
     m.order = [...main, ...side].map((i) => i.id);
     const [text, act] = main.length || side.length ? ["", ""] : none();
-    out.innerHTML = (main.length ? grid(main) : side.length && m.d !== "discover" ? `<p class="lk-none">还没有专门收录，先看看有关联的。</p>` : "") + (side.length ? `<h2 class="lk-sideh">${m.d === "discover" ? "相关技术" : "归在别处，但也用得上"}</h2>${grid(side)}` : "") + (text ? `<div class="lk-none"><p>${text}</p>${act}</div>` : "");
+    out.innerHTML = (main.length ? grid(main) : side.length && m.d !== "discover" ? `<p class="lk-none">${hits ? "这里没有找到。" : "还没有专门收录，先看看有关联的。"}</p>` : "") + (side.length ? `<h2 class="lk-sideh">${m.d === "discover" ? "相关技术" : hits ? "其他地方也有" : "归在别处，但也用得上"}</h2>${grid(side)}` : "") + (text ? `<div class="lk-none"><p>${text}</p>${act}</div>` : "");
     stop = hoverPlay(out);
   }
   /** 旧集锦：另一套画法的 30 张试样，整块搬来，按需才加载。 */
@@ -142,8 +147,6 @@ export function discover(v, dialogs) {
       const r = await looks.list({ q });
       if (n !== seq || !body.isConnected) return;
       hits = r.items;
-      // 在某个库里搜不到、别处有时，直接到全部里看
-      if (m.d !== "discover" && hits.length && !scope().flat().length) Object.assign(m, { d: "discover", l: "", s: "" });
       redraw();
     } catch (e) { ctx.toast(e.message, true); }
   }

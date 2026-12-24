@@ -165,7 +165,7 @@ const suites = {
   async browse() {
     const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length > 200);
     ok("九个去向", (await p.$$(".lk-domains button")).length === 9);
-    for (const d of ["style", "visual", "motion", "camera", "edit", "sound", "case", "mine"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.evaluate(() => document.querySelector(".lk-results").innerText.trim().length > 5)); }
+    for (const d of ["style", "visual", "motion", "camera", "edit", "sound", "case", "mine"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.evaluate(() => document.querySelector(".lk-results").textContent.trim().length > 5)); }
     await p.tap('.lk-domains [data-d="visual"]'); await p.tap('[data-l="V02"]'); await p.tap(".lk-subs button");
     ok("条件写进网址", /d=visual&l=V02&s=/.test(await p.evaluate(() => location.hash)), await p.evaluate(() => location.hash));
     const n = await p.$$eval(".lk-card", (x) => x.length), last = await p.$eval(".lk-card:last-child [data-open]", (x) => { x.scrollIntoView(); return x.dataset.open; });
