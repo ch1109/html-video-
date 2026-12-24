@@ -1,0 +1,104 @@
+{
+  "id": "T068",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "网页自带的排版和动画能力，很多画面不用额外工具",
+      "plain": "一组卡片能从三列变成大小不同的杂志版式。文字间距、边框颜色和重叠反色也都能直接写出来。",
+      "aliases": [
+        "三列变杂志版式",
+        "标题字距收紧",
+        "渐变绕边框转",
+        "圆经过文字反色",
+        "卡片自己换布局"
+      ],
+      "tech": {
+        "principle": "CSS 定义布局、颜色和变化前后状态。网格可在相同行列结构间平滑变化，注册过的自定义属性也能参与动画。",
+        "when": [
+          "图文卡片、标题和网页布局",
+          "希望文字清楚且容易修改"
+        ],
+        "whenNot": [
+          "大量粒子",
+          "需要复杂碰撞"
+        ],
+        "params": [
+          {
+            "name": "grid-template-columns / rows",
+            "effect": "控制各列或各行比例",
+            "value": "例如 1fr 1fr 1fr"
+          },
+          {
+            "name": "letter-spacing",
+            "effect": "标题由散到紧",
+            "value": "约 2.2em 到 0.06em"
+          },
+          {
+            "name": "@property 的 syntax",
+            "effect": "让渐变角度能连续变化",
+            "value": "例如 <angle>"
+          },
+          {
+            "name": "mix-blend-mode",
+            "effect": "重叠处反色",
+            "value": "difference"
+          },
+          {
+            "name": "@container",
+            "effect": "按卡片宽度换布局",
+            "value": "例如 min-width: 400px"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "直接动画 display 或 auto 高度",
+            "fix": "改用明确尺寸、网格或变换"
+          },
+          {
+            "wrong": "中文字距从很大开始却没有空间",
+            "fix": "先量最大宽度，防止换行"
+          },
+          {
+            "wrong": "重叠反色影响整个页面",
+            "fix": "用 isolation: isolate 限定范围"
+          }
+        ],
+        "timing": "暂停动画后写 currentTime，或按时间更新 CSS 变量",
+        "export": "等字体和图片加载后逐帧截图"
+      },
+      "fit": {
+        "types": "图文视频、标题、界面演示",
+        "assets": "文字、图片、纯色图形"
+      },
+      "unfit": [
+        "真实三维物体",
+        "几万颗粒子"
+      ],
+      "cases": [
+        {
+          "title": "三张图变成一页",
+          "scene": "开始是三列等宽",
+          "motion": "主图长大，其余两张靠边排好",
+          "use": "杂志预告"
+        },
+        {
+          "title": "一圈颜色",
+          "scene": "深色卡片边上有细彩线",
+          "motion": "颜色绕边走一圈，中间文字不动",
+          "use": "活动通知"
+        }
+      ]
+    }
+  }
+}

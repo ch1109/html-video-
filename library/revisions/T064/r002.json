@@ -1,0 +1,99 @@
+{
+  "id": "T064",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "不用三维引擎，也能让网页平面翻转、折叠和围成盒子",
+      "plain": "每个面仍是一张网页平面，只是在空间里转了角度。会员卡翻过去，地图展开，都能靠它完成。",
+      "aliases": [
+        "卡片翻面",
+        "网页立方体",
+        "地图折开",
+        "封面走廊",
+        "包装盒展开"
+      ],
+      "tech": {
+        "principle": "perspective 决定观看距离，transform 移动和旋转平面。preserve-3d 让子平面留在同一空间里。",
+        "when": [
+          "少量卡片、折页、盒子",
+          "面上的文字要保持可读和可选"
+        ],
+        "whenNot": [
+          "弯曲表面、真实灯光",
+          "很多物体互相遮挡"
+        ],
+        "params": [
+          {
+            "name": "perspective",
+            "effect": "越小近大远小越明显",
+            "value": "620 到 1300 像素"
+          },
+          {
+            "name": "rotateX / rotateY",
+            "effect": "向后倒或左右翻",
+            "value": "角度"
+          },
+          {
+            "name": "translateZ",
+            "effect": "立方体通常取边长一半",
+            "value": "面离中心的距离"
+          },
+          {
+            "name": "backface-visibility",
+            "effect": "不让背面的镜像字露出来",
+            "value": "hidden"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "父层没有保留三维",
+            "fix": "给中间层设 transform-style: preserve-3d"
+          },
+          {
+            "wrong": "加 overflow 或滤镜后突然变平",
+            "fix": "把裁切、滤镜移到外层"
+          },
+          {
+            "wrong": "翻到侧面文字看不清",
+            "fix": "停在正面后再给阅读时间"
+          }
+        ],
+        "timing": "按时间写变换，或暂停 CSS 动画后定位",
+        "export": "逐帧截图，检查边缘闪线"
+      },
+      "fit": {
+        "types": "会员卡、包装、折页、专辑",
+        "assets": "图片、网页面板、短文字"
+      },
+      "unfit": [
+        "真实玻璃和布料",
+        "几百个复杂模型"
+      ],
+      "cases": [
+        {
+          "title": "翻过来看",
+          "scene": "会员卡正面是名字",
+          "motion": "绕竖轴翻到权益，字始终没有镜像",
+          "use": "会员介绍"
+        },
+        {
+          "title": "一张纸变成地图",
+          "scene": "窄窄一叠纸逐段打开",
+          "motion": "四面明暗略不同，铺平后显示路线",
+          "use": "旅行手册"
+        }
+      ]
+    }
+  }
+}

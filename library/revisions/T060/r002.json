@@ -1,0 +1,99 @@
+{
+  "id": "T060",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "用浏览器自带功能控制动画的速度、暂停、倒放和叠加",
+      "plain": "同一个风车可以慢转、正常转、快转，切换速度时不会跳。纸片飞到一半也能停住，再倒着飞。",
+      "aliases": [
+        "改变播放速度",
+        "暂停后倒放",
+        "两个动作叠加",
+        "一起冻结",
+        "中途换目标"
+      ],
+      "tech": {
+        "principle": "element.animate() 返回一个动画对象。写它的当前时间、速度和播放方向，就能精确控制，不必改 CSS 类。",
+        "when": [
+          "少量网页动作需要精确控制",
+          "不想加载动画库"
+        ],
+        "whenNot": [
+          "很长的多轨编排",
+          "三维和画布图形"
+        ],
+        "params": [
+          {
+            "name": "currentTime",
+            "effect": "直接跳到某个时刻",
+            "value": "毫秒"
+          },
+          {
+            "name": "playbackRate",
+            "effect": "慢放、正常、快放、倒放",
+            "value": "0.5、1、3、-1"
+          },
+          {
+            "name": "composite",
+            "effect": "把两条位移叠在一起",
+            "value": "add"
+          },
+          {
+            "name": "fill",
+            "effect": "开始前和结束后保持对应状态",
+            "value": "both"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "中断时元素跳回起点",
+            "fix": "先读取当前样式，或用 commitStyles 后再取消"
+          },
+          {
+            "wrong": "两条动画都写 transform，后者盖掉前者",
+            "fix": "使用 composite: add，或拆成独立变换属性"
+          },
+          {
+            "wrong": "一直保留已结束动画",
+            "fix": "写入最终样式后 cancel"
+          }
+        ],
+        "timing": "全部 pause，再按外部秒数写 currentTime",
+        "export": "同一时刻可重复，适合逐帧截图"
+      },
+      "fit": {
+        "types": "按钮、图标、网页小场景",
+        "assets": "DOM 和 SVG 元素"
+      },
+      "unfit": [
+        "大型粒子",
+        "复杂剪辑工程"
+      ],
+      "cases": [
+        {
+          "title": "让风停一下",
+          "scene": "纸飞机飞到中途停住",
+          "motion": "回到中点，再慢慢倒飞",
+          "use": "动画课"
+        },
+        {
+          "title": "两种动作合起来",
+          "scene": "小球一边向右，一边上下跳",
+          "motion": "停掉跳动后仍继续向右",
+          "use": "编程教学"
+        }
+      ]
+    }
+  }
+}
