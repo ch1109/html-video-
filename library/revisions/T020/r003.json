@@ -1,0 +1,58 @@
+{
+  "id": "T020",
+  "kind": "tech",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T19:00:58",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "tech": {
+        "principle": "图形存成由锚点和控制柄组成的路径。布尔运算、简化和交点都是真实几何计算，不是靠遮挡做出来的。",
+        "when": [
+          "标志制作讲解、矢量工具、几何课",
+          "需要真正的合并轮廓"
+        ],
+        "whenNot": [
+          "普通网页动效",
+          "照片像素处理"
+        ],
+        "params": [
+          {
+            "name": "unite / subtract / intersect / exclude",
+            "effect": "合并、相减、相交、排除",
+            "value": "两条闭合路径"
+          },
+          {
+            "name": "simplify 的容差",
+            "effect": "越大锚点越少，形状偏差也越大",
+            "value": "默认 2.5，示例的粗手绘线用 260"
+          },
+          {
+            "name": "handleIn / handleOut",
+            "effect": "控制曲线进出锚点的方向和弯度",
+            "value": "向量"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "路径没有闭合就做布尔运算",
+            "fix": "先设 closed = true"
+          },
+          {
+            "wrong": "每帧都新建结果而不删除",
+            "fix": "移除上一帧路径，避免越积越多"
+          },
+          {
+            "wrong": "简化过头",
+            "fix": "与原线重叠对比，再降低容差"
+          }
+        ],
+        "timing": "按时间更新路径后重新计算结果",
+        "export": "可导出 SVG，也可逐帧截取画布"
+      }
+    }
+  }
+}

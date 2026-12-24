@@ -1,0 +1,251 @@
+{
+  "id": "E007",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "滚动胶片停在动作最好看的一格，把它抽到中间放大，左右留下前一格和后一格",
+      "plain": "胶片快速滑过，慢慢停下。其中一格亮起白边，离开胶片，变成中间的大图。左右两格还能看到动作前后，停够后大图准确回到原来的空位。",
+      "pro": "时间序列抽帧。序列减速停止后，选定帧由原坐标放大到焦点区，邻帧降级为上下文；返回时使用原路径和原尺寸。",
+      "principle": "大图告诉你最关键的一刻，小图说明它从哪来、往哪去。原位留空让观众知道它没有被换掉。",
+      "traits": {
+        "dir": "left",
+        "space": "layered",
+        "focus": "center",
+        "tone": "dark",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "从胶片里抽一张",
+        "定格放大",
+        "动作最高点",
+        "逐帧回看",
+        "连拍中选一格"
+      ],
+      "terms": [
+        {
+          "zh": "抽帧",
+          "en": "frame pull",
+          "note": "从连续画面拿出一张"
+        },
+        {
+          "zh": "动作顶点",
+          "en": "action peak",
+          "note": "最能说明动作的一刻"
+        },
+        {
+          "zh": "邻帧",
+          "en": "neighbouring frame",
+          "note": "前后一张"
+        }
+      ],
+      "core": [
+        "先看见连续顺序",
+        "选中格从原位出来",
+        "前后邻格保留",
+        "至少停 0.45 秒看清"
+      ],
+      "mistakes": [
+        "弹出一张与序列无关的图",
+        "前后顺序颠倒",
+        "放大后不能认出动作",
+        "原位没有空缺"
+      ],
+      "build": [
+        "暗底 {c:#1a1917}，三条近黑胶片 {c:#0c0b0a}",
+        "中间胶片 y 36% 到 65%，每格宽约 17.5%、高约 21%；照片底 {c:#c9c4b8}",
+        "选中格原位约 (21%, 51%)，加白边后放大到 x 27.5% 到 72.5%、y 23% 到 78%",
+        "前后格位于 x 4% 到 28% 和 72% 到 96%，y 37% 到 65%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.35,
+          "action": "胶片滑停",
+          "how": "1.4 秒先快后慢"
+        },
+        {
+          "from": 0.3375,
+          "to": 0.4,
+          "action": "白框选中一格",
+          "trigger": "动作最高点到达"
+        },
+        {
+          "from": 0.4,
+          "to": 0.525,
+          "action": "选中格放大归中，周围变暗",
+          "how": "0.5 秒缓入缓出"
+        },
+        {
+          "from": 0.525,
+          "to": 0.85,
+          "action": "三格一起停住"
+        },
+        {
+          "from": 0.85,
+          "to": 0.9625,
+          "action": "大图回原位"
+        }
+      ],
+      "dims": {
+        "layout": "关键帧占中央约 45% 宽，邻帧分列左右",
+        "motion": "序列横移，选中帧单独离轨；原位保留空格",
+        "rhythm": "先快后停，大图静止 0.45 到 1.5 秒",
+        "sound": "滑带声减慢，选中时一声快门或轻咔"
+      },
+      "fit": {
+        "types": "体育解析、舞蹈、摄影、实验记录",
+        "stage": "分析一个动作或选择素材",
+        "seconds": "2.5 到 5 秒",
+        "assets": "连续动作的至少五帧，按时间排列"
+      },
+      "unfit": [
+        "没有前后关系的照片集",
+        "主要靠声音表达的内容"
+      ],
+      "cases": [
+        {
+          "title": "跳高起步",
+          "scene": "放大脚离地的一格，左右是助跑和腾空",
+          "motion": "地面线贯穿三张",
+          "use": "训练讲解"
+        },
+        {
+          "title": "孩子吹灭蜡烛",
+          "scene": "抽出刚好没灭的一瞬间",
+          "motion": "前后声音停住",
+          "use": "家庭相册"
+        },
+        {
+          "title": "陶碗成形",
+          "scene": "选中边缘第一次变圆的画面",
+          "motion": "邻格留下手的动作",
+          "use": "工艺片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "竖向卷片",
+          "keep": "原位抽帧",
+          "change": "胶片从下往上走，适合手机屏",
+          "fit": "竖屏纪录"
+        },
+        {
+          "name": "三帧同放",
+          "keep": "前中后关系",
+          "change": "三张都放大，中间稍大",
+          "fit": "动作教学"
+        },
+        {
+          "name": "声音停点",
+          "keep": "选中有理由",
+          "change": "由鼓点决定停在哪格",
+          "fit": "音乐短片"
+        }
+      ],
+      "checks": [
+        "三张帧顺序真实",
+        "选中格与原位内容相同",
+        "停留足够看清"
+      ],
+      "limits": [
+        "源画面分辨率要够放大；没有连续素材时不要假造时间关系"
+      ],
+      "free": [
+        "胶片外形可以换成相册或屏幕缩略图"
+      ],
+      "shows": "完整演示滑停、抽帧和返回；三条胶片与小人是示意内容",
+      "en": {
+        "name": "Pulled Key Frame",
+        "oneLine": "A moving strip stops on the strongest moment, then pulls that frame forward while the frames before and after remain visible",
+        "plain": "The strip slows to a stop, one frame gains a white edge and enlarges in the centre. Its neighbours stay at the sides to explain the action, then the large frame returns to its empty slot.",
+        "core": [
+          "Show continuous order first",
+          "Pull the frame from its original slot",
+          "Keep the previous and next frames",
+          "Hold for at least 0.45 s"
+        ],
+        "mistakes": [
+          "Showing an unrelated picture",
+          "Reversing the sequence",
+          "Enlarging a frame that does not show the action",
+          "Leaving no gap in the strip"
+        ],
+        "build": [
+          "Dark ground {c:#1a1917} with three near-black strips {c:#0c0b0a}",
+          "Middle strip y 36% to 65%; frames about 17.5% by 21%, photo colour {c:#c9c4b8}",
+          "Selected slot near (21%, 51%), enlarging to x 27.5% to 72.5%, y 23% to 78%",
+          "Neighbours occupy x 4% to 28% and 72% to 96%, y 37% to 65%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.35,
+            "action": "Strip slides and stops",
+            "how": "1.4 s ease-out"
+          },
+          {
+            "from": 0.3375,
+            "to": 0.4,
+            "action": "White edge marks one frame",
+            "trigger": "action reaches its peak"
+          },
+          {
+            "from": 0.4,
+            "to": 0.525,
+            "action": "Selected frame enlarges",
+            "how": "0.5 s ease-in-out"
+          },
+          {
+            "from": 0.525,
+            "to": 0.85,
+            "action": "Hold three-frame context"
+          },
+          {
+            "from": 0.85,
+            "to": 0.9625,
+            "action": "Return to the slot"
+          }
+        ],
+        "dims": {
+          "layout": "Key frame about 45% wide in the centre, neighbours at each side",
+          "motion": "Sequence moves sideways; only the selected frame leaves the track",
+          "rhythm": "Fast slide, clear stop, then 0.45 to 1.5 s of stillness"
+        },
+        "variants": [
+          {
+            "name": "Vertical strip",
+            "keep": "pull from the original slot",
+            "change": "the sequence moves upwards",
+            "fit": "portrait videos"
+          },
+          {
+            "name": "Three large frames",
+            "keep": "before, peak, after",
+            "change": "all three enlarge, the middle most",
+            "fit": "movement lessons"
+          }
+        ],
+        "checks": [
+          "Frame order is real",
+          "The pulled frame matches its slot",
+          "Hold time is sufficient"
+        ]
+      }
+    }
+  }
+}

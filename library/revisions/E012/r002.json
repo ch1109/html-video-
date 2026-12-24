@@ -1,0 +1,238 @@
+{
+  "id": "E012",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一张竖照片固定住中间的人，左右边缘拉开，才看到原来旁边还有人和房子",
+      "plain": "先看一条窄窄的竖画面，人在中间挥手。左右两边逐渐开放，屋子、树和亲人从同一张风景里露出来。中间的人没有变大，也没有跑到别处。",
+      "pro": "中心锚定的横向裁切展开。原始横版素材按目标主体对齐，裁切窗宽从 30% 增至 100%，内容不缩放、不拉伸。",
+      "principle": "人不动，窗口变大，观众会明白是看见了更多地方。被藏起来的边角自然带出新关系。",
+      "traits": {
+        "dir": "out",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "竖屏变全景",
+        "画面两边打开",
+        "中间人物不动",
+        "展示原来裁掉的地方",
+        "横幅展开"
+      ],
+      "terms": [
+        {
+          "zh": "裁切窗",
+          "en": "crop window",
+          "note": "允许看见的画面区域"
+        },
+        {
+          "zh": "中心锚定",
+          "en": "centre anchor",
+          "note": "中间内容不移动"
+        },
+        {
+          "zh": "同场全景",
+          "en": "matching wide shot",
+          "note": "同一时间的完整画面"
+        }
+      ],
+      "core": [
+        "中央人物屏幕位置不变",
+        "左右内容来自同一张横版素材",
+        "只扩张可见区域",
+        "展开后停留看新内容"
+      ],
+      "mistakes": [
+        "直接把竖图拉宽",
+        "主体从中央被推走",
+        "左右贴入别的照片",
+        "展开后文字还盖着人"
+      ],
+      "build": [
+        "纸色底 {c:#f1ede4}",
+        "竖向可见窗初始 x 35% 到 65%、y 5% 到 95%；最终扩到 x 0% 到 100%",
+        "主体在 (50%, 55% 到 93%)，衣服 {c:#e0604a}，两种状态坐标相同",
+        "横版右侧露出亲人约 (70%, 84%)，左右边原内容不得重新绘制"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.375,
+          "action": "先认识窄画面里的主体"
+        },
+        {
+          "from": 0.375,
+          "to": 0.6,
+          "action": "裁切窗向左右打开",
+          "how": "0.9 秒缓入缓出"
+        },
+        {
+          "from": 0.6,
+          "to": 0.85,
+          "action": "停看完整环境"
+        },
+        {
+          "from": 0.85,
+          "to": 0.9875,
+          "action": "收回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "主体放中间三分之一，左右提前留有真实可用素材",
+        "motion": "图像本身不缩放，只改可见边界",
+        "transition": "原来的文字随扩张淡走，全景中只留必要一句",
+        "rhythm": "窄画面先停约 1.5 秒，全景再停至少 1 秒",
+        "sound": "打开时环境声向两边变宽，主体声音保持居中"
+      },
+      "fit": {
+        "types": "旅行、历史照片、空间说明",
+        "stage": "从人物转到关系或环境",
+        "seconds": "3 到 6 秒",
+        "assets": "分辨率充足的横版素材，主体可放中间"
+      },
+      "unfit": [
+        "只有竖版原片",
+        "左右内容会暴露隐私信息"
+      ],
+      "cases": [
+        {
+          "title": "毕业合照",
+          "scene": "开头只见一个人，展开后同学在左右两边",
+          "motion": "每人名字最后出现",
+          "use": "纪念册"
+        },
+        {
+          "title": "工地的灯",
+          "scene": "竖窗里一盏灯亮着，全景里整栋楼都亮了",
+          "motion": "灯位不动",
+          "use": "城市片"
+        },
+        {
+          "title": "海边写生",
+          "scene": "画家看似独自一人，拉开后身后是一整队孩子",
+          "motion": "声音慢慢加入",
+          "use": "教育短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "上下展开",
+          "keep": "主体不动",
+          "change": "横向素材改成从上下露出街道和天空",
+          "fit": "竖屏故事"
+        },
+        {
+          "name": "两张合成",
+          "keep": "中央锚点",
+          "change": "仅在两张真实照片同机位时交替展开",
+          "fit": "历史对比"
+        },
+        {
+          "name": "声音开幅",
+          "keep": "视线先窄后宽",
+          "change": "先单声再立体声，不额外换图",
+          "fit": "音乐短片"
+        }
+      ],
+      "checks": [
+        "中间主体坐标不变",
+        "两边没有拉伸",
+        "新内容确实来自原素材"
+      ],
+      "limits": [
+        "没有左右原片时不要用生成内容冒充同场全景"
+      ],
+      "free": [
+        "展开后可以保留窄框，让它变成其中一格"
+      ],
+      "shows": "完整展示中心不动与两边露出；房屋、亲人与海边为示意内容",
+      "en": {
+        "name": "Portrait to Panorama",
+        "oneLine": "A narrow portrait view opens sideways around a fixed subject to reveal the rest of the original scene",
+        "plain": "The viewer first sees a person in a tall crop. The edges open left and right to show a house, trees and other people from the same wide shot. The central person never changes position or size.",
+        "core": [
+          "Keep the subject at the same screen position",
+          "Use one matching wide source",
+          "Expand the crop without stretching",
+          "Give the new information time to be seen"
+        ],
+        "mistakes": [
+          "Stretching a portrait image",
+          "Pushing the subject away",
+          "Adding unrelated side photos",
+          "Leaving captions over the subject"
+        ],
+        "build": [
+          "Paper-coloured ground {c:#f1ede4}",
+          "Initial crop x 35% to 65%, y 5% to 95%; final view x 0% to 100%",
+          "Subject at x 50%, y 55% to 93%, clothing {c:#e0604a}, same coordinates in both states",
+          "Other people appear near (70%, 84%); side content comes from the same wide image"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.375,
+            "action": "Learn the subject in portrait"
+          },
+          {
+            "from": 0.375,
+            "to": 0.6,
+            "action": "Open the side edges",
+            "how": "0.9 s ease-in-out"
+          },
+          {
+            "from": 0.6,
+            "to": 0.85,
+            "action": "Hold the full scene"
+          },
+          {
+            "from": 0.85,
+            "to": 0.9875,
+            "action": "Return for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Keep the subject in the middle third of a wide source",
+          "motion": "Expand only the visible crop; do not scale the image",
+          "rhythm": "Hold the portrait about 1.5 s, then hold the wide view at least 1 s"
+        },
+        "variants": [
+          {
+            "name": "Vertical opening",
+            "keep": "fixed subject",
+            "change": "reveal space above and below",
+            "fit": "tall screens"
+          },
+          {
+            "name": "Time comparison",
+            "keep": "matching anchor",
+            "change": "alternate two genuine photos taken from one position",
+            "fit": "history"
+          }
+        ],
+        "checks": [
+          "Subject coordinates match",
+          "Side content is genuine",
+          "No image is stretched"
+        ]
+      }
+    }
+  }
+}

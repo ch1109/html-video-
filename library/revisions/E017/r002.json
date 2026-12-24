@@ -1,0 +1,251 @@
+{
+  "id": "E017",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "不匹配的行淡走，留下的行把同一个关键字对成一列，亮色一直不丢",
+      "plain": "屏幕上有好几条词。输入一个字后，含有它的词亮起，其余慢慢下沉消失。留下的词各自移动，直到那个字上下排成一条直线，再一条条看。",
+      "pro": "以命中字符为锚的筛选重排。未命中项降低亮度并退场；命中项保持原有次序，按各自锚点偏移对齐到同一纵轴，依次延迟启动。",
+      "principle": "共同的字站到一条线上，规律不用解释就看得见。次序不乱，人还能认出原来的列表。",
+      "traits": {
+        "dir": "converge",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "搜索后剩下的词对齐",
+        "筛选动画",
+        "关键词高亮",
+        "列表过滤",
+        "同一个字排成一列"
+      ],
+      "terms": [
+        {
+          "zh": "命中",
+          "en": "match",
+          "note": "内容里有要找的词"
+        },
+        {
+          "zh": "锚点对齐",
+          "en": "anchor alignment",
+          "note": "用同一个字对齐位置"
+        },
+        {
+          "zh": "补位",
+          "en": "gap closing",
+          "note": "空出的地方由后面填上"
+        }
+      ],
+      "core": [
+        "命中的字全程保持高亮",
+        "留下的项次序不变",
+        "未命中的先退，再重排",
+        "对齐以共同的字为准"
+      ],
+      "mistakes": [
+        "剩下的行重新洗牌",
+        "高亮在移动中消失",
+        "未命中项直接闪没",
+        "只做左对齐，共同的字对不上"
+      ],
+      "build": [
+        "示例用浅灰绿底，搜索框约 (22.4%, 13.7%)、宽 32%",
+        "候选词三列三行散排，占 x 8% 到 92%、y 31% 到 87%，字高约 5%",
+        "命中字背后有小块黄色；重排后全部黄色块的中心落在 x 66%",
+        "行距约画面高 11.3%；查看时用圆形镜片放大，镜片中心 (66%, 50%)、半径约 34% 画高"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.11,
+          "action": "输入关键字"
+        },
+        {
+          "from": 0.11,
+          "to": 0.15,
+          "action": "命中字亮起，其余变淡",
+          "trigger": "输入完成"
+        },
+        {
+          "from": 0.15,
+          "to": 0.24,
+          "action": "未命中项下沉退场，命中项移到同一轴",
+          "how": "每项 0.65 秒，依次晚 0.09 秒，缓入缓出"
+        },
+        {
+          "from": 0.24,
+          "to": 0.81,
+          "action": "逐条查看结果",
+          "purpose": "给每条留出阅读时间"
+        },
+        {
+          "from": 0.81,
+          "to": 1.0,
+          "action": "整列缩回可见，写出命中数"
+        }
+      ],
+      "dims": {
+        "layout": "对齐轴放在画面空的一侧，左侧保留搜索框",
+        "color": "高亮只用一种颜色，未命中项降低对比而不变色",
+        "motion": "先减后排；命中项走直线到新位置，不穿过彼此",
+        "rhythm": "亮起后停约 0.15 秒再移动，每条查看约 1 秒",
+        "sound": "输入有轻键声，对齐完成时一声轻扣"
+      },
+      "fit": {
+        "types": "软件演示、资料检索、词汇课",
+        "stage": "从很多信息里找出相关几条",
+        "seconds": "3 到 9 秒",
+        "assets": "6 到 12 条短词，至少三条命中"
+      },
+      "unfit": [
+        "命中只有一条",
+        "整段长句，关键字位置相差过大"
+      ],
+      "cases": [
+        {
+          "title": "一家人的名字",
+          "scene": "族谱里带“海”字的名字亮起并对齐",
+          "motion": "其他名字没有消失，只是变淡",
+          "use": "家族故事"
+        },
+        {
+          "title": "药盒检查",
+          "scene": "输入一种成分，含它的药排成一列",
+          "motion": "重复服用的两盒停在中央",
+          "use": "健康提醒"
+        },
+        {
+          "title": "唐诗里的月",
+          "scene": "九句诗筛剩五句，月字连成一条直线",
+          "motion": "月亮从线上升起",
+          "use": "语文课"
+        }
+      ],
+      "variants": [
+        {
+          "name": "左对齐列表",
+          "keep": "次序不变",
+          "change": "不移动水平位置，只向上补位",
+          "fit": "正式软件"
+        },
+        {
+          "name": "多关键词",
+          "keep": "高亮不丢",
+          "change": "两个字各用一种颜色，对齐到两条轴",
+          "fit": "数据库讲解"
+        },
+        {
+          "name": "空结果",
+          "keep": "先退场",
+          "change": "全部淡走后只留一句“没找到”和建议",
+          "fit": "产品设计"
+        }
+      ],
+      "checks": [
+        "命中判断真实",
+        "剩余次序与原来一致",
+        "高亮字中心误差不超过半个字宽"
+      ],
+      "limits": [
+        "词太长时会超出对齐轴两侧，先缩短或换行"
+      ],
+      "free": [
+        "对齐后的查看方式可以是镜片，也可以直接停住"
+      ],
+      "shows": "借用搜索显微镜的画面；这里只看命中、退场和对齐，圆形镜片与目录属于那个风格",
+      "en": {
+        "name": "Match-Anchored Filter",
+        "oneLine": "Non-matching rows fade away and the remaining rows line up on the shared character, which stays highlighted throughout",
+        "plain": "Several terms sit on screen. After a character is typed, terms containing it light up and the rest sink and fade. The survivors move until that character forms a vertical line, then each one is read.",
+        "core": [
+          "Keep the match highlighted at all times",
+          "Preserve the original order",
+          "Remove first, rearrange second",
+          "Align on the shared character"
+        ],
+        "mistakes": [
+          "Reshuffling the results",
+          "Losing the highlight while moving",
+          "Blinking the misses out",
+          "Left-aligning so the shared character does not line up"
+        ],
+        "build": [
+          "Demo uses a pale green-grey ground with a search field near (22.4%, 13.7%), 32% wide",
+          "Candidate terms in three by three positions, x 8% to 92%, y 31% to 87%, text about 5% high",
+          "Yellow patch behind each match; after sorting, every patch centres on x 66%",
+          "Row pitch about 11.3%; a circular lens at (66%, 50%), radius about 34% of height, enlarges the results"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.11,
+            "action": "Type the query"
+          },
+          {
+            "from": 0.11,
+            "to": 0.15,
+            "action": "Matches light up, others dim",
+            "trigger": "typing ends"
+          },
+          {
+            "from": 0.15,
+            "to": 0.24,
+            "action": "Misses sink out and matches move to one axis",
+            "how": "0.65 s each, 0.09 s stagger, ease-in-out"
+          },
+          {
+            "from": 0.24,
+            "to": 0.81,
+            "action": "Review results one at a time"
+          },
+          {
+            "from": 0.81,
+            "to": 1.0,
+            "action": "Show the full column and the match count"
+          }
+        ],
+        "dims": {
+          "layout": "Put the alignment axis on the empty side and leave the query visible",
+          "motion": "Subtract first, then rearrange; rows travel straight and never cross",
+          "rhythm": "Pause about 0.15 s after highlighting; allow about 1 s per result"
+        },
+        "variants": [
+          {
+            "name": "Plain list",
+            "keep": "stable order",
+            "change": "rows only close vertical gaps",
+            "fit": "formal software"
+          },
+          {
+            "name": "Empty result",
+            "keep": "clear exit",
+            "change": "everything fades and one helpful sentence remains",
+            "fit": "product design"
+          }
+        ],
+        "checks": [
+          "Matches are genuine",
+          "Order is preserved",
+          "Highlight centres stay within half a character of the axis"
+        ]
+      }
+    }
+  }
+}

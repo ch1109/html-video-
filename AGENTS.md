@@ -44,6 +44,8 @@
 - 要用现成动效，调 `look.install` 复制模块，不改库里的源码。用户锁定的项不能动。
 - 出片后调 `look.evaluate`，把偏差如实告诉用户。看片判断由用户填，不代填。
 - 改进资产只能用 `library.propose`，由用户在工作台决定是否采纳。
+- 要复刻或借用某个效果，调 `library.prompt` 取提示词，别自己转述。只借一项时传 `kind: borrow` 和 `dims`，不要带入没选的特征。
+- 用户要求给资产补拆解时，按 `specs/S31-look-detail/design.md` 末尾的流程做；时间、颜色和文案以源码和 `library.get` 返回的 `facts` 为准，没看到的标推断或待验证。
 
 ## 按需查阅
 

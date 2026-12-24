@@ -1,0 +1,80 @@
+[
+  {
+    "id": "S207",
+    "at": "2026-12-24T17:28:51",
+    "by": "独立子 Agent，只看提示词",
+    "round": 1,
+    "aspect": "16:9",
+    "prompt": "html",
+    "promptSha": "e66128d385842fbd",
+    "seconds": 10.0,
+    "rows": {
+      "structure": {
+        "value": 0.487,
+        "limit": 0.55,
+        "pass": false
+      },
+      "palette": {
+        "value": 0.9,
+        "limit": 0.6,
+        "pass": true
+      },
+      "motion": {
+        "value": 0.99,
+        "limit": 0.5,
+        "pass": true
+      },
+      "centre": {
+        "value": 0.048,
+        "limit": 0.08,
+        "pass": true
+      },
+      "beats": {
+        "value": 1.0,
+        "limit": 0.6,
+        "pass": true
+      }
+    },
+    "pass": false,
+    "sheet": "/files/library/replicas/S207/round1.jpg"
+  },
+  {
+    "id": "S207",
+    "at": "2026-12-24T17:35:15",
+    "by": "独立子 Agent，只看提示词",
+    "round": 2,
+    "aspect": "16:9",
+    "prompt": "html",
+    "promptSha": "b59ea126630bb1d7",
+    "seconds": 10.0,
+    "rows": {
+      "structure": {
+        "value": 0.67,
+        "limit": 0.55,
+        "pass": true
+      },
+      "palette": {
+        "value": 0.922,
+        "limit": 0.6,
+        "pass": true
+      },
+      "motion": {
+        "value": 0.989,
+        "limit": 0.5,
+        "pass": true
+      },
+      "centre": {
+        "value": 0.034,
+        "limit": 0.08,
+        "pass": true
+      },
+      "beats": {
+        "value": 1.0,
+        "limit": 0.6,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "sheet": "/files/library/replicas/S207/round2.jpg"
+  }
+]

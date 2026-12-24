@@ -1,0 +1,274 @@
+{
+  "id": "E002",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "旧字沿一行滑进旁边空格，新字从上方垂直压入，像换一枚铅字",
+      "plain": "一行字摆得整整齐齐。要改的那个字先往右让开一格，留下一个空位。新字从上面落进去，边上闪过几道短光，整行又严丝合缝。",
+      "pro": "两段正交位移完成单字替换。旧字 0.45 秒横移让格，新字以 0.2 秒加速竖落并锁定；背景与其他字保持静止。",
+      "principle": "横着让，竖着落，两个方向不会混淆。空位先出现，观众就在等下一个字。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "center",
+        "tone": "dark",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "换掉一个字",
+        "铅字落进空格",
+        "活字替换",
+        "单字从上面掉下来",
+        "改字动画"
+      ],
+      "terms": [
+        {
+          "zh": "字格",
+          "en": "type cell",
+          "note": "每个字占的固定位置"
+        },
+        {
+          "zh": "让位",
+          "en": "make room",
+          "note": "先腾出空间"
+        },
+        {
+          "zh": "锁入",
+          "en": "lock in",
+          "note": "到位后立刻停稳"
+        }
+      ],
+      "core": [
+        "先横移再竖落，中间看得见空格",
+        "只换一个字，其余不动",
+        "新字颜色或材质有区别",
+        "停稳后基线一致"
+      ],
+      "mistakes": [
+        "新旧字在同一格里叠化",
+        "空格还没出现新字就落下",
+        "整行一起抖",
+        "新字落点低于基线"
+      ],
+      "build": [
+        "演示底为暗褐字盘 {c:#5a4a3a}，四行七列格子，每格宽约 13%、高约 24%",
+        "当前行：y 约 26% 到 49%、x 16% 到 83%，浅色字块 {c:#f0ece4}，黑字",
+        "旧字从约 (63%, 38%) 横移到 (77%, 38%)，露出深色空槽 {c:#2f261d}",
+        "新字为深红 {c:#b02a1c}，从上方落到 (63%, 38%)"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.175,
+          "action": "先读旧句"
+        },
+        {
+          "from": 0.175,
+          "to": 0.2875,
+          "action": "旧字横移，空格出现",
+          "how": "0.45 秒缓入缓出"
+        },
+        {
+          "from": 0.3,
+          "to": 0.35,
+          "action": "新字落入",
+          "trigger": "空格完全打开",
+          "how": "0.2 秒越落越快"
+        },
+        {
+          "from": 0.35,
+          "to": 0.45,
+          "action": "接缝短光熄灭"
+        },
+        {
+          "from": 0.45,
+          "to": 0.825,
+          "action": "停住读新句"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9625,
+          "action": "倒回旧句",
+          "purpose": "示例循环用，成片停在新句"
+        }
+      ],
+      "dims": {
+        "layout": "字按等宽格子排列，标点紧跟前一个字",
+        "motion": "旧字水平离开，新字垂直到达；多字替换时每格错开 2 帧",
+        "rhythm": "让位约半秒，落字约五分之一秒，停读两秒",
+        "sound": "滑动时轻微金属摩擦，锁入时一声短脆响"
+      },
+      "fit": {
+        "types": "观点视频、品牌改名、新闻更正",
+        "stage": "句子意思发生转折的地方",
+        "seconds": "2 到 4 秒",
+        "assets": "新旧两句只差一到三个字"
+      },
+      "unfit": [
+        "整段文字全部重写",
+        "字形宽窄差别很大的英文长词"
+      ],
+      "cases": [
+        {
+          "title": "从“旧书店”到“新书店”",
+          "scene": "招牌上只有第一个字被换掉",
+          "motion": "旧字滑到招牌边，之后被收进抽屉",
+          "use": "街区纪录"
+        },
+        {
+          "title": "菜单改价",
+          "scene": "只有价格的一位数字换掉",
+          "motion": "旧数字滑出时停一下让人看清",
+          "use": "餐饮公告"
+        },
+        {
+          "title": "错别字纠正",
+          "scene": "红色正确字压入考卷",
+          "motion": "其余答案不动",
+          "use": "语文课"
+        }
+      ],
+      "variants": [
+        {
+          "name": "整词换轨",
+          "keep": "先腾空再锁入",
+          "change": "两到三格一起移，按从左到右错开",
+          "fit": "短语替换"
+        },
+        {
+          "name": "横向顶出",
+          "keep": "单字替换",
+          "change": "新字从左边把旧字顶走，不走竖线",
+          "fit": "队列、接班主题"
+        },
+        {
+          "name": "屏幕像素格",
+          "keep": "固定字格",
+          "change": "铅字换成翻页点阵",
+          "fit": "车站信息牌"
+        }
+      ],
+      "checks": [
+        "新字基线与邻字一致",
+        "空格先于新字出现",
+        "其他字位移为 0"
+      ],
+      "limits": [
+        "新旧字须能放进同样大小的格子"
+      ],
+      "free": [
+        "旧字滑出后可以留在旁边，也可以收走"
+      ],
+      "shows": "能看清旧字横移与新字竖落；铅灰字盘、铜线和暗角属于画面风格，不属于这个动作",
+      "pairs": [
+        {
+          "id": "E057",
+          "why": "需要改一整段短语时改用回删",
+          "order": "二选一"
+        },
+        {
+          "id": "E055",
+          "why": "新字锁入后托底强调",
+          "order": "先换字，后托底"
+        }
+      ],
+      "en": {
+        "name": "Type Slot Swap",
+        "oneLine": "The old character slides one cell aside and the new one drops into the gap, like changing a piece of metal type",
+        "plain": "A line of characters sits in a grid. The one to be replaced moves right and leaves an empty slot; the new one falls in from above, a few short glints flash at the seam, and the line is tight again.",
+        "core": [
+          "Slide sideways first, drop second, with a visible gap between",
+          "Only one character changes",
+          "The new character differs in colour or material",
+          "Baselines match at rest"
+        ],
+        "mistakes": [
+          "Cross-fading old and new in the same cell",
+          "Dropping before the gap is open",
+          "Shaking the whole line",
+          "Landing below the baseline"
+        ],
+        "build": [
+          "Demo ground: dark brown type case {c:#5a4a3a}, four rows by seven columns, each cell about 13% wide and 24% high",
+          "Active row: y 26% to 49%, x 16% to 83%, pale blocks {c:#f0ece4} with black characters",
+          "Old character moves from about (63%, 38%) to (77%, 38%), exposing a dark slot {c:#2f261d}",
+          "New character is deep red {c:#b02a1c} and lands at (63%, 38%)"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.175,
+            "action": "Read the old line"
+          },
+          {
+            "from": 0.175,
+            "to": 0.2875,
+            "action": "Old character slides aside",
+            "how": "0.45 s ease-in-out"
+          },
+          {
+            "from": 0.3,
+            "to": 0.35,
+            "action": "New character drops in",
+            "trigger": "the slot is fully open",
+            "how": "0.2 s ease-in"
+          },
+          {
+            "from": 0.35,
+            "to": 0.45,
+            "action": "Seam glints fade"
+          },
+          {
+            "from": 0.45,
+            "to": 0.825,
+            "action": "Hold the new line"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9625,
+            "action": "Reverse for the demo loop only"
+          }
+        ],
+        "dims": {
+          "layout": "Equal-width cells; punctuation follows the preceding character",
+          "motion": "Horizontal exit, vertical arrival; stagger by 2 frames per cell for several characters",
+          "rhythm": "Half a second to clear, a fifth to land, about two seconds to read"
+        },
+        "variants": [
+          {
+            "name": "Whole-word swap",
+            "keep": "clear first, lock second",
+            "change": "two or three cells move with a left-to-right stagger",
+            "fit": "short phrases"
+          },
+          {
+            "name": "Push-out",
+            "keep": "single replacement",
+            "change": "the new character shoves the old one along the line",
+            "fit": "succession themes"
+          }
+        ],
+        "checks": [
+          "New baseline matches its neighbours",
+          "The gap appears before the drop",
+          "Other characters never move"
+        ]
+      }
+    }
+  }
+}

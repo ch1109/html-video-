@@ -1,0 +1,250 @@
+{
+  "id": "E021",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一条总量带子向右走，到分岔处按占比裂成几条，宽度加起来还是原来那么宽",
+      "plain": "左边是一整块总额。彩色带子从它身上流出来，起先紧紧挨着，走到中段分开。上面的最宽，下面的最窄，到头后依次写出金额。",
+      "pro": "流量守恒的分流图。各分支宽度与数值成正比，节点前后总宽一致；2 秒从左向右裁切展开，标签在末端抵达后显示。",
+      "principle": "宽就是多，窄就是少，不用先看数字。全部从同一块出来，观众知道钱没有凭空多。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "right",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "钱流到哪里",
+        "彩带分流",
+        "桑基图",
+        "总额拆成几份",
+        "按比例分开"
+      ],
+      "terms": [
+        {
+          "zh": "流量图",
+          "en": "Sankey diagram",
+          "note": "用带子宽度表示数量"
+        },
+        {
+          "zh": "守恒",
+          "en": "conservation",
+          "note": "分出去的总和等于原来"
+        },
+        {
+          "zh": "分支",
+          "en": "branch",
+          "note": "分开的每条路"
+        }
+      ],
+      "core": [
+        "每条宽度按数值计算",
+        "分叉前后总宽相等",
+        "标签等带子到达后出现",
+        "差额必须单独显示"
+      ],
+      "mistakes": [
+        "为了好看把带子画得一样宽",
+        "分支合计不等于总额",
+        "几条带子在中途无故变宽",
+        "只写比例不写总额"
+      ],
+      "build": [
+        "纸白底 {c:#faf8f2}",
+        "总额竖条 {c:#2a2a28}，x 9% 到 11%、y 25% 到 75%",
+        "三条带子从 x 11% 出发，x 36% 后分离，到 x 86%；橙 {c:#e2714b} 占 50%、青 {c:#3f8f86} 占 30%、黄 {c:#e0b13c} 占 20%",
+        "末端 y 依次为 17% 到 42%、53% 到 68%、78% 到 88%；标签从 x 88% 开始"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.05,
+          "action": "先看总额"
+        },
+        {
+          "from": 0.05,
+          "to": 0.55,
+          "action": "带子向右展开并分开",
+          "how": "2 秒缓入缓出"
+        },
+        {
+          "from": 0.425,
+          "to": 0.625,
+          "action": "标签从上到下出现",
+          "trigger": "各分支到达末端"
+        },
+        {
+          "from": 0.625,
+          "to": 0.875,
+          "action": "停住核对总数"
+        },
+        {
+          "from": 0.875,
+          "to": 0.9875,
+          "action": "收回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "总量在左，去向在右，分支由大到小排列",
+        "color": "每个去向一种颜色，标签数字用同色",
+        "motion": "所有带子一起向右，分叉曲线平滑，不来回摆",
+        "rhythm": "展开约 2 秒，每个标签错开约 0.3 秒",
+        "sound": "流动时低低的连续声，每个标签一声短点"
+      },
+      "fit": {
+        "types": "收支、能源、时间分配、人口流向",
+        "stage": "解释总量去了哪里",
+        "seconds": "4 到 7 秒",
+        "assets": "总额、分项、单位和差额说明"
+      },
+      "unfit": [
+        "分项合计无法核对",
+        "超过八条的细小去向"
+      ],
+      "cases": [
+        {
+          "title": "一杯奶茶的十八块",
+          "scene": "带子从杯口流出，分到房租、原料、人工",
+          "motion": "最细的一条才是利润",
+          "use": "商业故事"
+        },
+        {
+          "title": "一天二十四小时",
+          "scene": "带子分成睡觉、上班、路上",
+          "motion": "剩下的一线留给自己",
+          "use": "生活短片"
+        },
+        {
+          "title": "一桶水",
+          "scene": "洗菜、冲厕、浇花分出去",
+          "motion": "漏掉的那一条单独标红",
+          "use": "节水宣传"
+        }
+      ],
+      "variants": [
+        {
+          "name": "两级分流",
+          "keep": "宽度守恒",
+          "change": "第一批分支再分一次",
+          "fit": "年度预算"
+        },
+        {
+          "name": "反向汇合",
+          "keep": "总量不变",
+          "change": "多条小带子从左汇成一条",
+          "fit": "募捐"
+        },
+        {
+          "name": "实物带子",
+          "keep": "按比例变宽",
+          "change": "用真实布条或水流表现",
+          "fit": "装置短片"
+        }
+      ],
+      "checks": [
+        "分支数值合计等于总额",
+        "宽度按同一比例计算",
+        "差异有单独说明"
+      ],
+      "limits": [
+        "最窄一条不低于约 1% 画高；太小的合并成“其他”并注明"
+      ],
+      "free": [
+        "曲线弯度可调，但不要让分支互相穿越"
+      ],
+      "shows": "完整演示展开、分流与标签；金额为示例",
+      "en": {
+        "name": "Conserved Split",
+        "oneLine": "One total flows right and divides into bands whose widths match their shares and still add up to the original",
+        "plain": "Coloured bands leave a single total while touching each other, then separate halfway across. The largest goes highest, the smallest lowest. Labels appear as each branch reaches the end.",
+        "core": [
+          "Calculate every width from data",
+          "Match total width before and after the split",
+          "Label branches after arrival",
+          "Show any discrepancy separately"
+        ],
+        "mistakes": [
+          "Equal bands for unequal values",
+          "Branches that do not add up",
+          "Unexplained width changes",
+          "Percentages without the total"
+        ],
+        "build": [
+          "Paper white ground {c:#faf8f2}",
+          "Total bar {c:#2a2a28}, x 9% to 11%, y 25% to 75%",
+          "Bands leave x 11%, separate after x 36% and end at x 86%: {c:#e2714b} 50%, {c:#3f8f86} 30%, {c:#e0b13c} 20%",
+          "End positions y 17% to 42%, 53% to 68%, 78% to 88%; labels start at x 88%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.05,
+            "action": "See the total"
+          },
+          {
+            "from": 0.05,
+            "to": 0.55,
+            "action": "Bands extend and divide",
+            "how": "2 s ease-in-out"
+          },
+          {
+            "from": 0.425,
+            "to": 0.625,
+            "action": "Labels appear top to bottom",
+            "trigger": "branch arrival"
+          },
+          {
+            "from": 0.625,
+            "to": 0.875,
+            "action": "Hold and check the sum"
+          },
+          {
+            "from": 0.875,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Total left, destinations right, largest to smallest",
+          "motion": "Every band moves forwards once; smooth curves without sway",
+          "rhythm": "About 2 s to extend, labels about 0.3 s apart"
+        },
+        "variants": [
+          {
+            "name": "Two-level split",
+            "keep": "constant total width",
+            "change": "first branches divide again",
+            "fit": "yearly budgets"
+          },
+          {
+            "name": "Reverse merge",
+            "keep": "conservation",
+            "change": "many small bands combine into one",
+            "fit": "fundraising"
+          }
+        ],
+        "checks": [
+          "Branches equal the total",
+          "One width scale is used",
+          "Any difference is explained"
+        ]
+      }
+    }
+  }
+}

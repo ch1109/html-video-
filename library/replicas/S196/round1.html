@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜索显微镜</title>
+<style>
+html,body{margin:0;height:100%;background:#eef3f0;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,177.778vh);height:auto}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="搜索显微镜：在一组词里找出含有搜索词的词"></canvas>
+<script>
+(() => {
+'use strict';
+// ───────── 可改内容 ─────────
+const QUERY = '光';
+const WORDS_TEXT = '光合作用 / 观察叶片 / 月光 / 叶绿体 / 光学镜头 / 阳光房 / 显微切片 / 荧光标记 / 根系';
+
+// ───────── 常量 ─────────
+const W = 1920, H = 1080, DUR = 9;
+const BG = '#eef3f0', INK = '#1f5a44', DARK = '#17402f', MID = '#7f9f93', PALE = '#9db7ad', YEL = '#ffc83c', BAND = '#fff0c2';
+const FONT = '"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+const FS = 52;                       // 候选词字高
+const PITCH = H * 0.113;             // 放大前行距
+const LX = W * 0.66, LY = H * 0.5, LR = H * 0.34, RIM = H * 0.014, RIN = LR - RIM;
+const BOX = { x: W * 0.224 - W * 0.16, y: H * 0.137 - H * 0.048, w: W * 0.32, h: H * 0.096 };
+const T = { type: 0.4, hit: 0.99, move: 1.35, moveDur: 0.65, stagger: 0.09, lens: 1.89, lensEnd: 2.5, view: 2.52, step: 0.48, out: 7.29, outEnd: 8.01, count: 7.56 };
+
+const canvas = document.getElementById('c');
+const g = canvas.getContext('2d');
+
+// ───────── 工具 ─────────
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 3);
+const rnd = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }; // 固定种子
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p) => { const x = rgb(a), y = rgb(b); return 'rgb(' + x.map((v, i) => Math.round(lerp(v, y[i], p))).join(',') + ')'; };
+const setFont = s => { g.font = `900 ${s}px ${FONT}`; };
+
+let words, hits, fit, baseEm;
+const widthEm = s => { setFont(100); return g.measureText(s).width / 100; };
+
+// 以 (x,y) 为左侧、垂直居中写字；细描边把系统黑体补到特粗
+function text(s, x, y, size, color) {
+  setFont(size);
+  g.fillStyle = g.strokeStyle = color;
+  g.lineWidth = size * 0.042; g.lineJoin = 'round';
+  g.fillText(s, x, y + baseEm * size);
+  g.strokeText(s, x, y + baseEm * size);
+}
+// 以命中字中心 (ax,y) 为锚点画一个词，镜片内外共用
+function drawWord(w, ax, y, color, yellow, yScale) {
+  if (yellow > 0) {
+    const bw = (w.hitW + 0.14) * FS * yScale, bh = 1.18 * FS * yScale;
+    const a = g.globalAlpha; g.globalAlpha = a * yellow;
+    g.fillStyle = YEL; g.beginPath(); g.roundRect(ax - bw / 2, y - bh / 2, bw, bh, 9); g.fill();
+    g.globalAlpha = a;
+  }
+  text(w.s, ax - w.left * FS, y, FS, color);
+}
+
+// ───────── 布局（只算一次，全部由词表推出） ─────────
+function layout() {
+  setFont(100);
+  const m = g.measureText('国');
+  baseEm = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 200;
+  const list = WORDS_TEXT.split('/').map(s => s.trim()).filter(Boolean).slice(0, 12);
+  const rows = Math.ceil(list.length / 3);
+  words = list.map((s, i) => {
+    const at = QUERY ? s.indexOf(QUERY) : -1, hit = at >= 0;
+    const w = widthEm(s), hitW = hit ? widthEm(QUERY) : 0;
+    const left = hit ? widthEm(s.slice(0, at)) + hitW / 2 : w / 2; // 锚点到词左缘
+    const px = w * FS, c = i % 3, r = Math.floor(i / 3), jx = rnd(i + 1), jy = rnd(i + 40) - 0.5;
+    const x0 = c === 0 ? W * (0.08 + 0.05 * jx) : c === 1 ? W * (0.47 + 0.06 * jx) - px / 2 : W * (0.92 - 0.06 * jx) - px;
+    const y = H * (lerp(0.36, 0.82, rows > 1 ? r / (rows - 1) : 0.5) + jy * 0.045);
+    return { s, hit, w, hitW, left, right: w - left, x: x0 + left * FS, y };
+  });
+  hits = words.filter(w => w.hit);
+  hits.forEach((w, i) => { w.k = i; });
+  if (!hits.length) { fit = null; return; }
+  const L = Math.max(...hits.map(w => w.left)), R = Math.max(...hits.map(w => w.right));
+  // 逐条查看：最长词必须整条放进镜片；必要时整列略微偏离圆心
+  const pad = 30;
+  const half = s => Math.sqrt(Math.max(1, (RIN - pad) ** 2 - (FS * s * 0.5) ** 2));
+  let big = 2;
+  while ((L + R) * FS * big > 2 * half(big) && big > 0.4) big -= 0.01;
+  const dBig = clamp(0, L * FS * big - half(big), half(big) - R * FS * big);
+  // 收尾：搜索能容下整列的最大倍率
+  let best = { s: 0, d: 0, v: -9 };
+  const n = hits.length;
+  for (let d = -160; d <= 160; d += 4) for (let s = 1.12; s > 0.2; s -= 0.01) {
+    const ok = hits.every((w, i) => {
+      const y = (Math.abs(i - (n - 1) / 2) * PITCH + FS * 0.55) * s;
+      return Math.hypot(d - w.left * FS * s, y) < RIN - 22 && Math.hypot(d + w.right * FS * s, y) < RIN - 22;
+    });
+    if (ok) { const v = s - Math.abs(d) * 0.0015; if (v > best.v) best = { s, d, v }; break; }
+  }
+  fit = { big, dBig, all: best.s, dAll: best.d, bandW: Math.max(...hits.map(w => w.hitW)) + 0.5 };
+  const pitch = Math.min(PITCH, H * 0.82 / n); // 命中很多时外部列收紧，保证不出画
+  hits.forEach((w, i) => { w.tx = LX + dBig / big; w.ty = LY + (i - (n - 1) / 2) * pitch; });
+}
+
+// 当前查看位置（0 起，可为小数）
+function scrollAt(t) {
+  const n = hits.length, each = (T.out - T.view) / n, st = Math.min(T.step, each * 0.6);
+  let p = 0;
+  for (let i = 1; i < n; i++) { const c = T.view + each * i; p += inOut(prog(t, c - st / 2, c + st / 2)); }
+  return p;
+}
+
+function drawSearch(t) {
+  const a = out(prog(t, -0.05, 0.25)), { x, y, w, h } = BOX, cy = y + h / 2;
+  g.save();
+  g.globalAlpha = a;
+  g.translate(0, (1 - a) * -14);
+  g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 7;
+  g.beginPath(); g.roundRect(x + 3.5, y + 3.5, w - 7, h - 7, (h - 7) / 2); g.fill(); g.stroke();
+  g.lineCap = 'round'; g.lineWidth = 7.5;
+  g.beginPath(); g.arc(x + 59, cy - 5, 17, 0, 7); g.stroke();
+  g.beginPath(); g.moveTo(x + 72, cy + 8); g.lineTo(x + 85, cy + 21); g.stroke();
+  const chars = [...QUERY], tx = x + 112;
+  let size = H * 0.048;
+  size = Math.min(size, (w - 170) / Math.max(1, widthEm(QUERY)));
+  const shown = chars.filter((_, i) => t >= T.type + 0.6 * (i + 0.5) / chars.length).join('');
+  if (shown) text(shown, tx, cy, size, DARK);
+  if (t < T.move && t % 0.5 < 0.3) {
+    g.fillStyle = INK;
+    g.fillRect(tx + (shown ? widthEm(shown) * size + 8 : 0), cy - 27, 5, 54);
+  }
+  g.restore();
+}
+
+function drawWords(t, r) {
+  const yel = out(prog(t, T.hit, T.hit + 0.16)), dim = out(prog(t, T.hit, T.hit + 0.26));
+  const live = [];
+  for (const w of words) {
+    if (!w.hit) {
+      const q = prog(t, T.move, T.move + 0.3);   // 先变淡（1.35 前），再离开
+      if (q >= 1) continue;
+      g.globalAlpha = 1 - q;
+      drawWord(w, w.x, w.y + 26 * q * q, mix(INK, PALE, dim), 0, 1);
+    } else live.push(w);
+  }
+  for (const w of live.reverse()) {
+    const s = T.move + T.stagger * w.k * Math.min(1, 5 / hits.length), p = inOut(prog(t, s, s + T.moveDur));
+    const x = lerp(w.x, w.tx, p), y = lerp(w.y, w.ty, p);
+    let a = 1;
+    if (t > T.lens - 0.09) { // 镜片边缘碰到之前整词淡出，不留半截
+      const nx = clamp(LX, x - w.left * FS, x + w.right * FS), ny = clamp(LY, y - FS * 0.6, y + FS * 0.6);
+      a = Math.max(clamp((Math.hypot(nx - LX, ny - LY) - r - 6) / 44), 1 - prog(t, T.lens - 0.09, T.lens + 0.02));
+      a = Math.min(a, 1 - prog(t, T.lensEnd - 0.15, T.lensEnd));
+    }
+    if (a <= 0) continue;
+    g.globalAlpha = a;
+    drawWord(w, x, y, INK, yel, lerp(0.6, 1, yel));
+  }
+  g.globalAlpha = 1;
+}
+
+function drawLens(t, open) {
+  const n = hits.length, z = inOut(prog(t, T.out, T.outEnd));
+  const pos = lerp(scrollAt(t), (n - 1) / 2, z);
+  const s = lerp(fit.big, fit.all, z), ax = lerp(fit.dBig, fit.dAll, z), k = open;
+  g.save();
+  g.translate(LX, LY);
+  // 短柄
+  g.save(); g.scale(k, k); g.rotate(Math.PI / 4);
+  g.fillStyle = INK; g.fillRect(LR - 6, -11, 34, 22);
+  g.beginPath(); g.roundRect(LR + 20, -22, 118, 44, 22); g.fill();
+  g.restore();
+  // 镜面
+  const R = LR * k, ri = RIN * k;
+  g.fillStyle = INK; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+  g.save();
+  g.beginPath(); g.arc(0, 0, ri, 0, 7); g.clip();
+  g.fillStyle = '#fff'; g.fillRect(-LR, -LR, LR * 2, LR * 2);
+  const bw = fit.bandW * FS * s;
+  g.fillStyle = BAND; g.fillRect(ax - bw / 2, -LR, bw, LR * 2);
+  hits.forEach((w, i) => {
+    const y = (i - pos) * PITCH * s;
+    if (Math.abs(y) > LR + FS * s) return;
+    const near = Math.max(z, clamp(1 - Math.abs(i - pos)));
+    g.save(); g.translate(ax, y); g.scale(s, s);
+    drawWord(w, 0, 0, mix('#c6d8d1', DARK, near), lerp(0.4, 1, near), 1);
+    g.restore();
+  });
+  // 内侧淡影与反光
+  const sh = g.createRadialGradient(0, 0, ri * 0.8, 0, 0, ri);
+  sh.addColorStop(0, 'rgba(31,90,68,0)'); sh.addColorStop(0.6, 'rgba(31,90,68,.08)'); sh.addColorStop(1, 'rgba(31,90,68,.30)');
+  g.fillStyle = sh; g.fillRect(-LR, -LR, LR * 2, LR * 2);
+  g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineCap = 'round'; g.lineWidth = 11 * k;
+  g.beginPath(); g.arc(0, 0, ri * 0.945, Math.PI * 1.12, Math.PI * 1.36); g.stroke();
+  g.restore();
+  g.restore();
+}
+
+function drawList(t) {
+  const n = hits.length, top = H * 0.29, step = Math.min(H * 0.088, H * 0.46 / n);
+  const size = Math.min(H * 0.04, step * 0.72), x = BOX.x + 40, z = inOut(prog(t, T.out, T.outEnd));
+  const pos = scrollAt(t);
+  hits.forEach((w, i) => {
+    const a = out(prog(t, 2.2 + 0.2 * i / n, 2.42 + 0.2 * i / n));
+    if (a <= 0) return;
+    g.globalAlpha = a;
+    const cur = Math.max(z, clamp(1 - Math.abs(i - pos)));
+    text(w.s, x - 16 * (1 - a), top + i * step, Math.min(size, (LX - LR - x - 40) / w.w), mix(MID, DARK, cur));
+  });
+  g.globalAlpha = out(prog(t, 2.2, 2.42)) * (1 - z);
+  g.fillStyle = YEL;
+  g.beginPath(); g.roundRect(BOX.x + 6, top + pos * step - size * 0.55, 11, size * 1.1, 5.5); g.fill();
+  g.globalAlpha = 1;
+}
+
+function drawCount(t) {
+  const s = `${words.length} 个词，命中 ${hits.length} 个`, chars = [...s];
+  const k = Math.ceil(chars.length * prog(t, T.count, T.count + 0.4));
+  if (k > 0) text(chars.slice(0, k).join(''), BOX.x + 4, H * 0.83, 70, DARK);
+}
+
+function render(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  const open = hits.length ? out(prog(t, T.lens, T.lensEnd)) : 0;
+  drawWords(t, LR * open);
+  drawSearch(t);
+  if (hits.length) drawList(t);
+  if (open > 0) drawLens(t, open);
+  drawCount(t);
+}
+
+window.seekTo = sec => { render(clamp(Number(sec) || 0, 0, DUR)); };
+
+async function start() {
+  try { await document.fonts.load(`900 100px ${FONT}`, WORDS_TEXT); await document.fonts.ready; } catch (e) { /* 只用系统字体，失败时直接回退 */ }
+  layout();
+  render(0);
+  window.__ready = true;
+  if (new URLSearchParams(location.search).get('export') === '1') return;
+  let t0 = null;
+  const tick = ts => { if (t0 === null) t0 = ts; render(((ts - t0) / 1000) % DUR); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+start();
+})();
+</script>
+</body>
+</html>

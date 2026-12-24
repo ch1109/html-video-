@@ -1,0 +1,104 @@
+{
+  "id": "T028",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "三维画面画完后，再加发光、虚化、色差或像素化",
+      "plain": "场景先正常画一遍，再像给照片加滤镜那样处理。灯管可以单独发亮，也可以把焦点从杯子移到后面的植物。",
+      "aliases": [
+        "灯管发光",
+        "换焦虚化",
+        "短促故障",
+        "像素化转场",
+        "墙角变暗"
+      ],
+      "tech": {
+        "principle": "EffectComposer 按次序处理整张渲染结果。有些效果只看颜色，有些还要读取深度。",
+        "when": [
+          "三维场景需要局部辉光或景深",
+          "短促转场效果"
+        ],
+        "whenNot": [
+          "用滤镜掩盖建模和打光问题",
+          "需要大量清晰小字"
+        ],
+        "params": [
+          {
+            "name": "Bloom 的 luminanceThreshold",
+            "effect": "只让超过这个亮度的部分发光",
+            "value": "1"
+          },
+          {
+            "name": "Bloom 的 intensity / radius",
+            "effect": "光晕强弱与范围",
+            "value": "1.5 / 0.75"
+          },
+          {
+            "name": "DepthOfField 的 bokehScale",
+            "effect": "光斑大小",
+            "value": "约 8"
+          },
+          {
+            "name": "N8AO 的 aoRadius",
+            "effect": "角落暗部扩散多远",
+            "value": "约 0.9（场景单位）"
+          },
+          {
+            "name": "Pixelation 的 granularity",
+            "effect": "控制像素块大小",
+            "value": "数值越大块越大"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "全画面都发光",
+            "fix": "降低普通物体亮度，灯管单独设高亮并关闭 toneMapped"
+          },
+          {
+            "wrong": "故障效果一直开",
+            "fix": "控制在约 0.2 到 0.4 秒"
+          },
+          {
+            "wrong": "景深边缘漏光",
+            "fix": "检查深度和焦距，再减小光斑"
+          }
+        ],
+        "timing": "参数由统一时间写入；随机故障要固定种子",
+        "export": "用正式输出分辨率检查，光晕和像素块会随尺寸变化"
+      },
+      "fit": {
+        "types": "三维标题、产品特写、转场",
+        "assets": "已布光的三维场景"
+      },
+      "unfit": [
+        "可打印图纸",
+        "文字密集界面"
+      ],
+      "cases": [
+        {
+          "title": "灯牌亮起",
+          "scene": "深色墙上灯管先闪三下",
+          "motion": "稳定后有柔光，旁边白杯不发光",
+          "use": "夜店预告"
+        },
+        {
+          "title": "看向窗边",
+          "scene": "前景杯子先清楚",
+          "motion": "焦点移到后面植物，杯子化成光斑",
+          "use": "生活短片"
+        }
+      ]
+    }
+  }
+}

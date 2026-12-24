@@ -890,7 +890,7 @@ def _edit_ops():
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_library, look_recommend, look_resolve
+    from tools import look_api, look_library, look_prompts, look_recommend, look_resolve
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SET]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SE]\d{3,5}(@\d+)?$"}
@@ -936,10 +936,19 @@ def _look_ops() -> list[Op]:
         Op("library.add", "把用户说的一句灵感收录成新资产（编号自动续编，标为尚未验证）",
            _obj({"text": {"type": "string", "minLength": 1, "maxLength": 4000}, "kind": {"enum": ["style", "effect"]}}, ("text",)),
            "library-add", lib_op("add"), rest=L),
+        Op("library.prompt", "取一条资产的完整提示词：复刻、通用、网页代码、模板、只借维度、变体、避免清单。带上参数和时长会同步写进去",
+           _obj({"id": aid, "kind": {"enum": list(look_prompts.KINDS)}, "lang": {"enum": ["zh", "en"]}, "params": {"type": "object"}, "duration": {"type": "number"}, "aspect": {"enum": ["16:9", "9:16", "1:1"]},
+                 "dims": {"type": "array", "items": dims}, "variant": S_INT, "demo": S_STR}, ("id",)), "read", lib_op("prompt"), rest=L),
+        Op("library.suit", "判断一段内容适不适合某条资产、放在哪一句。本机规则匹配，只作初筛",
+           _obj({"id": aid, "text": {"type": "string", "minLength": 4, "maxLength": 4000}}, ("id", "text")), "read", lib_op("suit"), rest=L),
+        Op("library.gaps", "风格库的完整度清单：每条有哪种画面、缺哪些内容、哪些要重新分析",
+           _obj({"kind": {"enum": list(look_library.KINDS)}}), "read", lib_op("gaps"), rest=L),
+        Op("look.clone", "把一条资产的原始模板连同参数复制进作品 assets/look/，得到可离线播放、可逐帧导出的网页。要一模一样时用它，不要凭提示词重做",
+           _obj({**pid, "id": aid, "params": {"type": "object"}, "duration": {"type": "number"}, "aspect": {"enum": ["16:9", "9:16", "1:1"]}}, ("projectId", "id")), "project", proj_op("clone"), rest=P),
         Op("library.propose", "对某条资产提修改建议（例如拆解出的规格）。只进待确认，用户采纳后才生效",
            _obj({"id": aid, "patch": {"type": "object"}, "reason": {"type": "string", "minLength": 1, "maxLength": 800}, "evidence": {}}, ("id", "patch", "reason")),
            "library-add", lib_op("propose"), rest=L),
-        Op("library.edit", "编辑、恢复、收藏资产，采纳或拒绝建议，批量导入，另存配方", NONE, "human", None, rest=L,
+        Op("library.edit", "编辑、恢复、收藏资产，采纳或拒绝建议，批量导入，另存配方和个人变体，改提示词", NONE, "human", None, rest=L,
            human_reason="库里的内容代表用户的审美判断；Agent 用 library.propose 提建议"),
         Op("look.get", "作品当前的风格选择、解析结果、历史与读取回执", _obj(pid, ("projectId",)), "read", proj_op("state"), rest=P),
         Op("look.preview", "试算一份选择：会改什么、保留什么、有何冲突，以及最终指令全文。不写文件",

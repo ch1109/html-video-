@@ -1,0 +1,252 @@
+{
+  "id": "E022",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "数值连续变化，后面的条一旦超过前面，就上下交换跑道，名字和数字跟着走",
+      "plain": "五条颜色条一起往右长。绿色追上红色的一刻往上走，红色让到下面。名称、长度、数字都没有断开，停下时能知道谁超过了谁。",
+      "pro": "连续排名重排。各值在统一进度下插值，按实时大小计算目标行；交叉时以约半秒缓动换位，上升者置于上层。",
+      "principle": "长度告诉你差多少，换道告诉你名次变了。两件事都由同一个数控制，不需要另加夸张效果。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "left",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "动态排行榜",
+        "条形图比赛",
+        "数据像赛跑",
+        "超过后换位置",
+        "排名变化视频"
+      ],
+      "terms": [
+        {
+          "zh": "条形竞赛",
+          "en": "bar chart race",
+          "note": "条形随时间变长并换名次"
+        },
+        {
+          "zh": "插值",
+          "en": "interpolation",
+          "note": "算出两个数中间的变化"
+        },
+        {
+          "zh": "同值规则",
+          "en": "tie rule",
+          "note": "一样多时谁排前"
+        }
+      ],
+      "core": [
+        "数值相交时才换位",
+        "名称、数字和条一起移动",
+        "同值规则固定",
+        "条长从零开始按比例计算"
+      ],
+      "mistakes": [
+        "按最终名次提前排好",
+        "名字和色条分开走",
+        "用不从零开始的轴夸大差距",
+        "换位太快看不清"
+      ],
+      "build": [
+        "示例为深色底，五条等高跑道，每行高约 13.5%",
+        "起跑线 x 11.5%，满刻度约 x 87.6%；条高为行高三分之二",
+        "名称在起跑线左侧，数值跟在条尾右侧约 1.6% 处，字高约 4.8%",
+        "五项各用一种固定颜色：#ff5a4a、#ffc23a、#4a9aff、#3fc98a、#a87af0"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.15,
+          "action": "起始值与刻度就位"
+        },
+        {
+          "from": 0.15,
+          "to": 0.725,
+          "action": "数值一起变化，交叉时逐次换道",
+          "trigger": "两项大小关系反转",
+          "how": "总进度缓入缓出，每次换位约半秒"
+        },
+        {
+          "from": 0.725,
+          "to": 0.81,
+          "action": "停住并标出领先者"
+        },
+        {
+          "from": 0.81,
+          "to": 1.0,
+          "action": "最终结果停留"
+        }
+      ],
+      "dims": {
+        "layout": "名次从上到下，起跑线对齐，右侧留够长数字",
+        "color": "一个对象一种颜色，换名次不换颜色",
+        "motion": "向右代表数值，上下代表名次；上升者压在上层",
+        "rhythm": "变化约 4 到 5 秒，结果至少停 1.5 秒",
+        "sound": "每次超越一声短音，最后一名停稳才收"
+      },
+      "fit": {
+        "types": "榜单、赛事、历年数据",
+        "stage": "展示名次如何变化",
+        "seconds": "6 到 20 秒",
+        "assets": "同口径时间序列、名称、单位和来源"
+      },
+      "unfit": [
+        "名次从未变化",
+        "只有两个时间点且差异很小"
+      ],
+      "cases": [
+        {
+          "title": "一条街的早餐",
+          "scene": "包子、豆浆、煎饼按小时销量换位",
+          "motion": "八点整停一下",
+          "use": "商圈故事"
+        },
+        {
+          "title": "阅读月榜",
+          "scene": "书脊代替色条，读得越多书越长",
+          "motion": "同班同学互相超过",
+          "use": "学校活动"
+        },
+        {
+          "title": "城市降雨",
+          "scene": "每条由雨滴填满，按天数累积",
+          "motion": "暴雨那天一口气换三位",
+          "use": "气象科普"
+        }
+      ],
+      "variants": [
+        {
+          "name": "竖向柱赛",
+          "keep": "数值与名次分开",
+          "change": "柱子向上长、左右换位",
+          "fit": "竖屏"
+        },
+        {
+          "name": "只比两项",
+          "keep": "交叉才换位",
+          "change": "两条互相领先，交叉处放大",
+          "fit": "对决主题"
+        },
+        {
+          "name": "固定跑道",
+          "keep": "长度连续",
+          "change": "不换位，只用名次数字变化",
+          "fit": "严肃报告"
+        }
+      ],
+      "checks": [
+        "每帧排名按当时数值计算",
+        "条长比例正确",
+        "同值时没有来回抖动"
+      ],
+      "limits": [
+        "屏幕上最多 8 到 10 条；数据缺失时停住并注明"
+      ],
+      "free": [
+        "换位弧度和尾部装饰可以变化"
+      ],
+      "shows": "借用排名赛道的完整样片；深色底、箭头和领先标记是那个风格的外观",
+      "pairs": [
+        {
+          "id": "E056",
+          "why": "数字很长时用进位滚轮显示总量",
+          "order": "条与数同步"
+        },
+        {
+          "id": "E020",
+          "why": "结束后只比较首尾两个时间点",
+          "order": "先过程，后总结"
+        }
+      ],
+      "en": {
+        "name": "Rank Lane Change",
+        "oneLine": "Bars grow from live values and swap lanes at the exact moment one passes another, carrying name and number with them",
+        "plain": "Five coloured bars extend together. When green passes red, it moves upwards while red gives way. Names and values stay attached, so the viewer can follow each change of rank.",
+        "core": [
+          "Swap only when values cross",
+          "Move name, value and bar together",
+          "Use one fixed tie rule",
+          "Keep a zero-based length scale"
+        ],
+        "mistakes": [
+          "Sorting by the final result from the start",
+          "Detaching names from bars",
+          "Cropping the axis to exaggerate gaps",
+          "Swapping too quickly to follow"
+        ],
+        "build": [
+          "Dark demo ground with five equal lanes, each about 13.5% high",
+          "Starting line x 11.5%, full scale near x 87.6%, bars two thirds of lane height",
+          "Names left of the start; values about 1.6% beyond the bar end, about 4.8% high",
+          "Fixed item colours: #ff5a4a, #ffc23a, #4a9aff, #3fc98a, #a87af0"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.15,
+            "action": "Scale and starting values settle"
+          },
+          {
+            "from": 0.15,
+            "to": 0.725,
+            "action": "Values change and lanes swap at crossings",
+            "trigger": "rank order changes",
+            "how": "overall ease-in-out; about half a second per swap"
+          },
+          {
+            "from": 0.725,
+            "to": 0.81,
+            "action": "Stop and mark the leader"
+          },
+          {
+            "from": 0.81,
+            "to": 1.0,
+            "action": "Hold the result"
+          }
+        ],
+        "dims": {
+          "layout": "Rank runs top to bottom with a shared starting line and room for long values",
+          "motion": "Right means value, vertical means rank; the rising item is on top",
+          "rhythm": "Change over 4 to 5 seconds and hold the result at least 1.5 seconds"
+        },
+        "variants": [
+          {
+            "name": "Two-item duel",
+            "keep": "swap at the crossing",
+            "change": "enlarge the moment the lead changes",
+            "fit": "head-to-head stories"
+          },
+          {
+            "name": "Fixed lanes",
+            "keep": "continuous lengths",
+            "change": "only the rank number changes",
+            "fit": "formal reports"
+          }
+        ],
+        "checks": [
+          "Rank matches live values",
+          "Bar scale is correct",
+          "Ties do not flicker"
+        ]
+      }
+    }
+  }
+}

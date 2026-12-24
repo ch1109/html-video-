@@ -1,0 +1,251 @@
+{
+  "id": "E033",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "低音让色块轮廓胀大收紧，高音只让边缘多一点细碎颗粒",
+      "plain": "中间一团像热成像的颜色。鼓点一来，整团往外胀，边缘的颜色圈也跟着扩。高音只在边上撒一点碎光，不会把整个形状弄乱。",
+      "pro": "音频分频映射。预先计算的低频包络控制等值线阈值，高频包络只控制边缘噪声幅度，两者分层，避免互相污染。",
+      "principle": "低音听起来大，画面就动得大；高音听起来细，画面就动得细。耳朵和眼睛对得上，才像在听音乐。",
+      "traits": {
+        "dir": "out",
+        "space": "flat",
+        "focus": "center",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "跟着低音胀缩",
+        "音乐可视化",
+        "热成像随节拍动",
+        "色块呼吸",
+        "声音变颜色"
+      ],
+      "terms": [
+        {
+          "zh": "包络",
+          "en": "envelope",
+          "note": "声音大小随时间的变化线"
+        },
+        {
+          "zh": "等值线",
+          "en": "contour level",
+          "note": "数值相同处连成的边"
+        },
+        {
+          "zh": "分频",
+          "en": "band split",
+          "note": "把高低音分开"
+        }
+      ],
+      "core": [
+        "低频管大形状",
+        "高频只管边缘",
+        "数值来自预先算好的声音",
+        "有收紧的时刻，不能一直胀"
+      ],
+      "mistakes": [
+        "高低音都去控制大小",
+        "没有声音数据却说在跟音乐",
+        "每拍闪白",
+        "一直保持最大"
+      ],
+      "build": [
+        "纯黑底 {c:#000000}",
+        "主形状中心约 (50%, 34%)，下方身体热区从 y 58% 向两侧展开",
+        "色带约九级，外 {c:#5a0a3a}、中 {c:#f0502a}、内 {c:#fff0a8}",
+        "最大时外缘接近画面 100%，最小时左右各露出两成以上黑底",
+        "边缘颗粒为小方块，约画面高 1%；底部声柱 {c:#ff8a4a}，x 33% 到 67%、最高约 7%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.15,
+          "action": "低频升高，色带外扩"
+        },
+        {
+          "from": 0.15,
+          "to": 0.4,
+          "action": "低频回落，形状收紧",
+          "trigger": "声音变小"
+        },
+        {
+          "from": 0.4,
+          "to": 0.65,
+          "action": "第二次外扩，边缘颗粒同时变多"
+        },
+        {
+          "from": 0.65,
+          "to": 0.9,
+          "action": "再次收紧"
+        },
+        {
+          "from": 0.9,
+          "to": 1.0,
+          "action": "回到起始大小，接上循环"
+        }
+      ],
+      "dims": {
+        "layout": "主形状居中，四周留黑给它胀大",
+        "color": "从暗到亮只走一条色阶，不随机换色",
+        "motion": "原地胀缩，不平移；大形状平滑，边缘可以碎",
+        "camera": "固定",
+        "rhythm": "上升快、回落慢，约为一比二",
+        "sound": "画面数值来自最终混音，先分析再渲染"
+      },
+      "fit": {
+        "types": "音乐视频、播客封面、舞台屏",
+        "stage": "副歌或无画面的声音段落",
+        "seconds": "按音乐长度，4 秒可循环",
+        "assets": "最终音频和低高频包络数据"
+      },
+      "unfit": [
+        "需要读数值的声学分析",
+        "会快速闪烁的内容"
+      ],
+      "cases": [
+        {
+          "title": "心跳听诊",
+          "scene": "低音让一团暖色胀缩，像胸口",
+          "motion": "停顿一秒时画面也停",
+          "use": "医学短片"
+        },
+        {
+          "title": "鲸歌",
+          "scene": "低频推开深海色带，高频只点亮水沫",
+          "motion": "唱完慢慢归暗",
+          "use": "海洋纪录"
+        },
+        {
+          "title": "说唱现场",
+          "scene": "人声放低频外的边缘，鼓控制身体轮廓",
+          "motion": "字幕另放一层",
+          "use": "演出大屏"
+        }
+      ],
+      "variants": [
+        {
+          "name": "冷色版",
+          "keep": "低频管大形状",
+          "change": "色阶改成深蓝到冰白",
+          "fit": "冥想"
+        },
+        {
+          "name": "地形版",
+          "keep": "等值线变化",
+          "change": "色带变成山的等高线",
+          "fit": "自然声音"
+        },
+        {
+          "name": "人像剪影",
+          "keep": "边缘归高频",
+          "change": "主形状换成真实人物遮罩",
+          "fit": "音乐视频"
+        }
+      ],
+      "checks": [
+        "低高频分别控制不同对象",
+        "胀缩与声音对齐",
+        "没有快速大面积闪烁"
+      ],
+      "limits": [
+        "须注明这是艺术效果，不是真实温度或频谱读数"
+      ],
+      "free": [
+        "色带级数 5 到 12 都可以"
+      ],
+      "shows": "示例声音由数学曲线模拟，没有真实音频；能看清胀缩与边缘颗粒的分工",
+      "en": {
+        "name": "Band-driven Contours",
+        "oneLine": "Bass expands and tightens the colour contours while treble only roughens their edges",
+        "plain": "A thermal-looking shape sits in the centre. On each low beat the whole mass swells and its bands widen. High notes only scatter small grain along the rim, so the main form stays readable.",
+        "core": [
+          "Bass controls the large form",
+          "Treble controls the edge only",
+          "Values come from pre-analysed audio",
+          "Allow the shape to contract"
+        ],
+        "mistakes": [
+          "Driving size with every frequency",
+          "Claiming audio response without data",
+          "White flashes on beats",
+          "Staying at maximum"
+        ],
+        "build": [
+          "Black ground {c:#000000}",
+          "Main form near (50%, 34%), with a body area spreading below y 58%",
+          "About nine bands from {c:#5a0a3a} through {c:#f0502a} to {c:#fff0a8}",
+          "At peak it reaches almost 100% of the frame; at rest at least 20% black shows on each side",
+          "Edge grain about 1% of height; bottom bars {c:#ff8a4a} from x 33% to 67%, up to 7% high"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.15,
+            "action": "Bass rises, bands expand"
+          },
+          {
+            "from": 0.15,
+            "to": 0.4,
+            "action": "Bass falls, form tightens",
+            "trigger": "level drops"
+          },
+          {
+            "from": 0.4,
+            "to": 0.65,
+            "action": "Second expansion with more edge grain"
+          },
+          {
+            "from": 0.65,
+            "to": 0.9,
+            "action": "Tightens again"
+          },
+          {
+            "from": 0.9,
+            "to": 1.0,
+            "action": "Returns to the starting size"
+          }
+        ],
+        "dims": {
+          "layout": "Centre the form and leave black space for growth",
+          "motion": "Swell in place; smooth body, rough rim",
+          "rhythm": "Fast rise and slower fall, about one to two"
+        },
+        "variants": [
+          {
+            "name": "Cold palette",
+            "keep": "bass moves the mass",
+            "change": "dark blue to ice white",
+            "fit": "meditation"
+          },
+          {
+            "name": "Portrait mask",
+            "keep": "treble at the edge",
+            "change": "a person's outline becomes the form",
+            "fit": "music videos"
+          }
+        ],
+        "checks": [
+          "Bass and treble drive different things",
+          "Motion aligns with the sound",
+          "No fast full-frame flashing"
+        ]
+      }
+    }
+  }
+}

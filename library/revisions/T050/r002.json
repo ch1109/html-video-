@@ -1,0 +1,99 @@
+{
+  "id": "T050",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "把一段文字拆成行、词、字，再分别做动画",
+      "plain": "一段标题先按行升起，再把其中一个词拉大。动画做完可以变回普通文字，仍然能选中和阅读。",
+      "aliases": [
+        "标题逐行升起",
+        "字一个个飞来",
+        "自动重新分行",
+        "关键词放大",
+        "文字遮罩入场"
+      ],
+      "tech": {
+        "principle": "插件把文字包成 lines、words、chars 三级元素，再交给 GSAP 移动。mask 会为每行准备裁切窗口。",
+        "when": [
+          "标题、引言、歌词需要精细错峰",
+          "文本框会改变宽度"
+        ],
+        "whenNot": [
+          "长篇正文",
+          "只要整句淡入"
+        ],
+        "params": [
+          {
+            "name": "type",
+            "effect": "只拆需要的层级",
+            "value": "lines、words、chars"
+          },
+          {
+            "name": "mask",
+            "effect": "每行从自己的边界下方出现",
+            "value": "lines"
+          },
+          {
+            "name": "autoSplit",
+            "effect": "字体或宽度变化后重新拆分",
+            "value": "true"
+          },
+          {
+            "name": "stagger",
+            "effect": "字短行长，间隔要分别设",
+            "value": "0.05 到 0.28 秒"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "字体没加载就分行",
+            "fix": "等 document.fonts.ready，或用 autoSplit"
+          },
+          {
+            "wrong": "重拆后旧动画还在",
+            "fix": "在 onSplit 里创建并返回新动画"
+          },
+          {
+            "wrong": "拆字后读屏重复朗读",
+            "fix": "保留插件的 aria 设置并实际测试"
+          }
+        ],
+        "timing": "交给暂停的 GSAP 时间线，按秒定位",
+        "export": "逐帧截图；换字后重新检查断行"
+      },
+      "fit": {
+        "types": "片头标题、歌词、引言",
+        "assets": "3 到 25 个字的短文案"
+      },
+      "unfit": [
+        "整页正文",
+        "连写文字被逐字拆开"
+      ],
+      "cases": [
+        {
+          "title": "走远路回家",
+          "scene": "三行大字从各自底线下升起",
+          "motion": "行距不变，最后一个词稍后到位",
+          "use": "散文片头"
+        },
+        {
+          "title": "这一句最重要",
+          "scene": "整句先排好",
+          "motion": "两个关键词弹出放大，其余字退开，再回原位",
+          "use": "演讲片段"
+        }
+      ]
+    }
+  }
+}

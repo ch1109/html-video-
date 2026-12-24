@@ -1,0 +1,266 @@
+{
+  "id": "E003",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "中文先读完，句下红线缩短下移，变成英文译文开头的小横杠",
+      "plain": "第一行大字从左向右露出来，下面跟着画一条同宽的红线。红线往左收成一小段，再向下走半行，停住时译文就在它右边淡淡出现。两种语言轮流说话，不会抢着读。",
+      "pro": "下划线作为跨语言的延续元素。原文擦出后线段画满，再缩为约 3% 画宽的引导短杠并下移，译文以淡入接续。",
+      "principle": "线从原句走到译文，等于用手指带人看下一行。原文和译文的关系不用再解释。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "left",
+        "tone": "light",
+        "tempo": "slow"
+      },
+      "aliases": [
+        "中英双语字幕",
+        "下划线变破折号",
+        "译文跟着出来",
+        "双语对照动画",
+        "线条带到下一行"
+      ],
+      "terms": [
+        {
+          "zh": "延续元素",
+          "en": "continuity element",
+          "note": "从上一步留到下一步的东西"
+        },
+        {
+          "zh": "引导短杠",
+          "en": "lead dash",
+          "note": "放在译文前的小横线"
+        },
+        {
+          "zh": "擦出",
+          "en": "wipe reveal",
+          "note": "从一边慢慢露出"
+        }
+      ],
+      "core": [
+        "原文读完才出译文",
+        "同一条线完成两件事",
+        "译文明显小于原文",
+        "两种语言左侧对齐关系固定"
+      ],
+      "mistakes": [
+        "两行同时出现",
+        "红线消失后又另画一条短杠",
+        "译文和原文一样大",
+        "线走到译文前文字已经读不到"
+      ],
+      "build": [
+        "米白底 {c:#f4f1ea}",
+        "原文：深黑 {c:#1b1b1d} 特粗，左缘 x 15%，中心 y 30%，字高约 17%",
+        "红线 {c:#d8402a}：先与原文同宽，位于 y 42%；后缩到约 3% 宽，移到译文行",
+        "译文：灰 {c:#5a5a60} 细体，左缘 x 20%，y 47%，字高约 7%",
+        "第二组沿用同一关系，整体在下方 y 68% 到 85%"
+      ],
+      "phases": [
+        {
+          "from": 0.025,
+          "to": 0.1875,
+          "action": "原文从左到右露出",
+          "how": "0.65 秒匀速"
+        },
+        {
+          "from": 0.2,
+          "to": 0.25,
+          "action": "红线画满",
+          "trigger": "原文完整"
+        },
+        {
+          "from": 0.25,
+          "to": 0.3125,
+          "action": "红线缩短并下移",
+          "how": "0.25 秒"
+        },
+        {
+          "from": 0.3,
+          "to": 0.3625,
+          "action": "译文淡入",
+          "trigger": "短杠快要到位"
+        },
+        {
+          "from": 0.4125,
+          "to": 0.75,
+          "action": "第二句重复一次"
+        },
+        {
+          "from": 0.75,
+          "to": 0.8875,
+          "action": "四行一起停住"
+        }
+      ],
+      "dims": {
+        "layout": "大字在上小字在下，译文比原文向右缩进约 5%",
+        "type": "粗细和大小同时拉开，字高约 5 比 2",
+        "motion": "线的左端固定，右端收回，然后整体下移",
+        "rhythm": "译文在短杠移动后约 6 帧开始，不能提前",
+        "sound": "画线时可有极轻纸面声，译文出现不另加声"
+      },
+      "fit": {
+        "types": "双语访谈、诗歌、展览说明",
+        "stage": "开场引言或段落金句",
+        "seconds": "每组 1.6 到 3 秒",
+        "assets": "原文与核对过的译文"
+      },
+      "unfit": [
+        "语速很快的整段对白字幕",
+        "译文比原文长三倍以上"
+      ],
+      "cases": [
+        {
+          "title": "外婆的方言",
+          "scene": "大字写方言原话，短杠后面是普通话意思",
+          "motion": "说完停一秒才出译文",
+          "use": "家庭纪录"
+        },
+        {
+          "title": "咖啡豆标签",
+          "scene": "产地原名在上，中文读法在下",
+          "motion": "线从袋口画到标签",
+          "use": "包装展示"
+        },
+        {
+          "title": "双语诗集",
+          "scene": "上句停在画面，译句单独占用最后一拍",
+          "motion": "线缩短时配翻页",
+          "use": "出版宣传"
+        }
+      ],
+      "variants": [
+        {
+          "name": "注释版",
+          "keep": "线从原文走到下一行",
+          "change": "下一行换成名词解释",
+          "fit": "知识短片"
+        },
+        {
+          "name": "竖排版",
+          "keep": "延续元素",
+          "change": "线从文字左侧竖着缩短，译文在旁边竖列",
+          "fit": "古诗"
+        },
+        {
+          "name": "倒过来",
+          "keep": "先后顺序",
+          "change": "先出外文，再由短杠引出中文",
+          "fit": "外语课"
+        }
+      ],
+      "checks": [
+        "译文准确",
+        "译文出现时原文仍清楚",
+        "短杠与译文首字中线对齐"
+      ],
+      "limits": [
+        "每次只翻一句；译文须由懂两种语言的人核对"
+      ],
+      "free": [
+        "线的颜色可以跟说话人走"
+      ],
+      "shows": "完整演示了两次这个动作；左侧红轴线是画面装饰",
+      "en": {
+        "name": "Translation Hand-off",
+        "oneLine": "After the original line is read, its underline shortens and drops to become the dash that opens the translation",
+        "plain": "A large line wipes in, a red rule draws beneath it, then the rule shortens to a dash and moves down half a line. The translation fades in beside it, so the two languages take turns.",
+        "core": [
+          "The translation waits until the original is complete",
+          "One and the same line does both jobs",
+          "The translation is clearly smaller",
+          "Left alignment stays consistent"
+        ],
+        "mistakes": [
+          "Showing both lines at once",
+          "Removing the rule and drawing a new dash",
+          "Equal text sizes",
+          "Hiding the original before the translation is read"
+        ],
+        "build": [
+          "Cream ground {c:#f4f1ea}",
+          "Original: near-black {c:#1b1b1d}, heaviest weight, left x 15%, centre y 30%, height about 17%",
+          "Red rule {c:#d8402a}: full width of the original at y 42%, then about 3% wide beside the translation",
+          "Translation: grey {c:#5a5a60}, light weight, left x 20%, y 47%, height about 7%",
+          "A second pair repeats the relation between y 68% and 85%"
+        ],
+        "phases": [
+          {
+            "from": 0.025,
+            "to": 0.1875,
+            "action": "Original wipes in left to right",
+            "how": "0.65 s linear"
+          },
+          {
+            "from": 0.2,
+            "to": 0.25,
+            "action": "Rule draws",
+            "trigger": "original complete"
+          },
+          {
+            "from": 0.25,
+            "to": 0.3125,
+            "action": "Rule shortens and drops",
+            "how": "0.25 s"
+          },
+          {
+            "from": 0.3,
+            "to": 0.3625,
+            "action": "Translation fades in",
+            "trigger": "dash nearly in place"
+          },
+          {
+            "from": 0.4125,
+            "to": 0.75,
+            "action": "Second pair repeats"
+          },
+          {
+            "from": 0.75,
+            "to": 0.8875,
+            "action": "All four lines hold"
+          }
+        ],
+        "dims": {
+          "layout": "Large above small; translation indented by about 5%",
+          "motion": "The left end stays fixed while the right end retracts, then the dash drops",
+          "rhythm": "The translation starts about 6 frames after the dash begins to move"
+        },
+        "variants": [
+          {
+            "name": "Annotation",
+            "keep": "line leads to the next row",
+            "change": "the second row explains a term",
+            "fit": "knowledge videos"
+          },
+          {
+            "name": "Reversed order",
+            "keep": "strict turn-taking",
+            "change": "foreign text first, native text second",
+            "fit": "language lessons"
+          }
+        ],
+        "checks": [
+          "Translation is verified",
+          "Original stays readable while the translation appears",
+          "Dash aligns with the translation's mid-height"
+        ]
+      }
+    }
+  }
+}

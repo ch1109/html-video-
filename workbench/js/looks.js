@@ -1,8 +1,9 @@
 /** 风格与动效：发现、详情、比较、收录。整页与弹层共用同一套代码。 */
 import { looks, esc } from "./look-api.js";
 import { lookStage, transport } from "./look-stage.js";
+import { detailView } from "./look-detail.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, loadSelection } from "./look-mix.js";
-import { copy, openApply } from "./look-apply.js";
+import { openApply } from "./look-apply.js";
 import { api } from "./api.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
 import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
@@ -43,7 +44,7 @@ export async function mountLooks(host, ctx, env) {
   const body = root.querySelector(".lk-body"), names = Object.fromEntries(data.items.map((i) => [i.id, i]));
   // 离开后还在播的视频不会被浏览器回收，要主动停掉
   cleanups.push(() => root.querySelectorAll("video").forEach((x) => { x.pause(); x.removeAttribute("src"); x.load(); }));
-  const view = { data, names, ctx, env, cleanups, body, host };
+  const view = { data, names, ctx, env, cleanups, body, host, memory, edit: (a) => editDialog(view, a) };
   tray(root.querySelector(".lk-tray"), view);
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => data.samples[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
@@ -128,7 +129,7 @@ function discover(v) {
     body.querySelector(".lk-count").textContent = plain && !m.kind ? `${data.items.length} 条，${live.length} 条有完整样片` : `${rows.length} 条，${live.length} 条有完整样片`;
     const groups = new Map();
     rest.forEach((i) => { const g = hits || m.only ? "" : i.kind === "style" ? i.category : i.kind === "tech" ? (data.sketches[i.id] ? "技术：有动态示例" : "技术：先有提示词，视频待做") : KIND[i.kind]; groups.set(g, [...(groups.get(g) || []), i]); });
-    list.innerHTML = rest.length ? `<p class="lk-list-note">${rest.some((i) => data.sketches[i.id]) ? "以下是几秒的动态示意，只用来看个大概，不能换文案；技术条目点开有五条典型示例和提示词。" : "以下只有文字资料；可以推荐、借用、生成指令。"}</p>` + [...groups].map(([g, items]) =>
+    list.innerHTML = rest.length ? `<p class="lk-list-note">${rest.some((i) => data.sketches[i.id]) ? "以下是几秒的动态示意。点开可以实时播放，改文字和颜色；技术条目点开有五条典型示例、源码和提示词。" : "以下只有文字资料；可以推荐、借用、生成指令。"}</p>` + [...groups].map(([g, items]) =>
       `<div class="lk-group">${g ? `<h2>${esc(g)}</h2>` : ""}<ul${items.some((i) => data.sketches[i.id]) ? ' class="lk-sketches"' : ""}>${items.map((i) => `<li><button type="button" data-open="${i.id}">${data.sketches[i.id] ? `<video muted loop playsinline preload="none" aria-hidden="true" data-poster="${data.sketches[i.id].poster}" data-src="${data.sketches[i.id].loop}"></video>` : ""}<b>${esc(i.name)}</b><span class="mono">${i.id}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>`).join("")
       : rows.length ? "" : `<div class="lk-none"><p>${m.only === "favorites" ? "还没有收藏。打开任意一条，点“收藏”就会出现在这里。" : m.only === "recent" ? "还没有用过。应用到作品后会记在这里。" : "没有符合的条目。"}</p>${m.only ? "" : `<button type="button" class="btn" data-a="reset">清除条件</button>`}</div>`;
     v.listStop?.();
@@ -156,7 +157,7 @@ function discover(v) {
   body.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.open) { m.scroll = scroller(body)?.scrollTop || 0; return env.go({ id: b.dataset.open }); }
+    if (b.dataset.open) { m.scroll = scroller(body)?.scrollTop || 0; m.dims = (b.dataset.dims || "").split(",").filter(Boolean); return env.go({ id: b.dataset.open }); }
     if (b.dataset.cmp) { const on = m.compare.includes(b.dataset.cmp); if (!on && m.compare.length > 2) return ctx.toast("最多同时比较三个"); m.compare = on ? m.compare.filter((x) => x !== b.dataset.cmp) : [...m.compare, b.dataset.cmp]; patchMix({}); body.querySelectorAll(`[data-cmp="${b.dataset.cmp}"]`).forEach((x) => { x.setAttribute("aria-pressed", !on); x.textContent = on ? "加入比较" : "已加入比较"; }); }
     if ("kind" in b.dataset || b.dataset.only) {
       m.kind = b.dataset.kind || ""; m.only = b.dataset.only || "";
@@ -213,143 +214,13 @@ function drawFound(host, v) {
   host.innerHTML = `<div class="lk-heard">${(r.heard || []).map((h) => `<span>${esc(h)}</span>`).join("")}${r.excluded ? `<small>按“不要”排除了 ${r.excluded} 种</small>` : ""}</div>
     ${r.message ? `<p class="lk-list-note">${esc(r.message)}</p>` : ""}
     <div class="lk-three">${r.items.map((i, n) => `<article>
-      ${films[n]?.loop ? `<button type="button" class="lk-play-area" data-open="${i.id}" aria-label="打开 ${esc(i.name)}"><video muted loop playsinline${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} src="${films[n].loop}" poster="${films[n].poster}"></video></button>` : `<div class="lk-blank"><p>${esc(i.visual)}</p><small>还没有动态样片</small></div>`}
-      <h2><button type="button" data-open="${i.id}">${esc(i.name)}</button> <span class="mono">${i.id}</span>${!i.hasSample && films[n] ? ` <small class="lk-tag">示意</small>` : ""}</h2>
+      ${films[n]?.loop ? `<button type="button" class="lk-play-area" data-open="${i.id}" data-dims="${(i.dims || []).join(",")}" aria-label="打开 ${esc(i.name)}"><video muted loop playsinline${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} src="${films[n].loop}" poster="${films[n].poster}"></video></button>` : `<div class="lk-blank"><p>${esc(i.visual)}</p><small>还没有动态样片</small></div>`}
+      <h2><button type="button" data-open="${i.id}" data-dims="${(i.dims || []).join(",")}">${esc(i.name)}</button> <span class="mono">${i.id}</span>${!i.hasSample && films[n] ? ` <small class="lk-tag">示意</small>` : ""}</h2>
       <p>${esc(i.why.join("；"))}。</p>
       <dl><dt>不同在</dt><dd>${esc(i.difference)}</dd>${i.conditions.length ? `<dt>前提</dt><dd>${esc(i.conditions.join("；"))}</dd>` : ""}${i.risks.length ? `<dt>要留意</dt><dd>${esc(i.risks.join("；"))}</dd>` : ""}<dt>制作成本</dt><dd>${esc(i.cost)}，${esc(i.costNote)}</dd></dl></article>`).join("")}</div>
+    ${r.also?.length ? `<div class="lk-also"><h2>也可以单独用这些动作和技术</h2><ul>${r.also.map((i) => `<li><button type="button" data-open="${i.id}"><b>${esc(i.name)}</b> <span class="lk-tag">${KIND[i.kind]}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>` : ""}
     <p class="lk-fine">推荐由本机规则按标签匹配，标签来自 AI 推断，未逐条经人确认。${canCompare.length > 1 ? `<button type="button" class="btn btn-sm" data-a="cmp3" data-ids="${canCompare.join(",")}">用同一段文案比较</button>` : ""}</p>`;
 }
-
-// ---------------------------------------------------------------- 详情
-
-/** 换上统一测试内容；与后端 test_params 同一规则：数字没给就归零，不让旧数字配上新文案。 */
-function testValue(p, t) {
-  const x = t && p.role ? t.text[p.role] : undefined;
-  if (p.type === "number") return t && p.role && "max" in p ? Math.min(p.max, Math.max(p.min, typeof x === "number" ? x : 0)) : null;
-  return x ? String(x).slice(0, p.max || 200) : t && p.role === "quote" ? "" : null;
-}
-
-/** 技术示例怎么来的，如实写在画面下面 */
-const BASIS = { real: "由这项技术真实运行", asset: "运行官方示例素材", simulated: "模拟画面，不是这项技术的真实输出", pending: "还没有视频，先看提示词" };
-const basisOf = (x) => BASIS[x.loop ? x.basis : "pending"];
-const demoNote = (x) => [basisOf(x), x.loop && x.note.replace(/。$/, ""), x.package && `所用工具：${x.package}`, x.license && `授权：${x.license}`].filter(Boolean).join("。") + "。";
-const demoFilm = (a, x) => x.loop ? `<video class="lk-sketch" muted loop playsinline controls${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} aria-label="${esc(a.name)}：${esc(x.name)}" poster="${x.poster}" src="${x.loop}"></video>`
-  : `<div class="lk-blank"><p>${esc(x.text)}</p><small>这条还没有视频</small></div>`;
-const demoStage = (a, demos) => { const x = demos.find((q) => q.loop) || demos[0]; return `<div class="lk-stage lk-demo-stage">${demoFilm(a, x)}</div><p class="lk-fine lk-demo-note">${esc(demoNote(x))}</p>`; };
-function demoList(demos) {
-  const on = demos.find((q) => q.loop) || demos[0];
-  return `<section class="lk-demos" aria-label="典型示例"><h2>五条典型示例</h2><ol>${demos.map((x) => `<li><button type="button" class="lk-demo" data-demo="${x.id}" aria-pressed="${x === on}">
-      ${x.poster ? `<img src="${x.poster}" alt="" width="96" height="54" loading="lazy">` : `<span class="lk-demo-none" aria-hidden="true">待做</span>`}<b>${esc(x.name)}</b><small>${esc(x.text)}</small></button>
-      <button type="button" class="lk-link" data-prompt="${x.id}" aria-label="复制「${esc(x.name)}」的提示词">复制提示词</button></li>`).join("")}</ol></section>`;
-}
-
-async function detailView(v, id) {
-  const { body, data, env, ctx } = v;
-  const d = await looks.get(id), a = d.asset, s = d.sample, k = d.sketch, spec = a.spec || {};
-  if (!body.isConnected) return;
-  const fav = data.user.favorites.includes(id);
-  const basis = data.basis[a.provenance?.spec?.basis] || "";
-  const listOf = (title, rows) => rows?.length ? `<h3>${title}</h3><ul>${rows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-  const rel = (title, rows) => rows.length ? `<div><h3>${title}</h3><p>${rows.map((r) => `<button type="button" data-open="${r.id}"${r.hasSample ? ' class="has"' : ""}>${esc(r.name)}</button>`).join("")}</p></div>` : "";
-  body.innerHTML = `
-    <div class="lk-detail">
-      <div class="lk-stage-col">
-        <button type="button" class="lk-back" data-a="back">← 返回</button>
-        ${s ? `<div class="lk-stage"></div><div class="lk-transport"></div>
-          <div class="lk-stage-opts">
-            <div class="lk-tabs" role="group" aria-label="画幅">${s.aspects.map((x, i) => `<button type="button" data-aspect="${x}" aria-pressed="${!i}">${{ "16:9": "横屏", "9:16": "竖屏", "1:1": "方形" }[x]}</button>`).join("")}</div>
-            ${s.params.some((p) => p.role) ? `<label>测试内容 <select data-test><option value="">样片原文案</option>${data.tests.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>` : ""}
-          </div><p class="lk-fine lk-testnote">${esc(s.note)}</p>`
-        : d.hasCode ? `<div class="lk-stage lk-code"><div class="lk-blank"><p>这条收录了外部代码</p><small>会在隔离环境里运行：不能联网，也读不到工作台的内容。如果代码卡死，关掉这一页即可。</small><button type="button" class="btn" data-a="run">运行代码</button></div></div>`
-        : d.demos.length ? demoStage(a, d.demos)
-        : k ? `<div class="lk-stage"><video class="lk-sketch" muted loop playsinline controls${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} aria-label="${esc(a.name)} 效果示意" poster="${k.poster}" src="${k.loop}"></video></div>
-          <p class="lk-fine">效果示意：只用来看个大概，不能换文案，也不代表最终画质。${k.from !== id ? `画面取自配套风格「${esc(data.items.find((x) => x.id === k.from)?.name || k.from)}」。` : ""}${k.simplified ? "这是简化画面，不是真实渲染或实拍。" : ""}</p>`
-        : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role)}</p><small>还没有动态样片，这里只展示文字资料</small></div></div>`}
-        ${d.bindings.map((b) => `<p class="lk-fine">旧集锦里有一张同类试样「${esc(b.name)}」，关联待你确认。<button type="button" class="lk-link" data-a="plate" data-ref="${esc(b.ref)}">去看</button></p>`).join("")}
-      </div>
-      <div class="lk-info">
-        <p class="lk-id"><span class="mono">${id}</span> ${esc(a.category || KIND[a.kind])} · 第 ${a.revision} 版</p>
-        <h1>${esc(a.name)}</h1>
-        <p class="lk-line">${esc(a.visual || a.action || a.role)}</p>
-        ${a.use ? `<p class="lk-use">适合${esc(a.use)}</p>` : ""}${a.constraint ? `<p class="lk-use">约束：${esc(a.constraint)}</p>` : ""}
-        <div class="lk-acts">
-          ${a.kind === "style" ? `<button type="button" class="btn btn-primary" data-a="main">用作主风格</button>` : a.kind === "effect" ? `<button type="button" class="btn btn-primary" data-a="effect">加上这个动效</button>` : ""}
-          <button type="button" class="btn" data-a="fav" aria-pressed="${fav}">${fav ? "已收藏" : "收藏"}</button>
-          ${s ? `<button type="button" class="btn" data-a="cmp">比较</button>` : ""}
-          <button type="button" class="btn btn-ghost" data-a="edit">修改</button>
-        </div>
-        ${a.kind === "style" ? `<fieldset class="lk-borrow"><legend>只借其中一项</legend>${Object.entries(data.dims).filter(([k]) => !spec.dims || spec.dims[k]).map(([k, n]) => `<button type="button" data-dim="${k}" aria-pressed="${getMix().borrow[k] === id}" title="${esc(spec.dims?.[k] || "这一项还没有单独拆解，Agent 会按整体描述理解")}">${n}</button>`).join("")}</fieldset>` : ""}
-        ${s?.params.length ? `<details class="lk-fold" ${env.embedded ? "" : "open"}><summary>换成自己的文案</summary><form class="lk-params">${s.params.map((p) => field(p)).join("")}</form></details>` : ""}
-        ${d.demos.length ? demoList(d.demos) : Object.keys(spec).length ? `<details class="lk-fold"><summary>完整规格${basis ? `<small>${esc(basis)}</small>` : ""}</summary><div class="lk-spec">
-          ${spec.strategy ? `<p>${esc(spec.strategy)}</p>` : ""}${listOf("不能丢的特征", spec.core)}${listOf("可以调整", spec.adaptable)}
-          ${spec.dims ? `<h3>各项规则</h3><dl>${Object.entries(spec.dims).map(([k, x]) => `<dt>${data.dims[k]}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
-          ${spec.phases ? `<h3>动作顺序</h3><ol>${spec.phases.map((p) => `<li><span class="mono">${Math.round(p.from * 100)}–${Math.round(p.to * 100)}%</span> ${esc(p.action)}${p.trigger ? `<small>触发：${esc(p.trigger)}</small>` : ""}</li>`).join("")}</ol>` : ""}
-          ${listOf("留给 Agent 发挥", spec.free)}${listOf("避免", spec.avoid)}${listOf("做不到的", spec.limits)}</div></details>`
-          : `<p class="lk-fine">规格还没拆解，只有上面这句话。可以自己补，也可以请 Agent 拆解后由你确认。</p>`}
-        <details class="lk-fold"><summary>完成情况与来源</summary><ul class="lk-states">${Object.entries(d.stateNames).map(([k, n]) => `<li class="${d.states[k] ? "yes" : ""}">${n}<span class="sr-only">${d.states[k] ? "：是" : "：否"}</span></li>`).join("")}</ul>
-          <p class="lk-fine">来源：${esc(a.origin || "你收录的")}${a.license ? `；授权：${esc(a.license)}` : ""}${a.tech?.length ? `；可用技术：${esc(a.tech.join("、"))}` : ""}</p>
-          ${d.history.length ? `<ol class="lk-history">${d.history.slice().reverse().map((h) => `<li>第 ${h.revision} 版 · ${esc(h.at.slice(0, 16).replace("T", " "))} · ${esc(data.basis[h.basis] || "")} ${esc(h.note || "")}${h.revision !== a.revision ? ` <button type="button" class="lk-link" data-restore="${h.revision}">恢复这一版</button>` : ""}</li>`).join("")}${d.history[0].revision > 1 ? `<li>第 1 版 · 原库 <button type="button" class="lk-link" data-restore="1">恢复这一版</button></li>` : ""}</ol>` : ""}</details>
-        <div class="lk-related">${rel("搭配的动效", d.related.effects)}${rel("示例风格", d.related.example)}${rel("用到它的风格", d.related.usedByStyles)}${rel("用到它的动效", d.related.usedByEffects)}${rel("相近的", d.related.similar)}</div>
-      </div>
-    </div>`;
-  let stage, bar;
-  if (s) {
-    const host = body.querySelector(".lk-stage"), box = body.querySelector(".lk-transport"), cfg = { id, title: a.name, aspect: s.aspects[0], params: {} };
-    stage = lookStage(host, { ...cfg, onReady: (i) => bar?.setDuration(i.duration) });
-    bar = transport(box, { duration: s.duration, targets: () => [stage], fullscreen: () => stage.frame, audioUrl: s.audio });
-    v.cleanups.push(() => { bar.stop(); stage.destroy(); });
-    const form = body.querySelector(".lk-params");
-    body.querySelectorAll("[data-aspect]").forEach((b) => { b.onclick = () => { body.querySelectorAll("[data-aspect]").forEach((x) => x.setAttribute("aria-pressed", x === b)); stage.update({ aspect: b.dataset.aspect }); }; });
-    const test = body.querySelector("[data-test]");
-    if (test) test.onchange = () => {
-      const t = data.tests.find((x) => x.id === test.value);
-      s.params.forEach((p) => { const el = form.elements[p.key]; el.value = testValue(p, t) ?? p.default; });
-      if (t?.text.quote) for (const k of ["before", "after"]) if (form.elements[k]) form.elements[k].value = t.text[k] || "";
-      body.querySelector(".lk-testnote").textContent = [t?.note, s.note].filter(Boolean).join(" ");
-      form.oninput();
-    };
-    if (form) {
-      form.oninput = () => stage.update({ params: readParams(form, s.params) }, 350);
-      form.onsubmit = (e) => e.preventDefault();
-    }
-  }
-  body.onclick = async (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const act = b.dataset.a;
-    try {
-      if (b.dataset.open) return env.go({ id: b.dataset.open });
-      if (b.dataset.prompt) return copy(ctx, d.demos.find((x) => x.id === b.dataset.prompt).prompt, "已复制提示词");
-      if (b.dataset.demo) {
-        const x = d.demos.find((q) => q.id === b.dataset.demo), host = body.querySelector(".lk-demo-stage"), old = host.querySelector("video");
-        if (old) { old.pause(); old.removeAttribute("src"); old.load(); }
-        host.innerHTML = demoFilm(a, x);
-        body.querySelector(".lk-demo-note").textContent = demoNote(x);
-        body.querySelectorAll("[data-demo]").forEach((q) => q.setAttribute("aria-pressed", q === b));
-        // 窄屏时画面在列表上方，切换后要看得见
-        if (host.getBoundingClientRect().bottom < 80) host.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        return;
-      }
-      if (b.dataset.dim && getMix().style === id) return ctx.toast("它已经是主风格，各项都会用到");
-      if (b.dataset.dim) { toggleBorrow(b.dataset.dim, id); b.setAttribute("aria-pressed", getMix().borrow[b.dataset.dim] === id); }
-      if (b.dataset.restore) { await looks.act("restore", { id, revision: Number(b.dataset.restore), baseRevision: a.revision }); ctx.toast("已恢复，成为新的一版"); return env.go({ id }); }
-      if (act === "back") return env.go({});
-      if (act === "main") { patchMix({ style: id }); body.querySelectorAll("[data-dim]").forEach((x) => x.setAttribute("aria-pressed", false)); ctx.toast(`主风格换成「${a.name}」`); }
-      if (act === "effect") { const f = body.querySelector(".lk-params"); patchMix({ effect: id, params: f ? changedParams(f, s.params) : {} }); ctx.toast(`已加上「${a.name}」`); }
-      if (act === "fav") { const on = b.getAttribute("aria-pressed") !== "true"; data.user = await looks.act("favorite", { id, on }); b.setAttribute("aria-pressed", on); b.textContent = on ? "已收藏" : "收藏"; }
-      if (act === "cmp") { const other = [...memory.compare.filter((x) => x !== id), ...Object.keys(data.samples).filter((x) => x[0] === id[0] && x !== id)].slice(0, 1); return env.go({ compare: [id, ...other].join(",") }); }
-      if (act === "edit") editDialog(v, a);
-      if (act === "plate") { env.close?.(); ctx.navigate("looks", null, true, { plates: b.dataset.ref }); }
-      if (act === "run") { const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.title = "外部代码"; f.src = `/looks/code/${id}.html`; const box = body.querySelector(".lk-code"); box.replaceChildren(f); v.cleanups.push(() => f.remove()); }
-    } catch (err) { ctx.toast(err.message, true); }
-  };
-  body.onkeydown = (e) => { if (bar && e.key === " " && !/INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)) { e.preventDefault(); bar.toggle(); } };
-}
-const field = (p) => p.type === "choice" ? `<label>${esc(p.label)}<select name="${p.key}">${Object.entries(p.options).map(([k, n]) => `<option value="${k}"${k === p.default ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>`
-  : p.type === "number" ? `<label>${esc(p.label)}<input type="${p.max > 100 ? "number" : "range"}" name="${p.key}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.default}"></label>`
-  : (p.max || 0) > 40 ? `<label>${esc(p.label)}<textarea name="${p.key}" rows="2" maxlength="${p.max}">${esc(p.default)}</textarea></label>` : `<label>${esc(p.label)}<input name="${p.key}" maxlength="${p.max}" value="${esc(p.default)}"></label>`;
-const readParams = (form, params) => Object.fromEntries(params.map((p) => [p.key, p.type === "number" ? Number(form.elements[p.key].value) : form.elements[p.key].value]));
-const changedParams = (form, params) => Object.fromEntries(Object.entries(readParams(form, params)).filter(([k, x]) => x !== params.find((p) => p.key === k).default));
 
 // ---------------------------------------------------------------- 比较
 

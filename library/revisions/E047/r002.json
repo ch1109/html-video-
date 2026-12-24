@@ -1,0 +1,260 @@
+{
+  "id": "E047",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "眼睛先往那边看，头再跟过去，图表随后正好出现在视线落点",
+      "plain": "讲师本来看着你。眼珠先滑向右上，过一瞬头也转过去。你跟着看的时候，那块空地方弹出图表，像是被眼神叫出来的。",
+      "pro": "视线线索先导的内容揭示。眼球提前约 4 帧启动，头部随后以 0.4 秒跟随，目标内容在视线稳定后入场。",
+      "principle": "别人看哪里，我们会不自觉也看哪里。眼睛先走，就替画面预告了下一个位置。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "split",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "眼睛先看过去",
+        "眼神引导",
+        "看哪里哪里出现",
+        "主播转头看图表",
+        "视线带节奏"
+      ],
+      "terms": [
+        {
+          "zh": "视线线索",
+          "en": "gaze cue",
+          "note": "用眼神提示位置"
+        },
+        {
+          "zh": "提前量",
+          "en": "anticipation",
+          "note": "主要动作前先有一点动作"
+        },
+        {
+          "zh": "面部绑定",
+          "en": "facial rig",
+          "note": "能控制眼和头的模型"
+        }
+      ],
+      "core": [
+        "眼先头后",
+        "内容出现在视线方向",
+        "头停稳后内容才到位",
+        "讲完要看回镜头"
+      ],
+      "mistakes": [
+        "头和眼一起动，像机器",
+        "内容先出人才看",
+        "看的方向和图表位置不一致",
+        "一直盯着图不回头"
+      ],
+      "build": [
+        "示例讲师在左下，头中心约 (18%, 60%)，直径约画面高 31%",
+        "瞳孔横移约眼宽 25%，头部各层位移不同，五官比脸型多移约 2% 画宽",
+        "目标板在右，x 37% 到 94%、y 10% 到 79%，白底",
+        "重点柱 {c:#ff7a4a}，其余 {c:#a8bcd8}；背景 {c:#1c2c4a}"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.0875,
+          "action": "看着观众"
+        },
+        {
+          "from": 0.0875,
+          "to": 0.125,
+          "action": "眼珠转向目标",
+          "purpose": "预告位置"
+        },
+        {
+          "from": 0.15,
+          "to": 0.25,
+          "action": "头部跟随",
+          "trigger": "眼睛先到约 4 帧以上"
+        },
+        {
+          "from": 0.2625,
+          "to": 0.375,
+          "action": "目标内容出现",
+          "trigger": "视线稳定"
+        },
+        {
+          "from": 0.375,
+          "to": 0.825,
+          "action": "讲解，中途眨眼一次"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9625,
+          "action": "内容收起，眼和头回到正面"
+        }
+      ],
+      "dims": {
+        "layout": "视线方向留出空位，目标中心与眼睛连线不穿过文字",
+        "motion": "眼快、头慢、内容最后；三段有重叠但起点不同",
+        "camera": "固定中近景",
+        "rhythm": "眼约 0.15 秒，头约 0.4 秒，内容约 0.45 秒",
+        "sound": "人声在头转过去时提到目标，内容出现轻点一声"
+      },
+      "fit": {
+        "types": "虚拟讲师、口播、儿童节目",
+        "stage": "引出图表、物件或第二个人",
+        "seconds": "转场部分 1 到 2 秒",
+        "assets": "能单独控制眼和头的角色，或拍好眼神的真人"
+      },
+      "unfit": [
+        "看不见脸的画面",
+        "角色背对镜头"
+      ],
+      "cases": [
+        {
+          "title": "有人敲门",
+          "scene": "猫先看门口，主人才转头，门这时开",
+          "motion": "门开前安静一拍",
+          "use": "生活短片"
+        },
+        {
+          "title": "数据不对劲",
+          "scene": "主播先瞥一眼，再看回来，图上掉下一根柱",
+          "motion": "停顿比平时长",
+          "use": "财经"
+        },
+        {
+          "title": "找找看",
+          "scene": "小朋友眼睛往树上瞟，树上才显出松鼠",
+          "motion": "儿童绘本"
+        }
+      ],
+      "variants": [
+        {
+          "name": "只动眼睛",
+          "keep": "方向一致",
+          "change": "头不动，适合特写",
+          "fit": "悬疑"
+        },
+        {
+          "name": "两人对视",
+          "keep": "眼先头后",
+          "change": "一人看过去，另一人才入画",
+          "fit": "对话"
+        },
+        {
+          "name": "先看错",
+          "keep": "预告位置",
+          "change": "先看左边落空，再转到右边",
+          "fit": "喜剧"
+        }
+      ],
+      "checks": [
+        "眼早于头至少 4 帧",
+        "视线落点与内容重合",
+        "结尾看回镜头"
+      ],
+      "limits": [
+        "需要已绑定的角色；真人素材只能选用本来就拍到的眼神"
+      ],
+      "free": [
+        "眨眼时间和头转幅度可调"
+      ],
+      "shows": "完整演示眼、头、图表三段接力；人物和数据均为示意",
+      "en": {
+        "name": "Gaze Lead-in",
+        "oneLine": "The eyes move first, the head follows, and the chart appears exactly where the gaze lands",
+        "plain": "The presenter looks at you. The pupils slide to the upper right, then the head turns. As you follow, a chart opens in that empty place, as if called up by the look.",
+        "core": [
+          "Eyes before head",
+          "Content appears in the direction of the gaze",
+          "Content settles after the head stops",
+          "Look back at the viewer afterwards"
+        ],
+        "mistakes": [
+          "Turning eyes and head together",
+          "Showing content before the look",
+          "Gaze pointing elsewhere",
+          "Never returning to camera"
+        ],
+        "build": [
+          "Presenter at lower left, head near (18%, 60%), about 31% of height",
+          "Pupils shift about 25% of eye width; facial features travel about 2% of frame width more than the face",
+          "Target board x 37% to 94%, y 10% to 79%, white",
+          "Key bar {c:#ff7a4a}, others {c:#a8bcd8}; ground {c:#1c2c4a}"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.0875,
+            "action": "Looks at the viewer"
+          },
+          {
+            "from": 0.0875,
+            "to": 0.125,
+            "action": "Eyes turn to the target"
+          },
+          {
+            "from": 0.15,
+            "to": 0.25,
+            "action": "Head follows",
+            "trigger": "eyes have led by at least 4 frames"
+          },
+          {
+            "from": 0.2625,
+            "to": 0.375,
+            "action": "Content appears",
+            "trigger": "gaze is steady"
+          },
+          {
+            "from": 0.375,
+            "to": 0.825,
+            "action": "Explains, one blink"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9625,
+            "action": "Content closes, eyes and head return"
+          }
+        ],
+        "dims": {
+          "layout": "Leave empty space along the line of sight",
+          "motion": "Quick eyes, slower head, content last; starts are staggered",
+          "rhythm": "Eyes about 0.15 s, head 0.4 s, content 0.45 s"
+        },
+        "variants": [
+          {
+            "name": "Eyes only",
+            "keep": "matching direction",
+            "change": "the head stays still in close-up",
+            "fit": "suspense"
+          },
+          {
+            "name": "False look",
+            "keep": "location cue",
+            "change": "looks left at nothing, then right",
+            "fit": "comedy"
+          }
+        ],
+        "checks": [
+          "Eyes lead by 4 frames or more",
+          "Gaze meets the content",
+          "Ends looking at camera"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "T009",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:00:35",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "写清楚界面前后的样子，中间的移动由它补上",
+      "plain": "小卡片点开变成大页面，你只要说“这两个是同一个东西”。它会算出从哪到哪，图片和标题自己滑过去，其他项让开。",
+      "aliases": [
+        "卡片展开成详情",
+        "列表自动让位",
+        "标签底色滑动",
+        "删除后补位",
+        "按钮变形"
+      ],
+      "tech": {
+        "principle": "组件带 layout 或相同的 layoutId 时，库会比较前后位置，再用变形补出过渡。AnimatePresence 让元素做完退场再移除。",
+        "when": [
+          "React 界面里的展开、切换、排序",
+          "退场也需要动画"
+        ],
+        "whenNot": [
+          "不用 React 的复杂长时间线",
+          "元素数量很大且每帧都重排"
+        ],
+        "params": [
+          {
+            "name": "layoutId",
+            "effect": "名字一致才会当成同一个元素",
+            "value": "两端写同一个名字"
+          },
+          {
+            "name": "stiffness",
+            "effect": "越大越快到位",
+            "value": "约 260"
+          },
+          {
+            "name": "damping",
+            "effect": "越小回弹越多",
+            "value": "约 26"
+          },
+          {
+            "name": "AnimatePresence 的 mode",
+            "effect": "决定新旧内容同时、依次，还是先让位",
+            "value": "sync、wait、popLayout"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "列表用序号当 key",
+            "fix": "用稳定编号，否则会动错元素"
+          },
+          {
+            "wrong": "缩放时文字和圆角变形",
+            "fix": "给文字单独加 layout，圆角写进 style"
+          },
+          {
+            "wrong": "元素直接从页面删掉",
+            "fix": "包一层 AnimatePresence 并写 exit"
+          }
+        ],
+        "timing": "默认按真实时间播放；逐帧导出要接管它的时钟",
+        "export": "适合录制真实界面操作；做成片时用统一时钟逐帧推进"
+      },
+      "fit": {
+        "types": "应用演示、网页交互、产品界面片",
+        "assets": "卡片、列表、按钮"
+      },
+      "unfit": [
+        "长片叙事时间线",
+        "静态海报"
+      ],
+      "cases": [
+        {
+          "title": "点开雪山",
+          "scene": "三张风景卡，点中的一张放大成整页",
+          "motion": "图片和标题滑到新位置，另两张退下",
+          "use": "旅行应用"
+        },
+        {
+          "title": "把第三件事提前",
+          "scene": "抓起第三行拖到最上面",
+          "motion": "其他行弹簧般让出空位",
+          "use": "待办工具"
+        }
+      ]
+    }
+  }
+}

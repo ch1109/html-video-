@@ -1,0 +1,123 @@
+{
+  "id": "S213",
+  "kind": "style",
+  "revision": 4,
+  "base": 3,
+  "at": "2026-12-24T17:31:29",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.25,
+          "action": "转过第一个四分之一圈",
+          "state": "绳结从宽面转向窄面，彩色移到上下两端",
+          "purpose": "先让人发现颜色与角度有关",
+          "how": "先绕竖轴匀速自转，俯视为逆时针，{t:8} 一圈；再加整体倾斜：前倾角 = 20 度 + 11 度 × sin(转角)，侧倾角 = 6 度 × cos(转角)"
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "action": "转到背面",
+          "state": "从 {t:2} 的最窄处重新变宽，约 {t:2.7} 时彩色集中在下端弯处"
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "action": "继续转到另一侧",
+          "state": "{t:6} 再次到最窄，中段交叉处出现青色和金色"
+        },
+        {
+          "from": 0.75,
+          "to": 1.0,
+          "action": "回到起始角度",
+          "state": "末帧与首帧一致",
+          "purpose": "无缝循环"
+        }
+      ],
+      "en": {
+        "name": "Polarised Film",
+        "oneLine": "A nearly black object turns slowly; colour appears only where its surface reaches a grazing angle, while the text beside it stays calm",
+        "plain": "A black knot sits in the dark. Its front shows almost no colour; violet, teal, gold and rose film colours appear only along contours and bends. As it rotates at constant speed the colours flow with the angle: bright areas go dark and dark ones light up. The text on the right never moves and no coloured light touches it. One full turn loops seamlessly.",
+        "core": [
+          "Surfaces facing the camera are nearly black",
+          "Colour appears only at edges and bends and travels with rotation",
+          "No coloured light crosses the text",
+          "Constant rotation, seamless loop",
+          "The background is quieter than the object"
+        ],
+        "mistakes": [
+          "A rainbow texture glued to the object",
+          "Colour covering the whole object",
+          "Pure red, green and blue like gaming lights",
+          "Bouncing or uneven speed",
+          "Coloured light sweeping over text"
+        ],
+        "build": [
+          "Near-black background {p:bg} with an extremely faint lighter patch behind the object, below 5% brightness",
+          "Object: a trefoil torus knot (2, 3), ring to tube radius about 1.16 : 0.4, facing the camera at 0 s and pitched forward about 20°, centred at about (29%, 50%), about 80% of frame height; near-black #0d0d13, fairly smooth, reflecting three thin cool-white softboxes fixed in space",
+          "Film colour: let f = 1 − ｜normal·view｜. No colour below 0.45, fading in over about 0.1; violet #5729b8 at 0.45, teal #1a8cb3 at 0.62, gold #f2b85c at 0.79, rose #db4780 at 0.96, blended smoothly and added onto the black surface; fade to zero from 0.95 to 1",
+          "Title: left edge x 57.5%, vertically centred, off-white #efeef3, extra-bold sans, about 34% of the width: \"{p:title}\"",
+          "Subline: below the title, grey regular sans about 3.3% high: \"{p:sub}\""
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.25,
+            "action": "First quarter turn, from the wide side to the narrow side",
+            "how": "constant rotation about the vertical axis, counter-clockwise from above, one turn in {t:8}; pitch = 20° + 11° × sin(angle), roll = 6° × cos(angle)"
+          },
+          {
+            "from": 0.25,
+            "to": 0.5,
+            "action": "To the back",
+            "state": "widening again from the narrowest point at {t:2}; colour gathers at the lower bend at about {t:2.7}"
+          },
+          {
+            "from": 0.5,
+            "to": 0.75,
+            "action": "On to the other side, narrowest again at {t:6}, teal and gold at the crossings"
+          },
+          {
+            "from": 0.75,
+            "to": 1.0,
+            "action": "Back to the starting angle; last frame equals first"
+          }
+        ],
+        "dims": {
+          "layout": "Object on the left half, text on the right with darkness between; in portrait the object is above the text",
+          "type": "One extra-bold title and one small line, static, off-white and grey only",
+          "color": "Ninety percent near-black; a very small area of violet, teal, gold and rose, never pure primaries",
+          "material": "Smooth near-black surface whose colour depends on view angle, plus thin softbox reflections for volume",
+          "motion": "Constant rotation with a small synchronous sway; all colour movement comes from rotation",
+          "camera": "Locked camera, long-lens feel, weak perspective",
+          "rhythm": "Even speed throughout, no pauses"
+        },
+        "variants": [
+          {
+            "name": "White pearl",
+            "keep": "Angle-dependent colour, constant rotation",
+            "change": "Pale grey background, white object, half-strength colour",
+            "fit": "Beauty and weddings"
+          },
+          {
+            "name": "Logo reveal",
+            "keep": "Hide first, then show",
+            "change": "The object faces front exactly as the logo silhouette",
+            "fit": "Brand end cards"
+          }
+        ],
+        "checks": [
+          "Camera-facing surfaces show no colour",
+          "Colour travels across the surface during rotation",
+          "Text is static with no coloured light nearby",
+          "First and last frames match",
+          "No pure red, green or blue patches"
+        ]
+      }
+    }
+  }
+}

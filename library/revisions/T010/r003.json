@@ -1,0 +1,63 @@
+{
+  "id": "T010",
+  "kind": "tech",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T19:00:58",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "tech": {
+        "principle": "createTimeline 组织动作，stagger 按序号或网格距离分配延迟，svg 工具处理描线、形变和路径跟随。",
+        "when": [
+          "网页小动画、图标、网格错峰",
+          "想要体积小的动画库"
+        ],
+        "whenNot": [
+          "需要复杂布局过渡",
+          "需要三维相机编排"
+        ],
+        "params": [
+          {
+            "name": "stagger 的 grid / from",
+            "effect": "从哪一格向外扩散",
+            "value": "[17, 9] / 起点序号"
+          },
+          {
+            "name": "stagger 间隔",
+            "effect": "越大波走得越慢",
+            "value": "约 85 毫秒"
+          },
+          {
+            "name": "duration",
+            "effect": "注意单位不是秒",
+            "value": "毫秒，常用 240 到 1500"
+          },
+          {
+            "name": "ease",
+            "effect": "括号里的数越大，加减速越明显",
+            "value": "out(3)、inOut(2)"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "沿用旧版写法，直接把 anime 当函数调用",
+            "fix": "第 4 版改用 animate() 和 createTimeline()"
+          },
+          {
+            "wrong": "把秒数当毫秒传",
+            "fix": "seek 时乘以 1000"
+          },
+          {
+            "wrong": "形变两端的点数差很多",
+            "fix": "先把两条轮廓采样成相同点数"
+          }
+        ],
+        "timing": "autoplay 设为 false，用 seek(毫秒) 定位",
+        "export": "逐帧 seek 后截图"
+      }
+    }
+  }
+}

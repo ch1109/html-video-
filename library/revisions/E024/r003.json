@@ -1,0 +1,264 @@
+{
+  "id": "E024",
+  "kind": "effect",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "荧光笔先划出原句，再把它的副本牵到旁边放大，原来的地方留下框",
+      "plain": "左边先读到一段原文。黄色沿句子一行行划过，画完后原处出现细框。几条带着黄底的短语离开，沿小弧线走到右边排成大字，原文始终还在。",
+      "pro": "可追溯引用动效。复制层直接取原文逐字节点，按来源行与落点行分组移动；0.8 秒划线、每组 0.95 秒位移，源位置保留框线。",
+      "principle": "看着字从哪来，就知道引文没有另写一遍。原文留在旁边，观众随时能回去核对。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "split",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "从原文拉出一句话",
+        "荧光笔划重点",
+        "法条摘录",
+        "引文放大",
+        "文件里牵出文字"
+      ],
+      "terms": [
+        {
+          "zh": "可追溯",
+          "en": "traceable",
+          "note": "能看见内容从哪里来"
+        },
+        {
+          "zh": "定位框",
+          "en": "source frame",
+          "note": "原来位置的框"
+        },
+        {
+          "zh": "短语组",
+          "en": "phrase group",
+          "note": "一起移动的几个字"
+        }
+      ],
+      "core": [
+        "先划线后移动",
+        "移动的是逐字相同的副本",
+        "原文与定位框一直保留",
+        "短语整条走，途中能读"
+      ],
+      "mistakes": [
+        "右边重新打一句相近的话",
+        "字一颗颗乱飞",
+        "原文飞走后留下空白",
+        "还没读到就开始移动"
+      ],
+      "build": [
+        "浅灰底 #F3F3F1",
+        "原文在左，左缘 x 5%、上缘 y 34%、宽 40%，字高约 4%，颜色 #1b1b1b",
+        "荧光色 #FFC93C，位于每行文字下半部，高约为行框的 34%",
+        "大字落点在右，x 56% 到 92%、y 34% 到 84%，字高最多约画面 8%，颜色 #111",
+        "原句周围留 2 像素黄色细框，外扩约 0.3% 画宽"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "action": "先看见原文"
+        },
+        {
+          "from": 0.1,
+          "to": 0.26,
+          "action": "荧光沿句子逐行划过",
+          "how": "0.8 秒，两端稍慢"
+        },
+        {
+          "from": 0.25,
+          "to": 0.3,
+          "action": "原位细框出现",
+          "trigger": "划线快到末尾"
+        },
+        {
+          "from": 0.29,
+          "to": 0.7,
+          "action": "短语纸条依次飞到右侧并放大",
+          "trigger": "细框出现",
+          "how": "每条 0.95 秒缓入缓出，中段上抬约 2.4% 画高"
+        },
+        {
+          "from": 0.7,
+          "to": 1.0,
+          "action": "纸条底色退去，左右两处同时可读"
+        }
+      ],
+      "dims": {
+        "layout": "原文和放大句各占一侧；竖屏改为上下",
+        "type": "摘录用特粗，原文保持正常粗细",
+        "color": "只有引用处用黄色，正文其余不变",
+        "motion": "以短语为单位移动，字间距离稳定，不拆成单字乱飞",
+        "rhythm": "划线 0.8 秒，移动约 2 秒，最后停 1.5 秒以上",
+        "sound": "划线用轻微纸面声，每条落位一声很轻的点"
+      },
+      "fit": {
+        "types": "法规解读、新闻、学术讲解",
+        "stage": "引用原文并说明来源",
+        "seconds": "3 到 6 秒",
+        "assets": "核对过的原文、出处和页码"
+      },
+      "unfit": [
+        "没有原文出处的转述",
+        "一次引用超过 90 字"
+      ],
+      "cases": [
+        {
+          "title": "合同第七条",
+          "scene": "先划“提前三十日”，再牵到日历旁",
+          "motion": "三十天在日历上亮起",
+          "use": "普法短片"
+        },
+        {
+          "title": "病历里的一句话",
+          "scene": "医生手写字被划出，旁边换成清楚文字",
+          "motion": "标明是辨认结果",
+          "use": "医学纪录"
+        },
+        {
+          "title": "奶奶的菜谱",
+          "scene": "“少许盐”从泛黄纸上牵到锅边",
+          "motion": "锅里只落下三粒",
+          "use": "美食片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "图片摘取",
+          "keep": "保留来源框",
+          "change": "从照片里框出一块并放大",
+          "fit": "历史资料"
+        },
+        {
+          "name": "双来源对照",
+          "keep": "原文不离开",
+          "change": "两页各牵出一句放到中间",
+          "fit": "观点比较"
+        },
+        {
+          "name": "只划不牵",
+          "keep": "先划线",
+          "change": "不移动文字，镜头推近到原处",
+          "fit": "严肃文件"
+        }
+      ],
+      "checks": [
+        "副本与原文逐字相同",
+        "出处写清楚",
+        "原文和定位框没有消失"
+      ],
+      "limits": [
+        "扫描图需先标出每个字的位置；原句过长时拆成两次"
+      ],
+      "free": [
+        "纸条影子和每组间隔可调"
+      ],
+      "shows": "本动作有单独底版样片，原句可以直接替换",
+      "pairs": [
+        {
+          "id": "E055",
+          "why": "牵出后只给一个词托底",
+          "order": "先引用，再强调"
+        }
+      ],
+      "en": {
+        "name": "Quote Pull-out",
+        "oneLine": "A highlighter marks the source sentence, then an exact copy travels aside and enlarges while the original remains framed",
+        "plain": "Yellow moves through the original line by line. A thin frame appears, then whole highlighted phrases travel to the right and settle as large text. The source stays in place for checking.",
+        "core": [
+          "Highlight before moving",
+          "Move an exact copy",
+          "Keep the original and its frame visible",
+          "Move whole readable phrases"
+        ],
+        "mistakes": [
+          "Typing a paraphrase on the right",
+          "Scattering individual letters",
+          "Removing the source",
+          "Moving before the sentence is noticed"
+        ],
+        "build": [
+          "Light grey ground #F3F3F1",
+          "Source text left x 5%, top y 34%, width 40%, height about 4%, colour #1b1b1b",
+          "Highlighter #FFC93C on the lower part of each line, about 34% of its box height",
+          "Enlarged quote x 56% to 92%, y 34% to 84%, text up to about 8%, colour #111",
+          "Two-pixel yellow frame remains around the source with about 0.3% padding"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "See the source"
+          },
+          {
+            "from": 0.1,
+            "to": 0.26,
+            "action": "Highlight line by line",
+            "how": "0.8 s sine ease"
+          },
+          {
+            "from": 0.25,
+            "to": 0.3,
+            "action": "Source frame appears",
+            "trigger": "highlighting is nearly complete"
+          },
+          {
+            "from": 0.29,
+            "to": 0.7,
+            "action": "Phrase strips move and enlarge",
+            "trigger": "frame is visible",
+            "how": "0.95 s each with a small upward arc"
+          },
+          {
+            "from": 0.7,
+            "to": 1.0,
+            "action": "Strip backgrounds leave; both copies stay readable"
+          }
+        ],
+        "dims": {
+          "layout": "Source on one side, enlarged quote on the other; stack them in portrait",
+          "motion": "Move by phrase and keep character spacing stable",
+          "rhythm": "Highlight 0.8 s, travel about 2 s, hold at least 1.5 s"
+        },
+        "variants": [
+          {
+            "name": "Image excerpt",
+            "keep": "persistent source frame",
+            "change": "enlarge a selected part of a photo",
+            "fit": "archives"
+          },
+          {
+            "name": "Highlight only",
+            "keep": "source comes first",
+            "change": "the camera moves closer instead of moving text",
+            "fit": "formal documents"
+          }
+        ],
+        "checks": [
+          "Characters match exactly",
+          "The source is credited",
+          "The original never disappears"
+        ]
+      }
+    }
+  }
+}

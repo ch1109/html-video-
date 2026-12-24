@@ -1,0 +1,250 @@
+{
+  "id": "E011",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "颜色从证物所在处像药水一样向外散开，旁边的照片逐渐从旧单色变成真颜色",
+      "plain": "原本整张照片都是暗褐灰。手提包附近先显出红色，边缘不规则地往墙和柜子外扩，看到包以后才慢慢看清房间。物体一直没有动，只是颜色回来。",
+      "pro": "以目标遮罩为起点，噪声扩张阈值在 1.2 秒内覆盖画面。彩色与单色图共享完全相同的构图和轮廓，避免颜色换了形也换了。",
+      "principle": "视线先落到有颜色的一处，再跟着边界去找线索。东西没变，变的是我们终于看见它。",
+      "traits": {
+        "dir": "out",
+        "space": "flat",
+        "focus": "center",
+        "tone": "dark",
+        "tempo": "slow"
+      },
+      "aliases": [
+        "颜色扩散",
+        "老照片显影",
+        "证物先变彩色",
+        "暗房照片动画",
+        "色彩从中间出来"
+      ],
+      "terms": [
+        {
+          "zh": "显影",
+          "en": "develop",
+          "note": "图像慢慢显出来"
+        },
+        {
+          "zh": "噪声边缘",
+          "en": "noise edge",
+          "note": "边界有不规则颗粒"
+        },
+        {
+          "zh": "局部彩色",
+          "en": "selective colour",
+          "note": "只有一处先有颜色"
+        }
+      ],
+      "core": [
+        "颜色从指定目标开始",
+        "单色与彩色逐点对齐",
+        "扩张边缘不规则",
+        "目标轮廓全程不变"
+      ],
+      "mistakes": [
+        "颜色从画面中间平均扩散",
+        "彩图与旧图人物位置不同",
+        "边缘像普通圆形",
+        "目标在变色时也移动"
+      ],
+      "build": [
+        "单色画面 {c:#1a0f0c} 到 {c:#d8ccba}",
+        "目标手提包约 (50%, 61%)，宽约 18%、高约 30%；彩色为 {c:#d8281c}",
+        "第一处颜色约占目标 40%，向外扩至墙 {c:#c8b89a}、地 {c:#6a4a34} 和柜 {c:#5a6a5a}",
+        "细颗粒全屏，边缘不规则度约为直径 8%；四角约暗 15%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "action": "读旧照片"
+        },
+        {
+          "from": 0.1,
+          "to": 0.4,
+          "action": "目标先显出颜色",
+          "trigger": "解说指向目标"
+        },
+        {
+          "from": 0.4,
+          "to": 0.675,
+          "action": "色彩扩到周围",
+          "how": "缓入缓出，边界带颗粒"
+        },
+        {
+          "from": 0.675,
+          "to": 0.85,
+          "action": "停住看颜色关系"
+        },
+        {
+          "from": 0.85,
+          "to": 0.9875,
+          "action": "退回单色供循环"
+        }
+      ],
+      "dims": {
+        "layout": "目标起点周围留出能看清边界的区域，不裁掉轮廓",
+        "color": "底图统一低饱和，目标使用真实颜色，其他物体后变色",
+        "motion": "只有颜色遮罩扩张，照片与目标静止",
+        "rhythm": "目标先彩约 0.6 秒，再扩到整张约 1.2 秒",
+        "sound": "可用轻微显影水声，颜色落稳时停止"
+      },
+      "fit": {
+        "types": "纪录片、历史照片、悬疑线索",
+        "stage": "从旧照片中指认一件东西",
+        "seconds": "2.5 到 5 秒",
+        "assets": "同构图单色图、彩色图与目标遮罩"
+      },
+      "unfit": [
+        "没有可靠原色的物件",
+        "只需读一段文字的界面"
+      ],
+      "cases": [
+        {
+          "title": "旧车站的红伞",
+          "scene": "先只有伞有颜色，再慢慢看清雨和人",
+          "motion": "伞始终停住",
+          "use": "城市往事"
+        },
+        {
+          "title": "化石标本",
+          "scene": "先把关键纹路变成黄，再显出整个骨架",
+          "motion": "颜色按考证显示",
+          "use": "博物馆"
+        },
+        {
+          "title": "修复壁画",
+          "scene": "从剩下的一块原色向外推测修补范围",
+          "motion": "推测部分标注",
+          "use": "文保"
+        }
+      ],
+      "variants": [
+        {
+          "name": "轮廓先行",
+          "keep": "目标起点",
+          "change": "颜色只沿轮廓扩散，内部最后填满",
+          "fit": "插画"
+        },
+        {
+          "name": "反向褪色",
+          "keep": "真实位置不动",
+          "change": "全彩场景慢慢只剩一件证物",
+          "fit": "结尾"
+        },
+        {
+          "name": "时代层叠",
+          "keep": "同图对齐",
+          "change": "三张不同年代照片依次显出",
+          "fit": "城市史"
+        }
+      ],
+      "checks": [
+        "起始颜色准确",
+        "两图逐点对齐",
+        "边缘没有机械圆圈"
+      ],
+      "limits": [
+        "旧物颜色未知时只能标“推测复原”，不能当真颜色"
+      ],
+      "free": [
+        "边缘可以更粗或更细，但要从目标处开始"
+      ],
+      "shows": "完整展示从包到房间的扩散；包和房间是示意内容",
+      "en": {
+        "name": "Local Colour Development",
+        "oneLine": "Colour spreads from a chosen object through a still photo, turning an old monochrome picture into its full-colour version",
+        "plain": "The room begins brown and grey. The handbag regains colour first, with rough edges moving outwards to the wall and floor. Objects keep their exact positions while colour returns around them.",
+        "core": [
+          "Begin at the named target",
+          "Keep monochrome and colour photos aligned",
+          "Give the edge an irregular grain",
+          "Never move the target"
+        ],
+        "mistakes": [
+          "Spreading from the frame centre without a reason",
+          "Misaligning the colour photo",
+          "Using a clean circular mask",
+          "Moving the object while it develops"
+        ],
+        "build": [
+          "Monochrome photo from {c:#1a0f0c} to {c:#d8ccba}",
+          "Target handbag near (50%, 61%), about 18% by 30%, red {c:#d8281c}",
+          "First colour area covers about 40% of the target, then expands to wall {c:#c8b89a}, floor {c:#6a4a34} and cabinet {c:#5a6a5a}",
+          "Fine grain covers 100% of the picture; an uneven edge varies by about 8%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "Read the monochrome image"
+          },
+          {
+            "from": 0.1,
+            "to": 0.4,
+            "action": "Colour appears on the target",
+            "trigger": "narration identifies it"
+          },
+          {
+            "from": 0.4,
+            "to": 0.675,
+            "action": "Colour spreads outwards",
+            "how": "ease-in-out with grain at the edge"
+          },
+          {
+            "from": 0.675,
+            "to": 0.85,
+            "action": "Hold the developed picture"
+          },
+          {
+            "from": 0.85,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Keep both photos pixel-aligned; preserve the target's whole outline",
+          "motion": "Animate only the colour mask, never the object",
+          "rhythm": "Let the target read in colour for about 0.6 s before expanding"
+        },
+        "variants": [
+          {
+            "name": "Outline first",
+            "keep": "target-led reveal",
+            "change": "colour travels along the contour before filling it",
+            "fit": "illustration"
+          },
+          {
+            "name": "Fade away",
+            "keep": "aligned image",
+            "change": "a full-colour scene leaves only one piece of evidence",
+            "fit": "endings"
+          }
+        ],
+        "checks": [
+          "Colour begins on the target",
+          "Both images align",
+          "Unverified colour is labelled"
+        ]
+      }
+    }
+  }
+}

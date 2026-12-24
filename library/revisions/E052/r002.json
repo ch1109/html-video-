@@ -1,0 +1,243 @@
+{
+  "id": "E052",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "标题末尾的小图标脱离出来，越长越大盖满画面，盖满后就是下一章的底色",
+      "plain": "一行标题后面跟着个小圆点。读完后它先稍微移开，再飞快长大，从小点变成铺满全屏的颜色。旧标题被盖住，新标题在新底色上出现。",
+      "pro": "形状覆盖式转场。图标由行尾位移至画面中心附近并加速放大，直至覆盖四角；覆盖完成的一帧替换内容层。",
+      "principle": "旧画面里的小东西变成新画面，换章就有来历。整屏被同一种颜色盖住，正好藏起内容更换。",
+      "traits": {
+        "dir": "out",
+        "space": "flat",
+        "focus": "center",
+        "tone": "mid",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "圆点变大盖住屏幕",
+        "图标转场",
+        "颜色铺满换章",
+        "小图形放大成背景",
+        "从标点里长出下一页"
+      ],
+      "terms": [
+        {
+          "zh": "覆盖",
+          "en": "cover wipe",
+          "note": "用一块形状盖住旧画面"
+        },
+        {
+          "zh": "轮廓",
+          "en": "silhouette",
+          "note": "去掉细节后的外形"
+        },
+        {
+          "zh": "换层点",
+          "en": "swap frame",
+          "note": "偷偷换内容的那一帧"
+        }
+      ],
+      "core": [
+        "图标在旧画面里早就存在",
+        "覆盖超过四个角",
+        "换内容发生在完全盖住时",
+        "图标颜色等于新底色"
+      ],
+      "mistakes": [
+        "图标凭空出现",
+        "四角漏出旧画面",
+        "形状复杂，放大后全是碎边",
+        "新标题提前露出"
+      ],
+      "build": [
+        "每章单色底，标题左缘 x 14%，中心约 y 48%",
+        "图标初始约 (55%, 71%)，直径约画面高 7%，颜色为下一章底色",
+        "放大终点以画面中心 (50%, 50%) 为圆心，直径至少为对角线长度，约画面宽 115%",
+        "示例四色依次 {c:#f4e8d4}、{c:#c8503f}、{c:#f7d8a0}、{c:#2f5f6a}"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.12,
+          "action": "读标题，图标轻轻呼吸"
+        },
+        {
+          "from": 0.12,
+          "to": 0.25,
+          "action": "图标脱离并放大铺满，换到新章",
+          "trigger": "标题读完",
+          "how": "约 0.52 秒越来越快"
+        },
+        {
+          "from": 0.25,
+          "to": 0.37,
+          "action": "新章停住"
+        },
+        {
+          "from": 0.37,
+          "to": 1.0,
+          "action": "同样方法再换两次；示例末尾第四章继续放大，不接回开头"
+        }
+      ],
+      "dims": {
+        "layout": "图标放在标题末尾或下方，附近不放别的东西",
+        "color": "相邻两章底色差别要明显",
+        "motion": "先小幅移位再放大，中心逐渐走到画面中央",
+        "camera": "固定",
+        "transition": "盖满即换章，不再叠化",
+        "rhythm": "停留 1.5 到 3 秒，放大约 0.5 秒",
+        "sound": "放大时音调上扬，盖满一声闷落"
+      },
+      "fit": {
+        "types": "系列节目、课程目录、品牌片",
+        "stage": "章节之间",
+        "seconds": "转场 0.5 到 0.8 秒",
+        "assets": "外形简单的单色图标"
+      },
+      "unfit": [
+        "细线图标",
+        "新旧两章底色相同"
+      ],
+      "cases": [
+        {
+          "title": "四道家常菜",
+          "scene": "标题后的番茄长大成一锅汤",
+          "motion": "汤面平了，下一道菜名浮上来",
+          "use": "美食节目"
+        },
+        {
+          "title": "月相日历",
+          "scene": "句号变成月亮，盖住白天",
+          "motion": "夜里只剩虫声",
+          "use": "自然片"
+        },
+        {
+          "title": "播客分段",
+          "scene": "麦克风圆头放大成下一段底色",
+          "motion": "换嘉宾声音",
+          "use": "音频节目"
+        }
+      ],
+      "variants": [
+        {
+          "name": "收回版",
+          "keep": "覆盖四角",
+          "change": "盖满后又缩成新标题的标点",
+          "fit": "系列片"
+        },
+        {
+          "name": "异形图标",
+          "keep": "轮廓简洁",
+          "change": "圆点换成叶子或水滴",
+          "fit": "品牌"
+        },
+        {
+          "name": "照片窗口",
+          "keep": "图标先存在",
+          "change": "放大的是一张圆形照片",
+          "fit": "旅行"
+        }
+      ],
+      "checks": [
+        "盖满时四角无漏",
+        "换内容发生在盖满之后",
+        "图标颜色与新底一致"
+      ],
+      "limits": [
+        "图标形状要足够简单，放大后不露锯齿"
+      ],
+      "free": [
+        "图标可换成任何实心符号"
+      ],
+      "shows": "示例连续换四章，图标放大清楚可见；首尾不相接，循环时会跳",
+      "en": {
+        "name": "Icon Takeover",
+        "oneLine": "A small mark at the end of a title breaks away, grows until it covers the frame and becomes the next chapter's ground",
+        "plain": "A dot sits after the title. Once the title is read it shifts slightly, then grows rapidly until its colour fills the screen. The old title is covered and a new one appears on the new ground.",
+        "core": [
+          "The mark exists before the transition",
+          "Cover all four corners",
+          "Swap content only when fully covered",
+          "Mark colour equals the next ground"
+        ],
+        "mistakes": [
+          "A mark that appears from nowhere",
+          "Old picture showing in the corners",
+          "A detailed icon with ragged edges",
+          "New title visible too early"
+        ],
+        "build": [
+          "Flat colour per chapter, title left x 14%, centre near y 48%",
+          "Mark starts near (55%, 71%), about 7% of height, in the next ground colour",
+          "It ends centred at (50%, 50%) with a diameter of at least the frame diagonal, about 115% of width",
+          "Demo colours in order {c:#f4e8d4}, {c:#c8503f}, {c:#f7d8a0}, {c:#2f5f6a}"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.12,
+            "action": "Title is read, mark pulses gently"
+          },
+          {
+            "from": 0.12,
+            "to": 0.25,
+            "action": "Mark leaves and fills the frame",
+            "trigger": "reading ends",
+            "how": "about 0.52 s ease-in"
+          },
+          {
+            "from": 0.25,
+            "to": 0.37,
+            "action": "New chapter holds"
+          },
+          {
+            "from": 0.37,
+            "to": 1.0,
+            "action": "Same move twice more; the demo ends while the fourth chapter's mark grows, so it does not loop"
+          }
+        ],
+        "dims": {
+          "layout": "Keep the area around the mark empty",
+          "motion": "Small shift, then growth while the centre moves to mid-frame",
+          "transition": "Full cover is the chapter change, no dissolve",
+          "rhythm": "Hold 1.5 to 3 s, grow in about 0.5 s"
+        },
+        "variants": [
+          {
+            "name": "Return",
+            "keep": "cover all corners",
+            "change": "the colour shrinks into the next title's punctuation",
+            "fit": "series"
+          },
+          {
+            "name": "Photo window",
+            "keep": "mark exists first",
+            "change": "a round photo grows instead of a colour",
+            "fit": "travel"
+          }
+        ],
+        "checks": [
+          "Corners are covered",
+          "Swap happens after full cover",
+          "Colours match"
+        ]
+      }
+    }
+  }
+}

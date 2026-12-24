@@ -1,0 +1,228 @@
+{
+  "id": "S056",
+  "kind": "style",
+  "revision": 4,
+  "base": 3,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "米色空间里，积木一块块落下搭成第一站，红色包裹沿传送带滑进来，盖上一个黄色印记。包裹接着去下一站，新的台座从下方升起，模型又一块块搭好。走完四站，镜头拉远，四站连成一条斜线同时可见，左下角出现标题。",
+      "oneLine": "斜俯视的积木小世界里，同一件包裹沿传送带走过四站，每站搭好就盖一个章",
+      "pro": "三十度等距投影，没有透视缩小。每个方块只画三个可见面，用同一颜色的三档明度区分受光。镜头只做平移和一次缩放，由包裹的位置带动。",
+      "principle": "等距画法让远近物体一样大，流程里的每一站因此同等重要。同一件红色包裹始终在场，观众跟着它就知道顺序，不需要编号和箭头。",
+      "attention": "红色包裹是小面积的高饱和色，始终先被看到；积木落下的动作把视线留在当前站，拉远后沿斜线回看全程。",
+      "mood": "像看一套会自己搭好的积木，清楚、轻松，没有压力。",
+      "traits": {
+        "dir": "path",
+        "space": "axon",
+        "focus": "moving",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "斜着往下看的小模型",
+        "积木一块块搭起来",
+        "像沙盘一样讲流程",
+        "2.5D 小场景",
+        "包裹沿着传送带走"
+      ],
+      "terms": [
+        {
+          "zh": "等距投影",
+          "en": "isometric projection",
+          "note": "三个方向用同样比例，远处不会变小"
+        },
+        {
+          "zh": "三面明度",
+          "en": "three-tone shading",
+          "note": "顶面最亮、左面居中、右面最暗"
+        },
+        {
+          "zh": "跟随平移",
+          "en": "tracking pan",
+          "note": "镜头平着移动，始终让主体在画面里"
+        }
+      ],
+      "mistakes": [
+        "远处的站画得更小，等距关系被破坏",
+        "每一站换一个主角，看不出是同一件事",
+        "三个面颜色一样，立体感消失",
+        "镜头旋转，斜线对不齐",
+        "台座侧面的站名没跟着倾斜"
+      ],
+      "build": [
+        "背景暖米色 #e8e2d3；等距投影，水平轴与画面夹角 30 度，向右下和左下各一条",
+        "台座：四块同样大小的扁方块，顶面 #f7f1e3，边长 6.4 单位、厚 1.3 单位，彼此间隔 9.2 单位；近景时 1 单位约为短边的 8%",
+        "传送带：颜色 #c9bfa8，宽约 1.24 单位，从左上通到右下，穿过每块台座靠前的位置",
+        "站内积木：颜色取 #1f6f6b、#173f4a、#e2623b、#f0b429、#fffaee；第一站是叠放的合同与印章，第二站是仪器，第三站是三层柜，第四站是带柱子的小楼",
+        "明度：顶面用原色，左侧面乘 0.82，右侧面乘 0.62；落地影在右侧，深色 16% 不透明",
+        "包裹：#e2623b 的小方块，1 × 1 × 0.8 单位，中间一条米白胶带；每过一站顶面多一枚黄色小方印",
+        "站名：依次“{p:s1}”“{p:s2}”“{p:s3}”“{p:s4}”，印在台座左前侧面，随侧面倾斜 30 度，特粗黑体，深色 #1d2b2f",
+        "结尾：镜头拉远后四站约占 x 8% 到 92%；左下标题“{p:title}”，左缘 x 3.7%，字高约 9%，下面说明“{p:sub}”，底边 y 93%，字高约 3%"
+      ],
+      "fit": {
+        "types": "流程讲解、业务介绍、操作指引",
+        "topics": "物流、审批、生产、服务流程",
+        "stage": "中段讲步骤，或结尾回顾全程",
+        "seconds": "每站 2 到 2.5 秒，全片 9 到 14 秒",
+        "density": "3 到 5 站，每站一个短词",
+        "assets": "不需要图片，准备每站名称和对应道具",
+        "pace": "中速，盖章处可对准音乐重音"
+      },
+      "unfit": [
+        "步骤之间来回跳转的流程",
+        "需要展示真人或真实界面的内容",
+        "只有一个步骤"
+      ],
+      "cases": [
+        {
+          "title": "退货怎么办",
+          "scene": "四站是申请、寄回、验货、退款",
+          "motion": "包裹每过一站盖章，最后变成一枚硬币",
+          "use": "电商帮助视频"
+        },
+        {
+          "title": "一杯咖啡的路程",
+          "scene": "产地、烘焙、运输、门店四座小场景",
+          "motion": "麻袋沿传送带走，每站换一种容器",
+          "use": "品牌溯源短片"
+        },
+        {
+          "title": "新人入职第一天",
+          "scene": "前台、工位、会议室、食堂",
+          "motion": "工牌代替包裹，每站多一个贴纸",
+          "use": "公司内训开场"
+        }
+      ],
+      "variants": [
+        {
+          "name": "城市街区",
+          "keep": "等距画法、同一主角、跟随平移",
+          "change": "台座连成街道，站点换成建筑",
+          "fit": "城市服务、地图讲解",
+          "how": "传送带改成道路，包裹改成小车"
+        },
+        {
+          "name": "剖面楼层",
+          "keep": "积木搭建、三面明度",
+          "change": "四站竖着叠成一栋楼，主角乘电梯",
+          "fit": "组织架构、设施介绍",
+          "how": "镜头改为向上平移"
+        },
+        {
+          "name": "夜间版",
+          "keep": "构图与动作",
+          "change": "底改深蓝，窗口和印记发暖光",
+          "fit": "值班、物流夜运主题"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "S201",
+          "why": "流程走完后比较各站耗时",
+          "order": "流程在前，数据在后"
+        },
+        {
+          "id": "E051",
+          "why": "需要更从容的逐站停靠节奏",
+          "order": "替换镜头平移"
+        }
+      ],
+      "en": {
+        "name": "Isometric Miniature",
+        "oneLine": "In an isometric block world the same parcel rides a conveyor through four stations and is stamped at each",
+        "plain": "Blocks drop one by one to build the first station while a red parcel slides in and receives a yellow stamp. As it moves on, the next platform rises and builds itself. After four stations the camera pulls back to show the whole diagonal line and a title appears at lower left.",
+        "core": [
+          "Isometric view with no perspective shrinking",
+          "Models are assembled block by block from above",
+          "One object travels through every station"
+        ],
+        "mistakes": [
+          "Drawing distant stations smaller",
+          "Changing the travelling object between stations",
+          "Painting all three faces the same tone",
+          "Rotating the camera",
+          "Station names that do not follow the slanted side"
+        ],
+        "build": [
+          "Warm beige background #e8e2d3; isometric axes at 30° to the horizontal",
+          "Platforms: four identical slabs, top #f7f1e3, 6.4 units square and 1.3 thick, 9.2 units apart; in close view one unit is about 8% of the short edge",
+          "Conveyor: #c9bfa8, about 1.24 units wide, running from upper left to lower right through every platform",
+          "Models: solid blocks in #1f6f6b, #173f4a, #e2623b, #f0b429, #fffaee: stacked contracts and a seal, an instrument, a three-tier cabinet, a small columned building",
+          "Shading: top face full colour, left face × 0.82, right face × 0.62; ground shadow at 16% opacity",
+          "Parcel: #e2623b, 1 × 1 × 0.8 units with a cream tape; gains one small yellow stamp per station",
+          "Names {p:s1}, {p:s2}, {p:s3}, {p:s4} printed on the front-left side of each slab, slanted 30°, extra-bold",
+          "Ending: stations span x 8–92%; title \"{p:title}\" at x 3.7%, about 9% high, caption \"{p:sub}\" with its bottom at y 93%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.19,
+            "action": "The first station builds and the parcel is stamped"
+          },
+          {
+            "from": 0.19,
+            "to": 0.77,
+            "action": "The parcel moves on station by station",
+            "trigger": "the previous stamp is complete"
+          },
+          {
+            "from": 0.77,
+            "to": 0.87,
+            "action": "The camera pulls back until all four stations are visible"
+          },
+          {
+            "from": 0.85,
+            "to": 1.0,
+            "action": "The title appears and holds"
+          }
+        ],
+        "dims": {
+          "layout": "All objects share one isometric grid; the current station dominates while neighbours peek in; the ending reveals everything",
+          "color": "Warm grey ground, at most four solid colours, three tones per block",
+          "material": "Matte card or toy blocks without reflections or outlines",
+          "camera": "Pan with the travelling object, never rotate, pull back once at the end",
+          "motion": "Blocks fall into place about 0.13 s apart without bouncing"
+        },
+        "variants": [
+          {
+            "name": "City block",
+            "keep": "isometric view, one traveller, tracking pan",
+            "change": "platforms become streets and buildings",
+            "fit": "city services"
+          },
+          {
+            "name": "Cut-away tower",
+            "keep": "block building, three-tone faces",
+            "change": "stations stack vertically and the traveller rides a lift",
+            "fit": "organisation charts"
+          },
+          {
+            "name": "Night edition",
+            "keep": "composition and motion",
+            "change": "dark blue ground with warm glowing windows",
+            "fit": "night logistics"
+          }
+        ],
+        "checks": [
+          "Same block size everywhere",
+          "The parcel is always visible",
+          "Every station finishes building before the parcel leaves",
+          "Names stay readable"
+        ]
+      }
+    }
+  }
+}

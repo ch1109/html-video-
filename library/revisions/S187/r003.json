@@ -1,0 +1,231 @@
+{
+  "id": "S187",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "左边是傍晚的城市，占画面七成，一只手握住车门；右边是另一座城的白天，压暗等着。{t:1.2} 起车门加速关上，最快的一瞬间画面换主次，右边占到七成，另一只手沿同一方向打开门。随后两边慢慢变成各占一半，中间的话从底部刻度带里展开。",
+      "oneLine": "两座城并排共用一条地平线，左边关上车门的动作，由右边打开门的动作接住",
+      "pro": "分屏匹配剪辑。两段画面机位、焦距、地平线完全一致，在动作速度最高处硬切主次。底部连续的时间刻度贯穿两地，说明发生在同一刻。",
+      "principle": "眼睛会顺着快速运动的方向继续看，切点落在最快处时，观众把两个动作读成一个。地平线不动，空间换了也不会觉得跳。",
+      "attention": "先看占七成的亮侧，跟着门的方向滑向另一侧；切换后落在新的亮侧，最后被底部展开的话带到中间。",
+      "mood": "远隔两地却同步，带一点牵挂。",
+      "traits": {
+        "dir": "right",
+        "space": "real",
+        "focus": "split",
+        "tone": "dark",
+        "tempo": "burst"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "两个城市同时发生",
+        "左右分屏对照",
+        "关门接开门的转场",
+        "异地同步",
+        "一个动作跨两个地方"
+      ],
+      "terms": [
+        {
+          "zh": "分屏",
+          "en": "split screen",
+          "note": "两个画面同时出现在一屏"
+        },
+        {
+          "zh": "动作匹配剪辑",
+          "en": "match on action",
+          "note": "前后镜头用同一个动作接上"
+        },
+        {
+          "zh": "声音先入",
+          "en": "J-cut",
+          "note": "下一段的声音早于画面出现"
+        }
+      ],
+      "mistakes": [
+        "两边地平线高低不一，像两张无关的照片",
+        "切在动作停住之后，接不上",
+        "用渐变过渡，动作的力断了",
+        "两边亮度一样，不知道先看哪边",
+        "刻度分成两条，看不出是同一刻"
+      ],
+      "build": [
+        "画面底部 17% 是深色刻度带 #0d0e12，上方 83% 是两段并排画面，中间一条 6 像素暗缝",
+        "主次：当前一侧占宽 70%、正常亮度；另一侧占 30%，亮度压到一半；结尾各占 50%、亮度相同",
+        "左侧画面：傍晚城市，车身深蓝，深色衣袖的手从左下伸向车门；右侧画面：白天的海滨小城，黄色车身，同样位置的手把门打开；两边车身底线和地平线等高",
+        "刻度：97 条米白 #f4efe4 竖线横贯全宽，每 12 条一条长线；一根 6 像素黄色指针 #f0b51e 从 x 2% 匀速走到 x 98%",
+        "时间：左下“{p:timeA}”加地名“{p:placeA}”，右下“{p:timeB}”加地名“{p:placeB}”，等宽粗体，字高约 6.8%，地名约为一半；当前一侧全亮，另一侧 45%",
+        "中间的话：“{p:line}”，黄色特粗，居中，字高约 5.5%，在刻度带内从中间向两边展开",
+        "右上角小字：“{p:note}”，白色，字高约 2%"
+      ],
+      "fit": {
+        "types": "人物短片、品牌故事、旅行片",
+        "topics": "异地、跨国协作、时差",
+        "stage": "开场建立关系，或中段转换地点",
+        "seconds": "5 到 9 秒",
+        "density": "两个地点、两个时间、一句话",
+        "assets": "两段机位和焦距一致的画面，动作首尾能接上",
+        "pace": "前段铺垫，切点对准一个重音"
+      },
+      "unfit": [
+        "只有一个地点的内容",
+        "两段素材机位差别大，对不上地平线",
+        "需要在画面里放大量说明文字"
+      ],
+      "cases": [
+        {
+          "title": "远程团队的一天",
+          "scene": "左边合上电脑，右边翻开电脑",
+          "motion": "屏幕合到一半时切换，刻度走过八小时",
+          "use": "招聘视频"
+        },
+        {
+          "title": "父母与孩子",
+          "scene": "左边厨房关灯，右边宿舍开灯",
+          "motion": "灯绳往下拉的瞬间互换主次",
+          "use": "节日短片"
+        },
+        {
+          "title": "两地门店同时开业",
+          "scene": "左右各一扇卷帘门",
+          "motion": "左边拉到顶时右边开始拉起",
+          "use": "开业预告"
+        }
+      ],
+      "variants": [
+        {
+          "name": "四季同框",
+          "keep": "共用地平线、动作接力",
+          "change": "两地换成同一地点的两个季节",
+          "fit": "旅游、农业主题",
+          "how": "接力动作换成伸手接雪和接叶子"
+        },
+        {
+          "name": "上下分屏",
+          "keep": "主次互换、刻度贯穿",
+          "change": "地平线改为画面中线，上下各一地，下方镜像",
+          "fit": "竖屏故事"
+        },
+        {
+          "name": "三地接力",
+          "keep": "动作匹配、同一刻度",
+          "change": "依次增加第三处，每次仍只亮一侧",
+          "fit": "全球活动预告"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E008",
+          "why": "切点直接用这条动效",
+          "order": "动作铺垫两秒后触发"
+        },
+        {
+          "id": "S230",
+          "why": "两地故事之后按时间回顾",
+          "order": "分屏在前，长桌在后"
+        }
+      ],
+      "en": {
+        "name": "Two Cities, One Moment",
+        "oneLine": "Two cities share one horizon; a car door closing on the left is answered by a door opening on the right",
+        "plain": "The dusk city on the left fills 70% of the frame while a hand grips a car door; the daytime city on the right waits, dimmed. From {t:1.2} the door swings shut, and at its fastest moment the sides swap dominance and another hand opens a door in the same direction. The two views then settle to equal halves and a line of text unfolds from the time ruler.",
+        "core": [
+          "Both views share one horizon",
+          "One time ruler runs through both cities",
+          "The motion keeps its direction across the cut",
+          "Dominance changes by a cut, never a fade"
+        ],
+        "mistakes": [
+          "Horizons at different heights",
+          "Cutting after the action has stopped",
+          "Cross-fading the swap",
+          "Both sides equally bright so nothing leads",
+          "Two separate rulers"
+        ],
+        "build": [
+          "The bottom 17% is a dark ruler strip #0d0e12; the upper 83% holds two adjoining views with a 6 px dark seam",
+          "Dominance: the active side takes 70% of the width at full brightness, the other 30% at half brightness; the ending is 50/50",
+          "Left view: dusk city, dark blue car, a sleeved arm reaching from lower left; right view: daytime coastal town, yellow car, the arm in the same position opening the door; matching ground lines",
+          "Ruler: 97 cream ticks #f4efe4 across the full width, every twelfth longer; a 6 px yellow pointer #f0b51e travels steadily from x 2% to x 98%",
+          "Times: \"{p:timeA}\" {p:placeA} bottom left, \"{p:timeB}\" {p:placeB} bottom right, bold tabular numerals about 6.8% high; the inactive side at 45% opacity",
+          "Line \"{p:line}\": yellow, extra-bold, centred, about 5.5% high, opening from the middle outward",
+          "Note \"{p:note}\" at top right, white, about 2% high"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.17,
+            "action": "Left city set-up, the door is open"
+          },
+          {
+            "from": 0.17,
+            "to": 0.343,
+            "action": "The door accelerates shut"
+          },
+          {
+            "from": 0.343,
+            "to": 0.51,
+            "action": "The right-hand door opens in the same direction",
+            "trigger": "the left door reaches top speed"
+          },
+          {
+            "from": 0.58,
+            "to": 0.7,
+            "action": "The views settle to equal halves and equal brightness"
+          },
+          {
+            "from": 0.64,
+            "to": 1.0,
+            "action": "The line of text appears and holds"
+          }
+        ],
+        "dims": {
+          "layout": "The active side takes 70% and the dimmed side 30%; they swap at the cut and end at half each; a dark ruler carries both times",
+          "camera": "Two locked cameras with identical position, focal length and subject size",
+          "motion": "Cut away while the first action is fastest, enter the second at the same speed and decelerate",
+          "transition": "Hard cut at the peak of the action",
+          "rhythm": "2–2.5 s of build-up, at least 1.5 s of rest after the cut"
+        },
+        "variants": [
+          {
+            "name": "Two seasons",
+            "keep": "shared horizon, relay action",
+            "change": "one place in two seasons",
+            "fit": "travel and farming"
+          },
+          {
+            "name": "Stacked split",
+            "keep": "dominance swap, single ruler",
+            "change": "views above and below the centre line",
+            "fit": "portrait stories"
+          },
+          {
+            "name": "Three cities",
+            "keep": "match on action, one ruler",
+            "change": "add a third place, still lighting one side at a time",
+            "fit": "global events"
+          }
+        ],
+        "checks": [
+          "Horizons align",
+          "The swap happens at peak speed",
+          "The pointer never jumps",
+          "Both times stay readable"
+        ]
+      }
+    }
+  }
+}

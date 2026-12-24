@@ -1,0 +1,229 @@
+{
+  "id": "E015",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "选中的图标往外鼓，两边邻居按远近让开，颜色内容随当前项目更新",
+      "plain": "光标沿托盘走，停在哪个图标，那个就变大往右伸。紧挨着的也动一点，远处几乎不动。右边内容颜色跟着换，返回时像水波一样回原位。",
+      "pro": "以当前索引计算邻项衰减：峰值图标横移约 7% 画宽、尺寸由 8% 升至约 15% 画高，邻项按距离递减，内容色同步离散切换。",
+      "principle": "一眼就能看出“选的是哪个”。邻项让开也给大的腾地方，不会挤成一堆。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "图标展开",
+        "旁边图标让位",
+        "像苹果程序坞",
+        "选到哪个哪个变大",
+        "侧边栏切换"
+      ],
+      "terms": [
+        {
+          "zh": "邻项",
+          "en": "neighbour",
+          "note": "紧挨着的元素"
+        },
+        {
+          "zh": "衰减",
+          "en": "falloff",
+          "note": "离得越远动得越少"
+        },
+        {
+          "zh": "焦点态",
+          "en": "focus state",
+          "note": "当前正在选的样子"
+        }
+      ],
+      "core": [
+        "当前图标最大",
+        "邻项按距离变化",
+        "有清楚间隙",
+        "当前内容与图标对应"
+      ],
+      "mistakes": [
+        "所有图标一起变大",
+        "大图标盖住内容",
+        "选完后不回去",
+        "只变颜色却没有主次"
+      ],
+      "build": [
+        "浅色底 {c:#dfe7ee} 到 {c:#f3ece4}",
+        "左侧托盘 x 3% 到 13%，高约画面 90%，七个图标垂直排列",
+        "普通图标约画面高 8%，焦点约 15%，最多向右移约 7% 画宽",
+        "内容窗 x 23% 到 94%、y 11% 到 89%，标题条和卡片变成图标颜色"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.5,
+          "action": "选择点从上往下移动，图标依次鼓起",
+          "how": "每步按正弦缓动"
+        },
+        {
+          "from": 0.5,
+          "to": 1.0,
+          "action": "返回起点，原图标让位顺序反过来"
+        }
+      ],
+      "dims": {
+        "layout": "托盘占窄边，主体内容留出给焦点图标的伸展位",
+        "motion": "焦点最大，邻项位移随距离变小；不要给每个图标不同时间",
+        "color": "当前图标颜色只改标题条与两块内容，不改全部界面",
+        "rhythm": "移动时随选择点走，停下后至少留半秒看内容",
+        "sound": "每次停靠一声轻点，快速扫过时不要连续响"
+      },
+      "fit": {
+        "types": "应用导航、产品功能介绍、控制面板",
+        "stage": "切换并列选项",
+        "seconds": "2 到 5 秒",
+        "assets": "三到九个图标和对应内容"
+      },
+      "unfit": [
+        "一次只出现一个选项",
+        "图标之间没有明显名称的公共界面"
+      ],
+      "cases": [
+        {
+          "title": "健身功能选择",
+          "scene": "跑步、睡眠、饮水依次鼓起，内容页换真实数据",
+          "motion": "停在饮水时水杯变满",
+          "use": "应用演示"
+        },
+        {
+          "title": "设计工具箱",
+          "scene": "铅笔变大时旁边图标让位，画布上出现线条",
+          "motion": "点开后图标回去",
+          "use": "软件短片"
+        },
+        {
+          "title": "展馆导览",
+          "scene": "左侧是楼层，选中的向外伸，地图跳到对应层",
+          "motion": "展馆屏"
+        }
+      ],
+      "variants": [
+        {
+          "name": "横向底栏",
+          "keep": "焦点与邻项",
+          "change": "图标改在底部，中心向上鼓",
+          "fit": "手机应用"
+        },
+        {
+          "name": "书脊选择",
+          "keep": "距离让位",
+          "change": "书本从书架中露出一半",
+          "fit": "阅读软件"
+        },
+        {
+          "name": "键盘控制",
+          "keep": "当前项清楚",
+          "change": "每按一下移到下一项，停留时显示名称",
+          "fit": "电视界面"
+        }
+      ],
+      "checks": [
+        "焦点项清楚",
+        "邻项间隙没有重叠",
+        "内容与图标匹配"
+      ],
+      "limits": [
+        "图标超过九个时加分组或名称，不靠放大解决"
+      ],
+      "free": [
+        "返回的弹性可小些，适合办公软件"
+      ],
+      "shows": "完整演示焦点下移和返回；右侧图标颜色与卡片内容是示例",
+      "pairs": [
+        {
+          "id": "E014",
+          "why": "选中后卡片展开为详细页",
+          "order": "先选图标，后变形"
+        },
+        {
+          "id": "E055",
+          "why": "确认选项时用短底块强调名称",
+          "order": "先让位，再确认"
+        }
+      ],
+      "en": {
+        "name": "Neighbour Yield",
+        "oneLine": "The selected icon grows outwards and nearby icons yield by distance while the main content follows the selection",
+        "plain": "A pointer moves down an icon tray. The current icon expands to the right, its immediate neighbours move slightly and distant ones stay still. The panel on the right changes to the matching topic.",
+        "core": [
+          "Make the active icon largest",
+          "Let neighbours yield by distance",
+          "Keep visible gaps",
+          "Match content to the active icon"
+        ],
+        "mistakes": [
+          "Scaling every icon together",
+          "Covering content with the active icon",
+          "Leaving the old selection enlarged",
+          "Changing colour with no focus change"
+        ],
+        "build": [
+          "Light ground {c:#dfe7ee} to {c:#f3ece4}",
+          "Left tray x 3% to 13%, about 90% high, seven stacked icons",
+          "Resting icons about 8% of frame height, active one about 15%, shifted right by up to 7% of width",
+          "Content panel x 23% to 94%, y 11% to 89%, changing one topic at a time"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.5,
+            "action": "Focus moves down the tray",
+            "how": "smooth sine movement"
+          },
+          {
+            "from": 0.5,
+            "to": 1.0,
+            "action": "Focus returns, reversing the yields"
+          }
+        ],
+        "dims": {
+          "layout": "Reserve space for the active icon to extend without hitting the panel",
+          "motion": "Active icon moves most, neighbours less, distant icons not at all",
+          "rhythm": "Pause for at least half a second when a new option is shown"
+        },
+        "variants": [
+          {
+            "name": "Bottom dock",
+            "keep": "distance-based yield",
+            "change": "icons rise from a bottom bar",
+            "fit": "mobile interfaces"
+          },
+          {
+            "name": "Keyboard browsing",
+            "keep": "clear active state",
+            "change": "arrow keys change one item at a time",
+            "fit": "television menus"
+          }
+        ],
+        "checks": [
+          "Active item is clear",
+          "Icons never overlap",
+          "Panel matches the selection"
+        ]
+      }
+    }
+  }
+}

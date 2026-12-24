@@ -1,0 +1,251 @@
+{
+  "id": "E027",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:48:38",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "时间点走到哪一年，那一年的楼才从地面长起来，早建和晚建一眼分开",
+      "plain": "地面先只有街区格子。橙色点沿年份线往前走，中心先长出浅楼，外圈再长出深楼。走到二〇二〇年时，城市停在当时的样子。",
+      "pro": "建成年份驱动的等距建筑挤出。时间指针与高度进度关联，建筑只在对应年份开始生长；颜色按年代编码，缺失数据保留灰底。",
+      "principle": "楼的位置说在哪里，颜色和出场顺序说什么时候。两种信息一起看，城市往外长的方向就出来了。",
+      "traits": {
+        "dir": "up",
+        "space": "axon",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "城市按年份长出来",
+        "楼从地面升起",
+        "时间轴盖房子",
+        "城市扩张",
+        "建筑年代动画"
+      ],
+      "terms": [
+        {
+          "zh": "建成年",
+          "en": "completion year",
+          "note": "建筑完成的年份"
+        },
+        {
+          "zh": "挤出",
+          "en": "extrusion",
+          "note": "从平面往上拉出高度"
+        },
+        {
+          "zh": "缺失值",
+          "en": "missing value",
+          "note": "没有查到的数据"
+        }
+      ],
+      "core": [
+        "建筑按真实年份出现",
+        "时间指针与当前年份同步",
+        "高度从地面生长",
+        "缺失年份保留灰色"
+      ],
+      "mistakes": [
+        "楼从画外飞来",
+        "所有楼同时出现",
+        "用随机高度冒充数据",
+        "缺失年份随便填一个"
+      ],
+      "build": [
+        "冷白底 {c:#eef0f2}，地面 {c:#dfe3e6}",
+        "地面约 x 15% 到 85%、y 12% 到 82%，未建地块轮廓 {c:#bcc4ca}",
+        "早期楼 {c:#bcd8e8}，新楼 {c:#12406a}；中心先出，外围后出",
+        "年份在约 (12%, 12%)；时间线 y 92%，x 6% 到 94%，橙指针 {c:#e0602a}"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.2,
+          "action": "指针开始走，中心旧楼升起"
+        },
+        {
+          "from": 0.2,
+          "to": 0.6,
+          "action": "楼按年份向外扩展",
+          "trigger": "指针经过各自建成年"
+        },
+        {
+          "from": 0.6,
+          "to": 0.775,
+          "action": "外围最新楼完成"
+        },
+        {
+          "from": 0.775,
+          "to": 0.875,
+          "action": "停在最终年份",
+          "purpose": "看全城市结果"
+        },
+        {
+          "from": 0.875,
+          "to": 0.9875,
+          "action": "退回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "地图固定，年份与时间线放在边上，不遮建筑",
+        "color": "从浅到深按时间，不用彩虹色",
+        "motion": "每栋楼从地面向上长，指针匀速向右",
+        "camera": "全程固定，让位置可以比较",
+        "rhythm": "每十年用同样时间，最后停半秒以上",
+        "sound": "指针轻轻走，建筑生长只用低密度落点声"
+      },
+      "fit": {
+        "types": "城市历史、地产研究、公共规划",
+        "stage": "说明发展过程",
+        "seconds": "6 到 15 秒",
+        "assets": "建筑轮廓、高度、建成年份与来源"
+      },
+      "unfit": [
+        "年份数据大部分缺失",
+        "只想看某一栋楼的内部"
+      ],
+      "cases": [
+        {
+          "title": "我们家的街",
+          "scene": "老屋先出现，每过一代旁边多一栋楼",
+          "motion": "最后只留下老树没变",
+          "use": "家族纪录"
+        },
+        {
+          "title": "地铁带来什么",
+          "scene": "线路先画出，沿线楼按真实年份升起",
+          "motion": "没有修站的地方仍低矮",
+          "use": "城市研究"
+        },
+        {
+          "title": "校园一百年",
+          "scene": "教学楼从中间往外长，每栋写出名字",
+          "motion": "被拆掉的变成灰轮廓",
+          "use": "校庆"
+        }
+      ],
+      "variants": [
+        {
+          "name": "拆除时间",
+          "keep": "年份驱动",
+          "change": "楼到拆除年降成灰影",
+          "fit": "旧城更新"
+        },
+        {
+          "name": "灯光城市",
+          "keep": "按时间出现",
+          "change": "楼先都在，只在建成年点亮窗户",
+          "fit": "夜景短片"
+        },
+        {
+          "name": "手工模型",
+          "keep": "从地面生长",
+          "change": "每段时间由手把积木放上去",
+          "fit": "课堂"
+        }
+      ],
+      "checks": [
+        "指针年份与新楼一致",
+        "高度按同一比例",
+        "缺失数据有标注"
+      ],
+      "limits": [
+        "建筑很多时按年份批次出现，不逐栋做动画"
+      ],
+      "free": [
+        "颜色可以按年代分段，也可以连续渐变"
+      ],
+      "shows": "完整演示按年份升楼；画面明确写着示例年份",
+      "en": {
+        "name": "Year-by-Year Rise",
+        "oneLine": "A time pointer reaches a year and buildings completed then grow from the ground, revealing how a city expands",
+        "plain": "The street grid starts empty. An orange marker moves along the timeline while pale older buildings rise near the centre and dark newer ones spread outside. It stops when the final year is reached.",
+        "core": [
+          "Match every building to its year",
+          "Keep pointer and displayed year in sync",
+          "Grow buildings from the ground",
+          "Leave missing years visibly unknown"
+        ],
+        "mistakes": [
+          "Flying buildings in",
+          "Showing every building at once",
+          "Using random heights as data",
+          "Guessing missing years"
+        ],
+        "build": [
+          "Cool white ground {c:#eef0f2} with site {c:#dfe3e6}",
+          "Site x 15% to 85%, y 12% to 82%; empty plots outlined in {c:#bcc4ca}",
+          "Early buildings {c:#bcd8e8}, recent buildings {c:#12406a}, spreading outwards",
+          "Year near (12%, 12%); timeline y 92%, x 6% to 94%, orange pointer {c:#e0602a}"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.2,
+            "action": "Early central buildings rise"
+          },
+          {
+            "from": 0.2,
+            "to": 0.6,
+            "action": "Construction spreads by year",
+            "trigger": "pointer reaches each completion year"
+          },
+          {
+            "from": 0.6,
+            "to": 0.775,
+            "action": "Latest outer buildings finish"
+          },
+          {
+            "from": 0.775,
+            "to": 0.875,
+            "action": "Hold the final year"
+          },
+          {
+            "from": 0.875,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Keep the map fixed and put the timeline at the edge",
+          "motion": "Buildings grow only upwards while the pointer moves steadily right",
+          "camera": "Do not move the camera, so locations remain comparable",
+          "rhythm": "Give equal time to equal years and hold the end for at least 0.5 s"
+        },
+        "variants": [
+          {
+            "name": "Demolition",
+            "keep": "date-led change",
+            "change": "removed buildings lower into grey outlines",
+            "fit": "urban renewal"
+          },
+          {
+            "name": "Lit windows",
+            "keep": "appear by year",
+            "change": "buildings stay visible and only light up at completion",
+            "fit": "night scenes"
+          }
+        ],
+        "checks": [
+          "New buildings match the year",
+          "One height scale is used",
+          "Missing data is marked"
+        ]
+      }
+    }
+  }
+}

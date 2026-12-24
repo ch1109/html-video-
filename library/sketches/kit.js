@@ -1,7 +1,7 @@
 /* 效果示意的共用工具箱。每条示意 4 秒、640×360、循环；画面只由 t 决定，随机只用 R(i, k)。
  * 平面：S(编号, (t) => 绘制)。三维：S3(编号, (s) => 搭好场景并返回 (t) => 更新)。
- * 坐标一律按 640×360 写。 */
-const { clamp, lerp, ease, seg } = AVSLook, W = 640, H = 360, D = 4, TAU = Math.PI * 2, SK = {}, { sin, cos, PI, floor, abs, max, min, round, hypot } = Math;
+ * 坐标一律按 640×360 写。KX 是清晰度倍率：成片视频用 1，页面实时运行用 3，离屏图层和三维画布随之放大。 */
+const { clamp, lerp, ease, seg } = AVSLook, W = 640, H = 360, D = 4, KX = window.AVS_K || 1, TAU = Math.PI * 2, SK = {}, { sin, cos, PI, floor, abs, max, min, round, hypot } = Math;
 const S = (id, fn) => { SK[id] = fn; };
 let c = null; // 当前画布上下文
 /** 固定的伪随机：同样的 i、k 永远得到同一个 0–1 的数。 */
@@ -62,7 +62,7 @@ const hill = (y, amp, freq, k, col, off = 0) => { c.beginPath(); c.moveTo(0, H);
 /** 逐格放大的低分辨率画：fn 内照常画，n 为像素边长 */
 const _low = {}; const pixel = (n, fn, smooth = false) => { const cv = _low[n] || (_low[n] = Object.assign(document.createElement("canvas"), { width: floor(W / n), height: floor(H / n) })), keep = c; c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.scale(1 / n, 1 / n); fn(); c = keep; c.save(); c.imageSmoothingEnabled = smooth; c.drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, W, H); c.restore(); return cv; };
 /** 离屏图层，返回画布，供遮罩、折射、错位使用 */
-const _lay = {}; const layer = (name, fn) => { const cv = _lay[name] || (_lay[name] = Object.assign(document.createElement("canvas"), { width: W, height: H })), keep = c; c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); fn(); c = keep; return cv; };
+const _lay = {}; const layer = (name, fn) => { const cv = _lay[name] || (_lay[name] = Object.assign(document.createElement("canvas"), { width: W * KX, height: H * KX, __k: KX })), keep = c; c = cv.getContext("2d"); c.setTransform(KX, 0, 0, KX, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); fn(); c = keep; return cv; };
 const put = (cv, x = 0, y = 0, w = W, h = H) => c.drawImage(cv, x, y, w, h);
 /** 点阵小图：rows 为字符串，pal 把字符映射到颜色 */
 const bits = (rows, x, y, s, pal, flip) => rows.forEach((r, j) => [...r].forEach((q, i) => { const f = pal[q]; if (f) box(round(x + (flip ? r.length - 1 - i : i) * s), round(y + j * s), s, s, f); }));
@@ -87,7 +87,7 @@ const neonGrid = (t, y0, col, n = 1) => { for (let i = -14; i <= 14; i++) line([
 /** 三维：共用一个 WebGL 画布。s 提供 add、球盒柱等捷径与默认灯光。 */
 let _gl = null, _now = null;
 const S3 = (id, build) => S(id, (t) => {
-  const T = window.THREE; if (!_gl) { _gl = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); _gl.setSize(W, H, false); _gl.shadowMap.enabled = true; _gl.shadowMap.type = T.PCFShadowMap; }
+  const T = window.THREE; if (!_gl) { _gl = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); _gl.setSize(W * KX, H * KX, false); _gl.domElement.__k = KX; _gl.shadowMap.enabled = true; _gl.shadowMap.type = T.PCFShadowMap; }
   if (_now?.id !== id) {
     if (_now) _now.scene.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => m.dispose()); });
     const scene = new T.Scene(), cam = new T.PerspectiveCamera(35, W / H, 0.1, 200); cam.position.set(0, 3, 10);

@@ -1,0 +1,99 @@
+{
+  "id": "T045",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "播放 DragonBones 骨骼动画，支持换道具、嵌套角色和事件",
+      "plain": "小龙由许多零件组成，骨头转动时零件跟着走。手里的剑可以换成锤子，脚落地时还能通知程序放出尘土。",
+      "aliases": [
+        "小龙走路",
+        "显示骨架",
+        "换武器",
+        "骑着机器",
+        "踩地冒尘土"
+      ],
+      "tech": {
+        "principle": "骨架数据控制零件插槽。运行时计算姿势，再用 PixiJS 画出来，并在指定帧发送事件。",
+        "when": [
+          "已有 DragonBones 5.5 格式资产",
+          "PixiJS 项目需要二维骨骼"
+        ],
+        "whenNot": [
+          "新项目没有现成资产",
+          "需要长期商业支持"
+        ],
+        "params": [
+          {
+            "name": "displayIndex",
+            "effect": "当前插槽显示哪件道具",
+            "value": "0、1、2，隐藏用 -1"
+          },
+          {
+            "name": "animation.play(名称, 次数)",
+            "effect": "播放哪个动作",
+            "value": "次数 0 为循环"
+          },
+          {
+            "name": "advanceTime",
+            "effect": "手动推进多少时间",
+            "value": "秒"
+          },
+          {
+            "name": "childArmature",
+            "effect": "让骑手和机器各播各的动作",
+            "value": "子骨架"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "直接用于不匹配的 PixiJS 版本",
+            "fix": "先用自己的骨架文件跑通"
+          },
+          {
+            "wrong": "触地时间靠手工猜",
+            "fix": "在动画帧上放事件，再触发尘土"
+          },
+          {
+            "wrong": "零件边缘有缝",
+            "fix": "图片留出重叠和透明边距"
+          }
+        ],
+        "timing": "关闭自动 Ticker，用固定步长 advanceTime",
+        "export": "从头推进到目标时刻后截图"
+      },
+      "fit": {
+        "types": "二维游戏、儿童角色、剪纸动画",
+        "assets": "分件图片、DragonBones 数据"
+      },
+      "unfit": [
+        "单张照片",
+        "没有拆件和骨架的插画"
+      ],
+      "cases": [
+        {
+          "title": "小龙出门",
+          "scene": "米色背景上剪纸小龙行走",
+          "motion": "尾巴比身体晚一点摆",
+          "use": "睡前故事"
+        },
+        {
+          "title": "每次落地都有灰",
+          "scene": "机器人用力跺脚",
+          "motion": "脚触地那一帧尘土散开",
+          "use": "小游戏"
+        }
+      ]
+    }
+  }
+}

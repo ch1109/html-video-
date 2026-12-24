@@ -1,0 +1,217 @@
+{
+  "id": "S207",
+  "kind": "style",
+  "revision": 4,
+  "base": 3,
+  "at": "2026-12-24T17:31:12",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "core": [
+        "相机真的在向前移动，近处放大得比远处快",
+        "每面墙中央有门洞，透过门洞能看见后面至少两间",
+        "停稳了才读字；运动时不另外弹出文字，远处墙上的标题可以从门洞里看见",
+        "穿过门框的那一刻换到下一章的墙色",
+        "消失点始终在画面中心，不左右甩"
+      ],
+      "adaptable": [
+        "展墙 3 到 5 面",
+        "停留占比 30% 到 70%",
+        "墙色、画作和标题",
+        "镜头路径可以笔直，也可以停留时向展品偏 2% 再回中线，或从低处抬起"
+      ],
+      "build": [
+        "背景为浅米色 #f3e9da，也是远处雾化的颜色；廊道横截面宽 90%、高 88%，以画面中心为轴",
+        "展墙：平行于画面的平面，共 {p:count} 面循环，相邻两面相距 2.3 个“停机距离”。停机时一面墙占画面宽 90%、高 88%，四周露出侧墙、地面和顶面",
+        "门洞：在每面墙正中，停机时宽 23.5%，上沿在 y 26.5%，下沿到 y 94%；深棕门套 #3a2c22 宽约 1.4%，门厚约 0.12 个停机距离，内侧面 #5b4636",
+        "展品：停机时中心在 (21.2%, 45.5%)，宽 24%、高 47%，外加白色卡纸边 #fbf8f0 和深棕细框，框下有柔和投影。24% 与 47% 是画芯尺寸，卡纸边宽约画面高的 2.4%、细框宽约 1%，都加在画芯外",
+        "画作一（以下为画芯内的比例）：天空由上 #3d6f95 到下 #a9cbd6；黄日 #f4c869 圆心 (67%, 30%)、半径为画高 9%；三层山从后往前为 #5d8ba3、#3a677f、#1f4256，山脊最高处分别在 y 34%、51%、71% 左右，都铺到底边，最前一层几乎占满下方三成",
+        "画作二：底色砖红 #b9492f 铺满；九圈细环同心于 (50%, 52%)，半径从画高 5% 起每圈加 4.5%，线宽 2.6%，颜色按 #e2805a、#f6dcbc、#8b2f1d 循环，环与环之间露出底色",
+        "画作三：底色 #3f7257；七根柱从 x 12% 起每 11% 一根、宽 7.5%，底边在 y 86%，高依次为画高的 22%、30%、27%、42%、50%、47%、66%；前六根 #dfe9cf，最后一根 #f4c869，底边一条细线 #234838",
+        "画作四：底色左上 #4a3368 到右下 #a75f86；七层拱门同心套叠，底边都在 y 90%，最外层宽 72%、高 62%，等比缩小到最内层；颜色由外 #5f3f78 到内 #f8d9b0",
+        "文字：左缘 x 66.5%。四面墙的标题依次为“{p:t1}”“{p:t2}”“{p:t3}”“{p:t4}”，说明依次为“{p:s1}”“{p:s2}”“{p:s3}”“{p:s4}”。标题基线 y 48%，黑体特粗，字高约画面高的 15.5%，四面依次用 #20465f、#893422、#2f5641、#50386a；下方 y 51% 一条短横线，长约 3%、粗约画面高 0.5%；说明写在 y 57%，常规体，字高约 3%",
+        "墙色依次为浅蓝 #c9d6df、浅砖粉 #ecd0c1、浅绿 #cfdcc8、浅紫 #d9cfe2；侧墙比正墙略深；地板木色 #a9825c，只有细的纵横接缝，不画木纹和踢脚线；顶面 #fbf6ea，中间有一段宽约三成的白色灯带",
+        "缩放：任何平面的显示大小 = 停机时大小 ÷ 与相机的距离，先画远的再画近的；距离以停机时为 1，雾化比例 = (距离 − 1) ÷ 11 × 80%，颜色按这个比例混入背景色"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.125,
+          "action": "停在第一面墙前，读画和标题",
+          "state": "画在左、字在右，门洞里能看到后面三间",
+          "purpose": "先给时间认清这一章",
+          "how": "相机只前进 0.07 个停机距离，几乎察觉不到；尺寸和坐标以这一段的开头为准"
+        },
+        {
+          "from": 0.125,
+          "to": 0.25,
+          "action": "穿过门洞，来到第二面墙",
+          "trigger": "停留结束",
+          "state": "约 {t:1.8} 时门框擦过画面四边，墙色由浅蓝变浅砖粉",
+          "purpose": "用门框遮挡完成换章",
+          "how": "相机前进其余 2.23 个停机距离，停留与穿越合计 2.3，正好一间；三次缓入缓出，中段最快；穿门时视线下移到门洞中部附近，出门后回到画面中心"
+        },
+        {
+          "from": 0.25,
+          "to": 0.375,
+          "action": "停在第二面墙前",
+          "state": "构图与第一面完全一致，换成砖红同心圆",
+          "purpose": "重复的停机位让人形成预期"
+        },
+        {
+          "from": 0.375,
+          "to": 0.5,
+          "action": "穿过第二道门",
+          "state": "约 {t:4.3} 时擦过门框，进入浅绿一间",
+          "how": "同第一次"
+        },
+        {
+          "from": 0.5,
+          "to": 0.625,
+          "action": "停在第三面墙前",
+          "state": "绿底柱形，最后一根为黄色"
+        },
+        {
+          "from": 0.625,
+          "to": 0.75,
+          "action": "穿过第三道门",
+          "state": "约 {t:6.8} 时擦过门框，进入浅紫一间"
+        },
+        {
+          "from": 0.75,
+          "to": 0.875,
+          "action": "停在第四面墙前",
+          "state": "紫色层叠拱门"
+        },
+        {
+          "from": 0.875,
+          "to": 1.0,
+          "action": "穿过第四道门，回到第一面墙",
+          "state": "末帧与首帧一致",
+          "purpose": "可以无缝循环"
+        }
+      ],
+      "dims": {
+        "layout": "每面墙同一套位置：左侧画、中间门洞、右侧文字，三者互不遮挡。竖屏改为画在上、标题在中、门洞在下",
+        "type": "标题用特粗黑体，左对齐，说明用常规体，两者字高约 5 比 1；字是墙面的一部分，跟着墙一起缩放",
+        "color": "每章一种低饱和浅墙色，文字用同色相的深色；门框、地板保持同一套棕色，让各章仍属于同一座建筑",
+        "material": "哑光墙面，画框上方一处暖白灯光，框下柔和投影；远处逐渐混入背景色",
+        "motion": "只有相机在动，墙、画和字相对静止；近处变化快、远处变化慢",
+        "camera": "沿画面中心的轴线向前推，停留时极慢靠近，段落之间三次缓入缓出加速穿过开口；消失点不动",
+        "rhythm": "停和走各占一半，四次重复；停的时候只读字，走的时候不弹出新文字，门洞里远处的标题随墙自然可见",
+        "transition": "用近处的开口边框擦过画面四边来换场，不用叠化或黑场",
+        "sound": "停留时留白，穿门时一声低而短的风声，落定时一声轻的脚步或木地板声",
+        "narrative": "一间一个章节，标题点题，门洞预告下一章；适合有先后顺序的内容"
+      },
+      "en": {
+        "name": "Depth Gallery",
+        "oneLine": "The camera walks down a straight corridor, pauses at each exhibition wall, then passes through its central doorway into the next chapter",
+        "plain": "The shot opens on the first wall: a picture on the left, a chapter title on the right, a doorway in the middle showing the rooms beyond. After about {t:1.25} the camera accelerates; the doorway grows until its frame slides off all four edges. It then slows as the next wall grows into the same position. Each room has its own wall colour, and the last doorway returns to the first wall.",
+        "core": [
+          "The camera truly moves forward: near planes grow faster than far ones",
+          "Every wall has a central doorway showing at least two rooms beyond",
+          "Text is read only while the camera rests",
+          "The wall colour changes as the door frame leaves the screen",
+          "The vanishing point stays at frame centre"
+        ],
+        "mistakes": [
+          "Scaling the whole picture uniformly so it reads as a zoom, not a walk",
+          "Changing scene before the door frame has left the edges",
+          "Different resting positions on each wall",
+          "A doorway that is empty or black",
+          "Constant speed with no time to read"
+        ],
+        "build": [
+          "Background and distance haze: pale cream #f3e9da. Corridor cross-section is 90% of frame width and 88% of height, centred",
+          "Walls: {p:count} looping planes parallel to the screen, spaced 2.3 resting-distances apart. At rest one wall covers 90% × 88% of the frame, leaving side walls, floor and ceiling visible",
+          "Doorway: centred, 23.5% wide at rest, top at y 26.5%, bottom at y 94%; dark brown casing #3a2c22 about 1.4% wide, with visible thickness in #5b4636",
+          "Picture: centred at (21.2%, 45.5%), 24% × 47%, with an off-white mat #fbf8f0, thin dark frame and soft shadow. The 24% × 47% is the picture itself; the mat (2.4% of frame height) and frame (1%) sit outside it",
+          "Picture one (percent of the picture): sky #3d6f95 to #a9cbd6; yellow sun #f4c869 at (67%, 30%), radius 9% of picture height; three ridges back to front #5d8ba3, #3a677f, #1f4256 with peaks near y 34%, 51%, 71%, each filled to the bottom",
+          "Picture two: solid brick red #b9492f; nine thin concentric rings centred at (50%, 52%), radius from 5% of picture height in steps of 4.5%, stroke 2.6%, colours cycling #e2805a, #f6dcbc, #8b2f1d",
+          "Picture three: solid #3f7257; seven bars from x 12% every 11%, 7.5% wide, base at y 86%, heights 22, 30, 27, 42, 50, 47, 66% of picture height; the first six #dfe9cf, the last #f4c869",
+          "Picture four: gradient #4a3368 top-left to #a75f86 bottom-right; seven nested arches sharing a base at y 90%, the outermost 72% wide and 62% high, coloured from #5f3f78 outside to #f8d9b0 inside",
+          "Text: left edge x 66.5%. Title baseline y 48%, extra-bold sans, font size about 15.5% of frame height, coloured #20465f, #893422, #2f5641, #50386a in order; a short rule at y 51%, then one small line at y 57%, about 3% high. Titles: {p:t1}, {p:t2}, {p:t3}, {p:t4}",
+          "Wall colours in order: #c9d6df, #ecd0c1, #cfdcc8, #d9cfe2. Wooden floor #a9825c with thin seams only (no wood grain, no skirting board), ceiling #fbf6ea with a white light strip",
+          "Projection: displayed size = size at rest ÷ distance to camera; draw far to near; with resting distance = 1, blend toward the background by (distance − 1) ÷ 11 × 80%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.125,
+            "action": "Rest at wall one; read picture and title",
+            "how": "the camera creeps forward 0.07 resting-distances; all coordinates refer to the start of this rest"
+          },
+          {
+            "from": 0.125,
+            "to": 0.25,
+            "action": "Pass through the doorway to wall two",
+            "state": "the frame leaves the screen edges at about {t:1.8} and the wall colour changes",
+            "how": "advance the remaining 2.23 resting-distances (2.3 per room in total) with cubic ease-in-out"
+          },
+          {
+            "from": 0.25,
+            "to": 0.375,
+            "action": "Rest at wall two, same composition, red rings"
+          },
+          {
+            "from": 0.375,
+            "to": 0.5,
+            "action": "Pass through the second doorway into the green room"
+          },
+          {
+            "from": 0.5,
+            "to": 0.625,
+            "action": "Rest at wall three, rising bars"
+          },
+          {
+            "from": 0.625,
+            "to": 0.75,
+            "action": "Pass through the third doorway into the purple room"
+          },
+          {
+            "from": 0.75,
+            "to": 0.875,
+            "action": "Rest at wall four, nested arches"
+          },
+          {
+            "from": 0.875,
+            "to": 1.0,
+            "action": "Pass through the fourth doorway; the last frame equals the first"
+          }
+        ],
+        "dims": {
+          "layout": "The same positions on every wall: picture left, doorway centre, text right, never overlapping. In portrait: picture on top, title in the middle, doorway below",
+          "type": "Extra-bold sans title with a regular-weight line about one fifth of its height; text belongs to the wall and scales with it",
+          "color": "One pale, low-saturation wall colour per chapter with text in a dark shade of the same hue; casing and floor stay the same brown throughout",
+          "motion": "Only the camera moves. Near things change fast, distant things slowly",
+          "camera": "Dolly forward along the central axis, creeping during rests and accelerating with cubic ease-in-out through each opening; the vanishing point never moves",
+          "rhythm": "Rest and travel take equal time, repeated four times; no new information appears during travel",
+          "transition": "The edge of a near opening wipes past all four sides of the frame to change scene; no dissolve or black"
+        },
+        "variants": [
+          {
+            "name": "Through the screens",
+            "keep": "Straight push, rest-and-go rhythm, opening as transition",
+            "change": "Replace walls with floating product screens and the doorway with a card inside each screen",
+            "fit": "Software and app introductions"
+          },
+          {
+            "name": "Paper tunnel",
+            "keep": "One-point perspective and the preview through each opening",
+            "change": "Replace walls with standing book pages and die-cut shapes",
+            "fit": "Books and children's content"
+          }
+        ],
+        "checks": [
+          "Picture, doorway and title never overlap at rest",
+          "The door frame exits through all four edges",
+          "The next wall is always visible through the doorway",
+          "Resting compositions match",
+          "First and last frames are identical"
+        ]
+      }
+    }
+  }
+}

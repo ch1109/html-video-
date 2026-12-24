@@ -1,0 +1,100 @@
+{
+  "id": "T005",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:00:35",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "在网页里剪视频：切段、叠小窗、排图层，再输出 MP4",
+      "plain": "素材在浏览器里被切成几段，删掉不要的，剩下的接上。可以再叠一个讲解小窗或贴纸，最后直接在本机合成文件。",
+      "aliases": [
+        "网页剪视频",
+        "画中画",
+        "删掉中间一段",
+        "时间线缩略图",
+        "叠透明贴纸"
+      ],
+      "tech": {
+        "principle": "MP4Clip 负责读取和切分素材，OffscreenSprite 记录每段的时间、位置和层级，Combinator 按这些信息合成新视频。底层用浏览器的 WebCodecs。",
+        "when": [
+          "做网页剪辑工具",
+          "简单拼接、画中画、贴纸",
+          "素材要留在本机"
+        ],
+        "whenNot": [
+          "需要精细文字动画",
+          "要支持很旧的浏览器"
+        ],
+        "params": [
+          {
+            "name": "time.offset / time.duration",
+            "effect": "这一段从何时开始、放多久",
+            "value": "微秒，1 秒 = 1000000"
+          },
+          {
+            "name": "rect 的 x / y / w / h",
+            "effect": "小窗的位置和大小",
+            "value": "像素"
+          },
+          {
+            "name": "zIndex",
+            "effect": "越大越靠上，换图层就是换这个数",
+            "value": "0、1、2…"
+          },
+          {
+            "name": "Combinator 的 bitrate",
+            "effect": "输出码率，太低会出色块",
+            "value": "约 4e6"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "把秒当微秒写",
+            "fix": "统一乘以 1e6"
+          },
+          {
+            "wrong": "没等 ready 就读时长",
+            "fix": "先 await clip.ready"
+          },
+          {
+            "wrong": "用完不释放",
+            "fix": "不再使用的片段调用 destroy，避免内存涨满"
+          }
+        ],
+        "timing": "时间单位是微秒，按每段的 offset 排到总时间线",
+        "export": "Combinator.output() 输出 MP4 数据流；导出前先检查浏览器是否支持所需编码"
+      },
+      "fit": {
+        "types": "口播、录屏讲解、轻量剪辑工具",
+        "assets": "MP4、图片、带透明通道的贴纸"
+      },
+      "unfit": [
+        "多机位长片",
+        "调色要求高的项目"
+      ],
+      "cases": [
+        {
+          "title": "剪掉口误",
+          "scene": "时间线上中段变灰后消失",
+          "motion": "后一段滑过来接上，画面同步更新",
+          "use": "剪辑软件演示"
+        },
+        {
+          "title": "老师在角落",
+          "scene": "主画面是课件，右下角圆角小窗里是老师",
+          "motion": "讲到右侧内容时小窗移到左边",
+          "use": "网课"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "id": "E034",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "物体慢慢转，正对你的地方是黑的，侧过去的边缘依次浮出紫、青、金、玫瑰色",
+      "plain": "一个黑色光滑的东西匀速自转。面朝镜头的部分几乎没颜色，转到侧面时，颜色一条条出现，再滑走。颜色一直在变，物体本身没有变色。",
+      "pro": "视角相关的薄膜着色。以一减去法线与视线夹角的余弦作色带坐标，仅在掠角区域叠加颜色，正面保持近黑。",
+      "principle": "颜色只在边上出现，等于替形状描边。转起来颜色会滑，说明它来自角度，不是画上去的。",
+      "traits": {
+        "dir": "orbit",
+        "space": "real",
+        "focus": "left",
+        "tone": "dark",
+        "tempo": "slow"
+      },
+      "aliases": [
+        "转动时边缘变彩色",
+        "肥皂泡的颜色",
+        "油膜反光",
+        "黑色物体上的虹彩",
+        "斜着看才有颜色"
+      ],
+      "terms": [
+        {
+          "zh": "掠角",
+          "en": "grazing angle",
+          "note": "视线几乎贴着表面"
+        },
+        {
+          "zh": "法线",
+          "en": "surface normal",
+          "note": "垂直于表面的方向"
+        },
+        {
+          "zh": "薄膜干涉",
+          "en": "thin-film interference",
+          "note": "很薄的膜让光分色"
+        }
+      ],
+      "core": [
+        "正面近黑，边缘有色",
+        "颜色顺序固定",
+        "颜色随转动滑过表面",
+        "高光面积小"
+      ],
+      "mistakes": [
+        "整个物体涂满彩虹",
+        "颜色自己随时间循环，与角度无关",
+        "背景也放彩光",
+        "转得太快看不清颜色滑动"
+      ],
+      "build": [
+        "示例为近黑底上的三叶绳结",
+        "物体中心约 (29%, 50%)，高约画面 80%，表面近黑 #0d0d13",
+        "设掠角值为一减法线与视线的点积：0.45 以下无色，约 0.45 紫 #5729b8、0.62 青 #1a8cb3、0.79 金 #f2b85c、0.96 玫瑰 #db4780",
+        "三条细长冷白反射光固定在空间里，亮度为纯白的 30% 到 50%",
+        "文字从 x 57.5% 开始，全程静止"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.25,
+          "action": "转过四分之一圈，边缘颜色滑动",
+          "how": "匀速，8 秒一圈"
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "action": "转到背面，原来有色处变黑"
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "action": "转向另一侧"
+        },
+        {
+          "from": 0.75,
+          "to": 1.0,
+          "action": "回到起始角度，首尾相接"
+        }
+      ],
+      "dims": {
+        "layout": "物体占一侧，另一侧留给文字",
+        "color": "只有物体边缘带色，背景和文字保持无彩色",
+        "material": "表面光滑近黑，反射窄而清楚",
+        "motion": "匀速自转，加很小的同周期倾斜",
+        "camera": "固定；若镜头绕物体走，也会得到同样的变色",
+        "rhythm": "一圈 6 到 10 秒",
+        "sound": "低而长的持续音，不跟颜色逐一对应"
+      },
+      "fit": {
+        "types": "产品亮相、材质展示、标志动画",
+        "stage": "单件主角的展示段落",
+        "seconds": "6 到 10 秒",
+        "assets": "有弧面的三维模型"
+      },
+      "unfit": [
+        "平板状、没有弧面的物体",
+        "需要准确还原产品颜色的画面"
+      ],
+      "cases": [
+        {
+          "title": "黑胶唱针",
+          "scene": "转到侧面才看见一圈细彩",
+          "motion": "声音在正面时最闷",
+          "use": "音响宣传"
+        },
+        {
+          "title": "甲虫背壳",
+          "scene": "从正上方看是黑的，侧过来变绿变金",
+          "motion": "旁边写颜色不是色素",
+          "use": "自然科普"
+        },
+        {
+          "title": "香水瓶",
+          "scene": "瓶肩弧面滑过玫瑰色",
+          "motion": "瓶身标签保持不变色",
+          "use": "美妆广告"
+        }
+      ],
+      "variants": [
+        {
+          "name": "单色掠角",
+          "keep": "正面近黑",
+          "change": "只留一种颜色",
+          "fit": "克制的品牌"
+        },
+        {
+          "name": "镜头环绕",
+          "keep": "颜色来自角度",
+          "change": "物体不动，镜头绕半圈",
+          "fit": "大型装置"
+        },
+        {
+          "name": "浅色底",
+          "keep": "边缘有色",
+          "change": "物体改成乳白，颜色降到两成",
+          "fit": "护肤品"
+        }
+      ],
+      "checks": [
+        "正面几乎无色",
+        "颜色随角度变化而非随时间",
+        "高光没有大片过曝"
+      ],
+      "limits": [
+        "实物是否真有这种颜色要确认；示意时写明"
+      ],
+      "free": [
+        "色带换成品牌色时要保持顺序平滑"
+      ],
+      "shows": "借用偏振薄膜的完整样片，变色清楚可见；绳结和文字是那个风格的内容",
+      "en": {
+        "name": "Grazing-angle Colour",
+        "oneLine": "As an object turns, faces towards you stay black while edges at a shallow angle reveal violet, teal, gold and rose",
+        "plain": "A smooth black object spins steadily. Surfaces facing the camera show almost no colour; as they turn away, colours appear in order and slide off. The object is not repainted, only seen from another angle.",
+        "core": [
+          "Black when facing, coloured at the rim",
+          "Fixed colour order",
+          "Colours slide with rotation",
+          "Small highlight area"
+        ],
+        "mistakes": [
+          "Covering the whole object in rainbow",
+          "Cycling colour with time instead of angle",
+          "Coloured light in the background",
+          "Spinning too fast to see the slide"
+        ],
+        "build": [
+          "Demo shows a trefoil knot on near-black",
+          "Object near (29%, 50%), about 80% of frame height, surface #0d0d13",
+          "Grazing value is one minus the dot product of normal and view: none below 0.45, violet #5729b8 at 0.45, teal #1a8cb3 at 0.62, gold #f2b85c at 0.79, rose #db4780 at 0.96",
+          "Three narrow cool reflections fixed in space, 30% to 50% of pure white",
+          "Text starts at x 57.5% and never moves"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.25,
+            "action": "First quarter turn",
+            "how": "constant speed, 8 s per turn"
+          },
+          {
+            "from": 0.25,
+            "to": 0.5,
+            "action": "Back view; coloured areas turn black"
+          },
+          {
+            "from": 0.5,
+            "to": 0.75,
+            "action": "Turns to the other side"
+          },
+          {
+            "from": 0.75,
+            "to": 1.0,
+            "action": "Returns to the start"
+          }
+        ],
+        "dims": {
+          "layout": "Object on one side, text on the other",
+          "material": "Smooth near-black surface with narrow reflections",
+          "motion": "Constant rotation with a small tilt of the same period",
+          "rhythm": "One turn in 6 to 10 s"
+        },
+        "variants": [
+          {
+            "name": "Single tint",
+            "keep": "black when facing",
+            "change": "only one rim colour",
+            "fit": "restrained brands"
+          },
+          {
+            "name": "Moving camera",
+            "keep": "colour from angle",
+            "change": "the object is still and the camera travels half a circle",
+            "fit": "installations"
+          }
+        ],
+        "checks": [
+          "Facing areas are nearly colourless",
+          "Colour depends on angle, not time",
+          "Highlights are not blown out"
+        ]
+      }
+    }
+  }
+}

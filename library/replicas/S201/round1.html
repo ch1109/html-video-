@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>排名赛道</title>
+<style>
+html,body{margin:0;height:100%;background:#12161f;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;width:min(100vw,177.7778vh);height:auto;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="五支队伍，黄队反超。最终：黄队88分、绿队72分、红队64分、紫队58分、蓝队52分。示例数据，非真实统计"></canvas>
+<script>
+(function(){
+'use strict';
+// ---------- 可调设置 ----------
+var TITLE='五支队伍，黄队反超', UNIT='分', LEAD='领先', SOURCE='示例数据，非真实统计';
+var DATA=[ // 名称、起始、结束、颜色；2 到 7 行，数值范围 0–100
+  ['红队',30,64,'#ff5a4a'],['黄队',22,88,'#ffc23a'],['蓝队',40,52,'#4a9aff'],
+  ['绿队',12,72,'#3fc98a'],['紫队',34,58,'#a87af0']
+];
+var DUR=8, RUN0=1.2, RUN1=5.8, SWAP=0.45;
+// ---------- 版面（像素） ----------
+var W=1920,H=1080, X0=W*.115, X1=W*.876, TOP=H*.205, BOT=H*.896;
+var N=DATA.length, ROW=H*.135*5/N, ROW0=(TOP+BOT)/2-ROW*N/2, BAR=ROW*2/3;
+var SCALE=(X1-X0)/100, FS=Math.min(1,5/N);
+var FONT='"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+var ctx=document.getElementById('c').getContext('2d');
+
+function clamp(x){return x<0?0:x>1?1:x}
+function seg(t,a,b){return clamp((t-a)/(b-a))}
+function sineIO(u){return (1-Math.cos(Math.PI*u))/2}
+function outCubic(u){return 1-Math.pow(1-u,3)}
+
+var items=DATA.map(function(d){return{name:d[0],s:d[1],e:d[2],color:d[3],gain:d[2]-d[1],moves:[]}});
+// 起始名次：从大到小
+items.slice().sort(function(a,b){return b.s-a.s||b.e-a.e}).forEach(function(it,i,list){
+  it.rank=i;
+  // 与原本排在前面的每一条求“数值相等”的精确时刻，从那一刻起双方各让一行
+  for(var k=0;k<i;k++){
+    var up=list[k];
+    if(it.e>up.e){
+      var p=(up.s-it.s)/((up.s-it.s)+(it.e-up.e));
+      var t=RUN0+(RUN1-RUN0)*Math.acos(1-2*p)/Math.PI;
+      it.moves.push([t,-1]); up.moves.push([t,1]);
+    }
+  }
+});
+// 增幅大的必是上升者，按增幅从小到大绘制即可保证上升者在上层
+var layers=items.slice().sort(function(a,b){return a.gain-b.gain});
+var leader=items.slice().sort(function(a,b){return b.e-a.e})[0];
+
+function value(it,t){
+  if(t<RUN0) return it.s*outCubic(seg(t,.3,1.05));
+  return it.s+it.gain*sineIO(seg(t,RUN0,RUN1));
+}
+function rowOf(it,t){
+  return it.moves.reduce(function(r,m){return r+m[1]*sineIO(seg(t,m[0],m[0]+SWAP))},it.rank);
+}
+function text(s,x,y,size,weight,color,align,base){
+  ctx.font=weight+' '+size+'px '+FONT;
+  ctx.textAlign=align||'left'; ctx.textBaseline='alphabetic'; ctx.fillStyle=color;
+  if(base==='mid') y+=size*.36; // 汉字与数字的视觉居中
+  ctx.fillText(s,x,y);
+  if(weight===900){ // 系统缺少特粗字重时补足笔画
+    ctx.strokeStyle=color; ctx.lineWidth=size*.022; ctx.lineJoin='round'; ctx.strokeText(s,x,y);
+  }
+  return ctx.measureText(s).width;
+}
+
+function draw(t){
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
+  ctx.fillStyle='#12161f'; ctx.fillRect(0,0,W,H);
+  text(TITLE,W*.05,H*.11,65,900,'#ffffff');
+
+  var i,g=sineIO(seg(t,.1,.9));
+  // 赛道底带固定不动，刻度画在底带之上、色条之下
+  ctx.fillStyle='#181d27';
+  for(i=0;i<N;i++) ctx.fillRect(X0,ROW0+i*ROW+ROW*.06,W*.95-X0,ROW*.88);
+  for(i=0;i<=100;i+=25){
+    var x=Math.round(X0+i*SCALE);
+    ctx.fillStyle='#343841'; ctx.fillRect(x-1,TOP,2,(BOT-TOP)*g);
+    ctx.globalAlpha=seg(t,.1,.35);
+    text(String(i),x,H*.19,28,400,'#aeb4c0','center');
+    ctx.globalAlpha=1;
+  }
+
+  var speed=t>RUN0&&t<RUN1?Math.sin(Math.PI*seg(t,RUN0,RUN1)):0;
+  layers.forEach(function(it,z){
+    var v=value(it,t), r=rowOf(it,t), cy=ROW0+(r+.5)*ROW, len=v*SCALE, end=X0+len;
+    // 两行交错时，被超过者的文字短暂让位，画面上只留上升者的文字
+    var vis=1;
+    for(var k=z+1;k<N;k++) vis=Math.min(vis,seg(Math.abs(rowOf(layers[k],t)-r),.40,.66));
+    if(len>0){
+      ctx.fillStyle=it.color; ctx.beginPath();
+      var q=Math.min(6,len); ctx.roundRect(X0,cy-BAR/2,len,BAR,[0,q,q,0]); ctx.fill();
+    }
+    if(speed>0){ // 前进箭头：透明度正比于该条的真实增速
+      var h=BAR*.2;
+      ctx.lineWidth=7*FS; ctx.lineCap='butt'; ctx.lineJoin='miter'; ctx.strokeStyle='#ffffff';
+      for(var a=0;a<3;a++){
+        var ax=end-22-a*24;
+        if(ax-h<X0) break;
+        ctx.globalAlpha=.85*speed*Math.max(0,it.gain)/leaderGain*(1-a*.28);
+        ctx.beginPath(); ctx.moveTo(ax-h,cy-h); ctx.lineTo(ax,cy); ctx.lineTo(ax-h,cy+h); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=vis;
+    text(it.name,X0-W*.016,cy,46*FS,900,'#ffffff','right','mid');
+    ctx.globalAlpha=vis*seg(t,.3,.42);
+    var vx=end+22, w=text(String(Math.round(v)),vx,cy,52*FS,900,'#ffffff','left','mid');
+    var ux=vx+w+7, uw=text(UNIT,ux,cy+52*FS*.36,27*FS,400,'#c9ced8');
+    if(it===leader){
+      ctx.globalAlpha=sineIO(seg(t,5.96,6.48));
+      if(ctx.globalAlpha>0){
+        ctx.fillStyle='#ffffff'; ctx.fillRect(end,cy-ROW*.42,6,ROW*.84);
+        text(LEAD,ux+uw+24,cy,38*FS,900,'#ffffff','left','mid');
+      }
+    }
+    ctx.globalAlpha=1;
+  });
+  ctx.fillStyle='#ffffff'; ctx.fillRect(Math.round(X0)-2,TOP,4,(BOT-TOP)*g);
+  text(SOURCE,W*.05,H*.945,24,400,'#98a0ae');
+}
+var leaderGain=Math.max(1,layers[N-1].gain);
+
+var playing=!/[?&]export=1(&|$)/.test(location.search);
+window.seekTo=function(sec){playing=false;draw(Math.min(DUR,Math.max(0,+sec||0)))};
+
+document.fonts.ready.then(function(){
+  draw(0);
+  window.__ready=true;
+  var t0=null;
+  function tick(ts){ // 仅预览用：把刷新回调时间换算成 30 帧/秒的时间点
+    if(!playing) return;
+    if(t0===null) t0=ts;
+    draw(Math.floor((ts-t0)/1000*30)%(DUR*30)/30);
+    requestAnimationFrame(tick);
+  }
+  if(playing) requestAnimationFrame(tick);
+});
+})();
+</script>
+</body>
+</html>

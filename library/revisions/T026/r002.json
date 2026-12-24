@@ -1,0 +1,94 @@
+{
+  "id": "T026",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "像写 React 界面一样写三维场景",
+      "plain": "一把椅子就是一个组件，颜色是它的属性。点红色按钮，椅子就换成红色；数据里有十二项，就生成十二张卡。",
+      "aliases": [
+        "React 做三维",
+        "点按钮换颜色",
+        "数据生成三维卡片",
+        "指到就抬高",
+        "切换房间家具"
+      ],
+      "tech": {
+        "principle": "React 描述场景里有哪些物体，底层仍由 Three.js 绘制。useFrame 用来更新连续动作，状态用来改变结构。",
+        "when": [
+          "React 产品里的三维展示",
+          "三维画面要跟按钮、数据联动"
+        ],
+        "whenNot": [
+          "项目不使用 React",
+          "只有一个静止模型"
+        ],
+        "params": [
+          {
+            "name": "frameloop",
+            "effect": "手动推进、需要时画、一直画",
+            "value": "never、demand、always"
+          },
+          {
+            "name": "camera 的 fov / position",
+            "effect": "观看角度和距离",
+            "value": "35 / [0, 1.5, 8]"
+          },
+          {
+            "name": "useFrame 的 delta",
+            "effect": "距上一帧多久，用来让动作不受帧率影响",
+            "value": "秒"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "每帧 setState",
+            "fix": "用 ref 直接改位置，避免整棵界面反复更新"
+          },
+          {
+            "wrong": "在每次渲染里新建材质",
+            "fix": "用 useMemo 或移到组件外"
+          },
+          {
+            "wrong": "自动时间与导出时间冲突",
+            "fix": "frameloop 设 never，再调用 advance"
+          }
+        ],
+        "timing": "手动 advance(秒)；带阻尼的动作要从头用固定步长推进",
+        "export": "逐帧 advance 后截图；等模型和贴图加载完再开始"
+      },
+      "fit": {
+        "types": "商品配置、三维卡片、空间切换",
+        "assets": "glTF 模型、数据列表"
+      },
+      "unfit": [
+        "只有一张平面海报",
+        "不熟悉 React 的单次小片"
+      ],
+      "cases": [
+        {
+          "title": "椅子换衣服",
+          "scene": "一把椅子缓慢转动",
+          "motion": "点绿、蓝、黄时布料平滑换色",
+          "use": "家具配置页"
+        },
+        {
+          "title": "客厅变厨房",
+          "scene": "房间外壳不动",
+          "motion": "沙发退下，桌子和柜子依次进来",
+          "use": "家装演示"
+        }
+      ]
+    }
+  }
+}

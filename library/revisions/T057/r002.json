@@ -1,0 +1,99 @@
+{
+  "id": "T057",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "只用 CSS 就让弹窗、菜单和通知有完整的进出过程",
+      "plain": "以前隐藏元素一出现就会瞬间到位。现在能先写明出现前的样子，也能等退场结束后再真正隐藏。",
+      "aliases": [
+        "弹窗淡入上移",
+        "气泡菜单缩放",
+        "通知滑入滑出",
+        "抽屉和遮罩一起动",
+        "隐藏内容平滑展开"
+      ],
+      "tech": {
+        "principle": "@starting-style 给刚出现的元素起始值，allow-discrete 让 display 这类开关值在合适时刻切换。",
+        "when": [
+          "简单对话框、菜单、提示条",
+          "不想为进出场增加脚本库"
+        ],
+        "whenNot": [
+          "多段精细时间线",
+          "必须支持没有这项能力的旧浏览器"
+        ],
+        "params": [
+          {
+            "name": "@starting-style",
+            "effect": "出现第一帧的样子",
+            "value": "透明、略下移等"
+          },
+          {
+            "name": "transition-behavior",
+            "effect": "允许 display 参与过渡",
+            "value": "allow-discrete"
+          },
+          {
+            "name": "overlay 过渡时长",
+            "effect": "退场时保留在最上层",
+            "value": "与弹窗相同，约 500 到 600 毫秒"
+          },
+          {
+            "name": "backdrop",
+            "effect": "控制背景遮罩的深浅",
+            "value": "单独写过渡"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "退场瞬间消失",
+            "fix": "把 display 和 overlay 都写进 transition"
+          },
+          {
+            "wrong": "起始规则被普通样式盖掉",
+            "fix": "检查书写顺序和选择器优先级"
+          },
+          {
+            "wrong": "动画期间背景仍能操作",
+            "fix": "真正的对话框用 showModal"
+          }
+        ],
+        "timing": "浏览器自动播放；导出时暂停过渡并写入时间",
+        "export": "适合网页录制，逐帧成片用显式进度更稳"
+      },
+      "fit": {
+        "types": "产品界面、网页交互课",
+        "assets": "dialog、popover、菜单"
+      },
+      "unfit": [
+        "手绘长动画",
+        "依赖旧浏览器的公共服务"
+      ],
+      "cases": [
+        {
+          "title": "确认一下",
+          "scene": "粉底上点按钮，弹窗从稍低处出现",
+          "motion": "关闭时遮罩和弹窗一起退完",
+          "use": "应用演示"
+        },
+        {
+          "title": "消息来了又走",
+          "scene": "右侧滑入一条短通知",
+          "motion": "停两秒后原路离开",
+          "use": "聊天工具"
+        }
+      ]
+    }
+  }
+}

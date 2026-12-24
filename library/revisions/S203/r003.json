@@ -1,0 +1,240 @@
+{
+  "id": "S203",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "放映窗从中间打开，露出一页文件，纸面向上滑动，停在要找的条文上。右侧边栏出现条号和文件名。荧光笔沿原句划过，句子从原位被牵到边栏排成大字，原位留下定位框。原页随后压暗，最后在下方给出一句解读。",
+      "oneLine": "文件原页滚动到条文处停稳，原句被荧光划出并牵到边栏放大，出处一直在旁边",
+      "pro": "双区证据版式。左侧原页提供语境，右侧边栏提供条号、出处、原句和解读。原句逐字从真实位置飞出，原位保留线框，建立可核对的对应关系。",
+      "principle": "观众亲眼看见句子来自哪里，再读放大后的文字，信任来自过程而不是一句“据规定”。原文和解读分开放，观点不会混进证据。",
+      "attention": "先随纸面移动找到条文，被荧光带着读一遍，再跟着飞出的字移到边栏，最后看解读。",
+      "mood": "严谨、克制，让人愿意自己核对。",
+      "traits": {
+        "dir": "right",
+        "space": "layered",
+        "focus": "split",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "从文件里把一句话拎出来",
+        "荧光笔划重点",
+        "法条解读画面",
+        "左边原文右边解释",
+        "划线放大原句"
+      ],
+      "terms": [
+        {
+          "zh": "放映窗",
+          "en": "gate",
+          "note": "像放映机片门一样框住一部分画面"
+        },
+        {
+          "zh": "原位留框",
+          "en": "source marker",
+          "note": "内容移走后在原处留下边框"
+        },
+        {
+          "zh": "边栏",
+          "en": "sidebar",
+          "note": "主画面旁的窄栏，放出处和补充"
+        }
+      ],
+      "mistakes": [
+        "原句改了字，或省略处没有标出",
+        "只放大字，看不到来自哪一页",
+        "解读和原文用同样的字色和位置",
+        "纸面还在滚动就开始划线",
+        "重排的页面没说明，被当成扫描件"
+      ],
+      "build": [
+        "背景深青黑，由 #17252a 向四周过渡到 #0e181c",
+        "原页窗口：占 x 4.4% 到 62.9%、y 6.5% 到 93.5%，圆角 14 像素；纸色 #efe8d8，文字 #20231f，正文字高约为窗宽的 3.4%，行距 1.95，两端对齐",
+        "页内顺序：页眉小字“{p:source}”与“{p:page}”，居中文件名大字，再是条文；目标条文停在窗口上方约三成处",
+        "边栏：左缘 x 66.8%，右缘 x 95.8%；上端条号“{p:article}”，黄色 #f2bf3a 特粗，字高约 11%；下面文件名浅色、章节和“{p:note}”灰绿 #8fa3a3，字高约 2.6%",
+        "荧光：#f2bf3a，沿原句逐行自左向右；牵出后原位留同色细框",
+        "原句：“{p:quote}”，边栏内粗体浅色 #f6efdf，字高最多 6%，靠近底部",
+        "解读：红色小标签“解读”，下面“{p:takeaway}”，字高约 3%，底边与原页窗口对齐",
+        "原句落位后，原页盖上 42% 深色"
+      ],
+      "fit": {
+        "types": "条文解读、知识讲解、新闻说明",
+        "topics": "法规、合同、政策、论文、历史文献",
+        "stage": "需要拿出依据的段落",
+        "seconds": "7 到 12 秒，一镜一句",
+        "density": "一句原文加一句解读",
+        "assets": "原文件准确文字，或扫描件加原句位置",
+        "pace": "稳，配音读原句时画面静止"
+      },
+      "unfit": [
+        "没有原件、只有转述的内容",
+        "需要一次列出多条规定",
+        "节奏很快的娱乐短片"
+      ],
+      "cases": [
+        {
+          "title": "租房合同里的押金条款",
+          "scene": "合同页滚到第七条",
+          "motion": "划出“退还期限”，牵到右侧，解读写成一句提醒",
+          "use": "租房避坑视频"
+        },
+        {
+          "title": "说明书里的警告",
+          "scene": "药品说明书滚到禁忌一栏",
+          "motion": "原句放大，左侧原位留框",
+          "use": "健康科普"
+        },
+        {
+          "title": "家书里的一句话",
+          "scene": "旧信照片，纸面移动到落款前",
+          "motion": "牵出原话，不加解读只留日期",
+          "use": "人物纪录短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "桌面实拍",
+          "keep": "原句牵出、原位留框",
+          "change": "原页换成俯拍的纸质文件，纸面有真实折痕",
+          "fit": "纪实短片",
+          "how": "需要人工给出原句坐标"
+        },
+        {
+          "name": "双文件对照",
+          "keep": "出处始终可见",
+          "change": "左右各一页，牵出的两句在中间对齐",
+          "fit": "新旧规定比较"
+        },
+        {
+          "name": "网格公告",
+          "keep": "内容顺序",
+          "change": "去掉圆角窗，换成 12 栏网格和更大的条号",
+          "fit": "机构公告"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E024",
+          "why": "原句牵出直接使用这条动效",
+          "order": "纸面停稳后开始"
+        },
+        {
+          "id": "S196",
+          "why": "先搜出多处条款，再逐条展开",
+          "order": "检索在前，取证在后"
+        }
+      ],
+      "en": {
+        "name": "Evidence Projector",
+        "oneLine": "A document page scrolls to the right clause, the exact sentence is highlighted and drawn into a sidebar with its source",
+        "plain": "A projection window opens on a document page that slides up and stops at the clause. The sidebar shows the clause number and source. A highlighter runs along the sentence, which is then pulled out word by word into large type, leaving a frame at its origin. The page dims and one line of interpretation appears.",
+        "core": [
+          "The original page keeps the main area and never shrinks to an icon",
+          "The sidebar always shows document name, clause and location",
+          "The sentence is pulled from its real position, leaving a marker",
+          "Quote and interpretation differ in position and colour"
+        ],
+        "mistakes": [
+          "Altering words of the quote",
+          "Showing only enlarged text without its page",
+          "Same colour for quote and interpretation",
+          "Highlighting while the page still moves",
+          "Not labelling a re-typeset page"
+        ],
+        "build": [
+          "Dark teal-black background, #17252a fading to #0e181c at the edges",
+          "Page window: x 4.4–62.9%, y 6.5–93.5%, radius 14 px; paper #efe8d8, text #20231f, body size about 3.4% of the window width, line height 1.95",
+          "Page order: small header \"{p:source}\" and \"{p:page}\", centred document title, then the clause, resting about 30% down the window",
+          "Sidebar: x 66.8–95.8%; clause \"{p:article}\" in yellow #f2bf3a, extra-bold, 11% high; source and \"{p:note}\" below in grey-green, 2.6% high",
+          "Highlight #f2bf3a runs left to right along each line; a thin frame stays at the origin",
+          "Quote \"{p:quote}\" in bold #f6efdf, up to 6% high, near the bottom of the sidebar",
+          "Interpretation \"{p:takeaway}\" below a small red label, about 3% high, bottom aligned with the page window",
+          "The page is covered by 42% dark once the quote has landed"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.19,
+            "action": "The window opens and the page slides until the clause is in place"
+          },
+          {
+            "from": 0.12,
+            "to": 0.2,
+            "action": "Clause number and source appear",
+            "trigger": "the page begins to slow"
+          },
+          {
+            "from": 0.21,
+            "to": 0.54,
+            "action": "The sentence is highlighted and pulled out",
+            "trigger": "the page is completely still"
+          },
+          {
+            "from": 0.47,
+            "to": 0.58,
+            "action": "The page dims",
+            "trigger": "the last phrase lands"
+          },
+          {
+            "from": 0.58,
+            "to": 0.85,
+            "action": "The interpretation appears and holds"
+          },
+          {
+            "from": 0.85,
+            "to": 0.94,
+            "action": "The highlight thins to a line, the frame remains"
+          }
+        ],
+        "dims": {
+          "layout": "The page takes about 60%; the sidebar holds clause and source on top, quote and interpretation at the bottom",
+          "color": "Dark teal-black, warm paper and one highlighter yellow; red only labels the interpretation",
+          "motion": "Move the page first, stop, highlight, then pull out; never move page and words together",
+          "camera": "Fixed camera; the page moves inside its window",
+          "rhythm": "1.2 s to find the clause, 0.8 s to highlight, 1.5–2 s to pull out, at least 2 s to read"
+        },
+        "variants": [
+          {
+            "name": "Desk footage",
+            "keep": "pulled quote, origin marker",
+            "change": "a filmed paper document replaces the drawn page",
+            "fit": "documentary"
+          },
+          {
+            "name": "Two documents",
+            "keep": "visible sources",
+            "change": "pages left and right with both quotes aligned in the middle",
+            "fit": "old versus new rules"
+          },
+          {
+            "name": "Grid notice",
+            "keep": "content order",
+            "change": "no rounded window, a 12-column grid and a larger clause number",
+            "fit": "institutions"
+          }
+        ],
+        "checks": [
+          "The quote matches the original word for word",
+          "Source stays visible while reading",
+          "Re-typeset pages are labelled",
+          "The quote holds for at least 2 s"
+        ]
+      }
+    }
+  }
+}

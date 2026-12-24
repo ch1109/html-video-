@@ -1,0 +1,264 @@
+{
+  "id": "E053",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "相邻两页绕着同一条折缝反向翻过去，转到看不见的一刻换成背面内容",
+      "plain": "几格纸连在一起，折缝看得很清楚。两页沿中间的缝合拢又打开，翻过来已经是彩色完成面。纸始终连着，没有一页飞出去。",
+      "pro": "共折线的铰接翻转。相邻面以等角反向旋转，面角过 90 度时隐藏正面文字并显示背面；折缝处叠加随角度变化的阴影。",
+      "principle": "纸都折过，看到折缝就知道会往哪边动。背面藏着结果，翻开就是答案。",
+      "traits": {
+        "dir": "none",
+        "space": "layered",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "折纸翻页",
+        "折页打开",
+        "说明书翻面",
+        "沿折线翻转",
+        "风琴折展开"
+      ],
+      "terms": [
+        {
+          "zh": "折线",
+          "en": "fold line",
+          "note": "两页共用的转轴"
+        },
+        {
+          "zh": "铰接",
+          "en": "hinge",
+          "note": "连着但能转"
+        },
+        {
+          "zh": "背字",
+          "en": "show-through",
+          "note": "从背面看见反字"
+        }
+      ],
+      "core": [
+        "两页绕同一条折线",
+        "旋转方向相反",
+        "过 90 度换面",
+        "折缝全程相连"
+      ],
+      "mistakes": [
+        "两页中间裂开缝",
+        "背面看到反着的字",
+        "整页绕中心转",
+        "折起来没有明暗变化"
+      ],
+      "build": [
+        "底色 {c:#cfd8d4}",
+        "五格横向相连，展开占 x 8% 到 92%、y 18% 到 82%，每格宽约 16.8%",
+        "正面米白 {c:#fdfaf2}，背面为 {c:#2f7a8a}、{c:#f0b03a}、{c:#6a5aa8}、{c:#4a9a5a}",
+        "每格上方编号、中间图标、下方短动词；相邻格一亮一暗表示折向"
+      ],
+      "phases": [
+        {
+          "from": 0.025,
+          "to": 0.25,
+          "action": "折页整体展开",
+          "how": "0.9 秒缓入缓出"
+        },
+        {
+          "from": 0.25,
+          "to": 0.325,
+          "action": "停看五格"
+        },
+        {
+          "from": 0.325,
+          "to": 0.5,
+          "action": "第二、三格绕共同折缝翻面",
+          "trigger": "讲到这两步",
+          "how": "0.7 秒"
+        },
+        {
+          "from": 0.5,
+          "to": 0.675,
+          "action": "第四、五格同样翻面"
+        },
+        {
+          "from": 0.675,
+          "to": 0.775,
+          "action": "停在完成状态"
+        },
+        {
+          "from": 0.775,
+          "to": 0.9925,
+          "action": "合回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "等宽格横排，折缝与内容分界一致",
+        "material": "厚纸，转动时按角度变暗，最暗约降低 35%",
+        "motion": "相邻两面角度大小相同方向相反",
+        "camera": "固定正视，轻微透视",
+        "rhythm": "每对翻转 0.7 秒，之间至少停 0.3 秒",
+        "sound": "折纸声一次，落平一声轻拍"
+      },
+      "fit": {
+        "types": "操作指南、菜单、活动折页",
+        "stage": "前后状态或正反内容",
+        "seconds": "3 到 8 秒",
+        "assets": "每格正反两面图文"
+      },
+      "unfit": [
+        "整屏大图",
+        "奇数页又必须两两成对"
+      ],
+      "cases": [
+        {
+          "title": "急救三步",
+          "scene": "折页翻面后露出正确手势",
+          "motion": "错误手势留在正面",
+          "use": "健康教育"
+        },
+        {
+          "title": "婚礼请柬",
+          "scene": "两页合上时两个人名碰到一起",
+          "motion": "打开是日期",
+          "use": "请柬动画"
+        },
+        {
+          "title": "城市旧照",
+          "scene": "左右两页各半张街景，翻过去是今天",
+          "motion": "折缝就是同一根电线杆",
+          "use": "城市片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "上下折",
+          "keep": "共用折线",
+          "change": "折线改为横向，适合竖屏",
+          "fit": "竖屏"
+        },
+        {
+          "name": "四角折",
+          "keep": "过 90 度换面",
+          "change": "像东南西北折纸",
+          "fit": "游戏"
+        },
+        {
+          "name": "书脊翻页",
+          "keep": "铰接",
+          "change": "只有一条折缝，一页页翻",
+          "fit": "书籍"
+        }
+      ],
+      "checks": [
+        "折缝没有裂开",
+        "过 90 度后看不到正面字",
+        "每格背面方向正确"
+      ],
+      "limits": [
+        "每格文字不超过六个字，翻动时不要求阅读"
+      ],
+      "free": [
+        "背面颜色与明暗强度可调"
+      ],
+      "shows": "完整演示展开与两组翻面；步骤内容为示例",
+      "en": {
+        "name": "Shared-crease Flip",
+        "oneLine": "Two neighbouring pages rotate in opposite directions around one crease and change to their back faces when edge-on",
+        "plain": "Connected panels show their creases clearly. Two panels fold together along their shared line and open again, now showing coloured completed faces. The paper never comes apart.",
+        "core": [
+          "One shared fold line",
+          "Opposite rotation",
+          "Change faces past 90 degrees",
+          "Crease stays joined"
+        ],
+        "mistakes": [
+          "A gap between panels",
+          "Mirrored text from the back",
+          "Rotating each page around its centre",
+          "No shading change while folding"
+        ],
+        "build": [
+          "Ground {c:#cfd8d4}",
+          "Five joined panels, x 8% to 92%, y 18% to 82%, each about 16.8% wide",
+          "Cream fronts {c:#fdfaf2}; backs {c:#2f7a8a}, {c:#f0b03a}, {c:#6a5aa8}, {c:#4a9a5a}",
+          "Number above, icon in the middle, short verb below; neighbours alternate light and dark"
+        ],
+        "phases": [
+          {
+            "from": 0.025,
+            "to": 0.25,
+            "action": "The strip unfolds",
+            "how": "0.9 s ease-in-out"
+          },
+          {
+            "from": 0.25,
+            "to": 0.325,
+            "action": "Hold five panels"
+          },
+          {
+            "from": 0.325,
+            "to": 0.5,
+            "action": "Panels two and three flip on their crease",
+            "trigger": "these steps are explained",
+            "how": "0.7 s"
+          },
+          {
+            "from": 0.5,
+            "to": 0.675,
+            "action": "Panels four and five flip"
+          },
+          {
+            "from": 0.675,
+            "to": 0.775,
+            "action": "Hold the completed state"
+          },
+          {
+            "from": 0.775,
+            "to": 0.9925,
+            "action": "Folds back for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Equal panels whose creases match the content divisions",
+          "material": "Thick paper that darkens with angle, by up to about 35%",
+          "motion": "Equal angles in opposite directions",
+          "rhythm": "0.7 s per pair with at least 0.3 s between"
+        },
+        "variants": [
+          {
+            "name": "Horizontal crease",
+            "keep": "shared fold",
+            "change": "pages fold top to bottom",
+            "fit": "portrait"
+          },
+          {
+            "name": "Book spine",
+            "keep": "hinge",
+            "change": "single pages turn on one crease",
+            "fit": "books"
+          }
+        ],
+        "checks": [
+          "Crease never opens",
+          "Front text is hidden past 90 degrees",
+          "Backs face the right way"
+        ]
+      }
+    }
+  }
+}

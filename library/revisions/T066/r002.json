@@ -1,0 +1,94 @@
+{
+  "id": "T066",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "让一个矢量轮廓连续变成另一个",
+      "plain": "鱼的边线慢慢长成鸟的边线，再变成猫。它不是淡出淡入，而是同一块形状一直在变。",
+      "aliases": [
+        "鱼变成鸟",
+        "播放按钮变暂停",
+        "数字变数字",
+        "墨滴变标志",
+        "圆变星形"
+      ],
+      "tech": {
+        "principle": "插件把两条路径转成可对应的曲线点，再逐点插值。起点对应关系会影响中间是否扭转。",
+        "when": [
+          "图标状态、标志和剪影变化",
+          "已有干净 SVG 路径"
+        ],
+        "whenNot": [
+          "照片人物变成另一个人",
+          "两边孔洞和部件数量差很多"
+        ],
+        "params": [
+          {
+            "name": "shapeIndex",
+            "effect": "对齐两条路径的起点",
+            "value": "auto 或整数"
+          },
+          {
+            "name": "type",
+            "effect": "直线变化，或更适合大幅旋转的变化",
+            "value": "linear 或 rotational"
+          },
+          {
+            "name": "map",
+            "effect": "多段路径怎样互相配对",
+            "value": "size、position、complexity"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "中间扭成一团",
+            "fix": "试不同 shapeIndex，并统一路径方向"
+          },
+          {
+            "wrong": "圆形、矩形不能直接变",
+            "fix": "先用 convertToPath"
+          },
+          {
+            "wrong": "多个孔洞互相乱跑",
+            "fix": "拆开部件，分别指定对应关系"
+          }
+        ],
+        "timing": "加入暂停的 GSAP 时间线，按秒定位",
+        "export": "逐帧截图，重点检查中间几帧"
+      },
+      "fit": {
+        "types": "标志、图标、剪影故事",
+        "assets": "闭合矢量路径"
+      },
+      "unfit": [
+        "照片变形",
+        "线条非常细碎的插画"
+      ],
+      "cases": [
+        {
+          "title": "从海里到屋顶",
+          "scene": "蓝色鱼影游到中间",
+          "motion": "鳍变翅膀，再收成猫耳，始终一整块",
+          "use": "绘本片头"
+        },
+        {
+          "title": "一滴墨的答案",
+          "scene": "墨滴落下并摊开",
+          "motion": "边缘往内收，最后成为品牌标记",
+          "use": "设计工作室"
+        }
+      ]
+    }
+  }
+}

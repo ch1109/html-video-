@@ -1,0 +1,252 @@
+{
+  "id": "E045",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "小球快到岔口时挡板先转好，把它送进对应的那条路",
+      "plain": "一颗球从上面落下来。它还没到，中间的小挡板已经转到合适的方向。球碰到挡板，顺着斜坡滚进同色的盒子，挡板再等下一颗。",
+      "pro": "条件分支的可视化。开关状态依据下一对象类别提前约 0.2 秒切换；对象沿预设路径分流，终点与类别一一对应。",
+      "principle": "挡板动了，观众就明白有人在做判断。先转再到，看起来是规则在管，不是球自己乱跑。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "球走到岔路",
+        "挡板分流",
+        "条件判断动画",
+        "自动分类",
+        "扳道岔"
+      ],
+      "terms": [
+        {
+          "zh": "分支",
+          "en": "branch",
+          "note": "分成不同的路"
+        },
+        {
+          "zh": "开关",
+          "en": "gate",
+          "note": "决定走哪边的挡板"
+        },
+        {
+          "zh": "提前量",
+          "en": "lead time",
+          "note": "比到达早一点准备好"
+        }
+      ],
+      "core": [
+        "挡板先到位，球后到",
+        "球沿路径走，不跳",
+        "每颗落点正确",
+        "一次只有一颗经过岔口"
+      ],
+      "mistakes": [
+        "球穿过挡板",
+        "球走了挡板才转",
+        "红球落进蓝盒",
+        "几颗同时挤在岔口"
+      ],
+      "build": [
+        "浅蓝灰底 {c:#eaf2f6}",
+        "入口在 x 47% 到 53%、y 38%；挡板 {c:#3a4a58} 中心 (50%, 53%)，左右各转约 41 度",
+        "三个终点中心 x 20%、50%、80%，y 71% 到 94%",
+        "类别色 {c:#ff5a4a}、{c:#2f8fe8}、{c:#ffb82f}，球直径约画面高 7%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.16,
+          "action": "球从上方落入入口"
+        },
+        {
+          "from": 0.16,
+          "to": 0.27,
+          "action": "球接近岔口，挡板已转好",
+          "trigger": "读到这颗球的类别"
+        },
+        {
+          "from": 0.27,
+          "to": 0.45,
+          "action": "沿对应路径走",
+          "trigger": "接触挡板"
+        },
+        {
+          "from": 0.45,
+          "to": 0.54,
+          "action": "落入终点，小弹一次"
+        },
+        {
+          "from": 0.54,
+          "to": 0.98,
+          "action": "停留后淡出，下一颗已在路上",
+          "purpose": "每半秒投放一颗"
+        }
+      ],
+      "dims": {
+        "layout": "入口在上、判断在中、结果在下",
+        "color": "对象与终点同色，机构用中性色",
+        "motion": "落下加速，沿轨匀顺，落槽轻弹",
+        "camera": "固定，三条路始终都看得见",
+        "rhythm": "每颗间隔约 0.5 秒，挡板提前约 0.2 秒",
+        "sound": "挡板一声咔，三个终点各用一个音"
+      },
+      "fit": {
+        "types": "流程讲解、编程教学、客服说明",
+        "stage": "解释“如果……就……”",
+        "seconds": "4 到 8 秒",
+        "assets": "二到四条明确规则"
+      },
+      "unfit": [
+        "判断标准含糊",
+        "超过五条分支"
+      ],
+      "cases": [
+        {
+          "title": "退货怎么判断",
+          "scene": "包裹走到岔口，看标签决定退款或换货",
+          "motion": "有一件停在中间等人工",
+          "use": "电商说明"
+        },
+        {
+          "title": "红绿灯的脑子",
+          "scene": "车流多时挡板偏向主路",
+          "motion": "一辆救护车来，挡板立刻让开",
+          "use": "交通科普"
+        },
+        {
+          "title": "今天吃什么",
+          "scene": "球上写“累不累”，滚向外卖或自己做",
+          "motion": "最后全滚进泡面",
+          "use": "生活喜剧"
+        }
+      ],
+      "variants": [
+        {
+          "name": "铁路道岔",
+          "keep": "先扳后过",
+          "change": "球换火车，挡板换铁轨",
+          "fit": "儿童"
+        },
+        {
+          "name": "双层判断",
+          "keep": "落点正确",
+          "change": "第一道分完再进第二道",
+          "fit": "算法课"
+        },
+        {
+          "name": "人工扳动",
+          "keep": "一次一颗",
+          "change": "由手来拨挡板，偶尔犹豫",
+          "fit": "职业短片"
+        }
+      ],
+      "checks": [
+        "每颗球落点与类别一致",
+        "挡板提前到位",
+        "球没有穿过实物"
+      ],
+      "limits": [
+        "规则需事先写清；真实系统的例外也要有去处"
+      ],
+      "free": [
+        "路径形状与终点图形可换"
+      ],
+      "shows": "完整演示三类分流；路径为设定动画，不是实时物理",
+      "en": {
+        "name": "Branch Gate",
+        "oneLine": "A gate turns before each ball reaches the fork, sending it down the path that matches its type",
+        "plain": "A ball falls from above. Before it arrives, the small gate has already turned. The ball touches it, rolls down the slope into the matching box, and the gate waits for the next one.",
+        "core": [
+          "Gate first, ball second",
+          "Travel along the path without jumps",
+          "Correct destination every time",
+          "One ball at the fork"
+        ],
+        "mistakes": [
+          "Passing through the gate",
+          "Turning after the ball has gone",
+          "Wrong box for a colour",
+          "Crowding several balls at the fork"
+        ],
+        "build": [
+          "Pale blue-grey ground {c:#eaf2f6}",
+          "Entry at x 47% to 53%, y 38%; gate {c:#3a4a58} centred at (50%, 53%), turning about 41 degrees each way",
+          "Destinations at x 20%, 50%, 80%, y 71% to 94%",
+          "Type colours {c:#ff5a4a}, {c:#2f8fe8}, {c:#ffb82f}; balls about 7% of height"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.16,
+            "action": "Ball falls to the entry"
+          },
+          {
+            "from": 0.16,
+            "to": 0.27,
+            "action": "Ball nears the fork, gate already set",
+            "trigger": "its type is known"
+          },
+          {
+            "from": 0.27,
+            "to": 0.45,
+            "action": "Rolls along the matching path",
+            "trigger": "gate contact"
+          },
+          {
+            "from": 0.45,
+            "to": 0.54,
+            "action": "Lands with one small bounce"
+          },
+          {
+            "from": 0.54,
+            "to": 0.98,
+            "action": "Rests and fades while the next ball travels"
+          }
+        ],
+        "dims": {
+          "layout": "Entry above, decision in the middle, results below",
+          "motion": "Accelerating fall, smooth roll, small bounce",
+          "rhythm": "One ball every 0.5 s; gate leads by about 0.2 s"
+        },
+        "variants": [
+          {
+            "name": "Railway points",
+            "keep": "switch before passing",
+            "change": "trains replace balls",
+            "fit": "children"
+          },
+          {
+            "name": "Two gates",
+            "keep": "correct destination",
+            "change": "a second decision follows the first",
+            "fit": "algorithm lessons"
+          }
+        ],
+        "checks": [
+          "Every ball matches its box",
+          "Gate is ready early",
+          "Nothing passes through solid parts"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "S233",
+  "kind": "style",
+  "revision": 4,
+  "base": 3,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "地面上有一家小店，一根粗管子从店里直通地下，里面流着金色的东西。镜头跟着往下潜，土层颜色越来越深。每到一层就慢下来，管子右边分出一股橙红，流进写着去处的小仓，顶部的读数同时变少，管里的金色也变窄。到了井底，只剩下最后的数字。",
+      "oneLine": "镜头沿一根管子向地下潜，每过一层分走一股，顶部读数减少，到底看见还剩多少",
+      "pro": "固定读数加纵向连续位移的分流图。管内填充宽度与剩余量成正比，岔管粗细与扣减额成正比。到达每层时减速，读数与宽度同步变化。",
+      "principle": "向下代表减少，深度代表步骤，两种直觉叠在一起，不看数字也能明白。读数固定在顶部，世界在动，眼睛不用追数字。",
+      "attention": "停在管子上，到层时被橙红岔管带到右侧小仓，再抬头看读数。",
+      "mood": "越往下越紧，到底时有一种摊牌的感觉。",
+      "traits": {
+        "dir": "down",
+        "space": "layered",
+        "focus": "left",
+        "tone": "dark",
+        "tempo": "burst"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "一直往地下钻",
+        "钱一层层被扣掉",
+        "往下潜的剖面图",
+        "越往下越少",
+        "管道分流"
+      ],
+      "terms": [
+        {
+          "zh": "剖面图",
+          "en": "cross-section",
+          "note": "像切开地面一样露出内部"
+        },
+        {
+          "zh": "分流图",
+          "en": "flow diagram",
+          "note": "用粗细表示数量的流动图"
+        },
+        {
+          "zh": "固定读数",
+          "en": "pinned readout",
+          "note": "数字停在屏幕固定位置，背景移动"
+        }
+      ],
+      "mistakes": [
+        "管内宽度没有随扣减变窄",
+        "每层停留太短，来不及看去处",
+        "读数跟着地层移动",
+        "左右晃动，下潜方向不清",
+        "编造金额却不标示例"
+      ],
+      "build": [
+        "地面以上天空为浅黄 #f3d9a4；地下五层土色由上到下为 #b8663a、#8a3f2c、#52293a、#22203f、#0f1530，交界是固定的不规则折线，每层间距为画面高的 92%",
+        "地面小店：中心在 x 30%，宽约 27%、高约 30%，米白墙、红白相间遮阳棚、棕色门",
+        "管子：中心 x 30%，内宽约画面宽 7.8%，外壁 #1b1512 厚 16 像素，从地面直到井底；空管内壁 #3a2c2a",
+        "流动物：金色 #ffc23d，左侧贴壁，宽度 = 剩余 ÷ 起始 × 内宽；上面有白色半透明横纹持续下行",
+        "岔管：在每层位置从管子右壁伸出约 10% 宽，橙红 #ff6b3d，粗细随扣减额变化，最细 14 像素；连到右侧深色小仓，仓内写“{p:n1}”“{p:n2}”“{p:n3}”和扣减额",
+        "扣减额依次为 {p:v1}、{p:v2}、{p:v3}{p:unit}",
+        "顶部读数条：固定，高约 17.5%，左上“{p:title}”与小字“{p:tag}”，右上剩余金额，金色等宽特粗，字高约 12%，从 {p:start} 开始递减",
+        "井底：管子落进一个收集池，旁边写“{p:close}”"
+      ],
+      "fit": {
+        "types": "数据说明、供应链追踪、成本拆解",
+        "topics": "收入分配、物流损耗、用水用电、信息筛选",
+        "stage": "中段讲清去向",
+        "seconds": "9 到 14 秒",
+        "density": "2 到 5 层，每层一个名字和一个数",
+        "assets": "起始量和每层扣减量，须标明来源或示例",
+        "pace": "下潜快、到层慢，到底停住"
+      },
+      "unfit": [
+        "数值增减交替的过程",
+        "扣减都很小、看不出变化的数据",
+        "横屏里需要大段文字"
+      ],
+      "cases": [
+        {
+          "title": "一滴水到家里",
+          "scene": "水厂在地面，管道穿过净化、加压、楼层",
+          "motion": "每层分走漏损和公共用水，最后流进杯子",
+          "use": "城市供水科普"
+        },
+        {
+          "title": "一份简历的筛选",
+          "scene": "一叠简历从地面落下",
+          "motion": "每层分走一批，到底剩三份",
+          "use": "招聘流程说明"
+        },
+        {
+          "title": "外卖一单赚多少",
+          "scene": "店铺在地面，层名是食材、平台、房租",
+          "motion": "到底写老板到手的钱",
+          "use": "小店经营栏目"
+        }
+      ],
+      "variants": [
+        {
+          "name": "高楼下行",
+          "keep": "固定读数、逐层减速",
+          "change": "地层换成写字楼楼层，管子换成电梯井",
+          "fit": "组织、流程主题",
+          "how": "每层亮起一扇窗"
+        },
+        {
+          "name": "深海版",
+          "keep": "连续下潜",
+          "change": "土层换成海水由浅到深，分流换成鱼群",
+          "fit": "海洋科普"
+        },
+        {
+          "name": "反向上升",
+          "keep": "管子与读数",
+          "change": "从井底往上，每层加入一股，管内变宽",
+          "fit": "讲积累与增长"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E054",
+          "why": "到层减速直接使用这条动效",
+          "order": "每层停读约 1.3 秒"
+        },
+        {
+          "id": "S201",
+          "why": "到底后比较各层占比",
+          "order": "下潜在前，排名在后"
+        }
+      ],
+      "en": {
+        "name": "Vertical Shaft",
+        "oneLine": "The view dives along one pipe; each level drains a share, the readout falls, and the bottom shows what is left",
+        "plain": "A small shop stands on the ground and a thick pipe full of gold runs straight down beneath it. The view follows it down while the soil grows darker. At every level it slows: an orange branch flows into a labelled chamber, the pinned number drops and the gold inside the pipe narrows. At the bottom only the final figure remains.",
+        "core": [
+          "One pipe runs from the surface to the bottom",
+          "The readout is pinned while the world slides up",
+          "Each level drains a share and the flow narrows"
+        ],
+        "mistakes": [
+          "The flow does not narrow",
+          "Holds too short to read each destination",
+          "The readout scrolling with the ground",
+          "Sideways sway",
+          "Invented amounts without a sample label"
+        ],
+        "build": [
+          "Sky #f3d9a4 above ground; five soil layers #b8663a, #8a3f2c, #52293a, #22203f, #0f1530 divided by fixed jagged lines, one level per 92% of frame height",
+          "Shop: centred at x 30%, about 27% wide and 30% high, cream walls, red and cream awning, brown door",
+          "Pipe: centre x 30%, inner width 7.8% of the frame, 16 px wall #1b1512, from the ground to the bottom",
+          "Flow: gold #ffc23d against the left wall, width = remaining ÷ start × inner width, with pale stripes moving down",
+          "Branches: orange #ff6b3d leaving the right wall at each level, about 10% long, thickness proportional to the deduction, ending in dark chambers labelled {p:n1}, {p:n2}, {p:n3}",
+          "Deductions: {p:v1}, {p:v2}, {p:v3} ({p:unit})",
+          "Pinned bar: 17.5% high; \"{p:title}\" and \"{p:tag}\" on the left, remaining amount on the right in gold tabular numerals about 12% high, starting from {p:start}",
+          "Bottom: the pipe empties into a basin beside \"{p:close}\""
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "Ground level, the starting amount appears"
+          },
+          {
+            "from": 0.1,
+            "to": 0.68,
+            "action": "Slow at each level while a share drains and the number falls",
+            "trigger": "the level reaches the centre",
+            "how": "0.8 s of fast travel, then about 1.35 s nearly still"
+          },
+          {
+            "from": 0.68,
+            "to": 1.0,
+            "action": "Reach the bottom and hold the result"
+          }
+        ],
+        "dims": {
+          "layout": "The pipe stays in the left third, branches go right, the readout bar is pinned on top",
+          "color": "Soil shifts from warm to cold; the flow keeps one bright yellow; deductions are orange-red",
+          "camera": "Move down only, never sideways",
+          "motion": "Fast between levels, slow at them, with a slight drift while reading",
+          "narrative": "Total, share by share, what remains"
+        },
+        "variants": [
+          {
+            "name": "Tower descent",
+            "keep": "pinned readout, slow at levels",
+            "change": "soil becomes office floors and the pipe a lift shaft",
+            "fit": "organisations"
+          },
+          {
+            "name": "Deep sea",
+            "keep": "continuous dive",
+            "change": "water darkens and fish carry the shares away",
+            "fit": "ocean science"
+          },
+          {
+            "name": "Rising",
+            "keep": "pipe and readout",
+            "change": "start at the bottom and add a share at each level",
+            "fit": "growth stories"
+          }
+        ],
+        "checks": [
+          "Each readout equals the previous one minus the deduction",
+          "Flow width matches the remaining amount",
+          "Sample data is labelled",
+          "Every level can be read before moving on"
+        ]
+      }
+    }
+  }
+}

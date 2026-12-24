@@ -1,0 +1,104 @@
+{
+  "id": "T069",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "用线条和路径画图，放大也不会糊",
+      "plain": "每条线都有准确路径，所以能逐步画出，也能让箭头沿着走。地图放大到一个小站时，边缘仍然清楚。",
+      "aliases": [
+        "线稿描出",
+        "箭头沿路线走",
+        "墨迹边缘",
+        "地铁图放大",
+        "叶子复制成树"
+      ],
+      "tech": {
+        "principle": "SVG 用坐标、路径和重复引用保存图形。描边可逐段露出，viewBox 可控制看哪里和放大多少。",
+        "when": [
+          "图解、路线、图标、少量复杂路径",
+          "需要后续编辑和无损放大"
+        ],
+        "whenNot": [
+          "成千上万元素高速运动",
+          "真实照片修图"
+        ],
+        "params": [
+          {
+            "name": "stroke-dasharray / dashoffset",
+            "effect": "控制线条露出多少",
+            "value": "路径长度"
+          },
+          {
+            "name": "viewBox",
+            "effect": "把宽高缩小就是放大画面",
+            "value": "x y 宽 高"
+          },
+          {
+            "name": "animateMotion 的 dur",
+            "effect": "箭头走完路径的时间",
+            "value": "例如 2 到 3.6 秒"
+          },
+          {
+            "name": "feDisplacementMap 的 scale",
+            "effect": "边缘扭曲程度",
+            "value": "从 0 起逐步加"
+          },
+          {
+            "name": "use 的 href",
+            "effect": "重复使用同一个图形",
+            "value": "原图形编号"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "每条线长度不同却用同一数值",
+            "fix": "读取 getTotalLength，或把 pathLength 设为 1"
+          },
+          {
+            "wrong": "放大后线条过粗",
+            "fix": "需要固定粗细时用 vector-effect: non-scaling-stroke"
+          },
+          {
+            "wrong": "多份图共用编号互相影响",
+            "fix": "给每份图独立编号前缀"
+          }
+        ],
+        "timing": "可暂停 SVG 时间并写入秒数，也可直接按时间改属性",
+        "export": "保留 SVG 源图，视频逐帧截图"
+      },
+      "fit": {
+        "types": "科普图解、路线、技术说明",
+        "assets": "矢量线稿、图标"
+      },
+      "unfit": [
+        "写实照片动画",
+        "烟雾和流体"
+      ],
+      "cases": [
+        {
+          "title": "血液走了一圈",
+          "scene": "心脏剖面先描出来",
+          "motion": "红蓝小箭头沿路线走，标签依次出现",
+          "use": "健康科普"
+        },
+        {
+          "title": "一片叶子长成树",
+          "scene": "左侧放一片叶子",
+          "motion": "复制到枝头，改原叶颜色后整棵树同步变",
+          "use": "设计课"
+        }
+      ]
+    }
+  }
+}

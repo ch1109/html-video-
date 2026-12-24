@@ -1,0 +1,239 @@
+{
+  "id": "E056",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "数字像机械表一样一位一位滚，低位转过九才带动高位，符号和小数点不动",
+      "plain": "最右边那位转得最快。它从九走到零时，左边一位才跟着往上走一格。正号、小数点和单位一直待在原处，停下来的数字清清楚楚。",
+      "pro": "里程表式进位动画。各位显示值由同一连续数值求得，高位仅在低位跨越九到零时联动；数字使用等宽字形，末帧对齐到整格。",
+      "principle": "真的计数器就这么转，看着就可信。不动的符号替眼睛守住位置，变化才看得清。",
+      "traits": {
+        "dir": "none",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "数字滚动",
+        "里程表翻数字",
+        "进位动画",
+        "计数器",
+        "金额滚到最终值"
+      ],
+      "terms": [
+        {
+          "zh": "进位",
+          "en": "carry",
+          "note": "满十往前加一"
+        },
+        {
+          "zh": "等宽数字",
+          "en": "tabular figures",
+          "note": "每个数字一样宽"
+        },
+        {
+          "zh": "归位",
+          "en": "snap to digit",
+          "note": "停在完整数字上"
+        }
+      ],
+      "core": [
+        "低位带动高位",
+        "符号、小数点、单位固定",
+        "数字等宽",
+        "末帧停在准确数值"
+      ],
+      "mistakes": [
+        "每位随机乱滚",
+        "停在两个数字中间",
+        "位数增加时整行跳动",
+        "负数滚反方向"
+      ],
+      "build": [
+        "米纸底 {c:#f1efe6}",
+        "四个滚轮窗，约 x 18% 到 70%、y 27% 到 63%，每窗内上下略暗",
+        "固定符号：左侧正号与中间小数点 {c:#c8402a}，右侧单位",
+        "数字特粗等宽，字高约画面 30%；上下刻度 {c:#8a8674} 为装饰"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "action": "停住看初始值"
+        },
+        {
+          "from": 0.1,
+          "to": 0.725,
+          "action": "滚到终值",
+          "how": "2.5 秒，两端慢中间快；低位跨九时高位联动"
+        },
+        {
+          "from": 0.725,
+          "to": 0.8625,
+          "action": "停住读终值"
+        },
+        {
+          "from": 0.8625,
+          "to": 0.9875,
+          "action": "退回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "按最终位数提前留好空位",
+        "type": "等宽字形，千分位逗号固定",
+        "motion": "每位只竖向移动，增加向上、减少向下",
+        "camera": "固定",
+        "rhythm": "滚动 1 到 2.5 秒，停至少 1 秒",
+        "sound": "每次进位一声轻咔，快时合成连续声"
+      },
+      "fit": {
+        "types": "数据播报、业绩、倒计时",
+        "stage": "强调一个数字从多少到多少",
+        "seconds": "2 到 4 秒",
+        "assets": "起止数值、单位、小数位数与来源"
+      },
+      "unfit": [
+        "同屏超过三组数字",
+        "变化极小看不出滚动"
+      ],
+      "cases": [
+        {
+          "title": "存钱罐",
+          "scene": "每投一枚硬币末位转一格，满十才带动前面",
+          "motion": "转到想买的价格停住",
+          "use": "儿童理财"
+        },
+        {
+          "title": "马拉松里程",
+          "scene": "数字滚到四十二点一九五",
+          "motion": "最后一位停下时听见欢呼",
+          "use": "体育片"
+        },
+        {
+          "title": "一年用水",
+          "scene": "水表真实进位，停在账单数字",
+          "motion": "旁边水桶数对应",
+          "use": "节能宣传"
+        }
+      ],
+      "variants": [
+        {
+          "name": "翻页牌",
+          "keep": "逐位进位",
+          "change": "滚轮换成上下翻的薄片",
+          "fit": "车站"
+        },
+        {
+          "name": "倒计时",
+          "keep": "末帧准确",
+          "change": "向下滚，到零停",
+          "fit": "活动"
+        },
+        {
+          "name": "只滚变化位",
+          "keep": "符号固定",
+          "change": "不变的位完全静止",
+          "fit": "严肃报告"
+        }
+      ],
+      "checks": [
+        "末帧数值与数据一致",
+        "负号、小数点、千分位正确",
+        "停下时没有半个数字"
+      ],
+      "limits": [
+        "数值跨度很大时低位会糊成一片，应加快高位、淡化低位"
+      ],
+      "free": [
+        "滚轮外框可有可无"
+      ],
+      "shows": "完整演示滚动、进位和停稳；读数为示例",
+      "en": {
+        "name": "Carry Odometer",
+        "oneLine": "Digits roll like a mechanical counter: a higher place moves only when the lower one passes nine, while signs and points stay fixed",
+        "plain": "The rightmost digit turns fastest. As it goes from nine to zero, its neighbour climbs one step. Sign, decimal point and unit never move, and the final number stops cleanly.",
+        "core": [
+          "Lower places drive higher ones",
+          "Sign, point and unit are fixed",
+          "Equal-width figures",
+          "Stop on the exact value"
+        ],
+        "mistakes": [
+          "Rolling every place at random",
+          "Stopping between two digits",
+          "The line jumping when digits are added",
+          "Negative numbers rolling the wrong way"
+        ],
+        "build": [
+          "Paper ground {c:#f1efe6}",
+          "Four windows x 18% to 70%, y 27% to 63%, darker at top and bottom",
+          "Fixed sign and decimal point {c:#c8402a}, unit on the right",
+          "Heavy tabular figures about 30% high; scale marks {c:#8a8674} are decorative"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "Starting value holds"
+          },
+          {
+            "from": 0.1,
+            "to": 0.725,
+            "action": "Rolls to the final value",
+            "how": "2.5 s, slow at both ends; carries happen at nine to zero"
+          },
+          {
+            "from": 0.725,
+            "to": 0.8625,
+            "action": "Final value holds"
+          },
+          {
+            "from": 0.8625,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Reserve space for the final number of digits",
+          "motion": "Vertical movement only; up to increase, down to decrease",
+          "rhythm": "Roll for 1 to 2.5 s and hold for at least 1 s"
+        },
+        "variants": [
+          {
+            "name": "Split-flap",
+            "keep": "place by place",
+            "change": "thin cards flip instead of rolling",
+            "fit": "stations"
+          },
+          {
+            "name": "Countdown",
+            "keep": "exact ending",
+            "change": "rolls down and stops at zero",
+            "fit": "events"
+          }
+        ],
+        "checks": [
+          "Final value matches the data",
+          "Sign, point and separators are right",
+          "No half digits at rest"
+        ]
+      }
+    }
+  }
+}

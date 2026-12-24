@@ -1,0 +1,232 @@
+{
+  "id": "S222",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "黄色画面里先只有一条黑线和线下的正文。黑色字块带着重量从上方掉下，砸在线上，碰撞、歪倒，再被后面的字块压住。全部停稳后，字块同时转正，归位成两行整齐的标题，关键字是红色。正文从头到尾没有动过。",
+      "oneLine": "黑色字块一枚枚砸在基线上，歪倒、相撞，停稳后转正，排成整齐的标题",
+      "pro": "刚体物理驱动的标题排印。每个字是一枚有质量的方块，用固定步长计算重力、碰撞和摩擦，静止后插值回网格位置。正文层与物理完全分离。",
+      "principle": "坠落和碰撞让抽象的观点有了重量，混乱到整齐的过程对应“想清楚了”。正文稳定不动，给眼睛一个参照，也说明结论落在事实上。",
+      "attention": "字块落下时跟着最后落地的一枚走，归位瞬间视线扩到整行标题，再下移到正文。",
+      "mood": "笃定，带一点玩具般的趣味。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "center",
+        "tone": "mid",
+        "tempo": "burst"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "字从天上掉下来砸在地上",
+        "有重量的文字",
+        "字块堆起来再排整齐",
+        "文字碰撞",
+        "像积木一样的标题"
+      ],
+      "terms": [
+        {
+          "zh": "刚体碰撞",
+          "en": "rigid-body collision",
+          "note": "物体不变形，只移动和转动"
+        },
+        {
+          "zh": "固定步长",
+          "en": "fixed time step",
+          "note": "每次计算间隔相同，重播结果才一致"
+        },
+        {
+          "zh": "基线",
+          "en": "baseline",
+          "note": "文字站立的那条线"
+        }
+      ],
+      "mistakes": [
+        "字块像气球一样弹很高",
+        "正文跟着震动，读不下去",
+        "停下后仍歪着，标题读不出来",
+        "每次播放轨迹不同，导出和预览对不上",
+        "字块互相穿过去"
+      ],
+      "build": [
+        "纯色铬黄背景 #f2b705，页边为短边的 7%",
+        "基线：黑色 #15130e，7 像素粗，横贯全宽，y 80%；被砸时短暂变粗，最多约 2.8 倍，0.25 秒内恢复",
+        "标题：“{p:title}”（斜杠分行），每字一枚正方形，边长约画面宽的 13%，黑底 #15130e、米白字 #f8efd6，特粗，字高为边长的 78%；底边有一道边长 3.5% 的暗边",
+        "关键字：“{p:key}”所在方块用朱红 #d3321d，底边 #8e1d0f",
+        "归位后两行字块左缘 x 4%，自下而上贴着基线排，中间留 3% 缝隙",
+        "正文：“{p:body}”，基线下方，左缘 x 4%，宽 52%，字高约 3.8%，行距 1.6，全程静止",
+        "署名：“{p:by}”，右下，右缘距边 4%，特粗，字高约 3.4%"
+      ],
+      "fit": {
+        "types": "观点片头、评论、短句金句",
+        "topics": "评论、写作、职场、产品理念",
+        "stage": "开场或结论",
+        "seconds": "6 到 9 秒",
+        "density": "标题 4 到 14 字，正文两行内",
+        "assets": "只需要文案和要标红的字",
+        "pace": "前段有力，后半段静"
+      },
+      "unfit": [
+        "悼念、灾害等需要庄重的内容",
+        "很长的标题",
+        "需要每次文字落点都由人指定的画面"
+      ],
+      "cases": [
+        {
+          "title": "读书节目片头",
+          "scene": "书名每个字是一枚木活字",
+          "motion": "砸在书脊上，归位后成书名",
+          "use": "栏目开头"
+        },
+        {
+          "title": "辩论赛预告",
+          "scene": "正反双方关键词分两批落下",
+          "motion": "后一批压在前一批上，最后各归一侧",
+          "use": "校园活动"
+        },
+        {
+          "title": "降价公告",
+          "scene": "价格数字砸下来",
+          "motion": "旧价格被新价格砸扁移走，只留新价格",
+          "use": "门店短视频"
+        }
+      ],
+      "variants": [
+        {
+          "name": "磁铁吸附",
+          "keep": "有重量的字块、归位成标题",
+          "change": "不落地，从四周被吸到中间，咔嗒对齐",
+          "fit": "冰箱贴、玩具主题",
+          "how": "重力改成指向中心"
+        },
+        {
+          "name": "雪地版",
+          "keep": "坠落与正文静止",
+          "change": "字块落在厚雪上，下沉不弹，留下凹痕",
+          "fit": "冬季内容"
+        },
+        {
+          "name": "倒塌版",
+          "keep": "物理与固定步长",
+          "change": "整齐的标题先被一枚红字撞倒，再重新站好",
+          "fit": "反转观点"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E043",
+          "why": "字块物理直接使用这条动效",
+          "order": "正文先出现"
+        },
+        {
+          "id": "S180",
+          "why": "前面用动词讲理由，最后用它落结论",
+          "order": "动作句在前"
+        }
+      ],
+      "en": {
+        "name": "Type Gravity",
+        "oneLine": "Heavy letter blocks fall onto a baseline, topple and collide, then straighten into a tidy headline",
+        "plain": "A yellow frame holds only a black line and body text beneath it. Black letter blocks drop from above, hit the line, tilt, collide and are pinned by those that follow. Once all are still they rotate upright together and slide into two neat rows, with the key character in red. The body text never moves.",
+        "core": [
+          "Every character is a block with weight",
+          "All of them land on one baseline",
+          "They end as a neat, readable headline",
+          "Body text stays still throughout"
+        ],
+        "mistakes": [
+          "Blocks that bounce like balloons",
+          "Shaking the body text",
+          "Leaving blocks tilted at the end",
+          "A different trajectory on each playback",
+          "Blocks passing through one another"
+        ],
+        "build": [
+          "Flat chrome yellow #f2b705, margins 7% of the short edge",
+          "Baseline: #15130e, 7 px, full width at y 80%; thickens briefly on impact, up to 2.8 times, recovering within 0.25 s",
+          "Headline \"{p:title}\" (slash = new row): one square per character, side about 13% of the width, #15130e with cream #f8efd6 heavy type at 78% of the block; a dark bottom edge 3.5% of the side",
+          "Key character \"{p:key}\" on vermilion #d3321d",
+          "Final rows start at x 4% and stack up from the baseline with 3% gaps",
+          "Body \"{p:body}\" below the line at x 4%, 52% wide, 3.8% high, line height 1.6",
+          "Signature \"{p:by}\" at lower right, extra-bold, 3.4% high"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.06,
+            "action": "Only the baseline and body text"
+          },
+          {
+            "from": 0.06,
+            "to": 0.3,
+            "action": "The lowest row falls and collides",
+            "how": "gravity, low bounce, high friction, fixed time step"
+          },
+          {
+            "from": 0.2,
+            "to": 0.45,
+            "action": "Upper rows land on top"
+          },
+          {
+            "from": 0.45,
+            "to": 0.57,
+            "action": "Blocks turn upright and snap to the grid",
+            "trigger": "everything has come to rest"
+          },
+          {
+            "from": 0.57,
+            "to": 1.0,
+            "action": "Hold for reading"
+          }
+        ],
+        "dims": {
+          "layout": "Baseline at 80% of the height, headline stacked above, body below",
+          "color": "Chrome yellow, ink blocks, cream letters, vermilion for the key character",
+          "material": "Flat blocks with a dark lower edge for thickness, no drop shadow",
+          "motion": "Real collisions with little bounce; straighten within 0.7 s after rest",
+          "rhythm": "Two waves about 1 s apart, at least 2.5 s of rest"
+        },
+        "variants": [
+          {
+            "name": "Magnets",
+            "keep": "weighty blocks, tidy ending",
+            "change": "letters are pulled in from all sides and click together",
+            "fit": "toys"
+          },
+          {
+            "name": "Snow",
+            "keep": "falling blocks, still body",
+            "change": "blocks sink into snow without bouncing",
+            "fit": "winter topics"
+          },
+          {
+            "name": "Collapse",
+            "keep": "physics and fixed step",
+            "change": "a neat headline is knocked over by a red block, then rebuilt",
+            "fit": "reversals"
+          }
+        ],
+        "checks": [
+          "No overlaps at rest",
+          "Body text does not move",
+          "Same frame at the same time on every playback",
+          "The key character is the only red block"
+        ]
+      }
+    }
+  }
+}

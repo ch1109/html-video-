@@ -1,0 +1,99 @@
+{
+  "id": "T010",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:00:35",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "轻量的动画库，擅长错峰、描线、变形和沿路径走",
+      "plain": "一群小点从点中的地方开始依次变大，像水波一样散开。每个点做的事一样，只是开始时间按距离错开。",
+      "aliases": [
+        "点阵波纹",
+        "依次弹起",
+        "线条自己画出来",
+        "圆变星形",
+        "沿曲线走"
+      ],
+      "tech": {
+        "principle": "createTimeline 组织动作，stagger 按序号或网格距离分配延迟，svg 工具处理描线、形变和路径跟随。",
+        "when": [
+          "网页小动画、图标、网格错峰",
+          "想要体积小的动画库"
+        ],
+        "whenNot": [
+          "需要复杂布局过渡",
+          "需要三维相机编排"
+        ],
+        "params": [
+          {
+            "name": "stagger 的 grid / from",
+            "effect": "从哪一格向外扩散",
+            "value": "[17, 9] / 起点序号"
+          },
+          {
+            "name": "stagger 间隔",
+            "effect": "越大波走得越慢",
+            "value": "约 85 毫秒"
+          },
+          {
+            "name": "duration",
+            "effect": "注意单位不是秒",
+            "value": "毫秒，常用 240 到 1500"
+          },
+          {
+            "name": "ease",
+            "effect": "括号里的数越大，加减速越明显",
+            "value": "out(3)、inOut(2)"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "沿用旧版写法 anime({...})",
+            "fix": "第 4 版改用 animate() 和 createTimeline()"
+          },
+          {
+            "wrong": "把秒数当毫秒传",
+            "fix": "seek 时乘以 1000"
+          },
+          {
+            "wrong": "形变两端的点数差很多",
+            "fix": "先把两条轮廓采样成相同点数"
+          }
+        ],
+        "timing": "autoplay 设为 false，用 seek(毫秒) 定位",
+        "export": "逐帧 seek 后截图"
+      },
+      "fit": {
+        "types": "图标动画、加载提示、几何片头",
+        "assets": "SVG、网页元素、文字"
+      },
+      "unfit": [
+        "真实物理碰撞",
+        "大型视频剪辑"
+      ],
+      "cases": [
+        {
+          "title": "一滴水",
+          "scene": "深蓝点阵中一个点亮黄",
+          "motion": "亮色按距离向外传，三个位置先后触发",
+          "use": "声音品牌"
+        },
+        {
+          "title": "圆的愿望",
+          "scene": "红圆先描线，再长出五个角",
+          "motion": "形状定住后填色",
+          "use": "节日图标"
+        }
+      ]
+    }
+  }
+}

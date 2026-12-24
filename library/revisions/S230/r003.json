@@ -1,0 +1,223 @@
+{
+  "id": "S230",
+  "kind": "style",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T17:39:55",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "plain": "镜头从桌边进入，看见一张铺着绿布的长桌，中间一条米色桌旗。镜头横着移动，每到一站就停下：一封信、一本账、一块夹板、一把锁落在桌上，旁边写着月份和一句话。物件下方的墨线跟着镜头往前画，把四件事连成一年。",
+      "oneLine": "镜头沿一张长桌横移，每一站放着一件实物和一句话，墨线把它们连成一年",
+      "pro": "透视后仰的连续桌面加横向轨道移动。时间轴变成桌旗上的墨线，每站一件道具、一个时间、一句内容，停留时长按字数计算。",
+      "principle": "时间变成可以走过的距离，远近就是先后。每个时间点有一件具体物件，比抽象的点更容易记住。",
+      "attention": "停下时先看物件，再看右侧红色时间，最后读内容；移动时被墨线带向右边。",
+      "mood": "从容，像翻看一户人家留下的旧物。",
+      "traits": {
+        "dir": "right",
+        "space": "deep",
+        "focus": "center",
+        "tone": "mid",
+        "tempo": "slow"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "沿着桌子看过去的时间轴",
+        "横着移动讲历史",
+        "一件件旧物摆在桌上",
+        "镜头平移的回忆",
+        "长卷一样展开"
+      ],
+      "terms": [
+        {
+          "zh": "横移",
+          "en": "lateral dolly",
+          "note": "相机平行于被摄对象移动"
+        },
+        {
+          "zh": "桌旗",
+          "en": "table runner",
+          "note": "铺在桌子中间的长布条"
+        },
+        {
+          "zh": "按字停留",
+          "en": "reading-time hold",
+          "note": "字越多停得越久"
+        }
+      ],
+      "mistakes": [
+        "每站之间切镜头，桌子断开",
+        "停留时间一样，字多的读不完",
+        "物件和文字分离太远",
+        "镜头转弯，墨线对不齐",
+        "道具被当成真实历史照片展示"
+      ],
+      "build": [
+        "深绿桌布 #24433d，带 5 像素细竖纹，桌面整体后仰约 24 度，透视中心在 y 38%",
+        "桌旗：米色 #ede3cd，约占 y 12% 到 86%，上下边各一条 3 像素红线 #c8452f",
+        "墨线：#22302d，6 像素，约在 y 73%，带刻度，每 7 格一条长刻度；每站一颗红点",
+        "一站的安排：物件在 x 16% 到 39%、y 18% 到 58%；右侧时间在 x 43% 起，红色特粗，字高约 11%；下面内容粗体，字高约 5.5%，最多三行，宽约 30%",
+        "四站内容：“{p:d1}”“{p:t1}”；“{p:d2}”“{p:t2}”；“{p:d3}”“{p:t3}”；“{p:d4}”“{p:t4}”",
+        "物件：牛皮纸信封带红蜡印、账页带一条红格、棕色夹板夹两张纸、深色锁片配黄铜钥匙；都有右下方向的投影",
+        "光：两道固定的浅色斜光，倾斜 16 度，亮度约 6%",
+        "底部字条：深绿 #1c3732，左“{p:title}”特粗，右“{p:tag}”浅灰绿"
+      ],
+      "fit": {
+        "types": "历史回顾、年度总结、人物小传",
+        "topics": "小店经营、家族、品牌历程、项目复盘",
+        "stage": "中段按时间展开",
+        "seconds": "每站 2 到 3.5 秒，全片 10 到 18 秒",
+        "density": "3 到 6 站，每站 30 字内",
+        "assets": "每站时间、一句话、一件代表物",
+        "pace": "慢，适合旁白"
+      },
+      "unfit": [
+        "没有先后顺序的并列信息",
+        "站数超过 6 个",
+        "要在几秒内讲完的快节奏内容"
+      ],
+      "cases": [
+        {
+          "title": "外婆的一生",
+          "scene": "桌上依次是车票、缝纫剪、工牌、药盒",
+          "motion": "每件停到旁白说完，墨线停在今天",
+          "use": "家庭纪念片"
+        },
+        {
+          "title": "软件改版史",
+          "scene": "四代手机放在桌上，屏幕亮着当年的界面",
+          "motion": "横移时屏幕依次点亮",
+          "use": "产品周年"
+        },
+        {
+          "title": "一道菜的来历",
+          "scene": "食材、灶具、菜谱、成菜",
+          "motion": "墨线换成一条酱汁",
+          "use": "美食栏目"
+        }
+      ],
+      "variants": [
+        {
+          "name": "展柜版",
+          "keep": "横移、逐站停靠",
+          "change": "桌布换成玻璃展柜，物件带编号牌",
+          "fit": "博物馆、收藏",
+          "how": "增加玻璃反光，移动时缓慢滑过"
+        },
+        {
+          "name": "铁轨版",
+          "keep": "一条线连接所有站",
+          "change": "墨线换成铁轨，站点换成站牌",
+          "fit": "旅行记录"
+        },
+        {
+          "name": "未来计划",
+          "keep": "桌面与节奏",
+          "change": "后几站只有虚线轮廓，等待填上",
+          "fit": "年度计划"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "E051",
+          "why": "进入和停靠直接使用这条动效",
+          "order": "按字数设置停留"
+        },
+        {
+          "id": "S187",
+          "why": "需要对照两地的同一时刻",
+          "order": "放在某一站之后"
+        }
+      ],
+      "en": {
+        "name": "Timeline Table",
+        "oneLine": "The camera glides along one long table where each stop holds an object and a sentence, joined by an ink line",
+        "plain": "The view enters over the edge of a long table with a green cloth and a cream runner, then tracks sideways. At each stop an object lands: a letter, a ledger, a clipboard, a lock, with a month and a sentence beside it. The ink line beneath keeps drawing forward, joining four events into a year.",
+        "core": [
+          "The table is continuous and the camera only tracks sideways",
+          "Each stop has one object and one sentence",
+          "One ink line joins every stop"
+        ],
+        "mistakes": [
+          "Cutting between stops",
+          "Equal holds regardless of text length",
+          "Placing the text far from its object",
+          "Turning the camera",
+          "Presenting props as real historical photos"
+        ],
+        "build": [
+          "Dark green cloth #24433d with fine 5 px stripes; the table tilts back about 24°, vanishing centre at y 38%",
+          "Runner: cream #ede3cd across y 12–86%, with a 3 px red line #c8452f along each edge",
+          "Ink line: #22302d, 6 px, at about y 73%, with ticks, every seventh longer; a red dot at each stop",
+          "One stop: object at x 16–39%, y 18–58%; date from x 43%, red, extra-bold, 11% high; sentence below, bold, 5.5% high, up to three lines, about 30% wide",
+          "Stops: \"{p:d1}\" {p:t1}; \"{p:d2}\" {p:t2}; \"{p:d3}\" {p:t3}; \"{p:d4}\" {p:t4}",
+          "Objects: kraft envelope with a red wax seal, ledger page with one red row, brown clipboard with two sheets, dark plate with a brass key; shadows fall to the lower right",
+          "Light: two fixed pale diagonal beams, 16° tilt, about 6% bright",
+          "Caption strip: #1c3732 with \"{p:title}\" on the left and \"{p:tag}\" on the right"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.15,
+            "action": "Enter over the table edge and turn into a sideways track"
+          },
+          {
+            "from": 0.15,
+            "to": 0.85,
+            "action": "Stop at each object",
+            "trigger": "the previous text has been read",
+            "how": "each hold lasts 1.2–2.6 s depending on text length"
+          },
+          {
+            "from": 0.85,
+            "to": 1.0,
+            "action": "The last stop holds"
+          }
+        ],
+        "dims": {
+          "layout": "The table leans back; object left and text right in landscape, object above text in portrait; the line runs beneath",
+          "material": "Woven cloth, paper, wood and brass with grounded shadows and two fixed window beams",
+          "camera": "Enter from above, then track sideways at a constant angle",
+          "rhythm": "Hold time depends on the number of characters",
+          "narrative": "Early to late, one fact per stop"
+        },
+        "variants": [
+          {
+            "name": "Display case",
+            "keep": "sideways track, one stop per object",
+            "change": "cloth becomes a glass cabinet with number plates",
+            "fit": "museums"
+          },
+          {
+            "name": "Railway",
+            "keep": "one line joins all stops",
+            "change": "the ink line becomes a track with station signs",
+            "fit": "travel diaries"
+          },
+          {
+            "name": "Future plan",
+            "keep": "table and pacing",
+            "change": "later stops are dashed outlines waiting to be filled",
+            "fit": "annual plans"
+          }
+        ],
+        "checks": [
+          "Holds match text length",
+          "Text stays inside the runner",
+          "The ink line never breaks",
+          "Sample content is labelled"
+        ]
+      }
+    }
+  }
+}

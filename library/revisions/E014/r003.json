@@ -1,0 +1,263 @@
+{
+  "id": "E014",
+  "kind": "effect",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "同一个白框从小卡片长成大页面，标题一直留着，里面的旧内容先走新内容后来",
+      "plain": "小卡片先显示几条内容。它的位置、大小和圆角一起变化，变成大页面。里面旧的几条先淡走，标题顺着框移动，新页面内容最后才出现。",
+      "pro": "共享外壳的边界插值。0.9 秒同步插值位置、宽高、圆角和投影；内容分离为旧页退场、标题延续、新页入场三段。",
+      "principle": "边框没消失，观众就知道仍是同一个对象。内容分批换，避免两页同时混在一起。",
+      "traits": {
+        "dir": "out",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "卡片变页面",
+        "小窗长成大窗",
+        "共享元素转场",
+        "点开文件",
+        "页面连着变形"
+      ],
+      "terms": [
+        {
+          "zh": "共享元素",
+          "en": "shared element",
+          "note": "前后两页都留着的同一件东西"
+        },
+        {
+          "zh": "边界插值",
+          "en": "bounds interpolation",
+          "note": "大小位置慢慢变"
+        },
+        {
+          "zh": "内容重排",
+          "en": "content reflow",
+          "note": "里面文字换位置"
+        }
+      ],
+      "core": [
+        "外壳连续变化",
+        "标题位置可追踪",
+        "旧内容先走新内容后来",
+        "新旧页面不能同时可读"
+      ],
+      "mistakes": [
+        "小卡消失后大页突然出来",
+        "整张卡等比放大导致字太大",
+        "新内容先盖住旧内容",
+        "圆角在末尾突然跳变"
+      ],
+      "build": [
+        "浅灰底 #E4E4E1；白色外壳",
+        "起始外壳约 x 4.5%、y 32%、宽 19%、高 44%，圆角约 18 像素",
+        "结束外壳约 x 40%、y 8%、宽 55.5%、高 84%，圆角约 34 像素",
+        "黑色标题在两种状态都可见，沿外壳移动；灰条 #D9D9D5 代表正文"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.3,
+          "action": "小卡静止读标题"
+        },
+        {
+          "from": 0.3,
+          "to": 0.3765,
+          "action": "外壳开始变大，旧内容退出",
+          "how": "0.9 秒总变形的前三分之一"
+        },
+        {
+          "from": 0.3765,
+          "to": 0.44,
+          "action": "只剩外壳与标题连续移动"
+        },
+        {
+          "from": 0.44,
+          "to": 0.525,
+          "action": "新内容出现，外壳到位",
+          "trigger": "总变形进行到约三分之二"
+        },
+        {
+          "from": 0.525,
+          "to": 1.0,
+          "action": "大页停住阅读"
+        }
+      ],
+      "dims": {
+        "layout": "小卡和大页都在画面里留够边距，标题的走向短而清楚",
+        "motion": "外壳位置、宽高、圆角同时缓入缓出；正文不拉伸",
+        "type": "标题等比移动，正文按新页面单独排",
+        "transition": "共享外壳就是换页方式，不另加白闪",
+        "rhythm": "0.9 秒变形，旧内容约 0.3 秒退出，新内容约 0.34 秒出现",
+        "sound": "外壳到位一声轻落，不为正文逐行配音"
+      },
+      "fit": {
+        "types": "软件演示、作品集、产品界面",
+        "stage": "点开卡片或从概览到详情",
+        "seconds": "1 到 3 秒",
+        "assets": "两页内容、共同标题或缩略图"
+      },
+      "unfit": [
+        "没有共同元素的两个陌生页面",
+        "同时需要比较新旧正文"
+      ],
+      "cases": [
+        {
+          "title": "唱片封面打开",
+          "scene": "封面外壳变成专辑曲目页，歌手名一直在",
+          "motion": "旧照片先走",
+          "use": "音乐应用"
+        },
+        {
+          "title": "房产卡片",
+          "scene": "小户型图变成完整平面图",
+          "motion": "房间文字后出现",
+          "use": "看房演示"
+        },
+        {
+          "title": "新闻条目",
+          "scene": "标题从列表位置移到文章开头",
+          "motion": "正文最后进场",
+          "use": "媒体产品"
+        }
+      ],
+      "variants": [
+        {
+          "name": "缩略图成长",
+          "keep": "同一外壳",
+          "change": "照片从卡片变成全屏，标题停在图上",
+          "fit": "摄影"
+        },
+        {
+          "name": "反向收回",
+          "keep": "旧内容先退",
+          "change": "大页面缩成任务栏图标",
+          "fit": "桌面软件"
+        },
+        {
+          "name": "三种状态",
+          "keep": "标题延续",
+          "change": "小卡、弹窗、全屏依次转换",
+          "fit": "产品介绍"
+        }
+      ],
+      "checks": [
+        "边框前后连续",
+        "新旧正文没有同时出现",
+        "标题没有压扁"
+      ],
+      "limits": [
+        "两种状态差别过大时延长到 1.2 秒或加入中间状态"
+      ],
+      "free": [
+        "外壳可以是卡片、照片框或手机屏幕"
+      ],
+      "shows": "本动作有单独底版，可以看清外壳、标题和正文的先后",
+      "pairs": [
+        {
+          "id": "E013",
+          "why": "点开前先放大看关键字段",
+          "order": "看细节，再开全页"
+        },
+        {
+          "id": "E016",
+          "why": "打开后旧窗口缩成页签",
+          "order": "先展开，再归栈"
+        }
+      ],
+      "en": {
+        "name": "Shared Shell Morph",
+        "oneLine": "One white shell grows from a card into a page while its title continues and the old content yields to the new",
+        "plain": "A small card moves and expands into a large page. Its title follows the shell the whole way. Old lines leave first, then the page's new content appears after the shell has enough room.",
+        "core": [
+          "Keep one continuous outer shell",
+          "Make the title trackable",
+          "Exit old content before new content enters",
+          "Never show both pages as readable text at once"
+        ],
+        "mistakes": [
+          "Replacing a card with a new page",
+          "Scaling body text with the card",
+          "Mixing two pages of copy",
+          "Snapping the corner radius at the end"
+        ],
+        "build": [
+          "Light-grey ground #E4E4E1 and one white shell",
+          "Start: x 4.5%, y 32%, width 19%, height 44%, radius about 18 pixels",
+          "End: x 40%, y 8%, width 55.5%, height 84%, radius about 34 pixels",
+          "Black title remains visible and follows the shell; grey bars #D9D9D5 stand for copy"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.3,
+            "action": "Read the small card"
+          },
+          {
+            "from": 0.3,
+            "to": 0.3765,
+            "action": "Shell grows and old content exits",
+            "how": "first third of a 0.9 s move"
+          },
+          {
+            "from": 0.3765,
+            "to": 0.44,
+            "action": "Shell and title continue alone"
+          },
+          {
+            "from": 0.44,
+            "to": 0.525,
+            "action": "New content enters and the shell settles",
+            "trigger": "most of the size change is complete"
+          },
+          {
+            "from": 0.525,
+            "to": 1.0,
+            "action": "Hold the large page"
+          }
+        ],
+        "dims": {
+          "layout": "Keep safe margins in both states and give the title a short path",
+          "motion": "Interpolate position, size and corners together; never stretch body text",
+          "rhythm": "Morph in 0.9 s, exit old content in about 0.3 s, enter new content in about 0.34 s"
+        },
+        "variants": [
+          {
+            "name": "Photo growth",
+            "keep": "one continuous shell",
+            "change": "a photo grows full screen",
+            "fit": "photography"
+          },
+          {
+            "name": "Three states",
+            "keep": "persistent title",
+            "change": "card, dialog and full page",
+            "fit": "product demos"
+          }
+        ],
+        "checks": [
+          "Shell never breaks",
+          "Old and new copy do not overlap",
+          "Title stays undistorted"
+        ]
+      }
+    }
+  }
+}

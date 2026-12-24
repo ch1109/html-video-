@@ -1,0 +1,99 @@
+{
+  "id": "T058",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:06:26",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "让动画进度直接跟着页面滚动，不写滚动脚本",
+      "plain": "页面滚到一半，顶部进度条就到一半。图片进入屏幕时变大，离开时缩小，都由位置决定。",
+      "aliases": [
+        "阅读进度条",
+        "图片滚动放大",
+        "标题缩成导航",
+        "封面轮播倾斜",
+        "章节卡叠起来"
+      ],
+      "tech": {
+        "principle": "animation-timeline 把普通 CSS 动画的时间换成滚动进度。scroll() 看整个滚动区，view() 看元素在视口中的位置。",
+        "when": [
+          "进度条、入场、吸顶变化",
+          "效果可直接由滚动位置表达"
+        ],
+        "whenNot": [
+          "需要到点触发复杂逻辑",
+          "目标浏览器尚不支持且不能降级"
+        ],
+        "params": [
+          {
+            "name": "animation-timeline",
+            "effect": "选择跟页面还是跟元素",
+            "value": "scroll() 或 view()"
+          },
+          {
+            "name": "animation-range",
+            "effect": "从哪里开始、到哪里结束",
+            "value": "例如 0 260px，或 entry 0% cover 40%"
+          },
+          {
+            "name": "view-timeline",
+            "effect": "让父级或子级使用同一进度",
+            "value": "名称和方向"
+          },
+          {
+            "name": "timeline-scope",
+            "effect": "让外部元素也能读取",
+            "value": "时间线名称"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "写在 animation 简写前面被重置",
+            "fix": "把 animation-timeline 放在简写后面"
+          },
+          {
+            "wrong": "不支持时内容一直透明",
+            "fix": "基础状态保持可见，再用 @supports 增强"
+          },
+          {
+            "wrong": "给宽高做滚动动画",
+            "fix": "优先使用 transform 和 opacity"
+          }
+        ],
+        "timing": "时间完全由滚动位置决定，同一位置得到同一画面",
+        "export": "写入滚动位置后等布局更新，再截图"
+      },
+      "fit": {
+        "types": "长文、作品集、网页教学",
+        "assets": "图片、章节、标题"
+      },
+      "unfit": [
+        "音乐节拍",
+        "没有滚动的单屏视频"
+      ],
+      "cases": [
+        {
+          "title": "读到哪里了",
+          "scene": "顶部细线跟着文章前进",
+          "motion": "往回滚时一起缩短",
+          "use": "长篇文章"
+        },
+        {
+          "title": "一叠章节",
+          "scene": "新卡从下方盖上",
+          "motion": "旧卡缩小一点，仍露出上边",
+          "use": "产品故事"
+        }
+      ]
+    }
+  }
+}

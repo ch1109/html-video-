@@ -1,0 +1,327 @@
+{
+  "id": "S213",
+  "kind": "style",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T17:21:32",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "oneLine": "一个近乎全黑的物体慢慢转动，颜色只在它转到边缘角度的地方出现，旁边的文字始终安静",
+      "plain": "暗场里有一个黑色绳结，正面几乎看不出颜色，只有轮廓和转弯处浮出紫、青、金、玫瑰色的薄膜光。物体匀速自转，彩色随角度沿表面流动，原来亮的地方变黑，原来黑的地方亮起。文字在右侧固定不动，周围没有任何彩光。转满一圈正好接回开头。",
+      "pro": "视角相关的薄膜虹彩：亮度与色相由“视线与表面法线的夹角”决定，只在掠射角范围内可见。物体为低粗糙度的近黑材质，配两条柔光箱反射。匀速自转叠加小幅俯仰，相机固定。",
+      "principle": "颜色不是涂在物体上，而是角度的结果，所以必须转动才看得到。大面积的黑让少量彩色显得珍贵，也给文字留出干净的位置。",
+      "attention": "先被边缘的彩色吸引，跟着颜色沿表面流动；彩色减弱时，自然移到旁边的白色标题。",
+      "mood": "克制、神秘，有慢慢揭晓的耐心。",
+      "traits": {
+        "dir": "orbit",
+        "space": "deep",
+        "focus": "left",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "claims": {
+        "oneLine": "observed",
+        "phases": "source",
+        "build": "source",
+        "dims": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "aliases": [
+        "黑色物体边缘有彩虹光",
+        "肥皂泡一样的颜色",
+        "转起来才有颜色",
+        "暗场产品展示",
+        "油膜反光",
+        "慢慢旋转的黑色雕塑"
+      ],
+      "terms": [
+        {
+          "zh": "掠射角",
+          "en": "grazing angle",
+          "note": "视线几乎贴着表面看过去的角度"
+        },
+        {
+          "zh": "薄膜干涉",
+          "en": "thin-film interference",
+          "note": "肥皂泡和油膜的彩色来源，这里用近似算法模仿"
+        },
+        {
+          "zh": "菲涅耳系数",
+          "en": "Fresnel term",
+          "note": "越靠近轮廓数值越大，用来控制颜色出现的位置"
+        }
+      ],
+      "core": [
+        "正对镜头的表面近乎全黑",
+        "颜色只在边缘和转弯处出现，并随转动移动",
+        "文字区没有彩光经过",
+        "转动匀速，首尾相接",
+        "背景比物体更安静"
+      ],
+      "adaptable": [
+        "物体形状：绳结、环带、起伏的球、圆片",
+        "虹彩范围 0.15 到 0.7",
+        "虹彩亮度和色相",
+        "一次循环转 1 到 3 圈"
+      ],
+      "free": [
+        "物体可以换成产品外形或标志的立体形",
+        "可以在颜色最亮时出现一句话"
+      ],
+      "limits": [
+        "虹彩是按角度计算的近似，不是光学模拟",
+        "小而复杂的形状会让彩边挤在一起"
+      ],
+      "avoid": [
+        "不要给背景加彩色光晕",
+        "不要让颜色铺满整个物体"
+      ],
+      "mistakes": [
+        "直接贴一张彩虹渐变，转动时颜色跟着物体走",
+        "全身都是彩色，失去黑色的衬托",
+        "用纯红绿蓝，看起来像电竞灯",
+        "物体弹跳或忽快忽慢",
+        "彩光扫过文字，影响阅读"
+      ],
+      "build": [
+        "背景近黑 {p:bg}，物体后方有极淡的亮斑，亮度不超过 5%",
+        "主体：绳结形管状体，中心约 (29%, 50%)，高约占画面高的 80%，管径约为整体的五分之一；材质近黑 #0d0d13，表面较光滑，有两三处细长的白色柔光反射",
+        "虹彩：令 f = 1 − ｜法线·视线｜。f 低于 0.45 时无色；0.45 到 0.95 之间依次为紫 #5729b8、青 #1a8cb3、金 #f2b85c、玫瑰 #db4780，彼此平滑过渡；f 超过 0.95 时收暗，留下细轮廓",
+        "标题：左缘 x 57.5%，垂直居中，近白 #efeef3，特粗黑体，占宽约 34%：“{p:title}”",
+        "说明：标题下方，灰色常规体，字高约 3.3%：“{p:sub}”"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.25,
+          "action": "转过第一个四分之一圈",
+          "state": "绳结从宽面转向窄面，彩色移到上下两端",
+          "purpose": "先让人发现颜色与角度有关",
+          "how": "绕竖轴匀速，{t:8} 一圈；同时整体前后倾斜约 ±11 度、左右侧倾约 ±6 度，都是一圈一次的正弦"
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "action": "转到背面",
+          "state": "约 {t:2.7} 时最窄，彩色集中在下端弯处；随后重新变宽"
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "action": "继续转到另一侧",
+          "state": "中段交叉处出现青色和金色"
+        },
+        {
+          "from": 0.75,
+          "to": 1.0,
+          "action": "回到起始角度",
+          "state": "末帧与首帧一致",
+          "purpose": "无缝循环"
+        }
+      ],
+      "dims": {
+        "layout": "物体占左侧约一半，文字占右侧，中间留暗；竖屏改为物体在上、文字在下",
+        "type": "一行特粗标题加一行小字，静止不动，颜色只用近白和灰",
+        "color": "九成画面近黑，彩色只占很小面积，用紫、青、金、玫瑰的过渡，不用纯三原色",
+        "material": "光滑近黑表面，颜色由视线夹角决定，另有细长柔光反射交代体积",
+        "motion": "匀速自转，加上与自转同周期的小幅倾斜；颜色的流动完全来自转动",
+        "camera": "相机固定，长焦感，透视很弱",
+        "rhythm": "全程匀速，没有停顿；重音可以放在颜色最亮的时刻",
+        "transition": "可停在正面全黑的角度切出，或从全黑转出颜色作为入场",
+        "sound": "持续的低频底声，颜色最亮时一声很轻的泛音",
+        "narrative": "先藏后露：同一件东西，换个角度才看见另一面"
+      },
+      "dimNotes": {
+        "layout": {
+          "why": "文字区不与彩光相邻"
+        },
+        "color": {
+          "why": "面积小，颜色才显得珍贵",
+          "clash": "和高饱和底色放在一起会失效"
+        },
+        "material": {
+          "params": "夹角系数 0.45 到 0.95 之间显色",
+          "needs": "物体要有连续曲面，平板只会整片变色",
+          "clash": "粗糙或发光材质看不出这种变化"
+        },
+        "motion": {
+          "params": "一圈 {t:8}"
+        }
+      },
+      "fit": {
+        "types": "产品预告、品牌短片、音乐视觉、片尾",
+        "topics": "香水、数码、音乐、时尚、材料",
+        "stage": "开场悬念或结尾落版",
+        "seconds": "6 到 12 秒，可循环",
+        "density": "一个标题，一句话",
+        "assets": "物体的立体模型或简单几何形，不需要图片",
+        "pace": "慢"
+      },
+      "unfit": [
+        "需要看清产品真实颜色的内容",
+        "信息量大的讲解",
+        "明亮轻松的儿童内容"
+      ],
+      "cases": [
+        {
+          "title": "耳机新品预告",
+          "scene": "只露出耳机外壳的轮廓",
+          "motion": "慢慢转动，彩光沿外壳流过，最后停在正面全黑并出现日期",
+          "use": "发布前的悬念短片"
+        },
+        {
+          "title": "专辑封面动图",
+          "scene": "主体换成乐队标志的立体形",
+          "motion": "一圈对应八拍，彩光最亮处落在第一拍",
+          "use": "音乐平台循环封面"
+        },
+        {
+          "title": "访谈金句页",
+          "scene": "物体缩小放左侧，右侧是一句引文",
+          "motion": "引文出现后物体继续匀速转动",
+          "use": "纪录片段落之间"
+        }
+      ],
+      "variants": [
+        {
+          "name": "白底珠光",
+          "keep": "角度决定颜色、匀速转动",
+          "change": "背景改浅灰，物体改白色，虹彩降低一半亮度",
+          "fit": "美妆、婚礼",
+          "how": "文字改深色，轮廓用细灰线托住"
+        },
+        {
+          "name": "液面版",
+          "keep": "掠射角显色",
+          "change": "物体换成缓慢起伏的水平面，颜色出现在波脊",
+          "fit": "音乐、片头背景",
+          "how": "起伏周期等于循环时长"
+        },
+        {
+          "name": "揭晓标志",
+          "keep": "先藏后露的叙事",
+          "change": "物体转到正面时正好是标志轮廓",
+          "fit": "品牌落版",
+          "how": "最后四分之一圈减速停住，放弃循环"
+        }
+      ],
+      "pairs": [
+        {
+          "id": "S211",
+          "why": "用水膜从上一张画面换到暗场",
+          "order": "先换图，再开始转动"
+        },
+        {
+          "id": "S207",
+          "why": "作为展廊最后一间的独立展品",
+          "order": "纵深在前，单体收尾"
+        },
+        {
+          "id": "T025",
+          "why": "实现这种材质最直接的工具",
+          "order": "先定形状，再调显色范围"
+        }
+      ],
+      "checks": [
+        "正对镜头的表面看不出颜色",
+        "颜色随转动在表面移动，不是贴图",
+        "文字全程静止，附近没有彩光",
+        "首尾帧相同",
+        "画面没有纯红、纯绿、纯蓝的色块"
+      ],
+      "judge": [
+        "颜色像薄膜，还是像彩灯",
+        "黑色部分有没有体积感"
+      ],
+      "steps": [
+        "先用纯黑材质确认轮廓好看，再加显色，最后调两条柔光箱的位置"
+      ],
+      "en": {
+        "name": "Polarised Film",
+        "oneLine": "A nearly black object turns slowly; colour appears only where its surface reaches a grazing angle, while the text beside it stays calm",
+        "plain": "A black knot sits in the dark. Its front shows almost no colour; violet, teal, gold and rose film colours appear only along contours and bends. As it rotates at constant speed the colours flow with the angle: bright areas go dark and dark ones light up. The text on the right never moves and no coloured light touches it. One full turn loops seamlessly.",
+        "core": [
+          "Surfaces facing the camera are nearly black",
+          "Colour appears only at edges and bends and travels with rotation",
+          "No coloured light crosses the text",
+          "Constant rotation, seamless loop",
+          "The background is quieter than the object"
+        ],
+        "mistakes": [
+          "A rainbow texture glued to the object",
+          "Colour covering the whole object",
+          "Pure red, green and blue like gaming lights",
+          "Bouncing or uneven speed",
+          "Coloured light sweeping over text"
+        ],
+        "build": [
+          "Near-black background {p:bg} with an extremely faint lighter patch behind the object, below 5% brightness",
+          "Object: a tubular torus knot centred at about (29%, 50%), about 80% of frame height, tube about one fifth of the overall size; near-black #0d0d13, fairly smooth, two or three thin white softbox reflections",
+          "Film colour: let f = 1 − ｜normal·view｜. No colour below 0.45; between 0.45 and 0.95 blend smoothly through violet #5729b8, teal #1a8cb3, gold #f2b85c, rose #db4780; darken above 0.95 leaving a thin outline",
+          "Title: left edge x 57.5%, vertically centred, off-white #efeef3, extra-bold sans, about 34% of the width: \"{p:title}\"",
+          "Subline: below the title, grey regular sans about 3.3% high: \"{p:sub}\""
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.25,
+            "action": "First quarter turn, from the wide side to the narrow side",
+            "how": "constant rotation about the vertical axis, one turn in {t:8}; pitch sways ±11° and roll ±6°, one sine cycle per turn"
+          },
+          {
+            "from": 0.25,
+            "to": 0.5,
+            "action": "To the back",
+            "state": "narrowest at about {t:2.7}, colour gathered at the lower bend, then widening"
+          },
+          {
+            "from": 0.5,
+            "to": 0.75,
+            "action": "On to the other side, teal and gold at the crossings"
+          },
+          {
+            "from": 0.75,
+            "to": 1.0,
+            "action": "Back to the starting angle; last frame equals first"
+          }
+        ],
+        "dims": {
+          "layout": "Object on the left half, text on the right with darkness between; in portrait the object is above the text",
+          "type": "One extra-bold title and one small line, static, off-white and grey only",
+          "color": "Ninety percent near-black; a very small area of violet, teal, gold and rose, never pure primaries",
+          "material": "Smooth near-black surface whose colour depends on view angle, plus thin softbox reflections for volume",
+          "motion": "Constant rotation with a small synchronous sway; all colour movement comes from rotation",
+          "camera": "Locked camera, long-lens feel, weak perspective",
+          "rhythm": "Even speed throughout, no pauses"
+        },
+        "variants": [
+          {
+            "name": "White pearl",
+            "keep": "Angle-dependent colour, constant rotation",
+            "change": "Pale grey background, white object, half-strength colour",
+            "fit": "Beauty and weddings"
+          },
+          {
+            "name": "Logo reveal",
+            "keep": "Hide first, then show",
+            "change": "The object faces front exactly as the logo silhouette",
+            "fit": "Brand end cards"
+          }
+        ],
+        "checks": [
+          "Camera-facing surfaces show no colour",
+          "Colour travels across the surface during rotation",
+          "Text is static with no coloured light nearby",
+          "First and last frames match",
+          "No pure red, green or blue patches"
+        ]
+      }
+    }
+  }
+}

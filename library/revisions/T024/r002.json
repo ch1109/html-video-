@@ -1,0 +1,99 @@
+{
+  "id": "T024",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "让 SVG 线稿像有人在画一样逐笔出现",
+      "plain": "线条一开始看不见，随后从起点往终点延伸。可以所有线一起画，也可以画完一条再画下一条。",
+      "aliases": [
+        "线稿自己画",
+        "签名书写",
+        "建筑描线",
+        "电路线条生长",
+        "画完再倒退"
+      ],
+      "tech": {
+        "principle": "改变 SVG 描边的虚线长度和偏移，露出越来越长的一段。它只管描边，填色要另外淡入。",
+        "when": [
+          "线稿、签名、路线图逐步展示",
+          "已有干净的 SVG 路径"
+        ],
+        "whenNot": [
+          "照片直接变成手绘",
+          "只有填充、没有描边的图形"
+        ],
+        "params": [
+          {
+            "name": "type",
+            "effect": "同时画、错开画、逐条画",
+            "value": "sync、delayed、oneByOne"
+          },
+          {
+            "name": "duration",
+            "effect": "总共画多久，单位是帧数",
+            "value": "约 200 帧"
+          },
+          {
+            "name": "animTimingFunction",
+            "effect": "画线过程的加减速",
+            "value": "如 Vivus.LINEAR"
+          },
+          {
+            "name": "setFrameProgress",
+            "effect": "直接跳到画到几成的状态",
+            "value": "0 到 1"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "文字没有转成路径",
+            "fix": "先转成带描边的路径"
+          },
+          {
+            "wrong": "笔顺不对",
+            "fix": "按实际书写次序排列 path，并检查每条起点"
+          },
+          {
+            "wrong": "圆头线在零长度时露出小点",
+            "fix": "未开始前隐藏该线"
+          }
+        ],
+        "timing": "start 设为 manual，由外部写 setFrameProgress",
+        "export": "逐帧写进度后截图"
+      },
+      "fit": {
+        "types": "建筑、品牌标记、路线介绍",
+        "assets": "线条型 SVG"
+      },
+      "unfit": [
+        "块面插画",
+        "没有路径的位图"
+      ],
+      "cases": [
+        {
+          "title": "屋檐最后画出来",
+          "scene": "米色纸上从地基开始描老房子",
+          "motion": "柱子、梁、屋檐依次出现，不填色",
+          "use": "古建介绍"
+        },
+        {
+          "title": "芯片亮了",
+          "scene": "线路从中央往外走",
+          "motion": "到元件时端点亮起",
+          "use": "电路课"
+        }
+      ]
+    }
+  }
+}

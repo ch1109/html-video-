@@ -1,0 +1,270 @@
+{
+  "id": "E010",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:44:07",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "新地点的声音先出现，过一小会儿画面才开出来，听和看不是同时换场",
+      "plain": "黑场时先听见远处火车和车铃，底下声波开始动。{t:1.15} 画面从一条细缝慢慢打开，火车刚好驶进来。因为耳朵已经到了那里，眼睛看到新场时不会吓一跳。",
+      "pro": "J 形声桥。下一场音频提前约 0.35 至 0.8 秒进入，前一场视觉仍保留；画面在第一处可辨声音节点后以窗口展开完成转换。",
+      "principle": "听到的事会让人先想象一个地方。等画面打开，想象和眼前对上，换场就有准备。",
+      "traits": {
+        "dir": "radial",
+        "space": "flat",
+        "focus": "center",
+        "tone": "dark",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "声音先到下一场",
+        "先听到火车再看见",
+        "J 形转场",
+        "黑场声音预告",
+        "声音搭桥"
+      ],
+      "terms": [
+        {
+          "zh": "声桥",
+          "en": "audio bridge",
+          "note": "声音跨过画面剪切"
+        },
+        {
+          "zh": "J 切",
+          "en": "J cut",
+          "note": "新声音比新画面先进"
+        },
+        {
+          "zh": "声音主体",
+          "en": "diegetic sound",
+          "note": "来自画面世界的声音"
+        }
+      ],
+      "core": [
+        "下一场声音先于画面",
+        "声音里有可认出的地点信息",
+        "画面打开时能印证声音",
+        "不和人声打架"
+      ],
+      "mistakes": [
+        "声音与画面完全同时换",
+        "先放无法判断地点的低响",
+        "两段人声重叠",
+        "画面开出后声音突然断掉"
+      ],
+      "build": [
+        "示例黑场 {c:#050507}",
+        "字幕提示浅灰 {c:#aeb8c2}，中心 (50%, 49%)；底部声纹从 x 6% 到 93%，中心 y 92%",
+        "声纹黑场为蓝 {c:#8fb4d0}，新场景为橙 {c:#e8b078}",
+        "影像窗从 y 47% 裂开，最终占 y 10% 到 85%，新场景暮色 {c:#27435c} 到 {c:#e0986a}"
+      ],
+      "phases": [
+        {
+          "from": 0.0125,
+          "to": 0.1,
+          "action": "声纹与地点声音先出现",
+          "purpose": "画面还没换"
+        },
+        {
+          "from": 0.2875,
+          "to": 0.3125,
+          "action": "细缝打开",
+          "trigger": "重音或汽笛已被听见"
+        },
+        {
+          "from": 0.425,
+          "to": 0.45,
+          "action": "窗口扩大"
+        },
+        {
+          "from": 0.55,
+          "to": 0.5875,
+          "action": "画面完全打开"
+        },
+        {
+          "from": 0.5875,
+          "to": 0.9,
+          "action": "新场景和声音同步停留"
+        },
+        {
+          "from": 0.9,
+          "to": 0.9875,
+          "action": "合回黑场供循环"
+        }
+      ],
+      "dims": {
+        "transition": "新声音先行 0.35 至 0.8 秒，画面随后进入",
+        "motion": "视觉可以硬切、开窗或淡入，不限定要用示例的细缝",
+        "rhythm": "先给足声音认路，再在明确声点换画面",
+        "sound": "地点声优先；旧场景人声先降下去，新人声不要抢开头"
+      },
+      "fit": {
+        "types": "剧情、纪录片、播客视频",
+        "stage": "换地点或进入回忆",
+        "seconds": "转场部分 1 到 3 秒",
+        "assets": "两段环境声、清楚的新场景画面"
+      },
+      "unfit": [
+        "完全没有声音的动画",
+        "必须立即看清紧急信息的画面"
+      ],
+      "cases": [
+        {
+          "title": "夜班下班",
+          "scene": "先听到海边风声，灯灭后才见海",
+          "motion": "同一人呼吸跨过切点",
+          "use": "生活片"
+        },
+        {
+          "title": "旧照片",
+          "scene": "电影胶片声音先响，照片才变成夏日街道",
+          "motion": "声音慢慢从老到新",
+          "use": "家族故事"
+        },
+        {
+          "title": "厨房到市集",
+          "scene": "剁菜声变成叫卖声，再切画面",
+          "motion": "食材在同一位置",
+          "use": "餐饮纪录"
+        }
+      ],
+      "variants": [
+        {
+          "name": "尾声桥",
+          "keep": "先听后见",
+          "change": "当前场景结束后，它的声音继续几秒",
+          "fit": "回忆收尾"
+        },
+        {
+          "name": "环境音拼接",
+          "keep": "声音先进",
+          "change": "一段雨声变成掌声，再切到剧场",
+          "fit": "文化活动"
+        },
+        {
+          "name": "黑场保持",
+          "keep": "声音主导",
+          "change": "画面一直黑，只在最后一声打开",
+          "fit": "悬念"
+        }
+      ],
+      "checks": [
+        "新声音确实提前",
+        "新画面与声音内容相符",
+        "人声可听清"
+      ],
+      "limits": [
+        "示例的声纹是图形提示；正式片须接入真实环境声并混音"
+      ],
+      "free": [
+        "提前时间按句子和节拍在 0.35 到 0.8 秒之间调整"
+      ],
+      "shows": "画面提示了声音先行和窗口打开；这份示例没有实际声音，不能凭画面判断混音效果",
+      "pairs": [
+        {
+          "id": "E008",
+          "why": "声音先到，再接动作切",
+          "order": "先声后动"
+        },
+        {
+          "id": "E004",
+          "why": "听到地点声后穿过文字窗口",
+          "order": "先声后穿越"
+        }
+      ],
+      "en": {
+        "name": "J-cut Sound Bridge",
+        "oneLine": "The next place is heard before it is seen, giving the visual change a reason and a beat to arrive",
+        "plain": "Distant train sound and a small wave enter while the frame is still dark. A narrow opening then reveals the train and its platform. The ear is already in the next place before the picture arrives.",
+        "core": [
+          "Bring in the next sound before the new picture",
+          "Use a sound that identifies the place",
+          "Let the image confirm the sound",
+          "Keep overlapping voices clear"
+        ],
+        "mistakes": [
+          "Changing picture and sound together",
+          "Using an unidentified rumble",
+          "Overlapping two speaking voices",
+          "Cutting the new sound after the image appears"
+        ],
+        "build": [
+          "Black demo ground {c:#050507}",
+          "Grey caption {c:#aeb8c2} at (50%, 49%); waveform spans x 6% to 93%, centred at y 92%",
+          "Wave changes from blue {c:#8fb4d0} to orange {c:#e8b078}",
+          "Window opens around y 47% and ends from y 10% to 85%, revealing {c:#27435c} to {c:#e0986a}"
+        ],
+        "phases": [
+          {
+            "from": 0.0125,
+            "to": 0.1,
+            "action": "New location sound enters"
+          },
+          {
+            "from": 0.2875,
+            "to": 0.3125,
+            "action": "Narrow picture opening",
+            "trigger": "a recognisable sound cue"
+          },
+          {
+            "from": 0.425,
+            "to": 0.45,
+            "action": "Window widens"
+          },
+          {
+            "from": 0.55,
+            "to": 0.5875,
+            "action": "Full picture opens"
+          },
+          {
+            "from": 0.5875,
+            "to": 0.9,
+            "action": "Picture and sound hold together"
+          },
+          {
+            "from": 0.9,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "transition": "Let the next sound lead by 0.35 to 0.8 seconds",
+          "motion": "The image may use a cut, opening or fade; the timing relationship matters",
+          "rhythm": "Give the ear enough time to identify the place, then change on a clear cue"
+        },
+        "variants": [
+          {
+            "name": "Tail bridge",
+            "keep": "sound crosses the edit",
+            "change": "the old scene's sound continues into the new shot",
+            "fit": "closing memories"
+          },
+          {
+            "name": "Ambient morph",
+            "keep": "sound leads image",
+            "change": "rain changes into applause before the theatre appears",
+            "fit": "cultural films"
+          }
+        ],
+        "checks": [
+          "New sound leads the image",
+          "The image confirms its source",
+          "Speech stays intelligible"
+        ]
+      }
+    }
+  }
+}

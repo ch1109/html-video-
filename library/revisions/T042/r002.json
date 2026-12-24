@@ -1,0 +1,99 @@
+{
+  "id": "T042",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "把多段 Lottie、主题和交互状态装进一个小文件",
+      "plain": "一个文件里可以有加载、成功、失败三段动画，还能有日间和夜间颜色。播放器按需要切换。",
+      "aliases": [
+        "多段动画打包",
+        "图标换夜间主题",
+        "悬停按下状态",
+        "动画分段播放",
+        "动态贴纸墙"
+      ],
+      "tech": {
+        "principle": ".lottie 是压缩包，里面放动画、主题、图片和状态机。官方播放器用 WebAssembly 读取并绘制。",
+        "when": [
+          "一套图标有多种状态和主题",
+          "希望统一管理多个 Lottie"
+        ],
+        "whenNot": [
+          "只有一段很小的 JSON",
+          "必须依赖旧播放器功能"
+        ],
+        "params": [
+          {
+            "name": "loadAnimation",
+            "effect": "切换包里的不同片段",
+            "value": "动画编号"
+          },
+          {
+            "name": "setTheme",
+            "effect": "换颜色而不重新开始",
+            "value": "主题编号"
+          },
+          {
+            "name": "setMarker",
+            "effect": "只播放指定片段",
+            "value": "in、loop、out 等"
+          },
+          {
+            "name": "useFrameInterpolation",
+            "effect": "是否补出整数帧之间的画面",
+            "value": "true 或 false"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "播放器没加载完就切主题",
+            "fix": "等 load 事件后再操作"
+          },
+          {
+            "wrong": "WASM 默认从外网取得",
+            "fix": "设置本地 WASM 地址"
+          },
+          {
+            "wrong": "切换后突然跳动",
+            "fix": "让前后片段在衔接帧保持同一姿势"
+          }
+        ],
+        "timing": "用 setFrame 按帧定位；状态机交互要按同一事件顺序重放",
+        "export": "固定画布尺寸，逐帧定位并截图"
+      },
+      "fit": {
+        "types": "应用状态图标、贴纸、主题图标",
+        "assets": "Lottie JSON、标记和配色"
+      },
+      "unfit": [
+        "实拍视频",
+        "复杂三维"
+      ],
+      "cases": [
+        {
+          "title": "正在处理",
+          "scene": "小圆点旋转，结果来了变对勾",
+          "motion": "失败时改成叉，尺寸不变",
+          "use": "上传页面"
+        },
+        {
+          "title": "白天和夜晚",
+          "scene": "小动物持续摇尾巴",
+          "motion": "背景和身体换成夜间色，动作不断",
+          "use": "儿童应用"
+        }
+      ]
+    }
+  }
+}
