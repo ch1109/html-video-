@@ -116,6 +116,29 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
     return "\n".join(L) + "\n"
 
 
+def _by_hand(t: dict[str, Any]) -> str:
+    """给用户在「视频」页面用的提示词。一段一个，下载后放进交付文件夹。"""
+    L = [f"{t['id']} {t['title']}：在 Gemini 的「视频」页面生成。每次只粘贴一段提示词，选横版 16:9。",
+         "下载后放进本任务的「交付」文件夹，按下面写的名字改名。来不及改名也行，按顺序放进来，由审核方对。",
+         "每段最多试三次，选最好的。先做第一段，确认能下载成 mp4 再做后面的。\n"]
+    for it in t["items"]:
+        for f in _wants(t, it):
+            L.append(f"—— {f['file']}（{it['name']}，{media.ROLES[f['role']]}）——\n{f['prompt']}\n")
+    return "\n".join(L)
+
+
+def _launch(root: Path, work: Path, t: dict[str, Any]) -> str:
+    where, L = task_dir(root, work, t).relative_to(work), [f"—— {t['id']} {t['title']} ——"]
+    if t["type"] == "sfx":
+        return f"{L[0]}\n（不用发。单个音效由本方合成。）\n"
+    hand = plan(root)["types"][t["type"]].get("hand")
+    if not (hand and t["items"][0].get("target")):  # 已有条目的文字不用再写，只差视频
+        L.append(f"请先读「00_先读我.md」，再读「{where}/任务.md」，按里面的要求完成任务 {t['id']}。结果只写进这个任务的「交付」文件夹，全部做完后写 完成.txt。")
+    if hand:
+        L.append(f"（这一行不要发给对话。视频要你自己做：打开「{where}/视频提示词.txt」，逐段粘贴到「视频」页面，下载后放进「交付」文件夹。）")
+    return "\n".join(L) + "\n"
+
+
 def setup(root: Path, work: Path) -> None:
     """生产目录的说明和公共资料。每次派任务都重写，改说明只改仓库里的模板。"""
     src, pub = lib.base(root) / "production", work / "公共资料"
@@ -141,6 +164,8 @@ def brief(root: Path, work: Path, which: str) -> list[Path]:
             (d / s).mkdir(parents=True, exist_ok=True)
         (d / "任务.md").write_text(_brief_text(root, t, False), "utf-8")
         (d / "可粘贴指令.txt").write_text(_brief_text(root, t, True), "utf-8")
+        if plan(root)["types"][t["type"]].get("hand"):
+            (d / "视频提示词.txt").write_text(_by_hand(t), "utf-8")
         for it in t["items"]:  # 已有条目给一张现有画面作参考
             for ext in ("sketches/media/{}.jpg", "samples/{}/poster.jpg"):
                 src = lib.base(root) / ext.format(it.get("target") or "-")
@@ -154,7 +179,7 @@ def brief(root: Path, work: Path, which: str) -> list[Path]:
         rows = [t for t in plan(root)["tasks"] if t["batch"] == b]
         L = [] if plan(root)["batches"][str(b)].get("open") else ["先别用：这一批要等试产验收通过、指令改好以后再开始。\n"]
         L += [f"批次 {b} 的启动指令。每次复制一段发给 Gemini，做完一个再发下一个。\n"]
-        L += [f"—— {t['id']} {t['title']} ——\n请先读「00_先读我.md」，再读「{task_dir(root, work, t).relative_to(work)}/任务.md」，按里面的要求完成任务 {t['id']}。结果只写进这个任务的「交付」文件夹，全部做完后写 完成.txt。\n" for t in rows if task_dir(root, work, t).is_dir()]
+        L += [_launch(root, work, t) for t in rows if task_dir(root, work, t).is_dir()]
         (batch_dir(root, work, b) / "启动指令.txt").write_text("\n".join(L), "utf-8")
     return out
 

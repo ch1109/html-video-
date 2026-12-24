@@ -7,12 +7,13 @@ NO = "画面里不要出现任何文字、标志、水印、名人或真实品�
 A = "山脚下的小车站，一个人提着旧箱子等车，长椅上坐着一只猫，远处有山"  # 所有图片风格共用的主体，方便横向比较
 # 只有批次 0 开放。试产通过后，把 open 那一行的条件加上下一批
 BATCHES = {"0": ("试产", "最高"), "1": ("图片风格补图", "高"), "2": ("运镜转场剪辑特效", "高"), "3": ("构图平面色彩摄影灯光", "中"), "4": ("节奏叙事音乐音效", "中"), "5": ("案例线索", "低")}
+# hand：Gemini 对话里做不了，要用户在「视频」页面生成（2026-12-24 实测）。单个音效也做不了，由本方合成
 TYPES = {
     "style-image": {"name": "图片风格补图", "template": "image", "minSide": 1024},
     "image": {"name": "静态示例图", "template": "still", "minSide": 1024},
     "pair-image": {"name": "同主体两张对照", "template": "pair", "minSide": 1024},
-    "video": {"name": "单段演示视频", "template": "video", "seconds": [3, 12]},
-    "ab-video": {"name": "前后两段镜头", "template": "ab", "seconds": [2, 12]},
+    "video": {"name": "单段演示视频", "template": "video", "hand": True, "seconds": [3, 12]},
+    "ab-video": {"name": "前后两段镜头", "template": "ab", "hand": True, "seconds": [2, 12]},
     "text": {"name": "只写文字", "template": "structure"},
     "music": {"name": "音乐片段", "template": "music", "seconds": [10, 90]},
     "sfx": {"name": "单个音效", "template": "sfx", "seconds": [0.3, 12]},
@@ -30,7 +31,7 @@ def clip(key, role, subject, prompt):
 
 
 def add(batch, kind, lib, title, goal, items, who="Gemini"):
-    tasks.append({"batch": batch, "type": kind, "lib": lib, "title": title, "goal": goal, "items": items, "who": who})
+    tasks.append({"batch": batch, "type": kind, "lib": lib, "title": title, "goal": goal, "items": items, "who": "本方合成" if kind == "sfx" else "Gemini 写文字，用户生成视频" if TYPES[kind].get("hand") else who})
 
 
 def style(target, name, look, b):

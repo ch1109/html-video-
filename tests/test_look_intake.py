@@ -150,3 +150,13 @@ def test_plan_is_ready_for_every_batch(tmp_path):
             assert all(f["role"] in media.ROLES for f in it["files"])
         text = intake._brief_text(ROOT, t, False)
         assert "{" + "任务}" not in text and "……" in text and "None" not in text, t["id"]
+
+
+def test_video_and_sound_tasks_say_who_does_what(tmp_path):
+    """Gemini 对话里做不了视频和单个音效：视频给用户单独的提示词，音效不派出去。"""
+    intake.brief(ROOT, tmp_path, "0")
+    d = tmp_path / "任务/批次0_试产"
+    launch = (d / "启动指令.txt").read_text("utf-8")
+    assert "G005-01-a.mp4" in (d / "G005_动作接剪/视频提示词.txt").read_text("utf-8")
+    assert "G005_动作接剪/任务.md" not in launch and "G008_单个音效/任务.md" not in launch and "G004_运镜演示/任务.md" in launch
+    assert not (d / "G001_图片风格补图/视频提示词.txt").exists()
