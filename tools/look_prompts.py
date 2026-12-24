@@ -19,6 +19,7 @@ LookError = lib.LookError
 KINDS = {
     "replica": ("高保真复刻", "写全构图、元素、时间和验收标准，尽量做得一样"),
     "general": ("通用效果", "只留可迁移的规律，适合换成自己的题材"),
+    "image": ("图片提示词", "给生图工具用，主题和画幅自己填"),
     "quick": ("一句话", "先快速试一版"),
     "html": ("网页代码视频", "让会写代码的 AI 直接做成可逐帧导出的网页"),
     "template": ("可替换模板", "文案和颜色写成变量，逐项替换"),
@@ -158,8 +159,12 @@ def _measured(facts: dict[str, Any], spec: dict[str, Any], f: Fill) -> list[str]
     return ["", "## 实测参考（做完后核对用，与时间轴不一致时以时间轴为准）" if f.lang == "zh" else "## Measured reference (for checking only; the timeline wins)", *_list(rows)] if rows else []
 
 
+VARS = re.compile(r"【([^【】]{1,20})】")
+STILL = ("V01", "V02", "V03", "V05")  # 这些库的特征不靠运动也成立，可以直接生图
+
+
 def _ready(spec: dict[str, Any], kind: str) -> bool:
-    need = {"replica": ("build", "phases"), "html": ("build", "phases"), "template": ("build", "phases"), "general": ("oneLine", "core", "dims"), "quick": ("oneLine",), "borrow": ("dims",), "variant": ("variants",), "negative": ("mistakes",)}[kind]
+    need = {"replica": ("build", "phases"), "html": ("build", "phases"), "template": ("build", "phases"), "general": ("oneLine", "core", "dims"), "image": ("core", "dims"), "quick": ("oneLine",), "borrow": ("dims",), "variant": ("variants",), "negative": ("mistakes",)}[kind]
     return all(spec.get(k) for k in need)
 
 
@@ -167,8 +172,15 @@ def kinds(root: Path, s: dict[str, Any], lang: str = "zh") -> list[str]:
     if s["asset"]["kind"] == "tech":
         t = s["spec"].get("tech") or {}
         return [] if lang == "en" else [k for k in ("quick", "html", "negative") if t and (k != "negative" or t.get("pitfalls"))]
+    if s["asset"]["kind"] == "craft":
+        p, z = s["asset"].get("prompt"), s["spec"]
+        return [] if lang == "en" else [k for k, on in (("general", p or z.get("core")), ("quick", p), ("borrow", z.get("dims")), ("negative", z.get("mistakes"))) if on]
+    if lang == "zh":
+        from tools import look_taxonomy as tax
+        still = tax.place(root, s["asset"])["lib"] in STILL
+        return [k for k in KINDS if _ready(s["spec"], k) and (k != "image" or still)]
     spec = s["spec"] if lang == "zh" else {**(s["spec"].get("en") or {})}
-    return [k for k in KINDS if _ready(spec, k)]
+    return [k for k in KINDS if k != "image" and _ready(spec, k)]
 
 
 def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", params: dict[str, Any] | None = None, duration: float | None = None, aspect: str = "",
@@ -185,7 +197,7 @@ def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", param
         raise LookError("INVALID_PARAM", "时长须在 1 到 60 秒之间")
     values = {k: v for k, v in (params or {}).items() if any(p["key"] == k for p in m.get("params") or [])}
     f = Fill(m.get("params") or [], values, sec / native, lang, {"template": "vars", "general": "plain", "borrow": "plain", "variant": "plain"}.get(kind, "value"))
-    text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
+    text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" else _craft(root, s, kind, dims or []) if s["asset"]["kind"] == "craft" and kind != "borrow" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
     if (aspect or "16:9") == "16:9" and kind in ("replica", "html", "template"):  # 横屏稿不夹带竖屏排法，避免两套尺寸打架
         text = re.sub(r"[；。]竖屏[^。；\n]*(?=[。；\n])", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
@@ -223,6 +235,26 @@ def _others(spec: dict[str, Any], dims: list[str], names: dict[str, str]) -> lis
     return [names[d] for d in lib.DIMS if d not in dims and (spec.get("dims") or {}).get(d)]
 
 
+def _craft(root: Path, s: dict[str, Any], kind: str, dims: list[str]) -> str:
+    """手法条目：正文是可迁移的通用词，变量写在【】里，下面补上成立条件，不带示例里的题材。"""
+    from tools import look_taxonomy as tax
+    a, spec = s["asset"], s["spec"]
+    body = a.get("prompt") or f"为【主题】做出「{a['name']}」的效果：{spec.get('oneLine') or a['summary']}"
+    if kind == "quick":
+        return body
+    bad = list(dict.fromkeys([*(spec.get("mistakes") or []), *(spec.get("avoid") or [])]))
+    if kind == "negative":
+        return "\n".join([f"用「{a['name']}」时，不要出现以下情况：", *_list(bad), "- 不要编造数据、引文、品牌和出处", *(["", "遇到这些情况先换做法：", *_list(spec["unfit"])] if spec.get("unfit") else [])])
+    names = (tax.libs(root).get(tax.place(root, a)["lib"]) or {}).get("detail") or {}
+    L = [body]
+    for title, rows in (("一定要有", spec.get("core")), ("具体做法", [f"{names.get(k, k)}：{v}" for k, v in (spec.get("detail") or {}).items()]), ("不要这样", bad), ("成立的前提", spec.get("limits"))):
+        if rows:
+            L += ["", f"## {title}", *_list(rows)]
+    if found := list(dict.fromkeys(VARS.findall("\n".join(L)))):
+        L += ["", "## 先把这些换成你的内容", *[f"- 【{x}】" for x in found], "- 没有给出的，先问我，不要自行编造"]
+    return "\n".join(L)
+
+
 def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: str, dims: list[str], variant: int) -> str:
     a, spec, fx = s["asset"], s["spec"], s["facts"]
     own, name, m = s["shown"] == a["id"], a["name"], s["manifest"] or {}
@@ -234,6 +266,10 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
         rows = list(dict.fromkeys([*F("mistakes"), *F("avoid")]))
         return "\n".join([f"制作「{name}」这类效果时，不要出现以下情况：", *_list(rows), "- 不要用随机抖动、频闪或整屏闪白代替有因果的动作", "- 不要让文字在还没读完时移动、模糊或被遮住",
                           "- 不要编造数据、引文、品牌和出处；示例内容须标明“示例”", *( ["", "以下内容不适合用这种效果，遇到时先换方案：", *_list(F("unfit"))] if spec.get("unfit") else [])])
+    if kind == "image":
+        ways = [f"{lib.DIMS[d]}：{D[d]}" for d in ("layout", "color", "material", "type") if D.get(d)]
+        return "\n".join(["为【主题】创作一张【画幅】的静态画面，主体是【主体】，把视线引到【视觉焦点】。", "", "## 风格", *_list(F("core")), "", "## 画面规则", *_list(ways), "", "## 不要出现", *_list([*F("mistakes"), "与新主题无关的旧示例物件和文字"]),
+                          "", "主体、地点、时间和天气都按【主题】重新决定。上面提到的具体物件只用来说明做法，与主题无关时一律换掉。"])
     if kind == "borrow":
         dims = [d for d in lib.DIMS if d in dims and d in D] or [d for d in ("camera", "motion", "layout") if d in D][:1] or list(D)[:1]
         rest = _others(spec, dims, lib.DIMS)

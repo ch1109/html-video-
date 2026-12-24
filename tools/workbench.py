@@ -327,7 +327,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             return
 
         # S30 风格与动效库：样片页与外部代码页都带沙箱响应头，直接打开地址也拿不到工作台身份
-        m = re.fullmatch(r"/looks/(stage|code)/([SET][0-9]{3,5})\.html", path)
+        m = re.fullmatch(r"/looks/(stage|code)/([SENT][0-9]{3,5})\.html", path)
         if m and method == "GET":
             from tools import look_api, look_samples
             q = {k: v[0] for k, v in qs.items()}
@@ -340,7 +340,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             from tools import look_api
             self._send_json(200, look_api.catalog(self.root, {k: v[0] for k, v in qs.items()}))
             return
-        m = re.fullmatch(r"/api/looks/([SET][0-9]{3,5})", path)
+        m = re.fullmatch(r"/api/looks/([SENT][0-9]{3,5})", path)
         if m and method == "GET":
             from tools import look_api
             self._send_json(200, look_api.detail(self.root, m.group(1), int((qs.get("revision") or ["0"])[0]) or None))

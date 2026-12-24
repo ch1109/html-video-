@@ -6,10 +6,11 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib
+from tools import look_library as lib, look_taxonomy as tax
 
 MOODS: dict[str, tuple[str, ...]] = {
     "克制": ("克制", "极简", "简约", "简洁", "干净", "留白", "低调"), "高级": ("高级", "质感", "精致", "高端", "奢", "考究"),
@@ -66,7 +67,7 @@ AVOID_FEEL = {
     "老套": {"names": ("S064", "S072", "S080", "S070"), "moods": ("前卫", "年轻")}, "吵": {"maxEnergy": 2}, "快": {"maxEnergy": 2}, "拥挤": {"maxDensity": 2},
     "复杂": {"maxDensity": 2}, "严肃": {"maxFormality": 2}, "可爱": {"names": (), "avoidMoods": ("活泼",)}, "冷": {"avoidMoods": ("冷静", "科技")},
 }
-NEGATION = re.compile(r"(?:不要|不想要|不想|不用|别用|别|避免|拒绝|去掉|禁止|不能有|不能|没有|不喜欢|无需|少用)([^，。；！？,.;!?\n]{1,24})")
+NEGATION = re.compile(r"(?:不(?=(?:翻|闪|滚|转|弹|要三维|卡通|撞色|黑底))|不要|不想要|不想|不用|别用|别|避免|拒绝|去掉|禁止|不能有|不能|没有|不喜欢|无需|少用)([^，。；！？,.;!?\n]{1,24})")
 KEEP = {
     "quote": (("原文", "引文", "出处", "逐字", "条文原句", "原句"), "保留原文与出处"), "voice": (("口播", "配音", "人声"), "以口播为主"),
     "footage": (("实拍", "素材", "照片", "视频素材"), "有实拍素材"), "bilingual": (("双语", "中英", "英文字幕"), "中英双语"),
@@ -100,7 +101,7 @@ def concepts_in(text: str) -> set[str]:
 
 
 def asset_text(a: dict[str, Any]) -> str:
-    return " ".join(str(a.get(k) or "") for k in ("name", "visual", "action", "constraint", "category", "use", "role"))
+    return " ".join(str(a.get(k) or "") for k in ("name", "visual", "action", "summary", "constraint", "category", "use", "role"))
 
 
 # 风格名字里会直接出现、但不属于上面几张表的说法
@@ -118,7 +119,7 @@ def _subjects(text: str, side: int) -> list[str]:
 
 
 def asset_concepts(a: dict[str, Any]) -> set[str]:
-    out = concepts_in(" ".join(str(a.get(k) or "") for k in ("name", "visual", "action")))
+    out = concepts_in(" ".join(str(a.get(k) or "") for k in ("name", "visual", "action", "summary")))
     if set(a.get("tech") or []) & {"Three.js", "Blender", "React Three Fiber"}:
         out.add("三维")
     return out
@@ -178,9 +179,22 @@ TAGGED = sorted({w for t in (MOODS, CONTENTS) for ws in t.values() for w in ws i
 _INDEX: dict[tuple, dict[str, Any]] = {}
 
 
+def norm(s: str) -> str:
+    """全角半角、大小写、英文术语里的连字符和空格都归一：J-Cut、J Cut、ｊ形 找到的是同一条。"""
+    s = unicodedata.normalize("NFKC", s).lower()
+    return re.sub(r"\b([jl])[\s\-‐‑–]*(cut|形)", r"\1\2", s)
+
+
+def _place_text(root: Path, a: dict[str, Any]) -> str:
+    p, known = tax.place(root, a), tax.libs(root)
+    if p["lib"] not in known:
+        return ""
+    return " ".join([known[p["lib"]]["name"], *known[p["lib"]]["alias"], p["sub"]])
+
+
 def _bigrams(s: str) -> list[str]:
     out = []
-    for w in re.findall(r"[\u3400-\u9fff]+|[a-z0-9]+", s.lower()):
+    for w in re.findall(r"[\u3400-\u9fff]+|[a-z0-9]+", norm(s)):
         out += [w] if re.fullmatch(r"[a-z0-9]+", w) or len(w) == 1 else [w[k:k + 2] for k in range(len(w) - 1)]
     return list(dict.fromkeys(out))
 
@@ -192,7 +206,7 @@ def _index(root: Path, every: dict[str, dict[str, Any]]) -> dict[str, Any]:
         for i, a in every.items():
             sp, w = a.get("spec") or {}, {}
             fit = sp.get("fit") or {}
-            for weight, text in ((3.0, " ".join([a["name"], *(sp.get("aliases") or [])])), (2.0, " ".join([sp.get("oneLine") or "", asset_text(a)])), (1.0, " ".join([sp.get("plain") or "", *[t.get("zh", "") for t in sp.get("terms") or []]])),
+            for weight, text in ((3.0, " ".join([a["name"], *(sp.get("aliases") or [])])), (2.0, " ".join([sp.get("oneLine") or "", asset_text(a), _place_text(root, a)])), (1.0, " ".join([sp.get("plain") or "", *[t.get("zh", "") for t in sp.get("terms") or []]])),
                                  (0.7, " ".join([*(sp.get("core") or []), *[str(x) for x in fit.values()], *[c["title"] for c in sp.get("cases") or []]]))):
                 for g in _bigrams(text):
                     w[g] = max(w.get(g, 0), weight)
@@ -211,7 +225,7 @@ def asked_dims(text: str) -> list[str]:
     return [d for d, ws in DIM_TALK.items() if any(w in text for w in ws)]
 
 
-def meaning(root: Path, text: str, every: dict[str, dict[str, Any]] | None = None, kinds: str = "SET") -> list[dict[str, Any]]:
+def meaning(root: Path, text: str, every: dict[str, dict[str, Any]] | None = None, kinds: str = lib.ORDER) -> list[dict[str, Any]]:
     """按日常说法找资产：双字匹配加稀有度，再对上拆解出的方向、空间、速度。只做文字匹配，不理解语义。"""
     every = every or lib.load_all(root)
     core = NEGATION.sub(" ", text.lower())
@@ -373,8 +387,8 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
     if dims:
         heard.append(f"只借：{'、'.join(lib.DIMS[d] for d in dims)}")
     ban = {c for c in it["avoid"]}
-    also = [{"id": r["id"], "name": every[r["id"]]["name"], "kind": every[r["id"]]["kind"], "line": (every[r["id"]].get("spec") or {}).get("oneLine") or every[r["id"]].get("action") or every[r["id"]].get("role") or "", "why": r["why"]}
-            for r in said.values() if r["id"][0] in "ET" and not asset_concepts(every[r["id"]]) & ban][:4]
+    also = [{"id": r["id"], "name": every[r["id"]]["name"], "kind": every[r["id"]]["kind"], "line": lib.line(every[r["id"]]), "why": r["why"]}
+            for r in said.values() if r["id"][0] in "ENT" and not asset_concepts(every[r["id"]]) & ban][:4]
     return {"intent": it, "heard": heard, "excluded": blocked, "items": items, "also": also, "dims": dims,
             "message": "" if items or also else "按这些条件没有合适的，试着去掉一两个限制。" if it["contents"] or it["moods"] or it["subjects"] or it["words"] or it["keep"] else "只听到了不要什么。再补一句是什么内容，或想要什么感觉。"}
 
@@ -408,15 +422,19 @@ def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:
     return [{"id": i, "name": all_[i]["name"], "score": round(s, 2), "same": same, "gap": gap} for s, i, same, gap in out[:count]]
 
 
-def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood: str = "", content: str = "", tech: str = "", state: str = "",
+def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood: str = "", content: str = "", tech: str = "", state: str = "", library: str = "",
            ids: list[str] | None = None) -> list[dict[str, Any]]:
     """编号直达优先，其次名称，再次全文；技术名可反查，动效与风格互查。"""
     fx, smp, sk = facets(root), lib.samples(root), lib.sketch_index(root)
-    q = q.strip().lower()
+    ban: set[str] = set()
+    if NEGATION.search(q):  # “不翻页”是排除条件，不能当成要找的词
+        ban = set(parse(q)["avoid"])
+        q = NEGATION.sub(" ", q)
+    q = norm(q.strip())
     terms = [t for t in re.split(r"[\s,，、]+", q) if t]
     moods = {k for k, ws in MOODS.items() if q and any(w in q for w in ws)}
     contents = {k for k, ws in CONTENTS.items() if q and any(w in q for w in ws)}
-    rows = []
+    rows, named = [], named_words(q)
     every = lib.load_all(root)
     said = {r["id"]: r["score"] for r in meaning(root, q, every)} if len(q) >= 2 else {}
     best = max(said.values(), default=0)
@@ -427,6 +445,12 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
             continue
         if mood and mood not in [*f.get("moods", []), *tags] or content and content not in [*f.get("contents", []), *tags]:
             continue
+        if ban & asset_concepts(a):
+            continue
+        if library:
+            p = tax.place(root, a)
+            if library != p["lib"] and library not in p["also"]:
+                continue
         if tech and tech not in (a.get("tech") or []) and a.get("name") != tech:
             continue
         st = lib.states(root, a, smp, sk)
@@ -434,15 +458,17 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
             continue
         score = 0.0
         if terms:
-            name, body = a["name"].lower(), " ".join([asset_text(a), *(a.get("tech") or []), *tags]).lower()
+            name, body = a["name"].lower(), " ".join([asset_text(a), *(a.get("tech") or []), *tags, *((a.get("spec") or {}).get("aliases") or []), _place_text(root, a)])
+            body = norm(body)
             for t in terms:
                 score += 100 if t == i.lower() else 40 if t == name else 14 if t in name else 5 if t in body else 0
+            score += 10 * len([w for w in named if w in name])  # “杂志感”里的“杂志”正好在名字里，是最直接的线索
             score += 2.5 * said[i] if i in said and said[i] >= 0.45 * best else 0
             score += 3 * len(moods & set(f.get("moods", []))) + 3 * len(contents & set(f.get("contents", [])))
             if not score:
                 continue
         rows.append((score + 2 * st["previewable"] + st["specified"], a, f, st))
-    rows.sort(key=lambda r: (-r[0], "SET".index(r[1]["id"][0]), int(r[1]["id"][1:])))
+    rows.sort(key=lambda r: (-r[0], lib.ORDER.index(r[1]["id"][0]), int(r[1]["id"][1:])))
     return [{"id": a["id"], "kind": a["kind"], "revision": a["revision"], "name": a["name"], "category": a.get("category", ""),
-             "line": (a.get("spec") or {}).get("oneLine") or a.get("visual") or a.get("action") or a.get("role") or "", "use": a.get("use", ""), "tech": a.get("tech") or [],
+             "line": lib.line(a), **{k: v for k, v in tax.place(root, a).items() if k in ("lib", "sub", "also", "pending")}, "use": a.get("use", ""), "tech": a.get("tech") or [],
              "effects": a.get("effects") or [], "exampleStyle": a.get("exampleStyle", ""), "tags": a.get("tags") or [], "facets": f, "states": st} for _, a, f, st in rows]

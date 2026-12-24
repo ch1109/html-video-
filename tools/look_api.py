@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, look_recommend as rec, look_analysis as ana, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_use as use
+from tools import look_library as lib, look_media as media, look_taxonomy as tax, look_recommend as rec, look_analysis as ana, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_use as use
 
 LookError = lib.LookError
 
@@ -33,15 +33,20 @@ def _wall(root: Path, m: dict[str, Any]) -> dict[str, Any]:
 
 
 def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
-    keys = ("kind", "category", "mood", "content", "tech", "state")
+    keys = ("kind", "category", "mood", "content", "tech", "state", "library")
     user = lib.user_state(root)
-    ids = user["favorites"] if q.get("only") == "favorites" else user["recent"] if q.get("only") == "recent" else None
+    ids = user["favorites"] if q.get("only") == "favorites" else user[q["only"]] if q.get("only") in ("recent", "seen") else None
     rows = rec.search(root, q.get("q", ""), **{k: q.get(k, "") for k in keys}, ids=ids)
     if ids is not None:
         rows.sort(key=lambda r: ids.index(r["id"]))
     every, smp_index, sk = lib.load_all(root), lib.samples(root), lib.sketch_index(root)
     styles = [a for a in every.values() if a["kind"] == "style"]
-    return {"items": rows, "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+    own = {i for i in every if i not in lib.baseline(root) and (lib.revisions(root, i) or [{}])[0].get("by") == "user"}
+    for r in rows:
+        r["own"] = r["id"] in own
+        if c := media.cover(root, r["id"]):
+            r["cover"] = c
+    return {"items": rows, "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "locks": look.LOCKS, "basis": lib.BASIS,
@@ -70,15 +75,16 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
                 w = smp_index.get(b["id"])
                 pic = f"/files/library/samples/{b['id']}/" if w else None
                 k = None if w else lib.sketch(root, b, sk_index, smp_index)
-                out.append({**{q: x[q] for q in ("same", "gap", "why", "order") if x.get(q)}, "id": b["id"], "name": b["name"], "kind": b["kind"], "hasSample": bool(w), "line": (b.get("spec") or {}).get("oneLine") or b.get("visual") or b.get("action") or b.get("role"),
+                out.append({**{q: x[q] for q in ("same", "gap", "why", "order") if x.get(q)}, "id": b["id"], "name": b["name"], "kind": b["kind"], "hasSample": bool(w), "line": lib.line(b), **({"cover": c} if (c := media.cover(root, b["id"])) else {}),
                             "loop": f"{pic}loop.webm" if w else (k or {}).get("loop"), "poster": f"{pic}poster.jpg" if w else (k or {}).get("poster")})
         return out
     code = a.pop("code", None)
+    cited = [{"id": i, "from": g["from"], "to": g["to"], "title": g["title"], "note": g["note"], "name": x["name"]} for i, x in every.items() for g in (x.get("spec") or {}).get("segments") or [] if aid in g["refs"]]
     s = prompts.subject(root, aid, a["revision"])
     live = s["manifest"] if a["kind"] != "tech" else None
     spec = a.get("spec") or {}
     techs = {x["name"]: i for i, x in every.items() if x["kind"] == "tech"}
-    return {"asset": a, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
+    return {"asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
             "sample": _wall(root, m) if m else None,
             "live": {**_wall(root, live), "sketch": bool(live.get("sketch")), "sharp": live.get("scale", 3) > 1, "from": s["shown"], "vendor": live.get("tech") or []} if live and (live.get("sketch") or s["shown"] != aid) else None,
@@ -144,6 +150,8 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return rec.recommend(root, str(b.get("text") or "")[:500], intent=b.get("intent"))
     if action == "favorite":
         return lib.mark(root, favorite=b.get("id"), on=bool(b.get("on", True)), merge=b.get("merge"))
+    if action == "seen":
+        return lib.mark(root, seen=b.get("id"))
     if action == "save":
         return lib.save(root, b.get("id"), b.get("patch") or {}, base_revision=b.get("baseRevision"), by=by, basis="human", note=str(b.get("note") or ""))
     if action == "restore":
@@ -151,7 +159,7 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     if action == "add":
         if b.get("text") and not b.get("fields"):
             return lib.quick_add(root, b["text"], kind=b.get("kind") or "style", by=by, **({"code": b["code"]} if b.get("code") else {}), **({"links": b["links"]} if b.get("links") else {}))
-        return lib.create(root, b.get("kind") or "style", b.get("fields") or {}, by=by, basis="unverified")
+        return lib.create(root, b.get("kind") or "craft", b.get("fields") or {}, by=by, basis="unverified")
     if action == "bulk":
         return lib.bulk_add(root, b.get("rows"), by=by)
     if action == "propose":

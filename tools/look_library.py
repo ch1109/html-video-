@@ -28,10 +28,12 @@ if str(ROOT) not in sys.path:
 from tools import _cache  # noqa: E402
 from tools._workspace import WorkbenchError  # noqa: E402
 
-ID_RE = re.compile(r"^[SET]\d{3,5}$")
-KINDS = {"style": "S", "effect": "E", "tech": "T"}
-FIRST_NEW = {"style": 240, "effect": 61, "tech": 71}
-KIND_NAMES = {"style": "风格", "effect": "动效", "tech": "技术"}
+ORDER = "SENT"
+ID_RE = re.compile(rf"^[{ORDER}]\d{{3,5}}$")
+# craft（N）收风格、动效、技术之外的一切：构图、灯光、运镜、叙事、声音、案例。归哪个库写在 lib 字段，不进编号，换库不换号
+KINDS = {"style": "S", "effect": "E", "tech": "T", "craft": "N"}
+FIRST_NEW = {"style": 240, "effect": 61, "tech": 71, "craft": 1}
+KIND_NAMES = {"style": "风格", "effect": "动效", "tech": "技术", "craft": "手法"}
 # 可以单独借用的设计维度
 DIMS = {
     "layout": "构图网格", "type": "字体排版", "color": "色彩", "material": "材质光影", "motion": "运动规律",
@@ -56,10 +58,12 @@ TEXT_FIELDS = {
     "style": ("name", "category", "visual", "use", "prompt"),
     "effect": ("name", "action", "constraint", "prompt"),
     "tech": ("name", "category", "role"),
+    "craft": ("name", "summary", "use", "prompt"),
 }
-REQUIRED = {"style": ("name", "visual"), "effect": ("name", "action"), "tech": ("name", "role")}
-LIST_FIELDS = {"style": ("tech", "effects"), "effect": ("tech",), "tech": ()}
-COMMON_FIELDS = ("spec", "tags", "license", "origin", "links", "code", "notes", "exampleStyle")
+REQUIRED = {"style": ("name", "visual"), "effect": ("name", "action"), "tech": ("name", "role"), "craft": ("name", "summary")}
+MAIN = {"style": "visual", "effect": "action", "tech": "role", "craft": "summary"}  # 一句话说明存在哪个字段
+LIST_FIELDS = {"style": ("tech", "effects"), "effect": ("tech",), "tech": (), "craft": ()}
+COMMON_FIELDS = ("spec", "tags", "license", "origin", "links", "code", "notes", "exampleStyle", "lib", "sub", "also", "sourceKey")
 MAX_TEXT = 4000
 MAX_CODE = 200_000
 
@@ -219,7 +223,7 @@ def all_ids(root: Path) -> list[str]:
     folder = base(root) / "revisions"
     if folder.is_dir():
         ids |= {p.name for p in folder.iterdir() if ID_RE.fullmatch(p.name) and any(p.glob("r*.json"))}
-    return sorted(ids, key=lambda x: ("SET".index(x[0]), int(x[1:])))
+    return sorted(ids, key=lambda x: (ORDER.index(x[0]), int(x[1:])))
 
 
 def load_all(root: Path) -> dict[str, dict[str, Any]]:
@@ -275,6 +279,28 @@ def _dim_notes(v: Any) -> dict[str, dict[str, str]]:
     return {d: _rows("dimNotes", (), ("why", "params", "needs", "clash"))([x])[0] for d, x in v.items() if x}
 
 
+def _detail(v: Any) -> dict[str, str]:
+    """各库的专业字段。键是否合适由分类字典核对（look_taxonomy.check_fields）。"""
+    if not isinstance(v, dict) or len(v) > 12:
+        raise LookError("INVALID_FIELD", "专业字段须为对象")
+    return {str(k)[:20]: _text(x, k, 500) for k, x in v.items() if x}
+
+
+def _segments(v: Any) -> list[dict[str, Any]]:
+    """案例分段：起止秒数、发生了什么、对应哪些条目。"""
+    if not isinstance(v, list) or len(v) > 60:
+        raise LookError("INVALID_FIELD", "案例分段须为列表")
+    out = []
+    for x in v:
+        if not isinstance(x, dict) or not all(type(x.get(k)) in (int, float) for k in ("from", "to")) or not 0 <= x["from"] < x["to"]:
+            raise LookError("INVALID_FIELD", "案例分段须写起止秒数")
+        refs = x.get("refs") or []
+        if not isinstance(refs, list) or any(not isinstance(i, str) or not ID_RE.fullmatch(i) for i in refs):
+            raise LookError("INVALID_FIELD", "案例分段引用的编号不对")
+        out.append({"from": x["from"], "to": x["to"], "title": _text(x.get("title"), "title", 60), "note": _text(x.get("note") or "", "note", 400), "refs": refs})
+    return out
+
+
 def _en(v: Any) -> dict[str, Any]:
     if not isinstance(v, dict) or "en" in v:
         raise LookError("INVALID_FIELD", "英文内容须为对象")
@@ -282,7 +308,7 @@ def _en(v: Any) -> dict[str, Any]:
     return {**{k: _text(x, k, 80) for k, x in names.items()}, **_spec({k: x for k, x in v.items() if k not in names}, 3)}
 
 
-_SHAPES = {"traits": _traits, "fit": _fit, "claims": _claims, "tech": _tech, "dimNotes": _dim_notes, "terms": _rows("terms", ("zh", "en"), ("note",)),
+_SHAPES = {"traits": _traits, "fit": _fit, "claims": _claims, "tech": _tech, "dimNotes": _dim_notes, "detail": _detail, "segments": _segments, "terms": _rows("terms", ("zh", "en"), ("note",)),
            "cases": _rows("cases", ("title", "scene", "motion"), ("use",)), "variants": _rows("variants", ("name", "keep", "change", "fit"), ("how",)),
            "pairs": _rows("pairs", ("id", "why"), ("order",)), "en": lambda v: _en(v)}
 
@@ -333,7 +359,7 @@ def clean_patch(root: Path, kind: str, raw: Any) -> dict[str, Any]:
             raise LookError("INVALID_FIELD", f"{KIND_NAMES[kind]}没有字段 {k}")
         if k == "spec":
             out[k] = _spec(v)
-        elif k in LIST_FIELDS[kind] or k in ("tags", "links"):
+        elif k in LIST_FIELDS[kind] or k in ("tags", "links", "also"):
             if not isinstance(v, list) or len(v) > 60 or not all(isinstance(x, str) and 0 < len(x) <= 500 for x in v):
                 raise LookError("INVALID_FIELD", f"{k} 须为文字列表")
             if k == "links" and any(not re.match(r"https?://", x) for x in v):
@@ -349,6 +375,8 @@ def clean_patch(root: Path, kind: str, raw: Any) -> dict[str, Any]:
             out[k] = v
         else:
             out[k] = _text(v, k, MAX_CODE if k == "code" else MAX_TEXT)
+    if missing := [i for x in (out.get("spec") or {}).get("segments") or [] for i in x["refs"] if i not in all_ids(root)]:
+        raise LookError("DANGLING_REF", f"案例引用了不存在的条目：{'、'.join(dict.fromkeys(missing))}")
     for k in REQUIRED[kind]:
         if k in out and not out[k]:
             raise LookError("INVALID_FIELD", f"{k} 不能为空")
@@ -362,6 +390,17 @@ def _write_revision(root: Path, aid: str, record: dict[str, Any]) -> None:
     _cache._atomic_write_json(path, record)
 
 
+def _taxonomy(root: Path, body: dict[str, Any], cur: dict[str, Any] | None = None) -> None:
+    if {"lib", "sub", "also"} & set(body) or (body.get("spec") or {}).get("detail"):
+        from tools import look_taxonomy as tax
+        tax.check_fields(root, body, {**(tax.place(root, cur) if cur else {})})
+
+
+def line(a: dict[str, Any]) -> str:
+    """列表和卡片上的一句话。"""
+    return (a.get("spec") or {}).get("oneLine") or a.get(MAIN[a["kind"]]) or ""
+
+
 def save(root: Path, aid: str, patch: dict[str, Any], *, base_revision: int, by: str = "user",
          basis: str = "human", note: str = "", replace: bool = False) -> dict[str, Any]:
     if basis not in BASIS or basis == "source":
@@ -372,6 +411,7 @@ def save(root: Path, aid: str, patch: dict[str, Any], *, base_revision: int, by:
             raise LookError("REVISION_CONFLICT", f"{aid} 已被更新到第 {cur['revision']} 版，请重新打开后再改", 409)
         body = {k: None for k, v in patch.items() if v is None and replace}
         body |= clean_patch(root, cur["kind"], {k: v for k, v in patch.items() if k not in body}) if len(body) < len(patch) else {}
+        _taxonomy(root, body, cur)
         rec = {"id": aid, "kind": cur["kind"], "revision": cur["revision"] + 1, "base": cur["revision"], "at": now(),
                "by": by, "basis": basis, "note": note[:300], "patch": body, **({"replace": True} if replace else {})}
         _write_revision(root, aid, rec)
@@ -383,6 +423,7 @@ def create(root: Path, kind: str, fields: dict[str, Any], *, by: str = "user", b
     if kind not in KINDS:
         raise LookError("INVALID_KIND", f"资产类型只能是 {'、'.join(KINDS)}")
     body = clean_patch(root, kind, fields)
+    _taxonomy(root, body)
     if missing := [k for k in REQUIRED[kind] if not body.get(k)]:
         raise LookError("INVALID_FIELD", f"还缺：{'、'.join(missing)}")
     with lock(root):
@@ -400,8 +441,7 @@ def quick_add(root: Path, text: str, *, kind: str = "style", by: str = "user", *
     if not text:
         raise LookError("INVALID_FIELD", "请写一句描述")
     head = re.split(r"[，。；：,.;:\n]", text)[0].strip()[:18] or "未命名"
-    main = "visual" if kind == "style" else "action" if kind == "effect" else "role"
-    return create(root, kind, {"name": head, main: text, **({"prompt": text} if kind != "tech" else {}), **extra}, by=by,
+    return create(root, kind, {"name": head, MAIN[kind]: text, **({"prompt": text} if kind != "tech" else {}), **extra}, by=by,
                   note="一句话收录，规格待补")
 
 
@@ -508,7 +548,7 @@ def bulk_add(root: Path, rows: Any, *, by: str = "user") -> dict[str, Any]:
     """批量收录用户自己的条目。逐条报告；同名同描述视为已收录，重复提交不产生新编号。"""
     if not isinstance(rows, list) or not 1 <= len(rows) <= 500:
         raise LookError("INVALID_FIELD", "一次可导入 1 到 500 条")
-    have = {(a["kind"], a.get("name"), a.get("visual") or a.get("action") or a.get("role")): i for i, a in load_all(root).items()}
+    have = {(a["kind"], a.get("name"), a.get(MAIN[a["kind"]])): i for i, a in load_all(root).items()}
     out: dict[str, list] = {"added": [], "skipped": [], "failed": []}
     for n, r in enumerate(rows, 1):
         try:
@@ -518,7 +558,7 @@ def bulk_add(root: Path, rows: Any, *, by: str = "user") -> dict[str, Any]:
                 raise LookError("INVALID_FIELD", "每条须为文字或对象")
             r = dict(r)
             kind = r.pop("kind", "style")
-            key = (kind, r.get("name"), r.get("visual") or r.get("action") or r.get("role"))
+            key = (kind, r.get("name"), r.get(MAIN.get(kind, "visual")))
             if key in have:
                 out["skipped"].append({"row": n, "id": have[key]})
                 continue
@@ -625,7 +665,7 @@ def add_evidence(root: Path, aid: str, row: dict[str, Any]) -> None:
 
 
 _FACTS_CACHE: dict[tuple[str, int], dict[str, dict[str, Any]]] = {}
-STATE_NAMES = {"listed": "已收录", "specified": "规格完善", "sketched": "有效果示意", "previewable": "可动态预览", "copyable": "可换文案试演",
+STATE_NAMES = {"listed": "已收录", "specified": "规格完善", "sketched": "有效果示意", "pictured": "有图片或音视频示例", "previewable": "可动态预览", "copyable": "可换文案试演",
                "composable": "可组合调用", "agent": "Agent 已验证", "exported": "真实导出已验证"}
 
 
@@ -637,10 +677,11 @@ def states(root: Path, a: dict[str, Any], sample_index: dict[str, dict] | None =
     if rows := evidence(root, a["id"]):
         sha = sample_sha(root, a["id"])
         proof = {r["type"] for r in rows if r.get("sampleSha") == sha}
-    full = all(spec.get(k) for k in SPEC_PARTS)
-    return {"listed": True, "specified": full, "sketched": bool(sketch(root, a, sketches, smp)), "previewable": bool(m),
+    from tools import look_media
+    full = all(spec.get(k) for k in SPEC_PARTS if k != "adaptable" or a["kind"] == "style")  # 动效和手法本身就是一条规则，没有“可变部分”
+    return {"listed": True, "specified": full, "sketched": bool(sketch(root, a, sketches, smp)), "pictured": bool(look_media.items(root, a["id"])), "previewable": bool(m),
             "copyable": bool(m and any(p.get("type") == "text" for p in m.get("params") or [])),
-            "composable": bool(full and (a["kind"] == "style" or (m and m.get("effect")))),
+            "composable": bool(full and (a["kind"] in ("style", "craft") or (m and m.get("effect")))),
             "agent": "agent" in proof, "exported": "export" in proof}
 
 
@@ -658,14 +699,14 @@ def summary(root: Path) -> dict[str, Any]:
 
 def user_state(root: Path) -> dict[str, Any]:
     d = read_json(Path(root) / ".workbench" / "library.json", {}) or {}
-    return {"favorites": d.get("favorites") or [], "recent": d.get("recent") or []}
+    return {"favorites": d.get("favorites") or [], "recent": d.get("recent") or [], "seen": d.get("seen") or []}
 
 
-def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str | None = None, merge: list[str] | None = None) -> dict[str, Any]:
+def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str | None = None, seen: str | None = None, merge: list[str] | None = None) -> dict[str, Any]:
     with lock(root):
         d = user_state(root)
         known = set(all_ids(root))
-        for i in filter(None, [favorite, used]):
+        for i in filter(None, [favorite, used, seen]):
             if i not in known:
                 raise LookError("ASSET_NOT_FOUND", f"没有找到 {i}", 404)
         if favorite:
@@ -676,6 +717,8 @@ def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str 
             d["favorites"] += [x for x in dict.fromkeys(merge) if x in known and x not in d["favorites"]]
         if used:
             d["recent"] = [used, *[x for x in d["recent"] if x != used]][:24]
+        if seen:  # 看过和用过分开记
+            d["seen"] = [seen, *[x for x in d["seen"] if x != seen]][:60]
         _cache._atomic_write_json(Path(root) / ".workbench" / "library.json", d)
         return d
 

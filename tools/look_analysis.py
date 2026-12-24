@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import look_library as lib, look_prompts  # noqa: E402
+from tools import look_library as lib, look_media, look_prompts  # noqa: E402
 
 LookError = lib.LookError
 TEXT = {"一句": "oneLine", "过程": "plain", "专业": "pro", "原理": "principle", "视线": "attention", "情绪": "mood", "策略": "strategy", "可见": "shows"}
@@ -191,10 +191,11 @@ NEED = {
     "style": ("oneLine", "plain", "pro", "principle", "attention", "mood", "traits", "aliases", "terms", "core", "adaptable", "mistakes", "build", "phases", "dims", "fit", "unfit", "cases", "variants", "checks", "limits", "free"),
     "effect": ("oneLine", "plain", "pro", "principle", "traits", "aliases", "terms", "core", "mistakes", "build", "phases", "dims", "fit", "unfit", "cases", "variants", "checks", "limits", "free"),
     "tech": ("oneLine", "plain", "aliases", "tech", "fit", "unfit", "cases"),
+    "craft": ("oneLine", "plain", "core", "mistakes", "aliases", "detail", "dims", "fit", "unfit", "cases", "limits"),
 }
 NEED_ZH = {"oneLine": "一句话", "plain": "通俗过程", "pro": "专业描述", "principle": "视觉原理", "attention": "视线引导", "mood": "情绪作用", "traits": "特征", "aliases": "日常说法", "terms": "术语", "core": "不能丢的特征", "adaptable": "可调整",
-           "mistakes": "常见错误", "build": "画面构造", "phases": "时间轴", "dims": "设计维度", "fit": "适用场景", "unfit": "不适用", "cases": "创作案例", "variants": "创意变体", "checks": "验收标准", "limits": "限制", "free": "自由发挥", "tech": "技术说明"}
-MEDIA = {"sample": "可执行样片", "sketch": "可执行示意", "borrowed": "借用配套风格的画面", "recording": "真实运行录像", "simulated": "模拟画面", "still": "只有文字"}
+           "mistakes": "常见错误", "build": "画面构造", "phases": "时间轴", "dims": "设计维度", "fit": "适用场景", "unfit": "不适用", "cases": "创作案例", "variants": "创意变体", "checks": "验收标准", "limits": "限制", "free": "自由发挥", "tech": "技术说明", "detail": "专业字段"}
+MEDIA = {"sample": "可执行样片", "sketch": "可执行示意", "borrowed": "借用配套风格的画面", "recording": "真实运行录像", "simulated": "模拟画面", "example": "图片或音视频示例", "still": "只有文字"}
 
 
 def media_kind(root: Path, a: dict[str, Any], smp: dict | None = None, sk: dict | None = None) -> str:
@@ -205,6 +206,8 @@ def media_kind(root: Path, a: dict[str, Any], smp: dict | None = None, sk: dict 
         d = lib.tech_demos(root, a)
         return "still" if not any(x["loop"] for x in d) else "simulated" if all(x["basis"] == "simulated" for x in d) else "recording"
     k = lib.sketch(root, a, sk, smp)
+    if not k and look_media.items(root, a["id"]):
+        return "example"
     return "still" if not k else "sketch" if k["from"] == a["id"] else "borrowed"
 
 
@@ -245,7 +248,7 @@ def packet(root: Path, ids: list[str], out: Path) -> list[str]:
         s = look_prompts.subject(root, i)
         a, f = s["asset"], s["facts"]
         code = src[s["shown"]]["code"] if s["shown"] in src else "（见 library/samples 或 library/techdemos/src）"
-        body = {"id": i, "name": a["name"], "line": a.get("visual") or a.get("action") or a.get("role"), "prompt": a.get("prompt"), "shown": s["shown"],
+        body = {"id": i, "name": a["name"], "line": a.get(lib.MAIN[a["kind"]]), "prompt": a.get("prompt"), "shown": s["shown"],
                 "facts": {k: f.get(k) for k in ("seconds", "peaks", "holds", "palette", "light", "loop", "cues", "sharp")}, "params": [{k: p.get(k) for k in ("key", "label", "default")} for p in (s["manifest"] or {}).get("params") or []]}
         (out / f"{i}.md").write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n\n```js\n" + code + "\n```\n", encoding="utf-8")
         done.append(i)

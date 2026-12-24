@@ -65,13 +65,13 @@ def _scope(raw: Any, tl: dict[str, Any]) -> dict[str, Any]:
     raise LookError("INVALID_SCOPE", "作品里没有这一幕或这个镜头，分镜可能已经改过")
 
 
-def _ref(root: Path, raw: Any, kind: str) -> tuple[dict[str, Any], str]:
-    m = re.fullmatch(r"([SE]\d{3,5})(?:@(\d+))?", str(raw or ""))
+def _ref(root: Path, raw: Any, *kinds: str) -> tuple[dict[str, Any], str]:
+    m = re.fullmatch(r"([SEN]\d{3,5})(?:@(\d+))?", str(raw or ""))
     if not m:
         raise LookError("INVALID_ID", f"编号无效：{raw!r}")
     a = lib.get(root, m[1], int(m[2]) if m[2] else None)
-    if a["kind"] != kind:
-        raise LookError("INVALID_ID", f"{m[1]} 不是{lib.KIND_NAMES[kind]}")
+    if a["kind"] not in kinds:
+        raise LookError("INVALID_ID", f"{m[1]} 不是{lib.KIND_NAMES[kinds[0]]}")
     return a, f"{a['id']}@{a['revision']}"
 
 
@@ -98,7 +98,7 @@ def normalize(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
             dims = b.get("dims") if isinstance(b, dict) else None
             if not isinstance(dims, list) or not dims or set(dims) - set(lib.DIMS):
                 raise LookError("INVALID_SELECTION", "借用时须写明借哪几个维度")
-            borrow.append({"asset": _ref(root, b.get("asset"), "style")[1], "dims": [d for d in lib.DIMS if d in dims]})
+            borrow.append({"asset": _ref(root, b.get("asset"), "style", "craft")[1], "dims": [d for d in lib.DIMS if d in dims]})
         if borrow:
             row["borrow"] = borrow
         params = e.get("params") or {}
@@ -115,7 +115,7 @@ def normalize(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
             raise LookError("INVALID_SELECTION", f"能锁定的只有 {'、'.join(LOCKS.values())}")
         row = {"dim": k["dim"]}
         if k.get("asset"):
-            row["asset"] = _ref(root, k["asset"], "style")[1]
+            row["asset"] = _ref(root, k["asset"], "style", "craft")[1]
         if k.get("note"):
             row["note"] = str(k["note"])[:200]
         if any(x["dim"] == row["dim"] for x in locks):
@@ -543,7 +543,7 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
     L += ["", "## 2. 继承的风格特征"]
     for ref in mains:
         a = assets[ref]
-        L.append(f"- 主风格{tag(ref)}：{a.get('visual', '')}")
+        L.append(f"- 主风格{tag(ref)}：{a.get('visual') or lib.line(a)}")
         L += [f"  - 不能丢：{x}" for x in (a.get("spec") or {}).get("core") or []]
     lend: dict[str, list[str]] = {}
     for s in res["segments"]:

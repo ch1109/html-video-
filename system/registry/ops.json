@@ -1393,7 +1393,8 @@
           "kind": {
             "enum": [
               "style",
-              "effect"
+              "effect",
+              "craft"
             ]
           }
         },
@@ -1428,7 +1429,8 @@
             "enum": [
               "style",
               "effect",
-              "tech"
+              "tech",
+              "craft"
             ]
           }
         },
@@ -1446,7 +1448,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[SET]\\d{3,5}$",
+            "pattern": "^[SENT]\\d{3,5}$",
             "description": "资产编号，如 S203、E024"
           },
           "revision": {
@@ -1469,13 +1471,14 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[SET]\\d{3,5}$",
+            "pattern": "^[SENT]\\d{3,5}$",
             "description": "资产编号，如 S203、E024"
           },
           "kind": {
             "enum": [
               "replica",
               "general",
+              "image",
               "quick",
               "html",
               "template",
@@ -1543,7 +1546,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[SET]\\d{3,5}$",
+            "pattern": "^[SENT]\\d{3,5}$",
             "description": "资产编号，如 S203、E024"
           },
           "patch": {
@@ -1731,7 +1734,7 @@
     },
     {
       "id": "library.search",
-      "summary": "检索风格与动效库（239 风格、60 动效、70 技术）：编号直达，或按名称、气质、内容、技术查",
+      "summary": "检索创作灵感库：编号直达，或按名称、日常说法、专业库、气质、内容、技术查。写“不翻页”会排除翻页",
       "level": "read",
       "long": false,
       "params": {
@@ -1744,7 +1747,8 @@
             "enum": [
               "style",
               "effect",
-              "tech"
+              "tech",
+              "craft"
             ]
           },
           "category": {
@@ -1801,6 +1805,32 @@
           "tech": {
             "type": "string"
           },
+          "library": {
+            "enum": [
+              "V01",
+              "V02",
+              "V03",
+              "V04",
+              "V05",
+              "M01",
+              "M02",
+              "M03",
+              "M04",
+              "C01",
+              "C02",
+              "C03",
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "A01",
+              "A02",
+              "X01",
+              "X02",
+              "X03"
+            ],
+            "description": "专业库代码，如 M03 转场、C02 运镜"
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
@@ -1821,7 +1851,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[SET]\\d{3,5}$",
+            "pattern": "^[SENT]\\d{3,5}$",
             "description": "资产编号，如 S203、E024"
           },
           "text": {
@@ -1934,11 +1964,11 @@
                     },
                     "style": {
                       "type": "string",
-                      "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                      "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                     },
                     "effect": {
                       "type": "string",
-                      "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                      "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                     },
                     "params": {
                       "type": "object"
@@ -1950,7 +1980,7 @@
                         "properties": {
                           "asset": {
                             "type": "string",
-                            "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                            "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                           },
                           "dims": {
                             "type": "array",
@@ -2008,7 +2038,7 @@
                     },
                     "asset": {
                       "type": "string",
-                      "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                      "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                     },
                     "note": {
                       "type": "string"
@@ -2058,7 +2088,7 @@
           },
           "id": {
             "type": "string",
-            "pattern": "^[SET]\\d{3,5}$",
+            "pattern": "^[SENT]\\d{3,5}$",
             "description": "资产编号，如 S203、E024"
           },
           "params": {
@@ -2229,11 +2259,11 @@
                     },
                     "style": {
                       "type": "string",
-                      "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                      "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                     },
                     "effect": {
                       "type": "string",
-                      "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                      "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                     },
                     "params": {
                       "type": "object"
@@ -2245,7 +2275,7 @@
                         "properties": {
                           "asset": {
                             "type": "string",
-                            "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                            "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                           },
                           "dims": {
                             "type": "array",
@@ -2303,7 +2333,7 @@
                     },
                     "asset": {
                       "type": "string",
-                      "pattern": "^[SE]\\d{3,5}(@\\d+)?$"
+                      "pattern": "^[SEN]\\d{3,5}(@\\d+)?$"
                     },
                     "note": {
                       "type": "string"

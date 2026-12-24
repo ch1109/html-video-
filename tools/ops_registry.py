@@ -890,10 +890,10 @@ def _edit_ops():
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_library, look_prompts, look_recommend, look_resolve
+    from tools import look_api, look_library, look_prompts, look_recommend, look_resolve, look_taxonomy
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
-    aid = {"type": "string", "pattern": r"^[SET]\d{3,5}$", "description": "资产编号，如 S203、E024"}
-    ref = {"type": "string", "pattern": r"^[SE]\d{3,5}(@\d+)?$"}
+    aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
+    ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
     dims = {"enum": list(look_library.DIMS)}
     scope = {**_obj({"level": {"enum": list(look_resolve.LEVELS)}, "sceneId": S_STR, "shotId": S_STR, "start": S_INT, "end": S_INT}, ("level",)),
              "description": "整部 project / 一幕 scene / 镜头 shot / 时间段 range（整数帧，不含末帧）"}
@@ -919,22 +919,22 @@ def _look_ops() -> list[Op]:
         return run
 
     def h_search(ctx, a):
-        rows = look_recommend.search(ctx.root, a.get("query", ""), **{k: a.get(k, "") for k in ("kind", "category", "mood", "content", "tech")})
+        rows = look_recommend.search(ctx.root, a.get("query", ""), **{k: a.get(k, "") for k in ("kind", "category", "mood", "content", "tech", "library")})
         return {"total": len(rows), "items": rows[:a.get("limit", 20)]}
 
     pid = {"projectId": S_PID}
     return [
-        Op("library.search", "检索风格与动效库（239 风格、60 动效、70 技术）：编号直达，或按名称、气质、内容、技术查",
+        Op("library.search", "检索创作灵感库：编号直达，或按名称、日常说法、专业库、气质、内容、技术查。写“不翻页”会排除翻页",
            _obj({"query": S_STR, "kind": {"enum": list(look_library.KINDS)}, "category": S_STR, "mood": {"enum": list(look_recommend.MOODS)},
-                 "content": {"enum": list(look_recommend.CONTENTS)}, "tech": S_STR, "limit": {"type": "integer", "minimum": 1, "maximum": 100}}),
+                 "content": {"enum": list(look_recommend.CONTENTS)}, "tech": S_STR, "library": {"enum": [x["code"] for x in look_taxonomy.load(look_library.ROOT)["libs"]], "description": "专业库代码，如 M03 转场、C02 运镜"}, "limit": {"type": "integer", "minimum": 1, "maximum": 100}}),
            "read", h_search, rest=(("GET", "/api/looks"),)),
         Op("library.get", "一条资产的完整规格、样片参数、完成状态、相关资产与历史", _obj({"id": aid, "revision": S_INT}, ("id",)), "read",
-           lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SET][0-9]{3,5})"),
-           ("GET", "/looks/(stage|code)/([SET][0-9]{3,5})\\.html"))),
+           lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SENT][0-9]{3,5})"),
+           ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5})\\.html"))),
         Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
            _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent}), "read", lib_op("recommend"), rest=L),
         Op("library.add", "把用户说的一句灵感收录成新资产（编号自动续编，标为尚未验证）",
-           _obj({"text": {"type": "string", "minLength": 1, "maxLength": 4000}, "kind": {"enum": ["style", "effect"]}}, ("text",)),
+           _obj({"text": {"type": "string", "minLength": 1, "maxLength": 4000}, "kind": {"enum": ["style", "effect", "craft"]}}, ("text",)),
            "library-add", lib_op("add"), rest=L),
         Op("library.prompt", "取一条资产的完整提示词：复刻、通用、网页代码、模板、只借维度、变体、避免清单。带上参数和时长会同步写进去",
            _obj({"id": aid, "kind": {"enum": list(look_prompts.KINDS)}, "lang": {"enum": ["zh", "en"]}, "params": {"type": "object"}, "duration": {"type": "number"}, "aspect": {"enum": ["16:9", "9:16", "1:1"]},
