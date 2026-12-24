@@ -109,7 +109,9 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk-mini-back { font-size: 0 !important; }
 .lk-mini-back:is(:hover, :focus-visible) { font-size: 12.5px !important; background: rgba(17, 17, 19, .5); }
 .lk-track { display: flex; list-style: none; margin: 0 0 10px; padding: 0; gap: 2px; }
-.lk-track li { flex: var(--w) 1 0; min-width: 0; }
+.lk-track li { flex: var(--w) 1 0; min-width: 0; container-type: inline-size; }
+/* 太短的阶段放不下时间，只留色条；读屏仍能读到，悬停有提示 */
+@container (max-width: 66px) { .lk-track button span { opacity: 0; } }
 .lk-track button { display: block; width: 100%; height: 26px; border: 0; border-top: 3px solid var(--line-strong); background: none; padding: 5px 0 0; overflow: hidden; white-space: nowrap; text-align: left; font-size: 11.5px; line-height: 1; color: var(--ink-muted); cursor: pointer; font-variant-numeric: tabular-nums; }
 .lk-track button:hover { border-color: var(--ink-secondary); color: var(--ink-primary); }
 .lk-track button[data-on] { border-color: var(--accent-crimson); color: var(--ink-primary); }

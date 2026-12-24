@@ -51,7 +51,7 @@ AVSLook.sample("S196", {
           c.translate(lens.x, lens.y); c.scale(z, z); c.translate(-lens.x, -lens.y); list(c, t, f, true); c.restore();
           const rim = c.createRadialGradient(lens.x, lens.y, r * 0.8, lens.x, lens.y, r); rim.addColorStop(0, X.rgba(p.ink, 0)); rim.addColorStop(1, X.rgba(p.ink, 0.13)); c.fillStyle = rim; c.beginPath(); c.arc(lens.x, lens.y, r, 0, 7); c.fill();
           c.strokeStyle = p.ink; c.lineWidth = 15 * u; c.beginPath(); c.arc(lens.x, lens.y, r, 0, 7); c.stroke();
-          c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 5 * u; c.beginPath(); c.arc(lens.x, lens.y, r - 24 * u, 3.5, 4.35); c.stroke();
+          c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 5 * u; c.beginPath(); c.arc(lens.x, lens.y, Math.max(0, r - 24 * u), 3.5, 4.35); c.stroke();
           if (!tall || w > 0) { const a = 0.78, x1 = lens.x + Math.cos(a) * (r + 8 * u), y1 = lens.y + Math.sin(a) * (r + 8 * u), l = 190 * u * open; c.lineCap = "round"; c.strokeStyle = p.ink; c.lineWidth = 40 * u; c.beginPath(); c.moveTo(x1 + 20 * u, y1 + 20 * u); c.lineTo(x1 + Math.cos(a) * l, y1 + Math.sin(a) * l); c.stroke(); }
         }
         // 横屏左侧留一份命中目录，正在看的那条加粗标出

@@ -42,7 +42,7 @@ export async function detailView(v, id) {
       const p = paramOf(k, el.value), x = p ? st.params[p.key] ?? p.default : el.value, text = p?.type === "choice" ? p.options[x] : String(x).startsWith("data:") ? "你的图片" : String(x).replace(/\n/g, "、");
       n.textContent = text; n.classList.toggle("lk-sw", /^#[0-9a-f]{3,6}$/i.test(text)); n.style.setProperty("--c", text);
     });
-    body.querySelectorAll("[data-span]").forEach((n) => { const [x, y] = n.dataset.span.split("-"); n.textContent = `${num(x * sec())}–${num(y * sec())} 秒`; });
+    body.querySelectorAll("[data-span]").forEach((n) => { const [x, y] = n.dataset.span.split("-"); n.textContent = `${num(x * sec())}–${num(y * sec())} 秒`; n.parentElement.title = n.textContent; });
   }
   const list = (rows, cls = "") => `<ul class="${cls}">${rows.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`;
   const block = (title, rows, cls) => rows?.length ? `<div><h3>${title}</h3>${list(rows, cls)}</div>` : "";
