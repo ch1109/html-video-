@@ -30,7 +30,7 @@ from tools._privacy import privacy_env  # noqa: E402
 
 LookError = lib.LookError
 SEC, MAX_BYTES = 5, 500_000
-HEAD = re.compile(r"^(?:export (?:const|function|async function) d|/\* d)(\d+)\b", re.M)  # 名字冲突时可用注释 /* d3 */ 起头
+HEAD = re.compile(r"^(?:export (?:const|function|async function) d|/\* d|def d)(\d+)\b", re.M)  # 名字冲突时可用注释 /* d3 */ 起头
 
 
 def folder(root: Path) -> Path:
@@ -40,7 +40,7 @@ def folder(root: Path) -> Path:
 def blocks(root: Path) -> dict[str, dict[str, str]]:
     """按 `export const d1` 切出每条示例。文件开头的公用部分改了，同文件的示例都要重做。"""
     out: dict[str, dict[str, str]] = {}
-    for f in sorted((folder(root) / "src").glob("T*.js*")):
+    for f in sorted((folder(root) / "src").glob("T*.*")):
         s = f.read_text(encoding="utf-8")
         marks = list(HEAD.finditer(s))
         head = s[:marks[0].start()] if marks else s
@@ -57,7 +57,38 @@ def pick(root: Path, names: list[str]) -> list[str]:
     return got
 
 
+def _blender(i: str, out: Path, *extra: str) -> dict[str, Any]:
+    """T070 不走浏览器：由本机 Blender 逐帧渲染，编码参数与 look_tech_render.mjs 一致。"""
+    exe = next((x for x in (shutil.which("blender"), "/Applications/Blender.app/Contents/MacOS/Blender") if x and Path(x).is_file()), None)
+    if not exe:
+        return {"id": i, "ok": False, "error": "没有找到 Blender，请先安装"}
+    stem, n = i.split("-")
+    out.mkdir(parents=True, exist_ok=True)
+    times = [float(x) for x in extra[1].split(",")] if extra[:1] == ("--times",) else None
+    with tempfile.TemporaryDirectory(prefix="look-blender-") as tmp:
+        arg = json.dumps({"fn": f"d{n}", "out": tmp, "times": times})
+        cp = subprocess.run([exe, "-b", "--factory-startup", "--offline-mode", "--python-exit-code", "1", "--python", str(folder(ROOT) / "src" / f"{stem}.py"), "--", arg],
+                            env=privacy_env(), capture_output=True, text=True, timeout=3600)
+        fr = sorted(Path(tmp).glob("f*.png"))
+        if cp.returncode or len(fr) != len(times or range(SEC * 24)):
+            return {"id": i, "ok": False, "error": (cp.stderr or cp.stdout)[-1500:]}
+        if times:
+            for k, f in enumerate(fr):
+                shutil.move(f, out / f"{i}@{k}.png")
+        elif "--hash" in extra:
+            (out / f"{i}.json").write_text(json.dumps([hashlib.sha256(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout).hexdigest()[:16] for f in fr]))
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", f"{tmp}/f%04d.png", "-an", "-vf", "format=yuv420p", "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "520k", "-row-mt", "1", "-cpu-used", "2", str(out / f"{i}.webm")], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(fr[72]), "-vf", "scale=480:-2", "-q:v", "4", str(out / f"{i}.jpg")], check=True)
+    return {"id": i, "ok": True}
+
+
 def _render(ids: list[str], out: Path, *extra: str) -> list[dict[str, Any]]:
+    if native := [i for i in ids if i.startswith("T070-")]:
+        rest = [i for i in ids if i not in native]
+        done = _render(rest, out, *extra) if rest else []
+        with ThreadPoolExecutor(2) as pool:  # 同时开太多会抢显卡
+            return [*done, *pool.map(lambda i: _blender(i, out, *extra), native)]
     cp = subprocess.run(["node", "tools/look_tech_render.mjs", "--ids", ",".join(ids), "--out", str(out), *extra], cwd=ROOT, env=privacy_env(), capture_output=True, text=True, timeout=1800)
     try:
         return json.loads(cp.stdout.strip().splitlines()[-1])["rows"]
