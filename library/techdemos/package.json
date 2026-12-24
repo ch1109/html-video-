@@ -1,0 +1,12 @@
+{
+  "name": "ai-video-studio-techdemos",
+  "private": true,
+  "type": "module",
+  "description": "技术示例专用依赖（与根目录分开锁定，只供本地渲染示例；按批次追加）",
+  "dependencies": {
+    "cesium": "1.148.1",
+    "d3": "7.9.2",
+    "pixi.js": "8.24.0",
+    "roughjs": "4.6.6"
+  }
+}

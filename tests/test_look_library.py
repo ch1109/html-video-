@@ -375,3 +375,41 @@ def test_effect_without_own_sketch_borrows_its_example_style():
     e = next(a for a in every.values() if a["kind"] == "effect" and a["id"] not in smp and a.get("exampleStyle") in idx)
     assert lib.sketch(ROOT, e, idx, smp)["from"] == e["exampleStyle"]
     assert lib.sketch(ROOT, {**e, "exampleStyle": "S999"}, idx, smp) is None
+
+
+# ---------------------------------------------------------------- 技术示例
+
+def test_every_technology_has_five_distinct_examples_with_prompts():
+    data = lib.read_json(ROOT / "library/techdemos/demos.json")
+    every, demos = lib.load_all(ROOT), data["demos"]
+    base = {i for i, a in every.items() if a["kind"] == "tech" and a.get("origin")}
+    assert set(data["techs"]) == base == {d["tech"] for d in demos}
+    assert all(sum(d["tech"] == t for d in demos) >= 5 for t in base)
+    for key in ("id", "name", "prompt"):
+        assert len({d[key] for d in demos}) == len(demos)
+    assert all(d["id"].startswith(d["tech"] + "-") and d["basis"] in ("real", "asset", "simulated") for d in demos)
+
+
+def test_rendered_tech_examples_have_files_and_pending_ones_say_so():
+    idx, every = lib.tech_index(ROOT), lib.load_all(ROOT)
+    rows = {d["id"]: d for a in every.values() for d in lib.tech_demos(ROOT, a)}
+    assert idx and set(idx) <= set(rows)
+    for i, d in rows.items():
+        assert bool(d["loop"]) == (i in idx) == bool(d["poster"])
+        assert d["prompt"].startswith("用 ") and d["text"] in d["prompt"]
+    assert [i for i in idx if not all((ROOT / f"library/techdemos/media/{i}.{x}").is_file() for x in ("webm", "jpg"))] == []
+
+
+def test_tech_example_is_a_sketch_not_a_full_sample():
+    every = lib.load_all(ROOT)
+    done = every[next(iter(lib.tech_index(ROOT))).split("-")[0]]
+    s = lib.states(ROOT, done)
+    assert s["sketched"] and not s["previewable"] and not s["exported"]
+    assert len(look_api.detail(ROOT, done["id"])["demos"]) >= 5
+    assert look_api.detail(ROOT, "S001")["demos"] == []
+
+
+def test_tech_sources_match_the_rendered_videos():
+    from tools import look_tech
+    src, idx = look_tech.blocks(ROOT), lib.tech_index(ROOT)
+    assert {i: x["sha"] for i, x in src.items()} == {i: x["sha"] for i, x in idx.items()}

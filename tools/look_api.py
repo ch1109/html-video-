@@ -63,7 +63,7 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     code = a.pop("code", None)
     return {"asset": a, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
-            "sample": _wall(root, m) if m else None, "sketch": lib.sketch(root, a), "evidence": lib.evidence(root, aid), "proposals": lib.proposals(root, aid),
+            "sample": _wall(root, m) if m else None, "sketch": lib.sketch(root, a), "demos": lib.tech_demos(root, a), "evidence": lib.evidence(root, aid), "proposals": lib.proposals(root, aid),
             "related": {"effects": label(a.get("effects") or []), "example": label([a["exampleStyle"]] if a.get("exampleStyle") else []),
                         "usedByStyles": label(back["styles"])[:24], "usedByEffects": label(back["effects"])[:24], "similar": label([x["id"] for x in rec.similar(root, aid)])},
             "bindings": (lib.read_json(lib.base(root) / "bindings.json", {}) or {}).get(aid) or []}

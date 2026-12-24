@@ -2,7 +2,7 @@
 import { looks, esc } from "./look-api.js";
 import { getMix, mixEntry, mergeSelection, clearMix } from "./look-mix.js";
 
-const copy = async (ctx, text, ok) => { try { await navigator.clipboard.writeText(text); ctx.toast(ok); } catch { ctx.openModal("复制这段文字", `<textarea class="textarea lk-copy" rows="16" readonly>${esc(text)}</textarea>`); document.querySelector(".lk-copy").select(); } };
+export const copy = async (ctx, text, ok) => { try { await navigator.clipboard.writeText(text); ctx.toast(ok); } catch { ctx.openModal("复制这段文字", `<textarea class="textarea lk-copy" rows="16" readonly>${esc(text)}</textarea>`); document.querySelector(".lk-copy").select(); } };
 const selNow = () => ({ entries: [mixEntry()], locks: getMix().locks.map((dim) => ({ dim })), note: getMix().note });
 
 /** 作用范围选项：整部、每一幕、每个镜头、自选时间。 */

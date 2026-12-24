@@ -2,7 +2,7 @@
 import { looks, esc } from "./look-api.js";
 import { lookStage, transport } from "./look-stage.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, loadSelection } from "./look-mix.js";
-import { openApply } from "./look-apply.js";
+import { copy, openApply } from "./look-apply.js";
 import { api } from "./api.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
 import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
@@ -127,8 +127,8 @@ function discover(v) {
     drawWall(wall, live, v);
     body.querySelector(".lk-count").textContent = plain && !m.kind ? `${data.items.length} 条，${live.length} 条有完整样片` : `${rows.length} 条，${live.length} 条有完整样片`;
     const groups = new Map();
-    rest.forEach((i) => { const g = hits || m.only ? "" : i.kind === "style" ? i.category : KIND[i.kind]; groups.set(g, [...(groups.get(g) || []), i]); });
-    list.innerHTML = rest.length ? `<p class="lk-list-note">${rest.some((i) => data.sketches[i.id]) ? "以下是 4 秒的效果示意，只用来看个大概，不能换文案；同样可以推荐、借用、生成指令。" : "以下只有文字资料；可以推荐、借用、生成指令。"}</p>` + [...groups].map(([g, items]) =>
+    rest.forEach((i) => { const g = hits || m.only ? "" : i.kind === "style" ? i.category : i.kind === "tech" ? (data.sketches[i.id] ? "技术：有动态示例" : "技术：先有提示词，视频待做") : KIND[i.kind]; groups.set(g, [...(groups.get(g) || []), i]); });
+    list.innerHTML = rest.length ? `<p class="lk-list-note">${rest.some((i) => data.sketches[i.id]) ? "以下是几秒的动态示意，只用来看个大概，不能换文案；技术条目点开有五条典型示例和提示词。" : "以下只有文字资料；可以推荐、借用、生成指令。"}</p>` + [...groups].map(([g, items]) =>
       `<div class="lk-group">${g ? `<h2>${esc(g)}</h2>` : ""}<ul${items.some((i) => data.sketches[i.id]) ? ' class="lk-sketches"' : ""}>${items.map((i) => `<li><button type="button" data-open="${i.id}">${data.sketches[i.id] ? `<video muted loop playsinline preload="none" aria-hidden="true" data-poster="${data.sketches[i.id].poster}" data-src="${data.sketches[i.id].loop}"></video>` : ""}<b>${esc(i.name)}</b><span class="mono">${i.id}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>`).join("")
       : rows.length ? "" : `<div class="lk-none"><p>${m.only === "favorites" ? "还没有收藏。打开任意一条，点“收藏”就会出现在这里。" : m.only === "recent" ? "还没有用过。应用到作品后会记在这里。" : "没有符合的条目。"}</p>${m.only ? "" : `<button type="button" class="btn" data-a="reset">清除条件</button>`}</div>`;
     v.listStop?.();
@@ -229,6 +229,20 @@ function testValue(p, t) {
   return x ? String(x).slice(0, p.max || 200) : t && p.role === "quote" ? "" : null;
 }
 
+/** 技术示例怎么来的，如实写在画面下面 */
+const BASIS = { real: "由这项技术真实运行", asset: "运行官方示例素材", simulated: "模拟画面，不是这项技术的真实输出", pending: "还没有视频，先看提示词" };
+const basisOf = (x) => BASIS[x.loop ? x.basis : "pending"];
+const demoNote = (x) => [basisOf(x), x.loop && x.note.replace(/。$/, ""), x.package && `所用工具：${x.package}`, x.license && `授权：${x.license}`].filter(Boolean).join("。") + "。";
+const demoFilm = (a, x) => x.loop ? `<video class="lk-sketch" muted loop playsinline controls${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} aria-label="${esc(a.name)}：${esc(x.name)}" poster="${x.poster}" src="${x.loop}"></video>`
+  : `<div class="lk-blank"><p>${esc(x.text)}</p><small>这条还没有视频</small></div>`;
+const demoStage = (a, demos) => { const x = demos.find((q) => q.loop) || demos[0]; return `<div class="lk-stage lk-demo-stage">${demoFilm(a, x)}</div><p class="lk-fine lk-demo-note">${esc(demoNote(x))}</p>`; };
+function demoList(demos) {
+  const on = demos.find((q) => q.loop) || demos[0];
+  return `<section class="lk-demos" aria-label="典型示例"><h2>五条典型示例</h2><ol>${demos.map((x) => `<li><button type="button" class="lk-demo" data-demo="${x.id}" aria-pressed="${x === on}">
+      ${x.poster ? `<img src="${x.poster}" alt="" width="96" height="54" loading="lazy">` : `<span class="lk-demo-none" aria-hidden="true">待做</span>`}<b>${esc(x.name)}</b><small>${esc(x.text)}</small></button>
+      <button type="button" class="lk-link" data-prompt="${x.id}" aria-label="复制「${esc(x.name)}」的提示词">复制提示词</button></li>`).join("")}</ol></section>`;
+}
+
 async function detailView(v, id) {
   const { body, data, env, ctx } = v;
   const d = await looks.get(id), a = d.asset, s = d.sample, k = d.sketch, spec = a.spec || {};
@@ -247,6 +261,7 @@ async function detailView(v, id) {
             ${s.params.some((p) => p.role) ? `<label>测试内容 <select data-test><option value="">样片原文案</option>${data.tests.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>` : ""}
           </div><p class="lk-fine lk-testnote">${esc(s.note)}</p>`
         : d.hasCode ? `<div class="lk-stage lk-code"><div class="lk-blank"><p>这条收录了外部代码</p><small>会在隔离环境里运行：不能联网，也读不到工作台的内容。如果代码卡死，关掉这一页即可。</small><button type="button" class="btn" data-a="run">运行代码</button></div></div>`
+        : d.demos.length ? demoStage(a, d.demos)
         : k ? `<div class="lk-stage"><video class="lk-sketch" muted loop playsinline controls${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} aria-label="${esc(a.name)} 效果示意" poster="${k.poster}" src="${k.loop}"></video></div>
           <p class="lk-fine">效果示意：只用来看个大概，不能换文案，也不代表最终画质。${k.from !== id ? `画面取自配套风格「${esc(data.items.find((x) => x.id === k.from)?.name || k.from)}」。` : ""}${k.simplified ? "这是简化画面，不是真实渲染或实拍。" : ""}</p>`
         : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role)}</p><small>还没有动态样片，这里只展示文字资料</small></div></div>`}
@@ -265,7 +280,7 @@ async function detailView(v, id) {
         </div>
         ${a.kind === "style" ? `<fieldset class="lk-borrow"><legend>只借其中一项</legend>${Object.entries(data.dims).filter(([k]) => !spec.dims || spec.dims[k]).map(([k, n]) => `<button type="button" data-dim="${k}" aria-pressed="${getMix().borrow[k] === id}" title="${esc(spec.dims?.[k] || "这一项还没有单独拆解，Agent 会按整体描述理解")}">${n}</button>`).join("")}</fieldset>` : ""}
         ${s?.params.length ? `<details class="lk-fold" ${env.embedded ? "" : "open"}><summary>换成自己的文案</summary><form class="lk-params">${s.params.map((p) => field(p)).join("")}</form></details>` : ""}
-        ${Object.keys(spec).length ? `<details class="lk-fold"><summary>完整规格${basis ? `<small>${esc(basis)}</small>` : ""}</summary><div class="lk-spec">
+        ${d.demos.length ? demoList(d.demos) : Object.keys(spec).length ? `<details class="lk-fold"><summary>完整规格${basis ? `<small>${esc(basis)}</small>` : ""}</summary><div class="lk-spec">
           ${spec.strategy ? `<p>${esc(spec.strategy)}</p>` : ""}${listOf("不能丢的特征", spec.core)}${listOf("可以调整", spec.adaptable)}
           ${spec.dims ? `<h3>各项规则</h3><dl>${Object.entries(spec.dims).map(([k, x]) => `<dt>${data.dims[k]}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
           ${spec.phases ? `<h3>动作顺序</h3><ol>${spec.phases.map((p) => `<li><span class="mono">${Math.round(p.from * 100)}–${Math.round(p.to * 100)}%</span> ${esc(p.action)}${p.trigger ? `<small>触发：${esc(p.trigger)}</small>` : ""}</li>`).join("")}</ol>` : ""}
@@ -304,6 +319,17 @@ async function detailView(v, id) {
     const act = b.dataset.a;
     try {
       if (b.dataset.open) return env.go({ id: b.dataset.open });
+      if (b.dataset.prompt) return copy(ctx, d.demos.find((x) => x.id === b.dataset.prompt).prompt, "已复制提示词");
+      if (b.dataset.demo) {
+        const x = d.demos.find((q) => q.id === b.dataset.demo), host = body.querySelector(".lk-demo-stage"), old = host.querySelector("video");
+        if (old) { old.pause(); old.removeAttribute("src"); old.load(); }
+        host.innerHTML = demoFilm(a, x);
+        body.querySelector(".lk-demo-note").textContent = demoNote(x);
+        body.querySelectorAll("[data-demo]").forEach((q) => q.setAttribute("aria-pressed", q === b));
+        // 窄屏时画面在列表上方，切换后要看得见
+        if (host.getBoundingClientRect().bottom < 80) host.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        return;
+      }
       if (b.dataset.dim && getMix().style === id) return ctx.toast("它已经是主风格，各项都会用到");
       if (b.dataset.dim) { toggleBorrow(b.dataset.dim, id); b.setAttribute("aria-pressed", getMix().borrow[b.dataset.dim] === id); }
       if (b.dataset.restore) { await looks.act("restore", { id, revision: Number(b.dataset.restore), baseRevision: a.revision }); ctx.toast("已恢复，成为新的一版"); return env.go({ id }); }

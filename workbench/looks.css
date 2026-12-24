@@ -74,6 +74,17 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk-group .lk-sketches li button { padding: 0; }
 .lk-sketches video { grid-column: 1 / -1; display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 8px; object-fit: cover; background: var(--bg-stage); border-radius: var(--radius-sm); }
 .lk-sketch { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-stage); border-radius: var(--radius-sm); }
+.lk-demos h2 { margin: 26px 0 4px; font-size: 14px; }
+.lk-demos ol { list-style: none; margin: 0; padding: 0; }
+.lk-demos li { padding: 10px 0; border-bottom: 1px solid var(--line-hair); }
+.lk-demo { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 12px; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
+.lk-demo :is(img, .lk-demo-none) { grid-row: 1 / 3; width: 96px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg-stage); }
+.lk-demo .lk-demo-none { display: grid; place-items: center; background: none; border: 1px dashed var(--line-strong); color: var(--ink-secondary); font-size: 12.5px; }
+.lk-demo[aria-pressed="true"] :is(img, .lk-demo-none) { outline: 2px solid var(--accent-crimson); outline-offset: 2px; }
+.lk-demo b { font-weight: 600; }
+.lk-demo:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.lk-demo small { color: var(--ink-secondary); font-size: 12.5px; line-height: 1.6; }
+.lk-demos .lk-link { margin: 4px 0 0 108px; font-size: 12.5px; }
 .lk-tag { color: var(--ink-secondary); font-size: 12px; font-weight: 400; }
 .lk-group li small { grid-column: 1 / -1; color: var(--ink-secondary); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lk-none { padding: 40px 0; display: grid; gap: 12px; justify-items: start; color: var(--ink-secondary); }

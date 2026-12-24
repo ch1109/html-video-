@@ -487,12 +487,34 @@ def sketch(root: Path, a: dict[str, Any], index: dict[str, dict] | None = None, 
     smp = samples(root) if sample_index is None else sample_index
     if a["id"] in smp:
         return None
+    if a["kind"] == "tech":
+        first = next((i for i in sorted(tech_index(root)) if i.startswith(a["id"] + "-")), None)
+        return {"from": a["id"], "loop": f"/files/library/techdemos/media/{first}.webm", "poster": f"/files/library/techdemos/media/{first}.jpg"} if first else None
     for i in (a["id"], a.get("exampleStyle") if a["kind"] == "effect" else None):
         if i in index:
             return {"from": i, "simplified": (baseline(root).get(i) or {}).get("category") in SIMPLIFIED, "loop": f"/files/library/sketches/media/{i}.webm", "poster": f"/files/library/sketches/media/{i}.jpg"}
         if i in smp:
             return {"from": i, "loop": f"/files/library/samples/{i}/loop.webm", "poster": f"/files/library/samples/{i}/poster.jpg"}
     return None
+
+
+def tech_index(root: Path) -> dict[str, dict[str, Any]]:
+    """技术示例里已经渲染出视频的清单（由 tools/look_tech.py 生成）。"""
+    d = read_json(base(root) / "techdemos" / "index.json", {})
+    return d if isinstance(d, dict) else {}
+
+
+def tech_demos(root: Path, a: dict[str, Any]) -> list[dict[str, Any]]:
+    """这项技术的典型示例：名称、可复制的提示词，以及已经做好的视频。没做的 loop 为空。"""
+    if a["kind"] != "tech":
+        return []
+    d, done = read_json(base(root) / "techdemos" / "demos.json", {}) or {}, tech_index(root)
+    t = (d.get("techs") or {}).get(a["id"]) or {}
+    media = "/files/library/techdemos/media/"
+    return [{"id": x["id"], "name": x["name"], "prompt": f"用 {a['name']} 做一段 5 秒动画：{x['prompt']}", "text": x["prompt"], "basis": x["basis"], "note": x.get("note", ""),
+             "package": " ".join(filter(None, (t.get("package"), t.get("version")))), "license": t.get("license", ""),
+             "loop": f"{media}{x['id']}.webm" if x["id"] in done else "", "poster": f"{media}{x['id']}.jpg" if x["id"] in done else ""}
+            for x in d.get("demos") or [] if x["tech"] == a["id"]]
 
 
 def sample_sha(root: Path, sample_id: str) -> str:
