@@ -125,12 +125,15 @@ function discover(v) {
     const live = rows.filter((i) => data.samples[i.id]), rest = rows.filter((i) => !data.samples[i.id]);
     // 看得见动态的占画面；没有样片的只列文字，不做假封面
     drawWall(wall, live, v);
-    body.querySelector(".lk-count").textContent = plain && !m.kind ? `${data.items.length} 条，${live.length} 条有动态样片` : `${rows.length} 条，${live.length} 条有动态样片`;
+    body.querySelector(".lk-count").textContent = plain && !m.kind ? `${data.items.length} 条，${live.length} 条有完整样片` : `${rows.length} 条，${live.length} 条有完整样片`;
     const groups = new Map();
     rest.forEach((i) => { const g = hits || m.only ? "" : i.kind === "style" ? i.category : KIND[i.kind]; groups.set(g, [...(groups.get(g) || []), i]); });
-    list.innerHTML = rest.length ? `<p class="lk-list-note">以下还没有动态样片，只有文字资料；可以推荐、借用、生成指令。</p>` + [...groups].map(([g, items]) =>
-      `<div class="lk-group">${g ? `<h2>${esc(g)}</h2>` : ""}<ul>${items.map((i) => `<li><button type="button" data-open="${i.id}"><b>${esc(i.name)}</b><span class="mono">${i.id}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>`).join("")
+    list.innerHTML = rest.length ? `<p class="lk-list-note">${rest.some((i) => data.sketches[i.id]) ? "以下是 4 秒的效果示意，只用来看个大概，不能换文案；同样可以推荐、借用、生成指令。" : "以下只有文字资料；可以推荐、借用、生成指令。"}</p>` + [...groups].map(([g, items]) =>
+      `<div class="lk-group">${g ? `<h2>${esc(g)}</h2>` : ""}<ul${items.some((i) => data.sketches[i.id]) ? ' class="lk-sketches"' : ""}>${items.map((i) => `<li><button type="button" data-open="${i.id}">${data.sketches[i.id] ? `<video muted loop playsinline preload="none" aria-hidden="true" data-poster="${data.sketches[i.id].poster}" data-src="${data.sketches[i.id].loop}"></video>` : ""}<b>${esc(i.name)}</b><span class="mono">${i.id}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>`).join("")
       : rows.length ? "" : `<div class="lk-none"><p>${m.only === "favorites" ? "还没有收藏。打开任意一条，点“收藏”就会出现在这里。" : m.only === "recent" ? "还没有用过。应用到作品后会记在这里。" : "没有符合的条目。"}</p>${m.only ? "" : `<button type="button" class="btn" data-a="reset">清除条件</button>`}</div>`;
+    v.listStop?.();
+    v.listStop = playSeen(list);
+    if (!v.listBound) { v.listBound = true; v.cleanups.push(() => v.listStop?.()); }
   }
   async function lookup() {
     const q = input.value.trim(), n = ++seq;
@@ -174,6 +177,20 @@ function discover(v) {
 }
 const scroller = (el) => { for (let n = el; n; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowY)) return n; return null; };
 
+/** 封面快滚到时才取，画面看得见才播放；离开就停并放掉视频，几百条也不会一起解码。返回停止函数。 */
+function playSeen(host) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, films = [...host.querySelectorAll("video")];
+  const drop = (x) => { x.pause(); if (x.getAttribute("src")) { x.removeAttribute("src"); x.load(); } };
+  const near = new IntersectionObserver((es) => es.forEach(({ target: x, isIntersecting }) => {
+    if (!isIntersecting) drop(x); else if (x.dataset.poster && !x.poster) x.poster = x.dataset.poster;
+  }), { rootMargin: "400px" });
+  const seen = new IntersectionObserver((es) => es.forEach(({ target: x, isIntersecting }) => {
+    if (isIntersecting && !still) { if (!x.getAttribute("src")) x.src = x.dataset.src; x.play().catch(() => {}); } else x.pause();
+  }), { threshold: 0.25 });
+  films.forEach((x) => { near.observe(x); seen.observe(x); });
+  return () => { near.disconnect(); seen.disconnect(); films.forEach(drop); };
+}
+
 function drawWall(wall, items, v) {
   const { samples } = v.data;
   v.wallStop?.();
@@ -185,25 +202,19 @@ function drawWall(wall, items, v) {
       <figcaption><b>${esc(i.name)}</b><span class="mono">${i.id}</span><button type="button" data-cmp="${i.id}" aria-pressed="${on}">${on ? "已加入比较" : "加入比较"}</button><small>${esc(i.line)}</small></figcaption></figure>`;
   };
   wall.innerHTML = (styles.length > 2 ? `<div class="lk-lead">${styles.slice(0, 3).map(tile).join("")}</div><div class="lk-films">${styles.slice(3).map(tile).join("")}</div>` : styles.length ? `<div class="lk-films">${styles.map(tile).join("")}</div>` : "") + (effects.length ? `<h2>单独的动作</h2><div class="lk-moves">${effects.map(tile).join("")}</div>` : "");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // 只播放看得见的，离开画面就停，避免十几段视频一起解码
-  const io = new IntersectionObserver((es) => es.forEach(({ target: x, isIntersecting }) => {
-    if (isIntersecting && !still) { if (!x.src) x.src = x.dataset.src; x.play().catch(() => {}); } else x.pause();
-  }), { threshold: 0.25 });
-  wall.querySelectorAll("video").forEach((x) => io.observe(x));
-  v.wallStop = () => io.disconnect();
+  v.wallStop = playSeen(wall);
   v.cleanups.push(v.wallStop);
 }
 
 function drawFound(host, v) {
   const r = memory.found;
   if (!r) return host.replaceChildren();
-  const films = r.items.map((i) => v.data.samples[i.id]), canCompare = r.items.filter((i) => i.hasSample).map((i) => i.id);
+  const films = r.items.map((i) => v.data.samples[i.id] || v.data.sketches[i.id]), canCompare = r.items.filter((i) => i.hasSample).map((i) => i.id);
   host.innerHTML = `<div class="lk-heard">${(r.heard || []).map((h) => `<span>${esc(h)}</span>`).join("")}${r.excluded ? `<small>按“不要”排除了 ${r.excluded} 种</small>` : ""}</div>
     ${r.message ? `<p class="lk-list-note">${esc(r.message)}</p>` : ""}
     <div class="lk-three">${r.items.map((i, n) => `<article>
       ${films[n]?.loop ? `<button type="button" class="lk-play-area" data-open="${i.id}" aria-label="打开 ${esc(i.name)}"><video muted loop playsinline${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} src="${films[n].loop}" poster="${films[n].poster}"></video></button>` : `<div class="lk-blank"><p>${esc(i.visual)}</p><small>还没有动态样片</small></div>`}
-      <h2><button type="button" data-open="${i.id}">${esc(i.name)}</button> <span class="mono">${i.id}</span></h2>
+      <h2><button type="button" data-open="${i.id}">${esc(i.name)}</button> <span class="mono">${i.id}</span>${!i.hasSample && films[n] ? ` <small class="lk-tag">示意</small>` : ""}</h2>
       <p>${esc(i.why.join("；"))}。</p>
       <dl><dt>不同在</dt><dd>${esc(i.difference)}</dd>${i.conditions.length ? `<dt>前提</dt><dd>${esc(i.conditions.join("；"))}</dd>` : ""}${i.risks.length ? `<dt>要留意</dt><dd>${esc(i.risks.join("；"))}</dd>` : ""}<dt>制作成本</dt><dd>${esc(i.cost)}，${esc(i.costNote)}</dd></dl></article>`).join("")}</div>
     <p class="lk-fine">推荐由本机规则按标签匹配，标签来自 AI 推断，未逐条经人确认。${canCompare.length > 1 ? `<button type="button" class="btn btn-sm" data-a="cmp3" data-ids="${canCompare.join(",")}">用同一段文案比较</button>` : ""}</p>`;
@@ -220,7 +231,7 @@ function testValue(p, t) {
 
 async function detailView(v, id) {
   const { body, data, env, ctx } = v;
-  const d = await looks.get(id), a = d.asset, s = d.sample, spec = a.spec || {};
+  const d = await looks.get(id), a = d.asset, s = d.sample, k = d.sketch, spec = a.spec || {};
   if (!body.isConnected) return;
   const fav = data.user.favorites.includes(id);
   const basis = data.basis[a.provenance?.spec?.basis] || "";
@@ -236,6 +247,8 @@ async function detailView(v, id) {
             ${s.params.some((p) => p.role) ? `<label>测试内容 <select data-test><option value="">样片原文案</option>${data.tests.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>` : ""}
           </div><p class="lk-fine lk-testnote">${esc(s.note)}</p>`
         : d.hasCode ? `<div class="lk-stage lk-code"><div class="lk-blank"><p>这条收录了外部代码</p><small>会在隔离环境里运行：不能联网，也读不到工作台的内容。如果代码卡死，关掉这一页即可。</small><button type="button" class="btn" data-a="run">运行代码</button></div></div>`
+        : k ? `<div class="lk-stage"><video class="lk-sketch" muted loop playsinline controls${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : " autoplay"} aria-label="${esc(a.name)} 效果示意" poster="${k.poster}" src="${k.loop}"></video></div>
+          <p class="lk-fine">效果示意：只用来看个大概，不能换文案，也不代表最终画质。${k.from !== id ? `画面取自配套风格「${esc(data.items.find((x) => x.id === k.from)?.name || k.from)}」。` : ""}${k.simplified ? "这是简化画面，不是真实渲染或实拍。" : ""}</p>`
         : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role)}</p><small>还没有动态样片，这里只展示文字资料</small></div></div>`}
         ${d.bindings.map((b) => `<p class="lk-fine">旧集锦里有一张同类试样「${esc(b.name)}」，关联待你确认。<button type="button" class="lk-link" data-a="plate" data-ref="${esc(b.ref)}">去看</button></p>`).join("")}
       </div>

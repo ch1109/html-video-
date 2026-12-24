@@ -472,6 +472,29 @@ def samples(root: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
+SIMPLIFIED = ("Blender 渲染", "实拍与剪辑", "材质与光学")  # 示意只能用简化画面代替真实渲染或实拍
+
+
+def sketch_index(root: Path) -> dict[str, dict[str, Any]]:
+    """效果示意的清单（由 tools/look_sketch.py 生成）。示意只供看个大概，不算样片。"""
+    d = read_json(base(root) / "sketches" / "index.json", {})
+    return d if isinstance(d, dict) else {}
+
+
+def sketch(root: Path, a: dict[str, Any], index: dict[str, dict] | None = None, sample_index: dict[str, dict] | None = None) -> dict[str, Any] | None:
+    """没有样片时可以先看什么：自己的示意；动效没有单独画的，看配套风格的示意或样片。"""
+    index = sketch_index(root) if index is None else index
+    smp = samples(root) if sample_index is None else sample_index
+    if a["id"] in smp:
+        return None
+    for i in (a["id"], a.get("exampleStyle") if a["kind"] == "effect" else None):
+        if i in index:
+            return {"from": i, "simplified": (baseline(root).get(i) or {}).get("category") in SIMPLIFIED, "loop": f"/files/library/sketches/media/{i}.webm", "poster": f"/files/library/sketches/media/{i}.jpg"}
+        if i in smp:
+            return {"from": i, "loop": f"/files/library/samples/{i}/loop.webm", "poster": f"/files/library/samples/{i}/poster.jpg"}
+    return None
+
+
 def sample_sha(root: Path, sample_id: str) -> str:
     """样片代码摘要（含运行时与依赖的动效模块）；代码变了，旧的验证证据自动失效。"""
     folder = base(root) / "samples"
@@ -496,30 +519,31 @@ def add_evidence(root: Path, aid: str, row: dict[str, Any]) -> None:
         _cache._atomic_write_json(base(root) / "evidence" / f"{aid}.json", [*rows, {**row, "at": now(), "sampleSha": sample_sha(root, aid)}])
 
 
-STATE_NAMES = {"listed": "已收录", "specified": "规格完善", "previewable": "可动态预览", "copyable": "可换文案试演",
+STATE_NAMES = {"listed": "已收录", "specified": "规格完善", "sketched": "有效果示意", "previewable": "可动态预览", "copyable": "可换文案试演",
                "composable": "可组合调用", "agent": "Agent 已验证", "exported": "真实导出已验证"}
 
 
-def states(root: Path, a: dict[str, Any], sample_index: dict[str, dict] | None = None) -> dict[str, bool]:
-    m = (sample_index if sample_index is not None else samples(root)).get(a["id"])
+def states(root: Path, a: dict[str, Any], sample_index: dict[str, dict] | None = None, sketches: dict[str, dict] | None = None) -> dict[str, bool]:
+    smp = sample_index if sample_index is not None else samples(root)
+    m = smp.get(a["id"])
     spec = a.get("spec") or {}
     proof: set[str] = set()
     if rows := evidence(root, a["id"]):
         sha = sample_sha(root, a["id"])
         proof = {r["type"] for r in rows if r.get("sampleSha") == sha}
     full = all(spec.get(k) for k in SPEC_PARTS)
-    return {"listed": True, "specified": full, "previewable": bool(m),
+    return {"listed": True, "specified": full, "sketched": bool(sketch(root, a, sketches, smp)), "previewable": bool(m),
             "copyable": bool(m and any(p.get("type") == "text" for p in m.get("params") or [])),
             "composable": bool(full and (a["kind"] == "style" or (m and m.get("effect")))),
             "agent": "agent" in proof, "exported": "export" in proof}
 
 
 def summary(root: Path) -> dict[str, Any]:
-    index, smp = load_all(root), samples(root)
+    index, smp, sk = load_all(root), samples(root), sketch_index(root)
     count: dict[str, dict[str, int]] = {}
     for a in index.values():
         row = count.setdefault(a["kind"], dict.fromkeys(STATE_NAMES, 0))
-        for k, v in states(root, a, smp).items():
+        for k, v in states(root, a, smp, sk).items():
             row[k] += v
     return {"counts": count, "stateNames": STATE_NAMES, "kinds": KIND_NAMES}
 

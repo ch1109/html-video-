@@ -69,6 +69,12 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk-group li button { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; width: 100%; padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; }
 .lk-group li button:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .lk-group li b { font-weight: 600; }
+.lk-group .lk-sketches { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 12px; }
+.lk-sketches li { border: 0; contain-intrinsic-size: auto 176px; }
+.lk-group .lk-sketches li button { padding: 0; }
+.lk-sketches video { grid-column: 1 / -1; display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 8px; object-fit: cover; background: var(--bg-stage); border-radius: var(--radius-sm); }
+.lk-sketch { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-stage); border-radius: var(--radius-sm); }
+.lk-tag { color: var(--ink-secondary); font-size: 12px; font-weight: 400; }
 .lk-group li small { grid-column: 1 / -1; color: var(--ink-secondary); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lk-none { padding: 40px 0; display: grid; gap: 12px; justify-items: start; color: var(--ink-secondary); }
 
@@ -196,6 +202,7 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
   .lk-moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lk-panes { grid-template-columns: minmax(0, 1fr); --lk-h: 44vh; }
   .lk-group ul { grid-template-columns: minmax(0, 1fr); }
+  .lk-group .lk-sketches { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
   .lk-tray { padding: 10px 16px; }
   .lk-tray-row { flex-wrap: wrap; }
   .lk-dialog { width: 100vw; height: 100dvh; border-radius: 0; }

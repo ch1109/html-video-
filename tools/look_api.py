@@ -39,8 +39,10 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
     rows = rec.search(root, q.get("q", ""), **{k: q.get(k, "") for k in keys}, ids=ids)
     if ids is not None:
         rows.sort(key=lambda r: ids.index(r["id"]))
-    styles = [a for a in lib.load_all(root).values() if a["kind"] == "style"]
-    return {"items": rows, "samples": {i: _wall(root, m) for i, m in lib.samples(root).items()}, "user": user, "summary": lib.summary(root),
+    every, smp_index, sk = lib.load_all(root), lib.samples(root), lib.sketch_index(root)
+    styles = [a for a in every.values() if a["kind"] == "style"]
+    return {"items": rows, "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+            "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "locks": look.LOCKS, "basis": lib.BASIS,
             "tests": tests(root), "bindings": lib.read_json(lib.base(root) / "bindings.json", {}) or {}, "recipes": look.recipes(root), "pending": len([p for p in lib.proposals(root) if p["status"] == "pending"])}
@@ -61,7 +63,7 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     code = a.pop("code", None)
     return {"asset": a, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
-            "sample": _wall(root, m) if m else None, "evidence": lib.evidence(root, aid), "proposals": lib.proposals(root, aid),
+            "sample": _wall(root, m) if m else None, "sketch": lib.sketch(root, a), "evidence": lib.evidence(root, aid), "proposals": lib.proposals(root, aid),
             "related": {"effects": label(a.get("effects") or []), "example": label([a["exampleStyle"]] if a.get("exampleStyle") else []),
                         "usedByStyles": label(back["styles"])[:24], "usedByEffects": label(back["effects"])[:24], "similar": label([x["id"] for x in rec.similar(root, aid)])},
             "bindings": (lib.read_json(lib.base(root) / "bindings.json", {}) or {}).get(aid) or []}

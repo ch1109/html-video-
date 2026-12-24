@@ -268,7 +268,7 @@ def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:
 def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood: str = "", content: str = "", tech: str = "", state: str = "",
            ids: list[str] | None = None) -> list[dict[str, Any]]:
     """编号直达优先，其次名称，再次全文；技术名可反查，动效与风格互查。"""
-    fx, smp = facets(root), lib.samples(root)
+    fx, smp, sk = facets(root), lib.samples(root), lib.sketch_index(root)
     q = q.strip().lower()
     terms = [t for t in re.split(r"[\s,，、]+", q) if t]
     moods = {k for k, ws in MOODS.items() if q and any(w in q for w in ws)}
@@ -283,7 +283,7 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
             continue
         if tech and tech not in (a.get("tech") or []) and a.get("name") != tech:
             continue
-        st = lib.states(root, a, smp)
+        st = lib.states(root, a, smp, sk)
         if state and not st.get(state):
             continue
         score = 0.0
