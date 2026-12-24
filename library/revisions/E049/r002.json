@@ -1,0 +1,250 @@
+{
+  "id": "E049",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "左边物件钉在原地，右边文字滚过中线时它才变一个样，最后一章一起离开",
+      "plain": "文字一段段往上走，左边的东西一直站着。某一段走到正中，左边就换到下一个状态。等最后一段读完，物件和文字才一起往上滚出去。",
+      "pro": "固定元素与章节滚动的联动。以文案中心越过画面中线为换态条件；视频中用时间模拟滚动，每章停留按字数预留。",
+      "principle": "眼睛有个地方能停，长内容就不累。读到哪、变到哪，图和字互相作证。",
+      "traits": {
+        "dir": "up",
+        "space": "flat",
+        "focus": "split",
+        "tone": "light",
+        "tempo": "slow"
+      },
+      "aliases": [
+        "左边不动右边滚",
+        "滚动讲故事",
+        "图片固定文字翻页",
+        "长图文视频",
+        "读到哪变到哪"
+      ],
+      "terms": [
+        {
+          "zh": "钉住",
+          "en": "pinning",
+          "note": "滚动时留在原位"
+        },
+        {
+          "zh": "触发线",
+          "en": "trigger line",
+          "note": "越过它就换状态"
+        },
+        {
+          "zh": "读秒",
+          "en": "reading time",
+          "note": "留给看字的时间"
+        }
+      ],
+      "core": [
+        "物件位置固定",
+        "文字过中线才换态",
+        "每章有足够停留",
+        "末章一起离场"
+      ],
+      "mistakes": [
+        "物件跟着文字漂",
+        "文字刚露头物件就变",
+        "一直匀速滚，没有停顿",
+        "结尾物件突然消失"
+      ],
+      "build": [
+        "左侧固定区占 x 0% 到 45%，右侧文字区从 x 53% 开始",
+        "主物件中心约 (22%, 65%)，宽约 23%，共三个状态",
+        "标题字高约画面 12%，激活位置在 y 49%；未到或已过的章节降低对比",
+        "左侧底色依次 {c:#f0c8a0}、{c:#a8c8b0}、{c:#b8b4e0}；右侧底 {c:#f5f1e9}",
+        "进度条在 x 96%、y 17% 到 83%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.25,
+          "action": "读第一章，物件初始状态"
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "action": "第二章过中线，物件换态",
+          "trigger": "标题中心到达 y 50%"
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "action": "第三章过中线，物件再换"
+        },
+        {
+          "from": 0.75,
+          "to": 0.85,
+          "action": "停住；成片在此之后一起上移离场"
+        },
+        {
+          "from": 0.85,
+          "to": 0.995,
+          "action": "示例退回第一章供循环"
+        }
+      ],
+      "dims": {
+        "layout": "左右约四六分；竖屏改为上图下文",
+        "motion": "文字向上，物件只在原地变化",
+        "camera": "固定",
+        "rhythm": "每章停留 = 字数 × 0.12 秒，最少 1.2 秒；滚动约 0.6 秒",
+        "sound": "旁白逐章，换态一声轻响",
+        "narrative": "一个物件的变化贯穿全部章节"
+      },
+      "fit": {
+        "types": "产品故事、教程、长文章改视频",
+        "stage": "三到五章的主体部分",
+        "seconds": "每章 3 到 6 秒",
+        "assets": "同一物件的几种状态与对应文案"
+      },
+      "unfit": [
+        "每章讲不同物件",
+        "单句短内容"
+      ],
+      "cases": [
+        {
+          "title": "一双鞋走过四季",
+          "scene": "鞋站着不动，泥、雪、花瓣依次落上去",
+          "motion": "最后和“换新底”一起走",
+          "use": "品牌故事"
+        },
+        {
+          "title": "牙齿怎么坏的",
+          "scene": "同一颗牙，三章变三次",
+          "motion": "最后一章补好",
+          "use": "健康科普"
+        },
+        {
+          "title": "一间教室四十年",
+          "scene": "桌椅换样，黑板的位置没变",
+          "motion": "校庆片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "右图左文",
+          "keep": "过线换态",
+          "change": "左右互换",
+          "fit": "阿拉伯语等从右往左的版式"
+        },
+        {
+          "name": "数字固定",
+          "keep": "读到哪变到哪",
+          "change": "物件换成一个大数字",
+          "fit": "年报"
+        },
+        {
+          "name": "镜头微推",
+          "keep": "位置固定",
+          "change": "每章物件放大 3%",
+          "fit": "情绪渐强"
+        }
+      ],
+      "checks": [
+        "物件坐标全程不变",
+        "换态发生在标题过中线时",
+        "每章停留够读完"
+      ],
+      "limits": [
+        "每章文案建议不超过 40 字"
+      ],
+      "free": [
+        "物件变化方式可以是换色、加零件或长大"
+      ],
+      "shows": "示例演示钉住与换态；因为要循环，末章一起离场没有演示",
+      "en": {
+        "name": "Pinned Chapters",
+        "oneLine": "An object stays pinned while text scrolls past, changing state only when each chapter crosses the centre, and leaving with the last one",
+        "plain": "Paragraphs travel upwards while the object at the side stands still. When a chapter reaches the middle, the object changes to its next state. After the final chapter, both scroll away together.",
+        "core": [
+          "Fixed object position",
+          "Change only at the centre line",
+          "Enough reading time per chapter",
+          "Leave together at the end"
+        ],
+        "mistakes": [
+          "Letting the object drift with the text",
+          "Changing as soon as text appears",
+          "Scrolling without pauses",
+          "Making the object vanish at the end"
+        ],
+        "build": [
+          "Pinned area x 0% to 45%, text from x 53%",
+          "Object centred near (22%, 65%), about 23% wide, with three states",
+          "Titles about 12% high, active at y 49%; other chapters are dimmed",
+          "Left grounds {c:#f0c8a0}, {c:#a8c8b0}, {c:#b8b4e0}; right ground {c:#f5f1e9}",
+          "Progress bar at x 96%, y 17% to 83%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.25,
+            "action": "Chapter one, first state"
+          },
+          {
+            "from": 0.25,
+            "to": 0.5,
+            "action": "Chapter two crosses, object changes",
+            "trigger": "title centre reaches y 50%"
+          },
+          {
+            "from": 0.5,
+            "to": 0.75,
+            "action": "Chapter three crosses, object changes again"
+          },
+          {
+            "from": 0.75,
+            "to": 0.85,
+            "action": "Hold; in a finished film both then scroll away"
+          },
+          {
+            "from": 0.85,
+            "to": 0.995,
+            "action": "Demo returns to chapter one"
+          }
+        ],
+        "dims": {
+          "layout": "About 40 to 60 split; stack picture above text in portrait",
+          "motion": "Text moves up, the object changes in place",
+          "rhythm": "Hold for about 0.12 s per Chinese character or 0.3 s per English word, at least 1.2 s"
+        },
+        "variants": [
+          {
+            "name": "Pinned number",
+            "keep": "change at the line",
+            "change": "one large figure updates by chapter",
+            "fit": "annual reports"
+          },
+          {
+            "name": "Gentle push",
+            "keep": "fixed position",
+            "change": "the object grows by 3% per chapter",
+            "fit": "rising emotion"
+          }
+        ],
+        "checks": [
+          "Object coordinates never change",
+          "Changes align with the centre line",
+          "Each chapter can be read"
+        ]
+      }
+    }
+  }
+}

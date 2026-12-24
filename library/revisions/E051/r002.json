@@ -1,0 +1,282 @@
+{
+  "id": "E051",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "先从上往下进来，到底后同一股劲转成横着走，一站一站停下来给人读",
+      "plain": "画面先沿竖线往下滑，快到底时已经开始往右拐。第一站停下，出现短句；再走，再停。字多的那一站停得久，走到最后一站就不动了。",
+      "pro": "轴向转换的镜头路径。纵向收尾与横向起步重叠约四分之一，保持速度不断；站点停留按字数分配，下限 0.7 秒。",
+      "principle": "拐弯没有停顿，观众会觉得一直在同一条路上。字多停久一点，看起来才舒服。",
+      "traits": {
+        "dir": "path",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "先下后横",
+        "时间轴一站一站走",
+        "镜头拐弯",
+        "横向时间线",
+        "逐站停靠"
+      ],
+      "terms": [
+        {
+          "zh": "站点",
+          "en": "station",
+          "note": "停下来看的位置"
+        },
+        {
+          "zh": "重叠",
+          "en": "overlap",
+          "note": "前一段没完后一段已开始"
+        },
+        {
+          "zh": "停留分配",
+          "en": "dwell time",
+          "note": "每站停多久"
+        }
+      ],
+      "core": [
+        "转弯处速度不断",
+        "每站停留按字数分配",
+        "横向轨道一直可见",
+        "最后一站停住"
+      ],
+      "mistakes": [
+        "到底后停死再横走",
+        "每站停得一样久",
+        "走的时候就把字全放出来",
+        "站点间距忽大忽小"
+      ],
+      "build": [
+        "浅灰底 #F3F3F1，近黑线 #151515 粗约画面高 0.6%",
+        "竖线从画面上方下来，接上一条横线；横线在画面中央 y 50%",
+        "每站为一个红色方点 #E4442E，边长约画面高 2.4%，下方短句特粗，字高约 7%",
+        "站点间距约画面宽 62%；停靠时文字左缘约 x 36.5%",
+        "三站文字为“{p:a}”“{p:b}”“{p:c}”"
+      ],
+      "phases": [
+        {
+          "from": 0.03,
+          "to": 0.2,
+          "action": "沿竖线向下进入",
+          "how": "先快后慢"
+        },
+        {
+          "from": 0.157,
+          "to": 0.267,
+          "action": "横向起步，到第一站",
+          "trigger": "竖向还剩约四分之一时"
+        },
+        {
+          "from": 0.267,
+          "to": 0.373,
+          "action": "停第一站，短句露出"
+        },
+        {
+          "from": 0.373,
+          "to": 0.496,
+          "action": "走到第二站",
+          "how": "约 0.86 秒缓入缓出"
+        },
+        {
+          "from": 0.496,
+          "to": 0.664,
+          "action": "停第二站，字多停得更久"
+        },
+        {
+          "from": 0.664,
+          "to": 0.786,
+          "action": "走到第三站"
+        },
+        {
+          "from": 0.786,
+          "to": 1.0,
+          "action": "停住"
+        }
+      ],
+      "dims": {
+        "layout": "站点停在画面中间略偏左，右侧露出一点前路",
+        "type": "短句一到两行，字高不小于画面高 4%",
+        "motion": "竖向减速与横向加速交叠，合成一个圆滑的拐弯",
+        "camera": "内容不动，镜头沿路线走",
+        "rhythm": "移动约 0.8 秒，停留为每字 0.11 到 0.12 秒，最少 0.7 秒",
+        "sound": "走时低低滑动声，停靠一声轻扣"
+      },
+      "fit": {
+        "types": "时间轴、行程、项目回顾",
+        "stage": "有三到六个节点的主体段落",
+        "seconds": "6 到 15 秒",
+        "assets": "每站一句话，可加一张图"
+      },
+      "unfit": [
+        "只有两个节点",
+        "每站内容超过 40 字"
+      ],
+      "cases": [
+        {
+          "title": "一封迟到的信",
+          "scene": "从邮筒口落下，再沿铁路横走三站",
+          "motion": "最后一站是收信人的窗台",
+          "use": "纪录短片"
+        },
+        {
+          "title": "新员工第一周",
+          "scene": "从电梯下来，再沿走廊过五扇门",
+          "motion": "周三停得最久",
+          "use": "企业介绍"
+        },
+        {
+          "title": "河流一生",
+          "scene": "瀑布落下，转成平原上的横流",
+          "motion": "每站一座城",
+          "use": "地理科普"
+        }
+      ],
+      "variants": [
+        {
+          "name": "先横后竖",
+          "keep": "拐弯不断",
+          "change": "沿时间横走，到最后一站往下深入",
+          "fit": "重点讲解"
+        },
+        {
+          "name": "弧形转弯",
+          "keep": "停留按字数",
+          "change": "直角改成大圆弧",
+          "fit": "柔和主题"
+        },
+        {
+          "name": "竖屏版",
+          "keep": "站点停靠",
+          "change": "站点改为上下排列，左右小幅错开",
+          "fit": "竖屏"
+        }
+      ],
+      "checks": [
+        "转弯处没有停顿",
+        "每站能读完",
+        "最后一帧完全静止"
+      ],
+      "limits": [
+        "站点多于六个时先合并"
+      ],
+      "free": [
+        "站点图形和线粗可换"
+      ],
+      "shows": "本动作有单独底版样片，三站文字可替换",
+      "pairs": [
+        {
+          "id": "E049",
+          "why": "停在某一站后用钉住换章细讲",
+          "order": "先走时间轴，再深入一站"
+        }
+      ],
+      "en": {
+        "name": "Down-then-Across",
+        "oneLine": "Enter vertically, let the same momentum turn sideways, then stop at each station long enough to read",
+        "plain": "The view slides down a vertical line and starts turning right before it reaches the bottom. It stops at the first station, a short line appears, then it moves on. Longer text earns a longer stop, and the last station ends the move.",
+        "core": [
+          "No loss of speed in the turn",
+          "Dwell time follows text length",
+          "Track always visible",
+          "Rest at the last station"
+        ],
+        "mistakes": [
+          "Stopping dead before going sideways",
+          "Equal stops for unequal text",
+          "Showing all text while travelling",
+          "Uneven station spacing"
+        ],
+        "build": [
+          "Light grey ground #F3F3F1, near-black line #151515 about 0.6% of height thick",
+          "A vertical line meets a horizontal track at y 50%",
+          "Each station has a red square #E4442E about 2.4% of height and a heavy line of text about 7% high",
+          "Stations about 62% of width apart; text starts near x 36.5% when stopped",
+          "Station text: \"{p:a}\", \"{p:b}\", \"{p:c}\""
+        ],
+        "phases": [
+          {
+            "from": 0.03,
+            "to": 0.2,
+            "action": "Travels down the vertical line",
+            "how": "ease-out"
+          },
+          {
+            "from": 0.157,
+            "to": 0.267,
+            "action": "Turns and reaches station one",
+            "trigger": "about a quarter of the descent remains"
+          },
+          {
+            "from": 0.267,
+            "to": 0.373,
+            "action": "Stop one, text revealed"
+          },
+          {
+            "from": 0.373,
+            "to": 0.496,
+            "action": "Travels to station two",
+            "how": "about 0.86 s ease-in-out"
+          },
+          {
+            "from": 0.496,
+            "to": 0.664,
+            "action": "Stop two, longer for longer text"
+          },
+          {
+            "from": 0.664,
+            "to": 0.786,
+            "action": "Travels to station three"
+          },
+          {
+            "from": 0.786,
+            "to": 1.0,
+            "action": "Rest"
+          }
+        ],
+        "dims": {
+          "layout": "Station sits slightly left of centre with the road ahead visible",
+          "motion": "Vertical slowing overlaps horizontal acceleration",
+          "rhythm": "Move about 0.8 s; stop about 0.12 s per Chinese character or 0.3 s per English word, at least 0.7 s"
+        },
+        "variants": [
+          {
+            "name": "Across then down",
+            "keep": "unbroken turn",
+            "change": "finish by descending into the final station",
+            "fit": "focus on one point"
+          },
+          {
+            "name": "Wide arc",
+            "keep": "text-led stops",
+            "change": "the corner becomes a curve",
+            "fit": "gentle themes"
+          }
+        ],
+        "checks": [
+          "No pause in the turn",
+          "Every stop is readable",
+          "The last frame is still"
+        ]
+      }
+    }
+  }
+}

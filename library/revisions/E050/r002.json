@@ -1,0 +1,219 @@
+{
+  "id": "E050",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "近处走得快，中间慢一半，远处几乎不动，三层一起慢慢停下",
+      "plain": "镜头往旁边移。最前面的窗框很快掠过，街上的人走得慢些，远处楼房只挪一点。快结束时三层同时放慢，没有谁先停。",
+      "pro": "单一进度驱动的多层视差。近、中、远层位移比为 1 比 0.5 比 0.15，共用同一缓动曲线，末段同步归零。",
+      "principle": "坐车看窗外就是这样，近快远慢。三层只要快慢对，平面图也会有前后。",
+      "traits": {
+        "dir": "left",
+        "space": "layered",
+        "focus": "moving",
+        "tone": "mid",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "前景快远景慢",
+        "分层横移",
+        "平面图做出立体感",
+        "视差滚动",
+        "近大远小横着走"
+      ],
+      "terms": [
+        {
+          "zh": "视差",
+          "en": "parallax",
+          "note": "远近不同，移动多少不同"
+        },
+        {
+          "zh": "补边",
+          "en": "overscan",
+          "note": "图边多留一些防止露空"
+        },
+        {
+          "zh": "同步减速",
+          "en": "shared easing",
+          "note": "一起慢下来"
+        }
+      ],
+      "core": [
+        "三层位移比例固定",
+        "由同一个进度控制",
+        "末段一起停",
+        "边缘不露空"
+      ],
+      "mistakes": [
+        "三层各自随便动",
+        "远景比近景快",
+        "停的时候前景还在滑",
+        "移到头露出图片边缘"
+      ],
+      "build": [
+        "远层：天空 {c:#f0b88a} 到 {c:#f7dcc0} 与楼群 {c:#d89a80}，y 22% 到 69%",
+        "中层：地面 {c:#b06a58}、行人与路灯，y 41% 到 91%",
+        "近层：深色窗棂 {c:#3a1c20}，柱宽约画面 5%，顶框与下缘约 y 88%",
+        "近层图宽须比画面多出它的最大位移；示例近层移动约画宽 65%，建议比例 1 比 0.5 比 0.15"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.5,
+          "action": "三层一起横移，两端慢中间快",
+          "how": "同一条缓入缓出曲线"
+        },
+        {
+          "from": 0.5,
+          "to": 1.0,
+          "action": "沿原路返回供循环；成片只用单程，末段同步减速"
+        }
+      ],
+      "dims": {
+        "layout": "近层只占边缘和一两根柱，中层放人物，远层给环境",
+        "color": "近深远浅",
+        "motion": "位移比 1 比 0.5 比 0.15；人物走路是另一层独立动作",
+        "camera": "相当于侧向平移，不加旋转",
+        "rhythm": "单程 2 到 6 秒，最后四分之一开始减速",
+        "sound": "近处物件掠过有一声轻风，远处环境声稳定"
+      },
+      "fit": {
+        "types": "插画动画、故事片头、网页视频",
+        "stage": "交代环境或过渡",
+        "seconds": "3 到 10 秒",
+        "assets": "已分成三层、边缘补足的画面"
+      },
+      "unfit": [
+        "没有分层的单张照片",
+        "需要读很多字的画面"
+      ],
+      "cases": [
+        {
+          "title": "放学路上",
+          "scene": "近处栏杆、中间孩子、远处山",
+          "motion": "停下时孩子刚好到家门",
+          "use": "绘本动画"
+        },
+        {
+          "title": "货架背后",
+          "scene": "近层是模糊的瓶子，中层是挑选的人",
+          "motion": "停在一只拿起瓶子的手",
+          "use": "零售广告"
+        },
+        {
+          "title": "古画里走",
+          "scene": "把山水分三层横移",
+          "motion": "船在中层自己漂",
+          "use": "博物馆"
+        }
+      ],
+      "variants": [
+        {
+          "name": "纵向版",
+          "keep": "比例不变",
+          "change": "往上移，近层树叶、远层云",
+          "fit": "竖屏"
+        },
+        {
+          "name": "前推版",
+          "keep": "同一进度",
+          "change": "三层改为按不同比例放大",
+          "fit": "开场"
+        },
+        {
+          "name": "五层版",
+          "keep": "近快远慢",
+          "change": "比例为 1、0.7、0.45、0.25、0.1",
+          "fit": "精细插画"
+        }
+      ],
+      "checks": [
+        "三层位移比符合设定",
+        "移动到两端都没有露边",
+        "三层同一帧停住"
+      ],
+      "limits": [
+        "近层位移不宜超过画宽三分之二"
+      ],
+      "free": [
+        "近层可以虚化"
+      ],
+      "shows": "完整演示三层横移；示例实际比例约 1.9 比 0.8 比 0.3，与建议值接近但不完全相同",
+      "en": {
+        "name": "Three-layer Parallax",
+        "oneLine": "Near elements travel fast, the middle at half speed and the distance barely at all, then all three slow down together",
+        "plain": "The view moves sideways. A window frame passes quickly, people in the street move less and far buildings shift only slightly. Near the end, every layer slows on the same curve.",
+        "core": [
+          "Fixed ratio between layers",
+          "One shared progress value",
+          "Stop together",
+          "Never expose an edge"
+        ],
+        "mistakes": [
+          "Moving layers independently",
+          "Background faster than foreground",
+          "Foreground sliding after the stop",
+          "Running out of artwork"
+        ],
+        "build": [
+          "Far layer: sky {c:#f0b88a} to {c:#f7dcc0} and buildings {c:#d89a80}, y 22% to 69%",
+          "Middle layer: ground {c:#b06a58}, people and lamps, y 41% to 91%",
+          "Near layer: dark window frame {c:#3a1c20}, posts about 5% wide, lower edge near y 88%",
+          "Near artwork must exceed the frame by its full travel; the demo moves about 65% of width, recommended ratio 1 : 0.5 : 0.15"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.5,
+            "action": "All layers travel, slow at both ends",
+            "how": "one shared ease-in-out"
+          },
+          {
+            "from": 0.5,
+            "to": 1.0,
+            "action": "Returns for the demo loop; use one direction in a finished film"
+          }
+        ],
+        "dims": {
+          "layout": "Keep near objects to edges and a post or two, people in the middle layer",
+          "motion": "Travel ratio 1 : 0.5 : 0.15; walking is separate from the layer move",
+          "rhythm": "2 to 6 s one way, slowing over the last quarter"
+        },
+        "variants": [
+          {
+            "name": "Vertical move",
+            "keep": "same ratio",
+            "change": "leaves near, clouds far",
+            "fit": "portrait"
+          },
+          {
+            "name": "Forward push",
+            "keep": "shared progress",
+            "change": "layers scale by different amounts",
+            "fit": "openings"
+          }
+        ],
+        "checks": [
+          "Ratios match the setting",
+          "No exposed edges at either end",
+          "All layers stop on one frame"
+        ]
+      }
+    }
+  }
+}

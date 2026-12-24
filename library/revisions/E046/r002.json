@@ -1,0 +1,264 @@
+{
+  "id": "E046",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "人物先转头看过去，再抬肩、伸肘、出手指，指尖停在标注旁边",
+      "plain": "角色本来站着不动。头先转向要讲的东西，接着大臂抬起，小臂跟着伸直，手指最后到位。指尖停在图的边上，没有盖住它，重点框这时才亮。",
+      "pro": "分级关节的指示动作。视线先于手臂约 0.4 秒，肩、肘、腕按层级依次启动并带小幅过冲，各关节限制在合理角度内。",
+      "principle": "人习惯顺着别人的眼睛和手指看。先看后指，观众有时间跟上，不会错过重点。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "split",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "角色用手指",
+        "抬手讲解",
+        "手臂指向图片",
+        "先转头再指",
+        "小人指重点"
+      ],
+      "terms": [
+        {
+          "zh": "关节限位",
+          "en": "joint limit",
+          "note": "手肘不能反着弯"
+        },
+        {
+          "zh": "层级",
+          "en": "hierarchy",
+          "note": "大臂带着小臂"
+        },
+        {
+          "zh": "穿插",
+          "en": "interpenetration",
+          "note": "手穿过身体或物件"
+        }
+      ],
+      "core": [
+        "头先动，手臂后动",
+        "肩、肘、手依次到位",
+        "指尖停在目标外侧",
+        "关节角度合理"
+      ],
+      "mistakes": [
+        "手臂整根一起甩出去",
+        "手指压住要看的内容",
+        "肘部反折",
+        "眼睛看别处"
+      ],
+      "build": [
+        "示例人物在左，约 x 19% 到 41%、y 22% 到 99%",
+        "肩、肘、颈各有一个转轴；头直径约画面高 25%",
+        "目标图在右，x 55% 到 88%、y 14% 到 64%；指尖停在其左缘约 (60%, 55%)",
+        "重点框为 2 到 4 像素红线，比目标外扩约 1%",
+        "人物颜色 {c:#e8705a} 与 {c:#f2cba4}，桌面 {c:#d8b890}"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.0875,
+          "action": "静止站姿"
+        },
+        {
+          "from": 0.0875,
+          "to": 0.175,
+          "action": "头和眼转向目标"
+        },
+        {
+          "from": 0.1875,
+          "to": 0.3375,
+          "action": "肩先抬，肘随后伸开，指尖到位",
+          "trigger": "视线已落在目标",
+          "how": "0.6 秒，轻微过冲"
+        },
+        {
+          "from": 0.35,
+          "to": 0.425,
+          "action": "重点框出现",
+          "trigger": "指尖停稳"
+        },
+        {
+          "from": 0.425,
+          "to": 0.8,
+          "action": "停住讲解，手可有极小呼吸"
+        },
+        {
+          "from": 0.8,
+          "to": 0.9375,
+          "action": "按相反次序收回"
+        }
+      ],
+      "dims": {
+        "layout": "人与目标间距刚好一臂，手臂不横过文字",
+        "motion": "大关节带小关节，逐级晚约 0.08 秒",
+        "camera": "固定中景，能同时看见脸、手和目标",
+        "rhythm": "看 0.35 秒，抬手 0.6 秒，停住至少 1.5 秒",
+        "sound": "衣料或纸板轻响一声，重点框轻点一声"
+      },
+      "fit": {
+        "types": "课程、说明动画、儿童节目",
+        "stage": "引入一张图或一个部件",
+        "seconds": "3 到 8 秒",
+        "assets": "分层或已绑定骨骼的角色"
+      },
+      "unfit": [
+        "没有拆分关节的单张人像",
+        "同时要指很多处"
+      ],
+      "cases": [
+        {
+          "title": "地图上的家",
+          "scene": "爷爷的手慢慢指到一条小河边",
+          "motion": "指尖停住时说出村名",
+          "use": "家庭纪录"
+        },
+        {
+          "title": "灭火器怎么用",
+          "scene": "工人先看压力表，再指给你看",
+          "motion": "手收回后示范拔销",
+          "use": "安全培训"
+        },
+        {
+          "title": "天气先生",
+          "scene": "纸板人指着云，云却躲开",
+          "motion": "第二次才指中",
+          "use": "儿童节目"
+        }
+      ],
+      "variants": [
+        {
+          "name": "持物指示",
+          "keep": "先看后指",
+          "change": "手里拿教鞭或笔",
+          "fit": "讲座"
+        },
+        {
+          "name": "双手比大小",
+          "keep": "关节依次到位",
+          "change": "两手张开表示宽度",
+          "fit": "产品尺寸"
+        },
+        {
+          "name": "只用眼神",
+          "keep": "视线引导",
+          "change": "手不动，改用头和眼",
+          "fit": "狭小画面"
+        }
+      ],
+      "checks": [
+        "头比手先动",
+        "指尖没有遮住目标",
+        "关节没有脱开或反折"
+      ],
+      "limits": [
+        "每次只指一处；角色须先分层或绑定"
+      ],
+      "free": [
+        "过冲大小和手型按角色性格调整"
+      ],
+      "shows": "完整演示转头、抬臂、停指与收回；人物和照片为示意",
+      "en": {
+        "name": "Jointed Pointing",
+        "oneLine": "The character looks first, then lifts shoulder, elbow and finger in order, stopping just outside the target",
+        "plain": "The figure stands still. Its head turns towards the picture, the upper arm lifts, the forearm unfolds and the finger arrives last. It rests beside the picture without covering it, and only then does the frame light up.",
+        "core": [
+          "Head moves before the arm",
+          "Shoulder, elbow and hand arrive in order",
+          "Fingertip stops outside the target",
+          "Joint angles stay natural"
+        ],
+        "mistakes": [
+          "Swinging the arm as one stick",
+          "Covering the subject with the hand",
+          "Bending the elbow backwards",
+          "Looking elsewhere"
+        ],
+        "build": [
+          "Figure on the left, x 19% to 41%, y 22% to 99%",
+          "Pivots at shoulder, elbow and neck; head about 25% of height",
+          "Target on the right, x 55% to 88%, y 14% to 64%; fingertip stops near (60%, 55%)",
+          "Red frame 2 to 4 pixels thick, about 1% outside the target",
+          "Figure colours {c:#e8705a} and {c:#f2cba4}, table {c:#d8b890}"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.0875,
+            "action": "Rest pose"
+          },
+          {
+            "from": 0.0875,
+            "to": 0.175,
+            "action": "Head and eyes turn"
+          },
+          {
+            "from": 0.1875,
+            "to": 0.3375,
+            "action": "Shoulder lifts, elbow opens, finger arrives",
+            "trigger": "gaze is on the target",
+            "how": "0.6 s with slight overshoot"
+          },
+          {
+            "from": 0.35,
+            "to": 0.425,
+            "action": "Frame appears",
+            "trigger": "finger stops"
+          },
+          {
+            "from": 0.425,
+            "to": 0.8,
+            "action": "Hold for explanation"
+          },
+          {
+            "from": 0.8,
+            "to": 0.9375,
+            "action": "Returns in reverse order"
+          }
+        ],
+        "dims": {
+          "layout": "Keep figure and target one arm's length apart, away from text",
+          "motion": "Large joints lead small ones by about 0.08 s",
+          "rhythm": "Look 0.35 s, lift 0.6 s, hold at least 1.5 s"
+        },
+        "variants": [
+          {
+            "name": "Holding a pointer",
+            "keep": "look before pointing",
+            "change": "the hand carries a stick or pen",
+            "fit": "lectures"
+          },
+          {
+            "name": "Measuring with two hands",
+            "keep": "joints in order",
+            "change": "both hands open to show width",
+            "fit": "product size"
+          }
+        ],
+        "checks": [
+          "Head leads the arm",
+          "Target is not covered",
+          "Joints stay connected"
+        ]
+      }
+    }
+  }
+}

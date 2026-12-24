@@ -1,0 +1,255 @@
+{
+  "id": "E060",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "高亮停在一行代码上，连线指向画面里被它改变的部分，变完再走下一行",
+      "plain": "左边第一行亮起，右边马上有反应。高亮往下走，每停一行，线就牵到对应的图形，图形变了，高亮才离开。循环时它会跳回上面再来一遍。",
+      "pro": "执行轨迹与输出的同步映射。游标顺序读取执行记录，经由连线激活目标图元；图元变化完成后才推进至下一条记录。",
+      "principle": "代码和结果同时在眼前，因果就不用猜。每次只亮一行，初学者也跟得上。",
+      "traits": {
+        "dir": "path",
+        "space": "flat",
+        "focus": "split",
+        "tone": "mid",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "代码一行行执行",
+        "高亮当前行",
+        "代码对应画面",
+        "程序运行演示",
+        "调试光标"
+      ],
+      "terms": [
+        {
+          "zh": "执行记录",
+          "en": "execution trace",
+          "note": "程序真实走过哪些行"
+        },
+        {
+          "zh": "图元",
+          "en": "graphic element",
+          "note": "画面里的一个图形"
+        },
+        {
+          "zh": "映射",
+          "en": "mapping",
+          "note": "谁对应谁"
+        }
+      ],
+      "core": [
+        "一次只亮一行",
+        "连线指向正确图元",
+        "图元变完游标才走",
+        "顺序来自真实执行或注明示例"
+      ],
+      "mistakes": [
+        "游标走到底，图形才一起出现",
+        "连线指错",
+        "循环没有跳回去",
+        "伪代码写成真代码的样子却不说明"
+      ],
+      "build": [
+        "深底 {c:#161b26}",
+        "左侧代码板 {c:#1f2634}，x 3% 到 53%、y 7% 到 93%；当前行底 {c:#33415c}，左侧橙条宽约 0.5%",
+        "右侧结果板 {c:#f4f1e8}，x 57% 到 97%；图形中心约 (77%, 49%)",
+        "连线 {c:#ffb84a}，从当前行右端弯到目标图元，末端小圆点",
+        "代码字高不小于画面高 4%，最多约七行"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.125,
+          "action": "第一行执行，准备好起始状态"
+        },
+        {
+          "from": 0.125,
+          "to": 0.2,
+          "action": "游标进入循环"
+        },
+        {
+          "from": 0.2,
+          "to": 0.725,
+          "action": "每次循环完成一个图元",
+          "trigger": "上一个图元变化结束",
+          "how": "每轮约 0.35 秒"
+        },
+        {
+          "from": 0.725,
+          "to": 0.9125,
+          "action": "循环结束，执行最后一行，结果完整"
+        },
+        {
+          "from": 0.9125,
+          "to": 0.9875,
+          "action": "停住后清空；示例首尾不相接"
+        }
+      ],
+      "dims": {
+        "layout": "左代码右结果，连线跨过中缝",
+        "type": "等宽字体，注释比代码淡",
+        "color": "橙色只给当前行和连线",
+        "motion": "游标跳行约 0.1 秒，连线随之改道，图元再变化",
+        "camera": "固定；代码长时可让左侧滚动，当前行保持在中间",
+        "rhythm": "第一轮放慢到 1 秒讲清楚，之后加快",
+        "sound": "每行一声轻点，结果出现音更高"
+      },
+      "fit": {
+        "types": "编程课、算法科普、产品技术介绍",
+        "stage": "解释代码做了什么",
+        "seconds": "5 到 15 秒",
+        "assets": "可运行的短代码与执行记录"
+      },
+      "unfit": [
+        "上百行的代码",
+        "结果没有可见形状的程序"
+      ],
+      "cases": [
+        {
+          "title": "为什么少算一个",
+          "scene": "循环停在第五次，第六片花瓣没长",
+          "motion": "高亮回到小于号，改成小于等于",
+          "use": "调试课"
+        },
+        {
+          "title": "红绿灯程序",
+          "scene": "每行对应路口一盏灯",
+          "motion": "等待那行真的停三秒",
+          "use": "创客"
+        },
+        {
+          "title": "冒泡排序",
+          "scene": "游标比较两行，右边两根柱子交换",
+          "motion": "最大的慢慢浮到一端",
+          "use": "算法课"
+        }
+      ],
+      "variants": [
+        {
+          "name": "菜谱执行",
+          "keep": "一次一行",
+          "change": "代码换成菜谱步骤，右边是锅",
+          "fit": "生活类比"
+        },
+        {
+          "name": "双程序对照",
+          "keep": "图元变完再走",
+          "change": "左右两段代码同时跑，看谁先完",
+          "fit": "性能说明"
+        },
+        {
+          "name": "手机竖屏",
+          "keep": "映射清楚",
+          "change": "结果在上代码在下",
+          "fit": "竖屏"
+        }
+      ],
+      "checks": [
+        "高亮行与变化对应",
+        "循环次数正确",
+        "示例或真实已注明"
+      ],
+      "limits": [
+        "正式教学用真实执行记录生成，不手填时间"
+      ],
+      "free": [
+        "连线可以换成同色编号"
+      ],
+      "shows": "完整演示六次循环；画面为伪代码示例，不能直接运行",
+      "en": {
+        "name": "Execution Cursor",
+        "oneLine": "One line of code is highlighted, a connector points to the part it changes, and the cursor moves on only when that change is done",
+        "plain": "The first line lights up and the right side responds. At each line a connector reaches its target, the shape changes and only then does the highlight leave. In a loop it returns to the upper lines and repeats.",
+        "core": [
+          "One active line at a time",
+          "Connector reaches the correct element",
+          "Wait for the change to finish",
+          "Use a real trace or label it as a sample"
+        ],
+        "mistakes": [
+          "Running through all code before showing output",
+          "Pointing at the wrong part",
+          "Never jumping back in a loop",
+          "Passing off pseudocode as runnable code"
+        ],
+        "build": [
+          "Dark ground {c:#161b26}",
+          "Code panel {c:#1f2634}, x 3% to 53%, y 7% to 93%; active row {c:#33415c} with an orange edge about 0.5% wide",
+          "Result panel {c:#f4f1e8}, x 57% to 97%; drawing centred near (77%, 49%)",
+          "Connector {c:#ffb84a} curves from the active row to its target and ends in a dot",
+          "Code at least 4% of height, about seven lines at most"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.125,
+            "action": "First line prepares the state"
+          },
+          {
+            "from": 0.125,
+            "to": 0.2,
+            "action": "Cursor enters the loop"
+          },
+          {
+            "from": 0.2,
+            "to": 0.725,
+            "action": "Each pass completes one element",
+            "trigger": "the previous change has finished",
+            "how": "about 0.35 s per pass"
+          },
+          {
+            "from": 0.725,
+            "to": 0.9125,
+            "action": "Loop ends, last line runs, result complete"
+          },
+          {
+            "from": 0.9125,
+            "to": 0.9875,
+            "action": "Clears after a hold; the demo does not loop seamlessly"
+          }
+        ],
+        "dims": {
+          "layout": "Code left, result right, connector across the gap",
+          "type": "Monospaced; comments dimmer than code",
+          "motion": "Row jump about 0.1 s, connector redirects, then the element changes",
+          "rhythm": "Slow the first pass to 1 s, then speed up"
+        },
+        "variants": [
+          {
+            "name": "Recipe steps",
+            "keep": "one line at a time",
+            "change": "code becomes cooking steps beside a pan",
+            "fit": "everyday analogies"
+          },
+          {
+            "name": "Two programs",
+            "keep": "wait for each change",
+            "change": "two versions run side by side",
+            "fit": "performance lessons"
+          }
+        ],
+        "checks": [
+          "Highlight matches the change",
+          "Loop count is correct",
+          "Sample status is stated"
+        ]
+      }
+    }
+  }
+}

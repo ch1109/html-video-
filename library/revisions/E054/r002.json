@@ -1,0 +1,268 @@
+{
+  "id": "E054",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "读数停在画面中间，刻度从旁边往上滑，到重要的一层就慢下来",
+      "plain": "数字不动，尺子在动，感觉像人在往下沉。普通刻度很快过去，快到红色那一层时放慢，层名露出来。停够了再加速，去下一层。",
+      "pro": "固定准线的反向滚动标尺。深度值按段缓入缓出推进，关键层停读约 1.1 秒并保留 4% 的慢速漂移，避免画面冻结。",
+      "principle": "尺子往上，人就觉得自己往下。慢下来的地方，不用提醒也知道是重点。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "往下潜的刻度",
+        "深度计",
+        "数字不动尺子动",
+        "一层一层往下",
+        "下潜到地底"
+      ],
+      "terms": [
+        {
+          "zh": "准线",
+          "en": "index line",
+          "note": "固定不动的读数位置"
+        },
+        {
+          "zh": "停读",
+          "en": "dwell",
+          "note": "慢下来给人看"
+        },
+        {
+          "zh": "示意刻度",
+          "en": "illustrative scale",
+          "note": "不是真实尺寸"
+        }
+      ],
+      "core": [
+        "读数固定在中央",
+        "刻度反向移动",
+        "关键层减速",
+        "写明示意或真实深度"
+      ],
+      "mistakes": [
+        "数字和刻度一起跑",
+        "每层速度一样",
+        "停读时完全冻住",
+        "把示意深度当真实数据"
+      ],
+      "build": [
+        "浅灰底 #F3F3F1",
+        "竖向刻度在 x 50% 左侧；每 5 个单位一格，间距约画面高 4.2%，长短线分别约画面宽 6.3% 与 3.1%",
+        "关键层在 40、95、160 处，红色 #E4442E 粗短线，向右伸约 3.6%",
+        "中央读数左缘约 x 55%、中心 y 50%，字高约 11%，等宽数字；层名红色，字高约 4.3%",
+        "左下角固定一行“刻度为示意，不是真实深度”，字高约 2.6%"
+      ],
+      "phases": [
+        {
+          "from": 0.045,
+          "to": 0.19,
+          "action": "从 0 下沉到第一层",
+          "how": "0.95 秒缓入缓出"
+        },
+        {
+          "from": 0.19,
+          "to": 0.356,
+          "action": "停读“{p:a}”，极慢漂移"
+        },
+        {
+          "from": 0.356,
+          "to": 0.5,
+          "action": "加速到第二层"
+        },
+        {
+          "from": 0.5,
+          "to": 0.667,
+          "action": "停读“{p:b}”"
+        },
+        {
+          "from": 0.667,
+          "to": 0.81,
+          "action": "加速到第三层"
+        },
+        {
+          "from": 0.81,
+          "to": 0.977,
+          "action": "停读“{p:c}”"
+        }
+      ],
+      "dims": {
+        "layout": "刻度在左、读数在右，视线始终落在中线",
+        "type": "数字用等宽字形，跳动时不左右晃",
+        "motion": "刻度向上，速度先快后慢再快",
+        "camera": "等于镜头垂直下降，画面不转",
+        "rhythm": "每段 0.95 秒，停 1.1 秒；字多时延长",
+        "sound": "下沉时低音变深，到层一声轻响"
+      },
+      "fit": {
+        "types": "科普、成本拆解、内容分层",
+        "stage": "从表面讲到深处",
+        "seconds": "每层约 2 秒，共 5 到 12 秒",
+        "assets": "三到五层名称与数值"
+      },
+      "unfit": [
+        "没有先后深浅的并列内容",
+        "只有一层"
+      ],
+      "cases": [
+        {
+          "title": "冰山下面",
+          "scene": "四十米是抱怨，九十五米是委屈，最底下是想被听见",
+          "motion": "光一层层变暗",
+          "use": "心理短片"
+        },
+        {
+          "title": "地铁站有多深",
+          "scene": "数字为真实米数，经过水管、电缆、站台",
+          "motion": "到站时听见进站声",
+          "use": "城市科普"
+        },
+        {
+          "title": "一口老井",
+          "scene": "每深一段换一个年代",
+          "motion": "到底看见水面映出天空",
+          "use": "纪录片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "上升版",
+          "keep": "读数固定",
+          "change": "刻度向下滑，表示升空",
+          "fit": "航天"
+        },
+        {
+          "name": "横向版",
+          "keep": "关键处减速",
+          "change": "标尺横放，表示时间",
+          "fit": "历史"
+        },
+        {
+          "name": "分流下潜",
+          "keep": "逐层停读",
+          "change": "每层分走一部分，读数变少",
+          "fit": "费用拆解"
+        }
+      ],
+      "checks": [
+        "读数与刻度对准同一位置",
+        "关键层停留够读",
+        "示意或真实已注明"
+      ],
+      "limits": [
+        "不是真实深度时必须在画面上写“示意”"
+      ],
+      "free": [
+        "层数、层名和单位可换"
+      ],
+      "shows": "本动作有单独底版样片，三层名称可替换",
+      "pairs": [
+        {
+          "id": "E021",
+          "why": "到达某层后把金额分流出去",
+          "order": "先下潜，后分流"
+        }
+      ],
+      "en": {
+        "name": "Depth Scale Dive",
+        "oneLine": "The readout stays in the centre while the scale slides up beside it, slowing down at each important level",
+        "plain": "The number does not move; the ruler does, which feels like sinking. Ordinary marks pass quickly. Near a red level the movement slows and its name appears, then the descent speeds up again.",
+        "core": [
+          "Readout fixed at the centre",
+          "Scale moves the opposite way",
+          "Slow at key levels",
+          "State whether depth is real or illustrative"
+        ],
+        "mistakes": [
+          "Moving number and scale together",
+          "Equal speed throughout",
+          "Freezing completely at a level",
+          "Presenting sample depth as fact"
+        ],
+        "build": [
+          "Light grey ground #F3F3F1",
+          "Vertical scale to the left of x 50%; one mark per 5 units, about 4.2% of height apart, long and short marks about 6.3% and 3.1% of width",
+          "Key levels at 40, 95 and 160 with thick red marks #E4442E reaching about 3.6% to the right",
+          "Readout starts near x 55%, centred on y 50%, about 11% high with tabular figures; level name in red, about 4.3%",
+          "Fixed note at lower left, about 2.6% high, saying the scale is illustrative"
+        ],
+        "phases": [
+          {
+            "from": 0.045,
+            "to": 0.19,
+            "action": "Descends from 0 to level one",
+            "how": "0.95 s ease-in-out"
+          },
+          {
+            "from": 0.19,
+            "to": 0.356,
+            "action": "Dwells on \"{p:a}\" with a very slow drift"
+          },
+          {
+            "from": 0.356,
+            "to": 0.5,
+            "action": "Speeds to level two"
+          },
+          {
+            "from": 0.5,
+            "to": 0.667,
+            "action": "Dwells on \"{p:b}\""
+          },
+          {
+            "from": 0.667,
+            "to": 0.81,
+            "action": "Speeds to level three"
+          },
+          {
+            "from": 0.81,
+            "to": 0.977,
+            "action": "Dwells on \"{p:c}\""
+          }
+        ],
+        "dims": {
+          "layout": "Scale left, readout right, eyes on the centre line",
+          "motion": "The scale rises: fast, slow, fast again",
+          "rhythm": "0.95 s between levels, 1.1 s at each"
+        },
+        "variants": [
+          {
+            "name": "Ascent",
+            "keep": "fixed readout",
+            "change": "the scale slides down to suggest climbing",
+            "fit": "space topics"
+          },
+          {
+            "name": "Horizontal scale",
+            "keep": "slow at key points",
+            "change": "the ruler lies flat as time",
+            "fit": "history"
+          }
+        ],
+        "checks": [
+          "Readout aligns with the mark",
+          "Levels can be read",
+          "Illustrative status is visible"
+        ]
+      }
+    }
+  }
+}

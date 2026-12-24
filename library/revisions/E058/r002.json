@@ -1,0 +1,209 @@
+{
+  "id": "E058",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "声音绕成一个圆，低音在里圈，高音在外圈，指针走一圈就是一段时间",
+      "plain": "很多短线从中心往外排成三圈。指针慢慢转，走到哪里，那一刻的声音就亮起来。里面一圈粗而长，是低音；外面细而短，是高音。",
+      "pro": "极坐标频谱时间图。角度映射时间，半径映射频带，线长映射归一化能量并设上限；数据由音频离线分析得到。",
+      "principle": "平常的声波是一条长线，绕成圆就能一眼看完整段。里外分开，低高也不会混在一起。",
+      "traits": {
+        "dir": "orbit",
+        "space": "flat",
+        "focus": "center",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "圆形音频图",
+        "声音绕一圈",
+        "环形频谱",
+        "唱片一样的声波",
+        "音乐圆盘"
+      ],
+      "terms": [
+        {
+          "zh": "极坐标",
+          "en": "polar coordinates",
+          "note": "用角度和半径表示位置"
+        },
+        {
+          "zh": "频带",
+          "en": "band",
+          "note": "一段高低范围的声音"
+        },
+        {
+          "zh": "归一化",
+          "en": "normalise",
+          "note": "换成零到一之间"
+        }
+      ],
+      "core": [
+        "角度代表时间",
+        "低频在内高频在外",
+        "数据预先计算",
+        "峰值有上限"
+      ],
+      "mistakes": [
+        "没有音频就随机画线",
+        "内外频带放反",
+        "某一根突然冲出画面",
+        "指针速度忽快忽慢"
+      ],
+      "build": [
+        "近黑底 {c:#14100e}",
+        "圆盘中心 (50%, 50%)，直径约画面高 96%，中央圆约 28% 留给标题",
+        "三圈颜色 {c:#ff7a3a}、{c:#ffc86a}、{c:#8ad0d8}，由内到外对应低、中、高",
+        "每圈 132 个采样点，线长最多约画面高 9%；指针 {c:#fff4e4} 从中央到外缘"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 1.0,
+          "action": "指针从正上方匀速转满一圈，经过处变亮，随后慢慢变暗",
+          "how": "一圈等于素材长度，示例为 4 秒"
+        }
+      ],
+      "dims": {
+        "layout": "正圆居中，中央放章节号或封面",
+        "color": "每个频带一种颜色，亮度表示时间新旧",
+        "motion": "只有指针匀速转，短线原地亮起",
+        "camera": "固定正视",
+        "rhythm": "一圈 4 到 60 秒，由音频长度决定",
+        "sound": "与原音频逐帧对应，不加其他声音"
+      },
+      "fit": {
+        "types": "播客封面、音乐片头、声音档案",
+        "stage": "开场或纯音频段落",
+        "seconds": "跟随音频",
+        "assets": "最终音频文件"
+      },
+      "unfit": [
+        "需要精确读数的分析",
+        "没有音频的短片"
+      ],
+      "cases": [
+        {
+          "title": "婴儿第一声哭",
+          "scene": "圆盘只有外圈一截特别长",
+          "motion": "中间写出生时间",
+          "use": "家庭纪念"
+        },
+        {
+          "title": "雨林二十四小时",
+          "scene": "一圈等于一天，凌晨鸟声集中",
+          "motion": "指针过正午变安静",
+          "use": "自然档案"
+        },
+        {
+          "title": "老火车站广播",
+          "scene": "内圈是车轮，外圈是汽笛",
+          "motion": "停播那天圆没有闭合",
+          "use": "纪录片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "单圈版",
+          "keep": "角度即时间",
+          "change": "只画总响度",
+          "fit": "小尺寸封面"
+        },
+        {
+          "name": "唱片版",
+          "keep": "内低外高",
+          "change": "整盘转动，指针固定",
+          "fit": "音乐品牌"
+        },
+        {
+          "name": "多圈叠加",
+          "keep": "峰值有上限",
+          "change": "每圈代表一天",
+          "fit": "声音日记"
+        }
+      ],
+      "checks": [
+        "频带位置正确",
+        "指针时间与音频一致",
+        "没有线条超出圆盘"
+      ],
+      "limits": [
+        "必须来自真实音频；示意图要写明“模拟”"
+      ],
+      "free": [
+        "圈数和颜色可换"
+      ],
+      "shows": "示例声音由数学函数模拟，没有真实音频；布局和扫描方式可以照用",
+      "en": {
+        "name": "Radial Spectrum",
+        "oneLine": "Sound is wrapped into a circle with bass inside and treble outside; one turn of the hand covers the whole clip",
+        "plain": "Many short lines form three rings around the centre. A hand turns slowly and the sound at that moment lights up. The inner ring is long and heavy for bass, the outer one fine for treble.",
+        "core": [
+          "Angle means time",
+          "Low inside, high outside",
+          "Data is computed in advance",
+          "Peaks are capped"
+        ],
+        "mistakes": [
+          "Drawing random lines without audio",
+          "Swapping inner and outer bands",
+          "A line shooting off screen",
+          "Uneven hand speed"
+        ],
+        "build": [
+          "Near-black ground {c:#14100e}",
+          "Disc centred at (50%, 50%), about 96% of height, with a 28% centre for the title",
+          "Rings {c:#ff7a3a}, {c:#ffc86a}, {c:#8ad0d8} from inside out for low, middle and high",
+          "132 samples per ring, lines up to about 9% of height; hand {c:#fff4e4} from centre to rim"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "action": "The hand makes one steady turn from the top; lines light up as it passes and fade afterwards",
+            "how": "one turn equals the clip length, 4 s in the demo"
+          }
+        ],
+        "dims": {
+          "layout": "Centred circle with a chapter number or cover in the middle",
+          "motion": "Only the hand travels; lines light up in place",
+          "rhythm": "One turn lasts 4 to 60 s, set by the audio"
+        },
+        "variants": [
+          {
+            "name": "Single ring",
+            "keep": "angle is time",
+            "change": "overall loudness only",
+            "fit": "small covers"
+          },
+          {
+            "name": "Record version",
+            "keep": "low inside, high outside",
+            "change": "the disc turns under a fixed arm",
+            "fit": "music brands"
+          }
+        ],
+        "checks": [
+          "Bands are in the right rings",
+          "Hand time matches the audio",
+          "No line leaves the disc"
+        ]
+      }
+    }
+  }
+}

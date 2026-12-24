@@ -1,0 +1,257 @@
+{
+  "id": "E059",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "每个强拍盖下一个大图形，弱拍补上小图形，最后一拍拉远看见全貌",
+      "plain": "第一下重拍，一片大叶子啪地压在纸上。接着轻拍，旁边补一组小点。图形越来越多，都留在原处。最后一拍画面退远，外圈合上，才发现是一枚完整的章。",
+      "pro": "节拍表驱动的累积式构图。强拍落主形、弱拍落副形，每次以约 0.1 秒由大到小压定；末拍整体缩小约三成并闭合外环。",
+      "principle": "每一拍都有收获，听的人会想等下一个。最后退一步看全，前面零散的都有了位置。",
+      "traits": {
+        "dir": "converge",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "跟着鼓点盖章",
+        "一拍出一个图案",
+        "卡点拼图",
+        "节奏印章",
+        "每拍加一块"
+      ],
+      "terms": [
+        {
+          "zh": "强拍",
+          "en": "downbeat",
+          "note": "一小节里最重的拍"
+        },
+        {
+          "zh": "节拍表",
+          "en": "beat map",
+          "note": "记下每一拍的时间"
+        },
+        {
+          "zh": "累积构图",
+          "en": "additive layout",
+          "note": "一点点加满画面"
+        }
+      ],
+      "core": [
+        "落下时刻对准节拍表",
+        "强拍大弱拍小",
+        "盖上的都留下",
+        "末拍退远看全图"
+      ],
+      "mistakes": [
+        "图形比鼓点晚",
+        "每拍全屏闪白",
+        "盖一个消失一个",
+        "最后图形拼不成整体"
+      ],
+      "build": [
+        "米色纸 {c:#f3ead8}",
+        "主形四枚 {c:#c43a26}，朝上右下左，各约画面高 36%",
+        "副形四组 {c:#24405a}，填在主形之间，各约 28%",
+        "中心 (50%, 50%) 小圆；外环直径约画面高 99%，最后出现",
+        "节拍点在 y 96%，八个"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.4375,
+          "action": "每半秒落一枚，强弱交替",
+          "trigger": "节拍表上的时间点",
+          "how": "约 0.1 秒由 1.3 倍压到原大"
+        },
+        {
+          "from": 0.4375,
+          "to": 0.75,
+          "action": "中心圆补上，八方已满"
+        },
+        {
+          "from": 0.75,
+          "to": 0.825,
+          "action": "外环闭合，整体缩小约三成",
+          "trigger": "末拍"
+        },
+        {
+          "from": 0.825,
+          "to": 0.925,
+          "action": "停住看全图"
+        },
+        {
+          "from": 0.925,
+          "to": 0.9925,
+          "action": "淡去供循环"
+        }
+      ],
+      "dims": {
+        "layout": "以中心对称分八份，每次落在上一枚的对侧或邻侧",
+        "color": "强拍一色，弱拍一色",
+        "material": "油墨有细小缺墨，叠在纸纹上",
+        "motion": "只有压下和收紧，不滑动不旋转",
+        "camera": "前面固定，末拍退远",
+        "rhythm": "每拍一枚；示例每分钟 120 拍",
+        "sound": "使用真实鼓点，落印比拍点最多早 1 帧"
+      },
+      "fit": {
+        "types": "音乐节、体育、节日片头",
+        "stage": "开场或品牌落版",
+        "seconds": "一到两小节，约 4 秒",
+        "assets": "可拆成 6 到 10 块的图案与节拍表"
+      },
+      "unfit": [
+        "没有明显节拍的音乐",
+        "对闪烁敏感的观众内容"
+      ],
+      "cases": [
+        {
+          "title": "醒狮",
+          "scene": "鼓点一下出一只眼，两下出须，最后全脸",
+          "motion": "末拍狮口张开",
+          "use": "节庆片"
+        },
+        {
+          "title": "球队入场",
+          "scene": "每拍落一名球员剪影",
+          "motion": "最后拉远是队徽",
+          "use": "体育"
+        },
+        {
+          "title": "街角早市",
+          "scene": "剁肉、敲锅、吆喝各盖一枚图形",
+          "motion": "合成一张地图",
+          "use": "城市短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "拆章",
+          "keep": "对准节拍",
+          "change": "从完整图案开始，每拍揭走一块",
+          "fit": "片尾"
+        },
+        {
+          "name": "三拍子",
+          "keep": "强弱分明",
+          "change": "一强两弱，图案六等分",
+          "fit": "圆舞曲"
+        },
+        {
+          "name": "观众投票",
+          "keep": "盖上即留下",
+          "change": "每一票落一枚",
+          "fit": "互动"
+        }
+      ],
+      "checks": [
+        "每枚误差不超过 1 帧",
+        "没有全屏闪烁",
+        "最后图形完整"
+      ],
+      "limits": [
+        "须先从最终音乐做出节拍表；每秒不超过三次大面积明暗变化"
+      ],
+      "free": [
+        "图案与拍数可换"
+      ],
+      "shows": "示例没有真实音乐，按固定节拍演示；落印、累积和收束都清楚",
+      "en": {
+        "name": "Beat Stamps",
+        "oneLine": "Strong beats press large shapes, weak beats add small ones, and the last beat pulls back to reveal the whole emblem",
+        "plain": "On the first strong beat a large leaf hits the paper. A lighter beat adds a group of dots. Every mark stays. On the last beat the view pulls back, an outer ring closes and the parts prove to be one emblem.",
+        "core": [
+          "Land on the beat map",
+          "Large on strong, small on weak",
+          "Everything stays",
+          "Pull back on the last beat"
+        ],
+        "mistakes": [
+          "Landing after the drum",
+          "Full-frame white flashes",
+          "Marks that vanish",
+          "Parts that never form a whole"
+        ],
+        "build": [
+          "Cream paper {c:#f3ead8}",
+          "Four main shapes {c:#c43a26}, up, right, down, left, each about 36% of height",
+          "Four small groups {c:#24405a} between them, about 28% each",
+          "Small centre at (50%, 50%); outer ring about 99% of height appears last",
+          "Eight beat dots at y 96%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.4375,
+            "action": "One mark every half second, strong and weak in turn",
+            "trigger": "times in the beat map",
+            "how": "about 0.1 s from 1.3 times down to size"
+          },
+          {
+            "from": 0.4375,
+            "to": 0.75,
+            "action": "Centre added, all eight directions filled"
+          },
+          {
+            "from": 0.75,
+            "to": 0.825,
+            "action": "Ring closes and everything shrinks by about 30%",
+            "trigger": "last beat"
+          },
+          {
+            "from": 0.825,
+            "to": 0.925,
+            "action": "Hold the whole"
+          },
+          {
+            "from": 0.925,
+            "to": 0.9925,
+            "action": "Fades for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Eight-part symmetry around the centre",
+          "material": "Ink with tiny gaps over paper grain",
+          "motion": "Press and tighten only; no sliding or spinning",
+          "rhythm": "One mark per beat; 120 beats per minute in the demo"
+        },
+        "variants": [
+          {
+            "name": "Peel away",
+            "keep": "on the beat",
+            "change": "start whole and remove one part per beat",
+            "fit": "endings"
+          },
+          {
+            "name": "Waltz",
+            "keep": "strong and weak",
+            "change": "one strong and two weak beats fill six parts",
+            "fit": "three-four music"
+          }
+        ],
+        "checks": [
+          "Within 1 frame of each beat",
+          "No full-frame flashing",
+          "The final emblem is complete"
+        ]
+      }
+    }
+  }
+}

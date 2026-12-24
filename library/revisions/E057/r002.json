@@ -1,0 +1,263 @@
+{
+  "id": "E057",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "光标只删掉句子里不满意的几个字，停一下，再打上新的说法",
+      "plain": "句子已经写好。中间几个字先亮起来，光标往左一个个删，后面的字跟着靠过来。空了一拍，新词一个个打进去，后面的字又被推开。",
+      "pro": "局部文本编辑动画。按字素簇切分目标短语，逐个回删并实时重排后续文字；停顿约 0.3 秒后插入新词，其余文字内容不变。",
+      "principle": "只改一处，观众就会比较改前和改后。中间停的那一下，看起来像真的在想。",
+      "traits": {
+        "dir": "left",
+        "space": "flat",
+        "focus": "left",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "删掉几个字重写",
+        "打字修改",
+        "退格再输入",
+        "改一句文案",
+        "光标回删"
+      ],
+      "terms": [
+        {
+          "zh": "字素",
+          "en": "grapheme",
+          "note": "看起来是一个字的最小单位"
+        },
+        {
+          "zh": "回删",
+          "en": "backspace",
+          "note": "从后往前删"
+        },
+        {
+          "zh": "选区",
+          "en": "selection",
+          "note": "被选中的那几个字"
+        }
+      ],
+      "core": [
+        "只改目标短语",
+        "先标出再删除",
+        "删完停一下",
+        "后面的字实时靠拢和让开"
+      ],
+      "mistakes": [
+        "整句删光重打",
+        "删的时候后面的字不动，留个大洞",
+        "表情符号被删成两半",
+        "删和写速度完全一样"
+      ],
+      "build": [
+        "暖白纸 {c:#fbfaf6}",
+        "主句左缘 x 10%、中心 y 49%，字高约画面 11%，深灰特粗",
+        "选区底色 {c:#ffd8cc}，光标 {c:#c8482a}，宽约画面 0.4%，高与字相同",
+        "新词用 {c:#c8482a} 强调，后面的字保持原色"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.2875,
+          "action": "句子打出"
+        },
+        {
+          "from": 0.3,
+          "to": 0.3625,
+          "action": "选区亮起",
+          "purpose": "指出要改哪里"
+        },
+        {
+          "from": 0.3625,
+          "to": 0.4875,
+          "action": "逐字回删",
+          "how": "约每字 0.08 秒"
+        },
+        {
+          "from": 0.4875,
+          "to": 0.5625,
+          "action": "停顿，光标闪"
+        },
+        {
+          "from": 0.5625,
+          "to": 0.7125,
+          "action": "打入新词",
+          "how": "约每字 0.1 秒，略有快慢"
+        },
+        {
+          "from": 0.7125,
+          "to": 0.9125,
+          "action": "停住读新句"
+        }
+      ],
+      "dims": {
+        "layout": "句子留够新词更长时的空间",
+        "type": "中文逐字，英文逐字母，表情作为一个整体",
+        "motion": "光标与删改位置始终贴合，后文随之左右移",
+        "camera": "固定",
+        "rhythm": "删略快、写略慢，中间停 0.3 秒",
+        "sound": "键盘声，退格更低；停顿时安静"
+      },
+      "fit": {
+        "types": "文案、观点、品牌、写作课",
+        "stage": "观点转折或答案修正",
+        "seconds": "3 到 6 秒",
+        "assets": "只差一处的两个句子"
+      },
+      "unfit": [
+        "前后句结构完全不同",
+        "法律文件的正式更正"
+      ],
+      "cases": [
+        {
+          "title": "道歉短信",
+          "scene": "“你怎么不说”删成“我该早点问”",
+          "motion": "停顿时窗外车灯划过",
+          "use": "剧情短片"
+        },
+        {
+          "title": "海报改字",
+          "scene": "“限时抢购”删成“慢慢挑”",
+          "motion": "店员把旧字扫进纸篓",
+          "use": "零售"
+        },
+        {
+          "title": "简历第一行",
+          "scene": "“精通一切”删成“会修自行车”",
+          "motion": "观众笑声后停住",
+          "use": "喜剧"
+        }
+      ],
+      "variants": [
+        {
+          "name": "划线保留",
+          "keep": "只改一处",
+          "change": "不删除，旧词划掉，新词写上方",
+          "fit": "手稿"
+        },
+        {
+          "name": "语音改口",
+          "keep": "停顿",
+          "change": "跟着说话人的口误和改口",
+          "fit": "访谈"
+        },
+        {
+          "name": "多人编辑",
+          "keep": "光标贴合",
+          "change": "两种颜色光标先后改",
+          "fit": "协作软件"
+        }
+      ],
+      "checks": [
+        "除目标短语外文字没变",
+        "删改时后文没有重叠",
+        "表情与组合字没有被拆开"
+      ],
+      "limits": [
+        "新旧短语长度差过大时先检查是否会换行"
+      ],
+      "free": [
+        "新词的强调色可以停留后退回正文色"
+      ],
+      "shows": "完整演示选中、回删、停顿、重写；左上旧稿标签是那个风格的内容",
+      "en": {
+        "name": "Partial Rewrite",
+        "oneLine": "The cursor deletes only the unsatisfying phrase, pauses, then types a better one while the rest of the sentence stays",
+        "plain": "A sentence is complete. A few words light up, the cursor removes them one character at a time and the rest closes in. After a beat, new words are typed and push the remaining text along.",
+        "core": [
+          "Change only the target phrase",
+          "Mark before deleting",
+          "Pause after deletion",
+          "Following text closes and opens in real time"
+        ],
+        "mistakes": [
+          "Deleting the whole sentence",
+          "Leaving a hole while deleting",
+          "Splitting an emoji",
+          "Equal speed for deleting and typing"
+        ],
+        "build": [
+          "Warm white paper {c:#fbfaf6}",
+          "Sentence left x 10%, centre y 49%, about 11% high, heavy dark grey",
+          "Selection {c:#ffd8cc}; cursor {c:#c8482a}, about 0.4% wide and as tall as the text",
+          "New phrase in {c:#c8482a}; remaining words keep their colour"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.2875,
+            "action": "Sentence is typed"
+          },
+          {
+            "from": 0.3,
+            "to": 0.3625,
+            "action": "Phrase is selected"
+          },
+          {
+            "from": 0.3625,
+            "to": 0.4875,
+            "action": "Deleted one by one",
+            "how": "about 0.08 s each"
+          },
+          {
+            "from": 0.4875,
+            "to": 0.5625,
+            "action": "Pause with a blinking cursor"
+          },
+          {
+            "from": 0.5625,
+            "to": 0.7125,
+            "action": "New phrase typed",
+            "how": "about 0.1 s each with small variation"
+          },
+          {
+            "from": 0.7125,
+            "to": 0.9125,
+            "action": "Hold the new sentence"
+          }
+        ],
+        "dims": {
+          "layout": "Leave room for a longer replacement",
+          "type": "Step by character; treat an emoji as one unit",
+          "motion": "Cursor stays attached to the edit; following text shifts with it",
+          "rhythm": "Delete slightly faster than typing, pause 0.3 s"
+        },
+        "variants": [
+          {
+            "name": "Strike-through",
+            "keep": "one change only",
+            "change": "the old word is crossed out and the new one written above",
+            "fit": "manuscripts"
+          },
+          {
+            "name": "Two editors",
+            "keep": "attached cursor",
+            "change": "two coloured cursors take turns",
+            "fit": "collaboration tools"
+          }
+        ],
+        "checks": [
+          "Other words are unchanged",
+          "No overlap during the edit",
+          "Combined characters are intact"
+        ]
+      }
+    }
+  }
+}

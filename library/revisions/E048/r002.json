@@ -1,0 +1,243 @@
+{
+  "id": "E048",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:57:17",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "同一个等待图标，收到成功就闭合画勾，收到异常就抖一下变成重试",
+      "plain": "图标先一直转着等。结果回来后只走其中一条路：好了，圆环合上，勾画出来；没好，圆环左右抖两下，出现感叹号和回转箭头。之后都安静停住。",
+      "pro": "事件触发的状态机动画。待机循环在任意相位都能切入两条过渡之一；成功为闭环描边，异常为衰减位移，末态静止。",
+      "principle": "都从同一个圆开始，用户知道是同一件事的结果。两条路动作不同，不看字也能分清。",
+      "traits": {
+        "dir": "none",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "加载成功或失败",
+        "状态图标变化",
+        "转圈变对勾",
+        "出错抖一下",
+        "结果反馈动画"
+      ],
+      "terms": [
+        {
+          "zh": "状态机",
+          "en": "state machine",
+          "note": "规定每种情况怎么变"
+        },
+        {
+          "zh": "过渡",
+          "en": "transition",
+          "note": "从一种状态走到另一种"
+        },
+        {
+          "zh": "相位",
+          "en": "phase",
+          "note": "循环转到哪里"
+        }
+      ],
+      "core": [
+        "两条路从同一循环出发",
+        "任何时刻切入都不跳",
+        "成功和异常动作不同",
+        "结束后回到静止"
+      ],
+      "mistakes": [
+        "切换时圆环突然跳位",
+        "只靠红绿颜色区分",
+        "结果没回来就先画勾",
+        "异常后一直抖"
+      ],
+      "build": [
+        "浅底 {c:#f4f5f2}，线条 {c:#1f3a34}",
+        "示例三个图标并排在 x 25%、50%、75%，y 44%，直径约画面高 22%，分别为等待、成功、异常",
+        "等待为开口圆环加三点；成功为闭合圆环加对勾；异常为开口圆环、右上箭头和感叹号",
+        "状态文字在 y 71%，字高约 7%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.35,
+          "action": "等待循环",
+          "how": "圆环匀速转"
+        },
+        {
+          "from": 0.35,
+          "to": 0.45,
+          "action": "收到结果，走向成功或异常",
+          "trigger": "真实事件返回",
+          "how": "0.4 秒"
+        },
+        {
+          "from": 0.45,
+          "to": 0.85,
+          "action": "末态静止，文字已更新"
+        },
+        {
+          "from": 0.85,
+          "to": 0.9375,
+          "action": "回到等待，供示例循环"
+        }
+      ],
+      "dims": {
+        "layout": "图标与文字上下排列，切换时位置不动",
+        "color": "单色即可；需要颜色时配合形状和文字",
+        "motion": "等待旋转、成功画线、异常横抖约 3% 图标宽，三次内停",
+        "camera": "固定",
+        "rhythm": "等待时长由系统决定，过渡 0.3 到 0.5 秒",
+        "sound": "成功一声上扬，异常两声短低音，等待无声"
+      },
+      "fit": {
+        "types": "应用界面、支付、设备面板",
+        "stage": "操作之后的反馈",
+        "seconds": "过渡 0.5 秒，末态停 1 秒以上",
+        "assets": "事件时间点与两种结果文案"
+      },
+      "unfit": [
+        "没有失败可能的装饰动画",
+        "需要解释复杂原因的错误页"
+      ],
+      "cases": [
+        {
+          "title": "刷卡进站",
+          "scene": "圆环合上变成闸门打开",
+          "motion": "余额不足时闸门抖一下",
+          "use": "交通产品"
+        },
+        {
+          "title": "给奶奶打视频",
+          "scene": "等待圆环是电话线，接通后变成笑脸",
+          "motion": "没接到就变成“晚点再打”",
+          "use": "公益短片"
+        },
+        {
+          "title": "火箭点火检查",
+          "scene": "一排图标逐个画勾，有一个变成重试",
+          "motion": "倒计时停住",
+          "use": "纪录片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "三种结果",
+          "keep": "同一循环出发",
+          "change": "再加“部分完成”，圆环停在四分之三",
+          "fit": "上传"
+        },
+        {
+          "name": "进度已知",
+          "keep": "切入不跳",
+          "change": "等待圆环按百分比增长",
+          "fit": "下载"
+        },
+        {
+          "name": "实体灯",
+          "keep": "两条路径",
+          "change": "用指示灯和机械开关表现",
+          "fit": "设备短片"
+        }
+      ],
+      "checks": [
+        "任意时刻切入都平顺",
+        "两种结果形状不同",
+        "减少动态时仍能看懂"
+      ],
+      "limits": [
+        "演示视频里须写明事件时间是预先设定的"
+      ],
+      "free": [
+        "图标形状可换，骨架要保持共用"
+      ],
+      "shows": "三种状态同时展示，便于比较；事件时间为示例设定",
+      "en": {
+        "name": "Event Branch",
+        "oneLine": "One waiting loop resolves into a tick on success, or shakes into a retry sign on failure, then rests",
+        "plain": "The icon keeps turning until a result arrives. It then takes one route: the ring closes and a tick draws, or the ring shakes twice and becomes an alert with a retry arrow. Either way it then stays still.",
+        "core": [
+          "Both routes leave the same loop",
+          "Entry is smooth at any moment",
+          "Success and failure move differently",
+          "End at rest"
+        ],
+        "mistakes": [
+          "The ring jumps at the switch",
+          "Relying only on red and green",
+          "Showing a tick before the result",
+          "Shaking forever"
+        ],
+        "build": [
+          "Pale ground {c:#f4f5f2}, strokes {c:#1f3a34}",
+          "Demo icons at x 25%, 50%, 75%, y 44%, about 22% of height: waiting, success, failure",
+          "Waiting: open ring and three dots; success: closed ring and tick; failure: open ring, arrow and exclamation mark",
+          "State text at y 71%, about 7% high"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.35,
+            "action": "Waiting loop",
+            "how": "steady rotation"
+          },
+          {
+            "from": 0.35,
+            "to": 0.45,
+            "action": "Moves to success or failure",
+            "trigger": "the real event returns",
+            "how": "0.4 s"
+          },
+          {
+            "from": 0.45,
+            "to": 0.85,
+            "action": "Final state rests with updated text"
+          },
+          {
+            "from": 0.85,
+            "to": 0.9375,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Icon above text, neither changes position",
+          "motion": "Rotate to wait, draw to succeed, shake by about 3% of icon width to fail",
+          "rhythm": "Waiting time is real; the transition takes 0.3 to 0.5 s"
+        },
+        "variants": [
+          {
+            "name": "Partial result",
+            "keep": "same starting loop",
+            "change": "the ring stops at three quarters",
+            "fit": "uploads"
+          },
+          {
+            "name": "Known progress",
+            "keep": "smooth entry",
+            "change": "the ring grows by percentage",
+            "fit": "downloads"
+          }
+        ],
+        "checks": [
+          "Smooth from any phase",
+          "Shapes differ",
+          "Readable with reduced motion"
+        ]
+      }
+    }
+  }
+}
