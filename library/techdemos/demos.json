@@ -8,28 +8,28 @@
   },
   "T002": {
    "package": "@motion-canvas/core",
-   "version": "",
+   "version": "3.17.2",
    "license": "MIT"
   },
   "T003": {
    "package": "@revideo/core",
-   "version": "",
+   "version": "0.11.0",
    "license": "MIT"
   },
   "T004": {
-   "package": "@ffmpeg/ffmpeg + @ffmpeg/core",
-   "version": "",
+   "package": "@ffmpeg/ffmpeg",
+   "version": "0.13.0",
    "license": "MIT；核心为 GPL-2.0 或更高"
   },
   "T005": {
    "package": "@webav/av-cliper",
-   "version": "",
-   "license": "npm 未写明，使用前核对"
+   "version": "1.2.8",
+   "license": "MIT（以包内 LICENSE 文件为准）"
   },
   "T006": {
    "package": "@diffusionstudio/core",
-   "version": "",
-   "license": "MPL-2.0"
+   "version": "4.0.3",
+   "license": "MPL-2.0；免费使用须保留水印"
   },
   "T007": {
    "package": "浏览器自带",
@@ -43,12 +43,12 @@
   },
   "T009": {
    "package": "motion",
-   "version": "",
+   "version": "15.0.3",
    "license": "MIT"
   },
   "T010": {
    "package": "animejs",
-   "version": "",
+   "version": "4.5.0",
    "license": "MIT"
   },
   "T011": {
@@ -58,17 +58,17 @@
   },
   "T012": {
    "package": "@react-spring/web",
-   "version": "",
+   "version": "10.1.2",
    "license": "MIT"
   },
   "T013": {
    "package": "@formkit/auto-animate",
-   "version": "",
+   "version": "0.11.0",
    "license": "MIT"
   },
   "T014": {
    "package": "@barba/core",
-   "version": "",
+   "version": "2.10.3",
    "license": "MIT"
   },
   "T015": {
@@ -78,7 +78,7 @@
   },
   "T016": {
    "package": "p5",
-   "version": "",
+   "version": "2.4.0",
    "license": "LGPL-2.1"
   },
   "T017": {
@@ -88,37 +88,37 @@
   },
   "T018": {
    "package": "konva",
-   "version": "",
+   "version": "10.14.0",
    "license": "MIT"
   },
   "T019": {
    "package": "fabric",
-   "version": "",
+   "version": "7.4.0",
    "license": "MIT"
   },
   "T020": {
    "package": "paper",
-   "version": "",
+   "version": "0.17.0",
    "license": "MIT"
   },
   "T021": {
    "package": "two.js",
-   "version": "",
+   "version": "0.8.26",
    "license": "MIT"
   },
   "T022": {
    "package": "zdog",
-   "version": "",
+   "version": "1.1.3",
    "license": "MIT"
   },
   "T023": {
    "package": "@svgdotjs/svg.js",
-   "version": "",
+   "version": "3.2.12",
    "license": "MIT"
   },
   "T024": {
    "package": "vivus",
-   "version": "",
+   "version": "0.4.6",
    "license": "MIT"
   },
   "T025": {
@@ -133,42 +133,42 @@
   },
   "T027": {
    "package": "@react-three/drei",
-   "version": "",
+   "version": "10.7.9",
    "license": "MIT"
   },
   "T028": {
    "package": "@react-three/postprocessing",
-   "version": "",
+   "version": "3.2.2",
    "license": "MIT"
   },
   "T029": {
    "package": "@babylonjs/core",
-   "version": "",
+   "version": "9.40.0",
    "license": "Apache-2.0"
   },
   "T030": {
    "package": "@splinetool/runtime",
-   "version": "",
+   "version": "2.0.259",
    "license": "npm 未写明，使用前核对"
   },
   "T031": {
    "package": "playcanvas",
-   "version": "",
+   "version": "2.25.0",
    "license": "MIT"
   },
   "T032": {
    "package": "ogl",
-   "version": "",
+   "version": "1.0.11",
    "license": "Unlicense"
   },
   "T033": {
    "package": "regl",
-   "version": "",
+   "version": "2.1.1",
    "license": "MIT"
   },
   "T034": {
    "package": "curtainsjs",
-   "version": "",
+   "version": "8.1.6",
    "license": "MIT"
   },
   "T035": {
@@ -183,22 +183,22 @@
   },
   "T037": {
    "package": "@dimforge/rapier3d-compat",
-   "version": "",
+   "version": "0.21.0",
    "license": "Apache-2.0"
   },
   "T038": {
    "package": "planck",
-   "version": "",
+   "version": "1.5.1",
    "license": "MIT"
   },
   "T039": {
    "package": "cannon-es",
-   "version": "",
+   "version": "0.20.0",
    "license": "MIT"
   },
   "T040": {
-   "package": "ammo.js",
-   "version": "",
+   "package": "ammojs3",
+   "version": "0.0.11",
    "license": "npm 未写明，使用前核对"
   },
   "T041": {
@@ -208,13 +208,13 @@
   },
   "T042": {
    "package": "@lottiefiles/dotlottie-web",
-   "version": "",
+   "version": "0.85.0",
    "license": "MIT"
   },
   "T043": {
    "package": "@rive-app/canvas",
-   "version": "",
-   "license": "运行时 MIT，素材另计"
+   "version": "2.61.0",
+   "license": "运行时 MIT；示例文件取自 Rive 官方 MIT 仓库"
   },
   "T044": {
    "package": "@esotericsoftware/spine-canvas",
@@ -222,9 +222,9 @@
    "license": "Spine 专有许可"
   },
   "T045": {
-   "package": "dragonbones.js",
-   "version": "",
-   "license": "运行时 MIT，素材另计"
+   "package": "pixi-dragonbones-runtime",
+   "version": "8.0.3",
+   "license": "MIT"
   },
   "T046": {
    "package": "pixi-live2d-display",
@@ -233,7 +233,7 @@
   },
   "T047": {
    "package": "lenis",
-   "version": "",
+   "version": "1.3.32",
    "license": "MIT"
   },
   "T048": {
@@ -243,7 +243,7 @@
   },
   "T049": {
    "package": "locomotive-scroll",
-   "version": "",
+   "version": "5.1.2",
    "license": "MIT"
   },
   "T050": {
@@ -253,17 +253,17 @@
   },
   "T051": {
    "package": "split-type",
-   "version": "",
+   "version": "0.3.4",
    "license": "ISC"
   },
   "T052": {
    "package": "number-flow",
-   "version": "",
+   "version": "0.6.2",
    "license": "MIT"
   },
   "T053": {
    "package": "typed.js",
-   "version": "",
+   "version": "3.0.0",
    "license": "GPL-3.0"
   },
   "T054": {
@@ -273,12 +273,12 @@
   },
   "T055": {
    "package": "echarts",
-   "version": "",
+   "version": "6.1.0",
    "license": "Apache-2.0"
   },
   "T056": {
    "package": "chart.js",
-   "version": "",
+   "version": "4.6.3",
    "license": "MIT"
   },
   "T057": {
@@ -308,7 +308,7 @@
   },
   "T062": {
    "package": "maplibre-gl",
-   "version": "",
+   "version": "6.23.1",
    "license": "BSD-3-Clause"
   },
   "T063": {
@@ -484,7 +484,7 @@
    "id": "T004-4",
    "tech": "T004",
    "name": "声波转视频",
-   "prompt": "把音频直接滤成滚动波形和彩色频谱两条画面。",
+   "prompt": "把音频直接滤成跳动的波形和滚动的彩色频谱两条画面。",
    "basis": "real"
   },
   {
@@ -497,7 +497,7 @@
   {
    "id": "T005-1",
    "tech": "T005",
-   "name": "浏览器切三刀",
+   "name": "浏览器切三段",
    "prompt": "一条长素材在时间线上切成三段，删掉中段后两端自动接上，画面立即更新。",
    "basis": "real"
   },
@@ -534,35 +534,40 @@
    "tech": "T006",
    "name": "图层时间线",
    "prompt": "视频、标题、形状三层在时间线上错开入场，画面与图层条同步。",
-   "basis": "real"
+   "basis": "real",
+   "note": "左上角水印是免费使用条件，去掉须另购许可。"
   },
   {
    "id": "T006-2",
    "tech": "T006",
    "name": "蒙版窗口",
    "prompt": "圆形蒙版在视频层上移动并扩大，最后露出全画面。",
-   "basis": "real"
+   "basis": "real",
+   "note": "左上角水印是免费使用条件，去掉须另购许可。"
   },
   {
    "id": "T006-3",
    "tech": "T006",
    "name": "字幕预设轨",
-   "prompt": "转写文字生成字幕片段，逐句切换三种样式，时间位置不变。",
-   "basis": "real"
+   "prompt": "转写文字生成字幕片段，逐句换用经典、逐词累加、聚光三种预设样式，时间位置不变。",
+   "basis": "real",
+   "note": "左上角水印是免费使用条件，去掉须另购许可。"
   },
   {
    "id": "T006-4",
    "tech": "T006",
    "name": "关键帧面板",
    "prompt": "给图片层的位置、缩放、透明度各打两个关键帧，画面沿设定变化。",
-   "basis": "real"
+   "basis": "real",
+   "note": "左上角水印是免费使用条件，去掉须另购许可。"
   },
   {
    "id": "T006-5",
    "tech": "T006",
    "name": "自动排剪辑",
    "prompt": "五段素材按顺序贴合成片，长段自动裁短，总时长恰好五秒。",
-   "basis": "real"
+   "basis": "real",
+   "note": "左上角水印是免费使用条件，去掉须另购许可。"
   },
   {
    "id": "T007-1",
@@ -1367,42 +1372,48 @@
    "tech": "T029",
    "name": "检视器调参",
    "prompt": "场景旁打开属性面板，改粗糙度和灯光强度，汽车外观立即变化。",
-   "basis": "real"
+   "basis": "real",
+   "note": "属性面板为自制界面，参数实时写入材质与灯光。"
   },
   {
    "id": "T030-1",
    "tech": "T030",
    "name": "软胶按钮",
    "prompt": "预制的三维软胶按钮被按下、压扁、回弹，颜色同步改变。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有找到写明可再分发的 Spline 场景，用 Three.js 模仿，不是 Spline 的输出。"
   },
   {
    "id": "T030-2",
    "tech": "T030",
    "name": "目光跟随角色",
    "prompt": "立体小角色的头和眼睛跟着指针左右看。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有找到写明可再分发的 Spline 场景，用 Three.js 模仿，不是 Spline 的输出。"
   },
   {
    "id": "T030-3",
    "tech": "T030",
    "name": "悬浮图标组",
    "prompt": "玻璃与软胶图标漂浮，指针靠近的一个转向镜头。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有找到写明可再分发的 Spline 场景，用 Three.js 模仿，不是 Spline 的输出。"
   },
   {
    "id": "T030-4",
    "tech": "T030",
    "name": "状态切换产品",
    "prompt": "耳机从合拢状态切到展开状态，机位和材质按预设过渡。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有找到写明可再分发的 Spline 场景，用 Three.js 模仿，不是 Spline 的输出。"
   },
   {
    "id": "T030-5",
    "tech": "T030",
    "name": "立体键盘",
    "prompt": "按键逐个下陷并亮起，屏幕上同步出现输入字母。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有找到写明可再分发的 Spline 场景，用 Three.js 模仿，不是 Spline 的输出。"
   },
   {
    "id": "T031-1",
@@ -1430,7 +1441,8 @@
    "tech": "T031",
    "name": "高斯点云漫游",
    "prompt": "真实空间的点云场景中，镜头缓慢绕行，近景逐渐清晰。",
-   "basis": "real"
+   "basis": "real",
+   "note": "点云由程序生成，不是实拍扫描。"
   },
   {
    "id": "T031-5",
@@ -1719,7 +1731,8 @@
    "tech": "T039",
    "name": "复合陀螺",
    "prompt": "由多个形状组成的陀螺旋转、进动，减速后倒下。",
-   "basis": "real"
+   "basis": "real",
+   "note": "陀螺力矩由脚本补上，库本身不计算。"
   },
   {
    "id": "T040-1",
@@ -1732,8 +1745,9 @@
    "id": "T040-2",
    "tech": "T040",
    "name": "旗布撕裂",
-   "prompt": "固定两角的旗布被铁球撞击，布面拉伸并裂开。",
-   "basis": "real"
+   "prompt": "固定两侧的旗布被铁球撞击，布面拉伸后沿锯齿裂成两半。",
+   "basis": "real",
+   "note": "库本身没有布料撕裂：两片布预先缝合，受撞击后由脚本逐点松开。"
   },
   {
    "id": "T040-3",
@@ -1830,141 +1844,161 @@
    "id": "T043-1",
    "tech": "T043",
    "name": "表情随输入",
-   "prompt": "角色看着密码框，输入时捂眼，点显示后露出一只眼。",
-   "basis": "asset"
+   "prompt": "三个卡通头像同时响应“开心、难过”两个输入，表情平滑切换，随时可以改口。",
+   "basis": "asset",
+   "note": "素材取自 Rive 官方示例仓库（MIT）。"
   },
   {
    "id": "T043-2",
    "tech": "T043",
-   "name": "评分脸",
-   "prompt": "滑杆从 1 到 5，脸部从难过连续混合到开心。",
-   "basis": "asset"
+   "name": "评分星星",
+   "prompt": "分数从 0 逐级加到 5，星星依次弹亮，满分时迸出光圈，再退回 2 分。",
+   "basis": "asset",
+   "note": "素材取自 Rive 官方示例仓库（MIT）。"
   },
   {
    "id": "T043-3",
    "tech": "T043",
-   "name": "可打断奔跑",
-   "prompt": "角色跑步中收到跳跃输入，空中再收到落地输入，状态自然接续。",
-   "basis": "asset"
+   "name": "边走边射",
+   "prompt": "半人马角色由站立转为行走，行走中途收到射箭输入，腿部动作不中断。",
+   "basis": "asset",
+   "note": "素材取自 Rive 官方示例仓库（MIT）。"
   },
   {
    "id": "T043-4",
    "tech": "T043",
-   "name": "液位仪表",
-   "prompt": "数值输入控制瓶中液面高度，波动和颜色随区间变化。",
-   "basis": "asset"
+   "name": "小鸟接舞",
+   "prompt": "圆滚滚的小鸟由待机转为抬头，再接上慢舞，状态之间自然混合。",
+   "basis": "asset",
+   "note": "素材取自 Rive 官方示例仓库（MIT）。"
   },
   {
    "id": "T043-5",
    "tech": "T043",
    "name": "开关小剧场",
-   "prompt": "拨动开关，太阳变月亮，房屋灯亮，再拨回原状。",
-   "basis": "asset"
+   "prompt": "拨动开关，白天变成黑夜，灯塔亮起光束，再拨回原状。",
+   "basis": "asset",
+   "note": "素材取自 Rive 官方示例仓库（MIT）。"
   },
   {
    "id": "T044-1",
    "tech": "T044",
    "name": "骨骼走跑过渡",
    "prompt": "骨骼角色由走到跑平滑过渡，脚步不断开。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有 Spine 授权，用 Canvas 示意动作，不是 Spine 的输出。"
   },
   {
    "id": "T044-2",
    "tech": "T044",
    "name": "上下身分轨",
    "prompt": "下半身持续奔跑，上半身同时开火，两条动作轨互不打断。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有 Spine 授权，用 Canvas 示意动作，不是 Spine 的输出。"
   },
   {
    "id": "T044-3",
    "tech": "T044",
    "name": "换皮肤",
    "prompt": "同一骨架连续换上三套服装，动作节奏保持一致。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有 Spine 授权，用 Canvas 示意动作，不是 Spine 的输出。"
   },
   {
    "id": "T044-4",
    "tech": "T044",
    "name": "网格披风",
    "prompt": "披风网格随转身弯曲，尾端延后摆动。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有 Spine 授权，用 Canvas 示意动作，不是 Spine 的输出。"
   },
   {
    "id": "T044-5",
    "tech": "T044",
    "name": "目标点瞄准",
    "prompt": "手臂通过反向运动跟随移动靶心，身体仍保持待机。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "没有 Spine 授权，用 Canvas 示意动作，不是 Spine 的输出。"
   },
   {
    "id": "T045-1",
    "tech": "T045",
    "name": "纸片龙行走",
    "prompt": "分件的小龙身体、腿、尾巴由骨骼带动走路。",
-   "basis": "asset"
+   "basis": "real",
+   "note": "骨架与部件为自制，没有使用官方素材。"
   },
   {
    "id": "T045-2",
    "tech": "T045",
    "name": "骨架显隐",
    "prompt": "角色挥手时叠加骨骼线，再隐去骨架看最终画面。",
-   "basis": "asset"
+   "basis": "real",
+   "note": "骨架与部件为自制，没有使用官方素材。"
   },
   {
    "id": "T045-3",
    "tech": "T045",
    "name": "换武器插槽",
    "prompt": "角色动作不中断，手中道具从剑换成锤再换成弓。",
-   "basis": "asset"
+   "basis": "real",
+   "note": "骨架与部件为自制，没有使用官方素材。"
   },
   {
    "id": "T045-4",
    "tech": "T045",
    "name": "嵌套骨架",
    "prompt": "角色骑着机器前进，机器和角色各播自己的动作。",
-   "basis": "asset"
+   "basis": "real",
+   "note": "骨架与部件为自制，没有使用官方素材。"
   },
   {
    "id": "T045-5",
    "tech": "T045",
    "name": "动作事件点",
    "prompt": "角色跺脚触地那帧触发尘土，时间轴同步亮起事件标记。",
-   "basis": "asset"
+   "basis": "real",
+   "note": "骨架与部件为自制，没有使用官方素材。"
   },
   {
    "id": "T046-1",
    "tech": "T046",
    "name": "呼吸与眨眼",
    "prompt": "立绘保持原画风格，胸口轻微起伏，自然眨眼，发梢缓动。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "Live2D 的核心库与官方模型要先接受协议，用分层立绘示意，不是 Live2D 的输出。"
   },
   {
    "id": "T046-2",
    "tech": "T046",
    "name": "头部微转",
    "prompt": "平面立绘向左右小角度转头，五官和前后发层产生立体错位。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "Live2D 的核心库与官方模型要先接受协议，用分层立绘示意，不是 Live2D 的输出。"
   },
   {
    "id": "T046-3",
    "tech": "T046",
    "name": "口型同步",
    "prompt": "嘴部开合跟随声波强弱，停顿时闭合。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "Live2D 的核心库与官方模型要先接受协议，用分层立绘示意，不是 Live2D 的输出。"
   },
   {
    "id": "T046-4",
    "tech": "T046",
    "name": "表情交接",
    "prompt": "从平静到惊讶再到微笑，眉、眼、嘴分别变化。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "Live2D 的核心库与官方模型要先接受协议，用分层立绘示意，不是 Live2D 的输出。"
   },
   {
    "id": "T046-5",
    "tech": "T046",
    "name": "视线跟随",
    "prompt": "眼睛先看向移动的光点，头和身体稍后跟上。",
-   "basis": "asset"
+   "basis": "simulated",
+   "note": "Live2D 的核心库与官方模型要先接受协议，用分层立绘示意，不是 Live2D 的输出。"
   },
   {
    "id": "T047-1",
@@ -2251,70 +2285,80 @@
    "tech": "T055",
    "name": "柱变饼",
    "prompt": "同一组数据从柱状图连续变成饼图，每根柱成为对应扇区。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T055-2",
    "tech": "T055",
    "name": "桑基能流",
    "prompt": "能源从左侧来源流向右侧用途，线宽代表数量，流向依次高亮。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T055-3",
    "tech": "T055",
    "name": "联动仪表板",
    "prompt": "选中一个月份，折线、饼图和提示框同时切到该月数据。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T055-4",
    "tech": "T055",
    "name": "日历热力图",
    "prompt": "一年日期格按天填色，最忙的一周用标注框突出。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T055-5",
    "tech": "T055",
    "name": "数据缩放",
    "prompt": "长期折线先看全貌，下方选区收窄，上图放大到异常峰值。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T056-1",
    "tech": "T056",
    "name": "柱状图入场",
    "prompt": "六根柱子按月份错峰升起，坐标和图例保持标准清爽。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T056-2",
    "tech": "T056",
    "name": "折线加点",
    "prompt": "实时折线不断加入右侧新点，旧点从左侧移出。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T056-3",
    "tech": "T056",
    "name": "环形图开关",
    "prompt": "点击图例关闭一项，环形各段平滑重分配比例。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T056-4",
    "tech": "T056",
    "name": "雷达对比",
    "prompt": "两名选手的五项能力形成两块半透明多边形，依次展开。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T056-5",
    "tech": "T056",
    "name": "混合双轴",
    "prompt": "销量柱子与转化率折线共用月份，左右坐标分别更新。",
-   "basis": "real"
+   "basis": "real",
+   "note": "示例数据。"
   },
   {
    "id": "T057-1",
@@ -2496,35 +2540,40 @@
    "tech": "T062",
    "name": "路线生长",
    "prompt": "地图从起点跟随路线前进，街道名称保持清楚，里程同步增加。",
-   "basis": "real"
+   "basis": "real",
+   "note": "虚构城市与示例数据，不含真实地图。"
   },
   {
    "id": "T062-2",
    "tech": "T062",
    "name": "建筑拔起",
    "prompt": "平面街区倾斜后，建筑按高度数据依次升起。",
-   "basis": "real"
+   "basis": "real",
+   "note": "虚构城市与示例数据，不含真实地图。"
   },
   {
    "id": "T062-3",
    "tech": "T062",
    "name": "日夜地图样式",
    "prompt": "同一城市从浅色街道图平滑切成夜间样式，位置不变。",
-   "basis": "real"
+   "basis": "real",
+   "note": "虚构城市与示例数据，不含真实地图。"
   },
   {
    "id": "T062-4",
    "tech": "T062",
    "name": "分级着色",
    "prompt": "各行政区按人口数值依次填色，图例和最高区域同步标出。",
-   "basis": "real"
+   "basis": "real",
+   "note": "虚构城市与示例数据，不含真实地图。"
   },
   {
    "id": "T062-5",
    "tech": "T062",
    "name": "聚合点展开",
    "prompt": "地图放大时，一个大聚合点逐级拆成多个具体地点。",
-   "basis": "real"
+   "basis": "real",
+   "note": "虚构城市与示例数据，不含真实地图。"
   },
   {
    "id": "T063-1",

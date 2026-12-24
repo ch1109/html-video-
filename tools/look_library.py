@@ -512,7 +512,8 @@ def tech_demos(root: Path, a: dict[str, Any]) -> list[dict[str, Any]]:
     t = (d.get("techs") or {}).get(a["id"]) or {}
     media = "/files/library/techdemos/media/"
     return [{"id": x["id"], "name": x["name"], "prompt": f"用 {a['name']} 做一段 5 秒动画：{x['prompt']}", "text": x["prompt"], "basis": x["basis"], "note": x.get("note", ""),
-             "package": " ".join(filter(None, (t.get("package"), t.get("version")))), "license": t.get("license", ""),
+             **({"package": "", "license": ""} if x["basis"] == "simulated" else  # 模拟画面没有用到这个库
+                {"package": " ".join(filter(None, (t.get("package"), t.get("version")))), "license": t.get("license", "")}),
              "loop": f"{media}{x['id']}.webm" if x["id"] in done else "", "poster": f"{media}{x['id']}.jpg" if x["id"] in done else ""}
             for x in d.get("demos") or [] if x["tech"] == a["id"]]
 
