@@ -127,7 +127,7 @@ def normalize(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
 # ---------------------------------------------------------------- 解析
 
 def _rule(a: dict[str, Any], dim: str) -> tuple[str, str]:
-    """返回（规则, 依据）。没有拆过维度的资产只能给出原库的一句话，并如实标注。"""
+    """返回（规则, 依据）。没有拆过的维度明说没有，不拿整句描述顶替。"""
     text = ((a.get("spec") or {}).get("dims") or {}).get(dim)
     if text:
         return text, lib.BASIS.get(((a.get("provenance") or {}).get("spec") or {}).get("basis", "source"), "原库")
@@ -135,7 +135,7 @@ def _rule(a: dict[str, Any], dim: str) -> tuple[str, str]:
     spec = a.get("spec") or {}
     if spec.get("dims"):
         return f"「{a['name']}」没有这一项的专门做法，保持作品现有的{lib.DIMS[dim]}", "它的规格里没有这一项"
-    return f"还没拆解。只按「{lib.DIMS[dim]}」理解「{a.get('visual') or a.get('action') or a['name']}」，其他特征不要带入", "只有原库一句话描述，这个维度还没拆出来"
+    return f"「{a['name']}」的{lib.DIMS[dim]}还没拆解，不要自行猜测；保持作品现有做法，或先在详情页补上这一项", "这个维度还没拆解"
 
 
 def filled(root: Path, a: dict[str, Any], params: dict[str, Any] | None = None) -> dict[str, Any]:
