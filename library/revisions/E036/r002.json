@@ -1,0 +1,253 @@
+{
+  "id": "E036",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一圈清楚的圆跟着主角走，其他地方都是雾，最后圆放大到整张画面",
+      "plain": "街景隔着一层雾，只有骑车人周围的圆圈里是清楚的。圆跟着人来回走。等故事需要看环境时，圆突然往外长，一直大过四个角，雾就没了。",
+      "pro": "双层素材的圆形遮罩揭示。清晰层与模糊层逐点对齐，孔径中心跟随主体，最终半径在 0.8 秒内增长到画面对角线的一半以上。",
+      "principle": "清楚的地方就是该看的地方。圆变大的一刻，观众从“看谁”换成“看在哪”。",
+      "traits": {
+        "dir": "out",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "圆圈里才清楚",
+        "雾散开",
+        "跟着人的放大圈",
+        "模糊变清楚",
+        "聚光圈放大"
+      ],
+      "terms": [
+        {
+          "zh": "孔径",
+          "en": "aperture",
+          "note": "能看清的那个洞"
+        },
+        {
+          "zh": "双层对齐",
+          "en": "aligned layers",
+          "note": "两张图每一点都重合"
+        },
+        {
+          "zh": "对角线",
+          "en": "frame diagonal",
+          "note": "画面最远的两个角的距离"
+        }
+      ],
+      "core": [
+        "清楚与模糊两层完全对齐",
+        "圆始终套住主体",
+        "最后半径盖过四角",
+        "圆边干净"
+      ],
+      "mistakes": [
+        "圆里是另一个机位的画面",
+        "圆跟不上人",
+        "放大后四角还剩雾",
+        "模糊层颜色和清晰层不一样"
+      ],
+      "build": [
+        "雾层在街景上盖 {c:#fff6ee}，约三成泛白",
+        "清晰街景：天空 {c:#f7c890} 到 {c:#e88a6a}，地面 {c:#8a4a4a}",
+        "主圆直径约画面高 37%，中心 y 75%，x 在 25% 到 75% 之间跟随骑车人，白细边",
+        "示例另有两个小圆：约 (34%, 52%) 与 (75%, 26%)，直径 22% 与 26%，用来预告环境"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.125,
+          "action": "只看主圆里的主体"
+        },
+        {
+          "from": 0.125,
+          "to": 0.6,
+          "action": "主圆跟随，小圆先后打开又合上"
+        },
+        {
+          "from": 0.575,
+          "to": 0.775,
+          "action": "主圆扩大到全景",
+          "trigger": "需要交代环境",
+          "how": "0.8 秒由慢到快"
+        },
+        {
+          "from": 0.775,
+          "to": 0.8875,
+          "action": "全景清楚，停住"
+        },
+        {
+          "from": 0.8875,
+          "to": 0.995,
+          "action": "收回主圆供循环"
+        }
+      ],
+      "dims": {
+        "layout": "圆比主体大约两成，前进方向多留一点",
+        "material": "雾层保留大色块，让人猜得到环境",
+        "motion": "圆心平滑跟随，不逐帧抖动",
+        "camera": "机位固定或两层一起动",
+        "transition": "圆放大本身就是从近看到全景的切换",
+        "rhythm": "跟随 2 秒以上，再用 0.8 秒放大",
+        "sound": "圆内声音清楚，放大时环境声一起涌入"
+      },
+      "fit": {
+        "types": "人物短片、旅行、寻物解谜",
+        "stage": "从一个人转到所在环境",
+        "seconds": "3 到 7 秒",
+        "assets": "一段清晰画面，模糊层由它生成"
+      },
+      "unfit": [
+        "主体快速出画",
+        "本来就要同时看全部内容"
+      ],
+      "cases": [
+        {
+          "title": "走失的狗",
+          "scene": "圆跟着项圈走，放大后发现它就在自家门口",
+          "motion": "叫声先听见",
+          "use": "公益短片"
+        },
+        {
+          "title": "新工位第一天",
+          "scene": "只看清桌上的名牌，放大后是全组人在笑",
+          "motion": "圆边化掉",
+          "use": "企业文化"
+        },
+        {
+          "title": "低视力的世界",
+          "scene": "圆很小，跟着手指读字",
+          "motion": "最后不放大，让人体会",
+          "use": "科普"
+        }
+      ],
+      "variants": [
+        {
+          "name": "两圆相遇",
+          "keep": "双层对齐",
+          "change": "两个人各带一个圆，碰到时合成全景",
+          "fit": "爱情片"
+        },
+        {
+          "name": "方形取景",
+          "keep": "跟随主体",
+          "change": "圆换成相机取景框",
+          "fit": "摄影"
+        },
+        {
+          "name": "反向收拢",
+          "keep": "清楚处即重点",
+          "change": "全景收成小圆结尾",
+          "fit": "片尾"
+        }
+      ],
+      "checks": [
+        "两层逐点对齐",
+        "主体没有离开圆",
+        "放大后四角无残雾"
+      ],
+      "limits": [
+        "清晰层与雾层必须来自同一画面"
+      ],
+      "free": [
+        "圆边可以清楚，也可以带一点羽化"
+      ],
+      "shows": "完整演示跟随、放大与收回；街景是示意内容",
+      "en": {
+        "name": "Clear Aperture",
+        "oneLine": "A clear circle follows the subject through a blurred scene, then expands past the corners to reveal everything",
+        "plain": "The street is hidden by haze except inside a circle around a cyclist. The circle follows. When the place matters, it grows until all four corners are clear.",
+        "core": [
+          "Align the sharp and blurred layers exactly",
+          "Keep the subject inside",
+          "End beyond the corners",
+          "Keep the rim clean"
+        ],
+        "mistakes": [
+          "Showing a different camera angle in the circle",
+          "Lagging behind the subject",
+          "Haze left in the corners",
+          "Mismatched colours between layers"
+        ],
+        "build": [
+          "Haze layer adds {c:#fff6ee} over the street, about 30% white",
+          "Sharp scene: sky {c:#f7c890} to {c:#e88a6a}, ground {c:#8a4a4a}",
+          "Main circle about 37% of height, centre y 75%, x following between 25% and 75%, thin white rim",
+          "Two small preview circles near (34%, 52%) and (75%, 26%), 22% and 26% of height"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.125,
+            "action": "Only the subject is clear"
+          },
+          {
+            "from": 0.125,
+            "to": 0.6,
+            "action": "Circle follows; previews open and close"
+          },
+          {
+            "from": 0.575,
+            "to": 0.775,
+            "action": "Main circle expands",
+            "trigger": "the setting matters",
+            "how": "0.8 s ease-in"
+          },
+          {
+            "from": 0.775,
+            "to": 0.8875,
+            "action": "Full clear view holds"
+          },
+          {
+            "from": 0.8875,
+            "to": 0.995,
+            "action": "Closes again for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Circle about 20% larger than the subject, with extra space ahead",
+          "motion": "Smooth tracking without frame jitter",
+          "transition": "The expansion is the change from detail to wide view",
+          "rhythm": "Follow for at least 2 s, then expand in 0.8 s"
+        },
+        "variants": [
+          {
+            "name": "Two circles meet",
+            "keep": "aligned layers",
+            "change": "two people's circles merge into the full view",
+            "fit": "romance"
+          },
+          {
+            "name": "Closing circle",
+            "keep": "clarity marks focus",
+            "change": "the wide view shrinks to one person",
+            "fit": "endings"
+          }
+        ],
+        "checks": [
+          "Layers align",
+          "The subject stays inside",
+          "No haze remains in the corners"
+        ]
+      }
+    }
+  }
+}

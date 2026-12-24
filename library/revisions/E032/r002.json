@@ -1,0 +1,254 @@
+{
+  "id": "E032",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一道不规则的水膜推过画面，膜里弯曲变形，膜后已经换成另一张图",
+      "plain": "第一张图停着。水边一样的前沿从左进来，底下的东西被推歪拉长，带一点亮边。水膜尾巴慢慢变薄，露出的已是第二张图，最后平平整整。",
+      "pro": "噪声前沿驱动的双图折射转场。取样偏移来自膜厚坡度，两图在前沿之后约 3% 到 9% 画宽内交接，膜外区域保持零偏移。",
+      "principle": "变形的地方正好是换图的地方，眼睛接受“被水冲走”这个说法。两头都清楚，才知道换了什么。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "mid",
+        "tempo": "slow"
+      },
+      "aliases": [
+        "水流过换照片",
+        "液体转场",
+        "水波推过去",
+        "画面像泡在水里换掉",
+        "流动换片"
+      ],
+      "terms": [
+        {
+          "zh": "前沿",
+          "en": "leading edge",
+          "note": "水膜最前面的边"
+        },
+        {
+          "zh": "折射",
+          "en": "refraction",
+          "note": "透过水看东西会歪"
+        },
+        {
+          "zh": "置换",
+          "en": "displacement",
+          "note": "按厚薄移动像素"
+        }
+      ],
+      "core": [
+        "边界不规则但连续",
+        "只有膜内变形",
+        "换图藏在变形最强处附近",
+        "开头结尾完全清楚"
+      ],
+      "mistakes": [
+        "整张图一起抖",
+        "用普通叠化再盖一层波纹",
+        "前沿是一条直线",
+        "结束后还留着变形"
+      ],
+      "build": [
+        "示例为两张构图相同的湖景，铺满 100% 画面",
+        "水膜贯穿上下，核心宽约画面宽 12%，后面再接约 24% 的渐薄尾部",
+        "前沿最前与最后相差约 17% 画宽，由两三层大小起伏叠成",
+        "最大偏移约画面高 5.5%；红色少偏 6%，蓝色多偏 6%；高光为断续亮斑",
+        "文字在右下，离右边约 5%、离底边约 7%，不参与变形"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1625,
+          "action": "图一静止"
+        },
+        {
+          "from": 0.1625,
+          "to": 0.4625,
+          "action": "水膜从左走到右，图一换成图二",
+          "how": "2.4 秒正弦缓入缓出"
+        },
+        {
+          "from": 0.4625,
+          "to": 0.6625,
+          "action": "图二静止，文字已更新"
+        },
+        {
+          "from": 0.6625,
+          "to": 0.9625,
+          "action": "第二道水膜换回图一",
+          "purpose": "示例循环用"
+        },
+        {
+          "from": 0.9625,
+          "to": 1.0,
+          "action": "回到开头"
+        }
+      ],
+      "dims": {
+        "layout": "两张图主体位置接近，换片时更像同一处变了天色",
+        "material": "透明薄膜，坡陡处略暗，亮斑断断续续",
+        "motion": "只向一个方向推进，前沿局部有快有慢",
+        "camera": "固定，不要再推拉",
+        "transition": "换图发生在膜内，膜外不叠化",
+        "rhythm": "推进约 2.4 秒，两端各停一秒以上",
+        "sound": "低低的水推过声，离开画面时变薄"
+      },
+      "fit": {
+        "types": "风景、护肤、饮品、摄影集",
+        "stage": "同一地点的两种状态之间",
+        "seconds": "2.5 到 5 秒",
+        "assets": "两张同尺寸图片，最好构图一致"
+      },
+      "unfit": [
+        "图中有大段文字",
+        "快节奏卡点"
+      ],
+      "cases": [
+        {
+          "title": "清晨到傍晚",
+          "scene": "同一片湖被水推成晚霞",
+          "motion": "山的位置一点没变",
+          "use": "旅行片"
+        },
+        {
+          "title": "干皮肤到湿润",
+          "scene": "面膜敷上时水膜从额头滑到下巴",
+          "motion": "只表现滋润感受，不当功效证明",
+          "use": "护肤广告"
+        },
+        {
+          "title": "退潮后的村子",
+          "scene": "现在的滩涂被推成三十年前的照片",
+          "motion": "渔船在同一处",
+          "use": "纪录片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "从下往上",
+          "keep": "膜内换图",
+          "change": "像涨水一样漫过画面",
+          "fit": "竖屏"
+        },
+        {
+          "name": "只扭不换",
+          "keep": "前沿不规则",
+          "change": "两边是同一张图，用来提示有事发生",
+          "fit": "悬念"
+        },
+        {
+          "name": "油膜",
+          "keep": "两端清楚",
+          "change": "高光带一点彩虹色",
+          "fit": "美妆"
+        }
+      ],
+      "checks": [
+        "首尾两图无变形",
+        "前沿连续没有断口",
+        "图片等比铺满没有拉伸"
+      ],
+      "limits": [
+        "两张图分辨率要够；需要 WebGL 或同等逐像素处理"
+      ],
+      "free": [
+        "前沿起伏大小和推进方向可调"
+      ],
+      "shows": "借用液态印相的完整样片，水膜推进和换图都看得清；湖景与文字是那个风格的内容",
+      "en": {
+        "name": "Water-film Change",
+        "oneLine": "An irregular film of water pushes across the frame, bending the image inside it and leaving a different picture behind",
+        "plain": "The first picture is still. A watery edge enters from the left, pushing and stretching what lies beneath. As its tail thins out, the second picture is already there, flat and clear.",
+        "core": [
+          "Uneven but unbroken edge",
+          "Distort only inside the film",
+          "Hide the change near the strongest bend",
+          "Both ends are perfectly clear"
+        ],
+        "mistakes": [
+          "Wobbling the whole picture",
+          "Cross-fading under a ripple overlay",
+          "A straight leading edge",
+          "Distortion left at the end"
+        ],
+        "build": [
+          "Demo uses two lake scenes with matching composition at 100% of the frame",
+          "Film spans top to bottom; core about 12% wide, thinning tail about 24%",
+          "Leading edge varies by about 17% of width, built from two or three scales of waves",
+          "Maximum offset about 5.5% of height; red 6% less, blue 6% more; highlights are broken patches",
+          "Caption about 5% from the right and 7% from the bottom, never distorted"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1625,
+            "action": "Picture one holds"
+          },
+          {
+            "from": 0.1625,
+            "to": 0.4625,
+            "action": "Film crosses and changes the picture",
+            "how": "2.4 s sine ease-in-out"
+          },
+          {
+            "from": 0.4625,
+            "to": 0.6625,
+            "action": "Picture two holds"
+          },
+          {
+            "from": 0.6625,
+            "to": 0.9625,
+            "action": "A second film returns to picture one for the demo loop"
+          },
+          {
+            "from": 0.9625,
+            "to": 1.0,
+            "action": "Joins the start"
+          }
+        ],
+        "dims": {
+          "layout": "Match subject positions so the place seems to change state",
+          "motion": "One direction, with local variation along the edge",
+          "transition": "Swap inside the film, never by dissolving outside it",
+          "rhythm": "About 2.4 s to cross and at least 1 s still on each side"
+        },
+        "variants": [
+          {
+            "name": "Rising water",
+            "keep": "swap within the film",
+            "change": "the film climbs from the bottom",
+            "fit": "portrait"
+          },
+          {
+            "name": "Bend only",
+            "keep": "irregular edge",
+            "change": "the same image on both sides as a hint of trouble",
+            "fit": "suspense"
+          }
+        ],
+        "checks": [
+          "Both end pictures are undistorted",
+          "The edge is continuous",
+          "Images are never stretched"
+        ]
+      }
+    }
+  }
+}

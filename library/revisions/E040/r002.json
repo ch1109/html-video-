@@ -1,0 +1,251 @@
+{
+  "id": "E040",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "圆牌绕着自己的轴翻过去，正面图案藏起，背面换成另一种图形",
+      "plain": "几块圆牌挂在横杆上。第一块开始转，越来越窄，只剩一条边，再宽回来时已是另一个图案。后面几块隔一会儿跟上，像在轮流换脸。",
+      "pro": "绕偏置轴的双面翻转。每次半圈约 0.7 秒，牌面过 90 度时切换正反面内容，按深度更新遮挡顺序，多枚错开 0.3 秒。",
+      "principle": "最窄的一瞬间什么都看不见，正好换图。人知道牌子有两面，所以会等背面。",
+      "traits": {
+        "dir": "orbit",
+        "space": "axon",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "牌子翻面",
+        "硬币翻转",
+        "正反两面图案",
+        "转过去换图标",
+        "翻牌动画"
+      ],
+      "terms": [
+        {
+          "zh": "偏置轴",
+          "en": "offset axis",
+          "note": "不在正中间的转轴"
+        },
+        {
+          "zh": "背面剔除",
+          "en": "backface hiding",
+          "note": "背对镜头时不画"
+        },
+        {
+          "zh": "遮挡顺序",
+          "en": "occlusion order",
+          "note": "谁挡住谁"
+        }
+      ],
+      "core": [
+        "转到最窄时才换内容",
+        "转轴位置固定",
+        "近的部件挡住远的",
+        "背面图案方向正确"
+      ],
+      "mistakes": [
+        "图案在正对镜头时突然变",
+        "背面字是反的",
+        "转轴漂移",
+        "牌子穿过支架"
+      ],
+      "build": [
+        "奶黄底 {c:#ffe9c8}，桃色地面 {c:#ffdcbc}",
+        "蓝支架 {c:#2f9ae0} 在 x 33% 与 67%，y 53% 到 79%，顶上红横杆 {c:#ff5f52}",
+        "三枚圆牌中心 x 约 38%、51%、59%，y 65%，直径约画面高 18%，黄 {c:#ffc12f}、绿 {c:#3fbf85}、红",
+        "正面为白色圆环，背面为白叉或白方块，图案约占牌面 50%"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "action": "三牌正面朝前"
+        },
+        {
+          "from": 0.1,
+          "to": 0.425,
+          "action": "从左到右依次翻到背面",
+          "how": "每次 0.7 秒缓入缓出，间隔 0.3 秒"
+        },
+        {
+          "from": 0.425,
+          "to": 0.575,
+          "action": "背面停住"
+        },
+        {
+          "from": 0.575,
+          "to": 0.9,
+          "action": "依次翻回正面"
+        },
+        {
+          "from": 0.9,
+          "to": 1.0,
+          "action": "接回开头"
+        }
+      ],
+      "dims": {
+        "layout": "几枚牌同一高度，间距大于半个牌宽",
+        "color": "牌面底色正反一致，只换图形",
+        "material": "有厚度的圆角塑料，侧边略深",
+        "motion": "绕固定轴转半圈，快慢平滑",
+        "camera": "固定，略高于物件，能看见厚度",
+        "rhythm": "翻转 0.7 秒，停留至少 0.6 秒",
+        "sound": "翻过时一声轻塑料响，每枚音高略不同"
+      },
+      "fit": {
+        "types": "答案揭晓、状态切换、玩具广告",
+        "stage": "从一种状态换到相反状态",
+        "seconds": "2 到 5 秒",
+        "assets": "每枚牌的正反两面图形"
+      },
+      "unfit": [
+        "背面需要放长文字",
+        "两面内容没有关系"
+      ],
+      "cases": [
+        {
+          "title": "今天谁值日",
+          "scene": "正面是笑脸，背面是名字",
+          "motion": "最后一块翻得特别慢",
+          "use": "校园短片"
+        },
+        {
+          "title": "食材过敏提示",
+          "scene": "每种食材翻过来是对勾或叉",
+          "motion": "有叉的停在正中",
+          "use": "餐饮说明"
+        },
+        {
+          "title": "会议状态牌",
+          "scene": "“空闲”翻成“使用中”",
+          "motion": "门锁声对准最窄处",
+          "use": "办公产品"
+        }
+      ],
+      "variants": [
+        {
+          "name": "横轴翻",
+          "keep": "最窄处换图",
+          "change": "像翻页钟，上半片落下来",
+          "fit": "倒计时"
+        },
+        {
+          "name": "整排同翻",
+          "keep": "固定转轴",
+          "change": "所有牌同时翻出一幅大图",
+          "fit": "舞台装置"
+        },
+        {
+          "name": "慢速两圈",
+          "keep": "双面内容",
+          "change": "多转一圈再停，增加悬念",
+          "fit": "抽奖"
+        }
+      ],
+      "checks": [
+        "换面发生在 90 度附近",
+        "背面图案不镜像",
+        "牌子没有穿过支架"
+      ],
+      "limits": [
+        "每枚只放一个图形或一到两个字"
+      ],
+      "free": [
+        "厚度、错开时间和转动方向可调"
+      ],
+      "shows": "完整演示三牌翻面与翻回；下方转轮是陪衬机构",
+      "en": {
+        "name": "Axis Flip",
+        "oneLine": "A disc turns on its own axis until edge-on, then opens again with a different shape on its back",
+        "plain": "Several discs hang from a bar. The first turns narrower until only its edge is visible, and widens again with another symbol. The others follow after a short delay, like taking turns changing faces.",
+        "core": [
+          "Change content only when edge-on",
+          "Fix the axis",
+          "Near parts cover far parts",
+          "Back artwork faces the right way"
+        ],
+        "mistakes": [
+          "Changing the symbol while it faces the camera",
+          "Mirrored text on the back",
+          "A drifting axis",
+          "Discs passing through the stand"
+        ],
+        "build": [
+          "Cream ground {c:#ffe9c8}, peach floor {c:#ffdcbc}",
+          "Blue stand {c:#2f9ae0} at x 33% and 67%, y 53% to 79%, red bar {c:#ff5f52} on top",
+          "Three discs near x 38%, 51%, 59%, y 65%, about 18% of height, in {c:#ffc12f}, {c:#3fbf85} and red",
+          "White ring on the front, cross or square on the back, about 50% of the disc"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.1,
+            "action": "Fronts visible"
+          },
+          {
+            "from": 0.1,
+            "to": 0.425,
+            "action": "Discs flip left to right",
+            "how": "0.7 s ease-in-out each, 0.3 s apart"
+          },
+          {
+            "from": 0.425,
+            "to": 0.575,
+            "action": "Backs hold"
+          },
+          {
+            "from": 0.575,
+            "to": 0.9,
+            "action": "Discs flip back"
+          },
+          {
+            "from": 0.9,
+            "to": 1.0,
+            "action": "Joins the start"
+          }
+        ],
+        "dims": {
+          "layout": "Same height, spacing greater than half a disc",
+          "material": "Rounded plastic with visible thickness",
+          "motion": "Half turn on a fixed axis with smooth speed",
+          "rhythm": "Flip in 0.7 s and hold for at least 0.6 s"
+        },
+        "variants": [
+          {
+            "name": "Horizontal axis",
+            "keep": "change when edge-on",
+            "change": "a split-flap card drops",
+            "fit": "countdowns"
+          },
+          {
+            "name": "Whole wall",
+            "keep": "fixed axes",
+            "change": "every tile flips to form one picture",
+            "fit": "stage sets"
+          }
+        ],
+        "checks": [
+          "Content changes near 90 degrees",
+          "Back is not mirrored",
+          "No collision with the stand"
+        ]
+      }
+    }
+  }
+}

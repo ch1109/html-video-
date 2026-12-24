@@ -1,0 +1,238 @@
+{
+  "id": "E035",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "把连续十几帧各取一条窄边拼在一起，移动的东西就拖成一条时间的影子",
+      "plain": "光点在画面里绕圈。它刚走过的位置没有马上消失，而是一段段留下，越旧越暗越细。于是一眼就能看见它从哪里来、转弯时慢了多少。",
+      "pro": "时间窗采样。保留最近约 12 帧的窄列或位置切片，按帧龄衰减亮度与宽度；主体另存清晰层，叠在切片之上。",
+      "principle": "平时只能看到现在，这里把刚才也留在画面上。快的地方拉得稀，慢的地方堆得密。",
+      "traits": {
+        "dir": "path",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "动作拖出残影",
+        "时间切片",
+        "光轨尾巴",
+        "慢快门效果",
+        "把几帧拼在一起"
+      ],
+      "terms": [
+        {
+          "zh": "时间窗",
+          "en": "time window",
+          "note": "同时保留的一小段时间"
+        },
+        {
+          "zh": "切片",
+          "en": "slice",
+          "note": "每帧里取出的窄条"
+        },
+        {
+          "zh": "帧龄",
+          "en": "frame age",
+          "note": "这一帧过去了多久"
+        }
+      ],
+      "core": [
+        "切片来自真实的连续帧",
+        "越旧越淡",
+        "窗口长度固定",
+        "主体当前位置最清楚"
+      ],
+      "mistakes": [
+        "用模糊代替切片",
+        "残影全都一样亮",
+        "主体也糊掉",
+        "窗口忽长忽短"
+      ],
+      "build": [
+        "近黑底 {c:#050506}",
+        "主体为光点 {c:#ffd9a0}，直径约画面高 19%，沿交叉闭合路线走，x 18% 到 82%、y 20% 到 80%",
+        "最近的切片宽约 5% 到 14% 画高，中段 {c:#c83a2a}，末段 {c:#3a1a5a}",
+        "示例保留约全路径 62% 的长度；用在实拍时改为最近 12 帧，每帧取约画宽 2% 的窄列"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.25,
+          "action": "主体穿过画面，切片跟在后面"
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "action": "转弯变慢，切片变密变亮"
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "action": "走到另一侧，尾部换方向"
+        },
+        {
+          "from": 0.75,
+          "to": 1.0,
+          "action": "回到起点，时间窗首尾相接"
+        }
+      ],
+      "dims": {
+        "layout": "主体前方留空，后方留给切片",
+        "color": "由亮到暗走一条色阶，越旧越冷",
+        "motion": "主体正常走，切片只记录，不自己移动",
+        "camera": "固定机位，镜头动了切片就会乱",
+        "rhythm": "窗口约 12 帧，动作越快窗口越短",
+        "sound": "可用同样长度的回声尾巴对应"
+      },
+      "fit": {
+        "types": "舞蹈、体育、音乐视频",
+        "stage": "动作最有特点的几秒",
+        "seconds": "3 到 8 秒",
+        "assets": "固定机位拍摄的连续动作，最好 50 帧以上"
+      },
+      "unfit": [
+        "手持晃动素材",
+        "画面里同时有很多人在动"
+      ],
+      "cases": [
+        {
+          "title": "太极一式",
+          "scene": "手掌走过的弧留在空中",
+          "motion": "收势时影子一层层归位",
+          "use": "传统文化"
+        },
+        {
+          "title": "乒乓球落点",
+          "scene": "球的切片显示旋转前后速度",
+          "motion": "回放时停在最密处",
+          "use": "体育分析"
+        },
+        {
+          "title": "夜市锅火",
+          "scene": "颠勺时火光拉成一条带",
+          "motion": "人脸始终清楚",
+          "use": "美食纪录"
+        }
+      ],
+      "variants": [
+        {
+          "name": "横向滚动",
+          "keep": "固定窗口",
+          "change": "每帧取一列从右往左排，像终点摄影",
+          "fit": "赛跑"
+        },
+        {
+          "name": "逐格剪影",
+          "keep": "越旧越淡",
+          "change": "每四帧留一个完整人形",
+          "fit": "动作教学"
+        },
+        {
+          "name": "声音切片",
+          "keep": "时间留在画面",
+          "change": "把声波列按时间排成长卷",
+          "fit": "播客"
+        }
+      ],
+      "checks": [
+        "切片次序正确",
+        "主体边缘清楚",
+        "窗口长度一致"
+      ],
+      "limits": [
+        "需要缓存连续帧；跳到任意时间时要能重新算出同样的切片"
+      ],
+      "free": [
+        "窗口可在 8 到 24 帧间调整"
+      ],
+      "shows": "示例用连续光迹说明时间衰减，没有直接演示实拍窄列拼接",
+      "en": {
+        "name": "Time Slices",
+        "oneLine": "Narrow pieces from the last dozen frames stay on screen together, so a moving subject trails its own recent past",
+        "plain": "A light travels around a closed path. Where it has just been does not vanish at once but remains in pieces, older ones darker and thinner. Fast parts look sparse; slow turns look dense.",
+        "core": [
+          "Use genuine consecutive frames",
+          "Fade with age",
+          "Keep the window length constant",
+          "Keep the current subject sharpest"
+        ],
+        "mistakes": [
+          "Replacing slices with blur",
+          "Equal brightness for every echo",
+          "Smearing the subject",
+          "A window that changes length"
+        ],
+        "build": [
+          "Near-black ground {c:#050506}",
+          "Light {c:#ffd9a0}, about 19% of height, on a crossing loop from x 18% to 82%, y 20% to 80%",
+          "Recent slices 5% to 14% of height, middle {c:#c83a2a}, oldest {c:#3a1a5a}",
+          "The demo keeps about 62% of the path; for footage keep 12 frames and take a column about 2% wide from each"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.25,
+            "action": "Subject crosses with slices behind it"
+          },
+          {
+            "from": 0.25,
+            "to": 0.5,
+            "action": "Slower turn, denser and brighter slices"
+          },
+          {
+            "from": 0.5,
+            "to": 0.75,
+            "action": "Other side, trail changes direction"
+          },
+          {
+            "from": 0.75,
+            "to": 1.0,
+            "action": "Returns to the start"
+          }
+        ],
+        "dims": {
+          "layout": "Leave empty space ahead and room for slices behind",
+          "motion": "The subject moves; slices only record",
+          "camera": "Locked camera, or the slices lose meaning",
+          "rhythm": "About 12 frames; shorten the window for faster action"
+        },
+        "variants": [
+          {
+            "name": "Finish-line scroll",
+            "keep": "fixed window",
+            "change": "one column per frame scrolls sideways",
+            "fit": "races"
+          },
+          {
+            "name": "Whole silhouettes",
+            "keep": "older is fainter",
+            "change": "keep one complete figure every four frames",
+            "fit": "movement lessons"
+          }
+        ],
+        "checks": [
+          "Slice order is correct",
+          "Subject edges are sharp",
+          "Window length is constant"
+        ]
+      }
+    }
+  }
+}

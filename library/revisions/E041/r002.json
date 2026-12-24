@@ -1,0 +1,233 @@
+{
+  "id": "E041",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "横线一行行穿过竖线，一行压上一行压下，图案随着梭子往返慢慢织出来",
+      "plain": "竖线先排好。小木梭带着彩线从左走到右，下一行又从右走回来。每一行都有的地方在上面，有的地方藏到下面，换色以后花纹就出来了。",
+      "pro": "经纬交织的逐行揭示。奇数行与偶数行采用互补的遮挡掩码，梭子位置决定当前行可见长度，行进方向逐行翻转。",
+      "principle": "规律只有上和下两种，重复多了就成了图案。看着它从一根线开始，会懂得花时间的意思。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "织布动画",
+        "一行一行编出来",
+        "梭子来回走",
+        "毛线图案生长",
+        "经线纬线"
+      ],
+      "terms": [
+        {
+          "zh": "经线",
+          "en": "warp",
+          "note": "先固定好的竖线"
+        },
+        {
+          "zh": "纬线",
+          "en": "weft",
+          "note": "来回穿的横线"
+        },
+        {
+          "zh": "摩尔纹",
+          "en": "moiré",
+          "note": "细密格子缩小后出现的假花纹"
+        }
+      ],
+      "core": [
+        "相邻两行上下关系相反",
+        "梭子所在处就是织到的地方",
+        "行进方向左右交替",
+        "格距固定"
+      ],
+      "mistakes": [
+        "整块布从上往下擦出",
+        "每行压法一样，像印的格子",
+        "梭子和线头分开",
+        "格子太密，播放时闪花"
+      ],
+      "build": [
+        "米褐底 {c:#e8dfcf}",
+        "经线 {c:#f4ead6}，x 13% 到 87%、y 6% 到 98%",
+        "织面从 y 9% 往下到 83%，共 24 行，每行高约 3%；红 {c:#c8402f}、蓝 {c:#24527a}、黄 {c:#d8a03a}",
+        "木梭 {c:#9a6438}，长约画面宽 12%，中间露出当前线色",
+        "每行末端有小弧，绕到下一行"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.825,
+          "action": "梭子逐行往返，织面向下增长",
+          "how": "每行约 0.14 秒，左右交替"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9,
+          "action": "织好后停住"
+        },
+        {
+          "from": 0.9,
+          "to": 0.9925,
+          "action": "退回供循环"
+        }
+      ],
+      "dims": {
+        "layout": "织面占中央四分之三，上下左右露出线头",
+        "color": "三到四种线色，按行更换",
+        "material": "线有圆润明暗，交叉处一小点阴影",
+        "motion": "横向往返带动纵向增长",
+        "camera": "固定正视；可在完成后慢慢拉远",
+        "rhythm": "稳定重复，换色处可停半拍",
+        "sound": "梭子滑过一声，打紧一声，成对出现"
+      },
+      "fit": {
+        "types": "手工艺、品牌故事、文化纪录",
+        "stage": "表现积累或制作过程",
+        "seconds": "4 到 12 秒",
+        "assets": "按格子写好的图案"
+      },
+      "unfit": [
+        "照片级细节图像",
+        "需要快速出结果的片段"
+      ],
+      "cases": [
+        {
+          "title": "奶奶的毛毯",
+          "scene": "每换一种颜色，旁白说一件往事",
+          "motion": "最后一行没有收口",
+          "use": "家庭纪录"
+        },
+        {
+          "title": "团队名单",
+          "scene": "每个人是一根线，名字织在边上",
+          "motion": "缺一根处露出空隙",
+          "use": "企业文化"
+        },
+        {
+          "title": "十二个月的天气",
+          "scene": "一行一天，颜色是当天气温",
+          "motion": "织完就是一年",
+          "use": "数据艺术"
+        }
+      ],
+      "variants": [
+        {
+          "name": "十字绣",
+          "keep": "一格一格来",
+          "change": "梭子换成针，每格一个小叉",
+          "fit": "手作"
+        },
+        {
+          "name": "竹编",
+          "keep": "上下交替",
+          "change": "线换成宽竹片，斜着编",
+          "fit": "非遗"
+        },
+        {
+          "name": "拆线",
+          "keep": "往返次序",
+          "change": "倒着一行行抽掉",
+          "fit": "告别主题"
+        }
+      ],
+      "checks": [
+        "相邻行遮挡相反",
+        "梭子与线头对齐",
+        "目标尺寸下没有明显摩尔纹"
+      ],
+      "limits": [
+        "每格宽度在成片里至少 6 像素"
+      ],
+      "free": [
+        "图案与换色规律可换"
+      ],
+      "shows": "完整演示往返织造；花纹为示例",
+      "en": {
+        "name": "Alternating Weave",
+        "oneLine": "Weft passes over and under the warp row by row, and the pattern grows with each trip of the shuttle",
+        "plain": "Vertical threads are ready. A wooden shuttle carries colour from left to right, then back on the next row. Some crossings sit on top and others hide below, and the pattern appears as colours change.",
+        "core": [
+          "Reverse the over-under order on each row",
+          "Woven length follows the shuttle",
+          "Alternate travel direction",
+          "Fixed cell size"
+        ],
+        "mistakes": [
+          "Wiping the cloth down as one image",
+          "Identical crossings on each row",
+          "Shuttle detached from its thread",
+          "Cells so small that they shimmer"
+        ],
+        "build": [
+          "Beige ground {c:#e8dfcf}",
+          "Warp {c:#f4ead6}, x 13% to 87%, y 6% to 98%",
+          "Cloth grows from y 9% to 83% in 24 rows, each about 3% high, in {c:#c8402f}, {c:#24527a} and {c:#d8a03a}",
+          "Shuttle {c:#9a6438}, about 12% of width, showing the current thread",
+          "Small loops join the end of each row to the next"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.825,
+            "action": "Shuttle travels back and forth, cloth grows down",
+            "how": "about 0.14 s per row"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9,
+            "action": "Finished cloth holds"
+          },
+          {
+            "from": 0.9,
+            "to": 0.9925,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Cloth fills the central three quarters with loose ends visible",
+          "material": "Rounded thread shading with a small shadow at crossings",
+          "motion": "Horizontal trips create vertical growth",
+          "rhythm": "Even repetition, with half a beat when the colour changes"
+        },
+        "variants": [
+          {
+            "name": "Cross-stitch",
+            "keep": "cell by cell",
+            "change": "a needle makes one small cross at a time",
+            "fit": "crafts"
+          },
+          {
+            "name": "Unravelling",
+            "keep": "same order",
+            "change": "rows are pulled out in reverse",
+            "fit": "farewells"
+          }
+        ],
+        "checks": [
+          "Neighbouring rows alternate",
+          "Thread meets the shuttle",
+          "No visible moiré at the final size"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "E031",
+  "kind": "effect",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "竖条玻璃把背景折成一截一截，一道光从左扫过，扫过的地方恢复平整",
+      "plain": "背景像隔着一排玻璃柱，圆形边缘被切得错开。光带从左边进来，走到哪里，哪里的错位就合上。光离开后，整张图恢复原样。",
+      "pro": "分条纹理偏移。每条玻璃内部按柱面规律向左右两侧反向取样，最大位移为画宽 3%；光带通过后以约一成画宽的过渡归零。",
+      "principle": "先看不清，再看清，光带给了变化一个理由。竖条边缘始终规则，看起来是隔着东西，不像画面坏了。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "light",
+        "tempo": "slow"
+      },
+      "aliases": [
+        "隔着竖条玻璃",
+        "长虹玻璃扫过",
+        "光带扫清画面",
+        "条纹折射",
+        "玻璃揭示"
+      ],
+      "terms": [
+        {
+          "zh": "柱面透镜",
+          "en": "cylindrical lens",
+          "note": "竖着的圆柱形玻璃"
+        },
+        {
+          "zh": "取样偏移",
+          "en": "sample offset",
+          "note": "从旁边一点的位置取颜色"
+        },
+        {
+          "zh": "色散",
+          "en": "dispersion",
+          "note": "边缘分出一点红蓝"
+        }
+      ],
+      "core": [
+        "错位按竖条分段",
+        "光带经过后完全归零",
+        "前景文字不参与折射",
+        "位移不超过画宽 3%"
+      ],
+      "mistakes": [
+        "整张图一起左右晃",
+        "光带走过后仍有错位",
+        "文字也被折碎",
+        "色散太重像信号故障"
+      ],
+      "build": [
+        "演示底是浅色棋盘 #DADAD6 与 #F3F3F1，十二列，每格宽约 8.3%",
+        "正中一个深灰 #222 圆，中心 (50%, 50%)，直径约画面高 60%，用来看边缘错位",
+        "竖条玻璃 {p:ribs} 条，铺满 100% 画宽；每条左侧约两成处有一线高光，边缘略暗",
+        "光带中心从画外 -25% 走到 130%，影响宽度约 10% 画宽"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.125,
+          "action": "整张图被玻璃覆盖，静止"
+        },
+        {
+          "from": 0.125,
+          "to": 0.85,
+          "action": "光带从左扫到右，身后错位归零",
+          "how": "2.9 秒，两端稍慢"
+        },
+        {
+          "from": 0.85,
+          "to": 1.0,
+          "action": "恢复成清楚的原图"
+        }
+      ],
+      "dims": {
+        "layout": "需要读的文字放在玻璃前面，背景选轮廓简单的大物体",
+        "material": "每条玻璃左亮右暗，轻微红蓝分离约为位移的 12%",
+        "motion": "光带单方向走一次；玻璃条本身不移动",
+        "camera": "固定；背景可极慢横移",
+        "transition": "可在玻璃覆盖时换背景，再由光带揭开新图",
+        "rhythm": "扫过 1.5 到 3 秒，清楚后停一秒以上",
+        "sound": "扫过时细长玻璃音，结束时消失"
+      },
+      "fit": {
+        "types": "发布会预告、产品亮相、栏目片头",
+        "stage": "先藏后给的揭示",
+        "seconds": "2 到 5 秒",
+        "assets": "轮廓清楚的背景图或视频，分开的文字层"
+      },
+      "unfit": [
+        "背景全是小字",
+        "需要马上看清的操作画面"
+      ],
+      "cases": [
+        {
+          "title": "浴室门后的新灯",
+          "scene": "只看见暖黄光团，光带扫过才认出灯的形状",
+          "motion": "前面写着发布日期",
+          "use": "家居预告"
+        },
+        {
+          "title": "老照相馆",
+          "scene": "隔着玻璃门看见模糊人影，扫过后是一家三口",
+          "motion": "门上店名始终清楚",
+          "use": "纪录片"
+        },
+        {
+          "title": "列车窗外",
+          "scene": "雨夜站台被玻璃切碎，光带像对向来车",
+          "motion": "车过后看清站名",
+          "use": "剧情短片"
+        }
+      ],
+      "variants": [
+        {
+          "name": "横条版",
+          "keep": "分条错位",
+          "change": "玻璃改成横条，光从下往上",
+          "fit": "竖屏"
+        },
+        {
+          "name": "只在光旁折射",
+          "keep": "前景不受影响",
+          "change": "平时清楚，光带附近才错开",
+          "fit": "正文画面"
+        },
+        {
+          "name": "粗条",
+          "keep": "归零揭示",
+          "change": "条数减到十条，形状更抽象",
+          "fit": "海报"
+        }
+      ],
+      "checks": [
+        "最大位移不超过画宽 3%",
+        "光带过后与原图一致",
+        "前景文字边缘完整"
+      ],
+      "limits": [
+        "需要 WebGL；没有时改用预先渲染的视频"
+      ],
+      "free": [
+        "条数、位移、高光强弱都可以调"
+      ],
+      "shows": "本动作有单独底版样片，可调玻璃条数和位移",
+      "pairs": [
+        {
+          "id": "E032",
+          "why": "需要换两张图时改用水膜",
+          "order": "二选一"
+        }
+      ],
+      "en": {
+        "name": "Fluted Glass Sweep",
+        "oneLine": "Vertical glass ribs break the background into offset strips until a band of light passes and restores it",
+        "plain": "The picture sits behind a row of glass columns, its circle cut into shifted slices. A band of light enters from the left; wherever it has passed, the slices join again and the original image returns.",
+        "core": [
+          "Offset by vertical strip",
+          "Return exactly to zero behind the light",
+          "Keep foreground text out of the glass",
+          "Limit displacement to 3% of width"
+        ],
+        "mistakes": [
+          "Shaking the whole picture",
+          "Leaving offsets after the sweep",
+          "Refracting the title",
+          "Heavy colour split that looks like signal damage"
+        ],
+        "build": [
+          "Demo ground is a pale checkerboard #DADAD6 and #F3F3F1, twelve columns, each about 8.3% wide",
+          "Dark circle #222 centred at (50%, 50%), about 60% of frame height",
+          "{p:ribs} ribs across 100% of the width, each with a thin highlight on its left and darker edges",
+          "Light band centre travels from -25% to 130%, affecting about 10% of the width"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.125,
+            "action": "Glass covers the still picture"
+          },
+          {
+            "from": 0.125,
+            "to": 0.85,
+            "action": "Light sweeps left to right, offsets return to zero behind it",
+            "how": "2.9 s with soft ends"
+          },
+          {
+            "from": 0.85,
+            "to": 1.0,
+            "action": "Clear original image holds"
+          }
+        ],
+        "dims": {
+          "layout": "Put readable text in front; choose large simple shapes behind",
+          "material": "Bright left edge, darker right edge, colour split about 12% of the offset",
+          "motion": "One pass in one direction; ribs never move",
+          "rhythm": "Sweep over 1.5 to 3 s, then hold clear for at least 1 s"
+        },
+        "variants": [
+          {
+            "name": "Horizontal ribs",
+            "keep": "strip-based offset",
+            "change": "light travels upwards through horizontal bars",
+            "fit": "portrait"
+          },
+          {
+            "name": "Local lens",
+            "keep": "untouched foreground",
+            "change": "refraction appears only beside the light",
+            "fit": "text-heavy frames"
+          }
+        ],
+        "checks": [
+          "Maximum offset is 3% or less",
+          "The end frame equals the source",
+          "Foreground text is intact"
+        ]
+      }
+    }
+  }
+}

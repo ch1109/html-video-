@@ -1,0 +1,262 @@
+{
+  "id": "E037",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "先动控制柄，曲线跟着弯过去，成形后辅助线收起，只留下漂亮的线",
+      "plain": "一条直线压着几个点。小圆点先被拉开，细杆绷起来，线随后弯成弧。形状定了，圆点和细杆淡走，看的人只剩那条曲线。",
+      "pro": "贝塞尔控制点驱动的路径变形。控制柄位移先于曲线约 0.15 秒，锚点两侧柄保持共线，确保相邻段切线连续。",
+      "principle": "先看到手在拉，再看到线在弯，因果就讲明白了。辅助线退场，成果才显得干净。",
+      "traits": {
+        "dir": "path",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "拉控制点画曲线",
+        "钢笔工具动画",
+        "线条弯出来",
+        "贝塞尔曲线演示",
+        "辅助线消失"
+      ],
+      "terms": [
+        {
+          "zh": "控制柄",
+          "en": "control handle",
+          "note": "拉弯曲线的小杆"
+        },
+        {
+          "zh": "锚点",
+          "en": "anchor point",
+          "note": "曲线必须经过的点"
+        },
+        {
+          "zh": "切线连续",
+          "en": "tangent continuity",
+          "note": "接头处平顺不折"
+        }
+      ],
+      "core": [
+        "控制柄先动，曲线后动",
+        "接头两侧柄在一条直线上",
+        "成形后收起辅助线",
+        "曲线粗细一致"
+      ],
+      "mistakes": [
+        "线先弯，柄才出现",
+        "中间接头出现尖角",
+        "辅助线一直留着抢戏",
+        "柄和曲线对不上"
+      ],
+      "build": [
+        "冷白底 {c:#f5f7f9}，浅格约宽 6%、高 11%",
+        "曲线 {c:#1f3f6a}，从 (14%, 72%) 经过中点到 (86%, 28%)，中点由 (50%, 72%) 升到 (50%, 50%)",
+        "控制点为白心橙圆 {c:#e0702a}，展开后约 (27%, 11%)、(42%, 17%)、(58%, 83%)、(73%, 89%)",
+        "锚点为小方块，用橙色细线连到控制点"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.075,
+          "action": "直线状态，看清点位"
+        },
+        {
+          "from": 0.075,
+          "to": 0.375,
+          "action": "控制柄拉开",
+          "how": "1.2 秒缓入缓出"
+        },
+        {
+          "from": 0.1125,
+          "to": 0.4125,
+          "action": "曲线跟着成形",
+          "trigger": "柄开始移动后约 0.15 秒"
+        },
+        {
+          "from": 0.5,
+          "to": 0.625,
+          "action": "控制柄淡出",
+          "purpose": "让人只看结果"
+        },
+        {
+          "from": 0.625,
+          "to": 0.825,
+          "action": "只留曲线，停住"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9875,
+          "action": "柄重现并放平，供循环"
+        }
+      ],
+      "dims": {
+        "layout": "曲线走对角，控制点留在四周空处",
+        "color": "曲线深色，辅助线一种强调色",
+        "motion": "柄牵引、线跟随，滞后很小但看得见",
+        "camera": "固定",
+        "rhythm": "拉开 1.2 秒，停 0.4 秒，收辅助线 0.5 秒",
+        "sound": "拉动时轻微弦音，成形后归静"
+      },
+      "fit": {
+        "types": "设计教学、软件演示、标志诞生",
+        "stage": "解释形状怎么来的",
+        "seconds": "3 到 6 秒",
+        "assets": "真实路径的锚点和控制点坐标"
+      },
+      "unfit": [
+        "由直角组成的图形",
+        "观众只需要看结果"
+      ],
+      "cases": [
+        {
+          "title": "一笔画成的鲸鱼",
+          "scene": "三个控制点拉出背脊，再收掉辅助线",
+          "motion": "尾巴最后甩一下",
+          "use": "品牌标志"
+        },
+        {
+          "title": "桥为什么这样弯",
+          "scene": "控制柄换成两股拉力",
+          "motion": "线弯到受力位置停下",
+          "use": "工程科普"
+        },
+        {
+          "title": "学写“之”字",
+          "scene": "控制点标在笔画转折处",
+          "motion": "收掉后变成毛笔字",
+          "use": "书法课"
+        }
+      ],
+      "variants": [
+        {
+          "name": "双手拖动",
+          "keep": "柄先线后",
+          "change": "画出两个指针同时拉",
+          "fit": "软件教程"
+        },
+        {
+          "name": "动画曲线",
+          "keep": "切线连续",
+          "change": "弯好的线变成小球的运动节奏",
+          "fit": "动效课"
+        },
+        {
+          "name": "实物绳",
+          "keep": "牵引与跟随",
+          "change": "用绳子和图钉演示",
+          "fit": "课堂"
+        }
+      ],
+      "checks": [
+        "柄先于线移动",
+        "接头处无尖角",
+        "最终画面没有残留辅助点"
+      ],
+      "limits": [
+        "锚点最多同时演示三到四个"
+      ],
+      "free": [
+        "辅助线可淡出，也可缩回锚点"
+      ],
+      "shows": "完整演示拉柄、成形、收起；坐标为示例",
+      "en": {
+        "name": "Bézier Relay",
+        "oneLine": "Control handles move first, the curve follows, and the guides leave once the shape is complete",
+        "plain": "A straight line lies under several points. Small circles are pulled away, thin rods tighten and the line bends after them. When the form is right, circles and rods fade and only the curve remains.",
+        "core": [
+          "Handles lead, curve follows",
+          "Handles stay collinear at joints",
+          "Guides leave after completion",
+          "Line weight stays even"
+        ],
+        "mistakes": [
+          "Bending the line before handles appear",
+          "A sharp corner at the joint",
+          "Leaving guides on screen",
+          "Handles that do not match the curve"
+        ],
+        "build": [
+          "Cool white ground {c:#f5f7f9} with a faint grid, cells about 6% by 11%",
+          "Curve {c:#1f3f6a} from (14%, 72%) through a midpoint to (86%, 28%); midpoint rises from (50%, 72%) to (50%, 50%)",
+          "White-centred orange handles {c:#e0702a} open to (27%, 11%), (42%, 17%), (58%, 83%) and (73%, 89%)",
+          "Small square anchors joined to handles by thin orange lines"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.075,
+            "action": "Straight state"
+          },
+          {
+            "from": 0.075,
+            "to": 0.375,
+            "action": "Handles open",
+            "how": "1.2 s ease-in-out"
+          },
+          {
+            "from": 0.1125,
+            "to": 0.4125,
+            "action": "Curve forms behind them",
+            "trigger": "about 0.15 s after the handles start"
+          },
+          {
+            "from": 0.5,
+            "to": 0.625,
+            "action": "Guides fade"
+          },
+          {
+            "from": 0.625,
+            "to": 0.825,
+            "action": "Curve alone holds"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Curve runs diagonally with handles in empty corners",
+          "motion": "Small but visible lag between handle and curve",
+          "rhythm": "Open in 1.2 s, hold 0.4 s, clear guides in 0.5 s"
+        },
+        "variants": [
+          {
+            "name": "Timing curve",
+            "keep": "tangent continuity",
+            "change": "the finished curve becomes a ball's speed",
+            "fit": "motion lessons"
+          },
+          {
+            "name": "Real string",
+            "keep": "pull and follow",
+            "change": "pins and string replace the drawing",
+            "fit": "classrooms"
+          }
+        ],
+        "checks": [
+          "Handles lead the curve",
+          "No corner at joints",
+          "No guides in the final frame"
+        ]
+      }
+    }
+  }
+}

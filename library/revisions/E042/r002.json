@@ -1,0 +1,253 @@
+{
+  "id": "E042",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一块实心图形被看不见的形状切掉几处，留下来的空白变成标志",
+      "plain": "绿色方块原本完整。一个圆从右上移进来，碰到哪里，哪里就变空。左下又切掉一角，橙点刚好放进空出来的地方，最后轮廓停住，名字才出现。",
+      "pro": "布尔减法驱动的负形生成。裁切路径在 1.2 秒内移动到最终位置，与主体实时求差；定格后轮廓轻微缩放一次确认完成。",
+      "principle": "不是加东西，而是拿走东西，空的地方反而最抢眼。看着它被切出来，就会记得那个空白。",
+      "traits": {
+        "dir": "converge",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "切掉一块变标志",
+        "镂空图形",
+        "负空间标志",
+        "圆形挖空",
+        "图形做减法"
+      ],
+      "terms": [
+        {
+          "zh": "布尔减法",
+          "en": "boolean subtract",
+          "note": "用一个形状切掉另一个"
+        },
+        {
+          "zh": "负形",
+          "en": "negative space",
+          "note": "空出来的形状"
+        },
+        {
+          "zh": "路径方向",
+          "en": "winding direction",
+          "note": "决定哪里算洞"
+        }
+      ],
+      "core": [
+        "空白由切割产生，不是盖一块底色",
+        "切割形状有轨迹",
+        "停稳后轮廓干净",
+        "空白比例最终固定"
+      ],
+      "mistakes": [
+        "用背景色图形盖住冒充挖空",
+        "洞和实心反了",
+        "切割过程中边缘有碎片",
+        "名字先于图形出现"
+      ],
+      "build": [
+        "米白底 {c:#f5f2ea}",
+        "主体深绿 {c:#12433a} 圆角方形，中心 (50%, 50%)，宽约画面 37%、高约 66%",
+        "圆形切口最终中心约 (57%, 41%)，直径约画面高 51%，从右上方移入",
+        "左下斜切口约 x 32% 到 47%、y 66% 到 83%",
+        "橙点 {c:#e8703a} 落在切口中，约 (60%, 36%)，直径约 28%；细虚线 {c:#a8a498} 提示切割轨迹"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.075,
+          "action": "完整实心图形"
+        },
+        {
+          "from": 0.075,
+          "to": 0.375,
+          "action": "切割形状移入，空白成形",
+          "how": "1.2 秒缓入缓出"
+        },
+        {
+          "from": 0.375,
+          "to": 0.45,
+          "action": "轮廓轻鼓一次，名称淡入",
+          "trigger": "切割停稳"
+        },
+        {
+          "from": 0.45,
+          "to": 0.825,
+          "action": "停住记忆轮廓"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9875,
+          "action": "复原供循环"
+        }
+      ],
+      "dims": {
+        "layout": "主体居中，空白占主体约三分之一到二分之一",
+        "color": "实心一种颜色，点缀一种颜色，底色透过空白",
+        "motion": "切割形状移动，主体不动",
+        "camera": "固定正视",
+        "rhythm": "切割 1.2 秒，定格至少 1.5 秒",
+        "sound": "切过时一声纸刀轻响，定格一声低点"
+      },
+      "fit": {
+        "types": "标志演绎、海报、展览",
+        "stage": "品牌亮相或收尾",
+        "seconds": "3 到 5 秒",
+        "assets": "可拆成加减关系的矢量标志"
+      },
+      "unfit": [
+        "细线构成的标志",
+        "不允许拆解的品牌图形"
+      ],
+      "cases": [
+        {
+          "title": "面包店的缺口",
+          "scene": "方形吐司被咬掉一口，缺口正是店名首字",
+          "motion": "咬声对准切割",
+          "use": "品牌片"
+        },
+        {
+          "title": "夜空与窗",
+          "scene": "黑色画面被切出一扇窗，里面有灯",
+          "motion": "人影走过空白",
+          "use": "短片片名"
+        },
+        {
+          "title": "减法设计课",
+          "scene": "同一方块切三次，变成鸟、叶、门",
+          "motion": "每次写出切了什么",
+          "use": "设计教学"
+        }
+      ],
+      "variants": [
+        {
+          "name": "文字切割",
+          "keep": "真正的空白",
+          "change": "用大字从色块里切出来",
+          "fit": "海报"
+        },
+        {
+          "name": "视频透出",
+          "keep": "切割有轨迹",
+          "change": "空白里露出实拍画面",
+          "fit": "广告"
+        },
+        {
+          "name": "反向补回",
+          "keep": "轮廓干净",
+          "change": "从空白开始，切掉的块飞回来补满",
+          "fit": "片尾"
+        }
+      ],
+      "checks": [
+        "空白处能看到真实背景",
+        "洞的方向正确",
+        "边缘没有毛刺"
+      ],
+      "limits": [
+        "改动品牌标志前须获得许可，并核对官方最终图"
+      ],
+      "free": [
+        "切割顺序和辅助虚线可调"
+      ],
+      "shows": "完整演示切割与定格；标志为示意图形",
+      "en": {
+        "name": "Boolean Cut-out",
+        "oneLine": "Moving shapes subtract areas from a solid form until the space that remains becomes a mark",
+        "plain": "A green block begins whole. A circle enters from the upper right and empties whatever it touches; a corner is cut below and an orange dot fits into the space. The outline settles, then the name appears.",
+        "core": [
+          "Create real transparency",
+          "Give the cutter a visible path",
+          "Finish with clean edges",
+          "Fix the final proportion of space"
+        ],
+        "mistakes": [
+          "Covering with a background-coloured shape",
+          "Inverting hole and solid",
+          "Fragments during the cut",
+          "Showing the name before the mark"
+        ],
+        "build": [
+          "Cream ground {c:#f5f2ea}",
+          "Rounded green block {c:#12433a}, centre (50%, 50%), about 37% wide and 66% high",
+          "Circular cut ends near (57%, 41%), about 51% of height, entering from the upper right",
+          "Lower-left cut at x 32% to 47%, y 66% to 83%",
+          "Orange dot {c:#e8703a} near (60%, 36%), about 28%; dashed guide {c:#a8a498} hints at the path"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.075,
+            "action": "Solid block"
+          },
+          {
+            "from": 0.075,
+            "to": 0.375,
+            "action": "Cutters move in and space forms",
+            "how": "1.2 s ease-in-out"
+          },
+          {
+            "from": 0.375,
+            "to": 0.45,
+            "action": "One small pulse, name fades in",
+            "trigger": "cutters stop"
+          },
+          {
+            "from": 0.45,
+            "to": 0.825,
+            "action": "Hold the outline"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Empty area is about a third to a half of the block",
+          "motion": "Cutters move, the block does not",
+          "rhythm": "Cut in 1.2 s and hold for at least 1.5 s"
+        },
+        "variants": [
+          {
+            "name": "Letter cut",
+            "keep": "real transparency",
+            "change": "large letters cut from a colour field",
+            "fit": "posters"
+          },
+          {
+            "name": "Footage window",
+            "keep": "visible path",
+            "change": "live footage shows through the space",
+            "fit": "advertising"
+          }
+        ],
+        "checks": [
+          "The real background is visible",
+          "Hole direction is correct",
+          "Edges are clean"
+        ]
+      }
+    }
+  }
+}

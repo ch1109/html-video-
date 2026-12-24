@@ -1,0 +1,243 @@
+{
+  "id": "E044",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "第一张挂牌被撞后荡起来，碰到第二张，力量一张接一张往后传",
+      "plain": "五张牌安静挂着。小球撞上最左边那张，它荡向右边，后面的隔一点时间也开始晃。越到后面越轻，最后全部停稳，牌上的字刚好连成一句。",
+      "pro": "错相阻尼摆动。相邻挂牌以 0.32 秒延迟受激，角度按衰减正弦变化；阅读前将摆角收敛到可读范围内。",
+      "principle": "先动的推后动的，顺序就有了道理。摆动慢慢变小，等于告诉观众“现在可以读了”。",
+      "traits": {
+        "dir": "right",
+        "space": "flat",
+        "focus": "moving",
+        "tone": "dark",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "牌子一个撞一个",
+        "多米诺式传力",
+        "挂牌晃动",
+        "力量传过去",
+        "一张接一张摆"
+      ],
+      "terms": [
+        {
+          "zh": "冲量",
+          "en": "impulse",
+          "note": "一下子给的力"
+        },
+        {
+          "zh": "阻尼",
+          "en": "damping",
+          "note": "让摆动越来越小"
+        },
+        {
+          "zh": "错相",
+          "en": "phase offset",
+          "note": "不同时开始"
+        }
+      ],
+      "core": [
+        "有明确的第一下撞击",
+        "依次延迟，不同时动",
+        "绕挂点摆",
+        "读字时停稳"
+      ],
+      "mistakes": [
+        "所有牌一起晃",
+        "摆角大到字看不清",
+        "没有起因自己开始动",
+        "停下前就换内容"
+      ],
+      "build": [
+        "深绿底 {c:#2f5a50} 到 {c:#1f4038}",
+        "细绳 {c:#e8dcc0} 横贯 100%，y 13% 到 17%",
+        "五张牌中心 x 20%、35%、50%、65%、80%，y 34% 到 70%，宽约 12.5%，挂点在牌的正上方",
+        "撞击球 {c:#ffd23f}，直径约画面高 9%，从左侧画外到 x 11%、y 49%",
+        "牌面正反两色 {c:#c8503f} 与 {c:#fbf5e6}"
+      ],
+      "phases": [
+        {
+          "from": 0.0125,
+          "to": 0.0875,
+          "action": "小球加速撞来"
+        },
+        {
+          "from": 0.0875,
+          "to": 0.4075,
+          "action": "挂牌依次受力摆开",
+          "trigger": "前一张到达",
+          "how": "每张晚 0.32 秒"
+        },
+        {
+          "from": 0.4075,
+          "to": 0.825,
+          "action": "摆幅衰减，停稳可读"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9875,
+          "action": "复原供循环"
+        }
+      ],
+      "dims": {
+        "layout": "等距一排，牌与牌间隔约为牌宽两成",
+        "material": "有重量的硬卡，绳子绷直",
+        "motion": "每张绕自己的挂点，最大约 25 度，之后递减",
+        "camera": "固定正面",
+        "rhythm": "传递共约 1.3 秒，衰减约 1.7 秒",
+        "sound": "第一下最响，后面逐张变轻"
+      },
+      "fit": {
+        "types": "揭晓、因果说明、综艺包装",
+        "stage": "一件事引发一串后果",
+        "seconds": "3 到 6 秒",
+        "assets": "三到七块同尺寸卡片"
+      },
+      "unfit": [
+        "各项之间没有先后",
+        "正文密集的卡片"
+      ],
+      "cases": [
+        {
+          "title": "一次堵车",
+          "scene": "五张牌依次写追尾、绕行、迟到、改期、道歉",
+          "motion": "最后一张晃得最久",
+          "use": "生活喜剧"
+        },
+        {
+          "title": "食物链",
+          "scene": "蝗虫少了，牌子一张张往后歪",
+          "motion": "停在人那一张",
+          "use": "生态科普"
+        },
+        {
+          "title": "谢幕名单",
+          "scene": "每张牌一位成员，碰到才翻出名字",
+          "motion": "最后一起停住",
+          "use": "演出"
+        }
+      ],
+      "variants": [
+        {
+          "name": "牛顿摆",
+          "keep": "力依次传递",
+          "change": "只有首尾两个球荡起，中间不动",
+          "fit": "物理课"
+        },
+        {
+          "name": "反向回传",
+          "keep": "逐个延迟",
+          "change": "传到最后又往回走一次",
+          "fit": "游戏"
+        },
+        {
+          "name": "书本倒下",
+          "keep": "有起因",
+          "change": "挂牌换成一排书",
+          "fit": "读书节目"
+        }
+      ],
+      "checks": [
+        "每张启动时间递增",
+        "挂点固定不移",
+        "停读时摆角小于 2 度"
+      ],
+      "limits": [
+        "摆角建议不超过 30 度"
+      ],
+      "free": [
+        "撞击物和牌面内容可换"
+      ],
+      "shows": "示例用固定延迟表现传力，不是真实碰撞计算；牌面翻色是那个风格附加的内容",
+      "en": {
+        "name": "Pendulum Relay",
+        "oneLine": "One hanging card is struck, swings into the next, and the force passes along the row until all come to rest",
+        "plain": "Five cards hang still. A ball hits the first; it swings and the others follow after short delays, each a little softer. When all have settled, their words read as one line.",
+        "core": [
+          "One clear first impact",
+          "Delayed starts, never together",
+          "Swing around the hanging point",
+          "Be still for reading"
+        ],
+        "mistakes": [
+          "Moving every card at once",
+          "Angles too large to read",
+          "Starting without a cause",
+          "Changing content before the swing ends"
+        ],
+        "build": [
+          "Dark green ground {c:#2f5a50} to {c:#1f4038}",
+          "Cord {c:#e8dcc0} across 100% at y 13% to 17%",
+          "Five cards at x 20%, 35%, 50%, 65%, 80%, y 34% to 70%, about 12.5% wide, pivot above each card",
+          "Ball {c:#ffd23f}, about 9% of height, arriving at x 11%, y 49%",
+          "Card sides {c:#c8503f} and {c:#fbf5e6}"
+        ],
+        "phases": [
+          {
+            "from": 0.0125,
+            "to": 0.0875,
+            "action": "Ball accelerates and hits"
+          },
+          {
+            "from": 0.0875,
+            "to": 0.4075,
+            "action": "Cards swing in turn",
+            "trigger": "the previous one arrives",
+            "how": "0.32 s delay"
+          },
+          {
+            "from": 0.4075,
+            "to": 0.825,
+            "action": "Swing decays into a reading hold"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9875,
+            "action": "Demo reset"
+          }
+        ],
+        "dims": {
+          "layout": "Even row with gaps of about 20% of a card",
+          "motion": "Each swings on its own pivot, about 25 degrees at most, then less",
+          "rhythm": "About 1.3 s to pass along and 1.7 s to settle"
+        },
+        "variants": [
+          {
+            "name": "Newton's cradle",
+            "keep": "force passes on",
+            "change": "only the end balls swing",
+            "fit": "physics lessons"
+          },
+          {
+            "name": "Falling books",
+            "keep": "visible cause",
+            "change": "books replace the cards",
+            "fit": "reading shows"
+          }
+        ],
+        "checks": [
+          "Start times increase along the row",
+          "Pivots stay fixed",
+          "Angle is below 2 degrees while reading"
+        ]
+      }
+    }
+  }
+}

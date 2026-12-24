@@ -1,0 +1,243 @@
+{
+  "id": "E038",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "两张不同颜色的版从左右合到一起，重叠处长出第三种颜色，边缘故意差一点点",
+      "plain": "红色图形在左，蓝色图形在右，都不完整。它们往中间靠，叠上的地方变成深紫。四角的对准标记合成一个，但还留着一丝错位，像真的印出来。",
+      "pro": "双色套印模拟。两色版以正片叠底混合，1.3 秒相向归位；末态保留 1 至 2 像素套准误差，以体现机械印刷特征。",
+      "principle": "分开时看不懂，合上才成图，等的就是那一下。留一点错位，眼睛就相信它是纸上的墨。",
+      "traits": {
+        "dir": "converge",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "steady"
+      },
+      "aliases": [
+        "两个颜色叠出第三个",
+        "套印动画",
+        "丝网印刷",
+        "双色海报",
+        "印刷对版"
+      ],
+      "terms": [
+        {
+          "zh": "套准",
+          "en": "registration",
+          "note": "几张色版对齐"
+        },
+        {
+          "zh": "正片叠底",
+          "en": "multiply",
+          "note": "颜色叠加后变深"
+        },
+        {
+          "zh": "错版",
+          "en": "misregistration",
+          "note": "对得有一点偏"
+        }
+      ],
+      "core": [
+        "两版各自只有一种颜色",
+        "从相反方向合拢",
+        "重叠处是计算出来的第三色",
+        "末帧留 1 到 2 像素错位"
+      ],
+      "mistakes": [
+        "第三种颜色提前画好再淡入",
+        "错位太大，图看不懂",
+        "两版大小不同",
+        "用透明度代替叠墨"
+      ],
+      "build": [
+        "米白纸 {c:#f4efe2}",
+        "红版 {c:#ff5a5f}：圆心合拢后约 (42%, 47%)，直径约画面高 66%，另有右上网点 x 56% 到 96%",
+        "蓝版 {c:#2a7de1}：圆心约 (61%, 56%)，直径约 66%，左侧三角 x 10% 到 44%",
+        "四角套准标，约 x 5% 与 95%、y 8% 与 93%，每个由红蓝两层组成",
+        "1080 高画面的最终错位取 1 到 2 像素，约 0.1% 到 0.2%；示例放大到约 1% 便于看清"
+      ],
+      "phases": [
+        {
+          "from": 0.0,
+          "to": 0.05,
+          "action": "两版分在左右"
+        },
+        {
+          "from": 0.05,
+          "to": 0.375,
+          "action": "相向滑动并叠合",
+          "how": "1.3 秒缓入缓出"
+        },
+        {
+          "from": 0.375,
+          "to": 0.825,
+          "action": "停住看第三色与错位"
+        },
+        {
+          "from": 0.825,
+          "to": 0.9875,
+          "action": "分开供循环"
+        }
+      ],
+      "dims": {
+        "layout": "重点图形放在重叠区，单色部分做陪衬",
+        "color": "两种墨加纸色，第三色由叠加得到",
+        "material": "墨面有细小漏白，纸有轻微颗粒",
+        "motion": "只做水平相向移动，不旋转",
+        "camera": "固定正视",
+        "rhythm": "合拢 1.3 秒，停 1.8 秒",
+        "sound": "滚筒压过纸面一声，合上时停"
+      },
+      "fit": {
+        "types": "音乐节、独立出版、展览海报",
+        "stage": "标题或主视觉落定",
+        "seconds": "3 到 5 秒",
+        "assets": "两张单色图形版"
+      },
+      "unfit": [
+        "真人肤色照片",
+        "要求精确套色的品牌标志"
+      ],
+      "cases": [
+        {
+          "title": "两个人的专辑",
+          "scene": "红色侧脸和蓝色侧脸合成一张正脸",
+          "motion": "副歌第一拍合上",
+          "use": "唱片宣传"
+        },
+        {
+          "title": "夏天的汽水",
+          "scene": "黄色柠檬叠蓝色杯子，中间变绿",
+          "motion": "气泡是漏白",
+          "use": "饮品海报"
+        },
+        {
+          "title": "街坊地图",
+          "scene": "旧路一版、新路一版",
+          "motion": "重叠处就是没变的街",
+          "use": "城市展"
+        }
+      ],
+      "variants": [
+        {
+          "name": "三版套印",
+          "keep": "叠出新色",
+          "change": "再加一张黄版，依次合上",
+          "fit": "儿童书"
+        },
+        {
+          "name": "上下合拢",
+          "keep": "相向归位",
+          "change": "竖屏改成从上下来",
+          "fit": "竖屏"
+        },
+        {
+          "name": "故意对不准",
+          "keep": "色版独立",
+          "change": "最后停在明显错位，讲“两人不合”",
+          "fit": "剧情"
+        }
+      ],
+      "checks": [
+        "重叠色由两色相乘得到",
+        "末帧错位在 1 到 2 像素",
+        "停稳后画面不再抖"
+      ],
+      "limits": [
+        "屏幕模拟的叠色与真实油墨有差异，付印前须打样"
+      ],
+      "free": [
+        "两种颜色可换成任意明度接近的专色"
+      ],
+      "shows": "完整演示合拢、叠色与分开；示例错位比建议值大",
+      "en": {
+        "name": "Two-plate Registration",
+        "oneLine": "Two single-colour plates slide together from opposite sides, creating a third colour where they overlap and stopping slightly off-register",
+        "plain": "Red shapes wait on the left and blue ones on the right, both incomplete. They slide inwards and turn deep violet where they meet. Corner marks combine but keep a hair of misalignment, as real print does.",
+        "core": [
+          "One colour per plate",
+          "Approach from opposite sides",
+          "The third colour comes from the overlap",
+          "Finish 1 to 2 pixels off-register"
+        ],
+        "mistakes": [
+          "Fading in a prepared third colour",
+          "Offsetting so far that the picture fails",
+          "Plates of different scale",
+          "Using opacity in place of multiply"
+        ],
+        "build": [
+          "Cream paper {c:#f4efe2}",
+          "Red plate {c:#ff5a5f}: circle ends near (42%, 47%), about 66% of height, dots from x 56% to 96%",
+          "Blue plate {c:#2a7de1}: circle near (61%, 56%), about 66%, triangle from x 10% to 44%",
+          "Registration marks near x 5% and 95%, y 8% and 93%",
+          "Use 1 to 2 pixels at 1080 high, about 0.1% to 0.2%; the demo exaggerates to about 1%"
+        ],
+        "phases": [
+          {
+            "from": 0.0,
+            "to": 0.05,
+            "action": "Plates apart"
+          },
+          {
+            "from": 0.05,
+            "to": 0.375,
+            "action": "Slide together",
+            "how": "1.3 s ease-in-out"
+          },
+          {
+            "from": 0.375,
+            "to": 0.825,
+            "action": "Hold the combined print"
+          },
+          {
+            "from": 0.825,
+            "to": 0.9875,
+            "action": "Separate for the demo loop"
+          }
+        ],
+        "dims": {
+          "layout": "Put the key shape in the overlap",
+          "material": "Tiny gaps in the ink and light paper grain",
+          "motion": "Horizontal movement only",
+          "rhythm": "Close in 1.3 s, hold 1.8 s"
+        },
+        "variants": [
+          {
+            "name": "Three plates",
+            "keep": "colour from overlap",
+            "change": "add a yellow plate",
+            "fit": "children's books"
+          },
+          {
+            "name": "Vertical closing",
+            "keep": "opposite approach",
+            "change": "plates arrive from top and bottom",
+            "fit": "portrait"
+          }
+        ],
+        "checks": [
+          "Overlap equals the two inks multiplied",
+          "Final offset is 1 to 2 pixels",
+          "The print is still at rest"
+        ]
+      }
+    }
+  }
+}

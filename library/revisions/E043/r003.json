@@ -1,0 +1,251 @@
+{
+  "id": "E043",
+  "kind": "effect",
+  "revision": 3,
+  "base": 2,
+  "at": "2026-12-24T18:53:02",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "build": "source",
+        "phases": "source",
+        "principle": "inferred",
+        "cases": "idea",
+        "variants": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "一块块字从上面掉下来，撞到地上歪倒，停稳后自己转正排成一行",
+      "plain": "字块分两批落下，先落的砸到地线，后落的可能碰到旁边的。它们弹一点、歪一点，慢慢不动。等都停了，再一起转正，挪到各自的位置，可以好好读。",
+      "pro": "固定步长的刚体模拟加终态吸附。物理轨迹预先计算并按时间读取，反弹系数约 0.24；停稳后以 0.7 秒插值到无重叠网格。",
+      "principle": "真的会撞会歪，字才像有重量。最后排好，乱就变成了读得懂的一句话。",
+      "traits": {
+        "dir": "down",
+        "space": "flat",
+        "focus": "center",
+        "tone": "light",
+        "tempo": "burst"
+      },
+      "aliases": [
+        "字从上面掉下来",
+        "文字砸到地上",
+        "物理掉落",
+        "字块碰撞",
+        "掉下来再排整齐"
+      ],
+      "terms": [
+        {
+          "zh": "刚体",
+          "en": "rigid body",
+          "note": "撞了也不会变形的东西"
+        },
+        {
+          "zh": "反弹系数",
+          "en": "restitution",
+          "note": "撞后弹起多少"
+        },
+        {
+          "zh": "固定步长",
+          "en": "fixed time step",
+          "note": "每次计算间隔都一样"
+        }
+      ],
+      "core": [
+        "分批落下",
+        "真的发生碰撞和减速",
+        "停稳后才归位",
+        "最终不重叠"
+      ],
+      "mistakes": [
+        "每次播放结果不同",
+        "弹得像皮球",
+        "还在滚就开始排列",
+        "归位后两块叠在一起"
+      ],
+      "build": [
+        "浅灰底 #F3F3F1，深灰地线 #222 横贯 100%，y 78%",
+        "四个方块，边长约画面高 32%，也就是画宽 18%；深灰底 #222，浅字 #F3F3F1，字高为边长 70%",
+        "最终一行居中，整体宽约画面 72%，底边贴着地线",
+        "起始在画面上方外，最多倾斜约 20 度；奇数块先落，偶数块晚 0.55 秒"
+      ],
+      "phases": [
+        {
+          "from": 0.04,
+          "to": 0.2,
+          "action": "第一批落下并碰地",
+          "how": "重力加速，反弹很小"
+        },
+        {
+          "from": 0.15,
+          "to": 0.47,
+          "action": "第二批落下，与旁边碰撞后减速"
+        },
+        {
+          "from": 0.47,
+          "to": 0.61,
+          "action": "全部转正并移到格子里",
+          "trigger": "最后一块停稳",
+          "how": "0.7 秒缓入缓出"
+        },
+        {
+          "from": 0.61,
+          "to": 1.0,
+          "action": "停住阅读"
+        }
+      ],
+      "dims": {
+        "layout": "地线放在画面下方约四分之一处，上方留出下落空间",
+        "type": "每块一个字，特粗，方块边长统一",
+        "material": "硬而重，不拉伸不压扁",
+        "motion": "下落由物理决定，归位由缓动决定，两段分清",
+        "camera": "固定；落地时最多抖动画面高 0.5%",
+        "rhythm": "同批间隔约 0.07 秒，两批相差 0.55 秒",
+        "sound": "每次碰撞一声，力度越大声越低"
+      },
+      "fit": {
+        "types": "片头、观点短片、活动海报",
+        "stage": "标题出现",
+        "seconds": "2.5 到 5 秒",
+        "assets": "2 到 8 个字"
+      },
+      "unfit": [
+        "整段正文",
+        "需要安静庄重的开头"
+      ],
+      "cases": [
+        {
+          "title": "房贷压下来",
+          "scene": "“三十年”三块字砸在小房子上",
+          "motion": "房顶轻轻陷一点，再弹回",
+          "use": "理财短片"
+        },
+        {
+          "title": "搬家日",
+          "scene": "字印在纸箱上，一箱箱落地",
+          "motion": "最后排成“到家了”",
+          "use": "生活片"
+        },
+        {
+          "title": "积木课",
+          "scene": "孩子推倒字块，字自己站回来",
+          "motion": "错的一块最后归位",
+          "use": "教育"
+        }
+      ],
+      "variants": [
+        {
+          "name": "轻纸片版",
+          "keep": "停稳后归位",
+          "change": "重力减小，字飘着落",
+          "fit": "温柔主题"
+        },
+        {
+          "name": "从侧面推入",
+          "keep": "真实碰撞",
+          "change": "字块从左边滑进来相撞停下",
+          "fit": "竖屏"
+        },
+        {
+          "name": "不归位",
+          "keep": "有重量",
+          "change": "停在歪倒状态，用倾斜读出混乱",
+          "fit": "剧情"
+        }
+      ],
+      "checks": [
+        "重复播放位置完全相同",
+        "最终没有重叠",
+        "归位后转角为 0"
+      ],
+      "limits": [
+        "需要 Matter.js；同时超过 40 块时计算变慢"
+      ],
+      "free": [
+        "初始角度、批次和间隔可以调"
+      ],
+      "shows": "本动作有单独底版样片，文字可替换",
+      "pairs": [
+        {
+          "id": "E055",
+          "why": "落稳后给关键字加托底色块",
+          "order": "先落字，再强调"
+        }
+      ],
+      "en": {
+        "name": "Rigid-body Letters",
+        "oneLine": "Letter blocks fall in batches, hit the ground and each other, then straighten into a readable line once they rest",
+        "plain": "The first blocks strike the ground, the second group lands beside them, and each one tips and settles. Only when all are still do they turn upright and move to their places.",
+        "core": [
+          "Release in batches",
+          "Use real collision and slowing",
+          "Align only after rest",
+          "Finish without overlap"
+        ],
+        "mistakes": [
+          "Different results on each playback",
+          "Bouncing like rubber balls",
+          "Sorting while blocks still move",
+          "Overlapping at the end"
+        ],
+        "build": [
+          "Light grey ground #F3F3F1 with a dark line #222 across 100% at y 78%",
+          "Four square blocks, about 32% of height or 18% of width, dark #222 with pale characters #F3F3F1 at 70% of the side",
+          "Final row is centred, about 72% wide, resting on the line",
+          "Blocks start above the frame, tilted by up to about 20 degrees; the second batch starts 0.55 s later"
+        ],
+        "phases": [
+          {
+            "from": 0.04,
+            "to": 0.2,
+            "action": "First batch falls and hits",
+            "how": "gravity with little bounce"
+          },
+          {
+            "from": 0.15,
+            "to": 0.47,
+            "action": "Second batch lands, collides and slows"
+          },
+          {
+            "from": 0.47,
+            "to": 0.61,
+            "action": "All blocks straighten into the grid",
+            "trigger": "the last one rests",
+            "how": "0.7 s ease-in-out"
+          },
+          {
+            "from": 0.61,
+            "to": 1.0,
+            "action": "Reading hold"
+          }
+        ],
+        "dims": {
+          "layout": "Ground line in the lower quarter with fall space above",
+          "motion": "Physics controls the fall, easing controls the alignment",
+          "rhythm": "About 0.07 s within a batch, 0.55 s between batches"
+        },
+        "variants": [
+          {
+            "name": "Paper weight",
+            "keep": "align after rest",
+            "change": "lower gravity so letters drift",
+            "fit": "gentle themes"
+          },
+          {
+            "name": "Side entry",
+            "keep": "real collision",
+            "change": "blocks slide in and stop against each other",
+            "fit": "portrait"
+          }
+        ],
+        "checks": [
+          "Every playback matches",
+          "No final overlap",
+          "Final rotation is zero"
+        ]
+      }
+    }
+  }
+}
