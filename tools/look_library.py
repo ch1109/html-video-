@@ -40,6 +40,18 @@ DIMS = {
 BASIS = {"source": "原库", "human": "人工确认", "ai": "AI 推断", "unverified": "尚未验证"}
 # 规格五类内容，全部写了才算「规格完善」
 SPEC_PARTS = ("core", "adaptable", "dims", "free", "limits")
+# S31 规格的扩展部分。固定取值的特征用于检索、相近和冲突检查
+TRAITS = {
+    "dir": {"in": "向前推进", "out": "向后退远", "left": "向左", "right": "向右", "up": "向上", "down": "向下", "radial": "由中心向外", "converge": "向中心聚拢", "orbit": "环绕或转动", "path": "沿路线移动", "none": "没有主方向"},
+    "space": {"flat": "平面", "layered": "分层平面", "axon": "等距或正交立体", "deep": "有透视纵深", "real": "实拍画面"},
+    "focus": {"center": "居中", "left": "偏左", "right": "偏右", "top": "偏上", "bottom": "偏下", "split": "左右或上下对照", "full": "铺满全画面", "moving": "随主体移动"},
+    "tone": {"light": "亮底", "dark": "暗底", "mid": "中间调"},
+    "tempo": {"slow": "慢", "steady": "匀速", "burst": "快慢分明", "fast": "快"},
+}
+TEXTS = {"oneLine": 80, "plain": 700, "pro": 900, "principle": 600, "attention": 500, "mood": 300, "strategy": 800, "soundNote": 800, "shows": 300}  # shows：画面里能看到多少这个动作
+LISTS = ("core", "adaptable", "free", "limits", "avoid", "checks", "judge", "prompts", "build", "mistakes", "aliases", "unfit", "steps")
+FIT = ("types", "topics", "stage", "seconds", "density", "assets", "pace")
+CLAIMS = {"observed": "看画面得到", "source": "从源码提取", "inferred": "合理推断", "idea": "创意建议", "unverified": "待验证"}
 TEXT_FIELDS = {
     "style": ("name", "category", "visual", "use", "prompt"),
     "effect": ("name", "action", "constraint", "prompt"),
@@ -220,15 +232,74 @@ def _text(v: Any, name: str, limit: int = MAX_TEXT) -> str:
     return v.strip()
 
 
+def _rows(name: str, need: tuple[str, ...], more: tuple[str, ...] = ()):
+    """一组对象：need 必填，more 可选，全部是文字。"""
+    def run(v: Any) -> list[dict[str, str]]:
+        if not isinstance(v, list) or len(v) > 24 or not all(isinstance(x, dict) and not set(x) - {*need, *more} and all(str(x.get(k) or "").strip() for k in need) for x in v):
+            raise LookError("INVALID_FIELD", f"规格的 {name} 每条须写 {'、'.join(need)}")
+        return [{k: _text(x[k], k, 700) for k in (*need, *more) if x.get(k)} for x in v]
+    return run
+
+
+def _traits(v: Any) -> dict[str, str]:
+    if not isinstance(v, dict) or any(k not in TRAITS or x not in TRAITS[k] for k, x in v.items()):
+        raise LookError("INVALID_FIELD", "特征取值不对：" + "；".join(f"{k} 只能是 {'、'.join(t)}" for k, t in TRAITS.items()))
+    return dict(v)
+
+
+def _fit(v: Any) -> dict[str, Any]:
+    if not isinstance(v, dict) or set(v) - set(FIT):
+        raise LookError("INVALID_FIELD", f"适用场景只能写 {'、'.join(FIT)}")
+    return {k: [_text(y, k, 200) for y in x] if isinstance(x, list) else _text(x, k, 300) for k, x in v.items() if x}
+
+
+def _claims(v: Any) -> dict[str, str]:
+    if not isinstance(v, dict) or any(x not in CLAIMS for x in v.values()):
+        raise LookError("INVALID_FIELD", f"依据只能是 {'、'.join(CLAIMS)}")
+    return {str(k)[:30]: x for k, x in v.items()}
+
+
+def _tech(v: Any) -> dict[str, Any]:
+    keys = ("principle", "when", "whenNot", "params", "pitfalls", "timing", "export")
+    if not isinstance(v, dict) or set(v) - set(keys):
+        raise LookError("INVALID_FIELD", f"技术说明只能写 {'、'.join(keys)}")
+    out: dict[str, Any] = {}
+    for k, x in v.items():
+        out[k] = _rows("params", ("name", "effect"), ("value",))(x) if k == "params" else _rows("pitfalls", ("wrong", "fix"))(x) if k == "pitfalls" else [_text(y, k, 400) for y in x] if isinstance(x, list) else _text(x, k, 900)
+    return out
+
+
+def _dim_notes(v: Any) -> dict[str, dict[str, str]]:
+    if not isinstance(v, dict) or set(v) - set(DIMS):
+        raise LookError("INVALID_FIELD", "维度说明的键须是设计维度")
+    return {d: _rows("dimNotes", (), ("why", "params", "needs", "clash"))([x])[0] for d, x in v.items() if x}
+
+
+def _en(v: Any) -> dict[str, Any]:
+    if not isinstance(v, dict) or "en" in v:
+        raise LookError("INVALID_FIELD", "英文内容须为对象")
+    names = {k: v[k] for k in ("name",) if v.get(k)}
+    return {**{k: _text(x, k, 80) for k, x in names.items()}, **_spec({k: x for k, x in v.items() if k not in names})}
+
+
+_SHAPES = {"traits": _traits, "fit": _fit, "claims": _claims, "tech": _tech, "dimNotes": _dim_notes, "terms": _rows("terms", ("zh", "en"), ("note",)),
+           "cases": _rows("cases", ("title", "scene", "motion"), ("use",)), "variants": _rows("variants", ("name", "keep", "change", "fit"), ("how",)),
+           "pairs": _rows("pairs", ("id", "why"), ("order",)), "en": lambda v: _en(v)}
+
+
 def _spec(raw: Any) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise LookError("INVALID_FIELD", "规格须为对象")
     out: dict[str, Any] = {}
     for k, v in raw.items():
-        if k in ("core", "adaptable", "free", "limits", "avoid", "checks", "judge", "prompts"):
+        if k in LISTS:
             if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v):
                 raise LookError("INVALID_FIELD", f"规格的 {k} 须为文字列表")
-            out[k] = [_text(x, k, 600) for x in v]
+            out[k] = [_text(x, k, 700) for x in v]
+        elif k in TEXTS:
+            out[k] = _text(v, k, TEXTS[k])
+        elif k in _SHAPES:
+            out[k] = _SHAPES[k](v)
         elif k == "dims":
             if not isinstance(v, dict) or set(v) - set(DIMS):
                 raise LookError("INVALID_FIELD", f"设计维度只能是 {'、'.join(DIMS)}")
@@ -241,14 +312,12 @@ def _spec(raw: Any) -> dict[str, Any]:
                 if not isinstance(p, dict) or not all(type(p.get(x)) in (int, float) for x in ("from", "to")) or not 0 <= p["from"] < p["to"] <= 1:
                     raise LookError("INVALID_FIELD", "动作阶段须写 0 到 1 之间的起止比例")
                 rows.append({"from": p["from"], "to": p["to"], "action": _text(p.get("action"), "action", 300),
-                             **({"trigger": _text(p["trigger"], "trigger", 200)} if p.get("trigger") else {})})
+                             **{x: _text(p[x], x, 300) for x in ("trigger", "state", "purpose", "how", "sound") if p.get(x)}})
             out[k] = rows
         elif k in ("palette", "timing", "rules"):
             if not isinstance(v, (dict, list)):
                 raise LookError("INVALID_FIELD", f"规格的 {k} 格式不对")
             out[k] = v
-        elif k in ("strategy", "soundNote"):
-            out[k] = _text(v, k, 800)
         else:
             raise LookError("INVALID_FIELD", f"规格不认识字段 {k}")
     return out
@@ -498,6 +567,18 @@ def sketch(root: Path, a: dict[str, Any], index: dict[str, dict] | None = None, 
     return None
 
 
+def facts(root: Path) -> dict[str, dict[str, Any]]:
+    """从源码和画面里测出来的客观事实（由 tools/look_facts.py 生成），带源码摘要，可判断是否过期。"""
+    f = base(root) / "facts.json"
+    if not f.is_file():
+        return {}
+    key = (str(f), f.stat().st_mtime_ns)
+    if key not in _FACTS_CACHE:
+        _FACTS_CACHE.clear()
+        _FACTS_CACHE[key] = read_json(f, {}) or {}
+    return _FACTS_CACHE[key]
+
+
 def tech_index(root: Path) -> dict[str, dict[str, Any]]:
     """技术示例里已经渲染出视频的清单（由 tools/look_tech.py 生成）。"""
     d = read_json(base(root) / "techdemos" / "index.json", {})
@@ -542,6 +623,7 @@ def add_evidence(root: Path, aid: str, row: dict[str, Any]) -> None:
         _cache._atomic_write_json(base(root) / "evidence" / f"{aid}.json", [*rows, {**row, "at": now(), "sampleSha": sample_sha(root, aid)}])
 
 
+_FACTS_CACHE: dict[tuple[str, int], dict[str, dict[str, Any]]] = {}
 STATE_NAMES = {"listed": "已收录", "specified": "规格完善", "sketched": "有效果示意", "previewable": "可动态预览", "copyable": "可换文案试演",
                "composable": "可组合调用", "agent": "Agent 已验证", "exported": "真实导出已验证"}
 

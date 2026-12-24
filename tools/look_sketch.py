@@ -52,6 +52,73 @@ def blocks(root: Path) -> dict[str, dict[str, Any]]:
     return out
 
 
+# ---------------------------------------------------------------- 实时运行
+
+STRING = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+HEX = re.compile(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})")
+CJK = re.compile(r"[\u3400-\u9fff]")
+LIVE_K = 3
+
+
+def literals(code: str) -> list[dict[str, Any]]:
+    """源码里能换的东西：画面上的文字和颜色。同一个字面量出现几次就一起换，保证前后一致。"""
+    found: dict[tuple[str, str], dict[str, Any]] = {}
+    for m in STRING.finditer(code):
+        raw, before = m[1], code[max(0, m.start() - 60):m.start()]
+        if re.search(r"S3?\($", before) and re.fullmatch(r"S\d{3,5}", raw):
+            continue
+        if HEX.fullmatch(raw):
+            kind = "color"
+        elif raw and (CJK.search(raw) or re.search(r"(?:txt|typed)\($", before)):
+            kind = "text"
+        else:
+            continue
+        row = found.setdefault((kind, raw), {"type": kind, "default": json.loads(f'"{raw}"'), "raw": raw, "count": 0, "use": set()})
+        row["count"] += 1
+        if kind == "color":
+            call = re.findall(r"([A-Za-z_.]+)\((?:[^()]|\([^()]*\))*$", before)
+            row["use"].add("bg" if call[-1:] == ["bg"] or before.rstrip().endswith("s.bg = [") else "text" if call[-1:] and call[-1].endswith("txt") else "shape")
+    n = {"text": 0, "color": 0}
+    out = []
+    for row in found.values():
+        n[row["type"]] += 1
+        use = row.pop("use")
+        if row["type"] == "color":
+            row |= {"key": f"c{n['color']}", "label": "底色" if "bg" in use else "文字颜色" if use == {"text"} else "图形颜色"}
+        else:
+            size = len(row["default"])
+            row |= {"key": f"x{n['text']}", "label": f"文字「{row['default'][:8]}」", "max": max(size + 2, round(size * 1.6))}
+        out.append(row)
+    return out
+
+
+def live_manifest(root: Path, sid: str) -> dict[str, Any] | None:
+    """把一条示意当作可运行的样片来用。只列出逐条试改过、画面确实会变的参数。"""
+    b = blocks(root).get(sid)
+    if not b:
+        return None
+    f = (lib.facts(root).get(sid) or {})
+    fresh = f.get("sha") == b["sha"]
+    ok = set(f.get("params") or []) if fresh else set()
+    a = lib.baseline(root).get(sid) or {}
+    return {"id": sid, "title": a.get("name", sid), "kind": "style", "sketch": True, "duration": SEC, "poster": 2.4, "mode": "sketch", "seekable": True, "aspects": ["16:9"],
+            "scale": LIVE_K if fresh and f.get("sharp") else 1, "three": b["three"], "tech": ["Three.js"] if b["three"] else ["Canvas 2D"], "sha": b["sha"],
+            "params": [{k: v for k, v in p.items() if k in ("key", "label", "type", "default", "max")} for p in literals(b["code"]) if p["key"] in ok]}
+
+
+def live_scripts(root: Path, m: dict[str, Any], params: dict[str, Any], scale: int | None = None) -> list[str]:
+    """实时页要按顺序装入的脚本。换文案和颜色是在源码里替换字面量，不做运行时猜测。"""
+    code, changed = blocks(root)[m["id"]]["code"], []
+    swap = {p["raw"]: json.dumps(params[p["key"]], ensure_ascii=False)[1:-1] for p in literals(code) if p["key"] in params and params[p["key"]] != p["default"]}
+    changed = [params[p["key"]] for p in literals(code) if p["type"] == "text" and p["key"] in params and params[p["key"]] != p["default"]]
+    if swap:
+        code = STRING.sub(lambda q: f'"{swap[q[1]]}"' if q[1] in swap else q[0], code)
+    three = [(lib.base(root) / "samples/_runtime/three.min.js").read_text(encoding="utf-8")] if m["three"] else []
+    init = f"window.AVS_K = {scale or m['scale']}; window.AVS_ID = {json.dumps(m['id'])}; window.AVS_CHANGED = {json.dumps(changed, ensure_ascii=False)};"
+    return [*three, (lib.base(root) / "samples/_runtime/runtime.js").read_text(encoding="utf-8"),
+            init + (folder(root) / "kit.js").read_text(encoding="utf-8") + "\n" + code, (folder(root) / "live.js").read_text(encoding="utf-8")]
+
+
 def page(root: Path, ids: list[str], out: Path) -> None:
     src = blocks(root)
     if missing := [i for i in ids if i not in src]:
