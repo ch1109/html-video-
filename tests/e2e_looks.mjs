@@ -45,7 +45,7 @@ const suites = {
     await p.tap(".lk-bar [data-a=mark]"); ok("跳到关键帧", (await now(p)) !== a);
     await p.fill(".lk-bar input", "4"); ok("拖动进度", (await now(p)) === 4);
     await p.tap('.lk-track [data-ph="2"]'); ok("点阶段跳转", Math.abs((await now(p)) - 2.5) < 0.02);
-    ok("当前阶段在下方同步标出", await p.$eval('.lk-phases [data-ph="2"]', (n) => n.hasAttribute("data-on")));
+    ok("当前阶段在预览下标出", await p.$eval('.lk-track [data-ph="2"]', (n) => n.hasAttribute("data-on")));
     await p.tap("#lk-read .lk-t"); ok("正文里的时间可跳转", Math.abs((await now(p)) - 1.25) < 0.02);
     await p.select("[data-rate]", "0.25"); await p.tap(".lk-bar [data-a=again]"); await wait(1200);
     const slow = await now(p); ok("0.25 倍速", slow > 0.1 && slow < 0.6, String(slow));
@@ -105,7 +105,7 @@ const suites = {
   },
   async use() {
     const p = await open("#looks?id=S201"); await wait(1500);
-    await p.fill("#lk-suit", "用数据说明五个城市的销量排名变化，前十年上海领先，后来被杭州反超"); await p.tap(".lk-suit .btn");
+    await p.tap(".lk-more:has(#lk-suit) summary"); await p.fill("#lk-suit", "用数据说明五个城市的销量排名变化，前十年上海领先，后来被杭州反超"); await p.tap(".lk-suit .btn");
     ok("主题适配给出判断", await p.until(() => document.querySelector(".lk-verdict")));
     await p.tap("[data-a=ask]"); ok("可复制问题给 Agent", await p.until(() => window.__copied.length));
     await p.tap("[data-a=clone]"); ok("下载原始模板", await p.until(() => document.querySelector(".lk-out").textContent.includes("已下载"), 30000), await p.$eval(".lk-out", (n) => n.textContent));
@@ -119,6 +119,7 @@ const suites = {
   async kinds() {
     for (const id of ["S010", "E001", "E030", "T025", "T030"]) {
       const p = await open(`#looks?id=${id}`); await wait(1800);
+      ok(`${id} 不再出现已去掉的部分`, await p.evaluate(() => !document.querySelector("#lk-phase,#lk-build,#lk-rel,#lk-vars,.lk-origin") && Boolean(document.querySelector("#lk-scene"))));
       ok(`${id} 能打开且没有报错`, !p.errors.length, p.errors.join(" | "));
       if (id[0] === "T") { await p.tap('[data-demo]:not([aria-pressed="true"])'); await p.tap("[data-code]"); ok(`${id} 示例可换、源码可看`, await p.until(() => document.querySelector(".lk-demo-code pre")?.textContent.length > 100)); }
       else ok(`${id} 画面实时运行`, (await p.$$eval(".lk-stage iframe", (n) => n.length)) > 0 && (await now(p)) > 0);
@@ -128,7 +129,7 @@ const suites = {
   async layout() {
     for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const id of ["S207", "E001", "T025"]) {
       const p = await open(`#looks?id=${id}`, w, h); await wait(900);
-      const wide = await p.evaluate(() => { const lim = document.documentElement.clientWidth; return [...document.querySelectorAll(".lk-page *")].filter((n) => { const r = n.getBoundingClientRect(); return r.width && r.right > lim + 2 && !n.closest(".lk-nav,.lk-scroll,.lk-curve,.lk-kinds,.lk-stage"); }).slice(0, 3).map((n) => n.className || n.tagName); });
+      const wide = await p.evaluate(() => { const lim = document.documentElement.clientWidth; return [...document.querySelectorAll(".lk-page *")].filter((n) => { const r = n.getBoundingClientRect(); return r.width && r.right > lim + 2 && !n.closest(".lk-nav,.lk-scroll,.lk-kinds,.lk-stage"); }).slice(0, 3).map((n) => n.className || n.tagName); });
       ok(`${id} ${w} 宽不溢出`, !wide.length, wide.join("、"));
       await p.close();
     }
