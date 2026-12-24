@@ -905,7 +905,7 @@ def _look_ops() -> list[Op]:
         "note": {"type": "string", "maxLength": 400}}, ("entries",)),
         "description": "主风格 + 借用维度 + 动效 + 锁定。优先级：锁定 > 时间段 > 镜头 > 幕 > 整部"}
     intent = {**_obj({k: {"type": "array", "items": {"enum": list(v)}} for k, v in (
-        ("contents", look_recommend.CONTENTS), ("moods", look_recommend.MOODS), ("keep", look_recommend.KEEP), ("avoid", look_recommend.CONCEPTS))}
+        ("contents", look_recommend.CONTENTS), ("moods", look_recommend.MOODS), ("subjects", look_recommend.SUBJECTS), ("avoidSubjects", look_recommend.SUBJECTS), ("keep", look_recommend.KEEP), ("avoid", look_recommend.CONCEPTS))}
         | {"avoidFeel": {"type": "array", "items": S_STR}, "aspect": S_STR}),
         "description": "你对用户意图的理解；不填则用本地规则从 text 里识别"}
 

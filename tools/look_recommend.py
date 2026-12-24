@@ -14,11 +14,11 @@ MOODS: dict[str, tuple[str, ...]] = {
     "克制": ("克制", "极简", "简约", "简洁", "干净", "留白", "低调"), "高级": ("高级", "质感", "精致", "高端", "奢", "考究"),
     "年轻": ("年轻", "新鲜", "潮", "现代", "时髦"), "活泼": ("活泼", "轻快", "俏皮", "明亮", "欢快"),
     "温暖": ("温暖", "暖", "亲切", "温馨", "柔和"), "冷静": ("冷静", "理性", "清晰", "专业"),
-    "科技": ("科技", "未来", "赛博", "数码", "智能"), "怀旧": ("怀旧", "复古", "老", "年代感", "胶片"),
+    "科技": ("科技", "未来", "赛博", "数码", "智能"), "怀旧": ("怀旧", "复古", "老式", "老旧", "老派", "老照片", "老电影", "年代感", "胶片"),
     "东方": ("东方", "国风", "中式", "传统", "水墨", "古典"), "手作": ("手作", "手绘", "手工", "纸", "质朴"),
     "戏剧": ("戏剧", "张力", "震撼", "冲击", "电影感", "大气"), "神秘": ("神秘", "悬疑", "暗黑", "诡"),
     "梦幻": ("梦幻", "唯美", "浪漫", "诗意"), "权威": ("权威", "严谨", "可信", "官方", "正式", "庄重"),
-    "有趣": ("有趣", "幽默", "好玩", "搞怪", "趣味"), "杂志": ("杂志", "编辑", "排版", "刊物", "版面"),
+    "有趣": ("有趣", "幽默", "好玩", "搞怪", "搞笑", "趣味"), "杂志": ("杂志", "编辑", "排版", "刊物", "版面"),
     "治愈": ("治愈", "放松", "安静", "舒缓", "平静"), "热烈": ("热烈", "热血", "激情", "燃", "热闹"),
     "前卫": ("前卫", "先锋", "实验", "大胆", "个性"),
 }
@@ -43,6 +43,18 @@ CONCEPTS: dict[str, tuple[str, ...]] = {
     "旋转": ("旋转",), "打字机": ("打字", "逐行输出", "光标"), "撞色": ("撞色", "高饱和", "红黄"), "玻璃": ("玻璃", "磨砂"), "水墨": ("水墨", "墨迹", "墨色"),
     "滚动": ("滚动", "纵向接力", "视差"), "拼贴": ("拼贴", "撕纸", "贴纸", "剪报"), "黑底": ("黑底", "纯黑", "暗色", "深色底", "黑场"), "网格": ("网格",),
     "人物": ("人偶", "立绘", "角色"), "散落": ("落字", "落在", "散落", "碰撞", "重力"),
+}
+# 用户点名想看到的画面。左边是说法，右边两组：用户会怎么说、资产文字里怎么写。用双字词，免得“海报”“上海”误中
+SUBJECTS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "星空": (("星空", "星星", "银河", "星河", "宇宙", "太空"), ("星空", "星河", "星球", "宇宙", "太空", "银河")),
+    "海洋": (("海洋", "大海", "深海", "海底", "海边", "海浪"), ("深海", "海洋", "水母", "海浪", "冰川")),
+    "水面": (("湖", "水面", "涟漪", "池塘", "河流", "溪"), ("湖", "涟漪", "水面", "锦鲤", "静水", "倒映")),
+    "雨": (("下雨", "雨天", "雨夜", "雨声", "雨滴"), ("雨滴", "雨夜")), "雪": (("下雪", "雪天", "雪景", "落雪", "雪山", "滑雪"), ("落雪", "雪中", "滑雪", "雪花")),
+    "森林": (("森林", "树林", "大树", "树木"), ("森林", "树冠", "树木", "枝条", "生长之树")), "花草": (("花草", "鲜花", "花朵", "花园", "樱花", "草原", "草地"), ("花园", "樱花", "花瓣", "草原", "蒲公英", "苔藓", "花叶", "草浪")),
+    "天空": (("天空", "云海", "云朵", "日出", "日落", "夕阳", "晚霞"), ("云海", "云层", "日出", "蓝天", "极光", "夕阳", "落日")),
+    "沙漠": (("沙漠", "沙丘"), ("沙丘", "流沙")), "夜晚": (("夜晚", "夜色", "夜空", "深夜", "萤火虫"), ("夜", "萤火虫", "天灯", "星空", "星河")),
+    "房间": (("房间", "小屋", "室内", "家里"), ("房间", "小屋", "窗景", "剖屋")),
+    "风景": (("风景", "景色", "山水", "大自然"), ("云海", "草原", "湖泊", "沙丘", "森林", "海洋", "深海", "星河", "极光", "樱花", "山水", "田园")),
 }
 SPOKEN = {"翻页": ("翻页", "翻书", "翻面", "翻转"), "三维": ("三维", "3d", "立体"), "卡通": ("卡通", "幼稚", "低幼", "像素", "漫画"),
           "闪烁": ("闪", "频闪"), "撞色": ("撞色", "花哨", "艳"), "弹跳": ("弹跳", "弹来弹去", "q弹"), "粒子": ("粒子",), "黑底": ("黑底", "太暗", "暗色", "深色")}
@@ -90,6 +102,20 @@ def asset_text(a: dict[str, Any]) -> str:
     return " ".join(str(a.get(k) or "") for k in ("name", "visual", "action", "constraint", "category", "use", "role"))
 
 
+# 风格名字里会直接出现、但不属于上面几张表的说法
+NAMED = ("体育", "赛事", "像素", "赛博", "敦煌", "剪纸", "皮影", "黑板", "木偶", "黏土", "毛毡", "乐高", "积木", "万圣", "情人节", "毕业", "地图", "漫画", "绘本", "水彩", "油画", "素描")
+
+
+def named_words(text: str) -> list[str]:
+    """用户说的词若正好在风格名字里，是最直接的线索。只认已知词，不拿任意字去碰。"""
+    known = {w for table in (MOODS, CONTENTS, CONCEPTS) for ws in table.values() for w in ws} | set(NAMED)
+    return sorted(w for w in known if len(w) > 1 and w in text)
+
+
+def _subjects(text: str, side: int) -> list[str]:
+    return [k for k, pair in SUBJECTS.items() if any(w in text for w in pair[side])]
+
+
 def asset_concepts(a: dict[str, Any]) -> set[str]:
     out = concepts_in(" ".join(str(a.get(k) or "") for k in ("name", "visual", "action")))
     if set(a.get("tech") or []) & {"Three.js", "Blender", "React Three Fiber"}:
@@ -100,12 +126,14 @@ def asset_concepts(a: dict[str, Any]) -> set[str]:
 def parse(text: str) -> dict[str, Any]:
     """一句话 → 结构化意图。没认出的词原样返回，不猜。"""
     low = text.lower().strip()
-    avoid_c, avoid_feel, spans = set(), [], []
+    avoid_c, avoid_feel, avoid_s, spans = set(), [], [], []
     for m in NEGATION.finditer(low):
         phrase = m[1]
         hit = concepts_in(phrase) | {c for c, ws in SPOKEN.items() if any(w in phrase for w in ws)}
         feel = [k for k in AVOID_FEEL if k in phrase]
-        if hit or feel:
+        subj = _subjects(phrase, 0)
+        avoid_s += subj
+        if hit or feel or subj:
             avoid_c |= hit
             avoid_feel += feel
             spans.append(m.span())
@@ -118,19 +146,21 @@ def parse(text: str) -> dict[str, Any]:
     moods = [k for k, ws in MOODS.items() if any(w in rest for w in ws)]
     contents = [k for k, ws in CONTENTS.items() if any(w in rest for w in ws)]
     keep = [k for k, (ws, _) in KEEP.items() if any(w in rest for w in ws)]
+    subjects = [k for k in _subjects(rest, 0) if k not in avoid_s]
     aspect = "9:16" if re.search(r"竖屏|竖版|9[:：]16|手机", rest) else "16:9" if re.search(r"横屏|横版|16[:：]9", rest) else ""
     ids = re.findall(r"\b[se]\d{3}\b", rest)
-    return {"text": text, "contents": contents, "moods": moods, "keep": keep, "avoid": sorted(avoid_c), "avoidFeel": list(dict.fromkeys(avoid_feel)),
-            "aspect": aspect, "ids": [i.upper() for i in ids], "understood": bool(moods or contents or keep or avoid_c or avoid_feel or ids)}
+    return {"text": text, "contents": contents, "moods": moods, "words": named_words(rest), "subjects": subjects, "avoidSubjects": list(dict.fromkeys(avoid_s)), "keep": keep, "avoid": sorted(avoid_c), "avoidFeel": list(dict.fromkeys(avoid_feel)),
+            "aspect": aspect, "ids": [i.upper() for i in ids], "understood": bool(moods or contents or subjects or avoid_s or named_words(rest) or keep or avoid_c or avoid_feel or ids)}
 
 
 def _clean_intent(raw: dict[str, Any]) -> dict[str, Any]:
     out = {"text": str(raw.get("text") or "")[:500], "aspect": raw.get("aspect") or "", "ids": raw.get("ids") or [], "understood": True}
-    for k, allowed in (("contents", CONTENTS), ("moods", MOODS), ("keep", KEEP), ("avoid", CONCEPTS)):
+    for k, allowed in (("contents", CONTENTS), ("moods", MOODS), ("subjects", SUBJECTS), ("avoidSubjects", SUBJECTS), ("keep", KEEP), ("avoid", CONCEPTS)):
         v = raw.get(k) or []
         if not isinstance(v, list) or (bad := [x for x in v if x not in allowed]):
             raise lib.LookError("INVALID_INTENT", f"{k} 只能取：{'、'.join(allowed)}" + (f"；不认识 {'、'.join(map(str, bad))}" if isinstance(v, list) else ""))
         out[k] = v
+    out["words"] = named_words(out["text"]) if not (out["avoid"] or out["avoidSubjects"] or raw.get("avoidFeel")) else []
     out["avoidFeel"] = [str(x) for x in raw.get("avoidFeel") or []]
     return out
 
@@ -166,22 +196,30 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
         for k in caps:
             caps[k] = min(caps[k], r.get("max" + k.capitalize(), 3))
     rows, blocked = [], 0
+    floor = 1.5 if it["contents"] else 1.0  # 没说内容时，对上一种感觉（1.3 分）就值得看
     for i, a in assets.items():
         f = {**(fx.get(i) or {"moods": [], "density": 2, "energy": 2, "formality": 2, "contents": []})}
         tags = [t for t in a.get("tags") or []]
         f["moods"] = list(dict.fromkeys([*f["moods"], *[t for t in tags if t in MOODS]]))
         f["contents"] = list(dict.fromkeys([*f["contents"], *[t for t in tags if t in CONTENTS]]))
-        own = asset_concepts(a)
+        own, seen = asset_concepts(a), set(_subjects(f"{a['name']} {a.get('visual') or ''}", 1))
         for e in a.get("effects") or []:
             own |= asset_concepts(lib.get(root, e))
-        if own & set(it["avoid"]) or i in ban_names or ban_moods & set(f["moods"]) or any(f[k] > caps[k] for k in caps):
+        # 点名要“像素”、只是不要“漫画”时，同属一个概念的像素风格不该一起排除
+        clash = {k for k in own & set(it["avoid"]) if not any(w in CONCEPTS[k] and w in a["name"] for w in it["words"])}
+        if clash or seen & set(it["avoidSubjects"]) or i in ban_names or ban_moods & set(f["moods"]) or any(f[k] > caps[k] for k in caps):
             blocked += 1
             continue
         c, m = set(it["contents"]) & set(f["contents"]), set(it["moods"]) & set(f["moods"])
         score = 2.4 * len(c) - (1.6 if it["contents"] and not c else 0) + 1.3 * len(m) + 0.5 * len(bonus & set(f["moods"]))
+        shown = [k for k in it["subjects"] if k in seen]
+        score += 1.8 * len(shown)
         if "沉闷" in it["avoidFeel"] and f["energy"] == 1:
             score -= 0.8
-        why = []
+        why = [f"画面里就有{'、'.join(shown)}"] if shown else []
+        if name := [w for w in it["words"] if w in a["name"].lower()]:
+            score += 2.6 if c else 4 + (1.6 if it["contents"] else 0)  # 点名的画风，不因内容标签没写到而扣分
+            why.insert(0, f"本来就是“{name[0]}”风格")
         if c:
             why.append(f"适合{'、'.join(sorted(c))}内容")
         if m:
@@ -211,7 +249,7 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
         if i in it["ids"]:
             score += 10
             why.insert(0, "你点名的编号")
-        if score > 1.5 and why:
+        if score > floor and why:
             rows.append({"id": i, "score": score + plus, "asset": a, "facets": f, "why": why, "cost": cost, "costNote": cost_note, "conditions": cond})
     rows.sort(key=lambda r: (-r["score"], r["id"]))
     picked: list[dict[str, Any]] = []
@@ -241,10 +279,10 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
         items.append({"id": a["id"], "revision": a["revision"], "name": a["name"], "visual": a.get("visual"), "why": r["why"], "difference": diff, "conditions": r["conditions"],
                       "risks": risk, "cost": r["cost"], "costNote": r["costNote"], "hasSample": a["id"] in smp, "effects": a.get("effects") or [],
                       "score": round(r["score"], 2), "basis": "属性由 AI 推断"})
-    heard = [f"内容：{'、'.join(it['contents'])}"] * bool(it["contents"]) + [f"感觉：{'、'.join(it['moods'])}"] * bool(it["moods"]) + [KEEP[k][1] for k in it["keep"]] \
-        + [f"不要：{'、'.join([*it['avoid'], *[w.removeprefix('气质:') for w in it['avoidFeel']]])}"] * bool(it["avoid"] or it["avoidFeel"])
+    heard = [f"内容：{'、'.join(it['contents'])}"] * bool(it["contents"]) + [f"感觉：{'、'.join(it['moods'])}"] * bool(it["moods"]) + [f"画面：{'、'.join(it['subjects'])}"] * bool(it["subjects"]) + [KEEP[k][1] for k in it["keep"]] \
+        + [f"不要：{'、'.join([*it['avoid'], *it['avoidSubjects'], *[w.removeprefix('气质:') for w in it['avoidFeel']]])}"] * bool(it["avoid"] or it["avoidSubjects"] or it["avoidFeel"])
     return {"intent": it, "heard": heard, "excluded": blocked, "items": items,
-            "message": "" if items else "按这些条件没有合适的，试着去掉一两个限制。"}
+            "message": "" if items else "按这些条件没有合适的，试着去掉一两个限制。" if it["contents"] or it["moods"] or it["subjects"] or it["words"] or it["keep"] else "只听到了不要什么。再补一句是什么内容，或想要什么感觉。"}
 
 
 def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:

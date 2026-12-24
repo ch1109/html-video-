@@ -334,6 +334,23 @@ def test_recommend_understands_everyday_wording():
         assert look_recommend.recommend(ROOT, q)["items"], q
 
 
+def test_recommend_by_feeling_or_picture_alone():
+    from tools import look_recommend as r
+    assert all("治愈" in " ".join(i["why"]) for i in r.recommend(ROOT, "治愈的短片")["items"]) and r.recommend(ROOT, "治愈的短片")["items"]
+    d = r.recommend(ROOT, "想做一个讲星空和海洋的安静短片，不要霓虹")
+    assert d["intent"]["subjects"] == ["星空", "海洋"] and len(d["items"]) == 3
+    assert any("星空" in w or "海洋" in w for i in d["items"] for w in i["why"])
+    no = r.parse("安静的风景，不要下雪")
+    assert "雪" in no["avoidSubjects"] and "雪" not in no["subjects"]
+    assert r.parse("上海的活动海报")["subjects"] == []
+    first = {q: r.recommend(ROOT, q)["items"][0]["name"] for q in ("圣诞祝福", "热血的体育比赛")}
+    assert "圣诞" in first["圣诞祝福"] and "体育" in first["热血的体育比赛"]
+    assert "怀旧" not in r.parse("合同条款里的坑，提醒老板")["moods"]
+    assert "像素" in r.recommend(ROOT, "像素风的故事，不要漫画")["items"][0]["name"]
+    assert r.recommend(ROOT, intent={"subjects": ["海洋"]})["items"]
+    assert "再补一句" in r.recommend(ROOT, "不要霓虹")["message"]
+
+
 # ---------------------------------------------------------------- 效果示意
 
 def test_every_style_and_effect_has_something_to_watch():
