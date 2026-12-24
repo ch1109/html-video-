@@ -389,6 +389,12 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
     ban = {c for c in it["avoid"]}
     also = [{"id": r["id"], "name": every[r["id"]]["name"], "kind": every[r["id"]]["kind"], "line": lib.line(every[r["id"]]), "why": r["why"]}
             for r in said.values() if r["id"][0] in "ENT" and not asset_concepts(every[r["id"]]) & ban][:4]
+    # 选中的风格常配哪个动作，一并带出来；只是可选，不会自动加进作品
+    for i in items:
+        for e in i["effects"]:
+            if len(also) < 5 and e in every and e not in {x["id"] for x in also} and not asset_concepts(every[e]) & ban:
+                also.append({"id": e, "name": every[e]["name"], "kind": "effect", "line": lib.line(every[e]), "why": [f"可以配在「{i['name']}」里，不是必须"]})
+                break
     return {"intent": it, "heard": heard, "excluded": blocked, "items": items, "also": also, "dims": dims,
             "message": "" if items or also else "按这些条件没有合适的，试着去掉一两个限制。" if it["contents"] or it["moods"] or it["subjects"] or it["words"] or it["keep"] else "只听到了不要什么。再补一句是什么内容，或想要什么感觉。"}
 

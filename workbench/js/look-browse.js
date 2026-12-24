@@ -143,7 +143,7 @@ export function discover(v, dialogs) {
       if (n !== seq || !body.isConnected) return;
       hits = r.items;
       // 在某个库里搜不到、别处有时，直接到全部里看
-      if (!["discover", "mine", "tech"].includes(m.d) && hits.length && !scope().flat().length) Object.assign(m, { d: "discover", l: "", s: "" });
+      if (m.d !== "discover" && hits.length && !scope().flat().length) Object.assign(m, { d: "discover", l: "", s: "" });
       redraw();
     } catch (e) { ctx.toast(e.message, true); }
   }
@@ -206,6 +206,6 @@ function drawFound(host, v) {
       <h2><button type="button" data-open="${i.id}" data-dims="${(i.dims || []).join(",")}">${esc(i.name)}</button> <span class="mono">${i.id}</span> <small class="lk-tag">${esc(films[n].tag)}</small></h2>
       <p>${esc(i.why.join("；"))}。</p>
       <dl><dt>不同在</dt><dd>${esc(i.difference)}</dd>${i.conditions.length ? `<dt>前提</dt><dd>${esc(i.conditions.join("；"))}</dd>` : ""}${i.risks.length ? `<dt>要留意</dt><dd>${esc(i.risks.join("；"))}</dd>` : ""}<dt>制作成本</dt><dd>${esc(i.cost)}，${esc(i.costNote)}</dd></dl></article>`).join("")}</div>
-    ${r.also?.length ? `<div class="lk-also"><h2>也可以单独借用</h2><ul>${r.also.map((i) => `<li><button type="button" data-open="${i.id}"><b>${esc(i.name)}</b> <span class="lk-tag">${KIND[i.kind]}</span><small>${esc(i.line)}</small></button></li>`).join("")}</ul></div>` : ""}
+    ${r.also?.length ? `<div class="lk-also"><h2>也可以单独借用</h2><ul>${r.also.map((i) => `<li><button type="button" data-open="${i.id}"><b>${esc(i.name)}</b> <span class="lk-tag">${KIND[i.kind]}</span><small>${esc(i.line)}${i.why?.length ? `。${esc(i.why[0])}` : ""}</small></button></li>`).join("")}</ul></div>` : ""}
     <p class="lk-fine">推荐由本机规则按标签匹配，标签来自 AI 推断，未逐条经人确认。${canCompare.length > 1 ? `<button type="button" class="btn btn-sm" data-a="cmp3" data-ids="${canCompare.join(",")}">用同一段文案比较</button>` : ""}</p>`;
 }

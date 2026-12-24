@@ -1,5 +1,5 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,layout,memory,find]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,layout,memory,browse,find]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -84,10 +84,11 @@ const suites = {
     const p = await open("#looks?id=S207"); await p.until(() => document.querySelector("#lk-ptext").value.length > 500);
     await p.tap(".lk-acts [data-a=copy]"); await p.until(() => window.__copied.length);
     const main = (await p.evaluate(() => window.__copied.at(-1))) || "";
-    ok("一次点击复制复刻提示词", main.includes("## 时间轴") && main.length > 1500, String(main.length));
+    ok("一次点击复制通用提示词", main.length > 300 && !main.includes("起源"), main.slice(0, 200));
+    await p.tap("[data-a=copyrep]"); ok("复刻提示词也能一键复制", await p.until(() => window.__copied.at(-1).includes("## 时间轴") && window.__copied.at(-1).length > 1500));
     const seen = new Set();
     for (const k of await p.$$eval("[data-pk]", (n) => n.map((x) => x.dataset.pk))) {
-      const old = await p.val("#lk-ptext"); if (k !== "replica") { await p.tap(`[data-pk="${k}"]`); await p.until((o) => document.querySelector("#lk-ptext").value !== o, 5000, old); }
+      const old = await p.val("#lk-ptext"); if (k !== "general") { await p.tap(`[data-pk="${k}"]`); await p.until((o) => document.querySelector("#lk-ptext").value !== o, 5000, old); }
       seen.add(await p.val("#lk-ptext"));
     }
     ok("八种提示词各不相同", seen.size === 8, String(seen.size));
@@ -152,11 +153,35 @@ const suites = {
     ok("离开后不留多余画面", (await p.$$eval("iframe", (n) => n.length)) <= 1);
     await p.close();
   },
+  async browse() {
+    const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length > 200);
+    ok("九个去向", (await p.$$(".lk-domains button")).length === 9);
+    for (const d of ["style", "visual", "motion", "camera", "edit", "sound", "case", "mine"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.evaluate(() => document.querySelector(".lk-results").innerText.trim().length > 5)); }
+    await p.tap('.lk-domains [data-d="visual"]'); await p.tap('[data-l="V02"]'); await p.tap(".lk-subs button");
+    ok("条件写进网址", /d=visual&l=V02&s=/.test(await p.evaluate(() => location.hash)), await p.evaluate(() => location.hash));
+    const n = await p.$$eval(".lk-card", (x) => x.length), last = await p.$eval(".lk-card:last-child [data-open]", (x) => { x.scrollIntoView(); return x.dataset.open; });
+    await p.tap(".lk-card:last-child [data-open]"); await p.waitForSelector(".lk-page h1"); await p.tap("[data-a=back]"); await p.waitForSelector(".lk-domains");
+    ok("返回后条件和焦点还在", await p.until((a, b) => document.querySelectorAll(".lk-card").length === a && document.activeElement.dataset.open === b, 5000, n, last));
+    await p.tap('.lk-domains [data-d="discover"]'); await p.tap("[data-a=more]"); await p.tap('[data-on="ready:previewable"]'); await p.tap('[data-on="kind:style"]');
+    ok("多选条件叠加", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length === 15)); await p.tap('[data-off="kind:style"]');
+    ok("逐项撤销", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length === 23)); await p.tap('[data-off="ready:previewable"]');
+    await p.hover('.lk-card [data-open="S056"]'); await wait(120); const early = (await p.$$(".lk-pic video")).length; await wait(600);
+    ok("停一下才播，且只播一个", early === 0 && (await p.$$(".lk-pic video")).length === 1); await p.hover('.lk-card [data-open="S180"]'); await wait(700);
+    ok("换一张时前一张停下", (await p.$$(".lk-pic video")).length === 1);
+    await p.tap('.lk-card [data-copy="S056"]'); ok("卡片直接复制", await p.until(() => window.__copied.length === 1));
+    await p.tap('.lk-card [data-fav="S056"]'); await wait(400); await p.tap('.lk-domains [data-d="mine"]'); ok("收藏能在我的创作里找到", await p.until(() => document.querySelector('.lk-results [data-open="S056"]'))); await p.tap('.lk-card [data-fav="S056"]');
+    await p.tap('[data-l="seen"]'); ok("看过单独记", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length > 0));
+    for (const [q, id] of [["S002", "S002"], ["J Cut", "E010"], ["关门接开门", "E008"], ["声音先入", "E010"]]) { await p.fill("#lk-q", q); await wait(700); ok(`搜“${q}”`, (await p.$$eval(".lk-results [data-open]", (x) => x.map((y) => y.dataset.open))).includes(id)); }
+    await p.fill("#lk-q", "完全不存在的东西"); ok("搜不到时给出路", await p.until(() => document.querySelector('[data-a="noq"]')));
+    ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
+    const old = await open("#looks?plates=1"); ok("旧集锦入口仍可用", await old.until(() => document.querySelectorAll(".plate-gallery [id^=style-card]").length === 30, 15000)); await old.close();
+    for (const [w, h] of [[1024, 768], [390, 844]]) { const q = await open("#looks?d=visual&l=V02", w, h); await wait(600); ok(`发现页 ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector(".lk").scrollWidth <= document.querySelector(".lk").clientWidth + 1)); await q.close(); }
+  },
   async find() {
     for (const [say, hit] of [["我想找一个镜头不断向前穿越的效果", "S207"], ["我需要适合产品功能介绍的高级转场", ""], ["我想让数据像比赛一样动态变化", "S201"], ["我只想借鉴某种镜头推进方式", ""]]) {
       const p = await open("#looks"); await p.fill(".lk-ask textarea, .lk-ask input", say); await p.tap(".lk-ask .btn-primary, .lk-ask button");
-      const got = await p.until(() => document.querySelectorAll(".lk [data-open]").length > 0); await wait(600);
-      const ids = await p.$$eval(".lk [data-open]", (n) => [...new Set(n.map((x) => x.dataset.open))]);
+      const got = await p.until(() => document.querySelectorAll(".lk-three [data-open]").length > 0); await wait(600);
+      const ids = await p.$$eval(".lk-three [data-open], .lk-also [data-open]", (n) => [...new Set(n.map((x) => x.dataset.open))]);
       ok(`“${say}”有结果`, got && (!hit || ids.slice(0, 6).includes(hit)), ids.slice(0, 6).join(" "));
       await p.close();
     }

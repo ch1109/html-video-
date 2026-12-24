@@ -334,11 +334,12 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk-filter { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; min-height: 52px; }
 .lk-conds { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .lk-filter .lk-count { margin-left: 0; }
+.lk-conds:empty { display: none; }
 .lk-conds:not(:empty) + .lk-count { padding-left: 16px; border-left: 1px solid var(--line-strong); }
 .lk-filter > .btn { margin-left: auto; }
 .lk-morebox { display: grid; gap: 12px; padding: 4px 0 24px; }
-.lk-morebox fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.lk-morebox legend { float: left; width: 7.5em; padding: 4px 0 0; font-size: 13px; color: var(--ink-secondary); }
+.lk-morebox fieldset { position: relative; border: 0; margin: 0; padding: 0 0 0 7.5em; display: flex; flex-wrap: wrap; gap: 6px; }
+.lk-morebox legend { position: absolute; left: 0; top: 0; padding: 4px 0 0; font-size: 13px; color: var(--ink-secondary); }
 .lk-cards-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); gap: 28px 20px; }
 .lk-card { position: relative; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 210px; }
 .lk-card-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
@@ -421,7 +422,8 @@ p.lk-none { display: block; padding: 8px 0 0; }
   .lk-domains { margin-inline: -16px; padding-inline: 16px; }
   .lk-domains button { padding: 12px 0; }
   .lk-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  .lk-morebox legend { float: none; width: 100%; }
+  .lk-morebox fieldset { padding: 0; }
+  .lk-morebox legend { position: static; float: left; width: 100%; }
   :is(.lk-subs, .lk-morebox) button { min-height: 36px; }
   .lk-parts li, .lk-how > div { grid-template-columns: minmax(0, 1fr); }
   .lk-ab { grid-template-columns: minmax(0, 1fr); }

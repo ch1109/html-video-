@@ -70,10 +70,14 @@ export function promptDesk(host, v, d, setup) {
   marks(); options(); load();
   return {
     pick, get dims() { return [...st.dims]; },
-    refresh() { clearTimeout(timer); if (!st.dirty) timer = setTimeout(load, 400); else note.textContent = "你正在改这份提示词，设置的变化没有写进来"; },
+    refresh() {
+      clearTimeout(timer);
+      // 通用版不带具体文案。用户改了文字和颜色，就换到能写进这些改动的复刻版
+      const set = setup(); if (!st.dirty && st.kind === "general" && kinds.includes("replica") && (Object.keys(set.params || {}).length || set.duration)) return void pick("replica");
+      if (!st.dirty) timer = setTimeout(load, 400); else note.textContent = "你正在改这份提示词，设置的变化没有写进来"; },
     /** 首屏一键复制：默认取通用版，不受下方选中的种类影响 */
     async copyMain(want = "general") {
-      const set = setup(), kind = [want, "quick", "html"].find((k) => kinds.includes(k)) || kinds[0];
+      const set = setup(), custom = Object.keys(set.params || {}).length || set.duration, kind = [custom ? "replica" : want, want, "quick", "html"].find((k) => kinds.includes(k)) || kinds[0];
       const r = await looks.act("prompt", { id, kind, ...set, params: Object.fromEntries(Object.entries(set.params || {}).map(([k, x]) => [k, String(x).startsWith("data:") ? "1" : x])) });
       return copy(ctx, r.text, `已复制${d.promptNames[kind][0]}提示词，约 ${r.text.length} 字`);
     },
