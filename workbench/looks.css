@@ -11,7 +11,7 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk :is(button, summary, select, input, textarea):focus-visible, .lk-dialog :is(button, summary):focus-visible { outline: 2px solid var(--accent-crimson); outline-offset: 2px; }
 .lk .mono { color: var(--ink-muted); font-size: 12px; }
 .lk-fine, .lk-list-note { color: var(--ink-secondary); font-size: 12.5px; }
-.lk-link { border: 0; padding: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lk-link { border: 0; min-height: 24px; padding: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .lk-msg:not(:empty) { color: #A32A1C; font-size: 13px; }
 
 .lk-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 28px; }
@@ -173,7 +173,7 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk-sec-body i { font-style: normal; color: var(--ink-secondary); font-size: 12.5px; margin-right: 10px; }
 .lk-from { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--ink-muted); }
 .lk-empty { color: var(--ink-secondary); max-width: 46em; }
-.lk-t { border: 0; padding: 0 1px; background: none; color: var(--accent-crimson); cursor: pointer; font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: rgba(201, 59, 43, .35); text-underline-offset: 3px; }
+.lk-t { border: 0; min-height: 24px; padding: 0 1px; background: none; color: var(--accent-crimson); cursor: pointer; font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: rgba(201, 59, 43, .35); text-underline-offset: 3px; }
 .lk-t:hover { text-decoration-color: currentColor; }
 .lk-sw::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: 4px; vertical-align: -.05em; background: var(--c); border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(24, 24, 27, .18); }
 .lk-sw { white-space: nowrap; font-size: .92em; }
