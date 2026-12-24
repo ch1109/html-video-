@@ -37,5 +37,44 @@
     },
     "pass": true,
     "sheet": "/files/library/replicas/S213/round1.jpg"
+  },
+  {
+    "id": "S213",
+    "at": "2026-12-24T17:34:30",
+    "by": "独立子 Agent，只看提示词",
+    "round": 2,
+    "aspect": "16:9",
+    "prompt": "html",
+    "promptSha": "1dc774e10a740e6f",
+    "seconds": 8.0,
+    "rows": {
+      "structure": {
+        "value": 0.701,
+        "limit": 0.55,
+        "pass": true
+      },
+      "palette": {
+        "value": 0.985,
+        "limit": 0.6,
+        "pass": true
+      },
+      "motion": {
+        "value": 0.778,
+        "limit": 0.5,
+        "pass": true
+      },
+      "centre": {
+        "value": 0.047,
+        "limit": 0.08,
+        "pass": true
+      },
+      "beats": {
+        "value": 1.0,
+        "limit": 0.6,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "sheet": "/files/library/replicas/S213/round2.jpg"
   }
 ]

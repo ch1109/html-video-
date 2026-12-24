@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜索显微镜</title>
+<style>
+html,body{margin:0;height:100%;background:#eef3f0;overflow:hidden}
+body{display:grid;place-items:center}
+canvas{display:block;width:min(100vw,177.7778vh);height:auto;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="搜索显微镜动画"></canvas>
+<script>
+(() => {
+'use strict';
+// ===== 可替换内容：换词后命中、对齐、倍数、目录和计数都会重新计算 =====
+const QUERY = '光';
+const WORDS = ['光合作用','观察叶片','月光','叶绿体','光学镜头','阳光房','显微切片','荧光标记','根系'].slice(0, 12);
+
+const W = 1920, H = 1080, DUR = 9;
+const BG = '#eef3f0', INK = '#1f5a44', YEL = '#ffc83c', BAND = '#fff0c4', WHITE = '#ffffff';
+const FONT = '"Source Han Sans SC Heavy","Noto Sans SC Black","Noto Sans CJK SC Black","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+const FS = H * .05, GAP = H * .113;
+const CX = W * .66, CY = H * .5, R = H * .34, EDGE = H * .014, INNER = R - EDGE / 2;
+const T = { type:[.4, 1], hit:[.99, 1.27], gather:1.35, move:.65, lag:.09, lens:[1.9, 2.5],
+            view:[2.52, 7.29], step:.48, wide:[7.29, 8], count:[7.56, 7.98] };
+
+const ctx = document.getElementById('c').getContext('2d');
+const clamp = v => Math.min(1, Math.max(0, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 4);
+const lerp = (a, b, p) => a + (b - a) * p;
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+// 颜色直接混成不透明色，避免描边与填充叠加后边缘变深
+const mix = (a, b, p) => { const x = rgb(a), y = rgb(b); return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], p))).join()})`; };
+
+function setFont(s) { ctx.font = `900 ${s}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
+let midEm = .38;   // 字面中心到基线的距离（em）
+function text(str, x, cy, s, color) {
+  setFont(s);
+  ctx.fillStyle = ctx.strokeStyle = color;
+  ctx.lineWidth = s * .032; ctx.lineJoin = 'round';
+  ctx.strokeText(str, x, cy + midEm * s);
+  ctx.fillText(str, x, cy + midEm * s);
+}
+function rr(x, y, w, h, r, color) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = color; ctx.fill(); }
+
+let words = [], hits = [], qEm = 1, zView = 2, zWide = 1;
+const lensR = t => R * out(prog(t, ...T.lens));
+
+function layout() {
+  setFont(100);
+  const em = s => ctx.measureText(s).width / 100;
+  const m = ctx.measureText('国');
+  midEm = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 200;
+  qEm = em(QUERY);
+  const rows = Math.ceil(WORDS.length / 3);
+  const jx = [0, .34, .74, .28, .16, .42, .06, .52, 1], jy = [.1, -.55, .5, -.1, -.5, .45, 0, .5, -.5];
+  words = WORDS.map((s, i) => {
+    const col = i % 3, row = Math.floor(i / 3), w = em(s) * FS;
+    const colL = W * [.08, .36, .70][col], colR = W * [.30, .62, .92][col];
+    const x = colL + Math.max(0, colR - colL - w) * jx[i % 9];
+    const top = H * .335, bottom = H * .845;
+    const y = (rows > 1 ? lerp(top + 14, bottom - 14, row / (rows - 1)) : H * .59) + jy[i % 9] * 26;
+    const at = QUERY ? s.indexOf(QUERY) : -1;
+    const o = { s, x, y, w, hit: at >= 0, marks: [] };
+    if (o.hit) {
+      for (let k = at; k >= 0; k = s.indexOf(QUERY, k + QUERY.length)) o.marks.push(em(s.slice(0, k)));
+      o.anchor = o.marks[0] + qEm / 2;           // 对齐锚点：命中字的中心（em）
+      o.ext = Math.max(o.anchor, em(s) - o.anchor);
+    }
+    return o;
+  });
+  hits = words.filter(o => o.hit);
+  const safe = INNER - 14, half = FS * .47, mid = (hits.length - 1) / 2;
+  zView = Math.min(2, ...hits.map(o => safe / Math.hypot(o.ext * FS, half)));
+  zWide = Math.min(zView, ...hits.map((o, i) => safe / Math.hypot(o.ext * FS, Math.abs(i - mid) * GAP + half)));
+  hits.forEach((o, i) => {
+    o.i = i;
+    o.depart = T.gather + i * (hits.length > 1 ? Math.min(T.lag, .36 / (hits.length - 1)) : 0);
+    // 镜片边缘碰到这个词之前，镜片外的原词必须已经淡完
+    const near = Math.max(0, i * GAP - FS / 2);
+    const p = 1 - Math.pow(1 - clamp((near - EDGE) / R), 1 / 4);
+    o.gone = Math.min(2.16, lerp(...T.lens, p));
+  });
+}
+
+// 命中词锚点位置：先纵向错开，再水平滑入同一竖轴，互不穿插
+function anchorAt(o, t) {
+  const p = inOut(prog(t, o.depart, o.depart + T.move));
+  const sx = o.x + o.anchor * FS;
+  return [lerp(sx, CX, p * p), lerp(o.y, CY + o.i * GAP, 1 - (1 - p) * (1 - p))];
+}
+
+function hitWord(o, ax, cy, s, ink, yellow, grow) {
+  const x = ax - o.anchor * s;
+  if (grow > 0) for (const k of o.marks) {
+    const w = (qEm + .08) * s * grow, h = 1.12 * s * (.6 + .4 * grow);
+    rr(x + (k + qEm / 2) * s - w / 2, cy - h / 2, w, h, s * .14, yellow);
+  }
+  text(o.s, x, cy, s, ink);
+}
+
+// 查看进度：移动以各条的时间分界为中心，每条静止约 0.48 秒
+function cursor(t) {
+  const n = hits.length, slot = (T.view[1] - T.view[0]) / n, step = Math.min(T.step, slot / 2);
+  let c = 0;
+  for (let i = 1; i < n; i++) { const b = T.view[0] + i * slot; c += inOut(prog(t, b - step / 2, b + step / 2)); }
+  return c;
+}
+
+function searchBox(t) {
+  const a = out(prog(t, 0, .3)), x = W * .064, w = W * .32, h = H * .096, cy = H * .137, s = H * .048;
+  const line = mix(BG, INK, a);
+  ctx.beginPath(); ctx.roundRect(x + 3, cy - h / 2 + 3, w - 6, h - 6, h / 2 - 3);
+  ctx.fillStyle = mix(BG, WHITE, a); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = line; ctx.stroke();
+  ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x + 56, cy - 4, 17, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + 69, cy + 9); ctx.lineTo(x + 82, cy + 22); ctx.stroke();
+  const chars = [...QUERY], tx = x + 108;
+  const n = chars.filter((_, i) => t >= lerp(...T.type, (i + 1) / (chars.length + 1))).length;
+  const str = chars.slice(0, n).join('');
+  if (n) text(str, tx, cy, s, INK);
+  const typing = t >= T.type[0] && t < T.type[1];
+  if (t < T.gather && (typing || Math.floor(t / .2 + 1e-6) % 2 === 0)) {
+    setFont(s); rr(tx + ctx.measureText(str).width + (n ? 8 : 0), cy - s * .55, 5, s * 1.1, 2.5, line);
+  }
+}
+
+function candidates(t) {
+  const mark = out(prog(t, ...T.hit));
+  for (const o of words) if (!o.hit) {
+    const p = prog(t, T.gather, T.gather + .4), v = lerp(1, .36, mark) * (1 - p);
+    if (v > 0) text(o.s, o.x, o.y + H * .024 * p * p, FS, mix(BG, INK, v));
+  }
+  for (const o of hits) {
+    const v = 1 - prog(t, o.gone - .07, o.gone);
+    if (v > 0) { const [x, y] = anchorAt(o, t); hitWord(o, x, y, FS, mix(BG, INK, v), mix(BG, YEL, v), mark); }
+  }
+}
+
+function lens(t, c, wide) {
+  const r = lensR(t); if (r <= 0) return;
+  const k = r / R, edge = EDGE * k, inner = r - edge / 2, q = Math.SQRT1_2;
+  ctx.lineCap = 'round'; ctx.strokeStyle = INK;
+  ctx.lineWidth = 38 * k; ctx.beginPath();
+  ctx.moveTo(CX + (r + 18 * k) * q, CY + (r + 18 * k) * q); ctx.lineTo(CX + (r + 104 * k) * q, CY + (r + 104 * k) * q); ctx.stroke();
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(CX, CY, r, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = WHITE; ctx.fillRect(CX - r, CY - r, 2 * r, 2 * r);
+  const z = lerp(zView, zWide, wide), s = FS * z, bw = (qEm + .34) * s;
+  ctx.fillStyle = BAND; ctx.fillRect(CX - bw / 2, CY - r, bw, 2 * r);
+  const look = lerp(c, (hits.length - 1) / 2, wide);
+  for (const o of hits) {
+    const [ax, ay] = anchorAt(o, t);             // 与镜片外同一份坐标，只做放大
+    const y = CY + (ay - look * GAP - CY) * z;
+    if (Math.abs(y - CY) > r + s) continue;
+    const v = Math.max(lerp(.5, 1, clamp(1 - Math.abs(o.i - c))), lerp(.5, 1, wide));
+    hitWord(o, CX + (ax - CX) * z, y, s, mix(WHITE, INK, v), YEL, 1);
+  }
+  const g = ctx.createRadialGradient(CX, CY, Math.max(0, inner - 46 * k), CX, CY, inner);
+  g.addColorStop(0, 'rgba(31,90,68,0)'); g.addColorStop(1, 'rgba(31,90,68,.26)');
+  ctx.fillStyle = g; ctx.fillRect(CX - r, CY - r, 2 * r, 2 * r);
+  ctx.restore();
+
+  ctx.strokeStyle = INK; ctx.lineWidth = edge; ctx.beginPath(); ctx.arc(CX, CY, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = WHITE; ctx.lineWidth = 9 * k; ctx.beginPath();
+  ctx.arc(CX, CY, inner - 15 * k, Math.PI * 1.13, Math.PI * 1.37); ctx.stroke();
+}
+
+function directory(t, c, wide) {
+  const a = inOut(prog(t, 2.05, 2.5)); if (a <= 0) return;
+  const n = hits.length, gap = Math.min(H * .078, H * .6 / n), s = Math.min(H * .04, gap * .6);
+  const y0 = H * .54 - (n - 1) / 2 * gap, x = W * .08;
+  for (const o of hits) {
+    const v = Math.max(clamp(1 - Math.abs(o.i - c)), wide);
+    text(o.s, x, y0 + o.i * gap, s, mix(BG, INK, a * lerp(.5, 1, v)));
+  }
+  const b = a * (1 - wide);
+  if (b > 0) rr(x - 28, y0 + c * gap - s * .55, 9, s * 1.1, 4.5, mix(BG, YEL, b));
+}
+
+function counter(t) {
+  const chars = [...`${words.length} 个词，命中 ${hits.length} 个`];
+  const n = Math.floor(prog(t, ...T.count) * chars.length + 1e-6);
+  if (n) text(chars.slice(0, n).join(''), W * .065, H * .26, H * .037, INK);
+}
+
+function draw(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+  searchBox(t); candidates(t);
+  if (hits.length) {
+    const c = cursor(t), wide = inOut(prog(t, ...T.wide));
+    directory(t, c, wide); lens(t, c, wide);
+  }
+  counter(t);
+}
+
+window.__ready = false;
+window.seekTo = sec => { draw(Math.min(DUR, Math.max(0, Number(sec) || 0))); };
+
+document.fonts.ready.then(() => {
+  layout(); draw(0); window.__ready = true;
+  if (new URLSearchParams(location.search).get('export') === '1') return;
+  let start = null;
+  const loop = ts => { if (start === null) start = ts; draw(((ts - start) / 1000) % DUR); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+});
+})();
+</script>
+</body>
+</html>
