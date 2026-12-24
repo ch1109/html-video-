@@ -17,7 +17,7 @@ export function promptDesk(host, v, d, setup) {
   host.innerHTML = `<div class="lk-kinds" role="group" aria-label="提示词种类">${kinds.map((k) => `<button type="button" data-pk="${k}">${d.promptNames[k][0]}</button>`).join("")}</div>
     <div class="lk-desk"><div class="lk-desk-top"><p class="lk-desk-use"></p><div class="lk-tabs" role="group" aria-label="语言"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en"${d.prompts.en.length ? "" : " disabled"}>${d.prompts.en.length ? "English" : "英文待补"}</button></div></div>
       <div class="lk-desk-opts"></div>
-      <label class="sr-only" for="lk-ptext">提示词正文，可以直接修改</label><textarea id="lk-ptext" class="lk-ptext" spellcheck="false" rows="16"></textarea>
+      <label class="sr-only" for="lk-ptext">提示词正文，可以直接修改</label><textarea id="lk-ptext" class="lk-ptext" spellcheck="false" rows="7"></textarea>
       <div class="lk-desk-foot"><button type="button" class="btn btn-primary" data-p="copy">复制</button><button type="button" class="btn" data-p="save" hidden>保存我的修改</button><button type="button" class="btn btn-ghost" data-p="reset" hidden>恢复默认</button><span class="lk-fine lk-desk-note" role="status"></span></div></div>`;
   const $ = (s) => host.querySelector(s), box = $("#lk-ptext"), note = $(".lk-desk-note");
   let seq = 0, timer = 0;

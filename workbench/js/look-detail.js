@@ -1,4 +1,4 @@
-/** 详情页：首屏看效果、复制、应用；往下按风格、动效、技术三种结构展开。内容全部来自资产规格和实测数据。 */
+/** 详情页：首屏看效果、复制、应用；往下只放人要看的几句。制作细节留在规格里，供提示词和搜索使用，不在页面铺开。 */
 import { looks, esc } from "./look-api.js";
 import { lookStage, transport } from "./look-stage.js";
 import { getMix, patchMix, toggleBorrow } from "./look-mix.js";
@@ -46,9 +46,6 @@ export async function detailView(v, id) {
   }
   const list = (rows, cls = "") => `<ul class="${cls}">${rows.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`;
   const block = (title, rows, cls) => rows?.length ? `<div><h3>${title}</h3>${list(rows, cls)}</div>` : "";
-  const from = (k) => spec.claims?.[k] ? `<span class="lk-from">${esc(d.claimNames[spec.claims[k]])}</span>` : "";
-  const thumbs = (rows, extra = () => "") => `<ul class="lk-thumbs">${rows.map((r) => `<li><button type="button" data-open="${r.id}">${r.poster ? `<img src="${r.poster}" alt="" loading="lazy" width="320" height="180">` : `<span class="lk-nopic">${esc(KIND[r.kind])}</span>`}<b>${esc(r.name)}</b>${extra(r) || `<small>${esc(r.line || "")}</small>`}</button></li>`).join("")}</ul>`;
-
   // ---------- 首屏
   const tr = spec.traits || {}, words = [...new Set([tr.dir && tr.dir !== "none" && d.traitNames.dir[tr.dir], tr.space && d.traitNames.space[tr.space], tr.tone && d.traitNames.tone[tr.tone], ...(d.facets?.moods || []), ...(a.tags || [])].filter(Boolean))].slice(0, 7);
   const media = d.media === "borrowed" ? `借用「${name(shown)}」的画面` : d.mediaNames[d.media];
@@ -68,45 +65,24 @@ export async function detailView(v, id) {
   // ---------- 各章节
   const sections = [];
   const add = (key, title, html) => { if (html && html.trim()) sections.push([key, title, html]); };
-  const effectOf = a.kind === "effect" ? `<dl class="lk-kv"><div><dt>动作</dt><dd>${esc(a.action)}</dd></div>${a.constraint ? `<div><dt>约束</dt><dd>${esc(a.constraint)}</dd></div>` : ""}</dl>` : "";
-  const read = spec.plain ? `<p class="lk-lede">${rich(spec.plain)}</p>${effectOf}${spec.pro ? `<details class="lk-more"><summary>用专业术语描述</summary><p>${rich(spec.pro)}</p>${spec.terms?.length ? `<dl class="lk-terms">${spec.terms.map((t) => `<div><dt>${esc(t.zh)} <span lang="en">${esc(t.en)}</span></dt><dd>${esc(t.note || "")}</dd></div>`).join("")}</dl>` : ""}</details>` : ""}
-      <div class="lk-cols3">${[["principle", a.kind === "tech" ? "原理" : "为什么成立"], ["attention", "视线怎么走"], ["mood", "带来什么感受"]].filter(([k]) => spec[k]).map(([k, n]) => `<div><h3>${n}${from(k)}</h3><p>${rich(spec[k])}</p></div>`).join("")}</div>
-      <div class="lk-cols2">${block("少了就不成立", spec.core, "yes")}${block("常见做错的地方", spec.mistakes, "no")}</div>`
-    : a.kind === "tech" ? "" : `<p class="lk-empty">还没有拆解，目前只有一句话：${esc(a.visual || a.action)}。可以点“修改”自己补，也可以请 Agent 拆解后由你确认。</p>${effectOf}`;
-  const five = ready || live ? `<h3 class="lk-sub-h">除了复制，还可以</h3><ul class="lk-five">
-      ${live ? `<li><div><b>拿走原始模板</b><p>同一份源码加上你现在的设置，离线能播，也能逐帧导出。要一模一样就用它。</p></div><span><button type="button" class="btn btn-sm" data-a="clone">下载网页</button><button type="button" class="btn btn-sm" data-a="cloneTo">放进作品</button></span></li>
-      <li><div><b>导出成视频</b><p>按你现在的文字、图片、画幅和时长导出，和预览是同一份代码。</p></div><span><button type="button" class="btn btn-sm" data-a="export">导出 MP4</button></span></li>` : ""}
-      ${ready ? `<li><div><b>交给 Agent 重新做</b><p>建一张任务单，附上复刻提示词和当前设置。工作台不会自己启动 Agent，你对它说“做下一个任务”就会开始。</p></div><span><button type="button" class="btn btn-sm" data-a="task">建任务单</button></span></li>` : ""}
-      ${spec.dims ? `<li><div><b>只借一部分</b><p>勾选想要的维度，其他特征会写明不要带入。</p></div><span><button type="button" class="btn btn-sm" data-a="borrow">选择维度</button></span></li>` : ""}</ul><p class="lk-out" role="status"></p>` : "";
-  const scenes = `${spec.cases?.length ? `<ol class="lk-cases">${spec.cases.map((c) => `<li><h3>${esc(c.title)}</h3><p><b>画面</b>${rich(c.scene)}</p><p><b>怎么动</b>${rich(c.motion)}</p>${c.use ? `<p><b>用在哪</b>${rich(c.use)}</p>` : ""}</li>`).join("")}</ol>` : ""}
-      ${Object.keys(fit).length ? `<dl class="lk-kv">${[["types", "视频类型"], ["topics", "主题"], ["stage", "放在哪一段"], ["seconds", "时长"], ["density", "信息量"], ["assets", "要准备的素材"], ["pace", "节奏"]].filter(([k]) => fit[k]).map(([k, n]) => `<div><dt>${n}</dt><dd>${rich(fit[k])}</dd></div>`).join("")}</dl>` : ""}
-      ${block("不适合", spec.unfit, "no")}
-      ${a.kind === "tech" ? "" : `<form class="lk-suit"><label for="lk-suit">我的内容适合用它吗？</label><textarea id="lk-suit" rows="3" maxlength="4000" placeholder="写一句主题，或贴上脚本"></textarea><div><button class="btn">看看适不适合</button><span class="lk-fine">按本机规则比对，不是大模型判断</span></div><div class="lk-suit-out" aria-live="polite"></div></form>`}`;
-  const phases = spec.phases ? `${curve(facts, spec.phases)}<ol class="lk-phases">${spec.phases.map((p, i) => `<li data-pi="${i}"><button type="button" class="lk-jump" data-ph="${i}" aria-label="跳到第 ${i + 1} 段"><span data-span="${p.from}-${p.to}"></span></button><div><b>${rich(p.action)}</b>${[["trigger", "由什么触发"], ["state", "画面状态"], ["how", "怎么做到"], ["purpose", "为什么这样"], ["sound", "声音"]].filter(([k]) => p[k]).map(([k, n]) => `<p><i>${n}</i><span>${rich(p[k])}</span></p>`).join("")}</div></li>`).join("")}</ol>` : "";
-  const dims = spec.dims ? `<div class="lk-dims">${Object.entries(spec.dims).map(([k, x]) => { const n = spec.dimNotes?.[k] || {}; return `<article><h3 id="lk-dim-${k}">${data.dims[k]}${k === "sound" && !live?.audio ? '<span class="lk-from">创意建议，画面本身无声</span>' : ""}</h3><div><p>${rich(x)}</p>${[["why", "作用"], ["params", "参数"], ["needs", "前提"], ["clash", "容易冲突"]].filter(([q]) => n[q]).map(([q, t]) => `<p class="lk-sm"><i>${t}</i>${rich(n[q])}</p>`).join("")}</div><button type="button" class="lk-link" data-dim="${k}" aria-describedby="lk-dim-${k}" aria-pressed="${getMix().borrow[k] === id}">${getMix().borrow[k] === id ? "已加入组合" : "只借这一项"}</button></article>`; }).join("")}</div>
-      ${facts.palette ? `<div class="lk-measure"><h3>画面里量到的颜色<span class="lk-from">程序测量，全片平均</span></h3><p>${facts.palette.slice(0, 6).map(([h, s]) => `<span class="lk-chipc" style="--c:${esc(h)}"><i></i>${esc(h)} <small>${Math.round(s * 100)}%</small></span>`).join("")}</p></div>` : ""}` : "";
-  const vars = `${spec.variants?.length ? `<ol class="lk-vars">${spec.variants.map((x, i) => `<li><h3>${esc(x.name)}</h3><p><i>保留</i>${rich(x.keep)}</p><p><i>改变</i>${rich(x.change)}</p><p><i>适合</i>${rich(x.fit)}</p>${x.how ? `<p><i>做法</i>${rich(x.how)}</p>` : ""}<button type="button" class="lk-link" data-variant="${i}">看这个方向的提示词</button></li>`).join("")}</ol>` : ""}
-      <div class="lk-block-row">${block("可以调整", spec.adaptable)}${block("可以自由发挥", spec.free)}</div>
-      ${live ? `<div class="lk-mine"><h3>我存的版本</h3><div class="lk-mine-list"></div></div>` : ""}`;
+  const read = spec.plain ? `<p class="lk-lede">${rich(spec.plain)}</p>${spec.core?.length || spec.mistakes?.length ? `<div class="lk-cols2">${block("一定要有", spec.core?.slice(0, 3), "yes")}${block("别这样做", spec.mistakes?.slice(0, 3), "no")}</div>` : ""}`
+    : a.kind === "tech" ? "" : `<p class="lk-empty">还没有拆解，目前只有一句话：${esc(a.visual || a.action)}。可以点“修改”自己补，也可以请 Agent 拆解后由你确认。</p>`;
+  const five = ready || live ? `<div class="lk-five">${live ? `<button type="button" class="btn btn-sm" data-a="export">导出 MP4</button><button type="button" class="btn btn-sm" data-a="clone">下载网页</button><button type="button" class="btn btn-sm" data-a="cloneTo">把源码放进作品</button>` : ""}${ready ? `<button type="button" class="btn btn-sm" data-a="task" title="附上提示词和当前设置。建好后对 Agent 说“做下一个任务”">建任务单给 Agent</button>` : ""}</div><p class="lk-out" role="status"></p>` : "";
+  // 应用场景与变体：同一种卡片，上排是拿来做什么，下排是还能变成什么
+  const cards = (title, rows) => rows.length ? `<div><h3 class="lk-sub-h">${title}</h3><ul class="lk-cards">${rows.join("")}</ul></div>` : "";
+  const scenes = `${cards("可以用在", (spec.cases || []).slice(0, 3).map((c) => `<li><h4>${esc(c.title)}</h4><p>${rich(c.scene)}</p></li>`))}
+      ${cards("还能变成", (spec.variants || []).slice(0, 3).map((x, i) => `<li><h4>${esc(x.name)}</h4><p>${rich(x.change)}</p><button type="button" class="lk-link" data-variant="${i}" aria-label="看提示词：${esc(x.name)}">看提示词</button></li>`))}
+      ${block("不适合", spec.unfit?.slice(0, 3), "no")}
+      ${live ? `<div class="lk-mine" hidden><h3>我存的版本</h3><div class="lk-mine-list"></div></div>` : ""}
+      ${a.kind === "tech" || !spec.plain ? "" : `<details class="lk-more"><summary>我的内容适合用它吗？</summary><form class="lk-suit"><label class="sr-only" for="lk-suit">你的主题或脚本</label><textarea id="lk-suit" rows="3" maxlength="4000" placeholder="写一句主题，或贴上脚本"></textarea><div><button class="btn">看看适不适合</button><span class="lk-fine">按本机规则比对，不是大模型判断</span></div><div class="lk-suit-out" aria-live="polite"></div></form></details>`}`;
+  const dims = spec.dims ? `<div class="lk-dims">${Object.entries(spec.dims).map(([k, x]) => `<article><h3 id="lk-dim-${k}">${data.dims[k]}</h3><p>${rich(x)}</p><button type="button" class="lk-link" data-dim="${k}" aria-describedby="lk-dim-${k}" aria-pressed="${getMix().borrow[k] === id}">${getMix().borrow[k] === id ? "已加入组合" : "只借这一项"}</button></article>`).join("")}</div>` : "";
   const t = spec.tech || {};
-  const techMain = a.kind === "tech" && spec.plain ? `<p class="lk-lede">${rich(spec.plain || a.role)}</p>${t.principle ? `<h3>原理</h3><p>${rich(t.principle)}</p>` : ""}<div class="lk-cols2">${block("什么时候用它", t.when, "yes")}${block("什么时候别用", t.whenNot, "no")}</div>` : "";
-  const techUse = a.kind === "tech" ? `${t.params?.length ? `<div class="lk-scroll"><table class="lk-table"><thead><tr><th>参数</th><th>常用值</th><th>改了会怎样</th></tr></thead><tbody>${t.params.map((p) => `<tr><td><code>${esc(p.name)}</code></td><td>${esc(p.value || "")}</td><td>${rich(p.effect)}</td></tr>`).join("")}</tbody></table></div>` : ""}${t.pitfalls?.length ? `<h3>常见错误</h3><dl class="lk-pits">${t.pitfalls.map((p) => `<div><dt>${esc(p.wrong)}</dt><dd>${esc(p.fix)}</dd></div>`).join("")}</dl>` : ""}${t.timing || t.export ? `<dl class="lk-kv">${t.timing ? `<div><dt>时间怎么控制</dt><dd>${esc(t.timing)}</dd></div>` : ""}${t.export ? `<div><dt>导出</dt><dd>${esc(t.export)}</dd></div>` : ""}</dl>` : ""}` : "";
+  const techMain = a.kind === "tech" && spec.plain ? `<p class="lk-lede">${rich(spec.plain)}</p><div class="lk-cols2">${block("什么时候用它", t.when?.slice(0, 3), "yes")}${block("什么时候别用", t.whenNot?.slice(0, 3), "no")}</div>` : "";
+  const techUse = a.kind === "tech" ? `${t.pitfalls?.length ? `<dl class="lk-pits">${t.pitfalls.slice(0, 3).map((p) => `<div><dt>${esc(p.wrong)}</dt><dd>${esc(p.fix)}</dd></div>`).join("")}</dl>` : ""}${t.params?.length ? `<details class="lk-more"><summary>常用参数<small>${t.params.length} 个</small></summary><div class="lk-scroll"><table class="lk-table"><thead><tr><th>参数</th><th>常用值</th><th>改了会怎样</th></tr></thead><tbody>${t.params.map((p) => `<tr><td><code>${esc(p.name)}</code></td><td>${esc(p.value || "")}</td><td>${rich(p.effect)}</td></tr>`).join("")}</tbody></table></div></details>` : ""}` : "";
   const demos = d.demos.length ? `<ol class="lk-demos">${d.demos.map((x) => `<li><button type="button" class="lk-demo" data-demo="${x.id}" aria-pressed="${x === demo0}">${x.poster ? `<img src="${x.poster}" alt="" width="320" height="180" loading="lazy">` : `<span class="lk-nopic">待做</span>`}<b>${esc(x.name)}</b><small>${esc(x.text)}</small></button><p><button type="button" class="lk-link" data-prompt="${x.id}" aria-label="复制提示词：${esc(x.name)}">复制提示词</button><button type="button" class="lk-link" data-code="${x.id}" aria-label="看源码：${esc(x.name)}">看源码</button></p></li>`).join("")}</ol><div class="lk-demo-code" hidden></div>` : "";
-  const build = a.kind === "tech" ? "" : `${spec.build?.length ? `<h3>画面怎么搭起来（从后往前）</h3><ol class="lk-build">${spec.build.map((x) => `<li>${rich(x)}</li>`).join("")}</ol>` : ""}
-      <div class="lk-cols2">${block("制作顺序和要点", spec.steps)}${block("做完逐条核对", spec.checks, "check")}</div>${block("做不到或不建议的", spec.limits)}
-      ${live ? `<dl class="lk-kv"><div><dt>这份画面用的</dt><dd>${esc((live.vendor || live.tech || []).join("、") || "Canvas 2D")}，画面只由时间决定，可以逐帧导出</dd></div></dl>` : ""}
-      ${d.related.tech.length ? `<h3>也可以用这些技术做</h3>${thumbs(d.related.tech)}` : ""}
-      ${d.source ? `<details class="lk-more"><summary>看源码<small>${d.source.length > 9999 ? `${Math.round(d.source.length / 1000)} 千字` : `${d.source.length} 字`}，公用工具函数不在内</small></summary><p><button type="button" class="btn btn-sm" data-a="copysrc">复制源码</button></p><pre class="lk-src"></pre></details>` : ""}${proof(d)}`;
-  const rel = `${d.related.pairs.length ? `<h3>可以这样搭配</h3>${thumbs(d.related.pairs, (r) => `<small>${esc(r.why)}</small>${r.order ? `<small><i>先后</i>${esc(r.order)}</small>` : ""}`)}` : ""}
-      ${a.kind !== "tech" && d.related.effects.length ? `<h3>常配的动效</h3>${thumbs(d.related.effects)}` : ""}${d.related.usedByStyles.length ? `<h3>用到它的风格</h3>${thumbs(d.related.usedByStyles.slice(0, 8))}` : ""}${d.related.usedByEffects.length ? `<h3>用到它的动效</h3>${thumbs(d.related.usedByEffects.slice(0, 8))}` : ""}${d.related.example.length ? `<h3>放进完整画面里看</h3>${thumbs(d.related.example)}` : ""}
-      ${d.related.similar.length ? `<h3>${a.kind === "tech" ? "作用相近的技术" : "看起来相近的"}</h3>${thumbs(d.related.similar, (r) => `${r.same ? `<small><i>像在</i>${esc(r.same)}</small>` : ""}${r.gap ? `<small><i>不同在</i>${esc(r.gap)}</small>` : ""}`)}` : ""}`;
-  if (a.kind === "tech") {
-    add("demos", "五条示例", demos); add("read", "是什么", techMain); add("use", "参数与常见错误", techUse); add("prompt", "提示词", `<div class="lk-deskbox"></div>${five}`); add("scene", "应用场景", scenes); add("rel", "相关推荐", rel);
-  } else if (a.kind === "effect") {
-    add("read", "效果解析", read); add("phase", "过程与触发", phases); add("prompt", "提示词", `<div class="lk-deskbox"></div>${five}`); add("dims", "运动拆解", dims); add("scene", "应用场景", scenes); add("vars", "创意变体", vars); add("build", "技术实现", build); add("rel", "相关推荐", rel);
-  } else {
-    add("read", "效果解析", read); add("prompt", "提示词", `<div class="lk-deskbox"></div>${five}`); add("scene", "应用场景", scenes); add("phase", "时间轴", phases); add("dims", "视觉与运动", dims); add("vars", "创意变体", vars); add("build", "技术实现", build); add("rel", "相关推荐", rel);
-  }
+  const prompt = `<div class="lk-deskbox"></div>${five}`;
+  if (a.kind === "tech") { add("demos", "五条示例", demos); add("read", "是什么", techMain); add("use", "常见错误与参数", techUse); add("prompt", "提示词", prompt); add("scene", spec.variants?.length ? "应用场景与变体" : "应用场景", scenes); }
+  else { add("read", "效果解析", read); add("prompt", "提示词", prompt); add("scene", "应用场景与变体", scenes); add("dims", a.kind === "effect" ? "运动拆解" : "视觉与运动", dims); }
 
   body.innerHTML = `<article class="lk-page">
     <button type="button" class="lk-back" data-a="back">← 返回</button>
@@ -123,20 +99,14 @@ export async function detailView(v, id) {
           <button type="button" class="btn btn-primary btn-lg" data-a="copy"${ready ? "" : " disabled"}>${a.kind === "tech" ? "复制提示词" : "复制复刻提示词"}</button>
           ${a.kind === "tech" ? "" : `<button type="button" class="btn btn-lg" data-a="use">${env.onChoose ? "选它" : "应用到作品"}</button>`}
         </div>
-        <div class="lk-acts lk-acts2">${live ? `<button type="button" class="btn btn-ghost" data-a="tune" aria-expanded="false" aria-controls="lk-tune">自定义</button>` : ""}${spec.dims ? `<button type="button" class="btn btn-ghost" data-a="borrow">局部借鉴</button>` : ""}${a.kind === "tech" ? "" : `<button type="button" class="btn btn-ghost" data-a="mix">加入组合</button>`}<button type="button" class="btn btn-ghost" data-a="fav" aria-pressed="${fav}">${fav ? "已收藏" : "收藏"}</button>${own ? `<button type="button" class="btn btn-ghost" data-a="cmp">比较</button>` : ""}</div>
+        <div class="lk-acts lk-acts2">${live ? `<button type="button" class="btn btn-ghost" data-a="tune" aria-expanded="false" aria-controls="lk-tune">自定义</button>` : ""}${spec.dims ? `<button type="button" class="btn btn-ghost" data-a="borrow">局部借鉴</button>` : ""}${a.kind === "tech" ? "" : `<button type="button" class="btn btn-ghost" data-a="mix">加入组合</button>`}<button type="button" class="btn btn-ghost" data-a="fav" aria-pressed="${fav}">${fav ? "已收藏" : "收藏"}</button>${own ? `<button type="button" class="btn btn-ghost" data-a="cmp">比较</button>` : ""}<button type="button" class="btn btn-ghost" data-a="edit">修改</button></div>
       </div></header>
     <nav class="lk-nav" aria-label="本页内容">${sections.map(([k, n]) => `<button type="button" data-go="${k}">${n}</button>`).join("")}<button type="button" class="lk-nav-copy" data-a="copy"${ready ? "" : " disabled"}>复制提示词</button></nav>
-    ${sections.map(([k, n, html]) => `<section class="lk-sec" id="lk-${k}" aria-labelledby="lk-h-${k}"><h2 id="lk-h-${k}" tabindex="-1">${n}</h2><div class="lk-sec-body">${html}</div></section>`).join("")}
-    <details class="lk-more lk-origin"><summary>版本、来源与完成情况</summary><ul class="lk-states">${Object.entries(d.stateNames).map(([k, n]) => `<li class="${d.states[k] ? "yes" : ""}">${n}<span class="sr-only">${d.states[k] ? "：是" : "：否"}</span></li>`).join("")}</ul>
-      ${d.missing.length ? `<p class="lk-fine">还缺：${esc(d.missing.join("、"))}</p>` : ""}${a.kind !== "tech" && !d.prompts.en.length ? `<p class="lk-fine">英文内容待补。</p>` : ""}
-      <p class="lk-fine">第 ${a.revision} 版。规格依据：${esc(data.basis[a.provenance?.spec?.basis] || "尚未拆解")}。来源：${esc(a.origin || "你收录的")}${a.license ? `；授权：${esc(a.license)}` : ""}</p>
-      ${d.history.length ? `<ol class="lk-history">${d.history.slice().reverse().map((h) => `<li>第 ${h.revision} 版 · ${esc(h.at.slice(0, 16).replace("T", " "))} · ${esc(data.basis[h.basis] || "")} ${esc(h.note || "")}${h.revision !== a.revision ? ` <button type="button" class="lk-link" data-restore="${h.revision}">恢复这一版</button>` : ""}</li>`).join("")}${d.history[0].revision > 1 ? `<li>第 1 版 · 原库 <button type="button" class="lk-link" data-restore="1">恢复这一版</button></li>` : ""}</ol>` : ""}
-      <button type="button" class="btn btn-sm" data-a="edit">修改这一条</button></details></article>`;
+    ${sections.map(([k, n, html]) => `<section class="lk-sec" id="lk-${k}" aria-labelledby="lk-h-${k}"><h2 id="lk-h-${k}" tabindex="-1">${n}</h2><div class="lk-sec-body">${html}</div></section>`).join("")}</article>`;
 
   // ---------- 运行
   const $ = (s) => body.querySelector(s), offs = [];
   v.cleanups.push(() => offs.splice(0).forEach((f) => f()));
-  if (d.source && $(".lk-src")) $(".lk-src").textContent = d.source;
   const setup = () => ({ params: st.changed, ...(st.duration ? { duration: st.duration } : {}), ...(st.aspect !== "16:9" ? { aspect: st.aspect } : {}) });
   const desk = $(".lk-deskbox") ? promptDesk($(".lk-deskbox"), v, d, setup) : null;
   let stage, orig, bar, panel;
@@ -145,7 +115,6 @@ export async function detailView(v, id) {
   function onTime(t, total) {
     const x = t / total;
     (spec.phases || []).forEach((p, i) => { const on = x >= p.from && x < p.to || i === spec.phases.length - 1 && x >= p.to; body.querySelectorAll(`[data-ph="${i}"]`).forEach((b) => b.toggleAttribute("data-on", on)); });
-    $(".lk-curve")?.style.setProperty("--p", x);
   }
   function compare(on) {
     const box = $(".lk-orig"), b = $("[data-a=orig]");
@@ -189,7 +158,8 @@ export async function detailView(v, id) {
   function mine(rows) {
     const box = $(".lk-mine-list");
     if (!box) return;
-    box.innerHTML = rows.length ? `<ul>${rows.map((r) => `<li><button type="button" class="lk-link" data-mine="${r.id}">${esc(r.name)}</button><small>${esc(r.updatedAt.slice(0, 10))}，改了 ${Object.keys(r.params).length} 项${r.duration ? `，${r.duration} 秒` : ""}${r.asset !== `${id}@${a.revision}` ? "，存于较早的版本" : ""}</small><button type="button" class="lk-link" data-drop="${r.id}" aria-label="删除 ${esc(r.name)}">删除</button></li>`).join("")}</ul>` : `<p class="lk-fine">在“自定义”里改好后点“存为我的版本”，会出现在这里。原版不受影响。</p>`;
+    $(".lk-mine").hidden = !rows.length;
+    box.innerHTML = `<ul>${rows.map((r) => `<li><button type="button" class="lk-link" data-mine="${r.id}">${esc(r.name)}</button><small>${esc(r.updatedAt.slice(0, 10))}${r.asset !== `${id}@${a.revision}` ? "，存于较早的版本" : ""}</small><button type="button" class="lk-link" data-drop="${r.id}" aria-label="删除 ${esc(r.name)}">删除</button></li>`).join("")}</ul>`;
     d.variants = rows;
   }
   // 当前读到哪一章
@@ -219,7 +189,6 @@ export async function detailView(v, id) {
     if (!b || b.disabled) return;
     const s = b.dataset, act = s.a;
     try {
-      if (s.open) return env.go({ id: s.open });
       if (s.go) return goTo(s.go);
       if (s.t) return jump(Number(s.t) * scale());
       if (s.ph) return jump(spec.phases[s.ph].from * sec() + 0.001);
@@ -242,7 +211,6 @@ export async function detailView(v, id) {
         if (host.getBoundingClientRect().bottom < 120) host.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
         return;
       }
-      if (s.restore) { await looks.act("restore", { id, revision: Number(s.restore), baseRevision: a.revision }); ctx.toast("已恢复，成为新的一版"); return env.go({ id }); }
       if (act === "back") return env.go({});
       if (act === "top") return $(".lk-hero").scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
       if (act === "copy") return await desk.copyMain();
@@ -257,7 +225,6 @@ export async function detailView(v, id) {
       if (act === "cmp") { const other = [...v.memory.compare.filter((x) => x !== id), ...Object.keys(data.samples).filter((x) => x[0] === id[0] && x !== id)].slice(0, 1); return env.go({ compare: [id, ...other].join(",") }); }
       if (act === "edit") return v.edit(a);
       if (act === "ask") return copy(ctx, $(".lk-suit-out").dataset.ask, "已复制，可以直接发给 Agent");
-      if (act === "copysrc") return copy(ctx, d.source, "已复制源码");
       if (act === "plate") { env.close?.(); return ctx.navigate("looks", null, true, { plates: s.ref }); }
       if (act === "run") { const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.title = "外部代码"; f.src = `/looks/code/${id}.html`; $(".lk-code").replaceChildren(f); return offs.push(() => f.remove()); }
       const make = { id, params: st.changed, aspect: st.aspect, ...(st.duration ? { duration: st.duration } : {}) };
@@ -271,7 +238,7 @@ export async function detailView(v, id) {
   function keep() {
     const cur = st.open;
     ctx.openModal("存为我的版本", `<form class="form-stack lk-form" id="lk-keepv"><label>名称<input class="input" name="name" required maxlength="40" value="${esc(cur?.name || "")}"></label><p class="lk-fine">记下当前的文字、颜色、图片、画幅和时长。原版不会被改动。</p><p class="lk-msg" role="alert"></p><div class="form-foot">${cur ? `<button type="button" class="btn" data-new>另存一份</button>` : ""}<button class="btn btn-primary">${cur ? "更新这一份" : "保存"}</button></div></form>`);
-    const f = document.getElementById("lk-keepv"), go = async (vid) => { try { const r = await looks.act("variant", { id, name: f.elements.name.value, params: st.changed, aspect: st.aspect, ...(st.duration ? { duration: st.duration } : {}), ...(vid ? { variantId: vid } : {}) }); st.open = r; mine([...d.variants.filter((x) => x.id !== r.id), r]); ctx.closeModal(); ctx.toast("已保存，在“创意变体”里可以再打开"); } catch (x) { f.querySelector(".lk-msg").textContent = x.message; } };
+    const f = document.getElementById("lk-keepv"), go = async (vid) => { try { const r = await looks.act("variant", { id, name: f.elements.name.value, params: st.changed, aspect: st.aspect, ...(st.duration ? { duration: st.duration } : {}), ...(vid ? { variantId: vid } : {}) }); st.open = r; mine([...d.variants.filter((x) => x.id !== r.id), r]); ctx.closeModal(); ctx.toast("已保存，在“应用场景与变体”里可以再打开"); } catch (x) { f.querySelector(".lk-msg").textContent = x.message; } };
     f.onsubmit = (e) => { e.preventDefault(); go(cur?.id); };
     const n = f.querySelector("[data-new]"); if (n) n.onclick = () => go();
   }
@@ -279,23 +246,7 @@ export async function detailView(v, id) {
   if (v.memory.dims?.length && desk) { v.memory.dims = []; requestAnimationFrame(() => goTo("prompt")); }
 }
 
-const replicaLine = (d) => { const r = d.replica; return !r ? "还没测过" : !r.current ? "测过，之后提示词又改了" : r.pass ? "独立测试通过，差距见“技术实现”" : "测过，没有全部达标"; };
-
-/** 程序量到的逐帧变化曲线，和阶段画在同一条时间轴上 */
-function curve(f, phases) {
-  const m = f.motion;
-  if (!m?.length) return "";
-  const top = Math.max(...m) || 1, pts = m.map((y, i) => `${((i / (m.length - 1)) * 1000).toFixed(1)},${(78 - (y / top) * 70).toFixed(1)}`).join(" ");
-  return `<figure class="lk-curve"><svg viewBox="0 0 1000 80" preserveAspectRatio="none" role="img" aria-label="画面变化量随时间的曲线">${phases.map((p, i) => i ? `<line x1="${p.from * 1000}" x2="${p.from * 1000}" y1="0" y2="80"/>` : "").join("")}<polygon points="0,80 ${pts} 1000,80"/></svg><i></i><figcaption>曲线越高，画面变化越大。由程序逐帧测量，只反映像素变化，不代表观感。</figcaption></figure>`;
-}
-
-/** 复刻测试与导出验证：只写真正跑过的结果 */
-function proof(d) {
-  const r = d.replica, ex = d.evidence.filter((x) => x.type === "export");
-  const rows = r ? Object.entries(r.rows).map(([k, x]) => `<tr><td>${esc(r.names[k][0])}<small>${esc(r.names[k][1])}</small></td><td>${x.value}</td><td>${r.names[k][2] === "ge" ? "不低于" : "不高于"} ${x.limit}</td><td>${x.pass ? "达标" : "没达标"}</td></tr>`).join("") : "";
-  return `<h3>复刻测试</h3>${r ? `<p>${r.current ? "" : "提示词在测试后改过，下面是旧提示词的结果，仅供参考。"}让一个没看过样片的 Agent 只凭提示词重做，再和原片逐项比对。第 ${r.round} 轮，${esc(r.at.slice(0, 10))}。</p><figure class="lk-replica"><img src="${esc(r.sheet)}" alt="上排是原片，下排是凭提示词重做的结果，同一时刻对照" loading="lazy"><figcaption>上排原片，下排重做，同一时刻对照</figcaption></figure><div class="lk-scroll"><table class="lk-table"><thead><tr><th>比什么</th><th>实测</th><th>要求</th><th>结果</th></tr></thead><tbody>${rows}</tbody></table></div><p class="lk-fine">达标只说明关键画面和节奏接近，不是逐像素相同。要完全一致，请用“拿走原始模板”。</p>` : `<p class="lk-fine">这一条还没有做过独立复刻测试，不能保证别的工具只凭提示词做得一样。要完全一致，请用“拿走原始模板”。</p>`}
-    ${ex.length ? `<p class="lk-fine">真实导出核对过的画幅：${[...new Set(ex.map((x) => ASPECT[x.aspect] || x.aspect))].join("、")}。预览与导出画面一致。</p>` : ""}`;
-}
+const replicaLine = (d) => { const r = d.replica; return !r ? "还没测过" : !r.current ? "测过，之后提示词又改了" : r.pass ? "独立测试通过" : "测过，没有全部达标"; };
 
 async function busy(b, text, fn) {
   const old = b.textContent;
