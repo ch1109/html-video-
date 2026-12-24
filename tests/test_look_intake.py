@@ -152,6 +152,37 @@ def test_plan_is_ready_for_every_batch(tmp_path):
         assert "{" + "任务}" not in text and "……" in text and "None" not in text, t["id"]
 
 
+def test_windows_do_not_overlap_and_stay_put(env):
+    """几个窗口同时做：一个任务只在一段里；进度变了，别的任务不换窗口。"""
+    root, work, out = env
+    p = json.loads((ROOT / "library/production/plan.json").read_text("utf-8"))
+    write_plan(root, p["tasks"])
+    for b in "346":
+        intake.brief(root, work, b)
+    ids = [t["id"] for t in p["tasks"] if t["batch"] in (3, 4, 6) and not p["types"][t["type"]].get("off")]
+    look = lambda: {i: [f.name for f in (work / "发给Gemini").glob("*.txt") if f". {i} " in f.read_text("utf-8")] for i in ids}
+    first = look()
+    assert all(len(v) == 1 for v in first.values()) and len({v[0] for v in first.values()}) >= 5
+    done = intake.task_dir(root, work, intake.tasks(root, "G301")[0]) / "交付/完成.txt"
+    done.write_text("G301 完成", "utf-8")
+    intake.table(root, work)
+    assert look() == {**first, "G301": []}
+
+
+def test_open_tasks_are_written_in_detail():
+    """还没做的批次：图片提示词写清场景和位置，HTML 和文字有细则，每条写明最容易做错什么。"""
+    p = intake.plan(ROOT)
+    for t in p["tasks"]:
+        if t["batch"] not in (3, 4, 6) or p["types"][t["type"]].get("off"):
+            continue
+        for it in t["items"]:
+            assert it.get("trap"), (t["id"], it["name"])
+            if t["batch"] == 3:
+                assert it["first"] in "ab" and len(it["check"]) >= 3 and all(len(f["prompt"]) >= 120 for f in it["files"]), (t["id"], it["name"])
+            else:
+                assert len(it["how"]) >= 100, (t["id"], it["name"])
+
+
 def test_only_images_text_and_html_are_sent_out(tmp_path):
     """视频和音频不派出去；一段话带上同一批的全部任务；没试产通过的类型只开放批次 0。"""
     for b in "0124":
@@ -164,7 +195,7 @@ def test_only_images_text_and_html_are_sent_out(tmp_path):
             assert t["id"] not in say and not intake.task_dir(ROOT, tmp_path, t).exists()
         if k.get("trial") and t["batch"]:
             assert t["id"] not in say
-    assert say.count("请连续完成下面") >= 1 and (tmp_path / "公共资料/HTML示例").is_dir()
+    assert say.count("【任务名单】") >= 1 and (tmp_path / "公共资料/HTML示例").is_dir()
 
 
 HTML = ROOT / "library/production/html-example/标题逐行揭开.html"

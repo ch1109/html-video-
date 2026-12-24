@@ -117,10 +117,18 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
             L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。`参考/` 里如果有图，那是用网页画的示意，只看画法，不要照抄它的构图和主体。")
         if it.get("why"):
             L.append(f"- **看完要明白**：{it['why']}。")
-        for f in _wants(t, it):
-            L.append(f"- 文件 `{f['file']}`，用途「{media.ROLES[f['role']]}」，主体「{f['subject']}」。\n  生成提示词：{f['prompt']}")
+        files = _wants(t, it)
+        if it.get("first"):
+            a = next(f["file"] for f in files if f["key"] == it["first"])
+            L.append(f"- **先做哪张**：先做 `{a}`，合格后拿它作参考图做另一张。")
+        for f in files:
+            L.append(f"\n- 文件 `{f['file']}`，用途「{media.ROLES[f['role']]}」，主体「{f['subject']}」。\n  生成提示词：{f['prompt']}")
+        if it.get("how"):
+            L.append(f"- **{'版面和颜色' if files else '举例和写法'}**：{it['how']}。")
         if it.get("check"):
             L.append("- **必须看得到**（少一条就不合格）：" + "；".join(it["check"]) + "。")
+        if it.get("trap"):
+            L.append(f"- **最容易做错**：{it['trap']}。")
         L.append("")
     L += ["## 这类内容怎么做\n", (tpl / f"{k['template']}.md").read_text("utf-8").strip()]
     if not t["items"][0].get("target") and not k.get("manual"):
@@ -158,25 +166,81 @@ def _got(root: Path, work: Path, t: dict[str, Any]) -> int:
     return sum(Path(f["file"]).stem in have for it in t["items"] for f in _wants(t, it))
 
 
+STEPS = {
+    "image": "图片：每张图都把「任务.md」里那段生成提示词整段复制去生图，不缩写、不改写。先做“先做哪张”指定的那张，放大检查合格后，再拿它作参考图做另一张。两张并排看，照“必须看得到”逐条答“是”或“否”，有“否”就重做，每张最多三次。",
+    "html": "HTML：先列时间表，再写代码。坐标、颜色、字号和秒数照「任务.md」写的数字做。写完代入开头、每次变化的起止和最后一帧，算出每样东西的位置，确认不重叠、不出界、文字完整。",
+    "text": "文字：先用给的举例题目列段落表，每段有秒数、画面和怎么接下一段，再写进 条目.json。",
+}
+
+
+def windows(root: Path) -> dict[str, str]:
+    """任务号 -> 窗口名。分组只看清单，不看进度，做到一半也不会换窗口，几个窗口不会撞到同一个任务。"""
+    p, out = plan(root), {}
+    for b in p["batches"]:
+        rows = [t for t in p["tasks"] if str(t["batch"]) == b and _open(p, t)]
+        size = 2 if rows and all(t["type"] == "html" for t in rows) else 3  # HTML 每个都要写很多代码，两个一组
+        for n in range(0, len(rows), size):
+            for t in rows[n:n + size]:
+                out[t["id"]] = f"{b}-{n // size + 1}"
+    return out
+
+
 def _launch(root: Path, work: Path) -> None:
-    """现在该发给 Gemini 的话，全在一个文件里。一段管一批，做完的自动不再出现。"""
-    p, st, segs = plan(root), ledger(root)["tasks"], []
-    todo = [(t, s) for t in p["tasks"] if (s := _state(root, work, t, p, st)) in ("可以开始", "做到一半", "要返工")]
-    packs: list[list[Any]] = []  # 批次 0 自成一段，其余按批次拼到 12 个任务以内
-    for b in sorted({t["batch"] for t, _ in todo}):
-        part = [x for x in todo if x[0]["batch"] == b]
-        if packs and packs[-1][0][0]["batch"] and len(packs[-1]) + len(part) <= 12:
-            packs[-1] += part
-        else:
-            packs.append(part)
-    for pack in packs:
-        rows = [f"{n}. {t['id']} {t['title']}：" + (f"返工，读「审核结果/{t['id']}_返工指令.txt」" if s == "要返工" else f"读「{task_dir(root, work, t).relative_to(work)}/任务.md」") for n, (t, s) in enumerate(pack, 1)]
-        segs.append(f"请连续完成下面 {len(rows)} 个任务，中间不用等我确认。先读「00_先读我.md」。\n\n" + "\n".join(rows) + "\n\n每开始一个任务，都重新读它自己的那份要求，不要沿用上一个任务的做法。文件只写进那个任务的「交付」文件夹。一个任务全部做完，写好它的 完成.txt，再做下一个。"
-                    "额度用完就停下，告诉我做到哪个任务的哪一条。我说“继续”时，从还没做完的那条接着做。全部做完后，列出每个任务做完几条、哪些没做到。")
+    """现在该发给 Gemini 的话。一个窗口一段，互不重叠，可以同时发；做完的自动不再出现。"""
+    p, st, home = plan(root), ledger(root)["tasks"], windows(root)
+    packs: dict[str, list[Any]] = {}
+    for t in p["tasks"]:
+        s = _state(root, work, t, p, st)
+        if s in ("可以开始", "做到一半", "要返工"):
+            packs.setdefault("返工" if s == "要返工" else home[t["id"]], []).append((t, s))
+    folder = work / "发给Gemini"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("窗口_*.txt"):
+        old.unlink()
+    segs = []
+    for name, pack in packs.items():
+        rows, kinds = [], []
+        for n, (t, s) in enumerate(pack, 1):
+            where, redo = task_dir(root, work, t).relative_to(work), s == "要返工"
+            need = f"审核结果/{t['id']}_返工指令.txt" if redo else f"{where}/任务.md"
+            files = sum(len(x.get("files") or []) for x in t["items"])
+            rows.append(f"{n}. {t['id']} {t['title']}" + ("（返工）" if redo else f"（{len(t['items'])} 条，{files} 个文件）" if files else f"（{len(t['items'])} 条，只写文字）") + ("，已经做了一部分，先看「交付」里有什么，从没做完的那条接着做" if s == "做到一半" else "")
+                        + f"\n   要求：「{need}」\n   存到：「{where}/交付/」")
+            k = p["types"][t["type"]]
+            kind = "html" if t["type"] == "html" else "image" if k.get("minSide") else "text"
+            if kind not in kinds:
+                kinds.append(kind)
+        text = f"""你负责下面 {len(pack)} 个任务，按顺序做完，中间不用等我确认。另外还有几个窗口在同时做别的任务，所以你只能碰名单里的这几个文件夹。
+
+【任务名单】
+""" + "\n".join(rows) + """
+
+【开始前】
+先读「00_先读我.md」和「公共资料/质量标准.md」，再打开第一个任务的要求，从头到尾读完再动手。
+
+【每个任务怎么做】
+1. 重新读这个任务自己的要求，不沿用上一个任务的画面、颜色和做法。
+2. 一条一条做，做完一条再开始下一条。每条先看四样：看完要明白、生成提示词、必须看得到、最容易做错。
+""" + "\n".join(f"{n}. {STEPS[k]}" for n, k in enumerate(kinds, 3)) + f"""
+{3 + len(kinds)}. 做完一条就把它写进 条目.json，不要等到最后一起补。画面说明、自查都对着成品写，不照抄提示词；没看到就写“否”。
+{4 + len(kinds)}. 整个任务做完，核对文件名和数量，确认 条目.json 里没有剩下“……”，再建 完成.txt，然后做下一个任务。
+
+【必须遵守】
+- 第一标准：把名称和说明遮住，别人只看成品，就明白为什么值得用这个手法。做不到就继续改。
+- 图片里不能有文字、字母、数字、标志、水印；不出现真人、真实品牌和认得出的真实产品。
+- 不拿差不多的内容顶替，不把没做到的写成做到了。三次都不行就保留最好的一版，把哪里不行写进“没做到的”，接着做下一条。返工任务例外：三次不行就停下告诉我，不建 完成.txt。
+- 不要改 任务.md、公共资料、审核结果 和 任务总表.csv，不要做视频和声音。
+
+【停下和汇报】
+- 额度用完就停，只回复：做到哪个任务的第几条、已经存了哪些文件。我说“继续”时，先看「交付」里已有的文件，从没做完的那条接着做，已经合格的不重做。
+- 全部做完后，每个任务用一行汇报：做完几条、哪几条有“否”、分别是什么问题。
+"""
+        (folder / f"窗口_{name}.txt").write_text(text, "utf-8")
+        segs.append((name, pack, text))
     count = Counter(_state(root, work, t, p, st) for t in p["tasks"])
     L = ["进度：" + "，".join(f"{k} {count[k]} 个" for k in ("已导入", "已交付，待审核", "要返工", "做到一半", "可以开始", "等试产通过", "未展开") if count[k]) + "。每个任务的情况看「任务总表.csv」。\n",
-         "把虚线之间的整段发给 Gemini，一段做完再发下一段。最好每段新开一个对话。这几行说明不用发。\n" if segs else "现在没有要发给 Gemini 的任务。\n"]
-    L += [f"【第 {n} 段】\n----------\n{x}\n----------\n" for n, x in enumerate(segs, 1)]
+         "下面每段对应一个窗口，任务互不重叠，可以同时开。每段新开一个对话，整段粘贴；单独的文件在「发给Gemini」文件夹里。同一段不要发给两个窗口。\n" if segs else "现在没有要发给 Gemini 的任务。\n"]
+    L += [f"【窗口 {name}】{'、'.join(t['title'] for t, _ in pack)}\n----------\n{text}----------\n" for name, pack, text in segs]
     (work / "现在发给Gemini.txt").write_text("\n".join(L), "utf-8")
 
 
@@ -222,14 +286,14 @@ def brief(root: Path, work: Path, which: str) -> list[Path]:
 
 def table(root: Path, work: Path) -> Path:
     """任务总表。每次派任务、审核后重写，用户只看这一张。"""
-    p, st, buf = plan(root), ledger(root)["tasks"], io.StringIO()
+    p, st, buf, home = plan(root), ledger(root)["tasks"], io.StringIO(), windows(root)
     w = csv.writer(buf)
-    w.writerow(["任务号", "批次", "优先级", "类型", "任务", "目标库", "条数", "文件数", "已交文件", "谁来做", "状态", "任务文件夹"])
+    w.writerow(["任务号", "批次", "优先级", "类型", "任务", "目标库", "条数", "文件数", "已交文件", "谁来做", "状态", "窗口", "任务文件夹"])
     for t in p["tasks"]:
         d = task_dir(root, work, t)
         state = _state(root, work, t, p, st)
         w.writerow([t["id"], f"{t['batch']} {p['batches'][str(t['batch'])]['name']}", p["batches"][str(t["batch"])]["priority"], p["types"][t["type"]]["name"], t["title"], f"{t['lib']} {tax.libs(root)[t['lib']]['name']}",
-                    len(t["items"]), sum(len(x.get("files") or []) for x in t["items"]), _got(root, work, t), t.get("who", "Gemini"), state, str(d.relative_to(work)) if d.is_dir() else ""])
+                    len(t["items"]), sum(len(x.get("files") or []) for x in t["items"]), _got(root, work, t), t.get("who", "Gemini"), state, "返工" if state == "要返工" else home.get(t["id"], ""), str(d.relative_to(work)) if d.is_dir() else ""])
     f = work / "任务总表.csv"
     f.write_text("\ufeff" + buf.getvalue(), "utf-8")
     _launch(root, work)
