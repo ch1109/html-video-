@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>标题逐行揭开</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #efe9dd; }
+  .stage { position: relative; width: 1920px; height: 1080px; color: #1f2a2e; font-family: "Songti SC", "Noto Serif SC", serif; }
+  .line { position: absolute; left: 180px; height: 190px; overflow: hidden; }
+  .line span { display: block; font-size: 150px; line-height: 190px; font-weight: 700; white-space: nowrap; }
+  .bar { position: absolute; left: 180px; top: 300px; width: 240px; height: 10px; background: #b5432a; transform-origin: left; }
+  .note { position: absolute; left: 186px; top: 800px; font: 400 44px/1.5 "PingFang SC", "Noto Sans SC", sans-serif; color: #5d6664; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bar" id="bar"></div>
+  <div class="line" style="top:350px"><span id="l1">旧书店关门那天</span></div>
+  <div class="line" style="top:560px"><span id="l2">来了最后一个客人</span></div>
+  <p class="note" id="note">一间开了三十年的街角小店</p>
+</div>
+<script>
+  window.DURATION = 6;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));   // 这段时间走了多少，0 到 1
+  const out = (x) => 1 - Math.pow(1 - x, 4);                       // 先快后慢，用于进场
+  const inn = (x) => x * x * x;                                    // 先慢后快，用于退场
+
+  // 画面只由 t 决定。不用随机数、系统时间，也不把上一帧的结果累加到下一帧
+  window.render = (t) => {
+    const bye = inn(span(t, 5.2, 5.9));
+    $("bar").style.transform = `scaleX(${out(span(t, 0.2, 0.8)) * (1 - bye)})`;
+    [["l1", 0.5], ["l2", 0.8]].forEach(([id, at]) => {
+      $(id).style.transform = `translateY(${(1 - out(span(t, at, at + 0.8))) * 105 - bye * 105}%)`;
+    });
+    $("note").style.opacity = span(t, 1.7, 2.2) * (1 - bye);
+  };
+
+  // 自己打开看时循环播放；录制时由外部调用 render(t)
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

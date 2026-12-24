@@ -152,22 +152,66 @@ def test_plan_is_ready_for_every_batch(tmp_path):
         assert "{" + "任务}" not in text and "……" in text and "None" not in text, t["id"]
 
 
-def test_video_and_sound_tasks_say_who_does_what(tmp_path):
-    """Gemini 对话里做不了视频和单个音效：视频给用户单独的提示词，音效不派出去。"""
-    intake.brief(ROOT, tmp_path, "0")
-    d = tmp_path / "任务/批次0_试产"
-    launch = (d / "启动指令.txt").read_text("utf-8")
-    mine = (d / "要你做的视频.txt").read_text("utf-8")
-    assert mine.count("合格要看到：") == 4 and "4.mp4" in mine and (d / "视频放这里").is_dir()
-    assert "视频" not in launch and "G008" not in launch
-    assert "G005_动作接剪/任务.md" not in launch and "G008_单个音效/任务.md" not in launch and "G004_运镜演示/任务.md" in launch
+def test_only_images_text_and_html_are_sent_out(tmp_path):
+    """视频和音频不派出去；一段话带上同一批的全部任务；没试产通过的类型只开放批次 0。"""
+    for b in "0124":
+        intake.brief(ROOT, tmp_path, b)
+    say, p = (tmp_path / "现在发给Gemini.txt").read_text("utf-8"), intake.plan(ROOT)
+    for t in p["tasks"]:
+        k = p["types"][t["type"]]
+        assert bool(k.get("off")) == (t["type"] in ("ab-video", "music", "sfx"))
+        if k.get("off"):
+            assert t["id"] not in say and not intake.task_dir(ROOT, tmp_path, t).exists()
+        if k.get("trial") and t["batch"]:
+            assert t["id"] not in say
+    assert say.count("请连续完成下面") >= 1 and (tmp_path / "公共资料/HTML示例").is_dir()
+
+
+HTML = ROOT / "library/production/html-example/标题逐行揭开.html"
+
+
+@pytest.fixture()
+def html_env(env):
+    root, work, _ = env
+    write_plan(root, [{"id": "EX03", "batch": 0, "type": "html", "lib": "M02", "title": "效果", "goal": "测试", "who": "Gemini", "items": [{"target": "S037", "name": "水彩晕染", "say": "补演示", "check": ["字清楚"], "files": [{"key": "h", "role": "video", "ext": "html", "subject": "演示", "prompt": "字升起"}]}]}])
+    intake.brief(root, work, "0")
+    out = intake.task_dir(root, work, intake.tasks(root, "EX03")[0]) / "交付"
+    (out / "条目.json").write_text(json.dumps({"任务": "EX03", "条目": [{"编号": "S037", "名称": "水彩晕染", "文件": [{"文件名": "EX03-01-h.html", "用途": "演示", "主体": "演示", "画面说明": "字升起", "生成提示词": "字升起", "工具": "Gemini 编写 HTML"}], "自查": {"字清楚": "是"}, "没做到的": ""}]}, ensure_ascii=False), "utf-8")
+    (out / "完成.txt").write_text("EX03 完成", "utf-8")
+    return root, work, out / "EX03-01-h.html"
+
+
+def test_html_is_recorded_and_source_kept_as_text(html_env):
+    root, work, f = html_env
+    shutil.copy(HTML, f)
+    assert intake.accept(root, work, "EX03")[0]["done"]
+    x = media.view(root, "S037")[0]
+    assert x["type"] == "video" and x["width"] == 1280 and x["code"].endswith(".html.txt")
+    assert not list(media.folder(root, "S037").glob("*.html"))
+    intake.rollback(root, work, "EX03")
+    assert not media.folder(root, "S037").exists()
+
+
+@pytest.mark.parametrize("old,new,say", [
+    ("window.DURATION = 6;", "window.DURATION = 6; fetch('/x');", "不许用"),
+    ("window.DURATION = 6;", "window.DURATION = 6; new Image().src = '//example.com/a.png';", "外部地址"),
+    ("window.DURATION = 6;", "", "DURATION"),
+    ("const bye =", "$('note').style.left = Math.random() * 900 + 'px'; const bye =", "两次画面不一样"),
+])
+def test_unsafe_or_unsteady_html_is_refused(html_env, old, new, say):
+    root, work, f = html_env
+    code = HTML.read_text("utf-8")
+    assert old in code
+    f.write_text(code.replace(old, new), "utf-8")
+    r = intake.scan(root, work, "EX03")[0]["items"][0]
+    assert say in "；".join(r["bad"]), r["bad"]
 
 
 def test_pairs_and_videos_say_what_must_be_seen():
     """对照图和视频要列出能答“是”或“否”的条件，提示词写结果，不写“其他不变，改成某某”。"""
     for t in intake.plan(ROOT)["tasks"]:
         for it in t["items"]:
-            if t["type"] in ("pair-image", "video", "ab-video"):
+            if t["type"] in ("pair-image", "html"):
                 assert len(it.get("check") or []) >= 3, (t["id"], it["name"])
                 assert "必须看得到" in intake._brief_text(ROOT, t, False)
             assert not any("其他全部不变" in f["prompt"] for f in it["files"]), (t["id"], it["name"])

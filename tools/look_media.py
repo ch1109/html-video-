@@ -43,7 +43,7 @@ def view(root: Path, aid: str) -> list[dict[str, Any]]:
     for x in items(root, aid):
         f = folder(root, aid) / x["file"]
         url = f"/files/library/media/{aid}/"
-        out.append({**x, "url": url + x["file"], "poster": url + x["poster"] if x.get("poster") else "", "roleName": ROLES[x["role"]], "missing": not f.is_file(),
+        out.append({**x, "url": url + x["file"], "poster": url + x["poster"] if x.get("poster") else "", "codeUrl": url + x["code"] if x.get("code") else "", "roleName": ROLES[x["role"]], "missing": not f.is_file(),
                     "sourceName": SOURCES.get(x.get("source"), ""), "licenseName": LICENSES.get(x.get("license"), LICENSES["unknown"])})
     return out
 
@@ -104,12 +104,14 @@ def compress(src: Path, out: Path, stem: str) -> dict[str, Any]:
     return {"file": name, "type": "audio", "seconds": info["seconds"]}
 
 
-def add(root: Path, aid: str, src: Path, meta: dict[str, Any]) -> dict[str, Any]:
-    """加一个示例文件。sourceKey 相同视为同一个文件的新版本，替换而不是多出一份。"""
+def add(root: Path, aid: str, src: Path, meta: dict[str, Any], code: Path | None = None) -> dict[str, Any]:
+    """加一个示例文件。sourceKey 相同视为同一个文件的新版本，替换而不是多出一份。
+
+    code 是画面对应的 HTML 源码，存成 .txt，只供复制，工作台不会运行它。"""
     lib.get(root, aid)
     if meta.get("role") not in ROLES or meta.get("source") not in SOURCES or meta.get("license") not in LICENSES:
         raise lib.LookError("INVALID_FIELD", "示例须写明用途、来源和授权")
-    digest = hashlib.sha256(Path(src).read_bytes()).hexdigest()
+    digest = hashlib.sha256(Path(src).read_bytes() + (code.read_bytes() if code else b"")).hexdigest()
     key = meta.get("sourceKey") or digest[:16]
     with lib.lock(root):
         dst = folder(root, aid)
@@ -118,7 +120,9 @@ def add(root: Path, aid: str, src: Path, meta: dict[str, Any]) -> dict[str, Any]
         if old and old["sha"] == digest:
             return old
         stem = f"{meta['role']}-{hashlib.sha256(f'{key}{digest}'.encode()).hexdigest()[:8]}"
-        row = {**{k: meta[k] for k in KEEP if meta.get(k) not in (None, "")}, "sourceKey": key, **compress(Path(src), dst, stem), "sha": digest, "at": lib.now()}
+        row = {**{k: meta[k] for k in KEEP if meta.get(k) not in (None, "")}, "sourceKey": key, **compress(Path(src), dst, stem), **({"code": f"{stem}.html.txt"} if code else {}), "sha": digest, "at": lib.now()}
+        if code:
+            (dst / row["code"]).write_bytes(code.read_bytes())
         rows = [row if x is old else x for x in rows] if old else [*rows, row]
         lib._cache._atomic_write_json(dst / "media.json", {"id": aid, "items": rows})
         if old:
@@ -144,6 +148,6 @@ def remove(root: Path, aid: str, source_keys: set[str]) -> int:
 
 
 def _unlink(dst: Path, row: dict[str, Any]) -> None:
-    for k in ("file", "poster"):
+    for k in ("file", "poster", "code"):
         if row.get(k):
             (dst / row[k]).unlink(missing_ok=True)

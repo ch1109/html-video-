@@ -68,8 +68,9 @@ export function mediaStage(files, name) {
         main.firstChild.onclick = () => zoom(f, alt(f));
       } else if (t.kind === "video") main.innerHTML = `<video class="lk-film" src="${f.url}" poster="${f.poster}" ${still() ? "" : "autoplay"} muted loop playsinline controls aria-label="${alt(f)}" style="--ar:${f.width / f.height}"></video>`;
       else main.innerHTML = `<div class="lk-sound"><b>${esc(f.subject || name)}</b><audio src="${f.url}" controls preload="metadata" aria-label="${alt(f)}"></audio></div>`;
-      note.innerHTML = `${esc(credit(f))}${f.prompt ? `<button type="button" class="lk-link" data-mp>复制这个示例的生成提示词</button>` : ""}`;
+      note.innerHTML = `${esc(credit(f))}${f.prompt ? `<button type="button" class="lk-link" data-mp>${f.codeUrl ? "复制画面说明" : "复制这个示例的生成提示词"}</button>` : ""}${f.codeUrl ? `<button type="button" class="lk-link" data-mc>复制 HTML 源码</button>` : ""}`;
       const c = note.querySelector("[data-mp]"); if (c) c.onclick = (e) => { e.stopPropagation(); copy(ctx, t.files.map((x) => x.prompt).filter(Boolean).join("\n\n"), "已复制生成提示词"); };
+      const h = note.querySelector("[data-mc]"); if (h) h.onclick = async (e) => { e.stopPropagation(); const r = await fetch(f.codeUrl).catch(() => null); if (r?.ok) copy(ctx, await r.text(), "已复制 HTML 源码"); else { h.textContent = "源码读不到，刷新后再试"; } };
     }
     box.addEventListener("click", (e) => { const m = e.target.closest("[data-m]"); if (m) { e.stopPropagation(); show(Number(m.dataset.m)); } });
     // 同一时间只放一路声音
