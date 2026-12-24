@@ -457,7 +457,7 @@ def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[st
         for f in i["files"]:
             k = f"{key}/{f['want']['key']}"
             media.add(root, aid, Path(f["path"]), {"role": f["want"]["role"], "subject": f["meta"]["主体"] or f["want"]["subject"], "alt": f["meta"]["画面说明"], "prompt": f["meta"]["生成提示词"], "tool": f["meta"]["工具"],
-                                                   "source": "ai", "license": "ai", "sourceKey": k})
+                                                   **({"source": "own", "license": "own"} if t["type"] == "sfx" else {"source": "ai", "license": "ai"}), "sourceKey": k})
             keys.append(k)
         old = led["items"].get(key) or {}
         led["items"][key] = {"id": aid, "batch": t["batch"], "created": new or bool(old.get("created")), "media": keys, "at": lib.now()}
