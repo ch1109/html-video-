@@ -429,3 +429,6 @@ p.lk-none { display: block; padding: 8px 0 0; }
   .lk-ab { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 340px) { .lk-cards-grid { grid-template-columns: minmax(0, 1fr); } }
+.lk :is(h1, h2, h3) { text-wrap: balance; }
+.lk :is(p, dd) { text-wrap: pretty; }
+.lk-page .lk-blank { aspect-ratio: auto; min-height: 200px; }

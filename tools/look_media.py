@@ -72,6 +72,8 @@ def probe(path: Path) -> dict[str, Any]:
     kind = TYPES.get(path.suffix.lower())
     if kind in ("image", "video") and not v or kind == "audio" and not a or kind is None:
         raise lib.LookError("BAD_MEDIA", f"{path.name} 的内容和扩展名对不上")
+    if kind != "audio" and not (v.get("width") and v.get("height")):  # 损坏的图也可能被认出格式，但读不出尺寸
+        raise lib.LookError("BAD_MEDIA", f"{path.name} 打不开，可能已损坏或格式不对")
     num, den = (v or {}).get("r_frame_rate", "0/1").split("/")
     return {"type": kind, "width": (v or {}).get("width"), "height": (v or {}).get("height"), "seconds": round(sec, 2) if kind != "image" else None,
             "fps": round(int(num) / max(int(den), 1), 2) if kind == "video" else None, "sound": bool(a) and kind == "video"}

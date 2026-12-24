@@ -41,7 +41,7 @@ export async function detailView(v, id) {
   });
   const paramOf = (k, raw) => live?.params.find((p) => k === "p" ? p.key === raw : p.type === (k === "c" ? "color" : "text") && String(p.default).toLowerCase() === raw.toLowerCase());
   function fill() { // 参数变了，页面里引用到的数值一起变
-    body.querySelectorAll(".lk-t").forEach((b) => { b.textContent = `${b.dataset.raw.split("-").map((x) => num(x * scale())).join("–")} 秒`; b.title = "跳到这一刻"; });
+    body.querySelectorAll(".lk-t[data-raw]").forEach((b) => { b.textContent = `${b.dataset.raw.split("-").map((x) => num(x * scale())).join("–")} 秒`; b.title = "跳到这一刻"; });
     body.querySelectorAll(".lk-v").forEach((n) => {
       const { k, raw } = n.dataset, el = document.createElement("textarea"); el.innerHTML = raw;
       const p = paramOf(k, el.value), x = p ? st.params[p.key] ?? p.default : el.value, text = p?.type === "choice" ? p.options[x] : String(x).startsWith("data:") ? "你的图片" : String(x).replace(/\n/g, "、");
@@ -62,7 +62,7 @@ export async function detailView(v, id) {
         <button type="button" class="lk-link" data-a="orig" aria-pressed="false" hidden>和原版对比</button><p class="lk-fine lk-testnote">${esc(own ? d.sample.note : "")}</p></div>`
     : d.hasCode ? `<div class="lk-stage lk-code"><div class="lk-blank"><p>这条收录了外部代码</p><small>会在隔离环境里运行：不能联网，也读不到工作台的内容。如果代码卡死，关掉这一页即可。</small><button type="button" class="btn" data-a="run">运行代码</button></div></div>`
     : demo0 ? `<div class="lk-stage lk-demo-stage">${demo0.loop ? film(demo0.loop, demo0.poster, `${a.name}：${demo0.name}`) : `<div class="lk-blank"><p>${esc(demo0.text)}</p><small>这条还没有视频</small></div>`}</div><p class="lk-fine lk-demo-note">${esc(demoNote(demo0))}</p>`
-    : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role || a.summary)}</p><small>还没有动态画面，这里只有文字资料</small></div></div>`;
+    : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role || a.summary)}</p><small>还没有示例画面，目前只有文字</small></div></div>`;
   const limits = !live || own ? "" : [borrowed ? (spec.shows ? `画面取自「${name(shown)}」。${spec.shows.replace(/[。；，]?$/, "。")}` : `画面取自「${name(shown)}」，里面不只有这一个动作。`) : "", "这是源码实时运行的示意，可以改文字、颜色和时长；只有横屏，换画幅需要重做排版。", live.sharp ? "" : "这一条放大后会走样，所以按原清晰度显示。", d.sketch?.simplified ? "这是简化画面，不是真实渲染或实拍。" : ""].filter(Boolean).join("");
   const fav = data.user.favorites.includes(id), fit = spec.fit || {}, ready = d.prompts.zh.length > 0;
   const use1 = spec.cases?.[0] ? `${spec.cases[0].title}：${spec.cases[0].scene}` : a.use || fit.types || "";

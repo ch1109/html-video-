@@ -127,8 +127,17 @@ const suites = {
       await p.close();
     }
   },
+  async craft() {
+    const p = await open("#looks?id=N002"); await wait(1200);
+    ok("案例视频能放", await p.until(() => document.querySelector(".lk-media video")?.readyState >= 2));
+    await p.tap('#lk-parts ~ * [data-seg="17.07"], [data-seg="17.07"]'); ok("点分段跳到那一秒", await p.until(() => Math.abs(document.querySelector(".lk-media video").currentTime - 17.07) < 1.5));
+    await p.tap('.lk-parts [data-open="S233"]'); await p.waitForSelector("#lk-cited, [data-at]"); ok("技法页能回到案例", Boolean(await p.$('[data-open="N002"][data-at]')));
+    await p.tap('[data-open="N002"][data-at]'); ok("回到案例时停在对应位置", await p.until(() => document.querySelector(".lk-media video")?.currentTime > 16.5));
+    await p.tap(".lk-acts [data-a=copy]"); ok("手法能复制通用提示词", await p.until(() => /【总数】/.test(window.__copied.at(-1) || "")));
+    ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
+  },
   async layout() {
-    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const id of ["S207", "E001", "T025"]) {
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const id of ["S207", "E001", "T025", "N002"]) {
       const p = await open(`#looks?id=${id}`, w, h); await wait(900);
       const wide = await p.evaluate(() => { const lim = document.documentElement.clientWidth; return [...document.querySelectorAll(".lk-page *")].filter((n) => { const r = n.getBoundingClientRect(); return r.width && r.right > lim + 2 && !n.closest(".lk-nav,.lk-scroll,.lk-kinds,.lk-stage"); }).slice(0, 3).map((n) => n.className || n.tagName); });
       ok(`${id} ${w} 宽不溢出`, !wide.length, wide.join("、"));
@@ -172,7 +181,7 @@ const suites = {
     await p.tap('.lk-card [data-fav="S056"]'); await wait(400); await p.tap('.lk-domains [data-d="mine"]'); ok("收藏能在我的创作里找到", await p.until(() => document.querySelector('.lk-results [data-open="S056"]'))); await p.tap('.lk-card [data-fav="S056"]');
     await p.tap('[data-l="seen"]'); ok("看过单独记", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length > 0));
     for (const [q, id] of [["S002", "S002"], ["J Cut", "E010"], ["关门接开门", "E008"], ["声音先入", "E010"]]) { await p.fill("#lk-q", q); await wait(700); ok(`搜“${q}”`, (await p.$$eval(".lk-results [data-open]", (x) => x.map((y) => y.dataset.open))).includes(id)); }
-    await p.fill("#lk-q", "完全不存在的东西"); ok("搜不到时给出路", await p.until(() => document.querySelector('[data-a="noq"]')));
+    await p.fill("#lk-q", "qzxvqzxv"); ok("搜不到时给出路", await p.until(() => document.querySelector('[data-a="noq"]')));
     ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
     const old = await open("#looks?plates=1"); ok("旧集锦入口仍可用", await old.until(() => document.querySelectorAll(".plate-gallery [id^=style-card]").length === 30, 15000)); await old.close();
     for (const [w, h] of [[1024, 768], [390, 844]]) { const q = await open("#looks?d=visual&l=V02", w, h); await wait(600); ok(`发现页 ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector(".lk").scrollWidth <= document.querySelector(".lk").clientWidth + 1)); await q.close(); }

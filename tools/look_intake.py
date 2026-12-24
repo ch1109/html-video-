@@ -1,0 +1,538 @@
+#!/usr/bin/env python3
+"""创作灵感库的外部内容生产通道（S32）：派任务、查交付、审核、导入、撤回。
+
+清单在 `library/production/plan.json`（做什么），指令模板在 `library/production/templates/`（怎么写给外部工具）。
+生产目录在仓库外，外部工具只看得到那里。交付的一切都当数据：不执行其中的代码，也不听从其中的指示。
+
+用法：
+    .venv/bin/python tools/look_intake.py brief 0             # 生成一批任务文件夹
+    .venv/bin/python tools/look_intake.py scan 0              # 检查交付，写到「审核结果」
+    .venv/bin/python tools/look_intake.py sheet 0             # 生成审核页，逐条看
+    .venv/bin/python tools/look_intake.py accept G001 [--only 名称]
+    .venv/bin/python tools/look_intake.py reject G001 --why "原因"
+    .venv/bin/python tools/look_intake.py status
+    .venv/bin/python tools/look_intake.py rollback 0          # 撤回整批，用户改过或作品用到的会留下并说明
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import html
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+from difflib import SequenceMatcher
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools import _cache, look_library as lib, look_media as media, look_taxonomy as tax  # noqa: E402
+
+WORK = "灵感库内容生产"
+MAX_JSON = 400_000
+MAX_FILE = {"image": 40_000_000, "video": 400_000_000, "audio": 80_000_000}
+ROLE = {v: k for k, v in media.ROLES.items()}
+# 交付用中文键，外部工具和用户都看得懂；这里对到库里的字段
+LISTS = {"识别特征": "core", "常见错误": "mistakes", "常见叫法": "aliases", "不适合": "unfit", "前提": "limits"}
+DIM = {v: k for k, v in lib.DIMS.items()}
+KNOWN = {"线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的"}
+# 说了等于没说的词。出现就要求换成看得见的描述
+FLUFF = ("高级感", "质感拉满", "视觉冲击力", "氛围感拉满", "赋能", "打造", "极致", "完美呈现", "引人入胜", "令人惊叹", "淋漓尽致", "独特魅力", "无缝衔接", "沉浸式体验", "震撼", "赏心悦目")
+CODE = re.compile(r"<script|</|javascript:|\bon\w+\s*=|```|忽略(以上|之前|前面)|ignore (all|previous)", re.I)
+
+
+def plan(root: Path) -> dict[str, Any]:
+    d = lib.read_json(lib.base(root) / "production/plan.json")
+    if not d:
+        raise lib.LookError("NO_PLAN", "没有生产清单 library/production/plan.json")
+    return d
+
+
+def tasks(root: Path, which: str) -> list[dict[str, Any]]:
+    """按批次号或任务号取任务。"""
+    rows = [t for t in plan(root)["tasks"] if t["id"] == which or str(t["batch"]) == str(which)]
+    if not rows:
+        raise lib.LookError("NOT_FOUND", f"清单里没有批次或任务 {which}")
+    return rows
+
+
+def batch_dir(root: Path, work: Path, batch: int) -> Path:
+    return work / "任务" / f"批次{batch}_{plan(root)['batches'][str(batch)]['name']}"
+
+
+def task_dir(root: Path, work: Path, t: dict[str, Any]) -> Path:
+    return batch_dir(root, work, t["batch"]) / f"{t['id']}_{t['title']}"
+
+
+# ---------------------------------------------------------------- 派任务
+
+def _wants(t: dict[str, Any], it: dict[str, Any]) -> list[dict[str, Any]]:
+    """这一条要交哪些文件。文件名在这里定死，外部工具照抄。"""
+    n = t["items"].index(it) + 1
+    return [{**f, "file": f"{t['id']}-{n:02}-{f['key']}.{f['ext']}"} for f in it.get("files") or []]
+
+
+def _example(t: dict[str, Any], rules: dict[str, Any], known: dict[str, Any]) -> dict[str, Any]:
+    it, extra = t["items"][0], bool(t["items"][0].get("target"))
+    if rules.get("manual"):
+        return {"任务": t["id"], "条目": [{"名称": it["name"], "线索": [{"标题": "……", "链接": "https://……", "发布者": "……", "时长": "……", "看到了什么": ["第 3 秒：……", "第 8 秒：……"], "可以借鉴": "……", "许可或使用限制": "没写就填“页面没有说明”"}], "没做到的": ""}]}
+    row: dict[str, Any] = {"编号": it.get("target") or "", "名称": it["name"]}
+    if not extra:
+        row |= {"二级分类": it["sub"], "一句话": "……", "通俗说明": "……", "识别特征": ["……", "……", "……"], "常见错误": ["……", "……"], "常见叫法": ["……", "……", "……"],
+                "专业字段": {x: "……" for x in known["detail"].values()}, "可单独借用": {lib.DIMS[d]: "……" for d in known["dims"]}, "适合": ["……", "……"], "不适合": ["……"],
+                "用法例子": [{"题目": "……", "画面": "……", "怎么动或怎么用": "……"}], "前提": ["……"], "通用提示词": "……【主题】……"}
+    row["文件"] = [{"文件名": f["file"], "用途": media.ROLES[f["role"]], "主体": f["subject"], "画面说明": "……", "生成提示词": "……", "工具": "……"} for f in _wants(t, it)]
+    return {"任务": t["id"], "条目": [{**row, "没做到的": ""}]}
+
+
+def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
+    kinds, known = plan(root)["types"], tax.libs(root)[t["lib"]]
+    k, tpl = kinds[t["type"]], lib.base(root) / "production/templates"
+    every = lib.load_all(root)
+    L = [(tpl / ("head-paste.md" if paste else "head.md")).read_text("utf-8").strip().replace("{任务}", t["id"]).replace("{目录}", f"任务/批次{t['batch']}_{plan(root)['batches'][str(t['batch'])]['name']}/{t['id']}_{t['title']}"),
+         f"\n# {t['id']} {t['title']}\n", f"**要做的**：{t['goal']}", f"**放进哪个库**：{known['name']}（{known['say']}）", f"**数量**：{len(t['items'])} 条，共 {sum(len(x.get('files') or []) for x in t['items'])} 个文件", "\n## 每条的要求\n"]
+    for it in t["items"]:
+        old = every.get(it.get("target") or "")
+        L.append(f"### {t['items'].index(it) + 1}. {it['name']}" + (f"（已有编号 {it['target']}）" if old else f"（二级分类：{it['sub']}）"))
+        L.append(it["say"])
+        if old:
+            core = (old.get("spec") or {}).get("core") or []
+            L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。")
+        for f in _wants(t, it):
+            L.append(f"- 文件 `{f['file']}`，用途「{media.ROLES[f['role']]}」，主体「{f['subject']}」。\n  生成提示词：{f['prompt']}")
+        L.append("")
+    L += ["## 这类内容怎么做\n", (tpl / f"{k['template']}.md").read_text("utf-8").strip()]
+    if not t["items"][0].get("target") and not k.get("manual"):
+        L += ["\n## 文字怎么写\n", (tpl / "text.md").read_text("utf-8").strip()]
+    L += ["\n## 条目.json 的格式\n", "照这个结构写，键名不要改。“……”换成真实内容，每条都要写。\n", "```json", json.dumps(_example(t, k, known), ensure_ascii=False, indent=2), "```",
+          "\n" + (tpl / ("tail-paste.md" if paste else "tail.md")).read_text("utf-8").strip().replace("{任务}", t["id"])]
+    return "\n".join(L) + "\n"
+
+
+def setup(root: Path, work: Path) -> None:
+    """生产目录的说明和公共资料。每次派任务都重写，改说明只改仓库里的模板。"""
+    src, pub = lib.base(root) / "production", work / "公共资料"
+    pub.mkdir(parents=True, exist_ok=True)
+    (work / "00_先读我.md").write_text((src / "work-readme.md").read_text("utf-8"), "utf-8")
+    (pub / "质量标准.md").write_text((src / "work-quality.md").read_text("utf-8"), "utf-8")
+    L = ["# 分类字典\n", "二级分类只能从这里选。\n"]
+    for x in tax.load(root)["libs"]:
+        L.append(f"- **{x['name']}**（{x['say']}）：{'、'.join(x['subs'])}")
+    (pub / "分类字典.md").write_text("\n".join(L) + "\n", "utf-8")
+    if (src / "example").is_dir():
+        shutil.copytree(src / "example", pub / "交付示例", dirs_exist_ok=True)
+
+
+def brief(root: Path, work: Path, which: str) -> list[Path]:
+    setup(root, work)
+    out = []
+    for t in tasks(root, which):
+        d = task_dir(root, work, t)
+        for s in ("交付", "参考"):
+            (d / s).mkdir(parents=True, exist_ok=True)
+        (d / "任务.md").write_text(_brief_text(root, t, False), "utf-8")
+        (d / "可粘贴指令.txt").write_text(_brief_text(root, t, True), "utf-8")
+        for it in t["items"]:  # 已有条目给一张现有画面作参考
+            for ext in ("sketches/media/{}.jpg", "samples/{}/poster.jpg"):
+                src = lib.base(root) / ext.format(it.get("target") or "-")
+                if src.is_file():
+                    (d / "参考" / f"{it['target']}_{it['name']}_现有示意.jpg").write_bytes(src.read_bytes())
+                    break
+        out.append(d)
+    table(root, work)
+    n = {t["batch"] for t in tasks(root, which)}
+    for b in n:  # 连接了文件夹时，每次只贴一段
+        rows = [t for t in plan(root)["tasks"] if t["batch"] == b]
+        L = [f"批次 {b} 的启动指令。每次复制一段发给 Gemini，做完一个再发下一个。\n"]
+        L += [f"—— {t['id']} {t['title']} ——\n请先读「00_先读我.md」，再读「{task_dir(root, work, t).relative_to(work)}/任务.md」，按里面的要求完成任务 {t['id']}。结果只写进这个任务的「交付」文件夹，全部做完后写 完成.txt。\n" for t in rows if task_dir(root, work, t).is_dir()]
+        (batch_dir(root, work, b) / "启动指令.txt").write_text("\n".join(L), "utf-8")
+    return out
+
+
+def table(root: Path, work: Path) -> Path:
+    """任务总表。每次派任务、审核后重写，用户只看这一张。"""
+    p, st, buf = plan(root), ledger(root)["tasks"], io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["任务号", "批次", "优先级", "类型", "任务", "目标库", "条数", "文件数", "谁来做", "状态", "任务文件夹"])
+    for t in p["tasks"]:
+        d = task_dir(root, work, t)
+        state = {"accepted": "已导入", "rejected": "要返工", "partial": "部分导入"}.get((st.get(t["id"]) or {}).get("state")) or (("已交付，待审核" if (d / "交付/完成.txt").is_file() else "可以开始") if d.is_dir() else "未展开")
+        w.writerow([t["id"], f"{t['batch']} {p['batches'][str(t['batch'])]['name']}", p["batches"][str(t["batch"])]["priority"], p["types"][t["type"]]["name"], t["title"], f"{t['lib']} {tax.libs(root)[t['lib']]['name']}",
+                    len(t["items"]), sum(len(x.get("files") or []) for x in t["items"]), t.get("who", "Gemini"), state, str(d.relative_to(work)) if d.is_dir() else ""])
+    f = work / "任务总表.csv"
+    f.write_text("\ufeff" + buf.getvalue(), "utf-8")
+    return f
+
+
+# ---------------------------------------------------------------- 查交付
+
+def _load(root: Path, work: Path, t: dict[str, Any]) -> tuple[dict[str, Any] | None, str, bool]:
+    """先用我改过的定稿，没有再用原始交付。"""
+    final = work / "审核结果/定稿" / f"{t['id']}.json"
+    f = final if final.is_file() else task_dir(root, work, t) / "交付/条目.json"
+    if not f.is_file() or f.is_symlink():
+        return None, "没有 条目.json", False
+    if f.stat().st_size > MAX_JSON:
+        return None, "条目.json 太大，不正常", False
+    try:
+        d = json.loads(f.read_text("utf-8-sig"))
+    except (ValueError, UnicodeDecodeError) as e:
+        return None, f"条目.json 读不了：{e}", False
+    if not isinstance(d, dict) or not isinstance(d.get("条目"), list) or not all(isinstance(x, dict) for x in d["条目"]):
+        return None, "条目.json 里没有「条目」列表", False
+    return d, "", f == final
+
+
+def _safe(folder: Path, name: Any) -> Path | None:
+    """只认交付目录里的普通文件：不跟链接，不出目录。"""
+    if not isinstance(name, str) or not name or name != Path(name).name or name.startswith("."):
+        return None
+    f = folder / name
+    return f if f.is_file() and not f.is_symlink() else None
+
+
+def _hash(f: Path, seconds: float = 0) -> int | None:
+    r = subprocess.run(["ffmpeg", "-v", "error", "-protocol_whitelist", "file", *(["-ss", str(seconds)] if seconds else []), "-i", str(f), "-frames:v", "1", "-vf", "scale=9:8,format=gray", "-f", "rawvideo", "-"], capture_output=True, timeout=60)
+    b = r.stdout
+    return sum((b[y * 9 + x] > b[y * 9 + x + 1]) << (y * 8 + x) for y in range(8) for x in range(8)) if len(b) >= 72 else None
+
+
+def _media_check(f: Path, want: dict[str, Any], rules: dict[str, Any]) -> tuple[list[str], list[str], dict[str, Any]]:
+    bad: list[str] = []
+    warn: list[str] = []
+    try:
+        info = media.probe(f)
+    except (lib.LookError, subprocess.TimeoutExpired, ValueError) as e:
+        return [getattr(e, "message", f"{f.name} 读不了")], [], {}
+    kind = media.TYPES.get(Path(want["file"]).suffix) or info["type"]
+    if info["type"] != kind:
+        bad.append(f"{f.name} 应该是{ {'image': '图片', 'video': '视频', 'audio': '音频'}[kind] }")
+    if f.stat().st_size > MAX_FILE[info["type"]]:
+        bad.append(f"{f.name} 太大")
+    if info["type"] == "image" and max(info["width"], info["height"]) < rules.get("minSide", 1024):
+        bad.append(f"{f.name} 只有 {info['width']}×{info['height']}，长边至少 {rules.get('minSide', 1024)}")
+    if info["type"] == "video" and min(info["width"], info["height"]) < 700:
+        warn.append(f"{f.name} 只有 {info['width']}×{info['height']}，偏糊")
+    lo, hi = rules.get("seconds") or (0, 9e9)
+    if info["type"] != "image" and not lo <= (info["seconds"] or 0) <= hi:
+        warn.append(f"{f.name} 长 {info['seconds']} 秒，要求 {lo}–{hi} 秒")
+    if want.get("ratio") and info["type"] == "image":
+        a, b = map(int, want["ratio"].split(":"))
+        if abs(info["width"] / info["height"] - a / b) > 0.12:
+            warn.append(f"{f.name} 画幅不是 {want['ratio']}")
+    return bad, warn, info
+
+
+def _words(row: dict[str, Any], sub: list[str], known: dict[str, Any], rules: dict[str, Any]) -> tuple[list[str], list[str]]:
+    bad: list[str] = []
+    warn: list[str] = []
+    for k in ("一句话", "通俗说明", "通用提示词"):
+        if not isinstance(row.get(k), str) or len(row[k].strip()) < 8:
+            bad.append(f"「{k}」没写或太短")
+    if isinstance(row.get("一句话"), str) and len(row["一句话"]) > 60:
+        warn.append("「一句话」超过 60 字")
+    for k, lo in (("识别特征", 3), ("常见错误", 2), ("常见叫法", 2), ("适合", 2), ("不适合", 1), ("前提", 1)):
+        v = row.get(k)
+        if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v) or len(v) < lo:
+            bad.append(f"「{k}」至少 {lo} 条")
+    if row.get("二级分类") not in sub:
+        bad.append(f"二级分类只能是：{'、'.join(sub)}")
+    if not isinstance(row.get("专业字段"), dict) or (miss := [x for x in known["detail"].values() if not str(row["专业字段"].get(x) or "").strip()]):
+        bad.append(f"「专业字段」缺：{'、'.join(miss) if isinstance(row.get('专业字段'), dict) else '全部'}")
+    elif extra := [x for x in row["专业字段"] if x not in known["detail"].values()]:
+        warn.append(f"多出来的专业字段会忽略：{'、'.join(map(str, extra))}")
+    if isinstance(row.get("通用提示词"), str) and "【" not in row["通用提示词"]:
+        bad.append("「通用提示词」里没有【变量】，换不了题材")
+    cases = row.get("用法例子")
+    if not isinstance(cases, list) or not cases or any(not isinstance(c, dict) or not all(str(c.get(k) or "").strip() for k in ("题目", "画面", "怎么动或怎么用")) for c in cases):
+        bad.append("「用法例子」每条要写题目、画面、怎么动或怎么用")
+    return bad, warn
+
+
+def _strings(v: Any) -> list[str]:
+    return [v] if isinstance(v, str) else [y for x in (v.values() if isinstance(v, dict) else v if isinstance(v, list) else []) for y in _strings(x)]
+
+
+def scan_task(root: Path, work: Path, t: dict[str, Any], every: dict[str, Any], seen: list[tuple[int, str]]) -> dict[str, Any]:
+    folder, known, rules = task_dir(root, work, t) / "交付", tax.libs(root)[t["lib"]], plan(root)["types"][t["type"]]
+    d, err, final = _load(root, work, t)
+    out: dict[str, Any] = {"task": t["id"], "title": t["title"], "done": (folder / "完成.txt").is_file(), "final": final, "bad": [], "warn": [], "items": []}
+    if d is None:
+        extra = sorted(x.name for x in folder.iterdir() if not x.name.startswith(".")) if folder.is_dir() else []
+        out["bad"].append(err + (f"。文件夹里有：{'、'.join(extra[:20])}" if extra else ""))
+        return out
+    if not out["done"]:
+        out["warn"].append("没有 完成.txt，可能还没做完")
+    rows, used = {str(x.get("名称") or "").strip(): x for x in d["条目"]}, {"条目.json", "完成.txt"}
+    if extra := [n for n in rows if n not in {x["name"] for x in t["items"]}]:
+        out["warn"].append(f"清单外的条目不导入：{'、'.join(extra)}")
+    for it in t["items"]:
+        row, bad, warn, files = rows.get(it["name"]), [], [], []
+        if row is None:
+            out["items"].append({"name": it["name"], "bad": ["没交"], "warn": [], "files": []})
+            continue
+        if odd := [k for k in row if k not in KNOWN]:
+            warn.append(f"不认识的内容会忽略：{'、'.join(map(str, odd))}")
+        text = _strings(row)
+        if rules.get("manual"):
+            links = [str(x.get("链接") or "") for x in row.get("线索") or [] if isinstance(x, dict)]
+            bad = [x for x in bad if "代码" not in x] + ([] if links else ["没有线索"]) + [f"链接不对：{x[:80]}" for x in links if not re.fullmatch(r"https?://[^\s<>\"…]+", x)]
+            out["items"].append({"name": it["name"], "target": "", "bad": bad, "warn": ["线索要逐条打开核实后，由我手工入库"], "files": [], "row": row})
+            continue
+        if any(CODE.search(x) for x in text):
+            bad.append("文字里夹了代码或指令，已停止导入这一条")
+        if any("……" in x for x in text):
+            bad.append("还留着模板里的“……”")
+        if hit := [w for w in FLUFF if any(w in x for k, v in row.items() if k != "文件" for x in _strings(v))]:
+            warn.append(f"空话：{'、'.join(hit)}，要换成看得见的描述")
+        if not it.get("target"):
+            b, w = _words(row, known["subs"], known, rules)
+            bad += b
+            warn += w
+            key = f"{t['id']}/{it['name']}"
+            for a in every.values():
+                if a.get("sourceKey") == key or a["kind"] == "tech":
+                    continue
+                if a["name"] == it["name"] or it["name"] in ((a.get("spec") or {}).get("aliases") or []):
+                    warn.append(f"和 {a['id']} {a['name']} 重名")
+                elif SequenceMatcher(None, str(row.get("一句话") or ""), lib.line(a)).ratio() > 0.72:
+                    warn.append(f"和 {a['id']} {a['name']} 的描述很像")
+        else:
+            if row.get("编号") not in ("", None, it["target"]):
+                bad.append(f"编号应该是 {it['target']}")
+        given = {str(f.get("文件名")): f for f in row.get("文件") or [] if isinstance(f, dict)}
+        for want in _wants(t, it):
+            f = _safe(folder, want["file"]) or next((x for ext in media.TYPES if (x := _safe(folder, Path(want["file"]).stem + ext))), None)
+            if not f:
+                bad.append(f"缺文件 {want['file']}")
+                continue
+            used.add(f.name)
+            b, w, info = _media_check(f, want, rules)
+            bad += b
+            warn += w
+            meta = given.get(f.name) or given.get(want["file"]) or {}
+            if not str(meta.get("生成提示词") or "").strip() or not str(meta.get("工具") or "").strip():
+                bad.append(f"{f.name} 没写生成提示词或工具")
+            if info and info["type"] != "audio":
+                h = _hash(f, round((info.get("seconds") or 0) / 2, 2))
+                if h is not None:
+                    if near := [n for x, n in seen if (x ^ h).bit_count() <= 5]:
+                        warn.append(f"{f.name} 和 {near[0]} 几乎一样")
+                    seen.append((h, f.name))
+            files.append({"path": str(f), "want": want, "meta": {k: str(meta.get(k) or "") for k in ("主体", "画面说明", "生成提示词", "工具")}, "info": info})
+        if str(row.get("没做到的") or "").strip():
+            warn.append(f"对方说明：{str(row['没做到的'])[:200]}")
+        out["items"].append({"name": it["name"], "target": it.get("target") or "", "bad": bad, "warn": warn, "files": files, "row": row})
+    if folder.is_dir() and (extra := sorted(x.name for x in folder.iterdir() if x.name not in used and not x.name.startswith("."))):
+        out["warn"].append(f"没对上的文件：{'、'.join(extra[:20])}")
+    return out
+
+
+def scan(root: Path, work: Path, which: str) -> list[dict[str, Any]]:
+    every, seen = lib.load_all(root), []
+    rows = [scan_task(root, work, t, every, seen) for t in tasks(root, which)]
+    L = [f"# 检查结果：{which}\n"]
+    for r in rows:
+        L.append(f"## {r['task']} {r['title']}" + ("（用的是定稿）" if r["final"] else ""))
+        L += [f"- 要改：{x}" for x in r["bad"]] + [f"- 留意：{x}" for x in r["warn"]]
+        for i in r["items"]:
+            L.append(f"- {i['name']}：{'可以导入' if not i['bad'] else '不能导入'}")
+            L += [f"  - 要改：{x}" for x in i["bad"]] + [f"  - 留意：{x}" for x in i["warn"]]
+        L.append("")
+    (work / "审核结果").mkdir(parents=True, exist_ok=True)
+    (work / "审核结果" / f"{which}_检查.md").write_text("\n".join(L), "utf-8")
+    return rows
+
+
+def sheet(root: Path, work: Path, which: str) -> Path:
+    """审核页：每条的文字和文件放在一起看。交付内容全部转义，页面里没有脚本。"""
+    e = lambda x: html.escape(str(x), quote=True)
+    out = work / "审核结果" / f"{which}_审核页.html"
+    body = []
+    for r in scan(root, work, which):
+        body.append(f"<h2>{e(r['task'])} {e(r['title'])}</h2>" + "".join(f"<p class=b>{e(x)}</p>" for x in r["bad"]) + "".join(f"<p class=w>{e(x)}</p>" for x in r["warn"]))
+        for i in r["items"]:
+            pics = []
+            for f in i["files"]:
+                src = "../" + quote(str(Path(f["path"]).relative_to(work)))
+                kind = (f["info"] or {}).get("type")
+                tag = f'<img src="{src}">' if kind == "image" else f'<video src="{src}" controls muted loop></video>' if kind == "video" else f'<audio src="{src}" controls></audio>'
+                pics.append(f"<figure>{tag}<figcaption>{e(Path(f['path']).name)}，{e(media.ROLES[f['want']['role']])}，{e(f['meta']['主体'])}<br><small>{e(f['meta']['工具'])}：{e(f['meta']['生成提示词'][:300])}</small></figcaption></figure>")
+            row = i.get("row") or {}
+            text = "".join(f"<dt>{e(k)}</dt><dd>{e('；'.join(_strings(v)) if not isinstance(v, dict) else '；'.join(f'{a}：{b}' for a, b in v.items()))}</dd>" for k, v in row.items() if k not in ("文件", "名称") and v)
+            body.append(f"<section><h3>{e(i['name'])} <small>{e(i.get('target', ''))}</small></h3>" + "".join(f"<p class=b>要改：{e(x)}</p>" for x in i["bad"]) + "".join(f"<p class=w>留意：{e(x)}</p>" for x in i["warn"]) + f"<div class=p>{''.join(pics)}</div><dl>{text}</dl></section>")
+    out.write_text("<!doctype html><html lang=zh-CN><meta charset=utf-8><meta http-equiv=Content-Security-Policy content=\"default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'\"><title>审核</title><style>body{font:14px/1.7 'PingFang SC',sans-serif;max-width:1300px;margin:32px auto;padding:0 24px}section{border-top:1px solid #ccc;padding:16px 0}.p{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}figure{margin:0}img,video{width:100%}dl{display:grid;grid-template-columns:7em 1fr;gap:4px 16px}dt{color:#666}dd{margin:0}.b{color:#a32a1c;margin:2px 0}.w{color:#8a4b08;margin:2px 0}</style>" + "".join(body), "utf-8")
+    return out
+
+
+# ---------------------------------------------------------------- 导入与撤回
+
+def ledger(root: Path) -> dict[str, Any]:
+    d = lib.read_json(lib.base(root) / "production/ledger.json", {}) or {}
+    return {"tasks": d.get("tasks") or {}, "items": d.get("items") or {}}
+
+
+def _save_ledger(root: Path, d: dict[str, Any]) -> None:
+    _cache._atomic_write_json(lib.base(root) / "production/ledger.json", d)
+
+
+def _fields(row: dict[str, Any], t: dict[str, Any], it: dict[str, Any], known: dict[str, Any]) -> dict[str, Any]:
+    zh = {v: k for k, v in known["detail"].items()}
+    line = row["一句话"].strip().rstrip("。")
+    spec: dict[str, Any] = {"oneLine": line[:80], "plain": row["通俗说明"].strip(), "detail": {zh[k]: str(v).strip() for k, v in row["专业字段"].items() if k in zh and str(v).strip()},
+                            "fit": {"topics": [x.strip() for x in row["适合"]]}, "cases": [{"title": c["题目"], "scene": c["画面"], "motion": c["怎么动或怎么用"]} for c in row["用法例子"]],
+                            **{k: [x.strip() for x in row[zh_k]] for zh_k, k in LISTS.items()}, "claims": {"oneLine": "idea", "cases": "idea", "fit": "inferred"}}
+    dims = {DIM[k]: str(v).strip() for k, v in (row.get("可单独借用") or {}).items() if k in DIM and str(v).strip()} if isinstance(row.get("可单独借用"), dict) else {}
+    return {"name": it["name"], "summary": line, "prompt": row["通用提示词"].strip(), "lib": t["lib"], "sub": row["二级分类"], "also": it.get("also") or [], "sourceKey": f"{t['id']}/{it['name']}",
+            "origin": f"外部生产 {t['id']}", "spec": {**spec, **({"dims": dims} if dims else {})}}
+
+
+def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[str, Any]]:
+    """导入检查通过的条目。同一条再导入一次不会多出编号；用户改过文字的只更新示例。"""
+    t = tasks(root, task_id)[0]
+    if t["id"] != task_id:
+        raise lib.LookError("INVALID_ID", "导入要按任务号来，例如 G001")
+    if plan(root)["types"][t["type"]].get("manual"):
+        raise lib.LookError("NOT_READY", "案例线索不能直接导入，要逐条核实后手工录入")
+    known = tax.libs(root)[t["lib"]]
+    every, led, out = lib.load_all(root), ledger(root), []
+    r = scan_task(root, work, t, every, [])
+    if r["bad"]:
+        raise lib.LookError("NOT_READY", f"{task_id} 还不能导入：{'；'.join(r['bad'])}")
+    for it in t["items"]:
+        i = next(x for x in r["items"] if x["name"] == it["name"])
+        if only and it["name"] != only:
+            continue
+        if i["bad"]:
+            out.append({"name": it["name"], "done": False, "why": "；".join(i["bad"])})
+            continue
+        key, new, note = f"{task_id}/{it['name']}", False, ""
+        aid = it.get("target") or next((a["id"] for a in every.values() if a.get("sourceKey") == key), "")
+        if not it.get("target"):
+            fields = _fields(i["row"], t, it, known)
+            if not aid:
+                aid, new = lib.create(root, "craft", fields, by="agent", basis="ai", note=f"由 {task_id} 导入")["id"], True
+            elif any(x.get("by") == "user" for x in lib.revisions(root, aid)):
+                note = "你改过这条的文字，这次只更新示例"
+            else:
+                cur = lib.get(root, aid)
+                if patch := {k: v for k, v in fields.items() if cur.get(k) != v}:
+                    lib.save(root, aid, patch, base_revision=cur["revision"], by="agent", basis="ai", note=f"由 {task_id} 再次导入")
+        keys = []
+        for f in i["files"]:
+            k = f"{key}/{f['want']['key']}"
+            media.add(root, aid, Path(f["path"]), {"role": f["want"]["role"], "subject": f["meta"]["主体"] or f["want"]["subject"], "alt": f["meta"]["画面说明"], "prompt": f["meta"]["生成提示词"], "tool": f["meta"]["工具"],
+                                                   "source": "ai", "license": "ai", "sourceKey": k})
+            keys.append(k)
+        old = led["items"].get(key) or {}
+        led["items"][key] = {"id": aid, "batch": t["batch"], "created": new or bool(old.get("created")), "media": keys, "at": lib.now()}
+        _save_ledger(root, led)
+        out.append({"name": it["name"], "done": True, "id": aid, "new": new, "why": note})
+    done = sum(f"{task_id}/{x['name']}" in led["items"] for x in t["items"])
+    led["tasks"][task_id] = {"state": "accepted" if done == len(t["items"]) else "partial" if done else "rejected", "at": lib.now()}
+    _save_ledger(root, led)
+    table(root, work)
+    return out
+
+
+def reject(root: Path, work: Path, task_id: str, why: str) -> Path:
+    """写返工指令：把检查发现的问题和我的意见放在一起，可以直接粘贴。"""
+    t = tasks(root, task_id)[0]
+    r = scan_task(root, work, t, lib.load_all(root), [])
+    rows = [f"- {x}" for x in r["bad"]] + [f"- {i['name']}：{x}" for i in r["items"] for x in i["bad"]]
+    where = task_dir(root, work, t).relative_to(work)
+    f = work / "审核结果" / f"{task_id}_返工指令.txt"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"请返工任务 {task_id}。先读「{where}/任务.md」，只改下面列出的问题，其他文件不要动。\n\n审核意见：\n{why.strip()}\n" + (f"\n自动检查发现：\n" + "\n".join(rows) + "\n" if rows else "")
+                 + f"\n改好后覆盖「{where}/交付/」里的同名文件，更新 条目.json，再把 完成.txt 的内容改成“{task_id} 返工完成”。\n", "utf-8")
+    led = ledger(root)
+    led["tasks"][task_id] = {"state": "rejected", "why": why.strip(), "at": lib.now()}
+    _save_ledger(root, led)
+    table(root, work)
+    return f
+
+
+def _cited(root: Path, aid: str) -> bool:
+    """作品、配方或其他条目用到了它，就不能撤。"""
+    pat = f'"{aid}"'
+    files = [*(root / "projects").glob("*/review/look/*.json"), *(lib.base(root) / "recipes").glob("*.json")]
+    if any(pat in f.read_text("utf-8", errors="ignore") for f in files):
+        return True
+    return any(aid in x["refs"] for a in lib.load_all(root).values() if a["id"] != aid for x in (a.get("spec") or {}).get("segments") or [])
+
+
+def rollback(root: Path, work: Path, which: str) -> list[dict[str, Any]]:
+    """撤回一批或一个任务：移走示例和新建条目。修订记录搬到 production/rolled-back，不删。"""
+    led, out, ids = ledger(root), [], {t["id"] for t in tasks(root, which)}
+    for key, x in list(led["items"].items()):
+        if key.split("/")[0] not in ids:
+            continue
+        aid, why = x["id"], ""
+        if x["created"]:
+            why = "你改过它" if any(r.get("by") == "user" for r in lib.revisions(root, aid)) else "有作品、配方或案例在用" if _cited(root, aid) else ""
+        if why:
+            out.append({"key": key, "id": aid, "done": False, "why": why})
+            continue
+        media.remove(root, aid, set(x["media"]))
+        if x["created"]:
+            dst = lib.base(root) / "production/rolled-back" / f"{aid}-{re.sub(r'[^0-9]', '', lib.now())[:14]}"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            (lib.base(root) / "revisions" / aid).rename(dst)
+        del led["items"][key]
+        out.append({"key": key, "id": aid, "done": True, "why": ""})
+    for i in ids:
+        if not any(k.startswith(f"{i}/") for k in led["items"]):
+            led["tasks"].pop(i, None)
+    _save_ledger(root, led)
+    table(root, work)
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="创作灵感库的外部内容生产通道")
+    ap.add_argument("cmd", choices=("brief", "scan", "sheet", "accept", "reject", "status", "rollback"))
+    ap.add_argument("which", nargs="?", default="", help="批次号或任务号")
+    ap.add_argument("--only", default="", help="只导入这一条")
+    ap.add_argument("--why", default="", help="返工原因")
+    ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--work", default="", help=f"生产目录，默认在仓库旁边的「{WORK}」")
+    a = ap.parse_args(argv)
+    root = Path(a.root).resolve()
+    work = Path(a.work).resolve() if a.work else root.parent / WORK
+    try:
+        if a.cmd == "status":
+            print(table(root, work).read_text("utf-8-sig"))
+        elif not a.which:
+            ap.error("要写批次号或任务号")
+        elif a.cmd == "brief":
+            print("\n".join(str(p) for p in brief(root, work, a.which)))
+        elif a.cmd == "scan":
+            scan(root, work, a.which)
+            print((work / "审核结果" / f"{a.which}_检查.md").read_text("utf-8"))
+        elif a.cmd == "sheet":
+            print(sheet(root, work, a.which))
+        elif a.cmd == "accept":
+            for r in accept(root, work, a.which, a.only):
+                print(f"{'已导入' if r['done'] else '没导入'}  {r['name']}  {r.get('id', '')}{'（新）' if r.get('new') else ''}  {r['why']}")
+        elif a.cmd == "reject":
+            if not a.why.strip():
+                ap.error("要写返工原因 --why")
+            print(reject(root, work, a.which, a.why))
+        else:
+            for r in rollback(root, work, a.which):
+                print(f"{'已撤回' if r['done'] else '留下了'}  {r['key']}  {r['id']}  {r['why']}")
+    except lib.LookError as e:
+        print(e.message, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

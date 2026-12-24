@@ -287,6 +287,9 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
         v = spec["variants"][min(max(0, variant), len(spec["variants"]) - 1)]
         return "\n".join([f"做一段约 {_num(sec)} 秒的动画，方向是「{f(v['name'])}」。", "", "## 保留", f(v["keep"]), *_list(F("core")[:4]), "", "## 改变", f(v["change"]), *([f(v["how"])] if v.get("how") else []),
                           "", "## 适合", f(v["fit"]), "", "## 运动与节奏", *_list([D.get("motion", ""), D.get("rhythm", "")]), "", "## 避免", *_list(F("mistakes")[:4])])
+    if kind == "general" and "【" in (a.get("prompt") or ""):  # 有人写好的带变量提示词，就以它为准，不再混入示例画面
+        L = [a["prompt"], "", "## 必须成立", *_list(F("core")), "", "## 可以按内容调整", *_list(F("adaptable")), "", "## 避免", *_list(F("mistakes")[:5])]
+        return "\n".join([*L, "", "## 先把这些换成你的内容", *[f"- 【{x}】" for x in dict.fromkeys(VARS.findall(a["prompt"]))], "- 没有给出的，先问我，不要自行编造"])
     if kind == "general":
         L = [f"制作一段动画，画面规律如下。题材、文案和素材由我提供，不要套用任何示例主题。", "", "## 效果", f(spec.get("plain") or spec["oneLine"]), "", "## 必须成立", *_list(F("core")), "", "## 各项规则"]
         L += [f"- {lib.DIMS[d]}：{x}" for d, x in D.items() if d != "sound"]
