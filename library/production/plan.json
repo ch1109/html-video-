@@ -2,27 +2,33 @@
  "batches": {
   "0": {
    "name": "试产",
-   "priority": "最高"
+   "priority": "最高",
+   "open": true
   },
   "1": {
    "name": "图片风格补图",
-   "priority": "高"
+   "priority": "高",
+   "open": false
   },
   "2": {
    "name": "运镜转场剪辑特效",
-   "priority": "高"
+   "priority": "高",
+   "open": false
   },
   "3": {
    "name": "构图平面色彩摄影灯光",
-   "priority": "中"
+   "priority": "中",
+   "open": false
   },
   "4": {
    "name": "节奏叙事音乐音效",
-   "priority": "中"
+   "priority": "中",
+   "open": false
   },
   "5": {
    "name": "案例线索",
-   "priority": "低"
+   "priority": "低",
+   "open": false
   }
  },
  "types": {
@@ -33,7 +39,7 @@
   },
   "image": {
    "name": "静态示例图",
-   "template": "image",
+   "template": "still",
    "minSide": 1024
   },
   "pair-image": {

@@ -5,10 +5,11 @@ from pathlib import Path
 
 NO = "画面里不要出现任何文字、标志、水印、名人或真实品牌。"
 A = "山脚下的小车站，一个人提着旧箱子等车，长椅上坐着一只猫，远处有山"  # 所有图片风格共用的主体，方便横向比较
+# 只有批次 0 开放。试产通过后，把 open 那一行的条件加上下一批
 BATCHES = {"0": ("试产", "最高"), "1": ("图片风格补图", "高"), "2": ("运镜转场剪辑特效", "高"), "3": ("构图平面色彩摄影灯光", "中"), "4": ("节奏叙事音乐音效", "中"), "5": ("案例线索", "低")}
 TYPES = {
     "style-image": {"name": "图片风格补图", "template": "image", "minSide": 1024},
-    "image": {"name": "静态示例图", "template": "image", "minSide": 1024},
+    "image": {"name": "静态示例图", "template": "still", "minSide": 1024},
     "pair-image": {"name": "同主体两张对照", "template": "pair", "minSide": 1024},
     "video": {"name": "单段演示视频", "template": "video", "seconds": [3, 12]},
     "ab-video": {"name": "前后两段镜头", "template": "ab", "seconds": [2, 12]},
@@ -274,7 +275,7 @@ for t in tasks:
     n[b] = n.get(b, 0) + 1
     out.append({"id": f"G{b}{n[b]:02}", **t})
 f = Path(__file__).with_name("plan.json")
-f.write_text(json.dumps({"batches": {k: {"name": a, "priority": p} for k, (a, p) in BATCHES.items()}, "types": TYPES, "tasks": out}, ensure_ascii=False, indent=1) + "\n", "utf-8")
+f.write_text(json.dumps({"batches": {k: {"name": a, "priority": p, "open": k == "0"} for k, (a, p) in BATCHES.items()}, "types": TYPES, "tasks": out}, ensure_ascii=False, indent=1) + "\n", "utf-8")
 for b in BATCHES:
     rows = [t for t in out if str(t["batch"]) == b]
     print(b, BATCHES[b][0], len(rows), "个任务", sum(len(t["items"]) for t in rows), "条", sum(len(i["files"]) for t in rows for i in t["items"]), "个文件")

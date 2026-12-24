@@ -232,7 +232,7 @@ def sec_look(root: Path, project_id: str) -> str:
     try:
         return look_resolve.context(root, project)["text"]
     except look_library.LookError as exc:
-        return f"# 视觉创作指令\n风格选择暂时用不了：{exc.message}。请用户在「风格与动效」里重新确认，不要沿用旧要求。"
+        return f"# 视觉创作指令\n风格选择暂时用不了：{exc.message}。请用户在「创作灵感库」里重新确认，不要沿用旧要求。"
 
 
 def sec_project(root: Path, project_id: str) -> list[str]:

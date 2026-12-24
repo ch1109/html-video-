@@ -83,6 +83,15 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
+### S32 创作灵感库（2026-12-24，见 ADR-022 与 `specs/S32-inspiration-library/`）
+
+- 发现页 `look-browse.js`，示例媒体 `look-media.js`；分类只改 `library/taxonomy.json`。
+- 生产清单改 `library/production/build_plan.py` 再运行，不要直接改 `plan.json`。
+- 坑：正文时间链接和分段按钮都用 `.lk-t`，批量改写时要限定 `[data-raw]`。
+- 坑：`.gitignore` 忽略 mp4 和 m4a，`library/media/` 单独放行。
+- 坑：损坏的 png 会被 ffprobe 认出格式但宽高为 0，要一并当坏文件。
+- 待办：试产验收；17 条待整理；字体与包装由本方补。
+
 ### S31 风格库详情页（2026-12-24，见 ADR-021 与 `specs/S31-look-detail/`）
 - 规格、facts、提示词一处来源；加内容走 `tools/look_analysis.py`，不要手改 `library/revisions/`。
 - 改五个打样（S207 S201 S196 S211 S213）的规格或提示词生成器后，复刻结论会自动过期。

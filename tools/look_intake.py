@@ -104,7 +104,7 @@ def _brief_text(root: Path, t: dict[str, Any], paste: bool) -> str:
         L.append(it["say"])
         if old:
             core = (old.get("spec") or {}).get("core") or []
-            L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。")
+            L.append(f"这条已有文字，只补示例。它的识别特征：{'；'.join(core)}。`参考/` 里如果有图，那是用网页画的示意，只看画法，不要照抄它的构图和主体。")
         for f in _wants(t, it):
             L.append(f"- 文件 `{f['file']}`，用途「{media.ROLES[f['role']]}」，主体「{f['subject']}」。\n  生成提示词：{f['prompt']}")
         L.append("")
@@ -121,6 +121,8 @@ def setup(root: Path, work: Path) -> None:
     src, pub = lib.base(root) / "production", work / "公共资料"
     pub.mkdir(parents=True, exist_ok=True)
     (work / "00_先读我.md").write_text((src / "work-readme.md").read_text("utf-8"), "utf-8")
+    (work / "测试").mkdir(exist_ok=True)
+    (work / "01_第一步_读写测试.txt").write_text((src / "work-test.txt").read_text("utf-8"), "utf-8")
     (pub / "质量标准.md").write_text((src / "work-quality.md").read_text("utf-8"), "utf-8")
     L = ["# 分类字典\n", "二级分类只能从这里选。\n"]
     for x in tax.load(root)["libs"]:
@@ -150,7 +152,8 @@ def brief(root: Path, work: Path, which: str) -> list[Path]:
     n = {t["batch"] for t in tasks(root, which)}
     for b in n:  # 连接了文件夹时，每次只贴一段
         rows = [t for t in plan(root)["tasks"] if t["batch"] == b]
-        L = [f"批次 {b} 的启动指令。每次复制一段发给 Gemini，做完一个再发下一个。\n"]
+        L = [] if plan(root)["batches"][str(b)].get("open") else ["先别用：这一批要等试产验收通过、指令改好以后再开始。\n"]
+        L += [f"批次 {b} 的启动指令。每次复制一段发给 Gemini，做完一个再发下一个。\n"]
         L += [f"—— {t['id']} {t['title']} ——\n请先读「00_先读我.md」，再读「{task_dir(root, work, t).relative_to(work)}/任务.md」，按里面的要求完成任务 {t['id']}。结果只写进这个任务的「交付」文件夹，全部做完后写 完成.txt。\n" for t in rows if task_dir(root, work, t).is_dir()]
         (batch_dir(root, work, b) / "启动指令.txt").write_text("\n".join(L), "utf-8")
     return out
@@ -163,7 +166,7 @@ def table(root: Path, work: Path) -> Path:
     w.writerow(["任务号", "批次", "优先级", "类型", "任务", "目标库", "条数", "文件数", "谁来做", "状态", "任务文件夹"])
     for t in p["tasks"]:
         d = task_dir(root, work, t)
-        state = {"accepted": "已导入", "rejected": "要返工", "partial": "部分导入"}.get((st.get(t["id"]) or {}).get("state")) or (("已交付，待审核" if (d / "交付/完成.txt").is_file() else "可以开始") if d.is_dir() else "未展开")
+        state = {"accepted": "已导入", "rejected": "要返工", "partial": "部分导入"}.get((st.get(t["id"]) or {}).get("state")) or (("已交付，待审核" if (d / "交付/完成.txt").is_file() else "可以开始" if p["batches"][str(t["batch"])].get("open") else "等试产通过") if d.is_dir() else "未展开")
         w.writerow([t["id"], f"{t['batch']} {p['batches'][str(t['batch'])]['name']}", p["batches"][str(t["batch"])]["priority"], p["types"][t["type"]]["name"], t["title"], f"{t['lib']} {tax.libs(root)[t['lib']]['name']}",
                     len(t["items"]), sum(len(x.get("files") or []) for x in t["items"]), t.get("who", "Gemini"), state, str(d.relative_to(work)) if d.is_dir() else ""])
     f = work / "任务总表.csv"
