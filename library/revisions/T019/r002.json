@@ -1,0 +1,99 @@
+{
+  "id": "T019",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:00:35",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "适合做海报编辑器：选中、成组、裁切、改字、调滤镜",
+      "plain": "画布里的照片、文字、手画线条都能选中再改。可以框选几样东西绑在一起转，也能把照片装进文字形状里。",
+      "aliases": [
+        "海报编辑器",
+        "框选成组",
+        "文字里露出照片",
+        "双击改字",
+        "手画线变对象"
+      ],
+      "tech": {
+        "principle": "每个元素是带属性的对象，画布保存对象列表。选区、控制框、可编辑文字、裁切路径和图片滤镜都由库提供。",
+        "when": [
+          "在线海报、证书、商品定制工具",
+          "需要直接改字和图片"
+        ],
+        "whenNot": [
+          "只看不改的动画",
+          "几千个高速运动的对象"
+        ],
+        "params": [
+          {
+            "name": "clipPath",
+            "effect": "只露出形状里的照片",
+            "value": "文字或图形对象"
+          },
+          {
+            "name": "absolutePositioned",
+            "effect": "移动照片时窗口留在原处",
+            "value": "true"
+          },
+          {
+            "name": "filters",
+            "effect": "改完要调用 applyFilters",
+            "value": "亮度、灰度、像素化"
+          },
+          {
+            "name": "preserveObjectStacking",
+            "effect": "选中时不自动跳到最上层",
+            "value": "true"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "改了属性画面没变",
+            "fix": "调用 requestRenderAll，位置变化后再 setCoords"
+          },
+          {
+            "wrong": "跨域图片导出失败",
+            "fix": "图片放本站，或配置跨域许可"
+          },
+          {
+            "wrong": "沿用旧版回调写法",
+            "fix": "新版多用 Promise，加载图片要 await"
+          }
+        ],
+        "timing": "交互按事件触发；导出动画时按时间写属性并渲染",
+        "export": "可存为 JSON 继续编辑，也可输出图片或 SVG"
+      },
+      "fit": {
+        "types": "海报工具、商品定制、课堂作业",
+        "assets": "照片、文字、贴纸"
+      },
+      "unfit": [
+        "长视频时间线",
+        "三维场景"
+      ],
+      "cases": [
+        {
+          "title": "名字里的海",
+          "scene": "“海边”两个大字里露出浪花",
+          "motion": "照片慢慢移动，字的位置不变",
+          "use": "旅行海报"
+        },
+        {
+          "title": "改一个字就好",
+          "scene": "双击标题，光标出现",
+          "motion": "换字后文本框重新换行",
+          "use": "设计工具介绍"
+        }
+      ]
+    }
+  }
+}

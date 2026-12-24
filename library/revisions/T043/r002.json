@@ -1,0 +1,99 @@
+{
+  "id": "T043",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "用状态和输入控制会互动的矢量角色",
+      "plain": "你给角色一个“开心”开关，它会从当前动作接过去。半路改成难过，也不用从头再播。",
+      "aliases": [
+        "表情随开关变化",
+        "星级评分",
+        "边走边射箭",
+        "昼夜开关",
+        "会回应的小角色"
+      ],
+      "tech": {
+        "principle": "编辑器把动画和切换条件做成状态机。网页只改布尔值、数字或触发器，运行时负责混合动作。",
+        "when": [
+          "会响应点击、分数和进度的图形",
+          "动作可能随时被打断"
+        ],
+        "whenNot": [
+          "只播放一次的固定片头",
+          "没有可编辑的 .riv 文件"
+        ],
+        "params": [
+          {
+            "name": "stateMachines",
+            "effect": "决定启用哪套交互",
+            "value": "与文件中的名称一致"
+          },
+          {
+            "name": "stateMachineInputs",
+            "effect": "外部控制角色的入口",
+            "value": "布尔、数字、触发器"
+          },
+          {
+            "name": "artboard",
+            "effect": "选择要播放的画面",
+            "value": "文件中的画板名"
+          },
+          {
+            "name": "Layout 的 fit",
+            "effect": "完整显示或铺满裁切",
+            "value": "Contain 或 Cover"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "名称大小写不一致",
+            "fix": "先列出文件里的状态机和输入名"
+          },
+          {
+            "wrong": "高清屏发虚",
+            "fix": "调用 resizeDrawingSurfaceToCanvas，并同步画布尺寸"
+          },
+          {
+            "wrong": "离开页面后仍运行",
+            "fix": "调用 cleanup"
+          }
+        ],
+        "timing": "状态机依赖输入历史；导出时按相同事件和步长从头推进",
+        "export": "适合录制互动；固定线性动画才适合直接按时间定位"
+      },
+      "fit": {
+        "types": "角色按钮、评分、教育应用",
+        "assets": "自己制作或获准使用的 .riv 文件"
+      },
+      "unfit": [
+        "照片剪辑",
+        "只会用一次的静态图标"
+      ],
+      "cases": [
+        {
+          "title": "给几颗星",
+          "scene": "分数增加时星星依次弹亮",
+          "motion": "满分闪一圈，减少时平稳退回",
+          "use": "评价页面"
+        },
+        {
+          "title": "把灯塔叫醒",
+          "scene": "开关从白天拨到夜晚",
+          "motion": "天空变暗，灯塔射出光束",
+          "use": "儿童界面"
+        }
+      ]
+    }
+  }
+}

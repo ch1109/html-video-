@@ -1,0 +1,99 @@
+{
+  "id": "T007",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:00:35",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "浏览器自带的视频编解码底层，能拿到每一帧",
+      "plain": "视频文件里存的是压缩数据。它把数据一块块解开，变成一张张带时间的画面，你可以倒着放、改颜色，再压回去。",
+      "aliases": [
+        "逐帧读取视频",
+        "视频倒放",
+        "精确跳到某一帧",
+        "比较码率",
+        "浏览器解码"
+      ],
+      "tech": {
+        "principle": "VideoDecoder 把压缩块变成 VideoFrame，VideoEncoder 反过来。它不负责拆装 MP4 文件，需要另配封装和解封装工具。",
+        "when": [
+          "要逐帧处理或精确定位",
+          "要在网页里做导出"
+        ],
+        "whenNot": [
+          "只是播放视频，用 video 标签就行",
+          "目标浏览器不支持所需编码"
+        ],
+        "params": [
+          {
+            "name": "codec",
+            "effect": "决定编码格式和级别，先用 isConfigSupported 检查",
+            "value": "如 avc1.42001f"
+          },
+          {
+            "name": "bitrate",
+            "effect": "越低越容易出色块",
+            "value": "9e5 到 3e6（示例小画面）"
+          },
+          {
+            "name": "keyFrame 间隔",
+            "effect": "越密跳转越快，文件也越大",
+            "value": "每 24 帧一个"
+          },
+          {
+            "name": "timestamp",
+            "effect": "每帧的显示时间",
+            "value": "微秒"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "画面用完不关闭",
+            "fix": "每个 VideoFrame 用后立刻 close()，否则解码会停住"
+          },
+          {
+            "wrong": "从任意帧开始解码",
+            "fix": "先回到最近的关键帧，再往后解到目标"
+          },
+          {
+            "wrong": "一次塞入太多数据",
+            "fix": "看 encodeQueueSize 或 decodeQueueSize，排队多了就等一下"
+          }
+        ],
+        "timing": "每帧自带微秒时间戳，按时间戳而不是到达顺序显示",
+        "export": "编码后得到的是裸数据块，还要用封装库写成 MP4 或 WebM"
+      },
+      "fit": {
+        "types": "剪辑工具、技术讲解、倒放效果",
+        "assets": "短视频、画布动画"
+      },
+      "unfit": [
+        "普通网页背景视频",
+        "需要兼容旧系统"
+      ],
+      "cases": [
+        {
+          "title": "水花回到杯里",
+          "scene": "牛奶滴溅起的瞬间倒着放",
+          "motion": "从末帧往前逐帧显示",
+          "use": "科普短片"
+        },
+        {
+          "title": "省下的是什么",
+          "scene": "同一画面左高码率右低码率",
+          "motion": "镜头推到树叶处看色块",
+          "use": "视频课程"
+        }
+      ]
+    }
+  }
+}

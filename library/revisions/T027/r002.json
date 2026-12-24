@@ -1,0 +1,104 @@
+{
+  "id": "T027",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "给三维场景补齐常用部件：阴影、环境光、标签、玻璃和滚动相机",
+      "plain": "产品要漂浮、脚下要有软影子、旁边要贴标签，这些常用功能都有现成组件，不必每次重写。",
+      "aliases": [
+        "产品漂浮",
+        "标签跟着模型",
+        "厚玻璃文字",
+        "滚动看展品",
+        "卡片里藏着空间"
+      ],
+      "tech": {
+        "principle": "它是 React Three Fiber 的组件集合。每个组件封装一段常见的三维做法，仍可调参数或改用自己的实现。",
+        "when": [
+          "已在用 React Three Fiber",
+          "想快速补环境、控制器、文字和标签"
+        ],
+        "whenNot": [
+          "项目没用 React",
+          "只需要一个很小的功能且在意体积"
+        ],
+        "params": [
+          {
+            "name": "Float 的 speed / floatIntensity",
+            "effect": "漂浮快慢和幅度，产品宜小",
+            "value": "3.2 / 1.6"
+          },
+          {
+            "name": "ContactShadows 的 blur / opacity",
+            "effect": "影子的柔软和深浅",
+            "value": "2.4 / 0.65"
+          },
+          {
+            "name": "MeshTransmissionMaterial 的 thickness",
+            "effect": "越厚，后方图案弯得越多",
+            "value": "约 1.1"
+          },
+          {
+            "name": "samples",
+            "effect": "越多玻璃越细，渲染越慢",
+            "value": "约 10"
+          },
+          {
+            "name": "ScrollControls 的 pages / damping",
+            "effect": "滚动长度和跟随延迟",
+            "value": "3 / 0.06"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "一次放很多透射玻璃",
+            "fix": "只给主角使用，其余用普通透明材质"
+          },
+          {
+            "wrong": "Environment 预设从外网取图",
+            "fix": "换本地贴图，或用 Lightformer 搭灯"
+          },
+          {
+            "wrong": "标签转到背面还显示",
+            "fix": "给 Html 设 occlude"
+          }
+        ],
+        "timing": "组件大多跟随 R3F 时钟；导出时统一手动推进",
+        "export": "与 R3F 一样逐帧推进，透射材质需检查边缘噪点"
+      },
+      "fit": {
+        "types": "产品页、展览、玻璃字",
+        "assets": "三维模型、短标签"
+      },
+      "unfit": [
+        "不用 React 的项目",
+        "很弱的手机"
+      ],
+      "cases": [
+        {
+          "title": "名牌跟着镜头",
+          "scene": "三维相机转动，标签钉在镜头和按钮旁",
+          "motion": "转到背后时标签消失",
+          "use": "产品说明"
+        },
+        {
+          "title": "走进卡片",
+          "scene": "一张平面卡里有座小山",
+          "motion": "镜头靠近，边框越过画面，进入山谷",
+          "use": "旅行片头"
+        }
+      ]
+    }
+  }
+}

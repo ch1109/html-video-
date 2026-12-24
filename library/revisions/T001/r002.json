@@ -1,0 +1,100 @@
+{
+  "id": "T001",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:00:35",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "用 React 组件写视频，每一帧都由帧号算出来",
+      "plain": "把画面写成 React 组件，组件只问一件事：现在是第几帧。帧号变，位置、透明度、文字跟着变。写完在本机逐帧截图，再合成 MP4。",
+      "aliases": [
+        "用代码写视频",
+        "React 做视频",
+        "按帧号出画面",
+        "批量生成视频",
+        "逐词字幕"
+      ],
+      "tech": {
+        "principle": "组件用 useCurrentFrame() 取帧号，用 interpolate() 或 spring() 把帧号换成数值。画面里不放自己会走的动画，所以同一帧每次都一样。",
+        "when": [
+          "需要批量换数据出片",
+          "字幕、图表、界面动画要和声音对到帧",
+          "团队熟悉 React"
+        ],
+        "whenNot": [
+          "只想调一个很短的网页动效",
+          "主要工作是剪真人素材"
+        ],
+        "params": [
+          {
+            "name": "durationInFrames",
+            "effect": "合成的总帧数，改帧率时要一起改",
+            "value": "5 秒 × 24 帧 = 120"
+          },
+          {
+            "name": "interpolate 的 extrapolateLeft / extrapolateRight",
+            "effect": "不写就会超出范围继续外推，元素会飞过头",
+            "value": "clamp"
+          },
+          {
+            "name": "spring 的 damping / stiffness",
+            "effect": "阻尼越大回弹越少，刚度越大到位越快",
+            "value": "默认 10 / 100"
+          },
+          {
+            "name": "Sequence 的 from",
+            "effect": "决定这一段从哪帧开始，里面的帧号重新从 0 数",
+            "value": "帧号"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "用 CSS transition 或 setTimeout 做动作",
+            "fix": "改成由帧号计算，否则导出时动作会丢或抖"
+          },
+          {
+            "wrong": "用 Math.random() 摆位置",
+            "fix": "用 remotion 的 random(种子)，保证每帧一致"
+          },
+          {
+            "wrong": "图片还没加载就截帧",
+            "fix": "用 Img 组件，或用 delayRender / continueRender 等加载完"
+          }
+        ],
+        "timing": "时间就是帧号除以帧率，帧号由播放器或渲染器传入",
+        "export": "本机逐帧渲染成 MP4。公司使用前要核对 Remotion 的许可条款"
+      },
+      "fit": {
+        "types": "数据短片、字幕视频、个性化视频",
+        "assets": "文案、表格数据、录音、图片"
+      },
+      "unfit": [
+        "大量实拍素材精剪",
+        "不会 React 又只做一次的小动画"
+      ],
+      "cases": [
+        {
+          "title": "每人一份年度回顾",
+          "scene": "同一套版式，姓名和数字从表格读入",
+          "motion": "数字滚到位，柱子依次升起",
+          "use": "会员年报"
+        },
+        {
+          "title": "播客金句",
+          "scene": "一行字幕加声波",
+          "motion": "读到哪个词哪个词变亮",
+          "use": "竖屏短视频"
+        }
+      ]
+    }
+  }
+}

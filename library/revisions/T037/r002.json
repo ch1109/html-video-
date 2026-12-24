@@ -1,0 +1,104 @@
+{
+  "id": "T037",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "速度快的刚体引擎，适合大量积木和可靠碰撞",
+      "plain": "很多方块同时掉进盒子，会互相挤住、堆稳。高速球还能打开专门检查，避免一帧就从墙里穿过去。",
+      "aliases": [
+        "很多方块掉落",
+        "高速球不穿墙",
+        "角色上台阶",
+        "电机开门",
+        "积木重复倒塌"
+      ],
+      "tech": {
+        "principle": "核心用 Rust 编写，再编译成 WebAssembly。引擎负责位置和碰撞，画面仍要交给 Three.js 等绘制。",
+        "when": [
+          "大量刚体、角色控制",
+          "需要相同初始条件反复重放"
+        ],
+        "whenNot": [
+          "软布和流体",
+          "只有一个简单弹跳"
+        ],
+        "params": [
+          {
+            "name": "setCcdEnabled",
+            "effect": "检查两帧之间是否撞上薄墙",
+            "value": "高速小物体设 true"
+          },
+          {
+            "name": "setRestitution",
+            "effect": "碰后弹回多少",
+            "value": "约 0.9"
+          },
+          {
+            "name": "setFriction",
+            "effect": "表面有多涩",
+            "value": "0.3 到 0.7"
+          },
+          {
+            "name": "enableAutostep(高度, 宽度, 是否含动态物体)",
+            "effect": "角色能跨上的台阶",
+            "value": "0.4, 0.15, false"
+          },
+          {
+            "name": "configureMotorVelocity(速度, 阻尼)",
+            "effect": "门转动的快慢和力度",
+            "value": "例如 1.7, 90"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "没初始化就创建世界",
+            "fix": "先 await RAPIER.init()"
+          },
+          {
+            "wrong": "用真实时间差推进",
+            "fix": "改固定步长，否则每次结果会不同"
+          },
+          {
+            "wrong": "所有物体都开连续碰撞",
+            "fix": "只给高速小物体开启"
+          }
+        ],
+        "timing": "固定步长推进；同一版本、同一输入从头重算",
+        "export": "先缓存每步姿态，再按成片帧率取样"
+      },
+      "fit": {
+        "types": "工程演示、积木、角色移动",
+        "assets": "简化碰撞模型、积木组件"
+      },
+      "unfit": [
+        "柔软布料",
+        "不关心碰撞的平面图文"
+      ],
+      "cases": [
+        {
+          "title": "一千个包裹到货",
+          "scene": "小方块快速落进透明货箱",
+          "motion": "一层层堆稳，没有穿过箱壁",
+          "use": "物流短片"
+        },
+        {
+          "title": "两次一样地倒",
+          "scene": "左右两座相同积木塔",
+          "motion": "先后倒下，最后位置完全重合",
+          "use": "模拟讲解"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "T039",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "用纯 JavaScript 做三维碰撞和连接关系",
+      "plain": "相同箱子放在冰面、木地和橡胶上，会滑出不同距离。每个物体的重量、摩擦和连接都可以单独设。",
+      "aliases": [
+        "三维箱子滑动",
+        "布落在球上",
+        "木偶滚楼梯",
+        "小球流进山谷",
+        "陀螺倒下"
+      ],
+      "tech": {
+        "principle": "引擎每一步计算速度、碰撞和约束，再把位置交给三维画面。布片可以用许多质点和距离约束近似。",
+        "when": [
+          "小到中等规模的三维物理",
+          "想要容易读懂的纯 JavaScript 代码"
+        ],
+        "whenNot": [
+          "数千物体紧密堆叠",
+          "需要精细布料"
+        ],
+        "params": [
+          {
+            "name": "ContactMaterial 的 friction",
+            "effect": "决定滑行多远",
+            "value": "按两种表面分别设"
+          },
+          {
+            "name": "mass",
+            "effect": "重量，不能随意都设 0",
+            "value": "0 表示固定不动，例如 1 或 4"
+          },
+          {
+            "name": "linearDamping / angularDamping",
+            "effect": "移动和旋转逐渐慢下来",
+            "value": "0 到 0.35"
+          },
+          {
+            "name": "ConeTwistConstraint 的 angle / twistAngle",
+            "effect": "肩、颈等关节能弯多少",
+            "value": "弧度"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "每个网格都用真实细面碰撞",
+            "fix": "换成盒、球、胶囊等简单外形"
+          },
+          {
+            "wrong": "连在一起的肢体互相碰撞",
+            "fix": "设 collideConnected: false"
+          },
+          {
+            "wrong": "布片穿过球",
+            "fix": "减小步长，增加质点或把球碰撞半径稍加大"
+          }
+        ],
+        "timing": "固定步长推进，跳转时从头计算",
+        "export": "与 Three.js 等画面库配合，先缓存姿态再逐帧画"
+      },
+      "fit": {
+        "types": "三维物理课、玩具、简单角色",
+        "assets": "盒、球、低面数模型"
+      },
+      "unfit": [
+        "影视级布料",
+        "大型破坏场面"
+      ],
+      "cases": [
+        {
+          "title": "哪种地面更滑",
+          "scene": "三个相同箱子同时被推一下",
+          "motion": "冰面滑最远，橡胶先停",
+          "use": "物理课"
+        },
+        {
+          "title": "慢慢倒下的陀螺",
+          "scene": "木陀螺快速转，影子很小",
+          "motion": "速度降低后绕大圈摇，最后躺倒",
+          "use": "玩具片"
+        }
+      ]
+    }
+  }
+}

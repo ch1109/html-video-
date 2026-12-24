@@ -1,0 +1,99 @@
+{
+  "id": "T041",
+  "kind": "tech",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-24T19:03:53",
+  "by": "agent",
+  "basis": "ai",
+  "note": "拆解：依据源码与画面补全规格",
+  "patch": {
+    "spec": {
+      "claims": {
+        "oneLine": "source",
+        "cases": "idea",
+        "fit": "inferred"
+      },
+      "oneLine": "播放预先做好的矢量动画，放大也清楚",
+      "plain": "设计师在动画软件里做好，存成一个小文件。网页可以播放、倒放，也能停在火箭升空的那一帧。",
+      "aliases": [
+        "成功对勾动画",
+        "菜单变关闭",
+        "下载进度图标",
+        "拖动动画进度",
+        "可倒放矢量图标"
+      ],
+      "tech": {
+        "principle": "JSON 文件记录图层、路径和关键帧，播放器按帧重新绘制。它不负责替你设计动画。",
+        "when": [
+          "图标、空状态、简短品牌动画",
+          "设计稿来自 After Effects 等工具"
+        ],
+        "whenNot": [
+          "照片很多或特效复杂",
+          "每次都要改变骨架和内容"
+        ],
+        "params": [
+          {
+            "name": "renderer",
+            "effect": "SVG 易缩放，Canvas 适合同时播放较多",
+            "value": "svg、canvas、html"
+          },
+          {
+            "name": "goToAndStop(帧, true)",
+            "effect": "精确停帧",
+            "value": "从 0 到最后一帧"
+          },
+          {
+            "name": "setSubframe",
+            "effect": "是否允许停在两帧之间",
+            "value": "true 或 false"
+          },
+          {
+            "name": "loop / autoplay",
+            "effect": "是否循环和自动开始",
+            "value": "按用途"
+          }
+        ],
+        "pitfalls": [
+          {
+            "wrong": "直接使用不受支持的特效",
+            "fix": "导出前查支持表，并逐帧对照"
+          },
+          {
+            "wrong": "字体没有带上",
+            "fix": "把文字转路径，或确保网页已加载字体"
+          },
+          {
+            "wrong": "停止使用后仍占内存",
+            "fix": "调用 destroy"
+          }
+        ],
+        "timing": "用时间乘动画帧率得到帧号，再 goToAndStop",
+        "export": "逐帧定位后截图；原 JSON 仍可编辑"
+      },
+      "fit": {
+        "types": "图标、引导页、轻量插画",
+        "assets": "矢量图层、短动画"
+      },
+      "unfit": [
+        "粒子大场面",
+        "大量位图视频"
+      ],
+      "cases": [
+        {
+          "title": "完成了",
+          "scene": "圆环画完后对勾接上",
+          "motion": "彩片弹出，半秒后安静",
+          "use": "支付成功"
+        },
+        {
+          "title": "拖出一枚火箭",
+          "scene": "滑块经过组装、点火、升空",
+          "motion": "停在哪里，图标就停在哪一步",
+          "use": "上手教程"
+        }
+      ]
+    }
+  }
+}
