@@ -54,7 +54,7 @@ function heatTable(host, v, d, id) {
 }
 
 const picks = (v, d) => (d.items.length ? `<p class="lk-fine">按五项各 0 到 2 分评，满 8 分、没有一项是 0 才放进来。只评看过画面的；热度不算分。都是 AI 初评，还没有经人确认。</p>
-  <ul class="fr-works">${d.items.map((w) => `<li>${pic(v, w.like)}<div><h3>${esc(w.title)}</h3><p class="fr-by">${esc(w.author)}，${w.total} 分（满分 10）</p><p>${esc(w.take)}</p>
+  <ul class="fr-works">${d.items.map((w) => `<li>${pic(v, w.like)}<div><h2>${esc(w.title)}</h2><p class="fr-by">${esc(w.author)}，${w.total} 分（满分 10）</p><p>${esc(w.take)}</p>
     <details><summary>五项怎么评的</summary><dl class="fr-score">${Object.entries(d.scoreNames).map(([k, n]) => `<div><dt>${n} ${w.review.scores[k]}</dt><dd>${esc(w.review.why[k])}</dd></div>`).join("")}</dl></details>
     <div class="lk-acts">${go(w.links[0].url, "看原作")}<button type="button" class="lk-link" data-front="${w.topic}">看所在专题</button></div></div></li>`).join("")}</ul>` : `<p class="lk-none">还没有作品达到精选标准。</p>`);
 
