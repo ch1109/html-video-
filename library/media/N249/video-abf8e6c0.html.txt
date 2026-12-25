@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>同一件事两个人说</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F3D9A6; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 12;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // Shared 5-leaf green vegetables pile (#5E9A52) — identical geometry across all 3 segments
+  const LEAVES = [
+    [-28, -4, -0.55, 22, 11],
+    [-12, -16, -0.22, 24, 11],
+    [4, -18, 0.12, 24, 11],
+    [22, -10, 0.45, 22, 11],
+    [0, -2, -0.05, 23, 10]
+  ];
+
+  function drawGreensPile(cx, cy, count, scale) {
+    const s = scale || 1;
+    const n = Math.min(LEAVES.length, Math.max(0, count));
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(s, s);
+    for (let i = 0; i < n; i++) {
+      const L = LEAVES[i];
+      ctx.save();
+      ctx.translate(L[0], L[1]);
+      ctx.rotate(L[2]);
+      // Leaf body #5E9A52
+      ctx.fillStyle = '#5E9A52';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, L[3], L[4], 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#3F7036';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Pale stem & center vein
+      ctx.strokeStyle = '#B8DBA8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-L[3] + 4, 0);
+      ctx.lineTo(L[3] - 6, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawKitchenBackground(wallColor, isWarm) {
+    // Full-bleed kitchen wall
+    ctx.fillStyle = wallColor;
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    // Subtle dado rail & lower wall
+    ctx.fillStyle = isWarm ? '#E8C88E' : '#DBD3C2';
+    ctx.fillRect(-10, 740, 1940, 350);
+    ctx.fillStyle = isWarm ? '#D9B679' : '#C9C0AE';
+    ctx.fillRect(-10, 734, 1940, 10);
+
+    // Kitchen window & upper cupboard (exact same coordinates in Seg 1 & Seg 2)
+    const winBg = isWarm ? '#FCF0D4' : '#EEF2F0';
+    const frameC = isWarm ? '#C9A26B' : '#B2A898';
+    ctx.fillStyle = winBg;
+    ctx.fillRect(820, 140, 340, 260);
+    ctx.strokeStyle = frameC;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(820, 140, 340, 260);
+    ctx.beginPath();
+    ctx.moveTo(990, 140);
+    ctx.lineTo(990, 400);
+    ctx.moveTo(820, 270);
+    ctx.lineTo(1160, 270);
+    ctx.stroke();
+
+    // Left kitchen shelf with teapot silhouette
+    ctx.fillStyle = frameC;
+    ctx.fillRect(210, 340, 240, 14);
+    ctx.fillStyle = isWarm ? '#D6A46E' : '#B7AD9B';
+    ctx.beginPath();
+    ctx.roundRect(250, 286, 54, 54, 12);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(330, 298, 42, 42, 8);
+    ctx.fill();
+  }
+
+  // Table: y=660, width=1100 (x=410..1510), center 960, tablecloth hangs to y=760
+  function drawTable(isWarm) {
+    const tx = 410, tw = 1100, ty = 660;
+    // Wooden table legs visible below tablecloth
+    ctx.fillStyle = isWarm ? '#9B6F42' : '#8A6746';
+    ctx.fillRect(tx + 36, ty + 80, 34, 340);
+    ctx.fillRect(tx + tw - 70, ty + 80, 34, 340);
+
+    // Tablecloth top + hanging drape down to y=760
+    ctx.fillStyle = isWarm ? '#FFF7E8' : '#F4F1E8';
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, tw, 100, [14, 14, 4, 4]);
+    ctx.fill();
+
+    // Subtle striped hem along bottom of tablecloth (y=740..760)
+    ctx.fillStyle = isWarm ? '#E8B87D' : '#C9C1B0';
+    ctx.fillRect(tx, ty + 84, tw, 16);
+
+    // Table surface edge highlight
+    ctx.fillStyle = isWarm ? '#F5E5C6' : '#E5E0D4';
+    ctx.fillRect(tx, ty, tw, 18);
+
+    ctx.strokeStyle = isWarm ? '#C9A878' : '#B5ACA0';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, tw, 100, [14, 14, 4, 4]);
+    ctx.stroke();
+  }
+
+  function drawBowl(x, y) {
+    // Bowl rim & body resting at y=660
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(x, y - 34, 56, 0, Math.PI);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#9BA6AD';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Bowl rim ellipse
+    ctx.fillStyle = '#E8EEF2';
+    ctx.beginPath();
+    ctx.ellipse(x, y - 34, 56, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Blue decorative stripe
+    ctx.strokeStyle = '#5D8099';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(x, y - 34, 44, 0.22 * Math.PI, 0.78 * Math.PI);
+    ctx.stroke();
+
+    // Bowl foot
+    ctx.fillStyle = '#DCE3E8';
+    ctx.fillRect(x - 24, y - 6, 48, 8);
+  }
+
+  // Mom at x=560 (half-body above table y=660)
+  function drawMom(turnP) {
+    const x = 560;
+    const facingBack = turnP > 0.5;
+    const scaleX = facingBack ? lerp(0.15, 1, (turnP - 0.5) * 2) : lerp(1, 0.15, turnP * 2);
+
+    ctx.save();
+    ctx.translate(x, 0);
+    ctx.scale(scaleX, 1);
+
+    // Torso (warm cardigan/apron, overlaps table edge cleanly)
+    ctx.fillStyle = '#B86A52';
+    ctx.beginPath();
+    ctx.roundRect(-78, 434, 156, 232, [58, 58, 0, 0]);
+    ctx.fill();
+
+    // Cream apron front or back bow
+    if (!facingBack) {
+      ctx.fillStyle = '#F7EFE2';
+      ctx.beginPath();
+      ctx.roundRect(-48, 488, 96, 176, [18, 18, 0, 0]);
+      ctx.fill();
+      // Straps
+      ctx.strokeStyle = '#F7EFE2';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(-36, 444);
+      ctx.lineTo(-36, 496);
+      ctx.moveTo(36, 444);
+      ctx.lineTo(36, 496);
+      ctx.stroke();
+    } else {
+      // Back apron tie strings
+      ctx.strokeStyle = '#F7EFE2';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-60, 560);
+      ctx.lineTo(60, 560);
+      ctx.moveTo(0, 560);
+      ctx.lineTo(-16, 610);
+      ctx.moveTo(0, 560);
+      ctx.lineTo(16, 610);
+      ctx.stroke();
+    }
+
+    // Neck
+    ctx.fillStyle = '#EAC09E';
+    ctx.fillRect(-18, 396, 36, 48);
+
+    // Head
+    const hy = 342;
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(0, hy, 58, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (!facingBack) {
+      // Hair & back bun on left
+      ctx.fillStyle = '#3B302A';
+      ctx.beginPath();
+      ctx.arc(-52, hy - 8, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-4, hy - 10, 58, Math.PI * 0.78, Math.PI * 1.92);
+      ctx.fill();
+
+      // Happy eyes & smile facing right toward child
+      ctx.strokeStyle = '#2B231E';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(24, hy - 6, 8, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#9C4D40';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(24, hy + 16, 14, 0.1 * Math.PI, 0.78 * Math.PI);
+      ctx.stroke();
+    } else {
+      // Full back of head hair + bun in center
+      ctx.fillStyle = '#3B302A';
+      ctx.beginPath();
+      ctx.arc(0, hy - 4, 59, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2A211C';
+      ctx.beginPath();
+      ctx.arc(0, hy + 4, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#E08C68';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, hy + 4, 24, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // Child at x=1330 (half-body above table y=660)
+  function drawChild(mode, p1, p2) {
+    const x = 1330;
+
+    // Torso (blue-teal sweater, overlaps table edge cleanly)
+    ctx.fillStyle = '#4B7D8C';
+    ctx.beginPath();
+    ctx.roundRect(x - 66, 476, 132, 190, [48, 48, 0, 0]);
+    ctx.fill();
+    // White collar
+    ctx.fillStyle = '#F7F3EA';
+    ctx.beginPath();
+    ctx.arc(x, 482, 24, 0, Math.PI);
+    ctx.fill();
+
+    // Neck
+    ctx.fillStyle = '#EAC09E';
+    ctx.fillRect(x - 15, 444, 30, 42);
+
+    // Head (center x, y=396, radius 52)
+    const hy = 396;
+    ctx.fillStyle = '#F5CBA8';
+    ctx.beginPath();
+    ctx.arc(x, hy, 52, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair
+    ctx.fillStyle = '#352D28';
+    ctx.beginPath();
+    ctx.arc(x + 4, hy - 8, 53, Math.PI * 1.02, Math.PI * 2.15);
+    ctx.quadraticCurveTo(x + 12, hy - 34, x - 48, hy - 14);
+    ctx.closePath();
+    ctx.fill();
+
+    if (mode === 'mom_version') {
+      // p1 = eat cycle (0..1), p2 = big exaggerated smile (0..1)
+      // Rosy cheeks
+      ctx.fillStyle = `rgba(232, 122, 108, ${0.28 + 0.32 * p2})`;
+      ctx.beginPath();
+      ctx.arc(x - 28, hy + 10, 11, 0, Math.PI * 2);
+      ctx.arc(x + 12, hy + 10, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes: happy arcs (extra squinty when grinning)
+      ctx.strokeStyle = '#2B231E';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      if (p2 > 0.3) {
+        ctx.beginPath();
+        ctx.arc(x - 24, hy - 4, 10, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 6, hy - 4, 10, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#2B231E';
+        ctx.beginPath();
+        ctx.arc(x - 24, hy - 4, 5, 0, Math.PI * 2);
+        ctx.arc(x + 6, hy - 4, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Mouth: chewing open-close -> huge exaggerated smile
+      if (p2 > 0.15) {
+        ctx.fillStyle = '#C95448';
+        ctx.beginPath();
+        ctx.arc(x - 10, hy + 14, lerp(14, 24, p2), 0.05 * Math.PI, 0.95 * Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        // White teeth bar
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x - 28, hy + 15, 36, 7);
+      } else {
+        const chew = Math.abs(Math.sin(p1 * Math.PI * 6));
+        ctx.fillStyle = '#C95448';
+        ctx.beginPath();
+        ctx.ellipse(x - 12, hy + 20, 11, 5 + chew * 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      // Kid's version: sneaky glance left toward Mom, then innocent little smile
+      const glance = p1; // 0..1
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(x - 24, hy - 4, 8, 0, Math.PI * 2);
+      ctx.arc(x + 6, hy - 4, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2B231E';
+      const px = -2.5 * glance;
+      ctx.beginPath();
+      ctx.arc(x - 24 + px, hy - 4, 4.2, 0, Math.PI * 2);
+      ctx.arc(x + 6 + px, hy - 4, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Small innocent smirk
+      ctx.strokeStyle = '#8C4E42';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(x - 10, hy + 18, 10, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+  }
+
+  // Child arm & chopsticks drawn in foreground over bowl/table edge (never stretches unnaturally)
+  function drawChildArmAndChopsticks(mode, p) {
+    const shX = 1286, shY = 524;
+    let handX, handY, tipX, tipY, holdingLeaves = false;
+
+    if (mode === 'eat') {
+      // Cycle between bowl (1205, 620) and mouth (1316, 418)
+      const lift = Math.sin(p * Math.PI);
+      handX = lerp(1244, 1264, lift);
+      handY = lerp(586, 468, lift);
+      tipX = lerp(1205, 1304, lift);
+      tipY = lerp(616, 424, lift);
+      holdingLeaves = lift > 0.25 && lift < 0.88;
+    } else if (mode === 'drop') {
+      // Natural arm stays normal length: picks from bowl (1205, 620), lowers over table edge to (1235, 725), then returns
+      let downP;
+      if (p < 0.45) {
+        downP = ease(p / 0.45);
+        holdingLeaves = downP > 0.12;
+      } else if (p < 0.62) {
+        downP = 1;
+        holdingLeaves = false; // dropped under table!
+      } else {
+        downP = 1 - ease((p - 0.62) / 0.38);
+        holdingLeaves = false;
+      }
+      handX = lerp(1244, 1252, downP);
+      handY = lerp(586, 668, downP); // stays realistic distance from shoulder (524 -> 668 = 144px)
+      tipX = lerp(1205, 1228, downP);
+      tipY = lerp(618, 726, downP); // dips neatly over table edge without stretching arm
+    } else {
+      // Resting cleanly near bowl
+      handX = 1244; handY = 586;
+      tipX = 1205; tipY = 618;
+    }
+
+    // Bent sleeve & forearm
+    const elX = (shX + handX) * 0.5 + 32;
+    const elY = (shY + handY) * 0.5 + 28;
+    ctx.strokeStyle = '#3E6B78';
+    ctx.lineWidth = 24;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(shX, shY);
+    ctx.lineTo(elX, elY);
+    ctx.lineTo(handX, handY);
+    ctx.stroke();
+
+    // Chopsticks
+    ctx.strokeStyle = '#7A5432';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(handX + 26, handY - 16);
+    ctx.lineTo(tipX, tipY);
+    ctx.moveTo(handX + 22, handY - 6);
+    ctx.lineTo(tipX + 4, tipY + 6);
+    ctx.stroke();
+
+    // Hand
+    ctx.fillStyle = '#F5CBA8';
+    ctx.beginPath();
+    ctx.arc(handX, handY, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (holdingLeaves) {
+      drawGreensPile(tipX, tipY + 4, 2, 0.72);
+    }
+  }
+
+  // Segment 3 (8-12s): Under the table view — tablecloth hem at top, 4 legs, 2 pairs of feet, dog in center (w=420) facing right with same 5 green leaves
+  function drawUnderTableScene(t) {
+    const localT = t - 8.0; // 0..4s
+
+    // Wall & floor
+    ctx.fillStyle = '#E6DFD0';
+    ctx.fillRect(-10, -10, 1940, 740);
+    ctx.fillStyle = '#D5C9B4';
+    ctx.fillRect(-10, 720, 1940, 370);
+    // Floor shadow under table
+    ctx.fillStyle = 'rgba(72, 60, 44, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(960, 895, 580, 56, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4 Wooden table legs (2 back legs slightly higher/darker, 2 front legs)
+    ctx.fillStyle = '#735336';
+    ctx.fillRect(490, 140, 32, 690);
+    ctx.fillRect(1398, 140, 32, 690);
+
+    // Mom's two legs & slippers on left (x=560, turned away slightly)
+    ctx.fillStyle = '#524942';
+    ctx.fillRect(524, 150, 34, 670);
+    ctx.fillRect(574, 150, 34, 670);
+    ctx.fillStyle = '#B86A52';
+    ctx.beginPath();
+    ctx.roundRect(490, 804, 72, 34, [18, 10, 6, 6]);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(540, 814, 72, 34, [18, 10, 6, 6]);
+    ctx.fill();
+
+    // Child's two legs & shoes on right (x=1330)
+    ctx.fillStyle = '#4B6B7A';
+    ctx.fillRect(1294, 150, 32, 660);
+    ctx.fillRect(1344, 150, 32, 660);
+    ctx.fillStyle = '#3A4A54';
+    ctx.beginPath();
+    ctx.roundRect(1262, 796, 68, 34, [18, 10, 6, 6]);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(1312, 806, 68, 34, [18, 10, 6, 6]);
+    ctx.fill();
+
+    // Front two table legs
+    ctx.fillStyle = '#8C6744';
+    ctx.fillRect(422, 160, 38, 760);
+    ctx.fillRect(1460, 160, 38, 760);
+
+    // Tablecloth hem hanging across top of frame (y=-10..195)
+    ctx.fillStyle = '#F4F1E8';
+    ctx.fillRect(390, -10, 1140, 195);
+    ctx.fillStyle = '#C9C1B0';
+    ctx.fillRect(390, 168, 1140, 18);
+    ctx.strokeStyle = '#B5ACA0';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(390, 186);
+    ctx.lineTo(1530, 186);
+    ctx.stroke();
+
+    // Dog in center (width ~420: tail x=740 to nose x=1160, facing RIGHT)
+    const chewP = localT < 2.2 ? Math.abs(Math.sin(localT * Math.PI * 3.0)) : 0;
+    // Tail wags cleanly 2 times between localT=0.4 and 2.0, then stops still
+    const wagActive = localT >= 0.4 && localT <= 2.0;
+    const wagAngle = wagActive ? Math.sin(((localT - 0.4) / 1.6) * Math.PI * 4) * 0.45 : 0;
+
+    const dx = 945, dy = 812;
+
+    // Dog contact shadow
+    ctx.fillStyle = 'rgba(60, 48, 32, 0.20)';
+    ctx.beginPath();
+    ctx.ellipse(dx + 12, 892, 175, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wagging tail on left (x ~ 755)
+    ctx.save();
+    ctx.translate(dx - 134, dy - 18);
+    ctx.rotate(-0.45 + wagAngle);
+    ctx.strokeStyle = '#B57B45';
+    ctx.lineWidth = 24;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-36, -34, -56, -68);
+    ctx.stroke();
+    ctx.restore();
+
+    // Back haunch & tucked hind paw
+    ctx.fillStyle = '#B57B45';
+    ctx.beginPath();
+    ctx.ellipse(dx - 92, dy + 32, 68, 56, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#E6C9A2';
+    ctx.beginPath();
+    ctx.roundRect(dx - 122, dy + 62, 62, 26, 13);
+    ctx.fill();
+
+    // Main lying torso
+    ctx.fillStyle = '#C88E55';
+    ctx.beginPath();
+    ctx.roundRect(dx - 138, dy - 38, 256, 118, 56);
+    ctx.fill();
+    // Cream chest & belly patch
+    ctx.fillStyle = '#E8CFA8';
+    ctx.beginPath();
+    ctx.ellipse(dx + 68, dy + 28, 56, 42, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Front paws stretched toward greens
+    ctx.fillStyle = '#B57B45';
+    ctx.beginPath();
+    ctx.roundRect(dx + 62, dy + 56, 86, 26, 13);
+    ctx.fill();
+    ctx.fillStyle = '#E8CFA8';
+    ctx.beginPath();
+    ctx.roundRect(dx + 118, dy + 58, 36, 24, 12);
+    ctx.fill();
+
+    // Collar
+    ctx.strokeStyle = '#C4533E';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(dx + 74, dy - 36);
+    ctx.lineTo(dx + 104, dy + 10);
+    ctx.stroke();
+
+    // Dog head facing RIGHT (center dx+126, dy-54)
+    const hx = dx + 126, hy = dy - 52;
+    ctx.fillStyle = '#C88E55';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 56, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Muzzle & chewing jaw
+    ctx.fillStyle = '#E8CFA8';
+    ctx.beginPath();
+    ctx.roundRect(hx + 24, hy - 14, 62, 34, 16);
+    ctx.fill();
+    // Lower jaw moves smoothly when chewing
+    ctx.fillStyle = '#D9B689';
+    ctx.beginPath();
+    ctx.roundRect(hx + 28, hy + 14 + chewP * 8, 50, 18, 9);
+    ctx.fill();
+
+    // Nose at x ≈ 945 + 126 + 84 = 1155 (total dog width ~420!)
+    ctx.fillStyle = '#2B221D';
+    ctx.beginPath();
+    ctx.ellipse(hx + 84, hy - 4, 12, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Happy dog eye
+    ctx.fillStyle = '#2B221D';
+    ctx.beginPath();
+    ctx.arc(hx + 26, hy - 16, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(hx + 28, hy - 18, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Floppy dark-brown ear
+    ctx.fillStyle = '#8F5A2B';
+    ctx.beginPath();
+    ctx.ellipse(hx - 24, hy + 6, 24, 44, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Identical pile of 5 green leaves right in front of dog's muzzle!
+    drawGreensPile(dx + 224, dy + 72, 5, 1.15);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t < 4.0) {
+      // SEGMENT 1 (0 - 4s): "妈妈说" — warm tint #F3D9A6, child happily eats all 5 green leaves & grins big
+      drawKitchenBackground('#F3D9A6', true);
+      drawMom(0);
+
+      const eatP = span(t, 0.4, 2.65);
+      const smileP = out(span(t, 2.65, 3.35));
+      drawChild('mom_version', eatP, smileP);
+      drawTable(true);
+
+      // Bowl with 5 leaves disappearing as child eats
+      const leavesLeft = t < 0.7 ? 5 : (t < 1.35 ? 3 : (t < 2.0 ? 1 : 0));
+      drawGreensPile(1205, 624, leavesLeft, 1.0);
+      drawBowl(1205, 660);
+
+      if (t >= 0.4 && t < 2.65) {
+        const cycle = ((t - 0.4) / 0.75) % 1;
+        drawChildArmAndChopsticks('eat', cycle);
+      } else {
+        drawChildArmAndChopsticks('rest', 0);
+      }
+
+      // Top-left title "妈妈说" (52px)
+      ctx.font = `700 52px ${FONT}`;
+      ctx.fillStyle = '#4A331C';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('妈妈说', 120, 96);
+
+    } else if (t < 8.0) {
+      // SEGMENT 2 (4 - 8s): Hard cut, "孩子说" — normal color #E6DFD0, Mom turns back, child drops greens under table (no dog shown!)
+      const localT = t - 4.0;
+      drawKitchenBackground('#E6DFD0', false);
+
+      const turnP = ease(span(localT, 0.25, 1.05));
+      drawMom(turnP);
+
+      const glanceP = ease(span(localT, 0.9, 1.4)) * (1 - ease(span(localT, 3.0, 3.5)));
+      drawChild('kid_version', glanceP, 0);
+      drawTable(false);
+
+      // Bowl has 5 leaves until child picks them at localT=1.55
+      const dropP = span(localT, 1.2, 3.25);
+      const bowlLeaves = localT < 1.55 ? 5 : 0;
+      drawGreensPile(1205, 624, bowlLeaves, 1.0);
+      drawBowl(1205, 660);
+
+      if (localT >= 1.2 && localT < 3.25) {
+        drawChildArmAndChopsticks('drop', dropP);
+      } else {
+        drawChildArmAndChopsticks('rest', 0);
+      }
+
+      // Top-left title "孩子说" (52px)
+      ctx.font = `700 52px ${FONT}`;
+      ctx.fillStyle = '#2E3634';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('孩子说', 120, 96);
+
+    } else {
+      // SEGMENT 3 (8 - 12s): Hard cut, NO TEXT — under the table, dog chewing same 5 green leaves, wags tail twice, then still
+      drawUnderTableScene(t);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

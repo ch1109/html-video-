@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>海报自己动起来</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #D9D4C8; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 11;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  // 海报区域：760x1000，中心 (960, 540)
+  const PX = 580;
+  const PY = 40;
+  const PW = 760;
+  const PH = 1000;
+
+  // 严格三色板
+  const C_BLUE = "#14284B";
+  const C_ORANGE = "#F0593E";
+  const C_CREAM = "#F3EAD7";
+
+  // 固定纸纹颗粒数组（仅用米白与深蓝极低透明点，不引入第四色）
+  const GRAIN = [];
+  (function initGrain() {
+    let a = 150101;
+    const rnd = () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let i = 0; i < 420; i++) {
+      GRAIN.push([
+        PX + rnd() * PW,
+        PY + rnd() * PH,
+        1.2 + rnd() * 1.8,
+        rnd() > 0.5 ? 1 : 0
+      ]);
+    }
+  })();
+
+  function drawDiver(x, y) {
+    // 米白跳水者剪影，高约 230，手臂前伸沿入水方向斜冲，四肢躯干相接重叠 > 12px
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-0.37); // 头朝右下，和 (770,205)->(1010,690) 的俯冲方向一致
+    ctx.scale(0.95, 0.95);
+
+    ctx.fillStyle = C_CREAM;
+    ctx.strokeStyle = C_CREAM;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // 双腿伸直，中间留一道缝，脚尖绷直
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(s * 2, -34);
+      ctx.lineTo(s * 20, -34);
+      ctx.quadraticCurveTo(s * 19, -84, s * 13, -122);
+      ctx.lineTo(s * 8, -152);
+      ctx.lineTo(s * 4, -122);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 躯干：肩宽腰窄
+    ctx.beginPath();
+    ctx.moveTo(-20, -40);
+    ctx.quadraticCurveTo(-12, -10, -30, 34);
+    ctx.quadraticCurveTo(0, 48, 30, 34);
+    ctx.quadraticCurveTo(12, -10, 20, -40);
+    ctx.closePath();
+    ctx.fill();
+
+    // 橙红泳裤
+    ctx.fillStyle = C_ORANGE;
+    ctx.beginPath();
+    ctx.moveTo(-17, -18);
+    ctx.lineTo(17, -18);
+    ctx.lineTo(21, -46);
+    ctx.lineTo(2, -46);
+    ctx.lineTo(0, -38);
+    ctx.lineTo(-2, -46);
+    ctx.lineTo(-21, -46);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头
+    ctx.fillStyle = C_CREAM;
+    ctx.beginPath();
+    ctx.arc(0, 62, 15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-7, 38, 14, 16);
+
+    // 双臂从两侧绕过头，指尖合拢
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(-25, 34);
+    ctx.quadraticCurveTo(-34, 78, -3, 124);
+    ctx.moveTo(25, 34);
+    ctx.quadraticCurveTo(34, 78, 3, 124);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 1. 外部底色 #D9D4C8
+    ctx.fillStyle = "#D9D4C8";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 海报边缘淡淡的投影
+    ctx.fillStyle = "rgba(20, 40, 75, 0.14)";
+    ctx.fillRect(PX + 10, PY + 14, PW, PH);
+
+    // 2. 所有海报元素严格裁在 760x1000 海报内
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(PX, PY, PW, PH);
+    ctx.clip();
+
+    // 海报深蓝底色 #14284B
+    ctx.fillStyle = C_BLUE;
+    ctx.fillRect(PX, PY, PW, PH);
+
+    // 严格分时变量（同一时间只有一样东西在动）：
+    // 2-4s: 只有波浪横着流动
+    const waveShift = easeInOut(span(t, 2.0, 4.0)) * 240;
+    // 4-6s: 只有月亮从 y=330 沉到 y=600，同时水面浮现橙红月光长条
+    const moonSink = easeInOut(span(t, 4.0, 6.0));
+    const moonY = lerp(330, 600, moonSink);
+    // 6-7.45s: 只有跳水的人从 (770, 205) 斜落到 (1010, 690)
+    const diveP = span(t, 6.0, 7.45);
+    const diveCurve = diveP * diveP * (1.2 - 0.2 * diveP);
+    const diverX = lerp(730, 1010, diveCurve);
+    const diverY = lerp(198, 830, diveCurve);
+    // 7.45-8.5s: 只有入水三圈水纹炸开并定格
+    const rippleP = out(span(t, 7.45, 8.50));
+
+    // 水面以上的范围：下边沿着第一条波浪走，月亮和人都从波浪后面沉下去
+    const aboveWater = () => {
+      ctx.moveTo(PX, PY);
+      ctx.lineTo(PX + PW, PY);
+      for (let x = PX + PW; x >= PX; x -= 10) ctx.lineTo(x, 664 + Math.sin((x + waveShift) * 0.026) * 14);
+      ctx.closePath();
+    };
+
+    // 3. 橙红大月亮（直径 460 -> 半径 230），裁在第一条波浪以上
+    ctx.save();
+    ctx.beginPath();
+    aboveWater();
+    ctx.clip();
+    ctx.fillStyle = C_ORANGE;
+    ctx.beginPath();
+    ctx.arc(960, moonY, 230, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 4. 竖排标题“夜泳节”（海报右侧，字号 150，米白，始终清晰可读）
+    ctx.fillStyle = C_CREAM;
+    ctx.font = '700 150px "Songti SC", "Noto Serif SC", serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const titleX = 1218;
+    ctx.fillText("夜", titleX, 200);
+    ctx.fillText("泳", titleX, 376);
+    ctx.fillText("节", titleX, 552);
+
+    // 5. 跳水的人（在标题前面，落到水面以下时自然被水面裁切隐去）
+    if (diveP < 0.995) {
+      ctx.save();
+      ctx.beginPath();
+      aboveWater();
+      ctx.clip();
+      drawDiver(diverX, diverY);
+      ctx.restore();
+    }
+
+    // 月亮沉入水面后，水面上的橙红月光长条（随 moonSink 4-6s 伸展成型）
+    if (moonSink > 0.01) {
+      ctx.fillStyle = C_ORANGE;
+      const bars = [
+        { y: 658, w: 340, h: 16 },
+        { y: 696, w: 280, h: 15 },
+        { y: 736, w: 220, h: 14 },
+        { y: 778, w: 168, h: 13 },
+        { y: 820, w: 120, h: 12 },
+        { y: 862, w: 78,  h: 11 }
+      ];
+      for (const b of bars) {
+        const bw = b.w * moonSink;
+        ctx.beginPath();
+        ctx.roundRect(960 - bw / 2, b.y, bw, b.h, b.h / 2);
+        ctx.fill();
+      }
+    }
+
+    // 五条波浪（粗 26，米白，仅在 2-4s 横向流动）
+    ctx.strokeStyle = C_CREAM;
+    ctx.lineWidth = 26;
+    ctx.lineCap = "round";
+    const waveYs = [664, 728, 792, 856, 920];
+    for (let i = 0; i < waveYs.length; i++) {
+      const wy = waveYs[i];
+      const dir = i % 2 === 0 ? 1 : -1;
+      const offset = waveShift * dir + i * 38;
+      ctx.beginPath();
+      for (let x = PX - 120; x <= PX + PW + 120; x += 20) {
+        const y = wy + Math.sin((x + offset) * 0.026) * 14;
+        if (x === PX - 120) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // 7. 入水处三圈水纹（7.45-8.5s 炸开并停住，成为新海报的视觉焦点）
+    if (rippleP > 0.01) {
+      const rx = 1010;
+      const ry = 694;
+      const rings = [
+        { maxR: 74,  w: 10, col: C_CREAM },
+        { maxR: 132, w: 8,  col: C_ORANGE },
+        { maxR: 176, w: 6,  col: C_CREAM }
+      ];
+      for (let i = 0; i < rings.length; i++) {
+        const rg = rings[i];
+        const r = rg.maxR * rippleP;
+        ctx.strokeStyle = rg.col;
+        ctx.lineWidth = rg.w;
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, r, r * 0.28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 入水中心小水花点（纯米白）
+      ctx.fillStyle = C_CREAM;
+      const drops = [[-22, -26, 7], [0, -38, 8], [24, -22, 6.5]];
+      for (const [dx, dy, dr] of drops) {
+        ctx.beginPath();
+        ctx.arc(rx + dx * rippleP, ry + dy * rippleP, dr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 8. 海报底部小字“七月十九 虚构活动”（字号 30，米白）
+    ctx.fillStyle = C_BLUE;
+    ctx.fillRect(PX, 962, PW, 78);
+    ctx.fillStyle = C_CREAM;
+    ctx.font = '500 30px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("七月十九 虚构活动", 960, 1002);
+
+    // 9. 轻微纸纹颗粒（固定数组，仅用三色板中的米白与深蓝低透明度）
+    for (const [gx, gy, gr, isLight] of GRAIN) {
+      ctx.fillStyle = isLight ? "rgba(243, 234, 215, 0.06)" : "rgba(20, 40, 75, 0.08)";
+      ctx.fillRect(gx, gy, gr, gr);
+    }
+
+    ctx.restore();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>先看见闪电后听见雷</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E9F0F4; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 12;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  // Fixed background hills and grass tufts (deterministic)
+  const GRASS = [
+    [130, 845], [290, 868], [460, 850], [640, 875], [820, 848],
+    [1010, 864], [1190, 852], [1360, 872]
+  ];
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  function drawCloud(cx, cy) {
+    // Cloud center (260, 280), total width ~380
+    ctx.fillStyle = '#536270';
+    ctx.beginPath();
+    ctx.arc(cx - 125, cy + 16, 65, 0, Math.PI * 2);
+    ctx.arc(cx - 48, cy - 18, 86, 0, Math.PI * 2);
+    ctx.arc(cx + 52, cy - 10, 80, 0, Math.PI * 2);
+    ctx.arc(cx + 128, cy + 20, 62, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(cx - 125, cy + 12, 253, 68);
+
+    // Lighter top cloud puffs for form
+    ctx.fillStyle = '#6E7F8F';
+    ctx.beginPath();
+    ctx.arc(cx - 52, cy - 26, 68, 0, Math.PI * 2);
+    ctx.arc(cx + 46, cy - 18, 62, 0, Math.PI * 2);
+    ctx.arc(cx - 118, cy + 8, 48, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Darker underside belly
+    ctx.fillStyle = '#404D59';
+    ctx.beginPath();
+    ctx.roundRect(cx - 155, cy + 48, 310, 34, 17);
+    ctx.fill();
+  }
+
+  function drawLightning(alpha, strikeP) {
+    if (alpha <= 0.01) return;
+    const pts = [
+      [260, 345], [225, 465], [285, 480], [238, 615], [295, 632], [272, 820]
+    ];
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Soft warm glow behind bolt
+    ctx.strokeStyle = 'rgba(247, 194, 59, 0.35)';
+    ctx.lineWidth = 34;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    const maxSeg = strikeP * (pts.length - 1);
+    for (let i = 1; i < pts.length; i++) {
+      if (i <= maxSeg) {
+        ctx.lineTo(pts[i][0], pts[i][1]);
+      } else if (i - 1 < maxSeg) {
+        const f = maxSeg - (i - 1);
+        ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f));
+      }
+    }
+    ctx.stroke();
+
+    // Crisp yellow bolt #F7C23B
+    ctx.strokeStyle = '#F7C23B';
+    ctx.lineWidth = 14;
+    ctx.stroke();
+
+    // Bright inner core
+    ctx.strokeStyle = '#FFF5C4';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    // Small ground impact ring when bolt reaches bottom
+    if (strikeP >= 0.98) {
+      ctx.fillStyle = 'rgba(247, 194, 59, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(272, 820, 46, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawHouseAndChild(eyeWideP, coverEarsP, soundWaveP) {
+    // House x: 1460..1880, ground y=820
+    const hx = 1460;
+    const hw = 420;
+    const hy = 385;
+    const hh = 435; // down to y=820
+
+    // House exterior wall
+    ctx.fillStyle = '#F6EFE2';
+    ctx.fillRect(hx, hy, hw, hh);
+    ctx.strokeStyle = '#C9BBA3';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(hx, hy, hw, hh);
+
+    // Subtle left wall shade
+    ctx.fillStyle = '#EAE0CE';
+    ctx.fillRect(hx, hy, 26, hh);
+
+    // Sloped roof (overlaps wall by 16px)
+    ctx.fillStyle = '#C77057';
+    ctx.beginPath();
+    ctx.moveTo(hx - 34, hy + 12);
+    ctx.lineTo(hx + hw * 0.5, hy - 110);
+    ctx.lineTo(hx + hw + 34, hy + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#9F533E';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Roof trim line
+    ctx.fillStyle = '#E0C7A8';
+    ctx.fillRect(hx - 24, hy + 2, hw + 48, 16);
+
+    // Window opening (centered around child x=1640)
+    const wx = 1510;
+    const wy = 455;
+    const ww = 260;
+    const wh = 265;
+
+    // Warm indoor wall behind child
+    ctx.fillStyle = '#DCE6EC';
+    ctx.fillRect(wx, wy, ww, wh);
+    // Subtle indoor curtain edge on right
+    ctx.fillStyle = '#C7D6DF';
+    ctx.fillRect(wx + ww - 34, wy, 34, wh);
+
+    // Clip child inside window frame
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(wx, wy, ww, wh);
+    ctx.clip();
+
+    const cx = 1640;
+    const cy = 560; // Head center (1640, 560)
+
+    // Child torso & shoulders (overlaps neck)
+    ctx.fillStyle = '#4B798C';
+    ctx.beginPath();
+    ctx.roundRect(cx - 72, cy + 58, 144, 130, [48, 48, 0, 0]);
+    ctx.fill();
+    // Shirt collar
+    ctx.fillStyle = '#F6EFE2';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 62, 24, 0, Math.PI);
+    ctx.fill();
+
+    // Neck (overlaps head and torso >= 12px)
+    ctx.fillStyle = '#EAC09E';
+    ctx.fillRect(cx - 16, cy + 36, 32, 34);
+
+    // Ears
+    ctx.fillStyle = '#F2C6A3';
+    ctx.beginPath();
+    ctx.arc(cx - 52, cy + 4, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx + 52, cy + 4, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head (radius 54)
+    ctx.fillStyle = '#F5CBA8';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 54, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair cap
+    ctx.fillStyle = '#38322F';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 8, 55, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.quadraticCurveTo(cx + 26, cy - 30, cx, cy - 26);
+    ctx.quadraticCurveTo(cx - 26, cy - 30, cx - 54, cy - 12);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eyes (base diameter 20 -> radius 10; widen to radius 14.5 when light arrives)
+    const eyeR = lerp(10, 14.5, eyeWideP);
+    const eyeY = cy - 4;
+    const eyeOffsets = [-21, 21];
+    for (let i = 0; i < 2; i++) {
+      const ex = cx + eyeOffsets[i];
+      // Eyebrow lifts when eyes widen
+      ctx.strokeStyle = '#38322F';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      const browLift = eyeWideP * 7;
+      ctx.beginPath();
+      ctx.moveTo(ex - 11, eyeY - 17 - browLift);
+      ctx.quadraticCurveTo(ex, eyeY - 22 - browLift, ex + 11, eyeY - 17 - browLift);
+      ctx.stroke();
+
+      // White sclera
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#38322F';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Pupil (looking slightly left toward storm)
+      ctx.fillStyle = '#25211F';
+      ctx.beginPath();
+      ctx.arc(ex - 2.5, eyeY, lerp(5.5, 7, eyeWideP), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Specular dot
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(ex - 4.5, eyeY - 2.5, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Mouth: calm smile -> surprised 'o' -> tighter 'o' when covering ears
+    ctx.fillStyle = '#B85D52';
+    ctx.strokeStyle = '#7A3E36';
+    ctx.lineWidth = 3;
+    if (eyeWideP < 0.2) {
+      ctx.beginPath();
+      ctx.arc(cx, cy + 22, 11, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    } else {
+      const mr = lerp(6, 10, eyeWideP);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 28, mr * 0.85, mr, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Arms & hands: rest near windowsill -> raise to ears (cx ± 60, cy + 4) without blocking eyes/mouth
+    const lHandX = lerp(cx - 64, cx - 60, coverEarsP);
+    const lHandY = lerp(cy + 145, cy + 4, coverEarsP);
+    const rHandX = lerp(cx + 64, cx + 60, coverEarsP);
+    const rHandY = lerp(cy + 145, cy + 4, coverEarsP);
+
+    if (coverEarsP > 0.01) {
+      // Sleeves / forearms
+      ctx.strokeStyle = '#4B798C';
+      ctx.lineWidth = 22;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 58, cy + 92);
+      ctx.quadraticCurveTo(cx - 94, cy + 56, lHandX, lHandY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + 58, cy + 92);
+      ctx.quadraticCurveTo(cx + 94, cy + 56, rHandX, rHandY);
+      ctx.stroke();
+
+      // Hands cupped over outer ears (clear of eyes at cx±21 and mouth at cx)
+      ctx.fillStyle = '#F5CBA8';
+      ctx.strokeStyle = '#D6A47E';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(lHandX, lHandY, 13, 18, 0.18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(rHandX, rHandY, 13, 18, -0.18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Window wooden frame & sill
+    ctx.strokeStyle = '#9C734B';
+    ctx.lineWidth = 12;
+    ctx.strokeRect(wx, wy, ww, wh);
+    ctx.fillStyle = '#8A623D';
+    ctx.fillRect(wx - 16, wy + wh, ww + 32, 18);
+
+    // Brief acoustic ripple when sound arrives at window (8.0-8.9s)
+    if (soundWaveP > 0.01 && soundWaveP < 0.99) {
+      ctx.save();
+      ctx.strokeStyle = '#3376B8';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 2; i++) {
+        const rp = clamp(soundWaveP * 1.4 - i * 0.25);
+        if (rp <= 0 || rp >= 1) continue;
+        ctx.globalAlpha = (1 - rp) * 0.75;
+        const rad = 28 + rp * 54;
+        ctx.beginPath();
+        ctx.arc(1468, 630, rad, -0.55, 0.55);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawTrack(soundX) {
+    // Track from x=320 to x=1440, y=780
+    const x1 = 320;
+    const x2 = 1440;
+    const ty = 780;
+
+    // Road strip
+    ctx.fillStyle = '#D5DEE3';
+    ctx.beginPath();
+    ctx.roundRect(x1 - 24, ty - 10, (x2 - x1) + 48, 24, 12);
+    ctx.fill();
+
+    // Base dashed center line
+    ctx.strokeStyle = '#9AAAB5';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([16, 14]);
+    ctx.beginPath();
+    ctx.moveTo(x1, ty + 2);
+    ctx.lineTo(x2, ty + 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Active blue progress trace behind sound runner
+    if (soundX > x1 + 2) {
+      ctx.strokeStyle = '#3376B8';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, ty + 2);
+      ctx.lineTo(Math.min(soundX, x2), ty + 2);
+      ctx.stroke();
+    }
+
+    // Three equal-division ticks: 1秒, 2秒, 3秒
+    const step = (x2 - x1) / 3;
+    const labels = ['1 秒', '2 秒', '3 秒'];
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let i = 0; i < 3; i++) {
+      const tx = x1 + step * (i + 1);
+      const passed = soundX >= tx - 2;
+      ctx.strokeStyle = passed ? '#1D4F82' : '#7D8E9B';
+      ctx.lineWidth = passed ? 6 : 4;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - 16);
+      ctx.lineTo(tx, ty + 22);
+      ctx.stroke();
+
+      // Tick dot
+      ctx.fillStyle = passed ? '#1D4F82' : '#7D8E9B';
+      ctx.beginPath();
+      ctx.arc(tx, ty + 2, passed ? 9 : 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Label below ground edge cleanly (y=832)
+      ctx.font = `${passed ? 700 : 600} 36px ${FONT}`;
+      ctx.fillStyle = passed ? '#1B3A57' : '#5E707D';
+      ctx.fillText(labels[i], tx, ty + 48);
+    }
+  }
+
+  function drawLightRunner(x, footY, alpha, phase) {
+    if (alpha <= 0.01) return;
+    // Height 150: head top at footY - 150
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Speed lines behind runner
+    ctx.strokeStyle = 'rgba(247, 194, 59, 0.72)';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const ly = footY - 110 + i * 32;
+      const len = 70 + (i === 1 ? 45 : 0);
+      ctx.beginPath();
+      ctx.moveTo(x - 36, ly);
+      ctx.lineTo(x - 36 - len, ly);
+      ctx.stroke();
+    }
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(40, 56, 68, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(x, footY + 4, 28, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const stride = Math.sin(phase) * 26;
+    const hipX = x - 6;
+    const hipY = footY - 54;
+    const shX = x + 14;
+    const shY = footY - 102;
+
+    // Back leg
+    ctx.strokeStyle = '#C98A10';
+    ctx.lineWidth = 13;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(hipX - 18 - stride * 0.5, footY - 24);
+    ctx.lineTo(hipX - 36 - stride * 0.6, footY - 4);
+    ctx.stroke();
+
+    // Front leg
+    ctx.strokeStyle = '#E6A317';
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(hipX + 18 + stride * 0.5, footY - 26);
+    ctx.lineTo(hipX + 28 + stride * 0.7, footY - 2);
+    ctx.stroke();
+
+    // Leaning sprint torso
+    ctx.strokeStyle = '#F7C23B';
+    ctx.lineWidth = 26;
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(shX, shY);
+    ctx.stroke();
+
+    // Front arm
+    ctx.strokeStyle = '#E6A317';
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(shX, shY + 6);
+    ctx.lineTo(shX + 28, shY + 18);
+    ctx.stroke();
+
+    // Head (radius 22, top at footY - 150)
+    const headX = shX + 10;
+    const headY = footY - 128;
+    ctx.fillStyle = '#F7C23B';
+    ctx.beginPath();
+    ctx.arc(headX, headY, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#C98A10';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Bright cheek highlight & eye
+    ctx.fillStyle = '#FFF5C2';
+    ctx.beginPath();
+    ctx.arc(headX - 5, headY - 6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#3A2E14';
+    ctx.beginPath();
+    ctx.arc(headX + 8, headY - 2, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Label "光" above head, 44px
+    ctx.font = `700 44px ${FONT}`;
+    ctx.fillStyle = '#B87A08';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('光', headX, footY - 160);
+
+    ctx.restore();
+  }
+
+  function drawSoundRunner(x, footY, alpha, phase, isRunning) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    const swing = isRunning ? Math.sin(phase) : 0;
+    const bounce = isRunning ? Math.abs(Math.sin(phase)) * 7 : 0;
+    const by = footY - bounce;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(40, 56, 68, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(x, footY + 4, 30, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const hipX = x;
+    const hipY = by - 54;
+    const shX = x + (isRunning ? 6 : 0);
+    const shY = by - 104;
+
+    // Drum on back (drawn behind/attached to back, overlaps torso >= 12px)
+    const drumX = shX - 24;
+    const drumY = shY + 20;
+    // Drum straps
+    ctx.strokeStyle = '#8C4E32';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(shX, shY + 6);
+    ctx.lineTo(drumX + 6, drumY - 14);
+    ctx.moveTo(hipX - 2, hipY - 6);
+    ctx.lineTo(drumX + 6, drumY + 18);
+    ctx.stroke();
+
+    // Drum body (red-terracotta shell + cream head)
+    ctx.fillStyle = '#D96846';
+    ctx.beginPath();
+    ctx.ellipse(drumX, drumY, 24, 28, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#A6462A';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#F7EFE2';
+    ctx.beginPath();
+    ctx.ellipse(drumX - 6, drumY, 15, 22, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#C9B89E';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Back leg
+    ctx.strokeStyle = '#24588C';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(hipX - swing * 18, by - 26);
+    ctx.lineTo(hipX - swing * 24 - 6, by - 2);
+    ctx.stroke();
+
+    // Front leg
+    ctx.strokeStyle = '#3376B8';
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(hipX + swing * 20, by - 26);
+    ctx.lineTo(hipX + swing * 26 + 4, by - 2);
+    ctx.stroke();
+
+    // Torso
+    ctx.strokeStyle = '#3376B8';
+    ctx.lineWidth = 28;
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(shX, shY);
+    ctx.stroke();
+
+    // Front arm swinging
+    ctx.strokeStyle = '#4B90D4';
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(shX, shY + 8);
+    ctx.lineTo(shX + 12 + swing * 14, shY + 32);
+    ctx.stroke();
+
+    // Head (radius 22, top at footY - 150)
+    const headX = shX + 3;
+    const headY = by - 128;
+    ctx.fillStyle = '#4B90D4';
+    ctx.beginPath();
+    ctx.arc(headX, headY, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#24588C';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Highlight & eye
+    ctx.fillStyle = '#9BC8F2';
+    ctx.beginPath();
+    ctx.arc(headX - 5, headY - 6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#18324D';
+    ctx.beginPath();
+    ctx.arc(headX + 8, headY - 2, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Label "声" above head, 44px
+    ctx.font = `700 44px ${FONT}`;
+    ctx.fillStyle = '#1D4F82';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('声', headX, by - 160);
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Full-bleed sky #E9F0F4
+    ctx.fillStyle = '#E9F0F4';
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    // Distant gentle hill silhouette
+    ctx.fillStyle = '#D5E1E6';
+    ctx.beginPath();
+    ctx.moveTo(-20, 820);
+    ctx.quadraticCurveTo(380, 720, 820, 780);
+    ctx.quadraticCurveTo(1260, 710, 1940, 790);
+    ctx.lineTo(1940, 830);
+    ctx.lineTo(-20, 830);
+    ctx.closePath();
+    ctx.fill();
+
+    // Full-bleed ground y=820, #B9CBA6
+    ctx.fillStyle = '#B9CBA6';
+    ctx.fillRect(-10, 820, 1940, 280);
+    ctx.fillStyle = '#A6BA92';
+    ctx.fillRect(-10, 820, 1940, 8);
+
+    // Subtle fixed grass tufts
+    ctx.strokeStyle = '#93A87E';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < GRASS.length; i++) {
+      const gx = GRASS[i][0], gy = GRASS[i][1];
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx - 6, gy - 12);
+      ctx.moveTo(gx, gy);
+      ctx.lineTo(gx + 5, gy - 10);
+      ctx.stroke();
+    }
+
+    // Timing schedule (12s total)
+    // 0-2s: single lightning strike (strikes fast 0.25-0.45s, peaks 0.45-0.85s, slowly dims 0.85-1.95s)
+    const boltStrike = clamp((t - 0.22) / 0.22);
+    const boltAlpha = t < 0.22 ? 0 : (t < 0.85 ? 1 : clamp(1 - (t - 0.85) / 1.1));
+
+    // 2.0-2.35s: Light sprints x=320 -> x=1440 (0.35s!), then fades out cleanly 2.85-3.35s
+    const lightMove = span(t, 2.0, 2.35);
+    const lightX = lerp(320, 1440, lightMove);
+    const lightAlpha = t < 2.0 ? 0 : (t < 2.85 ? 1 : clamp(1 - (t - 2.85) / 0.5));
+
+    // Child eyes widen right when light arrives (2.30-2.55s)
+    const eyeWideP = out(span(t, 2.30, 2.55));
+
+    // 2.5-8.0s: Sound runs uniformly x=320 -> x=1440 (5.5s constant speed)
+    const soundMove = span(t, 2.5, 8.0);
+    const soundX = lerp(320, 1440, soundMove);
+    const soundAlpha = t < 2.5 ? 0 : out(span(t, 2.5, 2.75));
+    const soundRunning = t >= 2.5 && t < 8.0;
+
+    // 8.0-8.6s: Sound arrives, child covers ears
+    const coverEarsP = out(span(t, 8.0, 8.6));
+    const soundWaveP = span(t, 8.0, 8.95);
+
+    // 9.0-9.65s: Ending text appears, still until 12s
+    const endTextP = out(span(t, 9.0, 9.65));
+
+    // Draw lightning behind cloud belly, then cloud
+    drawLightning(boltAlpha, boltStrike);
+    drawCloud(260, 280);
+
+    // Draw track & ticks (darkening directly tied to soundX)
+    drawTrack(t >= 2.5 ? soundX : 320);
+
+    // Draw house & child at window
+    drawHouseAndChild(eyeWideP, coverEarsP, soundWaveP);
+
+    // Draw Light runner (2.0-3.35s)
+    drawLightRunner(lightX, 780, lightAlpha, lightMove * 18);
+
+    // Draw Sound runner (2.5-12s)
+    drawSoundRunner(soundX, 780, soundAlpha, (soundX - 320) * 0.085, soundRunning);
+
+    // Title at (960, 110), 64px
+    ctx.font = `700 64px ${FONT}`;
+    ctx.fillStyle = '#1E3444';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('为什么先看见闪电，后听见雷', 960, 110);
+
+    // Ending sentence at (900, 950), 60px
+    if (endTextP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = endTextP;
+      ctx.font = `700 60px ${FONT}`;
+      ctx.fillStyle = '#1E3444';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('数到 3，大约是 1 公里远', 900, 950 + (1 - endTextP) * 16);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

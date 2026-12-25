@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>屋子一转就到海边</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #1B1F24; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // Two offscreen 1920x1080 face buffers for crisp 48-strip 3D cube projection
+  const studyBuf = document.createElement('canvas');
+  studyBuf.width = 1920; studyBuf.height = 1080;
+  const sCtx = studyBuf.getContext('2d');
+
+  const beachBuf = document.createElement('canvas');
+  beachBuf.width = 1920; beachBuf.height = 1080;
+  const bCtx = beachBuf.getContext('2d');
+
+  // Shared desk + seated person (center 960, 760; person height 520, facing RIGHT)
+  // EXACT same coordinates & pose in both scenes; ONLY clothing color changes!
+  function drawDeskAndPerson(g, shirtColor, shirtShade, isBeach) {
+    // Ground/floor shadow under desk
+    g.fillStyle = isBeach ? 'rgba(130, 104, 62, 0.22)' : 'rgba(42, 32, 24, 0.24)';
+    g.beginPath();
+    g.ellipse(960, 938, 320, 26, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Wooden chair behind person (x=760)
+    g.fillStyle = '#5E422B';
+    g.fillRect(686, 560, 22, 366);
+    g.fillRect(686, 740, 130, 22);
+    g.fillRect(794, 740, 22, 186);
+
+    // Person seated behind desk, facing RIGHT, height ~520 (head top y=410 to feet y=930)
+    const px = 815;
+    // Legs under desk
+    g.fillStyle = isBeach ? '#6E7F8A' : '#32363D';
+    g.beginPath();
+    g.roundRect(px - 24, 725, 118, 42, 16);
+    g.roundRect(px + 54, 735, 38, 178, 14);
+    g.fill();
+
+    // Torso (overlaps hips & neck >= 16px)
+    g.fillStyle = shirtColor;
+    g.beginPath();
+    g.roundRect(px - 44, 536, 108, 212, [42, 42, 14, 14]);
+    g.fill();
+    g.fillStyle = shirtShade;
+    g.beginPath();
+    g.roundRect(px - 44, 548, 36, 196, [28, 0, 0, 12]);
+    g.fill();
+
+    // Neck
+    g.fillStyle = '#E8BE9C';
+    g.fillRect(px - 8, 500, 32, 46);
+
+    // Head facing RIGHT (center px+10, y=460, radius 48 -> top at y=412)
+    const hx = px + 10, hy = 460;
+    g.fillStyle = '#F3CAA8';
+    g.beginPath();
+    g.arc(hx, hy, 48, 0, Math.PI * 2);
+    g.fill();
+    // Nose profile on right
+    g.beginPath();
+    g.moveTo(hx + 44, hy - 6);
+    g.lineTo(hx + 57, hy + 6);
+    g.lineTo(hx + 43, hy + 11);
+    g.closePath();
+    g.fill();
+    // Hair
+    g.fillStyle = '#2F2823';
+    g.beginPath();
+    g.arc(hx - 6, hy - 8, 49, Math.PI * 0.72, Math.PI * 1.94);
+    g.fill();
+    // Calm eye & gentle mouth facing right
+    g.fillStyle = '#24201D';
+    g.beginPath();
+    g.arc(hx + 24, hy - 5, 4.5, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = '#8C4E42';
+    g.lineWidth = 3;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.arc(hx + 24, hy + 14, 10, 0.1 * Math.PI, 0.7 * Math.PI);
+    g.stroke();
+
+    // Forearm resting calmly on desk
+    g.strokeStyle = shirtColor;
+    g.lineWidth = 28;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(px + 20, 582);
+    g.lineTo(px + 62, 672);
+    g.lineTo(px + 138, 678);
+    g.stroke();
+    g.fillStyle = '#F3CAA8';
+    g.beginPath();
+    g.arc(px + 148, 678, 15, 0, Math.PI * 2);
+    g.fill();
+
+    // Desk centered at (960, 760): top surface y=682..710, legs down to y=932
+    const dx = 710, dw = 500, dy = 684;
+    // Desk legs
+    g.fillStyle = '#754F30';
+    g.fillRect(dx + 28, dy + 22, 26, 226);
+    g.fillRect(dx + dw - 54, dy + 22, 26, 226);
+    // Modesty apron panel
+    g.fillStyle = '#8C623D';
+    g.fillRect(dx + 28, dy + 22, dw - 56, 68);
+    // Desk tabletop
+    g.fillStyle = '#A8784D';
+    g.beginPath();
+    g.roundRect(dx, dy, dw, 28, 6);
+    g.fill();
+    g.strokeStyle = '#6B4628';
+    g.lineWidth = 3;
+    g.stroke();
+
+    // Small open notebook & ceramic mug on desk (same position in both scenes!)
+    g.fillStyle = '#F7F2E6';
+    g.fillRect(980, dy - 10, 102, 12);
+    g.fillStyle = '#5B7F8C';
+    g.beginPath();
+    g.roundRect(1118, dy - 42, 34, 42, 6);
+    g.fill();
+  }
+
+  // Pre-render static Study face (Face 1)
+  function renderStudyFace() {
+    // Wall #6E5A48
+    sCtx.fillStyle = '#6E5A48';
+    sCtx.fillRect(0, 0, 1920, 860);
+    // Warm wooden floor
+    sCtx.fillStyle = '#524133';
+    sCtx.fillRect(0, 860, 1920, 220);
+    sCtx.fillStyle = '#403226';
+    sCtx.fillRect(0, 856, 1920, 10);
+
+    // Subtle wall paneling
+    sCtx.strokeStyle = 'rgba(42, 30, 20, 0.22)';
+    sCtx.lineWidth = 4;
+    sCtx.strokeRect(560, 120, 760, 520);
+    sCtx.strokeRect(1380, 120, 440, 520);
+
+    // Warm desk lamp glow on wall
+    const lampGlow = sCtx.createRadialGradient(1320, 360, 20, 1320, 360, 380);
+    lampGlow.addColorStop(0, 'rgba(245, 212, 152, 0.22)');
+    lampGlow.addColorStop(1, 'rgba(245, 212, 152, 0)');
+    sCtx.fillStyle = lampGlow;
+    sCtx.fillRect(900, 0, 900, 860);
+
+    // Bookshelf on left (x=110..480, y=130..860)
+    sCtx.fillStyle = '#4E3929';
+    sCtx.fillRect(110, 130, 370, 730);
+    sCtx.strokeStyle = '#38281C';
+    sCtx.lineWidth = 8;
+    sCtx.strokeRect(110, 130, 370, 730);
+
+    const bookColors = ['#B86B4B', '#58786E', '#C9A258', '#4A6275', '#8C4E42', '#A68966'];
+    for (let row = 0; row < 4; row++) {
+      const sy = 280 + row * 155;
+      sCtx.fillStyle = '#3D2C1F';
+      sCtx.fillRect(114, sy, 362, 16);
+      // Deterministic neat row of books
+      let bx = 132;
+      for (let b = 0; b < 9; b++) {
+        const bw = 26 + ((row * 7 + b * 11) % 14);
+        const bh = 86 + ((row * 13 + b * 17) % 34);
+        if (bx + bw > 458) break;
+        sCtx.fillStyle = bookColors[(row * 5 + b) % bookColors.length];
+        sCtx.fillRect(bx, sy - bh, bw, bh);
+        sCtx.strokeStyle = 'rgba(0,0,0,0.22)';
+        sCtx.lineWidth = 2;
+        sCtx.strokeRect(bx, sy - bh, bw, bh);
+        bx += bw + 4;
+      }
+    }
+
+    // Framed quiet window on right wall
+    sCtx.fillStyle = '#8A969C';
+    sCtx.fillRect(1450, 190, 290, 360);
+    sCtx.strokeStyle = '#4A392B';
+    sCtx.lineWidth = 12;
+    sCtx.strokeRect(1450, 190, 290, 360);
+    sCtx.beginPath();
+    sCtx.moveTo(1595, 190); sCtx.lineTo(1595, 550);
+    sCtx.moveTo(1450, 370); sCtx.lineTo(1740, 370);
+    sCtx.stroke();
+
+    // Desk & person in dark grey clothes (#4A4E54)
+    drawDeskAndPerson(sCtx, '#4A4E54', '#393C42', false);
+  }
+  renderStudyFace();
+
+  // Render Beach face (Face 2) with gentle animated sea waves
+  function renderBeachFace(t) {
+    // Sky #BFE0E6
+    bCtx.fillStyle = '#BFE0E6';
+    bCtx.fillRect(0, 0, 1920, 480);
+
+    // Soft distant clouds
+    bCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    bCtx.beginPath();
+    bCtx.arc(360, 210, 56, 0, Math.PI * 2);
+    bCtx.arc(430, 195, 68, 0, Math.PI * 2);
+    bCtx.arc(510, 215, 50, 0, Math.PI * 2);
+    bCtx.fill();
+
+    bCtx.beginPath();
+    bCtx.arc(1460, 185, 48, 0, Math.PI * 2);
+    bCtx.arc(1525, 174, 58, 0, Math.PI * 2);
+    bCtx.arc(1590, 190, 44, 0, Math.PI * 2);
+    bCtx.fill();
+
+    // Sea #4D9DB0 (y=460..735)
+    bCtx.fillStyle = '#4D9DB0';
+    bCtx.fillRect(0, 460, 1920, 280);
+    // Deeper horizon band
+    bCtx.fillStyle = '#3F8B9E';
+    bCtx.fillRect(0, 460, 1920, 52);
+
+    // Gentle moving waves (slow motion from 4..8s, easing softly to rest near 7.6s)
+    const waveT = Math.min(t, 7.6);
+    bCtx.strokeStyle = 'rgba(235, 248, 250, 0.58)';
+    bCtx.lineWidth = 6;
+    bCtx.lineCap = 'round';
+    const waveYs = [545, 608, 668];
+    for (let w = 0; w < waveYs.length; w++) {
+      const wy = waveYs[w];
+      const shift = Math.sin(waveT * 1.6 + w * 1.4) * 28;
+      bCtx.beginPath();
+      for (let x = 80; x <= 1840; x += 240) {
+        const yOff = Math.sin((x + shift) * 0.012 + w) * 6;
+        bCtx.moveTo(x + shift, wy + yOff);
+        bCtx.quadraticCurveTo(x + 65 + shift, wy - 9 + yOff, x + 130 + shift, wy + yOff);
+      }
+      bCtx.stroke();
+    }
+
+    // Sand beach #E8D3A4 (y=720..1080) with gently breathing shoreline foam
+    const tide = Math.sin(waveT * 1.5) * 12;
+    bCtx.fillStyle = '#E8D3A4';
+    bCtx.beginPath();
+    bCtx.moveTo(0, 725 + tide);
+    bCtx.quadraticCurveTo(480, 700 + tide, 960, 720 + tide);
+    bCtx.quadraticCurveTo(1440, 740 + tide, 1920, 712 + tide);
+    bCtx.lineTo(1920, 1080);
+    bCtx.lineTo(0, 1080);
+    bCtx.closePath();
+    bCtx.fill();
+
+    // Soft white shore foam
+    bCtx.strokeStyle = 'rgba(255, 252, 245, 0.85)';
+    bCtx.lineWidth = 10;
+    bCtx.beginPath();
+    bCtx.moveTo(0, 725 + tide);
+    bCtx.quadraticCurveTo(480, 700 + tide, 960, 720 + tide);
+    bCtx.quadraticCurveTo(1440, 740 + tide, 1920, 712 + tide);
+    bCtx.stroke();
+
+    // EXACT same desk & person coordinates/pose, ONLY light linen clothes (#EAE4D6)!
+    drawDeskAndPerson(bCtx, '#EAE4D6', '#D4CCB9', true);
+  }
+
+  // Project one cube face sliced into 48 vertical strips with exact shared corner edge & perspective taper
+  function drawCubeFace(srcCanvas, faceIdx, theta) {
+    const N = 48;
+    const halfW = 960;
+    const halfH = 540;
+    const D = 5600;
+    const F = 5600;
+    // Slight smooth pullback peaking at 45 deg so near corner stays at exact 1080 height & outer edges stay <= 90px margin
+    const pull = Math.sin(theta * 2) * 398;
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+
+    // Face normal check (skip back-facing)
+    const nz = faceIdx === 0 ? -cosT : -sinT;
+    if (nz >= -0.001) return;
+
+    // Slight darkening on angled face for crisp 3D box solidity
+    const shadeAlpha = clamp((1 - Math.abs(nz)) * 0.24);
+
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      let lx, lz;
+      if (faceIdx === 0) {
+        // Front face (Study): u=0..1 -> lx=-960..960, lz=-960
+        lx = (u - 0.5) * 1920;
+        lz = -halfW;
+      } else {
+        // Right face (Beach): u=0..1 -> lx=+960, lz=-960..960 (shares exact edge lx=960, lz=-960 with Face 0 u=1!)
+        lx = halfW;
+        lz = -halfW + u * 1920;
+      }
+      const rx = lx * cosT + lz * sinT;
+      const rz = -lx * sinT + lz * cosT;
+      const wz = D + halfW + rz + pull;
+      const scale = F / wz;
+      const sx = 960 + rx * scale;
+      const syTop = 540 - halfH * scale;
+      const syBot = 540 + halfH * scale;
+      pts.push([sx, syTop, syBot]);
+    }
+
+    const srcStep = 1920 / N;
+    for (let i = 0; i < N; i++) {
+      const x0 = pts[i][0], t0 = pts[i][1], b0 = pts[i][2];
+      const x1 = pts[i + 1][0], t1 = pts[i + 1][1], b1 = pts[i + 1][2];
+      const dw = x1 - x0;
+      if (dw <= 0.1) continue;
+      const top = (t0 + t1) * 0.5;
+      const bot = (b0 + b1) * 0.5;
+      // +0.8px overlap eliminates any subpixel hairline between strips
+      ctx.drawImage(srcCanvas, i * srcStep, 0, srcStep + 0.5, 1080, x0 - 0.4, top, dw + 0.8, bot - top);
+    }
+
+    // Subtle 3D shading overlay clipped to exact quad trapezoid（这一面还背对镜头时不画）
+    if (shadeAlpha > 0.005 && pts[N][0] > pts[0][0]) {
+      ctx.save();
+      ctx.fillStyle = `rgba(12, 16, 22, ${shadeAlpha})`;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      ctx.lineTo(pts[N][0], pts[N][1]);
+      ctx.lineTo(pts[N][0], pts[N][2]);
+      ctx.lineTo(pts[0][0], pts[0][2]);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Outer background #1B1F24
+    ctx.fillStyle = '#1B1F24';
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    // 0-2s: Study still (theta=0); 2-4s: Cube turns 90 deg left (ease in-out, no overshoot); 4-8s: Beach settled (theta=PI/2)
+    const rotP = ease(span(t, 2.0, 4.0));
+    const theta = rotP * (Math.PI / 2);
+
+    if (rotP <= 0.0001) {
+      ctx.drawImage(studyBuf, 0, 0);
+    } else if (rotP >= 0.9999) {
+      renderBeachFace(t);
+      ctx.drawImage(beachBuf, 0, 0);
+    } else {
+      renderBeachFace(t);
+      drawCubeFace(studyBuf, 0, theta);
+      drawCubeFace(beachBuf, 1, theta);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

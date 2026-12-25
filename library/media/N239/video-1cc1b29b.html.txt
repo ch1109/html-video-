@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>拉一下看从前和现在</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #B9AE9C; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  // 共享坐标：远山、河岸线、位于 (960, 560) 宽 900 的拱桥，确保两版像素级完全对齐
+  function drawSharedMountains(colorFar, colorNear) {
+    ctx.fillStyle = colorFar;
+    ctx.beginPath();
+    ctx.moveTo(-20, 520);
+    ctx.quadraticCurveTo(280, 320, 620, 440);
+    ctx.quadraticCurveTo(960, 290, 1340, 425);
+    ctx.quadraticCurveTo(1660, 330, 1940, 450);
+    ctx.lineTo(1940, 620);
+    ctx.lineTo(-20, 620);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = colorNear;
+    ctx.beginPath();
+    ctx.moveTo(-20, 560);
+    ctx.quadraticCurveTo(380, 430, 760, 525);
+    ctx.quadraticCurveTo(1180, 415, 1560, 515);
+    ctx.quadraticCurveTo(1780, 470, 1940, 520);
+    ctx.lineTo(1940, 640);
+    ctx.lineTo(-20, 640);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawSharedBridge(isPresent) {
+    // 桥中心 (960, 560)，左端接在左岸上 (x = 742 .. 1410)
+    const leftX = 742;
+    const rightX = 1410;
+    const deckY = 550;
+
+    const stoneMain = isPresent ? "#E4E0D5" : "#8D8579";
+    const stoneDark = isPresent ? "#C7C0B1" : "#6D665C";
+    const railCol = isPresent ? "#6D7B7E" : "#5A544C";
+
+    // 四个桥墩（向下深入河水到 y=695）
+    const piers = [1160, 1375];
+    ctx.fillStyle = stoneDark;
+    for (const px of piers) {
+      ctx.fillRect(px - 18, deckY + 12, 36, 132);
+    }
+
+    // 桥身与两个连续石拱（用路径精确挖出拱洞，两端坐标完全锁定）
+    ctx.fillStyle = stoneMain;
+    ctx.beginPath();
+    ctx.moveTo(leftX, deckY);
+    ctx.lineTo(rightX, deckY);
+    ctx.lineTo(rightX, deckY + 112);
+    ctx.lineTo(1357, deckY + 112);
+    // 右拱洞
+    ctx.arc(1268, deckY + 112, 89, 0, Math.PI, true);
+    ctx.lineTo(1142, deckY + 112);
+    // 中主拱洞
+    ctx.ellipse(960, deckY + 112, 182, 88, 0, 0, Math.PI, true);
+    ctx.lineTo(742, deckY + 112);
+    ctx.lineTo(leftX, deckY + 112);
+    ctx.closePath();
+    ctx.fill();
+
+    // 桥面厚边沿
+    ctx.fillStyle = stoneDark;
+    ctx.fillRect(leftX - 40, deckY - 8, rightX - leftX + 48, 18);
+
+    // 桥栏杆（顶部 y=518，立柱与横杆重叠）
+    ctx.strokeStyle = railCol;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(leftX, deckY - 28);
+    ctx.lineTo(rightX, deckY - 28);
+    ctx.moveTo(leftX, deckY - 16);
+    ctx.lineTo(rightX, deckY - 16);
+    ctx.stroke();
+
+    ctx.lineWidth = 3;
+    for (let x = leftX + 20; x <= rightX - 20; x += 50) {
+      ctx.beginPath();
+      ctx.moveTo(x, deckY - 28);
+      ctx.lineTo(x, deckY - 4);
+      ctx.stroke();
+    }
+  }
+
+  function drawSharedBanksAndRiver(isPresent, t) {
+    // 河水区域（y=595 到 y=840）
+    const waterGrad = ctx.createLinearGradient(0, 595, 0, 860);
+    if (isPresent) {
+      waterGrad.addColorStop(0, "#7EC0CB");
+      waterGrad.addColorStop(0.5, "#6FB3BE");
+      waterGrad.addColorStop(1, "#4E95A3");
+    } else {
+      waterGrad.addColorStop(0, "#8A8478");
+      waterGrad.addColorStop(0.5, "#7C776B");
+      waterGrad.addColorStop(1, "#625E55");
+    }
+    ctx.fillStyle = waterGrad;
+    ctx.fillRect(-20, 595, 1960, 270);
+
+    // 水面轻微波纹
+    ctx.fillStyle = isPresent ? "rgba(225, 248, 250, 0.36)" : "rgba(180, 174, 162, 0.22)";
+    const ripples = [
+      [180, 665, 120], [520, 710, 150], [880, 680, 180], [1260, 725, 160],
+      [1580, 675, 140], [340, 765, 170], [1020, 775, 200], [1460, 785, 150]
+    ];
+    for (let i = 0; i < ripples.length; i++) {
+      const [rx, ry, rw] = ripples[i];
+      const dx = Math.sin(t * 1.4 + i) * 10;
+      ctx.beginPath();
+      ctx.roundRect(rx + dx, ry, rw, 5, 3);
+      ctx.fill();
+    }
+
+    // 中景桥（两版严格同坐标）
+    drawSharedBridge(isPresent);
+
+    // 左远岸与右远岸堤坝（完全同坐标）
+    ctx.fillStyle = isPresent ? "#6EA36E" : "#8F8577";
+    // 左岸河坡 (x=-20..560, y=585..655)
+    ctx.beginPath();
+    ctx.moveTo(-20, 575);
+    ctx.quadraticCurveTo(420, 586, 800, 566);
+    ctx.quadraticCurveTo(868, 640, 800, 664);
+    ctx.quadraticCurveTo(640, 690, 420, 668);
+    ctx.lineTo(-20, 662);
+    ctx.closePath();
+    ctx.fill();
+
+    // 右岸河坡 (x=1360..1940, y=585..655)
+    ctx.beginPath();
+    ctx.moveTo(1940, 575);
+    ctx.lineTo(1380, 592);
+    ctx.quadraticCurveTo(1410, 642, 1500, 650);
+    ctx.lineTo(1940, 662);
+    ctx.closePath();
+    ctx.fill();
+
+    // 前景滨河岸线（y=815 到底部画面外，两版轮廓完全相同）
+    ctx.fillStyle = isPresent ? "#76A86E" : "#8C8274";
+    ctx.beginPath();
+    ctx.moveTo(-20, 822);
+    ctx.quadraticCurveTo(480, 792, 960, 818);
+    ctx.quadraticCurveTo(1440, 842, 1940, 812);
+    ctx.lineTo(1940, 1100);
+    ctx.lineTo(-20, 1100);
+    ctx.closePath();
+    ctx.fill();
+
+    // 前景石砌护岸边沿
+    ctx.strokeStyle = isPresent ? "#D7D2C6" : "#6D655B";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(-20, 822);
+    ctx.quadraticCurveTo(480, 792, 960, 818);
+    ctx.quadraticCurveTo(1440, 842, 1940, 812);
+    ctx.stroke();
+
+    // 前景步道（现在是整洁浅石板步道，从前是灰土泥路）
+    ctx.fillStyle = isPresent ? "#DED8CA" : "#787064";
+    ctx.beginPath();
+    ctx.moveTo(-20, 905);
+    ctx.quadraticCurveTo(520, 882, 960, 902);
+    ctx.quadraticCurveTo(1440, 922, 1940, 895);
+    ctx.lineTo(1940, 985);
+    ctx.quadraticCurveTo(1440, 1005, 960, 988);
+    ctx.quadraticCurveTo(520, 968, -20, 992);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawPastDetails(t) {
+    // 左岸三根烟囱（高 360，集中在 x=500..780 之间，位于 420..960 区间，拖到左侧时正好变成树！）
+    // 工厂红灰旧厂房底座（压在左岸河坡上，重叠 > 16px）
+    ctx.fillStyle = "#6E6359";
+    ctx.fillRect(455, 515, 345, 98);
+    ctx.fillStyle = "#5B5148";
+    // 锯齿厂房顶
+    for (let i = 0; i < 3; i++) {
+      const rx = 455 + i * 115;
+      ctx.beginPath();
+      ctx.moveTo(rx, 518);
+      ctx.lineTo(rx + 42, 474);
+      ctx.lineTo(rx + 115, 518);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // 暗灰厂房小窗
+    ctx.fillStyle = "#3D3732";
+    for (let i = 0; i < 6; i++) {
+      ctx.fillRect(478 + i * 52, 540, 26, 32);
+    }
+
+    // 三根烟囱，高 360（底 y=575，顶 y=215）
+    const chimneys = [
+      { x: 515, baseW: 48, topW: 28 },
+      { x: 630, baseW: 54, topW: 32 },
+      { x: 745, baseW: 44, topW: 26 }
+    ];
+
+    for (let idx = 0; idx < chimneys.length; idx++) {
+      const ch = chimneys[idx];
+      const baseY = 575;
+      const topY = baseY - 360; // 高 360
+
+      // 往右飘的浓烟团（固定形态+随 t 轻缓右漂）
+      for (let k = 0; k < 6; k++) {
+        const drift = ((t * 28 + k * 54 + idx * 19) % 320);
+        const sx = ch.x + 12 + drift;
+        const sy = topY - 14 - drift * 0.24 - Math.sin(drift * 0.03 + idx) * 8;
+        const sr = 20 + drift * 0.14;
+        const sa = clamp(1 - drift / 320) * 0.45;
+        ctx.fillStyle = `rgba(98, 93, 86, ${sa.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 烟囱砖体
+      ctx.fillStyle = "#7D6659";
+      ctx.beginPath();
+      ctx.moveTo(ch.x - ch.baseW / 2, baseY);
+      ctx.lineTo(ch.x - ch.topW / 2, topY);
+      ctx.lineTo(ch.x + ch.topW / 2, topY);
+      ctx.lineTo(ch.x + ch.baseW / 2, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      // 烟囱右侧暗面
+      ctx.fillStyle = "#5E4B41";
+      ctx.beginPath();
+      ctx.moveTo(ch.x + 2, baseY);
+      ctx.lineTo(ch.x + 2, topY);
+      ctx.lineTo(ch.x + ch.topW / 2, topY);
+      ctx.lineTo(ch.x + ch.baseW / 2, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      // 烟囱口箍环
+      ctx.fillStyle = "#4A3E37";
+      ctx.fillRect(ch.x - ch.topW / 2 - 4, topY, ch.topW + 8, 12);
+      ctx.fillRect(ch.x - ch.topW / 2 - 2, topY + 46, ch.topW + 4, 8);
+    }
+
+    // 岸边几块光秃石块与旧木桩
+    ctx.fillStyle = "#6F675C";
+    const stones = [[190, 865, 34, 16], [260, 880, 22, 11], [1540, 870, 38, 17], [1610, 886, 24, 12]];
+    for (const [sx, sy, rx, ry] of stones) {
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawTree(x, baseY, scale) {
+    ctx.save();
+    ctx.translate(x, baseY);
+    ctx.scale(scale, scale);
+
+    // 地面树影
+    ctx.fillStyle = "rgba(44, 72, 46, 0.22)";
+    ctx.beginPath();
+    ctx.ellipse(6, 4, 48, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 树干（上端深插入树冠重叠 > 24px）
+    ctx.fillStyle = "#6E4F37";
+    ctx.beginPath();
+    ctx.moveTo(-10, 4);
+    ctx.lineTo(-7, -96);
+    ctx.lineTo(7, -96);
+    ctx.lineTo(11, 4);
+    ctx.closePath();
+    ctx.fill();
+
+    // 树冠暗部底团
+    ctx.fillStyle = "#3E7A4C";
+    ctx.beginPath();
+    ctx.arc(-28, -96, 36, 0, Math.PI * 2);
+    ctx.arc(28, -94, 34, 0, Math.PI * 2);
+    ctx.arc(0, -126, 44, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 树冠受光亮部
+    ctx.fillStyle = "#5B9E65";
+    ctx.beginPath();
+    ctx.arc(-18, -112, 32, 0, Math.PI * 2);
+    ctx.arc(16, -118, 30, 0, Math.PI * 2);
+    ctx.arc(-2, -138, 34, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawWalker(x, footY, facing, shirtCol, pantsCol, stride) {
+    // 比例自然的行人（头、躯干、四肢齐全，相接部位重叠 > 10px）
+    const legSwing = Math.sin(stride) * 14;
+    const armSwing = -Math.sin(stride) * 11;
+
+    ctx.save();
+    ctx.translate(x, footY);
+    ctx.scale(facing, 1);
+
+    // 脚下投影
+    ctx.fillStyle = "rgba(45, 58, 48, 0.22)";
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 22, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 后臂
+    ctx.strokeStyle = shirtCol;
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -86);
+    ctx.lineTo(-armSwing, -48);
+    ctx.stroke();
+
+    // 后腿
+    ctx.strokeStyle = pantsCol;
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(-2, -48);
+    ctx.lineTo(-legSwing, -2);
+    ctx.stroke();
+
+    // 前腿
+    ctx.beginPath();
+    ctx.moveTo(2, -48);
+    ctx.lineTo(legSwing, -2);
+    ctx.stroke();
+
+    // 躯干（重叠髋部与肩部）
+    ctx.fillStyle = shirtCol;
+    ctx.beginPath();
+    ctx.roundRect(-14, -96, 28, 54, 10);
+    ctx.fill();
+
+    // 前臂
+    ctx.strokeStyle = shirtCol;
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(2, -84);
+    ctx.lineTo(armSwing, -46);
+    ctx.stroke();
+
+    // 颈部与头部
+    ctx.fillStyle = "#E8C3A3";
+    ctx.beginPath();
+    ctx.arc(0, -112, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 头发
+    ctx.fillStyle = "#2E2925";
+    ctx.beginPath();
+    ctx.arc(-1, -115, 15, Math.PI * 0.9, Math.PI * 2.1);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawPresentDetails(t) {
+    // 六棵树：其中四棵直接长在原来三根烟囱和厂房的位置 (480..790)，另两棵在右岸
+    drawTree(485, 610, 1.12);
+    drawTree(585, 602, 1.28);
+    drawTree(690, 608, 1.18);
+    drawTree(785, 615, 0.96);
+    drawTree(1450, 612, 1.15);
+    drawTree(1600, 606, 1.24);
+
+    // 两个在河边步道散步的人（在右半边 0-1.5s 即可看到，拖到左边后依然在画面中）
+    const walkShift = Math.sin(t * 0.5) * 16;
+    drawWalker(1180 + walkShift, 944, 1, "#D87C4A", "#394D5C", t * 3.4);
+    drawWalker(1265 + walkShift, 952, 1, "#4B7F8C", "#2F3D46", t * 3.4 + 2.4);
+  }
+
+  function drawFullScene(isPresent, t) {
+    // 天空：从前 #B9AE9C，现在 #CFE3EA
+    ctx.fillStyle = isPresent ? "#CFE3EA" : "#B9AE9C";
+    ctx.fillRect(-20, -20, 1960, 640);
+
+    if (isPresent) {
+      // 清爽白云
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      const clouds = [[360, 170, 1.0], [1160, 150, 1.15], [1560, 210, 0.9]];
+      for (const [cx, cy, s] of clouds) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.arc(-44, 8, 26, 0, Math.PI * 2);
+        ctx.arc(-4, -6, 36, 0, Math.PI * 2);
+        ctx.arc(38, 6, 28, 0, Math.PI * 2);
+        ctx.rect(-44, 6, 82, 28);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // 共享远山
+    drawSharedMountains(
+      isPresent ? "#A5C4CE" : "#9E9486",
+      isPresent ? "#88AEBA" : "#8D8477"
+    );
+
+    // 共享河水、桥、两岸与前景步道
+    drawSharedBanksAndRiver(isPresent, t);
+
+    // 各自时期的细节
+    if (isPresent) {
+      drawPresentDetails(t);
+    } else {
+      drawPastDetails(t);
+    }
+  }
+
+  function drawTag(text, x, y, alpha) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "rgba(22, 28, 34, 0.56)";
+    ctx.beginPath();
+    ctx.roundRect(x - 86, y - 42, 172, 84, 16);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = '700 52px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 2);
+    ctx.restore();
+  }
+
+  function drawCursor(x, y, alpha, gripping) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    const s = gripping ? 0.92 : 1;
+    ctx.scale(s, s);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#1E2226";
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 32);
+    ctx.lineTo(8.5, 24.5);
+    ctx.lineTo(14.5, 34);
+    ctx.lineTo(19.5, 31);
+    ctx.lineTo(13.5, 21.5);
+    ctx.lineTo(24, 21.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 线的 x 依次为 960 -> 420 -> 1500 -> 960，每段先慢后快再慢
+    // 0-1.5s: 960；1.5-3.5s: 960->420；3.5-6.0s: 420->1500；6.0-7.5s: 1500->960；7.5-9.0s: 960
+    let lineX = 960;
+    if (t >= 1.5 && t < 3.5) {
+      lineX = lerp(960, 420, easeInOut(span(t, 1.5, 3.5)));
+    } else if (t >= 3.5 && t < 6.0) {
+      lineX = lerp(420, 1500, easeInOut(span(t, 3.5, 6.0)));
+    } else if (t >= 6.0 && t < 7.5) {
+      lineX = lerp(1500, 960, easeInOut(span(t, 6.0, 7.5)));
+    }
+
+    // 左边永远裁到线为止显示从前
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, lineX, 1080);
+    ctx.clip();
+    drawFullScene(false, t);
+    ctx.restore();
+
+    // 右边永远从线开始显示现在
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(lineX, 0, 1920 - lineX, 1080);
+    ctx.clip();
+    drawFullScene(true, t);
+    ctx.restore();
+
+    // 左上“从前”(180, 110)、右上“现在”(1740, 110)，字号 52 带半透明底；线靠近或经过时隐去
+    const leftTagAlpha = clamp((lineX - 300) / 140);
+    const rightTagAlpha = clamp((1620 - lineX) / 140);
+    drawTag("从前", 180, 110, leftTagAlpha);
+    drawTag("现在", 1740, 110, rightTagAlpha);
+
+    // 白色中线（线宽 6）
+    ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
+    ctx.fillRect(lineX - 5, 0, 10, 1080);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(lineX - 3, 0, 6, 1080);
+
+    // 中心圆钮（直径 84 -> 半径 42，中心 y=540）
+    ctx.save();
+    ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+    ctx.beginPath();
+    ctx.arc(lineX, 543, 44, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(lineX, 540, 42, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 圆钮内左右两个小箭头
+    ctx.strokeStyle = "#2E3A40";
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    // 左箭头
+    ctx.beginPath();
+    ctx.moveTo(lineX - 10, 528);
+    ctx.lineTo(lineX - 22, 540);
+    ctx.lineTo(lineX - 10, 552);
+    ctx.stroke();
+    // 右箭头
+    ctx.beginPath();
+    ctx.moveTo(lineX + 10, 528);
+    ctx.lineTo(lineX + 22, 540);
+    ctx.lineTo(lineX + 10, 552);
+    ctx.stroke();
+    ctx.restore();
+
+    // 光标：1.20-1.50s 移到圆钮，1.50-7.50s 始终抓住圆钮连在一起拖动，7.50-7.85s 放开淡出
+    if (t >= 1.15 && t <= 7.90) {
+      let cx = lineX + 6;
+      let cy = 548;
+      let gripping = true;
+      if (t < 1.50) {
+        const mv = easeInOut(span(t, 1.20, 1.50));
+        cx = lerp(1120, lineX + 6, mv);
+        cy = lerp(680, 548, mv);
+        gripping = false;
+      } else if (t > 7.50) {
+        const mv = easeInOut(span(t, 7.50, 7.85));
+        cx = lerp(lineX + 6, lineX + 80, mv);
+        cy = lerp(548, 630, mv);
+        gripping = false;
+      }
+      const ca = span(t, 1.15, 1.32) * (1 - span(t, 7.55, 7.88));
+      drawCursor(cx, cy, ca, gripping);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

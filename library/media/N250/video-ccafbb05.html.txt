@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跟了很久突然切开</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E9D8BD; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 11;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // Draw restaurant background shifting left by 2600px over 0..7s
+  function drawRestaurantBg(bgShift) {
+    // Wall #E9D8BD
+    ctx.fillStyle = '#E9D8BD';
+    ctx.fillRect(-10, -10, 1940, 895);
+
+    // Subtle wainscot panel strip
+    ctx.fillStyle = '#DFC9A6';
+    ctx.fillRect(-10, 650, 1940, 235);
+    ctx.fillStyle = '#C9B18A';
+    ctx.fillRect(-10, 646, 1940, 8);
+
+    // Repeating wall frames & sconces in world coordinates
+    const wallItems = [360, 1140, 1920, 2700];
+    for (let i = 0; i < wallItems.length; i++) {
+      const sx = wallItems[i] - bgShift;
+      if (sx < -220 || sx > 2140) continue;
+      // Framed picture
+      ctx.fillStyle = '#F7EFE0';
+      ctx.fillRect(sx - 80, 210, 160, 210);
+      ctx.strokeStyle = '#9E7E57';
+      ctx.lineWidth = 7;
+      ctx.strokeRect(sx - 80, 210, 160, 210);
+      ctx.fillStyle = '#C4A57B';
+      ctx.beginPath();
+      ctx.arc(sx, 315, 38, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Kitchen archway frame near threshold (worldX = 3520)
+    const archX = 3520 - bgShift;
+    if (archX < 2100) {
+      ctx.fillStyle = '#C9D3D1';
+      ctx.fillRect(archX, 160, 380, 720);
+      ctx.strokeStyle = '#8F7354';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(archX, 160, 380, 720);
+    }
+
+    // Floor y=880
+    ctx.fillStyle = '#CBB798';
+    ctx.fillRect(-10, 880, 1940, 210);
+    ctx.fillStyle = '#B39C7B';
+    ctx.fillRect(-10, 880, 1940, 6);
+
+    // Subtle floor seam lines scrolling left
+    ctx.strokeStyle = 'rgba(130, 108, 78, 0.28)';
+    ctx.lineWidth = 2;
+    for (let wx = 0; wx < 4600; wx += 180) {
+      const sx = wx - bgShift;
+      if (sx < -20 || sx > 1940) continue;
+      ctx.beginPath();
+      ctx.moveTo(sx, 880);
+      ctx.lineTo(sx - 40, 1080);
+      ctx.stroke();
+    }
+
+    // Three dining tables in background (passed at t≈1.65s, 3.6s, 5.55s)
+    // At t=1.65 -> bgShift=613, table center=1513; t=3.6 -> 1337, center=2237; t=5.55 -> 2061, center=2961
+    const tables = [1515, 2240, 2965];
+    for (let i = 0; i < tables.length; i++) {
+      const tx = tables[i] - bgShift;
+      if (tx < -260 || tx > 2180) continue;
+      // Chair left & right
+      ctx.fillStyle = '#8C6846';
+      ctx.fillRect(tx - 155, 705, 16, 175);
+      ctx.fillRect(tx - 155, 785, 65, 14);
+      ctx.fillRect(tx + 139, 705, 16, 175);
+      ctx.fillRect(tx + 90, 785, 65, 14);
+
+      // Table pedestal
+      ctx.fillStyle = '#755537';
+      ctx.fillRect(tx - 14, 710, 28, 170);
+      ctx.fillRect(tx - 64, 864, 128, 16);
+
+      // Tablecloth & top
+      ctx.fillStyle = '#F7F1E5';
+      ctx.beginPath();
+      ctx.roundRect(tx - 110, 696, 220, 74, [10, 10, 4, 4]);
+      ctx.fill();
+      ctx.strokeStyle = '#C9BCA6';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Small vase on table
+      ctx.fillStyle = '#7E998A';
+      ctx.beginPath();
+      ctx.roundRect(tx - 14, 650, 28, 48, 8);
+      ctx.fill();
+    }
+
+    // Raised wooden threshold arriving right in front of foot at t=6.8s
+    // At t=6.8s, bgShift = (6.8/7.0)*2600 = 2525.7; foot front is at x=975 -> worldX = 3500
+    const threshX = 3500 - bgShift;
+    if (threshX > -100 && threshX < 2000) {
+      ctx.fillStyle = '#7D5836';
+      ctx.beginPath();
+      ctx.roundRect(threshX, 852, 56, 30, [8, 8, 0, 0]);
+      ctx.fill();
+      ctx.strokeStyle = '#573B22';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      // Top edge highlight so threshold is immediately noticeable
+      ctx.fillStyle = '#B8895C';
+      ctx.fillRect(threshX + 4, 854, 48, 6);
+    }
+  }
+
+  // Waiter at x=900, height 620 (feet y=880, head top y=260), white shirt, black apron, facing RIGHT
+  function drawWalkingWaiter(t, tiltRad, footLiftP) {
+    const x = 900;
+    const walkPhase = t * 6.8;
+    const stride = Math.sin(walkPhase) * 34;
+    const bob = Math.abs(Math.sin(walkPhase)) * 7;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(66, 52, 34, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(x, 884, 66, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Back leg
+    const backFootX = x - 18 - stride * (1 - footLiftP * 0.6);
+    ctx.strokeStyle = '#26292E';
+    ctx.lineWidth = 32;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 6, 646 - bob);
+    ctx.lineTo(backFootX, 856);
+    ctx.stroke();
+    ctx.fillStyle = '#1B1D21';
+    ctx.beginPath();
+    ctx.roundRect(backFootX - 12, 856, 54, 24, [8, 14, 4, 4]);
+    ctx.fill();
+
+    // Front leg (lifts noticeably over threshold at t=6.75..7.0s!)
+    const normalFrontX = x + 10 + stride;
+    const frontFootX = lerp(normalFrontX, x + 56, footLiftP);
+    const frontFootY = lerp(856, 782, footLiftP);
+    const kneeX = lerp((x + frontFootX) * 0.5 + 14, x + 52, footLiftP);
+    const kneeY = lerp(752, 718, footLiftP);
+
+    ctx.strokeStyle = '#333840';
+    ctx.lineWidth = 34;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + 6, 646 - bob);
+    ctx.lineTo(kneeX, kneeY);
+    ctx.lineTo(frontFootX, frontFootY);
+    ctx.stroke();
+    ctx.fillStyle = '#22252A';
+    ctx.beginPath();
+    ctx.roundRect(frontFootX - 10, frontFootY - 2, 56, 24, [8, 14, 4, 4]);
+    ctx.fill();
+
+    // White shirt torso (overlaps waist and neck >= 14px)
+    const ty = 388 - bob;
+    ctx.fillStyle = '#F7F5F0';
+    ctx.beginPath();
+    ctx.roundRect(x - 42, ty, 88, 252, [34, 34, 10, 10]);
+    ctx.fill();
+    ctx.strokeStyle = '#D6CFC4';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Black waist apron (#25282E)
+    ctx.fillStyle = '#25282E';
+    ctx.beginPath();
+    ctx.roundRect(x - 44, ty + 168, 92, 198, [6, 6, 10, 10]);
+    ctx.fill();
+    // Apron waist tie
+    ctx.fillStyle = '#1A1C20';
+    ctx.fillRect(x - 45, ty + 162, 94, 14);
+
+    // Small dark bow tie
+    ctx.fillStyle = '#25282E';
+    ctx.beginPath();
+    ctx.moveTo(x + 34, ty + 12);
+    ctx.lineTo(x + 48, ty + 4);
+    ctx.lineTo(x + 48, ty + 20);
+    ctx.closePath();
+    ctx.fill();
+
+    // Neck
+    ctx.fillStyle = '#EAC09E';
+    ctx.fillRect(x - 14, ty - 34, 28, 46);
+
+    // Head facing RIGHT (center x+4, y=312 - bob, radius 44 -> top ~268)
+    const hx = x + 4, hy = 312 - bob;
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 44, 0, Math.PI * 2);
+    ctx.fill();
+    // Nose on right
+    ctx.beginPath();
+    ctx.moveTo(hx + 40, hy - 5);
+    ctx.lineTo(hx + 52, hy + 5);
+    ctx.lineTo(hx + 39, hy + 10);
+    ctx.closePath();
+    ctx.fill();
+    // Hair
+    ctx.fillStyle = '#2F2823';
+    ctx.beginPath();
+    ctx.arc(hx - 4, hy - 8, 45, Math.PI * 0.72, Math.PI * 1.94);
+    ctx.fill();
+    // Focused eye looking slightly right-up toward plates
+    ctx.fillStyle = '#25211E';
+    ctx.beginPath();
+    ctx.arc(hx + 24, hy - 5, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Concentrated mouth
+    ctx.strokeStyle = '#8C4E42';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(hx + 18, hy + 18);
+    ctx.lineTo(hx + 32, hy + 16);
+    ctx.stroke();
+
+    // Two arms holding stack of 8 plates in front of chest (pivot at x+128, y=506-bob)
+    const stackX = x + 128;
+    const stackBaseY = 506 - bob;
+
+    // Back arm
+    ctx.strokeStyle = '#E6E1D8';
+    ctx.lineWidth = 24;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + 14, ty + 48);
+    ctx.lineTo(x + 68, ty + 122);
+    ctx.lineTo(stackX + 18, stackBaseY + 6);
+    ctx.stroke();
+
+    // Front arm
+    ctx.strokeStyle = '#F7F5F0';
+    ctx.lineWidth = 26;
+    ctx.beginPath();
+    ctx.moveTo(x + 2, ty + 52);
+    ctx.lineTo(x + 56, ty + 132);
+    ctx.lineTo(stackX - 18, stackBaseY + 8);
+    ctx.stroke();
+
+    // Hands under bottom of stack
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(stackX - 18, stackBaseY + 8, 13, 0, Math.PI * 2);
+    ctx.arc(stackX + 20, stackBaseY + 6, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stack of 8 white ceramic plates (total height 260 -> 8 * 32.5px, top at y=246, strictly to right of face!)
+    ctx.save();
+    ctx.translate(stackX, stackBaseY);
+    ctx.rotate(tiltRad);
+    for (let i = 0; i < 8; i++) {
+      const py = -i * 32.5;
+      // Plate base & rim
+      ctx.fillStyle = '#D9E0E3';
+      ctx.beginPath();
+      ctx.ellipse(0, py - 6, 62, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.ellipse(0, py - 15, 74, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#B8C3C8';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      // Subtle blue rim accent
+      ctx.strokeStyle = '#6A899C';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, py - 15, 58, 9, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Shot 2 (7-11s): Kitchen wall #C9D3D1, second waiter at x=560 (half-body height 640) holding cloth,
+  // still for 1s (7-8s), turns head right in 0.6s (8.0-8.6s); single plate (dia 150) rolls from x=1920 to 1200 and falls flat at 9.8s
+  function drawKitchenScene(t) {
+    const lt = t - 7.0; // 0..4s
+
+    // Wall #C9D3D1
+    ctx.fillStyle = '#C9D3D1';
+    ctx.fillRect(-10, -10, 1940, 895);
+
+    // Subtle tile grid lines on kitchen wall
+    ctx.strokeStyle = 'rgba(120, 136, 134, 0.22)';
+    ctx.lineWidth = 2;
+    for (let gx = 0; gx <= 1920; gx += 120) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 880); ctx.stroke();
+    }
+    for (let gy = 0; gy <= 880; gy += 120) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1920, gy); ctx.stroke();
+    }
+
+    // Stainless kitchen shelf on upper left
+    ctx.fillStyle = '#9EABA9';
+    ctx.fillRect(140, 260, 420, 16);
+    ctx.fillStyle = '#B7C4C2';
+    ctx.beginPath();
+    ctx.roundRect(180, 184, 72, 76, 8);
+    ctx.roundRect(280, 198, 60, 62, 8);
+    ctx.fill();
+
+    // Kitchen doorway opening on far right
+    ctx.fillStyle = '#B5C2BF';
+    ctx.fillRect(1790, 180, 150, 700);
+    ctx.fillStyle = '#8C9B98';
+    ctx.fillRect(1776, 180, 18, 700);
+
+    // Kitchen floor y=880
+    ctx.fillStyle = '#AEB9B7';
+    ctx.fillRect(-10, 880, 1940, 210);
+    ctx.fillStyle = '#92A09E';
+    ctx.fillRect(-10, 880, 1940, 6);
+
+    // Second waiter at x=560, half-body height 640 (y=240..880)
+    const wx = 560;
+    const turnP = ease(span(lt, 1.0, 1.6)); // still 0..1.0s, turns head right 1.0..1.6s
+
+    // 裤腿和鞋，站在地面上
+    ctx.fillStyle = '#3A3F47';
+    ctx.fillRect(wx - 62, 780, 52, 92);
+    ctx.fillRect(wx + 10, 780, 52, 92);
+    ctx.fillStyle = '#1E2126';
+    ctx.beginPath();
+    ctx.roundRect(wx - 74, 862, 66, 24, [14, 14, 4, 4]);
+    ctx.roundRect(wx + 8, 862, 66, 24, [14, 14, 4, 4]);
+    ctx.fill();
+
+    // Torso (white shirt + dark apron)
+    ctx.fillStyle = '#F7F5F0';
+    ctx.beginPath();
+    ctx.roundRect(wx - 92, 418, 184, 300, [68, 68, 10, 10]);
+    ctx.fill();
+    ctx.strokeStyle = '#D0D6D4';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Black apron bib & waist
+    ctx.fillStyle = '#25282E';
+    ctx.beginPath();
+    ctx.roundRect(wx - 78, 510, 156, 300, [22, 22, 8, 8]);
+    ctx.fill();
+    ctx.strokeStyle = '#25282E';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(wx - 48, 434);
+    ctx.lineTo(wx - 48, 520);
+    ctx.moveTo(wx + 48, 434);
+    ctx.lineTo(wx + 48, 520);
+    ctx.stroke();
+
+    // Neck
+    ctx.fillStyle = '#EAC09E';
+    ctx.fillRect(wx - 22, 370, 44, 58);
+
+    // Head (center wx, y=316, radius 64 -> top at 252, total half-body ~640px)
+    const hx = wx, hy = 316;
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 64, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair (shifts slightly left as head turns right)
+    ctx.fillStyle = '#332C27';
+    ctx.beginPath();
+    ctx.arc(hx - turnP * 10, hy - 14, 65, Math.PI * (0.95 - turnP * 0.25), Math.PI * (2.05 - turnP * 0.12));
+    ctx.fill();
+
+    // Facial features shift smoothly right as head turns (0 -> 1)
+    const fx = lerp(0, 26, turnP);
+    // Eyes
+    ctx.fillStyle = '#23201E';
+    ctx.beginPath();
+    ctx.arc(hx - 20 + fx, hy - 6, 5.5, 0, Math.PI * 2);
+    ctx.arc(hx + 20 + fx * 0.85, hy - 6, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Eyebrows (slight surprised raise when turning)
+    ctx.strokeStyle = '#332C27';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    const browY = hy - 22 - turnP * 5;
+    ctx.beginPath();
+    ctx.moveTo(hx - 30 + fx, browY);
+    ctx.lineTo(hx - 10 + fx, browY - 2);
+    ctx.moveTo(hx + 10 + fx * 0.85, browY - 2);
+    ctx.lineTo(hx + 30 + fx * 0.85, browY);
+    ctx.stroke();
+
+    // Nose & quiet stunned mouth
+    ctx.strokeStyle = '#D4A582';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(hx + fx, hy - 2);
+    ctx.lineTo(hx + fx + turnP * 6, hy + 12);
+    ctx.stroke();
+    ctx.strokeStyle = '#8C4E42';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(hx - 10 + fx * 0.9, hy + 28);
+    ctx.lineTo(hx + 12 + fx * 0.9, hy + 28);
+    ctx.stroke();
+
+    // Arms & hands stopped mid-air holding a wiping cloth (frozen still!)
+    ctx.strokeStyle = '#F7F5F0';
+    ctx.lineWidth = 32;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(wx - 76, 488);
+    ctx.lineTo(wx - 94, 622);
+    ctx.lineTo(wx - 34, 650);
+    ctx.moveTo(wx + 76, 488);
+    ctx.lineTo(wx + 94, 622);
+    ctx.lineTo(wx + 34, 650);
+    ctx.stroke();
+
+    // Cloth held between hands
+    ctx.fillStyle = '#E8EFEF';
+    ctx.beginPath();
+    ctx.roundRect(wx - 58, 624, 116, 78, 14);
+    ctx.fill();
+    ctx.strokeStyle = '#9FB3B3';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Cloth stripe
+    ctx.strokeStyle = '#5D8099';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(wx - 46, 678);
+    ctx.lineTo(wx + 46, 678);
+    ctx.stroke();
+
+    // Hands gripping cloth
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(wx - 38, 646, 17, 0, Math.PI * 2);
+    ctx.arc(wx + 38, 646, 17, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Single ceramic plate (diameter 150, radius 75) rolling in from x=1920 to x=1200, slowing down, then falling flat at t=9.8s (lt=2.8s)
+    const rollP = 1 - Math.pow(1 - span(lt, 0.35, 2.25), 2.6); // smooth deceleration
+    const plateX = lerp(1995, 1200, rollP);
+    const fallP = ease(span(lt, 2.25, 2.8)); // tips flat onto floor by t=9.8s (lt=2.8s), still 9.8..11.0s
+
+    if (lt >= 0.35) {
+      const r = 75;
+      // Ground shadow
+      ctx.fillStyle = 'rgba(54, 66, 64, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(plateX, 886, lerp(44, 78, fallP), lerp(10, 22, fallP), 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (fallP < 0.999) {
+        // Rolling upright -> wobbling down into flattened ellipse
+        const rx = r;
+        const ry = lerp(r, 22, fallP);
+        const py = lerp(880 - r, 874, fallP);
+        // Decelerating rotation angle
+        const spinAngle = -rollP * Math.PI * 4.5;
+
+        ctx.save();
+        ctx.translate(plateX, py);
+        ctx.scale(1, ry / r);
+        ctx.rotate(spinAngle);
+
+        // Plate outer disk
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#AAB8BC';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Inner well & blue rim stripe + small rotation mark so spin is unmistakably visible
+        ctx.strokeStyle = '#6A899C';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 18, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#EEF3F5';
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle rim notch to make rolling rotation clear
+        ctx.fillStyle = '#6A899C';
+        ctx.beginPath();
+        ctx.arc(r - 18, 0, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      } else {
+        // Resting flat on floor (flattened ellipse) from t=9.8s to 11.0s
+        ctx.fillStyle = '#D5DFE2';
+        ctx.beginPath();
+        ctx.ellipse(plateX, 878, 75, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(plateX, 873, 75, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#AAB8BC';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.strokeStyle = '#6A899C';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(plateX, 873, 56, 15, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Thin bottom timeline marking exact 7.0s cut point (below floor line, never touches foreground)
+  function drawTimeline(t) {
+    const x1 = 160, x2 = 1760, y = 1018;
+    const w = x2 - x1;
+    const cutX = x1 + (7.0 / window.DURATION) * w;
+    const curX = x1 + (clamp(t / window.DURATION)) * w;
+
+    // Track base
+    ctx.fillStyle = 'rgba(42, 48, 46, 0.22)';
+    ctx.beginPath();
+    ctx.roundRect(x1, y - 4, w, 8, 4);
+    ctx.fill();
+
+    // Elapsed bar
+    ctx.fillStyle = t < 7.0 ? '#6E5A42' : '#3B5C5A';
+    ctx.beginPath();
+    ctx.roundRect(x1, y - 4, Math.max(0, curX - x1), 8, 4);
+    ctx.fill();
+
+    // Cut marker at 7.0s
+    ctx.strokeStyle = '#C44536';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cutX, y - 16);
+    ctx.lineTo(cutX, y + 16);
+    ctx.stroke();
+
+    ctx.font = `700 22px ${FONT}`;
+    ctx.fillStyle = '#C44536';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('7秒 切开', cutX, y + 20);
+
+    // Current playhead dot
+    ctx.fillStyle = '#1E2423';
+    ctx.beginPath();
+    ctx.arc(curX, y, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t < 7.0) {
+      // Unbroken 7-second tracking shot
+      const bgShift = (t / 7.0) * 2600;
+      drawRestaurantBg(bgShift);
+
+      // 3 plate wobbles (±5 degrees over 0.5s each as waiter passes each table)
+      let tiltDeg = 0;
+      const wobbles = [
+        [1.45, 1.95, 5],
+        [3.40, 3.90, -5],
+        [5.35, 5.85, 5]
+      ];
+      for (let i = 0; i < wobbles.length; i++) {
+        if (t >= wobbles[i][0] && t <= wobbles[i][1]) {
+          const wp = (t - wobbles[i][0]) / (wobbles[i][1] - wobbles[i][0]);
+          tiltDeg = Math.sin(wp * Math.PI) * wobbles[i][2];
+        }
+      }
+      const footLiftP = ease(span(t, 6.72, 7.0));
+      drawWalkingWaiter(t, tiltDeg * Math.PI / 180, footLiftP);
+    } else {
+      // Hard cut at 7.0s sharp to kitchen reaction + rolling plate
+      drawKitchenScene(t);
+    }
+
+    drawTimeline(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

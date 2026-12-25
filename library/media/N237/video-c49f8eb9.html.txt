@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>填错了当场告诉你</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EEE9E1; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const NAME_FULL = "林青";
+  const PHONE_SHORT = "000 1234 567";
+  const PHONE_FULL = "000 1234 5678";
+  const ADDR_FULL = "松柏路 18 号";
+
+  function typeText(str, progress) {
+    const count = Math.floor(clamp(progress) * str.length + 0.0001);
+    return str.slice(0, count);
+  }
+
+  function drawWarningIcon(cx, cy, r, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.roundRect(cx - 2, cy - 7, 4, 9, 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy + 6, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCheckIcon(cx, cy, r, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - 5.5, cy + 0.5);
+    ctx.lineTo(cx - 1.2, cy + 4.8);
+    ctx.lineTo(cx + 6.5, cy - 4.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCursor(x, y, alpha, scale, showQuestion) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#1E2226";
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 30);
+    ctx.lineTo(8, 23);
+    ctx.lineTo(13.5, 32);
+    ctx.lineTo(18.5, 29);
+    ctx.lineTo(13, 20);
+    ctx.lineTo(23, 20);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    if (showQuestion) {
+      // 光标旁配一个小问号气泡
+      ctx.fillStyle = "#D9772B";
+      ctx.beginPath();
+      ctx.arc(38, 10, 17, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '700 22px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("?", 38, 11);
+    }
+
+    ctx.restore();
+  }
+
+  function drawFormSide(opts, t) {
+    const { formX, isRight, nameText, phoneText, addrText, activeField, phoneState, topBannerAlpha, sentProgress, btnPress } = opts;
+
+    // 左侧顶部总错误条（仅左边提交后出现，不标出具体哪一格）
+    if (topBannerAlpha > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = topBannerAlpha;
+      ctx.fillStyle = "#FCECE0";
+      ctx.strokeStyle = "#D9772B";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(formX, 148, 720, 56, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      drawWarningIcon(formX + 34, 176, 14, "#D9772B");
+
+      ctx.fillStyle = "#A95212";
+      ctx.font = '600 28px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("信息有误，请检查", formX + 62, 177);
+      ctx.restore();
+    }
+
+    // 三格固定坐标（预先留出下方提示空间，提示出现时任何格子都不移动）
+    const fields = [
+      { label: "收件人", text: nameText, boxY: 266, idx: 0 },
+      { label: "手机号", text: phoneText, boxY: 442, idx: 1 },
+      { label: "地址",   text: addrText,  boxY: 654, idx: 2 }
+    ];
+
+    for (const f of fields) {
+      // 格子名（字号 28 在上方）
+      ctx.fillStyle = "#3E4246";
+      ctx.font = '600 28px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(f.label, formX, f.boxY - 14);
+
+      // 输入框边框颜色
+      let borderCol = "#CFCBC3";
+      let borderW = 2.5;
+      if (isRight && f.idx === 1 && phoneState === "error") {
+        borderCol = "#D9772B";
+        borderW = 3.5;
+      } else if (isRight && f.idx === 1 && phoneState === "ok") {
+        borderCol = "#3E8E5A";
+        borderW = 3.5;
+      } else if (activeField === f.idx) {
+        borderCol = "#5C6870";
+        borderW = 3;
+      }
+
+      // 输入框主体（高 92，宽 720）
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = borderCol;
+      ctx.lineWidth = borderW;
+      ctx.beginPath();
+      ctx.roundRect(formX, f.boxY, 720, 92, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // 输入文字（字号 36）
+      ctx.fillStyle = "#1E2226";
+      ctx.font = '500 36px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(f.text, formX + 26, f.boxY + 47);
+
+      // 正在输入时的细光标竖线
+      if (activeField === f.idx) {
+        const tw = ctx.measureText(f.text).width;
+        const blink = Math.floor(t * 3) % 2 === 0 ? 1 : 0.25;
+        ctx.fillStyle = `rgba(30, 34, 38, ${blink})`;
+        ctx.fillRect(formX + 29 + tw, f.boxY + 24, 3, 44);
+      }
+
+      // 右侧手机号格右侧图标与紧贴下方 12px 提示文字（字号 28）
+      if (isRight && f.idx === 1 && phoneState !== "none") {
+        const hintY = f.boxY + 92 + 12; // 534 + 12 = 546
+        const isErr = phoneState === "error";
+        const col = isErr ? "#D9772B" : "#3E8E5A";
+
+        // 输入框内右侧小图标
+        if (isErr) {
+          drawWarningIcon(formX + 680, f.boxY + 46, 15, col);
+        } else {
+          drawCheckIcon(formX + 680, f.boxY + 46, 15, col);
+        }
+
+        // 紧贴下方 12px 的提示行（图标 + 字号 28 文字）
+        if (isErr) {
+          drawWarningIcon(formX + 16, hintY + 15, 13, col);
+        } else {
+          drawCheckIcon(formX + 16, hintY + 15, 13, col);
+        }
+
+        ctx.fillStyle = col;
+        ctx.font = '600 28px "PingFang SC", "Noto Sans SC", sans-serif';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillText(isErr ? "还差 1 位" : "号码完整", formX + 40, hintY + 1);
+      }
+    }
+
+    // 底部按钮（y=822，宽 720，高 78）
+    const btnY = 822;
+    const btnH = 78;
+    const bScale = 1 - 0.035 * btnPress;
+
+    ctx.save();
+    ctx.translate(formX + 360, btnY + btnH / 2);
+    ctx.scale(bScale, bScale);
+    ctx.translate(-(formX + 360), -(btnY + btnH / 2));
+
+    if (isRight && sentProgress > 0.01) {
+      // 成功态：绿色“已寄出”
+      ctx.fillStyle = "#3E8E5A";
+      ctx.beginPath();
+      ctx.roundRect(formX, btnY, 720, btnH, 14);
+      ctx.fill();
+
+      drawCheckIcon(formX + 296, btnY + btnH / 2, 16, "#2E7347");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '700 34px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("已寄出", formX + 324, btnY + btnH / 2 + 1);
+    } else {
+      // 默认“寄出”按钮
+      ctx.fillStyle = "#2F3A42";
+      ctx.beginPath();
+      ctx.roundRect(formX, btnY, 720, btnH, 14);
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '700 34px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("寄出", formX + 360, btnY + btnH / 2 + 1);
+    }
+    ctx.restore();
+
+    // 右侧寄出成功后，顶部也出现一条清晰柔和的绿色状态条，强化“早已寄出”
+    if (isRight && sentProgress > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = sentProgress;
+      ctx.fillStyle = "#D8ECDD";
+      ctx.strokeStyle = "#3E8E5A";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(formX, 148, 720, 56, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      drawCheckIcon(formX + 34, 176, 14, "#3E8E5A");
+      ctx.fillStyle = "#26633B";
+      ctx.font = '600 28px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("已寄出", formX + 62, 177);
+      ctx.restore();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 左右各宽 960，底色左 #EEE9E1、右 #E6EDE6
+    ctx.fillStyle = "#EEE9E1";
+    ctx.fillRect(0, 0, 960, 1080);
+    ctx.fillStyle = "#E6EDE6";
+    ctx.fillRect(960, 0, 960, 1080);
+
+    // 中间分隔线
+    ctx.fillStyle = "#D2CCC2";
+    ctx.fillRect(959, 0, 2, 1080);
+
+    // 顶部标题标签
+    ctx.fillStyle = "#2E3134";
+    ctx.font = '700 40px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("最后才说", 480, 92);
+    ctx.fillText("当场就说", 1440, 92);
+
+    // 0-3s 两边同时逐字填好三格
+    const nameStr = typeText(NAME_FULL, span(t, 0.15, 0.85));
+    const phoneBase = typeText(PHONE_SHORT, span(t, 0.95, 2.05));
+    const addrStr = typeText(ADDR_FULL, span(t, 2.15, 2.95));
+
+    // 当前输入激活格
+    let leftActive = -1;
+    let rightActive = -1;
+    if (t >= 0.10 && t < 0.90) { leftActive = 0; rightActive = 0; }
+    else if (t >= 0.90 && t < 2.10) { leftActive = 1; rightActive = 1; }
+    else if (t >= 2.10 && t < 3.00) { leftActive = 2; rightActive = 2; }
+    else if (t >= 4.00 && t < 4.55) { rightActive = 1; }
+
+    // 右边 4.30s 补上最后一位 "8"
+    const rightPhone = t >= 4.30 ? PHONE_FULL : phoneBase;
+
+    // 右边手机号即时校验状态：3.05-4.35s 橙色错误，>=4.35s 绿色通过
+    let rightPhoneState = "none";
+    if (t >= 3.05 && t < 4.35) rightPhoneState = "error";
+    else if (t >= 4.35) rightPhoneState = "ok";
+
+    // 5.0-5.55s 两边同时点击“寄出”
+    const btnPress = t >= 5.30 && t <= 5.55 ? Math.sin(span(t, 5.30, 5.55) * Math.PI) : 0;
+    const leftBannerAlpha = span(t, 5.55, 5.80);
+    const rightSentProgress = span(t, 5.55, 5.85);
+
+    // 绘制左半表单
+    drawFormSide({
+      formX: 120,
+      isRight: false,
+      nameText: nameStr,
+      phoneText: phoneBase,
+      addrText: addrStr,
+      activeField: leftActive,
+      phoneState: "none",
+      topBannerAlpha: leftBannerAlpha,
+      sentProgress: 0,
+      btnPress
+    }, t);
+
+    // 绘制右半表单
+    drawFormSide({
+      formX: 1080,
+      isRight: true,
+      nameText: nameStr,
+      phoneText: rightPhone,
+      addrText: addrStr,
+      activeField: rightActive,
+      phoneState: rightPhoneState,
+      topBannerAlpha: 0,
+      sentProgress: rightSentProgress,
+      btnPress
+    }, t);
+
+    // 右侧光标：5.0-5.3s 移到寄出按钮点击，5.75s 后淡出
+    if (t >= 4.95 && t <= 6.10) {
+      const mv = easeInOut(span(t, 5.00, 5.30));
+      const rx = lerp(1640, 1440, mv);
+      const ry = lerp(700, 861, mv);
+      const ra = span(t, 4.95, 5.10) * (1 - span(t, 5.75, 6.05));
+      drawCursor(rx, ry, ra, 1 - 0.1 * btnPress, false);
+    }
+
+    // 左侧光标：
+    // 5.0-5.3s 移到寄出按钮并点击；
+    // 6.0-10.0s 按 1、2、3、2 顺序停在三格旁，每处 0.8s，配小问号
+    if (t >= 4.95) {
+      let lx = 680, ly = 690, showQ = false;
+      const la = span(t, 4.95, 5.10);
+      const ls = 1 - 0.1 * btnPress;
+
+      const P_BTN = [480, 861];
+      const P1 = [790, 312];
+      const P2 = [790, 488];
+      const P3 = [790, 700];
+
+      if (t < 5.30) {
+        const mv = easeInOut(span(t, 5.00, 5.30));
+        lx = lerp(680, P_BTN[0], mv);
+        ly = lerp(690, P_BTN[1], mv);
+      } else if (t < 6.00) {
+        lx = P_BTN[0]; ly = P_BTN[1];
+      } else if (t < 6.20) {
+        const mv = easeInOut(span(t, 6.00, 6.20));
+        lx = lerp(P_BTN[0], P1[0], mv);
+        ly = lerp(P_BTN[1], P1[1], mv);
+        showQ = true;
+      } else if (t < 7.00) {
+        // 第1格停 0.8s
+        lx = P1[0]; ly = P1[1]; showQ = true;
+      } else if (t < 7.20) {
+        const mv = easeInOut(span(t, 7.00, 7.20));
+        lx = lerp(P1[0], P2[0], mv);
+        ly = lerp(P1[1], P2[1], mv);
+        showQ = true;
+      } else if (t < 8.00) {
+        // 第2格停 0.8s
+        lx = P2[0]; ly = P2[1]; showQ = true;
+      } else if (t < 8.20) {
+        const mv = easeInOut(span(t, 8.00, 8.20));
+        lx = lerp(P2[0], P3[0], mv);
+        ly = lerp(P2[1], P3[1], mv);
+        showQ = true;
+      } else if (t < 9.00) {
+        // 第3格停 0.8s
+        lx = P3[0]; ly = P3[1]; showQ = true;
+      } else if (t < 9.20) {
+        const mv = easeInOut(span(t, 9.00, 9.20));
+        lx = lerp(P3[0], P2[0], mv);
+        ly = lerp(P3[1], P2[1], mv);
+        showQ = true;
+      } else {
+        // 回到第2格停 0.8s (9.2-10.0)
+        lx = P2[0]; ly = P2[1]; showQ = true;
+      }
+      drawCursor(lx, ly, la, ls, showQ);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

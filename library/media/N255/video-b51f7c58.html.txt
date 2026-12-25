@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>先摆三样再一样样讲</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E4EADC; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 11;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  function lerpHex(h1, h2, p) {
+    const a = parseInt(h1.slice(1), 16);
+    const b = parseInt(h2.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, p));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, p));
+    const bl = Math.round(lerp(a & 255, b & 255, p));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  // 1. Tent centered at (420, 470), base width ~320
+  function drawTent(cx, cy, scale, colorP) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    const mainC = lerpHex('#BFC4B8', '#E07B39', colorP);
+    const sideC = lerpHex('#A8AEA1', '#C46427', colorP);
+    const darkC = lerpHex('#8A9084', '#4A2B18', colorP);
+    const trimC = lerpHex('#D2D6CC', '#F5C49B', colorP);
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(42, 62, 48, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(0, 118, 152, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Back tent wall (gives 3D volume)
+    ctx.fillStyle = sideC;
+    ctx.beginPath();
+    ctx.moveTo(0, -116);
+    ctx.lineTo(156, 110);
+    ctx.lineTo(66, 110);
+    ctx.closePath();
+    ctx.fill();
+
+    // Main front triangular canopy
+    ctx.fillStyle = mainC;
+    ctx.beginPath();
+    ctx.moveTo(0, -116);
+    ctx.lineTo(-156, 110);
+    ctx.lineTo(118, 110);
+    ctx.closePath();
+    ctx.fill();
+
+    // Center dark doorway triangle
+    ctx.fillStyle = darkC;
+    ctx.beginPath();
+    ctx.moveTo(-16, -20);
+    ctx.lineTo(-68, 110);
+    ctx.lineTo(36, 110);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rolled doorway flap highlight
+    ctx.fillStyle = trimC;
+    ctx.beginPath();
+    ctx.moveTo(-16, -20);
+    ctx.lineTo(36, 110);
+    ctx.lineTo(54, 110);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ridge pole & ground pegs
+    ctx.strokeStyle = lerpHex('#8C9186', '#5A4A3E', colorP);
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, -126); ctx.lineTo(0, -110);
+    ctx.moveTo(-164, 102); ctx.lineTo(-154, 118);
+    ctx.moveTo(164, 102); ctx.lineTo(154, 118);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // 2. Water bottle centered at (960, 470), width ~160 (fits comfortably within 340 slot)
+  function drawBottle(cx, cy, scale, colorP) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    const bodyC = lerpHex('#BFC4B8', '#3F7F93', colorP);
+    const shadeC = lerpHex('#A8AEA1', '#2E6273', colorP);
+    const capC = lerpHex('#8F9589', '#2A383E', colorP);
+    const bandC = lerpHex('#D5D9CF', '#D9ECEF', colorP);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(42, 62, 48, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(0, 126, 78, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Carry loop ring at top
+    ctx.strokeStyle = capC;
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(0, -120, 26, Math.PI, Math.PI * 2);
+    ctx.stroke();
+
+    // Cap
+    ctx.fillStyle = capC;
+    ctx.beginPath();
+    ctx.roundRect(-42, -120, 84, 42, [12, 12, 4, 4]);
+    ctx.fill();
+
+    // Neck collar
+    ctx.fillStyle = bandC;
+    ctx.fillRect(-34, -82, 68, 22);
+
+    // Main insulated flask body
+    ctx.fillStyle = bodyC;
+    ctx.beginPath();
+    ctx.roundRect(-68, -64, 136, 186, [34, 34, 24, 24]);
+    ctx.fill();
+
+    // Right cylindrical shade
+    ctx.fillStyle = shadeC;
+    ctx.beginPath();
+    ctx.roundRect(24, -56, 44, 174, [0, 28, 20, 0]);
+    ctx.fill();
+
+    // Center grip band & level tick marks
+    ctx.fillStyle = bandC;
+    ctx.fillRect(-68, 2, 136, 42);
+    ctx.strokeStyle = shadeC;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-42, 16); ctx.lineTo(-10, 16);
+    ctx.moveTo(-42, 30); ctx.lineTo(-22, 30);
+    ctx.stroke();
+
+    // Specular highlight strip on left
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.beginPath();
+    ctx.roundRect(-48, -44, 14, 146, 7);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // 3. Headlamp centered at (1500, 470), yellow #E3B23C + dark gray strap, light cone upper-right
+  function drawHeadlamp(cx, cy, scale, colorP, beamP) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    const lampC = lerpHex('#BFC4B8', '#E3B23C', colorP);
+    const shadeC = lerpHex('#A8AEA1', '#BD9024', colorP);
+    const strapC = lerpHex('#9CA196', '#464D52', colorP);
+    const lensC = lerpHex('#D5D9CF', '#FFF6C9', colorP);
+
+    // Soft pale-yellow light beam cone pointing upper-right (starts right at lens, NEVER touches bottom text!)
+    if (beamP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = beamP * 0.55;
+      const grad = ctx.createLinearGradient(58, -26, 260, -165);
+      grad.addColorStop(0, 'rgba(255, 236, 148, 0.92)');
+      grad.addColorStop(1, 'rgba(255, 236, 148, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(52, -46);
+      ctx.lineTo(255, -185);
+      ctx.lineTo(295, -62);
+      ctx.lineTo(68, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(42, 62, 48, 0.12)';
+    ctx.beginPath();
+    ctx.ellipse(-10, 118, 124, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Elastic headband loop (dark grey)
+    ctx.strokeStyle = strapC;
+    ctx.lineWidth = 34;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.ellipse(-34, 16, 108, 66, -0.18, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Inner strap stripe
+    ctx.strokeStyle = lerpHex('#B4B9AF', '#667078', colorP);
+    ctx.lineWidth = 6;
+    ctx.setLineDash([16, 12]);
+    ctx.beginPath();
+    ctx.ellipse(-34, 16, 108, 66, -0.18, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Headlamp housing mounted on right-front of band (tilted slightly upper-right)
+    ctx.save();
+    ctx.translate(40, -12);
+    ctx.rotate(-0.48);
+
+    // Mount bracket
+    ctx.fillStyle = strapC;
+    ctx.beginPath();
+    ctx.roundRect(-42, -38, 30, 76, 8);
+    ctx.fill();
+
+    // Main lamp body #E3B23C
+    ctx.fillStyle = lampC;
+    ctx.beginPath();
+    ctx.roundRect(-24, -46, 68, 92, 16);
+    ctx.fill();
+    // Bottom shade
+    ctx.fillStyle = shadeC;
+    ctx.beginPath();
+    ctx.roundRect(-24, 16, 68, 30, [0, 0, 16, 16]);
+    ctx.fill();
+
+    // Front lens face
+    ctx.fillStyle = lensC;
+    ctx.beginPath();
+    ctx.roundRect(36, -36, 18, 72, 8);
+    ctx.fill();
+    ctx.strokeStyle = shadeC;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // Number circle at (cx, 720), diameter 70 (radius 35): solid when active, hollow otherwise
+  function drawNumberBadge(cx, num, isActive) {
+    const cy = 720, r = 35;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    if (isActive) {
+      ctx.fillStyle = '#23392F';
+      ctx.fill();
+    } else {
+      ctx.fillStyle = '#E4EADC';
+      ctx.fill();
+      ctx.strokeStyle = '#23392F';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    ctx.font = `700 36px ${FONT}`;
+    ctx.fillStyle = isActive ? '#F4F7F0' : '#23392F';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(num), cx, cy + 2);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Full-bleed background #E4EADC
+    ctx.fillStyle = '#E4EADC';
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    // Subtle entrance for all 3 items at start (0-0.6s) so at t=0..2s all 3 are clearly visible in grey
+    const introAlpha = out(span(t, 0.0, 0.35));
+
+    // Item 1 (Tent): 2.0-4.5s active; stays colored from 2.4s onward
+    const c1 = ease(span(t, 2.0, 2.4));
+    const s1 = 1 + 0.15 * (ease(span(t, 2.0, 2.4)) - ease(span(t, 4.5, 4.9)));
+
+    // Item 2 (Bottle): 4.5-7.0s active; stays colored from 4.9s onward
+    const c2 = ease(span(t, 4.5, 4.9));
+    const s2 = 1 + 0.15 * (ease(span(t, 4.5, 4.9)) - ease(span(t, 7.0, 7.4)));
+
+    // Item 3 (Headlamp): 7.0-9.5s active; stays colored & lit from 7.4s onward
+    const c3 = ease(span(t, 7.0, 7.4));
+    const s3 = 1 + 0.15 * (ease(span(t, 7.0, 7.4)) - ease(span(t, 9.5, 9.9)));
+    const beamP = ease(span(t, 7.25, 7.65));
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.95, introAlpha); // visible from frame 0
+    drawTent(420, 470, s1, c1);
+    drawBottle(960, 470, s2, c2);
+    drawHeadlamp(1500, 470, s3, c3, beamP);
+
+    // Number badges at y=720
+    drawNumberBadge(420, 1, t >= 2.0 && t < 4.5);
+    drawNumberBadge(960, 2, t >= 4.5 && t < 7.0);
+    drawNumberBadge(1500, 3, t >= 7.0 && t < 9.5);
+    ctx.restore();
+
+    // Bottom explanation text ALWAYS at same position (960, 890), 68px, #23392F
+    // 0.15s clean empty gap between consecutive sentences!
+    let caption = '';
+    let capAlpha = 0;
+
+    if (t >= 2.15 && t < 4.50) {
+      caption = '先搭，天黑前';
+      capAlpha = Math.min(out(span(t, 2.15, 2.42)), 1 - span(t, 4.35, 4.50));
+    } else if (t >= 4.65 && t < 7.00) {
+      caption = '每人两升';
+      capAlpha = Math.min(out(span(t, 4.65, 4.92)), 1 - span(t, 6.85, 7.00));
+    } else if (t >= 7.15 && t < 9.50) {
+      caption = '备一套电池';
+      capAlpha = Math.min(out(span(t, 7.15, 7.42)), 1 - span(t, 9.35, 9.50));
+    }
+
+    if (caption && capAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = capAlpha;
+      ctx.font = `700 68px ${FONT}`;
+      ctx.fillStyle = '#23392F';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(caption, 960, 890);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

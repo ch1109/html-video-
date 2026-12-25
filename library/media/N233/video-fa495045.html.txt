@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>产品不动，说明往上走</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F3F1EB; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #F3F1EB; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function lerpColor(hexA, hexB, t) {
+    const a = hexToRgb(hexA);
+    const b = hexToRgb(hexB);
+    const k = clamp(t);
+    const r = Math.round(a[0] + (b[0] - a[0]) * k);
+    const g = Math.round(a[1] + (b[1] - a[1]) * k);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * k);
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  function mix3(baseHex, activeHex, naturalHex, activeW, naturalW) {
+    const c1 = lerpColor(baseHex, activeHex, activeW);
+    if (naturalW <= 0) return c1;
+    const m = c1.match(/\d+/g).map(Number);
+    const nat = hexToRgb(naturalHex);
+    const k = clamp(naturalW);
+    const r = Math.round(m[0] + (nat[0] - m[0]) * k);
+    const g = Math.round(m[1] + (nat[1] - m[1]) * k);
+    const b = Math.round(m[2] + (nat[2] - m[2]) * k);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // 右侧三段说明：段间距 1080，停下时标题正好在 y=500
+  const SECTIONS = [
+    {
+      index: "01",
+      title: "外壳",
+      desc: "挡住磕碰与刮擦，保护头部外侧",
+      baseY: 500
+    },
+    {
+      index: "02",
+      title: "缓冲层",
+      desc: "撞击时吸收冲击，减缓头部震动",
+      baseY: 1580
+    },
+    {
+      index: "03",
+      title: "调节旋钮",
+      desc: "单手旋拧调节松紧，骑行稳固贴合",
+      baseY: 2660
+    }
+  ];
+
+  // 泡沫缓冲层固定微孔点阵（不用随机数）
+  const FOAM_DOTS = [
+    [332, 520], [362, 476], [398, 438], [442, 406], [492, 382], [546, 368],
+    [602, 364], [658, 370], [712, 384], [764, 406], [812, 436], [856, 470],
+    [352, 542], [386, 496], [428, 456], [476, 424], [530, 402], [588, 392],
+    [646, 396], [702, 410], [754, 434], [802, 464], [842, 498], [876, 514],
+    [320, 558], [460, 408], [620, 378], [734, 412], [786, 444], [510, 392]
+  ];
+
+  function drawOuterShellPath() {
+    // 外轮廓（宽 710，朝右，顶高 y=304，后尾 x=250，前檐 x=956）
+    ctx.beginPath();
+    ctx.moveTo(252, 566);
+    ctx.bezierCurveTo(246, 412, 388, 304, 586, 304);
+    ctx.bezierCurveTo(754, 304, 888, 386, 956, 504);
+    ctx.quadraticCurveTo(962, 522, 938, 534);
+    // 外壳内缘（厚约 34px）
+    ctx.lineTo(896, 526);
+    ctx.bezierCurveTo(840, 416, 728, 340, 586, 340);
+    ctx.bezierCurveTo(410, 340, 286, 434, 290, 562);
+    ctx.quadraticCurveTo(266, 578, 252, 566);
+    ctx.closePath();
+  }
+
+  function drawBufferLayerPath() {
+    // 缓冲层紧贴外壳内缘，厚约 60px（外缘向外壳内略重叠 10px 防接缝露白）
+    ctx.beginPath();
+    ctx.moveTo(282, 566);
+    ctx.bezierCurveTo(278, 428, 404, 332, 586, 332);
+    ctx.bezierCurveTo(736, 332, 850, 412, 904, 524);
+    ctx.quadraticCurveTo(892, 552, 854, 554);
+    // 缓冲层内缘（距外缘约 60px）
+    ctx.bezierCurveTo(806, 462, 712, 394, 586, 394);
+    ctx.bezierCurveTo(442, 394, 344, 468, 346, 574);
+    ctx.quadraticCurveTo(310, 582, 282, 566);
+    ctx.closePath();
+  }
+
+  function drawInnerLiner(linerFill, linerStroke, strapColor, cradleColor) {
+    // 1. 下巴带与插扣（先画在后面，上端插入内衬重叠 > 18px）
+    ctx.strokeStyle = strapColor;
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(458, 520);
+    ctx.lineTo(548, 678);
+    ctx.lineTo(618, 766);
+    ctx.moveTo(682, 502);
+    ctx.lineTo(626, 672);
+    ctx.lineTo(618, 766);
+    ctx.stroke();
+
+    // 侧耳分叉调节扣
+    ctx.fillStyle = linerStroke;
+    ctx.beginPath();
+    ctx.roundRect(536, 658, 32, 26, 6);
+    ctx.fill();
+
+    // 下巴插扣（底部 y=776，距底边 > 300px）
+    ctx.beginPath();
+    ctx.roundRect(598, 744, 42, 32, 8);
+    ctx.fill();
+
+    // 2. 后脑束带支架：从内衬后侧 (362, 558) 顺滑连到左下旋钮中心 (290, 690)，两端重叠 > 18px
+    ctx.strokeStyle = cradleColor;
+    ctx.lineWidth = 20;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(372, 548);
+    ctx.quadraticCurveTo(356, 646, 294, 688);
+    ctx.stroke();
+
+    // 后脑贴合弧片（连在支架上）
+    ctx.strokeStyle = linerStroke;
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(446, 556);
+    ctx.quadraticCurveTo(392, 628, 312, 676);
+    ctx.stroke();
+
+    // 3. 内衬主壳体（紧贴缓冲层内缘，向外重叠 10px）
+    ctx.fillStyle = linerFill;
+    ctx.strokeStyle = linerStroke;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(338, 576);
+    ctx.bezierCurveTo(336, 464, 438, 386, 586, 386);
+    ctx.bezierCurveTo(718, 386, 814, 456, 862, 552);
+    ctx.quadraticCurveTo(848, 568, 828, 560);
+    ctx.bezierCurveTo(784, 476, 698, 416, 586, 416);
+    ctx.bezierCurveTo(458, 416, 370, 482, 372, 574);
+    ctx.quadraticCurveTo(354, 584, 338, 576);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 内衬分段软垫
+    ctx.fillStyle = linerStroke;
+    const pads = [
+      [428, 462, -0.58],
+      [536, 418, -0.14],
+      [656, 424, 0.24],
+      [756, 476, 0.62]
+    ];
+    for (const [px, py, rot] of pads) {
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.roundRect(-34, -7, 68, 14, 7);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawDial(cx, cy, radius, angle, fillColor, strokeColor, innerColor, accentColor) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+
+    // 12 个外圈防滑齿
+    ctx.fillStyle = strokeColor;
+    for (let i = 0; i < 12; i++) {
+      const a = (Math.PI * 2 / 12) * i;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.roundRect(radius - 10, -5.5, 13, 11, 3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 旋钮外圆（直径 90 -> 半径 45）
+    ctx.fillStyle = fillColor;
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 内凹环
+    ctx.strokeStyle = innerColor;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 16, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 十字握棱与方向刻度点（转动一圈清晰可见）
+    ctx.strokeStyle = innerColor;
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-18, 0);
+    ctx.lineTo(18, 0);
+    ctx.moveTo(0, -18);
+    ctx.lineTo(0, 18);
+    ctx.stroke();
+
+    // 顶部指示刻度块
+    ctx.fillStyle = accentColor;
+    ctx.beginPath();
+    ctx.arc(0, -(radius - 13), 5.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 中心盖帽
+    ctx.fillStyle = strokeColor;
+    ctx.beginPath();
+    ctx.arc(0, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 1. 清空底色 #F3F1EB
+    ctx.fillStyle = "#F3F1EB";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 2. 滚动时间表（段间距 1080）
+    // 0-1.5s 停在 0；1.5-2.7s 滚到 1080；2.7-4.5s 停在 1080；
+    // 4.5-5.7s 滚到 2160；5.7-7.5s 停在 2160；7.5-10s 停在 2160 且头盔恢复本色
+    const s1 = easeInOut(span(t, 1.5, 2.7)) * 1080;
+    const s2 = easeInOut(span(t, 4.5, 5.7)) * 1080;
+    const scroll = s1 + s2; // 0 .. 2160
+    const scrollProgress = scroll / 2160;
+
+    // 3. 三处高亮权重（变色时长 0.35 秒）与 7.5-7.85 秒恢复本色权重
+    const shellActive = 1 - span(t, 2.25, 2.60);
+    const bufferActive = span(t, 2.25, 2.60) * (1 - span(t, 5.25, 5.60));
+    const dialActive = span(t, 5.25, 5.60) * (1 - span(t, 7.50, 7.85));
+    const naturalW = span(t, 7.50, 7.85);
+
+    // 旋钮在 5.75-7.15 秒平滑转一整圈（360 度）
+    const dialAngle = easeInOut(span(t, 5.75, 7.15)) * Math.PI * 2;
+
+    // 计算各部件颜色（未讲到 #C9C6BD，讲到 #E8743B，7.5s后恢复本色）
+    const shellFill = mix3("#E6E3DB", "#E8743B", "#3B4650", shellActive, naturalW);
+    const shellStroke = mix3("#C9C6BD", "#B84E1E", "#242C34", shellActive, naturalW);
+    const shellHighlight = mix3("#EFECE5", "#F4996B", "#566470", shellActive, naturalW);
+
+    const bufferFill = mix3("#ECE9E2", "#E8743B", "#DFDACF", bufferActive, naturalW);
+    const bufferStroke = mix3("#C9C6BD", "#B84E1E", "#ABA598", bufferActive, naturalW);
+    const foamDotColor = mix3("#D5D1C8", "#C85A26", "#C3BDB0", bufferActive, naturalW);
+
+    const linerFill = mix3("#ECE9E2", "#ECE9E2", "#6A7076", 0, naturalW);
+    const linerStroke = mix3("#C9C6BD", "#C9C6BD", "#444A50", 0, naturalW);
+    const strapColor = mix3("#C9C6BD", "#C9C6BD", "#4B5259", 0, naturalW);
+    const cradleColor = mix3("#C9C6BD", "#E8743B", "#3A4148", dialActive * 0.55, naturalW);
+
+    const dialFill = mix3("#E8E5DD", "#E8743B", "#363E47", dialActive, naturalW);
+    const dialStroke = mix3("#C9C6BD", "#B84E1E", "#232930", dialActive, naturalW);
+    const dialInner = mix3("#C9C6BD", "#FFF2EA", "#9DA5AD", dialActive, naturalW);
+    const dialDot = mix3("#B5B1A8", "#FFFFFF", "#E8743B", dialActive, naturalW);
+
+    // 4. 左侧固定产品区微弱投影（始终静止）
+    const shadowGrad = ctx.createRadialGradient(590, 828, 30, 590, 828, 290);
+    shadowGrad.addColorStop(0, "rgba(42, 46, 50, 0.12)");
+    shadowGrad.addColorStop(1, "rgba(42, 46, 50, 0)");
+    ctx.fillStyle = shadowGrad;
+    ctx.beginPath();
+    ctx.ellipse(590, 828, 290, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5. 绘制左侧固定头盔（中心 (600, 540)，朝右，位置与大小始终不变）
+    // 5a. 内衬与束带支架
+    drawInnerLiner(linerFill, linerStroke, strapColor, cradleColor);
+
+    // 5b. 缓冲层（泡沫层，厚 60）
+    drawBufferLayerPath();
+    ctx.fillStyle = bufferFill;
+    ctx.fill();
+    ctx.strokeStyle = bufferStroke;
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    // 缓冲层泡沫微孔细节
+    ctx.save();
+    drawBufferLayerPath();
+    ctx.clip();
+    ctx.fillStyle = foamDotColor;
+    for (const [fx, fy] of FOAM_DOTS) {
+      ctx.beginPath();
+      ctx.arc(fx, fy, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 5c. 外壳（最外层，厚 34）
+    drawOuterShellPath();
+    ctx.fillStyle = shellFill;
+    ctx.fill();
+    ctx.strokeStyle = shellStroke;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // 外壳顶部流线受光高光带
+    ctx.strokeStyle = shellHighlight;
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(356, 396);
+    ctx.bezierCurveTo(448, 326, 596, 310, 742, 344);
+    ctx.stroke();
+
+    // 外壳通风孔（清晰轮廓，体现真实自行车头盔结构）
+    ctx.fillStyle = "#F3F1EB";
+    ctx.strokeStyle = shellStroke;
+    ctx.lineWidth = 3;
+
+    // 透气孔 1（中后）
+    ctx.beginPath();
+    ctx.moveTo(392, 378);
+    ctx.quadraticCurveTo(458, 340, 514, 336);
+    ctx.quadraticCurveTo(492, 358, 412, 390);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 透气孔 2（中前）
+    ctx.beginPath();
+    ctx.moveTo(604, 324);
+    ctx.quadraticCurveTo(688, 326, 756, 360);
+    ctx.quadraticCurveTo(718, 368, 608, 340);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 透气孔 3（前额）
+    ctx.beginPath();
+    ctx.moveTo(806, 386);
+    ctx.quadraticCurveTo(862, 416, 902, 466);
+    ctx.quadraticCurveTo(870, 462, 796, 404);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 5d. 后脑调节旋钮（中心 (290, 690)，直径 90）
+    drawDial(290, 690, 45, dialAngle, dialFill, dialStroke, dialInner, dialDot);
+
+    // 6. 中间细分隔线（区分左侧固定产品区与右侧滚动说明区）
+    ctx.strokeStyle = "rgba(160, 155, 145, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(1065, 140);
+    ctx.lineTo(1065, 940);
+    ctx.stroke();
+
+    // 7. 右侧三段滚动说明（左边线 x=1160，标题 76px，说明一行 36px）
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const sec = SECTIONS[i];
+      const y = sec.baseY - scroll;
+
+      // 离开的文字往上走并变淡，y 小于 160 时完全不见；底部进入时也平滑显现
+      let alpha = 1;
+      if (y < 420) {
+        alpha = clamp((y - 160) / 260);
+      } else if (y > 820) {
+        alpha = clamp((1040 - y) / 220);
+      }
+      if (alpha <= 0.001) continue;
+
+      // 7.5s 恢复完整头盔后，第三段文字柔和淡化一点，让焦点回到完整产品
+      const finalSoft = i === 2 ? (1 - naturalW * 0.45) : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha * finalSoft;
+
+      // 序号小标记（与当前高亮色联动）
+      const activeAccent = i === 0 ? shellActive : i === 1 ? bufferActive : dialActive;
+      ctx.fillStyle = lerpColor("#9C988E", "#E8743B", activeAccent);
+      ctx.fillRect(1160, y - 108, 48, 6);
+
+      ctx.font = '600 28px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillText(sec.index, 1224, y - 96);
+
+      // 标题（字号 76，停下时正好在 y=500）
+      ctx.fillStyle = "#22262A";
+      ctx.font = '700 76px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillText(sec.title, 1160, y);
+
+      // 说明一行（字号 36）
+      ctx.fillStyle = "#5B5F63";
+      ctx.font = '400 36px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillText(sec.desc, 1160, y + 72);
+
+      ctx.restore();
+    }
+
+    // 8. 右侧滚动条（x=1890，和文字同步）
+    const trackX = 1885;
+    const trackY = 90;
+    const trackH = 900;
+    const thumbH = 220;
+    const thumbY = trackY + (trackH - thumbH) * scrollProgress;
+
+    ctx.fillStyle = "rgba(120, 116, 108, 0.22)";
+    ctx.beginPath();
+    ctx.roundRect(trackX, trackY, 10, trackH, 5);
+    ctx.fill();
+
+    ctx.fillStyle = "#8C877E";
+    ctx.beginPath();
+    ctx.roundRect(trackX, thumbY, 10, thumbH, 5);
+    ctx.fill();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

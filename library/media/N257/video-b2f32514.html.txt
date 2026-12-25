@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>扫一遍露出骨架</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #10202C; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // Shared 3/4 isometric-perspective projection — BOTH solid wood and wireframe use EXACT same vertices!
+  // Chair center (960, 560), total width ~460, height ~760 (y=180..940)
+  const OX = 960, OY = 600;
+  function proj(x, y, z) {
+    // 3/4 view angle: x goes right-down slightly, z goes left-down slightly, y goes straight up
+    const sx = OX + x * 0.88 - z * 0.50;
+    const sy = OY - y + x * 0.22 + z * 0.28;
+    return [sx, sy];
+  }
+
+  // Build 8 projected vertices of a 3D cuboid [x0, y0, z0, x1, y1, z1]
+  function boxVerts(b) {
+    const [x0, y0, z0, x1, y1, z1] = b;
+    return [
+      proj(x0, y0, z0), // 0: back-bottom-left
+      proj(x1, y0, z0), // 1: back-bottom-right
+      proj(x1, y1, z0), // 2: back-top-right
+      proj(x0, y1, z0), // 3: back-top-left
+      proj(x0, y0, z1), // 4: front-bottom-left
+      proj(x1, y0, z1), // 5: front-bottom-right
+      proj(x1, y1, z1), // 6: front-top-right
+      proj(x0, y1, z1)  // 7: front-top-left
+    ];
+  }
+
+  // Visible faces from our 3/4 camera (+x right, +y up, +z front-left):
+  // Front face (z1: 4,5,6,7), Right face (x1: 1,5,6,2), Top face (y1: 3,2,6,7)
+  // Edges: front-visible edges vs hidden back edges (involving vertex 0: back-bottom-left)
+  const VIS_EDGES = [
+    [4,5],[5,6],[6,7],[7,4], // front face
+    [1,5],[2,6],[1,2],       // right face
+    [3,2],[3,7]              // top face
+  ];
+  const HID_EDGES = [
+    [0,1],[0,3],[0,4]        // hidden corner edges behind solid body
+  ];
+
+  // ALL chair structural boxes defined ONCE in 3D coordinates (centered at x=0, z=0; y from -300 floor to +430 top)
+  // Ordered back-to-front for clean solid painter's rendering:
+  const CHAIR_BOXES = [
+    // 1. Back-left tall leg (y=-285..420)
+    { name: 'blLeg', b: [-165, -285, -160, -121, 420, -116], internal: false },
+    // 2. Back-right tall leg (y=-285..420)
+    { name: 'brLeg', b: [121, -285, -160, 165, 420, -116], internal: false },
+    // 3. Backrest 3 vertical slats + top/bottom rails
+    { name: 'backBotRail', b: [-125, 110, -152, 125, 146, -124], internal: false },
+    { name: 'slat1', b: [-92, 140, -150, -56, 376, -126], internal: false },
+    { name: 'slat2', b: [-18, 140, -150, 18, 376, -126], internal: false },
+    { name: 'slat3', b: [56, 140, -150, 92, 376, -126], internal: false },
+    { name: 'backTopRail', b: [-165, 372, -162, 165, 420, -114], internal: false },
+    // 4. Side & cross stretchers (横撑 — visible structurally under seat & between legs)
+    { name: 'backStretcher',  b: [-126, -150, -150, 126, -116, -126], internal: false },
+    { name: 'leftStretcher',  b: [-154, -150, -122, -130, -116, 122], internal: false },
+    { name: 'rightStretcher', b: [130, -150, -122, 154, -116, 122], internal: false },
+    { name: 'frontStretcher', b: [-126, -150, 126, 126, -116, 150], internal: false },
+    // Internal hidden center cross-brace directly under seat (横撑)
+    { name: 'innerBrace',     b: [-130, -28, -22, 130, 8, 22], internal: true },
+    // 5. Front-left leg (y=-285..22)
+    { name: 'flLeg', b: [-165, -285, 116, -121, 22, 160], internal: false },
+    // 6. Front-right leg (y=-285..22)
+    { name: 'frLeg', b: [121, -285, 116, 165, 22, 160], internal: false },
+    // 7. Seat frame apron rails
+    { name: 'leftApron',  b: [-156, -26, -122, -128, 16, 122], internal: false },
+    { name: 'rightApron', b: [128, -26, -122, 156, 16, 122], internal: false },
+    { name: 'frontApron', b: [-126, -26, 126, 126, 16, 154], internal: false },
+    // 8. Seat slab (y=12..50)
+    { name: 'seat', b: [-184, 12, -168, 184, 50, 174], internal: false }
+  ];
+
+  // Two mortise-and-tenon joints (榫头) embedded strictly inside the wood joints — revealed in wireframe!
+  const TENONS = [
+    // Tenon 1: Front-left leg tenon biting cleanly into seat slab
+    { name: 'tenon1', b: [-154, 10, 126, -132, 46, 150] },
+    // Tenon 2: Back-right rail tenon biting into back-right leg
+    { name: 'tenon2', b: [120, 382, -150, 158, 410, -126] }
+  ];
+
+  function drawFace(v, idxs, color, strokeColor) {
+    ctx.beginPath();
+    ctx.moveTo(v[idxs[0]][0], v[idxs[0]][1]);
+    for (let i = 1; i < idxs.length; i++) ctx.lineTo(v[idxs[i]][0], v[idxs[i]][1]);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    if (strokeColor) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  function drawSolidChair() {
+    for (let i = 0; i < CHAIR_BOXES.length; i++) {
+      const item = CHAIR_BOXES[i];
+      if (item.internal) continue; // hidden inside solid wood!
+      const v = boxVerts(item.b);
+      // Front face (mid wood #B9824F)
+      drawFace(v, [4, 5, 6, 7], '#B9824F', '#784E2C');
+      // Right face (dark wood #8C5E38)
+      drawFace(v, [1, 5, 6, 2], '#8C5E38', '#6B4526');
+      // Top face (warm lit wood #CC955F)
+      drawFace(v, [3, 2, 6, 7], '#CC955F', '#8C5E38');
+
+      // Subtle deterministic wood grain lines on seat & back rail
+      if (item.name === 'seat') {
+        ctx.strokeStyle = 'rgba(116, 74, 38, 0.30)';
+        ctx.lineWidth = 2;
+        for (let g = 1; g <= 5; g++) {
+          const f = g / 6;
+          const pA = [lerp(v[3][0], v[7][0], f), lerp(v[3][1], v[7][1], f)];
+          const pB = [lerp(v[2][0], v[6][0], f), lerp(v[2][1], v[6][1], f)];
+          ctx.beginPath();
+          ctx.moveTo(pA[0], pA[1]);
+          ctx.lineTo(pB[0], pB[1]);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function drawWireBox(b, strokeColor, lineW, highlightFill) {
+    const v = boxVerts(b);
+    if (highlightFill) {
+      drawFace(v, [4, 5, 6, 7], highlightFill);
+      drawFace(v, [1, 5, 6, 2], highlightFill);
+      drawFace(v, [3, 2, 6, 7], highlightFill);
+    }
+
+    // Hidden back edges: dashed at opacity 0.35
+    ctx.save();
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lineW * 0.85;
+    ctx.globalAlpha = 0.35;
+    ctx.setLineDash([7, 6]);
+    for (let e = 0; e < HID_EDGES.length; e++) {
+      const a = v[HID_EDGES[e][0]], c = v[HID_EDGES[e][1]];
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Visible edges: crisp solid #8FD3F0 width 3
+    ctx.save();
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lineW;
+    ctx.lineCap = 'round';
+    ctx.setLineDash([]);
+    for (let e = 0; e < VIS_EDGES.length; e++) {
+      const a = v[VIS_EDGES[e][0]], c = v[VIS_EDGES[e][1]];
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawWireChair(tenonHighlightP) {
+    // All chair boxes (including internal center cross-brace!)
+    for (let i = 0; i < CHAIR_BOXES.length; i++) {
+      const item = CHAIR_BOXES[i];
+      if (item.name === 'innerBrace') {
+        // Highlight internal cross-brace gently when labels appear
+        const col = tenonHighlightP > 0.01 ? '#B8ECFF' : '#8FD3F0';
+        const fill = tenonHighlightP > 0.01 ? `rgba(143, 211, 240, ${0.22 * tenonHighlightP})` : null;
+        drawWireBox(item.b, col, 3.2, fill);
+      } else {
+        drawWireBox(item.b, '#8FD3F0', 3, null);
+      }
+    }
+
+    // Mortise-and-tenon joints (榫头): glow bright orange #F08A3C during 4-6s!
+    for (let i = 0; i < TENONS.length; i++) {
+      const col = tenonHighlightP > 0.05 ? '#F58C38' : '#8FD3F0';
+      const fill = tenonHighlightP > 0.05 ? `rgba(245, 140, 56, ${0.42 * tenonHighlightP})` : 'rgba(143, 211, 240, 0.14)';
+      drawWireBox(TENONS[i].b, col, 3.5, fill);
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Background gradient #10202C -> #17303F (identical for solid & wireframe)
+    const bg = ctx.createLinearGradient(0, 0, 0, 1080);
+    bg.addColorStop(0, '#10202C');
+    bg.addColorStop(1, '#17303F');
+    ctx.fillStyle = bg;
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    // Subtle floor shadow under chair
+    ctx.fillStyle = 'rgba(6, 14, 20, 0.36)';
+    ctx.beginPath();
+    ctx.ellipse(960, 912, 230, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Scan line X position (640 to 1280):
+    // 0 - 1.5s: x=640 (all solid wood)
+    // 1.5 - 4.0s: sweeps 640 -> 1280 (left wireframe, right solid)
+    // 4.0 - 6.0s: holds at x=1280 (full wireframe, tenons light up orange, labels appear)
+    // 6.0 - 8.0s: sweeps back 1280 -> 640 (restores solid wood)
+    // 8.0 - 9.0s: x=640 (identical to start, still)
+    let scanX = 640;
+    let lineAlpha = 0;
+
+    if (t >= 1.5 && t < 4.0) {
+      const p = ease(span(t, 1.5, 4.0));
+      scanX = lerp(640, 1280, p);
+      lineAlpha = Math.min(out(span(t, 1.5, 1.7)), 1 - span(t, 3.8, 4.0));
+    } else if (t >= 4.0 && t < 6.0) {
+      scanX = 1280;
+      lineAlpha = 0;
+    } else if (t >= 6.0 && t < 8.0) {
+      const p = ease(span(t, 6.0, 8.0));
+      scanX = lerp(1280, 640, p);
+      lineAlpha = Math.min(out(span(t, 6.0, 6.2)), 1 - span(t, 7.8, 8.0));
+    }
+
+    const highlightP = ease(span(t, 4.05, 4.45)) * (1 - ease(span(t, 5.65, 6.0)));
+
+    // Left of scanX: Wireframe X-ray chair
+    if (scanX > 640.5) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, scanX, 1080);
+      ctx.clip();
+      drawWireChair(highlightP);
+      ctx.restore();
+    }
+
+    // Right of scanX: Solid wood chair
+    if (scanX < 1279.5) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(scanX, 0, 1920 - scanX, 1080);
+      ctx.clip();
+      drawSolidChair();
+      ctx.restore();
+    }
+
+    // Vertical scan beam (width 6 #D8F4FF + 40px soft glow each side)
+    if (lineAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = lineAlpha;
+      const glow = ctx.createLinearGradient(scanX - 40, 0, scanX + 40, 0);
+      glow.addColorStop(0, 'rgba(216, 244, 255, 0)');
+      glow.addColorStop(0.5, 'rgba(216, 244, 255, 0.36)');
+      glow.addColorStop(1, 'rgba(216, 244, 255, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(scanX - 40, 120, 80, 840);
+
+      ctx.fillStyle = '#D8F4FF';
+      ctx.fillRect(scanX - 3, 120, 6, 840);
+      ctx.restore();
+    }
+
+    // Callout labels during 4.0-6.0s on left & right sides (44px, horizontal leader lines, ZERO overlap with chair!)
+    if (highlightP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = highlightP;
+      ctx.font = `700 44px ${FONT}`;
+      ctx.textBaseline = 'middle';
+
+      // Left label: "榫头" pointing horizontally to front-left tenon (proj(-143, 28, 138) ≈ (765, 580))
+      const t1Pt = proj(-154, 28, 138);
+      ctx.strokeStyle = '#F58C38';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(525, t1Pt[1]);
+      ctx.lineTo(t1Pt[0] - 12, t1Pt[1]);
+      ctx.stroke();
+      ctx.fillStyle = '#F58C38';
+      ctx.beginPath(); ctx.arc(t1Pt[0] - 12, t1Pt[1], 6, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = 'right';
+      ctx.fillText('榫头', 505, t1Pt[1]);
+
+      // Right-top subtle pointer for second orange tenon (proj(158, 396, -138) ≈ (1168, 200))
+      const t2Pt = proj(158, 396, -138);
+      ctx.beginPath();
+      ctx.moveTo(t2Pt[0] + 12, t2Pt[1]);
+      ctx.lineTo(1380, t2Pt[1]);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(t2Pt[0] + 12, t2Pt[1], 6, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillText('榫头', 1400, t2Pt[1]);
+
+      // Right-lower label: "横撑" pointing horizontally to right/inner stretcher (proj(154, -133, 0) ≈ (1095, 766))
+      const brPt = proj(154, -133, 0);
+      ctx.strokeStyle = '#8FD3F0';
+      ctx.beginPath();
+      ctx.moveTo(brPt[0] + 14, brPt[1]);
+      ctx.lineTo(1380, brPt[1]);
+      ctx.stroke();
+      ctx.fillStyle = '#8FD3F0';
+      ctx.beginPath(); ctx.arc(brPt[0] + 14, brPt[1], 6, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillText('横撑', 1400, brPt[1]);
+
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

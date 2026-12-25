@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>往下滚就潜到海底</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #050B14; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+  .depth-hud {
+    position: absolute;
+    left: 90px;
+    top: 110px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 24px 14px 22px;
+    border-radius: 12px;
+    background: rgba(8, 22, 34, 0.36);
+    color: #FFFFFF;
+    font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .depth-num {
+    font-size: 72px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    display: inline-flex;
+  }
+  .depth-digit {
+    display: inline-block;
+    width: 46px;
+    text-align: center;
+  }
+  .depth-unit {
+    font-size: 34px;
+    font-weight: 500;
+    opacity: 0.92;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <div class="depth-hud" id="hud">
+    <span class="depth-num" id="depthNum"></span>
+    <span class="depth-unit">米</span>
+  </div>
+</div>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const depthNumEl = document.getElementById("depthNum");
+  const hudEl = document.getElementById("hud");
+
+  const PAGE_H = 5400;
+  const MAX_SCROLL = 4320;
+  const SURFACE_Y = 420;
+
+  // 14 条小鱼的固定分布，围绕页面 y=1300
+  const FISH_SCHOOL = [
+    { x: 640,  y: 1260, s: 1.00, p: 0.0 },
+    { x: 725,  y: 1218, s: 0.88, p: 0.6 },
+    { x: 755,  y: 1315, s: 0.95, p: 1.2 },
+    { x: 830,  y: 1255, s: 1.06, p: 1.8 },
+    { x: 860,  y: 1358, s: 0.84, p: 2.4 },
+    { x: 925,  y: 1298, s: 1.02, p: 3.0 },
+    { x: 970,  y: 1222, s: 0.90, p: 3.6 },
+    { x: 1020, y: 1345, s: 0.96, p: 4.1 },
+    { x: 1065, y: 1270, s: 1.08, p: 4.7 },
+    { x: 1125, y: 1320, s: 0.86, p: 5.2 },
+    { x: 1160, y: 1235, s: 0.94, p: 5.8 },
+    { x: 1215, y: 1290, s: 1.04, p: 0.4 },
+    { x: 1265, y: 1352, s: 0.85, p: 1.5 },
+    { x: 1310, y: 1258, s: 0.92, p: 2.7 }
+  ];
+
+  // 固定水下微粒数组（不用随机数）
+  const PARTICLES = [
+    [220, 820, 3], [540, 960, 2], [910, 740, 3], [1480, 890, 2], [1710, 1020, 3],
+    [320, 1560, 2], [790, 1680, 3], [1340, 1610, 2], [1620, 1790, 2], [440, 1940, 3],
+    [1120, 2050, 2], [1560, 2320, 3], [280, 2580, 2], [860, 2690, 2], [1410, 2780, 3],
+    [390, 3040, 2], [650, 3520, 3], [1520, 3760, 2], [290, 3920, 2], [1080, 4120, 3],
+    [470, 4340, 2], [1460, 4490, 2], [840, 4640, 2], [1340, 4960, 2], [520, 5120, 2]
+  ];
+
+  function drawSun(cx, cy) {
+    // 柔和日晕
+    const halo = ctx.createRadialGradient(cx, cy, 42, cx, cy, 170);
+    halo.addColorStop(0, "rgba(255, 244, 204, 0.55)");
+    halo.addColorStop(0.55, "rgba(255, 244, 204, 0.16)");
+    halo.addColorStop(1, "rgba(255, 244, 204, 0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 170, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 太阳本体
+    ctx.fillStyle = "#F7E3A1";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFF5D4";
+    ctx.beginPath();
+    ctx.arc(cx - 10, cy - 10, 34, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawCloud(cx, cy, scale) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+    ctx.beginPath();
+    ctx.arc(-44, 6, 26, 0, Math.PI * 2);
+    ctx.arc(-8, -6, 36, 0, Math.PI * 2);
+    ctx.arc(34, 4, 28, 0, Math.PI * 2);
+    ctx.rect(-44, 4, 78, 28);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBoat(cx, cy, t) {
+    // 小船宽 260，中心 (1250, 400)，轻微随波起伏
+    const bob = Math.sin(t * 2.2) * 3;
+    const tilt = Math.sin(t * 1.8) * 0.018;
+    ctx.save();
+    ctx.translate(cx, cy + bob);
+    ctx.rotate(tilt);
+
+    // 桅杆（底部插入船舱重叠 > 15px）
+    ctx.fillStyle = "#5B4334";
+    ctx.fillRect(-10, -138, 12, 138);
+
+    // 主帆（左）
+    ctx.fillStyle = "#F7F3E8";
+    ctx.beginPath();
+    ctx.moveTo(-8, -132);
+    ctx.quadraticCurveTo(-84, -76, -98, -22);
+    ctx.lineTo(-8, -22);
+    ctx.closePath();
+    ctx.fill();
+
+    // 主帆阴影折面
+    ctx.fillStyle = "#E4DCCB";
+    ctx.beginPath();
+    ctx.moveTo(-8, -132);
+    ctx.lineTo(-34, -22);
+    ctx.lineTo(-8, -22);
+    ctx.closePath();
+    ctx.fill();
+
+    // 前帆（右）
+    ctx.fillStyle = "#FBF8F0";
+    ctx.beginPath();
+    ctx.moveTo(2, -124);
+    ctx.quadraticCurveTo(64, -74, 86, -24);
+    ctx.lineTo(2, -24);
+    ctx.closePath();
+    ctx.fill();
+
+    // 船舱（嵌入船身重叠 14px）
+    ctx.fillStyle = "#EAE3D4";
+    ctx.beginPath();
+    ctx.roundRect(-52, -32, 92, 34, 6);
+    ctx.fill();
+
+    // 船舱舷窗
+    ctx.fillStyle = "#3E6B7E";
+    ctx.beginPath();
+    ctx.arc(-22, -16, 7, 0, Math.PI * 2);
+    ctx.arc(8, -16, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 船身（宽 260：x=-130..130）
+    ctx.fillStyle = "#8C4A32";
+    ctx.beginPath();
+    ctx.moveTo(-130, -10);
+    ctx.lineTo(130, -10);
+    ctx.lineTo(104, 32);
+    ctx.lineTo(-108, 32);
+    ctx.closePath();
+    ctx.fill();
+
+    // 船身上沿亮边
+    ctx.fillStyle = "#B46849";
+    ctx.fillRect(-126, -12, 252, 8);
+
+    // 船身吃水暗部
+    ctx.fillStyle = "#623120";
+    ctx.beginPath();
+    ctx.moveTo(-116, 16);
+    ctx.lineTo(114, 16);
+    ctx.lineTo(104, 32);
+    ctx.lineTo(-108, 32);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawSmallFish(x, y, scale, phase, t) {
+    const dx = Math.sin(t * 1.4 + phase) * 14;
+    const dy = Math.cos(t * 2.0 + phase) * 5;
+    const wag = Math.sin(t * 6.5 + phase) * 4;
+    ctx.save();
+    ctx.translate(x + dx, y + dy);
+    ctx.scale(scale, scale);
+
+    // 尾鳍（与身体重叠 > 10px）
+    ctx.fillStyle = "#3E7A96";
+    ctx.beginPath();
+    ctx.moveTo(-24, 0);
+    ctx.lineTo(-50, -15 + wag);
+    ctx.lineTo(-44, 0 + wag * 0.5);
+    ctx.lineTo(-50, 15 + wag);
+    ctx.closePath();
+    ctx.fill();
+
+    // 背鳍（与身体重叠 > 10px）
+    ctx.fillStyle = "#488AA8";
+    ctx.beginPath();
+    ctx.moveTo(-12, -10);
+    ctx.quadraticCurveTo(2, -26, 16, -10);
+    ctx.lineTo(-12, -2);
+    ctx.closePath();
+    ctx.fill();
+
+    // 鱼身
+    ctx.fillStyle = "#B9DCE8";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 34, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 鱼背深色明暗
+    ctx.fillStyle = "#5B9AB5";
+    ctx.beginPath();
+    ctx.ellipse(0, -5, 30, 8, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // 鳃线
+    ctx.strokeStyle = "#3F738A";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(12, 0, 9, Math.PI * 0.65, Math.PI * 1.35);
+    ctx.stroke();
+
+    // 眼睛
+    ctx.fillStyle = "#102836";
+    ctx.beginPath();
+    ctx.arc(21, -3, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawTurtle(cx, cy, t) {
+    // 海龟宽 300，y=2200，在左侧，朝右游动
+    const stroke = Math.sin(t * 2.6) * 0.14;
+    const dy = Math.sin(t * 1.8) * 6;
+    ctx.save();
+    ctx.translate(cx, cy + dy);
+
+    // 后鳍（重叠龟壳 > 14px）
+    ctx.save();
+    ctx.translate(-92, 16);
+    ctx.rotate(-0.2 + stroke * 0.6);
+    ctx.fillStyle = "#2E6A63";
+    ctx.beginPath();
+    ctx.ellipse(-28, 6, 40, 15, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 远侧前鳍
+    ctx.save();
+    ctx.translate(42, -8);
+    ctx.rotate(-0.35 - stroke);
+    ctx.fillStyle = "#255852";
+    ctx.beginPath();
+    ctx.ellipse(26, -24, 52, 16, -0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 颈部与头部（与龟壳重叠 > 16px，右端到 +150）
+    ctx.fillStyle = "#4A8C7D";
+    ctx.beginPath();
+    ctx.ellipse(112, 2, 42, 20, -0.06, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 头部暗面
+    ctx.fillStyle = "#346D61";
+    ctx.beginPath();
+    ctx.ellipse(112, 10, 36, 10, -0.06, 0, Math.PI);
+    ctx.fill();
+
+    // 眼睛
+    ctx.fillStyle = "#0F2422";
+    ctx.beginPath();
+    ctx.arc(132, -3, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 龟壳底层暗面（左端 -124 到右端 +92）
+    ctx.fillStyle = "#1E4B48";
+    ctx.beginPath();
+    ctx.ellipse(-16, 14, 108, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 龟壳拱顶主色
+    ctx.fillStyle = "#3E7A6D";
+    ctx.beginPath();
+    ctx.moveTo(-122, 14);
+    ctx.bezierCurveTo(-116, -66, 62, -68, 92, 12);
+    ctx.quadraticCurveTo(-14, 28, -122, 14);
+    ctx.closePath();
+    ctx.fill();
+
+    // 龟壳顶部受光面
+    ctx.fillStyle = "#5CA392";
+    ctx.beginPath();
+    ctx.ellipse(-18, -22, 72, 22, -0.04, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 龟壳六边形盾片纹路
+    ctx.strokeStyle = "#24544D";
+    ctx.lineWidth = 3.5;
+    const plates = [
+      [-64, -18, 26], [-12, -26, 28], [40, -14, 24],
+      [-42, 4, 22], [14, 4, 22]
+    ];
+    for (const [px, py, r] of plates) {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i;
+        const vx = px + Math.cos(a) * r;
+        const vy = py + Math.sin(a) * (r * 0.58);
+        if (i === 0) ctx.moveTo(vx, vy);
+        else ctx.lineTo(vx, vy);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // 近侧前鳍（与龟壳重叠 > 18px）
+    ctx.save();
+    ctx.translate(22, 22);
+    ctx.rotate(0.25 + stroke);
+    ctx.fillStyle = "#4A8E7E";
+    ctx.beginPath();
+    ctx.ellipse(24, 26, 64, 19, 0.55, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#336B60";
+    ctx.beginPath();
+    ctx.ellipse(20, 32, 54, 10, 0.55, 0, Math.PI);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawWhale(cx, cy, t) {
+    // 抹香鲸宽 900（-450..+450），y=3300，在右侧，朝左游动
+    const tailSwing = Math.sin(t * 2.1) * 18;
+    const dy = Math.sin(t * 1.3) * 8;
+    ctx.save();
+    ctx.translate(cx, cy + dy);
+
+    // 尾鳍（与尾柄重叠 > 24px，右端到 +450）
+    ctx.fillStyle = "#1E3A50";
+    ctx.beginPath();
+    ctx.moveTo(325, -4);
+    ctx.quadraticCurveTo(392, -62 + tailSwing, 450, -86 + tailSwing);
+    ctx.quadraticCurveTo(426, -12 + tailSwing * 0.5, 398, 4 + tailSwing * 0.4);
+    ctx.quadraticCurveTo(428, 28 + tailSwing * 0.5, 444, 82 + tailSwing);
+    ctx.quadraticCurveTo(384, 52 + tailSwing * 0.7, 325, 18);
+    ctx.closePath();
+    ctx.fill();
+
+    // 鲸鱼主体：经典方头抹香鲸轮廓（左端 -450，右端衔接尾柄 +350）
+    ctx.fillStyle = "#2A4B64";
+    ctx.beginPath();
+    ctx.moveTo(-450, -34);
+    ctx.bezierCurveTo(-450, -108, -370, -124, -190, -118);
+    ctx.bezierCurveTo(20, -112, 190, -72, 352, -16);
+    ctx.lineTo(352, 24);
+    ctx.bezierCurveTo(200, 58, 30, 96, -160, 92);
+    ctx.bezierCurveTo(-290, 90, -400, 74, -442, 46);
+    ctx.bezierCurveTo(-452, 22, -452, -4, -450, -34);
+    ctx.closePath();
+    ctx.fill();
+
+    // 背部微弱受光面
+    ctx.fillStyle = "#3D6785";
+    ctx.beginPath();
+    ctx.moveTo(-432, -52);
+    ctx.bezierCurveTo(-390, -108, -220, -116, 10, -96);
+    ctx.bezierCurveTo(130, -82, 240, -50, 320, -22);
+    ctx.bezierCurveTo(180, -34, -40, -58, -432, -52);
+    ctx.closePath();
+    ctx.fill();
+
+    // 背部锯齿脊结节
+    ctx.fillStyle = "#24435A";
+    ctx.beginPath();
+    ctx.moveTo(95, -80);
+    ctx.quadraticCurveTo(128, -98, 162, -68);
+    ctx.quadraticCurveTo(192, -74, 218, -54);
+    ctx.lineTo(95, -60);
+    ctx.closePath();
+    ctx.fill();
+
+    // 腹部暗面
+    ctx.fillStyle = "#193042";
+    ctx.beginPath();
+    ctx.moveTo(-420, 48);
+    ctx.bezierCurveTo(-260, 88, -60, 94, 150, 62);
+    ctx.bezierCurveTo(220, 48, 290, 32, 342, 20);
+    ctx.bezierCurveTo(180, 36, -60, 56, -420, 48);
+    ctx.closePath();
+    ctx.fill();
+
+    // 窄下颌线
+    ctx.strokeStyle = "#142636";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-432, 42);
+    ctx.quadraticCurveTo(-330, 50, -245, 36);
+    ctx.stroke();
+
+    // 胸鳍（嵌入身体重叠 > 20px）
+    ctx.fillStyle = "#1E3A50";
+    ctx.beginPath();
+    ctx.moveTo(-175, 42);
+    ctx.quadraticCurveTo(-132, 112, -78, 126);
+    ctx.quadraticCurveTo(-84, 72, -118, 36);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头部褶皱纹理
+    ctx.strokeStyle = "rgba(18, 36, 50, 0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-290, -78);
+    ctx.quadraticCurveTo(-240, -40, -270, 6);
+    ctx.moveTo(-220, -82);
+    ctx.quadraticCurveTo(-176, -34, -206, 18);
+    ctx.stroke();
+
+    // 眼睛
+    ctx.fillStyle = "#0C1A24";
+    ctx.beginPath();
+    ctx.arc(-262, 18, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#6E9AB5";
+    ctx.beginPath();
+    ctx.arc(-264, 16, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawShipwreck(bowX, bowY, lightX, lightY) {
+    // 沉船船头在 (700, 5000)，船体向左延伸并下沉入海底，只有靠近光的一侧看得清
+    ctx.save();
+
+    // 沉船船体剪影（从 x=140 延伸到船头尖端 bowX=700, bowY=5000）
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(140, 5280);
+    ctx.lineTo(220, 4980);
+    ctx.lineTo(540, 4990);
+    ctx.quadraticCurveTo(640, 4996, bowX, bowY);
+    ctx.quadraticCurveTo(665, 5130, 585, 5270);
+    ctx.closePath();
+
+    // 用以灯笼鱼光源为中心的径向渐变着色，使靠近光的一侧船头清晰可见，远离光处隐入黑暗
+    const hullGrad = ctx.createRadialGradient(lightX, lightY, 40, lightX, lightY, 560);
+    hullGrad.addColorStop(0, "#8FA9AC");
+    hullGrad.addColorStop(0.45, "#5E7880");
+    hullGrad.addColorStop(0.78, "#2B3D47");
+    hullGrad.addColorStop(1, "#101A24");
+    ctx.fillStyle = hullGrad;
+    ctx.fill();
+
+    // 船头斜桅（重叠船头 > 24px）
+    ctx.strokeStyle = hullGrad;
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(645, 5016);
+    ctx.lineTo(790, 4938);
+    ctx.stroke();
+
+    // 船体木板横缝与舷窗（同样只在受光区域清晰）
+    ctx.clip();
+    ctx.strokeStyle = "rgba(186, 224, 214, 0.22)";
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i < 6; i++) {
+      const yOff = 5026 + i * 36;
+      ctx.beginPath();
+      ctx.moveTo(340, yOff + 24);
+      ctx.quadraticCurveTo(540, yOff + 8, 690, yOff - 6);
+      ctx.stroke();
+    }
+
+    // 船头受光舷窗
+    const ports = [[612, 5058], [546, 5066], [480, 5074]];
+    for (const [px, py] of ports) {
+      ctx.fillStyle = "#081018";
+      ctx.beginPath();
+      ctx.arc(px, py, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(182, 222, 212, 0.34)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // 船头立柱高光缘
+    ctx.strokeStyle = "rgba(218, 245, 232, 0.55)";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(552, 4992);
+    ctx.quadraticCurveTo(640, 4996, bowX, bowY);
+    ctx.quadraticCurveTo(676, 5080, 628, 5176);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // 海底泥沙坡（画到画面外，压在船底前面，船像陷在沙里）
+    ctx.fillStyle = "#04080F";
+    ctx.beginPath();
+    ctx.moveTo(-40, 5220);
+    ctx.quadraticCurveTo(540, 5170, 1080, 5245);
+    ctx.quadraticCurveTo(1560, 5290, 1960, 5230);
+    ctx.lineTo(1960, 5500);
+    ctx.lineTo(-40, 5500);
+    ctx.closePath();
+    ctx.fill();
+
+    // 船头栏杆（受光边缘）
+    ctx.strokeStyle = "rgba(195, 232, 220, 0.36)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(520, 4990);
+    ctx.lineTo(520, 4956);
+    ctx.lineTo(682, 4968);
+    ctx.lineTo(682, 5000);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawAnglerfish(cx, cy, t) {
+    // 发光鱼宽 260（x: cx-130..cx+130），中心 (1200, 4760)，朝左
+    const hover = Math.sin(t * 2.2) * 5;
+    const lureBob = Math.sin(t * 3.1) * 4;
+    const pulse = 0.92 + 0.08 * Math.sin(t * 4.2);
+
+    const lureX = cx - 210;
+    const lureY = cy + 62 + hover + lureBob;
+
+    // 1. 先绘制沉船，使其被灯笼鱼的光源照亮
+    drawShipwreck(700, 5000, lureX, lureY);
+
+    // 2. 光源照亮水体与船头的柔和光晕（无刺眼霓虹描边）
+    const lightGrad = ctx.createRadialGradient(lureX, lureY, 8, lureX, lureY, 470 * pulse);
+    lightGrad.addColorStop(0, "rgba(232, 252, 228, 0.58)");
+    lightGrad.addColorStop(0.16, "rgba(164, 230, 212, 0.24)");
+    lightGrad.addColorStop(0.48, "rgba(62, 138, 138, 0.09)");
+    lightGrad.addColorStop(1, "rgba(5, 11, 20, 0)");
+    ctx.fillStyle = lightGrad;
+    ctx.beginPath();
+    ctx.arc(lureX, lureY, 470 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3. 发光鱼主体
+    ctx.save();
+    ctx.translate(cx, cy + hover);
+
+    // 尾鳍（与身体重叠 > 14px，右端 +130）
+    ctx.fillStyle = "#16242E";
+    ctx.beginPath();
+    ctx.moveTo(78, -6);
+    ctx.lineTo(130, -40);
+    ctx.quadraticCurveTo(118, 0, 130, 42);
+    ctx.lineTo(78, 14);
+    ctx.closePath();
+    ctx.fill();
+
+    // 背鳍与臀鳍（与身体重叠 > 12px）
+    ctx.fillStyle = "#1A2B36";
+    ctx.beginPath();
+    ctx.moveTo(16, -42);
+    ctx.quadraticCurveTo(54, -74, 80, -34);
+    ctx.lineTo(24, -22);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(22, 42);
+    ctx.quadraticCurveTo(56, 72, 82, 34);
+    ctx.lineTo(26, 22);
+    ctx.closePath();
+    ctx.fill();
+
+    // 圆厚鱼身（左端 -112，右端 +92）
+    const bodyGrad = ctx.createRadialGradient(-105, 8, 18, 0, 0, 165);
+    bodyGrad.addColorStop(0, "#3C5A62");
+    bodyGrad.addColorStop(0.45, "#1E303B");
+    bodyGrad.addColorStop(1, "#0C151D");
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.ellipse(-6, 4, 102, 66, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 张开的大嘴暗腔
+    ctx.fillStyle = "#081016";
+    ctx.beginPath();
+    ctx.moveTo(-104, 12);
+    ctx.quadraticCurveTo(-64, 4, -46, 30);
+    ctx.quadraticCurveTo(-72, 54, -108, 36);
+    ctx.closePath();
+    ctx.fill();
+
+    // 尖牙（受灯笼光映亮）
+    ctx.fillStyle = "#CBE3DC";
+    const teeth = [
+      [-100, 16, -96, 30, -90, 17],
+      [-86, 15, -82, 28, -77, 16],
+      [-72, 17, -69, 27, -64, 19],
+      [-102, 37, -96, 24, -91, 38],
+      [-86, 40, -81, 27, -76, 40],
+      [-70, 40, -66, 30, -62, 39]
+    ];
+    for (const [x1, y1, x2, y2, x3, y3] of teeth) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.lineTo(x3, y3);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 胸鳍
+    ctx.fillStyle = "#1D303A";
+    ctx.beginPath();
+    ctx.ellipse(6, 30, 24, 12, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 眼睛
+    ctx.fillStyle = "#A9D2C8";
+    ctx.beginPath();
+    ctx.arc(-62, -16, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#081016";
+    ctx.beginPath();
+    ctx.arc(-64, -16, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 额头钓竿（从额头插入鱼身重叠 > 12px，伸向发光诱饵）
+    ctx.strokeStyle = "#4F7478";
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-66, -42);
+    ctx.bezierCurveTo(-112, -102, -198, -60, -210, 56 + lureBob);
+    ctx.stroke();
+
+    // 发光诱饵本体
+    ctx.fillStyle = "#E8FCE2";
+    ctx.beginPath();
+    ctx.ellipse(-210, 62 + lureBob, 11, 14, 0.12, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(-211, 60 + lureBob, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function updateDepthDisplay(meters, p) {
+    const str = String(meters);
+    let html = "";
+    for (let i = 0; i < str.length; i++) {
+      html += `<span class="depth-digit">${str[i]}</span>`;
+    }
+    depthNumEl.innerHTML = html;
+    // 在浅色天空时底框稍深，深海时底框透明化更自然
+    const bgAlpha = 0.38 * (1 - clamp(p * 3.5)) + 0.14 * clamp(p * 3.5);
+    hudEl.style.background = `rgba(8, 22, 34, ${bgAlpha.toFixed(3)})`;
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 0-1s 停在海面 (s=0)，1-8s 滚动到 4320，8-10s 停在海底 (s=4320)
+    const p = easeInOut(span(t, 1, 8));
+    const s = MAX_SCROLL * p;
+    const depthMeters = Math.round((s / MAX_SCROLL) * 4000 / 10) * 10;
+
+    // 清空背景
+    ctx.fillStyle = "#050B14";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 页面坐标系平移 -s
+    ctx.save();
+    ctx.translate(0, -s);
+
+    // 天空（向上画到页面外，确保不露白边）
+    ctx.fillStyle = "#CFE6EE";
+    ctx.fillRect(-20, -120, 1960, SURFACE_Y + 130);
+
+    // 太阳与几朵淡云
+    drawSun(580, 190);
+    drawCloud(960, 150, 0.95);
+    drawCloud(1520, 215, 0.78);
+
+    // 连续深海渐变（从海面 y=420 到 y=5500，无断层）
+    const seaGrad = ctx.createLinearGradient(0, SURFACE_Y, 0, PAGE_H);
+    seaGrad.addColorStop(0.00, "#7CC0D6");
+    seaGrad.addColorStop(0.18, "#4B97B3");
+    seaGrad.addColorStop(0.42, "#1F5C7A");
+    seaGrad.addColorStop(0.70, "#0D293D");
+    seaGrad.addColorStop(0.88, "#071422");
+    seaGrad.addColorStop(1.00, "#050B14");
+    ctx.fillStyle = seaGrad;
+    ctx.fillRect(-20, SURFACE_Y, 1960, PAGE_H - SURFACE_Y + 160);
+
+    // 浅海光柱（随深度自然消散）
+    const beamGrad = ctx.createLinearGradient(0, SURFACE_Y, 0, 1750);
+    beamGrad.addColorStop(0, "rgba(218, 245, 255, 0)");
+    beamGrad.addColorStop(0.1, "rgba(218, 245, 255, 0.2)");
+    beamGrad.addColorStop(0.55, "rgba(160, 220, 238, 0.07)");
+    beamGrad.addColorStop(1, "rgba(31, 92, 122, 0)");
+    ctx.fillStyle = beamGrad;
+    const beams = [[360, 120, 240], [780, 160, 320], [1340, 140, 260]];
+    for (const [bx, w1, w2] of beams) {
+      ctx.beginPath();
+      ctx.moveTo(bx, SURFACE_Y);
+      ctx.lineTo(bx + w1, SURFACE_Y);
+      ctx.lineTo(bx + w2 + 120, 1750);
+      ctx.lineTo(bx - 60, 1750);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 小船（在海面上）
+    drawBoat(1250, 400, t);
+
+    // 海面波纹线（略盖住船底吃水线）
+    ctx.fillStyle = "rgba(124, 192, 214, 0.82)";
+    ctx.beginPath();
+    ctx.moveTo(-20, SURFACE_Y + 2);
+    for (let x = -20; x <= 1940; x += 60) {
+      const wy = SURFACE_Y + Math.sin(x * 0.012 + t * 2.4) * 5;
+      ctx.lineTo(x, wy);
+    }
+    ctx.lineTo(1940, SURFACE_Y + 34);
+    ctx.lineTo(-20, SURFACE_Y + 34);
+    ctx.closePath();
+    ctx.fill();
+
+    // 微弱水下悬浮颗粒
+    for (const [px, py, pr] of PARTICLES) {
+      const fade = clamp(1 - (py - 420) / 4200);
+      ctx.fillStyle = `rgba(206, 235, 245, ${(0.08 + 0.16 * fade).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py + Math.sin(t * 1.2 + px) * 6, pr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 第一种动物：14 条小鱼（页面 y=1300）
+    for (const f of FISH_SCHOOL) {
+      drawSmallFish(f.x, f.y, f.s, f.p, t);
+    }
+
+    // 第二种动物：海龟（宽 300，页面 y=2200，左侧）
+    drawTurtle(560, 2200, t);
+
+    // 第三种动物：抹香鲸（宽 900，页面 y=3300，右侧）
+    drawWhale(1260, 3300, t);
+
+    // 第四种动物：发光鱼（宽 260，页面 y=4760，中心 x=1200）及被照亮的沉船船头 (700, 5000)
+    drawAnglerfish(1200, 4760, t);
+
+    ctx.restore();
+
+    // 右侧固定滚动条（x=1890，轨道宽 10，滑块高 160）
+    const trackX = 1885;
+    const trackY = 40;
+    const trackH = 1000;
+    const thumbH = 160;
+    const thumbY = trackY + (trackH - thumbH) * p;
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.18)";
+    ctx.beginPath();
+    ctx.roundRect(trackX, trackY, 10, trackH, 5);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.84)";
+    ctx.beginPath();
+    ctx.roundRect(trackX, thumbY, 10, thumbH, 5);
+    ctx.fill();
+
+    // 左上角深度数字
+    updateDepthDisplay(depthMeters, p);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>换个远近藏住剪口</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #DDE3DC; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 11;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  // Draw the workshop tool wall + mechanic in world coordinates (1920x1080 space)
+  // Oversized wall ensures 1.45x zoom NEVER exposes any edge!
+  function drawMechanicScene(headOffsetX, headTiltDeg, mouthOpen, zoomScale) {
+    ctx.save();
+
+    // Base head center at (960, 380) in unzoomed frame; actual head center is (960 + headOffsetX, 380)
+    const faceX = 960 + headOffsetX;
+    const faceY = 380;
+
+    if (zoomScale > 1.01) {
+      // Scale 1.45x centered on the face, placing face nicely in upper-middle center (960, 400)
+      ctx.translate(960, 400);
+      ctx.scale(zoomScale, zoomScale);
+      ctx.translate(-faceX, -faceY);
+    }
+
+    // 1. Oversized workshop wall (#DDE3DC) & pegboard (#CED6CD)
+    ctx.fillStyle = '#DDE3DC';
+    ctx.fillRect(-500, -400, 2920, 1880);
+
+    // Pegboard panel behind mechanic
+    ctx.fillStyle = '#CED6CD';
+    ctx.fillRect(-360, -180, 2640, 960);
+    ctx.strokeStyle = '#9EAB9D';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(-360, -180, 2640, 960);
+
+    // Pegboard hole grid (deterministic, subtle)
+    ctx.fillStyle = '#B2BEB0';
+    for (let px = -240; px <= 2160; px += 90) {
+      for (let py = -90; py <= 700; py += 90) {
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Hanging tools on left & right of pegboard (clear silhouettes, muted dark gray-blue)
+    ctx.fillStyle = '#75827C';
+    ctx.strokeStyle = '#5D6963';
+    ctx.lineWidth = 4;
+
+    // Left wrench 1 (x=310)
+    ctx.fillRect(298, 180, 24, 210);
+    ctx.beginPath(); ctx.arc(310, 178, 28, 0.35 * Math.PI, 1.65 * Math.PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(310, 392, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#CED6CD';
+    ctx.beginPath(); ctx.arc(310, 392, 10, 0, Math.PI * 2); ctx.fill();
+
+    // Left wrench 2 (x=420)
+    ctx.fillStyle = '#75827C';
+    ctx.fillRect(410, 220, 20, 165);
+    ctx.beginPath(); ctx.arc(420, 218, 24, 0.35 * Math.PI, 1.65 * Math.PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(420, 386, 18, 0, Math.PI * 2); ctx.fill();
+
+    // Left screwdriver (x=520)
+    ctx.fillStyle = '#B86A4B';
+    ctx.beginPath(); ctx.roundRect(504, 185, 32, 84, 10); ctx.fill();
+    ctx.fillStyle = '#75827C';
+    ctx.fillRect(516, 265, 8, 125);
+
+    // Right bicycle gear ring (x=1480, y=280)
+    ctx.strokeStyle = '#6B7872';
+    ctx.lineWidth = 18;
+    ctx.beginPath(); ctx.arc(1480, 280, 76, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 7;
+    for (let a = 0; a < 5; a++) {
+      const rad = a * Math.PI * 2 / 5;
+      ctx.beginPath();
+      ctx.moveTo(1480, 280);
+      ctx.lineTo(1480 + Math.cos(rad) * 72, 280 + Math.sin(rad) * 72);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#CED6CD';
+    ctx.beginPath(); ctx.arc(1480, 280, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.stroke();
+
+    // Right pliers & oil can shelf (x=1630)
+    ctx.fillStyle = '#6B7872';
+    ctx.fillRect(1615, 210, 14, 175);
+    ctx.fillRect(1635, 210, 14, 175);
+    ctx.fillStyle = '#B86A4B';
+    ctx.fillRect(1612, 300, 18, 90);
+    ctx.fillRect(1634, 300, 18, 90);
+
+    // Lower workbench strip
+    ctx.fillStyle = '#B9C3B8';
+    ctx.fillRect(-500, 780, 2920, 700);
+    ctx.fillStyle = '#9EA99D';
+    ctx.fillRect(-500, 780, 2920, 14);
+
+    // 2. Mechanic half-body (blue work uniform #395C82, head diameter 230 -> radius 115)
+    const bodyX = 960 + headOffsetX * 0.45;
+    // Shoulders & torso (overlaps neck & extends below frame cleanly)
+    ctx.fillStyle = '#395C82';
+    ctx.beginPath();
+    ctx.roundRect(bodyX - 240, 515, 480, 620, [130, 130, 0, 0]);
+    ctx.fill();
+    ctx.strokeStyle = '#2A4563';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Shirt center placket & chest pocket
+    ctx.strokeStyle = '#2A4563';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(bodyX, 535);
+    ctx.lineTo(bodyX, 1100);
+    ctx.stroke();
+    ctx.fillStyle = '#2F4E70';
+    ctx.beginPath();
+    ctx.roundRect(bodyX + 66, 620, 96, 108, 10);
+    ctx.fill();
+    // Pocket pen/gauge
+    ctx.fillStyle = '#D9B85B';
+    ctx.fillRect(bodyX + 86, 598, 12, 32);
+
+    // Collar flaps
+    ctx.fillStyle = '#4B729C';
+    ctx.beginPath();
+    ctx.moveTo(bodyX - 66, 518);
+    ctx.lineTo(bodyX - 18, 590);
+    ctx.lineTo(bodyX - 88, 578);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(bodyX + 66, 518);
+    ctx.lineTo(bodyX + 18, 590);
+    ctx.lineTo(bodyX + 88, 578);
+    ctx.closePath();
+    ctx.fill();
+
+    // Neck (overlaps head & torso >= 20px)
+    ctx.fillStyle = '#E6BA97';
+    ctx.fillRect(faceX - 36, 466, 72, 86);
+
+    // Head (center faceX, faceY=380, diameter 230 -> radius 115, tilted by headTiltDeg)
+    ctx.save();
+    ctx.translate(faceX, faceY);
+    ctx.rotate(headTiltDeg * Math.PI / 180);
+
+    // Ears
+    ctx.fillStyle = '#EBBF9D';
+    ctx.beginPath();
+    ctx.arc(-112, 6, 22, 0, Math.PI * 2);
+    ctx.arc(112, 6, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Face circle (radius 115 -> diameter 230)
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(0, 0, 115, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Short neat hair + work cap brim
+    ctx.fillStyle = '#2E2926';
+    ctx.beginPath();
+    ctx.arc(0, -18, 116, Math.PI * 1.02, Math.PI * 1.98);
+    ctx.quadraticCurveTo(42, -72, 0, -64);
+    ctx.quadraticCurveTo(-42, -72, -115, -20);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eyebrows
+    ctx.strokeStyle = '#2E2926';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-62, -32); ctx.lineTo(-24, -36);
+    ctx.moveTo(24, -36); ctx.lineTo(62, -32);
+    ctx.stroke();
+
+    // Eyes looking straight at camera
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(-42, -8, 15, 0, Math.PI * 2);
+    ctx.arc(42, -8, 15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#221E1C';
+    ctx.beginPath();
+    ctx.arc(-42, -8, 8, 0, Math.PI * 2);
+    ctx.arc(42, -8, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(-45, -11, 3, 0, Math.PI * 2);
+    ctx.arc(39, -11, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Nose
+    ctx.strokeStyle = '#D4A582';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -10);
+    ctx.lineTo(-5, 22);
+    ctx.lineTo(9, 25);
+    ctx.stroke();
+
+    // Talking mouth (opens & closes smoothly)
+    const mh = 6 + mouthOpen * 16;
+    ctx.fillStyle = '#B85348';
+    ctx.beginPath();
+    ctx.ellipse(0, 56, 26, mh, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (mouthOpen > 0.25) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(-16, 56 - mh + 2, 32, 6);
+    }
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawScissorsBadge(cx, cy, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+
+    // Subtle pill backing
+    ctx.fillStyle = 'rgba(34, 46, 42, 0.85)';
+    ctx.beginPath();
+    ctx.roundRect(-52, -26, 104, 52, 26);
+    ctx.fill();
+
+    // Crisp scissor icon
+    ctx.strokeStyle = '#F5F0E6';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    // Two blades crossing
+    ctx.beginPath();
+    ctx.moveTo(-12, 6); ctx.lineTo(24, -12);
+    ctx.moveTo(-12, -6); ctx.lineTo(24, 12);
+    ctx.stroke();
+    // Two handle rings
+    ctx.beginPath();
+    ctx.arc(-20, -10, 8, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-20, 10, 8, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawOverlayUI(tagText, subtitle, showScissorAlpha) {
+    // Top-left label tag
+    ctx.fillStyle = 'rgba(30, 44, 40, 0.86)';
+    ctx.beginPath();
+    ctx.roundRect(100, 40, tagText.length * 46 + 56, 76, 12);
+    ctx.fill();
+    ctx.font = `700 44px ${FONT}`;
+    ctx.fillStyle = '#F5F2EB';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tagText, 128, 78);
+
+    // Scissor cut indicator (0.4s at cut moment, above subtitle)
+    if (showScissorAlpha > 0.01) {
+      drawScissorsBadge(960, 864, showScissorAlpha);
+    }
+
+    // Bottom subtitle at y=960, font size 60
+    if (subtitle) {
+      ctx.font = `700 60px ${FONT}`;
+      const tw = ctx.measureText(subtitle).width;
+      ctx.fillStyle = 'rgba(26, 36, 33, 0.76)';
+      ctx.beginPath();
+      ctx.roundRect(960 - tw / 2 - 36, 916, tw + 72, 88, 14);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(subtitle, 960, 960);
+    }
+  }
+
+  // Draw 4-panel comparison summary at 9.8-11.0s (each 420x236)
+  function drawComparisonBoard() {
+    ctx.fillStyle = '#DDE3DC';
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    const fw = 420, fh = 236;
+    const scale = fw / 1920;
+
+    const panels = [
+      // Top row: 直接剪 ("跳了一下")
+      { x: 430, y: 170, dx: -40, tilt: -4, zoom: 1.0,  cap: '剪口前' },
+      { x: 1070, y: 170, dx: 40,  tilt: 3,  zoom: 1.0,  cap: '剪口后（同景别）' },
+      // Bottom row: 换了远近再接 ("接住了")
+      { x: 430, y: 610, dx: -40, tilt: -4, zoom: 1.0,  cap: '剪口前' },
+      { x: 1070, y: 610, dx: 40,  tilt: 3,  zoom: 1.45, cap: '剪口后（放大1.45倍）' }
+    ];
+
+    // Row group headers & verdict labels
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 44px ${FONT}`;
+    ctx.fillStyle = '#2B3632';
+    ctx.fillText('直接剪', 150, 288);
+    ctx.fillText('换了远近再接', 120, 728);
+
+    // Verdict pills in middle between left & right frames
+    const drawRowArrow = (yMid, label, color) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(884, yMid);
+      ctx.lineTo(1032, yMid);
+      ctx.lineTo(1014, yMid - 14);
+      ctx.moveTo(1032, yMid);
+      ctx.lineTo(1014, yMid + 14);
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(880, yMid - 72, 160, 52, 26);
+      ctx.fill();
+      ctx.font = `700 30px ${FONT}`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 960, yMid - 46);
+    };
+
+    drawRowArrow(288, '跳了一下', '#C44536');
+    drawRowArrow(728, '接住了', '#2E7D4F');
+
+    for (let i = 0; i < panels.length; i++) {
+      const p = panels[i];
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(p.x, p.y, fw, fh);
+      ctx.clip();
+      ctx.translate(p.x, p.y);
+      ctx.scale(scale, scale);
+      drawMechanicScene(p.dx, p.tilt, 0.35, p.zoom);
+      ctx.restore();
+
+      // Frame border
+      ctx.strokeStyle = i < 2 ? '#C44536' : '#2E7D4F';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(p.x, p.y, fw, fh);
+
+      // Small caption below frame
+      ctx.font = `600 28px ${FONT}`;
+      ctx.fillStyle = '#3C4A45';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(p.cap, p.x + fw / 2, p.y + fh + 14);
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t < 4.5) {
+      // PASS 1 (0 - 4.5s): "直接剪", cut at 2.25s, same 1.0x scale -> visible head jump!
+      const isAfter = t >= 2.25;
+      const dx = isAfter ? 40 : -40;
+      const tilt = isAfter ? 3 : -4;
+      const mouth = Math.abs(Math.sin(t * 11.5)) * (t > 0.15 && t < 4.35 ? 1 : 0);
+      drawMechanicScene(dx, tilt, mouth, 1.0);
+
+      const sub = isAfter ? '再上一点油就好' : '链条要每个月擦一次';
+      const scAlpha = (t >= 2.25 && t <= 2.65) ? 1 : 0;
+      drawOverlayUI('直接剪', sub, scAlpha);
+
+    } else if (t < 5.0) {
+      // 0.5s clean pause between Pass 1 and Pass 2
+      ctx.fillStyle = '#DDE3DC';
+      ctx.fillRect(-10, -10, 1940, 1100);
+
+    } else if (t < 9.5) {
+      // PASS 2 (5.0 - 9.5s, identical 4.5s): "换了远近再接", cut at 7.25s -> zoom 1.45x centered on face!
+      const lt = t - 5.0;
+      const isAfter = lt >= 2.25;
+      const dx = isAfter ? 40 : -40;
+      const tilt = isAfter ? 3 : -4;
+      const zoom = isAfter ? 1.45 : 1.0;
+      const mouth = Math.abs(Math.sin(lt * 11.5)) * (lt > 0.15 && lt < 4.35 ? 1 : 0);
+      drawMechanicScene(dx, tilt, mouth, zoom);
+
+      const sub = isAfter ? '再上一点油就好' : '链条要每个月擦一次';
+      const scAlpha = (lt >= 2.25 && lt <= 2.65) ? 1 : 0;
+      drawOverlayUI('换了远近再接', sub, scAlpha);
+
+    } else if (t < 9.6) {
+      // Brief clean breath before 4-panel board
+      ctx.fillStyle = '#DDE3DC';
+      ctx.fillRect(-10, -10, 1940, 1100);
+
+    } else {
+      // 9.85 - 11.0s: 4-panel comparison static
+      drawComparisonBoard();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

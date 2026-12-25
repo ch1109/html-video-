@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>影子先走到下一场</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #D8D3C5; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  let ctx = canvas.getContext('2d');
+  // 影子先在另一张画布上画实，再整张变淡，重叠的地方才不会一块深一块浅
+  const layer = document.createElement('canvas');
+  layer.width = 1920; layer.height = 1080;
+  const lctx = layer.getContext('2d');
+  function flat(alpha, draw) {
+    if (alpha <= 0.001) return;
+    const main = ctx;
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.globalAlpha = 1;
+    lctx.clearRect(0, 0, 1920, 1080);
+    lctx.setTransform(main.getTransform());
+    ctx = lctx;
+    draw();
+    ctx = main;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(layer, 0, 0);
+    ctx.restore();
+  }
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  function lerpHex(h1, h2, p) {
+    const a = parseInt(h1.slice(1), 16);
+    const b = parseInt(h2.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, p));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, p));
+    const bl = Math.round(lerp(a & 255, b & 255, p));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  // Draw the continuous 3840px wide world background (office #D8D3C5 -> 400px smooth blend -> brick wall #C98663)
+  function drawWorldBackground() {
+    // Office left half (x=-100..1720)
+    ctx.fillStyle = '#D8D3C5';
+    ctx.fillRect(-100, -10, 1830, 880);
+
+    // Smooth 400px transition band (x=1720..2120)
+    const wallGrad = ctx.createLinearGradient(1720, 0, 2120, 0);
+    wallGrad.addColorStop(0, '#D8D3C5');
+    wallGrad.addColorStop(1, '#C98663');
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(1720, -10, 400, 880);
+
+    // Evening brick wall right half (x=2120..3960)
+    ctx.fillStyle = '#C98663';
+    ctx.fillRect(2120, -10, 1840, 880);
+
+    // Brick seams fading in smoothly from x=1740 to x=2160 and continuing to 3920!
+    const brickH = 44, brickW = 112;
+    ctx.lineWidth = 3;
+    for (let row = 0; row * brickH < 860; row++) {
+      const y = row * brickH;
+      const offset = (row % 2) * (brickW / 2);
+      for (let bx = 1720 - offset; bx < 3940; bx += brickW) {
+        const brickAlpha = clamp((bx - 1720) / 400);
+        if (brickAlpha <= 0.02) continue;
+        ctx.strokeStyle = `rgba(148, 88, 56, ${0.42 * brickAlpha})`;
+        ctx.strokeRect(bx, y, brickW, brickH);
+        // Subtle warm brick shade variation (deterministic)
+        if ((row * 7 + Math.floor(bx / brickW) * 3) % 5 === 0) {
+          ctx.fillStyle = `rgba(165, 96, 62, ${0.18 * brickAlpha})`;
+          ctx.fillRect(bx + 2, y + 2, brickW - 4, brickH - 4);
+        }
+      }
+    }
+
+    // Office window & clock on left office wall (purely decorative, subtle)
+    ctx.fillStyle = '#EAE6DB';
+    ctx.fillRect(140, 140, 260, 310);
+    ctx.strokeStyle = '#B5B0A2';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(140, 140, 260, 310);
+    // Warm afternoon diagonal sunlight shaft from left window toward desk & shadow
+    ctx.fillStyle = 'rgba(255, 240, 200, 0.18)';
+    ctx.beginPath();
+    ctx.moveTo(400, 140);
+    ctx.lineTo(1180, 860);
+    ctx.lineTo(680, 860);
+    ctx.lineTo(140, 450);
+    ctx.closePath();
+    ctx.fill();
+
+    // Continuous ground at y=860 across entire 3840px world
+    const floorGrad = ctx.createLinearGradient(1720, 0, 2120, 0);
+    floorGrad.addColorStop(0, '#BEB7A8');
+    floorGrad.addColorStop(1, '#B3997A');
+    ctx.fillStyle = '#BEB7A8';
+    ctx.fillRect(-100, 860, 1830, 240);
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(1720, 860, 400, 240);
+    ctx.fillStyle = '#B3997A';
+    ctx.fillRect(2120, 860, 1840, 240);
+
+    // Crisp ground horizon line y=860
+    ctx.fillStyle = 'rgba(78, 64, 50, 0.25)';
+    ctx.fillRect(-100, 860, 4060, 5);
+  }
+
+  // Sleeping office worker resting head on desk (head center 520, 560, desk top y=700) — NEVER MOVES!
+  function drawSleepingWorker() {
+    // Office chair behind person
+    ctx.fillStyle = '#5C646B';
+    ctx.fillRect(304, 540, 26, 320);
+    ctx.fillRect(304, 710, 118, 22);
+
+    // Person slumped forward resting on desk (head at 520, 560; facing right)
+    // Torso slumped forward (slate shirt #52687A)
+    ctx.fillStyle = '#52687A';
+    ctx.beginPath();
+    ctx.moveTo(334, 675);
+    ctx.quadraticCurveTo(364, 550, 488, 566);
+    ctx.lineTo(496, 686);
+    ctx.lineTo(346, 710);
+    ctx.closePath();
+    ctx.fill();
+
+    // Resting arms folded on desk y=680
+    ctx.strokeStyle = '#465B6B';
+    ctx.lineWidth = 34;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(436, 610);
+    ctx.lineTo(548, 682);
+    ctx.lineTo(618, 682);
+    ctx.stroke();
+
+    // Head resting on arms at (520, 560), radius 56
+    ctx.fillStyle = '#F2C9A6';
+    ctx.beginPath();
+    ctx.arc(520, 560, 56, 0, Math.PI * 2);
+    ctx.fill();
+    // Hair
+    ctx.fillStyle = '#2F2823';
+    ctx.beginPath();
+    ctx.arc(510, 552, 57, Math.PI * 0.65, Math.PI * 1.95);
+    ctx.fill();
+    // Closed tired eye facing right
+    ctx.strokeStyle = '#3A322C';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(544, 564, 10, 0.1 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    // Office desk (top y=700, legs to floor y=860)
+    ctx.fillStyle = '#8C745B';
+    ctx.fillRect(380, 718, 24, 142);
+    ctx.fillRect(720, 718, 24, 142);
+    ctx.fillStyle = '#A88E72';
+    ctx.beginPath();
+    ctx.roundRect(356, 696, 412, 26, 6);
+    ctx.fill();
+    // Closed laptop & coffee mug on right side of desk
+    ctx.fillStyle = '#6E7780';
+    ctx.fillRect(620, 682, 92, 14);
+    ctx.fillStyle = '#EAE4D8';
+    ctx.fillRect(726, 662, 26, 34);
+  }
+
+  // Seated wall shadow silhouette at (980, 480) that stands up smoothly (standP: 0 -> 1)
+  function drawSeatedWallShadow(alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#4A463F';
+
+    // Slumped torso + head matching the worker, slightly larger, projected on wall at (980, 480)
+    ctx.beginPath();
+    ctx.moveTo(790, 650);
+    ctx.quadraticCurveTo(830, 485, 975, 500);
+    ctx.lineTo(1065, 635);
+    ctx.lineTo(800, 665);
+    ctx.closePath();
+    ctx.fill();
+
+    // Head circle at (980, 480), radius 66
+    ctx.beginPath();
+    ctx.arc(980, 480, 66, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Desk shadow block beneath
+    ctx.fillRect(820, 648, 300, 32);
+    ctx.fillRect(845, 676, 22, 184);
+    ctx.fillRect(1075, 676, 22, 184);
+    ctx.restore();
+  }
+
+  // Shared standing/walking/kicking figure (height 620, feet at y=860, head top at y=240)
+  // EXACT same silhouette for BOTH shadow (colorFaceP=0, colorClothP=0) and full-color person (1, 1)!
+  function drawHeroFigure(x, standP, stretchP, walkPhase, kickP, colorFaceP, colorClothP, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+
+    // Overall opacity blends from shadow 0.55 -> solid 1.0 as color enters
+    const baseAlpha = 1;
+    ctx.globalAlpha = baseAlpha;
+
+    const shadowC = '#4A463F';
+    const skinC   = lerpHex(shadowC, '#F2C9A6', colorFaceP);
+    const hairC   = lerpHex(shadowC, '#2F2823', colorFaceP);
+    const shirtC  = lerpHex(shadowC, '#52687A', colorClothP);
+    const pantsC  = lerpHex(shadowC, '#39424D', colorClothP);
+    const shoeC   = lerpHex(shadowC, '#EAE4D8', colorClothP);
+
+    const stride = Math.sin(walkPhase) * 42;
+    const bob = Math.abs(Math.sin(walkPhase)) * 8;
+    const crouchY = (1 - standP) * 90;
+
+    // Ground shadow when colored
+    if (colorClothP > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = 0.22 * colorClothP;
+      ctx.fillStyle = '#3B3026';
+      ctx.beginPath();
+      ctx.ellipse(x, 864, 62, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const footY = 860;
+    const hipY = 610 - bob + crouchY;
+    const shY = 382 - bob + crouchY;
+
+    // Back leg
+    ctx.strokeStyle = pantsC;
+    ctx.lineWidth = 34;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 8, hipY);
+    ctx.lineTo(x - 16 - stride * 0.65, footY - 22);
+    ctx.stroke();
+    ctx.fillStyle = shoeC;
+    ctx.beginPath();
+    ctx.roundRect(x - 28 - stride * 0.65, footY - 24, 54, 24, [8, 14, 4, 4]);
+    ctx.fill();
+
+    // Front / kicking leg (swings back then forward to kick soccer ball!)
+    const kickSwing = kickP > 0 ? Math.sin(kickP * Math.PI) * 78 : 0;
+    const kickLift = kickP > 0 ? Math.sin(kickP * Math.PI) * 38 : 0;
+    const fFootX = x + 12 + stride * 0.75 + kickSwing;
+    const fFootY = footY - 22 - kickLift;
+
+    ctx.strokeStyle = pantsC;
+    ctx.lineWidth = 36;
+    ctx.beginPath();
+    ctx.moveTo(x + 8, hipY);
+    ctx.lineTo(fFootX, fFootY);
+    ctx.stroke();
+    ctx.fillStyle = shoeC;
+    ctx.beginPath();
+    ctx.roundRect(fFootX - 10, fFootY - 2, 56, 24, [8, 14, 4, 4]);
+    ctx.fill();
+
+    // Torso (overlaps hips & neck >= 16px)
+    ctx.fillStyle = shirtC;
+    ctx.beginPath();
+    ctx.roundRect(x - 42, shY - 12, 86, 250, [34, 34, 14, 14]);
+    ctx.fill();
+
+    // Neck
+    ctx.fillStyle = skinC;
+    ctx.fillRect(x - 14, shY - 46, 28, 44);
+
+    // Head facing RIGHT (center x+4, y = shY - 88, radius 48 -> top at y=246 when standing)
+    const hx = x + 4, hy = shY - 88;
+    ctx.fillStyle = skinC;
+    ctx.beginPath();
+    ctx.arc(hx, hy, 48, 0, Math.PI * 2);
+    ctx.fill();
+    // Nose profile on right
+    ctx.beginPath();
+    ctx.moveTo(hx + 44, hy - 6);
+    ctx.lineTo(hx + 56, hy + 5);
+    ctx.lineTo(hx + 43, hy + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Hair cap (same silhouette, colored smoothly with colorFaceP)
+    ctx.fillStyle = hairC;
+    ctx.beginPath();
+    ctx.arc(hx - 5, hy - 8, 49, Math.PI * 0.72, Math.PI * 1.94);
+    ctx.fill();
+
+    // Eye & happy smile appear as face colors in
+    if (colorFaceP > 0.15) {
+      ctx.save();
+      ctx.globalAlpha = colorFaceP;
+      ctx.fillStyle = '#25211E';
+      ctx.beginPath();
+      ctx.arc(hx + 24, hy - 5, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#8C4E42';
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(hx + 24, hy + 14, 12, 0.1 * Math.PI, 0.78 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Arms: big overhead stretch during stretchP > 0, natural walk swing otherwise
+    const armSwing = Math.sin(walkPhase) * 34;
+    if (stretchP > 0.01) {
+      // Stretching arms high overhead & leaning back slightly
+      const reachY = lerp(shY + 120, shY - 145, stretchP);
+      const reachX = lerp(x + 12, x - 34, stretchP);
+      ctx.strokeStyle = shirtC;
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x + 4, shY + 26);
+      ctx.quadraticCurveTo(x + 28, (shY + reachY) * 0.5, reachX, reachY);
+      ctx.stroke();
+      ctx.fillStyle = skinC;
+      ctx.beginPath();
+      ctx.arc(reachX, reachY, 15, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = shirtC;
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x + 4, shY + 28);
+      ctx.lineTo(x + 4 - armSwing - kickSwing * 0.35, shY + 158);
+      ctx.stroke();
+      ctx.fillStyle = skinC;
+      ctx.beginPath();
+      ctx.arc(x + 4 - armSwing - kickSwing * 0.35, shY + 164, 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  // Three kids waiting to play soccer at world x = 3260, 3450, 3630 (facing LEFT)
+  function drawKid(x, h, shirtC, pantsC) {
+    const s = h / 460;
+    ctx.save();
+    ctx.translate(x, 860);
+    ctx.scale(s, s);
+
+    // Shadow
+    ctx.fillStyle = 'rgba(54, 42, 30, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 44, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legs
+    ctx.fillStyle = pantsC;
+    ctx.beginPath();
+    ctx.roundRect(-24, -180, 22, 168, 10);
+    ctx.roundRect(4, -180, 22, 168, 10);
+    ctx.fill();
+    // Shoes facing left
+    ctx.fillStyle = '#EAE4D8';
+    ctx.beginPath();
+    ctx.roundRect(-36, -20, 38, 20, [10, 6, 4, 4]);
+    ctx.roundRect(-8, -20, 38, 20, [10, 6, 4, 4]);
+    ctx.fill();
+
+    // Torso
+    ctx.fillStyle = shirtC;
+    ctx.beginPath();
+    ctx.roundRect(-36, -342, 72, 178, [28, 28, 10, 10]);
+    ctx.fill();
+
+    // Neck & head facing LEFT
+    ctx.fillStyle = '#E8BE9C';
+    ctx.fillRect(-12, -372, 24, 38);
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(-4, -408, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#332A24';
+    ctx.beginPath();
+    ctx.arc(2, -415, 41, -Math.PI * 0.92, Math.PI * 0.3);
+    ctx.fill();
+    // Happy eye & smile facing left
+    ctx.fillStyle = '#25211E';
+    ctx.beginPath();
+    ctx.arc(-22, -412, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8C4E42';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-22, -396, 10, 0.25 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    // Arm waving gently toward ball
+    ctx.strokeStyle = shirtC;
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.moveTo(-14, -310);
+    ctx.lineTo(-46, -238);
+    ctx.stroke();
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(-48, -234, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Soccer ball diameter 90 (radius 45)
+  function drawSoccerBall(cx, cy, rotRad) {
+    const r = 45;
+    // Shadow
+    ctx.fillStyle = 'rgba(48, 36, 26, 0.22)';
+    ctx.beginPath();
+    ctx.ellipse(cx, 864, 38, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotRad);
+
+    ctx.fillStyle = '#FAF8F2';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#383E45';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Classic pentagon patches so rolling spin is unmistakably visible
+    ctx.fillStyle = '#2D343B';
+    ctx.beginPath();
+    ctx.arc(0, 0, 14, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * 34, Math.sin(a) * 34, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Camera pans smoothly x=0 -> 1920 over 2.0 seconds (3.5-5.5s, ease in-out), ZERO cuts!
+    const camP = ease(span(t, 3.5, 5.5));
+    const camX = camP * 1920;
+
+    ctx.save();
+    ctx.translate(-camX, 0);
+
+    // 1. Continuous 3840px world background (office -> 400px blend -> evening brick wall)
+    drawWorldBackground();
+
+    // 2. Office worker slumped on desk (NEVER moves!)
+    drawSleepingWorker();
+
+    // 3. Three kids at world x=3260..3630
+    drawKid(3320, 440, '#D96B4A', '#3D4F5E');
+    drawKid(3485, 470, '#4E8276', '#464C54');
+    drawKid(3640, 420, '#D9A441', '#3B4859');
+
+    // 4. Shadow timeline:
+    // 0 - 2.0s: Seated wall shadow at (980, 480)
+    // 2.0 - 2.45s: Crossfade/stand-up from seated wall shadow to standing shadow at x=980
+    // 2.45 - 3.25s: Big overhead stretch (stretchP rises & lowers)
+    // 3.30 - 5.40s: Walks 6 steps (6 * 0.35s = 2.1s!) from x=980 to x=2850
+    // 5.60 - 6.20s (0.6s): Morphs from shadow to colored person AT x=2850 (5.6-5.9s face & hands, 5.9-6.2s clothes, ZERO silhouette jump!)
+    // 7.35 - 7.75s: Kicks soccer ball (ball rolls +260px right from 2945 to 3205, stops at 8.4s, still till 9.0s)
+    const standP = ease(span(t, 2.0, 2.5));
+    const stretchP = Math.sin(span(t, 2.45, 3.25) * Math.PI);
+
+    const walkP = span(t, 3.3, 5.4); // exact 2.1s = 6 steps * 0.35s
+    const heroX = lerp(980, 2850, ease(walkP));
+    const walkPhase = walkP > 0 && walkP < 1 ? walkP * Math.PI * 6 : 0;
+
+    const colorFaceP = ease(span(t, 5.6, 5.9));
+    const colorClothP = ease(span(t, 5.9, 6.2));
+
+    const kickP = span(t, 7.35, 7.75);
+    const ballRollP = 1 - Math.pow(1 - span(t, 7.52, 8.35), 2.5);
+    const ballX = 2945 + ballRollP * 260; // rolls exactly 260px right and stops!
+
+    // Draw seated shadow fading out as standing shadow rises at x=980
+    flat(0.55 * (1 - standP), () => drawSeatedWallShadow(1 - standP));
+
+    // Draw hero figure (shadow -> colored person using IDENTICAL silhouette)
+    flat(lerp(0.55, 1, Math.max(colorFaceP, colorClothP)) * standP, () => drawHeroFigure(heroX, standP, stretchP, walkPhase, kickP, colorFaceP, colorClothP, standP));
+
+    // Draw soccer ball (diameter 90, resting at y=815)
+    drawSoccerBall(ballX, 815, ballRollP * Math.PI * 2.2);
+
+    ctx.restore();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

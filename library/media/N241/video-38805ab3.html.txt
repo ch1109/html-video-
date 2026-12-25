@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一粒种子长成树</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EEF0E6; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  // 固定种子 PRNG（仅加载时构建分形树数组，render(t) 只读数组）
+  function makeRng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const rng = makeRng(140502);
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lerpColor(hexA, hexB, k) {
+    const a = hexToRgb(hexA);
+    const b = hexToRgb(hexB);
+    const r = Math.round(lerp(a[0], b[0], k));
+    const g = Math.round(lerp(a[1], b[1], k));
+    const bl = Math.round(lerp(a[2], b[2], k));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  const ROOT_X = 960;
+  const ROOT_Y = 940;
+  const MAX_LEVEL = 9;
+  const LEVEL_STEP = 0.65; // 每层耗时 0.65s，父枝 100% 长完子枝才开始，9层在 1+9*0.65=6.85s 全部长完
+
+  const BRANCHES = [];
+  const FLOWERS = [];
+
+  // 递归生成 9 层分形树（加载时执行一次）
+  function buildTree(x0, y0, angle, len, width, level) {
+    const x1 = x0 + Math.cos(angle) * len;
+    const y1 = y0 + Math.sin(angle) * len;
+
+    // 树色从 #5B4334 到枝头 #8A6B55
+    const color = lerpColor("#5B4334", "#8A6B55", (level - 1) / (MAX_LEVEL - 1));
+    const startT = 1.0 + (level - 1) * LEVEL_STEP;
+    const endT = startT + LEVEL_STEP;
+
+    BRANCHES.push({ x0, y0, x1, y1, width, level, color, startT, endT });
+
+    // 最后两层末端长花（第 8、9 层）
+    if (level >= 8) {
+      const count = level === 9 ? 3 : 2;
+      for (let k = 0; k < count; k++) {
+        const angOff = rng() * Math.PI * 2;
+        const dist = k === 0 ? 2 : 6 + rng() * 10;
+        const fx = x1 + Math.cos(angOff) * dist;
+        const fy = y1 + Math.sin(angOff) * dist;
+        const diam = 16 + rng() * 10; // 直径 16 到 26
+        const rot = rng() * Math.PI * 2;
+        const shade = rng() > 0.45 ? "#EBB7B5" : "#F3CCC9";
+        FLOWERS.push({ x: fx, y: fy, r: diam / 2, rot, shade, startT: 7.0 });
+      }
+    }
+
+    if (level < MAX_LEVEL) {
+      // 子枝从父枝末端往里缩 10 像素（极短末梢不超过父枝 35% 长度），相接无裂缝
+      const retract = Math.min(10, len * 0.35);
+      const nx = x1 - Math.cos(angle) * retract;
+      const ny = y1 - Math.sin(angle) * retract;
+      const nextLen = len * 0.77;
+      const nextWidth = Math.max(1.8, width * 0.7);
+
+      // 左枝偏 24 度，右枝偏 20 度，各加固定 -7 到 7 度小偏差
+      const leftJitter = (rng() * 14 - 7) * Math.PI / 180;
+      const rightJitter = (rng() * 14 - 7) * Math.PI / 180;
+      const leftAngle = angle - (24 * Math.PI / 180) + leftJitter;
+      const rightAngle = angle + (20 * Math.PI / 180) + rightJitter;
+
+      buildTree(nx, ny, leftAngle, nextLen, nextWidth, level + 1);
+      buildTree(nx, ny, rightAngle, nextLen, nextWidth, level + 1);
+    }
+  }
+
+  buildTree(ROOT_X, ROOT_Y, -Math.PI / 2, 230, 34, 1);
+
+  // 检查包围盒并确保整棵树严格落在 x: 460..1460、y >= 120 以内
+  let minX = Infinity, maxX = -Infinity, minY = Infinity;
+  for (const b of BRANCHES) {
+    minX = Math.min(minX, b.x0, b.x1);
+    maxX = Math.max(maxX, b.x0, b.x1);
+    minY = Math.min(minY, b.y0, b.y1);
+  }
+  for (const f of FLOWERS) {
+    minX = Math.min(minX, f.x - f.r);
+    maxX = Math.max(maxX, f.x + f.r);
+    minY = Math.min(minY, f.y - f.r);
+  }
+
+  const maxHalfW = Math.max(ROOT_X - minX, maxX - ROOT_X);
+  const treeH = ROOT_Y - minY;
+  const scaleX = maxHalfW > 480 ? 480 / maxHalfW : 1;
+  const scaleY = treeH > 800 ? 800 / treeH : 1;
+  const fitScale = Math.min(1, scaleX, scaleY);
+
+  if (fitScale < 1) {
+    for (const b of BRANCHES) {
+      b.x0 = ROOT_X + (b.x0 - ROOT_X) * fitScale;
+      b.y0 = ROOT_Y + (b.y0 - ROOT_Y) * fitScale;
+      b.x1 = ROOT_X + (b.x1 - ROOT_X) * fitScale;
+      b.y1 = ROOT_Y + (b.y1 - ROOT_Y) * fitScale;
+    }
+    for (const f of FLOWERS) {
+      f.x = ROOT_X + (f.x - ROOT_X) * fitScale;
+      f.y = ROOT_Y + (f.y - ROOT_Y) * fitScale;
+    }
+  }
+
+  // 计算花的 y 范围，7.0-8.5 秒从下往上依次开放
+  let fMinY = Infinity, fMaxY = -Infinity;
+  for (const f of FLOWERS) {
+    fMinY = Math.min(fMinY, f.y);
+    fMaxY = Math.max(fMaxY, f.y);
+  }
+  for (const f of FLOWERS) {
+    const hNorm = clamp((fMaxY - f.y) / Math.max(1, fMaxY - fMinY)); // 0 在下方 -> 1 在顶部
+    f.startT = lerp(7.0, 8.12, hNorm);
+  }
+
+  // 8.5-10.0 秒三片花瓣从树冠飘落到地面 y=940 后静止
+  const FALLING_PETALS = [
+    { sx: 760,  sy: 390, ex: 685,  ey: 938, t0: 8.50, t1: 9.65, sway: 36, rot0: 0.3 },
+    { sx: 1090, sy: 340, ex: 1175, ey: 940, t0: 8.62, t1: 9.78, sway: -42, rot0: 1.1 },
+    { sx: 910,  sy: 290, ex: 845,  ey: 939, t0: 8.74, t1: 9.85, sway: 30, rot0: 2.0 }
+  ];
+
+  function drawSeed(t) {
+    // 0-1s 地上一粒饱满的褐色种子，0.75-1.0s 顶出嫩芽准备生长
+    const fadeSeed = 1 - span(t, 1.05, 1.45);
+    if (fadeSeed <= 0.001) return;
+
+    ctx.save();
+    ctx.globalAlpha = fadeSeed;
+
+    // 地面小土堆阴影
+    ctx.fillStyle = "rgba(110, 92, 62, 0.25)";
+    ctx.beginPath();
+    ctx.ellipse(ROOT_X, ROOT_Y + 4, 34, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 种子主体（水滴形，有明暗分面）
+    ctx.fillStyle = "#5B4334";
+    ctx.beginPath();
+    ctx.moveTo(ROOT_X, ROOT_Y - 30);
+    ctx.bezierCurveTo(ROOT_X + 20, ROOT_Y - 14, ROOT_X + 18, ROOT_Y + 6, ROOT_X, ROOT_Y + 6);
+    ctx.bezierCurveTo(ROOT_X - 18, ROOT_Y + 6, ROOT_X - 20, ROOT_Y - 14, ROOT_X, ROOT_Y - 30);
+    ctx.closePath();
+    ctx.fill();
+
+    // 种子左侧受光亮斑
+    ctx.fillStyle = "#7D604C";
+    ctx.beginPath();
+    ctx.ellipse(ROOT_X - 5, ROOT_Y - 9, 4.5, 9, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 0.72-1.0s 破土小芽
+    const sprout = out(span(t, 0.72, 1.02));
+    if (sprout > 0.01) {
+      ctx.strokeStyle = "#6B8C52";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(ROOT_X, ROOT_Y - 26);
+      ctx.lineTo(ROOT_X, ROOT_Y - 26 - 20 * sprout);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawBlossom(x, y, r, rot, shade, scale) {
+    if (scale <= 0.01) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(scale, scale);
+
+    // 五瓣樱花/桃花剪影
+    ctx.fillStyle = shade;
+    const pr = r * 0.56;
+    const pd = r * 0.48;
+    for (let i = 0; i < 5; i++) {
+      const a = (Math.PI * 2 / 5) * i;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * pd, Math.sin(a) * pd, pr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 花蕊中心暖点
+    ctx.fillStyle = "#D8898A";
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawPetal(p, t) {
+    if (t < p.t0) return;
+    const u = span(t, p.t0, p.t1);
+    const easedY = easeInOut(u);
+    const x = lerp(p.sx, p.ex, u) + Math.sin(u * Math.PI * 2.5) * p.sway * (1 - u * 0.5);
+    const y = lerp(p.sy, p.ey, easedY);
+    const rot = p.rot0 + u * 4.2;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = "#EBB7B5";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 9, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#F5D4D2";
+    ctx.beginPath();
+    ctx.ellipse(-2, -1, 4.5, 2.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 1. 底色 #EEF0E6（画到画面外）
+    ctx.fillStyle = "#EEF0E6";
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // 2. 地面 y=940，颜色 #B7A98A
+    ctx.fillStyle = "#B7A98A";
+    ctx.fillRect(-20, ROOT_Y, 1960, 160);
+
+    // 地面上沿柔和明暗线
+    ctx.fillStyle = "#A49576";
+    ctx.fillRect(-20, ROOT_Y, 1960, 6);
+
+    // 树根下方淡淡的地面投影（随树长高渐显）
+    const shadowAlpha = 0.16 * span(t, 1.2, 5.5);
+    if (shadowAlpha > 0.001) {
+      ctx.fillStyle = `rgba(91, 67, 52, ${shadowAlpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(ROOT_X, ROOT_Y + 6, 40 + 210 * span(t, 1.2, 6.8), 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. 0-1s 种子
+    drawSeed(t);
+
+    // 4. 逐层生长的分形树枝（父枝没长完，子枝不出现；相接处圆头且缩入 10px 无缝）
+    ctx.lineCap = "round";
+    for (let i = 0; i < BRANCHES.length; i++) {
+      const b = BRANCHES[i];
+      if (t <= b.startT) continue;
+      const g = out(span(t, b.startT, b.endT));
+      if (g <= 0.001) continue;
+
+      const ex = lerp(b.x0, b.x1, g);
+      const ey = lerp(b.y0, b.y1, g);
+
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = b.width;
+      ctx.beginPath();
+      ctx.moveTo(b.x0, b.y0);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+    }
+
+    // 5. 7.0-8.5s 枝头淡粉色花从下往上依次开
+    if (t >= 7.0) {
+      for (let i = 0; i < FLOWERS.length; i++) {
+        const f = FLOWERS[i];
+        if (t <= f.startT) continue;
+        const bloom = out(span(t, f.startT, f.startT + 0.38));
+        drawBlossom(f.x, f.y, f.r, f.rot, f.shade, bloom);
+      }
+    }
+
+    // 6. 8.5-10.0s 三片花瓣落下后静止
+    if (t >= 8.5) {
+      for (const p of FALLING_PETALS) {
+        drawPetal(p, t);
+      }
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

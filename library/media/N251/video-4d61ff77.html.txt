@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>九个格子同一秒</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #26324A; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // 3x3 window grid: each 560x300, gap 40 -> total 1760x980, centered at x=80, y=50
+  // Sky strip y=0..40 above building roofline
+  const CELLS = [
+    // Row 0
+    { col: 0, row: 0, join: 3.4, shirt: '#C95D4B', hair: '#2E2622', hairStyle: 'bun',    act: 'cook' },
+    { col: 1, row: 0, join: 2.2, shirt: '#528A68', hair: '#4A3B30', hairStyle: 'short',  act: 'water' },
+    { col: 2, row: 0, join: 3.4, shirt: '#6C5E8F', hair: '#252120', hairStyle: 'bob',    act: 'piano' },
+    // Row 1 (index 4 = center child doing homework)
+    { col: 0, row: 1, join: 2.2, shirt: '#4B82A6', hair: '#3B2F28', hairStyle: 'long',   act: 'laundry' },
+    { col: 1, row: 1, join: 0.0, shirt: '#D98C3E', hair: '#2C2520', hairStyle: 'kid',    act: 'homework' },
+    { col: 2, row: 1, join: 2.2, shirt: '#8C6248', hair: '#302A26', hairStyle: 'short',  act: 'phone' },
+    // Row 2
+    { col: 0, row: 2, join: 3.4, shirt: '#5B6E7D', hair: '#6E6B68', hairStyle: 'elder',  act: 'shoe' },
+    { col: 1, row: 2, join: 2.2, shirt: '#B86A7D', hair: '#2D2420', hairStyle: 'bob',    act: 'cat' },
+    { col: 2, row: 2, join: 3.4, shirt: '#4E7D78', hair: '#3A312A', hairStyle: 'glasses',act: 'book' }
+  ];
+
+  function drawPerson(cx, cy, cell, lookUpP, smileP) {
+    // Half-body person, head diameter 100 (radius 50), centered around (cx, cy)
+    // Torso (overlaps neck & window bottom cleanly)
+    ctx.fillStyle = cell.shirt;
+    ctx.beginPath();
+    ctx.roundRect(cx - 72, cy + 44, 144, 150, [48, 48, 0, 0]);
+    ctx.fill();
+
+    // Collar detail
+    ctx.fillStyle = '#F6EFE2';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 48, 22, 0, Math.PI);
+    ctx.fill();
+
+    // Neck
+    ctx.fillStyle = '#E8BD9B';
+    ctx.fillRect(cx - 16, cy + 20, 32, 34);
+
+    // Head tilts slightly up when lookUpP goes 0 -> 1 (0.3s)
+    const headY = cy - 18 - lookUpP * 8;
+    const r = 50; // diameter 100
+
+    // Back hair for long/bun styles
+    ctx.fillStyle = cell.hair;
+    if (cell.hairStyle === 'bun') {
+      ctx.beginPath();
+      ctx.arc(cx, headY - 50 - lookUpP * 7, 22, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (cell.hairStyle === 'long') {
+      ctx.beginPath();
+      ctx.roundRect(cx - 56, headY - 12, 112, 92, 24);
+      ctx.fill();
+    } else if (cell.hairStyle === 'bob') {
+      ctx.beginPath();
+      ctx.roundRect(cx - 54, headY - 16, 108, 66, 26);
+      ctx.fill();
+    }
+
+    // Face circle (diameter 100)
+    ctx.fillStyle = '#F4C9A6';
+    ctx.beginPath();
+    ctx.arc(cx, headY, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Top hair cap (recedes slightly upward as head tilts up)
+    ctx.fillStyle = cell.hair;
+    const capShift = lookUpP * 7;
+    ctx.beginPath();
+    ctx.arc(cx, headY - 8 - capShift, r + 1, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.quadraticCurveTo(cx + 18, headY - 30 - capShift, cx, headY - 26 - capShift);
+    ctx.quadraticCurveTo(cx - 18, headY - 30 - capShift, cx - r, headY - 10 - capShift);
+    ctx.closePath();
+    ctx.fill();
+
+    // Facial features shift upward together when looking up!
+    const fy = -lookUpP * 18;
+
+    // Eyes (look up toward top of frame at lookUpP=1)
+    const eyeY = headY - 2 + fy;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(cx - 18, eyeY, 8.5, 0, Math.PI * 2);
+    ctx.arc(cx + 18, eyeY, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#231F1D';
+    const pupilDy = -lookUpP * 3.8;
+    ctx.beginPath();
+    ctx.arc(cx - 18, eyeY + pupilDy, 4.5, 0, Math.PI * 2);
+    ctx.arc(cx + 18, eyeY + pupilDy, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyebrows
+    ctx.strokeStyle = cell.hair;
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 27, eyeY - 14 - lookUpP * 2);
+    ctx.lineTo(cx - 10, eyeY - 15 - lookUpP * 2);
+    ctx.moveTo(cx + 10, eyeY - 15 - lookUpP * 2);
+    ctx.lineTo(cx + 27, eyeY - 14 - lookUpP * 2);
+    ctx.stroke();
+
+    // Glasses for book reader
+    if (cell.hairStyle === 'glasses') {
+      ctx.strokeStyle = '#4B433C';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(cx - 18, eyeY, 13, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 18, eyeY, 13, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, eyeY);
+      ctx.lineTo(cx + 5, eyeY);
+      ctx.stroke();
+    }
+
+    // Mouth: neutral focused -> slight open awe when looking up -> warm smile ONLY for center child at 8.5-10s
+    const mouthY = headY + 24 + fy;
+    if (smileP > 0.02) {
+      ctx.strokeStyle = '#9C483C';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, mouthY - 4, lerp(8, 16, smileP), 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      // Soft rosy cheeks on center child when smiling
+      ctx.fillStyle = `rgba(228, 118, 102, ${0.35 * smileP})`;
+      ctx.beginPath();
+      ctx.arc(cx - 28, mouthY - 6, 8, 0, Math.PI * 2);
+      ctx.arc(cx + 28, mouthY - 6, 8, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (lookUpP > 0.35) {
+      ctx.fillStyle = '#B85C4E';
+      ctx.beginPath();
+      ctx.ellipse(cx, mouthY, 7, 5 * lookUpP + 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = '#8C4E42';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 9, mouthY);
+      ctx.lineTo(cx + 9, mouthY);
+      ctx.stroke();
+    }
+  }
+
+  // Draw each cell's unique prop & 1-second-period hand action (hand NEVER blocks face!)
+  function drawActivity(x0, y0, w, h, cell, phase) {
+    const cx = x0 + w * 0.5;
+    const cy = y0 + h * 0.54;
+    const sway = Math.sin(phase * Math.PI * 2); // 1.0s period smooth oscillation
+
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (cell.act === 'cook') {
+      // Wok on right-bottom, hand stirring spatula
+      const wx = x0 + 405, wy = y0 + 258;
+      ctx.fillStyle = '#3B424A';
+      ctx.beginPath();
+      ctx.arc(wx, wy - 12, 68, 0, Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      // Stirring hand & spatula
+      const hx = cx + 68 + sway * 16;
+      const hy = cy + 68 + Math.abs(sway) * 6;
+      ctx.strokeStyle = '#6E5A48';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(hx, hy);
+      ctx.lineTo(wx - 4 + sway * 18, wy - 6);
+      ctx.stroke();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(hx, hy, 15, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'water') {
+      // Potted plant on right, hand tilting watering can
+      const px = x0 + 430, py = y0 + 245;
+      ctx.fillStyle = '#B86A44';
+      ctx.beginPath();
+      ctx.moveTo(px - 26, py); ctx.lineTo(px + 26, py);
+      ctx.lineTo(px + 20, py + 45); ctx.lineTo(px - 20, py + 45);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#538A55';
+      ctx.beginPath();
+      ctx.ellipse(px - 14, py - 16, 18, 10, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(px + 14, py - 18, 18, 10, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Watering can tilted gently
+      const canX = cx + 82, canY = cy + 56 + sway * 7;
+      ctx.save();
+      ctx.translate(canX, canY);
+      ctx.rotate(0.28 + sway * 0.14);
+      ctx.fillStyle = '#5D92A8';
+      ctx.beginPath(); ctx.roundRect(-24, -18, 44, 36, 8); ctx.fill();
+      ctx.strokeStyle = '#5D92A8'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(18, 6); ctx.lineTo(44, -14); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(canX - 24, canY, 14, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'piano') {
+      // Piano keyboard along bottom of window
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x0 + 80, y0 + 252, 400, 48);
+      ctx.strokeStyle = '#4B5056'; ctx.lineWidth = 2;
+      for (let k = 0; k < 10; k++) {
+        ctx.strokeRect(x0 + 80 + k * 40, y0 + 252, 40, 48);
+        if (k % 7 !== 2 && k % 7 !== 6 && k < 9) {
+          ctx.fillStyle = '#2B2F36';
+          ctx.fillRect(x0 + 108 + k * 40, y0 + 252, 22, 28);
+        }
+      }
+      // Hand playing keys
+      const hx = cx + 64 + sway * 24;
+      const hy = y0 + 252 - Math.abs(sway) * 10;
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.ellipse(hx, hy, 18, 13, 0, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'laundry') {
+      // Clothesline across upper-right corner (away from face)
+      ctx.strokeStyle = '#7D7466'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x0 + 360, y0 + 84); ctx.lineTo(x0 + 550, y0 + 96); ctx.stroke();
+      // Small hanging shirt swaying slightly
+      ctx.save();
+      ctx.translate(x0 + 445, y0 + 90);
+      ctx.rotate(sway * 0.08);
+      ctx.fillStyle = '#8FB4C9';
+      ctx.beginPath(); ctx.roundRect(-34, 6, 68, 76, 8); ctx.fill();
+      ctx.restore();
+      // Hand raising clothespin on right side
+      const hx = cx + 104, hy = cy + 44 + sway * 12;
+      ctx.strokeStyle = cell.shirt; ctx.lineWidth = 20;
+      ctx.beginPath(); ctx.moveTo(cx + 58, cy + 72); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'homework') {
+      // CENTER CELL: Desk, open notebook, hand writing with pencil
+      ctx.fillStyle = '#B88D5E';
+      ctx.fillRect(x0 + 20, y0 + 242, w - 40, 58);
+      // Open notebook
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fillRect(cx - 72, y0 + 228, 144, 42);
+      ctx.strokeStyle = '#C9BFA8'; ctx.lineWidth = 2;
+      ctx.strokeRect(cx - 72, y0 + 228, 144, 42);
+      ctx.beginPath(); ctx.moveTo(cx, y0 + 228); ctx.lineTo(cx, y0 + 270); ctx.stroke();
+
+      // Writing hand + pencil moving gently across notebook
+      const hx = cx + 48 + sway * 16;
+      const hy = y0 + 242 + Math.cos(phase * Math.PI * 2) * 4;
+      ctx.strokeStyle = '#E0A82E'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(hx - 14, hy + 10); ctx.lineTo(hx + 22, hy - 22); ctx.stroke();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'phone') {
+      // Hand holding phone near right ear (clear of face), other hand gesturing softly
+      const px = cx + 46, py = cy - 14;
+      ctx.strokeStyle = cell.shirt; ctx.lineWidth = 22;
+      ctx.beginPath(); ctx.moveTo(cx + 58, cy + 84); ctx.lineTo(cx + 96, cy + 56); ctx.lineTo(px + 16, py + 14); ctx.stroke();
+      ctx.fillStyle = '#333A42';
+      ctx.beginPath(); ctx.roundRect(px, py - 24, 16, 46, 6); ctx.fill();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(px + 12, py + 4, 13, 0, Math.PI * 2); ctx.fill();
+      // Left gesturing hand swaying
+      const gx = cx - 86, gy = cy + 72 + sway * 14;
+      ctx.strokeStyle = cell.shirt; ctx.lineWidth = 20;
+      ctx.beginPath(); ctx.moveTo(cx - 56, cy + 76); ctx.lineTo(gx, gy); ctx.stroke();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(gx, gy, 14, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'shoe') {
+      // Leather shoe on right bottom, hand brushing back and forth
+      const sx = x0 + 408, sy = y0 + 288;
+      ctx.fillStyle = '#4A382C';
+      ctx.beginPath(); ctx.roundRect(sx - 44, sy - 24, 88, 36, [18, 24, 6, 6]); ctx.fill();
+      const bx = sx - 10 + sway * 20;
+      const by = sy - 34;
+      ctx.strokeStyle = cell.shirt; ctx.lineWidth = 22;
+      ctx.beginPath(); ctx.moveTo(cx + 56, cy + 78); ctx.lineTo(bx - 16, by - 14); ctx.stroke();
+      ctx.fillStyle = '#9C734B';
+      ctx.beginPath(); ctx.roundRect(bx - 22, by - 10, 44, 16, 6); ctx.fill();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(bx, by - 12, 14, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'cat') {
+      // Small cat silhouette sitting on right sill, hand waving teaser wand
+      const kx = x0 + 446, ky = y0 + 256;
+      ctx.fillStyle = '#3E3A37';
+      ctx.beginPath(); ctx.ellipse(kx, ky + 12, 28, 34, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(kx, ky - 24, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(kx - 16, ky - 34); ctx.lineTo(kx - 12, ky - 52); ctx.lineTo(kx - 2, ky - 38);
+      ctx.moveTo(kx + 16, ky - 34); ctx.lineTo(kx + 12, ky - 52); ctx.lineTo(kx + 2, ky - 38);
+      ctx.fill();
+      // Wand & hand
+      const hx = cx + 74, hy = cy + 68;
+      ctx.strokeStyle = '#7A5D42'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kx - 28, ky - 56 + sway * 16); ctx.stroke();
+      ctx.fillStyle = '#D96846';
+      ctx.beginPath(); ctx.arc(kx - 28, ky - 56 + sway * 16, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
+
+    } else if (cell.act === 'book') {
+      // Open book held below chest (clear of face), hand gently turning page
+      const bx = cx, by = y0 + 250;
+      ctx.fillStyle = '#4B6B7A';
+      ctx.beginPath();
+      ctx.moveTo(bx - 74, by - 12); ctx.lineTo(bx, by); ctx.lineTo(bx + 74, by - 12);
+      ctx.lineTo(bx + 68, by + 44); ctx.lineTo(bx, by + 50); ctx.lineTo(bx - 68, by + 44);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFFDF5';
+      ctx.beginPath();
+      ctx.moveTo(bx - 66, by - 14); ctx.lineTo(bx, by - 2); ctx.lineTo(bx + 66, by - 14);
+      ctx.lineTo(bx + 62, by + 34); ctx.lineTo(bx, by + 40); ctx.lineTo(bx - 62, by + 34);
+      ctx.closePath(); ctx.fill();
+      // Right hand swaying slightly along page edge
+      const hx = bx + 54 + sway * 10, hy = by + 2 - Math.abs(sway) * 8;
+      ctx.fillStyle = '#F4C9A6';
+      ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 1. Night sky strip at very top (y=0..42)
+    ctx.fillStyle = '#121A2B';
+    ctx.fillRect(-10, -10, 1940, 56);
+
+    // Firework orange light intensity:
+    // 5.0-6.0s: first firework blooms softly (0 -> 0.35 -> 0.14)
+    // 6.0-8.5s (2.5s): two soft warm orange pulses (max 0.35), no rapid flashing
+    // 8.5-10.0s: soft warm fade to 0.08
+    let fwAlpha = 0;
+    if (t >= 5.0 && t < 6.0) {
+      fwAlpha = Math.sin(span(t, 5.0, 6.0) * Math.PI) * 0.35;
+    } else if (t >= 6.0 && t < 8.5) {
+      const p2 = (t - 6.0) / 1.25; // two smooth 1.25s cycles in 2.5s
+      fwAlpha = Math.sin((p2 % 1) * Math.PI) * 0.35;
+    } else if (t >= 8.5) {
+      fwAlpha = lerp(0.10, 0.06, span(t, 8.5, 9.5));
+    }
+
+    // Soft firework glow peeking only in top sky strip y=0..40 (never inside windows)
+    if (fwAlpha > 0.01) {
+      const grad = ctx.createRadialGradient(960, 0, 10, 960, 0, 760);
+      grad.addColorStop(0, `rgba(255, 168, 84, ${Math.min(1, fwAlpha * 2.4)})`);
+      grad.addColorStop(0.55, `rgba(255, 142, 68, ${fwAlpha * 0.9})`);
+      grad.addColorStop(1, 'rgba(255, 142, 68, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1920, 42);
+    }
+
+    // 2. Building exterior wall #26324A (y=40..1080)
+    ctx.fillStyle = '#26324A';
+    ctx.fillRect(-10, 40, 1940, 1050);
+    // Subtle roofline cornice
+    ctx.fillStyle = '#1D273B';
+    ctx.fillRect(-10, 38, 1940, 10);
+
+    // Synchronized moment t = 5.0s: ALL 9 stop hand activity and look up together in 0.3s
+    const STOP_T = 5.0;
+    const lookUpP = ease(span(t, STOP_T, STOP_T + 0.3));
+    const centerSmileP = ease(span(t, 8.5, 9.35));
+
+    const winW = 560, winH = 300, gap = 40;
+    const startX = 80, startY = 50;
+
+    for (let i = 0; i < CELLS.length; i++) {
+      const cell = CELLS[i];
+      const wx = startX + cell.col * (winW + gap);
+      const wy = startY + cell.row * (winH + gap);
+
+      // Active fade-in for non-center cells (0.35s brighten from 20% dim)
+      const activeP = cell.join === 0 ? 1 : ease(span(t, cell.join, cell.join + 0.35));
+
+      // Action phase: only advances while active and BEFORE STOP_T (5.0s)!
+      let phase = 0;
+      if (t > cell.join) {
+        phase = Math.min(t, STOP_T) - cell.join;
+      }
+
+      // Clip interior to window rectangle
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(wx, wy, winW, winH);
+      ctx.clip();
+
+      // Warm yellow room interior #F0D29A
+      ctx.fillStyle = '#F0D29A';
+      ctx.fillRect(wx, wy, winW, winH);
+
+      // Subtle room wall shadow along top & sides for depth
+      ctx.fillStyle = 'rgba(138, 102, 54, 0.10)';
+      ctx.fillRect(wx, wy, winW, 24);
+      ctx.fillRect(wx, wy, 18, winH);
+      ctx.fillRect(wx + winW - 18, wy, 18, winH);
+
+      // Draw person & activity
+      const smileP = (i === 4) ? centerSmileP : 0;
+      drawPerson(wx + winW * 0.5, wy + winH * 0.54, cell, lookUpP, smileP);
+      drawActivity(wx, wy, winW, winH, cell, phase);
+
+      // Inactive 20% dim veil before this cell joins
+      if (activeP < 0.999) {
+        ctx.fillStyle = `rgba(22, 28, 42, ${0.24 * (1 - activeP)})`;
+        ctx.fillRect(wx, wy, winW, winH);
+      }
+
+      // Warm orange firework reflection overlay #FF9A4A (max alpha 0.35)
+      if (fwAlpha > 0.005) {
+        ctx.fillStyle = `rgba(255, 154, 74, ${fwAlpha})`;
+        ctx.fillRect(wx, wy, winW, winH);
+      }
+
+      ctx.restore();
+
+      // Clean dark window mullion frame & bottom sill
+      ctx.strokeStyle = '#192233';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(wx, wy, winW, winH);
+      ctx.fillStyle = '#34425E';
+      ctx.fillRect(wx - 8, wy + winH, winW + 16, 12);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

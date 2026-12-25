@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>拨一下就到晚上</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #DCEBF2; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const SW_X = 1740;
+  const SW_Y = 110;
+
+  // 六栋房子（底边全在 y=620，两版坐标完全一致）
+  const HOUSES = [
+    {
+      x: 130, w: 220, h: 175, roofH: 85, roofType: "gable",
+      dayWall: "#F2E9DC", nightWall: "#273752",
+      dayRoof: "#C46D52", nightRoof: "#3B4A66",
+      windows: [[166, 488, 44, 52], [250, 488, 44, 52], [208, 560, 44, 48]]
+    },
+    {
+      x: 385, w: 250, h: 225, roofH: 75, roofType: "hip",
+      dayWall: "#E8DEC8", nightWall: "#22324B",
+      dayRoof: "#587687", nightRoof: "#31425C",
+      windows: [[422, 438, 44, 50], [492, 438, 44, 50], [562, 438, 44, 50], [456, 528, 46, 52], [534, 528, 46, 52]]
+    },
+    {
+      x: 675, w: 215, h: 165, roofH: 92, roofType: "gable",
+      dayWall: "#F5EFE3", nightWall: "#2B3C59",
+      dayRoof: "#B87C4B", nightRoof: "#3E4E6B",
+      windows: [[712, 495, 46, 52], [802, 495, 46, 52]]
+    },
+    {
+      x: 930, w: 270, h: 245, roofH: 95, roofType: "gable",
+      dayWall: "#EDE4D3", nightWall: "#243550",
+      dayRoof: "#6A7F6E", nightRoof: "#334561",
+      windows: [[972, 420, 46, 54], [1046, 420, 46, 54], [1120, 420, 46, 54], [992, 514, 50, 56], [1096, 514, 50, 56]]
+    },
+    {
+      x: 1245, w: 225, h: 185, roofH: 80, roofType: "hip",
+      dayWall: "#F2EADF", nightWall: "#2A3B57",
+      dayRoof: "#BD6952", nightRoof: "#3C4B68",
+      windows: [[1284, 476, 46, 52], [1380, 476, 46, 52], [1332, 552, 46, 48]]
+    },
+    {
+      x: 1510, w: 255, h: 210, roofH: 88, roofType: "gable",
+      dayWall: "#E6DDCC", nightWall: "#23334D",
+      dayRoof: "#567080", nightRoof: "#32435E",
+      windows: [[1552, 452, 46, 52], [1626, 452, 46, 52], [1698, 452, 46, 52], [1586, 536, 48, 52], [1672, 536, 48, 52]]
+    }
+  ];
+
+  // 固定星星数组（夜版专用）
+  const STARS = [
+    [180, 145, 2.5], [310, 210, 2], [470, 130, 3], [620, 195, 2], [790, 140, 2.5],
+    [940, 175, 2], [1120, 125, 3], [1290, 190, 2], [1460, 145, 2.5], [1580, 225, 2],
+    [255, 285, 2], [560, 265, 2.5], [860, 245, 2], [1210, 255, 2.5], [1410, 275, 2]
+  ];
+
+  // 三张天气卡片（y=700..980，字号 44）
+  const CARDS = [
+    { x: 120, label: "早上 12 度", sub: "微风 · 示例", icon: "morning" },
+    { x: 710, label: "下午 19 度", sub: "晴朗 · 示例", icon: "afternoon" },
+    { x: 1300, label: "夜里 9 度", sub: "晴转微凉 · 示例", icon: "night" }
+  ];
+
+  // 计算夜色圆弧到达某一点的时间，用于“圆经过后 0.1 秒窗户依次亮起”
+  function windowLitAlpha(wx, wy, t) {
+    if (t < 2.3) return 0;
+    const d = Math.hypot(wx - SW_X, wy - SW_Y);
+    const ratio = clamp(d / 2300);
+    // out(u) = 1 - (1 - u)^4 = ratio => u = 1 - (1 - ratio)^(1/4)
+    const uPass = 1 - Math.pow(1 - ratio, 0.25);
+    const tPass = 2.3 + 1.5 * uPass;
+    return span(t, tPass + 0.10, tPass + 0.22);
+  }
+
+  function drawScene(isNight, t) {
+    // 1. 天空底色（画到画面外）
+    ctx.fillStyle = isNight ? "#14203A" : "#DCEBF2";
+    ctx.fillRect(-20, -20, 1960, 660);
+
+    // 2. 天空元素：白天淡云 / 夜晚星点与弯月装饰
+    if (!isNight) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      const clouds = [[420, 185, 1.0], [920, 155, 1.15], [1360, 210, 0.9]];
+      for (const [cx, cy, s] of clouds) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.arc(-44, 8, 26, 0, Math.PI * 2);
+        ctx.arc(-4, -6, 36, 0, Math.PI * 2);
+        ctx.arc(38, 6, 28, 0, Math.PI * 2);
+        ctx.rect(-44, 6, 82, 28);
+        ctx.fill();
+        ctx.restore();
+      }
+    } else {
+      ctx.fillStyle = "rgba(235, 242, 255, 0.78)";
+      for (const [sx, sy, sr] of STARS) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 3. 远山轮廓（两版完全同坐标）
+    ctx.fillStyle = isNight ? "#1C2B48" : "#BDD6DF";
+    ctx.beginPath();
+    ctx.moveTo(-20, 620);
+    ctx.quadraticCurveTo(320, 420, 740, 540);
+    ctx.quadraticCurveTo(1180, 390, 1620, 510);
+    ctx.quadraticCurveTo(1820, 460, 1940, 530);
+    ctx.lineTo(1940, 640);
+    ctx.lineTo(-20, 640);
+    ctx.closePath();
+    ctx.fill();
+
+    // 4. 地面（y=620 到底部画面外）
+    ctx.fillStyle = isNight ? "#26374A" : "#A9BF8A";
+    ctx.fillRect(-20, 620, 1960, 480);
+
+    // 地面顶部微暗草坡线条
+    ctx.fillStyle = isNight ? "#1E2D3E" : "#95AD76";
+    ctx.fillRect(-20, 620, 1960, 12);
+
+    // 5. 六栋小镇房子（底边严格 y=620，两版位置尺寸完全相同）
+    for (const h of HOUSES) {
+      const topY = 620 - h.h;
+
+      // 烟囱（重叠屋顶 > 16px）
+      ctx.fillStyle = isNight ? "#202E47" : "#D6CBB7";
+      ctx.fillRect(h.x + h.w - 52, topY - h.roofH + 14, 24, h.roofH);
+
+      // 墙体（底边落到 y=626 与地面重叠防缝）
+      ctx.fillStyle = isNight ? h.nightWall : h.dayWall;
+      ctx.fillRect(h.x, topY, h.w, h.h + 6);
+
+      // 墙体右侧暗面
+      ctx.fillStyle = isNight ? "rgba(8, 14, 26, 0.28)" : "rgba(60, 75, 85, 0.08)";
+      ctx.fillRect(h.x + h.w - 28, topY, 28, h.h + 6);
+
+      // 屋顶（压过墙体顶部 12px 重叠）
+      ctx.fillStyle = isNight ? h.nightRoof : h.dayRoof;
+      ctx.beginPath();
+      if (h.roofType === "gable") {
+        ctx.moveTo(h.x - 16, topY + 12);
+        ctx.lineTo(h.x + h.w / 2, topY - h.roofH);
+        ctx.lineTo(h.x + h.w + 16, topY + 12);
+      } else {
+        ctx.moveTo(h.x - 14, topY + 12);
+        ctx.lineTo(h.x + 34, topY - h.roofH);
+        ctx.lineTo(h.x + h.w - 34, topY - h.roofH);
+        ctx.lineTo(h.x + h.w + 14, topY + 12);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // 窗户（两版位置完全相同；夜里在圆经过后 0.1 秒依次亮起 #FFC766）
+      for (const [wx, wy, ww, wh] of h.windows) {
+        if (!isNight) {
+          ctx.fillStyle = "#8AAEC0";
+          ctx.fillRect(wx, wy, ww, wh);
+          // 白天窗户反光斜条
+          ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+          ctx.beginPath();
+          ctx.moveTo(wx + 4, wy + wh - 4);
+          ctx.lineTo(wx + ww - 8, wy + 4);
+          ctx.lineTo(wx + ww - 2, wy + 4);
+          ctx.lineTo(wx + 12, wy + wh - 4);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          const lit = windowLitAlpha(wx + ww / 2, wy + wh / 2, t);
+          // 先画未亮暗窗，再叠亮起的暖黄窗 #FFC766
+          ctx.fillStyle = "#19263D";
+          ctx.fillRect(wx, wy, ww, wh);
+          if (lit > 0.001) {
+            ctx.save();
+            ctx.globalAlpha = lit;
+            ctx.fillStyle = "#FFC766";
+            ctx.fillRect(wx, wy, ww, wh);
+            ctx.restore();
+          }
+        }
+        // 窗框十字
+        ctx.strokeStyle = isNight ? "#1D2A42" : "#FFFFFF";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(wx, wy, ww, wh);
+        ctx.beginPath();
+        ctx.moveTo(wx + ww / 2, wy);
+        ctx.lineTo(wx + ww / 2, wy + wh);
+        ctx.moveTo(wx, wy + wh / 2);
+        ctx.lineTo(wx + ww, wy + wh / 2);
+        ctx.stroke();
+      }
+    }
+
+    // 6. 左上角简洁标题（标明是示例，两版完全同位）
+    ctx.fillStyle = isNight ? "#E7ECF2" : "#22303A";
+    ctx.font = '700 44px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("小镇天气", 120, 108);
+
+    ctx.fillStyle = isNight ? "rgba(231, 236, 242, 0.65)" : "rgba(34, 48, 58, 0.62)";
+    ctx.font = '400 26px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillText("示例页面", 322, 112);
+
+    // 7. 下半三张卡片（y=700..980，宽 500，高 280，两版坐标完全相同）
+    for (const card of CARDS) {
+      ctx.fillStyle = isNight ? "#1E2E4D" : "#FFFFFF";
+      ctx.strokeStyle = isNight ? "#33486E" : "rgba(34, 48, 58, 0.08)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(card.x, 700, 500, 280, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // 左侧简洁天气图标
+      const icx = card.x + 88;
+      const icy = 840;
+      if (card.icon === "morning") {
+        ctx.fillStyle = "#F0B646";
+        ctx.beginPath();
+        ctx.arc(icx, icy - 6, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = isNight ? "#6D82A1" : "#D6E3EB";
+        ctx.beginPath();
+        ctx.roundRect(icx - 30, icy + 8, 60, 22, 11);
+        ctx.fill();
+      } else if (card.icon === "afternoon") {
+        ctx.fillStyle = "#F0A832";
+        ctx.beginPath();
+        ctx.arc(icx, icy, 30, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = isNight ? "#FFC766" : "#647B8F";
+        ctx.beginPath();
+        ctx.arc(icx, icy, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = isNight ? "#1E2E4D" : "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(icx + 11, icy - 8, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 主文字（字号 44）
+      ctx.fillStyle = isNight ? "#E7ECF2" : "#22303A";
+      ctx.font = '700 44px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(card.label, card.x + 152, 836);
+
+      // 副说明（字号 26）
+      ctx.fillStyle = isNight ? "#9FB2CC" : "#5D6E7A";
+      ctx.font = '400 26px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillText(card.sub, card.x + 152, 888);
+    }
+  }
+
+  function drawSwitch(knobPos) {
+    // 开关在 (1740, 110)，宽 150、高 72，圆钮直径 56（半径 28）
+    const sx = SW_X - 75;
+    const sy = SW_Y - 36;
+
+    // 轨道底色随拨动平滑过渡
+    const trR = Math.round(lerp(168, 42, knobPos));
+    const trG = Math.round(lerp(202, 62, knobPos));
+    const trB = Math.round(lerp(219, 102, knobPos));
+    ctx.fillStyle = `rgb(${trR},${trG},${trB})`;
+    ctx.beginPath();
+    ctx.roundRect(sx, sy, 150, 72, 36);
+    ctx.fill();
+
+    ctx.strokeStyle = knobPos > 0.5 ? "rgba(231, 236, 242, 0.25)" : "rgba(34, 48, 58, 0.14)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // 圆钮（直径 56，左右移动中心：1701 -> 1779）
+    const kx = lerp(SW_X - 39, SW_X + 39, knobPos);
+    const ky = SW_Y;
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(kx, ky, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 太阳变月亮
+    if (knobPos < 0.5) {
+      const a = 1 - knobPos * 2;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "#F0A832";
+      ctx.beginPath();
+      ctx.arc(kx, ky, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#F0A832";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      for (let i = 0; i < 8; i++) {
+        const ang = (Math.PI / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(kx + Math.cos(ang) * 15, ky + Math.sin(ang) * 15);
+        ctx.lineTo(kx + Math.cos(ang) * 19, ky + Math.sin(ang) * 19);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      const a = (knobPos - 0.5) * 2;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "#243554";
+      ctx.beginPath();
+      ctx.arc(kx, ky, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(kx + 6, ky - 4, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawCursor(x, y, alpha, scale) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#1C2126";
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 32);
+    ctx.lineTo(8.5, 24.5);
+    ctx.lineTo(14.5, 34);
+    ctx.lineTo(19.5, 31);
+    ctx.lineTo(13.5, 21.5);
+    ctx.lineTo(24, 21.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 1. 圆钮位置（2.0-2.3s 左->右，5.5-5.75s 右->左）
+    let knobPos = 0;
+    if (t >= 2.0 && t < 5.5) {
+      knobPos = easeInOut(span(t, 2.0, 2.3));
+    } else if (t >= 5.5) {
+      knobPos = 1 - easeInOut(span(t, 5.5, 5.75));
+    }
+
+    // 2. 分阶段绘制两版与圆形裁切过渡（圆心在开关 (1740, 110)，半径 0->2300 先快后慢）
+    if (t < 2.3) {
+      // 纯白天
+      drawScene(false, t);
+    } else if (t < 3.8) {
+      // 白天在底，夜色用圆形裁切从开关铺开
+      drawScene(false, t);
+      const rNight = 2300 * out(span(t, 2.3, 3.8));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(SW_X, SW_Y, rNight, 0, Math.PI * 2);
+      ctx.clip();
+      drawScene(true, t);
+      ctx.restore();
+    } else if (t < 5.75) {
+      // 纯黑夜静止（3.8-5.5 静止，5.5-5.75 拨回开关）
+      drawScene(true, t);
+    } else if (t < 7.0) {
+      // 黑夜在底，白天用同样的圆从开关铺回来
+      drawScene(true, t);
+      const rDay = 2300 * out(span(t, 5.75, 7.0));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(SW_X, SW_Y, rDay, 0, Math.PI * 2);
+      ctx.clip();
+      drawScene(false, t);
+      ctx.restore();
+    } else {
+      // 回到纯白天静止
+      drawScene(false, t);
+    }
+
+    // 3. 开关始终绘制在最上层
+    drawSwitch(knobPos);
+
+    // 4. 光标：1.65-2.0s 移至开关点击，2.4-2.8s 淡出；5.15-5.5s 再来点击，5.9-6.3s 淡出
+    if (t >= 1.60 && t <= 2.85) {
+      const mv = easeInOut(span(t, 1.65, 2.00));
+      const cx = lerp(1520, SW_X, mv);
+      const cy = lerp(240, SW_Y + 8, mv);
+      const ca = span(t, 1.60, 1.78) * (1 - span(t, 2.40, 2.80));
+      const press = t >= 2.00 && t <= 2.20 ? Math.sin(span(t, 2.00, 2.20) * Math.PI) : 0;
+      drawCursor(cx, cy, ca, 1 - 0.12 * press);
+    } else if (t >= 5.10 && t <= 6.35) {
+      const mv = easeInOut(span(t, 5.15, 5.50));
+      const cx = lerp(1540, SW_X, mv);
+      const cy = lerp(240, SW_Y + 8, mv);
+      const ca = span(t, 5.10, 5.28) * (1 - span(t, 5.90, 6.30));
+      const press = t >= 5.50 && t <= 5.70 ? Math.sin(span(t, 5.50, 5.70) * Math.PI) : 0;
+      drawCursor(cx, cy, ca, 1 - 0.12 * press);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

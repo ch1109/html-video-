@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>街道卷起来</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #C9D8DE; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 1-point perspective projection: vanishing point (960, 480)
+  const VPX = 960, VPY = 480;
+  const FOCAL = 620;
+  const CAM_Y = 430;
+
+  function project(x, y, z) {
+    const zz = Math.max(60, z);
+    const s = FOCAL / zz;
+    return [VPX + x * s, VPY - (y - CAM_Y) * s];
+  }
+
+  // 24 street segments: 0..7 always flat, 8..23 curl along circular arc up to R=700 (>180 deg)
+  const NUM_SEGS = 24;
+  const FLAT_SEGS = 8;
+  const Z0 = 420;
+  const DS = 148;
+  const ROAD_HW = 320;
+  const BLD_DEPTH = 300;
+  const BLD_COLORS = ['#D9B48F', '#B9876B', '#8FA3A0'];
+  const BLD_DARK = ['#B08C69', '#90644B', '#6C807D'];
+  const BLD_HEIGHTS_L = [310, 380, 290, 360, 330, 400, 300, 350, 320, 370, 290, 340, 360, 310, 380, 300, 340, 320, 370, 295, 345, 315, 360, 305];
+  const BLD_HEIGHTS_R = [350, 300, 390, 320, 370, 310, 360, 295, 345, 315, 380, 305, 330, 375, 295, 355, 320, 370, 300, 350, 315, 365, 310, 340];
+
+  // Exact centerline point & perpendicular normal at segment boundary idx (0..24)
+  function streetFrame(idx, kappa) {
+    const z8 = Z0 + FLAT_SEGS * DS;
+    if (idx <= FLAT_SEGS || kappa < 1e-6) {
+      return { y: 0, z: Z0 + idx * DS, ny: 1, nz: 0, theta: 0 };
+    }
+    const sFar = (idx - FLAT_SEGS) * DS;
+    const R = 1 / kappa;
+    const theta = kappa * sFar;
+    return {
+      y: R * (1 - Math.cos(theta)),
+      z: z8 + R * Math.sin(theta),
+      ny: Math.cos(theta),
+      nz: -Math.sin(theta),
+      theta
+    };
+  }
+
+  function fillQuad(p0, p1, p2, p3, fill, stroke) {
+    ctx.beginPath();
+    ctx.moveTo(p0[0], p0[1]);
+    ctx.lineTo(p1[0], p1[1]);
+    ctx.lineTo(p2[0], p2[1]);
+    ctx.lineTo(p3[0], p3[1]);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  function drawBuildingSide(f0, f1, sideSign, h, baseColor) {
+    // sideSign = -1 for left, +1 for right
+    // Inner street-facing facade at x = sideSign * ROAD_HW, strictly perpendicular along normal (ny, nz)
+    const xIn = sideSign * ROAD_HW;
+    const xOut = sideSign * (ROAD_HW + BLD_DEPTH);
+
+    const b0 = project(xIn, f0.y, f0.z);
+    const b1 = project(xIn, f1.y, f1.z);
+    const t1 = project(xIn, f1.y + f1.ny * h, f1.z + f1.nz * h);
+    const t0 = project(xIn, f0.y + f0.ny * h, f0.z + f0.nz * h);
+
+    // Outer back edge for roof/side volume
+    const ob0 = project(xOut, f0.y, f0.z);
+    const ob1 = project(xOut, f1.y, f1.z);
+    const ot1 = project(xOut, f1.y + f1.ny * h, f1.z + f1.nz * h);
+    const ot0 = project(xOut, f0.y + f0.ny * h, f0.z + f0.nz * h);
+
+    // 只画朝着镜头的面：两头的墙、屋顶、临街的一面
+    const seen = (y, z, ny, nz) => (CAM_Y - y) * ny - z * nz > 0;
+    const wall = BLD_DARK[BLD_COLORS.indexOf(baseColor)];
+    const line = 'rgba(60, 56, 52, 0.28)';
+    if (seen(f1.y, f1.z, Math.sin(f1.theta), Math.cos(f1.theta))) fillQuad(b1, ob1, ot1, t1, wall, line);
+    if (seen(f0.y, f0.z, -Math.sin(f0.theta), -Math.cos(f0.theta))) fillQuad(b0, ob0, ot0, t0, wall, line);
+    if (seen(f0.y + f0.ny * h, f0.z + f0.nz * h, f0.ny, f0.nz)) fillQuad(t0, t1, ot1, ot0, '#6F7A7F', line);
+
+    // Main street-facing facade
+    fillQuad(b0, b1, t1, t0, baseColor, line);
+
+    // Two rows of crisp windows projected strictly in the building's 3D plane!
+    const winRows = [0.32, 0.64];
+    const winCols = [0.22, 0.58];
+    for (let r = 0; r < winRows.length; r++) {
+      const hA = h * winRows[r];
+      const hB = h * (winRows[r] + 0.19);
+      for (let c = 0; c < winCols.length; c++) {
+        const uA = winCols[c];
+        const uB = winCols[c] + 0.22;
+        const fyA = f0.y + (f1.y - f0.y) * uA;
+        const fzA = f0.z + (f1.z - f0.z) * uA;
+        const nyA = f0.ny + (f1.ny - f0.ny) * uA;
+        const nzA = f0.nz + (f1.nz - f0.nz) * uA;
+
+        const fyB = f0.y + (f1.y - f0.y) * uB;
+        const fzB = f0.z + (f1.z - f0.z) * uB;
+        const nyB = f0.ny + (f1.ny - f0.ny) * uB;
+        const nzB = f0.nz + (f1.nz - f0.nz) * uB;
+
+        const wp0 = project(xIn, fyA + nyA * hA, fzA + nzA * hA);
+        const wp1 = project(xIn, fyB + nyB * hA, fzB + nzB * hA);
+        const wp2 = project(xIn, fyB + nyB * hB, fzB + nzB * hB);
+        const wp3 = project(xIn, fyA + nyA * hB, fzA + nzA * hB);
+        fillQuad(wp0, wp1, wp2, wp3, '#4E5D66');
+      }
+    }
+  }
+
+  // Umbrella person (back to camera), height h, feet at (cx, footY), upsideDown boolean
+  function drawUmbrellaPerson(cx, footY, h, umbrellaColor, coatColor, walkPhase, upsideDown) {
+    ctx.save();
+    ctx.translate(cx, footY);
+    if (upsideDown) ctx.scale(1, -1);
+    const s = h / 300;
+    ctx.scale(s, s);
+
+    const step = Math.sin(walkPhase) * 14;
+    const bob = Math.abs(Math.sin(walkPhase)) * 5;
+
+    // Ground contact shadow
+    ctx.fillStyle = 'rgba(42, 46, 52, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 44, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legs walking in place (back view)
+    ctx.fillStyle = '#2B323A';
+    ctx.beginPath();
+    ctx.roundRect(-24, -108 - bob + Math.max(0, step), 18, 102 - Math.max(0, step), 8);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(6, -108 - bob + Math.max(0, -step), 18, 102 - Math.max(0, -step), 8);
+    ctx.fill();
+
+    // Coat torso (overlaps legs & shoulders cleanly)
+    ctx.fillStyle = coatColor;
+    ctx.beginPath();
+    ctx.moveTo(-36, -214 - bob);
+    ctx.lineTo(36, -214 - bob);
+    ctx.lineTo(48, -92 - bob);
+    ctx.lineTo(-48, -92 - bob);
+    ctx.closePath();
+    ctx.fill();
+
+    // Head (back view)
+    ctx.fillStyle = '#332C28';
+    ctx.beginPath();
+    ctx.arc(0, -238 - bob, 26, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Umbrella handle shaft
+    ctx.strokeStyle = '#383A3E';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(8, -165 - bob);
+    ctx.lineTo(8, -285 - bob);
+    ctx.stroke();
+
+    // Umbrella canopy (yellow for near, red for overhead inverted!)
+    ctx.fillStyle = umbrellaColor;
+    ctx.beginPath();
+    ctx.arc(8, -222 - bob, 94, Math.PI * 1.06, Math.PI * 1.94);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(40, 32, 24, 0.28)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Umbrella ribs & tip
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(8, -316 - bob);
+    ctx.quadraticCurveTo(-36, -274 - bob, -46, -222 - bob);
+    ctx.moveTo(8, -316 - bob);
+    ctx.quadraticCurveTo(52, -274 - bob, 62, -222 - bob);
+    ctx.stroke();
+    ctx.fillStyle = '#383A3E';
+    ctx.fillRect(5, -326 - bob, 6, 12);
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 1. Sky background #C9D8DE
+    ctx.fillStyle = '#C9D8DE';
+    ctx.fillRect(-10, -10, 1940, 1100);
+
+    // Subtle soft horizon haze
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 560);
+    skyGrad.addColorStop(0, '#B9CCD4');
+    skyGrad.addColorStop(1, '#DCE6EA');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(-10, -10, 1940, 580);
+
+    // 2. Curvature ramps smoothly from 0 (0-2s) to 1/700 (6-9s)
+    const curlP = ease(span(t, 2.0, 6.0));
+    const kappa = curlP * (1 / 700);
+
+    // Precompute all 25 shared boundary frames (guaranteed zero cracks!)
+    const frames = [];
+    for (let i = 0; i <= NUM_SEGS; i++) {
+      frames.push(streetFrame(i, kappa));
+    }
+
+    // Build sortable list of 24 segments (painter's algorithm by average z, farthest first)
+    const segs = [];
+    for (let i = 0; i < NUM_SEGS; i++) {
+      const avgZ = (frames[i].z + frames[i + 1].z) * 0.5;
+      // Overhead segments (theta > PI/2) should draw after vertical wall, sorted by descending z
+      segs.push({ i, z: avgZ });
+    }
+    segs.sort((a, b) => b.z - a.z);
+
+    // Subtle distant horizon ground fill under flat street when not fully curled
+    // 地面一直在，近处的楼始终站在地上；地平线处和天空自然相接
+    const land = ctx.createLinearGradient(0, 480, 0, 760);
+    land.addColorStop(0, '#D5E0E4');
+    land.addColorStop(1, '#A9B6B4');
+    ctx.fillStyle = land;
+    ctx.fillRect(-10, 480, 1940, 610);
+
+    // Draw all 24 street segments + perpendicular buildings
+    for (let pass = 0; pass < 2; pass++) for (let k = 0; k < segs.length; k++) {
+      const idx = segs[k].i;
+      const f0 = frames[idx];
+      const f1 = frames[idx + 1];
+
+      if (pass === 1) {
+        // 先铺完整条路，再由远到近立楼
+        drawBuildingSide(f0, f1, -1, BLD_HEIGHTS_L[idx], BLD_COLORS[idx % 3]);
+        drawBuildingSide(f0, f1, 1, BLD_HEIGHTS_R[idx], BLD_COLORS[(idx + 1) % 3]);
+        continue;
+      }
+      // Road quad (shares exact edges with idx-1 and idx+1!)
+      const rl0 = project(-ROAD_HW, f0.y, f0.z);
+      const rr0 = project(ROAD_HW, f0.y, f0.z);
+      const rr1 = project(ROAD_HW, f1.y, f1.z);
+      const rl1 = project(-ROAD_HW, f1.y, f1.z);
+
+      // Slight shade difference on overhead underside for readable depth
+      const roadShade = idx >= FLAT_SEGS ? (idx % 2 === 0 ? '#8C8F94' : '#85888D') : (idx % 2 === 0 ? '#8C8F94' : '#878A8F');
+      fillQuad(rl0, rr0, rr1, rl1, roadShade, roadShade);
+
+      // Sidewalk curbs on left & right edges of road
+      const cl0 = project(-ROAD_HW + 36, f0.y, f0.z);
+      const cl1 = project(-ROAD_HW + 36, f1.y, f1.z);
+      fillQuad(rl0, cl0, cl1, rl1, '#A6A9AE');
+
+      const cr0 = project(ROAD_HW - 36, f0.y, f0.z);
+      const cr1 = project(ROAD_HW - 36, f1.y, f1.z);
+      fillQuad(cr0, rr0, rr1, cr1, '#A6A9AE');
+
+      // Center dashed road stripe on alternating segments
+      if (idx % 2 === 0) {
+        const d0 = project(-10, f0.y, f0.z);
+        const d1 = project(10, f0.y, f0.z);
+        const d2 = project(10, f1.y, f1.z);
+        const d3 = project(-10, f1.y, f1.z);
+        fillQuad(d0, d1, d2, d3, '#D8DCE0');
+      }
+    }
+
+    // Walking slows down and stops cleanly at t=7.4s (still 7.4..9.0s)
+    const walkStop = 1 - ease(span(t, 6.8, 7.5));
+    const walkT = Math.min(t, 7.2) * 5.2;
+
+    // 3. Overhead upside-down red-umbrella person at (960, 190), height 120 (appears as curl completes 5.2-6.1s)
+    const topPersonAlpha = ease(span(t, 5.2, 6.0));
+    if (topPersonAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = topPersonAlpha;
+      // Feet touch overhead road around y=130, hanging down so center is at (960, 190), height 120
+      drawUmbrellaPerson(960, 130, 120, '#C94A38', '#3F4F5E', walkT * walkStop, true);
+      ctx.restore();
+    }
+
+    // 4. Near foreground yellow-umbrella person at x=960, feet y=930, height 300
+    drawUmbrellaPerson(960, 930, 300, '#EAB839', '#3D4B59', walkT * walkStop, false);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

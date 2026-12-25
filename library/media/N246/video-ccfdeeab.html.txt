@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一只面包拆开算价钱</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F1ECE2; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 12;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  // Fixed wood grain offsets and crumb pores (deterministic)
+  const GRAIN_Y = [455, 488, 524, 566, 608, 646, 672];
+  const CRUMB_DOTS = [
+    [-0.12, -0.52, 4], [0.18, -0.34, 5], [-0.20, -0.08, 6], [0.10, 0.14, 4.5],
+    [-0.08, 0.38, 5], [0.22, 0.50, 3.5], [-0.18, 0.62, 4], [0.04, -0.66, 3.5]
+  ];
+  const SCORE_MARKS = [0.22, 0.52, 0.78];
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  function lerpColor(hex1, hex2, p) {
+    const c1 = parseInt(hex1.slice(1), 16);
+    const c2 = parseInt(hex2.slice(1), 16);
+    const r = Math.round(lerp((c1 >> 16) & 255, (c2 >> 16) & 255, p));
+    const g = Math.round(lerp((c1 >> 8) & 255, (c2 >> 8) & 255, p));
+    const b = Math.round(lerp(c1 & 255, c2 & 255, p));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function drawRoundedRectPath(x, y, w, h, rl, rr) {
+    const rL = Math.min(rl, w / 2, h / 2);
+    const rR = Math.min(rr, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rL, y);
+    ctx.lineTo(x + w - rR, y);
+    if (rR > 0) ctx.quadraticCurveTo(x + w, y, x + w, y + rR);
+    ctx.lineTo(x + w, y + h - rR);
+    if (rR > 0) ctx.quadraticCurveTo(x + w, y + h, x + w - rR, y + h);
+    ctx.lineTo(x + rL, y + h);
+    if (rL > 0) ctx.quadraticCurveTo(x, y + h, x, y + h - rL);
+    ctx.lineTo(x, y + rL);
+    if (rL > 0) ctx.quadraticCurveTo(x, y, x + rL, y);
+    ctx.closePath();
+  }
+
+  function drawCuttingBoard(rightEdge) {
+    const bx = 290;
+    const by = 434;
+    const bh = 256;
+    const bw = Math.max(1330, rightEdge - bx + 42);
+
+    // Handle on left (overlaps board by 24px)
+    ctx.fillStyle = '#D7C8AE';
+    drawRoundedRectPath(206, 526, 108, 72, 24, 12);
+    ctx.fill();
+    ctx.strokeStyle = '#C0AF92';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Handle hole
+    ctx.fillStyle = '#F1ECE2';
+    ctx.beginPath();
+    ctx.arc(246, 562, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#C0AF92';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Board shadow
+    ctx.fillStyle = 'rgba(72, 56, 36, 0.10)';
+    drawRoundedRectPath(bx + 6, by + 12, bw, bh, 22, 22);
+    ctx.fill();
+
+    // Main board body
+    ctx.fillStyle = '#E2D6C1';
+    drawRoundedRectPath(bx, by, bw, bh, 22, 22);
+    ctx.fill();
+
+    // Board inner bevel & grain
+    ctx.save();
+    drawRoundedRectPath(bx, by, bw, bh, 22, 22);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(176, 155, 122, 0.32)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < GRAIN_Y.length; i++) {
+      ctx.beginPath();
+      ctx.moveTo(bx, GRAIN_Y[i]);
+      ctx.bezierCurveTo(bx + bw * 0.33, GRAIN_Y[i] - 5, bx + bw * 0.66, GRAIN_Y[i] + 5, bx + bw, GRAIN_Y[i]);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = '#C4B397';
+    ctx.lineWidth = 3;
+    drawRoundedRectPath(bx, by, bw, bh, 22, 22);
+    ctx.stroke();
+  }
+
+  function drawBreadSegment(x, y, baseW, extraW, h, isFirst, isLast, orangeP, showCutLeft, showCutRight) {
+    const totalW = baseW + extraW;
+    const rl = isFirst ? 86 : 10;
+    const rr = isLast ? 86 : 10;
+
+    // Contact shadow on board
+    ctx.fillStyle = 'rgba(92, 58, 26, 0.16)';
+    drawRoundedRectPath(x + 4, y + 12, totalW, h, rl, rr);
+    ctx.fill();
+
+    // Clip to full segment shape
+    ctx.save();
+    drawRoundedRectPath(x, y, totalW, h, rl, rr);
+    ctx.clip();
+
+    // Base bread crust
+    ctx.fillStyle = '#C98B4E';
+    ctx.fillRect(x, y, baseW + 2, h);
+
+    // Top warm highlight on base
+    ctx.fillStyle = '#D99E62';
+    ctx.fillRect(x, y, baseW + 2, 42);
+
+    // Bottom baked shadow on base
+    ctx.fillStyle = '#AD7239';
+    ctx.fillRect(x, y + h - 34, baseW + 2, 34);
+
+    // Extra grown portion (if any)
+    if (extraW > 0.5) {
+      const exX = x + baseW;
+      ctx.fillStyle = lerpColor('#C98B4E', '#E0672F', orangeP);
+      ctx.fillRect(exX, y, extraW + 2, h);
+
+      ctx.fillStyle = lerpColor('#D99E62', '#EE844E', orangeP);
+      ctx.fillRect(exX, y, extraW + 2, 42);
+
+      ctx.fillStyle = lerpColor('#AD7239', '#BA4E1D', orangeP);
+      ctx.fillRect(exX, y + h - 34, extraW + 2, 34);
+
+      // Subtle dashed divider between original and added portion
+      if (orangeP > 0.05) {
+        ctx.strokeStyle = `rgba(255, 245, 232, ${0.75 * orangeP})`;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 7]);
+        ctx.beginPath();
+        ctx.moveTo(exX, y + 14);
+        ctx.lineTo(exX, y + h - 14);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // Diagonal baguette scoring lines on base crust
+    ctx.strokeStyle = '#9C622B';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    const marks = baseW >= 320 ? SCORE_MARKS : [0.35, 0.72];
+    for (let i = 0; i < marks.length; i++) {
+      const mx = x + baseW * marks[i];
+      ctx.beginPath();
+      ctx.moveTo(mx - 22, y + 26);
+      ctx.quadraticCurveTo(mx, y + 66, mx + 22, y + 98);
+      ctx.stroke();
+      ctx.strokeStyle = '#E8C592';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(mx - 17, y + 29);
+      ctx.quadraticCurveTo(mx + 4, y + 66, mx + 24, y + 95);
+      ctx.stroke();
+      ctx.strokeStyle = '#9C622B';
+      ctx.lineWidth = 5;
+    }
+
+    // Crumb cross-section band on cut faces (#EBCF9E)
+    if (showCutLeft > 0.01) {
+      const cw = 22 * showCutLeft;
+      ctx.fillStyle = '#EBCF9E';
+      ctx.fillRect(x, y + 8, cw, h - 16);
+      ctx.fillStyle = '#D9B67F';
+      for (let i = 0; i < CRUMB_DOTS.length; i++) {
+        const d = CRUMB_DOTS[i];
+        ctx.beginPath();
+        ctx.arc(x + cw * (0.48 + d[0]), y + h * 0.5 + d[1] * (h * 0.42), d[2] * showCutLeft, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (showCutRight > 0.01) {
+      const cw = 22 * showCutRight;
+      const rx = x + totalW - cw;
+      ctx.fillStyle = '#EBCF9E';
+      ctx.fillRect(rx, y + 8, cw, h - 16);
+      ctx.fillStyle = '#D9B67F';
+      for (let i = 0; i < CRUMB_DOTS.length; i++) {
+        const d = CRUMB_DOTS[i];
+        ctx.beginPath();
+        ctx.arc(rx + cw * (0.52 + d[0]), y + h * 0.5 + d[1] * (h * 0.42), d[2] * showCutRight, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.restore();
+
+    // Crisp outer crust outline
+    ctx.strokeStyle = '#8F5826';
+    ctx.lineWidth = 3;
+    drawRoundedRectPath(x, y, totalW, h, rl, rr);
+    ctx.stroke();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Full-bleed background
+    ctx.fillStyle = '#F1ECE2';
+    ctx.fillRect(-10, -10, 1940, 1090);
+
+    // Subtle editorial top hairline
+    ctx.fillStyle = '#1F3B34';
+    ctx.fillRect(120, 72, 1680, 4);
+
+    // Title at (120, 130), 68px, #1F3B34
+    ctx.font = `700 68px ${FONT}`;
+    ctx.fillStyle = '#1F3B34';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('一只面包，为什么贵了两元', 120, 130);
+
+    // Timing phases
+    const sliceSweep = ease(span(t, 2.0, 2.7));     // Knife slice lines sweep down
+    const gapP = ease(span(t, 2.6, 3.4));           // 10px cut gaps open
+    const label1P = out(span(t, 3.1, 3.55));
+    const label2P = out(span(t, 3.4, 3.85));
+    const label3P = out(span(t, 3.7, 4.15));
+    const label4P = out(span(t, 4.0, 4.45));
+
+    const priceSwitch = ease(span(t, 4.5, 5.15));   // 去年 10 元 -> 今年 12 元
+    const flourGrow = ease(span(t, 5.1, 6.35));     // 面粉 +60px (0.5元)
+    const laborGrow = ease(span(t, 6.35, 7.9));     // 人工 +180px (1.5元)
+
+    const orangeP = ease(span(t, 8.0, 8.85));       // Added parts turn #E0672F
+    const topLabel1P = out(span(t, 8.65, 9.25));    // 面粉加 0.5 元
+    const topLabel2P = out(span(t, 9.1, 9.8));      // 人工加 1.5 元
+
+    // Left price at (120, 260), 56px
+    if (priceSwitch < 0.01) {
+      ctx.font = `700 56px ${FONT}`;
+      ctx.fillStyle = '#1F3B34';
+      ctx.fillText('去年 10 元', 120, 260);
+    } else {
+      // Old price moves slightly up & muted as reference
+      ctx.save();
+      ctx.globalAlpha = lerp(1, 0.52, priceSwitch);
+      const oldSize = lerp(56, 32, priceSwitch);
+      const oldY = lerp(260, 206, priceSwitch);
+      ctx.font = `600 ${oldSize.toFixed(1)}px ${FONT}`;
+      ctx.fillStyle = '#4E625B';
+      ctx.fillText('去年 10 元', 120, oldY);
+      ctx.restore();
+
+      // New price appears at (120, 260), 56px
+      ctx.save();
+      ctx.globalAlpha = priceSwitch;
+      ctx.font = `700 56px ${FONT}`;
+      ctx.fillStyle = '#1F3B34';
+      ctx.fillText('今年 12 元', 120, 260);
+      // Small orange +2元 badge right next to it once orangeP rises
+      if (orangeP > 0.01) {
+        ctx.globalAlpha = orangeP;
+        ctx.fillStyle = '#E0672F';
+        ctx.font = `700 36px ${FONT}`;
+        ctx.fillText('（多出 2 元）', 402, 262);
+      }
+      ctx.restore();
+    }
+
+    // Compute exact segment positions (1元 = 120px, cut gap = 10px)
+    const gap = 10 * gapP;
+    const segs = [
+      { name: '面粉', baseVal: '3 元', baseW: 360, extraW: 60 * flourGrow, lp: label1P },
+      { name: '人工', baseVal: '3 元', baseW: 360, extraW: 180 * laborGrow, lp: label2P },
+      { name: '房租', baseVal: '2 元', baseW: 240, extraW: 0, lp: label3P },
+      { name: '其他', baseVal: '2 元', baseW: 240, extraW: 0, lp: label4P }
+    ];
+
+    let curX = 360;
+    for (let i = 0; i < segs.length; i++) {
+      segs[i].x = curX;
+      segs[i].w = segs[i].baseW + segs[i].extraW;
+      curX += segs[i].w + (i < segs.length - 1 ? gap : 0);
+    }
+    const loafRight = curX;
+    const loafY = 450; // center y=560, height=220
+    const loafH = 220;
+
+    // Cutting board beneath bread
+    drawCuttingBoard(loafRight);
+
+    // Draw bread: whole before 2.6s, segmented after
+    if (gapP <= 0.001) {
+      drawBreadSegment(360, loafY, 1200, 0, loafH, true, true, 0, 0, 0);
+      // Slice cut marks sweeping down (2.0-2.7s)
+      if (sliceSweep > 0.001) {
+        const cutXs = [720, 1080, 1320];
+        ctx.strokeStyle = '#1F3B34';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 8]);
+        for (let i = 0; i < cutXs.length; i++) {
+          const sy1 = loafY - 22;
+          const sy2 = sy1 + (loafH + 44) * sliceSweep;
+          ctx.beginPath();
+          ctx.moveTo(cutXs[i], sy1);
+          ctx.lineTo(cutXs[i], sy2);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+    } else {
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        drawBreadSegment(
+          s.x, loafY, s.baseW, s.extraW, loafH,
+          i === 0, i === segs.length - 1,
+          orangeP,
+          i > 0 ? gapP : 0,
+          i < segs.length - 1 ? gapP : 0
+        );
+      }
+    }
+
+    // Bottom segment labels at y=730, font size 36
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      if (s.lp <= 0.01) continue;
+      ctx.save();
+      ctx.globalAlpha = s.lp;
+      const cx = s.x + s.w / 2;
+      const yOff = (1 - s.lp) * 18;
+
+      // Subtle tick pointing up to segment center
+      ctx.strokeStyle = '#8A9690';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, 692);
+      ctx.lineTo(cx, 706);
+      ctx.stroke();
+
+      ctx.font = `700 36px ${FONT}`;
+      ctx.fillStyle = '#1F3B34';
+      ctx.fillText(`${s.name} ${s.baseVal}`, cx, 730 + yOff);
+      ctx.restore();
+    }
+
+    // Top increase callouts at y=400 (8.65-10s)
+    const callouts = [
+      { seg: segs[0], text: '面粉加 0.5 元', p: topLabel1P },
+      { seg: segs[1], text: '人工加 1.5 元', p: topLabel2P }
+    ];
+    for (let i = 0; i < callouts.length; i++) {
+      const c = callouts[i];
+      if (c.p <= 0.01 || c.seg.extraW < 2) continue;
+      ctx.save();
+      ctx.globalAlpha = c.p;
+      const exStart = c.seg.x + c.seg.baseW;
+      const exMid = exStart + c.seg.extraW / 2;
+      const yOff = (1 - c.p) * -14;
+
+      // Bracket over the orange added portion
+      ctx.strokeStyle = '#E0672F';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(exStart + 3, 442);
+      ctx.lineTo(exStart + 3, 430);
+      ctx.lineTo(exStart + c.seg.extraW - 3, 430);
+      ctx.lineTo(exStart + c.seg.extraW - 3, 442);
+      ctx.moveTo(exMid, 430);
+      ctx.lineTo(exMid, 419);
+      ctx.stroke();
+
+      ctx.font = `700 36px ${FONT}`;
+      ctx.fillStyle = '#E0672F';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(c.text, exMid, 400 + yOff);
+      ctx.restore();
+    }
+
+    // Bottom-right "示例数据" at (1650, 1010), 28px
+    ctx.font = `500 28px ${FONT}`;
+    ctx.fillStyle = '#6A7670';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('示例数据', 1650, 1010);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

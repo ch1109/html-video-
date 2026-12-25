@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>鼠标走到哪亮到哪</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B0C0E; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0B0C0E; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  function quadBezier(p0, p1, p2, u) {
+    const inv = 1 - u;
+    return [
+      inv * inv * p0[0] + 2 * inv * u * p1[0] + u * u * p2[0],
+      inv * inv * p0[1] + 2 * inv * u * p1[1] + u * u * p2[1]
+    ];
+  }
+
+  function drawAtticScene() {
+    // 1. 阁楼暖黄后墙（画到画面外，不露白边）
+    const wallGrad = ctx.createLinearGradient(0, 0, 0, 820);
+    wallGrad.addColorStop(0, "#B8843E");
+    wallGrad.addColorStop(0.45, "#D9A95B");
+    wallGrad.addColorStop(1, "#C49147");
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(-20, -20, 1960, 860);
+
+    // 墙面柔和竖向木板接缝
+    ctx.strokeStyle = "rgba(110, 68, 28, 0.16)";
+    ctx.lineWidth = 2;
+    for (let x = 80; x < 1920; x += 120) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, 820);
+      ctx.stroke();
+    }
+
+    // 2. 斜屋顶木梁结构（左右斜坡与横梁，延伸出画面边缘）
+    // 左斜屋顶面
+    ctx.fillStyle = "#5B3B22";
+    ctx.beginPath();
+    ctx.moveTo(-40, -40);
+    ctx.lineTo(540, -40);
+    ctx.lineTo(-40, 440);
+    ctx.closePath();
+    ctx.fill();
+
+    // 右斜屋顶面
+    ctx.beginPath();
+    ctx.moveTo(1960, -40);
+    ctx.lineTo(1380, -40);
+    ctx.lineTo(1960, 440);
+    ctx.closePath();
+    ctx.fill();
+
+    // 斜梁厚边（亮暗分明）
+    ctx.strokeStyle = "#3E2614";
+    ctx.lineWidth = 28;
+    ctx.beginPath();
+    ctx.moveTo(-20, 424);
+    ctx.lineTo(540, -24);
+    ctx.moveTo(1940, 424);
+    ctx.lineTo(1380, -24);
+    ctx.stroke();
+
+    // 顶部横梁（重叠斜梁 > 20px）
+    ctx.fillStyle = "#4A2F1A";
+    ctx.fillRect(320, 62, 1280, 34);
+    ctx.fillStyle = "#6C4729";
+    ctx.fillRect(320, 62, 1280, 8);
+
+    // 中央圆形阁楼小窗（在横梁下方偏上，不挡钢琴）
+    ctx.fillStyle = "#4C311B";
+    ctx.beginPath();
+    ctx.arc(960, 275, 92, 0, Math.PI * 2);
+    ctx.fill();
+
+    const winGrad = ctx.createRadialGradient(960, 265, 10, 960, 275, 80);
+    winGrad.addColorStop(0, "#F6E2A6");
+    winGrad.addColorStop(1, "#C89D5A");
+    ctx.fillStyle = winGrad;
+    ctx.beginPath();
+    ctx.arc(960, 275, 76, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 窗棂十字
+    ctx.strokeStyle = "#4C311B";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(884, 275);
+    ctx.lineTo(1036, 275);
+    ctx.moveTo(960, 199);
+    ctx.lineTo(960, 351);
+    ctx.stroke();
+
+    // 墙面踢脚线（压在墙与地板交界 y=820，重叠 > 12px）
+    ctx.fillStyle = "#684323";
+    ctx.fillRect(-20, 796, 1960, 34);
+
+    // 3. 木地板（y=820 到底部画面外）
+    const floorGrad = ctx.createLinearGradient(0, 820, 0, 1080);
+    floorGrad.addColorStop(0, "#7A4F2B");
+    floorGrad.addColorStop(1, "#4A2E17");
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(-20, 820, 1960, 280);
+
+    // 地板横向木纹线与拼接缝
+    ctx.strokeStyle = "rgba(42, 24, 10, 0.35)";
+    ctx.lineWidth = 2.5;
+    const floorYs = [865, 920, 985, 1055];
+    for (const fy of floorYs) {
+      ctx.beginPath();
+      ctx.moveTo(-20, fy);
+      ctx.lineTo(1940, fy);
+      ctx.stroke();
+    }
+    // 透视竖缝
+    const seamXs = [220, 560, 960, 1360, 1700];
+    for (const sx of seamXs) {
+      const dx = (sx - 960) * 0.25;
+      ctx.beginPath();
+      ctx.moveTo(sx, 820);
+      ctx.lineTo(sx + dx, 1080);
+      ctx.stroke();
+    }
+
+    // 4. 物件一：旧椅子，中心 (400, 700)，脚落木地板 y=820
+    drawOldChair(400, 700);
+
+    // 5. 物件二：立式钢琴，中心 (980, 650)，宽 460 (x=750..1210)，脚落木地板 y=820
+    drawPiano(980, 650);
+
+    // 6. 物件三：垫子与睡着的猫，中心 (1520, 770)，垫子宽 200
+    drawSleepingCat(1520, 770);
+  }
+
+  function drawOldChair(cx, cy) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // 地面投影
+    ctx.fillStyle = "rgba(38, 22, 10, 0.32)";
+    ctx.beginPath();
+    ctx.ellipse(0, 122, 106, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 后腿（向上延伸为椅背立柱，向下到地板 y=+120）
+    ctx.fillStyle = "#5C381E";
+    ctx.fillRect(-76, -155, 18, 275);
+    ctx.fillRect(58, -155, 18, 275);
+
+    // 椅背顶部横梁（重叠立柱 > 14px）
+    ctx.fillStyle = "#6F4425";
+    ctx.beginPath();
+    ctx.roundRect(-84, -165, 168, 26, 8);
+    ctx.fill();
+
+    // 椅背竖条栅格（两端插入上下横梁 > 12px）
+    ctx.fillStyle = "#7D4E2C";
+    for (const sx of [-42, -14, 14, 42]) {
+      ctx.fillRect(sx - 6, -146, 12, 164);
+    }
+
+    // 椅背下横梁
+    ctx.fillStyle = "#5C381E";
+    ctx.fillRect(-74, -46, 148, 16);
+
+    // 前腿（与座面重叠 > 16px，落到 y=+120）
+    ctx.fillStyle = "#744726";
+    ctx.fillRect(-84, 18, 18, 102);
+    ctx.fillRect(66, 18, 18, 102);
+
+    // 腿部横撑
+    ctx.fillStyle = "#54321A";
+    ctx.fillRect(-74, 76, 148, 12);
+
+    // 坐垫（暗底+厚坐垫+高光折痕）
+    ctx.fillStyle = "#8C3B2B";
+    ctx.beginPath();
+    ctx.roundRect(-88, -10, 176, 30, 12);
+    ctx.fill();
+    ctx.fillStyle = "#A94D3A";
+    ctx.beginPath();
+    ctx.roundRect(-80, -8, 160, 12, 6);
+    ctx.fill();
+
+    // 木质座框
+    ctx.fillStyle = "#6B4122";
+    ctx.beginPath();
+    ctx.roundRect(-94, 14, 188, 22, 5);
+    ctx.fill();
+
+    // 左右木扶手（两端与椅背、前柱重叠 > 14px）
+    ctx.fillStyle = "#7E502E";
+    ctx.beginPath();
+    ctx.roundRect(-92, -48, 22, 74, 5);
+    ctx.roundRect(70, -48, 22, 74, 5);
+    ctx.fill();
+    ctx.fillStyle = "#8E5D38";
+    ctx.beginPath();
+    ctx.roundRect(-96, -54, 34, 16, 6);
+    ctx.roundRect(62, -54, 34, 16, 6);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawPiano(cx, cy) {
+    // 宽 460 (-230..+230)，底边落于木地板 y=820 (cy=650 -> +170)
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // 地面投影
+    ctx.fillStyle = "rgba(32, 18, 8, 0.38)";
+    ctx.beginPath();
+    ctx.ellipse(0, 172, 244, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 主箱体（深胡桃木/黑檀色）
+    ctx.fillStyle = "#2E2019";
+    ctx.beginPath();
+    ctx.roundRect(-220, -170, 440, 336, 6);
+    ctx.fill();
+
+    // 顶盖板（宽 460）
+    ctx.fillStyle = "#3E2B22";
+    ctx.beginPath();
+    ctx.roundRect(-230, -182, 460, 24, 5);
+    ctx.fill();
+    ctx.fillStyle = "#594033";
+    ctx.fillRect(-224, -180, 448, 6);
+
+    // 上面板装饰框
+    ctx.strokeStyle = "#4B3529";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(-194, -142, 388, 108);
+
+    // 乐谱架与摊开的乐谱
+    ctx.fillStyle = "#473227";
+    ctx.fillRect(-86, -54, 172, 12);
+
+    ctx.fillStyle = "#F4EBD6";
+    ctx.beginPath();
+    ctx.moveTo(-72, -130);
+    ctx.lineTo(-2, -124);
+    ctx.lineTo(-2, -50);
+    ctx.lineTo(-72, -54);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#E8DEC5";
+    ctx.beginPath();
+    ctx.moveTo(2, -124);
+    ctx.lineTo(72, -130);
+    ctx.lineTo(72, -54);
+    ctx.lineTo(2, -50);
+    ctx.closePath();
+    ctx.fill();
+
+    // 乐谱五线谱细线
+    ctx.strokeStyle = "#7D6F5D";
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < 4; i++) {
+      const ly = -112 + i * 16;
+      ctx.beginPath();
+      ctx.moveTo(-62, ly);
+      ctx.lineTo(-10, ly + 2);
+      ctx.moveTo(10, ly + 2);
+      ctx.lineTo(62, ly);
+      ctx.stroke();
+    }
+
+    // 琴键托台（宽 456）
+    ctx.fillStyle = "#3B2920";
+    ctx.beginPath();
+    ctx.roundRect(-228, -22, 456, 46, 4);
+    ctx.fill();
+
+    // 白色琴键（22 个白键，整齐排开）
+    const keyStartX = -198;
+    const whiteW = 18;
+    for (let i = 0; i < 22; i++) {
+      const kx = keyStartX + i * whiteW;
+      ctx.fillStyle = "#F7F3E9";
+      ctx.fillRect(kx, -14, whiteW - 1.5, 28);
+      ctx.fillStyle = "#DDD5C4";
+      ctx.fillRect(kx, 8, whiteW - 1.5, 6);
+    }
+
+    // 黑色琴键（按真实 2-3 组分布）
+    const blackPattern = [0, 1, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 17, 18, 19];
+    ctx.fillStyle = "#181311";
+    for (const idx of blackPattern) {
+      const bx = keyStartX + (idx + 1) * whiteW - 6;
+      ctx.fillRect(bx, -14, 11, 18);
+    }
+
+    // 两侧立腿柱（连接琴键台与底部脚架，重叠 > 16px）
+    ctx.fillStyle = "#3A281F";
+    ctx.fillRect(-208, 18, 28, 148);
+    ctx.fillRect(180, 18, 28, 148);
+
+    // 下面板凹框
+    ctx.strokeStyle = "#453126";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(-162, 42, 324, 98);
+
+    // 三个黄铜踏板（底端 y=+164）
+    ctx.fillStyle = "#C99D44";
+    ctx.beginPath();
+    ctx.roundRect(-42, 144, 16, 22, 4);
+    ctx.roundRect(-8, 144, 16, 22, 4);
+    ctx.roundRect(26, 144, 16, 22, 4);
+    ctx.fill();
+
+    // 底座脚垫
+    ctx.fillStyle = "#201510";
+    ctx.fillRect(-222, 158, 444, 14);
+
+    ctx.restore();
+  }
+
+  function drawSleepingCat(cx, cy) {
+    // 垫子宽 200 (-100..+100)，落于地板 y=820 (cy=770 -> +50)
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // 地面投影
+    ctx.fillStyle = "rgba(38, 22, 10, 0.34)";
+    ctx.beginPath();
+    ctx.ellipse(0, 52, 108, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 圆形厚布垫（宽 200）
+    ctx.fillStyle = "#5D6F68";
+    ctx.beginPath();
+    ctx.ellipse(0, 34, 100, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#768B83";
+    ctx.beginPath();
+    ctx.ellipse(0, 26, 92, 19, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 垫子缝线
+    ctx.strokeStyle = "#495953";
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.ellipse(0, 26, 78, 14, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 蜷缩的橘猫身体（重叠垫子 > 16px）
+    ctx.fillStyle = "#C97A3E";
+    ctx.beginPath();
+    ctx.ellipse(6, 4, 62, 34, -0.05, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 背部受光亮面
+    ctx.fillStyle = "#DC9153";
+    ctx.beginPath();
+    ctx.ellipse(10, -8, 48, 18, -0.06, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 背部虎斑条纹
+    ctx.strokeStyle = "#9C5524";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-4, -24);
+    ctx.quadraticCurveTo(4, -10, 0, 4);
+    ctx.moveTo(16, -26);
+    ctx.quadraticCurveTo(24, -12, 20, 4);
+    ctx.moveTo(36, -20);
+    ctx.quadraticCurveTo(42, -8, 38, 6);
+    ctx.stroke();
+
+    // 环绕在身前的尾巴（重叠身体 > 14px）
+    ctx.strokeStyle = "#B86B32";
+    ctx.lineWidth = 15;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(56, 12);
+    ctx.quadraticCurveTo(64, 34, 12, 34);
+    ctx.quadraticCurveTo(-28, 34, -46, 24);
+    ctx.stroke();
+
+    // 猫头（靠左，重叠身体 > 16px）
+    ctx.fillStyle = "#D48446";
+    ctx.beginPath();
+    ctx.ellipse(-36, 4, 30, 25, 0.14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 左右三角耳（重叠猫头 > 10px）
+    ctx.fillStyle = "#C47439";
+    ctx.beginPath();
+    ctx.moveTo(-58, -8);
+    ctx.lineTo(-64, -30);
+    ctx.lineTo(-40, -18);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-34, -14);
+    ctx.lineTo(-24, -34);
+    ctx.lineTo(-14, -12);
+    ctx.closePath();
+    ctx.fill();
+
+    // 淡粉内耳
+    ctx.fillStyle = "#E8B09A";
+    ctx.beginPath();
+    ctx.moveTo(-55, -12);
+    ctx.lineTo(-59, -24);
+    ctx.lineTo(-45, -17);
+    ctx.closePath();
+    ctx.fill();
+
+    // 闭着的两只睡眼弧线与小鼻头
+    ctx.strokeStyle = "#4A2A15";
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.arc(-48, 6, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-28, 8, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    ctx.fillStyle = "#8C4A3B";
+    ctx.beginPath();
+    ctx.arc(-39, 14, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawCursor(x, y, alpha) {
+    if (alpha <= 0.001) return;
+    // 34 像素浅色箭头，尖端正好在 (x, y)
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+
+    ctx.fillStyle = "#F5F2EA";
+    ctx.strokeStyle = "#1A1D22";
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 32);
+    ctx.lineTo(8.5, 24.5);
+    ctx.lineTo(14.5, 34);
+    ctx.lineTo(19.5, 31);
+    ctx.lineTo(13.5, 21.5);
+    ctx.lineTo(24, 21.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function getPointerPos(t) {
+    const P0 = [300, 300];
+    const P1 = [400, 680];
+    const P2 = [980, 600];
+    const P3 = [1520, 760];
+
+    if (t <= 1.0) return P0;
+    if (t <= 1.8) return quadBezier(P0, [240, 500], P1, easeInOut(span(t, 1.0, 1.8)));
+    if (t <= 2.6) return P1; // 椅子停 0.8s
+    if (t <= 3.75) return quadBezier(P1, [680, 440], P2, easeInOut(span(t, 2.6, 3.75)));
+    if (t <= 4.55) return P2; // 钢琴停 0.8s
+    if (t <= 5.7) return quadBezier(P2, [1260, 520], P3, easeInOut(span(t, 4.55, 5.7)));
+    return P3; // 猫停 0.8s (5.7-6.5) 及之后从猫位置扩大
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 1. 全黑底色 #0B0C0E
+    ctx.fillStyle = "#0B0C0E";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    const [cx, cy] = getPointerPos(t);
+
+    // 2. 计算光圈半径
+    // 0-1.0s: 全黑 R=0；1.0-1.25s: 柔和点亮至 210；1.25-6.5s: 保持 210；
+    // 6.5-7.5s: 从 210 扩大到 2200（先慢后快 inn）；7.5-9.0s: 保持 2200 露出完整阁楼
+    let radius = 0;
+    if (t >= 1.0 && t < 6.5) {
+      radius = 210 * out(span(t, 1.0, 1.28));
+    } else if (t >= 6.5) {
+      radius = 210 + (2200 - 210) * inn(span(t, 6.5, 7.5));
+    }
+
+    // 3. 在圆形裁切区内画完整阁楼，并用径向渐变遮罩做出 60 像素平滑变暗边缘（无模糊滤镜）
+    if (radius > 1) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      drawAtticScene();
+
+      // 边缘 60 像素平滑变暗至底色 #0B0C0E
+      const innerR = Math.max(0, radius - 60);
+      const maskGrad = ctx.createRadialGradient(cx, cy, innerR, cx, cy, radius);
+      maskGrad.addColorStop(0, "rgba(11, 12, 14, 0)");
+      maskGrad.addColorStop(0.65, "rgba(11, 12, 14, 0.55)");
+      maskGrad.addColorStop(1, "rgba(11, 12, 14, 1)");
+      ctx.fillStyle = maskGrad;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      ctx.restore();
+    }
+
+    // 4. 顶部大字“这里有什么”，位于 (960, 180)，字号 96，#E9E2D2，光圈扩大时淡出
+    const titleAlpha = 1 - span(t, 6.5, 7.15);
+    if (titleAlpha > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = titleAlpha;
+      ctx.fillStyle = "#E9E2D2";
+      ctx.font = '700 96px "Songti SC", "Noto Serif SC", serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("这里有什么", 960, 180);
+      ctx.restore();
+    }
+
+    // 5. 光标（尖端在光圈正中，完整揭开后淡出）
+    const cursorAlpha = 1 - span(t, 6.9, 7.45);
+    drawCursor(cx, cy, cursorAlpha);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

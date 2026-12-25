@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一个亮点长成雪花</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0F1B2E; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const GRID_N = 37;
+  const MID = 18; // 中心格索引 (18, 18)
+  const CELL = 26;
+  const GAP = 2;
+  const PITCH = CELL + GAP; // 28
+  const CENTER_X = 1180;
+  const CENTER_Y = 540;
+  const MAX_STEPS = 15;
+
+  // 加载时预计算 15 步细胞自动机：每步先全部判断完，再统一点亮，保证严格上下左右对称
+  const BORN = Array.from({ length: GRID_N }, () => Array(GRID_N).fill(0));
+  BORN[MID][MID] = 1;
+
+  for (let step = 2; step <= MAX_STEPS; step++) {
+    const nextLit = [];
+    for (let r = 0; r < GRID_N; r++) {
+      for (let c = 0; c < GRID_N; c++) {
+        if (BORN[r][c] !== 0) continue;
+        let neighbors = 0;
+        if (r > 0 && BORN[r - 1][c] > 0 && BORN[r - 1][c] < step) neighbors++;
+        if (r < GRID_N - 1 && BORN[r + 1][c] > 0 && BORN[r + 1][c] < step) neighbors++;
+        if (c > 0 && BORN[r][c - 1] > 0 && BORN[r][c - 1] < step) neighbors++;
+        if (c < GRID_N - 1 && BORN[r][c + 1] > 0 && BORN[r][c + 1] < step) neighbors++;
+        if (neighbors === 1) {
+          nextLit.push([r, c]);
+        }
+      }
+    }
+    for (const [r, c] of nextLit) {
+      BORN[r][c] = step;
+    }
+  }
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const COL_START = hexToRgb("#2E6F95");
+  const COL_END = hexToRgb("#E9F6FF");
+
+  function stepColor(step) {
+    const k = (step - 1) / (MAX_STEPS - 1);
+    const r = Math.round(lerp(COL_START[0], COL_END[0], k));
+    const g = Math.round(lerp(COL_START[1], COL_END[1], k));
+    const b = Math.round(lerp(COL_START[2], COL_END[2], k));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // 每步的开始时间：第 1 步在 0s 已亮，第 2..15 步从 1.5s 起每 0.4s 长一步（第 15 步在 6.7s 开始，6.95s 亮完；停在第 15 步，枝杈最像雪花，第 16 步会填成菱形）
+  function stepStartTime(step) {
+    if (step <= 1) return 0;
+    return 1.5 + (step - 2) * 0.4;
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 底色 #0F1B2E
+    ctx.fillStyle = "#0F1B2E";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 当前进行到第几步（1..15，与画面严格同步）
+    const currentStep = t < 1.5 ? 1 : Math.min(MAX_STEPS, 2 + Math.floor((t - 1.5) / 0.4));
+
+    // 1. 绘制 37x37 深蓝方格纸底格（中心格在 (1180, 540)）
+    ctx.fillStyle = "rgba(116, 168, 212, 0.08)";
+    for (let r = 0; r < GRID_N; r++) {
+      const cy = CENTER_Y + (r - MID) * PITCH;
+      for (let c = 0; c < GRID_N; c++) {
+        const cx = CENTER_X + (c - MID) * PITCH;
+        ctx.fillRect(cx - CELL / 2, cy - CELL / 2, CELL, CELL);
+      }
+    }
+
+    // 方格纸外框细线（柔和勾边）
+    const boardSpan = GRID_N * PITCH - GAP;
+    ctx.strokeStyle = "rgba(116, 168, 212, 0.16)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(CENTER_X - boardSpan / 2 - 4, CENTER_Y - boardSpan / 2 - 4, boardSpan + 8, boardSpan + 8);
+
+    // 2. 绘制所有已点亮的雪花格子（亮起用 0.25s 从 0.4 倍放大到 1，颜色按步数从 #2E6F95 到 #E9F6FF）
+    for (let r = 0; r < GRID_N; r++) {
+      const cy = CENTER_Y + (r - MID) * PITCH;
+      for (let c = 0; c < GRID_N; c++) {
+        const s = BORN[r][c];
+        if (s === 0 || s > currentStep) continue;
+
+        const t0Step = stepStartTime(s);
+        const pop = s === 1 ? 1 : out(span(t, t0Step, t0Step + 0.25));
+        const sc = lerp(0.4, 1.0, pop);
+        const size = CELL * sc;
+
+        ctx.fillStyle = stepColor(s);
+        ctx.beginPath();
+        ctx.roundRect(
+          CENTER_X + (c - MID) * PITCH - size / 2,
+          cy - size / 2,
+          size,
+          size,
+          3 * sc
+        );
+        ctx.fill();
+      }
+    }
+
+    // 3. 左侧 x=110 规则文字（两行，字号 48，浅色，始终清晰可读）
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+
+    // 顶部细装饰短杠
+    ctx.fillStyle = "#5AA1C7";
+    ctx.fillRect(110, 358, 64, 6);
+
+    ctx.fillStyle = "#DCE9F5";
+    ctx.font = '600 48px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillText("只挨着一个亮格，", 110, 444);
+    ctx.fillText("就亮", 110, 514);
+
+    // 下面步数显示：“第 1 步”到“第 15 步”，字号 72，与画面严格同步
+    ctx.fillStyle = "#E9F6FF";
+    ctx.font = '700 72px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillText(`第 ${currentStep} 步`, 110, 668);
+
+    // 下方简洁色阶条（提示越早越深、越新越亮）
+    const barGrad = ctx.createLinearGradient(110, 0, 370, 0);
+    barGrad.addColorStop(0, "#2E6F95");
+    barGrad.addColorStop(1, "#E9F6FF");
+    ctx.fillStyle = barGrad;
+    ctx.beginPath();
+    ctx.roundRect(110, 722, 260 * (currentStep / MAX_STEPS), 8, 4);
+    ctx.fill();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

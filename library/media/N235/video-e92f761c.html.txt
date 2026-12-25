@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一张卡片长成整页</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F5EFE4; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #F5EFE4; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  // 预先在离屏画布画好四张插画（海岛图只画一次，放大时按 cover 铺满裁切，树绝不拉扁）
+  function createOffscreen(w, h, drawFn) {
+    const off = document.createElement("canvas");
+    off.width = w;
+    off.height = h;
+    drawFn(off.getContext("2d"), w, h);
+    return off;
+  }
+
+  // 1. 雪山插画 (760x760)
+  const imgSnow = createOffscreen(760, 760, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h * 0.68);
+    sky.addColorStop(0, "#7CA5C2");
+    sky.addColorStop(1, "#D8E7F0");
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, h);
+
+    // 远山
+    g.fillStyle = "#8EA8BA";
+    g.beginPath();
+    g.moveTo(-20, 520);
+    g.lineTo(200, 290);
+    g.lineTo(390, 440);
+    g.lineTo(590, 260);
+    g.lineTo(780, 480);
+    g.lineTo(780, 760);
+    g.lineTo(-20, 760);
+    g.closePath();
+    g.fill();
+
+    // 主雪峰
+    g.fillStyle = "#48657A";
+    g.beginPath();
+    g.moveTo(40, 620);
+    g.lineTo(380, 180);
+    g.lineTo(720, 620);
+    g.closePath();
+    g.fill();
+
+    // 雪峰受光面
+    g.fillStyle = "#F3F7FA";
+    g.beginPath();
+    g.moveTo(380, 180);
+    g.lineTo(525, 368);
+    g.lineTo(445, 342);
+    g.lineTo(395, 392);
+    g.lineTo(345, 338);
+    g.lineTo(275, 364);
+    g.closePath();
+    g.fill();
+
+    // 雪峰阴影侧雪帽
+    g.fillStyle = "#C5D7E4";
+    g.beginPath();
+    g.moveTo(380, 180);
+    g.lineTo(275, 364);
+    g.lineTo(345, 338);
+    g.lineTo(380, 380);
+    g.closePath();
+    g.fill();
+
+    // 前景雪坡与松林
+    g.fillStyle = "#E8EEF2";
+    g.beginPath();
+    g.moveTo(-20, 560);
+    g.quadraticCurveTo(360, 510, 780, 580);
+    g.lineTo(780, 780);
+    g.lineTo(-20, 780);
+    g.closePath();
+    g.fill();
+
+    const pines = [[120, 610, 1.0], [185, 628, 0.8], [580, 615, 0.95], [648, 635, 0.78]];
+    for (const [px, py, s] of pines) {
+      g.fillStyle = "#2E4A52";
+      g.beginPath();
+      g.moveTo(px, py - 84 * s);
+      g.lineTo(px + 32 * s, py);
+      g.lineTo(px - 32 * s, py);
+      g.closePath();
+      g.fill();
+    }
+  });
+
+  // 2. 沙漠插画 (760x760)
+  const imgDesert = createOffscreen(760, 760, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h * 0.65);
+    sky.addColorStop(0, "#E4A86B");
+    sky.addColorStop(1, "#F5D7A8");
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, h);
+
+    // 低悬暖日
+    g.fillStyle = "#FFF1CC";
+    g.beginPath();
+    g.arc(540, 210, 62, 0, Math.PI * 2);
+    g.fill();
+
+    // 远沙丘
+    g.fillStyle = "#D99552";
+    g.beginPath();
+    g.moveTo(-20, 440);
+    g.quadraticCurveTo(220, 330, 450, 430);
+    g.quadraticCurveTo(620, 370, 780, 420);
+    g.lineTo(780, 780);
+    g.lineTo(-20, 780);
+    g.closePath();
+    g.fill();
+
+    // 主沙丘受光面与背光面
+    g.fillStyle = "#C77D3C";
+    g.beginPath();
+    g.moveTo(-20, 560);
+    g.quadraticCurveTo(260, 410, 510, 520);
+    g.lineTo(780, 580);
+    g.lineTo(780, 780);
+    g.lineTo(-20, 780);
+    g.closePath();
+    g.fill();
+
+    g.fillStyle = "#9D5B26";
+    g.beginPath();
+    g.moveTo(280, 472);
+    g.quadraticCurveTo(410, 540, 510, 780);
+    g.lineTo(-20, 780);
+    g.lineTo(-20, 560);
+    g.closePath();
+    g.fill();
+
+    // 前景沙脊
+    g.fillStyle = "#B56A2E";
+    g.beginPath();
+    g.moveTo(-20, 660);
+    g.quadraticCurveTo(460, 560, 780, 650);
+    g.lineTo(780, 780);
+    g.lineTo(-20, 780);
+    g.closePath();
+    g.fill();
+  });
+
+  // 3. 海岛插画 (1920x1280，只画一次！确保在 380x380 正方形和 1920x640 横幅裁切下小岛和两棵椰子树都完整且比例自然)
+  const imgIsland = createOffscreen(1920, 1280, (g, w, h) => {
+    // 蓝绿海天：天空 y=0..630，海面 y=630..1280
+    const sky = g.createLinearGradient(0, 260, 0, 640);
+    sky.addColorStop(0, "#7AC6D2");
+    sky.addColorStop(0.55, "#B7E3E5");
+    sky.addColorStop(1, "#E7F4EB");
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, 640);
+
+    // 淡白云带
+    g.fillStyle = "rgba(255, 255, 255, 0.68)";
+    const drawCloud = (cx, cy, s) => {
+      g.save();
+      g.translate(cx, cy);
+      g.scale(s, s);
+      g.beginPath();
+      g.arc(-48, 8, 28, 0, Math.PI * 2);
+      g.arc(-4, -8, 38, 0, Math.PI * 2);
+      g.arc(42, 6, 30, 0, Math.PI * 2);
+      g.rect(-48, 6, 90, 30);
+      g.fill();
+      g.restore();
+    };
+    drawCloud(560, 445, 1.15);
+    drawCloud(1360, 420, 1.25);
+    drawCloud(1640, 480, 0.85);
+
+    // 蓝绿海面（y=630 到 1280）
+    const sea = g.createLinearGradient(0, 630, 0, 1280);
+    sea.addColorStop(0, "#2E9BA3");
+    sea.addColorStop(0.32, "#1F8794");
+    sea.addColorStop(0.72, "#146C7E");
+    sea.addColorStop(1, "#0E5263");
+    g.fillStyle = sea;
+    g.fillRect(0, 630, w, 650);
+
+    // 海面反光波纹
+    g.fillStyle = "rgba(182, 238, 236, 0.34)";
+    const ripples = [
+      [340, 690, 160], [640, 740, 120], [1280, 710, 180], [1560, 780, 140],
+      [480, 845, 210], [1340, 865, 190], [820, 892, 240], [1080, 916, 170]
+    ];
+    for (const [rx, ry, rw] of ripples) {
+      g.beginPath();
+      g.roundRect(rx, ry, rw, 7, 4);
+      g.fill();
+    }
+
+    // 浅滩淡青水圈
+    g.fillStyle = "rgba(128, 218, 214, 0.42)";
+    g.beginPath();
+    g.ellipse(960, 765, 340, 48, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // 沙滩小岛（中心 x=960，y=690..780）
+    g.fillStyle = "#E8CE96";
+    g.beginPath();
+    g.moveTo(685, 760);
+    g.bezierCurveTo(735, 682, 1185, 682, 1235, 760);
+    g.quadraticCurveTo(960, 795, 685, 760);
+    g.closePath();
+    g.fill();
+
+    // 沙滩背光暗坡
+    g.fillStyle = "#D4B374";
+    g.beginPath();
+    g.moveTo(700, 756);
+    g.quadraticCurveTo(960, 792, 1220, 756);
+    g.quadraticCurveTo(960, 764, 700, 756);
+    g.closePath();
+    g.fill();
+
+    // 岛上低矮灌木丛
+    g.fillStyle = "#3E8458";
+    g.beginPath();
+    g.arc(880, 715, 36, 0, Math.PI * 2);
+    g.arc(935, 704, 44, 0, Math.PI * 2);
+    g.arc(1005, 712, 38, 0, Math.PI * 2);
+    g.fill();
+
+    // 辅助函数：绘制带弯曲树干、叶冠和椰子的椰子树（树根深埋沙滩 > 20px）
+    function drawPalmTree(baseX, baseY, topX, topY, ctrlX, ctrlY, scale) {
+      // 树干（下粗上细）
+      g.fillStyle = "#8C6239";
+      g.beginPath();
+      g.moveTo(baseX - 16 * scale, baseY + 14);
+      g.quadraticCurveTo(ctrlX - 10 * scale, ctrlY, topX - 7 * scale, topY);
+      g.lineTo(topX + 7 * scale, topY);
+      g.quadraticCurveTo(ctrlX + 10 * scale, ctrlY, baseX + 16 * scale, baseY + 14);
+      g.closePath();
+      g.fill();
+
+      // 树干受光亮边
+      g.strokeStyle = "#A97B4D";
+      g.lineWidth = 4 * scale;
+      g.beginPath();
+      g.moveTo(baseX - 8 * scale, baseY);
+      g.quadraticCurveTo(ctrlX - 6 * scale, ctrlY, topX - 3 * scale, topY + 6);
+      g.stroke();
+
+      // 树叶（7 片舒展羽叶，叶柄中心与树顶重叠 > 14px）
+      const fronds = [
+        [-138, -28, -72, -62, "#2E7D4B"],
+        [-118, 28, -68, -16, "#25693E"],
+        [-58, -96, -34, -56, "#3C945B"],
+        [16, -104, 12, -58, "#47A266"],
+        [98, -72, 58, -56, "#378B54"],
+        [142, -10, 76, -38, "#2C7646"],
+        [114, 44, 62, -6, "#22613A"]
+      ];
+      for (const [ex, ey, cx, cy, col] of fronds) {
+        g.fillStyle = col;
+        g.beginPath();
+        g.moveTo(topX, topY);
+        g.quadraticCurveTo(topX + cx * scale, topY + cy * scale, topX + ex * scale, topY + ey * scale);
+        g.quadraticCurveTo(topX + cx * scale * 0.75, topY + (cy + 26) * scale, topX, topY + 10 * scale);
+        g.closePath();
+        g.fill();
+      }
+
+      // 树冠下方三颗椰子
+      g.fillStyle = "#6B4423";
+      g.beginPath();
+      g.arc(topX - 10 * scale, topY + 12 * scale, 10 * scale, 0, Math.PI * 2);
+      g.arc(topX + 9 * scale, topY + 14 * scale, 10 * scale, 0, Math.PI * 2);
+      g.arc(topX, topY + 22 * scale, 9.5 * scale, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 两棵椰子树（高大主树偏左，稍矮伴树偏右，y 都在 400..735 内，横幅与方形裁切下都完全露全）
+    drawPalmTree(890, 718, 825, 488, 848, 608, 1.05);
+    drawPalmTree(1035, 722, 1102, 526, 1076, 628, 0.88);
+  });
+
+  // 4. 竹林插画 (760x760)
+  const imgBamboo = createOffscreen(760, 760, (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, "#DCE8D8");
+    bg.addColorStop(1, "#9BB894");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, w, h);
+
+    // 远处浅竹竿
+    const farStalks = [90, 210, 360, 520, 660];
+    g.fillStyle = "#89A984";
+    for (const sx of farStalks) {
+      g.fillRect(sx, 0, 20, h);
+    }
+
+    // 近处主竹竿与竹节
+    const stalks = [
+      { x: 150, w: 34, c: "#4F7D52" },
+      { x: 310, w: 42, c: "#3D6942" },
+      { x: 470, w: 36, c: "#48744B" },
+      { x: 605, w: 30, c: "#58865A" }
+    ];
+    for (const s of stalks) {
+      g.fillStyle = s.c;
+      g.fillRect(s.x, 0, s.w, h);
+      g.fillStyle = "rgba(255,255,255,0.16)";
+      g.fillRect(s.x + 5, 0, s.w * 0.25, h);
+      // 竹节环
+      g.fillStyle = "#2A4B2E";
+      for (let ny = 110; ny < h; ny += 170) {
+        g.fillRect(s.x - 3, ny, s.w + 6, 8);
+      }
+    }
+
+    // 几簇竹叶
+    const leaves = [
+      [175, 220, 0.45], [175, 232, 0.9], [345, 160, -0.5], [345, 175, -0.95],
+      [498, 290, 0.55], [498, 305, 1.05], [305, 420, -2.4], [465, 470, -2.2]
+    ];
+    g.fillStyle = "#2F5B35";
+    for (const [lx, ly, ang] of leaves) {
+      g.save();
+      g.translate(lx, ly);
+      g.rotate(ang);
+      g.beginPath();
+      g.ellipse(44, 0, 48, 11, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+  });
+
+  const CARDS = [
+    { name: "雪山", cx: 270, img: imgSnow },
+    { name: "沙漠", cx: 730, img: imgDesert },
+    { name: "海岛", cx: 1190, img: imgIsland },
+    { name: "竹林", cx: 1650, img: imgBamboo }
+  ];
+
+  const INTRO_LINES = [
+    "清晨沿沙滩散步，看潮水退去",
+    "午后潜入浅海湾，看珊瑚与鱼群",
+    "傍晚坐礁石吹海风，等日落沉海"
+  ];
+
+  // 严格按 cover（铺满裁切）把图片画进矩形区域，绝不拉伸变形
+  function drawImageCover(img, rx, ry, rw, rh, radTop, radBot) {
+    const imgRatio = img.width / img.height;
+    const boxRatio = rw / rh;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (boxRatio > imgRatio) {
+      // 目标更宽：裁上下
+      sh = img.width / boxRatio;
+      sy = (img.height - sh) / 2;
+    } else {
+      // 目标更高：裁左右
+      sw = img.height * boxRatio;
+      sx = (img.width - sw) / 2;
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, rw, rh, [radTop, radTop, radBot, radBot]);
+    ctx.clip();
+    ctx.drawImage(img, sx, sy, sw, sh, rx, ry, rw, rh);
+    ctx.restore();
+  }
+
+  function drawCursor(x, y, alpha, pressScale) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.scale(pressScale, pressScale);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#1E2226";
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 32);
+    ctx.lineTo(8.5, 24.5);
+    ctx.lineTo(14.5, 34);
+    ctx.lineTo(19.5, 31);
+    ctx.lineTo(13.5, 21.5);
+    ctx.lineTo(24, 21.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 底色 #F5EFE4
+    ctx.fillStyle = "#F5EFE4";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 展开进度 p：
+    // 2.0-2.9s 先快后慢长大 (out)；2.9-6.1s 保持 1；6.1-7.0s 用同一条曲线倒着缩回 (out(1 - span))
+    let p = 0;
+    if (t >= 2.0 && t < 6.1) {
+      p = out(span(t, 2.0, 2.9));
+    } else if (t >= 6.1 && t <= 7.0) {
+      p = out(1 - span(t, 6.1, 7.0));
+    }
+
+    // 1.80-2.00s 点击海岛卡片时的轻缩弹回
+    const clickPulse = t >= 1.80 && t <= 2.00 ? Math.sin(span(t, 1.80, 2.00) * Math.PI) : 0;
+    const islandClickScale = 1 - 0.055 * clickPulse;
+
+    // 先绘制另外三张卡片（随展开往两边退开变淡）
+    const othersAlpha = clamp(1 - p * 1.45);
+    if (othersAlpha > 0.001) {
+      for (let i = 0; i < CARDS.length; i++) {
+        if (i === 2) continue;
+        const c = CARDS[i];
+        const dir = i < 2 ? -1 : 1;
+        const shiftX = dir * 240 * p;
+        const x = c.cx - 190 + shiftX;
+        const y = 280;
+
+        ctx.save();
+        ctx.globalAlpha = othersAlpha;
+
+        // 卡片投影与白底
+        ctx.fillStyle = "rgba(48, 38, 24, 0.08)";
+        ctx.beginPath();
+        ctx.roundRect(x + 4, y + 10, 380, 520, 24);
+        ctx.fill();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(x, y, 380, 520, 24);
+        ctx.fill();
+
+        // 上方 380 高图片
+        drawImageCover(c.img, x, y, 380, 380, 24, 0);
+
+        // 下方地名（字号 44，距左 40px，卡片底部白区居中 y=746）
+        ctx.fillStyle = "#22262A";
+        ctx.font = '700 44px "PingFang SC", "Noto Sans SC", sans-serif';
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(c.name, x + 40, 746);
+
+        ctx.restore();
+      }
+    }
+
+    // 绘制主角卡片：海岛（从原位 (1000, 280, 380, 520) 连续长成整页 (0, 0, 1920, 1080)）
+    const cardX = lerp(1000, 0, p);
+    const cardY = lerp(280, 0, p);
+    const cardW = lerp(380, 1920, p);
+    const cardH = lerp(520, 1080, p);
+    const cardR = lerp(24, 0, p);
+
+    const imgW = lerp(380, 1920, p);
+    const imgH = lerp(380, 640, p);
+
+    ctx.save();
+    if (p === 0 && islandClickScale !== 1) {
+      ctx.translate(1190, 540);
+      ctx.scale(islandClickScale, islandClickScale);
+      ctx.translate(-1190, -540);
+    }
+
+    // 卡片投影（展开后自然消失）
+    if (p < 0.95) {
+      ctx.fillStyle = `rgba(48, 38, 24, ${(0.10 * (1 - p)).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.roundRect(cardX + 4, cardY + 12, cardW, cardH, cardR);
+      ctx.fill();
+    }
+
+    // 卡片底色（从白色卡片平滑过渡到 #F5EFE4 详情页底色）
+    const bgR = Math.round(lerp(255, 245, p));
+    const bgG = Math.round(lerp(255, 239, p));
+    const bgB = Math.round(lerp(255, 228, p));
+    ctx.fillStyle = `rgb(${bgR},${bgG},${bgB})`;
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, cardR);
+    ctx.fill();
+
+    // 同一张海岛图按 cover 铺满裁切绘制（圆角从 24 连续变到 0，树不被拉扁）
+    drawImageCover(imgIsland, cardX, cardY, imgW, imgH, cardR, 0);
+
+    // 地名“海岛”从 (1040, 746) 字号 44 平滑变到 (120, 780) 字号 110
+    const titleX = lerp(1040, 120, p);
+    const titleY = lerp(746, 780, p);
+    const titleSize = lerp(44, 110, p);
+
+    ctx.fillStyle = "#22262A";
+    ctx.font = `700 ${titleSize.toFixed(1)}px "PingFang SC", "Noto Sans SC", sans-serif`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("海岛", titleX, titleY);
+
+    ctx.restore();
+
+    // 3-6 秒三行介绍依次出现，返回开始前快速淡出
+    const introExit = 1 - span(t, 5.95, 6.20);
+    if (introExit > 0.001 && t >= 2.95) {
+      const lineStarts = [3.0, 3.45, 3.90];
+      const lineYs = [880, 940, 1000];
+      ctx.font = '400 36px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+
+      for (let i = 0; i < 3; i++) {
+        const enter = out(span(t, lineStarts[i], lineStarts[i] + 0.45));
+        const a = enter * introExit;
+        if (a <= 0.001) continue;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = "#484D52";
+        ctx.fillText(INTRO_LINES[i], 120, lineYs[i] + (1 - enter) * 18);
+        ctx.restore();
+      }
+    }
+
+    // 左上角返回按钮在 (110, 100)，长大后才出现，开始返回时淡出
+    const backAlpha = span(t, 2.70, 3.00) * (1 - span(t, 6.08, 6.25));
+    if (backAlpha > 0.001) {
+      const backClick = t >= 5.92 && t <= 6.10 ? Math.sin(span(t, 5.92, 6.10) * Math.PI) : 0;
+      const bScale = 1 - 0.07 * backClick;
+
+      ctx.save();
+      ctx.globalAlpha = backAlpha;
+      ctx.translate(110, 100);
+      ctx.scale(bScale, bScale);
+
+      ctx.fillStyle = "rgba(24, 34, 40, 0.72)";
+      ctx.beginPath();
+      ctx.roundRect(-20, -32, 168, 64, 32);
+      ctx.fill();
+
+      // 返回箭头
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.lineTo(8, 0);
+      ctx.moveTo(16, -9);
+      ctx.lineTo(7, 0);
+      ctx.lineTo(16, 9);
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '600 30px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("返回", 44, 1);
+
+      ctx.restore();
+    }
+
+    // 光标轨迹：
+    // 1.45-1.80s 移到海岛卡片 (1190, 540)，1.80-2.00s 点击；
+    // 2.00-2.40s 柔和淡出；5.45-5.92s 出现并移至返回按钮 (140, 100)，5.92-6.10s 点击；
+    // 6.15-6.50s 淡出
+    let curX = 1480, curY = 880, curA = 0, curS = 1;
+    if (t >= 1.40 && t <= 2.45) {
+      const move = easeInOut(span(t, 1.45, 1.80));
+      curX = lerp(1480, 1190, move);
+      curY = lerp(880, 540, move);
+      curA = span(t, 1.40, 1.55) * (1 - span(t, 2.05, 2.40));
+      curS = 1 - 0.12 * clickPulse;
+    } else if (t >= 5.40 && t <= 6.55) {
+      const move = easeInOut(span(t, 5.45, 5.92));
+      curX = lerp(520, 145, move);
+      curY = lerp(360, 104, move);
+      const backClick = t >= 5.92 && t <= 6.10 ? Math.sin(span(t, 5.92, 6.10) * Math.PI) : 0;
+      curA = span(t, 5.40, 5.60) * (1 - span(t, 6.15, 6.50));
+      curS = 1 - 0.12 * backClick;
+    }
+    drawCursor(curX, curY, curA, curS);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

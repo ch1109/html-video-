@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>门外和门里对上</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #C9CDBF; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const FONT = '"PingFang SC", "Noto Sans SC", sans-serif';
+
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // Draw the identical red door (width 360, height 720, bottom y=860 -> y=140..860)
+  function drawClosedRedDoor(centerX, handleOnLeft) {
+    const dw = 360, dh = 720;
+    const dx = centerX - dw / 2;
+    const dy = 860 - dh; // 140
+
+    // Outer frame (overlaps door edge cleanly)
+    ctx.fillStyle = '#EAE4D8';
+    ctx.fillRect(dx - 18, dy - 18, dw + 36, dh + 18);
+    ctx.strokeStyle = '#9E9689';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(dx - 18, dy - 18, dw + 36, dh + 18);
+
+    // Door leaf #B23A2E
+    ctx.fillStyle = '#B23A2E';
+    ctx.fillRect(dx, dy, dw, dh);
+    ctx.strokeStyle = '#82251C';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(dx, dy, dw, dh);
+
+    // Subtle side shading
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(dx + dw - 18, dy, 18, dh);
+
+    // Classic two recessed panels
+    ctx.strokeStyle = '#8F2B21';
+    ctx.lineWidth = 4;
+    ctx.fillStyle = '#A63429';
+    ctx.fillRect(dx + 46, dy + 54, dw - 92, 260);
+    ctx.strokeRect(dx + 46, dy + 54, dw - 92, 260);
+
+    ctx.fillRect(dx + 46, dy + 380, dw - 92, 280);
+    ctx.strokeRect(dx + 46, dy + 380, dw - 92, 280);
+
+    // Brass doorknob at y=560
+    const hx = handleOnLeft ? dx + 38 : dx + dw - 20; // in Shot 2 centerX=620 -> dx=440, dx+dw=800 -> hx=780!
+    ctx.fillStyle = '#B58D3B';
+    ctx.beginPath();
+    ctx.roundRect(hx - 10, 534, 20, 52, 8);
+    ctx.fill();
+    ctx.fillStyle = '#E0BE6B';
+    ctx.beginPath();
+    ctx.arc(hx, 560, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8A6924';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
+
+  // Draw open doorway in Shot 3 (same center x=1300, w=360, h=720, bottom y=860)
+  function drawOpenDoorwayBase(centerX) {
+    const dw = 360, dh = 720;
+    const dx = centerX - dw / 2;
+    const dy = 860 - dh;
+
+    // Outer frame
+    ctx.fillStyle = '#EAE4D8';
+    ctx.fillRect(dx - 18, dy - 18, dw + 36, dh + 18);
+    ctx.strokeStyle = '#9E9689';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(dx - 18, dy - 18, dw + 36, dh + 18);
+
+    // Warm interior wall #EAD2A8 visible through open door
+    ctx.fillStyle = '#EAD2A8';
+    ctx.fillRect(dx, dy, dw, dh);
+
+    // Warm interior floor threshold
+    ctx.fillStyle = '#C9AC82';
+    ctx.fillRect(dx, 825, dw, 35);
+
+    // Subtle interior shadow along doorway top & left
+    ctx.fillStyle = 'rgba(72, 54, 34, 0.14)';
+    ctx.fillRect(dx, dy, dw, 22);
+    ctx.fillRect(dx, dy, 18, dh);
+
+    // Swung-open red door leaf visible on right interior edge (perspective)
+    ctx.fillStyle = '#9B3025';
+    ctx.beginPath();
+    ctx.moveTo(dx + dw, dy);
+    ctx.lineTo(dx + dw - 62, dy + 28);
+    ctx.lineTo(dx + dw - 62, dy + dh - 18);
+    ctx.lineTo(dx + dw, dy + dh);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#752118';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  function drawBouquet(x, y, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    // Kraft wrapping cone
+    ctx.fillStyle = '#D9B684';
+    ctx.beginPath();
+    ctx.moveTo(-26, -18);
+    ctx.lineTo(26, -18);
+    ctx.lineTo(6, 58);
+    ctx.lineTo(-6, 58);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#A88454';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Ribbon tie
+    ctx.fillStyle = '#C84B3E';
+    ctx.fillRect(-13, 18, 26, 8);
+
+    // Green leaves
+    ctx.fillStyle = '#5B8C5A';
+    const leaves = [[-26, -24, -0.5], [26, -22, 0.5], [-10, -40, -0.2], [14, -38, 0.3]];
+    for (let i = 0; i < leaves.length; i++) {
+      ctx.save();
+      ctx.translate(leaves[i][0], leaves[i][1]);
+      ctx.rotate(leaves[i][2]);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 14, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 5 colorful blooms
+    const blooms = [
+      [-18, -32, '#E56B55'], [18, -30, '#F0B646'], [0, -48, '#E56B55'],
+      [-8, -22, '#F4E8D1'], [12, -20, '#E88A6B']
+    ];
+    for (let i = 0; i < blooms.length; i++) {
+      ctx.fillStyle = blooms[i][2];
+      ctx.beginPath();
+      ctx.arc(blooms[i][0], blooms[i][1], 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFF5D6';
+      ctx.beginPath();
+      ctx.arc(blooms[i][0], blooms[i][1], 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Delivery person facing RIGHT, height 620 (feet y=860, head top y=240)
+  function drawCourier(x, mode, p) {
+    // Ground shadow
+    ctx.fillStyle = 'rgba(46, 52, 42, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(x, 864, 58, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Back leg
+    ctx.fillStyle = '#384654';
+    ctx.beginPath();
+    ctx.roundRect(x - 24, 620, 32, 232, 12);
+    ctx.fill();
+    // Back shoe
+    ctx.fillStyle = '#2B2B2B';
+    ctx.beginPath();
+    ctx.roundRect(x - 22, 838, 52, 22, [8, 12, 4, 4]);
+    ctx.fill();
+
+    // Front leg
+    ctx.fillStyle = '#47596B';
+    ctx.beginPath();
+    ctx.roundRect(x - 6, 620, 34, 232, 12);
+    ctx.fill();
+    // Front shoe
+    ctx.fillStyle = '#363636';
+    ctx.beginPath();
+    ctx.roundRect(x - 4, 838, 56, 22, [8, 12, 4, 4]);
+    ctx.fill();
+
+    // Torso (olive/slate jacket, overlaps hips and neck >= 14px)
+    ctx.fillStyle = '#4E6B5E';
+    ctx.beginPath();
+    ctx.roundRect(x - 42, 376, 86, 262, [34, 34, 14, 14]);
+    ctx.fill();
+    // Jacket front pocket & seam
+    ctx.strokeStyle = '#3A5247';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x + 18, 396);
+    ctx.lineTo(x + 18, 636);
+    ctx.stroke();
+
+    // Neck
+    ctx.fillStyle = '#EAC09E';
+    ctx.fillRect(x - 14, 340, 28, 46);
+
+    // Head facing RIGHT (center x+4, y=296, radius 48 -> top ~248, cap reaches 240)
+    const hx = x + 4, hy = 296;
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 46, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Nose profile on right
+    ctx.fillStyle = '#F3CAA8';
+    ctx.beginPath();
+    ctx.moveTo(hx + 42, hy - 6);
+    ctx.lineTo(hx + 54, hy + 5);
+    ctx.lineTo(hx + 41, hy + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eye & warm smile facing right
+    ctx.fillStyle = '#2B2623';
+    ctx.beginPath();
+    ctx.arc(hx + 24, hy - 6, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8C4E42';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(hx + 26, hy + 14, 10, 0.15 * Math.PI, 0.72 * Math.PI);
+    ctx.stroke();
+
+    // Hair & cap visor pointing RIGHT
+    ctx.fillStyle = '#3A322C';
+    ctx.beginPath();
+    ctx.arc(hx - 4, hy - 8, 46, Math.PI * 0.72, Math.PI * 1.92);
+    ctx.fill();
+    ctx.fillStyle = '#3B5349';
+    ctx.beginPath();
+    ctx.arc(hx, hy - 14, 46, Math.PI, Math.PI * 2);
+    ctx.fill();
+    // Visor pointing right
+    ctx.fillRect(hx + 8, hy - 22, 56, 12);
+
+    if (mode === 'knock') {
+      // Left arm holding bouquet near chest
+      ctx.strokeStyle = '#3D564B';
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x + 12, 424);
+      ctx.quadraticCurveTo(x + 48, 520, x + 76, 540);
+      ctx.stroke();
+      drawBouquet(x + 92, 514, 0.18);
+
+      // Right arm bent naturally knocking at x=1130 (x=900 -> +230)
+      const knockDx = p * 14; // subtle tap forward
+      const shX = x + 6, shY = 420;
+      const elX = x + 114, elY = 486;
+      const fistX = 1116 + knockDx, fistY = 438;
+
+      ctx.strokeStyle = '#5C7D6E';
+      ctx.lineWidth = 28;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(shX, shY);
+      ctx.lineTo(elX, elY);
+      ctx.lineTo(fistX, fistY);
+      ctx.stroke();
+
+      // Fist
+      ctx.fillStyle = '#F3CAA8';
+      ctx.beginPath();
+      ctx.arc(fistX + 6, fistY, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle knock sound arcs on tap peaks
+      if (p > 0.55) {
+        ctx.save();
+        ctx.globalAlpha = (p - 0.55) / 0.45 * 0.85;
+        ctx.strokeStyle = '#6A4C35';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(1134, 438, 22, -0.7, 0.7);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(1134, 438, 36, -0.55, 0.55);
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else {
+      // Offering bouquet forward between the two people (not blocking faces!)
+      const reach = p; // 0 -> 1
+      const handX = lerp(x + 86, x + 132, reach);
+      const handY = lerp(520, 528, reach);
+
+      ctx.strokeStyle = '#5C7D6E';
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x + 8, 424);
+      ctx.lineTo(x + 68, 514);
+      ctx.lineTo(handX, handY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F3CAA8';
+      ctx.beginPath();
+      ctx.arc(handX + 8, handY, 15, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawBouquet(handX + 26, handY - 22, 0.24);
+    }
+  }
+
+  // Elder facing LEFT, height ~590 (feet y=860, head top y=270)
+  function drawElder(x, mode, walkPhase, reachP) {
+    const stride = mode === 'walk' ? Math.sin(walkPhase) * 26 : 0;
+    const bob = mode === 'walk' ? Math.abs(Math.sin(walkPhase)) * 5 : 0;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(66, 52, 34, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(x, 864, 54, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Back leg
+    ctx.fillStyle = '#544B42';
+    ctx.beginPath();
+    ctx.roundRect(x - 10 - stride * 0.5, 628 - bob, 30, 224 + bob, 12);
+    ctx.fill();
+    ctx.fillStyle = '#3D352E';
+    ctx.beginPath();
+    ctx.roundRect(x - 28 - stride * 0.5, 838, 48, 22, [12, 8, 4, 4]);
+    ctx.fill();
+
+    // Front leg
+    ctx.fillStyle = '#6B6055';
+    ctx.beginPath();
+    ctx.roundRect(x - 22 + stride * 0.5, 628 - bob, 32, 224 + bob, 12);
+    ctx.fill();
+    ctx.fillStyle = '#4A4038';
+    ctx.beginPath();
+    ctx.roundRect(x - 42 + stride * 0.5, 838, 52, 22, [12, 8, 4, 4]);
+    ctx.fill();
+
+    // Torso (warm knit cardigan, overlaps hips & neck >= 14px)
+    const ty = 398 - bob;
+    ctx.fillStyle = '#6E7F74';
+    ctx.beginPath();
+    ctx.roundRect(x - 42, ty, 84, 248, [34, 34, 14, 14]);
+    ctx.fill();
+    // Cream scarf/collar
+    ctx.fillStyle = '#EFE6D5';
+    ctx.beginPath();
+    ctx.roundRect(x - 30, ty + 4, 54, 34, 14);
+    ctx.fill();
+
+    // Neck
+    ctx.fillStyle = '#EBC3A4';
+    ctx.fillRect(x - 14, ty - 34, 28, 46);
+
+    // Head facing LEFT (center x-4, y=322 - bob, radius 45)
+    const hx = x - 4, hy = 322 - bob;
+    ctx.fillStyle = '#F2CBAE';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 45, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Nose profile on LEFT
+    ctx.fillStyle = '#F2CBAE';
+    ctx.beginPath();
+    ctx.moveTo(hx - 41, hy - 5);
+    ctx.lineTo(hx - 53, hy + 6);
+    ctx.lineTo(hx - 40, hy + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Silver hair & bun on back (right side)
+    ctx.fillStyle = '#D2D4D6';
+    ctx.beginPath();
+    ctx.arc(hx + 5, hy - 8, 45, -Math.PI * 0.92, Math.PI * 0.3);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(hx + 46, hy - 14, 19, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Glasses & gentle eye facing LEFT
+    ctx.fillStyle = '#2B2623';
+    ctx.beginPath();
+    ctx.arc(hx - 23, hy - 4, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#6B5D4D';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(hx - 24, hy - 4, 12, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Smile facing LEFT
+    ctx.strokeStyle = '#8C4E42';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(hx - 24, hy + 14, 10, 0.28 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    // Arm reaching LEFT
+    const shX = x - 8, shY = ty + 46;
+    if (mode === 'walk') {
+      // Natural arm swing, then reaches to doorknob (780, 560)
+      const handX = lerp(x - 36 - stride * 0.4, 780, reachP);
+      const handY = lerp(ty + 150, 560, reachP);
+      const elX = lerp(x - 24, (shX + handX) * 0.5 + 16, reachP);
+      const elY = lerp(ty + 104, 526, reachP);
+
+      ctx.strokeStyle = '#5C6C62';
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(shX, shY);
+      ctx.lineTo(elX, elY);
+      ctx.lineTo(handX, handY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F2CBAE';
+      ctx.beginPath();
+      ctx.arc(handX, handY, 14, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Shot 3: receiving bouquet with warm gesture facing left
+      const handX = lerp(x - 56, x - 94, reachP);
+      const handY = lerp(545, 532, reachP);
+      ctx.strokeStyle = '#5C6C62';
+      ctx.lineWidth = 26;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(shX, shY);
+      ctx.lineTo(x - 42, 518);
+      ctx.lineTo(handX, handY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F2CBAE';
+      ctx.beginPath();
+      ctx.arc(handX - 6, handY, 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Mini floorplan at (180, 940), width 260, height 160
+  function drawFloorplan(shot, elderPlanX, doorOpen) {
+    const cx = 180, cy = 940;
+    const w = 260, h = 160;
+    const x0 = cx - w / 2; // 50
+    const y0 = cy - h / 2; // 860
+
+    ctx.save();
+    // Card background
+    ctx.fillStyle = '#F7F5EF';
+    ctx.beginPath();
+    ctx.roundRect(x0, y0, w, h, 10);
+    ctx.fill();
+
+    // Two room tints
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x0, y0, w, h, 10);
+    ctx.clip();
+    ctx.fillStyle = '#C9CDBF';
+    ctx.fillRect(x0, y0, w / 2, h);
+    ctx.fillStyle = '#EAD2A8';
+    ctx.fillRect(cx, y0, w / 2, h);
+    ctx.restore();
+
+    // Card border
+    ctx.strokeStyle = '#38403B';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(x0, y0, w, h, 10);
+    ctx.stroke();
+
+    // Labels 门外 / 门里
+    ctx.font = `700 20px ${FONT}`;
+    ctx.fillStyle = '#2F3833';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('门外', x0 + w * 0.25, y0 + 10);
+    ctx.fillText('门里', x0 + w * 0.75, y0 + 10);
+
+    // Dividing wall with doorway gap (cy - 22 .. cy + 22)
+    ctx.strokeStyle = '#38403B';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(cx, y0 + 8);
+    ctx.lineTo(cx, cy - 22);
+    ctx.moveTo(cx, cy + 22);
+    ctx.lineTo(cx, y0 + h - 8);
+    ctx.stroke();
+
+    // Red door leaf in floorplan
+    ctx.strokeStyle = '#B23A2E';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    if (!doorOpen) {
+      ctx.moveTo(cx, cy - 20);
+      ctx.lineTo(cx, cy + 20);
+    } else {
+      ctx.moveTo(cx, cy + 20);
+      ctx.lineTo(cx + 36, cy + 8);
+    }
+    ctx.stroke();
+
+    // People dots (courier on left, elder on right)
+    ctx.fillStyle = '#4E6B5E';
+    ctx.beginPath();
+    ctx.arc(doorOpen ? cx - 28 : cx - 34, cy + 6, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#6E7F74';
+    ctx.beginPath();
+    ctx.arc(elderPlanX, cy + 6, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Camera triangle & soft view cone (switches synchronously with shots!)
+    const camOnLeft = (shot === 1 || shot === 3);
+    const camX = camOnLeft ? x0 + 30 : x0 + w - 30;
+    const camY = cy + 44;
+    const dir = camOnLeft ? 1 : -1;
+
+    // View cone
+    ctx.fillStyle = 'rgba(34, 54, 69, 0.16)';
+    ctx.beginPath();
+    ctx.moveTo(camX, camY);
+    ctx.lineTo(camX + dir * 72, camY - 38);
+    ctx.lineTo(camX + dir * 72, camY + 12);
+    ctx.closePath();
+    ctx.fill();
+
+    // Camera triangle
+    ctx.fillStyle = '#1E3342';
+    ctx.beginPath();
+    ctx.moveTo(camX + dir * 16, camY - 4);
+    ctx.lineTo(camX - dir * 10, camY - 14);
+    ctx.lineTo(camX - dir * 10, camY + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t < 3.0) {
+      // SHOT 1 (0 - 3.0s): Outside hallway (#C9CDBF), red door on right (x=1300), courier at x=900 facing right knocking
+      ctx.fillStyle = '#C9CDBF';
+      ctx.fillRect(-10, -10, 1940, 880);
+      // Hallway floor
+      ctx.fillStyle = '#A8AD9E';
+      ctx.fillRect(-10, 860, 1940, 240);
+      // Baseboard
+      ctx.fillStyle = '#B7BCAD';
+      ctx.fillRect(-10, 832, 1940, 28);
+      // Subtle hallway wall sconce on far left
+      ctx.fillStyle = '#DDE0D5';
+      ctx.beginPath();
+      ctx.roundRect(380, 320, 44, 82, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#9BA192';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      drawClosedRedDoor(1300, true);
+
+      // 3 crisp knocks between 0.6s and 2.4s
+      let knockP = 0;
+      const knockTimes = [0.75, 1.35, 1.95];
+      for (let i = 0; i < knockTimes.length; i++) {
+        const dt = Math.abs(t - knockTimes[i]);
+        if (dt < 0.16) knockP = Math.max(knockP, 1 - dt / 0.16);
+      }
+      drawCourier(900, 'knock', knockP);
+      drawFloorplan(1, 260, false);
+
+    } else if (t < 5.5) {
+      // SHOT 2 (3.0 - 5.5s): Inside room (#EAD2A8), same red door on left (x=620), elder walks x=1300 -> 900 facing left, hand on handle (780, 560)
+      ctx.fillStyle = '#EAD2A8';
+      ctx.fillRect(-10, -10, 1940, 880);
+      // Warm interior floor
+      ctx.fillStyle = '#C5A77E';
+      ctx.fillRect(-10, 860, 1940, 240);
+      // Baseboard
+      ctx.fillStyle = '#D9BE92';
+      ctx.fillRect(-10, 832, 1940, 28);
+      // Warm framed picture on right wall
+      ctx.fillStyle = '#F4EBDA';
+      ctx.fillRect(1430, 270, 200, 240);
+      ctx.strokeStyle = '#A68356';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(1430, 270, 200, 240);
+      ctx.fillStyle = '#9CB398';
+      ctx.beginPath();
+      ctx.arc(1530, 390, 46, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawClosedRedDoor(620, false);
+
+      const walkP = ease(span(t, 3.0, 4.55));
+      const elderX = lerp(1300, 900, walkP);
+      const reachP = ease(span(t, 4.55, 5.25));
+      drawElder(elderX, 'walk', walkP * Math.PI * 4, reachP);
+
+      const planElderX = lerp(260, 214, walkP);
+      drawFloorplan(2, planElderX, false);
+
+    } else {
+      // SHOT 3 (5.5 - 9.0s): Back outside (Shot 1 camera), red door open, elder in doorway x=1330 facing left, courier facing right, flowers passed between them, still
+      ctx.fillStyle = '#C9CDBF';
+      ctx.fillRect(-10, -10, 1940, 880);
+      ctx.fillStyle = '#A8AD9E';
+      ctx.fillRect(-10, 860, 1940, 240);
+      ctx.fillStyle = '#B7BCAD';
+      ctx.fillRect(-10, 832, 1940, 28);
+      ctx.fillStyle = '#DDE0D5';
+      ctx.beginPath();
+      ctx.roundRect(380, 320, 44, 82, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#9BA192';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      drawOpenDoorwayBase(1300);
+
+      const passP = ease(span(t, 5.65, 7.1));
+      // Elder inside doorway x=1330 (facing left), courier at x=1060 (facing right, ~200px clear gap between bodies, bouquet centered between them at ~1215, y=506, well below faces y=296/322)
+      drawElder(1330, 'open', 0, passP);
+      drawCourier(1060, 'give', passP);
+
+      drawFloorplan(3, 214, true);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

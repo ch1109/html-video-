@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一根线织成一条片</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EFE7DA; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="c" width="1920" height="1080"></canvas>
+</div>
+<script>
+  window.DURATION = 12;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const GROUND_Y = 820;
+  const RED = "#C6402F";
+
+  // 构建一条贯穿三个场景(x: -100 .. 4800)完全连续不断的红毛线折线数组
+  const YARN_PTS = [];
+  const YARN_LEN = [0];
+
+  function addQuad(x0, y0, cx, cy, x1, y1, steps) {
+    for (let i = 1; i <= steps; i++) {
+      const u = i / steps;
+      const inv = 1 - u;
+      YARN_PTS.push([
+        inv * inv * x0 + 2 * inv * u * cx + u * u * x1,
+        inv * inv * y0 + 2 * inv * u * cy + u * u * y1
+      ]);
+    }
+  }
+
+  function addArc(cx, cy, r, a0, a1, steps) {
+    for (let i = 1; i <= steps; i++) {
+      const a = lerp(a0, a1, i / steps);
+      YARN_PTS.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+  }
+
+  (function buildContinuousYarn() {
+    YARN_PTS.push([-100, 680]);
+    // 场景一 (0..1920)：从左进入，绕过山坡上的羊 (x=720)，起伏勾成山的轮廓
+    addQuad(-100, 680, 260, 675, 540, 635, 36);
+    addQuad(540, 635, 720, 520, 910, 610, 32);
+    addQuad(910, 610, 1180, 395, 1460, 575, 40);
+    addQuad(1460, 575, 1710, 445, 1960, 615, 36);
+
+    // 场景二 (1920..3840)：连向纺车轮 (2920, 600) 半径 210，完整绕轮一圈再向右离开
+    const wx = 1920 + 1000; // 2920
+    const wy = 600;
+    const wr = 210;
+    addQuad(1960, 615, 2380, 740, wx - wr, wy, 48);
+    // 顺时针绕纺车轮整整一圈（从左端 PI 到 3*PI，再滑到右端出口）
+    addArc(wx, wy, wr, Math.PI, Math.PI * 3, 96);
+    addArc(wx, wy, wr, Math.PI * 3, Math.PI * 3.88, 42);
+    const exitX = wx + Math.cos(Math.PI * 3.88) * wr;
+    const exitY = wy + Math.sin(Math.PI * 3.88) * wr;
+
+    // 跨入场景三 (3840..5760)：平顺滑落，连到织针/围巾末端 (4785, 570)
+    addQuad(exitX, exitY, 3540, 540, 3920, 625, 44);
+    addQuad(3920, 625, 4340, 680, 4640, 590, 44);
+    addQuad(4640, 590, 4735, 565, 4782, 558, 22);
+
+    for (let i = 1; i < YARN_PTS.length; i++) {
+      const a = YARN_PTS[i - 1];
+      const b = YARN_PTS[i];
+      YARN_LEN.push(YARN_LEN[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+    }
+  })();
+
+  const TOTAL_YARN_LEN = YARN_LEN[YARN_LEN.length - 1];
+
+  // 找到特定 x 或关键节点对应的弧长，便于与时间表精准对齐
+  const LEN_SCENE1_END = YARN_LEN[144]; // x ≈ 1960
+  const LEN_WHEEL_END = YARN_LEN[330];  // 绕完纺车轮离开
+  const LEN_NEEDLE_REACH = TOTAL_YARN_LEN;
+
+  function drawYarnUpTo(targetLen) {
+    if (targetLen <= 1) return;
+    ctx.strokeStyle = RED;
+    ctx.lineWidth = 12;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(YARN_PTS[0][0], YARN_PTS[0][1]);
+
+    for (let i = 1; i < YARN_PTS.length; i++) {
+      if (YARN_LEN[i] <= targetLen) {
+        ctx.lineTo(YARN_PTS[i][0], YARN_PTS[i][1]);
+      } else {
+        const seg = YARN_LEN[i] - YARN_LEN[i - 1] || 1;
+        const f = clamp((targetLen - YARN_LEN[i - 1]) / seg);
+        const x = lerp(YARN_PTS[i - 1][0], YARN_PTS[i][0], f);
+        const y = lerp(YARN_PTS[i - 1][1], YARN_PTS[i][1], f);
+        ctx.lineTo(x, y);
+        break;
+      }
+    }
+    ctx.stroke();
+  }
+
+  // 场景一：山坡与绵羊（宽 260，站在地上 y=820，身体米白）
+  function drawScene1() {
+    // 远山柔灰轮廓（与地面衔接）
+    ctx.fillStyle = "#E3DACB";
+    ctx.beginPath();
+    ctx.moveTo(-200, GROUND_Y);
+    ctx.quadraticCurveTo(360, 560, 860, 670);
+    ctx.quadraticCurveTo(1260, 420, 1680, 570);
+    ctx.quadraticCurveTo(1920, 510, 2240, GROUND_Y);
+    ctx.closePath();
+    ctx.fill();
+
+    // 绵羊（中心 x=720，宽 260，四蹄站在 GROUND_Y=820）
+    const sx = 720, sy = GROUND_Y;
+    // 地面淡影
+    ctx.fillStyle = "rgba(92, 76, 58, 0.14)";
+    ctx.beginPath();
+    ctx.ellipse(sx, sy + 2, 118, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 四条棕色小腿（上端嵌入毛身 > 18px）
+    ctx.fillStyle = "#6B5A49";
+    const legs = [-72, -38, 32, 66];
+    for (const lx of legs) {
+      ctx.beginPath();
+      ctx.roundRect(sx + lx - 9, sy - 74, 18, 74, 6);
+      ctx.fill();
+    }
+
+    // 米白蓬松羊毛身体（宽约 220，叠加多团圆弧）
+    ctx.fillStyle = "#F7F3EA";
+    const puffs = [
+      [-64, -104, 48], [-18, -124, 54], [34, -118, 50],
+      [74, -98, 42], [-34, -84, 44], [24, -82, 46]
+    ];
+    for (const [px, py, pr] of puffs) {
+      ctx.beginPath();
+      ctx.arc(sx + px, sy + py, pr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 身体柔和下腹暗面
+    ctx.fillStyle = "#E6DEC9";
+    ctx.beginPath();
+    ctx.ellipse(sx + 4, sy - 68, 86, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 羊头（朝右，最右到 sx+130，总宽 260）
+    ctx.fillStyle = "#6B5A49";
+    ctx.beginPath();
+    ctx.ellipse(sx + 104, sy - 118, 32, 24, 0.18, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 垂耳
+    ctx.fillStyle = "#5B4B3C";
+    ctx.beginPath();
+    ctx.ellipse(sx + 84, sy - 112, 16, 8, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 额头绒毛
+    ctx.fillStyle = "#F7F3EA";
+    ctx.beginPath();
+    ctx.arc(sx + 94, sy - 138, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 小眼睛
+    ctx.fillStyle = "#2E251E";
+    ctx.beginPath();
+    ctx.arc(sx + 114, sy - 122, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 场景二：木纺车（轮中心 1920+1000=2920, y=600，直径 420，八根辐条）
+  function drawScene2(t) {
+    const wx = 1920 + 1000; // 2920
+    const wy = 600;
+    const wr = 210;
+
+    // 地面投影
+    ctx.fillStyle = "rgba(92, 76, 58, 0.14)";
+    ctx.beginPath();
+    ctx.ellipse(wx - 40, GROUND_Y + 4, 240, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 纺车木质底座与支架（全在 y=820 接地，相接处重叠 > 16px）
+    ctx.strokeStyle = "#8C745B";
+    ctx.lineWidth = 22;
+    ctx.lineCap = "round";
+    // 斜撑腿
+    ctx.beginPath();
+    ctx.moveTo(wx - 220, GROUND_Y - 4);
+    ctx.lineTo(wx - 150, 720);
+    ctx.moveTo(wx + 120, GROUND_Y - 4);
+    ctx.lineTo(wx + 80, 720);
+    ctx.stroke();
+
+    // 水平木座板
+    ctx.fillStyle = "#9E856B";
+    ctx.beginPath();
+    ctx.roundRect(wx - 255, 706, 410, 28, 10);
+    ctx.fill();
+
+    // 纺车轮立柱（连接座板到轮轴 (wx, wy)）
+    ctx.fillStyle = "#856D55";
+    ctx.beginPath();
+    ctx.roundRect(wx - 16, wy - 10, 32, 134, 8);
+    ctx.fill();
+
+    // 左侧小纺锤立柱
+    ctx.fillStyle = "#9C846B";
+    ctx.beginPath();
+    ctx.roundRect(wx - 224, 610, 22, 108, 6);
+    ctx.fill();
+
+    // 旋转中的纺车大轮（3.6s 起转动，直径 420，八根辐条）
+    const spin = easeInOut(span(t, 3.6, 5.4)) * Math.PI * 2.4;
+    ctx.save();
+    ctx.translate(wx, wy);
+    ctx.rotate(spin);
+
+    // 8 根木辐条
+    ctx.strokeStyle = "#8A7158";
+    ctx.lineWidth = 10;
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI / 4) * i;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * (wr - 8), Math.sin(a) * (wr - 8));
+      ctx.stroke();
+    }
+
+    // 木轮外圈（略细于红线，让红线清晰绕在轮缘上）
+    ctx.strokeStyle = "#7D644C";
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.arc(0, 0, wr - 10, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 中心木轴帽
+    ctx.fillStyle = "#5E4936";
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // 场景三：等车的孩子（高 520，站在站牌旁 y=820）、织针与织片/围巾
+  function drawScene3(t) {
+    const childX = 4800;
+    const stopX = 5180;
+
+    // 1. 站牌与等车的孩子在镜头拉远(7.5s)时完整显现，之前特写织针时不抢戏
+    const worldReveal = span(t, 7.35, 8.35);
+    if (worldReveal > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = worldReveal;
+
+      // 站牌地面投影
+      ctx.fillStyle = "rgba(92, 76, 58, 0.14)";
+      ctx.beginPath();
+      ctx.ellipse(stopX, GROUND_Y + 3, 52, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 公交站牌杆（接地 y=820）
+      ctx.fillStyle = "#857666";
+      ctx.fillRect(stopX - 7, 370, 14, GROUND_Y - 370);
+      // 底座
+      ctx.fillStyle = "#6F6254";
+      ctx.beginPath();
+      ctx.roundRect(stopX - 30, GROUND_Y - 18, 60, 18, 6);
+      ctx.fill();
+      // 圆形站牌板
+      ctx.fillStyle = "#D8CEBC";
+      ctx.strokeStyle = "#78695A";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(stopX, 340, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // 站牌内简洁公交车剪影（纯米灰棕色，不用红色）
+      ctx.fillStyle = "#6D5E50";
+      ctx.beginPath();
+      ctx.roundRect(stopX - 28, 318, 56, 36, 8);
+      ctx.fill();
+      ctx.fillStyle = "#EFE7DA";
+      ctx.fillRect(stopX - 20, 325, 40, 14);
+      ctx.fillStyle = "#4A3D31";
+      ctx.beginPath();
+      ctx.arc(stopX - 15, 356, 6, 0, Math.PI * 2);
+      ctx.arc(stopX + 15, 356, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 等车的孩子（高 520：头顶 y=300 到脚底 y=820，米灰与棕色调）
+      ctx.fillStyle = "rgba(92, 76, 58, 0.15)";
+      ctx.beginPath();
+      ctx.ellipse(childX, GROUND_Y + 4, 72, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 腿与鞋（y: 675..820，上端深入大衣下摆 > 20px）
+      ctx.fillStyle = "#6D5E50";
+      ctx.beginPath();
+      ctx.roundRect(childX - 38, 665, 28, 142, 10);
+      ctx.roundRect(childX + 10, 665, 28, 142, 10);
+      ctx.fill();
+
+      ctx.fillStyle = "#4D3F33";
+      ctx.beginPath();
+      ctx.roundRect(childX - 42, 792, 42, 28, 10);
+      ctx.roundRect(childX + 8, 792, 44, 28, 10);
+      ctx.fill();
+
+      // 暖米色厚大衣（y: 410..695）
+      ctx.fillStyle = "#C7B8A1";
+      ctx.beginPath();
+      ctx.moveTo(childX - 54, 422);
+      ctx.lineTo(childX + 54, 422);
+      ctx.lineTo(childX + 76, 692);
+      ctx.lineTo(childX - 76, 692);
+      ctx.closePath();
+      ctx.fill();
+
+      // 大衣门襟与衣扣
+      ctx.strokeStyle = "#A3937D";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(childX, 430);
+      ctx.lineTo(childX, 690);
+      ctx.stroke();
+      ctx.fillStyle = "#8C7B65";
+      for (const by of [530, 585, 640]) {
+        ctx.beginPath();
+        ctx.arc(childX + 12, by, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 双臂自然垂于身侧揣在衣兜里（与肩部重叠 > 16px）
+      ctx.fillStyle = "#B8A890";
+      ctx.beginPath();
+      ctx.roundRect(childX - 74, 432, 28, 152, 14);
+      ctx.roundRect(childX + 46, 432, 28, 152, 14);
+      ctx.fill();
+
+      // 头部（y: 300..418，与颈部和毛线帽自然衔接）
+      ctx.fillStyle = "#E5CCB2";
+      ctx.beginPath();
+      ctx.arc(childX, 368, 46, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 棕色毛线帽（帽顶 y=300，帽檐盖住额头重叠 > 14px）
+      ctx.fillStyle = "#7B6856";
+      ctx.beginPath();
+      ctx.arc(childX, 354, 48, Math.PI, Math.PI * 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#695747";
+      ctx.beginPath();
+      ctx.roundRect(childX - 50, 344, 100, 18, 9);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(childX, 304, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 温和五官（侧向右方看车来的方向）
+      ctx.fillStyle = "#3E3228";
+      ctx.beginPath();
+      ctx.arc(childX - 10, 372, 4, 0, Math.PI * 2);
+      ctx.arc(childX + 18, 372, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#6B5242";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(childX + 5, 386, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // 2. 围巾绕颈一圈（在拉远时随孩子显现）
+    if (worldReveal > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = worldReveal;
+      ctx.fillStyle = RED;
+      ctx.beginPath();
+      ctx.roundRect(childX - 56, 404, 112, 38, 18);
+      ctx.fill();
+      // 围巾绕颈褶皱暗线
+      ctx.strokeStyle = "#9C2F21";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(childX - 42, 424);
+      ctx.quadraticCurveTo(childX, 434, childX + 42, 422);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. 织片 / 围巾垂下段（5.75s 起每 0.2s 织出一排小 V 形针脚，共 7 排，拉远后就是孩子胸前的红围巾！）
+    const patchX = childX - 42;
+    const patchTop = 434;
+    const rowsTotal = 7;
+    const rowH = 18;
+    const cols = 4;
+
+    let visibleRows = 0;
+    if (t >= 5.75) {
+      visibleRows = Math.min(rowsTotal, Math.floor((t - 5.75) / 0.2) + 1);
+    }
+
+    if (visibleRows > 0) {
+      const hNow = visibleRows * rowH;
+      // 织片实底（与红线末端 (4782, 558) 完美相接）
+      ctx.fillStyle = RED;
+      ctx.beginPath();
+      ctx.roundRect(patchX, patchTop, 74, hNow + 6, 8);
+      ctx.fill();
+
+      // 一排排清晰的小 V 形针脚
+      ctx.strokeStyle = "#E87A6B";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      for (let r = 0; r < visibleRows; r++) {
+        const ry = patchTop + 6 + r * rowH;
+        const rowAlpha = r === visibleRows - 1 ? span(t, 5.75 + r * 0.2, 5.75 + r * 0.2 + 0.16) : 1;
+        ctx.save();
+        ctx.globalAlpha = rowAlpha;
+        for (let c = 0; c < cols; c++) {
+          const cx = patchX + 11 + c * 17;
+          ctx.beginPath();
+          ctx.moveTo(cx - 5, ry);
+          ctx.lineTo(cx, ry + 9);
+          ctx.lineTo(cx + 5, ry);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 拉远后垂下末端添几缕小红穗
+      if (worldReveal > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = worldReveal;
+        ctx.strokeStyle = RED;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        const bottomY = patchTop + rowsTotal * rowH + 4;
+        for (let i = 0; i < 5; i++) {
+          const fx = patchX + 9 + i * 14;
+          ctx.beginPath();
+          ctx.moveTo(fx, bottomY);
+          ctx.lineTo(fx, bottomY + 18);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // 4. 两根交叉织针（5.4-7.5s 编织时清晰可见，拉远时 7.5-8.1s 柔和淡出）
+    const needleAlpha = span(t, 5.2, 5.6) * (1 - span(t, 7.5, 8.1));
+    if (needleAlpha > 0.001) {
+      const clack = t >= 5.75 && t <= 7.25 ? Math.sin((t - 5.75) * Math.PI * 5) * 0.06 : 0;
+      const pivotX = patchX + 37;
+      const pivotY = patchTop + Math.max(1, visibleRows) * rowH + 2;
+
+      ctx.save();
+      ctx.globalAlpha = needleAlpha;
+
+      // 左织针
+      ctx.save();
+      ctx.translate(pivotX, pivotY);
+      ctx.rotate(-0.55 + clack);
+      ctx.strokeStyle = "#8C6F52";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-190, 0);
+      ctx.lineTo(65, 0);
+      ctx.stroke();
+      ctx.fillStyle = "#5E4936";
+      ctx.beginPath();
+      ctx.arc(-194, 0, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 右织针
+      ctx.save();
+      ctx.translate(pivotX, pivotY);
+      ctx.rotate(0.55 - clack);
+      ctx.strokeStyle = "#9C7E60";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-65, 0);
+      ctx.lineTo(190, 0);
+      ctx.stroke();
+      ctx.fillStyle = "#5E4936";
+      ctx.beginPath();
+      ctx.arc(194, 0, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 底色 #EFE7DA
+    ctx.fillStyle = "#EFE7DA";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 1. 相机位移与缩放时间表（每个场景停稳至少 1 秒，镜头移动先慢后快再慢）
+    // 0-2.2s: 场景一 (cx=960, cy=540, zoom=1)
+    // 2.2-3.2s: 移到场景二 (cx=2880, cy=540, zoom=1)
+    // 3.2-4.8s: 停在场景二 (1.6s)
+    // 4.8-5.7s: 移并推近到场景三织针特写 (cx=4785, cy=510, zoom=2.1)
+    // 5.7-7.5s: 停在织针特写织片 (1.8s)
+    // 7.5-9.6s: 拉远到场景三全景 (cx=4800, cy=540, zoom=1)
+    // 9.6-12.0s: 静止
+    let focusX = 960;
+    let focusY = 540;
+    let zoom = 1;
+
+    if (t < 2.2) {
+      focusX = 960;
+    } else if (t < 3.2) {
+      focusX = lerp(960, 2880, easeInOut(span(t, 2.2, 3.2)));
+    } else if (t < 4.8) {
+      focusX = 2880;
+    } else if (t < 5.7) {
+      const k = easeInOut(span(t, 4.8, 5.7));
+      focusX = lerp(2880, 4785, k);
+      focusY = lerp(540, 510, k);
+      zoom = lerp(1, 2.1, k);
+    } else if (t < 7.5) {
+      focusX = 4785;
+      focusY = 510;
+      zoom = 2.1;
+    } else if (t < 9.6) {
+      const k = easeInOut(span(t, 7.5, 9.6));
+      focusX = lerp(4785, 4800, k);
+      focusY = lerp(510, 540, k);
+      zoom = lerp(2.1, 1, k);
+    } else {
+      focusX = 4800;
+      focusY = 540;
+      zoom = 1;
+    }
+
+    // 2. 红毛线连续生长进度（紧跟相机镜头一路向前不断开）
+    let yarnLen = 0;
+    if (t < 2.5) {
+      yarnLen = lerp(0, LEN_SCENE1_END, easeInOut(span(t, 0.0, 2.5)));
+    } else if (t < 4.6) {
+      yarnLen = lerp(LEN_SCENE1_END, LEN_WHEEL_END, easeInOut(span(t, 2.5, 4.6)));
+    } else if (t < 5.75) {
+      yarnLen = lerp(LEN_WHEEL_END, LEN_NEEDLE_REACH, easeInOut(span(t, 4.6, 5.75)));
+    } else {
+      yarnLen = LEN_NEEDLE_REACH;
+    }
+
+    // 3. 进入世界坐标系渲染三个场景与连续红线
+    ctx.save();
+    ctx.translate(960, 540);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-focusX, -focusY);
+
+    // 贯通全世界的统一地面（y=820，画到世界之外确保镜头缩放时不露白边）
+    ctx.fillStyle = "#E2D7C5";
+    ctx.fillRect(-600, GROUND_Y, 7200, 600);
+    ctx.strokeStyle = "#C6B8A2";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-600, GROUND_Y);
+    ctx.lineTo(6600, GROUND_Y);
+    ctx.stroke();
+
+    drawScene1();
+    drawScene2(t);
+    drawScene3(t);
+
+    // 连续不断的红毛线（画在主体前缘，线宽 12，圆头）
+    drawYarnUpTo(yarnLen);
+
+    ctx.restore();
+
+    // 4. 10-12s 左下出现一行字“一条线，走很远”，字号 64，深棕，宋体
+    const capAlpha = out(span(t, 10.0, 10.7));
+    if (capAlpha > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = capAlpha;
+      ctx.fillStyle = "#4A3D31";
+      ctx.font = '600 64px "Songti SC", "Noto Serif SC", serif';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText("一条线，走很远", 120, 968);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>
