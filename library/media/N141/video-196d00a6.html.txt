@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>先看结果再看原因</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EADFCB; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function drawRoomBackdrop(floorY) {
+    ctx.fillStyle = '#EADFCB';
+    ctx.fillRect(0, 0, 1920, 1080);
+    // Baseboard
+    ctx.beginPath();
+    ctx.fillStyle = '#D2C2A8';
+    ctx.fillRect(-20, floorY - 36, 1960, 36);
+    // Floor #B98A5E
+    ctx.beginPath();
+    ctx.fillStyle = '#B98A5E';
+    ctx.fillRect(-20, floorY, 1960, 1080 - floorY + 20);
+    // Floor plank seams
+    ctx.strokeStyle = 'rgba(110, 74, 42, 0.25)';
+    ctx.lineWidth = 3;
+    for (let y = floorY + 60; y < 1080; y += 75) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(1920, y);
+      ctx.stroke();
+    }
+  }
+
+  function drawVaseUpright(cx, baseY, rotRad) {
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.rotate(rotRad);
+    // Height 300: y from -300 to 0
+    ctx.beginPath();
+    ctx.moveTo(-48, 0);
+    ctx.bezierCurveTo(-88, -70, -86, -180, -34, -245);
+    ctx.lineTo(-42, -294);
+    ctx.lineTo(42, -294);
+    ctx.lineTo(34, -245);
+    ctx.bezierCurveTo(86, -180, 88, -70, 48, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#3F7C85';
+    ctx.fill();
+
+    // Right shadow band
+    ctx.beginPath();
+    ctx.moveTo(12, 0);
+    ctx.bezierCurveTo(46, -75, 48, -180, 16, -245);
+    ctx.lineTo(24, -294);
+    ctx.lineTo(42, -294);
+    ctx.lineTo(34, -245);
+    ctx.bezierCurveTo(86, -180, 88, -70, 48, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#2E5E66';
+    ctx.fill();
+
+    // Left highlight
+    ctx.beginPath();
+    ctx.ellipse(-34, -140, 12, 54, 0.14, 0, Math.PI * 2);
+    ctx.fillStyle = '#6CA8B0';
+    ctx.fill();
+
+    // Rim ellipse
+    ctx.beginPath();
+    ctx.ellipse(0, -294, 44, 11, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#295158';
+    ctx.fill();
+
+    // Three white flowers standing in vase
+    [[-34, -370, -0.25], [2, -395, 0.05], [38, -365, 0.28]].forEach(([fx, fy, ang]) => {
+      ctx.beginPath();
+      ctx.moveTo(0, -290);
+      ctx.quadraticCurveTo(fx * 0.5, -330, fx, fy);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#5B8053';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(ang);
+      for (let i = 0; i < 5; i++) {
+        ctx.rotate((Math.PI * 2) / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 9, 15, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FAF8F2';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#E6B94D';
+      ctx.fill();
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  function drawTippedVaseAndPuddle(puddleP, showCatReflection) {
+    // Irregular light blue puddle expanding rightward from vase mouth (x=760, y=795) up to width 520
+    const pw = 520 * puddleP;
+    if (pw > 4) {
+      ctx.save();
+      ctx.translate(760, 795);
+      ctx.scale(pw / 520, 0.4 + 0.6 * puddleP);
+      ctx.beginPath();
+      ctx.moveTo(0, -24);
+      ctx.bezierCurveTo(110, -72, 260, -82, 380, -48);
+      ctx.bezierCurveTo(475, -22, 535, 16, 495, 58);
+      ctx.bezierCurveTo(445, 104, 290, 96, 170, 88);
+      ctx.bezierCurveTo(68, 80, -15, 52, 0, -24);
+      ctx.closePath();
+      ctx.fillStyle = '#9BC8D1';
+      ctx.fill();
+
+      // Inner water sheen
+      ctx.beginPath();
+      ctx.ellipse(240, 10, 150, 32, -0.05, 0, Math.PI * 2);
+      ctx.fillStyle = '#B8DCE3';
+      ctx.fill();
+
+      // Cat reflection in shot 4
+      if (showCatReflection) {
+        ctx.beginPath();
+        ctx.ellipse(320, 16, 48, 22, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(217, 134, 56, 0.42)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(286, 4); ctx.lineTo(276, -12); ctx.lineTo(304, 0);
+        ctx.moveTo(354, 4); ctx.lineTo(364, -12); ctx.lineTo(336, 0);
+        ctx.fillStyle = 'rgba(217, 134, 56, 0.42)';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Four pairs of wet cat paw prints leading from puddle edge toward right
+    const paws = [
+      [1300, 790], [1340, 825],
+      [1425, 780], [1465, 818],
+      [1555, 772], [1595, 810],
+      [1685, 764], [1725, 802]
+    ];
+    paws.forEach(([px, py]) => {
+      ctx.beginPath();
+      ctx.ellipse(px, py, 12, 9, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#755336';
+      ctx.fill();
+      [[-10, -11], [0, -14], [10, -11]].forEach(([dx, dy]) => {
+        ctx.beginPath();
+        ctx.arc(px + dx, py + dy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#755336';
+        ctx.fill();
+      });
+    });
+
+    // Horizontal tipped vase (length 300, mouth at right x=760, y=795)
+    ctx.save();
+    ctx.translate(466, 795);
+    ctx.rotate(Math.PI / 2);
+    // Vase body without upright flowers
+    ctx.beginPath();
+    ctx.moveTo(-48, 0);
+    ctx.bezierCurveTo(-88, -70, -86, -180, -34, -245);
+    ctx.lineTo(-42, -294);
+    ctx.lineTo(42, -294);
+    ctx.lineTo(34, -245);
+    ctx.bezierCurveTo(86, -180, 88, -70, 48, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#3F7C85';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-34, -140, 12, 54, 0.14, 0, Math.PI * 2);
+    ctx.fillStyle = '#6CA8B0';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(0, -294, 44, 14, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#254A51';
+    ctx.fill();
+    ctx.restore();
+
+    // Three white flowers scattered on floor nearby
+    [[860, 725, 0.4], [975, 895, -0.5], [1095, 710, 0.8]].forEach(([fx, fy, ang]) => {
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(ang);
+      ctx.beginPath();
+      ctx.moveTo(-70, 8);
+      ctx.quadraticCurveTo(-30, -6, 0, 0);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#5B8053';
+      ctx.stroke();
+      for (let i = 0; i < 5; i++) {
+        ctx.rotate((Math.PI * 2) / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 9, 15, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FAF8F2';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#E6B94D';
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function drawCat(baseX, baseY, tailBaseAngle, tailSwing, lookDown, facingLeft) {
+    ctx.save();
+    ctx.translate(baseX, baseY);
+    if (facingLeft) ctx.scale(-1, 1);
+
+    // Seated height 330 (base at y=0, ears top around y=-330)
+    // 6-segment tail attached at back-right (x=66, y=-26)
+    let tx = 64, ty = -28;
+    for (let i = 0; i < 6; i++) {
+      const segAng = tailBaseAngle + tailSwing * (0.35 + 0.18 * i);
+      const len = 36;
+      const nx = tx + Math.cos(segAng) * len;
+      const ny = ty + Math.sin(segAng) * len;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(nx, ny);
+      ctx.lineWidth = 26 - i * 1.5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = i % 2 === 0 ? '#D98638' : '#C26E24';
+      ctx.stroke();
+      tx = nx;
+      ty = ny;
+    }
+
+    // Contact shadow
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 92, 14, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(55, 36, 18, 0.22)';
+    ctx.fill();
+
+    // Seated body
+    ctx.beginPath();
+    ctx.ellipse(0, -110, 78, 110, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#D98638';
+    ctx.fill();
+
+    // Cream belly patch
+    ctx.beginPath();
+    ctx.ellipse(0, -96, 44, 72, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7E7CE';
+    ctx.fill();
+
+    // Front paws neatly together
+    ctx.beginPath();
+    ctx.ellipse(-24, -10, 24, 15, 0, 0, Math.PI * 2);
+    ctx.ellipse(24, -10, 24, 15, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7E7CE';
+    ctx.fill();
+
+    // Head (center y=-242, tilted down slightly if lookDown)
+    ctx.save();
+    ctx.translate(0, -242 + (lookDown ? 18 : 0));
+    if (lookDown) ctx.rotate(0.22);
+
+    // Pointed ears
+    ctx.beginPath();
+    ctx.moveTo(-54, -22); ctx.lineTo(-68, -88); ctx.lineTo(-14, -52); ctx.closePath();
+    ctx.fillStyle = '#D98638'; ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(54, -22); ctx.lineTo(68, -88); ctx.lineTo(14, -52); ctx.closePath();
+    ctx.fillStyle = '#D98638'; ctx.fill();
+    // Inner pink ears
+    ctx.beginPath();
+    ctx.moveTo(-48, -30); ctx.lineTo(-58, -70); ctx.lineTo(-24, -48); ctx.closePath();
+    ctx.fillStyle = '#EBB098'; ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(48, -30); ctx.lineTo(58, -70); ctx.lineTo(24, -48); ctx.closePath();
+    ctx.fillStyle = '#EBB098'; ctx.fill();
+
+    // Head circle
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 68, 58, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#D98638';
+    ctx.fill();
+
+    // Forehead tabby stripes
+    ctx.fillStyle = '#B86620';
+    ctx.fillRect(-16, -54, 7, 22);
+    ctx.fillRect(-3, -57, 7, 26);
+    ctx.fillRect(10, -54, 7, 22);
+
+    // Wide innocent eyes
+    const eyeY = lookDown ? 6 : -6;
+    [[-24, eyeY], [24, eyeY]].forEach(([ex, ey]) => {
+      ctx.beginPath();
+      ctx.arc(ex, ey, 14, 0, Math.PI * 2);
+      ctx.fillStyle = '#F7F4EA';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ex, ey + (lookDown ? 4 : 0), 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#241D18';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ex - 3, ey - 3, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+    });
+
+    // Nose & mouth
+    ctx.beginPath();
+    ctx.moveTo(-7, 14); ctx.lineTo(7, 14); ctx.lineTo(0, 22); ctx.closePath();
+    ctx.fillStyle = '#B85A4A';
+    ctx.fill();
+
+    // Whiskers
+    ctx.strokeStyle = '#5E422B';
+    ctx.lineWidth = 3;
+    [[-34, 16, -86, 10], [-34, 24, -84, 28], [34, 16, 86, 10], [34, 24, 84, 28]].forEach(([x1, y1, x2, y2]) => {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    });
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawCabinet(topY) {
+    // Dark wood cabinet height 420 (y=560..980)
+    const x = 420, w = 1080, h = 420;
+    ctx.beginPath();
+    ctx.fillStyle = '#5E3D26';
+    ctx.fillRect(x, topY, w, h);
+    // Cabinet top lip
+    ctx.beginPath();
+    ctx.fillStyle = '#754E32';
+    ctx.fillRect(x - 16, topY, w + 32, 26);
+    // Cabinet doors & handles
+    ctx.strokeStyle = '#472D1B';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(x + 36, topY + 50, 480, 330);
+    ctx.strokeRect(x + 564, topY + 50, 480, 330);
+    ctx.beginPath();
+    ctx.arc(x + 485, topY + 215, 11, 0, Math.PI * 2);
+    ctx.arc(x + 595, topY + 215, 11, 0, Math.PI * 2);
+    ctx.fillStyle = '#D4A858';
+    ctx.fill();
+  }
+
+  function drawRewindIcon() {
+    // Small circular rewind arrow in top-left, no text
+    ctx.save();
+    ctx.translate(130, 125);
+    ctx.beginPath();
+    ctx.arc(0, 0, 34, Math.PI * 0.25, Math.PI * 1.85, false);
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#6E665D';
+    ctx.stroke();
+    // Arrowhead pointing counterclockwise at top-left
+    ctx.beginPath();
+    ctx.moveTo(22, -26);
+    ctx.lineTo(36, -4);
+    ctx.lineTo(10, -8);
+    ctx.closePath();
+    ctx.fillStyle = '#6E665D';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t < 2.5) {
+      // Shot 1: Result - tipped vase, expanding puddle (0-2s), flowers, paw prints
+      drawRoomBackdrop(640);
+      const puddleP = out(span(t, 0.0, 2.0));
+      drawTippedVaseAndPuddle(puddleP, false);
+    } else if (t < 4.5) {
+      // Shot 2: Cat sitting innocently on cabinet top (y=560), tail slowly swaying
+      drawRoomBackdrop(980);
+      drawCabinet(560);
+      const sway = Math.sin((t - 2.5) * 2.4) * 0.25;
+      drawCat(960, 560, -0.85, sway, false, false);
+    } else if (t < 7.5) {
+      // Shot 3: Flashback - vase upright at x=1220, cat at x=910 swings tail, contacts vase at 5.85s, THEN vase tips & falls
+      drawRoomBackdrop(980);
+      drawCabinet(560);
+
+      // Tail swings from left-up (-1.8) across to hit vase at right (-0.22) at t=5.85s
+      const swingP = out(span(t, 5.1, 5.85));
+      const tailBase = -1.6 + 1.42 * swingP;
+      const lookDown = t > 6.2;
+
+      // Vase stays upright until t=5.85s (contact!), then rotates clockwise & drops off right edge
+      if (t < 5.85) {
+        drawVaseUpright(1220, 560, 0);
+      } else {
+        const tipP = span(t, 5.85, 6.25);
+        const dropP = inn(span(t, 6.25, 6.85));
+        const vx = 1220 + 180 * tipP + 210 * dropP;
+        const vy = 560 + 40 * tipP + 680 * dropP;
+        const rot = 1.15 * tipP + 0.9 * dropP;
+        if (vy < 1260) {
+          drawVaseUpright(vx, vy, rot);
+        }
+      }
+
+      drawCat(910, 560, tailBase, 0.08 * swingP, lookDown, false);
+
+      // Slightly faded flashback veil + rewind arrow icon
+      ctx.fillStyle = 'rgba(244, 238, 226, 0.28)';
+      ctx.fillRect(0, 0, 1920, 1080);
+      drawRewindIcon();
+    } else {
+      // Shot 4: Back to Shot 1 floor position, cat looking down at its reflection in puddle, still
+      drawRoomBackdrop(640);
+      drawTippedVaseAndPuddle(1.0, true);
+      drawCat(1180, 775, -0.7, 0, true, true);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

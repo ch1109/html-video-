@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>纸片舞台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F2D7A8; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function applyPaperShadow() {
+    ctx.shadowColor = 'rgba(22, 32, 38, 0.28)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 10;
+  }
+
+  function clearShadow() {
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+  }
+
+  function drawCloud(x, y, s) {
+    ctx.save();
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.arc(x - 65 * s, y + 4 * s, 36 * s, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.arc(x - 10 * s, y - 14 * s, 50 * s, Math.PI * 1.05, Math.PI * 1.92);
+    ctx.arc(x + 56 * s, y + 4 * s, 36 * s, Math.PI * 1.5, Math.PI * 0.5);
+    ctx.closePath();
+    ctx.fillStyle = '#FAF2E1';
+    ctx.fill();
+    clearShadow();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#FFFDF7';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHouse(x, baseY, w, h, wallColor, roofColor, winRows) {
+    // Wall
+    ctx.beginPath();
+    ctx.fillStyle = wallColor;
+    ctx.fillRect(x, baseY - h, w, h);
+    // Pitched roof
+    ctx.beginPath();
+    ctx.moveTo(x - 12, baseY - h);
+    ctx.lineTo(x + w / 2, baseY - h - 58);
+    ctx.lineTo(x + w + 12, baseY - h);
+    ctx.closePath();
+    ctx.fillStyle = roofColor;
+    ctx.fill();
+    // 4px light paper edge along roofline and walls
+    ctx.beginPath();
+    ctx.moveTo(x, baseY);
+    ctx.lineTo(x, baseY - h);
+    ctx.lineTo(x - 12, baseY - h);
+    ctx.lineTo(x + w / 2, baseY - h - 58);
+    ctx.lineTo(x + w + 12, baseY - h);
+    ctx.lineTo(x + w, baseY - h);
+    ctx.lineTo(x + w, baseY);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#F7F1E3';
+    ctx.stroke();
+    // Windows
+    const cols = Math.max(2, Math.floor(w / 54));
+    const padX = (w - cols * 26) / (cols + 1);
+    for (let r = 0; r < winRows; r++) {
+      for (let c = 0; c < cols; c++) {
+        ctx.beginPath();
+        ctx.fillStyle = '#33424B';
+        ctx.fillRect(x + padX + c * (26 + padX), baseY - h + 28 + r * 48, 22, 30);
+      }
+    }
+  }
+
+  function drawBoat(cx, baseY, scale, flip) {
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(flip ? -scale : scale, scale);
+
+    applyPaperShadow();
+    // Hull
+    ctx.beginPath();
+    ctx.moveTo(-160, -18);
+    ctx.lineTo(170, -18);
+    ctx.lineTo(132, 46);
+    ctx.lineTo(-132, 46);
+    ctx.closePath();
+    ctx.fillStyle = '#1F2F3A';
+    ctx.fill();
+    clearShadow();
+
+    // Hull paper edge
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#DCE6E8';
+    ctx.stroke();
+
+    // Red trim stripe on hull
+    ctx.beginPath();
+    ctx.fillStyle = '#C75D45';
+    ctx.fillRect(-140, -6, 280, 12);
+
+    // Cabin
+    ctx.beginPath();
+    ctx.fillStyle = '#E9DEC8';
+    ctx.fillRect(-58, -94, 108, 76);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#F7F2E6';
+    ctx.strokeRect(-58, -94, 108, 76);
+
+    // Cabin roof
+    ctx.beginPath();
+    ctx.fillStyle = '#2A3F4D';
+    ctx.fillRect(-68, -106, 128, 16);
+
+    // Cabin windows
+    ctx.beginPath();
+    ctx.fillStyle = '#1F2F3A';
+    ctx.fillRect(-40, -76, 30, 32);
+    ctx.fillRect(6, -76, 30, 32);
+
+    // Mast & flag
+    ctx.beginPath();
+    ctx.fillStyle = '#1F2F3A';
+    ctx.fillRect(58, -172, 10, 154);
+    ctx.beginPath();
+    ctx.moveTo(68, -170);
+    ctx.lineTo(126, -152);
+    ctx.lineTo(68, -134);
+    ctx.closePath();
+    ctx.fillStyle = '#C75D45';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    const prog = easeInOut(span(t, 1.0, 6.0));
+    const dxSky = -20 * prog;
+    const dxMtn = -90 * prog;
+    const dxTown = -240 * prog;
+    const dxBoat = -520 * prog;
+
+    // --- LAYER 1: SKY & SUN (-600..2520) ---
+    ctx.fillStyle = '#F2D7A8';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    ctx.save();
+    ctx.translate(dxSky, 0);
+    // Paper sun
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.arc(1460, 220, 118, 0, Math.PI * 2);
+    ctx.fillStyle = '#E0793C';
+    ctx.fill();
+    clearShadow();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#F9E6C8';
+    ctx.stroke();
+
+    // Paper clouds
+    drawCloud(360, 210, 1.1);
+    drawCloud(980, 165, 0.9);
+    drawCloud(1840, 250, 1.0);
+    ctx.restore();
+
+    // --- LAYER 2: DISTANT MOUNTAINS (-600..2520) ---
+    ctx.save();
+    ctx.translate(dxMtn, 0);
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.moveTo(-600, 1080);
+    ctx.lineTo(-600, 560);
+    ctx.lineTo(-220, 410);
+    ctx.lineTo(180, 510);
+    ctx.lineTo(580, 355);
+    ctx.lineTo(980, 495);
+    ctx.lineTo(1380, 370);
+    ctx.lineTo(1760, 485);
+    ctx.lineTo(2140, 380);
+    ctx.lineTo(2520, 520);
+    ctx.lineTo(2520, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#8FA3A0';
+    ctx.fill();
+    clearShadow();
+
+    // 4px light paper edge along mountain ridge
+    ctx.beginPath();
+    ctx.moveTo(-600, 560);
+    ctx.lineTo(-220, 410);
+    ctx.lineTo(180, 510);
+    ctx.lineTo(580, 355);
+    ctx.lineTo(980, 495);
+    ctx.lineTo(1380, 370);
+    ctx.lineTo(1760, 485);
+    ctx.lineTo(2140, 380);
+    ctx.lineTo(2520, 520);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#DCE6E2';
+    ctx.stroke();
+    ctx.restore();
+
+    // --- LAYER 3: HARBOR HOUSES & LIGHTHOUSE (-600..2520) ---
+    ctx.save();
+    ctx.translate(dxTown, 0);
+
+    // Lighthouse light beam (3.0-6.0s sweeps 50 degrees around tower top)
+    const lhX = 1520, lhTopY = 398;
+    const beamP = span(t, 3.0, 6.0);
+    if (beamP > 0 && beamP < 1) {
+      const sweepFade = Math.sin(beamP * Math.PI);
+      const beamAngle = (-25 + 50 * easeInOut(beamP)) * Math.PI / 180;
+      ctx.save();
+      ctx.translate(lhX, lhTopY);
+      ctx.rotate(beamAngle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-720, -135);
+      ctx.lineTo(-720, 135);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(255, 245, 190, ${0.42 * sweepFade})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Harbor quay / pier wall
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.fillStyle = '#D9CEB8';
+    ctx.fillRect(-600, 720, 3120, 360);
+    clearShadow();
+
+    // Row of houses
+    const houses = [
+      [-420, 170, 160, '#E9DEC8', '#C75D45', 2],
+      [-230, 150, 200, '#C75D45', '#96402E', 2],
+      [-60, 180, 150, '#E9DEC8', '#B8543E', 2],
+      [140, 160, 195, '#C75D45', '#96402E', 2],
+      [320, 190, 170, '#E9DEC8', '#C75D45', 2],
+      [530, 145, 225, '#E9DEC8', '#96402E', 3],
+      [700, 175, 165, '#C75D45', '#96402E', 2],
+      [900, 160, 190, '#E9DEC8', '#C75D45', 2],
+      [1085, 185, 155, '#C75D45', '#96402E', 2],
+      [1720, 170, 180, '#E9DEC8', '#C75D45', 2],
+      [1910, 160, 160, '#C75D45', '#96402E', 2],
+      [2100, 180, 195, '#E9DEC8', '#C75D45', 2]
+    ];
+    houses.forEach(([hx, hw, hh, wc, rc, wr]) => {
+      drawHouse(hx, 722, hw, hh, wc, rc, wr);
+    });
+
+    // Lighthouse at x=1520, base y=722, lantern at y=398
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.moveTo(lhX - 44, 722);
+    ctx.lineTo(lhX - 28, 430);
+    ctx.lineTo(lhX + 28, 430);
+    ctx.lineTo(lhX + 44, 722);
+    ctx.closePath();
+    ctx.fillStyle = '#E9DEC8';
+    ctx.fill();
+    clearShadow();
+
+    // Red stripes on lighthouse
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(lhX - 44, 722);
+    ctx.lineTo(lhX - 28, 430);
+    ctx.lineTo(lhX + 28, 430);
+    ctx.lineTo(lhX + 44, 722);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = '#C75D45';
+    ctx.fillRect(lhX - 50, 485, 100, 46);
+    ctx.fillRect(lhX - 50, 585, 100, 52);
+    ctx.restore();
+
+    // Lighthouse paper edge
+    ctx.beginPath();
+    ctx.moveTo(lhX - 44, 722);
+    ctx.lineTo(lhX - 28, 430);
+    ctx.lineTo(lhX + 28, 430);
+    ctx.lineTo(lhX + 44, 722);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#FAF5E8';
+    ctx.stroke();
+
+    // Lantern gallery & dome
+    ctx.beginPath();
+    ctx.fillStyle = '#1F2F3A';
+    ctx.fillRect(lhX - 36, 420, 72, 12);
+    ctx.beginPath();
+    ctx.fillStyle = '#FFF3C4';
+    ctx.fillRect(lhX - 22, 382, 44, 38);
+    ctx.beginPath();
+    ctx.moveTo(lhX - 28, 382);
+    ctx.lineTo(lhX, 348);
+    ctx.lineTo(lhX + 28, 382);
+    ctx.closePath();
+    ctx.fillStyle = '#C75D45';
+    ctx.fill();
+
+    // Quay top 4px paper edge
+    ctx.beginPath();
+    ctx.moveTo(-600, 722);
+    ctx.lineTo(2520, 722);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#F7F2E6';
+    ctx.stroke();
+    ctx.restore();
+
+    // --- LAYER 4: FOREGROUND SEA & TWO FISHING BOATS (-600..2520) ---
+    ctx.save();
+    ctx.translate(dxBoat, 0);
+
+    // Back wave band
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.moveTo(-600, 1080);
+    ctx.lineTo(-600, 810);
+    for (let wx = -600; wx <= 2520; wx += 180) {
+      ctx.quadraticCurveTo(wx + 90, 780, wx + 180, 810);
+    }
+    ctx.lineTo(2520, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#2F6470';
+    ctx.fill();
+    clearShadow();
+
+    // 4px paper edge on sea wave
+    ctx.beginPath();
+    ctx.moveTo(-600, 810);
+    for (let wx = -600; wx <= 2520; wx += 180) {
+      ctx.quadraticCurveTo(wx + 90, 780, wx + 180, 810);
+    }
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#BFD6D8';
+    ctx.stroke();
+
+    // Two foreground fishing boats
+    drawBoat(620, 835, 1.0, false);
+    drawBoat(1580, 865, 1.12, true);
+
+    // Front dark sea strip
+    applyPaperShadow();
+    ctx.beginPath();
+    ctx.moveTo(-600, 1080);
+    ctx.lineTo(-600, 935);
+    for (let wx = -600; wx <= 2520; wx += 220) {
+      ctx.quadraticCurveTo(wx + 110, 905, wx + 220, 935);
+    }
+    ctx.lineTo(2520, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#234F59';
+    ctx.fill();
+    clearShadow();
+
+    ctx.beginPath();
+    ctx.moveTo(-600, 935);
+    for (let wx = -600; wx <= 2520; wx += 220) {
+      ctx.quadraticCurveTo(wx + 110, 905, wx + 220, 935);
+    }
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#9EC0C4';
+    ctx.stroke();
+
+    ctx.restore();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

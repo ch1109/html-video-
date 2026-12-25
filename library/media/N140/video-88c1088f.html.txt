@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>方向不能反</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EAE6DF; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function drawWheatField() {
+    // Sky #F3E2AE
+    ctx.fillStyle = '#F3E2AE';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Distant warm horizon hill
+    ctx.beginPath();
+    ctx.moveTo(-40, 690);
+    ctx.quadraticCurveTo(480, 620, 960, 675);
+    ctx.quadraticCurveTo(1440, 615, 1960, 680);
+    ctx.lineTo(1960, 1080);
+    ctx.lineTo(-40, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#DFC378';
+    ctx.fill();
+
+    // Distant single tree at right-center background
+    ctx.beginPath();
+    ctx.fillStyle = '#7E5E3E';
+    ctx.fillRect(1485, 515, 22, 130);
+    ctx.beginPath();
+    ctx.arc(1496, 485, 68, 0, Math.PI * 2);
+    ctx.fillStyle = '#6D8B58';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(1465, 505, 48, 0, Math.PI * 2);
+    ctx.fillStyle = '#7E9D66';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(1532, 508, 46, 0, Math.PI * 2);
+    ctx.fillStyle = '#5E7A4B';
+    ctx.fill();
+
+    // Wheat wave layer 1 (back)
+    ctx.beginPath();
+    ctx.moveTo(-40, 1080);
+    ctx.lineTo(-40, 710);
+    for (let x = -40; x <= 1960; x += 160) {
+      ctx.quadraticCurveTo(x + 80, 682, x + 160, 710);
+    }
+    ctx.lineTo(1960, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#D6AE52';
+    ctx.fill();
+
+    // Path strip at y=760
+    ctx.beginPath();
+    ctx.fillStyle = '#C9A875';
+    ctx.fillRect(-40, 745, 2000, 60);
+    ctx.beginPath();
+    ctx.fillStyle = '#B5925E';
+    ctx.fillRect(-40, 760, 2000, 4);
+
+    // Wheat wave layer 2 (foreground below path)
+    ctx.beginPath();
+    ctx.moveTo(-40, 1080);
+    ctx.lineTo(-40, 815);
+    for (let x = -40; x <= 1960; x += 140) {
+      ctx.quadraticCurveTo(x + 70, 785, x + 140, 815);
+    }
+    ctx.lineTo(1960, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#C59A3E';
+    ctx.fill();
+
+    // Subtle wheat stalks in foreground
+    ctx.strokeStyle = '#E6C66F';
+    ctx.lineWidth = 4;
+    for (let x = 60; x < 1900; x += 95) {
+      ctx.beginPath();
+      ctx.moveTo(x, 865);
+      ctx.quadraticCurveTo(x + 12, 830, x + 22, 805);
+      ctx.stroke();
+    }
+  }
+
+  function drawStoneBridge() {
+    // Sky #CFE0DC
+    ctx.fillStyle = '#CFE0DC';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Distant bank & soft hills
+    ctx.beginPath();
+    ctx.moveTo(-40, 780);
+    ctx.quadraticCurveTo(320, 680, 740, 750);
+    ctx.quadraticCurveTo(1320, 660, 1960, 760);
+    ctx.lineTo(1960, 1080);
+    ctx.lineTo(-40, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#A8C2BC';
+    ctx.fill();
+
+    // Water below bridge
+    ctx.beginPath();
+    ctx.fillStyle = '#6C98A1';
+    ctx.fillRect(-40, 870, 2000, 230);
+    // Water shimmer lines
+    [[240, 925, 160], [880, 955, 220], [1460, 915, 180], [640, 1010, 150]].forEach(([wx, wy, ww]) => {
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(220, 240, 242, 0.35)';
+      ctx.fillRect(wx, wy, ww, 5);
+    });
+
+    // Stone arch bridge: deck at y=760
+    // Bridge main body with arch cutout
+    ctx.beginPath();
+    ctx.moveTo(-40, 760);
+    ctx.lineTo(1960, 760);
+    ctx.lineTo(1960, 920);
+    ctx.lineTo(1360, 920);
+    ctx.ellipse(960, 920, 400, 125, 0, 0, Math.PI, true);
+    ctx.lineTo(-40, 920);
+    ctx.closePath();
+    ctx.fillStyle = '#9DA3A0';
+    ctx.fill();
+
+    // Bridge arch stone ring accent
+    ctx.beginPath();
+    ctx.ellipse(960, 920, 400, 125, 0, Math.PI, Math.PI * 2, false);
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = '#7E8582';
+    ctx.stroke();
+
+    // Bridge stone railing (low parapet behind child, y=690..760)
+    ctx.beginPath();
+    ctx.fillStyle = '#B2B8B5';
+    ctx.fillRect(-40, 705, 2000, 55);
+    ctx.beginPath();
+    ctx.fillStyle = '#878E8B';
+    ctx.fillRect(-40, 695, 2000, 14);
+
+    // Stone railing posts (asymmetric markers so viewer sees bridge NEVER flips)
+    [220, 560, 960, 1360, 1700].forEach((px) => {
+      ctx.beginPath();
+      ctx.fillStyle = '#8E9592';
+      ctx.fillRect(px - 18, 675, 36, 85);
+    });
+
+    // Left bank willow/bush landmark (proves bridge background stays fixed)
+    ctx.beginPath();
+    ctx.arc(170, 670, 78, 0, Math.PI * 2);
+    ctx.fillStyle = '#6B8F6E';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(240, 695, 56, 0, Math.PI * 2);
+    ctx.fillStyle = '#7DA380';
+    ctx.fill();
+
+    // Bridge deck line y=760
+    ctx.beginPath();
+    ctx.fillStyle = '#767D7A';
+    ctx.fillRect(-40, 758, 2000, 6);
+  }
+
+  function drawChild(footX, footY, dir, walkT, isWalking) {
+    ctx.save();
+    ctx.translate(footX, footY);
+    ctx.scale(dir, 1);
+
+    // 1 step every 0.5s -> full 2-step cycle every 1.0s
+    const phase = isWalking ? walkT * Math.PI * 2 : 0;
+    const swing = isWalking ? Math.sin(phase) * 0.48 : 0;
+    const bob = isWalking ? Math.abs(Math.sin(phase)) * 6 : 0;
+
+    // Ground contact shadow
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 48, 8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(40, 44, 42, 0.22)';
+    ctx.fill();
+
+    // Child total height 300: feet at y=0, hip at y=-115, shoulder at y=-215, head top at y=-300
+    // Back leg
+    ctx.save();
+    ctx.translate(0, -115 - bob);
+    ctx.rotate(-swing);
+    ctx.beginPath();
+    ctx.roundRect(-14, 0, 28, 102, 12);
+    ctx.fillStyle = '#1E3148';
+    ctx.fill();
+    // Shoe
+    ctx.beginPath();
+    ctx.roundRect(-12, 95, 42, 20, 8);
+    ctx.fillStyle = '#4A3628';
+    ctx.fill();
+    ctx.restore();
+
+    // Back arm
+    ctx.save();
+    ctx.translate(6, -205 - bob);
+    ctx.rotate(swing * 0.8);
+    ctx.beginPath();
+    ctx.roundRect(-10, 0, 20, 84, 10);
+    ctx.fillStyle = '#223B59';
+    ctx.fill();
+    ctx.restore();
+
+    // Red backpack behind torso
+    ctx.save();
+    ctx.translate(0, -bob);
+    ctx.beginPath();
+    ctx.roundRect(-62, -214, 46, 92, 12);
+    ctx.fillStyle = '#C83E32';
+    ctx.fill();
+    // Backpack flap & pocket
+    ctx.beginPath();
+    ctx.roundRect(-64, -214, 48, 30, 10);
+    ctx.fillStyle = '#A82F25';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.fillStyle = '#E09F3E';
+    ctx.fillRect(-46, -186, 12, 14);
+    ctx.restore();
+
+    // Front leg
+    ctx.save();
+    ctx.translate(0, -115 - bob);
+    ctx.rotate(swing);
+    ctx.beginPath();
+    ctx.roundRect(-14, 0, 28, 102, 12);
+    ctx.fillStyle = '#2D4A6B';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(-12, 95, 42, 20, 8);
+    ctx.fillStyle = '#5C4332';
+    ctx.fill();
+    ctx.restore();
+
+    // Torso (dark blue jacket)
+    ctx.save();
+    ctx.translate(0, -bob);
+    ctx.beginPath();
+    ctx.roundRect(-26, -218, 56, 108, 16);
+    ctx.fillStyle = '#2D4A6B';
+    ctx.fill();
+    // Backpack shoulder strap
+    ctx.beginPath();
+    ctx.roundRect(-8, -218, 16, 86, 6);
+    ctx.fillStyle = '#C83E32';
+    ctx.fill();
+    // Collar
+    ctx.beginPath();
+    ctx.fillStyle = '#F2EFE9';
+    ctx.fillRect(-10, -224, 24, 12);
+
+    // Head (center y=-262, radius 38 -> top at -300)
+    ctx.beginPath();
+    ctx.arc(4, -262, 38, 0, Math.PI * 2);
+    ctx.fillStyle = '#F0C7A0';
+    ctx.fill();
+    // Hair cap (facing right)
+    ctx.beginPath();
+    ctx.arc(1, -266, 39, Math.PI * 0.72, Math.PI * 1.92);
+    ctx.lineTo(14, -266);
+    ctx.closePath();
+    ctx.fillStyle = '#2A231E';
+    ctx.fill();
+    // Eye
+    ctx.beginPath();
+    ctx.arc(24, -260, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#231D1A';
+    ctx.fill();
+    ctx.restore();
+
+    // Front arm
+    ctx.save();
+    ctx.translate(0, -205 - bob);
+    ctx.rotate(-swing * 0.85);
+    ctx.beginPath();
+    ctx.roundRect(-10, 0, 20, 84, 10);
+    ctx.fillStyle = '#385C85';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 86, 10, 0, Math.PI * 2);
+    ctx.fillStyle = '#F0C7A0';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawLabel(text) {
+    ctx.save();
+    ctx.font = '600 44px "PingFang SC", "Noto Sans SC", sans-serif';
+    const w = ctx.measureText(text).width + 56;
+    ctx.beginPath();
+    ctx.roundRect(90, 90, w, 74, 12);
+    ctx.fillStyle = '#3A3D40';
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 118, 127);
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    if (t >= 4.0 && t < 5.0) {
+      // Blank divider between pass 1 and pass 2
+      ctx.fillStyle = '#EAE6DF';
+      ctx.fillRect(0, 0, 1920, 1080);
+      return;
+    }
+
+    if (t < 2.0) {
+      // Pass 1, Shot 1: Wheat field, walking right
+      const p = span(t, 0.0, 2.0);
+      drawWheatField();
+      drawChild(580 + 700 * p, 760, 1, t, true);
+      drawLabel('方向反了');
+    } else if (t < 4.0) {
+      // Pass 1, Shot 2: Hard cut to bridge, walking LEFT (reversed!)
+      const p = span(t, 2.0, 4.0);
+      drawStoneBridge();
+      drawChild(1280 - 700 * p, 760, -1, t, true);
+      drawLabel('方向反了');
+    } else if (t < 7.0) {
+      // Pass 2, Shot 1: Wheat field, walking right
+      const p = span(t, 5.0, 7.0);
+      drawWheatField();
+      drawChild(580 + 700 * p, 760, 1, t - 5.0, true);
+      drawLabel('方向一致');
+    } else if (t < 9.0) {
+      // Pass 2, Shot 2: Hard cut to bridge, walking RIGHT (consistent!)
+      const p = span(t, 7.0, 9.0);
+      drawStoneBridge();
+      drawChild(580 + 700 * p, 760, 1, t - 5.0, true);
+      drawLabel('方向一致');
+    } else {
+      // 9.0-10.0s: Child stops at right end of bridge
+      drawStoneBridge();
+      drawChild(1280, 760, 1, 0, false);
+      drawLabel('方向一致');
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

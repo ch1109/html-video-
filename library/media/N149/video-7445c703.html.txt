@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>语气花字</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F7E3BE; }
+  svg { display: block; width: 1920px; height: 1080px; }
+  .fz {
+    font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+    font-weight: 900;
+    text-anchor: middle;
+    dominant-baseline: central;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Background #F7E3BE -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#F7E3BE"/>
+  <!-- Tabletop at bottom -->
+  <rect x="-20" y="885" width="1960" height="215" fill="#E3C696"/>
+  <rect x="-20" y="882" width="1960" height="6" fill="#C9A874"/>
+
+  <!-- Person half-body on left: head center (620, 470), diameter 360 (r=180) -->
+  <g id="person">
+    <!-- Shoulders / blue shirt -->
+    <path d="M360,910 Q380,680 515,650 L725,650 Q860,680 880,910 Z" fill="#3B698C"/>
+    <path d="M555,650 L620,735 L685,650 Z" fill="#F5EFE2"/>
+    <!-- Neck -->
+    <rect x="578" y="605" width="84" height="70" rx="20" fill="#E0B18A"/>
+    <!-- Ears -->
+    <circle cx="442" cy="485" r="28" id="ear-l" fill="#F0C7A0"/>
+    <circle cx="798" cy="485" r="28" id="ear-r" fill="#F0C7A0"/>
+    <!-- Head circle (diameter 360 -> r=180) -->
+    <circle cx="620" cy="470" r="180" id="face" fill="#F0C7A0"/>
+    <!-- Cheek blush (stronger when spicy) -->
+    <ellipse cx="515" cy="518" rx="34" ry="18" id="blush-l" fill="#D8321F" opacity="0"/>
+    <ellipse cx="725" cy="518" rx="34" ry="18" id="blush-r" fill="#D8321F" opacity="0"/>
+    <!-- Short black hair -->
+    <path d="M438,448 C438,315 515,270 620,270 C725,270 802,315 802,448 C780,382 722,350 620,352 C518,350 460,382 438,448 Z" fill="#231F1D"/>
+    <path d="M510,342 Q565,392 615,355 Q675,388 730,348" fill="#231F1D"/>
+
+    <!-- Expressions: eyebrows, eyes, mouth -->
+    <g id="expr-normal">
+      <path d="M510,418 Q548,406 582,416" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <path d="M658,416 Q692,406 730,418" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="548" cy="462" r="15" fill="#231F1D"/>
+      <circle cx="692" cy="462" r="15" fill="#231F1D"/>
+      <circle cx="543" cy="457" r="4" fill="#FFFFFF"/>
+      <circle cx="687" cy="457" r="4" fill="#FFFFFF"/>
+      <ellipse cx="620" cy="554" rx="22" ry="16" id="mouth-eat" fill="#8C3B32"/>
+    </g>
+
+    <g id="expr-hmm" style="display:none;">
+      <path d="M506,392 Q548,370 584,394" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <path d="M656,394 Q692,370 734,392" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="548" cy="462" r="28" fill="#FFFFFF" stroke="#231F1D" stroke-width="6"/>
+      <circle cx="692" cy="462" r="28" fill="#FFFFFF" stroke="#231F1D" stroke-width="6"/>
+      <circle cx="552" cy="462" r="13" fill="#231F1D"/>
+      <circle cx="696" cy="462" r="13" fill="#231F1D"/>
+      <circle cx="620" cy="558" r="18" fill="#8C3B32"/>
+    </g>
+
+    <g id="expr-spicy" style="display:none;">
+      <path d="M502,418 L586,448" fill="none" stroke="#231F1D" stroke-width="13" stroke-linecap="round"/>
+      <path d="M738,418 L654,448" fill="none" stroke="#231F1D" stroke-width="13" stroke-linecap="round"/>
+      <!-- Squeezed spicy eyes (> <) -->
+      <polyline points="518,452 574,474 518,496" fill="none" stroke="#231F1D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="722,452 666,474 722,496" fill="none" stroke="#231F1D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Wide open panting mouth -->
+      <path d="M558,540 Q620,526 682,540 Q686,612 620,612 Q554,612 558,540 Z" fill="#781C18"/>
+      <ellipse cx="620" cy="596" rx="34" ry="14" fill="#E36A5C"/>
+      <!-- Sweat drops -->
+      <path d="M474,380 Q462,404 474,412 Q486,404 474,380 Z" fill="#8CC5D6"/>
+      <path d="M768,395 Q758,416 768,424 Q778,416 768,395 Z" fill="#8CC5D6"/>
+    </g>
+
+    <g id="expr-happy" style="display:none;">
+      <path d="M510,414 Q548,402 582,414" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <path d="M658,414 Q692,402 730,414" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <!-- Happy curved eyes -->
+      <path d="M520,474 Q548,444 576,474" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <path d="M664,474 Q692,444 720,474" fill="none" stroke="#231F1D" stroke-width="11" stroke-linecap="round"/>
+      <!-- Satisfied smile -->
+      <path d="M572,548 Q620,596 668,548" fill="none" stroke="#782820" stroke-width="11" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Noodle bowl at (640, 900), width 420 -->
+  <g id="bowl">
+    <!-- Bowl body -->
+    <path d="M430,855 A210,165 0 0,0 850,855 Z" fill="#FAF6EE" stroke="#3A2A20" stroke-width="6"/>
+    <path d="M470,920 Q640,958 810,920" fill="none" stroke="#C8432B" stroke-width="14"/>
+    <!-- Bowl rim & spicy red soup -->
+    <ellipse cx="640" cy="855" rx="210" ry="42" fill="#FAF6EE" stroke="#3A2A20" stroke-width="6"/>
+    <ellipse cx="640" cy="858" rx="190" ry="32" fill="#C93B22"/>
+    <!-- Noodles & chili oil rings inside bowl -->
+    <path d="M520,860 Q575,838 635,860 Q695,880 755,856" fill="none" stroke="#F4D896" stroke-width="12" stroke-linecap="round"/>
+    <path d="M545,874 Q610,852 675,874 Q725,882 765,868" fill="none" stroke="#F4D896" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="565" cy="850" rx="18" ry="6" fill="#E85A34"/>
+    <ellipse cx="715" cy="852" rx="15" ry="5" fill="#E85A34"/>
+  </g>
+
+  <!-- Chopsticks lifting noodles (0-1.4s) -->
+  <g id="chopsticks">
+    <path id="lifted-noodles" d="M615,720 Q608,785 618,850 M628,720 Q636,785 628,852 M640,722 Q646,785 638,850" fill="none" stroke="#F4D896" stroke-width="9" stroke-linecap="round"/>
+    <line x1="600" y1="715" x2="855" y2="665" stroke="#7A4F2B" stroke-width="10" stroke-linecap="round"/>
+    <line x1="600" y1="732" x2="858" y2="696" stroke="#633E20" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Water glass for gulping water at 4.8-5.5s -->
+  <g id="water-cup" style="display:none;">
+    <polygon points="-38,-68 38,-68 28,58 -28,58" fill="#D4ECF4" stroke="#3B698C" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="-33,-20 33,-20 26,54 -26,54" fill="#7BC2DB"/>
+  </g>
+
+  <!-- Flower Text 1: 嗯？ (1.5-3.0s) -->
+  <g id="ft-hmm" transform="translate(1240, 380) rotate(-6)" style="display:none;">
+    <text class="fz" font-size="170" fill="#3A1C14" stroke="#3A1C14" stroke-width="26">嗯？</text>
+    <text class="fz" font-size="170" fill="#F2B21B" stroke="#FFFFFF" stroke-width="16">嗯？</text>
+  </g>
+
+  <!-- Flower Text 2: 辣！ (3.0-4.8s, shoots from (820,560) to (1350,480), size 80->420) -->
+  <g id="ft-spicy" transform="translate(820, 560)" style="display:none;">
+    <text class="fz" id="spicy-out" font-size="420" fill="#3A1C14" stroke="#3A1C14" stroke-width="26">辣！</text>
+    <text class="fz" id="spicy-in"  font-size="420" fill="#D8321F" stroke="#FFFFFF" stroke-width="16">辣！</text>
+  </g>
+
+  <!-- Flower Text 3: 还想吃 (4.8-8.0s, settles at (1360,780), size 130) -->
+  <g id="ft-more" transform="translate(1360, 780)" style="display:none;">
+    <text class="fz" font-size="130" fill="#3A1C14" stroke="#3A1C14" stroke-width="26">还想吃</text>
+    <text class="fz" font-size="130" fill="#F2B21B" stroke="#FFFFFF" stroke-width="16">还想吃</text>
+  </g>
+</svg>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const $ = (id) => document.getElementById(id);
+
+  function lerpColor(a, b, p) {
+    const r = Math.round(a[0] + (b[0] - a[0]) * p);
+    const g = Math.round(a[1] + (b[1] - a[1]) * p);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * p);
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  const SKIN_NORM = [240, 199, 160]; // #F0C7A0
+  const SKIN_RED  = [229, 120, 90];  // #E5785A
+
+  window.render = (t) => {
+    // 1. Face color transition: reddens at 3.0s, cools slightly after drinking at 4.8-5.6s
+    let redP = 0;
+    if (t >= 3.0 && t < 4.8) {
+      redP = out(span(t, 3.0, 3.35));
+    } else if (t >= 4.8) {
+      redP = 1 - 0.55 * out(span(t, 4.8, 5.6));
+    }
+    const faceCol = lerpColor(SKIN_NORM, SKIN_RED, redP);
+    $('face').setAttribute('fill', faceCol);
+    $('ear-l').setAttribute('fill', faceCol);
+    $('ear-r').setAttribute('fill', faceCol);
+    $('blush-l').setAttribute('opacity', (redP * 0.45).toFixed(2));
+    $('blush-r').setAttribute('opacity', (redP * 0.45).toFixed(2));
+
+    // 2. Expressions synced at exact timestamps: 0-1.5 normal, 1.5-3.0 hmm, 3.0-4.8 spicy, 4.8-8.0 happy/drinking
+    $('expr-normal').style.display = t < 1.5 ? 'block' : 'none';
+    $('expr-hmm').style.display    = (t >= 1.5 && t < 3.0) ? 'block' : 'none';
+    $('expr-spicy').style.display  = (t >= 3.0 && t < 4.8) ? 'block' : 'none';
+    $('expr-happy').style.display  = t >= 4.8 ? 'block' : 'none';
+
+    // 3. Chopsticks lifting noodles into mouth during 0-1.4s
+    const chop = $('chopsticks');
+    if (t < 1.45) {
+      chop.style.display = 'block';
+      const lift = out(span(t, 0.15, 1.15));
+      const cy = -165 * lift;
+      chop.setAttribute('transform', `translate(0, ${cy.toFixed(1)})`);
+      $('lifted-noodles').setAttribute('opacity', (1 - span(t, 1.15, 1.4)).toFixed(2));
+    } else {
+      chop.style.display = 'none';
+    }
+
+    // 4. Water glass gulping at 4.8-5.5s
+    const cup = $('water-cup');
+    if (t >= 4.8 && t < 5.6) {
+      cup.style.display = 'block';
+      const dp = span(t, 4.8, 5.6);
+      const lift = Math.sin(dp * Math.PI);
+      const cx = 740 - 75 * lift;
+      const cy = 760 - 165 * lift;
+      const rot = -55 * lift;
+      cup.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+    } else {
+      cup.style.display = 'none';
+    }
+
+    // 5. Flower text 1: "嗯？" (1.5-3.0s)
+    const ftHmm = $('ft-hmm');
+    if (t >= 1.5 && t < 3.0) {
+      ftHmm.style.display = 'block';
+      const pop = out(span(t, 1.5, 1.72));
+      const sc = 0.4 + 0.6 * pop;
+      ftHmm.setAttribute('transform', `translate(1240, 380) rotate(-6) scale(${sc.toFixed(3)})`);
+    } else {
+      ftHmm.style.display = 'none';
+    }
+
+    // 6. Flower text 2: "辣！" (3.0-5.15s: shoots out 3.0-3.25s, shakes 3x at 3.25-3.85s, shrinks & drops 4.8-5.15s)
+    const ftSpicy = $('ft-spicy');
+    if (t >= 3.0 && t < 5.15) {
+      ftSpicy.style.display = 'block';
+      if (t < 4.8) {
+        const fly = out(span(t, 3.0, 3.25));
+        let x = 820 + (1350 - 820) * fly;
+        let y = 560 + (480 - 560) * fly;
+        const sc = (80 + (420 - 80) * fly) / 420;
+        // 3 horizontal shakes after arriving: amplitudes 10, 6, 3
+        if (t >= 3.25 && t < 3.85) {
+          const st = t - 3.25;
+          const idx = Math.min(2, Math.floor(st / 0.2));
+          const amp = [10, 6, 3][idx];
+          const localP = (st - idx * 0.2) / 0.2;
+          x += Math.sin(localP * Math.PI * 2) * amp;
+        }
+        ftSpicy.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${sc.toFixed(3)})`);
+        ftSpicy.setAttribute('opacity', '1');
+      } else {
+        // 4.8-5.15s: shrink & drop toward (1360, 780)
+        const dp = out(span(t, 4.8, 5.15));
+        const x = 1350 + (1360 - 1350) * dp;
+        const y = 480 + (780 - 480) * dp;
+        const sc = 1 - 0.72 * dp;
+        ftSpicy.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${sc.toFixed(3)})`);
+        ftSpicy.setAttribute('opacity', (1 - dp).toFixed(2));
+      }
+    } else {
+      ftSpicy.style.display = 'none';
+    }
+
+    // 7. Flower text 3: "还想吃" (appears at 5.05-8.0s at (1360, 780))
+    const ftMore = $('ft-more');
+    if (t >= 5.0) {
+      ftMore.style.display = 'block';
+      const p = out(span(t, 5.0, 5.45));
+      const sc = 0.65 + 0.35 * p;
+      ftMore.setAttribute('transform', `translate(1360, 780) scale(${sc.toFixed(3)})`);
+      ftMore.setAttribute('opacity', p.toFixed(2));
+    } else {
+      ftMore.style.display = 'none';
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

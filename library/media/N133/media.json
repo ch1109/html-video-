@@ -1,0 +1,26 @@
+{
+  "id": "N133",
+  "items": [
+    {
+      "role": "video",
+      "subject": "先快后慢",
+      "alt": "上下两条木架上各放一只茶杯，同时出发、同时到达终点；上面匀速急停、水面猛晃，下面按 1-(1-p)^4 先快后慢停稳、水面轻晃，共演示两遍。",
+      "tool": "Gemini 编写 HTML，本方修正",
+      "prompt": "8 秒。上下两条轨道，各有一只同样的茶杯从左滑到右，同时出发、同时到。上面匀速，到了突然停；下面先快后慢。0.6–2.4 秒第一次滑动，2.4–4 秒停住，4–4.4 秒两只一起淡出并回到左边淡入，4.6–6.4 秒再滑一次，之后静止",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G901/先快后慢/h",
+      "file": "video-ccbf7713.mp4",
+      "poster": "video-ccbf7713.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-ccbf7713.html.txt",
+      "sha": "13f3d45830b0fe65a501839978db2c4e065e6c95dcf11013db32a132e896fa95",
+      "at": "2026-12-25T09:15:35"
+    }
+  ]
+}

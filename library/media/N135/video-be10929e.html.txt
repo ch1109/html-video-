@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>尾巴跟着走</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EFE3CF; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // Fox body horizontal position at any time u (used for delayed follow-through)
+  function foxBodyX(u) {
+    if (u <= 0.3) return 250;
+    if (u >= 2.6) return 960;
+    const p = (u - 0.3) / (2.6 - 0.3);
+    // Smooth acceleration into steady trot, crisp stop at 2.6s
+    const ease = p < 0.2 ? 0.5 * (p / 0.2) * (p / 0.2) * 0.25 : 0.125 + (p - 0.2) * (0.875 / 0.8);
+    return 250 + (960 - 250) * clamp(ease);
+  }
+
+  function foxBodyY(u) {
+    if (u <= 0.3) return 640;
+    if (u < 2.6) {
+      const p = (u - 0.3) / 2.3;
+      const damp = p > 0.88 ? (1 - p) / 0.12 : 1;
+      return 640 - Math.abs(Math.sin(u * 11)) * 18 * damp;
+    }
+    // Gentle breathing after 4.2s (and smooth settle 2.6-4.2)
+    return 640 + Math.sin((u - 2.6) * 2.2) * 3;
+  }
+
+  function drawGround() {
+    ctx.fillStyle = '#EFE3CF';
+    ctx.fillRect(0, 0, 1920, 1080);
+    // Soft distant hills
+    ctx.beginPath();
+    ctx.moveTo(-50, 830);
+    ctx.quadraticCurveTo(420, 740, 960, 810);
+    ctx.quadraticCurveTo(1480, 750, 1970, 830);
+    ctx.lineTo(1970, 1080);
+    ctx.lineTo(-50, 1080);
+    ctx.closePath();
+    ctx.fillStyle = '#E5D5BC';
+    ctx.fill();
+
+    // Ground plane y=830
+    ctx.beginPath();
+    ctx.fillStyle = '#D9C3A3';
+    ctx.fillRect(-50, 830, 2020, 280);
+    ctx.beginPath();
+    ctx.fillStyle = '#B89B75';
+    ctx.fillRect(-50, 828, 2020, 5);
+  }
+
+  function drawLeg(hipX, hipY, angle, color, isBack) {
+    ctx.save();
+    ctx.translate(hipX, hipY);
+    ctx.rotate(angle);
+    // Upper leg
+    ctx.beginPath();
+    ctx.roundRect(-16, 0, 32, 84, 14);
+    ctx.fillStyle = color;
+    ctx.fill();
+    // Lower leg (dark sock)
+    ctx.beginPath();
+    ctx.roundRect(-12, 72, 24, 68, 10);
+    ctx.fillStyle = '#382B24';
+    ctx.fill();
+    // Paw
+    ctx.beginPath();
+    ctx.ellipse(6, 138, 18, 9, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#2A201B';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    drawGround();
+
+    const bx = foxBodyX(t);
+    const by = foxBodyY(t);
+    const isRunning = t > 0.3 && t < 2.6;
+    const runFade = isRunning ? (t > 2.35 ? (2.6 - t) / 0.25 : 1) : 0;
+    const stride = isRunning ? Math.sin((t - 0.3) * 12) * 0.55 * runFade : 0;
+    const breathe = t >= 2.6 ? Math.sin((t - 2.6) * 2.2) * 2.5 : 0;
+
+    // Ground shadow
+    ctx.beginPath();
+    ctx.ellipse(bx, 832, 185, 16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(110, 85, 58, 0.20)';
+    ctx.fill();
+
+    // --- 7-segment bushy tail (always attached to rump, each segment delayed by 0.06s) ---
+    const rumpX = bx - 148;
+    const rumpY = by + 4;
+    const tailSegs = [
+      { rx: 32, ry: 24, step: 34, white: false },
+      { rx: 38, ry: 29, step: 36, white: false },
+      { rx: 43, ry: 33, step: 38, white: false },
+      { rx: 46, ry: 35, step: 38, white: false },
+      { rx: 42, ry: 31, step: 36, white: false },
+      { rx: 34, ry: 25, step: 34, white: true },
+      { rx: 24, ry: 17, step: 28, white: true }
+    ];
+
+    let tx = rumpX;
+    let ty = rumpY;
+    for (let i = 0; i < tailSegs.length; i++) {
+      const seg = tailSegs[i];
+      const delay = (i + 1) * 0.06;
+      const u = t - delay;
+      // Velocity proxy at delayed time u
+      const vel = clamp((foxBodyX(u + 0.02) - foxBodyX(u - 0.02)) / 0.04 / 320);
+      // Base angle: trailing back-left (PI) when running, drooping down-left (PI * 0.78) at rest
+      let angle = Math.PI * (0.76 + 0.20 * vel);
+      // Post-stop whip: sin(8s)*e^(-1.6s), root nearly still, grows toward tip
+      const s = t - 2.6 - i * 0.06;
+      if (s > 0) {
+        const amp = (i / 6) * 1.05; // 0 at root, up to 1.05 rad at tip
+        // Positive whip swings forward/upward first (decreasing angle toward top-right)
+        angle -= Math.sin(8 * s) * Math.exp(-1.6 * s) * amp;
+      } else if (isRunning) {
+        angle += Math.sin((t - delay) * 12) * 0.06 * (i / 6);
+      }
+
+      const nx = tx + Math.cos(angle) * seg.step;
+      const ny = ty + Math.sin(angle) * seg.step;
+
+      ctx.save();
+      ctx.translate((tx + nx) / 2, (ty + ny) / 2);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, seg.rx, seg.ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = seg.white ? '#F6EFE2' : '#D2692F';
+      ctx.fill();
+      if (!seg.white) {
+        ctx.beginPath();
+        ctx.ellipse(0, -seg.ry * 0.35, seg.rx * 0.72, seg.ry * 0.28, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#E07F45';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      tx = nx;
+      ty = ny;
+    }
+
+    // Back-side legs
+    drawLeg(bx - 102, by + 48, -stride, '#A84E1F', true);
+    drawLeg(bx + 86, by + 48, stride, '#A84E1F', true);
+
+    // Scarf ribbon 2 (behind body/neck, 5 segments)
+    function drawScarfRibbon(offsetY, baseDrop, phaseScale, color) {
+      let sx = bx + 86;
+      let sy = by - 26 + offsetY;
+      for (let i = 0; i < 5; i++) {
+        const delay = (i + 1) * 0.06;
+        const u = t - delay;
+        const vel = clamp((foxBodyX(u + 0.02) - foxBodyX(u - 0.02)) / 0.04 / 320);
+        // Trailing behind when running (PI*0.95), hanging down-left when stopped (PI*0.60)
+        let angle = Math.PI * (baseDrop + (0.96 - baseDrop) * vel);
+        const s = t - 2.6 - i * 0.06;
+        if (s > 0) {
+          const amp = ((i + 1) / 5) * 1.15 * phaseScale;
+          angle -= Math.sin(8 * s) * Math.exp(-1.6 * s) * amp;
+        }
+        const len = 34;
+        const nx = sx + Math.cos(angle) * len;
+        const ny = sy + Math.sin(angle) * len;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(nx, ny);
+        ctx.lineWidth = 22 - i * 2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = color;
+        ctx.stroke();
+        sx = nx;
+        sy = ny;
+      }
+    }
+    drawScarfRibbon(6, 0.58, 0.9, '#16454B');
+
+    // Main fox torso (body length ~420 including head-to-rump)
+    ctx.beginPath();
+    ctx.ellipse(bx - 12, by + 4 - breathe * 0.5, 148, 66 + breathe * 0.4, -0.04, 0, Math.PI * 2);
+    ctx.fillStyle = '#D2692F';
+    ctx.fill();
+
+    // Cream chest fluff
+    ctx.beginPath();
+    ctx.ellipse(bx + 92, by + 18 - breathe * 0.4, 54, 48, 0.25, 0, Math.PI * 2);
+    ctx.fillStyle = '#F6EFE2';
+    ctx.fill();
+
+    // Back warm highlight
+    ctx.beginPath();
+    ctx.ellipse(bx - 24, by - 36 - breathe * 0.5, 96, 18, -0.05, 0, Math.PI * 2);
+    ctx.fillStyle = '#E27E42';
+    ctx.fill();
+
+    // Front-side legs
+    drawLeg(bx - 118, by + 50, stride, '#D2692F', false);
+    drawLeg(bx + 72, by + 50, -stride, '#D2692F', false);
+
+    // Neck & Head
+    const hx = bx + 138;
+    const hy = by - 72 - breathe * 0.6;
+
+    // Neck
+    ctx.beginPath();
+    ctx.moveTo(bx + 78, by - 30);
+    ctx.lineTo(hx - 14, hy + 20);
+    ctx.lineTo(hx + 28, hy + 46);
+    ctx.lineTo(bx + 124, by + 8);
+    ctx.closePath();
+    ctx.fillStyle = '#D2692F';
+    ctx.fill();
+
+    // Back ear
+    ctx.beginPath();
+    ctx.moveTo(hx - 16, hy - 34);
+    ctx.lineTo(hx - 4, hy - 102);
+    ctx.lineTo(hx + 24, hy - 42);
+    ctx.closePath();
+    ctx.fillStyle = '#B35321';
+    ctx.fill();
+
+    // Head cranium
+    ctx.beginPath();
+    ctx.ellipse(hx, hy, 56, 46, 0.05, 0, Math.PI * 2);
+    ctx.fillStyle = '#D2692F';
+    ctx.fill();
+
+    // Snout
+    ctx.beginPath();
+    ctx.moveTo(hx + 28, hy - 18);
+    ctx.lineTo(hx + 94, hy + 2);
+    ctx.lineTo(hx + 88, hy + 24);
+    ctx.lineTo(hx + 18, hy + 32);
+    ctx.closePath();
+    ctx.fillStyle = '#D2692F';
+    ctx.fill();
+
+    // Cream cheek & lower jaw
+    ctx.beginPath();
+    ctx.moveTo(hx - 10, hy + 14);
+    ctx.quadraticCurveTo(hx + 34, hy + 12, hx + 86, hy + 18);
+    ctx.lineTo(hx + 78, hy + 28);
+    ctx.quadraticCurveTo(hx + 24, hy + 44, hx - 14, hy + 32);
+    ctx.closePath();
+    ctx.fillStyle = '#F6EFE2';
+    ctx.fill();
+
+    // Nose
+    ctx.beginPath();
+    ctx.ellipse(hx + 92, hy + 6, 10, 8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#261D19';
+    ctx.fill();
+
+    // Eye
+    ctx.beginPath();
+    ctx.arc(hx + 24, hy - 6, 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#261D19';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(hx + 26, hy - 8, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+
+    // Front ear
+    ctx.beginPath();
+    ctx.moveTo(hx - 34, hy - 28);
+    ctx.lineTo(hx - 26, hy - 104);
+    ctx.lineTo(hx + 8, hy - 40);
+    ctx.closePath();
+    ctx.fillStyle = '#D2692F';
+    ctx.fill();
+    // Ear inner cream
+    ctx.beginPath();
+    ctx.moveTo(hx - 26, hy - 36);
+    ctx.lineTo(hx - 22, hy - 82);
+    ctx.lineTo(hx - 2, hy - 42);
+    ctx.closePath();
+    ctx.fillStyle = '#F6EFE2';
+    ctx.fill();
+    // Ear dark tip
+    ctx.beginPath();
+    ctx.moveTo(hx - 29, hy - 82);
+    ctx.lineTo(hx - 26, hy - 104);
+    ctx.lineTo(hx - 15, hy - 80);
+    ctx.closePath();
+    ctx.fillStyle = '#382B24';
+    ctx.fill();
+
+    // Scarf collar around neck + front ribbon (5 segments)
+    drawScarfRibbon(0, 0.64, 1.05, '#1F5C63');
+    ctx.save();
+    ctx.translate(bx + 106, by - 26);
+    ctx.rotate(0.45);
+    ctx.beginPath();
+    ctx.roundRect(-34, -18, 72, 34, 16);
+    ctx.fillStyle = '#1F5C63';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(-24, -10, 50, 8, 4);
+    ctx.fillStyle = '#2F7981';
+    ctx.fill();
+    ctx.restore();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

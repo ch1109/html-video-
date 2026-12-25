@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字多就多停</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #22313A; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 12;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // Fixed raindrop seeds [x, yOffset, speed, length]
+  const RAINDROPS = [
+    [95, 40, 720, 48], [185, 310, 680, 44], [270, 150, 760, 52], [360, 490, 700, 46],
+    [455, 80, 740, 50], [540, 390, 690, 42], [635, 220, 750, 48], [720, 560, 710, 46],
+    [810, 120, 730, 52], [905, 440, 690, 44], [995, 260, 760, 50], [1085, 60, 720, 46],
+    [1175, 510, 700, 48], [1265, 190, 740, 44], [1355, 350, 710, 50], [1445, 90, 750, 46],
+    [1535, 470, 690, 48], [1625, 240, 730, 52], [1715, 580, 700, 44], [1810, 140, 740, 48],
+    [140, 520, 710, 45], [320, 260, 740, 48], [590, 90, 720, 44], [860, 320, 750, 50],
+    [1130, 420, 690, 46], [1400, 210, 730, 48], [1670, 380, 710, 44], [1860, 510, 750, 46]
+  ];
+
+  function drawRainyStorefront(t) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, 1920, 760);
+    ctx.clip();
+
+    // Rainy evening sky
+    ctx.fillStyle = '#30434F';
+    ctx.fillRect(0, 0, 1920, 760);
+
+    // Sidewalk ground
+    ctx.fillStyle = '#3C4D57';
+    ctx.fillRect(0, 665, 1920, 100);
+    ctx.fillStyle = '#2B3A42';
+    ctx.fillRect(0, 663, 1920, 5);
+
+    // Storefront building facade (x=360..1560, y=130..665)
+    ctx.fillStyle = '#4B5B63';
+    ctx.fillRect(360, 130, 1200, 535);
+
+    // Blank signboard across top of shop (NO text/logo)
+    ctx.fillStyle = '#E8E4D8';
+    ctx.fillRect(390, 155, 1140, 92);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#3A4A52';
+    ctx.strokeRect(390, 155, 1140, 92);
+
+    // Warm yellow glowing storefront window (#F4D37B) & glass sliding door
+    ctx.fillStyle = '#F4D37B';
+    ctx.fillRect(420, 345, 760, 295);
+    ctx.fillRect(1215, 345, 285, 320);
+
+    // Interior store shelf silhouettes inside warm window
+    ctx.fillStyle = '#D9AD52';
+    ctx.fillRect(450, 435, 310, 16);
+    ctx.fillRect(450, 520, 310, 16);
+    ctx.fillRect(820, 450, 320, 16);
+    ctx.fillRect(820, 535, 320, 16);
+    // Small bottle/box silhouettes on shelves
+    [470, 515, 560, 615, 670, 845, 900, 960, 1020, 1075].forEach((bx) => {
+      ctx.fillStyle = '#C9963B';
+      ctx.fillRect(bx, 395, 28, 40);
+      ctx.fillRect(bx + 12, 480, 26, 40);
+    });
+
+    // Window frames & door handle
+    ctx.strokeStyle = '#38464E';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(420, 345, 760, 295);
+    ctx.strokeRect(1215, 345, 285, 320);
+    ctx.beginPath();
+    ctx.moveTo(800, 345); ctx.lineTo(800, 640);
+    ctx.moveTo(1357, 345); ctx.lineTo(1357, 665);
+    ctx.stroke();
+
+    // Warm glow cast onto wet sidewalk
+    ctx.fillStyle = 'rgba(244, 211, 123, 0.22)';
+    ctx.fillRect(410, 665, 1090, 95);
+
+    // Blue-and-white striped awning (x=370..1550, y=260..348)
+    const stripes = 12;
+    const sw = 1180 / stripes;
+    for (let i = 0; i < stripes; i++) {
+      const sx = 370 + i * sw;
+      ctx.beginPath();
+      ctx.moveTo(sx + 10, 260);
+      ctx.lineTo(sx + sw + 10, 260);
+      ctx.lineTo(sx + sw, 348);
+      ctx.lineTo(sx, 348);
+      ctx.closePath();
+      ctx.fillStyle = i % 2 === 0 ? '#3B6B8C' : '#F4F2EC';
+      ctx.fill();
+
+      // Scalloped awning valance
+      ctx.beginPath();
+      ctx.arc(sx + sw / 2, 348, sw / 2, 0, Math.PI, false);
+      ctx.fillStyle = i % 2 === 0 ? '#305975' : '#E2DFD5';
+      ctx.fill();
+    }
+
+    // Person standing under awning waiting for rain to stop (x=1040, feet at y=672)
+    const px = 1040, py = 672;
+    // Shadow
+    ctx.beginPath();
+    ctx.ellipse(px, py + 2, 42, 7, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(24, 34, 40, 0.35)';
+    ctx.fill();
+    // Legs
+    ctx.fillStyle = '#2B353D';
+    ctx.fillRect(px - 22, py - 95, 18, 95);
+    ctx.fillRect(px + 4, py - 95, 18, 95);
+    // Coat
+    ctx.beginPath();
+    ctx.moveTo(px - 34, py - 215);
+    ctx.lineTo(px + 34, py - 215);
+    ctx.lineTo(px + 46, py - 88);
+    ctx.lineTo(px - 46, py - 88);
+    ctx.closePath();
+    ctx.fillStyle = '#C46E4B';
+    ctx.fill();
+    // Shoulder bag
+    ctx.beginPath();
+    ctx.roundRect(px - 52, py - 150, 28, 42, 6);
+    ctx.fillStyle = '#4A3A2E';
+    ctx.fill();
+    // Head & hair looking slightly out toward rain
+    ctx.beginPath();
+    ctx.arc(px, py - 248, 30, 0, Math.PI * 2);
+    ctx.fillStyle = '#ECC19C';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px - 3, py - 252, 31, Math.PI * 0.72, Math.PI * 1.98);
+    ctx.lineTo(px - 24, py - 216);
+    ctx.closePath();
+    ctx.fillStyle = '#27221F';
+    ctx.fill();
+
+    // Slanted rain streaks cycling continuously by t
+    ctx.strokeStyle = 'rgba(210, 228, 236, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    RAINDROPS.forEach(([rx, y0, spd, len]) => {
+      const y = ((y0 + t * spd) % 820) - 50;
+      const x = rx - (y * 0.16);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - len * 0.16, y + len);
+      ctx.stroke();
+    });
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Top visual scene (y=0..760)
+    drawRainyStorefront(t);
+
+    // Top-left label at (90, 90), font-size 42, clean dark pill over sky
+    const label = t < 4.75 ? '一样长' : '按字数';
+    ctx.save();
+    ctx.font = '600 42px "PingFang SC", "Noto Sans SC", sans-serif';
+    const lw = ctx.measureText(label).width + 48;
+    ctx.beginPath();
+    ctx.roundRect(90, 62, lw, 64, 10);
+    ctx.fillStyle = 'rgba(26, 38, 45, 0.85)';
+    ctx.fill();
+    ctx.fillStyle = '#F4EEDF';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 114, 94);
+    ctx.restore();
+
+    // Bottom text band y=760..1080 (#22313A)
+    ctx.fillStyle = '#22313A';
+    ctx.fillRect(0, 760, 1920, 320);
+
+    // Determine current sentence and remaining bar ratio (1 -> 0)
+    let text = '';
+    let remain = 0;
+    let showBar = false;
+
+    if (t < 1.5) {
+      text = '下雨了';
+      remain = 1 - span(t, 0.0, 1.5);
+      showBar = true;
+    } else if (t < 3.0) {
+      text = '她没有带伞';
+      remain = 1 - span(t, 1.5, 3.0);
+      showBar = true;
+    } else if (t < 4.5) {
+      text = '只好在便利店门口等雨停';
+      remain = 1 - span(t, 3.0, 4.5);
+      showBar = true;
+    } else if (t < 5.0) {
+      text = '';
+      showBar = false;
+    } else if (t < 6.2) {
+      text = '下雨了';
+      remain = 1 - span(t, 5.0, 6.2);
+      showBar = true;
+    } else if (t < 8.0) {
+      text = '她没有带伞';
+      remain = 1 - span(t, 6.2, 8.0);
+      showBar = true;
+    } else if (t < 11.4) {
+      text = '只好在便利店门口等雨停';
+      remain = 1 - span(t, 8.0, 11.4);
+      showBar = true;
+    } else {
+      // 11.4-12.0s: hold on last sentence
+      text = '只好在便利店门口等雨停';
+      remain = 0;
+      showBar = true;
+    }
+
+    if (text) {
+      ctx.font = '500 68px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = '#F4EEDF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 960, 900);
+    }
+
+    if (showBar) {
+      // Track background (subtle)
+      ctx.fillStyle = 'rgba(244, 238, 223, 0.16)';
+      ctx.fillRect(660, 976, 600, 8);
+      // Remaining time bar #E0A84C centered at y=980, full width 600 -> 0
+      const bw = 600 * clamp(remain);
+      if (bw > 0.5) {
+        ctx.fillStyle = '#E0A84C';
+        ctx.fillRect(660, 976, bw, 8);
+      }
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

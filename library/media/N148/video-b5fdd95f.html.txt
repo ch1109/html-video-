@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字随声音变粗</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #21352F; }
+  svg { display: block; width: 1920px; height: 1080px; }
+  .char {
+    font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+    font-weight: 400;
+    font-size: 220px;
+    fill: #F3EAD8;
+    stroke: #F3EAD8;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect x="0" y="0" width="1920" height="1080" fill="#21352F"/>
+  <!-- 6 fixed-width 250px cells centered horizontally: left=210, centers at 335, 585, 835, 1085, 1335, 1585 -->
+  <g id="chars">
+    <text class="char" id="c0" x="335"  y="520" stroke-width="0">我</text>
+    <text class="char" id="c1" x="585"  y="520" stroke-width="0">说</text>
+    <text class="char" id="c2" x="835"  y="520" stroke-width="0">的</text>
+    <text class="char" id="c3" x="1085" y="520" stroke-width="0">是</text>
+    <text class="char" id="c4" x="1335" y="520" stroke-width="0">现</text>
+    <text class="char" id="c5" x="1585" y="520" stroke-width="0">在</text>
+  </g>
+  <!-- Baseline under sound bars -->
+  <line x1="210" y1="760" x2="1710" y2="760" stroke="rgba(217, 164, 65, 0.25)" stroke-width="2"/>
+  <g id="bars"></g>
+</svg>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const MAX_STROKE = [5, 6, 4, 4, 14, 14];
+  const BAR_SHAPE = [0.62, 0.88, 1.0, 0.84, 0.58];
+  const CELL_CENTERS = [335, 585, 835, 1085, 1335, 1585];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // Create 30 sound bars (5 per character), centered at y=760
+  const barsGroup = document.getElementById('bars');
+  const barEls = [];
+  for (let i = 0; i < 6; i++) {
+    const cx = CELL_CENTERS[i];
+    for (let j = 0; j < 5; j++) {
+      const bx = cx + (j - 2) * 34 - 8;
+      const rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', bx);
+      rect.setAttribute('y', 754);
+      rect.setAttribute('width', 16);
+      rect.setAttribute('height', 12);
+      rect.setAttribute('rx', 8);
+      rect.setAttribute('fill', '#D9A441');
+      barsGroup.appendChild(rect);
+      barEls.push({ el: rect, charIdx: i, shape: BAR_SHAPE[j] });
+    }
+  }
+
+  function strokeForChar(i, t) {
+    const start = 0.5 + i * 0.5;
+    const peak = MAX_STROKE[i];
+    if (t <= start) return 0;
+    // Rise from 0 to peak over 0.22s
+    if (t < start + 0.22) {
+      return peak * out(span(t, start, start + 0.22));
+    }
+    // Last two characters ("现", "在") stay at peak 14 and do NOT fall back
+    if (i >= 4) return peak;
+    // Hold briefly (0.22-0.32s) then return to 3 over 0.18s
+    if (t < start + 0.32) return peak;
+    const ret = out(span(t, start + 0.32, start + 0.50));
+    return peak + (3 - peak) * ret;
+  }
+
+  window.render = (t) => {
+    const strokes = [];
+    for (let i = 0; i < 6; i++) {
+      const sw = strokeForChar(i, t);
+      strokes.push(sw);
+      document.getElementById('c' + i).setAttribute('stroke-width', sw.toFixed(2));
+    }
+
+    // Update 30 sound bars synced with each character's current stroke weight (max height 150)
+    for (let k = 0; k < barEls.length; k++) {
+      const b = barEls[k];
+      const sw = strokes[b.charIdx];
+      // Idle 12px when unspoken; scales cleanly up to 150px at stroke=14
+      const h = 12 + (sw / 14) * 138 * b.shape;
+      b.el.setAttribute('height', h.toFixed(1));
+      b.el.setAttribute('y', (760 - h / 2).toFixed(1));
+      b.el.setAttribute('opacity', sw > 0.05 ? '1' : '0.35');
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

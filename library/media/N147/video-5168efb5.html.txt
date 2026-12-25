@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一句话三种声音</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EFE6D6; }
+  .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .solo { position: absolute; inset: 0; }
+  .solo-text {
+    position: absolute; left: 0; width: 1920px; top: 600px;
+    transform: translateY(-50%);
+    text-align: center; font-size: 190px; line-height: 1.1; letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .icon-wrap {
+    position: absolute; left: 960px; top: 260px;
+    width: 300px; height: 220px; transform: translate(-50%, -50%);
+  }
+  .stack { position: absolute; inset: 0; background: #F4EFE6; display: none; }
+  .band {
+    position: absolute; left: 0; width: 1920px; height: 240px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 120px; line-height: 1; letter-spacing: 0; white-space: nowrap;
+  }
+  .f-song { font-family: "Songti SC", "Noto Serif SC", serif; font-weight: 400; }
+  .f-hei  { font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-weight: 900; }
+  .f-kai  { font-family: "Kaiti SC", "STKaiti", "KaiTi", serif; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- Solo view for 0-9s -->
+  <div class="solo" id="solo">
+    <div class="icon-wrap" id="icon-envelope">
+      <svg viewBox="0 0 300 220" width="300" height="220">
+        <!-- Back open flap -->
+        <polygon points="36,88 150,16 264,88" fill="#D5C2A5" stroke="#8C755A" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Letter paper peeking out -->
+        <rect x="64" y="42" width="172" height="122" rx="4" fill="#FCF9F2" stroke="#C9B9A0" stroke-width="3"/>
+        <line x1="90" y1="74" x2="210" y2="74" stroke="#B8A994" stroke-width="4" stroke-linecap="round"/>
+        <line x1="90" y1="98" x2="188" y2="98" stroke="#B8A994" stroke-width="4" stroke-linecap="round"/>
+        <!-- Envelope front body -->
+        <rect x="36" y="88" width="228" height="118" rx="6" fill="#E3D2B8" stroke="#8C755A" stroke-width="4"/>
+        <polyline points="36,88 150,156 264,88" fill="none" stroke="#9C8467" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Wax seal -->
+        <circle cx="150" cy="154" r="17" fill="#A64232"/>
+        <circle cx="146" cy="150" r="5" fill="#C45E4C"/>
+      </svg>
+    </div>
+
+    <div class="icon-wrap" id="icon-horn" style="display:none;">
+      <svg viewBox="0 0 300 220" width="300" height="220">
+        <!-- Handle -->
+        <path d="M88,128 L72,192 L104,192 L116,136 Z" fill="#2A261E"/>
+        <!-- Back body -->
+        <rect x="44" y="84" width="66" height="54" rx="10" fill="#17140F"/>
+        <!-- Cone -->
+        <polygon points="106,84 218,32 218,190 106,138" fill="#17140F"/>
+        <polygon points="116,92 208,48 208,86 116,108" fill="#363129"/>
+        <!-- Rim ellipse -->
+        <ellipse cx="218" cy="111" rx="14" ry="79" fill="#3D382E" stroke="#17140F" stroke-width="5"/>
+        <!-- Sound wave lines -->
+        <path d="M248,76 Q268,111 248,146" fill="none" stroke="#17140F" stroke-width="9" stroke-linecap="round"/>
+        <path d="M270,54 Q298,111 270,168" fill="none" stroke="#17140F" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="icon-wrap" id="icon-soup" style="display:none;">
+      <svg viewBox="0 0 300 220" width="300" height="220">
+        <!-- Three steam lines -->
+        <path d="M108,82 Q94,56 110,32 Q122,18 112,8" fill="none" stroke="#9C6B56" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150,76 Q136,48 152,24 Q164,12 154,4" fill="none" stroke="#9C6B56" stroke-width="5" stroke-linecap="round"/>
+        <path d="M192,82 Q178,56 194,32 Q206,18 196,8" fill="none" stroke="#9C6B56" stroke-width="5" stroke-linecap="round"/>
+        <!-- Ceramic spoon -->
+        <line x1="176" y1="112" x2="236" y2="62" stroke="#F7F1E5" stroke-width="14" stroke-linecap="round"/>
+        <!-- Bowl body -->
+        <path d="M56,112 A94,86 0 0,0 244,112 Z" fill="#8C4835"/>
+        <path d="M192,112 A94,86 0 0,1 150,198 A94,86 0 0,0 244,112 Z" fill="#6E3525"/>
+        <!-- Bowl foot -->
+        <rect x="112" y="192" width="76" height="14" rx="4" fill="#6E3525"/>
+        <!-- Rim & warm soup surface -->
+        <ellipse cx="150" cy="112" rx="94" ry="22" fill="#F2E6D5" stroke="#7A3B2A" stroke-width="4"/>
+        <ellipse cx="150" cy="114" rx="82" ry="15" fill="#E3B36B"/>
+        <circle cx="122" cy="114" r="5" fill="#5D824E"/>
+        <circle cx="164" cy="118" r="5" fill="#5D824E"/>
+      </svg>
+    </div>
+
+    <div class="solo-text" id="solo-text">今晚早点回家</div>
+  </div>
+
+  <!-- Stacked comparison view for 9-10s -->
+  <div class="stack" id="stack">
+    <div class="band f-song" style="top:180px; background:#EFE6D6; color:#3A322B;">今晚早点回家</div>
+    <div class="band f-hei"  style="top:440px; background:#F2C230; color:#17140F;">今晚早点回家</div>
+    <div class="band f-kai"  style="top:700px; background:#E6D3C0; color:#7A3B2A;">今晚早点回家</div>
+  </div>
+</div>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const $ = (id) => document.getElementById(id);
+
+  window.render = (t) => {
+    const solo = $('solo');
+    const stack = $('stack');
+    const txt = $('solo-text');
+    const env = $('icon-envelope');
+    const horn = $('icon-horn');
+    const soup = $('icon-soup');
+
+    if (t >= 9.0) {
+      solo.style.display = 'none';
+      stack.style.display = 'block';
+      return;
+    }
+
+    solo.style.display = 'block';
+    stack.style.display = 'none';
+
+    if (t < 3.0) {
+      // 0-3s: Songti 400
+      solo.style.background = '#EFE6D6';
+      txt.className = 'solo-text f-song';
+      txt.style.color = '#3A322B';
+      env.style.display = 'block';
+      horn.style.display = 'none';
+      soup.style.display = 'none';
+    } else if (t < 6.0) {
+      // 3-6s: Bold Heiti 900
+      solo.style.background = '#F2C230';
+      txt.className = 'solo-text f-hei';
+      txt.style.color = '#17140F';
+      env.style.display = 'none';
+      horn.style.display = 'block';
+      soup.style.display = 'none';
+    } else {
+      // 6-9s: Kaiti
+      solo.style.background = '#E6D3C0';
+      txt.className = 'solo-text f-kai';
+      txt.style.color = '#7A3B2A';
+      env.style.display = 'none';
+      horn.style.display = 'none';
+      soup.style.display = 'block';
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

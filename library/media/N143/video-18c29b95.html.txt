@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一个动作走四地</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #BFD9DC; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function drawBeach(t) {
+    // Sky #BFD9DC
+    ctx.fillStyle = '#BFD9DC';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Back layer: distant ocean & sailboats moving slowly left
+    ctx.fillStyle = '#6FA2B2';
+    ctx.fillRect(-20, 610, 1960, 160);
+    const farOff = (t * 70) % 640;
+    for (let x = -farOff; x < 2200; x += 640) {
+      ctx.beginPath();
+      ctx.moveTo(x + 220, 610);
+      ctx.lineTo(x + 255, 535);
+      ctx.lineTo(x + 280, 610);
+      ctx.closePath();
+      ctx.fillStyle = '#F7F3EA';
+      ctx.fill();
+    }
+    // White shoreline foam
+    ctx.fillStyle = '#EAF3F5';
+    ctx.fillRect(-20, 760, 1960, 18);
+
+    // Front layer: warm sandy beach (ground line y=850)
+    ctx.fillStyle = '#E5CFA3';
+    ctx.fillRect(-20, 775, 1960, 320);
+    ctx.fillStyle = '#D4BC8C';
+    ctx.fillRect(-20, 848, 1960, 6);
+
+    const nearOff = (t * 260) % 380;
+    for (let x = -nearOff; x < 2200; x += 380) {
+      ctx.beginPath();
+      ctx.ellipse(x + 120, 915, 28, 8, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#CFB37E';
+      ctx.fill();
+    }
+  }
+
+  function drawBamboo(t) {
+    // Soft green mist #A9BF8A
+    ctx.fillStyle = '#A9BF8A';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Back layer: pale distant bamboo stalks
+    const farOff = (t * 95) % 240;
+    for (let x = -farOff; x < 2200; x += 240) {
+      ctx.fillStyle = '#8FA871';
+      ctx.fillRect(x + 40, -20, 22, 870);
+      ctx.fillRect(x + 150, -20, 16, 870);
+    }
+
+    // Front layer: darker vertical bamboo stalks with nodes & leaves
+    const nearOff = (t * 260) % 340;
+    for (let x = -nearOff; x < 2200; x += 340) {
+      const bx = x + 90;
+      ctx.fillStyle = '#5B7C47';
+      ctx.fillRect(bx, -20, 34, 870);
+      ctx.fillStyle = '#71965A';
+      ctx.fillRect(bx + 6, -20, 8, 870);
+      // Bamboo nodes
+      for (let ny = 120; ny < 820; ny += 150) {
+        ctx.fillStyle = '#3F5B30';
+        ctx.fillRect(bx - 3, ny, 40, 6);
+      }
+      // Small bamboo leaves
+      ctx.beginPath();
+      ctx.ellipse(bx + 54, 240, 32, 9, -0.35, 0, Math.PI * 2);
+      ctx.ellipse(bx - 20, 360, 28, 8, 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = '#4B6B38';
+      ctx.fill();
+    }
+
+    // Forest dirt path y=850
+    ctx.fillStyle = '#8C7A5B';
+    ctx.fillRect(-20, 850, 1960, 250);
+    ctx.fillStyle = '#6D5E45';
+    ctx.fillRect(-20, 848, 1960, 6);
+  }
+
+  function drawOldStreet(t) {
+    // Warm alley sky #D8C2A2
+    ctx.fillStyle = '#D8C2A2';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Back layer: distant tiled roof silhouettes
+    const farOff = (t * 85) % 480;
+    for (let x = -farOff; x < 2300; x += 480) {
+      ctx.beginPath();
+      ctx.moveTo(x, 600);
+      ctx.lineTo(x + 240, 480);
+      ctx.lineTo(x + 480, 600);
+      ctx.lineTo(x + 480, 850);
+      ctx.lineTo(x, 850);
+      ctx.closePath();
+      ctx.fillStyle = '#C4AD8E';
+      ctx.fill();
+    }
+
+    // Front layer: traditional tiled-roof houses with wooden windows
+    const nearOff = (t * 260) % 460;
+    for (let x = -nearOff; x < 2300; x += 460) {
+      // Wall
+      ctx.fillStyle = '#EFE6D5';
+      ctx.fillRect(x + 20, 440, 420, 410);
+      // Dark tiled pitched roof
+      ctx.beginPath();
+      ctx.moveTo(x - 10, 455);
+      ctx.lineTo(x + 230, 315);
+      ctx.lineTo(x + 470, 455);
+      ctx.closePath();
+      ctx.fillStyle = '#4A4947';
+      ctx.fill();
+      // Wooden lattice door & window
+      ctx.fillStyle = '#7A5438';
+      ctx.fillRect(x + 80, 560, 120, 290);
+      ctx.fillRect(x + 250, 530, 125, 115);
+      ctx.fillStyle = '#D8B37C';
+      ctx.fillRect(x + 266, 546, 93, 83);
+    }
+
+    // Cobblestone street y=850
+    ctx.fillStyle = '#8F8A82';
+    ctx.fillRect(-20, 850, 1960, 250);
+    ctx.fillStyle = '#6E6962';
+    ctx.fillRect(-20, 848, 1960, 6);
+  }
+
+  function drawSnowLand(t) {
+    // Crisp winter sky #DDE5EA
+    ctx.fillStyle = '#DDE5EA';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Back layer: pale snowy mountains
+    const farOff = (t * 80) % 640;
+    for (let x = -farOff; x < 2500; x += 640) {
+      ctx.beginPath();
+      ctx.moveTo(x, 850);
+      ctx.lineTo(x + 320, 430);
+      ctx.lineTo(x + 640, 850);
+      ctx.closePath();
+      ctx.fillStyle = '#C4D2DC';
+      ctx.fill();
+    }
+
+    // Front layer: evergreen pine trees dusted with snow
+    const nearOff = (t * 260) % 360;
+    for (let x = -nearOff; x < 2300; x += 360) {
+      const tx = x + 150;
+      ctx.fillStyle = '#5D4635';
+      ctx.fillRect(tx - 14, 740, 28, 110);
+      [[750, 115, 130], [645, 95, 120], [555, 72, 105]].forEach(([baseY, halfW, h]) => {
+        ctx.beginPath();
+        ctx.moveTo(tx - halfW, baseY);
+        ctx.lineTo(tx, baseY - h);
+        ctx.lineTo(tx + halfW, baseY);
+        ctx.closePath();
+        ctx.fillStyle = '#385C52';
+        ctx.fill();
+        // Snow cap on pine tier
+        ctx.beginPath();
+        ctx.moveTo(tx - halfW * 0.48, baseY - h * 0.52);
+        ctx.lineTo(tx, baseY - h);
+        ctx.lineTo(tx + halfW * 0.48, baseY - h * 0.52);
+        ctx.closePath();
+        ctx.fillStyle = '#F4F7FA';
+        ctx.fill();
+      });
+    }
+
+    // Snow ground y=850
+    ctx.fillStyle = '#F2F6F9';
+    ctx.fillRect(-20, 850, 1960, 250);
+    ctx.fillStyle = '#B8C7D1';
+    ctx.fillRect(-20, 848, 1960, 6);
+  }
+
+  function drawMountainSunrise(t) {
+    // Dawn sky gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, 850);
+    grad.addColorStop(0, '#9DB5C8');
+    grad.addColorStop(0.65, '#E4C7A6');
+    grad.addColorStop(1, '#F3D8AE');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Rising half-sun #F0A050 behind ridges
+    const riseP = out(span(t, 6.4, 7.6));
+    const sunY = 735 - 55 * riseP;
+    ctx.beginPath();
+    ctx.arc(1380, sunY, 155, 0, Math.PI * 2);
+    ctx.fillStyle = '#F0A050';
+    ctx.fill();
+
+    // Distant mountain ridge masking lower half of sun
+    ctx.beginPath();
+    ctx.moveTo(-20, 850);
+    ctx.lineTo(380, 640);
+    ctx.lineTo(860, 740);
+    ctx.lineTo(1320, 660);
+    ctx.lineTo(1940, 725);
+    ctx.lineTo(1940, 850);
+    ctx.closePath();
+    ctx.fillStyle = '#738594';
+    ctx.fill();
+
+    // Mountaintop rock ledge y=850
+    ctx.fillStyle = '#6B6258';
+    ctx.fillRect(-20, 850, 1960, 250);
+    ctx.fillStyle = '#524B43';
+    ctx.fillRect(-20, 848, 1960, 6);
+  }
+
+  function drawTraveler(t, sceneIdx) {
+    // Always centered at (960, 610), total height 480 (feet on y=850, head top at y=370)
+    const cx = 960;
+    const footY = 850;
+    const isWalking = t < 6.4;
+    // Continuous global walk cycle: 0.4s per step (NEVER resets at scene cuts!)
+    const walkPhase = t * Math.PI / 0.4;
+    const stopBlend = isWalking ? 1 : (1 - out(span(t, 6.4, 6.75)));
+    const swing = Math.sin(walkPhase) * 0.46 * stopBlend;
+    const bob = Math.abs(Math.sin(walkPhase)) * 10 * stopBlend;
+
+    // Backpack drop animation on mountaintop (6.4-7.0s)
+    const dropPackP = sceneIdx === 4 ? out(span(t, 6.5, 7.1)) : 0;
+
+    // Ground shadow
+    ctx.beginPath();
+    ctx.ellipse(cx, footY + 2, 74, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(35, 38, 42, 0.22)';
+    ctx.fill();
+
+    // If backpack dropped on ground at mountaintop, draw it sitting beside traveler
+    if (dropPackP > 0.01) {
+      const px = cx - 98 - 52 * dropPackP;
+      const py = footY - 265 * (1 - dropPackP) - 155 * dropPackP;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.beginPath();
+      ctx.roundRect(-42, 0, 84, 155, 18);
+      ctx.fillStyle = '#253D59';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(-45, 0, 90, 44, 14);
+      ctx.fillStyle = '#1A2D44';
+      ctx.fill();
+      ctx.fillStyle = '#D99E3A';
+      ctx.fillRect(-8, 44, 16, 22);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(cx, footY);
+
+    // Back leg
+    ctx.save();
+    ctx.translate(0, -195 - bob);
+    ctx.rotate(-swing);
+    ctx.beginPath();
+    ctx.roundRect(-22, 0, 44, 175, 18);
+    ctx.fillStyle = '#2D3A46';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(-18, 164, 66, 30, 12);
+    ctx.fillStyle = '#4A3324';
+    ctx.fill();
+    ctx.restore();
+
+    // Back arm
+    ctx.save();
+    ctx.translate(10, -340 - bob);
+    ctx.rotate(swing * 0.78);
+    ctx.beginPath();
+    ctx.roundRect(-16, 0, 32, 138, 14);
+    ctx.fillStyle = '#BD8422';
+    ctx.fill();
+    ctx.restore();
+
+    // Dark blue backpack on back (while walking)
+    if (dropPackP <= 0.01) {
+      ctx.save();
+      ctx.translate(0, -bob);
+      ctx.beginPath();
+      ctx.roundRect(-108, -365, 76, 158, 18);
+      ctx.fillStyle = '#253D59';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(-112, -365, 82, 46, 14);
+      ctx.fillStyle = '#1A2D44';
+      ctx.fill();
+      ctx.fillStyle = '#D99E3A';
+      ctx.fillRect(-78, -320, 14, 20);
+      ctx.restore();
+    }
+
+    // Front leg
+    ctx.save();
+    ctx.translate(0, -195 - bob);
+    ctx.rotate(swing);
+    ctx.beginPath();
+    ctx.roundRect(-22, 0, 44, 175, 18);
+    ctx.fillStyle = '#3C4D5C';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(-18, 164, 66, 30, 12);
+    ctx.fillStyle = '#614330';
+    ctx.fill();
+    ctx.restore();
+
+    // Torso (yellow jacket #E0A030)
+    ctx.save();
+    ctx.translate(0, -bob);
+    ctx.beginPath();
+    ctx.roundRect(-42, -360, 88, 176, 24);
+    ctx.fillStyle = '#E0A030';
+    ctx.fill();
+    // Jacket front highlight & zipper
+    ctx.beginPath();
+    ctx.roundRect(12, -356, 26, 168, 10);
+    ctx.fillStyle = '#ECAF42';
+    ctx.fill();
+    // Backpack strap
+    if (dropPackP <= 0.01) {
+      ctx.beginPath();
+      ctx.roundRect(-12, -360, 22, 135, 8);
+      ctx.fillStyle = '#253D59';
+      ctx.fill();
+    }
+
+    // Head (center y=-425, radius 52 -> top at -477, total height ~480)
+    ctx.beginPath();
+    ctx.arc(6, -425, 52, 0, Math.PI * 2);
+    ctx.fillStyle = '#F0C7A0';
+    ctx.fill();
+    // Hair
+    ctx.beginPath();
+    ctx.arc(2, -430, 54, Math.PI * 0.72, Math.PI * 1.92);
+    ctx.lineTo(18, -430);
+    ctx.closePath();
+    ctx.fillStyle = '#2B231E';
+    ctx.fill();
+    // Eye
+    ctx.beginPath();
+    ctx.arc(34, -424, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#231D1A';
+    ctx.fill();
+
+    // Scene-specific small accessory:
+    // 0: Beach -> straw hat
+    if (sceneIdx === 0) {
+      ctx.beginPath();
+      ctx.ellipse(6, -462, 86, 16, -0.05, 0, Math.PI * 2);
+      ctx.fillStyle = '#E6C373';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(6, -464, 46, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fillStyle = '#E6C373';
+      ctx.fill();
+      ctx.fillStyle = '#C4532D';
+      ctx.fillRect(-38, -474, 88, 10);
+    }
+    // 3: Snow -> red scarf
+    if (sceneIdx === 3) {
+      ctx.beginPath();
+      ctx.roundRect(-34, -378, 80, 26, 12);
+      ctx.fillStyle = '#C83E32';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-26, -364);
+      ctx.quadraticCurveTo(-78, -340, -104, -290 + Math.sin(walkPhase) * 10);
+      ctx.lineWidth = 22;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#C83E32';
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Front arm
+    ctx.save();
+    ctx.translate(0, -340 - bob);
+    ctx.rotate(-swing * 0.85);
+    ctx.beginPath();
+    ctx.roundRect(-16, 0, 32, 138, 14);
+    ctx.fillStyle = '#EBB044';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, 140, 15, 0, Math.PI * 2);
+    ctx.fillStyle = '#F0C7A0';
+    ctx.fill();
+
+    // 2: Old street -> closed umbrella carried in hand
+    if (sceneIdx === 2) {
+      ctx.save();
+      ctx.translate(4, 138);
+      ctx.rotate(0.45);
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(0, 145);
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#385C6E';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-10, -28, 10, Math.PI, 0, false);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#5E3D26';
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    let sceneIdx = 0;
+    if (t < 1.6) { sceneIdx = 0; drawBeach(t); }
+    else if (t < 3.2) { sceneIdx = 1; drawBamboo(t); }
+    else if (t < 4.8) { sceneIdx = 2; drawOldStreet(t); }
+    else if (t < 6.4) { sceneIdx = 3; drawSnowLand(t); }
+    else { sceneIdx = 4; drawMountainSunrise(t); }
+
+    drawTraveler(t, sceneIdx);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

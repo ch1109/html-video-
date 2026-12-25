@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>穿过一扇扇门</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F0E4CC; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const VX = 960;
+  const VY = 520;
+  const FOCAL = 900;
+  const RW = 960;   // room half-width
+  const CY = -520;  // ceiling relative to VY
+  const FY = 560;   // floor relative to VY
+  const DW = 210;   // door half-width (420 wide at z=900)
+  const DTOP = FY - 760; // -200 (760 tall at z=900)
+
+  function proj(x, y, z) {
+    const s = FOCAL / z;
+    return [VX + x * s, VY + y * s];
+  }
+
+  function poly(pts, fill, stroke, lw) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+  }
+
+  function shadeHex(hex, factor) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+    const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+    const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function drawRoomShell(zNearRaw, zFar, wallHex, isLast) {
+    const zNear = Math.max(40, zNearRaw);
+    if (zFar <= zNear + 5) return;
+
+    const tlF = proj(-RW, CY, zFar), trF = proj(RW, CY, zFar);
+    const blF = proj(-RW, FY, zFar), brF = proj(RW, FY, zFar);
+    const tlN = proj(-RW, CY, zNear), trN = proj(RW, CY, zNear);
+    const blN = proj(-RW, FY, zNear), brN = proj(RW, FY, zNear);
+
+    // Ceiling
+    poly([tlN, trN, trF, tlF], shadeHex(wallHex, 1.06));
+    // Wood floor #8A6A4B
+    poly([blN, brN, brF, blF], '#8A6A4B');
+    // Subtle wood floor perspective planks
+    ctx.strokeStyle = 'rgba(72, 48, 28, 0.28)';
+    ctx.lineWidth = 2;
+    [-640, -320, 0, 320, 640].forEach((fx) => {
+      const p1 = proj(fx, FY, zNear);
+      const p2 = proj(fx, FY, zFar);
+      ctx.beginPath();
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]);
+      ctx.stroke();
+    });
+
+    // Left wall & Right wall
+    poly([tlN, blN, blF, tlF], shadeHex(wallHex, 0.92));
+    poly([trN, brN, brF, trF], shadeHex(wallHex, 0.85));
+
+    // Baseboards
+    const lbN = proj(-RW, FY - 44, zNear), lbF = proj(-RW, FY - 44, zFar);
+    const rbN = proj(RW, FY - 44, zNear), rbF = proj(RW, FY - 44, zFar);
+    poly([lbN, blN, blF, lbF], '#684F38');
+    poly([rbN, brN, brF, rbF], '#5B4430');
+
+    // Last room back wall with bright morning window + light patch + chair
+    if (isLast) {
+      poly([tlF, trF, brF, blF], wallHex);
+
+      // Morning light patch on floor (#FFE3A3)
+      const lp1 = proj(-260, FY, zFar);
+      const lp2 = proj(260, FY, zFar);
+      const lp3 = proj(400, FY, Math.max(zNear, zFar - 580));
+      const lp4 = proj(-400, FY, Math.max(zNear, zFar - 580));
+      poly([lp1, lp2, lp3, lp4], 'rgba(255, 227, 163, 0.45)');
+
+      // Large cross-mullion window centered on back wall
+      const wL = -300, wR = 300, wT = -320, wB = 260;
+      const w1 = proj(wL, wT, zFar), w2 = proj(wR, wT, zFar);
+      const w3 = proj(wR, wB, zFar), w4 = proj(wL, wB, zFar);
+      poly([w1, w2, w3, w4], '#FFE3A3');
+
+      // Window outer frame & cross mullions
+      const s = FOCAL / zFar;
+      ctx.strokeStyle = '#6B523B';
+      ctx.lineWidth = Math.max(3, 22 * s);
+      ctx.strokeRect(w1[0], w1[1], w2[0] - w1[0], w4[1] - w1[1]);
+
+      const midX = (w1[0] + w2[0]) / 2;
+      const midY = (w1[1] + w4[1]) / 2;
+      ctx.beginPath();
+      ctx.moveTo(midX, w1[1]);
+      ctx.lineTo(midX, w4[1]);
+      ctx.moveTo(w1[0], midY);
+      ctx.lineTo(w2[0], midY);
+      ctx.lineWidth = Math.max(2, 16 * s);
+      ctx.strokeStyle = '#6B523B';
+      ctx.stroke();
+
+      // Chair in front of window at zChair = zFar - 220
+      const zChair = zFar - 60;
+      if (zChair > 60) {
+        const sc = FOCAL / zChair;
+        const [cx, floorY] = proj(0, FY, zChair);
+        // Chair shadow
+        ctx.beginPath();
+        ctx.ellipse(cx, floorY - 4 * sc, 120 * sc, 18 * sc, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(70, 50, 30, 0.25)';
+        ctx.fill();
+        // Chair legs
+        ctx.fillStyle = '#5C4028';
+        ctx.fillRect(cx - 88 * sc, floorY - 155 * sc, 18 * sc, 155 * sc);
+        ctx.fillRect(cx + 70 * sc, floorY - 155 * sc, 18 * sc, 155 * sc);
+        // Backrest posts
+        ctx.fillRect(cx - 84 * sc, floorY - 340 * sc, 16 * sc, 185 * sc);
+        ctx.fillRect(cx + 68 * sc, floorY - 340 * sc, 16 * sc, 185 * sc);
+        // Backrest slats
+        ctx.fillStyle = '#7A5638';
+        ctx.fillRect(cx - 72 * sc, floorY - 325 * sc, 144 * sc, 42 * sc);
+        ctx.fillRect(cx - 72 * sc, floorY - 255 * sc, 144 * sc, 32 * sc);
+        // Seat cushion
+        ctx.fillStyle = '#8C6240';
+        ctx.fillRect(cx - 100 * sc, floorY - 168 * sc, 200 * sc, 26 * sc);
+      }
+    }
+  }
+
+  // 挂在门两侧正面墙上的画：左右侧墙在镜头里看不到，画必须挂在正对镜头的墙上
+  function drawFrontPainting(cx, dz, artColor, hillColor) {
+    if (dz <= 45) return;
+    const s = FOCAL / dz;
+    const [px, py] = proj(cx, -60, dz);
+    const box = (hw, hh, c) => { ctx.fillStyle = c; ctx.fillRect(px - hw * s, py - hh * s, 2 * hw * s, 2 * hh * s); };
+    box(190, 235, '#3B3026');
+    box(170, 215, '#F2EAD9');
+    box(130, 175, artColor);
+    ctx.beginPath();
+    ctx.moveTo(px - 130 * s, py + 175 * s);
+    ctx.lineTo(px - 130 * s, py + 70 * s);
+    ctx.quadraticCurveTo(px - 40 * s, py - 30 * s, px + 40 * s, py + 60 * s);
+    ctx.quadraticCurveTo(px + 90 * s, py + 100 * s, px + 130 * s, py + 40 * s);
+    ctx.lineTo(px + 130 * s, py + 175 * s);
+    ctx.closePath();
+    ctx.fillStyle = hillColor;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px + 50 * s, py - 80 * s, 34 * s, 0, Math.PI * 2);
+    ctx.fillStyle = '#F2EAD9';
+    ctx.fill();
+  }
+
+  function drawPottedPlant(side, zWorld, camZ) {
+    const dz = zWorld - camZ;
+    if (dz <= 55) return;
+    const s = FOCAL / dz;
+    const [px, py] = proj(side * 540, FY, dz);
+    // Pot shadow
+    ctx.beginPath();
+    ctx.ellipse(px, py - 2 * s, 68 * s, 12 * s, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(45, 32, 20, 0.25)';
+    ctx.fill();
+    // Terracotta pot
+    ctx.beginPath();
+    ctx.moveTo(px - 52 * s, py - 115 * s);
+    ctx.lineTo(px + 52 * s, py - 115 * s);
+    ctx.lineTo(px + 38 * s, py);
+    ctx.lineTo(px - 38 * s, py);
+    ctx.closePath();
+    ctx.fillStyle = '#B8643E';
+    ctx.fill();
+    ctx.fillStyle = '#9C5130';
+    ctx.fillRect(px - 58 * s, py - 130 * s, 116 * s, 20 * s);
+
+    // Leaves fan
+    const leaves = [
+      [-48, -230, -0.45], [0, -265, 0], [48, -230, 0.45],
+      [-74, -185, -0.75], [74, -185, 0.75]
+    ];
+    leaves.forEach(([lx, ly, rot]) => {
+      ctx.save();
+      ctx.translate(px + lx * s * 0.55, py + (ly + 110) * s * 0.65 - 125 * s);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 26 * s, 72 * s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#3B6E43';
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function drawDoorWall(dz, wallHex) {
+    if (dz <= 35) return;
+    const s = FOCAL / dz;
+    const tl = proj(-RW, CY, dz), tr = proj(RW, CY, dz);
+    const bl = proj(-RW, FY, dz), br = proj(RW, FY, dz);
+    const dtl = proj(-DW, DTOP, dz), dtr = proj(DW, DTOP, dz);
+    const dbl = proj(-DW, FY, dz), dbr = proj(DW, FY, dz);
+
+    // Left wall piece, right wall piece, top header piece around open doorway
+    poly([tl, [dtl[0], tl[1]], dbl, bl], wallHex);
+    poly([[dtr[0], tr[1]], tr, br, dbr], wallHex);
+    poly([[dtl[0] - 2, tl[1]], [dtr[0] + 2, tr[1]], [dtr[0] + 2, dtr[1]], [dtl[0] - 2, dtl[1]]], wallHex);
+
+    // Door frame thickness 24 at z=900
+    const f = 24 * s;
+    ctx.fillStyle = '#6B4F37';
+    // Left jamb
+    ctx.fillRect(dtl[0] - f, dtl[1] - f, f, dbl[1] - dtl[1] + f);
+    // Right jamb
+    ctx.fillRect(dtr[0], dtr[1] - f, f, dbr[1] - dtr[1] + f);
+    // Top lintel
+    ctx.fillRect(dtl[0] - f, dtl[1] - f, dtr[0] - dtl[0] + 2 * f, f);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Camera Z movement:
+    // 0-1s: 0; 1-3s: 0->1000; 3-4s: 1000; 4-6s: 1000->2000; 6-7s: 2000; 7-9s: 2000->3000; 9-10s: 3000
+    let camZ = 0;
+    if (t < 1.0) camZ = 0;
+    else if (t < 3.0) camZ = 1000 * easeInOut(span(t, 1.0, 3.0));
+    else if (t < 4.0) camZ = 1000;
+    else if (t < 6.0) camZ = 1000 + 1000 * easeInOut(span(t, 4.0, 6.0));
+    else if (t < 7.0) camZ = 2000;
+    else if (t < 9.0) camZ = 2000 + 1000 * easeInOut(span(t, 7.0, 9.0));
+    else camZ = 3000;
+
+    // Clear canvas with deepest room tint
+    ctx.fillStyle = '#F0E4CC';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // 4 rooms along z:
+    // Room 0: z=0..1000 (#E8D9BF), Door 1 at z=1000
+    // Room 1: z=1000..2000 (#5E7F94), paintings on walls, Door 2 at z=2000
+    // Room 2: z=2000..3000 (#6E8F6B), potted plants on walls, Door 3 at z=3000
+    // Room 3: z=3000..4000 (#F0E4CC), back wall window + chair at z=4000
+    const colors = ['#E8D9BF', '#5E7F94', '#6E8F6B', '#F0E4CC'];
+
+    // Draw back-to-front so nearer walls/doorframes naturally mask farther rooms
+    for (let r = 3; r >= 0; r--) {
+      const zStart = r * 1000 - camZ;
+      const zEnd = (r + 1) * 1000 - camZ;
+      if (zEnd <= 40) continue;
+
+      drawRoomShell(zStart, zEnd, colors[r], r === 3);
+
+      // Room 1 (blue): framed paintings on left & right walls
+      if (r === 1) {
+        drawFrontPainting(-570, 2000 - camZ, '#C87846', '#7A3F28');
+        drawFrontPainting(570, 2000 - camZ, '#D9B864', '#7F8A4E');
+      }
+      // Room 2 (green): potted plants on left & right walls
+      if (r === 2) {
+        drawPottedPlant(-1, 2940, camZ);
+        drawPottedPlant(1, 2940, camZ);
+      }
+
+      // Draw doorway partition at the front of this room (except Room 0)
+      if (r > 0) {
+        drawDoorWall(zStart, colors[r - 1]);
+      }
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

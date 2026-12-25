@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>先快后慢</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F1ECE2; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function drawShelf(yCenter) {
+    const x = 210, w = 1500, h = 18;
+    const yTop = yCenter - h / 2;
+    // Shadow beneath shelf
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(72, 54, 36, 0.14)';
+    ctx.fillRect(x + 8, yTop + h, w - 16, 10);
+    // Support brackets
+    [x + 110, x + w - 140].forEach((bx) => {
+      ctx.beginPath();
+      ctx.fillStyle = '#856444';
+      ctx.fillRect(bx, yTop + h, 30, 32);
+    });
+    // Main shelf plank
+    ctx.beginPath();
+    ctx.fillStyle = '#A9825A';
+    ctx.fillRect(x, yTop, w, h);
+    // Top highlight bevel
+    ctx.beginPath();
+    ctx.fillStyle = '#C29B72';
+    ctx.fillRect(x, yTop, w, 4);
+    // Bottom darker edge
+    ctx.beginPath();
+    ctx.fillStyle = '#8B6743';
+    ctx.fillRect(x, yTop + h - 4, w, 4);
+    // Start and end subtle tick marks on shelf
+    ctx.beginPath();
+    ctx.fillStyle = '#735334';
+    ctx.fillRect(328, yTop + 4, 4, 10);
+    ctx.fillRect(1558, yTop + 4, 4, 10);
+  }
+
+  function drawCup(cx, shelfTopY, bodyColor, lightColor, darkColor, slosh, alpha) {
+    if (alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const w = 170, h = 130;
+    const left = cx - w / 2;
+    const top = shelfTopY - h;
+    const rimRy = 20;
+
+    // Contact shadow on shelf
+    ctx.beginPath();
+    ctx.ellipse(cx, shelfTopY - 1, w * 0.44, 6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(58, 42, 28, 0.22)';
+    ctx.fill();
+
+    // Handle on right side
+    ctx.beginPath();
+    ctx.ellipse(left + w - 14, top + h * 0.55, 44, 33, 0, -Math.PI * 0.5, Math.PI * 0.5);
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = darkColor;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(left + w - 14, top + h * 0.55, 44, 33, 0, -Math.PI * 0.5, Math.PI * 0.5);
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = bodyColor;
+    ctx.stroke();
+
+    // Cup body (slightly tapered ceramic cylinder)
+    ctx.beginPath();
+    ctx.moveTo(left, top + rimRy);
+    ctx.lineTo(left + 12, shelfTopY - 14);
+    ctx.quadraticCurveTo(left + 16, shelfTopY, left + 36, shelfTopY);
+    ctx.lineTo(left + w - 36, shelfTopY);
+    ctx.quadraticCurveTo(left + w - 16, shelfTopY, left + w - 12, shelfTopY - 14);
+    ctx.lineTo(left + w, top + rimRy);
+    ctx.closePath();
+    ctx.fillStyle = bodyColor;
+    ctx.fill();
+
+    // Right side shadow on cup body
+    ctx.beginPath();
+    ctx.moveTo(cx + 28, top + rimRy);
+    ctx.lineTo(cx + 24, shelfTopY);
+    ctx.lineTo(left + w - 36, shelfTopY);
+    ctx.quadraticCurveTo(left + w - 16, shelfTopY, left + w - 12, shelfTopY - 14);
+    ctx.lineTo(left + w, top + rimRy);
+    ctx.closePath();
+    ctx.fillStyle = darkColor;
+    ctx.fill();
+
+    // Left vertical highlight band
+    ctx.beginPath();
+    ctx.moveTo(left + 22, top + rimRy + 12);
+    ctx.lineTo(left + 30, shelfTopY - 14);
+    ctx.lineTo(left + 48, shelfTopY - 14);
+    ctx.lineTo(left + 42, top + rimRy + 12);
+    ctx.closePath();
+    ctx.fillStyle = lightColor;
+    ctx.fill();
+
+    // Rim outer ellipse
+    ctx.beginPath();
+    ctx.ellipse(cx, top + rimRy, w / 2, rimRy, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#EFE9DD';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = darkColor;
+    ctx.stroke();
+
+    // Inner cup wall + animated tea liquid clipped to inner rim
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, top + rimRy, w / 2 - 7, rimRy - 4, 0, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Inner ceramic shadow
+    ctx.beginPath();
+    ctx.fillStyle = '#D9D0C0';
+    ctx.fillRect(left, top - 10, w, rimRy * 2 + 20);
+
+    // Tea surface sloshing inside rim
+    const baseTeaY = top + rimRy + 3;
+    const tilt = slosh; // positive tilts right up
+    ctx.beginPath();
+    ctx.moveTo(left - 10, baseTeaY - tilt);
+    ctx.quadraticCurveTo(cx, baseTeaY + Math.abs(tilt) * 0.25, left + w + 10, baseTeaY + tilt);
+    ctx.lineTo(left + w + 10, top + rimRy * 2 + 20);
+    ctx.lineTo(left - 10, top + rimRy * 2 + 20);
+    ctx.closePath();
+    ctx.fillStyle = '#B87B3A';
+    ctx.fill();
+
+    // Tea surface highlight wave line
+    ctx.beginPath();
+    ctx.moveTo(left + 8, baseTeaY - tilt * 0.9);
+    ctx.quadraticCurveTo(cx, baseTeaY + Math.abs(tilt) * 0.2, left + w - 8, baseTeaY + tilt * 0.9);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#DFB274';
+    ctx.stroke();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Background
+    ctx.fillStyle = '#F1ECE2';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Labels above shelves (yCenter - 200)
+    ctx.font = '600 44px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = '#332E29';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('匀速', 210, 200);
+    ctx.fillText('先快后慢', 210, 600);
+
+    // Shelves at y=400 and y=800
+    drawShelf(400);
+    drawShelf(800);
+
+    const xStart = 330;
+    const xEnd = 1560;
+    const dist = xEnd - xStart;
+
+    let xTop = xStart;
+    let xBot = xStart;
+    let alpha = 1;
+    let sloshTop = 0;
+    let sloshBot = 0;
+
+    if (t < 4.0) {
+      const p = span(t, 0.6, 2.4);
+      xTop = xStart + dist * p;
+      xBot = xStart + dist * out(p);
+      if (t >= 2.4) {
+        const s = t - 2.4;
+        // Top cup stops abruptly: strong 2-cycle slosh
+        sloshTop = Math.sin(s * Math.PI * 3.6) * Math.exp(-s * 2.1) * 14;
+        // Bottom cup decelerates gently: mild single rock
+        sloshBot = Math.sin(s * Math.PI * 2.0) * Math.exp(-s * 4.2) * 5;
+      } else if (t > 0.6) {
+        // Subtle inertia tilt while moving
+        sloshTop = -2.5 * Math.sin(p * Math.PI);
+        sloshBot = (1 - p) * -4.0 + p * 2.5;
+      }
+    } else if (t < 4.2) {
+      xTop = xEnd;
+      xBot = xEnd;
+      alpha = 1 - span(t, 4.0, 4.2);
+    } else if (t < 4.4) {
+      xTop = xStart;
+      xBot = xStart;
+      alpha = span(t, 4.2, 4.4);
+    } else {
+      const p = span(t, 4.6, 6.4);
+      xTop = xStart + dist * p;
+      xBot = xStart + dist * out(p);
+      if (t >= 6.4) {
+        const s = t - 6.4;
+        sloshTop = Math.sin(s * Math.PI * 3.6) * Math.exp(-s * 2.1) * 14;
+        sloshBot = Math.sin(s * Math.PI * 2.0) * Math.exp(-s * 4.2) * 5;
+      } else if (t > 4.6) {
+        sloshTop = -2.5 * Math.sin(p * Math.PI);
+        sloshBot = (1 - p) * -4.0 + p * 2.5;
+      }
+    }
+
+    drawCup(xTop, 391, '#7C8B8F', '#9AA9AD', '#5E6C70', sloshTop, alpha);
+    drawCup(xBot, 791, '#C4532D', '#DB724D', '#9B3D1E', sloshBot, alpha);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

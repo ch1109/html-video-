@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>进度章节条</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EEF0E4; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const STEPS = ['选盆', '放土', '插枝', '浇水'];
+  // Fixed soil pellets [dx, yOffset, radius]
+  const PELLETS = [
+    [-95, 0, 11], [-62, 65, 9], [-28, 25, 12], [12, 85, 10], [48, 35, 11],
+    [82, 75, 9], [-76, 130, 10], [-14, 145, 12], [36, 120, 9], [70, 155, 11],
+    [-45, 195, 10], [22, 205, 11]
+  ];
+
+  function drawProgressBar(t) {
+    // y=110, x=160, total width 1600: 4 segments of 385, gap 20, height 14, radius 7
+    const startX = 160, barY = 110, segW = 385, gap = 20, barH = 14;
+    const activeIdx = t < 8.0 ? Math.min(3, Math.floor(t / 2.0)) : 3;
+
+    for (let i = 0; i < 4; i++) {
+      const sx = startX + i * (segW + gap);
+      const fillP = span(t, i * 2.0, (i + 1) * 2.0); // stays 1 once filled!
+
+      // Empty track #CBD2BE
+      ctx.beginPath();
+      ctx.roundRect(sx, barY, segW, barH, 7);
+      ctx.fillStyle = '#CBD2BE';
+      ctx.fill();
+
+      // Filled track #3F7A4F
+      if (fillP > 0.002) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(sx, barY, segW, barH, 7);
+        ctx.clip();
+        ctx.fillStyle = '#3F7A4F';
+        ctx.fillRect(sx, barY, segW * fillP, barH);
+        ctx.restore();
+      }
+
+      // Step label left-aligned at y=175, font-size 40
+      const isCurrent = (t < 8.0 && i === activeIdx) || (t >= 8.0);
+      ctx.font = `${isCurrent ? '700' : '500'} 40px "PingFang SC", "Noto Sans SC", sans-serif`;
+      ctx.fillStyle = isCurrent ? '#2B5B37' : '#9AA58F';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(STEPS[i], sx, 175);
+    }
+  }
+
+  function drawMintLeaf(x, y, ang, scale, isNew) {
+    if (scale <= 0.01) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(ang);
+    ctx.scale(scale, scale);
+
+    // Serrated mint leaf shape
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(22, -20);
+    ctx.lineTo(36, -15);
+    ctx.lineTo(56, -28);
+    ctx.lineTo(72, -18);
+    ctx.lineTo(94, -22);
+    ctx.lineTo(116, 0);
+    ctx.lineTo(94, 22);
+    ctx.lineTo(72, 18);
+    ctx.lineTo(56, 28);
+    ctx.lineTo(36, 15);
+    ctx.lineTo(22, 20);
+    ctx.closePath();
+    ctx.fillStyle = isNew ? '#6AB85E' : '#3F7A4F';
+    ctx.fill();
+
+    // Top-half lighter highlight
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(22, -20);
+    ctx.lineTo(56, -28);
+    ctx.lineTo(94, -22);
+    ctx.lineTo(116, 0);
+    ctx.closePath();
+    ctx.fillStyle = isNew ? '#82CC74' : '#539463';
+    ctx.fill();
+
+    // Central vein
+    ctx.beginPath();
+    ctx.moveTo(4, 0);
+    ctx.lineTo(100, 0);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = isNew ? '#A8E39A' : '#7BC08A';
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawMintStem(baseX, baseY, newLeafScale) {
+    // Height 330 stem rising from baseY upward to baseY - 330
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+    ctx.quadraticCurveTo(baseX - 8, baseY - 160, baseX, baseY - 330);
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#336640';
+    ctx.stroke();
+
+    // 3 pairs of existing serrated leaves along stem
+    const pairs = [
+      { dy: -90,  s: 0.95, a: 0.35 },
+      { dy: -185, s: 1.0,  a: 0.28 },
+      { dy: -275, s: 0.85, a: 0.22 }
+    ];
+    pairs.forEach(({ dy, s, a }) => {
+      drawMintLeaf(baseX - 3, baseY + dy, Math.PI + a, s, false);
+      drawMintLeaf(baseX + 3, baseY + dy, -a, s, false);
+    });
+
+    // 2 pairs of fresh new leaves growing from 0 -> 1 at 8-10s
+    if (newLeafScale > 0.01) {
+      drawMintLeaf(baseX - 2, baseY - 315, Math.PI + 0.55, 0.72 * newLeafScale, true);
+      drawMintLeaf(baseX + 2, baseY - 315, -0.55, 0.72 * newLeafScale, true);
+      drawMintLeaf(baseX - 2, baseY - 332, Math.PI + 1.05, 0.58 * newLeafScale, true);
+      drawMintLeaf(baseX + 2, baseY - 332, -1.05, 0.58 * newLeafScale, true);
+    }
+  }
+
+  function drawWateringCan(t) {
+    // Enters from top-right at 6.0-6.5s, tilts 35 deg and pours 6.4-7.7s, exits 7.7-8.0s
+    if (t < 6.0 || t >= 8.0) return;
+    const enter = out(span(t, 6.0, 6.45));
+    const exit = inn(span(t, 7.65, 8.0));
+    const vis = enter * (1 - exit);
+    const tiltP = out(span(t, 6.3, 6.6)) * (1 - out(span(t, 7.55, 7.8)));
+
+    const cx = 1480 - 210 * enter + 260 * exit;
+    const cy = 365;
+    const angle = (-35 * tiltP) * Math.PI / 180;
+
+    // Water streams falling from spout onto soil surface (y=615) during 6.45-7.65s
+    if (t >= 6.45 && t <= 7.65) {
+      const pourP = span(t, 6.45, 7.65);
+      ctx.save();
+      ctx.strokeStyle = '#6EAEC4';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.setLineDash([22, 16]);
+      ctx.lineDashOffset = -pourP * 320;
+      [-28, 0, 28].forEach((ox) => {
+        ctx.beginPath();
+        ctx.moveTo(1068 + ox * 0.4, 438);
+        ctx.quadraticCurveTo(1015 + ox * 0.7, 515, 965 + ox * 1.4, 614);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.globalAlpha = vis;
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+
+    // Handle on right
+    ctx.beginPath();
+    ctx.arc(88, 0, 56, -Math.PI * 0.55, Math.PI * 0.55);
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = '#4B7B8C';
+    ctx.stroke();
+
+    // Long spout extending left-upward
+    ctx.beginPath();
+    ctx.moveTo(-68, 32);
+    ctx.lineTo(-195, -48);
+    ctx.lineTo(-182, -70);
+    ctx.lineTo(-68, -4);
+    ctx.closePath();
+    ctx.fillStyle = '#5D92A6';
+    ctx.fill();
+    // Rose sprinkler head
+    ctx.beginPath();
+    ctx.ellipse(-194, -60, 14, 28, -0.55, 0, Math.PI * 2);
+    ctx.fillStyle = '#3B6473';
+    ctx.fill();
+
+    // Main can body
+    ctx.beginPath();
+    ctx.roundRect(-84, -72, 168, 152, 16);
+    ctx.fillStyle = '#5D92A6';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(-64, -52, 24, 112, 8);
+    ctx.fillStyle = '#7BB0C4';
+    ctx.fill();
+    // Top opening
+    ctx.beginPath();
+    ctx.ellipse(0, -72, 68, 16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#3B6473';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Background #EEF0E4
+    ctx.fillStyle = '#EEF0E4';
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Subtle tabletop ground under pot (pot bottom is 760 + 165 = 925)
+    ctx.fillStyle = '#DFE3D3';
+    ctx.fillRect(-20, 922, 1960, 180);
+    ctx.fillStyle = '#C8CEBA';
+    ctx.fillRect(-20, 920, 1960, 4);
+
+    // Top 4-segment progress bar
+    drawProgressBar(t);
+
+    // --- POT ANIMATION (Step 1: 0-2s) ---
+    const potEnter = out(span(t, 0.1, 0.95));
+    const potYOffset = (1 - potEnter) * 90;
+    const potCX = 960;
+    const potTopY = 595 + potYOffset;  // center 760, height 330 -> top 595, bottom 925
+    const potBotY = 925 + potYOffset;
+
+    ctx.save();
+    ctx.globalAlpha = potEnter;
+
+    // Ground shadow
+    ctx.beginPath();
+    ctx.ellipse(potCX, 926, 185 * potEnter, 16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(78, 86, 68, 0.22)';
+    ctx.fill();
+
+    // Inner back wall of pot rim
+    ctx.beginPath();
+    ctx.ellipse(potCX, potTopY + 18, 224, 40, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#7E4124';
+    ctx.fill();
+
+    // --- SOIL FALLING & FILLING (Step 2: 2-4s) ---
+    if (t >= 2.0) {
+      const soilFill = out(span(t, 2.25, 3.55));
+      // Falling soil pellets during 2.05-3.45s
+      if (t >= 2.05 && t < 3.45) {
+        const dropT = t - 2.05;
+        PELLETS.forEach(([dx, y0, r]) => {
+          const y = 320 + ((y0 + dropT * 420) % 310);
+          if (y < potTopY + 24) {
+            ctx.beginPath();
+            ctx.arc(potCX + dx, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#523A28';
+            ctx.fill();
+          }
+        });
+      }
+      // Elliptical dark brown soil mound inside pot rim
+      if (soilFill > 0.01) {
+        ctx.beginPath();
+        ctx.ellipse(potCX, potTopY + 24 - 6 * soilFill, 204 * (0.6 + 0.4 * soilFill), 32 * soilFill, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#4F3725';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(potCX - 35, potTopY + 16, 85 * soilFill, 12 * soilFill, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#634732';
+        ctx.fill();
+      }
+    }
+
+    // --- MINT STEM PLANTING (Step 3: 4-6s) + NEW LEAVES (8-10s) ---
+    if (t >= 4.0) {
+      const plantP = out(span(t, 4.15, 5.35));
+      const stemBaseY = (potTopY + 20) - (1 - plantP) * 260;
+      const newLeafScale = t >= 8.0 ? out(span(t, 8.0, 8.8)) : 0;
+      ctx.save();
+      ctx.globalAlpha = clamp(plantP * 2.5);
+      drawMintStem(potCX, stemBaseY, newLeafScale);
+      ctx.restore();
+    }
+
+    // Pot front body (top width 460, bottom width 340, height 330, #B8653F)
+    ctx.beginPath();
+    ctx.moveTo(potCX - 220, potTopY + 34);
+    ctx.lineTo(potCX + 220, potTopY + 34);
+    ctx.lineTo(potCX + 170, potBotY);
+    ctx.lineTo(potCX - 170, potBotY);
+    ctx.closePath();
+    ctx.fillStyle = '#B8653F';
+    ctx.fill();
+
+    // Right shadow on pot
+    ctx.beginPath();
+    ctx.moveTo(potCX + 75, potTopY + 34);
+    ctx.lineTo(potCX + 220, potTopY + 34);
+    ctx.lineTo(potCX + 170, potBotY);
+    ctx.lineTo(potCX + 55, potBotY);
+    ctx.closePath();
+    ctx.fillStyle = '#9C5130';
+    ctx.fill();
+
+    // Left warm highlight stripe on pot
+    ctx.beginPath();
+    ctx.moveTo(potCX - 165, potTopY + 60);
+    ctx.lineTo(potCX - 135, potTopY + 60);
+    ctx.lineTo(potCX - 102, potBotY - 22);
+    ctx.lineTo(potCX - 132, potBotY - 22);
+    ctx.closePath();
+    ctx.fillStyle = '#CD7B54';
+    ctx.fill();
+
+    // Pot front rim collar (width 460)
+    ctx.beginPath();
+    ctx.roundRect(potCX - 230, potTopY + 12, 460, 44, 14);
+    ctx.fillStyle = '#C4714A';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.fillStyle = '#9E5332';
+    ctx.fillRect(potCX - 222, potTopY + 52, 444, 8);
+
+    ctx.restore();
+
+    // --- WATERING CAN (Step 4: 6-8s) ---
+    drawWateringCan(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>
