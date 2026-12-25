@@ -26,6 +26,15 @@ DEFAULT_MAX_CHARS = 8000
 _SPLIT = re.compile(r"[\s,，。；;、:：!！?？/|()（）「」“”\"'《》]+")
 
 
+# 导演指引的阅读提示：放在开头，任何 focus 都带，不参与截断（S33）
+DIRECTOR_DOC = "system/standards/master-director.md"
+DIRECTOR_HINTS = {
+    "full": "正式新片开工通读一次，先定导演意图再选技术；出片后按第十三至十五章自查。",
+    "sketch": "小样先读开头说明和二、三、五、七章；正式新片通读，出片后按第十三至十五章自查。",
+    "revise": "返修先读开头说明和第十三章，再读与意见相关的一章（文字六、运动七、镜头九、声音十）；只改用户圈定的范围。",
+}
+
+
 def _read_json(p: Path) -> Any:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -293,6 +302,7 @@ def build(root: Path = ROOT, *, query: str | None = None, project_id: str | None
             "先看这里，再按每节给出的路径展开原文。规则以 `AGENTS.md` 为准；本包只是摘要。"]
     if query:
         head.append(f"任务：{_clip(query, 200)}")
+    head.append(f"导演指引 `{DIRECTOR_DOC}`：{DIRECTOR_HINTS[focus]}")
     blocks: list[tuple[str, list[str]]] = []
     chosen = sec_look(root, project_id) if project_id else ""
     if chosen:

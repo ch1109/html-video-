@@ -83,6 +83,10 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
+### S33 通用导演指令（2026-12-25，见 `specs/S33-master-director/`）
+- 正文只有 `system/standards/master-director.md` 一份；阅读提示在 `tools/brief.py` 的 `DIRECTOR_HINTS`，改章节号要两处一起改。
+- 待用户：在下一条真实作品上判断效果，据此增删规则。
+
 ### S32 创作灵感库（2026-12-24，见 ADR-022 与 `specs/S32-inspiration-library/`）
 
 - 发现页 `look-browse.js`，示例媒体 `look-media.js`；分类只改 `library/taxonomy.json`。

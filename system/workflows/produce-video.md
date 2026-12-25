@@ -11,4 +11,4 @@
 | G5 交付 | 用户观看、反馈；未批准标待审核，硬失败只交诊断预览 | 实际 MP4/目标格式、工程、报告 |
 | 复盘 | 按创作原理、偏好、素材/技法和反例归因 | 项目候选；用户批准后晋升 |
 
-按需读取 style-genome、creative-profiles、production-strategy、asset-acquisition、recipe-contract、editing-grammar（口播时）、qa-repair、performance-budget。没有统一创意配额；硬授权仍生效；局部修改保护无关资产并重检依赖。交付报告如实记录工具能力、质量、成本及未验证部分，不将模型评分冒充用户偏好。AT-24–30。
+正式新片开工先通读 `system/standards/master-director.md`，出片后按其第十三至十五章自查。按需读取 style-genome、creative-profiles、production-strategy、asset-acquisition、recipe-contract、editing-grammar（口播时）、qa-repair、performance-budget。没有统一创意配额；硬授权仍生效；局部修改保护无关资产并重检依赖。交付报告如实记录工具能力、质量、成本及未验证部分，不将模型评分冒充用户偏好。AT-24–30。

@@ -49,6 +49,14 @@ def test_small_budget_truncates_and_says_so(limit):
         assert "已截断" in out["text"] or "已省略" in out["text"]
 
 
+@pytest.mark.parametrize("focus", ["full", "sketch", "revise"])
+def test_director_hint_in_every_focus(focus):
+    text = brief.build(ROOT, focus=focus, max_chars=2000)["text"]
+    assert f"`{brief.DIRECTOR_DOC}`：{brief.DIRECTOR_HINTS[focus]}" in text
+    assert (ROOT / brief.DIRECTOR_DOC).is_file()
+    assert len(brief.DIRECTOR_HINTS[focus]) + len(brief.DIRECTOR_DOC) < 300
+
+
 def test_project_section_and_op():
     out = reg.call("studio.brief", {"projectId": "PROJECT-S4-REUSE-1", "maxChars": 30000}, reg.Ctx(caller="test"))
     text = out["result"]["text"]

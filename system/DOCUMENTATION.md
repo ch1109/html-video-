@@ -597,6 +597,7 @@ scenes/SCN-001-evidence-to-number/
 | 规范 | 触发读取条件 | 产物或执行依据 |
 |---|---|---|
 | `system/standards/style-genome.md` | 参考学习、迁移、创新比较 | 基因证据、用户偏好、真实动态对照 |
+| `system/standards/master-director.md` | 正式新片通读；小样与返修按表选读 | 导演构思、制作流程、五个自查角度 |
 | `system/standards/director-craft.md` | 一切视觉导演、布局与动效实现 | 先静态后动态、非卡片盒美学、反廉价看板红线 |
 | `system/standards/creative-profiles.md` | 类型/主节拍/工具选择 | 开放 profile、时间映射、工具能力验证 |
 | `system/standards/production-strategy.md` | 导演分镜、决定创意投入 | Scene 路由、全片节奏与验收 |
