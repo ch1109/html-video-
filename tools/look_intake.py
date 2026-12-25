@@ -46,7 +46,7 @@ ROLE = {v: k for k, v in media.ROLES.items()}
 # 交付用中文键，外部工具和用户都看得懂；这里对到库里的字段
 LISTS = {"识别特征": "core", "常见错误": "mistakes", "常见叫法": "aliases", "不适合": "unfit", "前提": "limits"}
 DIM = {v: k for k, v in lib.DIMS.items()}
-KNOWN = {"自查", "为什么值得用", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的"}
+KNOWN = {"自查", "为什么值得用", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的", "修订"}
 # 说了等于没说的词。出现就要求换成看得见的描述
 FLUFF = ("高级感", "质感拉满", "视觉冲击力", "氛围感拉满", "赋能", "打造", "极致", "完美呈现", "引人入胜", "令人惊叹", "淋漓尽致", "独特魅力", "无缝衔接", "沉浸式体验", "震撼", "赏心悦目")
 # HTML 效果里不许有的东西：联网、存数据、开窗口、嵌别的页面、运行拼出来的代码
@@ -594,8 +594,37 @@ def fill_why(root: Path) -> list[str]:
     return [aid for aid, why in rows if _put_why(root, aid, why, "补上为什么用它")]
 
 
+def _text_sum(row: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps({k: v for k, v in row.items() if k not in ("文件", "自查", "修订")}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def _changed(root: Path, old: dict[str, Any], key: str, item: dict[str, Any]) -> list[str]:
+    """这次交来的和已入库的哪里不同。网页比源码，不比录出来的视频。"""
+    have, out = {x.get("sourceKey"): x for x in media.items(root, old["id"])}, []
+    for f in item["files"]:
+        was = have.get(f"{key}/{f['want']['key']}")
+        if not was:
+            out.append(f"{f['want']['file']}（新增）")
+            continue
+        if f["code"]:
+            kept = media.folder(root, old["id"]) / str(was.get("code") or "-")
+            same = kept.is_file() and kept.read_bytes() == Path(f["code"]).read_bytes()
+        else:
+            same = was["sha"] == hashlib.sha256(Path(f["path"]).read_bytes()).hexdigest()
+        if not same:
+            out.append(f["want"]["file"])
+    return out + (["文字"] if old.get("text") and old["text"] != _text_sum(item["row"]) else [])
+
+
+def _keep_old(root: Path, old: dict[str, Any], rev: int) -> None:
+    """换新版以前，把旧版的示例文件留一份，随时能找回来。"""
+    src, dst = media.folder(root, old["id"]), lib.base(root) / "production/rolled-back" / f"{old['id']}-第{rev}版"
+    if src.is_dir() and not dst.exists():
+        shutil.copytree(src, dst)
+
+
 def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[str, Any]]:
-    """导入检查通过的条目。同一条再导入一次不会多出编号；用户改过文字的只更新示例。"""
+    """导入检查通过的条目。同样的内容再导入一次会跳过；内容变了但修订号没变，先停下来列明，不替换旧的；用户改过文字的只更新示例。"""
     t = tasks(root, task_id)[0]
     if t["id"] != task_id:
         raise lib.LookError("INVALID_ID", "导入要按任务号来，例如 G001")
@@ -614,6 +643,18 @@ def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[st
             out.append({"name": it["name"], "done": False, "why": "；".join(i["bad"])})
             continue
         key, new, note = f"{task_id}/{it['name']}", False, ""
+        old, rev = led["items"].get(key) or {}, int(i["row"].get("修订") or 1) if str(i["row"].get("修订") or 1).isdigit() else 1
+        was = int(old.get("rev") or 1)
+        if old:
+            diff = _changed(root, old, key, i)
+            if not diff and old.get("text"):
+                out.append({"name": it["name"], "done": True, "id": old["id"], "new": False, "same": True, "why": f"和已入库的第 {was} 版一样，没有重复导入"})
+                continue
+            if diff and rev <= was:
+                out.append({"name": it["name"], "done": False, "id": old["id"], "conflict": diff, "why": f"和已入库的第 {was} 版不同，修订号却没变：{'、'.join(diff)}。旧版没动。确认要换，就把“修订”写成 {was + 1} 再交"})
+                continue
+            if diff:
+                _keep_old(root, old, was)
         aid = it.get("target") or next((a["id"] for a in every.values() if a.get("sourceKey") == key), "")
         if not it.get("target"):
             fields = _fields(i["row"], t, it, known)
@@ -633,8 +674,7 @@ def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[st
             media.add(root, aid, Path(f["path"]), {"role": f["want"]["role"], "subject": f["meta"]["主体"] or f["want"]["subject"], "alt": f["meta"]["画面说明"], "prompt": f["meta"]["生成提示词"], "tool": f["meta"]["工具"],
                                                    **(it.get("origin") or ({"source": "own", "license": "own"} if t["type"] == "sfx" else {"source": "ai", "license": "ai"})), "sourceKey": k}, Path(f["code"]) if f["code"] else None)
             keys.append(k)
-        old = led["items"].get(key) or {}
-        led["items"][key] = {"id": aid, "batch": t["batch"], "created": new or bool(old.get("created")), "media": keys, "at": lib.now()}
+        led["items"][key] = {"id": aid, "rev": max(rev, was) if old else rev, "text": _text_sum(i["row"]), "batch": t["batch"], "created": new or bool(old.get("created")), "media": keys, "at": lib.now()}
         _save_ledger(root, led)
         out.append({"name": it["name"], "done": True, "id": aid, "new": new, "why": note})
     done = sum(f"{task_id}/{x['name']}" in led["items"] for x in t["items"])

@@ -73,11 +73,38 @@ def test_accept_twice_makes_one_entry_then_rollback(env):
     assert intake.accept(root, work, "EX01")[0]["new"]  # 撤回后还能重新导入
 
 
+def test_same_delivery_twice_adds_nothing_and_same_version_with_new_content_stops(env):
+    root, work, out = env
+    before = sorted(p.as_posix() for p in (root / "library").rglob("*"))
+    intake.scan(root, work, "EX01")
+    assert before == sorted(p.as_posix() for p in (root / "library").rglob("*"))  # 只检查，不会自己入库
+    aid = intake.accept(root, work, "EX01")[0]["id"]
+    files, ids = [x["sha"] for x in media.items(root, aid)], lib.all_ids(root)
+    r = intake.accept(root, work, "EX01")[0]
+    assert r["same"] and "没有重复导入" in r["why"] and lib.all_ids(root) == ids and [x["sha"] for x in media.items(root, aid)] == files
+    # 同一个版号，图换了、字也改了：停下来列明，旧版不动
+    shutil.copy(out / "EX01-01-a.png", out / "EX01-01-b.png")
+    edit(out, lambda r: r.update(一句话="后来又改了一版描述文字"))
+    r = intake.accept(root, work, "EX01")[0]
+    assert not r["done"] and r["conflict"] == ["EX01-01-b.png", "文字"] and "写成 2" in r["why"]
+    assert [x["sha"] for x in media.items(root, aid)] == files and lib.get(root, aid)["revision"] == 1
+    # 写明是新一版才换，旧版的文件还留着
+    edit(out, lambda r: r.update(修订=2))
+    r = intake.accept(root, work, "EX01")[0]
+    assert r["done"] and r["id"] == aid and lib.get(root, aid)["revision"] == 2 and len(media.items(root, aid)) == 2 and [x["sha"] for x in media.items(root, aid)] != files
+    kept = json.loads((root / f"library/production/rolled-back/{aid}-第1版/media.json").read_text("utf-8"))
+    assert [x["sha"] for x in kept["items"]] == files
+    # 缺一个文件：说明缺哪个，不导入
+    (out / "EX01-01-b.png").unlink()
+    r = intake.accept(root, work, "EX01")[0]
+    assert not r["done"] and "缺文件 EX01-01-b.png" in r["why"] and len(media.items(root, aid)) == 2
+
+
 def test_user_edits_survive(env):
     root, work, out = env
     aid = intake.accept(root, work, "EX01")[0]["id"]
     lib.save(root, aid, {"summary": "我自己写的"}, base_revision=1, by="user")
-    edit(out, lambda r: r.update(一句话="交付方后来又改了一版描述文字"))
+    edit(out, lambda r: r.update(一句话="交付方后来又改了一版描述文字", 修订=2))
     assert "只更新示例" in intake.accept(root, work, "EX01")[0]["why"] and lib.get(root, aid)["summary"] == "我自己写的"
     assert not intake.rollback(root, work, "0")[0]["done"] and aid in lib.all_ids(root)
 
