@@ -415,6 +415,9 @@ def _words(row: dict[str, Any], sub: list[str], known: dict[str, Any], rules: di
         bad.append(f"「专业字段」缺：{'、'.join(miss) if isinstance(row.get('专业字段'), dict) else '全部'}")
     elif extra := [x for x in row["专业字段"] if x not in known["detail"].values()]:
         warn.append(f"多出来的专业字段会忽略：{'、'.join(map(str, extra))}")
+    borrow = row.get("可单独借用")
+    if not isinstance(borrow, dict) or not any(k in DIM and str(v).strip() for k, v in borrow.items()):
+        bad.append(f"「可单独借用」要用这些键：{'、'.join(DIM)}")
     if isinstance(row.get("通用提示词"), str) and "【" not in row["通用提示词"]:
         bad.append("「通用提示词」里没有【变量】，换不了题材")
     cases = row.get("用法例子")
