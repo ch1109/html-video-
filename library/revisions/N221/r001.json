@@ -1,0 +1,98 @@
+{
+  "id": "N221",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T11:55:26",
+  "by": "agent",
+  "basis": "unverified",
+  "note": "由 G502 录入，用户 2026-12-25 同意不再核对",
+  "patch": {
+    "name": "三种颜色的版画歌词",
+    "summary": "只用红、黑、米白，歌词直接长成画面里的东西",
+    "prompt": "为【文字内容】制作一段【时长】的文字动画。只用【颜色一】【颜色二】【颜色三】三种颜色，版画质感，形状都是剪影。让文字成为画面里东西的一部分，例如【文字变成的物件】。不要渐变和多余细节，文字内容要有使用权。",
+    "lib": "X02",
+    "sub": "MG",
+    "also": [],
+    "sourceKey": "G502/bVXATN0Qh-I",
+    "links": [
+      "https://www.youtube.com/watch?v=bVXATN0Qh-I"
+    ],
+    "origin": "公开视频，G502 收集",
+    "license": "只作参考，不下载、不转用原片",
+    "spec": {
+      "oneLine": "只用红、黑、米白，歌词直接长成画面里的东西",
+      "plain": "这条来自kleo的公开视频《Hozier – Eat Your Young | Kinetic Typography Animation (Motion Design)》，1 分 13 秒。把整片配色严格锁死在红、黑、米白三色版画体系内，让文字排版直接充当具象图形（钱袋、天平砝码、餐盘上方标题）的一部分，情绪张力极强（作者在简介中注明使用 After Effects 与 Illustrator 制作：https://www.youtube.com/watch?v=bVXATN0Qh-I）。",
+      "core": [
+        "颜色锁死三种",
+        "文字是画面的一部分",
+        "剪影没有多余细节"
+      ],
+      "mistakes": [
+        "文字和图各放各的，字只是说明",
+        "照搬原片的文案、角色和画面"
+      ],
+      "aliases": [
+        "动态图形短片案例",
+        "三种颜色的版画歌词"
+      ],
+      "detail": {
+        "origin": "《Hozier – Eat Your Young | Kinetic Typography Animation (Motion Design)》，kleo，2024 年，1 分 13 秒。https://www.youtube.com/watch?v=bVXATN0Qh-I",
+        "seen": "按时间写在「分段拆解」里。由 Gemini 看片记录，我们没有逐条核对画面。",
+        "guess": "为什么有效，是根据画面记录推断的，没有问过作者，也没有做观众测试。",
+        "take": "把整片配色严格锁死在红、黑、米白三色版画体系内，让文字排版直接充当具象图形（钱袋、天平砝码、餐盘上方标题）的一部分，情绪张力极强（作者在简介中注明使用 After Effects 与 Illustrator 制作：https://www.youtube.com/watch?v=bVXATN0Qh-I）。"
+      },
+      "dims": {
+        "narrative": "只用红、黑、米白，歌词直接长成画面里的东西"
+      },
+      "segments": [
+        {
+          "from": 10,
+          "to": 15,
+          "title": "黑底红字“LET ME MY | WRAP TEETH”被屏幕正中一条锯齿白线纵向劈开",
+          "note": "第 10 秒至第 15 秒：黑底红字“LET ME MY | WRAP TEETH”被屏幕正中一条锯齿白线纵向劈开，第 15 秒切为红底米白毛刺手写字“START CARVIN' DARLIN'”，右下角黑色剪影手持刻刀划向字母，靠中轴劈开与刻刀切割的图形动作衔接。",
+          "refs": []
+        },
+        {
+          "from": 30,
+          "to": 45,
+          "title": "第 30 秒红底与米白底水平二分",
+          "note": "第 30 秒至第 45 秒：第 30 秒红底与米白底水平二分，大字“IF YOU”从水平分界线向上升起；第 40 至 45 秒红底中央出现黑色天平，左侧写着“THERE'S MONEY”的钱袋下沉，右侧随“TO COME STILL WHATEVER”落入托盘摆动，靠红黑米白三色剪影块与水平横线把文字和具象图形融为一体。",
+          "refs": []
+        },
+        {
+          "from": 55,
+          "to": 65,
+          "title": "第 55 秒上方红底排开“EAT YOUR YOUNG”",
+          "note": "第 55 秒至第 1 分 05 秒：第 55 秒上方红底排开“EAT YOUR YOUNG”，下方米白桌面摆着一只黑色扁圆餐盘；第 1 分 05 秒切为红底黑字“EAT YOUR YOUNG”配右侧黑色人影张口吞食白色小人，靠统一版画色板与“餐盘→吞食”的图形意象接续。",
+          "refs": []
+        }
+      ],
+      "fit": {
+        "topics": [
+          "歌词短片",
+          "情绪强烈的宣传片"
+        ]
+      },
+      "unfit": [
+        "需要直接使用原片画面的项目"
+      ],
+      "limits": [
+        "只借做法，不复制原片",
+        "引用秒数前先打开原片看一眼"
+      ],
+      "cases": [
+        {
+          "title": "一首关于海的诗",
+          "scene": "深蓝、黑、米白三色，诗句变成浪和船",
+          "motion": "一行字的末尾弯下去，变成浪头"
+        }
+      ],
+      "claims": {
+        "oneLine": "unverified",
+        "cases": "idea",
+        "fit": "inferred"
+      }
+    }
+  }
+}

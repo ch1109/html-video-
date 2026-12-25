@@ -1,0 +1,112 @@
+{
+  "id": "N213",
+  "kind": "craft",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T11:55:26",
+  "by": "agent",
+  "basis": "unverified",
+  "note": "由 G501 录入，用户 2026-12-25 同意不再核对",
+  "patch": {
+    "name": "功能特写接成品动效",
+    "summary": "先放大一个控件，马上切回做好的动效，一分钟讲完整个流程",
+    "prompt": "为【产品】写一支【时长】的功能短片。每个功能分两拍：先放大【控件】的操作特写，再立刻切回【成品】的完整画面。一次只讲一个功能，全程不用口播，最后停在成品上。",
+    "lib": "X02",
+    "sub": "广告",
+    "also": [],
+    "sourceKey": "G501/l3HuAYXyOTo",
+    "links": [
+      "https://www.youtube.com/watch?v=l3HuAYXyOTo"
+    ],
+    "origin": "公开视频，G501 收集",
+    "license": "只作参考，不下载、不转用原片",
+    "spec": {
+      "oneLine": "先放大一个控件，马上切回做好的动效，一分钟讲完整个流程",
+      "plain": "这条来自Figma的公开视频《Introducing Figma Motion: Your canvas now has a timeline》，1 分 09 秒。用“特写放大核心控件（缓动曲线、关键帧、代码导出）+ 立刻切回完整成品动效”的交替节奏，不靠口播就把工作流闭环讲清楚。",
+      "core": [
+        "一次只放大一个控件",
+        "每个特写后面都接完整成品",
+        "全程在真实界面里"
+      ],
+      "mistakes": [
+        "连着讲三个控件才给一次成品，看的人忘了在讲什么",
+        "照搬原片的文案、角色和画面"
+      ],
+      "aliases": [
+        "产品发布短片案例",
+        "功能特写接成品动效"
+      ],
+      "detail": {
+        "origin": "《Introducing Figma Motion: Your canvas now has a timeline》，Figma，2026 年，1 分 09 秒。https://www.youtube.com/watch?v=l3HuAYXyOTo",
+        "seen": "按时间写在「分段拆解」里。由 Gemini 看片记录，我们没有逐条核对画面。",
+        "guess": "为什么有效，是根据画面记录推断的，没有问过作者，也没有做观众测试。",
+        "take": "用“特写放大核心控件（缓动曲线、关键帧、代码导出）+ 立刻切回完整成品动效”的交替节奏，不靠口播就把工作流闭环讲清楚。"
+      },
+      "dims": {
+        "narrative": "先放大一个控件，马上切回做好的动效，一分钟讲完整个流程"
+      },
+      "segments": [
+        {
+          "from": 4,
+          "to": 5,
+          "title": "Figma 设计画布与底部时间轴同屏展开",
+          "note": "第 4 秒：Figma 设计画布与底部时间轴同屏展开，三张园艺卡片在画布中央排列，下方轨道条与关键帧同步推进。",
+          "refs": []
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "title": "紫色背景上左侧滑块轨迹连着菱形关键帧",
+          "note": "第 16 秒：紫色背景上左侧滑块轨迹连着菱形关键帧，右侧弹出白色缓动面板，黑色光标拖动贝塞尔曲线手柄调节曲线。",
+          "refs": []
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "title": "画布上方弹出提示框输入“Create a glitchy type animation, stagger”",
+          "note": "第 28 秒：画布上方弹出提示框输入“Create a glitchy type animation, stagger”，第 32 秒点阵大字随底部蓝色播放头滑过产生错位动态。",
+          "refs": []
+        },
+        {
+          "from": 40,
+          "to": 41,
+          "title": "多张摄影卡片呈斜向透视层叠排开并悬浮旋转",
+          "note": "第 40 秒：多张摄影卡片呈斜向透视层叠排开并悬浮旋转，第 48 秒出现两名协作者彩色光标与气泡评论同屏联动。",
+          "refs": []
+        },
+        {
+          "from": 60,
+          "to": 61,
+          "title": "右侧切换为 Dev Mode 的 Code 视图",
+          "note": "第 60 秒：右侧切换为 Dev Mode 的 Code 视图，直接显示 CSS @keyframes 代码块，鼠标移至右上角触发“Copy Keyframes”按钮。",
+          "refs": []
+        }
+      ],
+      "fit": {
+        "topics": [
+          "设计工具发布",
+          "新功能预告"
+        ]
+      },
+      "unfit": [
+        "需要直接使用原片画面的项目"
+      ],
+      "limits": [
+        "只借做法，不复制原片",
+        "引用秒数前先打开原片看一眼"
+      ],
+      "cases": [
+        {
+          "title": "修图软件的新滑杆",
+          "scene": "滑杆特写，接着是整张照片变亮",
+          "motion": "滑杆拖到底的那一刻切到成品"
+        }
+      ],
+      "claims": {
+        "oneLine": "unverified",
+        "cases": "idea",
+        "fit": "inferred"
+      }
+    }
+  }
+}
