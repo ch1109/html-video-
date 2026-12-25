@@ -1,0 +1,516 @@
+{
+  "v": 1,
+  "id": "FT-portfolio",
+  "title": "设计师作品集",
+  "lead": "看别人怎么用一个想法撑起整个网站，再搬到片头、人物介绍和合集里。",
+  "range": "Hacker News、Codrops、作者自己的网站",
+  "from": "2025-09-01",
+  "to": "2026-12-25",
+  "target": 8,
+  "access": "agent",
+  "by": "library",
+  "createdAt": "2026-12-25",
+  "asOf": "2026-12-25",
+  "works": [
+    {
+      "id": "w1",
+      "title": "MitchIvin XP",
+      "author": "Mitch Ivin",
+      "published": "2025-09-07",
+      "links": [
+        {
+          "platform": "mitchivin.com",
+          "url": "https://mitchivin.com/",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=45154609",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=45154609",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 1032,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "打开先是老电脑的开机画面，再到登录页，点头像进桌面。简历、作品和联系方式都是桌面上的程序。",
+      "take": "借一个大家都熟的东西当外壳，观众不用学就知道往哪看。",
+      "limits": "外壳太像原系统，换到自己的片子里要重画图标和配色。",
+      "like": "S030",
+      "likeSay": "同样借老电脑桌面当外壳",
+      "dateOf": "作者发帖那天",
+      "checkedAt": "2026-12-25",
+      "review": {
+        "scores": {
+          "clear": 2,
+          "fair": 1,
+          "swap": 2,
+          "worth": 2,
+          "craft": 2
+        },
+        "why": {
+          "clear": "开机、登录、桌面三步都认得出",
+          "fair": "作者提供了关掉屏幕纹理的开关，同一页面能前后对照",
+          "swap": "本库 S030 用同样的桌面讲了另一件事，手法仍成立",
+          "worth": "片头、盘点、人物介绍都能用",
+          "craft": "开机到登录的画面完整，细节统一"
+        },
+        "by": "AI 初评，未经人确认",
+        "at": "2026-12-25"
+      }
+    },
+    {
+      "id": "w2",
+      "title": "Bruno Simon 的立体作品集",
+      "author": "Bruno Simon",
+      "published": "",
+      "links": [
+        {
+          "platform": "bruno-simon.com",
+          "url": "https://bruno-simon.com/",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=46206531",
+          "why": "写明了原作链接"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/brunosimon/folio-2025",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=46206531",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 777,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/brunosimon/folio-2025",
+          "metric": "星标",
+          "unit": "个",
+          "window": "累计",
+          "value": 2154,
+          "at": "2026-12-25",
+          "basis": "GitHub 公开接口返回的星标数"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "一辆小车停在橙红色的小岛上，按方向键开着走。名字是路边的立体字，撞得倒。",
+      "take": "作品不用排成列表，可以放在一条路上，让观众跟着走过去。",
+      "limits": "页面上没写这一版的发布日期。做成视频要自己定好行车路线。",
+      "like": "S162",
+      "likeSay": "同样跟着主角穿过一个立体世界",
+      "checkedAt": "2026-12-25",
+      "review": {
+        "scores": {
+          "clear": 2,
+          "fair": 1,
+          "swap": 1,
+          "worth": 2,
+          "craft": 2
+        },
+        "why": {
+          "clear": "开车逛作品集，一眼就记住",
+          "fair": "同一作者 2019 年已有一版开车作品集，可对照",
+          "swap": "本库 S162 换了主角仍是跟随穿行，但没有撞倒字的互动",
+          "worth": "适合城市、展览、产品线这类有很多站的内容",
+          "craft": "光线、草和碎块都细，运行也顺"
+        },
+        "by": "AI 初评，未经人确认",
+        "at": "2026-12-25"
+      }
+    },
+    {
+      "id": "w3",
+      "title": "Corentin Bernadou 作品集",
+      "author": "Corentin Bernadou",
+      "published": "2026-03-05",
+      "links": [
+        {
+          "platform": "corentinbernadou.com",
+          "url": "https://corentinbernadou.com/",
+          "why": ""
+        },
+        {
+          "platform": "Codrops",
+          "url": "https://tympanus.net/codrops/2026/03/05/inside-corentin-bernadous-portfolio-swiss-inspired-layouts-webgl-geometry-and-thoughtful-motion/",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "黑底，左下是占了半屏的橙色大字，右边一列小字，中间一个贴满作品的方块慢慢转。",
+      "take": "别的都不动，只让一个东西动，眼睛自然落在它上面。",
+      "limits": "文字很小，做成手机上看的视频要放大。",
+      "like": "S002",
+      "likeSay": "同样是网格、大字和一处强色",
+      "dateOf": "复盘文章那天",
+      "checkedAt": "2026-12-25",
+      "review": {
+        "scores": {
+          "clear": 2,
+          "fair": 1,
+          "swap": 2,
+          "worth": 2,
+          "craft": 2
+        },
+        "why": {
+          "clear": "橙色大字和转动的方块一眼可辨",
+          "fair": "作者写明可以按键开关网格，能看出网格的作用",
+          "swap": "本库 S002 换成别的内容，网格和强色仍成立",
+          "worth": "合集、数据、发布片都能用",
+          "craft": "版面和立体物配合得干净"
+        },
+        "by": "AI 初评，未经人确认",
+        "at": "2026-12-25"
+      }
+    },
+    {
+      "id": "w4",
+      "title": "bleibtgleich’26",
+      "author": "Maksym Ponomarenko",
+      "published": "2026-09-23",
+      "links": [
+        {
+          "platform": "bleibtgleich.dev",
+          "url": "https://bleibtgleich.dev/",
+          "why": ""
+        },
+        {
+          "platform": "Codrops",
+          "url": "https://tympanus.net/codrops/2026/09/23/bleibtgleich26-a-180-turn-from-brutalism-to-minimalism/",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "白底，只有几行黑字和一条细竖线。换字时，旧字像墨水一样化开，再聚成新字。",
+      "take": "画面越安静，一个小变化就越显眼。",
+      "limits": "作者说每行字各自化开，行与行之间还连不起来。",
+      "like": "S001",
+      "likeSay": "同样是白底、少字和一条细线",
+      "dateOf": "复盘文章那天",
+      "checkedAt": "2026-12-25",
+      "review": {
+        "scores": {
+          "clear": 2,
+          "fair": 1,
+          "swap": 1,
+          "worth": 2,
+          "craft": 2
+        },
+        "why": {
+          "clear": "白底细线加化开的字，记得住",
+          "fair": "作者写了去年的粗野版和今年的安静版，可对照",
+          "swap": "本库 S001 只验证了留白和细线，化开的字还没换题试过",
+          "worth": "观点片、金句片直接能用",
+          "craft": "留白和字号拿捏得准"
+        },
+        "by": "AI 初评，未经人确认",
+        "at": "2026-12-25"
+      }
+    },
+    {
+      "id": "w5",
+      "title": "Daiki Fujita 作品集 2026",
+      "author": "Daiki Fujita",
+      "published": "2026-12-09",
+      "links": [
+        {
+          "platform": "daikifujita.com",
+          "url": "https://daikifujita.com/",
+          "why": ""
+        },
+        {
+          "platform": "Codrops",
+          "url": "https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "作者写的：醒着是一张安静的网格页，做梦是一个立体游戏。碰一下冰片，它裂成三件作品，中间露出梦里的画面。",
+      "take": "用同一个物件当门，把两个反差很大的世界连起来。",
+      "limits": "只读了作者自述，网站要点进去才看得到，没有核对画面。",
+      "dateOf": "复盘文章那天",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w6",
+      "title": "Artem Shcherban 作品集",
+      "author": "Artem Shcherban",
+      "published": "2026-05-02",
+      "links": [
+        {
+          "platform": "artemshcherban.com",
+          "url": "https://artemshcherban.com/",
+          "why": ""
+        },
+        {
+          "platform": "Codrops",
+          "url": "https://tympanus.net/codrops/2026/05/02/designing-against-the-gallery-a-two-year-journey-to-a-layered-portfolio-experience/",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "作者写的：首页只有一屏，作品卡片一层盖一层弹出来。两年里做了六个方案，放弃了立体画廊和难用的列表。",
+      "take": "想清楚一种关系，比如层叠，再让所有画面都照它来。",
+      "limits": "只读了作者自述。作者自己也说还有不少问题。",
+      "dateOf": "复盘文章那天",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w7",
+      "title": "Alex Tkachev 作品集 2026",
+      "author": "Alex Tkachev",
+      "published": "2026-10-02",
+      "links": [
+        {
+          "platform": "alextkachev.com",
+          "url": "https://alextkachev.com/",
+          "why": ""
+        },
+        {
+          "platform": "Codrops",
+          "url": "https://tympanus.net/codrops/?p=123166",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "作者写的：拿掉了旧站约八成内容，也不写项目故事，只留文字、几张图和链接。",
+      "take": "先问每样东西为什么在这里，答不上来就删。",
+      "limits": "只读了采访。作者说不是每个网站都该这么少，还是要留几处能看的。",
+      "dateOf": "采访文章那天",
+      "checkedAt": "2026-12-25"
+    }
+  ],
+  "claims": [
+    {
+      "text": "整个站只围着一个想法转",
+      "points": {
+        "w1": "从开机画面到任务栏，全是同一台老电脑",
+        "w5": "作者写明：一块碎片贯穿醒着和做梦两个世界",
+        "w6": "作者写明：整个设计建立在层叠上",
+        "w7": "作者写明：没有理由的东西就不该出现"
+      },
+      "against": [
+        {
+          "work": "w4",
+          "why": "同一页里有化开的字、能拖的拨盘、多人光标和聊天气泡，好玩的点不止一个"
+        }
+      ],
+      "note": "多数依据来自作者自己的复盘。愿意写复盘的人本来就想得清楚，别当成所有作品集都这样。"
+    },
+    {
+      "text": "主动删东西",
+      "points": {
+        "w7": "拿掉了旧站约八成内容和全部项目故事",
+        "w6": "放弃了立体画廊和难用的列表",
+        "w5": "放弃了把所有图片散成漂浮卡片的早期版本"
+      },
+      "against": [
+        {
+          "work": "w2",
+          "why": "反着来：小车、赛道、留言和成就全放进去，照样有人喜欢"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "text": "把作品集做成能开车的游戏",
+      "points": {
+        "w2": "用方向键开车，在路上遇到作品"
+      },
+      "against": [],
+      "note": "只有这一件，只能当案例看。"
+    }
+  ],
+  "answers": {
+    "borrow": [
+      {
+        "text": "找一个大家都熟的东西当外壳，再把内容放进去。",
+        "works": [
+          "w1"
+        ],
+        "refs": [
+          "S030"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "别的都不动，只让一个东西动。",
+        "works": [
+          "w3"
+        ],
+        "refs": [
+          "S002"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "画面先安静下来，再给一个小变化。",
+        "works": [
+          "w4"
+        ],
+        "refs": [
+          "S001",
+          "N004"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "每样东西都要答得出为什么在这里。",
+        "works": [
+          "w7",
+          "w6"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ],
+    "ways": [
+      {
+        "text": "让人动手：开着车逛，作品散在路边。",
+        "works": [
+          "w2"
+        ],
+        "refs": [
+          "S162"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "借旧记忆：把自己装进一台老电脑。",
+        "works": [
+          "w1"
+        ],
+        "refs": [
+          "S030"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "立一个大字：半屏橙色大字，加一个转动的方块。",
+        "works": [
+          "w3"
+        ],
+        "refs": [
+          "S002"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "几乎什么都不放：靠留白和排版让人记住。",
+        "works": [
+          "w4",
+          "w7"
+        ],
+        "refs": [
+          "S001"
+        ],
+        "ask": ""
+      }
+    ],
+    "yours": [
+      {
+        "text": "介绍一个人或一个品牌：选一件观众都用过的东西当外壳，三段内容就是里面的三样东西，依次打开。",
+        "works": [
+          "w1"
+        ],
+        "refs": [
+          "S030"
+        ],
+        "ask": "用一件观众都熟悉的物件当整支片子的外壳（例如旧电脑桌面、抽屉、收音机），主题换成【我的主题】。\n三段内容就是物件里的三样东西，依次打开，每次只打开一样，其余保持原位。\n必须做到：观众不看文字也知道下一步会打开哪一样；从头到尾只有这一个外壳。\n不要：直接照搬真实系统的图标、商标和配色。"
+      },
+      {
+        "text": "作品合集：背景和字都不动，只让一个贴满作品的方块慢慢转，转到哪面就放大哪面。",
+        "works": [
+          "w3"
+        ],
+        "refs": [
+          "S002"
+        ],
+        "ask": "做一段作品合集，内容是【我的作品】。\n背景用纯色，左下放一个占半屏的大字，位置始终不变。\n画面中间一个贴满作品图的方块慢慢转动，转到正面时停住并放大那一面，看清后再继续转。\n必须做到：同一时间只有方块在动；停住的画面能看清作品内容。\n不要：背景动画、闪光、多个物体同时动。",
+        "demo": "cube"
+      },
+      {
+        "text": "观点或金句：一屏一句，只留一条细线。换句时让旧字化开，再聚成新字。",
+        "works": [
+          "w4"
+        ],
+        "refs": [
+          "S001"
+        ],
+        "ask": "做一段观点片，一屏只放一句话，内容是【我的几句话】。\n白底黑字，只有一条细竖线作引导，其余全部留空。\n换句时旧字像墨水一样化开，再聚成新字，每句停够能读完的时间。\n必须做到：化开的过程中始终只有这一处在动。\n不要：图标、边框、背景纹理。"
+      }
+    ],
+    "spread": [
+      {
+        "text": "老电脑桌面这件的得分里有怀旧。作者从零开始、靠 AI 学着做的经历也很吸引人，不代表这种外壳适合所有内容。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "Bruno Simon 2019 年的一版就在同一个社区被讨论过（当时 251 分），他早有名气。",
+        "works": [
+          "w2"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "Hacker News 上多是写代码的人，偏爱能玩的、技术难的东西，你的观众不一定这样。",
+        "works": [
+          "w1",
+          "w2"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ]
+  }
+}

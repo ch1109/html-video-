@@ -891,8 +891,9 @@ def _edit_ops():
 
 def _research_ops() -> list[Op]:
     """S34 我的研究室。Agent 能领取、交回和取用；核对、归档、删除、停止授权只属于用户。"""
-    from tools import look_trials, research, research_compile, research_review, research_tasks as rt
-    R = (("POST", "/api/research/([a-z]+)"),)
+    from tools import look_front, look_trials, research, research_compile, research_review, research_tasks as rt
+    R, L = (("POST", "/api/research/([a-z]+)"),), (("POST", "/api/looks/([a-z]+)"),)
+    fid = {"type": "string", "pattern": f"^({look_front.FID.pattern})$", "description": "专题 FT-… 或批次 FB-…"}
     sid = {"type": "string", "pattern": r"^RS-\d{8}-\d{2,4}$", "description": "收录编号"}
     tid = {"type": "string", "pattern": r"^RT-\d{8}-\d{2,4}$", "description": "任务编号"}
     lease = {"type": "string", "maxLength": 100, "description": "领取时拿到的凭证"}
@@ -924,7 +925,7 @@ def _research_ops() -> list[Op]:
         return out | ({"output": research_compile.output(ctx.root, a["sourceId"], a["target"], a.get("rules"), a.get("subject", ""))} if a.get("target") else {})
 
     return [
-        Op("research.inbox", "用户收录后等着分析的灵感：多少条可领、哪些缺材料或没成", NONE, "read", lambda ctx, a: rt.inbox(ctx.root), rest=(("GET", "/api/research"),)),
+        Op("research.inbox", "用户收录后等着分析的灵感：多少条可领、哪些缺材料或没成", NONE, "read", lambda ctx, a: rt.inbox(ctx.root) | {"front": look_front.waiting(ctx.root)}, rest=(("GET", "/api/research"),)),
         Op("research.claim", "领取待分析的灵感，一次最多 5 条。返回用户原话、选区、素材位置和写法要求。领取后素材会进入你所用的模型，只在用户说「处理灵感待办」时用",
            _obj({"limit": {"type": "integer", "minimum": 1, "maximum": rt.MAX_CLAIM}, "ids": {"type": "array", "items": S_STR, "description": "只领这几条，写收录编号或任务编号"}, "agent": {"type": "string", "maxLength": 40, "description": "你是谁，如 Claude Code"}}),
            "library-add", lambda ctx, a: rt.claim(ctx.root, a.get("agent", "agent"), a.get("limit", rt.MAX_CLAIM), a.get("ids"))),
@@ -938,7 +939,7 @@ def _research_ops() -> list[Op]:
         Op("research.search", "找用户确认过、能直接借用的个人规则。可以用用户自己的话搜", _obj({"query": S_STR}), "read", lambda ctx, a: {"items": research_review.find(ctx.root, a.get("query", ""))}, rest=(("GET", "/api/research"),)),
         Op("research.get", "一条收录的原话、已确认的规则和证据；带 target 时同时给出可直接用的要求",
            _obj({"sourceId": sid, "target": {"enum": [*research.TARGETS, "terms"]}, "rules": {"type": "array", "items": S_STR}, "subject": {"type": "string", "maxLength": 2000}}, ("sourceId",)), "read", h_get,
-           rest=(("GET", "/api/research/(RS-[0-9]{8}-[0-9]{2,4})"), ("GET", "/research/media/(RS-[0-9]{8}-[0-9]{2,4})/r([0-9]{1,4})/(i[0-9]{1,3})/(file|poster|play)"))),
+           rest=(("GET", "/api/research/(RS-[0-9]{8}-[0-9]{2,4})"), ("GET", "/research/media/(RS-[0-9]{8}-[0-9]{2,4})/r([0-9]{1,4})/(i[0-9]{1,3})/(file|poster|play)"), ("GET", "/research/run/(RS-[0-9]{8}-[0-9]{2,4})/r([0-9]{1,4})/(i[0-9]{1,3})\\.html"))),
         Op("research.capture", "用户在对话里说「把这个存进研究室」时用：收录 inbox/ 或作品目录里的文件、链接或一段话，原话照抄进 intent",
            _obj({"requestKey": key, "files": {"type": "array", "maxItems": 20, "items": S_STR}, "links": {"type": "array", "maxItems": 20, "items": S_STR}, "texts": {"type": "array", "maxItems": 20, "items": S_STR}, "title": S_STR,
                  "intent": {"type": "string", "maxLength": 4000}, "exclude": {"type": "array", "items": S_STR}, "targets": {"type": "array", "items": {"enum": list(research.TARGETS)}}, "focus": {"type": "array", "items": {"type": "object"}},
@@ -950,6 +951,21 @@ def _research_ops() -> list[Op]:
                  "retryOf": {"type": "string", "pattern": look_trials.TID.pattern}, "hard": {"type": "array", "items": S_STR, "description": "这次还必须守住的条件"}, "note": S_STR, "source": S_STR, "prompt": {"type": "string", "maxLength": 8000},
                  "check": _obj({"results": {"type": "object", "description": "逐条结果，键是 checks 的 id（c1、x1、h1…），值为 pass、fail 或 unsure"}, "fails": {"type": "array", "items": _obj({"kind": {"enum": list(look_trials.FAILS)}, "where": S_STR}, ("kind",))}, "note": S_STR}, ("results",))},
                 ("requestKey", "ref", "target", "kind", "topic", "tool", "files")), "library-add", h_trial, rest=(*R, ("GET", "/research/trials/(TR-[0-9]{8}-[0-9]{2,4})/(i[0-9]{1,3})/(file|poster|play)"))),
+        Op("front.get", "前沿研究：不带 id 列出全部专题和用户的批次；带 id 看一个的作品、每步进度、共性判断和还缺什么；view 写 heat 看可比的热度",
+           _obj({"id": fid, "view": {"enum": ["heat", "picks"]}, "group": S_STR}), "read", lambda ctx, a: look_front.act(ctx.root, {**a, "do": a.get("view") or ("get" if a.get("id") else "list")}), rest=L),
+        Op("front.add", "新建一个研究批次，或给已有批次加链接。一行一件：链接 | 标题 | 作者 | 发布日期 | 原作链接。同一件作品的转载会自动合并，不确定的留给用户认定",
+           _obj({"id": fid, "title": S_STR, "text": {"type": "string", "maxLength": 40000}, "range": S_STR, "from": S_STR, "to": S_STR, "target": {"type": "integer", "minimum": 1, "maximum": look_front.MAX_WORKS}, "access": {"enum": list(look_front.ACCESS)}}, ("text",)),
+           "library-add", lambda ctx, a: look_front.act(ctx.root, {**a, "do": "paste" if a.get("id") else "create"}, by="agent"), rest=L),
+        Op("front.fill", "把核对和拆解写回用户的批次。看不到的数字写 null，不写 0；没看过画面写 seen: text；趋势和精选由系统按证据判，填不了",
+           _obj({"id": fid, "works": {"type": "array", "maxItems": look_front.MAX_WORKS, "items": _obj({
+                     "id": {"type": "string", "pattern": r"^w\d{1,3}$"}, "title": S_STR, "author": S_STR, "published": {"type": "string", "description": "2026-12-25，只知道年月就写到年月"}, "dateOf": {"type": "string", "description": "这个日期是哪天，如“作者发帖那天”"},
+                     "access": {"enum": ["ok", "blocked", "gone"]}, "block": {"type": "string", "description": "打不开的原因"}, "picked": {"type": "boolean"}, "seen": {"enum": list(look_front.SEEN)}, "say": {"type": "string", "description": "一两句：看到了什么"},
+                     "take": {"type": "string", "description": "一句：借哪一点"}, "limits": S_STR, "like": {"type": "string", "description": "本库里近似的样例编号，当配图"}, "likeSay": S_STR,
+                     "heat": {"type": "array", "items": _obj({"url": S_STR, "metric": {"enum": list(look_front.METRICS)}, "value": {"type": ["integer", "null"]}, "at": S_STR, "window": S_STR, "basis": S_STR}, ("metric", "value", "basis"))},
+                     "review": {"type": "object", "description": f"scores 和 why 各五项：{'、'.join(f'{k} {n}' for k, n in look_front.SCORES.items())}，每项 0 到 2 分"}}, ("id",))},
+                 "claims": {"type": "array", "items": _obj({"text": S_STR, "points": {"type": "object", "description": "作品编号 → 在它里面具体看到什么"}, "against": {"type": "array", "items": _obj({"work": S_STR, "why": S_STR}, ("work", "why"))}, "note": S_STR}, ("text", "points"))},
+                 "answers": {"type": "object", "description": f"四问：{'、'.join(f'{k} {n}' for k, n in look_front.ASKS.items())}。每问一组 {{text, works, refs, ask}}，ask 是可以直接复制给 AI 的要求"}}, ("id",)),
+           "library-add", lambda ctx, a: look_front.act(ctx.root, {**a, "do": "fill"}, by="agent"), rest=L),
         Op("research.review", "核对分析、保存为可复用、退回、改原话和选区、重试、归档、删除、停止授权，导出离线包和导入结果", NONE, "human", None, rest=(*R, ("GET", "/research/packs/(PK-[0-9]{8}-[0-9]{2,4})\\.zip")),
            human_reason="哪些算学对了、哪些素材能给谁看，由用户决定；Agent 用 research.submit 交回待核对的结果"),
     ]
@@ -1352,7 +1368,7 @@ SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "s
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
                             "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose",
-                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial"})
+                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial", "front.get", "front.add", "front.fill"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

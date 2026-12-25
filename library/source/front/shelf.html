@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>示意：讲到哪本，哪本就歪出来</title>
+<style>* { box-sizing: border-box; margin: 0; } html, body { width: 1920px; height: 1080px; overflow: hidden; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  // 要求：同一时间只有一本书是主角；推回去后书架和原来一样。先有一只看不见的手从左划到右，再把《茶经》抽出来。
+  window.DURATION = 8;
+  const BOOKS = [["史记", 92, 640, "#7b2d26"], ["诗经", 54, 560, "#c9b48a"], ["庄子", 60, 600, "#2f4a4f"], ["山海经", 104, 660, "#25364f"], ["世说新语", 66, 540, "#a8552f"], ["水浒传", 112, 620, "#3b3a36"], ["茶经", 64, 580, "#5f7a4a"], ["梦溪笔谈", 82, 650, "#d8cdb4"], ["西游记", 118, 630, "#b5432e"], ["红楼梦", 122, 670, "#6b3550"], ["聊斋志异", 84, 590, "#22312c"], ["浮生六记", 50, 520, "#8fa6ad"], ["天工开物", 78, 640, "#c58b3a"], ["本草纲目", 128, 660, "#4d5b3c"], ["徐霞客游记", 74, 600, "#35566b"], ["呐喊", 48, 540, "#a32c26"], ["边城", 52, 560, "#93a487"], ["朝花夕拾", 58, 580, "#e0c9a6"]];
+  const g = document.getElementById("c").getContext("2d"), FLOOR = 860, DARK = new Set(["#c9b48a", "#d8cdb4", "#e0c9a6", "#8fa6ad", "#93a487", "#c58b3a"]);
+  let x = 1920 / 2 - (BOOKS.reduce((n, b) => n + b[1], 0) + BOOKS.length * 3) / 2;
+  for (const b of BOOKS) { b.x = x; x += b[1] + 3; }
+  const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (v) => v * v * (3 - 2 * v), out = (v) => 1 - (1 - v) ** 3, mix = (a, b, v) => a + (b - a) * v, span = (t, a, b) => clamp((t - a) / (b - a));
+  function wall() {
+    g.fillStyle = "#ece4d4"; g.fillRect(0, 0, 1920, 1080);
+    const l = g.createLinearGradient(0, 0, 1300, 900); l.addColorStop(0, "rgba(255,250,235,.75)"); l.addColorStop(1, "rgba(255,250,235,0)"); g.fillStyle = l; g.fillRect(0, 0, 1920, FLOOR);
+    g.fillStyle = "rgba(80,52,28,.22)"; g.fillRect(150, FLOOR - 10, 1620, 10);
+    g.fillStyle = "#a9794c"; g.fillRect(110, FLOOR, 1700, 40); g.fillStyle = "#8a5f39"; g.fillRect(110, FLOOR + 40, 1700, 16);
+    const s = g.createLinearGradient(0, FLOOR + 56, 0, FLOOR + 130); s.addColorStop(0, "rgba(80,52,28,.24)"); s.addColorStop(1, "rgba(80,52,28,0)"); g.fillStyle = s; g.fillRect(130, FLOOR + 56, 1660, 74);
+  }
+  /** 一本书的书脊。lean 是被手指划过时歪出来多少，0 到 1。 */
+  function spine(b, lean) {
+    const [name, w, h, color] = b;
+    g.save(); g.translate(b.x + w / 2, FLOOR); g.rotate(lean * 0.075); g.translate(0, -lean * 26); g.scale(1 + lean * 0.05, 1 + lean * 0.03);
+    if (lean > 0.02) { g.fillStyle = `rgba(50,30,15,${0.3 * lean})`; g.fillRect(-w / 2 + 14 * lean, -h + 16, w + 10 * lean, h - 6); }
+    g.fillStyle = color; g.beginPath(); g.roundRect(-w / 2, -h, w, h, [5, 5, 0, 0]); g.fill();
+    const s = g.createLinearGradient(-w / 2, 0, w / 2, 0); s.addColorStop(0, "rgba(0,0,0,.28)"); s.addColorStop(0.22, "rgba(255,255,255,.16)"); s.addColorStop(0.6, "rgba(255,255,255,0)"); s.addColorStop(1, "rgba(0,0,0,.3)"); g.fillStyle = s; g.fill();
+    const ink = DARK.has(color) ? "#2c241a" : "#f4ead6"; g.fillStyle = ink; g.globalAlpha = 0.75; g.fillRect(-w / 2 + 6, -h + 34, w - 12, 3); g.fillRect(-w / 2 + 6, -46, w - 12, 3); g.globalAlpha = 1;
+    const size = Math.min(44, w * 0.62); g.font = `700 ${size}px "Songti SC", "Noto Serif SC", serif`; g.textAlign = "center"; g.textBaseline = "middle"; [...name].forEach((c, i) => g.fillText(c, 0, -h + 78 + size * 0.6 + i * size * 1.16));
+    g.restore();
+  }
+  function cover(b, k, turn, cx, cy) {
+    const h = mix(b[2], 760, k), W = 520 * (h / 760), t = b[1] * (h / b[2]);
+    // 转身：书脊越来越窄，封面从它右边展开
+    const a = turn * Math.PI / 2, face = Math.sin(a) * W, side = Math.cos(a) * t, left = cx - (face + side) / 2;
+    g.save(); g.shadowColor = `rgba(50,30,15,${0.45 * k})`; g.shadowBlur = 60 * k; g.shadowOffsetY = 34 * k; g.fillStyle = b[3]; g.fillRect(left, cy - h / 2, face + side, h); g.restore();
+    if (face > 1) {
+      g.save(); g.translate(left + side, cy - h / 2); g.scale(face / W, 1); g.beginPath(); g.rect(0, 0, W, h); g.clip();
+      g.fillStyle = "#5f7a4a"; g.fillRect(0, 0, W, h); const u = W / 520; g.scale(u, u);
+      g.fillStyle = "#efe6cf"; g.fillRect(44, 48, 150, 430); g.fillStyle = "#2f3f22"; g.font = '900 104px "Songti SC", "Noto Serif SC", serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("茶", 119, 168); g.fillText("经", 119, 300); g.font = '600 34px "Songti SC", "Noto Serif SC", serif'; g.fillText("陆羽", 119, 418);
+      g.fillStyle = "#e9dfc4"; g.beginPath(); g.moveTo(210, 548); g.bezierCurveTo(214, 676, 284, 706, 338, 706); g.bezierCurveTo(392, 706, 462, 676, 466, 548); g.fill(); g.fillStyle = "#7f9a5c"; g.beginPath(); g.ellipse(338, 548, 128, 30, 0, 0, 7); g.fill(); g.fillStyle = "#e9dfc4"; g.fillRect(292, 700, 92, 20);
+      g.strokeStyle = "rgba(239,230,207,.8)"; g.lineWidth = 9; g.lineCap = "round"; for (const dx of [-46, 0, 46]) { g.beginPath(); g.moveTo(338 + dx, 488); g.bezierCurveTo(308 + dx, 448, 368 + dx, 418, 338 + dx, 372); g.stroke(); }
+      g.restore(); g.fillStyle = `rgba(0,0,0,${0.35 * (1 - turn)})`; g.fillRect(left + side, cy - h / 2, face, h);
+    }
+    if (side > 1) { g.save(); g.translate(left + side / 2, cy + h / 2); g.scale(side / b[1], h / b[2]); g.translate(-(b.x + b[1] / 2), -FLOOR); spine(b, 0); g.restore(); g.fillStyle = `rgba(0,0,0,${0.4 * turn})`; g.fillRect(left, cy - h / 2, side, h); }
+  }
+  function draw(t) {
+    wall();
+    const hand = mix(-0.12, 1.12, ease(span(t, 0.3, 2.5))) * 1920, tea = BOOKS[6];
+    const pull = ease(span(t, 2.75, 3.55)) * (1 - ease(span(t, 6.35, 7.15))), turn = ease(span(t, 3.35, 4.15)) * (1 - ease(span(t, 5.85, 6.6))), first = out(span(t, 2.55, 2.8)) * (1 - span(t, 7.1, 7.4));
+    g.save(); g.globalAlpha = 1;
+    const lean = (b) => Math.exp(-(((hand - b.x - b[1] / 2) / 62) ** 2));
+    for (const b of [...BOOKS].sort((p, q) => lean(p) - lean(q))) if (b !== tea || pull <= 0) spine(b, Math.max(lean(b), b === tea ? first : 0));
+    g.restore();
+    if (pull > 0) { // 抽走以后，原位是一条暗缝
+      g.fillStyle = "rgba(60,38,20,.5)"; g.fillRect(tea.x, FLOOR - tea[2] + 24, tea[1], tea[2] - 24);
+      g.fillStyle = `rgba(236,228,212,${0.94 * pull})`; g.fillRect(0, 0, 1920, 1080);
+      cover(tea, pull, turn, mix(tea.x + tea[1] / 2, 700, pull), mix(FLOOR - tea[2] / 2 - 26, 520, pull));
+      const say = ease(span(t, 4.1, 4.6)) * (1 - ease(span(t, 5.7, 6)));
+      g.globalAlpha = say; g.fillStyle = "#2b2419"; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = '900 76px "Songti SC", "Noto Serif SC", serif'; g.fillText("一千两百多年前，", 1050, 480); g.fillText("就有人认真写喝茶。", 1050, 590); g.globalAlpha = 1;
+    }
+  }
+  window.seekTo = draw; draw(0); window.__ready = true;
+</script>
+</body>
+</html>

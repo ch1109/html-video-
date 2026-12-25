@@ -1,12 +1,11 @@
 """风格与动效库的接口层（S30）：工作台路由与 Agent 操作共用，只做取参和转发。"""
 from __future__ import annotations
 
-import html as html_lib
 import json
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, look_media as media, look_taxonomy as tax, look_recommend as rec, look_analysis as ana, look_catalog as cat, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_traits as traits, look_use as use, research_review
+from tools import look_web, look_library as lib, look_media as media, look_taxonomy as tax, look_recommend as rec, look_analysis as ana, look_catalog as cat, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_traits as traits, look_use as use, research_review
 
 LookError = lib.LookError
 
@@ -87,7 +86,7 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     techs = {x["name"]: i for i, x in every.items() if x["kind"] == "tech"}
     a["place"] = tax.place(root, a)
     a["entries"] = cat.for_asset(root, aid)
-    return {"asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
+    return {"asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "codeFacts": look_web.facts(code) if code else None, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
             "sample": _wall(root, m) if m else None,
             "live": {**_wall(root, live), "sketch": bool(live.get("sketch")), "sharp": live.get("scale", 3) > 1, "from": s["shown"], "vendor": live.get("tech") or []} if live and (live.get("sketch") or s["shown"] != aid) else None,
@@ -131,7 +130,7 @@ def code_page(root: Path, aid: str) -> str:
     code = lib.get(root, aid).get("code")
     if not code:
         raise LookError("NO_CODE", f"{aid} 没有收录代码", 404)
-    return code if "<html" in code.lower() or "<body" in code.lower() else f"<!doctype html><meta charset=utf-8><title>{html_lib.escape(aid)}</title><body>{code}"
+    return look_web.page(code, aid)
 
 
 def demo_source(root: Path, demo: str) -> str:
@@ -186,6 +185,9 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return use.clone(root, None, b, by=by)
     if action == "export":
         return use.export(root, None, b)
+    if action == "front":
+        from tools import look_front
+        return look_front.act(root, b, by=by)
     if action == "entries":
         return cat.browse(root)
     if action == "entry":

@@ -56,7 +56,7 @@ export async function chooseView(v) {
   const board = () => data.mediums[state.medium], dimOf = (d) => board().dims.find((x) => x.id === d), valOf = (d, x) => dimOf(d).values.find((y) => y.id === x), ref = (d, x) => `SEE-${state.medium}-${d}-${x}`;
   let film = null, open = "", photo = "";
   const quiet = () => { film?.bar.stop(); film?.stages.forEach((s) => s.destroy()); film = null; };
-  v.cleanups.push(quiet, () => { if (photo) URL.revokeObjectURL(photo); }); // 参考图只在这一页用，离开就放掉
+  v.cleanups.push(quiet, () => { if (photo) URL.revokeObjectURL(photo); carry.photo = null; }); // 参考图只在这一页用，离开就放掉
 
   /** 每次选择前记下原样，撤回时整个还原。 */
   function step(patch, turn = true) {

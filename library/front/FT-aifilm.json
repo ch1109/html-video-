@@ -1,0 +1,400 @@
+{
+  "v": 1,
+  "id": "FT-aifilm",
+  "title": "AI 影像与画风",
+  "lead": "看做 AI 短片的人怎么定画风、管动作、收拾出错的地方。",
+  "range": "作者自述、采访和报道",
+  "from": "2024-04-01",
+  "to": "2026-12-25",
+  "target": 8,
+  "access": "agent",
+  "by": "library",
+  "createdAt": "2026-12-25",
+  "asOf": "2026-12-25",
+  "works": [
+    {
+      "id": "w1",
+      "title": "Dear Upstairs Neighbors",
+      "author": "Connie He",
+      "published": "2026-01-26",
+      "links": [
+        {
+          "platform": "blog.google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/dear-upstairs-neighbors/",
+          "why": ""
+        },
+        {
+          "platform": "No Film School",
+          "url": "https://nofilmschool.com/dear-upstairs-neighbors-hybrid-ai-short-film",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "先画分镜、概念图和角色设定，用这些画训练模型。动作由动画师先做一遍粗稿，模型照着画。现实用冷色，幻想用粗笔触和霓虹色。",
+      "take": "画风靠自己的画来定，动作靠粗稿来带，文字只补充说明。",
+      "limits": "只读了文章，没看到成片。训练专用模型要有自己的画和团队。",
+      "dateOf": "制作文章那天",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w2",
+      "title": "The Green Crayon",
+      "author": "Abdullah W.",
+      "published": "2026-12-15",
+      "links": [
+        {
+          "platform": "higgsfield.ai",
+          "url": "https://higgsfield.ai/@abdullahw/blogs/how-i-created-an-emotional-ai-animated-short-without-dialogue-the-green-crayon",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "主角是一支绿蜡笔，黏土质感，没有对白。先定好角色、蜡笔和纸的质感、场景、灯光和颜色，再生成镜头。",
+      "take": "用低头、停顿、慢慢挪动来演情绪，不用解释。",
+      "limits": "只看到封面和文章。作者写明一共生成了 194 次，没细说失败在哪。",
+      "like": "S144",
+      "likeSay": "同样是手捏黏土的质感",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w3",
+      "title": "Air Head",
+      "author": "shy kids",
+      "published": "2024-04-02",
+      "links": [
+        {
+          "platform": "No Film School",
+          "url": "https://nofilmschool.com/sora-ai-filmmaker-interview",
+          "why": ""
+        },
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=9oryIMNVtto",
+          "why": "写明了原作链接"
+        },
+        {
+          "platform": "cgpress.org",
+          "url": "https://cgpress.org/archives/shy-kid-on-using-sora-to-create-air-head.html",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=9oryIMNVtto",
+          "metric": "播放",
+          "unit": "次",
+          "window": "累计",
+          "value": 250000,
+          "at": "2026-12-25",
+          "basis": "页面显示“25万次观看”，是约数"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "主角的头是一只黄气球。气球颜色常常不对，靠后期重新上色统一。20 秒的素材往往只剪两三秒来用。",
+      "take": "主角没有脸，就少了脸前后不一样这个大麻烦。",
+      "limits": "只读了采访，没看成片。用的是 2024 年的早期工具，现在的问题可能不同。",
+      "dateOf": "采访文章那天",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w4",
+      "title": "Dreams of Violets",
+      "author": "Ash Koosha、Pooya Koosha",
+      "published": "2026-06",
+      "links": [
+        {
+          "platform": "烂番茄",
+          "url": "https://editorial.rottentomatoes.com/article/dreams-of-violets-ai-film-interview/",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "75 分钟的长片，画面由 AI 生成。先写剧本，按传统拍片排好每场戏；剪辑、配乐、声音和调色由人来做。",
+      "take": "先把每场戏怎么走想好，再去生成。",
+      "limits": "只读了采访。作者自己说构图和动作“还有很长的路要走”。",
+      "dateOf": "采访更新于 6 月",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w5",
+      "title": "A Face Only a Mother Could Love",
+      "author": "Robert Gaudette",
+      "published": "2026-06-11",
+      "links": [
+        {
+          "platform": "letsdatascience.com",
+          "url": "https://letsdatascience.com/news/runway-showcases-ai-generated-shorts-to-packed-audience-3825c8ad",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "八分钟短片，讲一个面部受伤的巴黎男人。报道说他大量重复生成，直到前后镜头对得上，接成 30 秒以上的长场面。",
+      "take": "宁可多生成几遍挑接得上的，也不把接不上的硬剪在一起。",
+      "limits": "来源是转述报道，没看到作者自己的说明。",
+      "dateOf": "放映那天",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w6",
+      "title": "Lily",
+      "author": "Zoubeir ElJlassi",
+      "published": "2026-01-14",
+      "links": [
+        {
+          "platform": "blog.google",
+          "url": "https://blog.google/intl/en-mena/company-news/technology/lily-the-winner-of-the-global-ai-film-award/",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "整片保持阴沉的调子。先用 AI 帮忙画分镜，定下角色长什么样，再生成画面。",
+      "take": "全片守住一种调子，比每个镜头都好看更重要。",
+      "limits": "来源是工具厂商的文章，没写画面怎么保持一致。",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w7",
+      "title": "Original Short Film",
+      "author": "Simon Ball",
+      "published": "2024-07-04",
+      "links": [
+        {
+          "platform": "No Film School",
+          "url": "https://nofilmschool.com/ai-short-film",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "先实拍一遍，把素材拆成单张图，再逐张转换。每张都会有点不一样，画面会闪，他就把帧率压到每秒 10 格左右。",
+      "take": "消不掉的闪动，可以变成手工感。",
+      "limits": "只读了文章。作者没公开完整做法。",
+      "like": "N192",
+      "likeSay": "同样把动作放慢到一格一格",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w8",
+      "title": "Tsukiji Memory",
+      "author": "",
+      "published": "",
+      "links": [
+        {
+          "platform": "lbbonline.com",
+          "url": "https://lbbonline.com/news/tsukiji-memory-a-one-man-production-exploring-the-lengths-of-ai-possibilities",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "blocked",
+      "block": "网站拒绝读取",
+      "picked": false,
+      "seen": "",
+      "say": "",
+      "take": "",
+      "limits": "",
+      "checkedAt": "2026-12-25"
+    }
+  ],
+  "claims": [
+    {
+      "text": "先把长相和场景定死，再开始生成",
+      "points": {
+        "w2": "先定角色、质感、场景、灯光和颜色，再生成镜头",
+        "w1": "先有分镜、概念图和角色设定，再用它们训练模型",
+        "w4": "先写剧本、排好每场戏，他们说预演是最重要的一步",
+        "w6": "先画分镜，定下角色长什么样"
+      },
+      "against": [
+        {
+          "work": "w3",
+          "why": "黄气球头是第一次生成时碰巧出来的，看到了才定下来"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "text": "生成完还要人来修",
+      "points": {
+        "w1": "有的地方靠画师直接盖着画",
+        "w3": "气球颜色不对，靠后期重新上色",
+        "w4": "剪辑、配乐、声音和调色由人来做"
+      },
+      "against": [],
+      "note": "没有找到反例。这批都是获奖或被报道的片子，没修过的多半不会被写成文章。"
+    },
+    {
+      "text": "动作靠画面带，不靠文字写",
+      "points": {
+        "w1": "动画师先做粗稿，模型照着画；只写文字时动作又乱又怪",
+        "w7": "先实拍，再逐张转换"
+      },
+      "against": [],
+      "note": ""
+    }
+  ],
+  "answers": {
+    "borrow": [
+      {
+        "text": "主角可以没有脸：气球、蜡笔、纸偶，都比人脸容易前后一致。",
+        "works": [
+          "w3",
+          "w2"
+        ],
+        "refs": [
+          "S144",
+          "S057"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "情绪交给动作：低头、停一下、慢慢挪开。",
+        "works": [
+          "w2"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "换一种颜色就是换一个世界：现实冷，想象艳。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "画面闪，就让它像手工做的：降帧，加纸的颗粒。",
+        "works": [
+          "w7"
+        ],
+        "refs": [
+          "N192"
+        ],
+        "ask": ""
+      }
+    ],
+    "ways": [
+      {
+        "text": "让角色前后一致：拿自己的画训练模型。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "让角色前后一致：干脆不给它脸。",
+        "works": [
+          "w3"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "让角色前后一致：先做好设定图，再生成。",
+        "works": [
+          "w2",
+          "w6"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "让角色前后一致：多生成几遍，只留接得上的。",
+        "works": [
+          "w5"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ],
+    "yours": [
+      {
+        "text": "讲道理或讲产品：选一件小东西当主角，用它的动作演，不写旁白。",
+        "works": [
+          "w2"
+        ],
+        "refs": [
+          "S144",
+          "S057"
+        ],
+        "ask": "做一段没有对白的短片，主角是【一件和主题有关的小物件】，讲【我的主题】。\n整片是手捏黏土的质感，场景和灯光从头到尾不变。\n情绪只用动作表现：低头是难过，停一下是犹豫，往前挪一步是下定决心。\n必须做到：每个镜头里它的颜色、大小和磨损的地方都一样；每个镜头只做一个动作。\n不要：给它画上人脸，也不要用字幕解释心情。",
+        "demo": "eraser"
+      },
+      {
+        "text": "讲现实和想象：两边只换颜色和笔触，人物和构图不变。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": "同一个场景做两版画面，内容是【我的场景】。\n现实：冷色，线条干净，动作小。\n想象：粗笔触，霓虹色，动作夸张。\n必须做到：人物位置、画面构图和道具在两版里一一对应，切换时观众一眼知道换了世界。\n不要：两版之间换人、换机位。"
+      },
+      {
+        "text": "AI 画面总在闪：降到每秒 8 到 12 格，加上纸的颗粒，让它像定格动画。",
+        "works": [
+          "w7"
+        ],
+        "refs": [
+          "N192"
+        ],
+        "ask": "把这段画面改成手工定格的感觉。\n每秒只换 8 到 12 格，每格停住不做中间过渡，加轻微的纸张颗粒。\n必须做到：声音和字幕保持原来的速度，不跟着变慢；主体轮廓在每格里都认得出。\n不要：用模糊去盖住闪动。"
+      }
+    ],
+    "spread": [
+      {
+        "text": "Air Head 由 OpenAI 的频道发布，看的人里可能有不少是来看新工具的。",
+        "works": [
+          "w3"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "Lily 拿的奖金有一百万美元，关注可能更多来自奖金。那篇文章没写画面是怎么保持一致的。",
+        "works": [
+          "w6"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "这几件的数字在不同地方，口径对不上，所以不排高低。",
+        "works": [
+          "w3",
+          "w6",
+          "w5"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ]
+  }
+}

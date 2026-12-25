@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, look_rules as rules, research as rs, research_compile as comp, research_schema as schema, research_tasks as rt
+from tools import look_library as lib, look_rules as rules, look_web, research as rs, research_compile as comp, research_schema as schema, research_tasks as rt
 
 LookError = lib.LookError
 
@@ -160,6 +160,8 @@ def detail(root: Path, sid: str, owner: str = rs.OWNER) -> dict[str, Any]:
             if x["kind"] == "video" and x.get("codec") not in rs.PLAYS:
                 y["play"] = f"{base}/{x['id']}/play" if f.with_suffix(".play.mp4").is_file() else None
                 y["converting"] = not y["play"]
+            if x["kind"] in ("web", "code") and look_web.is_page(text := f.read_text(encoding="utf-8", errors="replace")):
+                y["run"] = {"url": f"/research/run/{sid}/r{row['revision']}/{x['id']}.html", **look_web.facts(text)}
         files.append(y)
     t = next((t for t in reversed(tasks) if t["status"] not in rt.ENDED), None)
     last = t if t and t["status"] == "review" else next((x for x in reversed(tasks) if x["status"] == "done" and x["candidate"] and x["revision"] == s["revision"]), None)

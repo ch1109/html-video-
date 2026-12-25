@@ -1,5 +1,5 @@
 /** 我的研究室真实点击检查：收录、选段、领取、核对、借用到作品、撤销。
- * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,tries,odd,layout]
+ * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,tries,odd,front,web,layout]
  * 只在隔离工作区跑：会收录素材、新建测试作品。素材全部现场生成。 */
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -34,8 +34,8 @@ async function record() {
 }
 const pic = (name, vf, size = "640x360") => { const f = path.join(dir, name); ff("-f", "lavfi", "-i", `${vf}=s=${size}`, "-frames:v", "1", f); appendFileSync(f, tag); return f; };
 
-async function open(hash, w = 1440, h = 900) {
-  const page = await browser.newPage(), errors = [];
+async function open(hash, w = 1440, h = 900, on = browser) {
+  const page = await on.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", async (r) => { if (r.status() >= 500 || (r.status() >= 400 && r.status() !== 409)) errors.push(`${r.status()} ${r.url()} ${(await r.text().catch(() => "")).slice(0, 200)}`); });
   await page.setViewport({ width: w, height: h });
@@ -250,8 +250,58 @@ const suites = {
     await p.tap(".tr-line button"); ok("旧结论还查得到，但不沿用", await p.until(() => document.querySelector(".tr-old .tr-group") && /已验证/.test(document.querySelector(".tr-old").textContent) && !document.querySelector(".tr-page > .tr-group"))); await p.shot("18-规则改过");
     const odd = p.errors.filter((x) => !/INCOMPLETE/.test(x)); ok("没有报错", !odd.length, odd.join(" | ")); await p.setViewport({ width: 390, height: 844 }); await wait(400); ok("手机宽度不溢出", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await p.shot("19-试做-390"); await p.close();
   },
+  async front() {
+    const p = await open("#looks?d=front"); ok("前沿先看到三个专题", await p.until(() => document.querySelectorAll(".fr-topics [data-front^=FT]").length >= 3)); await p.shot("20-前沿");
+    await p.tap("[data-front=FT-aifilm]"); ok("专题先回答哪里值得借、换成我的怎么做", await p.until(() => { const h = [...document.querySelectorAll(".fr-sec h2")].map((x) => x.textContent); return /值得借/.test(h[0]) && /我的题材/.test(h[1]); }));
+    ok("没看过成片会写明", /没有看到成片/.test(await p.text(".fr"))); ok("配图写明不是原作画面", await p.evaluate(() => [...document.querySelectorAll(".fr-pic figcaption")].every((x) => /不是原作画面/.test(x.textContent))));
+    const demo = await p.evaluate(async () => { const v = document.querySelector(".fr-yours video"); const idle = v.preload === "none" && v.paused; await v.play(); await new Promise((r) => setTimeout(r, 500)); const run = v.currentTime > 0.1 && v.videoWidth === 1280; v.pause(); return idle && run; }); ok("示意短片不自动播放，点了能放", demo);
+    await p.tap(".fr-yours [data-ask]"); ok("要求能直接复制，留了换题的空", /【/.test(await p.evaluate(() => window.__copied.at(-1))));
+    const claims = await p.evaluate(() => [...document.querySelectorAll(".fr-claims > li")].map((x) => [x.querySelector("b").textContent, x.textContent]));
+    ok("依据不够的标待核实，并列出缺什么", claims.some(([l, t]) => l === "待核实" && /还缺：/.test(t)) && claims.some(([l]) => /趋势/.test(l)), JSON.stringify(claims.map((x) => x[0]))); await p.shot("21-专题");
+    await p.goto(`${base}/#looks?d=front`); await p.until(() => document.querySelector("[data-fr=new]")); await p.tap("[data-fr=new]");
+    await p.fill('#fr-new [name="title"]', `纸片开头 ${tag}`); await p.fill('#fr-new [name="text"]', `https://www.bilibili.com/video/${tag} | 纸船 | 阿木 | 2026-11-02\nhttps://www.xiaohongshu.com/${tag} | 纸船 | 阿木\nhttps://vimeo.com/${tag} | 纸灯 | 老周`);
+    await p.tap("#fr-new .btn-primary"); ok("同一作品贴两个平台，只算一件", await p.until(() => /front=FB-/.test(location.hash) && document.querySelectorAll(".fr-works > li").length === 2) && (await p.evaluate(() => document.querySelector("#fr-w1 .lk-acts").querySelectorAll("a").length)) === 2);
+    const id = await p.evaluate(() => new URLSearchParams(location.hash.split("?")[1]).get("front"));
+    ok("Agent 的待办里看得到这一批", op("research.inbox").front?.some((x) => x.id === id));
+    const back = op("front.fill", { id, works: [{ id: "w1", access: "ok", heat: [{ metric: "点赞", value: 900, basis: "页面显示" }, { url: `https://www.xiaohongshu.com/${tag}`, metric: "点赞", value: null, basis: "要登录才看得到" }] }, { id: "w2", access: "ok" }], claims: [{ text: "都用纸做主角", points: { w1: "纸船" } }, { text: "都很慢", points: { w1: "纸船慢慢漂", w2: "灯慢慢亮" } }] });
+    ok("Agent 写回，单件和缺日期的都没当成趋势", back.claims?.map((c) => c.level).join() === "single,unverified", JSON.stringify(back).slice(0, 300));
+    await p.reload(); await p.until(() => document.querySelectorAll(".fr-claims > li").length === 2); const t = await p.evaluate(() => document.querySelector(".fr-claims").innerText);
+    ok("卡片写明是单例、待核实和缺哪几项", /单例/.test(t) && /待核实/.test(t) && /「纸灯」缺发布日期/.test(t), t);
+    const h = await p.evaluate(() => ({ rank: [...document.querySelectorAll(".fr-heatbox .fr-rank li")].map((x) => x.querySelector(".fr-value").textContent.trim()), all: document.querySelector(".fr-heatbox").textContent }));
+    ok("看不到的热度没有变成 0，也不相加", h.rank.length === 1 && /^900/.test(h.rank[0]) && /排不出高低/.test(h.all), JSON.stringify(h).slice(0, 300)); await p.shot("22-我的研究");
+    await p.fill('.fr-paste [name="text"]', "这不是链接"); await p.tap(".fr-paste .btn"); ok("读不懂的行留在框里，写明原因", await p.until(() => /第 1 行/.test(document.querySelector(".fr-paste .lk-msg").textContent) && document.querySelector(".fr-paste textarea").value === "这不是链接"));
+    await p.tap("#fr-w1 [data-keep]"); ok("存进研究室会带上链接和要借的点", await p.until((x) => [...document.querySelectorAll("#rs-form input, #rs-form textarea, .lk input, .lk textarea")].some((n) => n.value.includes(x)), 8000, tag));
+    ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
+    for (const w of [1024, 390]) { const q = await open("#looks?front=FT-portfolio", w, 844); await q.until(() => document.querySelector(".fr-works")); ok(`专题页 ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await q.shot(`23-专题-${w}`); await q.close(); }
+  },
+  async web() {
+    const html = path.join(dir, "转盘.html"), plain = path.join(dir, "按钮.html"), clip = path.join(dir, `转盘录屏-${tag}.mp4`), still = path.join(dir, `转盘截图-${tag}.png`);
+    writeFileSync(html, `<!doctype html><html><body style="margin:0;background:#123"><canvas id="c" width="320" height="180"></canvas><button id="b" style="font-size:40px">0</button><script>/* ${tag} */const g=document.getElementById("c").getContext("webgl");g.clearColor(1,.5,0,1);g.clear(g.COLOR_BUFFER_BIT);b.onclick=()=>b.textContent=+b.textContent+1;try{parent.document.title="闯进来了"}catch{};fetch("/api/state").catch(()=>{})</scr` + `ipt></body></html>`);
+    writeFileSync(plain, `<!doctype html><html><body><button id="b">0</button><script>/* ${tag} */b.onclick=()=>b.textContent=+b.textContent+1</scr` + `ipt></body></html>`);
+    ff("-f", "lavfi", "-i", "testsrc=s=640x360:r=30:d=2", "-pix_fmt", "yuv420p", "-metadata", `comment=${tag}`, clip); ff("-i", clip, "-frames:v", "1", "-metadata", `comment=${tag}`, still); appendFileSync(still, tag);
+    const p = await open("#looks?r=new"); await p.put(html, clip, still); await p.fill('[name="intent"]', "想要这个转盘"); await p.tap('.rs-same [value="1"]'); await p.tap(".rs-go button"); await p.until(() => /r=RS-/.test(location.hash) && document.querySelector(".rs-inputs")); const sid = await sidOf(p);
+    const bar = (q) => q.text(".wp-bar p"), pick = async (q) => { await q.until(() => document.querySelector(".rs-inputs button, .wp")); await q.evaluate(() => [...document.querySelectorAll(".rs-inputs button")].find((x) => /转盘\.html/.test(x.textContent))?.click()); return q.until(() => document.querySelector(".wp")); };
+    await pick(p); await p.until(() => document.querySelector(".wp video")?.readyState >= 1);
+    ok("没点之前只放录屏，写明不能操作", /录屏，不能操作/.test(await bar(p)) && !(await p.$(".wp iframe"))); await p.shot("24-网页-录屏");
+    await p.tap("[data-wp]"); ok("点了才运行，写明可以操作", await p.until(() => /正在运行，可以操作/.test(document.querySelector(".wp-bar p").textContent)), await bar(p));
+    const f = await (await p.$(".wp iframe")).contentFrame(); await f.evaluate(() => document.getElementById("b").click()); ok("真的能操作", (await f.$eval("#b", (n) => n.textContent)) === "1");
+    ok("它碰不到工作台，也联不了网", (await p.title()) !== "闯进来了" && (await p.$eval(".wp iframe", (n) => n.getAttribute("sandbox"))) === "allow-scripts" && (await p.until(() => /没有加载/.test(document.querySelector(".wp-bar p").textContent), 3000)), await bar(p)); await p.shot("25-网页-运行中");
+    await p.tap("[data-wp]"); ok("停下以后回到录屏", /录屏，不能操作/.test(await bar(p)) && !(await p.$(".wp iframe")));
+    // 减弱动态效果：先给静止的图
+    await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]); ok("系统要求减弱动效时，换成截图", await p.until(() => document.querySelector(".wp img") && !document.querySelector(".wp video, .wp iframe") && /截图，不能操作/.test(document.querySelector(".wp-bar p").textContent)), await bar(p)); await p.shot("26-网页-减弱动效");
+    ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
+    // 脚本被禁：响应头里去掉 allow-scripts
+    const q = await open(`#looks?r=${sid}`); await q.setRequestInterception(true);
+    q.on("request", async (r) => { if (!r.url().includes("/research/run/")) return r.continue(); const x = await fetch(r.url()), h = Object.fromEntries(x.headers); h["content-security-policy"] = (h["content-security-policy"] || "").replace(/allow-scripts/g, ""); r.respond({ status: x.status, headers: h, body: await x.text() }); });
+    await pick(q); await q.tap("[data-wp]"); ok("脚本跑不了，几秒后退回录屏并说明", await q.until(() => /脚本没能运行。现在看到的是录屏，不能操作/.test(document.querySelector(".wp-bar p").textContent), 7000), await bar(q)); await q.shot("27-网页-脚本被禁"); await q.close();
+    // 没有图形加速
+    const slow = await puppeteer.launch({ executablePath: findChromeExecutable(), headless: true, args: ["--disable-gpu", "--disable-3d-apis"] });
+    try { const n = await open(`#looks?r=${sid}`, 1440, 900, slow); await pick(n); ok("没有图形加速时不给运行按钮，写明原因", /当前浏览器没有，所以没法在这里运行/.test(await bar(n)) && (await n.$eval("[data-wp]", (b) => b.hidden)) && Boolean(await n.$(".wp video")), await bar(n)); await n.shot("28-网页-无图形加速"); } finally { await slow.close(); }
+    // 只有代码
+    const c = await open("#looks?r=new"); await c.put(plain); await c.tap(".rs-go button"); await c.until(() => /r=RS-/.test(location.hash) && document.querySelector(".wp")); ok("只有代码时，写明先看代码", /没有录屏和截图，先看下面的代码/.test(await bar(c)), await bar(c)); await c.close();
+  },
   async layout() {
-    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09"]) { const q = await open(x, w, h); await wait(600);
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09", "#looks?d=front", "#looks?front=FT-vibe"]) { const q = await open(x, w, h); await wait(600);
       if (w === 1440) { const bad = [], walk = (n) => { if (["button", "textbox", "combobox", "checkbox", "radio", "spinbutton", "link", "slider"].includes(n.role) && !n.name?.trim()) bad.push(n.role); (n.children || []).forEach(walk); }; walk(await q.accessibility.snapshot()); ok(`${x} 每个控件都有名字`, !bad.length, bad.join()); }
       ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && !q.errors.length, q.errors.join("|")); await q.close(); }
   },

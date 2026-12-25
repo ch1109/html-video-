@@ -6,6 +6,7 @@ import { catalog, drawHits, drawTasks, drawWays, submitTask } from "./look-catal
 import { copy } from "./look-apply.js";
 import { carry, catchFiles, drawLab } from "./research.js";
 import { coverOf, hoverPlay } from "./look-media.js";
+import { drawFront, FRONT } from "./look-front.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
 import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
 
@@ -100,6 +101,8 @@ export function discover(v, dialogs) {
   const grid = (rows) => `<ul class="lk-cards-grid">${rows.map(card).join("")}</ul>`;
 
   const isLib = () => Boolean(libs[m.l]) && m.d !== "mine";
+  /** 前沿的前三页：专题、热度、精选。第四页是库里的案例拆解，照常当作品列。 */
+  const inFront = () => m.d === "front" && !libs[m.l] && !m.q;
   const inLab = () => m.d === "lab" || (m.d === "mine" && m.l === "research");
   /** 这个库现在看做法还是看作品。没有作品的库直接看做法。 */
   const ways = () => isLib() && (m.v === "ways" || m.v !== "works" && !tally[m.l]) && !m.q;
@@ -107,10 +110,10 @@ export function discover(v, dialogs) {
     body.querySelectorAll(".lk-domains [data-d]").forEach((x) => (x.dataset.d === m.d ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current")));
     body.querySelectorAll(".lk-top-acts [data-d]").forEach((x) => x.setAttribute("aria-pressed", m.d === x.dataset.d));
     const own = tax.libs.filter((x) => (m.g ? x.group === m.g : x.domain === m.d)), chip = (k, x, n, on) => `<button type="button" data-${k}="${x}" aria-pressed="${on}">${n}</button>`;
-    const num = (x) => `${esc(x.name)} <small>${tally[x.code] || "仅做法"}</small>`, lib = libs[m.l] || (own.length === 1 && m.d !== "mine" ? own[0] : null);
+    const num = (x) => `${esc(x.name)} <small>${tally[x.code] || "仅做法"}</small>`, lib = libs[m.l] || (own.length === 1 && !["mine", "front"].includes(m.d) ? own[0] : null);
     if (lib && !m.l) m.l = lib.code;
     const groups = m.d === "craft" ? `<div class="lk-tabs lk-groups" role="group" aria-label="领域">${chip("g", "", "全部", !m.g)}${tax.groups.map((x) => chip("g", x.id, esc(x.name), m.g === x.id)).join("")}</div>` : "";
-    const tabs = m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
+    const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
       : own.length > 1 ? `<div class="lk-tabs">${chip("l", "", "全部", !m.l)}${own.map((x) => chip("l", x.code, num(x), m.l === x.code)).join("")}</div>` : "";
     const about = lib ? `<div class="lk-libhead"><p class="lk-libsay">${esc(lib.say)}</p><div class="lk-tabs" role="group" aria-label="看什么">${chip("v", "works", "看作品", !ways())}${chip("v", "ways", "看做法", ways())}</div></div>${ways() ? "" : `<div class="lk-subs">${lib.subs.filter((x) => data.items.some((i) => i.lib === lib.code && i.sub === x)).map((x) => chip("s", esc(x), esc(x), m.s === x)).join("")}</div>`}` : "";
     $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? groups + tabs + about : "";
@@ -120,7 +123,7 @@ export function discover(v, dialogs) {
     if (m.marks) $(".lk-conds").insertAdjacentHTML("beforeend", m.marks.split(";").map((x) => `<span class="lk-chip">${esc(sayMark(x))}<button type="button" data-unmark="${esc(x)}" aria-label="去掉条件 ${esc(sayMark(x))}">×</button></span>`).join(""));
     drawMarks($(".lk-morebox"));
     const plain = (m.d === "mine" && ["recipes", "plates"].includes(m.l)) || m.d === "tech";
-    $(".lk-filter").hidden = ways() || inLab();
+    $(".lk-filter").hidden = ways() || inLab() || inFront();
     input.placeholder = m.d === "lab" ? "在我的研究室里找，可以用当时写的话" : "搜编号、名称，或说说想要什么、不要什么";
     $(".lk-ask button").hidden = m.d === "lab";
     $("[data-a=more]").hidden = plain; $(".lk-morebox").hidden = plain || !m.more;
@@ -136,6 +139,7 @@ export function discover(v, dialogs) {
     const count = $(".lk-count");
     m.d === "discover" && !m.q ? drawTasks($(".lk-tasks"), v) : $(".lk-tasks").replaceChildren();
     if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(out, v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
+    if (inFront()) { m.order = []; $(".lk-hits").replaceChildren(); return drawFront(out, v, m.l).then((f) => { if (inFront()) stop = f; else f(); }); }
     drawHits($(".lk-hits"), v, m.q && hits ? extra : null);
     if (ways()) { m.order = []; return drawWays(out, v, m.l).catch((e) => ctx.toast(e.message, true)); }
     if (m.d === "mine" && m.l === "plates") return plates();

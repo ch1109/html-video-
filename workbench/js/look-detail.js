@@ -6,7 +6,8 @@ import { copy, openApply } from "./look-apply.js";
 import { paramPanel, testValue } from "./look-params.js";
 import { promptDesk } from "./look-prompts.js";
 import { api } from "./api.js";
-import { clock, mediaStage } from "./look-media.js";
+import { clock, coverOf, mediaStage } from "./look-media.js";
+import { webPreview } from "./look-web.js";
 
 const KIND = { style: "风格", effect: "动效", tech: "技术", craft: "手法" };
 const ASPECT = { "16:9": "横屏", "9:16": "竖屏", "1:1": "方形" };
@@ -60,7 +61,7 @@ export async function detailView(v, id) {
       <div class="lk-stage-opts">${live.aspects.length > 1 ? `<div class="lk-tabs" role="group" aria-label="画幅">${live.aspects.map((x, i) => `<button type="button" data-aspect="${x}" aria-pressed="${!i}">${ASPECT[x]}</button>`).join("")}</div>` : ""}
         ${own && live.params.some((p) => p.role) ? `<label>测试内容 <select data-test><option value="">样片原文案</option>${data.tests.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>` : ""}
         <button type="button" class="lk-link" data-a="orig" aria-pressed="false" hidden>和原版对比</button><p class="lk-fine lk-testnote">${esc(own ? d.sample.note : "")}</p></div>`
-    : d.hasCode ? `<div class="lk-stage lk-code"><div class="lk-blank"><p>这条收录了外部代码</p><small>会在隔离环境里运行：不能联网，也读不到工作台的内容。如果代码卡死，关掉这一页即可。</small><button type="button" class="btn" data-a="run">运行代码</button></div></div>`
+    : d.hasCode ? `<div class="lk-code"></div>`
     : demo0 ? `<div class="lk-stage lk-demo-stage">${demo0.loop ? film(demo0.loop, demo0.poster, `${a.name}：${demo0.name}`) : `<div class="lk-blank"><p>${esc(demo0.text)}</p><small>这条还没有视频</small></div>`}</div><p class="lk-fine lk-demo-note">${esc(demoNote(demo0))}</p>`
     : `<div class="lk-stage"><div class="lk-blank"><p>${esc(a.visual || a.action || a.role || a.summary)}</p><small>还没有示例画面，目前只有文字</small></div></div>`;
   const limits = !live || own ? "" : [borrowed ? (spec.shows ? `画面取自「${name(shown)}」。${spec.shows.replace(/[。；，]?$/, "。")}` : `画面取自「${name(shown)}」，里面不只有这一个动作。`) : "", "这是源码实时运行的示意，可以改文字、颜色和时长；只有横屏，换画幅需要重做排版。", live.sharp ? "" : "这一条放大后会走样，所以按原清晰度显示。", d.sketch?.simplified ? "这是简化画面，不是真实渲染或实拍。" : ""].filter(Boolean).join("");
@@ -122,6 +123,7 @@ export async function detailView(v, id) {
 
   // ---------- 运行
   const $ = (s) => body.querySelector(s), offs = [];
+  if (d.hasCode && $(".lk-code")) { const c = coverOf(data, v.names[id] || a), w = webPreview($(".lk-code"), { run: `/looks/code/${id}.html`, gpu: d.codeFacts.gpu, outside: d.codeFacts.outside, video: c.type === "video" ? c.src : "", image: c.poster, name: a.name }); offs.push(w.destroy); }
   const clean = () => offs.splice(0).forEach((f) => f());
   v.cleanups.push(clean);
   const setup = () => ({ params: st.changed, ...(st.duration ? { duration: st.duration } : {}), ...(st.aspect !== "16:9" ? { aspect: st.aspect } : {}) });
@@ -253,7 +255,6 @@ export async function detailView(v, id) {
       if (act === "edit") return v.edit(a);
       if (act === "ask") return copy(ctx, $(".lk-suit-out").dataset.ask, "已复制，可以直接发给 Agent");
       if (act === "plate") { env.close?.(); return ctx.navigate("looks", null, true, { plates: s.ref }); }
-      if (act === "run") { const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.title = "外部代码"; f.src = `/looks/code/${id}.html`; $(".lk-code").replaceChildren(f); return offs.push(() => f.remove()); }
       const make = { id, params: st.changed, aspect: st.aspect, ...(st.duration ? { duration: st.duration } : {}) };
       if (act === "clone") return await busy(b, "正在打包…", async () => { const r = await looks.act("clone", make); save(r.filename, r.html, "text/html"); out("已下载。直接打开就能循环播放；要逐帧导出，把它交给 Agent 或剪辑工具即可。"); });
       if (act === "cloneTo") return pickWork(ctx, env, "把模板放进哪部作品", async (pid) => { const r = await looks.project(pid, "clone", make); out(`已放进作品：<a href="${esc(r.url)}" target="_blank" rel="noopener">打开看看</a>。原库以后更新不会影响它。`); });

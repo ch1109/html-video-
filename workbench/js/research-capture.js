@@ -114,4 +114,5 @@ export async function captureView(v) {
   v.cleanups.push(catchFiles(body, add), () => { window.removeEventListener("beforeunload", guard); ed?.destroy(); rows.forEach((r) => { r.job?.abort(); URL.revokeObjectURL(r.view.url); }); });
   stage(); files();
   add(carry.files.splice(0));
+  if (carry.fill) { const { link, title, intent } = carry.fill; carry.fill = null; form.link.value = link; form.title.value = title; form.intent.value = intent; }
 }

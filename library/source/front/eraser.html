@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>示意：没有脸的橡皮，用动作演心情</title>
+<style>* { box-sizing: border-box; margin: 0; } html, body { width: 1920px; height: 1080px; overflow: hidden; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  // 要求：主角没有脸，不写字；低头是难过，停一下是犹豫，挪一步是下定决心。每秒只换 10 格，每格停住。
+  window.DURATION = 9;
+  const g = document.getElementById("c").getContext("2d"), Y = 800;
+  const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (v) => v * v * (3 - 2 * v), mix = (a, b, v) => a + (b - a) * v, span = (t, a, b) => clamp((t - a) / (b - a));
+  const rnd = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  /** 每个动作：x 在哪、lean 往前倾、duck 压低、hop 离地。 */
+  function pose(t) {
+    let x = 560, lean = 0, duck = 0, hop = 0;
+    lean += 0.2 * ease(span(t, 0.6, 1)) * (1 - ease(span(t, 1.3, 1.6)));                    // 探头看一眼那团乱线
+    lean -= 0.07 * ease(span(t, 1.6, 1.8)) * (1 - ease(span(t, 2, 2.3)));                   // 缩回来一点
+    const sad = ease(span(t, 2.1, 2.8)) * (1 - ease(span(t, 4, 4.4))); lean += 0.3 * sad; duck += 0.16 * sad; // 低头，停住
+    duck += 0.12 * ease(span(t, 4.5, 4.7)) * (1 - ease(span(t, 4.8, 4.9)));                 // 吸一口气
+    for (let i = 0; i < 4; i++) { const a = 4.9 + i * 0.4, k = span(t, a, a + 0.3); x += 128 * ease(k); hop += 60 * Math.sin(Math.PI * k); lean += 0.1 * Math.sin(Math.PI * k); }
+    const rub = span(t, 6.6, 7.9); if (rub > 0 && rub < 1) { x += 96 * Math.sin(rub * Math.PI * 7) * Math.min(1, (1 - rub) * 4) + 30 * rub; lean += 0.16 * Math.cos(rub * Math.PI * 7) ; duck += 0.06; }
+    if (rub >= 1) x += 30;
+    duck += 0.07 * span(t, 6.6, 7.9);                                                        // 擦完，自己短了一截
+    lean -= 0.1 * ease(span(t, 8.1, 8.4));                                                   // 站直，往后靠着看
+    return { x, lean, duck, hop, rub };
+  }
+  function paper(f) {
+    const b = g.createLinearGradient(0, 0, 0, 1080); b.addColorStop(0, "#d9cdb8"); b.addColorStop(0.5, "#e9e0cf"); b.addColorStop(1, "#f6f1e6"); g.fillStyle = b; g.fillRect(-200, -200, 2400, 1500);
+    g.fillStyle = "#fffdf6"; g.beginPath(); g.moveTo(-40, 1100); g.lineTo(230, 560); g.lineTo(1730, 560); g.lineTo(1980, 1100); g.fill();
+    g.strokeStyle = "rgba(92,128,160,.22)"; g.lineWidth = 3; for (let i = 0; i < 7; i++) { const k = (i / 7) ** 1.35, y = 610 + k * 470, w = mix(700, 960, k); g.beginPath(); g.moveTo(980 - w, y); g.lineTo(980 + w, y); g.stroke(); }
+    g.fillStyle = "rgba(90,70,40,.05)"; for (let i = 0; i < 260; i++) g.fillRect(rnd(i + f * 3.1) * 1920, rnd(i * 2.3 + f) * 1080, 3 + rnd(i) * 5, 2);
+  }
+  /** 纸上已经画好的小房子，和旁边那团画坏的乱线。都贴着纸面，压扁来画。 */
+  function drawn(rub) {
+    g.save(); g.translate(1470, Y - 60); g.scale(1, 0.62); g.strokeStyle = "#5b5a58"; g.lineWidth = 9; g.lineJoin = g.lineCap = "round";
+    g.beginPath(); g.moveTo(-120, 90); g.lineTo(-120, -50); g.lineTo(-150, -50); g.lineTo(0, -190); g.lineTo(150, -50); g.lineTo(120, -50); g.lineTo(120, 90); g.closePath(); g.stroke(); g.strokeRect(-30, 0, 60, 90); g.strokeRect(50, -20, 44, 44); g.beginPath(); g.moveTo(70, -128); g.lineTo(70, -200); g.lineTo(104, -200); g.lineTo(104, -92); g.stroke(); g.restore();
+    g.save(); g.translate(1130, Y + 6); g.scale(1, 0.5); g.beginPath(); { const e = -230 + 470 * rub; g.moveTo(e, -240); for (let i = 0; i <= 12; i++) g.lineTo(e + (rnd(i * 9) - 0.5) * 70 + (6 - i) * 6, -240 + i * 40); g.lineTo(420, 240); g.lineTo(420, -240); g.closePath(); } g.clip(); g.strokeStyle = "#2b2a2a"; g.lineWidth = 12; g.lineJoin = "round"; g.beginPath();
+    g.lineCap = "round"; for (let i = 0; i <= 420; i++) { const a = i * 0.21, r = 96 + 46 * Math.sin(a * 0.37) + 26 * Math.sin(a * 1.31); g.lineTo(Math.cos(a) * r * 1.12 + 26 * Math.sin(a * 0.11), Math.sin(a * 1.03) * r + 18 * Math.cos(a * 0.17)); } g.stroke(); g.restore();
+    if (rub > 0) { g.fillStyle = "#8d8780"; for (let i = 0; i < 26 * rub; i++) { g.save(); g.translate(970 + rnd(i * 3) * 380, Y + 40 + rnd(i * 5) * 74); g.rotate(rnd(i) * 6); g.beginPath(); g.roundRect(-13, -4, 15 + rnd(i * 7) * 18, 8, 4); g.fill(); g.restore(); } }
+  }
+  function eraser(p, f) {
+    const h = 268 * (1 - p.duck), w = 216 * (1 + p.duck * 0.35), wob = (rnd(f) - 0.5) * 0.012;
+    g.fillStyle = `rgba(80,60,35,${0.3 - p.hop / 400})`; g.beginPath(); g.ellipse(p.x + 26, Y + 6, w * 0.72 - p.hop * 0.2, 24 - p.hop * 0.06, 0, 0, 7); g.fill();
+    g.save(); g.translate(p.x + w / 2 * Math.sign(p.lean || 1), Y - p.hop); g.rotate(p.lean + wob); g.translate(-w / 2 * Math.sign(p.lean || 1), 0);
+    const side = 58; // 右侧面，露出厚度
+    const bend = p.lean * 40; // 上半身再多弯一点，像低头
+    const shape = (x0, x1, y0, y1, c, r = 0) => { g.fillStyle = c; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y0); g.lineTo(x1 + bend * (-y1 / h), y1 + r); g.quadraticCurveTo(x1 + bend, y1, x1 - r + bend, y1); g.lineTo(x0 + r + bend, y1); g.quadraticCurveTo(x0 + bend, y1, x0 + bend * (-y1 / h), y1 + r); g.closePath(); g.fill(); };
+    shape(-w / 2 + side, w / 2 + side, -6, -h + 6, "#cfc8ba", 26); shape(-w / 2, w / 2, 0, -h, "#f7f3ea", 26);
+    // 蓝色纸套，盖住下面大半截
+    const s = h * 0.6; g.fillStyle = "#24507f"; g.beginPath(); g.moveTo(w / 2 + 3, -8); g.lineTo(w / 2 + side + 3, -14); g.lineTo(w / 2 + side + 3 + bend * 0.6, -s - 4); g.lineTo(w / 2 + 3 + bend * 0.6, -s); g.fill();
+    g.fillStyle = "#3472ad"; g.beginPath(); g.moveTo(-w / 2 - 4, -8); g.lineTo(w / 2 + 4, -8); g.lineTo(w / 2 + 4 + bend * 0.6, -s); g.lineTo(-w / 2 - 4 + bend * 0.6, -s); g.fill();
+    g.fillStyle = "#f2c94c"; g.beginPath(); g.moveTo(-w / 2 - 4 + bend * 0.3, -s * 0.5); g.lineTo(w / 2 + 4 + bend * 0.3, -s * 0.5); g.lineTo(w / 2 + 4 + bend * 0.36, -s * 0.62); g.lineTo(-w / 2 - 4 + bend * 0.36, -s * 0.62); g.fill();
+    g.fillStyle = "#dcd4c4"; g.beginPath(); g.ellipse(-w * 0.26 + bend * 0.95, -h + 22, 26, 9, -0.2, 0, 7); g.fill(); g.fillStyle = "rgba(43,42,42,.32)"; g.beginPath(); g.ellipse(w * 0.18 + bend * 0.92, -h + 34, 34, 8, 0.12, 0, 7); g.fill();
+    g.restore();
+  }
+  function draw(t) { const f = Math.floor(t * 10 + 1e-6), p = pose(f / 10); g.setTransform(1.34, 0, 0, 1.34, 960 - 985 * 1.34, 560 - 690 * 1.34); paper(f); drawn(p.rub); eraser(p, f); g.setTransform(1, 0, 0, 1, 0, 0); }
+  window.seekTo = draw; draw(0); window.__ready = true;
+</script>
+</body>
+</html>

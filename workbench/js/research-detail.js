@@ -4,6 +4,7 @@ import { copy, openApply } from "./look-apply.js";
 import { catalog } from "./look-catalog.js";
 import { addRules } from "./look-mix.js";
 import { focusEditor, label, sec } from "./research-focus.js";
+import { webPreview } from "./look-web.js";
 import { trialLine } from "./look-trials.js";
 import { asRule, day, lab, saying, SAY, KIND } from "./research.js";
 
@@ -11,7 +12,7 @@ const lines = (a) => a.map((x) => `<li>${esc(x)}</li>`).join("");
 
 export async function labView(v, id) {
   const { body, env, ctx } = v;
-  let d, ed = null, at = 0, target = "general", picked = null, subject = "", timer = 0, dirty = false, seq = 0;
+  let d, ed = null, web = null, at = 0, target = "general", picked = null, subject = "", timer = 0, dirty = false, seq = 0;
   const dead = () => !body.isConnected;
   async function load() { d = await lab.get(id); }
   try { await load(); } catch (e) { body.innerHTML = `<div class="lk-none"><p>${esc(e.message)}。</p><button type="button" class="btn" data-a="back">回到研究室</button></div>`; body.onclick = (x) => x.target.dataset.a && env.go({ d: "lab" }); return; }
@@ -19,10 +20,15 @@ export async function labView(v, id) {
   const mark = () => JSON.stringify([d.task?.id, d.task?.status, d.usable, d.revision, d.candidate?.n, d.inputs.map((x) => x.converting)]);
 
   function media() {
-    ed?.destroy(); ed = null;
+    ed?.destroy(); web?.destroy(); ed = web = null;
     const x = d.inputs[at], host = body.querySelector(".rs-stage");
     if (d.revoked) { host.innerHTML = `<p class="lk-none">已停止使用这份素材。原件还在这台电脑上，恢复后可以再看。</p>`; return; }
     ed = focusEditor(host, x, { focus: d.focus.filter((f) => f.inputId === x.id) });
+    if (!x.run) return;
+    // 同一条里有录屏或截图，跑不起来时就拿它们代替
+    const film = d.inputs.find((i) => i.kind === "video" && (i.play || i.url) && !i.converting), shot = d.inputs.find((i) => i.kind === "image" && i.url), box = document.createElement("div");
+    host.prepend(box);
+    web = webPreview(box, { run: x.run.url, gpu: x.run.gpu, outside: x.run.outside, video: film && (film.play || film.url), image: shot?.url || film?.poster, source: true, name: x.name });
   }
   const show = (e) => { const f = d.focus.find((x) => x.id === e.focusId); if (!f) return; const n = d.inputs.findIndex((x) => x.id === f.inputId); if (n !== at) { at = n; tabs(); media(); } ed?.show(f, e.atMs ?? null); };
   const tabs = () => { const t = body.querySelector(".rs-inputs"); if (t) t.innerHTML = d.inputs.length > 1 ? d.inputs.map((x, n) => `<button type="button" data-in="${n}" aria-pressed="${n === at}">${n + 1}. ${esc(x.kind === "text" ? "文字" : x.name)}</button>`).join("") : ""; };
@@ -196,6 +202,6 @@ export async function labView(v, id) {
   // 等着的时候自己更新；正在填写就先不打扰
   const watch = async () => { timer = setTimeout(watch, 5000); if (dirty || document.hidden || !(["queued", "running"].includes(d.task?.status) || d.inputs.some((x) => x.converting))) return; const was = mark(); try { await load(); } catch { return; } if (!dead() && !dirty && was !== mark()) draw(); };
   timer = setTimeout(watch, 5000);
-  v.cleanups.push(() => { clearTimeout(timer); ed?.destroy(); });
+  v.cleanups.push(() => { clearTimeout(timer); ed?.destroy(); web?.destroy(); });
   draw();
 }

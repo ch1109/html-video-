@@ -364,6 +364,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             target, mime = research_api.media(self.root, m.group(1), int(m.group(2)), m.group(3), m.group(4))
             self._serve_file(target, mime=mime, headers=research_api.HEADERS)
             return
+        m = re.fullmatch(r"/research/run/(RS-[0-9]{8}-[0-9]{2,4})/r([0-9]{1,4})/(i[0-9]{1,3})\.html", path)
+        if m and method == "GET":
+            from tools import look_samples, look_web
+            self._send_sandboxed(look_web.research(self.root, m.group(1), int(m.group(2)), m.group(3)), look_samples.CSP_UNTRUSTED)
+            return
         m = re.fullmatch(r"/research/trials/(TR-[0-9]{8}-[0-9]{2,4})/(i[0-9]{1,3})/(file|poster|play)", path)
         if m and method == "GET":
             from tools import look_trials, research_api

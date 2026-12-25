@@ -249,6 +249,7 @@ const suites = {
     ok("没有写进长期记录", (await user()) === before);
     const f = await p.$('[name="photo"]'); await f.uploadFile(fileURLToPath(new URL("../library/samples/S002/poster.jpg", import.meta.url)));
     ok("放参考图时说明不能以图搜图", await p.until(() => /不能以图搜图/.test(document.querySelector(".lk-photo").textContent) && document.querySelector(".lk-photo img")));
+    ok("没有自动入库，也没有假的相似推荐", (await user()) === before && !(await p.evaluate(() => /相似|像这张/.test(document.querySelector(".lk-photo").parentElement.textContent.replace(/不能以图搜图/g, "")))));
     await p.goto(`${base}/#looks`); await p.waitForSelector(".lk-domains"); await p.goto(`${base}/#looks?see=1`); await p.waitForSelector(".lk-photo"); ok("离开再回来，参考图没有留下", !(await p.$(".lk-photo img")));
     await p.tap('[data-medium="motion"]');
     ok("动态也能选，三支一起放", await p.until(() => document.querySelectorAll(".lk-stage iframe").length === 3 && [...document.querySelectorAll(".lk-frame-note")].every((n) => n.hidden), 15000)); await wait(800); await shot("33-动态");

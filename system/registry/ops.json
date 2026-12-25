@@ -1320,6 +1320,263 @@
       "humanReason": "只有用户能决定何时交出草稿"
     },
     {
+      "id": "front.add",
+      "summary": "新建一个研究批次，或给已有批次加链接。一行一件：链接 | 标题 | 作者 | 发布日期 | 原作链接。同一件作品的转载会自动合并，不确定的留给用户认定",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(FT-[a-z]{2,20}|FB-\\d{8}-\\d{2,4})$",
+            "description": "专题 FT-… 或批次 FB-…"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 40000
+          },
+          "range": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "access": {
+            "enum": [
+              "paste",
+              "agent"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "front.fill",
+      "summary": "把核对和拆解写回用户的批次。看不到的数字写 null，不写 0；没看过画面写 seen: text；趋势和精选由系统按证据判，填不了",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(FT-[a-z]{2,20}|FB-\\d{8}-\\d{2,4})$",
+            "description": "专题 FT-… 或批次 FB-…"
+          },
+          "works": {
+            "type": "array",
+            "maxItems": 60,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^w\\d{1,3}$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "published": {
+                  "type": "string",
+                  "description": "2026-12-25，只知道年月就写到年月"
+                },
+                "dateOf": {
+                  "type": "string",
+                  "description": "这个日期是哪天，如“作者发帖那天”"
+                },
+                "access": {
+                  "enum": [
+                    "ok",
+                    "blocked",
+                    "gone"
+                  ]
+                },
+                "block": {
+                  "type": "string",
+                  "description": "打不开的原因"
+                },
+                "picked": {
+                  "type": "boolean"
+                },
+                "seen": {
+                  "enum": [
+                    "page",
+                    "text",
+                    ""
+                  ]
+                },
+                "say": {
+                  "type": "string",
+                  "description": "一两句：看到了什么"
+                },
+                "take": {
+                  "type": "string",
+                  "description": "一句：借哪一点"
+                },
+                "limits": {
+                  "type": "string"
+                },
+                "like": {
+                  "type": "string",
+                  "description": "本库里近似的样例编号，当配图"
+                },
+                "likeSay": {
+                  "type": "string"
+                },
+                "heat": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "metric": {
+                        "enum": [
+                          "得分",
+                          "点赞",
+                          "播放",
+                          "收藏",
+                          "评论",
+                          "星标",
+                          "转发"
+                        ]
+                      },
+                      "value": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "at": {
+                        "type": "string"
+                      },
+                      "window": {
+                        "type": "string"
+                      },
+                      "basis": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "metric",
+                      "value",
+                      "basis"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "review": {
+                  "type": "object",
+                  "description": "scores 和 why 各五项：clear 辨识度、fair 公平对照、swap 换题表现、worth 任务价值、craft 完成质量，每项 0 到 2 分"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "object",
+                  "description": "作品编号 → 在它里面具体看到什么"
+                },
+                "against": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work": {
+                        "type": "string"
+                      },
+                      "why": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "work",
+                      "why"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "points"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "answers": {
+            "type": "object",
+            "description": "四问：borrow 哪些地方值得借、ways 有哪些作品用了不同方法达到类似效果、yours 换成我的题材怎么做、spread 哪些现象可能只和传播有关。每问一组 {text, works, refs, ask}，ask 是可以直接复制给 AI 的要求"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "front.get",
+      "summary": "前沿研究：不带 id 列出全部专题和用户的批次；带 id 看一个的作品、每步进度、共性判断和还缺什么；view 写 heat 看可比的热度",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(FT-[a-z]{2,20}|FB-\\d{8}-\\d{2,4})$",
+            "description": "专题 FT-… 或批次 FB-…"
+          },
+          "view": {
+            "enum": [
+              "heat",
+              "picks"
+            ]
+          },
+          "group": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "job.cancel",
       "summary": "取消自己发起的任务",
       "level": "project",

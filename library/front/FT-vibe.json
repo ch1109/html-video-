@@ -1,0 +1,469 @@
+{
+  "v": 1,
+  "id": "FT-vibe",
+  "title": "Vibe Coding 与互动作品",
+  "lead": "看不写代码也能做出来的互动作品，哪些主意值得搬进视频。",
+  "range": "Hacker News、作者自己的文章",
+  "from": "2025-07-01",
+  "to": "2026-12-25",
+  "target": 8,
+  "access": "agent",
+  "by": "library",
+  "createdAt": "2026-12-25",
+  "asOf": "2026-12-25",
+  "works": [
+    {
+      "id": "w1",
+      "title": "Draw a Fish",
+      "author": "hallak",
+      "published": "2025-07-23",
+      "links": [
+        {
+          "platform": "drawafish.com",
+          "url": "https://drawafish.com",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=44719222",
+          "why": "写明了原作链接"
+        },
+        {
+          "platform": "Morning Brew",
+          "url": "https://www.morningbrew.com/issues/business-buzzkill",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=44719222",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 935,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        },
+        {
+          "platform": "Morning Brew",
+          "url": "https://www.morningbrew.com/issues/business-buzzkill",
+          "metric": "点赞",
+          "unit": "次",
+          "window": "累计",
+          "value": null,
+          "at": "2026-12-25",
+          "basis": "转载页上没有任何数字"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "一块白板，上面写着“画一条鱼，头朝右”。画完点一下，它就游进大家的鱼缸。",
+      "take": "要求越简单越有人做，做完马上看得到结果。",
+      "limits": "作者用 AI 帮忙写的，自己花了约一个月；手机上要先加载很大的文件。",
+      "dateOf": "最早查到的转载",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w2",
+      "title": "Warsaw in voxels",
+      "author": "Piotr Migdał",
+      "published": "2026-11-02",
+      "links": [
+        {
+          "platform": "p.migdal.pl",
+          "url": "https://p.migdal.pl/warsaw-vibe-voxel/",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50339221",
+          "why": "写明了原作链接"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/stared/warsaw-vibe-voxel",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50339221",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 328,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/stared/warsaw-vibe-voxel",
+          "metric": "星标",
+          "unit": "个",
+          "window": "累计",
+          "value": 54,
+          "at": "2026-12-25",
+          "basis": "GitHub 公开接口返回的星标数"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "用公开地图数据搭的方块版华沙市中心。先出现灰白的楼，再一片片上色。可以换日期、时间和天气。",
+      "take": "同一个地方，只换时间和天气，就能讲好几段故事。",
+      "limits": "作者说初稿很快，难的是打磨：断掉的路、浮空的树都要拿照片一处处对。电脑差的会卡。",
+      "like": "S059",
+      "likeSay": "同样是方块拼出来的小世界",
+      "dateOf": "作者发帖那天",
+      "checkedAt": "2026-12-25",
+      "review": {
+        "scores": {
+          "clear": 2,
+          "fair": 1,
+          "swap": 2,
+          "worth": 1,
+          "craft": 1
+        },
+        "why": {
+          "clear": "方块城市一眼认得出",
+          "fair": "同一座城能换时间和天气对照，我没有逐项试",
+          "swap": "本库 S059 换成小岛，方块手法仍成立",
+          "worth": "适合讲城市和空间，别的题材用处有限",
+          "craft": "上色前后都清楚，作者说仍有没修好的地方"
+        },
+        "by": "AI 初评，未经人确认",
+        "at": "2026-12-25"
+      }
+    },
+    {
+      "id": "w3",
+      "title": "Vibe coding a bookshelf",
+      "author": "Marius Balaj",
+      "published": "2025-12-27",
+      "links": [
+        {
+          "platform": "balajmarius.com",
+          "url": "https://balajmarius.com/writings/vibe-coding-a-bookshelf-with-claude-code/",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=46420453",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=46420453",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 284,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "作者拍了 470 张自己的书，做成网页书架。书脊有宽有窄，颜色取自封面，滚动时像被手指划过一样歪一下。",
+      "take": "用真东西，留一点不整齐，比排得整整齐齐更动人。",
+      "limits": "只读了文章，没看到书架本身。约九成的书能认对，剩下的手工改。",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w4",
+      "title": "Simon Willison 的四个小游戏",
+      "author": "Simon Willison",
+      "published": "2026-10-28",
+      "links": [
+        {
+          "platform": "simonwillison.net",
+          "url": "https://simonwillison.net/2026/Oct/28/vibe-game-development/",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50273753",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50273753",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 47,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "四个网页小游戏，代码全由 AI 写，他只试玩和提意见。最管用的一句是“让它好玩得多”。",
+      "take": "先做出能玩的，再只提一个感受上的要求。",
+      "limits": "只读了文章。其中一个做了近两天，作者仍说玩法没说服他。",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w5",
+      "title": "水豚送外卖",
+      "author": "leo",
+      "published": "2026-07-13",
+      "links": [
+        {
+          "platform": "wccftech.com",
+          "url": "https://wccftech.com/ios-developer-made-capybara-game-using-vibe-coding-and-won-25000/",
+          "why": ""
+        }
+      ],
+      "heat": [],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "text",
+      "say": "在一座欧洲小城里当水豚送外卖，可以和朋友一起玩。两周做完，画面、声音和代码都由 AI 生成。",
+      "take": "一个反差大的主角，一句话就能让人想看。",
+      "limits": "来源是报道，没找到游戏地址。地图 AI 做不好，最后是手工摆的。",
+      "like": "S162",
+      "likeSay": "同样是低多边形的立体世界",
+      "dateOf": "报道那天",
+      "checkedAt": "2026-12-25"
+    },
+    {
+      "id": "w6",
+      "title": "Kanly",
+      "author": "Piotr Migdał",
+      "published": "2026-11-29",
+      "links": [
+        {
+          "platform": "p.migdal.pl",
+          "url": "https://p.migdal.pl/kanly/",
+          "why": ""
+        },
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50690132",
+          "why": "写明了原作链接"
+        }
+      ],
+      "heat": [
+        {
+          "platform": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50690132",
+          "metric": "得分",
+          "unit": "分",
+          "window": "累计",
+          "value": 216,
+          "at": "2026-12-25",
+          "basis": "Hacker News 公开接口返回的得分"
+        }
+      ],
+      "access": "ok",
+      "block": "",
+      "picked": true,
+      "seen": "page",
+      "say": "学汉字的网页。第一屏只问一件事：你已经认识多少个字。",
+      "take": "开头只问一个问题，马上让人觉得和自己有关。",
+      "limits": "只看了第一屏。和华沙那件是同一位作者。",
+      "dateOf": "作者发帖那天",
+      "checkedAt": "2026-12-25"
+    }
+  ],
+  "claims": [
+    {
+      "text": "AI 写代码，人管取舍",
+      "points": {
+        "w3": "作者写明：“Claude 负责实现，我负责品味”，还删掉了能用但多余的功能",
+        "w2": "作者拿照片一处处对，修断掉的路和浮空的树",
+        "w5": "报道写明：他大部分时间在想点子、做计划和试玩"
+      },
+      "against": [
+        {
+          "work": "w4",
+          "why": "其中的找不同小游戏一次生成就用了，没有再改"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "text": "一个动作，马上看得到回应",
+      "points": {
+        "w1": "画完一条鱼，它就游进鱼缸",
+        "w2": "点一个行人，就能操控这个人",
+        "w3": "滚动时，书脊跟着歪一下"
+      },
+      "against": [],
+      "note": "没有找到反例。互动作品本来就靠回应，这一条更像是入门要求。"
+    },
+    {
+      "text": "拿真东西当材料",
+      "points": {
+        "w3": "自己拍的 470 张书",
+        "w2": "公开的地图、测高和街树数据",
+        "w1": "每条鱼都是访客亲手画的"
+      },
+      "against": [
+        {
+          "work": "w4",
+          "why": "其中一个游戏的画面、剧情、音乐和对白全由模型编"
+        },
+        {
+          "work": "w5",
+          "why": "画面和声音都由 AI 生成"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "text": "主角用反差大的小动物",
+      "points": {
+        "w5": "水豚骑车送外卖",
+        "w4": "南瓜农场里全是小动物"
+      },
+      "against": [],
+      "note": ""
+    }
+  ],
+  "answers": {
+    "borrow": [
+      {
+        "text": "用真东西：自己拍的照片、真实的数据、别人亲手画的。",
+        "works": [
+          "w3",
+          "w1",
+          "w2"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "动一点点就够：滚动时书脊歪一下，就像有手划过。",
+        "works": [
+          "w3"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "要求只有一句话，做完马上有结果。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "“没错，但没有生气”，就换一个真实东西的样子来做。",
+        "works": [
+          "w3"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ],
+    "ways": [
+      {
+        "text": "让人多看一会儿：让人留下点东西。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "让人多看一会儿：给一座能闲逛的城。",
+        "works": [
+          "w2"
+        ],
+        "refs": [
+          "S059"
+        ],
+        "ask": ""
+      },
+      {
+        "text": "让人多看一会儿：放上真正属于自己的东西。",
+        "works": [
+          "w3"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "让人多看一会儿：先问一个关于你的问题。",
+        "works": [
+          "w6"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ],
+    "yours": [
+      {
+        "text": "书单、年度盘点：用真实封面做成一排书脊，讲到谁，谁就歪出来。",
+        "works": [
+          "w3"
+        ],
+        "refs": [],
+        "ask": "做一段盘点，内容是【我的清单】。\n把每一项做成一本书的书脊排在架上，宽窄不一，颜色取自它真实的封面或照片。\n讲到哪一本，那本就向外歪出来，再翻到正面；讲完推回去。\n必须做到：同一时间只有一本在动；推回去后书架和原来一样。\n不要：把书脊做得一样宽，也不要编造封面。",
+        "demo": "shelf"
+      },
+      {
+        "text": "讲一座城或一个空间：搭好方块地图后机位不动，只换时间和天气。",
+        "works": [
+          "w2"
+        ],
+        "refs": [
+          "S059"
+        ],
+        "ask": "用方块搭出【我的地点】，讲三段故事。\n三段用同一个机位，只换时间和天气：清晨、正午、雨夜。\n开头让灰白的楼先立起来，再一片片上色。\n必须做到：三段里楼和路的位置完全一致，观众能认出是同一个地方。\n不要：每段换机位，也不要加现实里没有的地标。"
+      },
+      {
+        "text": "让 AI 改得更好看：先说哪里没生气，再给一个真实动作打比方。",
+        "works": [
+          "w3",
+          "w4"
+        ],
+        "refs": [],
+        "ask": "这一版内容是对的，但没有生气。\n请只改动作，不改文字和排版：让它像【手指划过一排书脊】那样，经过谁，谁就轻轻歪一下再回去。\n改完先给我看最难的那几秒，并说明你改了哪里、哪里没动。"
+      }
+    ],
+    "spread": [
+      {
+        "text": "画鱼那件在好几个网站被转过，得分里有转载带来的人。",
+        "works": [
+          "w1"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "Simon Willison 那篇在这里只有 47 分，不代表没有参考价值。",
+        "works": [
+          "w4"
+        ],
+        "refs": [],
+        "ask": ""
+      },
+      {
+        "text": "“全是 AI 写的”本身就是话题。水豚那篇报道的标题写的是代码行数和奖金，不是好不好玩。",
+        "works": [
+          "w5"
+        ],
+        "refs": [],
+        "ask": ""
+      }
+    ]
+  }
+}
