@@ -43,7 +43,7 @@
 .rs-say { text-wrap: pretty; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
 .rs-no { margin-top: 4px !important; color: var(--accent-crimson); }
 .rs-now { display: grid; justify-items: start; gap: 10px; padding: 16px 18px; background: var(--bg-surface); border-radius: var(--radius-md); }
-.rs-now.is-warn { box-shadow: inset 3px 0 0 var(--accent-crimson); }
+.rs-now.is-warn b { color: var(--accent-crimson); }
 .rs-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .rs-sum { margin: 8px 0 0 !important; font-size: 15px; }
 .rs-ev, .rs-guess, .rs-ruleset, .rs-log, .rs-terms { margin: 0; padding: 0; list-style: none; }
@@ -90,7 +90,7 @@
 .rs-form summary { cursor: pointer; min-height: 28px; }
 .rs-form .rs-inline { display: inline-flex; margin-right: 18px; }
 .rs-form input[type="checkbox"], .rs-form input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-crimson); }
-.rs-dups:not(:empty) { display: grid; gap: 12px; padding: 14px 16px; background: var(--bg-surface); border-radius: var(--radius-md); box-shadow: inset 3px 0 0 var(--accent-crimson); }
+.rs-dups:not(:empty) { display: grid; gap: 12px; padding: 14px 16px; background: var(--bg-surface); border-radius: var(--radius-md); }
 .rs-go .btn { min-width: 160px; justify-content: center; }
 .rs-drop { display: grid; place-content: center; justify-items: center; gap: 14px; min-height: 420px; padding: 32px; text-align: center; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-lg); font-size: 17px; }
 .rs-files { list-style: none; margin: 14px 0 0; padding: 0; }
@@ -141,6 +141,7 @@
 .rs-code li::marker { color: #8B8B95; }
 .rs-code li[data-on] { background: rgba(201, 59, 43, .34); }
 .rs-file { overflow-wrap: anywhere; font-size: 15px; }
+.rs-file a { color: inherit; text-underline-offset: 3px; }
 .rs-quote { margin: 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--line-strong); font-size: 17px; line-height: 1.7; white-space: pre-line; }
 .rs-implist ul { margin: 0; padding: 0; list-style: none; }
 .rs-implist li { padding: 6px 0; }
