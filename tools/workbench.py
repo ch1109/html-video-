@@ -214,12 +214,13 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise api.WorkbenchError("INVALID_JSON", f"JSON 解析失败：{exc}", 400)
 
-    def _serve_file(self, target: Path, *, allow_range: bool = True) -> None:
+    def _serve_file(self, target: Path, *, allow_range: bool = True, mime: str = "", headers: dict[str, str] | None = None) -> None:
         if not target.is_file():
             self._send_json(404, {"ok": False, "code": "NOT_FOUND", "error": "文件不存在"})
             return
         size = target.stat().st_size
-        mime = _guess_mime(target)
+        mime = mime or _guess_mime(target)
+        headers = headers or {"Cache-Control": "no-cache"}
         cors_font = target.suffix.lower() in FONT_CORS_EXTS
         range_hdr = self.headers.get("Range") if allow_range else None
 
@@ -242,7 +243,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
             self.send_header("Content-Length", str(length))
-            self.send_header("Cache-Control", "no-cache")
+            for k, v in headers.items():
+                self.send_header(k, v)
             if cors_font:
                 self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
@@ -254,7 +256,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 self.send_header('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:")
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Length", str(length))
-            self.send_header("Cache-Control", "no-cache")
+            for k, v in headers.items():
+                self.send_header(k, v)
             if cors_font:
                 self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
@@ -351,6 +354,39 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if m and method == "POST":
             from tools import look_api
             self._send_json(200, look_api.act(self.root, m.group(1), self._read_json_body()))
+            return
+        # S34 我的研究室：素材走专用地址并带限制头，/files/ 不提供这个目录。读取也核对来源，防止外部网页冒充本机
+        if path.startswith(("/research/", "/api/research")):
+            _verify_local_origin(self.headers)
+        m = re.fullmatch(r"/research/media/(RS-[0-9]{8}-[0-9]{2,4})/r([0-9]{1,4})/(i[0-9]{1,3})/(file|poster|play)", path)
+        if m and method == "GET":
+            from tools import research_api
+            target, mime = research_api.media(self.root, m.group(1), int(m.group(2)), m.group(3), m.group(4))
+            self._serve_file(target, mime=mime, headers=research_api.HEADERS)
+            return
+        if method == "GET" and path == "/api/research":
+            from tools import research_review
+            self._send_json(200, research_review.listing(self.root, (qs.get("view") or ["all"])[0], (qs.get("q") or [""])[0]))
+            return
+        m = re.fullmatch(r"/api/research/(RS-[0-9]{8}-[0-9]{2,4})", path)
+        if m and method == "GET":
+            from tools import research_review
+            self._send_json(200, research_review.detail(self.root, m.group(1)))
+            return
+        if method == "PUT" and path == "/api/research/upload":
+            from tools import research
+            length = self.headers.get("Content-Length") or ""
+            try:
+                row = research.upload(self.root, self.rfile, int(length) if length.isdigit() else 0, urllib.parse.unquote(self.headers.get("X-File-Name") or ""))
+            except Exception:
+                self.close_connection = True  # 没读完的内容不能留给下一个请求
+                raise
+            self._send_json(200, row)
+            return
+        m = re.fullmatch(r"/api/research/([a-z]+)", path)
+        if m and method == "POST":
+            from tools import research_api
+            self._send_json(200, research_api.act(self.root, m.group(1), self._read_json_body()))
             return
         m = re.fullmatch(r"/api/projects/([^/]+)/look/([a-z]+)", path)
         if m and method == "POST":

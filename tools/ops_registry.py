@@ -888,9 +888,57 @@ def _edit_ops():
                  long=action in ("preview", "render", "separate", "variant"), rest=rest)
 
 
+def _research_ops() -> list[Op]:
+    """S34 我的研究室。Agent 能领取、交回和取用；核对、归档、删除、停止授权只属于用户。"""
+    from tools import research, research_compile, research_review, research_tasks as rt
+    R = (("POST", "/api/research/([a-z]+)"),)
+    sid = {"type": "string", "pattern": r"^RS-\d{8}-\d{2,4}$", "description": "收录编号"}
+    tid = {"type": "string", "pattern": r"^RT-\d{8}-\d{2,4}$", "description": "任务编号"}
+    lease = {"type": "string", "maxLength": 100, "description": "领取时拿到的凭证"}
+    key = {"type": "string", "pattern": r"^[A-Za-z0-9_-]{8,80}$", "description": "自己起一个；重试时用同一个，不会重复"}
+
+    def h_capture(ctx, a):
+        rows = []
+        for f in a.get("files") or []:
+            p = _import_source(ctx, f)
+            with p.open("rb") as fp:
+                rows.append({"uploadId": research.upload(ctx.root, fp, p.stat().st_size, p.name)["uploadId"]})
+        rows += [{"url": u} for u in a.get("links") or []] + [{"text": t} for t in a.get("texts") or []]
+        return research.capture(ctx.root, {k: a[k] for k in ("requestKey", "title", "intent", "exclude", "targets", "focus", "duplicate", "sourceId") if k in a} | {"inputs": rows}, by="agent")
+
+    def h_get(ctx, a):
+        d = research_review.detail(ctx.root, a["sourceId"])
+        out = {k: d[k] for k in ("id", "title", "intent", "exclude", "next", "usable", "names", "note", "cards")}
+        return out | ({"output": research_compile.output(ctx.root, a["sourceId"], a["target"], a.get("rules"), a.get("subject", ""))} if a.get("target") else {})
+
+    return [
+        Op("research.inbox", "用户收录后等着分析的灵感：多少条可领、哪些缺材料或没成", NONE, "read", lambda ctx, a: rt.inbox(ctx.root), rest=(("GET", "/api/research"),)),
+        Op("research.claim", "领取待分析的灵感，一次最多 5 条。返回用户原话、选区、素材位置和写法要求。领取后素材会进入你所用的模型，只在用户说「处理灵感待办」时用",
+           _obj({"limit": {"type": "integer", "minimum": 1, "maximum": rt.MAX_CLAIM}, "ids": {"type": "array", "items": S_STR, "description": "只领这几条，写收录编号或任务编号"}, "agent": {"type": "string", "maxLength": 40, "description": "你是谁，如 Claude Code"}}),
+           "library-add", lambda ctx, a: rt.claim(ctx.root, a.get("agent", "agent"), a.get("limit", rt.MAX_CLAIM), a.get("ids"))),
+        Op("research.renew", "还在分析就续期，每 5 分钟一次。15 分钟没有回音会被收回", _obj({"taskId": tid, "lease": lease}, ("taskId", "lease")), "library-add", lambda ctx, a: rt.renew(ctx.root, a["taskId"], a["lease"])),
+        Op("research.submit", "交回分析结果（research/1），逐条校验、逐条出结果。材料不够就交 needs_input。交回后等用户核对，你不能代为确认",
+           _obj({"items": {"type": "array", "minItems": 1, "maxItems": rt.MAX_CLAIM, "items": _obj({"taskId": tid, "lease": lease, "requestKey": key, "result": {"type": "object"}}, ("taskId", "lease", "requestKey", "result"))}}, ("items",)),
+           "library-add", lambda ctx, a: {"results": rt.submit_many(ctx.root, a["items"])}),
+        Op("research.fail", "做不了时说明原因：临时出错会自动重排，其他情况等用户处理",
+           _obj({"taskId": tid, "lease": lease, "code": {"enum": list(rt.CODES)}, "reason": {"type": "string", "minLength": 1, "maxLength": 300}}, ("taskId", "lease", "code", "reason")), "library-add",
+           lambda ctx, a: rt.fail(ctx.root, a["taskId"], a["lease"], a["code"], a["reason"])),
+        Op("research.search", "找用户确认过、能直接借用的个人规则。可以用用户自己的话搜", _obj({"query": S_STR}), "read", lambda ctx, a: {"items": research_review.find(ctx.root, a.get("query", ""))}, rest=(("GET", "/api/research"),)),
+        Op("research.get", "一条收录的原话、已确认的规则和证据；带 target 时同时给出可直接用的要求",
+           _obj({"sourceId": sid, "target": {"enum": [*research.TARGETS, "terms"]}, "rules": {"type": "array", "items": S_STR}, "subject": {"type": "string", "maxLength": 2000}}, ("sourceId",)), "read", h_get,
+           rest=(("GET", "/api/research/(RS-[0-9]{8}-[0-9]{2,4})"), ("GET", "/research/media/(RS-[0-9]{8}-[0-9]{2,4})/r([0-9]{1,4})/(i[0-9]{1,3})/(file|poster|play)"))),
+        Op("research.capture", "用户在对话里说「把这个存进研究室」时用：收录 inbox/ 或作品目录里的文件、链接或一段话，原话照抄进 intent",
+           _obj({"requestKey": key, "files": {"type": "array", "maxItems": 20, "items": S_STR}, "links": {"type": "array", "maxItems": 20, "items": S_STR}, "texts": {"type": "array", "maxItems": 20, "items": S_STR}, "title": S_STR,
+                 "intent": {"type": "string", "maxLength": 4000}, "exclude": {"type": "array", "items": S_STR}, "targets": {"type": "array", "items": {"enum": list(research.TARGETS)}}, "focus": {"type": "array", "items": {"type": "object"}},
+                 "duplicate": {"enum": ["link", "version", "separate"]}, "sourceId": sid}, ("requestKey",)), "library-add", h_capture, rest=(*R, ("PUT", "/api/research/upload"))),
+        Op("research.review", "核对分析、保存为可复用、退回、改原话和选区、重试、归档、删除、停止授权，导出离线包和导入结果", NONE, "human", None, rest=R,
+           human_reason="哪些算学对了、哪些素材能给谁看，由用户决定；Agent 用 research.submit 交回待核对的结果"),
+    ]
+
+
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_taxonomy
+    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_rules, look_taxonomy
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
@@ -900,7 +948,10 @@ def _look_ops() -> list[Op]:
     selection = {**_obj({
         "entries": {"type": "array", "maxItems": 40, "items": _obj({
             "scope": scope, "style": ref, "effect": ref, "params": {"type": "object"},
-            "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}}, ("asset", "dims"))}}, extra=True)},
+            "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}}, ("asset", "dims"))},
+            "rules": {"type": "array", "maxItems": 20, "description": "单独借用的做法：目录条目（V01-02）或用户在研究室确认过的规则（RS-…@2，rules 写规则编号）",
+                      "items": _obj({"ref": {"type": "string", "pattern": f"^({look_rules.REF.pattern.replace('?P<entry>', '?:').replace('?P<research>', '?:').replace('?P<rev>', '?:')})$"}, "rules": {"type": "array", "items": S_STR}}, ("ref",))}}, extra=True)},
+        "exclude": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 80}, "description": "这次不要什么，如 翻页、黑底"},
         "locks": {"type": "array", "items": _obj({"dim": {"enum": list(look_resolve.LOCKS)}, "asset": ref, "note": S_STR}, ("dim",))},
         "note": {"type": "string", "maxLength": 400}}, ("entries",)),
         "description": "主风格 + 借用维度 + 动效 + 锁定。优先级：锁定 > 时间段 > 镜头 > 幕 > 整部"}
@@ -937,7 +988,7 @@ def _look_ops() -> list[Op]:
            lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SENT][0-9]{3,5})"),
            ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5})\\.html"))),
         Op("library.entry", "目录里一个条目的方法、怎么认、对应的样例和可复制要求。编号如 M01-02；没有样例会写明",
-           _obj({"entryId": {"type": "string", "pattern": look_catalog.ENTRY_RE.pattern}, "task": {"type": "string", "maxLength": 2000}}, ("entryId",)), "read", h_entry, rest=L),
+           _obj({"entryId": {"type": "string", "pattern": f"^(?:{look_catalog.ENTRY_RE.pattern})$"}, "task": {"type": "string", "maxLength": 2000}}, ("entryId",)), "read", h_entry, rest=L),
         Op("library.coverage", "34 个库各有多少条目、多少有样例、多少只有文字", NONE, "read", lambda ctx, a: {"libraries": look_catalog.coverage(ctx.root)}, rest=L),
         Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
            _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent}), "read", lib_op("recommend"), rest=L),
@@ -962,7 +1013,7 @@ def _look_ops() -> list[Op]:
         Op("look.preview", "试算一份选择：会改什么、保留什么、有何冲突，以及最终指令全文。不写文件",
            _obj({**pid, "selection": selection, "external": S_BOOL}, ("projectId", "selection")), "read", proj_op("preview"), rest=P),
         Op("look.apply", "按用户的明确要求为作品应用风格选择（保存为新一版，可撤销）；有冲突会拒绝",
-           _obj({**pid, "selection": selection, "baseRevision": S_INT}, ("projectId", "selection", "baseRevision")), "project", proj_op("apply"), rest=P),
+           _obj({**pid, "selection": selection, "baseRevision": S_INT, "requestKey": {"type": "string", "maxLength": 80, "description": "断网重试时用同一个键，不会重复保存"}}, ("projectId", "selection", "baseRevision")), "project", proj_op("apply"), rest=P),
         Op("look.undo", "撤销最近一次风格选择", _obj({**pid, "baseRevision": S_INT}, ("projectId", "baseRevision")), "project", proj_op("undo"), rest=P),
         Op("look.redo", "恢复刚撤销的风格选择", _obj({**pid, "baseRevision": S_INT}, ("projectId", "baseRevision")), "project", proj_op("redo"), rest=P),
         Op("look.context", "作品的视觉创作指令全文（studio.brief 带 projectId 时已包含）。external=true 给别的工具用：展开编号、附动效源码",
@@ -1260,6 +1311,7 @@ def _build() -> dict[str, Op]:
                       job_actions=(action,)))
     ops.extend(_edit_ops())
     ops.extend(_look_ops())
+    ops.extend(_research_ops())
     table = {o.id: o for o in ops}
     assert len(table) == len(ops), "操作 id 重复"
     return table
@@ -1279,7 +1331,8 @@ SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "s
                             "project.create", "project.clone", "studio.doctor", "studio.sync_registry",
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
-                            "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose"})
+                            "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose",
+                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

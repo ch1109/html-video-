@@ -71,6 +71,8 @@ def safe_resolve(root: Path, rel_path: str) -> Path:
         for part in rel_resolved.parts
     ):
         raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"符号链接指向禁止路径：{rel_path}", 403)
+    if rel_resolved.parts and rel_resolved.parts[0].casefold() == "research":  # 私人研究室只走自己的地址，那里会查归属和授权
+        raise WorkbenchError("PATH_OUT_OF_BOUNDS", f"禁止访问：{rel_path}", 403)
     return target
 
 
