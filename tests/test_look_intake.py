@@ -157,8 +157,8 @@ def test_windows_do_not_overlap_and_stay_put(env):
     root, work, out = env
     p = json.loads((ROOT / "library/production/plan.json").read_text("utf-8"))
     write_plan(root, p["tasks"])
-    for b in "3456789":
-        intake.brief(root, work, b)
+    for b in sorted({t["batch"] for t in p["tasks"] if t["batch"] >= 3}):  # 含两位数批次
+        intake.brief(root, work, str(b))
     ids = [t["id"] for t in p["tasks"] if t["batch"] >= 3 and not p["types"][t["type"]].get("off")]
     look = lambda: {i: [f.name for f in (work / "发给Gemini").glob("*.txt") if f". {i} " in f.read_text("utf-8")] for i in ids}
     first = look()
@@ -167,6 +167,13 @@ def test_windows_do_not_overlap_and_stay_put(env):
     done.write_text("G301 完成", "utf-8")
     intake.table(root, work)
     assert look() == {**first, "G301": []}
+
+
+def test_two_digit_batches_do_not_mix_with_one_digit():
+    """查批次 1 不能带出 10–13；编号 G1001 只对应一个任务。"""
+    assert {t["batch"] for t in intake.tasks(ROOT, "1")} == {1}
+    assert {t["batch"] for t in intake.tasks(ROOT, "10")} == {10} and len(intake.tasks(ROOT, "10")) == 12
+    assert [t["id"] for t in intake.tasks(ROOT, "G1001")] == ["G1001"]
 
 
 def test_open_tasks_are_written_in_detail():
@@ -263,7 +270,7 @@ def test_progress_follows_delivery(env):
 def test_samples_say_why_worth_using():
     """样例要让人看完就明白为什么值得用。已有风格补图的说明在库里，不重复写。"""
     p = json.loads((ROOT / "library/production/plan.json").read_text("utf-8"))
-    bare = [f"{t['id']} {x['name']}" for t in p["tasks"] if (t["batch"] and t["type"] in ("html", "image", "pair-image") or t["batch"] >= 7) for x in t["items"] if not x.get("why")]
+    bare = [f"{t['id']} {x['name']}" for t in p["tasks"] if (t["batch"] and t["type"] in ("html", "image", "pair-image") or t["batch"] >= 7 and t["type"] != "text") for x in t["items"] if not x.get("why")]
     assert not bare
 
 

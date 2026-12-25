@@ -3,33 +3,11 @@
 每条的“看完要明白、必须看得到、最容易做错”都写在这里，不再拆到 details.py。由 build_plan.py 调用 load()。
 """
 
-REAL = "真实照片，自然颜色，没有插画感。"
+from shapes import make
 
 
 def load(add, pic):
-    def old(target, name, look, a, b, why, check, trap):
-        """已有风格补两张真实示例：同一种画法，两个不同主体。a、b 是（主体，画面）。"""
-        return {"target": target, "name": name, "say": "两张图用同一种画法，主体和地点完全不同。按各自的画面描述做，不要把一张改成另一张。",
-                "why": why, "check": check, "trap": trap,
-                "files": [pic(k, "example", s, f"{look}。画面内容：{w}") for k, (s, w) in zip("ab", (a, b))]}
-
-    def new(name, sub, say, look, a, b, why, check, trap):
-        """新增画风：两个不同主体。"""
-        x = old("", name, look, a, b, why, check, trap)
-        x.pop("target")
-        return {**x, "sub": sub, "say": say}
-
-    def shot(name, sub, say, names, scene, one, two, first, why, check, trap, roles=("example", "example"), ratios=("16:9", "16:9")):
-        """同一场景的两张对照。"""
-        return {"name": name, "sub": sub, "say": say, "why": why, "check": check, "first": first, "trap": trap,
-                "files": [pic(k, r, n, f"{REAL}场景：{scene}。这一张：{w}", q) for k, r, n, w, q in zip("ab", roles, names, (one, two), ratios)]}
-
-    def demo(name, sub, say, scene, how, why, check, trap):
-        return {"name": name, "sub": sub, "say": say, "why": why, "check": check, "how": how, "trap": trap,
-                "files": [{"key": "h", "role": "video", "ext": "html", "subject": name, "prompt": scene}]}
-
-    def words(name, sub, say, how, trap):
-        return {"name": name, "sub": sub, "say": say, "how": how, "trap": trap, "files": []}
+    old, new, shot, demo, words = make(pic)
 
     # ================================================================ 批次 5：叙事文字与案例线索
     link = "每条写清：完整链接、标题、发布者、发布年份、时长、能不能不登录就看。看到的内容至少写三处，每处带秒数或滚动位置，写画面里什么东西怎么动。最后用一句话写值得学的一个做法。优先选作者本人或官方页面，不选转载、合集和搬运。三条不要来自同一个发布者"
