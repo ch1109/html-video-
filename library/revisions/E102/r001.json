@@ -1,0 +1,30 @@
+{
+  "id": "E102",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "几何拼贴",
+    "action": "圆、三角、方块带着颜色飞进来，拼成下一张",
+    "constraint": "别用在：纪实题材",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "创意",
+    "tags": [
+      "转场",
+      "创意"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/GeometricCollage.glsl"
+    ]
+  }
+}

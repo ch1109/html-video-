@@ -1,0 +1,45 @@
+{
+  "id": "OS-video-shotcraft",
+  "name": "150 个产品片镜头",
+  "url": "https://github.com/Vincentwei1021/video-shotcraft",
+  "commit": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+  "types": [
+    "C",
+    "H",
+    "I"
+  ],
+  "use": "把产品宣传片常用镜头写成可复用的 Remotion 组件和说明",
+  "value": "镜头语言讲得细，和 mg-styles 是同一位作者",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "Apache-2.0。可商用、可修改；再分发要保留许可证和 NOTICE，并注明改过哪里",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "audio",
+      "state": "unknown",
+      "what": "声音和部分镜头有单独出处说明，没有逐个核实，不使用",
+      "from": "ATTRIBUTION.md（4 处）",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "工作台部分安装时会执行脚本，没有安装",
+  "deps": [
+    "remotion"
+  ],
+  "limits": [
+    "依赖 Remotion，受它的人数条件约束",
+    "默认是英文软件界面题材"
+  ],
+  "next": "挑五个镜头跑起来看效果",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过说明和镜头目录，没有运行"
+  },
+  "parts": []
+}

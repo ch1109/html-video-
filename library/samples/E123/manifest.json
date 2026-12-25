@@ -1,0 +1,112 @@
+{
+  "id": "E123",
+  "title": "手写圈注",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E123"
+  ],
+  "vendor": [],
+  "duration": 5.5,
+  "poster": 4.6,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "JavaScript"
+  ],
+  "grade": "applied",
+  "note": "荧光笔抹过、红笔圈住、拉一条箭头写上一句话，像有人在旁边讲给你听",
+  "fit": "账单、合同、截图、政策原文里的重点",
+  "unfit": "满屏都是重点，或画面本身已经很花",
+  "source": {
+    "open": "OS-hyperframes",
+    "file": "registry/components/hw-callout-circle、vox-annotate",
+    "commit": "c2ba85df19ff84b7581aa8d787fb58ca1100131c",
+    "author": "HeyGen",
+    "license": "Apache-2.0",
+    "changed": "笔迹改成有轻重的墨带；荧光笔正片叠底；可圈任意元素；手写体改用中文"
+  },
+  "fonts": [
+    "LXGW Marker Gothic"
+  ],
+  "params": [
+    {
+      "key": "title",
+      "label": "单据标题",
+      "type": "text",
+      "max": 12,
+      "default": "十二月对账单"
+    },
+    {
+      "key": "note",
+      "label": "右侧小字",
+      "type": "text",
+      "max": 16,
+      "default": "示例，单位：元"
+    },
+    {
+      "key": "rows",
+      "label": "明细（一行一条：名称 | 金额）",
+      "type": "text",
+      "max": 160,
+      "default": "货款 | 18,200\n平台佣金 | 2,730\n广告费 | 3,460\n退货运费 | 1,980\n仓储费 | 1,150"
+    },
+    {
+      "key": "sumName",
+      "label": "合计的叫法",
+      "type": "text",
+      "max": 8,
+      "default": "到手"
+    },
+    {
+      "key": "sum",
+      "label": "合计",
+      "type": "text",
+      "max": 12,
+      "default": "8,880"
+    },
+    {
+      "key": "pick",
+      "label": "荧光笔划哪一行（写名称）",
+      "type": "text",
+      "max": 12,
+      "default": "广告费"
+    },
+    {
+      "key": "say",
+      "label": "手写的那句话",
+      "type": "text",
+      "max": 16,
+      "default": "到手不到一半"
+    },
+    {
+      "key": "desk",
+      "label": "桌面",
+      "type": "color",
+      "default": "#2f5a57"
+    },
+    {
+      "key": "paper",
+      "label": "纸张",
+      "type": "color",
+      "default": "#fbf7ec"
+    },
+    {
+      "key": "pen",
+      "label": "红笔",
+      "type": "color",
+      "default": "#d8321f"
+    },
+    {
+      "key": "marker",
+      "label": "荧光笔",
+      "type": "color",
+      "default": "#ffe24a"
+    }
+  ]
+}

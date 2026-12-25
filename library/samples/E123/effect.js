@@ -1,0 +1,22 @@
+/* 手写圈注。“一笔画完、抬笔再写字、线条轻轻抖”的编排改自 HyperFrames 的 hw-callout-circle、vox-annotate（Apache-2.0，HeyGen，c2ba85df19）。
+ * 改动：笔迹改成有轻重的墨带（起笔细、中段粗、收笔尖），可直接圈页面上的任意元素；荧光笔用正片叠底，不糊字。
+ * create({ root, w, h, marks: [{ kind: "circle|underline|highlight|arrow|cross", box, to?, at, sec?, color, size, seed }] }) → seek(t)，box 与 to 用画布坐标 */
+AVSLook.effect("E123", {
+  create({ root, w, h, marks, boil = 1, scale = 1 }) {
+    const { el, clamp, rng, lerp } = AVSLook, layer = (blend) => { const c = el(root, { position: "absolute", left: 0, top: 0, width: w, height: h, mixBlendMode: blend, pointerEvents: "none" }, null, "canvas"); c.width = w * scale; c.height = h * scale; const g = c.getContext("2d"); g.scale(scale, scale); return g; };
+    const wash = layer("multiply"), ink = layer("normal"), TAU = Math.PI * 2;
+    const noise = (seed) => { const r = rng(seed), k = Array.from({ length: 4 }, (_, i) => [r() * TAU, (r() - .5) * 2 / (i + 1), i + 1]); return (s) => k.reduce((a, [p, m, f]) => a + Math.sin(s * f * TAU + p) * m, 0) / 2; };
+    const shapes = {
+      circle: ({ x, y, w: W, h: H }, n, s) => { const a = -2.35 + s * TAU * 1.13, d = lerp(-.035, .055, s); return [x + W / 2 + Math.cos(a) * W * (.5 + d + n(s) * .018), y + H / 2 + Math.sin(a) * H * (.5 + d * 1.6 + n(s + .37) * .03)]; },
+      underline: ({ x, y, w: W, h: H }, n, s) => [x + W * lerp(-.02, 1.03, s), y + H + n(s) * H * .06 - Math.sin(s * Math.PI) * H * .05],
+      highlight: ({ x, y, w: W, h: H }, n, s) => [x + W * lerp(-.015, 1.02, s), y + H * .54 + n(s) * H * .04],
+      cross: ({ x, y, w: W, h: H }, n, s) => (s < .5 ? [x + W * s * 2, y + H * s * 2 + n(s) * H * .03] : [x + W * (1 - (s - .5) * 2), y + H * (s - .5) * 2 + n(s) * H * .03]),
+      arrow: ({ x, y }, n, s, [tx, ty]) => { const k = Math.min(1, s / .78), dx = tx - x, dy = ty - y, L = Math.hypot(dx, dy) || 1, bend = Math.sin(k * Math.PI) * L * .17; if (s <= .78) return [x + dx * k - dy / L * bend, y + dy * k + dx / L * bend + n(s) * L * .008]; const back = Math.atan2(dy, dx) - .52 + Math.PI, q = (s - .78) / .22, side = q < .5 ? -.48 : .48, r = L * .16 * (q < .5 ? 1 - q * 2 : (q - .5) * 2); return [tx + Math.cos(back + side) * r, ty + Math.sin(back + side) * r]; },
+    };
+    const build = marks.map((m, i) => { const poses = [0, 1, 2].map((p) => { const base = noise((m.seed || 11) + i * 31), jit = noise(500 + p * 71 + i), N = m.kind === "circle" ? 120 : 70; return Array.from({ length: N + 1 }, (_, j) => shapes[m.kind](m.box, (s) => base(s) + jit(s) * .16 * boil * (p ? 1 : 0), j / N, m.to || [0, 0])); }); return { ...m, poses, sec: m.sec || { circle: .62, underline: .34, highlight: .42, arrow: .5, cross: .4 }[m.kind] }; });
+    const stroke = (g, pts, k, size, color, flat) => { const n = pts.length - 1, end = k * n; g.fillStyle = color; g.strokeStyle = color; if (flat) { g.lineWidth = size; g.lineCap = "butt"; g.lineJoin = "round"; g.beginPath(); pts.forEach((p, i) => { if (i <= end) i ? g.lineTo(...p) : g.moveTo(...p); }); const i = Math.floor(end); if (i < n) g.lineTo(lerp(pts[i][0], pts[i + 1][0], end - i), lerp(pts[i][1], pts[i + 1][1], end - i)); g.stroke(); return; }
+      const L = [], R = []; for (let i = 0; i <= Math.min(n, Math.ceil(end)); i++) { const f = Math.min(i, end), a = Math.floor(f), b = Math.min(n, a + 1), x = lerp(pts[a][0], pts[b][0], f - a), y = lerp(pts[a][1], pts[b][1], f - a), q = pts[Math.min(n, a + 1)], p = pts[Math.max(0, a - 1)], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 1, s = f / n, wd = size / 2 * (.42 + .58 * Math.sin(Math.min(1, s * 1.15 + .06) * Math.PI) ** .55) * (1 + .12 * Math.sin(s * 23)); L.push([x - dy / d * wd, y + dx / d * wd]); R.unshift([x + dy / d * wd, y - dx / d * wd]); }
+      if (L.length < 2) return; g.beginPath(); [...L, ...R].forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill(); const tip = L.at(-1), tip2 = R[0]; g.beginPath(); g.arc((tip[0] + tip2[0]) / 2, (tip[1] + tip2[1]) / 2, Math.max(.6, Math.hypot(tip[0] - tip2[0], tip[1] - tip2[1]) / 2), 0, TAU); g.fill(); };
+    return { ends: build.map((m) => m.at + m.sec), seek(t) { for (const g of [wash, ink]) g.clearRect(0, 0, w, h); for (const m of build) { const x = clamp((t - m.at) / m.sec); if (x <= 0) continue; const k = x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2, pose = m.poses[Math.floor(t * 7) % 3]; if (m.kind === "highlight") stroke(wash, pose, k, m.box.h * .82, m.color, true); else stroke(ink, pose, k, m.size, m.color); } } };
+  },
+});

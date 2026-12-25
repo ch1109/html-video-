@@ -1,0 +1,103 @@
+{
+  "id": "E069",
+  "title": "震动硬切",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E069"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "镜头剧烈抖动几下，最狠的那一下切过去。适合撞击、惊讶、鼓点最重的地方。",
+  "fit": "撞击、惊讶、鼓点最重的地方",
+  "unfit": "连续使用，看着会晕",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/CameraShake.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N122/example-461281d3.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N061/example-017543aa.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "strength",
+      "label": "震动幅度",
+      "type": "number",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "key": "jolts",
+      "label": "抖几下",
+      "type": "number",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "key": "split",
+      "label": "色彩错位",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    }
+  ]
+}

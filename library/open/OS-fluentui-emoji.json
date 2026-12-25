@@ -1,0 +1,57 @@
+{
+  "id": "OS-fluentui-emoji",
+  "name": "微软立体表情图形",
+  "url": "https://github.com/microsoft/fluentui-emoji",
+  "commit": "1ffb34c752ecf5d402f04cfb4b392c77f57c54bc",
+  "types": [
+    "B"
+  ],
+  "use": "一千五百多个表情，有立体、彩色、平面等版本",
+  "value": "彩色矢量版加白边就是很好的贴纸，配讲解片很合适",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "clear",
+      "what": "图形文件同为 MIT",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "只有图片，没有可执行内容",
+  "deps": [],
+  "limits": [
+    "没有咖啡豆、计算器等物件，缺的要自己画",
+    "人物表情过于常见，正式内容里少用"
+  ],
+  "next": "按常用题材整理一套讲解贴纸",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "下载全部彩色矢量图，烘焙成贴纸并放进成片里看过"
+  },
+  "parts": [
+    {
+      "name": "贴纸图形",
+      "file": "assets/*/Color/",
+      "ran": {
+        "file": "OS-fluentui-emoji/run.jpg",
+        "sha256": "768ab9c756dcdd5817f07b126db6d088b44a1ad6013d1d9a0b1a72fa7288a8ea",
+        "at": "2026-12-25",
+        "saw": "烘焙成带白边的贴纸后放进成片，放大到半屏仍然清楚"
+      },
+      "adapted": {
+        "file": "OS-fluentui-emoji/adapted.jpg",
+        "sha256": "ebf89f7f5d605ff838f43cf611bbdd33783afe9a1adfd68a4fd55e1278206f55",
+        "at": "2026-12-25",
+        "asset": "E122"
+      }
+    }
+  ]
+}

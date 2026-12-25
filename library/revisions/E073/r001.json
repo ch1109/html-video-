@@ -1,0 +1,30 @@
+{
+  "id": "E073",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "光条扫过",
+    "action": "一条强光像玻璃反光一样扫过去，经过的地方换成新画面",
+    "constraint": "别用在：粗糙手工质感的内容",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "光学",
+    "tags": [
+      "转场",
+      "光学"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/LightWipe.glsl"
+    ]
+  }
+}

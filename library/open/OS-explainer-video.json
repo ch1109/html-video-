@@ -1,0 +1,55 @@
+{
+  "id": "OS-explainer-video",
+  "name": "132 种讲解片风格",
+  "url": "https://github.com/doorlessai/explainer-video",
+  "commit": "54f8e68ff3c52dd3625be3bac966ed9ecfcc5336",
+  "types": [
+    "C",
+    "H",
+    "I"
+  ],
+  "use": "每种风格有说明和可播放的网页样片",
+  "value": "覆盖面很广，能快速比较风格；深度不如 mg-styles",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "reference",
+      "what": "部分风格直接以知名频道或品牌命名，只作研究，不照抄其标识和角色",
+      "from": "styles/",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "没有安装脚本",
+  "deps": [
+    "ffmpeg"
+  ],
+  "limits": [
+    "不少风格是在模仿某个频道，用之前要改到认不出来源"
+  ],
+  "next": "优先改造战场地图（换成路线或流程）和黑洞（换成科普题材）",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机断网运行了黑洞、古战场地图、火柴人投票、3D 机构四种样片，每支看四个时间点"
+  },
+  "parts": [
+    {
+      "name": "讲解样片",
+      "file": "styles/*/demo/index.html",
+      "ran": {
+        "file": "OS-explainer-video/run.jpg",
+        "sha256": "05579607061679a54aa39e84d0d64cc30c40482bb8965a0f20d0da970a07909a",
+        "at": "2026-12-25",
+        "saw": "黑洞的光线弯曲和战场阵型变化都清楚，信息和画面贴合；火柴人和 3D 机构也完整可播"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "E092",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "水雾",
+    "action": "冷玻璃蒙上水汽，水珠往下淌，擦开后换了画面",
+    "constraint": "别用在：炎热干燥的场景",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "光学",
+    "tags": [
+      "转场",
+      "光学"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/Condensation.glsl"
+    ]
+  }
+}

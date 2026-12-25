@@ -1,0 +1,31 @@
+{
+  "id": "E121",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:40:07",
+  "by": "agent",
+  "basis": "source",
+  "note": "改自开源组件，重写内容、版式并支持中文",
+  "patch": {
+    "name": "翻牌屏",
+    "action": "字牌一格一格往前翻，从左到右依次落定，过一会儿整屏更新",
+    "constraint": "一行不超过 14 个字，停稳后至少留 1 秒",
+    "lib": "M01",
+    "sub": "文字",
+    "tech": [
+      "DOM",
+      "CSS 3D"
+    ],
+    "tags": [
+      "翻牌",
+      "状态",
+      "信息动画"
+    ],
+    "origin": "开源资源 HyperFrames",
+    "license": "Apache-2.0，改自 HeyGen HyperFrames",
+    "links": [
+      "https://github.com/heygen-com/hyperframes/tree/c2ba85df19ff84b7581aa8d787fb58ca1100131c/registry"
+    ]
+  }
+}

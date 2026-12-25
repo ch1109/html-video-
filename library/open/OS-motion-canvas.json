@@ -1,0 +1,34 @@
+{
+  "id": "OS-motion-canvas",
+  "name": "Motion Canvas 讲解动画引擎",
+  "url": "https://github.com/motion-canvas/motion-canvas",
+  "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+  "types": [
+    "G"
+  ],
+  "use": "用代码写讲解动画，自带时间轴编辑器",
+  "value": "代码讲解、公式和图示类做得好",
+  "judge": "引擎，只研究",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "安装时会执行 husky，没有安装",
+  "deps": [
+    "vite"
+  ],
+  "limits": [
+    "又一套独立工程，和现有导出流程重复"
+  ],
+  "next": "只研究官方例子的编排方法",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过说明、示例目录和许可证，没有运行"
+  },
+  "parts": []
+}

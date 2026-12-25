@@ -1,0 +1,100 @@
+{
+  "id": "E119",
+  "title": "照片墙掠过",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E119"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "拉远才发现画面是一整面照片墙里的一张，掠过去停在另一张。适合合集、用户作品、很多人很多事。",
+  "fit": "合集、用户作品、很多人很多事",
+  "unfit": "只有两张画面、撑不起一面墙",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/WallFlyby.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S144/example-1e264673.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S144/example-714732d9.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 2.0
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "tilt",
+      "label": "倾斜",
+      "type": "number",
+      "min": 0,
+      "max": 45,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "key": "pullBack",
+      "label": "拉远",
+      "type": "number",
+      "min": 1.4,
+      "max": 3.5,
+      "step": 0.1,
+      "default": 2.3
+    },
+    {
+      "key": "wallColor",
+      "label": "墙的颜色",
+      "type": "color",
+      "default": "#edebe3"
+    }
+  ]
+}

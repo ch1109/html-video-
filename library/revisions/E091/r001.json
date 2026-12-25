@@ -1,0 +1,30 @@
+{
+  "id": "E091",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "切面玻璃",
+    "action": "画面隔着一块多面玻璃，每个小面先后翻到下一张",
+    "constraint": "别用在：人脸特写，会被切碎",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "光学",
+    "tags": [
+      "转场",
+      "光学"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/FacetedGlass.glsl"
+    ]
+  }
+}

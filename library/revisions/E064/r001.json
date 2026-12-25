@@ -1,0 +1,30 @@
+{
+  "id": "E064",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "甩镜上抬",
+    "action": "镜头快速往上抬，边缘带一点色散，落到更高更远的画面",
+    "constraint": "别用在：前后画面没有高低关系",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "运动",
+    "tags": [
+      "转场",
+      "运动"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/WhipTilt.glsl"
+    ]
+  }
+}

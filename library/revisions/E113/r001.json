@@ -1,0 +1,30 @@
+{
+  "id": "E113",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "倒计时片头",
+    "action": "老电影的指针转一圈，三、二、一，正片开始",
+    "constraint": "别用在：片子中段频繁使用",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "创意",
+    "tags": [
+      "转场",
+      "创意"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/FilmLeader.glsl"
+    ]
+  }
+}

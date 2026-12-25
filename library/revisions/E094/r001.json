@@ -1,0 +1,30 @@
+{
+  "id": "E094",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "注水升起",
+    "action": "新画面像液体一样从下面涨上来，水面在晃，还有气泡",
+    "constraint": "别用在：静态严肃的内容",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "材质",
+    "tags": [
+      "转场",
+      "材质"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/LiquidFill.glsl"
+    ]
+  }
+}

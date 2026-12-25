@@ -1,0 +1,44 @@
+{
+  "id": "OS-sakuga-vfx",
+  "name": "日式动画冲击特效",
+  "url": "https://github.com/finktheartist/sakuga-vfx",
+  "commit": "32ff1acf808b23ef773b5d3e753b584fb4d17e20",
+  "types": [
+    "E"
+  ],
+  "use": "按钮、开关等 31 个控件，触发时炸出烟、碎块、速度线和拟声字",
+  "value": "冲击感和变形节奏很专业，拟声字是矢量路径",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "没有依赖，也没有安装脚本",
+  "deps": [],
+  "limits": [
+    "为网页点击设计，要拆成按时间触发的特效层",
+    "拟声字是日文，中文要另画"
+  ],
+  "next": "取烟团、碎块、速度线三种做成强调特效",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机断网打开按钮示例并触发，看过爆开的连续八帧"
+  },
+  "parts": [
+    {
+      "name": "冲击爆开",
+      "file": "button/index.html",
+      "ran": {
+        "file": "OS-sakuga-vfx/run.jpg",
+        "sha256": "1aa011319fd43b38a06cc5f256bcb12bcbd03fb7159dc2bc273d68f7c7691b41",
+        "at": "2026-12-25",
+        "saw": "点击后放射线、拟声字、碎片和烟依次出现再散掉，是日式动画的冲击画法；原例是网页按钮，要改成按时间控制"
+      }
+    }
+  ]
+}

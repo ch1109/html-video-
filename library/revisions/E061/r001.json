@@ -1,0 +1,30 @@
+{
+  "id": "E061",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:14",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "甩镜横扫",
+    "action": "镜头猛地一甩，糊成一片，再停稳时已经在下一个地方",
+    "constraint": "别用在：安静抒情的段落",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "运动",
+    "tags": [
+      "转场",
+      "运动"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/WhipPan.glsl"
+    ]
+  }
+}

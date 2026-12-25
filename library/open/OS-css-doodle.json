@@ -1,0 +1,45 @@
+{
+  "id": "OS-css-doodle",
+  "name": "用几行样式生成图案",
+  "url": "https://github.com/css-doodle/css-doodle",
+  "commit": "4e3f3182557799c043eea65614990bd89b81105d",
+  "types": [
+    "F",
+    "E"
+  ],
+  "use": "用很短的规则生成重复图案和动态背景",
+  "value": "做背景纹样很快，变化多",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "terms",
+      "what": "MPL-2.0。可商用；改过它自己的源文件就要公开那几个文件，自己写的图案不受影响",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "没有安装脚本",
+  "deps": [],
+  "limits": [
+    "随机结果每次不同，进视频前要固定种子",
+    "只做图案，不做叙事"
+  ],
+  "next": "配几套中式纹样当片头底图",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机断网写了三段图案，看过它们动起来的样子"
+  },
+  "parts": [
+    {
+      "name": "几何图案",
+      "file": "src/",
+      "ran": {
+        "file": "OS-css-doodle/run.jpg",
+        "sha256": "427f9c269f107f816a293c7b009ecfd0a1ed7bb8db9c28929b4f8c1b7c8c838d",
+        "at": "2026-12-25",
+        "saw": "半圆拼花、旋转线圈、几何阵列都会动，适合做片头背景；用的是网页自己的动画，要改成按时间控制"
+      }
+    }
+  ]
+}

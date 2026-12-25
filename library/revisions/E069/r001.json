@@ -1,0 +1,30 @@
+{
+  "id": "E069",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "震动硬切",
+    "action": "镜头剧烈抖动几下，最狠的那一下切过去",
+    "constraint": "别用在：连续使用，看着会晕",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "运动",
+    "tags": [
+      "转场",
+      "运动"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/CameraShake.glsl"
+    ]
+  }
+}

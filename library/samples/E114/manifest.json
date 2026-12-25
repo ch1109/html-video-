@@ -1,0 +1,91 @@
+{
+  "id": "E114",
+  "title": "老电视关机",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E114"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "画面收成一条亮线、一个亮点，再像开机一样展开。适合复古、游戏、结束与重启。",
+  "fit": "复古、游戏、结束与重启",
+  "unfit": "需要连贯的叙事",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/TvTurnOff.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S025/example-ce3cbe22.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S024/example-ce731806.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.2
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "color",
+      "label": "黑屏颜色",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "glow",
+      "label": "亮度",
+      "type": "number",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ]
+}

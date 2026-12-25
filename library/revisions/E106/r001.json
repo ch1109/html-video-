@@ -1,0 +1,30 @@
+{
+  "id": "E106",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "漫画速度线",
+    "action": "速度线从四周射向中心，冲过去就是下一格",
+    "constraint": "别用在：安静内容",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "创意",
+    "tags": [
+      "转场",
+      "创意"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/SpeedLines.glsl"
+    ]
+  }
+}

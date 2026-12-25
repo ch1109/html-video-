@@ -1,0 +1,36 @@
+{
+  "id": "OS-motion",
+  "name": "Motion 动画库",
+  "url": "https://github.com/motiondivision/motion",
+  "commit": "95c12c662dafdc03a923567d930a132b33e585f4",
+  "types": [
+    "F",
+    "G"
+  ],
+  "use": "React 网页动画库",
+  "value": "弹簧参数成熟，主要给网页交互用",
+  "judge": "引擎，只研究",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE.md",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "安装时会执行构建脚本，没有安装",
+  "deps": [
+    "react"
+  ],
+  "limits": [
+    "付费示例不在仓库里",
+    "按真实时间播放，不适合直接导出视频"
+  ],
+  "next": "暂不接入",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过说明和许可证，没有运行"
+  },
+  "parts": []
+}

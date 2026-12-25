@@ -1,0 +1,98 @@
+{
+  "id": "OS-mg-styles-15",
+  "name": "15 种动态图形风格成片",
+  "url": "https://github.com/Vincentwei1021/mg-styles-15",
+  "commit": "e57d80ae94a0d0e3ab426d8393bb08c66e6d33d6",
+  "types": [
+    "D",
+    "B",
+    "C",
+    "H"
+  ],
+  "use": "15 支完整成片，各有源码、创作提示词、配乐脚本和评分表",
+  "value": "同时给出成片、源码、提示词和做法，画质是这批里最高的；整支片可以拆开换内容",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "audio",
+      "state": "clear",
+      "what": "乐器采样来自 VCSL，CC0",
+      "from": "README.md 第 142 行",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "clear",
+      "what": "HDRI、纸纹、照片、地图为 CC0 或公有领域；两支片的字形轮廓是 OFL",
+      "from": "README.md 第 142 行",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "font",
+      "state": "reference",
+      "what": "字体不在仓库里，名单中有几款授权不同；我们改用自己核对过的 OFL 字体",
+      "from": "assets/fonts/README.md",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "没有安装脚本。渲染器会启动本机 Chrome 和 ffmpeg，配乐是 Python 离线合成",
+  "deps": [
+    "puppeteer-core",
+    "ffmpeg",
+    "Python：numpy、scipy、soundfile、numba、pedalboard"
+  ],
+  "limits": [
+    "每支片的时间表和内容写死在一个网页里，换内容要重写一遍",
+    "pedalboard 是 GPLv3，只当本机工具用，不随作品分发",
+    "缺字体时直接黑屏，要先补字体"
+  ],
+  "next": "按同样做法改造拼贴、平涂、包豪斯、等距四支，给风格库当完整样片",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "逐支看过仓库自带的 15 支成片；在本机断网渲染了拼贴、扁平矢量、包豪斯和回形针四支，读过回形针那支和配乐的源码"
+  },
+  "parts": [
+    {
+      "name": "整套样片",
+      "file": "demos/",
+      "ran": {
+        "file": "OS-mg-styles-15/run.jpg",
+        "sha256": "af09c12eef4b3b27356f741f427fc353cf5cfc8f8cfc780a783e18e454f8fe34",
+        "at": "2026-12-25",
+        "saw": "拼贴、扁平矢量、包豪斯三支从头到尾都能按时间渲染；构图、字体和节奏统一，明显高于库里原有样片"
+      }
+    },
+    {
+      "name": "大画布一镜到底",
+      "file": "demos/19-paperclip/",
+      "ran": {
+        "file": "OS-mg-styles-15/paperclip.jpg",
+        "sha256": "b6a422c869391ff75cd6c8928a9ee84c20702b757f08cc3df789d934ff9720a7",
+        "at": "2026-12-25",
+        "saw": "一块大画布，镜头从标题移到元素周期表、再到产地地图，最后拉远发现全在一部手机里"
+      },
+      "adapted": {
+        "file": "OS-mg-styles-15/sticker-receipt.jpg",
+        "sha256": "2a95badc5b070090db96c608ff7c173403f2cf8f805bab2489e7658d1cb9150c",
+        "at": "2026-12-25",
+        "asset": "S240"
+      },
+      "used": {
+        "file": "OS-mg-styles-15/used-margin.jpg",
+        "sha256": "738c9fe909fd640de5a333c22dde385f7ef43d0f8b9ee259b506be97f2927c11",
+        "at": "2026-12-26",
+        "project": "PROJECT-S35-MARGIN",
+        "version": "v002",
+        "saw": "跨境卖家账目，30 秒，带中文旁白和按新账目重做的音效"
+      }
+    }
+  ]
+}

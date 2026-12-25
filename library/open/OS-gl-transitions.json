@@ -1,0 +1,1005 @@
+{
+  "id": "OS-gl-transitions",
+  "name": "着色器转场合集",
+  "url": "https://github.com/gl-transitions/gl-transitions",
+  "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+  "types": [
+    "E"
+  ],
+  "use": "约 500 个网页图形转场，每个是一段独立小程序",
+  "value": "质量稳定、参数清楚、每个文件自带作者和许可证，一个播放底座就能跑全部",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "仓库 MIT；每个转场文件另写了作者和许可证，只收标明 MIT 等宽松许可的文件",
+      "from": "LICENSE 与各 .glsl 文件头",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "reference",
+      "what": "预览图片来源不一，没有使用，换成自己的画面",
+      "from": "preview-images/CREDITS.md",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "纯着色器代码，不联网、不执行命令",
+  "deps": [
+    "WebGL"
+  ],
+  "limits": [
+    "输入是两张画面，不含声音",
+    "要接两段视频时，前后各留出转场时长",
+    "少数效果在竖版上会变形，已在说明里写明"
+  ],
+  "next": "其余约 440 个可按同一张表继续加",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "501 个全部渲过两帧总览，候选再看六帧连续画面，挑出 60 个"
+  },
+  "parts": [
+    {
+      "name": "甩镜横扫",
+      "file": "transitions/WhipPan.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E061"
+      }
+    },
+    {
+      "name": "焦外化入",
+      "file": "transitions/BokehDissolve.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E062"
+      }
+    },
+    {
+      "name": "撕纸",
+      "file": "transitions/PaperTear.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E063"
+      }
+    },
+    {
+      "name": "甩镜上抬",
+      "file": "transitions/WhipTilt.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E064"
+      }
+    },
+    {
+      "name": "旋转甩镜",
+      "file": "transitions/WhipSpin.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E065"
+      }
+    },
+    {
+      "name": "冲刺推近",
+      "file": "transitions/CrossZoom.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E066"
+      }
+    },
+    {
+      "name": "跃迁加速",
+      "file": "transitions/WarpSpeed.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E067"
+      }
+    },
+    {
+      "name": "立柱遮挡",
+      "file": "transitions/ParallaxPush.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E068"
+      }
+    },
+    {
+      "name": "震动硬切",
+      "file": "transitions/CameraShake.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E069"
+      }
+    },
+    {
+      "name": "胶片漏光",
+      "file": "transitions/FilmBurn.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E070"
+      }
+    },
+    {
+      "name": "镜头眩光",
+      "file": "transitions/LensFlare.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E071"
+      }
+    },
+    {
+      "name": "光束穿透",
+      "file": "transitions/LightRays.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E072"
+      }
+    },
+    {
+      "name": "光条扫过",
+      "file": "transitions/LightWipe.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E073"
+      }
+    },
+    {
+      "name": "过曝化入",
+      "file": "transitions/BloomDissolve.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E074"
+      }
+    },
+    {
+      "name": "光缝扫描",
+      "file": "transitions/SlitScan.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E075"
+      }
+    },
+    {
+      "name": "孔明灯",
+      "file": "transitions/SkyLanterns.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E076"
+      }
+    },
+    {
+      "name": "折信",
+      "file": "transitions/PaperFold.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E077"
+      }
+    },
+    {
+      "name": "卷页",
+      "file": "transitions/InvertedPageCurl.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E078"
+      }
+    },
+    {
+      "name": "翻书",
+      "file": "transitions/BookFlip.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E079"
+      }
+    },
+    {
+      "name": "揉成纸团",
+      "file": "transitions/Crumple.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-1.jpg",
+        "sha256": "de3f5109a358782827470a887065564522ab982a486eb7207a93b75d7e10fbdd",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-1.jpg",
+        "sha256": "d6ed07f07ac3c44d378e48e2fffdb39c2b8e247ceeb2b172c0ae4ae887595f4c",
+        "at": "2026-12-25",
+        "asset": "E080"
+      }
+    },
+    {
+      "name": "丝网套印",
+      "file": "transitions/ScreenPrintWipe.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E081"
+      }
+    },
+    {
+      "name": "网点变换",
+      "file": "transitions/Halftone.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E082"
+      }
+    },
+    {
+      "name": "拍立得落下",
+      "file": "transitions/Snapshot.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E083"
+      }
+    },
+    {
+      "name": "定格推片",
+      "file": "transitions/StopMotion.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E084"
+      }
+    },
+    {
+      "name": "素描成像",
+      "file": "transitions/SketchDissolve.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E085"
+      }
+    },
+    {
+      "name": "照片显影",
+      "file": "transitions/PhotoDevelop.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E086"
+      }
+    },
+    {
+      "name": "水彩晕开",
+      "file": "transitions/WatercolorDissolve.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E087"
+      }
+    },
+    {
+      "name": "大笔刷过",
+      "file": "transitions/BrushWipe.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E088"
+      }
+    },
+    {
+      "name": "墨染",
+      "file": "transitions/InkBleed.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E089"
+      }
+    },
+    {
+      "name": "长虹玻璃",
+      "file": "transitions/ReededGlass.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E090"
+      }
+    },
+    {
+      "name": "切面玻璃",
+      "file": "transitions/FacetedGlass.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E091"
+      }
+    },
+    {
+      "name": "水雾",
+      "file": "transitions/Condensation.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E092"
+      }
+    },
+    {
+      "name": "液态折射",
+      "file": "transitions/Refraction.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E093"
+      }
+    },
+    {
+      "name": "注水升起",
+      "file": "transitions/LiquidFill.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E094"
+      }
+    },
+    {
+      "name": "海浪漫过",
+      "file": "transitions/ShoreWash.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E095"
+      }
+    },
+    {
+      "name": "水滴涟漪",
+      "file": "transitions/WaterDrop.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E096"
+      }
+    },
+    {
+      "name": "穿云而下",
+      "file": "transitions/CloudDive.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E097"
+      }
+    },
+    {
+      "name": "水银聚拢",
+      "file": "transitions/Quicksilver.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E098"
+      }
+    },
+    {
+      "name": "烟雾散开",
+      "file": "transitions/SmokeDissolve.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E099"
+      }
+    },
+    {
+      "name": "同心色环",
+      "file": "transitions/CircleBurst.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-2.jpg",
+        "sha256": "706158b181092df7d0fc21c42edc5fd13e283d6e1bb1d4cab79813b6cdb43c1e",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-2.jpg",
+        "sha256": "0e979bd3c2bed6915b36303fae0c0213771cb578668082d78073f3c2da0afbb6",
+        "at": "2026-12-25",
+        "asset": "E100"
+      }
+    },
+    {
+      "name": "色板横扫",
+      "file": "transitions/ColorPanelWipe.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E101"
+      }
+    },
+    {
+      "name": "几何拼贴",
+      "file": "transitions/GeometricCollage.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E102"
+      }
+    },
+    {
+      "name": "色片滑过",
+      "file": "transitions/Gels.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E103"
+      }
+    },
+    {
+      "name": "杂志分格",
+      "file": "transitions/LayoutGrid.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E104"
+      }
+    },
+    {
+      "name": "冲击帧",
+      "file": "transitions/ImpactFrames.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E105"
+      }
+    },
+    {
+      "name": "漫画速度线",
+      "file": "transitions/SpeedLines.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E106"
+      }
+    },
+    {
+      "name": "漫画分格",
+      "file": "transitions/ComicPanels.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E107"
+      }
+    },
+    {
+      "name": "一刀切开",
+      "file": "transitions/SlashSplit.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E108"
+      }
+    },
+    {
+      "name": "玻璃碎裂",
+      "file": "transitions/Shatter.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E109"
+      }
+    },
+    {
+      "name": "风化成沙",
+      "file": "transitions/Disintegrate.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E110"
+      }
+    },
+    {
+      "name": "花瓣掠过",
+      "file": "transitions/PetalGust.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E111"
+      }
+    },
+    {
+      "name": "胶片走带",
+      "file": "transitions/FilmStrip.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E112"
+      }
+    },
+    {
+      "name": "倒计时片头",
+      "file": "transitions/FilmLeader.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E113"
+      }
+    },
+    {
+      "name": "老电视关机",
+      "file": "transitions/TvTurnOff.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E114"
+      }
+    },
+    {
+      "name": "录像带跟踪",
+      "file": "transitions/VhsTracking.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E115"
+      }
+    },
+    {
+      "name": "像素拖曳",
+      "file": "transitions/PixelStretch.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E116"
+      }
+    },
+    {
+      "name": "投影亮起",
+      "file": "transitions/ProjectorThrow.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E117"
+      }
+    },
+    {
+      "name": "画廊移步",
+      "file": "transitions/Gallery.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E118"
+      }
+    },
+    {
+      "name": "照片墙掠过",
+      "file": "transitions/WallFlyby.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E119"
+      }
+    },
+    {
+      "name": "大幕拉开",
+      "file": "transitions/Tableau.glsl",
+      "ran": {
+        "file": "OS-gl-transitions/run-3.jpg",
+        "sha256": "901db5d8894ed6d4afc2cc5e9936672620fdf65bd40c8118a22836a8f89cc5f5",
+        "at": "2026-12-25",
+        "saw": "六帧连续画面"
+      },
+      "adapted": {
+        "file": "OS-gl-transitions/adapted-3.jpg",
+        "sha256": "35fec8cd010d068a4f8869dc529592dfce303813fbffdfb4ba714e68d2df7922",
+        "at": "2026-12-25",
+        "asset": "E120"
+      }
+    }
+  ]
+}

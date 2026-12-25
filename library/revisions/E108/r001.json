@@ -1,0 +1,30 @@
+{
+  "id": "E108",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "一刀切开",
+    "action": "刀光斜着划过，画面分成两半错开滑走",
+    "constraint": "别用在：温和的内容",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "遮罩",
+    "tags": [
+      "转场",
+      "遮罩"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/SlashSplit.glsl"
+    ]
+  }
+}

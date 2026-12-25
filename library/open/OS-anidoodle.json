@@ -1,0 +1,59 @@
+{
+  "id": "OS-anidoodle",
+  "name": "会自己画出来的 32 种手绘画风",
+  "url": "https://github.com/alexgreensh/anidoodle",
+  "commit": "4c782c89199ed27ab6394b9b1a744eb61e9fc159",
+  "types": [
+    "C",
+    "E",
+    "H"
+  ],
+  "use": "用代码画插画，每种画风都带“一笔一笔画出来”的过程影片",
+  "value": "手绘质感和作画过程很难从零写出来，适合绘本、历史、讲解类短片",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "Apache-2.0。可商用、可修改；再分发要保留许可证和 NOTICE，并注明改过哪里；仓库有 NOTICE",
+      "from": "LICENSE、NOTICE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "audio",
+      "state": "credit",
+      "what": "可选声音包里 OpenAIR 的混响需要按 CC BY 署名，没有使用",
+      "from": "NOTICE",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "没有安装脚本；依赖用不执行脚本的方式装在隔离区",
+  "deps": [
+    "esbuild",
+    "playwright-core",
+    "three（只有三维画风用）"
+  ],
+  "limits": [
+    "画什么由程序写死，换主体等于重新画一张",
+    "单帧绘制慢，预计每支片要几分钟到十几分钟",
+    "说明文档很长，提示词部分只作研究，不引入本项目规则"
+  ],
+  "next": "挑两三种画风做一支中文题材的作画过程片",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机断网渲染了风格墙、狐狸剪纸和机械图的作画过程、会游的锦鲤，每帧两次结果一致；读过引擎说明"
+  },
+  "parts": [
+    {
+      "name": "手绘画风与作画过程",
+      "file": "src/hosts/",
+      "ran": {
+        "file": "OS-anidoodle/run.jpg",
+        "sha256": "9148b57aa2df9106de2f50e1e6eceb7be60a821df80a9aa00ca4dc379265f176",
+        "at": "2026-12-25",
+        "saw": "一面墙能看到三十多种画风；狐狸从天空、山、树一层层画出来，机械图先勾线再上色，锦鲤在水里摆尾"
+      }
+    }
+  ]
+}

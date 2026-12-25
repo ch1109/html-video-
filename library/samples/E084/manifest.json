@@ -1,0 +1,100 @@
+{
+  "id": "E084",
+  "title": "定格推片",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E084"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "像拍定格动画，纸片一顿一顿被推走，下一张推进来。适合手工、教学、儿童内容。",
+  "fit": "手工、教学、儿童内容",
+  "unfit": "要丝滑高级的片子",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/StopMotion.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S044/example-6703cd47.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S044/example-bd65e9da.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.8
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "steps",
+      "label": "一共几格",
+      "type": "number",
+      "min": 6,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "key": "jitter",
+      "label": "抖动",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "key": "backColor",
+      "label": "桌面颜色",
+      "type": "color",
+      "default": "#ccb58f"
+    }
+  ]
+}

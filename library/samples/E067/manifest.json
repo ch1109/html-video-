@@ -1,0 +1,100 @@
+{
+  "id": "E067",
+  "title": "跃迁加速",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E067"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "星光从中心拉成长线，像飞船进入超光速。适合跳到很远的地方或未来。",
+  "fit": "跳到很远的地方或未来",
+  "unfit": "写实、日常的内容",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/WarpSpeed.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S017/example-ca525fc7.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S017/example-56102824.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "streaks",
+      "label": "光线数量",
+      "type": "number",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "default": 160
+    },
+    {
+      "key": "strength",
+      "label": "力度",
+      "type": "number",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    {
+      "key": "streakColor",
+      "label": "光线颜色",
+      "type": "color",
+      "default": "#c7e0ff"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "OS-hyperframes",
+  "name": "HyperFrames 片段与组件",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "commit": "c2ba85df19ff84b7581aa8d787fb58ca1100131c",
+  "types": [
+    "G",
+    "C",
+    "E",
+    "H"
+  ],
+  "use": "网页做视频的框架，附 213 个片段和 240 个组件",
+  "value": "项目已经在用它的引擎；地图、图表、手写标注、翻牌这些组件可以直接挑",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "Apache-2.0。可商用、可修改；再分发要保留许可证和 NOTICE，并注明改过哪里",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "font",
+      "state": "clear",
+      "what": "内置字体为 OFL",
+      "from": "子目录 OFL.txt",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "unknown",
+      "what": "演示图片来源见 CREDITS，没有逐张核实，不使用",
+      "from": "CREDITS.md",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "安装时会执行 lefthook，一律跳过；自带匿名统计，已关闭。只经 tools/_hf.py 的白名单命令运行",
+  "deps": [
+    "gsap",
+    "three"
+  ],
+  "limits": [
+    "组件里的英文示例文案和品牌名必须换掉",
+    "多数组件偏宣传片口味，能直接用的约十来个"
+  ],
+  "next": "地图航线、代码高亮、划重点字幕",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "452 个能播放的全部在本机渲染看过"
+  },
+  "parts": [
+    {
+      "name": "翻牌屏",
+      "file": "registry/blocks/split-flap-board",
+      "ran": {
+        "file": "OS-hyperframes/split-flap.jpg",
+        "sha256": "1822aceebce8959a1067903ab987c86ca18731bf2f6b46a93408ddcbaabd77bf",
+        "at": "2026-12-25",
+        "saw": "英文航班牌逐格翻动，叶片越落越快"
+      },
+      "adapted": {
+        "file": "OS-hyperframes/split-flap-zh.jpg",
+        "sha256": "24f1636a309f49349c057e56a6e7c8f1112bca5db28ee2ba713101157b9baaa7",
+        "at": "2026-12-25",
+        "asset": "E121"
+      }
+    },
+    {
+      "name": "排名赛跑",
+      "file": "registry/blocks/bar-chart-race",
+      "ran": {
+        "file": "OS-hyperframes/bar-race.jpg",
+        "sha256": "829f66fcab6987300038b0d13be9bd47e2d66723b3d1b4ca4dfaa0732c2041a5",
+        "at": "2026-12-25",
+        "saw": "条形图随年份变长并换名次"
+      },
+      "adapted": {
+        "file": "OS-hyperframes/bar-race-zh.jpg",
+        "sha256": "7f7159e045bbe90201bf055ac981d51f2e3ee45654f9d91034897bbf275c5a42",
+        "at": "2026-12-25",
+        "asset": "E122"
+      }
+    },
+    {
+      "name": "手写圈注",
+      "file": "registry/components/vox-annotate",
+      "ran": {
+        "file": "OS-hyperframes/annotate.jpg",
+        "sha256": "c93fc499551a75a91983ae3dedf17b9abaa28e9fc9a5c407cdebccbc91e6c09f",
+        "at": "2026-12-25",
+        "saw": "荧光笔、圈和连线依次画出，再出小字"
+      },
+      "adapted": {
+        "file": "OS-hyperframes/annotate-zh.jpg",
+        "sha256": "69d236a98f0e89accf2295978216b14aff9a06c02aceef4791d20093ba43ed55",
+        "at": "2026-12-25",
+        "asset": "E123"
+      }
+    }
+  ]
+}

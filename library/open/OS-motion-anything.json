@@ -1,0 +1,48 @@
+{
+  "id": "OS-motion-anything",
+  "name": "动效配方合集",
+  "url": "https://github.com/nexu-io/motion-anything",
+  "commit": "767de73ce1c1d32e6bd190d93c7ca74d849c0c5e",
+  "types": [
+    "E",
+    "I",
+    "H"
+  ],
+  "use": "四百多个网页动效配方，带搜索和说明",
+  "value": "分类清楚，找思路快；画面质量高低不一",
+  "judge": "暂缓",
+  "rights": [
+    {
+      "part": "code",
+      "state": "terms",
+      "what": "Apache-2.0。可商用、可修改；再分发要保留许可证和 NOTICE，并注明改过哪里；其中 35 个效果经原作者许可移植，要逐个核对来源后才能用",
+      "from": "LICENSE、ATTRIBUTION.md",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "没有安装脚本",
+  "deps": [
+    "各配方不同"
+  ],
+  "limits": [
+    "很多是网页悬停效果，和视频关系不大",
+    "收进来之前要逐条看出处"
+  ],
+  "next": "不优先改造",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机打开图集，里面只列出一个效果；其余配方只读过文字"
+  },
+  "parts": [
+    {
+      "name": "效果图集",
+      "file": "gallery/index.html",
+      "ran": {
+        "file": "OS-motion-anything/run.jpg",
+        "sha256": "06ba407d2d1239d73bf58c3a6cb45921c59c4e7833d34019ccb08c0f5e3de7f4",
+        "at": "2026-12-25",
+        "saw": "图集里只有一个点赞爆开的例子，质量普通"
+      }
+    }
+  ]
+}

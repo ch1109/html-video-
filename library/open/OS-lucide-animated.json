@@ -1,0 +1,43 @@
+{
+  "id": "OS-lucide-animated",
+  "name": "会动的线条图标",
+  "url": "https://github.com/pqoqubbw/icons",
+  "commit": "c7324af9a2c391b3f9e99694ba6e2b9650603e44",
+  "types": [
+    "B",
+    "E"
+  ],
+  "use": "几百个 Lucide 图标，悬停时各有一段小动作",
+  "value": "图标齐全、动作克制，讲解片里常用",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "clear",
+      "what": "图标本身来自 Lucide，ISC 许可",
+      "from": "README.md",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "完整网站工程，含服务端代码，只读源码不运行整站",
+  "deps": [
+    "react",
+    "motion"
+  ],
+  "limits": [
+    "动作写给鼠标悬停，要改成按时间触发"
+  ],
+  "next": "挑讲解常用的二十来个改成按时间播放",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过图标目录和许可证，没有运行"
+  },
+  "parts": []
+}

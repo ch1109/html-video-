@@ -1,0 +1,100 @@
+{
+  "id": "E113",
+  "title": "倒计时片头",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E113"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 4.2,
+  "poster": 2.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "老电影的指针转一圈，三、二、一，正片开始。适合开场、揭晓、放映。",
+  "fit": "开场、揭晓、放映",
+  "unfit": "片子中段频繁使用",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/FilmLeader.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N173/example-03d0d38f.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/N173/example-db724b59.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 3.0
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "count",
+      "label": "从几开始数",
+      "type": "number",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "key": "wear",
+      "label": "胶片磨损",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "key": "leaderColor",
+      "label": "底色",
+      "type": "color",
+      "default": "#ccc7bd"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "E121",
+  "title": "翻牌屏",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E121"
+  ],
+  "vendor": [],
+  "duration": 7,
+  "poster": 2.9,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "JavaScript"
+  ],
+  "grade": "applied",
+  "note": "一格一格往前翻，字从左到右依次落定，过一会儿整屏更新状态",
+  "fit": "状态播报、倒计时、名单揭晓、前后两次对比",
+  "unfit": "长句子，或要一眼读完的内容",
+  "source": {
+    "open": "OS-hyperframes",
+    "file": "registry/blocks/split-flap-board/split-flap-board.html",
+    "commit": "c2ba85df19ff84b7581aa8d787fb58ca1100131c",
+    "author": "HeyGen",
+    "license": "Apache-2.0",
+    "changed": "支持中文、多行和两页更新；重点词换色；数字格只翻数字；版面重做"
+  },
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "max": 10,
+      "default": "今日货运"
+    },
+    {
+      "key": "note",
+      "label": "右上小字",
+      "type": "text",
+      "max": 14,
+      "default": "示例数据"
+    },
+    {
+      "key": "page1",
+      "label": "第一屏（一行一条，最多 5 行）",
+      "type": "text",
+      "max": 90,
+      "default": "洛杉矶 12箱 在途中\n汉 堡  8箱 在途中\n悉 尼  5箱 待出库\n东 京 20箱 在途中"
+    },
+    {
+      "key": "page2",
+      "label": "第二屏",
+      "type": "text",
+      "max": 90,
+      "default": "洛杉矶 12箱 已到港\n汉 堡  8箱 清关中\n悉 尼  5箱 在途中\n东 京 20箱 已签收"
+    },
+    {
+      "key": "hot",
+      "label": "要换颜色的词（顿号分开）",
+      "type": "text",
+      "max": 30,
+      "default": "已到港、已签收"
+    },
+    {
+      "key": "flap",
+      "label": "每翻一张用时（秒）",
+      "type": "number",
+      "min": 0.05,
+      "max": 0.14,
+      "step": 0.005,
+      "default": 0.075
+    },
+    {
+      "key": "wall",
+      "label": "墙面",
+      "type": "color",
+      "default": "#2c3a3a"
+    },
+    {
+      "key": "cell",
+      "label": "牌面",
+      "type": "color",
+      "default": "#1b1f20"
+    },
+    {
+      "key": "ink",
+      "label": "字色",
+      "type": "color",
+      "default": "#f3ecdc"
+    },
+    {
+      "key": "hotColor",
+      "label": "重点色",
+      "type": "color",
+      "default": "#ffbf47"
+    }
+  ]
+}

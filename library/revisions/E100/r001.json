@@ -1,0 +1,30 @@
+{
+  "id": "E100",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "同心色环",
+    "action": "三个纯色圆从中间接连炸开，最后一个洞里露出新画面",
+    "constraint": "别用在：写实电影感",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "基础",
+    "tags": [
+      "转场",
+      "基础"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/CircleBurst.glsl"
+    ]
+  }
+}

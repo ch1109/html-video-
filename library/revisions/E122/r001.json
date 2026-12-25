@@ -1,0 +1,30 @@
+{
+  "id": "E122",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:40:07",
+  "by": "agent",
+  "basis": "source",
+  "note": "改自开源组件，重写内容、版式并支持中文",
+  "patch": {
+    "name": "排名赛跑",
+    "action": "多条数据随时间变长，数值相交时换名次，领先者变色",
+    "constraint": "数字必须有来源；示例要写明",
+    "lib": "M01",
+    "sub": "数据",
+    "tech": [
+      "DOM"
+    ],
+    "tags": [
+      "排名",
+      "数据",
+      "信息动画"
+    ],
+    "origin": "开源资源 HyperFrames",
+    "license": "Apache-2.0，改自 HeyGen HyperFrames",
+    "links": [
+      "https://github.com/heygen-com/hyperframes/tree/c2ba85df19ff84b7581aa8d787fb58ca1100131c/registry"
+    ]
+  }
+}

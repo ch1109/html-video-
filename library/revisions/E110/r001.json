@@ -1,0 +1,30 @@
+{
+  "id": "E110",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "风化成沙",
+    "action": "画面从一侧碎成细沙，被风吹散",
+    "constraint": "别用在：开心热闹的内容",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "材质",
+    "tags": [
+      "转场",
+      "材质"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/Disintegrate.glsl"
+    ]
+  }
+}

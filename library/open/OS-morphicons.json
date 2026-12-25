@@ -1,0 +1,51 @@
+{
+  "id": "OS-morphicons",
+  "name": "图标平滑变形",
+  "url": "https://github.com/guillermolg00/morphicons",
+  "commit": "8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df",
+  "types": [
+    "E"
+  ],
+  "use": "让一个图标的线条直接变成另一个图标",
+  "value": "点位匹配做得好，适合讲解里“从这个变成那个”",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "clear",
+      "what": "演示用的图标来自各图标库，按各自许可；本项目只用自己核过的图形",
+      "from": "README.md",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "没有安装脚本",
+  "deps": [],
+  "limits": [
+    "只适合线条图标，不适合有填色的插画"
+  ],
+  "next": "改成视频里的图标接力，用在步骤或对比之间",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机用它的核心算法和自带图标跑了四组变形；它自己的演示面板缺图标包，没有打开成功"
+  },
+  "parts": [
+    {
+      "name": "图标变形",
+      "file": "src/core/",
+      "ran": {
+        "file": "OS-morphicons/run.jpg",
+        "sha256": "23555c8c27f3a412c78522c9471f52d014986057c35bb18aed24a741c3eda9ae",
+        "at": "2026-12-25",
+        "saw": "咖啡杯变相机、猫变火箭，线条一路连着变过去；由进度值直接算出形状，能逐帧控制"
+      }
+    }
+  ]
+}

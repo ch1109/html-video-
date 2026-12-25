@@ -1,0 +1,30 @@
+{
+  "id": "E090",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "长虹玻璃",
+    "action": "一块竖纹玻璃横着滑过去，画面被切成细条再合拢",
+    "constraint": "别用在：画面里有要读的字",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "光学",
+    "tags": [
+      "转场",
+      "光学"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/ReededGlass.glsl"
+    ]
+  }
+}

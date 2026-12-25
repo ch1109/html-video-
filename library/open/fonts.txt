@@ -1,0 +1,31 @@
+# 可商用的开放字体（全部 SIL OFL 1.1）。文件不进 git，用 tools/open_fonts.py fetch 按固定版本取回，sha256 记在 media/fonts/open.json。
+# 家族名 | 字重 | 本机文件名 | 来源仓库里的路径 | 气质 | 适合
+@https://github.com/google/fonts ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9 ofl
+Noto Sans SC VF | 100 900 | NotoSansSC-VF.ttf | notosanssc/NotoSansSC[wght].ttf | 干净、中性，粗细可以连续变 | 正文、讲解、需要中间字重的标题
+Noto Serif SC | 200 900 | NotoSerifSC-VF.ttf | notoserifsc/NotoSerifSC[wght].ttf | 端正、有书卷气 | 文化、历史、引用原文
+ZCOOL KuaiLe | 400 | ZCOOLKuaiLe-Regular.ttf | zcoolkuaile/ZCOOLKuaiLe-Regular.ttf | 圆润、俏皮 | 美食、儿童、综艺花字
+ZCOOL QingKe HuangYou | 400 | ZCOOLQingKeHuangYou-Regular.ttf | zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf | 又高又瘦、有力 | 海报大标题、促销
+ZCOOL XiaoWei | 400 | ZCOOLXiaoWei-Regular.ttf | zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf | 细长、文艺 | 品牌、生活方式
+Long Cang | 400 | LongCang-Regular.ttf | longcang/LongCang-Regular.ttf | 随手写的行书 | 手写批注、日记
+Ma Shan Zheng | 400 | MaShanZheng-Regular.ttf | mashanzheng/MaShanZheng-Regular.ttf | 毛笔楷书、厚重 | 国风、招牌、节日
+LXGW Marker Gothic | 400 | LXGWMarkerGothic-Regular.ttf | lxgwmarkergothic/LXGWMarkerGothic-Regular.ttf | 记号笔手写 | 白板讲解、便利贴、字幕强调
+Anton | 400 | Anton-Regular.ttf | anton/Anton-Regular.ttf | 又窄又黑 | 英文和数字大标题
+Bebas Neue | 400 | BebasNeue-Regular.ttf | bebasneue/BebasNeue-Regular.ttf | 高瘦、海报感 | 数字、片名
+Unbounded | 200 900 | Unbounded-VF.ttf | unbounded/Unbounded[wght].ttf | 宽而圆、未来感 | 科技品牌
+Outfit | 100 900 | Outfit-VF.ttf | outfit/Outfit[wght].ttf | 几何、干净 | 品牌名、界面
+Sora | 100 800 | Sora-VF.ttf | sora/Sora[wght].ttf | 几何、现代 | 产品、界面
+Archivo | 100 900 | Archivo-VF.ttf | archivo/Archivo[wdth,wght].ttf | 结实、报刊感 | 数据、标题
+Poppins | 600 | Poppins-SemiBold.ttf | poppins/Poppins-SemiBold.ttf | 圆而亲切 | 品牌、按钮
+Poppins | 900 | Poppins-Black.ttf | poppins/Poppins-Black.ttf | 圆而有力 | 大标题
+Instrument Serif | 400 | InstrumentSerif-Regular.ttf | instrumentserif/InstrumentSerif-Regular.ttf | 优雅的细衬线 | 杂志、品牌
+Cormorant Garamond | 300 700 | CormorantGaramond-VF.ttf | cormorantgaramond/CormorantGaramond[wght].ttf | 古典、纤细 | 奢侈品、文学
+Fraunces | 100 900 | Fraunces-VF.ttf | fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf | 软软的老式衬线 | 食品、复古品牌
+Mr Dafoe | 400 | MrDafoe-Regular.ttf | mrdafoe/MrDafoe-Regular.ttf | 八十年代连笔 | 合成波、复古片名
+Caveat | 400 700 | Caveat-VF.ttf | caveat/Caveat[wght].ttf | 英文手写 | 批注、手账
+Chakra Petch | 600 | ChakraPetch-SemiBold.ttf | chakrapetch/ChakraPetch-SemiBold.ttf | 切角、机械 | 游戏、科幻界面
+Rajdhani | 600 | Rajdhani-SemiBold.ttf | rajdhani/Rajdhani-SemiBold.ttf | 方正、仪表感 | 平视界面、数据
+Rajdhani | 700 | Rajdhani-Bold.ttf | rajdhani/Rajdhani-Bold.ttf | 方正、仪表感 | 平视界面、数据
+JetBrains Mono | 100 800 | JetBrainsMono-VF.ttf | jetbrainsmono/JetBrainsMono[wght].ttf | 等宽、理性 | 代码、编号、数据
+Press Start 2P | 400 | PressStart2P-Regular.ttf | pressstart2p/PressStart2P-Regular.ttf | 八位机像素 | 游戏、怀旧
+VT323 | 400 | VT323-Regular.ttf | vt323/VT323-Regular.ttf | 老终端 | 录像带、监控
+Inter | 100 900 | Inter-VF.ttf | inter/Inter[opsz,wght].ttf | 清楚、中性 | 小号数字和界面，不拿来做标题

@@ -1,0 +1,82 @@
+{
+  "id": "E078",
+  "kind": "effect",
+  "revision": 2,
+  "base": 1,
+  "at": "2026-12-25T23:23:29",
+  "by": "agent",
+  "basis": "human",
+  "note": "按挑选表和说明表更新",
+  "patch": {
+    "name": "卷页",
+    "action": "右上角卷起来，像翻过一页挂历",
+    "constraint": "别用在：科技题材",
+    "sub": "材质",
+    "spec": {
+      "claims": {
+        "oneLine": "observed",
+        "plain": "observed",
+        "build": "source",
+        "phases": "source",
+        "fit": "inferred"
+      },
+      "oneLine": "右上角卷起来，像翻过一页挂历",
+      "aliases": [
+        "掀日历",
+        "卷起一页",
+        "翻挂历"
+      ],
+      "plain": "右上角先翘起，纸卷成筒往左下方滚过去，背面是灰白纸面，下面露出新画面。",
+      "core": [
+        "能看见纸的背面",
+        "卷筒有阴影"
+      ],
+      "mistakes": [
+        "科技题材配它显得过时",
+        "卷得太慢，挡住新画面"
+      ],
+      "traits": {
+        "dir": "left",
+        "space": "layered",
+        "focus": "moving",
+        "tone": "mid",
+        "tempo": "steady"
+      },
+      "build": [
+        "「卷页」默认 1.3 秒，前后各留一段正常画面",
+        "可调：没有专属可调项；另外都能改时长和快慢"
+      ],
+      "phases": [
+        {
+          "from": 0,
+          "to": 0.319,
+          "action": "前一张画面"
+        },
+        {
+          "from": 0.319,
+          "to": 0.681,
+          "action": "右上角卷起来，像翻过一页挂历"
+        },
+        {
+          "from": 0.681,
+          "to": 1,
+          "action": "后一张画面"
+        }
+      ],
+      "fit": {
+        "types": "画册、日历、一章讲完",
+        "seconds": "0.8 到 2.0 秒"
+      },
+      "unfit": [
+        "科技题材"
+      ],
+      "checks": [
+        "「卷页」开始前是完整的前一张，结束后是完整的后一张",
+        "能看见纸的背面"
+      ],
+      "limits": [
+        "用两张静止画面渲染；接两段视频时，前一段末尾和后一段开头要各留出转场时长"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "E083",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "拍立得落下",
+    "action": "闪光一亮，画面变成一张照片，歪着掉下去",
+    "constraint": "别用在：镜头里没有值得留念的瞬间",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "创意",
+    "tags": [
+      "转场",
+      "创意"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/Snapshot.glsl"
+    ]
+  }
+}

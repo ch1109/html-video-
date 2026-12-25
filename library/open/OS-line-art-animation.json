@@ -1,0 +1,47 @@
+{
+  "id": "OS-line-art-animation",
+  "name": "活动的线稿街景",
+  "url": "https://github.com/JDhruv14/line-art-animation",
+  "commit": "f9be468823ce9efa763be038dca1a90077d2404e",
+  "types": [
+    "E",
+    "H"
+  ],
+  "use": "一条日式老街的线稿，人走、船过、太阳落山，全部是矢量图",
+  "value": "线条统一、细节多、能连续播放；适合片头、旁白底图和安静的叙事",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "没有安装脚本；仓库附带的技能和服务配置已改名，不会被自动加载",
+  "deps": [
+    "TypeScript 编译"
+  ],
+  "limits": [
+    "街景是整幅写死的，换成别的地方要重画",
+    "按真实时间播放，进视频前要改成按给定时间取画面"
+  ],
+  "next": "改成可按时间导出，招牌换中文",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机断网运行了街景和走路的人两个例子"
+  },
+  "parts": [
+    {
+      "name": "线稿街景",
+      "file": "examples/",
+      "ran": {
+        "file": "OS-line-art-animation/run.jpg",
+        "sha256": "66f2dc849886ee0e290163d6decc0f09236a91d2442df10df37a03b1124951e5",
+        "at": "2026-12-25",
+        "saw": "街景从白天变到傍晚，灯依次亮起；走路的人步态自然，背景跟着移动"
+      }
+    }
+  ]
+}

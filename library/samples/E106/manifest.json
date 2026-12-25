@@ -1,0 +1,100 @@
+{
+  "id": "E106",
+  "title": "漫画速度线",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E106"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "速度线从四周射向中心，冲过去就是下一格。适合赛车、动漫、加速。",
+  "fit": "赛车、动漫、加速",
+  "unfit": "安静内容",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/SpeedLines.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S168/example-c5b37ebe.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S168/example-123a6140.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.1
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "lineColor",
+      "label": "线的颜色",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "density",
+      "label": "线的密度",
+      "type": "number",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "default": 110
+    },
+    {
+      "key": "focus",
+      "label": "中间留空",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.7,
+      "step": 0.05,
+      "default": 0.35
+    }
+  ]
+}

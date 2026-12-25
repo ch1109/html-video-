@@ -1,0 +1,30 @@
+{
+  "id": "E123",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:40:07",
+  "by": "agent",
+  "basis": "source",
+  "note": "改自开源组件，重写内容、版式并支持中文",
+  "patch": {
+    "name": "手写圈注",
+    "action": "荧光笔划过、红笔圈住、箭头拉出一句手写的话",
+    "constraint": "一屏最多三处；先读完原文再下笔",
+    "lib": "D04",
+    "sub": "注释",
+    "tech": [
+      "Canvas"
+    ],
+    "tags": [
+      "圈重点",
+      "手写",
+      "信息动画"
+    ],
+    "origin": "开源资源 HyperFrames",
+    "license": "Apache-2.0，改自 HeyGen HyperFrames",
+    "links": [
+      "https://github.com/heygen-com/hyperframes/tree/c2ba85df19ff84b7581aa8d787fb58ca1100131c/registry"
+    ]
+  }
+}

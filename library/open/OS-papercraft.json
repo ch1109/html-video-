@@ -1,0 +1,48 @@
+{
+  "id": "OS-papercraft",
+  "name": "立体纸艺世界",
+  "url": "https://github.com/xikhar/papercraft",
+  "commit": "d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b",
+  "types": [
+    "C",
+    "E",
+    "H"
+  ],
+  "use": "把场景做成折起来的立体书，纸片沿折痕立起，配微距镜头",
+  "value": "纸的厚度、折痕和景深都做得到位，适合地方故事、历史、节日题材",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "没有安装脚本；页面从公共网址取 three.js，已换成本机那份",
+  "deps": [
+    "three 0.187"
+  ],
+  "limits": [
+    "新场景要写每片纸的形状，工作量不小",
+    "三维渲染，长片导出慢"
+  ],
+  "next": "用中文地方题材写一个新场景",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "在本机断网运行了三维折纸模板和测试页"
+  },
+  "parts": [
+    {
+      "name": "三维折纸",
+      "file": "templates/",
+      "ran": {
+        "file": "OS-papercraft/run.jpg",
+        "sha256": "1d70f431355d50c749e438eca76ef8f7e9fc0f5e950de1c6a79e94c925647454",
+        "at": "2026-12-25",
+        "saw": "纸张有折痕、厚度和投影，全部由代码生成，没有贴图"
+      }
+    }
+  ]
+}

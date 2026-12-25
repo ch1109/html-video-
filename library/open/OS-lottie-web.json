@@ -1,0 +1,41 @@
+{
+  "id": "OS-lottie-web",
+  "name": "Lottie 播放器",
+  "url": "https://github.com/airbnb/lottie-web",
+  "commit": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+  "types": [
+    "F",
+    "G"
+  ],
+  "use": "播放从 After Effects 导出的矢量动画",
+  "value": "能接设计师做好的动画文件，按帧定位准确",
+  "judge": "引擎，按需接",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE.md",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "demo",
+      "state": "unknown",
+      "what": "示例动画的作者和授权没有写明，不使用",
+      "from": "demo/",
+      "at": "2026-12-25",
+      "apart": true
+    }
+  ],
+  "safety": "没有安装脚本",
+  "deps": [],
+  "limits": [
+    "网上的动画文件授权各不相同，每个都要单独核实"
+  ],
+  "next": "拿到授权清楚的动画文件时再接",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过说明、示例目录和许可证，没有运行"
+  },
+  "parts": []
+}

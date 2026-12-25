@@ -1,0 +1,33 @@
+{
+  "id": "OS-anime",
+  "name": "anime.js 动画引擎",
+  "url": "https://github.com/juliangarnier/anime",
+  "commit": "271ec6787976305647d63cb4d406a8b3ca4fe447",
+  "types": [
+    "F",
+    "G"
+  ],
+  "use": "网页动画引擎，自带文字、线条、交错等示例",
+  "value": "交错和文字动画的示例写得好，值得学做法",
+  "judge": "引擎，只研究",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE.md",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "示例联网取库，已拦下",
+  "deps": [],
+  "limits": [
+    "项目已经有 gsap，不再多引一个同类引擎"
+  ],
+  "next": "只借鉴交错网格和线条描边的写法",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过说明、示例目录和许可证，没有运行"
+  },
+  "parts": []
+}

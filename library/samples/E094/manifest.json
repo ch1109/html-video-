@@ -1,0 +1,112 @@
+{
+  "id": "E094",
+  "title": "注水升起",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E094"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "新画面像液体一样从下面涨上来，水面在晃，还有气泡。适合饮料、进度、由少到多。",
+  "fit": "饮料、进度、由少到多",
+  "unfit": "静态严肃的内容",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/LiquidFill.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S152/example-99da8303.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S152/example-dce86468.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "direction",
+      "label": "流的方向",
+      "type": "choice",
+      "options": {
+        "向左": "向左",
+        "向右": "向右",
+        "向上": "向上",
+        "向下": "向下"
+      },
+      "default": "向上"
+    },
+    {
+      "key": "amplitude",
+      "label": "水面起伏",
+      "type": "number",
+      "min": 0.01,
+      "max": 0.15,
+      "step": 0.01,
+      "default": 0.06
+    },
+    {
+      "key": "bubbles",
+      "label": "气泡",
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "key": "highlight",
+      "label": "水面亮线",
+      "type": "color",
+      "default": "#ffffff"
+    }
+  ]
+}

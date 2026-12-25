@@ -1,0 +1,39 @@
+{
+  "id": "OS-google-fonts",
+  "name": "谷歌开源字体",
+  "url": "https://github.com/google/fonts",
+  "commit": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+  "types": [
+    "B"
+  ],
+  "use": "带开源许可的字体原文件",
+  "value": "中文黑体、宋体、手写和展示字体都有，解决了成片字体授权问题",
+  "judge": "先做",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "只取 OFL 目录下的字体；每款旁边都有 OFL.txt。可商用、可随作品使用，不能单独出售字体文件",
+      "from": "ofl/<字体>/OFL.txt",
+      "at": "2026-12-25"
+    },
+    {
+      "part": "font",
+      "state": "clear",
+      "what": "SIL Open Font License 1.1，逐款核对过许可证文件和摘要",
+      "from": "media/fonts/open.json",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "只有字体文件，没有可执行内容",
+  "deps": [],
+  "limits": [
+    "字体文件不进版本库，换电脑要重新取一次"
+  ],
+  "next": "补一款适合片头的中文美术字",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "取回 28 个字体文件，核对许可证和摘要，已用在样片里"
+  },
+  "parts": []
+}

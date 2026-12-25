@@ -1,0 +1,112 @@
+{
+  "id": "E103",
+  "title": "色片滑过",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E103"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "几片彩色透明片交错滑过，颜色叠在一起。适合音乐、时尚、七十年代。",
+  "fit": "音乐、时尚、七十年代",
+  "unfit": "需要颜色准确的产品",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/Gels.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S032/example-09b75bb0.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S032/example-f1ca54d0.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.8
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "density",
+      "label": "颜色浓度",
+      "type": "number",
+      "min": 0.3,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.85
+    },
+    {
+      "key": "width",
+      "label": "色片宽度",
+      "type": "number",
+      "min": 0.2,
+      "max": 0.9,
+      "step": 0.05,
+      "default": 0.5
+    },
+    {
+      "key": "color1",
+      "label": "颜色一",
+      "type": "color",
+      "default": "#ff4080"
+    },
+    {
+      "key": "color2",
+      "label": "颜色二",
+      "type": "color",
+      "default": "#33ccff"
+    },
+    {
+      "key": "color3",
+      "label": "颜色三",
+      "type": "color",
+      "default": "#ffd933"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+ "id": "E122",
+ "title": "排名赛跑",
+ "kind": "effect",
+ "effect": true,
+ "uses": [
+  "E122"
+ ],
+ "vendor": [],
+ "duration": 9,
+ "poster": 5.2,
+ "mode": "live",
+ "seekable": true,
+ "aspects": [
+  "16:9",
+  "9:16"
+ ],
+ "tech": [
+  "DOM",
+  "JavaScript"
+ ],
+ "grade": "applied",
+ "note": "条越跑越长，名次在数值相交的那一刻换位，领先的那条变色",
+ "fit": "多年销量、排名变化、谁超过了谁",
+ "unfit": "只有一两年的数据，或名次从头到尾没变",
+ "source": {
+  "open": "OS-hyperframes",
+  "file": "registry/blocks/bar-chart-race/bar-chart-race.html",
+  "commit": "c2ba85df19ff84b7581aa8d787fb58ca1100131c",
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "changed": "中文单位和图标；横竖两版；起步从零长出；坐标轴随最大值伸缩",
+  "also": [
+   {
+    "open": "OS-fluentui-emoji",
+    "license": "MIT",
+    "use": "8 个行首图标，加了白边"
+   }
+  ]
+ },
+ "params": [
+  {
+   "key": "title",
+   "label": "标题",
+   "type": "text",
+   "max": 24,
+   "default": "六年里，谁卖得最多？"
+  },
+  {
+   "key": "note",
+   "label": "标题下的小字",
+   "type": "text",
+   "max": 30,
+   "default": "某商圈每月外卖单量，示例数据"
+  },
+  {
+   "key": "periods",
+   "label": "时间（逗号分开）",
+   "type": "text",
+   "max": 60,
+   "default": "2020,2021,2022,2023,2024,2025"
+  },
+  {
+   "key": "series",
+   "label": "数据（一行一项：名称: 数, 数…）",
+   "type": "text",
+   "max": 400,
+   "default": "面馆: 5200, 5400, 5300, 5600, 5900, 6100\n炸鸡: 4300, 5100, 6200, 6600, 6400, 6900\n汉堡: 3900, 4200, 5000, 5900, 6700, 7300\n披萨: 3100, 3300, 3600, 3500, 3900, 4100\n奶茶: 2200, 3800, 5900, 7600, 8800, 9400\n咖啡: 900, 1600, 3000, 5200, 8100, 11800\n沙拉: 600, 900, 1500, 2300, 2600, 3200"
+  },
+  {
+   "key": "unit",
+   "label": "单位",
+   "type": "text",
+   "max": 4,
+   "default": "单"
+  },
+  {
+   "key": "show",
+   "label": "显示前几名",
+   "type": "number",
+   "min": 3,
+   "max": 8,
+   "step": 1,
+   "default": 6
+  },
+  {
+   "key": "icons",
+   "label": "行首图标",
+   "type": "choice",
+   "options": {
+    "要": "要",
+    "不要": "不要"
+   },
+   "default": "要"
+  },
+  {
+   "key": "paper",
+   "label": "底色",
+   "type": "color",
+   "default": "#f3eee4"
+  },
+  {
+   "key": "ink",
+   "label": "字色",
+   "type": "color",
+   "default": "#1f1d1b"
+  },
+  {
+   "key": "bar",
+   "label": "条的颜色",
+   "type": "color",
+   "default": "#5b6b73"
+  },
+  {
+   "key": "hot",
+   "label": "领先者颜色",
+   "type": "color",
+   "default": "#d2452b"
+  }
+ ]
+}

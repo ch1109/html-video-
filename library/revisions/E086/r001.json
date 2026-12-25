@@ -1,0 +1,30 @@
+{
+  "id": "E086",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:25",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "照片显影",
+    "action": "白卡片上慢慢浮出影像，颜色一点点回来",
+    "constraint": "别用在：快节奏剪辑",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "材质",
+    "tags": [
+      "转场",
+      "材质"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/PhotoDevelop.glsl"
+    ]
+  }
+}

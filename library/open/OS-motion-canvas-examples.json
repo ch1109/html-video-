@@ -1,0 +1,34 @@
+{
+  "id": "OS-motion-canvas-examples",
+  "name": "Motion Canvas 官方例子",
+  "url": "https://github.com/motion-canvas/examples",
+  "commit": "8ffefed144368d33de4b0e451894c718eb95d574",
+  "types": [
+    "D"
+  ],
+  "use": "官方几支片的完整工程",
+  "value": "“延迟着色”那支讲解片的层次编排值得学",
+  "judge": "其次",
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT。可商用、可修改；再分发源码要保留作者和许可证",
+      "from": "LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "没有运行",
+  "deps": [
+    "motion-canvas"
+  ],
+  "limits": [
+    "素材和主题都是它自己的"
+  ],
+  "next": "拆解一支讲解片的节奏",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "看过示例目录和许可证，没有运行"
+  },
+  "parts": []
+}

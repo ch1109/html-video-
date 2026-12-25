@@ -1,0 +1,30 @@
+{
+  "id": "E098",
+  "kind": "effect",
+  "revision": 1,
+  "base": 0,
+  "at": "2026-12-25T23:00:26",
+  "by": "agent",
+  "basis": "source",
+  "note": "从开源转场改造",
+  "patch": {
+    "name": "水银聚拢",
+    "action": "一颗颗水银珠冒出来，映着下一张画面，最后汇成一整片",
+    "constraint": "别用在：温暖朴素的内容",
+    "tech": [
+      "WebGL",
+      "GLSL"
+    ],
+    "lib": "M03",
+    "sub": "材质",
+    "tags": [
+      "转场",
+      "材质"
+    ],
+    "origin": "开源资源 gl-transitions",
+    "license": "MIT，作者 gre",
+    "links": [
+      "https://github.com/gl-transitions/gl-transitions/blob/938f483816ad85bfb93d5ea20201e9be211f3d07/transitions/Quicksilver.glsl"
+    ]
+  }
+}

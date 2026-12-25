@@ -1,0 +1,35 @@
+{
+  "id": "OS-remotion",
+  "name": "Remotion 与官方模板",
+  "url": "https://github.com/remotion-dev/remotion",
+  "commit": "44b571c582ac05638cad127c5f96404d1bdf7182",
+  "types": [
+    "G",
+    "C"
+  ],
+  "use": "用 React 写视频的框架，附二十来个官方模板",
+  "value": "项目已在用；别人用它写的模板都能跑",
+  "judge": "引擎，已接",
+  "rights": [
+    {
+      "part": "code",
+      "state": "terms",
+      "what": "自有许可证：个人和不超过 3 人的公司免费，超过要买授权。5.0 会改条件，升级前重新核对",
+      "from": "LICENSE.md",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "沿用项目已锁定的版本，不从这里安装",
+  "deps": [
+    "react"
+  ],
+  "limits": [
+    "人数超过 3 人时必须买授权"
+  ],
+  "next": "挑字幕和音乐可视化两个模板看效果",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "读过许可证全文，看过模板目录，没有运行它的模板"
+  },
+  "parts": []
+}

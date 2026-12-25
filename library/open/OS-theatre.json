@@ -1,0 +1,34 @@
+{
+  "id": "OS-theatre",
+  "name": "Theatre.js 时间轴编辑器",
+  "url": "https://github.com/theatre-js/theatre",
+  "commit": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+  "types": [
+    "F",
+    "G"
+  ],
+  "use": "给网页三维和界面动画配可视化时间轴",
+  "value": "能手调曲线，但项目自 2024 年 8 月起没有更新",
+  "judge": "引擎，不接",
+  "rights": [
+    {
+      "part": "code",
+      "state": "terms",
+      "what": "核心部分 Apache-2.0；编辑器部分 theatre/studio 是 AGPL，用进产品要公开源码",
+      "from": "LICENSE、theatre/studio/LICENSE",
+      "at": "2026-12-25"
+    }
+  ],
+  "safety": "安装时会执行 husky 和 prisma，没有安装",
+  "deps": [],
+  "limits": [
+    "长期没有更新",
+    "编辑器部分的许可不适合放进产品"
+  ],
+  "next": "不接入",
+  "checked": {
+    "at": "2026-12-25",
+    "how": "核对过各目录许可证和更新记录，没有运行"
+  },
+  "parts": []
+}

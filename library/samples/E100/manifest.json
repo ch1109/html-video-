@@ -1,0 +1,103 @@
+{
+  "id": "E100",
+  "title": "同心色环",
+  "kind": "effect",
+  "effect": true,
+  "uses": [
+    "E100"
+  ],
+  "vendor": [
+    "gl"
+  ],
+  "duration": 3.6,
+  "poster": 1.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "tech": [
+    "WebGL",
+    "GLSL"
+  ],
+  "grade": "applied",
+  "note": "三个纯色圆从中间接连炸开，最后一个洞里露出新画面。适合扁平插画、教学、片头。",
+  "fit": "扁平插画、教学、片头",
+  "unfit": "实拍的写实画面",
+  "source": {
+    "open": "OS-gl-transitions",
+    "file": "transitions/CircleBurst.glsl",
+    "commit": "938f483816ad85bfb93d5ea20201e9be211f3d07",
+    "author": "gre",
+    "license": "MIT",
+    "changed": "算法未改；加了中文可调项、换图和匀速推近的底"
+  },
+  "params": [
+    {
+      "key": "from",
+      "label": "前一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S005/example-c69a4f33.webp",
+      "default": ""
+    },
+    {
+      "key": "to",
+      "label": "后一张画面",
+      "type": "image",
+      "role": "media",
+      "file": "library/media/S005/example-45bde3c5.webp",
+      "default": ""
+    },
+    {
+      "key": "seconds",
+      "label": "转场时长（秒）",
+      "type": "number",
+      "min": 0.3,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.2
+    },
+    {
+      "key": "ease",
+      "label": "快慢",
+      "type": "choice",
+      "options": {
+        "匀速": "匀速",
+        "柔和": "柔和",
+        "先慢后快": "先慢后快",
+        "先快后慢": "先快后慢"
+      },
+      "default": "匀速"
+    },
+    {
+      "key": "color1",
+      "label": "第一层颜色",
+      "type": "color",
+      "default": "#fcc94a"
+    },
+    {
+      "key": "color2",
+      "label": "第二层颜色",
+      "type": "color",
+      "default": "#f26154"
+    },
+    {
+      "key": "color3",
+      "label": "第三层颜色",
+      "type": "color",
+      "default": "#21264c"
+    },
+    {
+      "key": "stagger",
+      "label": "间隔",
+      "type": "number",
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.05,
+      "default": 0.3
+    }
+  ]
+}
