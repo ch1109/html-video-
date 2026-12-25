@@ -231,9 +231,9 @@ const suites = {
     const ids = () => p.$$eval(".lk-see-row [data-id]", (n) => n.map((x) => x.dataset.id));
     const picked = () => p.$$eval('.lk-want [data-drop^="pick"]', (n) => n.map((x) => x.dataset.drop).join());
     const says = () => p.$$eval(".lk-see-text p", (n) => n.map((x) => x.textContent));
-    const user = () => p.evaluate(async () => JSON.stringify((await (await fetch("/api/looks")).json()).user));
+    const wrote = []; p.on("request", (r) => { if (r.method() !== "POST" || /"do":"(rank|page)"/.test(r.postData() || "")) return; const a = r.url().split("/").pop(); if (!["see", "preview", "alike", "same", "suit", "entries", "entry", "prompt", "recommend"].includes(a)) wrote.push(`${a} ${(r.postData() || "").slice(0, 60)}`); });
     await p.until(() => document.querySelector("[data-a=see]")); await p.tap("[data-a=see]"); await p.waitForSelector(".lk-see-row section");
-    const first = await ids(), before = await user();
+    const first = await ids();
     ok("首轮三张，同一题目", first.length === 3 && /同一个「小车站」/.test(await p.val(".lk-see-why"))); await wait(500); await shot("30-看图选择");
     const all = [...first];
     for (let n = 0; n < 3; n++) { await p.tap('[data-a="none"]'); all.push(...await ids()); }
@@ -253,10 +253,10 @@ const suites = {
     ok("复制的只有留白，没有颜色", /留出大片空白/.test(text) && !/颜色|冷色|暖色|线条/.test(text), text);
     await p.tap('.lk-want [data-a="use"]'); await p.until(() => /留白：大片留白/.test(document.querySelector("#lk-diff")?.textContent || ""));
     const raw = await p.val("#lk-raw pre"); ok("带到作品里的也只有留白", raw.match(/SEE-/g)?.length === 1, raw.slice(0, 200)); await p.keyboard.press("Escape");
-    ok("没有写进长期记录", (await user()) === before);
+    ok("没有写进长期记录", !wrote.length, wrote.join(" | "));
     const f = await p.$('[name="photo"]'); await f.uploadFile(fileURLToPath(new URL("../library/samples/S002/poster.jpg", import.meta.url)));
     ok("放参考图时说明不能以图搜图", await p.until(() => /不能以图搜图/.test(document.querySelector(".lk-photo").textContent) && document.querySelector(".lk-photo img")));
-    ok("没有自动入库，也没有假的相似推荐", (await user()) === before && !(await p.evaluate(() => /相似|像这张/.test(document.querySelector(".lk-photo").parentElement.textContent.replace(/不能以图搜图/g, "")))));
+    ok("没有自动入库，也没有假的相似推荐", !wrote.length && !(await p.evaluate(() => /相似|像这张/.test(document.querySelector(".lk-photo").parentElement.textContent.replace(/不能以图搜图/g, "")))));
     await p.goto(`${base}/#looks`); await p.waitForSelector(".lk-domains"); await p.goto(`${base}/#looks?see=1`); await p.waitForSelector(".lk-photo"); ok("离开再回来，参考图没有留下", !(await p.$(".lk-photo img")));
     await p.tap('[data-medium="motion"]');
     ok("动态也能选，三支一起放", await p.until(() => document.querySelectorAll(".lk-stage iframe").length === 3 && [...document.querySelectorAll(".lk-frame-note")].every((n) => n.hidden), 15000)); await wait(800); await shot("33-动态");

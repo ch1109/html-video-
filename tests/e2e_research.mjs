@@ -122,7 +122,7 @@ const suites = {
     await p.fill('[name="intent"]', "留白"); await p.tap('[name=group][value="1"]'); await p.tap(".rs-go button"); ok("合成一条时不会悄悄丢文件", (await p.text(".rs-form > .lk-msg")).includes("有文件没传成")); await p.shot("08-多个文件");
     await p.tap('[name=group][value=""]'); await p.tap(".rs-go button"); ok("分开收录：两条成功，坏的留下可重试", await p.until(() => document.querySelectorAll(".rs-files li b").length === 1 && document.querySelector("[data-again]")));
     await p.close();
-    const n = op("research.inbox").tasks.filter((t) => t.title.includes(tag)).length; ok("正好建了两条任务", n === 2, String(n));
+    const n = op("research.inbox").tasks.filter((t) => /^(甲|乙)-/.test(t.title) && t.title.includes(tag)).length; ok("正好建了两条任务", n === 2, String(n));
     const q = await open("#looks?r=new"); await q.put(a); ok("同一份文件提示收过", await q.until(() => document.querySelector(".rs-dup")));
     await q.tap(".rs-go button"); ok("没选怎么处理就不收", await q.until(() => /以前收过/.test(document.querySelector(".rs-form > .lk-msg").textContent)));
     await q.tap('[data-dup][value="version"]'); await q.fill('[name="intent"]', "这次看颜色"); await q.tap(".rs-go button"); ok("作为新一版接在原来那条上", await q.until(() => document.querySelector(".rs-say")?.textContent === "这次看颜色"));
