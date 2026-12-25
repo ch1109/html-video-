@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>任务式 Vlog：出差第一天</title>
+<!-- S34 验收用。没有实拍，画面用简图代替并在画面上注明。
+     任务条只有拿到证据才更新：第 2.6 秒回执出现在画面里之后，第一项才打勾；另两项全程未完成。
+     第 5.0 秒切镜头，下一场的声音从第 4.2 秒先进来（声音文件由测试脚本合成）。 -->
+<style>
+@font-face { font-family: "Noto Sans SC"; font-weight: 400; src: url(assets/fonts/NotoSansSC-Regular.otf); }
+@font-face { font-family: "Noto Sans SC"; font-weight: 900; src: url(assets/fonts/NotoSansSC-Black.otf); }
+* { margin: 0; box-sizing: border-box; }
+body, #film { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noto Sans SC"; background: #222; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tasks { position: absolute; left: 60px; top: 150px; width: 520px; padding: 26px 30px; background: rgba(18, 24, 30, .82); color: #fff; border-radius: 10px; }
+#tasks li { list-style: none; display: flex; align-items: center; gap: 20px; height: 66px; font-size: 36px; color: #c3cbd2; }
+#tasks i { width: 34px; height: 34px; border: 3px solid currentColor; border-radius: 50%; position: relative; flex: none; }
+#tasks li.done { color: #fff; font-weight: 900; }
+#tasks li.done i { background: #ffd23f; border-color: #ffd23f; }
+#tasks li.done i::after { content: ""; position: absolute; left: 9px; top: 3px; width: 9px; height: 16px; border: solid #17202a; border-width: 0 4px 4px 0; transform: rotate(42deg); }
+#subs { position: absolute; left: 70px; right: 70px; bottom: 300px; text-align: center; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .75); }
+#zh { font-size: 58px; line-height: 1.35; font-weight: 900; }
+#en { margin-top: 12px; font-size: 34px; line-height: 1.35; }
+#tag { position: absolute; right: 60px; top: 76px; font-size: 26px; color: #fff; opacity: .85; }
+</style>
+<div id="film">
+  <svg viewBox="0 0 1080 1920" id="s1"><rect width="1080" height="1920" fill="#7d95a3"/><rect y="1180" width="1080" height="740" fill="#c9b69a"/><rect x="0" y="1090" width="1080" height="110" fill="#8a6f4e"/><rect x="640" y="330" width="330" height="420" fill="#e8eef1"/><path d="M640 330h330M640 435h330M640 540h330M640 645h330" stroke="#9fb1bb" stroke-width="6"/>
+    <g id="p1"><circle cx="540" cy="790" r="96" fill="#e2b48f"/><path d="M444 780q0-120 100-118 100 2 92 118-40-52-96-50-60 2-96 50z" fill="#2a2624"/><path d="M360 1190q0-290 180-290t180 290z" fill="#d8573a"/></g>
+    <g id="slip"><rect x="560" y="1010" width="250" height="170" fill="#fff"/><path d="M590 1052h140M590 1086h180M590 1120h110" stroke="#5b6670" stroke-width="10"/><circle cx="762" cy="1130" r="28" fill="none" stroke="#c4382a" stroke-width="7"/></g></svg>
+  <svg viewBox="0 0 1080 1920" id="s2"><rect width="1080" height="1920" fill="#e9c98b"/><path d="M0 760L540 420l540 340v440H0z" fill="#f4e2bd"/><path d="M0 760L540 420l540 340" fill="none" stroke="#a87b36" stroke-width="22"/><path d="M180 1200V680M420 1200V520M660 1200V520M900 1200V680" stroke="#a87b36" stroke-width="16"/><rect y="1200" width="1080" height="720" fill="#8c8f93"/>
+    <g id="p2"><circle cx="560" cy="860" r="84" fill="#e2b48f"/><path d="M476 850q0-104 88-102 88 2 80 102-34-44-84-42-52 2-84 42z" fill="#2a2624"/><path d="M405 1290q0-330 155-330t155 330z" fill="#d8573a"/><path d="M470 1290v150M650 1290v150" stroke="#28323a" stroke-width="64"/></g></svg>
+  <div id="tag">简图代替实拍</div>
+  <ul id="tasks"><li>拿到报案回执<li>联系失物招领<li>找回箱子</ul>
+  <div id="subs"><div id="zh"></div><div id="en"></div></div>
+</div>
+<script>
+document.querySelectorAll("#tasks li").forEach((n) => n.prepend(document.createElement("i")));
+const $ = (s) => document.querySelector(s), clamp = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - (1 - x) ** 3;
+const SUBS = [[0.3, 2.4, "箱子落在出租车上了", "I left my suitcase in the taxi."], [2.6, 4.9, "报案回执先拿到了", "Got the police report first."], [5.4, 9.6, "箱子还没找到\n先去失物招领问问", "Still missing. Next stop: lost and found."]];
+window.seekTo = (t) => {
+  const two = t >= 5;
+  $("#s1").style.visibility = two ? "hidden" : "visible"; $("#s2").style.visibility = two ? "visible" : "hidden";
+  $("#slip").setAttribute("transform", `translate(0 ${(1 - out(clamp((t - 1.6) / .6))) * 260})`); $("#slip").style.opacity = clamp((t - 1.6) / .2);
+  $("#p2").setAttribute("transform", `translate(${(t - 5) * 16 - 40} ${Math.abs(Math.sin(t * 5)) * -8})`);
+  $("#tasks li").classList.toggle("done", t >= 2.6);
+  const s = SUBS.find((x) => t >= x[0] && t < x[1]);
+  $("#zh").innerText = s ? s[2] : ""; $("#en").textContent = s ? s[3] : "";
+};
+window.__facts = () => { const r = (s) => { const b = $(s).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; }; const p = getComputedStyle($("#s1")).visibility === "visible" ? "#p1" : "#p2"; return { tasks: r("#tasks"), subs: r("#subs"), person: r(p), done: document.querySelectorAll("#tasks .done").length }; };
+Promise.all([400, 900].map((w) => document.fonts.load(`${w} 40px "Noto Sans SC"`, "图a"))).then(() => { seekTo(0); window.__ready = true; });
+</script></html>

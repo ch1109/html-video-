@@ -34,13 +34,13 @@
 .rs-left { position: sticky; top: 20px; min-width: 0; }
 .rs-right { min-width: 0; display: grid; gap: 28px; }
 .rs-title { margin: 4px 0 24px; }
-.rs-title h1 { font-size: 30px; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
+.rs-title h1 { text-wrap: balance; font-size: 30px; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
 .rs-title p { margin-top: 6px; color: var(--ink-secondary); font-size: 13px; }
 .rs-right h2 { font-size: 17px; font-weight: 700; }
 .rs-right h3 { margin: 22px 0 6px; font-size: 14px; font-weight: 600; }
 .rs-head2 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 6px; }
 .rs-head2 small, .rs-head2 .lk-link { color: var(--ink-secondary); font-size: 13px; }
-.rs-say { font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
+.rs-say { text-wrap: pretty; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
 .rs-no { margin-top: 4px !important; color: var(--accent-crimson); }
 .rs-now { display: grid; justify-items: start; gap: 10px; padding: 16px 18px; background: var(--bg-surface); border-radius: var(--radius-md); }
 .rs-now.is-warn { box-shadow: inset 3px 0 0 var(--accent-crimson); }

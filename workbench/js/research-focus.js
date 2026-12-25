@@ -11,10 +11,10 @@ export function focusEditor(host, x, { focus = [], onChange = null } = {}) {
   const edit = Boolean(onChange), moving = x.kind === "video" || x.kind === "audio", seen = x.kind === "video" || x.kind === "image";
   const src = x.play || x.url;
   host.innerHTML = `<div class="rs-ed" data-kind="${x.kind}">
-    ${seen ? `<div class="rs-view"><div class="rs-canvas"${x.width ? ` style="aspect-ratio:${x.width}/${x.height};--r:${x.width / x.height}"` : ""}>${x.kind === "video" ? `<video src="${esc(src)}" playsinline preload="auto"${x.poster ? ` poster="${esc(x.poster)}"` : ""}></video>` : `<img src="${esc(src)}" alt="${esc(x.name)}" draggable="false">`}<div class="rs-rects"></div></div></div>` : ""}
-    ${x.kind === "audio" ? `<audio src="${esc(src)}" preload="auto"></audio><p class="rs-file">${esc(x.name)}</p>` : ""}
-    ${moving ? `<div class="rs-track" data-track><i class="rs-range"></i><i class="rs-head"></i><b data-h="a"></b><b data-h="b"></b></div>
-      <div class="rs-bar"><button type="button" class="btn btn-sm" data-e="play">播放</button><output class="mono"></output><button type="button" class="btn btn-ghost btn-sm" data-e="prev" aria-label="退一帧">‹ 帧</button><button type="button" class="btn btn-ghost btn-sm" data-e="next" aria-label="进一帧">帧 ›</button>
+    ${seen ? `<div class="rs-view"><div class="rs-canvas"${x.width ? ` style="aspect-ratio:${x.width}/${x.height};--r:${x.width / x.height}"` : ""}>${x.kind === "video" ? `<video src="${esc(src)}" aria-label="原片：${esc(x.name)}" playsinline preload="auto"${x.poster ? ` poster="${esc(x.poster)}"` : ""}></video>` : `<img src="${esc(src)}" alt="${esc(x.name)}" draggable="false">`}<div class="rs-rects"></div></div></div>` : ""}
+    ${x.kind === "audio" ? `<audio src="${esc(src)}" aria-label="原声：${esc(x.name)}" preload="auto"></audio><p class="rs-file">${esc(x.name)}</p>` : ""}
+    ${moving ? `<div class="rs-track" data-track aria-hidden="true"><i class="rs-range"></i><i class="rs-head"></i><b data-h="a"></b><b data-h="b"></b></div>
+      <div class="rs-bar"><button type="button" class="btn btn-sm" data-e="play">播放</button><output class="mono" aria-live="off"></output><button type="button" class="btn btn-ghost btn-sm" data-e="prev" aria-label="退一帧">‹ 帧</button><button type="button" class="btn btn-ghost btn-sm" data-e="next" aria-label="进一帧">帧 ›</button>
         <label class="rs-rate">速度 <select data-e="rate"><option value="1">原速</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select></label>${x.hasAudio && x.kind === "video" ? `<button type="button" class="btn btn-ghost btn-sm" data-e="mute" aria-pressed="false">静音</button>` : ""}</div>` : ""}
     ${x.kind === "image" ? `<div class="rs-bar"><button type="button" class="btn btn-ghost btn-sm" data-e="zoom" aria-pressed="false">放大看</button></div>` : ""}
     ${["code", "web"].includes(x.kind) ? `<div class="rs-code" tabindex="0" aria-label="代码，只读，不会运行"><ol></ol></div>` : ""}
@@ -26,7 +26,14 @@ export function focusEditor(host, x, { focus = [], onChange = null } = {}) {
   const span = () => (items[at]?.kind === "time" ? items[at] : null);
   const tell = () => onChange?.(items.map((f) => ({ ...f, inputId: x.id })));
 
+  /** 重画会换掉按钮和输入框，把焦点还给原来那一个，键盘操作不会中断。 */
   function draw() {
+    const a = document.activeElement, k = root.contains(a) && ["num", "e", "add", "n", "del"].find((d) => a.dataset[d] !== undefined);
+    const back = k && `${a.classList.contains("rs-rect") ? ".rs-rect" : k === "n" ? ".rs-pick" : ""}[data-${k}="${a.dataset[k]}"]`;
+    paint();
+    if (back && !a.isConnected) (root.querySelector(back) || root.querySelector("[data-add]"))?.focus({ preventScroll: true });
+  }
+  function paint() {
     if (rects) rects.innerHTML = items.map((f, n) => (f.kind === "rect" ? `<button type="button" class="rs-rect" data-n="${n}" aria-pressed="${n === at}" style="left:${f.x * 100}%;top:${f.y * 100}%;width:${f.w * 100}%;height:${f.h * 100}%" aria-label="第 ${n + 1} 处圈选${edit ? "。方向键移动，按住 Shift 改大小，Delete 删除" : ""}"><span>${n + 1}</span></button>` : "")).join("");
     rects?.toggleAttribute("data-adding", adding);
     const s = span(), T = total() || 1, code = ["code", "web"].includes(x.kind), kinds = [moving && ["time", items.some((f) => f.kind === "time") ? "再选一段" : "只要其中一段"], seen && ["rect", adding ? "在画面上拖出一块" : "圈出一块"], code && ["lines", "只要其中几行"], ["link", "web"].includes(x.kind) && ["component", "说明是哪一块"]].filter(Boolean);
@@ -57,9 +64,14 @@ export function focusEditor(host, x, { focus = [], onChange = null } = {}) {
   const next = () => { if (dead || !moving) return; frame = film.requestVideoFrameCallback ? film.requestVideoFrameCallback(tick) : requestAnimationFrame((t) => tick(t)); };
   const seek = (ms) => { if (moving) film.currentTime = clamp(ms, 0, Math.max(0, total() - one())) / 1000; };
   function pick(n) { at = n; const f = items[n]; if (f?.kind === "time") seek(f.startMs); if (f?.kind === "rect" && f.atMs != null) { film?.pause(); seek(f.atMs); } draw(); }
-  function set(patch) { items[at] = { ...items[at], ...patch }; draw(); tell(); }
-  function add(k) {
+  /** later：输入框失焦时先让焦点走到下一格，再重画。 */
+  function set(patch, later) { items[at] = { ...items[at], ...patch }; if (later) setTimeout(() => dead || draw()); else draw(); tell(); }
+  function add(k, keys) {
     const T = total(), now = moving ? Math.round(film.currentTime * 10) * 100 : 0;
+    if (k === "rect" && keys) { // 键盘拖不了，先放一块在正中，再用方向键调
+      film?.pause(); items.push({ kind: "rect", x: 0.3, y: 0.3, w: 0.4, h: 0.4, ...(x.kind === "video" ? { atMs: Math.round(film.currentTime * 1000) } : {}) });
+      at = items.length - 1; draw(); tell(); return rects.querySelector(`[data-n="${at}"]`)?.focus();
+    }
     if (k === "rect") { adding = !adding; film?.pause(); return draw(); }
     if (k === "time") { const a = clamp(now, 0, Math.max(0, T - 500)); items.push({ kind: "time", startMs: a, endMs: Math.min(T, a + 3000) }); }
     if (k === "lines") items.push({ kind: "lines", startLine: 1, endLine: Math.min(x.lines, 20) });
@@ -71,7 +83,7 @@ export function focusEditor(host, x, { focus = [], onChange = null } = {}) {
     const a = b.dataset.e;
     if (b.dataset.n) pick(Number(b.dataset.n));
     if (b.dataset.del) { items.splice(Number(b.dataset.del), 1); at = Math.min(at, items.length - 1); draw(); tell(); }
-    if (b.dataset.add) add(b.dataset.add);
+    if (b.dataset.add) add(b.dataset.add, e.detail === 0 && e.isTrusted);
     if (a === "play") { const s = span(), t = film.currentTime * 1000; if (!film.paused) film.pause(); else { if (s && (t < s.startMs - 1 || t + one() > s.endMs)) seek(s.startMs); film.play().catch(() => {}); } }
     if (a === "prev" || a === "next") { film.pause(); seek(film.currentTime * 1000 + (a === "next" ? one() : -one())); }
     if (a === "from") { const s = span(), t = Math.round(film.currentTime * 1000); set({ startMs: Math.min(t, total() - 100), endMs: Math.max(s.endMs, Math.min(total(), t + 100)) }); }
@@ -83,12 +95,12 @@ export function focusEditor(host, x, { focus = [], onChange = null } = {}) {
     const k = e.target.dataset.num, v = e.target.value;
     if (e.target.dataset.e === "rate") film.playbackRate = Number(v);
     if (!k) return;
-    if (k === "locator") return set({ locator: v.trim() });
+    if (k === "locator") return set({ locator: v.trim() }, true);
     const f = items[at], n = k.endsWith("Ms") ? Math.round(Number(v) * 1000) : Math.round(Number(v));
-    if (k === "startMs") set({ startMs: clamp(n, 0, f.endMs - 100) });
-    if (k === "endMs") set({ endMs: clamp(n, f.startMs + 100, total()) });
-    if (k === "startLine") set({ startLine: clamp(n, 1, f.endLine) });
-    if (k === "endLine") set({ endLine: clamp(n, f.startLine, x.lines) });
+    if (k === "startMs") set({ startMs: clamp(n, 0, f.endMs - 100) }, true);
+    if (k === "endMs") set({ endMs: clamp(n, f.startMs + 100, total()) }, true);
+    if (k === "startLine") set({ startLine: clamp(n, 1, f.endLine) }, true);
+    if (k === "endLine") set({ endLine: clamp(n, f.startLine, x.lines) }, true);
     if (k === "startMs") seek(items[at].startMs);
   });
   // 拖时间轴：拖把手改范围，拖别处跳时间

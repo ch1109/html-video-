@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>政策解读：闭馆通知</title>
+<!-- S34 验收用。第 3 镜从第 180 帧开始；镜头内第 60–119 帧（全片 240–299）用「原句牵出」，其余画面不许变。
+     文件为虚构示例，画面上已注明。把 FX 设为 false 就是没加动效的原片。 -->
+<style>
+@font-face { font-family: "Noto Sans SC"; font-weight: 400; src: url(assets/fonts/NotoSansSC-Regular.otf); }
+@font-face { font-family: "Noto Sans SC"; font-weight: 900; src: url(assets/fonts/NotoSansSC-Black.otf); }
+* { margin: 0; box-sizing: border-box; }
+body, #film { width: 1920px; height: 1080px; overflow: hidden; background: #dfe3dc; font-family: "Noto Sans SC"; color: #1d2621; }
+#film > div { position: absolute; inset: 0; }
+#a, #d { padding: 0 160px; display: flex; flex-direction: column; justify-content: center; background: #1f3b33; color: #f2f1e8; }
+#a h1, #d h1 { font-size: 132px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em; }
+#a p, #d p { margin-top: 36px; font-size: 40px; opacity: .8; }
+.paper { position: absolute; left: 140px; top: 110px; width: 1000px; height: 1180px; padding: 96px 90px; background: #fbfaf5; box-shadow: 0 24px 60px rgba(20, 40, 30, .18); }
+.paper h2 { font-size: 46px; text-align: center; font-weight: 900; }
+.paper small { display: block; margin: 18px 0 54px; text-align: center; font-size: 24px; color: #6b736c; }
+.paper p { font-size: 35px; line-height: 2.05; }
+.src { position: absolute; left: 1220px; bottom: 100px; font-size: 26px; color: #5a655d; }
+#fx { pointer-events: none; }
+#side { position: absolute; left: 1220px; top: 330px; width: 560px; height: 300px; color: #1d2621; }
+</style>
+<div id="film">
+  <div id="a"><h1>国庆去图书馆，<br>哪几天会扑空？</h1><p>看通知原文怎么写</p></div>
+  <div id="b"><div class="paper"><h2>关于国庆期间开放安排的通知</h2><small>示例文件，非真实公告　第 1 页</small>
+    <p>各位读者：</p><p id="line">国庆期间，<span id="q"></span>。</p><p>4 日起恢复开放，时间为 9 时至 17 时。</p><p>自助还书机照常使用，逾期天数不计闭馆日。</p></div>
+    <div class="src">出处：示例通知，第 1 页第 2 段</div></div>
+  <div id="fx"><div id="side"></div></div>
+  <div id="d"><h1>4 日再去。</h1><p>还书机这三天照常能用</p></div>
+</div>
+<script src="assets/look/runtime.js"></script><script src="assets/look/E024.js"></script>
+<script>
+const FX = true, FPS = 30, QUOTE = "10月1日至3日闭馆", START = 240, END = 300;
+const $ = (s) => document.querySelector(s), clamp = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - (1 - x) ** 3;
+(async () => {
+  await Promise.all([400, 900].map((w) => document.fonts.load(`${w} 40px "Noto Sans SC"`, "图1")));
+  const chars = AVSLook.spans($("#q"), QUOTE);
+  // 第 3 镜的纸面位置固定不动，动效量的就是这个位置
+  const fx = FX ? AVSLook.effects.E024.create({ stage: $("#fx"), source: chars, target: $("#side"), mark: "#f2b632", maxSize: 104 }) : null;
+  window.seekTo = (t) => {
+    const f = Math.round(t * FPS);
+    $("#a").style.visibility = f < 90 ? "visible" : "hidden";
+    $("#b").style.visibility = f >= 90 && f < 360 ? "visible" : "hidden";
+    $("#d").style.visibility = f >= 360 ? "visible" : "hidden";
+    $("#a h1").style.transform = `translateY(${(1 - out(clamp(f / 20))) * 40}px)`;
+    // 第 2 镜纸张从下方推入；第 3 镜起完全静止
+    $(".paper").style.transform = f < 180 ? `translateY(${(1 - out(clamp((f - 90) / 40))) * 900}px)` : "none";
+    if (!fx) return;
+    const on = f >= START && f < END, k = f - START;
+    $("#fx").style.visibility = on ? "visible" : "hidden";
+    if (!on) { fx.seek(0); return; }
+    fx.seek(Math.max(0, k / FPS * 1.75)); // 两秒内要牵出、停稳、收回，所以走得比默认快
+    $("#fx").style.opacity = 1 - clamp((k - 50) / 9); // 结束前收回，第 120 帧与原片一致
+  };
+  window.__facts = () => ({ quote: QUOTE, copied: fx ? fx.copied() : "", font: getComputedStyle($("#line")).fontFamily });
+  seekTo(0); window.__ready = true;
+})();
+</script></html>

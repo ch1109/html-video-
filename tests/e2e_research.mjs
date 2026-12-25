@@ -69,6 +69,8 @@ const suites = {
     const p = await open("#looks?r=new"); await p.put(film);
     ok("上传后马上能看原片", await p.until(() => document.querySelector(".rs-ed video")?.readyState >= 2));
     await p.tap('[data-add="time"]'); await p.fill('[data-num="endMs"]', "8"); await p.fill('[data-num="startMs"]', "5");
+    await wait(50); await p.focus('[data-num="startMs"]'); await p.$eval('[data-num="startMs"]', (n) => n.select()); await p.keyboard.type("4.5"); await p.keyboard.press("Tab"); await wait(80);
+    ok("用键盘改完时间，焦点到下一格", (await p.evaluate(() => document.activeElement?.dataset.num)) === "endMs"); await p.fill('[data-num="startMs"]', "5"); await wait(50);
     ok("选中 5–8 秒", (await p.text(".rs-sel li")).includes("5–8 秒"), await p.text(".rs-sel"));
     // 循环时记录每一张真正显示出来的画面
     const seen = await p.evaluate(async () => { const v = document.querySelector(".rs-ed video"), t = []; let on = true; const f = (_, m) => { t.push(m.mediaTime); if (on) v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); document.querySelector('[data-e="rate"]').value = "1"; document.querySelector('[data-e="play"]').click(); await new Promise((r) => setTimeout(r, 7500)); on = false; v.pause(); return t.slice(1); });
@@ -132,7 +134,10 @@ const suites = {
     ok("拖出来的位置准确", [25, 50, 50, 25].every((x, n) => Math.abs(one[n] - x) < 0.6), one.join());
     await p.tap('[data-e="zoom"]'); ok("放大后还圈着同一块", (await pos()).join() === one.join()); await p.tap('[data-e="zoom"]');
     await p.focus(".rs-rect"); await p.keyboard.press("ArrowRight"); await p.keyboard.down("Shift"); await p.keyboard.press("ArrowDown"); await p.keyboard.up("Shift"); const two = await pos(); ok("键盘也能移动和改大小", two[0] > one[0] && two[3] > one[3], two.join());
-    await p.shot("09-圈选"); await p.tap(".rs-go button"); await p.until(() => document.querySelector(".rs-page")); const c = op("research.claim", { ids: [await sidOf(p)] }).claimed[0];
+    await p.shot("09-圈选"); await p.focus('[data-add="rect"]'); await p.keyboard.press("Enter");
+    ok("只用键盘也能圈出一块", (await p.$$(".rs-rect")).length === 2 && await p.evaluate(() => document.activeElement.classList.contains("rs-rect")));
+    await p.keyboard.press("Delete"); ok("用键盘去掉后焦点不丢", (await p.$$(".rs-rect")).length === 1 && await p.evaluate(() => document.activeElement !== document.body));
+    await p.tap(".rs-go button"); await p.until(() => document.querySelector(".rs-page")); const c = op("research.claim", { ids: [await sidOf(p)] }).claimed[0];
     ok("存下的是同一块", Math.abs(c.task.focus[0].x - two[0] / 100) < 0.001 && c.task.inputs[0].height > c.task.inputs[0].width, JSON.stringify(c.task.focus)); op("research.fail", { taskId: c.task.taskId, lease: c.lease, code: "CAPABILITY_MISSING", reason: "这次会话看不了图片" });
     ok("失败原因和重试按钮", await p.until(() => /看不了图片/.test(document.querySelector(".rs-now")?.textContent) && document.querySelector("[data-task=retry]"), 9000)); await p.tap("[data-task=retry]"); ok("重试后回到排队", await p.until(() => /待领取/.test(document.querySelector(".rs-now")?.textContent)));
     ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
@@ -197,7 +202,9 @@ const suites = {
     ok("没有报错", ![p, c, q, v].flatMap((x) => x.errors).length, [p, c, q, v].flatMap((x) => x.errors).join(" | "));
   },
   async layout() {
-    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09"]) { const q = await open(x, w, h); await wait(600); ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && !q.errors.length, q.errors.join("|")); await q.close(); }
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09"]) { const q = await open(x, w, h); await wait(600);
+      if (w === 1440) { const bad = [], walk = (n) => { if (["button", "textbox", "combobox", "checkbox", "radio", "spinbutton", "link", "slider"].includes(n.role) && !n.name?.trim()) bad.push(n.role); (n.children || []).forEach(walk); }; walk(await q.accessibility.snapshot()); ok(`${x} 每个控件都有名字`, !bad.length, bad.join()); }
+      ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && !q.errors.length, q.errors.join("|")); await q.close(); }
   },
 };
 await Promise.all(Object.entries(suites).filter(([k]) => !only.length || only.includes(k)).map(async ([k, fn]) => { try { await fn(); } catch (e) { count++; fails.push(`${k}: ${e.message}`); console.log(`失败  ${k}: ${e.message}`); } }));
