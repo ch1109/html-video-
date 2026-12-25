@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from contextlib import contextmanager
@@ -226,8 +227,38 @@ def all_ids(root: Path) -> list[str]:
     return sorted(ids, key=lambda x: (ORDER.index(x[0]), int(x[1:])))
 
 
+_SNAP: dict[str, tuple[Any, dict[str, dict[str, Any]], dict[str, str]]] = {}
+
+
+def _stamp(root: Path) -> Any:
+    """整库有没有变过。修订只追加新文件，目录时间会跟着变，不必逐个打开。"""
+    f, folder = source_file(root), base(root) / "revisions"
+    st = f.stat() if f else None
+    rows = [(e.name, e.stat().st_mtime_ns) for e in os.scandir(folder) if ID_RE.fullmatch(e.name)] if folder.is_dir() else []
+    return (st.st_mtime_ns, st.st_size) if st else None, tuple(sorted(rows))
+
+
+def _snapshot(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    key, stamp = str(Path(root).resolve()), _stamp(root)
+    hit = _SNAP.get(key)
+    if not hit or hit[0] != stamp:
+        every = {i: get(root, i) for i in all_ids(root)}
+        src = baseline(root)
+        makers = {i: "source" if i in src else (revisions(root, i) or [{}])[0].get("by", "") for i in every}
+        if len(_SNAP) > 4:
+            _SNAP.clear()
+        hit = _SNAP[key] = (stamp, every, makers)
+    return hit[1], hit[2]
+
+
 def load_all(root: Path) -> dict[str, dict[str, Any]]:
-    return {i: get(root, i) for i in all_ids(root)}
+    """全部资产的当前版本。内容没变时用内存里的快照；每条都是新的外层副本，调用方可以加字段。"""
+    return {i: {**a} for i, a in _snapshot(root)[0].items()}
+
+
+def makers(root: Path) -> dict[str, str]:
+    """每条资产最初是谁建的：source 原库、user 用户、agent 制作方。"""
+    return _snapshot(root)[1]
 
 
 def _text(v: Any, name: str, limit: int = MAX_TEXT) -> str:
@@ -674,7 +705,7 @@ def states(root: Path, a: dict[str, Any], sample_index: dict[str, dict] | None =
     m = smp.get(a["id"])
     spec = a.get("spec") or {}
     proof: set[str] = set()
-    if rows := evidence(root, a["id"]):
+    if a["id"] in smp and (rows := evidence(root, a["id"])):  # 只有真实样片会留下验证记录
         sha = sample_sha(root, a["id"])
         proof = {r["type"] for r in rows if r.get("sampleSha") == sha}
     from tools import look_media

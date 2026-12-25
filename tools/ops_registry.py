@@ -890,7 +890,7 @@ def _edit_ops():
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_library, look_prompts, look_recommend, look_resolve, look_taxonomy
+    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_taxonomy
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
@@ -919,8 +919,13 @@ def _look_ops() -> list[Op]:
         return run
 
     def h_search(ctx, a):
-        rows = look_recommend.search(ctx.root, a.get("query", ""), **{k: a.get(k, "") for k in ("kind", "category", "mood", "content", "tech", "library")})
-        return {"total": len(rows), "items": rows[:a.get("limit", 20)]}
+        note: dict[str, Any] = {}
+        rows = look_recommend.search(ctx.root, a.get("query", ""), **{k: a.get(k, "") for k in ("kind", "category", "mood", "content", "tech", "library")}, report=note)
+        return {"total": len(rows), "items": rows[:a.get("limit", 20)], "unmarked": note["unknown"], "entries": look_catalog.find(ctx.root, a.get("query", "")), "oldNames": look_catalog.history(ctx.root, a.get("query", ""))}
+
+    def h_entry(ctx, a):
+        e = look_catalog.entry(ctx.root, a["entryId"])
+        return {**e, "prompt": look_catalog.prompt(ctx.root, a["entryId"], a.get("task", ""))["text"]}
 
     pid = {"projectId": S_PID}
     return [
@@ -931,6 +936,9 @@ def _look_ops() -> list[Op]:
         Op("library.get", "一条资产的完整规格、样片参数、完成状态、相关资产与历史", _obj({"id": aid, "revision": S_INT}, ("id",)), "read",
            lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SENT][0-9]{3,5})"),
            ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5})\\.html"))),
+        Op("library.entry", "目录里一个条目的方法、怎么认、对应的样例和可复制要求。编号如 M01-02；没有样例会写明",
+           _obj({"entryId": {"type": "string", "pattern": look_catalog.ENTRY_RE.pattern}, "task": {"type": "string", "maxLength": 2000}}, ("entryId",)), "read", h_entry, rest=L),
+        Op("library.coverage", "34 个库各有多少条目、多少有样例、多少只有文字", NONE, "read", lambda ctx, a: {"libraries": look_catalog.coverage(ctx.root)}, rest=L),
         Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
            _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent}), "read", lib_op("recommend"), rest=L),
         Op("library.add", "把用户说的一句灵感收录成新资产（编号自动续编，标为尚未验证）",

@@ -45,8 +45,21 @@ def libs(root: Path) -> dict[str, dict[str, Any]]:
     return {x["code"]: x for x in load(root)["libs"]}
 
 
+def switched(root: Path) -> bool:
+    """目录 2.1 的归属是否启用。关掉就回到旧归属，资产本身不受影响。"""
+    return (lib.base(root) / "catalog/switch.json").is_file()
+
+
+def overlay(root: Path) -> dict[str, dict[str, Any]]:
+    """目录 2.1 换过主库或补了关联库的条目。"""
+    return _table(lib.base(root) / "catalog/placement.txt") if switched(root) else {}
+
+
 def table(root: Path) -> dict[str, dict[str, Any]]:
-    f = lib.base(root) / "placement.txt"
+    return _table(lib.base(root) / "placement.txt")
+
+
+def _table(f: Path) -> dict[str, dict[str, Any]]:
     if not f.is_file():
         return {}
     key = (str(f), f.stat().st_mtime_ns)
@@ -58,7 +71,8 @@ def table(root: Path) -> dict[str, dict[str, Any]]:
             aid, code, sub, also, note = line.split(" ", 4)
             out[aid] = {"lib": "" if code == PENDING else code, "sub": "" if sub == "-" else sub,
                         "also": [] if also == "-" else also.split(","), "note": note, "pending": code == PENDING, "basis": "ai"}
-        _PLACE.clear()
+        for old in [k for k in _PLACE if k[0] == key[0]]:
+            del _PLACE[old]
         _PLACE[key] = out
     return _PLACE[key]
 
@@ -68,10 +82,17 @@ def place(root: Path, a: dict[str, Any]) -> dict[str, Any]:
     if a["kind"] == "tech":
         return {"lib": "", "sub": "", "also": [], "pending": False, "basis": "", "note": "技术索引"}
     p = dict(table(root).get(a["id"]) or {"lib": "", "sub": "", "also": [], "note": "", "pending": True, "basis": ""})
+    new, prov = overlay(root).get(a["id"]), a.get("provenance") or {}
     if "lib" in a:
-        p |= {"lib": a["lib"], "sub": a.get("sub") or "", "pending": not a["lib"], "basis": ((a.get("provenance") or {}).get("lib") or {}).get("basis", "human")}
+        p |= {"lib": a["lib"], "sub": a.get("sub") or "", "pending": not a["lib"], "basis": (prov.get("lib") or {}).get("basis", "human")}
     if "also" in a:
         p["also"] = a["also"]
+    if new:  # 新目录的归属压过旧表和制作方填的，但不动用户自己改过的
+        mine = lambda k: k in a and ((prov.get(k) or {}).get("by") == "user" or (prov.get(k) or {}).get("basis") == "human")
+        if not mine("lib"):
+            p |= {k: new[k] for k in ("lib", "sub", "note", "pending", "basis")}
+            if not mine("also"):
+                p["also"] = new["also"]
     return p
 
 
@@ -94,7 +115,9 @@ def check(root: Path) -> list[str]:
     known, rows, out = libs(root), table(root), []
     ids = {i for i in lib.baseline(root) if i[0] in "SE"}
     out += [f"{i} 没有归属记录" for i in sorted(ids - set(rows))] + [f"{i} 不是现有条目" for i in sorted(set(rows) - ids)]
-    for i, p in rows.items():
+    extra = overlay(root)
+    out += [f"目录 2.1 的归属表里有不存在的 {i}" for i in extra if i not in set(lib.all_ids(root))]
+    for i, p in [*rows.items(), *extra.items()]:
         if not p["pending"] and (p["lib"] not in known or p["sub"] not in known[p["lib"]]["subs"]):
             out.append(f"{i} 的分类不在字典里：{p['lib']} {p['sub']}")
         out += [f"{i} 的关联库不对：{x}" for x in p["also"] if x not in known or x == p["lib"]]

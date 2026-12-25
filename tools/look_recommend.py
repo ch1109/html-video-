@@ -429,10 +429,15 @@ def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:
 
 
 def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood: str = "", content: str = "", tech: str = "", state: str = "", library: str = "",
-           ids: list[str] | None = None) -> list[dict[str, Any]]:
-    """编号直达优先，其次名称，再次全文；技术名可反查，动效与风格互查。"""
+           ids: list[str] | None = None, marks: str = "", report: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """编号直达优先，其次名称，再次全文；技术名可反查，动效与风格互查。
+
+    report 传一个空字典进来，会写上因为没有标注而没列出的条数。
+    """
+    from tools import look_catalog as cat
     fx, smp, sk = facets(root), lib.samples(root), lib.sketch_index(root)
     ban: set[str] = set()
+    nobody = {"g51": ["露脸", "局部出镜", "背影", "虚构角色"]} if any(re.search(r"人物|人像|真人|人脸|露脸|有人|出现人", m[1]) for m in NEGATION.finditer(q)) else {}
     if NEGATION.search(q):  # “不翻页”是排除条件，不能当成要找的词
         ban = set(parse(q)["avoid"])
         q = NEGATION.sub(" ", q)
@@ -442,12 +447,17 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
     contents = {k for k, ws in CONTENTS.items() if q and any(w in q for w in ws)}
     rows, named = [], named_words(q)
     every = lib.load_all(root)
+    # 有没有人物只看标注。没标的不能当作没有人
+    sure, unknown = cat.sift(root, list(every), cat.parse_marks(marks), nobody)
+    if report is not None:
+        report["unknown"] = unknown
+    shown_by = cat.names_by_asset(root)
     said = {r["id"]: r["score"] for r in meaning(root, q, every)} if len(q) >= 2 else {}
     best = max(said.values(), default=0)
     for i, a in every.items():
         f = fx.get(i) or {}
         tags = a.get("tags") or []
-        if kind and a["kind"] != kind or category and a.get("category") != category or ids is not None and i not in ids:
+        if kind and a["kind"] != kind or category and a.get("category") != category or ids is not None and i not in ids or i not in sure:
             continue
         if mood and mood not in [*f.get("moods", []), *tags] or content and content not in [*f.get("contents", []), *tags]:
             continue
@@ -464,7 +474,7 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
             continue
         score = 0.0
         if terms:
-            name, body = a["name"].lower(), " ".join([asset_text(a), *(a.get("tech") or []), *tags, *((a.get("spec") or {}).get("aliases") or []), _place_text(root, a)])
+            name, body = a["name"].lower(), " ".join([asset_text(a), *(a.get("tech") or []), *tags, *((a.get("spec") or {}).get("aliases") or []), *shown_by.get(i, []), _place_text(root, a)])
             body = norm(body)
             for t in terms:
                 score += 100 if t == i.lower() else 40 if t == name else 14 if t in name else 5 if t in body else 0

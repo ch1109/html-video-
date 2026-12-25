@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from tools import _cache, look_library as lib
+from tools import _cache, look_library as lib, look_rules
 
 LookError = lib.LookError
 LEVELS = ("project", "scene", "shot", "range")
@@ -75,7 +75,15 @@ def _ref(root: Path, raw: Any, *kinds: str) -> tuple[dict[str, Any], str]:
     return a, f"{a['id']}@{a['revision']}"
 
 
-def normalize(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
+def _known(project: Path | None) -> dict[str, dict[str, Any]]:
+    """这部作品以前存过的规则原文。来源没了以后靠它还能照旧执行。"""
+    if project is None:
+        return {}
+    rows = [r for f in sorted(_dir(project).glob("r*.json")) for e in (lib.read_json(f, {}) or {}).get("selection", {}).get("entries") or [] for r in e.get("rules") or []]
+    return {look_rules.key(r): r for r in rows}
+
+
+def normalize(root: Path, project: Path | None, raw: Any, known: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
     """校验并固定版本：保存的是当时的资产版本，资产以后更新不会悄悄改变旧作品。"""
     if not isinstance(raw, dict):
         raise LookError("INVALID_SELECTION", "选择内容格式不对")
@@ -106,7 +114,9 @@ def normalize(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
             raise LookError("INVALID_SELECTION", "参数格式不对或过长")
         if params:
             row["params"] = params
-        if not {"style", "effect", "borrow", "params"} & set(row):
+        if e.get("rules"):
+            row["rules"] = look_rules.freeze(root, e["rules"], known=_known(project) if known is None else known)
+        if not {"style", "effect", "borrow", "params", "rules"} & set(row):
             raise LookError("INVALID_SELECTION", "空的选择条目")
         entries.append(row)
     locks = []
@@ -121,7 +131,8 @@ def normalize(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
         if any(x["dim"] == row["dim"] for x in locks):
             raise LookError("INVALID_SELECTION", f"「{LOCKS[row['dim']]}」被锁定了两次")
         locks.append(row)
-    return {"entries": entries, "locks": locks, "note": str(raw.get("note") or "")[:400]}
+    bans = look_rules.excludes([*(raw.get("exclude") or []), *[x for e in entries for r in e.get("rules") or [] for x in r["exclude"]]] if isinstance(raw.get("exclude") or [], list) else raw["exclude"])
+    return {"entries": entries, "locks": locks, "note": str(raw.get("note") or "")[:400], **({"exclude": bans} if bans else {})}
 
 
 # ---------------------------------------------------------------- 解析
@@ -246,11 +257,16 @@ def resolve(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
             if "motion" in locks:
                 conflict("EFFECT_LOCKED", True, f"运动规律已锁定，不能再加动效「{asset(effect['asset'])['name']}」", "解除运动锁定，或去掉这个动效", start=start, end=end)
                 effect = None
-        segments.append({"start": start, "end": end, "dims": {d: dims[d] for d in lib.DIMS if d in dims}, "effect": effect, "params": params})
+        mine = [r for level in reversed(LEVELS) for e in live if e["scope"]["level"] == level for r in e.get("rules") or []]
+        styles = {asset(r["asset"])["name"]: " ".join([asset(r["asset"]).get("visual") or "", *((asset(r["asset"]).get("spec") or {}).get("core") or [])]) for r in dims.values() if r["how"] == "style"}
+        if effect:
+            styles[asset(effect["asset"])["name"]] = asset(effect["asset"]).get("action") or ""
+        look_rules.check(mine, sel.get("exclude") or [], set(locks), {"start": start, "end": end}, styles, conflict, LOCKS)
+        segments.append({"start": start, "end": end, "dims": {d: dims[d] for d in lib.DIMS if d in dims}, "effect": effect, "params": params, **({"rules": mine} if mine else {})})
 
     _checks(root, sel, tl, segments, asset, conflict)
     used = sorted({r["asset"] for s in segments for r in s["dims"].values() if r["asset"]} | {s["effect"]["asset"] for s in segments if s["effect"]})
-    body = {"segments": segments, "locks": sel["locks"], "assets": {r: _cache.hash_payload(asset(r) and pure[r]) for r in used}, "fps": tl["fps"]}
+    body = {"segments": segments, "locks": sel["locks"], "assets": {r: _cache.hash_payload(asset(r) and pure[r]) for r in used}, "fps": tl["fps"], **({"exclude": sel["exclude"]} if sel.get("exclude") else {})}
     return {"selection": sel, "timeline": tl, "segments": segments, "conflicts": conflicts, "blocked": any(c["block"] for c in conflicts),
             "used": [{"ref": r, "id": asset(r)["id"], "name": asset(r)["name"], "kind": asset(r)["kind"], "specified": bool((asset(r).get("spec") or {}).get("core"))} for r in used],
             "sha": _cache.hash_payload(body)}
@@ -369,6 +385,12 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
     fx = [f"「{_name(after, s['effect']['asset'])}」（{where(s)}）" for s in after["segments"] if s["effect"]]
     keep += [f"{LOCKS[k['dim']]}：已锁定" for k in after["selection"]["locks"] if k["dim"] not in lib.DIMS]
     change = [f"{'、'.join(names)} → 「{src}」（{span}）" for (src, span), names in changed.items()]
+    lent: dict[str, list[str]] = {}
+    for s in after["segments"]:
+        for r in s.get("rules") or []:
+            lent.setdefault(f"「{r['name']}」：{'；'.join(i['keep'].rstrip('。') for i in r['items'])}" + ("（来源已失效，按存下的原文）" if r.get("gone") else ""), []).append(where(s))
+    change += [f"{text}（{'整部作品' if len(at) == len(after['segments']) else '、'.join(at)}）" for text, at in lent.items()]
+    keep += [f"不要：{x}" for x in after["selection"].get("exclude") or []]
     return {"change": change, "keep": keep, "effects": list(dict.fromkeys(fx))}
 
 
@@ -435,10 +457,27 @@ def _writable(project: Path) -> None:
         raise LookError(exc.code, str(exc), exc.status) from exc
 
 
-def apply(root: Path, project: Path, raw: Any, *, base_revision: int, by: str = "user") -> dict[str, Any]:
+def _receipt(project: Path, request_key: str, raw: Any) -> bool:
+    """同一次提交重发（断网重试、连点两下）只算一次。同一个键却换了内容，说明客户端搞混了，拒绝。"""
+    if not request_key:
+        return False
+    if not re.fullmatch(r"[A-Za-z0-9_-]{8,80}", request_key):
+        raise LookError("INVALID_PARAM", "请求键格式不对")
+    for f in _dir(project).glob("r*.json"):
+        old = lib.read_json(f, {}) or {}
+        if old.get("requestKey") == request_key:
+            if old.get("requestSha") != _cache.hash_payload(raw):
+                raise LookError("KEY_CONFLICT", "这次提交和之前同一次的内容不一样，请重新打开再试", 409)
+            return True
+    return False
+
+
+def apply(root: Path, project: Path, raw: Any, *, base_revision: int, by: str = "user", request_key: str = "") -> dict[str, Any]:
     from tools import look_review, workbench_feedback
     _writable(project)
     with workbench_feedback.project_lock(project):
+        if _receipt(project, request_key, raw):
+            return state(root, project)
         head = _head(project)
         if head["revision"] != base_revision:
             raise LookError("REVISION_CONFLICT", "这部作品的风格选择刚被改过，请重新打开后核对", 409)
@@ -448,7 +487,7 @@ def apply(root: Path, project: Path, raw: Any, *, base_revision: int, by: str = 
         n = 1 + max([int(p.stem[1:]) for p in _dir(project).glob("r*.json")], default=0)
         _cache._atomic_write_json(_dir(project) / f"r{n:03}.json", {
             "revision": n, "parent": head["revision"], "at": lib.now(), "by": by, "note": res["selection"]["note"],
-            "selection": res["selection"], "sha": res["sha"], "baseline": look_review.baseline(project)})
+            "selection": res["selection"], "sha": res["sha"], "baseline": look_review.baseline(project), **({"requestKey": request_key, "requestSha": _cache.hash_payload(raw)} if request_key else {})})
         _cache._atomic_write_json(_dir(project) / "head.json", {"revision": n, "redo": []})
     for u in res["used"]:
         lib.mark(root, used=u["id"])
@@ -572,6 +611,27 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
         if s["params"]:
             L.append(f"- 指定参数：{_say_params(root, s)}")
 
+    lent: dict[str, dict[str, Any]] = {}
+    for s in res["segments"]:
+        for r in s.get("rules") or []:
+            row = lent.setdefault(look_rules.key(r), {"r": r, "at": []})
+            if row["at"] and row["at"][-1][1] == s["start"]:
+                row["at"][-1] = (row["at"][-1][0], s["end"])
+            else:
+                row["at"].append((s["start"], s["end"]))
+    if lent:
+        L += ["", "### 单独借用的规则", "只照下面写到的做，不要带进来源作品的主体、文字、颜色或没提到的特征。和主风格不一致时以这里为准。"]
+    for x in lent.values():
+        r, at = x["r"], "；".join("整部作品" if a == 0 and b in (None, tl["total"]) else _frames(fps, a, b) for a, b in x["at"])
+        L.append(f"- 「{r['name']}」" + ("" if external else f"（{r['ref']}；{r['basis']}{'；来源已失效，以这里的原文为准' if r.get('gone') else ''}）") + f"，作用于{at if at == '整部作品' else ' ' + at}")
+        for i in r["items"]:
+            L.append(f"  - 必须做到：{i['keep']}")
+            L += [f"  - 可以换：{'、'.join(i['replace'])}"] if i["replace"] else []
+            L += [f"  - 出现这种情况就是没做到：{i['failure']}"] if i["failure"] else []
+            L += [f"  - 换题自查：{i['check']}"] if i["check"] else []
+    if lent and any(at != (0, tl["total"]) and at != (0, None) for x in lent.values() for at in x["at"]):
+        L.append("- 上面写了时间的规则，只在那段时间内生效，前后画面不得因此改变。")
+
     L += ["", "## 4. 动作时间表"]
     done = set()
     for s in res["segments"]:
@@ -602,6 +662,8 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
         L += [f"- 禁止：{x}" for x in (assets[ref].get("spec") or {}).get("avoid") or []]
         if assets[ref]["kind"] == "effect" and assets[ref].get("constraint"):
             L.append(f"- 动效约束：{assets[ref]['constraint']}")
+    for word in res["selection"].get("exclude") or []:
+        L.append(f"- 不要出现：{word}" + ("" if look_rules.checkable(word) else "（程序认不出这一项，交付前请自己逐镜检查）"))
     if res["selection"]["note"]:
         L.append(f"- 用户补充：{res['selection']['note']}")
     L += ["- 不编造引文、数据、出处和品牌。没有依据的内容标明“示意”。"]
@@ -730,13 +792,23 @@ def recipes(root: Path) -> list[dict[str, Any]]:
     return out
 
 
+def _design_params(root: Path, e: dict[str, Any]) -> dict[str, Any]:
+    """配方只留设计参数。文案、图片、声音属于原来那部作品，不带走。"""
+    from tools import look_prompts
+    known: dict[str, str] = {"_duration": "number", "_aspect": "choice"}
+    for ref in filter(None, (e.get("style"), e.get("effect"))):
+        aid, _, rev = str(ref).partition("@")
+        known |= {p["key"]: p["type"] for p in (look_prompts.subject(root, aid, int(rev) if rev else None)["manifest"] or {}).get("params") or []}
+    return {k: v for k, v in e["params"].items() if known.get(k) not in (None, "text", "image", "audio", "list")}
+
+
 def save_recipe(root: Path, name: str, raw: Any, *, note: str = "", recipe_id: str | None = None, by: str = "user") -> dict[str, Any]:
     """配方保存组合关系，不带某部作品的镜头和帧号；带入作品时再指定范围。"""
     if not str(name or "").strip():
         raise LookError("INVALID_FIELD", "给配方起个名字")
-    merged: dict[str, Any] = {"entries": [], "locks": (raw or {}).get("locks") or [], "note": (raw or {}).get("note") or ""}
+    merged: dict[str, Any] = {"entries": [], "locks": (raw or {}).get("locks") or [], "note": "", "exclude": (raw or {}).get("exclude") or []}
     for e in (raw or {}).get("entries") or []:
-        merged["entries"].append({k: v for k, v in e.items() if k in ("style", "borrow", "effect", "params")})
+        merged["entries"].append({k: v for k, v in e.items() if k in ("style", "borrow", "effect", "params", "rules")})
     # 不同范围的条目去掉范围后可能相互冲突，用同一套规则检查
     main = [e for e in merged["entries"] if e.get("style")][:1]
     fx = [{"effect": e["effect"], **({"params": e["params"]} if e.get("params") else {})} for e in merged["entries"] if e.get("effect") and e not in main]
@@ -746,6 +818,12 @@ def save_recipe(root: Path, name: str, raw: Any, *, note: str = "", recipe_id: s
         one["borrow"] = [*(one.get("borrow") or []), *borrow]
     if fx and not one.get("effect"):
         one |= fx[0]
+    if rules := [r for e in merged["entries"] for r in e.get("rules") or []]:
+        one["rules"] = rules
+    if one.get("params") and not (kept := _design_params(root, one)):
+        one.pop("params")
+    elif one.get("params"):
+        one["params"] = kept
     sel = normalize(root, None, {**merged, "entries": [one] if one else []})
     res = resolve(root, None, sel)
     if res["blocked"]:
