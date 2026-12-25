@@ -112,6 +112,12 @@ def test_negated_page_turning_is_excluded_from_results():
     assert rows and not any("翻页" in rec.asset_concepts(lib.get(ROOT, r["id"])) for r in rows)
 
 
+def test_words_it_does_not_know_are_handed_back_not_dropped():
+    r = rec.recommend(ROOT, "杂志感政策动画，不翻页，要有薄荷味，不要紫砂壶")
+    assert r["items"] and r["unheard"] == ["要有薄荷味", "不要紫砂壶"]
+    assert rec.recommend(ROOT, "给政策口播找克制的杂志感解释动画，保留出处，不翻页")["unheard"] == []
+
+
 def test_entry_names_find_their_demo_assets():
     demo = next(x for x in cat.links(ROOT) if x["role"] == "demo")
     assert demo["asset"] in [r["id"] for r in rec.search(ROOT, cat.entries(ROOT)[demo["entry"]]["name"])]

@@ -1,5 +1,5 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,find]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,touch,find]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -173,7 +173,7 @@ const suites = {
     ok("返回后条件和焦点还在", await p.until((a, b) => document.querySelectorAll(".lk-card").length === a && document.activeElement.dataset.open === b, 5000, n, last));
     await p.tap('.lk-domains [data-d="discover"]'); await p.tap("[data-a=more]"); await p.tap('[data-on="ready:previewable"]'); await p.tap('[data-on="kind:style"]');
     ok("多选条件叠加", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length === 15)); await p.tap('[data-off="kind:style"]');
-    ok("逐项撤销", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length === 23)); await p.tap('[data-off="ready:previewable"]');
+    const films = await p.evaluate(async () => Object.keys((await (await fetch("/api/looks")).json()).samples).length); ok("逐项撤销", await p.until((x) => document.querySelectorAll(".lk-results .lk-card").length === x, 8000, films)); await p.tap('[data-off="ready:previewable"]');
     await p.hover('.lk-card [data-open="S056"]'); await wait(120); const early = (await p.$$(".lk-pic video")).length; await wait(600);
     ok("停一下才播，且只播一个", early === 0 && (await p.$$(".lk-pic video")).length === 1); await p.hover('.lk-card [data-open="S180"]'); await wait(700);
     ok("换一张时前一张停下", (await p.$$(".lk-pic video")).length === 1);
@@ -216,6 +216,23 @@ const suites = {
       const q = await open(x, w, h); await wait(500);
       ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await q.close();
     }
+  },
+  async touch() {
+    const q = await open("#looks?d=style&l=V02&ready=previewable", 390, 844);
+    await q.emulate({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, userAgent: await browser.userAgent() }); await q.reload(); await q.waitForSelector(".lk-card");
+    const sees = await q.$eval(".lk-card .lk-card-acts", (n) => { const r = n.getBoundingClientRect(), c = getComputedStyle(n); return c.visibility !== "hidden" && Number(c.opacity) > 0.9 && [...n.children].every((b) => b.getBoundingClientRect().height >= 30) && r.width > 0; });
+    ok("触屏上不用悬停就看得到操作", sees);
+    const id = await q.$eval(".lk-card [data-copy]", (n) => n.dataset.copy);
+    await (await q.$(".lk-card [data-copy]")).tap(); ok("触屏能复制", await q.until(() => window.__copied.length === 1));
+    await (await q.$(".lk-card [data-fav]")).tap(); ok("触屏能收藏", await q.until(() => document.querySelector(".lk-card [data-fav]").getAttribute("aria-pressed") === "true")); await (await q.$(".lk-card [data-fav]")).tap(); await wait(200);
+    await (await q.$(".lk-card [data-peek]")).tap(); ok("触屏能播放预览", await q.until(() => document.querySelector(".lk-pic video")));
+    await (await q.$(".lk-card-main")).tap(); await q.waitForSelector(".lk-page h1"); await q.goBack(); await q.waitForSelector(".lk-card");
+    ok("触屏返回后条件和位置还在", await q.until((x) => /l=V02/.test(location.hash) && /ready=previewable/.test(location.hash) && document.activeElement?.dataset.open === x, 5000, id));
+    await q.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("不许")); }); await (await q.$(".lk-card [data-copy]")).tap();
+    ok("复制失败时给出选中的文字", await q.until(() => { const t = document.querySelector(".lk-copy"); return t && t.value.length > 50 && t.selectionEnd === t.value.length; }));
+    ok("没有报错", !q.errors.length, q.errors.join("|")); await q.close();
+    const p = await open("#looks"); await p.fill(".lk-ask input", "杂志感政策动画，不翻页，要有薄荷味"); await p.tap(".lk-ask .btn-primary");
+    ok("没听懂的话照原样显示", await p.until(() => /没把握听懂.*要有薄荷味/.test(document.querySelector(".lk-heard")?.textContent || "")), await p.evaluate(() => document.querySelector(".lk-heard")?.textContent)); await p.close();
   },
   async find() {
     for (const [say, hit] of [["我想找一个镜头不断向前穿越的效果", "S207"], ["我需要适合产品功能介绍的高级转场", ""], ["我想让数据像比赛一样动态变化", "S201"], ["我只想借鉴某种镜头推进方式", ""]]) {

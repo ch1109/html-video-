@@ -1,8 +1,8 @@
 /** 我的研究室真实点击检查：收录、选段、领取、核对、借用到作品、撤销。
- * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,layout]
+ * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,odd,layout]
  * 只在隔离工作区跑：会收录素材、新建测试作品。素材全部现场生成。 */
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -200,6 +200,23 @@ const suites = {
     ok("提示有新版，点了才看差别", await u.until(() => document.querySelector(".lk-state .lk-updates [data-up]"))); await u.shot("25-有新版"); await u.tap(".lk-state [data-up]"); await u.until(() => /新增一句/.test(document.querySelector("#lk-raw pre")?.textContent)); await u.shot("26-换新版前"); await u.tap(".lk-apply [data-a=go]"); await u.until(() => document.querySelector(".lk-state") && !document.querySelector(".lk-updates"));
     ok("确认后这部作品才用新版", JSON.stringify(op("studio.brief", { projectId: st, focus: "sketch" })).includes(`新增一句${tag}`)); await u.close();
     ok("没有报错", ![p, c, q, v].flatMap((x) => x.errors).length, [p, c, q, v].flatMap((x) => x.errors).join(" | "));
+  },
+  // 很长的话、双语、竖图、原件丢了：都要看得清，不能撑破页面
+  async odd() {
+    const long = `${"这是一段没有标点的很长的话".repeat(12)} and-a-very-long-english-word-${"x".repeat(90)} 中英混排 staggered reveal`;
+    const f = pic(`很长很长很长很长很长的文件名没有空格也要能换行-${tag}.png`, "testsrc2", "360x960");
+    const p = await open("#looks?r=new"); await p.put(f); await p.fill('[name="intent"]', long); await p.tap(".rs-go button"); await p.until(() => document.querySelector(".rs-say"));
+    const id = await sidOf(p); ok("长话一字不少", (await p.text(".rs-say")) === long); await p.close();
+    for (const w of [1440, 390]) for (const h of [`#looks?r=${id}`, "#looks?d=lab"]) {
+      const q = await open(h, w, 900); await wait(700);
+      const bad = await q.evaluate(() => { const W = document.documentElement.clientWidth; return document.documentElement.scrollWidth > W + 1 || [...document.querySelectorAll(".lk-body *")].some((n) => { const r = n.getBoundingClientRect(); return r.width && r.right > W + 1 && !n.closest(".rs-code, .lk-tabs, .lk-domains"); }); });
+      ok(`长内容 ${h.includes("r=") ? "详情" : "列表"} ${w} 宽不撑破`, !bad); if (h.includes("r=")) await q.shot(`12-长内容-${w}`); await q.close();
+    }
+    // 原件丢失（磁盘上移走再放回）
+    const home = path.join(root, "research/local"), rev = path.join(home, "sources", id, "inputs"), sha = readFileSync(path.join(rev, readdirSync(rev).sort().at(-1)), "utf8").match(/[0-9a-f]{64}/)[0], blob = path.join(home, "blobs", readdirSync(path.join(home, "blobs"), { recursive: true }).find((x) => x.endsWith(sha)));
+    renameSync(blob, blob + ".away");
+    try { const q = await open(`#looks?r=${id}`); ok("原件不见了会说明，其余照常", await q.until(() => /读不到|找不到|不见了|打不开/.test(document.querySelector(".rs-left")?.textContent || "")) && (await q.text(".rs-say")) === long, (await q.text(".rs-left")).slice(0, 120)); await q.shot("13-原件丢失"); await q.close(); }
+    finally { renameSync(blob + ".away", blob); }
   },
   async layout() {
     for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09"]) { const q = await open(x, w, h); await wait(600);

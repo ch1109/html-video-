@@ -273,6 +273,19 @@ def _cost(a: dict[str, Any], has_sample: bool) -> tuple[str, float, str]:
     return "中", 0.0, "用网页图形即可制作，还没有现成样片"
 
 
+def unheard(root: Path, text: str) -> list[str]:
+    """逐个分句看，没把握听懂的原样留给用户，不悄悄丢掉。"""
+    out = []
+    for part in re.split(r"[，,。；;！!？?\n]", text or ""):
+        part = part.strip()
+        if len(part) < 2:
+            continue
+        it = parse(part)
+        if not it["understood"] and not asked_dims(part) and not any(r["score"] > 3 for r in meaning(root, part)[:1]):  # 分数低的多半只是碰巧撞了一两个字
+            out.append(part[:40])
+    return out[:4]
+
+
 def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = None, count: int = 3) -> dict[str, Any]:
     it = _clean_intent(intent) if intent else parse(text)
     every = lib.load_all(root)
@@ -395,7 +408,7 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
             if len(also) < 5 and e in every and e not in {x["id"] for x in also} and not asset_concepts(every[e]) & ban:
                 also.append({"id": e, "name": every[e]["name"], "kind": "effect", "line": lib.line(every[e]), "why": [f"可以配在「{i['name']}」里，不是必须"]})
                 break
-    return {"intent": it, "heard": heard, "excluded": blocked, "items": items, "also": also, "dims": dims,
+    return {"intent": it, "heard": heard, "unheard": unheard(root, it["text"]) if not intent else [], "excluded": blocked, "items": items, "also": also, "dims": dims,
             "message": "" if items or also else "按这些条件没有合适的，试着去掉一两个限制。" if it["contents"] or it["moods"] or it["subjects"] or it["words"] or it["keep"] else "只听到了不要什么。再补一句是什么内容，或想要什么感觉。"}
 
 

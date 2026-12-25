@@ -260,7 +260,7 @@ function drawFound(host, v) {
   if (!r) return host.replaceChildren();
   const films = r.items.map((i) => coverOf(v.data, v.names[i.id])), canCompare = r.items.filter((i) => i.hasSample).map((i) => i.id);
   const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  host.innerHTML = `<div class="lk-heard">${(r.heard || []).map((h) => `<span>${esc(h)}</span>`).join("")}${r.excluded ? `<small>按“不要”排除了 ${r.excluded} 种</small>` : ""}</div>
+  host.innerHTML = `<div class="lk-heard">${(r.heard || []).map((h) => `<span>${esc(h)}</span>`).join("")}${r.excluded ? `<small>按“不要”排除了 ${r.excluded} 种</small>` : ""}${r.unheard?.length ? `<small>这几句没把握听懂，换个说法会更准：${r.unheard.map((x) => `“${esc(x)}”`).join("、")}</small>` : ""}</div>
     ${r.message ? `<p class="lk-list-note">${esc(r.message)}</p>` : ""}
     <div class="lk-three">${r.items.map((i, n) => `<article>
       <button type="button" class="lk-play-area" data-open="${i.id}" data-dims="${(i.dims || []).join(",")}" aria-label="打开 ${esc(i.name)}">${films[n].type === "video" ? `<video muted loop playsinline${quiet ? "" : " autoplay"} src="${films[n].src}" poster="${films[n].poster}"></video>` : films[n].poster ? `<img src="${films[n].poster}" alt="">` : `<span class="lk-words-only">${esc(i.visual)}</span>`}</button>

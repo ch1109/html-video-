@@ -134,12 +134,20 @@ export function focusEditor(host, x, { focus = [], onChange = null } = {}) {
     const rows = t.split("\n"); x.lines ||= rows.length;
     $(".rs-code ol").innerHTML = rows.slice(0, 3000).map((l) => `<li>${esc(l) || " "}</li>`).join(""); draw();
   }).catch(() => { if (!dead) $(".rs-code").textContent = "代码暂时读不到"; });
+  /** 放不出来时说清原因：文件没了，还是浏览器不认识这个格式。 */
+  async function lost(why) {
+    const gone = await fetch(src, { headers: { Range: "bytes=0-0" } }).then((r) => r.status === 404 || r.status === 410, () => false);
+    if (dead) return;
+    root.toggleAttribute("data-gone", gone);
+    $(".rs-view, .rs-file")?.insertAdjacentHTML("afterend", `<p class="lk-fine" role="status">${gone ? "原件找不到了。你写的话和已确认的规则都还在，可以重新放一份素材。" : why}</p>`);
+  }
   if (film) {
     film.onloadedmetadata = () => { if (!x.width && film.videoWidth) { x.width = film.videoWidth; x.height = film.videoHeight; $(".rs-canvas").style.cssText = `aspect-ratio:${x.width}/${x.height};--r:${x.width / x.height}`; } if (span()) seek(span().startMs); draw(); };
     film.onplay = film.onpause = film.onseeked = clock;
-    film.onerror = () => { if (!dead) $(".rs-view, .rs-file")?.insertAdjacentHTML("afterend", `<p class="lk-fine">浏览器放不了这个格式。${x.converting ? "正在转一份能播放的，过一会儿刷新就能看。" : "收录后会自动转一份能播放的。"}</p>`); };
+    film.onerror = () => lost(`浏览器放不了这个格式。${x.converting ? "正在转一份能播放的，过一会儿刷新就能看。" : "收录后会自动转一份能播放的。"}`);
     next();
-  } else if ($("img")) $("img").onload = (e) => { if (!x.width) { x.width = e.target.naturalWidth; x.height = e.target.naturalHeight; $(".rs-canvas").style.cssText = `aspect-ratio:${x.width}/${x.height};--r:${x.width / x.height}`; } };
+  } else if ($("img")) $("img").onerror = () => lost("图片打不开。");
+  if (!film && $("img")) $("img").onload = (e) => { if (!x.width) { x.width = e.target.naturalWidth; x.height = e.target.naturalHeight; $(".rs-canvas").style.cssText = `aspect-ratio:${x.width}/${x.height};--r:${x.width / x.height}`; } };
   draw();
   return {
     show(f, ms) { const n = items.findIndex((i) => i.id === f?.id); if (n >= 0) pick(n); else { at = -1; draw(); } if (ms != null) { film?.pause(); seek(ms); } else if (span()) film?.play().catch(() => {}); root.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); },
