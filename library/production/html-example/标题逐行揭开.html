@@ -41,7 +41,7 @@
   // 自己打开看时循环播放；录制时由外部调用 render(t)
   const t0 = performance.now();
   (function loop(now) {
-    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+    if (!window.__still) { window.render((Math.max(0, now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
   })(t0);
 </script>
 </body>
