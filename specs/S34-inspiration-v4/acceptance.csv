@@ -7,8 +7,8 @@ T05,搜索“杂志感政策动画，不翻页”，再关闭语义服务,不推
 T06,多条件筛选后进详情再返回，切到窄屏,条件和列表位置保留，触屏能复制、收藏、查看预览,P0,通过,tests/e2e_looks.mjs browse、touch（390 宽触屏模拟）,没有在真手机上试
 T07,将绘本示例换成车站，复制通用版与项目版,通用版无书店残留，项目版使用车站。失败时可手动复制,P0,通过,tests/e2e_research.mjs image；tests/test_look_catalog.py test_general_prompt_has_no_example_leftovers…；tests/e2e_looks.mjs touch 复制失败时弹出已选中的文字,
 T08,查看纯图文、动态示意、完整但不可改、可试演四类记录,每类只出现可用操作，示意不计为完整样片,P0,通过,tests/e2e_looks.mjs kinds,
-T09,同一文案选三条适配样片，切换为竖屏，取消后重试,变量一致，画面有实质差异，旧任务不覆盖新任务,P1,未执行,,
-T10,比较两个剪点，再试听声音桥,能看见切点与音轨先后，始终只有一路试听声音,P1,未执行,,
+T09,同一文案选三条适配样片，切换为竖屏，取消后重试,变量一致，画面有实质差异，旧任务不覆盖新任务,P1,通过,tests/e2e_looks.mjs compare（三支变量一致、只有画面不同、取消保留旧画面、迟到结果不覆盖）；quality/s34/w07/35、36,样例页没有随机数，不需要固定种子
+T10,比较两个剪点，再试听声音桥,能看见切点与音轨先后，始终只有一路试听声音,P1,通过,tests/e2e_looks.mjs cuts（切点位置、单路声音、慢放、离开即停）；quality/s34/w07/37–39,声音是程序合成的，只量过响度和先后，没有人听过，待试听
 T11,应用 §8 示例，检查第 59、60、90、119、120 帧与其他镜头,只在目标区间出现标注，字体、品牌色、原文、音轨不变,P0,通过,tests/journeys.mjs；quality/s34/journeys/政策-*.png、政策-原片.mp4、政策-成片.mp4、核对记录.json,文件是虚构示例。区间 2 秒只够读 10 个字左右的引文。实际用 D04-04＋M01-02，没有同时加 V02-02 网格
 T12,项目缺原件、规则冲突、版本过期时尝试应用,明确缺项或差异，无伪造引文、无静默覆盖,P0,通过,tests/test_look_apply.py test_missing_source…；tests/test_look_catalog.py 冲突；tests/e2e_research.mjs use；tests/test_look_library.py 版本冲突,
 T13,检查实际 Agent 请求，模拟失败再重试，撤销并刷新,仅有选中规则，写入一次，后续请求不携带已撤销引用,P0,通过,tests/test_look_apply.py test_resend…、test_undo…；tests/e2e_research.mjs main,
@@ -16,7 +16,7 @@ T14,保存配方，更新源条目，在另一项目复用,旧项目保持快照
 T15,重复导入含私有链接、静帧与 HTML 的资料,去重可选，脚本默认不执行，不从静帧捏造动作或声音,P0,通过,tests/test_research.py 链接去重、test_stills_text_and_links_cannot_prove_motion；tests/e2e_research.mjs states,
 T16,无权用户尝试访问个人收藏、案例及搜索联想,无私有记录、标题、素材或缩略图泄露,P0,通过,tests/test_research.py test_two_people_never_see_each_other、test_http_private_files…,工作台没有登录，本机固定一个用户；隔离用两个测试身份在数据层验证
 T17,长中文、双语、不同画幅、缺字体与媒体失效,无关键内容溢出或遮挡，缺项给出可行回退,P0,通过,tests/e2e_research.mjs odd、layout；quality/s34/research/12、13,双语和竖屏另见 Vlog 成片
-T18,支持导出的代表项目顺播、跳播、实际导出并抽帧,首中尾及切点与预览一致，长度和分辨率符合设置。未跑通明确标记,P1,未执行,,
+T18,支持导出的代表项目顺播、跳播、实际导出并抽帧,首中尾及切点与预览一致，长度和分辨率符合设置。未跑通明确标记,P1,通过,tests/export_check.py；quality/s34/导出核对.json（4 例，抽首、中、尾和切点前后）,跳看与连播最多差千分之一像素，是浏览器字边平滑造成的
 T19,按 §11 压测，键盘完成搜索、查看、复制和退出,提供测量值和焦点路径，无隐藏音频或持续增加的活动实例,P1,未执行,,
 T20,按 §1.3 运行用户任务,记录真实样本与失败步骤。未组织用户测试标“待验证”，不以自动化成绩代替,P1,未执行,,
 T21,导入前后核对目录,"6 领域、34 库、393 唯一条目、102 专业字段、1,179 条主例标注。不创建 393 个伪媒体",P0,通过,tests/test_look_catalog.py test_counts_match_the_spec…,没有为条目新建媒体
@@ -26,7 +26,7 @@ T24,D01 声音＋提前，A04 相位，X04 语音＋错位,基线主例分别命
 T25,核对 91 通用、82 补录、16 实测字段,不显示假命中。0 与未知不同。禁用人物和仅可商用筛选排除未知项,P0,通过,tests/test_look_catalog.py test_unlabelled_fields…、test_zero_is_a_value…；tests/e2e_looks.mjs catalog 可商用,多数通用字段还没标注，页面上写明，不开放假筛选
 T26,旧插画 96 行逐项回查,72 行提供近邻或代表入口，24 行仅历史检索，无误删、无自动换画法,P0,通过,tests/test_look_catalog.py test_old_illustration_words…；tests/e2e_looks.mjs catalog,
 T27,打开全部 12 个任务并选择蓝色绘本,所有 ID 可解析，三个备选画法不默认同时应用,P0,通过,tests/test_look_catalog.py test_twelve_tasks…；tests/e2e_looks.mjs catalog；tests/e2e_research.mjs image,
-T28,取 §7.1 清单重复交付、故意缺文件、同版异内容,重复不增量。缺件和冲突各自列明。不自动发布,P1,未执行,,
+T28,取 §7.1 清单重复交付、故意缺文件、同版异内容,重复不增量。缺件和冲突各自列明。不自动发布,P1,通过,tests/test_look_intake.py test_same_delivery_twice…,
 T29,在新项目导入旧配方，替换客户和来源,保留所选风格，旧页码、个人资料、源音频不进入新项目,P0,通过,tests/test_look_apply.py test_recipe_leaves_the_client_behind…；tests/e2e_research.mjs use,
 T30,重放上述三条用户旅程,给完整录屏或截图与变更摘要。逐项说明实际完成与未接入部分,P0,通过,tests/journeys.mjs（政策、Vlog 真实渲染）；tests/e2e_research.mjs image（书封）；quality/s34/journeys、research/20–26,书封：没有接入生图服务，到“带走同题说明和写进作品要求”为止。Vlog：没有实拍，用简图代替并写在画面上
 T31,比较 §5.4 退货数据并删除分母,数量和比率独立，排序正确。缺分母时不显示捏造的结果,P0,通过,tests/test_look_apply.py test_ratio_sample_recomputes…；库内样例 N282,
@@ -45,13 +45,13 @@ T43,只交截图却断言使用特定技术；规则缺证据,技术结论不得
 T44,只采纳展开动作，忽略黑色背景与字体，归类为 gap,可通过个人原话和动作查到，复制不带原字体，保留禁用黑底,P0,通过,tests/test_research.py test_only_the_picked_rule_travels；tests/e2e_research.mjs main；quality/s34/research/04–06,
 T45,旧版仍在项目中，提交分析新版再退回,旧版仍可用，退回理由和未选项可回看,P0,通过,tests/test_research.py test_old_version_stays_usable…；tests/e2e_research.mjs states,
 T46,外部服务断开，导出合法任务包再手动导回,可到待复核，未授权原件不外发，页面不误报在线运行,P0,通过,tests/test_research.py test_offline_pack…、test_late_offline_result…,
-T47,连续点都不对、换组、撤销，最后只选留白,不自动改变配色，不写入长期排除，返回保留已选项,P1,未执行,,
-T48,比较三种不同题材图片并尝试标为同题,明确提示不受控。更换相同输入后才允许同题标识,P1,未执行,,
+T47,连续点都不对、换组、撤销，最后只选留白,不自动改变配色，不写入长期排除，返回保留已选项,P1,通过,tests/test_look_traits.py；tests/e2e_looks.mjs see；quality/s34/w07/30–34,特征由 AI 看图标注，未经人确认
+T48,比较三种不同题材图片并尝试标为同题,明确提示不受控。更换相同输入后才允许同题标识,P1,通过,tests/e2e_research.mjs use（没有同题图时写明不同题材；同题时才标同一题目）；tests/test_look_trials.py test_only_same_inputs…；quality/s34/w07/41,同题标识由系统按题目原文和画幅判断，页面不提供手动标记
 T49,只有视频录屏，用户明确只借展开动作,输出不猜滚动事件和实现栈，不带未选画面,P0,通过,tests/e2e_research.mjs main（代码说明不猜触发方式、不带没选的字体）,
 T50,加载含外部指令的网页和未授权脚本,不执行内容里的指令，不读主站凭据，不产生额外外发,P0,通过,tests/test_research.py test_http_private_files…；tests/e2e_research.mjs states（收来的网页不运行、不外连）；quality/s34/research/11,收录的网页只存文字。可运行的隔离预览在 W08
-T51,同一规则切换图片、视频、代码和剪辑输出,保留用户约束，分别给对应媒介的可执行信息,P1,未执行,,
-T52,同一素材试做成功但未换题，然后换题丢失核心特征,前者不标已验证，后者记录失败并保留两次证据,P1,未执行,,
-T53,更新已验证的提示词，另换一个模型执行,新版和新环境不继承通过，旧结论可查,P1,未执行,,
+T51,同一规则切换图片、视频、代码和剪辑输出,保留用户约束，分别给对应媒介的可执行信息,P1,通过,tests/test_look_catalog.py、tests/test_research.py test_my_own_wording…；tests/e2e_research.mjs main；quality/s34/w07/15,
+T52,同一素材试做成功但未换题，然后换题丢失核心特征,前者不标已验证，后者记录失败并保留两次证据,P1,通过,tests/test_look_trials.py test_one_topic_is_not_enough…；tests/e2e_research.mjs tries；quality/s34/w07/16、17,
+T53,更新已验证的提示词，另换一个模型执行,新版和新环境不继承通过，旧结论可查,P1,通过,tests/test_look_trials.py test_new_wording_tool_or_use…；tests/e2e_research.mjs tries；quality/s34/w07/18,
 T54,全局偏好暖色，当前项目偏好冷色，关闭个性化,项目优先，关闭后恢复基础排序，收藏未删除,P1,未执行,,
 T55,新项目用旧配方，来源撤权，另有共用素材,禁止读取撤权文件，独立可用规则明示来源失效，其他资产不丢,P0,通过,tests/test_look_apply.py test_old_recipe_still_works_after_its_source_is_revoked；tests/test_research.py test_revoke…,
 T56,从指定录屏收录到下一项目实际应用并撤销,交原话、选段、候选、接受项、实际请求、区间差异和撤销证据,P0,通过,tests/e2e_research.mjs main 全程；quality/s34/research/01–07、页面测试记录.txt,录屏是自制网页，不是用户给的素材

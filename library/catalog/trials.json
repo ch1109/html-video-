@@ -1,0 +1,538 @@
+{
+  "note": "随库提供的换题试做。由 AI 对着逐帧画面核对，没有经人看过。重新生成：library/source/trials/build.py",
+  "items": [
+    {
+      "id": "TR-00000000-01",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "V01-09",
+      "ref": "V01-09@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:afc310da89a1d391883f225cb75a6bab451b9909f6e94b9f0aecc66a79fda0fc",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "层间保留清晰切边和同方向投影。"
+        }
+      ],
+      "target": "image",
+      "kind": "swap",
+      "tool": {
+        "name": "Gemini 生图",
+        "version": "",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "狐狸站在森林深处",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 0.0
+      },
+      "source": "",
+      "prompt": "多层彩色卡纸叠成的场景，至少五层，每层单色，硬边，层间有柔和投影，远处浅近处深，橙红到深紫。画面内容：一只狐狸站在森林深处。横版 16:9。画面里不要出现任何文字、标志、水印、名人或真实品牌。",
+      "note": "两张图用同一段画法说明，只换了画面内容。每张只画了一次，构图由它自己定",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "image",
+          "name": "example-d40e7c1d.webp",
+          "url": "/files/library/media/S039/example-d40e7c1d.webp",
+          "width": 1344,
+          "height": 756
+        }
+      ],
+      "retryOf": "TR-00000000-01",
+      "attempt": 1,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "层间保留清晰切边和同方向投影。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "画面里没有留下小车站的东西"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass"
+        },
+        "fails": [],
+        "note": "每层卡纸切边清楚，树叶和树干都在后一层落下影子，方向一致。没有站台、长椅和行人。狐狸身上有几处叠色，是同一层纸里的，不影响分层",
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "TR-00000000-02",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "X01-05",
+      "ref": "X01-05@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:9815cc24c3b8515f6c20271b8f034bbf3c0ca45d594c8d71beeafb5566afea28",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "围绕一次真实操作展示输入与结果。"
+        }
+      ],
+      "target": "video",
+      "kind": "swap",
+      "tool": {
+        "name": "HTML 逐帧导出",
+        "version": "Chromium",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "查一种茶",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 9.0
+      },
+      "source": "",
+      "prompt": "",
+      "note": "9 个词全都带“茶”字",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "video",
+          "name": "x01-05-tea.mp4",
+          "url": "/files/library/trials/x01-05-tea.mp4",
+          "posterUrl": "/files/library/trials/x01-05-tea.jpg",
+          "width": 1280,
+          "height": 720,
+          "durationMs": 9000
+        }
+      ],
+      "retryOf": "TR-00000000-01",
+      "attempt": 1,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "围绕一次真实操作展示输入与结果。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "没有留下原来的词"
+        },
+        {
+          "id": "h2",
+          "kind": "hard",
+          "text": "结果里的字都看得清"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass",
+          "h2": "fail"
+        },
+        "fails": [
+          {
+            "kind": "构图偏差",
+            "where": "左上角，约 7.9 秒起"
+          }
+        ],
+        "note": "输入“茶”、筛出结果、逐条放大，过程完整。但 9 条全部命中时，“9 个词，命中 9 个”这行字压在第一条结果上，看不清。这是样片的排版问题，不是做法的问题",
+        "verdict": "fail"
+      }
+    },
+    {
+      "id": "TR-00000000-03",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "X01-05",
+      "ref": "X01-05@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:9815cc24c3b8515f6c20271b8f034bbf3c0ca45d594c8d71beeafb5566afea28",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "围绕一次真实操作展示输入与结果。"
+        }
+      ],
+      "target": "video",
+      "kind": "swap",
+      "tool": {
+        "name": "HTML 逐帧导出",
+        "version": "Chromium",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "查一种茶",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 9.0
+      },
+      "source": "",
+      "prompt": "",
+      "note": "9 个词里只留 5 个带“茶”字，和样片自带的例子一样多",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "video",
+          "name": "x01-05-tea-2.mp4",
+          "url": "/files/library/trials/x01-05-tea-2.mp4",
+          "posterUrl": "/files/library/trials/x01-05-tea-2.jpg",
+          "width": 1280,
+          "height": 720,
+          "durationMs": 9000
+        }
+      ],
+      "retryOf": "TR-00000000-02",
+      "attempt": 2,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "围绕一次真实操作展示输入与结果。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "没有留下原来的词"
+        },
+        {
+          "id": "h2",
+          "kind": "hard",
+          "text": "结果里的字都看得清"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass",
+          "h2": "pass"
+        },
+        "fails": [],
+        "note": "换成 5 条命中后，计数和结果不再叠在一起。命中 8 条及以上仍会压字",
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "TR-00000000-04",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "M01-03",
+      "ref": "M01-03@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:d5f3da8a0f302753a9858507a23acedce166b871d45c63edf24842f67c0a081f",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "让相邻文字为关键词让出宽度再复位。"
+        }
+      ],
+      "target": "video",
+      "kind": "swap",
+      "tool": {
+        "name": "HTML 逐帧导出",
+        "version": "Chromium",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "这周真的忙翻了",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 4.0
+      },
+      "source": "",
+      "prompt": "",
+      "note": "照规则重新做的一段，没有用原来样例的代码",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "video",
+          "name": "m01-03-busy.mp4",
+          "url": "/files/library/trials/m01-03-busy.mp4",
+          "posterUrl": "/files/library/trials/m01-03-busy.jpg",
+          "width": 1280,
+          "height": 720,
+          "durationMs": 4000
+        }
+      ],
+      "retryOf": "TR-00000000-01",
+      "attempt": 1,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "让相邻文字为关键词让出宽度再复位。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "整句话最后完整可读"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass"
+        },
+        "fails": [],
+        "note": "忙字在 1 秒处撑到 2.5 倍宽，两边的字越近让得越多，整句总宽不变。2.5 秒起复位，最后整句完整。注意：原来样例是先把字挤窄再放开，方向和这条规则相反",
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "TR-00000000-05",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "M02-11",
+      "ref": "M02-11@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:df29a7262041d5124b1e359082104dbbd5948e12719933c11b427958ccc38375",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "文字具有统一重力方向，落地碰撞后仍能完整阅读。"
+        }
+      ],
+      "target": "video",
+      "kind": "swap",
+      "tool": {
+        "name": "HTML 逐帧导出",
+        "version": "Chromium",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "雨停之前先别急着走",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 8.0
+      },
+      "source": "",
+      "prompt": "",
+      "note": "",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "video",
+          "name": "m02-11-rain.mp4",
+          "url": "/files/library/trials/m02-11-rain.mp4",
+          "posterUrl": "/files/library/trials/m02-11-rain.jpg",
+          "width": 1280,
+          "height": 720,
+          "durationMs": 8000
+        }
+      ],
+      "retryOf": "TR-00000000-01",
+      "attempt": 1,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "文字具有统一重力方向，落地碰撞后仍能完整阅读。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "没有留下原来的字"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass"
+        },
+        "fails": [],
+        "note": "所有字都往下落，落在同一条线上互相挤开，歪倒的“先”字最后立回来，两行都能读",
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "TR-00000000-06",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "M03-02",
+      "ref": "M03-02@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:f5013d45c7d1082ae67bc30a30fd6df5c4cb575723b19bf2e0d3bcebad0e8a85",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "由前景轮廓扩展成下一场入口。"
+        }
+      ],
+      "target": "video",
+      "kind": "swap",
+      "tool": {
+        "name": "HTML 逐帧导出",
+        "version": "Chromium",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "从船舱的圆窗到海面",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 5.0
+      },
+      "source": "",
+      "prompt": "",
+      "note": "照规则重新画的一段，没有用原来样例的代码",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "video",
+          "name": "m03-02-porthole.mp4",
+          "url": "/files/library/trials/m03-02-porthole.mp4",
+          "posterUrl": "/files/library/trials/m03-02-porthole.jpg",
+          "width": 1280,
+          "height": 720,
+          "durationMs": 5000
+        }
+      ],
+      "retryOf": "TR-00000000-01",
+      "attempt": 1,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "由前景轮廓扩展成下一场入口。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "没有出现收音机和舞台"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass"
+        },
+        "fails": [],
+        "note": "圆窗的铜圈一路放大到出画，窗里的海就是下一场，没有闪切。窗外的船一直在走，接过去不断",
+        "verdict": "ok"
+      }
+    },
+    {
+      "id": "TR-00000000-07",
+      "owner": "",
+      "shared": true,
+      "by": "agent",
+      "at": "2026-12-25T10:40:00Z",
+      "base": "D01-01",
+      "ref": "D01-01@2.1",
+      "rules": [
+        "r1"
+      ],
+      "sha": "sha256:489303fdbf264d2406399f503a02ce9c35dcef5feccf81560e82af12d4689965",
+      "ruleText": [
+        {
+          "id": "r1",
+          "text": "在同一动作阶段切换角度，避免重复动作。"
+        }
+      ],
+      "target": "edit",
+      "kind": "swap",
+      "tool": {
+        "name": "HTML 逐帧导出",
+        "version": "Chromium",
+        "params": "",
+        "seed": ""
+      },
+      "inputs": {
+        "topic": "在文件上盖章",
+        "text": "",
+        "aspect": "16:9",
+        "seconds": 4.0
+      },
+      "source": "",
+      "prompt": "",
+      "note": "第 1.4 秒换近景，章落纸是第 1.56 秒",
+      "files": [
+        {
+          "id": "i1",
+          "kind": "video",
+          "name": "d01-01-stamp.mp4",
+          "url": "/files/library/trials/d01-01-stamp.mp4",
+          "posterUrl": "/files/library/trials/d01-01-stamp.jpg",
+          "width": 1280,
+          "height": 720,
+          "durationMs": 4000
+        }
+      ],
+      "retryOf": "TR-00000000-01",
+      "attempt": 1,
+      "checks": [
+        {
+          "id": "c1",
+          "kind": "core",
+          "text": "在同一动作阶段切换角度，避免重复动作。"
+        },
+        {
+          "id": "h1",
+          "kind": "hard",
+          "text": "印只盖一次"
+        }
+      ],
+      "review": null,
+      "aiReview": {
+        "by": "agent",
+        "at": "2026-12-25T10:40:00Z",
+        "results": {
+          "c1": "pass",
+          "h1": "pass"
+        },
+        "fails": [],
+        "note": "章落到一半换近景，近景接着往下落，没有重落一遍。印只出现一次，在章提起来以后露出",
+        "verdict": "ok"
+      }
+    }
+  ]
+}

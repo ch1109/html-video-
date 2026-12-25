@@ -266,6 +266,8 @@ const suites = {
     const done = () => p.until(() => document.querySelectorAll(".lk-stage iframe").length === 3 && [...document.querySelectorAll(".lk-frame-note")].every((n) => n.hidden) && document.querySelector("[data-a=cancel]").hidden, 15000);
     const slow = { on: false, held: [] };
     await p.waitForSelector(".lk-locks"); ok("三支都载入", await done());
+    ok("列出哪里一样、哪里不一样", await p.until(() => document.querySelectorAll(".lk-alike tbody tr").length >= 4 && /AI 看图标注/.test(document.querySelector(".lk-alikebox").textContent)), await p.val(".lk-alikebox"));
+    await p.click(".lk-alike [data-want]"); ok("可以只要其中一处", await p.until(() => /借用/.test(document.querySelector(".lk-tray").textContent)));
     await p.select('[data-c="test"]', "own"); await p.type('[name="own"]', "雨停之前，先别急着走");
     ok("写了还没换，说明下面是上一版", /还没换上/.test(await p.val(".lk-now")));
     await p.tap(".lk-own .btn"); ok("换上自己的话", await done() && (await url()).every((u) => /雨停之前/.test(u)), (await url()).join("\n"));

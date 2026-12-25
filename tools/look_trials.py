@@ -37,6 +37,12 @@ def _own(root: Path, owner: str) -> list[dict[str, Any]]:
     return [r for f in sorted(_home(root, owner).glob("TR-*.json")) if (r := lib.read_json(f))]
 
 
+def _all(root: Path, owner: str) -> list[dict[str, Any]]:
+    """随库的和自己的。用户看过随库的那条后，结论存在自己这里，以自己的为准。"""
+    own = _own(root, owner)
+    return [*[r for r in _public(root) if r["id"] not in {x["id"] for x in own}], *own]
+
+
 # ---------------------------------------------------------------- 试的是哪条规则
 
 def subject(root: Path, ref: str, rules: list[str] | None = None, owner: str = rs.OWNER) -> dict[str, Any]:
@@ -96,7 +102,7 @@ def add(root: Path, b: dict[str, Any], owner: str = rs.OWNER, by: str = "user") 
             return old
         prev = None
         if b.get("retryOf"):
-            prev = next((r for r in rows if r["id"] == b["retryOf"]), None)
+            prev = next((r for r in _all(root, owner) if r["id"] == b["retryOf"]), None)
             if not prev or prev["base"] != sub["base"]:
                 raise LookError("NOT_FOUND", "没有找到要重试的那一次", 404)
         plain = re.sub(r"\W+", "", topic).lower()
@@ -128,7 +134,7 @@ def review(root: Path, tid: str, b: dict[str, Any], owner: str = rs.OWNER, by: s
     """逐条核对。改主意可以重新核对，上一次的结论留在记录里。"""
     with rs.lock(root, owner):
         f = _home(root, owner) / f"{tid}.json"
-        row = lib.read_json(f) if TID.fullmatch(str(tid or "")) else None
+        row = lib.read_json(f) or next(({**r, "owner": owner} for r in _public(root) if r["id"] == tid), None) if TID.fullmatch(str(tid or "")) else None
         if not row:
             raise LookError("NOT_FOUND", "没有找到这次试做", 404)
         res = b.get("results") if isinstance(b.get("results"), dict) else {}
@@ -189,7 +195,7 @@ def listing(root: Path, ref: str, rules: list[str] | None = None, owner: str = r
     """这条规则的全部试做，按工具和用途分组。规则改过字的旧试做另列，结论留着但不沿用。"""
     sub = subject(root, ref, rules, owner)
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
-    for r in [*_public(root), *_own(root, owner)]:
+    for r in _all(root, owner):
         if r["base"] == sub["base"]:
             groups.setdefault((r["sha"], r["target"], tool_key(r["tool"])), []).append(r)
     out = [{"target": t, "targetName": rs.TARGETS[t], "tool": g[0]["tool"]["name"], "version": g[0]["tool"]["version"], "ref": g[0]["ref"], "rule": "；".join(c["text"] for c in g[0]["ruleText"]),
@@ -204,7 +210,7 @@ def listing(root: Path, ref: str, rules: list[str] | None = None, owner: str = r
 def brief(root: Path, base: str, sha: str = "", owner: str = rs.OWNER) -> list[dict[str, str]]:
     """列表和 Agent 用的一行结论：在哪个工具、哪种用途上，到了哪一步。"""
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
-    for r in [*_public(root), *_own(root, owner)]:
+    for r in _all(root, owner):
         if r["base"] == base and (not sha or r["sha"] == sha):
             groups.setdefault((r["sha"], r["target"], tool_key(r["tool"])), []).append(r)
     return [{"target": rs.TARGETS[t], "tool": tool, "state": (s := state(v))["say"], "why": s["why"]} for (_, t, tool), v in groups.items()]

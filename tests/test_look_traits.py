@@ -57,3 +57,16 @@ def test_missing_dictionary_does_not_break_page(tmp_path):
     (tmp_path / "library/catalog").mkdir(parents=True)
     assert tr.board(tmp_path) == {"mediums": {}}
     assert cat.folder(tmp_path).is_dir()
+
+
+def test_alike_only_compares_what_every_one_has():
+    d = tr.alike(ROOT, ["S037", "S043"])
+    dims = {r["dim"]: [v["name"] for v in r["values"]] for r in d["diff"]}
+    assert d["same"] or d["diff"]
+    assert all(len(set(v)) > 1 or k == "气质" for k, v in dims.items()) and not {r["dim"] for r in d["same"]} & (set(dims) - {"气质"})
+    for r in d["diff"]:
+        for v in r["values"]:
+            assert not v["ref"] or tr.rule(ROOT, v["ref"])["name"].endswith(v["name"])
+    m = tr.alike(ROOT, ["S037", "T001"])  # 技术没有标过特征，不编
+    assert not m["same"] and not m["diff"] and len(m["blank"]) == 1
+    assert not {"往哪动", "快慢", "动静"} & {r["dim"] for x in ("same", "diff") for r in tr.alike(ROOT, ["S037", "S043"], still=True)[x]}

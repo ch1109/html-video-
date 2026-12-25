@@ -589,3 +589,13 @@ p.lk-none { display: block; padding: 8px 0 0; }
 .lk-lines b i { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 600; color: var(--accent-crimson); }
 .lk-lines s { position: absolute; top: 16px; bottom: 0; left: 0; width: 1px; background: var(--ink-primary); }
 @media (max-width: 760px) { .lk-cuts-films { grid-template-columns: minmax(0, 1fr); } }
+
+/* 哪里一样，哪里不一样 */
+.lk-alikebox { margin-top: 32px; }
+.lk-alike { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; }
+.lk-alike caption { padding: 0 0 10px; text-align: left; font-size: 17px; font-weight: 700; }
+.lk-alike :is(th, td) { padding: 10px 14px 10px 0; border-top: 1px solid var(--line-hair); text-align: left; vertical-align: top; }
+.lk-alike thead :is(th, td) { border-top: 0; font-weight: 600; }
+.lk-alike tbody th { width: 6em; font-weight: 400; color: var(--ink-secondary); }
+.lk-alike .is-same td { color: var(--ink-secondary); }
+.lk-alike [data-want][aria-pressed="true"]::after { content: "，已加入"; }

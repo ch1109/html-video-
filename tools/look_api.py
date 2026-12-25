@@ -194,6 +194,8 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return cat.prompt(root, str(b.get("id") or ""), b.get("task") or "", str(b.get("target") or "general"))
     if action == "see":
         return traits.board(root)
+    if action == "alike":
+        return traits.alike(root, b.get("ids"), b.get("still") is True)
     if action == "same":
         return {"match": media.same(root, b.get("groups") or [])}
     if action == "suit":

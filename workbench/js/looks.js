@@ -5,7 +5,7 @@ import { detailView } from "./look-detail.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, dropRule } from "./look-mix.js";
 import { openApply } from "./look-apply.js";
 import { discover, memory, params, readParams } from "./look-browse.js";
-import { coverOf, mediaCompare, sameTopic, topicNote } from "./look-media.js";
+import { alikeBox, coverOf, mediaCompare, sameTopic, topicNote } from "./look-media.js";
 import { entryView, versusView } from "./look-catalog.js";
 import { chooseView } from "./look-choose.js";
 import { captureView } from "./research-capture.js";
@@ -80,7 +80,8 @@ function compareView(v, ids) {
   if (!ids.length) return env.go({});
   // 都有样片、又是同一类，才能用同一段文案比；其余并排看示例
   if (!ids.every((i) => data.samples[i] && i[0] === ids[0][0])) {
-    body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>并排看</h1></header><div class="lk-topic"></div><div class="lk-cmpbox"></div></div>`;
+    body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>并排看</h1></header><div class="lk-topic"></div><div class="lk-cmpbox"></div><div class="lk-alikebox"></div></div>`;
+    alikeBox(body.querySelector(".lk-alikebox"), ids, names, ids.every((i) => coverOf(data, names[i]).type !== "video" || names[i].cover?.type === "image"));
     sameTopic(ids.map((i) => [i])).then((t) => {
       if (!body.isConnected || !body.querySelector(".lk-topic")) return;
       body.querySelector(".lk-topic").innerHTML = ids.length > 1 ? topicNote(t) : "";
@@ -104,7 +105,8 @@ function compareView(v, ids) {
     <form class="lk-own" hidden><label>你的一句话 <input class="input" name="own" maxlength="90" value="${esc(mine)}" placeholder="例如：雨停之前，先别急着走"></label><button class="btn">换上这句</button></form>
     <p class="lk-now" role="status"><span></span><button type="button" class="lk-link" data-a="cancel" hidden>不换了</button></p>
     <div class="lk-panes" style="--n:${ids.length}">${ids.map((i, n) => `<section><div class="lk-stage" data-s="${n}"></div><div class="lk-pane-head"><select data-swap="${n}" aria-label="第 ${n + 1} 个">${pool.map((x) => `<option value="${x}"${x === i ? " selected" : ""}${ids.includes(x) && x !== i ? " disabled" : ""}>${esc(names[x].name)}</option>`).join("")}</select><button type="button" class="btn btn-sm" data-use="${i}">${kind === "S" ? "用作主风格" : "加上"}</button>${ids.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-drop="${i}">移除</button>` : ""}</div><p>${esc(names[i].line)}</p><small class="lk-fine" data-fit="${n}"></small></section>`).join("")}</div>
-    <div class="lk-transport"></div>${ids.length < 3 && pool.length > ids.length ? `<button type="button" class="btn" data-a="more">再加一个</button>` : ""}</div>`;
+    <div class="lk-transport"></div>${ids.length < 3 && pool.length > ids.length ? `<button type="button" class="btn" data-a="more">再加一个</button>` : ""}<div class="lk-alikebox"></div></div>`;
+  alikeBox(body.querySelector(".lk-alikebox"), ids, names);
   const $ = (s) => body.querySelector(s), form = $(".lk-own"), now = $(".lk-now span"), stop = $("[data-a=cancel]"), busy = new Set();
   /** 每支样片收到的内容。自己的话按各处用途填进去，填不了的照实说。 */
   const give = (i) => (state.test === "own" ? { ...state, test: "long", params: ownWords(data.samples[i], state.words).params } : { ...state, params: {} });

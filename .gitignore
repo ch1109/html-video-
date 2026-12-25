@@ -28,6 +28,7 @@ projects/*/remotion/public/
 *.woff2
 # 灵感库的示例媒体是压缩过的小文件，属于共享资产，要入库
 !library/media/**/*.mp4
+!library/trials/*.mp4
 !library/media/**/*.m4a
 media/footage/
 projects/*/exports/

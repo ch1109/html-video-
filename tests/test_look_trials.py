@@ -1,9 +1,11 @@
 """S34 试做与核对：结论只认实物，规则、工具或用途一换就重新开始。"""
 from __future__ import annotations
 
+import shutil
+
 import pytest
 
-from test_research import answer, clip, code, finish, media, one, root, up  # noqa: F401 - 夹具与造数
+from test_research import ROOT, answer, clip, code, finish, media, one, root, up  # noqa: F401 - 夹具与造数
 from tools import look_trials as tr, ops_registry as reg, research as rs, research_review as rv, research_tasks as rt
 
 
@@ -106,3 +108,26 @@ def test_catalog_entries_can_be_tried_and_agents_can_hand_in(root, media):
     r = reg.call("research.trial", {"requestKey": "agent-key-1", "ref": "V01-02", "target": "image", "kind": "swap", "topic": "山顶车站", "tool": {"name": "生图工具"}, "files": ["inbox/车站.png"], "check": {"results": {"c1": "pass"}}}, ctx)["result"]
     assert r["aiReview"]["verdict"] == "ok" and r["states"][0]["state"] == "待核对" and "用户" in r["next"]
     assert reg.call("library.entry", {"entryId": "V01-02"}, ctx)["result"]["trials"][0]["tool"] == "生图工具 版本未知"
+
+
+SIX = {"V01", "X01", "M01", "M02", "M03", "D01"}
+
+
+def test_six_libraries_ship_one_swap_each_checked_by_ai_only():
+    """W07：六个库各有一条换题试做。AI 核对过，仍是待核对；没成立的一次也留着。"""
+    rows = tr._public(ROOT)
+    assert {r["base"][:3] for r in rows} == SIX and all(r["kind"] == "swap" and r["review"] is None and r["aiReview"]["by"] == "agent" for r in rows)
+    for r in rows:
+        assert r["sha"] == tr.subject(ROOT, r["ref"])["sha"], f"{r['base']} 的规则改过字，要重新试做"
+        assert all((ROOT / f["url"].removeprefix("/files/")).is_file() and (not f.get("posterUrl") or (ROOT / f["posterUrl"].removeprefix("/files/")).is_file()) for f in r["files"])
+    g = tr.listing(ROOT, "X01-05")["groups"][0]
+    assert g["say"] == "待核对" and "AI" in g["why"] and [x["aiReview"]["verdict"] for x in g["items"]] == ["ok", "fail"]
+
+
+def test_user_can_judge_a_shipped_trial_without_touching_the_library(root):
+    shutil.copy(ROOT / "library/catalog/trials.json", root / "library/catalog/trials.json")
+    was = (root / "library/catalog/trials.json").read_bytes()
+    r = next(x for x in tr._public(root) if x["base"] == "D01-01")
+    tr.review(root, r["id"], every(r))
+    g = tr.listing(root, "D01-01")["groups"][0]
+    assert g["say"] == "已验证" and g["tries"] == 1 and (root / "library/catalog/trials.json").read_bytes() == was

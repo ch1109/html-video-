@@ -1,6 +1,7 @@
 /** 示例媒体：图片、前后对照、镜头 A/B、视频、试听。卡片、详情和对比共用。这些只是示例，不能换文案。 */
 import { looks, esc } from "./look-api.js";
 import { cutStage } from "./look-cuts.js";
+import { addRules } from "./look-mix.js";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const clock = (s) => (s ? (s < 60 ? `${Math.round(s * 10) / 10} 秒` : `${Math.floor(s / 60)} 分 ${Math.round(s % 60)} 秒`) : "");
@@ -12,6 +13,17 @@ export function coverOf(data, i) {
   if (c) return { type: c.type, src: c.url, poster: c.type === "image" ? c.url : c.poster, pair: c.pair, tag: [c.ai ? "AI 示例" : "示例", c.pair ? "前后对照" : c.type === "audio" ? "试听" : ""].filter(Boolean).join("，"), time: c.type === "image" ? "" : clock(c.seconds), alt: c.alt };
   if (k) return { type: "video", src: k.loop, poster: k.poster, tag: i.kind === "tech" ? "技术示例" : k.from === i.id ? "动态示意" : "借用配套画面", time: "" };
   return { type: "none", tag: "只有文字" };
+}
+
+/** 哪里一样、哪里不一样。喜欢其中一处，可以只要那一处。 */
+export async function alikeBox(host, ids, names, still = false) {
+  if (!host || ids.length < 2) return;
+  let d; try { d = await looks.act("alike", { ids, still }); } catch { return; }
+  if (!host.isConnected) return;
+  const want = (x, n) => (x.ref ? `<button type="button" class="lk-link" data-want="${x.ref}" data-name="${esc(n)}：${esc(x.name)}" title="只要这一处，加入组合">${esc(x.name)}</button>` : esc(x.name));
+  host.innerHTML = !d.same.length && !d.diff.length ? `<p class="lk-fine">${d.blank.length ? `「${d.blank.map(esc).join("」「")}」还没有标过特征，` : ""}没法列出哪里一样、哪里不一样，直接看画面吧。</p>` : `<table class="lk-alike"><caption>哪里一样，哪里不一样</caption><thead><tr><td></td>${d.ids.map((i) => `<th scope="col">${esc(names[i].name)}</th>`).join("")}</tr></thead><tbody>
+      ${d.diff.map((r) => `<tr><th scope="row">${esc(r.dim)}</th>${r.values.map((x) => `<td>${want(x, r.dim)}</td>`).join("")}</tr>`).join("")}${d.same.map((r) => `<tr class="is-same"><th scope="row">${esc(r.dim)}</th><td colspan="${d.ids.length}">都是${want(r, r.dim)}</td></tr>`).join("")}</tbody></table><p class="lk-fine">点带下划线的，可以只要那一处。${esc(d.basis)}。</p>`;
+  host.onclick = (e) => { const b = e.target.closest("[data-want]"); if (!b) return; e.stopPropagation(); addRules([{ ref: b.dataset.want, name: b.dataset.name }]); b.setAttribute("aria-pressed", "true"); };
 }
 
 /** 鼠标停约 0.3 秒才播，移开就停；整页同时只播一个。返回停止函数。 */
