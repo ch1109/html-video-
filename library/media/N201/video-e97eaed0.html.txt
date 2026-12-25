@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>三快一停</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EDE6DA; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // 四个陶艺特写镜头：颜色亮度接近不闪，每个画面一个大主体居中在 (960, 460)
+  // 镜头 1：揉泥（两只手持续按压陶泥 #A98B6D）
+  function drawShot1(u) {
+    // 暖灰工坊桌面背景（y=0..880）
+    ctx.fillStyle = "#E5DDD0";
+    ctx.fillRect(-20, -20, 1960, 900);
+    // 木案板
+    ctx.fillStyle = "#D4C2A6";
+    ctx.fillRect(-20, 520, 1960, 360);
+    ctx.fillStyle = "#BFA988";
+    ctx.fillRect(-20, 520, 1960, 12);
+
+    const press = Math.sin(u * Math.PI * 1.15); // 动作一直在进行
+    const clayW = 240 + press * 38;
+    const clayH = 148 - press * 26;
+    const cx = 960, cy = 540;
+
+    // 泥团投影
+    ctx.fillStyle = "rgba(86, 68, 48, 0.20)";
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 78, clayW * 0.96, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 陶泥主体 #A98B6D
+    ctx.fillStyle = "#A98B6D";
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 12, clayW, clayH, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 陶泥折纹与亮暗面
+    ctx.fillStyle = "#94765A";
+    ctx.beginPath();
+    ctx.ellipse(cx + 36, cy + 36, clayW * 0.72, clayH * 0.56, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#BA9D7E";
+    ctx.beginPath();
+    ctx.ellipse(cx - 56, cy - 28, clayW * 0.42, clayH * 0.34, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 左右两只手按压在陶泥两侧（随 press 向下向前压）
+    const handY = cy - 70 + press * 36;
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(cx + side * (165 + press * 18), handY);
+      ctx.rotate(side * -0.22);
+      // 小臂与袖口
+      ctx.fillStyle = "#6E7B75";
+      roundRect(side > 0 ? 46 : -276, -54, 230, 116, 26);
+      ctx.fill();
+      // 手掌
+      ctx.fillStyle = "#E2B592";
+      roundRect(-78, -44, 156, 94, 38);
+      ctx.fill();
+      // 手指轮廓
+      ctx.strokeStyle = "#C4936F";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(side * -18, -14);
+      ctx.lineTo(side * -62, -14);
+      ctx.moveTo(side * -18, 12);
+      ctx.lineTo(side * -64, 12);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // 镜头 2：拉坯（转盘上杯子持续升高，双手扶两侧）
+  function drawShot2(u) {
+    ctx.fillStyle = "#E4DCD0";
+    ctx.fillRect(-20, -20, 1960, 900);
+
+    const cx = 960;
+    const wheelY = 690;
+
+    // 转盘底座
+    ctx.fillStyle = "#8C8982";
+    ctx.beginPath();
+    ctx.ellipse(cx, wheelY + 26, 360, 62, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#A8A59E";
+    ctx.beginPath();
+    ctx.ellipse(cx, wheelY, 360, 58, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 转盘旋转同心圆线
+    ctx.strokeStyle = "#8D8A83";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(cx, wheelY, 270, 42, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 随 u 升高的陶坯（高从 180 升到 340）
+    const potH = 180 + u * 165;
+    const potW = 148 - u * 18;
+    const topY = wheelY - potH;
+
+    ctx.fillStyle = "#A98B6D";
+    ctx.beginPath();
+    ctx.moveTo(cx - potW, topY);
+    ctx.lineTo(cx + potW, topY);
+    ctx.quadraticCurveTo(cx + potW + 22, wheelY - potH * 0.45, cx + potW - 18, wheelY);
+    ctx.lineTo(cx - potW + 18, wheelY);
+    ctx.quadraticCurveTo(cx - potW - 22, wheelY - potH * 0.45, cx - potW, topY);
+    ctx.closePath();
+    ctx.fill();
+    // 陶坯暗面与拉坯横纹
+    ctx.fillStyle = "#947659";
+    ctx.fillRect(cx + 30, topY + 12, potW - 44, potH - 16);
+    ctx.strokeStyle = "#8E7054";
+    ctx.lineWidth = 3;
+    for (let ry = topY + 34; ry < wheelY - 20; ry += 32) {
+      ctx.beginPath();
+      ctx.moveTo(cx - potW + 10, ry);
+      ctx.quadraticCurveTo(cx, ry + 10, cx + potW - 10, ry);
+      ctx.stroke();
+    }
+    // 坯口椭圆
+    ctx.fillStyle = "#85694E";
+    ctx.beginPath();
+    ctx.ellipse(cx, topY, potW, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#BA9E80";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    // 双手扶在两侧同步向上提拉
+    const hy = topY + 62;
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(cx + side * (potW + 34), hy);
+      // 手臂
+      ctx.fillStyle = "#6E7B75";
+      roundRect(side > 0 ? 54 : -314, -18, 260, 92, 22);
+      ctx.fill();
+      // 手掌扶住杯壁
+      ctx.fillStyle = "#E2B592";
+      roundRect(-48, -42, 108, 128, 36);
+      ctx.fill();
+      // 沾上的淡淡泥点
+      ctx.fillStyle = "rgba(169, 139, 109, 0.55)";
+      ctx.beginPath();
+      ctx.ellipse(side * -24, 16, 18, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // 镜头 3：上釉（刷子从左到右刷过杯身，青釉 #6FA59B 从左盖到右）
+  function drawShot3(u) {
+    ctx.fillStyle = "#E6DFD3";
+    ctx.fillRect(-20, -20, 1960, 900);
+    ctx.fillStyle = "#D1C0A6";
+    ctx.fillRect(-20, 680, 1960, 200);
+
+    const cx = 960;
+    const botY = 685;
+    const topY = 305;
+    const halfW = 152;
+
+    // 素坯杯身轮廓
+    function traceCup() {
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, topY);
+      ctx.lineTo(cx + halfW, topY);
+      ctx.quadraticCurveTo(cx + halfW + 10, botY - 120, cx + 114, botY);
+      ctx.lineTo(cx - 114, botY);
+      ctx.quadraticCurveTo(cx - halfW - 10, botY - 120, cx - halfW, topY);
+      ctx.closePath();
+    }
+
+    // 未上釉的素坯底色
+    traceCup();
+    ctx.fillStyle = "#C7B299";
+    ctx.fill();
+
+    // 青釉 #6FA59B 随刷子从左盖到右
+    const sweepX = cx - halfW - 20 + (halfW * 2 + 40) * clamp(u * 1.05);
+    ctx.save();
+    traceCup();
+    ctx.clip();
+    ctx.fillStyle = "#6FA59B";
+    ctx.fillRect(cx - halfW - 20, topY - 10, sweepX - (cx - halfW - 20), botY - topY + 20);
+    // 釉面湿润亮光
+    ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
+    ctx.fillRect(cx - 106, topY + 18, 28, botY - topY - 46);
+    ctx.restore();
+
+    // 杯口
+    ctx.fillStyle = "#5B8E85";
+    ctx.beginPath();
+    ctx.ellipse(cx, topY, halfW, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#85B7AE";
+    ctx.beginPath();
+    ctx.ellipse(cx, topY, halfW - 14, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 宽刷子正在从左向右扫过杯身
+    const bx = sweepX;
+    const by = 485;
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(-0.18);
+    // 刷毛（沾满青釉）
+    ctx.fillStyle = "#5A8D84";
+    roundRect(-36, -68, 72, 136, 8);
+    ctx.fill();
+    // 金属箍
+    ctx.fillStyle = "#B8B4AC";
+    ctx.fillRect(28, -56, 26, 112);
+    // 木柄
+    ctx.fillStyle = "#9C734C";
+    roundRect(50, -30, 240, 60, 14);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 镜头 4：成品青釉杯放在木桌上，侧光，热气三条细线向上飘（只有热气动）
+  function drawShot4(tLocal) {
+    // 柔和暖灰背景墙（与前三个镜头亮度接近）
+    ctx.fillStyle = "#E5DDD0";
+    ctx.fillRect(-20, -20, 1960, 900);
+
+    // 左侧柔和侧光
+    const light = ctx.createLinearGradient(200, 160, 1560, 740);
+    light.addColorStop(0, "rgba(255, 249, 234, 0.42)");
+    light.addColorStop(0.55, "rgba(255, 249, 234, 0.08)");
+    light.addColorStop(1, "rgba(110, 96, 80, 0.14)");
+    ctx.fillStyle = light;
+    ctx.fillRect(-20, -20, 1960, 900);
+
+    // 木桌
+    ctx.fillStyle = "#B99772";
+    ctx.fillRect(-20, 668, 1960, 212);
+    ctx.fillStyle = "#9F7E5B";
+    ctx.fillRect(-20, 668, 1960, 12);
+
+    const cx = 960;
+    const botY = 695;
+    const topY = 365;
+    const halfW = 142;
+
+    // 侧光投向右侧的柔和阴影
+    ctx.fillStyle = "rgba(86, 66, 44, 0.24)";
+    ctx.beginPath();
+    ctx.ellipse(cx + 88, botY + 8, 185, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 圈足底托
+    ctx.fillStyle = "#8C7863";
+    ctx.fillRect(cx - 88, botY - 18, 176, 20);
+
+    // 成品青釉杯身 #6FA59B
+    ctx.fillStyle = "#6FA59B";
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW, topY);
+    ctx.lineTo(cx + halfW, topY);
+    ctx.quadraticCurveTo(cx + halfW + 8, botY - 105, cx + 102, botY - 12);
+    ctx.lineTo(cx - 102, botY - 12);
+    ctx.quadraticCurveTo(cx - halfW - 8, botY - 105, cx - halfW, topY);
+    ctx.closePath();
+    ctx.fill();
+
+    // 右侧暗面（表现左侧来的侧光）
+    ctx.fillStyle = "rgba(44, 76, 70, 0.24)";
+    ctx.beginPath();
+    ctx.moveTo(cx + 34, topY);
+    ctx.lineTo(cx + halfW, topY);
+    ctx.quadraticCurveTo(cx + halfW + 8, botY - 105, cx + 102, botY - 12);
+    ctx.lineTo(cx + 18, botY - 12);
+    ctx.closePath();
+    ctx.fill();
+
+    // 左侧温润瓷釉高光
+    ctx.fillStyle = "rgba(250, 255, 252, 0.34)";
+    ctx.beginPath();
+    ctx.ellipse(cx - 82, topY + 138, 18, 108, -0.06, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 杯口与热茶面
+    ctx.fillStyle = "#5B8E85";
+    ctx.beginPath();
+    ctx.ellipse(cx, topY, halfW, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#B68046";
+    ctx.beginPath();
+    ctx.ellipse(cx, topY + 4, halfW - 16, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 三条细热气线缓慢上升
+    ctx.strokeStyle = "rgba(255, 252, 245, 0.72)";
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = "round";
+    const steamOffsets = [-56, 0, 56];
+    for (let i = 0; i < 3; i++) {
+      const sx = cx + steamOffsets[i];
+      ctx.beginPath();
+      for (let s = 0; s <= 16; s++) {
+        const frac = s / 16;
+        const sy = topY - 22 - frac * 175;
+        const dx = Math.sin(frac * 5.2 - tLocal * 2.2 + i * 1.5) * (10 + frac * 10);
+        if (s === 0) ctx.moveTo(sx + dx, sy);
+        else ctx.lineTo(sx + dx, sy);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // 底部镜头长短条：y=940，高 44，左右各留 160（x=160..1760，总宽 1600）
+  function drawTimeline(durations, activeIdx, elapsedInPass) {
+    // 底部干净栏
+    ctx.fillStyle = "#EDE6DA";
+    ctx.fillRect(-20, 880, 1960, 220);
+
+    const x0 = 160;
+    const totalW = 1600;
+    const y = 940;
+    const h = 44;
+    const gap = 8;
+    const totalDur = durations.reduce((a, b) => a + b, 0);
+
+    let curX = x0;
+    for (let i = 0; i < durations.length; i++) {
+      const segW = (durations[i] / totalDur) * totalW - (i < durations.length - 1 ? gap : 0);
+      ctx.fillStyle = i === activeIdx ? "#C4532D" : "#CFC6B6";
+      roundRect(curX, y, Math.max(8, segW), h, 8);
+      ctx.fill();
+      curX += segW + gap;
+    }
+
+    // 同步推进的播放指针
+    const progX = x0 + clamp(elapsedInPass / totalDur) * totalW;
+    ctx.fillStyle = "#2A2E2B";
+    ctx.fillRect(progX - 2, y - 10, 4, h + 20);
+  }
+
+  function drawTopLabel(text) {
+    ctx.font = '600 44px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = "#2E3330";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText(text, 90, 70);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    if (t < 4.0) {
+      // 第一遍 0–4 秒“都一样长”：四个镜头各 1 秒
+      const durs = [1, 1, 1, 1];
+      const idx = Math.min(3, Math.floor(t));
+      const u = t - idx;
+
+      if (idx === 0) drawShot1(u);
+      else if (idx === 1) drawShot2(u);
+      else if (idx === 2) drawShot3(u);
+      else drawShot4(u);
+
+      drawTimeline(durs, idx, t);
+      drawTopLabel("都一样长");
+
+    } else if (t < 4.6) {
+      // 4–4.6 秒空底色 #EDE6DA
+      ctx.fillStyle = "#EDE6DA";
+      ctx.fillRect(-20, -20, 1960, 1120);
+
+    } else {
+      // 第二遍 4.6–9.0 秒“三快一停”：前三个各 0.45 秒，第四个停 3.05 秒（>=3 秒）
+      const durs = [0.45, 0.45, 0.45, 3.05];
+      const el = t - 4.6;
+      let idx = 3;
+      let u = 0;
+      if (el < 0.45) { idx = 0; u = el / 0.45; }
+      else if (el < 0.90) { idx = 1; u = (el - 0.45) / 0.45; }
+      else if (el < 1.35) { idx = 2; u = (el - 0.90) / 0.45; }
+      else { idx = 3; u = el - 1.35; }
+
+      if (idx === 0) drawShot1(u);
+      else if (idx === 1) drawShot2(u);
+      else if (idx === 2) drawShot3(u);
+      else drawShot4(u);
+
+      drawTimeline(durs, idx, el);
+      drawTopLabel("三快一停");
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

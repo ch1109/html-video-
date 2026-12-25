@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首尾相接的循环</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F3E3C8; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+
+  // 预计算椭圆弧长查表：中心 (960, 540)，横半径 640，纵半径 360，确保匀速且四只蚂蚁间距绝对相等
+  const CX = 960, CY = 540, RX = 640, RY = 360;
+  const SAMPLES = 480;
+  const LUT_S = new Float64Array(SAMPLES + 1);
+  const LUT_T = new Float64Array(SAMPLES + 1);
+  {
+    let total = 0;
+    let prevX = CX + RX;
+    let prevY = CY;
+    LUT_S[0] = 0;
+    LUT_T[0] = 0;
+    for (let i = 1; i <= SAMPLES; i++) {
+      const th = (i / SAMPLES) * Math.PI * 2;
+      const x = CX + RX * Math.cos(th);
+      const y = CY + RY * Math.sin(th);
+      total += Math.hypot(x - prevX, y - prevY);
+      LUT_S[i] = total;
+      LUT_T[i] = th;
+      prevX = x;
+      prevY = y;
+    }
+    for (let i = 0; i <= SAMPLES; i++) LUT_S[i] /= total;
+  }
+
+  function pointOnEllipse(u) {
+    const s = ((u % 1) + 1) % 1;
+    let lo = 0, hi = SAMPLES;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (LUT_S[mid] <= s) lo = mid; else hi = mid;
+    }
+    const frac = (s - LUT_S[lo]) / Math.max(1e-9, LUT_S[hi] - LUT_S[lo]);
+    const th = LUT_T[lo] + (LUT_T[hi] - LUT_T[lo]) * frac;
+    const x = CX + RX * Math.cos(th);
+    const y = CY + RY * Math.sin(th);
+    // 顺时针切线方向
+    const dx = -RX * Math.sin(th);
+    const dy = RY * Math.cos(th);
+    const angle = Math.atan2(dy, dx);
+    return { x, y, angle, s };
+  }
+
+  // 预绘制静态圆形餐桌 + 红白格桌布 + 蛋糕 + 左下角固定碎屑堆
+  const bgCanvas = document.createElement("canvas");
+  bgCanvas.width = 1920;
+  bgCanvas.height = 1080;
+  const bg = bgCanvas.getContext("2d");
+
+  function buildStaticTable() {
+    // 地板底色 #F3E3C8
+    bg.fillStyle = "#F3E3C8";
+    bg.fillRect(-20, -20, 1960, 1120);
+
+    // 圆形餐桌阴影（半径 830，左右清晰可见圆弧桌边，完整包住椭圆与 (400, 860)）
+    bg.fillStyle = "rgba(110, 82, 52, 0.20)";
+    bg.beginPath();
+    bg.arc(CX, CY + 14, 838, 0, Math.PI * 2);
+    bg.fill();
+
+    // 圆桌木边
+    bg.fillStyle = "#9C6E44";
+    bg.beginPath();
+    bg.arc(CX, CY, 832, 0, Math.PI * 2);
+    bg.fill();
+
+    // 圆形红白格桌布裁剪区
+    bg.save();
+    bg.beginPath();
+    bg.arc(CX, CY, 812, 0, Math.PI * 2);
+    bg.clip();
+
+    // 米白底
+    bg.fillStyle = "#FAF4E8";
+    bg.fillRect(0, 0, 1920, 1080);
+
+    // 整齐红白方格（80×80 像素）
+    const sq = 80;
+    for (let y = 0; y < 1080; y += sq) {
+      for (let x = 0; x < 1920; x += sq) {
+        const ix = Math.floor(x / sq);
+        const iy = Math.floor(y / sq);
+        if ((ix + iy) % 2 === 0) {
+          bg.fillStyle = "rgba(202, 72, 62, 0.24)";
+          bg.fillRect(x, y, sq, sq);
+        }
+        if (ix % 2 === 0 && iy % 2 === 0) {
+          bg.fillStyle = "rgba(202, 72, 62, 0.16)";
+          bg.fillRect(x, y, sq, sq);
+        }
+      }
+    }
+    bg.restore();
+
+    // 桌布圆边细缝线
+    bg.strokeStyle = "rgba(182, 68, 56, 0.35)";
+    bg.lineWidth = 4;
+    bg.setLineDash([12, 10]);
+    bg.beginPath();
+    bg.arc(CX, CY, 796, 0, Math.PI * 2);
+    bg.stroke();
+    bg.setLineDash([]);
+
+    // 桌面中央小圆盘
+    bg.fillStyle = "rgba(92, 66, 44, 0.16)";
+    bg.beginPath();
+    bg.arc(CX + 8, CY + 10, 238, 0, Math.PI * 2);
+    bg.fill();
+    bg.fillStyle = "#FDFBF7";
+    bg.beginPath();
+    bg.arc(CX, CY, 232, 0, Math.PI * 2);
+    bg.fill();
+    bg.strokeStyle = "#E2D9CB";
+    bg.lineWidth = 4;
+    bg.beginPath();
+    bg.arc(CX, CY, 192, 0, Math.PI * 2);
+    bg.stroke();
+
+    // 三角形蛋糕在 (960, 540)，长 360（尖端向左，厚边在右方便蚂蚁搬屑）
+    const tipX = CX - 175, tipY = CY;
+    const baseTopX = CX + 175, baseTopY = CY - 118;
+    const baseBotX = CX + 175, baseBotY = CY + 118;
+
+    // 蛋糕投影
+    bg.fillStyle = "rgba(100, 72, 46, 0.18)";
+    bg.beginPath();
+    bg.moveTo(tipX + 10, tipY + 12);
+    bg.lineTo(baseTopX + 12, baseTopY + 12);
+    bg.lineTo(baseBotX + 12, baseBotY + 14);
+    bg.closePath();
+    bg.fill();
+
+    // 蛋糕奶油顶面
+    bg.fillStyle = "#F6E2B8";
+    bg.beginPath();
+    bg.moveTo(tipX, tipY);
+    bg.lineTo(baseTopX, baseTopY);
+    bg.lineTo(baseBotX, baseBotY);
+    bg.closePath();
+    bg.fill();
+
+    // 蛋糕右侧厚奶油边
+    bg.fillStyle = "#E6B978";
+    bg.beginPath();
+    bg.moveTo(baseTopX - 24, baseTopY + 8);
+    bg.lineTo(baseTopX, baseTopY);
+    bg.lineTo(baseBotX, baseBotY);
+    bg.lineTo(baseBotX - 24, baseBotY - 8);
+    bg.closePath();
+    bg.fill();
+
+    // 奶油裱花花纹与草莓装饰
+    bg.fillStyle = "#FFF9EE";
+    bg.beginPath();
+    bg.arc(CX + 122, CY - 52, 22, 0, Math.PI * 2);
+    bg.arc(CX + 122, CY, 24, 0, Math.PI * 2);
+    bg.arc(CX + 122, CY + 52, 22, 0, Math.PI * 2);
+    bg.fill();
+
+    // 蛋糕上的大草莓
+    bg.fillStyle = "#C93D35";
+    bg.beginPath();
+    bg.ellipse(CX + 38, CY, 34, 28, 0, 0, Math.PI * 2);
+    bg.fill();
+    bg.fillStyle = "#E56B60";
+    bg.beginPath();
+    bg.ellipse(CX + 28, CY - 8, 10, 7, -0.3, 0, Math.PI * 2);
+    bg.fill();
+    // 草莓小绿叶
+    bg.fillStyle = "#4D7F49";
+    bg.beginPath();
+    bg.moveTo(CX + 62, CY);
+    bg.lineTo(CX + 78, CY - 14);
+    bg.lineTo(CX + 72, CY);
+    bg.lineTo(CX + 78, CY + 14);
+    bg.closePath();
+    bg.fill();
+
+    // 蛋糕右侧散落的小碎屑（固定）
+    const cakeCrumbs = [
+      [CX + 195, CY - 34, 8], [CX + 210, CY + 18, 9], [CX + 192, CY + 52, 7]
+    ];
+    bg.fillStyle = "#E5B46B";
+    for (const [cx, cy, r] of cakeCrumbs) {
+      bg.beginPath();
+      bg.arc(cx, cy, r, 0, Math.PI * 2);
+      bg.fill();
+    }
+
+    // 左下角 (400, 860) 的固定蛋糕屑堆（数量始终不变）
+    const pile = [
+      [-26, 8, 12], [-10, -8, 13], [8, 10, 11], [22, -4, 10],
+      [0, 2, 14], [-18, 16, 9], [14, 16, 10], [-4, -18, 9], [28, 8, 8]
+    ];
+    bg.fillStyle = "rgba(105, 76, 48, 0.16)";
+    bg.beginPath();
+    bg.ellipse(400, 866, 46, 26, 0, 0, Math.PI * 2);
+    bg.fill();
+    for (let i = 0; i < pile.length; i++) {
+      const [dx, dy, r] = pile[i];
+      bg.fillStyle = i % 2 === 0 ? "#E6B66A" : "#F3D399";
+      bg.beginPath();
+      bg.arc(400 + dx, 860 + dy, r, 0, Math.PI * 2);
+      bg.fill();
+    }
+  }
+  buildStaticTable();
+
+  // 画一只俯视蚂蚁（长 110，三节身体、六条腿，腿每 0.4 秒摆一次，8 秒刚好 20 个整周期）
+  function drawAnt(x, y, angle, t, crumbAlpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    const legWave = Math.sin((t / 0.4) * Math.PI * 2); // 严格整除 8 秒
+
+    // 柔和落地影子
+    ctx.fillStyle = "rgba(68, 48, 32, 0.18)";
+    ctx.beginPath();
+    ctx.ellipse(2, 7, 52, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 六条腿（三对，交错步态，与身体重叠 >= 10px）
+    ctx.strokeStyle = "#3B2820";
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    const legPairs = [
+      { bx: 12, dir: 1, spread: 16 },
+      { bx: 0, dir: -1, spread: 0 },
+      { bx: -12, dir: 1, spread: -18 }
+    ];
+    for (const lp of legPairs) {
+      const swing = legWave * lp.dir * 9;
+      // 左腿
+      ctx.beginPath();
+      ctx.moveTo(lp.bx, -4);
+      ctx.lineTo(lp.bx + lp.spread * 0.5 + swing * 0.5, -26);
+      ctx.lineTo(lp.bx + lp.spread + swing, -40);
+      ctx.stroke();
+      // 右腿
+      ctx.beginPath();
+      ctx.moveTo(lp.bx, 4);
+      ctx.lineTo(lp.bx + lp.spread * 0.5 - swing * 0.5, 26);
+      ctx.lineTo(lp.bx + lp.spread - swing, 40);
+      ctx.stroke();
+    }
+
+    // 触角
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(42, -6);
+    ctx.quadraticCurveTo(54, -18, 60, -14);
+    ctx.moveTo(42, 6);
+    ctx.quadraticCurveTo(54, 18, 60, 14);
+    ctx.stroke();
+
+    // 腹部（后节，x=-34，长 46）
+    ctx.fillStyle = "#3E261E";
+    ctx.beginPath();
+    ctx.ellipse(-30, 0, 25, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 腹部亮面
+    ctx.fillStyle = "#5A3A2E";
+    ctx.beginPath();
+    ctx.ellipse(-34, -5, 13, 6, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 胸部（中节，x=2，与腹部、头部重叠 >= 10px）
+    ctx.fillStyle = "#4A2E24";
+    ctx.beginPath();
+    ctx.ellipse(2, 0, 18, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 头部（前节，x=30，总长约 110：从 -55 到 +55）
+    ctx.fillStyle = "#3E261E";
+    ctx.beginPath();
+    ctx.ellipse(30, 0, 17, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 小眼睛
+    ctx.fillStyle = "#E8DFD3";
+    ctx.beginPath();
+    ctx.arc(38, -6, 2.6, 0, Math.PI * 2);
+    ctx.arc(38, 6, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 背上的蛋糕屑（经过蛋糕右侧出现，经过左下角放下）
+    if (crumbAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = crumbAlpha;
+      ctx.fillStyle = "#E8B767";
+      ctx.beginPath();
+      ctx.moveTo(-24, -14);
+      ctx.lineTo(-4, -17);
+      ctx.lineTo(8, -4);
+      ctx.lineTo(2, 14);
+      ctx.lineTo(-18, 15);
+      ctx.lineTo(-28, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#F7DBA3";
+      ctx.beginPath();
+      ctx.arc(-12, -5, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    ctx.drawImage(bgCanvas, 0, 0);
+
+    // 8 秒走四分之一圈（0.25），四只相隔 0.25 圈，第 8 秒与第 0 秒画面完全一致
+    const baseU = (t / window.DURATION) * 0.25;
+
+    for (let i = 0; i < 4; i++) {
+      const pt = pointOnEllipse(baseU + i * 0.25);
+      // s=0 是蛋糕正右侧 (1600, 540)，s≈0.38 是左下角 (400, 860) 附近
+      // 经过蛋糕右侧 s in [0.00, 0.03] 背上出现碎屑，到 s in [0.36, 0.39] 放下碎屑
+      let crumbAlpha = 0;
+      if (pt.s >= 0.0 && pt.s < 0.03) {
+        crumbAlpha = pt.s / 0.03;
+      } else if (pt.s >= 0.03 && pt.s <= 0.36) {
+        crumbAlpha = 1;
+      } else if (pt.s > 0.36 && pt.s < 0.39) {
+        crumbAlpha = 1 - (pt.s - 0.36) / 0.03;
+      }
+      drawAnt(pt.x, pt.y, pt.angle, t, crumbAlpha);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

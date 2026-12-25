@@ -1,0 +1,26 @@
+{
+  "id": "N191",
+  "items": [
+    {
+      "role": "video",
+      "subject": "雾把远近分开",
+      "alt": "远山、中山、树林、村屋与草坡五层剪影先无雾糊成一片，随后层间雾带从左流入并按远近变淡，挑担小人从村屋前草坡后走过。",
+      "tool": "Gemini 编写 HTML，本方修正：小人加深放大，草丛改圆",
+      "prompt": "9 秒。五层剪影组成的山谷村庄。0–2.5 秒：没有雾，五层都是差不多深的颜色，糊成一片。2.5–5 秒：雾从左边慢慢流进来，铺在每两层之间，越远的层越淡。5–9 秒：雾缓慢流动，一个挑担子的小人从村口走过，前后层次清清楚楚",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G1204/雾把远近分开/h",
+      "file": "video-089dc3f3.mp4",
+      "poster": "video-089dc3f3.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 9.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-089dc3f3.html.txt",
+      "sha": "d2654d51f69c9b882cacaf0dae2d26e02775db63ef3c0809ba84175c2daba236",
+      "at": "2026-12-25T11:11:36"
+    }
+  ]
+}

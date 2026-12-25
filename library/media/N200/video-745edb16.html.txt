@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>剪掉气口</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F1E9DB; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 11;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  // 嘴型高低固定数组（每 0.12 秒一格，6 到 34 像素）
+  const MOUTH_H = [18, 30, 14, 34, 22, 12, 28, 32, 16, 26, 34, 20, 15, 29, 24, 18];
+
+  // 波形高度固定数组（每个竖条高度比例 0.25..1.0）
+  const WAVE_H = [
+    0.45, 0.78, 0.92, 0.62, 0.85, 0.52, 0.96, 0.70, 0.42, 0.88,
+    0.66, 0.94, 0.58, 0.80, 0.48, 0.90, 0.74, 0.54, 0.84, 0.64
+  ];
+
+  // 原始 5.4 秒声音条分段（总长 5.4s；剪掉 3 段灰色气口共 3.2s 后，剩余 3 段说话 + 0.4s 句尾停顿 = 2.2s）
+  const SEGS = [
+    { type: "gap",    t0: 0.00, dur: 0.80, text: "嗯……" },
+    { type: "speech", t0: 0.80, dur: 0.65, text: "这个面团" },
+    { type: "gap",    t0: 1.45, dur: 1.20, text: "……" },
+    { type: "speech", t0: 2.65, dur: 0.45, text: "要醒" },
+    { type: "gap",    t0: 3.10, dur: 1.20, text: "" },
+    { type: "speech", t0: 4.30, dur: 0.70, text: "一个小时" },
+    { type: "tail",   t0: 5.00, dur: 0.40, text: "" }
+  ];
+
+  // 剪后各保留段的新起点（总长 2.2s）
+  const CUT_POS = [
+    null,
+    0.00,
+    null,
+    0.65,
+    null,
+    1.10,
+    1.80
+  ];
+
+  const BAR_X = 200;
+  const PX_PER_SEC = 270; // 1 秒 = 270 像素，5.4 秒 = 1458 像素
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // 上半：说话的人（半身中心 (960, 330)，头直径 300，围裙 #5E7F6B）
+  function drawSpeaker(mouthH) {
+    const cx = 960;
+    const headY = 265;
+    const headR = 150; // 直径 300
+
+    // 淡色厨房背景衬板（与下方字幕与声音条明显分开）
+    ctx.fillStyle = "#E6DEC9";
+    roundRect(650, 76, 620, 494, 28);
+    ctx.fill();
+
+    // 裁剪在人物框内，确保身体和衣领绝不压到 y=640 的字幕
+    ctx.save();
+    roundRect(650, 76, 620, 494, 28);
+    ctx.clip();
+
+    // 白衬衫肩部
+    ctx.fillStyle = "#FAF7F0";
+    ctx.beginPath();
+    ctx.moveTo(cx - 235, 590);
+    ctx.quadraticCurveTo(cx - 210, 435, cx - 96, 422);
+    ctx.lineTo(cx + 96, 422);
+    ctx.quadraticCurveTo(cx + 210, 435, cx + 235, 590);
+    ctx.closePath();
+    ctx.fill();
+
+    // 绿围裙 #5E7F6B（带两条肩带和胸前口袋）
+    ctx.fillStyle = "#5E7F6B";
+    ctx.fillRect(cx - 122, 446, 244, 150);
+    // 围裙肩带
+    ctx.fillRect(cx - 114, 418, 28, 56);
+    ctx.fillRect(cx + 86, 418, 28, 56);
+    // 围裙亮线与口袋
+    ctx.fillStyle = "#4D6A59";
+    roundRect(cx - 64, 504, 128, 62, 10);
+    ctx.fill();
+
+    // 脖子（与头和衬衫重叠 >= 14px）
+    ctx.fillStyle = "#D8AA85";
+    ctx.fillRect(cx - 38, headY + headR - 24, 76, 62);
+
+    // 耳朵
+    ctx.fillStyle = "#E3B693";
+    ctx.beginPath();
+    ctx.ellipse(cx - headR + 4, headY + 8, 18, 28, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + headR - 4, headY + 8, 18, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 头部轮廓（直径 300）
+    ctx.fillStyle = "#ECC29F";
+    ctx.beginPath();
+    ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 头发
+    ctx.fillStyle = "#352C26";
+    ctx.beginPath();
+    ctx.arc(cx, headY - 12, headR + 4, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.quadraticCurveTo(cx + 62, headY - 76, cx - 22, headY - 66);
+    ctx.quadraticCurveTo(cx - 98, headY - 58, cx - headR - 2, headY - 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // 眉毛与眼睛
+    ctx.strokeStyle = "#352C26";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - 78, headY - 36);
+    ctx.quadraticCurveTo(cx - 52, headY - 46, cx - 28, headY - 36);
+    ctx.moveTo(cx + 28, headY - 36);
+    ctx.quadraticCurveTo(cx + 52, headY - 46, cx + 78, headY - 36);
+    ctx.stroke();
+
+    ctx.fillStyle = "#2A2420";
+    ctx.beginPath();
+    ctx.arc(cx - 52, headY - 10, 9, 0, Math.PI * 2);
+    ctx.arc(cx + 52, headY - 10, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 鼻影
+    ctx.strokeStyle = "#CA9C79";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx, headY + 4);
+    ctx.lineTo(cx - 5, headY + 34);
+    ctx.lineTo(cx + 6, headY + 36);
+    ctx.stroke();
+
+    // 嘴（椭圆高度 6 到 34 像素）
+    const mh = clamp((mouthH - 6) / 28) * 28 + 6;
+    ctx.fillStyle = "#8C423B";
+    ctx.beginPath();
+    ctx.ellipse(cx, headY + 76, 30, mh / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (mh > 12) {
+      ctx.fillStyle = "#F7F2E8";
+      ctx.fillRect(cx - 18, headY + 76 - mh / 2 + 2, 36, Math.min(7, mh * 0.3));
+    }
+
+    ctx.restore();
+  }
+
+  // 绘制单个声音条段（说话段用深绿竖条 #3E5B4C，气口段用灰平线 #B9B2A4，句尾保留段用浅绿标注）
+  function drawWaveSeg(x, yMid, w, hMax, type, segIdx, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    if (type === "speech") {
+      // 淡色块背景托底
+      ctx.fillStyle = "rgba(62, 91, 76, 0.10)";
+      roundRect(x + 1, yMid - hMax / 2, Math.max(4, w - 2), hMax, 8);
+      ctx.fill();
+
+      // 深绿竖条 #3E5B4C
+      ctx.fillStyle = "#3E5B4C";
+      const step = 12;
+      let k = segIdx * 7;
+      for (let bx = x + 6; bx < x + w - 6; bx += step) {
+        const bh = hMax * 0.82 * WAVE_H[k % WAVE_H.length];
+        roundRect(bx, yMid - bh / 2, 6, bh, 3);
+        ctx.fill();
+        k++;
+      }
+    } else if (type === "gap") {
+      // 灰色空白气口块 + 平线 #B9B2A4
+      ctx.fillStyle = "rgba(185, 178, 164, 0.25)";
+      roundRect(x + 1, yMid - hMax / 2, Math.max(4, w - 2), hMax, 8);
+      ctx.fill();
+      ctx.fillStyle = "#B9B2A4";
+      ctx.fillRect(x + 6, yMid - 3, Math.max(2, w - 12), 6);
+    } else if (type === "tail") {
+      // 保留的 0.4 秒句尾停顿
+      ctx.fillStyle = "rgba(62, 91, 76, 0.14)";
+      roundRect(x + 1, yMid - hMax / 2, Math.max(4, w - 2), hMax, 8);
+      ctx.fill();
+      ctx.strokeStyle = "#3E5B4C";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 5]);
+      roundRect(x + 2, yMid - hMax / 2 + 2, Math.max(4, w - 4), hMax - 4, 7);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#5E7F6B";
+      ctx.fillRect(x + 10, yMid - 2, Math.max(2, w - 20), 4);
+    }
+
+    ctx.restore();
+  }
+
+  // 绘制一把简洁剪刀图形
+  function drawScissors(x, y, openAmt) {
+    ctx.save();
+    ctx.translate(x, y);
+    const a = 0.22 + openAmt * 0.32;
+    ctx.strokeStyle = "#C4532D";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+
+    // 两片刀刃
+    ctx.save();
+    ctx.rotate(-a);
+    ctx.beginPath();
+    ctx.moveTo(-26, 0);
+    ctx.lineTo(28, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-34, -8, 11, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.rotate(a);
+    ctx.beginPath();
+    ctx.moveTo(-26, 0);
+    ctx.lineTo(28, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-34, 8, 11, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = "#2B2F2C";
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTopLabel(text, accent) {
+    ctx.font = '600 44px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.fillStyle = accent ? "#C4532D" : "#3E4A44";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText(text, 90, 80);
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    // 底色 #F1E9DB
+    ctx.fillStyle = "#F1E9DB";
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    let mouthH = 6;
+    let subtitle = "";
+    let topLabel = "";
+    let labelAccent = false;
+
+    if (t < 5.4) {
+      // 第一遍 0–5.4 秒“没剪”
+      topLabel = "没剪";
+      const cur = t;
+      // 确定当前所处段落
+      let inSpeech = false;
+      for (const seg of SEGS) {
+        if (cur >= seg.t0 && cur < seg.t0 + seg.dur && seg.type === "speech") {
+          inSpeech = true;
+        }
+      }
+      if (inSpeech) {
+        const idx = Math.floor(cur / 0.12) % MOUTH_H.length;
+        mouthH = MOUTH_H[idx];
+      } else if (cur >= 0.1 && cur < 0.55) {
+        // 开头说“嗯”微张一次嘴
+        mouthH = 14;
+      }
+
+      // 字幕跟着说到哪出到哪
+      if (cur < 0.80) subtitle = "嗯……";
+      else if (cur < 1.45) subtitle = "嗯……这个面团";
+      else if (cur < 2.65) subtitle = "嗯……这个面团……";
+      else if (cur < 4.30) subtitle = "嗯……这个面团……要醒";
+      else subtitle = "嗯……这个面团……要醒一个小时";
+
+      drawSpeaker(mouthH);
+      drawTopLabel(topLabel, false);
+
+      // 字幕 y=640，字号 56
+      ctx.font = '600 56px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = "#2A2E2B";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(subtitle, 960, 640);
+
+      // 声音条区域 y=760..900（中心 y=830，高 120）
+      for (let i = 0; i < SEGS.length; i++) {
+        const seg = SEGS[i];
+        drawWaveSeg(BAR_X + seg.t0 * PX_PER_SEC, 830, seg.dur * PX_PER_SEC, 116, seg.type, i, 1);
+      }
+
+      // 播放头红线
+      const px = BAR_X + cur * PX_PER_SEC;
+      ctx.fillStyle = "#C4532D";
+      ctx.fillRect(px - 2, 752, 4, 156);
+      ctx.beginPath();
+      ctx.arc(px, 752, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+    } else if (t < 7.4) {
+      // 5.4–7.4 秒：三段灰色空白被剪刀划掉，随后用 0.6 秒（6.5–7.1 秒）两边合拢
+      topLabel = "剪掉气口";
+      labelAccent = true;
+      drawSpeaker(6);
+      drawTopLabel(topLabel, true);
+
+      const slash1 = span(t, 5.45, 5.75);
+      const slash2 = span(t, 5.80, 6.10);
+      const slash3 = span(t, 6.15, 6.45);
+      const slashes = [slash1, 0, slash2, 0, slash3, 0, 0];
+      const closeP = easeInOut(span(t, 6.50, 7.10));
+
+      // 绘制三段灰色空白（被划红斜线后淡出缩小）
+      for (let i = 0; i < SEGS.length; i++) {
+        const seg = SEGS[i];
+        if (seg.type !== "gap") continue;
+        const sl = slashes[i];
+        const fade = 1 - span(t, 6.42, 6.68);
+        if (fade <= 0.01) continue;
+
+        const sx = BAR_X + seg.t0 * PX_PER_SEC;
+        const sw = seg.dur * PX_PER_SEC;
+        const dropY = span(t, 6.42, 6.68) * 32;
+        drawWaveSeg(sx, 830 + dropY, sw, 116, "gap", i, fade);
+
+        // 划掉的红线
+        if (sl > 0) {
+          ctx.save();
+          ctx.globalAlpha = fade;
+          ctx.strokeStyle = "#C4532D";
+          ctx.lineWidth = 6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sx + 16, 782 + dropY);
+          ctx.lineTo(sx + 16 + (sw - 32) * sl, 878 + dropY);
+          ctx.stroke();
+          // 剪刀沿斜线划过
+          if (sl < 1) {
+            drawScissors(sx + 16 + (sw - 32) * sl, 782 + 96 * sl, Math.abs(Math.sin(sl * Math.PI * 3)));
+          }
+          ctx.restore();
+        }
+      }
+
+      // 绘制保留的三段说话与 0.4 秒句尾停顿，在 6.5–7.1 秒平滑左移合拢
+      for (let i = 0; i < SEGS.length; i++) {
+        const seg = SEGS[i];
+        if (seg.type === "gap") continue;
+        const startX = BAR_X + seg.t0 * PX_PER_SEC;
+        const endX = BAR_X + CUT_POS[i] * PX_PER_SEC;
+        const curX = startX + (endX - startX) * closeP;
+        drawWaveSeg(curX, 830, seg.dur * PX_PER_SEC, 116, seg.type, i, 1);
+      }
+
+      // 合拢完成后标注句尾 0.4 秒停顿
+      if (closeP > 0.7) {
+        ctx.save();
+        ctx.globalAlpha = span(closeP, 0.7, 1.0);
+        const tailX = BAR_X + 1.80 * PX_PER_SEC;
+        const tailW = 0.40 * PX_PER_SEC;
+        ctx.font = '500 32px "PingFang SC", "Noto Sans SC", sans-serif';
+        ctx.fillStyle = "#3E5B4C";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText("保留 0.4 秒停顿", tailX + tailW / 2, 902);
+        ctx.restore();
+      }
+
+    } else if (t < 9.6) {
+      // 第二遍 7.4–9.6 秒“剪过”（共 2.2 秒：前 1.8 秒连续说话，最后 0.4 秒停顿）
+      topLabel = "剪过";
+      labelAccent = true;
+      const cur = t - 7.4; // 0..2.2
+
+      if (cur < 1.80) {
+        const idx = Math.floor(cur / 0.12) % MOUTH_H.length;
+        mouthH = MOUTH_H[idx];
+      } else {
+        mouthH = 6; // 句尾 0.4 秒停顿嘴闭着
+      }
+
+      if (cur < 0.65) subtitle = "这个面团";
+      else if (cur < 1.10) subtitle = "这个面团要醒";
+      else subtitle = "这个面团要醒一个小时";
+
+      drawSpeaker(mouthH);
+      drawTopLabel(topLabel, true);
+
+      // 字幕 y=640，字号 56
+      ctx.font = '600 56px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = "#2A2E2B";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(subtitle, 960, 640);
+
+      // 合拢后的 2.2 秒声音条
+      for (let i = 0; i < SEGS.length; i++) {
+        const seg = SEGS[i];
+        if (seg.type === "gap") continue;
+        drawWaveSeg(BAR_X + CUT_POS[i] * PX_PER_SEC, 830, seg.dur * PX_PER_SEC, 116, seg.type, i, 1);
+      }
+
+      // 标注句尾保留 0.4 秒停顿
+      const tailX = BAR_X + 1.80 * PX_PER_SEC;
+      const tailW = 0.40 * PX_PER_SEC;
+      ctx.font = '500 32px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = "#3E5B4C";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText("保留 0.4 秒停顿", tailX + tailW / 2, 902);
+
+      // 播放头红线
+      const px = BAR_X + cur * PX_PER_SEC;
+      ctx.fillStyle = "#C4532D";
+      ctx.fillRect(px - 2, 752, 4, 156);
+      ctx.beginPath();
+      ctx.arc(px, 752, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+    } else {
+      // 9.6–11 秒静止：两条声音条上下对比长短
+      drawSpeaker(6);
+      drawTopLabel("长短对比", true);
+
+      ctx.font = '600 56px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = "#2A2E2B";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("这个面团要醒一个小时", 960, 640);
+
+      // 上条：剪过 2.2 秒（y 中心 775，高 84）
+      for (let i = 0; i < SEGS.length; i++) {
+        const seg = SEGS[i];
+        if (seg.type === "gap") continue;
+        drawWaveSeg(BAR_X + CUT_POS[i] * PX_PER_SEC, 775, seg.dur * PX_PER_SEC, 84, seg.type, i, 1);
+      }
+      ctx.font = '600 38px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = "#C4532D";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("剪过 2.2 秒（含句尾 0.4 秒停顿）", BAR_X + 2.2 * PX_PER_SEC + 28, 775);
+
+      // 下条：没剪 5.4 秒（y 中心 905，高 84）
+      for (let i = 0; i < SEGS.length; i++) {
+        const seg = SEGS[i];
+        drawWaveSeg(BAR_X + seg.t0 * PX_PER_SEC, 905, seg.dur * PX_PER_SEC, 84, seg.type, i, 1);
+      }
+      ctx.font = '600 38px "PingFang SC", "Noto Sans SC", sans-serif';
+      ctx.fillStyle = "#5B5850";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("没剪 5.4 秒", BAR_X + 5.4 * PX_PER_SEC + 22, 905);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

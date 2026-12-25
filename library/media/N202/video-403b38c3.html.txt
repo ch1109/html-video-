@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>越来越安静</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F0C98C; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 11;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function mixRGB(c1, c2, k) {
+    const r = Math.round(lerp(c1[0], c2[0], k));
+    const g = Math.round(lerp(c1[1], c2[1], k));
+    const b = Math.round(lerp(c1[2], c2[2], k));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function rrect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  // Draw a standing person (feet at y = floorY, height ~420)
+  function drawStandingPerson(x, floorY, opts) {
+    const {
+      shirt, pants, hair, skin = '#F2C9A8',
+      walkPhase = 0, bobY = 0, facing = 1,
+      waveAmt = 0, headTilt = 0
+    } = opts;
+
+    const legSwing = Math.sin(walkPhase) * 24;
+    const armSwing = Math.sin(walkPhase + Math.PI) * 18;
+    const baseY = floorY + bobY;
+
+    ctx.save();
+    ctx.translate(x, baseY);
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(30,38,44,0.16)';
+    ctx.beginPath();
+    ctx.ellipse(0, -bobY + 4, 46, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Back leg
+    ctx.save();
+    ctx.translate(-12 * facing, -165);
+    ctx.rotate((-legSwing * 0.012) * facing);
+    ctx.fillStyle = pants;
+    rrect(-14, 0, 28, 155, 12);
+    ctx.fill();
+    // Shoe
+    ctx.fillStyle = '#2F363B';
+    rrect(-15, 140, 38, 22, 9);
+    ctx.fill();
+    ctx.restore();
+
+    // Front leg
+    ctx.save();
+    ctx.translate(14 * facing, -165);
+    ctx.rotate((legSwing * 0.012) * facing);
+    ctx.fillStyle = pants;
+    rrect(-14, 0, 28, 155, 12);
+    ctx.fill();
+    // Highlight on front leg
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    rrect(-8, 10, 10, 125, 5);
+    ctx.fill();
+    // Shoe
+    ctx.fillStyle = '#384148';
+    rrect(-15, 140, 38, 22, 9);
+    ctx.fill();
+    ctx.restore();
+
+    // Back arm
+    ctx.save();
+    ctx.translate(-34 * facing, -310);
+    ctx.rotate((-armSwing * 0.015) * facing);
+    ctx.fillStyle = shirt;
+    rrect(-12, 0, 24, 128, 11);
+    ctx.fill();
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(0, 130, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Torso (overlaps hips and neck >= 14px)
+    ctx.fillStyle = shirt;
+    rrect(-42, -328, 84, 180, 28);
+    ctx.fill();
+    // Subtle torso shading
+    ctx.fillStyle = 'rgba(0,0,0,0.10)';
+    rrect(10, -324, 30, 170, 18);
+    ctx.fill();
+    // Collar detail
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath();
+    ctx.ellipse(0, -324, 20, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Front arm (can wave)
+    ctx.save();
+    ctx.translate(34 * facing, -310);
+    if (waveAmt > 0) {
+      const waveAngle = -2.35 + Math.sin(waveAmt * Math.PI * 4) * 0.25;
+      ctx.rotate(waveAngle * facing);
+    } else {
+      ctx.rotate((armSwing * 0.015) * facing);
+    }
+    ctx.fillStyle = shirt;
+    rrect(-12, 0, 24, 128, 11);
+    ctx.fill();
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(0, 130, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Neck
+    ctx.fillStyle = skin;
+    rrect(-13, -352, 26, 36, 10);
+    ctx.fill();
+
+    // Head
+    ctx.save();
+    ctx.translate(0, -376);
+    ctx.rotate(headTilt);
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(0, 0, 38, 0, Math.PI * 2);
+    ctx.fill();
+    // Hair cap
+    ctx.fillStyle = hair;
+    ctx.beginPath();
+    ctx.arc(0, -8, 39, Math.PI * 0.98, Math.PI * 2.08);
+    ctx.closePath();
+    ctx.fill();
+    // Side hair
+    rrect(-39, -16, 14, 24, 6);
+    ctx.fill();
+    // Simple eyes
+    ctx.fillStyle = '#2B2F33';
+    ctx.beginPath();
+    ctx.arc(10 * facing - 6, -2, 3.2, 0, Math.PI * 2);
+    ctx.arc(10 * facing + 10, -2, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    // Subtle smile
+    ctx.strokeStyle = '#6B4837';
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(10 * facing + 2, 7, 8, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // Draw host sitting on sofa at (960, 760)
+  function drawSittingHost(coolK, releaseP, bobY) {
+    const cx = 960;
+    const baseY = 760 + bobY;
+
+    ctx.save();
+    // Legs seated forward
+    ctx.fillStyle = '#3B4854';
+    rrect(cx - 50, baseY + 10, 42, 118, 16);
+    ctx.fill();
+    rrect(cx + 8, baseY + 10, 42, 118, 16);
+    ctx.fill();
+    // Shoes on floor
+    ctx.fillStyle = '#2A3137';
+    rrect(cx - 56, baseY + 114, 48, 22, 9);
+    ctx.fill();
+    rrect(cx + 8, baseY + 114, 48, 22, 9);
+    ctx.fill();
+
+    // Torso (warm cream sweater)
+    ctx.fillStyle = mixRGB([224, 205, 178], [198, 202, 204], coolK * 0.5);
+    rrect(cx - 48, baseY - 126, 96, 152, 28);
+    ctx.fill();
+    // Subtle sweater rib shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    rrect(cx + 12, baseY - 120, 34, 140, 18);
+    ctx.fill();
+
+    // Left arm resting on lap
+    ctx.fillStyle = mixRGB([212, 192, 164], [186, 190, 194], coolK * 0.5);
+    ctx.beginPath();
+    ctx.roundRect(cx - 64, baseY - 104, 28, 108, 13);
+    ctx.fill();
+    ctx.fillStyle = '#F0C5A2';
+    ctx.beginPath();
+    ctx.arc(cx - 48, baseY + 4, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Right arm holding balloon string (lowers slightly when releasing)
+    const handY = lerp(baseY - 40, baseY - 16, smooth(releaseP));
+    const handX = lerp(cx + 50, cx + 56, smooth(releaseP));
+    ctx.strokeStyle = mixRGB([212, 192, 164], [186, 190, 194], coolK * 0.5);
+    ctx.lineWidth = 26;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx + 38, baseY - 98);
+    ctx.quadraticCurveTo(cx + 62, baseY - 66, handX, handY);
+    ctx.stroke();
+
+    // Hand
+    ctx.fillStyle = '#F0C5A2';
+    ctx.beginPath();
+    ctx.arc(handX, handY, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Neck & Head
+    ctx.fillStyle = '#F0C5A2';
+    rrect(cx - 14, baseY - 150, 28, 36, 10);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, baseY - 178, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // Hair
+    ctx.fillStyle = '#362B25';
+    ctx.beginPath();
+    ctx.arc(cx, baseY - 186, 41, Math.PI * 0.95, Math.PI * 2.08);
+    ctx.closePath();
+    ctx.fill();
+    rrect(cx - 41, baseY - 194, 15, 28, 6);
+    ctx.fill();
+    // Eyes (calmly looking slightly up as balloon rises)
+    const lookUp = smooth(releaseP) * -4;
+    ctx.fillStyle = '#2B2F33';
+    ctx.beginPath();
+    ctx.arc(cx - 13, baseY - 178 + lookUp, 3.4, 0, Math.PI * 2);
+    ctx.arc(cx + 13, baseY - 178 + lookUp, 3.4, 0, Math.PI * 2);
+    ctx.fill();
+    // Mouth: gentle smile -> quiet flat line as room empties
+    ctx.strokeStyle = '#6E4B3A';
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    const smileCurve = lerp(7, 1, coolK);
+    ctx.moveTo(cx - 8, baseY - 164);
+    ctx.quadraticCurveTo(cx, baseY - 164 + smileCurve, cx + 8, baseY - 164);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawMusicNote(x, y, scale, alpha, type) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = '#3B4A54';
+    ctx.strokeStyle = '#3B4A54';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+
+    if (type === 0) {
+      ctx.beginPath();
+      ctx.ellipse(-6, 12, 11, 8, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(3, 10);
+      ctx.lineTo(3, -24);
+      ctx.quadraticCurveTo(20, -18, 18, -4);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.ellipse(-14, 14, 10, 7.5, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(12, 9, 10, 7.5, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-6, 12);
+      ctx.lineTo(-6, -22);
+      ctx.lineTo(20, -27);
+      ctx.lineTo(20, 7);
+      ctx.stroke();
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(-6, -22);
+      ctx.lineTo(20, -27);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  const LIGHT_COLORS = [
+    [238, 124, 92], [244, 198, 92], [122, 190, 152], [118, 174, 214],
+    [238, 124, 92], [244, 198, 92], [122, 190, 152], [118, 174, 214],
+    [238, 124, 92], [244, 198, 92], [122, 190, 152], [118, 174, 214]
+  ];
+
+  const NOTES = [
+    { x0: 195, phase: 0.00, type: 1, scale: 0.95 },
+    { x0: 255, phase: 0.22, type: 0, scale: 0.85 },
+    { x0: 165, phase: 0.44, type: 0, scale: 0.80 },
+    { x0: 290, phase: 0.66, type: 1, scale: 0.90 },
+    { x0: 225, phase: 0.84, type: 0, scale: 0.85 }
+  ];
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 5-second smooth warm -> cool background transition (t = 2.5 to 7.5)
+    const coolK = smooth(span(t, 2.5, 7.5));
+    const wallColor = mixRGB([240, 201, 140], [140, 152, 163], coolK);
+    const floorColor = mixRGB([214, 172, 114], [114, 125, 136], coolK);
+    const baseColor = mixRGB([188, 148, 96], [96, 108, 118], coolK);
+    const ceilingColor = mixRGB([226, 186, 126], [126, 138, 150], coolK);
+
+    // Wall (extends beyond stage)
+    ctx.fillStyle = wallColor;
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // Ceiling strip at top
+    ctx.fillStyle = ceilingColor;
+    ctx.fillRect(-20, -20, 1960, 105);
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(-20, 82, 1960, 6);
+
+    // Floor (extends beyond stage)
+    ctx.fillStyle = floorColor;
+    ctx.fillRect(-20, 845, 1960, 260);
+    // Baseboard
+    ctx.fillStyle = baseColor;
+    ctx.fillRect(-20, 830, 1960, 22);
+
+    // Soft living room rug under sofa
+    ctx.fillStyle = mixRGB([224, 190, 142], [126, 137, 148], coolK);
+    ctx.beginPath();
+    ctx.ellipse(960, 915, 480, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Right Door at x = 1700 (x: 1615..1785, y: 400..850)
+    const doorOpen = (
+      (t >= 2.5 && t <= 3.45) ||
+      (t >= 3.5 && t <= 4.45) ||
+      (t >= 6.65 && t <= 7.65)
+    ) ? 1 : 0;
+    // Door frame
+    ctx.fillStyle = mixRGB([148, 102, 66], [82, 92, 102], coolK);
+    rrect(1602, 386, 196, 466, 8);
+    ctx.fill();
+    // Door interior (corridor dark when open, wooden door panel when closed)
+    if (doorOpen) {
+      ctx.fillStyle = mixRGB([96, 78, 62], [58, 66, 74], coolK);
+      ctx.fillRect(1618, 402, 164, 448);
+    } else {
+      ctx.fillStyle = mixRGB([178, 126, 82], [100, 110, 120], coolK);
+      ctx.fillRect(1618, 402, 164, 448);
+      // Door recessed panels
+      ctx.strokeStyle = 'rgba(0,0,0,0.14)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(1638, 428, 124, 175);
+      ctx.strokeRect(1638, 630, 124, 185);
+      // Doorknob
+      ctx.fillStyle = mixRGB([236, 204, 122], [166, 172, 178], coolK);
+      ctx.beginPath();
+      ctx.arc(1642, 626, 9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Left Speaker (x: 155..295, y: 550..850)
+    const musicActive = 1 - smooth(span(t, 4.5, 5.2));
+    const speakerPulse = musicActive * Math.abs(Math.sin(t * Math.PI * 4)) * 3.5;
+    ctx.fillStyle = mixRGB([76, 68, 62], [62, 70, 78], coolK);
+    rrect(155, 550, 140, 302, 16);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    rrect(163, 558, 34, 286, 10);
+    ctx.fill();
+    // Top tweeter
+    ctx.fillStyle = '#2B3136';
+    ctx.beginPath();
+    ctx.arc(225, 625, 26 + speakerPulse * 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4B555E';
+    ctx.beginPath();
+    ctx.arc(225, 625, 10, 0, Math.PI * 2);
+    ctx.fill();
+    // Bottom woofer
+    ctx.fillStyle = '#2B3136';
+    ctx.beginPath();
+    ctx.arc(225, 745, 48 + speakerPulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#535F6A';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(225, 745, 36 + speakerPulse * 0.6, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#434C54';
+    ctx.beginPath();
+    ctx.arc(225, 745, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5 Music Notes above speaker (stop & fade at t = 4.5..5.2)
+    if (musicActive > 0.01) {
+      for (let i = 0; i < NOTES.length; i++) {
+        const n = NOTES[i];
+        const cycle = (t * 0.42 + n.phase) % 1;
+        const ny = lerp(520, 265, cycle);
+        const nx = n.x0 + Math.sin(cycle * Math.PI * 2 + i) * 24;
+        const env = Math.sin(cycle * Math.PI);
+        drawMusicNote(nx, ny, n.scale, env * musicActive * 0.92, n.type);
+      }
+    }
+
+    // String lights arc across top: 12 bulbs, soft 1s period, turn off at t = 5.5..6.2
+    const lightsOn = 1 - smooth(span(t, 5.5, 6.2));
+    ctx.strokeStyle = mixRGB([84, 72, 60], [64, 72, 80], coolK);
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(60, 92);
+    ctx.quadraticCurveTo(960, 255, 1860, 92);
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const u = (i + 0.5) / 12;
+      const bx = (1 - u) * (1 - u) * 60 + 2 * (1 - u) * u * 960 + u * u * 1860;
+      const by = (1 - u) * (1 - u) * 92 + 2 * (1 - u) * u * 255 + u * u * 92;
+
+      // Soft brightness oscillation (period 1s, no harsh flicker)
+      const wave = 0.58 + 0.42 * (0.5 + 0.5 * Math.sin(t * Math.PI * 2 + i * 0.65));
+      const glow = wave * lightsOn;
+      const col = LIGHT_COLORS[i];
+
+      // Socket
+      ctx.fillStyle = '#3B4248';
+      rrect(bx - 6, by - 2, 12, 12, 3);
+      ctx.fill();
+
+      // Soft halo when lit
+      if (glow > 0.02) {
+        const grad = ctx.createRadialGradient(bx, by + 20, 4, bx, by + 20, 46);
+        grad.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${(glow * 0.55).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(bx, by + 20, 46, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Bulb body
+      ctx.fillStyle = mixRGB([96, 106, 114], col, glow);
+      ctx.beginPath();
+      ctx.arc(bx, by + 20, 12, 0, Math.PI * 2);
+      ctx.fill();
+      // Bulb specular highlight
+      ctx.fillStyle = `rgba(255,255,255,${(0.18 + glow * 0.45).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(bx - 3.5, by + 16.5, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Sofa centered at (960, 760), width 760 (x: 580..1340), deep green #4F6B5C
+    const sx = 580, sw = 760;
+    // Wooden legs (overlapping sofa base by 14px)
+    ctx.fillStyle = '#4A3628';
+    rrect(sx + 38, 822, 22, 42, 6);
+    ctx.fill();
+    rrect(sx + sw - 60, 822, 22, 42, 6);
+    ctx.fill();
+    // Backrest
+    ctx.fillStyle = '#435C4F';
+    rrect(sx + 24, 650, sw - 48, 145, 28);
+    ctx.fill();
+    // Backrest cushions
+    ctx.fillStyle = '#4F6B5C';
+    rrect(sx + 44, 668, 212, 118, 20);
+    ctx.fill();
+    rrect(sx + 274, 668, 212, 118, 20);
+    ctx.fill();
+    rrect(sx + 504, 668, 212, 118, 20);
+    ctx.fill();
+    // Cushion highlight top edge
+    ctx.fillStyle = 'rgba(255,255,255,0.09)';
+    rrect(sx + 56, 676, 188, 16, 8);
+    ctx.fill();
+    rrect(sx + 286, 676, 188, 16, 8);
+    ctx.fill();
+    rrect(sx + 516, 676, 188, 16, 8);
+    ctx.fill();
+    // Seat base
+    ctx.fillStyle = '#3E5649';
+    rrect(sx + 16, 764, sw - 32, 72, 18);
+    ctx.fill();
+    // Seat cushions
+    ctx.fillStyle = '#567464';
+    rrect(sx + 42, 748, 330, 56, 16);
+    ctx.fill();
+    rrect(sx + 388, 748, 330, 56, 16);
+    ctx.fill();
+    // Left & Right Armrests
+    ctx.fillStyle = '#4F6B5C';
+    rrect(sx, 710, 62, 126, 20);
+    ctx.fill();
+    rrect(sx + sw - 62, 710, 62, 126, 20);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    rrect(sx + 42, 722, 18, 108, 8);
+    ctx.fill();
+    rrect(sx + sw - 60, 722, 18, 108, 8);
+    ctx.fill();
+
+    // Host sitting on sofa (gentle bob while party is lively, still by 6.5s)
+    const hostLively = 1 - smooth(span(t, 4.5, 6.5));
+    const hostBob = hostLively * Math.sin(t * Math.PI * 2.5) * 4;
+    const releaseP = span(t, 7.5, 7.95);
+    drawSittingHost(coolK, releaseP, hostBob);
+
+    // Red Balloon (#C8432B, diameter 130 -> r=65, string 220)
+    // From (1010, 560) to (1010, 150) over 1.8s (t = 7.5 to 9.3), getting slower and slower, then still
+    const riseP = out(span(t, 7.5, 9.3));
+    const preBob = (1 - smooth(span(t, 6.5, 7.5))) * Math.sin(t * Math.PI * 2.2) * 8;
+    const bx = 1010 + (1 - smooth(span(t, 6.5, 7.5))) * Math.sin(t * Math.PI * 1.4) * 6;
+    const by = lerp(436, 150, riseP) + (t < 7.5 ? preBob : 0);
+
+    // Balloon string (220px long, follows upward smoothly)
+    const sStartY = by + 64;
+    const sEndY = sStartY + 220;
+    const sway = (t < 9.3 ? (1 - riseP * 0.85) * Math.sin(t * Math.PI * 2.4) * 10 : 0);
+    ctx.strokeStyle = mixRGB([96, 82, 70], [72, 82, 90], coolK);
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(bx, sStartY);
+    ctx.quadraticCurveTo(bx + sway, sStartY + 110, bx - sway * 0.4, sEndY);
+    ctx.stroke();
+
+    // Balloon knot
+    ctx.fillStyle = '#A6331F';
+    ctx.beginPath();
+    ctx.moveTo(bx - 7, by + 68);
+    ctx.lineTo(bx + 7, by + 68);
+    ctx.lineTo(bx, by + 58);
+    ctx.closePath();
+    ctx.fill();
+
+    // Balloon body (r = 65, diameter 130)
+    ctx.fillStyle = '#C8432B';
+    ctx.beginPath();
+    ctx.arc(bx, by, 65, 0, Math.PI * 2);
+    ctx.fill();
+    // Shading & highlight
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.beginPath();
+    ctx.arc(bx + 12, by + 10, 56, -0.3, Math.PI * 0.9);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(bx - 22, by - 22, 14, 24, -0.55, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Standing Guests (clipped at door right edge x = 1782 so they cleanly exit through the door)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, 1782, 1080);
+    ctx.clip();
+
+    // Pair 1: leaves t = 2.5..3.3 (0.8s)
+    const p1Exit = span(t, 2.5, 3.3);
+    if (p1Exit < 1) {
+      const e1 = smooth(p1Exit);
+      const xA = lerp(430, 1850, e1);
+      const xB = lerp(545, 1930, e1);
+      const walk1 = p1Exit > 0 ? p1Exit * Math.PI * 7 : 0;
+      const idleBob1 = p1Exit === 0 ? Math.sin(t * Math.PI * 3.2) * 5 : Math.abs(Math.sin(walk1)) * -6;
+      drawStandingPerson(xA, 850, {
+        shirt: '#D97B48', pants: '#3B4D5E', hair: '#2E2622',
+        walkPhase: walk1, bobY: idleBob1, facing: 1
+      });
+      drawStandingPerson(xB, 850, {
+        shirt: '#548C72', pants: '#3F464F', hair: '#4A3426',
+        walkPhase: walk1 + 1.2, bobY: -idleBob1 * 0.8, facing: p1Exit > 0 ? 1 : -1
+      });
+    }
+
+    // Pair 2: leaves t = 3.5..4.3 (0.8s)
+    const p2Exit = span(t, 3.5, 4.3);
+    if (p2Exit < 1) {
+      const e2 = smooth(p2Exit);
+      const xC = lerp(1240, 1860, e2);
+      const xD = lerp(1365, 1940, e2);
+      const walk2 = p2Exit > 0 ? p2Exit * Math.PI * 6 : 0;
+      const idleBob2 = p2Exit === 0 ? Math.sin(t * Math.PI * 2.8 + 1.1) * 5 : Math.abs(Math.sin(walk2)) * -6;
+      drawStandingPerson(xC, 850, {
+        shirt: '#4C769B', pants: '#383E46', hair: '#2D2724',
+        walkPhase: walk2, bobY: idleBob2, facing: 1
+      });
+      drawStandingPerson(xD, 850, {
+        shirt: '#C99B44', pants: '#444E58', hair: '#51392B',
+        walkPhase: walk2 + 1.4, bobY: -idleBob2 * 0.8, facing: p2Exit > 0 ? 1 : -1
+      });
+    }
+
+    // Last Friend: waves t = 6.5..6.8, walks out t = 6.7..7.5 (0.8s)
+    const p5Exit = span(t, 6.7, 7.5);
+    if (p5Exit < 1) {
+      const e5 = smooth(p5Exit);
+      const xE = lerp(1510, 1860, e5);
+      const walk5 = p5Exit > 0 ? p5Exit * Math.PI * 5 : 0;
+      const waveP = (t >= 6.45 && t < 6.82) ? span(t, 6.45, 6.82) : 0;
+      const idleBob5 = (t < 4.5) ? Math.sin(t * Math.PI * 2.6 + 2.0) * 4 : (p5Exit > 0 ? Math.abs(Math.sin(walk5)) * -5 : 0);
+      drawStandingPerson(xE, 850, {
+        shirt: '#9B5868', pants: '#34414D', hair: '#2A2320',
+        walkPhase: walk5, bobY: idleBob5,
+        facing: p5Exit > 0.05 ? 1 : -1,
+        waveAmt: waveP
+      });
+    }
+
+    ctx.restore();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

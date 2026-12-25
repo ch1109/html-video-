@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>从高空落到窗前</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0F1A2B; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  // 160 个固定城市亮点数组（不用随机数）
+  const CITY_LIGHTS = [];
+  for (let i = 0; i < 160; i++) {
+    const a = (i * 137.508) * Math.PI / 180;
+    const rad = 42 + ((i * 73) % 920);
+    const lx = 960 + Math.cos(a) * rad * 1.15;
+    const ly = 540 + Math.sin(a) * rad * 0.65;
+    const sz = 2.5 + (i % 4) * 1.1;
+    const warm = i % 5 === 0 ? "#F4C274" : (i % 3 === 0 ? "#D6E2EE" : "#9BB6CE");
+    CITY_LIGHTS.push([lx, ly, sz, warm]);
+  }
+
+  // 第一层：俯视夜城（目标亮窗在正中 (960, 540)，基准尺寸 11 x 7.6）
+  function drawLayer1(scale, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(960, 540);
+    ctx.scale(scale, scale);
+    ctx.translate(-960, -540);
+
+    // 底色 #0F1A2B
+    ctx.fillStyle = "#0F1A2B";
+    ctx.fillRect(-200, -200, 2320, 1480);
+
+    // 河流 #17304A
+    ctx.strokeStyle = "#17304A";
+    ctx.lineWidth = 110;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-120, 860);
+    ctx.bezierCurveTo(420, 740, 620, 320, 1280, 280);
+    ctx.bezierCurveTo(1560, 260, 1780, 420, 2060, 340);
+    ctx.stroke();
+
+    // 街道网格 #24364F
+    ctx.strokeStyle = "#24364F";
+    ctx.lineWidth = 3;
+    for (let x = 60; x <= 1860; x += 90) {
+      ctx.beginPath();
+      ctx.moveTo(x, -100);
+      ctx.lineTo(x, 1180);
+      ctx.stroke();
+    }
+    for (let y = 40; y <= 1040; y += 76) {
+      ctx.beginPath();
+      ctx.moveTo(-100, y);
+      ctx.lineTo(2020, y);
+      ctx.stroke();
+    }
+    // 主干道稍粗
+    ctx.strokeStyle = "#2E4360";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(960, -100);
+    ctx.lineTo(960, 1180);
+    ctx.moveTo(-100, 540);
+    ctx.lineTo(2020, 540);
+    ctx.stroke();
+
+    // 160 个城市小亮点
+    for (const [lx, ly, sz, col] of CITY_LIGHTS) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(lx, ly, sz, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 目标橙色亮点（正中 (960, 540)，与第二层、第三层亮窗比例完全一致 11 x 7.6）
+    ctx.fillStyle = "rgba(232, 198, 138, 0.35)";
+    ctx.beginPath();
+    ctx.arc(960, 540, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#E8C68A";
+    ctx.fillRect(960 - 5.5, 540 - 3.8, 11, 7.6);
+
+    ctx.restore();
+  }
+
+  // 第二层：六层楼正面（基准 scale=1 时宽 700、高 900，第四层正中目标窗宽 110、高 76，中心在 (960, 540)）
+  function drawLayer2(scale, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(960, 540);
+    ctx.scale(scale, scale);
+    ctx.translate(-960, -540);
+
+    // 周围夜空与邻楼轮廓
+    ctx.fillStyle = "#121E30";
+    ctx.fillRect(-6000, -4000, 14000, 9000);
+
+    // 整条街的邻楼，站在同一条地平线上
+    const NEAR = [
+      [-4300, 640, 620], [-3600, 520, 900], [-3000, 560, 700], [-2360, 480, 1010], [-1800, 600, 760],
+      [-1130, 520, 930], [-540, 580, 690], [130, 430, 860], [1360, 440, 800], [1880, 560, 980],
+      [2520, 500, 720], [3100, 600, 900], [3780, 520, 660], [4380, 640, 960], [5100, 560, 780]
+    ];
+    NEAR.forEach(([nx, nw, nh], i) => {
+      ctx.fillStyle = i % 2 ? "#1B2638" : "#1F2B3E";
+      ctx.fillRect(nx, 1060 - nh, nw, nh + 10);
+      for (let r = 0; r < Math.floor(nh / 140); r++) {
+        for (let c = 0; c < Math.floor(nw / 120); c++) {
+          ctx.fillStyle = (i * 7 + r * 5 + c * 3) % 11 === 0 ? "#8A744F" : "#172132";
+          ctx.fillRect(nx + 34 + c * 116, 1060 - nh + 44 + r * 140, 60, 62);
+        }
+      }
+    });
+    // 地面与路边灯光
+    ctx.fillStyle = "#0D1725";
+    ctx.fillRect(-6000, 1060, 14000, 4000);
+    ctx.fillStyle = "#24364F";
+    ctx.fillRect(-6000, 1060, 14000, 14);
+    ctx.fillStyle = "#17243A";
+    ctx.fillRect(-6000, 1180, 14000, 420);
+    ctx.fillStyle = "#33455F";
+    for (let x = -5800; x < 8000; x += 420) ctx.fillRect(x, 1380, 190, 14);
+
+    // 主楼：宽 700 (x: 610..1310)，高 900，使第 4 层（从下往上第 4 层 = 从上往下第 3 层）中心正好在 y=540
+    // 6 层每层高 140，楼顶 y=540 - 2.5*140 - 30 = 160，楼底 y=1060，总高 900
+    const bx = 610, by = 160, bw = 700, bh = 900;
+    ctx.fillStyle = "#2A3547";
+    ctx.fillRect(bx, by, bw, bh);
+    // 楼顶檐口与侧面暗部
+    ctx.fillStyle = "#1F2837";
+    ctx.fillRect(bx - 16, by - 18, bw + 32, 24);
+    ctx.fillRect(bx + bw - 26, by, 26, bh);
+
+    // 每层 5 扇窗，共 6 层；只有 4 扇亮着，目标窗在从下数第 4 层（行索引 2）正中（列索引 2）
+    const litSet = new Set(["0,1", "1,4", "2,2", "4,0"]);
+    const colXs = [680, 820, 960, 1100, 1240];
+    const rowYs = [260, 400, 540, 680, 820, 960];
+
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 5; c++) {
+        const wx = colXs[c];
+        const wy = rowYs[r];
+        const isTarget = (r === 2 && c === 2);
+        const isLit = litSet.has(`${r},${c}`);
+
+        // 窗框
+        ctx.fillStyle = isTarget ? "#D6BA8E" : "#1C2432";
+        ctx.fillRect(wx - 58, wy - 41, 116, 82);
+
+        // 窗内
+        ctx.fillStyle = isTarget ? "#E8C68A" : (isLit ? "#CFA76A" : "#16202F");
+        ctx.fillRect(wx - 55, wy - 38, 110, 76);
+
+        // 非目标窗的细十字窗格
+        if (!isTarget) {
+          ctx.fillStyle = "#253042";
+          ctx.fillRect(wx - 2, wy - 38, 4, 76);
+          ctx.fillRect(wx - 55, wy - 2, 110, 4);
+        }
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // 第三层：窗户近景（窗框 1100×760 居中 (960, 540)，浅木色，暖黄墙 #E8C68A，人趴桌画画 + 台灯 + 纸）
+  function drawLayer3(scale, alpha, t) {
+    if (alpha <= 0.002) return;
+    drawLayer2(scale * 10, alpha);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(960, 540);
+    ctx.scale(scale, scale);
+    ctx.translate(-960, -540);
+
+
+    const wx = 960 - 550; // 410
+    const wy = 540 - 380; // 160
+    const ww = 1100;
+    const wh = 760;
+
+    // 室内画面裁剪在窗框内
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(wx, wy, ww, wh);
+    ctx.clip();
+
+    // 暖黄墙 #E8C68A
+    ctx.fillStyle = "#E8C68A";
+    ctx.fillRect(wx - 10, wy - 10, ww + 20, wh + 20);
+
+    // 墙面微暖顶暗角
+    const wallGrad = ctx.createRadialGradient(1210, 520, 60, 1080, 540, 680);
+    wallGrad.addColorStop(0, "rgba(255, 240, 198, 0.55)");
+    wallGrad.addColorStop(1, "rgba(176, 132, 74, 0.25)");
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(wx, wy, ww, wh);
+
+    // 墙上小画框装饰
+    ctx.fillStyle = "#B8935B";
+    ctx.fillRect(wx + 110, wy + 120, 180, 130);
+    ctx.fillStyle = "#DFC08A";
+    ctx.fillRect(wx + 122, wy + 132, 156, 106);
+
+    // 书桌（在窗内底部 y=710..930）
+    ctx.fillStyle = "#7D5638";
+    ctx.fillRect(wx - 10, 710, ww + 20, 220);
+    ctx.fillStyle = "#614128";
+    ctx.fillRect(wx - 10, 710, ww + 20, 12);
+
+    // 桌上画纸（居中偏右）
+    ctx.fillStyle = "#FAF5E8";
+    ctx.beginPath();
+    ctx.moveTo(860, 704);
+    ctx.lineTo(1140, 704);
+    ctx.lineTo(1168, 768);
+    ctx.lineTo(836, 768);
+    ctx.closePath();
+    ctx.fill();
+    // 纸上的草图线条
+    ctx.strokeStyle = "#5B5349";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(910, 744);
+    ctx.quadraticCurveTo(960, 716, 1015, 742);
+    ctx.quadraticCurveTo(1060, 722, 1095, 748);
+    ctx.stroke();
+
+    // 趴在桌上画画的人（侧面朝右，头、身体、双臂、画笔）
+    // 上半身前倾（深蓝灰毛衣）
+    ctx.fillStyle = "#3B5263";
+    ctx.beginPath();
+    ctx.moveTo(570, 730);
+    ctx.quadraticCurveTo(640, 560, 785, 590);
+    ctx.quadraticCurveTo(845, 610, 840, 720);
+    ctx.lineTo(570, 730);
+    ctx.closePath();
+    ctx.fill();
+    // 后背明暗
+    ctx.fillStyle = "#2E4150";
+    ctx.beginPath();
+    ctx.moveTo(570, 730);
+    ctx.quadraticCurveTo(630, 625, 740, 645);
+    ctx.lineTo(750, 730);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头部低俯在桌前
+    ctx.fillStyle = "#E6BA96";
+    ctx.beginPath();
+    ctx.ellipse(836, 586, 56, 62, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    // 头发
+    ctx.fillStyle = "#2B2624";
+    ctx.beginPath();
+    ctx.arc(822, 568, 58, Math.PI * 0.72, Math.PI * 1.98);
+    ctx.quadraticCurveTo(845, 558, 792, 608);
+    ctx.closePath();
+    ctx.fill();
+    // 眼睛专注向下看
+    ctx.strokeStyle = "#2B2624";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(862, 594);
+    ctx.lineTo(876, 598);
+    ctx.stroke();
+
+    // 左臂垫在桌前
+    ctx.fillStyle = "#334756";
+    ctx.beginPath();
+    ctx.moveTo(735, 640);
+    ctx.lineTo(865, 695);
+    ctx.lineTo(855, 725);
+    ctx.lineTo(718, 675);
+    ctx.closePath();
+    ctx.fill();
+
+    // 右臂伸向画纸（7-10 秒静止，画笔停在纸上）
+    ctx.fillStyle = "#455F73";
+    ctx.beginPath();
+    ctx.moveTo(755, 635);
+    ctx.lineTo(955, 698);
+    ctx.lineTo(942, 728);
+    ctx.lineTo(740, 672);
+    ctx.closePath();
+    ctx.fill();
+    // 手
+    ctx.fillStyle = "#E6BA96";
+    ctx.beginPath();
+    ctx.arc(956, 712, 16, 0, Math.PI * 2);
+    ctx.fill();
+    // 手里的画笔
+    ctx.strokeStyle = "#C84B31";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(948, 706);
+    ctx.lineTo(996, 738);
+    ctx.stroke();
+    ctx.fillStyle = "#2D2A28";
+    ctx.beginPath();
+    ctx.arc(998, 739, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 台灯在桌子右侧 (1260, 710)
+    const lx = 1260, ly = 710;
+    // 灯光锥（从灯口准确照向画纸）
+    const cone = ctx.createLinearGradient(lx - 30, ly - 155, lx - 140, ly + 10);
+    cone.addColorStop(0, "rgba(255, 244, 200, 0.52)");
+    cone.addColorStop(1, "rgba(255, 244, 200, 0.04)");
+    ctx.fillStyle = cone;
+    ctx.beginPath();
+    ctx.moveTo(lx - 78, ly - 155);
+    ctx.lineTo(lx + 18, ly - 125);
+    ctx.lineTo(lx + 60, ly + 10);
+    ctx.lineTo(lx - 310, ly + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    // 台灯底座与灯臂
+    ctx.fillStyle = "#3E4A4D";
+    ctx.fillRect(lx - 44, ly - 16, 88, 18);
+    ctx.strokeStyle = "#5B696B";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(lx + 8, ly - 12);
+    ctx.lineTo(lx + 38, ly - 135);
+    ctx.lineTo(lx - 26, ly - 175);
+    ctx.stroke();
+    // 灯罩
+    ctx.fillStyle = "#C97D32";
+    ctx.beginPath();
+    ctx.moveTo(lx - 12, ly - 200);
+    ctx.lineTo(lx + 24, ly - 172);
+    ctx.lineTo(lx + 16, ly - 122);
+    ctx.lineTo(lx - 82, ly - 156);
+    ctx.closePath();
+    ctx.fill();
+    // 灯口亮边
+    ctx.fillStyle = "#FFF1BE";
+    ctx.beginPath();
+    ctx.moveTo(lx - 78, ly - 154);
+    ctx.lineTo(lx + 14, ly - 124);
+    ctx.lineTo(lx + 10, ly - 118);
+    ctx.lineTo(lx - 80, ly - 148);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+
+    // 浅木色窗框 1100×760，厚 34（四边重叠 >= 10px）
+    const f = 34;
+    ctx.fillStyle = "#D6BA8E";
+    ctx.fillRect(wx - f, wy - f, ww + f * 2, f + 10); // 上
+    ctx.fillRect(wx - f, wy + wh - 10, ww + f * 2, f + 10); // 下
+    ctx.fillRect(wx - f, wy - f, f + 10, wh + f * 2); // 左
+    ctx.fillRect(wx + ww - 10, wy - f, f + 10, wh + f * 2); // 右
+    // 窗框内侧暗边
+    ctx.strokeStyle = "#A9895B";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(wx, wy, ww, wh);
+    // 窗台厚边
+    ctx.fillStyle = "#C7A778";
+    ctx.fillRect(wx - f - 24, wy + wh + 20, ww + (f + 24) * 2, 26);
+
+    ctx.restore();
+  }
+
+  // 计算 1.5–6.0 秒的平滑缩放进度 u（前 3.5 秒匀速指数，最后一秒 5.0–6.0 平滑减速停稳）
+  function zoomProgress(t) {
+    const s = span(t, 1.5, 6.0);
+    const s0 = 3.5 / 4.5; // 7/9
+    const area = (1 + s0) / 2; // 8/9
+    if (s <= s0) {
+      return s / area;
+    }
+    const ds = s - s0;
+    const rem = 1 - s0;
+    return (s0 + ds - (ds * ds) / (2 * rem)) / area;
+  }
+
+  // 反求某个 Z 对应的时刻（用于精确控制 0.4 秒叠化）
+  // 在匀速段 u = (t - 1.5) / 4.0，Z = 100^u => t = 1.5 + 4.0 * log100(Z)
+  // Z=2 时 u = log10(2)/2 = 0.1505 => t12 = 1.5 + 0.602 = 2.102s
+  // Z=20 时 u = log10(20)/2 = 0.6505 => t23 = 1.5 + 2.602 = 4.102s
+  const T12 = 2.10;
+  const T23 = 4.10;
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#0F1A2B";
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    const u = zoomProgress(t);
+    const Z = Math.pow(100, u); // 1 -> 100
+
+    // 三层接力：每层放大到 2 倍时下一层开始用 0.4 秒叠入，目标亮窗始终在 (960, 540) 完全重合
+    const a2 = easeInOut(span(t, T12, T12 + 0.4));
+    const a3 = easeInOut(span(t, T23, T23 + 0.4));
+
+    if (a2 < 1) {
+      drawLayer1(Z, 1);
+    }
+    if (a2 > 0 && a3 < 1) {
+      drawLayer2(Z / 10, a2);
+    }
+    if (a3 > 0) {
+      drawLayer3(Z / 100, a3, t);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

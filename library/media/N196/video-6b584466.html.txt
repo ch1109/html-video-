@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>同一个动作换衣服</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E6DDCB; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // 四个季节视觉配置：0春 1夏 2秋 3冬（直接硬切，不淡入淡出）
+  const SEASONS = [
+    {
+      sky: "#CDE3E8", foliage: "#8EC272", foliageDark: "#6FA654",
+      coat: "#5C8758", coatDark: "#466B43", pants: "#3E4A52",
+      sleeveShort: false, scarf: false, trench: false, smile: false
+    },
+    {
+      sky: "#98CBE8", foliage: "#3F7842", foliageDark: "#2E5E31",
+      coat: "#F5F3EC", coatDark: "#DDD9CE", pants: "#5B7C96",
+      sleeveShort: true, scarf: false, trench: false, smile: false
+    },
+    {
+      sky: "#E6CBA8", foliage: "#D98338", foliageDark: "#B86424",
+      coat: "#C69761", coatDark: "#A67947", pants: "#4E3E33",
+      sleeveShort: false, scarf: false, trench: true, smile: false
+    },
+    {
+      sky: "#B9C9D8", foliage: "#EDF3F7", foliageDark: "#CFDCE6",
+      coat: "#3A444E", coatDark: "#2B333B", pants: "#2B3036",
+      sleeveShort: false, scarf: true, trench: false, smile: true
+    }
+  ];
+
+  function drawWindow(seasonIdx) {
+    const s = SEASONS[seasonIdx];
+    const wx = 170, wy = 210, ww = 370, wh = 400;
+
+    // 窗外景裁剪
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(wx, wy, ww, wh);
+    ctx.clip();
+
+    // 天空
+    ctx.fillStyle = s.sky;
+    ctx.fillRect(wx - 10, wy - 10, ww + 20, wh + 20);
+
+    // 树干
+    ctx.fillStyle = "#6B4E37";
+    ctx.fillRect(wx + 158, wy + 200, 28, 220);
+
+    // 季节树冠
+    if (seasonIdx < 3) {
+      ctx.fillStyle = s.foliageDark;
+      ctx.beginPath();
+      ctx.arc(wx + 120, wy + 220, 86, 0, Math.PI * 2);
+      ctx.arc(wx + 235, wy + 225, 82, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = s.foliage;
+      ctx.beginPath();
+      ctx.arc(wx + 175, wy + 165, 92, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // 冬天枝条配积雪
+      ctx.strokeStyle = "#4D3B2D";
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(wx + 172, wy + 230);
+      ctx.lineTo(wx + 100, wy + 150);
+      ctx.moveTo(wx + 172, wy + 210);
+      ctx.lineTo(wx + 250, wy + 145);
+      ctx.stroke();
+      ctx.fillStyle = s.foliage;
+      ctx.beginPath();
+      ctx.arc(wx + 112, wy + 160, 44, 0, Math.PI * 2);
+      ctx.arc(wx + 238, wy + 155, 42, 0, Math.PI * 2);
+      ctx.arc(wx + 176, wy + 130, 50, 0, Math.PI * 2);
+      ctx.fill();
+      // 窗台雪
+      ctx.fillStyle = "#F5F9FC";
+      ctx.fillRect(wx, wy + wh - 26, ww, 30);
+    }
+
+    // 秋天飘叶点缀
+    if (seasonIdx === 2) {
+      const leaves = [[85, 310], [260, 290], [310, 340], [130, 360]];
+      ctx.fillStyle = "#C96A29";
+      for (const [lx, ly] of leaves) {
+        ctx.beginPath();
+        ctx.ellipse(wx + lx, wy + ly, 10, 5, 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // 窗框与十字格
+    ctx.fillStyle = "#FAF6EE";
+    ctx.fillRect(wx + ww / 2 - 7, wy, 14, wh);
+    ctx.fillRect(wx, wy + wh / 2 - 7, ww, 14);
+    ctx.strokeStyle = "#FAF6EE";
+    ctx.lineWidth = 18;
+    ctx.strokeRect(wx, wy, ww, wh);
+    ctx.fillStyle = "#DED5C3";
+    ctx.fillRect(wx - 22, wy + wh + 6, ww + 44, 18);
+  }
+
+  function drawDoor(doorOpenP) {
+    // 门在右侧，合页在 x=1420，门宽 460、高 820（y=110..930），向里开用横向压缩表示：460 缩到 90
+    const hingeX = 1420;
+    const topY = 110;
+    const doorH = 820;
+    const fullW = 460;
+    const curW = fullW - (fullW - 90) * doorOpenP;
+
+    // 门洞深色室内背景（门打开时露出）
+    ctx.fillStyle = "#3B342D";
+    ctx.fillRect(hingeX - fullW, topY, fullW, doorH);
+    // 室内隐约暖光墙面
+    ctx.fillStyle = "#5A4E42";
+    ctx.fillRect(hingeX - fullW + 18, topY + 18, fullW - 36, doorH - 18);
+
+    // 门框（重叠墙面）
+    ctx.fillStyle = "#8C694B";
+    ctx.fillRect(hingeX - fullW - 22, topY - 22, fullW + 44, 26); // 上框
+    ctx.fillRect(hingeX - fullW - 22, topY - 22, 24, doorH + 22); // 左框
+    ctx.fillRect(hingeX - 2, topY - 22, 24, doorH + 22); // 右框
+
+    // 门板（向左展开，宽度压缩为 curW）
+    const dx = hingeX - curW;
+    ctx.fillStyle = "#9C704B";
+    ctx.fillRect(dx, topY, curW, doorH);
+    // 门板厚度侧边
+    ctx.fillStyle = "#6F4D32";
+    ctx.fillRect(dx, topY, Math.max(8, 16 * (1 - doorOpenP * 0.5)), doorH);
+    // 门板上下嵌板装饰
+    if (curW > 110) {
+      const padX = curW * 0.16;
+      const inW = curW - padX * 2;
+      ctx.fillStyle = "#865E3D";
+      ctx.fillRect(dx + padX, topY + 58, inW, 290);
+      ctx.fillRect(dx + padX, topY + 410, inW, 330);
+      ctx.fillStyle = "#A97B55";
+      ctx.fillRect(dx + padX + 8, topY + 66, Math.max(4, inW - 16), 274);
+      ctx.fillRect(dx + padX + 8, topY + 418, Math.max(4, inW - 16), 314);
+    }
+
+    // 门把手（在门左缘内侧 12% 处，y=540）
+    const handleX = dx + Math.max(18, curW * 0.12);
+    const handleY = 540;
+    ctx.fillStyle = "#D4B16A";
+    roundRect(handleX - 10, handleY - 26, 20, 52, 6);
+    ctx.fill();
+    ctx.fillStyle = "#B8934A";
+    ctx.beginPath();
+    ctx.arc(handleX, handleY, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    return { handleX, handleY };
+  }
+
+  function drawWoman(p, doorOpenP, handleX, handleY, seasonIdx) {
+    const s = SEASONS[seasonIdx];
+    // 脚底 y=930，身高 640（头顶 y=290），从 x=760 连续走到 x=1080
+    const cx = 760 + (1080 - 760) * p;
+    const footY = 930;
+    const hipY = 635;
+    const shoulderY = 445;
+
+    // 行走步态在到达终点前平滑收稳
+    const walkAmp = 1 - span(p, 0.88, 1.0);
+    const step = Math.sin(p * Math.PI * 4.5) * walkAmp;
+    const bob = Math.abs(step) * 8;
+
+    // 脚下影子
+    ctx.fillStyle = "rgba(65, 55, 42, 0.18)";
+    ctx.beginPath();
+    ctx.ellipse(cx, footY + 5, 76, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 画腿
+    function leg(ang, isFront) {
+      ctx.save();
+      ctx.translate(cx, hipY - bob);
+      ctx.rotate(ang);
+      ctx.fillStyle = isFront ? s.pants : "#2A3138";
+      roundRect(-22, -14, 44, 158, 18);
+      ctx.fill();
+      ctx.translate(0, 142);
+      ctx.rotate(ang < 0 ? 0.16 : 0.04);
+      roundRect(-18, -14, 36, 154, 15);
+      ctx.fill();
+      // 鞋子
+      ctx.fillStyle = "#3A312C";
+      roundRect(-18, 132, 68, 28, 11);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    leg(-step * 0.34, false);
+    leg(step * 0.34, true);
+
+    // 身体躯干（高约 205，随季节换衣）
+    const bodyTop = shoulderY - bob;
+    const coatBottom = s.trench ? hipY + 130 - bob : hipY + 34 - bob;
+
+    ctx.fillStyle = s.coat;
+    ctx.beginPath();
+    ctx.moveTo(cx - 46, bodyTop);
+    ctx.lineTo(cx + 42, bodyTop + 4);
+    ctx.lineTo(cx + (s.trench ? 68 : 50), coatBottom);
+    ctx.lineTo(cx - (s.trench ? 74 : 52), coatBottom);
+    ctx.closePath();
+    ctx.fill();
+
+    // 衣物明暗与细节
+    ctx.fillStyle = s.coatDark;
+    ctx.beginPath();
+    ctx.moveTo(cx - 46, bodyTop);
+    ctx.lineTo(cx - 8, bodyTop + 2);
+    ctx.lineTo(cx - 12, coatBottom);
+    ctx.lineTo(cx - (s.trench ? 74 : 52), coatBottom);
+    ctx.closePath();
+    ctx.fill();
+
+    // 秋天风衣腰带
+    if (s.trench) {
+      ctx.fillStyle = "#8C6134";
+      ctx.fillRect(cx - 56, hipY - 38 - bob, 110, 14);
+    }
+
+    // 冬天红围巾 #C43E32
+    if (s.scarf) {
+      ctx.fillStyle = "#C43E32";
+      roundRect(cx - 44, bodyTop - 16, 88, 34, 14);
+      ctx.fill();
+      // 垂下的围巾尾
+      roundRect(cx + 6, bodyTop + 6, 30, 108, 10);
+      ctx.fill();
+      ctx.fillStyle = "#A32F25";
+      ctx.fillRect(cx + 6, bodyTop + 98, 30, 10);
+    }
+
+    // 脖子与侧脸（头顶在 y=290 附近，总高 640）
+    const headY = bodyTop - 68;
+    ctx.fillStyle = "#DFB38F";
+    ctx.fillRect(cx - 14, bodyTop - 36, 32, 42);
+
+    // 侧脸轮廓朝右
+    ctx.fillStyle = "#ECC29F";
+    ctx.beginPath();
+    ctx.arc(cx + 6, headY, 54, 0, Math.PI * 2);
+    ctx.fill();
+    // 鼻尖微凸
+    ctx.beginPath();
+    ctx.moveTo(cx + 52, headY - 8);
+    ctx.lineTo(cx + 68, headY + 8);
+    ctx.lineTo(cx + 52, headY + 14);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头发（整齐短发/低马尾）
+    ctx.fillStyle = "#2E2824";
+    ctx.beginPath();
+    ctx.arc(cx - 2, headY - 6, 56, Math.PI * 0.72, Math.PI * 2.02);
+    ctx.quadraticCurveTo(cx + 12, headY - 12, cx - 24, headY + 34);
+    ctx.closePath();
+    ctx.fill();
+    // 脑后小发髻
+    ctx.beginPath();
+    ctx.arc(cx - 56, headY + 16, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 眼睛
+    ctx.fillStyle = "#26211E";
+    ctx.beginPath();
+    ctx.arc(cx + 34, headY - 6, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 冬天站定时微笑，前面三季平静专注
+    ctx.strokeStyle = "#8C4D3E";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    if (s.smile) {
+      ctx.moveTo(cx + 34, headY + 22);
+      ctx.quadraticCurveTo(cx + 46, headY + 32, cx + 56, headY + 20);
+    } else {
+      ctx.moveTo(cx + 36, headY + 24);
+      ctx.lineTo(cx + 52, headY + 24);
+    }
+    ctx.stroke();
+
+    // 右臂：从起点抬手碰到门把手，一直贴着门把手直到门开三分之二（doorOpenP = 0.67），随后自然落下
+    const shX = cx + 10;
+    const shY = bodyTop + 26;
+    const reachP = out(span(p, 0.0, 0.14));
+    const releaseP = out(span(doorOpenP, 0.67, 0.95));
+
+    const restX = cx + 32;
+    const restY = hipY + 32 - bob;
+    const touchX = handleX - 6;
+    const touchY = handleY;
+
+    // 先从身侧抬到把手，贴住把手推到 2/3，再自然回落到身侧
+    let hx = restX + (touchX - restX) * reachP;
+    let hy = restY + (touchY - restY) * reachP;
+    if (releaseP > 0) {
+      hx = hx + (restX - hx) * releaseP;
+      hy = hy + (restY - hy) * releaseP;
+    }
+
+    const elX = (shX + hx) * 0.5 - 12;
+    const elY = (shY + hy) * 0.5 + 24;
+
+    // 完整手臂（夏天短袖露小臂肤色）
+    if (s.sleeveShort) {
+      ctx.strokeStyle = "#ECC29F";
+      ctx.lineWidth = 26;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(elX, elY);
+      ctx.lineTo(hx, hy);
+      ctx.stroke();
+
+      ctx.strokeStyle = s.coat;
+      ctx.lineWidth = 32;
+      ctx.beginPath();
+      ctx.moveTo(shX, shY);
+      ctx.lineTo(shX + (elX - shX) * 0.85, shY + (elY - shY) * 0.85);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = s.coat;
+      ctx.lineWidth = 30;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(shX, shY);
+      ctx.lineTo(elX, elY);
+      ctx.lineTo(hx, hy);
+      ctx.stroke();
+    }
+
+    // 手
+    ctx.fillStyle = "#ECC29F";
+    ctx.beginPath();
+    ctx.arc(hx, hy, 15, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 右下角季节小图形（花苞、太阳、落叶、雪花），不写字
+  function drawSeasonIcon(seasonIdx) {
+    const ix = 1770, iy = 960;
+    ctx.save();
+    ctx.translate(ix, iy);
+
+    if (seasonIdx === 0) {
+      // 花苞
+      ctx.strokeStyle = "#5C8758";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, 34);
+      ctx.lineTo(0, 4);
+      ctx.stroke();
+      ctx.fillStyle = "#6F9E65";
+      ctx.beginPath();
+      ctx.ellipse(-14, 18, 14, 7, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(14, 18, 14, 7, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#E58B94";
+      ctx.beginPath();
+      ctx.moveTo(0, -32);
+      ctx.quadraticCurveTo(22, -10, 12, 10);
+      ctx.quadraticCurveTo(0, 16, -12, 10);
+      ctx.quadraticCurveTo(-22, -10, 0, -32);
+      ctx.closePath();
+      ctx.fill();
+    } else if (seasonIdx === 1) {
+      // 太阳
+      ctx.fillStyle = "#E39B36";
+      ctx.beginPath();
+      ctx.arc(0, 0, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#E39B36";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 28, Math.sin(a) * 28);
+        ctx.lineTo(Math.cos(a) * 40, Math.sin(a) * 40);
+        ctx.stroke();
+      }
+    } else if (seasonIdx === 2) {
+      // 落叶
+      ctx.fillStyle = "#CF702E";
+      ctx.beginPath();
+      ctx.moveTo(-28, 22);
+      ctx.quadraticCurveTo(-26, -24, 28, -24);
+      ctx.quadraticCurveTo(24, 24, -28, 22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#8C4519";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-34, 28);
+      ctx.lineTo(18, -16);
+      ctx.stroke();
+    } else {
+      // 雪花
+      ctx.strokeStyle = "#6F94B0";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      for (let k = 0; k < 6; k++) {
+        const a = (k * Math.PI) / 3;
+        const ex = Math.cos(a) * 34;
+        const ey = Math.sin(a) * 34;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        const mx = Math.cos(a) * 20;
+        const my = Math.sin(a) * 20;
+        ctx.beginPath();
+        ctx.moveTo(mx, my);
+        ctx.lineTo(mx + Math.cos(a + 0.7) * 11, my + Math.sin(a + 0.7) * 11);
+        ctx.moveTo(mx, my);
+        ctx.lineTo(mx + Math.cos(a - 0.7) * 11, my + Math.sin(a - 0.7) * 11);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    // 墙面 #E6DDCB 与地面（画到画面外）
+    ctx.fillStyle = "#E6DDCB";
+    ctx.fillRect(-20, -20, 1960, 1120);
+    ctx.fillStyle = "#CBBBA3";
+    ctx.fillRect(-20, 930, 1960, 170);
+    ctx.fillStyle = "#B8A78E";
+    ctx.fillRect(-20, 924, 1960, 10);
+
+    // 直接硬切四个季节：0–2 春，2–3.6 夏，3.6–5.2 秋，5.2–8 冬
+    const seasonIdx = t < 2.0 ? 0 : (t < 3.6 ? 1 : (t < 5.2 ? 2 : 3));
+
+    // 连续动作总进度 0..1（0–6.4 秒连贯完成，6.4–8.0 秒静止站定微笑），切的时候不停也不重来
+    const p = span(t, 0.0, 6.4);
+    const doorOpenP = clamp((p - 0.12) / 0.88); // 只增不减
+
+    drawWindow(seasonIdx);
+    const { handleX, handleY } = drawDoor(doorOpenP);
+    drawWoman(p, doorOpenP, handleX, handleY, seasonIdx);
+    drawSeasonIcon(seasonIdx);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

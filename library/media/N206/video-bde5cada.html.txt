@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>说到哪亮到哪</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #DFE3D3; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const COL_UNSPOKEN = [140, 147, 134]; // #8C9386
+  const COL_ACTIVE   = [196, 83, 45];   // #C4532D
+  const COL_SPOKEN   = [38, 48, 43];    // #26302B
+
+  function mixRGB(c1, c2, k) {
+    const r = Math.round(lerp(c1[0], c2[0], k));
+    const g = Math.round(lerp(c1[1], c2[1], k));
+    const b = Math.round(lerp(c1[2], c2[2], k));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function rrect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  // Color of a subtitle segment with 0.12s smooth transition
+  function segmentColor(t, start, end) {
+    const trans = 0.12;
+    if (t < start) return mixRGB(COL_UNSPOKEN, COL_UNSPOKEN, 0);
+    if (t < start + trans) {
+      return mixRGB(COL_UNSPOKEN, COL_ACTIVE, (t - start) / trans);
+    }
+    if (t < end) {
+      return mixRGB(COL_ACTIVE, COL_ACTIVE, 0);
+    }
+    if (t < end + trans) {
+      return mixRGB(COL_ACTIVE, COL_SPOKEN, (t - end) / trans);
+    }
+    return mixRGB(COL_SPOKEN, COL_SPOKEN, 0);
+  }
+
+  // Sentence 1: 0.4-3.8s ("先看" "颜色" "再闻" "香气")
+  const SENT1 = [
+    { text: '先看', start: 0.40, end: 1.20 },
+    { text: '颜色', start: 1.20, end: 2.00 },
+    { text: '，',   start: 1.20, end: 2.00 },
+    { text: '再闻', start: 2.00, end: 2.90 },
+    { text: '香气', start: 2.90, end: 3.80 }
+  ];
+
+  // Sentence 2: 4.2-7.6s ("最后" "才用" "热水" "去泡")
+  const SENT2 = [
+    { text: '最后', start: 4.20, end: 4.90 },
+    { text: '才用', start: 4.90, end: 5.60 },
+    { text: '热水', start: 5.60, end: 6.60 },
+    { text: '去泡', start: 6.60, end: 7.60 }
+  ];
+
+  function drawSubtitle(t) {
+    const isFirst = t < 4.0;
+    const segs = isFirst ? SENT1 : SENT2;
+    const fullText = segs.map(s => s.text).join('');
+
+    ctx.save();
+    ctx.font = '700 76px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    // Measure full text ONCE so total width and every character's x-position NEVER shift
+    const totalW = ctx.measureText(fullText).width;
+    const startX = 960 - totalW / 2;
+    const centerY = 950;
+
+    // Semi-transparent cream-white pill behind subtitle, radius 14, +40px left & right
+    const padX = 40;
+    const boxH = 110;
+    ctx.fillStyle = 'rgba(249, 246, 238, 0.88)';
+    rrect(startX - padX, centerY - boxH / 2, totalW + padX * 2, boxH, 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(130, 140, 122, 0.18)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw each segment at exact cumulative offset of fullText (zero jitter)
+    let prefix = '';
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i];
+      const segX = startX + ctx.measureText(prefix).width;
+      ctx.fillStyle = segmentColor(t, seg.start, seg.end);
+      ctx.fillText(seg.text, segX, centerY + 2);
+      prefix += seg.text;
+    }
+    ctx.restore();
+  }
+
+  function drawTeaLeaves(cx, cy, spread, count) {
+    const leaves = [
+      [-18, -4, 0.3], [-6, -9, -0.4], [8, -6, 0.5], [18, -2, -0.2],
+      [-12, 3, -0.5], [2, 2, 0.2], [14, 5, 0.6], [-22, 2, 0.1]
+    ];
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (let i = 0; i < Math.min(count, leaves.length); i++) {
+      const lf = leaves[i];
+      ctx.save();
+      ctx.translate(lf[0] * spread, lf[1] * spread);
+      ctx.rotate(lf[2]);
+      ctx.fillStyle = i % 2 === 0 ? '#3E5739' : '#536D49';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 10, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawTeaMaster(t) {
+    const hx = 560, hy = 400; // head center (560, 400), diameter 300 (r=150)
+    const hr = 150;
+
+    // Slight head tilt during smelling (2.0-3.8s)
+    const smellFocus = smooth(span(t, 2.0, 2.5)) * (1 - smooth(span(t, 3.6, 4.1)));
+    const inspectFocus = smooth(span(t, 0.4, 0.9)) * (1 - smooth(span(t, 1.9, 2.3)));
+    const pourFocus = smooth(span(t, 5.6, 6.0)) * (1 - smooth(span(t, 7.6, 8.1)));
+
+    ctx.save();
+
+    // Torso & shoulders (deep navy cloth shirt #2B3F56), extends cleanly into table y=780
+    ctx.fillStyle = '#2B3F56';
+    ctx.beginPath();
+    ctx.moveTo(280, 810);
+    ctx.quadraticCurveTo(300, 565, 455, 535);
+    ctx.lineTo(665, 535);
+    ctx.quadraticCurveTo(815, 565, 835, 810);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle fabric shading on left/right
+    ctx.fillStyle = 'rgba(0,0,0,0.14)';
+    ctx.beginPath();
+    ctx.moveTo(280, 810);
+    ctx.quadraticCurveTo(300, 565, 420, 545);
+    ctx.lineTo(440, 810);
+    ctx.closePath();
+    ctx.fill();
+
+    // Traditional mandarin collar & placket
+    ctx.fillStyle = '#223347';
+    rrect(495, 520, 130, 56, 16);
+    ctx.fill();
+    ctx.strokeStyle = '#4B6482';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(560, 574);
+    ctx.lineTo(560, 785);
+    ctx.stroke();
+    // Traditional frog buttons
+    for (let by = 608; by <= 718; by += 55) {
+      ctx.strokeStyle = '#607B9C';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(542, by);
+      ctx.lineTo(578, by);
+      ctx.stroke();
+      ctx.fillStyle = '#607B9C';
+      ctx.beginPath();
+      ctx.arc(560, by, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Neck (overlaps collar and head >= 20px)
+    ctx.fillStyle = '#E8BE9A';
+    rrect(514, 496, 92, 68, 22);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(130, 82, 52, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(560, 534, 48, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ears
+    ctx.fillStyle = '#E6BA95';
+    ctx.beginPath();
+    ctx.ellipse(hx - hr + 2, hy + 8, 22, 34, 0, 0, Math.PI * 2);
+    ctx.ellipse(hx + hr - 2, hy + 8, 22, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head (diameter 300 -> r = 150)
+    ctx.fillStyle = '#F0C8A6';
+    ctx.beginPath();
+    ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+    ctx.fill();
+    // Subtle cheek warmth
+    ctx.fillStyle = 'rgba(216, 124, 96, 0.14)';
+    ctx.beginPath();
+    ctx.arc(hx - 72, hy + 34, 28, 0, Math.PI * 2);
+    ctx.arc(hx + 72, hy + 34, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Grey-white short hair
+    ctx.fillStyle = '#B8BDB7';
+    ctx.beginPath();
+    ctx.arc(hx, hy - 14, hr + 4, Math.PI * 0.94, Math.PI * 2.06);
+    ctx.quadraticCurveTo(hx + hr - 12, hy - 55, hx + 86, hy - 74);
+    ctx.quadraticCurveTo(hx, hy - 102, hx - 88, hy - 72);
+    ctx.quadraticCurveTo(hx - hr + 12, hy - 52, hx - hr - 3, hy + 8);
+    ctx.closePath();
+    ctx.fill();
+    // Hair highlight streaks
+    ctx.strokeStyle = '#D6DBD5';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(hx, hy - 18, hr - 18, Math.PI * 1.18, Math.PI * 1.52);
+    ctx.stroke();
+
+    // Eyebrows (grey-white)
+    ctx.strokeStyle = '#8F9690';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hx - 78, hy - 34);
+    ctx.quadraticCurveTo(hx - 48, hy - 44, hx - 20, hy - 34);
+    ctx.moveTo(hx + 20, hy - 34);
+    ctx.quadraticCurveTo(hx + 48, hy - 44, hx + 78, hy - 34);
+    ctx.stroke();
+
+    // Eyes (closed softly while smelling aroma, looking right-down when inspecting/pouring)
+    const lookX = (inspectFocus * 8) + (pourFocus * 12);
+    const lookY = (inspectFocus * 6) + (pourFocus * 8);
+    if (smellFocus > 0.45) {
+      ctx.strokeStyle = '#333834';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(hx - 48, hy - 4, 18, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(hx + 48, hy - 4, 18, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#2B302D';
+      ctx.beginPath();
+      ctx.arc(hx - 48 + lookX, hy - 2 + lookY, 9, 0, Math.PI * 2);
+      ctx.arc(hx + 48 + lookX, hy - 2 + lookY, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(hx - 51 + lookX, hy - 5 + lookY, 3, 0, Math.PI * 2);
+      ctx.arc(hx + 45 + lookX, hy - 5 + lookY, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Gentle nose
+    ctx.strokeStyle = '#C99672';
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hx + 4, hy + 2);
+    ctx.quadraticCurveTo(hx + 18, hy + 28, hx + 2, hy + 38);
+    ctx.stroke();
+
+    // Kind mouth (gentle talking movement during spoken intervals)
+    const talking = (
+      (t >= 0.4 && t <= 3.8) ||
+      (t >= 4.2 && t <= 7.6)
+    ) ? (0.5 + 0.5 * Math.sin(t * Math.PI * 7)) : 0;
+    if (talking > 0.25) {
+      ctx.fillStyle = '#8C4E3E';
+      ctx.beginPath();
+      ctx.ellipse(hx, hy + 72, 22, 6 + talking * 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = '#7D4B3B';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hx - 24, hy + 68);
+      ctx.quadraticCurveTo(hx, hy + 82, hx + 24, hy + 68);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawTeapot(x, y, tilt) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(tilt);
+    ctx.scale(-1, 1);
+
+    // Spout (left side, tip at (-86, -24))
+    ctx.strokeStyle = '#8C5236';
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-48, 8);
+    ctx.quadraticCurveTo(-76, 4, -88, -26);
+    ctx.stroke();
+
+    // Handle (right side)
+    ctx.strokeStyle = '#8C5236';
+    ctx.lineWidth = 13;
+    ctx.beginPath();
+    ctx.arc(54, -2, 32, -Math.PI * 0.55, Math.PI * 0.55);
+    ctx.stroke();
+
+    // Clay teapot body
+    ctx.fillStyle = '#9C5C3E';
+    ctx.beginPath();
+    ctx.ellipse(0, 6, 62, 48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Highlight
+    ctx.fillStyle = 'rgba(255, 226, 198, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(-18, -8, 22, 16, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Lid & knob
+    ctx.fillStyle = '#824A30';
+    ctx.beginPath();
+    ctx.ellipse(0, -34, 34, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#9C5C3E';
+    ctx.beginPath();
+    ctx.arc(0, -45, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Background wall #DFE3D3 (extends past edges)
+    ctx.fillStyle = '#DFE3D3';
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // Subtle hanging scroll / window frame accent on far right wall (clean, uncluttered)
+    ctx.fillStyle = 'rgba(148, 160, 134, 0.16)';
+    rrect(1520, 110, 260, 440, 8);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(130, 142, 118, 0.22)';
+    ctx.fillRect(1508, 104, 284, 14);
+    ctx.fillRect(1508, 544, 284, 14);
+
+    // Tea Master half-body on left
+    drawTeaMaster(t);
+
+    // Tabletop at y = 780 (extends past edges)
+    ctx.fillStyle = '#B7956F';
+    ctx.fillRect(-20, 780, 1960, 320);
+    ctx.fillStyle = '#C9A882';
+    ctx.fillRect(-20, 780, 1960, 18);
+    ctx.fillStyle = '#967652';
+    ctx.fillRect(-20, 845, 1960, 255);
+
+    // Small saucer of tea leaves at (900, 760)
+    ctx.fillStyle = 'rgba(72, 52, 32, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(900, 786, 76, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#EFECE2';
+    ctx.beginPath();
+    ctx.ellipse(900, 772, 74, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#DEDAD0';
+    ctx.beginPath();
+    ctx.ellipse(900, 770, 56, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    drawTeaLeaves(900, 765, 1.0, 8);
+
+    // White Gaiwan (白盖碗) at (1330, 720)
+    // Shadow
+    ctx.fillStyle = 'rgba(72, 52, 32, 0.20)';
+    ctx.beginPath();
+    ctx.ellipse(1330, 788, 92, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Saucer base
+    ctx.fillStyle = '#E6E2D6';
+    ctx.beginPath();
+    ctx.ellipse(1330, 774, 86, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Gaiwan cup body
+    ctx.fillStyle = '#FAF8F2';
+    ctx.beginPath();
+    ctx.moveTo(1258, 694);
+    ctx.quadraticCurveTo(1268, 770, 1452, 772);
+    ctx.lineTo(1358, 772);
+    ctx.quadraticCurveTo(1392, 770, 1402, 694);
+    ctx.closePath();
+    ctx.fill();
+    // Subtle porcelain rim & shading
+    ctx.fillStyle = 'rgba(180, 175, 162, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(1355, 696);
+    ctx.quadraticCurveTo(1385, 766, 1358, 772);
+    ctx.lineTo(1374, 770);
+    ctx.quadraticCurveTo(1394, 756, 1402, 696);
+    ctx.closePath();
+    ctx.fill();
+    // Inner bowl mouth
+    ctx.fillStyle = '#E8E4D8';
+    ctx.beginPath();
+    ctx.ellipse(1330, 694, 72, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    drawTeaLeaves(1330, 696, 0.9, 6);
+    // Hot tea liquid rising inside gaiwan during pour (5.6-7.6s)
+    const waterFill = smooth(span(t, 5.75, 7.5));
+    if (waterFill > 0.01) {
+      ctx.fillStyle = `rgba(196, 146, 66, ${(0.85 * waterFill).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(1330, 697, 62 * (0.4 + 0.6 * waterFill), 12 * (0.4 + 0.6 * waterFill), 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Gaiwan rim stroke
+    ctx.strokeStyle = '#C9C4B6';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(1330, 694, 72, 16, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Gaiwan lid resting neatly beside at (1452, 768)
+    ctx.fillStyle = '#FAF8F2';
+    ctx.beginPath();
+    ctx.ellipse(1452, 770, 44, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#D4CFC2';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#F2EFE6';
+    ctx.beginPath();
+    ctx.ellipse(1452, 756, 14, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Action Choreography:
+    // 0.4s: hand pinches tea leaves at (900, 760) and lifts to inspect (860, 600)
+    // 2.0s: hand lifts leaves near nose (710, 455) to smell
+    // 3.8-4.5s: hand lowers leaves into gaiwan & moves to teapot
+    // 5.6-7.6s: hand lifts teapot to (1345, 565) and tilts to pour water stream from spout to gaiwan mouth (1180, 694)
+    // 7.6-9.0s: teapot returns neatly to table (1490, 725)
+
+    const pPinchReach = smooth(span(t, 0.40, 0.85));
+    const pPinchLift  = smooth(span(t, 0.85, 1.35));
+    const pSmell      = smooth(span(t, 2.00, 2.55));
+    const pDropTea    = smooth(span(t, 3.85, 4.45));
+    const pToPot      = smooth(span(t, 4.55, 5.25));
+    const pPourLift   = smooth(span(t, 5.60, 6.00));
+    const pPourReturn = smooth(span(t, 7.55, 8.05));
+
+    // Teapot position & tilt
+    const potLiftK = pPourLift * (1 - pPourReturn);
+    const potX = lerp(1088, 1165, potLiftK);
+    const potY = lerp(728, 558, potLiftK);
+    const potTilt = lerp(0, 0.52, potLiftK);
+
+    // Hot water stream from spout to gaiwan mouth (5.75-7.55s)
+    const streamP = smooth(span(t, 5.75, 6.00)) * (1 - smooth(span(t, 7.40, 7.60)));
+    if (streamP > 0.01) {
+      // Compute tilted spout tip in world space
+      const sx0 = 88, sy0 = -26;
+      const cosT = Math.cos(potTilt), sinT = Math.sin(potTilt);
+      const spoutX = potX + sx0 * cosT - sy0 * sinT;
+      const spoutY = potY + sx0 * sinT + sy0 * cosT;
+
+      ctx.save();
+      ctx.globalAlpha = streamP * 0.85;
+      ctx.strokeStyle = '#F2F0E4';
+      ctx.lineWidth = 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(spoutX, spoutY);
+      ctx.quadraticCurveTo(spoutX + 26, spoutY + 42, 1330, 695);
+      ctx.stroke();
+
+      // Inner glistening water thread
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(spoutX, spoutY);
+      ctx.quadraticCurveTo(spoutX + 24, spoutY + 42, 1330, 695);
+      ctx.stroke();
+
+      // Subtle splash ring at gaiwan surface
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 2.5;
+      const rSplash = 10 + ((t * 3) % 1) * 18;
+      ctx.beginPath();
+      ctx.ellipse(1330, 695, rSplash, rSplash * 0.28, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw Teapot
+    drawTeapot(potX, potY, potTilt);
+
+    // Steam rising from gaiwan once hot water hits (6.0-9.0s)
+    const steamK = smooth(span(t, 6.0, 6.6));
+    if (steamK > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        const ph = ((t - 6.0) * 0.42 + i * 0.33) % 1;
+        const sx = 1302 + i * 28;
+        const sy = 672 - ph * 85;
+        ctx.globalAlpha = Math.sin(ph * Math.PI) * steamK * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 55);
+        ctx.quadraticCurveTo(sx - 14, sy + 28, sx + 8, sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Master's Right Hand trajectory
+    let handX = 760, handY = 720;
+    if (t < 0.85) {
+      handX = lerp(760, 900, pPinchReach);
+      handY = lerp(720, 748, pPinchReach);
+    } else if (t < 2.0) {
+      handX = lerp(900, 855, pPinchLift);
+      handY = lerp(748, 595, pPinchLift);
+    } else if (t < 3.85) {
+      handX = lerp(855, 624, pSmell);
+      handY = lerp(595, 468, pSmell);
+    } else if (t < 4.55) {
+      handX = lerp(624, 900, pDropTea);
+      handY = lerp(468, 748, pDropTea);
+    } else if (t < 5.60) {
+      handX = lerp(900, 1002, pToPot);
+      handY = lerp(748, 728, pToPot);
+    } else {
+      handX = potX - 86 * Math.cos(potTilt);
+      handY = potY - 86 * Math.sin(potTilt);
+    }
+
+    // Draw right forearm from shoulder (720, 620) to hand (overlapping >= 16px)
+    ctx.save();
+    ctx.strokeStyle = '#2B3F56';
+    ctx.lineWidth = 54;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(725, 630);
+    ctx.quadraticCurveTo(lerp(725, handX, 0.5), Math.max(handY + 30, 690), handX - 18, handY + 12);
+    ctx.stroke();
+
+    // Hand
+    ctx.fillStyle = '#F0C8A6';
+    ctx.beginPath();
+    ctx.ellipse(handX, handY, 26, 20, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#B97F58";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Pinched fingers & held tea leaves (0.85-4.35s)
+    if (t >= 0.82 && t <= 4.35) {
+      drawTeaLeaves(handX - 8, handY + 14, 0.65, 4);
+      // Aroma wisps while smelling (2.2-3.7s)
+      const aromaK = smooth(span(t, 2.2, 2.6)) * (1 - smooth(span(t, 3.5, 3.85)));
+      if (aromaK > 0.01) {
+        ctx.strokeStyle = 'rgba(110, 134, 96, 0.55)';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.globalAlpha = aromaK;
+        for (let a = 0; a < 2; a++) {
+          const ax = handX - 24 + a * 18;
+          ctx.beginPath();
+          ctx.moveTo(ax, handY - 8);
+          ctx.quadraticCurveTo(ax - 12, handY - 28, ax - 4, handY - 48);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+
+    // Bottom Subtitle (fixed position, color-only word-by-word highlight)
+    drawSubtitle(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一层层拆开看</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E9E4DB; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  // 绘制右半圆角柱体（左边界为竖直剖切线 x0，右边界为圆角外轮廓）
+  function drawRightHalfBody(x0, topY, halfW, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x0, topY);
+    ctx.lineTo(x0 + halfW - r, topY);
+    ctx.quadraticCurveTo(x0 + halfW, topY, x0 + halfW, topY + r);
+    ctx.lineTo(x0 + halfW, topY + h - r);
+    ctx.quadraticCurveTo(x0 + halfW, topY + h, x0 + halfW - r, topY + h);
+    ctx.lineTo(x0, topY + h);
+    ctx.closePath();
+  }
+
+  // 绘制左半完整杯身（右边界为竖直中线 cx，左边界为圆角外轮廓）
+  function drawLeftHalfBody(cx, topY, halfW, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx, topY);
+    ctx.lineTo(cx - halfW + r, topY);
+    ctx.quadraticCurveTo(cx - halfW, topY, cx - halfW, topY + r);
+    ctx.lineTo(cx - halfW, topY + h - r);
+    ctx.quadraticCurveTo(cx - halfW, topY + h, cx - halfW + r, topY + h);
+    ctx.lineTo(cx, topY + h);
+    ctx.closePath();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    // 底色 #E9E4DB（画到画面外）
+    ctx.fillStyle = "#E9E4DB";
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // 台面
+    ctx.fillStyle = "#DDD6C9";
+    ctx.fillRect(-20, 944, 1960, 156);
+
+    // 镜头推近：1.5–4.3 秒
+    const cam = 0.88 + 0.2 * easeInOut(span(t, 1.5, 4.3));
+    const CX = 820, CY = 560;
+    // 三层右半边依次向右揭开
+    const pShell = easeInOut(span(t, 1.5, 2.5));
+    const pVac = easeInOut(span(t, 2.3, 3.3));
+    const pLiner = easeInOut(span(t, 3.1, 4.1));
+
+    ctx.save();
+    ctx.translate(CX, CY);
+    ctx.scale(cam, cam);
+    ctx.translate(-CX, -CY);
+
+    ctx.fillStyle = "rgba(55, 50, 42, 0.16)";
+    ctx.beginPath();
+    ctx.ellipse(CX, 922, 172, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 右半剖面：由外到里一层套一层
+    drawRightHalfBody(CX, 280, 150, 640, 40);
+    ctx.fillStyle = "#567564";
+    ctx.fill();
+    drawRightHalfBody(CX, 306, 126, 590, 30);
+    ctx.fillStyle = "#DCE6E9";
+    ctx.fill();
+    drawRightHalfBody(CX, 346, 84, 510, 24);
+    ctx.fillStyle = "#9CA4A7";
+    ctx.fill();
+    drawRightHalfBody(CX, 346, 70, 496, 18);
+    ctx.fillStyle = "#F6E3CC";
+    ctx.fill();
+    ctx.save();
+    drawRightHalfBody(CX, 346, 70, 496, 18);
+    ctx.clip();
+    ctx.fillStyle = "#E0823C";
+    ctx.fillRect(CX, 500, 80, 360);
+    ctx.fillStyle = "#F2A563";
+    ctx.fillRect(CX, 500, 80, 12);
+    // 热气只在内胆里
+    ctx.strokeStyle = "#E0823C";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      for (let k = 0; k <= 12; k++) {
+        const q = k / 12, x = CX + 16 + i * 19 + Math.sin(t * 2.2 + i * 1.4 + q * 4.5) * 5, y = 488 - q * 96;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    // 热一波波往外走，到真空层边上就停住
+    if (t > 4.1) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(CX, 512, 86, 300);
+      ctx.clip();
+      ctx.lineWidth = 5;
+      for (let i = 0; i < 3; i++) {
+        const q = ((t - 4.1) * 0.55 + i / 3) % 1;
+        ctx.strokeStyle = `rgba(255, 236, 206, ${(0.85 * Math.sin(q * Math.PI)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(CX - 40, 664, 44 + q * 72, -0.62, 0.62);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 还没揭开的右半边，从里到外盖上去
+    const peel = (p, draw) => {
+      if (p >= 1) return;
+      ctx.save();
+      ctx.globalAlpha = 1 - clamp((p - 0.45) / 0.55);
+      ctx.translate(300 * p, 0);
+      draw();
+      ctx.restore();
+    };
+    peel(pLiner, () => {
+      drawRightHalfBody(CX, 346, 84, 510, 24);
+      const g = ctx.createLinearGradient(CX, 0, CX + 84, 0);
+      g.addColorStop(0, "#AEB4B6"); g.addColorStop(0.4, "#DDE1E2"); g.addColorStop(1, "#878E91");
+      ctx.fillStyle = g;
+      ctx.fill();
+    });
+    peel(pVac, () => {
+      drawRightHalfBody(CX, 306, 126, 590, 30);
+      ctx.fillStyle = "#C6D3D8";
+      ctx.fill();
+      ctx.strokeStyle = "#6C838C";
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([12, 9]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    peel(pShell, () => {
+      drawRightHalfBody(CX, 280, 150, 640, 40);
+      ctx.fillStyle = "#3F5B4C";
+      ctx.fill();
+      ctx.fillStyle = "rgba(20, 32, 26, 0.16)";
+      ctx.fillRect(CX + 96, 304, 34, 592);
+    });
+
+    // 左半边一直完整
+    drawLeftHalfBody(CX + 1, 280, 151, 640, 40);
+    ctx.fillStyle = "#3F5B4C";
+    ctx.fill();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
+    ctx.fillRect(CX - 116, 304, 28, 592);
+    // 杯盖
+    ctx.fillStyle = "#2E4338";
+    ctx.beginPath();
+    ctx.roundRect(CX - 122, 200, 244, 92, [28, 28, 0, 0]);
+    ctx.fill();
+    ctx.fillStyle = "#B8BEBF";
+    ctx.fillRect(CX - 126, 276, 252, 16);
+    ctx.restore();
+
+    // 标签：圆点落在对应那一层上，一次出现一个
+    const at = (x, y) => [CX + (x - CX) * 1.08, CY + (y - CY) * 1.08];
+    const labels = [
+      { text: "外壳", p: at(CX + 138, 350), start: 4.5 },
+      { text: "真空层", p: at(CX + 105, 470), start: 5.4 },
+      { text: "内胆", p: at(CX + 77, 590), start: 6.3 },
+      { text: "热水", p: at(CX + 34, 760), start: 7.2 }
+    ].map((l) => ({ ...l, xFrom: l.p[0] - 12, y: l.p[1] }));
+
+    ctx.font = '600 46px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+
+    for (const lb of labels) {
+      const lp = out(span(t, lb.start, lb.start + 0.55));
+      if (lp <= 0.005) continue;
+
+      const x1 = lb.xFrom + 12;
+      const x2 = 1400;
+      const curX = x1 + (x2 - x1) * lp;
+
+      ctx.save();
+      ctx.globalAlpha = clamp(lp * 1.4);
+
+      // 起点圆点
+      ctx.fillStyle = "#2B2F2C";
+      ctx.beginPath();
+      ctx.arc(x1, lb.y, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 水平连接短线
+      for (const [c, w] of [["#F4F0E8", 9], ["#2B2F2C", 3]]) {
+        ctx.strokeStyle = c;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(x1, lb.y);
+        ctx.lineTo(curX, lb.y);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(x1, lb.y, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 标签文字（在 x=1420，字号 46，#2B2F2C）
+      const textAlpha = clamp(span(t, lb.start + 0.18, lb.start + 0.55));
+      ctx.globalAlpha = textAlpha;
+      ctx.fillStyle = "#2B2F2C";
+      ctx.fillText(lb.text, 1420, lb.y);
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

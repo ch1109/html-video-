@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>像素散开重组</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #1C2320; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  // 10 种共享调色板颜色
+  const PALETTE = {
+    K: "#F2D6A2", // 沙漠晴空
+    S: "#F5BC42", // 大太阳 / 小鸟嘴与亮羽
+    D: "#E4B463", // 亮黄沙
+    M: "#B87D3B", // 暗沙丘 / 树干
+    G: "#4D8B49", // 仙人掌 / 雨林亮叶
+    L: "#2D5E33", // 仙人掌暗面 / 雨林深叶
+    B: "#5A9EC0", // 瀑布水蓝
+    W: "#DCEEF2", // 瀑布水花 / 远雾
+    R: "#D94832", // 小鸟红羽
+    N: "#243D2C"  // 雨林深影
+  };
+
+  // 场景一：32x18 像素沙漠（太阳占 4x4 格，仙人掌、黄沙丘）
+  const DESERT = [
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKSSSSKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKSSSSKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKSSSSKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKSSSSKKKKKK",
+    "KKKKKKKGLKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKGLKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKGLKGLKGLKKKKKKKKKKKKKKKKKKKK",
+    "KKKKGLKGLKGLKKKKKKKKKKKGLKKKKKKK",
+    "KKKKGGLGLLGLKKKKKKKKKKKGLKGLKKKK",
+    "KKKKKKKGLKKKKKKKKKKKKKKGLLGLKKKK",
+    "DDDDDDDGLDDDDDDDDKKKKKKGLDDDDDDD",
+    "DDDDDDDGLDDDDDDDDDDDDDDGLDDDDDDD",
+    "DDDDDDDDDDDDDDDDMMDDDDDDDDDDDDDD",
+    "DDDDDDMMMMDDDDDMMMMMDDDDDDDDMMMM",
+    "DDDDMMMMMMMMDDMMMMMMMMDDDDMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+  ];
+
+  // 场景二：32x18 像素雨林（绿叶树冠、瀑布、3x2 格小鸟）
+  const RAINFOREST = [
+    "LLLLLLLLLLLLLLLLGGGGLLLLLLLLLLLL",
+    "LLLLGGGGLLLLLLGGGGGGGGLLLLGGGGLL",
+    "LLLGGGGGGLLLLLGGGGLLLLLLGGGGGGLL",
+    "LLGGGGGGGGLLLBBWWBBLLLLGGGGGGGLL",
+    "LLLGGGGGGLLLLBWWWWBLLLLGGGGGGLLL",
+    "NNNNMMNNNNNNLBBWWBBNNNNNNMMNNNNN",
+    "NNNNMMNNNNNNNBWWWWBNNNNNNMMNNNNN",
+    "NNNGMMGNNNNNNBBWWBBNNNMMNMMNNNNN",
+    "NNNGMMGGNNNNNBWWWWBNNMMMMMMNNNNN",
+    "NNNNMMNNNNNNLBBWWBBLNNMMNMMNNNNN",
+    "GGGGMMGGGGNNLBWWWWBLGGMMNMMGGGGG",
+    "LLLLMMLLLLGGLBBWWBBLGGMMNMMLLLLL",
+    "NNNNMMNNNNLLLBWWWWBLLLMMNMMNNNNN",
+    "NNNNMMNNNNWWBWWWWWWBWWMMNMMNNNNN",
+    "GGGGMMGGGBBBBBBBBBBBBBBMMMMGGGGG",
+    "LLLLLLLLBBBBBBWWWWBBBBBBLLLLLLLL",
+    "NNNNNNNNBBBBBBBBBBBBBBBBNNNNNNNN",
+    "NNNNNNNNNNBBBBBBBBBBBBNNNNNNNNNN"
+  ];
+
+  // 在雨林树枝上方清晰置入 3x2 格小鸟（行 6-7，列 21-23：红身 + 黄嘴）
+  const RF_GRID = RAINFOREST.map((row) => row.split(""));
+  // 行 6: 列 21=R, 22=R, 23=S; 行 7: 列 21=R, 22=R, 23=R -> 3x2 格小鸟
+  RF_GRID[6][20] = "N"; RF_GRID[6][21] = "R"; RF_GRID[6][22] = "R"; RF_GRID[6][23] = "S";
+  RF_GRID[7][20] = "N"; RF_GRID[7][21] = "R"; RF_GRID[7][22] = "R"; RF_GRID[7][23] = "R";
+  // 小鸟脚下横枝
+  RF_GRID[8][20] = "M"; RF_GRID[8][21] = "M"; RF_GRID[8][22] = "M"; RF_GRID[8][23] = "M"; RF_GRID[8][24] = "M";
+
+  const COLS = 32;
+  const ROWS = 18;
+  const CELL = 60;
+  const HEIGHTS = [90, 122, 155, 188, 220];
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 深色背景 #1C2320
+    ctx.fillStyle = "#1C2320";
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    const flying = [];
+
+    // 先画所有静止方块（未起飞的画场景一，已落定的画场景二），紧贴无缝
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const startT = 2.0 + c * 0.045;
+        const dur = 1.1;
+        if (t <= startT) {
+          ctx.fillStyle = PALETTE[DESERT[r][c]];
+          ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+        } else if (t >= startT + dur) {
+          ctx.fillStyle = PALETTE[RF_GRID[r][c]];
+          ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+        } else {
+          flying.push({ r, c, p: (t - startT) / dur });
+        }
+      }
+    }
+
+    // 再画空中飞行的方块（按抛物线抬高，最高点换色，横向偏移 <= 60px）
+    for (const item of flying) {
+      const { r, c, p } = item;
+      const arc = Math.sin(p * Math.PI);
+      const lift = HEIGHTS[(c * 7 + r * 13) % 5] * arc;
+      const driftDir = ((c * 3 + r * 5) % 5) - 2; // -2..2
+      const dx = driftDir * 24 * arc; // 最大 48 像素（<= 60）
+      const scale = 1 - 0.3 * arc; // 缩到 0.7 再回到 1
+
+      const cx = c * CELL + CELL / 2 + dx;
+      const cy = r * CELL + CELL / 2 - lift;
+      const size = CELL * scale;
+      const colorKey = p < 0.5 ? DESERT[r][c] : RF_GRID[r][c];
+
+      // 飞行中的柔和投影
+      ctx.fillStyle = "rgba(12, 16, 14, 0.32)";
+      ctx.fillRect(cx - size / 2 + 6, cy - size / 2 + 12, size, size);
+
+      // 飞行方块主体
+      ctx.fillStyle = PALETTE[colorKey];
+      ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

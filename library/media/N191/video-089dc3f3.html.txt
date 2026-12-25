@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>雾把远近分开</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #B8C4BE; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  const FOG_RGB = [215, 222, 216]; // #D7DED8
+
+  function mixColor(baseRgb, ratio) {
+    const r = Math.round(baseRgb[0] + (FOG_RGB[0] - baseRgb[0]) * ratio);
+    const g = Math.round(baseRgb[1] + (FOG_RGB[1] - baseRgb[1]) * ratio);
+    const b = Math.round(baseRgb[2] + (FOG_RGB[2] - baseRgb[2]) * ratio);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // 四层雾带，每层六个扁椭圆（宽 700..1100，高 90..160，速度 14..30 px/s，固定数组）
+  const FOG_BANDS = [
+    // 远山与中山之间
+    [
+      { x: 120, y: 420, w: 920, h: 130, v: 14 },
+      { x: 540, y: 460, w: 820, h: 110, v: 17 },
+      { x: 960, y: 410, w: 1050, h: 145, v: 15 },
+      { x: 1420, y: 470, w: 780, h: 120, v: 19 },
+      { x: 1840, y: 430, w: 960, h: 135, v: 16 },
+      { x: 2300, y: 455, w: 860, h: 115, v: 18 }
+    ],
+    // 中山与树林之间
+    [
+      { x: 80, y: 560, w: 880, h: 125, v: 18 },
+      { x: 480, y: 595, w: 1020, h: 145, v: 21 },
+      { x: 920, y: 550, w: 760, h: 110, v: 20 },
+      { x: 1360, y: 585, w: 1080, h: 155, v: 23 },
+      { x: 1820, y: 565, w: 840, h: 120, v: 19 },
+      { x: 2260, y: 600, w: 940, h: 135, v: 22 }
+    ],
+    // 树林与村屋之间
+    [
+      { x: 160, y: 700, w: 960, h: 140, v: 22 },
+      { x: 600, y: 730, w: 740, h: 105, v: 25 },
+      { x: 1040, y: 690, w: 1060, h: 150, v: 24 },
+      { x: 1480, y: 725, w: 820, h: 115, v: 27 },
+      { x: 1920, y: 705, w: 900, h: 130, v: 23 },
+      { x: 2340, y: 735, w: 1000, h: 145, v: 26 }
+    ],
+    // 村屋与近处草坡之间
+    [
+      { x: 100, y: 845, w: 860, h: 120, v: 26 },
+      { x: 520, y: 875, w: 1040, h: 150, v: 29 },
+      { x: 980, y: 835, w: 720, h: 98, v: 27 },
+      { x: 1420, y: 865, w: 980, h: 138, v: 30 },
+      { x: 1860, y: 850, w: 800, h: 112, v: 28 },
+      { x: 2280, y: 880, w: 920, h: 132, v: 25 }
+    ]
+  ];
+
+  function drawFogBand(bandIdx, t, fogP) {
+    if (fogP <= 0.005) return;
+    const items = FOG_BANDS[bandIdx];
+    const spanW = 2800; // 循环总宽，保证走出右侧后从左侧平滑接上
+    const frontX = -300 + fogP * 2600; // 雾从左边流进来的前沿位置
+
+    ctx.save();
+    for (const f of items) {
+      const x = ((f.x + t * f.v) % spanW) - 440;
+      // 随前沿从左到右显现
+      const localVis = clamp((frontX - (x - f.w * 0.4)) / 520) * clamp(fogP * 1.6);
+      if (localVis <= 0.005) continue;
+
+      ctx.save();
+      ctx.translate(x, f.y);
+      ctx.scale(f.w / 2, f.h / 2);
+      const grad = ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1);
+      grad.addColorStop(0, `rgba(215, 222, 216, ${(0.18 * localVis).toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(215, 222, 216, ${(0.11 * localVis).toFixed(3)})`);
+      grad.addColorStop(1, "rgba(215, 222, 216, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawFarMountain(color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-40, 1120);
+    ctx.lineTo(-40, 420);
+    ctx.lineTo(260, 210);
+    ctx.lineTo(580, 350);
+    ctx.lineTo(940, 165);
+    ctx.lineTo(1320, 340);
+    ctx.lineTo(1640, 195);
+    ctx.lineTo(1960, 360);
+    ctx.lineTo(1960, 1120);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawMidMountain(color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-40, 1120);
+    ctx.lineTo(-40, 520);
+    ctx.quadraticCurveTo(280, 330, 620, 470);
+    ctx.quadraticCurveTo(980, 310, 1340, 480);
+    ctx.quadraticCurveTo(1660, 340, 1960, 490);
+    ctx.lineTo(1960, 1120);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawForest(color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-40, 1120);
+    ctx.lineTo(-40, 650);
+    const peaks = [
+      [40, 540], [110, 620], [180, 520], [260, 610], [340, 545], [430, 625],
+      [520, 530], [610, 615], [700, 555], [790, 625], [880, 540], [970, 615],
+      [1060, 535], [1160, 620], [1250, 545], [1340, 625], [1440, 530], [1530, 610],
+      [1620, 540], [1720, 620], [1810, 535], [1900, 615], [1960, 560]
+    ];
+    for (const [px, py] of peaks) {
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(1960, 1120);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawVillage(color, roofShade) {
+    // 村庄所在坡地
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-40, 1120);
+    ctx.lineTo(-40, 790);
+    ctx.quadraticCurveTo(460, 740, 960, 780);
+    ctx.quadraticCurveTo(1460, 735, 1960, 785);
+    ctx.lineTo(1960, 1120);
+    ctx.closePath();
+    ctx.fill();
+
+    // 五座错落村屋（带屋檐、烟囱、淡亮小窗）
+    const houses = [
+      { x: 340, y: 765, w: 150, h: 96, rh: 52 },
+      { x: 540, y: 772, w: 120, h: 82, rh: 44 },
+      { x: 840, y: 760, w: 170, h: 108, rh: 58 },
+      { x: 1120, y: 768, w: 136, h: 88, rh: 48 },
+      { x: 1360, y: 762, w: 160, h: 98, rh: 54 }
+    ];
+
+    for (const h of houses) {
+      // 屋墙（向下重叠坡地 >= 15px）
+      ctx.fillStyle = color;
+      ctx.fillRect(h.x, h.y - h.h, h.w, h.h + 24);
+      // 烟囱
+      ctx.fillRect(h.x + h.w * 0.72, h.y - h.h - h.rh + 6, 18, 42);
+      // 坡屋顶
+      ctx.fillStyle = roofShade;
+      ctx.beginPath();
+      ctx.moveTo(h.x - 16, h.y - h.h + 6);
+      ctx.lineTo(h.x + h.w / 2, h.y - h.h - h.rh);
+      ctx.lineTo(h.x + h.w + 16, h.y - h.h + 6);
+      ctx.closePath();
+      ctx.fill();
+      // 小窗
+      ctx.fillStyle = "rgba(232, 224, 196, 0.32)";
+      ctx.fillRect(h.x + 26, h.y - h.h + 28, 22, 24);
+      ctx.fillRect(h.x + h.w - 48, h.y - h.h + 28, 22, 24);
+    }
+  }
+
+  // 挑担子的小人（高 90，在村屋前、草坡后，5–9 秒从 x=700 走到 x=1150）
+  function drawCarrier(t) {
+    const walkP = span(t, 5.0, 8.9);
+    if (walkP <= 0) return;
+    const px = 700 + (1150 - 700) * walkP;
+    const footY = 884; // 脚部略被近处草坡前沿遮挡，形成清晰前后层
+    const step = Math.sin(t * 7.5);
+    const bob = Math.abs(step) * 3;
+
+    ctx.save();
+    ctx.translate(px, footY - bob);
+    ctx.scale(1.25, 1.25);
+
+    // 腿（总高 90：脚底 0 到头顶 -90）
+    ctx.strokeStyle = "#18221F";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-4, -36);
+    ctx.lineTo(-4 + step * 11, 2);
+    ctx.moveTo(4, -36);
+    ctx.lineTo(4 - step * 11, 2);
+    ctx.stroke();
+
+    // 身体
+    ctx.fillStyle = "#18221F";
+    ctx.beginPath();
+    ctx.moveTo(-12, -68);
+    ctx.lineTo(12, -68);
+    ctx.lineTo(15, -32);
+    ctx.lineTo(-15, -32);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头部与斗笠
+    ctx.fillStyle = "#18221F";
+    ctx.beginPath();
+    ctx.arc(2, -77, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-16, -80);
+    ctx.lineTo(2, -91);
+    ctx.lineTo(20, -80);
+    ctx.closePath();
+    ctx.fill();
+
+    // 扁担（微弯）
+    ctx.strokeStyle = "#18221F";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-44, -61);
+    ctx.quadraticCurveTo(0, -70, 44, -61);
+    ctx.stroke();
+
+    // 前后两个吊篮
+    const sway = Math.sin(t * 7.5 + 0.6) * 2.5;
+    for (const bx of [-42, 42]) {
+      ctx.strokeStyle = "#18221F";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, -62);
+      ctx.lineTo(bx + sway - 8, -34);
+      ctx.moveTo(bx, -62);
+      ctx.lineTo(bx + sway + 8, -34);
+      ctx.stroke();
+
+      ctx.fillStyle = "#18221F";
+      ctx.beginPath();
+      ctx.moveTo(bx + sway - 12, -34);
+      ctx.lineTo(bx + sway + 12, -34);
+      ctx.lineTo(bx + sway + 9, -20);
+      ctx.lineTo(bx + sway - 9, -20);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawNearGrass() {
+    // 最近的草坡始终保持深色 #22302C（0% 雾混合）
+    ctx.fillStyle = "#22302C";
+    ctx.beginPath();
+    ctx.moveTo(-40, 1120);
+    ctx.lineTo(-40, 860);
+    ctx.quadraticCurveTo(320, 825, 660, 895);
+    ctx.quadraticCurveTo(960, 868, 1280, 905);
+    ctx.quadraticCurveTo(1620, 835, 1960, 875);
+    ctx.lineTo(1960, 1120);
+    ctx.closePath();
+    ctx.fill();
+
+    // 前景几簇深色草丛剪影，部分遮住小人脚底，加强前后层次
+    const tufts = [
+      [180, 848, 1.1], [460, 862, 0.9], [600, 882, 1.0],
+      [1210, 896, 1.15], [1420, 881, 0.95], [1690, 860, 1.1]
+    ];
+    for (const [tx, ty, sc] of tufts) {
+      ctx.beginPath();
+      for (let b = -4; b <= 4; b++) {
+        const lean = b * 9 * sc, h = (30 - Math.abs(b) * 4) * sc;
+        ctx.moveTo(tx + b * 5 * sc - 4, ty + 22);
+        ctx.quadraticCurveTo(tx + b * 5 * sc, ty - h * 0.3, tx + lean, ty - h);
+        ctx.quadraticCurveTo(tx + b * 5 * sc + 5, ty - h * 0.2, tx + b * 5 * sc + 5, ty + 22);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    // 雾在 2.5–5.0 秒从左流进，5.0–9.0 秒保持满雾流动
+    const fogP = easeInOut(span(t, 2.5, 5.0));
+
+    // 天空底色：无雾时较沉，有雾时透亮带雾气
+    const skyRgb = [
+      Math.round(146 + (212 - 146) * fogP),
+      Math.round(158 + (220 - 158) * fogP),
+      Math.round(154 + (214 - 154) * fogP)
+    ];
+    ctx.fillStyle = `rgb(${skyRgb[0]},${skyRgb[1]},${skyRgb[2]})`;
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // 五层基准颜色（无雾时从 #33443F 到 #22302C 非常接近，糊成一片）
+    const cFar = mixColor([51, 68, 63], 0.80 * fogP);
+    const cMid = mixColor([47, 63, 58], 0.60 * fogP);
+    const cForest = mixColor([43, 58, 53], 0.40 * fogP);
+    const cVillage = mixColor([38, 52, 48], 0.18 * fogP);
+    const cRoof = mixColor([32, 44, 41], 0.18 * fogP);
+
+    // 层 1：远山 -> 雾带 0
+    drawFarMountain(cFar);
+    drawFogBand(0, t, fogP);
+
+    // 层 2：中山 -> 雾带 1
+    drawMidMountain(cMid);
+    drawFogBand(1, t, fogP);
+
+    // 层 3：树林 -> 雾带 2
+    drawForest(cForest);
+    drawFogBand(2, t, fogP);
+
+    // 层 4：村屋 -> 小人（在村屋前、草坡后）-> 雾带 3
+    drawVillage(cVillage, cRoof);
+    drawFogBand(3, t, fogP);
+    drawCarrier(t);
+
+    // 层 5：近处草坡（永远保持深色，0% 雾混合）
+    drawNearGrass();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

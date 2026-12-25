@@ -119,6 +119,11 @@ def test_bad_text_blocks_import(env, change, say):
     assert not intake.accept(env[0], env[1], "EX01")[0]["done"] and not (env[0] / "library/revisions").exists()
 
 
+def test_quoted_pause_is_not_a_leftover(env):
+    edit(env[2], lambda r: r.update(通俗说明=r["通俗说明"] + "说话的人念“嗯……这个面团”。"))
+    assert "模板里的" not in bad(env)
+
+
 def test_bad_files_block_import(env):
     root, work, out = env
     f = out / "EX01-01-a.png"

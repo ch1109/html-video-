@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>同一把椅子的四季</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #D6E7EC; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 10;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+
+  // 椅子固定常量：中心 (960, 660)，宽 260，高 420（四个镜头严格不变）
+  const CHAIR = { cx: 960, cy: 660, w: 260, h: 420 };
+  const SEAT_Y = 710;
+  const GROUND_Y = 870; // 660 + 210 = 870
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  // 秋天落叶固定数组
+  const FALL_LEAVES = [
+    { x: 520, y0: 260, vy: 95, dx: 26, ph: 0.4 },
+    { x: 760, y0: 210, vy: 110, dx: 30, ph: 1.8 },
+    { x: 1180, y0: 290, vy: 88, dx: 24, ph: 3.1 },
+    { x: 1380, y0: 230, vy: 104, dx: 28, ph: 4.5 },
+    { x: 640, y0: 360, vy: 92, dx: 22, ph: 2.2 }
+  ];
+
+  // 冬天飘雪固定数组
+  const SNOWFLAKES = [
+    [220, 80, 6, 48], [410, 190, 5, 42], [590, 60, 7, 54], [780, 140, 5, 46],
+    [1080, 90, 6, 50], [1260, 210, 5, 44], [1480, 70, 7, 52], [1680, 160, 6, 46],
+    [320, 340, 5, 40], [1340, 380, 6, 48], [1580, 310, 5, 42], [860, 260, 5, 44]
+  ];
+
+  function drawSceneBackdrop(seasonIdx, localT) {
+    const skies = ["#D5E7ED", "#B4D9EE", "#E6D2B4", "#C7D4DF"];
+    const grounds = ["#A6C482", "#689455", "#C7A66B", "#EDF2F6"];
+
+    // 天空与地面（画到画面外）
+    ctx.fillStyle = skies[seasonIdx];
+    ctx.fillRect(-20, -20, 1960, 1120);
+    ctx.fillStyle = grounds[seasonIdx];
+    ctx.fillRect(-20, 820, 1960, 280);
+    // 院子围墙淡影
+    ctx.fillStyle = seasonIdx === 3 ? "#DCE4EC" : "rgba(130, 118, 98, 0.20)";
+    ctx.fillRect(-20, 710, 1960, 115);
+
+    // 背后同一棵树（固定树干与枝桠）
+    const tx = 640;
+    ctx.fillStyle = "#5E4532";
+    ctx.beginPath();
+    ctx.moveTo(tx - 34, 835);
+    ctx.lineTo(tx - 24, 410);
+    ctx.lineTo(tx + 24, 410);
+    ctx.lineTo(tx + 38, 835);
+    ctx.closePath();
+    ctx.fill();
+
+    // 树枝
+    ctx.strokeStyle = "#5E4532";
+    ctx.lineWidth = 18;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(tx, 460);
+    ctx.lineTo(tx - 150, 310);
+    ctx.moveTo(tx, 430);
+    ctx.lineTo(tx + 170, 290);
+    ctx.moveTo(tx, 420);
+    ctx.lineTo(tx + 20, 240);
+    ctx.stroke();
+
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(tx - 95, 365);
+    ctx.lineTo(tx - 220, 330);
+    ctx.moveTo(tx + 100, 345);
+    ctx.lineTo(tx + 250, 325);
+    ctx.moveTo(tx + 12, 310);
+    ctx.lineTo(tx - 70, 230);
+    ctx.stroke();
+
+    // 按季节画树冠
+    const crowns = [
+      [tx - 135, 300, 128], [tx + 150, 290, 134], [tx + 10, 220, 152],
+      [tx - 40, 320, 116], [tx + 90, 330, 118]
+    ];
+    if (seasonIdx === 0) {
+      // 春天：浅绿新叶 + 粉白小花 #F0B7BC
+      ctx.fillStyle = "#8EB878";
+      for (const [cx, cy, r] of crowns) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const flowers = [
+        [-170, 270], [-95, 220], [-20, 170], [55, 210], [135, 245],
+        [205, 290], [-125, 340], [20, 285], [115, 330], [-45, 245]
+      ];
+      ctx.fillStyle = "#F0B7BC";
+      for (const [dx, dy] of flowers) {
+        ctx.beginPath();
+        ctx.arc(tx + dx, dy, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (seasonIdx === 1) {
+      // 夏天：满树深绿 #5E8D4F
+      ctx.fillStyle = "#4A753D";
+      for (const [cx, cy, r] of crowns) {
+        ctx.beginPath();
+        ctx.arc(cx + 8, cy + 10, r * 1.05, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#5E8D4F";
+      for (const [cx, cy, r] of crowns) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (seasonIdx === 2) {
+      // 秋天：橙叶 #D5803A + 几片缓慢落下
+      ctx.fillStyle = "#BD6B2C";
+      for (const [cx, cy, r] of crowns) {
+        ctx.beginPath();
+        ctx.arc(cx + 6, cy + 8, r * 0.96, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#D5803A";
+      for (const [cx, cy, r] of crowns) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const lf of FALL_LEAVES) {
+        const ly = lf.y0 + localT * lf.vy;
+        const lx = lf.x + Math.sin(localT * 2.4 + lf.ph) * lf.dx;
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(localT * 1.2 + lf.ph);
+        ctx.fillStyle = "#D5803A";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 14, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    // 冬天只剩光秃枝条（上方已画）
+  }
+
+  // 画椅子靠背与座面（固定坐标：中心 (960, 660)，宽 260，高 420 -> x: 830..1090, y: 450..870）
+  function drawChairBack() {
+    const x1 = CHAIR.cx - CHAIR.w / 2; // 830
+    const x2 = CHAIR.cx + CHAIR.w / 2; // 1090
+    const topY = CHAIR.cy - CHAIR.h / 2; // 450
+
+    // 椅下阴影
+    ctx.fillStyle = "rgba(48, 38, 28, 0.20)";
+    ctx.beginPath();
+    ctx.ellipse(CHAIR.cx, GROUND_Y + 6, 156, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 左右后立柱（从顶 y=450 到脚底 y=870）
+    ctx.fillStyle = "#6E4B30";
+    roundRect(x1, topY, 26, CHAIR.h, 8);
+    ctx.fill();
+    roundRect(x2 - 26, topY, 26, CHAIR.h, 8);
+    ctx.fill();
+
+    // 靠背顶横梁与中横梁
+    ctx.fillStyle = "#7D5638";
+    roundRect(x1 - 8, topY, CHAIR.w + 16, 32, 8);
+    ctx.fill();
+    ctx.fillStyle = "#6E4B30";
+    ctx.fillRect(x1 + 14, topY + 128, CHAIR.w - 28, 24);
+    // 靠背竖条
+    ctx.fillRect(CHAIR.cx - 56, topY + 24, 22, 236);
+    ctx.fillRect(CHAIR.cx - 11, topY + 24, 22, 236);
+    ctx.fillRect(CHAIR.cx + 34, topY + 24, 22, 236);
+  }
+
+  function drawChairFront() {
+    const x1 = CHAIR.cx - CHAIR.w / 2;
+    const x2 = CHAIR.cx + CHAIR.w / 2;
+
+    // 前腿
+    ctx.fillStyle = "#5B3D26";
+    ctx.fillRect(x1 + 8, SEAT_Y + 14, 24, GROUND_Y - SEAT_Y - 14);
+    ctx.fillRect(x2 - 32, SEAT_Y + 14, 24, GROUND_Y - SEAT_Y - 14);
+    // 腿间横档
+    ctx.fillRect(x1 + 20, SEAT_Y + 94, CHAIR.w - 40, 18);
+
+    // 椅面
+    ctx.fillStyle = "#7A5437";
+    roundRect(x1 - 12, SEAT_Y, CHAIR.w + 24, 26, 7);
+    ctx.fill();
+    ctx.fillStyle = "#5B3D26";
+    ctx.fillRect(x1 - 12, SEAT_Y + 20, CHAIR.w + 24, 6);
+  }
+
+  // 老爷爷坐姿（坐高 440，灰毛衣 #7E868C）
+  function drawGrandpa(shiftX, mode, localT) {
+    const gx = CHAIR.cx + shiftX;
+    const hipY = SEAT_Y + 2;
+    const shY = hipY - 170;
+
+    // 腿与鞋（坐姿垂下到地面 y=870）
+    ctx.fillStyle = "#484D52";
+    roundRect(gx - 42, hipY - 12, 34, 152, 12);
+    ctx.fill();
+    roundRect(gx + 8, hipY - 12, 34, 152, 12);
+    ctx.fill();
+    ctx.fillStyle = "#332E2A";
+    roundRect(gx - 46, GROUND_Y - 22, 46, 22, 8);
+    ctx.fill();
+    roundRect(gx + 4, GROUND_Y - 22, 46, 22, 8);
+    ctx.fill();
+
+    // 秋天膝上格子毯子
+    if (mode === "autumn") {
+      ctx.fillStyle = "#9C5B44";
+      roundRect(gx - 68, hipY - 22, 136, 120, 14);
+      ctx.fill();
+      ctx.strokeStyle = "#C99F6D";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(gx - 64, hipY + 18);
+      ctx.lineTo(gx + 64, hipY + 18);
+      ctx.moveTo(gx - 64, hipY + 58);
+      ctx.lineTo(gx + 64, hipY + 58);
+      ctx.moveTo(gx - 22, hipY - 20);
+      ctx.lineTo(gx - 22, hipY + 94);
+      ctx.moveTo(gx + 22, hipY - 20);
+      ctx.lineTo(gx + 22, hipY + 94);
+      ctx.stroke();
+    }
+
+    // 灰毛衣上身 #7E868C
+    ctx.fillStyle = "#7E868C";
+    roundRect(gx - 58, shY, 116, 178, 26);
+    ctx.fill();
+    ctx.fillStyle = "#6C747A";
+    ctx.fillRect(gx + 24, shY + 12, 32, 156);
+
+    // 脖子与头（坐姿总高约 440：脚 870 到头顶 430）
+    const headY = shY - 62;
+    ctx.fillStyle = "#D6A886";
+    ctx.fillRect(gx - 16, shY - 26, 32, 34);
+    ctx.fillStyle = "#E4B896";
+    ctx.beginPath();
+    ctx.arc(gx, headY, 50, 0, Math.PI * 2);
+    ctx.fill();
+    // 银白短发与胡子
+    ctx.fillStyle = "#D6DADF";
+    ctx.beginPath();
+    ctx.arc(gx, headY - 8, 52, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.closePath();
+    ctx.fill();
+    // 慈祥眉眼与微笑
+    ctx.fillStyle = "#332E2B";
+    ctx.beginPath();
+    ctx.arc(gx - 18, headY - 4, 4.5, 0, Math.PI * 2);
+    ctx.arc(gx + 18, headY - 4, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#8C5846";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(gx, headY + 14, 15, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    // 按镜头画老爷爷手臂（每镜头只有一个小动作）
+    ctx.strokeStyle = "#7E868C";
+    ctx.lineWidth = 28;
+    ctx.lineCap = "round";
+    if (mode === "spring") {
+      // 春天：右手轻摸小女孩的头
+      const pat = Math.sin(localT * 4.2) * 8;
+      ctx.beginPath();
+      ctx.moveTo(gx + 48, shY + 26);
+      ctx.quadraticCurveTo(gx + 115, shY + 20, 1130, 566 + pat);
+      ctx.stroke();
+      ctx.fillStyle = "#E4B896";
+      ctx.beginPath();
+      ctx.arc(1134, 566 + pat, 15, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (mode === "summer") {
+      // 夏天：手拿西瓜咬一口
+      const bite = Math.sin(localT * 2.6) * 0.5 + 0.5;
+      const wx = gx + 12;
+      const wy = shY + 56 - bite * 46;
+      ctx.beginPath();
+      ctx.moveTo(gx - 46, shY + 32);
+      ctx.lineTo(wx - 16, wy + 12);
+      ctx.moveTo(gx + 46, shY + 32);
+      ctx.lineTo(wx + 16, wy + 12);
+      ctx.stroke();
+      drawWatermelon(wx, wy, 36);
+    } else if (mode === "autumn") {
+      // 秋天：双手安静放在毯子上
+      ctx.beginPath();
+      ctx.moveTo(gx - 48, shY + 28);
+      ctx.lineTo(gx - 28, hipY + 14);
+      ctx.moveTo(gx + 48, shY + 28);
+      ctx.lineTo(gx + 28, hipY + 14);
+      ctx.stroke();
+      ctx.fillStyle = "#E4B896";
+      ctx.beginPath();
+      ctx.arc(gx - 28, hipY + 14, 14, 0, Math.PI * 2);
+      ctx.arc(gx + 28, hipY + 14, 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawWatermelon(x, y, sz) {
+    // 绿皮 + 红瓤三角西瓜
+    ctx.fillStyle = "#3E7A44";
+    ctx.beginPath();
+    ctx.moveTo(x, y - sz * 0.6);
+    ctx.lineTo(x - sz, y + sz * 0.55);
+    ctx.quadraticCurveTo(x, y + sz * 0.9, x + sz, y + sz * 0.55);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#D64942";
+    ctx.beginPath();
+    ctx.moveTo(x, y - sz * 0.52);
+    ctx.lineTo(x - sz * 0.84, y + sz * 0.42);
+    ctx.quadraticCurveTo(x, y + sz * 0.68, x + sz * 0.84, y + sz * 0.42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#2A2422";
+    ctx.beginPath();
+    ctx.arc(x - 8, y + 6, 3, 0, Math.PI * 2);
+    ctx.arc(x + 8, y + 10, 3, 0, Math.PI * 2);
+    ctx.arc(x, y - 4, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 小女孩：春天站在椅旁高 300；夏天坐在椅上吃西瓜；秋天高 380 站在远处 x=1560 背书包挥手
+  function drawGirlSpring() {
+    // 脚底 y=870，高 300（头顶 y=570，与椅背相近）
+    const gx = 1140;
+    const footY = GROUND_Y;
+    // 腿
+    ctx.fillStyle = "#E8BE9C";
+    ctx.fillRect(gx - 18, footY - 82, 13, 74);
+    ctx.fillRect(gx + 6, footY - 82, 13, 74);
+    ctx.fillStyle = "#C85A4B";
+    roundRect(gx - 22, footY - 16, 22, 16, 6);
+    ctx.fill();
+    roundRect(gx + 2, footY - 16, 22, 16, 6);
+    ctx.fill();
+    // 黄色连衣裙
+    ctx.fillStyle = "#E3AF4F";
+    ctx.beginPath();
+    ctx.moveTo(gx - 24, footY - 196);
+    ctx.lineTo(gx + 24, footY - 196);
+    ctx.lineTo(gx + 46, footY - 76);
+    ctx.lineTo(gx - 46, footY - 76);
+    ctx.closePath();
+    ctx.fill();
+    // 头部
+    const headY = footY - 244;
+    ctx.fillStyle = "#ECC2A0";
+    ctx.beginPath();
+    ctx.arc(gx, headY, 44, 0, Math.PI * 2);
+    ctx.fill();
+    // 双丸子头
+    ctx.fillStyle = "#2E2825";
+    ctx.beginPath();
+    ctx.arc(gx - 42, headY - 24, 18, 0, Math.PI * 2);
+    ctx.arc(gx + 42, headY - 24, 18, 0, Math.PI * 2);
+    ctx.arc(gx, headY - 8, 45, Math.PI * 0.96, Math.PI * 2.04);
+    ctx.fill();
+    // 笑眼
+    ctx.fillStyle = "#2A2422";
+    ctx.beginPath();
+    ctx.arc(gx - 14, headY + 2, 4, 0, Math.PI * 2);
+    ctx.arc(gx + 14, headY + 2, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawGirlSummer(localT) {
+    // 坐在椅子右侧一起吃西瓜
+    const gx = CHAIR.cx + 68;
+    const hipY = SEAT_Y + 4;
+    const shY = hipY - 118;
+
+    // 悬着的小腿
+    ctx.fillStyle = "#E8BE9C";
+    ctx.fillRect(gx - 18, hipY, 15, 92);
+    ctx.fillRect(gx + 5, hipY, 15, 92);
+    // 浅蓝夏装裙
+    ctx.fillStyle = "#6F9EB8";
+    roundRect(gx - 38, shY, 76, 126, 18);
+    ctx.fill();
+    // 头
+    const headY = shY - 46;
+    ctx.fillStyle = "#ECC2A0";
+    ctx.beginPath();
+    ctx.arc(gx, headY, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#2E2825";
+    ctx.beginPath();
+    ctx.arc(gx - 38, headY - 20, 17, 0, Math.PI * 2);
+    ctx.arc(gx + 38, headY - 20, 17, 0, Math.PI * 2);
+    ctx.arc(gx, headY - 8, 43, Math.PI * 0.96, Math.PI * 2.04);
+    ctx.fill();
+    ctx.fillStyle = "#2A2422";
+    ctx.beginPath();
+    ctx.arc(gx - 13, headY, 4, 0, Math.PI * 2);
+    ctx.arc(gx + 13, headY, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 举起西瓜咬一口
+    const bite = Math.sin(localT * 2.6 + 0.5) * 0.5 + 0.5;
+    const wy = shY + 46 - bite * 38;
+    drawWatermelon(gx - 4, wy, 30);
+  }
+
+  function drawGirlAutumn(localT) {
+    // 秋天高 380，站在远处 x=1560 背书包挥手
+    const gx = 1560;
+    const footY = 852;
+    // 书包露在背侧
+    ctx.fillStyle = "#B8493A";
+    roundRect(gx - 56, footY - 260, 48, 96, 14);
+    ctx.fill();
+    // 腿
+    ctx.fillStyle = "#3E4A56";
+    ctx.fillRect(gx - 22, footY - 126, 17, 114);
+    ctx.fillRect(gx + 6, footY - 126, 17, 114);
+    ctx.fillStyle = "#4A3A30";
+    roundRect(gx - 26, footY - 18, 26, 18, 6);
+    ctx.fill();
+    roundRect(gx + 4, footY - 18, 26, 18, 6);
+    ctx.fill();
+    // 外套上身
+    const shY = footY - 270;
+    ctx.fillStyle = "#D4884A";
+    roundRect(gx - 38, shY, 76, 152, 20);
+    ctx.fill();
+    // 书包肩带
+    ctx.strokeStyle = "#9E3B2E";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(gx - 22, shY + 6);
+    ctx.lineTo(gx - 22, shY + 115);
+    ctx.moveTo(gx + 22, shY + 6);
+    ctx.lineTo(gx + 22, shY + 115);
+    ctx.stroke();
+
+    // 挥动的手臂（唯一小动作）
+    const wave = Math.sin(localT * 6.5) * 0.35;
+    ctx.save();
+    ctx.translate(gx - 34, shY + 24);
+    ctx.rotate(2.35 + wave);
+    ctx.strokeStyle = "#D4884A";
+    ctx.lineWidth = 18;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 88);
+    ctx.stroke();
+    ctx.fillStyle = "#ECC2A0";
+    ctx.beginPath();
+    ctx.arc(0, 94, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 头（总高 380）
+    const headY = shY - 54;
+    ctx.fillStyle = "#ECC2A0";
+    ctx.beginPath();
+    ctx.arc(gx, headY, 48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#2E2825";
+    ctx.beginPath();
+    ctx.arc(gx, headY - 8, 50, Math.PI * 0.88, Math.PI * 2.12);
+    ctx.closePath();
+    ctx.fill();
+    // 侧马尾
+    ctx.beginPath();
+    ctx.ellipse(gx + 48, headY + 10, 14, 34, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#2A2422";
+    ctx.beginPath();
+    ctx.arc(gx - 15, headY, 4.5, 0, Math.PI * 2);
+    ctx.arc(gx + 13, headY, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 冬天：椅面积雪厚 22 边缘圆滑 + 红色折纸船宽 90 在椅面正中 + 慢落雪花
+  function drawWinterDetails(localT) {
+    const x1 = CHAIR.cx - CHAIR.w / 2;
+    const topY = CHAIR.cy - CHAIR.h / 2;
+
+    // 椅背顶积雪（厚 22，边缘圆滑）
+    ctx.fillStyle = "#F7FAFC";
+    ctx.beginPath();
+    ctx.moveTo(x1 - 10, topY + 6);
+    ctx.quadraticCurveTo(x1 - 10, topY - 18, x1 + 30, topY - 18);
+    ctx.quadraticCurveTo(CHAIR.cx, topY - 24, x1 + CHAIR.w - 30, topY - 18);
+    ctx.quadraticCurveTo(x1 + CHAIR.w + 10, topY - 18, x1 + CHAIR.w + 10, topY + 6);
+    ctx.closePath();
+    ctx.fill();
+
+    // 椅面积雪（厚 22，边缘圆滑）
+    ctx.fillStyle = "#F7FAFC";
+    ctx.beginPath();
+    ctx.moveTo(x1 - 12, SEAT_Y + 6);
+    ctx.quadraticCurveTo(x1 - 14, SEAT_Y - 18, x1 + 26, SEAT_Y - 18);
+    ctx.quadraticCurveTo(CHAIR.cx, SEAT_Y - 24, x1 + CHAIR.w - 26, SEAT_Y - 18);
+    ctx.quadraticCurveTo(x1 + CHAIR.w + 14, SEAT_Y - 18, x1 + CHAIR.w + 12, SEAT_Y + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#DCE6EF";
+    ctx.fillRect(x1 - 6, SEAT_Y, CHAIR.w + 12, 6);
+
+    // 红色折纸船 #C8432B，宽 90，停在椅面正中 (960, SEAT_Y - 18)
+    const bx = CHAIR.cx;
+    const by = SEAT_Y - 18;
+    // 船底阴影
+    ctx.fillStyle = "rgba(80, 96, 114, 0.22)";
+    ctx.beginPath();
+    ctx.ellipse(bx, by + 2, 40, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 船帆三角形
+    ctx.fillStyle = "#A93420";
+    ctx.beginPath();
+    ctx.moveTo(bx, by - 46);
+    ctx.lineTo(bx + 24, by - 8);
+    ctx.lineTo(bx - 24, by - 8);
+    ctx.closePath();
+    ctx.fill();
+    // 船身折纸（宽 90：-45..+45）
+    ctx.fillStyle = "#C8432B";
+    ctx.beginPath();
+    ctx.moveTo(bx - 45, by - 16);
+    ctx.lineTo(bx + 45, by - 16);
+    ctx.lineTo(bx + 30, by + 2);
+    ctx.lineTo(bx - 30, by + 2);
+    ctx.closePath();
+    ctx.fill();
+    // 船身中折亮面
+    ctx.fillStyle = "#DE5A42";
+    ctx.beginPath();
+    ctx.moveTo(bx - 45, by - 16);
+    ctx.lineTo(bx, by - 22);
+    ctx.lineTo(bx, by + 2);
+    ctx.lineTo(bx - 30, by + 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // 轻柔飘落的雪花（冬天镜头唯一微动）
+    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+    for (const [sx, sy0, sr, sv] of SNOWFLAKES) {
+      const sy = (sy0 + localT * sv) % 920;
+      const dx = Math.sin(localT * 1.8 + sx) * 14;
+      ctx.beginPath();
+      ctx.arc(sx + dx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+
+    // 四个硬切镜头：0–2.5 春，2.5–5 夏，5–7.5 秋，7.5–10 冬
+    const seasonIdx = t < 2.5 ? 0 : (t < 5.0 ? 1 : (t < 7.5 ? 2 : 3));
+    const localT = t - seasonIdx * 2.5;
+
+    drawSceneBackdrop(seasonIdx, localT);
+    drawChairBack();
+
+    if (seasonIdx === 0) {
+      drawGrandpa(0, "spring", localT);
+      drawChairFront();
+      drawGirlSpring();
+    } else if (seasonIdx === 1) {
+      drawGrandpa(-56, "summer", localT);
+      drawGirlSummer(localT);
+      drawChairFront();
+    } else if (seasonIdx === 2) {
+      drawGirlAutumn(localT);
+      drawGrandpa(0, "autumn", localT);
+      drawChairFront();
+    } else {
+      // 冬天：没有人，只有空椅子、积雪与红色纸船
+      drawChairFront();
+      drawWinterDetails(localT);
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>碎纸拼成一张画</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #C9AE86; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  // 牛皮纸纤维短线（固定数组）
+  const FIBERS = [];
+  for (let i = 0; i < 180; i++) {
+    const x = (i * 197 + 31) % 1920;
+    const y = (i * 131 + 57) % 1080;
+    const len = 10 + (i % 6) * 6;
+    const ang = ((i % 9) - 4) * 0.32;
+    FIBERS.push([x, y, len, ang, i % 2 === 0 ? "rgba(115, 86, 52, 0.16)" : "rgba(246, 232, 206, 0.18)"]);
+  }
+
+  // 共 22 片不规则碎纸（每片 6-10 个顶点），相邻纸片互相略有压边
+  // 前 7 片（0–2.5 秒）为看不出是什么的大色块；8–21 片（2.5–5.4 秒）渐细成小屋与海鸟；第 22 片（5.6 秒）贴上红色落日圆纸
+  const PIECES = [
+    // 1. 天空左大块
+    {
+      t: 0.10, rot: -12, col: "#EBC9A0",
+      pts: [[110, 110], [490, 96], [890, 118], [1040, 290], [990, 520], [560, 540], [140, 505], [96, 300]]
+    },
+    // 2. 海面右大块
+    {
+      t: 0.45, rot: 12, col: "#3E7C8C",
+      pts: [[940, 525], [1390, 508], [1815, 522], [1825, 675], [1780, 795], [1360, 812], [960, 786], [910, 648]]
+    },
+    // 3. 天空右大块
+    {
+      t: 0.80, rot: 11, col: "#F0D3AE",
+      pts: [[960, 108], [1410, 98], [1810, 116], [1822, 325], [1795, 540], [1380, 548], [975, 535], [945, 320]]
+    },
+    // 4. 沙滩左大块
+    {
+      t: 1.15, rot: -11, col: "#E2B878",
+      pts: [[102, 742], [530, 725], [980, 756], [1035, 965], [560, 984], [122, 970], [94, 860]]
+    },
+    // 5. 海面左大块
+    {
+      t: 1.50, rot: 12, col: "#458596",
+      pts: [[108, 495], [540, 514], [990, 518], [1010, 665], [965, 765], [520, 755], [116, 768], [98, 622]]
+    },
+    // 6. 沙滩右大块
+    {
+      t: 1.85, rot: -12, col: "#DCAE6D",
+      pts: [[935, 762], [1390, 774], [1818, 752], [1824, 974], [1405, 986], [955, 972], [918, 865]]
+    },
+    // 7. 远岸坡地色块
+    {
+      t: 2.20, rot: 10, col: "#738B78",
+      pts: [[125, 455], [320, 412], [535, 438], [670, 522], [440, 542], [140, 532]]
+    },
+    // 8. 小屋墙体左半（小屋中心 (760, 600)，宽 480 -> x: 520..1000）
+    {
+      t: 2.52, rot: -12, col: "#F1EBDD",
+      pts: [[516, 518], [768, 512], [776, 650], [762, 782], [522, 788], [508, 645]]
+    },
+    // 9. 小屋墙体右半（与左半压边重叠）
+    {
+      t: 2.80, rot: 12, col: "#E9E1CF",
+      pts: [[748, 516], [1004, 522], [1012, 658], [998, 784], [750, 786], [742, 645]]
+    },
+    // 10. 屋顶主体 #7B3F35
+    {
+      t: 3.06, rot: -11, col: "#7B3F35",
+      pts: [[462, 536], [625, 432], [760, 362], [908, 436], [1058, 538], [890, 548], [640, 546]]
+    },
+    // 11. 屋顶深色檐口条
+    {
+      t: 3.30, rot: 10, col: "#66322A",
+      pts: [[470, 526], [760, 520], [1050, 528], [1042, 554], [760, 556], [478, 550]]
+    },
+    // 12. 烟囱
+    {
+      t: 3.52, rot: -12, col: "#6A3B31",
+      pts: [[868, 338], [932, 334], [938, 412], [932, 474], [872, 476], [864, 408]]
+    },
+    // 13. 木门
+    {
+      t: 3.74, rot: 12, col: "#5D4032",
+      pts: [[712, 628], [808, 624], [814, 712], [808, 786], [716, 788], [708, 708]]
+    },
+    // 14. 左窗
+    {
+      t: 3.94, rot: -10, col: "#D99A4E",
+      pts: [[568, 594], [656, 590], [660, 642], [654, 686], [570, 688], [564, 640]]
+    },
+    // 15. 右窗
+    {
+      t: 4.12, rot: 11, col: "#D99A4E",
+      pts: [[862, 592], [950, 596], [954, 644], [948, 688], [864, 686], [858, 638]]
+    },
+    // 16. 阁楼小窗
+    {
+      t: 4.30, rot: -12, col: "#E5B26B",
+      pts: [[724, 434], [796, 430], [800, 472], [794, 502], [726, 504], [720, 468]]
+    },
+    // 17. 左侧木栅栏
+    {
+      t: 4.46, rot: 10, col: "#C9B99B",
+      pts: [[268, 718], [398, 714], [524, 720], [528, 788], [394, 792], [264, 786]]
+    },
+    // 18. 右侧木栅栏
+    {
+      t: 4.62, rot: -11, col: "#C9B99B",
+      pts: [[992, 722], [1118, 716], [1232, 724], [1236, 790], [1112, 794], [990, 788]]
+    },
+    // 19. 海面落日反光碎条
+    {
+      t: 4.78, rot: 12, col: "#E39B64",
+      pts: [[1275, 588], [1425, 582], [1568, 592], [1554, 644], [1418, 650], [1284, 642]]
+    },
+    // 20. 海鸟一
+    {
+      t: 4.96, rot: -12, col: "#3D3A36",
+      pts: [[1090, 272], [1142, 246], [1174, 266], [1222, 240], [1182, 286], [1138, 274]]
+    },
+    // 21. 海鸟二
+    {
+      t: 5.14, rot: 11, col: "#3D3A36",
+      pts: [[1205, 344], [1248, 324], [1274, 340], [1314, 320], [1280, 356], [1244, 346]]
+    },
+    // 22. 最后一片：红色圆纸落日 #D9472F，直径 230（半径 115），中心 (1420, 380)，10 边形手撕圆
+    {
+      t: 5.60, rot: -12, col: "#D9472F", isSun: true,
+      pts: [
+        [1420, 265], [1488, 284], [1528, 342], [1534, 412], [1492, 472],
+        [1424, 495], [1354, 476], [1310, 418], [1308, 346], [1352, 286]
+      ]
+    }
+  ];
+
+  // 预计算每片多边形中心点
+  for (const p of PIECES) {
+    let sx = 0, sy = 0;
+    for (const [x, y] of p.pts) { sx += x; sy += y; }
+    p.cx = sx / p.pts.length;
+    p.cy = sy / p.pts.length;
+  }
+
+  function tracePoly(pts, curlAmt) {
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      let [x, y] = pts[i];
+      // 最后一片落日在 7.0–7.8 秒右上角轻轻翘起再落平
+      if (curlAmt > 0 && (i === 1 || i === 2)) {
+        const w = i === 1 ? 1.0 : 0.65;
+        x -= curlAmt * 10 * w;
+        y -= curlAmt * 12 * w;
+      }
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "round";
+    ctx.setLineDash([]);
+
+    // 牛皮纸底色 #C9AE86（画到画面外）
+    ctx.fillStyle = "#C9AE86";
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // 细纤维短线
+    ctx.lineWidth = 1.6;
+    for (const [fx, fy, len, ang, col] of FIBERS) {
+      ctx.strokeStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+      ctx.stroke();
+    }
+
+    // 按顺序绘制所有已到出现时间的碎纸片
+    for (const piece of PIECES) {
+      if (t < piece.t) continue;
+      const p = out(span(t, piece.t, piece.t + 0.18)); // 0.18 秒直接贴下，不滑入、不弹跳
+      const sc = 1.35 - 0.35 * p;
+      const rotRad = (piece.rot * (1 - p) * Math.PI) / 180;
+      const shadowOff = 24 - 18 * p; // 投影从 24 缩到 6
+      const alpha = clamp(span(t, piece.t, piece.t + 0.06));
+
+      // 最后一片（落日）在 7.0–7.8 秒一角轻轻翘起再落平
+      let curl = 0;
+      if (piece.isSun && t > 7.0 && t < 7.8) {
+        curl = Math.sin(span(t, 7.0, 7.8) * Math.PI);
+      }
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(piece.cx, piece.cy);
+      ctx.rotate(rotRad);
+      ctx.scale(sc, sc);
+      ctx.translate(-piece.cx, -piece.cy);
+
+      // 柔和投影（向右下 6 像素，落定前从 24 缩到 6）
+      ctx.save();
+      ctx.translate(shadowOff + curl * 6, shadowOff + curl * 7);
+      tracePoly(piece.pts, curl);
+      ctx.fillStyle = "rgba(62, 46, 28, 0.26)";
+      ctx.fill();
+      ctx.restore();
+
+      // 3 像素米白撕边
+      tracePoly(piece.pts, curl);
+      ctx.strokeStyle = "#F4EDE0";
+      ctx.lineWidth = 6; // 外半宽 3 像素可见撕边
+      ctx.stroke();
+
+      // 纸片填充色
+      ctx.fillStyle = piece.col;
+      ctx.fill();
+
+      // 翘角时内侧微弱折痕亮面
+      if (curl > 0.05) {
+        ctx.fillStyle = `rgba(255, 240, 224, ${(0.22 * curl).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(piece.pts[0][0], piece.pts[0][1]);
+        ctx.lineTo(piece.pts[1][0] - curl * 10, piece.pts[1][1] - curl * 12);
+        ctx.lineTo(piece.pts[2][0] - curl * 6.5, piece.pts[2][1] - curl * 7.8);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

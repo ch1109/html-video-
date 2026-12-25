@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>东西踩着拍子出现</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F4D9A6; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9.6;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // 100 BPM -> 0.6s per beat, 16 beats total
+  // Beat k (1..16) lands at beatTime(k) = 0.3 + (k - 1) * 0.6
+  const BEAT_DUR = 0.6;
+  const BEAT_OFFSET = 0.3;
+  const beatTime = (k) => BEAT_OFFSET + (k - 1) * BEAT_DUR;
+
+  const CX = 960;
+  const CY = 460;
+
+  // Fixed array of 16 scallion rings around center
+  const SCALLIONS = [
+    [-22, -16, 13, 0.2], [14, -28, 12, -0.3], [36, -6, 13, 0.5], [-46, 8, 12, 0.1],
+    [-8, 22, 14, -0.2], [24, 30, 12, 0.4], [-34, -44, 11, -0.5], [48, -32, 12, 0.3],
+    [-60, -18, 11, 0.2], [58, 18, 12, -0.4], [-18, 52, 12, 0.1], [16, 56, 11, 0.6],
+    [4, -2, 13, -0.1], [-40, 38, 11, 0.3], [42, 46, 11, -0.2], [-2, -52, 12, 0.2]
+  ];
+
+  // 9 curved noodle paths inside inner bowl (r <= 240)
+  const NOODLES = [
+    [[-165, -45], [-85, -95], [10, -35], [95, -88], [165, -30]],
+    [[-175, -10], [-95, -55], [0, 5], [95, -48], [170, 10]],
+    [[-170, 26], [-85, -18], [8, 42], [100, -12], [172, 42]],
+    [[-158, 62], [-72, 20], [18, 78], [108, 26], [160, 74]],
+    [[-140, 96], [-56, 58], [26, 112], [112, 66], [142, 106]],
+    [[-145, -80], [-65, -125], [22, -72], [108, -118], [150, -68]],
+    [[-120, 128], [-40, 95], [38, 142], [110, 104], [126, 134]],
+    [[-125, -112], [-45, -152], [35, -104], [105, -144], [130, -102]],
+    [[-95, 155], [-20, 128], [52, 168], [102, 138], [108, 160]]
+  ];
+
+  // Landing bounce helper: expands 2% and returns in 0.15s right at t_land
+  function landingPulse(t, tLand, amp) {
+    if (t < tLand || t > tLand + 0.15) return 0;
+    const p = (t - tLand) / 0.15;
+    return amp * Math.sin(p * Math.PI);
+  }
+
+  // Anticipation drop helper: starts 0.2s before tLand, scales 1.3 -> 1.0, alpha 0 -> 1
+  function dropState(t, tLand) {
+    const start = tLand - 0.2;
+    if (t < start) return { visible: false, scale: 1.3, alpha: 0 };
+    const p = clamp((t - start) / 0.2);
+    const e = p * p; // accelerates into the beat for crisp impact
+    return {
+      visible: true,
+      scale: 1.3 - 0.3 * e,
+      alpha: clamp(p * 2.5)
+    };
+  }
+
+  function drawChashu(x, y, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    // Drop shadow
+    ctx.fillStyle = 'rgba(65, 32, 14, 0.26)';
+    ctx.beginPath();
+    ctx.ellipse(5, 8, 72, 56, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Seared brown rim
+    ctx.fillStyle = '#6E351B';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 72, 56, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Tender meat inner
+    ctx.fillStyle = '#D99E76';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 62, 46, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Fat marbling spiral
+    ctx.strokeStyle = '#F5DFC4';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-6, 2, 30, 0.2, Math.PI * 1.45);
+    ctx.stroke();
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(8, -4, 15, 1.0, Math.PI * 2.3);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHalfEgg(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(0.28);
+    // Shadow
+    ctx.fillStyle = 'rgba(65, 32, 14, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(5, 8, 56, 70, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Marinated egg rim
+    ctx.fillStyle = '#D4A56A';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 56, 70, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Egg white
+    ctx.fillStyle = '#FAF7EE';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 50, 64, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Soft-boiled yolk
+    ctx.fillStyle = '#E89223';
+    ctx.beginPath();
+    ctx.arc(0, 8, 28, 0, Math.PI * 2);
+    ctx.fill();
+    // Rich jammy center
+    ctx.fillStyle = '#D66D14';
+    ctx.beginPath();
+    ctx.arc(0, 8, 17, 0, Math.PI * 2);
+    ctx.fill();
+    // Gloss highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath();
+    ctx.ellipse(-9, -2, 6, 10, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawNori(x, y, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    // Shadow
+    ctx.fillStyle = 'rgba(20, 32, 24, 0.26)';
+    ctx.fillRect(-52 + 6, -78 + 8, 104, 148);
+    // Dark green seaweed sheet
+    ctx.fillStyle = '#1E3626';
+    ctx.beginPath();
+    ctx.roundRect(-52, -78, 104, 148, 6);
+    ctx.fill();
+    // Crisp texture lines
+    ctx.strokeStyle = 'rgba(130, 176, 134, 0.14)';
+    ctx.lineWidth = 2;
+    for (let lx = -38; lx <= 38; lx += 15) {
+      ctx.beginPath();
+      ctx.moveTo(lx, -70);
+      ctx.lineTo(lx, 62);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBeatBar(t) {
+    // 16 beat dots at y=960, spacing 84, starting at x=330
+    const y = 960;
+    // Subtle connecting rail
+    ctx.strokeStyle = 'rgba(39, 67, 90, 0.18)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(330, y);
+    ctx.lineTo(330 + 15 * 84, y);
+    ctx.stroke();
+
+    // Determine active beat index (0..15)
+    let activeIdx = -1;
+    for (let i = 0; i < 16; i++) {
+      const tb = beatTime(i + 1);
+      if (t >= tb - 0.01 && t < tb + BEAT_DUR - 0.01) {
+        activeIdx = i;
+        break;
+      }
+    }
+
+    for (let i = 0; i < 16; i++) {
+      const bx = 330 + i * 84;
+      const isMajor = (i % 4 === 0);
+      const isActive = (i === activeIdx);
+      const passed = (t >= beatTime(i + 1));
+
+      let r = isMajor ? 14 : 9;
+      if (isActive) {
+        const since = clamp((t - beatTime(i + 1)) / 0.22);
+        const pop = Math.sin(since * Math.PI) * 5;
+        r = (isMajor ? 22 : 16) + pop;
+      }
+
+      if (isActive) {
+        ctx.fillStyle = 'rgba(196, 83, 45, 0.22)';
+        ctx.beginPath();
+        ctx.arc(bx, y, r + 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = isActive ? '#C4532D' : (passed ? '#27435A' : 'rgba(39, 67, 90, 0.30)');
+      ctx.beginPath();
+      ctx.arc(bx, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Background tabletop (#F4D9A6) extending beyond stage
+    ctx.fillStyle = '#F4D9A6';
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // Subtle woven placemat circle behind bowl
+    ctx.fillStyle = 'rgba(181, 125, 62, 0.14)';
+    ctx.beginPath();
+    ctx.arc(CX, CY, 378, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(165, 108, 52, 0.18)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(CX, CY, 364, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Beat timestamps
+    const b1 = beatTime(1);   // 0.3s: Bowl
+    const b3 = beatTime(3);   // 1.5s: Soup full (starts 0.9s, lasts 0.6s)
+    const b5 = beatTime(5);   // 2.7s: Noodles
+    const b7 = beatTime(7);   // 3.9s: Chashu
+    const b9 = beatTime(9);   // 5.1s: Half egg
+    const b10 = beatTime(10); // 5.7s: Nori
+    const b11 = beatTime(11); // 6.3s: Scallions
+    const b12 = beatTime(12); // 6.9s: All gently hop
+
+    // Calculate bowl overall expansion on every landing beat (2% for 0.15s)
+    const pulse =
+      landingPulse(t, b1, 0.02) +
+      landingPulse(t, b3, 0.02) +
+      landingPulse(t, b5, 0.02) +
+      landingPulse(t, b7, 0.02) +
+      landingPulse(t, b9, 0.02) +
+      landingPulse(t, b10, 0.02) +
+      landingPulse(t, b11, 0.02) +
+      landingPulse(t, b12, 0.035);
+
+    const bowlDrop = dropState(t, b1);
+
+    if (bowlDrop.visible) {
+      ctx.save();
+      ctx.translate(CX, CY);
+      ctx.scale(bowlDrop.scale * (1 + pulse), bowlDrop.scale * (1 + pulse));
+      ctx.globalAlpha = bowlDrop.alpha;
+
+      // Bowl shadow on table
+      ctx.fillStyle = 'rgba(84, 54, 24, 0.22)';
+      ctx.beginPath();
+      ctx.arc(10, 16, 314, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bowl outer rim (diameter 620 -> r=310, deep blue #27435A)
+      ctx.fillStyle = '#27435A';
+      ctx.beginPath();
+      ctx.arc(0, 0, 310, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ceramic rim subtle inner ring
+      ctx.strokeStyle = '#3B607D';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 290, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Bowl inner wall (diameter 540 -> r=270)
+      ctx.fillStyle = '#F5F0E4';
+      ctx.beginPath();
+      ctx.arc(0, 0, 270, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#EAE3D2';
+      ctx.beginPath();
+      ctx.arc(0, 0, 235, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Clip inside inner bowl for soup & contents
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, 266, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Beat 3: Soup (#B5652E) expands from center over 0.6s (0.9s -> 1.5s)
+      const soupP = out(span(t, b3 - 0.6, b3));
+      if (soupP > 0) {
+        const sr = 268 * soupP;
+        ctx.fillStyle = '#B5652E';
+        ctx.beginPath();
+        ctx.arc(0, 0, sr, 0, Math.PI * 2);
+        ctx.fill();
+        // Rich broth center sheen
+        ctx.fillStyle = '#C97A3E';
+        ctx.beginPath();
+        ctx.arc(-16, -18, sr * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+        // Tiny golden oil droplets (fixed positions)
+        if (soupP > 0.5) {
+          ctx.fillStyle = 'rgba(248, 212, 130, 0.36)';
+          const drops = [[-165, 110, 9], [140, -145, 7], [-120, -155, 8], [175, 95, 10], [-185, -35, 6], [115, 165, 8]];
+          for (const d of drops) {
+            ctx.beginPath();
+            ctx.arc(d[0] * soupP, d[1] * soupP, d[2], 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Beat 5: Noodles (9 curved lines, #F3DDA0, width 14)
+      const noodleDrop = dropState(t, b5);
+      if (noodleDrop.visible) {
+        ctx.save();
+        ctx.scale(noodleDrop.scale, noodleDrop.scale);
+        ctx.globalAlpha = bowlDrop.alpha * noodleDrop.alpha;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (let i = 0; i < NOODLES.length; i++) {
+          const pts = NOODLES[i];
+          // Shadow
+          ctx.strokeStyle = 'rgba(116, 68, 28, 0.35)';
+          ctx.lineWidth = 16;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1] + 5);
+          for (let j = 1; j < pts.length - 1; j++) {
+            const mx = (pts[j][0] + pts[j + 1][0]) / 2;
+            const my = (pts[j][1] + pts[j + 1][1]) / 2 + 5;
+            ctx.quadraticCurveTo(pts[j][0], pts[j][1] + 5, mx, my);
+          }
+          ctx.stroke();
+
+          // Noodle stroke
+          ctx.strokeStyle = '#F3DDA0';
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let j = 1; j < pts.length - 1; j++) {
+            const mx = (pts[j][0] + pts[j + 1][0]) / 2;
+            const my = (pts[j][1] + pts[j + 1][1]) / 2;
+            ctx.quadraticCurveTo(pts[j][0], pts[j][1], mx, my);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Beat 7: Chashu (2 slices)
+      const chashuDrop = dropState(t, b7);
+      if (chashuDrop.visible) {
+        ctx.save();
+        ctx.scale(chashuDrop.scale, chashuDrop.scale);
+        ctx.globalAlpha = bowlDrop.alpha * chashuDrop.alpha;
+        drawChashu(-112, -84, -0.35);
+        drawChashu(-132, 30, 0.25);
+        ctx.restore();
+      }
+
+      // Beat 9: Half Egg
+      const eggDrop = dropState(t, b9);
+      if (eggDrop.visible) {
+        ctx.save();
+        ctx.scale(eggDrop.scale, eggDrop.scale);
+        ctx.globalAlpha = bowlDrop.alpha * eggDrop.alpha;
+        drawHalfEgg(108, 86);
+        ctx.restore();
+      }
+
+      ctx.restore(); // end inner bowl clip
+
+      // Beat 10: Nori (2 dark green rectangles tucked at upper-right rim)
+      const noriDrop = dropState(t, b10);
+      if (noriDrop.visible) {
+        ctx.save();
+        ctx.scale(noriDrop.scale, noriDrop.scale);
+        ctx.globalAlpha = bowlDrop.alpha * noriDrop.alpha;
+        drawNori(124, -158, 0.42);
+        drawNori(176, -104, 0.78);
+        ctx.restore();
+      }
+
+      // Beat 11: Scallions (16 green onion rings)
+      const scallionDrop = dropState(t, b11);
+      if (scallionDrop.visible) {
+        ctx.save();
+        ctx.scale(scallionDrop.scale, scallionDrop.scale);
+        ctx.globalAlpha = bowlDrop.alpha * scallionDrop.alpha;
+        for (const s of SCALLIONS) {
+          ctx.save();
+          ctx.translate(s[0], s[1]);
+          ctx.rotate(s[3]);
+          ctx.fillStyle = '#4B8B3B';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s[2], s[2] * 0.82, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#D2E6B8';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s[2] * 0.48, s[2] * 0.38, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      ctx.restore(); // end bowl transform
+    }
+
+    // Beats 13-16 (t >= 7.2s): 3 gentle steam lines rising slowly
+    const steamAlpha = clamp((t - 7.1) / 0.5) * 0.52;
+    if (steamAlpha > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = '#FFFDF7';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      const steamXs = [CX - 95, CX, CX + 95];
+      for (let i = 0; i < 3; i++) {
+        const phase = ((t - 7.1) * 0.45 + i * 0.33) % 1;
+        const baseY = CY - 20 - phase * 110;
+        const alpha = Math.sin(phase * Math.PI) * steamAlpha;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(steamXs[i], baseY + 130);
+        ctx.bezierCurveTo(
+          steamXs[i] - 24, baseY + 85,
+          steamXs[i] + 24, baseY + 40,
+          steamXs[i] - 8, baseY
+        );
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Bottom 16-beat dot indicator
+    drawBeatBar(t);
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

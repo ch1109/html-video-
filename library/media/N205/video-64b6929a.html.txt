@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>片尾留一个钩子</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #E7DAC2; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function rrect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function drawPine(x, y, s) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.fillStyle = '#5C422E';
+    ctx.fillRect(-3, 8, 6, 12);
+    ctx.fillStyle = '#3B5E47';
+    ctx.beginPath();
+    ctx.moveTo(0, -24);
+    ctx.lineTo(-14, -4);
+    ctx.lineTo(14, -4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, -12);
+    ctx.lineTo(-18, 10);
+    ctx.lineTo(18, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawClockScene(t, openP, unrollP) {
+    // Warm wall & table (extends past stage edges even under 2.2x zoom)
+    ctx.fillStyle = '#E7DAC2';
+    ctx.fillRect(-600, -400, 3120, 1880);
+
+    // Subtle tabletop at y = 875
+    ctx.fillStyle = '#C9B391';
+    ctx.fillRect(-600, 875, 3120, 600);
+    ctx.fillStyle = '#B59C78';
+    ctx.fillRect(-600, 875, 3120, 10);
+
+    // Clock shadow on table
+    ctx.fillStyle = 'rgba(56, 36, 20, 0.22)';
+    ctx.beginPath();
+    ctx.ellipse(960, 886, 238, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clock body: width 420 (750..1170), height 640 (240..880), center (960, 560), dark brown #6A4227
+    const cx = 960;
+    // Top decorative crown arch
+    ctx.fillStyle = '#5B371F';
+    ctx.beginPath();
+    ctx.arc(cx, 330, 195, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#6A4227';
+    ctx.beginPath();
+    ctx.arc(cx, 336, 178, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Main wooden cabinet
+    ctx.fillStyle = '#6A4227';
+    rrect(750, 320, 420, 540, 18);
+    ctx.fill();
+    // Wood highlight left edge & shadow right edge
+    ctx.fillStyle = 'rgba(255, 226, 184, 0.10)';
+    rrect(762, 332, 34, 514, 10);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+    rrect(1124, 332, 34, 514, 10);
+    ctx.fill();
+
+    // Stepped wooden base (overlaps body by 18px)
+    ctx.fillStyle = '#56331C';
+    rrect(726, 842, 468, 42, 10);
+    ctx.fill();
+    ctx.fillStyle = '#472915';
+    rrect(712, 868, 496, 20, 6);
+    ctx.fill();
+
+    // Lower pendulum glass compartment
+    ctx.fillStyle = '#2B1C12';
+    rrect(850, 620, 220, 205, 14);
+    ctx.fill();
+    ctx.strokeStyle = '#8C5B38';
+    ctx.lineWidth = 6;
+    rrect(850, 620, 220, 205, 14);
+    ctx.stroke();
+
+    // Swinging pendulum (1 full swing per second)
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(854, 624, 212, 197, 12);
+    ctx.clip();
+    const pendAngle = Math.sin(t * Math.PI * 2) * 0.28;
+    ctx.translate(cx, 626);
+    ctx.rotate(pendAngle);
+    ctx.strokeStyle = '#C9A45C';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 142);
+    ctx.stroke();
+    ctx.fillStyle = '#D9B468';
+    ctx.beginPath();
+    ctx.arc(0, 146, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#F0D38E';
+    ctx.beginPath();
+    ctx.arc(-7, 139, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Clock face cavity (center 960, 440, diameter 300 -> r = 150)
+    const fy = 440;
+    const fr = 150;
+    // Brass outer bezel
+    ctx.fillStyle = '#B8924C';
+    ctx.beginPath();
+    ctx.arc(cx, fy, fr + 14, 0, Math.PI * 2);
+    ctx.fill();
+    // Dark recessed interior behind the clock face door
+    ctx.fillStyle = '#231710';
+    ctx.beginPath();
+    ctx.arc(cx, fy, fr, 0, Math.PI * 2);
+    ctx.fill();
+    // Subtle inner gear silhouettes in dark interior
+    ctx.strokeStyle = 'rgba(184, 146, 76, 0.22)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(cx - 56, fy - 42, 34, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + 52, fy + 44, 42, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Rolled paper scroll sitting inside cavity (visible once door opens)
+    if (openP > 0.05 && unrollP < 0.02) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, fy, fr - 4, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = '#E9D3A0';
+      rrect(cx - 18, fy - 62, 36, 124, 10);
+      ctx.fill();
+      ctx.fillStyle = '#C9AE74';
+      rrect(cx + 6, fy - 62, 12, 124, 6);
+      ctx.fill();
+      // Thin twine tying the scroll
+      ctx.fillStyle = '#8F482B';
+      ctx.fillRect(cx - 18, fy - 4, 36, 8);
+      ctx.restore();
+    }
+
+    // Clock face door hinged on LEFT edge (x = cx - fr = 810), opens via horizontal compression
+    const hingeX = cx - fr;
+    const doorScaleX = lerp(1, 0.08, smooth(openP));
+    ctx.save();
+    ctx.translate(hingeX, fy);
+    ctx.scale(doorScaleX, 1);
+    ctx.translate(fr, 0);
+
+    // Cream dial face
+    ctx.fillStyle = '#F7F1E1';
+    ctx.beginPath();
+    ctx.arc(0, 0, fr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#C9A45C';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(0, 0, fr - 3, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 12 tick marks only (no numbers)
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      const major = (i % 3 === 0);
+      const r1 = fr - (major ? 28 : 20);
+      const r2 = fr - 10;
+      ctx.strokeStyle = '#3A2A1E';
+      ctx.lineWidth = major ? 6 : 3.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+      ctx.stroke();
+    }
+
+    // Clock hands (running smoothly)
+    const secAng = (t * 6) * Math.PI / 180 - Math.PI / 2;
+    const minAng = (10 + t * 0.1) * 6 * Math.PI / 180 - Math.PI / 2;
+    const hrAng = (10 * 30 + 5) * Math.PI / 180 - Math.PI / 2;
+
+    // Hour hand
+    ctx.strokeStyle = '#2B2018';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(hrAng) * 72, Math.sin(hrAng) * 72);
+    ctx.stroke();
+
+    // Minute hand
+    ctx.lineWidth = 5.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(minAng) * 104, Math.sin(minAng) * 104);
+    ctx.stroke();
+
+    // Second hand
+    ctx.strokeStyle = '#B84A2C';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-Math.cos(secAng) * 20, -Math.sin(secAng) * 20);
+    ctx.lineTo(Math.cos(secAng) * 114, Math.sin(secAng) * 114);
+    ctx.stroke();
+
+    // Center cap
+    ctx.fillStyle = '#3A2A1E';
+    ctx.beginPath();
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Draw the half-unrolled yellowed map scroll in screen space centered at (960, 500)
+  // Expands from 60px width to 420px width, right half STILL rolled up!
+  function drawUnrollingScroll(unrollP) {
+    if (unrollP <= 0.005) return;
+    const p = out(unrollP);
+    const totalW = lerp(60, 420, p);
+    const h = 290;
+    const rollW = 68;
+    const flatW = Math.max(0, totalW - rollW);
+    const leftX = 960 - totalW / 2;
+    const topY = 500 - h / 2;
+
+    ctx.save();
+    // Soft drop shadow
+    ctx.fillStyle = 'rgba(20, 14, 10, 0.34)';
+    rrect(leftX + 10, topY + 14, totalW, h, 14);
+    ctx.fill();
+
+    // Flat unrolled left portion of yellowed paper (#E9D3A0)
+    if (flatW > 2) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(leftX, topY, flatW + 24, h, [10, 0, 0, 10]);
+      ctx.clip();
+
+      ctx.fillStyle = '#E9D3A0';
+      ctx.fillRect(leftX, topY, flatW + 24, h);
+      // Slight aged border vignette
+      ctx.strokeStyle = '#C9AE76';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(leftX + 14, topY + 14, 380, h - 28);
+
+      // Map content inside left half (dashed route, red X, two little trees)
+      // Dashed route path
+      ctx.strokeStyle = '#6E4C2E';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.setLineDash([12, 11]);
+      ctx.beginPath();
+      ctx.moveTo(leftX + 46, topY + 215);
+      ctx.bezierCurveTo(leftX + 115, topY + 195, leftX + 145, topY + 115, leftX + 235, topY + 118);
+      ctx.lineTo(leftX + 340, topY + 138);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Two small pine trees
+      drawPine(leftX + 94, topY + 110, 1.05);
+      drawPine(leftX + 142, topY + 132, 0.85);
+
+      // Bold Red X marker
+      const rx = leftX + 238, ry = topY + 118;
+      ctx.strokeStyle = '#C4532D';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(rx - 18, ry - 18);
+      ctx.lineTo(rx + 18, ry + 18);
+      ctx.moveTo(rx + 18, ry - 18);
+      ctx.lineTo(rx - 18, ry + 18);
+      ctx.stroke();
+
+      // Inner shadow cast by the rolled right side
+      const grad = ctx.createLinearGradient(leftX + flatW - 36, 0, leftX + flatW + 4, 0);
+      grad.addColorStop(0, 'rgba(92, 64, 34, 0)');
+      grad.addColorStop(1, 'rgba(92, 64, 34, 0.34)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(leftX + flatW - 36, topY, 40, h);
+
+      ctx.restore();
+    }
+
+    // Right rolled-up cylinder (clearly showing the right half is STILL rolled up!)
+    const rollX = leftX + flatW;
+    const rollGrad = ctx.createLinearGradient(rollX, 0, rollX + rollW, 0);
+    rollGrad.addColorStop(0, '#D4B97E');
+    rollGrad.addColorStop(0.35, '#F5E4BA');
+    rollGrad.addColorStop(0.75, '#D2B476');
+    rollGrad.addColorStop(1, '#AE8E52');
+    ctx.fillStyle = rollGrad;
+    rrect(rollX, topY - 6, rollW, h + 12, 16);
+    ctx.fill();
+
+    // Top & bottom spiral roll end caps to emphasize curled paper
+    ctx.fillStyle = '#B8985C';
+    ctx.beginPath();
+    ctx.ellipse(rollX + rollW / 2, topY - 4, rollW / 2 - 4, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#7C5D32';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(rollX + rollW / 2, topY - 4, rollW / 2 - 14, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(rollX + rollW / 2, topY - 4, rollW / 2 - 24, 3, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // 2.5-4.0s: door opens & camera zooms 1.0 -> 2.2 centered at (960, 440)
+    const openP = span(t, 2.5, 3.6);
+    const zoomP = smooth(span(t, 2.6, 4.0));
+    const zoom = lerp(1.0, 2.2, zoomP);
+
+    // 4.0-5.3s: paper scroll unrolls half-way (60 -> 420) and holds still 5.3-6.0s
+    const unrollP = span(t, 4.0, 5.25);
+
+    // 6.0-6.35s: crossfade to dark end-card #1F2A2C
+    const darkP = smooth(span(t, 6.0, 6.35));
+
+    if (darkP < 0.999) {
+      ctx.save();
+      // Zoom centered around (960, 440) shifted smoothly toward screen center (960, 500)
+      const targetY = lerp(440, 500, zoomP);
+      ctx.translate(960, targetY);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-960, -440);
+      drawClockScene(t, openP, unrollP);
+      ctx.restore();
+
+      // Top-left label during 0-2.5s ("这一集：钟修好了")
+      const labelAlpha = 1 - smooth(span(t, 2.4, 2.8));
+      if (labelAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = labelAlpha;
+        ctx.fillStyle = '#3E2A1C';
+        ctx.font = '700 48px "PingFang SC", "Noto Sans SC", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('这一集：钟修好了', 130, 145);
+        ctx.restore();
+      }
+
+      // Half-unrolled map scroll
+      drawUnrollingScroll(unrollP);
+    }
+
+    // Dark end card (6.0-9.0s)
+    if (darkP > 0.001) {
+      ctx.save();
+      ctx.globalAlpha = darkP;
+      ctx.fillStyle = '#1F2A2C';
+      ctx.fillRect(-20, -20, 1960, 1120);
+      ctx.restore();
+
+      // Two-line hook text appears 6.15-6.45s, then 100% static for 2.55s (6.45-9.0s)
+      const textP = out(span(t, 6.15, 6.45));
+      if (textP > 0.005) {
+        ctx.save();
+        ctx.globalAlpha = textP;
+        const dy = (1 - textP) * 16;
+
+        // Line 1: "下一集" (52px, #C9B68A)
+        ctx.fillStyle = '#C9B68A';
+        ctx.font = '600 52px "PingFang SC", "Noto Sans SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('下一集', 960, 445 + dy);
+
+        // Line 2: "纸条是谁留的" (100px, #F2EADB), gap 40px below Line 1
+        ctx.fillStyle = '#F2EADB';
+        ctx.font = '700 100px "PingFang SC", "Noto Sans SC", sans-serif';
+        ctx.fillText('纸条是谁留的', 960, 561 + dy);
+
+        // Thin rule below
+        ctx.fillStyle = '#C9B68A';
+        const lineW = 280 * textP;
+        ctx.fillRect(960 - lineW / 2, 655 + dy, lineW, 3);
+        ctx.restore();
+      }
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

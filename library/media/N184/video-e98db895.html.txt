@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>叠化看时间过去</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EFE6D2; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 8;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const s2Canvas = document.createElement("canvas");
+  s2Canvas.width = 1920;
+  s2Canvas.height = 1080;
+  const s2 = s2Canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r);
+    g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r);
+    g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+
+  // 共享结构坐标常量：窗、书桌、椅子在两个场景中完全一致
+  const WIN = { cx: 960, cy: 380, w: 720, h: 480, frame: 24 };
+  const DESK = { x1: 260, x2: 1660, y: 800, h: 36 };
+  const CHAIR = { cx: 960, baseY: 900, topExpose: 120 }; // 露出到 y=780
+
+  function drawWindowFrame(g, isWinter) {
+    const x = WIN.cx - WIN.w / 2;
+    const y = WIN.cy - WIN.h / 2;
+    const f = WIN.frame;
+
+    // 窗框外阴影
+    g.fillStyle = isWinter ? "rgba(15, 22, 34, 0.35)" : "rgba(110, 95, 72, 0.18)";
+    g.fillRect(x - 10, y + 10, WIN.w + 20, WIN.h + 16);
+
+    // 十字窗格
+    const frameColor = isWinter ? "#D9DEE4" : "#FAF6EE";
+    const innerShade = isWinter ? "#B5C0CC" : "#DFD5C3";
+    g.fillStyle = frameColor;
+    // 竖格
+    g.fillRect(WIN.cx - 10, y + f - 10, 20, WIN.h - f * 2 + 20);
+    // 横格
+    g.fillRect(x + f - 10, WIN.cy - 10, WIN.w - f * 2 + 20, 20);
+
+    // 窗格内暗边
+    g.fillStyle = innerShade;
+    g.fillRect(WIN.cx + 6, y + f - 10, 4, WIN.h - f * 2 + 20);
+    g.fillRect(x + f - 10, WIN.cy + 6, WIN.w - f * 2 + 20, 4);
+
+    // 外框四边（相接处重叠 >= 10px）
+    g.fillStyle = frameColor;
+    g.fillRect(x, y, WIN.w, f); // 上
+    g.fillRect(x, y + WIN.h - f, WIN.w, f); // 下
+    g.fillRect(x, y, f, WIN.h); // 左
+    g.fillRect(x + WIN.w - f, y, f, WIN.h); // 右
+
+    // 窗台厚板
+    g.fillStyle = isWinter ? "#CFD6DF" : "#F3ECE0";
+    g.fillRect(x - 24, y + WIN.h - 4, WIN.w + 48, 28);
+    g.fillStyle = isWinter ? "#9AA6B5" : "#D1C5B0";
+    g.fillRect(x - 24, y + WIN.h + 18, WIN.w + 48, 8);
+  }
+
+  function drawDeskAndChair(g, isWinter) {
+    // 椅背（在书桌前下方，顶部露出 120 至 y=780）
+    // 先画桌腿（在书桌下方延伸到画面外）
+    const legColor = isWinter ? "#4B3322" : "#563A26";
+    const deskTop = isWinter ? "#5D3F2A" : "#6B4A32";
+    const deskEdge = isWinter ? "#3F291B" : "#4E3422";
+
+    g.fillStyle = legColor;
+    g.fillRect(DESK.x1 + 50, DESK.y + DESK.h - 12, 44, 300);
+    g.fillRect(DESK.x2 - 94, DESK.y + DESK.h - 12, 44, 300);
+
+    // 桌下横档
+    g.fillStyle = deskEdge;
+    g.fillRect(DESK.x1 + 80, DESK.y + DESK.h + 44, DESK.x2 - DESK.x1 - 160, 22);
+
+    // 桌面
+    g.fillStyle = deskTop;
+    g.fillRect(DESK.x1, DESK.y, DESK.x2 - DESK.x1, DESK.h);
+    g.fillStyle = deskEdge;
+    g.fillRect(DESK.x1, DESK.y + DESK.h - 8, DESK.x2 - DESK.x1, 8);
+
+    // 桌面高光边
+    g.fillStyle = isWinter ? "rgba(255, 224, 175, 0.14)" : "rgba(255, 248, 232, 0.22)";
+    g.fillRect(DESK.x1, DESK.y, DESK.x2 - DESK.x1, 5);
+
+    // 椅背（中心 x=960，从 y=780 向下延伸到 y=1100，刚好在 (960, 900) 上方露出 120）
+    const chairTop = CHAIR.baseY - CHAIR.topExpose; // 780
+    const chairW = 240;
+    const chairX = CHAIR.cx - chairW / 2;
+    const chairWood = isWinter ? "#573C29" : "#7B553A";
+    const chairDark = isWinter ? "#3A271B" : "#593C27";
+
+    // 左右立柱
+    g.fillStyle = chairWood;
+    roundRect(g, chairX, chairTop, 28, 320, 10);
+    g.fill();
+    roundRect(g, chairX + chairW - 28, chairTop, 28, 320, 10);
+    g.fill();
+
+    // 顶部横梁（重叠立柱 >= 10px）
+    g.fillStyle = chairWood;
+    roundRect(g, chairX - 6, chairTop, chairW + 12, 34, 10);
+    g.fill();
+    g.fillStyle = chairDark;
+    g.fillRect(chairX, chairTop + 28, chairW, 6);
+
+    // 椅背三条竖板
+    g.fillStyle = chairWood;
+    g.fillRect(CHAIR.cx - 64, chairTop + 24, 24, 290);
+    g.fillRect(CHAIR.cx - 12, chairTop + 24, 24, 290);
+    g.fillRect(CHAIR.cx + 40, chairTop + 24, 24, 290);
+
+    // 中间横档
+    g.fillStyle = chairDark;
+    g.fillRect(chairX + 18, CHAIR.baseY + 20, chairW - 36, 22);
+  }
+
+  function drawSummerScene(g) {
+    // 墙面画到画面外
+    g.fillStyle = "#EFE6D2";
+    g.fillRect(-20, -20, 1960, 1120);
+
+    // 墙脚踢脚线
+    g.fillStyle = "#DFD3BC";
+    g.fillRect(-20, 960, 1960, 140);
+    g.fillStyle = "#CBBCA2";
+    g.fillRect(-20, 954, 1960, 12);
+
+    // 淡淡的夏日斜阳投在墙面
+    g.fillStyle = "rgba(255, 247, 224, 0.45)";
+    g.beginPath();
+    g.moveTo(600, 140);
+    g.lineTo(1320, 140);
+    g.lineTo(1540, 810);
+    g.lineTo(780, 810);
+    g.closePath();
+    g.fill();
+
+    // 窗外景色（裁剪在窗内）
+    const wx = WIN.cx - WIN.w / 2 + WIN.frame;
+    const wy = WIN.cy - WIN.h / 2 + WIN.frame;
+    const ww = WIN.w - WIN.frame * 2;
+    const wh = WIN.h - WIN.frame * 2;
+
+    g.save();
+    g.beginPath();
+    g.rect(wx, wy, ww, wh);
+    g.clip();
+
+    // 夏日晴空
+    const sky = g.createLinearGradient(0, wy, 0, wy + wh);
+    sky.addColorStop(0, "#9CCBE3");
+    sky.addColorStop(1, "#D8ECF4");
+    g.fillStyle = sky;
+    g.fillRect(wx - 10, wy - 10, ww + 20, wh + 20);
+
+    // 远山
+    g.fillStyle = "#A2C2A4";
+    g.beginPath();
+    g.moveTo(wx - 10, wy + wh + 10);
+    g.lineTo(wx - 10, wy + wh - 110);
+    g.quadraticCurveTo(wx + 190, wy + wh - 175, wx + 410, wy + wh - 105);
+    g.quadraticCurveTo(wx + 560, wy + wh - 150, wx + ww + 10, wy + wh - 90);
+    g.lineTo(wx + ww + 10, wy + wh + 10);
+    g.closePath();
+    g.fill();
+
+    // 树干
+    g.fillStyle = "#70533C";
+    g.fillRect(wx + 240, wy + 250, 34, 210);
+    g.fillRect(wx + 470, wy + 290, 26, 170);
+
+    // 绿树：三个重叠的圆 #6E9A5B 配明暗层
+    const circles = [
+      { x: wx + 185, y: wy + 270, r: 108, c: "#5F8A4D" },
+      { x: wx + 325, y: wy + 280, r: 112, c: "#5F8A4D" },
+      { x: wx + 258, y: wy + 195, r: 118, c: "#6E9A5B" }
+    ];
+    for (const c of circles) {
+      g.fillStyle = c.c;
+      g.beginPath();
+      g.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      g.fill();
+    }
+    // 亮面叶团
+    g.fillStyle = "#84AF6F";
+    g.beginPath();
+    g.arc(wx + 235, wy + 168, 56, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.arc(wx + 162, wy + 242, 42, 0, Math.PI * 2);
+    g.fill();
+
+    // 右侧小树冠
+    g.fillStyle = "#6E9A5B";
+    g.beginPath();
+    g.arc(wx + 485, wy + 260, 82, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.arc(wx + 555, wy + 290, 70, 0, Math.PI * 2);
+    g.fill();
+
+    g.restore();
+
+    drawWindowFrame(g, false);
+    drawDeskAndChair(g, false);
+
+    // 桌上物品：左侧白稿纸 (700, 780) 宽 260
+    const px = 700 - 130;
+    const py = 766;
+    // 纸叠阴影
+    g.fillStyle = "rgba(60, 42, 26, 0.2)";
+    g.fillRect(px + 8, 794, 260, 10);
+    // 底层纸
+    g.fillStyle = "#E6E0D3";
+    g.fillRect(px + 4, py + 14, 256, 22);
+    // 中层纸
+    g.fillStyle = "#F2EDE3";
+    g.fillRect(px - 2, py + 7, 258, 22);
+    // 顶层白稿纸
+    g.fillStyle = "#FCFBF7";
+    g.fillRect(px, py, 260, 22);
+    // 纸边线条纹理
+    g.fillStyle = "#D4CCB8";
+    g.fillRect(px, py + 20, 260, 3);
+    g.fillRect(px + 4, py + 27, 256, 2);
+    g.fillRect(px + 4, py + 33, 256, 2);
+    // 稿纸上的钢笔
+    g.fillStyle = "#2E4049";
+    roundRect(g, px + 140, py - 8, 108, 10, 4);
+    g.fill();
+    g.fillStyle = "#C49A45";
+    g.fillRect(px + 205, py - 8, 12, 10);
+
+    // 右侧冰茶 (1180, 800)
+    const tx = 1180;
+    const ty = 800;
+    // 杯底阴影
+    g.fillStyle = "rgba(60, 42, 26, 0.22)";
+    g.beginPath();
+    g.ellipse(tx, ty + 2, 46, 8, 0, 0, Math.PI * 2);
+    g.fill();
+    // 吸管
+    g.strokeStyle = "#D96A4A";
+    g.lineWidth = 8;
+    g.beginPath();
+    g.moveTo(tx + 12, ty - 20);
+    g.lineTo(tx + 34, ty - 148);
+    g.stroke();
+    // 玻璃杯轮廓
+    g.fillStyle = "rgba(235, 246, 250, 0.65)";
+    g.beginPath();
+    g.moveTo(tx - 40, ty - 118);
+    g.lineTo(tx + 40, ty - 118);
+    g.lineTo(tx + 32, ty);
+    g.lineTo(tx - 32, ty);
+    g.closePath();
+    g.fill();
+    // 琥珀色冰茶液体
+    g.fillStyle = "#C97A2B";
+    g.beginPath();
+    g.moveTo(tx - 35, ty - 92);
+    g.lineTo(tx + 35, ty - 92);
+    g.lineTo(tx + 29, ty - 8);
+    g.lineTo(tx - 29, ty - 8);
+    g.closePath();
+    g.fill();
+    // 冰块两块
+    g.fillStyle = "rgba(246, 252, 255, 0.72)";
+    g.fillRect(tx - 22, ty - 82, 20, 18);
+    g.fillRect(tx + 4, ty - 70, 18, 16);
+    // 柠檬片
+    g.fillStyle = "#F0CA50";
+    g.beginPath();
+    g.arc(tx - 10, ty - 92, 16, Math.PI, Math.PI * 2);
+    g.fill();
+    // 玻璃高光竖条
+    g.fillStyle = "rgba(255, 255, 255, 0.55)";
+    g.fillRect(tx - 28, ty - 110, 7, 94);
+  }
+
+  function drawWinterScene(g) {
+    // 冬天深灰蓝墙面 #3C4654
+    g.fillStyle = "#3C4654";
+    g.fillRect(-20, -20, 1960, 1120);
+
+    // 墙脚踢脚线
+    g.fillStyle = "#2E3743";
+    g.fillRect(-20, 960, 1960, 140);
+    g.fillStyle = "#232B35";
+    g.fillRect(-20, 954, 1960, 12);
+
+    // 窗外冬夜景色
+    const wx = WIN.cx - WIN.w / 2 + WIN.frame;
+    const wy = WIN.cy - WIN.h / 2 + WIN.frame;
+    const ww = WIN.w - WIN.frame * 2;
+    const wh = WIN.h - WIN.frame * 2;
+
+    g.save();
+    g.beginPath();
+    g.rect(wx, wy, ww, wh);
+    g.clip();
+
+    // 深蓝夜空 #1D2B44
+    g.fillStyle = "#1D2B44";
+    g.fillRect(wx - 10, wy - 10, ww + 20, wh + 20);
+
+    // 固定星星数组
+    const stars = [
+      [80, 62, 3], [190, 44, 2.5], [310, 90, 2], [440, 52, 3],
+      [560, 88, 2.5], [140, 140, 2], [510, 155, 2], [610, 48, 3]
+    ];
+    g.fillStyle = "#DCE6F5";
+    for (const [sx, sy, sr] of stars) {
+      g.beginPath();
+      g.arc(wx + sx, wy + sy, sr, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 弯月
+    g.fillStyle = "#EDE5C8";
+    g.beginPath();
+    g.arc(wx + 530, wy + 105, 28, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#1D2B44";
+    g.beginPath();
+    g.arc(wx + 542, wy + 98, 24, 0, Math.PI * 2);
+    g.fill();
+
+    // 远方雪坡
+    g.fillStyle = "#B8C7D9";
+    g.beginPath();
+    g.moveTo(wx - 10, wy + wh + 10);
+    g.lineTo(wx - 10, wy + wh - 105);
+    g.quadraticCurveTo(wx + 200, wy + wh - 165, wx + 420, wy + wh - 100);
+    g.quadraticCurveTo(wx + 570, wy + wh - 140, wx + ww + 10, wy + wh - 85);
+    g.lineTo(wx + ww + 10, wy + wh + 10);
+    g.closePath();
+    g.fill();
+
+    // 冬夜光秃树枝
+    g.strokeStyle = "#2E3B4E";
+    g.lineCap = "round";
+    g.lineWidth = 14;
+    g.beginPath();
+    g.moveTo(wx + 256, wy + wh);
+    g.lineTo(wx + 256, wy + 225);
+    g.stroke();
+    g.lineWidth = 8;
+    g.beginPath();
+    g.moveTo(wx + 256, wy + 290);
+    g.lineTo(wx + 190, wy + 225);
+    g.moveTo(wx + 256, wy + 260);
+    g.lineTo(wx + 325, wy + 205);
+    g.moveTo(wx + 256, wy + 230);
+    g.lineTo(wx + 230, wy + 170);
+    g.stroke();
+
+    // 固定飘雪点
+    const snows = [
+      [75, 190, 4], [160, 260, 3], [295, 140, 4], [380, 230, 3.5],
+      [460, 195, 4], [585, 245, 3], [115, 340, 3.5], [415, 330, 4]
+    ];
+    g.fillStyle = "rgba(235, 243, 252, 0.8)";
+    for (const [sx, sy, sr] of snows) {
+      g.beginPath();
+      g.arc(wx + sx, wy + sy, sr, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 窗台积雪，厚 26
+    g.fillStyle = "#E8EFF6";
+    g.beginPath();
+    g.moveTo(wx - 10, wy + wh + 4);
+    g.lineTo(wx - 10, wy + wh - 24);
+    g.quadraticCurveTo(wx + 160, wy + wh - 34, wx + 330, wy + wh - 24);
+    g.quadraticCurveTo(wx + 510, wy + wh - 32, wx + ww + 10, wy + wh - 22);
+    g.lineTo(wx + ww + 10, wy + wh + 4);
+    g.closePath();
+    g.fill();
+
+    g.restore();
+
+    drawWindowFrame(g, true);
+
+    // 窗外横档外侧积雪小条
+    g.fillStyle = "#E8EFF6";
+    roundRect(g, wx + 2, WIN.cy - 18, ww - 4, 12, 6);
+    g.fill();
+
+    // 台灯投射的暖黄椭圆光（画在墙和桌上，灯口正下方）
+    const glow = g.createRadialGradient(1180, 675, 20, 1180, 725, 420);
+    glow.addColorStop(0, "rgba(255, 214, 138, 0.42)");
+    glow.addColorStop(0.55, "rgba(240, 174, 86, 0.16)");
+    glow.addColorStop(1, "rgba(240, 174, 86, 0)");
+    g.fillStyle = glow;
+    g.beginPath();
+    g.ellipse(1180, 720, 440, 260, 0, 0, Math.PI * 2);
+    g.fill();
+
+    drawDeskAndChair(g, true);
+
+    // 台灯照在桌面上的椭圆暖光
+    const deskGlow = g.createRadialGradient(1180, 800, 15, 1180, 800, 340);
+    deskGlow.addColorStop(0, "rgba(255, 224, 156, 0.38)");
+    deskGlow.addColorStop(1, "rgba(255, 224, 156, 0)");
+    g.fillStyle = deskGlow;
+    g.fillRect(DESK.x1, DESK.y, DESK.x2 - DESK.x1, DESK.h);
+
+    // 桌上装订好的厚书：中心 (700, 780)，宽 260
+    const bx = 700 - 130;
+    const by = 742;
+    // 书底阴影
+    g.fillStyle = "rgba(18, 22, 30, 0.4)";
+    g.fillRect(bx + 8, 794, 260, 10);
+    // 书底硬壳
+    g.fillStyle = "#692B2B";
+    roundRect(g, bx, by + 44, 260, 14, 4);
+    g.fill();
+    // 书页切口
+    g.fillStyle = "#EDE4CE";
+    g.fillRect(bx + 12, by + 12, 240, 34);
+    g.fillStyle = "#D4C6A8";
+    g.fillRect(bx + 12, by + 22, 240, 3);
+    g.fillRect(bx + 12, by + 32, 240, 3);
+    // 书顶硬壳
+    g.fillStyle = "#843636";
+    roundRect(g, bx, by, 260, 16, 4);
+    g.fill();
+    // 书脊包边与金色装饰条
+    g.fillStyle = "#692B2B";
+    roundRect(g, bx, by, 26, 58, 6);
+    g.fill();
+    g.fillStyle = "#D9A852";
+    g.fillRect(bx + 4, by + 14, 18, 5);
+    g.fillRect(bx + 4, by + 39, 18, 5);
+    // 红色书签带
+    g.fillStyle = "#C8432B";
+    g.beginPath();
+    g.moveTo(bx + 206, by + 44);
+    g.lineTo(bx + 220, by + 44);
+    g.lineTo(bx + 220, by + 76);
+    g.lineTo(bx + 213, by + 68);
+    g.lineTo(bx + 206, by + 76);
+    g.closePath();
+    g.fill();
+
+    // 台灯在 (1180, 800)
+    const lx = 1180;
+    const ly = 800;
+    // 底座
+    g.fillStyle = "#4A3A2C";
+    roundRect(g, lx - 56, ly - 18, 112, 20, 8);
+    g.fill();
+    // 灯柱（重叠底座和灯罩 >= 10px）
+    g.fillStyle = "#B68C48";
+    g.fillRect(lx - 8, ly - 175, 16, 168);
+    // 灯口暖光锥（从灯罩底口精准向下）
+    const cone = g.createLinearGradient(lx, ly - 140, lx, ly + 8);
+    cone.addColorStop(0, "rgba(255, 222, 146, 0.55)");
+    cone.addColorStop(1, "rgba(255, 222, 146, 0.04)");
+    g.fillStyle = cone;
+    g.beginPath();
+    g.moveTo(lx - 78, ly - 140);
+    g.lineTo(lx + 78, ly - 140);
+    g.lineTo(lx + 165, ly);
+    g.lineTo(lx - 165, ly);
+    g.closePath();
+    g.fill();
+    // 灯罩 #D98A3A
+    g.fillStyle = "#D98A3A";
+    g.beginPath();
+    g.moveTo(lx - 52, ly - 235);
+    g.lineTo(lx + 52, ly - 235);
+    g.lineTo(lx + 86, ly - 138);
+    g.lineTo(lx - 86, ly - 138);
+    g.closePath();
+    g.fill();
+    // 灯罩暗面与亮面层次
+    g.fillStyle = "#BA6E28";
+    g.beginPath();
+    g.moveTo(lx + 16, ly - 235);
+    g.lineTo(lx + 52, ly - 235);
+    g.lineTo(lx + 86, ly - 138);
+    g.lineTo(lx + 36, ly - 138);
+    g.closePath();
+    g.fill();
+    // 灯罩底口亮边
+    g.fillStyle = "#F7D996";
+    g.fillRect(lx - 80, ly - 142, 160, 6);
+  }
+
+  // 预先绘制两个静态场景，叠化时保证底图始终 100% 不透明，上层平滑盖入
+  const s1Canvas = document.createElement("canvas");
+  s1Canvas.width = 1920;
+  s1Canvas.height = 1080;
+  drawSummerScene(s1Canvas.getContext("2d"));
+  drawWinterScene(s2);
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.setLineDash([]);
+
+    // 场景一始终完整绘制，避免中间发灰露底
+    ctx.drawImage(s1Canvas, 0, 0);
+
+    // 2.6–4.6 秒场景二以先慢后快再慢的透明度叠上去
+    const p = easeInOut(span(t, 2.6, 4.6));
+    if (p > 0) {
+      ctx.globalAlpha = p;
+      ctx.drawImage(s2Canvas, 0, 0);
+      ctx.globalAlpha = 1;
+    }
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

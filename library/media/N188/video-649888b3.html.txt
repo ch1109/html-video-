@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>两人之间换焦点</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #CFC3B1; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const easeInOut = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawBackground() {
+    // 暖灰墙 #CFC3B1（画到画面外）
+    ctx.fillStyle = "#CFC3B1";
+    ctx.fillRect(-80, -80, 2080, 1240);
+
+    // 墙面踢脚线与地面
+    ctx.fillStyle = "#A99B87";
+    ctx.fillRect(-80, 820, 2080, 340);
+    ctx.fillStyle = "#B8AA96";
+    ctx.fillRect(-80, 804, 2080, 24);
+
+    // 深色木门（在男人身后）
+    const dx = 1230, dy = 210, dw = 310, dh = 620;
+    // 门框
+    ctx.fillStyle = "#4D3729";
+    ctx.fillRect(dx - 24, dy - 24, dw + 48, dh + 36);
+    // 门板
+    ctx.fillStyle = "#634634";
+    ctx.fillRect(dx, dy, dw, dh);
+    // 门板凹凸线框
+    ctx.fillStyle = "#543B2C";
+    ctx.fillRect(dx + 34, dy + 42, dw - 68, 220);
+    ctx.fillRect(dx + 34, dy + 296, dw - 68, 260);
+    ctx.fillStyle = "#6E4F3B";
+    ctx.fillRect(dx + 44, dy + 52, dw - 88, 200);
+    ctx.fillRect(dx + 44, dy + 306, dw - 88, 240);
+    // 门把手
+    ctx.fillStyle = "#B89A63";
+    ctx.beginPath();
+    ctx.arc(dx + 42, dy + 324, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 小桌在 (1180, 760)
+    const tx = 1180, ty = 760;
+    ctx.fillStyle = "#5A4030";
+    ctx.fillRect(tx - 105, ty + 14, 18, 220);
+    ctx.fillRect(tx + 87, ty + 14, 18, 220);
+    // 桌面
+    ctx.fillStyle = "#73533E";
+    roundRect(tx - 125, ty, 250, 22, 5);
+    ctx.fill();
+    ctx.fillStyle = "#573E2E";
+    ctx.fillRect(tx - 125, ty + 16, 250, 6);
+  }
+
+  function drawMan(envProgress) {
+    // 男人：全身，中心 (1380, 600)，高 460（头顶 y=370 到脚底 y=830）
+    const cx = 1380;
+    const footY = 830;
+    const hipY = 640;
+    const shoulderY = 486;
+
+    // 脚下影子
+    ctx.fillStyle = "rgba(45, 38, 30, 0.24)";
+    ctx.beginPath();
+    ctx.ellipse(cx, footY + 4, 62, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 腿（灰西装裤 #5A626B）
+    ctx.fillStyle = "#5A626B";
+    ctx.fillRect(cx - 34, hipY - 10, 28, 190);
+    ctx.fillRect(cx + 6, hipY - 10, 28, 190);
+    // 皮鞋
+    ctx.fillStyle = "#2E2A28";
+    roundRect(cx - 44, footY - 18, 42, 20, 7);
+    ctx.fill();
+    roundRect(cx + 2, footY - 18, 42, 20, 7);
+    ctx.fill();
+
+    // 左臂自然垂下
+    ctx.fillStyle = "#626A74";
+    roundRect(cx + 42, shoulderY + 6, 26, 152, 12);
+    ctx.fill();
+    ctx.fillStyle = "#DFB390";
+    ctx.beginPath();
+    ctx.arc(cx + 55, shoulderY + 160, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 灰西装躯干 #6E7680
+    ctx.fillStyle = "#6E7680";
+    ctx.beginPath();
+    ctx.moveTo(cx - 56, shoulderY);
+    ctx.lineTo(cx + 56, shoulderY);
+    ctx.lineTo(cx + 46, hipY + 18);
+    ctx.lineTo(cx - 46, hipY + 18);
+    ctx.closePath();
+    ctx.fill();
+    // 衬衫领口与领带
+    ctx.fillStyle = "#ECE9E2";
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, shoulderY);
+    ctx.lineTo(cx + 18, shoulderY);
+    ctx.lineTo(cx, shoulderY + 56);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#3E4752";
+    ctx.beginPath();
+    ctx.moveTo(cx - 6, shoulderY + 12);
+    ctx.lineTo(cx + 6, shoulderY + 12);
+    ctx.lineTo(cx + 4, shoulderY + 66);
+    ctx.lineTo(cx, shoulderY + 76);
+    ctx.lineTo(cx - 4, shoulderY + 66);
+    ctx.closePath();
+    ctx.fill();
+    // 西装暗面
+    ctx.fillStyle = "#5E6670";
+    ctx.fillRect(cx + 18, shoulderY + 2, 32, 166);
+
+    // 脖子与头
+    ctx.fillStyle = "#CFA380";
+    ctx.fillRect(cx - 14, shoulderY - 34, 28, 40);
+    ctx.fillStyle = "#E4BA98";
+    ctx.beginPath();
+    ctx.ellipse(cx, shoulderY - 68, 36, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // 短发
+    ctx.fillStyle = "#2E2B28";
+    ctx.beginPath();
+    ctx.arc(cx, shoulderY - 76, 38, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.closePath();
+    ctx.fill();
+    // 五官（清晰时可见严肃平直的表情）
+    ctx.fillStyle = "#2D2926";
+    ctx.beginPath();
+    ctx.arc(cx - 13, shoulderY - 70, 3.5, 0, Math.PI * 2);
+    ctx.arc(cx + 10, shoulderY - 70, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#5E4335";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, shoulderY - 46);
+    ctx.lineTo(cx + 8, shoulderY - 46);
+    ctx.stroke();
+
+    // 右臂动作：把米白信封放到 (1180, 760) 小桌上，再微收一点
+    const putP = easeInOut(clamp(envProgress));
+    const handStartX = cx - 64;
+    const handStartY = shoulderY + 132;
+    const handEndX = 1196;
+    const handEndY = 744;
+    const hx = handStartX + (handEndX - handStartX) * putP;
+    const hy = handStartY + (handEndY - handStartY) * putP - Math.sin(putP * Math.PI) * 26;
+
+    const shX = cx - 48;
+    const shY = shoulderY + 16;
+    const elbowX = (shX + hx) * 0.5 + 16;
+    const elbowY = (shY + hy) * 0.5 + 32;
+
+    ctx.strokeStyle = "#6E7680";
+    ctx.lineWidth = 26;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(shX, shY);
+    ctx.lineTo(elbowX, elbowY);
+    ctx.lineTo(hx, hy);
+    ctx.stroke();
+
+    // 手
+    ctx.fillStyle = "#E4BA98";
+    ctx.beginPath();
+    ctx.arc(hx, hy, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 米白信封（随手移动并稳稳落在小桌 (1180, 760) 上）
+    const envX = putP >= 0.99 ? 1180 : hx - 16;
+    const envY = putP >= 0.99 ? 752 : hy + 8;
+    const envRot = (1 - putP) * -0.25;
+
+    ctx.save();
+    ctx.translate(envX, envY);
+    ctx.rotate(envRot);
+    ctx.fillStyle = "#F5EFE2";
+    ctx.fillRect(-38, -22, 76, 42);
+    ctx.strokeStyle = "#C8BDA8";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(-38, -22, 76, 42);
+    // 信封折线
+    ctx.beginPath();
+    ctx.moveTo(-38, -22);
+    ctx.lineTo(0, 4);
+    ctx.lineTo(38, -22);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawWoman(eyeDrop) {
+    // 女人：前景左侧，侧脸朝右，头中心 (520, 480)，高 560（从约 y=320 到 y=1080 下方）
+    const hx = 520;
+    const hy = 480;
+
+    // 暗红上衣 #8E3B36（肩胸与身体画到画面下方）
+    ctx.fillStyle = "#8E3B36";
+    ctx.beginPath();
+    ctx.moveTo(310, 1120);
+    ctx.lineTo(350, 760);
+    ctx.quadraticCurveTo(400, 690, 520, 690);
+    ctx.quadraticCurveTo(655, 690, 695, 790);
+    ctx.lineTo(745, 1120);
+    ctx.closePath();
+    ctx.fill();
+    // 上衣右侧暗面与领口
+    ctx.fillStyle = "#742E2A";
+    ctx.beginPath();
+    ctx.moveTo(575, 704);
+    ctx.quadraticCurveTo(655, 720, 695, 790);
+    ctx.lineTo(745, 1120);
+    ctx.lineTo(610, 1120);
+    ctx.closePath();
+    ctx.fill();
+    // 领口线条
+    ctx.fillStyle = "#D8AA88";
+    ctx.beginPath();
+    ctx.moveTo(468, 692);
+    ctx.quadraticCurveTo(530, 742, 588, 698);
+    ctx.lineTo(560, 668);
+    ctx.lineTo(480, 668);
+    ctx.closePath();
+    ctx.fill();
+
+    // 脖子（与头和上衣重叠 >= 10px）
+    ctx.fillStyle = "#DFB28E";
+    ctx.fillRect(468, 592, 92, 118);
+    ctx.fillStyle = "#CCA07D";
+    ctx.fillRect(468, 592, 30, 118);
+
+    // 黑色盘发发髻（脑后）
+    ctx.fillStyle = "#232122";
+    ctx.beginPath();
+    ctx.arc(hx - 148, hy - 14, 72, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#353234";
+    ctx.beginPath();
+    ctx.arc(hx - 158, hy - 28, 36, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 侧脸轮廓（朝右，清晰额头、鼻梁、嘴唇、下巴）
+    ctx.fillStyle = "#E8BE9C";
+    ctx.beginPath();
+    ctx.moveTo(hx - 20, hy - 148);
+    ctx.quadraticCurveTo(hx + 96, hy - 144, hx + 114, hy - 56); // 额头
+    ctx.lineTo(hx + 144, hy + 8); // 鼻尖
+    ctx.lineTo(hx + 118, hy + 22); // 鼻底
+    ctx.lineTo(hx + 124, hy + 46); // 上唇
+    ctx.lineTo(hx + 116, hy + 64); // 下唇
+    ctx.quadraticCurveTo(hx + 114, hy + 112, hx + 76, hy + 122); // 下巴
+    ctx.quadraticCurveTo(hx - 22, hy + 132, hx - 92, hy + 72);
+    ctx.quadraticCurveTo(hx - 128, hy - 10, hx - 98, hy - 98);
+    ctx.closePath();
+    ctx.fill();
+
+    // 脸颊轻微明暗
+    ctx.fillStyle = "rgba(182, 116, 86, 0.14)";
+    ctx.beginPath();
+    ctx.ellipse(hx + 46, hy + 34, 42, 26, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 黑色盘发主体覆盖头顶与鬓角
+    ctx.fillStyle = "#232122";
+    ctx.beginPath();
+    ctx.moveTo(hx + 92, hy - 112);
+    ctx.quadraticCurveTo(hx + 34, hy - 172, hx - 54, hy - 152);
+    ctx.quadraticCurveTo(hx - 146, hy - 122, hx - 134, hy + 16);
+    ctx.quadraticCurveTo(hx - 120, hy + 88, hx - 48, hy + 96);
+    ctx.quadraticCurveTo(hx - 74, hy + 24, hx - 40, hy - 44);
+    ctx.quadraticCurveTo(hx + 22, hy - 78, hx + 92, hy - 112);
+    ctx.closePath();
+    ctx.fill();
+
+    // 耳朵
+    ctx.fillStyle = "#DFB28E";
+    ctx.beginPath();
+    ctx.ellipse(hx - 40, hy + 14, 18, 28, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 眉毛
+    ctx.strokeStyle = "#2A2422";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(hx + 52, hy - 54 + eyeDrop * 6);
+    ctx.quadraticCurveTo(hx + 84, hy - 62 + eyeDrop * 4, hx + 106, hy - 48 + eyeDrop * 8);
+    ctx.stroke();
+
+    // 眼睛：一条弧线表示睁开（上弯）或低垂（下弯）
+    ctx.strokeStyle = "#241E1C";
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = "round";
+    const eyeY = hy - 22 + eyeDrop * 8;
+    const ctrlY = eyeY - 14 + eyeDrop * 34; // 0 时上弯睁开，1 时下弯低垂
+    ctx.beginPath();
+    ctx.moveTo(hx + 58, eyeY);
+    ctx.quadraticCurveTo(hx + 82, ctrlY, hx + 104, eyeY + 2);
+    ctx.stroke();
+    // 睁眼时的瞳孔小点（低眼时随眼睑隐去）
+    if (eyeDrop < 0.6) {
+      ctx.save();
+      ctx.globalAlpha = 1 - eyeDrop / 0.6;
+      ctx.fillStyle = "#241E1C";
+      ctx.beginPath();
+      ctx.arc(hx + 90, eyeY - 1, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 嘴唇微抿线条
+    ctx.strokeStyle = "#9C5B4E";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(hx + 92, hy + 56);
+    ctx.quadraticCurveTo(hx + 106, hy + 54 + eyeDrop * 5, hx + 118, hy + 54 + eyeDrop * 4);
+    ctx.stroke();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+    ctx.setLineDash([]);
+    ctx.filter = "none";
+
+    // 焦点系数：0=女人在焦，1=男人在焦
+    const toMan = easeInOut(span(t, 2.5, 3.3));
+    const toWoman = easeInOut(span(t, 5.8, 6.6));
+    const focusOnMan = toMan * (1 - toWoman);
+
+    const womanBlur = 16 * focusOnMan;
+    const manBlur = 16 * (1 - focusOnMan);
+    const bgBlur = manBlur + 4;
+
+    // 换焦点时镜头呼吸：整体放大 1% 再回来
+    const breath = 1 + 0.01 * (Math.sin(toMan * Math.PI) + Math.sin(toWoman * Math.PI));
+
+    // 男人放信动作（2.9–3.7 秒，0.8 秒完成）
+    const envP = span(t, 2.9, 3.7);
+    // 女人低眼动作（6.2–7.0 秒，0.8 秒完成）
+    const eyeDrop = easeInOut(span(t, 6.2, 7.0));
+
+    ctx.save();
+    ctx.translate(960, 540);
+    ctx.scale(breath, breath);
+    ctx.translate(-960, -540);
+
+    // 1. 背景层（比男人再虚 4 像素）
+    ctx.save();
+    ctx.filter = `blur(${bgBlur.toFixed(2)}px)`;
+    drawBackground();
+    ctx.filter = "none";
+    ctx.restore();
+
+    // 2. 男人层
+    ctx.save();
+    ctx.filter = manBlur > 0.05 ? `blur(${manBlur.toFixed(2)}px)` : "none";
+    drawMan(envP);
+    ctx.filter = "none";
+    ctx.restore();
+
+    // 3. 女人层
+    ctx.save();
+    ctx.filter = womanBlur > 0.05 ? `blur(${womanBlur.toFixed(2)}px)` : "none";
+    drawWoman(eyeDrop);
+    ctx.filter = "none";
+    ctx.restore();
+
+    ctx.restore();
+    ctx.filter = "none";
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

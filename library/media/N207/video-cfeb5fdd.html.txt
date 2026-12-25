@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>心里话写在旁边</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #EBDCC8; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  window.DURATION = 9;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const span = (t, from, to) => clamp((t - from) / (to - from));
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const inn = (x) => x * x * x;
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function rrect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  // Inner thoughts: fixed positions avoiding face (830..1090, 285..545) and subtitle (y >= 970)
+  const THOUGHTS = [
+    { text: '手放哪里', x: 520,  y: 300, size: 66, angle: -6, start: 2.00, dropDelay: 0.00 },
+    { text: '杯子好烫', x: 1330, y: 260, size: 68, angle:  5, start: 2.90, dropDelay: 0.05 },
+    { text: '要不要笑', x: 400,  y: 520, size: 64, angle: -4, start: 3.80, dropDelay: 0.10 },
+    { text: '啊',       x: 1460, y: 470, size: 72, angle:  7, start: 5.00, dropDelay: 0.15 },
+    { text: '啊',       x: 615,  y: 445, size: 58, angle: -8, start: 5.45, dropDelay: 0.20 },
+    { text: '啊',       x: 1275, y: 405, size: 62, angle:  4, start: 5.90, dropDelay: 0.25 }
+  ];
+
+  function drawHandwrittenText(text, x, y, size, angleDeg, scale, alpha, fillCol) {
+    if (alpha <= 0.005 || scale <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(angleDeg * Math.PI / 180);
+    ctx.scale(scale, scale);
+    ctx.font = `700 ${size}px "Kaiti SC", "STKaiti", "Songti SC", "Noto Serif SC", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    // Cream outline width 10
+    ctx.strokeStyle = '#FAF4E8';
+    ctx.lineWidth = 10;
+    ctx.strokeText(text, 0, 0);
+    ctx.fillStyle = fillCol;
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
+  }
+
+  function drawBoy(t) {
+    const cx = 960;
+    const headY = 415; // head diameter 260 -> r=130 (y: 285..545)
+    const hr = 130;
+
+    // Knee shake: 2.0-6.5s, +/- 6px, 5 times per second (fixed sine)
+    const shakeOn = smooth(span(t, 2.0, 2.25)) * (1 - smooth(span(t, 6.5, 6.75)));
+    const kneeShake = shakeOn * Math.sin(t * Math.PI * 10) * 6;
+
+    // Eyebrow slight raise during nervousness (2.0-6.5s)
+    const browLift = smooth(span(t, 2.0, 2.8)) * (1 - smooth(span(t, 6.6, 7.1))) * 10;
+
+    // Sweat drop sliding from forehead to cheek side (2.4-6.5s)
+    const sweatP = span(t, 2.4, 6.4);
+    const sweatAlpha = smooth(span(t, 2.4, 2.75)) * (1 - smooth(span(t, 6.45, 6.75)));
+
+    ctx.save();
+
+    // Legs & shaking knees sitting on sofa (y = 720..920)
+    ctx.fillStyle = '#364352';
+    rrect(cx - 118, 725 + kneeShake, 96, 175, 30);
+    ctx.fill();
+    rrect(cx + 22, 725 + kneeShake, 96, 175, 30);
+    ctx.fill();
+    // Subtle knee highlight to make shaking super clear
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.beginPath();
+    ctx.ellipse(cx - 70, 765 + kneeShake, 30, 18, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 70, 765 + kneeShake, 30, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Torso: white collared shirt centered around (960, 620), overlapping legs >= 20px
+    ctx.fillStyle = '#F7F5F0';
+    rrect(cx - 122, 545, 244, 215, 46);
+    ctx.fill();
+    // Shirt side shadow
+    ctx.fillStyle = 'rgba(130, 118, 102, 0.14)';
+    rrect(cx + 68, 552, 52, 200, 28);
+    ctx.fill();
+
+    // Shirt collar & placket
+    ctx.strokeStyle = '#DDD6C8';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(cx, 578);
+    ctx.lineTo(cx, 745);
+    ctx.stroke();
+    ctx.fillStyle = '#EFECE4';
+    ctx.beginPath();
+    ctx.moveTo(cx - 42, 540);
+    ctx.lineTo(cx, 586);
+    ctx.lineTo(cx - 56, 576);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx + 42, 540);
+    ctx.lineTo(cx, 586);
+    ctx.lineTo(cx + 56, 576);
+    ctx.closePath();
+    ctx.fill();
+
+    // Neck (overlaps head and collar >= 18px)
+    ctx.fillStyle = '#F0C8A4';
+    rrect(cx - 34, 512, 68, 56, 18);
+    ctx.fill();
+
+    // Ears
+    ctx.fillStyle = '#EABFA0';
+    ctx.beginPath();
+    ctx.ellipse(cx - hr + 2, headY + 8, 18, 28, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + hr - 2, headY + 8, 18, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head (diameter 260 -> r = 130)
+    ctx.fillStyle = '#F4CEAC';
+    ctx.beginPath();
+    ctx.arc(cx, headY, hr, 0, Math.PI * 2);
+    ctx.fill();
+    // Rosy polite cheeks
+    ctx.fillStyle = 'rgba(224, 120, 96, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(cx - 64, headY + 28, 24, 15, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 64, headY + 28, 24, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Neat dark hair
+    ctx.fillStyle = '#2F2824';
+    ctx.beginPath();
+    ctx.arc(cx, headY - 14, hr + 4, Math.PI * 0.96, Math.PI * 2.04);
+    ctx.quadraticCurveTo(cx + 95, headY - 64, cx + 28, headY - 72);
+    ctx.quadraticCurveTo(cx - 44, headY - 82, cx - 102, headY - 54);
+    ctx.quadraticCurveTo(cx - hr + 4, headY - 38, cx - hr - 2, headY + 6);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eyebrows (only slight upward lift when nervous)
+    ctx.strokeStyle = '#3A302B';
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 66, headY - 30 - browLift);
+    ctx.quadraticCurveTo(cx - 42, headY - 38 - browLift, cx - 18, headY - 28 - browLift);
+    ctx.moveTo(cx + 18, headY - 28 - browLift);
+    ctx.quadraticCurveTo(cx + 42, headY - 38 - browLift, cx + 66, headY - 30 - browLift);
+    ctx.stroke();
+
+    // Eyes (polite, steady)
+    ctx.fillStyle = '#2A2522';
+    ctx.beginPath();
+    ctx.arc(cx - 42, headY - 2, 8.5, 0, Math.PI * 2);
+    ctx.arc(cx + 42, headY - 2, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(cx - 45, headY - 5, 2.8, 0, Math.PI * 2);
+    ctx.arc(cx + 39, headY - 5, 2.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // UNCHANGING POLITE SMILE (identical across all 9 seconds)
+    ctx.strokeStyle = '#7A4838';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 34, headY + 46);
+    ctx.quadraticCurveTo(cx, headY + 72, cx + 34, headY + 46);
+    ctx.stroke();
+
+    // Sweat drop (#8CC5D6) sliding from forehead to side of face
+    if (sweatAlpha > 0.01) {
+      const sx = lerp(cx + 74, cx + 92, sweatP);
+      const sy = lerp(headY - 48, headY + 34, sweatP);
+      ctx.save();
+      ctx.globalAlpha = sweatAlpha;
+      ctx.fillStyle = '#8CC5D6';
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - 16);
+      ctx.bezierCurveTo(sx + 12, sy - 2, sx + 12, sy + 14, sx, sy + 14);
+      ctx.bezierCurveTo(sx - 12, sy + 14, sx - 12, sy - 2, sx, sy - 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.beginPath();
+      ctx.ellipse(sx - 3, sy + 2, 2.5, 5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Both arms stiffly holding a teacup at chest/lap level
+    ctx.strokeStyle = '#F7F5F0';
+    ctx.lineWidth = 42;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 105, 590);
+    ctx.quadraticCurveTo(cx - 122, 668, cx - 44, 672);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx + 105, 590);
+    ctx.quadraticCurveTo(cx + 122, 668, cx + 44, 672);
+    ctx.stroke();
+
+    // Cup held tightly in both hands
+    ctx.fillStyle = '#E8DFCF';
+    rrect(cx - 38, 636, 76, 68, 12);
+    ctx.fill();
+    ctx.strokeStyle = '#C9BDA8';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // Subtle hot-cup steam
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    for (let i = -1; i <= 1; i += 2) {
+      const ph = (t * 0.55 + (i > 0 ? 0.5 : 0)) % 1;
+      ctx.save();
+      ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(cx + i * 14, 626 - ph * 28);
+      ctx.quadraticCurveTo(cx + i * 20, 608 - ph * 28, cx + i * 10, 592 - ph * 28);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Hands gripping cup sides
+    ctx.fillStyle = '#F4CEAC';
+    ctx.beginPath();
+    ctx.ellipse(cx - 42, 672, 20, 24, 0.15, 0, Math.PI * 2);
+    ctx.ellipse(cx + 42, 672, 20, 24, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawFruitPlate(t) {
+    // Enters from right side at 6.5-7.05s
+    const enterP = out(span(t, 6.50, 7.05));
+    if (enterP <= 0.005) return;
+
+    const px = lerp(1960, 1400, enterP);
+    const py = 745;
+
+    ctx.save();
+    ctx.translate(px, py);
+
+    // Helping hand & sleeve entering from right holding the plate
+    ctx.strokeStyle = '#9C7860';
+    ctx.lineWidth = 48;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(145, 36);
+    ctx.lineTo(540, 68);
+    ctx.stroke();
+    ctx.fillStyle = '#ECC4A2';
+    ctx.beginPath();
+    ctx.ellipse(135, 32, 34, 22, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Plate shadow
+    ctx.fillStyle = 'rgba(46, 36, 26, 0.22)';
+    ctx.beginPath();
+    ctx.ellipse(6, 22, 162, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // White porcelain fruit plate
+    ctx.fillStyle = '#FAF8F4';
+    ctx.beginPath();
+    ctx.ellipse(0, 12, 160, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ECE7DC';
+    ctx.beginPath();
+    ctx.ellipse(0, 10, 124, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Watermelon slice (red wedge with green rind)
+    ctx.save();
+    ctx.translate(-52, -10);
+    ctx.rotate(-0.18);
+    ctx.fillStyle = '#4B8246';
+    ctx.beginPath();
+    ctx.arc(0, 0, 58, 0.15, Math.PI - 0.15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#D9533F';
+    ctx.beginPath();
+    ctx.arc(0, -2, 48, 0.15, Math.PI - 0.15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#2B221E';
+    ctx.beginPath();
+    ctx.arc(-16, 16, 3, 0, Math.PI * 2);
+    ctx.arc(0, 22, 3, 0, Math.PI * 2);
+    ctx.arc(16, 15, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Orange wedges
+    ctx.fillStyle = '#E89228';
+    ctx.beginPath();
+    ctx.arc(46, 2, 34, Math.PI, Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#F7B74E';
+    ctx.beginPath();
+    ctx.arc(46, 2, 26, Math.PI, Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Purple grapes cluster
+    const grapes = [[4, -4], [22, -12], [38, -2], [16, 6], [32, 10], [-6, 8]];
+    for (const g of grapes) {
+      ctx.fillStyle = '#6B4978';
+      ctx.beginPath();
+      ctx.arc(g[0], g[1], 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.25)';
+      ctx.beginPath();
+      ctx.arc(g[0] - 4, g[1] - 4, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Green apple slices
+    ctx.fillStyle = '#89B052';
+    ctx.beginPath();
+    ctx.ellipse(-86, 10, 28, 16, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#F5F0D8';
+    ctx.beginPath();
+    ctx.ellipse(-84, 8, 21, 11, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  window.render = (t) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([]);
+
+    // Background wall #EBDCC8 (extends past edges)
+    ctx.fillStyle = '#EBDCC8';
+    ctx.fillRect(-20, -20, 1960, 1120);
+
+    // Subtle framed wall picture far left (keeps center/thoughts clean)
+    ctx.fillStyle = 'rgba(182, 158, 130, 0.25)';
+    rrect(110, 120, 180, 230, 8);
+    ctx.fill();
+    ctx.fillStyle = '#F2E7D8';
+    rrect(126, 136, 148, 198, 4);
+    ctx.fill();
+
+    // Sofa (#7F9A8D) spanning across y = 720..960 (and extending past left/right edges)
+    // Backrest behind boy
+    ctx.fillStyle = '#718B7F';
+    rrect(-40, 620, 2000, 140, 28);
+    ctx.fill();
+    ctx.fillStyle = '#7F9A8D';
+    rrect(-40, 720, 2000, 240, 0);
+    ctx.fill();
+    // Cushion seams
+    ctx.strokeStyle = 'rgba(54, 72, 64, 0.18)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(640, 625);
+    ctx.lineTo(640, 960);
+    ctx.moveTo(1280, 625);
+    ctx.lineTo(1280, 960);
+    ctx.stroke();
+    // Seat edge line
+    ctx.fillStyle = '#6A8377';
+    ctx.fillRect(-40, 916, 2000, 44);
+
+    // Lower floor band below sofa (y = 960..1100)
+    ctx.fillStyle = '#D8C3AA';
+    ctx.fillRect(-20, 960, 1960, 140);
+
+    // Young man sitting on sofa
+    drawBoy(t);
+
+    // Fruit plate handed over at 6.5s
+    drawFruitPlate(t);
+
+    // 6 Handwritten inner-thought phrases (appear 0.2s scale 0.6->1, drop with acceleration at 6.5s+stagger)
+    for (let i = 0; i < THOUGHTS.length; i++) {
+      const th = THOUGHTS[i];
+      if (t < th.start) continue;
+
+      const popP = out(span(t, th.start, th.start + 0.20));
+      const scale = lerp(0.6, 1.0, popP);
+      let y = th.y;
+      let alpha = clamp(popP * 1.4);
+      let angle = th.angle;
+
+      const dropStart = 6.50 + th.dropDelay;
+      if (t >= dropStart) {
+        const dropU = clamp((t - dropStart) / 0.50);
+        // Accelerating gravity drop (reaches y > 940 and disappears)
+        const dist = (990 - th.y);
+        y = th.y + dist * dropU * dropU;
+        angle = th.angle + (i % 2 === 0 ? -18 : 18) * dropU;
+        alpha = dropU < 0.72 ? 1 : (1 - (dropU - 0.72) / 0.28);
+        if (y >= 945) alpha = Math.min(alpha, clamp((990 - y) / 45));
+      }
+
+      drawHandwrittenText(th.text, th.x, y, th.size, angle, scale, alpha, '#4A3426');
+    }
+
+    // Relief phrase "太好了" at (1330, 300), size 96, red #C4532D (appears 7.05-7.25s, holds still to 9.0s)
+    if (t >= 7.05) {
+      const reliefP = out(span(t, 7.05, 7.25));
+      drawHandwrittenText('太好了', 1330, 300, 96, 4, lerp(0.6, 1.0, reliefP), clamp(reliefP * 1.4), '#C4532D');
+    }
+
+    // Bottom spoken subtitle at y = 1010, size 54
+    ctx.save();
+    ctx.font = '700 54px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const subText = '叔叔好，我不紧张';
+    const subW = ctx.measureText(subText).width;
+    ctx.fillStyle = 'rgba(250, 245, 236, 0.86)';
+    rrect(960 - subW / 2 - 34, 1010 - 40, subW + 68, 80, 14);
+    ctx.fill();
+    ctx.fillStyle = '#3B2B20';
+    ctx.fillText(subText, 960, 1012);
+    ctx.restore();
+  };
+
+  const t0 = performance.now();
+  (function loop(now) {
+    if (!window.__still) { window.render(((now - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }
+  })(t0);
+</script>
+</body>
+</html>

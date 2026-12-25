@@ -1,0 +1,26 @@
+{
+  "id": "N195",
+  "items": [
+    {
+      "role": "video",
+      "subject": "首尾相接的循环",
+      "alt": "俯视红白格圆桌上，四只等距排队的蚂蚁沿椭圆匀速绕蛋糕搬运碎屑，8 秒正好推进四分之一圈且腿部摆动整除 8 秒，首尾完全重合。",
+      "tool": "Gemini 编写 HTML",
+      "prompt": "8 秒，正好一个循环。俯视角度的一张圆形餐桌，四只小蚂蚁排队绕着一块蛋糕走，每只背着一粒蛋糕屑，走到桌子一角放下，再回来。第 8 秒的画面和第 0 秒完全一样。中间不停",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G1206/首尾相接的循环/h",
+      "file": "video-02e89cea.mp4",
+      "poster": "video-02e89cea.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 8.0,
+      "fps": 30.0,
+      "sound": false,
+      "code": "video-02e89cea.html.txt",
+      "sha": "f311096f8203af62dd1b9b17d65064a07a6ee9871ed8cee0a44f06f134dc7fa7",
+      "at": "2026-12-25T11:11:40"
+    }
+  ]
+}
