@@ -97,6 +97,8 @@ def single_file(root: Path, s: dict[str, Any]) -> str:
     chars = "".join(sorted(set(page) | set(map(chr, range(32, 127))) | set("，。、；：？！“”‘’（）《》—…·0123456789")))
     for f in ("NotoSansSC-Regular.otf", "NotoSansSC-Black.otf"):
         page = page.replace(f"FONT:{f}", f"data:font/otf;base64,{_font(f, chars)}")
+    for f in set(re.findall(r"FONT:(open/[\w.-]+)", page)):
+        page = page.replace(f"FONT:{f}", f"data:font/ttf;base64,{_font(f, chars)}")
     if "ASSET:" in page:
         folder = lib.base(root) / "samples" / s["shown"] / "assets"
         kinds = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
@@ -134,8 +136,12 @@ def clone(root: Path, project: Path | None, b: dict[str, Any], *, by: str = "use
     else:
         from tools import look_sketch
         (folder / "sample.js").write_text(look_sketch.blocks(root)[s["shown"]]["code"] + "\n", encoding="utf-8")
-    rel = folder.relative_to(root).as_posix()
-    return {"path": rel, "url": f"/files/{rel}/index.html", "usage": f"逐帧导出：node tools/export_html_video.mjs --html {rel}/index.html --out 输出.mp4 --duration {conf['duration']}", **conf}
+    rel, sound = folder.relative_to(root).as_posix(), ""
+    if (name := s["m"].get("audio")) and s["duration"] in (None, s["m"]["duration"]):  # 改过时长，原来的配乐就对不上了，不带
+        shutil.copyfile(src / "assets" / name, folder / name)
+        conf["audio"], sound = name, f" --audio {rel}/{name}"
+        lib._cache._atomic_write_json(folder / "look.json", conf)
+    return {"path": rel, "url": f"/files/{rel}/index.html", "usage": f"逐帧导出：node tools/export_html_video.mjs --html {rel}/index.html --out 输出.mp4 --duration {conf['duration']}{sound}", **conf}
 
 
 def export(root: Path, project: Path | None, b: dict[str, Any]) -> dict[str, Any]:

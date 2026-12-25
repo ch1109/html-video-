@@ -47,6 +47,7 @@ class Fill:
 
     def __init__(self, params: list[dict[str, Any]], values: dict[str, Any], ratio: float, lang: str, mode: str = "value"):
         self.params, self.values, self.ratio, self.lang, self.mode, self.vars, self.used = params, values, ratio, lang, mode, {}, set()
+        self.words: dict[str, str] = {}
 
     def value(self, p: dict[str, Any]) -> Any:
         return self.values.get(p["key"], p.get("default"))
@@ -83,14 +84,45 @@ class Fill:
         if self.mode == "plain" and p["type"] == "text":
             return "〔你的文字〕" if self.lang == "zh" else "[your text]"
         v = self.value(p)
+        if p["type"] == "text":
+            v = self.said(str(v))
         if p["type"] == "choice":
             v = p["options"].get(v, v)
         if p["type"] == "image":
             v = ("你提供的图片" if v else "示例画面") if self.lang == "zh" else ("your image" if v else "sample picture")
         return f"{v:g}" if isinstance(v, float) else str(v)
 
+    def said(self, text: str) -> str:
+        return re.sub(r"\{([^{}]+)\}", lambda m: self.words.get(m[1], m[0]), text) if self.words else text
+
     def __call__(self, s: str) -> str:
         return TOKEN.sub(self._one, s)
+
+
+def _words(m: dict[str, Any], values: dict[str, Any]) -> dict[str, str]:
+    """样片文案里能写 {价} 这类会自动算的词。算法在 manifest 的 words 里，从左到右算：key 加、-key 减、*key 乘。"""
+    have = {p["key"]: p.get("default") for p in m.get("params") or []} | values
+    out = {}
+    for name, steps in (m.get("words") or {}).items():
+        n = 0.0
+        for x in steps:
+            key = x.lstrip("-*")
+            v = float(key) if key.isdigit() else float(have.get(key) or 0)
+            n = n * v if x[0] == "*" else n - v if x[0] == "-" else n + v
+        out[name] = f"{n:,.0f}"
+    return out
+
+
+def _source(root: Path, s: dict[str, Any]) -> list[str]:
+    """改自开源着色器的动效，直接给算法原文和署名，照抄就能一样；用文字转述反而做不准。"""
+    src = (s["manifest"] or {}).get("source") or {}
+    file = lib.base(root) / "samples" / s["asset"]["id"] / "effect.js"
+    code = file.read_text(encoding="utf-8").split("`\n", 1)[-1].rsplit("\n`", 1)[0] if src.get("open") and str(src.get("file", "")).endswith(".glsl") and s["shown"] == s["asset"]["id"] and file.is_file() else ""
+    if not code:
+        return []
+    code = re.sub(r"\\(\\|`|\$\{)", r"\1", code)
+    return ["", "## 算法源码（直接用，不要重写）", f"- 出自 {src['file']}，作者 {src.get('author') or '未写明'}，{src.get('license')} 许可证。使用时保留开头的作者和许可证注释",
+            "- 约定：`getFromColor(uv)` 和 `getToColor(uv)` 取前后两张画面，左下角为 (0, 0)；`progress` 从 0 走到 1；`ratio` 是画面宽除以高", "- 开头 `uniform` 行注释里的数是默认值，本片的取值见“设置”", "", "```glsl", code, "```"]
 
 
 def subject(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
@@ -200,6 +232,7 @@ def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", param
         raise LookError("INVALID_PARAM", "时长须在 1 到 60 秒之间")
     values = {k: v for k, v in (params or {}).items() if any(p["key"] == k for p in m.get("params") or [])}
     f = Fill(m.get("params") or [], values, sec / native, lang, {"template": "vars", "general": "plain", "borrow": "plain", "variant": "plain"}.get(kind, "value"))
+    f.words = _words(m, values)
     text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" else _craft(root, s, kind, dims or []) if s["asset"]["kind"] == "craft" and kind != "borrow" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
     if (aspect or "16:9") == "16:9" and kind in ("replica", "html", "template"):  # 横屏稿不夹带竖屏排法，避免两套尺寸打架
         text = re.sub(r"[；。]竖屏[^。；\n]*(?=[。；\n])", "", text)
@@ -312,9 +345,11 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
             L.append(f"演示画面的范围：{f(spec['shows'])}")
     L += ["", "## 画面构造（从后往前）", *[f"{n}. {x}" for n, x in enumerate(F("build"), 1)]]
     look = [f"{lib.DIMS[d]}：{D[d]}" for d in ("layout", "color", "type", "material", "camera", "transition") if D.get(d)]
-    L += ["", "## 构图、色彩、字体、材质与镜头", *_list(look)]
+    if look:
+        L += ["", "## 构图、色彩、字体、材质与镜头", *_list(look)]
     L += ["", "## 时间轴", *_list([_phase(p, sec, f) for p in spec["phases"]])]
-    L += ["", "## 运动与节奏", *_list([D.get("motion", ""), D.get("rhythm", "")])]
+    if D.get("motion") or D.get("rhythm"):
+        L += ["", "## 运动与节奏", *_list([D.get("motion", ""), D.get("rhythm", "")])]
     L += _measured(fx, spec, f)
     if m.get("audio") and D.get("sound"):
         L += ["", "## 声画", f"- {D['sound']}"]
@@ -323,6 +358,7 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
         L += ["", "## 画幅重排", f"- 上面的坐标按 16:9 横屏给出。{size}须按“构图网格”的规则重新安排位置和字号，不能拉伸、压扁或直接裁切横屏画面"]
     L += ["", "## 不能丢的特征", *_list(F("core")), "", "## 禁止", *_list(list(dict.fromkeys([*F("mistakes"), *F("avoid")])))]
     tech = "、".join((m.get("tech") or a.get("tech") or [])[:4])
+    L += _source(root, s)
     if kind == "html":
         L += ["", "## 代码要求", "- 交付单个 HTML 文件，脚本和样式全部内联，不请求任何网络资源", f"- 画布按 {size.split(' ')[0]} 绘制；推荐用 {tech or 'Canvas 2D'} 实现",
               "- 提供全局函数 `window.seekTo(秒)`，画面只由传入的时间决定；同一时间重复调用，画面必须完全相同", "- 不使用 Date.now、performance.now、Math.random 和 CSS 自动播放动画决定画面；需要随机时用固定种子",
@@ -334,7 +370,7 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
     L += ["", "## 素材", f"- {need if isinstance(need, str) and need else '不需要外部素材，图形全部用代码或矢量绘制'}"]
     L += ["", "## 验收", *[f"- [ ] {x}" for x in F("checks")], f"- [ ] 时长为 {_num(sec)} 秒，跳到任意时间点的画面与顺序播放时相同", "- [ ] 所有文字完整、清晰，没有意外裁切或重叠"]
     if kind == "template" and f.vars:
-        head = ["## 变量（把右侧换成你的内容）", *[f"- {v} = {str(f.value(p)).replace(chr(10), ' / ') if p['type'] != 'image' else '你的图片'}{'（最多 ' + str(p['max']) + ' 字）' if p['type'] == 'text' and p.get('max') else ''}" for v, p in f.vars.values()], ""]
+        head = ["## 变量（把右侧换成你的内容）", *[f"- {v} = {f.said(str(f.value(p))).replace(chr(10), ' / ') if p['type'] != 'image' else '你的图片'}{'（最多 ' + str(p['max']) + ' 字）' if p['type'] == 'text' and p.get('max') else ''}" for v, p in f.vars.values()], ""]
         L[2:2] = head
     return "\n".join(L)
 
@@ -374,7 +410,7 @@ def _en(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
               "- Set `window.__ready` to boolean true once fonts are loaded and the first frame is drawn", "- Loop automatically when opened directly; with `?export=1` in the URL, only respond to `seekTo`"]
     L += ["", "## Acceptance", *[f"- [ ] {x}" for x in F("checks")], f"- [ ] Duration is {_num(sec)} s; seeking to any time matches normal playback", "- [ ] All text is complete and legible"]
     if kind == "template" and f.vars:
-        L[2:2] = ["## Variables (replace the right-hand side)", *[f"- {v} = {str(f.value(p)).replace(chr(10), ' / ') if p['type'] != 'image' else 'your image'}" for v, p in f.vars.values()], ""]
+        L[2:2] = ["## Variables (replace the right-hand side)", *[f"- {v} = {f.said(str(f.value(p))).replace(chr(10), ' / ') if p['type'] != 'image' else 'your image'}" for v, p in f.vars.values()], ""]
     return "\n".join(L)
 
 
@@ -411,9 +447,11 @@ def lint(root: Path, aid: str) -> list[str]:
                 bad.append(f"{k}/{lang} 依赖上下文：{q[0]}")
             if q := VAGUE.search(t):
                 bad.append(f"{k}/{lang} 空泛说法：{q[0]}")
+            code = "```glsl" in t
+            t = re.sub(r"```glsl.*?```", "", t, flags=re.S)
             if TOKEN.search(t) or "{" in t.replace("`", "") and k != "html":
                 bad.append(f"{k}/{lang} 有没换掉的占位")
-            if k == "replica" and len(re.findall(r"\d+(?:\.\d+)?%", t)) < 6:
+            if k == "replica" and not code and len(re.findall(r"\d+(?:\.\d+)?%", t)) < 6:
                 bad.append(f"{k}/{lang} 坐标太少，照着做不出来")
     return bad
 

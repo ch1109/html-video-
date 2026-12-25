@@ -675,7 +675,7 @@ def sample_sha(root: Path, sample_id: str) -> str:
     folder = base(root) / "samples"
     m = samples(root).get(sample_id) or {}
     h = hashlib.sha256()
-    own = [f"_runtime/{v}.js" for v in m.get("vendor") or [] if v in ("draw", "three")]  # 仓库自带的公用脚本也算样片代码
+    own = [f"_runtime/{v}.js" for v in m.get("vendor") or [] if v in ("draw", "three", "gl")]  # 仓库自带的公用脚本也算样片代码
     for rel in ("_runtime/runtime.js", *own, *[f"{x}/effect.js" for x in m.get("uses") or []], f"{sample_id}/sample.js", f"{sample_id}/effect.js"):
         f = folder / rel
         if f.is_file():

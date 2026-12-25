@@ -193,6 +193,14 @@ NEED = {
     "tech": ("oneLine", "plain", "aliases", "tech", "fit", "unfit", "cases"),
     "craft": ("oneLine", "plain", "core", "mistakes", "aliases", "detail", "dims", "fit", "unfit", "cases", "limits"),
 }
+# 从开源成果改造、能播能调的动效：以画面为准，文字只要用得上的几项
+NEED_OPEN = ("oneLine", "plain", "traits", "aliases", "core", "mistakes", "build", "phases", "fit", "unfit", "checks", "limits")
+
+
+def need(a: dict[str, Any], smp: dict[str, Any]) -> tuple[str, ...]:
+    return NEED_OPEN if a["kind"] == "effect" and ((smp.get(a["id"]) or {}).get("source") or {}).get("open") else NEED[a["kind"]]
+
+
 NEED_ZH = {"oneLine": "一句话", "plain": "通俗过程", "pro": "专业描述", "principle": "视觉原理", "attention": "视线引导", "mood": "情绪作用", "traits": "特征", "aliases": "日常说法", "terms": "术语", "core": "不能丢的特征", "adaptable": "可调整",
            "mistakes": "常见错误", "build": "画面构造", "phases": "时间轴", "dims": "设计维度", "fit": "适用场景", "unfit": "不适用", "cases": "创作案例", "variants": "创意变体", "checks": "验收标准", "limits": "限制", "free": "自由发挥", "tech": "技术说明", "detail": "专业字段"}
 MEDIA = {"sample": "可执行样片", "sketch": "可执行示意", "borrowed": "借用配套风格的画面", "recording": "真实运行录像", "simulated": "模拟画面", "example": "图片或音视频示例", "still": "只有文字"}
@@ -218,9 +226,10 @@ def gaps(root: Path, kind: str = "") -> dict[str, Any]:
         if kind and a["kind"] != kind:
             continue
         spec = a.get("spec") or {}
-        miss = [k for k in NEED[a["kind"]] if not spec.get(k)]
+        want = need(a, smp)
+        miss = [k for k in want if not spec.get(k)]
         rows.append({"id": i, "name": a["name"], "kind": a["kind"], "media": media_kind(root, a, smp, sk), "missing": miss, "english": bool((spec.get("en") or {}).get("oneLine")),
-                     "stale": i in old, "score": round(100 * (1 - len(miss) / len(NEED[a["kind"]])))})
+                     "stale": i in old, "score": round(100 * (1 - len(miss) / len(want)))})
     tally: dict[str, dict[str, int]] = {}
     for r in rows:
         t = tally.setdefault(r["kind"], defaultdict(int))
@@ -264,7 +273,7 @@ def grams(s: str) -> set[str]:
 
 def check(root: Path, ids: list[str] | None = None) -> dict[str, Any]:
     bad: dict[str, list[str]] = {}
-    every = lib.load_all(root)
+    every, smp = lib.load_all(root), lib.samples(root)
     pool: dict[str, set[str]] = {}
     for i, a in every.items():
         spec = a.get("spec") or {}
@@ -272,7 +281,7 @@ def check(root: Path, ids: list[str] | None = None) -> dict[str, Any]:
             pool[i] = grams("".join([spec["plain"], *(spec.get("build") or []), *(spec.get("dims") or {}).values()]))
     for i in ids or every:
         a, spec = every[i], every[i].get("spec") or {}
-        rows = [f"缺：{'、'.join(NEED_ZH[k] for k in miss)}"] if (miss := [k for k in NEED[a["kind"]] if not spec.get(k)]) else []
+        rows = [f"缺：{'、'.join(NEED_ZH[k] for k in miss)}"] if (miss := [k for k in need(a, smp) if not spec.get(k)]) else []
         if spec.get("oneLine") or spec.get("tech"):
             rows += look_prompts.lint(root, i)
         try:

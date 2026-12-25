@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import functools
 import json
 import re
 import shutil
@@ -29,7 +31,7 @@ LookError = lib.LookError
 SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
 # 预览与导出允许的差别：字形边缘抗锯齿受浏览器栅格缓存影响，色差超过 16/255 的像素最多占千分之一
 TOLERANCE = 0.001
-VENDOR = {"matter": "node_modules/matter-js/build/matter.min.js", "three": "library/samples/_runtime/three.min.js", "draw": "library/samples/_runtime/draw.js"}
+VENDOR = {"matter": "node_modules/matter-js/build/matter.min.js", "three": "library/samples/_runtime/three.min.js", "draw": "library/samples/_runtime/draw.js", "gl": "library/samples/_runtime/gl.js"}
 MAX_IMAGE = 6_000_000  # 一张替换图片的上限（data URL 字数）
 # 样片页：没有网络、没有表单、没有同源身份；图片、字体、音频只能取自本机工作台
 CSP = ("sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
@@ -47,6 +49,15 @@ def manifest(root: Path, sample_id: str) -> dict[str, Any]:
     if not m:
         raise LookError("SAMPLE_NOT_FOUND", f"{sample_id} 还没有样片", 404)
     return m
+
+
+@functools.lru_cache(maxsize=64)
+def data_url(rel: str) -> str:
+    """样片自带的默认画面。样片页没有网络也没有同源身份，画布要读像素，只能写进页面里。"""
+    path = (ROOT / rel).resolve()
+    if not path.is_relative_to(ROOT / "library") or path.suffix not in (".webp", ".jpg", ".png") or not path.is_file():
+        raise LookError("INVALID_PARAM", f"找不到默认画面 {rel}", 500)
+    return f"data:image/{'jpeg' if path.suffix == '.jpg' else path.suffix[1:]};base64,{base64.b64encode(path.read_bytes()).decode()}"
 
 
 def clean_params(m: dict[str, Any], raw: dict[str, Any] | None) -> dict[str, Any]:
@@ -68,7 +79,7 @@ def clean_params(m: dict[str, Any], raw: dict[str, Any] | None) -> dict[str, Any
         elif p["type"] == "image":
             if v and (not isinstance(v, str) or len(v) > MAX_IMAGE or not re.fullmatch(r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+", v)):
                 raise LookError("INVALID_PARAM", f"「{p['label']}」须为 PNG、JPG 或 WebP 图片，且不超过 4 MB")
-            v = v or ""
+            v = v or (data_url(p["file"]) if p.get("file") else "")
         elif p["type"] == "choice":
             if v not in p["options"]:
                 raise LookError("INVALID_PARAM", f"「{p['label']}」没有这个选项")
@@ -121,6 +132,9 @@ def html(root: Path, sample_id: str, *, params: dict | None = None, width: int =
     cfg = {"id": sample_id, "width": width, "height": height, "fps": fps, "params": m_params,
            "duration": duration, "assetBase": assets if assets is not None else f"/files/library/samples/{sample_id}/assets/"}
     page = (folder / "_runtime/stage.html").read_text(encoding="utf-8")
+    if m.get("fonts"):
+        from tools import open_fonts
+        page = page.replace("*{box-sizing", open_fonts.faces(ROOT, m["fonts"], fonts) + "\n*{box-sizing", 1)
     for k, v in {"__FONTS__": fonts, "__W__": str(width), "__H__": str(height), "__CONFIG__": _json(cfg), "__SCRIPTS__": scripts}.items():
         page = page.replace(k, v)
     return page
@@ -147,6 +161,12 @@ def write_page(root: Path, sample_id: str, out: Path, **kw: Any) -> dict[str, An
     for f in ("NotoSansSC-Regular.otf", "NotoSansSC-Black.otf"):
         if not (out / "fonts" / f).exists():
             shutil.copyfile(ROOT / "media/fonts" / f, out / "fonts" / f)
+    if m.get("fonts"):
+        from tools import open_fonts
+        (out / "fonts/open").mkdir(exist_ok=True)
+        for r in open_fonts.pick(ROOT, m["fonts"]):
+            if not (out / "fonts/open" / r["file"]).exists():
+                shutil.copyfile(ROOT / open_fonts.FOLDER / r["file"], out / "fonts/open" / r["file"])
     src = lib.base(root) / "samples" / sample_id / "assets"
     if src.is_dir():
         shutil.copytree(src, out / "assets", dirs_exist_ok=True)
@@ -210,8 +230,11 @@ def loops(root: Path, ids: list[str] | None = None) -> list[dict[str, Any]]:
             raw = Path(tmp) / "raw.mkv"
             render(root, sid, raw, width=w, height=h, lossless=True)
             size = "640:-2" if w >= h else "480:-2"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-an", "-vf", f"scale={size}:flags=lanczos,format=yuv420p",
-                            "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1", str(folder / "loop.webm")], check=True)
+            for crf in ("34", "41", "48"):  # 画面太碎的多压一档，预览不超过 0.9 MB
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-an", "-vf", f"scale={size}:flags=lanczos,format=yuv420p",
+                                "-c:v", "libvpx-vp9", "-crf", crf, "-b:v", "0", "-row-mt", "1", str(folder / "loop.webm")], check=True)
+                if (folder / "loop.webm").stat().st_size <= 900_000:
+                    break
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(m.get("poster", m["duration"] / 2)), "-i", str(raw), "-frames:v", "1",
                             "-vf", f"scale={size}", "-q:v", "4", str(folder / "poster.jpg")], check=True)
         lib._cache._atomic_write_json(folder / "loop.json", {"sampleSha": lib.sample_sha(root, sid), "aspect": aspect})
