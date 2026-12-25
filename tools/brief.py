@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import media_ingest, taste, workbench_feedback as fb  # noqa: E402
+from tools import look_library, look_taste, media_ingest, taste, workbench_feedback as fb  # noqa: E402
 from tools import style_plates  # noqa: E402
 
 DEFAULT_MAX_CHARS = 8000
@@ -83,6 +83,13 @@ def sec_taste(root: Path, terms: list[str], project_id: str | None = None) -> li
             out.append(f'- {p["category"]} · {direction} · {p["note"]}（{p["projectId"]} {p["version"]} {p["timeSec"]} 秒）')
         if len(prefs) > 12:
             out.append("- 其他偏好见 studio.preferences。")
+    try:
+        likes = look_taste.active(root, project_id or "")
+    except (look_library.LookError, ValueError, OSError):
+        likes = {"on": False}
+    if likes["on"] and likes["items"]:
+        out.append("### 用户在灵感库里记下的喜好（没有明确要求时才参考，本次需求和作品里的硬要求优先）")
+        out += [f"- {look_taste.say(r)}（{look_taste.SCOPES[r['scope']]}）" for r in likes["items"][:12]]
     if examples:
         out.append('### 已由用户确认的修改案例（可参考，不能据此推定长期偏好）')
         for row in examples:

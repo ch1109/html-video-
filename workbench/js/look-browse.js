@@ -7,11 +7,12 @@ import { copy } from "./look-apply.js";
 import { carry, catchFiles, drawLab } from "./research.js";
 import { coverOf, hoverPlay } from "./look-media.js";
 import { drawFront, FRONT } from "./look-front.js";
+import { drawTaste } from "./look-taste.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
 import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
 
 export const KIND = { style: "风格", effect: "动效", tech: "技术", craft: "手法" };
-const MINE = [["favorites", "收藏"], ["research", "研究成果"], ["recent", "用过"], ["seen", "看过"], ["recipes", "配方"], ["own", "我收录的"], ["pending", "待整理"], ["plates", "旧集锦"]];
+const MINE = [["favorites", "收藏"], ["research", "研究成果"], ["recent", "用过"], ["seen", "看过"], ["recipes", "配方"], ["taste", "我的审美"], ["own", "我收录的"], ["pending", "待整理"], ["plates", "旧集锦"]];
 const FILTERS = [["kind", "类型"], ["mood", "气质"], ["content", "内容"], ["ready", "能看到什么"]];
 const READY = { previewable: "完整样片", copyable: "可换文案", pictured: "图片、视频或声音示例", sketched: "动态示意", exported: "已验证能导出", specified: "规格完善" };
 // 旧网址里的领域名。原来的九个去向并成了五个，按领域找的改成技法页里的分组
@@ -69,12 +70,15 @@ export function discover(v, dialogs) {
     kind: (i, x) => i.kind === x, ready: (i, x) => i.states[x],
     mood: (i, x) => (i.facets.moods || []).includes(x) || i.tags.includes(x), content: (i, x) => (i.facets.contents || []).includes(x) || i.tags.includes(x),
   };
+  /** 喜好只在逛的时候排先后；搜索听搜索的，自己的清单按时间。关掉就是原来的顺序。 */
+  const tasted = () => data.taste?.on && data.taste.used.length > 0 && !hits && !["mine", "tech"].includes(m.d);
+  const lean = (rows) => (tasted() ? [...rows].sort((a, b) => (data.taste.scores[b.id] || 0) - (data.taste.scores[a.id] || 0)) : rows);
   const pass = (i) => FILTERS.every(([k]) => !m[k].length || m[k].some((x) => match[k](i, x)));
   /** 当前去向里的条目。分两组：归在这里的，和只是有关联的。 */
   function scope() {
     const [main, side] = place();
     // 搜索时别处的结果也列出来，不让当前所在的库挡住更合适的
-    return hits && m.d !== "discover" ? [main, hits.filter((i) => !main.includes(i) && pass(i))] : [main, side];
+    return hits && m.d !== "discover" ? [main, hits.filter((i) => !main.includes(i) && pass(i))] : [lean(main), lean(side)];
   }
   function place() {
     const all = hits || data.items, own = (f) => all.filter((i) => f(i) && pass(i));
@@ -104,6 +108,7 @@ export function discover(v, dialogs) {
   /** 前沿的前三页：专题、热度、精选。第四页是库里的案例拆解，照常当作品列。 */
   const inFront = () => m.d === "front" && !libs[m.l] && !m.q;
   const inLab = () => m.d === "lab" || (m.d === "mine" && m.l === "research");
+  const inTaste = () => m.d === "mine" && m.l === "taste";
   /** 这个库现在看做法还是看作品。没有作品的库直接看做法。 */
   const ways = () => isLib() && (m.v === "ways" || m.v !== "works" && !tally[m.l]) && !m.q;
   function chrome() {
@@ -123,7 +128,7 @@ export function discover(v, dialogs) {
     if (m.marks) $(".lk-conds").insertAdjacentHTML("beforeend", m.marks.split(";").map((x) => `<span class="lk-chip">${esc(sayMark(x))}<button type="button" data-unmark="${esc(x)}" aria-label="去掉条件 ${esc(sayMark(x))}">×</button></span>`).join(""));
     drawMarks($(".lk-morebox"));
     const plain = (m.d === "mine" && ["recipes", "plates"].includes(m.l)) || m.d === "tech";
-    $(".lk-filter").hidden = ways() || inLab() || inFront();
+    $(".lk-filter").hidden = ways() || inLab() || inFront() || inTaste();
     input.placeholder = m.d === "lab" ? "在我的研究室里找，可以用当时写的话" : "搜编号、名称，或说说想要什么、不要什么";
     $(".lk-ask button").hidden = m.d === "lab";
     $("[data-a=more]").hidden = plain; $(".lk-morebox").hidden = plain || !m.more;
@@ -140,6 +145,7 @@ export function discover(v, dialogs) {
     m.d === "discover" && !m.q ? drawTasks($(".lk-tasks"), v) : $(".lk-tasks").replaceChildren();
     if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(out, v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
     if (inFront()) { m.order = []; $(".lk-hits").replaceChildren(); return drawFront(out, v, m.l).then((f) => { if (inFront()) stop = f; else f(); }); }
+    if (inTaste()) { m.order = []; $(".lk-hits").replaceChildren(); return drawTaste(out, v).then((f) => { if (inTaste()) stop = f; else f(); }); }
     drawHits($(".lk-hits"), v, m.q && hits ? extra : null);
     if (ways()) { m.order = []; return drawWays(out, v, m.l).catch((e) => ctx.toast(e.message, true)); }
     if (m.d === "mine" && m.l === "plates") return plates();
@@ -150,6 +156,7 @@ export function discover(v, dialogs) {
     }
     const [main, side] = scope(), full = main.filter((i) => data.samples[i.id]).length, ai = main.filter((i) => i.cover?.ai).length;
     count.textContent = [`${main.length} 条`, full && `${full} 条有完整样片`, ai && `${ai} 条有 AI 示例`, m.d === "discover" && !hits && `另有 ${techs} 项技术`, extra?.unknown && `${extra.unknown} 条没有标注，没有列出来`].filter(Boolean).join("，");
+    if (tasted() && main.length) count.insertAdjacentHTML("beforeend", `<span class="lk-lean">按你的喜好排：${data.taste.used.map(esc).join("、")} <button type="button" class="lk-link" data-a="taste">改</button></span>`);
     m.order = [...main, ...side].map((i) => i.id);
     const [text, act] = main.length || side.length ? ["", ""] : none();
     if (m.d === "mine" && m.l === "own" && main.length) count.insertAdjacentHTML("beforeend", ` <button type="button" class="lk-link" data-a="asset">再写一条</button>`);
@@ -184,6 +191,11 @@ export function discover(v, dialogs) {
       redraw();
     } catch (e) { ctx.toast(e.message, true); }
   }
+  /** 换了内容类别，只对这类内容说过的喜好要跟着换。 */
+  async function retaste() {
+    const at = m.content.join();
+    try { const r = await looks.act("taste", { do: "rank", projectId: env.pid || "", contents: m.content }); if (body.isConnected && at === m.content.join()) { data.taste = r; draw(); } } catch { /* 排序用旧的，不挡着筛选 */ }
+  }
   let wait = 0;
   input.oninput = () => { clearTimeout(wait); wait = setTimeout(lookup, 180); };
   v.cleanups.push(catchFiles(body, (files) => { carry.files = files; dialogs.add(v); }));
@@ -194,7 +206,7 @@ export function discover(v, dialogs) {
     clearTimeout(wait);
     if (!q) return input.focus();
     if (/^[sent]\d{3,5}$/i.test(q) && v.names[q.toUpperCase()]) return env.go({ id: q.toUpperCase() });
-    try { m.q = q; [m.found] = await Promise.all([looks.act("recommend", { text: q }), lookup()]); drawFound(found, v); redraw(); found.scrollIntoView({ block: "nearest" }); } catch (err) { ctx.toast(err.message, true); }
+    try { m.q = q; [m.found] = await Promise.all([looks.act("recommend", { text: q, projectId: env.pid || "" }), lookup()]); drawFound(found, v); redraw(); found.scrollIntoView({ block: "nearest" }); } catch (err) { ctx.toast(err.message, true); }
   };
   const toggle = (k, x) => { m[k] = m[k].includes(x) ? m[k].filter((y) => y !== x) : [...m[k], x]; };
   body.onclick = async (e) => {
@@ -202,7 +214,7 @@ export function discover(v, dialogs) {
     if (!b) return;
     const s = b.dataset;
     if (s.open) { m.scroll = scroller(body)?.scrollTop || 0; m.focus = s.open; m.dims = (s.dims || "").split(",").filter(Boolean); return env.go({ id: s.open }); }
-    if (s.copy) { try { const r = await looks.act("prompt", { id: s.copy, kind: "main" }); copy(ctx, r.text, `已复制「${v.names[s.copy].name}」的${data.promptNames[r.kind][0]}提示词`); } catch (x) { ctx.toast(x.message, true); } return; }
+    if (s.copy) { try { const r = await looks.act("prompt", { id: s.copy, kind: "main" }); copy(ctx, r.text, `已复制「${v.names[s.copy].name}」的${data.promptNames[r.kind][0]}提示词`); looks.act("copied", { id: s.copy }).catch(() => {}); } catch (x) { ctx.toast(x.message, true); } return; }
     if (s.fav) {
       const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
       try { data.user = await looks.act("favorite", { id: s.fav, on }); } catch (x) { b.setAttribute("aria-pressed", !on); ctx.toast(`没收藏成功：${x.message}`, true); }
@@ -219,7 +231,7 @@ export function discover(v, dialogs) {
     if (s.mark || s.unmark) { const x = s.mark || s.unmark, k = x.split(":")[0], now = m.marks.split(";").filter(Boolean); m.marks = (now.includes(x) ? now.filter((y) => y !== x) : [...now.filter((y) => y.split(":")[0] !== k), x]).join(";"); return lookup(); }
     if ("l" in s) { env.plate = ""; Object.assign(m, fresh, { l: s.l }, m.d === "craft" && libs[s.l] ? { g: libs[s.l].group } : {}); redraw(); return body.querySelector(`[data-l="${s.l}"]`)?.focus(); }
     if ("s" in s) { m.s = m.s === s.s ? "" : s.s; redraw(); return body.querySelector(`[data-s="${CSS.escape(s.s)}"]`)?.focus(); }
-    if (s.on || s.off) { const [k, ...x] = (s.on || s.off).split(":"); toggle(k, x.join(":")); redraw(); return (s.on ? body.querySelector(`[data-on="${CSS.escape(s.on)}"]`) : $("[data-a=more]"))?.focus(); }
+    if (s.on || s.off) { const [k, ...x] = (s.on || s.off).split(":"); toggle(k, x.join(":")); redraw(); if (k === "content") retaste(); return (s.on ? body.querySelector(`[data-on="${CSS.escape(s.on)}"]`) : $("[data-a=more]"))?.focus(); }
     if (s.recipe) { const r = data.recipes.find((x) => x.id === s.recipe); loadSelection(r.selection); return ctx.toast(`已载入配方「${r.name}」`); }
     const a = s.a;
     if (a === "more") { m.more = !m.more; b.setAttribute("aria-expanded", m.more); return chrome(); }
@@ -228,6 +240,7 @@ export function discover(v, dialogs) {
     if (a === "nofacet") { m.f = ["", "", ""]; return redraw(); }
     if (a === "noq") { input.value = ""; return lookup(); }
     if (a === "retry") return draw();
+    if (a === "taste") { Object.assign(m, fresh, { d: "mine", l: "taste", g: "" }); redraw(); return body.querySelector("[data-l=taste]")?.focus(); }
     if (a === "see") return env.go({ see: 1 });
     if (a === "add") return dialogs.add(v);
     if (a === "asset") return dialogs.asset(v);

@@ -1,9 +1,10 @@
 /** 看图选择：说不清喜欢什么的人，从几张同一题目的作品里点出喜欢哪一处。
- * 点选只在这次有效，不改长期偏好；系统猜的只当建议，确认过的才会写进要求。 */
+ * 点选只在这次有效，点了「以后也这样」才记进我的审美；系统猜的只当建议，确认过的才会写进要求。 */
 import { looks, esc } from "./look-api.js";
 import { copy, openApply } from "./look-apply.js";
 import { lookStage, transport } from "./look-stage.js";
 import { addRules, dropRule, getMix, patchMix } from "./look-mix.js";
+import { rememberDialog } from "./look-taste.js";
 import { carry } from "./research.js";
 
 const KEY = "avs.look.see.v1";
@@ -108,9 +109,9 @@ export async function chooseView(v) {
       ${no.length ? `<div><dt>不要</dt><dd>${no.map((x) => chip(x, "ban")).join("")}</dd></div>` : ""}
       ${hint.length ? `<div><dt>建议</dt><dd>${hint.map(([d, x]) => `<button type="button" class="lk-hint" data-want="${d}:${x}" aria-pressed="false">${esc(dimOf(d).name)}：${esc(valOf(d, x).name)}</button>`).join("")}<small>来自你说更像的那张，点了才算数</small></dd></div>` : ""}
       ${left.length ? `<div><dt>还没定</dt><dd>${left.map((d) => `<button type="button" class="lk-link" data-only="${d.id}">${esc(d.name)}</button>`).join("")}<small>点一下，只比这一处</small></dd></div>` : ""}</dl>
-      <div class="lk-acts"><button type="button" class="btn btn-primary" data-a="use"${on.length ? "" : " disabled"}>用到作品里</button><button type="button" class="btn" data-a="copy"${on.length || no.length || state.words ? "" : " disabled"}>复制这些要求</button>${!on.length && no.length ? "<small>至少选一处想要的，才能用到作品里</small>" : ""}</div>
+      <div class="lk-acts"><button type="button" class="btn btn-primary" data-a="use"${on.length ? "" : " disabled"}>用到作品里</button><button type="button" class="btn" data-a="copy"${on.length || no.length || state.words ? "" : " disabled"}>复制这些要求</button>${on.length || no.length ? `<button type="button" class="btn btn-ghost" data-a="always">以后也这样</button>` : ""}${!on.length && no.length ? "<small>至少选一处想要的，才能用到作品里</small>" : ""}</div>
       <details class="lk-photo"${photo ? " open" : ""}><summary>我有一张参考图</summary>${photo ? `<img src="${photo}" alt="你放的参考图"><p>这里还不能以图搜图。可以对着它在“还没定”里逐处挑；想让 AI 分析这张图，就存进研究室。</p><div><button type="button" class="btn" data-a="keep">存进研究室</button><button type="button" class="btn btn-ghost" data-a="unphoto">拿掉</button></div>` : `<label class="btn">选一张图<input type="file" accept="image/*" class="sr-only" name="photo"></label><p>只在这一页对照用，离开就放掉，不会自动收录。</p>`}</details>
-      <p class="lk-fine">选择只在这次有效，不会变成长期偏好。${esc(data.basis)}。</p>`;
+      <p class="lk-fine">选择只在这次有效，点「以后也这样」才会记进「我的审美」。${esc(data.basis)}。</p>`;
     el.querySelector("[name=words]").oninput = (e) => { state.words = e.target.value; save(); el.querySelector("[data-a=copy]").disabled = !(on.length || no.length || state.words); };
     const f = el.querySelector("[name=photo]"); if (f) f.onchange = () => { if (f.files[0]) { carry.photo = f.files[0]; photo = URL.createObjectURL(f.files[0]); draw(false); } };
   }
@@ -142,6 +143,7 @@ export async function chooseView(v) {
       patchMix({ exclude: [...new Set([...getMix().exclude, ...Object.entries(state.nots).flatMap(([d, v]) => v.map((x) => valOf(d, x).name))])], note: state.words || getMix().note });
       env.onChoose ? env.onChoose("看图选出的感觉") : openApply(v);
     }
+    if (a === "always") { const row = (d, x, sign) => ({ key: `${state.medium}-${d}`, value: x, sign, name: `${dimOf(d).name}：${valOf(d, x).name}` }); rememberDialog(ctx, [...Object.entries(state.picks).map(([d, x]) => row(d, x, 1)), ...Object.entries(state.nots).flatMap(([d, y]) => y.map((x) => row(d, x, -1)))], env.pid); }
     if (a === "keep") { carry.files = [carry.photo]; carry.photo = null; env.go({ r: "new" }); }
     if (a === "unphoto") { URL.revokeObjectURL(photo); photo = ""; carry.photo = null; draw(false); }
   };

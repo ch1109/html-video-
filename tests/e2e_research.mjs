@@ -1,5 +1,5 @@
 /** 我的研究室真实点击检查：收录、选段、领取、核对、借用到作品、撤销。
- * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,tries,odd,front,web,layout]
+ * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,tries,odd,front,web,links,layout]
  * 只在隔离工作区跑：会收录素材、新建测试作品。素材全部现场生成。 */
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -299,6 +299,11 @@ const suites = {
     try { const n = await open(`#looks?r=${sid}`, 1440, 900, slow); await pick(n); ok("没有图形加速时不给运行按钮，写明原因", /当前浏览器没有，所以没法在这里运行/.test(await bar(n)) && (await n.$eval("[data-wp]", (b) => b.hidden)) && Boolean(await n.$(".wp video")), await bar(n)); await n.shot("28-网页-无图形加速"); } finally { await slow.close(); }
     // 只有代码
     const c = await open("#looks?r=new"); await c.put(plain); await c.tap(".rs-go button"); await c.until(() => /r=RS-/.test(location.hash) && document.querySelector(".wp")); ok("只有代码时，写明先看代码", /没有录屏和截图，先看下面的代码/.test(await bar(c)), await bar(c)); await c.close();
+  },
+  async links() {
+    const p = await open("#looks?d=lab"); await p.until(() => document.querySelector(".rs-links")); await p.tap(".rs-links summary");
+    ok("写明哪些能用、哪些没接入", await p.until(() => { const t = document.querySelector(".rs-links").textContent; return /Claude Code 和 Codex能用/.test(t) && /在线生图没有接入/.test(t) && /以图搜图没有接入/.test(t); }));
+    await p.tap(".rs-check button"); ok("能当场连一次，不领任务", await p.until(() => /连得上.*没有领取，也没有联网/.test(document.querySelector(".rs-check span").textContent), 20000), await p.text(".rs-check span")); await p.shot("29-接上了哪些工具"); ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
   },
   async layout() {
     for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09", "#looks?d=front", "#looks?front=FT-vibe"]) { const q = await open(x, w, h); await wait(600);

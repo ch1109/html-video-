@@ -26,6 +26,9 @@ def act(root: Path, action: str, b: dict[str, Any]) -> dict[str, Any]:
     sid, tid = str(b.get("id") or ""), str(b.get("taskId") or "")
     if action in look_trials.ACTIONS:
         return look_trials.ACTIONS[action](root, b)
+    if action == "links":
+        from tools import look_links
+        return look_links.check(root) if b.get("check") is True else look_links.listing(root)
     if action == "capture":
         return rs.capture(root, b)
     if action == "amend":

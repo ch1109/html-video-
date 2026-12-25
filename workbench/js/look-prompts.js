@@ -62,7 +62,7 @@ export function promptDesk(host, v, d, setup) {
     if (s.pd) { st.dims.has(s.pd) ? st.dims.size > 1 && st.dims.delete(s.pd) : st.dims.add(s.pd); options(); host.querySelector(`[data-pd="${s.pd}"]`)?.focus(); load(); }
     if (s.pv) { st.variant = Number(s.pv); options(); host.querySelector(`[data-pv="${s.pv}"]`)?.focus(); load(); }
     if (s.pm) { st.demo = s.pm; options(); host.querySelector(`[data-pm="${s.pm}"]`)?.focus(); load(); }
-    if (s.p === "copy") copy(ctx, box.value, `已复制${d.promptNames[st.kind][0]}提示词`);
+    if (s.p === "copy") { copy(ctx, box.value, `已复制${d.promptNames[st.kind][0]}提示词`); looks.act("copied", { id }).catch(() => {}); }
     if (s.p === "save" || s.p === "reset") {
       try { await looks.act("promptedit", { id, kind: st.kind, lang: st.lang, text: s.p === "save" ? box.value : "" }); ctx.toast(s.p === "save" ? "已保存你的版本" : "已恢复默认"); load(); } catch (x) { ctx.toast(x.message, true); }
     }
@@ -79,6 +79,7 @@ export function promptDesk(host, v, d, setup) {
     async copyMain(want = "general") {
       const set = setup(), custom = Object.keys(set.params || {}).length || set.duration, kind = [custom ? "replica" : want, want, "quick", "html"].find((k) => kinds.includes(k)) || kinds[0];
       const r = await looks.act("prompt", { id, kind, ...set, params: Object.fromEntries(Object.entries(set.params || {}).map(([k, x]) => [k, String(x).startsWith("data:") ? "1" : x])) });
+      looks.act("copied", { id }).catch(() => {});
       return copy(ctx, r.text, `已复制${d.promptNames[kind][0]}提示词，约 ${r.text.length} 字`);
     },
   };

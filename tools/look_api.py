@@ -32,6 +32,7 @@ def _wall(root: Path, m: dict[str, Any]) -> dict[str, Any]:
 
 
 def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
+    from tools import look_taste
     keys = ("kind", "category", "mood", "content", "tech", "state", "library")
     user = lib.user_state(root)
     ids = user["favorites"] if q.get("only") == "favorites" else user[q["only"]] if q.get("only") in ("recent", "seen") else None
@@ -47,10 +48,19 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
         if c := media.cover(root, r["id"]):
             r["cover"] = c
     return {"items": rows, "unknown": note["unknown"], "entries": cat.find(root, q.get("q", ""), assets=[r["id"] for r in rows] if ids is None else None), "oldNames": cat.history(root, q.get("q", "")), "research": research_review.find(root, q["q"]) if q.get("q") else [], "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+            "taste": look_taste.rank(root, q.get("pid", ""), every=every),
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "promptNames": prompts.KINDS, "locks": look.LOCKS, "basis": lib.BASIS,
             "tests": tests(root), "bindings": lib.read_json(lib.base(root) / "bindings.json", {}) or {}, "recipes": look.recipes(root), "pending": len([p for p in lib.proposals(root) if p["status"] == "pending"])}
+
+
+def suggest(root: Path, b: dict[str, Any]) -> dict[str, Any]:
+    """三个方向。先看这次说的，喜好只在差不多合适的几个里帮着排先后。"""
+    from tools import look_taste
+    text, intent = str(b.get("text") or "")[:500], b.get("intent")
+    contents = (intent or {}).get("contents") if isinstance(intent, dict) else rec.parse(text)["contents"]
+    return rec.recommend(root, text, intent=intent, liked=look_taste.rank(root, str(b.get("projectId") or ""), contents if isinstance(contents, list) else []))
 
 
 def tests(root: Path) -> list[dict[str, Any]]:
@@ -149,7 +159,12 @@ def demo_source(root: Path, demo: str) -> str:
 def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     """库级动作。by=user 只来自工作台；Agent 走 ops_registry 里各自的操作。"""
     if action == "recommend":
-        return rec.recommend(root, str(b.get("text") or "")[:500], intent=b.get("intent"))
+        return suggest(root, b)
+    if action == "taste":
+        from tools import look_taste
+        return look_taste.act(root, b, by=by)
+    if action == "copied":
+        return lib.mark(root, copied=b.get("id"))
     if action == "favorite":
         return lib.mark(root, favorite=b.get("id"), on=bool(b.get("on", True)), merge=b.get("merge"))
     if action == "seen":

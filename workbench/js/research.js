@@ -60,7 +60,10 @@ export async function drawLab(host, v, { view = "all", q = "", bare = false } = 
   host.innerHTML = `${bare ? "" : `<div class="lk-tabs rs-tabs" role="group" aria-label="研究室分类">${Object.entries(d.views).map(([k, n]) => `<button type="button" data-view="${k}" aria-pressed="${k === view}">${n} <small>${d.counts[k]}</small></button>`).join("")}</div>
       ${d.waiting ? `<div class="rs-call"><p><b>${d.waiting} 条等着分析。</b>在 Claude Code 或 Codex 里说「${SAY}」就会开始。素材到那时才会进入那边的模型。</p><div><button type="button" class="btn btn-sm" data-lab="say">复制这句话</button><button type="button" class="btn btn-ghost btn-sm" data-lab="pack">导出任务包</button><button type="button" class="btn btn-ghost btn-sm" data-lab="import">导入结果</button></div></div>` : ""}`}
     ${d.items.length ? `<ul class="rs-list">${d.items.map(row).join("")}</ul>` : `<div class="rs-empty${view === "all" && !q ? " is-drop" : ""}"><p>${esc(empty)}</p>${view === "all" && !q ? `<button type="button" class="btn btn-primary" data-a="add">收录第一条</button><p class="lk-fine">可以把截图、录屏直接拖到这里，或按 ⌘V 粘贴。</p>` : ""}</div>`}
-    ${!bare && !d.waiting && d.items.length ? `<p class="lk-fine rs-foot"><button type="button" class="lk-link" data-lab="import">导入离线任务包的结果</button></p>` : ""}`;
+    ${!bare && !d.waiting && d.items.length ? `<p class="lk-fine rs-foot"><button type="button" class="lk-link" data-lab="import">导入离线任务包的结果</button></p>` : ""}
+    ${bare ? "" : `<details class="rs-links"><summary>接上了哪些工具</summary><div aria-live="polite"></div></details>`}`;
+  const links = host.querySelector(".rs-links");
+  if (links) links.ontoggle = () => { if (links.open && !links.dataset.on) { links.dataset.on = 1; drawLinks(links.querySelector("div")); } };
   host.onclick = async (e) => {
     const b = e.target.closest("button"), s = b?.dataset || {};
     if (s.borrow) { const r = d.items.find((x) => x.id === s.borrow); addRules([asRule(r)]); b.setAttribute("aria-pressed", true); b.textContent = "已在组合里"; ctx.toast(`已借用「${r.title}」，在底部的组合里`); }
@@ -68,6 +71,19 @@ export async function drawLab(host, v, { view = "all", q = "", bare = false } = 
     if (s.lab === "say") copy(ctx, SAY, "已复制，去对话里粘贴发送");
     if (s.lab === "pack") packDialog(v, d.items.length && view === "all" ? d.items : (await lab.list("todo")).items, () => drawLab(host, v, { view, q, bare }));
     if (s.lab === "import") importDialog(v, () => drawLab(host, v, { view, q, bare }));
+  };
+}
+
+/** 接上的能当场检查，没接上的写明现在怎么办。 */
+async function drawLinks(box) {
+  let d;
+  try { d = await lab.act("links", {}); } catch (e) { box.textContent = `没能打开：${e.message}`; return; }
+  box.innerHTML = `<ul>${d.links.map((x) => `<li><p><b>${esc(x.name)}</b><em data-on="${x.on}">${x.on ? "能用" : "没有接入"}</em></p><small>${esc(x.now)}${x.last ? `上次来领是 ${day(x.last)}。` : ""}</small>${x.id === "agent" ? `<p class="rs-check"><button type="button" class="btn btn-sm">检查一下</button> <span role="status"></span></p>` : ""}</li>`).join("")}</ul>`;
+  const b = box.querySelector(".rs-check button"), say = box.querySelector(".rs-check span");
+  b.onclick = async (e) => {
+    e.stopPropagation(); b.disabled = true; say.textContent = "正在连一次…"; say.dataset.ok = "";
+    try { const r = await lab.act("links", { check: true }); say.textContent = r.say; say.dataset.ok = r.ok; } catch (x) { say.textContent = x.message; say.dataset.ok = false; }
+    b.disabled = false; b.focus();
   };
 }
 

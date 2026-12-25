@@ -973,7 +973,7 @@ def _research_ops() -> list[Op]:
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_rules, look_taxonomy
+    from tools import look_api, look_catalog, look_library, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
@@ -1026,8 +1026,14 @@ def _look_ops() -> list[Op]:
         Op("library.entry", "目录里一个条目的方法、怎么认、对应的样例和可复制要求。编号如 M01-02；没有样例会写明",
            _obj({"entryId": {"type": "string", "pattern": f"^(?:{look_catalog.ENTRY_RE.pattern})$"}, "task": {"type": "string", "maxLength": 2000}, "target": {"enum": list(look_catalog.TARGETS), "description": "要求写给谁用：通用、生图、视频、网页或代码、剪辑"}}, ("entryId",)), "read", h_entry, rest=L),
         Op("library.coverage", "34 个库各有多少条目、多少有样例、多少只有文字", NONE, "read", lambda ctx, a: {"libraries": look_catalog.coverage(ctx.root)}, rest=L),
+        Op("library.taste", "用户记下的喜好里现在生效的几条，和被范围更小的说法盖过的几条。只供建议时参考，本次需求和硬要求优先",
+           _obj({"projectId": S_PID, "contents": {"type": "array", "items": {"enum": list(look_recommend.CONTENTS)}}}), "read", lambda ctx, a: look_taste.active(ctx.root, a.get("projectId", ""), a.get("contents")), rest=L),
+        Op("library.like", "用户明确说了以后都喜欢或都不要什么时，替用户记一条喜好。why 照抄原话；没有明说的不能记，也不能从收藏或使用次数推断。改范围、去掉、清空由用户来做",
+           _obj({"items": {"type": "array", "minItems": 1, "maxItems": 20, "items": _obj({"key": {"enum": [d["key"] for d in look_taste.dims(look_library.ROOT)], "description": "哪一处"}, "value": {"type": "string", "description": "；".join(f"{d['key']} {d['name']}：" + "、".join(f"{v['id']}={v['name']}" if v["id"] != v["name"] else v["id"] for v in d["values"]) for d in look_taste.dims(look_library.ROOT))},
+                 "sign": {"enum": [1, -1], "description": "1 喜欢，-1 不要"}, "scope": {"enum": list(look_taste.SCOPES), "description": "project 这部作品，scene 这类内容，global 所有作品"}, "target": {"type": "string", "description": "scope 是 project 时写作品编号，是 scene 时写内容类别"}, "why": {"type": "string", "maxLength": 200}}, ("key", "value", "sign", "scope", "why"))}}, ("items",)),
+           "library-add", lambda ctx, a: {"items": look_taste.act(ctx.root, {"do": "add", "items": a["items"]}, by="agent")["items"][:len(a["items"])]}, rest=L),
         Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
-           _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent}), "read", lib_op("recommend"), rest=L),
+           _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent, "projectId": S_PID}), "read", lib_op("recommend"), rest=L),
         Op("library.add", "把用户说的一句灵感收录成新资产（编号自动续编，标为尚未验证）",
            _obj({"text": {"type": "string", "minLength": 1, "maxLength": 4000}, "kind": {"enum": ["style", "effect", "craft"]}}, ("text",)),
            "library-add", lib_op("add"), rest=L),
@@ -1368,7 +1374,7 @@ SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "s
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
                             "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose",
-                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial", "front.get", "front.add", "front.fill"})
+                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial", "front.get", "front.add", "front.fill", "library.taste", "library.like"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

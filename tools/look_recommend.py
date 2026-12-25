@@ -174,7 +174,7 @@ TALK = {("dir", "in"): ("向前", "往前", "前进", "穿越", "穿过", "穿�
         ("space", "deep"): ("纵深", "景深", "立体感", "空间感", "透视"), ("tempo", "fast"): ("快节奏", "很快"), ("tempo", "slow"): ("慢节奏", "缓慢", "很慢", "慢慢")}
 DIM_TALK = {"camera": ("镜头", "运镜", "机位", "推进方式"), "color": ("配色", "颜色", "色彩"), "type": ("字体", "排版", "文字版式"), "layout": ("构图", "布局", "版面"), "motion": ("动法", "运动方式", "怎么动", "动作"),
             "transition": ("转场", "切换", "过渡"), "rhythm": ("节奏", "停顿"), "material": ("材质", "质感", "光影", "光线"), "sound": ("声音", "音效", "配乐"), "narrative": ("叙事", "讲故事", "讲法")}
-FILLER = re.compile(r"我想要?|我需要|我要|帮我|想找|找一个|找个|有没有|一个|一种|某种|那种|可以|能够|适合|用来|用于|效果|视频|动画|画面|感觉|的时候|只借鉴|借鉴|只想|只借|想让|像|一样|这样|风格|动态|变化|方式|高级|好看|不断|一直|[的了吗呢吧和与把让给用想要在]")
+FILLER = re.compile(r"一点(?!点)|有点|一些|稍微|比较|更加|特别|非常|我想要?|我需要|我要|帮我|想找|找一个|找个|有没有|一个|一种|某种|那种|可以|能够|适合|用来|用于|效果|视频|动画|画面|感觉|的时候|只借鉴|借鉴|只想|只借|想让|像|一样|这样|风格|动态|变化|方式|高级|好看|不断|一直|[的了吗呢吧和与把让给用想要在]")
 TAGGED = sorted({w for t in (MOODS, CONTENTS) for ws in t.values() for w in ws if len(w) > 1} | {"短片", "片子", "介绍"}, key=len, reverse=True)
 _INDEX: dict[tuple, dict[str, Any]] = {}
 
@@ -286,7 +286,7 @@ def unheard(root: Path, text: str) -> list[str]:
     return out[:4]
 
 
-def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = None, count: int = 3) -> dict[str, Any]:
+def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = None, count: int = 3, liked: dict[str, Any] | None = None) -> dict[str, Any]:
     it = _clean_intent(intent) if intent else parse(text)
     every = lib.load_all(root)
     said = {r["id"]: r for r in meaning(root, it["text"], every)} if it["text"] else {}
@@ -365,7 +365,11 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
         if i in it["ids"]:
             score += 10
             why.insert(0, "你点名的编号")
-        if score > floor and why:
+        if score > floor and why:  # 喜好只在已经合适的里面排先后，最多抵得上对上一种感觉
+            if n := ((liked or {}).get("scores") or {}).get(i):
+                score += max(-1.2, min(1.2, 0.6 * n))
+                if n > 0:
+                    why.append(f"合你记下的喜好：{liked['why'][i]}")
             rows.append({"id": i, "score": score + plus, "asset": a, "facets": f, "why": why, "cost": cost, "costNote": cost_note, "conditions": cond})
     rows.sort(key=lambda r: (-r["score"], r["id"]))
     picked: list[dict[str, Any]] = []
@@ -408,7 +412,7 @@ def recommend(root: Path, text: str = "", *, intent: dict[str, Any] | None = Non
             if len(also) < 5 and e in every and e not in {x["id"] for x in also} and not asset_concepts(every[e]) & ban:
                 also.append({"id": e, "name": every[e]["name"], "kind": "effect", "line": lib.line(every[e]), "why": [f"可以配在「{i['name']}」里，不是必须"]})
                 break
-    return {"intent": it, "heard": heard, "unheard": unheard(root, it["text"]) if not intent else [], "excluded": blocked, "items": items, "also": also, "dims": dims,
+    return {"intent": it, "heard": heard, "unheard": unheard(root, it["text"]) if not intent else [], "excluded": blocked, "items": items, "also": also, "dims": dims, "taste": (liked or {}).get("used") or [],
             "message": "" if items or also else "按这些条件没有合适的，试着去掉一两个限制。" if it["contents"] or it["moods"] or it["subjects"] or it["words"] or it["keep"] else "只听到了不要什么。再补一句是什么内容，或想要什么感觉。"}
 
 

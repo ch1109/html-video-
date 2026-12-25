@@ -730,14 +730,14 @@ def summary(root: Path) -> dict[str, Any]:
 
 def user_state(root: Path) -> dict[str, Any]:
     d = read_json(Path(root) / ".workbench" / "library.json", {}) or {}
-    return {"favorites": d.get("favorites") or [], "recent": d.get("recent") or [], "seen": d.get("seen") or []}
+    return {"favorites": d.get("favorites") or [], "recent": d.get("recent") or [], "seen": d.get("seen") or [], "copied": d.get("copied") or []}
 
 
-def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str | None = None, seen: str | None = None, merge: list[str] | None = None) -> dict[str, Any]:
+def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str | None = None, seen: str | None = None, copied: str | None = None, merge: list[str] | None = None) -> dict[str, Any]:
     with lock(root):
         d = user_state(root)
         known = set(all_ids(root))
-        for i in filter(None, [favorite, used, seen]):
+        for i in filter(None, [favorite, used, seen, copied]):
             if i not in known:
                 raise LookError("ASSET_NOT_FOUND", f"没有找到 {i}", 404)
         if favorite:
@@ -750,6 +750,8 @@ def mark(root: Path, *, favorite: str | None = None, on: bool = True, used: str 
             d["recent"] = [used, *[x for x in d["recent"] if x != used]][:24]
         if seen:  # 看过和用过分开记
             d["seen"] = [seen, *[x for x in d["seen"] if x != seen]][:60]
+        if copied:  # 复制也只是记录，不当成喜欢
+            d["copied"] = [copied, *[x for x in d["copied"] if x != copied]][:60]
         _cache._atomic_write_json(Path(root) / ".workbench" / "library.json", d)
         return d
 

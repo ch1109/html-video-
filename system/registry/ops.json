@@ -1764,6 +1764,85 @@
       }
     },
     {
+      "id": "library.like",
+      "summary": "用户明确说了以后都喜欢或都不要什么时，替用户记一条喜好。why 照抄原话；没有明说的不能记，也不能从收藏或使用次数推断。改范围、去掉、清空由用户来做",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "enum": [
+                    "image-line",
+                    "image-surface",
+                    "image-tone",
+                    "image-light",
+                    "image-space",
+                    "image-hue",
+                    "motion-dir",
+                    "motion-tempo",
+                    "motion-space",
+                    "motion-tone",
+                    "density",
+                    "energy",
+                    "formality",
+                    "mood"
+                  ],
+                  "description": "哪一处"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "image-line 线条：none=没有线、fine=清楚的细线、bold=粗线或刻痕、sketch=手绘的松线；image-surface 质感：flat=平涂色块、wash=透明晕开、grain=看得见笔触、craft=手工实物、solid=立体模型、pixel=像素方块、photo=接近实拍；image-tone 浓淡：pale=颜色淡、mid=浓淡适中、rich=颜色浓；image-light 明暗：bright=明亮、dusk=黄昏一样、dark=大部分压暗；image-space 留白：open=大片留白、mid=留一点空、full=画面排满；image-hue 色调：cool=偏冷、warm=偏暖、mono=单色或黑白、many=颜色多；motion-dir 往哪动（动态）：in=向前推进、out=向后退远、left=向左、right=向右、up=向上、down=向下、radial=由中心散开、converge=向中心聚拢、orbit=环绕转动、path=沿路线走、none=原地变化；motion-tempo 快慢（动态）：slow=慢、steady=匀速、burst=快慢分明、fast=快；motion-space 空间（动态）：flat=平面、layered=分层、axon=等距立体、deep=有纵深、real=实拍空间；motion-tone 底色（动态）：light=亮底、mid=中间调、dark=暗底；density 画面疏密：low=疏、mid=适中、high=密；energy 动静：low=安静、mid=适中、high=热闹；formality 正式程度：low=随意、mid=适中、high=正式；mood 气质：克制、高级、年轻、活泼、温暖、冷静、科技、怀旧、东方、手作、戏剧、神秘、梦幻、权威、有趣、杂志、治愈、热烈、前卫"
+                },
+                "sign": {
+                  "enum": [
+                    1,
+                    -1
+                  ],
+                  "description": "1 喜欢，-1 不要"
+                },
+                "scope": {
+                  "enum": [
+                    "project",
+                    "scene",
+                    "global"
+                  ],
+                  "description": "project 这部作品，scene 这类内容，global 所有作品"
+                },
+                "target": {
+                  "type": "string",
+                  "description": "scope 是 project 时写作品编号，是 scene 时写内容类别"
+                },
+                "why": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "key",
+                "value",
+                "sign",
+                "scope",
+                "why"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "library.prompt",
       "summary": "取一条资产的完整提示词：复刻、通用、网页代码、模板、只借维度、变体、避免清单。带上参数和时长会同步写进去",
       "level": "read",
@@ -2028,6 +2107,11 @@
             "required": [],
             "additionalProperties": false,
             "description": "你对用户意图的理解；不填则用本地规则从 text 里识别"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
           }
         },
         "required": [],
@@ -2179,6 +2263,52 @@
           "id",
           "text"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "library.taste",
+      "summary": "用户记下的喜好里现在生效的几条，和被范围更小的说法盖过的几条。只供建议时参考，本次需求和硬要求优先",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "description": "项目 ID（projects/ 下的目录名）"
+          },
+          "contents": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "政策",
+                "数据",
+                "产品",
+                "软件",
+                "教学",
+                "人物",
+                "旅行",
+                "品牌",
+                "观点",
+                "故事",
+                "音乐",
+                "节日",
+                "文化",
+                "科普",
+                "商业",
+                "自然",
+                "游戏",
+                "城市",
+                "时尚",
+                "美食",
+                "片头"
+              ]
+            }
+          }
+        },
+        "required": [],
         "additionalProperties": false
       }
     },
