@@ -6,7 +6,7 @@ import binascii
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, research as rs, research_compile as comp, research_review as rv, research_tasks as rt
+from tools import look_library as lib, look_trials, research as rs, research_compile as comp, research_review as rv, research_tasks as rt
 
 LookError = lib.LookError
 # 收来的文件只能当素材看：不执行脚本、不联网、不能被别的网站引用、不进缓存
@@ -24,6 +24,8 @@ def act(root: Path, action: str, b: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(b, dict):
         raise LookError("INVALID_INPUT", "请求内容不对")
     sid, tid = str(b.get("id") or ""), str(b.get("taskId") or "")
+    if action in look_trials.ACTIONS:
+        return look_trials.ACTIONS[action](root, b)
     if action == "capture":
         return rs.capture(root, b)
     if action == "amend":

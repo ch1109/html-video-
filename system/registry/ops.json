@@ -4689,6 +4689,160 @@
       }
     },
     {
+      "id": "research.trial",
+      "summary": "照用户的规则或目录里的做法做出东西后，把成品交回来核对。写清工具和版本、用的是原题材还是换了题材；重做另交一次并带 retryOf。可以附你自己的逐条核对，但只有用户看过才算已验证",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "requestKey": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,80}$",
+            "description": "自己起一个；重试时用同一个，不会重复"
+          },
+          "ref": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "规则编号，如 RS-20261225-01@2 或 V01-02"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "target": {
+            "enum": [
+              "code",
+              "video",
+              "image",
+              "edit"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "same",
+              "swap"
+            ],
+            "description": "same 用原来的题材，swap 换了题材"
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "画面里的文字"
+          },
+          "tool": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "params": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string"
+            },
+            "description": "inbox/ 或作品目录里的成品"
+          },
+          "retryOf": {
+            "type": "string",
+            "pattern": "TR-\\d{8}-\\d{2,4}"
+          },
+          "hard": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "这次还必须守住的条件"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "check": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "object",
+                "description": "逐条结果，键是 checks 的 id（c1、x1、h1…），值为 pass、fail 或 unsure"
+              },
+              "fails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "构图偏差",
+                        "质感偏差",
+                        "动作节奏",
+                        "内容残留",
+                        "工具限制",
+                        "其他"
+                      ]
+                    },
+                    "where": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "results"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "requestKey",
+          "ref",
+          "target",
+          "kind",
+          "topic",
+          "tool",
+          "files"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "review.record",
       "summary": "独立评审者提交对最新一版的结论。制作者不得自评，也不得代用户填写人工复核。videoSha256 由评审者对所看文件计算，不符即拒收；是否批准仍由用户决定",
       "level": "project",

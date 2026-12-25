@@ -10,6 +10,7 @@ import { entryView, versusView } from "./look-catalog.js";
 import { chooseView } from "./look-choose.js";
 import { captureView } from "./research-capture.js";
 import { labView } from "./research-detail.js";
+import { trialView } from "./look-trials.js";
 
 
 export async function renderLooksView(container, ctx) {
@@ -17,13 +18,13 @@ export async function renderLooksView(container, ctx) {
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
-  if (!p.id && !p.compare && !p.entry && !p.r && !p.see) readParams(p);
+  if (!p.id && !p.compare && !p.entry && !p.r && !p.see && !p.try) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
-    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, embedded: Boolean(p.pick), pid: p.pid || "",
+    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, trial: p.try, rules: p.rules, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
-    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.d ? to : params()) }),
+    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.try || to.d ? to : params()) }),
     sync: (q) => history.replaceState(null, "", `#looks?${new URLSearchParams(Object.entries({ ...pick, ...q }).filter(([, x]) => x))}`.replace(/\?$/, "")),
   });
 }
@@ -57,6 +58,7 @@ export async function mountLooks(host, ctx, env) {
   if (env.see) return chooseView(view);
   if (env.r === "new") return captureView(view);
   if (env.r) return labView(view, env.r);
+  if (env.trial) return trialView(view, env.trial, env.rules ? env.rules.split(",") : undefined);
   discover(view, { add: () => env.go({ r: "new" }), asset: addDialog, pending: pendingDialog });
 }
 

@@ -585,12 +585,13 @@ def media_file(root: Path, sid: str, rev: int, input_id: str, part: str, owner: 
 
 
 def sweep_uploads(root: Path, owner: str = OWNER, hours: int = 24) -> int:
-    """传了但没提交的文件，过一天清掉。只删没有任何收录引用的。"""
+    """传了但没提交的文件，过一天清掉。只删没有任何收录或试做引用的。"""
     d, n = home(root, owner) / "staging", 0
     if not d.is_dir():
         return 0
     with lock(root, owner):
         used = {x["sha"] for where in ("sources", "trash") for f in (home(root, owner) / where).glob("*/inputs/r*.json") for x in lib.read_json(f)["inputs"] if x.get("sha")}
+        used |= {x["sha"] for f in (home(root, owner) / "trials").glob("TR-*.json") for x in lib.read_json(f)["files"] if x.get("sha")}
         for f in d.glob("UP-*.json"):
             row = lib.read_json(f)
             if when(row["at"]) + timedelta(hours=hours) > clock():

@@ -1,5 +1,5 @@
 /** 我的研究室真实点击检查：收录、选段、领取、核对、借用到作品、撤销。
- * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,odd,layout]
+ * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,tries,odd,layout]
  * 只在隔离工作区跑：会收录素材、新建测试作品。素材全部现场生成。 */
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -222,6 +222,33 @@ const suites = {
     renameSync(blob, blob + ".away");
     try { const q = await open(`#looks?r=${id}`); ok("原件不见了会说明，其余照常", await q.until(() => /读不到|找不到|不见了|打不开/.test(document.querySelector(".rs-left")?.textContent || "")) && (await q.text(".rs-say")) === long, (await q.text(".rs-left")).slice(0, 120)); await q.shot("13-原件丢失"); await q.close(); }
     finally { renameSync(blob + ".away", blob); }
+  },
+  /** 试做与核对（T52、T53）：原题材做到了不算，换题丢了特征照实记，重做另存，改了规则重新开始。 */
+  async tries() {
+    const post = (act, b) => fetch(`${base}/api/research/${act}`, { method: "POST", headers: { "Content-Type": "application/json", Origin: base }, body: JSON.stringify(b) }).then((r) => r.json());
+    const clipOf = (n, from) => { const f = path.join(dir, `${n}-${tag}.mp4`); ff("-i", path.join(root, "library/samples", from, "loop.webm"), "-t", "3", "-vf", "scale=960:-2,format=yuv420p", "-metadata", `comment=${n}${tag}`, "-an", f); return f; };
+    const src = clipOf("原作", "E008"), same = clipOf("原题试做", "E008"), swap = clipOf("换题试做", "E014");
+    const p = await open("#looks?r=new"); await p.put(src); await p.fill('[name="intent"]', "只要先后动的顺序"); await p.fill('[name="exclude"]', "黑底"); await p.tap(".rs-go button"); await p.until(() => document.querySelector(".rs-now")); const sid = await sidOf(p);
+    const round = async (picks) => { const c = op("research.claim", { ids: [sid] }).claimed[0], t = c.task; op("research.submit", { items: [{ taskId: t.taskId, lease: c.lease, requestKey: `r-${Date.now()}-${tag}`, result: result(t, { evidence: [{ id: "e1", focusId: t.focus[0].id, observation: "前后有先后。" }, { id: "e2", focusId: t.focus[0].id, observation: "最后停稳。" }, { id: "e3", focusId: t.focus[0].id, observation: "标题很粗。" }] }) }] }); const n = (await fetch(`${base}/api/research/${sid}`, { headers: { Origin: base } }).then((r) => r.json())).candidate.n; return post("save", { taskId: t.taskId, candidate: n, picks, name: "先后动" }); };
+    await round([{ id: "r1" }]);
+    await p.reload(); await p.until(() => document.querySelector(".tr-line button")); ok("没试过就说没试过", /还没有照着做过/.test(await p.text(".tr-line")));
+    await p.tap(".tr-line button"); await p.until(() => document.querySelector(".tr-page")); ok("空着时写明怎样才算已验证", /未试做/.test(await p.text(".tr-page")) && /换个题材/.test(await p.text(".tr-page")));
+    const hand = async (file, kind, topic, tool = "AE") => { const have = await p.evaluate(() => document.querySelectorAll(".tr-one[data-id]").length); await (await p.$('.tr-new [name="files"]')).uploadFile(file); await p.tap(`.tr-new [name="kind"][value="${kind}"]`); await p.fill('.tr-new [name="topic"]', topic); await p.fill('.tr-new [name="tool"]', tool); await p.tap(".tr-new .btn-primary"); return p.until((n) => document.querySelectorAll(".tr-one[data-id]").length > n && !document.querySelector(".tr-new"), 20000, have); };
+    const judge = async (value, fail) => { await p.evaluate((v, f) => { const form = document.querySelector(".tr-judge"); form.querySelectorAll(`[type=radio][value=${v}]`).forEach((x) => x.click()); if (f) form.querySelector(`[value="${f}"]`).click(); }, value, fail); if (fail) await p.say("填现在这一刻"); };
+    const say = (x, ms) => p.until((t) => document.querySelector(".tr-group header p b")?.textContent === t, ms || 8000, x);
+    await p.say("交一份做出来的"); ok("原题材的试做能交上来，先是待核对", (await hand(same, "same", "一行字")) && (await say("待核对")));
+    await p.say("逐条核对"); await p.tap(".tr-judge .btn-primary"); ok("没看完不能下结论", await p.until(() => /还有 \d+ 条没看/.test(document.querySelector(".tr-judge .lk-msg").textContent))); await p.shot("16-核对中");
+    await judge("pass"); await p.tap(".tr-judge .btn-primary"); ok("只在原题材做到，是部分有效", (await say("部分有效")) && /还没换题/.test(await p.text(".tr-group header")));
+    await p.say("交一份做出来的"); await hand(swap, "swap", "展柜的两扇门"); await p.say("逐条核对"); await p.evaluate(() => document.querySelectorAll(".tr-judge [value=fail]").forEach((x) => x.click())); await p.tap(".tr-judge .btn-primary"); ok("没成立要写原因", await p.until(() => /选一个没成立的原因/.test(document.querySelector(".tr-judge .lk-msg").textContent)));
+    await judge("fail", "动作节奏"); await p.tap(".tr-judge .btn-primary"); ok("换题没成立，照实记，前一次还在", (await p.until(() => /没有成立/.test(document.querySelector(".tr-done[data-v=fail]")?.textContent) && /动作节奏（/.test(document.querySelector(".tr-page").textContent))) && (await say("部分有效")) && (await p.evaluate(() => document.querySelectorAll(".tr-one[data-id]").length)) === 2);
+    await p.say("一起播放"); ok("原作和试做一起播放", await p.until(() => { const x = [...document.querySelectorAll(".tr-row video")]; return x.length === 3 && x.every((y) => !y.paused && y.currentTime > 0.2 && y.muted); })); await p.say("都停下"); await p.shot("17-试做并排");
+    await p.say("交重做的"); await hand(swap, "swap", "展柜的两扇门"); ok("重做另存一份，写明第 2 次", /第 2 次/.test(await p.text(".tr-row")) && (await p.evaluate(() => document.querySelectorAll(".tr-one[data-id]").length)) === 3);
+    await p.say("逐条核对"); await judge("pass"); await p.tap(".tr-judge .btn-primary"); ok("换题也做到，才是已验证", await say("已验证"));
+    await p.say("交一份做出来的"); await hand(swap, "swap", "展柜的两扇门", "可灵"); ok("换一个工具要重新来", await p.until(() => [...document.querySelectorAll(".tr-group header p b")].map((x) => x.textContent).sort().join() === "已验证,待核对".split(",").sort().join()));
+    await post("rerun", { id: sid }); await round([{ id: "r1", keep: "远层先开始，近层后跟上" }]);
+    await p.goto(`${base}/#looks?r=${sid}`); await p.reload(); await p.until(() => document.querySelector(".tr-line button")); ok("规则改了字，提示还没重新试做", /规则改过字/.test(await p.text(".tr-line")));
+    await p.tap(".tr-line button"); ok("旧结论还查得到，但不沿用", await p.until(() => document.querySelector(".tr-old .tr-group") && /已验证/.test(document.querySelector(".tr-old").textContent) && !document.querySelector(".tr-page > .tr-group"))); await p.shot("18-规则改过");
+    const odd = p.errors.filter((x) => !/INCOMPLETE/.test(x)); ok("没有报错", !odd.length, odd.join(" | ")); await p.setViewport({ width: 390, height: 844 }); await wait(400); ok("手机宽度不溢出", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await p.shot("19-试做-390"); await p.close();
   },
   async layout() {
     for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09"]) { const q = await open(x, w, h); await wait(600);

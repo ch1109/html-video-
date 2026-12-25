@@ -4,6 +4,7 @@ import { copy, openApply } from "./look-apply.js";
 import { catalog } from "./look-catalog.js";
 import { addRules } from "./look-mix.js";
 import { focusEditor, label, sec } from "./research-focus.js";
+import { trialLine } from "./look-trials.js";
 import { asRule, day, lab, saying, SAY, KIND } from "./research.js";
 
 const lines = (a) => a.map((x) => `<li>${esc(x)}</li>`).join("");
@@ -65,7 +66,8 @@ export async function labView(v, id) {
       <div class="rs-acts"><button type="button" class="btn btn-primary" data-a="apply">应用到作品</button><button type="button" class="btn" data-a="mix">加入组合</button></div>
       <h3>复制给别的工具</h3><div class="lk-tabs" role="group" aria-label="用途">${Object.entries({ general: "通用", code: "网页或代码", video: "视频", image: "生图", edit: "剪辑或 AE", terms: "检索词" }).map(([k, n]) => `<button type="button" data-target="${k}" aria-pressed="${k === target}">${n}</button>`).join("")}</div>
       <label class="rs-subject"${target === "terms" ? " hidden" : ""}>用在什么内容上（可不填）<input class="input" name="subject" maxlength="2000" value="${esc(subject)}" placeholder="例如：书房岛首页"></label>
-      <div class="rs-out" aria-live="polite"></div></section>`;
+      <div class="rs-out" aria-live="polite"></div>
+      <h3>照着做过吗</h3><div class="tr-line" aria-live="polite"></div></section>`;
   }
   const more = () => `<details class="rs-more"><summary>更多</summary>
       ${d.cards[0]?.test ? `<p><b>换题检验</b> ${esc(d.cards[0].test)}</p>` : ""}${d.cards.length > 1 ? `<p><b>历史版本</b> ${d.cards.map((c) => `第 ${c.version} 版（${day(c.at)}，${c.rules.length} 条）`).join("、")}</p>` : ""}
@@ -80,8 +82,9 @@ export async function labView(v, id) {
       <header class="rs-title"><h1>${esc(d.title)}</h1><p>${d.kinds.map((k) => KIND[k]).join("、")}，${day(d.createdAt)}收录${d.names.length ? `，也叫${d.names.map((n) => `「${esc(n)}」`).join("、")}` : ""}</p></header>
       <div class="rs-two"><div class="rs-left"><div class="lk-tabs rs-inputs"></div><div class="rs-stage"></div></div><div class="rs-right">${late()}${mine()}${status()}${review()}${useIt()}${more()}</div></div></article>`;
     tabs(); media(); mapping();
-    if (d.usable && !d.archived && d.cards[0]) output();
+    if (d.usable && !d.archived && d.cards[0]) { output(); tried(); }
   }
+  const tried = () => { const el = body.querySelector(".tr-line"); if (el && picked.length) trialLine(el, v, `${id}@${d.cards[0].version}`, picked); };
   /** 归到哪个做法：把编号换成名字。没有归属也不影响使用。 */
   async function mapping() {
     const el = body.querySelector(".rs-map"), m = d.candidate?.result.mapping;
@@ -160,7 +163,7 @@ export async function labView(v, id) {
   });
   body.onsubmit = (e) => { if (e.target.classList.contains("rs-review")) { e.preventDefault(); save(e.target); } };
   body.oninput = (e) => { if (e.target.closest(".rs-review")) dirty = true; if (e.target.name === "subject") { subject = e.target.value; clearTimeout(body.wait); body.wait = setTimeout(output, 250); } };
-  body.onchange = (e) => { if (e.target.name === "use") { picked = [...body.querySelectorAll("[name=use]:checked")].map((x) => x.value); output(); } };
+  body.onchange = (e) => { if (e.target.name === "use") { picked = [...body.querySelectorAll("[name=use]:checked")].map((x) => x.value); output(); tried(); } };
   const mix = () => { if (!picked.length) { ctx.toast("上面至少勾一条"); return false; } addRules([asRule({ ...d, rules: d.cards[0].rules }, picked)]); return true; };
   body.onclick = (e) => {
     const b = e.target.closest("button"), s = b?.dataset || {};

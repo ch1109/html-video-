@@ -891,7 +891,7 @@ def _edit_ops():
 
 def _research_ops() -> list[Op]:
     """S34 我的研究室。Agent 能领取、交回和取用；核对、归档、删除、停止授权只属于用户。"""
-    from tools import research, research_compile, research_review, research_tasks as rt
+    from tools import look_trials, research, research_compile, research_review, research_tasks as rt
     R = (("POST", "/api/research/([a-z]+)"),)
     sid = {"type": "string", "pattern": r"^RS-\d{8}-\d{2,4}$", "description": "收录编号"}
     tid = {"type": "string", "pattern": r"^RT-\d{8}-\d{2,4}$", "description": "任务编号"}
@@ -907,9 +907,20 @@ def _research_ops() -> list[Op]:
         rows += [{"url": u} for u in a.get("links") or []] + [{"text": t} for t in a.get("texts") or []]
         return research.capture(ctx.root, {k: a[k] for k in ("requestKey", "title", "intent", "exclude", "targets", "focus", "duplicate", "sourceId") if k in a} | {"inputs": rows}, by="agent")
 
+    def h_trial(ctx, a):
+        ids = []
+        for f in a["files"]:
+            p = _import_source(ctx, f)
+            with p.open("rb") as fp:
+                ids.append(research.upload(ctx.root, fp, p.stat().st_size, p.name)["uploadId"])
+        row = look_trials.add(ctx.root, {**{k: a[k] for k in ("requestKey", "ref", "rules", "target", "kind", "topic", "text", "tool", "retryOf", "hard", "note", "source", "prompt") if k in a}, "files": ids}, by="agent")
+        if a.get("check"):
+            row = look_trials.review(ctx.root, row["id"], a["check"], by="agent")
+        return {"trialId": row["id"], "checks": row["checks"], "aiReview": row["aiReview"], "states": look_trials.brief(ctx.root, row["base"], row["sha"]), "next": "等用户在工作台看过、逐条核对"}
+
     def h_get(ctx, a):
         d = research_review.detail(ctx.root, a["sourceId"])
-        out = {k: d[k] for k in ("id", "title", "intent", "exclude", "next", "usable", "names", "note", "cards")}
+        out = {k: d[k] for k in ("id", "title", "intent", "exclude", "next", "usable", "names", "note", "cards")} | {"trials": look_trials.brief(ctx.root, a["sourceId"])}
         return out | ({"output": research_compile.output(ctx.root, a["sourceId"], a["target"], a.get("rules"), a.get("subject", ""))} if a.get("target") else {})
 
     return [
@@ -932,6 +943,13 @@ def _research_ops() -> list[Op]:
            _obj({"requestKey": key, "files": {"type": "array", "maxItems": 20, "items": S_STR}, "links": {"type": "array", "maxItems": 20, "items": S_STR}, "texts": {"type": "array", "maxItems": 20, "items": S_STR}, "title": S_STR,
                  "intent": {"type": "string", "maxLength": 4000}, "exclude": {"type": "array", "items": S_STR}, "targets": {"type": "array", "items": {"enum": list(research.TARGETS)}}, "focus": {"type": "array", "items": {"type": "object"}},
                  "duplicate": {"enum": ["link", "version", "separate"]}, "sourceId": sid}, ("requestKey",)), "library-add", h_capture, rest=(*R, ("PUT", "/api/research/upload"))),
+        Op("research.trial", "照用户的规则或目录里的做法做出东西后，把成品交回来核对。写清工具和版本、用的是原题材还是换了题材；重做另交一次并带 retryOf。可以附你自己的逐条核对，但只有用户看过才算已验证",
+           _obj({"requestKey": key, "ref": {"type": "string", "maxLength": 60, "description": "规则编号，如 RS-20261225-01@2 或 V01-02"}, "rules": {"type": "array", "items": S_STR}, "target": {"enum": [t for t in research.TARGETS if t != "general"]},
+                 "kind": {"enum": list(look_trials.KINDS), "description": "same 用原来的题材，swap 换了题材"}, "topic": {"type": "string", "minLength": 1, "maxLength": 200}, "text": {"type": "string", "maxLength": 1000, "description": "画面里的文字"},
+                 "tool": _obj({"name": S_STR, "version": S_STR, "params": S_STR, "seed": S_STR}, ("name",)), "files": {"type": "array", "minItems": 1, "maxItems": look_trials.MAX_FILES, "items": S_STR, "description": "inbox/ 或作品目录里的成品"},
+                 "retryOf": {"type": "string", "pattern": look_trials.TID.pattern}, "hard": {"type": "array", "items": S_STR, "description": "这次还必须守住的条件"}, "note": S_STR, "source": S_STR, "prompt": {"type": "string", "maxLength": 8000},
+                 "check": _obj({"results": {"type": "object", "description": "逐条结果，键是 checks 的 id（c1、x1、h1…），值为 pass、fail 或 unsure"}, "fails": {"type": "array", "items": _obj({"kind": {"enum": list(look_trials.FAILS)}, "where": S_STR}, ("kind",))}, "note": S_STR}, ("results",))},
+                ("requestKey", "ref", "target", "kind", "topic", "tool", "files")), "library-add", h_trial, rest=(*R, ("GET", "/research/trials/(TR-[0-9]{8}-[0-9]{2,4})/(i[0-9]{1,3})/(file|poster|play)"))),
         Op("research.review", "核对分析、保存为可复用、退回、改原话和选区、重试、归档、删除、停止授权，导出离线包和导入结果", NONE, "human", None, rest=(*R, ("GET", "/research/packs/(PK-[0-9]{8}-[0-9]{2,4})\\.zip")),
            human_reason="哪些算学对了、哪些素材能给谁看，由用户决定；Agent 用 research.submit 交回待核对的结果"),
     ]
@@ -977,7 +995,8 @@ def _look_ops() -> list[Op]:
 
     def h_entry(ctx, a):
         e = look_catalog.entry(ctx.root, a["entryId"])
-        return {**e, "prompt": look_catalog.prompt(ctx.root, a["entryId"], a.get("task", ""), a.get("target", "general"))["text"]}
+        from tools import look_trials
+        return {**e, "trials": look_trials.brief(ctx.root, a["entryId"]), "prompt": look_catalog.prompt(ctx.root, a["entryId"], a.get("task", ""), a.get("target", "general"))["text"]}
 
     pid = {"projectId": S_PID}
     return [
@@ -1333,7 +1352,7 @@ SCOPED_EXCLUDE = frozenset({"edit.clone", "studio.overview", "studio.ledger", "s
                             "studio.min_regression", "reference.import", "reference.analyze", "media.ingest",
                             "style.create_candidate", "task.list", "task.get", "task.next", "task.create", "task.claim",
                             "task.deliver", "task.release", "task.attach", "task.note", "library.add", "library.propose",
-                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture"})
+                            "research.inbox", "research.claim", "research.renew", "research.submit", "research.fail", "research.search", "research.get", "research.capture", "research.trial"})
 
 
 def visible_ops(levels: tuple[str, ...] = AGENT_LEVELS, *, scoped: bool = False) -> list[Op]:

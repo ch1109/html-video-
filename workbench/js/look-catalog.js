@@ -87,8 +87,10 @@ export async function entryView(v, id) {
     ${demo.length ? `<section><h2 class="lk-sideh">示范它的作品</h2><ul class="lk-cards-grid">${demo.map(sample).join("")}</ul></section>` : `<p class="lk-none">做法已写明，样例待制作。${close.length ? "下面这些相近，但不完全是。" : "可以先收录一个你见过的例子。"}</p>`}
     ${close.length ? `<section><h2 class="lk-sideh">相近的参考</h2><ul class="lk-cards-grid">${close.map(sample).join("")}</ul></section>` : ""}
     ${near.length ? `<section><h2 class="lk-sideh">容易混淆的做法</h2><button type="button" class="lk-link lk-side-act" data-a="versus">并排比较</button><ul class="lk-ways">${near.map((x) => wayRow(v, c, x)).join("")}</ul></section>` : ""}
+    <section><h2 class="lk-sideh">照着做过吗</h2><div class="tr-line" aria-live="polite"></div></section>
     <p class="lk-fine">作品与做法的对应关系由 AI 对照说明判断，没有逐条经人确认。</p></article>`;
   v.cleanups.push(hoverPlay(body));
+  import("./look-trials.js").then((m) => m.trialLine(body.querySelector(".tr-line"), v, ref));
   body.querySelector("form").onsubmit = async (x) => {
     x.preventDefault();
     try { const r = await looks.act("entryprompt", { id, task: x.target.elements.task.value, target: x.target.elements.target.value }); copy(ctx, r.text, `已复制「${e.name}」的做法说明`); } catch (err) { ctx.toast(err.message, true); }

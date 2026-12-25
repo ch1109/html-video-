@@ -364,6 +364,12 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             target, mime = research_api.media(self.root, m.group(1), int(m.group(2)), m.group(3), m.group(4))
             self._serve_file(target, mime=mime, headers=research_api.HEADERS)
             return
+        m = re.fullmatch(r"/research/trials/(TR-[0-9]{8}-[0-9]{2,4})/(i[0-9]{1,3})/(file|poster|play)", path)
+        if m and method == "GET":
+            from tools import look_trials, research_api
+            target, mime = look_trials.media(self.root, *m.groups())
+            self._serve_file(target, mime=mime, headers=research_api.HEADERS)
+            return
         m = re.fullmatch(r"/research/packs/(PK-[0-9]{8}-[0-9]{2,4})\.zip", path)
         if m and method == "GET":
             from tools import research, research_api
