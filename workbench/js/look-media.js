@@ -1,5 +1,6 @@
 /** 示例媒体：图片、前后对照、镜头 A/B、视频、试听。卡片、详情和对比共用。这些只是示例，不能换文案。 */
 import { looks, esc } from "./look-api.js";
+import { cutStage } from "./look-cuts.js";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const clock = (s) => (s ? (s < 60 ? `${Math.round(s * 10) / 10} 秒` : `${Math.floor(s / 60)} 分 ${Math.round(s % 60)} 秒`) : "");
@@ -46,7 +47,8 @@ const credit = (x) => [x.sourceName, x.tool && `工具：${x.tool}`, x.licenseNa
 export function mediaStage(files, name) {
   const ok = files.filter((f) => !f.missing), by = (r, t) => ok.find((f) => f.role === r && (!t || f.type === t));
   const before = by("before", "image"), after = by("after", "image"), a = by("a", "video"), b = by("b", "video"), used = new Set();
-  const tabs = [];
+  const tabs = [], cuts = ok.filter((f) => f.role === "cut" && f.cut);
+  if (cuts.length > 1) { tabs.push({ label: "几种剪法", kind: "cuts", files: cuts }); cuts.forEach((f) => used.add(f)); }
   if (before && after) { tabs.push({ label: "前后对照", kind: "pair", files: [before, after] }); used.add(before).add(after); }
   if (a && b) { tabs.push({ label: "前后镜头", kind: "ab", files: [a, b] }); used.add(a).add(b); }
   ok.filter((f) => !used.has(f)).forEach((f) => tabs.push({ label: f.subject || f.roleName, kind: f.type, files: [f] }));
@@ -54,13 +56,15 @@ export function mediaStage(files, name) {
   const html = `<div class="lk-media" data-n="0"><div class="lk-media-main"></div>${tabs.length > 1 ? `<div class="lk-tabs lk-media-tabs" role="group" aria-label="示例">${tabs.map((t, i) => `<button type="button" data-m="${i}" aria-pressed="${!i}">${esc(t.label)}</button>`).join("")}</div>` : ""}<p class="lk-fine lk-media-note"></p>${lost ? `<p class="lk-msg" role="alert">有 ${lost} 个示例文件找不到了，没有计入上面的内容。</p>` : ""}</div>`;
   function bind(root, ctx, copy) {
     const box = root.querySelector(".lk-media"), main = box.querySelector(".lk-media-main"), note = box.querySelector(".lk-media-note");
-    const quiet = () => main.querySelectorAll("video,audio").forEach((m) => { m.pause(); m.removeAttribute("src"); m.load(); });
+    let halt = null;
+    const quiet = () => { halt?.(); halt = null; clear(); }, clear = () => main.querySelectorAll("video,audio").forEach((m) => { m.pause(); m.removeAttribute("src"); m.load(); });
     function show(n) {
       quiet();
       const t = tabs[n], [f, g] = t.files;
       box.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", Number(x.dataset.m) === n));
       const alt = (x) => esc(x.alt || `${name}：${x.subject || x.roleName}`);
-      if (t.kind === "pair") {
+      if (t.kind === "cuts") halt = cutStage(main, t.files);
+      else if (t.kind === "pair") {
         main.innerHTML = `<div class="lk-pair" style="--ar:${f.width / f.height}"><img src="${g.url}" alt="${alt(g)}"><img class="lk-pair-top" src="${f.url}" alt="${alt(f)}"><i aria-hidden="true"></i><span>${esc(f.subject || "处理前")}</span><span>${esc(g.subject || "处理后")}</span><input type="range" min="0" max="100" value="50" aria-label="左右拖动，对照前后"></div>`;
         const p = main.firstChild; p.querySelector("input").oninput = (e) => p.style.setProperty("--x", `${e.target.value}%`);
       } else if (t.kind === "ab") {

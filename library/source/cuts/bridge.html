@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>同一个切点，声音先到还是后走</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0f0e18; }
+  .shot { position: absolute; inset: 0; overflow: hidden; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #glow { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(circle at 49.5% 53%, rgba(255,150,50,.75), rgba(255,110,30,.22) 14%, transparent 34%); }
+  svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<!-- 两张画面换成你自己的：前一场 a，后一场 b。切点在 CUT 秒，三种剪法画面完全一样，只有声音不同。 -->
+<div class="shot" id="a"><div class="cam"><img src="night.webp" alt=""><div id="glow"></div></div></div>
+<div class="shot" id="b"><div class="cam"><img src="day.webp" alt=""><svg viewBox="0 0 1920 1080" id="birds" fill="none" stroke="#2c3a4a" stroke-width="5" stroke-linecap="round"></svg></div></div>
+<script>
+  window.DURATION = 6;
+  const CUT = 3, $ = (s) => document.querySelector(s), cams = document.querySelectorAll(".cam");
+  cams.forEach((c) => { c.style.cssText = "position:absolute;inset:0;transform-origin:50% 55%"; });
+  const flock = [[0, 0, 1], [-86, 34, .8], [-150, -22, .7]];
+  window.seekTo = (t) => {
+    const day = t >= CUT - 1e-6, u = t - CUT;
+    $("#a").style.visibility = day ? "hidden" : "visible"; $("#b").style.visibility = day ? "visible" : "hidden";
+    cams[0].style.transform = `scale(${1.05 + 0.016 * t})`; // 夜里慢慢靠近炉火
+    cams[1].style.transform = `scale(1.1) translateX(${10 - 9 * u}px)`; // 天亮后轻轻往外看
+    const f = 0.5 + 0.2 * Math.sin(t * 9.1) + 0.14 * Math.sin(t * 23.7 + 1) + 0.1 * Math.sin(t * 41.3 + 2);
+    $("#glow").style.opacity = f;
+    $("#birds").innerHTML = flock.map(([dx, dy, s], i) => { const x = 700 + dx + u * 190, y = 250 + dy - u * 26, w = 30 * s, h = 13 * s * Math.sin(u * 13 + i * 1.7); return `<path d="M${x - w} ${y - h} Q${x - w / 2} ${y - h - 9 * s} ${x} ${y} Q${x + w / 2} ${y - h - 9 * s} ${x + w} ${y - h}"/>`; }).join("");
+  };
+  window.seekTo(0);
+  Promise.all([...document.images].map((i) => i.decode())).then(() => { window.__ready = true; });
+  if (!new URLSearchParams(location.search).has("export")) { const t0 = performance.now(); (function loop(n) { window.seekTo(((n - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); })(t0); }
+</script>
+</body>
+</html>

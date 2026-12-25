@@ -1,5 +1,5 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,see,compare,touch,find] [--shots=目录]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,see,compare,cuts,touch,find] [--shots=目录]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -290,6 +290,29 @@ const suites = {
     await Promise.all(rest.map((r) => r.continue())); await bad.respond({ status: 200, contentType: "text/html", body: '<script>parent.postMessage({avs:"error",message:"测试用的失败"},"*")</script>' });
     ok("有一支没换成会说明，不当成同一段内容", await p.until(() => /有一支没换成/.test(document.querySelector(".lk-now").textContent)) && /还是上一版/.test(await p.$$eval(".lk-frame-note", (n) => n.map((x) => x.textContent).join())));
     ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
+  },
+  // 剪点与声音桥：看得见切点和音轨先后，任何时候只有一路声音
+  async cuts() {
+    const p = await open("#looks?id=N283"), out = arg("shots"), loud = () => p.$$eval("video,audio", (n) => n.filter((x) => !x.muted && !x.paused).length);
+    await p.waitForSelector(".lk-cuts"); await p.until(() => [...document.querySelectorAll(".lk-cuts video")].every((v) => v.readyState >= 3));
+    ok("两种剪法并排，默认没有声音", (await p.$$(".lk-cuts-films figure:not([hidden])")).length === 2 && (await loud()) === 0);
+    const line = await p.$$eval(".lk-lines b", (n) => n.map((x) => parseFloat(x.style.left).toFixed(1)).join()); ok("两条切线在各自的切点", line === [160 / 4.5, 225 / 4.5].map((x) => x.toFixed(1)).join(), line);
+    await p.tap('[data-hear="0"]'); await wait(400); const one = await loud(); await p.tap('[data-hear="1"]'); await wait(400);
+    ok("换着听，始终只有一路", one === 1 && (await loud()) === 1 && (await p.$$eval('[data-hear][aria-pressed="true"]', (n) => n.length)) === 1);
+    const gap = await p.$$eval(".lk-cuts video", (n) => Math.abs(n[0].currentTime - n[1].currentTime)); ok("两段走在一起", gap < 0.09, String(gap));
+    await p.tap('[data-hear="1"]'); ok("再点一下就静音", (await loud()) === 0);
+    await p.tap('[data-c="slow"]'); await wait(900);
+    const slow = await p.$$eval(".lk-cuts video", (n) => n.map((v) => [v.playbackRate, v.currentTime])); ok("慢放时两段各自对准切点", slow.every(([r]) => r === 0.25) && Math.abs((slow[0][1] - 1.6) - (slow[1][1] - 2.25)) < 0.09, JSON.stringify(slow));
+    ok("慢放完停在各自切的那一帧", await p.until(() => { const v = [...document.querySelectorAll(".lk-cuts video")]; return v.every((x) => x.paused && !x.seeking) && Math.abs(v[0].currentTime - 1.6) < 0.05 && Math.abs(v[1].currentTime - 2.25) < 0.05; }, 9000)); await wait(200);
+    if (out) await (await p.$(".lk-media")).screenshot({ path: `${out}/37-剪点.png` });
+    await p.goto(`${base}/#looks?id=N284`); await p.until(() => document.querySelectorAll(".lk-cuts-rows li").length === 3);
+    ok("画面一样就只放一个画面", (await p.$$(".lk-cuts-films figure:not([hidden])")).length === 1);
+    const lanes = await p.$$eval(".lk-lanes", (n) => n.map((x) => x.getAttribute("aria-label"))); ok("音轨写明声音比画面早或晚", /鸟叫从 1.7/.test(lanes[1]) && /炉火从 0 到 4.6/.test(lanes[2]), lanes.join("|"));
+    for (const n of [0, 1, 2]) { await p.tap(`[data-hear="${n}"]`); await wait(300); ok(`听第 ${n + 1} 种，只有一路声音`, (await loud()) === 1); }
+    if (out) await (await p.$(".lk-media")).screenshot({ path: `${out}/38-声音桥.png` });
+    await p.goto(`${base}/#looks`); await wait(300); ok("离开就停", (await loud()) === 0); ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
+    const q = await open("#looks?id=N283", 390, 844); await q.waitForSelector(".lk-cuts"); await wait(500);
+    ok("窄屏不溢出", await q.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)); if (out) await q.screenshot({ path: `${out}/39-剪点-390.png`, fullPage: true }); await q.close();
   },
   async touch() {
     const q = await open("#looks?d=style&l=V02&ready=previewable", 390, 844);

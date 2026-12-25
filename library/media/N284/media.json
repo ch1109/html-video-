@@ -1,0 +1,207 @@
+{
+  "id": "N284",
+  "items": [
+    {
+      "role": "cut",
+      "subject": "声音和画面一起换",
+      "alt": "前 3 秒是夜里的候车室，镜头慢慢靠近炉火；第 3 秒硬切到天亮的站台，几只鸟飞过。这一版：声音和画面一起换，干脆，但换场有点突然。",
+      "tool": "HTML 动画（Claude 编写），画面用库内 S156 和 S135 的 AI 示例图，声音由程序合成",
+      "prompt": "前 3 秒是夜里的候车室，镜头慢慢靠近炉火；第 3 秒硬切到天亮的站台，几只鸟飞过。这一版的剪法：声音和画面一起换。干脆，但换场有点突然。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "S34/cuts/bridge/cut",
+      "cut": {
+        "name": "声音和画面一起换",
+        "why": "干脆，但换场有点突然",
+        "at": [
+          3.0
+        ],
+        "same": true,
+        "lanes": [
+          {
+            "name": "画面",
+            "parts": [
+              {
+                "name": "夜里候车室",
+                "from": 0,
+                "to": 3.0
+              },
+              {
+                "name": "天亮了",
+                "from": 3.0,
+                "to": 6.0
+              }
+            ]
+          },
+          {
+            "name": "炉火声",
+            "parts": [
+              {
+                "name": "炉火",
+                "from": 0,
+                "to": 3.0
+              }
+            ]
+          },
+          {
+            "name": "鸟叫声",
+            "parts": [
+              {
+                "name": "鸟叫",
+                "from": 3.0,
+                "to": 6
+              }
+            ]
+          }
+        ]
+      },
+      "file": "cut-7d43b95d.mp4",
+      "poster": "cut-7d43b95d.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 6.02,
+      "fps": 30.0,
+      "sound": true,
+      "code": "cut-7d43b95d.html.txt",
+      "sha": "93b63419db0c00b3d43e0ce2da31eaac0bd5498ec745b19e3e166f4bf3c68305",
+      "at": "2026-12-25T17:52:20"
+    },
+    {
+      "role": "cut",
+      "subject": "下一场的声音先到",
+      "alt": "前 3 秒是夜里的候车室，镜头慢慢靠近炉火；第 3 秒硬切到天亮的站台，几只鸟飞过。这一版：下一场的声音先到，屋里还黑着就听见鸟叫，画面一亮，人已经等着了。",
+      "tool": "HTML 动画（Claude 编写），画面用库内 S156 和 S135 的 AI 示例图，声音由程序合成",
+      "prompt": "前 3 秒是夜里的候车室，镜头慢慢靠近炉火；第 3 秒硬切到天亮的站台，几只鸟飞过。这一版的剪法：下一场的声音先到。屋里还黑着就听见鸟叫，画面一亮，人已经等着了。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "S34/cuts/bridge/j",
+      "cut": {
+        "name": "下一场的声音先到",
+        "why": "屋里还黑着就听见鸟叫，画面一亮，人已经等着了",
+        "at": [
+          3.0
+        ],
+        "same": true,
+        "lanes": [
+          {
+            "name": "画面",
+            "parts": [
+              {
+                "name": "夜里候车室",
+                "from": 0,
+                "to": 3.0
+              },
+              {
+                "name": "天亮了",
+                "from": 3.0,
+                "to": 6.0
+              }
+            ]
+          },
+          {
+            "name": "炉火声",
+            "parts": [
+              {
+                "name": "炉火",
+                "from": 0,
+                "to": 3.0,
+                "out": 0.8
+              }
+            ]
+          },
+          {
+            "name": "鸟叫声",
+            "parts": [
+              {
+                "name": "鸟叫",
+                "from": 1.7,
+                "to": 6,
+                "in": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      "file": "cut-867a7379.mp4",
+      "poster": "cut-867a7379.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 6.02,
+      "fps": 30.0,
+      "sound": true,
+      "code": "cut-867a7379.html.txt",
+      "sha": "96068be51c40b95b23271ac8fedd104f9d26af10169935a96468f336b27fba8b",
+      "at": "2026-12-25T17:52:21"
+    },
+    {
+      "role": "cut",
+      "subject": "上一场的声音留一会儿",
+      "alt": "前 3 秒是夜里的候车室，镜头慢慢靠近炉火；第 3 秒硬切到天亮的站台，几只鸟飞过。这一版：上一场的声音留一会儿，天亮了还听得见炉火，像是舍不得那间屋子。",
+      "tool": "HTML 动画（Claude 编写），画面用库内 S156 和 S135 的 AI 示例图，声音由程序合成",
+      "prompt": "前 3 秒是夜里的候车室，镜头慢慢靠近炉火；第 3 秒硬切到天亮的站台，几只鸟飞过。这一版的剪法：上一场的声音留一会儿。天亮了还听得见炉火，像是舍不得那间屋子。",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "S34/cuts/bridge/l",
+      "cut": {
+        "name": "上一场的声音留一会儿",
+        "why": "天亮了还听得见炉火，像是舍不得那间屋子",
+        "at": [
+          3.0
+        ],
+        "same": true,
+        "lanes": [
+          {
+            "name": "画面",
+            "parts": [
+              {
+                "name": "夜里候车室",
+                "from": 0,
+                "to": 3.0
+              },
+              {
+                "name": "天亮了",
+                "from": 3.0,
+                "to": 6.0
+              }
+            ]
+          },
+          {
+            "name": "炉火声",
+            "parts": [
+              {
+                "name": "炉火",
+                "from": 0,
+                "to": 4.6,
+                "out": 1.0
+              }
+            ]
+          },
+          {
+            "name": "鸟叫声",
+            "parts": [
+              {
+                "name": "鸟叫",
+                "from": 3.7,
+                "to": 6,
+                "in": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      "file": "cut-0ccafffc.mp4",
+      "poster": "cut-0ccafffc.jpg",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "seconds": 6.02,
+      "fps": 30.0,
+      "sound": true,
+      "code": "cut-0ccafffc.html.txt",
+      "sha": "3de465de6bed9bf690550e321173f9f0e9de6ce824e032aeef10dd7b8f4bcedb",
+      "at": "2026-12-25T17:52:22"
+    }
+  ]
+}

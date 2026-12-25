@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>同一次击球，切早切晚</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #e9dfcc; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  // CUTS 是剪辑表：成片第几秒开始，用哪个机位，从故事的第几秒接着演。改这里就能换剪点。
+  const CUTS = window.CUTS || [{ at: 0, cam: "wide", story: 0 }, { at: 1.6, cam: "near", story: 1.6 }];
+  window.DURATION = 4.5;
+  const g = document.getElementById("c").getContext("2d");
+  const CAM = { wide: { x: 960, y: 540, s: 1 }, near: { x: 1196, y: 588, s: 1.9 } };
+  const L = 420, R = 1500, HIT = 604, TOP = 724, FIRST = 0.9, FLY = 1, BOUNCE = 0.6;
+  const mix = (a, b, x) => a + (b - a) * x, clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => x * x * (3 - 2 * x);
+
+  /** 故事第 t 秒球在哪。两个机位看的是同一颗球，所以切过去动作能接上。 */
+  function ball(t) {
+    if (t < FIRST) { const v = clamp((t - 0.25) / (FIRST - 0.25)); return { x: L + 34, y: mix(330, HIT, v * v) }; }
+    const n = Math.floor((t - FIRST) / FLY), u = (t - FIRST) / FLY - n, from = n % 2 ? R - 34 : L + 34, to = n % 2 ? L + 34 : R - 34;
+    const arc = (a, b, h, v) => mix(a, b, v) - 4 * h * v * (1 - v);
+    return { x: mix(from, to, u), y: u < BOUNCE ? arc(HIT, TOP - 20, 128, u / BOUNCE) : arc(TOP - 20, HIT, 26, (u - BOUNCE) / (1 - BOUNCE)) };
+  }
+  /** 球拍：先往后收，击球那一下最快，再顺势带过去。返回往前的位移和拍面角度。 */
+  function swing(t, side) {
+    const first = FIRST + (side < 0 ? 0 : FLY), k = Math.max(0, Math.round((t - first) / (2 * FLY))), d = t - (first + k * 2 * FLY);
+    if (d < -0.5 || d > 0.62) return 0;
+    if (d < -0.16) return mix(0, -52, ease((d + 0.5) / 0.34));
+    if (d < 0.1) return mix(-52, 46, (d + 0.16) / 0.26);
+    return mix(46, 0, ease((d - 0.1) / 0.52));
+  }
+  function paddle(t, side) {
+    const push = swing(t, side), x = (side < 0 ? L : R) - side * push, y = HIT + 8 - Math.max(0, push) * 0.5, tilt = side * (0.16 - push * 0.004);
+    g.save(); g.translate(x, y); g.scale(side, 1); g.rotate(side * tilt);
+    g.lineCap = "round";
+    g.strokeStyle = side < 0 ? "#2f5d8a" : "#d99a2b"; g.lineWidth = 62; g.beginPath(); g.moveTo(84, 116); g.lineTo(980, 687); g.stroke();
+    g.strokeStyle = side < 0 ? "#284f76" : "#c0851f"; g.lineWidth = 66; g.beginPath(); g.moveTo(112, 134); g.lineTo(124, 141); g.stroke();
+    g.strokeStyle = "#b98352"; g.lineWidth = 20; g.beginPath(); g.moveTo(10, 60); g.lineTo(34, 112); g.stroke();
+    g.fillStyle = "#e3ad86"; g.beginPath(); g.ellipse(50, 104, 33, 27, 0.6, 0, 7); g.fill();
+    g.fillStyle = "#8f2418"; g.beginPath(); g.ellipse(9, 2, 26, 66, -0.12, 0, 7); g.fill();
+    g.fillStyle = "#d8402b"; g.beginPath(); g.ellipse(-1, 0, 22, 64, -0.12, 0, 7); g.fill();
+    g.restore();
+  }
+  function room() {
+    g.fillStyle = "#e9dfcc"; g.fillRect(-900, -600, 3800, 2300);
+    // 墙上的光：下午的窗
+    g.fillStyle = "#f5ecd9"; g.beginPath(); g.moveTo(560, 90); g.lineTo(940, 90); g.lineTo(1090, 520); g.lineTo(710, 520); g.fill();
+    g.beginPath(); g.moveTo(980, 90); g.lineTo(1360, 90); g.lineTo(1510, 520); g.lineTo(1130, 520); g.fill();
+    g.fillStyle = "#c9b998"; g.fillRect(-900, 860, 3800, 900); g.fillStyle = "#b9a783"; g.fillRect(-900, 860, 3800, 8);
+    g.fillStyle = "rgba(70,50,20,.16)"; g.beginPath(); g.ellipse(960, 990, 690, 34, 0, 0, 7); g.fill();
+    g.fillStyle = "#26333a"; for (const x of [470, 1410]) { g.fillRect(x, 750, 20, 236); g.fillRect(x + 20, 940, 40, 12); }
+    g.fillStyle = "#17483f"; g.fillRect(322, TOP + 14, 1276, 26);
+    g.fillStyle = "#1f6355"; g.fillRect(310, TOP, 1300, 18); g.fillStyle = "#f4efe2"; g.fillRect(310, TOP, 1300, 5);
+    g.fillStyle = "#26333a"; g.fillRect(954, TOP - 82, 9, 96); g.fillStyle = "rgba(38,51,58,.35)"; g.fillRect(948, TOP - 74, 21, 74); g.fillStyle = "#f4efe2"; g.fillRect(946, TOP - 84, 25, 8);
+  }
+  function draw(t) {
+    const cut = CUTS.filter((c) => t >= c.at - 1e-6).at(-1), story = cut.story + t - cut.at, cam = CAM[cut.cam];
+    g.setTransform(cam.s, 0, 0, cam.s, 960 - cam.x * cam.s, 540 - cam.y * cam.s);
+    room();
+    paddle(story, -1); paddle(story, 1);
+    // 拖影只跟着球走过的路，不跨过切点
+    for (let i = 7; i > 0; i--) { const s = story - i * 0.012; if (s < cut.story) continue; const p = ball(s); g.globalAlpha = 0.05 * (8 - i); g.fillStyle = "#f08a24"; g.beginPath(); g.arc(p.x, p.y, 20 - i, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    const p = ball(story), low = clamp((p.y - 420) / 300);
+    if (p.x > 310 && p.x < 1610) { g.fillStyle = `rgba(10,40,34,${0.34 * low})`; g.beginPath(); g.ellipse(p.x, TOP + 4, 20 - 6 * low, 4, 0, 0, 7); g.fill(); }
+    g.fillStyle = "#f08a24"; g.beginPath(); g.arc(p.x, p.y, 20, 0, 7); g.fill(); g.fillStyle = "#ffc98a"; g.beginPath(); g.arc(p.x - 5, p.y - 6, 5.5, 0, 7); g.fill();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  window.seekTo = (t) => draw(Math.min(window.DURATION, Math.max(0, t)));
+  draw(0);
+  window.__ready = true;
+  if (!new URLSearchParams(location.search).has("export")) { const t0 = performance.now(); (function loop(n) { draw(((n - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); })(t0); }
+</script>
+</body>
+</html>
