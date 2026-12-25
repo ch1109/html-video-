@@ -1,5 +1,5 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,touch,find]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,see,compare,touch,find] [--shots=目录]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -216,6 +216,80 @@ const suites = {
       const q = await open(x, w, h); await wait(500);
       ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await q.close();
     }
+  },
+  // 说不清喜欢什么：一直都不对、换一组、撤回，最后只选留白
+  async see() {
+    const p = await open("#looks"), out = arg("shots");
+    const shot = async (n) => { if (out) await p.screenshot({ path: `${out}/${n}.png`, fullPage: true }); };
+    const ids = () => p.$$eval(".lk-see-row [data-id]", (n) => n.map((x) => x.dataset.id));
+    const picked = () => p.$$eval('.lk-want [data-drop^="pick"]', (n) => n.map((x) => x.dataset.drop).join());
+    const says = () => p.$$eval(".lk-see-text p", (n) => n.map((x) => x.textContent));
+    const user = () => p.evaluate(async () => JSON.stringify((await (await fetch("/api/looks")).json()).user));
+    await p.until(() => document.querySelector("[data-a=see]")); await p.tap("[data-a=see]"); await p.waitForSelector(".lk-see-row section");
+    const first = await ids(), before = await user();
+    ok("首轮三张，同一题目", first.length === 3 && /同一个「小车站」/.test(await p.val(".lk-see-why"))); await wait(500); await shot("30-看图选择");
+    const all = [...first];
+    for (let n = 0; n < 3; n++) { await p.tap('[data-a="none"]'); all.push(...await ids()); }
+    ok("连点都不对，每次都换新的", new Set(all).size === 12, all.join());
+    ok("都不对不会替我选颜色或别的", (await picked()) === "");
+    await p.tap('[data-a="more"]'); const four = await ids(); await p.tap('[data-a="undo"]'); const now = await ids();
+    ok("撤回后回到上一组", now.join() === all.slice(-3).join() && four.join() !== now.join());
+    await p.tap('[data-only="space"]'); await wait(300);
+    ok("只比留白：三张各是一种留白", (await p.$$eval(".lk-see-text b", (n) => n.map((x) => x.textContent))).sort().join() === ["大片留白", "留一点空", "画面排满"].sort().join()); await shot("31-只比留白");
+    await p.tap('.lk-see-text [data-want="space:open"]'); ok("只有留白被选上", (await picked()) === "pick:space:open");
+    await p.tap('[data-a="done"]'); await p.tap(".lk-see-row [data-like]"); await wait(200);
+    ok("说更像这个，只给建议，不自动选上", (await p.$$(".lk-hint")).length >= 3 && (await picked()) === "pick:space:open");
+    ok("每张都写明变了哪一处", (await says()).every((t) => /变了/.test(t)), (await says()).join("|")); await shot("32-更像这个");
+    await p.reload(); await p.waitForSelector(".lk-want"); ok("刷新后已选还在", (await picked()) === "pick:space:open");
+    await p.tap("[data-part]"); await p.tap(".lk-parts [data-ban]"); ok("能只标一处不要", (await p.$$('.lk-want [data-drop^="ban"]')).length === 1); await p.tap('.lk-want [data-drop^="ban"]');
+    await p.tap('.lk-want [data-a="copy"]'); const text = await p.evaluate(() => window.__copied.at(-1));
+    ok("复制的只有留白，没有颜色", /留出大片空白/.test(text) && !/颜色|冷色|暖色|线条/.test(text), text);
+    await p.tap('.lk-want [data-a="use"]'); await p.until(() => /留白：大片留白/.test(document.querySelector("#lk-diff")?.textContent || ""));
+    const raw = await p.val("#lk-raw pre"); ok("带到作品里的也只有留白", raw.match(/SEE-/g)?.length === 1, raw.slice(0, 200)); await p.keyboard.press("Escape");
+    ok("没有写进长期记录", (await user()) === before);
+    const f = await p.$('[name="photo"]'); await f.uploadFile(fileURLToPath(new URL("../library/samples/S002/poster.jpg", import.meta.url)));
+    ok("放参考图时说明不能以图搜图", await p.until(() => /不能以图搜图/.test(document.querySelector(".lk-photo").textContent) && document.querySelector(".lk-photo img")));
+    await p.goto(`${base}/#looks`); await p.waitForSelector(".lk-domains"); await p.goto(`${base}/#looks?see=1`); await p.waitForSelector(".lk-photo"); ok("离开再回来，参考图没有留下", !(await p.$(".lk-photo img")));
+    await p.tap('[data-medium="motion"]');
+    ok("动态也能选，三支一起放", await p.until(() => document.querySelectorAll(".lk-stage iframe").length === 3 && [...document.querySelectorAll(".lk-frame-note")].every((n) => n.hidden), 15000)); await wait(800); await shot("33-动态");
+    ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
+    for (const w of [1024, 390]) {
+      const q = await open("#looks?see=1", w, 844); await wait(500);
+      ok(`看图选择 ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+      if (out) await q.screenshot({ path: `${out}/34-看图选择-${w}.png`, fullPage: true });
+      await q.close();
+    }
+  },
+  // 同一句话换三种风格：切竖屏、取消、再来一次，迟到的旧画面不能盖住新的
+  async compare() {
+    const p = await open("#looks?compare=S002,S222,S180"), out = arg("shots"), url = () => p.$$eval(".lk-stage iframe:last-of-type", (n) => n.map((x) => decodeURIComponent(x.src))), count = () => p.$$eval(".lk-stage iframe", (n) => n.length);
+    const done = () => p.until(() => document.querySelectorAll(".lk-stage iframe").length === 3 && [...document.querySelectorAll(".lk-frame-note")].every((n) => n.hidden) && document.querySelector("[data-a=cancel]").hidden, 15000);
+    const slow = { on: false, held: [] };
+    await p.waitForSelector(".lk-locks"); ok("三支都载入", await done());
+    await p.select('[data-c="test"]', "own"); await p.type('[name="own"]', "雨停之前，先别急着走");
+    ok("写了还没换，说明下面是上一版", /还没换上/.test(await p.val(".lk-now")));
+    await p.tap(".lk-own .btn"); ok("换上自己的话", await done() && (await url()).every((u) => /雨停之前/.test(u)), (await url()).join("\n"));
+    ok("画幅、时长、文案三支一致", new Set((await url()).map((u) => { const q = new URL(u).searchParams; return [q.get("aspect"), q.get("duration"), q.get("test")].join(); })).size === 1);
+    ok("填不了的字照实说", await p.$$eval("[data-fit]", (n) => n.every((x) => !/undefined/.test(x.textContent))));
+    await p.tap('.lk-transport [data-a="play"]').catch(() => {}); await p.evaluate(() => { const r = document.querySelector(".lk-transport input"); r.value = 5; r.dispatchEvent(new Event("input", { bubbles: true })); }); await wait(500);
+    const looks = []; for (const n of [0, 1, 2]) looks.push(await (await p.$(`.lk-stage[data-s="${n}"]`)).screenshot({ encoding: "base64" }));
+    const gap = await p.evaluate(async (list) => { const px = await Promise.all(list.map((b) => new Promise((r) => { const i = new Image(); i.onload = () => { const c = Object.assign(document.createElement("canvas"), { width: 64, height: 36 }), g = c.getContext("2d"); g.drawImage(i, 0, 0, 64, 36); r(g.getImageData(0, 0, 64, 36).data); }; i.src = `data:image/png;base64,${b}`; }))); const d = (a, b) => a.reduce((n, x, i) => n + Math.abs(x - b[i]), 0) / a.length; return [d(px[0], px[1]), d(px[1], px[2]), d(px[0], px[2])]; }, looks);
+    ok("三种风格画面确实不同", gap.every((x) => x > 8), gap.map((x) => x.toFixed(1)).join()); if (out) await p.screenshot({ path: `${out}/35-同一句话.png`, fullPage: true });
+    // 让画面来得慢，趁没装好取消
+    await p.setRequestInterception(true);
+    p.on("request", (r) => { if (slow.on && r.url().includes("/looks/stage/")) slow.held.push(r); else r.continue().catch(() => {}); });
+    slow.on = true; const before = await url();
+    await p.select('[data-c="aspect"]', "9:16"); await wait(300); ok("换的时候旧画面还在", (await count()) === 6 && /还是上一版/.test(await p.val(".lk-now")));
+    await p.tap('[data-a="cancel"]'); const late = slow.held.splice(0); ok("取消后留着横屏，选项也退回", (await count()) === 3 && (await url()).join() === before.join() && (await p.$eval('[data-c="aspect"]', (n) => n.value)) === "16:9");
+    // 旧请求还没回来就再试一次，新的先到，旧的后到
+    slow.on = false; await p.select('[data-c="aspect"]', "9:16"); ok("再来一次，换成竖屏", await done() && (await url()).every((u) => /aspect=9:16/.test(u)));
+    const good = await url(); await Promise.all(late.map((r) => r.continue().catch(() => {}))); await wait(700);
+    ok("迟到的旧画面没有盖住新的", (await url()).join() === good.join() && (await count()) === 3); ok("竖屏还是自己的话", good.every((u) => /雨停之前/.test(u))); if (out) await p.screenshot({ path: `${out}/36-竖屏.png`, fullPage: true });
+    // 有一支没装成：留着上一版，并说明现在不能直接比
+    slow.on = true; await p.select('[data-c="duration"]', "6"); await wait(200); const [bad, ...rest] = slow.held.splice(0); slow.on = false;
+    await Promise.all(rest.map((r) => r.continue())); await bad.respond({ status: 200, contentType: "text/html", body: '<script>parent.postMessage({avs:"error",message:"测试用的失败"},"*")</script>' });
+    ok("有一支没换成会说明，不当成同一段内容", await p.until(() => /有一支没换成/.test(document.querySelector(".lk-now").textContent)) && /还是上一版/.test(await p.$$eval(".lk-frame-note", (n) => n.map((x) => x.textContent).join())));
+    ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
   },
   async touch() {
     const q = await open("#looks?d=style&l=V02&ready=previewable", 390, 844);

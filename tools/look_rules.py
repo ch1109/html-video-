@@ -1,4 +1,4 @@
-"""可以单独借用的规则（S34）：目录条目（V01-02@2.1）和研究室里用户确认过的规则（RS-…@2）共用一种写法。
+"""可以单独借用的规则（S34）：目录条目（V01-02@2.1）、研究室里用户确认过的规则（RS-…@2）、看图选出的特征（SEE-image-space-open）共用一种写法。
 
 作品里保存的是当时的文字快照。来源以后改了、撤权或删了，旧作品仍按原文执行，并标明来源已失效。
 """
@@ -8,10 +8,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-from tools import look_catalog as cat, look_library as lib, look_taxonomy as tax
+from tools import look_catalog as cat, look_library as lib, look_taxonomy as tax, look_traits as traits
 
 LookError = lib.LookError
-REF = re.compile(r"(?P<entry>[VMCDAX]\d{2}-\d{2})(?:@(?P<cat>\d+(?:\.\d+){1,2}))?|(?P<research>RS-\d{8}-\d{2,4})(?:@(?P<rev>\d+))?")
+REF = re.compile(r"(?P<entry>[VMCDAX]\d{2}-\d{2})(?:@(?P<cat>\d+(?:\.\d+){1,2}))?|(?P<research>RS-\d{8}-\d{2,4})(?:@(?P<rev>\d+))?|(?P<see>SEE-[a-z]+-[a-z]+-[a-z]+)")
 ONLY_ONE = {"V01": "画法", "V02": "版面风格", "M02": "动态风格", "X01": "整片风格"}  # 同一处只能有一种
 MAX_RULES, MAX_EXCLUDE = 20, 20
 # 规则维度的第一段 → 作品的 10 个维度。认不出就不参与冲突检查
@@ -65,7 +65,7 @@ def freeze(root: Path, raw: Any, *, known: dict[str, dict[str, Any]] | None = No
             raise LookError("INVALID_ID", "规则的编号无效")
         picked = [str(i) for i in x.get("rules") or []]
         try:
-            row = _entry(root, m["entry"], m["cat"] or "") if m["entry"] else _research(root, m, picked, owner)
+            row = _entry(root, m["entry"], m["cat"] or "") if m["entry"] else traits.rule(root, m["see"]) if m["see"] else _research(root, m, picked, owner)
         except LookError as exc:
             old = (known or {}).get(key({"ref": x["ref"], "items": [{"id": i} for i in picked]}))
             if exc.status != 404 or not old:
@@ -80,6 +80,8 @@ def freeze(root: Path, raw: Any, *, known: dict[str, dict[str, Any]] | None = No
 def newest(root: Path, ref: str, owner: str = "local") -> str:
     """这条规则现在的最新写法。没变过、来源没了，都返回空。"""
     m = REF.fullmatch(ref)
+    if m["see"]:
+        return ""
     try:
         if m["entry"]:
             if (m["cat"] or cat.current(root)) == cat.current(root) or cat.entry(root, m["entry"], m["cat"])["rule"] == cat.entry(root, m["entry"])["rule"]:

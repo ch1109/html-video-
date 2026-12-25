@@ -1,12 +1,13 @@
 /** 创作灵感库：入口、比较、组合托盘、收录与修改。发现页在 look-browse.js，详情在 look-detail.js。整页与弹层共用。 */
 import { looks, esc } from "./look-api.js";
-import { lookStage, transport } from "./look-stage.js";
+import { lookStage, ownWords, transport } from "./look-stage.js";
 import { detailView } from "./look-detail.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, dropRule } from "./look-mix.js";
 import { openApply } from "./look-apply.js";
 import { discover, memory, params, readParams } from "./look-browse.js";
 import { coverOf, mediaCompare, sameTopic, topicNote } from "./look-media.js";
 import { entryView, versusView } from "./look-catalog.js";
+import { chooseView } from "./look-choose.js";
 import { captureView } from "./research-capture.js";
 import { labView } from "./research-detail.js";
 
@@ -16,13 +17,13 @@ export async function renderLooksView(container, ctx) {
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
-  if (!p.id && !p.compare && !p.entry && !p.r) readParams(p);
+  if (!p.id && !p.compare && !p.entry && !p.r && !p.see) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
-    id: p.id, compare: p.compare, entry: p.entry, r: p.r, embedded: Boolean(p.pick), pid: p.pid || "",
+    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
-    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.d ? to : params()) }),
+    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.d ? to : params()) }),
     sync: (q) => history.replaceState(null, "", `#looks?${new URLSearchParams(Object.entries({ ...pick, ...q }).filter(([, x]) => x))}`.replace(/\?$/, "")),
   });
 }
@@ -53,6 +54,7 @@ export async function mountLooks(host, ctx, env) {
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
   if (env.entry) return entryView(view, env.entry);
+  if (env.see) return chooseView(view);
   if (env.r === "new") return captureView(view);
   if (env.r) return labView(view, env.r);
   discover(view, { add: () => env.go({ r: "new" }), asset: addDialog, pending: pendingDialog });
@@ -91,28 +93,61 @@ function compareView(v, ids) {
     return;
   }
   const kind = ids[0][0], pool = Object.keys(data.samples).filter((i) => i[0] === kind);
-  const state = { test: "long", aspect: "16:9", duration: 8 };
+  const mine = memory.own || "", state = { test: mine ? "own" : "long", aspect: "16:9", duration: 8, words: mine };
   const common = () => ["16:9", "9:16", "1:1"].filter((x) => ids.every((i) => data.samples[i].aspects.includes(x)));
   if (!common().includes(state.aspect)) state.aspect = common()[0];
   body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>同一段内容，换个${kind === "S" ? "风格" : "动作"}看</h1></header>
-    <div class="lk-locks"><span>锁定不变：</span><label>文案 <select data-c="test">${data.tests.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>
-      <label>画幅 <select data-c="aspect">${common().map((x) => `<option>${x}</option>`).join("")}</select></label><label>时长 <select data-c="duration">${[6, 8, 10].map((x) => `<option value="${x}"${x === 8 ? " selected" : ""}>${x} 秒</option>`).join("")}</select></label><small class="lk-fine"></small></div>
-    <div class="lk-panes" style="--n:${ids.length}">${ids.map((i, n) => `<section><div class="lk-stage" data-s="${n}"></div><div class="lk-pane-head"><select data-swap="${n}" aria-label="第 ${n + 1} 个">${pool.map((x) => `<option value="${x}"${x === i ? " selected" : ""}${ids.includes(x) && x !== i ? " disabled" : ""}>${esc(names[x].name)}</option>`).join("")}</select><button type="button" class="btn btn-sm" data-use="${i}">${kind === "S" ? "用作主风格" : "加上"}</button>${ids.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-drop="${i}">移除</button>` : ""}</div><p>${esc(names[i].line)}</p></section>`).join("")}</div>
+    <div class="lk-locks"><span>锁定不变：</span><label>文案 <select data-c="test">${data.tests.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}<option value="own">自己写一句</option></select></label>
+      <label>画幅 <select data-c="aspect">${common().map((x) => `<option>${x}</option>`).join("")}</select></label><label>时长 <select data-c="duration">${[6, 8, 10].map((x) => `<option value="${x}">${x} 秒</option>`).join("")}</select></label><small class="lk-fine"></small></div>
+    <form class="lk-own" hidden><label>你的一句话 <input class="input" name="own" maxlength="90" value="${esc(mine)}" placeholder="例如：雨停之前，先别急着走"></label><button class="btn">换上这句</button></form>
+    <p class="lk-now" role="status"><span></span><button type="button" class="lk-link" data-a="cancel" hidden>不换了</button></p>
+    <div class="lk-panes" style="--n:${ids.length}">${ids.map((i, n) => `<section><div class="lk-stage" data-s="${n}"></div><div class="lk-pane-head"><select data-swap="${n}" aria-label="第 ${n + 1} 个">${pool.map((x) => `<option value="${x}"${x === i ? " selected" : ""}${ids.includes(x) && x !== i ? " disabled" : ""}>${esc(names[x].name)}</option>`).join("")}</select><button type="button" class="btn btn-sm" data-use="${i}">${kind === "S" ? "用作主风格" : "加上"}</button>${ids.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-drop="${i}">移除</button>` : ""}</div><p>${esc(names[i].line)}</p><small class="lk-fine" data-fit="${n}"></small></section>`).join("")}</div>
     <div class="lk-transport"></div>${ids.length < 3 && pool.length > ids.length ? `<button type="button" class="btn" data-a="more">再加一个</button>` : ""}</div>`;
-  const note = () => { const t = data.tests.find((x) => x.id === state.test); body.querySelector(".lk-locks small").textContent = `${t.note}。每支样片按同一时长等比播放，因此动作速度会与原片略有不同。`; };
-  note();
-  const stages = ids.map((i, n) => lookStage(body.querySelector(`[data-s="${n}"]`), { id: i, title: names[i].name, ...state }));
-  const bar = transport(body.querySelector(".lk-transport"), { duration: state.duration, targets: () => stages, fullscreen: () => body.querySelector(".lk-panes") });
+  const $ = (s) => body.querySelector(s), form = $(".lk-own"), now = $(".lk-now span"), stop = $("[data-a=cancel]"), busy = new Set();
+  /** 每支样片收到的内容。自己的话按各处用途填进去，填不了的照实说。 */
+  const give = (i) => (state.test === "own" ? { ...state, test: "long", params: ownWords(data.samples[i], state.words).params } : { ...state, params: {} });
+  const stages = [], shown = () => stages.map((s) => s.shown);
+  // 三支要一起换：有一支没换好，就还不算同一段内容
+  function tell() {
+    const now3 = shown(), same = now3.every((x) => x && ["test", "aspect", "duration", "words"].every((k) => x[k] === now3[0]?.[k])), at = now3[0];
+    const typed = form.own.value.trim(), stale = !form.hidden && typed !== (at?.words || "");
+    now.textContent = busy.size ? "正在换，下面还是上一版。" : !now3.every(Boolean) ? "" : !same ? "有一支没换成，现在不是同一段内容，先别直接比。" : stale ? "这句还没换上，下面是上一版。" : "";
+    stop.hidden = !busy.size || !now3.some(Boolean);
+    const t = data.tests.find((x) => x.id === at?.test);
+    $(".lk-locks small").textContent = `${at?.words ? "用的是你写的这句" : t?.note || ""}。每支样片按同一时长等比播放，因此动作速度会与原片略有不同。`;
+    ids.forEach((i, n) => { const w = now3[n]?.words, r = w ? ownWords(data.samples[i], w) : null; $(`[data-fit="${n}"]`).textContent = r ? [r.cut.length && `「${r.cut.join("」「")}」放不下整句，只放了一部分`, r.kept.length && `「${r.kept.join("」「")}」还是示例的字`].filter(Boolean).join("。") : ""; });
+  }
+  ids.forEach((i, n) => stages.push(lookStage($(`[data-s="${n}"]`), { id: i, title: names[i].name, ...give(i), onBusy: (on) => { on ? busy.add(n) : busy.delete(n); if (stages.length === ids.length) { tell(); if (!on && !busy.size) settle(); } } })));
+  const bar = transport($(".lk-transport"), { duration: state.duration, targets: () => stages, fullscreen: () => $(".lk-panes") });
+  /** 换完或取消以后，上面的选项跟画面对上。 */
+  function settle() {
+    const at = shown()[0];
+    if (!at) return;
+    state.aspect = at.aspect; state.duration = at.duration; state.words = at.words || ""; state.test = at.words ? "own" : at.test;
+    $('[data-c="aspect"]').value = state.aspect; $('[data-c="duration"]').value = state.duration;
+    if (form.hidden || at.words) $('[data-c="test"]').value = state.test;
+    bar.setDuration(state.duration); tell();
+  }
+  const run = () => ids.forEach((i, n) => { busy.add(n); stages[n].update(give(i)); });
+  $('[data-c="test"]').value = state.test; $('[data-c="duration"]').value = state.duration; $('[data-c="aspect"]').value = state.aspect; form.hidden = !mine;
   v.cleanups.push(() => { bar.stop(); stages.forEach((s) => s.destroy()); });
+  form.own.oninput = tell;
+  form.onsubmit = (e) => { e.preventDefault(); const w = form.own.value.trim(); if (!w) return form.own.focus(); memory.own = w; state.test = "own"; state.words = w; run(); tell(); };
   body.onchange = (e) => {
     const c = e.target.dataset.c;
-    if (c) { state[c] = c === "duration" ? Number(e.target.value) : e.target.value; stages.forEach((s) => s.update(state)); bar.setDuration(state.duration); note(); }
+    if (c === "test") {
+      form.hidden = e.target.value !== "own";
+      if (!form.hidden) { form.own.focus(); tell(); return; }
+      memory.own = ""; state.test = e.target.value; state.words = "";
+    } else if (c) state[c] = c === "duration" ? Number(e.target.value) : e.target.value;
+    if (c) { run(); tell(); }
     if (e.target.dataset.swap) env.go({ compare: ids.map((x, n) => (n === Number(e.target.dataset.swap) ? e.target.value : x)).join(",") });
   };
   body.onclick = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.a === "back") env.go({});
+    if (b.dataset.a === "cancel") { stages.forEach((s) => s.cancel()); busy.clear(); settle(); }
     if (b.dataset.a === "more") env.go({ compare: [...ids, pool.find((x) => !ids.includes(x))].join(",") });
     if (b.dataset.drop) env.go({ compare: ids.filter((x) => x !== b.dataset.drop).join(",") });
     if (b.dataset.use) { patchMix(kind === "S" ? { style: b.dataset.use } : { effect: b.dataset.use }); ctx.toast(`已选「${names[b.dataset.use].name}」`); }

@@ -224,6 +224,7 @@ export function discover(v, dialogs) {
     if (a === "nofacet") { m.f = ["", "", ""]; return redraw(); }
     if (a === "noq") { input.value = ""; return lookup(); }
     if (a === "retry") return draw();
+    if (a === "see") return env.go({ see: 1 });
     if (a === "add") return dialogs.add(v);
     if (a === "asset") return dialogs.asset(v);
     if (a === "pending") return dialogs.pending(v);

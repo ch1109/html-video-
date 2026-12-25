@@ -24,7 +24,7 @@ export async function drawTasks(host, v) {
   try { c = await catalog(); } catch { return host.replaceChildren(); }
   if (!host.isConnected || !c.tasks.length) return;
   const now = c.tasks.find((t) => t.id === m.k), rows = m.allTasks || now ? c.tasks : c.tasks.slice(0, 5);
-  host.innerHTML = `<div class="lk-taskbar"><span id="lk-task-h">我想做</span><div role="group" aria-labelledby="lk-task-h">${rows.map((t) => `<button type="button" data-task="${t.id}" aria-pressed="${t.id === m.k}">${esc(t.name)}</button>`).join("")}${rows.length < c.tasks.length ? `<button type="button" class="lk-link" data-a="tasks">全部 ${c.tasks.length} 个</button>` : ""}</div></div>
+  host.innerHTML = `<div class="lk-taskbar"><span id="lk-task-h">我想做</span><div role="group" aria-labelledby="lk-task-h">${rows.map((t) => `<button type="button" data-task="${t.id}" aria-pressed="${t.id === m.k}">${esc(t.name)}</button>`).join("")}${rows.length < c.tasks.length ? `<button type="button" class="lk-link" data-a="tasks">全部 ${c.tasks.length} 个</button>` : ""}</div><button type="button" class="lk-link" data-a="see">我说不清，先看看</button></div>
     ${now ? taskPanel(v, c, now) : ""}`;
 }
 function taskPanel(v, c, t) {

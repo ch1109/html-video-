@@ -3,74 +3,112 @@
 export const SIZES = { "16:9": [1920, 1080], "9:16": [1080, 1920], "1:1": [1080, 1080] };
 const LOAD_LIMIT = 15000;
 
-/** 载入一个样片。opts: {id, aspect, params, test, duration, onReady(info), onError(message)} */
+/** 载入一个样片。opts: {id, aspect, params, test, duration, onReady(info), onError(message), onBusy(bool)}
+ *  换内容时新画面先在后面装好再替上来；取消、失败或来晚了，都不影响正在看的这一版。 */
 export function lookStage(host, opts) {
-  let o = { aspect: "16:9", params: {}, ...opts }, t = 0, ready = false, timer = 0, debounce = 0, dead = false;
+  let o = { aspect: "16:9", params: {}, ...opts }, t = 0, live = null, next = null, debounce = 0, dead = false;
   const frame = document.createElement("div");
   frame.className = "lk-frame";
-  const iframe = document.createElement("iframe");
-  iframe.setAttribute("sandbox", "allow-scripts");
-  iframe.referrerPolicy = "no-referrer";
-  iframe.tabIndex = -1;
   const note = document.createElement("p");
   note.className = "lk-frame-note";
   note.setAttribute("role", "status");
-  frame.append(iframe, note);
+  frame.append(note);
   host.replaceChildren(frame);
-  const fit = () => { const [w] = SIZES[o.aspect]; iframe.style.transform = `scale(${frame.clientWidth / w})`; };
+  const say = (text) => { note.textContent = text; note.hidden = !text; };
+  const fit = () => [live, next].forEach((x) => { if (x) x.el.style.transform = `scale(${frame.clientWidth / SIZES[x.o.aspect][0]})`; });
   const ro = new ResizeObserver(fit);
   ro.observe(frame);
-  const post = (m) => iframe.contentWindow?.postMessage(m, "*"); // 沙箱页是不透明源，只传秒数
-  const fail = (text) => { note.textContent = text; note.hidden = false; o.onError?.(text); };
+  const post = (x, m) => x?.el.contentWindow?.postMessage(m, "*"); // 沙箱页是不透明源，只传秒数
+  /** 图片太大，不能写进网址；页面装好后再递进去 */
+  const split = (p) => {
+    const all = Object.entries(p || {}), big = ([, x]) => String(x).startsWith("data:image/");
+    return { images: Object.fromEntries(all.filter(big)), rest: Object.fromEntries(all.filter((x) => !big(x))) };
+  };
+  const shape = (x) => { const [w, h] = SIZES[x.o.aspect]; frame.style.setProperty("--ar", w / h); frame.style.aspectRatio = `${w} / ${h}`; };
+  function drop(x) {
+    if (!x) return;
+    clearTimeout(x.timer);
+    post(x, { avs: "destroy" });
+    x.el.src = "about:blank"; // 让浏览器释放样片里的 WebGL 与图片
+    x.el.remove();
+  }
+  function fail(x, text) {
+    const was = x === next;
+    if (was) { next = null; drop(x); }
+    say(was && live ? `没换成，现在还是上一版。${text}` : text);
+    if (was && live) o = live.o;
+    x.o.onError?.(text);
+    if (was) x.o.onBusy?.(false);
+  }
   function onMessage(e) {
-    if (dead || e.source !== iframe.contentWindow || !e.data) return;
-    if (e.data.avs === "ready") {
-      ready = true; clearTimeout(timer); note.hidden = true;
-      post({ avs: "seek", t });
-      o.onReady?.(e.data);
+    const x = dead || !e.data ? null : [next, live].find((y) => y && e.source === y.el.contentWindow);
+    if (!x) return; // 已经取消或被替换的画面，来了也不用
+    if (e.data.avs === "ready" && x === next) {
+      clearTimeout(x.timer);
+      next = null; const old = live; live = x; shape(x); fit(); drop(old); say("");
+      post(x, { avs: "seek", t });
       const over = e.data.facts?.overflow || [];
-      if (over.length) { note.textContent = `文字偏长，「${over[0]}」放不下，请缩短`; note.hidden = false; }
-    } else if (e.data.avs === "images?") post({ avs: "images", images: split().images });
-    else if (e.data.avs === "error") fail(`样片没能运行：${e.data.message}`);
+      if (over.length) say(`文字偏长，「${over[0]}」放不下，请缩短`);
+      x.o.onReady?.(e.data); x.o.onBusy?.(false);
+    } else if (e.data.avs === "images?") post(x, { avs: "images", images: split(x.o.params).images });
+    else if (e.data.avs === "error") fail(x, `样片没能运行：${e.data.message}`);
   }
   window.addEventListener("message", onMessage);
-  /** 图片太大，不能写进网址；页面装好后再递进去 */
-  function split() {
-    const all = Object.entries(o.params || {}), big = ([, x]) => String(x).startsWith("data:image/");
-    return { images: Object.fromEntries(all.filter(big)), rest: Object.fromEntries(all.filter((x) => !big(x))) };
-  }
   function load() {
-    const [w, h] = SIZES[o.aspect];
-    ready = false;
-    frame.style.setProperty("--ar", w / h);
-    frame.style.aspectRatio = `${w} / ${h}`;
-    iframe.title = `${o.title || o.id} 动态样片`;
-    Object.assign(iframe.style, { width: `${w}px`, height: `${h}px` });
-    note.textContent = "正在载入样片…"; note.hidden = false;
-    const q = new URLSearchParams({ aspect: o.aspect, params: JSON.stringify(split().rest) });
-    if (Object.keys(split().images).length) q.set("images", 1);
+    drop(next);
+    const [w, h] = SIZES[o.aspect], el = document.createElement("iframe"), { images, rest } = split(o.params);
+    el.setAttribute("sandbox", "allow-scripts");
+    el.referrerPolicy = "no-referrer";
+    el.tabIndex = -1;
+    el.title = `${o.title || o.id} 动态样片`;
+    Object.assign(el.style, { width: `${w}px`, height: `${h}px` });
+    const x = next = { el, o, timer: 0 };
+    if (!live) shape(x);
+    say(live ? "正在换…" : "正在载入样片…");
+    const q = new URLSearchParams({ aspect: o.aspect, params: JSON.stringify(rest) });
+    if (Object.keys(images).length) q.set("images", 1);
     if (o.test) q.set("test", o.test);
     if (o.duration) q.set("duration", o.duration);
-    clearTimeout(timer);
-    timer = setTimeout(() => { if (!ready) { iframe.src = "about:blank"; fail("15 秒内没有载入完成，已停止"); } }, LOAD_LIMIT);
-    iframe.src = `/looks/stage/${o.id}.html?${q}`;
+    x.timer = setTimeout(() => fail(x, "15 秒内没有载入完成，已停止"), LOAD_LIMIT);
+    el.src = `/looks/stage/${o.id}.html?${q}`;
+    frame.prepend(el); // 垫在旧画面后面
     fit();
+    o.onBusy?.(true);
   }
   load();
   return {
-    seek(x) { t = x; if (ready) post({ avs: "seek", t }); },
+    seek(x) { t = x; post(live, { avs: "seek", t }); },
     update(patch, wait = 0) { o = { ...o, ...patch }; clearTimeout(debounce); debounce = setTimeout(load, wait); },
+    /** 不换了：扔掉还没装好的，留着现在这一版。 */
+    cancel() { clearTimeout(debounce); if (!live) return; drop(next); next = null; o = live.o; say(""); o.onBusy?.(false); },
+    get shown() { return live?.o || null; },
     frame,
     destroy() {
       dead = true;
-      clearTimeout(timer); clearTimeout(debounce);
+      clearTimeout(debounce);
       window.removeEventListener("message", onMessage);
       ro.disconnect();
-      post({ avs: "destroy" });
-      iframe.src = "about:blank"; // 让浏览器释放样片里的 WebGL 与图片
+      drop(next); drop(live); next = live = null;
       frame.remove();
     },
   };
+}
+
+/** 把一句话按样片各处的用途填进去。返回 {params, kept: 还是示例的字, cut: 放不下只放了一部分的}。 */
+export function ownWords(sample, sentence) {
+  const whole = sentence.trim(), parts = whole.split(/[，。；：、！？,.;:!?\n]+/).map((x) => x.trim()).filter(Boolean), n = (i) => parts[i] || "";
+  const by = { headline: parts.slice(0, 2).join("/"), title: n(0), quote: whole, body: whole, sub: whole, close: parts.at(-1), key: [...n(0)][0], stamp: "",
+    beat1: n(0), beat2: n(1), beat3: n(2), beat4: n(3), p1: n(0), p2: n(1), p3: n(2) };
+  const params = {}, kept = [], cut = [];
+  for (const p of (sample.params || []).filter((x) => x.type === "text")) {
+    if (!(p.role in by)) { kept.push(p.label); continue; }
+    const max = p.max || 200; let v = by[p.role] || "";
+    if (v.length > max && p.role === "headline") v = n(0);
+    if (v.length > max && parts.length > 1) { let k = ""; for (const x of parts) { if ((k + x).length + 1 > max) break; k += (k ? "，" : "") + x; } if (k) { v = k; cut.push(p.label); } }
+    if (v.length > max) { v = v.slice(0, max); cut.push(p.label); }
+    params[p.key] = v;
+  }
+  return { params, kept, cut: [...new Set(cut)] };
 }
 
 /** 播放条。targets() 返回要带动的舞台；audio 可选，静音开始。

@@ -1,0 +1,181 @@
+{
+ "note": "看图选择用的特征词典。image 是同一题目 47 张图的标注，由 AI 逐张看图判断，没有逐条经人确认；motion 只有词典，取值来自各资产拆解里的 traits。",
+ "image": {
+  "subject": "小车站",
+  "first": ["S037", "S043", "S012"],
+  "dims": [
+   {
+    "id": "line",
+    "name": "线条",
+    "on": "material",
+    "values": [
+     {"id": "none", "name": "没有线", "say": "形体靠色块和明暗分开，不勾轮廓线"},
+     {"id": "fine", "name": "清楚的细线", "say": "用清楚、粗细均匀的细线勾出轮廓"},
+     {"id": "bold", "name": "粗线或刻痕", "say": "用粗线或刻痕一样的黑线勾出形体"},
+     {"id": "sketch", "name": "手绘的松线", "say": "线条像手绘，松一点，允许断开和重叠"}
+    ]
+   },
+   {
+    "id": "surface",
+    "name": "质感",
+    "on": "material",
+    "values": [
+     {"id": "flat", "name": "平涂色块", "say": "颜色平涂成干净的色块，不加纹理"},
+     {"id": "wash", "name": "透明晕开", "say": "颜色像水彩或墨，透明、能晕开，边缘自然洇散"},
+     {"id": "grain", "name": "看得见笔触", "say": "看得见笔触、颗粒或刻纹"},
+     {"id": "craft", "name": "手工实物", "say": "像用纸、布或黏土手工做出来再拍下来的"},
+     {"id": "solid", "name": "立体模型", "say": "像三维模型，有体积，光照统一"},
+     {"id": "pixel", "name": "像素方块", "say": "由清楚可见的像素方块组成"},
+     {"id": "photo", "name": "接近实拍", "say": "接近真实拍摄或电影画面的质感"}
+    ]
+   },
+   {
+    "id": "tone",
+    "name": "浓淡",
+    "on": "color",
+    "values": [
+     {"id": "pale", "name": "颜色淡", "say": "颜色淡，对比轻"},
+     {"id": "mid", "name": "浓淡适中", "say": "颜色浓淡适中"},
+     {"id": "rich", "name": "颜色浓", "say": "颜色浓，对比强"}
+    ]
+   },
+   {
+    "id": "light",
+    "name": "明暗",
+    "on": "material",
+    "values": [
+     {"id": "bright", "name": "明亮", "say": "整体明亮"},
+     {"id": "dusk", "name": "黄昏一样", "say": "像黄昏的光，明暗各半"},
+     {"id": "dark", "name": "大部分压暗", "say": "大部分压暗，只让重点处有光"}
+    ]
+   },
+   {
+    "id": "space",
+    "name": "留白",
+    "on": "layout",
+    "values": [
+     {"id": "open", "name": "大片留白", "say": "四周留出大片空白，主体只占一小部分"},
+     {"id": "mid", "name": "留一点空", "say": "主体周围留一点空，不挤也不空"},
+     {"id": "full", "name": "画面排满", "say": "画面铺满内容，前后都有细节"}
+    ]
+   },
+   {
+    "id": "hue",
+    "name": "色调",
+    "on": "color",
+    "values": [
+     {"id": "cool", "name": "偏冷", "say": "以蓝绿冷色为主"},
+     {"id": "warm", "name": "偏暖", "say": "以红橙黄暖色为主"},
+     {"id": "mono", "name": "单色或黑白", "say": "只用一种颜色或黑白灰"},
+     {"id": "many", "name": "颜色多", "say": "用多种颜色，彼此分得清"}
+    ]
+   }
+  ],
+  "items": {
+   "N001": ["fine", "grain", "pale", "bright", "mid", "cool"],
+   "S005": ["none", "flat", "mid", "bright", "mid", "many"],
+   "S011": ["fine", "flat", "pale", "bright", "open", "mono"],
+   "S012": ["none", "photo", "rich", "dark", "full", "cool"],
+   "S017": ["none", "photo", "rich", "dark", "full", "many"],
+   "S023": ["bold", "pixel", "rich", "bright", "mid", "many"],
+   "S024": ["fine", "pixel", "rich", "dusk", "full", "warm"],
+   "S025": ["none", "flat", "pale", "bright", "mid", "cool"],
+   "S026": ["none", "flat", "rich", "dark", "full", "many"],
+   "S027": ["none", "photo", "mid", "bright", "mid", "warm"],
+   "S035": ["sketch", "grain", "mid", "dark", "mid", "mono"],
+   "S036": ["sketch", "grain", "pale", "bright", "mid", "mono"],
+   "S037": ["sketch", "wash", "pale", "bright", "open", "cool"],
+   "S038": ["sketch", "grain", "rich", "bright", "mid", "many"],
+   "S039": ["none", "flat", "rich", "dusk", "mid", "warm"],
+   "S042": ["bold", "grain", "rich", "dark", "full", "mono"],
+   "S043": ["none", "craft", "mid", "bright", "full", "many"],
+   "S044": ["none", "craft", "rich", "bright", "open", "mono"],
+   "S045": ["sketch", "wash", "pale", "bright", "open", "mono"],
+   "S046": ["fine", "grain", "mid", "bright", "full", "warm"],
+   "S048": ["none", "craft", "rich", "bright", "mid", "mono"],
+   "S049": ["fine", "craft", "rich", "dusk", "full", "warm"],
+   "S050": ["fine", "grain", "pale", "bright", "full", "warm"],
+   "S051": ["fine", "wash", "mid", "bright", "mid", "mono"],
+   "S053": ["bold", "flat", "mid", "bright", "full", "cool"],
+   "S055": ["none", "solid", "mid", "bright", "full", "warm"],
+   "S056": ["fine", "solid", "mid", "bright", "mid", "many"],
+   "S057": ["none", "craft", "pale", "bright", "mid", "warm"],
+   "S059": ["none", "solid", "mid", "bright", "full", "many"],
+   "S060": ["none", "craft", "mid", "bright", "mid", "warm"],
+   "S062": ["none", "photo", "pale", "bright", "open", "warm"],
+   "S084": ["bold", "grain", "rich", "dark", "full", "many"],
+   "S087": ["none", "craft", "rich", "bright", "full", "many"],
+   "S095": ["bold", "grain", "mid", "bright", "full", "mono"],
+   "S098": ["none", "photo", "rich", "dark", "full", "mono"],
+   "S122": ["none", "grain", "mid", "bright", "full", "many"],
+   "S129": ["none", "photo", "rich", "bright", "full", "cool"],
+   "S135": ["fine", "flat", "rich", "bright", "full", "many"],
+   "S138": ["none", "solid", "mid", "dusk", "open", "many"],
+   "S145": ["none", "craft", "pale", "bright", "mid", "warm"],
+   "S156": ["none", "solid", "rich", "dark", "mid", "warm"],
+   "S161": ["fine", "flat", "rich", "bright", "full", "warm"],
+   "S168": ["fine", "pixel", "rich", "dusk", "mid", "warm"],
+   "S170": ["none", "pixel", "rich", "dark", "mid", "cool"],
+   "S179": ["sketch", "wash", "mid", "bright", "open", "mono"],
+   "S208": ["fine", "flat", "mid", "bright", "full", "many"],
+   "S218": ["fine", "grain", "pale", "bright", "full", "mono"]
+  }
+ },
+ "motion": {
+  "test": "long",
+  "first": ["S002", "S207", "S222"],
+  "dims": [
+   {
+    "id": "dir",
+    "name": "往哪动",
+    "on": "motion",
+    "values": [
+     {"id": "in", "name": "向前推进", "say": "整体一直向前推进"},
+     {"id": "out", "name": "向后退远", "say": "整体向后退远，越看越全"},
+     {"id": "left", "name": "向左", "say": "整体向左走"},
+     {"id": "right", "name": "向右", "say": "整体向右走"},
+     {"id": "up", "name": "向上", "say": "整体向上走"},
+     {"id": "down", "name": "向下", "say": "整体向下走"},
+     {"id": "radial", "name": "由中心散开", "say": "从中心向外散开"},
+     {"id": "converge", "name": "向中心聚拢", "say": "从四周向中心聚拢"},
+     {"id": "orbit", "name": "环绕转动", "say": "围着主体环绕或转动"},
+     {"id": "path", "name": "沿路线走", "say": "沿着一条路线走"},
+     {"id": "none", "name": "原地变化", "say": "不整体移动，在原地变化"}
+    ]
+   },
+   {
+    "id": "tempo",
+    "name": "快慢",
+    "on": "rhythm",
+    "values": [
+     {"id": "slow", "name": "慢", "say": "动作慢，停得久"},
+     {"id": "steady", "name": "匀速", "say": "匀速走，动完再停"},
+     {"id": "burst", "name": "快慢分明", "say": "快速到位，再停稳让人看清"},
+     {"id": "fast", "name": "快", "say": "动作快，间隔短"}
+    ]
+   },
+   {
+    "id": "space",
+    "name": "空间",
+    "on": "layout",
+    "values": [
+     {"id": "flat", "name": "平面", "say": "画面是平的，不做纵深"},
+     {"id": "layered", "name": "分层", "say": "分成几层，前后错开"},
+     {"id": "axon", "name": "等距立体", "say": "等距立体，没有近大远小"},
+     {"id": "deep", "name": "有纵深", "say": "有明显的前后纵深"},
+     {"id": "real", "name": "实拍空间", "say": "以实拍画面为主"}
+    ]
+   },
+   {
+    "id": "tone",
+    "name": "底色",
+    "on": "color",
+    "values": [
+     {"id": "light", "name": "亮底", "say": "用亮底"},
+     {"id": "mid", "name": "中间调", "say": "底色不亮也不暗"},
+     {"id": "dark", "name": "暗底", "say": "用暗底"}
+    ]
+   }
+  ]
+ }
+}

@@ -2059,13 +2059,13 @@
                     "rules": {
                       "type": "array",
                       "maxItems": 20,
-                      "description": "单独借用的做法：目录条目（V01-02）或用户在研究室确认过的规则（RS-…@2，rules 写规则编号）",
+                      "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
                       "items": {
                         "type": "object",
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?P<cat>\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?)$"
+                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?:\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?|(?:SEE-[a-z]+-[a-z]+-[a-z]+))$"
                           },
                           "rules": {
                             "type": "array",
@@ -2392,13 +2392,13 @@
                     "rules": {
                       "type": "array",
                       "maxItems": 20,
-                      "description": "单独借用的做法：目录条目（V01-02）或用户在研究室确认过的规则（RS-…@2，rules 写规则编号）",
+                      "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
                       "items": {
                         "type": "object",
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?P<cat>\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?)$"
+                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?:\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?|(?:SEE-[a-z]+-[a-z]+-[a-z]+))$"
                           },
                           "rules": {
                             "type": "array",

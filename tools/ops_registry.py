@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
@@ -949,8 +950,8 @@ def _look_ops() -> list[Op]:
         "entries": {"type": "array", "maxItems": 40, "items": _obj({
             "scope": scope, "style": ref, "effect": ref, "params": {"type": "object"},
             "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}}, ("asset", "dims"))},
-            "rules": {"type": "array", "maxItems": 20, "description": "单独借用的做法：目录条目（V01-02）或用户在研究室确认过的规则（RS-…@2，rules 写规则编号）",
-                      "items": _obj({"ref": {"type": "string", "pattern": f"^({look_rules.REF.pattern.replace('?P<entry>', '?:').replace('?P<research>', '?:').replace('?P<rev>', '?:')})$"}, "rules": {"type": "array", "items": S_STR}}, ("ref",))}}, extra=True)},
+            "rules": {"type": "array", "maxItems": 20, "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
+                      "items": _obj({"ref": {"type": "string", "pattern": "^(" + re.sub(r"\?P<\w+>", "?:", look_rules.REF.pattern) + ")$"}, "rules": {"type": "array", "items": S_STR}}, ("ref",))}}, extra=True)},
         "exclude": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 80}, "description": "这次不要什么，如 翻页、黑底"},
         "locks": {"type": "array", "items": _obj({"dim": {"enum": list(look_resolve.LOCKS)}, "asset": ref, "note": S_STR}, ("dim",))},
         "note": {"type": "string", "maxLength": 400}}, ("entries",)),
