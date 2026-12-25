@@ -8,6 +8,12 @@ import { promptDesk } from "./look-prompts.js";
 import { api } from "./api.js";
 import { clock, coverOf, mediaStage } from "./look-media.js";
 import { webPreview } from "./look-web.js";
+import { PILOT_V2_IDS } from "./look-v2-profiles.js";
+import { detailViewV2 } from "./look-detail-v2.js";
+
+const V2_MODE_KEY = "avs.look.detail.mode";
+const readV2Mode = () => { try { return localStorage.getItem(V2_MODE_KEY) || ""; } catch { return ""; } };
+const writeV2Mode = (m) => { try { m ? localStorage.setItem(V2_MODE_KEY, m) : localStorage.removeItem(V2_MODE_KEY); } catch {} };
 
 const KIND = { style: "风格", effect: "动效", tech: "技术", craft: "手法" };
 const ASPECT = { "16:9": "横屏", "9:16": "竖屏", "1:1": "方形" };
@@ -21,7 +27,13 @@ const BASIS = { real: "由这项技术真实运行后录制", asset: "运行官�
 const demoNote = (x) => [BASIS[x.loop ? x.basis : "pending"], x.loop && x.note.replace(/。$/, ""), x.package && `所用工具：${x.package}`, x.license && `授权：${x.license}`].filter(Boolean).join("。") + "。";
 const film = (src, poster, label) => `<video class="lk-sketch" muted loop playsinline controls${still() ? "" : " autoplay"} aria-label="${esc(label)}" poster="${poster || ""}" src="${src}"></video>`;
 
-export async function detailView(v, id) {
+export async function detailView(v, id, opts = {}) {
+  const modePref = readV2Mode();
+  // 全库 653 条默认启用新版「S056 方案 A 详情模板」，仅当用户显式点「切回旧版详情」时回退旧版
+  const useV2 = opts.force === "v2" || (opts.force !== "legacy" && modePref !== "legacy");
+  if (useV2) {
+    return detailViewV2(v, id, { fallbackLegacy: () => detailView(v, id, { force: "legacy" }) });
+  }
   const { body, data, env, ctx } = v;
   const d = await looks.get(id), a = d.asset, spec = a.spec || {}, own = Boolean(d.sample), playable = d.sample || d.live;
   // 有真实示例时先看示例；样片本身就能播，所以样片优先。另一种用按钮切过去
@@ -101,7 +113,7 @@ export async function detailView(v, id) {
   const where = a.kind === "tech" ? "技术索引" : lib ? `${lib.name}${d.place.sub ? `，${d.place.sub}` : ""}` : "待整理";
 
   body.innerHTML = `<article class="lk-page">
-    <div class="lk-crumb"><button type="button" class="lk-back" data-a="back">← 返回</button>${at >= 0 && order.length > 1 ? `<span><button type="button" class="lk-back" data-step="-1"${at ? "" : " disabled"}>上一条</button><button type="button" class="lk-back" data-step="1"${at < order.length - 1 ? "" : " disabled"}>下一条</button></span>` : ""}</div>
+    <div class="lk-crumb"><button type="button" class="lk-back" data-a="back">← 返回</button>${at >= 0 && order.length > 1 ? `<span><button type="button" class="lk-back" data-step="-1"${at ? "" : " disabled"}>上一条</button><button type="button" class="lk-back" data-step="1"${at < order.length - 1 ? "" : " disabled"}>下一条</button></span>` : ""}<button type="button" class="lk-back" data-a="use-v2" style="margin-left:auto">切到新版详情（方案 A）</button></div>
     <header class="lk-hero"><div class="lk-hero-stage">${stageHtml}${asFiles && spec.why ? `<p class="lk-why"><b>为什么用它</b>${esc(spec.why)}</p>` : ""}${d.files.length && playable ? `<button type="button" class="lk-link" data-a="flip">${asFiles ? (own ? "看完整样片" : d.media === "borrowed" ? "看配套画面" : "看动态示意") : "看示例图和视频"}</button>` : ""}${limits ? `<p class="lk-fine">${esc(limits)}</p>` : ""}${d.bindings.map((b) => `<p class="lk-fine">旧集锦里有一张同类试样「${esc(b.name)}」，关联待你确认。<button type="button" class="lk-link" data-a="plate" data-ref="${esc(b.ref)}">去看</button></p>`).join("")}</div>
       <div class="lk-intro">
         <div class="lk-side-about">
@@ -242,6 +254,7 @@ export async function detailView(v, id) {
         return;
       }
       if (act === "back") return env.go({});
+      if (act === "use-v2") { writeV2Mode(""); v.cleanups.splice(v.cleanups.indexOf(clean), 1); clean(); return detailView(v, id, { force: "v2" }); }
       if (act === "top") return $(".lk-hero").scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
       if (act === "copy") return await desk.copyMain();
       if (act === "tune") return tune($(".lk-side-tune").hidden);
