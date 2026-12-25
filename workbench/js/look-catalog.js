@@ -1,0 +1,107 @@
+/** 目录：12 个任务入口、34 个库的做法清单、条目页。条目是“方法”，不是作品；没有样例的照实写。 */
+import { looks, esc } from "./look-api.js";
+import { copy, openApply } from "./look-apply.js";
+import { coverOf, hoverPlay } from "./look-media.js";
+import { addRules, getMix, hasRule } from "./look-mix.js";
+
+let store = null;
+/** 目录一次取回，之后都在本机筛，不用每点一下就请求。 */
+export const catalog = () => (store ||= looks.act("entries").then((d) => Object.assign(d, { byId: Object.fromEntries(d.entries.map((e) => [e.id, e])), libs: Object.fromEntries(d.libraries.map((l) => [l.id, l])) })).catch((e) => { store = null; throw e; }));
+
+// 这几个库同一处只能选一种，任务里给单选
+const ONE = ["V01", "V02", "M02", "X01"];
+const thumb = (v, e) => {
+  const x = e.links.find((l) => v.names[l.id]), c = x && coverOf(v.data, v.names[x.id]);
+  return c?.poster ? `<span class="lk-way-pic"><img src="${c.poster}" alt="" width="112" height="63" loading="lazy" decoding="async">${x.role === "near" ? "<i>相近</i>" : ""}</span>` : `<span class="lk-way-none" aria-hidden="true"></span>`;
+};
+/** 一行一个做法。左边的图是直接示范；标了“相近”的只供参考；没有图就是还没有。 */
+export const wayRow = (v, c, e) => `<li class="lk-way"><button type="button" data-entry="${e.id}">${thumb(v, e)}<b>${esc(e.name)}</b><span>${esc(e.rule)}</span><small>${e.status === "demo" ? `${e.links.filter((l) => l.role === "demo").length} 个样例` : esc(c.statusNames[e.status])}</small></button></li>`;
+
+/** 12 个任务。首屏只露 5 个，其余展开。 */
+export async function drawTasks(host, v) {
+  const m = v.memory;
+  let c;
+  try { c = await catalog(); } catch { return host.replaceChildren(); }
+  if (!host.isConnected || !c.tasks.length) return;
+  const now = c.tasks.find((t) => t.id === m.k), rows = m.allTasks || now ? c.tasks : c.tasks.slice(0, 5);
+  host.innerHTML = `<div class="lk-taskbar"><span id="lk-task-h">我想做</span><div role="group" aria-labelledby="lk-task-h">${rows.map((t) => `<button type="button" data-task="${t.id}" aria-pressed="${t.id === m.k}">${esc(t.name)}</button>`).join("")}${rows.length < c.tasks.length ? `<button type="button" class="lk-link" data-a="tasks">全部 ${c.tasks.length} 个</button>` : ""}</div></div>
+    ${now ? taskPanel(v, c, now) : ""}`;
+}
+function taskPanel(v, c, t) {
+  const same = {};
+  t.ids.forEach((i) => { (same[i.slice(0, 3)] ||= []).push(i); });
+  const pick = (i) => ONE.includes(i.slice(0, 3)) && same[i.slice(0, 3)].length > 1;
+  return `<form class="lk-task" data-form="task" aria-label="${esc(t.name)}">
+    <p class="lk-task-note"><b>怎么算选对</b>${esc(t.note)}</p>
+    <ul class="lk-ways">${t.ids.map((i) => { const e = c.byId[i]; return `<li class="lk-way lk-way-pick"><label><input type="${pick(i) ? "radio" : "checkbox"}" name="${pick(i) ? `one-${i.slice(0, 3)}` : "many"}" value="${i}"><span class="sr-only">选 ${esc(e.name)}</span></label><button type="button" data-entry="${i}">${thumb(v, e)}<b>${esc(e.name)}</b><span>${esc(e.rule)}</span><small>${pick(i) ? "几种画法选一种" : esc(c.libs[e.lib].name)}${e.status === "demo" ? "" : `，${esc(c.statusNames[e.status])}`}</small></button></li>`; }).join("")}</ul>
+    <div class="lk-task-foot"><button class="btn btn-primary">把选中的加入组合</button><button type="button" class="btn btn-ghost" data-task="${t.id}">收起</button><span class="lk-msg" role="alert"></span></div></form>`;
+}
+export function submitTask(form, v) {
+  const ids = [...form.querySelectorAll("input:checked")].map((x) => x.value), msg = form.querySelector(".lk-msg");
+  if (!ids.length) { msg.textContent = "先勾选要用的做法"; return; }
+  msg.textContent = "";
+  catalog().then((c) => { addRules(ids.map((i) => ({ ref: `${i}@${c.version}`, name: c.byId[i].name }))); v.ctx.toast(`已加入 ${ids.length} 条，在底部的组合里`); });
+}
+
+/** 一个库的全部做法，用这个库自己的三个字段筛。取值随已选条件收窄，不会选出空结果。 */
+export async function drawWays(host, v, code) {
+  const m = v.memory, c = await catalog(), L = c.libs[code];
+  if (!host.isConnected || !L) return;
+  const own = c.entries.filter((e) => e.lib === code), hit = (skip) => own.filter((e) => m.f.every((x, n) => !x || n === skip || e.values[n] === x));
+  const rows = hit(-1), count = (n, x) => hit(n).filter((e) => e.values[n] === x).length;
+  host.innerHTML = `<div class="lk-facets">${L.facets.map((f, n) => `<label>${esc(f.name)}<select data-facet="${n}"><option value="">不限</option>${f.values.map((x) => [x, count(n, x)]).filter(([x, k]) => k || x === m.f[n]).map(([x, k]) => `<option value="${esc(x)}"${x === m.f[n] ? " selected" : ""}>${esc(x)}（${k}）</option>`).join("")}</select></label>`).join("")}
+      ${m.f.some(Boolean) ? `<button type="button" class="lk-link" data-a="nofacet">清空</button>` : ""}<output aria-live="polite">${rows.length} 种做法</output></div>
+    <ul class="lk-ways">${rows.map((e) => wayRow(v, c, e)).join("")}</ul>
+    <p class="lk-fine lk-ways-foot">三个条件描述的是示范题的拍法，不代表这种做法只能这样用。${L.advanced.length ? `以后还会补：${L.advanced.map((x) => esc(x.name)).join("、")}。` : ""}</p>`;
+}
+
+/** 搜索结果里的“做法”和插画旧名回查。 */
+export async function drawHits(host, v, r) {
+  const only = (r?.oldNames || []).filter((x) => !x.entry);
+  if (!r || !(r.entries?.length || only.length)) return host.replaceChildren();
+  const c = await catalog(), rows = r.entries.slice(0, 6).map((x) => c.byId[x.id]);
+  if (!host.isConnected) return;
+  host.innerHTML = `${rows.length ? `<h2 class="lk-sideh">做法</h2><ul class="lk-ways">${rows.map((e) => wayRow(v, c, e)).join("")}</ul>` : ""}${only.length ? `<p class="lk-list-note">${only.map((x) => `「${esc(x.name)}」`).join("")}是以前的插画分类名，现在没有单独的条目，只保留检索。可以自己收录一张这样的作品。</p>` : ""}`;
+}
+
+/** 条目页：这是什么做法、有哪些示范、怎么带走。 */
+export async function entryView(v, id) {
+  const { body, env, ctx, names, data } = v, c = await catalog(), e = c.byId[id];
+  if (!body.isConnected) return;
+  if (!e) { body.innerHTML = `<div class="lk-none"><p>目录里没有 ${esc(id)}。</p><button type="button" class="btn" data-a="back">返回</button></div>`; body.onclick = (x) => x.target.dataset.a && env.go({}); return; }
+  const L = c.libs[e.lib], mates = c.entries.filter((x) => x.lib === e.lib), at = mates.indexOf(e), ref = `${id}@${c.version}`;
+  const near = mates.filter((x) => x !== e && x.values.filter((y, n) => y === e.values[n]).length >= 2).slice(0, 4);
+  const sample = (l) => { const a = names[l.id], p = a && coverOf(data, a); return !a ? "" : `<li class="lk-card"><button type="button" class="lk-card-main" data-open="${l.id}"><span class="lk-pic"${p.type === "video" ? ` data-src="${p.src}"` : ""}>${p.poster ? `<img src="${p.poster}" alt="" loading="lazy" decoding="async">` : `<span class="lk-words-only">${esc(a.line)}</span>`}</span><b>${esc(a.name)}</b><span class="mono">${l.id}</span><small>${esc(l.note)}</small></button></li>`; };
+  const group = (role) => e.links.filter((l) => l.role === role), demo = group("demo"), close = group("near");
+  body.innerHTML = `<article class="lk-page lk-entry">
+    <div class="lk-crumb"><button type="button" class="lk-back" data-a="back">← 返回</button><span><button type="button" class="lk-back" data-entry="${mates[at - 1]?.id || ""}"${at ? "" : " disabled"}>上一条</button><button type="button" class="lk-back" data-entry="${mates[at + 1]?.id || ""}"${at < mates.length - 1 ? "" : " disabled"}>下一条</button></span></div>
+    <header class="lk-entry-head"><div>
+        <p class="lk-id"><span class="mono">${id}</span> <button type="button" class="lk-link" data-lib="${L.id}">${esc(L.name)}</button></p>
+        <h1>${esc(e.name)}</h1><p class="lk-line">${esc(e.rule)}。</p>
+        <dl class="lk-facts"><div><dt>换题想一遍</dt><dd>${esc(e.example)}</dd></div>${L.facets.map((f, n) => `<div><dt>${esc(f.name)}</dt><dd>${esc(e.values[n])}</dd></div>`).join("")}</dl></div>
+      <form class="lk-entry-use" data-form="use"><label>用在什么内容上（可不填）<input class="input" name="task" maxlength="300" placeholder="例如：山顶车站的书封"></label>
+        <div class="lk-acts"><button class="btn btn-primary btn-lg">复制做法说明</button><button type="button" class="btn btn-lg" data-a="use">应用到作品</button></div>
+        <div class="lk-acts lk-acts2"><button type="button" class="btn btn-ghost" data-a="mix" aria-pressed="${hasRule(ref)}">${hasRule(ref) ? "已在组合里" : "加入组合"}</button></div>
+        <p class="lk-fine">这是通用方法，不是从某个作品测出来的，所以没有精确数值。</p></form></header>
+    ${demo.length ? `<section><h2 class="lk-sideh">示范它的作品</h2><ul class="lk-cards-grid">${demo.map(sample).join("")}</ul></section>` : `<p class="lk-none">做法已写明，样例待制作。${close.length ? "下面这些相近，但不完全是。" : "可以先收录一个你见过的例子。"}</p>`}
+    ${close.length ? `<section><h2 class="lk-sideh">相近的参考</h2><ul class="lk-cards-grid">${close.map(sample).join("")}</ul></section>` : ""}
+    ${near.length ? `<section><h2 class="lk-sideh">容易混淆的做法</h2><ul class="lk-ways">${near.map((x) => wayRow(v, c, x)).join("")}</ul></section>` : ""}
+    <p class="lk-fine">作品与做法的对应关系由 AI 对照说明判断，没有逐条经人确认。</p></article>`;
+  v.cleanups.push(hoverPlay(body));
+  body.querySelector("form").onsubmit = async (x) => {
+    x.preventDefault();
+    try { const r = await looks.act("entryprompt", { id, task: x.target.elements.task.value }); copy(ctx, r.text, `已复制「${e.name}」的做法说明`); } catch (err) { ctx.toast(err.message, true); }
+  };
+  body.onclick = (x) => {
+    const b = x.target.closest("button"), s = b?.dataset || {};
+    if (s.open) env.go({ id: s.open });
+    else if (s.entry) env.go({ entry: s.entry });
+    else if (s.lib) { Object.assign(v.memory, { d: data.taxonomy.libs.find((y) => y.code === s.lib).domain, l: s.lib, g: "", s: "", v: "ways", f: ["", "", ""], k: "" }); env.go({}); }
+    else if (s.a === "back") env.go({});
+    else if (s.a === "mix" || s.a === "use") {
+      if (!hasRule(ref)) addRules([{ ref, name: e.name }]);
+      b.textContent = s.a === "mix" ? "已在组合里" : b.textContent;
+      if (s.a === "use") env.onChoose ? env.onChoose(e.name) : openApply(v); else ctx.toast(`「${e.name}」已加入组合`);
+    }
+  };
+}

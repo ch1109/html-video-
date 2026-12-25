@@ -1,5 +1,5 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,layout,memory,browse,find]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,find]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -164,10 +164,10 @@ const suites = {
   },
   async browse() {
     const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length > 200);
-    ok("九个去向", (await p.$$(".lk-domains button")).length === 9);
-    for (const d of ["style", "visual", "motion", "camera", "edit", "sound", "case", "mine"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.evaluate(() => document.querySelector(".lk-results").textContent.trim().length > 5)); }
-    await p.tap('.lk-domains [data-d="visual"]'); await p.tap('[data-l="V02"]'); await p.tap(".lk-subs button");
-    ok("条件写进网址", /d=visual&l=V02&s=/.test(await p.evaluate(() => location.hash)), await p.evaluate(() => location.hash));
+    ok("五个去向", (await p.$$(".lk-domains button")).length === 5);
+    for (const d of ["style", "craft", "front"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.evaluate(() => document.querySelector(".lk-results").textContent.trim().length > 5)); }
+    await p.tap('.lk-domains [data-d="style"]'); await p.tap('[data-l="V02"]'); await p.tap(".lk-subs button");
+    ok("条件写进网址", /d=style&l=V02&s=/.test(await p.evaluate(() => location.hash)), await p.evaluate(() => location.hash));
     const n = await p.$$eval(".lk-card", (x) => x.length), last = await p.$eval(".lk-card:last-child [data-open]", (x) => { x.scrollIntoView(); return x.dataset.open; });
     await p.tap(".lk-card:last-child [data-open]"); await p.waitForSelector(".lk-page h1"); await p.tap("[data-a=back]"); await p.waitForSelector(".lk-domains");
     ok("返回后条件和焦点还在", await p.until((a, b) => document.querySelectorAll(".lk-card").length === a && document.activeElement.dataset.open === b, 5000, n, last));
@@ -178,13 +178,44 @@ const suites = {
     ok("停一下才播，且只播一个", early === 0 && (await p.$$(".lk-pic video")).length === 1); await p.hover('.lk-card [data-open="S180"]'); await wait(700);
     ok("换一张时前一张停下", (await p.$$(".lk-pic video")).length === 1);
     await p.tap('.lk-card [data-copy="S056"]'); ok("卡片直接复制", await p.until(() => window.__copied.length === 1));
-    await p.tap('.lk-card [data-fav="S056"]'); await wait(400); await p.tap('.lk-domains [data-d="mine"]'); ok("收藏能在我的创作里找到", await p.until(() => document.querySelector('.lk-results [data-open="S056"]'))); await p.tap('.lk-card [data-fav="S056"]');
+    await p.tap('.lk-card [data-fav="S056"]'); await wait(400); await p.tap('.lk-top-acts [data-d="mine"]'); ok("收藏能在我的资产里找到", await p.until(() => document.querySelector('.lk-results [data-open="S056"]'))); await p.tap('.lk-card [data-fav="S056"]');
     await p.tap('[data-l="seen"]'); ok("看过单独记", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length > 0));
     for (const [q, id] of [["S002", "S002"], ["J Cut", "E010"], ["关门接开门", "E008"], ["声音先入", "E010"]]) { await p.fill("#lk-q", q); await wait(700); ok(`搜“${q}”`, (await p.$$eval(".lk-results [data-open]", (x) => x.map((y) => y.dataset.open))).includes(id)); }
     await p.fill("#lk-q", "qzxvqzxv"); ok("搜不到时给出路", await p.until(() => document.querySelector('[data-a="noq"]')));
     ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
     const old = await open("#looks?plates=1"); ok("旧集锦入口仍可用", await old.until(() => document.querySelectorAll(".plate-gallery [id^=style-card]").length === 30, 15000)); await old.close();
     for (const [w, h] of [[1024, 768], [390, 844]]) { const q = await open("#looks?d=visual&l=V02", w, h); await wait(600); ok(`发现页 ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector(".lk").scrollWidth <= document.querySelector(".lk").clientWidth + 1)); await q.close(); }
+  },
+  async catalog() {
+    // 旧网址：原来九个去向的链接都要落到对应内容
+    for (const [h, want] of [["#looks?d=visual", '[data-g="visual"][aria-pressed="true"]'], ["#looks?d=sound&l=A01", '[data-l="A01"][aria-pressed="true"]'], ["#looks?d=case", '.lk-domains [data-d="front"][aria-current]'], ["#looks?d=mine&l=recent", '[data-l="recent"][aria-pressed="true"]'], ["#looks?d=style&l=X01", '[data-l="X01"][aria-pressed="true"]']]) {
+      const q = await open(h);
+      ok(`旧链接 ${h}`, await q.until((x) => document.querySelector(x) && document.querySelector(".lk-results").textContent.trim(), 6000, want) && !q.errors.length, q.errors.join("|"));
+      await q.close();
+    }
+    const p = await open("#looks"); await p.until(() => document.querySelector("[data-task]"));
+    await p.tap('[data-a="tasks"]'); ok("12 个任务都能展开", await p.until(() => document.querySelectorAll(".lk-taskbar [data-task]").length === 12));
+    await p.tap('[data-task="K01"]'); await p.until(() => document.querySelector(".lk-task"));
+    ok("任务里没有默认勾选，三种画法只能选一种", await p.evaluate(() => !document.querySelector(".lk-task input:checked") && document.querySelectorAll(".lk-task input[type=radio]").length === 3));
+    await p.tap(".lk-task .btn-primary"); ok("没选就提示", await p.until(() => document.querySelector(".lk-task .lk-msg").textContent));
+    await p.tap('.lk-task input[value="V01-02"]'); await p.tap('.lk-task input[value="V03-03"]'); await p.tap(".lk-task .btn-primary");
+    ok("只有选中的进组合", await p.until(() => { const t = document.querySelector(".lk-tray"); return !t.hidden && t.textContent.includes("钢笔淡彩") && t.textContent.includes("负空间") && !t.textContent.includes("哑光水粉"); }));
+    await p.tap('.lk-domains [data-d="craft"]'); ok("技法页列出 26 个库", (await p.$$(".lk-dir button")).length === 26);
+    await p.tap('.lk-dir [data-l="C02"]'); await p.tap('[data-v="ways"]'); await p.until(() => document.querySelectorAll(".lk-results .lk-way").length === 14);
+    await p.select('[data-facet="0"]', "固定"); await p.until(() => document.querySelectorAll(".lk-results .lk-way").length < 14); await p.select('[data-facet="1"]', "焦点");
+    ok("固定机位加焦点只剩移焦", await p.until(() => { const r = [...document.querySelectorAll(".lk-results .lk-way b")]; return r.length === 1 && r[0].textContent === "移焦"; }));
+    await p.tap(".lk-results [data-entry]"); await p.waitForSelector(".lk-entry h1"); await p.fill('.lk-entry [name="task"]', "山顶车站"); await p.tap(".lk-entry .btn-primary");
+    ok("复制做法说明带上我的内容", await p.until(() => /【要做的】山顶车站/.test(window.__copied.at(-1) || "")));
+    await p.tap("[data-a=back]"); ok("返回后条件还在", await p.until(() => document.querySelector('[data-facet="1"]')?.value === "焦点" && document.querySelectorAll(".lk-results .lk-way").length === 1));
+    await p.tap('[data-l="C03"]'); ok("换库清掉旧条件", await p.until(() => /l=C03/.test(location.hash) && !/f=/.test(location.hash)));
+    await p.fill("#lk-q", "银尖细描"); ok("旧插画名说明只留检索", await p.until(() => document.querySelector(".lk-hits").textContent.includes("只保留检索")));
+    await p.fill("#lk-q", ""); await p.tap('.lk-domains [data-d="discover"]'); await p.tap('[data-a="more"]'); await p.until(() => document.querySelector('[data-mark="license:commercial"]')); await p.tap('[data-mark="license:commercial"]');
+    ok("可商用筛选说明有多少条没标注", await p.until(() => /条没有标注/.test(document.querySelector(".lk-count").textContent)));
+    ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
+    for (const [w, h] of [[1024, 768], [390, 844]]) for (const x of ["#looks?k=K02", "#looks?d=craft", "#looks?l=C06&v=ways", "#looks?entry=D01-01"]) {
+      const q = await open(x, w, h); await wait(500);
+      ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await q.close();
+    }
   },
   async find() {
     for (const [say, hit] of [["我想找一个镜头不断向前穿越的效果", "S207"], ["我需要适合产品功能介绍的高级转场", ""], ["我想让数据像比赛一样动态变化", "S201"], ["我只想借鉴某种镜头推进方式", ""]]) {

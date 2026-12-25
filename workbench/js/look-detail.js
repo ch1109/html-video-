@@ -108,7 +108,7 @@ export async function detailView(v, id) {
           <p class="lk-line">${rich(spec.oneLine || a.visual || a.action || a.role || a.summary)}</p>
           ${spec.core?.length ? `<ul class="lk-core" aria-label="识别特征">${spec.core.slice(0, 3).map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
           ${words.length ? `<ul class="lk-words" aria-label="关键词">${words.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-          <dl class="lk-facts">${use1 ? `<div><dt>典型用法</dt><dd>${esc(use1)}</dd></div>` : ""}<div><dt>画面来源</dt><dd>${esc(asFiles ? [...new Set(d.files.map((f) => f.sourceName))].join("、") : origin)}</dd></div>${a.kind === "tech" || a.kind === "craft" ? "" : `<div><dt>复刻测试</dt><dd>${esc(replicaLine(d))}</dd></div>`}</dl>
+          <dl class="lk-facts">${use1 ? `<div><dt>典型用法</dt><dd>${esc(use1)}</dd></div>` : ""}${a.entries?.length ? `<div><dt>对应做法</dt><dd>${a.entries.slice(0, 3).map((x) => `<button type="button" class="lk-link" data-entry="${x.id}">${esc(x.name)}</button>${x.role === "near" ? "（相近）" : ""}`).join("、")}</dd></div>` : ""}<div><dt>画面来源</dt><dd>${esc(asFiles ? [...new Set(d.files.map((f) => f.sourceName))].join("、") : origin)}</dd></div>${a.kind === "tech" || a.kind === "craft" ? "" : `<div><dt>复刻测试</dt><dd>${esc(replicaLine(d))}</dd></div>`}</dl>
         </div>
         <div class="lk-side-tune" id="lk-tune" hidden><div class="lk-tune-head"><h2>自定义</h2><button type="button" class="lk-link" data-a="tune">收起</button></div><div class="lk-tune"></div><div class="lk-tune-foot"><button type="button" class="btn btn-sm" data-a="reset">恢复默认</button><button type="button" class="btn btn-sm" data-a="keep">存为我的版本</button></div></div>
         <div class="lk-acts">
@@ -209,10 +209,11 @@ export async function detailView(v, id) {
     const s = b.dataset, act = s.a;
     try {
       if (s.go) return goTo(s.go);
+      if (s.entry) return env.go({ entry: s.entry });
       if (s.open) { if (s.at) v.memory.at = Number(s.at); return env.go({ id: s.open }); }
       if (s.seg) { films?.seek(Number(s.seg)); return $(".lk-hero").scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" }); }
       if (s.step) return env.go({ id: order[at + Number(s.step)] });
-      if (s.lib) { Object.assign(v.memory, { d: lib.domain, l: lib.code, s: "", q: "", found: null, focus: "", scroll: 0 }); return env.go({}); }
+      if (s.lib) { Object.assign(v.memory, { d: lib.domain, l: lib.code, g: "", s: "", v: "", k: "", f: ["", "", ""], marks: "", q: "", found: null, focus: "", scroll: 0 }); return env.go({}); }
       if (act === "flip") { v.memory.flip = flip ? "" : id; v.cleanups.splice(v.cleanups.indexOf(clean), 1); clean(); return detailView(v, id); }
       if (act === "copyrep") return await desk.copyMain("replica");
       if (s.t) return jump(Number(s.t) * scale());

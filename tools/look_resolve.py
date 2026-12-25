@@ -391,7 +391,16 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
             lent.setdefault(f"「{r['name']}」：{'；'.join(i['keep'].rstrip('。') for i in r['items'])}" + ("（来源已失效，按存下的原文）" if r.get("gone") else ""), []).append(where(s))
     change += [f"{text}（{'整部作品' if len(at) == len(after['segments']) else '、'.join(at)}）" for text, at in lent.items()]
     keep += [f"不要：{x}" for x in after["selection"].get("exclude") or []]
-    return {"change": change, "keep": keep, "effects": list(dict.fromkeys(fx))}
+    return {"change": change, "keep": keep, "effects": list(dict.fromkeys(fx)), "drop": _dropped(before, after)}
+
+
+def _dropped(before: dict[str, Any] | None, after: dict[str, Any]) -> list[str]:
+    """原来有、这次之后不再用的。替换主风格时别让人以为旧的还在。"""
+    def has(res):
+        out = {u["name"]: "动效" if u["kind"] == "effect" else "" for u in res["used"]}
+        return out | {r["name"]: "单独借用的" for s in res["segments"] for r in s.get("rules") or []}
+    left = has(after)
+    return [f"{kind}「{name}」" for name, kind in (has(before) if before else {}).items() if name not in left]
 
 
 def _say_params(root: Path, seg: dict[str, Any]) -> str:

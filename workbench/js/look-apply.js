@@ -1,9 +1,10 @@
 /** 应用前预览、写入作品、复制指令、另存配方；以及作品当前的选择与成片核对。 */
 import { looks, esc } from "./look-api.js";
-import { getMix, mixEntry, mergeSelection, clearMix } from "./look-mix.js";
+import { getMix, patchMix, mixEntry, mergeSelection, clearMix } from "./look-mix.js";
 
 export const copy = async (ctx, text, ok) => { try { await navigator.clipboard.writeText(text); ctx.toast(ok); } catch { ctx.openModal("复制这段文字", `<textarea class="textarea lk-copy" rows="16" readonly>${esc(text)}</textarea>`); document.querySelector(".lk-copy").select(); } };
-const selNow = () => ({ entries: [mixEntry()], locks: getMix().locks.map((dim) => ({ dim })), note: getMix().note });
+const selNow = () => ({ entries: [mixEntry()], locks: getMix().locks.map((dim) => ({ dim })), note: getMix().note, exclude: getMix().exclude });
+const split = (s) => [...new Set(s.split(/[、,，;；\n]/).map((x) => x.trim()).filter(Boolean))];
 
 /** 作用范围选项：整部、每一幕、每个镜头、自选时间。 */
 function scopes(tl) {
@@ -16,12 +17,13 @@ function scopes(tl) {
 export async function openApply(v) {
   const { ctx, env } = v;
   const works = env.pid ? [] : (await looks.projects()).filter((p) => !p.archived);
-  let pid = env.pid || ctx.state?.activeProjectId || "", state = null, res = null, seq = 0;
+  let pid = env.pid || ctx.state?.activeProjectId || "", state = null, res = null, seq = 0, sent = "";
   if (!env.pid && !works.some((p) => p.projectId === pid)) pid = "";
   ctx.openModal("看看会改什么", `<div class="lk-apply">
     ${env.pid ? "" : `<label>用在哪部作品 <select class="select" id="lk-pid"><option value="">先不用在作品里</option>${works.map((p) => `<option value="${esc(p.projectId)}"${p.projectId === pid ? " selected" : ""}>${esc(p.title || p.projectId)}</option>`).join("")}</select></label>`}
     <label id="lk-scope-row" hidden>用在哪一段 <select class="select" id="lk-scope"></select></label>
     <div id="lk-range" hidden><label>从第几秒 <input class="input" type="number" min="0" step="0.1" id="lk-from"></label><label>到第几秒 <input class="input" type="number" min="0" step="0.1" id="lk-to"></label></div>
+    <label>不要什么（可不填，用顿号隔开）<input class="input" id="lk-not" maxlength="400" value="${esc(getMix().exclude.join("、"))}" placeholder="例如：黑底、翻页"></label>
     <label>还想叮嘱一句（可不填）<input class="input" id="lk-note" maxlength="400" value="${esc(getMix().note)}"></label>
     <div id="lk-diff" aria-live="polite"></div><details id="lk-raw"><summary>Agent 会收到的原文</summary><pre></pre></details>
     <div class="form-foot"><button type="button" class="btn btn-ghost" data-a="recipe">存成配方</button><button type="button" class="btn" data-a="external">复制给别的工具</button><button type="button" class="btn btn-primary" data-a="go">应用</button></div></div>`);
@@ -45,6 +47,7 @@ export async function openApply(v) {
   }
   async function preview() {
     const n = ++seq;
+    sent = ""; // 内容变了就是新的一次提交
     $("#lk-range").hidden = !(state && $("#lk-scope").value === "range");
     go.textContent = pid ? "应用" : "复制中文指令";
     try {
@@ -52,12 +55,12 @@ export async function openApply(v) {
       if (n !== seq || !box.isConnected) return;
       const col = (t, rows, cls) => `<div class="${cls}"><h3>${t}</h3>${rows.length ? `<ul>${rows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p>无</p>"}</div>`;
       $("#lk-diff").innerHTML = `${res.conflicts.length ? `<ul class="lk-conflicts">${res.conflicts.map((c) => `<li class="${c.block ? "block" : ""}"><b>${c.block ? "必须先解决" : "提醒"}</b> ${esc(c.message)}。<span>${esc(c.fix)}。</span></li>`).join("")}</ul>` : ""}
-        <div class="lk-diff">${col("会改", res.diff.change, "c")}${col("加入的动效", res.diff.effects, "e")}${col("保持不变", res.diff.keep, "k")}</div>`;
+        <div class="lk-diff">${col("会改", res.diff.change, "c")}${res.diff.drop.length ? col("会去掉", res.diff.drop, "x") : ""}${col("加入的动效", res.diff.effects, "e")}${col("保持不变", res.diff.keep, "k")}</div>`;
       $("#lk-raw pre").textContent = res.context;
       go.disabled = res.blocked;
     } catch (e) { if (n === seq) { $("#lk-diff").innerHTML = `<p class="lk-msg" role="alert">${esc(e.message)}</p>`; go.disabled = true; } }
   }
-  box.onchange = (e) => { if (e.target.id === "lk-pid") { pid = e.target.value; load().catch((x) => ctx.toast(x.message, true)); } else if (e.target.id !== "lk-raw") preview(); };
+  box.onchange = (e) => { if (e.target.id === "lk-not") patchMix({ exclude: split(e.target.value) }); if (e.target.id === "lk-pid") { pid = e.target.value; load().catch((x) => ctx.toast(x.message, true)); } else if (e.target.id !== "lk-raw") preview(); };
   box.onclick = async (e) => {
     const a = e.target.dataset.a;
     try {
@@ -66,7 +69,8 @@ export async function openApply(v) {
       if (a !== "go") return;
       if (!pid) return copy(ctx, res.context, "已复制中文指令");
       go.disabled = true;
-      const s = await looks.project(pid, "apply", { selection: selection(), baseRevision: state.revision });
+      sent ||= crypto.randomUUID(); // 断网后再点一次，服务器认得出是同一次
+      const s = await looks.project(pid, "apply", { selection: selection(), baseRevision: state.revision, requestKey: sent });
       clearMix(); ctx.closeModal();
       env.onApplied?.(s);
       ctx.toast("已应用到作品，Agent 下次接手时会读到");
@@ -77,7 +81,7 @@ export async function openApply(v) {
 }
 
 function recipeDialog(ctx, selection) {
-  ctx.openModal("存成配方", `<form class="form-stack lk-form" id="lk-recipe"><label>配方名<input class="input" name="name" required maxlength="40"></label><label>什么时候用（可不填）<input class="input" name="note" maxlength="300"></label><p class="lk-fine">配方只记组合关系，不记某部作品的镜头和时间。</p><p class="lk-msg" role="alert"></p><div class="form-foot"><button class="btn btn-primary">保存</button></div></form>`);
+  ctx.openModal("存成配方", `<form class="form-stack lk-form" id="lk-recipe"><label>配方名<input class="input" name="name" required maxlength="40"></label><label>什么时候用（可不填）<input class="input" name="note" maxlength="300"></label><p class="lk-fine">配方只记设计上的选择，不带这部作品的镜头、时间、文案、图片和声音。</p><p class="lk-msg" role="alert"></p><div class="form-foot"><button class="btn btn-primary">保存</button></div></form>`);
   const f = document.getElementById("lk-recipe");
   f.onsubmit = async (e) => { e.preventDefault(); try { await looks.act("recipe", { name: f.elements.name.value, note: f.elements.note.value, selection }); ctx.closeModal(); ctx.toast("配方已保存"); } catch (x) { f.querySelector(".lk-msg").textContent = x.message; } };
 }
@@ -100,10 +104,10 @@ const RESULT = { pass: "符合", fail: "有偏差", unknown: "无法判断" };
 export async function openProjectLook(ctx, pid) {
   const s = await looks.project(pid, "state"), r = s.resolved;
   const line = (e) => { const n = (ref) => r?.used.find((u) => u.ref === ref)?.name || ref; const at = { project: "整部作品", scene: "一幕", shot: "一个镜头", range: `${(e.scope.start / s.timeline.fps).toFixed(1)}–${(e.scope.end / s.timeline.fps).toFixed(1)} 秒` }[e.scope.level];
-    return `<li><b>${at}</b> ${[e.style && `主风格「${esc(n(e.style))}」`, ...(e.borrow || []).map((b) => `${b.dims.map((d) => LOCKS[d]).join("、")}借自「${esc(n(b.asset))}」`), e.effect && `动效「${esc(n(e.effect))}」`, e.params && "自定参数"].filter(Boolean).join("，")}</li>`; };
+    return `<li><b>${at}</b> ${[e.style && `主风格「${esc(n(e.style))}」`, ...(e.borrow || []).map((b) => `${b.dims.map((d) => LOCKS[d]).join("、")}借自「${esc(n(b.asset))}」`), e.effect && `动效「${esc(n(e.effect))}」`, ...(e.rules || []).map((x) => `单独借用「${esc(x.name)}」${x.gone ? "（来源已失效，按存下的原文）" : ""}`), e.params && "自定参数"].filter(Boolean).join("，")}</li>`; };
   const last = s.acks.at(-1), fresh = last && r && last.sha === r.sha;
   ctx.openModal("这部作品的风格与动效", `<div class="lk-state">
-    ${s.selection ? `<ul class="lk-entries">${s.selection.entries.map(line).join("")}</ul>${s.selection.locks.length ? `<p>不许改：${s.selection.locks.map((k) => esc(k.note || LOCKS[k.dim] || k.dim)).join("、")}</p>` : ""}
+    ${s.selection ? `<ul class="lk-entries">${s.selection.entries.map(line).join("")}</ul>${s.selection.locks.length ? `<p>不许改：${s.selection.locks.map((k) => esc(k.note || LOCKS[k.dim] || k.dim)).join("、")}</p>` : ""}${s.selection.exclude?.length ? `<p>不要：${s.selection.exclude.map(esc).join("、")}</p>` : ""}
       <p class="lk-read ${fresh ? "yes" : ""}">${fresh ? `Agent 已读过这一版：${esc(last.note)}` : "Agent 还没读到这一版。把下面这句话发到对话里，它会先读要求再动手。"}</p>
       ${s.error ? `<p class="lk-msg" role="alert">${esc(s.error)}。请重新选择。</p>` : ""}` : `<p>还没有选。去「创作灵感库」挑一个，或让 Agent 按内容决定。</p>`}
     <div class="lk-state-acts">${s.selection ? `<button type="button" class="btn btn-primary" data-a="say">复制给 Agent 的话</button><button type="button" class="btn" data-a="ext">复制给别的工具</button><button type="button" class="btn" data-a="check">核对成片</button><button type="button" class="btn" data-a="keep">收成新风格</button>` : ""}

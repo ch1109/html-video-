@@ -2,10 +2,11 @@
 import { looks, esc } from "./look-api.js";
 import { lookStage, transport } from "./look-stage.js";
 import { detailView } from "./look-detail.js";
-import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, loadSelection } from "./look-mix.js";
+import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, dropRule } from "./look-mix.js";
 import { openApply } from "./look-apply.js";
 import { discover, memory, params, readParams } from "./look-browse.js";
 import { coverOf, mediaCompare } from "./look-media.js";
+import { entryView } from "./look-catalog.js";
 
 
 export async function renderLooksView(container, ctx) {
@@ -13,13 +14,13 @@ export async function renderLooksView(container, ctx) {
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
-  if (!p.id && !p.compare) readParams(p);
+  if (!p.id && !p.compare && !p.entry) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
-    id: p.id, compare: p.compare, embedded: Boolean(p.pick), pid: p.pid || "",
+    id: p.id, compare: p.compare, entry: p.entry, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
-    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare ? to : params()) }),
+    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry ? to : params()) }),
     sync: (q) => history.replaceState(null, "", `#looks?${new URLSearchParams(Object.entries({ ...pick, ...q }).filter(([, x]) => x))}`.replace(/\?$/, "")),
   });
 }
@@ -47,6 +48,7 @@ export async function mountLooks(host, ctx, env) {
   tray(root.querySelector(".lk-tray"), view);
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
+  if (env.entry) return entryView(view, env.entry);
   discover(view, { add: addDialog, pending: pendingDialog });
 }
 
@@ -118,7 +120,7 @@ function tray(el, v) {
     if (el.hidden) return;
     const chip = (text, drop) => `<span class="lk-chip">${esc(text)}<button type="button" data-drop="${drop}" aria-label="移除 ${esc(text)}">×</button></span>`;
     el.innerHTML = `<div class="lk-tray-row"><div class="lk-chips">
-        ${m.style ? chip(`主风格 ${names[m.style]?.name || m.style}`, "style") : ""}${Object.entries(m.borrow).map(([d, i]) => chip(`${data.dims[d]}借自 ${names[i]?.name || i}`, `borrow:${d}`)).join("")}${m.effect ? chip(`动效 ${names[m.effect]?.name || m.effect}`, "effect") : ""}
+        ${m.style ? chip(`主风格 ${names[m.style]?.name || m.style}`, "style") : ""}${Object.entries(m.borrow).map(([d, i]) => chip(`${data.dims[d]}借自 ${names[i]?.name || i}`, `borrow:${d}`)).join("")}${m.effect ? chip(`动效 ${names[m.effect]?.name || m.effect}`, "effect") : ""}${m.rules.map((r) => chip(`借用 ${r.name || r.ref}`, `rule:${r.ref}`)).join("")}${m.exclude.map((x) => chip(`不要 ${x}`, `not:${x}`)).join("")}
         ${cmp.length ? `<span class="lk-chip">比较 ${cmp.map((i) => esc(names[i]?.name)).join("、")}<button type="button" data-drop="cmp" aria-label="清空比较">×</button></span>` : ""}</div>
         ${cmp.length > 1 ? `<button type="button" class="btn btn-sm" data-a="compare">开始比较</button>` : ""}
         ${isEmpty() ? "" : `<button type="button" class="btn btn-sm btn-ghost" data-a="locks" aria-expanded="${open}">锁定 ${m.locks.length || ""}</button><button type="button" class="btn btn-sm btn-ghost" data-a="clear">清空</button>
@@ -131,12 +133,14 @@ function tray(el, v) {
     const d = b.dataset.drop;
     if (d === "cmp") { memory.compare = []; draw(); v.host.querySelectorAll("[data-cmp]").forEach((x) => { x.setAttribute("aria-pressed", false); }); }
     else if (d?.startsWith("borrow:")) toggleBorrow(d.slice(7), m.borrow[d.slice(7)]);
+    else if (d?.startsWith("rule:")) dropRule(d.slice(5));
+    else if (d?.startsWith("not:")) patchMix({ exclude: m.exclude.filter((x) => x !== d.slice(4)) });
     else if (d) patchMix(d === "effect" ? { effect: "", params: {} } : { [d]: "" });
     if (b.dataset.lock) toggleLock(b.dataset.lock);
     if (b.dataset.a === "locks") { open = !open; draw(); el.querySelector("[data-a=locks]")?.focus(); }
     if (b.dataset.a === "clear") clearMix();
     if (b.dataset.a === "compare") env.go({ compare: memory.compare.join(",") });
-    if (b.dataset.a === "apply") env.onChoose ? env.onChoose([m.style, ...new Set(Object.values(m.borrow)), m.effect].filter(Boolean).map((i) => names[i]?.name || i).join(" + ")) : openApply(v);
+    if (b.dataset.a === "apply") env.onChoose ? env.onChoose([m.style, ...new Set(Object.values(m.borrow)), m.effect, ...m.rules.map((r) => r.name)].filter(Boolean).map((i) => names[i]?.name || i).join(" + ")) : openApply(v);
   };
   draw();
   v.cleanups.push(onMix(draw));
