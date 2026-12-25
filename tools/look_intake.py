@@ -570,10 +570,25 @@ def _fields(row: dict[str, Any], t: dict[str, Any], it: dict[str, Any], known: d
     line = row["一句话"].strip().rstrip("。")
     spec: dict[str, Any] = {"oneLine": line[:80], "plain": row["通俗说明"].strip(), "detail": {zh[k]: str(v).strip() for k, v in row["专业字段"].items() if k in zh and str(v).strip()},
                             "fit": {"topics": [x.strip() for x in row["适合"]]}, "cases": [{"title": c["题目"], "scene": c["画面"], "motion": c["怎么动或怎么用"]} for c in row["用法例子"]],
-                            **{k: [x.strip() for x in row[zh_k]] for zh_k, k in LISTS.items()}, "claims": {"oneLine": "idea", "cases": "idea", "fit": "inferred"}}
+                            **{k: [x.strip() for x in row[zh_k]] for zh_k, k in LISTS.items()}, "claims": {"oneLine": "idea", "cases": "idea", "fit": "inferred"}, **({"why": it["why"]} if it.get("why") else {})}
     dims = {DIM[k]: str(v).strip() for k, v in (row.get("可单独借用") or {}).items() if k in DIM and str(v).strip()} if isinstance(row.get("可单独借用"), dict) else {}
     return {"name": it["name"], "summary": line, "prompt": row["通用提示词"].strip(), "lib": t["lib"], "sub": row["二级分类"], "also": it.get("also") or [], "sourceKey": f"{t['id']}/{it['name']}",
             "origin": f"外部生产 {t['id']}", "spec": {**spec, **({"dims": dims} if dims else {})}}
+
+
+def _put_why(root: Path, aid: str, why: str, note: str) -> bool:
+    cur = lib.get(root, aid)
+    if (cur.get("spec") or {}).get("why") == why or any(x.get("by") == "user" and "why" in ((x.get("patch") or {}).get("spec") or {}) for x in lib.revisions(root, aid)):
+        return False
+    lib.save(root, aid, {"spec": {"why": why}}, base_revision=cur["revision"], by="agent", basis="ai", note=note)
+    return True
+
+
+def fill_why(root: Path) -> list[str]:
+    """给以前导入的条目补上“为什么用它”。运行前先对着成品看一遍，和画面对不上的先改 build_plan.py。"""
+    items = ledger(root)["items"]
+    rows = [(items[k]["id"], x["why"]) for t in plan(root)["tasks"] for x in t["items"] if x.get("why") and (k := f"{t['id']}/{x['name']}") in items]
+    return [aid for aid, why in rows if _put_why(root, aid, why, "补上为什么用它")]
 
 
 def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[str, Any]]:
@@ -607,6 +622,8 @@ def accept(root: Path, work: Path, task_id: str, only: str = "") -> list[dict[st
                 cur = lib.get(root, aid)
                 if patch := {k: v for k, v in fields.items() if cur.get(k) != v}:
                     lib.save(root, aid, patch, base_revision=cur["revision"], by="agent", basis="ai", note=f"由 {task_id} 再次导入")
+        elif it.get("why"):  # 已有条目只补“为什么用它”，别的文字不动；你改过的也不动
+            _put_why(root, aid, it["why"], f"由 {task_id} 导入")
         keys = []
         for f in i["files"]:
             k = f"{key}/{f['want']['key']}"

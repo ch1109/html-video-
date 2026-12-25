@@ -37,6 +37,8 @@ def test_library_code_never_enters_the_id(root):
 
 
 def test_user_placement_beats_the_table(root):
+    table = root / "library/placement.txt"  # 归属表里已没有待整理的，这里去掉一条来造一个
+    table.write_text("".join(x for x in table.read_text("utf-8").splitlines(True) if not x.startswith("S094")), "utf-8")
     a = lib.get(root, "S094")
     assert tax.place(root, a)["pending"]
     lib.save(root, "S094", {"lib": "V02", "sub": "实验"}, base_revision=a["revision"])

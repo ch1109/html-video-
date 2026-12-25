@@ -92,6 +92,17 @@ def test_existing_entry_only_gets_media(env):
     assert intake.rollback(root, work, "EX02")[0]["done"] and "S037" in lib.all_ids(root) and not media.items(root, "S037")
 
 
+def test_why_goes_to_detail_page_but_never_over_user_words(env):
+    """已有条目导入时只补“为什么用它”；重复补不多出版本；用户改过的不覆盖。"""
+    root, *_ = env
+    before = lib.get(root, "S037")
+    assert intake._put_why(root, "S037", "一眼看出水在纸上走过", "测试") and not intake._put_why(root, "S037", "一眼看出水在纸上走过", "测试")
+    now = lib.get(root, "S037")
+    assert now["spec"] == {**(before.get("spec") or {}), "why": "一眼看出水在纸上走过"} and now["name"] == before["name"]
+    lib.save(root, "S037", {"spec": {"why": "我自己写的理由"}}, base_revision=now["revision"], by="user")
+    assert not intake._put_why(root, "S037", "又想改掉", "测试") and lib.get(root, "S037")["spec"]["why"] == "我自己写的理由"
+
+
 @pytest.mark.parametrize("change, say", [
     (lambda r: r.update(通用提示词="画一张雨夜的书店，要很好看"), "【变量】"),
     (lambda r: r.update(二级分类="随便写的"), "二级分类只能是"),

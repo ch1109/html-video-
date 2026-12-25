@@ -32,6 +32,22 @@
       "height": 1344,
       "sha": "32bba3f89bbd58a946735a7d09c2a88c66115c8cb1a71f7b82dbc54adcbde424",
       "at": "2026-12-24T21:04:15"
+    },
+    {
+      "role": "example",
+      "subject": "普通拍法",
+      "alt": "同一把木椅放在画面正中，高度约占三分之二，四周只剩少量墙面",
+      "tool": "由本方从 G002-02-a（Gemini 生图）裁切放大，左边一小条墙面是镜像补的",
+      "prompt": "从横版那张裁出一块：椅子放在正中，高度约占画面三分之二，像普通的物品照",
+      "source": "ai",
+      "license": "ai",
+      "sourceKey": "G002/大面积留白/plain",
+      "file": "example-d4bf0cb6.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "01cc7257543b0a2e065833b610ec00ffe0e9fdd1941394d9bf367300cf6cd9d0",
+      "at": "2026-12-25T10:07:48"
     }
   ]
 }

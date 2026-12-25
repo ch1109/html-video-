@@ -50,7 +50,7 @@ TRAITS = {
     "tone": {"light": "亮底", "dark": "暗底", "mid": "中间调"},
     "tempo": {"slow": "慢", "steady": "匀速", "burst": "快慢分明", "fast": "快"},
 }
-TEXTS = {"oneLine": 80, "plain": 700, "pro": 900, "principle": 600, "attention": 500, "mood": 300, "strategy": 800, "soundNote": 800, "shows": 300}  # shows：画面里能看到多少这个动作
+TEXTS = {"oneLine": 80, "plain": 700, "pro": 900, "principle": 600, "attention": 500, "mood": 300, "strategy": 800, "soundNote": 800, "shows": 300, "why": 120}  # shows：画面里能看到多少这个动作；why：看完示例要明白为什么用它
 LISTS = ("core", "adaptable", "free", "limits", "avoid", "checks", "judge", "prompts", "build", "mistakes", "aliases", "unfit", "steps")
 FIT = ("types", "topics", "stage", "seconds", "density", "assets", "pace")
 CLAIMS = {"observed": "看画面得到", "source": "从源码提取", "inferred": "合理推断", "idea": "创意建议", "unverified": "待验证"}
