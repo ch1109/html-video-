@@ -97,6 +97,11 @@ const suites = {
     const out = await q.text(".rs-out pre"); ok("代码说明带规则和“不要黑底”，不带没选的字体，也不猜触发方式", /近层先开始/.test(out) && /【不要】黑底/.test(out) && !/粗黑体/.test(out) && /触发方式：打开时、点击或滚动，还没定/.test(out), out); await q.shot("05-可复用");
     await q.say("复制"); ok("复制的就是看到的", await q.until((x) => window.__copied.at(-1) === x, 3000, out));
     await q.tap('[data-target="image"]'); ok("生图用不上动作时说清楚", await q.until(() => /用不上/.test(document.querySelector(".rs-out").textContent)));
+    // 自己改过的说明：换用途以前先问，另存以后系统生成的那份不变
+    await q.tap('[data-target="video"]'); await q.until(() => /先给一眼能看懂/.test(document.querySelector(".rs-out pre")?.textContent)); await q.tap("[data-edit]"); await q.$eval(".rs-out textarea", (n) => { n.value += "\n结尾停两秒。"; });
+    await q.tap('[data-target="edit"]'); ok("改过没存就换用途，会先问", await q.until(() => /你改过的还没存/.test(document.querySelector(".rs-ask")?.textContent))); await q.shot("14-改过没存"); await q.say("另存成我的一版");
+    ok("换到剪辑，写的是剪辑要的东西，规则没变", await q.until(() => { const t = document.querySelector(".rs-out pre")?.textContent || ""; return /每段的入点和出点/.test(t) && /近层先开始/.test(t) && /【不要】黑底/.test(t); }));
+    await q.tap('[data-target="video"]'); ok("我改的那版还在，系统那份没被改", await q.until(() => /我改的/.test(document.querySelector(".rs-ownwords")?.textContent)) && !/结尾停两秒/.test(await q.text(".rs-out > pre")), `${await q.text(".rs-ownwords")} ‖ ${await q.text(".rs-out > pre")}`); await q.tap("[data-own]"); ok("能复制我改的那版", await q.until(() => /结尾停两秒/.test(window.__copied.at(-1)))); await q.shot("15-我的一版");
     await q.close();
 
     const pid = `P-RS-${tag}`; op("project.create", { projectId: pid, title: "测试作品：展柜", width: 1280, height: 720, fps: 30, audioPolicy: "none", timingDriver: "visual" });

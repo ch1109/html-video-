@@ -77,6 +77,45 @@ def terms(card: dict[str, Any]) -> dict[str, Any]:
     return {"names": rows, "text": "、".join(words), "note": "" if rows else "这条还没有通行的叫法，先用你自己的话搜"}
 
 
+def _mine(root: Path, sid: str, owner: str) -> Path:
+    return rs.folder(root, sid, owner) / "mine.json"
+
+
+def mine(root: Path, sid: str, owner: str = rs.OWNER) -> list[dict[str, Any]]:
+    """用户自己改过的说明。每次另存一份，系统重新生成时不动它们。"""
+    return (lib.read_json(_mine(root, sid, owner), {}) or {}).get("items") or []
+
+
+def keep(root: Path, sid: str, target: str, ids: list[str] | None, text: str, owner: str = rs.OWNER) -> list[dict[str, Any]]:
+    card, text = rs.usable(root, sid, None, owner), str(text or "").strip()
+    if target not in rs.TARGETS or not text:
+        raise LookError("INVALID_INPUT", "没有可以保存的内容")
+    if len(text) > 8000:
+        raise LookError("INVALID_INPUT", "太长了，最多 8000 字")
+    used = [r["id"] for r in _pick(card, ids)]
+    with rs.lock(root, owner):
+        rows = mine(root, sid, owner)
+        if any(x["target"] == target and x["text"] == text for x in rows):
+            return rows
+        if len(rows) >= 20:
+            raise LookError("TOO_MANY", "已经存了 20 份，先删掉不用的", 409)
+        rows = [*rows, {"id": f"w{max([int(x['id'][1:]) for x in rows], default=0) + 1}", "target": target, "rules": used, "version": card["version"], "text": text, "at": rs.stamp()}]
+        rs.write(_mine(root, sid, owner), {"items": rows})
+    return rows
+
+
+def forget(root: Path, sid: str, item: str, owner: str = rs.OWNER) -> list[dict[str, Any]]:
+    with rs.lock(root, owner):
+        rows = mine(root, sid, owner)
+        rest = [x for x in rows if x["id"] != item]
+        if len(rest) == len(rows):
+            raise LookError("NOT_FOUND", "没有这一份", 404)
+        rs.write(_mine(root, sid, owner), {"items": rest})
+    return rest
+
+
 def output(root: Path, sid: str, target: str = "general", ids: list[str] | None = None, subject: str = "", version: int | None = None, owner: str = rs.OWNER) -> dict[str, Any]:
     card = rs.usable(root, sid, version, owner)
-    return {"target": "terms", **terms(card)} if target == "terms" else build(card, target, ids, subject)
+    if target == "terms":
+        return {"target": "terms", **terms(card)}
+    return {**build(card, target, ids, subject), "mine": [x for x in mine(root, sid, owner) if x["target"] == target]}

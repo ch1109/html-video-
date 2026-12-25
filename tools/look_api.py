@@ -191,7 +191,7 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     if action == "entry":
         return cat.entry(root, str(b.get("id") or ""))
     if action == "entryprompt":
-        return cat.prompt(root, str(b.get("id") or ""), b.get("task") or "")
+        return cat.prompt(root, str(b.get("id") or ""), b.get("task") or "", str(b.get("target") or "general"))
     if action == "see":
         return traits.board(root)
     if action == "same":

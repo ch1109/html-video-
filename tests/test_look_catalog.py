@@ -207,5 +207,13 @@ def test_unknown_or_forged_rule_is_refused():
 
 
 def test_general_prompt_has_no_example_leftovers_in_the_ask():
+    # 换用途只换媒介相关的几句，做法、任务和禁止项一字不改
+    every = {k: cat.prompt(ROOT, "M01-02", "政策解读", k)["text"] for k in cat.TARGETS}
+    core = every["general"].split("【不要】")[0]
+    assert len(set(every.values())) == 5 and all(t.startswith(core) and "【不要】" in t for t in every.values())
+    assert "减弱动态" in every["code"] and "入点和出点" in every["edit"] and "起始画面" in every["video"] and "静态图只画最关键" in every["image"]
+    assert "减弱动态" not in every["video"] and "入点" not in every["image"]
+    with pytest.raises(lib.LookError):
+        cat.prompt(ROOT, "A01-01", "", "image")
     p = cat.prompt(ROOT, "V01-02", "山顶车站")["text"]
     assert p.startswith("【要做的】山顶车站") and not re.search(r"归 [VMCDAX]\d\d", p)

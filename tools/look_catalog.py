@@ -169,9 +169,25 @@ def find(root: Path, q: str, limit: int = 12, assets: list[str] | None = None) -
     return [{"id": e["id"], "name": e["name"], "lib": e["lib"], "rule": e["rule"], "score": s} for s, e in out[:limit]]
 
 
-def prompt(root: Path, eid: str, task: str = "") -> dict[str, str]:
-    """通用条目的完整要求。原文是方法，不是测量结果，所以不写任何精确数值。"""
+TARGETS = {"general": "通用", "image": "生图", "video": "视频", "code": "网页或代码", "edit": "剪辑或 AE"}
+# 每种用途多说的话：只补这个媒介要交代的事，做法本身一个字不改
+FOR = {
+    "general": ["【交付】先做最能看出这个做法的一段，自己看过再继续；没做到的地方照实说。"],
+    "image": ["【交付】只出静态图，不写运镜、转场和声音。放大看一遍细节，再缩到手机大小，仍然认得出这个做法。"],
+    "video": ["【先后】先给一眼能看懂的起始画面，再开始动作；动作有起因、有先后，结束后完全停稳，留出看清的时间。", "【交付】先做最能看出这个做法的一段，从头到尾看一遍，再停在关键画面上看；没做到的地方照实说。"],
+    "code": ["【触发方式】{触发方式：打开时、点击或滚动，还没定}。如果选滚动，动作跟着滚动进度走，往回滚也能还原。", "【减弱动态】用户开了“减弱动态效果”时，直接显示最后的样子。", "【沿用】现有的字体、颜色、间距和组件，不另起一套。", "【交付】在浏览器里从头操作一遍，再看手机宽度；没做到的地方照实说。"],
+    "edit": ["【需要的素材】先列出要用到的原片或图层，以及每段的入点和出点。缺的先说，不要自己编。", "【交付】写清每个切点和关键帧在第几秒，从头到尾看一遍，再逐帧看动作的开始和结束。"],
+}
+
+
+def prompt(root: Path, eid: str, task: str = "", target: str = "general") -> dict[str, str]:
+    """通用条目的完整要求。原文是方法，不是测量结果，所以不写任何精确数值。换用途只换媒介相关的几句。"""
     e = entry(root, eid)
+    if target not in TARGETS:
+        raise lib.LookError("INVALID_INPUT", "没有这种用途")
+    if target == "image" and eid[0] == "A":
+        raise lib.LookError("NOTHING_FITS", "这是声音的做法，生图用不上。换一种用途", 409)
+    still = ["【只画一刻】这个做法靠时间展开，静态图只画最关键的那一刻，不画运动模糊来冒充动作。"] if target == "image" and eid[0] in "MD" else []
     task = str(task or "").strip()[:2000]
     text = "\n".join([
         f"【要做的】{task or '把下面的做法用到我的内容里（内容、时长、画幅按本次任务）'}",
@@ -179,9 +195,8 @@ def prompt(root: Path, eid: str, task: str = "") -> dict[str, str]:
         f"【怎么算做到】照这个例子想一遍：{e['example']}",
         "【关键点】" + "；".join(f"{f['name']}：{f['value']}" for f in e["fields"]),
         *([f"【先准备】{e['needs']}。没有就先停下来问我，不要编造，也不要用别的画面冒充。"] if e["needs"] else []),
-        "【不要】不要把例子里的主体、文字和颜色一起搬过来；上面没写到的地方按本次内容决定。",
-        "【交付】先做最能看出这个做法的一段，自己看过再继续；没做到的地方照实说。"])
-    return {"id": eid, "name": e["name"], "text": re.sub(r"\n{2,}", "\n", text), "basis": "方法说明，不是从某个作品测出来的"}
+        *still, "【不要】不要把例子里的主体、文字和颜色一起搬过来；上面没写到的地方按本次内容决定。", *FOR[target]])
+    return {"id": eid, "name": e["name"], "target": target, "text": re.sub(r"\n{2,}", "\n", text), "basis": "方法说明，不是从某个作品测出来的"}
 
 
 # ---------------------------------------------------------------- 通用字段：只认真实标注和实测，没标的就是未知

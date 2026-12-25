@@ -1444,6 +1444,16 @@
           "task": {
             "type": "string",
             "maxLength": 2000
+          },
+          "target": {
+            "enum": [
+              "general",
+              "image",
+              "video",
+              "code",
+              "edit"
+            ],
+            "description": "要求写给谁用：通用、生图、视频、网页或代码、剪辑"
           }
         },
         "required": [

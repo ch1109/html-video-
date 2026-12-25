@@ -46,6 +46,10 @@ def act(root: Path, action: str, b: dict[str, Any]) -> dict[str, Any]:
         return rs.remove(root, sid, confirm=b.get("confirm") is True)
     elif action == "output":
         return comp.output(root, sid, str(b.get("target") or "general"), b.get("rules") or None, str(b.get("subject") or ""), b.get("version"))
+    elif action == "keep":
+        return {"mine": comp.keep(root, sid, str(b.get("target") or ""), b.get("rules") or None, str(b.get("text") or ""))}
+    elif action == "forget":
+        return {"mine": comp.forget(root, sid, str(b.get("item") or ""))}
     elif action == "pack":
         return rt.pack(root, b.get("ids") or None, b.get("allow") or {})
     elif action == "import":

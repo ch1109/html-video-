@@ -540,3 +540,18 @@ def test_http_video_supports_range(root, media, server):
     sid = clip(root, media)["sourceId"]
     st, raw, h = call(server, "GET", f"/research/media/{sid}/r1/i1/file", Range="bytes=0-99")
     assert st == 206 and len(raw) == 100 and h["Content-Type"] == "video/mp4"
+
+
+def test_my_own_wording_is_kept_apart_from_generated_text(root, media):
+    sid = clip(root, media)["sourceId"]
+    finish(root, sid)
+    auto = comp.output(root, sid, "video")["text"]
+    rows = comp.keep(root, sid, "video", None, auto + "\n结尾停两秒。")
+    assert [x["id"] for x in rows] == ["w1"] and rows[0]["version"] == 1
+    assert len(comp.keep(root, sid, "video", None, auto + "\n结尾停两秒。")) == 1  # 一样的不重复存
+    o = comp.output(root, sid, "video")
+    assert o["text"] == auto and o["mine"][0]["text"].endswith("结尾停两秒。")
+    assert comp.output(root, sid, "code")["mine"] == []  # 只在它自己的用途下出现
+    assert code(comp.keep, root, sid, "video", None, "  ") == "INVALID_INPUT" and code(comp.keep, root, sid, "video", None, "字" * 8001) == "INVALID_INPUT"
+    assert code(comp.keep, root, sid, "video", None, "别人", owner="b") == "SOURCE_NOT_FOUND"
+    assert comp.forget(root, sid, "w1") == [] and code(comp.forget, root, sid, "w1") == "NOT_FOUND"

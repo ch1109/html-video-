@@ -977,7 +977,7 @@ def _look_ops() -> list[Op]:
 
     def h_entry(ctx, a):
         e = look_catalog.entry(ctx.root, a["entryId"])
-        return {**e, "prompt": look_catalog.prompt(ctx.root, a["entryId"], a.get("task", ""))["text"]}
+        return {**e, "prompt": look_catalog.prompt(ctx.root, a["entryId"], a.get("task", ""), a.get("target", "general"))["text"]}
 
     pid = {"projectId": S_PID}
     return [
@@ -989,7 +989,7 @@ def _look_ops() -> list[Op]:
            lambda ctx, a: look_api.detail(ctx.root, a["id"], a.get("revision")), rest=(("GET", "/api/looks/([SENT][0-9]{3,5})"),
            ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5})\\.html"))),
         Op("library.entry", "目录里一个条目的方法、怎么认、对应的样例和可复制要求。编号如 M01-02；没有样例会写明",
-           _obj({"entryId": {"type": "string", "pattern": f"^(?:{look_catalog.ENTRY_RE.pattern})$"}, "task": {"type": "string", "maxLength": 2000}}, ("entryId",)), "read", h_entry, rest=L),
+           _obj({"entryId": {"type": "string", "pattern": f"^(?:{look_catalog.ENTRY_RE.pattern})$"}, "task": {"type": "string", "maxLength": 2000}, "target": {"enum": list(look_catalog.TARGETS), "description": "要求写给谁用：通用、生图、视频、网页或代码、剪辑"}}, ("entryId",)), "read", h_entry, rest=L),
         Op("library.coverage", "34 个库各有多少条目、多少有样例、多少只有文字", NONE, "read", lambda ctx, a: {"libraries": look_catalog.coverage(ctx.root)}, rest=L),
         Op("library.recommend", "按内容、气质和要避开的手法给出三个差异明确的方向，附理由、条件、风险和成本",
            _obj({"text": {"type": "string", "maxLength": 500}, "intent": intent}), "read", lib_op("recommend"), rest=L),

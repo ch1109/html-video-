@@ -80,6 +80,7 @@ export async function entryView(v, id) {
         <h1>${esc(e.name)}</h1><p class="lk-line">${esc(e.rule)}。</p>
         <dl class="lk-facts"><div><dt>换题想一遍</dt><dd>${esc(e.example)}</dd></div>${e.needs ? `<div><dt>要先备好</dt><dd>${esc(e.needs)}</dd></div>` : ""}${L.facets.map((f, n) => `<div><dt>${esc(f.name)}</dt><dd>${esc(e.values[n])}</dd></div>`).join("")}</dl></div>
       <form class="lk-entry-use" data-form="use"><label>用在什么内容上（可不填）<input class="input" name="task" maxlength="300" placeholder="例如：山顶车站的书封"></label>
+        <label>给谁用 <select class="input" name="target">${[["general", "通用"], ["image", "生图"], ["video", "视频"], ["code", "网页或代码"], ["edit", "剪辑或 AE"]].filter(([k]) => k !== "image" || id[0] !== "A").map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>
         <div class="lk-acts"><button class="btn btn-primary btn-lg">复制做法说明</button><button type="button" class="btn btn-lg" data-a="use">应用到作品</button></div>
         <div class="lk-acts lk-acts2"><button type="button" class="btn btn-ghost" data-a="mix" aria-pressed="${hasRule(ref)}">${hasRule(ref) ? "已在组合里" : "加入组合"}</button></div>
         <p class="lk-fine">这是通用方法，不是从某个作品测出来的，所以没有精确数值。</p></form></header>
@@ -90,7 +91,7 @@ export async function entryView(v, id) {
   v.cleanups.push(hoverPlay(body));
   body.querySelector("form").onsubmit = async (x) => {
     x.preventDefault();
-    try { const r = await looks.act("entryprompt", { id, task: x.target.elements.task.value }); copy(ctx, r.text, `已复制「${e.name}」的做法说明`); } catch (err) { ctx.toast(err.message, true); }
+    try { const r = await looks.act("entryprompt", { id, task: x.target.elements.task.value, target: x.target.elements.target.value }); copy(ctx, r.text, `已复制「${e.name}」的做法说明`); } catch (err) { ctx.toast(err.message, true); }
   };
   body.onclick = (x) => {
     const b = x.target.closest("button"), s = b?.dataset || {};

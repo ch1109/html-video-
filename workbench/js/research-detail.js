@@ -90,16 +90,36 @@ export async function labView(v, id) {
     const c = await catalog().catch(() => null);
     if (el.isConnected && c) el.innerHTML = `${{ direct: "就是", combination: "由这几种合成：", variant: "接近" }[m.kind]}${m.ids.map((i) => `<button type="button" class="lk-link" data-entry="${i}">${esc(c.byId[i]?.name || i)}</button>`).join("、")}。${esc(m.reason)}`;
   }
-  async function output() {
-    const box = body.querySelector(".rs-out"), n = ++seq;
+  /** 换用途、换规则会重新生成。你改过还没存的，先问要不要留。 */
+  async function output(sure = false) {
+    const box = body.querySelector(".rs-out"), area = box?.querySelector("textarea");
     if (!box) return;
+    if (!sure && area && !area.hidden && area.value.trim() !== box.querySelector("pre").textContent) {
+      if (box.querySelector(".rs-ask")) return;
+      const was = box.dataset.for, p = document.createElement("div"), text = () => area.value;
+      p.className = "rs-ask"; p.setAttribute("role", "alert"); p.innerHTML = `<b>你改过的还没存。</b><button type="button" class="btn btn-sm">另存成我的一版</button><button type="button" class="btn btn-ghost btn-sm">不要了</button>`;
+      const [yes, no] = p.querySelectorAll("button"), used = JSON.parse(box.dataset.rules);
+      yes.onclick = async (e) => { e.stopPropagation(); try { await lab.act("keep", { id, target: was, rules: used, text: text() }); ctx.toast("已另存"); output(true); } catch (x) { ctx.toast(x.message, true); } };
+      no.onclick = (e) => { e.stopPropagation(); output(true); };
+      box.prepend(p); yes.focus(); return;
+    }
+    const n = ++seq;
     if (!picked.length) { box.innerHTML = `<p class="lk-fine">上面至少勾一条。</p>`; return; }
     try {
       const o = await lab.act("output", { id, target, rules: picked, subject });
       if (n !== seq || !box.isConnected) return;
-      box.innerHTML = `${target === "terms" && o.names.length ? `<ul class="rs-terms">${o.names.map((x) => `<li><b>${esc(x.zh)}</b> ${esc(x.en)} <small>${esc(x.basis)}</small></li>`).join("")}</ul>` : ""}${o.text ? `<pre tabindex="0">${esc(o.text)}</pre>` : ""}${o.left?.length ? `<p class="lk-fine">${o.left.map((x) => esc(x.why)).join("；")}，没有写进去。</p>` : ""}
-        <div class="rs-acts">${o.text ? `<button type="button" class="btn" data-copy>复制</button>` : ""}${o.drafts?.length ? `<button type="button" class="btn btn-ghost" data-draft>复制 AI 写的那版</button>` : ""}</div>${o.note ? `<p class="lk-fine">${esc(o.note)}</p>` : ""}`;
-      box.onclick = (e) => { if (e.target.closest("[data-copy]")) copy(ctx, o.text, "已复制"); if (e.target.closest("[data-draft]")) copy(ctx, o.drafts[0].text, "已复制 AI 写的那版，里面的 {主体} 要换成你的内容"); };
+      box.dataset.for = target; box.dataset.rules = JSON.stringify(picked);
+      box.innerHTML = `${target === "terms" && o.names.length ? `<ul class="rs-terms">${o.names.map((x) => `<li><b>${esc(x.zh)}</b> ${esc(x.en)} <small>${esc(x.basis)}</small></li>`).join("")}</ul>` : ""}${o.text ? `<pre tabindex="0">${esc(o.text)}</pre><textarea class="textarea" aria-label="改这段说明" hidden></textarea>` : ""}${o.left?.length ? `<p class="lk-fine">${o.left.map((x) => esc(x.why)).join("；")}，没有写进去。</p>` : ""}
+        <div class="rs-acts">${o.text ? `<button type="button" class="btn" data-copy>复制</button>` : ""}${o.drafts?.length ? `<button type="button" class="btn btn-ghost" data-draft>复制 AI 写的那版</button>` : ""}${o.text ? `<button type="button" class="btn btn-ghost" data-edit>自己改</button><button type="button" class="btn btn-ghost" data-keep hidden>另存成我的一版</button>` : ""}</div>${o.mine?.length ? `<ul class="rs-ownwords">${o.mine.map((x) => `<li><span>我改的，${day(x.at)}${x.version !== d.cards[0].version ? `，按第 ${x.version} 版规则` : ""}</span><details><summary>看内容</summary><pre tabindex="0">${esc(x.text)}</pre></details><button type="button" class="btn btn-sm" data-own="${x.id}">复制</button><button type="button" class="btn btn-ghost btn-sm" data-forget="${x.id}">删除</button></li>`).join("")}</ul>` : ""}${o.note ? `<p class="lk-fine">${esc(o.note)}</p>` : ""}`;
+      const area = box.querySelector("textarea");
+      box.onclick = async (e) => {
+        const s = e.target.closest("button")?.dataset || {}, changed = area && !area.hidden && area.value.trim() !== o.text;
+        if ("edit" in s) { const on = area.hidden; area.hidden = !on; box.querySelector("pre").hidden = on; box.querySelector("[data-keep]").hidden = !on; e.target.textContent = on ? "不改了" : "自己改"; if (on) { area.value = o.text; area.style.height = `${Math.min(520, area.scrollHeight + 4)}px`; area.focus(); } }
+        if ("keep" in s) { if (!changed) return ctx.toast("还没有改动"); try { await lab.act("keep", { id, target, rules: picked, text: area.value }); ctx.toast("已另存，系统生成的那份没动"); area.hidden = true; output(); } catch (x) { ctx.toast(x.message, true); } }
+        if (s.own) copy(ctx, o.mine.find((x) => x.id === s.own).text, "已复制你改的那版");
+        if (s.forget) { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = "确定删除"; return; } await lab.act("forget", { id, item: s.forget }).catch((x) => ctx.toast(x.message, true)); output(); }
+        if (e.target.closest("[data-copy]")) copy(ctx, changed ? area.value : o.text, "已复制"); if (e.target.closest("[data-draft]")) copy(ctx, o.drafts[0].text, "已复制 AI 写的那版，里面的 {主体} 要换成你的内容");
+      };
     } catch (x) { if (n === seq && box.isConnected) box.innerHTML = `<p class="lk-fine">${esc(x.message)}</p>`; }
   }
   async function again(note) { await load(); if (dead()) return; draw(); if (note) ctx.toast(note); }
