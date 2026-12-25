@@ -6,6 +6,7 @@ body.lk-pick .app-shell { grid-template-columns: minmax(0, 1fr); }
 .lk-body { flex: 1 0 auto; box-sizing: border-box; width: 100%; max-width: 1560px; margin: 0 auto; padding: 32px 36px 120px; }
 .lk button { font: inherit; }
 .lk h1, .lk h2, .lk h3, .lk p { margin: 0; }
+.lk h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .lk p { text-wrap: pretty; }
 .lk [hidden], .lk-dialog [hidden] { display: none !important; }
 .lk :is(button, summary, select, input, textarea):focus-visible, .lk-dialog :is(button, summary):focus-visible { outline: 2px solid var(--accent-crimson); outline-offset: 2px; }

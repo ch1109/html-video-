@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import math
 import re
+import threading
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -200,9 +201,11 @@ def _bigrams(s: str) -> list[str]:
 
 
 def _index(root: Path, every: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    key = (str(root), sum(a["revision"] for a in every.values()), len(every))
-    if key not in _INDEX:
-        docs, df = {}, {}
+    moved = [f.stat().st_mtime_ns for f in (lib.base(root) / "placement.txt", lib.base(root) / "catalog/placement.txt") if f.is_file()]
+    key = (str(root), sum(a["revision"] for a in every.values()), len(every), *moved)
+    hit = _INDEX.get(key)
+    if not hit:
+        docs, df, body = {}, {}, {}
         for i, a in every.items():
             sp, w = a.get("spec") or {}, {}
             fit = sp.get("fit") or {}
@@ -211,11 +214,18 @@ def _index(root: Path, every: dict[str, dict[str, Any]]) -> dict[str, Any]:
                 for g in _bigrams(text):
                     w[g] = max(w.get(g, 0), weight)
             docs[i] = w
+            body[i] = norm(" ".join([asset_text(a), *(a.get("tech") or []), *(a.get("tags") or []), *(sp.get("aliases") or []), _place_text(root, a)]))
             for g in w:
                 df[g] = df.get(g, 0) + 1
+        hit = {"docs": docs, "body": body, "idf": {g: math.log(1 + len(every) / n) for g, n in df.items()}}
         _INDEX.clear()
-        _INDEX[key] = {"docs": docs, "idf": {g: math.log(1 + len(every) / n) for g, n in df.items()}}
-    return _INDEX[key]
+        _INDEX[key] = hit
+    return hit
+
+
+def warm(root: Path, every: dict[str, dict[str, Any]]) -> None:
+    """先把搜索用的索引备好，第一次搜索就不用等。"""
+    threading.Thread(target=_index, args=(root, every), daemon=True).start()
 
 
 def asked_dims(text: str) -> list[str]:
@@ -446,10 +456,10 @@ def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:
 
 
 def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood: str = "", content: str = "", tech: str = "", state: str = "", library: str = "",
-           ids: list[str] | None = None, marks: str = "", report: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+           ids: list[str] | None = None, marks: str = "", report: dict[str, Any] | None = None, brief: bool = False) -> list[dict[str, Any]]:
     """编号直达优先，其次名称，再次全文；技术名可反查，动效与风格互查。
 
-    report 传一个空字典进来，会写上因为没有标注而没列出的条数。
+    report 传一个空字典进来，会写上因为没有标注而没列出的条数。brief 只要编号，边打字边搜时用。
     """
     from tools import look_catalog as cat
     fx, smp, sk = facets(root), lib.samples(root), lib.sketch_index(root)
@@ -470,7 +480,7 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
         report["unknown"] = unknown
     shown_by = cat.names_by_asset(root)
     said = {r["id"]: r["score"] for r in meaning(root, q, every)} if len(q) >= 2 else {}
-    best = max(said.values(), default=0)
+    best, texts = max(said.values(), default=0), _index(root, every)["body"] if terms else {}
     for i, a in every.items():
         f = fx.get(i) or {}
         tags = a.get("tags") or []
@@ -486,13 +496,9 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
                 continue
         if tech and tech not in (a.get("tech") or []) and a.get("name") != tech:
             continue
-        st = lib.states(root, a, smp, sk)
-        if state and not st.get(state):
-            continue
         score = 0.0
         if terms:
-            name, body = a["name"].lower(), " ".join([asset_text(a), *(a.get("tech") or []), *tags, *((a.get("spec") or {}).get("aliases") or []), *shown_by.get(i, []), _place_text(root, a)])
-            body = norm(body)
+            name, body = a["name"].lower(), f"{texts[i]} {norm(' '.join(shown_by[i]))}" if i in shown_by else texts[i]
             for t in terms:
                 score += 100 if t == i.lower() else 40 if t == name else 14 if t in name else 5 if t in body else 0
             score += 10 * len([w for w in named if w in name])  # “杂志感”里的“杂志”正好在名字里，是最直接的线索
@@ -500,8 +506,13 @@ def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood:
             score += 3 * len(moods & set(f.get("moods", []))) + 3 * len(contents & set(f.get("contents", [])))
             if not score:
                 continue
+        st = lib.states(root, a, smp, sk)  # 要读文件，只给命中的算
+        if state and not st.get(state):
+            continue
         rows.append((score + 2 * st["previewable"] + st["specified"], a, f, st))
     rows.sort(key=lambda r: (-r[0], lib.ORDER.index(r[1]["id"][0]), int(r[1]["id"][1:])))
+    if brief:
+        return [{"id": a["id"]} for _, a, _, _ in rows]
     return [{"id": a["id"], "kind": a["kind"], "revision": a["revision"], "name": a["name"], "category": a.get("category", ""),
              "line": lib.line(a), **{k: v for k, v in tax.place(root, a).items() if k in ("lib", "sub", "also", "pending")}, "use": a.get("use", ""), "tech": a.get("tech") or [],
              "effects": a.get("effects") or [], "exampleStyle": a.get("exampleStyle", ""), "tags": a.get("tags") or [], "facets": f, "states": st} for _, a, f, st in rows]

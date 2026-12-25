@@ -247,7 +247,7 @@
 .fr-score div { display: grid; grid-template-columns: 7em 1fr; padding: 4px 0; font-size: 14px; } .fr-score dd { margin: 0; }
 .fr-heat .lk-tabs { margin: 14px 0 8px; border: 0; }
 :is(.fr, .fr-works) .lk-acts { display: flex; flex-wrap: wrap; justify-content: flex-start; } :is(.fr, .fr-works) .lk-acts > * { flex: none; width: auto; margin: 0; } .fr-yours .lk-acts { gap: 6px 18px; align-items: baseline; } .fr-yours .lk-acts > details[open] { flex: 1 1 100%; }
-.fr-lead + .lk-fine { margin-top: 8px; } .lk-results > .lk-fine:first-child { margin: 16px 0; }
+.fr-lead + .lk-fine { margin-top: 8px; } .lk-results > div > .lk-fine:first-child { margin: 16px 0; }
 .fr-rank { max-width: 860px; margin-top: 14px; counter-reset: r; }
 .fr-rank li { display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line-hair); }
 .fr-rank li > span:nth-child(2) small { display: block; }

@@ -139,15 +139,17 @@ export function discover(v, dialogs) {
     if (m.d === "mine") return [{ favorites: "还没有收藏。在任意一张卡片上点心形就会出现在这里。", recent: "还没有用过。应用到作品后会记在这里。", seen: "还没有看过的记录。", own: "还没有自己收录的内容。", pending: "没有待整理的条目。" }[m.l || "favorites"], m.l === "own" ? `<button type="button" class="btn" data-a="asset">写一条</button>` : ""];
     return ["这里还没有收录内容。", `<button type="button" class="btn" data-a="add">收录一条</button>`];
   };
+  /** 要等数据的页面各用一个新容器：人已经切走了，晚到的内容就写不进眼前这一页。 */
+  const room = () => { const d = document.createElement("div"); out.replaceChildren(d); return d; };
   function draw() {
-    stop(); chrome();
+    stop(); stop = () => {}; chrome();
     const count = $(".lk-count");
     m.d === "discover" && !m.q ? drawTasks($(".lk-tasks"), v) : $(".lk-tasks").replaceChildren();
-    if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(out, v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
-    if (inFront()) { m.order = []; $(".lk-hits").replaceChildren(); return drawFront(out, v, m.l).then((f) => { if (inFront()) stop = f; else f(); }); }
-    if (inTaste()) { m.order = []; $(".lk-hits").replaceChildren(); return drawTaste(out, v).then((f) => { if (inTaste()) stop = f; else f(); }); }
+    if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(room(), v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
+    if (inFront()) { m.order = []; $(".lk-hits").replaceChildren(); const at = room(); return drawFront(at, v, m.l).then((f) => { if (at.isConnected) stop = f; else f(); }); }
+    if (inTaste()) { m.order = []; $(".lk-hits").replaceChildren(); const at = room(); return drawTaste(at, v).then((f) => { if (at.isConnected) stop = f; else f(); }); }
     drawHits($(".lk-hits"), v, m.q && hits ? extra : null);
-    if (ways()) { m.order = []; return drawWays(out, v, m.l).catch((e) => ctx.toast(e.message, true)); }
+    if (ways()) { m.order = []; return drawWays(room(), v, m.l).catch((e) => ctx.toast(e.message, true)); }
     if (m.d === "mine" && m.l === "plates") return plates();
     if (m.d === "mine" && m.l === "recipes") {
       count.textContent = `${data.recipes.length} 个配方`;
@@ -185,9 +187,13 @@ export function discover(v, dialogs) {
     if (!q) { m.found = null; found.replaceChildren(); }
     if (!q && !m.marks) { hits = extra = null; return draw(); }
     try {
-      const r = await looks.list({ q, marks: m.marks });
+      const r = await looks.list({ q, marks: m.marks, lite: 1 });
       if (n !== seq || !body.isConnected) return;
-      hits = r.items; extra = r;
+      if (r.hits.some((i) => !v.names[i])) { // 打开页面以后才新增的，补取一次
+        Object.assign(data, await looks.list({ pid: env.pid })); data.items.forEach((i) => { v.names[i.id] = i; });
+        if (n !== seq || !body.isConnected) return;
+      }
+      hits = r.hits.map((i) => v.names[i]).filter(Boolean); extra = r;
       redraw();
     } catch (e) { ctx.toast(e.message, true); }
   }

@@ -165,7 +165,14 @@ const suites = {
   async browse() {
     const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length > 200);
     ok("五个去向", (await p.$$(".lk-domains button")).length === 5);
-    for (const d of ["style", "craft", "front"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.evaluate(() => document.querySelector(".lk-results").textContent.trim().length > 5)); }
+    for (const d of ["style", "craft", "front"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.until(() => { const t = document.querySelector(".lk-results").textContent.trim(); return t.length > 5 && !t.startsWith("正在打开"); })); }
+    await p.evaluate(() => { const f = window.fetch; window.__fetch = f; window.fetch = async (...a) => { const r = await f(...a); if (!/\/api\/looks(\?|$)/.test(String(a[0]?.url || a[0]))) await new Promise((x) => setTimeout(x, 600)); return r; }; });
+    for (const [d, l] of [["front"], ["lab"], ["mine", "taste"]]) {
+      await p.evaluate((x) => document.querySelector(`[data-d="${x}"]`).click(), d); if (l) await p.evaluate((x) => document.querySelector(`[data-l="${x}"]`).click(), l);
+      await p.evaluate(() => document.querySelector('.lk-domains [data-d="style"]').click()); const had = (await p.$$(".lk-results .lk-card")).length; await wait(1300);
+      ok(`网慢时从${{ front: "前沿", lab: "研究室", mine: "我的审美" }[d]}切走，晚到的内容不盖住新页面`, had > 20 && (await p.$$(".lk-results .lk-card")).length === had, String(had));
+    }
+    await p.evaluate(() => { window.fetch = window.__fetch; });
     await p.tap('.lk-domains [data-d="style"]'); await p.tap('[data-l="V02"]'); await p.tap(".lk-subs button");
     ok("条件写进网址", /d=style&l=V02&s=/.test(await p.evaluate(() => location.hash)), await p.evaluate(() => location.hash));
     const n = await p.$$eval(".lk-card", (x) => x.length), last = await p.$eval(".lk-card:last-child [data-open]", (x) => { x.scrollIntoView(); return x.dataset.open; });

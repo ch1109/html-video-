@@ -37,17 +37,22 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
     user = lib.user_state(root)
     ids = user["favorites"] if q.get("only") == "favorites" else user[q["only"]] if q.get("only") in ("recent", "seen") else None
     note: dict[str, Any] = {}
-    rows = rec.search(root, q.get("q", ""), **{k: q.get(k, "") for k in keys}, ids=ids, marks=q.get("marks", ""), report=note)
+    lite = bool(q.get("lite"))  # 页面手里已经有全部条目，边打字边搜只要知道命中哪些
+    rows = rec.search(root, q.get("q", ""), **{k: q.get(k, "") for k in keys}, ids=ids, marks=q.get("marks", ""), report=note, brief=lite)
     if ids is not None:
         rows.sort(key=lambda r: ids.index(r["id"]))
+    found = {"unknown": note["unknown"], "entries": cat.find(root, q.get("q", ""), assets=[r["id"] for r in rows] if ids is None else None), "oldNames": cat.history(root, q.get("q", "")), "research": research_review.find(root, q["q"]) if q.get("q") else []}
+    if lite:
+        return {"hits": [r["id"] for r in rows], **found}
     every, smp_index, sk = lib.load_all(root), lib.samples(root), lib.sketch_index(root)
+    rec.warm(root, every)
     styles = [a for a in every.values() if a["kind"] == "style"]
     own = {i for i, by in lib.makers(root).items() if by == "user"}
     for r in rows:
         r["own"] = r["id"] in own
         if c := media.cover(root, r["id"]):
             r["cover"] = c
-    return {"items": rows, "unknown": note["unknown"], "entries": cat.find(root, q.get("q", ""), assets=[r["id"] for r in rows] if ids is None else None), "oldNames": cat.history(root, q.get("q", "")), "research": research_review.find(root, q["q"]) if q.get("q") else [], "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+    return {"items": rows, **found, "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "taste": look_taste.rank(root, q.get("pid", ""), every=every),
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),

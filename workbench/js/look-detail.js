@@ -105,7 +105,7 @@ export async function detailView(v, id) {
     <header class="lk-hero"><div class="lk-hero-stage">${stageHtml}${asFiles && spec.why ? `<p class="lk-why"><b>为什么用它</b>${esc(spec.why)}</p>` : ""}${d.files.length && playable ? `<button type="button" class="lk-link" data-a="flip">${asFiles ? (own ? "看完整样片" : d.media === "borrowed" ? "看配套画面" : "看动态示意") : "看示例图和视频"}</button>` : ""}${limits ? `<p class="lk-fine">${esc(limits)}</p>` : ""}${d.bindings.map((b) => `<p class="lk-fine">旧集锦里有一张同类试样「${esc(b.name)}」，关联待你确认。<button type="button" class="lk-link" data-a="plate" data-ref="${esc(b.ref)}">去看</button></p>`).join("")}</div>
       <div class="lk-intro">
         <div class="lk-side-about">
-          <p class="lk-id"><span class="mono">${id}</span> ${a.kind === "tech" || !lib ? esc(where) : `<button type="button" class="lk-link" data-lib="${lib.code}">${esc(where)}</button>`}${d.place.also.length ? `<small>也用于 ${d.place.also.map((x) => esc(data.taxonomy.libs.find((y) => y.code === x)?.name)).join("、")}</small>` : ""}</p><h1>${esc(a.name)}</h1>
+          <p class="lk-id"><span class="mono">${id}</span> ${a.kind === "tech" || !lib ? esc(where) : `<button type="button" class="lk-link" data-lib="${lib.code}">${esc(where)}</button>`}${d.place.also.length ? `<small>也用于 ${d.place.also.map((x) => esc(data.taxonomy.libs.find((y) => y.code === x)?.name)).join("、")}</small>` : ""}</p><h1 tabindex="-1">${esc(a.name)}</h1>
           <p class="lk-line">${rich(spec.oneLine || a.visual || a.action || a.role || a.summary)}</p>
           ${spec.core?.length ? `<ul class="lk-core" aria-label="识别特征">${spec.core.slice(0, 3).map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
           ${words.length ? `<ul class="lk-words" aria-label="关键词">${words.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
@@ -120,6 +120,8 @@ export async function detailView(v, id) {
       </div></header>
     <nav class="lk-nav" aria-label="本页内容">${sections.map(([k, n]) => `<button type="button" data-go="${k}">${n}</button>`).join("")}<button type="button" class="lk-nav-copy" data-a="copy"${ready ? "" : " disabled"}>复制提示词</button></nav>
     ${sections.map(([k, n, html]) => `<section class="lk-sec" id="lk-${k}" aria-labelledby="lk-h-${k}"><h2 id="lk-h-${k}" tabindex="-1">${n}</h2><div class="lk-sec-body">${html}</div></section>`).join("")}</article>`;
+  // 换页后焦点落在标题上：读屏先报名字，再按几下 Tab 就到“复制”
+  if (!document.activeElement || document.activeElement === document.body) body.querySelector("h1").focus({ preventScroll: true });
 
   // ---------- 运行
   const $ = (s) => body.querySelector(s), offs = [];
