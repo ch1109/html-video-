@@ -2,8 +2,7 @@
 import { mountLooks } from "./looks.js";
 
 function ensureCss() {
-  if (document.querySelector('link[href$="/assets/looks.css"]')) return Promise.resolve();
-  return new Promise((ok) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/looks.css"; l.onload = l.onerror = ok; document.head.append(l); });
+  return Promise.all(["looks", "research"].filter((n) => !document.querySelector(`link[href$="/assets/${n}.css"]`)).map((n) => new Promise((ok) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = `/assets/${n}.css`; l.onload = l.onerror = ok; document.head.append(l); })));
 }
 
 /** opts: {pid, scope, scopeLabel, onChoose, onApplied, id}。返回关闭函数。 */

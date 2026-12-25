@@ -931,7 +931,7 @@ def _research_ops() -> list[Op]:
            _obj({"requestKey": key, "files": {"type": "array", "maxItems": 20, "items": S_STR}, "links": {"type": "array", "maxItems": 20, "items": S_STR}, "texts": {"type": "array", "maxItems": 20, "items": S_STR}, "title": S_STR,
                  "intent": {"type": "string", "maxLength": 4000}, "exclude": {"type": "array", "items": S_STR}, "targets": {"type": "array", "items": {"enum": list(research.TARGETS)}}, "focus": {"type": "array", "items": {"type": "object"}},
                  "duplicate": {"enum": ["link", "version", "separate"]}, "sourceId": sid}, ("requestKey",)), "library-add", h_capture, rest=(*R, ("PUT", "/api/research/upload"))),
-        Op("research.review", "核对分析、保存为可复用、退回、改原话和选区、重试、归档、删除、停止授权，导出离线包和导入结果", NONE, "human", None, rest=R,
+        Op("research.review", "核对分析、保存为可复用、退回、改原话和选区、重试、归档、删除、停止授权，导出离线包和导入结果", NONE, "human", None, rest=(*R, ("GET", "/research/packs/(PK-[0-9]{8}-[0-9]{2,4})\\.zip")),
            human_reason="哪些算学对了、哪些素材能给谁看，由用户决定；Agent 用 research.submit 交回待核对的结果"),
     ]
 

@@ -4,12 +4,13 @@ import { api } from "./api.js";
 import { patchMix, loadSelection } from "./look-mix.js";
 import { catalog, drawHits, drawTasks, drawWays, submitTask } from "./look-catalog.js";
 import { copy } from "./look-apply.js";
+import { carry, catchFiles, drawLab } from "./research.js";
 import { coverOf, hoverPlay } from "./look-media.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
 import { openPromoteStyleModal, renderStyleDetail } from "./style-detail.js";
 
 export const KIND = { style: "风格", effect: "动效", tech: "技术", craft: "手法" };
-const MINE = [["favorites", "收藏"], ["recent", "用过"], ["seen", "看过"], ["recipes", "配方"], ["own", "我收录的"], ["pending", "待整理"], ["plates", "旧集锦"]];
+const MINE = [["favorites", "收藏"], ["research", "研究成果"], ["recent", "用过"], ["seen", "看过"], ["recipes", "配方"], ["own", "我收录的"], ["pending", "待整理"], ["plates", "旧集锦"]];
 const FILTERS = [["kind", "类型"], ["mood", "气质"], ["content", "内容"], ["ready", "能看到什么"]];
 const READY = { previewable: "完整样片", copyable: "可换文案", pictured: "图片、视频或声音示例", sketched: "动态示意", exported: "已验证能导出", specified: "规格完善" };
 // 旧网址里的领域名。原来的九个去向并成了五个，按领域找的改成技法页里的分组
@@ -99,6 +100,7 @@ export function discover(v, dialogs) {
   const grid = (rows) => `<ul class="lk-cards-grid">${rows.map(card).join("")}</ul>`;
 
   const isLib = () => Boolean(libs[m.l]) && m.d !== "mine";
+  const inLab = () => m.d === "lab" || (m.d === "mine" && m.l === "research");
   /** 这个库现在看做法还是看作品。没有作品的库直接看做法。 */
   const ways = () => isLib() && (m.v === "ways" || m.v !== "works" && !tally[m.l]) && !m.q;
   function chrome() {
@@ -118,19 +120,22 @@ export function discover(v, dialogs) {
     if (m.marks) $(".lk-conds").insertAdjacentHTML("beforeend", m.marks.split(";").map((x) => `<span class="lk-chip">${esc(sayMark(x))}<button type="button" data-unmark="${esc(x)}" aria-label="去掉条件 ${esc(sayMark(x))}">×</button></span>`).join(""));
     drawMarks($(".lk-morebox"));
     const plain = (m.d === "mine" && ["recipes", "plates"].includes(m.l)) || m.d === "tech";
-    $(".lk-filter").hidden = ways();
+    $(".lk-filter").hidden = ways() || inLab();
+    input.placeholder = m.d === "lab" ? "在我的研究室里找，可以用当时写的话" : "搜编号、名称，或说说想要什么、不要什么";
+    $(".lk-ask button").hidden = m.d === "lab";
     $("[data-a=more]").hidden = plain; $(".lk-morebox").hidden = plain || !m.more;
   }
   const none = () => {
     if (m.q) return ["没有找到。换个说法，或者把整句话交给“给我三个方向”。", `<button type="button" class="btn" data-a="noq">清掉搜索</button>`];
     if (FILTERS.some(([k]) => m[k].length)) return ["这几个条件加起来没有内容，去掉一个试试。", `<button type="button" class="btn" data-a="clear">清空条件</button>`];
-    if (m.d === "mine") return [{ favorites: "还没有收藏。在任意一张卡片上点心形就会出现在这里。", recent: "还没有用过。应用到作品后会记在这里。", seen: "还没有看过的记录。", own: "还没有自己收录的内容。", pending: "没有待整理的条目。" }[m.l || "favorites"], m.l === "own" ? `<button type="button" class="btn" data-a="add">收录一条</button>` : ""];
+    if (m.d === "mine") return [{ favorites: "还没有收藏。在任意一张卡片上点心形就会出现在这里。", recent: "还没有用过。应用到作品后会记在这里。", seen: "还没有看过的记录。", own: "还没有自己收录的内容。", pending: "没有待整理的条目。" }[m.l || "favorites"], m.l === "own" ? `<button type="button" class="btn" data-a="asset">写一条</button>` : ""];
     return ["这里还没有收录内容。", `<button type="button" class="btn" data-a="add">收录一条</button>`];
   };
   function draw() {
     stop(); chrome();
     const count = $(".lk-count");
     m.d === "discover" && !m.q ? drawTasks($(".lk-tasks"), v) : $(".lk-tasks").replaceChildren();
+    if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(out, v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
     drawHits($(".lk-hits"), v, m.q && hits ? extra : null);
     if (ways()) { m.order = []; return drawWays(out, v, m.l).catch((e) => ctx.toast(e.message, true)); }
     if (m.d === "mine" && m.l === "plates") return plates();
@@ -143,6 +148,7 @@ export function discover(v, dialogs) {
     count.textContent = [`${main.length} 条`, full && `${full} 条有完整样片`, ai && `${ai} 条有 AI 示例`, m.d === "discover" && !hits && `另有 ${techs} 项技术`, extra?.unknown && `${extra.unknown} 条没有标注，没有列出来`].filter(Boolean).join("，");
     m.order = [...main, ...side].map((i) => i.id);
     const [text, act] = main.length || side.length ? ["", ""] : none();
+    if (m.d === "mine" && m.l === "own" && main.length) count.insertAdjacentHTML("beforeend", ` <button type="button" class="lk-link" data-a="asset">再写一条</button>`);
     out.innerHTML = (main.length ? grid(main) : side.length && m.d !== "discover" ? `<p class="lk-none">${hits ? "这里没有找到。" : "还没有专门收录，先看看有关联的。"}</p>` : "") + (side.length ? `<h2 class="lk-sideh">${m.d === "discover" ? "相关技术" : hits ? "其他地方也有" : "归在别处，但也用得上"}</h2>${grid(side)}` : "") + (text ? `<div class="lk-none"><p>${text}</p>${act}</div>` : "");
     stop = hoverPlay(out);
   }
@@ -163,6 +169,7 @@ export function discover(v, dialogs) {
   async function lookup() {
     const q = input.value.trim(), n = ++seq;
     m.q = input.value.trim(); sync();
+    if (inLab()) return draw();
     // 长句是在描述需求，等按下按钮再推荐；短词和编号边输边找
     if (!q) { m.found = null; found.replaceChildren(); }
     if ((!q || q.length > 14) && !m.marks) { hits = extra = null; return draw(); }
@@ -175,8 +182,10 @@ export function discover(v, dialogs) {
   }
   let wait = 0;
   input.oninput = () => { clearTimeout(wait); wait = setTimeout(lookup, 180); };
+  v.cleanups.push(catchFiles(body, (files) => { carry.files = files; dialogs.add(v); }));
   $(".lk-ask").onsubmit = async (e) => {
     e.preventDefault();
+    if (inLab()) return;
     const q = input.value.trim();
     clearTimeout(wait);
     if (!q) return input.focus();
@@ -197,6 +206,7 @@ export function discover(v, dialogs) {
     }
     if (s.cmp) { const on = m.compare.includes(s.cmp); if (!on && m.compare.length > 2) return ctx.toast("最多同时对比三个"); m.compare = on ? m.compare.filter((x) => x !== s.cmp) : [...m.compare, s.cmp]; patchMix({}); body.querySelectorAll(`[data-cmp="${s.cmp}"]`).forEach((x) => x.setAttribute("aria-pressed", !on)); return; }
     const fresh = { l: "", s: "", v: "", f: ["", "", ""], k: "" };
+    if (s.r) { m.scroll = scroller(body)?.scrollTop || 0; return env.go({ r: s.r }); }
     if (s.entry) { m.scroll = scroller(body)?.scrollTop || 0; m.focus = s.entry; return env.go({ entry: s.entry }); }
     if ("d" in s) { env.plate = ""; Object.assign(m, fresh, { d: ["tech", "mine"].includes(s.d) && m.d === s.d ? "discover" : s.d, g: "" }); return redraw(); }
     if ("g" in s) { Object.assign(m, fresh, { g: s.g }); redraw(); return body.querySelector(`[data-g="${s.g}"]`)?.focus(); }
@@ -215,6 +225,7 @@ export function discover(v, dialogs) {
     if (a === "noq") { input.value = ""; return lookup(); }
     if (a === "retry") return draw();
     if (a === "add") return dialogs.add(v);
+    if (a === "asset") return dialogs.asset(v);
     if (a === "pending") return dialogs.pending(v);
     if (a === "cmp3") return env.go({ compare: s.ids });
   };

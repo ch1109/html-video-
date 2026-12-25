@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, look_rules as rules, research as rs, research_schema as schema, research_tasks as rt
+from tools import look_library as lib, look_rules as rules, research as rs, research_compile as comp, research_schema as schema, research_tasks as rt
 
 LookError = lib.LookError
 
@@ -150,6 +150,7 @@ def detail(root: Path, sid: str, owner: str = rs.OWNER) -> dict[str, Any]:
     row = rs.inputs(root, sid, owner=owner)
     out = _row(root, s, tasks, owner)
     base = f"/research/media/{sid}/r{row['revision']}"
+    say = lambda rs_: [{**r, "say": comp.SAY[rules.dim_of(r["dimension"])]} for r in rs_]
     files = []
     for x in row["inputs"]:
         y = {k: v for k, v in x.items() if k not in ("sha", "bytes")}
@@ -162,6 +163,9 @@ def detail(root: Path, sid: str, owner: str = rs.OWNER) -> dict[str, Any]:
         files.append(y)
     t = next((t for t in reversed(tasks) if t["status"] not in rt.ENDED), None)
     last = t if t and t["status"] == "review" else next((x for x in reversed(tasks) if x["status"] == "done" and x["candidate"] and x["revision"] == s["revision"]), None)
-    return {**out, "inputs": files, "focus": row["focus"], "targets": row["targets"], "candidate": candidate(root, sid, last["candidate"], owner) if last and not s["revoked"] else None, "reviewTask": last["id"] if last else None,
-            "cards": [{k: c.get(k) for k in ("version", "at", "name", "rules", "evidence", "exclude", "names", "mapping", "test", "limitations", "revision", "candidate")} for c in reversed(rs.cards(root, sid, owner))] if not s["revoked"] else [],
+    cand = candidate(root, sid, last["candidate"], owner) if last and not s["revoked"] else None
+    if cand:
+        cand["result"]["rules"] = say(cand["result"]["rules"])
+    return {**out, "inputs": files, "focus": row["focus"], "targets": row["targets"], "candidate": cand, "reviewTask": last["id"] if last else None,
+            "cards": [{"rules": say(c["rules"])} | {k: c.get(k) for k in ("version", "at", "name", "evidence", "exclude", "names", "mapping", "test", "limitations", "revision", "candidate")} for c in reversed(rs.cards(root, sid, owner))] if not s["revoked"] else [],
             "history": [{"task": x["id"], "revision": x["revision"], "turn": x["turn"], **h} for x in tasks for h in x["history"]], "late": rt.late(root, sid, owner), "usedBy": rs.used_by(root, sid)}

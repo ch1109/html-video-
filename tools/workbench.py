@@ -364,6 +364,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             target, mime = research_api.media(self.root, m.group(1), int(m.group(2)), m.group(3), m.group(4))
             self._serve_file(target, mime=mime, headers=research_api.HEADERS)
             return
+        m = re.fullmatch(r"/research/packs/(PK-[0-9]{8}-[0-9]{2,4})\.zip", path)
+        if m and method == "GET":
+            from tools import research, research_api
+            self._serve_file(research.home(self.root) / "packs" / f"{m.group(1)}.zip", allow_range=False, mime="application/zip", headers={**research_api.HEADERS, "Content-Disposition": f'attachment; filename="{m.group(1)}.zip"'})
+            return
         if method == "GET" and path == "/api/research":
             from tools import research_review
             self._send_json(200, research_review.listing(self.root, (qs.get("view") or ["all"])[0], (qs.get("q") or [""])[0]))

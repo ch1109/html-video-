@@ -57,11 +57,11 @@ export async function drawWays(host, v, code) {
 
 /** 搜索结果里的“做法”和插画旧名回查。 */
 export async function drawHits(host, v, r) {
-  const only = (r?.oldNames || []).filter((x) => !x.entry);
-  if (!r || !(r.entries?.length || only.length)) return host.replaceChildren();
+  const only = (r?.oldNames || []).filter((x) => !x.entry), own = r?.research || [];
+  if (!r || !(r.entries?.length || only.length || own.length)) return host.replaceChildren();
   const c = await catalog(), rows = r.entries.slice(0, 6).map((x) => c.byId[x.id]);
   if (!host.isConnected) return;
-  host.innerHTML = `${rows.length ? `<h2 class="lk-sideh">做法</h2><ul class="lk-ways">${rows.map((e) => wayRow(v, c, e)).join("")}</ul>` : ""}${only.length ? `<p class="lk-list-note">${only.map((x) => `「${esc(x.name)}」`).join("")}是以前的插画分类名，现在没有单独的条目，只保留检索。可以自己收录一张这样的作品。</p>` : ""}`;
+  host.innerHTML = `${own.length ? `<h2 class="lk-sideh">我收录并核对过的</h2><ul class="lk-ways">${own.slice(0, 4).map((x) => `<li class="lk-way"><button type="button" data-r="${x.id}">${x.cover ? `<span class="lk-way-pic"><img src="${x.cover}" alt="" width="112" height="63" loading="lazy"></span>` : `<span class="lk-way-none"></span>`}<b>${esc(x.title)}</b><span>${x.rules.map((y) => esc(y.keep)).join(" ")}</span><small>${x.rules.length} 条规则</small></button></li>`).join("")}</ul>` : ""}${rows.length ? `<h2 class="lk-sideh">做法</h2><ul class="lk-ways">${rows.map((e) => wayRow(v, c, e)).join("")}</ul>` : ""}${only.length ? `<p class="lk-list-note">${only.map((x) => `「${esc(x.name)}」`).join("")}是以前的插画分类名，现在没有单独的条目，只保留检索。可以自己收录一张这样的作品。</p>` : ""}`;
 }
 
 /** 条目页：这是什么做法、有哪些示范、怎么带走。 */

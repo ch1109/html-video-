@@ -364,6 +364,7 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
         if s["start"] == 0 and s["end"] in (None, whole):
             return "整部作品"
         return f"{s['start'] / fps:.1f}–{s['end'] / fps:.1f} 秒" if s["end"] else f"{s['start'] / fps:.1f} 秒以后"
+    lent_dims, free = {d for s in after["segments"] for r in s.get("rules") or [] for i in r["items"] for d in i["dims"]}, []
     for d, name in lib.DIMS.items():
         parts = {}
         for s in after["segments"]:
@@ -380,8 +381,8 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
             else:
                 span = "整部作品" if len(parts) == 1 else "、".join(spans)
                 changed.setdefault((_name(after, ref), span), []).append(name)
-        if not parts:
-            keep.append(f"{name}：没有指定，由 Agent 按内容决定")
+        if not parts and d not in lent_dims:
+            free.append(name)
     fx = [f"「{_name(after, s['effect']['asset'])}」（{where(s)}）" for s in after["segments"] if s["effect"]]
     keep += [f"{LOCKS[k['dim']]}：已锁定" for k in after["selection"]["locks"] if k["dim"] not in lib.DIMS]
     change = [f"{'、'.join(names)} → 「{src}」（{span}）" for (src, span), names in changed.items()]
@@ -391,6 +392,8 @@ def diff(before: dict[str, Any] | None, after: dict[str, Any]) -> dict[str, list
             lent.setdefault(f"「{r['name']}」：{'；'.join(i['keep'].rstrip('。') for i in r['items'])}" + ("（来源已失效，按存下的原文）" if r.get("gone") else ""), []).append(where(s))
     change += [f"{text}（{'整部作品' if len(at) == len(after['segments']) else '、'.join(at)}）" for text, at in lent.items()]
     keep += [f"不要：{x}" for x in after["selection"].get("exclude") or []]
+    if free:
+        keep.append(f"{'、'.join(free)}：没有指定，由 Agent 按内容决定")
     return {"change": change, "keep": keep, "effects": list(dict.fromkeys(fx)), "drop": _dropped(before, after)}
 
 
@@ -662,7 +665,8 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
         L.append("- 当前分镜：")
         L += [f"  - 第 {sc['n']} 幕 {_frames(fps, sc['start'], sc['end'])}：{_clip(sc['text'], 80)}" for sc in tl["scenes"][:24]]
     if L[-1] == "## 4. 动作时间表":
-        L.append("- 没有指定动效。按口播重音安排动作，每个镜头只设一个主要变化。")
+        lent = any("motion" in i["dims"] for s in res["segments"] for r in s.get("rules") or [] for i in r["items"])
+        L.append(f"- {'动作按上面借用的规则做' if lent else '没有指定动效'}。按口播重音安排动作，每个镜头只设一个主要变化。")
 
     L += ["", "## 5. 必须遵守与禁止"]
     for k in res["selection"]["locks"]:

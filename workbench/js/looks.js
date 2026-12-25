@@ -7,6 +7,8 @@ import { openApply } from "./look-apply.js";
 import { discover, memory, params, readParams } from "./look-browse.js";
 import { coverOf, mediaCompare } from "./look-media.js";
 import { entryView } from "./look-catalog.js";
+import { captureView } from "./research-capture.js";
+import { labView } from "./research-detail.js";
 
 
 export async function renderLooksView(container, ctx) {
@@ -14,13 +16,13 @@ export async function renderLooksView(container, ctx) {
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
-  if (!p.id && !p.compare && !p.entry) readParams(p);
+  if (!p.id && !p.compare && !p.entry && !p.r) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
-    id: p.id, compare: p.compare, entry: p.entry, embedded: Boolean(p.pick), pid: p.pid || "",
+    id: p.id, compare: p.compare, entry: p.entry, r: p.r, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
-    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry ? to : params()) }),
+    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.d ? to : params()) }),
     sync: (q) => history.replaceState(null, "", `#looks?${new URLSearchParams(Object.entries({ ...pick, ...q }).filter(([, x]) => x))}`.replace(/\?$/, "")),
   });
 }
@@ -46,10 +48,13 @@ export async function mountLooks(host, ctx, env) {
   cleanups.push(() => root.querySelectorAll("video").forEach((x) => { x.pause(); x.removeAttribute("src"); x.load(); }));
   const view = { data, names, ctx, env, cleanups, body, host, memory, edit: (a) => editDialog(view, a) };
   tray(root.querySelector(".lk-tray"), view);
+  if (env.embedded && env.d) readParams({ d: env.d }); // 弹层里没有网址，去哪一页直接带进来
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
   if (env.entry) return entryView(view, env.entry);
-  discover(view, { add: addDialog, pending: pendingDialog });
+  if (env.r === "new") return captureView(view);
+  if (env.r) return labView(view, env.r);
+  discover(view, { add: () => env.go({ r: "new" }), asset: addDialog, pending: pendingDialog });
 }
 
 /** 旧集锦的收藏只存在浏览器里：按名称关联迁进来，只做一次，原记录不动。 */

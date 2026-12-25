@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from tools import look_library as lib, look_media as media, look_taxonomy as tax, look_recommend as rec, look_analysis as ana, look_catalog as cat, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_use as use
+from tools import look_library as lib, look_media as media, look_taxonomy as tax, look_recommend as rec, look_analysis as ana, look_catalog as cat, look_prompts as prompts, look_replica as replica, look_resolve as look, look_review as review, look_samples as smp, look_use as use, research_review
 
 LookError = lib.LookError
 
@@ -47,7 +47,7 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
         r["own"] = r["id"] in own
         if c := media.cover(root, r["id"]):
             r["cover"] = c
-    return {"items": rows, "unknown": note["unknown"], "entries": cat.find(root, q.get("q", "")), "oldNames": cat.history(root, q.get("q", "")), "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+    return {"items": rows, "unknown": note["unknown"], "entries": cat.find(root, q.get("q", "")), "oldNames": cat.history(root, q.get("q", "")), "research": research_review.find(root, q["q"]) if q.get("q") else [], "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "promptNames": prompts.KINDS, "locks": look.LOCKS, "basis": lib.BASIS,
