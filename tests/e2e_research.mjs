@@ -1,5 +1,5 @@
 /** 我的研究室真实点击检查：收录、选段、领取、核对、借用到作品、撤销。
- * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,layout]
+ * 用法：node tests/e2e_research.mjs --root=<隔离工作区> [--base=http://127.0.0.1:4199] [--shots=目录] [--only=main,files,image,states,use,layout]
  * 只在隔离工作区跑：会收录素材、新建测试作品。素材全部现场生成。 */
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -157,8 +157,47 @@ const suites = {
     const q = await open("#looks?r=new"), out = []; q.on("request", (r) => !r.url().startsWith(base) && !/^(blob|data):/.test(r.url()) && out.push(r.url())); await q.put(html); await q.tap(".rs-go button"); await q.until(() => document.querySelectorAll(".rs-page .rs-code li").length);
     ok("收来的网页不运行、不外连", !(await q.evaluate(() => window.__hacked)) && !out.length && (await q.text(".rs-code")).includes("fetch("), out.join()); await q.shot("11-代码"); await q.close();
   },
+  /** 三条创作路径：书封、政策解读、Vlog 配方；再加来源更新后的选择升级。 */
+  async use() {
+    const mk = (n, title, w = 1920, h = 1080) => { const id = `P-${n}-${tag}`.toUpperCase(); op("project.create", { projectId: id, title, width: w, height: h, fps: 30, audioPolicy: "none", timingDriver: "visual" }); return id; };
+    const film = mk("POLICY", "测试：闭馆通知"), vlog = mk("VLOG", "测试：出差第一期", 1080, 1920), next = mk("VLOG2", "测试：出差第二期", 1080, 1920), cover = mk("COVER", "测试：山顶车站书封");
+    const pickProject = async (p, id) => { await p.until(() => document.querySelector("#lk-pid")); await p.select("#lk-pid", id); await p.until((x) => document.querySelector("#lk-pid").value === x && document.querySelector("#lk-diff .c li") && !document.querySelector("#lk-scope-row").hidden, 8000, id); };
+    const p = await open("#looks?compare=V01-02,V01-03,V01-09");
+    ok("三种画法并排，用的是同一题目", await p.until(() => /同一题目：小车站/.test(document.querySelector(".lk-differ")?.textContent) && document.querySelectorAll(".lk-versus section").length === 3)); await p.shot("20-书封比较");
+    const diff = await open("#looks?compare=V01-02,V01-13"); ok("没有同题图时写明不同题材", await diff.until(() => /当前为不同题材/.test(document.querySelector(".lk-differ")?.textContent) && /还没有样例/.test(document.querySelector(".lk-versus")?.textContent))); await diff.close();
+    await p.fill('.lk-same [name="task"]', "旧书店，蓝底，暖窗，上方留标题"); await p.tap(".lk-same button"); ok("同题说明三份，只有画法不同", await p.until(() => { const t = window.__copied.at(-1) || ""; return (t.match(/旧书店，蓝底/g) || []).length === 3 && /细墨线/.test(t); }));
+    await p.tap('[data-pick="V01-02"]'); await p.until(() => document.querySelector(".lk-tray, .lk-dock, [data-a=apply]")); await p.close();
+    const c = await open("#looks?entry=V01-02"); await c.until(() => document.querySelector(".lk-entry-use")); await c.tap('[data-a="use"]'); await pickProject(c, cover); await c.fill("#lk-note", "改成山顶车站，标题区不动"); await c.until(() => /山顶车站/.test(document.querySelector("#lk-raw pre").textContent)); await c.tap(".lk-apply [data-a=go]"); await c.until(() => !document.querySelector(".lk-apply"));
+    ok("书封：作品要求里有画法和新题目，没有例子里的书店", ((t) => /细墨线交代结构/.test(t) && /山顶车站/.test(t) && !/书店/.test(t))(JSON.stringify(op("studio.brief", { projectId: cover, focus: "sketch" }))));
+    await c.goto(`${base}/#looks?entry=V01-02`); await c.reload(); await c.until(() => document.querySelector(".lk-entry-use")); await c.tap(".lk-entry-use button.btn-primary"); ok("离开作品再复制，没有车站残留", await c.until(() => { const t = window.__copied.at(-1) || ""; return /钢笔淡彩/.test(t) && !/车站/.test(t); })); await c.close();
+
+    const q = await open("#looks"); await q.fill("#lk-q", "杂志感，把文件原句拉出来，不翻页"); ok("政策：用大白话能找到原句牵出", await q.until(() => document.querySelector('.lk-hits [data-entry="M01-02"]'), 6000), await q.text(".lk-hits")); await q.shot("21-政策搜索");
+    await q.goto(`${base}/#looks?entry=M01-02`); await q.until(() => document.querySelector(".lk-entry-use")); await q.tap('[data-a="use"]'); await pickProject(q, film);
+    ok("政策：缺原件在应用前就说", await q.until(() => /文件原件/.test(document.querySelector(".lk-needs")?.textContent || ""))); await q.fill("#lk-not", "翻页"); await q.until(() => /不要出现：翻页/.test(document.querySelector("#lk-raw pre").textContent)); await q.shot("22-政策应用");
+    await q.tap(".lk-apply [data-a=go]"); await q.until(() => !document.querySelector(".lk-apply")); ok("政策：只有动作进了作品", ((t) => /从原文准确位置引出副本/.test(t) && !/证据型动态杂志|跨栏图/.test(t))(JSON.stringify(op("studio.brief", { projectId: film, focus: "sketch" })))); await q.close();
+
+    const v = await open("#looks"); await v.evaluate(() => sessionStorage.clear()); await v.reload(); await v.waitForSelector(".lk h1");
+    for (const e of ["X01-02", "D04-05", "D01-05", "V04-06"]) { await v.goto(`${base}/#looks?entry=${e}`); await v.until((x) => document.querySelector(".lk-id .mono")?.textContent === x, 8000, e); await v.tap('[data-a="mix"]'); }
+    await v.tap('[data-a="use"]'); await pickProject(v, vlog); await v.fill("#lk-note", "小李在虹桥报案，回执已拿到，箱子还没找回"); await v.until(() => /虹桥/.test(document.querySelector("#lk-raw pre").textContent)); await v.shot("23-Vlog组合"); await v.tap(".lk-apply [data-a=go]"); await v.until(() => !document.querySelector(".lk-apply"));
+    const sel = op("look.get", { projectId: vlog }); ok("Vlog：四条做法都在，叮嘱只留在这一期", sel.selection.entries[0].rules.length === 4 && /虹桥/.test(sel.selection.note));
+    const name = `出差栏目 ${tag}`;
+    // 从作品的选择存配方：重新打开应用窗口，点「存成配方」
+    await v.goto(`${base}/#looks?entry=X01-02`); await v.reload(); await v.until(() => document.querySelector(".lk-entry-use")); await v.tap('[data-a="use"]'); await pickProject(v, vlog); await v.tap(".lk-apply [data-a=recipe]"); await v.until(() => document.querySelector("#lk-recipe")); await v.fill('#lk-recipe [name="name"]', name); await v.tap("#lk-recipe .btn-primary"); await v.until(() => !document.querySelector("#lk-recipe"));
+    await v.evaluate(() => sessionStorage.clear());
+    await v.goto(`${base}/#looks?d=mine&l=recipes`); await v.reload(); await v.until((x) => [...document.querySelectorAll(".lk-recipes li")].some((n) => n.textContent.includes(x)), 8000, name); await v.evaluate((x) => [...document.querySelectorAll(".lk-recipes li")].find((n) => n.textContent.includes(x)).querySelector("button").click(), name); await v.until(() => /任务进度条/.test(document.querySelector(".lk-tray")?.textContent || document.body.textContent)); await v.tap('[data-a="apply"]'); await pickProject(v, next); ok("载入配方后四条做法都在，没有地点、人物和回执", ((t) => /任务进度条/.test(t) && /J 切/.test(t) && /双语字幕/.test(t) && !/虹桥|小李|回执已拿到/.test(t))(await v.text("#lk-raw pre"))); await v.shot("24-配方到下一期"); await v.tap(".lk-apply [data-a=go]"); await v.until(() => !document.querySelector(".lk-apply"));
+    ok("下一期只继承做法", ((t) => /仅按已确认事件更新状态/.test(t) && !/虹桥|小李/.test(t))(JSON.stringify(op("studio.brief", { projectId: next, focus: "sketch" })))); await v.close();
+
+    // 来源更新：旧作品不动，用户点了才换
+    const st = mk("UP", "测试：升级"); op("look.apply", { projectId: st, selection: { entries: [{ style: "S002" }] }, baseRevision: 0 });
+    const u = await open("#looks"); const now = await u.evaluate(async (tag) => { const { looks } = await import("/assets/js/look-api.js"); const d = await (await fetch("/api/looks/S002")).json(), a = d.asset || d; return looks.act("save", { id: "S002", patch: { visual: `${a.visual} 新增一句${tag}。` }, baseRevision: a.revision }); }, tag).catch((e) => ({ error: e.message }));
+    ok("来源更新后旧作品仍是旧版", now.revision && !JSON.stringify(op("studio.brief", { projectId: st, focus: "sketch" })).includes(`新增一句${tag}`), JSON.stringify(now).slice(0, 200));
+    await u.goto(`${base}/#storyboard/${st}?step=storyboard`); await u.until(() => document.querySelector('.more-menu [data-step="look"]'), 15000); await u.tap('.more-menu [data-step="look"]');
+    ok("提示有新版，点了才看差别", await u.until(() => document.querySelector(".lk-state .lk-updates [data-up]"))); await u.shot("25-有新版"); await u.tap(".lk-state [data-up]"); await u.until(() => /新增一句/.test(document.querySelector("#lk-raw pre")?.textContent)); await u.shot("26-换新版前"); await u.tap(".lk-apply [data-a=go]"); await u.until(() => document.querySelector(".lk-state") && !document.querySelector(".lk-updates"));
+    ok("确认后这部作品才用新版", JSON.stringify(op("studio.brief", { projectId: st, focus: "sketch" })).includes(`新增一句${tag}`)); await u.close();
+    ok("没有报错", ![p, c, q, v].flatMap((x) => x.errors).length, [p, c, q, v].flatMap((x) => x.errors).join(" | "));
+  },
   async layout() {
-    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research"]) { const q = await open(x, w, h); await wait(600); ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && !q.errors.length, q.errors.join("|")); await q.close(); }
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) for (const x of ["#looks?d=lab", "#looks?r=new", "#looks?d=mine&l=research", "#looks?compare=V01-02,V01-03,V01-09"]) { const q = await open(x, w, h); await wait(600); ok(`${x} ${w} 宽不溢出`, await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && !q.errors.length, q.errors.join("|")); await q.close(); }
   },
 };
 await Promise.all(Object.entries(suites).filter(([k]) => !only.length || only.includes(k)).map(async ([k, fn]) => { try { await fn(); } catch (e) { count++; fails.push(`${k}: ${e.message}`); console.log(`失败  ${k}: ${e.message}`); } }));

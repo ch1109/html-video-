@@ -1,7 +1,7 @@
 /** 目录：12 个任务入口、34 个库的做法清单、条目页。条目是“方法”，不是作品；没有样例的照实写。 */
 import { looks, esc } from "./look-api.js";
 import { copy, openApply } from "./look-apply.js";
-import { coverOf, hoverPlay } from "./look-media.js";
+import { coverOf, hoverPlay, sameTopic, topicNote } from "./look-media.js";
 import { addRules, getMix, hasRule } from "./look-mix.js";
 
 let store = null;
@@ -78,14 +78,14 @@ export async function entryView(v, id) {
     <header class="lk-entry-head"><div>
         <p class="lk-id"><span class="mono">${id}</span> <button type="button" class="lk-link" data-lib="${L.id}">${esc(L.name)}</button></p>
         <h1>${esc(e.name)}</h1><p class="lk-line">${esc(e.rule)}。</p>
-        <dl class="lk-facts"><div><dt>换题想一遍</dt><dd>${esc(e.example)}</dd></div>${L.facets.map((f, n) => `<div><dt>${esc(f.name)}</dt><dd>${esc(e.values[n])}</dd></div>`).join("")}</dl></div>
+        <dl class="lk-facts"><div><dt>换题想一遍</dt><dd>${esc(e.example)}</dd></div>${e.needs ? `<div><dt>要先备好</dt><dd>${esc(e.needs)}</dd></div>` : ""}${L.facets.map((f, n) => `<div><dt>${esc(f.name)}</dt><dd>${esc(e.values[n])}</dd></div>`).join("")}</dl></div>
       <form class="lk-entry-use" data-form="use"><label>用在什么内容上（可不填）<input class="input" name="task" maxlength="300" placeholder="例如：山顶车站的书封"></label>
         <div class="lk-acts"><button class="btn btn-primary btn-lg">复制做法说明</button><button type="button" class="btn btn-lg" data-a="use">应用到作品</button></div>
         <div class="lk-acts lk-acts2"><button type="button" class="btn btn-ghost" data-a="mix" aria-pressed="${hasRule(ref)}">${hasRule(ref) ? "已在组合里" : "加入组合"}</button></div>
         <p class="lk-fine">这是通用方法，不是从某个作品测出来的，所以没有精确数值。</p></form></header>
     ${demo.length ? `<section><h2 class="lk-sideh">示范它的作品</h2><ul class="lk-cards-grid">${demo.map(sample).join("")}</ul></section>` : `<p class="lk-none">做法已写明，样例待制作。${close.length ? "下面这些相近，但不完全是。" : "可以先收录一个你见过的例子。"}</p>`}
     ${close.length ? `<section><h2 class="lk-sideh">相近的参考</h2><ul class="lk-cards-grid">${close.map(sample).join("")}</ul></section>` : ""}
-    ${near.length ? `<section><h2 class="lk-sideh">容易混淆的做法</h2><ul class="lk-ways">${near.map((x) => wayRow(v, c, x)).join("")}</ul></section>` : ""}
+    ${near.length ? `<section><h2 class="lk-sideh">容易混淆的做法</h2><button type="button" class="lk-link lk-side-act" data-a="versus">并排比较</button><ul class="lk-ways">${near.map((x) => wayRow(v, c, x)).join("")}</ul></section>` : ""}
     <p class="lk-fine">作品与做法的对应关系由 AI 对照说明判断，没有逐条经人确认。</p></article>`;
   v.cleanups.push(hoverPlay(body));
   body.querySelector("form").onsubmit = async (x) => {
@@ -98,10 +98,44 @@ export async function entryView(v, id) {
     else if (s.entry) env.go({ entry: s.entry });
     else if (s.lib) { Object.assign(v.memory, { d: data.taxonomy.libs.find((y) => y.code === s.lib).domain, l: s.lib, g: "", s: "", v: "ways", f: ["", "", ""], k: "" }); env.go({}); }
     else if (s.a === "back") env.go({});
+    else if (s.a === "versus") env.go({ compare: [id, ...near.slice(0, 2).map((y) => y.id)].join(",") });
     else if (s.a === "mix" || s.a === "use") {
       if (!hasRule(ref)) addRules([{ ref, name: e.name }]);
       b.textContent = s.a === "mix" ? "已在组合里" : b.textContent;
       if (s.a === "use") env.onChoose ? env.onChoose(e.name) : openApply(v); else ctx.toast(`「${e.name}」已加入组合`);
     }
+  };
+}
+
+/** 并排比较几种做法。没有同一题目的对照图时要明说，免得把题材的差别看成画法的差别。 */
+export async function versusView(v, ids) {
+  const { body, env, ctx, names, data } = v, c = await catalog(), rows = ids.map((i) => c.byId[i]).filter(Boolean).slice(0, 3);
+  const linked = (e) => e.links.filter((l) => names[l.id]).sort((a, b) => (a.role === "demo" ? 0 : 1) - (b.role === "demo" ? 0 : 1));
+  const topic = await sameTopic(rows.map((e) => linked(e).map((l) => l.id)));
+  if (!body.isConnected) return;
+  if (!rows.length) return env.go({});
+  const shown = rows.map((e, n) => (topic ? linked(e).find((l) => l.id === topic.items[n].id) : linked(e)[0])), L = c.libs[rows[0]?.lib], one = rows.every((e) => e.lib === rows[0].lib);
+  const pic = (l, n) => { const t = topic?.items[n], p = t ? { type: "image", poster: t.url, alt: t.alt } : l && coverOf(data, names[l.id]); return p?.poster ? `<button type="button" class="lk-pic" data-open="${l.id}"${p.type === "video" ? ` data-src="${p.src}"` : ""} aria-label="打开「${esc(names[l.id].name)}」"><img src="${p.poster}" alt="${esc(p.alt || "")}" decoding="async"></button><small>${l.role === "near" ? "只是相近：" : ""}${esc(l.note)}</small>` : `<div class="lk-pic lk-words-only">还没有样例</div><small>做法已写明，样例待制作</small>`; };
+  body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>${rows.map((e) => esc(e.name)).join("、")}</h1></header>
+    ${topicNote(topic)}
+    <div class="lk-versus" style="--n:${rows.length}">${rows.map((e, n) => `<section>${pic(shown[n], n)}<h2><button type="button" class="lk-link" data-entry="${e.id}">${esc(e.name)}</button></h2><p>${esc(e.rule)}。</p>
+      <dl class="lk-facts">${e.values.map((x, k) => `<div${one && rows.some((y) => y.values[k] !== x) ? ` class="diff"` : ""}><dt>${esc(c.libs[e.lib].facets[k].name)}</dt><dd>${esc(x)}</dd></div>`).join("")}${e.needs ? `<div><dt>要先备好</dt><dd>${esc(e.needs)}</dd></div>` : ""}</dl>
+      <div class="lk-acts"><button type="button" class="btn" data-pick="${e.id}">选这个</button>${rows.length > 1 ? `<button type="button" class="btn btn-ghost" data-drop="${e.id}">移除</button>` : ""}</div></section>`).join("")}</div>
+    <form class="lk-same" data-form="same"><label>${topic ? "换成你自己的题目再比一次" : "想看同一题目下的差别，先写一个题目"}<input class="input" name="task" maxlength="200" placeholder="例如：夜里亮着灯的旧书店，蓝底，上方留标题"></label><button class="btn">复制 ${rows.length} 份同题说明</button></form>
+    <p class="lk-fine">每份只有画法不同，题目、画幅和标题位置一样。拿去生图后，把几张图一起收进研究室，就能真正对照。${one && L ? "" : "这几种做法不在同一个库，通常可以一起用，不必二选一。"}</p></div>`;
+  v.cleanups.push(hoverPlay(body));
+  body.querySelector("form").onsubmit = async (x) => {
+    x.preventDefault();
+    const task = x.target.elements.task.value.trim();
+    if (!task) return ctx.toast("先写一个题目", true);
+    try { const r = await Promise.all(rows.map((e) => looks.act("entryprompt", { id: e.id, task: `${task}（几份说明的题目、画幅、主体位置和标题区完全一样，只有做法不同）` }))); copy(ctx, r.map((y, n) => `# 第 ${n + 1} 份：${y.name}\n${y.text}`).join("\n\n"), `已复制 ${rows.length} 份`); } catch (err) { ctx.toast(err.message, true); }
+  };
+  body.onclick = (x) => {
+    const s = x.target.closest("button")?.dataset || {};
+    if (s.a === "back") history.length > 1 ? history.back() : env.go({});
+    else if (s.open) env.go({ id: s.open });
+    else if (s.entry) env.go({ entry: s.entry });
+    else if (s.drop) env.go({ compare: rows.filter((e) => e.id !== s.drop).map((e) => e.id).join(",") });
+    else if (s.pick) { addRules([{ ref: `${s.pick}@${c.version}`, name: c.byId[s.pick].name }]); ctx.toast(`「${c.byId[s.pick].name}」已加入组合`); }
   };
 }

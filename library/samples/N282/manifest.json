@@ -1,0 +1,15 @@
+{
+  "id": "N282", "title": "先比件数，再补总数", "kind": "craft", "effect": false, "vendor": ["draw"], "duration": 10, "poster": 9.4,
+  "mode": "live", "seekable": true, "aspects": ["16:9", "9:16", "1:1"], "tech": ["Canvas 2D"],
+  "note": "默认数字是示例。比例由你填的两个数现算，缺总数的那一行只写缺什么，不给出比例。",
+  "tests": [],
+  "params": [
+    {"key": "title", "label": "要回答的问题", "type": "text", "max": 16, "role": "headline", "default": "哪家更容易退货？"},
+    {"key": "rows", "label": "数据（每行：名称，件数，总数；2 到 4 行）", "type": "text", "max": 160, "multiline": true, "default": "甲店，8，40\n乙店，12，120"},
+    {"key": "part", "label": "件数叫什么", "type": "text", "max": 6, "default": "退货"},
+    {"key": "whole", "label": "总数叫什么", "type": "text", "max": 6, "default": "卖出"},
+    {"key": "unit", "label": "单位", "type": "text", "max": 2, "default": "单"},
+    {"key": "source", "label": "来源", "type": "text", "max": 30, "role": "source", "default": "示例数据，非真实统计"},
+    {"key": "bg", "label": "背景", "type": "color", "default": "#e6ebee"}
+  ]
+}

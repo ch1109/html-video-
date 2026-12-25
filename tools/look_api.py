@@ -47,7 +47,7 @@ def catalog(root: Path, q: dict[str, str]) -> dict[str, Any]:
         r["own"] = r["id"] in own
         if c := media.cover(root, r["id"]):
             r["cover"] = c
-    return {"items": rows, "unknown": note["unknown"], "entries": cat.find(root, q.get("q", "")), "oldNames": cat.history(root, q.get("q", "")), "research": research_review.find(root, q["q"]) if q.get("q") else [], "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
+    return {"items": rows, "unknown": note["unknown"], "entries": cat.find(root, q.get("q", ""), assets=[r["id"] for r in rows] if ids is None else None), "oldNames": cat.history(root, q.get("q", "")), "research": research_review.find(root, q["q"]) if q.get("q") else [], "taxonomy": tax.load(root), "samples": {i: _wall(root, m) for i, m in smp_index.items()},
             "sketches": {i: x for i, a in every.items() if (x := lib.sketch(root, a, sk, smp_index))}, "user": user, "summary": lib.summary(root),
             "categories": list(dict.fromkeys(a.get("category") for a in styles if a.get("category"))),
             "moods": list(rec.MOODS), "contents": list(rec.CONTENTS), "dims": lib.DIMS, "promptNames": prompts.KINDS, "locks": look.LOCKS, "basis": lib.BASIS,
@@ -192,6 +192,8 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
         return cat.entry(root, str(b.get("id") or ""))
     if action == "entryprompt":
         return cat.prompt(root, str(b.get("id") or ""), b.get("task") or "")
+    if action == "same":
+        return {"match": media.same(root, b.get("groups") or [])}
     if action == "suit":
         return use.suit(root, b.get("id"), b.get("text"))
     if action == "demo":
@@ -199,7 +201,7 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     if action == "gaps":
         return ana.gaps(root, b.get("kind") or "")
     if action == "recipe":
-        return look.save_recipe(root, b.get("name"), b.get("selection"), note=str(b.get("note") or ""), recipe_id=b.get("recipeId"), by=by)
+        return look.save_recipe(root, b.get("name"), b.get("selection"), note=str(b.get("note") or ""), recipe_id=b.get("recipeId"), by=by, project=_project(root, b["projectId"]) if b.get("projectId") else None)
     raise LookError("UNKNOWN_ACTION", f"没有这个动作：{action}", 404)
 
 
@@ -216,7 +218,7 @@ def preview(root: Path, project: Path | None, b: dict[str, Any]) -> dict[str, An
             pass  # 旧选择指向的镜头已不存在：按“从空白开始”列变更
     ctx = look.context(root, project, sel, external=bool(b.get("external")), content=str(b.get("content") or "")[:4000], output=str(b.get("output") or "")[:80])
     return {"conflicts": res["conflicts"], "blocked": res["blocked"], "used": res["used"], "segments": res["segments"], "selection": res["selection"],
-            "diff": look.diff(before, res), "context": ctx["text"], "sha": res["sha"], "baseRevision": cur["revision"] if cur else look._head(project)["revision"] if project else 0}
+            "updates": look.updates(root, res["selection"]), "needs": look.needs(res), "diff": look.diff(before, res), "context": ctx["text"], "sha": res["sha"], "baseRevision": cur["revision"] if cur else look._head(project)["revision"] if project else 0}
 
 
 def project_act(root: Path, pid: str, action: str, b: dict[str, Any], *, by: str = "user") -> Any:

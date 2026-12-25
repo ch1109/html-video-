@@ -75,12 +75,10 @@ def _ref(root: Path, raw: Any, *kinds: str) -> tuple[dict[str, Any], str]:
     return a, f"{a['id']}@{a['revision']}"
 
 
-def _known(project: Path | None) -> dict[str, dict[str, Any]]:
-    """这部作品以前存过的规则原文。来源没了以后靠它还能照旧执行。"""
-    if project is None:
-        return {}
-    rows = [r for f in sorted(_dir(project).glob("r*.json")) for e in (lib.read_json(f, {}) or {}).get("selection", {}).get("entries") or [] for r in e.get("rules") or []]
-    return {look_rules.key(r): r for r in rows}
+def _known(root: Path, project: Path | None) -> dict[str, dict[str, Any]]:
+    """这部作品和配方里以前存过的规则原文。来源没了以后靠它还能照旧执行。"""
+    files = [*sorted((lib.base(root) / "recipes").glob("R*/r*.json")), *(sorted(_dir(project).glob("r*.json")) if project else [])]
+    return {look_rules.key(r): r for f in files for e in (lib.read_json(f, {}) or {}).get("selection", {}).get("entries") or [] for r in e.get("rules") or []}
 
 
 def normalize(root: Path, project: Path | None, raw: Any, known: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -115,7 +113,7 @@ def normalize(root: Path, project: Path | None, raw: Any, known: dict[str, dict[
         if params:
             row["params"] = params
         if e.get("rules"):
-            row["rules"] = look_rules.freeze(root, e["rules"], known=_known(project) if known is None else known)
+            row["rules"] = look_rules.freeze(root, e["rules"], known=_known(root, project) if known is None else known)
         if not {"style", "effect", "borrow", "params", "rules"} & set(row):
             raise LookError("INVALID_SELECTION", "空的选择条目")
         entries.append(row)
@@ -176,8 +174,8 @@ def _covers(e: dict[str, Any], start: int) -> bool:
     return s["start"] <= start and (s["end"] is None or start < s["end"])
 
 
-def resolve(root: Path, project: Path | None, raw: Any) -> dict[str, Any]:
-    sel = normalize(root, project, raw)
+def resolve(root: Path, project: Path | None, raw: Any, known: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    sel = normalize(root, project, raw, known)
     tl = timeline(project)
     cache: dict[str, dict[str, Any]] = {}
     pure: dict[str, dict[str, Any]] = {}
@@ -447,6 +445,27 @@ def history(project: Path) -> list[dict[str, Any]]:
     return [{k: r.get(k) for k in ("revision", "parent", "at", "by", "note", "sha")} for r in rows if r]
 
 
+def updates(root: Path, sel: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """选择里哪些来源后来有了新版。只告诉用户，不自动换。"""
+    out: dict[str, dict[str, Any]] = {}
+    for e in (sel or {}).get("entries") or []:
+        for ref in filter(None, [e.get("style"), e.get("effect"), *[b["asset"] for b in e.get("borrow") or []]]):
+            aid, _, rev = ref.partition("@")
+            a = lib.get(root, aid)
+            if rev and a["revision"] > int(rev):
+                out[ref] = {"ref": ref, "to": f"{aid}@{a['revision']}", "name": a["name"], "now": f"第 {rev} 版", "latest": f"第 {a['revision']} 版"}
+        for r in e.get("rules") or []:
+            if to := look_rules.newest(root, r["ref"]):
+                say = (lambda x: f"目录 {x} 版") if r["kind"] == "entry" else (lambda x: f"第 {x} 版")
+                out[r["ref"]] = {"ref": r["ref"], "to": to, "name": r["name"], "now": say(r["ref"].split("@")[1]), "latest": say(to.split("@")[1])}
+    return list(out.values())
+
+
+def needs(res: dict[str, Any]) -> list[str]:
+    """用到这些做法之前手上要先有的材料。"""
+    return list(dict.fromkeys(f"「{r['name']}」要用到{r['needs']}" for s in res["segments"] for r in s.get("rules") or [] if r.get("needs")))
+
+
 def state(root: Path, project: Path) -> dict[str, Any]:
     head, cur = _head(project), current(project)
     out = {"revision": head["revision"], "canUndo": bool(head["revision"]), "canRedo": bool(head["redo"]), "history": history(project),
@@ -458,6 +477,7 @@ def state(root: Path, project: Path) -> dict[str, Any]:
         except LookError as exc:  # 分镜改过，原来的镜头不存在了
             out["error"] = exc.message
         out["selection"] = cur["selection"]
+        out["updates"] = updates(root, cur["selection"])
     return out
 
 
@@ -640,6 +660,8 @@ def context(root: Path, project: Path | None, raw: Any = None, *, external: bool
             L.append(f"  - 必须做到：{i['keep']}")
             L += [f"  - 可以换：{'、'.join(i['replace'])}"] if i["replace"] else []
             L += [f"  - 出现这种情况就是没做到：{i['failure']}"] if i["failure"] else []
+        if r.get("needs"):
+            L.append(f"  - 动手前先确认手上有：{r['needs']}。没有就停下来告诉用户缺什么，不编造，也不用别的画面冒充。")
             L += [f"  - 换题自查：{i['check']}"] if i["check"] else []
     if lent and any(at != (0, tl["total"]) and at != (0, None) for x in lent.values() for at in x["at"]):
         L.append("- 上面写了时间的规则，只在那段时间内生效，前后画面不得因此改变。")
@@ -815,11 +837,11 @@ def _design_params(root: Path, e: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in e["params"].items() if known.get(k) not in (None, "text", "image", "audio", "list")}
 
 
-def save_recipe(root: Path, name: str, raw: Any, *, note: str = "", recipe_id: str | None = None, by: str = "user") -> dict[str, Any]:
+def save_recipe(root: Path, name: str, raw: Any, *, note: str = "", recipe_id: str | None = None, by: str = "user", project: Path | None = None) -> dict[str, Any]:
     """配方保存组合关系，不带某部作品的镜头和帧号；带入作品时再指定范围。"""
     if not str(name or "").strip():
         raise LookError("INVALID_FIELD", "给配方起个名字")
-    merged: dict[str, Any] = {"entries": [], "locks": (raw or {}).get("locks") or [], "note": "", "exclude": (raw or {}).get("exclude") or []}
+    merged: dict[str, Any] = {"entries": [], "locks": [{k: v for k, v in x.items() if k != "note"} for x in (raw or {}).get("locks") or []], "note": "", "exclude": (raw or {}).get("exclude") or []}
     for e in (raw or {}).get("entries") or []:
         merged["entries"].append({k: v for k, v in e.items() if k in ("style", "borrow", "effect", "params", "rules")})
     # 不同范围的条目去掉范围后可能相互冲突，用同一套规则检查
@@ -837,8 +859,9 @@ def save_recipe(root: Path, name: str, raw: Any, *, note: str = "", recipe_id: s
         one.pop("params")
     elif one.get("params"):
         one["params"] = kept
-    sel = normalize(root, None, {**merged, "entries": [one] if one else []})
-    res = resolve(root, None, sel)
+    known = _known(root, project)
+    sel = normalize(root, None, {**merged, "entries": [one] if one else []}, known)
+    res = resolve(root, None, sel, known)
     if res["blocked"]:
         raise LookError("LOOK_CONFLICT", "；".join(c["message"] for c in res["conflicts"] if c["block"]), 409)
     with lib.lock(root):

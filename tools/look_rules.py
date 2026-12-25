@@ -11,7 +11,7 @@ from typing import Any
 from tools import look_catalog as cat, look_library as lib, look_taxonomy as tax
 
 LookError = lib.LookError
-REF = re.compile(r"(?P<entry>[VMCDAX]\d{2}-\d{2})(?:@[\d.]+)?|(?P<research>RS-\d{8}-\d{2,4})(?:@(?P<rev>\d+))?")
+REF = re.compile(r"(?P<entry>[VMCDAX]\d{2}-\d{2})(?:@(?P<cat>\d+(?:\.\d+){1,2}))?|(?P<research>RS-\d{8}-\d{2,4})(?:@(?P<rev>\d+))?")
 ONLY_ONE = {"V01": "画法", "V02": "版面风格", "M02": "动态风格", "X01": "整片风格"}  # 同一处只能有一种
 MAX_RULES, MAX_EXCLUDE = 20, 20
 # 规则维度的第一段 → 作品的 10 个维度。认不出就不参与冲突检查
@@ -31,11 +31,12 @@ def say(word: str) -> str:
     return WORDS.get(w.lower().replace("-", "_").replace(" ", "_"), w)
 
 
-def _entry(root: Path, eid: str) -> dict[str, Any]:
-    e = cat.entry(root, eid)
+def _entry(root: Path, eid: str, version: str = "") -> dict[str, Any]:
+    """version 是作品存下时的目录版本；目录以后更新了，旧作品仍按当时那一版。"""
+    e = cat.entry(root, eid, version)
     dims = (tax.libs(root).get(e["lib"]) or {}).get("dims") or []
-    return {"ref": f"{eid}@{cat.load(root)['version']}", "kind": "entry", "lib": e["lib"], "name": e["name"], "basis": "通用方法，不是从某个作品测出来的",
-            "items": [{"id": "r1", "dimension": "", "dims": list(dims), "keep": f"{e['rule']}。", "failure": "", "replace": [], "check": e["example"]}], "exclude": []}
+    return {"ref": f"{eid}@{version or cat.current(root)}", "kind": "entry", "lib": e["lib"], "name": e["name"], "basis": "通用方法，不是从某个作品测出来的",
+            "items": [{"id": "r1", "dimension": "", "dims": list(dims), "keep": f"{e['rule']}。", "failure": "", "replace": [], "check": e["example"]}], "exclude": [], **({"needs": e["needs"]} if e["needs"] else {})}
 
 
 def _research(root: Path, m: re.Match[str], picked: list[str], owner: str) -> dict[str, Any]:
@@ -64,7 +65,7 @@ def freeze(root: Path, raw: Any, *, known: dict[str, dict[str, Any]] | None = No
             raise LookError("INVALID_ID", "规则的编号无效")
         picked = [str(i) for i in x.get("rules") or []]
         try:
-            row = _entry(root, m["entry"]) if m["entry"] else _research(root, m, picked, owner)
+            row = _entry(root, m["entry"], m["cat"] or "") if m["entry"] else _research(root, m, picked, owner)
         except LookError as exc:
             old = (known or {}).get(key({"ref": x["ref"], "items": [{"id": i} for i in picked]}))
             if exc.status != 404 or not old:
@@ -74,6 +75,21 @@ def freeze(root: Path, raw: Any, *, known: dict[str, dict[str, Any]] | None = No
             continue
         out.append({**row, "rules": [i["id"] for i in row["items"]]})
     return out
+
+
+def newest(root: Path, ref: str, owner: str = "local") -> str:
+    """这条规则现在的最新写法。没变过、来源没了，都返回空。"""
+    m = REF.fullmatch(ref)
+    try:
+        if m["entry"]:
+            if (m["cat"] or cat.current(root)) == cat.current(root) or cat.entry(root, m["entry"], m["cat"])["rule"] == cat.entry(root, m["entry"])["rule"]:
+                return ""
+            return f"{m['entry']}@{cat.current(root)}"
+        from tools import research
+        n = research.usable(root, m["research"], owner=owner)["version"]
+        return f"{m['research']}@{n}" if m["rev"] and n > int(m["rev"]) else ""
+    except LookError:
+        return ""
 
 
 def key(row: dict[str, Any]) -> str:

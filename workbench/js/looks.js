@@ -5,8 +5,8 @@ import { detailView } from "./look-detail.js";
 import { getMix, patchMix, clearMix, onMix, toggleBorrow, toggleLock, isEmpty, dropRule } from "./look-mix.js";
 import { openApply } from "./look-apply.js";
 import { discover, memory, params, readParams } from "./look-browse.js";
-import { coverOf, mediaCompare } from "./look-media.js";
-import { entryView } from "./look-catalog.js";
+import { coverOf, mediaCompare, sameTopic, topicNote } from "./look-media.js";
+import { entryView, versusView } from "./look-catalog.js";
 import { captureView } from "./research-capture.js";
 import { labView } from "./research-detail.js";
 
@@ -49,6 +49,7 @@ export async function mountLooks(host, ctx, env) {
   const view = { data, names, ctx, env, cleanups, body, host, memory, edit: (a) => editDialog(view, a) };
   tray(root.querySelector(".lk-tray"), view);
   if (env.embedded && env.d) readParams({ d: env.d }); // 弹层里没有网址，去哪一页直接带进来
+  if (/^[VMCDAX]\d{2}-\d{2}/.test(env.compare || "")) return versusView(view, env.compare.split(","));
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
   if (env.entry) return entryView(view, env.entry);
@@ -75,8 +76,12 @@ function compareView(v, ids) {
   if (!ids.length) return env.go({});
   // 都有样片、又是同一类，才能用同一段文案比；其余并排看示例
   if (!ids.every((i) => data.samples[i] && i[0] === ids[0][0])) {
-    body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>并排看</h1></header><div class="lk-cmpbox"></div></div>`;
-    v.cleanups.push(mediaCompare(body.querySelector(".lk-cmpbox"), ids.map((i) => ({ item: names[i], cover: coverOf(data, names[i]) }))));
+    body.innerHTML = `<div class="lk-compare"><header class="lk-top"><button type="button" class="lk-back" data-a="back">← 返回</button><h1>并排看</h1></header><div class="lk-topic"></div><div class="lk-cmpbox"></div></div>`;
+    sameTopic(ids.map((i) => [i])).then((t) => {
+      if (!body.isConnected || !body.querySelector(".lk-topic")) return;
+      body.querySelector(".lk-topic").innerHTML = ids.length > 1 ? topicNote(t) : "";
+      v.cleanups.push(mediaCompare(body.querySelector(".lk-cmpbox"), ids.map((i, n) => ({ item: names[i], cover: t ? { type: "image", src: t.items[n].url, poster: t.items[n].url, alt: t.items[n].alt, tag: "AI 示例" } : coverOf(data, names[i]) }))));
+    });
     body.onclick = (e) => {
       const b = e.target.closest("button"), s = b?.dataset || {};
       if (s.a === "back") env.go({});

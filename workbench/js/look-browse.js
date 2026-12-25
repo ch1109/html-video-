@@ -170,11 +170,11 @@ export function discover(v, dialogs) {
     const q = input.value.trim(), n = ++seq;
     m.q = input.value.trim(); sync();
     if (inLab()) return draw();
-    // 长句是在描述需求，等按下按钮再推荐；短词和编号边输边找
+    // 短词、编号、整句大白话都边输边找；“给我三个方向”是再进一步，由系统挑好并说理由
     if (!q) { m.found = null; found.replaceChildren(); }
-    if ((!q || q.length > 14) && !m.marks) { hits = extra = null; return draw(); }
+    if (!q && !m.marks) { hits = extra = null; return draw(); }
     try {
-      const r = await looks.list({ q: q.length > 14 ? "" : q, marks: m.marks });
+      const r = await looks.list({ q, marks: m.marks });
       if (n !== seq || !body.isConnected) return;
       hits = r.items; extra = r;
       redraw();
@@ -190,7 +190,7 @@ export function discover(v, dialogs) {
     clearTimeout(wait);
     if (!q) return input.focus();
     if (/^[sent]\d{3,5}$/i.test(q) && v.names[q.toUpperCase()]) return env.go({ id: q.toUpperCase() });
-    try { m.q = q; m.found = await looks.act("recommend", { text: q }); hits = extra = null; drawFound(found, v); redraw(); found.scrollIntoView({ block: "nearest" }); } catch (err) { ctx.toast(err.message, true); }
+    try { m.q = q; [m.found] = await Promise.all([looks.act("recommend", { text: q }), lookup()]); drawFound(found, v); redraw(); found.scrollIntoView({ block: "nearest" }); } catch (err) { ctx.toast(err.message, true); }
   };
   const toggle = (k, x) => { m[k] = m[k].includes(x) ? m[k].filter((y) => y !== x) : [...m[k], x]; };
   body.onclick = async (e) => {
@@ -233,7 +233,7 @@ export function discover(v, dialogs) {
   body.onchange = (e) => { const n = e.target.dataset.facet; if (n) { m.f = m.f.map((x, k) => (k === Number(n) ? e.target.value : x)); sync(); draw(); setTimeout(() => body.querySelector(`[data-facet="${n}"]`)?.focus(), 60); } };
   drawFound(found, v);
   draw();
-  if (m.marks || m.q && m.q.length <= 14) lookup().then(back); else setTimeout(back, ways() ? 80 : 0);
+  if (m.marks || m.q) lookup().then(back); else setTimeout(back, ways() ? 80 : 0);
   function back() { // 从详情回来：回到原来的位置和那张卡片
     const s = scroller(body); if (m.scroll && s) s.scrollTop = m.scroll;
     if (m.focus) { body.querySelector(`[data-open="${m.focus}"], [data-entry="${m.focus}"]`)?.focus({ preventScroll: true }); m.focus = ""; }

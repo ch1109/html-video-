@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -46,6 +47,32 @@ def view(root: Path, aid: str) -> list[dict[str, Any]]:
         out.append({**x, "url": url + x["file"], "poster": url + x["poster"] if x.get("poster") else "", "codeUrl": url + x["code"] if x.get("code") else "", "roleName": ROLES[x["role"]], "missing": not f.is_file(),
                     "sourceName": SOURCES.get(x.get("source"), ""), "licenseName": LICENSES.get(x.get("license"), LICENSES["unknown"])})
     return out
+
+
+_ASK = re.compile(r"画面内容[：:](.+?)(?:横版|竖版|方形|画面里不要|$)", re.S)
+
+
+def same(root: Path, groups: list[list[str]]) -> dict[str, Any] | None:
+    """每一组里各挑一条，找出它们画过的同一个题目，用来公平地比较画法。
+
+    题目名、画面内容的原文和画幅都一样才算；只要有一组没有，就返回空，由页面写明是不同题材。
+    """
+    if not 2 <= len(groups) <= 3 or any(not isinstance(g, list) or len(g) > 20 for g in groups):
+        raise lib.LookError("INVALID_PARAM", "一次比较两到三条")
+    found: list[dict[tuple, tuple[str, dict[str, Any]]]] = []
+    for g in groups:
+        mine: dict[tuple, tuple[str, dict[str, Any]]] = {}
+        for aid in g:
+            for x in view(root, str(aid)):
+                ask = _ASK.search(x.get("prompt") or "")
+                if x["type"] == "image" and not x["missing"] and x["role"] == "example" and x.get("subject") and ask:
+                    mine.setdefault((x["subject"], ask[1].strip(), x["width"], x["height"]), (str(aid), x))
+        found.append(mine)
+    hit = next((k for k in found[0] if all(k in m for m in found[1:])), None)
+    if not hit:
+        return None
+    rows = [m[hit] for m in found]
+    return {"subject": hit[0], "ask": hit[1], "tools": sorted({x.get("tool") or "" for _, x in rows}), "items": [{"id": a, "url": x["url"], "alt": x.get("alt") or "", "width": x["width"], "height": x["height"]} for a, x in rows]}
 
 
 def cover(root: Path, aid: str) -> dict[str, Any] | None:

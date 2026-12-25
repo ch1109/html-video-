@@ -1,5 +1,5 @@
 /** 示例媒体：图片、前后对照、镜头 A/B、视频、试听。卡片、详情和对比共用。这些只是示例，不能换文案。 */
-import { esc } from "./look-api.js";
+import { looks, esc } from "./look-api.js";
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const clock = (s) => (s ? (s < 60 ? `${Math.round(s * 10) / 10} 秒` : `${Math.floor(s / 60)} 分 ${Math.round(s % 60)} 秒`) : "");
@@ -35,6 +35,10 @@ export function hoverPlay(host) {
   host.addEventListener("click", click, true);
   return () => { stop(); host.removeEventListener("pointerover", over); host.removeEventListener("pointerout", out); host.removeEventListener("click", click, true); };
 }
+
+/** 并排比较时要说清楚：是同一个题目，还是各画各的。groups 每组是一条做法的候选作品。 */
+export const sameTopic = (groups) => (groups.length < 2 || groups.some((g) => !g.length) ? Promise.resolve(null) : looks.act("same", { groups }).then((r) => r.match).catch(() => null));
+export const topicNote = (t) => (t ? `<p class="lk-differ is-same"><b>同一题目：${esc(t.subject)}。</b>题目原文和画幅一样，各由 AI 画一次。构图是它自己定的，会有出入，重点看画法。</p>` : `<p class="lk-differ"><b>当前为不同题材。</b>内容各不相同，只能用来认做法，不能直接比谁更好看。</p>`);
 
 const credit = (x) => [x.sourceName, x.tool && `工具：${x.tool}`, x.licenseName].filter(Boolean).join("。") + "。";
 

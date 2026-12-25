@@ -1,19 +1,22 @@
 """创作灵感目录 2.1（S34）：34 库、393 条目、12 个任务入口，以及条目和现有资产的对应关系。
 
 条目号（V01-01）只表示分类，资产号（S/E/N/T）才是具体内容，两者分开存：
-  library/catalog/2.1.json     目录本身，由 scripts/s34_catalog.py 从开发包生成
+  library/catalog/2.1.json     目录本身，由 scripts/s34_catalog.py 从开发包生成。以后每次更新另存一个版本号
+  library/catalog/needs.txt    哪些做法要先备好什么材料
   library/catalog/links.txt    条目 ↔ 资产，每行：条目 资产 demo|near 说明
 没有对应资产的条目照实显示“样例待制作”，不拿相近的冒充。
 """
 from __future__ import annotations
 
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from tools import look_library as lib, look_taxonomy as tax
 
 ENTRY_RE = re.compile(r"[VMCDAX]\d{2}-\d{2}")
+BASELINE = "2.1"
 ROLES = {"demo": "直接示范", "near": "相近参考"}
 _CACHE: dict[str, tuple[int, Any]] = {}
 
@@ -32,12 +35,29 @@ def _cached(f: Path, build: Any, empty: Any) -> Any:
     return hit[1]
 
 
-def load(root: Path) -> dict[str, Any]:
-    return _cached(folder(root) / "2.1.json", lambda f: lib.read_json(f, {}) or {}, {})
+def current(root: Path) -> str:
+    """正在用的目录版本。发布新版时改开关文件里的 catalog，旧版本文件留着，旧作品照旧读得到。"""
+    v = str(_cached(folder(root) / "switch.json", lambda f: lib.read_json(f, {}) or {}, {}).get("catalog") or "")
+    return v if re.fullmatch(r"\d+(\.\d+){1,2}", v) and (folder(root) / f"{v}.json").is_file() else BASELINE
 
 
-def entries(root: Path) -> dict[str, dict[str, Any]]:
-    return {e["id"]: e for e in load(root).get("entries") or []}
+def load(root: Path, version: str = "") -> dict[str, Any]:
+    if version and not re.fullmatch(r"\d+(\.\d+){1,2}", version):
+        raise lib.LookError("INVALID_ID", "目录版本无效")
+    return _cached(folder(root) / f"{version or current(root)}.json", lambda f: lib.read_json(f, {}) or {}, {})
+
+
+def entries(root: Path, version: str = "") -> dict[str, dict[str, Any]]:
+    return {e["id"]: e for e in load(root, version).get("entries") or []}
+
+
+def _needs(root: Path) -> dict[str, str]:
+    return _cached(folder(root) / "needs.txt", lambda f: dict(x.split(None, 1) for x in f.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")), {})
+
+
+def needs(root: Path, eid: str) -> str:
+    """用这种做法之前手上要先有什么。空的就是用现有内容就能做。"""
+    return _needs(root).get(eid, "")
 
 
 def _parse_links(f: Path) -> list[dict[str, str]]:
@@ -90,20 +110,20 @@ def browse(root: Path) -> dict[str, Any]:
     for x in links(root):
         linked.setdefault(x["entry"], []).append({"id": x["asset"], "role": x["role"], "note": x["note"]})
     order = {"demo": 0, "near": 1}
-    rows = [{**e, "links": sorted(linked.get(e["id"], []), key=lambda r: order[r["role"]]), "status": status(linked.get(e["id"], []))} for e in d["entries"]]
+    rows = [{**e, "links": sorted(linked.get(e["id"], []), key=lambda r: order[r["role"]]), "needs": needs(root, e["id"]), "status": status(linked.get(e["id"], []))} for e in d["entries"]]
     return {"version": d["version"], "groups": d["groups"], "libraries": d["libraries"], "entries": rows, "tasks": d["tasks"], "common": d["common"],
             "measured": d["measured"], "illustration": d["illustration"], "missing": d["missing"], "fields": fields(root), "statusNames": STATUS, "roleNames": ROLES}
 
 
-def entry(root: Path, eid: str) -> dict[str, Any]:
-    e = entries(root).get(eid or "")
+def entry(root: Path, eid: str, version: str = "") -> dict[str, Any]:
+    e = entries(root, version).get(eid or "")
     if not e:
         raise lib.LookError("ENTRY_NOT_FOUND", f"目录里没有 {eid}", 404)
-    L = next(x for x in load(root)["libraries"] if x["id"] == e["lib"])
+    L = next(x for x in load(root, version)["libraries"] if x["id"] == e["lib"])
     rows = [{k: x[k] for k in ("asset", "role", "note", "basis")} for x in links(root) if x["entry"] == eid]
     return {**e, "library": {k: L[k] for k in ("id", "name", "intro", "boundary")},
             "fields": [{"name": f["name"], "value": v} for f, v in zip(L["facets"], e["values"])],
-            "advanced": L["advanced"], "links": rows, "status": status([{"role": r["role"]} for r in rows])}
+            "advanced": L["advanced"], "links": rows, "needs": needs(root, eid), "status": status([{"role": r["role"]} for r in rows])}
 
 
 def history(root: Path, q: str) -> list[dict[str, Any]]:
@@ -115,21 +135,35 @@ def history(root: Path, q: str) -> list[dict[str, Any]]:
             for x in load(root).get("illustration") or [] if q and (q == rec.norm(x["name"]) or len(q) > 1 and q in rec.norm(x["name"]))]
 
 
-def find(root: Path, q: str, limit: int = 12) -> list[dict[str, Any]]:
-    """按名称、编号、观察依据和插画旧名找条目。名称命中排最前。"""
+def find(root: Path, q: str, limit: int = 12, assets: list[str] | None = None) -> list[dict[str, Any]]:
+    """按名称、编号、观察依据和插画旧名找条目，名称命中排最前。
+
+    assets 是同一句话搜到的作品，按相关度排好。整句大白话往往对不上条目的字面，就用最像的几件作品示范了什么做法来补。
+    “不要什么”只用来排除，不当成要找的词。
+    """
     from tools import look_recommend as rec
-    q = rec.norm(str(q or "").strip())
+    q = str(q or "")
+    ban = rec.concepts_in(" ".join(m[0] for m in rec.NEGATION.finditer(q)))
+    q = rec.norm(rec.NEGATION.sub(" ", q).strip())
     if not q:
         return []
+    near = {a: n for n, a in enumerate((assets or [])[:6])}
+    shown: dict[str, int] = {}
+    for x in links(root):
+        if x["role"] == "demo" and x["asset"] in near:
+            shown[x["entry"]] = max(shown.get(x["entry"], 0), 12 - near[x["asset"]])
     terms, old = [t for t in re.split(r"[\s,，、]+", q) if t], {}
     for x in load(root).get("illustration") or []:
         if x["entry"]:
             old.setdefault(x["entry"], []).append(rec.norm(x["name"]))
+    every, pairs = load(root).get("entries") or [], lambda t: {t[i:i + 2] for i in range(len(t) - 1)}
+    common = Counter(b for e in every for b in pairs(rec.norm(e["name"])))
+    said = {b for t in terms for b in pairs(t) if 0 < common[b] <= 6}  # “蓝色绘本封面”和“彩铅绘本”只共用“绘本”两个字，也算找到
     out = []
-    for e in load(root).get("entries") or []:
+    for e in every:
         name, body = rec.norm(e["name"]), rec.norm(f"{e['rule']} {e['example']} {' '.join(e['values'])}")
-        score = sum(100 if t == e["id"].lower() else 40 if t == name else 30 if t in old.get(e["id"], []) else 14 if t in name or len(name) > 1 and name in t else 4 if t in body else 0 for t in terms)
-        if score:
+        score = sum(100 if t == e["id"].lower() else 40 if t == name else 30 if t in old.get(e["id"], []) else 14 if t in name or len(name) > 1 and name in t else 4 if t in body else 0 for t in terms) + shown.get(e["id"], 0) + 6 * len(said & pairs(name))
+        if score and not (ban and ban & rec.concepts_in(rec.NEGATION.sub(" ", f"{name} {body}"))):
             out.append((score, e))
     out.sort(key=lambda r: (-r[0], r[1]["id"]))
     return [{"id": e["id"], "name": e["name"], "lib": e["lib"], "rule": e["rule"], "score": s} for s, e in out[:limit]]
@@ -144,6 +178,7 @@ def prompt(root: Path, eid: str, task: str = "") -> dict[str, str]:
         f"【做法】{e['name']}：{e['rule']}",
         f"【怎么算做到】照这个例子想一遍：{e['example']}",
         "【关键点】" + "；".join(f"{f['name']}：{f['value']}" for f in e["fields"]),
+        *([f"【先准备】{e['needs']}。没有就先停下来问我，不要编造，也不要用别的画面冒充。"] if e["needs"] else []),
         "【不要】不要把例子里的主体、文字和颜色一起搬过来；上面没写到的地方按本次内容决定。",
         "【交付】先做最能看出这个做法的一段，自己看过再继续；没做到的地方照实说。"])
     return {"id": eid, "name": e["name"], "text": re.sub(r"\n{2,}", "\n", text), "basis": "方法说明，不是从某个作品测出来的"}
@@ -274,6 +309,7 @@ def check(root: Path) -> list[str]:
         if (x["entry"], x["asset"]) in seen:
             out.append(f"对应关系重复：{x['entry']} {x['asset']}")
         seen.add((x["entry"], x["asset"]))
+    out += [f"要准备的材料指向不存在的 {i}" for i in _needs(root) if i not in every]
     known = {x["id"]: x.get("values") for x in [*d["common"], *d["measured"]]}
     for i, row in _cached(folder(root) / "marks.txt", _parse_marks, {}).items():
         if i not in assets:
