@@ -403,7 +403,7 @@ def test_pictures_are_only_ordered_for_researched_words(env):
     root, work = env
     before_wants = jobs._picture_wants(root)
     all_terms = atlas.terms(root)
-    assert before_wants and all(all_terms[i["term"]]["state"] == "own" for i in before_wants)
+    assert before_wants and all(all_terms[i["term"]]["state"] in ("own", "variant") for i in before_wants)
     assert "清线风格" in [i["name"] for i in before_wants]
     raw_name = next(t["name"] for t in all_terms.values() if t["state"] == "raw")
     assert raw_name not in [i["name"] for i in before_wants]

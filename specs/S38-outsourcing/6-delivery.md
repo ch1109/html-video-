@@ -15,10 +15,11 @@
 
 | 模板 | 用于 |
 |---|---|
+| `kit/2-terms.md` | 补全核心词条（`Fxx-2`） |
 | `kit/3-page.md` | 详情文案 |
 | `kit/4-asset.md` | 图片、网页样片、对照、声音 |
-| `kit/5-classify.md` | 重新归类 |
-| `kit/6-blind-test.md` | 盲测 |
+| `kit/5-classify.md` | 重新归类（`Fxx-3`） |
+| `kit/6-blind-test.md` | 盲测（`Fxx-5`） |
 
 词条考据、标特征、找作品、查开源、做样片沿用仓库现有模板和 `tools/look_intake.py next`，不另写一套。
 
@@ -29,7 +30,7 @@
 - 全部写完后，最后新建 `完成.txt`。没有它就当作还没做完。
 - 返工交到同一位置，旧文件由主 Agent 先移到 `审核结果/原件/`。
 
-F 和 T 开头的任务是新格式，现有扫描程序不认识。M3 做完前由主 Agent 手工检查，不走自动导入。
+F 和 T 开头的任务现已由 M3（`tools/look_intake_ft.py`）接入统一自动校验、双模型对账、幂等导入与底稿快照撤回，通过 `tools/look_intake.py ft <scan|accept|reconcile|rollback>` 执行，导入台账记入 `library/production/ft_ledger.json`，底稿留存在 `library/production/rolled-back/`。
 
 ## 验收清单
 
@@ -84,3 +85,92 @@ F 和 T 开头的任务是新格式，现有扫描程序不认识。M3 做完前
 返工单照这个写：
 
 > 任务 T10-1，N079：讲法二第 3 步说“邻居早就知道”，事实里没有这一条。请删掉，或把它加进事实并让讲法一也用到。其余 3 条已通过，不要改动。
+
+---
+
+## 全自产 Swarm 闭环实操规范与 `ft` CLI 速查
+
+自 `F09`（转场）与 `F18`（选题、脚本与叙事）首轮跑通后，新领域五步闭环统一遵循「**职责隔离 + 异构双模型对账 + 冷启动盲测 + 单点幂等入库**」模式：
+
+- **写入边界**：生产成员仅写各自独占交付目录（`灵感库内容生产/任务/.../交付/`），严禁直接修改仓库代码、`library/` 或执行 `ft accept` / `git commit`；所有盲审、自动校验、导入、全量回归与本地提交均由独立验证员统一收口。
+- **单领域全链路步骤与硬门禁**：
+
+### 1. `Fxx-2` 补全核心词条（`kind: terms`）
+- **规范依据**：严格遵循 `kit/2-terms.md` 与 `tools/look_intake_ft.py::scan_terms`。
+- **交付位置**：`灵感库内容生产/任务/F<fid>_<领域>/2/交付/{词条.json, 完成.txt}`。
+- **核心门禁**：
+  - 须在 `Fxx-1` 导入并确认 `library/atlas/<fid>.json` 后启动；
+  - 仅接受 `独立` / `变体` / `别名` 三种结论；维度键名与取值严格对齐 `atlas/<fid>.json` 的 `axes`；
+  - 独立/变体词：`一句话 <= 60` 字且两两相似度 `<= 0.85`、`可辨认的特征` 3–5 条且每条 `<= 25` 字、`容易混.差在哪 >= 6` 字、`通用提示词 >= 2` 个 `【变量】`、至少 **2 个不同网站域名**实测可访问来源；
+  - 盲审须执行倒序抽查末尾词条 + 抽验 `>= 20%` 不同域名来源 HTTP 200 及正文匹配，并将 `变体/别名/移走/证据不足` 单列知悉。
+- **导入特性**：`import_terms` 在扫描前先按原始 JSON 摘要判幂等，顺序分配全局唯一 `Wxxxx`（支持同批变体/别名指向同批新建独立词），写盘受锁保护并记录快照支持 `rollback`。
+
+### 2. `Fxx-3` 异构双模型背靠背重归类（`kind: classify`）
+- **双模型隔离**：将同一份已确认分类方案与全量待归类清单（由 `tools.look_intake_ft._field_existing_ids(Path('.'), fid)` 导出）分别发给**两个不同模型**（如模型 A：Gemini；模型 B：Claude），冷启动独立输出至：
+  - `任务/F<fid>_<领域>/3/模型A/交付/{归类.json, 完成.txt}`
+  - `任务/F<fid>_<领域>/3/模型B/交付/{归类.json, 完成.txt}`
+  - 两端互不可读，严禁在消息板贴逐条归类结果。
+- **硬门禁与仲裁**：
+  1. 两份交付须先各自通过 `ft scan ... --kind classify --field <fid>`，强制保证 **ID 100% 集合守恒**（不漏、不增、不改号）；
+  2. 运行 `ft reconcile` 自动对账，**主位置一致率硬门禁 `>= 80%`**。若任一领域 `< 80%`，**严禁私自改分或放行**，立即上报分歧分布并先修订分类规则；
+  3. 达到 `>= 80%` 后，验证员对全部**分歧项**与**拿不准项**逐条回查原条目画面/描述并裁定，产出审定版 `任务/F<fid>_<领域>/3/交付/{归类.json, 对账报告.md, 完成.txt}`（留存完整对账统计、逐条仲裁理由、方案放不下项与建议改名清单）；
+  4. 审定版通过 `ft scan F<fid>-3` 后执行 `ft accept F<fid>-3`，落盘 `library/atlas/classify-<fid>.json`。
+
+### 3. `Fxx-5` 冷启动双组盲测（`kind: blind`）
+- **题本准备与防作弊隔离**：
+  - **甲组（大白话检索，20 题）**：直接使用 `Fxx-1` 导入时自动冻结的 `library/atlas/asks-<fid>.json`，**严禁事后改题凑分**（`scan_blind` 强制比对 20 题 `Counter` 完全一致）；
+  - **乙组（易混遮名辨认，10 组）**：由验证员从最终词表挑选 10 组真实容易混淆的词条对（20 词互不重复），生成仅含遮名后 `一句话` + `可辨认的特征` 与打乱顺序候选词名池的题本 `任务/F<fid>_<领域>/5/题目_遮名.md`，同时将真实答案 `{"1": ["词A", "词B"], ...}` 密存到 `灵感库内容生产/审核结果/F<fid>-5_key.json`；
+  - **冷启动盲测员**：必须由未参与过该领域研究/写词/归类的全新会话担任，只允许读取 `asks-<fid>.json` 与 `题目_遮名.md`，绝对禁止读取 `library/atlas/<fid>.json`、`审核结果/` 或 `1/2/3` 阶段目录，输出 `任务/F<fid>_<领域>/5/交付/{盲测.json, 完成.txt}`。
+- **自动跑分与双门禁**：
+  - 由验证员调用 `tools.look_intake_ft.scan_blind(Path('.'), folder, field_id=fid, answer_key=key)` 跑分；
+  - **双门禁**：甲组 **Top-5 命中 `>= 16/20`**，且乙组 **易混遮名辨认 `>= 8/10`**；
+  - 若 `top5Hits < 16` 但辨认 `>= 8/10`，绝不改冻结题，仅允许做最多 1 轮词条 `plain`（大白话说法）/别名补强后重测；若辨认 `< 8/10`，直接上报错题对重构易混词特征；
+  - 双达标后执行 `ft accept F<fid>-5`，落盘 `library/atlas/blind-<fid>.json`。
+
+### 4. `ft` CLI 常用命令速查
+
+所有命令均在仓库根目录 `/Users/chch/Desktop/视频创作系统/AI_Video_Studio_V2.2` 下执行（自动定位同级 `../灵感库内容生产` 目录，支持 `research` / `terms` / `classify` / `blind` / `story` / `cut_camera` / `page` / `asset` 共 8 类格式）：
+
+```bash
+# 1. 校验交付（按任务号自动定位，或显式传交付目录与 --kind/--field）
+.venv/bin/python tools/look_intake.py ft scan F09-1
+.venv/bin/python tools/look_intake.py ft scan F09-2
+.venv/bin/python tools/look_intake.py ft scan ../灵感库内容生产/任务/F09_转场/3/模型A/交付 --kind classify --field 09
+.venv/bin/python tools/look_intake.py ft scan F09-3
+.venv/bin/python tools/look_intake.py ft scan F09-5
+
+# 2. 异构双模型归类自动对账（默认门禁 0.80）
+.venv/bin/python tools/look_intake.py ft reconcile \
+  ../灵感库内容生产/任务/F09_转场/3/模型A/交付 \
+  ../灵感库内容生产/任务/F09_转场/3/模型B/交付 \
+  --field 09 --threshold 0.80
+
+# 3. 幂等导入（自动拍底稿快照并记入 library/production/ft_ledger.json）
+.venv/bin/python tools/look_intake.py ft accept F09-1
+.venv/bin/python tools/look_intake.py ft accept F09-2
+.venv/bin/python tools/look_intake.py ft accept F09-3
+.venv/bin/python tools/look_intake.py ft accept F09-5
+
+# 4. 整批无损撤回（仅在入库后未被人工改动时允许，否则提示冲突防误覆）
+.venv/bin/python tools/look_intake.py ft rollback F09-2
+```
+
+---
+
+## 本轮已验证的工程与生产踩坑经验（M2 / M3 / M4 与 F09 / F18 / G26）
+
+后续扩域（波次 1–5）与代码迭代必须复用以下已踩实并修复的防线：
+
+1. **M2 多领域防串库（补图队列严格限领域 `01`）**：在 `library/taxonomy.json` 为非 `01` 领域开启 `"atlas": true` 后，`tools/look_jobs.py` 中的 `_picture_wants` 与 `_picture_item` 必须显式过滤 `field == "01"`，否则会把转场、叙事等非图片领域词条误塞进图片补图生产队列。
+2. **M2 词条校验收紧（领域 `01` 的 `near` 不放宽）**：`tools/look_atlas.py::clean` 仅允许非 `01` 领域（`t["field"] != "01"`）在 `near` 中暂缺目标词 `id`（以便锚点词阶段指向尚未入库的待补词）；领域 `01` 不得因存在 `sourceKey` 而跳过 `near.id` 强校验。
+3. **持续扩库下的测试夹具泛化**：测试中不要写死新领域初始锚点数（如 `len(terms) == 16` 或 `== 20`），否则执行 `Fxx-2` 补词后单测必然误报失败；应改为下界断言（`>= 16` / `>= 20`）并与 `status.total` 动态交叉核对。
+4. **M3 / M4 切点与新格式 4 处强契约**：
+   - `rhythm`（节奏多切点）必须提供 `cuts` 且至少 **2 个严格递增**的片长内秒数；
+   - `na`（不适用切点）必须拒绝任何非空的 `at` / `cuts` / `sound`，禁止边标 `na` 边写秒数；
+   - `import_cut_camera` 严禁吞掉 `pages.clean()` 抛出的校验异常，必须原样暴露 Schema 违规；
+   - `cut.note` 与 `camera.note` 上限统一为 **`<= 120` 字**，且 `通用提示词 >= 2 个【变量】` 在新旧两套扫描器（`look_intake.py` 与 `look_intake_ft.py`）保持一致。
+5. **考据与来源真实性防线（F09-2 / F18-2 / G26 实战）**：
+   - 严禁写入搜索工具重定向中转链接或同域双链，所有保留词须实测 `>= 2` 个不同域名直链 HTTP 200 并核对正文义项；
+   - 主动排除百科重定向合并词（应判 `变体`/`别名`）与同名异义词条（如语言/音乐/符号学义项），并在 `没做到的` 里如实披露受 403/反爬限制的站点处理方式；
+   - 严守单条特征 `<= 25` 字、一句话防高相似（`> 0.85`）、零空话禁词与零 `……` 残留，全量完成后务必倒序抽查末尾 10 条。
+6. **合并入库前的终局回归门禁**：每轮新领域/新功能收口前，必须全绿跑通四项：① `pytest tests/test_look_*.py -q`、② `.venv/bin/python tools/look_atlas.py check`、③ `look_taxonomy.check()`、④ 独立测试端口真机 E2E（如 `e2e_looks.mjs --only=atlas`），通过后再做单次干净本地提交（未获明确指令绝不 `push`）。
