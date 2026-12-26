@@ -83,15 +83,17 @@ def test_task_re_and_infer_kind(tmp_path):
 # ---------------------------------------------------------------- 3. grade_notes 通道
 
 def test_grade_notes_scan_import_rollback(root, tmp_path):
-    good = tmp_path / "任务/T05-notes/交付"
+    # 使用独立测试 task_id，避免与主仓已真实入库的 T05-notes 冲突
+    orig_notes = pages.build(root, "N007")["gradeNotes"]
+    good = tmp_path / "任务/T05-notes-test/交付"
     good.mkdir(parents=True)
     (good / "完成.txt").write_text("ok", "utf-8")
     payload = {
-        "任务": "T05-notes",
+        "任务": "T05-notes-test",
         "条目": [{
             "编号": "N007",
             "gradeNotes": {
-                "summary": "暗部压冷、高光暖亮，轮廓清晰。",
+                "summary": "测试暗部压冷、高光暖亮，轮廓清晰。",
                 "checks": [
                     {"zone": "shadow", "label": "暗部", "before": "中性灰", "after": "微青冷"},
                     {"zone": "highlight", "label": "高光", "before": "发白", "after": "偏暖"},
@@ -100,55 +102,57 @@ def test_grade_notes_scan_import_rollback(root, tmp_path):
         }],
     }
     (good / "条目.json").write_text(json.dumps(payload, ensure_ascii=False), "utf-8")
-    res = ft.scan(root, tmp_path, "T05-notes")
+    res = ft.scan(root, tmp_path, "T05-notes-test")
     assert res["kind"] == "grade_notes" and res["ok"] is True
 
-    r1 = ft.import_grade_notes(root, good, task_id="T05-notes")
+    r1 = ft.import_grade_notes(root, good, task_id="T05-notes-test")
     assert r1[0]["done"] is True and r1[0]["same"] is False
-    r2 = ft.import_grade_notes(root, good, task_id="T05-notes")
+    r2 = ft.import_grade_notes(root, good, task_id="T05-notes-test")
     assert r2[0]["done"] is True and r2[0]["same"] is True
-    assert pages.build(root, "N007")["gradeNotes"]["checks"][0]["zone"] == "shadow"
+    assert pages.build(root, "N007")["gradeNotes"]["summary"] == "测试暗部压冷、高光暖亮，轮廓清晰。"
 
-    rb = ft.rollback(root, "T05-notes")
+    rb = ft.rollback(root, "T05-notes-test")
     assert rb and all(x["done"] for x in rb)
-    assert pages.build(root, "N007")["gradeNotes"] is None
+    assert pages.build(root, "N007")["gradeNotes"] == orig_notes
 
     # 反例：非法 zone
     payload["条目"][0]["gradeNotes"]["checks"][0]["zone"] = "sky"
     (good / "条目.json").write_text(json.dumps(payload, ensure_ascii=False), "utf-8")
-    assert ft.scan_grade_notes(root, good, task_id="T05-notes")["ok"] is False
+    assert ft.scan_grade_notes(root, good, task_id="T05-notes-test")["ok"] is False
 
 
 # ---------------------------------------------------------------- 4. template_meta 通道
 
 def test_template_meta_scan_import_rollback_and_negatives(root, tmp_path):
-    good = tmp_path / "任务/T12-meta/交付"
+    # 使用独立测试 task_id，避免与主仓已真实入库的 T12-meta 冲突
+    orig_meta = pages.build(root, "S002")["templateMeta"]
+    good = tmp_path / "任务/T12-meta-test/交付"
     good.mkdir(parents=True)
     (good / "完成.txt").write_text("ok", "utf-8")
     meta = {
-        "slots": [{"key": "headline", "label": "主标题", "effect": "顶部两行大字", "example": "每千元/少一百"}],
+        "slots": [{"key": "headline", "label": "主标题", "effect": "测试顶部两行大字", "example": "每千元/少一百"}],
         "locked": ["12 栏网格线与红黑白配色"],
         "deps": ["DOM 与内置字体"],
-        "outputNote": "支持 16:9/9:16/1:1，时长 8 秒。",
+        "outputNote": "测试支持 16:9/9:16/1:1，时长 8 秒。",
     }
-    (good / "条目.json").write_text(json.dumps({"任务": "T12-meta", "条目": [{"编号": "S002", "templateMeta": meta}]}, ensure_ascii=False), "utf-8")
+    (good / "条目.json").write_text(json.dumps({"任务": "T12-meta-test", "条目": [{"编号": "S002", "templateMeta": meta}]}, ensure_ascii=False), "utf-8")
 
-    res = ft.scan(root, tmp_path, "T12-meta")
+    res = ft.scan(root, tmp_path, "T12-meta-test")
     assert res["kind"] == "template_meta" and res["ok"] is True
 
-    r1 = ft.import_template_meta(root, good, task_id="T12-meta")
+    r1 = ft.import_template_meta(root, good, task_id="T12-meta-test")
     assert r1[0]["done"] is True and r1[0]["same"] is False
     # 确保既有 layoutCompare 未被覆盖
     p = pages.build(root, "S002")
-    assert p["templateMeta"]["slots"][0]["key"] == "headline"
+    assert p["templateMeta"]["outputNote"] == "测试支持 16:9/9:16/1:1，时长 8 秒。"
     assert p["layoutCompare"] is not None
 
-    r2 = ft.import_template_meta(root, good, task_id="T12-meta")
+    r2 = ft.import_template_meta(root, good, task_id="T12-meta-test")
     assert r2[0]["same"] is True
 
-    rb = ft.rollback(root, "T12-meta")
+    rb = ft.rollback(root, "T12-meta-test")
     assert rb and all(x["done"] for x in rb)
-    assert pages.build(root, "S002")["templateMeta"] is None
+    assert pages.build(root, "S002")["templateMeta"] == orig_meta
 
     # 反例 1：不存在的 key
     bad_key = {"slots": [{"key": "no_such_param", "label": "错", "effect": "e", "example": "x"}], "locked": [], "deps": [], "outputNote": "n"}
