@@ -24,6 +24,16 @@
       "name": "写详情页（试产）",
       "priority": "高",
       "open": true
+    },
+    "23": {
+      "name": "词条考据（试产）",
+      "priority": "高",
+      "open": true
+    },
+    "24": {
+      "name": "给图标特征（试产）",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -189,6 +199,363 @@
         {
           "target": "S039",
           "name": "剪纸层叠"
+        }
+      ],
+      "who": "Gemini"
+    },
+    {
+      "id": "G2301",
+      "batch": 23,
+      "type": "term",
+      "lib": "",
+      "title": "素描与线描",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0069",
+          "name": "铅笔素描",
+          "sub": "B01"
+        },
+        {
+          "target": "W0070",
+          "name": "炭笔素描",
+          "sub": "B01"
+        },
+        {
+          "target": "W0071",
+          "name": "炭精条绘画",
+          "sub": "B01"
+        },
+        {
+          "target": "W0072",
+          "name": "钢笔画",
+          "sub": "B01"
+        },
+        {
+          "target": "W0073",
+          "name": "针管笔画",
+          "sub": "B01"
+        },
+        {
+          "target": "W0074",
+          "name": "圆珠笔画",
+          "sub": "B01"
+        },
+        {
+          "target": "W0075",
+          "name": "银尖笔画",
+          "sub": "B01"
+        },
+        {
+          "target": "W0076",
+          "name": "白描",
+          "sub": "B01"
+        },
+        {
+          "target": "W0077",
+          "name": "单线描绘",
+          "sub": "B01"
+        },
+        {
+          "target": "W0078",
+          "name": "连续线描",
+          "sub": "B01"
+        },
+        {
+          "target": "W0079",
+          "name": "交叉排线",
+          "sub": "B01"
+        },
+        {
+          "target": "W0080",
+          "name": "点描",
+          "sub": "B01"
+        },
+        {
+          "target": "W0081",
+          "name": "速写",
+          "sub": "B01"
+        },
+        {
+          "target": "W0082",
+          "name": "建筑线稿",
+          "sub": "B01"
+        },
+        {
+          "target": "W0083",
+          "name": "工业设计手稿",
+          "sub": "B01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2302",
+      "batch": 23,
+      "type": "term",
+      "lib": "",
+      "title": "互联网与亚文化美学",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0470",
+          "name": "Y2K",
+          "sub": "J02"
+        },
+        {
+          "target": "W0471",
+          "name": "Frutiger Aero",
+          "sub": "J02"
+        },
+        {
+          "target": "W0472",
+          "name": "蒸汽波",
+          "sub": "J02"
+        },
+        {
+          "target": "W0473",
+          "name": "合成波",
+          "sub": "J02"
+        },
+        {
+          "target": "W0474",
+          "name": "复古波",
+          "sub": "J02"
+        },
+        {
+          "target": "W0475",
+          "name": "梦核",
+          "sub": "J02"
+        },
+        {
+          "target": "W0476",
+          "name": "怪核",
+          "sub": "J02"
+        },
+        {
+          "target": "W0477",
+          "name": "阈限空间",
+          "sub": "J02"
+        },
+        {
+          "target": "W0478",
+          "name": "儿童核",
+          "sub": "J02"
+        },
+        {
+          "target": "W0479",
+          "name": "仙子核",
+          "sub": "J02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2401",
+      "batch": 24,
+      "type": "mark",
+      "lib": "",
+      "title": "造型 24 张",
+      "goal": "看图判断每张画的造型属于哪一种，让用户能按造型找到它",
+      "items": [
+        {
+          "target": "N001",
+          "name": "复古欧洲绘本插画"
+        },
+        {
+          "target": "S005",
+          "name": "扁平插画"
+        },
+        {
+          "target": "S011",
+          "name": "单线条"
+        },
+        {
+          "target": "S012",
+          "name": "赛博朋克"
+        },
+        {
+          "target": "S017",
+          "name": "太空科幻"
+        },
+        {
+          "target": "S023",
+          "name": "8 位像素"
+        },
+        {
+          "target": "S024",
+          "name": "16 位街机"
+        },
+        {
+          "target": "S025",
+          "name": "蒸汽波"
+        },
+        {
+          "target": "S026",
+          "name": "合成器浪潮"
+        },
+        {
+          "target": "S027",
+          "name": "VHS 录像带"
+        },
+        {
+          "target": "S035",
+          "name": "黑板粉笔"
+        },
+        {
+          "target": "S036",
+          "name": "铅笔素描"
+        },
+        {
+          "target": "S037",
+          "name": "水彩晕染"
+        },
+        {
+          "target": "S038",
+          "name": "蜡笔童画"
+        },
+        {
+          "target": "S039",
+          "name": "剪纸层叠"
+        },
+        {
+          "target": "S042",
+          "name": "版画木刻"
+        },
+        {
+          "target": "S043",
+          "name": "毛毡布艺"
+        },
+        {
+          "target": "S044",
+          "name": "折纸"
+        },
+        {
+          "target": "S045",
+          "name": "水墨写意"
+        },
+        {
+          "target": "S046",
+          "name": "工笔重彩"
+        },
+        {
+          "target": "S048",
+          "name": "剪纸窗花"
+        },
+        {
+          "target": "S049",
+          "name": "皮影戏"
+        },
+        {
+          "target": "S050",
+          "name": "敦煌壁画"
+        },
+        {
+          "target": "S051",
+          "name": "青花瓷"
+        }
+      ],
+      "who": "Gemini"
+    },
+    {
+      "id": "G2402",
+      "batch": 24,
+      "type": "mark",
+      "lib": "",
+      "title": "造型 23 张",
+      "goal": "看图判断每张画的造型属于哪一种，让用户能按造型找到它",
+      "items": [
+        {
+          "target": "S053",
+          "name": "浮世绘"
+        },
+        {
+          "target": "S055",
+          "name": "低多边形"
+        },
+        {
+          "target": "S056",
+          "name": "等距微缩"
+        },
+        {
+          "target": "S057",
+          "name": "黏土 3D"
+        },
+        {
+          "target": "S059",
+          "name": "体素积木"
+        },
+        {
+          "target": "S060",
+          "name": "纸艺立体书"
+        },
+        {
+          "target": "S062",
+          "name": "超现实梦境"
+        },
+        {
+          "target": "S084",
+          "name": "抽象表现"
+        },
+        {
+          "target": "S087",
+          "name": "超现实拼贴"
+        },
+        {
+          "target": "S095",
+          "name": "热血漫画"
+        },
+        {
+          "target": "S098",
+          "name": "暗黑哥特"
+        },
+        {
+          "target": "S122",
+          "name": "点彩成画"
+        },
+        {
+          "target": "S129",
+          "name": "漂浮空岛"
+        },
+        {
+          "target": "S135",
+          "name": "卡通渲染田园"
+        },
+        {
+          "target": "S138",
+          "name": "旋转微缩星球"
+        },
+        {
+          "target": "S145",
+          "name": "毛绒玩偶世界"
+        },
+        {
+          "target": "S156",
+          "name": "温馨等距房间"
+        },
+        {
+          "target": "S161",
+          "name": "卡通三渲二"
+        },
+        {
+          "target": "S168",
+          "name": "复古街机竞速"
+        },
+        {
+          "target": "S170",
+          "name": "像素地牢"
+        },
+        {
+          "target": "S179",
+          "name": "水墨武侠闯关"
+        },
+        {
+          "target": "S208",
+          "name": "轴测剖屋"
+        },
+        {
+          "target": "S218",
+          "name": "铅笔工程簿"
         }
       ],
       "who": "Gemini"

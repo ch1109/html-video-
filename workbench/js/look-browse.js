@@ -145,7 +145,7 @@ export function discover(v, dialogs) {
     const own = tax.libs.filter((x) => (m.g ? x.group === m.g : x.domain === m.d)), chip = (k, x, n, on) => `<button type="button" data-${k}="${x}" aria-pressed="${on}">${n}</button>`;
     const num = (x) => `${esc(x.name)} <small>${tally[x.code] || "仅做法"}</small>`, lib = libs[m.l] || (own.length === 1 && !["mine", "front"].includes(m.d) ? own[0] : null);
     if (lib && !m.l) m.l = lib.code;
-    const doors = m.d === "craft" && !m.q && !inAtlas() ? `<div class="lk-doors" role="group" aria-label="怎么找">${(tax.fields ? [["pro", "按领域"], ["want", "我想要的效果"], ["see", "直接看"]] : [["want", "我想要的效果"], ["see", "直接看"], ["pro", "专业名称"]]).map(([k, n]) => chip("door", k, n, (door() || "pro") === k)).join("")}</div>` : "", pro = m.d !== "craft" || (door() || "pro") === "pro";
+    const doors = m.d === "craft" && !m.q && !field() ? `<div class="lk-doors" role="group" aria-label="怎么找">${(tax.fields ? [["pro", "按领域"], ["want", "我想要的效果"], ["see", "直接看"]] : [["want", "我想要的效果"], ["see", "直接看"], ["pro", "专业名称"]]).map(([k, n]) => chip("door", k, n, (door() || "pro") === k)).join("")}</div>` : "", pro = m.d !== "craft" || (door() || "pro") === "pro";
     const at = field(), groups = tax.fields ? (at && !m.q ? `<div class="at-field">${at.atlas && !inAtlas() ? `<button type="button" class="lk-back" data-g="${at.id}">← 回到三种找法</button>` : `<button type="button" class="lk-back" data-g="">← 全部领域</button>`}<h2>${esc(at.name)}</h2><p>${esc(at.say)}</p></div>` : "") : m.d === "craft" && pro ? `<div class="lk-tabs lk-groups" role="group" aria-label="领域">${chip("g", "", "全部", !m.g)}${tax.groups.map((x) => chip("g", x.id, esc(x.name), m.g === x.id)).join("")}</div>` : "";
     const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : !pro ? "" : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return tax.fields ? fieldBox(x, r, num) : r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
       : own.length > 1 ? `<div class="lk-tabs">${chip("l", "", "全部", !m.l)}${own.map((x) => chip("l", x.code, num(x), m.l === x.code)).join("")}</div>` : "";
@@ -315,8 +315,8 @@ export function discover(v, dialogs) {
   body.onsubmit = (e) => { if (e.target.dataset.form === "task") { e.preventDefault(); submitTask(e.target, v); } };
   body.onchange = (e) => { const n = e.target.dataset.facet; if (n) { m.f = m.f.map((x, k) => (k === Number(n) ? e.target.value : x)); sync(); draw(); setTimeout(() => body.querySelector(`[data-facet="${n}"]`)?.focus(), 60); } };
   drawFound(found, v);
-  draw();
-  if (m.marks || m.q) lookup().then(back); else setTimeout(back, ways() || inAtlas() ? 120 : 0);
+  const drawn = draw();
+  if (m.marks || m.q) lookup().then(back); else if (inAtlas()) drawn.then(back); else setTimeout(back, ways() ? 80 : 0);
   function back() { // 从详情回来：回到原来的位置和那张卡片
     const s = scroller(body); if (m.scroll && s) s.scrollTop = m.scroll;
     if (m.focus) { body.querySelector(`[data-open="${m.focus}"], [data-entry="${m.focus}"], [data-term="${m.focus}"], [data-combo="${m.focus}"]`)?.focus({ preventScroll: true }); m.focus = ""; }

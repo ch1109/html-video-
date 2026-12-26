@@ -287,3 +287,9 @@ button.wk-go:hover { background: #111114; }
   .at-parts select { font-size: 16px; }
 }
 .at-field ~ .lk-tabs { margin-bottom: 14px; }
+@media (max-width: 760px) {
+  .at-field { display: flex; align-items: center; gap: 14px; margin: 0; }
+  .at-field .lk-back { flex: none; margin: 0; min-height: 40px; }
+  .at-field h2 { font-size: 17px; }
+  .at-field p { display: none; }
+}
