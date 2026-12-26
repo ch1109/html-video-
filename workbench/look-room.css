@@ -291,3 +291,9 @@ button.wk-go:hover { background: #111114; }
   .at-field h2 { font-size: 17px; }
   .at-field p { display: none; }
 }
+
+/* M4：看剪点多切点节奏轨与快跳筹码 */
+.lk2-tracks.is-rhythm .lk2-lane i.is-seg { padding: 0 4px; text-align: center; font-size: 11px; }
+.lk2-cut-pin { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--lk2-ink); opacity: .55; pointer-events: none; }
+.lk2-cut-pin.is-on { background: var(--lk2-red); opacity: 1; width: 2.5px; }
+.lk2-cut-jumps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }

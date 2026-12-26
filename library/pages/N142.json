@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "N142",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N142/video-c6172d75.mp4",
+      "title": "越切越短",
+      "shortTitle": "越切越短",
+      "cut": {
+        "kind": "rhythm",
+        "at": 2.0,
+        "cuts": [
+          2.0,
+          3.5,
+          4.6,
+          5.4,
+          6.0,
+          6.4,
+          6.7,
+          7.0,
+          7.8
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "前八段由 2.0 秒递减至 0.3 秒不断催紧，7.0 秒伸手挡门，7.8 秒切入车厢长镜喘气"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

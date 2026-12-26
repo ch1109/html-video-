@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "N201",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N201/video-e97eaed0.mp4",
+      "title": "三快一停",
+      "shortTitle": "三快一停",
+      "cut": {
+        "kind": "rhythm",
+        "at": 5.05,
+        "cuts": [
+          1.0,
+          2.0,
+          3.0,
+          5.05,
+          5.5,
+          5.95
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "前遍 1/2/3 秒等长均切；后遍在 5.05、5.50、5.95 秒三次 0.45 秒快切后留 3 秒定格成品"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

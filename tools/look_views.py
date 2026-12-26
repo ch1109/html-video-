@@ -78,8 +78,11 @@ def able(page: dict[str, Any], sample: dict[str, Any] | None) -> dict[str, bool]
     cases, lab, params = page["cases"], page.get("soundLab") or {}, (sample or {}).get("params") or []
     has = lambda *k: any(c["mediaType"] in k for c in cases)  # noqa: E731
     pics = [p["key"] for p in params if p["type"] == "image"]
+    cuts = [c["cut"] for c in cases if c.get("cut")]
+    has_cut = any(c.get("kind", "single") in ("single", "rhythm") for c in cuts)
+    cut_na = any(c.get("kind") == "na" for c in cuts) and not has_cut
     return {"still": has("image"), "pair": has("before_after"), "moving": has("video", "live_video"), "join": has("ab_video"), "film": has("film"),
-            "segments": any(c.get("segments") for c in cases), "cut": any(c.get("cut") for c in cases), "live": bool(params), "swap": {"from", "to"} <= set(pics), "interactive": bool((sample or {}).get("interactive")),
+            "segments": any(c.get("segments") for c in cases), "cut": has_cut, "cutNa": cut_na, "live": bool(params), "swap": {"from", "to"} <= set(pics), "interactive": bool((sample or {}).get("interactive")),
             "audio": bool(lab.get("tracks")), "scene": bool(lab.get("scenes")), "story": bool(page.get("story")), "camera": bool(page.get("camera")), "text": bool(page.get("text"))}
 
 
@@ -97,7 +100,11 @@ def proof(kind: str, x: dict[str, bool]) -> tuple[str, str]:
     if kind == "T06":
         return ("full", "") if x["moving"] or x["still"] else ("none", "还没有镜头演示，先看文字说明")
     if kind == "T07":
-        return ("full", "") if x["cut"] else ("part", "还没人标出切在哪一刻，只能整段看") if x["moving"] else ("none", "还没有剪辑演示，先看文字说明")
+        if x["cut"]:
+            return ("full", "")
+        if x.get("cutNa"):
+            return ("part", "不适用单一前后切点，更适合整段观看")
+        return ("part", "还没人标出切在哪一刻，只能整段看") if x["moving"] else ("none", "还没有剪辑演示，先看文字说明")
     if kind == "T08":
         return ("full", "") if x["film"] else ("part", "还没有真实作品，先看库里自己做的画面") if seen else ("none", "还没有完整作品，先看文字说明")
     if kind == "T09":
@@ -142,8 +149,12 @@ def resolve(root: Path, a: dict[str, Any], page: dict[str, Any], sample: dict[st
     more = [*own, *(want or {}).get("more", []), *([k for k, v in sure.items() if v] if (want or {}).get("any") else [])]
     keep = [k for k in dict.fromkeys([base, *more]) if k == base or k in own or sure.get(k, proof(k, x)[0] == "full")]
 
+    na_note = next((c["cut"]["note"] for c in page["cases"] if (c.get("cut") or {}).get("kind") == "na" and c["cut"].get("note")), "")
+
     def one(k: str) -> dict[str, Any]:
         state, lack = proof(k, x)
+        if k == "T07" and state == "part" and x.get("cutNa") and na_note:
+            lack = f"不适用单切点：{na_note}"
         return {"type": k, **TYPES[k], "try": TYPES[k]["try"] if x["live"] else "", "state": state, "lack": lack, "at": own.get(k) or {}}
     return {**one(kind), "base": base, "from": (want or {}).get("from", "page"), "entry": (want or {}).get("entry", ""), "note": note, "able": x, "others": [one(k) for k in keep], "compareHint": (want or {}).get("compare", "")}
 

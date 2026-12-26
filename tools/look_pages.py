@@ -74,11 +74,50 @@ def _case(root: Path, raw: Any, name: str) -> dict[str, Any]:
             raise _bad(f"{name}的关键段起止秒数不对")
         segs.append({"start": s["start"], "end": s["end"], "label": _str(s.get("label"), "关键段", 16)})
     if c := raw.get("cut"):
-        nums = [c.get("at"), c.get("sound", c.get("at"))]
-        total = (_media(root, out["media"]) or {}).get("duration")
-        if not all(isinstance(x, (int, float)) and 0 < x < (total or 1e9) for x in nums):
-            raise _bad(f"{name}的切点要在片子里面，不能在开头或结尾")
-        out["cut"] = {"at": nums[0], "sound": nums[1], "note": _str(c.get("note"), "切点说明", 80)}
+        if not isinstance(c, dict):
+            raise _bad(f"{name}的切点格式不对")
+        kind = c.get("kind") or "single"
+        if kind not in ("single", "rhythm", "na"):
+            raise _bad(f"{name}的切点类型只认 single、rhythm、na")
+        total = (_media(root, out["media"]) or {}).get("duration") or 1e9
+        note = _str(c.get("note"), "切点说明", 120)
+        if kind == "na":
+            if c.get("at") is not None or c.get("cuts") or c.get("sound") is not None:
+                raise _bad(f"{name}标为不适用切点，不能同时写切点秒数")
+            if not note:
+                raise _bad(f"{name}标为不适用切点，必须写明原因")
+            out["cut"] = {"kind": "na", "at": None, "sound": None, "hasAudio": bool(c.get("hasAudio", False)), "note": note}
+        else:
+            if "hasAudio" in c:
+                has_audio = bool(c["hasAudio"])
+                if not has_audio and c.get("sound") is not None:
+                    raise _bad(f"{name}没有音轨，不能虚构声音切点")
+                snd = c.get("sound") if has_audio else None
+            else:
+                snd = c["sound"] if "sound" in c else c.get("at")
+                has_audio = snd is not None
+            if kind == "single":
+                at = c.get("at")
+                if isinstance(at, bool) or not isinstance(at, (int, float)) or not 0 < at < total:
+                    raise _bad(f"{name}的切点要在片子里面，不能在开头或结尾")
+                if snd is not None and (isinstance(snd, bool) or not isinstance(snd, (int, float)) or not 0 < snd < total):
+                    raise _bad(f"{name}的声音切点要在片子里面，不能在开头或结尾")
+                if "kind" in c or "hasAudio" in c or snd is None:
+                    out["cut"] = {"kind": "single", "at": at, "sound": snd, "hasAudio": has_audio, "note": note}
+                else:
+                    out["cut"] = {"at": at, "sound": snd, "note": note}
+            else:
+                raw_cuts = c.get("cuts")
+                if not isinstance(raw_cuts, list) or len(raw_cuts) < 2 or not all(not isinstance(x, bool) and isinstance(x, (int, float)) and 0 < x < total for x in raw_cuts):
+                    raise _bad(f"{name}的节奏多切点至少要 2 个在片内的秒数")
+                if any(raw_cuts[i] >= raw_cuts[i + 1] for i in range(len(raw_cuts) - 1)):
+                    raise _bad(f"{name}的节奏多切点必须按先后顺序递增")
+                at = c.get("at", raw_cuts[0])
+                if isinstance(at, bool) or not isinstance(at, (int, float)) or not 0 < at < total:
+                    raise _bad(f"{name}的主切点要在片子里面，不能在开头或结尾")
+                if snd is not None and (isinstance(snd, bool) or not isinstance(snd, (int, float)) or not 0 < snd < total):
+                    raise _bad(f"{name}的声音切点要在片子里面，不能在开头或结尾")
+                out["cut"] = {"kind": "rhythm", "at": at, "cuts": list(raw_cuts), "sound": snd, "hasAudio": has_audio, "note": note}
     traits = []
     for t in raw.get("traits") or []:
         if t.get("dim") not in lib.DIMS:

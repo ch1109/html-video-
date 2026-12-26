@@ -97,3 +97,31 @@ def test_marks_must_point_at_real_moments(root):
         pages.save(root, {"id": "N024", "camera": {"kind": "飞"}})
     with pytest.raises(lib.LookError, match="角度"):
         pages.save(root, {"id": "N024", "views": {"T07": {"case": "没有"}}})
+
+
+def test_cut_supports_silent_rhythm_and_na_and_rejects_fakes(root):
+    ref = page(root, "N031")["cases"][0]["media"]
+    case = {"id": "demo", "title": "测试", "media": ref}
+    # 无音轨严禁虚构 sound
+    with pytest.raises(lib.LookError, match="虚构声音切点"):
+        pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "single", "at": 3.5, "hasAudio": False, "sound": 3.5, "note": "测试"}}]})
+    # 多切点必须递增且至少 2 个
+    with pytest.raises(lib.LookError, match="至少要 2 个"):
+        pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "rhythm", "cuts": [3.5], "hasAudio": False, "note": "测试"}}]})
+    with pytest.raises(lib.LookError, match="按先后顺序递增"):
+        pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "rhythm", "cuts": [4.0, 2.0], "hasAudio": False, "note": "测试"}}]})
+    # na 不能写秒数且必须写明原因
+    with pytest.raises(lib.LookError, match="不能同时写切点秒数"):
+        pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "na", "at": 2.0, "note": "不适用"}}]})
+    with pytest.raises(lib.LookError, match="必须写明原因"):
+        pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "na", "note": ""}}]})
+
+    # 合法多切点无音轨 -> T07 full
+    pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "rhythm", "at": 2.0, "cuts": [2.0, 5.0], "hasAudio": False, "note": "两处硬切"}}]})
+    p_r = page(root, "N031")
+    assert p_r["view"]["type"] == "T07" and p_r["view"]["state"] == "full" and p_r["cases"][0]["cut"]["sound"] is None
+
+    # 合法 na -> T07 part 并诚实展示原因
+    pages.save(root, {"id": "N031", "cases": [{**case, "cut": {"kind": "na", "hasAudio": False, "note": "全片单镜无硬切"}}]})
+    p_na = page(root, "N031")
+    assert p_na["view"]["type"] == "T07" and p_na["view"]["state"] == "part" and "全片单镜无硬切" in p_na["view"]["lack"]

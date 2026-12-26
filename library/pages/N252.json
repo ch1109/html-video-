@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "N252",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N252/video-0cc91098.mp4",
+      "title": "换个远近藏住剪口",
+      "shortTitle": "换个远近藏住剪口",
+      "cut": {
+        "kind": "rhythm",
+        "at": 2.25,
+        "cuts": [
+          2.25,
+          7.25
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "第一遍 2.25 秒同景别直剪导致跳头；第二遍 7.25 秒同一剪口放大 1.45 倍换景别藏住剪口"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "N144",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N144/video-b6234932.mp4",
+      "title": "重复三次再放开",
+      "shortTitle": "重复三次再放开",
+      "cut": {
+        "kind": "rhythm",
+        "at": 1.8,
+        "cuts": [
+          1.8,
+          3.8
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "前两遍走到跳台边在 1.8 与 3.8 秒硬切重来蓄势，第三遍彻底跃起入水释放"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

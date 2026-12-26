@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "N143",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N143/video-18c29b95.mp4",
+      "title": "一个动作走四地",
+      "shortTitle": "一个动作走四地",
+      "cut": {
+        "kind": "rhythm",
+        "at": 1.6,
+        "cuts": [
+          1.6,
+          3.2,
+          4.8,
+          6.4
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "锁定居中行走人物步态，每 1.6 秒依次硬切海边、竹林、老街、雪地直至山顶"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

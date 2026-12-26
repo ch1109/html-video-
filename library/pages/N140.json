@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "N140",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N140/video-88c1088f.mp4",
+      "title": "方向不能反",
+      "shortTitle": "方向不能反",
+      "cut": {
+        "kind": "rhythm",
+        "at": 2.0,
+        "cuts": [
+          2.0,
+          7.0
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "两遍对照：2.0 秒切到石桥后人物反向向左走造成撞向；7.0 秒切桥保持向右走顺畅衔接"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

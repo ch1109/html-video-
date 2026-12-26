@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "N199",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N199/video-1060b1ef.mp4",
+      "title": "同一把椅子的四季",
+      "shortTitle": "同一把椅子的四季",
+      "cut": {
+        "kind": "rhythm",
+        "at": 2.5,
+        "cuts": [
+          2.5,
+          5.0,
+          7.5
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "固定机位锁定木椅位置，每 2.5 秒硬切春夏秋冬四季光影与人物去留"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

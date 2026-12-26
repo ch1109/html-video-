@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "N253",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N253/video-759cfdcd.mp4",
+      "title": "一天剪成十个一秒",
+      "shortTitle": "一天剪成十个一秒",
+      "cut": {
+        "kind": "rhythm",
+        "at": 1.0,
+        "cuts": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "固定居中右手为锚点，0 至 10 秒整点每秒一次硬切串起一天十个动作"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:20"
+}

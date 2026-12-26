@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "N034",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N034/video-4e2fd213.mp4",
+      "title": "平行对比",
+      "shortTitle": "平行对比",
+      "cut": {
+        "kind": "rhythm",
+        "at": 2.0,
+        "cuts": [
+          2.0,
+          5.0,
+          6.5
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "地铁快走与乡间慢走共用同一地平线，在 2.0、5.0、6.5 秒三次硬切交替对比"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:19"
+}

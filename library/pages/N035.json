@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "N035",
+  "cases": [
+    {
+      "id": "demo",
+      "media": "file:N035/video-32f58c07.mp4",
+      "title": "跳过等待",
+      "shortTitle": "跳过等待",
+      "cut": {
+        "kind": "rhythm",
+        "at": 2.67,
+        "cuts": [
+          2.67,
+          5.33
+        ],
+        "sound": null,
+        "hasAudio": false,
+        "note": "锁定面碗位置，在 2.67 与 5.33 秒两次硬切跳掉等待，用窗光与面团高度交代时间"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "by": "measure_cuts",
+  "at": "2026-12-26T16:21:19"
+}
