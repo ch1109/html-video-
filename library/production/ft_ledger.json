@@ -159,6 +159,41 @@
       "state": "accepted",
       "kind": "blind",
       "at": "2026-12-26T22:00:28"
+    },
+    "F12-1": {
+      "state": "accepted",
+      "kind": "research",
+      "at": "2026-12-26T22:15:44"
+    },
+    "F02-1": {
+      "state": "accepted",
+      "kind": "research",
+      "at": "2026-12-26T22:15:44"
+    },
+    "T10-1": {
+      "state": "accepted",
+      "kind": "story",
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2": {
+      "state": "accepted",
+      "kind": "story",
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3": {
+      "state": "accepted",
+      "kind": "story",
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1": {
+      "state": "accepted",
+      "kind": "cut_camera",
+      "at": "2026-12-26T22:16:01"
+    },
+    "T04-1": {
+      "state": "accepted",
+      "kind": "asset",
+      "at": "2026-12-26T22:16:01"
     }
   },
   "items": {
@@ -649,6 +684,548 @@
         }
       ],
       "at": "2026-12-26T22:00:28"
+    },
+    "F12-1/12": {
+      "task": "F12-1",
+      "kind": "research",
+      "field": "12",
+      "digest": "24cea0bfca8c624185cf1c9d538b6a95f890ba267d3bb10e5a84db6b616a1dcf",
+      "files": [
+        {
+          "path": "library/atlas/12.json",
+          "sha": "15110bdef807c2d812880047c64497c46e0f8ce928547c289f1e2f550dfd136d",
+          "before": ""
+        },
+        {
+          "path": "library/atlas/asks-12.json",
+          "sha": "f572851815f2e888fdd1f64bcc7c820b4fdc4217f411036437aa489d6db2bb2e",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:15:44"
+    },
+    "F02-1/02": {
+      "task": "F02-1",
+      "kind": "research",
+      "field": "02",
+      "digest": "203102e8545887cf1b72f57d03fb06443edbf846fe51ed67912480bac9ad8e8f",
+      "files": [
+        {
+          "path": "library/atlas/02.json",
+          "sha": "8b06de063ad5a5b3bcca3e80af3f21290cb0f9f0de79a27b1082b83508d910d6",
+          "before": ""
+        },
+        {
+          "path": "library/atlas/asks-02.json",
+          "sha": "246a230e9af9768d9399aa235a412ba1ef2199eddb0b3fc243a77864de4a793f",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:15:44"
+    },
+    "T10-1/N006": {
+      "task": "T10-1",
+      "kind": "story",
+      "id": "N006",
+      "digest": "7738bd9d6373452448d7a44fdf5185b7fed6135dcef70331912caa6dd74f82a1",
+      "files": [
+        {
+          "path": "library/pages/N006.json",
+          "sha": "6e4b0ae231425c9f18013846c538f52ea71343084fc830a145d2104a64bcecc7",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-1/N078": {
+      "task": "T10-1",
+      "kind": "story",
+      "id": "N078",
+      "digest": "51ea5bf8b811dabe35ee9f980f6a70871ae3cc9ba1433842b91a8f527821225c",
+      "files": [
+        {
+          "path": "library/pages/N078.json",
+          "sha": "5289b086c949a3370e1e9d79115c5e1f3228e46a9f1b2fb68890d9188aace288",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-1/N079": {
+      "task": "T10-1",
+      "kind": "story",
+      "id": "N079",
+      "digest": "140e2a4890a07a917c9b2d08fd7d4348a842fd3c105e475d0c3616d1bd5bfe54",
+      "files": [
+        {
+          "path": "library/pages/N079.json",
+          "sha": "e3c9e6b0f6eff9dfce23297d75d7f8948d063ff593a63d6180d8856d4da75014",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-1/N080": {
+      "task": "T10-1",
+      "kind": "story",
+      "id": "N080",
+      "digest": "69485aa5fdf65ee8cf998c8bef79da29bc6bd69c267a0460fb70f499965ec8a6",
+      "files": [
+        {
+          "path": "library/pages/N080.json",
+          "sha": "9cf58b35edc56a37372724bde9701850159948342447a05be48708dea3d20bad",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N081": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N081",
+      "digest": "31b71836563b6d9d65eb20c8261ef4bc791e9e75a305ca28a837ae9c0cdd09ac",
+      "files": [
+        {
+          "path": "library/pages/N081.json",
+          "sha": "d1830b257c95cd1e84d02a165ed9641d8a03c93b517ffd1cf711dc5c890b2e41",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N082": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N082",
+      "digest": "fc3b600f3cccbeac0d52ea75d6d231f308d611f48528e265db52344809b80ce7",
+      "files": [
+        {
+          "path": "library/pages/N082.json",
+          "sha": "05f3467273805d07abad831a6274355e24715b1cdf9b526562b9a9b0870c636d",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N083": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N083",
+      "digest": "829b35858f1f8562e3199909b16ee316eb8e6ed0a8e785edb8bb100df9cf1b9c",
+      "files": [
+        {
+          "path": "library/pages/N083.json",
+          "sha": "3a70ccd1d1e6dc42764108ebe6128cf1c4202f5b58461293bdd224b2882e8262",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N084": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N084",
+      "digest": "4ba7d8217078d6bfbec04e54d822014896d61f0a228f47918e0c466aa305e06d",
+      "files": [
+        {
+          "path": "library/pages/N084.json",
+          "sha": "44f05c388ac395118b4c45deafd24ef67c5e3d13d993ef2537f3691c10e7da5e",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N085": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N085",
+      "digest": "f16a95029a26b799dfa12a3445202f65730d96015171f5a8bcbe16cbdc0b1ae7",
+      "files": [
+        {
+          "path": "library/pages/N085.json",
+          "sha": "e5dfa171145401a8da99536ea26e24c991042093ad33903f46f2523e454ae44d",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N086": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N086",
+      "digest": "36aa0ded39d8efee9ef8d3db31e9b4537f457129e1ecdc4256a8607afd458218",
+      "files": [
+        {
+          "path": "library/pages/N086.json",
+          "sha": "42c24d1ee04161ed15ad14439d6216479b1e8a1b9ce731ebaa4876f81b12355b",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N087": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N087",
+      "digest": "c01f0a79bde74dd35d2e57d3f2c9b8017f2303c4bd17475ab7995c2b9190c57d",
+      "files": [
+        {
+          "path": "library/pages/N087.json",
+          "sha": "359399597afda5efc7fed099e4147b7336650e0f1136c726733d618a7672c958",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N112": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N112",
+      "digest": "d19daf8b9af7873ccb10fba8875502458b6024b2bae735128965de31fe671e03",
+      "files": [
+        {
+          "path": "library/pages/N112.json",
+          "sha": "5f559497ac3ede7fff88d0ebaa6a06169ebc74085c4a79d3cf6f189faebc7503",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N113": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N113",
+      "digest": "30c3db17a080172c5668b05db9b28fc116dd7e217cb8d40ab60a129ef26d62a9",
+      "files": [
+        {
+          "path": "library/pages/N113.json",
+          "sha": "124a8dcc878ac59aa1a573759bee2b9b005950de7ccfef4bcafbe31c9977bb2e",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N114": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N114",
+      "digest": "dc031ac3dbcf1edbd87b0a932f3e87d278283e427fc6fcd5a680d7a5ed2e044e",
+      "files": [
+        {
+          "path": "library/pages/N114.json",
+          "sha": "b0304f9635f625c32bb150680d3b339ee2cd1055f4ced6eb12da7dea97b9c88a",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N115": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N115",
+      "digest": "ab7ed222ace5bdc33927db0f6d0949527264bf799d04ea88a5db93538ba6456e",
+      "files": [
+        {
+          "path": "library/pages/N115.json",
+          "sha": "d919c1e346fc50e6a618ce7d9e8c3e485d412bd57b918003e7123473c26a77a5",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-2/N116": {
+      "task": "T10-2",
+      "kind": "story",
+      "id": "N116",
+      "digest": "77d7340621b4a6151bdd1841637ea57dc1bb5a313171bed542c9213d2f54ba86",
+      "files": [
+        {
+          "path": "library/pages/N116.json",
+          "sha": "c0fd7d18e8c4f5e9de67e9e4a6ecc3d9671cc328aba84558bb32e704fa98f1cc",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N208": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N208",
+      "digest": "ae2df44b0c9030287f98c1f801e5f9fd9d9e78d99586d25a4059460f99e53569",
+      "files": [
+        {
+          "path": "library/pages/N208.json",
+          "sha": "232ff76a7e35c1b9c5ca4dc520b03570a31629f0b581010555e0714ca3547696",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N209": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N209",
+      "digest": "2742c9bc369eec8814f8d103f8ea8f90395fb99d81272b3d7b8e081d7b72886b",
+      "files": [
+        {
+          "path": "library/pages/N209.json",
+          "sha": "3cbe3a1cd72a1eaafaa30e748e1fa84cf3dbf5052dfb060f9be4a7c6b3277465",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N210": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N210",
+      "digest": "47c73f07f12fe38c5e45228db9e34eca72c416dffa7879c7e0e2189c3dbf35ca",
+      "files": [
+        {
+          "path": "library/pages/N210.json",
+          "sha": "14c0abe794444dda083e440e599806fccfde23f5f3d42c3a129e4d1cd8b9e57c",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N211": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N211",
+      "digest": "ee91b17ba9aea27389b570fd478b445abece88c46f80c017924544f046cf4500",
+      "files": [
+        {
+          "path": "library/pages/N211.json",
+          "sha": "c7f7601e0c51992f0941c3f55b9f5046e08ff773dfe9a230a419aaaf8483548b",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N212": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N212",
+      "digest": "78e62a38cddfef45f37d62f9f6d938bf95d305561a8fdb86b0deb9989d81352f",
+      "files": [
+        {
+          "path": "library/pages/N212.json",
+          "sha": "2e9d8bf13299e3a81ac9800a00bda634dead9302b27c4783e9b656c983e326c9",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N277": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N277",
+      "digest": "970efdab7a0c2a67fc218490673d0639a58c55ce921c53b4dffda486f5edd736",
+      "files": [
+        {
+          "path": "library/pages/N277.json",
+          "sha": "712fe6f4d302a3e344f2cf7b433bac30c24290134ac5115f013c3d228a846a5e",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N278": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N278",
+      "digest": "b27310f881e6acfd0695b1224fc879fca0eead813c62e36534b0cdbb08d283e3",
+      "files": [
+        {
+          "path": "library/pages/N278.json",
+          "sha": "9c68727142bce85f0f3fe1c0e2e80c4d9e812c96cf5a94754bae307c50e4d996",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N279": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N279",
+      "digest": "016c7e169a98f9bf692de43453b3d488ceb762441466102fcf55ae9b5c81842a",
+      "files": [
+        {
+          "path": "library/pages/N279.json",
+          "sha": "5222befd1fabd94a760593f9d9943f29853ba106fa10b47aa001345ec5184e22",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N280": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N280",
+      "digest": "73a30204f797f57b5dc56eaa7815e3368319294c1636ef33aab58f8bc891e0eb",
+      "files": [
+        {
+          "path": "library/pages/N280.json",
+          "sha": "6fc800ef0131006b1365f5ea1d8b436c39e893a61b03720a0c5515606b5c2c81",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/N281": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "N281",
+      "digest": "84418adf293ecf72152d00627cc81f995b0808845490f64f08c81867d736213e",
+      "files": [
+        {
+          "path": "library/pages/N281.json",
+          "sha": "173f2319af3e89d9e014cf105ea0a99175996b540f66afc337bed07a453d11b1",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/S232": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "S232",
+      "digest": "3c6781176721c6b79f157bd0fb80083f82d59a23acf542aa67673764bf48e208",
+      "files": [
+        {
+          "path": "library/pages/S232.json",
+          "sha": "c47e53d3e969bd4c758fd805d6ef141a7132c1579d4a4fc39776e98f27a96297",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T10-3/S236": {
+      "task": "T10-3",
+      "kind": "story",
+      "id": "S236",
+      "digest": "7b49ea9b0749fde7b07a3e8bf501932c294534170af511abd49a7be42e551219",
+      "files": [
+        {
+          "path": "library/pages/S236.json",
+          "sha": "ded52fd30f1601e1b439bb717c46a22589e3457a1099c194f00e6dfd8cf4667c",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1/N010": {
+      "task": "T06-1",
+      "kind": "cut_camera",
+      "id": "N010",
+      "digest": "0816dda19d981e20b8f8b4f9b7f3348d95e49f0dd7e7a026aab1f53186180968",
+      "files": [
+        {
+          "path": "library/pages/N010.json",
+          "sha": "bf3a45f9d3938b8992c7e70f058ca07acf5e337fc93bf069d69758192c4a7bf4",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1/N020": {
+      "task": "T06-1",
+      "kind": "cut_camera",
+      "id": "N020",
+      "digest": "62b059757322e8519250570695c4b15abd65d51d26d81f4f11c5451858fd8a15",
+      "files": [
+        {
+          "path": "library/pages/N020.json",
+          "sha": "06881066a42e02d508092f4f0eec32efbdd8efe780da56d2f4999dd8b61f6786",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1/N011": {
+      "task": "T06-1",
+      "kind": "cut_camera",
+      "id": "N011",
+      "digest": "616f2a5b9b04596df4fb016ea62aea6a960fc262c2853c655d0640a8010991dc",
+      "files": [
+        {
+          "path": "library/pages/N011.json",
+          "sha": "055376da8eeddebb2baabeb4f31424c871d840cc9517dcbd2fa1a7eff4d0de9b",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1/N027": {
+      "task": "T06-1",
+      "kind": "cut_camera",
+      "id": "N027",
+      "digest": "2a07d634a6c761311b9d47eae46971f981f35e59b546eee900ebc91e6dcd1eb3",
+      "files": [
+        {
+          "path": "library/pages/N027.json",
+          "sha": "cd04ea07a16a29b76d7de0dcde47760274a0292e6af5bd6a21bb8039f86a6ed5",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1/N023": {
+      "task": "T06-1",
+      "kind": "cut_camera",
+      "id": "N023",
+      "digest": "0d92e4a267ffd9015465389f9a07789609905d98b1091c2f5f2a09da0f4baeea",
+      "files": [
+        {
+          "path": "library/pages/N023.json",
+          "sha": "2accf0f879c2eafa038bd7a0ae0870539a9e41dcd33ee7078ab7ce1f4826dc53",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T06-1/N191": {
+      "task": "T06-1",
+      "kind": "cut_camera",
+      "id": "N191",
+      "digest": "460830a35573dc079e475022b77f0d27e57d4aaf1d45a338bb7d663aef38d29e",
+      "files": [
+        {
+          "path": "library/pages/N191.json",
+          "sha": "4f7e903198281bb4e038ac29691ee7eda4085904bfd789cd73540312d3a9502e",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T04-1/N029": {
+      "task": "T04-1",
+      "kind": "asset",
+      "id": "N029",
+      "digest": "374d1c2934954d0d7d612513329e9c329e5c4f48457a422fbc70ebeab5f7251c",
+      "files": [
+        {
+          "path": "library/media/N029/T04-1-01-whip-pan.html.txt",
+          "sha": "3efe2cc0f1a148e9ad9fa835e9fc88c056569567f36197f5c44a9d57a37ecb59",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
+    },
+    "T04-1/N030": {
+      "task": "T04-1",
+      "kind": "asset",
+      "id": "N030",
+      "digest": "f8f6c512476240f9a6381677384dbc12ec95abdad2d03246b8dea7b4275bbd65",
+      "files": [
+        {
+          "path": "library/media/N030/T04-1-02-burn-flash.html.txt",
+          "sha": "b20f0670febc8647f634cdaac89c45a9c85969b62aa7465e46981ce3a18ea3bc",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T22:16:01"
     }
   }
 }

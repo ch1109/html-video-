@@ -257,6 +257,21 @@ def test_research_bad_samples_blocked(env, mutator, expect):
     assert not res["ok"] and expect in "；".join(res["bad"]), res["bad"]
 
 
+def test_import_research_preserves_multi_dim_list(env):
+    """回归测试：import_research 传入多选维度 JSON 数组时保留为 list，不被 str(v) 字符串化。"""
+    repo, work = env
+    existing = next(iter(lib.all_ids(repo)))
+    data = _valid_research_data(existing)
+    data["锚点词"][0]["维度取值"]["素材条件"] = ["运动一致", "含前景遮挡"]
+    _write_research_dir(work, data)
+    res = ft.accept(repo, work, "F09-1")
+    assert res["done"]
+    atlas_doc = json.loads((repo / "library/atlas/09.json").read_text("utf-8"))
+    dim_vals = atlas_doc["terms"][0]["dimValues"]
+    assert isinstance(dim_vals["dim3"], list) and dim_vals["dim3"] == ["运动一致", "含前景遮挡"]
+    assert isinstance(dim_vals["dim1"], str) and dim_vals["dim1"] == "方向"
+
+
 # ---------------------------------------------------------------- 3. Fxx-3 重新归类与双模型对账
 
 def _write_classify_dir(path: Path, rows: list[dict], task: str = "F09-3") -> Path:

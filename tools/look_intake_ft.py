@@ -792,7 +792,10 @@ def import_research(root: Path, folder: Path, *, field_id: str = "", task_id: st
                 **({"en": t["英文名"].strip()} if str(t.get("英文名") or "").strip() else {}),
                 "sub": t["小类"].strip(),
                 "axis": name_to_key[first_dim],
-                "dimValues": {name_to_key[k]: str(v).strip() for k, v in t["维度取值"].items() if k in name_to_key},
+                "dimValues": {
+                    name_to_key[k]: ([str(x).strip() for x in v if str(x).strip()] if isinstance(v, list) else str(v).strip())
+                    for k, v in t["维度取值"].items() if k in name_to_key
+                },
                 "state": "own",
                 "rev": 1,
                 "say": t["一句话"].strip(),
