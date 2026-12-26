@@ -122,15 +122,16 @@ def test_every_brief_is_self_contained(env, kind):
 
 def test_good_works_go_in_and_come_out(env):
     root, _ = env
-    _, out = task(env, "works", "E014")
+    aid = next(x for x in sorted(lib.all_ids(root)) if slots.of(root, x)["state"].get("film") == "none")
+    _, out = task(env, "works", aid)
     before = library(root)
-    deliver(out, 作品=[work_row(out, 1, "E014"), work_row(out, 2, "E014")])
+    deliver(out, 作品=[work_row(out, 1, aid), work_row(out, 2, aid)])
     assert not bad(env)
     wid = round_trip(env)[0]["id"]
     w = works.get(root, wid)
-    assert works.ready(w) and w["clips"][0]["to"] == 16 and w["checked"]["how"] == SAW and slots.of(root, "E014")["state"]["film"] == "full"
+    assert works.ready(w) and w["clips"][0]["to"] == 16 and w["checked"]["how"] == SAW and slots.of(root, aid)["state"]["film"] == "full"
     back(env, before)
-    assert slots.of(root, "E014")["state"]["film"] == "none"
+    assert slots.of(root, aid)["state"]["film"] == "none"
 
 
 def tweak(field: str, value):
@@ -261,12 +262,13 @@ JS = """AVSLook.sample("E014-2", { duration: 3, create({ root, w, h, params }) {
 } });"""
 
 
-def sample(out: Path, js: str = JS, **more) -> None:
-    d = out / "E014-2"
+def sample(out: Path, js: str = JS, aid: str = "E014", **more) -> None:
+    sid = f"{aid}-2"
+    d = out / sid
     d.mkdir(exist_ok=True)
     (d / "sample.js").write_text(js, "utf-8")
-    (d / "manifest.json").write_text(json.dumps({"id": "E014-2", "title": "订单卡片打开成详情", "duration": 3, "poster": 2.5, "aspects": ["16:9", "9:16"], "tech": ["DOM"], "vendor": [], "note": "点开一张订单，直接看到明细", "fit": "界面讲解", "unfit": "抒情段落", "params": [{"key": "title", "label": "标题", "type": "text", "max": 12, "default": "今天的订单"}], **more}, ensure_ascii=False), "utf-8")
-    deliver(out, 样片=[{"编号": "E014-2", "演的是什么": "订单打开", "看完要明白": "还是同一张订单", "自查": {"横版没有字被切掉": "是，第 2 秒看的"}}])
+    (d / "manifest.json").write_text(json.dumps({"id": sid, "title": "订单卡片打开成详情", "duration": 3, "poster": 2.5, "aspects": ["16:9", "9:16"], "tech": ["DOM"], "vendor": [], "note": "点开一张订单，直接看到明细", "fit": "界面讲解", "unfit": "抒情段落", "params": [{"key": "title", "label": "标题", "type": "text", "max": 12, "default": "今天的订单"}], **more}, ensure_ascii=False), "utf-8")
+    deliver(out, 样片=[{"编号": sid, "演的是什么": "订单打开", "看完要明白": "还是同一张订单", "自查": {"横版没有字被切掉": "是，第 2 秒看的"}}])
 
 
 def test_sample_runs_offline_then_hangs_under_the_same_asset(env):
@@ -279,7 +281,8 @@ def test_sample_runs_offline_then_hangs_under_the_same_asset(env):
     round_trip(env)
     assert "E014-2" not in lib.samples(root) and "E014-2" in lib.shows(root, "E014") and slots.of(root, "E014")["state"]["applied"] == "full"
     cases = pages.build(root, "E014")["cases"]
-    assert [c["media"] for c in cases][:2] == ["sample:E014-2", "sample:E014"]
+    sample_cases = [c["media"] for c in cases if c["media"].startswith("sample:")]
+    assert sample_cases[:2] == ["sample:E014-2", "sample:E014"]
     back(env, before)
 
 
