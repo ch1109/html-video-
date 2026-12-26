@@ -7,6 +7,7 @@ import { openApply } from "./look-apply.js";
 import { discover, memory, params, readParams } from "./look-browse.js";
 import { alikeBox, coverOf, mediaCompare, sameTopic, topicNote } from "./look-media.js";
 import { entryView, versusView } from "./look-catalog.js";
+import { comboView, termView } from "./look-atlas.js";
 import { chooseView } from "./look-choose.js";
 import { captureView } from "./research-capture.js";
 import { labView } from "./research-detail.js";
@@ -20,13 +21,13 @@ export async function renderLooksView(container, ctx) {
   // 剪辑台把这一页放进弹层里用：带上作品和时间段，隐去导航
   const pick = p.pick ? { pick: 1, pid: p.pid, from: p.from, to: p.to, label: p.label } : {};
   document.body.classList.toggle("lk-pick", Boolean(p.pick));
-  if (!p.id && !p.compare && !p.entry && !p.r && !p.see && !p.try && !p.front && !p.work) readParams(p);
+  if (!p.id && !p.compare && !p.entry && !p.r && !p.see && !p.try && !p.front && !p.work && !p.term && !p.combo) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
-    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, trial: p.try, rules: p.rules, front: p.front, work: p.work, embedded: Boolean(p.pick), pid: p.pid || "",
+    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, trial: p.try, rules: p.rules, front: p.front, work: p.work, term: p.term, combo: p.combo, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
-    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.try || to.front || to.work || to.d ? to : params()) }),
+    go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.try || to.front || to.work || to.term || to.combo || to.d ? to : params()) }),
     sync: (q) => history.replaceState(null, "", `#looks?${new URLSearchParams(Object.entries({ ...pick, ...q }).filter(([, x]) => x))}`.replace(/\?$/, "")),
   });
 }
@@ -59,6 +60,8 @@ export async function mountLooks(host, ctx, env) {
   if (env.compare) return compareView(view, env.compare.split(",").filter((i) => names[i]).slice(0, 3));
   if (env.id && names[env.id]) return detailView(view, env.id);
   if (env.entry) return entryView(view, env.entry);
+  if (env.term) return termView(view, env.term);
+  if (env.combo) return comboView(view, env.combo);
   if (env.see) return chooseView(view);
   if (env.front) return frontView(view, env.front);
   if (env.work) return workView(view, env.work);

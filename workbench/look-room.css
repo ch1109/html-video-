@@ -239,3 +239,51 @@ button.wk-go:hover { background: #111114; }
 .lk-audit table { border-collapse: collapse; min-width: 620px; font-variant-numeric: tabular-nums; }
 .lk-audit :is(th, td) { padding: 8px 24px 8px 0; border-bottom: 1px solid var(--line-hair); text-align: left; font-weight: 400; vertical-align: top; }
 .lk-audit tbody th { color: var(--ink-primary); }
+
+/* 图片风格词条、特征和组合（S36） */
+.at-field { margin: 10px 0 4px; }
+.at-field h2 { font-size: 22px; font-weight: 700; text-wrap: balance; }
+.at-field p, .lk-dir section > p { color: var(--ink-secondary); font-size: 12.5px; }
+.lk-dir section > p { margin-bottom: 4px; }
+.lk .lk-dir h2 button { display: block; width: auto; min-height: 28px; padding: 0; border: 0; font-weight: 600; font-size: 15px; color: var(--ink-primary); }
+.lk .lk-dir h2 button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.at-dir { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px; }
+.at-tabs { margin-bottom: 20px; }
+.lk .at-title { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.at-group { margin-top: 20px; }
+.lk .at-gone { margin-top: 24px; font-size: 13px; font-weight: 500; color: var(--ink-secondary); }
+.at-words { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 24px; }
+.at-words button { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; min-height: 60px; padding: 10px 0; border: 0; border-top: 1px solid var(--line-hair); background: none; color: inherit; text-align: left; cursor: pointer; }
+.at-words button:hover { border-color: var(--ink-primary); }
+.at-words b { font-size: 14.5px; font-weight: 600; }
+.at-words span { font-size: 13px; line-height: 1.55; color: var(--ink-secondary); }
+.at-words small { color: var(--ink-secondary); }
+.at-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 32px 48px; align-items: start; }
+.at-head h1 { margin: 4px 0 6px; font-size: 32px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.at-en { color: var(--ink-secondary); }
+.at-head .lk-line { margin-top: 10px; }
+.at-pic { display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--bg-stage); cursor: pointer; }
+.at-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.at-hero .lk-fine { margin-top: 8px; }
+.at-nopic { color: var(--ink-secondary); font-size: 13px; }
+.at-bare { grid-template-columns: minmax(0, 720px); }
+.at-hits { margin-top: 20px; }
+.at-signs { margin: 16px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.at-src { margin-top: 22px; font-size: 13px; }
+.at-src summary { min-height: 28px; cursor: pointer; color: var(--ink-secondary); }
+.at-src ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.at-src a { color: inherit; overflow-wrap: anywhere; }
+.at-parts { list-style: none; margin: 18px 0 0; padding: 0; }
+.at-parts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line-hair); }
+.at-parts label { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; align-items: center; }
+.at-parts label > span { font-size: 13px; color: var(--ink-secondary); }
+.at-parts select { width: 100%; min-width: 0; }
+.at-page .at-note { min-height: 1.6em; margin-top: 10px; }
+@media (max-width: 900px) { .at-head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .at-dir, .lk-dir { grid-template-columns: minmax(0, 1fr); }
+  .at-words { grid-template-columns: minmax(0, 1fr); }
+  .at-parts .btn, .at-parts select { min-height: 40px; }
+  .at-parts select { font-size: 16px; }
+}
+.at-field ~ .lk-tabs { margin-bottom: 14px; }

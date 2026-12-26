@@ -8,6 +8,7 @@ import { carry, catchFiles, drawLab } from "./research.js";
 import { coverOf } from "./look-media.js";
 import { drawOpen, drawSee, drawWant, drawWants } from "./look-open.js";
 import { drawWall, setStill, isStill, stillButton } from "./look-wall.js";
+import { drawAtlas } from "./look-atlas.js";
 import { drawFront, FRONT } from "./look-front.js";
 import { drawTaste } from "./look-taste.js";
 import { bindPlateGallery, plateGallery } from "./plate-gallery.js";
@@ -22,6 +23,8 @@ const OLD = { visual: { d: "craft", g: "visual" }, motion: { d: "craft", g: "mot
 const ALL = ["d", "g", "l", "s", "v", "w", "q", "k", "marks"];
 // g 分组，v 看作品还是看做法（没选库时是技法的入口），w 想要的效果，f 三个条件，k 任务，marks 通用条件
 const blank = () => ({ q: "", d: "discover", g: "", l: "", s: "", v: "", w: "", f: ["", "", ""], k: "", marks: "", allTasks: false, kind: [], mood: [], content: [], ready: [], more: false, scroll: 0, focus: "", shown: 0, found: null, order: [] });
+// 换成 18 个领域以后，旧分组落到最接近的领域；V02 这类库编号照旧直接认
+const MOVED = { visual: "02", motion: "07", camera: "11", edit: "13", sound: "17" };
 export const memory = { ...blank(), compare: [], dims: [] };
 const COPY = { copy: '<path d="M8 8h11v12H8zM5 16V4h11"/>', fav: '<path d="M12 20 4.5 12.6a4.6 4.6 0 0 1 6.5-6.5l1 1 1-1a4.6 4.6 0 0 1 6.5 6.5z"/>', cmp: '<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>', peek: '<path d="M8 5l11 7-11 7z"/>' };
 const icon = (k) => `<svg aria-hidden="true" viewBox="0 0 24 24">${COPY[k]}</svg>`;
@@ -37,8 +40,20 @@ export const params = () => Object.fromEntries([...ALL.map((k) => [k, k === "d" 
 
 const scroller = (el) => { for (let n = el; n; n = n.parentElement) if (/(auto|scroll)/.test(getComputedStyle(n).overflowY)) return n; return null; };
 
+/** 目录里的一个领域。只有一个库的，点标题直接进；还没有库的，先指到技术索引。 */
+function fieldBox(x, r, num) {
+  const to = x.atlas ? `data-g="${x.id}"` : !r.length ? `data-d="tech"` : r.length > 1 ? `data-g="${x.id}"` : `data-l="${r[0].code}"`, one = r.length === 1 && !x.atlas;
+  return `<section><h2><button type="button" ${to}>${esc(x.name)}</button></h2><p>${esc(x.say)}${x.atlas ? "。看效果、按特征、专业分类三种找法" : !r.length ? "。先看技术索引" : ""}</p>${one || x.atlas ? "" : r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>`;
+}
+
 export function discover(v, dialogs) {
   const { data, body, env, ctx } = v, m = memory, tax = data.taxonomy, libs = Object.fromEntries(tax.libs.map((x) => [x.code, x]));
+  if (tax.fields) {
+    if (m.d === "style") m.d = "craft";
+    m.g = MOVED[m.g] || m.g;
+    if (!tax.groups.some((x) => x.id === m.g)) m.g = "";
+    if (m.g && !tax.libs.some((x) => x.group === m.g)) Object.assign(m, { d: "tech", g: "", l: "" }); // 还没有自己的库，先看技术索引
+  }
   if (libs[m.l] && m.d !== "mine") Object.assign(m, { d: libs[m.l].domain, g: libs[m.l].domain === "craft" ? libs[m.l].group : "" });
   if (m.d !== "tech" && !tax.domains.some((x) => x.id === m.d)) Object.assign(m, { d: "discover", l: "", s: "" });
   const tally = {}, mates = {};
@@ -120,19 +135,22 @@ export function discover(v, dialogs) {
   /** 发现页什么都没选的时候，先放一段画面，再问想要什么。 */
   const atHome = () => m.d === "discover" && !m.q && !filtered() && !m.k && !m.found;
   /** 技法页没选库：三个入口。旧网址带着分组的，直接到专业名称。 */
-  const door = () => (m.d === "craft" && !m.l && !m.q && !filtered() ? (["want", "see", "pro"].includes(m.v) ? m.v : m.g ? "pro" : "want") : "");
+  const door = () => (m.d === "craft" && !m.l && !m.q && !filtered() ? (["want", "see", "pro"].includes(m.v) ? m.v : m.g || tax.fields ? "pro" : "want") : "");
+  const field = () => (m.d === "craft" && tax.fields?.find((x) => x.id === m.g)) || null;
+  /** 重做过的领域用三种找法；选了“原来的做法和作品”，或带着旧条件来的，还看原来那页。 */
+  const inAtlas = () => Boolean(field()?.atlas) && !m.q && !filtered() && !["works", "ways"].includes(m.v) && !/[\u4e00-\u9fff]/.test(m.s);
   function chrome() {
     body.querySelectorAll(".lk-domains [data-d]").forEach((x) => (x.dataset.d === m.d ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current")));
     body.querySelectorAll(".lk-top-acts [data-d]").forEach((x) => x.setAttribute("aria-pressed", m.d === x.dataset.d));
     const own = tax.libs.filter((x) => (m.g ? x.group === m.g : x.domain === m.d)), chip = (k, x, n, on) => `<button type="button" data-${k}="${x}" aria-pressed="${on}">${n}</button>`;
     const num = (x) => `${esc(x.name)} <small>${tally[x.code] || "仅做法"}</small>`, lib = libs[m.l] || (own.length === 1 && !["mine", "front"].includes(m.d) ? own[0] : null);
     if (lib && !m.l) m.l = lib.code;
-    const doors = m.d === "craft" && !m.q ? `<div class="lk-doors" role="group" aria-label="怎么找">${[["want", "我想要的效果"], ["see", "直接看"], ["pro", "专业名称"]].map(([k, n]) => chip("door", k, n, (door() || "pro") === k)).join("")}</div>` : "", pro = m.d !== "craft" || (door() || "pro") === "pro";
-    const groups = m.d === "craft" && pro ? `<div class="lk-tabs lk-groups" role="group" aria-label="领域">${chip("g", "", "全部", !m.g)}${tax.groups.map((x) => chip("g", x.id, esc(x.name), m.g === x.id)).join("")}</div>` : "";
-    const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : !pro ? "" : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
+    const doors = m.d === "craft" && !m.q && !inAtlas() ? `<div class="lk-doors" role="group" aria-label="怎么找">${(tax.fields ? [["pro", "按领域"], ["want", "我想要的效果"], ["see", "直接看"]] : [["want", "我想要的效果"], ["see", "直接看"], ["pro", "专业名称"]]).map(([k, n]) => chip("door", k, n, (door() || "pro") === k)).join("")}</div>` : "", pro = m.d !== "craft" || (door() || "pro") === "pro";
+    const at = field(), groups = tax.fields ? (at && !m.q ? `<div class="at-field">${at.atlas && !inAtlas() ? `<button type="button" class="lk-back" data-g="${at.id}">← 回到三种找法</button>` : `<button type="button" class="lk-back" data-g="">← 全部领域</button>`}<h2>${esc(at.name)}</h2><p>${esc(at.say)}</p></div>` : "") : m.d === "craft" && pro ? `<div class="lk-tabs lk-groups" role="group" aria-label="领域">${chip("g", "", "全部", !m.g)}${tax.groups.map((x) => chip("g", x.id, esc(x.name), m.g === x.id)).join("")}</div>` : "";
+    const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : !pro ? "" : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return tax.fields ? fieldBox(x, r, num) : r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
       : own.length > 1 ? `<div class="lk-tabs">${chip("l", "", "全部", !m.l)}${own.map((x) => chip("l", x.code, num(x), m.l === x.code)).join("")}</div>` : "";
-    const about = lib ? `<div class="lk-libhead"><p class="lk-libsay">${esc(lib.say)}</p><div class="lk-tabs" role="group" aria-label="看什么">${chip("v", "works", "看作品", !ways())}${chip("v", "ways", "看做法", ways())}</div></div>${ways() ? "" : `<div class="lk-subs">${lib.subs.filter((x) => data.items.some((i) => i.lib === lib.code && i.sub === x)).map((x) => chip("s", esc(x), esc(x), m.s === x)).join("")}</div>`}` : "";
-    $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? doors + groups + tabs + about + (m.d === "craft" && door() === "pro" && !m.g ? `<p class="lk-gap">做视频会用到的软件和代码技术，另外放在<button type="button" class="lk-link" data-d="tech">技术索引</button></p><details class="lk-audit"><summary>这套分类够不够用</summary><div></div></details>` : "") : "";
+    const about = lib && !inAtlas() ? `<div class="lk-libhead"><p class="lk-libsay">${esc(lib.say)}</p><div class="lk-tabs" role="group" aria-label="看什么">${chip("v", "works", "看作品", !ways())}${chip("v", "ways", "看做法", ways())}</div></div>${ways() ? "" : `<div class="lk-subs">${lib.subs.filter((x) => data.items.some((i) => i.lib === lib.code && i.sub === x)).map((x) => chip("s", esc(x), esc(x), m.s === x)).join("")}</div>`}` : "";
+    $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? doors + groups + tabs + about + (m.d === "craft" && door() === "pro" && !m.g ? `${tax.fields ? `<p class="lk-gap">图片与视觉艺术风格已经按新办法重做，其他领域还是旧分类，会一个一个来。</p>` : ""}<p class="lk-gap">做视频会用到的软件和代码技术，另外放在<button type="button" class="lk-link" data-d="tech">技术索引</button></p><details class="lk-audit"><summary>这套分类够不够用</summary><div></div></details>` : "") : "";
     const au = $(".lk-libs .lk-audit");
     if (au) au.ontoggle = () => { if (au.open && !au.dataset.on) { au.dataset.on = ""; drawAudit(au.querySelector("div")); } };
     const on = FILTERS.flatMap(([k]) => m[k].map((x) => [k, x, options[k].find(([y]) => y === x)?.[1] || x]));
@@ -141,11 +159,11 @@ export function discover(v, dialogs) {
     if (m.marks) $(".lk-conds").insertAdjacentHTML("beforeend", m.marks.split(";").map((x) => `<span class="lk-chip">${esc(sayMark(x))}<button type="button" data-unmark="${esc(x)}" aria-label="去掉条件 ${esc(sayMark(x))}">×</button></span>`).join(""));
     drawMarks($(".lk-morebox"));
     const plain = (m.d === "mine" && ["recipes", "plates"].includes(m.l)) || m.d === "tech";
-    $(".lk-filter").hidden = ways() || inLab() || inFront() || inTaste() || ["want", "see", "pro"].includes(door());
+    $(".lk-filter").hidden = ways() || inAtlas() || inLab() || inFront() || inTaste() || ["want", "see", "pro"].includes(door());
     $(".lk-stillbox").innerHTML = stillButton();
     input.placeholder = m.d === "lab" ? "在我的研究室里找，可以用当时写的话" : "搜编号、名称，或说说想要什么、不要什么";
     $(".lk-ask button").hidden = m.d === "lab";
-    $("[data-a=more]").hidden = plain || door() === "see"; $(".lk-morebox").hidden = plain || !m.more || Boolean(door());
+    $("[data-a=more]").hidden = plain || door() === "see"; $(".lk-morebox").hidden = plain || !m.more || Boolean(door()) || inAtlas();
   }
   const none = () => {
     if (m.q) return ["没有找到。换个说法，或者把整句话交给“给我三个方向”。", `<button type="button" class="btn" data-a="noq">清掉搜索</button>`];
@@ -170,6 +188,7 @@ export function discover(v, dialogs) {
       return (way === "see" ? drawSee(at, v, card) : drawWant(at, v, m.w, card)).then((f) => { if (at.isConnected) stop = f; else f(); }).catch((e) => ctx.toast(e.message, true));
     }
     if (way === "pro" && !m.g) { m.order = []; return out.replaceChildren(); }
+    if (inAtlas()) { m.order = []; $(".lk-hits").replaceChildren(); v.atlasStop = null; const at = room(); stop = () => v.atlasStop?.(); return drawAtlas(at, v, m, sync).then((f) => { if (at.isConnected) v.atlasStop = f; else f(); }).catch((e) => ctx.toast(e.message, true)); }
     if (inLab()) { m.order = []; $(".lk-hits").replaceChildren(); return drawLab(room(), v, m.d === "lab" ? { view: m.s || "all", q: m.q } : { view: "usable", q: m.q, bare: true }); }
     if (inFront()) { m.order = []; $(".lk-hits").replaceChildren(); const at = room(); return drawFront(at, v, m.l).then((f) => { if (at.isConnected) stop = f; else f(); }); }
     if (inTaste()) { m.order = []; $(".lk-hits").replaceChildren(); const at = room(); return drawTaste(at, v).then((f) => { if (at.isConnected) stop = f; else f(); }); }
@@ -267,6 +286,7 @@ export function discover(v, dialogs) {
     if (s.door) { Object.assign(m, fresh, { v: s.door, g: "" }); redraw(); return body.querySelector(`[data-door="${s.door}"]`)?.focus(); }
     if (s.feel) { const [n, x] = s.feel.split(":"); m.f = m.f.map((y, k) => (k === Number(n) ? (y === x ? "" : x) : y)); m.shown = 0; redraw(); setTimeout(() => body.querySelector(`[data-feel="${CSS.escape(s.feel)}"]`)?.focus({ preventScroll: true }), 60); return; }
     if (s.r) { m.scroll = scroller(body)?.scrollTop || 0; return env.go({ r: s.r }); }
+    if (s.term || s.combo) { m.scroll = scroller(body)?.scrollTop || 0; m.focus = s.term || s.combo; return env.go(s.term ? { term: s.term } : { combo: s.combo }); }
     if (s.entry) { m.scroll = scroller(body)?.scrollTop || 0; m.focus = s.entry; return env.go({ entry: s.entry }); }
     if ("d" in s) { env.plate = ""; m.found = null; found.replaceChildren(); Object.assign(m, fresh, { d: ["tech", "mine"].includes(s.d) && m.d === s.d ? "discover" : s.d, g: "" }); return redraw(); }
     if ("g" in s) { Object.assign(m, fresh, { g: s.g }); redraw(); return body.querySelector(`[data-g="${s.g}"]`)?.focus(); }
@@ -296,10 +316,10 @@ export function discover(v, dialogs) {
   body.onchange = (e) => { const n = e.target.dataset.facet; if (n) { m.f = m.f.map((x, k) => (k === Number(n) ? e.target.value : x)); sync(); draw(); setTimeout(() => body.querySelector(`[data-facet="${n}"]`)?.focus(), 60); } };
   drawFound(found, v);
   draw();
-  if (m.marks || m.q) lookup().then(back); else setTimeout(back, ways() ? 80 : 0);
+  if (m.marks || m.q) lookup().then(back); else setTimeout(back, ways() || inAtlas() ? 120 : 0);
   function back() { // 从详情回来：回到原来的位置和那张卡片
     const s = scroller(body); if (m.scroll && s) s.scrollTop = m.scroll;
-    if (m.focus) { body.querySelector(`[data-open="${m.focus}"], [data-entry="${m.focus}"]`)?.focus({ preventScroll: true }); m.focus = ""; }
+    if (m.focus) { body.querySelector(`[data-open="${m.focus}"], [data-entry="${m.focus}"], [data-term="${m.focus}"], [data-combo="${m.focus}"]`)?.focus({ preventScroll: true }); m.focus = ""; }
     m.scroll = 0;
   }
 }

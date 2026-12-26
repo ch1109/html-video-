@@ -49,7 +49,7 @@ const timed = (kind, value) => page.evaluate(async (k, x) => {
 }, kind, value);
 const words = ["水墨", "瑞士", "镜头往前穿越", "政策 权威", "像素", "不要翻页的产品介绍", "S203", "留白", "定格", "雨夜"];
 const chips = ['[data-on="mood:克制"]', '[data-off="mood:克制"]', '[data-on="mood:温暖"]', '[data-off="mood:温暖"]', '[data-on="content:政策"]', '[data-off="content:政策"]', '[data-on="kind:effect"]', '[data-off="kind:effect"]', '[data-on="ready:previewable"]', '[data-off="ready:previewable"]'];
-const libs = ['[data-d="style"]', '[data-l="V01"]', '[data-l="V02"]', '[data-d="craft"]', '[data-g="motion"]', '[data-l="M01"]', '[data-l="M03"]', '[data-g="camera"]', '[data-l="C01"]', '[data-d="discover"]'];
+const libs = ['[data-d="craft"]', '[data-g="02"]', '[data-l="V02"]', '[data-d="craft"]', '[data-g="07"]', '[data-l="M01"]', '[data-d="craft"]', '[data-l="M03"]', '[data-d="craft"]', '[data-l="C01"]', '[data-d="discover"]'];
 const rows = [];
 await page.click('[data-a="more"]');
 for (const x of chips) { rows.push({ kind: "条件", what: x, ...(await timed("条件", x)) }); await wait(60); }
