@@ -655,6 +655,22 @@
     "G3403": {
       "state": "accepted",
       "at": "2026-12-27T00:27:31"
+    },
+    "G3501": {
+      "state": "accepted",
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3502": {
+      "state": "accepted",
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3503": {
+      "state": "accepted",
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3504": {
+      "state": "accepted",
+      "at": "2026-12-27T00:57:22"
     }
   },
   "items": {
@@ -25918,6 +25934,2715 @@
       "created": false,
       "media": [],
       "at": "2026-12-27T00:27:31"
+    },
+    "G3501/1-bit 像素艺术": {
+      "id": "W0319",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0319",
+        "name": "1-bit 像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0319",
+        "name": "1-bit 像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "严格只用纯黑与纯白（或双色单色屏）方形像素组成，全无中间灰阶，靠棋盘或散点抖动模拟阴影明暗。",
+        "signs": [
+          "整幅画面严格限定恰好两种纯色，毫无第三种灰阶过渡",
+          "明暗变化全部依靠棋盘格、条纹或散点抖动排列模拟",
+          "物体轮廓依靠粗细干脆的锯齿像素边与正负留白区分",
+          "单个方形像素清晰可数，完全不存在平滑模糊抗锯齿"
+        ],
+        "near": [
+          {
+            "id": "W0320",
+            "diff": "8-bit 像素艺术虽色彩受限但仍可同时使用十余至数十种彩色；1-bit 像素艺术严守双色二值，全靠抖动点阵模拟明暗"
+          },
+          {
+            "id": "W0413",
+            "diff": "半调渲染通过大小连续缩放的圆形印刷网点呈现灰阶；1-bit 像素艺术像素尺寸绝对相等，靠开关交替拼出棋盘抖动"
+          }
+        ],
+        "from": "源自1970—1980年代单色显示终端与早期麦金塔计算机，当代常用于独立游戏",
+        "aliases": [
+          "单色二值像素",
+          "黑白二值像素画"
+        ],
+        "en": "1-bit pixel art",
+        "sources": [
+          {
+            "title": "Wikipedia：Binary image",
+            "url": "https://en.wikipedia.org/wiki/Binary_image",
+            "says": "定义二值图像为每个像素仅能取黑白两种离散数值的位图形式，无中间灰阶且常需靠抖动技法模拟层次"
+          },
+          {
+            "title": "GIMP 3.2 Manual：Indexed mode",
+            "url": "https://docs.gimp.org/3.2/en/gimp-image-convert-indexed.html",
+            "says": "说明索引颜色模式提供黑白双色（1-bit）调色板选项，并借助抖动算法弥补受限色彩下的色阶断层"
+          },
+          {
+            "title": "Lospec：1bit Monitor Glow Palette",
+            "url": "https://lospec.com/palette-list/1bit-monitor-glow",
+            "says": "展示当代独立像素圈典型的双色 1-bit 调色板用法，以微青黑与微绿白两种对比色构成全部画面层次"
+          }
+        ],
+        "sourceKey": "G3501/1-bit 像素艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "6cf68a591abc4cf03887e021fcb1f0249fe7000a09f501988f074d2d8953541e",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:14"
+    },
+    "G3501/8-bit 像素艺术": {
+      "id": "W0320",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0320",
+        "name": "8-bit 像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0320",
+        "name": "8-bit 像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "低分辨率方块像素拼出简洁醒目的精灵与平铺地砖，单角色仅三至四色且色板克制明快，边界硬朗锯齿感强。",
+        "signs": [
+          "人物与道具格点稀疏约16格见方，像素块头粗大",
+          "单一精灵多限制在三到四种高辨识纯色，几乎不做渐变",
+          "地面与墙体由重复拼接的方形模块化图块整齐铺开",
+          "背景常呈大块纯黑或高饱和纯蓝绿平涂，少见复杂远景"
+        ],
+        "near": [
+          {
+            "id": "W0321",
+            "diff": "16-bit 像素精灵更细腻、色阶更平滑并带多层视差远景；8-bit 像素格点粗大、单物仅数色且轮廓更硬朗简约"
+          },
+          {
+            "id": "W0319",
+            "diff": "1-bit 严格只用两种颜色靠抖动模拟灰阶；8-bit 使用红黄蓝绿等有限彩色调色板直接划分角色与背景"
+          }
+        ],
+        "from": "取材于1980年代中后期第三世代家用游戏机（NES/FC、Master System 等）",
+        "aliases": [
+          "红白机像素风",
+          "NES 像素风格"
+        ],
+        "en": "8-bit pixel art",
+        "sources": [
+          {
+            "title": "Wikipedia：Third generation of video game consoles",
+            "url": "https://en.wikipedia.org/wiki/Third_generation_of_video_game_consoles",
+            "says": "综述俗称 8-bit 时代的游戏主机美术限制，包括低分辨率图块背景、精灵同屏色数限制与有限主调色板"
+          },
+          {
+            "title": "Wiktionary：8-bit",
+            "url": "https://en.wiktionary.org/wiki/8-bit",
+            "says": "解释 8-bit 除计算机架构义项外，亦指模仿早期 8 位电子游戏低分辨率有限色彩美学与视觉风格的用法"
+          },
+          {
+            "title": "Lospec：Nintendo Entertainment System Palette",
+            "url": "https://lospec.com/palette-list/nintendo-entertainment-system",
+            "says": "收录经典 NES/FC 硬件固定调色板，直观呈现 8-bit 像素艺术受限而高对比的色块选色范围"
+          }
+        ],
+        "sourceKey": "G3501/8-bit 像素艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "5b9f61457ee54b7f3cef779fdaab81ce7ca9ff7f685e1d223e56d71312197719",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:14"
+    },
+    "G3501/16-bit 像素艺术": {
+      "id": "W0321",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0321",
+        "name": "16-bit 像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0321",
+        "name": "16-bit 像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "中等精度手工像素配丰富色相偏移色阶，角色轮廓圆润带克制过渡像素，背景层次丰富且常含多层纵深。",
+        "signs": [
+          "人物细节充实达32格以上，表情与衣褶清晰",
+          "同色块阴影常向冷紫或暖橙偏移，呈现平滑多档过渡",
+          "锯齿拐角处会手工点入中间色像素做克制边缘平滑",
+          "背景常见天空、远山、中景建筑等多层错落像素场景"
+        ],
+        "near": [
+          {
+            "id": "W0320",
+            "diff": "8-bit 像素格点粗疏、单精灵限三四色且背景极简；16-bit 像素细腻丰富、色阶平滑并有多层纵深与精细抖动"
+          },
+          {
+            "id": "W0322",
+            "diff": "高精度像素艺术突破旧机硬件上限，像素更细密且叠加现代柔光光晕与动态阴影；16-bit 严守克制色板与硬朗手工像素感"
+          }
+        ],
+        "from": "取材于1980年代末至1990年代中期的第四世代主机（SNES/SFC、Mega Drive 等）",
+        "aliases": [
+          "超任像素风",
+          "SNES 像素风格"
+        ],
+        "en": "16-bit pixel art",
+        "sources": [
+          {
+            "title": "Wikipedia：Fourth generation of video game consoles",
+            "url": "https://en.wikipedia.org/wiki/Fourth_generation_of_video_game_consoles",
+            "says": "说明俗称 16-bit 时代的主机大幅扩充同屏色彩数量与多层卷轴背景能力，孕育出更细腻丰满的像素画面"
+          },
+          {
+            "title": "GIMP 3.2 Manual：Palettes Dialog",
+            "url": "https://docs.gimp.org/3.2/en/gimp-palette-dialog.html",
+            "says": "介绍调色板管理与色板组织机制，对应像素绘画通过规划有序色阶坡道（color ramp）表现柔和立体过渡的流程"
+          },
+          {
+            "title": "Wiktionary：sprite",
+            "url": "https://en.wiktionary.org/wiki/sprite",
+            "says": "定义精灵图（sprite）为可叠放于多层背景之上的二维位图图形单元，构成 16-bit 横版与角色像素画的核心"
+          }
+        ],
+        "sourceKey": "G3501/16-bit 像素艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "b84207dc3240f47555eda781de84239204e83a07a7b36f27db126ba1d3859524",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:14"
+    },
+    "G3501/高精度像素艺术": {
+      "id": "W0322",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0322",
+        "name": "高精度像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0322",
+        "name": "高精度像素艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "variant",
+        "rev": 2,
+        "say": "保留清晰手点方形像素网格，但突破旧主机限制，网格更细密、色彩渐变细腻，并叠加现代柔光晕与动态暗影。",
+        "signs": [
+          "网格比16-bit更细密，能绘出细微发丝与叶脉",
+          "色板高度自由，常见大范围柔和渐变与数百级过渡色调",
+          "叠加现代实时动态光照、柔边泛光光晕与细腻粒子雾",
+          "放大后仍可见刻意对齐格点的锐利方块边缘与像素簇"
+        ],
+        "near": [
+          {
+            "id": "W0321",
+            "diff": "16-bit 严格克制调色板与硬边过渡，无现代泛光滤镜；高精度像素艺术画幅更细、色阶不受限并常叠现代光效与软雾"
+          },
+          {
+            "id": "W0405",
+            "diff": "赛璐璐渲染基于光滑矢量边缘与无锯齿三维模型；高精度像素艺术在放大细看时始终保持严格对齐网格的方形像素阶梯"
+          }
+        ],
+        "from": "2010年代后随现代独立游戏引擎与数字插画发展兴起于全球",
+        "aliases": [
+          "高像素复古风",
+          "现代像素艺术",
+          "Hi-bit"
+        ],
+        "en": "Hi-bit pixel art",
+        "sources": [
+          {
+            "title": "Wikipedia：Pixel art",
+            "url": "https://en.wikipedia.org/wiki/Pixel_art",
+            "says": "定义像素艺术为在像素层级精细编辑、强调像素可辨性的数字图像，并论述现代像素作品如何超越早期硬件限制"
+          },
+          {
+            "title": "Godot Engine Manual：Importing images",
+            "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html",
+            "says": "说明现代二维引擎如何通过最近邻纹理过滤保持像素网格锐利不发糊，同时与现代渲染光效协同输出"
+          },
+          {
+            "title": "Vocabulary.com：pixel",
+            "url": "https://www.vocabulary.com/dictionary/pixel",
+            "says": "释义 pixel 为构成数字栅格图像的最小离散方形光点单元，解释精细网格仍具格点属性的视觉基础"
+          }
+        ],
+        "to": "W0321",
+        "why": "高精度像素艺术（Hi-bit）本质是 16-bit 像素艺术在摆脱复古主机内存与调色板硬件束缚后的现代变体：保留手工簇排像素与清晰网格质感，但在分辨率密度、自由色阶及现代动态光晕雾效上显著扩展。",
+        "sourceKey": "G3501/高精度像素艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "e9b090fe44ad4a17af45f32848d6668ac85e9a4fb92aea9b82bd2b705baef4b2",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:14"
+    },
+    "G3501/等距像素艺术": {
+      "id": "W0323",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0323",
+        "name": "等距像素艺术",
+        "sub": "F03",
+        "axis": "shape",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0323",
+        "name": "等距像素艺术",
+        "sub": "F03",
+        "axis": "shape",
+        "state": "own",
+        "rev": 2,
+        "say": "严格按横二纵一像素阶梯构建无灭点平行斜俯视角，楼房道路平行等宽延伸，明暗明确区分顶左右三面。",
+        "signs": [
+          "所有斜向水平轴边线严格按每走两像素抬升一像素排列",
+          "采用平行正交斜俯视角，远处物体绝不随距离缩小变形",
+          "常见规整方块房屋、浮空切片小岛与整齐错落街区地砖",
+          "顶面最亮、左侧次亮、右侧最暗的三面分色块清晰立体"
+        ],
+        "near": [
+          {
+            "id": "W0401",
+            "diff": "等距三维是光滑矢量或无锯齿多边形三维模型渲染；等距像素艺术严格由离散方形像素按2:1锯齿阶梯逐点绘制"
+          },
+          {
+            "id": "W0400",
+            "diff": "体素艺术限定由等大三维立方体堆积且可用透视镜头旋转；等距像素艺术是平面二维像素画，严守斜俯平行投影"
+          }
+        ],
+        "from": "1980年代起随策略与模拟经营游戏普及，2000年代盛行于网络像素社区",
+        "aliases": [
+          "等轴测像素画",
+          "2:1 像素等距"
+        ],
+        "en": "Isometric pixel art",
+        "sources": [
+          {
+            "title": "Wikipedia：Isometric video game graphics",
+            "url": "https://en.wikipedia.org/wiki/Isometric_video_game_graphics",
+            "says": "说明电子游戏中常见的准等距（2:1 像素比例）平行投影如何借助等长斜线网格营造无灭点立体空间感"
+          },
+          {
+            "title": "Wiktionary：isometric",
+            "url": "https://en.wiktionary.org/wiki/isometric",
+            "says": "定义为各维度比例相等、采用三等轴平行绘制物体的几何绘图与表现方式"
+          },
+          {
+            "title": "Vocabulary.com：isometric",
+            "url": "https://www.vocabulary.com/dictionary/isometric",
+            "says": "解释该词形容在制图与视觉构图中保持轴线平行与等距度量的呈现方法"
+          }
+        ],
+        "sourceKey": "G3501/等距像素艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "32c6da7d766722c928db907225a1797d55659b499e017f7f4f497b2ddef35d43",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:14"
+    },
+    "G3501/点阵艺术": {
+      "id": "W0324",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0324",
+        "name": "点阵艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0324",
+        "name": "点阵艺术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Dot matrix art",
+        "sources": [
+          {
+            "title": "Wikipedia：Dot matrix",
+            "url": "https://en.wikipedia.org/wiki/Dot_matrix",
+            "says": "定义点阵为用于针式打印、LED 屏幕与文字显示的离散圆点排列阵列，常在点与点之间保留明显底色空隙"
+          },
+          {
+            "title": "Wikipedia：Raster graphics",
+            "url": "https://en.wikipedia.org/wiki/Raster_graphics",
+            "says": "介绍一般位图（中文亦常译作点阵图）指代连续紧密排布的像素矩形网格，涵盖照片与像素画等所有数字图像"
+          },
+          {
+            "title": "Wiktionary：dot matrix",
+            "url": "https://en.wiktionary.org/wiki/dot_matrix",
+            "says": "收录其指代由规则间距圆点构成打印或发光字符图形的技术阵列义项"
+          }
+        ],
+        "why": "中文「点阵艺术」存在明显歧义且权威资料中无统一艺术风格定义：一方面它常被当作「位图/像素艺术」的旧译与笼统泛称（覆盖 1-bit 到高精度像素），另一方面又可指针式打印机或 LED 点阵屏那种圆点间留有明显空隙的显示效果，两者静止画面差异显著，无法归出单一稳定规范。",
+        "sourceKey": "G3501/点阵艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "11bbd6f3e7b9e092fc8f7aee2314042d40002ffaaa5b3297e7bfed91a80aa839",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/复古街机": {
+      "id": "W0325",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0325",
+        "name": "复古街机",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0325",
+        "name": "复古街机",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1970年代末—1990年代末，日本与欧美大型街机游戏平台",
+        "en": "Retro arcade style",
+        "sources": [
+          {
+            "title": "Wikipedia：Arcade video game",
+            "url": "https://en.wikipedia.org/wiki/Arcade_video_game",
+            "says": "梳理街机游戏数十年演进历程，横跨早期单色光栅与矢量线框、8/16 位彩色像素精灵直至 1990 年代多边形三维硬件"
+          }
+        ],
+        "why": "「复古街机」是按游乐硬件平台与年代划定的宽泛标签，横跨 1970 年代末至 1990 年代末，视觉呈现涵盖纯黑背景霓虹矢量线、8-bit 简明纯色迷宫、16/32-bit 精细像素格斗乃至早期多边形三维赛车。不同时期画面截然不同，遮住机台语境无法归纳出统一唯一的静止视觉规范（CRT 扫描显像特征已由 R03/W0542 承接）。",
+        "sourceKey": "G3501/复古街机",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "015187e0ed859cadeba90d957f350d337ce4e45205db614f335327e6ebe0a6c3",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/早期主机三维美术": {
+      "id": "W0326",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0326",
+        "name": "早期主机三维美术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0326",
+        "name": "早期主机三维美术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "稀疏棱角分明的低面数模型披着锯齿低清贴图，纹理透视略带歪斜拉扯，配顶点模糊渐变光与近距离厚重灰雾。",
+        "signs": [
+          "人物与场景面数稀少，关节与轮廓呈现僵硬锐利的折角",
+          "贴图分辨率极低且呈最近邻马赛克像素块，无高清细节",
+          "倾斜多边形上的纹路略现仿射映射歪斜、拉伸与错位感",
+          "远景很快隐没在不透明纯色距离雾中，整体呈复古灰暗"
+        ],
+        "near": [
+          {
+            "id": "W1264",
+            "diff": "现代低多边形追求干净无贴图大三角色面、抗锯齿锐边与柔和全局光；早期主机三维满是锯齿低清贴图、纹理扭曲与浓重距离雾"
+          },
+          {
+            "id": "W0382",
+            "diff": "照片级写实渲染具备高密细分模型、精准物理反射与自然软影；早期主机三维受限于老硬件，面数稀少且满目锯齿贴图"
+          }
+        ],
+        "from": "取材于1994—2000年前后 PlayStation 1、Nintendo 64 等第五世代主机时期",
+        "aliases": [
+          "PS1 复古三维",
+          "第五世代主机 3D 风格"
+        ],
+        "en": "Early console 3D (PS1/N64 aesthetic)",
+        "sources": [
+          {
+            "title": "David Colson：Building a PS1 style retro 3D renderer",
+            "url": "https://www.david-colson.com/2021/11/30/ps1-style-renderer.html",
+            "says": "详尽剖析 PS1 复古三维的核心视觉特征：低面数几何、低清点采样贴图、多边形抖动与歪斜、顶点高洛德着色以及距离雾"
+          },
+          {
+            "title": "Wikipedia：Affine texture mapping",
+            "url": "https://en.wikipedia.org/wiki/Affine_texture_mapping",
+            "says": "解释早期缺乏透视校正的仿射纹理映射如何在倾斜三维多边形上产生标志性的纹理扭曲与撕裂观感"
+          },
+          {
+            "title": "Wikipedia：Fifth generation of video game consoles",
+            "url": "https://en.wikipedia.org/wiki/Fifth_generation_of_video_game_consoles",
+            "says": "记载 32/64 位第五世代主机开启实时多边形三维游戏时代及当时典型的低分辨率硬件渲染局限"
+          }
+        ],
+        "sourceKey": "G3501/早期主机三维美术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "679ebe404c989ee7413aa2196d4ac28609f5ec6b18711f8e8f04db56d406651a",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/低多边形": {
+      "id": "W0327",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0327",
+        "name": "低多边形",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw",
+        "also": [
+          "H02"
+        ]
+      },
+      "after": {
+        "id": "W0327",
+        "name": "低多边形",
+        "also": [
+          "H02"
+        ],
+        "sub": "F03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "刻意保留宽大平整的三角形硬切面拼出立体山树与人物，每面填以干净纯色或微渐变，配抗锯齿锐边与柔和光。",
+        "signs": [
+          "山峰、树冠与角色直接裸露清晰可数的宽大三角形折面",
+          "不做平滑法线过渡，每个三角切面朝向与明暗分界利落",
+          "多采用干净纯色或轻量色彩渐变，极少叠加复杂位图贴图",
+          "边缘锐利流畅无像素锯齿，常配现代柔和环境遮蔽阴影"
+        ],
+        "near": [
+          {
+            "id": "W0326",
+            "diff": "早期主机三维美术依赖锯齿低清贴图、纹理歪斜与厚重距离雾；现代低多边形无模糊脏贴图，主打干净平涂大三角面与柔和现代光"
+          },
+          {
+            "id": "W0400",
+            "diff": "体素艺术严格由等大立方小方块按正交网格堆出阶梯锯齿；低多边形用倾斜三角面拼出棱角分明的折纸感立体"
+          }
+        ],
+        "from": "2010年代初由早期实时几何优化演变为风靡全球的独立游戏与插画风格",
+        "aliases": [
+          "低模风格",
+          "Low-poly art"
+        ],
+        "en": "Low poly",
+        "sources": [
+          {
+            "title": "Wikipedia：Low poly",
+            "url": "https://en.wikipedia.org/wiki/Low_poly",
+            "says": "定义低多边形为使用较少多边形网格构建三维物体，并指出其后来由性能妥协演变为强调可见几何切面的自觉美学"
+          },
+          {
+            "title": "Wiktionary：low poly",
+            "url": "https://en.wiktionary.org/wiki/low_poly",
+            "says": "解释该计算机图形学术语指采用相对少量多边形建模、突出硬朗简洁面块轮廓的三维技法与视觉风格"
+          },
+          {
+            "title": "Blender Manual：Decimate Modifier",
+            "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html",
+            "says": "介绍通过算法精简模型面数以保留核心几何轮廓、形成显著折面低模结构的常用三维处理工具"
+          }
+        ],
+        "sourceKey": "G3501/低多边形",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "7ed7455dd79c52b41d63b7de558a3a338f2cf732ae82828325935d360b985852",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/手绘贴图": {
+      "id": "W0328",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0328",
+        "name": "手绘贴图",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0328",
+        "name": "手绘贴图",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "轮廓干脆的低中面数三维模型披上纯手绘二维彩色贴图，暗角阴影、木石高光与磨损直接画死在贴图表面。",
+        "signs": [
+          "三维模型外轮廓干净硬朗，没有模糊发散的滤镜刷边",
+          "木纹、石砖与金属高光呈温润手绘笔触而非摄影级细噪",
+          "缝隙暗部遮蔽与边缘提亮直接手绘烘死在固有色贴图里",
+          "表面几乎不见真实法线凹凸反光，整体偏哑光插画质感"
+        ],
+        "near": [
+          {
+            "id": "W0407",
+            "diff": "手绘渲染是靠后期着色器在整幅画面与轮廓外覆盖松散算法笔触；手绘贴图保留利落几何外轮廓，笔触只画在模型表面的二维贴图上"
+          },
+          {
+            "id": "W0382",
+            "diff": "照片级写实渲染依赖物理法线、粗糙度与真实环境光线交互；手绘贴图省略复杂物理反射，用人工绘制的亮暗色块模拟材质体积"
+          }
+        ],
+        "from": "2000年代中后期随大型风格化奇幻网络游戏成熟并成为经典游戏美术范式",
+        "aliases": [
+          "手绘漫反射贴图",
+          "风格化手绘贴图"
+        ],
+        "en": "Hand-painted textures",
+        "sources": [
+          {
+            "title": "Blender Manual：Texture Paint Introduction",
+            "url": "https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/introduction.html",
+            "says": "说明三维纹理绘制允许美术师直接在模型表面手绘颜色与明暗细节贴图，为低中模资产赋予手工彩绘外观"
+          },
+          {
+            "title": "Wikipedia：Texture mapping",
+            "url": "https://en.wikipedia.org/wiki/Texture_mapping",
+            "says": "阐述将二维手绘或图像纹理包覆映射至三维几何表面以表达色彩、细节与表面特征的核心计算机图形机制"
+          }
+        ],
+        "sourceKey": "G3501/手绘贴图",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "67728faa3b0d2eee088cef9ce7ed71a268507ac36c23980ae03f1fcf3eb104b8",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/卡通渲染": {
+      "id": "W0329",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0329",
+        "name": "卡通渲染",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0329",
+        "name": "卡通渲染",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "alias",
+        "rev": 2,
+        "from": "1990年代末以来通用于游戏与计算机图形学",
+        "aliases": [
+          "卡通着色"
+        ],
+        "en": "Toon shading",
+        "sources": [
+          {
+            "title": "Wikipedia：Cel shading",
+            "url": "https://en.wikipedia.org/wiki/Cel_shading",
+            "says": "明确将 cel shading 与 toon shading 作为完全同义的术语并列，均指通过离散平坦色阶模拟手绘卡通外观的非真实感渲染"
+          },
+          {
+            "title": "Wiktionary：cel shading",
+            "url": "https://en.wiktionary.org/wiki/cel_shading",
+            "says": "确认该技法以平坦色块替代平滑渐变以产生卡通外观，即中文「卡通渲染」与「赛璐璐渲染」所指同一概念"
+          }
+        ],
+        "to": "W0405",
+        "why": "「卡通渲染」（Toon shading）与已在 R15 入库的「赛璐璐渲染」（W0405，Cel shading）在权威百科与图形学文献中完全指代同一项技术——将三维平滑明暗硬切成离散平坦色块并配可选轮廓线；遮住名字单看静止画面毫无区别，故归为别名。",
+        "sourceKey": "G3501/卡通渲染",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "4f184a032e1a170a8eeb9fe03df8403ed1d9c338c784ccdb3b5f97472d5a6d51",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/风格化写实": {
+      "id": "W0330",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0330",
+        "name": "风格化写实",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0330",
+        "name": "风格化写实",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "doubt",
+        "rev": 2,
+        "en": "Stylized realism",
+        "sources": [
+          {
+            "title": "Wikipedia：Non-photorealistic rendering",
+            "url": "https://en.wikipedia.org/wiki/Non-photorealistic_rendering",
+            "says": "概述非真实感渲染横跨从轻度风格化到完全抽象手绘的广阔光谱，并无单一称为「风格化写实」的固定画法标准"
+          }
+        ],
+        "why": "「风格化写实」是横跨卡通夸张与物理写实之间的泛化光谱形容词，业界常用它笼统指代厚涂笔触角色、半物理皮革装备、夸张比例英雄造型乃至戏剧光影奇幻场景等多种迥异画风，并无统一的线条、配色、比例或材质规范，遮名无法辨认。",
+        "sourceKey": "G3501/风格化写实",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "401fdb7ff2377e0212a36bd9ab92f80d6441abdb3e153183a3ad8b241e93daca",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/微缩场景美术": {
+      "id": "W0331",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0331",
+        "name": "微缩场景美术",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0331",
+        "name": "微缩场景美术",
+        "sub": "F03",
+        "axis": "form",
+        "state": "variant",
+        "rev": 2,
+        "say": "裁切整齐的游戏小岛或关卡方台场景，表面干净圆润带缩尺玩具感，突出模块化地砖格与高对比可交互道具。",
+        "signs": [
+          "场景收束在悬空方台、切面岛屿或封闭房间小盒边界内",
+          "地面与墙体按清晰模块化网格拼接，道路边界一目了然",
+          "门框、宝箱与角色等关键要素放大并提亮以强化可读性",
+          "多配高位俯视镜头与柔和边缘虚化，凸显掌中关卡观感"
+        ],
+        "near": [
+          {
+            "id": "W0566",
+            "diff": "微缩模型是实体手工拼装沙盘，近看可见海绵草粉颗粒、胶痕与涂笔微瑕；微缩场景美术是数字整洁渲染的游戏关卡箱庭"
+          },
+          {
+            "id": "W0402",
+            "diff": "微缩景观重在纯观赏性的数字切块小世界；微缩场景美术进一步强化模块化道路格、醒目交互道具与清晰可通行关卡边界"
+          }
+        ],
+        "from": "2010年代后期常见于独立解谜、策略与箱庭式冒险游戏",
+        "aliases": [
+          "微缩关卡美术",
+          "箱庭微缩美术"
+        ],
+        "en": "Game miniature diorama art",
+        "sources": [
+          {
+            "title": "Wikipedia：Diorama",
+            "url": "https://en.wikipedia.org/wiki/Diorama",
+            "says": "定义微缩立体场景（diorama）为浓缩在封闭台面或盒景中的三维缩小模型世界，为游戏箱庭美术提供空间原型"
+          },
+          {
+            "title": "Vocabulary.com：diorama",
+            "url": "https://www.vocabulary.com/dictionary/diorama",
+            "says": "解释为由缩小比例模型与布景道具组合而成的受限空间三维微型场景展示"
+          },
+          {
+            "title": "En.wiktionary：diorama",
+            "url": "https://en.wiktionary.org/wiki/diorama",
+            "says": "界定为在有限展框内排布缩小立体模型与景观要素的三维场景陈列形式"
+          }
+        ],
+        "to": "W0402",
+        "why": "微缩场景美术属于 R18/W0402「微缩景观」面向电子游戏关卡设计的变体：同样采用数字渲染的封闭缩尺小世界结构，但额外突出模块化地砖布局、高对比可交互道具比例放大与明确可通行的关卡边界可读性。",
+        "sourceKey": "G3501/微缩场景美术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "3a48e5c60e90caf5ea9877e9196993d3431b39a4cbf68e96e4e763da020b49ea",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3501/二维横版场景": {
+      "id": "W0332",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0332",
+        "name": "二维横版场景",
+        "sub": "F03",
+        "axis": "tech",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0332",
+        "name": "二维横版场景",
+        "sub": "F03",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1980年代起通用于平台跳跃与卷轴动作游戏",
+        "en": "2D side-scrolling environment",
+        "sources": [
+          {
+            "title": "Wikipedia：Side-scrolling video game",
+            "url": "https://en.wikipedia.org/wiki/Side-scrolling_video_game",
+            "says": "明确界定横版卷轴是指游戏采用侧面视角并沿水平方向滚动画面与关卡结构，并非特定视觉绘画风格"
+          },
+          {
+            "title": "Wiktionary：side-scroller",
+            "url": "https://en.wiktionary.org/wiki/side-scroller",
+            "says": "定义为画面随玩家移动沿横轴持续卷动的侧面视角电子游戏类型"
+          }
+        ],
+        "why": "「二维横版场景」描述的是游戏的侧视机位与水平关卡排版形态，而非单一视觉风格——同属横版场景的代表作涵盖 8-bit 像素、手绘暗黑矢量、1930 年代复古卡通乃至纯黑剪影水墨等截然不同的线条、色彩与材质画风，遮名无法归出统一视觉规范。",
+        "sourceKey": "G3501/二维横版场景",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(7独立+2变体+1别名+4证据不足)，零首页、倒序0泄名，实测david-colson/docs.blender/docs.gimp/docs.godotengine/wiktionary等权威专页HTTP 200",
+      "text": "de16643108f9b9ec9d5fffa0910c977899af20737298be525d1f2c43f8692821",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:15"
+    },
+    "G3502/纪实摄影": {
+      "id": "W0333",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0333",
+        "name": "纪实摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0333",
+        "name": "纪实摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "社会纪实摄影"
+        ],
+        "en": "Documentary photography",
+        "sources": [
+          {
+            "title": "The Art Story：Documentary Photography",
+            "url": "https://www.theartstory.org/movement/documentary-photography/",
+            "says": "明确称纪实摄影是伞状总称（umbrella term），囊括社会纪实、战地、环境、摄影专题等多种不同视觉风格"
+          },
+          {
+            "title": "Tate：Documentary photography",
+            "url": "https://www.tate.org.uk/art/art-terms/d/documentary-photography",
+            "says": "定义为旨在记录真实社会事件与现实状况的摄影实践，并未限定单一色彩、景别或影调画法"
+          }
+        ],
+        "why": "按权威艺术史定义（The Art Story 明确称之为 umbrella term），纪实摄影是按“真实记录社会事件与现实处境的创作意图”划分的上位总称，横向囊括粗颗粒黑白战地、高饱和彩色街拍、大画幅环境肖像、医院与工地专题等截然不同的画面外貌。遮住图注只看静止画面，无法归纳出唯一稳定的画法或成像规则，故对齐 W0049/W0055 先例诚实判为证据不足。",
+        "sourceKey": "G3502/纪实摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "5bc9cc49e729b0fe5c61188aafd4d3b247fe677fb2cafa461ae9b6e43f00c038",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/人文摄影": {
+      "id": "W0334",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0334",
+        "name": "人文摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0334",
+        "name": "人文摄影",
+        "sub": "G01",
+        "axis": "mood",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "人文主义摄影"
+        ],
+        "en": "Humanist photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Humanist photography",
+            "url": "https://en.wikipedia.org/wiki/Humanist_photography",
+            "says": "专指20世纪中期兴起于法国等地的摄影潮流，强调以同理心记录日常普通人生活瞬间，未规定固定技法与配色"
+          }
+        ],
+        "why": "中英文语境对「人文摄影」所指对不上：英文 Humanist photography 特指战后法国街头温情写实传统，中文却常泛指一切拍摄普通人生活、民俗与情感的纪实作品；且两者均偏重创作态度与伦理视角而非统一视觉画法（黑白/彩色、抓拍/摆拍、广角/长焦均可见），遮住名字难以与街头摄影、纪实摄影稳定分辨，同时暂缺第二个非维基权威专页对读，诚实判为证据不足。",
+        "sourceKey": "G3502/人文摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "9ae11931676f911cc842c712bc378b7524f7c7763feb0f60ef246c98d386932f",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/街头摄影": {
+      "id": "W0335",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0335",
+        "name": "街头摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0335",
+        "name": "街头摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "街拍"
+        ],
+        "en": "Street photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Street photography",
+            "url": "https://en.wikipedia.org/wiki/Street_photography",
+            "says": "定义为在公共场所捕捉偶发相遇与决定性瞬间的摄影行为，甚至不要求必须出现街道或人物，也无固定色调"
+          },
+          {
+            "title": "The Art Story：Street Photography",
+            "url": "https://www.theartstory.org/movement/street-photography/",
+            "says": "介绍其从黑白决定性瞬间抓拍一路演进至美国彩色街拍与快照风格，画面风貌随流派与时代剧烈变化"
+          }
+        ],
+        "why": "街头摄影核心定义在于“在公共空间匿名抓拍偶发瞬间”的拍摄场所与方式，而非单一稳定的静止画法——既包含黑白高反差光影剪影，也包含直闪彩色日常快照、广角拥挤群像或无人的街角物象，遮住名字难以与纪实抓拍、生活快照稳定区分。对齐 W0349（按场所/方式界定）与 W0049/W0055（无统一静态画风）先例，诚实判为证据不足。",
+        "sourceKey": "G3502/街头摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "3050343c19f5b51f36650f01c5d3599b09125309b3c621ffdfa08f869f2d370d",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/新闻摄影": {
+      "id": "W0336",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0336",
+        "name": "新闻摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0336",
+        "name": "新闻摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "报道摄影"
+        ],
+        "en": "Photojournalism",
+        "sources": [
+          {
+            "title": "New World Encyclopedia：Photojournalism",
+            "url": "https://www.newworldencyclopedia.org/entry/Photojournalism",
+            "says": "指出新闻摄影以时效性、客观性与叙事记录伦理区分于其他摄影分支，核心标准不是统一的画面美学"
+          },
+          {
+            "title": "Tate：Photojournalism",
+            "url": "https://www.tate.org.uk/art/art-terms/p/photojournalism",
+            "says": "将新闻摄影定义为用照片报道新闻与时事的专业新闻实践，强调传播职能而非特定画法"
+          }
+        ],
+        "why": "权威资料均以“时效性、客观真实性伦理与新闻报道用途”界定新闻摄影，同一类别同时覆盖政治会议合照、冲突现场直闪、长焦体育冲线、航拍灾情与特写人物等外貌完全不同的照片。遮住新闻图注与时间背景，单看静止画面无法概括出统一风格规则，诚实判为证据不足。",
+        "sourceKey": "G3502/新闻摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "79b4131a7f5246d3d5e3d1f4d3e4292f3d8c8a018f974d1c4091b0be3949be01",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/时尚摄影": {
+      "id": "W0337",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0337",
+        "name": "时尚摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0337",
+        "name": "时尚摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "时装摄影"
+        ],
+        "en": "Fashion photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Fashion photography",
+            "url": "https://en.wikipedia.org/wiki/Fashion_photography",
+            "says": "定义为展示服装与时尚配饰、主要用于广告与杂志的摄影类型，可在棚内或外景采用极多样的视觉风格"
+          },
+          {
+            "title": "The Art Story：Fashion Photography",
+            "url": "https://www.theartstory.org/movement/fashion-photography/",
+            "says": "梳理时尚摄影从杂志摆拍到街拍、波普彩色与超现实置景的多元演变，证明其本身并非单一固定画风"
+          }
+        ],
+        "why": "时尚摄影是按“展示服装、美妆与配饰并服务杂志广告”的商业与题材用途划分的门类，并非统一视觉画法。同一词条下涵盖极简白底棚拍、硬闪胶片街头、复古暖调外景、高对比黑白肖像乃至超现实置景大片，画面差异极大。遮住服饰主题标签，无法抽出唯一稳定的生图风格规则，诚实判为证据不足。",
+        "sourceKey": "G3502/时尚摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "76bcbae3aa0b4252537196814ec18218a1ef271d6fa6837f8969f50bedbb59d6",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/商业广告摄影": {
+      "id": "W0338",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0338",
+        "name": "商业广告摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0338",
+        "name": "商业广告摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "商业摄影",
+          "广告摄影"
+        ],
+        "en": "Commercial photography",
+        "sources": [
+          {
+            "title": "New World Encyclopedia：Fine art photography",
+            "url": "https://www.newworldencyclopedia.org/entry/Fine_art_photography",
+            "says": "在对比中界定商业与广告摄影是面向大众传播、品牌促销与杂志广告委托生产的实用类别"
+          },
+          {
+            "title": "Adobe：Product photography tips & techniques",
+            "url": "https://www.adobe.com/creativecloud/photography/type/product-photography.html",
+            "says": "展示商业营销摄影包含白底商品图、场景生活方式图与创意置景广告等多种截然不同的视觉方案"
+          }
+        ],
+        "why": "商业广告摄影完全按“服务商业营销与付费委托”的用途划分，横向囊括汽车棚拍、饮料高速飞溅、白底电商抠图、美妆人像、建筑楼盘、美食摆拍与企业形象照等截然不同的画面外貌，不存在单一稳定的视觉特征或画法规范。对齐 W0055 先例，诚实判为证据不足。",
+        "sourceKey": "G3502/商业广告摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "143860784f279e8fbf6ce425b9a0ced10508db489582fb24eaf3078b86aacb32",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/产品摄影": {
+      "id": "W0339",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0339",
+        "name": "产品摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0339",
+        "name": "产品摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "商品摄影"
+        ],
+        "en": "Product photography",
+        "sources": [
+          {
+            "title": "Adobe：Product photography tips & techniques",
+            "url": "https://www.adobe.com/creativecloud/photography/type/product-photography.html",
+            "says": "说明产品摄影旨在清晰有吸引力地呈现待售商品，既涵盖白底电商图，也包含户外生活方式、平铺与创意置景"
+          }
+        ],
+        "why": "英文维基百科无独立产品摄影词条（与商业摄影并列），Adobe 指南亦明确其涵盖白底纯抠图、暗调高光棚拍、极简几何道具摆拍、俯拍 flat lay 与户外实景生活方式图等多种差异极大的画法。本质上是商业用途分类而非统一视觉风格（静物控光审美可直接使用同批独立的「静物摄影」），诚实判为证据不足。",
+        "sourceKey": "G3502/产品摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "93c9bc96ab93ed54496ce33b4c932e7934d00e7c900ee02408f415234dbcabef",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/静物摄影": {
+      "id": "W0340",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0340",
+        "name": "静物摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0340",
+        "name": "静物摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "无生命的器皿、花卉或果蔬在桌台背景上被刻意摆置，靠定向受控灯光凸显材质肌理、高光轮廓与明暗层次。",
+        "signs": [
+          "主体全为静止无生命的器物、花卉、果蔬或日用品",
+          "摆放关系经过人为秩序构图，少见抓拍或运动模糊",
+          "背景简洁干净或纯哑光暗底，以突出前景立体光影",
+          "受控侧光或柔光精准勾勒玻璃、陶瓷与植物表面质感"
+        ],
+        "near": [
+          {
+            "id": "W0046",
+            "diff": "照相写实主义是用油彩或喷笔手绘模拟照片反光细节；静物摄影是真实器物经受控棚光直接拍出的实景照片"
+          },
+          {
+            "id": "W0342",
+            "diff": "建筑摄影聚焦宏大空间结构与笔直垂直透视线条；静物摄影聚焦桌面小体量器物果蔬的近景摆置与柔光肌理"
+          }
+        ],
+        "from": "19世纪摄影术诞生后沿袭西方静物画传统发展，世界各地",
+        "aliases": [
+          "静物照"
+        ],
+        "en": "Still life photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Still life photography",
+            "url": "https://en.wikipedia.org/wiki/Still_life_photography",
+            "says": "定义为描绘无生命自然或人工物象的摄影门类，强调摄影师对布光、构图与物体摆置拥有高度控制力"
+          },
+          {
+            "title": "Tate：Still life",
+            "url": "https://www.tate.org.uk/art/art-terms/s/still-life",
+            "says": "阐释静物传统涵盖花卉、水果、器皿等无生命题材的审慎陈设与光影构图表现"
+          },
+          {
+            "title": "New World Encyclopedia：Still life",
+            "url": "https://www.newworldencyclopedia.org/entry/Still_life",
+            "says": "说明静物艺术以可控的人造或自然无生命物体为核心，重视明暗造型、质地对比与画面平衡"
+          },
+          {
+            "title": "Adobe：What is still life photography",
+            "url": "https://www.adobe.com/creativecloud/photography/type/still-life-photography.html",
+            "says": "详述静物摄影借助人工陈设、简洁背景与精准用光来展现物件表面纹理、体量与静谧氛围的技法特征"
+          }
+        ],
+        "sourceKey": "G3502/静物摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "903a790f729bdb59580b5a1afda9cc02923a9b953aabfcf7fa8985e2573e7058",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3502/人像摄影": {
+      "id": "W0341",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0341",
+        "name": "人像摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0341",
+        "name": "人像摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "肖像摄影"
+        ],
+        "en": "Portrait photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Portrait photography",
+            "url": "https://en.wikipedia.org/wiki/Portrait_photography",
+            "says": "定义为旨在展现人物神态个性的一类摄影，具体同时包含高调、低调、三点棚光、自然光环境肖像等众多技法"
+          },
+          {
+            "title": "Adobe：Portrait photography tips and ideas",
+            "url": "https://www.adobe.com/creativecloud/photography/type/portrait-photography.html",
+            "says": "列出户外逆光、棚拍硬光、极简纯色、抓拍环境人像等多种截然不同的风格方案"
+          }
+        ],
+        "why": "人像摄影是按“画面主角为人”划分的极宽泛题材总称，横跨证件照、伦勃朗低调暗棚肖像、白底高调商业大头照、逆光自然光写真、粗颗粒黑白街拍人物与环境纪实肖像。遮住名字只看画面，唯一的共同点是“有一个人”，没有稳定唯一的画法、影调或成像规范，对齐 W0049/W0055 先例诚实判为证据不足。",
+        "sourceKey": "G3502/人像摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级"
+        }
+      },
+      "saw": "独立冷启动盲审9词(1独立+8证据不足)，零首页、倒序0泄名，Adobe已直链升级",
+      "text": "af916953014ce26771b37fb3cf7ef3017089907aa7e1a3c50890d85a19704e41",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:17"
+    },
+    "G3503/建筑摄影": {
+      "id": "W0342",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0342",
+        "name": "建筑摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0342",
+        "name": "建筑摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "严整锐利的几何构图呈现建筑立面与空间，垂直墙线经校正保持笔直平行不倾斜，光影秩序清晰且少杂乱行人。",
+        "signs": [
+          "墙面与立柱垂直线条笔直平行，很少向内歪斜汇聚",
+          "强调整体几何对称、线条透视与重复立面结构秩序",
+          "画面通透锐利且景深较大，材质纹理细节前后清晰",
+          "常刻意减少或清空杂乱路人车辆，突出纯粹空间感"
+        ],
+        "near": [
+          {
+            "id": "W0082",
+            "diff": "建筑线稿是以钢笔或针管笔勾勒的黑线白底手绘图；建筑摄影是保留光影、材质与色彩的实拍建筑照片"
+          },
+          {
+            "id": "W0067",
+            "diff": "粗野主义设计特指厚重裸露灰混凝土建筑风格本身；建筑摄影是面向各类建筑的几何垂直线校正实拍手法"
+          }
+        ],
+        "from": "19世纪中叶起成熟于欧美，现通行全球",
+        "aliases": [
+          "建筑空间摄影"
+        ],
+        "en": "Architectural photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Architectural photography",
+            "url": "https://en.wikipedia.org/wiki/Architectural_photography",
+            "says": "定义为兼顾结构准确性与美学呈现拍摄建筑及空间的摄影门类，突出透视控制与几何线条精准再现"
+          },
+          {
+            "title": "Adobe：Architecture photography tips for beginners",
+            "url": "https://www.adobe.com/creativecloud/photography/type/architecture-photography.html",
+            "says": "详述建筑摄影如何运用移轴镜头（tilt-shift）与透视校正保持垂直线条笔直平行、凸显建筑结构与光线秩序"
+          }
+        ],
+        "sourceKey": "G3503/建筑摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "8600b7dd9f714028e048770338f2487d1ac52d8f5d58ef73025632851f8761f0",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/风光摄影": {
+      "id": "W0343",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0343",
+        "name": "风光摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0343",
+        "name": "风光摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "风景摄影"
+        ],
+        "en": "Landscape photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Landscape photography",
+            "url": "https://en.wikipedia.org/wiki/Landscape_photography",
+            "says": "说明风光摄影涵盖自然山川、荒野乃至城市景观，既包括无人原生态画面也包含人造环境痕迹"
+          },
+          {
+            "title": "Adobe：Landscape photography tips",
+            "url": "https://www.adobe.com/creativecloud/photography/type/landscape-photography.html",
+            "says": "列举广阔大景、长曝光丝滑水面、日出日落高饱和HDR、黑白山峦及阴郁雾气等多种截然不同的影调手法"
+          }
+        ],
+        "why": "风光摄影按“自然或城市户外地形空间”题材划分，涵盖范围极宽——从安塞尔·亚当斯高反差黑白大画幅、日出日落高饱和 HDR、慢门雾化海面到极简留白雪景或普通旅行记录照，影调、色彩与构图毫无统一画法规范。遮住名字只看画面，只能辨认出“拍了户外风景”，无法归为单一视觉风格，故诚实判为证据不足。",
+        "sourceKey": "G3503/风光摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "c0e15fac0c4e2b7962904eb8c2cd33eed3aeb84154b21dff8abc0bc1542435fc",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/微距摄影": {
+      "id": "W0344",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0344",
+        "name": "微距摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0344",
+        "name": "微距摄影",
+        "sub": "G01",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "aliases": [
+          "微距"
+        ],
+        "en": "Macro photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Macro photography",
+            "url": "https://en.wikipedia.org/wiki/Macro_photography",
+            "says": "定义为极端特写与光学放大倍率接近或达到 1:1 以上的拍摄技术，伴随极短物距与极浅景深"
+          },
+          {
+            "title": "Adobe：What is macro photography?",
+            "url": "https://www.adobe.com/creativecloud/photography/technique/macro.html",
+            "says": "强调微距摄影依靠专用微距镜头、近摄倍率与景深控制把微小主体按实际比例放大呈现"
+          }
+        ],
+        "dest": "11",
+        "why": "严格对齐 01.json 金标先例 W0349「航拍摄影」：航拍摄影说的是相机放在空中平台，微距摄影核心定义则是“使用微距镜头在极近物距下以 1:1 左右高放大倍率拍摄”（本质是镜头规格、拍摄距离与景深光学参数），并不限定统一色调或画风。按“相机放在哪、用什么镜头怎么拍归摄影与镜头语言”的领域边界，移入「摄影与镜头语言」。",
+        "sourceKey": "G3503/微距摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "584630da73b4623f1a4081d365d170a9d18c22f1e1d81b4d02749257ff493892",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/观念摄影": {
+      "id": "W0345",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0345",
+        "name": "观念摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0345",
+        "name": "观念摄影",
+        "sub": "G01",
+        "axis": "school",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1960年代后期起，欧美与全球",
+        "aliases": [
+          "概念摄影"
+        ],
+        "en": "Conceptual photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Conceptual photography",
+            "url": "https://en.wikipedia.org/wiki/Conceptual_photography",
+            "says": "定义为以图解或呈现某个想法概念为核心的摄影，形态涵盖摆拍剧照、序列类型学、事件重演等极多元形式"
+          },
+          {
+            "title": "Tate：Conceptual photography",
+            "url": "https://www.tate.org.uk/art/art-terms/c/conceptual-photography",
+            "says": "指出观念摄影受观念艺术驱动，将创意表达放在传统美学形式之上，画面外貌无统一规范"
+          }
+        ],
+        "why": "严格对齐 01.json 已入库先例 W0049「观念艺术」（证据不足）：观念摄影以背后的概念与符号隐喻取代固定视觉样式，作品从辛迪·舍曼式摆拍人物、类型学机械排布到极简静物与日常快照千差万别，遮住作品阐释文字单看静止画面无法识别出统一画法或风格规则，故诚实判为证据不足。",
+        "sourceKey": "G3503/观念摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "b71605676289185dfd835e35252ae5c51551bc9978c7984cecffd1bb2ff576c7",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/艺术摄影": {
+      "id": "W0346",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0346",
+        "name": "艺术摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0346",
+        "name": "艺术摄影",
+        "sub": "G01",
+        "axis": "mood",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "美术摄影",
+          "纯艺术摄影"
+        ],
+        "en": "Fine-art photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Fine-art photography",
+            "url": "https://en.wikipedia.org/wiki/Fine-art_photography",
+            "says": "定义为遵循摄影师作为艺术家的个人创意愿景创作的摄影，以表达观念情感为目的而区别于商业或新闻摄影"
+          },
+          {
+            "title": "New World Encyclopedia：Fine art photography",
+            "url": "https://www.newworldencyclopedia.org/entry/Fine_art_photography",
+            "says": "指面向画廊收藏与限量印制、传递创作者情绪思考的摄影门类，并不限定单一成像工艺或视觉外貌"
+          }
+        ],
+        "why": "严格对齐 01.json 已入库先例 W0055「数字艺术」（证据不足）：艺术摄影是按“表达艺术家个人愿景而非商业新闻用途”划分的极宽泛上位总称，包含黑白风光、摆拍人像、抽象光影、湿版蓝晒乃至极简静物等一切视觉形态。遮住展览与限量版画背景，单看画面无法归纳出任何单一可辨认的画风规则，故诚实判为证据不足。",
+        "sourceKey": "G3503/艺术摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "9abdcb1ef5a5aaec7f05012d562cb0214422c6936262e37cf1c41b15089f8c77",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/舞台摄影": {
+      "id": "W0347",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0347",
+        "name": "舞台摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0347",
+        "name": "舞台摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "剧场摄影",
+          "演出摄影"
+        ],
+        "en": "Theatre photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Theatre photography",
+            "url": "https://en.wikipedia.org/wiki/Theatre_photography",
+            "says": "定义为记录剧场演员、舞美设计与现场演出或用于海报宣传的专门门类，早期甚至在影棚内摆拍完成"
+          }
+        ],
+        "why": "舞台摄影本质上是按“剧场与现场演出这一拍摄场合及宣传归档用途”划分的门类，并非统一视觉画法——既涵盖广角对称彩色舞美全景、聚光灯暗场抓拍剧照，也涵盖棚内演员定妆照与黑白排练纪实。除演出环境本身外缺乏单一稳定的静态成像特征，且暂缺第二个可直连的非维基权威专页对读，诚实判为证据不足。",
+        "sourceKey": "G3503/舞台摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "781f0f9a6591ce14fb3db2f1227e1b2efe647411574fc8999b924d14ba5cbcdd",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/运动摄影": {
+      "id": "W0348",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0348",
+        "name": "运动摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0348",
+        "name": "运动摄影",
+        "sub": "G01",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "aliases": [
+          "体育摄影"
+        ],
+        "en": "Sports photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Sports photography",
+            "url": "https://en.wikipedia.org/wiki/Sports_photography",
+            "says": "强调高速大光圈长焦镜头、快速自动对焦及快门速度控制以凝固或追随高速运动瞬间"
+          },
+          {
+            "title": "Adobe：Sports photography tips",
+            "url": "https://www.adobe.com/creativecloud/photography/type/sports-photography.html",
+            "says": "重点阐述如何通过高快门凝固动作、追随摇拍制造动感拖影及长焦构图捕捉体育赛事瞬间"
+          }
+        ],
+        "dest": "11",
+        "why": "在视觉实现上，运动摄影的决定性特征是高速快门凝固、慢门追随摇拍动态模糊以及大光圈长焦追焦等拍摄参数与镜头控制技法（并不构成统一的色彩或画风流派）。按“镜头规格、快门与拍摄动作归摄影与镜头语言”的领域边界，移入「摄影与镜头语言」。",
+        "sourceKey": "G3503/运动摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "578cc65fcc62d53553b5999a1a142b575bced0f05696bf845235ec3188dfb5c0",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3503/水下摄影": {
+      "id": "W0350",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0350",
+        "name": "水下摄影",
+        "sub": "G01",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0350",
+        "name": "水下摄影",
+        "sub": "G01",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "aliases": [
+          "潜水摄影"
+        ],
+        "en": "Underwater photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Underwater photography",
+            "url": "https://en.wikipedia.org/wiki/Underwater_photography",
+            "says": "定义为在水下环境借助防水壳、水下闪光与专用光学设备进行的拍摄活动，受水体光线衰减影响"
+          },
+          {
+            "title": "Adobe：Underwater photography",
+            "url": "https://www.adobe.com/creativecloud/photography/type/underwater-photography.html",
+            "says": "说明水下摄影的核心在于防水设备、水体介质光色衰减补偿与近距离水下布光拍摄方式"
+          }
+        ],
+        "dest": "11",
+        "why": "与 01.json 金标先例 W0349「航拍摄影」（移入摄影与镜头语言，“说的是相机放在哪”）完全对称：水下摄影说的是“把相机装进防水壳放到水下环境中拍摄”的机位与介质条件（尽管水体散射常造成青蓝衰减与波纹光斑，但归类依据仍是机位环境而非画法风格）。按统一领域边界移入「摄影与镜头语言」。",
+        "sourceKey": "G3503/水下摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链"
+        }
+      },
+      "saw": "独立冷启动盲审8词(1独立+3移走+4证据不足)，零首页、倒序0泄名，combos 0断链",
+      "text": "e6cd198d34c4d85d723ea08e3aa7836296cbf74a554c6e2ec49fbbcb97fc3a15",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:20"
+    },
+    "G3504/黑白银盐": {
+      "id": "W0351",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0351",
+        "name": "黑白银盐",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0351",
+        "name": "黑白银盐",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "完全去除色彩，靠深沉浓黑到银白高光的平滑连续灰阶与细腻有机银盐颗粒塑造画面，整体影调通透锐利。",
+        "signs": [
+          "画面无彩色色相，仅由纯黑、灰阶与银白构成",
+          "暗部厚实深沉且亮部透亮，中间调过渡平滑细腻",
+          "可见均匀分布的微细有机银盐颗粒而非数码噪点",
+          "边缘反差清晰利落，表面平整不带涂布流痕"
+        ],
+        "near": [
+          {
+            "id": "W0361",
+            "diff": "湿版摄影边缘常带手工倒液流痕、氧化黑边与旋涡失焦暗角，偏青灰金属光泽；黑白银盐影调干净均匀、锐度高"
+          },
+          {
+            "id": "W0359",
+            "diff": "高颗粒胶片颗粒粗大成簇、画面偏粗粝纪实且微观锐度降低；黑白银盐侧重细腻银盐颗粒与宽广平滑灰阶层次"
+          }
+        ],
+        "from": "1870—1880年代兴起于英国及欧美，20世纪成为黑白胶片与暗房主流工艺",
+        "aliases": [
+          "银盐黑白",
+          "明胶银盐",
+          "Gelatin silver print"
+        ],
+        "en": "Gelatin silver process",
+        "sources": [
+          {
+            "title": "Wikipedia：Gelatin silver process",
+            "url": "https://en.wikipedia.org/wiki/Gelatin_silver_process",
+            "says": "明胶银盐工艺是黑白摄影最通用的化学成像方式，将卤化银悬浮于明胶乳剂中，形成平整连续的黑白灰影调影像"
+          },
+          {
+            "title": "The Darkroom：A Guide to Gelatin Silver Prints",
+            "url": "https://thedarkroom.com/a-guide-to-gelatin-silver-prints/",
+            "says": "起源于1880年代的传统暗房工艺，靠明胶层内的感光银盐经显影成像，因影调纯净、细节扎实而广受胶片摄影师推崇"
+          }
+        ],
+        "sourceKey": "G3504/黑白银盐",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "467e3b7b3041e9a7046402180f300bdf4ceebbeebbc405c78a7165cd0144e37d",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/彩色负片": {
+      "id": "W0352",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0352",
+        "name": "彩色负片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0352",
+        "name": "彩色负片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "高宽容度彩色成像，高光柔和滚降不易死白，暗部略抬起偏灰或微带青暖色，肤色自然柔和，伴有机染料云颗粒。",
+        "signs": [
+          "高光过渡圆润柔和，强光区域极少切出死白硬边",
+          "暗部略微抬起保留细节，常带淡淡青绿或暖棕底色",
+          "整体饱和度与反差温和克制，肤色柔润自然",
+          "画面布满柔和不规则的彩色染料云细颗粒质感"
+        ],
+        "near": [
+          {
+            "id": "W0353",
+            "diff": "彩色正片反差陡峭、色彩浓艳且高光易过曝暗部易死黑；彩色负片宽容度宽，影调柔和自然且暗部细节更丰富"
+          },
+          {
+            "id": "W0360",
+            "diff": "电影负片常带明显青冷暗部与暖肤色对比，去碳背层版本在点光源处泛红橙光晕；普通彩负色偏更温和、无红光晕"
+          }
+        ],
+        "from": "1930年代后期至1972年 C-41 工艺定型，全球通用",
+        "aliases": [
+          "彩负",
+          "C-41 彩负",
+          "Color print film"
+        ],
+        "en": "Color negative film",
+        "sources": [
+          {
+            "title": "Wikipedia：Color film",
+            "url": "https://en.wikipedia.org/wiki/Color_film",
+            "says": "现代彩色负片（印相胶片）多采用三层乳剂与 C-41 冲洗工艺，经负片转印或扫描得到柔和自然的彩色正像"
+          },
+          {
+            "title": "The Darkroom：E-6 Slide Film vs C-41 Color Negative Film",
+            "url": "https://thedarkroom.com/slide-film-vs-color-negative-film/",
+            "says": "对比说明 C-41 彩色负片先形成明暗与颜色反转的负像再扫转正像，比幻灯正片拥有更宽的曝光宽容度与柔和反差"
+          },
+          {
+            "title": "Tate：C-print",
+            "url": "https://www.tate.org.uk/art/art-terms/c/c-print",
+            "says": "说明彩色负片通过三层感光乳剂（对应三原色）与化学显影生成染料层，形成连续过渡的彩色影像"
+          }
+        ],
+        "sourceKey": "G3504/彩色负片",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "06873d03cb448f6f71ece2d5c606c1b197c1486a6d57707f555ccf1e53394bf5",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/彩色正片": {
+      "id": "W0353",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0353",
+        "name": "彩色正片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0353",
+        "name": "彩色正片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "直接成正像的透明胶片成像，高反差、宝石般浓艳饱和色彩与极细锐利颗粒，暗部深沉凝实、亮部极易过曝。",
+        "signs": [
+          "色彩饱和度浓艳通透，蓝绿红尤为鲜亮厚重",
+          "反差明显偏高，黑位沉实深黑且易丢失极暗细节",
+          "曝光宽容度很窄，强烈高光处易直接溢出纯白",
+          "颗粒极细且轮廓锐利，画面干净少见灰雾蒙层"
+        ],
+        "near": [
+          {
+            "id": "W0352",
+            "diff": "彩色负片反差低、色泽柔和、高光柔和滚降且暗部抬起保留细节；彩色正片高反差高饱和，亮暗两端收得更紧"
+          },
+          {
+            "id": "W0364",
+            "diff": "交叉冲洗故意用错药液，造成荧光绿、洋红或焦黄等剧烈失真色偏；彩色正片色彩虽浓艳但保持准确还原"
+          }
+        ],
+        "from": "1935年 Kodachrome 普及，1970年代 E-6 工艺定型，全球通用",
+        "aliases": [
+          "反转片",
+          "幻灯片",
+          "Slide film",
+          "Transparency film"
+        ],
+        "en": "Color reversal film",
+        "sources": [
+          {
+            "title": "Wikipedia：Reversal film",
+            "url": "https://en.wikipedia.org/wiki/Reversal_film",
+            "says": "反转片（又称幻灯片、正片）冲洗后直接在透明片基上呈正像，色调饱满浓郁，曾广泛用于投影与商业印刷"
+          },
+          {
+            "title": "The Darkroom：What Is Slide Film (Color Reversal & E-6)",
+            "url": "https://thedarkroom.com/what-is-slide-film-an-introduction-to-color-reversal-e-6/",
+            "says": "介绍 E-6 彩色正片直接呈现真实颜色与影调的正像特性，区别于需再反转的负片，反差鲜明且曝光要求更严格"
+          }
+        ],
+        "sourceKey": "G3504/彩色正片",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "eb4c9d69c5fb273cc6ae6ea366abfad764f4f81c01e8093d1815f47fdb63c09c",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/即时成像": {
+      "id": "W0354",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0354",
+        "name": "即时成像",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0354",
+        "name": "即时成像",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "自显影药包成像带来的柔焦朦胧感，影调低反差偏奶油粉淡或微青暗部，四角柔和暗角，常配底端加宽白边框。",
+        "signs": [
+          "整体锐度偏柔，边缘略显松软朦胧并伴微暗角",
+          "暗部不死黑，呈现乳白抬起或淡淡青绿色化学偏色",
+          "高光呈温润奶油暖调，反差柔和且过渡略带褪色感",
+          "常可见四边白色相框且底部明显加宽，偶有药液晕痕"
+        ],
+        "near": [
+          {
+            "id": "W0355",
+            "diff": "一次性相机保留较清楚的广角快照颗粒与黄绿日常色偏，多无厚白相框；即时成像柔焦朦胧、乳白褪色且带自显影框感"
+          },
+          {
+            "id": "W0358",
+            "diff": "过期胶片偏色剧烈不可控，常伴粗噪斑点与厚重紫绿雾翳；即时成像色调偏淡雅粉暖或微青，影调更柔和统一"
+          }
+        ],
+        "from": "1947—1948年美国宝丽来推出，1970年代 SX-70 普及全球",
+        "aliases": [
+          "拍立得",
+          "一次成像",
+          "Polaroid",
+          "Instax"
+        ],
+        "en": "Instant film",
+        "sources": [
+          {
+            "title": "Wikipedia：Instant film",
+            "url": "https://en.wikipedia.org/wiki/Instant_film",
+            "says": "由宝丽来率先推出的即时成像胶片，内置显影与定影药包，经滚轴碾压摊开药液在数分钟内直接生成可见正像"
+          },
+          {
+            "title": "35mmc：Polaroid 690 Review",
+            "url": "https://www.35mmc.com/07/01/2017/polaroid-690-review/",
+            "says": "实拍剖析宝丽来一体式即时成像系统（SX-70/600 类镜身与吐片相纸），展现独特的即时成片构图与柔润化学影调"
+          }
+        ],
+        "sourceKey": "G3504/即时成像",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "8ccffa8692fa3c5675c2496fba0379d7eb55c0f207623215a4ee58cf435a861b",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/一次性相机": {
+      "id": "W0355",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0355",
+        "name": "一次性相机",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0355",
+        "name": "一次性相机",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "廉价塑料定焦镜配日常高感彩负的快照观感，中心尚清而边缘柔焦暗角明显，室内常偏黄绿并带粗颗粒与弱直闪。",
+        "signs": [
+          "画面四角明显压暗并伴边缘轻微糊边与桶形畸变",
+          "中景与背景大多处于清晰范围，几乎无浅景深虚化",
+          "室内与暗光下常出现粗显颗粒和偏黄偏绿日常色调",
+          "开闪光时前景突然提亮且光线向后迅速变暗"
+        ],
+        "near": [
+          {
+            "id": "W0352",
+            "diff": "普通单反彩负镜头锐利均匀、少暗角畸变且色偏干净；一次性相机多出塑料镜片四角暗角、边缘柔焦与糙感快照味"
+          },
+          {
+            "id": "W0356",
+            "diff": "胶片直闪聚焦硬朗直打光与贴身窄黑影，可用专业高锐镜头拍出；一次性相机自带塑料廉价镜畸变与弱闪暗角"
+          }
+        ],
+        "from": "1986年日本富士率先量产普及，1990—2000年代风靡全球",
+        "aliases": [
+          "即可拍",
+          "单次使用相机",
+          "Single-use camera"
+        ],
+        "en": "Disposable camera",
+        "sources": [
+          {
+            "title": "Wikipedia：Disposable camera",
+            "url": "https://en.wikipedia.org/wiki/Disposable_camera",
+            "says": "预装胶卷、不可调对焦光圈快门的简易塑料相机，多配内置闪光灯并使用 35mm 胶卷，呈现典型固定参数快照特征"
+          },
+          {
+            "title": "The Darkroom：Best Single-Use Cameras Reviewed & Compared",
+            "url": "https://thedarkroom.com/disposable-cameras-top-cameras-reviewed-compared/",
+            "says": "专业冲扫机构对比常见一次性相机（如预装 Kodak 等日常彩负），分析其便携快拍成像、闪光范围与日常胶片质感"
+          }
+        ],
+        "sourceKey": "G3504/一次性相机",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "371f4f18dc9d360f3d2468dc59f1b93409fc7acede60f79992748738e644aeb3",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/胶片直闪": {
+      "id": "W0356",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0356",
+        "name": "胶片直闪",
+        "sub": "G02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0356",
+        "name": "胶片直闪",
+        "sub": "G02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "镜头旁硬光正面直打令前景陡亮、紧贴主体边缘甩出锐利窄黑影、背景迅速沉暗，但高光柔和滚降且暗部带胶片颗粒。",
+        "signs": [
+          "主体正面受硬光骤亮，背后墙面紧贴清晰窄实黑影",
+          "亮度向后迅速衰减，中远景环境光大多沉入昏暗黑调",
+          "额头颧骨高光虽亮但过渡圆润，不易大面积死白切边",
+          "暗部与皮肤阴影保留自然胶片细颗粒而非数码彩色噪斑"
+        ],
+        "near": [
+          {
+            "id": "W0372",
+            "diff": "数字直闪高光极易直接截断成刺眼死白、边缘硬利发干且反差偏冷；胶片直闪高光柔和滚降、暗部带有机颗粒且过渡温润"
+          },
+          {
+            "id": "W0355",
+            "diff": "一次性相机必带塑料镜片暗角、边缘柔焦与畸变；胶片直闪核心是轴向硬闪光配胶片乳剂，画面可保持高锐均匀"
+          }
+        ],
+        "from": "20世纪中后期新闻抓拍与1990年代时尚街头摄影盛行，全球通用",
+        "aliases": [
+          "胶片机顶直闪",
+          "Flash-on film"
+        ],
+        "en": "Direct flash film photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Flash (photography)",
+            "url": "https://en.wikipedia.org/wiki/Flash_(photography)",
+            "says": "阐述机顶或内置闪光灯在极短时间内发出正面强光的照明机制，直接照亮近景主体并在后方形成清晰投影与快速光衰减"
+          },
+          {
+            "title": "Stills：Flash On — The Raw, Authentic Visual Style Reshaping Photography",
+            "url": "https://www.stills.com/articles/flash-on-the-raw-authentic-visual-style-reshaping-photography/",
+            "says": "指出正面直闪（Flash On）曾被视为抓拍失误，如今成为有意追求高对比、生猛直白光影与强烈主体剥离感的审美语言"
+          }
+        ],
+        "sourceKey": "G3504/胶片直闪",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "d08cd9d9b46b8bf8af741fbe748739e907d59be76801d8d979be2c7731caff72",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/漏光胶片": {
+      "id": "W0357",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0357",
+        "name": "漏光胶片",
+        "sub": "G02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0357",
+        "name": "漏光胶片",
+        "sub": "G02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "画幅边缘或齿孔侧渗入炽橙、火红、暖黄或洋红的不规则光带与雾晕，局部冲淡暗部反差并把画面染出灼亮色斑。",
+        "signs": [
+          "明亮的橙红、金黄或洋红光束从画框边缘向内侵入",
+          "漏光条带边界模糊柔和，常呈现竖向长条或大片雾状斑块",
+          "被漏光扫过的暗部明显褪黑泛彩，局部反差大幅下降",
+          "画面其余未漏光区域仍保留正常胶片颗粒与曝光影调"
+        ],
+        "near": [
+          {
+            "id": "W0360",
+            "diff": "电影负片红橙光晕紧贴画面里的点光源与强高光四周；漏光胶片的光带从画幅外边框或齿孔侧大片渗入，与光源位置无关"
+          },
+          {
+            "id": "W0358",
+            "diff": "过期胶片是整张画面均匀泛灰雾、整体色偏并颗粒变粗；漏光胶片局部出现灼亮橙红入侵光斑，其余区域色彩可仍正常"
+          }
+        ],
+        "from": "随老式胶片机海绵老化及 Lomo 实验摄影普及，当代广泛刻意模拟",
+        "aliases": [
+          "漏光效果",
+          "Light leak"
+        ],
+        "en": "Light leak film",
+        "sources": [
+          {
+            "title": "Wikipedia：Light leak",
+            "url": "https://en.wikipedia.org/wiki/Light_leak",
+            "says": "指杂散光线经相机后盖老化海绵或缝隙渗入暗箱，对胶片产生额外漫射曝光，在片面上形成灰雾与亮斑条纹"
+          },
+          {
+            "title": "FilmProcessing.co.uk：Light Leaks Explained — A Film Photographer's Guide",
+            "url": "https://www.filmprocessing.co.uk/post/light-leaks-explained-a-film-photographers-guide/",
+            "says": "专业冲扫机构详述漏光成因、常见形态（边缘亮条与色斑）及摄影师如何将其从缺陷转为有意运用的视觉手法"
+          }
+        ],
+        "sourceKey": "G3504/漏光胶片",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "dd1d56ca13cf7c13a33d33c1b0bd8edcb6170b416f7dde877e5ab5969c0c0104",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/过期胶片": {
+      "id": "W0358",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0358",
+        "name": "过期胶片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0358",
+        "name": "过期胶片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "因乳剂自然老化而整幅反差偏低、暗部泛起灰紫或黄绿底雾，伴随明显不可控大面积色偏、粗重颗粒与偶发斑驳。",
+        "signs": [
+          "整张画面普遍笼罩一层紫红、青绿或暖黄的不均偏色",
+          "暗部发灰发粉缺乏纯黑，画面似隔着薄薄彩雾或灰雾",
+          "颗粒感显著变粗变松，细节锐度较新鲜胶片明显下降",
+          "偶见药膜老化带来的细碎色点、斑块或轻微条纹波动"
+        ],
+        "near": [
+          {
+            "id": "W0364",
+            "diff": "交叉冲洗反差极高、黑位死黑且色彩鲜亮刺目；过期胶片反差反而变平变软，暗部浮起粉灰彩雾且色泽陈旧褪淡"
+          },
+          {
+            "id": "W0357",
+            "diff": "漏光胶片仅在画框边角出现炽亮橙红侵入光束；过期胶片是整张片面从暗部到高光均呈现老化偏色、低反差与粗颗粒"
+          }
+        ],
+        "aliases": [
+          "陈年胶片",
+          "Aging film"
+        ],
+        "en": "Expired film",
+        "sources": [
+          {
+            "title": "The Darkroom：A Quick Guide to Expired Film",
+            "url": "https://thedarkroom.com/shooting-expired-film-what-to-expect-how-to-get-the-best-results/",
+            "says": "冲扫实验室总结过期胶片因保存年限与环境导致感光度衰减、底雾加重、反差下降并产生梦幻或不可预测的色彩偏移"
+          },
+          {
+            "title": "35mmc：5 Frames on the Road with Expired Film from 1998",
+            "url": "https://www.35mmc.com/08/05/2018/5-frames-road-expired-film-1998-j-f-pritchard/",
+            "says": "记录实拍1998年过期胶卷的公路样片，展示时间老化对胶片颗粒粗度、反差与复古色偏的实际视觉影响"
+          }
+        ],
+        "sourceKey": "G3504/过期胶片",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "1ad563819a1146a070de4363f99954d833cc9bef09758133dd4e4d0057b2b7a6",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/高颗粒胶片": {
+      "id": "W0359",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0359",
+        "name": "高颗粒胶片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0359",
+        "name": "高颗粒胶片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "高感光或迫冲胶片形成的粗大有机银盐/染料颗粒成簇铺满中间调与暗部，伴随强反差、糙哑暗部与粗粝纪实纹理。",
+        "signs": [
+          "整幅尤其灰部与暗部布满肉眼明显可见的粗大颗粒簇",
+          "颗粒形态随机有机且与影调融为一体，不呈红绿蓝彩点",
+          "微观锐度与细微纹理被粗颗粒打破，呈生猛粗粝质地",
+          "迫冲特征令整体反差增强，暗部沉重发糙且亮部突出"
+        ],
+        "near": [
+          {
+            "id": "W0366",
+            "diff": "CCD 数码相机暗部呈现规则的红绿蓝彩色电子噪斑与轻锐利冷偏；高颗粒胶片是随机成簇的有机银盐或染料颗粒，均匀铺满中间调"
+          },
+          {
+            "id": "W0351",
+            "diff": "常规黑白银盐颗粒细密均匀、灰阶过渡平滑通透；高颗粒胶片颗粒粗犷张扬，靠高反差与粗粝肌理突出抓拍临场感"
+          }
+        ],
+        "from": "20世纪中后期高感胶卷（如 Tri-X、Delta 3200）及迫冲技法普及，全球通用",
+        "aliases": [
+          "高感胶片",
+          "迫冲胶片",
+          "Pushed film grain"
+        ],
+        "en": "High-grain film",
+        "sources": [
+          {
+            "title": "Wikipedia：Film grain",
+            "url": "https://en.wikipedia.org/wiki/Film_grain",
+            "says": "解释胶片颗粒源自卤化银晶体或染料云的大小分布，高感光度胶片晶体更大，从而在影像上呈现显眼且随机的颗粒纹理"
+          },
+          {
+            "title": "The Darkroom：Pushing and Pulling Film",
+            "url": "https://thedarkroom.com/pushing-and-pulling-film/",
+            "says": "详述欠曝后延长显影的迫冲（push processing）手法，会同步放大反差与胶片颗粒，令暗部变厚且高光更易突出"
+          }
+        ],
+        "sourceKey": "G3504/高颗粒胶片",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "22f2ef0ef974eef7ca9ff18b5c0ec9566d79922b725cb58b31e673fa22ee0c7a",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/电影负片": {
+      "id": "W0360",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0360",
+        "name": "电影负片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0360",
+        "name": "电影负片",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "高宽容度低反差柔和影调，暗部常带冷青绿或钨丝冷蓝倾向配自然暖肤色；去碳背层卷在点光源边缘泛醒目红橙光晕。",
+        "signs": [
+          "高光滚降极为平缓顺滑，夜景强灯旁暗部依然层次丰富",
+          "暗部阴影偏冷青或深蓝，肤色与灯光暖调自然分离",
+          "去碳背层改编卷在亮灯与高光边缘绕有一圈红橙色光晕",
+          "颗粒细腻均匀，画面常呈宽幅叙事感的低反差影调曲线"
+        ],
+        "near": [
+          {
+            "id": "W0352",
+            "diff": "普通日用彩负色温中性、无醒目红橙光晕；电影负片宽容度与冷暖青橙分离更强，去碳背层版本带标志性点光源红晕"
+          },
+          {
+            "id": "W0357",
+            "diff": "漏光胶片光带从画幅外边缘大片渗入且不依附灯源；电影负片红橙光晕只紧贴画面内的高光点光源和亮边环绕发散"
+          }
+        ],
+        "from": "20世纪中后期 ECN-2 工业电影负片，2012年后 CineStill 推广至静照",
+        "aliases": [
+          "电影卷",
+          "ECN-2 电影负片",
+          "CineStill 800T 风格"
+        ],
+        "en": "Motion picture negative film",
+        "sources": [
+          {
+            "title": "Wikipedia：CineStill",
+            "url": "https://en.wikipedia.org/wiki/CineStill",
+            "says": "介绍将柯达电影负片去除背面黑色碳层（remjet）以便在 C-41 药液冲洗的做法，并指出去层后会在强高光边缘产生光晕"
+          },
+          {
+            "title": "The Darkroom：What is Halation?",
+            "url": "https://thedarkroom.com/what-is-halation/",
+            "says": "说明强点光源穿透乳剂并经片基背板反射会在高光外围产生发光光晕（halation），常见于无防光晕背层的电影改编胶片"
+          }
+        ],
+        "sourceKey": "G3504/电影负片",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "f18e33e143dc2b29b80bc330fe504a1a358dc6e5569e088249ea930af69844df",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/湿版摄影": {
+      "id": "W0361",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0361",
+        "name": "湿版摄影",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0361",
+        "name": "湿版摄影",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "手工倾倒火棉胶液在黑玻璃或铁板上趁湿曝光显影，极浅景深配旋涡暗角，天空苍白、肤斑发暗，四周留液痕与氧化黑边。",
+        "signs": [
+          "极浅景深下中心清晰而四周呈现旋涡状拉丝失焦与暗角",
+          "只对蓝紫光敏感，晴空发死白而红唇雀斑与皮肤纹理深暗",
+          "画幅边缘保留不规则手工倒液流痕、乳白水渍与氧化黑边",
+          "通体呈冷灰银或微棕金属微光质感，低速曝光偶见微虚"
+        ],
+        "near": [
+          {
+            "id": "W0351",
+            "diff": "黑白银盐全画幅锐利干净、红蓝灰阶均衡且无手工边渍；湿版摄影带强烈液流黑边、旋涡散景及蓝敏导致的苍白天空暗皮肤"
+          },
+          {
+            "id": "W0266",
+            "diff": "蓝晒通体呈现鲜明的普鲁士蓝底配白色负影轮廓；湿版摄影为灰银、炭黑或棕褐金属正像，几乎不含鲜艳蓝色"
+          }
+        ],
+        "from": "1851年由英国弗雷德里克·斯科特·阿彻发表，1850—1880年代风行欧美",
+        "aliases": [
+          "火棉胶湿版",
+          "锡版",
+          "玻璃正像",
+          "Ambrotype",
+          "Tintype"
+        ],
+        "en": "Wet plate collodion",
+        "sources": [
+          {
+            "title": "Wikipedia：Collodion process",
+            "url": "https://en.wikipedia.org/wiki/Collodion_process",
+            "says": "1851年由阿彻发明的湿版火棉胶工艺，要求玻璃或金属版在尚湿润时完成涂布、硝酸银敏化、曝光与显影，生成细腻灰度影像"
+          },
+          {
+            "title": "AlternativePhotography：Wet-Plate Collodion Process — Ambrotypes",
+            "url": "https://exhibits.library.cornell.edu/DawnsEarlyLight/feature/wet-plate-collodion",
+            "says": "康奈尔大学图书馆湿版火棉胶工艺专展页详解玻璃与铁板涂布显影的 19 世纪湿版成像特征"
+          }
+        ],
+        "sourceKey": "G3504/湿版摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "4a91f4a917df85c6f681339f80f01ee09976e6dadab5cdd4747448078c6e44d4",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/红外摄影": {
+      "id": "W0363",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0363",
+        "name": "红外摄影",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0363",
+        "name": "红外摄影",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "捕捉人眼不可见的近红外波段：黑白版令绿叶草地泛雪白荧光配漆黑晴空，假色版则将植被染成炽红洋红配深靛青天空。",
+        "signs": [
+          "黑白红外中树木草地强烈反光泛白，似覆满洁白积雪",
+          "晴朗蓝天与平静水面吸收红外而沉入极深暗灰或漆黑",
+          "假色红外将绿色叶丛染成鲜红、洋红或玫粉",
+          "人物肤色苍白光滑带柔和雾晕，传统红外胶片泛微光晕"
+        ],
+        "near": [
+          {
+            "id": "W0376",
+            "diff": "热成像记录远红外温度，按冷热呈蓝紫到橙黄热图伪彩且轮廓模糊；红外摄影记录近红外反射光，清晰锐利且绿叶变白或变红"
+          },
+          {
+            "id": "W0377",
+            "diff": "夜视影像是微光放大形成的通体荧光绿或白磷单色噪点画面；红外摄影多在白天拍摄，靠树叶反白/变红与漆黑晴空反差辨识"
+          }
+        ],
+        "from": "20世纪初出现红外感光材料，1960年代起普及于航测与艺术创作",
+        "aliases": [
+          "近红外摄影",
+          "Aerochrome 假色红外"
+        ],
+        "en": "Infrared photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Infrared photography",
+            "url": "https://en.wikipedia.org/wiki/Infrared_photography",
+            "says": "明确区分近红外摄影与远红外热成像，指出其“伍德效应”会令树叶植被强烈反光显白或呈假色，配深暗天空形成梦幻画面"
+          },
+          {
+            "title": "The Darkroom：Infrared Film Photography",
+            "url": "https://thedarkroom.com/infrared-film-photography/",
+            "says": "说明红外胶片配合滤镜捕捉人眼不可见的红外光谱，彩色红外胶片会把原本绿色的植被转化为醒目亮红色"
+          }
+        ],
+        "sourceKey": "G3504/红外摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "d4bbb13b21a05e0dbb1a690d2442b7ca50928ea34946cac86b33c6a0e8645542",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/交叉冲洗": {
+      "id": "W0364",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0364",
+        "name": "交叉冲洗",
+        "sub": "G02",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0364",
+        "name": "交叉冲洗",
+        "sub": "G02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "故意用错显影药液（如 E-6 正片入 C-41 药水）诱发剧烈反常色偏，高光常偏荧光青绿焦黄、暗部沉紫蓝且反差极陡。",
+        "signs": [
+          "出现反常荧光绿、柠檬黄、青蓝或洋红色偏",
+          "对比度陡峭猛烈，阴影大幅压死为纯黑而高光刺眼过曝",
+          "颜色饱和度被异常推高，肤色常泛不自然黄绿或青紫调",
+          "画面颗粒较原厂标准冲洗更粗更显，整体粗犷而躁动"
+        ],
+        "near": [
+          {
+            "id": "W0353",
+            "diff": "彩色正片虽然饱和浓郁且反差偏高，但白平衡与肤色准确还原；交叉冲洗反差更极端且必然出现剧烈反常色偏"
+          },
+          {
+            "id": "W0358",
+            "diff": "过期胶片偏色伴随低反差、发灰底雾与陈旧褪色感；交叉冲洗反差陡峭、黑位极深且色彩艳烈饱和甚至刺眼"
+          }
+        ],
+        "from": "1980—1990年代时尚与实验胶片摄影流行，全球通用",
+        "aliases": [
+          "正负互冲",
+          "Xpro"
+        ],
+        "en": "Cross processing",
+        "sources": [
+          {
+            "title": "Wikipedia：Cross processing",
+            "url": "https://en.wikipedia.org/wiki/Cross_processing",
+            "says": "刻意将胶片放入非对应药液冲洗（如 E-6 正片走 C-41 或反之），通常引发剧烈不可预测的色偏、高饱和与高反差"
+          },
+          {
+            "title": "The Darkroom：Cross Processing Explained",
+            "url": "https://thedarkroom.com/cross-processing-film/",
+            "says": "专业冲扫机构界定交叉冲洗是用错药液冲洗（最典型为正片用 C-41 显影），结果呈现强对比度与显著反常色彩偏移"
+          }
+        ],
+        "sourceKey": "G3504/交叉冲洗",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "c2b405a33f5ec20980b0e9ec5c7457252339bcb5c58369ebd34b0c7c93f696dc",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
+    },
+    "G3504/针孔摄影": {
+      "id": "W0365",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0365",
+        "name": "针孔摄影",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0365",
+        "name": "针孔摄影",
+        "sub": "G02",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "无透镜仅靠极小圆孔投影的暗箱成像，近乎无限景深却通幅统一柔焦朦胧，带强烈自然径向四角暗角与长曝光虚影。",
+        "signs": [
+          "从贴近前景到极远天际景深一致，几乎无前后虚化差别",
+          "受光线衍射影响，全画面均呈柔和朦胧感而无锐利焦点",
+          "画幅四角随入射角衰减形成明显且对称的深色径向暗角",
+          "直线几何保持平直无桶形畸变，运动物体常因长曝拖虚"
+        ],
+        "near": [
+          {
+            "id": "W0381",
+            "diff": "普通长曝光依赖玻璃镜头，静止建筑与山石保持锐利清晰；针孔摄影无镜头，静止主体与动态拖影通幅都偏朦胧且暗角重"
+          },
+          {
+            "id": "W0355",
+            "diff": "一次性相机靠塑料镜片成像，中心较清晰而边缘易现畸变色散；针孔摄影无透镜、几何平直且全画面均匀柔和衍射"
+          }
+        ],
+        "from": "暗箱光学原理由来已久，19世纪中期起用于摄影创作，全球通用",
+        "aliases": [
+          "无镜头摄影",
+          "Pinhole camera"
+        ],
+        "en": "Pinhole photography",
+        "sources": [
+          {
+            "title": "Wikipedia：Pinhole camera",
+            "url": "https://en.wikipedia.org/wiki/Pinhole_camera",
+            "says": "不设透镜仅以不透光暗箱配极小圆孔将景物倒影投射至感光面，具有近乎无限景深、较长曝光时间与柔和成像特征"
+          },
+          {
+            "title": "35mmc：A Little Introduction to 35mm for Pinhole Photography",
+            "url": "https://www.35mmc.com/09/09/2017/35mm-pinhole-photography/",
+            "says": "结合 35mm 实拍经验介绍无镜头针孔摄影的曝光特性、画幅限制与柔和独特的复古暗箱成像美学"
+          }
+        ],
+        "sourceKey": "G3504/针孔摄影",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(14独立)，已核验W0361换康奈尔图书馆湿版专展HTTP 200、实测35mmc/filmprocessing等权威专页HTTP 200",
+      "text": "d1a6b695c1be5b6bea145e241805491c968528bc7d41e36dada62eeca94d1d41",
+      "batch": 35,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:57:22"
     }
   }
 }

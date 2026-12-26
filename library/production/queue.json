@@ -84,6 +84,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "35": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -2544,6 +2549,275 @@
           "target": "W0318",
           "name": "视觉开发图",
           "sub": "F02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3501",
+      "batch": 35,
+      "type": "term",
+      "lib": "",
+      "title": "游戏视觉美术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0319",
+          "name": "1-bit 像素艺术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0320",
+          "name": "8-bit 像素艺术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0321",
+          "name": "16-bit 像素艺术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0322",
+          "name": "高精度像素艺术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0323",
+          "name": "等距像素艺术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0324",
+          "name": "点阵艺术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0325",
+          "name": "复古街机",
+          "sub": "F03"
+        },
+        {
+          "target": "W0326",
+          "name": "早期主机三维美术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0327",
+          "name": "低多边形",
+          "sub": "F03"
+        },
+        {
+          "target": "W0328",
+          "name": "手绘贴图",
+          "sub": "F03"
+        },
+        {
+          "target": "W0329",
+          "name": "卡通渲染",
+          "sub": "F03"
+        },
+        {
+          "target": "W0330",
+          "name": "风格化写实",
+          "sub": "F03"
+        },
+        {
+          "target": "W0331",
+          "name": "微缩场景美术",
+          "sub": "F03"
+        },
+        {
+          "target": "W0332",
+          "name": "二维横版场景",
+          "sub": "F03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3502",
+      "batch": 35,
+      "type": "term",
+      "lib": "",
+      "title": "摄影表现方向",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0333",
+          "name": "纪实摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0334",
+          "name": "人文摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0335",
+          "name": "街头摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0336",
+          "name": "新闻摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0337",
+          "name": "时尚摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0338",
+          "name": "商业广告摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0339",
+          "name": "产品摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0340",
+          "name": "静物摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0341",
+          "name": "人像摄影",
+          "sub": "G01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3503",
+      "batch": 35,
+      "type": "term",
+      "lib": "",
+      "title": "摄影表现方向",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0342",
+          "name": "建筑摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0343",
+          "name": "风光摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0344",
+          "name": "微距摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0345",
+          "name": "观念摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0346",
+          "name": "艺术摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0347",
+          "name": "舞台摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0348",
+          "name": "运动摄影",
+          "sub": "G01"
+        },
+        {
+          "target": "W0350",
+          "name": "水下摄影",
+          "sub": "G01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3504",
+      "batch": 35,
+      "type": "term",
+      "lib": "",
+      "title": "胶片与模拟摄影",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0351",
+          "name": "黑白银盐",
+          "sub": "G02"
+        },
+        {
+          "target": "W0352",
+          "name": "彩色负片",
+          "sub": "G02"
+        },
+        {
+          "target": "W0353",
+          "name": "彩色正片",
+          "sub": "G02"
+        },
+        {
+          "target": "W0354",
+          "name": "即时成像",
+          "sub": "G02"
+        },
+        {
+          "target": "W0355",
+          "name": "一次性相机",
+          "sub": "G02"
+        },
+        {
+          "target": "W0356",
+          "name": "胶片直闪",
+          "sub": "G02"
+        },
+        {
+          "target": "W0357",
+          "name": "漏光胶片",
+          "sub": "G02"
+        },
+        {
+          "target": "W0358",
+          "name": "过期胶片",
+          "sub": "G02"
+        },
+        {
+          "target": "W0359",
+          "name": "高颗粒胶片",
+          "sub": "G02"
+        },
+        {
+          "target": "W0360",
+          "name": "电影负片",
+          "sub": "G02"
+        },
+        {
+          "target": "W0361",
+          "name": "湿版摄影",
+          "sub": "G02"
+        },
+        {
+          "target": "W0363",
+          "name": "红外摄影",
+          "sub": "G02"
+        },
+        {
+          "target": "W0364",
+          "name": "交叉冲洗",
+          "sub": "G02"
+        },
+        {
+          "target": "W0365",
+          "name": "针孔摄影",
+          "sub": "G02"
         }
       ],
       "who": "Antigravity"
