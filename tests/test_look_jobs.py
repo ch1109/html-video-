@@ -405,7 +405,12 @@ def test_pictures_are_only_ordered_for_researched_words(env):
     all_terms = atlas.terms(root)
     assert before_wants and all(all_terms[i["term"]]["state"] in ("own", "variant") for i in before_wants)
     assert "清线风格" in [i["name"] for i in before_wants]
-    raw_name = next(t["name"] for t in all_terms.values() if t["state"] == "raw")
+    # 选取领域 01 尚未有示范图（demo）的 raw 词，避免选到已带示范图的词（如 W0133）在考据后无需补图
+    have = atlas.linked(root)
+    raw_name = next(
+        t["name"] for tid, t in all_terms.items()
+        if t.get("field") == "01" and t["state"] == "raw" and not any(x["role"] == "demo" for x in have.get(tid, []))
+    )
     assert raw_name not in [i["name"] for i in before_wants]
     t, out = term_task(env, raw_name)
     deliver(out, 词条=[term_row(t)])

@@ -109,6 +109,16 @@
       "state": "accepted",
       "kind": "classify",
       "at": "2026-12-26T20:31:49"
+    },
+    "F13-5": {
+      "state": "accepted",
+      "kind": "blind",
+      "at": "2026-12-26T20:35:21"
+    },
+    "F03-5": {
+      "state": "accepted",
+      "kind": "blind",
+      "at": "2026-12-26T20:35:21"
     }
   },
   "items": {
@@ -449,6 +459,34 @@
         }
       ],
       "at": "2026-12-26T20:31:49"
+    },
+    "F13-5/13": {
+      "task": "F13-5",
+      "kind": "blind",
+      "field": "13",
+      "digest": "9cb72ec9bf9e8cafd9c1d6e98367d7eaa2275ca869415f37be518ccef7693b2f",
+      "files": [
+        {
+          "path": "library/atlas/blind-13.json",
+          "sha": "720e9b0f1476f4ff4c0f0835ab59eee9dbd8dcdc7c97e418905e41228e8067ee",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T20:35:21"
+    },
+    "F03-5/03": {
+      "task": "F03-5",
+      "kind": "blind",
+      "field": "03",
+      "digest": "db127e0d1adcaba9ea40dd505f87ff847f86e60c3352dc871ee814646f2c07b2",
+      "files": [
+        {
+          "path": "library/atlas/blind-03.json",
+          "sha": "05a3275f575bdc8585655eaa2d8270b5f1cf2efe387d16a8cf4713c4b10c6bf1",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-26T20:35:21"
     }
   }
 }
