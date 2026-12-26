@@ -1,4 +1,6 @@
-"""派给外部模型的五种内容任务（S35）：找作品、做专题、查开源项目、做样片、写详情页。
+"""派给外部模型的内容任务（S35、S36）：找作品、做专题、查开源项目、做样片、写详情页、词条考据、标特征。
+
+词条和组合案例的补图走原来的“图片风格补图”，由 `next_pictures` 从考据结果写出任务。
 
 派出、总表、返工、审核页的外壳在 `tools/look_intake.py`，这里管每种任务自己的事：写任务单、查交付、入库、撤回。
 
@@ -13,10 +15,12 @@ import json
 import re
 import shutil
 import subprocess
+from collections import Counter
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Callable
 
-from tools import look_front as front, look_library as lib, look_media as media, look_pages as pages, look_samples as smp, look_slots as slots, look_taxonomy as tax, look_works as works, open_source as osrc
+from tools import look_atlas as atlas, look_front as front, look_library as lib, look_media as media, look_pages as pages, look_samples as smp, look_slots as slots, look_taxonomy as tax, look_traits as traits, look_works as works, open_source as osrc
 from tools._privacy import privacy_env
 from tools.look_prompts import VAGUE
 
@@ -29,6 +33,8 @@ TYPES = {
     "source": {"name": "查开源项目", "form": "source", "who": AG, "pack": 2},
     "sample": {"name": "做实际应用样片", "form": "sample", "who": AG, "pack": 2},
     "page": {"name": "写详情页", "form": "page", "who": GEM, "pack": 3},
+    "term": {"name": "词条考据", "form": "term", "who": AG, "pack": 2},
+    "mark": {"name": "给图标特征", "form": "mark", "who": GEM, "pack": 2},
 }
 STEPS = {
     "works": "找作品：先搜，再逐个打开看完整片。边看边暂停，记下起止秒和画面里真的出现了什么。每段截两张小图。没有打开看过的不写，找不满就少交。",
@@ -36,6 +42,8 @@ STEPS = {
     "source": "查开源项目：先看授权和安装脚本，再决定要不要运行。授权看不明白就写“不明”，不猜。",
     "sample": "做样片：先看懂样片套件里的示例，写完用「预览.py」在横版、竖版各看一遍，再换长文案和短文案看。",
     "page": "写详情页：先看「参考」里的画面和任务里给的资料，再写。只写看得见、说得准的，不写放到哪条都成立的话。",
+    "term": "词条考据：先打开来源读完，再下结论。每个词先问“遮住名字只看画面，能不能和最像的那个分出来”，分不出就写别名或变体。没有打开过的网页不写进来源。",
+    "mark": "标特征：一张一张打开看，只选一种，写出画面里凭什么这样选。",
 }
 TRIAL = 2  # 新类型先试两个，有一个合格了才放量
 FROZEN = ("S207", "S201", "S196", "S211", "S213")  # 规格和样片不动的几条
@@ -66,6 +74,13 @@ def _wants(root: Path, kind: str) -> list[dict[str, Any]]:
         return [{"target": d["id"], "name": d["title"]} for d in front.shipped(root) if not d.get("retired") and front.lack(front.load(root, d["id"]))]
     if kind == "source":
         return [{"target": x["id"], "name": x["name"]} for x in leads(root).get("sources") or []]
+    if kind == "term":  # 同一小类放在一起考据，才分得清谁和谁是一回事。先试一个边界清楚的、一个最容易写虚的
+        d, first = atlas.load(root), {"B01": 0, "J02": 1}
+        order = {s["id"]: (first.get(s["id"], 2), n) for n, s in enumerate(d["subs"])}
+        return [{"target": t["id"], "name": t["name"], "sub": t["sub"]} for t in sorted((t for t in d["terms"] if t["state"] == "raw"), key=lambda t: order[t["sub"]])]
+    if kind == "mark":
+        w, have = traits.words(root).get("image") or {}, traits.feel(root)
+        return [{"target": i, "name": lib.get(root, i)["name"]} for i in w.get("items") or {} if not have.get(i, {}).get("shape") and _same_topic(root, i)]
     own, out = lib.samples(root), []
     for g in slots.gaps(root, need=kind):
         if kind == "sample" and (g["id"] in FROZEN or g["lib"][:1] in ("A", "X") or g["kind"] == "style" and g["id"] in own):
@@ -73,6 +88,35 @@ def _wants(root: Path, kind: str) -> list[dict[str, Any]]:
         if g["id"] not in {x["target"] for x in out}:
             out.append({"target": g["id"], "name": g["name"]})
     return out
+
+
+def _same_topic(root: Path, aid: str) -> Path | None:
+    """这件作品的同题图（小车站）。标特征、比较画法都只看它。"""
+    x = next((x for x in media.view(root, aid) if x["type"] == "image" and x.get("subject") == traits.words(root)["image"]["subject"] and not x["missing"]), None)
+    return Path(root) / x["url"].removeprefix("/files/").split("?")[0] if x else None
+
+
+def _packs(kind: str, rows: list[dict[str, Any]], count: int) -> list[list[dict[str, Any]]]:
+    if kind != "term":
+        each = {"topic": 1, "sample": 1, "source": 1, "mark": 24}.get(kind, 2)
+        return [rows[i:i + each] for i in range(0, min(len(rows), count * each), each)]
+    by: dict[str, list[dict[str, Any]]] = {}
+    for x in rows:
+        by.setdefault(x["sub"], []).append(x)
+    parts = []
+    for v in by.values():  # 一个任务最多 15 个词，多的平均分
+        n = -(-len(v) // 15)
+        size = -(-len(v) // n)
+        parts.append([v[i:i + size] for i in range(0, len(v), size)])
+    if count <= TRIAL:  # 试产时每个小类只取第一份，好同时看到两种难度
+        return [p[0] for p in parts][:count]
+    out: list[list[dict[str, Any]]] = []
+    for x in (x for p in parts for x in p):  # 同一大类里零碎的小类拼在一起，少开几个任务
+        if out and out[-1][0]["sub"][0] == x[0]["sub"][0] and len(out[-1]) + len(x) <= 15:
+            out[-1] += x
+        else:
+            out.append(list(x))
+    return out[:count]
 
 
 def next_batch(root: Path, kind: str, count: int, state: dict[str, Any]) -> str:
@@ -86,17 +130,17 @@ def next_batch(root: Path, kind: str, count: int, state: dict[str, Any]) -> str:
         if mine:
             raise lib.LookError("TRIAL_FIRST", f"「{TYPES[kind]['name']}」还在试产：{'、'.join(t['id'] for t in mine)}。有一个合格了再派新的", 409)
         count = min(count, TRIAL)
-    busy = {x["target"] for t in mine if t["id"] not in done or kind in ("source", "sample", "page") for x in t["items"]}
+    busy = {x["target"] for t in mine if t["id"] not in done or kind in ("source", "sample", "page", "mark") for x in t["items"]}
     rows = [x for x in _wants(root, kind) if x["target"] not in busy]
-    each = 1 if kind in ("topic", "sample", "source") else 2
-    packs = [rows[i:i + each] for i in range(0, min(len(rows), count * each), each)]
+    packs = _packs(kind, rows, count)
+    names = {s["id"]: s["name"] for s in atlas.load(root).get("subs") or []}
     if not packs:
         raise lib.LookError("NOTHING_LEFT", f"「{TYPES[kind]['name']}」现在没有要补的", 404)
     q = queue(root)
     n = str(max(map(int, intake.plan(root)["batches"])) + 1)
     q["batches"][n] = {"name": TYPES[kind]["name"] + ("" if done else "（试产）"), "priority": "高", "open": True}
     for i, items in enumerate(packs, 1):
-        q["tasks"].append({"id": f"G{n}{i:02}", "batch": int(n), "type": kind, "lib": "", "title": re.sub(r"[\\/:*?\"<>|\s]+", " ", "、".join(x["name"] for x in items)).strip()[:40], "goal": GOAL[kind], "items": items, "who": TYPES[kind]["who"]})
+        q["tasks"].append({"id": f"G{n}{i:02}", "batch": int(n), "type": kind, "lib": "", "title": re.sub(r"[\\/:*?\"<>|\s]+", " ", "、".join(dict.fromkeys(names[x["sub"]] for x in items)) if kind == "term" else f"造型 {len(items)} 张" if kind == "mark" else "、".join(x["name"] for x in items)).strip()[:40], "goal": GOAL[kind], "items": items, "who": TYPES[kind]["who"]})
     lib._cache._atomic_write_json(lib.base(root) / "production/queue.json", q)
     return n
 
@@ -107,6 +151,8 @@ GOAL = {
     "source": "找到能拿来用的开源项目，查清授权，跑起来看过，写明哪一部分值得改造",
     "sample": "把这个做法放进一个真实的画面里，做成可以换文案、横竖都能用的样片",
     "page": "把这一条写到新手能看懂、能照着做，并且知道它和相近做法差在哪",
+    "term": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+    "mark": "看图判断每张画的造型属于哪一种，让用户能按造型找到它",
 }
 
 
@@ -144,6 +190,11 @@ def _item(root: Path, kind: str, x: dict[str, Any], n: int) -> list[str]:
         d = next(v for v in leads(root)["sources"] if v["id"] == x["target"])
         have = [r["url"] for r in osrc.rows(root)]
         return [f"### 方向：{d['name']}", d["say"], "", f"**值得要的样子**：{d['want']}", f"**不要**：{d['skip']}", f"**可以这样搜**：{'；'.join(d['search'])}", "**数量**：先列 5 个候选比较，只深入研究最好的 1–2 个，交这 1–2 个。", "", "**已经研究过，不用再交**：", *[f"- {u}" for u in have]]
+    if kind == "term":
+        t = atlas.term(root, x["target"])
+        return [f"- {n}. **{t['name']}**" + (f"（{t['en']}）" if t.get("en") else "") + f"：编号 `{t['id']}`，小类 `{t['sub']}`，暂归「{atlas.AXES[t['axis']]['name']}」"]
+    if kind == "mark":
+        return [f"- {n}. 编号 `{x['target']}`，看「参考/{x['target']}」这张图"]
     a = lib.get(root, x["target"])
     L = [f"### {n}. {a['name']}（编号 {a['id']}）", *_about(root, a)]
     if kind == "works":
@@ -185,10 +236,20 @@ def example(kind: str, root: Path, t: dict[str, Any]) -> dict[str, Any]:
     if kind == "sample":
         sid = sample_id(root, x)
         return {"任务": t["id"], "样片": [{"编号": sid, "演的是什么": "……", "看完要明白": "……", "自查": {"横版没有字被切掉": "是 / 否，在第几秒看的", "竖版重新排过，不是裁横版": "……", "每个文案都换成最长也放得下": "……", "同一秒画两次一样": "……", "遮住标题也看得出这个做法有什么用": "……"}}], "没做到的": ""}
+    if kind == "term":
+        w = atlas.term(root, x)
+        return {"任务": t["id"], "词条": [{"编号": x, "名称": w["name"], "结论": "独立 / 变体 / 别名 / 移到别的领域 / 证据不足", "归到": "变体和别名写本名，移走写领域名，其他留空", "小类": w["sub"], "维度": atlas.AXES[w["axis"]]["name"], "英文名": "……", "别名": ["……"], "一句话": "……", "看得见的特征": ["……", "……", "……"],
+                "容易混": [{"词": "……", "差在哪": "……"}], "年代地域": "……", "来源": [{"标题": "……", "链接": "https://……", "它怎么说": "……"}, {"标题": "……", "链接": "https://……", "它怎么说": "……"}], "理由": "结论不是“独立”时必须写"}], "没做到的": ""}
+    if kind == "mark":
+        return {"任务": t["id"], "标注": [{"编号": x, "造型": " / ".join(v["name"] for v in _shape(root)), "看到了什么": "……"}], "没做到的": ""}
     ref = next((c["media"] for c in pictures(root, x)), "sample:……")
     return {"任务": t["id"], "详情页": [{"编号": x, "英文名": "……", "一句话定义": "……", "看点": [{"名": "看构图", "说明": "……"}, {"名": "看颜色", "说明": "……"}, {"名": "看动作", "说明": "……"}], "适合": ["……", "……", "……"], "不适合": "……", "为什么有效": "……", "怎么做": ["……", "……", "……"], "常见错误": ["……", "……"],
             "通用提示词": "……【主题】……【卖点】……", "动态要求": "……", "英文提示词": "……[TOPIC]……", "案例": [{"画面": ref, "标题": "……", "短名": "……", "说明": "……", "关键段": [{"从": 0, "到": 1.5, "发生什么": "……"}], "特点": [{"维度": "色彩", "名": "……", "说明": "……"}]}],
             "相近": [{"编号": "从上面给的里面挑", "差在哪": "……"}], "对照": [{"标题": "……", "画面一": ref, "画面二": "……", "只变了什么": "……", "差别": ["……"]}]}], "没做到的": ""}
+
+
+def _shape(root: Path) -> list[dict[str, Any]]:
+    return next(d["values"] for d in traits.dims(root, "image") if d["id"] == "shape")
 
 
 def text(root: Path, t: dict[str, Any], paste: bool, where: str) -> str:
@@ -197,7 +258,12 @@ def text(root: Path, t: dict[str, Any], paste: bool, where: str) -> str:
     field = kind["who"] == AG
     L = [read("head-field" if field else "head-paste" if paste else "head"), f"\n# {t['id']} {t['title']}\n", f"**要做的**：{t['goal']}。\n"]
     for n, x in enumerate(t["items"], 1):
-        L += [*_item(root, t["type"], x, n), ""]
+        L += [*_item(root, t["type"], x, n), *([] if kind in ("term", "mark") else [""])]
+    if kind == "term":
+        L += ["", "小类：" + "；".join(f"`{s['id']}` {s['name']}" for s in atlas.load(root)["subs"]) + "。", "领域：" + "、".join(f["name"] for f in atlas.fields(root)) + "。"]
+    if kind == "mark":
+        L += ["", "只能选这几种：", *[f"- **{v['name']}**：{v['say']}" for v in _shape(root)]]
+    L += [""] if kind in ("term", "mark") else []
     L += ["## 这类内容怎么做\n", read(f"job-{t['type']}"), "\n## 条目.json 的格式\n", "照这个结构写，键名不要改。“……”换成真实内容；没有的写成空，不要编。\n", "```json", json.dumps(example(t["type"], root, t), ensure_ascii=False, indent=2), "```", "\n" + read("tail-field" if field else "tail-paste" if paste else "tail")]
     return "\n".join(L) + "\n"
 
@@ -206,6 +272,9 @@ def attach(root: Path, t: dict[str, Any], d: Path) -> None:
     """任务文件夹里另外放的东西：写详情页给参考图，做样片给一块试作的地方。"""
     if TYPES[t["type"]]["who"] == AG:
         (d / "试作").mkdir(exist_ok=True)
+    for x in t["items"] if t["type"] == "mark" else []:
+        if src := _same_topic(root, x["target"]):
+            shutil.copyfile(src, d / "参考" / f"{x['target']}{src.suffix}")
     for x in t["items"] if t["type"] in ("page", "sample") else []:
         for c in pictures(root, x["target"]):
             url = c.get("videoUrl") or c.get("imageUrl") or c.get("posterUrl") or ""
@@ -220,8 +289,18 @@ def attach(root: Path, t: dict[str, Any], d: Path) -> None:
                 shutil.copyfile(src, f"{out}{src.suffix}")
 
 
+def _glossary(root: Path, pub: Path) -> None:
+    """全部词条的名单。考据时“容易混”“归到”都从这里挑。"""
+    d, L = atlas.load(root), ["# 图片风格词表\n", "“容易混”和“归到”里写的词，要和这里一字不差。后面有说明的已经考据过，可以拿来对照。\n"]
+    for s in d.get("subs") or []:
+        L += [f"\n## {s['id']} {s['name']}\n", *[f"- {t['name']}" + (f"：{t['say']}" if t.get("say") else f"（{atlas.STATES[t['state']]}）" if t["state"] != "raw" else "") for t in d["terms"] if t["sub"] == s["id"]]]
+    if d:
+        (pub / "图片风格词表.md").write_text("\n".join(L) + "\n", "utf-8")
+
+
 def kit(root: Path, pub: Path) -> None:
-    """给 Antigravity 的公共资料：样片套件和可用资产表。"""
+    """给 Antigravity 的公共资料：样片套件、词表和可用资产表。"""
+    _glossary(root, pub)
     src, box = lib.base(root), pub / "样片套件"
     if not (src / "production/sample-kit").is_dir():
         return
@@ -679,8 +758,141 @@ def _scan_page(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[
     return out, [], []
 
 
-SCAN: dict[str, Callable[..., Any]] = {"works": _scan_works, "topic": _scan_topic, "source": _scan_source, "sample": _scan_sample, "page": _scan_page}
-LIST = {"works": "作品", "topic": "作品", "source": "项目", "sample": "样片", "page": "详情页"}
+# ---------------------------------------------------------------- 词条和特征
+
+def _scan_term(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    given, every = {str(x.get("编号")): x for x in d.get("词条") or []}, atlas.terms(root)
+    by, state = {w["name"]: i for i, w in every.items()}, {v: k for k, v in atlas.STATES.items()}
+    axis, dest = {a["name"]: k for k, a in atlas.AXES.items()}, {f["name"]: f["id"] for f in atlas.fields(root)}
+    used, out = Counter(str(s.get("链接")) for r in given.values() for s in r.get("来源") or [] if isinstance(s, dict)), []
+    for x in t["items"]:
+        wid, r = x["target"], given.get(x["target"])
+        if r is None:
+            out.append(_row(x["name"], wid, {}, ["没交"], [], kind="term"))
+            continue
+        bad, texts = _words(r)
+        warn: list[str] = []
+        if hit := sorted({m[0] for k in ("一句话", "看得见的特征") for s in [r.get(k)] if s for m in VAGUE.finditer(str(s))}):
+            bad.append(f"空泛说法：{'、'.join(hit)}，要换成看得见的描述")
+        if r.get("名称") != x["name"]:
+            bad.append(f"名称和编号对不上，{wid} 是「{x['name']}」")
+        st, to = state.get(str(r.get("结论")), ""), str(r.get("归到") or "").strip()
+        raw = {"state": st, "sub": str(r.get("小类") or ""), "axis": axis.get(str(r.get("维度")), ""), "en": str(r.get("英文名") or "").strip(), "aliases": [str(v).strip() for v in r.get("别名") or [] if str(v).strip()], "say": str(r.get("一句话") or "").strip(),
+               "signs": [str(v).strip() for v in r.get("看得见的特征") or [] if str(v).strip()][:5], "near": [{"id": by.get(str(n.get("词"))) or "", "name": str(n.get("词")), "diff": str(n.get("差在哪") or "").strip()} for n in r.get("容易混") or []][:2],
+               "from": str(r.get("年代地域") or "").strip().replace("不确定", ""), "sources": [{"title": str(s.get("标题") or "")[:120], "url": str(s.get("链接") or "").strip(), "says": str(s.get("它怎么说") or "").strip()} for s in r.get("来源") or []], "why": str(r.get("理由") or "").strip()}
+        if st in ("alias", "variant"):
+            raw["to"] = by.get(to, "")
+        if st == "moved":
+            raw["dest"] = dest.get(to, "")
+        if st not in ("own", "variant"):  # 并走、移走和存疑的不留特征，免得被当成考据过的拿去用
+            raw |= {"say": "", "signs": [], "near": []}
+        if len(raw["say"]) > 80:
+            bad.append("「一句话」太长，60 字以内")
+        bad += atlas.clean(root, wid, raw)
+        raw["near"] = [{"id": n["id"], "diff": n["diff"]} for n in raw["near"]]
+        if near := atlas.alike(root, wid, raw):
+            warn.append(f"说明和这几个很像，可能是同一个：{'、'.join(near[:4])}")
+        if many := [u for u in {s["url"] for s in raw["sources"]} if used[u] > 3]:
+            warn.append(f"同一个网页撑了 {max(used[u] for u in many)} 个词，核对它是不是真的都讲到了")
+        warn += [f"来源要打开核对：{s['url']}（对方说：{s['says'][:60]}）" for s in raw["sources"]]
+        out.append(_row(x["name"], wid, r, bad, warn, raw=raw, kind="term"))
+    says = {i["target"]: i["raw"]["say"] for i in out if i.get("raw") and i["raw"]["say"]}
+    for i in out:
+        if twin := [every[w]["name"] for w, s in says.items() if w != i["target"] and i["target"] in says and SequenceMatcher(None, says[i["target"]], s).ratio() > 0.7]:
+            i["warn"].append(f"和这份里的 {'、'.join(twin)} 说得几乎一样")
+        if (raw := i.get("raw")) and raw["state"] in ("alias", "variant") and (o := next((v for v in out if v["target"] == raw.get("to") and v.get("raw")), None)) and o["raw"]["state"] in ("alias", "moved"):
+            i["bad"].append(f"「{o['name']}」在这份里也被并走或移走了，两个词不能互相指")
+    return out, [], [f"清单外的不导入：{'、'.join(gone)}"] if (gone := sorted(set(given) - {x["target"] for x in t["items"]})) else []
+
+
+def _scan_mark(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    given, names, out = {str(x.get("编号")): x for x in d.get("标注") or []}, {v["name"]: v["id"] for v in _shape(root)}, []
+    for x in t["items"]:
+        r = given.get(x["target"])
+        bad, _ = _words(r) if r else (["没交"], [])
+        if r and str(r.get("造型") or "").strip() not in names:
+            bad.append(f"造型只能是：{'、'.join(names)}" if r.get("造型") else f"对方分不出来：{str(r.get('看到了什么'))[:80]}")
+        if r and len(str(r.get("看到了什么") or "")) < 8:
+            bad.append("没写凭什么这样选")
+        out.append(_row(x["name"], x["target"], r or {}, bad, [], raw={"shape": names.get(str((r or {}).get("造型") or "").strip(), "")}, kind="mark", shots=[]))
+    n = Counter(i["raw"]["shape"] for i in out if i["raw"]["shape"])
+    return out, [], [f"{k} 占了 {v} 张，核对是不是没认真分" for k, v in n.items() if v > 0.7 * len(out) and len(out) > 5]
+
+
+# ---------------------------------------------------------------- 词条和组合案例的补图
+
+# 大类 → 图片风格库原来的二级分类。只为让新图在旧入口里也找得到
+OLD_SUB = {"A": "绘画", "B": "绘画", "C": "插画", "D": "动漫", "E": "手工", "F": "概念设计", "G": "写实摄影", "H": "3D", "I": "绘画", "J": "复古", "K": "数字艺术", "L": "手工"}
+SCENE = "山脚下的小车站，一个人提着旧箱子等车，长椅上坐着一只猫，远处有山"
+FRAME = "横版 16:9。画面里不要出现任何文字、标志、水印、名人或真实品牌。"
+
+
+def _picture_wants(root: Path) -> list[dict[str, Any]]:
+    """组合案例最先，其次是组合用到的词，再让每个小类至少有两张，最后是其余。没考据的不画，免得画错。"""
+    every, have = atlas.terms(root), atlas.linked(root)
+    ready = lambda t: t["state"] in ("own", "variant") and t.get("signs")  # noqa: E731
+    out = [{"combo": c["id"], "name": c["name"]} for c in atlas.combos(root) if c.get("role") != "demo" and all(ready(every[p["id"]]) for p in atlas._parts(root, c) if p["id"] in every)]
+    used = {p["id"] for c in atlas.combos(root) for p in atlas._parts(root, c)}
+    demo = lambda i: any(x["role"] == "demo" for x in have.get(i, []))  # noqa: E731
+    full = Counter(t["sub"] for i, t in every.items() if demo(i))
+    rows = [t for i, t in every.items() if ready(t) and not demo(i)]
+    seen: Counter[str] = Counter()
+    keyed = []
+    for t in rows:
+        need = t["id"] not in used and full[t["sub"]] + seen[t["sub"]] < 2
+        seen[t["sub"]] += need
+        keyed.append((0 if t["id"] in used else 1 if need else 2, t["id"], t))
+    return out + [{"term": i, "name": t["name"]} for _, i, t in sorted(keyed, key=lambda k: k[:2])]
+
+
+def _picture_item(root: Path, x: dict[str, Any]) -> dict[str, Any]:
+    every = atlas.terms(root)
+    if "combo" in x:
+        c = next(c for c in atlas.combos(root) if c["id"] == x["combo"])
+        parts = [every[p["id"]] for p in atlas._parts(root, c) if p["id"] in every]
+        see = [traits.rule(root, p["id"])["items"][0]["keep"] for p in atlas._parts(root, c) if p["id"] not in every]
+        signs, sub, say = [s for t in parts for s in t["signs"][:2]], OLD_SUB[parts[0]["sub"][0]], c["say"]
+        look, trap = "".join([say, *[f"{t['name']}：{'，'.join(t['signs'][:2])}。" for t in parts], *see]), "只做到其中一样，别的没合进去。几样要在同一张画里同时看得出"
+    else:
+        t = every[x["term"]]
+        signs, sub, say = t["signs"], OLD_SUB[t["sub"][0]], t["say"]
+        look, n = f"{t['name']}{'（' + t['en'] + '）' if t.get('en') else ''}。{say.rstrip('。')}。{'；'.join(signs)}。", t["near"][0]
+        trap = f"画成了「{every[n['id']]['name']}」。{n['diff']}"
+    return {**x, "sub": sub, "say": say, "check": signs, "trap": trap, "feel": True, "files": [{"key": "a", "role": "example", "ext": "png", "subject": traits.words(root)["image"]["subject"], "ratio": "16:9", "prompt": f"{look}画面内容：{SCENE}。{FRAME}"}]}
+
+
+def next_pictures(root: Path, count: int) -> str:
+    """把考据好的词变成补图任务，每个任务 3 张。同一题目、同一画幅，好并排比较。"""
+    from tools import look_intake as intake
+    state = intake.ledger(root)["tasks"]
+    busy = {i.get("term") or i.get("combo") for t in intake.plan(root)["tasks"] if (state.get(t["id"]) or {}).get("state") != "accepted" for i in t["items"]}
+    rows = [x for x in _picture_wants(root) if (x.get("term") or x.get("combo")) not in busy][:count * 3]
+    if not rows:
+        raise lib.LookError("NOTHING_LEFT", "没有可以画的：考据过的词都有图了，或者还没有考据过的词", 404)
+    q, n = queue(root), str(max(map(int, intake.plan(root)["batches"])) + 1)
+    q["batches"][n] = {"name": "图片风格补图", "priority": "高", "open": True}
+    for k in range(0, len(rows), 3):
+        items = [_picture_item(root, x) for x in rows[k:k + 3]]
+        q["tasks"].append({"id": f"G{n}{k // 3 + 1:02}", "batch": int(n), "type": "style-image", "lib": "V01", "title": re.sub(r"[\\/:*?\"<>|\s]+", " ", "、".join(i["name"] for i in items))[:40], "goal": "同一个题目换画法，每条一张，让人一眼看出这种画法的特征。并把详情写完整", "items": items})
+    lib._cache._atomic_write_json(lib.base(root) / "production/queue.json", q)
+    return n
+
+
+def drawn(root: Path, it: dict[str, Any], aid: str, row: dict[str, Any]) -> None:
+    """补图入库后，连到词条或组合，并记下看图特征。"""
+    if it.get("term"):
+        atlas.link(root, it["term"], aid, "demo", it["say"])
+    if it.get("combo"):
+        atlas.show(root, it["combo"], aid)
+    vals, given = {}, row.get("看图特征") or {}
+    for d in traits.dims(root, "image"):
+        vals |= {d["id"]: v["id"] for v in d["values"] if v["name"] == str(given.get(d["name"]) or "").strip()}
+    if vals:
+        traits.mark(root, aid, vals)
+
+
+SCAN: dict[str, Callable[..., Any]] = {"works": _scan_works, "topic": _scan_topic, "source": _scan_source, "sample": _scan_sample, "page": _scan_page, "term": _scan_term, "mark": _scan_mark}
+LIST = {"works": "作品", "topic": "作品", "source": "项目", "sample": "样片", "page": "详情页", "term": "词条", "mark": "标注"}
 
 
 def scan(root: Path, work: Path, t: dict[str, Any], folder: Path, d: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str], list[str]]:
@@ -734,6 +946,11 @@ def _track(root: Path, keep: Path, rels: list[str], do: Callable[[], str]) -> tu
 
 def undo(root: Path, x: dict[str, Any]) -> str:
     """照底还原。返回空表示撤了；否则是撤不了的原因。"""
+    if x.get("kind") == "term":  # 几百个词在同一个文件里，只还原这一个，不动别的
+        return atlas.restore(root, x["id"], x["before"], x["after"])
+    if x.get("kind") == "mark":
+        traits.mark(root, x["id"], {"shape": x["before"]})
+        return ""
     from tools import look_intake as intake
     now = {f["path"]: Path(root) / f["path"] for f in x["files"]}
     if any(not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != f["sha"] for f, p in zip(x["files"], now.values())):
@@ -755,6 +972,14 @@ def put(root: Path, work: Path, t: dict[str, Any], i: dict[str, Any], key: str, 
     """一条入库。返回要写进台账的内容。ids 是同一份交付里已经入库的作品：片名 → 编号。"""
     keep = lib.base(root) / "production/rolled-back" / f"{t['id']}-{re.sub(r'[^0-9]', '', lib.now())[:14]}"
     who, kind = TYPES[t["type"]]["who"], i["kind"]
+    if kind == "term":
+        old = {k: v for k, v in atlas.term(root, i["target"]).items() if k != "field"}
+        new = atlas.save(root, i["target"], {**i["raw"], "sourceKey": key, "checked": {"by": "本方抽查", "at": lib.now()[:10], "how": saw}})
+        return {"id": i["target"], "kind": kind, "files": [], "before": old, "after": new, "saw": saw}
+    if kind == "mark":
+        old = traits.feel(root).get(i["target"], {}).get("shape", "")
+        traits.mark(root, i["target"], i["raw"])
+        return {"id": i["target"], "kind": kind, "files": [], "before": old, "saw": saw}
     if kind == "works":
         rels = ["library/works"]
 

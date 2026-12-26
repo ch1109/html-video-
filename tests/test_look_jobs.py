@@ -1,4 +1,4 @@
-"""S35：派给外部模型的五种任务。缺口变任务、查交付、导入、撤回，全部在临时目录里跑。"""
+"""S35：派给外部模型的几种任务。缺口变任务、查交付、导入、撤回，全部在临时目录里跑。"""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tools import look_front as front, look_intake as intake, look_jobs as jobs, look_library as lib, look_pages as pages, look_slots as slots, look_works as works, open_source as osrc
+from tools import look_atlas as atlas, look_front as front, look_intake as intake, look_jobs as jobs, look_library as lib, look_pages as pages, look_slots as slots, look_traits as traits, look_works as works, open_source as osrc
 
 ROOT = Path(__file__).resolve().parent.parent
 SAW = "打开原片看了每一段，画面和时间码对得上"
@@ -18,11 +18,12 @@ MIT = (ROOT / "tests/fixtures/mit.txt").read_text("utf-8")
 @pytest.fixture()
 def env(tmp_path):
     root, work = tmp_path / "repo", tmp_path / "生产"
-    for d in ("source", "revisions", "catalog", "works", "front", "pages", "open", "production"):
+    for d in ("source", "revisions", "catalog", "works", "front", "pages", "open", "production", "atlas"):
         if (ROOT / "library" / d).is_dir():
             shutil.copytree(ROOT / "library" / d, root / "library" / d)
     for d in ("_runtime", "S002", "S193", "E014"):
         shutil.copytree(ROOT / "library/samples" / d, root / "library/samples" / d)
+    shutil.copytree(ROOT / "library/media/S037", root / "library/media/S037")  # 有同题图，才有特征可标
     for f in ("taxonomy.json", "placement.txt", "facts.json"):
         shutil.copy(ROOT / "library" / f, root / "library" / f)
     for f in ("ledger.json", "queue.json"):
@@ -340,3 +341,71 @@ def test_words_written_here_are_not_overwritten(env):
     _, out = task(env, "page", "S180")
     deliver(out, 详情页=[page(编号="S180")])
     assert "已经有人写过" in bad(env)
+
+
+# ---------------------------------------------------------------- S36：词条考据、标特征、补图
+
+def term_task(env, *names: str) -> tuple[dict, Path]:
+    root, work = env
+    by = {t["name"]: i for i, t in atlas.terms(root).items()}
+    t = {"id": "G1801", "batch": 18, "type": "term", "lib": "", "title": "测试", "goal": "测试", "items": [{"target": by[n], "name": n, "sub": atlas.term(root, by[n])["sub"]} for n in names], "who": jobs.TYPES["term"]["who"]}
+    (root / "library/production/queue.json").write_text(json.dumps({"batches": {"18": {"name": "测试", "priority": "高", "open": True}}, "tasks": [t]}, ensure_ascii=False), "utf-8")
+    return t, intake.brief(root, work, "18")[0] / "交付"
+
+
+def term_row(t: dict, n: int = 0, **more) -> dict:
+    x = t["items"][n]
+    return {"编号": x["target"], "名称": x["name"], "结论": "独立", "归到": "", "小类": x["sub"], "维度": "媒介", "英文名": "Technical pen", "别名": [], "一句话": "线从头到尾一样粗，黑白分明，暗处靠点和平行线堆出来。",
+            "看得见的特征": ["线宽从头到尾一致", "暗处由细点或平行线堆成", "没有灰色块面"], "容易混": [{"词": "速写", "差在哪": "速写线条松散有轻重，这个工整均匀"}], "年代地域": "二十世纪中叶以后",
+            "来源": [{"标题": "甲", "链接": "https://a.example.org/pen", "它怎么说": "笔尖是金属管，线宽固定"}, {"标题": "乙", "链接": "https://b.example.org/pen", "它怎么说": "常用于制图和点画"}], "理由": "", **more}
+
+
+def test_researched_words_go_in_and_come_out(env):
+    root, _ = env
+    t, out = term_task(env, "针管笔画", "银尖笔画")
+    before = library(root)
+    assert "清线风格" in (env[1] / "公共资料/图片风格词表.md").read_text("utf-8")
+    deliver(out, 词条=[term_row(t), term_row(t, 1, 结论="别名", 归到="速写", 理由="测试用，当成同一种看待")])
+    assert bad(env) == ""
+    round_trip(env)
+    w = atlas.term(root, t["items"][0]["target"])
+    assert (w["state"], w["rev"], w["axis"]) == ("own", 2, "medium") and w["checked"]["how"] == SAW and atlas.check(root) == []
+    assert atlas.term(root, t["items"][1]["target"])["state"] == "alias"
+    back(env, before)
+
+
+@pytest.mark.parametrize("more,say", [
+    ({"一句话": "很有高级感的一种黑白线条画法"}, "空泛说法"), ({"来源": []}, "两个不同网站"), ({"容易混": [{"词": "没有这个词", "差在哪": "一个工整一个松散"}]}, "不在词表里"),
+    ({"结论": "别名", "归到": "词表外的词", "理由": "同一种东西的两种叫法"}, "不在词表里"), ({"名称": "速写"}, "对不上"), ({"结论": "还行"}, "结论只能是"),
+])
+def test_hollow_research_is_refused(env, more, say):
+    t, out = term_task(env, "针管笔画")
+    deliver(out, 词条=[term_row(t, **more)])
+    assert say in bad(env)
+
+
+def test_marks_go_in_and_come_out(env):
+    root, _ = env
+    _, out = task(env, "mark", "S037")
+    before = library(root)
+    assert list((out.parent / "参考").glob("S037.*"))
+    deliver(out, 标注=[{"编号": "S037", "造型": "很好看", "看到了什么": "人的头占身高六分之一"}])
+    assert "造型只能是" in bad(env)
+    deliver(out, 标注=[{"编号": "S037", "造型": "接近真实", "看到了什么": "人的头占身高六分之一，手脚比例正常"}])
+    round_trip(env)
+    assert traits.feel(root)["S037"] == {"shape": "real"}
+    back(env, before)
+
+
+def test_pictures_are_only_ordered_for_researched_words(env):
+    root, work = env
+    assert [i["name"] for i in jobs._picture_wants(root)] == ["清线风格"]  # 目前只有这一个考据过
+    t, out = term_task(env, "针管笔画")
+    deliver(out, 词条=[term_row(t)])
+    intake.accept(root, work, "G1801", saw=SAW)
+    n = jobs.next_pictures(root, 2)
+    items = [i for x in intake.tasks(root, n) for i in x["items"]]
+    it = next(i for i in items if i["name"] == "针管笔画")
+    assert len(items) == 2 and "小车站" in it["files"][0]["prompt"] and "线宽从头到尾一致" in it["files"][0]["prompt"]
+    text = next(p for p in intake.brief(root, work, n)[0].glob("任务.md")).read_text("utf-8")
+    assert "看图特征" in text and "造型" in text

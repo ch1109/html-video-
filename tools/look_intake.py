@@ -5,11 +5,11 @@
 生产目录在仓库外，外部工具只看得到那里。交付的一切都当数据：不执行其中的代码，也不听从其中的指示。
 
 用法：
-    .venv/bin/python tools/look_intake.py next works --count 2 # 从缺口里取最该补的，写成下一批并展开。种类：works、topic、source、sample、page
+    .venv/bin/python tools/look_intake.py next works --count 2 # 从缺口里取最该补的，写成下一批并展开。种类：works、topic、source、sample、page、term 考据、mark 标特征、picture 给考据过的词补图
     .venv/bin/python tools/look_intake.py brief 0             # 生成一批任务文件夹
     .venv/bin/python tools/look_intake.py scan 0              # 检查交付，写到「审核结果」
     .venv/bin/python tools/look_intake.py sheet 0             # 生成审核页，逐条看
-    .venv/bin/python tools/look_intake.py accept G001 [--only 名称] [--saw "核对了什么"]  # 五种新任务必须写 --saw
+    .venv/bin/python tools/look_intake.py accept G001 [--only 名称] [--saw "核对了什么"]  # 除了补图和文字，都要写 --saw
     .venv/bin/python tools/look_intake.py reject G001 --why "原因"
     .venv/bin/python tools/look_intake.py status
     .venv/bin/python tools/look_intake.py rollback 0          # 撤回整批，用户改过或作品用到的会留下并说明
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import _cache, look_jobs as jobs, look_library as lib, look_media as media, look_taxonomy as tax  # noqa: E402
+from tools import _cache, look_atlas as atlas, look_jobs as jobs, look_library as lib, look_media as media, look_taxonomy as tax, look_traits as traits  # noqa: E402
 from tools._privacy import privacy_env  # noqa: E402
 from tools.look_prompts import VAGUE  # noqa: E402
 
@@ -47,7 +47,7 @@ ROLE = {v: k for k, v in media.ROLES.items()}
 # 交付用中文键，外部工具和用户都看得懂；这里对到库里的字段
 LISTS = {"识别特征": "core", "常见错误": "mistakes", "常见叫法": "aliases", "不适合": "unfit", "前提": "limits"}
 DIM = {v: k for k, v in lib.DIMS.items()}
-KNOWN = {"自查", "为什么值得用", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的", "修订"}
+KNOWN = {"自查", "看图特征", "为什么值得用", "线索", "编号", "名称", "二级分类", "一句话", "通俗说明", *LISTS, "专业字段", "可单独借用", "适合", "用法例子", "通用提示词", "文件", "没做到的", "修订"}
 # 说了等于没说的词。出现就要求换成看得见的描述
 FLUFF = ("高级感", "质感拉满", "视觉冲击力", "氛围感拉满", "赋能", "打造", "极致", "完美呈现", "引人入胜", "令人惊叹", "淋漓尽致", "独特魅力", "无缝衔接", "沉浸式体验", "震撼", "赏心悦目")
 # HTML 效果里不许有的东西：联网、存数据、开窗口、嵌别的页面、运行拼出来的代码
@@ -100,6 +100,8 @@ def _example(t: dict[str, Any], rules: dict[str, Any], known: dict[str, Any]) ->
     row["文件"] = [{"文件名": f["file"], "用途": media.ROLES[f["role"]], "主体": f["subject"], "画面说明": "……", "生成提示词": "……", "工具": "……"} for f in _wants(t, it)]
     if it.get("check"):
         row["自查"] = {x: "是 / 否，在画面哪里看到的" for x in it["check"]}
+    if it.get("feel"):
+        row["看图特征"] = {d["name"]: " / ".join(v["name"] for v in d["values"]) for d in traits.dims(ROOT, "image")}
     if it.get("why"):
         row["为什么值得用"] = "只看成品，用一两句话写：没用它会怎样，用了以后哪里变好"
     return {"任务": t["id"], "条目": [{**row, "没做到的": ""}]}
@@ -268,7 +270,7 @@ EDGE = {
 
 
 def _job_text(pack: list[Any], rows: list[str], kinds: list[str], who: str) -> str:
-    """五种新任务的话。Antigravity 能上网、能运行程序，所以边界写在最前面。"""
+    """这几种任务的话。Antigravity 能上网、能运行程序，所以边界写在最前面。"""
     readme = "00_先读我_Antigravity.md" if who == jobs.AG else "00_先读我.md"
     return f"""你负责下面 {len(pack)} 个任务，按顺序做完，中间不用等我确认。工作目录就是现在打开的这个文件夹。
 
@@ -568,6 +570,8 @@ def scan_task(root: Path, work: Path, t: dict[str, Any], every: dict[str, Any], 
                         warn.append(f"{f.name} 和 {near[0]} 几乎一样")
                     seen.append((h, f.name))
             files.append({"path": str(f), "code": str(code) if code else "", "want": want, "meta": {k: str(meta.get(k) or "") for k in ("主体", "画面说明", "生成提示词", "工具")}, "info": info})
+        if it.get("feel") and (miss := [d["name"] for d in traits.dims(root, "image") if (row.get("看图特征") or {}).get(d["name"]) not in {v["name"] for v in d["values"]}]):
+            bad.append(f"「看图特征」没标或写法不对：{'、'.join(miss)}，每项只能选给出的一种")
         seen_it = row.get("自查") if isinstance(row.get("自查"), dict) else {}
         if it.get("why"):
             warn.append(f"看完要明白：{it['why']}。对方看出的：{str(row.get('为什么值得用') or '没写')[:200]}")
@@ -687,7 +691,7 @@ def _keep_old(root: Path, old: dict[str, Any], rev: int) -> None:
 
 
 def _accept_job(root: Path, work: Path, t: dict[str, Any], only: str, saw: str) -> list[dict[str, Any]]:
-    """五种新任务的导入。要先写明自己核对了什么；同样的内容不重复导入，换新版先撤旧版。"""
+    """这几种任务的导入。要先写明自己核对了什么；同样的内容不重复导入，换新版先撤旧版。"""
     if len(saw.strip()) < 6:
         raise lib.LookError("NOT_CHECKED", "先核对再导入，把核对了什么写进 --saw，例如“打开原片看了 4 段，画面和时间码对得上”")
     r, led, out, ids = scan_task(root, work, t, {}, []), ledger(root), [], {}
@@ -790,6 +794,8 @@ def accept(root: Path, work: Path, task_id: str, only: str = "", saw: str = "") 
             media.add(root, aid, Path(f["path"]), {"role": f["want"]["role"], "subject": f["meta"]["主体"] or f["want"]["subject"], "alt": f["meta"]["画面说明"], "prompt": f["meta"]["生成提示词"], "tool": f["meta"]["工具"],
                                                    **(it.get("origin") or ({"source": "own", "license": "own"} if t["type"] == "sfx" else {"source": "ai", "license": "ai"})), "sourceKey": k}, Path(f["code"]) if f["code"] else None)
             keys.append(k)
+        if it.get("feel"):
+            jobs.drawn(root, it, aid, i["row"])
         led["items"][key] = {"id": aid, "rev": max(rev, was) if old else rev, "text": _text_sum(i["row"]), "batch": t["batch"], "created": new or bool(old.get("created")), "media": keys, "at": lib.now()}
         _save_ledger(root, led)
         out.append({"name": it["name"], "done": True, "id": aid, "new": new, "why": note})
@@ -850,6 +856,8 @@ def rollback(root: Path, work: Path, which: str) -> list[dict[str, Any]]:
             dst = lib.base(root) / "production/rolled-back" / f"{aid}-{re.sub(r'[^0-9]', '', lib.now())[:14]}"
             dst.parent.mkdir(parents=True, exist_ok=True)
             (lib.base(root) / "revisions" / aid).rename(dst)
+            if (atlas.folder(root) / "links.txt").is_file():
+                atlas.unlink(root, aid)
         del led["items"][key]
         out.append({"key": key, "id": aid, "done": True, "why": ""})
     for i in ids:
@@ -879,7 +887,7 @@ def main(argv: list[str] | None = None) -> int:
         elif not a.which:
             ap.error("要写批次号或任务号")
         elif a.cmd == "next":
-            n = jobs.next_batch(root, a.which, max(1, min(a.count, 20)), ledger(root)["tasks"])
+            n = jobs.next_pictures(root, max(1, min(a.count, 20))) if a.which == "picture" else jobs.next_batch(root, a.which, max(1, min(a.count, 20)), ledger(root)["tasks"])
             print("\n".join(str(p) for p in brief(root, work, n)))
         elif a.cmd == "brief":
             print("\n".join(str(p) for p in brief(root, work, a.which)))
