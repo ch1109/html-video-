@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -346,6 +347,22 @@ def keep(root: Path, oid: str, src: Path, name: str) -> dict[str, str]:
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)
     return {"file": f"{oid}/{name}", "sha256": file_sha256(dst), "at": date.today().isoformat()}
+
+
+def add_run(root: Path, oid: str, name: str, file: str, shot: Path, as_name: str, saw: str) -> dict[str, Any]:
+    """记一个跑出来看过的效果。画面压成小图存成证据；已经改造过的部分不动。"""
+    with tempfile.TemporaryDirectory(prefix="open-run-") as tmp:
+        small = Path(tmp) / "a.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-protocol_whitelist", "file", "-i", str(shot), "-vf", "scale='min(1600,iw)':-2", "-frames:v", "1", "-q:v", "4", str(small)], check=True, timeout=60)
+        ev = keep(root, oid, small, as_name)
+    with lib.lock(root):
+        rec = load(root, oid)
+        parts = [p for p in rec.get("parts") or [] if p.get("name") != name or p.get("adapted")]
+        if all(p.get("name") != name for p in parts):
+            parts.append({"name": name, "file": file, "ran": {**ev, "saw": saw}})
+        rec["parts"] = parts
+        lib._cache._atomic_write_json(base(root) / f"{oid}.json", rec)
+    return view(root, rec)
 
 
 def check(root: Path) -> list[str]:

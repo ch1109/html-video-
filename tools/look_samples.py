@@ -45,22 +45,22 @@ CSP_UNTRUSTED = ("sandbox allow-scripts; default-src 'none'; script-src 'unsafe-
 
 def manifest(root: Path, sample_id: str) -> dict[str, Any]:
     from tools import look_sketch
-    m = lib.samples(root).get(sample_id) or look_sketch.live_manifest(root, sample_id)
+    m = lib.samples(root).get(sample_id) or lib.shows(root).get(sample_id) or look_sketch.live_manifest(root, sample_id)
     if not m:
         raise LookError("SAMPLE_NOT_FOUND", f"{sample_id} 还没有样片", 404)
     return m
 
 
 @functools.lru_cache(maxsize=64)
-def data_url(rel: str) -> str:
+def data_url(rel: str, root: Path = ROOT) -> str:
     """样片自带的默认画面。样片页没有网络也没有同源身份，画布要读像素，只能写进页面里。"""
-    path = (ROOT / rel).resolve()
-    if not path.is_relative_to(ROOT / "library") or path.suffix not in (".webp", ".jpg", ".png") or not path.is_file():
+    path = (root / rel).resolve()
+    if not path.is_relative_to((root / "library").resolve()) or path.suffix not in (".webp", ".jpg", ".png") or not path.is_file():
         raise LookError("INVALID_PARAM", f"找不到默认画面 {rel}", 500)
     return f"data:image/{'jpeg' if path.suffix == '.jpg' else path.suffix[1:]};base64,{base64.b64encode(path.read_bytes()).decode()}"
 
 
-def clean_params(m: dict[str, Any], raw: dict[str, Any] | None) -> dict[str, Any]:
+def clean_params(m: dict[str, Any], raw: dict[str, Any] | None, root: Path = ROOT) -> dict[str, Any]:
     raw = raw or {}
     if not isinstance(raw, dict):
         raise LookError("INVALID_PARAM", "参数须为对象")
@@ -79,7 +79,7 @@ def clean_params(m: dict[str, Any], raw: dict[str, Any] | None) -> dict[str, Any
         elif p["type"] == "image":
             if v and (not isinstance(v, str) or len(v) > MAX_IMAGE or not re.fullmatch(r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+", v)):
                 raise LookError("INVALID_PARAM", f"「{p['label']}」须为 PNG、JPG 或 WebP 图片，且不超过 4 MB")
-            v = v or (data_url(p["file"]) if p.get("file") else "")
+            v = v or (data_url(p["file"], root) if p.get("file") else "")
         elif p["type"] == "choice":
             if v not in p["options"]:
                 raise LookError("INVALID_PARAM", f"「{p['label']}」没有这个选项")
@@ -119,7 +119,7 @@ def html(root: Path, sample_id: str, *, params: dict | None = None, width: int =
     if duration is not None and not 1 <= duration <= 60:
         raise LookError("INVALID_PARAM", "时长须在 1 到 60 秒之间")
     folder = lib.base(root) / "samples"
-    m_params = clean_params(m, params)
+    m_params = clean_params(m, params, root)
     files = [] if m.get("sketch") else ([ROOT / VENDOR[v] for v in m.get("vendor") or []] + [folder / "_runtime/runtime.js"]
              + [folder / u / "effect.js" for u in m.get("uses") or []] + [folder / sample_id / "sample.js"])
     if m.get("sketch"):
@@ -267,7 +267,7 @@ def verify(root: Path, sample_id: str, *, aspect: str = "16:9") -> dict[str, Any
                 worst, exact = max(worst, off / (w * h)), False
     ok = int(got) == n and worst <= TOLERANCE
     row = {"id": sample_id, "aspect": aspect, "frames": int(got), "expected": n, "exact": exact, "offShare": round(worst, 6), "pass": ok}
-    if ok:
+    if ok and lib.ID_RE.fullmatch(sample_id):  # 证据记在资产名下；挂在下面的样片只看结果
         lib.add_evidence(root, sample_id, {"type": "export", **{k: row[k] for k in ("aspect", "frames", "exact", "offShare")}, "fps": fps})
     return row
 

@@ -9,11 +9,17 @@ from pathlib import Path
 
 import pytest
 
-from tools import look_intake as intake, look_library as lib, look_media as media
+from tools import look_intake as intake, look_jobs as jobs, look_library as lib, look_media as media
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "library/production/example/交付"
 FILES = [{"key": "a", "role": "before", "ext": "png", "subject": "正面", "ratio": "16:9", "prompt": "正面光"}, {"key": "b", "role": "after", "ext": "png", "subject": "侧光", "ratio": "16:9", "prompt": "侧光"}]
+
+
+def drawn() -> dict:
+    """手写的那份清单。由缺口生成的五种任务在 test_look_jobs.py 里查。"""
+    p = intake.plan(ROOT)
+    return {**p, "tasks": [t for t in p["tasks"] if t["type"] not in jobs.TYPES]}
 
 
 def write_plan(root: Path, tasks: list) -> None:
@@ -28,7 +34,8 @@ def env(tmp_path):
         shutil.copytree(ROOT / "library" / d, root / "library" / d)
     for f in ("taxonomy.json", "placement.txt"):
         shutil.copy(ROOT / "library" / f, root / "library" / f)
-    (root / "library/production/ledger.json").unlink(missing_ok=True)
+    for f in ("ledger.json", "queue.json"):
+        (root / "library/production" / f).unlink(missing_ok=True)
     write_plan(root, [{"id": "EX01", "batch": 0, "type": "pair-image", "lib": "C03", "title": "侧光", "goal": "测试", "who": "Gemini", "items": [{"name": "侧光看形体", "sub": "布光方式", "say": "只换光", "files": FILES}]},
                       {"id": "EX02", "batch": 0, "type": "style-image", "lib": "V01", "title": "补图", "goal": "测试", "who": "Gemini", "items": [{"target": "S037", "name": "水彩晕染", "say": "补图", "files": [{**FILES[0], "role": "example"}]}]}])
     intake.brief(root, work, "0")
@@ -184,7 +191,7 @@ def test_sheet_escapes_and_reject_writes_paste_text(env):
 
 def test_plan_is_ready_for_every_batch(tmp_path):
     """全部任务都能展开；目标编号、分类和文件用途都对得上字典。"""
-    p, known, ids = intake.plan(ROOT), intake.tax.libs(ROOT), set(lib.all_ids(ROOT))
+    p, known, ids = drawn(), intake.tax.libs(ROOT), set(lib.all_ids(ROOT))
     names = [t["id"] for t in p["tasks"]]
     assert len(names) == len(set(names))
     for t in p["tasks"]:
@@ -222,7 +229,7 @@ def test_two_digit_batches_do_not_mix_with_one_digit():
 
 def test_open_tasks_are_written_in_detail():
     """还没做的批次：图片提示词写清场景和位置，HTML 和文字有细则，每条写明最容易做错什么。"""
-    p = intake.plan(ROOT)
+    p = drawn()
     for t in p["tasks"]:
         if t["batch"] < 3 or p["types"][t["type"]].get("off"):
             continue
@@ -238,7 +245,7 @@ def test_only_images_text_and_html_are_sent_out(tmp_path):
     """视频和音频不派出去；一段话带上同一批的全部任务；没试产通过的类型只开放批次 0。"""
     for b in "0124":
         intake.brief(ROOT, tmp_path, b)
-    say, p = (tmp_path / "现在发给Gemini.txt").read_text("utf-8"), intake.plan(ROOT)
+    say, p = (tmp_path / "现在发给Gemini.txt").read_text("utf-8"), drawn()
     for t in p["tasks"]:
         k = p["types"][t["type"]]
         assert bool(k.get("off")) == (t["type"] in ("ab-video", "music", "sfx"))
@@ -320,7 +327,7 @@ def test_samples_say_why_worth_using():
 
 def test_pairs_and_videos_say_what_must_be_seen():
     """对照图和视频要列出能答“是”或“否”的条件，提示词写结果，不写“其他不变，改成某某”。"""
-    for t in intake.plan(ROOT)["tasks"]:
+    for t in drawn()["tasks"]:
         for it in t["items"]:
             if t["type"] in ("pair-image", "html"):
                 assert len(it.get("check") or []) >= 3, (t["id"], it["name"])

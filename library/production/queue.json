@@ -1,0 +1,197 @@
+{
+  "batches": {
+    "18": {
+      "name": "找真实作品（试产）",
+      "priority": "高",
+      "open": true
+    },
+    "19": {
+      "name": "做专题（试产）",
+      "priority": "高",
+      "open": true
+    },
+    "20": {
+      "name": "查开源项目（试产）",
+      "priority": "高",
+      "open": true
+    },
+    "21": {
+      "name": "做实际应用样片（试产）",
+      "priority": "高",
+      "open": true
+    },
+    "22": {
+      "name": "写详情页（试产）",
+      "priority": "高",
+      "open": true
+    }
+  },
+  "tasks": [
+    {
+      "id": "G1801",
+      "batch": 18,
+      "type": "works",
+      "lib": "",
+      "title": "动作接剪、共享边界变形",
+      "goal": "找到真实作品里用到这个做法的几秒，让人看到它在成片里是什么样",
+      "items": [
+        {
+          "target": "E008",
+          "name": "动作接剪"
+        },
+        {
+          "target": "E014",
+          "name": "共享边界变形"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G1802",
+      "batch": 18,
+      "type": "works",
+      "lib": "",
+      "title": "原句牵出、刚体落字",
+      "goal": "找到真实作品里用到这个做法的几秒，让人看到它在成片里是什么样",
+      "items": [
+        {
+          "target": "E024",
+          "name": "原句牵出"
+        },
+        {
+          "target": "E043",
+          "name": "刚体落字"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G1901",
+      "batch": 19,
+      "type": "topic",
+      "lib": "",
+      "title": "近期值得研究的无真人出镜视频",
+      "goal": "看一批近期的好作品，写出有画面依据的共同规律、反例，以及换成自己的题材怎么做",
+      "items": [
+        {
+          "target": "FT-faceless",
+          "name": "近期值得研究的无真人出镜视频"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G1902",
+      "batch": 19,
+      "type": "topic",
+      "lib": "",
+      "title": "AI 创意广告的视觉表现方式",
+      "goal": "看一批近期的好作品，写出有画面依据的共同规律、反例，以及换成自己的题材怎么做",
+      "items": [
+        {
+          "target": "FT-adcreative",
+          "name": "AI 创意广告的视觉表现方式"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2001",
+      "batch": 20,
+      "type": "source",
+      "lib": "",
+      "title": "带成片、提示词和源码的 MG 动画工程",
+      "goal": "找到能拿来用的开源项目，查清授权，跑起来看过，写明哪一部分值得改造",
+      "items": [
+        {
+          "target": "full-mg",
+          "name": "带成片、提示词和源码的 MG 动画工程"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2002",
+      "batch": 20,
+      "type": "source",
+      "lib": "",
+      "title": "数据和图表动画",
+      "goal": "找到能拿来用的开源项目，查清授权，跑起来看过，写明哪一部分值得改造",
+      "items": [
+        {
+          "target": "data-story",
+          "name": "数据和图表动画"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2101",
+      "batch": 21,
+      "type": "sample",
+      "lib": "",
+      "title": "动作接剪",
+      "goal": "把这个做法放进一个真实的画面里，做成可以换文案、横竖都能用的样片",
+      "items": [
+        {
+          "target": "E008",
+          "name": "动作接剪"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2102",
+      "batch": 21,
+      "type": "sample",
+      "lib": "",
+      "title": "共享边界变形",
+      "goal": "把这个做法放进一个真实的画面里，做成可以换文案、横竖都能用的样片",
+      "items": [
+        {
+          "target": "E014",
+          "name": "共享边界变形"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2201",
+      "batch": 22,
+      "type": "page",
+      "lib": "",
+      "title": "对象接力、搜索显微镜",
+      "goal": "把这一条写到新手能看懂、能照着做，并且知道它和相近做法差在哪",
+      "items": [
+        {
+          "target": "S193",
+          "name": "对象接力"
+        },
+        {
+          "target": "S196",
+          "name": "搜索显微镜"
+        }
+      ],
+      "who": "Gemini"
+    },
+    {
+      "id": "G2202",
+      "batch": 22,
+      "type": "page",
+      "lib": "",
+      "title": "证据放映机、剪纸层叠",
+      "goal": "把这一条写到新手能看懂、能照着做，并且知道它和相近做法差在哪",
+      "items": [
+        {
+          "target": "S203",
+          "name": "证据放映机"
+        },
+        {
+          "target": "S039",
+          "name": "剪纸层叠"
+        }
+      ],
+      "who": "Gemini"
+    }
+  ]
+}

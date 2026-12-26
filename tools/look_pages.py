@@ -151,12 +151,12 @@ def _media(root: Path, ref: str) -> dict[str, Any] | None:
         return None
     kind, key = m[1], m[2]
     if kind == "sample":
-        s = lib.samples(root).get(key)
+        s = lib.samples(root).get(key) or lib.shows(root).get(key)
         w = look_api._wall(root, s) if s else None
         if not w or not w["loop"]:
             return None
         origin = "open" if (s.get("source") or {}).get("open") else "own"
-        return {"mediaType": "live_video", "styleId": key, "videoUrl": w["loop"], "posterUrl": w["poster"], "stageUrl": f"/looks/stage/{key}.html", "audioUrl": w["audio"] or "", "duration": w["duration"], "aspects": w["aspects"],
+        return {"mediaType": "live_video", "styleId": key.split("-")[0], "videoUrl": w["loop"], "posterUrl": w["poster"], "stageUrl": f"/looks/stage/{key}.html", "audioUrl": w["audio"] or "", "duration": w["duration"], "aspects": w["aspects"],
                 "origin": origin, "grade": slots.sample_grade(root, s), "rights": "own", "rightsName": "能换成你的内容", "params": len(w["params"])}
     if kind == "file":
         aid, _, name = key.partition("/")
@@ -203,6 +203,9 @@ def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, A
         dur, spec = s["duration"], a.get("spec") or {}
         out.append({"id": "sample", "media": f"sample:{aid}", **m, "title": s.get("title") or a["name"], "shortTitle": "样片", "storyNote": s.get("note") or "",
                     "segments": [{"start": round(p["from"] * dur, 2), "end": round(p["to"] * dur, 2), "label": re.split(r"[，。；,;]", p["action"])[0][:14]} for p in (spec.get("phases") or [])[:5]]})
+    for i, x in lib.shows(root, aid).items():
+        if f"sample:{i}" not in used and (m := _media(root, f"sample:{i}")):
+            out.append({"id": f"show-{i[-1]}", "media": f"sample:{i}", **m, "title": x["title"], "shortTitle": x["title"][:8], "storyNote": x.get("note") or ""})
     files = [x for x in media.view(root, aid) if not x["missing"]]
     by = {x["role"]: x for x in files}
     if by.get("before", {}).get("type") == by.get("after", {}).get("type") == "image":

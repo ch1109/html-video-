@@ -63,7 +63,7 @@ def file_origin(x: dict[str, Any]) -> str:
 
 def _all(root: Path) -> dict[str, Any]:
     from tools import look_pages as pages
-    return {"every": lib.load_all(root), "samples": lib.samples(root), "sketches": lib.sketch_index(root), "clips": works.by_ref(root), "pages": pages.load_all(root)}
+    return {"every": lib.load_all(root), "samples": lib.samples(root), "shows": lib.shows(root), "sketches": lib.sketch_index(root), "clips": works.by_ref(root), "pages": pages.load_all(root)}
 
 
 def of(root: Path, aid: str, box: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -75,6 +75,9 @@ def of(root: Path, aid: str, box: dict[str, Any] | None = None) -> dict[str, Any
     m = b["samples"].get(aid)
     if m:
         have[sample_grade(root, m)] += 1
+    for i, x in b["shows"].items():
+        if i.startswith(f"{aid}-"):
+            have[sample_grade(root, x)] += 1
     for x in media.items(root, aid):
         have[file_grade(x)] += 1
     if not m and lib.sketch(root, a, b["sketches"], b["samples"]):

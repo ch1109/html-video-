@@ -298,6 +298,26 @@ def _apply(d: dict[str, Any], b: dict[str, Any]) -> None:
             d["answers"][k] = [{"text": _text(r["text"], 400), "works": r.get("works") or [], "refs": r.get("refs") or [], "ask": _text(r.get("ask"), 1200), **({"demo": _text(r["demo"], 40)} if r.get("demo") else {})} for r in rows]
 
 
+def publish(root: Path, fid: str, ids: dict[str, str], claims: list[dict[str, Any]], answers: dict[str, Any]) -> str:
+    """把验收过的研究写进随库专题：作品只加编号，规律和回答接在原来的后面。ids 是片名 → 作品编号。"""
+    f = lib.base(root) / "front" / f"{fid}.json"
+    with lib.lock(root):
+        d = lib.read_json(f)
+        if not FID.fullmatch(fid) or not d:
+            raise LookError("NOT_FOUND", "没有找到这个专题", 404)
+        row = {w["work"]: w["id"] for w in d["works"] if w.get("work")}
+        for wid in dict.fromkeys(ids.values()):
+            if wid not in row:
+                row[wid] = f"w{max((int(w['id'][1:]) for w in d['works']), default=0) + 1}"
+                d["works"].append({"id": row[wid], "work": wid, "picked": True})
+        at = {name: row[wid] for name, wid in ids.items()}
+        new = {"claims": [*d["claims"], *[{**c, "points": {at[k]: v for k, v in c["points"].items()}, "against": [{**x, "work": at[x["work"]]} for x in c["against"]]} for c in claims]],
+               "answers": {k: [*d["answers"].get(k, []), *[{**r, "works": [at[w] for w in r["works"]]} for r in rows]] for k, rows in answers.items()}}
+        _apply(d, new)
+        lib._cache._atomic_write_json(f, {**d, "asOf": rs.stamp()[:10]})
+    return fid
+
+
 def _review(raw: Any, w: dict[str, Any]) -> dict[str, Any]:
     if w["seen"] != "page":
         raise _bad(f"{w['id']} 没看过画面，不能评分")

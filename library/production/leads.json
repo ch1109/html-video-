@@ -1,0 +1,127 @@
+{
+ "v": 1,
+ "note": "派任务用的线索，没有核实过，不会出现在页面上",
+ "sources": [
+  {
+   "id": "full-mg",
+   "name": "带成片、提示词和源码的 MG 动画工程",
+   "say": "用户最看重这一类：能看到做好的成片，又能拿到提示词、源码和做法。已经研究过的 mg-styles-15 就是标准。",
+   "want": "一个仓库里有多支风格不同的成片，每支都能找到对应源码，说明写了怎么换内容",
+   "skip": "只有工具没有成片；只有一支演示；源码要付费",
+   "search": [
+    "motion graphics remotion showcase source prompts",
+    "AI motion graphics open source examples",
+    "MG动画 开源 提示词 源码",
+    "html video skill examples"
+   ]
+  },
+  {
+   "id": "data-story",
+   "name": "数据和图表动画",
+   "say": "把数字讲成故事：排名变化、逐层拆账、地图扩散、时间线。",
+   "want": "能逐帧控制，数据和文案能换，做出来像新闻或纪录片里的图表",
+   "skip": "只适合网页交互的图表库；默认样式的柱状图",
+   "search": [
+    "data storytelling animation open source",
+    "animated chart video remotion",
+    "d3 video export animation",
+    "bar chart race source code"
+   ]
+  },
+  {
+   "id": "caption-type",
+   "name": "字幕和动态文字",
+   "say": "口播重点字、逐词字幕、整句排版动画，中文也要能用。",
+   "want": "中文断行正常，能按时间点驱动，样式讲究",
+   "skip": "只支持英文单词；只有花哨特效",
+   "search": [
+    "kinetic typography open source",
+    "remotion captions template",
+    "动态字幕 开源",
+    "text animation canvas timeline"
+   ]
+  },
+  {
+   "id": "three-scene",
+   "name": "三维产品和空间场景",
+   "say": "产品展示、剖面、空间穿行、材质光影，用代码渲染。",
+   "want": "能按时间逐帧渲染，模型和贴图授权清楚，画面有完整布光",
+   "skip": "要付费模型；只能实时交互；单纯的技术测试",
+   "search": [
+    "three.js product showcase open source",
+    "threejs cinematic scene source",
+    "blender open project cc0 motion",
+    "webgl product animation MIT"
+   ]
+  },
+  {
+   "id": "shader-look",
+   "name": "画面质感和着色器",
+   "say": "胶片、印刷、液体、光线、颗粒这些能盖在画面上的质感。",
+   "want": "参数清楚，输入一张图或一段画面，输出稳定",
+   "skip": "要特定显卡；没有许可证的代码片段",
+   "search": [
+    "glsl film grain halftone MIT",
+    "webgl image effects open source",
+    "post processing shader collection license"
+   ]
+  },
+  {
+   "id": "map-route",
+   "name": "地图、路线和信息图解",
+   "say": "路线推进、区域高亮、结构图解、流程图动起来。",
+   "want": "地图数据可商用，能换地点和文字，逐帧稳定",
+   "skip": "要在线地图密钥的；数据授权不清的",
+   "search": [
+    "animated map video open source",
+    "svg diagram animation timeline",
+    "isometric illustration animation source"
+   ]
+  },
+  {
+   "id": "ai-film-flow",
+   "name": "AI 短片制作流程",
+   "say": "从剧本、角色设定、分镜到成片的公开工作流，重点看怎么保持人物和场景一致。",
+   "want": "公开了完整流程、提示词和成片，能对着成片看出效果",
+   "skip": "只有一句提示词；只推销某个平台",
+   "search": [
+    "AI short film workflow open source",
+    "consistent character pipeline comfyui workflow",
+    "AI短片 工作流 开源 分镜"
+   ]
+  },
+  {
+   "id": "sound-kit",
+   "name": "可商用的声音素材库",
+   "say": "转场声、界面声、环境声、可循环配乐。这次只登记来源和授权，不下载声音文件。",
+   "want": "许可证写明 CC0 或可商用，能按文件查到授权",
+   "skip": "来源混杂、说不清授权的合集",
+   "search": [
+    "CC0 sound effects library github",
+    "open source ui sounds license",
+    "public domain foley library"
+   ]
+  }
+ ],
+ "topics": {
+  "FT-aifilm": [
+   "《牌子》 https://www.bilibili.com/video/BV11mFLziEyP",
+   "《守夜人与摇篮曲》 https://www.bilibili.com/video/BV1yxr9B8EjY",
+   "《英魂归乡》 https://www.bilibili.com/video/BV1Qho6BkEQQ"
+  ],
+  "FT-faceless": [
+   "https://www.bilibili.com/video/BV1SY4y1w7H3",
+   "https://www.bilibili.com/video/BV12p4y1S7yL"
+  ],
+  "FT-texture": [
+   "https://www.bilibili.com/video/BV1s5QwBGEsv"
+  ],
+  "FT-motion": [
+   "No Film School 的 Vimeo 2026 年度精选",
+   "Motionographer 获奖名单"
+  ],
+  "FT-adcreative": [
+   "Cannes Lions 2026 获奖作品里公开可看的片子"
+  ]
+ }
+}
