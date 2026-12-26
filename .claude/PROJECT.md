@@ -83,6 +83,15 @@
   - 不要在有并发会话时用 `git stash`（会把对方未提交的改动一起收走）；只暂存自己改动时，用「HEAD 底 + 自己的改动」写进 index。
 ## 待办 / 待用户决定
 
+### S34–S35 灵感库 v4.0（2026-12-26，见 `specs/S34-inspiration-v4/`、`specs/S35-open-resources/`）
+- 分工：这里只做框架、任务单、检查和入库；素材由 Antigravity 和 Gemini App 做。流程：`tools/look_intake.py next/brief/scan/sheet/accept --saw/reject/rollback`。
+- 数据和代码分开：作品 `library/works`，详情页内容 `library/pages`，想要的效果 `library/wants.json`，缺什么由 `tools/look_slots.py` 算。
+- 页面：放映室配色只在 `workbench/look-room.css`；效果墙 `look-wall.js`，开场和前两个入口 `look-open.js`，「我喜欢这几秒」`look-like.js`，作品页 `look-works.js`。
+- 开放字体在 `media/fonts/open`，不入库；缺了先跑 `tools/open_fonts.py fetch`，否则 S240 这类样片打不开。
+- 坑：灵感库的滚动在 `.main-canvas` 里，不在 window；测试滚动要用滚轮。
+- 坑：改了 `workbench.py` 的路由，要同步改 `ops_registry.py` 里的同一条正则。
+- 坑：测试服务别和其他命令放在同一条后台任务里，停任务会把服务一起停掉。
+
 ### S33 通用导演指令（2026-12-25，见 `specs/S33-master-director/`）
 - 正文只有 `system/standards/master-director.md` 一份；阅读提示在 `tools/brief.py` 的 `DIRECTOR_HINTS`，改章节号要两处一起改。
 - 待用户：在下一条真实作品上判断效果，据此增删规则。

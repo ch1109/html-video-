@@ -2,7 +2,7 @@
 import { looks, esc } from "./look-api.js";
 import { api } from "./api.js";
 import { patchMix, loadSelection } from "./look-mix.js";
-import { catalog, drawHits, drawTasks, drawWays, submitTask } from "./look-catalog.js";
+import { catalog, drawHits, drawTasks, drawWays, submitTask, drawAudit } from "./look-catalog.js";
 import { copy } from "./look-apply.js";
 import { carry, catchFiles, drawLab } from "./research.js";
 import { coverOf } from "./look-media.js";
@@ -132,7 +132,9 @@ export function discover(v, dialogs) {
     const tabs = m.d === "front" ? `<div class="lk-tabs" role="group" aria-label="看什么">${FRONT.map(([k, n]) => chip("l", k, n, m.l === k)).join("")}</div>` : !pro ? "" : m.d === "craft" && !m.g ? `<div class="lk-dir">${tax.groups.map((x) => { const r = own.filter((y) => y.group === x.id); return r.length ? `<section><h2>${esc(x.name)}</h2>${r.map((y) => `<button type="button" data-l="${y.code}" title="${esc(y.say)}">${num(y)}</button>`).join("")}</section>` : ""; }).join("")}</div>`
       : own.length > 1 ? `<div class="lk-tabs">${chip("l", "", "全部", !m.l)}${own.map((x) => chip("l", x.code, num(x), m.l === x.code)).join("")}</div>` : "";
     const about = lib ? `<div class="lk-libhead"><p class="lk-libsay">${esc(lib.say)}</p><div class="lk-tabs" role="group" aria-label="看什么">${chip("v", "works", "看作品", !ways())}${chip("v", "ways", "看做法", ways())}</div></div>${ways() ? "" : `<div class="lk-subs">${lib.subs.filter((x) => data.items.some((i) => i.lib === lib.code && i.sub === x)).map((x) => chip("s", esc(x), esc(x), m.s === x)).join("")}</div>`}` : "";
-    $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? doors + groups + tabs + about + (m.d === "craft" && door() === "pro" && !m.g ? `<p class="lk-gap">做视频会用到的软件和代码技术，另外放在<button type="button" class="lk-link" data-d="tech">技术索引</button></p>` : "") : "";
+    $(".lk-libs").innerHTML = m.d === "mine" ? `<div class="lk-tabs">${MINE.filter(([k]) => !env.embedded || k !== "plates").map(([k, n]) => chip("l", k, n, (m.l || "favorites") === k)).join("")}</div>` : own.length ? doors + groups + tabs + about + (m.d === "craft" && door() === "pro" && !m.g ? `<p class="lk-gap">做视频会用到的软件和代码技术，另外放在<button type="button" class="lk-link" data-d="tech">技术索引</button></p><details class="lk-audit"><summary>这套分类够不够用</summary><div></div></details>` : "") : "";
+    const au = $(".lk-libs .lk-audit");
+    if (au) au.ontoggle = () => { if (au.open && !au.dataset.on) { au.dataset.on = ""; drawAudit(au.querySelector("div")); } };
     const on = FILTERS.flatMap(([k]) => m[k].map((x) => [k, x, options[k].find(([y]) => y === x)?.[1] || x]));
     $(".lk-conds").innerHTML = on.map(([k, x, n]) => `<span class="lk-chip">${esc(n)}<button type="button" data-off="${k}:${esc(x)}" aria-label="去掉条件 ${esc(n)}">×</button></span>`).join("") + (on.length > 1 ? `<button type="button" class="lk-link" data-a="clear">全部清空</button>` : "");
     $(".lk-morebox").innerHTML = FILTERS.map(([k, n]) => `<fieldset><legend>${n}</legend>${options[k].map(([x, y]) => `<button type="button" data-on="${k}:${esc(x)}" aria-pressed="${m[k].includes(x)}">${esc(y)}</button>`).join("")}</fieldset>`).join("");

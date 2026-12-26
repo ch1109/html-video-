@@ -142,3 +142,15 @@ export async function versusView(v, ids) {
     else if (s.pick) { addRules([{ ref: `${s.pick}@${c.version}`, name: c.byId[s.pick].name }]); ctx.toast(`「${c.byId[s.pick].name}」已加入组合`); }
   };
 }
+
+/** 分类检验：拿多少件真实作品试过、几件能完全说清。没测过就写没测过，不给总分。 */
+export async function drawAudit(host) {
+  host.textContent = "正在算…";
+  let r;
+  try { r = await looks.act("audit"); } catch (e) { host.textContent = e.message; return; }
+  if (!host.isConnected) return;
+  const row = (g) => `<tr><th scope="row">${esc(g.name)}</th><td>${g.samples} / ${g.target}</td><td>${g.judged ? `${g.say}，${Math.round(g.rate * 100)}%` : "还没测"}</td><td>${g.unjudged ? `${g.unjudged} 件：${esc(g.missing.map((x) => `${x.title}（${x.why}）`).join("、"))}` : ""}</td><td>${esc(g.failed.map((x) => `${x.title}${x.points.length ? `（${x.points.map((p) => p.text).join("、")}）` : ""}`).join("、"))}</td></tr>`;
+  host.innerHTML = `<p>${esc(r.say)}</p><div class="lk-audit-t"><table><thead><tr><th scope="col">哪一类作品</th><th scope="col">已看 / 建议</th><th scope="col">能完全说清</th><th scope="col">看不到原作</th><th scope="col">说不清的</th></tr></thead><tbody>${r.groups.map(row).join("")}</tbody></table></div>
+    <p>${r.entries.entries} 种做法里，${r.entries.demo} 种有样例，${r.entries.near} 种只有相近参考，${r.entries.none} 种只有文字。${r.textOnly.length ? `一个样例都没有的库：${esc(r.textOnly.map((x) => x.name).join("、"))}。` : ""}</p>
+    <p>用 ${r.search.asked} 句大白话搜做法，${r.search.hit} 句在前五条里找得到。</p>${r.proposals.length ? `<p>等你决定的新做法：${esc(r.proposals.map((x) => x.name).join("、"))}</p>` : ""}`;
+}

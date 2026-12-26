@@ -35,6 +35,11 @@ DIRECTOR_HINTS = {
 }
 
 
+# 先用现成的，再决定原创什么。细则和授权规则在这份标准里
+SOURCING = ("先找现成的（`system/standards/resource-sourcing.md`）：①用户自己的资产和旧作品 ②已入库的开源资源 `resource.search`，4 级以上能直接用 "
+            "③库外有没有更好的 ④改文案、画幅、配色能不能满足 ⑤哪些必须原创 ⑥比质量、成本、稳定性和授权，用 `task.note` 记一句选择理由。")
+
+
 def _read_json(p: Path) -> Any:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -310,6 +315,8 @@ def build(root: Path = ROOT, *, query: str | None = None, project_id: str | None
     if query:
         head.append(f"任务：{_clip(query, 200)}")
     head.append(f"导演指引 `{DIRECTOR_DOC}`：{DIRECTOR_HINTS[focus]}")
+    if focus != "revise":
+        head.append(SOURCING)
     blocks: list[tuple[str, list[str]]] = []
     chosen = sec_look(root, project_id) if project_id else ""
     if chosen:

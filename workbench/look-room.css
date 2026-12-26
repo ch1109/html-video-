@@ -231,3 +231,10 @@ button.wk-go:hover { background: #111114; }
 
 /* 弹层右上角有「关闭」，给它让位 */
 .lk-embedded :is(.lk-head, .lk2-topbar) { padding-right: 76px; }
+.lk-audit { margin: 14px 0 0; font-size: 14px; color: var(--ink-secondary); }
+.lk-audit summary { cursor: pointer; min-height: 32px; }
+.lk-audit p { margin: 10px 0; max-width: 60em; line-height: 1.7; }
+.lk-audit-t { overflow-x: auto; }
+.lk-audit table { border-collapse: collapse; min-width: 620px; font-variant-numeric: tabular-nums; }
+.lk-audit :is(th, td) { padding: 8px 24px 8px 0; border-bottom: 1px solid var(--line-hair); text-align: left; font-weight: 400; vertical-align: top; }
+.lk-audit tbody th { color: var(--ink-primary); }

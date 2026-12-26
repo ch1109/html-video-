@@ -1662,6 +1662,65 @@
       }
     },
     {
+      "id": "library.audit",
+      "summary": "分类够不够用：用多少件真实作品检验过、完全表达成功几件、哪些缺证据、哪些库只有文字。带 version 时改为重放：发布新目录前看旧引用和旧查询有没有丢",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "maxLength": 12
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "library.audit_sample",
+      "summary": "记一件检验样本：作品里最多三个可借用的点，各自对应哪些做法条目。看不到原作时写 unjudged 原因",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "group": {
+            "enum": [
+              "design",
+              "ai",
+              "code",
+              "web",
+              "mg",
+              "edit",
+              "art"
+            ]
+          },
+          "unjudged": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object"
+            },
+            "description": "每项写 text、evidence（第几秒看到什么）、match（direct 直接对上、combine 几条合起来、forced 勉强、missing 没有）、entries；combine 还要写 how"
+          }
+        },
+        "required": [
+          "ref",
+          "group"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "library.coverage",
       "summary": "34 个库各有多少条目、多少有样例、多少只有文字",
       "level": "read",
@@ -2349,6 +2408,54 @@
           }
         },
         "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "library.term",
+      "summary": "登记新名词：别名 alias、变体 variant、组合 recipe 登记后就能搜到；独立的新做法 entry 要有区别、反例、换题规则、失败条件和两位作者的作品，进提案等用户决定",
+      "level": "library-add",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "kind": {
+            "enum": [
+              "alias",
+              "variant",
+              "recipe",
+              "entry",
+              "study"
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "why": {
+            "type": "string"
+          },
+          "proof": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "why"
+        ],
         "additionalProperties": false
       }
     },

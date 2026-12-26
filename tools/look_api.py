@@ -229,6 +229,9 @@ def act(root: Path, action: str, b: dict[str, Any], *, by: str = "user") -> Any:
     if action == "like":
         from tools import look_like
         return look_like.act(root, b)
+    if action == "audit":
+        from tools import look_audit
+        return look_audit.act(root, b)
     if action == "entries":
         from tools import look_like
         return {**cat.browse(root), "wants": look_like.wants(root), "lead": look_like.lead(root), "feelNames": {k: lib.TRAITS[k] for k in ("dir", "tempo")}}

@@ -51,6 +51,20 @@ def entries(root: Path, version: str = "") -> dict[str, dict[str, Any]]:
     return {e["id"]: e for e in load(root, version).get("entries") or []}
 
 
+def moved(root: Path, eid: str, version: str = "") -> list[str]:
+    """旧条目号在某一版目录里对应谁。合并或拆分写在新目录的 moved 里，没变的就是它自己，找不到返回空。"""
+    every, out = entries(root, version), []
+    for i in [eid] if eid in every else (load(root, version).get("moved") or {}).get(eid) or []:
+        if i in every and i not in out:
+            out.append(i)
+    return out
+
+
+def extra(root: Path) -> list[dict[str, Any]]:
+    """登记过的别名、变体和组合，搜它们能找到对应条目。由 look_audit.py 写入。"""
+    return _cached(folder(root) / "terms.json", lambda f: (lib.read_json(f, {}) or {}).get("items") or [], [])
+
+
 def _needs(root: Path) -> dict[str, str]:
     return _cached(folder(root) / "needs.txt", lambda f: dict(x.split(None, 1) for x in f.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")), {})
 
@@ -73,7 +87,10 @@ def _parse_links(f: Path) -> list[dict[str, str]]:
 
 
 def links(root: Path) -> list[dict[str, str]]:
-    return _cached(folder(root) / "links.txt", _parse_links, [])
+    rows = _cached(folder(root) / "links.txt", _parse_links, [])
+    if not load(root).get("moved"):
+        return rows
+    return [{**x, "entry": (moved(root, x["entry"]) or [x["entry"]])[0]} for x in rows]
 
 
 def for_asset(root: Path, aid: str) -> list[dict[str, str]]:
@@ -116,11 +133,11 @@ def browse(root: Path) -> dict[str, Any]:
 
 
 def entry(root: Path, eid: str, version: str = "") -> dict[str, Any]:
-    e = entries(root, version).get(eid or "")
+    e = next((entries(root, version)[i] for i in moved(root, eid or "", version)), None)
     if not e:
         raise lib.LookError("ENTRY_NOT_FOUND", f"目录里没有 {eid}", 404)
     L = next(x for x in load(root, version)["libraries"] if x["id"] == e["lib"])
-    rows = [{k: x[k] for k in ("asset", "role", "note", "basis")} for x in links(root) if x["entry"] == eid]
+    rows = [{k: x[k] for k in ("asset", "role", "note", "basis")} for x in links(root) if x["entry"] == e["id"]]
     return {**e, "library": {k: L[k] for k in ("id", "name", "intro", "boundary")},
             "fields": [{"name": f["name"], "value": v} for f, v in zip(L["facets"], e["values"])],
             "advanced": L["advanced"], "links": rows, "needs": needs(root, eid), "status": status([{"role": r["role"]} for r in rows])}
@@ -135,7 +152,7 @@ def history(root: Path, q: str) -> list[dict[str, Any]]:
             for x in load(root).get("illustration") or [] if q and (q == rec.norm(x["name"]) or len(q) > 1 and q in rec.norm(x["name"]))]
 
 
-def find(root: Path, q: str, limit: int = 12, assets: list[str] | None = None) -> list[dict[str, Any]]:
+def find(root: Path, q: str, limit: int = 12, assets: list[str] | None = None, version: str = "") -> list[dict[str, Any]]:
     """按名称、编号、观察依据和插画旧名找条目，名称命中排最前。
 
     assets 是同一句话搜到的作品，按相关度排好。整句大白话往往对不上条目的字面，就用最像的几件作品示范了什么做法来补。
@@ -153,10 +170,15 @@ def find(root: Path, q: str, limit: int = 12, assets: list[str] | None = None) -
         if x["role"] == "demo" and x["asset"] in near:
             shown[x["entry"]] = max(shown.get(x["entry"], 0), 12 - near[x["asset"]])
     terms, old = [t for t in re.split(r"[\s,，、]+", q) if t], {}
-    for x in load(root).get("illustration") or []:
+    d = load(root, version)
+    for x in d.get("illustration") or []:
         if x["entry"]:
             old.setdefault(x["entry"], []).append(rec.norm(x["name"]))
-    every, pairs = load(root).get("entries") or [], lambda t: {t[i:i + 2] for i in range(len(t) - 1)}
+    for x in extra(root):
+        for i in x["to"] if x["kind"] in ("alias", "variant", "recipe") else []:
+            for to in moved(root, i, version):
+                old.setdefault(to, []).append(rec.norm(x["name"]))
+    every, pairs = d.get("entries") or [], lambda t: {t[i:i + 2] for i in range(len(t) - 1)}
     common = Counter(b for e in every for b in pairs(rec.norm(e["name"])))
     said = {b for t in terms for b in pairs(t) if 0 < common[b] <= 6}  # “蓝色绘本封面”和“彩铅绘本”只共用“绘本”两个字，也算找到
     out = []

@@ -973,7 +973,7 @@ def _research_ops() -> list[Op]:
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_catalog, look_library, look_like, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
+    from tools import look_api, look_audit, look_catalog, look_library, look_like, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
@@ -1045,6 +1045,16 @@ def _look_ops() -> list[Op]:
         Op("library.want", "用户说喜欢某处、库里又没有能做出来的样片时，记成缺口，下一批任务先补。note 照抄用户原话",
            _obj({"ref": {"type": "string", "maxLength": 40}, "dims": {"type": "array", "items": dims}, "note": {"type": "string", "maxLength": 400}, "at": {"type": "array", "items": S_NUM, "minItems": 2, "maxItems": 2, "description": "从第几秒到第几秒"}}, ("ref",)),
            "library-add", lambda ctx, a: look_like.want(ctx.root, a), rest=L),
+        Op("library.audit", "分类够不够用：用多少件真实作品检验过、完全表达成功几件、哪些缺证据、哪些库只有文字。带 version 时改为重放：发布新目录前看旧引用和旧查询有没有丢",
+           _obj({"version": {"type": "string", "maxLength": 12}}), "read",
+           lambda ctx, a: look_audit.act(ctx.root, {"do": "replay", **a} if a.get("version") else {}), rest=L),
+        Op("library.audit_sample", "记一件检验样本：作品里最多三个可借用的点，各自对应哪些做法条目。看不到原作时写 unjudged 原因",
+           _obj({"ref": {"type": "string", "maxLength": 12}, "group": {"enum": list(look_audit.GROUPS)}, "unjudged": S_STR, "points": {"type": "array", "maxItems": 3, "items": {"type": "object"},
+                 "description": "每项写 text、evidence（第几秒看到什么）、match（direct 直接对上、combine 几条合起来、forced 勉强、missing 没有）、entries；combine 还要写 how"}}, ("ref", "group")),
+           "library-add", lambda ctx, a: look_audit.sample(ctx.root, a), rest=L),
+        Op("library.term", "登记新名词：别名 alias、变体 variant、组合 recipe 登记后就能搜到；独立的新做法 entry 要有区别、反例、换题规则、失败条件和两位作者的作品，进提案等用户决定",
+           _obj({"name": {"type": "string", "maxLength": 40}, "kind": {"enum": list(look_audit.KINDS)}, "to": {"type": "array", "items": S_STR}, "why": S_STR, "proof": {"type": "object"}, "sources": {"type": "array", "items": S_STR}}, ("name", "kind", "why")),
+           "library-add", lambda ctx, a: look_audit.term(ctx.root, a), rest=L),
         Op("work.check", "检查作品库：编号、重复链接、时间码、热度来源", NONE, "read", lambda ctx, a: {"problems": look_works.check(ctx.root)}, rest=L),
         Op("resource.search", "找开源创作资源：按名称、用途搜，可只看授权能用的。等级 0 到 5 由证据算出，4 以上才有能直接用的样片",
            _obj({"query": S_STR, "type": {"enum": list(open_source.TYPES)}, "usable": {"type": "boolean"}, "minLevel": {"type": "integer", "minimum": 0, "maximum": 5}}), "read",
