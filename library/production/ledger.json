@@ -503,6 +503,22 @@
     "G2603": {
       "state": "accepted",
       "at": "2026-12-26T18:08:17"
+    },
+    "G2701": {
+      "state": "accepted",
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2702": {
+      "state": "accepted",
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2703": {
+      "state": "accepted",
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2704": {
+      "state": "accepted",
+      "at": "2026-12-26T18:46:56"
     }
   },
   "items": {
@@ -8117,6 +8133,2647 @@
       "created": false,
       "media": [],
       "at": "2026-12-26T18:08:17"
+    },
+    "G2701/印象主义": {
+      "id": "W0019",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0019",
+        "name": "印象主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0019",
+        "name": "印象主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "以可见的短碎松散笔触直接捕捉自然光线变化，弱化清晰轮廓线，阴影多泛蓝紫而非纯黑褐。",
+        "signs": [
+          "可见大量短促、松散且未抹平的并置笔触",
+          "物象边缘柔和模糊，几乎没有黑色勾轮廓线",
+          "阴影泛蓝、紫或冷绿，极少使用纯黑暗部",
+          "常见水面反光、光斑穿过树叶的户外光影瞬间"
+        ],
+        "near": [
+          {
+            "id": "W0020",
+            "diff": "新印象主义笔触排布极度规则严谨、呈细小圆点或短块矩阵；印象主义笔触自由凌乱、随光影直觉快速挥洒"
+          },
+          {
+            "id": "W0021",
+            "diff": "后印象主义往往恢复清晰轮廓、几何块面或强烈主观撞色；印象主义坚持忠实捕捉瞬间户外光线与松动轮廓"
+          }
+        ],
+        "from": "1860年代末—1880年代，法国巴黎与周边户外写生群体",
+        "aliases": [
+          "印象派"
+        ],
+        "en": "Impressionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Impressionism",
+            "url": "https://en.wikipedia.org/wiki/Impressionism",
+            "says": "19世纪法国画派，以可见的小而薄笔触、开放构图及对不断变化自然光线与色彩的精准捕捉为核心特征"
+          },
+          {
+            "title": "The Art Story：Impressionism",
+            "url": "https://www.theartstory.org/movement/impressionism/",
+            "says": "莫奈、雷诺阿与德加等以松散快速的笔触和户外光影营造瞬间印象，取代传统平滑写实"
+          },
+          {
+            "title": "Cambridge Dictionary：Impressionism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/impressionism",
+            "says": "指1860年代兴起于法国、着力表现光影变化下总体视觉印象而非精细轮廓的绘画风格"
+          }
+        ],
+        "sourceKey": "G2701/印象主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "a7d15b2603b08a1d3767bd922bfc9c89968c789713505f192be94a875e6f584d",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/新印象主义": {
+      "id": "W0020",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0020",
+        "name": "新印象主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0020",
+        "name": "新印象主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "按光学互补色理将纯色拆成细小均匀的色点或短矩形色块并排平铺，整体构图稳重静谧、边缘规整。",
+        "signs": [
+          "全图由规律排列的小纯色点或整齐短矩形块铺满",
+          "互补色并置（如蓝橙、红绿）靠人眼远看混色",
+          "人物与建筑轮廓沉稳静态，构图具纪念碑秩序感",
+          "色调明亮颤动，较少浑浊发灰的调色盘混色"
+        ],
+        "near": [
+          {
+            "id": "W0019",
+            "diff": "印象主义笔触随意快速、偏重瞬间光影抓拍；新印象主义笔触规整克制、构图静态且严格按色彩光学科学排布"
+          },
+          {
+            "id": "W0022",
+            "diff": "点彩主义专指细小均匀圆点这一具体画法；新印象主义涵盖圆点与宽短马赛克色块在内的整套光学色彩流派"
+          }
+        ],
+        "from": "1886年前后兴起于法国（修拉、西涅克），延续至20世纪初",
+        "aliases": [
+          "新印象派",
+          "光学混色派"
+        ],
+        "en": "Neo-Impressionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Neo-Impressionism",
+            "url": "https://en.wikipedia.org/wiki/Neo-Impressionism",
+            "says": "由乔治·修拉与保罗·西涅克主导的法国前卫运动，以光学色彩理论取代印象派的直觉笔触，发展出分色与点彩技法"
+          },
+          {
+            "title": "The Art Story：Neo-Impressionism",
+            "url": "https://www.theartstory.org/movement/neo-impressionism/",
+            "says": "基于光学与色彩科学建立的新型绘画体系，强调严谨秩序与并置纯色带来的明亮光感"
+          }
+        ],
+        "sourceKey": "G2701/新印象主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "c10e344f214e2e3095be0757cd0b0c3de8f9a490aee83cdd6715c8133d3255d9",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/后印象主义": {
+      "id": "W0021",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0021",
+        "name": "后印象主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0021",
+        "name": "后印象主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "在鲜明厚实色块中重新引入清晰轮廓、几何结构或强烈旋涡动势笔触，色彩偏主观表达而非实拍光线。",
+        "signs": [
+          "保留高明度纯色并置，但色彩主观浓郁不拘真实",
+          "可见清晰轮廓勾边、明显几何切面或强烈方向笔触",
+          "物象常被适度简化变形，强调画面结构或情绪张力",
+          "笔触厚重有肌理，不再追求模糊融化的空气光斑"
+        ],
+        "near": [
+          {
+            "id": "W0019",
+            "diff": "印象主义弱化轮廓、忠实追逐户外自然光线变化；后印象主义重拾清晰结构、主观浓彩与鲜明个人笔触节奏"
+          },
+          {
+            "id": "W0026",
+            "diff": "野兽派更极端地用高饱和刺眼纯色直涂、彻底放弃明暗透视；后印象主义仍保留较扎实的体量结构与光影线索"
+          }
+        ],
+        "from": "约1886—1905年，主要发展于法国（塞尚、梵高、高更、修拉等）",
+        "aliases": [
+          "后印象派"
+        ],
+        "en": "Post-Impressionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Post-Impressionism",
+            "url": "https://en.wikipedia.org/wiki/Post-Impressionism",
+            "says": "泛指1886至1905年法国艺术群体，在延续印象派鲜明色彩同时强调几何造型、厚实结构与主观象征情感"
+          },
+          {
+            "title": "The Art Story：Post-Impressionism",
+            "url": "https://www.theartstory.org/movement/post-impressionism/",
+            "says": "梵高、高更、修拉与塞尚在印象派基础上注入象征意味、光学理论、结构秩序与强烈个人表达"
+          },
+          {
+            "title": "Cambridge Dictionary：Post-Impressionism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/post-impressionism",
+            "says": "1886至1914年前后主要在法国发展、反拨纯自然光再现并突出结构与主观色的画派"
+          }
+        ],
+        "sourceKey": "G2701/后印象主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "76da03a929e0e7a573e4672cdea8cb91bb462f06441b3217b6de6d32540bb83d",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/点彩主义": {
+      "id": "W0022",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0022",
+        "name": "点彩主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0022",
+        "name": "点彩主义",
+        "sub": "A02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "完全用大小接近的独立彩色圆点密集排布成画，不涂抹渐变，全靠不同纯色圆点在远看时于人眼混色。",
+        "signs": [
+          "近看全图由密密麻麻、彼此分离的小圆点组成",
+          "使用多种未经调暗的纯色点并置，而非单一黑点",
+          "画面无连续长轮廓线，形体边缘由圆点疏密界定",
+          "整体带发光闪烁的细密颗粒感，色彩明亮匀净"
+        ],
+        "near": [
+          {
+            "id": "W0080",
+            "diff": "点描通常只用单一颜色（如黑墨）靠点的疏密表现光影阴影；点彩主义使用多色纯彩圆点进行视觉光学混色"
+          },
+          {
+            "id": "W0023",
+            "diff": "分色主义是光学分色理论，可用较宽短矩形或马赛克笔触；点彩主义严格限定使用细小均匀的圆点落笔"
+          }
+        ],
+        "from": "1886年由修拉与西涅克在法国创立",
+        "aliases": [
+          "点彩派",
+          "点画法"
+        ],
+        "en": "Pointillism",
+        "sources": [
+          {
+            "title": "Wikipedia：Pointillism",
+            "url": "https://en.wikipedia.org/wiki/Pointillism",
+            "says": "通过把细小且彼此分离的纯色圆点排布成图案来形成图像与光学混色的绘画技法"
+          },
+          {
+            "title": "Cambridge Dictionary：pointillism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/pointillism",
+            "says": "19世纪末发展于法国、以无数小色点拼构画面并借视觉混合显色的绘画方法"
+          }
+        ],
+        "sourceKey": "G2701/点彩主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "6dca329a6152888da893e8dfcda65804defbc9007ada0fcaf7676b479c4a08a3",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/分色主义": {
+      "id": "W0023",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0023",
+        "name": "分色主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0023",
+        "name": "分色主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "variant",
+        "rev": 2,
+        "say": "按光学原理将色彩拆成宽短的矩形或马赛克色块并排铺设，不事先在调色板混匀，营造耀眼震颤光感。",
+        "signs": [
+          "纯色笔触呈宽短矩形、斜线或马赛克砖块形状",
+          "严格把冷暖互补纯色并置，避免调和出灰浊色",
+          "色块之间常留出细微浅色画布底缝增强闪烁",
+          "远看轮廓清晰明亮，近看色块方向节奏明显"
+        ],
+        "near": [
+          {
+            "id": "W0022",
+            "diff": "点彩主义限定用细小均匀的圆形色点排布；分色主义重点在光学分色原则，笔触多为更宽大的短矩形或砖块状"
+          },
+          {
+            "id": "W0020",
+            "diff": "新印象主义是整场运动与流派的总称；分色主义专指其拆解并置纯色色块而非调色盘混色的核心光学画法"
+          }
+        ],
+        "from": "1884—1904年前后，法国与意大利（如西涅克后期及意大利分色画派）",
+        "aliases": [
+          "分割主义",
+          "Chromoluminarism"
+        ],
+        "en": "Divisionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Divisionism",
+            "url": "https://en.wikipedia.org/wiki/Divisionism",
+            "says": "新印象主义特有的色彩理论与画法，将色彩分离为独立纯色色块并置以实现最大光亮度，区别于只限圆点的点彩"
+          },
+          {
+            "title": "Encyclopedia of Art：Divisionism",
+            "url": "http://www.visual-arts-cork.com/history-of-art/divisionism.htm",
+            "says": "基于雪弗勒尔等色彩学原理的修拉派核心技法，常与新印象主义画派紧密对应"
+          },
+          {
+            "title": "Wiktionary：divisionism",
+            "url": "https://en.wiktionary.org/wiki/divisionism",
+            "says": "绘画术语，指运用小块并置色彩根据光学相互作用原理构建图像的画法"
+          }
+        ],
+        "to": "W0020",
+        "why": "分色主义是新印象主义的核心色彩光学理论，代表作品群与新印象主义高度重合，视觉上仅相对点彩主义放宽为短矩形/马赛克纯色色块而非严格圆点，故归为新印象主义的变体。",
+        "sourceKey": "G2701/分色主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "d0c33d83478df6fd5db155acd2b1753f53e7db8d99376f2a58a04f4215d93507",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/综合主义": {
+      "id": "W0024",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0024",
+        "name": "综合主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0024",
+        "name": "综合主义",
+        "sub": "A02",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "用粗重暗色轮廓线把高度简化的形体圈成平坦大色块，几乎放弃立体明暗渐变与透视深度，色彩浓艳主观。",
+        "signs": [
+          "物象被粗黑或深蓝轮廓线明确包裹切割成块",
+          "色块内部平坦均匀，大幅削弱明暗渐变与阴影",
+          "造型概括简化，去除繁琐写实肌理与远近虚化",
+          "使用大红、芥黄、群青等不按自然逻辑的主观色"
+        ],
+        "near": [
+          {
+            "id": "W0025",
+            "diff": "纳比派多描绘幽微室内生活并满布壁纸印花纹样、色彩柔和；综合主义偏爱大块强烈纯色平涂与粗黑轮廓线切割"
+          },
+          {
+            "id": "W0451",
+            "diff": "彩绘玻璃是真实透光铅条嵌玻璃工艺；综合主义借用其粗边分区外观绘制不透光的油画布面平面形象"
+          }
+        ],
+        "from": "1888—1894年，法国布列塔尼蓬塔旺（高更、贝尔纳）",
+        "aliases": [
+          "综合派",
+          "蓬塔旺画派",
+          "Cloisonnism（近缘）"
+        ],
+        "en": "Synthetism",
+        "sources": [
+          {
+            "title": "Wikipedia：Synthetism",
+            "url": "https://en.wikipedia.org/wiki/Synthetism",
+            "says": "高更与贝尔纳在蓬塔旺创立的后印象派分支，融合自然外形、主观情感与纯粹平面色块线条"
+          },
+          {
+            "title": "Encyclopedia of Art：Synthetism",
+            "url": "http://www.visual-arts-cork.com/history-of-art/synthetism.htm",
+            "says": "1888至1894年法国蓬塔旺象征主义绘画风格，强调粗轮廓线、扁平化大色块与非写实情感用色"
+          },
+          {
+            "title": "Wiktionary：synthetism",
+            "url": "https://en.wiktionary.org/wiki/synthetism",
+            "says": "后印象主义分支，综合自然表象、内在情绪与纯粹形式美感进行简化平面描绘"
+          }
+        ],
+        "sourceKey": "G2701/综合主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "a74efec3da8e9dedb0e9897453815cc385e32774b0c54fe26290f5027b908692",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/纳比派": {
+      "id": "W0025",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0025",
+        "name": "纳比派",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0025",
+        "name": "纳比派",
+        "sub": "A02",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "画面如精致的室内挂毯或屏风，充满繁复碎花壁纸纹样与柔和沉静的平涂色块，人物融进扁平装饰底图里。",
+        "signs": [
+          "大面积壁纸、桌布与衣物印花纹样铺满背景",
+          "人物轮廓平扁化，与周围花纹几乎融为一体",
+          "采用高机位或斜切截断构图，类似日本版画布局",
+          "配色偏暖褐、芥末黄、灰绿与暗玫瑰等低彩装饰调"
+        ],
+        "near": [
+          {
+            "id": "W0024",
+            "diff": "综合主义偏好粗重轮廓线与大块鲜明纯色平涂；纳比派色彩更柔暗私密，大量铺陈繁琐花卉织物与屏风装饰纹样"
+          },
+          {
+            "id": "W0432",
+            "diff": "日本浮世绘是木版印刷线条与清晰留白套色；纳比派是油画或屏风彩绘，虽借构图但带厚润油彩与欧式碎花肌理"
+          }
+        ],
+        "from": "1888—1900年，法国巴黎（博纳尔、维亚尔、德尼、塞吕西埃）",
+        "aliases": [
+          "Nabis",
+          "先知派"
+        ],
+        "en": "Les Nabis",
+        "sources": [
+          {
+            "title": "Wikipedia：Les Nabis",
+            "url": "https://en.wikipedia.org/wiki/Les_Nabis",
+            "says": "1888年受高更影响的巴黎青年画家团体，强调装饰性平面色块、亲密室内题材及壁画屏风式纹样融合"
+          },
+          {
+            "title": "The Art Story：Les Nabis",
+            "url": "https://www.theartstory.org/movement/les-nabis/",
+            "says": "具象征主义倾向的革新团体，打破画架窗框透视，将主观情绪与平面装饰审美融入绘画与生活器物"
+          },
+          {
+            "title": "Encyclopedia of Art：Les Nabis",
+            "url": "http://www.visual-arts-cork.com/history-of-art/nabis.htm",
+            "says": "梳理先知派向亲密室内装饰画（Intimism）与平面海报设计的演变及其标志性花纹构图"
+          }
+        ],
+        "sourceKey": "G2701/纳比派",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "fd5caf484feb68794519df7f04bf0b9e3e802f23c3b646f04eb3b5f0477396a1",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2701/野兽派": {
+      "id": "W0026",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0026",
+        "name": "野兽派",
+        "sub": "A02",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0026",
+        "name": "野兽派",
+        "sub": "A02",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "直接从颜料管挤出般刺眼高饱和的纯色大笔触直涂画布，忽略现实固有色与立体阴影，冷暖撞色极其激烈。",
+        "signs": [
+          "大面积朱红、明黄、钴蓝、翠绿等高饱和纯色",
+          "常见绿脸、紫树、红海等完全违背真实的用色",
+          "笔触宽大粗放且保留明显空白画布缝隙",
+          "空间压平、几乎不靠细腻明暗渐变塑形"
+        ],
+        "near": [
+          {
+            "id": "W0027",
+            "diff": "表现主义常伴随扭曲狰狞的人体轮廓与沉重压抑的焦虑情绪；野兽派虽用色狂野，但画面多明快愉悦、松弛奔放"
+          },
+          {
+            "id": "W0021",
+            "diff": "后印象主义仍保留较扎实的明暗结构与一定固有色线索；野兽派彻底解放纯色并采用粗放直涂的大胆冷暖撞色"
+          }
+        ],
+        "from": "约1905—1908年，法国巴黎（马蒂斯、德兰、弗拉曼克）",
+        "aliases": [
+          "Les Fauves"
+        ],
+        "en": "Fauvism",
+        "sources": [
+          {
+            "title": "Wikipedia：Fauvism",
+            "url": "https://en.wikipedia.org/wiki/Fauvism",
+            "says": "20世纪初法国现代画派，以强悍的笔触节奏和高饱和非自然纯色取代印象派写实光色"
+          },
+          {
+            "title": "The Art Story：Fauvism",
+            "url": "https://www.theartstory.org/movement/fauvism/",
+            "says": "马蒂斯、德兰等野兽派画家以极高浓度的纯色直接描绘光感、空间并抒发强烈情感"
+          },
+          {
+            "title": "Encyclopedia of Art：Fauvism",
+            "url": "http://www.visual-arts-cork.com/history-of-art/fauvism.htm",
+            "says": "详述野兽派简化造型、大胆平涂纯色、弃用传统透视暗部与粗放自发笔触的核心特点"
+          }
+        ],
+        "sourceKey": "G2701/野兽派",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 TheArtStory 与 Wikipedia 链接 HTTP 200 且义项吻合；确认 W0023 分色主义归为新印象主义变体、W0022 点彩主义维度改技法合理",
+      "text": "31410ce777f77236899ecbe1ff3a07da231742469daa4ba1cee92e838132fce8",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:52"
+    },
+    "G2702/表现主义": {
+      "id": "W0027",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0027",
+        "name": "表现主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0027",
+        "name": "表现主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "刻意扭曲拉长人物与街景轮廓，以锯齿般狂躁厚重的笔触和刺眼暗沉撞色直接宣泄焦虑、痛苦或激情。",
+        "signs": [
+          "物象比例被拉歪扭曲，面部与建筑透视剧烈倾斜",
+          "笔触锯齿尖锐或厚重狂躁，显出强烈涂写动势",
+          "酸黄、血红、靛蓝与纯黑形成压抑不安的撞色",
+          "仍可辨认具体人物、面孔或都市风景，未纯抽象"
+        ],
+        "near": [
+          {
+            "id": "W0026",
+            "diff": "野兽派同样高饱和粗放用色，但气氛多轻松明快；表现主义造型扭曲锯齿化，情绪沉重压抑、充满焦虑与张力"
+          },
+          {
+            "id": "W0028",
+            "diff": "抽象表现主义彻底取消具象物象，全画布满泼洒滴彩或大色块；表现主义仍保留扭曲变形的可辨认人物与景物"
+          }
+        ],
+        "from": "20世纪初（约1905—1920年代），德国、奥地利与北欧为中心",
+        "aliases": [
+          "德国表现主义"
+        ],
+        "en": "Expressionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Expressionism",
+            "url": "https://en.wikipedia.org/wiki/Expressionism",
+            "says": "20世纪初兴起于德国的现代艺术运动，主张从主观视角扭曲现实形式与用色以激发出强烈情绪反应"
+          },
+          {
+            "title": "The Art Story：Expressionism",
+            "url": "https://www.theartstory.org/movement/expressionism/",
+            "says": "蒙克、基希纳等表现主义者通过畸变造型与激烈用色传递现代人的焦虑与内心世界"
+          },
+          {
+            "title": "Cambridge Dictionary：expressionism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/expressionism",
+            "says": "20世纪初兴起、以传达创作者主观感受而非客观外貌为主旨的艺术流派"
+          }
+        ],
+        "sourceKey": "G2702/表现主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "a2c799f4ae129d9b9cb815a0322b5fa7b106c096e9d03277362cdec6a6fda17b",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:53"
+    },
+    "G2702/抽象表现主义": {
+      "id": "W0028",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0028",
+        "name": "抽象表现主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0028",
+        "name": "抽象表现主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "完全脱离具体物象，以遍布全画布的狂放滴洒、飞溅泼墨或巨大粗犷笔触堆叠出无中心构图。",
+        "signs": [
+          "彻底找不到人物、景物或规整几何形等具象主体",
+          "常见甩洒线条、滴漏颜料斑点或宽大刮擦厚涂痕",
+          "笔触能量均匀铺满画布直至四边，缺少单一焦点",
+          "尺幅感宏大松弛，保留明显的即时身体运动痕迹"
+        ],
+        "near": [
+          {
+            "id": "W0027",
+            "diff": "表现主义仍画出可辨认的扭曲人脸、树木或街景；抽象表现主义完全非具象，只剩泼洒、滴彩与狂野笔触"
+          },
+          {
+            "id": "W0044",
+            "diff": "色域绘画以大面积平静均匀的柔和纯色色块相对静止铺陈；抽象表现主义偏重剧烈飞溅、滴洒与厚重刷痕"
+          }
+        ],
+        "from": "1940年代末—1960年代初，美国纽约",
+        "aliases": [
+          "行动绘画",
+          "纽约画派"
+        ],
+        "en": "Abstract expressionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Abstract expressionism",
+            "url": "https://en.wikipedia.org/wiki/Abstract_expressionism",
+            "says": "二战后兴起于纽约的抽象绘画运动，包含强调自发滴洒行动的行动绘画与强调大色块沉思的色域绘画两大分支"
+          },
+          {
+            "title": "The Art Story：Abstract Expressionism",
+            "url": "https://www.theartstory.org/movement/abstract-expressionism/",
+            "says": "致力于通过大幅非具象画布、自发笔触与泼洒技法表达深层情绪与战后普世主题"
+          }
+        ],
+        "sourceKey": "G2702/抽象表现主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "47eea280bd743a0d5013d33e2be05aa5028762f09cf7c31826d4502f386ea31d",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/立体主义": {
+      "id": "W0029",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0029",
+        "name": "立体主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0029",
+        "name": "立体主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "把人物或器物拆碎为互有重叠的棱角几何切面，同时并置正面、侧面与俯视多个视角，常见灰褐赭石低彩配色。",
+        "signs": [
+          "主体被切割成密集的三角形、梯形与棱角小平面",
+          "同一张脸或器物同时露出正面、侧面等多重角度",
+          "打破传统单一透视，前后切面半透明交错重叠",
+          "分析期多呈灰褐、土黄、墨绿与冷灰等克制色调"
+        ],
+        "near": [
+          {
+            "id": "W0030",
+            "diff": "未来主义在切面中强调连续残影重复与飞速斜向动线；立体主义相对静止稳固，专注多视角拆解同一静物或人像"
+          },
+          {
+            "id": "W0039",
+            "diff": "漩涡主义用锋利如刀片的暗色机械楔形围绕漩涡轴线聚拢；立体主义切面较细碎温和、保留较多日常静物与人像"
+          }
+        ],
+        "from": "约1907—1920年代，法国巴黎（毕加索、布拉克）",
+        "aliases": [
+          "立体派"
+        ],
+        "en": "Cubism",
+        "sources": [
+          {
+            "title": "Wikipedia：Cubism",
+            "url": "https://en.wikipedia.org/wiki/Cubism",
+            "says": "20世纪初毕加索与布拉克开创的前卫流派，放弃传统单一透视，把物象分析拆解并在同一平面多视角重组"
+          },
+          {
+            "title": "The Art Story：Cubism",
+            "url": "https://www.theartstory.org/movement/cubism/",
+            "says": "重新定义视觉空间，用分解的几何平面展现多角度同时性，奠定现代抽象基础"
+          },
+          {
+            "title": "Cambridge Dictionary：cubism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/cubism",
+            "says": "把人物或物体表现为一组彼此组合的几何块面与角度的现代艺术风格"
+          }
+        ],
+        "sourceKey": "G2702/立体主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "83a09bfeeb79edbe631f3c1ea02f7832bed3dfbc9bd40d5f12cccb8e12d28041",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/未来主义": {
+      "id": "W0030",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0030",
+        "name": "未来主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0030",
+        "name": "未来主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "通过同一运动物体的多重连续残影重叠、斜向辐射力线与锐利金属切面，表现高速疾驰与工业动能。",
+        "signs": [
+          "运动肢体或车辆出现多帧重叠的连续残影轮廓",
+          "大量锐利斜向与放射状力线穿透整幅画面切割空间",
+          "高频出现奔驰列车、赛车、齿轮、城市灯光等主题",
+          "配色偏高对比电光蓝、铁灰、暗红与高亮黄橙光束"
+        ],
+        "near": [
+          {
+            "id": "W0029",
+            "diff": "立体主义像围绕静止物体走一圈后拼叠多视角，显得冷静稳重；未来主义用多重残影和锐利斜线狂飙突出速度感"
+          },
+          {
+            "id": "W0039",
+            "diff": "漩涡主义以沉重坚硬的楔形机械几何聚拢成抽象漩涡；未来主义常显露出清晰的连拍式运动残影与城市车流"
+          }
+        ],
+        "from": "1909—1930年代，起源于意大利（波丘尼、巴拉、塞韦里尼）",
+        "aliases": [
+          "意大利未来主义"
+        ],
+        "en": "Futurism",
+        "sources": [
+          {
+            "title": "Wikipedia：Futurism",
+            "url": "https://en.wikipedia.org/wiki/Futurism",
+            "says": "20世纪初意大利前卫运动，赞美速度、科技、青年与工业机器，绘画上常用残影叠加与力线展现动势"
+          },
+          {
+            "title": "The Art Story：Futurism",
+            "url": "https://www.theartstory.org/movement/futurism/",
+            "says": "试图通过碎片化动态切面与能量线条呈现现代机械、速度与城市生活的激烈节奏"
+          }
+        ],
+        "sourceKey": "G2702/未来主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "8887c194bb451ae43276c0508d6d4f042088a5e517fb630dddf0c8969b4b0803",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/构成主义": {
+      "id": "W0031",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0031",
+        "name": "构成主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0031",
+        "name": "构成主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "以大红、纯黑与米白强对比斜向几何块面搭配粗黑几何字和黑白照片拼贴，呈现硬朗的工业宣传构成。",
+        "signs": [
+          "高度固定的朱红、纯黑、米白三色强对比配色",
+          "斜置的三角形、楔形、粗条带与圆盘构成紧张动势",
+          "常混用硬边黑白摄影蒙太奇与粗壮无衬线大字块",
+          "画面充满工程制图般的严谨几何秩序与海报感"
+        ],
+        "near": [
+          {
+            "id": "W0032",
+            "diff": "至上主义是纯粹非具象的悬浮彩块在白底上静默独处，不含文字与照片；构成主义常含红黑海报排版、斜切字块与照片"
+          },
+          {
+            "id": "W0061",
+            "diff": "包豪斯更偏向实用理性与红黄蓝几何网格平衡；构成主义偏爱尖锐斜向穿透的红黑白工业动员张力"
+          }
+        ],
+        "from": "1915—1930年代，俄国与早期苏联（塔特林、罗德琴科、利西茨基）",
+        "aliases": [
+          "俄国构成主义"
+        ],
+        "en": "Constructivism",
+        "sources": [
+          {
+            "title": "Wikipedia：Constructivism (art)",
+            "url": "https://en.wikipedia.org/wiki/Constructivism_(art)",
+            "says": "1915年起步于俄国的现代艺术与建筑运动，拒绝纯粹为艺术而艺术，将工业几何、红黑白强对比与摄影排版用于社会宣传"
+          },
+          {
+            "title": "The Art Story：Constructivism",
+            "url": "https://www.theartstory.org/movement/constructivism/",
+            "says": "强调对现代材料与几何结构的理性技术分析，直接服务于工业设计、海报与大众传达"
+          },
+          {
+            "title": "Cambridge Dictionary：constructivism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/constructivism",
+            "says": "20世纪初起源于俄国、主张用简洁工业材料与几何造型服务的艺术风格"
+          }
+        ],
+        "sourceKey": "G2702/构成主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "4dda827da7e288c66581258738232b1f70392fd172f6e832bc791dc8f02ddec8",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/至上主义": {
+      "id": "W0032",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0032",
+        "name": "至上主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0032",
+        "name": "至上主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "洁净纯白底面上悬浮着少量纯色正方形、圆形、长条与十字几何形，完全不含具体形象、文字或照片拼贴。",
+        "signs": [
+          "大片干净素白或浅米白底色，几乎不作肌理装饰",
+          "仅由少量正方形、圆形、梯形、十字或细条组成",
+          "几何形常以倾斜角度悬浮或轻度错位穿插排列",
+          "零具象物体、零人物、零宣传标语或摄影碎片"
+        ],
+        "near": [
+          {
+            "id": "W0031",
+            "diff": "构成主义常含照片蒙太奇、粗字标语与红黑工业宣传感；至上主义剔除一切现实与实用信息，只留纯白底悬浮几何形"
+          },
+          {
+            "id": "W0033",
+            "diff": "风格派严格锁定水平与垂直粗黑网格线及三原色；至上主义没有黑格束缚，几何块常斜向悬浮且色彩更自由"
+          }
+        ],
+        "from": "约1913—1920年代，俄国（马列维奇创立）",
+        "aliases": [
+          "Suprematist art"
+        ],
+        "en": "Suprematism",
+        "sources": [
+          {
+            "title": "Wikipedia：Suprematism",
+            "url": "https://en.wikipedia.org/wiki/Suprematism",
+            "says": "由马列维奇创立的早期纯抽象流派，聚焦圆形、方形、直线与矩形等基本几何形，用有限纯色表达纯粹感受"
+          },
+          {
+            "title": "The Art Story：Suprematism",
+            "url": "https://www.theartstory.org/movement/suprematism/",
+            "says": "追求彻底脱离现实物象的极端抽象艺术，通过最简几何形悬浮营造精神空间"
+          },
+          {
+            "title": "Wiktionary：Suprematism",
+            "url": "https://en.wiktionary.org/wiki/Suprematism",
+            "says": "俄国前卫艺术流派，以纯色基本几何图形为全部视觉语言"
+          }
+        ],
+        "sourceKey": "G2702/至上主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "394b12bcb7319617228f135f429ae37049da669c9f3749224feee32488aa4cdb",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/风格派": {
+      "id": "W0033",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0033",
+        "name": "风格派",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0033",
+        "name": "风格派",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "画面被严格限定的粗黑水平与垂直网格线切割，内部仅平涂红黄蓝三原色与黑白灰矩形，绝无斜线曲线。",
+        "signs": [
+          "只有绝对水平与垂直的黑色直线，没有斜线与弧线",
+          "色彩严格限于红、黄、蓝三原色搭配白、黑、浅灰",
+          "矩形内部完全均匀平涂，不出现渐变、阴影或笔触",
+          "靠大小不一的非对称方格分布取得视觉静态平衡"
+        ],
+        "near": [
+          {
+            "id": "W0032",
+            "diff": "至上主义几何形常带倾斜角度自由悬浮于白底且无黑网格；风格派死守横平竖直粗黑线网格与三原色限制"
+          },
+          {
+            "id": "W0043",
+            "diff": "极简主义常采用单色块或无黑线纯色空间留白；风格派拥有标志性的粗黑十字网格分割与三原色矩形填充"
+          }
+        ],
+        "from": "1917—1931年，荷兰（蒙德里安、范·杜斯堡）",
+        "aliases": [
+          "新造型主义",
+          "Neoplasticism"
+        ],
+        "en": "De Stijl",
+        "sources": [
+          {
+            "title": "Wikipedia：De Stijl",
+            "url": "https://en.wikipedia.org/wiki/De_Stijl",
+            "says": "1917年荷兰莱顿创立的艺术运动，主张把造型简化至极，仅用水平垂直黑线与红黄蓝黑白灰平涂矩形"
+          },
+          {
+            "title": "The Art Story：De Stijl",
+            "url": "https://www.theartstory.org/movement/de-stijl/",
+            "says": "由蒙德里安与范·杜斯堡领衔，将极端精炼的抽象几何网格视为现代普适视觉语言"
+          },
+          {
+            "title": "Wiktionary：De Stijl",
+            "url": "https://en.wiktionary.org/wiki/De_Stijl",
+            "says": "1917年成立的荷兰艺术与建筑运动，又称新造型主义"
+          }
+        ],
+        "sourceKey": "G2702/风格派",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "d434d4fe6cb32505408ba7eb49ccd6dd686c7b4ad75c389369243bfb14e73af5",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/达达主义": {
+      "id": "W0034",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0034",
+        "name": "达达主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0034",
+        "name": "达达主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "刻意打乱审美逻辑的荒诞拼贴，将撕碎的报纸标题、旧黑白照片、机器零件与日常现成品粗暴杂糅在一起。",
+        "signs": [
+          "明显手工剪贴痕迹，混杂不同比例与来源的照片",
+          "常见参差不齐、字体大小悬殊的报纸剪字拼句",
+          "将无关机械零件、解剖图、人物头颅荒诞嫁接",
+          "刻意制造粗糙混乱、反和谐与强烈黑色幽默感"
+        ],
+        "near": [
+          {
+            "id": "W0035",
+            "diff": "超现实主义常用光滑连贯的油画写实技法营造梦境幻觉；达达主义偏重粗糙撕剪的报纸照片拼贴与反逻辑嘲讽"
+          },
+          {
+            "id": "W0031",
+            "diff": "构成主义讲究工整严谨的红黑斜向宣传秩序；达达主义刻意破坏排版秩序、荒诞杂乱且带有反艺术戏谑"
+          }
+        ],
+        "from": "1916—1924年，瑞士苏黎世、德国柏林与法国巴黎",
+        "aliases": [
+          "达达派",
+          "Dadaism"
+        ],
+        "en": "Dada",
+        "sources": [
+          {
+            "title": "Wikipedia：Dada",
+            "url": "https://en.wikipedia.org/wiki/Dada",
+            "says": "一战期间兴起的反理性前卫艺术运动，广泛采用摄影蒙太奇、随机剪贴文字与日常现成品挑战传统审美"
+          },
+          {
+            "title": "The Art Story：Dada",
+            "url": "https://www.theartstory.org/movement/dada/",
+            "says": "介绍达达以荒诞、讽刺、拼贴与反艺术姿态颠覆既定逻辑的创作原则"
+          },
+          {
+            "title": "Cambridge Dictionary：Dadaism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/dadaism",
+            "says": "一战期间形成、反对传统美学规范与既定逻辑的现代艺术文学运动"
+          }
+        ],
+        "sourceKey": "G2702/达达主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "a721cab0236db0f525f54b698438bafbd947dbb62d50ad0dd71922fec2972ba8",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/超现实主义": {
+      "id": "W0035",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0035",
+        "name": "超现实主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0035",
+        "name": "超现实主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "以细腻连贯的写实光影或怪诞有机符号，把违反物理常识的融化物件、漂浮人体与梦境荒原融成一景。",
+        "signs": [
+          "按真实透视光影细画违背物理常识的畸变物件",
+          "常见漂浮石块、融化器物、空旷地平线或异形器官",
+          "空间连贯如电影梦境，少见报纸撕边手工拼贴感",
+          "整体色调清晰诡秘，营造潜意识恍惚与荒诞感"
+        ],
+        "near": [
+          {
+            "id": "W0036",
+            "diff": "形而上画派固定于静谧的古典拱廊广场、拉长夕阳阴影与木偶雕像；超现实主义题材更狂放异想、充满变形与潜意识符号"
+          },
+          {
+            "id": "W0034",
+            "diff": "达达主义多以撕裂照片和杂乱文字拼贴制造反艺术嘲讽；超现实主义多保留连贯细腻的画幅光影以构建完整梦境"
+          }
+        ],
+        "from": "1924—1940年代起，起源于法国巴黎并传播至全球",
+        "aliases": [
+          "超现实派"
+        ],
+        "en": "Surrealism",
+        "sources": [
+          {
+            "title": "Wikipedia：Surrealism",
+            "url": "https://en.wikipedia.org/wiki/Surrealism",
+            "says": "1920年代初法国兴起的文化艺术运动，通过非逻辑梦境并置、精密幻觉写实与自动绘画呈现潜意识世界"
+          },
+          {
+            "title": "The Art Story：Surrealism",
+            "url": "https://www.theartstory.org/movement/surrealism/",
+            "says": "探索无意识、梦境与欲望图像，代表了奇异反常识却具有强烈视觉说服力的梦境景观"
+          },
+          {
+            "title": "Cambridge Dictionary：surrealism",
+            "url": "https://dictionary.cambridge.org/dictionary/english/surrealism",
+            "says": "以奇怪、违背现实常理的方式组合真实事物（如同梦境）的20世纪艺术风格"
+          }
+        ],
+        "sourceKey": "G2702/超现实主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "902b890737b809c1bc4d4036fc39ce1f85c61db91e0ffa23a366d7b63c8cc9a5",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/形而上画派": {
+      "id": "W0036",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0036",
+        "name": "形而上画派",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0036",
+        "name": "形而上画派",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "空无一人的意大利古典拱廊与广场上，斜低夕阳投下极长锐利阴影，伫立着无面木偶模型、石雕或孤立静物。",
+        "signs": [
+          "极为空旷寂静的古典拱廊、高塔与广场建筑透视",
+          "低角度夕阳投下非常拉长且边缘锐利的黑褐长影",
+          "人物常化为无五官木制关节假人或静止白色雕像",
+          "配色压低偏赭黄、墨绿、石板灰与暖橙黄昏天空"
+        ],
+        "near": [
+          {
+            "id": "W0035",
+            "diff": "超现实主义偏向奇特变形、融化或夸张生物器官拼贴；形而上画派物体保持严谨坚硬原貌，靠空城长影与无面人偶生寒意"
+          },
+          {
+            "id": "W0037",
+            "diff": "精确主义聚焦冷峻现代工业厂房与无阴影硬几何；形而上画派围绕古典欧洲拱廊、神秘夕阳长影与假人雕像"
+          }
+        ],
+        "from": "约1910—1920年，意大利（德·基里科、卡拉、莫兰迪早期）",
+        "aliases": [
+          "Pittura metafisica",
+          "形而上艺术"
+        ],
+        "en": "Metaphysical painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Metaphysical painting",
+            "url": "https://en.wikipedia.org/wiki/Metaphysical_painting",
+            "says": "德·基里科与卡拉创立的意大利绘画风格，以空寂古典广场、夸张倾斜阴影、夸张透视和无面裁缝假人为鲜明标志"
+          },
+          {
+            "title": "Encyclopedia of Art：Metaphysical Painting",
+            "url": "http://www.visual-arts-cork.com/history-of-art/metaphysical-painting.htm",
+            "says": "阐释形而上画派通过静止荒凉建筑、长影光线与神秘物件并置营造超然静谧的不安意境"
+          }
+        ],
+        "sourceKey": "G2702/形而上画派",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "9cd210471a05c9c7d9e14ad7c6aab3ac8a61922e9e1d47e166f9d65b2df91232",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/精确主义": {
+      "id": "W0037",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0037",
+        "name": "精确主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0037",
+        "name": "精确主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "将工厂烟囱、谷仓、水塔与摩天楼提炼成刀切般锐利平滑的几何块面，几乎完全无人迹且抹除一切手绘笔触。",
+        "signs": [
+          "主体多为谷仓、厂房、烟囱、铁桥或现代建筑群",
+          "建筑边角极其利落锐利，表面平滑如打磨喷涂",
+          "几乎看不见油画笔触、污垢肌理或画面人物活动",
+          "色调冷静克制，偏钢灰、锈红、白墙与晴蓝几何天"
+        ],
+        "near": [
+          {
+            "id": "W0036",
+            "diff": "形而上画派多为古典拱廊、黄昏长影与神秘木偶；精确主义围绕现代美式工业建筑、明净清朗光线与极简平滑几何"
+          },
+          {
+            "id": "W0038",
+            "diff": "新客观主义热衷锐利冷峻地特写都市人物毛孔与讽刺社会世态；精确主义几乎无人物，专注平滑冷静的几何建筑"
+          }
+        ],
+        "from": "1920—1930年代，美国（希勒、德穆斯、克劳福德）",
+        "aliases": [
+          "立体现实主义",
+          "Cubist-Realism"
+        ],
+        "en": "Precisionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Precisionism",
+            "url": "https://en.wikipedia.org/wiki/Precisionism",
+            "says": "一战后美国现代艺术运动，以锐利轮廓、平滑无笔触表面及几何化方式描绘工厂、谷仓与现代城市建筑"
+          },
+          {
+            "title": "The Art Story：Precisionism",
+            "url": "https://www.theartstory.org/movement/precisionism/",
+            "says": "受立体主义启发，用精准直线与简化平面呈现冷静现代的美国工业景观"
+          },
+          {
+            "title": "Wiktionary：precisionism",
+            "url": "https://en.wiktionary.org/wiki/precisionism",
+            "says": "一战后美国兴起的现代派运动，将主体提炼为极简锐利的基本几何形态"
+          }
+        ],
+        "sourceKey": "G2702/精确主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "6ad342c955bd0ff607c8596e0e14a792a25a4b25fe648c743bf0c5724dddf245",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/新客观主义": {
+      "id": "W0038",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0038",
+        "name": "新客观主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0038",
+        "name": "新客观主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "以冷酷硬朗、近乎医学标本般的清晰焦距描绘都市人物的毛孔瑕疵与僵硬表情，抛弃柔光美化与情绪宣泄。",
+        "signs": [
+          "全图清晰对焦锐利，皮肤毛孔、胡茬与皱纹一览无余",
+          "硬朗平直的冷光照出瓷硬高光，几乎没有柔焦雾气",
+          "人物神态疏离僵硬或带尖锐讽刺感，姿态略显刻意",
+          "色彩沉冷浓艳偏青灰、暗红与蜡黄，边缘如同剪出"
+        ],
+        "near": [
+          {
+            "id": "W0016",
+            "diff": "19世纪现实主义偏朴实厚拙的泥土色调与劳动同情笔触；新客观主义笔触冰冷隐匿，聚焦魏玛都市讽刺与标本般锐利细节"
+          },
+          {
+            "id": "W0037",
+            "diff": "精确主义几乎不画人、主打无尘平滑工业建筑几何；新客观主义着力冷峻犀利地剖析人物面容、肢体与城市畸态"
+          }
+        ],
+        "from": "1920年代魏玛共和国时期，德国（迪克斯、格罗斯、沙德）",
+        "aliases": [
+          "Neue Sachlichkeit",
+          "新即物主义"
+        ],
+        "en": "New Objectivity",
+        "sources": [
+          {
+            "title": "Wikipedia：New Objectivity",
+            "url": "https://en.wikipedia.org/wiki/New_Objectivity",
+            "says": "1920年代德国反拨表现主义激情的写实艺术运动，以冷峻、无温情且锐利清晰的写实手法揭露社会现实"
+          },
+          {
+            "title": "The Art Story：Neue Sachlichkeit (New Objectivity)",
+            "url": "https://www.theartstory.org/movement/new-objectivity/",
+            "says": "一战后的德国魏玛艺术家转而采用冷静讽刺的清晰写实描绘战争创伤与当代都市腐朽"
+          },
+          {
+            "title": "Wiktionary：Neue Sachlichkeit",
+            "url": "https://en.wiktionary.org/wiki/Neue_Sachlichkeit",
+            "says": "20世纪上半叶德国反表现主义运动，提倡直接冷静地呈现客观事物本身"
+          }
+        ],
+        "sourceKey": "G2702/新客观主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "391e663401081fece75311f39aec1304e1569bf5116c6b0d1cdc88c35a393c77",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/漩涡主义": {
+      "id": "W0039",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0039",
+        "name": "漩涡主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0039",
+        "name": "漩涡主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "由锋利如刀刃的楔形、长三角与锯齿机械几何块围绕中心旋涡紧绷聚拢，配色暗沉硬朗如冷轧钢板。",
+        "signs": [
+          "密集出现尖锐狭长的楔形、锯齿与斜切角几何条块",
+          "所有斜线与几何块强烈向画面中央旋转聚拢成涡心",
+          "色调沉重偏黑灰、铁蓝、暗橙、深棕等金属工业色",
+          "造型极端刚硬锐利，几乎不见柔和圆弧或自然曲线"
+        ],
+        "near": [
+          {
+            "id": "W0030",
+            "diff": "未来主义常显露出多帧重叠残影与光速模糊；漩涡主义剔除残影雾化，靠如铁片般锋利的斜向几何块向心咬合"
+          },
+          {
+            "id": "W0029",
+            "diff": "立体主义相对平缓拆解静物与人像并保持静止均衡；漩涡主义呈高度锋利的机械攻击性并聚焦漩涡中心"
+          }
+        ],
+        "from": "1914—1918年，英国伦敦（温德姆·刘易斯、庞德）",
+        "aliases": [
+          "旋涡派"
+        ],
+        "en": "Vorticism",
+        "sources": [
+          {
+            "title": "Wikipedia：Vorticism",
+            "url": "https://en.wikipedia.org/wiki/Vorticism",
+            "says": "1914年英国短暂激进的现代艺术运动，结合立体主义几何与未来主义动感，以尖锐棱角和涡心能量构图著称"
+          },
+          {
+            "title": "The Art Story：Vorticism",
+            "url": "https://www.theartstory.org/movement/vorticism/",
+            "says": "颂扬机器时代的锋利能量与动态张力，用锯齿状硬边抽象向保守英国传统发起冲击"
+          },
+          {
+            "title": "Wiktionary：vorticism",
+            "url": "https://en.wiktionary.org/wiki/vorticism",
+            "says": "20世纪初英国现代派运动，融合机械工业意象与抽象几何漩涡构成"
+          }
+        ],
+        "sourceKey": "G2702/漩涡主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "f1a52200ba7adf6302012abc34af452eb703d83dbade323a92a5d66812f038ab",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2702/奥费主义": {
+      "id": "W0040",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0040",
+        "name": "奥费主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0040",
+        "name": "奥费主义",
+        "sub": "A03",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "由高饱和彩虹色同心圆盘、棱镜色弧与半透明交错色环铺成画面，放弃灰褐沉闷切面而呈现出旋转韵律感。",
+        "signs": [
+          "画面满布同心圆盘、彩虹扇弧与相互叠加的彩色环",
+          "极高饱和的红黄蓝橙绿紫光谱纯色并置交融",
+          "色环间形成半透明穿透与明亮冷暖色彩跃动",
+          "多为纯抽象色光韵律，偶见简化的塔楼或太阳轮廓"
+        ],
+        "near": [
+          {
+            "id": "W0029",
+            "diff": "早期立体主义多用灰褐赭石单色调拆解棱角切面；奥费主义彻底转为鲜亮彩虹同心圆盘与流动光谱韵律"
+          },
+          {
+            "id": "W0030",
+            "diff": "未来主义常用暗金属尖锐斜线与运动残影描绘机器速度；奥费主义以明亮抒情的圆形光谱色环营造音乐般和谐"
+          }
+        ],
+        "from": "约1912—1914年，法国巴黎（罗贝尔·德劳内、索尼娅·德劳内、库普卡）",
+        "aliases": [
+          "奥费立体主义",
+          "Orphic Cubism",
+          "Simultanism"
+        ],
+        "en": "Orphism",
+        "sources": [
+          {
+            "title": "Wikipedia：Orphism (art)",
+            "url": "https://en.wikipedia.org/wiki/Orphism_(art)",
+            "says": "1912年前后阿波利奈尔命名的立体主义彩色分支，专注于纯粹高饱和色彩平面、圆形光学对比与抽象韵律"
+          },
+          {
+            "title": "The Art Story：Orphism",
+            "url": "https://www.theartstory.org/movement/orphism/",
+            "says": "区别于单色灰暗的立体主义，奥费主义借由明亮韵律化的色环与色谱层级营造动感视觉体验"
+          },
+          {
+            "title": "Encyclopedia of Art：Orphism",
+            "url": "http://www.visual-arts-cork.com/history-of-art/orphism.htm",
+            "says": "阐述奥费主义（同时主义）如何利用彩虹色同心圆盘与色彩同时对比推动纯抽象艺术"
+          }
+        ],
+        "sourceKey": "G2702/奥费主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合"
+        }
+      },
+      "saw": "独立盲审通过：scan 14/14 0 error，倒序核查全 14 词具体可辨，联网实测 TheArtStory/Wikipedia/visual-arts-cork.com 共 4 处链接 HTTP 200 且义项吻合",
+      "text": "407da6b99366e3bd5b77ac06d957139fd8ddaab3bec72ada9b4be5fd558a2dd6",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:54"
+    },
+    "G2703/波普艺术": {
+      "id": "W0041",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0041",
+        "name": "波普艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0041",
+        "name": "波普艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "直接挪用商品包装、漫画或名人肖像，以高饱和平涂色块、粗黑轮廓与印刷网点网格重复呈现。",
+        "signs": [
+          "挪用商品包装、漫画格或名人肖像做主体",
+          "颜色平涂高饱和，常配红黄蓝纯色与荧光色",
+          "常见粗黑外轮廓与印刷半调网点肌理",
+          "同一图案常按网格重复拼排或丝网错位套印"
+        ],
+        "near": [
+          {
+            "id": "W0236",
+            "diff": "半调网点漫画服务连续故事分格与人物对白，波普艺术抽离单个商品或名人符号作装饰或反讽式重复呈现"
+          },
+          {
+            "id": "W0050",
+            "diff": "新波普转向当代卡通、塑料潮玩高光与亮漆质感，波普艺术保留报纸丝网印刷网点与扁平平面感"
+          }
+        ],
+        "from": "1950 年代中后期兴起于英国与美国，1960 年代盛行",
+        "aliases": [
+          "流行艺术",
+          "通俗艺术"
+        ],
+        "en": "Pop Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Pop art",
+            "url": "https://en.wikipedia.org/wiki/Pop_art",
+            "says": "1950 年代中后期兴起于英美，直接将广告、漫画和日常消费品图像引入绘画与版画，挑战传统高雅艺术"
+          },
+          {
+            "title": "TheArtStory：Pop Art",
+            "url": "https://www.theartstory.org/movement/pop-art/",
+            "says": "从大众媒体与流行文化中提取清晰可辨的日常图像，采用商业印刷平涂、网格重复与明快高饱和色彩"
+          }
+        ],
+        "sourceKey": "G2703/波普艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "cdfd568423076c19d658a05a0a8ad2f4bf1ab1842611819411d9226945e19bed",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/欧普艺术": {
+      "id": "W0042",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0042",
+        "name": "欧普艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0042",
+        "name": "欧普艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "用锐利密排的几何条纹、棋盘格或同心圆配合黑白或互补色强对比，让静止平面产生闪烁起伏错觉。",
+        "signs": [
+          "仅用密排条纹、棋盘格或同心圆几何图案",
+          "局部压缩或弯曲网格诱发视觉晃动与凹凸感",
+          "依赖黑白强反差或高纯度互补色并置碰撞",
+          "边界锐利精确，没有手绘笔触与具象人物"
+        ],
+        "near": [
+          {
+            "id": "W0517",
+            "diff": "光学幻觉泛指含双关图与不可能建筑等各类错觉图，欧普艺术专指 1960 年代兴起的纯抽象几何高对比动感画法"
+          },
+          {
+            "id": "W0511",
+            "diff": "几何抽象追求静态结构平衡与配色秩序，欧普艺术刻意用密排畸变图案刺激视网膜产生闪烁震颤"
+          }
+        ],
+        "from": "1960 年代盛行于欧洲与美国，1964 年由《时代》周刊正式定名",
+        "aliases": [
+          "光效应艺术",
+          "视错觉艺术"
+        ],
+        "en": "Op Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Op art",
+            "url": "https://en.wikipedia.org/wiki/Op_art",
+            "says": "又称光效应艺术，通过精确扭曲和操控抽象几何图形与高对比色彩制造视错觉与运动错觉，1960 年代风行"
+          },
+          {
+            "title": "TheArtStory：Op Art",
+            "url": "https://www.theartstory.org/movement/op-art/",
+            "says": "围绕人类视觉感知展开，以精密几何网格与强烈明暗色差在二维平面上诱发起伏、震动与深浅幻象"
+          }
+        ],
+        "sourceKey": "G2703/欧普艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "6e526fce409a61862e7b69d5d11e5384c44c0cd742be5105f8ecbe31c287ac96",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/极简主义": {
+      "id": "W0043",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0043",
+        "name": "极简主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0043",
+        "name": "极简主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "把画面删减到极少量基本几何形或单色块，配大片均匀留白与工业般平整表面，去掉一切装饰笔触。",
+        "signs": [
+          "全画仅由极少数方块、直线或单色大面构成",
+          "画面留出大片均匀空白或低饱和单色背景",
+          "表面平整冷峻，彻底去除手绘笔触与装饰纹样",
+          "常以等距重复的模块化几何单元整齐排布"
+        ],
+        "near": [
+          {
+            "id": "W0516",
+            "diff": "极简主义涵盖建筑感物体、立体块面与留白构图，极简抽象专指无任何具象指涉的极简平面抽象画"
+          },
+          {
+            "id": "W0044",
+            "diff": "色域绘画靠大片柔边晕染色面营造温暖包裹感，极简主义更强调冷峻克制的几何单元、大留白与工业平整"
+          }
+        ],
+        "from": "1960 年代初兴起于美国纽约，二战后欧美现代艺术重要流派",
+        "aliases": [
+          "极少主义",
+          "微模艺术"
+        ],
+        "en": "Minimalism",
+        "sources": [
+          {
+            "title": "Wikipedia：Minimalism",
+            "url": "https://en.wikipedia.org/wiki/Minimalism",
+            "says": "二战后兴起于西方，主张把作品削减到最基本的几何形态与材料本身，尽量消除艺术家个人主观介入与多余装饰"
+          },
+          {
+            "title": "TheArtStory：Minimalism",
+            "url": "https://www.theartstory.org/movement/minimalism/",
+            "says": "1960 年代初兴起于纽约，舍弃情绪化笔触与叙事，采用规整工业几何形状、单色平面与重复单元构建克制画面"
+          }
+        ],
+        "sourceKey": "G2703/极简主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "00e0ca893e3288d857d666faf39e9d882bc9dd7695e80286de5bfe609c394494",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/色域绘画": {
+      "id": "W0044",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0044",
+        "name": "色域绘画",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0044",
+        "name": "色域绘画",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "几块大面积纯净色面铺满画幅，边缘常柔和渗染过渡，去掉前景主体与激烈笔触，纯靠大片色彩并置。",
+        "signs": [
+          "几块大面积纯净色面几乎铺满整张画幅",
+          "色块边缘常呈柔和渗染或模糊呼吸过渡",
+          "画面扁平展开，没有前景物体与远景透视",
+          "避开激烈泼洒滴流，靠大片色彩并置营造包裹感"
+        ],
+        "near": [
+          {
+            "id": "W0045",
+            "diff": "硬边绘画用刀切般锐利边界隔开不透明平涂色块，色域绘画常见边缘柔和晕染、薄涂渗入画布的氛围层叠"
+          },
+          {
+            "id": "W0028",
+            "diff": "抽象表现主义里的行动绘画布满泼洒滴流与粗犷笔触，色域绘画弱化动作痕迹而以大面积平静色面为主"
+          }
+        ],
+        "from": "1940 年代末至 1950 年代兴起于美国纽约",
+        "aliases": [
+          "色场绘画",
+          "大色域抽象"
+        ],
+        "en": "Color Field painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Color field",
+            "url": "https://en.wikipedia.org/wiki/Color_field",
+            "says": "1940 至 1950 年代兴起于纽约的抽象绘画风格，核心是大面积平坦或渗染的纯净色面铺满画布，摒弃传统图底区分"
+          },
+          {
+            "title": "TheArtStory：Color Field Painting",
+            "url": "https://www.theartstory.org/movement/color-field-painting/",
+            "says": "由罗斯科、纽曼与斯蒂尔开创，有别于强调激烈手势的行动绘画，以大面积纯净色域和柔和边界营造静谧冥想感"
+          }
+        ],
+        "sourceKey": "G2703/色域绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "ad9eca462ecad557b0b09898dc9fc928177f3e1f7c080e2c3a2c7d26f6f0756b",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/硬边绘画": {
+      "id": "W0045",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0045",
+        "name": "硬边绘画",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0045",
+        "name": "硬边绘画",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "用刀切般锋利的直线或清晰弧线分隔大块不透明平涂纯色，完全抹除手绘笔触与色彩渐变。",
+        "signs": [
+          "抽象色块之间以锋利直线或清晰弧线直接相接",
+          "每个色块均为均匀不透明平涂，没有渐变过渡",
+          "表面彻底消除可见手绘笔触与颜料厚涂肌理",
+          "色块数量克制，靠干净几何边线形成强烈色差"
+        ],
+        "near": [
+          {
+            "id": "W0044",
+            "diff": "色域绘画的色块边缘常柔和晕开且薄涂透底，硬边绘画的色块边缘如胶带遮挡般锐利且不透明"
+          },
+          {
+            "id": "W0511",
+            "diff": "几何抽象允许带手绘笔触、明暗渐变或立体穿插，硬边绘画严格保持平坦无笔触、无渐变与锐利边线"
+          }
+        ],
+        "from": "1950 年代末至 1960 年代兴起于美国加州与纽约，1959 年由朱尔斯·兰斯纳命名",
+        "aliases": [
+          "硬边抽象",
+          "硬边画派"
+        ],
+        "en": "Hard-edge painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Hard-edge painting",
+            "url": "https://en.wikipedia.org/wiki/Hard-edge_painting",
+            "says": "特点是相邻色块之间出现毫不妥协的清晰突变边界，每个区域通常由单一均匀不变的纯色覆盖"
+          },
+          {
+            "title": "TheArtStory：Hard-edge Painting",
+            "url": "https://www.theartstory.org/movement/hard-edge-painting/",
+            "says": "1950 年代末至 1960 年代的抽象流派，结合清晰的几何构图与大块饱满纯色，刻意消除个人笔触与柔和过渡"
+          }
+        ],
+        "sourceKey": "G2703/硬边绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "c04faed1db486387e1ecb13c29ca0475b86775bfab477c2ff9e496561d87c935",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/照相写实主义": {
+      "id": "W0046",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0046",
+        "name": "照相写实主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0046",
+        "name": "照相写实主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "冷静客观地逐像素摹写单张照片，忠实保留镜头浅景深虚化、玻璃金属反光与日常街景快照构图。",
+        "signs": [
+          "忠实还原单张照片的平实视角与镜头浅景深虚化",
+          "细致描摹橱窗玻璃、镀铬车身与路面的复杂倒影",
+          "常见城市街景、快餐店、霓虹灯与汽车等日常题材",
+          "整体冷静克制，保留胶片快照的平光与随意裁切感"
+        ],
+        "near": [
+          {
+            "id": "W0047",
+            "diff": "照相写实主义忠于照片本身的平实视角与光学局限，超写实主义进一步加入超越镜头的微距纹理与戏剧化情绪叙事"
+          },
+          {
+            "id": "W0102",
+            "diff": "细腻写实油画遵循肉眼透视与传统柔化布光，照相写实主义刻意复刻相机镜头焦外虚化、闪光高光与快照构图"
+          }
+        ],
+        "from": "1960 年代末至 1970 年代初兴起于美国，由路易斯·K·迈泽尔于 1969 年命名",
+        "aliases": [
+          "摄影写实主义",
+          "超级写实主义"
+        ],
+        "en": "Photorealism",
+        "sources": [
+          {
+            "title": "Wikipedia：Photorealism",
+            "url": "https://en.wikipedia.org/wiki/Photorealism",
+            "says": "起源于 1960 年代末美国的艺术流派，艺术家直接研究照片并以绘画等媒介尽可能客观精确地复现照片中的光学信息"
+          },
+          {
+            "title": "TheArtStory：Photorealism",
+            "url": "https://www.theartstory.org/movement/photorealism/",
+            "says": "常将照片投影到画布上精确描摹，题材集中于美国日常街景、汽车、橱窗与金属反光，语调冷峻客观、隐去笔触"
+          }
+        ],
+        "sourceKey": "G2703/照相写实主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "bd4ff867ccb2a15752f23ce0c72955c9ed58c364e7db414e7b32f9d77d1e3453",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/超写实主义": {
+      "id": "W0047",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0047",
+        "name": "超写实主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0047",
+        "name": "超写实主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "variant",
+        "rev": 2,
+        "say": "在照片级逼真基础上进一步放大皮肤毛孔、水珠与绒毛等微距细节，配戏剧光影制造比照片更锐利的拟真画面。",
+        "signs": [
+          "放大刻画皮肤毛孔、水珠反光与单根绒毛微距细节",
+          "全画清晰度极高，甚至超出普通单镜头景深范围",
+          "光影对比与特写构图带有明显情绪张力或叙事氛围",
+          "表面质感极其逼真，刻意制造比实拍更立体的错觉"
+        ],
+        "near": [
+          {
+            "id": "W0046",
+            "diff": "照相写实主义冷漠复刻单张快照及其光学模糊，超写实主义用超微距锐利细节和戏剧布光营造比现实更逼真的模拟感"
+          },
+          {
+            "id": "W0301",
+            "diff": "超写实数字绘画限定数字笔刷软件创作流程，超写实主义涵盖传统油画、铅笔与硅胶雕塑等跨媒介当代流派"
+          }
+        ],
+        "from": "1973 年法语定名于欧洲，2000 年代初在欧美作为独立当代分支兴盛",
+        "aliases": [
+          "高度写实主义",
+          "超拟真艺术"
+        ],
+        "en": "Hyperrealism",
+        "sources": [
+          {
+            "title": "Wikipedia：Hyperrealism (visual arts)",
+            "url": "https://en.wikipedia.org/wiki/Hyperrealism_(visual_arts)",
+            "says": "发展自照相写实主义的绘画与雕塑流派，不限于机械复制照片，而是借高分辨率参考叠加更细腻纹理与情感叙事创造拟真现实"
+          },
+          {
+            "title": "Art in Context：Hyperrealism Art",
+            "url": "https://artincontext.org/hyperrealism-art/",
+            "says": "介绍超写实主义在照相写实基础上强化光线、阴影与皮肤水珠等超微细节，借戏剧化构图传达情绪与社会隐喻"
+          }
+        ],
+        "to": "W0046",
+        "why": "由照相写实主义演进出的当代分支，同样以照片级拟真为基础，但明确多出超微距锐利纹理与情绪化戏剧布光这一核心视觉特征。",
+        "sourceKey": "G2703/超写实主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "1591a74a417a780fc13e63a7730720b447fb2fcffbf864b9c6d20a20cdef7580",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/新表现主义": {
+      "id": "W0048",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0048",
+        "name": "新表现主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0048",
+        "name": "新表现主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "用粗野厚重的堆涂笔触和浓烈暗沉或刺目撞色，直接画回扭曲变形的具象人物与象征意象。",
+        "signs": [
+          "颜料厚重粗犷地堆涂，满布急促刷痕与刮擦肌理",
+          "重新画回清晰可辨但剧烈扭曲的人物或动物形象",
+          "色彩深沉阴郁或生猛刺眼，常杂以焦黑粗重轮廓",
+          "画面尺幅宏大粗粝，偶见碎瓷或粗布等拼贴肌理"
+        ],
+        "near": [
+          {
+            "id": "W0027",
+            "diff": "20 世纪初表现主义油彩相对轻薄且构图紧凑，新表现主义笔触更厚重粗野、尺幅宏大且常融合拼贴与涂鸦感"
+          },
+          {
+            "id": "W0028",
+            "diff": "抽象表现主义彻底放弃具象物体只留抽象笔触，新表现主义强烈回归可辨认的人体、肖像与历史象征物"
+          }
+        ],
+        "from": "1970 年代末至 1980 年代盛行于德国、意大利与美国",
+        "aliases": [
+          "德国新表现主义",
+          "超前卫艺术"
+        ],
+        "en": "Neo-expressionism",
+        "sources": [
+          {
+            "title": "Wikipedia：Neo-expressionism",
+            "url": "https://en.wikipedia.org/wiki/Neo-expressionism",
+            "says": "1970 年代末兴起的绘画与雕塑风格，以强烈主观情绪、粗犷用笔、鲜明对比色和回归扭曲具象人物为显著标志"
+          },
+          {
+            "title": "TheArtStory：Neo-Expressionism",
+            "url": "https://www.theartstory.org/movement/neo-expressionism/",
+            "says": "作为对冷峻极简主义与观念艺术的反拨，德国新野兽派与美意画家复兴厚涂粗糙笔触、具象题材与浓烈情感色彩"
+          }
+        ],
+        "sourceKey": "G2703/新表现主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "ce162cd95cc1d32948177bf2c8ae3e9b8a3a1882649945a5a1069c2b81fc57d2",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2703/观念艺术": {
+      "id": "W0049",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0049",
+        "name": "观念艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0049",
+        "name": "观念艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1960 年代中后期兴起于欧美",
+        "aliases": [
+          "概念艺术"
+        ],
+        "en": "Conceptual Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Conceptual art",
+            "url": "https://en.wikipedia.org/wiki/Conceptual_art",
+            "says": "观念艺术将作品背后的想法与概念置于传统审美、技法和物质形态之上，外观形式本身没有固定限制"
+          },
+          {
+            "title": "TheArtStory：Conceptual Art",
+            "url": "https://www.theartstory.org/movement/conceptual-art/",
+            "says": "观念艺术是松散的多元倾向而非统一画风，作品可以是纯文字说明书、现成品、地图、照片记录或空白空间"
+          }
+        ],
+        "why": "已核查 Wikipedia、TheArtStory 与古根海姆美术馆辞典：观念艺术的核心是以概念取代固定视觉样式，作品从纯文字卡片到现成品装置画面千差万别，不存在统一可辨认的画面风格，无法作为生图画法词条；且 18 个视频制作领域中亦无对应专类可移入。",
+        "sourceKey": "G2703/观念艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 9/9 0 error，倒序核查无变糙，联网实测 TheArtStory/ArtInContext/Wikipedia 均 HTTP 200 且义项吻合；确认 W0047 超写实主义归照相写实主义变体、W0049 观念艺术判证据不足均合理",
+      "text": "7e51ec29a6293574fb8f073c666a7f9be47487311b33a584b260bd743e143f5a",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:55"
+    },
+    "G2704/新波普艺术": {
+      "id": "W0050",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0050",
+        "name": "新波普艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0050",
+        "name": "新波普艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "variant",
+        "rev": 2,
+        "say": "延续波普消费符号，但转向抛光塑料玩具、镜面金属与二次元卡通造型，配色如糖果般明亮甜腻。",
+        "signs": [
+          "挪用当代潮玩、气球动物、卡通角色与消费徽标",
+          "表面常见抛光塑料、镜面不锈钢或亮漆光滑高光",
+          "配色甜腻高饱和，高频出现糖果粉、荧光青与明黄",
+          "轮廓圆润光滑，彻底脱离早期报纸粗网点印刷感"
+        ],
+        "near": [
+          {
+            "id": "W0041",
+            "diff": "波普艺术依赖 1960 年代粗黑漫画线与报纸丝网网点，新波普采用当代光滑塑料高光、二次元扁平与糖果亮色"
+          },
+          {
+            "id": "W0051",
+            "diff": "低俗艺术偏向暗黑怪诞的地下漫画与古典油画厚重罩染，新波普更明亮甜美、呈现工业玩具或商业潮牌光泽"
+          }
+        ],
+        "from": "1980 至 1990 年代兴起于美国、日本与欧洲（代表如杰夫·昆斯、村上隆）",
+        "aliases": [
+          "后波普艺术",
+          "新流行艺术"
+        ],
+        "en": "Neo-Pop",
+        "sources": [
+          {
+            "title": "Wikipedia：Neo-pop",
+            "url": "https://en.wikipedia.org/wiki/Neo-pop",
+            "says": "1980 至 1990 年代兴起的后现代艺术运动，复兴并演进 1950 年代波普的商业与媚俗符号，大量引入当代卡通与消费品光泽造型"
+          },
+          {
+            "title": "TheArtStory：Neo-Pop",
+            "url": "https://www.theartstory.org/movement/neo-pop/",
+            "says": "在 1980 年代全球化媒体与品牌文化背景下重构波普语言，融合亮面塑料、动漫美学与名人商业符号"
+          }
+        ],
+        "to": "W0041",
+        "why": "在波普艺术挪用大众消费符号的基础上演进出的当代分支，核心视觉差异是抛弃报纸网点转用潮玩亮面光泽与二次元卡通造型。",
+        "sourceKey": "G2704/新波普艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "e7b907bd440ded6c60353df52712d54922ef9335a9fbeaf3db514e454efdb3f8",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/低俗艺术": {
+      "id": "W0051",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0051",
+        "name": "低俗艺术",
+        "en": "Lowbrow",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0051",
+        "name": "低俗艺术",
+        "en": "Lowbrow Art",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "用精细写实的古典油画罩染或光滑喷绘技法，描绘大眼娃娃、怪诞卡通生物与荒诞反讽的地下流行符号。",
+        "signs": [
+          "大眼娃娃、怪诞卡通生物或复古玩偶占据画面主角",
+          "采用精细油画罩染或光滑喷绘塑造圆润立体体积",
+          "混搭地下漫画、纹身、改装车与马戏团等亚文化符号",
+          "整体兼具甜美童趣与怪异黑色幽默的反讽梦境感"
+        ],
+        "near": [
+          {
+            "id": "W0035",
+            "diff": "经典超现实主义偏重肃穆潜意识梦境与荒原哲学意象，低俗艺术大量借用美式地下漫画、大眼卡通与恶搞流行符号"
+          },
+          {
+            "id": "W0050",
+            "diff": "新波普画风干净光鲜偏商业潮玩感，低俗艺术充满反主流暗黑童话、荒诞畸形趣味与手绘油画厚实细节"
+          }
+        ],
+        "from": "1960 年代末至 1970 年代末兴起于美国加州洛杉矶，1979 年由罗伯特·威廉姆斯命名",
+        "aliases": [
+          "波普超现实主义",
+          "Lowbrow",
+          "通俗超现实主义"
+        ],
+        "sources": [
+          {
+            "title": "Wikipedia：Lowbrow (art movement)",
+            "url": "https://en.wikipedia.org/wiki/Lowbrow_(art_movement)",
+            "says": "起源于洛杉矶的地下视觉艺术运动，根植地下漫画、朋克、纹身与改装车文化，又常被称为波普超现实主义，充满反讽幽默"
+          },
+          {
+            "title": "WikiArt：Pop Surrealism",
+            "url": "https://www.wikiart.org/en/artists-by-art-movement/pop-surrealism",
+            "says": "收录马克·莱登等代表画家的波普超现实主义/低俗艺术作品集，呈现精致写实油画技法与怪诞大眼流行符号的结合"
+          },
+          {
+            "title": "La Luz de Jesus Gallery：About",
+            "url": "https://laluzdejesus.com/about/",
+            "says": "1986 年创立于洛杉矶，作为低俗艺术与波普超现实主义的重要发源展场长期推动地下漫画、复古流行与怪诞绘画"
+          }
+        ],
+        "sourceKey": "G2704/低俗艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "4cd0a6ccf9c91c496ee1ef0b88311f391a02e4784b1de651cc00554dbdbc973d",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/波普超现实主义": {
+      "id": "W0052",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0052",
+        "name": "波普超现实主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0052",
+        "name": "波普超现实主义",
+        "sub": "A04",
+        "axis": "school",
+        "state": "alias",
+        "rev": 2,
+        "from": "1990 年代起于美国作为低俗艺术的通称流行",
+        "en": "Pop Surrealism",
+        "sources": [
+          {
+            "title": "Wikipedia：Lowbrow (art movement)（Pop surrealism 重定向页）",
+            "url": "https://en.wikipedia.org/wiki/Lowbrow_(art_movement)",
+            "says": "维基百科 Pop surrealism 词条直接重定向至 Lowbrow (art movement)，明确说明两者是同一场洛杉矶艺术运动的两个名称"
+          },
+          {
+            "title": "WikiArt：Pop Surrealism",
+            "url": "https://www.wikiart.org/en/artists-by-art-movement/pop-surrealism",
+            "says": "艺术史数据库将波普超现实主义与低俗艺术对应同一批核心艺术家与怪诞卡通精细油画作品，画面上无法切分出两套画法"
+          }
+        ],
+        "to": "W0051",
+        "why": "与低俗艺术（Lowbrow Art）指向完全同一场起源于洛杉矶的艺术运动，1990 年代因 Lowbrow 带贬义而改称波普超现实主义，遮住名称画面无法区分。",
+        "sourceKey": "G2704/波普超现实主义",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "fe6ebf6a0c598f7295f649503e60cede9d975842cd3c92b0fd2d5a7e05345bab",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/街头艺术": {
+      "id": "W0053",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0053",
+        "name": "街头艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0053",
+        "name": "街头艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "画在粗糙砖墙或街角设施上的具象图像与隐喻画面，常用镂空模板喷绘、贴纸拼贴与巨幅壁画。",
+        "signs": [
+          "以粗糙砖墙、水泥墙或卷帘门等户外墙面为底",
+          "常见高对比镂空模板喷绘、贴纸或大张拼贴海报",
+          "以具象人物、动物或社会讽刺图像为视觉主角",
+          "保留喷漆边缘雾化、流挂与墙面斑驳剥落痕迹"
+        ],
+        "near": [
+          {
+            "id": "W0054",
+            "diff": "涂鸦艺术以变形英文签名、泡泡字与狂野体字母为核心，街头艺术以具象图像、模板人物和公众可读的社会隐喻为主"
+          },
+          {
+            "id": "W0447",
+            "diff": "墨西哥壁画多为公共建筑内严肃厚重的历史史诗群像，街头艺术偏户外粗糙墙面、模板喷绘与当代讽刺幽默"
+          }
+        ],
+        "from": "1970 至 1980 年代从纽约与欧洲城市街区演化兴起，2000 年代风靡全球",
+        "aliases": [
+          "城市街头艺术",
+          "公共空间壁画艺术"
+        ],
+        "en": "Street Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Street art",
+            "url": "https://en.wikipedia.org/wiki/Street_art",
+            "says": "指创作于户外公共墙面与城市空间的视觉艺术，常用模板喷绘、贴纸、麦糊海报和壁画，区别于以文字签名为核心的传统涂鸦"
+          },
+          {
+            "title": "TheArtStory：Street and Graffiti Art",
+            "url": "https://www.theartstory.org/movement/street-art/",
+            "says": "梳理公共空间街头艺术如何从早期签名演化出模板图像、巨幅壁画与贴纸，借助城市墙面载体面向大众传递图形信息"
+          }
+        ],
+        "sourceKey": "G2704/街头艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "51e2538fda9fdc99bc2ee7936211375c06abf1df7d88c378f8ac913081c3639d",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/涂鸦艺术": {
+      "id": "W0054",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0054",
+        "name": "涂鸦艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0054",
+        "name": "涂鸦艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "own",
+        "rev": 2,
+        "say": "用喷漆在墙面或车厢上绘制变形英文签名、泡泡字或交错狂野体字母，配粗黑描边、立体阴影与滴漆雾感。",
+        "signs": [
+          "以变形英文签名、泡泡字或交错狂野体字母为主角",
+          "字母带粗黑外描边、厚重立体投影与亮白高光条",
+          "喷漆色块高饱和撞色，带雾化渐变与颜料滴落痕迹",
+          "直接覆于城市砖墙、地铁车厢或户外粗糙墙体上"
+        ],
+        "near": [
+          {
+            "id": "W0053",
+            "diff": "街头艺术以具象人物、镂空模板图像与叙事壁画为主，涂鸦艺术核心是高度风格化的喷漆字母与个人签名造型"
+          },
+          {
+            "id": "W0041",
+            "diff": "波普艺术在干净画布上印制消费符号与规则网点，涂鸦艺术以户外粗糙墙体为底、用喷漆徒手构建扭曲立体字块"
+          }
+        ],
+        "from": "1960 年代末至 1970 年代兴起于美国费城与纽约地铁文化",
+        "aliases": [
+          "街头涂鸦",
+          "喷漆涂鸦"
+        ],
+        "en": "Graffiti Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Graffiti",
+            "url": "https://en.wikipedia.org/wiki/Graffiti",
+            "says": "现代涂鸦艺术兴起于 1960 至 1970 年代美国城市与嘻哈文化，以喷漆在公共墙面和列车上创作风格化文字标签与复杂字母造型为核心"
+          },
+          {
+            "title": "TheArtStory：Street and Graffiti Art",
+            "url": "https://www.theartstory.org/movement/street-art/",
+            "says": "记载 1960 至 1970 年代纽约、费城和洛杉矶的早期涂鸦写手如何在城市景观中喷涂个人名字签名并发展出标志性喷漆字体美学"
+          }
+        ],
+        "sourceKey": "G2704/涂鸦艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "f5a6e6a623c225cb06650d5bcfebba95eb33b646054e63c1396e406d6ef2d6a1",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/数字艺术": {
+      "id": "W0055",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0055",
+        "name": "数字艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0055",
+        "name": "数字艺术",
+        "sub": "A04",
+        "axis": "medium",
+        "state": "doubt",
+        "rev": 2,
+        "from": "1960 年代起随计算机技术发展逐步形成",
+        "aliases": [
+          "数码艺术",
+          "电脑艺术"
+        ],
+        "en": "Digital Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Digital art",
+            "url": "https://en.wikipedia.org/wiki/Digital_art",
+            "says": "指任何将数字技术作为创作或呈现手段的艺术作品总称，涵盖数字绘画、三维建模、像素艺术、互动装置等截然不同的形态"
+          },
+          {
+            "title": "TheArtStory：Digital Art",
+            "url": "https://www.theartstory.org/movement/digital-art/",
+            "says": "说明数字艺术是跨流派的广义创作媒介范畴而非单一画风，包含从照片合成、矢量设计到生成动画在内的全部数字作品"
+          }
+        ],
+        "why": "已核查 Wikipedia 与 TheArtStory：数字艺术是按计算机创作媒介划分的上位总称，包含数字厚涂、像素艺术、矢量插画、三维渲染等画面完全不同的样式，无法提炼出单一可辨认的画面风格，库内 F01–F03 已拆分为具体子画法。",
+        "sourceKey": "G2704/数字艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "e034bef74575fbab9e2c8aeaf59b7d606cce6f814da0249a265087939e4122a8",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/生成艺术": {
+      "id": "W0056",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0056",
+        "name": "生成艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0056",
+        "name": "生成艺术",
+        "sub": "A04",
+        "axis": "tech",
+        "state": "moved",
+        "rev": 2,
+        "from": "1950 至 1960 年代随算法绘图与计算机艺术兴起",
+        "aliases": [
+          "程序生成艺术"
+        ],
+        "en": "Generative Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Generative art",
+            "url": "https://en.wikipedia.org/wiki/Generative_art",
+            "says": "指借助非人工的自主规则系统或算法程序独立决定作品特征而生成的艺术，横跨动态代码、声音、装置与图形"
+          },
+          {
+            "title": "Artnome：Why Love Generative Art?",
+            "url": "https://www.artnome.com/news/2018/8/8/why-love-generative-art",
+            "says": "指出生成艺术的核心在于艺术家编写算法规则交由计算机自主运行生成，属于创意编程与程序化创作方法而非单一静态画风"
+          }
+        ],
+        "dest": "16",
+        "why": "生成艺术界定的是借助自主算法与程序规则自动产出的创作机制，大量作品依赖实时运行与动态演算；具体静态图形画法在 K02 已细分为分形艺术、流场艺术等，上位概念应归入领域 16「程序化视频与创意编程」。",
+        "sourceKey": "G2704/生成艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "2e1876d0c80022f32945c0978566b915d1bdb4fc5d0be613b4a6a5113941d340",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
+    },
+    "G2704/故障艺术": {
+      "id": "W0057",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0057",
+        "name": "故障艺术",
+        "sub": "A04",
+        "axis": "school",
+        "state": "raw",
+        "also": [
+          "K03"
+        ]
+      },
+      "after": {
+        "id": "W0057",
+        "name": "故障艺术",
+        "also": [
+          "K03"
+        ],
+        "sub": "A04",
+        "axis": "mood",
+        "state": "own",
+        "rev": 2,
+        "say": "刻意制造或模拟数字与模拟信号损坏，让画面布满红绿蓝通道错位、横向撕裂条纹、压缩色块与像素拉丝。",
+        "signs": [
+          "画面出现红绿蓝三色通道水平或斜向错位重影",
+          "主体被横向撕裂条纹、错位切片或失真带打断",
+          "夹杂压缩马赛克噪块、像素垂直拉丝与扫描横线",
+          "保留原图像大致轮廓却呈现明显的编码损坏感"
+        ],
+        "near": [
+          {
+            "id": "W0487",
+            "diff": "Glitchcore 是叠满霓虹贴纸、二次元拼贴与高频荧光杂讯的网感亚文化美学，故障艺术专注图像数据损坏与信号撕裂本身"
+          },
+          {
+            "id": "W0539",
+            "diff": "色差错位仅做单一红蓝边缘偏移，故障艺术综合了画面横条撕裂、马赛克错块、像素拉丝与通道错位多种损坏痕迹"
+          }
+        ],
+        "from": "1970 年代末源于模拟电视与早期电脑实验，2000 年代起形成独立数字美学",
+        "aliases": [
+          "错位故障艺术",
+          "数据故障美学"
+        ],
+        "en": "Glitch Art",
+        "sources": [
+          {
+            "title": "Wikipedia：Glitch art",
+            "url": "https://en.wikipedia.org/wiki/Glitch_art",
+            "says": "将数字或模拟电子错误用作审美手段，通过破坏图像文件数据、干扰视频编码或操控硬件电路产生撕裂、色块与错位视觉"
+          },
+          {
+            "title": "Monoskop：Glitch",
+            "url": "https://monoskop.org/Glitch_art",
+            "says": "媒体艺术研究辞典将故障艺术界定为围绕数据弯曲、电路改装与信号失效展开的视听美学实践，强调暴露介质本身痕迹"
+          }
+        ],
+        "sourceKey": "G2704/故障艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-26",
+          "how": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理"
+        }
+      },
+      "saw": "独立盲审通过：scan 8/8 0 error，倒序核查无变糙，联网实测 WikiArt/LaLuzDeJesus/Artnome/Monoskop/Wikipedia 均 HTTP 200 且 Pop_surrealism 重定向 Lowbrow 实锤；确认 W0050 变体、W0052 别名、W0055 证据不足、W0056 移至领域16 均合理",
+      "text": "17aa81973e96dec86539eae54f924edd02f19179e9b12417491abd52b89ca025",
+      "batch": 27,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T18:46:56"
     }
   }
 }

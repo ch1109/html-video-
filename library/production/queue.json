@@ -44,6 +44,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "27": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -787,6 +792,245 @@
           "target": "W0018",
           "name": "象征主义",
           "sub": "A01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2701",
+      "batch": 27,
+      "type": "term",
+      "lib": "",
+      "title": "印象派及其衍生",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0019",
+          "name": "印象主义",
+          "sub": "A02"
+        },
+        {
+          "target": "W0020",
+          "name": "新印象主义",
+          "sub": "A02"
+        },
+        {
+          "target": "W0021",
+          "name": "后印象主义",
+          "sub": "A02"
+        },
+        {
+          "target": "W0022",
+          "name": "点彩主义",
+          "sub": "A02"
+        },
+        {
+          "target": "W0023",
+          "name": "分色主义",
+          "sub": "A02"
+        },
+        {
+          "target": "W0024",
+          "name": "综合主义",
+          "sub": "A02"
+        },
+        {
+          "target": "W0025",
+          "name": "纳比派",
+          "sub": "A02"
+        },
+        {
+          "target": "W0026",
+          "name": "野兽派",
+          "sub": "A02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2702",
+      "batch": 27,
+      "type": "term",
+      "lib": "",
+      "title": "现代主义艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0027",
+          "name": "表现主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0028",
+          "name": "抽象表现主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0029",
+          "name": "立体主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0030",
+          "name": "未来主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0031",
+          "name": "构成主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0032",
+          "name": "至上主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0033",
+          "name": "风格派",
+          "sub": "A03"
+        },
+        {
+          "target": "W0034",
+          "name": "达达主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0035",
+          "name": "超现实主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0036",
+          "name": "形而上画派",
+          "sub": "A03"
+        },
+        {
+          "target": "W0037",
+          "name": "精确主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0038",
+          "name": "新客观主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0039",
+          "name": "漩涡主义",
+          "sub": "A03"
+        },
+        {
+          "target": "W0040",
+          "name": "奥费主义",
+          "sub": "A03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2703",
+      "batch": 27,
+      "type": "term",
+      "lib": "",
+      "title": "现代与当代艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0041",
+          "name": "波普艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0042",
+          "name": "欧普艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0043",
+          "name": "极简主义",
+          "sub": "A04"
+        },
+        {
+          "target": "W0044",
+          "name": "色域绘画",
+          "sub": "A04"
+        },
+        {
+          "target": "W0045",
+          "name": "硬边绘画",
+          "sub": "A04"
+        },
+        {
+          "target": "W0046",
+          "name": "照相写实主义",
+          "sub": "A04"
+        },
+        {
+          "target": "W0047",
+          "name": "超写实主义",
+          "sub": "A04"
+        },
+        {
+          "target": "W0048",
+          "name": "新表现主义",
+          "sub": "A04"
+        },
+        {
+          "target": "W0049",
+          "name": "观念艺术",
+          "sub": "A04"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2704",
+      "batch": 27,
+      "type": "term",
+      "lib": "",
+      "title": "现代与当代艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0050",
+          "name": "新波普艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0051",
+          "name": "低俗艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0052",
+          "name": "波普超现实主义",
+          "sub": "A04"
+        },
+        {
+          "target": "W0053",
+          "name": "街头艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0054",
+          "name": "涂鸦艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0055",
+          "name": "数字艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0056",
+          "name": "生成艺术",
+          "sub": "A04"
+        },
+        {
+          "target": "W0057",
+          "name": "故障艺术",
+          "sub": "A04"
         }
       ],
       "who": "Antigravity"
