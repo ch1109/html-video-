@@ -58,15 +58,19 @@ export function openZoomDialog(url, alt, caption = "") {
 export function renderV2PrimaryStage(host, store, toast, o = {}) {
   stopAllMedia(host);
   const { state, profile } = store, item = store.getViewingCase(), type = o.view?.type || "", redraw = o.redraw || (() => renderV2PrimaryStage(host, store, toast, o));
+  const hasViewLack = Boolean(o.view?.lack);
   const sampleCandidate = item && item.styleId === profile.id ? (item.sample || store.live) : null;
   if (profile.mode === "sound" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T09" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T10" && profile.story) { host.__lk2StageStop = VIEWS.T10.mount(host, { profile }); return; }
   if (type === "T02" && VIEWS.T02.ready(item, profile)) { host.__lk2StageStop = VIEWS.T02.mount(host, { item, profile }); return; }
   if (profile.mode === "text" || !item) return textStage(host, profile);
-  if (type === "T05" || item.mediaType === "before_after") { host.__lk2StageStop = VIEWS.T05.mount(host, { item, profile, onZoom: openZoomDialog }); return; }
+  if (item.mediaType === "before_after" || (type === "T05" && item.mediaType === "image")) {
+    host.__lk2StageStop = VIEWS.T05.mount(host, { item, profile, onZoom: openZoomDialog, hasViewLack });
+    return;
+  }
   if (type === "T11" && sampleCandidate?.interactive) {
-    host.__lk2StageStop = VIEWS.T11.mount(host, { item, profile, state, live: sampleCandidate, base: { src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments }, toast, redraw });
+    host.__lk2StageStop = VIEWS.T11.mount(host, { item, profile, state, live: sampleCandidate, base: { src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments }, toast, redraw, hasViewLack });
     return;
   }
   if (item.mediaType === "image") {
@@ -84,12 +88,12 @@ export function renderV2PrimaryStage(host, store, toast, o = {}) {
     onTime: (t) => { (state.at ||= {})[item.id] = t; }, onRange: o.onRange,
   };
   const one = VIEWS[type === "T04" || item.mediaType === "ab_video" ? "T04" : type];
-  if (type === "T12" && VIEWS.T12.ready(item, profile, sampleCandidate)) {
+  if (type === "T12" && state.stageMode === "live" && VIEWS.T12.ready(item, profile, sampleCandidate)) {
     host.__lk2StageStop = VIEWS.T12.mount(host, { store, item, profile, state, live: sampleCandidate, base, toast, redraw });
     return;
   }
-  if (one?.ready?.(item, profile, liveForView) && (type === "T04" || state.stageMode !== "live")) {
-    host.__lk2StageStop = one.mount(host, { item, profile, state, live: liveForView, base, toast, redraw, onZoom: openZoomDialog });
+  if (type !== "T05" && type !== "T12" && one?.ready?.(item, profile, liveForView) && (type === "T04" || state.stageMode !== "live")) {
+    host.__lk2StageStop = one.mount(host, { item, profile, state, live: liveForView, base, toast, redraw, onZoom: openZoomDialog, hasViewLack });
   } else if (live && state.stageMode === "live") {
     host.__lk2StageStop = mountLive(host, { store, toast, item, redraw, type });
     return;
@@ -453,8 +457,11 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
     playSync();
   });
 
+  const endScrub = () => { scrubbing = false; };
   scrub.addEventListener("pointerdown", () => { scrubbing = true; });
-  scrub.addEventListener("pointerup", () => { scrubbing = false; });
+  window.addEventListener("pointerup", endScrub);
+  window.addEventListener("pointercancel", endScrub);
+  window.addEventListener("blur", endScrub);
   scrub.addEventListener("input", () => {
     const tA = clampTo(Number(scrub.value), durA());
     vA.currentTime = tA;
@@ -492,6 +499,9 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
   host.__lk2StageStop = () => {
     dead = true;
     cancelAnimationFrame(raf);
+    window.removeEventListener("pointerup", endScrub);
+    window.removeEventListener("pointercancel", endScrub);
+    window.removeEventListener("blur", endScrub);
   };
   paintTime();
   if (!vA.paused) raf = requestAnimationFrame(tick);

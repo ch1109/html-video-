@@ -21,7 +21,7 @@ const acceptsItem = (zone, item) => {
 export const ready = (item, profile, live) =>
   Boolean((live?.interactive && profile?.interactive?.items?.length && profile?.interactive?.zones?.length) || item?.videoUrl || item?.imageUrl);
 
-export function mount(host, { item, profile, live, base }) {
+export function mount(host, { item, profile, live, base, hasViewLack = false }) {
   const cfg = profile?.interactive || null;
   const canInteract = Boolean(live?.interactive === true && cfg?.items?.length && cfg?.zones?.length);
 
@@ -29,7 +29,7 @@ export function mount(host, { item, profile, live, base }) {
   if (!canInteract) {
     host.innerHTML = `
       <div class="lk2-sb-readonly">
-        <p class="lk2-lack">仅录屏演示，暂不可直接操作。</p>
+        ${hasViewLack ? "" : `<p class="lk2-lack">仅录屏演示，暂不可直接操作。</p>`}
         <div data-sb-fallback></div>
       </div>`;
     const slot = host.querySelector("[data-sb-fallback]");

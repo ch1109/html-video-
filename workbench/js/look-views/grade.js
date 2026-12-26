@@ -1,15 +1,17 @@
 /** 调色前后（T05）：有原图时提供拖着比/并排/只看原来/只看结果四模式与观测部位标签；缺原图时诚实降级为单图，绝不伪造滑杆。 */
 import { esc } from "../look-api.js";
+import { player } from "./kit.js";
 
-export const ready = (item) => Boolean(item && ((item.beforeUrl && item.afterUrl) || item.imageUrl || item.posterUrl));
+export const ready = (item) => Boolean(item && ((item.beforeUrl && item.afterUrl) || item.videoUrl || item.imageUrl || item.posterUrl));
 
-export function mount(host, { item, profile, onZoom }) {
+export function mount(host, { item, profile, onZoom, base, hasViewLack = false }) {
   const hasPair = Boolean(item.beforeUrl && item.afterUrl);
   const notes = profile?.gradeNotes || null;
   const checks = Array.isArray(notes?.checks) ? notes.checks : [];
   let mode = "drag";
   let split = 50;
   let activeZone = checks[0]?.zone || "";
+  let vidPlayer = null;
 
   const zoom = (url, alt, cap) => {
     if (onZoom) onZoom(url, alt, cap);
@@ -51,11 +53,21 @@ export function mount(host, { item, profile, onZoom }) {
 
   const draw = (focusSel = "") => {
     if (!hasPair) {
+      vidPlayer?.destroy();
+      vidPlayer = null;
+      const lackHtml = hasViewLack ? "" : `<p class="lk2-lack">没有处理前的原图，只能看结果。</p>`;
+      if (item.videoUrl) {
+        host.innerHTML = `<div class="lk2-gr">${lackHtml}<div data-gr-vid></div>${notesHtml()}</div>`;
+        vidPlayer = player(host.querySelector("[data-gr-vid]"), base || { src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments });
+        bindNotes();
+        if (focusSel) host.querySelector(focusSel)?.focus({ preventScroll: true });
+        return;
+      }
       const url = item.afterUrl || item.imageUrl || item.posterUrl || "";
       const alt = item.afterLabel || item.title || "结果画面";
       host.innerHTML = `
         <div class="lk2-gr">
-          <p class="lk2-lack">没有处理前的原图，只能看结果。</p>
+          ${lackHtml}
           <div class="lk2-stage-frame">
             <button type="button" class="lk2-img-zoom-btn" data-gr-zoom="${esc(url)}" data-gr-alt="${esc(alt)}" aria-label="放大看 ${esc(alt)}">
               <img src="${esc(url)}" alt="${esc(alt)}">
@@ -143,5 +155,8 @@ export function mount(host, { item, profile, onZoom }) {
   };
 
   draw();
-  return () => {};
+  return () => {
+    vidPlayer?.destroy();
+    vidPlayer = null;
+  };
 }
