@@ -150,13 +150,13 @@ def _rule(a: dict[str, Any], dim: str) -> tuple[str, str]:
     return f"「{a['name']}」的{lib.DIMS[dim]}还没拆解，不要自行猜测；保持作品现有做法，或先在详情页补上这一项", "这个维度还没拆解"
 
 
-def filled(root: Path, a: dict[str, Any], params: dict[str, Any] | None = None) -> dict[str, Any]:
+def filled(root: Path, a: dict[str, Any], params: dict[str, Any] | None = None, *, manifest: dict[str, Any] | None = None) -> dict[str, Any]:
     """规格里的时间、颜色、文案占位换成当前值，供解析和指令使用。"""
     from tools import look_prompts
     spec = a.get("spec")
     if not spec or not look_prompts.TOKEN.search(json.dumps(spec, ensure_ascii=False)):
         return a
-    m = look_prompts.subject(root, a["id"], a["revision"])["manifest"] or {}
+    m = (look_prompts.subject(root, a["id"], a["revision"])["manifest"] if manifest is None else manifest) or {}
     native = float(m.get("duration") or 5)
     v = params or {}
     f = look_prompts.Fill(m.get("params") or [], v, float(v.get("_duration") or native) / native, "zh")

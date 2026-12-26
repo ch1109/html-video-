@@ -60,14 +60,22 @@ def table(root: Path) -> dict[str, dict[str, Any]]:
     return cat._cached(cat.folder(root) / "experience.csv", build, {})
 
 
+_BY_LIB_CACHE: dict[int, dict[str, dict[str, Any]]] = {}
+
+
 def by_lib(root: Path) -> dict[str, dict[str, Any]]:
     """每个专业库跟着走的那一种。X03 全是特例，取最常见的看法。"""
-    out: dict[str, dict[str, Any]] = {}
     rows = table(root)
+    cid = id(rows)
+    if cid in _BY_LIB_CACHE:
+        return _BY_LIB_CACHE[cid]
+    out: dict[str, dict[str, Any]] = {}
     for code in dict.fromkeys(i[:3] for i in rows):
         mine = [r for i, r in rows.items() if i.startswith(code)]
         plain = next((r for r in mine if not r["own"]), None)
         out[code] = plain or {**mine[0], "type": Counter(r["type"] for r in mine).most_common(1)[0][0], "more": [], "any": True, "own": False}
+    _BY_LIB_CACHE.clear()
+    _BY_LIB_CACHE[cid] = out
     return out
 
 
@@ -172,11 +180,12 @@ def span(text: Any, total: float | None) -> list[float] | None:
 # ---------------------------------------------------------------- 对账
 
 def ledger(root: Path) -> list[dict[str, Any]]:
-    from tools import look_pages as pages
-    every, smp, out = lib.load_all(root), lib.samples(root), []
+    from tools import look_pages as pages, look_slots as slots
+    box = slots._all(root)
+    every, smp, out = box["every"], box["samples"], []
     for i, a in every.items():
-        v = pages.build(root, i, every)["view"]
-        out.append({"id": i, "name": a["name"], "lib": tax.place(root, a).get("lib") or "", "type": v["type"] if v else "", "state": v["state"] if v else "", "lack": v["lack"] if v else "", "others": [x["type"] for x in v["others"][1:]] if v else [], "live": i in smp})
+        v = pages.build(root, i, every, with_near=False, box=box)["view"]
+        out.append({"id": i, "name": a["name"], "lib": tax.place(root, a).get("lib") or "", "type": v["type"] if v else "", "state": v["state"] if v else "", "lack": v["lack"] if v else "", "others": [x["type"] for x in v["others"][1:]] if v else [], "live": i in smp, "layoutCompare": bool(v["able"]["layoutCompare"]) if v else False})
     return out
 
 
@@ -209,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
         mine = [r for r in rows if r["type"] == k]
         n = Counter(r["state"] for r in mine)
         print(f"{k} {t['name']}：{len(mine)} 条，" + "，".join(f"{word[s]} {n[s]}" for s in word if n[s]))
+        if k == "T02":
+            lc = sum(1 for r in mine if r.get("layoutCompare"))
+            print(f"    其中：结构化版式对照 {lc} 条，普通静态图/演示 {len(mine) - lc} 条")
         for why, c in Counter(r["lack"] for r in mine if r["lack"]).most_common():
             print(f"    {c} 条：{why}")
     print(f"普通资料页：{sum(not r['type'] for r in rows)} 条")

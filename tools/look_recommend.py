@@ -201,7 +201,7 @@ def _bigrams(s: str) -> list[str]:
 
 
 def _index(root: Path, every: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    moved = [f.stat().st_mtime_ns for f in (lib.base(root) / "placement.txt", lib.base(root) / "catalog/placement.txt") if f.is_file()]
+    moved = [f.stat().st_mtime_ns for f in (lib.base(root) / "placement.txt", lib.base(root) / "catalog/placement.txt", lib.base(root) / "facets.txt") if f.is_file()]
     key = (str(root), sum(a["revision"] for a in every.values()), len(every), *moved)
     hit = _INDEX.get(key)
     if not hit:
@@ -217,7 +217,10 @@ def _index(root: Path, every: dict[str, dict[str, Any]]) -> dict[str, Any]:
             body[i] = norm(" ".join([asset_text(a), *(a.get("tech") or []), *(a.get("tags") or []), *(sp.get("aliases") or []), _place_text(root, a)]))
             for g in w:
                 df[g] = df.get(g, 0) + 1
-        hit = {"docs": docs, "body": body, "idf": {g: math.log(1 + len(every) / n) for g, n in df.items()}}
+        idf = {g: math.log(1 + len(every) / n) for g, n in df.items()}
+        norms = {i: math.sqrt(sum((idf[g] * min(x, 2)) ** 2 for g, x in w.items())) or 1 for i, w in docs.items()}
+        concepts = {i: asset_concepts(a) for i, a in every.items()}
+        hit = {"docs": docs, "body": body, "idf": idf, "norms": norms, "concepts": concepts, "sim_cache": {}, "index_key": key}
         _INDEX.clear()
         _INDEX[key] = hit
     return hit
@@ -440,18 +443,20 @@ def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:
     if not a:
         raise lib.LookError("ASSET_NOT_FOUND", f"没有找到 {aid}", 404)
     ix = _index(root, all_)
+    ck = (ix["index_key"], aid, count)
+    if (cached := ix["sim_cache"].get(ck)) is not None:
+        return [dict(r) for r in cached]
     ta, wa = (a.get("spec") or {}).get("traits") or {}, ix["docs"][aid]
-    norm = lambda w: math.sqrt(sum((ix["idf"][g] * min(x, 2)) ** 2 for g, x in w.items())) or 1
-    na, out = norm(wa), []
+    na, ca, idf, norms, concepts, out = ix["norms"][aid], ix["concepts"][aid], ix["idf"], ix["norms"], ix["concepts"], []
     weight = {"dir": 1.5, "space": 1.0, "tempo": 0.7, "focus": 0.5, "tone": 0.5}
     for i, b in all_.items():
         if i == aid or b["kind"] != a["kind"]:
             continue
         tb = (b.get("spec") or {}).get("traits") or {}
         same = [k for k in weight if ta.get(k) and ta.get(k) == tb.get(k) and tb[k] != "none"]
-        s = sum(weight[k] for k in same) + 0.8 * len(asset_concepts(a) & asset_concepts(b)) + 0.6 * (bool(a.get("category")) and a.get("category") == b.get("category"))
+        s = sum(weight[k] for k in same) + 0.8 * len(ca & concepts[i]) + 0.6 * (bool(a.get("category")) and a.get("category") == b.get("category"))
         wb = ix["docs"][i]
-        s += 9 * sum(ix["idf"][g] ** 2 * min(x, 2) * min(wb[g], 2) for g, x in wa.items() if g in wb) / na / norm(wb)
+        s += 9 * sum(idf[g] ** 2 * min(x, 2) * min(wb[g], 2) for g, x in wa.items() if g in wb) / na / norms[i]
         if me and (f := fx.get(i)):
             s += 0.4 * len(set(me["moods"]) & set(f["moods"])) + 0.3 * (me["energy"] == f["energy"])
         s += 0.1 * min(2, len(set(a.get("tech") or []) & set(b.get("tech") or [])))
@@ -459,7 +464,9 @@ def similar(root: Path, aid: str, count: int = 6) -> list[dict[str, Any]]:
             gap = [f"它{lib.TRAITS[k][tb[k]]}" for k in weight if ta.get(k) and tb.get(k) and ta[k] != tb[k]][:2]
             out.append((s, i, "、".join(lib.TRAITS[k][ta[k]] for k in same[:3]), "，".join(gap)))
     out.sort(key=lambda x: (-x[0], x[1]))
-    return [{"id": i, "name": all_[i]["name"], "score": round(s, 2), "same": same, "gap": gap} for s, i, same, gap in out[:count]]
+    res = [{"id": i, "name": all_[i]["name"], "score": round(s, 2), "same": same, "gap": gap} for s, i, same, gap in out[:count]]
+    ix["sim_cache"][ck] = res
+    return [dict(r) for r in res]
 
 
 def search(root: Path, q: str = "", *, kind: str = "", category: str = "", mood: str = "", content: str = "", tech: str = "", state: str = "", library: str = "",

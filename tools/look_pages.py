@@ -210,34 +210,105 @@ def _grade_notes(raw: Any) -> dict[str, Any]:
     return {"summary": _str(raw.get("summary"), "调色总述", 200), "checks": checks}
 
 
+INTERACT_KINDS = ("drag-snap", "card-expand", "inline-validate", "toggle-switch")
+
+
 def _interactive(raw: Any) -> dict[str, Any]:
-    """T11 交互沙盒配置（拖放吸附等）。"""
+    """T11 交互沙盒配置（拖放吸附 / 卡片展开 / 行内校验 / 昼夜切换）。"""
     if not isinstance(raw, dict):
         raise _bad("interactive 须为对象")
-    items_raw, zones_raw, states_raw = raw.get("items"), raw.get("zones"), raw.get("states")
-    if not isinstance(items_raw, list) or not items_raw or not isinstance(zones_raw, list) or not zones_raw:
-        raise _bad("interactive 须包含非空 items 与 zones")
+    kind = _str(raw.get("kind") or "drag-snap", "交互类型", 40)
+    if kind not in INTERACT_KINDS:
+        raise _bad(f"interactive.kind 只认：{'、'.join(INTERACT_KINDS)}")
+    states_raw = raw.get("states")
     states = list(states_raw) if isinstance(states_raw, list) and states_raw else list(INTERACT_STATES)
     if bad_states := [s for s in states if s not in INTERACT_STATES]:
         raise _bad(f"interactive.states 含未知状态：{'、'.join(map(str, bad_states))}")
-    items, item_ids = [], set()
-    for it in items_raw[:8]:
-        if not isinstance(it, dict) or not KEY.fullmatch(str(it.get("id") or "")) or it["id"] in item_ids:
-            raise _bad("interactive.items 每项要有唯一英文小写编号 id")
-        item_ids.add(it["id"])
-        items.append({"id": it["id"], "label": _str(it.get("label"), "拖动物件名", 24), "group": _str(it.get("group"), "分组", 24)})
-    zones, zone_ids = [], set()
-    for z in zones_raw[:8]:
-        if not isinstance(z, dict) or not KEY.fullmatch(str(z.get("id") or "")) or z["id"] in zone_ids:
-            raise _bad("interactive.zones 每项要有唯一英文小写编号 id")
-        zone_ids.add(z["id"])
-        zones.append({"id": z["id"], "label": _str(z.get("label"), "目标区名", 24), "accept": _str(z.get("accept"), "接收分组", 24), "x": _coord(z.get("x"), "目标区 x"), "y": _coord(z.get("y"), "目标区 y")})
-    return {
-        "kind": _str(raw.get("kind") or "drag-snap", "交互类型", 40),
+    base = {
+        "kind": kind,
         "title": _str(raw.get("title"), "交互标题", 40),
         "guide": _str(raw.get("guide"), "操作指引", 160),
-        "items": items, "zones": zones, "states": states,
+        "states": states,
     }
+    if kind == "drag-snap":
+        items_raw, zones_raw = raw.get("items"), raw.get("zones")
+        if not isinstance(items_raw, list) or not items_raw or not isinstance(zones_raw, list) or not zones_raw:
+            raise _bad("interactive 须包含非空 items 与 zones")
+        items, item_ids = [], set()
+        for it in items_raw[:8]:
+            if not isinstance(it, dict) or not KEY.fullmatch(str(it.get("id") or "")) or it["id"] in item_ids:
+                raise _bad("interactive.items 每项要有唯一英文小写编号 id")
+            item_ids.add(it["id"])
+            items.append({"id": it["id"], "label": _str(it.get("label"), "拖动物件名", 24), "group": _str(it.get("group"), "分组", 24)})
+        zones, zone_ids = [], set()
+        for z in zones_raw[:8]:
+            if not isinstance(z, dict) or not KEY.fullmatch(str(z.get("id") or "")) or z["id"] in zone_ids:
+                raise _bad("interactive.zones 每项要有唯一英文小写编号 id")
+            zone_ids.add(z["id"])
+            zones.append({"id": z["id"], "label": _str(z.get("label"), "目标区名", 24), "accept": _str(z.get("accept"), "接收分组", 24), "x": _coord(z.get("x"), "目标区 x"), "y": _coord(z.get("y"), "目标区 y")})
+        return {**base, "items": items, "zones": zones}
+    if kind == "card-expand":
+        cards_raw = raw.get("cards")
+        if not isinstance(cards_raw, list) or not cards_raw:
+            raise _bad("interactive(card-expand) 须包含非空 cards 列表")
+        cards, seen = [], set()
+        for c in cards_raw[:8]:
+            if not isinstance(c, dict) or not KEY.fullmatch(str(c.get("id") or "")) or c["id"] in seen:
+                raise _bad("interactive.cards 每项要有唯一英文小写编号 id")
+            seen.add(c["id"])
+            cards.append({
+                "id": c["id"],
+                "title": _str(c.get("title"), "卡片标题", 32),
+                "summary": _str(c.get("summary"), "卡片摘要", 160),
+                "tag": _str(c.get("tag"), "卡片标签", 24),
+                "locked": bool(c.get("locked", False)),
+            })
+        return {**base, "cards": cards}
+    if kind == "inline-validate":
+        fields_raw = raw.get("fields")
+        if not isinstance(fields_raw, list) or not fields_raw:
+            raise _bad("interactive(inline-validate) 须包含非空 fields 列表")
+        fields, seen = [], set()
+        for f in fields_raw[:8]:
+            if not isinstance(f, dict) or not KEY.fullmatch(str(f.get("id") or "")) or f["id"] in seen:
+                raise _bad("interactive.fields 每项要有唯一英文小写编号 id")
+            seen.add(f["id"])
+            fields.append({
+                "id": f["id"],
+                "label": _str(f.get("label"), "字段名", 24),
+                "rule": _str(f.get("rule"), "校验规则", 80),
+                "placeholder": _str(f.get("placeholder"), "占位提示", 60),
+                "example": _str(f.get("example"), "正确示例", 60),
+                "errorHint": _str(f.get("errorHint"), "错误提示", 120),
+            })
+        return {**base, "fields": fields}
+    # toggle-switch
+    modes_raw = raw.get("modes")
+    if not isinstance(modes_raw, list) or len(modes_raw) != 2:
+        raise _bad("interactive(toggle-switch) 的 modes 须恰有 2 项")
+    modes, seen = [], set()
+    for m in modes_raw:
+        if not isinstance(m, dict) or not KEY.fullmatch(str(m.get("id") or "")) or m["id"] in seen:
+            raise _bad("interactive.modes 每项要有唯一英文小写编号 id")
+        seen.add(m["id"])
+        modes.append({
+            "id": m["id"],
+            "label": _str(m.get("label"), "模式名", 24),
+            "theme": _str(m.get("theme"), "主题标识", 24),
+            "summary": _str(m.get("summary"), "模式说明", 120),
+        })
+    out = {**base, "modes": modes}
+    if locked := raw.get("lockedOption"):
+        if isinstance(locked, str):
+            out["lockedOption"] = _str(locked, "禁用项", 80)
+        elif isinstance(locked, dict):
+            out["lockedOption"] = {
+                "label": _str(locked.get("label"), "禁用项名称", 32),
+                **({"hint": _str(locked.get("hint"), "禁用原因", 80)} if locked.get("hint") else {}),
+            }
+        else:
+            raise _bad("interactive.lockedOption 须为字符串或对象")
+    return out
 
 
 def _template_meta(raw: Any) -> dict[str, Any]:
@@ -396,7 +467,7 @@ def check(root: Path) -> list[str]:
 
 # ---------------------------------------------------------------- 画面
 
-def _media(root: Path, ref: str) -> dict[str, Any] | None:
+def _media(root: Path, ref: str, *, sk_idx: dict[str, Any] | None = None, s_idx: dict[str, Any] | None = None, every: dict[str, dict[str, Any]] | None = None) -> dict[str, Any] | None:
     """一个画面的地址、来路、能不能换内容。文件不在就返回空。"""
     from tools import look_api, look_slots as slots, look_works as works
     m = MEDIA.fullmatch(ref)
@@ -420,8 +491,8 @@ def _media(root: Path, ref: str) -> dict[str, Any] | None:
         w = works.load_all(root).get(hit[1]) if hit else None
         c = next((c for c in w["clips"] if c["id"] == hit[2]), None) if w else None
         return c and _film(works.clip(w, c))
-    a = lib.load_all(root).get(key)
-    k = lib.sketch(root, a) if a else None
+    a = (every if every is not None else lib.load_all(root)).get(key)
+    k = lib.sketch(root, a, sk_idx, s_idx) if a else None
     return k and {"mediaType": "video", "styleId": key, "videoUrl": k["loop"], "posterUrl": k.get("poster") or "", "duration": None, "aspects": ["16:9"], "origin": "sketch", "grade": "principle", "rights": "reference", "rightsName": "只看个大概"}
 
 
@@ -445,14 +516,15 @@ def _show(row: dict[str, Any]) -> dict[str, Any]:
 
 # ---------------------------------------------------------------- 拼成一页
 
-def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, Any]], *, s_idx: dict[str, Any] | None = None, sk_idx: dict[str, Any] | None = None, every: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """还没人写解说的画面也要能看：标题用文件自己的说明，不编。"""
+    all_assets = every if every is not None else lib.load_all(root)
     aid, out = a["id"], []
     for c in clips:
         if (ref := f"clip:{c['ref']}") not in used:
             out.append({"id": f"film-{c['ref'].lower().replace('#', '-')}", "media": ref, **_film(c), "title": c["title"], "shortTitle": c["title"][:8], "storyNote": c["see"], "highlights": c["why"], "by": f"{c['author']}《{c['workTitle']}》"})
-    s = lib.samples(root).get(aid)
-    if s and f"sample:{aid}" not in used and (m := _media(root, f"sample:{aid}")):
+    s = (s_idx if s_idx is not None else lib.samples(root)).get(aid)
+    if s and f"sample:{aid}" not in used and (m := _media(root, f"sample:{aid}", sk_idx=sk_idx, s_idx=s_idx, every=all_assets)):
         dur, spec = s["duration"], a.get("spec") or {}
         out.append({"id": "sample", "media": f"sample:{aid}", **m, "title": s.get("title") or a["name"], "shortTitle": "样片", "storyNote": s.get("note") or "",
                     "segments": [{"start": round(p["from"] * dur, 2), "end": round(p["to"] * dur, 2), "label": re.split(r"[，。；,;]", p["action"])[0][:14]} for p in (spec.get("phases") or [])[:5]]})
@@ -472,7 +544,7 @@ def _auto(root: Path, a: dict[str, Any], used: set[str], clips: list[dict[str, A
     for n, x in enumerate(files, 1):
         if x["role"] != "variant" and (ref := f"file:{aid}/{x['file']}") not in used:
             out.append({"id": f"file-{n}", "media": ref, **_file(aid, x), "title": x.get("subject") or f"示例 {n}", "shortTitle": (x.get("subject") or f"示例 {n}")[:8], "storyNote": x.get("alt") or ""})
-    if not s and a["kind"] != "tech" and f"sketch:{aid}" not in used and (m := _media(root, f"sketch:{aid}")):
+    if not s and a["kind"] != "tech" and f"sketch:{aid}" not in used and (m := _media(root, f"sketch:{aid}", sk_idx=sk_idx, s_idx=s_idx, every=all_assets)):
         out.append({"id": "sketch", "media": f"sketch:{aid}", **m, "title": "动作示意", "shortTitle": "示意"})
     for n, x in enumerate(lib.tech_demos(root, a) if a["kind"] == "tech" else [], 1):
         if x.get("loop"):
@@ -490,11 +562,13 @@ def _picture(root: Path, aid: str) -> dict[str, Any] | None:
     return _file(aid, x) if x else _media(root, f"sketch:{aid}")
 
 
-def near(root: Path, a: dict[str, Any], used: set[str], count: int = 4) -> list[dict[str, Any]]:
+def near(root: Path, a: dict[str, Any], used: set[str], count: int = 4, *, every: dict[str, dict[str, Any]] | None = None, places: dict[str, dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """同一个专业库里相近的几条，要有画面。宁可少，不跨库凑数。"""
     from tools import look_recommend as rec
-    every, me, out = lib.load_all(root), tax.place(root, a), []
-    where = {i: p for i, x in every.items() if i != a["id"] and i not in used and (p := tax.place(root, x))["lib"] == me["lib"] and (me["lib"] or x["kind"] == a["kind"])}
+    every = every if every is not None else lib.load_all(root)
+    places = places if places is not None else {i: tax.place(root, x) for i, x in every.items()}
+    me, out = places[a["id"]], []
+    where = {i: p for i, x in every.items() if i != a["id"] and i not in used and (p := places[i])["lib"] == me["lib"] and (me["lib"] or x["kind"] == a["kind"])}
     order = [r["id"] for r in rec.similar(root, a["id"], count=24) if r["id"] in where]
     order.sort(key=lambda i: where[i]["sub"] != me["sub"])
     if me["lib"]:
@@ -509,9 +583,9 @@ def near(root: Path, a: dict[str, Any], used: set[str], count: int = 4) -> list[
     return out
 
 
-def sound(root: Path, a: dict[str, Any], plan: dict[str, Any] | None) -> dict[str, Any] | None:
+def sound(root: Path, a: dict[str, Any], plan: dict[str, Any] | None, *, every: dict[str, dict[str, Any]] | None = None) -> dict[str, Any] | None:
     """声音条目的试听台：自己和同类的几条，按实测响度算出一样响时各该开多大。配什么画面要有人指定，不自动借一段。"""
-    every = lib.load_all(root)
+    every = every if every is not None else lib.load_all(root)
     first = lambda i: next((x for x in media.view(root, i) if x["type"] == "audio" and not x["missing"]), None)  # noqa: E731
     if not first(a["id"]):
         return None
@@ -540,22 +614,31 @@ def words(a: dict[str, Any], spec: dict[str, Any], names: dict[str, str]) -> dic
             "detail": [[names.get(k, k), v] for k, v in (spec.get("detail") or {}).items()][:6]}
 
 
-def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, *, view: str = "", entry: str = "") -> dict[str, Any]:
+def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, *, view: str = "", entry: str = "", with_near: bool = True, box: dict[str, Any] | None = None) -> dict[str, Any]:
     from tools import look_resolve, look_slots as slots, look_views as views, look_works as works
-    a = (every or lib.load_all(root))[aid]
-    spec = look_resolve.filled(root, a).get("spec") or {}
+    all_assets = every if every is not None else lib.load_all(root)
+    a = all_assets[aid]
+    s_idx = box["samples"] if box else None
+    sk_idx = box["sketches"] if box else None
+    m_own = (s_idx if s_idx is not None else lib.samples(root)).get(aid)
+    if s_idx is not None and not m_own and a["kind"] != "tech":
+        k = lib.sketch(root, a, sk_idx, s_idx)
+        shown = k["from"] if k else aid
+        from tools import look_sketch
+        m_own = s_idx.get(shown) or look_sketch.live_manifest(root, shown)
+    spec = look_resolve.filled(root, a, manifest=m_own if s_idx is not None else None).get("spec") or {}
     p, place = load(root, aid), tax.place(root, a)
     libs = tax.libs(root)
-    fill = lambda rows: [_show({**c, **m, **({"by": "《{}》".format(works.load_all(root)[m["work"]]["title"])} if m["mediaType"] == "film" else {}), "styleId": c.get("styleId") or m["styleId"]}) for c in rows or [] if (m := _media(root, c["media"]))]  # noqa: E731
+    fill = lambda rows: [_show({**c, **m, **({"by": "《{}》".format(works.load_all(root)[m["work"]]["title"])} if m["mediaType"] == "film" else {}), "styleId": c.get("styleId") or m["styleId"]}) for c in rows or [] if (m := _media(root, c["media"], sk_idx=sk_idx, s_idx=s_idx, every=all_assets))]  # noqa: E731
     cases, variants, close = fill(p.get("cases")), fill(p.get("variants")), fill(p.get("nearStyles"))
     for c in close:
-        c["styleName"] = (every or lib.load_all(root))[c["styleId"]]["name"]
+        c["styleName"] = all_assets[c["styleId"]]["name"]
     used = {c["media"] for c in [*(p.get("cases") or []), *(p.get("variants") or [])]}
-    auto = [_show(c) for c in _auto(root, a, used, works.by_ref(root).get(aid, []))]
+    auto = [_show(c) for c in _auto(root, a, used, works.by_ref(root).get(aid, []), s_idx=s_idx, sk_idx=sk_idx, every=all_assets)]
     films = [c for c in [*cases, *auto] if c["grade"] == "film"]
     rank = {"applied": 0, "principle": 1}
     cases = [*films, *[c for c in cases if c["grade"] != "film"], *sorted((c for c in auto if c["grade"] != "film"), key=lambda c: rank[c["grade"]])]
-    close = close or near(root, a, {c["styleId"] for c in cases})
+    close = close or (near(root, a, {c["styleId"] for c in cases}, every=all_assets) if with_near else [])
     known = {c["id"] for c in [*cases, *variants, *close]}
     compare = [c for c in p.get("comparisons") or [] if {c["defaultA"], c["defaultB"]} <= known]
     seen = [c for c in cases if c["mediaType"] in ("live_video", "video", "image")]
@@ -566,7 +649,7 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
     tech, fit = spec.get("tech") or {}, spec.get("fit") or {}
     split = lambda v: [x.strip() for x in (re.split(r"[、,，;；/]", v) if isinstance(v, str) else v or []) if x and x.strip()]  # noqa: E731
     kinds = {c["mediaType"] for c in cases}
-    lab = sound(root, a, p.get("soundLab"))
+    lab = sound(root, a, p.get("soundLab"), every=all_assets)
     place_name = (libs.get(place["lib"]) or {}).get("name") or ("实现技术" if a["kind"] == "tech" else "待整理")
     out = {
         "id": aid, "name": a["name"], "kind": a["kind"], "revision": a["revision"], "written": bool(p), "category": place_name, "sub": place.get("sub") or "",
@@ -583,10 +666,10 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, 
         "traits": [{"dim": d, "label": lib.DIMS[d], "value": x, "scope": ""} for d, x in (spec.get("dims") or {}).items()],
         "cases": cases, "variants": variants, "nearStyles": close, "comparisons": compare,
         "soundLab": lab, "text": None if cases else words(a, spec, (libs.get(place["lib"]) or {}).get("detail") or {}),
-        "slots": slots.of(root, aid), "views": p.get("views") or {}, "story": p.get("story"), "camera": {**p["camera"], "name": CAMERAS[p["camera"]["kind"]]} if p.get("camera") else None,
+        "slots": slots.of(root, aid, box), "views": p.get("views") or {}, "story": p.get("story"), "camera": {**p["camera"], "name": CAMERAS[p["camera"]["kind"]]} if p.get("camera") else None,
         "layoutCompare": p.get("layoutCompare"), "gradeNotes": p.get("gradeNotes"), "interactive": p.get("interactive"), "templateMeta": p.get("templateMeta"),
     }
-    out["view"] = views.resolve(root, a, out, lib.samples(root).get(aid), view=view, entry=entry)
+    out["view"] = views.resolve(root, a, out, (s_idx if s_idx is not None else lib.samples(root)).get(aid), view=view, entry=entry)
     need = {"definition": "一句话定义", "coreTraits": "看得出的特点", "whyItWorks": "为什么有效", "howToMake": "怎么做", "commonPitfalls": "常见失败"}
     out["blank"] = [n for k, n in need.items() if not out[k]]
     return out

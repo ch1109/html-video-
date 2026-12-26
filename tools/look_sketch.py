@@ -38,18 +38,27 @@ def folder(root: Path) -> Path:
     return lib.base(root) / "sketches"
 
 
+_BLOCKS_CACHE: dict[str, tuple[Any, dict[str, dict[str, Any]]]] = {}
+
+
 def blocks(root: Path) -> dict[str, dict[str, Any]]:
     """按行首的 S("编号" / S3("编号" 切出每条示意的源码。"""
-    out: dict[str, dict[str, Any]] = {}
-    for f in sorted(folder(root).glob("g*.js")):
-        s = f.read_text(encoding="utf-8")
-        marks = list(HEAD.finditer(s))
-        for m, end in zip(marks, [*(x.start() for x in marks[1:]), len(s)]):
-            if m[2] in out:
-                raise LookError("DUPLICATE_SKETCH", f"{m[2]} 写了两次")
-            code = s[m.start():end].strip()
-            out[m[2]] = {"code": code, "sha": hashlib.sha256(code.encode()).hexdigest()[:16], "file": f.name, "three": bool(m[1])}
-    return out
+    d = folder(root)
+    files = sorted(d.glob("g*.js")) if d.is_dir() else []
+    stamp = tuple((f.name, f.stat().st_mtime_ns) for f in files)
+    key = str(d)
+    if _BLOCKS_CACHE.get(key, (None,))[0] != stamp:
+        out: dict[str, dict[str, Any]] = {}
+        for f in files:
+            s = f.read_text(encoding="utf-8")
+            marks = list(HEAD.finditer(s))
+            for m, end in zip(marks, [*(x.start() for x in marks[1:]), len(s)]):
+                if m[2] in out:
+                    raise LookError("DUPLICATE_SKETCH", f"{m[2]} 写了两次")
+                code = s[m.start():end].strip()
+                out[m[2]] = {"code": code, "sha": hashlib.sha256(code.encode()).hexdigest()[:16], "file": f.name, "three": bool(m[1])}
+        _BLOCKS_CACHE[key] = (stamp, out)
+    return _BLOCKS_CACHE[key][1]
 
 
 # ---------------------------------------------------------------- 实时运行
