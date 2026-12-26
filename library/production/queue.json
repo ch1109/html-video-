@@ -54,6 +54,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "29": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -1239,6 +1244,169 @@
           "target": "W0106",
           "name": "蜡彩画",
           "sub": "B03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2901",
+      "batch": 29,
+      "type": "term",
+      "lib": "",
+      "title": "干性彩色媒介",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0107",
+          "name": "彩色铅笔画",
+          "sub": "B04"
+        },
+        {
+          "target": "W0108",
+          "name": "水溶性彩铅",
+          "sub": "B04"
+        },
+        {
+          "target": "W0109",
+          "name": "油性彩铅",
+          "sub": "B04"
+        },
+        {
+          "target": "W0110",
+          "name": "软粉彩",
+          "sub": "B04"
+        },
+        {
+          "target": "W0111",
+          "name": "硬粉彩",
+          "sub": "B04"
+        },
+        {
+          "target": "W0112",
+          "name": "油画棒",
+          "sub": "B04"
+        },
+        {
+          "target": "W0113",
+          "name": "蜡笔画",
+          "sub": "B04"
+        },
+        {
+          "target": "W0114",
+          "name": "粉笔画",
+          "sub": "B04"
+        },
+        {
+          "target": "W0115",
+          "name": "马克笔画",
+          "sub": "B04"
+        },
+        {
+          "target": "W0116",
+          "name": "酒精马克笔画",
+          "sub": "B04"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2902",
+      "batch": 29,
+      "type": "term",
+      "lib": "",
+      "title": "中国传统绘画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0117",
+          "name": "水墨画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0118",
+          "name": "工笔画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0119",
+          "name": "写意画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0120",
+          "name": "小写意",
+          "sub": "B05"
+        },
+        {
+          "target": "W0121",
+          "name": "大写意",
+          "sub": "B05"
+        },
+        {
+          "target": "W0122",
+          "name": "没骨画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0123",
+          "name": "青绿山水",
+          "sub": "B05"
+        },
+        {
+          "target": "W0124",
+          "name": "浅绛山水",
+          "sub": "B05"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2903",
+      "batch": 29,
+      "type": "term",
+      "lib": "",
+      "title": "中国传统绘画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0125",
+          "name": "金碧山水",
+          "sub": "B05"
+        },
+        {
+          "target": "W0126",
+          "name": "界画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0127",
+          "name": "文人画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0128",
+          "name": "宫廷绘画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0129",
+          "name": "重彩画",
+          "sub": "B05"
+        },
+        {
+          "target": "W0130",
+          "name": "破墨",
+          "sub": "B05"
+        },
+        {
+          "target": "W0131",
+          "name": "泼墨",
+          "sub": "B05"
+        },
+        {
+          "target": "W0132",
+          "name": "泼彩",
+          "sub": "B05"
         }
       ],
       "who": "Antigravity"
