@@ -74,14 +74,14 @@ def needs(root: Path, eid: str) -> str:
     return _needs(root).get(eid, "")
 
 
-def _parse_links(f: Path) -> list[dict[str, str]]:
+def _parse_links(f: Path, first: re.Pattern[str] = ENTRY_RE) -> list[dict[str, str]]:
     out = []
     for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         p = line.split(None, 3)
-        if len(p) != 4 or not ENTRY_RE.fullmatch(p[0]) or not lib.ID_RE.fullmatch(p[1]) or p[2] not in ROLES:
-            raise lib.LookError("INVALID_LINK", f"links.txt 第 {n} 行格式不对")
+        if len(p) != 4 or not first.fullmatch(p[0]) or not lib.ID_RE.fullmatch(p[1]) or p[2] not in ROLES:
+            raise lib.LookError("INVALID_LINK", f"{f.name} 第 {n} 行格式不对")
         out.append({"entry": p[0], "asset": p[1], "role": p[2], "note": p[3], "basis": "ai"})
     return out
 

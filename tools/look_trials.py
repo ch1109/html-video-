@@ -53,7 +53,7 @@ def subject(root: Path, ref: str, rules: list[str] | None = None, owner: str = r
     row = look_rules.freeze(root, [{"ref": ref, "rules": rules or []}], owner=owner)[0]
     core = [{"id": i["id"], "text": i["keep"].strip()} for i in sorted(row["items"], key=lambda i: i["id"])]
     keep = {"core": [c["text"] for c in core], "exclude": sorted(row["exclude"])}
-    return {"base": m["entry"] or m["research"], "ref": row["ref"], "rules": [c["id"] for c in core], "name": row["name"], "core": core, "exclude": row["exclude"], "sha": _cache.hash_payload(keep)}
+    return {"base": m["entry"] or m["research"] or m["term"], "ref": row["ref"], "rules": [c["id"] for c in core], "name": row["name"], "core": core, "exclude": row["exclude"], "sha": _cache.hash_payload(keep)}
 
 
 def tool_key(tool: dict[str, Any]) -> str:

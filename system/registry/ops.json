@@ -1662,6 +1662,30 @@
       }
     },
     {
+      "id": "library.atlas",
+      "summary": "图片风格的专业词条：按名称、别名、看得见的特征查（query），或看一个词条（id，如 W0075）。带 combos 列出组合案例。state 是 raw 的只有名称，没有考据，不要说成确定的特征",
+      "level": "read",
+      "long": false,
+      "params": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^W\\d{4}$"
+          },
+          "combos": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "library.audit",
       "summary": "分类够不够用：用多少件真实作品检验过、完全表达成功几件、哪些缺证据、哪些库只有文字。带 version 时改为重放：发布新目录前看旧引用和旧查询有没有丢",
       "level": "read",
@@ -2656,13 +2680,13 @@
                     "rules": {
                       "type": "array",
                       "maxItems": 20,
-                      "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
+                      "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）、用户看图选出的特征（SEE-…）或专业词条（W0001）。不同维度的词条可以一起用",
                       "items": {
                         "type": "object",
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?:\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?|(?:SEE-[a-z]+-[a-z]+-[a-z]+))$"
+                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?:\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?|(?:W\\d{4})(?:@(?:\\d+))?|(?:SEE-[a-z]+-[a-z]+-[a-z]+))$"
                           },
                           "rules": {
                             "type": "array",
@@ -2993,13 +3017,13 @@
                     "rules": {
                       "type": "array",
                       "maxItems": 20,
-                      "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
+                      "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）、用户看图选出的特征（SEE-…）或专业词条（W0001）。不同维度的词条可以一起用",
                       "items": {
                         "type": "object",
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?:\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?|(?:SEE-[a-z]+-[a-z]+-[a-z]+))$"
+                            "pattern": "^((?:[VMCDAX]\\d{2}-\\d{2})(?:@(?:\\d+(?:\\.\\d+){1,2}))?|(?:RS-\\d{8}-\\d{2,4})(?:@(?:\\d+))?|(?:W\\d{4})(?:@(?:\\d+))?|(?:SEE-[a-z]+-[a-z]+-[a-z]+))$"
                           },
                           "rules": {
                             "type": "array",

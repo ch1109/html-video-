@@ -973,7 +973,7 @@ def _research_ops() -> list[Op]:
 
 def _look_ops() -> list[Op]:
     """S30 风格与动效库。收藏、编辑、采纳建议和看片判断只属于用户；Agent 能查、能推荐、能提建议、能读和应用。"""
-    from tools import look_api, look_audit, look_catalog, look_library, look_like, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
+    from tools import look_api, look_atlas, look_audit, look_catalog, look_library, look_like, look_prompts, look_recommend, look_resolve, look_rules, look_taste, look_taxonomy, look_works, open_source
     L, P = (("POST", "/api/looks/([a-z]+)"),), (("POST", PP + "/look/([a-z]+)"),)
     aid = {"type": "string", "pattern": r"^[SENT]\d{3,5}$", "description": "资产编号，如 S203、E024"}
     ref = {"type": "string", "pattern": r"^[SEN]\d{3,5}(@\d+)?$"}
@@ -985,7 +985,7 @@ def _look_ops() -> list[Op]:
         "entries": {"type": "array", "maxItems": 40, "items": _obj({
             "scope": scope, "style": ref, "effect": ref, "params": {"type": "object"},
             "borrow": {"type": "array", "items": _obj({"asset": ref, "dims": {"type": "array", "items": dims, "minItems": 1}, "notes": {"type": "object", "description": "维度 → 具体要借的那句话，写了就以它为准"}}, ("asset", "dims"))},
-            "rules": {"type": "array", "maxItems": 20, "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）或用户看图选出的特征（SEE-…）",
+            "rules": {"type": "array", "maxItems": 20, "description": "单独借用的做法：目录条目（V01-02）用户在研究室确认过的规则（RS-…@2，rules 写规则编号）、用户看图选出的特征（SEE-…）或专业词条（W0001）。不同维度的词条可以一起用",
                       "items": _obj({"ref": {"type": "string", "pattern": "^(" + re.sub(r"\?P<\w+>", "?:", look_rules.REF.pattern) + ")$"}, "rules": {"type": "array", "items": S_STR}}, ("ref",))}}, extra=True)},
         "exclude": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 80}, "description": "这次不要什么，如 翻页、黑底"},
         "locks": {"type": "array", "items": _obj({"dim": {"enum": list(look_resolve.LOCKS)}, "asset": ref, "note": S_STR}, ("dim",))},
@@ -1008,7 +1008,7 @@ def _look_ops() -> list[Op]:
     def h_search(ctx, a):
         note: dict[str, Any] = {}
         rows = look_recommend.search(ctx.root, a.get("query", ""), **{k: a.get(k, "") for k in ("kind", "category", "mood", "content", "tech", "library")}, report=note)
-        return {"total": len(rows), "items": rows[:a.get("limit", 20)], "unmarked": note["unknown"], "entries": look_catalog.find(ctx.root, a.get("query", "")), "oldNames": look_catalog.history(ctx.root, a.get("query", ""))}
+        return {"total": len(rows), "items": rows[:a.get("limit", 20)], "unmarked": note["unknown"], "entries": look_catalog.find(ctx.root, a.get("query", "")), "terms": look_atlas.find(ctx.root, a.get("query", "")), "oldNames": look_catalog.history(ctx.root, a.get("query", ""))}
 
     def h_entry(ctx, a):
         e = look_catalog.entry(ctx.root, a["entryId"])
@@ -1026,6 +1026,9 @@ def _look_ops() -> list[Op]:
            ("GET", "/looks/(stage|code)/([SENT][0-9]{3,5}(?:-[2-9])?)\\.html"))),
         Op("library.entry", "目录里一个条目的方法、怎么认、对应的样例和可复制要求。编号如 M01-02；没有样例会写明",
            _obj({"entryId": {"type": "string", "pattern": f"^(?:{look_catalog.ENTRY_RE.pattern})$"}, "task": {"type": "string", "maxLength": 2000}, "target": {"enum": list(look_catalog.TARGETS), "description": "要求写给谁用：通用、生图、视频、网页或代码、剪辑"}}, ("entryId",)), "read", h_entry, rest=L),
+        Op("library.atlas", "图片风格的专业词条：按名称、别名、看得见的特征查（query），或看一个词条（id，如 W0075）。带 combos 列出组合案例。state 是 raw 的只有名称，没有考据，不要说成确定的特征",
+           _obj({"query": {"type": "string", "maxLength": 120}, "id": {"type": "string", "pattern": f"^{look_atlas.WID.pattern}$"}, "combos": {"type": "boolean"}}), "read",
+           lambda ctx, a: look_atlas.one(ctx.root, a["id"]) if a.get("id") else {**({"combos": look_atlas.view(ctx.root)["combos"]} if a.get("combos") else {}), "terms": look_atlas.find(ctx.root, a.get("query", "")), "status": look_atlas.status(ctx.root)}, rest=L),
         Op("library.coverage", "34 个库各有多少条目、多少有样例、多少只有文字", NONE, "read", lambda ctx, a: {"libraries": look_catalog.coverage(ctx.root)}, rest=L),
         Op("library.taste", "用户记下的喜好里现在生效的几条，和被范围更小的说法盖过的几条。只供建议时参考，本次需求和硬要求优先",
            _obj({"projectId": S_PID, "contents": {"type": "array", "items": {"enum": list(look_recommend.CONTENTS)}}}), "read", lambda ctx, a: look_taste.active(ctx.root, a.get("projectId", ""), a.get("contents")), rest=L),

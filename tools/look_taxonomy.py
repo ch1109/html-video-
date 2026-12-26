@@ -41,6 +41,18 @@ def load(root: Path) -> dict[str, Any]:
     return _TAX[key]
 
 
+def view(root: Path) -> dict[str, Any]:
+    """给页面用的分类。有 18 个领域时按领域浏览，34 个库的编号不变；去掉字典里的 fields 就回到原来的分法。"""
+    d = load(root)
+    if not d.get("fields"):
+        return d
+    home = {c: f["id"] for f in d["fields"] for c in f["libs"]}
+    aside = [x["code"] for x in d["libs"] if x["code"] not in home and x["domain"] == "craft"]
+    return {**d, "groups": [*d["fields"], *([{"id": "aside", "name": "AI 生成与连续性", "say": "让 AI 画得准、前后对得上", "libs": aside}] if aside else [])],
+            "domains": [{**x, "name": "分领域找", "say": "18 个专业领域"} if x["id"] == "craft" else x for x in d["domains"] if x["id"] != "style"],
+            "libs": [{**x, "domain": "craft", "group": home[x["code"]]} if x["code"] in home else {**x, "group": "aside"} if x["code"] in aside else x for x in d["libs"]]}
+
+
 def libs(root: Path) -> dict[str, dict[str, Any]]:
     return {x["code"]: x for x in load(root)["libs"]}
 

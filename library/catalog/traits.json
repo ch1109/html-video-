@@ -71,6 +71,20 @@
     ]
    }
   ],
+  "extra": [
+   {
+    "id": "shape",
+    "name": "造型",
+    "on": "material",
+    "values": [
+     {"id": "real", "name": "接近真实", "say": "人和物的比例、结构接近真实"},
+     {"id": "simple", "name": "概括成几何", "say": "把形体概括成少数几个简单的几何块"},
+     {"id": "round", "name": "圆润可爱", "say": "形体圆润、头大身小，没有尖角"},
+     {"id": "exaggerated", "name": "夸张变形", "say": "有意拉长、压扁或放大某一部分"},
+     {"id": "ornate", "name": "装饰化", "say": "形体带花纹、卷曲或重复的装饰线"}
+    ]
+   }
+  ],
   "items": {
    "N001": ["fine", "grain", "pale", "bright", "mid", "cool"],
    "S005": ["none", "flat", "mid", "bright", "mid", "many"],

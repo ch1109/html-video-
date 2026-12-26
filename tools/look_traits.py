@@ -18,6 +18,38 @@ def words(root: Path) -> dict[str, Any]:
     return cat._cached(cat.folder(root) / "traits.json", lambda f: lib.read_json(f, {}) or {}, {})
 
 
+def feel(root: Path) -> dict[str, dict[str, str]]:
+    """后来补标的特征：每行“编号 特征=取值 …”。原来 47 张图的六项在词典里，这里放造型和新图。"""
+    def build(f: Path) -> dict[str, dict[str, str]]:
+        rows = (x.split() for x in f.read_text("utf-8").splitlines() if x.strip() and not x.startswith("#"))
+        return {r[0]: dict(p.split("=", 1) for p in r[1:]) for r in rows}
+    return cat._cached(cat.folder(root) / "feel.txt", build, {})
+
+
+def mark(root: Path, aid: str, vals: dict[str, str]) -> None:
+    """写一件作品的特征。空的去掉；一项都没有就删掉这一行。"""
+    known = {d["id"]: {v["id"] for v in d["values"]} for d in dims(root, "image")}
+    if bad := [k for k, v in vals.items() if k not in known or v and v not in known[k]]:
+        raise lib.LookError("INVALID_FIELD", f"没有这种特征：{'、'.join(bad)}")
+    with lib.lock(root):
+        f, now = cat.folder(root) / "feel.txt", {k: dict(v) for k, v in feel(root).items()}
+        row = {k: v for k, v in {**now.pop(aid, {}), **vals}.items() if v}
+        rows = sorted([*now.items(), *([(aid, row)] if row else [])])
+        text = "# 补标的看图特征。每行：编号 特征=取值。取值见 traits.json。由外部模型看图标注，验收时抽查过，没有逐条经人确认\n" + "".join(f"{i} {' '.join(f'{k}={v}' for k, v in r.items())}\n" for i, r in rows)
+        if rows:
+            tmp = f.with_name(".feel.tmp")
+            tmp.write_text(text, "utf-8")
+            tmp.replace(f)
+        else:
+            f.unlink(missing_ok=True)
+
+
+def dims(root: Path, medium: str) -> list[dict[str, Any]]:
+    """能单独借用的特征。extra 是还没给每张图标完的，看图选择里先不比，单独选用和筛选可以用。"""
+    w = words(root).get(medium) or {}
+    return [*(w.get("dims") or []), *(w.get("extra") or [])]
+
+
 def _images(root: Path, w: dict[str, Any], every: dict[str, Any]) -> list[dict[str, Any]]:
     """只收题目原文和画幅比例都一样的图，这样看到的差别才是画法的差别。"""
     rows, asks = [], {}
@@ -69,7 +101,7 @@ REF = re.compile(r"SEE-(image|motion)-([a-z]+)-([a-z]+)")
 def rule(root: Path, ref: str) -> dict[str, Any]:
     """一处喜欢的特征 → 一条可以应用的规则。"""
     m = REF.fullmatch(ref)
-    d = next((x for x in (words(root).get(m[1]) or {}).get("dims") or [] if x["id"] == m[2]), None) if m else None
+    d = next((x for x in dims(root, m[1]) if x["id"] == m[2]), None) if m else None
     v = next((x for x in d["values"] if x["id"] == m[3]), None) if d else None
     if not v:
         raise lib.LookError("ASSET_NOT_FOUND", "没有这种特征", 404)

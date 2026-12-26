@@ -1,4 +1,4 @@
-"""可以单独借用的规则（S34）：目录条目（V01-02@2.1）、研究室里用户确认过的规则（RS-…@2）、看图选出的特征（SEE-image-space-open）共用一种写法。
+"""可以单独借用的规则（S34）：目录条目（V01-02@2.1）、研究室里用户确认过的规则（RS-…@2）、看图选出的特征（SEE-image-space-open）、专业词条（W0001@1）共用一种写法。
 
 作品里保存的是当时的文字快照。来源以后改了、撤权或删了，旧作品仍按原文执行，并标明来源已失效。
 """
@@ -8,10 +8,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-from tools import look_catalog as cat, look_library as lib, look_taxonomy as tax, look_traits as traits
+from tools import look_atlas as atlas, look_catalog as cat, look_library as lib, look_taxonomy as tax, look_traits as traits
 
 LookError = lib.LookError
-REF = re.compile(r"(?P<entry>[VMCDAX]\d{2}-\d{2})(?:@(?P<cat>\d+(?:\.\d+){1,2}))?|(?P<research>RS-\d{8}-\d{2,4})(?:@(?P<rev>\d+))?|(?P<see>SEE-[a-z]+-[a-z]+-[a-z]+)")
+REF = re.compile(r"(?P<entry>[VMCDAX]\d{2}-\d{2})(?:@(?P<cat>\d+(?:\.\d+){1,2}))?|(?P<research>RS-\d{8}-\d{2,4})(?:@(?P<rev>\d+))?|(?P<term>W\d{4})(?:@(?P<trev>\d+))?|(?P<see>SEE-[a-z]+-[a-z]+-[a-z]+)")
 ONLY_ONE = {"V01": "画法", "V02": "版面风格", "M02": "动态风格", "X01": "整片风格"}  # 同一处只能有一种
 MAX_RULES, MAX_EXCLUDE = 20, 20
 # 规则维度的第一段 → 作品的 10 个维度。认不出就不参与冲突检查
@@ -65,7 +65,7 @@ def freeze(root: Path, raw: Any, *, known: dict[str, dict[str, Any]] | None = No
             raise LookError("INVALID_ID", "规则的编号无效")
         picked = [str(i) for i in x.get("rules") or []]
         try:
-            row = _entry(root, m["entry"], m["cat"] or "") if m["entry"] else traits.rule(root, m["see"]) if m["see"] else _research(root, m, picked, owner)
+            row = _entry(root, m["entry"], m["cat"] or "") if m["entry"] else traits.rule(root, m["see"]) if m["see"] else atlas.rule(root, m["term"], int(m["trev"]) if m["trev"] else None) if m["term"] else _research(root, m, picked, owner)
         except LookError as exc:
             old = (known or {}).get(key({"ref": x["ref"], "items": [{"id": i} for i in picked]}))
             if exc.status != 404 or not old:
@@ -83,6 +83,9 @@ def newest(root: Path, ref: str, owner: str = "local") -> str:
     if m["see"]:
         return ""
     try:
+        if m["term"]:
+            now = atlas.rule(root, m["term"])["ref"]
+            return now if m["trev"] and now != ref else ""
         if m["entry"]:
             if (m["cat"] or cat.current(root)) == cat.current(root) or cat.entry(root, m["entry"], m["cat"])["rule"] == cat.entry(root, m["entry"])["rule"]:
                 return ""
@@ -108,11 +111,16 @@ def check(rules: list[dict[str, Any]], exclude: list[str], locks: set[str], span
     """单独借用的规则之间、和锁定项、和“不要什么”是否打架。"""
     from tools import look_recommend as rec
     taken: dict[str, str] = {}
+    axes: dict[str, list[str]] = {}
     for r in rules:
         if what := ONLY_ONE.get(r["lib"]):
             if r["lib"] in taken:
                 conflict("SAME_KIND", True, f"同一处选了两种{what}：「{taken[r['lib']]}」和「{r['name']}」", "只留一种，或分别用在不同的镜头", **span)
             taken[r["lib"]] = r["name"]
+            if r["lib"] == "V01":
+                axes.setdefault("medium", []).append(r["name"])
+        elif ax := r.get("axis"):
+            axes.setdefault(ax, []).append(r["name"])
         for i in r["items"]:
             hit = set(i["dims"]) & locks
             if hit and hit == set(i["dims"]):
@@ -124,6 +132,11 @@ def check(rules: list[dict[str, Any]], exclude: list[str], locks: set[str], span
                 if k in taken and taken[k] != r["name"]:
                     conflict("SAME_DIM", True, f"「{taken[k]}」和「{r['name']}」都在规定同一件事（{names.get(dim_of(i['dimension']), i['dimension'])}）", "只留一条，或分别用在不同的镜头", **span)
                 taken[k] = r["name"]
+    for ax, picked in axes.items():  # 不同维度随便叠；同一维度有的只能一个，有的多了会互相冲淡
+        a = atlas.AXES[ax]
+        if len(picked) > 1:
+            said = "、".join(f"「{n}」" for n in picked)
+            conflict("SAME_AXIS", a["one"], f"同一处选了 {len(picked)} 种{a['name']}：{said}" + ("" if a["one"] else "，特征会互相冲淡"), "只留一种，或分别用在不同的镜头" if a["one"] else "分清主次，或只留一种", **span)
     for word in exclude:
         concepts = rec.concepts_in(word)
         texts = [(r["name"], " ".join(i["keep"] for i in r["items"])) for r in rules] + list(style_text.items())
