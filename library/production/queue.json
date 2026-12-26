@@ -94,6 +94,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "37": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -3062,6 +3067,225 @@
           "target": "W0404",
           "name": "纸艺三维",
           "sub": "H02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3701",
+      "batch": 37,
+      "type": "term",
+      "lib": "",
+      "title": "非真实感渲染（NPR）",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0405",
+          "name": "赛璐璐渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0406",
+          "name": "三渲二",
+          "sub": "H03"
+        },
+        {
+          "target": "W0407",
+          "name": "手绘渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0408",
+          "name": "水彩渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0409",
+          "name": "素描渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0410",
+          "name": "漫画渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0411",
+          "name": "版画渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0412",
+          "name": "描边渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0413",
+          "name": "半调渲染",
+          "sub": "H03"
+        },
+        {
+          "target": "W0414",
+          "name": "油画笔触渲染",
+          "sub": "H03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3702",
+      "batch": 37,
+      "type": "term",
+      "lib": "",
+      "title": "中国传统视觉艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0415",
+          "name": "敦煌壁画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0416",
+          "name": "唐代仕女画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0417",
+          "name": "宋代院体画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0418",
+          "name": "元代文人画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0419",
+          "name": "明清版画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0420",
+          "name": "中国年画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0421",
+          "name": "杨柳青年画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0422",
+          "name": "桃花坞年画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0423",
+          "name": "皮影艺术",
+          "sub": "I01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3703",
+      "batch": 37,
+      "type": "term",
+      "lib": "",
+      "title": "中国传统视觉艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0424",
+          "name": "中国剪纸",
+          "sub": "I01"
+        },
+        {
+          "target": "W0425",
+          "name": "青花瓷纹样",
+          "sub": "I01"
+        },
+        {
+          "target": "W0426",
+          "name": "景泰蓝",
+          "sub": "I01"
+        },
+        {
+          "target": "W0427",
+          "name": "漆画",
+          "sub": "I01"
+        },
+        {
+          "target": "W0428",
+          "name": "刺绣",
+          "sub": "I01"
+        },
+        {
+          "target": "W0429",
+          "name": "非遗民俗美术",
+          "sub": "I01"
+        },
+        {
+          "target": "W0430",
+          "name": "国潮视觉",
+          "sub": "I01"
+        },
+        {
+          "target": "W0431",
+          "name": "新中式视觉",
+          "sub": "I01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3704",
+      "batch": 37,
+      "type": "term",
+      "lib": "",
+      "title": "东亚视觉艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0432",
+          "name": "日本浮世绘",
+          "sub": "I02"
+        },
+        {
+          "target": "W0433",
+          "name": "日本琳派",
+          "sub": "I02"
+        },
+        {
+          "target": "W0434",
+          "name": "日本画",
+          "sub": "I02"
+        },
+        {
+          "target": "W0435",
+          "name": "日本新版画",
+          "sub": "I02"
+        },
+        {
+          "target": "W0436",
+          "name": "日本侘寂美学",
+          "sub": "I02"
+        },
+        {
+          "target": "W0437",
+          "name": "日本和风纹样",
+          "sub": "I02"
+        },
+        {
+          "target": "W0438",
+          "name": "韩国民画",
+          "sub": "I02"
+        },
+        {
+          "target": "W0439",
+          "name": "韩国传统绘画",
+          "sub": "I02"
         }
       ],
       "who": "Antigravity"
