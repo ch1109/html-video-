@@ -91,15 +91,25 @@ def test_every_combo_applies_without_conflict():
 
 
 def test_two_media_are_stopped_but_two_schools_only_warned():
-    hit = says(ROOT, wid("透明水彩"), wid("厚涂油画"))["SAME_AXIS"]
+    # 动态选取领域 01 已考据确认的媒介独立词，避免词条考据调整维度（如厚涂油画归为技法）导致夹具失效
+    media = [
+        tid for tid, t in atlas.terms(ROOT).items()
+        if t.get("field") == "01" and t.get("axis") == "medium" and t.get("state") == "own"
+    ]
+    assert len(media) >= 2
+    hit = says(ROOT, media[0], media[1])["SAME_AXIS"]
     assert hit["block"] and "媒介" in hit["message"]
     hit = says(ROOT, wid("新艺术运动"), wid("象征主义"))["SAME_AXIS"]
     assert not hit["block"]
-    assert says(ROOT, wid("透明水彩"), wid("新艺术运动"), wid("美好年代")) == {}
+    assert says(ROOT, media[0], wid("新艺术运动"), wid("美好年代")) == {}
 
 
 def test_old_picture_entries_count_as_a_medium():
-    assert says(ROOT, "V01-02", wid("厚涂油画"))["SAME_AXIS"]["block"]
+    med_id = next(
+        tid for tid, t in atlas.terms(ROOT).items()
+        if t.get("field") == "01" and t.get("axis") == "medium" and t.get("state") == "own"
+    )
+    assert says(ROOT, "V01-02", med_id)["SAME_AXIS"]["block"]
     assert says(ROOT, "V01-02", wid("美好年代")) == {}
     assert "SAME_KIND" in says(ROOT, "V01-02", "V01-03")  # 原来的规则不变
 

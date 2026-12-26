@@ -49,6 +49,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "28": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -1031,6 +1036,209 @@
           "target": "W0057",
           "name": "故障艺术",
           "sub": "A04"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2801",
+      "batch": 28,
+      "type": "term",
+      "lib": "",
+      "title": "装饰与设计艺术运动",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0058",
+          "name": "工艺美术运动",
+          "sub": "A05"
+        },
+        {
+          "target": "W0059",
+          "name": "新艺术运动",
+          "sub": "A05"
+        },
+        {
+          "target": "W0060",
+          "name": "装饰艺术运动",
+          "sub": "A05"
+        },
+        {
+          "target": "W0061",
+          "name": "包豪斯",
+          "sub": "A05"
+        },
+        {
+          "target": "W0062",
+          "name": "维也纳分离派",
+          "sub": "A05"
+        },
+        {
+          "target": "W0063",
+          "name": "国际主义设计风格",
+          "sub": "A05"
+        },
+        {
+          "target": "W0064",
+          "name": "瑞士设计风格",
+          "sub": "A05"
+        },
+        {
+          "target": "W0065",
+          "name": "孟菲斯设计",
+          "sub": "A05"
+        },
+        {
+          "target": "W0066",
+          "name": "后现代主义设计",
+          "sub": "A05"
+        },
+        {
+          "target": "W0067",
+          "name": "粗野主义设计",
+          "sub": "A05"
+        },
+        {
+          "target": "W0068",
+          "name": "中世纪现代主义",
+          "sub": "A05"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2802",
+      "batch": 28,
+      "type": "term",
+      "lib": "",
+      "title": "水性绘画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0084",
+          "name": "透明水彩",
+          "sub": "B02"
+        },
+        {
+          "target": "W0085",
+          "name": "不透明水彩",
+          "sub": "B02"
+        },
+        {
+          "target": "W0086",
+          "name": "水粉画",
+          "sub": "B02"
+        },
+        {
+          "target": "W0087",
+          "name": "钢笔淡彩",
+          "sub": "B02"
+        },
+        {
+          "target": "W0088",
+          "name": "水彩线描",
+          "sub": "B02"
+        },
+        {
+          "target": "W0089",
+          "name": "水彩晕染",
+          "sub": "B02"
+        },
+        {
+          "target": "W0090",
+          "name": "湿画法",
+          "sub": "B02"
+        },
+        {
+          "target": "W0091",
+          "name": "干画法",
+          "sub": "B02"
+        },
+        {
+          "target": "W0092",
+          "name": "水墨淡彩",
+          "sub": "B02"
+        },
+        {
+          "target": "W0093",
+          "name": "彩墨画",
+          "sub": "B02"
+        },
+        {
+          "target": "W0094",
+          "name": "丙烯水彩效果",
+          "sub": "B02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2803",
+      "batch": 28,
+      "type": "term",
+      "lib": "",
+      "title": "油画与厚涂",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0095",
+          "name": "古典写实油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0096",
+          "name": "透明罩染油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0097",
+          "name": "直接画法油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0098",
+          "name": "厚涂油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0099",
+          "name": "刮刀油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0100",
+          "name": "印象派油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0101",
+          "name": "松动笔触油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0102",
+          "name": "细腻写实油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0103",
+          "name": "肌理油画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0104",
+          "name": "丙烯绘画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0105",
+          "name": "蛋彩画",
+          "sub": "B03"
+        },
+        {
+          "target": "W0106",
+          "name": "蜡彩画",
+          "sub": "B03"
         }
       ],
       "who": "Antigravity"
