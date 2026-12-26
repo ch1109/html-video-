@@ -1,0 +1,23 @@
+{
+  "id": "E125",
+  "title": "拖放吸附",
+  "kind": "effect",
+  "effect": true,
+  "interactive": true,
+  "uses": ["E125"],
+  "duration": 4.8,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "演示卡片抬起、虚线吸附预告、正确落位与错区提示回弹的完整状态机，支持在页面交互沙盒中亲手拖动或键盘操作。",
+  "params": [
+    {"key": "cardTitle", "label": "卡片名称", "type": "text", "max": 12, "role": "title", "default": "主镜头片段"},
+    {"key": "zoneRight", "label": "接收区", "type": "text", "max": 10, "default": "画面轨"},
+    {"key": "zoneWrong", "label": "错区示例", "type": "text", "max": 10, "default": "音频轨"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#F4F1EA"},
+    {"key": "accent", "label": "吸附高亮色", "type": "color", "default": "#2563EB"},
+    {"key": "snap", "label": "吸附半径（像素）", "type": "number", "min": 20, "max": 90, "step": 5, "default": 55}
+  ]
+}

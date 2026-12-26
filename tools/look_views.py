@@ -83,6 +83,7 @@ def able(page: dict[str, Any], sample: dict[str, Any] | None) -> dict[str, bool]
     cut_na = any(c.get("kind") == "na" for c in cuts) and not has_cut
     return {"still": has("image"), "pair": has("before_after"), "moving": has("video", "live_video"), "join": has("ab_video"), "film": has("film"),
             "segments": any(c.get("segments") for c in cases), "cut": has_cut, "cutNa": cut_na, "live": bool(params), "swap": {"from", "to"} <= set(pics), "interactive": bool((sample or {}).get("interactive")),
+            "layoutCompare": bool(page.get("layoutCompare")),
             "audio": bool(lab.get("tracks")), "scene": bool(lab.get("scenes")), "story": bool(page.get("story")), "camera": bool(page.get("camera")), "text": bool(page.get("text"))}
 
 

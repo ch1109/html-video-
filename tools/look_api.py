@@ -25,6 +25,7 @@ def _wall(root: Path, m: dict[str, Any]) -> dict[str, Any]:
     has = (folder / "loop.webm").is_file()
     return {"id": m["id"], "title": m.get("title"), "duration": m["duration"], "aspects": m.get("aspects") or ["16:9"], "wall": m.get("wall") or "16:9",
             "mode": m.get("mode"), "note": m.get("note") or "", "kind": m.get("kind"), "tests": m.get("tests") or [], "params": m.get("params") or [],
+            "interactive": bool(m.get("interactive")),
             "loop": f"/files/library/samples/{m['id']}/loop.webm" if has else None,
             "poster": f"/files/library/samples/{m['id']}/poster.jpg" if has else None,
             "audio": f"/files/library/samples/{m['id']}/assets/{m['audio']}" if m.get("audio") else None,

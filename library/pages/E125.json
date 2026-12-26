@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "id": "E125",
+  "enName": "Drag and Snap",
+  "definition": "抓起卡片微微抬升离面，靠近接收槽位时亮起虚线磁吸预告框，松手稳落、取消回弹、放错摇晃提示原因。",
+  "coreTraits": [
+    {
+      "label": "离面反馈",
+      "text": "拖动瞬间略微放大并加深阴影，一眼区分静止与拿起。"
+    },
+    {
+      "label": "落点预告",
+      "text": "进入吸附半径先亮起虚线高亮框，松手前就知道能否放下。"
+    },
+    {
+      "label": "清晰收尾",
+      "text": "落位停稳、取消回弹、错区轻震提示，三种结果各自可辨。"
+    }
+  ],
+  "fitTasks": [
+    "时间线素材拖拽归轨",
+    "任务看板与步骤重新排序",
+    "操作教学中的状态反馈演示"
+  ],
+  "fitLimit": "目标区过密导致容易误吸，或需要像素级自由坐标摆放的画板。",
+  "whyItWorks": "提前亮起的吸附框消除了松手后的不确定感；取消回弹和错区提示不用长文案，就能让用户感知边界和规则。",
+  "howToMake": [
+    "拆清 idle、dragging、hover、dropped、cancelled、error 六个独立状态。",
+    "进入接收区吸附半径时同步切换虚线高亮框和磁吸位移。",
+    "同时支持鼠标 Pointer、触摸及键盘 Space/Enter 抓取、方向键选区、Esc 取消。",
+    "放进错误区域时给出具体原因并自动回弹原位。"
+  ],
+  "commonPitfalls": [
+    "拖动与静止外观毫无区别，看不出已抓住对象。",
+    "松手前无落点提示，放手瞬间卡片突然瞬移。",
+    "错区只静默回弹，不说明为什么不能放置。"
+  ],
+  "interactive": {
+    "kind": "drag-snap",
+    "title": "把素材卡拖入对应轨道",
+    "guide": "支持鼠标拖动、触摸，或用键盘 Tab 聚焦卡片 → Space/Enter 抓起 → 方向键切换目标区 → Enter 放下 / Esc 取消。",
+    "items": [
+      { "id": "clip-main", "label": "主镜头片段", "group": "video" },
+      { "id": "bgm-soft", "label": "轻钢琴底乐", "group": "audio" }
+    ],
+    "zones": [
+      { "id": "track-video", "label": "画面轨", "accept": "video", "x": 72, "y": 36 },
+      { "id": "track-audio", "label": "音频轨", "accept": "audio", "x": 72, "y": 70 }
+    ],
+    "states": ["idle", "dragging", "hover", "dropped", "cancelled", "error"]
+  },
+  "by": "route-c",
+  "at": "2026-12-26T21:05:00"
+}

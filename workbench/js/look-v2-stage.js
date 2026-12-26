@@ -1,9 +1,8 @@
 /** 详情页的画面区：样片、图片、前后对照、前后镜头、声音、纯文字，以及并排比较。 */
 
 import { esc } from "./look-api.js";
-import { paramPanel } from "./look-params.js";
-import { lookStage, transport } from "./look-stage.js";
 import { player, hush } from "./look-views/kit.js";
+import { mountLive } from "./look-views/template.js";
 import { VIEWS } from "./look-views/index.js";
 
 const prefersReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,24 +58,46 @@ export function openZoomDialog(url, alt, caption = "") {
 export function renderV2PrimaryStage(host, store, toast, o = {}) {
   stopAllMedia(host);
   const { state, profile } = store, item = store.getViewingCase(), type = o.view?.type || "", redraw = o.redraw || (() => renderV2PrimaryStage(host, store, toast, o));
+  const sampleCandidate = item && item.styleId === profile.id ? (item.sample || store.live) : null;
   if (profile.mode === "sound" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T09" && profile.soundLab) { host.__lk2StageStop = VIEWS.T09.mount(host, { profile, state, toast }); return; }
   if (type === "T10" && profile.story) { host.__lk2StageStop = VIEWS.T10.mount(host, { profile }); return; }
+  if (type === "T02" && VIEWS.T02.ready(item, profile)) { host.__lk2StageStop = VIEWS.T02.mount(host, { item, profile }); return; }
   if (profile.mode === "text" || !item) return textStage(host, profile);
-  if (item.mediaType === "before_after") return pairStage(host, item);
-  if (item.mediaType === "image") return imageStage(host, item);
+  if (type === "T05" || item.mediaType === "before_after") { host.__lk2StageStop = VIEWS.T05.mount(host, { item, profile, onZoom: openZoomDialog }); return; }
+  if (type === "T11" && sampleCandidate?.interactive) {
+    host.__lk2StageStop = VIEWS.T11.mount(host, { item, profile, state, live: sampleCandidate, base: { src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments }, toast, redraw });
+    return;
+  }
+  if (item.mediaType === "image") {
+    imageStage(host, item);
+    if (type === "T02") host.insertAdjacentHTML("beforeend", `<p class="lk2-lack">当前条目暂无版式对照排法，暂展示普通画面。</p>`);
+    return;
+  }
   if (item.mediaType === "film") return filmStage(host, item);
 
-  const own = Boolean(item.stageUrl && item.styleId === profile.id && (item.sample || store.live)?.params?.length), live = own ? item.sample || store.live : null;
+  const own = Boolean(item.stageUrl && sampleCandidate?.params?.length), live = own ? sampleCandidate : null;
+  const liveForView = live || (sampleCandidate?.interactive ? sampleCandidate : null);
   const base = {
     src: item.videoUrl, poster: item.posterUrl, label: item.title, badge: item.sourceLabel, duration: item.duration, segments: item.segments, at: state.at?.[item.id], range: o.seg,
     right: own ? `<button type="button" class="lk2-ctrl-btn" data-st="to-live">${o.view?.try || "换成我的内容"}</button>` : "",
     onTime: (t) => { (state.at ||= {})[item.id] = t; }, onRange: o.onRange,
   };
   const one = VIEWS[type === "T04" || item.mediaType === "ab_video" ? "T04" : type];
-  if (one?.ready?.(item, profile, live) && (type === "T04" || state.stageMode !== "live")) { host.__lk2StageStop = one.mount(host, { item, profile, state, live, base, toast, redraw }); }
-  else if (live && state.stageMode === "live") return renderLive(host, store, toast, item, redraw, type);
-  else { const p = player(host, base); host.__lk2StageStop = () => p.destroy(); }
+  if (type === "T12" && VIEWS.T12.ready(item, profile, sampleCandidate)) {
+    host.__lk2StageStop = VIEWS.T12.mount(host, { store, item, profile, state, live: sampleCandidate, base, toast, redraw });
+    return;
+  }
+  if (one?.ready?.(item, profile, liveForView) && (type === "T04" || state.stageMode !== "live")) {
+    host.__lk2StageStop = one.mount(host, { item, profile, state, live: liveForView, base, toast, redraw, onZoom: openZoomDialog });
+  } else if (live && state.stageMode === "live") {
+    host.__lk2StageStop = mountLive(host, { store, toast, item, redraw, type });
+    return;
+  } else {
+    const p = player(host, base);
+    host.__lk2StageStop = () => p.destroy();
+  }
+  if (type === "T02") host.insertAdjacentHTML("beforeend", `<p class="lk2-lack">当前条目暂无版式对照排法，暂展示普通画面。</p>`);
   host.querySelector("[data-st=to-live]")?.addEventListener("click", () => {
     state.stageMode = "live"; redraw();
     document.querySelector(".lk-params :is(input,textarea,select)")?.focus({ preventScroll: true });
@@ -91,28 +112,6 @@ function textStage(host, profile) {
         ${t.steps?.length ? `<ol>${t.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
         ${t.detail?.length ? `<dl>${t.detail.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
       </div>`;
-}
-
-/** 同一张底图处理前后：拖着看、并排看，或只看一边。 */
-function pairStage(host, item) {
-  const show = (m) => {
-    const drag = m === "drag", side = m === "side";
-    host.innerHTML = `
-      ${drag ? `<div class="lk2-slider-stage is-hero" style="--split:50%">
-        <img class="lk2-slider-base" src="${esc(item.afterUrl)}" alt="${esc(item.afterLabel)}">
-        <div class="lk2-slider-top"><img src="${esc(item.beforeUrl)}" alt="${esc(item.beforeLabel)}"></div>
-        <div class="lk2-slider-divider" aria-hidden="true"><span>↔</span></div>
-        <div class="lk2-slider-tag is-left">${esc(item.beforeLabel)}</div>
-        <div class="lk2-slider-tag is-right">${esc(item.afterLabel)}</div>
-        <input type="range" class="lk2-slider-input" min="0" max="100" value="50" aria-label="拖动分界线，对比处理前后">
-      </div>` : `<div class="lk2-cmp-grid${side ? "" : " is-one"}">${[["before", item.beforeUrl, item.beforeLabel], ["after", item.afterUrl, item.afterLabel]].filter(([k]) => side || k === m).map(([, u, n]) => `<figure class="lk2-cmp-pane"><div class="lk2-cmp-media"><button type="button" class="lk2-img-zoom-btn" data-big="${esc(u)}" data-alt="${esc(n)}"><img src="${esc(u)}" alt="${esc(n)}"></button><span class="lk2-cmp-tag">${esc(n)}</span></div></figure>`).join("")}</div>`}
-      <div class="lk2-stage-controls"><div class="lk2-seg-group" role="group" aria-label="怎么比">${[["drag", "拖着比"], ["side", "并排"], ["before", "只看原来"], ["after", "只看结果"]].map(([k, n]) => `<button type="button" class="lk2-seg-btn" data-pair="${k}" aria-pressed="${k === m}">${n}</button>`).join("")}</div>
-        <span class="lk2-meta-text">同一张底图，只有处理不同</span></div>`;
-    host.querySelector(".lk2-slider-input")?.addEventListener("input", (e) => host.querySelector(".lk2-slider-stage").style.setProperty("--split", `${e.target.value}%`));
-    host.querySelectorAll("[data-pair]").forEach((b) => b.addEventListener("click", () => { show(b.dataset.pair); host.querySelector(`[data-pair=${b.dataset.pair}]`).focus({ preventScroll: true }); }));
-    host.querySelectorAll("[data-big]").forEach((b) => b.addEventListener("click", () => openZoomDialog(b.dataset.big, b.dataset.alt, `${item.title} · ${b.dataset.alt}`)));
-  };
-  show("drag");
 }
 
 function imageStage(host, item) {
@@ -143,44 +142,6 @@ function filmStage(host, item) {
   });
 }
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-
-/** 换成自己的内容：参数来自样片清单，画面实时重算。改过的设置会一起写进作品。 */
-function renderLive(host, store, toast, item, redraw, type) {
-  const { state, profile } = store, live = item.sample || store.live, main = !item.sample;
-  // 同一条的第二个样片有自己的可调项，只用来看；写进作品的始终是第一个的设置
-  const mine = main ? state : (state.other ||= {});
-  const aspects = item.availableAspects;
-  if (!aspects.includes(state.viewingAspect)) state.viewingAspect = aspects[0];
-  host.innerHTML = `
-    <div class="lk2-live">
-      <div class="lk2-live-stage"><div data-live></div><div class="lk-transport" data-bar></div></div>
-      <div class="lk2-live-side">
-        <div class="lk2-lab-head"><strong>${type === "T03" ? "改参数试试" : "换成我的内容"}</strong><button type="button" class="lk2-link" data-st="to-video">看原样片</button></div>
-        ${type === "T03" ? `<p class="lk2-meta-text">这里改的是动作本身。画面下方的倍速只影响你看的快慢</p>` : ""}
-        ${aspects.length > 1 ? `<div class="lk2-seg-group" role="group" aria-label="画幅">${aspects.map((a) => `<button type="button" class="lk2-seg-btn" data-aspect="${a}" aria-pressed="${a === state.viewingAspect}">${{ "16:9": "横屏", "9:16": "竖屏", "1:1": "方形" }[a] || a}</button>`).join("")}</div>` : ""}
-        <div class="lk-tune" data-params></div>
-        <button type="button" class="lk2-btn lk2-btn-sm" data-live-reset>恢复默认</button>
-      </div>
-    </div>`;
-  const $ = (s) => host.querySelector(s);
-  const now = () => ({ params: mine.params || {}, duration: mine.paramSec || null });
-  let bar;
-  const stage = lookStage($("[data-live]"), { id: live.id, title: item.title, aspect: state.viewingAspect, ...now(), onReady: (i) => bar?.setDuration(i.duration) });
-  bar = transport($("[data-bar]"), { duration: live.duration, targets: () => [stage], fullscreen: () => stage.frame, audioUrl: live.audio, extra: true, marks: () => item.segments.map((s) => s.start), onTime: () => {} });
-  const panel = paramPanel($("[data-params]"), live, {
-    onError: (m) => toast(m, true),
-    onChange: (_all, changed, sec) => { mine.params = changed; mine.paramSec = sec; stage.update({ params: changed, duration: sec }, 300); },
-  });
-  if (mine.params && Object.keys(mine.params).length || mine.paramSec) panel.set(mine.params || {}, mine.paramSec);
-  host.__lk2StageStop = () => { bar.stop(); stage.destroy(); };
-  $("[data-live-reset]").addEventListener("click", () => panel.set({}, null));
-  $("[data-st=to-video]").addEventListener("click", () => { state.stageMode = "video"; redraw(); });
-  host.querySelectorAll("[data-aspect]").forEach((b) => b.addEventListener("click", () => {
-    state.viewingAspect = b.dataset.aspect;
-    host.querySelectorAll("[data-aspect]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    stage.update({ aspect: state.viewingAspect });
-  }));
-}
 
 /** 严格解析有限数字（排除布尔与空串） */
 const toFinite = (x) => {
