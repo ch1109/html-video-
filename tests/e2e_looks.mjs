@@ -282,12 +282,17 @@ const suites = {
     const pid = (await call("/api/projects")).projects.find((x) => !x.archived).projectId, state = () => call(`/api/projects/${pid}/look/state`, {}), before = JSON.stringify((await state()).selection);
     await p.goto(`${base}/#looks?combo=CB01`); await p.waitForSelector(".at-parts select"); const parts = await shown(".at-parts li");
     const at = await p.$$eval(".at-parts label > span", (n) => n.findIndex((x) => x.textContent === "媒介"));
-    await p.select(`.at-parts [data-n="${at}"]`, id("厚涂油画")); ok("换掉一项后说明画面已经不同", await p.until(() => /不一样了/.test(document.querySelector(".at-note").textContent)));
+    // 动态选取「媒介」下拉中不同于当前值的首个有效词，避免词条考据调整维度（如厚涂油画归技法）导致夹具失效
+    const swap = await p.$eval(`.at-parts [data-n="${at}"]`, (sel) => {
+      const opt = [...sel.options].find((o) => o.value && o.value !== sel.value);
+      return opt ? { id: opt.value, name: opt.textContent.trim() } : null;
+    });
+    await p.select(`.at-parts [data-n="${at}"]`, swap.id); ok("换掉一项后说明画面已经不同", await p.until(() => /不一样了/.test(document.querySelector(".at-note").textContent)));
     await p.tap(".at-parts [data-cut]"); ok("能去掉一项，焦点还在列表里", (await shown(".at-parts li")) === parts - 1 && await p.evaluate(() => Boolean(document.activeElement.closest(".at-parts"))));
     await p.tap(".at-page [data-a=use]"); await p.waitForSelector("#lk-pid"); await p.select("#lk-pid", pid);
-    ok("Agent 收到换过的那一项，没有冲突", await p.until(() => /厚涂油画/.test(document.querySelector("#lk-raw pre").textContent) && !document.querySelector('.lk-apply [data-a="go"]').disabled));
+    ok("Agent 收到换过的那一项，没有冲突", await p.until((nm) => document.querySelector("#lk-raw pre").textContent.includes(nm) && !document.querySelector('.lk-apply [data-a="go"]').disabled, 6000, swap.name));
     await p.tap('.lk-apply [data-a="go"]'); await wait(1500);
-    const now2 = await state(); ok("真的写进作品", JSON.stringify(now2.selection).includes(id("厚涂油画")), JSON.stringify(now2).slice(0, 200));
+    const now2 = await state(); ok("真的写进作品", JSON.stringify(now2.selection).includes(swap.id), JSON.stringify(now2).slice(0, 200));
     await call(`/api/projects/${pid}/look/undo`, { baseRevision: now2.revision });
     ok("能撤销回原样", JSON.stringify((await state()).selection) === before);
     // M2 多领域：转场（09）与选题脚本叙事（18）
