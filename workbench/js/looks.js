@@ -24,7 +24,7 @@ export async function renderLooksView(container, ctx) {
   if (!p.id && !p.compare && !p.entry && !p.r && !p.see && !p.try && !p.front && !p.work && !p.term && !p.combo) readParams(p);
   await mountLooks(container, ctx, {
     plate: String(p.plates || ""),
-    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, trial: p.try, rules: p.rules, front: p.front, work: p.work, term: p.term, combo: p.combo, embedded: Boolean(p.pick), pid: p.pid || "",
+    id: p.id, compare: p.compare, entry: p.entry, r: p.r, see: p.see, trial: p.try, rules: p.rules, front: p.front, work: p.work, term: p.term, combo: p.combo, view: p.view, seg: p.seg, embedded: Boolean(p.pick), pid: p.pid || "",
     ...(p.from ? { seconds: [Number(p.from), Number(p.to)], scopeLabel: p.label } : {}),
     // 不带编号就是回到发现页，把原来的条件带回去
     go: (to) => ctx.navigate("looks", null, true, { ...pick, ...(to.id || to.compare || to.entry || to.r || to.see || to.try || to.front || to.work || to.term || to.combo || to.d ? to : params()) }),

@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "id": "N284",
+  "cases": [
+    {
+      "id": "same",
+      "media": "file:N284/cut-7d43b95d.mp4",
+      "title": "声音和画面一起换",
+      "shortTitle": "一起换",
+      "storyNote": "夜里的候车室硬切到天亮的站台，炉火声和鸟叫也在同一刻换。干脆，但换场有点突然。",
+      "cut": {
+        "at": 3,
+        "sound": 3,
+        "note": ""
+      },
+      "segments": [],
+      "traits": []
+    },
+    {
+      "id": "lead",
+      "media": "file:N284/cut-867a7379.mp4",
+      "title": "下一场的声音先到",
+      "shortTitle": "声音先到",
+      "storyNote": "屋里还黑着，鸟叫已经轻轻进来。画面一亮，人已经等着了。这就是常说的 J 切。",
+      "cut": {
+        "at": 3,
+        "sound": 1.7,
+        "note": "先到的声音从很轻开始，切的那一刻正好听清"
+      },
+      "segments": [],
+      "traits": []
+    },
+    {
+      "id": "tail",
+      "media": "file:N284/cut-0ccafffc.mp4",
+      "title": "上一场的声音留一会儿",
+      "shortTitle": "声音后走",
+      "storyNote": "天已经亮了，还听得见屋里的炉火，像是舍不得那间屋子。这就是常说的 L 切。",
+      "cut": {
+        "at": 3,
+        "sound": 4.6,
+        "note": "留下的声音慢慢收，别突然断"
+      },
+      "segments": [],
+      "traits": []
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "ear",
+      "title": "三种声音进出",
+      "subtitle": "画面一帧不差",
+      "fixedNote": "画面完全相同，都在第 3 秒切，只挪声音。开声音听，一次只会响一边。",
+      "commonPoint": "画面切点一帧没动。",
+      "defaultA": "same",
+      "defaultB": "lead",
+      "aligned": false,
+      "diffPoints": [
+        "声音先到：人先听到下一个地方，换场不突然。",
+        "声音后走：地方变了，心情还留在前一场。"
+      ],
+      "candidatesB": [
+        "lead",
+        "tail"
+      ]
+    }
+  ],
+  "by": "claude",
+  "at": "2026-12-26T13:25:03"
+}

@@ -26,7 +26,7 @@ function saveCaseFavs(favs) {
   }
 }
 
-export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
+export function createV2Store(profile, detailData, userFavIds = [], dims = {}, kept = null) {
   // 先放能马上播的；真实作品要点了才连原网站
   const firstCase = profile.cases.find((c) => c.mediaType !== "film") || profile.cases[0] || null;
   const st = {
@@ -44,6 +44,9 @@ export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
     soundTrackId: profile.soundLab?.tracks?.[0]?.id || null,
     soundVideoId: profile.soundLab?.scenes?.[0]?.id || null,
     soundLoudnessMatch: false,
+    soundMode: "",
+    withCut: false,
+    at: {},
     soundPlaying: false,
     soundTime: 0,
 
@@ -61,6 +64,7 @@ export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
     adoptedCaseId: null,
     selectedTraits: [],
     locks: [],
+    ...(kept ? structuredClone(kept) : {}),
     undoStack: [],
     pendingConflict: null,
 
@@ -94,6 +98,7 @@ export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
       return () => listeners.delete(fn);
     },
     emit,
+    snapshot,
     getViewingCase() {
       return findProfileCase(profile, st.viewingCaseId) || profile.cases[0] || null;
     },
@@ -120,7 +125,6 @@ export function createV2Store(profile, detailData, userFavIds = [], dims = {}) {
       return `用${what}创作`;
     },
     viewCase(caseId) {
-      if (st.viewingCaseId === caseId) return;
       st.viewingCaseId = caseId;
       st.stageMode = "video";
       st.activeSegmentId = null;

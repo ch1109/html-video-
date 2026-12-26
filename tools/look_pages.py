@@ -159,6 +159,11 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
         if x.get("kind") not in CAMERAS:
             raise _bad(f"机位只认：{'、'.join(CAMERAS)}")
         out["camera"] = {"kind": x["kind"], "note": _str(x.get("note"), "机位说明", 120)}
+        if x.get("moving"):  # 从第几秒走到第几秒；不写就按整段画
+            a, b = x["moving"]
+            if not 0 <= a < b:
+                raise _bad("机位移动的起止秒数不对")
+            out["camera"]["moving"] = [a, b]
     if x := raw.get("story"):
         out["story"] = _story(x)
     if x := raw.get("views"):

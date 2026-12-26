@@ -7,7 +7,7 @@ async function call(url, body) {
 }
 export const looks = {
   list: (q = {}) => call(`/api/looks?${new URLSearchParams(Object.entries(q).filter(([, v]) => v))}`),
-  get: (id, rev) => call(`/api/looks/${id}${rev ? `?revision=${rev}` : ""}`),
+  get: (id, rev, q = {}) => { const s = new URLSearchParams(Object.entries({ revision: rev, ...q }).filter(([, x]) => x)); return call(`/api/looks/${id}${s.size ? `?${s}` : ""}`); },
   act: (action, body = {}) => call(`/api/looks/${action}`, body),
   project: (pid, action, body = {}) => call(`/api/projects/${encodeURIComponent(pid)}/look/${action}`, body),
   projects: async () => (await call("/api/projects")).projects || [],

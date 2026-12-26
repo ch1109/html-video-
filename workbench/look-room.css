@@ -142,10 +142,8 @@ body:has(.main-canvas > .lk) .toast.is-error { background: #7E2A1E; color: #fff;
 .lk2-film-go { display: grid; place-content: center; justify-items: center; gap: 8px; border: 0; background: none; color: var(--lk2-ink); cursor: pointer; }
 .lk2-film-go::before { content: ""; margin: 0 0 6px 8px; border-left: 32px solid currentColor; border-block: 20px solid transparent; }
 .lk2-film-go strong { font-size: 19px; } .lk2-film-go span { color: var(--lk2-ink2); font-size: 13px; }
-.lk2-live { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 20px; align-items: start; }
 .lk2-live-stage { --lk-h: 60vh; min-width: 0; } .lk2-live-side { display: grid; gap: 12px; }
 .lk2-lab-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
-@media (max-width: 1280px) { .lk2-live { grid-template-columns: minmax(0, 1fr); } }
 
 .lk2-nopic { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; padding: 10px; background: var(--lk2-stage); color: var(--lk2-ink2); font-size: 13px; font-style: normal; text-align: center; }
 .lk :is(h1, h2)[tabindex="-1"]:focus { outline: none; }

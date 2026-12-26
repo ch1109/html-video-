@@ -98,7 +98,7 @@ export async function entryView(v, id) {
   };
   body.onclick = (x) => {
     const b = x.target.closest("button"), s = b?.dataset || {};
-    if (s.open) env.go({ id: s.open });
+    if (s.open) env.go({ id: s.open, entry: id });
     else if (s.entry) env.go({ entry: s.entry });
     else if (s.lib) { Object.assign(v.memory, { d: data.taxonomy.libs.find((y) => y.code === s.lib).domain, l: s.lib, g: "", s: "", v: "ways", f: ["", "", ""], k: "" }); env.go({}); }
     else if (s.a === "back") env.go({});

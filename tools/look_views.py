@@ -141,9 +141,11 @@ def resolve(root: Path, a: dict[str, Any], page: dict[str, Any], sample: dict[st
     sure = {"T03": x["moving"] and (x["live"] or x["segments"]), "T05": x["pair"], "T06": x["camera"], "T07": x["cut"], "T08": x["film"], "T09": x["audio"], "T10": x["story"], "T11": x["interactive"], "T12": x["live"]}
     more = [*own, *(want or {}).get("more", []), *([k for k, v in sure.items() if v] if (want or {}).get("any") else [])]
     keep = [k for k in dict.fromkeys([base, *more]) if k == base or k in own or sure.get(k, proof(k, x)[0] == "full")]
-    state, lack = proof(kind, x)
-    return {**{k: TYPES[kind][k] for k in ("name", "ask", "use", "take")}, "try": TYPES[kind]["try"] if x["live"] else "", "type": kind, "base": base, "from": (want or {}).get("from", "page"), "entry": (want or {}).get("entry", ""),
-            "state": state, "lack": lack, "note": note, "able": x, "others": [{"type": k, "name": TYPES[k]["name"]} for k in keep], "at": own.get(kind) or {}, "compareHint": (want or {}).get("compare", "")}
+
+    def one(k: str) -> dict[str, Any]:
+        state, lack = proof(k, x)
+        return {"type": k, **TYPES[k], "try": TYPES[k]["try"] if x["live"] else "", "state": state, "lack": lack, "at": own.get(k) or {}}
+    return {**one(kind), "base": base, "from": (want or {}).get("from", "page"), "entry": (want or {}).get("entry", ""), "note": note, "able": x, "others": [one(k) for k in keep], "compareHint": (want or {}).get("compare", "")}
 
 
 def span(text: Any, total: float | None) -> list[float] | None:
