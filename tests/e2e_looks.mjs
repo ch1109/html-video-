@@ -506,6 +506,15 @@ const suites = {
         await p.tap("[data-k=cut]"); await stop("before"); const x = await cut(); await stop("after"); ok("和直接切并排，切点一样", !x && await cut());
         await p.select(".lk2-suit [name=a]", "向左"); await p.select(".lk2-suit [name=b]", "向右"); ok("方向相反会提醒", await p.$eval(".lk2-suit output", (n) => n.dataset.bad === "true")); await done(p, "立柱遮挡");
       },
+      ...["N029", "N030"].map((id) => async () => {
+        const p = await v2(`#looks?id=${id}&view=T04`);
+        ok(`${id} 先看衔接`, (await type(p)) === "T04" && Boolean(await p.$(".lk2-join")));
+        await p.tap("[data-k=cut]");
+        ok(`${id} 可切换和直接切比`, await p.until(() => !document.querySelector("[data-cutpic]").hidden && document.querySelector(".lk2-join-pics").classList.contains("is-two")));
+        await p.tap("[data-act=try]");
+        ok(`${id} 可打开换成我的两段面板`, await p.until(() => Boolean(document.querySelector(".lk2-join.is-open [data-params]"))));
+        await done(p, id);
+      }),
       async () => { const p = await v2("#looks?id=N283"); ok("剪辑先看切点", (await type(p)) === "T07"); await p.tap("[data-c=near]"); await wait(1800); const t = await p.$eval("#lk2-primary-stage video", (n) => n.currentTime); ok("只循环切点前后", t > 0.4 && t < 3.4, String(t)); await done(p, "动作接剪"); },
       async () => {
         const p = await v2("#looks?id=N163"); ok("声音先听", (await type(p)) === "T09"); ok("不会自己出声", await p.$eval("[data-snd=toggle]", (n) => n.textContent.trim() === "试听")); ok("写明动作落在哪一秒", /0\.65/.test(await p.val("[data-snd=hit]")));
