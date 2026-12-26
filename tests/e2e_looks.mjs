@@ -515,6 +515,58 @@ const suites = {
         ok(`${id} 可打开换成我的两段面板`, await p.until(() => Boolean(document.querySelector(".lk2-join.is-open [data-params]"))));
         await done(p, id);
       }),
+      async () => {
+        const p = await v2("#looks?id=N235&view=T11");
+        ok("N235 挂载卡片展开沙盒", (await type(p)) === "T11" && await p.$eval("[data-sb-arena]", (n) => n.dataset.sbKind === "card-expand"));
+        await p.tap('[data-ecard-btn="snow"]');
+        ok("N235 点击未锁定卡可展开", await p.until(() => document.querySelector('[data-ecard="snow"]')?.classList.contains("is-expanded") && document.querySelector("[data-sb-badge]")?.dataset.state === "dropped"));
+        await p.keyboard.press("Escape");
+        ok("N235 按 Esc 可收起", await p.until(() => !document.querySelector('[data-ecard="snow"]')?.classList.contains("is-expanded") && document.querySelector("[data-sb-badge]")?.dataset.state === "cancelled"));
+        await p.tap('[data-ecard-btn="desert"]');
+        ok("N235 点击锁定卡报错", await p.until(() => document.querySelector('[data-ecard="desert"]')?.classList.contains("is-error") && document.querySelector("[data-sb-badge]")?.dataset.state === "error"));
+        await done(p, "N235");
+      },
+      async () => {
+        const p = await v2("#looks?id=N237&view=T11");
+        ok("N237 挂载就地校验沙盒", (await type(p)) === "T11" && await p.$eval("[data-sb-arena]", (n) => n.dataset.sbKind === "inline-validate"));
+        await p.fill('[data-iv-input="phone"]', "12345");
+        await p.tap('[data-iv-form] button[type="submit"]');
+        ok("N237 错号就地红框报错", await p.until(() => document.querySelector('[data-iv-field="phone"]')?.classList.contains("is-error") && !document.querySelector('[data-iv-err="phone"]')?.hidden));
+        await p.fill('[data-iv-input="name"]', "林青");
+        await p.fill('[data-iv-input="phone"]', "13800138000");
+        await p.fill('[data-iv-input="addr"]', "松柏路 18 号");
+        await p.tap('[data-iv-form] button[type="submit"]');
+        ok("N237 改对后全字段绿态通过", await p.until(() => [...document.querySelectorAll("[data-iv-field]")].every((n) => n.classList.contains("is-valid")) && document.querySelector("[data-sb-badge]")?.dataset.state === "dropped"));
+        await done(p, "N237");
+      },
+      async () => {
+        const p = await v2("#looks?id=N238&view=T11");
+        ok("N238 挂载昼夜切换沙盒", (await type(p)) === "T11" && await p.$eval(".lk2-sb-toggle-stage", (n) => n.dataset.theme === "light"));
+        await p.tap("[data-ts-btn]");
+        ok("N238 拨动开关切夜间", await p.until(() => document.querySelector(".lk2-sb-toggle-stage")?.dataset.theme === "dark" && document.querySelector("[data-sb-badge]")?.dataset.state === "dropped"));
+        await p.tap("[data-ts-locked]");
+        ok("N238 点禁用项提示错误", await p.until(() => document.querySelector("[data-sb-badge]")?.dataset.state === "error" && /锁定/.test(document.querySelector("[data-sb-msg]")?.textContent || "")));
+        await done(p, "N238");
+      },
+      ...["N003", "S009"].map((id) => async () => {
+        for (const [w, h] of [[1440, 900], [390, 844]]) {
+          const p = await v2(`#looks?id=${id}&view=T02`, w, h);
+          const modes = await p.$$eval("[data-ly-mode]", (ns) => ns.map((n) => n.dataset.lyMode));
+          let noOver = true;
+          for (const m of modes) {
+            await p.tap(`[data-ly-mode="${m}"]`);
+            await wait(120);
+            noOver &&= await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2);
+          }
+          if (await p.$('[data-ly-opt="long"]')) {
+            await p.tap('[data-ly-opt="long"]');
+            await wait(120);
+            noOver &&= await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2);
+          }
+          ok(`${id} T02 ${w}px 切模式与长中文不溢出`, modes.length >= 2 && noOver);
+          await done(p, `${id}-${w}`);
+        }
+      }),
       async () => { const p = await v2("#looks?id=N283"); ok("剪辑先看切点", (await type(p)) === "T07"); await p.tap("[data-c=near]"); await wait(1800); const t = await p.$eval("#lk2-primary-stage video", (n) => n.currentTime); ok("只循环切点前后", t > 0.4 && t < 3.4, String(t)); await done(p, "动作接剪"); },
       async () => {
         const p = await v2("#looks?id=N163"); ok("声音先听", (await type(p)) === "T09"); ok("不会自己出声", await p.$eval("[data-snd=toggle]", (n) => n.textContent.trim() === "试听")); ok("写明动作落在哪一秒", /0\.65/.test(await p.val("[data-snd=hit]")));

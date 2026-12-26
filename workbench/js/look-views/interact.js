@@ -208,6 +208,7 @@ function checkFieldRule(field, rawValue) {
   const val = String(rawValue ?? "").trim();
   const rule = String(field.rule || "").trim();
   const low = rule.toLowerCase();
+  const hintLow = `${field.label || ""} ${rule}`.toLowerCase();
   if (!val) return false;
   if (/^\/.+\/[a-z]*$/.test(rule)) {
     try {
@@ -218,13 +219,15 @@ function checkFieldRule(field, rawValue) {
       return val.length >= 2;
     }
   }
-  if (/email|mail|邮箱/.test(low)) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
-  if (/phone|mobile|手机|电话/.test(low)) return /^1[3-9]\d{9}$/.test(val.replace(/[\s-]/g, ""));
-  if (/url|http|链接|网址/.test(low)) return /^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(val);
-  if (/number|num|integer|数字|数值/.test(low)) return /^-?\d+(?:\.\d+)?$/.test(val);
+  if (/email|mail|邮箱/.test(hintLow)) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+  if (/11\s*位.*数字/.test(rule) || /phone|mobile|手机|电话/.test(hintLow)) return /^1[3-9]\d{9}$/.test(val.replace(/[\s-]/g, ""));
+  if (/url|http|链接|网址/.test(hintLow)) return /^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(val);
+  const minMatch = /min[:=](\d+)/.exec(low) || /至少\s*(\d+)\s*个?字/.exec(rule) || /(\d+)\s*位/.exec(rule);
+  if (/number|num|integer|数字|数值/.test(low)) {
+    return /^-?\d+(?:\.\d+)?$/.test(val) && (!minMatch || val.replace(/\D/g, "").length === Number(minMatch[1]));
+  }
   if (/slug|code|英文/.test(low)) return /^[a-zA-Z0-9_-]{2,}$/.test(val);
-  const m = /min[:=](\d+)/.exec(low) || /(\d+)\s*位/.exec(rule);
-  if (m) return val.length >= Number(m[1]);
+  if (minMatch) return val.length >= Number(minMatch[1]);
   return val.length >= 2;
 }
 
