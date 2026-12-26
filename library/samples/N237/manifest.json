@@ -1,0 +1,20 @@
+{
+  "id": "N237",
+  "title": "填错了当场告诉你",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N237"],
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "对比提交时统一报错与输入时紧贴输入框当场提示并给出具体修正建议的六态交互流程。",
+  "params": [
+    {"key": "formTitle", "label": "表单标题", "type": "text", "max": 12, "role": "title", "default": "寄件信息校验"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#F4F1EA"},
+    {"key": "okColor", "label": "通过色", "type": "color", "default": "#15803D"}
+  ]
+}

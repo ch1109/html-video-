@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S021",
+ "definition": "以极高镜面反射率的银白液态铬金属为主体材质，表面映出明亮黑白对比条纹与柔和环境渐变，造型带有顺滑圆润的熔融、垂滴、拉丝或涟漪波纹。",
+ "fitLimit": "需要精确可读的小号正文排版或温暖朴素的家居饮食内容，强烈冷银镜面和融化变形会削弱文字对比度，也显得冰冷疏离。",
+ "whyItWorks": "镜面反光把看不见的空间光线变成贴在物体表面的黑白流线，观者无需摸到实物也能瞬间读出“沉重、顺滑、正在流动”的金属触感，极适合承载抽象造型或概念主视觉。",
+ "generalPromptZh": "将【主体对象】塑造成高反射率液态银色铬金属质感，置于干净的【背景色调】影棚柔和渐变背景中。主体表面如同水银般平滑无颗粒，倒映出清晰高对比的纯白柔光条纹与深灰暗面；主体结构保持可辨识，但在边缘或底部自然融化垂流、带出拉丝水银滴并在平面摊开成一圈圈同心涟漪。构图居中留白，无多余道具。不要塑料哑光质感、不要彩光霓虹杂乱反光、不要文字字母或水印。",
+ "generalMotionZh": "4 秒循环：0–1.0 秒主液态金属团在浅灰净底居中微微竖向拉高，两侧小金属珠悬停相对；1.0–2.5 秒主团柔和压缩变宽并向两侧鼓出，边缘与左右小珠贴近吸附融合成流线轮廓；2.5–4.0 秒液团表面反光亮条顺曲面滑动，主团回弹恢复饱满圆形并轻吐小珠归位。全程保持顺滑无硬卡顿。",
+ "generalPromptEn": "Render [SUBJECT] sculpted from mirror-finish liquid chrome mercury set against a clean, minimal [BACKGROUND_TONE] studio gradient background. The surface is completely smooth with zero roughness, reflecting sharp, high-contrast white studio softbox bands and deep charcoal shadows. Keep the upper silhouette of the subject clearly recognizable while its lower edges melt into glossy dripping strands and rippling liquid pools resting on the flat surface. Centered balanced composition with clean margins. No matte plastic texture, no chaotic neon color reflections, no text, letters, or watermarks.",
+ "fitTasks": [
+  "潮流数码或美妆概念海报",
+  "电子音乐视觉与栏目主片头",
+  "品牌抽象符号流体演绎",
+  "创意艺术装置静态展示"
+ ],
+ "howToMake": [
+  "背景选用浅灰到素白的柔和影棚渐变，保持地面简洁干净，只留极浅接触影与涟漪反光。",
+  "主体材质设为零粗糙度的纯银铬金属（金属度拉满），布设一两块宽大长条柔光箱以拉出流畅黑白反光带。",
+  "保留主体上半部可辨识轮廓，在底部、边缘或接缝处制造液态下垂、拉丝飞溅或环形波纹融入池面。",
+  "如做动画，让主液滴以 1–2 秒为周期做圆润体积守恒形变，周边布置 2–3 颗小珠配合融合成一体再弹开。",
+  "严格控制环境色调为冷银黑白灰，不要叠加廉价霓虹紫粉乱反光。"
+ ],
+ "commonPitfalls": [
+  "表面粗糙度给得太高，反射糊成一团灰塑料而不是液态水银；应把金属度设满并把粗糙度降到接近 0。",
+  "背景塞进繁杂街道或艳丽图案，结果金属表面倒影花成一片看不清形体；应改用极简素灰柔光箱环境。",
+  "主体融化过度变成认不出是什么的怪异疙瘩；应保留核心结构特征，只在底座或边缘做液态化。"
+ ],
+ "coreTraits": [
+  {
+   "label": "高对比镜面反光",
+   "text": "主体呈银灰铬金属镜面，表面直接拉出明亮纯白反光带与深黑暗部过渡，无哑光粗糙面。"
+  },
+  {
+   "label": "熔融垂滴轮廓",
+   "text": "物体边缘光滑圆润，常见局部融化垂流、液珠溅丝或底部摊开成带同心涟漪的水银泊。"
+  },
+  {
+   "label": "浅灰净底衬亮",
+   "text": "背景多为无纹理的浅灰或素白影棚过渡底，避免杂色环境抢走金属表面反射的清晰度。"
+  },
+  {
+   "label": "软体融合晃动",
+   "text": "动起来时液态主团不断起伏拉伸，周围小金属珠随靠近与分离顺滑拉丝合并或弹出。"
+  }
+ ],
+ "sourceKey": "P-1/S021",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}

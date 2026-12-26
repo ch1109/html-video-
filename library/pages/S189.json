@@ -1,23 +1,65 @@
 {
-  "v": 1,
-  "id": "S189",
-  "cases": [
-    {
-      "id": "demo",
-      "media": "sketch:S189",
-      "title": "声先画后",
-      "shortTitle": "声先画后",
-      "cut": {
-        "kind": "na",
-        "at": null,
-        "sound": null,
-        "hasAudio": false,
-        "note": "仅有无声简化示意画面，需正式带音轨成片才能标声音先入切点"
-      },
-      "segments": [],
-      "traits": []
-    }
-  ],
-  "by": "measure_cuts",
-  "at": "2026-12-26T16:21:20"
+ "v": 1,
+ "id": "S189",
+ "definition": "开场保持几乎全黑，只用居中弧形声波纹、括号声音提示和底部跳动波形条先建立听觉线索，随后黑幕从中部横向撕开一条窄亮缝，并随波形推进上下扩开露出完整景致。",
+ "fitLimit": "强调前三秒必须直接亮出产品卖点或价格大字的带货短视频，因为开场黑场等待会直接劝退急着看实物的观众，造成严重划走流失。",
+ "whyItWorks": "人在看不见时耳朵会格外敏感，先黑屏给声音和波形会迫使观众在脑中先勾勒出“是什么正在靠近”；随后仅开一道窄缝吊住胃口，再一步步拉大视野，让真相揭晓更有层次感。",
+ "generalPromptZh": "声先画后的渐显转场画面，开场纯黑画面中央仅有极淡的对称弧形声波纹与居中括号【声音提示词】，底部横铺一条冷浅蓝色细竖线音频波形条；随后黑幕先从中部水平撕开一条窄亮缝，露出一角【核心发光或剪影主体】，底部波形转为暖橙色并随节奏起伏；继而上下黑色遮幅逐步退开，完整展露【户外或室内远景】与正在进入画面的主体；无花哨光效、无多余贴图字幕。",
+ "generalMotionZh": "以 4.0 秒无声示意节奏为例：0.0–1.0 秒全黑屏幕稳住，中央弧形声波与括号声音字样淡入微显，底部冷蓝波形起伏明显；1.0–2.0 秒声波与文字收隐，黑幕中部横向打开约屏幕高度七分之一的一条窄亮缝，露出一角亮光轮廓，波形条转为暖橙色且波峰右移；2.0–3.0 秒上下黑遮幅继续拉开至露出大半风景与远山，运动主体从右侧切入；3.0–4.0 秒遮幅近乎全开仅留底部波形黑带，主体继续平稳左移收尾。",
+ "generalPromptEn": "Sound-first visual reveal transition. Open on a pure black frame with subtle concentric arc ripples flanking a centered parenthetical [SOUND_CUE_TEXT] caption and a cool pale-blue horizontal bar waveform fluctuating along the bottom edge. Gradually part the blackness along a narrow centered horizontal slit revealing a sliver of [KEY_LIGHT_OR_SILHOUETTE], shifting the waveform to warm amber-orange. Progressively widen the top and bottom black letterbox mattes to uncover the full [SCENE_ENVIRONMENT] and entering moving subject while the amber waveform continues rippling below. Keep minimal, no flashy lens flares or cluttered captions.",
+ "fitTasks": [
+  "人物纪录片与口述历史的引子开场",
+  "播客视频化与声音故事短片",
+  "悬疑氛围或环境声驱动的章节过渡",
+  "从采访画外音平滑切入实拍外景"
+ ],
+ "howToMake": [
+  "开场 0.0–1.0 秒保持全黑背景（亮度 0%–2%），画面中央放 2–3 组低对比弧形声波线与小字括号提示（不透明度 60%–75%）。",
+  "在底部安全区水平居中铺一条由 50–80 根细竖棒组成的音频波形条，高度随声音包络起伏，黑场阶段先用冷浅蓝区分。",
+  "第 1.0 秒左右从画面竖向中心 50% 位置拉开一条高占屏幕 8%–16% 的横向窄缝，只把核心光源或主体一角卡在缝里露出，同时把波形条平滑切至暖橙色。",
+  "随后 1.5–2.5 秒内让上下黑遮幅向两侧匀速或缓出退开，直到露出屏幕 70%–85% 高度（可保留含波形的窄底黑边）。"
+ ],
+ "commonPitfalls": [
+  "黑场停留超过 4 秒且没有任何视觉起伏变化：观众会以为视频卡死或加载失败直接关掉。改为黑场控制在 0.8–2.0 秒并让波形条实时跳动。",
+  "窄缝一开就露出一堆毫无重点的平淡背景：浪费了悬念设计。改为提前把画面中最亮或最具辨识度的主体高光对齐在中央水平带上。",
+  "波形棒粗细不均或跳动频率跟声音完全无关：看起来像敷衍装饰。改为绑定真实音轨频谱或设计从低缓到强峰的渐近起伏。"
+ ],
+ "coreTraits": [
+  {
+   "label": "黑场声源先导",
+   "text": "首帧主体区域全黑，只出现极简弧形波纹和居中括号声音描述字，下方配跳动的横向波形条。"
+  },
+  {
+   "label": "窄缝横向开窗",
+   "text": "画面不整屏直接亮起，而是先在黑底中央打开一条横向窄亮带，仅透出一小截明亮光源或轮廓。"
+  },
+  {
+   "label": "遮幅逐步扩开",
+   "text": "上下黑色遮幅随时间继续向外退开，天空、远景轮廓和移动主体逐层展露完整。"
+  },
+  {
+   "label": "波形变色呼应",
+   "text": "底部的音频波形条从黑场阶段的冷浅蓝色切换到开窗显影后的暖橙色，起伏随画面推进持续波动。"
+  }
+ ],
+ "cases": [
+  {
+   "id": "demo",
+   "media": "sketch:S189",
+   "title": "声先画后",
+   "shortTitle": "声先画后",
+   "cut": {
+    "kind": "na",
+    "at": null,
+    "sound": null,
+    "hasAudio": false,
+    "note": "仅有无声简化示意画面，需正式带音轨成片才能标声音先入切点"
+   },
+   "segments": [],
+   "traits": []
+  }
+ ],
+ "by": "measure_cuts",
+ "at": "2026-12-26T23:56:34",
+ "sourceKey": "P-1/S189"
 }

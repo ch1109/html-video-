@@ -1,0 +1,122 @@
+{
+  "v": 1,
+  "id": "WK-0023",
+  "title": "【Vox手撕纸拼贴风】1971年那张纸条如何撕碎美元金本位，悄悄改写全世界每个人的钱包？",
+  "author": "花与火各占一半",
+  "say": "56 秒的竖屏经济史科普短片，用手撕纸拼贴舞台风格讲解 1971 年尼克松关闭黄金兑换窗口、美元与黄金脱钩以及纸币购买力变化。",
+  "take": "全片把扁平科普拆成远中近多层带撕边与阴影的纸片舞台：底层是牛皮纸或红黄蓝大色块底纸，中层是报纸/旧电视/黄铜天平剪纸，最前景是金条、手撕标题条和带白边飞钱，层次清晰。",
+  "limits": "1. 发布于当天（2026-12-26），热度样本很小（播放 120）；2. 左上角标有“剪纸档案 · VOX V9”，属于 AI 辅助生成的 Vox 纸艺风格，不是手工实拍；3. 虽含手撕纸条与数据标牌，但未出现“原文荧光笔划出逐字副本”，因此不纳入 G1802 的 E024。",
+  "tools": "标题及画面标注 VOX V9（未进一步说明具体模型）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XDS5zME4T/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-26",
+  "kinds": [
+    "ai",
+    "faceless"
+  ],
+  "seconds": 56,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XDS5zME4T/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 120,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XDS5zME4T/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XDS5zME4T/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XDS5zME4T/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XDS5zME4T/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 5.0,
+      "to": 18.5,
+      "title": "撕纸叠层美元脱钩",
+      "see": "第 6 秒，牛皮纸底上叠着蓝、红、浅黄撕边纸块，中层是撕成两半的 1 美元纸币，最前景压着一叠立体金条，顶部贴着微倾斜的白纸标题条“一张纸条撕碎美元金本位”；第 18 秒切换到另一组多层舞台，底纸上散落红/黄/报纸撕片，中前景是带粗白边描边的复古电视机和木桌，桌上压着备忘录与钢笔标签。",
+      "why": "每一层纸片都保留不规则毛边、微倾角度和浅投影，把抽象的金融制度变化变成了桌面上一眼可分前后的纸质模型舞台。",
+      "how": "1. 把单张插画拆成 3–4 层（底纸色块、装饰旧纸片、主物体白边卡纸、顶部胶带标题条）；2. 给每层加上轻微旋转角（±2°–5°）和贴近纸面的短投影；3. 切换知识点时整组替换中前景道具卡纸，保留相同的顶部角标与底纸材质。",
+      "refs": [
+        "N138"
+      ],
+      "dims": [
+        "layout",
+        "material",
+        "color"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 29.0,
+      "to": 42.5,
+      "title": "纸层纵深与飞钱",
+      "see": "第 30 秒，浅米底纸上贴着红、蓝、灰撕边碎片与红色折线箭头，前景中央立着黄铜天平，左盘压着一摞钞票并挂橙边纸牌“纯信用印钞时代开启”，右盘翘起一枚金币；第 42 秒，深蓝、土黄、白三层撕边卡纸错落排开充当山海云层，多张带纸翅膀的美元从底部皮夹中向右上分层散开。",
+      "why": "通过纸层错叠和前后遮挡关系拉出纵深，无需复杂三维建模就能让天平、箭头、皮夹和飞钱在同一平面里读出前后顺序。",
+      "how": "1. 选用 2–3 种低饱和对比色（如深蓝、土黄、米白）作为大面积撕边背景层；2. 将主题符号（箭头、纸牌、货币）放到中间与前景层并控制大小递进；3. 用统一的粗纸边和浅影锁住手工舞台质感。",
+      "refs": [
+        "N138"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "Phase2 verifier-d 复审核验 5 件 B 站 API 元数据、14 段秒数与 28 张唯一截帧全吻合"
+  },
+  "sourceKey": "T08-1/02",
+  "by": "Antigravity",
+  "at": "2026-12-26T23:56:39"
+}

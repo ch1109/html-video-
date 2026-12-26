@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S160",
+ "definition": "把一个装配好的三维机械整体沿同一根中心轴线按先后顺序匀速拉开，各零件悬浮停稳后清楚露出内部嵌套与色块分工，再按原路反向收回闭合。",
+ "fitLimit": "零件超过 30 个且同时存在多条交叉传力轴的复杂总成，若强行沿一根直线全拉开会导致画面缩得极小、单个零件糊成看不清的细片，应先分组拆大模块。",
+ "whyItWorks": "真实机器一旦合上外壳，外行根本看不见里面装了什么；沿单根轴线拉开既保留了“谁装在谁里面”的先后次序，又让每个被挡住的零件独立摊开在视线里，观众几秒钟就能记牢装配关系。",
+ "generalPromptZh": "将【机械装配体】放在均匀浅灰白渐变背景中央，斜 25° 轴测视角；按实际装配顺序把【主要组件】沿同一根中心轴线匀速直线拉开成爆炸视图，各组件用鲜明对比颜色与金属材质区隔外壳、传动和核心层，展开后悬停清晰显示嵌套次序，再沿原轴线闭合归位；无环境杂物、无重投影、无杂乱飞散、无文字遮挡。",
+ "generalMotionZh": "以 4.0 秒拆合循环为例：0.0–0.6 秒机械整体紧实闭合静止于画面中心；0.6–1.6 秒各层组件沿同一条斜向右下的中心轴依次向两端滑出拉开，间距均匀且露出内部环形支撑件、传动层与核心结构；1.6–2.8 秒完全展开状态保持悬停 1.2 秒供看清每一层顺序；2.8–3.8 秒各组件沿原轴线同步反向收拢并重新嵌套闭合，3.8–4.0 秒停稳回到初始整机形态。",
+ "generalPromptEn": "Isometric 3D exploded-view render of [MECHANICAL_ASSEMBLY] centered against a clean light cool-grey gradient background. Slide [MAJOR_COMPONENTS] straight apart along a single shared diagonal central axis in true assembly order. Differentiate outer housing, transmission parts, and inner core using distinct contrasting colors and metallic finishes. Hold clearly separated so internal nesting is legible, then smoothly reassemble back into the closed unit. No floor clutter, no harsh cast shadows, no chaotic radial scattering, and no text overlays.",
+ "fitTasks": [
+  "硬件产品与精密设备的内部结构讲解",
+  "电机、变速箱或阀门的维修装配培训",
+  "工业设计汇报里的组件层级演示",
+  "科技科普视频里的工作原理开拆镜头"
+ ],
+ "howToMake": [
+  "先给三维装配体按实际拆装顺序编好层级编号，明确所有零件共同遵循的那一根中心轴线（常用 15°–35° 斜视轴角方便兼顾圆面与厚度）。",
+  "给不同功能层分配对比色或材质：例如外壳用饱和暖色哑光，齿轮/轴承用黄铜或亮钢金属色，核心部件用深色配亮边。",
+  "背景使用均匀浅灰渐变（亮度 78%–90%），只放柔和环境光与轻微顶光，关闭硬地阴影防止遮挡下方零件。",
+  "设计四段动画：0.0–0.6 秒闭合静止；0.6–1.6 秒按内外先后错峰 0.05–0.12 秒沿轴线拉开；1.6–2.8 秒悬停保持间距；2.8–3.8 秒按相反顺序严丝合缝收回原位。"
+ ],
+ "commonPitfalls": [
+  "所有零件四面八方炸开成一团乱云：虽然热闹但丢掉了真正的装配顺序。改为锁死单一中心轴线（如 X 轴或斜向主轴），仅允许沿轴位移。",
+  "全部零件用同一款深灰或纯银金属色：拉开后远近边界黏在一起分不清层。改为按外壳、传动件、核心件区分 3–4 种明度和色相。",
+  "拉开后立刻弹回没有停留时间：观众根本来不及看清内部构造。改为在完全展开位置至少静止悬停 0.8–1.5 秒。"
+ ],
+ "coreTraits": [
+  {
+   "label": "单轴直线展开",
+   "text": "拆开后的所有零件都严格穿在同一条斜向或水平中心轴线上，没有零件偏离轴线乱飞。"
+  },
+  {
+   "label": "材质色块区分",
+   "text": "外壳、中间传动环与内部核心件各用对比鲜明的颜色或金属材质区分，一眼认出功能层。"
+  },
+  {
+   "label": "浅灰无杂底幕",
+   "text": "背景是均匀浅灰白渐变，没有地面家具或重投影遮挡悬浮的细小零件边缘。"
+  },
+  {
+   "label": "闭合悬停归位",
+   "text": "运动遵循闭合→拉开→静止展示→收回原位四拍，拆开时留出足够看清内部零件的停顿。"
+  }
+ ],
+ "sourceKey": "P-1/S160",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}

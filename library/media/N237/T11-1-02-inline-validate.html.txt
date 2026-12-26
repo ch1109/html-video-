@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N237 填错了当场告诉你 · 六态交互沙盒</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f1ea;color:#1b1a17;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:20px 16px 32px;display:flex;justify-content:center}
+  .shell{width:min(1040px,100%);display:flex;flex-direction:column;gap:14px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .title-grp h1{font-size:20px;font-weight:900;letter-spacing:-.01em}
+  .title-grp p{font-size:13px;color:#625c53;margin-top:3px}
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .state-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e8e3d9;color:#2c2924;border:1px solid #d4cdc0}
+  .state-pill[data-s="hover"]{background:#e0ecff;color:#1d4ed8;border-color:#93c5fd}
+  .state-pill[data-s="dragging"]{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+  .state-pill[data-s="dropped"]{background:#dcfce7;color:#166534;border-color:#86efac}
+  .state-pill[data-s="cancelled"]{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+  .state-pill[data-s="error"]{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  button.ctrl{appearance:none;border:1px solid #ccc5b8;background:#fff;color:#1b1a17;font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;cursor:pointer}
+  button.ctrl.primary{background:#1b1a17;color:#f7f3ec;border-color:#1b1a17}
+  button.ctrl:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#ebe6dc;border-radius:16px;border:1px solid #d8d1c4;padding:22px}
+  @media(max-width:740px){.stage{grid-template-columns:1fr;padding:16px}}
+  .panel{background:#fffdf9;border:1.5px solid #ddd6c8;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 22px rgba(27,26,23,.05)}
+  .panel h2{font-size:16px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+  .tag-ok{font-size:11px;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#166534}
+  .tag-cmp{font-size:11px;padding:3px 8px;border-radius:999px;background:#ece6da;color:#5c554b}
+  .field{display:flex;flex-direction:column;gap:6px;position:relative}
+  .field label{font-size:13px;font-weight:700;color:#2f2b25;display:flex;justify-content:space-between}
+  .field label span{font-weight:400;font-size:11px;color:#7a6f60}
+  .field input{width:100%;font-size:15px;padding:11px 13px;border-radius:9px;border:1.5px solid #cfc8bb;background:#fff;color:#1b1a17;outline:none}
+  .field input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb22}
+  .field.is-err input{border-color:#dc2626;background:#fef2f2}
+  .field.is-ok input{border-color:#15803d;background:#f0fdf4}
+  .msg{font-size:12px;min-height:18px;line-height:1.4;color:#7a6f60}
+  .field.is-err .msg{color:#b91c1c;font-weight:600}
+  .field.is-ok .msg{color:#15803d;font-weight:600}
+  .submit-btn{appearance:none;border:0;background:#1b1a17;color:#f7f3ec;font-size:14px;font-weight:700;padding:12px 16px;border-radius:9px;cursor:pointer;margin-top:4px}
+  .submit-btn.done{background:#15803d}
+  .submit-btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .panel-note{font-size:12px;color:#5e564b;line-height:1.5;min-height:36px}
+  .hint-bar{font-size:13px;color:#4f4940;background:#fbf9f4;border:1px solid #e1dbcf;border-radius:10px;padding:10px 14px}
+  .timeline{background:#fbf9f4;border:1px solid #e1dbcf;border-radius:12px;padding:12px 14px}
+  .timeline h2{font-size:12px;letter-spacing:.08em;color:#6d655a;margin-bottom:8px;font-weight:700}
+  .log{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:6px;background:#ece6da;color:#2f2b25;font-variant-numeric:tabular-nums}
+  .chip.err{background:#fee2e2;color:#991b1b}
+  .chip.ok{background:#dcfce7;color:#166534}
+  .chip.cancel{background:#ede9fe;color:#5b21b6}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="title-grp">
+      <h1>填错了当场告诉你（N237 · 行内校验交互沙盒）</h1>
+      <p>左栏提交时才报错（对照），右栏边填边紧贴输入框给出具体修改建议；按 Esc 可清空取消。</p>
+    </div>
+    <div class="controls">
+      <span class="state-pill" id="pill" data-s="idle"><span class="dot"></span><span id="pillText">idle · 空表单就绪</span></span>
+      <button class="ctrl primary" id="replayBtn" type="button">回放六态</button>
+      <button class="ctrl" id="resetBtn" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="hint-bar"><strong>当前提示：</strong><span id="hintMsg">聚焦任意输入框开始填写；尝试输入少于 11 位手机号体验当场报错，改对后点击寄出。</span></div>
+
+  <div class="stage">
+    <div class="panel" id="lateForm" role="group" aria-label="最后才说对照表单">
+      <h2>最后才说 <span class="tag-cmp">普通对照</span></h2>
+      <div class="field">
+        <label for="lateName">收件人 <span>至少 2 个字</span></label>
+        <input id="lateName" type="text" placeholder="例：林青">
+        <div class="msg" id="lateNameMsg"></div>
+      </div>
+      <div class="field">
+        <label for="latePhone">手机号 <span>11 位数字</span></label>
+        <input id="latePhone" type="tel" placeholder="例：13800138000">
+        <div class="msg" id="latePhoneMsg"></div>
+      </div>
+      <div class="field">
+        <label for="lateAddr">收货地址 <span>至少 5 个字</span></label>
+        <input id="lateAddr" type="text" placeholder="例：松柏路 18 号">
+        <div class="msg" id="lateAddrMsg"></div>
+      </div>
+      <button class="submit-btn" id="lateSubmit" type="button">寄出（提交后才检查）</button>
+      <div class="panel-note" id="lateStatus">提交前不给出任何提示，填错需等最后一次汇总返回检查。</div>
+    </div>
+
+    <div class="panel" id="liveForm" role="group" aria-label="当场就说推荐表单">
+      <h2>当场就说 <span class="tag-ok">推荐做法</span></h2>
+      <div class="field" id="fName">
+        <label for="liveName">收件人 <span>至少 2 个字</span></label>
+        <input id="liveName" type="text" placeholder="例：林青" autocomplete="off">
+        <div class="msg" id="liveNameMsg">聚焦即可输入</div>
+      </div>
+      <div class="field" id="fPhone">
+        <label for="livePhone">手机号 <span>11 位数字</span></label>
+        <input id="livePhone" type="tel" placeholder="例：13800138000" autocomplete="off">
+        <div class="msg" id="livePhoneMsg">支持纯数字即时核对</div>
+      </div>
+      <div class="field" id="fAddr">
+        <label for="liveAddr">收货地址 <span>至少 5 个字</span></label>
+        <input id="liveAddr" type="text" placeholder="例：松柏路 18 号" autocomplete="off">
+        <div class="msg" id="liveAddrMsg">写明道路与门牌号</div>
+      </div>
+      <button class="submit-btn" id="liveSubmit" type="button">寄出</button>
+      <div class="panel-note" id="liveStatus">键盘按 <strong>Esc</strong> 可清空并取消当前填写。</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <h2>操作事件时间线</h2>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const LABELS = {
+    idle: "idle · 空表单就绪",
+    hover: "hover · 已聚焦待输入",
+    dragging: "dragging · 输入校验中",
+    dropped: "dropped · 已核对寄出",
+    cancelled: "cancelled · 已取消清空",
+    error: "error · 发现格式错误"
+  };
+
+  const pill = document.getElementById("pill");
+  const pillText = document.getElementById("pillText");
+  const hintMsg = document.getElementById("hintMsg");
+  const logEl = document.getElementById("log");
+  const replayBtn = document.getElementById("replayBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const fName = document.getElementById("fName");
+  const fPhone = document.getElementById("fPhone");
+  const fAddr = document.getElementById("fAddr");
+  const liveName = document.getElementById("liveName");
+  const livePhone = document.getElementById("livePhone");
+  const liveAddr = document.getElementById("liveAddr");
+  const liveNameMsg = document.getElementById("liveNameMsg");
+  const livePhoneMsg = document.getElementById("livePhoneMsg");
+  const liveAddrMsg = document.getElementById("liveAddrMsg");
+  const liveSubmit = document.getElementById("liveSubmit");
+  const liveStatus = document.getElementById("liveStatus");
+
+  const lateName = document.getElementById("lateName");
+  const latePhone = document.getElementById("latePhone");
+  const lateAddr = document.getElementById("lateAddr");
+  const lateStatus = document.getElementById("lateStatus");
+
+  let originTime = performance.now();
+  let rafId = 0;
+  let replayActive = false;
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+  function addLog(state, text) {
+    const sec = ((performance.now() - originTime) / 1000).toFixed(2);
+    const chip = document.createElement("span");
+    chip.className = "chip" + (state === "error" ? " err" : state === "dropped" ? " ok" : state === "cancelled" ? " cancel" : "");
+    chip.textContent = sec + "s " + text;
+    logEl.appendChild(chip);
+    if (logEl.children.length > 10) logEl.removeChild(logEl.firstChild);
+  }
+
+  function setState(s, msg, logTxt) {
+    pill.setAttribute("data-s", s);
+    pillText.textContent = LABELS[s] || s;
+    if (msg) hintMsg.textContent = msg;
+    if (logTxt) addLog(s, logTxt);
+  }
+
+  function checkField(key, val) {
+    const v = val.trim();
+    if (key === "name") {
+      if (!v) return { ok: false, msg: "请填写收件人姓名（至少 2 个字）" };
+      if (v.length < 2) return { ok: false, msg: "还差 1 个字，请填写真实称呼" };
+      return { ok: true, msg: "✓ 姓名格式正确" };
+    }
+    if (key === "phone") {
+      const digits = v.replace(/\D/g, "");
+      if (!v) return { ok: false, msg: "请输入 11 位手机号码" };
+      if (/\D/.test(v.replace(/\s/g, ""))) return { ok: false, msg: "含有非数字字符，请只输入 0–9" };
+      if (digits.length < 11) return { ok: false, msg: `还差 ${11 - digits.length} 位，请补足 11 位数字` };
+      if (digits.length > 11) return { ok: false, msg: `多出 ${digits.length - 11} 位，请删至 11 位数字` };
+      return { ok: true, msg: "✓ 号码完整（11 位）" };
+    }
+    if (!v) return { ok: false, msg: "请填写街道与门牌号" };
+    if (v.length < 5) return { ok: false, msg: `还差 ${5 - v.length} 个字，请补齐地址` };
+    return { ok: true, msg: "✓ 地址信息完整" };
+  }
+
+  function paintField(wrap, msgEl, res, silent) {
+    wrap.classList.remove("is-err", "is-ok");
+    if (silent) { msgEl.textContent = "等待输入"; return; }
+    wrap.classList.add(res.ok ? "is-ok" : "is-err");
+    msgEl.textContent = res.msg;
+  }
+
+  function shake(el) {
+    const start = performance.now();
+    function tick(now) {
+      const p = clamp((now - start) / 420);
+      el.style.transform = p < 1 ? `translateX(${(Math.sin(p * Math.PI * 8) * 7 * (1 - p)).toFixed(1)}px)` : "";
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const fields = [
+    ["name", liveName, fName, liveNameMsg],
+    ["phone", livePhone, fPhone, livePhoneMsg],
+    ["addr", liveAddr, fAddr, liveAddrMsg]
+  ];
+
+  for (const [key, inp, wrap, msgEl] of fields) {
+    inp.addEventListener("focus", () => {
+      if (!inp.value && !replayActive) setState("hover", `已聚焦「${key === "name" ? "收件人" : key === "phone" ? "手机号" : "收货地址"}」输入框，边输边检查。`, `聚焦:${key}`);
+    });
+    inp.addEventListener("input", () => {
+      const r = checkField(key, inp.value);
+      paintField(wrap, msgEl, r, false);
+      if (r.ok) {
+        setState("dragging", "当前字段已通过校验，继续填写剩余项目后寄出。", `通过:${key}`);
+      } else {
+        setState("error", r.msg, `出错:${key}`);
+      }
+      liveSubmit.classList.remove("done");
+      liveSubmit.textContent = "寄出";
+    });
+  }
+
+  function handleLiveSubmit() {
+    let bad = null;
+    for (const [key, inp, wrap, msgEl] of fields) {
+      const r = checkField(key, inp.value);
+      paintField(wrap, msgEl, r, false);
+      if (!r.ok && !bad) bad = { key, inp, wrap, r };
+    }
+    if (bad) {
+      shake(bad.wrap);
+      bad.inp.focus();
+      setState("error", bad.r.msg, `提交拦阻:${bad.key}`);
+      liveStatus.textContent = "请按红框提示修正后再寄出。";
+      return;
+    }
+    liveSubmit.classList.add("done");
+    liveSubmit.textContent = "✓ 已寄出";
+    liveStatus.textContent = "全部 3 项已即时校验通过，表单已提交成功。";
+    setState("dropped", "所有信息当场核对通过，一次成功寄出。", "完成:已寄出");
+  }
+  liveSubmit.addEventListener("click", handleLiveSubmit);
+  for (const [, inp] of fields) {
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") handleLiveSubmit(); });
+  }
+
+  function handleLateSubmit() {
+    const nOk = checkField("name", lateName.value).ok;
+    const pOk = checkField("phone", latePhone.value).ok;
+    const aOk = checkField("addr", lateAddr.value).ok;
+    if (!nOk || !pOk || !aOk) {
+      lateStatus.textContent = "信息有误，请从头逐项检查。";
+      lateStatus.style.color = "#b91c1c";
+    } else {
+      lateStatus.textContent = "✓ 对照表单已寄出。";
+      lateStatus.style.color = "#15803d";
+    }
+  }
+  document.getElementById("lateSubmit").addEventListener("click", handleLateSubmit);
+  for (const inp of [lateName, latePhone, lateAddr]) {
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") handleLateSubmit(); });
+  }
+
+  function cancelClear() {
+    for (const [, inp, wrap, msgEl] of fields) {
+      inp.value = "";
+      paintField(wrap, msgEl, null, true);
+    }
+    liveSubmit.classList.remove("done");
+    liveSubmit.textContent = "寄出";
+    liveStatus.textContent = "已按 Esc 清空并取消本次填写。";
+    setState("cancelled", "已取消本次填写并清空全部输入。", "取消:清空");
+  }
+
+  function resetAll() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    replayActive = false;
+    lateName.value = ""; latePhone.value = ""; lateAddr.value = "";
+    lateStatus.textContent = "提交前不给出任何提示，填错需等最后一次汇总返回检查。";
+    lateStatus.style.color = "#5e564b";
+    for (const [, inp, wrap, msgEl] of fields) {
+      inp.value = "";
+      paintField(wrap, msgEl, null, true);
+    }
+    liveSubmit.classList.remove("done");
+    liveSubmit.textContent = "寄出";
+    liveStatus.textContent = "键盘按 Esc 可清空并取消当前填写。";
+    logEl.innerHTML = "";
+    originTime = performance.now();
+    setState("idle", "已重置。聚焦输入框开始填写，或点「回放六态」自动演示。", "重置");
+  }
+
+  function runReplay() {
+    resetAll();
+    replayActive = true;
+    const start = performance.now();
+    let step = 0;
+    function tick(now) {
+      if (!replayActive) return;
+      const t = (now - start) / 1000;
+      if (t >= 0.4 && step === 0) {
+        step = 1;
+        liveName.focus();
+        setState("hover", "回放：聚焦「收件人」准备输入。", "回放:hover");
+      }
+      if (t >= 1.0 && step === 1) {
+        step = 2;
+        liveName.value = "林青";
+        paintField(fName, liveNameMsg, checkField("name", liveName.value), false);
+        liveAddr.value = "松柏路 18 号";
+        paintField(fAddr, liveAddrMsg, checkField("addr", liveAddr.value), false);
+        setState("dragging", "回放：姓名与地址已即时变绿通过。", "回放:dragging");
+      }
+      if (t >= 1.8 && step === 2) {
+        step = 3;
+        livePhone.value = "1380013800";
+        const r = checkField("phone", livePhone.value);
+        paintField(fPhone, livePhoneMsg, r, false);
+        shake(fPhone);
+        setState("error", r.msg, "回放:error");
+      }
+      if (t >= 2.8 && step === 3) {
+        step = 4;
+        livePhone.value = "13800138000";
+        paintField(fPhone, livePhoneMsg, checkField("phone", livePhone.value), false);
+        liveSubmit.classList.add("done");
+        liveSubmit.textContent = "✓ 已寄出";
+        setState("dropped", "回放：补齐第 11 位当场变绿，点击寄出一次通过。", "回放:dropped");
+      }
+      if (t >= 3.8 && step === 4) {
+        step = 5;
+        cancelClear();
+        setState("cancelled", "回放：按 Esc 清空取消回弹至初始态。", "回放:cancelled");
+      }
+      if (t >= 4.6) {
+        replayActive = false;
+        setState("idle", "回放完毕。你可以亲自输入或用键盘操作。");
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cancelClear();
+  });
+  replayBtn.addEventListener("click", runReplay);
+  resetBtn.addEventListener("click", resetAll);
+  addLog("idle", "就绪");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "v": 1,
+  "id": "WK-0026",
+  "title": "【GPT-6.3 Astra】谷歌宣传片 4K 60fps",
+  "author": "银月语SyueNa",
+  "say": "44 秒的谷歌生态宣传动效短片，以四色声波柱开场，依次用现代 MG 界面卡片演示 Google Workspace 协作、Pixel 硬件与钱包、暗场 Ironwood TPU 芯片、极光合影卡片，最后由百余枚应用图标聚成发光大 G 标志。",
+  "take": "典型的高节奏商业 MG 动效编排：白底轻量界面演示、实体产品平铺、暗场芯片反差、再回到图标群聚收尾，每一段都保持清晰的品牌四色与圆角卡片语言。",
+  "limits": "1. B 站该账号为爱好者/演示发布版本（标题含“GPT-6.3 Astra”），并非谷歌官方账号；2. 未说明具体渲染工具链，部分画面属 AI 辅助生成或复合 MG 动效。",
+  "tools": "标题标注 GPT-6.3 Astra（未进一步说明）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1t1CyzaE7D/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-13",
+  "kinds": [
+    "faceless",
+    "ai"
+  ],
+  "seconds": 44,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1t1CyzaE7D/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 5505,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1t1CyzaE7D/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 374,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1t1CyzaE7D/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 208,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1t1CyzaE7D/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 37,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1t1CyzaE7D/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 35,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 3.5,
+      "to": 12.5,
+      "title": "声波引题接协作界面",
+      "see": "第 4 秒，纯白背景中央排着一条蓝红黄绿四色竖条声波柱，顶部小 G 标、下方灰字“Listening...”；第 12 秒已展开为浅米白圆角窗口，展示 Google Workspace 海报编辑界面，画面里有绿蓝两个带姓名标签（Leo/Mia）的协作光标、左侧缩略图栏与右侧 Meet 视频浮窗。",
+      "why": "先用一个最简单的声波图标告诉观众“正在听取指令”，再展开为多栏协作工作台并放进双人光标，让抽象的云端协同变得直观易懂。",
+      "how": "1. 开场用纯色底加 1 个几何律动图形与 1 个英文或短词引题；2. 主演示区去掉多余浏览器框，保留核心卡片圆角和阴影；3. 用带姓名签的彩色光标指示操作焦点。",
+      "refs": [
+        "S064"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 17.5,
+      "to": 24.5,
+      "title": "产品卡群切暗场芯片",
+      "see": "第 18 秒，浅米底上倾斜平铺着粉色 Pixel 手机背面、Google Wallet 票据屏与圆形手表，右侧纵列 Google Store / Pixel / Android / Google Play 四个标志；第 24 秒骤然切到深黑蓝暗场，右侧是带速度线的斜视角发光芯片（中央印 G 标），左侧整齐排着“Google Cloud / Ironwood TPU”。",
+      "why": "从明亮温暖的消费级产品群一下切到暗场发光硬件，明暗与角度的双重反差把“终端设备→底层算力”两个章节利落分开。",
+      "how": "1. 展示多款消费产品时用统一浅底与相近倾角平铺；2. 讲到底层技术或芯片时切换为深色暗场、加大斜透视并让核心元素自发光；3. 左文右图或右文左图保持视觉重量平衡。",
+      "refs": [
+        "S064"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "transition"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 31.5,
+      "to": 38.5,
+      "title": "极光卡片收束图标标",
+      "see": "第 32 秒，白底上略微倾斜摆着一张粗白边圆角极光合影卡片，右下角弹出白圆底红爱心贴纸与白色四角星；第 38 秒深蓝暗场上，上百枚彩色应用小图标发光排布成双层环状 G 字标志收尾。",
+      "why": "从具体的单张生活照片卡片过渡到全量产品图标汇聚成主标志，既收住了情绪温度又交代了产品矩阵规模。",
+      "how": "1. 结尾前放一张情感温度较高的真实画面并包圆角白框；2. 最后一镜切换到深色底，把相关子图标或业务点按网格排成主品牌标志轮廓并控制边缘辉光。",
+      "refs": [
+        "S064"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "Phase2 verifier-d 复审核验 5 件 B 站 API 元数据、14 段秒数与 28 张唯一截帧全吻合"
+  },
+  "sourceKey": "T08-1/05",
+  "by": "Antigravity",
+  "at": "2026-12-26T23:56:39"
+}

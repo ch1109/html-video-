@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "id": "S159",
+ "definition": "把历史建筑主体建在抬高的台基上，按真实比例搭接屋面排瓦、飞檐与梁架木构，前景配铺地、台阶或水面倒影，远景用薄雾与次要建筑拉开纵深，机位围绕主体缓慢环绕推进。",
+ "fitLimit": "强调人物快速对话或高密度图表数据的快节奏资讯视频，因为建筑环绕漫游需要慢速展开空间细节，切太快会让人晕眩且来不及看清任何构件。",
+ "whyItWorks": "观众不用看平面图纸或死板文字介绍，顺着镜头绕过台基与飞檐，就能一眼读懂建筑的体量关系、哪层托哪层、周围配建如何排布，对已消逝或不便亲临的空间形成直观尺度感。",
+ "generalPromptZh": "以低角度写实建筑漫游视角复原【古建筑主体】，建筑坐落在抬高的对称【台基材质】平台上，完整呈现排瓦屋顶、飞檐翘角、梁柱与斗拱彩绘等真实比例搭接；前景带【前景环境】与清晰地面纹理或倒影，远景配次要配建、林木与薄雾山峦；采用清晨或傍晚低角度斜侧暖光，在檐下和地面投出柔和阴影；无现代电线车辆、无水印文字、无过高饱和塑料漆面。",
+ "generalMotionZh": "以 4.0 秒空间漫游为例：0.0–1.0 秒机位处于主体左侧斜远景，展示完整台基、两侧配建与地面灯柱位置；1.0–2.4 秒镜头平稳向前略推进并向右水平环绕约 25°–35°，斜角度看清屋檐出挑、台基台阶与后方配建的遮挡错位；2.4–3.2 秒在右前斜角微停并持续轻缓平移，屋檐影子顺着石台移动；3.2–4.0 秒机位缓慢回拉并向左回摆收势，重新露出整体院落布局。",
+ "generalPromptEn": "Architectural reconstruction shot of [HISTORIC_BUILDING] seated on a raised symmetrical [PLATFORM_MATERIAL] base. Render true-to-scale interlocking structural elements including layered roof tiles, curved upturned eaves, timber columns, brackets, and painted beams. Frame with [FOREGROUND_ELEMENT] such as stone paving, balustrades, or calm water reflections in front, and secondary pavilions, trees, and misty distant hills behind. Illuminate with low-angle 20-degree warm morning or late afternoon side light casting soft shadows beneath the eaves. Avoid modern wires or vehicles, no text overlays, and no oversaturated glossy toy-like surfaces.",
+ "fitTasks": [
+  "历史遗址与古建筑科普纪录片",
+  "文旅景区与博物馆的线上数字导览",
+  "建筑学课程里的传统结构演进讲解",
+  "文化题材短视频的开场建景镜头"
+ ],
+ "howToMake": [
+  "先确定建筑台基、面阔开间与屋面坡度的真实比例关系，确保台阶、柱径、栏杆高度能相互对上。",
+  "把主体屋顶的瓦垄、正脊兽、飞檐翘角与梁下承重构件分件建出真实凹凸，不要只用一张平面贴图糊墙。",
+  "在主体周围布置至少一层前景参照（广场砖缝、香炉、栏杆或水面）和一层远景过渡（矮配楼、树冠、淡雾远山）。",
+  "选清晨或傍晚 15°–25° 低角度侧阳光，色温 4200K–5200K，让屋檐下方形成深阴影、台基和立面打出长斜影。",
+  "设置机位围绕建筑中心点水平环绕 20°–45°，速度平稳，避免突然拉近穿模或剧烈上下晃动。"
+ ],
+ "commonPitfalls": [
+  "建筑孤零零放在一片光秃纯色平地上：比例感彻底失效，像玩具模型。改为在周围补出铺装砖缝、树木或次要配建，并在远景压一层淡薄雾。",
+  "太阳打在正午头顶导致屋顶和墙壁一片平亮：看不出飞檐深浅和瓦垄凹凸。改为把光源压低到 15°–25° 的侧逆或斜侧角。",
+  "构件色彩鲜艳得像刚刷的油漆，或材质完全光滑：显得假且塑料感重。改为稍微压低饱和度 15%–25%，在石台、砖缝和瓦面加上轻微风化色差。"
+ ],
+ "coreTraits": [
+  {
+   "label": "台基与对称立面",
+   "text": "主体建筑垫在抬高的石砌或砖砌台基上，台阶与等距排列的立柱、栏杆沿中轴左右对称。"
+  },
+  {
+   "label": "屋顶与木构构件",
+   "text": "能清楚看见逐排铺设的瓦垄、上翘屋角、梁下斗拱或彩绘椽木之间的真实搭接层次。"
+  },
+  {
+   "label": "前景与远雾层次",
+   "text": "近处铺设地砖、栏杆或水面倒影，远处用低对比山峦、树木和次要配建拉开空间距离。"
+  },
+  {
+   "label": "环绕漫游视角",
+   "text": "镜头沿着主体外围缓慢水平绕行并微调远近，从正面过渡到斜角，交代出立体进深与遮挡关系。"
+  }
+ ],
+ "camera": {
+  "kind": "orbit",
+  "note": "主看4.0秒示意视频：0.0–4.0秒绕大殿平稳弧线往返环绕，0.0–2.0秒转向右前（约0.8秒最快、2.0秒折返），2.0–4.0秒回左前，柱廊与配殿层层展开。两张静图为平视正面与临水斜侧固定构图。",
+  "moving": [
+   0.0,
+   4.0
+  ]
+ },
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:35",
+ "sourceKey": "P-1/S159"
+}

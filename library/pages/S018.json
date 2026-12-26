@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S018",
+ "definition": "在带细方格底纹的深蓝画布上，用统一粗细的白色细线正交勾勒主体结构轮廓，并配竖向尺寸线、水平尺寸线和点划线中轴标注比例，不填立体光影和材质贴图。",
+ "fitLimit": "需要表现食物香气、布料柔软触感或人物面部神情的短片，去掉光影和肌理后画面会变得冷硬干瘪，看不出材质与情绪。",
+ "whyItWorks": "去掉颜色、光影和材质噪音后，观众第一眼就能核对物体的外轮廓、开孔比例和对称中轴；等宽白线与尺寸标尺直接让人读出“这是按规格画出来的结构图”。",
+ "generalPromptZh": "将【主体对象】绘制为一张工程线框蓝图正视图，铺设深蓝色底色与低对比浅蓝细密方格底纹。主体完全由统一粗细的纯白细线勾勒外框与内部结构，内部透空不填色；对称处添加白色点划线中轴，上下和侧边留出间距标出带端头短杠的水平与竖直尺寸线及简洁数字【尺寸标注】。整体构图居中平衡，留出四周蓝底边距。不要写实材质贴图、不要立体光影投影、不要霓虹发光或多余装饰字。",
+ "generalMotionZh": "4 秒循环或单次绘制：0–0.8 秒深蓝方格底静稳显示，主体外框一条垂直白线先起笔；0.8–2.2 秒轮廓线与内部开孔沿路径逐笔闭合完成；2.2–3.0 秒中心点划线与外围水平、竖直尺寸标尺及数字依次画出落定；3.0–4.0 秒整图静止停留 1 秒，让观众读清比例与标注。",
+ "generalPromptEn": "Illustrate [SUBJECT] as a crisp orthographic wireframe blueprint on a flat deep blue background overlaid with a subtle, low-opacity light blue square drafting grid. Render the entire structure strictly in uniform-width solid white linework with hollow transparent interiors, adding a vertical dash-dot centerline for symmetry and clean exterior horizontal and vertical dimension lines with tick caps and [DIMENSION_LABELS]. Keep the composition centered with generous blue margins. No photorealistic textures, no 3D shading or drop shadows, no neon glow, no cluttered decorative text.",
+ "fitTasks": [
+  "产品结构与尺寸规格介绍",
+  "空间改造或装修平面方案演示",
+  "工业设计研发阶段开篇过渡",
+  "硬件原理分步拆解科普"
+ ],
+ "howToMake": [
+  "先铺纯深蓝底色，叠加低透明度浅蓝细网格（主格每 4–6 小格加粗一线），避免网格抢过白线。",
+  "用统一 2–3px 宽度的纯白描边画出主体正视图或三视图轮廓，所有转角保持清晰锐利，内部留空不填渐变。",
+  "沿主体宽、高外侧留出约画宽 5%–8% 间距，加上端头短杠的尺寸线和简洁等宽数字，并在对称轴位置画一条点划线。",
+  "做动效时按外框→内部细节→中轴线→尺寸标尺的顺序分批描边显现，画完后静止 1–1.5 秒供看清尺寸。",
+  "全程禁止加投影、发光模糊或彩色材质贴图，如需强调局部，最多改用一种浅青或亮黄细线。"
+ ],
+ "commonPitfalls": [
+  "给白线加了重外发光和科幻扫描环，看起来变成全息界面而非工程蓝图；应关掉模糊发光，保持锐利白线。",
+  "线条粗细忽粗忽细且没有尺寸标尺，看着像普通简笔画；应统一线宽并补齐水平竖直尺寸线与中轴线。",
+  "底格线条过亮过密压过主体轮廓，导致远看一片花；应把背景网格透明度压低到 10%–20%。"
+ ],
+ "coreTraits": [
+  {
+   "label": "蓝底细网格",
+   "text": "背景铺满深蓝底色，叠加浅蓝细密横竖方格线，整幅画面无渐暗暗角或杂色纹理。"
+  },
+  {
+   "label": "等宽白线轮廓",
+   "text": "主体全部由纯白单粗细直线或几何线组成，内部透空露蓝底，不填实色阴影。"
+  },
+  {
+   "label": "尺寸标注与中轴",
+   "text": "主体外侧配有带端头短杠的水平与竖直尺寸线、数字标尺，以及贯穿中心的点划线中轴。"
+  },
+  {
+   "label": "线条逐笔画出",
+   "text": "动起来时结构外框、内部开孔、中轴线和外围尺寸标尺按顺序逐笔绘出，像制图笔正在勾线。"
+  }
+ ],
+ "sourceKey": "P-1/S018",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}

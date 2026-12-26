@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N235 一张卡片长成整页 · 六态交互沙盒</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f1ea;color:#1b1a17;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:20px 16px 32px;display:flex;justify-content:center}
+  .shell{width:min(1040px,100%);display:flex;flex-direction:column;gap:14px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .title-grp h1{font-size:20px;font-weight:900;letter-spacing:-.01em}
+  .title-grp p{font-size:13px;color:#625c53;margin-top:3px}
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .state-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e8e3d9;color:#2c2924;border:1px solid #d4cdc0}
+  .state-pill[data-s="hover"]{background:#e0ecff;color:#1d4ed8;border-color:#93c5fd}
+  .state-pill[data-s="dragging"]{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+  .state-pill[data-s="dropped"]{background:#dcfce7;color:#166534;border-color:#86efac}
+  .state-pill[data-s="cancelled"]{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+  .state-pill[data-s="error"]{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  button.ctrl{appearance:none;border:1px solid #ccc5b8;background:#fff;color:#1b1a17;font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;cursor:pointer}
+  button.ctrl:hover,button.ctrl:focus-visible{border-color:#1b1a17;outline:2px solid #2563eb44;outline-offset:1px}
+  button.ctrl.primary{background:#1b1a17;color:#f7f3ec;border-color:#1b1a17}
+  .stage{position:relative;width:100%;min-height:460px;background:#ebe6dc;border-radius:16px;border:1px solid #d8d1c4;overflow:hidden;padding:24px}
+  .hint-bar{font-size:13px;color:#4f4940;background:#fbf9f4;border:1px solid #e1dbcf;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .hint-bar strong{color:#1b1a17}
+  .grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+  @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.stage{min-height:540px;padding:16px}}
+  @media(max-width:460px){.grid{grid-template-columns:1fr}}
+  .card{position:relative;display:flex;flex-direction:column;background:#fffdf9;border:1.5px solid #ddd6c8;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;box-shadow:0 8px 20px rgba(27,26,23,.06);will-change:transform,opacity}
+  .card:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .card.is-locked{border-style:dashed;border-color:#cbbdb0}
+  .card-art{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#dce6ea}
+  .card-art svg{width:100%;height:100%;display:block}
+  .lock-tag{position:absolute;right:8px;top:8px;font-size:11px;font-weight:700;background:#1b1a17cc;color:#fff;padding:3px 8px;border-radius:999px}
+  .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+  .card-tag{font-size:11px;letter-spacing:.08em;color:#7a6f60;font-weight:600}
+  .card-title{font-size:18px;font-weight:900;color:#1b1a17}
+  .card-sum{font-size:12px;line-height:1.5;color:#5c554b}
+  .err-banner{position:absolute;left:24px;right:24px;bottom:18px;background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b;font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;z-index:25;box-shadow:0 10px 24px rgba(153,27,27,.14)}
+  /* 共享变形外壳 */
+  .morph-shell{position:absolute;background:#fffdf9;border-radius:14px;overflow:hidden;box-shadow:0 22px 54px rgba(20,18,15,.22);border:1px solid #d7cfc2;z-index:20;display:none}
+  .morph-art{position:relative;width:100%;height:54%;overflow:hidden}
+  .morph-art svg{width:100%;height:100%;display:block}
+  .back-btn{position:absolute;left:18px;top:16px;appearance:none;border:0;background:#1b1a17d4;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;z-index:3}
+  .back-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .morph-body{padding:20px 26px 24px;display:flex;flex-direction:column;gap:10px}
+  .morph-tag{font-size:12px;letter-spacing:.1em;color:#7a6f60;font-weight:600}
+  .morph-title{font-size:30px;font-weight:900;color:#1b1a17;line-height:1.15}
+  .morph-detail{font-size:14px;line-height:1.7;color:#3d3831;max-width:680px}
+  .morph-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px;padding-top:12px;border-top:1px solid #e6dfd2;font-size:12px;color:#625a4e}
+  .timeline{background:#fbf9f4;border:1px solid #e1dbcf;border-radius:12px;padding:12px 14px}
+  .timeline h2{font-size:12px;letter-spacing:.08em;color:#6d655a;margin-bottom:8px;font-weight:700}
+  .log{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:6px;background:#ece6da;color:#2f2b25;font-variant-numeric:tabular-nums}
+  .chip.err{background:#fee2e2;color:#991b1b}
+  .chip.ok{background:#dcfce7;color:#166534}
+  .chip.cancel{background:#ede9fe;color:#5b21b6}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="title-grp">
+      <h1>一张卡片长成整页（N235 · 卡片展开交互沙盒）</h1>
+      <p>点击或用键盘 Tab / Enter 展开卡片；点击「未开放」卡片触发出错提示；按 Esc 或「返回」缩回原位。</p>
+    </div>
+    <div class="controls">
+      <span class="state-pill" id="pill" data-s="idle"><span class="dot"></span><span id="pillText">idle · 待选择卡片</span></span>
+      <button class="ctrl primary" id="replayBtn" type="button">回放六态</button>
+      <button class="ctrl" id="resetBtn" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="hint-bar">
+    <span><strong>当前提示：</strong><span id="hintMsg">把鼠标移到卡片上（或按 Tab 聚焦）看预告抬起；点击海岛展开整页。</span></span>
+    <span>快捷键：<strong>Tab</strong> 切换 · <strong>Enter</strong> 展开 · <strong>Esc</strong> 返回</span>
+  </div>
+
+  <div class="stage" id="stage" role="region" aria-label="旅行卡片列表">
+    <div class="grid" id="grid"></div>
+    <div class="morph-shell" id="morph" role="dialog" aria-modal="false" aria-labelledby="morphTitle">
+      <div class="morph-art" id="morphArt">
+        <button class="back-btn" id="backBtn" type="button">← 返回列表</button>
+      </div>
+      <div class="morph-body">
+        <div class="morph-tag" id="morphTag"></div>
+        <div class="morph-title" id="morphTitle"></div>
+        <div class="morph-detail" id="morphDetail"></div>
+        <div class="morph-meta" id="morphMeta"></div>
+      </div>
+    </div>
+    <div class="err-banner" id="errBanner" role="alert">该路线正在维护中，暂未开放详情展开，请选择其他开放卡片。</div>
+  </div>
+
+  <div class="timeline">
+    <h2>操作事件时间线</h2>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const CARDS = [
+    {
+      id: "snow",
+      title: "雪山",
+      tag: "高原徒步 · 3日",
+      summary: "冰川谷与木屋栈道，清晨云海翻涌。",
+      detail: "清晨沿碎石坡缓行至观景坪，正对北壁雪线与云层分界。午后在木屋喝热茶等待日照金山，傍晚返回谷底营地。",
+      meta: ["最佳季节：10–12 月", "海拔：3,200 m", "难度：适中"],
+      locked: false,
+      art: `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#c7d5e0"/><circle cx="248" cy="54" r="22" fill="#f7f4eb" opacity=".88"/><polygon points="0,200 95,62 185,200" fill="#5e768b"/><polygon points="95,62 66,105 94,96 116,112 128,108" fill="#f4f6f8"/><polygon points="105,200 212,48 320,200" fill="#465e73"/><polygon points="212,48 180,96 206,86 226,102 246,96" fill="#eef2f5"/><rect y="196" width="320" height="44" fill="#edf1f4"/></svg>`
+    },
+    {
+      id: "island",
+      title: "海岛",
+      tag: "海岸慢旅 · 2日",
+      summary: "浅滩礁石与椰影，听潮水退去。",
+      detail: "清晨沿沙滩散步，看潮水退去露出浅色贝壳与礁石。午后潜入浅海湾观察珊瑚与鱼群，傍晚坐礁石吹海风等日落沉海。",
+      meta: ["最佳季节：4–9 月", "水温：25–28 ℃", "难度：轻松"],
+      locked: false,
+      art: `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#9cd0d8"/><ellipse cx="78" cy="54" rx="28" ry="11" fill="#f8fbfb" opacity=".82"/><ellipse cx="238" cy="68" rx="34" ry="12" fill="#f8fbfb" opacity=".85"/><rect y="138" width="320" height="102" fill="#2a8c9b"/><rect y="168" width="320" height="10" fill="#47a4b1" opacity=".45"/><ellipse cx="160" cy="148" rx="68" ry="14" fill="#e6cfa0"/><path d="M148,144 Q138,102 128,78" stroke="#6e4f2f" stroke-width="6" fill="none"/><path d="M172,144 Q180,104 192,82" stroke="#6e4f2f" stroke-width="5" fill="none"/><path d="M128,78 Q100,66 84,82 M128,78 Q112,50 132,46 M128,78 Q154,60 162,82" stroke="#3c7d47" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M192,82 Q168,68 158,86 M192,82 Q196,52 216,58 M192,82 Q220,76 226,96" stroke="#3c7d47" stroke-width="6" stroke-linecap="round" fill="none"/></svg>`
+    },
+    {
+      id: "bamboo",
+      title: "竹林",
+      tag: "山野古道 · 1日",
+      summary: "青石台阶与细雨竹影，隔绝喧嚣。",
+      detail: "沿潮湿的青石古道拾级而上，雨后空气里带着泥土与竹叶清香。半山亭小憩听风过竹梢，午后下山品当地炒笋。",
+      meta: ["最佳季节：3–6 月", "里程：6.5 km", "难度：轻松"],
+      locked: false,
+      art: `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#d9e3d5"/><rect x="44" y="0" width="12" height="240" fill="#5e8056"/><rect x="96" y="0" width="15" height="240" fill="#466941"/><rect x="164" y="0" width="10" height="240" fill="#719468"/><rect x="218" y="0" width="16" height="240" fill="#3f613b"/><rect x="268" y="0" width="11" height="240" fill="#688c61"/><path d="M44,80 L18,62 M111,110 L146,88 M234,64 L276,42 M218,150 L182,134" stroke="#4f7448" stroke-width="5" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: "desert",
+      title: "沙海",
+      tag: "季末维护中",
+      summary: "沙丘脊线与星空营地，当前暂停预约。",
+      detail: "",
+      meta: [],
+      locked: true,
+      art: `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#e8be8c"/><circle cx="232" cy="70" r="24" fill="#fff3d6"/><path d="M0,165 Q90,115 190,162 T320,145 L320,240 L0,240 Z" fill="#cb8b4d"/><path d="M0,192 Q120,146 240,198 T320,182 L320,240 L0,240 Z" fill="#a86a33"/></svg>`
+    }
+  ];
+
+  const LABELS = {
+    idle: "idle · 待选择卡片",
+    hover: "hover · 悬停预告",
+    dragging: "dragging · 外框展开中",
+    dropped: "dropped · 已展开整页",
+    cancelled: "cancelled · 收起回弹中",
+    error: "error · 路线未开放"
+  };
+
+  const grid = document.getElementById("grid");
+  const stage = document.getElementById("stage");
+  const morph = document.getElementById("morph");
+  const morphArt = document.getElementById("morphArt");
+  const morphTag = document.getElementById("morphTag");
+  const morphTitle = document.getElementById("morphTitle");
+  const morphDetail = document.getElementById("morphDetail");
+  const morphMeta = document.getElementById("morphMeta");
+  const backBtn = document.getElementById("backBtn");
+  const errBanner = document.getElementById("errBanner");
+  const pill = document.getElementById("pill");
+  const pillText = document.getElementById("pillText");
+  const hintMsg = document.getElementById("hintMsg");
+  const logEl = document.getElementById("log");
+  const replayBtn = document.getElementById("replayBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const cardEls = new Map();
+  let curState = "idle";
+  let activeCard = null;
+  let rafId = 0;
+  let replayActive = false;
+  let originTime = performance.now();
+  let hoveredId = null;
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+
+  function addLog(state, text) {
+    const sec = ((performance.now() - originTime) / 1000).toFixed(2);
+    const chip = document.createElement("span");
+    chip.className = "chip" + (state === "error" ? " err" : state === "dropped" ? " ok" : state === "cancelled" ? " cancel" : "");
+    chip.textContent = sec + "s " + text;
+    logEl.appendChild(chip);
+    if (logEl.children.length > 10) logEl.removeChild(logEl.firstChild);
+  }
+
+  function setState(s, msg, logTxt) {
+    curState = s;
+    pill.setAttribute("data-s", s);
+    pillText.textContent = LABELS[s] || s;
+    if (msg) hintMsg.textContent = msg;
+    if (logTxt) addLog(s, logTxt);
+  }
+
+  function buildCards() {
+    grid.innerHTML = "";
+    cardEls.clear();
+    for (const c of CARDS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card" + (c.locked ? " is-locked" : "");
+      btn.setAttribute("data-card", c.id);
+      btn.setAttribute("aria-label", c.title + "，" + c.summary + (c.locked ? "，维护中不可展开" : "，点击展开详情"));
+      btn.innerHTML = `<div class="card-art">${c.art}${c.locked ? '<span class="lock-tag">维护中</span>' : ""}</div>
+        <div class="card-body"><div class="card-tag">${c.tag}</div><div class="card-title">${c.title}</div><div class="card-sum">${c.summary}</div></div>`;
+      btn.addEventListener("mouseenter", () => onHover(c.id, true));
+      btn.addEventListener("mouseleave", () => onHover(c.id, false));
+      btn.addEventListener("focus", () => onHover(c.id, true));
+      btn.addEventListener("blur", () => onHover(c.id, false));
+      btn.addEventListener("click", () => openCard(c));
+      grid.appendChild(btn);
+      cardEls.set(c.id, btn);
+    }
+  }
+
+  function stopAnim() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  function onHover(id, enter) {
+    if (activeCard || replayActive) return;
+    const el = cardEls.get(id);
+    if (!el) return;
+    if (enter) {
+      hoveredId = id;
+      el.style.transform = "translateY(-6px)";
+      el.style.boxShadow = "0 16px 32px rgba(27,26,23,.14)";
+      const c = CARDS.find(x => x.id === id);
+      setState("hover", c.locked ? "该卡片处于维护锁定态，点击可演示 error 出错反馈。" : `聚焦「${c.title}」：按下 Enter 或点击，外框将从此处原地长成整页。`, `悬停:${c.title}`);
+    } else if (hoveredId === id) {
+      hoveredId = null;
+      el.style.transform = "";
+      el.style.boxShadow = "";
+      if (curState === "hover") setState("idle", "把鼠标移到卡片上（或按 Tab 聚焦）看预告抬起；点击海岛展开整页。");
+    }
+  }
+
+  function shakeCard(el, msg) {
+    stopAnim();
+    const start = performance.now();
+    errBanner.textContent = msg;
+    setState("error", msg, "出错:维护锁定");
+    function tick(now) {
+      const p = clamp((now - start) / 560);
+      const dx = p < 0.72 ? Math.sin(p * Math.PI * 8) * 10 * (1 - p / 0.72) : 0;
+      el.style.transform = `translateX(${dx.toFixed(1)}px)`;
+      errBanner.style.opacity = p < 0.85 ? "1" : String(clamp((1 - p) / 0.15));
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        el.style.transform = "";
+        rafId = 0;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function openCard(c) {
+    if (replayActive) return;
+    const el = cardEls.get(c.id);
+    if (!el) return;
+    if (c.locked) {
+      shakeCard(el, "「" + c.title + "」路线正在季末维护，暂未开放详情展开，请选择雪山/海岛/竹林。");
+      return;
+    }
+    stopAnim();
+    errBanner.style.opacity = "0";
+    activeCard = c;
+    const sr = stage.getBoundingClientRect();
+    const cr = el.getBoundingClientRect();
+    const from = { x: cr.left - sr.left, y: cr.top - sr.top, w: cr.width, h: cr.height };
+    const to = { x: 0, y: 0, w: sr.width, h: sr.height };
+
+    // 填入内容（配合卡片天海延伸底色，保持主体完整不裁树冠）
+    const oldSvg = morphArt.querySelector("svg");
+    if (oldSvg) oldSvg.remove();
+    morphArt.style.background = c.id === "island"
+      ? "linear-gradient(180deg,#9cd0d8 0%,#9cd0d8 57.5%,#2a8c9b 57.5%,#2a8c9b 100%)"
+      : c.id === "snow" ? "linear-gradient(180deg,#c7d5e0 0%,#c7d5e0 81.5%,#edf1f4 81.5%,#edf1f4 100%)"
+      : c.id === "bamboo" ? "#d9e3d5" : "#e8be8c";
+    morphArt.insertAdjacentHTML("afterbegin", c.art);
+    morphTag.textContent = c.tag;
+    morphTitle.textContent = c.title;
+    morphDetail.textContent = c.detail;
+    morphMeta.innerHTML = c.meta.map(m => `<span>${m}</span>`).join("");
+
+    morph.style.display = "block";
+    setState("dragging", "同一外框正在连续生长，旧卡片退后，详情内容稍后落位。", `展开中:${c.title}`);
+
+    const start = performance.now();
+    const dur = 480;
+    function tick(now) {
+      const p = clamp((now - start) / dur);
+      const k = easeIO(p);
+      morph.style.left = lerp(from.x, to.x, k) + "px";
+      morph.style.top = lerp(from.y, to.y, k) + "px";
+      morph.style.width = lerp(from.w, to.w, k) + "px";
+      morph.style.height = lerp(from.h, to.h, k) + "px";
+      morph.style.borderRadius = lerp(14, 16, k) + "px";
+      const contentIn = clamp((p - 0.52) / 0.48);
+      morphDetail.style.opacity = String(contentIn);
+      morphMeta.style.opacity = String(contentIn);
+      grid.style.opacity = String(lerp(1, 0.25, k));
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        morph.style.left = "0px"; morph.style.top = "0px"; morph.style.width = "100%"; morph.style.height = "100%";
+        morphDetail.style.opacity = "1"; morphMeta.style.opacity = "1";
+        setState("dropped", `「${c.title}」已展开为整页。点击左上「返回列表」或按 Esc 缩回原位。`, `完成:${c.title}`);
+        backBtn.focus();
+        rafId = 0;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function closeCard() {
+    if (!activeCard) return;
+    stopAnim();
+    const c = activeCard;
+    const el = cardEls.get(c.id);
+    const sr = stage.getBoundingClientRect();
+    const cr = el.getBoundingClientRect();
+    const to = { x: cr.left - sr.left, y: cr.top - sr.top, w: cr.width, h: cr.height };
+    const from = { x: 0, y: 0, w: sr.width, h: sr.height };
+
+    setState("cancelled", `已取消展开，「${c.title}」正在沿原路径缩回卡片位。`, `取消:${c.title}`);
+    const start = performance.now();
+    const dur = 400;
+    function tick(now) {
+      const p = clamp((now - start) / dur);
+      const k = easeOut(p);
+      morphDetail.style.opacity = String(clamp(1 - p * 3));
+      morphMeta.style.opacity = String(clamp(1 - p * 3));
+      morph.style.left = lerp(from.x, to.x, k) + "px";
+      morph.style.top = lerp(from.y, to.y, k) + "px";
+      morph.style.width = lerp(from.w, to.w, k) + "px";
+      morph.style.height = lerp(from.h, to.h, k) + "px";
+      grid.style.opacity = String(lerp(0.25, 1, k));
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        morph.style.display = "none";
+        grid.style.opacity = "1";
+        activeCard = null;
+        setState("idle", "已返回卡片列表。可继续选择任意卡片或回放六态。");
+        el.focus();
+        rafId = 0;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function resetAll() {
+    stopAnim();
+    replayActive = false;
+    activeCard = null;
+    hoveredId = null;
+    morph.style.display = "none";
+    grid.style.opacity = "1";
+    errBanner.style.opacity = "0";
+    cardEls.forEach(el => { el.style.transform = ""; el.style.boxShadow = ""; });
+    logEl.innerHTML = "";
+    originTime = performance.now();
+    setState("idle", "已重置。把鼠标移到卡片上（或按 Tab 聚焦）看预告抬起；点击海岛展开整页。", "重置");
+  }
+
+  function runReplay() {
+    resetAll();
+    replayActive = true;
+    const island = CARDS[1];
+    const desert = CARDS[3];
+    const islandEl = cardEls.get(island.id);
+    const desertEl = cardEls.get(desert.id);
+    const start = performance.now();
+    let stageFlag = 0;
+    function tick(now) {
+      if (!replayActive) return;
+      const t = (now - start) / 1000;
+      if (t >= 0.4 && stageFlag === 0) {
+        stageFlag = 1;
+        islandEl.style.transform = "translateY(-6px)";
+        setState("hover", "回放：悬停预告「海岛」卡片轻微抬起。", "回放:hover");
+      }
+      if (t >= 1.1 && stageFlag === 1) {
+        stageFlag = 2;
+        replayActive = false;
+        openCard(island);
+        replayActive = true;
+      }
+      if (t >= 2.2 && stageFlag === 2) {
+        stageFlag = 3;
+        replayActive = false;
+        closeCard();
+        replayActive = true;
+      }
+      if (t >= 3.0 && stageFlag === 3) {
+        stageFlag = 4;
+        shakeCard(desertEl, "回放：点击维护中的「沙海」触发 error 出错提示与抖动。");
+      }
+      if (t >= 4.0) {
+        replayActive = false;
+        errBanner.style.opacity = "0";
+        setState("idle", "回放完毕。你可以亲自用鼠标或键盘 Tab/Enter/Esc 操作。");
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  backBtn.addEventListener("click", closeCard);
+  resetBtn.addEventListener("click", resetAll);
+  replayBtn.addEventListener("click", runReplay);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && activeCard) closeCard();
+  });
+
+  buildCards();
+  addLog("idle", "就绪");
+})();
+</script>
+</body>
+</html>

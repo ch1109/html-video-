@@ -1,0 +1,51 @@
+{
+ "v": 1,
+ "id": "S013",
+ "definition": "在深蓝微网格底板上居中布置多层发光青蓝同心圆环、刻度与旋转扇形扫描区，四周对称放置四角 L 形折角框与实时跳变的数据横条，模拟仪器监测视图。",
+ "fitLimit": "不适合温情访谈、美食展示或需要逐字细读的长说明页；持续旋转的发光圆环和跳动横条会抢走阅读注意力，让观众觉得紧绷而分心。",
+ "whyItWorks": "居中圆盘和放射刻度提供了强烈的“锁定目标”暗示，旋转扫描扇形让静态界面立刻进入“正在监测、随时捕捉”的工作态，四周 L 形折角框既划定了数据区又避免完整实线框把画面切碎。",
+ "generalPromptZh": "绘制一张【监测主题】的 HUD 全息界面视图，背景为极深海军蓝并铺设低透明度细网格。画面正中为多层发光【主线条颜色】同心圆环、断开弧段、放射状刻度线、中心亮点与一块半透明扇形扫描区；左右两侧对称排列 4 个仅保留四角 L 形转角线的小数据框，框内整齐排布长短不一的数据横条。线条纤细锋利，仅留微弱荧光晕。不要厚重实体按钮、不要多色彩虹混搭、不要杂乱可读的虚假乱码。",
+ "generalMotionZh": "0.0–4.0 秒内背景细网格与四个 L 形折角框保持静止；中央半透明扇形匀速顺时针扫完约一整圈（每圈 3.5–4.0 秒），多层断开弧段以不同慢速错位自转，两侧数据框里的横条长度每 0.6–1.0 秒平滑重排伸缩一次，末尾可循环衔接。",
+ "generalPromptEn": "Design a HUD holographic interface graphic for [MONITORING SUBJECT] over a deep navy-blue background overlaid with a faint thin coordinate grid. At the center, draw concentric glowing [LINE COLOR] rings, broken arcs, radial tick marks, a center dot, and a semi-transparent scanning wedge. Symmetrically place 4 corner-bracket frames (L-shaped corners only) along the left and right sides containing horizontal data bars of varying lengths matching the same color. Keep strokes crisp with subtle glow only. No bulky solid buttons, no rainbow color clutter, no garbled readable pseudo-code.",
+ "fitTasks": [
+  "无人机、雷达、自动驾驶或安全检测演示",
+  "软硬件参数扫描与诊断进度画面",
+  "航天、气象、地理勘探类数据科普",
+  "产品检测流程或系统启动过渡片段"
+ ],
+ "howToMake": [
+  "铺设深海军蓝底（#071422–#0C1F33），叠加透明度 6%–12% 的等距细方格网格。",
+  "居中绘制 3–4 层同心圆环，其中 1–2 层切成长度不等的断开弧段，外圈加 48–72 根放射小刻度线。",
+  "在圆心放置小亮点，并叠一块圆心角 30°–50°、透明度 25%–40% 的青蓝色扇形扫描层。",
+  "所有主线条统一用青蓝色（#3AC7E8–#5EE0FF），仅给关键弧段加 4–10 px 的轻微外发光。",
+  "在圆盘左右对称摆 2–4 组“四角 L 形折角框”，每框里排 4–6 条圆角横向短条，用不同长度模拟实时数据。",
+  "动起来时保持背景网格与折角框完全静止，只让扇形匀速旋转、断弧缓慢错位及横条定期伸缩。"
+ ],
+ "commonPitfalls": [
+  "所有圆环都用了高亮度粗白线并狂加发光，糊成一片刺眼光斑；改法是把线宽压细到 1–3 px，只给 1–2 层关键弧段加微弱外发光。",
+  "四周折角框画成了死板的闭合大矩形，看起来像普通网页表格；改法是擦掉四边中段，只留角上 L 形折线。",
+  "圆盘旋转与四周数据条速度同样快，画面显得杂乱焦躁；改法是扇形保持平稳匀速旋转，断弧放慢到其一半角速度，数据条每 0.5–1 秒轻跳一次。",
+  "底色用了纯黑或亮宝蓝，细网格和扇形透明度失真；改法是选深暗海军蓝，网格存在感压到刚能隐约看清即可。"
+ ],
+ "coreTraits": [
+  {
+   "label": "深蓝细网格底板",
+   "text": "看背景深色区域，是否隐约铺着极细、低透明度的方格坐标网。"
+  },
+  {
+   "label": "多层同心圆与刻度",
+   "text": "看画面中央，是否由若干断开弧段、中心圆点与一圈均匀放射刻度线组成。"
+  },
+  {
+   "label": "半透明扇形扫描",
+   "text": "看圆盘内部，是否存在一块带透明度的青色扇形区域持续顺时针转动。"
+  },
+  {
+   "label": "折角框与数据条",
+   "text": "看圆环左右两侧，是否分布着仅保留四个 L 形转角线的小框且框内横条长度随时间变化。"
+  }
+ ],
+ "sourceKey": "P-1/S013",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}

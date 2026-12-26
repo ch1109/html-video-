@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S184",
+ "definition": "在暖米白双栏版面上把原正文压成深灰横条块充当底稿，用单一朱红色绘制插入符、斜引线、批注框和页边记号，随后原文在插入点撑开空白槽位，让修改批注落位变成实黑大字。",
+ "fitLimit": "没有文字底稿概念的纯自然风光或情绪音乐片，因为双栏纸面与校对符号自带强烈的文本修订暗示，强套上去会显得像强行塞入文档。",
+ "whyItWorks": "对比起整页念条款或单纯画红圈，先给观众看“原本长什么样”，再用红线把改稿意见扯进正文撑开的空档里，一眼就交代清楚“这里以前没有、是后来硬插进来改的”，极具编辑现场感。",
+ "generalPromptZh": "暖米白纸面上的双栏文档校样版式，顶部细黑横线与小字【页眉文字】，左右两栏排布深灰横条块代替非重点正文；仅用单一朱红色绘制插入符号、页边校对记号、斜向引线与批注框，把关键修订语【批注内容】从侧边红框拉向栏内插入点；插入点上下行距撑开空槽后，修订语转为实黑粗体落入槽中并保留红色引线；无多余渐变、无花哨贴纸、无多色混杂高亮。",
+ "generalMotionZh": "以 4.0 秒改稿落位为例：0.0–0.8 秒暖纸双栏静止呈现，左栏标着红色插入符，右页边悬停红框批注与下方红色校对记号；0.8–1.6 秒红框向左平移跨过栏缝，同时红斜引线从右向左刺向插入符，左栏插入符下方正文整块向下撑开空白槽位；1.6–2.4 秒红框外框隐去，批注文字转为实黑粗体稳稳停进撑开的槽位内，引线仍锚定插入点；2.4–4.0 秒全画面静止保持 1.6 秒供观众读清改动位置。",
+ "generalPromptEn": "Editorial galley-proof layout on warm off-white paper with a thin black top rule, small [HEADER_TEXT], and two narrow columns filled with dark-grey horizontal text bars representing background copy. Use a single vermilion red accent exclusively for the inline caret mark, margin proofreading symbol, diagonal leader line, and callout box. Move the revision phrase [ANNOTATION_TEXT] from the red margin box toward the caret, opening a clean horizontal gap between text rows where the phrase settles in crisp bold black type while the red leader line remains anchored. No multi-color highlighters, no gradients, no decorative stickers.",
+ "fitTasks": [
+  "政策法规与行业规范的新旧修订解读",
+  "合同条款审阅与避坑要点拆解",
+  "书稿编辑过程与文案修改复盘",
+  "长文章重点批注与金句摘录动画"
+ ],
+ "howToMake": [
+  "铺设暖米白纸底（如 #F5F2EA），顶部留 10%–14% 放小字页眉与 1–2 像素细黑横线，主体用竖细线分成左右等宽窄栏。",
+  "把非重点背景正文渲染为圆角或直角深灰短横条（明度约 35%–45%），条高约 6–8 像素、行距为条高的 1.8–2.2 倍。",
+  "选定高饱和朱红（如 #D63924）只用在 4 类元素：栏内插入符 `^`、外侧带圆角红框批注、连接两者的细斜引线、右页边手写感校对符号。",
+  "动画分三拍：0.0–0.8 秒先摆好原文灰条与侧边红框；0.8–1.8 秒红框移近并在插入点把上下灰行撑开约 2.5 倍行距；1.8–2.6 秒褪去红框，批注文字变为实黑粗体稳稳落入空行并保留红引线指向插入点。"
+ ],
+ "commonPitfalls": [
+  "同时把背景正文都写成清晰可读的黑字：观众视线在密密麻麻文字间打架，看不出哪句是新增修改。改为把背景文字抽象为低对比灰条块或压到 25% 透明度。",
+  "用红橙黄蓝好几种高亮色乱涂批注：失去传统校样“原稿 vs 修订”的二元清晰秩序。改为严守“暖白 + 深灰 + 单一朱红 + 落位黑字”四色。",
+  "插入文字时没有把原段落向下推开，而是直接叠在灰条上：看起来像排版报错撞车。改为先用 0.3–0.5 秒让下方行整体下移撑出干净空槽。"
+ ],
+ "coreTraits": [
+  {
+   "label": "暖纸双栏排版",
+   "text": "浅米白纸面顶部有一道细黑横线与小字页眉，中部竖细线把版面分成两栏紧凑段落。"
+  },
+  {
+   "label": "灰条压弱原稿",
+   "text": "除修改处外的大段正文全部压成均匀深灰横条块，不喧宾夺主，只交代文档排布密度。"
+  },
+  {
+   "label": "朱红校对标记",
+   "text": "画面只额外使用一种鲜明红色来画插入三角符、斜向引线、侧栏红框与页边校对记号。"
+  },
+  {
+   "label": "撑行落位入稿",
+   "text": "插入点上下行距突然撑开一条横缝，红框内的批注文字移进缝隙并转为实黑粗字直接入文。"
+  }
+ ],
+ "sourceKey": "P-1/S184",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}

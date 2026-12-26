@@ -1,0 +1,20 @@
+{
+  "id": "N238",
+  "title": "拨一下就到晚上",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N238"],
+  "duration": 5.0,
+  "poster": 2.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "演示从开关按钮圆心向外圆形扩散切换日夜主题、禁用极夜档报错与拨回白天的六态。",
+  "params": [
+    {"key": "brand", "label": "页面标题", "type": "text", "max": 10, "role": "title", "default": "小镇天气"},
+    {"key": "dayBg", "label": "白天底色", "type": "color", "default": "#DCEEF5"},
+    {"key": "nightBg", "label": "夜间底色", "type": "color", "default": "#111827"}
+  ]
+}

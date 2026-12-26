@@ -1,0 +1,137 @@
+{
+  "v": 1,
+  "id": "WK-0022",
+  "title": "有请 iPhone 16 Pro｜Apple",
+  "author": "Apple资讯频道",
+  "say": "46 秒的 iPhone 16 Pro 产品发布宣传片，围绕钛金属机身、三摄模组、侧边相机控制按键、A18 Pro 芯片与续航依次在暗场中局部点亮并穿插短句卖点。",
+  "take": "整片坚持“暗场中每次只照亮一个卖点部位，再配一句短文案或切入实拍验证”的节奏：三摄轮廓→侧边按键与 1x 变焦刻度→发光芯片→纯黑边框金光扫亮收束，观众视线无需在整机上乱找。",
+  "limits": "1. B 站该账号为转载搬运版本（非苹果官方账号），因 YouTube 免登录弹出防机器人验证、X 免登录直接返回错误页（ERR_HTTP_RESPONSE_CODE_FAILURE），未能从海外官方原页取帧；2. 发布于 2024-10-04，距今略超两年。",
+  "tools": "没有说明",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gW4FerELZ/",
+      "why": ""
+    }
+  ],
+  "published": "2024-10-04",
+  "kinds": [
+    "faceless",
+    "edit"
+  ],
+  "seconds": 46,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gW4FerELZ/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 187762,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gW4FerELZ/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 1469,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gW4FerELZ/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1067,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gW4FerELZ/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 198,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gW4FerELZ/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 206,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 3.5,
+      "to": 6.5,
+      "title": "暗场镜头与按键",
+      "see": "第 4 秒，纯黑背景中只有三颗金属镜头圆环边缘被细窄暖光勾亮，机身其余部分沉在黑色里；第 6 秒切到侧边金属中框特写，相机控制按键凹槽清晰，下方黑底上同步浮现白色刻度条与黄色“1x”字样。",
+      "why": "每次只让一个硬件部位进入光线，其余全部藏在黑底里，观众一眼就知道这几秒只讲镜头和侧键，不用在整张复杂外观图里自己找卖点。",
+      "how": "1. 使用纯黑或深灰背景并压低环境光；2. 每次只给当前要讲的单一结构打窄束轮廓光；3. 紧接 1–2 秒内在该部位旁叠加不超过 6 个字的功能标记或数值刻度。",
+      "refs": [
+        "N137"
+      ],
+      "dims": [
+        "material",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c2",
+      "from": 23.5,
+      "to": 26.5,
+      "title": "芯片发光配卖点",
+      "see": "第 24 秒，半透明机身暗影里唯独中央“A18 PRO”方形芯片发出暖白高亮，左侧电池等区域保持暗弱；第 26 秒直接切至纯黑底，居中出现暖白发光短句“图形性能再突破”。",
+      "why": "先让观众看到内部亮点位置，再给一句简洁结论，避免文字和复杂结构图抢焦点，短时间内就能记住芯片名称与核心收益。",
+      "how": "1. 展示内部构造时降低非目标零件对比度，仅对核心部件叠加高光或内发光；2. 停留 1.5–2 秒后切黑底居中展示 5–8 字结论句，保持字色与刚才高光色相一致。",
+      "refs": [
+        "N137"
+      ],
+      "dims": [
+        "material",
+        "type",
+        "rhythm"
+      ]
+    },
+    {
+      "id": "c3",
+      "from": 33.5,
+      "to": 36.5,
+      "title": "卖点收束扫亮边框",
+      "see": "第 34 秒为纯黑底居中暖白文字“超坚固轻盈”；第 36 秒画面回到纯黑背景下的机身侧后方，一道竖直金色高光沿钛金属中框边缘划过并同时照亮三颗镜头模组。",
+      "why": "讲完多个局部卖点后，用一道扫过整侧边缘的高光把镜头、按键和材质重新连成一个整体轮廓，完成收束。",
+      "how": "1. 结尾前先用 1 秒黑底短句概括材质或定位；2. 随后切回产品整体或侧后特写，让一束高光从一端扫到另一端并停在关键识别部位上。",
+      "refs": [
+        "N137"
+      ],
+      "dims": [
+        "material",
+        "camera"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "Phase2 verifier-d 复审核验 5 件 B 站 API 元数据、14 段秒数与 28 张唯一截帧全吻合"
+  },
+  "sourceKey": "T08-1/01",
+  "by": "Antigravity",
+  "at": "2026-12-26T23:56:39"
+}

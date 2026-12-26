@@ -1,0 +1,20 @@
+{
+  "id": "N235",
+  "title": "一张卡片长成整页",
+  "kind": "craft",
+  "effect": true,
+  "interactive": true,
+  "uses": ["N235"],
+  "duration": 5.0,
+  "poster": 2.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": ["16:9", "9:16", "1:1"],
+  "tech": ["DOM", "Canvas 2D"],
+  "note": "演示卡片悬停抬起、共享外壳生长展开整页、详情后落位、返回缩回以及维护锁卡报错的完整六态。",
+  "params": [
+    {"key": "activeTitle", "label": "展开卡片名", "type": "text", "max": 10, "role": "title", "default": "海岛"},
+    {"key": "paper", "label": "底色", "type": "color", "default": "#F4F1EA"},
+    {"key": "accent", "label": "高亮色", "type": "color", "default": "#2A8C9B"}
+  ]
+}

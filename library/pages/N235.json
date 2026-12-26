@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "N235",
+ "interactive": {
+  "kind": "card-expand",
+  "title": "一张卡片长成整页",
+  "guide": "移到卡片上（或按 Tab 聚焦）看抬起预告，点击或按 Enter 展开详情，点击锁定卡触发出错提示，按 Esc 返回。",
+  "states": [
+   "idle",
+   "dragging",
+   "hover",
+   "dropped",
+   "cancelled",
+   "error"
+  ],
+  "cards": [
+   {
+    "id": "snow",
+    "title": "雪山",
+    "summary": "冰川谷与木屋栈道，清晨云海翻涌。",
+    "tag": "高原徒步 · 3日",
+    "locked": false
+   },
+   {
+    "id": "island",
+    "title": "海岛",
+    "summary": "浅滩礁石与椰影，听潮水退去。",
+    "tag": "海岸慢旅 · 2日",
+    "locked": false
+   },
+   {
+    "id": "bamboo",
+    "title": "竹林",
+    "summary": "青石台阶与细雨竹影，隔绝喧嚣。",
+    "tag": "山野古道 · 1日",
+    "locked": false
+   },
+   {
+    "id": "desert",
+    "title": "沙海",
+    "summary": "沙丘脊线与星空营地，当前暂停预约。",
+    "tag": "季末维护中",
+    "locked": true
+   }
+  ]
+ },
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:35"
+}

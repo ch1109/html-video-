@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N238 拨一下就到晚上 · 六态交互沙盒</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f4f1ea;color:#1b1a17;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:20px 16px 32px;display:flex;justify-content:center}
+  .shell{width:min(1040px,100%);display:flex;flex-direction:column;gap:14px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .title-grp h1{font-size:20px;font-weight:900;letter-spacing:-.01em}
+  .title-grp p{font-size:13px;color:#625c53;margin-top:3px}
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .state-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e8e3d9;color:#2c2924;border:1px solid #d4cdc0}
+  .state-pill[data-s="hover"]{background:#e0ecff;color:#1d4ed8;border-color:#93c5fd}
+  .state-pill[data-s="dragging"]{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+  .state-pill[data-s="dropped"]{background:#dcfce7;color:#166534;border-color:#86efac}
+  .state-pill[data-s="cancelled"]{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+  .state-pill[data-s="error"]{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  button.ctrl{appearance:none;border:1px solid #ccc5b8;background:#fff;color:#1b1a17;font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;cursor:pointer}
+  button.ctrl.primary{background:#1b1a17;color:#f7f3ec;border-color:#1b1a17}
+  button.ctrl:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+  .hint-bar{font-size:13px;color:#4f4940;background:#fbf9f4;border:1px solid #e1dbcf;border-radius:10px;padding:10px 14px}
+  .stage{position:relative;width:100%;min-height:460px;border-radius:16px;overflow:hidden;border:1px solid #cfd6dd;box-shadow:0 16px 40px rgba(20,25,35,.1)}
+  .scene{position:absolute;inset:0;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+  .scene.day{background:linear-gradient(180deg,#dceef5 0%,#eef6f7 58%,#9ab58d 58%,#7d9a70 100%);color:#1e293b;z-index:1}
+  .scene.night{background:linear-gradient(180deg,#111827 0%,#1f293d 58%,#16202e 58%,#0d141e 100%);color:#f1f5f9;pointer-events:none;z-index:2}
+  .scene-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand strong{font-size:22px;font-weight:900}
+  .brand span{font-size:12px;opacity:.68}
+  .switch-grp{display:flex;align-items:center;gap:10px}
+  .toggle{position:relative;width:72px;height:38px;border-radius:999px;border:2px solid rgba(30,41,59,.18);background:#fff;cursor:pointer;padding:3px;display:flex;align-items:center}
+  .toggle:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .toggle.is-night{background:#1e293b;border-color:#64748b}
+  .knob{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#fbbf24;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .locked-btn{appearance:none;border:1.5px dashed rgba(100,116,139,.6);background:rgba(255,255,255,.45);color:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer}
+  .night .locked-btn{background:rgba(30,41,59,.55);color:#cbd5e1}
+  .town{width:100%;height:190px;display:block;margin:6px 0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:2}
+  @media(max-width:600px){.cards{grid-template-columns:1fr}.stage{min-height:600px}}
+  .wcard{border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(15,23,42,.08)}
+  .day .wcard{background:rgba(255,255,255,.92);color:#1e293b}
+  .night .wcard{background:rgba(30,41,59,.88);color:#f1f5f9;border-color:rgba(255,255,255,.08)}
+  .wcard .t{font-size:20px;font-weight:900}
+  .wcard .s{font-size:12px;opacity:.7}
+  .err-toast{position:absolute;left:24px;right:24px;top:76px;background:#fef2f2;border:1.5px solid #ef4444;color:#991b1b;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;opacity:0;pointer-events:none;z-index:20}
+  .ui-overlay{position:absolute;right:28px;top:24px;z-index:15;display:flex;align-items:center;gap:10px}
+  .timeline{background:#fbf9f4;border:1px solid #e1dbcf;border-radius:12px;padding:12px 14px}
+  .timeline h2{font-size:12px;letter-spacing:.08em;color:#6d655a;margin-bottom:8px;font-weight:700}
+  .log{display:flex;flex-wrap:wrap;gap:6px;min-height:24px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:6px;background:#ece6da;color:#2f2b25;font-variant-numeric:tabular-nums}
+  .chip.err{background:#fee2e2;color:#991b1b}
+  .chip.ok{background:#dcfce7;color:#166534}
+  .chip.cancel{background:#ede9fe;color:#5b21b6}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="title-grp">
+      <h1>拨一下就到晚上（N238 · 日夜扩散开关沙盒）</h1>
+      <p>点击右上角开关或按 Space/Enter，主题从按钮圆心向外圆形扩散切换；点「极夜模式」演示禁用态出错提示。</p>
+    </div>
+    <div class="controls">
+      <span class="state-pill" id="pill" data-s="idle"><span class="dot"></span><span id="pillText">idle · 白天</span></span>
+      <button class="ctrl primary" id="replayBtn" type="button">回放六态</button>
+      <button class="ctrl" id="resetBtn" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="hint-bar"><strong>当前提示：</strong><span id="hintMsg">悬停开关看预告，点击或按 Space 拨动至夜间，按 Esc 拨回白天。</span></div>
+
+  <div class="stage" id="stage">
+    <!-- 白天底场景 -->
+    <div class="scene day" aria-hidden="false">
+      <div class="scene-head"><div class="brand"><strong>小镇天气</strong><span>白天示例</span></div></div>
+      <svg class="town" viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="180" cy="40" rx="46" ry="16" fill="#fff" opacity=".82"/>
+        <ellipse cx="640" cy="34" rx="58" ry="18" fill="#fff" opacity=".85"/>
+        <rect x="70" y="96" width="90" height="86" fill="#f3ede0"/><polygon points="62,96 115,54 168,96" fill="#cf6c53"/>
+        <rect x="92" y="114" width="18" height="22" fill="#89a8ba"/><rect x="122" y="114" width="18" height="22" fill="#89a8ba"/>
+        <rect x="200" y="80" width="110" height="102" fill="#e9e4d7"/><polygon points="190,80 255,34 320,80" fill="#526a7f"/>
+        <rect x="224" y="102" width="22" height="26" fill="#9ab5c5"/><rect x="266" y="102" width="22" height="26" fill="#9ab5c5"/>
+        <rect x="355" y="106" width="92" height="76" fill="#f5efe2"/><polygon points="348,106 401,66 454,106" fill="#d99a54"/>
+        <rect x="378" y="124" width="18" height="20" fill="#89a8ba"/><rect x="408" y="124" width="18" height="20" fill="#89a8ba"/>
+        <rect x="492" y="74" width="122" height="108" fill="#ede7da"/><polygon points="482,74 553,26 624,74" fill="#5a7659"/>
+        <rect x="518" y="98" width="22" height="26" fill="#89a8ba"/><rect x="564" y="98" width="22" height="26" fill="#89a8ba"/>
+        <rect x="660" y="98" width="92" height="84" fill="#f3ece0"/><polygon points="652,98 706,56 760,98" fill="#c9654d"/>
+        <rect x="682" y="116" width="18" height="22" fill="#89a8ba"/><rect x="712" y="116" width="18" height="22" fill="#89a8ba"/>
+      </svg>
+      <div class="cards">
+        <div class="wcard"><span class="t">早上 12 度</span><span class="s">微风晴朗 · 示例</span></div>
+        <div class="wcard"><span class="t">下午 19 度</span><span class="s">晴朗无云 · 示例</span></div>
+        <div class="wcard"><span class="t">夜里 9 度</span><span class="s">转微凉 · 示例</span></div>
+      </div>
+    </div>
+
+    <!-- 夜间扩散层（仅由 clip-path circle 控制） -->
+    <div class="scene night" id="nightLayer" style="clip-path:circle(0px at 90% 42px)">
+      <div class="scene-head"><div class="brand"><strong>小镇天气</strong><span>夜间示例</span></div></div>
+      <svg class="town" viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="30" r="2" fill="#e2e8f0"/><circle cx="290" cy="22" r="1.8" fill="#cbd5e1"/><circle cx="460" cy="38" r="2.2" fill="#f8fafc"/><circle cx="720" cy="26" r="2" fill="#e2e8f0"/><circle cx="810" cy="54" r="1.6" fill="#cbd5e1"/>
+        <rect x="70" y="96" width="90" height="86" fill="#2a3548"/><polygon points="62,96 115,54 168,96" fill="#1e2736"/>
+        <rect x="92" y="114" width="18" height="22" fill="#fbbf24"/><rect x="122" y="114" width="18" height="22" fill="#f59e0b"/>
+        <rect x="200" y="80" width="110" height="102" fill="#263144"/><polygon points="190,80 255,34 320,80" fill="#1b2434"/>
+        <rect x="224" y="102" width="22" height="26" fill="#f59e0b"/><rect x="266" y="102" width="22" height="26" fill="#fbbf24"/>
+        <rect x="355" y="106" width="92" height="76" fill="#2c384c"/><polygon points="348,106 401,66 454,106" fill="#1d2635"/>
+        <rect x="378" y="124" width="18" height="20" fill="#fbbf24"/><rect x="408" y="124" width="18" height="20" fill="#fbbf24"/>
+        <rect x="492" y="74" width="122" height="108" fill="#243043"/><polygon points="482,74 553,26 624,74" fill="#192231"/>
+        <rect x="518" y="98" width="22" height="26" fill="#fbbf24"/><rect x="564" y="98" width="22" height="26" fill="#f59e0b"/>
+        <rect x="660" y="98" width="92" height="84" fill="#2b374b"/><polygon points="652,98 706,56 760,98" fill="#1b2433"/>
+        <rect x="682" y="116" width="18" height="22" fill="#fbbf24"/><rect x="712" y="116" width="18" height="22" fill="#f59e0b"/>
+      </svg>
+      <div class="cards">
+        <div class="wcard"><span class="t">早上 12 度</span><span class="s">微风晴朗 · 示例</span></div>
+        <div class="wcard"><span class="t">下午 19 度</span><span class="s">晴朗无云 · 示例</span></div>
+        <div class="wcard"><span class="t">夜里 9 度</span><span class="s">窗灯已亮 · 示例</span></div>
+      </div>
+    </div>
+
+    <!-- 统一交互控件层 -->
+    <div class="ui-overlay" id="uiOverlay">
+      <button class="locked-btn" id="lockedBtn" type="button">极夜模式（暂未开放）</button>
+      <button class="toggle" id="toggleBtn" type="button" role="switch" aria-checked="false" aria-label="切换白天与夜间主题">
+        <span class="knob" id="knob">☀</span>
+      </button>
+    </div>
+
+    <div class="err-toast" id="errToast" role="alert">「极夜模式」当前不可用，请仅在白天与夜间两档之间切换。</div>
+  </div>
+
+  <div class="timeline">
+    <h2>操作事件时间线</h2>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const LABELS = {
+    idle: "idle · 白天",
+    hover: "hover · 开关预告",
+    dragging: "dragging · 圆形扩散中",
+    dropped: "dropped · 已切到夜间",
+    cancelled: "cancelled · 拨回白天中",
+    error: "error · 选项已禁用"
+  };
+
+  const stage = document.getElementById("stage");
+  const nightLayer = document.getElementById("nightLayer");
+  const toggleBtn = document.getElementById("toggleBtn");
+  const knob = document.getElementById("knob");
+  const lockedBtn = document.getElementById("lockedBtn");
+  const errToast = document.getElementById("errToast");
+  const pill = document.getElementById("pill");
+  const pillText = document.getElementById("pillText");
+  const hintMsg = document.getElementById("hintMsg");
+  const logEl = document.getElementById("log");
+  const replayBtn = document.getElementById("replayBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  let isNight = false;
+  let progress = 0;
+  let rafId = 0;
+  let replayActive = false;
+  let originTime = performance.now();
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+  function addLog(state, text) {
+    const sec = ((performance.now() - originTime) / 1000).toFixed(2);
+    const chip = document.createElement("span");
+    chip.className = "chip" + (state === "error" ? " err" : state === "dropped" ? " ok" : state === "cancelled" ? " cancel" : "");
+    chip.textContent = sec + "s " + text;
+    logEl.appendChild(chip);
+    if (logEl.children.length > 10) logEl.removeChild(logEl.firstChild);
+  }
+
+  function setState(s, msg, logTxt) {
+    pill.setAttribute("data-s", s);
+    pillText.textContent = LABELS[s] || s;
+    if (msg) hintMsg.textContent = msg;
+    if (logTxt) addLog(s, logTxt);
+  }
+
+  function paintProgress(p) {
+    progress = clamp(p);
+    const sr = stage.getBoundingClientRect();
+    const tr = toggleBtn.getBoundingClientRect();
+    const cx = tr.left - sr.left + tr.width / 2;
+    const cy = tr.top - sr.top + tr.height / 2;
+    const maxR = Math.hypot(Math.max(cx, sr.width - cx), Math.max(cy, sr.height - cy)) + 16;
+    nightLayer.style.clipPath = `circle(${(maxR * progress).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+    knob.style.transform = `translateX(${(progress * 30).toFixed(1)}px)`;
+    knob.style.background = progress > 0.5 ? "#38bdf8" : "#fbbf24";
+    knob.textContent = progress > 0.5 ? "☾" : "☀";
+    toggleBtn.classList.toggle("is-night", progress > 0.5);
+    toggleBtn.setAttribute("aria-checked", progress > 0.5 ? "true" : "false");
+    lockedBtn.style.color = progress > 0.6 ? "#cbd5e1" : "#334155";
+  }
+
+  function animateTo(targetNight) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    errToast.style.opacity = "0";
+    const from = progress;
+    const to = targetNight ? 1 : 0;
+    isNight = targetNight;
+    setState(targetNight ? "dragging" : "cancelled", targetNight ? "圆形波纹正从开关中心扩散至全屏。" : "正在收拢夜间层，拨回白天。", targetNight ? "扩散:夜间" : "拨回:白天");
+    const start = performance.now();
+    const dur = 520;
+    function tick(now) {
+      const p = clamp((now - start) / dur);
+      paintProgress(from + (to - from) * easeIO(p));
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        if (targetNight) setState("dropped", "已切到夜间模式，窗户亮起。可点击开关或按 Esc 拨回白天。", "完成:夜间");
+        else setState("idle", "已回到白天。悬停开关或按 Space 可再次切换。");
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function triggerLockedError() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    errToast.style.opacity = "1";
+    setState("error", "「极夜模式」暂未开放，请仅在白天与夜间之间切换。", "出错:极夜禁用");
+    const start = performance.now();
+    function tick(now) {
+      const p = clamp((now - start) / 560);
+      lockedBtn.style.transform = p < 0.72 ? `translateX(${(Math.sin(p * Math.PI * 8) * 8 * (1 - p / 0.72)).toFixed(1)}px)` : "";
+      if (p < 1) rafId = requestAnimationFrame(tick);
+      else rafId = 0;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function resetAll() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    replayActive = false;
+    isNight = false;
+    errToast.style.opacity = "0";
+    paintProgress(0);
+    logEl.innerHTML = "";
+    originTime = performance.now();
+    setState("idle", "已重置到白天。悬停开关看预告，点击或按 Space 切换。", "重置");
+  }
+
+  function runReplay() {
+    resetAll();
+    replayActive = true;
+    const start = performance.now();
+    let step = 0;
+    function tick(now) {
+      if (!replayActive) return;
+      const t = (now - start) / 1000;
+      if (t >= 0.4 && step === 0) {
+        step = 1;
+        knob.style.transform = "translateX(5px)";
+        setState("hover", "回放：悬停开关按钮轻微向右预告。", "回放:hover");
+      }
+      if (t >= 1.1 && step === 1) { step = 2; animateTo(true); }
+      if (t >= 2.2 && step === 2) { step = 3; triggerLockedError(); }
+      if (t >= 3.2 && step === 3) { step = 4; animateTo(false); }
+      if (t >= 4.1) {
+        replayActive = false;
+        errToast.style.opacity = "0";
+        setState("idle", "回放完毕。你可以亲自点击或用键盘操作。");
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  toggleBtn.addEventListener("mouseenter", () => {
+    if (!rafId && !isNight) { knob.style.transform = "translateX(5px)"; setState("hover", "点击或按 Enter/Space，从开关位置向外圆形扩散切到晚上。", "悬停:开关"); }
+  });
+  toggleBtn.addEventListener("mouseleave", () => {
+    if (!rafId && !isNight) { knob.style.transform = "translateX(0px)"; setState("idle", "悬停开关看预告，点击或按 Space 拨动至夜间，按 Esc 拨回白天。"); }
+  });
+  toggleBtn.addEventListener("focus", () => {
+    if (!rafId && !isNight) setState("hover", "按 Enter 或 Space 即可切换日夜主题。");
+  });
+  toggleBtn.addEventListener("click", () => { if (!replayActive) animateTo(!isNight); });
+  lockedBtn.addEventListener("click", () => { if (!replayActive) triggerLockedError(); });
+  resetBtn.addEventListener("click", resetAll);
+  replayBtn.addEventListener("click", runReplay);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isNight) animateTo(false);
+  });
+
+  paintProgress(0);
+  addLog("idle", "就绪");
+})();
+</script>
+</body>
+</html>

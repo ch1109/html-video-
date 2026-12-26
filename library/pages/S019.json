@@ -1,0 +1,49 @@
+{
+ "v": 1,
+ "id": "S019",
+ "definition": "深海军蓝背景上用细描边圆角矩形划出多个仪表分区，同时排布亮黄色核心实时大数字、青蓝色柱状图与折线图、多色占比环图、横向进度条和带红绿状态点的日志行。",
+ "fitLimit": "手机竖屏小窗播放或只想讲清单个结论的短科普，同屏塞进五六个图表模块后字号缩得很小，观众在三秒内根本找不到该看哪一个。",
+ "whyItWorks": "深色底面压低环境干扰，亮青与暖黄曲线和数字立刻跳出；五类图表按固定栅格同屏排列并持续微动，观众不需要翻页就能同时核对总量、分布、趋势与异常明细。",
+ "generalPromptZh": "设计一张【业务主题】的多模块深色数据大屏界面，背景为平实深海军蓝。画面用 1px 细蓝灰描边圆角矩形分为 4–6 个工整分区，顶部居中放置简短标题【看板标题】，每个分区左上角带短标签。中央主区突出显示暖黄色大号核心读数【核心指标】与青蓝折线趋势图，周围分别排布蓝色垂直柱状图、多色分段占比环图、横向进度条以及带红绿状态小圆点的列表行。不要发光杂乱装饰边框、不要背景星空纹理、不要长段说明文字。",
+ "generalMotionZh": "4 秒循环：0–4.0 秒内所有分区外框保持绝对静止；中央暖黄色核心数字匀速小幅递增，折线沿横向平滑起伏，左侧垂直柱状图各柱交替缓升缓降，左下占比环微调比例或稳住，横向队列条平滑伸缩，右侧列表顶底按约每 0.6 秒微移并轮换红绿状态小点。整体无突兀闪烁或镜头摇晃。",
+ "generalPromptEn": "Design a dark-mode multi-panel data dashboard screen for [DASHBOARD_TOPIC] on a flat deep navy-black background. Divide the layout with clean 1px slate-blue rounded rectangular borders into 4 to 6 balanced grid panels with a short centered title [DASHBOARD_TITLE] at the top and concise micro labels in each corner. Feature a large warm-yellow primary metric [KEY_METRIC] above a smooth cyan line chart in the center panel, surrounded by a blue vertical bar chart, a multi-segment donut chart, horizontal progress bars, and a right-hand log list marked with tiny green and red status dots. No heavy glowing HUD frames, no starry backgrounds, no long paragraphs of text.",
+ "fitTasks": [
+  "系统运行或运维监控演示",
+  "年度或季度多维数据总览开场",
+  "物流调度与产能看板概念展示",
+  "软件产品数据中台功能介绍"
+ ],
+ "howToMake": [
+  "先铺深海军蓝底（亮度 6%–12%），按 3 列或 12 栏栅格切出 4–6 个圆角卡片区（圆角 4–8px，描边 1px 低饱和蓝灰）。",
+  "把最核心的总量数字放在视觉中心上方，用暖黄或亮白无衬线粗体显示，字号至少是卡片小标题的 4 倍。",
+  "主色控制在青蓝与亮蓝两档，辅助只留紫蓝、橙黄用于占比区分，红绿色严格限于状态小圆点。",
+  "在动效里让核心数字稳步递增，柱状图高低平滑波动，折线向左推进或起伏，横向条块同步伸缩。",
+  "顶部留出居中简洁总标题，每张卡片左上只写 2–4 字短标签，不塞长句说明。"
+ ],
+ "commonPitfalls": [
+  "每个模块都用大红大紫彩虹渐变，导致满屏发亮找不到核心读数；应压暗底框并只留核心数字用暖亮色。",
+  "图表边框画成厚重发光方框且加满倾斜装饰线条，抢走数据本身视线；应改成 1px 极细静默边框。",
+  "所有数字和曲线同时高速乱跳，眼睛根本来不及读数；应让主数字匀速小幅变化，各图表节奏放缓。"
+ ],
+ "coreTraits": [
+  {
+   "label": "深底细框分区",
+   "text": "全屏铺深蓝近黑底，各个图表模块用极细蓝灰圆角边框切开，模块间留出均匀窄缝。"
+  },
+  {
+   "label": "主指标亮色放大",
+   "text": "中间核心实时数值明显大于周围标签，用暖黄等高对比亮色突出，一眼锁定重点读数。"
+  },
+  {
+   "label": "多图同屏联动",
+   "text": "同画面同时包含柱状图、圆环占比、趋势曲线、横向队列条与日志列表五类常见组件。"
+  },
+  {
+   "label": "红绿点表状态",
+   "text": "右侧日志列表每行前端仅以小绿点或小红点区分正常与异常状态，条块本身保持统一蓝色。"
+  }
+ ],
+ "sourceKey": "P-1/S019",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}

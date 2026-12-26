@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "S003",
+ "definition": "以暖米白为底，严格限定正红、明黄、钴蓝三原色与纯黑，将所有主体拆解成圆、正方形、三角形和直线条等硬边纯几何块，常配合竖直黑块切分、条纹正负形与围绕支点的小幅摇摆拼接。",
+ "fitLimit": "要求还原食物油润质感、人物皮肤细腻神态或柔和自然风景的写实内容，因为硬边原色几何会把温度感和真实肌理完全抽干，显得生硬冰冷。",
+ "whyItWorks": "砍掉所有写实细节只剩最基础的圆方三角和原色块，观者大脑会自动把抽象色块识别成熟悉的形象或节奏关系，辨识度极强且像现代艺术海报一样秩序分明。",
+ "generalPromptZh": "包豪斯几何海报风格，在暖米白纸底上仅使用正红、明黄、钴蓝三原色和纯黑五种平涂颜色；将【主体对象】拆解成由整圆、正方形、直角三角形和等粗黑直线硬边拼成的极简构图，边缘锐利无圆角；采用【几何切分方式】划分黑白底块与等距水平条纹正负形，所有几何片依托一条共同水平基线或顶点平衡接触；无渐变、无投影、无纸纹做旧、无多余柔和粉彩。",
+ "generalMotionZh": "以 4.0 秒几何拼合为例：0.0–0.8 秒左侧竖直黑块与暖米白底稳定对切，跨界红色圆形在交界线处切出水平白条纹并略微放大；0.8–1.8 秒右侧米白区自下而上滑入明黄三角形和水平黑基线，蓝色正方形自右上切入并贴靠在三角顶点；1.8–3.0 秒蓝色正方形绕着接触顶点轻幅向左倾倒摇摆约 15° 后稳住；3.0–4.0 秒保持整体平衡构图停顿收尾，期间各几何片边缘始终锐利清晰。",
+ "generalPromptEn": "Bauhaus geometric poster composition on a warm off-white background strictly limited to flat fills of primary red, bright yellow, cobalt blue, and solid black. Construct [SUBJECT] purely from sharp-edged primitive circles, squares, triangles, and straight uniform black bars with zero rounded corners. Use [GEOMETRIC_DIVISION] combining bold black-and-cream color blocks with striped positive-negative circle cutouts where shapes cross borders. Anchor elements neatly along a shared horizontal baseline or vertex balance point. No gradients, no drop shadows, no textures, and no pastel colors.",
+ "fitTasks": [
+  "设计史、建筑与色彩原理的科普片",
+  "美术馆、音乐会与文化展览的主视觉动画",
+  "品牌符号拆解与几何标识演绎",
+  "理性克制的知识类短视频章节片头"
+ ],
+ "howToMake": [
+  "锁死 5 色色板：暖米白底（#F3EFE6）、正红（#D92B20）、明黄（#F2B705）、钴蓝（#184CB0）、纯黑（#111111），禁止使用透明度混色与渐变。",
+  "把你要表现的形象拆成不超过 8–12 个基础几何片（整圆、半圆、矩形、等边或直角三角形、等粗直线），关闭描边和圆角。",
+  "利用竖直或水平分割线划出黑白对切分区，让跨界图形的半边变成与底色交替的水平条纹，增加几何韵律。",
+  "动效采用直线平移或绕固定支点旋转 10°–25° 的机械利落节奏，每完成一次拼合后停顿 0.4–0.8 秒。"
+ ],
+ "commonPitfalls": [
+  "偷偷加入了渐变阴影、圆角软边或柔和粉彩：立刻退化成普通卡通扁平画，丢掉了包豪斯的秩序力量。改为严守纯原色锐角硬边。",
+  "图形摆得松散漂浮没有对齐线或接触点：画面显得散乱像随意掉了一地积木。改为画一条共同底线或轴线，让形状彼此贴靠在顶点或边沿上。",
+  "同时堆砌超过 20 个细碎小三角与杂线：观者看不清轮廓也读不出节奏。改为精简到能一眼认出主形的 6–12 个大块面。"
+ ],
+ "coreTraits": [
+  {
+   "label": "三原色加黑白",
+   "text": "全片只出现正红、明黄、钴蓝三种高纯原色和纯黑、暖米白底色，没有任何柔和渐变或混色。"
+  },
+  {
+   "label": "基础几何硬边",
+   "text": "不论人物还是器物都严格用整圆、矩形、三角形与直线硬拼出来，转角锐利，没有随意手绘曲线。"
+  },
+  {
+   "label": "切分与条纹借形",
+   "text": "常用大块纯黑切分底面，或让跨在黑白色界上的圆形一侧切成水平等距条纹，制造正负反转。"
+  },
+  {
+   "label": "支点平衡摇摆",
+   "text": "几何图形落在同一水平底线或顶点上，彼此贴靠并围绕接触点做幅度克制的倾角摇摆。"
+  }
+ ],
+ "sourceKey": "P-1/S003",
+ "by": "ft-intake",
+ "at": "2026-12-26T23:56:34"
+}
