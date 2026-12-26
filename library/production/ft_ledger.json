@@ -304,6 +304,16 @@
       "state": "accepted",
       "kind": "terms",
       "at": "2026-12-27T00:15:24"
+    },
+    "F15-3": {
+      "state": "accepted",
+      "kind": "classify",
+      "at": "2026-12-27T00:26:14"
+    },
+    "F17-3": {
+      "state": "accepted",
+      "kind": "classify",
+      "at": "2026-12-27T00:26:15"
     }
   },
   "items": {
@@ -2701,6 +2711,34 @@
         }
       ],
       "at": "2026-12-27T00:15:24"
+    },
+    "F15-3/15": {
+      "task": "F15-3",
+      "kind": "classify",
+      "field": "15",
+      "digest": "e0837fe570a1c7bada144469825b5e98f835efc488796ae229cdbe5e23ab565c",
+      "files": [
+        {
+          "path": "library/atlas/classify-15.json",
+          "sha": "178c06766586508e3f70baacf3095c8540ef507d79f8258d4eac48a6517f75d0",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T00:26:14"
+    },
+    "F17-3/17": {
+      "task": "F17-3",
+      "kind": "classify",
+      "field": "17",
+      "digest": "a62457b6cdb8b523912182e80ede066257348e6035b692d5115bace4ad38add9",
+      "files": [
+        {
+          "path": "library/atlas/classify-17.json",
+          "sha": "2afd0cb7a6be586a403bc13e098b9f4366e406bf4ad50fcdeda5191670976398",
+          "before": ""
+        }
+      ],
+      "at": "2026-12-27T00:26:15"
     }
   }
 }

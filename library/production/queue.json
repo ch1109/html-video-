@@ -79,6 +79,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "34": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -2326,6 +2331,219 @@
           "target": "W0282",
           "name": "档案影像拼贴",
           "sub": "E03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3401",
+      "batch": 34,
+      "type": "term",
+      "lib": "",
+      "title": "纸艺与手工",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0283",
+          "name": "剪纸艺术",
+          "sub": "E04"
+        },
+        {
+          "target": "W0284",
+          "name": "折纸艺术",
+          "sub": "E04"
+        },
+        {
+          "target": "W0285",
+          "name": "纸雕艺术",
+          "sub": "E04"
+        },
+        {
+          "target": "W0286",
+          "name": "分层纸艺",
+          "sub": "E04"
+        },
+        {
+          "target": "W0287",
+          "name": "立体书",
+          "sub": "E04"
+        },
+        {
+          "target": "W0288",
+          "name": "纸模型",
+          "sub": "E04"
+        },
+        {
+          "target": "W0289",
+          "name": "纸板场景",
+          "sub": "E04"
+        },
+        {
+          "target": "W0290",
+          "name": "衍纸艺术",
+          "sub": "E04"
+        },
+        {
+          "target": "W0291",
+          "name": "撕纸艺术",
+          "sub": "E04"
+        },
+        {
+          "target": "W0292",
+          "name": "剪影艺术",
+          "sub": "E04"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3402",
+      "batch": 34,
+      "type": "term",
+      "lib": "",
+      "title": "数字绘画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0293",
+          "name": "数字厚涂",
+          "sub": "F01"
+        },
+        {
+          "target": "W0294",
+          "name": "数字平涂",
+          "sub": "F01"
+        },
+        {
+          "target": "W0295",
+          "name": "数字水彩",
+          "sub": "F01"
+        },
+        {
+          "target": "W0296",
+          "name": "数字油画",
+          "sub": "F01"
+        },
+        {
+          "target": "W0297",
+          "name": "数字粉彩",
+          "sub": "F01"
+        },
+        {
+          "target": "W0298",
+          "name": "数字喷绘",
+          "sub": "F01"
+        },
+        {
+          "target": "W0299",
+          "name": "数字线稿",
+          "sub": "F01"
+        },
+        {
+          "target": "W0300",
+          "name": "半写实绘画",
+          "sub": "F01"
+        },
+        {
+          "target": "W0301",
+          "name": "超写实数字绘画",
+          "sub": "F01"
+        },
+        {
+          "target": "W0302",
+          "name": "无线稿绘画",
+          "sub": "F01"
+        },
+        {
+          "target": "W0303",
+          "name": "照片合成绘画",
+          "sub": "F01"
+        },
+        {
+          "target": "W0304",
+          "name": "混合笔刷绘画",
+          "sub": "F01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3403",
+      "batch": 34,
+      "type": "term",
+      "lib": "",
+      "title": "影视与游戏概念美术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0305",
+          "name": "电影级概念美术",
+          "sub": "F02"
+        },
+        {
+          "target": "W0306",
+          "name": "环境概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0307",
+          "name": "角色概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0308",
+          "name": "生物概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0309",
+          "name": "道具概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0310",
+          "name": "载具概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0311",
+          "name": "机械概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0312",
+          "name": "建筑概念设计",
+          "sub": "F02"
+        },
+        {
+          "target": "W0313",
+          "name": "世界观视觉开发",
+          "sub": "F02"
+        },
+        {
+          "target": "W0314",
+          "name": "场景气氛图",
+          "sub": "F02"
+        },
+        {
+          "target": "W0315",
+          "name": "关键帧概念图",
+          "sub": "F02"
+        },
+        {
+          "target": "W0316",
+          "name": "数字绘景",
+          "sub": "F02"
+        },
+        {
+          "target": "W0317",
+          "name": "色彩脚本",
+          "sub": "F02"
+        },
+        {
+          "target": "W0318",
+          "name": "视觉开发图",
+          "sub": "F02"
         }
       ],
       "who": "Antigravity"

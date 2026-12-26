@@ -643,6 +643,18 @@
     "G3304": {
       "state": "accepted",
       "at": "2026-12-27T00:15:30"
+    },
+    "G3401": {
+      "state": "accepted",
+      "at": "2026-12-27T00:27:28"
+    },
+    "G3402": {
+      "state": "accepted",
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3403": {
+      "state": "accepted",
+      "at": "2026-12-27T00:27:31"
     }
   },
   "items": {
@@ -23676,6 +23688,2236 @@
       "created": false,
       "media": [],
       "at": "2026-12-27T00:15:30"
+    },
+    "G3401/剪纸艺术": {
+      "id": "W0283",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0283",
+        "name": "剪纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0283",
+        "name": "剪纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "使用剪刀或刻刀在单张或多层纸面上裁切掏空，形成边缘锋利、虚实相间的平面图案或装饰轮廓。",
+        "signs": [
+          "图案边缘呈剪刀或刻刀留下的干净锐利切口",
+          "内部常见连续精细的镂空孔洞形成正负形对比",
+          "多以单色或少数纯色纸片平贴在对比底纸上",
+          "纸张与底面微离时会在镂空边沿投出细浅阴影"
+        ],
+        "near": [
+          {
+            "id": "W0424",
+            "diff": "中国剪纸特指红纸窗花、锯齿月牙纹等中国传统民俗母题；剪纸艺术泛指全球各地的平面剪刻造型做法"
+          },
+          {
+            "id": "W0292",
+            "diff": "剪影艺术内部多为实心纯黑块面，只靠外轮廓辨人；剪纸艺术通常在轮廓内部掏出大量镂空花纹与负形"
+          }
+        ],
+        "from": "源自中国东汉至南北朝，后传播并演化出欧亚及拉美各地剪纸传统",
+        "aliases": [
+          "纸刻艺术",
+          "剪纸",
+          "Paper cutting"
+        ],
+        "en": "Papercutting",
+        "sources": [
+          {
+            "title": "Wikipedia：Papercutting",
+            "url": "https://en.wikipedia.org/wiki/Papercutting",
+            "says": "剪纸是以剪刀或刻刀将纸张切割成装饰轮廓与镂空图案的全球性纸艺传统，讲究虚实线条与正负形对比"
+          },
+          {
+            "title": "Wiktionary：papercutting",
+            "url": "https://en.wiktionary.org/wiki/papercutting",
+            "says": "界定 papercutting 为通过剪切纸张创作二维图案与装饰画面的手工艺术"
+          },
+          {
+            "title": "汉典：剪纸",
+            "url": "https://zdic.net/hans/%E5%89%AA%E7%BA%B8",
+            "says": "解释剪纸为用剪刀或刻刀在纸上剪刻花纹以作装饰的传统造型艺术"
+          }
+        ],
+        "sourceKey": "G3401/剪纸艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "f7d78715e091d126b11047c32ffe610ee04e655efc7d5fa6e5bd34f619d4187b",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:27"
+    },
+    "G3401/折纸艺术": {
+      "id": "W0284",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0284",
+        "name": "折纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0284",
+        "name": "折纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "不经剪切或胶水黏合，仅靠在整张方形纸上反复做出山谷折痕，折叠成棱角几何清晰的立体造型。",
+        "signs": [
+          "由完整连续纸张翻折成型，没有剪裁拼缝与胶痕",
+          "表面布满笔直锐利的山折线、谷折线与三角折面",
+          "多处可见层叠纸边与对称折叠出的尖角棱柱",
+          "色彩常在单面彩纸翻折时自然露出一正一反双色"
+        ],
+        "near": [
+          {
+            "id": "W0288",
+            "diff": "纸模型靠剪下多块零件并涂胶黏合而成，可见拼缝；折纸艺术多用整张纸纯靠折痕翻折，无剪切胶水痕迹"
+          },
+          {
+            "id": "W0285",
+            "diff": "纸雕艺术普遍结合裁切、镂刻、卷曲与粘贴塑造浮雕；折纸艺术以无剪切纯折叠的几何折面为标志"
+          }
+        ],
+        "from": "成型于日本江户时代，并与欧洲及现代几何数学折纸融合发展",
+        "aliases": [
+          "折纸",
+          "日本折纸",
+          "Paper folding"
+        ],
+        "en": "Origami",
+        "sources": [
+          {
+            "title": "Wikipedia：Origami",
+            "url": "https://en.wikipedia.org/wiki/Origami",
+            "says": "折纸起源于日本，核心在于将单张方形纸不加剪切或粘贴地通过几何折痕折叠成三维雕塑形态"
+          },
+          {
+            "title": "New World Encyclopedia：Origami",
+            "url": "https://www.newworldencyclopedia.org/entry/Origami",
+            "says": "阐述传统与现代折纸均以连续山谷折痕构造立体轮廓，避免使用剪刀与胶水作为首要手段"
+          },
+          {
+            "title": "Wiktionary：origami",
+            "url": "https://en.wiktionary.org/wiki/origami",
+            "says": "定义 origami 为传统上不用剪刀或胶水、将纸张折叠为装饰或动物造型的艺术"
+          }
+        ],
+        "sourceKey": "G3401/折纸艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "e49f8f76ed5a59d38ef9e4250d61a64d6928d9c33b3cb41a98a60fec2ccb1e74",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:27"
+    },
+    "G3401/纸雕艺术": {
+      "id": "W0285",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0285",
+        "name": "纸雕艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0285",
+        "name": "纸雕艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "结合刀刻切口、折叠起翘与弧形塑形，让原本平坦的纸面直接弹出凹凸起伏的三维浮雕或独立雕塑。",
+        "signs": [
+          "纸面既见锋利刻刀切痕，又见撑起立体的折痕弧面",
+          "局部造型从底纸向上隆起或卷翘形成显著真实投射影",
+          "多呈现干净哑光的纸张纤维边缘与利落折角",
+          "主体常具前后穿插的真实体积而非平贴单面图案"
+        ],
+        "near": [
+          {
+            "id": "W0283",
+            "diff": "剪纸艺术停留在平面镂空剪刻并平贴衬底；纸雕艺术在此基础上折弯翘起塑出显著三维凹凸与立体投影"
+          },
+          {
+            "id": "W0284",
+            "diff": "折纸艺术避免剪切只靠折叠整纸；纸雕艺术明确使用刻刀切割掏空并结合弯曲与粘贴形成雕塑起伏"
+          }
+        ],
+        "from": "源自东亚切折工艺（如日本切纸 Kirigami）并在 20 世纪演变为现代立体纸雕",
+        "aliases": [
+          "切折纸雕",
+          "立体纸雕",
+          "Kirigami"
+        ],
+        "en": "Kirigami / Paper sculpture",
+        "sources": [
+          {
+            "title": "Wikipedia：Kirigami",
+            "url": "https://en.wikipedia.org/wiki/Kirigami",
+            "says": "Kirigami 是同时采用切割与折叠手段塑造三维立体纸艺结构的变体，常用于构建立体浮雕与弹出造型"
+          },
+          {
+            "title": "Wiktionary：kirigami",
+            "url": "https://en.wiktionary.org/wiki/kirigami",
+            "says": "界定 kirigami 为在折纸基础上引入剪切加工以塑造装饰性立体造型的纸艺"
+          },
+          {
+            "title": "Wikipedia：Paper craft",
+            "url": "https://en.wikipedia.org/wiki/Paper_craft",
+            "says": "综述利用折叠、弯曲、切割与塑形将平面纸材加工为立体艺术雕塑与浮雕装饰的各类工艺"
+          }
+        ],
+        "sourceKey": "G3401/纸雕艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "36b6a34220a6416bdc77305ec73e07f78982d9964cbacd58c79dc01bf57c504e",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:27"
+    },
+    "G3401/分层纸艺": {
+      "id": "W0286",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0286",
+        "name": "分层纸艺",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0286",
+        "name": "分层纸艺",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "variant",
+        "rev": 2,
+        "say": "把多张各自镂空剪刻的卡纸前后错开垫高叠放，靠层间缝隙与柔和投影营造出清晰阶梯纵深的立体画面。",
+        "signs": [
+          "画面由四五层以上平行叠置的镂空卡纸组成",
+          "每层纸片之间留有明显等距间隙并投下柔和暗影",
+          "前景开大窗、越往后层洞口越小形成隧道式景深",
+          "背光或侧光照射下可见由亮到暗逐层递进的剪影轮廓"
+        ],
+        "near": [
+          {
+            "id": "W0283",
+            "diff": "剪纸艺术多为单张或两层平贴装饰；分层纸艺把多层镂空纸片前后垫高隔开，形成明显纵深影箱层次"
+          },
+          {
+            "id": "W0287",
+            "diff": "立体书可合拢压平并在翻页时靠折纸机关弹起；分层纸艺固定装框叠加各层卡纸，不具备开合翻页机关"
+          }
+        ],
+        "from": "由 18 世纪欧洲透视纸景箱（peepshow/tunnel book）与现代激光切割多层纸艺演变",
+        "aliases": [
+          "多层叠纸",
+          "纸雕灯箱层叠",
+          "纸艺影箱"
+        ],
+        "en": "Layered paper-cut art",
+        "sources": [
+          {
+            "title": "Wikipedia：Papercutting",
+            "url": "https://en.wikipedia.org/wiki/Papercutting",
+            "says": "介绍剪纸从单层平面镂空拓展出多层叠放、利用纸层厚度与阴影制造景深的当代应用形态"
+          },
+          {
+            "title": "Wiktionary：papercraft",
+            "url": "https://en.wiktionary.org/wiki/papercraft",
+            "says": "涵盖通过裁切、分层叠置与黏贴纸材构造装饰立体景物与手工纸盒画面的工艺统称"
+          }
+        ],
+        "to": "W0283",
+        "why": "实测中 Tunnel book 与博物馆纸景箱专题页暂不可达或返回 404，缺乏独立双域权威定义，但多层镂空卡纸叠高投影是「剪纸艺术」极典型的当代变体，故保留完整特征归入「剪纸艺术」。",
+        "sourceKey": "G3401/分层纸艺",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "8986e74aaa773720481ff7baaaa8104ba7430bc6d5575e051afa72824a09af46",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:27"
+    },
+    "G3401/立体书": {
+      "id": "W0287",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0287",
+        "name": "立体书",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0287",
+        "name": "立体书",
+        "sub": "E04",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "在装订成册的书页跨页间嵌入折纸撑架与拉条机关，翻开瞬间自动弹起具真实景深和可动部件的三维纸场景。",
+        "signs": [
+          "明显保留书籍封面、书脊中缝与可翻动厚卡纸书页",
+          "双页摊开时立起多层直立折纸建筑或人物纸片",
+          "折缝下常露 V 形撑片、粘接舌边与滑动抽拉纸条",
+          "合拢时全部立体组件可顺沿折痕折平压入书页间"
+        ],
+        "near": [
+          {
+            "id": "W0284",
+            "diff": "折纸艺术是脱离书本独立摆设的单张折叠造型；立体书依附书脊装订，强调合拢压平与翻页自动弹起机关"
+          },
+          {
+            "id": "W0286",
+            "diff": "分层纸艺固定装在方框内保持静态多层纵深；立体书是带翻页动作、抽拉或旋转机关的可开合书籍形式"
+          }
+        ],
+        "from": "活动机关书起源于 13 世纪欧洲学术转盘书，19 世纪后期立体书在英德大量普及",
+        "aliases": [
+          "机关书",
+          "活动书",
+          "Movable book"
+        ],
+        "en": "Pop-up book",
+        "sources": [
+          {
+            "title": "The Movable Book Society：About",
+            "url": "https://movablebooksociety.org/about/",
+            "says": "立体书与活动书协会明确界定此类书籍融合纸张工程、三维弹起结构、抽拉翻页与可动机关"
+          },
+          {
+            "title": "Wiktionary：pop-up book",
+            "url": "https://en.wiktionary.org/wiki/pop-up_book",
+            "says": "定义立体书为包含折叠纸件、在翻页时自动展开弹起呈现三维场景或立体的书籍"
+          }
+        ],
+        "sourceKey": "G3401/立体书",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "1d46c1f7046770d11fdd4ed8e37e34bdfb2dccc1ff4bf938df3cdda9a7accc88",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:27"
+    },
+    "G3401/纸模型": {
+      "id": "W0288",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0288",
+        "name": "纸模型",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0288",
+        "name": "纸模型",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "由多块印有贴图与折线的厚卡纸零件剪下、压痕弯折并涂胶黏合而成，呈棱角分明的手工实体缩微模型。",
+        "signs": [
+          "模型由多片独立硬卡纸部件经粘合耳片拼接成型",
+          "转折棱边扁平锐利，细看常露白色纸芯裁切边缘",
+          "表面多印刷几何色块或低精度纹理，接缝可见微瑕",
+          "常呈现建筑、载具、人偶等按比例缩小的实体体积"
+        ],
+        "near": [
+          {
+            "id": "W0566",
+            "diff": "微缩模型混用塑料、木片、树脂与植绒粉等丰富微材；纸模型严格以剪折卡纸黏合为主，棱面扁平且露纸边"
+          },
+          {
+            "id": "W0404",
+            "diff": "纸艺三维是电脑渲染的绝对平整分层纸片与精准光影；纸模型为物理实体拼装，可见胶水接缝与手工折弯误差"
+          }
+        ],
+        "from": "19 世纪在欧洲作为印刷纸玩与建筑教学纸模兴起，现广泛见于全球手工模型领域",
+        "aliases": [
+          "卡纸模型",
+          "纸模拼装",
+          "Papercraft model"
+        ],
+        "en": "Paper model",
+        "sources": [
+          {
+            "title": "Wikipedia：Paper model",
+            "url": "https://en.wikipedia.org/wiki/Paper_model",
+            "says": "纸模型是采用厚卡纸裁切、折叠并粘接多块打印图纸零件构成的按比例缩小立体实体模型"
+          },
+          {
+            "title": "Wiktionary：papercraft",
+            "url": "https://en.wiktionary.org/wiki/papercraft",
+            "says": "涵盖通过打印、剪切、折叠与胶合纸片制作三维手工模型与立体物件的工艺做法"
+          }
+        ],
+        "sourceKey": "G3401/纸模型",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "21d1b03eaaeb91caa9118200415554532c536c4313682869a2b482a471707adf",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:28"
+    },
+    "G3401/纸板场景": {
+      "id": "W0289",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0289",
+        "name": "纸板场景",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0289",
+        "name": "纸板场景",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "variant",
+        "rev": 2,
+        "say": "使用厚实瓦楞纸板或硬纸箱切拼搭成微缩房屋与地景，故意露出波浪夹层切边、牛皮纸原色与粗糙手工胶痕。",
+        "signs": [
+          "材料厚重偏哑光暖棕牛皮纸原色，极少全盘覆彩",
+          "裁切断面清楚显露瓦楞纸板中间的波浪状空心夹层",
+          "靠开槽插接或热熔胶条固定，节点处偶见粗粝厚边",
+          "常在纸盒内或底座上搭出带景深的小屋、街道或地形"
+        ],
+        "near": [
+          {
+            "id": "W0288",
+            "diff": "纸模型多用光滑薄卡纸印图精细黏合；纸板场景采用更厚瓦楞纸板，暴露波浪夹层断面与质朴原色手工感"
+          },
+          {
+            "id": "W0566",
+            "diff": "微缩模型追求多材质逼真缩微还原；纸板场景统一用易得牛皮纸板搭建，刻意保留粗糙板材本身质感"
+          }
+        ],
+        "from": "常见于现代建筑草模、定格动画手工布景与创意环保微缩陈设",
+        "aliases": [
+          "瓦楞纸板微缩",
+          "纸盒沙盘",
+          "纸板布景"
+        ],
+        "en": "Cardboard diorama",
+        "sources": [
+          {
+            "title": "Wikipedia：Cardboard",
+            "url": "https://en.wikipedia.org/wiki/Cardboard",
+            "says": "瓦楞纸板由多层纸板与波浪形夹芯构成，具有厚实刚性与独特的波浪断面特征，广泛用于模型与布景制作"
+          },
+          {
+            "title": "Wiktionary：diorama",
+            "url": "https://en.wiktionary.org/wiki/diorama",
+            "says": "微缩景观是在缩小比例的三维盒子或舞台底座内构建出立体布景与人物关系的手工场景"
+          },
+          {
+            "title": "Vocabulary.com：diorama",
+            "url": "https://www.vocabulary.com/dictionary/diorama",
+            "says": "解释 diorama 为利用纸盒等容器与实体小模型拼搭出的缩小立体情景模型"
+          }
+        ],
+        "to": "W0288",
+        "why": "「纸板场景」未见独立于纸模型与微缩景观的权威百科词条，但其瓦楞纸板夹芯断面、牛皮纸原色与粗粝切拼质感极具识别度，故诚实判为「纸模型」的材质变体。",
+        "sourceKey": "G3401/纸板场景",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "4cab1d62828ee709e96e3ab08f1da2c22d160e43247ac3773ad2d7afd410c1bc",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:28"
+    },
+    "G3401/衍纸艺术": {
+      "id": "W0290",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0290",
+        "name": "衍纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0290",
+        "name": "衍纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "将等宽细窄纸条卷绕捏塑成紧卷、水滴或螺旋弧线，竖立粘拼在底纸上构成精致浮雕般的线性纹样。",
+        "signs": [
+          "画面由大量等宽细窄纸条竖直立边黏贴排列而成",
+          "随处可见螺旋同心圆、水滴、眼形与 S 形卷曲单元",
+          "俯看呈精致丝状线描感，斜看具均匀浅浮雕纸高",
+          "线条之间留有细窄匀称的立体阴影缝隙与彩色轮廓"
+        ],
+        "near": [
+          {
+            "id": "W0283",
+            "diff": "剪纸艺术是在整张纸上剪刻镂空平贴；衍纸艺术完全靠窄纸条卷绕成螺旋单元并立边粘拼出立体线稿"
+          },
+          {
+            "id": "W0285",
+            "diff": "纸雕艺术用整片纸面切割折弯隆起块面；衍纸艺术以高度重复且等高的细窄纸条卷圈组成花纹肌理"
+          }
+        ],
+        "from": "盛行于 15—18 世纪欧洲修道院与维多利亚时期贵族手工装饰，现全球流行",
+        "aliases": [
+          "卷纸艺术",
+          "纸丝工艺",
+          "Paper filigree"
+        ],
+        "en": "Quilling",
+        "sources": [
+          {
+            "title": "Wikipedia：Quilling",
+            "url": "https://en.wikipedia.org/wiki/Quilling",
+            "says": "衍纸（又称纸丝工艺）通过卷曲、捏塑并将窄纸条立边粘贴成螺旋与几何单元，制作装饰浮雕图案"
+          },
+          {
+            "title": "Wiktionary：quilling",
+            "url": "https://en.wiktionary.org/wiki/quilling",
+            "says": "定义 quilling 为将细长纸条卷成装饰线圈再粘拼为花卉、边框等浮雕纹样的手工艺"
+          }
+        ],
+        "sourceKey": "G3401/衍纸艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "67124ee16dbf3e3f5366c0dcce3f7d181f4da643b0d1e1b8890e2a8e09d7d49a",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:28"
+    },
+    "G3401/撕纸艺术": {
+      "id": "W0291",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0291",
+        "name": "撕纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0291",
+        "name": "撕纸艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "own",
+        "rev": 2,
+        "say": "弃用剪刀而徒手撕扯彩纸或纤维和纸，靠锯齿毛边、露出的浅色纤维絮和半透叠贴营造柔和毛绒边缘感。",
+        "signs": [
+          "每块色纸边缘都不光滑，呈自然不规则锯齿与毛絮",
+          "深色纸被撕开处常显露出一圈发白的原生纸芯纤维",
+          "薄纸纤维层层搭接透底，边缘过渡柔和近似水彩晕染",
+          "造型轮廓略带手工撕扯的随性拙朴，无直尺硬直角"
+        ],
+        "near": [
+          {
+            "id": "W0283",
+            "diff": "剪纸艺术以刀剪切出锋利硬边与规整镂空；撕纸艺术徒手撕扯出毛糙纤维毛边与不规则白茬轮廓"
+          },
+          {
+            "id": "W0084",
+            "diff": "透明水彩靠液态颜料在纸面自然扩散留水渍；撕纸艺术靠真实纸片层叠与纤维毛边物理模拟柔和渐变"
+          }
+        ],
+        "from": "以日本平安时代兴起的和纸撕绘（Chigiri-e）最具代表性，亦与欧洲剥离撕纸传统呼应",
+        "aliases": [
+          "手撕纸画",
+          "和纸撕绘",
+          "Chigiri-e"
+        ],
+        "en": "Torn paper art / Chigiri-e",
+        "sources": [
+          {
+            "title": "Wikipedia：Chigiri-e",
+            "url": "https://en.wikipedia.org/wiki/Chigiri-e",
+            "says": "Chigiri-e 是日本传统撕纸画，将手染和纸徒手撕成不规则纤维毛边碎片拼贴，呈现类似水彩般的柔和过渡"
+          },
+          {
+            "title": "Wikipedia：Décollage",
+            "url": "https://en.wikipedia.org/wiki/D%C3%A9collage",
+            "says": "介绍欧洲当代艺术中通过撕扯、剥离多层海报纸面露出毛边与底层残迹的撕纸创作手法"
+          },
+          {
+            "title": "Tate：Décollage",
+            "url": "https://www.tate.org.uk/art/art-terms/d/decollage",
+            "says": "泰特美术馆界定 décollage（与拼贴相对）是通过撕扯、切割或剥离原有海报纸层显露边缘和底层的艺术手法"
+          }
+        ],
+        "sourceKey": "G3401/撕纸艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "dcbd45ddf5918b8ace837f593d0c073a43d9aab24e73969f031f662dac207cd3",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:28"
+    },
+    "G3401/剪影艺术": {
+      "id": "W0292",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0292",
+        "name": "剪影艺术",
+        "sub": "E04",
+        "axis": "medium",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0292",
+        "name": "剪影艺术",
+        "sub": "E04",
+        "axis": "form",
+        "state": "own",
+        "rev": 2,
+        "say": "完全隐去五官与内部纹理，仅用纯黑或深单色实心块面勾出清晰外轮廓并贴于浅底，凭剪影形状一眼辨人辨物。",
+        "signs": [
+          "主体内部填满单一纯黑或极深色，无五官和明暗细节",
+          "与纯白、米黄等极高反差浅色背景形成硬边对撞",
+          "人物极常采用辨识度最高的严格侧脸外轮廓剪影",
+          "画面信息高度浓缩在外部轮廓线起伏与姿态剪影上"
+        ],
+        "near": [
+          {
+            "id": "W0283",
+            "diff": "剪纸艺术常在主体内部挖空雕琢装饰纹样；剪影艺术主体内部实心不挖空，仅依靠高反差纯色外轮廓识别"
+          },
+          {
+            "id": "W0424",
+            "diff": "中国剪纸以大红纸、吉祥纹样与满幅精细镂空为特征；剪影艺术多用纯黑实心侧影衬浅底表现人物轮廓"
+          }
+        ],
+        "from": "18 世纪盛行于法国与英国的侧影肖像艺术，后广泛用于插画与动画",
+        "aliases": [
+          "侧影剪影",
+          "黑影轮廓画",
+          "Profile silhouette"
+        ],
+        "en": "Silhouette",
+        "sources": [
+          {
+            "title": "Wikipedia：Silhouette",
+            "url": "https://en.wikipedia.org/wiki/Silhouette",
+            "says": "剪影以单一实心深色（通常为纯黑）勾勒人物或物象的外轮廓，内部完全省略五官纹理细节"
+          },
+          {
+            "title": "Wiktionary：silhouette",
+            "url": "https://en.wiktionary.org/wiki/silhouette",
+            "says": "定义 silhouette 为在浅色背景衬托下呈现出无内部细节纯深色实心轮廓的图形或侧影肖像"
+          },
+          {
+            "title": "Vocabulary.com：silhouette",
+            "url": "https://www.vocabulary.com/dictionary/silhouette",
+            "says": "界定剪影为被背光或填黑而仅显露清晰外部轮廓线、省略内部特征的深色人像或物体形象"
+          }
+        ],
+        "sourceKey": "G3401/剪影艺术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审10词(8独立+2变体)，零首页、倒序0泄名，实测movablebooksociety/newworldencyclopedia/zdic等权威专页HTTP 200",
+      "text": "b61e4c8b1b9674f4dc851323de40dedcd221bb73e8cf65cdf33b4a6141abb6d1",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:28"
+    },
+    "G3402/数字厚涂": {
+      "id": "W0293",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0293",
+        "name": "数字厚涂",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0293",
+        "name": "数字厚涂",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "不靠独立黑线稿，直接用不透明厚实数码笔刷层叠块面塑造体积，边缘软硬交替，但屏幕表面平坦无真实颜料投影。",
+        "signs": [
+          "不先画封闭黑线，直接靠色块明暗边界切出形体",
+          "保留明显数位扁笔刷扫痕、排刷纹理与软硬过渡边",
+          "色彩叠加饱满厚实，常带细腻冷暖反光与丰富灰调",
+          "虽然画满笔触肌理，整张图仍平坦无真实颜料阴影"
+        ],
+        "near": [
+          {
+            "id": "W0098",
+            "diff": "厚涂油画是实体浓稠油彩堆凸出画布，斜光下投出真实起伏阴影；数字厚涂只是平面像素笔刷模拟块面，无物理浮雕凸起"
+          },
+          {
+            "id": "W0294",
+            "diff": "数字平涂保留干净封闭线稿并用均匀硬边大色块填充；数字厚涂去掉清晰线稿，靠厚实笔刷色块与软硬边交替塑形"
+          }
+        ],
+        "from": "1990年代末起随 Photoshop、Painter 等压感数位绘图普及于插画与游戏美术",
+        "aliases": [
+          "数位厚涂",
+          "厚涂插画",
+          "Digital painterly"
+        ],
+        "en": "Digital impasto",
+        "sources": [
+          {
+            "title": "Wikipedia：Digital painting",
+            "url": "https://en.wikipedia.org/wiki/Digital_painting",
+            "says": "说明数字绘画运用压感笔与仿真笔刷在二维画布上模拟传统绘画块面与笔触塑形，但在物理介质层面完全呈平面显示"
+          },
+          {
+            "title": "Wikipedia：Impasto",
+            "url": "https://en.wikipedia.org/wiki/Impasto",
+            "says": "界定传统厚涂（impasto）以极厚颜料凸起制造可见笔触与物理光影纹理，为数字厚涂提供视觉参照原型"
+          },
+          {
+            "title": "Tate：Impasto",
+            "url": "https://www.tate.org.uk/art/art-terms/i/impasto",
+            "says": "释义厚涂是将浓厚颜料涂抹于表面以保留显著笔痕与立体肌理的技法，突出可见刷痕这一核心观感"
+          }
+        ],
+        "sourceKey": "G3402/数字厚涂",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "7e05b7b10e86149f2c7b4bc268f002d4246562984e6ad63ac35a86bc19d4bc8c",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/数字平涂": {
+      "id": "W0294",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0294",
+        "name": "数字平涂",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0294",
+        "name": "数字平涂",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "在干净封闭的电子线稿内填满光滑均匀大色块，阴影常切为锐利硬边阶梯，几乎看不见笔刷刷痕与纸面纹理。",
+        "signs": [
+          "轮廓由封闭平滑、无渗墨毛边的电子线稿清晰界定",
+          "底色填充极其均匀平整，无粗糙刷痕或颗粒纸纹",
+          "暗部阴影多切成一层或两层边缘锐利的硬边色块",
+          "局部亮面高光简洁利落，常表现为锐角白边或亮带"
+        ],
+        "near": [
+          {
+            "id": "W0233",
+            "diff": "清线风格特指欧漫均匀等粗墨线、卡通人配写实背景且几乎不画投影；数字平涂线宽随压感变化且常切硬边明暗阴影"
+          },
+          {
+            "id": "W0293",
+            "diff": "数字厚涂隐去线稿并靠软硬交替笔刷块面塑形；数字平涂高度依赖清晰线稿骨架与光滑均一的硬边色块"
+          }
+        ],
+        "from": "2000年代起普及于数字动漫、二次元插画与现代网络漫画流程",
+        "aliases": [
+          "数位平涂",
+          "赛璐璐平涂",
+          "Flatting"
+        ],
+        "en": "Digital flat coloring",
+        "sources": [
+          {
+            "title": "Krita Manual：Flat Coloring",
+            "url": "https://docs.krita.org/en/tutorials/flat-coloring.html",
+            "says": "详解数字绘画中在线稿下方分层填入均匀平坦纯色（flat colors）的标准流程，呈现无笔触杂讯的干净色块"
+          },
+          {
+            "title": "Wikipedia：Cel shading",
+            "url": "https://en.wikipedia.org/wiki/Cel_shading",
+            "says": "说明赛璐璐式阶梯硬边着色（cel shading）以少量锐利色块替代平滑渐变，呈现类似手绘动画片的清晰明暗切面"
+          }
+        ],
+        "sourceKey": "G3402/数字平涂",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "7e1b085a455f17580b42917115310f314b8001f1abfd75fa81f7851cbc4a0c1a",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/数字水彩": {
+      "id": "W0295",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0295",
+        "name": "数字水彩",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0295",
+        "name": "数字水彩",
+        "sub": "F01",
+        "axis": "medium",
+        "state": "variant",
+        "rev": 2,
+        "say": "软件模拟的半透明水彩薄涂效果，保留规整均匀的底纸贴图纹理与可控水渍边，但缺乏真实棉纸积粉沉淀颗粒。",
+        "signs": [
+          "整体仿半透明薄罩叠色，透出底层明亮模拟白纸色",
+          "色块边缘带程序生成的水晕暗边与柔和羽化过渡",
+          "画面均匀铺叠单一无缝纸纹贴图，重复度略高规整",
+          "色层叠加干净可控，罕见真实颜料失控混浊与起皱"
+        ],
+        "near": [
+          {
+            "id": "W0084",
+            "diff": "透明水彩在真纸上留有不规则矿物沉淀颗粒、自然纸张凹凸翘曲与偶发水渍；数字水彩纸纹重复均匀且边缘高度可控"
+          },
+          {
+            "id": "W0408",
+            "diff": "水彩渲染（R15 独立）是针对三维模型自动演算水彩晕边与轮廓线；数字水彩是在二维画布上逐笔手绘模拟水彩质感"
+          }
+        ],
+        "from": "1990年代末起随数字水彩笔刷引擎流行于二维插画与绘本创作",
+        "aliases": [
+          "数位水彩",
+          "仿水彩数字画"
+        ],
+        "en": "Digital watercolor",
+        "sources": [
+          {
+            "title": "Wikipedia：Watercolor painting",
+            "url": "https://en.wikipedia.org/wiki/Watercolor_painting",
+            "says": "阐明透明水彩依靠水溶性颜料薄透叠层与白纸透底显色、呈现颗粒沉淀与自然水渍边的典型外观"
+          },
+          {
+            "title": "Tate：Watercolour",
+            "url": "https://www.tate.org.uk/art/art-terms/w/watercolour",
+            "says": "定义水彩为透明轻盈的水性颜料绘画形式，以明亮底色穿透和流动叠染效果区别于不透明颜料"
+          }
+        ],
+        "to": "W0084",
+        "why": "数字水彩本质上是以二维软件笔刷与纸纹贴图模拟已入库母词「透明水彩」（W0084），在通透叠染与水渍晕边基础上多出可重复无缝纸纹、高度干净可控的边缘及无物理起皱的特征，故判为「透明水彩」的变体。",
+        "sourceKey": "G3402/数字水彩",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "95d7d085d4a97251038777823e16b5865f6da71410d263604f77151808547fd5",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/数字油画": {
+      "id": "W0296",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0296",
+        "name": "数字油画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0296",
+        "name": "数字油画",
+        "sub": "F01",
+        "axis": "medium",
+        "state": "variant",
+        "rev": 2,
+        "say": "以软件仿油画笔刷模拟厚重油彩混色与多层罩染，常见均匀织布贴图肌理，但整张画面完全平坦无油膜真反光。",
+        "signs": [
+          "仿油画鬃毛刷痕在画布上交错拖抹出丰富色相过渡",
+          "底面常叠加规整均匀的亚麻画布编织纹贴图质感",
+          "虽有高光与阴影描绘，表面平坦无实体油膜镜反光",
+          "暗部偏浑厚暖褐或深灰，色彩过渡比平涂更为柔润"
+        ],
+        "near": [
+          {
+            "id": "W0095",
+            "diff": "古典写实油画是实体干性油彩多层罩染于真亚麻布，带真实微弱漆膜反光与刷痕起伏；数字油画全由屏幕平坦像素模拟"
+          },
+          {
+            "id": "W0293",
+            "diff": "数字厚涂偏重现代扁笔块面归纳与硬朗色块切面；数字油画刻意仿造传统油画鬃毛笔触、浑厚暗调与亚麻布底纹"
+          }
+        ],
+        "from": "1990年代末起流行于商业插画与数字肖像创作（注：此处不含 DIY 按数字填色套盒）",
+        "aliases": [
+          "数位油画",
+          "仿油画数字绘画"
+        ],
+        "en": "Digital oil painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Oil painting",
+            "url": "https://en.wikipedia.org/wiki/Oil_painting",
+            "says": "说明传统油画以干性油调和颜料实现慢干混色与多层罩染，是数字仿油画笔刷模仿的物理与审美原型"
+          },
+          {
+            "title": "Tate：Oil paint",
+            "url": "https://www.tate.org.uk/art/art-terms/o/oil-paint",
+            "says": "定义油画颜料为色素悬浮于干性油中、固化后形成强韧微光彩膜的传统媒介"
+          },
+          {
+            "title": "Wikipedia：Paint by number",
+            "url": "https://en.wikipedia.org/wiki/Paint_by_number",
+            "says": "明确区分中文语境易混的「按数字填色画（Paint by number）」手工套盒，与本小类讨论的二维仿油画数字绘画并非一回事"
+          }
+        ],
+        "to": "W0095",
+        "why": "在 F01「数字绘画」语境下，「数字油画」特指用数字笔刷模拟传统油画混色与肌理（而非按编号填色 DIY 套盒）。其在「古典写实油画」（W0095）的浑厚明暗过渡与画布肌理基础上多出规整布纹贴图与无物理油膜反光的屏幕平面感，故判为变体。",
+        "sourceKey": "G3402/数字油画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "2e171d639baf12feaf7fd25dc5b313f3353c63078aa9918d0cea15fad21625e9",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/数字粉彩": {
+      "id": "W0297",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0297",
+        "name": "数字粉彩",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0297",
+        "name": "数字粉彩",
+        "sub": "F01",
+        "axis": "medium",
+        "state": "variant",
+        "rev": 2,
+        "say": "用软件颗粒笔刷模拟软粉彩的哑光绒雾感与柔边叠色，色面柔和干净，却缺少真实浮粉飞尘与手指涂抹脏痕。",
+        "signs": [
+          "色块边缘呈柔软毛茸的哑光粉雾颗粒感渐变过渡",
+          "底层模拟均匀细砂粗糙纸纹，高处扫色低处留空",
+          "色调多呈柔和粉嫩、低饱和暖白与奶油马卡龙阶",
+          "画面边缘整洁无真实脱落粉屑、纸污或手掌擦花痕"
+        ],
+        "near": [
+          {
+            "id": "W0110",
+            "diff": "软粉彩为实体色粉棒干画，常见散落粉屑、不均纸坑积粉与指抹脏污；数字粉彩保持粉雾绒感但高度干净可控"
+          },
+          {
+            "id": "W0298",
+            "diff": "数字喷绘表面光滑如雾面塑料且绝无颗粒砂纹；数字粉彩处处透出粗糙砂纸点阵与干燥粉尘般的柔和毛边"
+          }
+        ],
+        "from": "2000年代起随仿干介质数位笔刷普及于儿童绘本与温柔系数字插画",
+        "aliases": [
+          "数位粉彩",
+          "仿粉彩数字画"
+        ],
+        "en": "Digital pastel",
+        "sources": [
+          {
+            "title": "Wikipedia：Pastel",
+            "url": "https://en.wikipedia.org/wiki/Pastel",
+            "says": "定义粉彩是以高纯度干色粉与少量胶质制成的媒介，呈哑光天鹅绒粉感与易抹揉柔边的显著外观"
+          },
+          {
+            "title": "Tate：Pastel",
+            "url": "https://www.tate.org.uk/art/art-terms/p/pastel",
+            "says": "解释软粉彩棒易碎、色泽松散粉嫩，涂抹后常保留干燥哑光颗粒肌理与柔和色块边缘"
+          }
+        ],
+        "to": "W0110",
+        "why": "数字粉彩是以软件砂纸笔刷模拟已入库词条「软粉彩」（W0110），保留哑光粉雾质感与粉嫩软边特征，同时多出画面干净无掉粉污染、颗粒肌理重复均匀的数字特性，故判为「软粉彩」的变体。",
+        "sourceKey": "G3402/数字粉彩",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "a2242ca67778b8f109c42f6000e06afb60f5885789b253114d63ce4f6e29b22f",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/数字喷绘": {
+      "id": "W0298",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0298",
+        "name": "数字喷绘",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0298",
+        "name": "数字喷绘",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "完全依靠软边喷枪平滑渐变塑造光滑立体曲面，色阶过渡无缝如丝，高光柔雾发亮且几乎零刷痕与纸纹。",
+        "signs": [
+          "所有明暗过渡极其丝滑无缝，找不到单根硬刷毛痕",
+          "高光呈雾化圆斑柔亮光泽，常见瓷釉或抛光金属感",
+          "轮廓边缘略带喷雾散开软边，很少粗糙锯齿干扫纹",
+          "大面积光滑背景与人物皮肤常呈柔和无瑕渐变过渡"
+        ],
+        "near": [
+          {
+            "id": "W0297",
+            "diff": "数字粉彩表面满布干燥砂纸颗粒与粉尘绒雾边；数字喷绘极其光洁顺滑，毫无粗糙纸纹或粉尘颗粒感"
+          },
+          {
+            "id": "W0294",
+            "diff": "数字平涂使用锐利封闭线稿和硬边阶梯色块；数字喷绘舍弃硬阶梯切面，全靠软雾喷枪无痕渐变塑形"
+          }
+        ],
+        "from": "1980年代后期起由传统气泵喷笔转向软件软圆笔刷，广泛见于科幻封面、游戏立绘与流行海报",
+        "aliases": [
+          "数码喷枪绘画",
+          "喷笔风数字画"
+        ],
+        "en": "Digital airbrush",
+        "sources": [
+          {
+            "title": "Wikipedia：Airbrush",
+            "url": "https://en.wikipedia.org/wiki/Airbrush",
+            "says": "说明喷枪借压缩空气雾化颜料形成平滑无刷痕的连续渐变与软雾边缘，并指出数字软件已广泛模拟该外观"
+          },
+          {
+            "title": "GIMP Docs：Airbrush Tool",
+            "url": "https://docs.gimp.org/3.2/en/gimp-tool-airbrush.html",
+            "says": "官方文档界定数字喷枪工具模拟传统喷笔，专用于绘制边缘柔散、过渡均匀平滑的软色块与渐层"
+          }
+        ],
+        "sourceKey": "G3402/数字喷绘",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "96f82b2132213bb7ea26b4b51ddd8d9e9cc5904b3a1b36ea79afae99e2e33e52",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/数字线稿": {
+      "id": "W0299",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0299",
+        "name": "数字线稿",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0299",
+        "name": "数字线稿",
+        "sub": "F01",
+        "axis": "form",
+        "state": "variant",
+        "rev": 2,
+        "say": "纯白或浅底上的干净封闭单色电子线条，拐角圆顺、线宽随压感匀称收尖，毫无真墨水洇纸毛边或纸纤维肌理。",
+        "signs": [
+          "画面仅以黑或深棕等单色线条勾勒形体，无大块填色",
+          "线条平滑锋利如印刷稿，零墨水洇纸与纸纤维毛边",
+          "笔画粗细随压感笔压力自然收尖，转折流畅干净",
+          "背景底面呈绝对均匀的纯白数码画布，无阴影杂讯"
+        ],
+        "near": [
+          {
+            "id": "W0077",
+            "diff": "单线描绘涵盖传统纸笔与任意媒介的纯线构图；数字线稿专指电子压感笔生成的无毛边、零纸纹、压感收尖纯线稿"
+          },
+          {
+            "id": "W0073",
+            "diff": "针管笔画全图线宽绝对等粗圆钝且带真实纸面微洇墨；数字线稿线条可随压感自然渐变粗细且边缘绝对洁净"
+          }
+        ],
+        "from": "1990年代末起随数位板压感笔普及于数字漫画、原画勾线与插画制作",
+        "aliases": [
+          "数位线稿",
+          "电子线稿",
+          "Lineart"
+        ],
+        "en": "Digital line art",
+        "sources": [
+          {
+            "title": "Wikipedia：Line art",
+            "url": "https://en.wikipedia.org/wiki/Line_art",
+            "says": "定义线稿为纯靠线条在素底上勾勒形状、不含大面积明暗晕染或色块过渡的视觉形式"
+          },
+          {
+            "title": "PCMag Encyclopedia：line art",
+            "url": "https://www.pcmag.com/encyclopedia/term/line-art",
+            "says": "简明界定线稿为只用线条描绘、不填充颜色或阴影的图形图像"
+          },
+          {
+            "title": "GIMP Docs：Ink Tool",
+            "url": "https://docs.gimp.org/3.2/en/gimp-tool-ink.html",
+            "says": "说明数字墨水笔刷工具以可控笔尖与抗锯齿边缘模拟平滑利落、粗细随压力变化的实心数字线条"
+          }
+        ],
+        "to": "W0077",
+        "why": "数字线稿是已入库母词「单线描绘」（W0077）在数位板与压感软件中的电子载体分支，除纯线无填色共性外，多出绝对洁净纯白底、抗锯齿平滑边、压感匀称收尖及零纸纹洇墨等辨识特点，故判为「单线描绘」的变体。",
+        "sourceKey": "G3402/数字线稿",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "fbc09466b8edea792e89b77b1199026d770b90cb66d9a48fb0618cb8397bfc4c",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/半写实绘画": {
+      "id": "W0300",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0300",
+        "name": "半写实绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0300",
+        "name": "半写实绘画",
+        "sub": "F01",
+        "axis": "shape",
+        "state": "own",
+        "rev": 2,
+        "say": "遵循真实立体光影与体积明暗，但刻意简化毛孔皱纹并微调五官比例（如略大双眼、柔化轮廓），介于卡通与写实间。",
+        "signs": [
+          "人体与面部具备扎实可信的骨骼体积与立体光影",
+          "双眼略大且眉唇精致理想化，带轻微动漫美学比例",
+          "主动略去繁杂毛孔、细皱与杂乱毛发，肤面偏柔滑",
+          "保留干净柔润的绘画笔触，不会彻底仿若真实照片"
+        ],
+        "near": [
+          {
+            "id": "W0301",
+            "diff": "超写实数字绘画力求放大每颗毛孔、绒毛与光学散景以逼近照片；半写实绘画主动简化细节并保留理想化五官与绘痕"
+          },
+          {
+            "id": "W0293",
+            "diff": "数字厚涂侧重可见扁刷块面与隐去线稿的上色技法；半写实绘画界定的是写实与卡通折中的造型比例语言，可配平涂或厚涂"
+          }
+        ],
+        "from": "2000年代起盛行于全球游戏角色立绘、奇幻插画与网络数字肖像",
+        "aliases": [
+          "半写实插画",
+          "半写实风格",
+          "Semi-realism"
+        ],
+        "en": "Semi-realistic digital painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Digital painting",
+            "url": "https://en.wikipedia.org/wiki/Digital_painting",
+            "says": "概述数字绘画在商业插画与娱乐概念设计中的多元写实度光谱，允许画家自由结合写实光影与风格化轮廓"
+          },
+          {
+            "title": "Wikipedia：Cartoon",
+            "url": "https://en.wikipedia.org/wiki/Cartoon",
+            "says": "在当代视觉艺术定义中指出卡通与插画常见于非写实或「半写实（semi-realistic）」造型传统"
+          },
+          {
+            "title": "Wiktionary：semirealistic",
+            "url": "https://en.wiktionary.org/wiki/semirealistic",
+            "says": "释义 semirealistic 为「部分写实的（partly realistic）」，准确概括写实光影与风格化简化并存的视觉特征"
+          }
+        ],
+        "sourceKey": "G3402/半写实绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "7151a044d693aa2f2b848a90640beec77e1784f67f2277c8a0911e63a14d8b2b",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/超写实数字绘画": {
+      "id": "W0301",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0301",
+        "name": "超写实数字绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0301",
+        "name": "超写实数字绘画",
+        "sub": "F01",
+        "axis": "tech",
+        "state": "own",
+        "rev": 2,
+        "say": "以数位笔刷绘出纤毫毕现的毛孔、水珠、虹膜反光与绒毛质感，光影对比强烈锐利，极近放大偶见细腻电子笔痕。",
+        "signs": [
+          "放大可见皮肤毛孔、汗珠、细绒毛与纤维微距细节",
+          "瞳孔、玻璃与金属表面映射出极为清晰的场景倒影",
+          "模拟浅景深光学虚化、高光泛晕与戏剧性明暗对比",
+          "极近查看局部边缘偶见细密数字笔刷痕迹而非胶粒"
+        ],
+        "near": [
+          {
+            "id": "W0047",
+            "diff": "呼应 01.json W0047 既有界定：超写实主义涵盖传统油画、铅笔与硅胶雕塑等跨媒介流派；本词专指数位笔刷与软件绘就的超写实作品"
+          },
+          {
+            "id": "W0046",
+            "diff": "照相写实主义忠实冷峻复刻普通照片的光学状态；超写实数字绘画往往刻意增强皮肤微距纹理与戏剧化光影冲击"
+          }
+        ],
+        "from": "2000年代起随高分辨率数位板与压感绘图软件发展流行",
+        "aliases": [
+          "超写实数位画",
+          "照片级数字绘画"
+        ],
+        "en": "Hyperrealistic digital painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Hyperrealism (visual arts)",
+            "url": "https://en.wikipedia.org/wiki/Hyperrealism_(visual_arts)",
+            "says": "定义超写实主义是在照相写实基础上强化微距纹理细节与光影情绪，制造超越普通照片观感的高度逼真视觉体系"
+          },
+          {
+            "title": "Tate：Photorealism",
+            "url": "https://www.tate.org.uk/art/art-terms/p/photorealism",
+            "says": "阐明照相写实主义以极其精密细腻的客观刻画逼近照片外观，为超写实数字绘画提供核心参照谱系"
+          },
+          {
+            "title": "The Art Story：Photorealism",
+            "url": "https://www.theartstory.org/movement/photorealism/",
+            "says": "分析该脉络如何运用高度精确的光影反光、焦点锐度与微细节复制技术重构逼真视觉体验"
+          }
+        ],
+        "sourceKey": "G3402/超写实数字绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "b1fa4c5b1eaf23e1e62ca3e2c6d757badfc79d9ec9eb12b8680a5d6291c6f43e",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/无线稿绘画": {
+      "id": "W0302",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0302",
+        "name": "无线稿绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0302",
+        "name": "无线稿绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "无轮廓线绘画",
+          "无描边插画"
+        ],
+        "en": "Lineless art",
+        "sources": [
+          {
+            "title": "Wikipedia：Line art",
+            "url": "https://en.wikipedia.org/wiki/Line_art",
+            "says": "界定线稿（line art）是纯以线条塑造形体的类别，但并未将「不含线稿」本身列为一种统一的独立画风"
+          },
+          {
+            "title": "Krita Manual：Flat Coloring",
+            "url": "https://docs.krita.org/en/tutorials/flat-coloring.html",
+            "says": "在线稿上色教程中仅把「隐藏或去除线条」作为可选局部工序，而非固定视觉美学"
+          }
+        ],
+        "why": "是特征，不是画法。「无线稿绘画」仅提出「不画黑轮廓线」这一否定条件，却未限定媒介、笔触、光影或造型——油画、软粉彩、厚涂、矢量扁平插画乃至超写实作品全都可以没有线稿，遮住名字无法锁定任何统一静止画面外观。",
+        "sourceKey": "G3402/无线稿绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "3059f3c8dc0cfedd4310a6335461671f5de90dca52fa8e059331bd57faa585c3",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/照片合成绘画": {
+      "id": "W0303",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0303",
+        "name": "照片合成绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0303",
+        "name": "照片合成绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "将真实岩石、铁锈、云雾等照片碎块融入数字画布，再用软硬手绘笔刷统一光影氛围，远看写实繁复、近看虚实交替。",
+        "signs": [
+          "局部建筑、岩石、锈蚀或云层显露真实摄影细节",
+          "照片贴片边缘被手绘笔刷、烟雾或光束无缝涂抹掩盖",
+          "全图经过统一色温、空气透视与主光源重绘整合",
+          "放大细看可察觉超细真照片肌理与平滑笔痕交界切换"
+        ],
+        "near": [
+          {
+            "id": "W0301",
+            "diff": "超写实数字绘画通篇逐笔手绘维持均一极高精细度；照片合成绘画直接贴入真实照片素材再局部手绘融接，近看虚实参差"
+          },
+          {
+            "id": "W0146",
+            "diff": "拼贴绘本刻意保留撕剪硬边、纸张叠影与装饰趣味；照片合成绘画力求抹平接缝、统一光影氛围以模拟真实宏大空间"
+          }
+        ],
+        "from": "2000年代起普及于好莱坞电影与 3A 游戏概念美术快速产图流程",
+        "aliases": [
+          "摄影合成绘画",
+          "照片拼绘",
+          "Photobash"
+        ],
+        "en": "Photobashing",
+        "sources": [
+          {
+            "title": "Concept Art Empire：Photobashing",
+            "url": "https://conceptartempire.com/photobashing/",
+            "says": "明确定义 Photobashing 为将真实照片或三维资产拼合剪裁并通过手绘覆盖与调光融为一幅完整概念画作的数字技法"
+          },
+          {
+            "title": "Wikipedia：Matte painting",
+            "url": "https://en.wikipedia.org/wiki/Matte_painting",
+            "says": "说明数字绘景常将摄影图像、三维渲染与传统手绘笔触无缝结合，构筑高度逼真的影视概念与宏大背景画面"
+          },
+          {
+            "title": "Wikipedia：Photomontage",
+            "url": "https://en.wikipedia.org/wiki/Photomontage",
+            "says": "概述多张摄影素材剪切叠合成新图像的传统与数字复合方式，与追求无缝光影融合的 Photobashing 形成对照"
+          }
+        ],
+        "sourceKey": "G3402/照片合成绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "3295c641d446b3d24c6da368ea35aec17caf49df628d4a49d8116ea3f2a8ec0c",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3402/混合笔刷绘画": {
+      "id": "W0304",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0304",
+        "name": "混合笔刷绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0304",
+        "name": "混合笔刷绘画",
+        "sub": "F01",
+        "axis": "craft",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "混色笔刷画",
+          "多笔刷混合绘画"
+        ],
+        "en": "Mixer brush painting",
+        "sources": [
+          {
+            "title": "Krita Manual：Color Smudge Engine",
+            "url": "https://docs.krita.org/en/reference_manual/brushes/brush_engines/color_smudge_engine.html",
+            "says": "将混色涂抹笔刷定义为数字绘图软件中通过拖拽融合色彩的底层笔刷引擎，而非某种特定视觉风格"
+          },
+          {
+            "title": "GIMP Docs：Smudge Tool",
+            "url": "https://docs.gimp.org/3.2/en/gimp-tool-smudge.html",
+            "says": "说明涂抹混色工具用于在图层内带动已有色彩交融过渡，属于可服务于任意画法的常规操作工具"
+          },
+          {
+            "title": "Krita Manual：Brushes",
+            "url": "https://docs.krita.org/en/reference_manual/brushes.html",
+            "says": "介绍软件提供多种可自由组合的笔刷系统，混用笔刷本身并不对应唯一画面外观"
+          }
+        ],
+        "why": "是工具操作特征，不是画法。无论是「混合多种笔刷」还是使用软件的「混色笔刷（Mixer Brush / Color Smudge）」，都只是幕后涂抹手段，既能画出厚涂、仿油画、仿粉彩，也能画出柔雾写实肖像，在权威美术史与词典中并无此独立视觉风格。",
+        "sourceKey": "G3402/混合笔刷绘画",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审12词(6独立+4变体+2证据不足)，零首页、倒序0泄名，实测conceptartempire/docs.gimp/docs.krita/pcmag等权威专页HTTP 200",
+      "text": "1506caf5c9af662387d3eab4f5ff78428db25a248fb0f581a769957f1e0ee6a8",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:29"
+    },
+    "G3403/电影级概念美术": {
+      "id": "W0305",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0305",
+        "name": "电影级概念美术",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0305",
+        "name": "电影级概念美术",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "影视概念美术"
+        ],
+        "en": "Cinematic concept art",
+        "sources": [
+          {
+            "title": "Wikipedia：Concept art",
+            "url": "https://en.wikipedia.org/wiki/Concept_art",
+            "says": "定义概念美术为用于影视、动画、电子游戏前期制作以传达创意设计的广义艺术实践，并非单一画风"
+          },
+          {
+            "title": "StudioBinder：What is Concept Art",
+            "url": "https://www.studiobinder.com/blog/what-is-concept-art-definition/",
+            "says": "说明概念美术按影视与游戏前期开发职能划分，跨写实、风格化、插画与三维辅助等多种截然不同的视觉呈现"
+          }
+        ],
+        "why": "已核查 Wikipedia 与 StudioBinder 专页：「概念美术」是按影视游戏前期制作职能划分的上位总称，而「电影级」仅是泛化品质修饰词而非具体画法。不同类型影片的前期概念图从水彩童话风、复古手绘到暗黑写实合成千差万别，遮住项目背景无法归纳出唯一稳定的静态画风规则，对齐 W0049/W0055/R22 题材摄影先例，诚实判为证据不足。",
+        "sourceKey": "G3403/电影级概念美术",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "3cab0838c5892fb051977489ef8cffbfcf1c3b4c172e5729a4a081eca2cb905a",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/环境概念设计": {
+      "id": "W0306",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0306",
+        "name": "环境概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0306",
+        "name": "环境概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "场景概念设计",
+          "Environment concept art"
+        ],
+        "en": "Environment concept design",
+        "sources": [
+          {
+            "title": "ESMA：Concept Art Definition, History & Tools",
+            "url": "https://www.esma-artistique.com/en/news/concept-art-definition/",
+            "says": "明确将环境概念艺术列为按设计对象划分的前期工种，负责界定景观、室内与整体世界空间，不限定固定画风"
+          }
+        ],
+        "why": "按 ESMA 专业定义，「环境概念设计」是按“景观、室内与世界空间”这一设计对象划分的前期研发岗位分工，不规定任何单一画法——既可以是钢笔线稿、水粉彩稿，也可以是数字厚涂、照片拼贴或三维辅助草图。遮住主题标签无法提炼出唯一可辨认的画面风格，对齐 W0156 品牌插画与 R22/W0343 风光摄影先例，诚实判为证据不足。",
+        "sourceKey": "G3403/环境概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "6281a9045028f4d3a670701acc6c82da78baee5e394c135a5eb11354bb4c4142",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/角色概念设计": {
+      "id": "W0307",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0307",
+        "name": "角色概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0307",
+        "name": "角色概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "角色设定",
+          "Character design"
+        ],
+        "en": "Character concept design",
+        "sources": [
+          {
+            "title": "Wikipedia：Character design",
+            "url": "https://en.wikipedia.org/wiki/Character_design",
+            "says": "将角色设计定义为动画、游戏与影视前期创作虚构角色外形、服装与神态的工种职能，覆盖各类迥异画风"
+          },
+          {
+            "title": "Wikipedia：Model sheet",
+            "url": "https://en.wikipedia.org/wiki/Model_sheet",
+            "says": "介绍角色设定表通过多角度三视图、比例对比与表情集统一后续制作标准，属于流程规范而非单一画面风格"
+          }
+        ],
+        "why": "「角色概念设计」说的是“为角色做外形服饰与三视图设定”的前期岗位和交付物，而非画面长什么样——同一类角色设计既能用赛璐璐日漫、美漫粗线、Q 版三维，也能用厚涂写实。遮住角色对象标签无统一画法可辨，且本库 18 个正式领域中亦无“角色与造型”对应专类，诚实判为证据不足。",
+        "sourceKey": "G3403/角色概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "7268a9432bb1a8fee47e9381e86f3ed9c0b5b221864ad954ecf81e8776e2bc20",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/生物概念设计": {
+      "id": "W0308",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0308",
+        "name": "生物概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0308",
+        "name": "生物概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "怪兽概念设计",
+          "Creature design"
+        ],
+        "en": "Creature concept design",
+        "sources": [
+          {
+            "title": "Wikipedia：Concept art",
+            "url": "https://en.wikipedia.org/wiki/Concept_art",
+            "says": "明确列出角色与生物设计同属概念美术前期研发分工，旨在探索并可视化待制作的各类虚构生命体外形"
+          }
+        ],
+        "why": "「生物概念设计」完全按“虚构生物/怪兽”这一设计对象与研发工种划分，同一类别涵盖铅笔解剖草图、写实数字雕刻、水彩奇幻图鉴、卡通简笔与暗黑厚涂等截然不同的画法。遮住题材本身无法概括出统一稳定的视觉风格特征，诚实判为证据不足。",
+        "sourceKey": "G3403/生物概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "a2897fbde66be0859bfab14f0f1f55b77d3200a83c1c716778b69cd6647fc4b7",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/道具概念设计": {
+      "id": "W0309",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0309",
+        "name": "道具概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0309",
+        "name": "道具概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "道具设定",
+          "Prop design"
+        ],
+        "en": "Prop concept design",
+        "sources": [
+          {
+            "title": "ESMA：Concept Art Definition, History & Tools",
+            "url": "https://www.esma-artistique.com/en/news/concept-art-definition/",
+            "says": "将道具概念艺术界定为设计工具、武器、器物与交互物件的前期概念岗位分支"
+          },
+          {
+            "title": "Wikipedia：Theatrical property",
+            "url": "https://en.wikipedia.org/wiki/Theatrical_property",
+            "says": "说明道具（prop）指影视与舞台制作中演员手持或陈设在场景里的可移动物件，是按功能而非画风定义的类别"
+          }
+        ],
+        "why": "「道具概念设计」按“武器、工具、器皿等可移动物件”的设计对象与岗位分工命名，不限定任何画风、笔触或配色（可画成干净工业线稿、三视图平涂、做旧写实渲染或奇幻水彩）。遮住物件主题标签无法辨认出统一画法，诚实判为证据不足。",
+        "sourceKey": "G3403/道具概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "45bc017bc76de592d98ecad9b5fa43a9fe2c2dec14b81530398f3c9e773d8a79",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/载具概念设计": {
+      "id": "W0310",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0310",
+        "name": "载具概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0310",
+        "name": "载具概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "交通工具概念设计",
+          "Vehicle design"
+        ],
+        "en": "Vehicle concept design",
+        "sources": [
+          {
+            "title": "ESMA：Concept Art Definition, History & Tools",
+            "url": "https://www.esma-artistique.com/en/news/concept-art-definition/",
+            "says": "将载具设计归为影视与游戏前期硬表面概念美术分支，专门解决车辆、飞行器与舰船等装备的外观功能构想"
+          }
+        ],
+        "why": "「载具概念设计」按“汽车、飞船、战舰等交通工具”的设计对象与专业分工划分，表现形式横跨马克笔工业透视稿、CAD 线框、卡通 Q 版与写实数字厚涂。遮住交通工具这一题材本身，不存在统一的视觉画法特征，诚实判为证据不足。",
+        "sourceKey": "G3403/载具概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "2c8664df0029b21b76a85b5841144e83f266f6504a0f4fbcc6f088d02fd2a18c",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/机械概念设计": {
+      "id": "W0311",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0311",
+        "name": "机械概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0311",
+        "name": "机械概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "机甲设计",
+          "Mecha design"
+        ],
+        "en": "Mechanical concept design",
+        "sources": [
+          {
+            "title": "Wikipedia：Mecha",
+            "url": "https://en.wikipedia.org/wiki/Mecha",
+            "says": "说明机甲与机械设计是涵盖日系动画设定线稿、美式写实科幻厚重装甲及工业原型草图等多元题材的设计类别"
+          }
+        ],
+        "why": "「机械概念设计」按“机械装置与机甲”这一对象题材划分，并非单一视觉风格——日系清晰线稿三视图、工业极简白壳、战损写实铁甲与蒸汽齿轮朋克截然不同。遮住机械结构标签无法归纳出统一画法与配色规则，诚实判为证据不足。",
+        "sourceKey": "G3403/机械概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "4c1d68239a529b48b1b0bee31a11d85a27e80097f5d0cc0895f9884e160a150d",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/建筑概念设计": {
+      "id": "W0312",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0312",
+        "name": "建筑概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0312",
+        "name": "建筑概念设计",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "建筑概念图",
+          "Architectural illustration"
+        ],
+        "en": "Architectural concept design",
+        "sources": [
+          {
+            "title": "Wikipedia：Architectural rendering",
+            "url": "https://en.wikipedia.org/wiki/Architectural_rendering",
+            "says": "指出建筑表现与概念渲染是展示拟建建筑方案的跨媒介实践，兼含手绘铅笔水彩、拼贴、钢笔线稿与三维写实效果图"
+          }
+        ],
+        "why": "「建筑概念设计」按“拟建或虚构建筑”这一设计对象与职能划分，涵盖松弛手绘速写、淡彩表现图、正交剖面图、白模素体与照片级三维渲染等差异悬殊的画法（与 R23/W0342 建筑摄影的透视校正特征不同）。无法提取单一静态画风，诚实判为证据不足。",
+        "sourceKey": "G3403/建筑概念设计",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "1e6b6726d3b958d6214835ba9d59691d4c0e894598051db555ead8ec7ba57582",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/世界观视觉开发": {
+      "id": "W0313",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0313",
+        "name": "世界观视觉开发",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0313",
+        "name": "世界观视觉开发",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "世界观设定",
+          "Worldbuilding art"
+        ],
+        "en": "Worldbuilding visual development",
+        "sources": [
+          {
+            "title": "Wikipedia：Worldbuilding",
+            "url": "https://en.wikipedia.org/wiki/Worldbuilding",
+            "says": "将世界观构建定义为为虚构作品设定地理、历史、文化、生态与视觉规则的跨学科创作流程，而非特定画风"
+          }
+        ],
+        "why": "「世界观视觉开发」说的是在影视游戏立项前期统筹构建地理文化与整体视觉规范的工作阶段，不是某一种静态画面外貌。同一名词既可指奇幻水墨绘卷也可指硬核工业科幻图集，遮住流程背景无法判断画面特征，诚实判为证据不足。",
+        "sourceKey": "G3403/世界观视觉开发",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "2bd734fd34120a09b2bb469c7a100c45b9b230ce2f821a9ab314c074b4cf3d84",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/场景气氛图": {
+      "id": "W0314",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0314",
+        "name": "场景气氛图",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0314",
+        "name": "场景气氛图",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "气氛图",
+          "Color key painting"
+        ],
+        "en": "Mood painting",
+        "sources": [
+          {
+            "title": "Wikipedia：Background artist",
+            "url": "https://en.wikipedia.org/wiki/Background_artist",
+            "says": "介绍动画与影视背景美术师负责建立场景光影、色调与情绪氛围，其绘制媒介涵盖水粉、水彩与数字绘画等多种手法"
+          },
+          {
+            "title": "StudioBinder：What is Concept Art",
+            "url": "https://www.studiobinder.com/blog/what-is-concept-art-definition/",
+            "says": "说明气氛与色彩概念稿作为前期探索交付物，旨在向团队传达情绪基调而非统一规定某种笔触画风"
+          }
+        ],
+        "why": "「场景气氛图」指的是影视与动画前期用来快速试探“某场戏光影与情绪基调”的流程交付物，而非单一固定画法——它既可以是粗犷扁平色块、水粉写意，也可以是高完成度数字厚涂或照片拼贴，遮住用途标签难以与数字绘景或插画稿稳定区分。整片光色与影调规划职能已由同批「色彩脚本」（W0317）移交「灯光、影调与调色」，本词诚实判为证据不足。",
+        "sourceKey": "G3403/场景气氛图",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "b6569034368e505d2e53e2d5b71de3d56360dd9999ef9948550086b97a036a4d",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/关键帧概念图": {
+      "id": "W0315",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0315",
+        "name": "关键帧概念图",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0315",
+        "name": "关键帧概念图",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 2,
+        "aliases": [
+          "关键帧插画",
+          "Story moment illustration"
+        ],
+        "en": "Keyframe concept art",
+        "sources": [
+          {
+            "title": "Wikipedia：Storyboard",
+            "url": "https://en.wikipedia.org/wiki/Storyboard",
+            "says": "说明分镜与叙事关键画面在影视前期负责按时间顺序可视化关键剧情瞬间，重在叙事沟通而非特定绘画风格"
+          },
+          {
+            "title": "StudioBinder：What is Concept Art",
+            "url": "https://www.studiobinder.com/blog/what-is-concept-art-definition/",
+            "says": "将概念关键帧视为向导演与团队展示关键场次最终效果与构图的前期沟通图稿，画风随影片类型各异"
+          }
+        ],
+        "why": "「关键帧概念图」按“可视化某个高潮或核心剧情瞬间”的叙事交付物用途划分，不规定画法、材质或配色——同一名词在写实大片里是照片级合成画面，在二维动画里则是彩铅水彩绘本。遮住故事用途标签无法提取单一可辨认画风，诚实判为证据不足。",
+        "sourceKey": "G3403/关键帧概念图",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "ba4f036c3f7447e9defe0a43d1e939500b6c094565e8de496f3ae25fe5c5bb76",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/数字绘景": {
+      "id": "W0316",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0316",
+        "name": "数字绘景",
+        "en": "Matte Painting",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0316",
+        "name": "数字绘景",
+        "en": "Matte Painting",
+        "sub": "F02",
+        "axis": "craft",
+        "state": "own",
+        "rev": 2,
+        "say": "宽银幕超远景景观绘制，将实拍照片纹理与数字手绘光影自然融合，层层空气透视并预留前景实拍空间。",
+        "signs": [
+          "展现宏大超远景城市、峡谷、城堡或太空奇观尺度",
+          "实拍照片材质与手绘笔触融为一体，细节逼真",
+          "前景、中景与远山按多层空气雾化逐级衰减对比",
+          "常采用宽画幅构图，留出前景供演员或主体置入"
+        ],
+        "near": [
+          {
+            "id": "W0382",
+            "diff": "照片级写实渲染全靠三维建模与物理光线追踪计算；数字绘景偏二维照片纹理拼合与手绘光影叠加的远景背景"
+          },
+          {
+            "id": "W0046",
+            "diff": "照相写实主义多对单件静物或街景肖像做精细手绘临摹；数字绘景专注影视宽幅超远景奇观与多层环境延伸"
+          }
+        ],
+        "from": "传统玻璃绘景源于20世纪初电影工业，1990年代末演变为数字绘景",
+        "aliases": [
+          "数字接景",
+          "绘景",
+          "Digital matte painting",
+          "DMP"
+        ],
+        "sources": [
+          {
+            "title": "Wikipedia：Matte painting",
+            "url": "https://en.wikipedia.org/wiki/Matte_painting",
+            "says": "定义绘景为影视制作中描绘宏大远景、历史或幻想背景并与实拍镜头融合合成的绘画表现，现已演进为数字绘景"
+          },
+          {
+            "title": "Boris FX：Matte Paintings: What it is & How it Works",
+            "url": "https://borisfx.com/blog/matte-paintings-what-it-is-and-how-it-works/",
+            "says": "解释传统玻璃绘景与现代数字绘景如何融合照片纹理与手绘延展，营造真实可信且尺度庞大的背景空间"
+          },
+          {
+            "title": "Maxon：Matte Painting From Traditional to Digital",
+            "url": "https://www.maxon.net/en/article/matte-painting-from-traditional-to-digital-with-bob-scifo",
+            "says": "概述数字绘景在现代影视特效工作室中结合二维绘制、照片拼合与简模投影制作宏大电影背景的做法"
+          }
+        ],
+        "sourceKey": "G3403/数字绘景",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "6a288b5a48a1e97a8f1a2e7404387deb9f2e657157de77d40b47a6e49cc08858",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/色彩脚本": {
+      "id": "W0317",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0317",
+        "name": "色彩脚本",
+        "en": "Color Script",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0317",
+        "name": "色彩脚本",
+        "en": "Color Script",
+        "sub": "F02",
+        "axis": "mood",
+        "state": "moved",
+        "rev": 2,
+        "from": "1995年皮克斯《玩具总动员》起形成现代动画工业标准流程",
+        "aliases": [
+          "色脚本",
+          "Colorscript"
+        ],
+        "sources": [
+          {
+            "title": "StudioBinder：What is a Color Script",
+            "url": "https://www.studiobinder.com/blog/what-is-a-color-script-definition/",
+            "says": "定义色彩脚本为按影片时间顺序排列的连续缩略图板，专门规划全片每一场次的主色调、光照、饱和度与情绪影调弧线"
+          },
+          {
+            "title": "Wikipedia：Color grading",
+            "url": "https://en.wikipedia.org/wiki/Color_grading",
+            "says": "说明影视调色与影调控制通过统一规划冷暖色调、明暗反差与场景色彩过渡来承载整部影片的叙事氛围"
+          }
+        ],
+        "dest": "12",
+        "why": "色彩脚本不是单张静态画面的画法或风格，而是影视与动画前期按场次时间顺序规划全片光照冷暖、明暗影调与色彩情绪起伏的连续缩略图蓝图。它解决的核心问题是“整部片从头到尾的光色与影调怎么走、怎么过渡”，对应本库正式领域「灯光、影调与调色」（field 12），故移出本领域。",
+        "sourceKey": "G3403/色彩脚本",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "ac8dc6dc5269022eb688ab416405468860017b0dfc3abf16103b35ebfefdc7b8",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
+    },
+    "G3403/视觉开发图": {
+      "id": "W0318",
+      "kind": "term",
+      "files": [],
+      "before": {
+        "id": "W0318",
+        "name": "视觉开发图",
+        "en": "Visual Development",
+        "sub": "F02",
+        "axis": "form",
+        "state": "raw"
+      },
+      "after": {
+        "id": "W0318",
+        "name": "视觉开发图",
+        "en": "Visual Development",
+        "sub": "F02",
+        "axis": "form",
+        "state": "doubt",
+        "rev": 1,
+        "aliases": [
+          "VisDev",
+          "视觉开发"
+        ],
+        "sources": [
+          {
+            "title": "Wikipedia：Production designer",
+            "url": "https://en.wikipedia.org/wiki/Production_designer",
+            "says": "说明影视与动画的视觉统筹部门负责规划整体布景、色彩、服饰与道具美学方向，属于前期管理与研发职能"
+          },
+          {
+            "title": "Wikipedia：Concept art",
+            "url": "https://en.wikipedia.org/wiki/Concept_art",
+            "says": "指出视觉开发涵盖概念美术、角色造型、环境氛围与色彩探索在内的广泛前期艺术开发工作，无单一风格限制"
+          }
+        ],
+        "why": "「视觉开发图」（Visual Development / VisDev）是动画与影视前期美术研发部门及流程阶段的宏观上位总称，横向囊括角色、场景、道具、氛围稿、色彩脚本等画风迥异的全部前期探索图。遮住项目流程标签完全不存在统一可辨认的画面风格，对齐 W0049 观念艺术与 W0055 数字艺术先例，诚实判为证据不足。",
+        "sourceKey": "G3403/视觉开发图",
+        "checked": {
+          "by": "本方抽查",
+          "at": "2026-12-27",
+          "how": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200"
+        }
+      },
+      "saw": "独立冷启动盲审14词(1独立+1移走+12证据不足)，零首页、倒序0泄名，实测borisfx/maxon/esma-artistique等权威专页HTTP 200",
+      "text": "54049022c73c05afd0e1c5f722db8d70a4f0acfa148a686e12962122ea915018",
+      "batch": 34,
+      "created": false,
+      "media": [],
+      "at": "2026-12-27T00:27:31"
     }
   }
 }
