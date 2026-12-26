@@ -91,7 +91,7 @@ def able(page: dict[str, Any], sample: dict[str, Any] | None) -> dict[str, bool]
     cut_na = any(c.get("kind") == "na" for c in cuts) and not has_cut
     return {"still": has("image"), "pair": has("before_after"), "moving": has("video", "live_video"), "join": has("ab_video"), "film": has("film"),
             "segments": any(c.get("segments") for c in cases), "cut": has_cut, "cutNa": cut_na, "live": bool(params), "swap": {"from", "to"} <= set(pics), "interactive": bool((sample or {}).get("interactive")),
-            "layoutCompare": bool(page.get("layoutCompare")),
+            "layoutCompare": bool(page.get("layoutCompare")), "gradeNotes": bool(page.get("gradeNotes")), "templateMeta": bool(page.get("templateMeta")),
             "audio": bool(lab.get("tracks")), "scene": bool(lab.get("scenes")), "story": bool(page.get("story")), "camera": bool(page.get("camera")), "text": bool(page.get("text"))}
 
 
@@ -185,7 +185,15 @@ def ledger(root: Path) -> list[dict[str, Any]]:
     every, smp, out = box["every"], box["samples"], []
     for i, a in every.items():
         v = pages.build(root, i, every, with_near=False, box=box)["view"]
-        out.append({"id": i, "name": a["name"], "lib": tax.place(root, a).get("lib") or "", "type": v["type"] if v else "", "state": v["state"] if v else "", "lack": v["lack"] if v else "", "others": [x["type"] for x in v["others"][1:]] if v else [], "live": i in smp, "layoutCompare": bool(v["able"]["layoutCompare"]) if v else False})
+        out.append({
+            "id": i, "name": a["name"], "lib": tax.place(root, a).get("lib") or "",
+            "type": v["type"] if v else "", "state": v["state"] if v else "", "lack": v["lack"] if v else "",
+            "others": [x["type"] for x in v["others"][1:]] if v else [], "live": i in smp,
+            "layoutCompare": bool(v["able"]["layoutCompare"]) if v else False,
+            "gradeNotes": bool(v["able"]["gradeNotes"]) if v else False,
+            "camera": bool(v["able"]["camera"]) if v else False,
+            "templateMeta": bool(v["able"]["templateMeta"]) if v else False,
+        })
     return out
 
 
@@ -221,9 +229,21 @@ def main(argv: list[str] | None = None) -> int:
         if k == "T02":
             lc = sum(1 for r in mine if r.get("layoutCompare"))
             print(f"    其中：结构化版式对照 {lc} 条，普通静态图/演示 {len(mine) - lc} 条")
+        elif k == "T05":
+            gn = sum(1 for r in mine if r["state"] == "full" and r.get("gradeNotes"))
+            print(f"    其中：含调色观测说明 {gn} 条，缺观测说明 {max(0, n['full'] - gn)} 条")
+        elif k == "T06":
+            cam = sum(1 for r in mine if r.get("camera"))
+            print(f"    其中：已标机位 {cam} 条，缺机位 {len(mine) - cam} 条")
+        elif k == "T12":
+            tm = sum(1 for r in mine if r.get("templateMeta"))
+            print(f"    其中：含模板元数据 {tm} 条")
         for why, c in Counter(r["lack"] for r in mine if r["lack"]).most_common():
             print(f"    {c} 条：{why}")
     print(f"普通资料页：{sum(not r['type'] for r in rows)} 条")
+    live_s = [r for r in rows if r["live"] and r["id"].startswith("S")]
+    live_s_tm = sum(1 for r in live_s if r.get("templateMeta"))
+    print(f"live 风格样片 templateMeta：{live_s_tm} / {len(live_s)} 条")
     return 0
 
 
