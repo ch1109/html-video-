@@ -1,0 +1,35 @@
+{
+  "id": "S088",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一面红砖破窗厂房在局部横向切片微错位与通道色偏后，产生可读的数字信号故障干扰感",
+      "alt": "晴天红砖废弃厂房立面与枯树，处理前结构规整清晰，处理后在多处横向带区注入轻微切片错位与红青通道色偏。",
+      "tool": "tools/look_t05_fx.py (s088_glitch, seed=8803, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S088/01",
+      "file": "before-ec487a7d.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "718d816cc3d3787d102020ca3c2ec983bedf2afb58b6395e5355f4b314012f23",
+      "at": "2026-12-27T01:36:44"
+    },
+    {
+      "role": "after",
+      "subject": "同一面红砖破窗厂房在局部横向切片微错位与通道色偏后，产生可读的数字信号故障干扰感",
+      "alt": "晴天红砖废弃厂房立面与枯树，处理前结构规整清晰，处理后在多处横向带区注入轻微切片错位与红青通道色偏。",
+      "tool": "tools/look_t05_fx.py (s088_glitch, seed=8803, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S088/02",
+      "file": "after-0c94dcf4.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "96d19325984e95bd21fbda60b4b187bd6567ea9af101b079e99dabf1846eec2a",
+      "at": "2026-12-27T01:36:45"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "E001-2",
+  "title": "利润被夹击与弹性回弹",
+  "kind": "effect",
+  "effect": false,
+  "uses": [],
+  "vendor": [
+    "draw"
+  ],
+  "duration": 7.0,
+  "poster": 3.1,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "DOM"
+  ],
+  "grade": "applied",
+  "note": "商业洞察海报中，左右两组密集业务压力词块向中轴加速夹击，接触瞬间把核心大字弹性压窄并微拉高，停顿读清后再舒展回弹恢复原宽并揭示底线结论。",
+  "fit": "行业洞察海报、成本压力与利润对比分析、痛点夹击后的核心结论揭示",
+  "unfit": "无明确对抗关系的纯抒情文案、需要核心词全程保持标准字宽不变的严肃公文",
+  "params": [
+    {
+      "key": "eyebrow",
+      "label": "顶部眉题",
+      "type": "text",
+      "max": 22,
+      "default": "2026 Q3 · 行业盈利洞察"
+    },
+    {
+      "key": "centerWord",
+      "label": "中央被挤压大字",
+      "type": "text",
+      "max": 3,
+      "default": "利润"
+    },
+    {
+      "key": "leftWords",
+      "label": "左侧压力词（/分隔）",
+      "type": "text",
+      "max": 36,
+      "default": "原料涨价/获客飙升/渠道抽佣/履约成本"
+    },
+    {
+      "key": "rightWords",
+      "label": "右侧压力词（/分隔）",
+      "type": "text",
+      "max": 36,
+      "default": "同行内卷/补贴消耗/退款上升/账期拉长"
+    },
+    {
+      "key": "conclusion",
+      "label": "底部核心结论",
+      "type": "text",
+      "max": 48,
+      "default": "只有把效率与复购做深，才能把被压缩的空间重新撑开。"
+    },
+    {
+      "key": "accent",
+      "label": "挤压警示色",
+      "type": "color",
+      "default": "#C93B2B"
+    },
+    {
+      "key": "paper",
+      "label": "纸张底色",
+      "type": "color",
+      "default": "#F2ECE1"
+    }
+  ],
+  "by": "Antigravity",
+  "sourceKey": "E001/字义挤压"
+}

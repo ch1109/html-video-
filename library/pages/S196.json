@@ -1,124 +1,174 @@
 {
-  "v": 1,
-  "id": "S196",
-  "enName": "Search Microscope",
-  "definition": "输入关键词后，命中的词标亮该字并向同一条竖线对齐，未命中的变淡退场，再用放大镜逐条放大并拉远总览。",
-  "fitLimit": "长句或整段正文放不进圆镜，或候选词里只命中 1 条，排成竖列和逐条放大都失去归类意义。",
-  "whyItWorks": "观众不用自己挨个比对，同一字竖直对齐让共同点自己显现；放大镜每次只停一条，把“筛选出结果”变成“逐个看清楚”。",
-  "generalPromptZh": "制作一段【时长】秒的关键词检索演示动画，主题为【词库主题】，检索字为【检索词】。浅色底左上角放空白搜索框，画面散排【词条数量】个短词；输入【检索词】后，命中的词仅高亮该字并移向右侧同一条竖向基准线逐字对齐，未命中的词先变淡再退出。左侧列出命中目录，右侧圆形放大镜按顺序逐条放大并停住，同步高亮目录当前项；最后镜片拉远将整列命中词完整收入镜内，并在搜索框下方显示总数与命中数。",
-  "generalMotionZh": "高亮严格在输入字符后触发；未命中词先降透明度再退场，命中词平滑平移对齐到同一垂直中线，尽量错开路径避免交叉遮挡；放大镜逐项平移驻留，收尾平稳缩小倍率展现全列。",
-  "generalPromptEn": "Create a [DURATION]-second keyword search animation on [TOPIC] using [QUERY_CHAR]. Start with a light background, an empty rounded search bar at the top left, and [ITEM_COUNT] scattered short terms. Once [QUERY_CHAR] is typed, highlight only that matching character in each hit, fade out non-matching terms first, and slide matching terms horizontally so the highlighted characters align vertically along a subtle guide line on the right while a compact list appears on the left. Open a circular magnifying lens that steps through each hit one by one, truly magnifying the aligned column in sync with the active list row. Finish by zooming the lens out to frame the entire matched column and displaying the total and hit count beneath the search bar.",
-  "fitTasks": [
-    "词根或字形教学",
-    "产品关键词筛选演示",
-    "概念归类科普",
-    "术语检索功能说明"
-  ],
-  "howToMake": [
-    "浅色画面中散排约八到十个短词，左上角放置宽约画宽四分之一的圆角搜索框，开场留空停顿约 0.8 秒。",
-    "输入目标字后，立即给包含该字的词标上高亮色块；未命中的词先降到约两成透明度再离开画面。",
-    "命中的词水平移位，把高亮字的中心锁在右侧同一条浅色竖向基准线上，左侧同步排好占画宽约五分之一的文字目录。",
-    "右侧圆镜（直径约占画高七成）按目录顺序逐条放大停住并联动高亮左侧当前项，最后约 1.5 秒拉远把整列命中词收进镜内，并在搜索框下方写出总数与命中数。"
-  ],
-  "commonPitfalls": [
-    "按词首对齐而不是按高亮字对齐，结果关键字左右参差，看不出共同点。",
-    "放大镜只是一个空圆圈，里面的字没有真实放大，或边缘同时露出没放大的旧字重影。",
-    "高亮在搜索框还没输入字时就提前亮起，或者移动时命中词与退场词大面积叠压。"
-  ],
-  "coreTraits": [
+ "v": 1,
+ "id": "S196",
+ "enName": "Search Microscope",
+ "definition": "输入关键词后，命中的词标亮该字并向同一条竖线对齐，未命中的变淡退场，再用放大镜逐条放大并拉远总览。",
+ "fitLimit": "长句或整段正文放不进圆镜，或候选词里只命中 1 条，排成竖列和逐条放大都失去归类意义。",
+ "whyItWorks": "观众不用自己挨个比对，同一字竖直对齐让共同点自己显现；放大镜每次只停一条，把“筛选出结果”变成“逐个看清楚”。",
+ "generalPromptZh": "制作一段【时长】秒的关键词检索演示动画，主题为【词库主题】，检索字为【检索词】。浅色底左上角放空白搜索框，画面散排【词条数量】个短词；输入【检索词】后，命中的词仅高亮该字并移向右侧同一条竖向基准线逐字对齐，未命中的词先变淡再退出。左侧列出命中目录，右侧圆形放大镜按顺序逐条放大并停住，同步高亮目录当前项；最后镜片拉远将整列命中词完整收入镜内，并在搜索框下方显示总数与命中数。",
+ "generalMotionZh": "高亮严格在输入字符后触发；未命中词先降透明度再退场，命中词平滑平移对齐到同一垂直中线，尽量错开路径避免交叉遮挡；放大镜逐项平移驻留，收尾平稳缩小倍率展现全列。",
+ "generalPromptEn": "Create a [DURATION]-second keyword search animation on [TOPIC] using [QUERY_CHAR]. Start with a light background, an empty rounded search bar at the top left, and [ITEM_COUNT] scattered short terms. Once [QUERY_CHAR] is typed, highlight only that matching character in each hit, fade out non-matching terms first, and slide matching terms horizontally so the highlighted characters align vertically along a subtle guide line on the right while a compact list appears on the left. Open a circular magnifying lens that steps through each hit one by one, truly magnifying the aligned column in sync with the active list row. Finish by zooming the lens out to frame the entire matched column and displaying the total and hit count beneath the search bar.",
+ "fitTasks": [
+  "词根或字形教学",
+  "产品关键词筛选演示",
+  "概念归类科普",
+  "术语检索功能说明"
+ ],
+ "howToMake": [
+  "浅色画面中散排约八到十个短词，左上角放置宽约画宽四分之一的圆角搜索框，开场留空停顿约 0.8 秒。",
+  "输入目标字后，立即给包含该字的词标上高亮色块；未命中的词先降到约两成透明度再离开画面。",
+  "命中的词水平移位，把高亮字的中心锁在右侧同一条浅色竖向基准线上，左侧同步排好占画宽约五分之一的文字目录。",
+  "右侧圆镜（直径约占画高七成）按目录顺序逐条放大停住并联动高亮左侧当前项，最后约 1.5 秒拉远把整列命中词收进镜内，并在搜索框下方写出总数与命中数。"
+ ],
+ "commonPitfalls": [
+  "按词首对齐而不是按高亮字对齐，结果关键字左右参差，看不出共同点。",
+  "放大镜只是一个空圆圈，里面的字没有真实放大，或边缘同时露出没放大的旧字重影。",
+  "高亮在搜索框还没输入字时就提前亮起，或者移动时命中词与退场词大面积叠压。"
+ ],
+ "coreTraits": [
+  {
+   "label": "看对齐",
+   "text": "命中的同一个字落在同一条竖线上，而不是按词首对齐"
+  },
+  {
+   "label": "看镜片",
+   "text": "圆镜里是同一列词的真实放大，逐条停住再整体拉远"
+  },
+  {
+   "label": "看目录",
+   "text": "左侧列表同步标出当前放大项，收尾给出总词数与命中数"
+  }
+ ],
+ "cases": [
+  {
+   "id": "case-1",
+   "media": "sample:S196",
+   "title": "在九个词语里搜出含“光”的五条",
+   "shortTitle": "搜“光”对齐放大",
+   "storyNote": "浅灰绿底散排九个词语，左上搜索框输入“光”后，“光合作用”“月光”“光学镜头”“阳光房”“荧光标记”五个词标黄“光”字并移向右侧同一条竖向浅黄带对齐，其余四词变淡退场；右侧深绿框放大镜逐条放大并联动左侧目录高亮，最后拉远收入全部五词并标出“9个词，命中5个”。",
+   "segments": [
     {
-      "label": "看对齐",
-      "text": "命中的同一个字落在同一条竖线上，而不是按词首对齐"
+     "start": 0,
+     "end": 1.3,
+     "label": "搜索框为空，九个词散排"
     },
     {
-      "label": "看镜片",
-      "text": "圆镜里是同一列词的真实放大，逐条停住再整体拉远"
+     "start": 1.3,
+     "end": 2.6,
+     "label": "输入“光”字，命中标黄并右移"
     },
     {
-      "label": "看目录",
-      "text": "左侧列表同步标出当前放大项，收尾给出总词数与命中数"
-    }
-  ],
-  "cases": [
-    {
-      "id": "case-1",
-      "media": "sample:S196",
-      "title": "在九个词语里搜出含“光”的五条",
-      "shortTitle": "搜“光”对齐放大",
-      "storyNote": "浅灰绿底散排九个词语，左上搜索框输入“光”后，“光合作用”“月光”“光学镜头”“阳光房”“荧光标记”五个词标黄“光”字并移向右侧同一条竖向浅黄带对齐，其余四词变淡退场；右侧深绿框放大镜逐条放大并联动左侧目录高亮，最后拉远收入全部五词并标出“9个词，命中5个”。",
-      "segments": [
-        {
-          "start": 0,
-          "end": 1.3,
-          "label": "搜索框为空，九个词散排"
-        },
-        {
-          "start": 1.3,
-          "end": 2.6,
-          "label": "输入“光”字，命中标黄并右移"
-        },
-        {
-          "start": 2.6,
-          "end": 7.7,
-          "label": "圆镜逐条放大并联动左侧目录"
-        },
-        {
-          "start": 7.7,
-          "end": 9,
-          "label": "镜片拉远总览并标出命中数"
-        }
-      ],
-      "traits": [
-        {
-          "dim": "layout",
-          "label": "高亮字垂直共线",
-          "value": "“光”字在词首、词中或词尾不同位置，但移位后全部锁在一条竖向浅黄带上。",
-          "scope": ""
-        },
-        {
-          "dim": "camera",
-          "label": "真放大加末段拉远",
-          "value": "镜内是同列词的放大视角，逐条巡检后拉远将五词完整收进圆镜。",
-          "scope": ""
-        },
-        {
-          "dim": "rhythm",
-          "label": "逐条联动驻留",
-          "value": "左侧目录的橙黄竖条与圆镜焦点的下移严格同步，每次只聚焦一条。",
-          "scope": ""
-        },
-        {
-          "dim": "color",
-          "label": "灰绿底配黄高亮",
-          "value": "低饱和浅灰绿底衬托深绿字与圆镜框，黄色仅用于标注命中的“光”字和当前项。",
-          "scope": ""
-        }
-      ]
-    }
-  ],
-  "nearStyles": [
-    {
-      "id": "near-s239",
-      "media": "sketch:S239",
-      "title": "图解代码剧场",
-      "shortTitle": "图解代码剧场",
-      "diffSummary": "图解代码剧场是左侧代码逐行执行、用橙线牵动右侧花瓣上色；搜索显微镜是输入字符筛选短词、把命中字对齐成竖列并用圆镜逐条放大。",
-      "segments": [],
-      "traits": [],
-      "styleId": "S239"
+     "start": 2.6,
+     "end": 7.7,
+     "label": "圆镜逐条放大并联动左侧目录"
     },
     {
-      "id": "near-s073",
-      "media": "sketch:S073",
-      "title": "聊天记录叙事",
-      "shortTitle": "聊天记录叙事",
-      "diffSummary": "聊天记录叙事靠气泡消息逐条弹出和打字等待推进情绪；搜索显微镜靠字面包含筛选、竖线对齐和放大镜检视来归类词语。",
-      "segments": [],
-      "traits": [],
-      "styleId": "S073"
+     "start": 7.7,
+     "end": 9,
+     "label": "镜片拉远总览并标出命中数"
     }
+   ],
+   "traits": [
+    {
+     "dim": "layout",
+     "label": "高亮字垂直共线",
+     "value": "“光”字在词首、词中或词尾不同位置，但移位后全部锁在一条竖向浅黄带上。",
+     "scope": ""
+    },
+    {
+     "dim": "camera",
+     "label": "真放大加末段拉远",
+     "value": "镜内是同列词的放大视角，逐条巡检后拉远将五词完整收进圆镜。",
+     "scope": ""
+    },
+    {
+     "dim": "rhythm",
+     "label": "逐条联动驻留",
+     "value": "左侧目录的橙黄竖条与圆镜焦点的下移严格同步，每次只聚焦一条。",
+     "scope": ""
+    },
+    {
+     "dim": "color",
+     "label": "灰绿底配黄高亮",
+     "value": "低饱和浅灰绿底衬托深绿字与圆镜框，黄色仅用于标注命中的“光”字和当前项。",
+     "scope": ""
+    }
+   ]
+  }
+ ],
+ "nearStyles": [
+  {
+   "id": "near-s239",
+   "media": "sketch:S239",
+   "title": "图解代码剧场",
+   "shortTitle": "图解代码剧场",
+   "diffSummary": "图解代码剧场是左侧代码逐行执行、用橙线牵动右侧花瓣上色；搜索显微镜是输入字符筛选短词、把命中字对齐成竖列并用圆镜逐条放大。",
+   "segments": [],
+   "traits": [],
+   "styleId": "S239"
+  },
+  {
+   "id": "near-s073",
+   "media": "sketch:S073",
+   "title": "聊天记录叙事",
+   "shortTitle": "聊天记录叙事",
+   "diffSummary": "聊天记录叙事靠气泡消息逐条弹出和打字等待推进情绪；搜索显微镜靠字面包含筛选、竖线对齐和放大镜检视来归类词语。",
+   "segments": [],
+   "traits": [],
+   "styleId": "S073"
+  }
+ ],
+ "templateMeta": {
+  "slots": [
+   {
+    "key": "query",
+    "label": "搜索词",
+    "effect": "输入搜索框并用于匹配高亮词根的关键词（最多 4 字）。",
+    "example": "光"
+   },
+   {
+    "key": "words",
+    "label": "候选词列表",
+    "effect": "多行候选词（最多 12 个，160 字内），系统按子串实时判命中。",
+    "example": "光合作用\n观察叶片\n月光\n叶绿体"
+   },
+   {
+    "key": "accent",
+    "label": "高亮颜色",
+    "effect": "命中词根底框与目录指示条颜色（十六进制）。",
+    "example": "#ffc83c"
+   },
+   {
+    "key": "ink",
+    "label": "主色",
+    "effect": "文字、搜索框描边与镜片边框主色（十六进制）。",
+    "example": "#1f5a44"
+   },
+   {
+    "key": "bg",
+    "label": "背景色",
+    "effect": "整幅画布底色，非命中词自动向此色退暗。",
+    "example": "#eef3f0"
+   },
+   {
+    "key": "zoom",
+    "label": "放大倍数",
+    "effect": "镜片内同一画面的放大倍率（1.4–2.6，过长词会自动收敛）。",
+    "example": "2"
+   }
   ],
-  "sourceKey": "G2201/搜索显微镜",
-  "by": "Gemini",
-  "at": "2026-12-26T22:16:28"
+  "locked": [
+   "固定 9 秒时序（0.3–1.1 秒输入、1.3–2.3 秒归位、2.4–7.4 秒逐条放大）",
+   "镜片严格复用同一画布坐标放大，并锁定词根竖向中轴对齐",
+   "固定随机数种子 196 生成候选词散排微偏移"
+  ],
+  "deps": [
+   "Canvas 2D 与 AVSDraw 工具库，零外链依赖",
+   "支持 16:9（含左侧目录）、9:16 与 1:1 三种画幅重排"
+  ],
+  "outputNote": "固定 9 秒，共 6 个槽位已全部列出。候选词最多去重保留 12 个；若无命中词，界面会直接提示“没有命中的词”且不展开镜片。"
+ },
+ "by": "Gemini",
+ "at": "2026-12-27T01:36:48",
+ "sourceKey": "G2201/搜索显微镜"
 }

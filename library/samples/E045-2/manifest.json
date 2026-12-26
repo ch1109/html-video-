@@ -1,0 +1,89 @@
+{
+  "id": "E045-2",
+  "title": "智能工单分拣与机械导流",
+  "kind": "effect",
+  "effect": false,
+  "uses": [],
+  "vendor": [
+    "draw"
+  ],
+  "duration": 8.0,
+  "poster": 4.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "DOM"
+  ],
+  "grade": "applied",
+  "note": "带真实类别标签的数据工单块沿主轨驶向分岔口，在到达岔口前机械导流挡板先精准旋转锁定到位，随后工单平滑滑入对应通道并触发实时计数器累加。",
+  "fit": "工单自动分派、物流分拣看板、条件分支路由与业务流向可视化讲解",
+  "unfit": "无分支规则的单一线性流程、需要展示复杂多对多网状依赖的拓扑图",
+  "params": [
+    {
+      "key": "title",
+      "label": "看板主标题",
+      "type": "text",
+      "max": 18,
+      "default": "智能物流分拣台"
+    },
+    {
+      "key": "subtitle",
+      "label": "副标题说明",
+      "type": "text",
+      "max": 32,
+      "default": "光电先导识别，挡板提前锁定角度，工单按规平滑分流。"
+    },
+    {
+      "key": "laneA",
+      "label": "通道一名称",
+      "type": "text",
+      "max": 8,
+      "default": "加急件"
+    },
+    {
+      "key": "laneB",
+      "label": "通道二名称",
+      "type": "text",
+      "max": 8,
+      "default": "冷链仓"
+    },
+    {
+      "key": "laneC",
+      "label": "通道三名称",
+      "type": "text",
+      "max": 8,
+      "default": "普通件"
+    },
+    {
+      "key": "colorA",
+      "label": "通道一配色",
+      "type": "color",
+      "default": "#E85D3F"
+    },
+    {
+      "key": "colorB",
+      "label": "通道二配色",
+      "type": "color",
+      "default": "#2DA6C8"
+    },
+    {
+      "key": "colorC",
+      "label": "通道三配色",
+      "type": "color",
+      "default": "#D2A34C"
+    },
+    {
+      "key": "bg",
+      "label": "仪表板底色",
+      "type": "color",
+      "default": "#111519"
+    }
+  ],
+  "by": "Antigravity",
+  "sourceKey": "E045/分岔导流"
+}

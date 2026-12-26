@@ -1,0 +1,35 @@
+{
+  "id": "S212",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一幅湖边垂钓画面按亮度映射为紫蓝低温到亮橙黄高温伪彩后，仍保留完整轮廓（edg",
+      "alt": "晴日木栈道湖边垂钓人侧影，处理前蓝天绿林自然色彩，处理后按亮度映射为紫蓝至橙黄的热成像伪彩。",
+      "tool": "tools/look_t05_fx.py (s212_thermal, seed=2125, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S212/01",
+      "file": "before-f28b071d.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "4548f222b4202f0da3168412532ea041f43e8e8127b3cc6da88185fb38939716",
+      "at": "2026-12-27T01:36:46"
+    },
+    {
+      "role": "after",
+      "subject": "同一幅湖边垂钓画面按亮度映射为紫蓝低温到亮橙黄高温伪彩后，仍保留完整轮廓（edg",
+      "alt": "晴日木栈道湖边垂钓人侧影，处理前蓝天绿林自然色彩，处理后按亮度映射为紫蓝至橙黄的热成像伪彩。",
+      "tool": "tools/look_t05_fx.py (s212_thermal, seed=2125, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S212/02",
+      "file": "after-9dddcacd.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "c9ec44c65878cc988ad1f6237adb8b5ddd638face7276042491b16696d38a75b",
+      "at": "2026-12-27T01:36:46"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "E043-2",
+  "title": "声学工坊新品活字刚体落字海报",
+  "kind": "effect",
+  "effect": false,
+  "uses": [],
+  "vendor": [
+    "draw"
+  ],
+  "duration": 7.5,
+  "poster": 5.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "DOM"
+  ],
+  "grade": "applied",
+  "note": "品牌新品主标题字模分两批坠落，撞击底线真实弹跳歪斜，停稳后磁吸扶正排成清晰海报大标题。初始化用固定种子与 1/120 秒固定步长预演帧表，seek(t) 仅做帧表插值。",
+  "fit": "品牌发布开场、力量感工业/建筑标题卡、章节强停顿大字",
+  "unfit": "柔和抒情片尾、超过十二字的大段正文段落",
+  "params": [
+    {
+      "key": "eyebrow",
+      "label": "顶部小标签",
+      "type": "text",
+      "max": 18,
+      "default": "声学工坊 · 2027 新品发布"
+    },
+    {
+      "key": "line1",
+      "label": "主标题第一行",
+      "type": "text",
+      "max": 6,
+      "role": "close",
+      "default": "静默发声"
+    },
+    {
+      "key": "line2",
+      "label": "主标题第二行",
+      "type": "text",
+      "max": 8,
+      "default": "重塑听感边界"
+    },
+    {
+      "key": "sub",
+      "label": "底部说明",
+      "type": "text",
+      "max": 32,
+      "default": "实心铝腔体与双分频单元，落字成章，精准定音。"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#D9623B"
+    },
+    {
+      "key": "bg",
+      "label": "背景深色",
+      "type": "color",
+      "default": "#141311"
+    }
+  ]
+}

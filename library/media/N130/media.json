@@ -32,6 +32,36 @@
       "height": 756,
       "sha": "e43f7494fb8693a6a6b9be601a36abb6721999fe4eac1b0892a93828661ce646",
       "at": "2026-12-25T09:15:32"
+    },
+    {
+      "role": "before",
+      "subject": "同一片晴天麦田小屋经深蓝青暮色压暗与降饱和后，由正午日光立刻转为黄昏蓝调时刻的沉",
+      "alt": "开阔麦田与白色小屋室外景，处理前为明亮晴日暖黄麦田，处理后天空压成深蓝暮色、麦田与白屋同步冷调压暗。",
+      "tool": "tools/look_t05_fx.py (n130_blue_hour, seed=1307, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/N130/01",
+      "file": "before-ce06dae9.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "8ed50476c6e075a4de2b8ccea88b7c79aec72c30666b6954482efce5b788e7e6",
+      "at": "2026-12-27T01:36:47"
+    },
+    {
+      "role": "after",
+      "subject": "同一片晴天麦田小屋经深蓝青暮色压暗与降饱和后，由正午日光立刻转为黄昏蓝调时刻的沉",
+      "alt": "开阔麦田与白色小屋室外景，处理前为明亮晴日暖黄麦田，处理后天空压成深蓝暮色、麦田与白屋同步冷调压暗。",
+      "tool": "tools/look_t05_fx.py (n130_blue_hour, seed=1307, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/N130/02",
+      "file": "after-fde871b1.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "e0269618741baa043c78f9ed37062cd727564e5d64849a1aa98b84a0215f4976",
+      "at": "2026-12-27T01:36:47"
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "id": "S190",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一张灰棚肖像用细白线一分为二，左侧保留低反差暖褐暗房试条、右侧转为高反差冷银黑",
+      "alt": "暗灰影棚正面男子肖像，处理前色彩中性均匀，处理后以细白竖线分隔为左侧暖褐试条与右侧高反差冷银黑白。",
+      "tool": "tools/look_t05_fx.py (s190_darkroom_split, seed=1904, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S190/01",
+      "file": "before-c7b9d830.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "f8bf607bf5cd0e534230de95739badd2537dafdc130f8606e9393754451ee5d2",
+      "at": "2026-12-27T01:36:45"
+    },
+    {
+      "role": "after",
+      "subject": "同一张灰棚肖像用细白线一分为二，左侧保留低反差暖褐暗房试条、右侧转为高反差冷银黑",
+      "alt": "暗灰影棚正面男子肖像，处理前色彩中性均匀，处理后以细白竖线分隔为左侧暖褐试条与右侧高反差冷银黑白。",
+      "tool": "tools/look_t05_fx.py (s190_darkroom_split, seed=1904, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S190/02",
+      "file": "after-001b932b.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "b289b2dfa6425300e3b4a5515b36a59a4bde8ccd865a85c4ac40691ff30c543d",
+      "at": "2026-12-27T01:36:45"
+    }
+  ]
+}

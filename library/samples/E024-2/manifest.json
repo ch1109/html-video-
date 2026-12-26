@@ -1,0 +1,69 @@
+{
+  "id": "E024-2",
+  "title": "合同关键条款荧光笔原句牵出",
+  "kind": "effect",
+  "effect": false,
+  "uses": [],
+  "vendor": [
+    "draw"
+  ],
+  "duration": 7.5,
+  "poster": 5.4,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "DOM"
+  ],
+  "grade": "applied",
+  "note": "在真实报告/合同页面上用荧光笔扫画原句，随后把逐字相同的副本连同定位虚线牵出到侧边（竖版下方）放大展示，原页与高亮虚框全程保留。",
+  "fit": "法律条款拆解、财报关键句引用、政策原文核验、书摘解读视频",
+  "unfit": "需要同时对比三段以上散落跨页长文、原文档无清晰可辨文本的画面",
+  "params": [
+    {
+      "key": "docTitle",
+      "label": "文档标题",
+      "type": "text",
+      "max": 20,
+      "default": "年度数据合规与交付协议"
+    },
+    {
+      "key": "docMeta",
+      "label": "文档编号与页码",
+      "type": "text",
+      "max": 20,
+      "default": "第 4 章 · 第 12 条 · P08"
+    },
+    {
+      "key": "quote",
+      "label": "牵出原句",
+      "type": "text",
+      "max": 42,
+      "role": "quote",
+      "default": "交付物须在验收通过后七个工作日内移交完整源文件与校验记录。"
+    },
+    {
+      "key": "note",
+      "label": "引文卡核查短注",
+      "type": "text",
+      "max": 32,
+      "default": "逐字摘自左页高亮原句，未作删改或转述。"
+    },
+    {
+      "key": "accent",
+      "label": "荧光笔高亮色",
+      "type": "color",
+      "default": "#F2C94C"
+    },
+    {
+      "key": "ink",
+      "label": "主文字色",
+      "type": "color",
+      "default": "#1C1915"
+    }
+  ]
+}

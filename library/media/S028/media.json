@@ -1,0 +1,35 @@
+{
+  "id": "S028",
+  "items": [
+    {
+      "role": "before",
+      "subject": "同一个空旷旧车间转成高反差银盐黑白、四角深暗角与竖向划痕后，立刻呈现出早期默片胶",
+      "alt": "砖墙钢架旧工业车间大景，处理前彩色偏中性平实，处理后为高反差银盐黑白，配明显暗角与纵向细划痕。",
+      "tool": "tools/look_t05_fx.py (s028_silent_film, seed=2802, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S028/01",
+      "file": "before-861fbf74.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "f5ad73880081fb5121a2167c0c6f74aaf3379352ba5e18ff7ecb8614c5e4809f",
+      "at": "2026-12-27T01:36:44"
+    },
+    {
+      "role": "after",
+      "subject": "同一个空旷旧车间转成高反差银盐黑白、四角深暗角与竖向划痕后，立刻呈现出早期默片胶",
+      "alt": "砖墙钢架旧工业车间大景，处理前彩色偏中性平实，处理后为高反差银盐黑白，配明显暗角与纵向细划痕。",
+      "tool": "tools/look_t05_fx.py (s028_silent_film, seed=2802, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S028/02",
+      "file": "after-0a1ae374.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "5066b8e8399677e083136e1fc77341e35320bc19f506054aff7dc25e54272bde",
+      "at": "2026-12-27T01:36:44"
+    }
+  ]
+}

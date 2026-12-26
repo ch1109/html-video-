@@ -32,6 +32,36 @@
       "height": 756,
       "sha": "22e55fd0fd3d0f0998082c88dbc68e03db249e8bcc019b0df27f7a79ec282cde",
       "at": "2026-12-24T23:54:26"
+    },
+    {
+      "role": "before",
+      "subject": "同一段鼓手排练室画面加上模拟磁带扫描线、色度微偏与轻微发灰颗粒后，立刻从干净数码",
+      "alt": "排练室鼓手手持鼓棒正对镜头，处理前数码画面锐利干净，处理后叠加模拟磁带色度微偏、暗部抬灰、颗粒与横向扫描线。",
+      "tool": "tools/look_t05_fx.py (s027_vhs, seed=2701, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S027/01",
+      "file": "before-94007206.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "8524dc7ee2f0db824c335a24e352addd7c4134283fe4e699f416c9513766fc39",
+      "at": "2026-12-27T01:36:43"
+    },
+    {
+      "role": "after",
+      "subject": "同一段鼓手排练室画面加上模拟磁带扫描线、色度微偏与轻微发灰颗粒后，立刻从干净数码",
+      "alt": "排练室鼓手手持鼓棒正对镜头，处理前数码画面锐利干净，处理后叠加模拟磁带色度微偏、暗部抬灰、颗粒与横向扫描线。",
+      "tool": "tools/look_t05_fx.py (s027_vhs, seed=2701, NumPy + SciPy + ffmpeg)",
+      "source": "own",
+      "license": "own",
+      "sourceKey": "T05-1/S027/02",
+      "file": "after-66f7ed62.webp",
+      "type": "image",
+      "width": 1344,
+      "height": 756,
+      "sha": "0fdad4d0f15f9d68c36ad7f9b6d9b0a27bb13a591ca55fdfdaac5eb8366d4339",
+      "at": "2026-12-27T01:36:43"
     }
   ]
 }
