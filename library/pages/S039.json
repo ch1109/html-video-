@@ -1,0 +1,157 @@
+{
+  "v": 1,
+  "id": "S039",
+  "enName": "Layered Paper-Cut",
+  "definition": "四层以上单色硬边纸片前后叠放，色彩远浅近深并带统一方向柔和投影，动态时近层比远层移动更多。",
+  "fitLimit": "需要展示真实金属玻璃光泽的产品特写，或需要细腻面部表情表演的剧情片，硬边纸片会削弱真实质感。",
+  "whyItWorks": "统一的层间阴影让眼睛一眼判断前后遮挡顺序，远浅近深的色阶模拟空气透视，加上近快远慢的微移，平面立刻呈现立体舞台般的纵深。",
+  "generalPromptZh": "创作一幅【场景主题】的多层剪纸层叠画面，由至少【层数】层硬边单色哑光卡纸前后叠加构成，带细腻纸纤维纹理，单层内部无渐变。色彩从远处最亮的【远景主色】逐层加深过渡到前景最暗的【前景主色】，每层边缘在统一光向（偏左上）下投出柔和清晰的层间阴影，形成明确的纵深遮挡。画面主体为【主体元素】，整体构图干净，不出现文字、字母、数字或水印。",
+  "generalMotionZh": "各纸层做缓慢水平视差微移，越靠前的层位移幅度越大，远景层几乎静止；悬浮圆光或轻巧点缀元素可做低幅度周期性上下浮动，整体动作轻缓均匀。",
+  "generalPromptEn": "Create a layered paper-cut illustration of [SCENE_THEME] built from at least [LAYER_COUNT] stacked matte cardstock cutouts with crisp edges, subtle paper fiber texture, and flat single-color fills per layer (no gradients inside individual layers). Shift colors progressively from the lightest [FAR_COLOR] in the distance to the darkest [NEAR_COLOR] in the foreground. Cast soft, consistent directional drop shadows from the upper left between adjacent layers to establish clear depth. Place [SUBJECT] as the focal element within the layered stage. Clean composition with no text, letters, numbers, or watermarks.",
+  "fitTasks": [
+    "风景与城市氛围片头",
+    "绘本或故事场景转场",
+    "栏目或主题视觉海报",
+    "自然科普空间分层示意"
+  ],
+  "howToMake": [
+    "至少拆出四到七个前后剪影层，最远一层放浅暖色背景，最前一层占画面底部约两成或做四周框景。",
+    "按从远到近排好递进色阶（如浅暖过渡到深暗），每层保持纯色硬边，可加极轻的纸纤维颗粒，不在单层内做渐变。",
+    "统一指定一个光源方向（如偏左上方），给每一层加方向一致、边缘柔和的阴影，让前后关系清晰可辨。",
+    "做成视频时背景光源微幅浮动，中景与前景层按约 1:2:4 的幅度依次水平微移，体现近快远慢。"
+  ],
+  "commonPitfalls": [
+    "层与层之间忘了加投影，或阴影方向互相打架，画面立刻塌回扁平插画。",
+    "在单个纸片层里涂了明暗渐变，破坏硬边卡纸“一层一色”的干净轮廓。",
+    "动画里所有层用相同速度一起平移，没有错位差，看不出前后景深。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看色阶",
+      "text": "每层只用一种纯色不铺渐变，按远浅近深拉开前后距离"
+    },
+    {
+      "label": "看投影",
+      "text": "相邻纸层间留统一方向的柔和阴影，分清谁在前谁在后"
+    },
+    {
+      "label": "看视差",
+      "text": "做动画时各层左右移动量递增，近处明显快于远处"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-1",
+      "media": "file:S039/example-1d2cc537.webp",
+      "title": "山脚小车站的多层卡纸景深",
+      "shortTitle": "卡纸小车站",
+      "storyNote": "开阔横幅构图，至少七层单色哑光卡纸由浅橙黄天空与凹刻圆日逐层加深：远山、橘红山脊、砖红松林、深红站棚与站房、灰紫站台上的长椅坐猫与提箱人、紫灰铁轨与枕木，以及最前景深紫草叶。每层边缘硬朗并带柔和投影，四角无文字和水印。",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "color",
+          "label": "浅橙黄到深紫七阶递进",
+          "value": "从远山浅橙黄平滑过渡至砖红松林、灰紫站台与前景深紫草叶，无单层杂色。",
+          "scope": ""
+        },
+        {
+          "dim": "material",
+          "label": "细微纸纤维与层间软影",
+          "value": "每层表面可见轻微卡纸颗粒，站棚、树梢和铁轨边缘都投出一致的柔和阴影。",
+          "scope": ""
+        },
+        {
+          "dim": "layout",
+          "label": "对角铁轨拉开纵深",
+          "value": "前景铁轨由左下斜向延伸至右方，把提箱人、站棚和远山串联成清晰前中后景。",
+          "scope": ""
+        }
+      ]
+    },
+    {
+      "id": "case-2",
+      "media": "file:S039/example-d40e7c1d.webp",
+      "title": "深紫树框里的红狐狸森林",
+      "shortTitle": "卡纸红狐狸",
+      "storyNote": "隧道式框景构图，最外层深紫卡纸剪出左右树干、树枝与蕨叶围成圆角画窗，向内依次退入紫红枯木、岩石上回望的深红狐狸、橘红松林与弯路、浅橙远山和最深处米白太阳。四角干净无文字水印，层间投影清晰。",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "四周框景聚拢视线",
+          "value": "前景深紫树干与枯木包住画面边缘，把视线自然引向中央岩石上的狐狸与远日。",
+          "scope": ""
+        },
+        {
+          "dim": "color",
+          "label": "暖光中心配冷暗外框",
+          "value": "最亮米黄圆日位于中上方深处，外围逐层压暗至深紫框体，对比明确。",
+          "scope": ""
+        },
+        {
+          "dim": "material",
+          "label": "锐利剪裁配柔和叠影",
+          "value": "蕨叶与枝干剪影边缘硬挺，层层叠落处投下柔和阴影，立体感清晰。",
+          "scope": ""
+        }
+      ]
+    },
+    {
+      "id": "case-3",
+      "media": "sketch:S039",
+      "title": "五层纸山与太阳鸟树视差示意",
+      "shortTitle": "纸山视差示意",
+      "storyNote": "8 格动作拼图展示了五层从浅橙到深紫的波浪纸山，每层边缘带明显软阴影；右上米黄圆日轻微上下浮动，左上白色折纸鸟小幅滑移，右侧绿色双层三角纸树随中景山层微微左右平移，清晰演示近层与远层的错位变化。",
+      "segments": [],
+      "traits": [
+        {
+          "dim": "motion",
+          "label": "分层视差微移",
+          "value": "对比各格可见五层山峰、纸树相对画框位置错位幅度不同，远浅近深层次分明。",
+          "scope": ""
+        },
+        {
+          "dim": "rhythm",
+          "label": "点缀物小幅慢动",
+          "value": "浅色圆日上下轻浮，白鸟在左上方小段往返，整体节奏平缓。",
+          "scope": ""
+        }
+      ]
+    }
+  ],
+  "nearStyles": [
+    {
+      "id": "near-s044",
+      "media": "file:S044/example-6703cd47.webp",
+      "title": "折纸",
+      "shortTitle": "折纸",
+      "diffSummary": "折纸强调同一张方纸沿折线翻折成三维造型（如纸鹤）；剪纸层叠是多张平面剪影前后叠成舞台，靠层间阴影与视差出纵深。",
+      "segments": [],
+      "traits": [],
+      "styleId": "S044"
+    },
+    {
+      "id": "near-s043",
+      "media": "file:S043/example-aaea1568.webp",
+      "title": "毛毡布艺",
+      "shortTitle": "毛毡布艺",
+      "diffSummary": "毛毡布艺有毛茸边缘和白色缝线；剪纸层叠是硬朗平滑的卡纸切边和干净的层间投影。",
+      "segments": [],
+      "traits": [],
+      "styleId": "S043"
+    },
+    {
+      "id": "near-s053",
+      "media": "file:S053/example-89a03fb1.webp",
+      "title": "浮世绘",
+      "shortTitle": "浮世绘",
+      "diffSummary": "浮世绘靠黑线轮廓和大块装饰色浪花推进平面韵律；剪纸层叠没有描边黑线，靠单层纯色落差和柔和阴影区分前后。",
+      "segments": [],
+      "traits": [],
+      "styleId": "S053"
+    }
+  ],
+  "sourceKey": "G2202/剪纸层叠",
+  "by": "Gemini",
+  "at": "2026-12-26T22:16:30"
+}

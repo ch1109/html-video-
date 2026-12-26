@@ -1,0 +1,111 @@
+{
+  "id": "E014-2",
+  "title": "馆藏器物展签从缩略卡展开为档案页",
+  "kind": "effect",
+  "effect": false,
+  "uses": [],
+  "vendor": [
+    "draw"
+  ],
+  "duration": 8,
+  "poster": 6.2,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "DOM",
+    "Canvas 2D",
+    "clip-path"
+  ],
+  "grade": "applied",
+  "note": "同一个暖棉纸外框从展厅缩略卡连续长成大档案页：旧摘要先退场，标题实时重算字号并随框平移，详情内容最后落位，新旧两页绝不同时可读。",
+  "fit": "博物馆与电商图录点开详情、资讯卡片展开阅读、系统设置小卡进大页",
+  "unfit": "前后没有共同身份对象的陌生页面跳转、需要同时对比两页正文的场景",
+  "params": [
+    {
+      "key": "photo",
+      "label": "主藏品图片",
+      "type": "image",
+      "default": "",
+      "file": "library/samples/E014-2/assets/artifact_clock.webp",
+      "role": "media"
+    },
+    {
+      "key": "sideA",
+      "label": "配角藏品图一",
+      "type": "image",
+      "default": "",
+      "file": "library/samples/E014-2/assets/artifact_book.webp",
+      "role": "media"
+    },
+    {
+      "key": "sideB",
+      "label": "配角藏品图二",
+      "type": "image",
+      "default": "",
+      "file": "library/samples/E014-2/assets/artifact_lamp.webp",
+      "role": "media"
+    },
+    {
+      "key": "gallery",
+      "label": "展厅栏目名",
+      "type": "text",
+      "max": 14,
+      "default": "静物与时间 · 馆藏图录"
+    },
+    {
+      "key": "code",
+      "label": "馆藏编号",
+      "type": "text",
+      "max": 12,
+      "default": "NO. 014"
+    },
+    {
+      "key": "title",
+      "label": "藏品主标题",
+      "type": "text",
+      "max": 16,
+      "default": "八角黄铜座钟"
+    },
+    {
+      "key": "preview",
+      "label": "卡片短摘要",
+      "type": "text",
+      "max": 24,
+      "default": "切削黄铜外壳 · 蓝钢指针"
+    },
+    {
+      "key": "body",
+      "label": "详情策展说明",
+      "type": "text",
+      "max": 60,
+      "default": "整块实心黄铜经八面拉丝切削成型，表盘留白无多余刻度，指针在暗场中仅靠一点斜射光保持清晰读时。"
+    },
+    {
+      "key": "spec1",
+      "label": "规格一（材质）",
+      "type": "text",
+      "max": 12,
+      "default": "拉丝黄铜 / 蓝钢"
+    },
+    {
+      "key": "spec2",
+      "label": "规格二（尺寸）",
+      "type": "text",
+      "max": 14,
+      "default": "148×148×62 mm"
+    },
+    {
+      "key": "spec3",
+      "label": "规格三（展陈）",
+      "type": "text",
+      "max": 12,
+      "default": "东翼三号常设展厅"
+    }
+  ],
+  "by": "Antigravity",
+  "sourceKey": "G2102/共享边界变形"
+}

@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "id": "WK-0015",
+  "title": "【品牌动态设计】这个软糖还挺好吃的",
+  "author": "OCEANB_MOTION",
+  "say": "为“哆比”软糖品牌制作的 83 秒动态设计片，先用极简黄底展示 IP 形象三视图线稿，再通过潘通色卡与彩色圆角方块物理掉落堆栈引出多种果味色系，后半段切入五只彩色 3D 软糖公仔和包装产品。",
+  "take": "整片不靠真人试吃也能让人记住品牌调性：用高饱和亮黄底色统一全片，在设计稿（三视图虚线）、标准色卡（PANTONE 7408C + CMYK/RGB）和 3D 软糖公仔之间快速切换，每 3–4 秒换一次视觉材质，既有专业设计背书感又轻快俏皮。",
+  "limits": "更偏设计工作室交付的品牌展示片，没有口播讲成分或价格卖点；21.5 秒色块堆积属于方块刚体碰撞而非文字掉落。",
+  "tools": "作者简介写明：After Effects 2021、Photoshop 2022、Illustrator 2022、Cinema 4D 2023，制作时间半个月",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jt5S6MEH5/",
+      "why": ""
+    }
+  ],
+  "published": "2026-05-14",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 83,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jt5S6MEH5/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 11695,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jt5S6MEH5/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 664,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jt5S6MEH5/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 761,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jt5S6MEH5/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 30,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jt5S6MEH5/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 102,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 17.5,
+      "to": 21.5,
+      "title": "三视图转色块掉落堆叠",
+      "see": "第 17.5 秒，饱和亮黄色背景上并排摆出白色黑边粗线条 IP 角色的三视图（正面、45 度、侧面），左侧伸出水平虚线标出头顶、眼睛和脚底等高线；到第 21.5 秒，画面切到同色亮黄底的色卡页，左上写“流行黄 PANTONE 7408C”与 CMYK/RGB/十六进制色号，右侧和下方堆着草绿、粉红、浅蓝、珊瑚红、浅粉、橘橙、深紫等 8 块圆角方形色块，部分方块倾斜靠在底层方块上，红色方块正悬在空中向下掉落。",
+      "why": "靠同一块亮黄底色把两套完全不同的信息（造型比例规范和品牌多果味色板）无缝缝在一起，同时让色块带着真实重力歪斜碰撞，避免色卡页像静态 PPT。",
+      "how": "1. 全片锁定 1 个高辨识品牌底色；2. 先用粗黑描边线稿+虚线参考线交代角色或产品轮廓（停 2–3 秒）；3. 保持底色不动，直接切入品牌色号规范，让对应口味/品类的圆角色块从上方错落掉下，利用轻度碰撞和倾斜角体现活泼物理感。",
+      "refs": [
+        "E101",
+        "E102"
+      ],
+      "dims": [
+        "color",
+        "motion",
+        "rhythm"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字"
+  },
+  "sourceKey": "G1901/【品牌动态设计】这个软糖还挺好吃的",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:37"
+}

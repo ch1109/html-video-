@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "id": "WK-0013",
+  "title": "一口气看完【CT扫描】的工作原理",
+  "author": "硬核科技tech",
+  "say": "全片用三维机械动画与剖面透视讲解 CT 扫描仪的内部结构、X 射线球管如何产生电子束与热量、滑环如何绕人体高速旋转成像，全程配中文字幕和旁白，无真人出镜。",
+  "take": "面对肉眼看不见的机器内部运作，先给人物躺进机器的外部视角建立尺度感，再立刻切到深青黑背景上的去壳剖面图，用高饱和红色线条只标出能量/射线路径，让复杂原理一眼看懂。",
+  "limits": "画面中下部全程带有半透明水印“哈喽吖world”，与上传账号“硬核科技tech”不一致，疑似二创或转载来源，使用时需注意核实原始出处；部分三维贴图质感偏早期教学片，略显粗糙。",
+  "tools": "没有说明",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gDmRzCEmC/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-17",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 327,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gDmRzCEmC/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1343,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gDmRzCEmC/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 22,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gDmRzCEmC/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 63,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gDmRzCEmC/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gDmRzCEmC/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 3,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 116.0,
+      "to": 122.0,
+      "title": "整机透视切球管剖面",
+      "see": "第 116.0 秒，三维模型展示人物仰卧在扫描床上进入敞开外壳的 CT 滑环，橙红色扇形光束横切过人体胸腔位置，左上角有黄字标签“原理知识”；到第 122.0 秒，背景瞬间换成纯深青黑色，画面只保留去壳的 X 射线球管三维剖面：左下红线通入青色筒状腔体并向右射出红色电子束，打在右侧灰色旋转圆盘上后再沿波浪红线引出散热路径。",
+      "why": "先给现实参照（人躺在机器里）再切纯黑去壳剖面，观众不会在零件海洋里迷失方向；外壳统一用米灰/金属中性色，只给“射线/热量”用亮红色，视线一秒就能顺着红线读完工作流程。",
+      "how": "1. 讲解内部构造时采用“外部完整+人体/常见物比例尺→纯深色背景去壳剖面”两镜结构；2. 所有非核心金属壳体降低饱和度，只选一种亮色（如红或青）连续描绘水流、电流或热量路径；3. 每 4–6 秒只讲清一段路径变化。",
+      "refs": [],
+      "dims": [
+        "color",
+        "camera",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字"
+  },
+  "sourceKey": "G1901/一口气看完【CT扫描】的工作原理",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:37"
+}

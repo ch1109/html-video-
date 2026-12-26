@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "id": "WK-0009",
+  "title": "【AI商业广告】用本地ComfyUI + MiniMax H3制作30秒香水广告",
+  "author": "月下眀",
+  "say": "为虚构香水 PERSONAL No. 01 制作的 30 秒黑金奢华概念广告，依次展示红宝石皇冠盖、切面黑玻璃瓶身扫光、黑裙人物踏水背影，最后收回到黑曜石底座上的整瓶产品与标语“Crowned by No One.”。",
+  "take": "产品从第一秒的皇冠瓶盖微距就占据画面主位，结尾把宝石光芒和暗金水面完整收敛到“左瓶右字”的极简定格构图，让“高贵独立”的卖点和品牌文案同时立住，无需复杂布景置景。",
+  "limits": "12–22 秒插入黑裙人物踏水镜头，略显常规奢侈品套路；免登录预览播放量尚在初期（121 次），且为个人实验作品而非真实上市品牌广告。",
+  "tools": "作者简介写明：生成框架 ComfyUI，视频模型 MiniMax H3（原生 720P，成片 1080P / 24FPS / 30s），后期制作剪映专业版",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CiUWz1E7u/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-20",
+  "kinds": [
+    "ai",
+    "faceless"
+  ],
+  "seconds": 31,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CiUWz1E7u/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 121,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CiUWz1E7u/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CiUWz1E7u/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CiUWz1E7u/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CiUWz1E7u/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 22.0,
+      "to": 27.0,
+      "title": "皇冠微距收回到整瓶",
+      "see": "第 22.0 秒，暗金烟雾背景中央放大展示金色镂空皇冠香水瓶盖，居中嵌一颗椭圆红宝石与密排白钻，顶部十字珠后射出放射状暖光；到第 27.0 秒，整只香水瓶稳稳立在左侧的碎裂黑曜石水面底座上，瓶身正中清晰印有“PERSONAL No. 01”，右侧大面积纯黑留白中出现金色衬线体标语“Crowned by No One.”。",
+      "why": "前镜先用实拍微距极难打光的宝石皇冠拉满奢华感，5 秒后收回到标准“左产品+右标语”商业落版，观众立刻知道刚才所有华丽光效都是为这瓶香水服务。",
+      "how": "1. 挑选产品身上最具识别度的 1 个局部（如瓶盖/表冠/卡扣），拍满画幅的夸张光晕特写；2. 下一镜拉回黑场全景，产品落在画幅左三分之一处并配一块强质感底座（黑曜石/水面）；3. 右侧三分之二纯黑留白只放 1 句英文或中文短标语。",
+      "refs": [
+        "S158"
+      ],
+      "dims": [
+        "material",
+        "layout",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词"
+  },
+  "sourceKey": "G1902/【AI商业广告】用本地ComfyUI + MiniMax H3制作30秒香水广告",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:40"
+}

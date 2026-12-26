@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "id": "WK-0017",
+  "title": "AIGC咖啡广告/AI创意TVC广告",
+  "author": "AI制作13315191142",
+  "say": "雀巢咖啡（NESCAFÉ）丝滑拿铁的 54 秒跨次元创意广告：先以像素游戏《打工模拟器》表现打工人女生失败 13 次崩溃抱头，随后切入写实风女孩喝下冰镇咖啡，屏幕与现实同框出现“像素小人站在写实水珠瓶身旁”，结尾像素界面血条回满并弹出“丝滑重启 完美通关”。",
+  "take": "它是 5 支作品里“创意点服务卖点”扣得最紧的一条：实拍+纯手绘像素动画成本高且难融合，AI 让同一名双丸子头女孩在像素游戏角色和写实女孩之间自然对应，把“提神回血”翻译成年轻人秒懂的“血条 100/100 + 完美通关”。",
+  "limits": "第 36 秒写实咖啡瓶身中文标签出现 AI 错字“雀巢咖铁”，第 49 秒像素 UI 小字有“公日失败”错别字；左上角长期叠着作者账号名与品牌标，干扰角标清洁度。",
+  "tools": "标题标明 AIGC / AI 创意 TVC，作者简介未说明具体模型",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LNxT6VEjD/",
+      "why": ""
+    }
+  ],
+  "published": "2026-10-27",
+  "kinds": [
+    "ai"
+  ],
+  "seconds": 54,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LNxT6VEjD/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 337,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LNxT6VEjD/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 3,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LNxT6VEjD/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 4,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LNxT6VEjD/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LNxT6VEjD/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 6,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 28.0,
+      "to": 36.0,
+      "title": "像素崩溃破壁切写实瓶",
+      "see": "第 28.0 秒，像素风格办公室里双丸子头女孩张大嘴伸出双手瞪眼咆哮，周围飘起橙色冲击线，左上角挂着游戏血条界面；到第 36.0 秒，画面直接变成浅景深写实桌面，一只挂满冷凝水珠的橙棕旋纹瓶身占满画面正中，而刚刚那个像素小人缩小站在瓶身右侧桌上眨眼擦汗，背景是电脑屏幕与机械键盘。",
+      "why": "8 秒内完成了“夸张情绪痛点→打破次元壁→产品英雄镜头”三级跳：观众既因为反差画面多看两眼，又因为像素小人没消失而清楚记住“这瓶咖啡就是帮打工人满血通关的道具”。",
+      "how": "1. 给目标人群的日常痛点套一个游戏/漫画外壳（统一角色发型与饰品方便识别）；2. 痛点情绪拉到顶点（第 25–30 秒）时立刻切回写实产品微距；3. 把动画小角色缩小放进写实桌面和产品同框，最后再回游戏界面完成“血条回满”闭环；4. 瓶身和 UI 中文标签务必后期贴真实包装图修掉错字。",
+      "refs": [],
+      "dims": [
+        "transition",
+        "color",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词"
+  },
+  "sourceKey": "G1902/AIGC咖啡广告/AI创意TVC广告",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:40"
+}

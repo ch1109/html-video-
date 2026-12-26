@@ -1,0 +1,124 @@
+{
+  "v": 1,
+  "id": "S203",
+  "enName": "Evidence Projector",
+  "definition": "文件原页在左侧停稳并划出原句，原句被牵至右侧边栏放大排字，原位留框，原页压暗后再补出解读。",
+  "fitLimit": "没有原始文件、只能靠口头转述的内容，或需要在几秒内一次罗列五六条规定的快节奏盘点片。",
+  "whyItWorks": "观众亲眼看见句子从文件哪一行被拎出来，信任来自可核对的过程；原文和解读分位置、分字色摆放，观点不会混进引文里。",
+  "generalPromptZh": "制作一段【时长】秒的原文引用解读动画，主题为【文件类型或主题】。深色背景下左侧放置占画宽约五成五的浅色文件原页，停稳后在右侧深色边栏顶部固定显示【条目编号】、文件出处与版式说明（如原文重排标注）。用高亮笔沿【目标原句】逐行划过后，将原句平滑牵引到右侧边栏排成白色大字，左侧原位保留细线定位框；随后将左侧原页整体压暗，最后在边栏下方用小号对比色标签单独显示【一句解读】。",
+  "generalMotionZh": "原页先落定停稳再触发划线；荧光笔沿文本行从左到右匀速划过；牵引过程用短促平缓的位移动画将词块带入边栏，同时左侧压暗渐变完成，最后才浮现解读文字，禁止多区域同时闪烁。",
+  "generalPromptEn": "Create a [DURATION]-second document citation explainer on [TOPIC] against a dark backdrop. Keep the light source page occupying roughly 55% of the left frame, and once it settles, pin [CLAUSE_LABEL], document citation, and a layout note (e.g. typeset from original text, not a scan) at the top of the right sidebar. Sweep a highlighter across [TARGET_QUOTE], then pull the sentence from its exact spot into large white text in the right sidebar while leaving a thin outline box in place on the page. Dim the source page afterward, and only then reveal a short [INTERPRETATION] labeled with a distinct small accent tag underneath the quote.",
+  "fitTasks": [
+    "法规与合同条款讲解",
+    "论文或报告原文引用",
+    "产品说明与规范核对",
+    "新闻事实核查视频"
+  ],
+  "howToMake": [
+    "深色背景上左侧展开占画宽约五成五的浅色文件原页，停稳后才开始操作；右侧留出约四成宽的深色边栏。",
+    "右侧边栏顶部固定列出条号、文件名、章节及“原文重排，非扫描件”这类版式说明，全程保留不动。",
+    "荧光笔沿目标原句逐行划过并短暂停留，随后将整句复制牵引至右侧边栏排成白色大字，左侧原位留出细线定位框。",
+    "原页整体压暗至约三成五亮度后，在边栏大字下方用小号彩色标签引出简短解读，并停留至少 1.5 秒供阅读。"
+  ],
+  "commonPitfalls": [
+    "引用的原句偷偷改字，或者删节处没加省略号，破坏出处可信度。",
+    "纸面还在滚动就提前划线，或直接把放大文字盖掉原页，看不出句子来自哪一段。",
+    "解读和原句用同样的字号字色紧挨排放，观众分不清哪句是原文、哪句是讲解人观点。"
+  ],
+  "coreTraits": [
+    {
+      "label": "看主次",
+      "text": "原页始终占左半主画面，不缩成图标，引用前先见出处"
+    },
+    {
+      "label": "看牵引",
+      "text": "高亮原句从原位飞向边栏，原位保留细线定位框"
+    },
+    {
+      "label": "看分层",
+      "text": "出处、放大原句和下方解读在位置与字色上明确分开"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-1",
+      "media": "sample:S203",
+      "title": "从数据安全法原页拎出第三条定义",
+      "shortTitle": "第三条证据投影",
+      "storyNote": "深蓝黑底左侧展出一页米白重排法条原文，停稳后右侧边栏出现黄色“第三条”与灰色出处及“原文重排，非扫描件”小字；荧光笔划亮第三条定义原句后，词句飞向右侧排成白色大字，左侧原位保留黄色细线框并压暗整页，最后在右下用红签“解读”引出白字说明。",
+      "segments": [
+        {
+          "start": 0,
+          "end": 2.4,
+          "label": "原页左移停稳，右栏显示出处"
+        },
+        {
+          "start": 2.4,
+          "end": 4.9,
+          "label": "荧光划亮原句并牵引飞向右栏"
+        },
+        {
+          "start": 4.9,
+          "end": 5.6,
+          "label": "原页压暗留框，大字原句落位"
+        },
+        {
+          "start": 5.6,
+          "end": 9,
+          "label": "大字下方出现红签“解读”停留"
+        }
+      ],
+      "traits": [
+        {
+          "dim": "layout",
+          "label": "左原页右固定边栏",
+          "value": "左侧约六成放米白原页，右侧约四成放条号、出处、放大原句与解读。",
+          "scope": ""
+        },
+        {
+          "dim": "transition",
+          "label": "原句牵出留定位框",
+          "value": "词句带黄底从原页飞到边栏，左侧原位留下黄色细框对应来处。",
+          "scope": ""
+        },
+        {
+          "dim": "color",
+          "label": "暗原页衬白字与红签",
+          "value": "原句引出后压暗原页，黄色管条号与划线，白色放大原句，红色只标“解读”。",
+          "scope": ""
+        },
+        {
+          "dim": "narrative",
+          "label": "先证后评不混淆",
+          "value": "原句与出处先落稳，最后才在下方补出解读，标明“原文重排，非扫描件”。",
+          "scope": ""
+        }
+      ]
+    }
+  ],
+  "nearStyles": [
+    {
+      "id": "near-s184",
+      "media": "sketch:S184",
+      "title": "窄栏校样",
+      "shortTitle": "窄栏校样",
+      "diffSummary": "窄栏校样是在校样页边用红色插入符拉线、让正文让开一行并填入黑体批注；证据放映机是把原句从整页原文牵出放大到固定边栏，压暗原页后再单列解读。",
+      "segments": [],
+      "traits": [],
+      "styleId": "S184"
+    },
+    {
+      "id": "near-s202",
+      "media": "sketch:S202",
+      "title": "不确定性图谱",
+      "shortTitle": "不确定性图谱",
+      "diffSummary": "不确定性图谱用实线转虚线和张开的蓝色范围表达未来预测区间；证据放映机展示的是已有文件的逐字出处与观点分层。",
+      "segments": [],
+      "traits": [],
+      "styleId": "S202"
+    }
+  ],
+  "sourceKey": "G2202/证据放映机",
+  "by": "Gemini",
+  "at": "2026-12-26T22:16:29"
+}

@@ -555,6 +555,50 @@
     "G3003": {
       "state": "accepted",
       "at": "2026-12-26T21:46:54"
+    },
+    "G2501": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:24"
+    },
+    "G2502": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:26"
+    },
+    "G2201": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:28"
+    },
+    "G2202": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:30"
+    },
+    "G2001": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:32"
+    },
+    "G2002": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:34"
+    },
+    "G1901": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1902": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1801": {
+      "state": "accepted",
+      "at": "2026-12-26T22:16:42"
+    },
+    "G2101": {
+      "state": "accepted",
+      "at": "2026-12-26T22:17:58"
+    },
+    "G2102": {
+      "state": "accepted",
+      "at": "2026-12-26T22:23:16"
     }
   },
   "items": {
@@ -16041,6 +16085,594 @@
       "created": false,
       "media": [],
       "at": "2026-12-26T21:46:54"
+    },
+    "G2501/复古欧洲绘本插画": {
+      "id": "N001",
+      "rev": 1,
+      "text": "2f73f2ee3f29b693accb1a663136d9171bdeb1b401a9877cb1c0eecd92bba521",
+      "batch": 25,
+      "created": false,
+      "media": [
+        "G2501/复古欧洲绘本插画/c"
+      ],
+      "at": "2026-12-26T22:16:24"
+    },
+    "G2502/【AI商业广告】用本地ComfyUI + MiniMax H3制作30秒香水广告": {
+      "id": "WK-0009",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0009.json",
+          "sha": "c65071f27662a1499826137e9c578c6816a21611b20664526797fb0bcf74fb9d",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与按秒截帧核实 BV1CiUWz1E7u 香水瓶切面棱光5.5s 与 BV1o65A6kEsB 表盘皮革反差1s，表盘疑似标与AI乱码已如实记入不足",
+      "text": "a8b0dbf4f5f822e4d5db93db082e2a090b0af3548ac173d248fa66b3f4b0d05a",
+      "batch": 25,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:26"
+    },
+    "G2502/【大片级】TVC手表产品动画，AI造手表广告": {
+      "id": "WK-0010",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0010.json",
+          "sha": "9f2341df535c7cad259ef14016e97d4371638589192dd4ee0a237c607b5ee2b8",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与按秒截帧核实 BV1CiUWz1E7u 香水瓶切面棱光5.5s 与 BV1o65A6kEsB 表盘皮革反差1s，表盘疑似标与AI乱码已如实记入不足",
+      "text": "98bea41b325719a04a1388750b3edbd1e3128d7bb9bdfdf255c0a3242de8a51e",
+      "batch": 25,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:26"
+    },
+    "G2201/对象接力": {
+      "id": "S193",
+      "kind": "page",
+      "files": [
+        {
+          "path": "library/pages/S193.json",
+          "sha": "c7782ca84951a935e0a5686978bb0081ea1b1d6a0c704006ccc85a283760bf1d",
+          "before": ""
+        }
+      ],
+      "saw": "逐张核对 S193/S196 参考图，确认按钮文案准确、定义不含案例物件、关键段均<=16字、中英提示词>=5变量",
+      "text": "f48c94c40338d9d95c24379b3a31397ce2113ca535d616e831a39a18345d0f5b",
+      "batch": 22,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:28"
+    },
+    "G2201/搜索显微镜": {
+      "id": "S196",
+      "kind": "page",
+      "files": [
+        {
+          "path": "library/pages/S196.json",
+          "sha": "25667aa4b4633b9d8715ddff33f77931008cceb97de2c31d71ce0895c30022bb",
+          "before": ""
+        }
+      ],
+      "saw": "逐张核对 S193/S196 参考图，确认按钮文案准确、定义不含案例物件、关键段均<=16字、中英提示词>=5变量",
+      "text": "fd3e22b30756e47d9fc37dd2be211c06b3f27cc8a62380069336c6a008850340",
+      "batch": 22,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:28"
+    },
+    "G2202/证据放映机": {
+      "id": "S203",
+      "kind": "page",
+      "files": [
+        {
+          "path": "library/pages/S203.json",
+          "sha": "9565fb49ea933e05b9bab021305aab0ebad1260852d4dc99fba9bc9ab2e7d08b",
+          "before": ""
+        }
+      ],
+      "saw": "逐张核对 S203/S039 参考图，确认5.6s红签出现时刻、定义不含案例物件、关键段均<=16字、中英提示词>=5变量",
+      "text": "463109c41941c86f2fd89f96aa580a3174a3e8baddaa04babf55ae3d194ee644",
+      "batch": 22,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:29"
+    },
+    "G2202/剪纸层叠": {
+      "id": "S039",
+      "kind": "page",
+      "files": [
+        {
+          "path": "library/pages/S039.json",
+          "sha": "80a496e4f70fa0af5e4db8c27e458dab712a2dd8bb8c9ea6eb068c99764073db",
+          "before": ""
+        }
+      ],
+      "saw": "逐张核对 S203/S039 参考图，确认5.6s红签出现时刻、定义不含案例物件、关键段均<=16字、中英提示词>=5变量",
+      "text": "c418b041001a57d4deaf0cc69ffb9c4c18264c5a1d8e2791f524883e25d3efcf",
+      "batch": 22,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:30"
+    },
+    "G2001/carl-motion": {
+      "id": "OS-carl-motion",
+      "kind": "source",
+      "files": [
+        {
+          "path": "library/open/OS-carl-motion.json",
+          "sha": "a1bc90af4af65784ff222ca9b6271cc42bea6045899e2b68a0669e1c3e453382",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-carl-motion/g2001-1.jpg",
+          "sha": "2e31c971fad33dfccd8ac4deb5e58368369089e0660d45cb9acf37c765f05320",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-carl-motion/g2001-2.jpg",
+          "sha": "20ebbd40c64fe2e842e28a6118fb34fa0018e6e190fc3ccb15f86c97c6b2c4c2",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-carl-motion/g2001-3.jpg",
+          "sha": "9bac0da31ab3d71f2ac3d129a4b174947d9258dea19d92f864b43c7504fe068a",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-carl-motion/g2001-4.jpg",
+          "sha": "23c9df04fb1054df9c2fcb3184b8336a94e2d787d555e04c7ed8af8c227f43e5",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-carl-motion/g2001-5.jpg",
+          "sha": "3f315a3b65bd54222fc454e7529d47621b2f8ca407e9d527b037e54bbb204de3",
+          "before": ""
+        }
+      ],
+      "saw": "核对 carl-motion(73b56978) 与 remotion-scenes(02c7a842) 远程raw LICENSE全文及Remotion 3人商用条款，实跑8张1280x720截图",
+      "text": "54a7c1be8eea398cc5f6efce212c91fae65589843114c85ff010e4fc184e5df9",
+      "batch": 20,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:32"
+    },
+    "G2001/remotion-scenes": {
+      "id": "OS-remotion-scenes",
+      "kind": "source",
+      "files": [
+        {
+          "path": "library/open/OS-remotion-scenes.json",
+          "sha": "f4aa679c81c86e8203a2e467b430d6b66c2c0921d301a9626217abff392c2d51",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-remotion-scenes/g2001-1.jpg",
+          "sha": "94ccdd0bbf8411709277f4b343601658e26acc62219edf14ab42f6e9c21af42b",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-remotion-scenes/g2001-2.jpg",
+          "sha": "9f4b1bee8ff25e01a72c6cb03726d02d72eabdf3f140bf215371c5683790291e",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-remotion-scenes/g2001-3.jpg",
+          "sha": "edcd2716e7e648a5911c3c5c551e59d5e734bfdc932f325abecc595d3539b446",
+          "before": ""
+        }
+      ],
+      "saw": "核对 carl-motion(73b56978) 与 remotion-scenes(02c7a842) 远程raw LICENSE全文及Remotion 3人商用条款，实跑8张1280x720截图",
+      "text": "ab571cfc4ad0b51465de012be12696187a7f4d103695935f39d55a1f9fa03f41",
+      "batch": 20,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:32"
+    },
+    "G2002/free-remotion-templates": {
+      "id": "OS-free-remotion-templates",
+      "kind": "source",
+      "files": [
+        {
+          "path": "library/open/OS-free-remotion-templates.json",
+          "sha": "93c71bb84202758faec57c8b0abeaf6c5899229e8b7d5f11d60ddd33d010a50e",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-free-remotion-templates/g2002-1.jpg",
+          "sha": "d2a06d7811b67956ad57e34a467f9dd473c341d35fc592d36165808941acbd8d",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-free-remotion-templates/g2002-2.jpg",
+          "sha": "2315646ad20303ddb98297f0c5e6ee6ab9e89f28e0ba676c262f3d7bd0ae15ca",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-free-remotion-templates/g2002-3.jpg",
+          "sha": "038328fa11fe63723b960cb70460ac1770ad488d335ea42d9fbe4403ffd724cf",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-free-remotion-templates/g2002-4.jpg",
+          "sha": "e1c1b559ac4afa0de9095ed55fad8529993ab3f2052e3897994ee9c5e0c49a0f",
+          "before": ""
+        }
+      ],
+      "saw": "核对 free-remotion-templates(f648980e) 与 anichart.js(19f5bbb4) 远程raw LICENSE全文及Remotion 3人商用条款，实跑6张1280x720截图",
+      "text": "a5bda24aa1b1e350083ee7c754a59464a14a2e2f0afe4e5f57a014d2914bf22d",
+      "batch": 20,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:34"
+    },
+    "G2002/anichart.js": {
+      "id": "OS-anichart-js",
+      "kind": "source",
+      "files": [
+        {
+          "path": "library/open/OS-anichart-js.json",
+          "sha": "17b364897e15427e982f145b5a2b7b3040f4c7886f48befecd5bfda390e40c15",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-anichart-js/g2002-1.jpg",
+          "sha": "97176f03792d1ee1dc95c9806d8ce139a0d8abebedd443f7b44caf6c2d020d86",
+          "before": ""
+        },
+        {
+          "path": "library/open/evidence/OS-anichart-js/g2002-2.jpg",
+          "sha": "c959bdd8f6f58de5a00231eafadbc7c412c9ba2501a9e9964748d22c814f7e69",
+          "before": ""
+        }
+      ],
+      "saw": "核对 free-remotion-templates(f648980e) 与 anichart.js(19f5bbb4) 远程raw LICENSE全文及Remotion 3人商用条款，实跑6张1280x720截图",
+      "text": "a2ea95a07f2332cf10a7fd9fbe8036447ecf7a46b9ca8bf79c07d2bd348820ac",
+      "batch": 20,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:34"
+    },
+    "G1901/【原创产品动画】你的一切经商所需，集结于此。": {
+      "id": "WK-0011",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0011.json",
+          "sha": "8acfc05c34181f87b5e708f7ac771825ed0f0666b0dba13b0eed02536ff8f878",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字",
+      "text": "9c2dd06e28bd9fa6e589c9bf2aad7e9bfbebd516e61c379323c69cac9f23e452",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1901/从百城房价看中国楼市这26年【2000-2026】【特效数据可视化】": {
+      "id": "WK-0012",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0012.json",
+          "sha": "13498a4b6272e9fa66d9f2e1c37886682d40506f36b7a79a69e01a1244783051",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字",
+      "text": "a1028a55e81469ef75f56400891ada84cf903d0166b457b7e81e416c7b65a1ec",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1901/一口气看完【CT扫描】的工作原理": {
+      "id": "WK-0013",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0013.json",
+          "sha": "6f368ad552340cdc5e40cd42c564bb7d16ebc25983e2f02909ae0bdad9177f49",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字",
+      "text": "058e3dffbc8a1715467b3d999077ca9124f8acd846d1f85cddbfcbb4c8d6a64a",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1901/当我用AI动效模型，把记忆碎片拼成2026年终总结": {
+      "id": "WK-0014",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0014.json",
+          "sha": "8255f7aa1d9b1b12f77defb655534b6f4311ec9d79fd4ded367ea85e15ee06d9",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字",
+      "text": "af2f6a3dd540e5d05754255fbb57293542d40b19dd46df90c02bfd1e85c00b0d",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1901/【品牌动态设计】这个软糖还挺好吃的": {
+      "id": "WK-0015",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0015.json",
+          "sha": "7a8b6701c7ef578e3c28ed99c0f45dec68a2f49910f881738ce1d885336074b9",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字",
+      "text": "a799ee06cadf472169fd321d3028677b4254551d5659aa1d4626f94fdaf9388e",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1901/近期值得研究的无真人出镜视频": {
+      "id": "FT-faceless",
+      "kind": "topic",
+      "files": [
+        {
+          "path": "library/front/FT-faceless.json",
+          "sha": "4ede6207c77665b61dbfc1325610528fcc24f3feab04ab3399e80592dbbedf5e",
+          "before": "library/production/rolled-back/G1901-20261226221637/library/front/FT-faceless.json"
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字",
+      "text": "f6fa5abcd1b9ca5be52f8776438d1c11916e678ee45ca2e120e9675978ecb2e7",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:37"
+    },
+    "G1902/【AI商业广告】用本地ComfyUI + MiniMax H3制作30秒香水广告": {
+      "id": "WK-0009",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0009.json",
+          "sha": "3bcb7e5ae361511852d5a40e3f75cb99b86609469165d09b275b11760122b389",
+          "before": "library/production/rolled-back/G1902-20261226221640/library/works/WK-0009.json"
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词",
+      "text": "9eaf85e444300d504b4b61707d918de1f61aca114c47704734a42c1bba3b5435",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1902/一条好看的纯AI制作广告片": {
+      "id": "WK-0016",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0016.json",
+          "sha": "dea031fbdc63a9ed83bd92965059504c8ce7e573fa0d43a1c4de49132999aff7",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词",
+      "text": "c1a71c677e3a58e498faac4272d23f23cca4b3dc225b8a95e8be93fdbe42de99",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1902/AIGC咖啡广告/AI创意TVC广告": {
+      "id": "WK-0017",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0017.json",
+          "sha": "7dd56cc524fea0ad3653275025cfb75d98b8da0c825b51c33554f9ac8a0d58c4",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词",
+      "text": "b0044e74a9de0de08fa049143040a872794f2f84ba160f0f050f5d066d63dd61",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1902/AI剧情营销短片《过期的牛奶》案例分享": {
+      "id": "WK-0018",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0018.json",
+          "sha": "c535fb6cc52989502358f2c91a334e7981d6bc6ab01865c3ae1d590820624598",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词",
+      "text": "9bafeb6692134e935feeb83f3e45d495ac23ecfae83d7890cf70902d2c0cae9d",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1902/AIGC香水广告《白露未晞》": {
+      "id": "WK-0019",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0019.json",
+          "sha": "1c7b9cf5ae4a9a7d051a0ead969f42a0b235671d735b425a22f9d02b32e3d43b",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词",
+      "text": "f670f333aeb24297761f59639e22c40f8c091dca331c094cbb3eea0565059589",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1902/AI 创意广告的视觉表现方式": {
+      "id": "FT-adcreative",
+      "kind": "topic",
+      "files": [
+        {
+          "path": "library/front/FT-adcreative.json",
+          "sha": "fed153b055ac01a2cda379af0c2d54c6f3c5287d98d464b5cec2ea07ca5c1a89",
+          "before": "library/production/rolled-back/G1902-20261226221640/library/front/FT-adcreative.json"
+        }
+      ],
+      "saw": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词",
+      "text": "d7d6bbcd973734ce22246e7cb00495b32cc16942ad2845084cd0026b83993220",
+      "batch": 19,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:40"
+    },
+    "G1801/无缝转场！这个广告满满的都是技术！": {
+      "id": "WK-0020",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0020.json",
+          "sha": "c2309a622cd68457a8afc50fdcb2686cc58ff83bc3e90b654ac222cd6821138e",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与4张按秒截帧核实 BV1jK411r7mm(15-17s动作接剪) 与 BV1ZwHXz7EAJ(27-29s共享边界变形)，转载与差异已如实写进不足",
+      "text": "a9259acd29d49e559125e8c461d9942565456d98dc3edd602c9998caed7b724c",
+      "batch": 18,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:42"
+    },
+    "G1801/谁懂？一条AI智能产品宣传片我居然看了800遍！音效+快闪字体+UI界面完美配合!60秒清晰传达产品功能亮点": {
+      "id": "WK-0021",
+      "kind": "works",
+      "files": [
+        {
+          "path": "library/works/WK-0021.json",
+          "sha": "2904a1b89b6aae99e62b7bbda3d32729afdea9061e8feecf6242c34b5f7659b4",
+          "before": ""
+        }
+      ],
+      "saw": "B站API与4张按秒截帧核实 BV1jK411r7mm(15-17s动作接剪) 与 BV1ZwHXz7EAJ(27-29s共享边界变形)，转载与差异已如实写进不足",
+      "text": "f12ef52377ba589540addb589b4b6f9c0b075d2294eec6f17ce7e5b6e815b2fd",
+      "batch": 18,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:16:42"
+    },
+    "G2101/动作接剪": {
+      "id": "E008-2",
+      "kind": "sample",
+      "files": [
+        {
+          "path": "library/samples/E008-2/assets/scene_from.webp",
+          "sha": "4e8102880c38ceaf479a907f6af2e1bb4fac6a6ce2177adc0677206c0b49023f",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E008-2/assets/scene_to.webp",
+          "sha": "1f3f3d96d2e90036173fe6d12af9b86f6ab161cd6e27e4860787f5cd9fb4adfa",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E008-2/loop.json",
+          "sha": "6eabb43009b122ffdbdf6981741b95d16dd8f6bdddec0fa0b94ae9537ceccb52",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E008-2/loop.webm",
+          "sha": "1557d65af97a8714fccd1423e3445c6cace5b2d7dffc40592e7d7147d0a9a489",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E008-2/manifest.json",
+          "sha": "9bc7d7705849110ee58324a1b447043da6fcd4b12dcb457d11d271619f31f920",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E008-2/poster.jpg",
+          "sha": "44da428cdda758eba7e6a8eec39f74e511ce1e7b133bd3f70ed3b1d3c69ddcf6",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E008-2/sample.js",
+          "sha": "59396e792ae909db8a3f13f5530e08357627b425f7950cae40956d2ceb522519",
+          "before": ""
+        }
+      ],
+      "saw": "断网Chromium实测 E008-2 推木门3.00s硬切铁门临水长廊，横竖版重排与长短文案零溢出，停稳帧像素全同",
+      "text": "bba585ba35a6d782f082ca0b0ba325f4afa191df460e144190c9a1c0f8871bd245968d2022dc8a2a62c7e509664fc53862de227077d15aa705240041229db34a",
+      "batch": 21,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:17:58"
+    },
+    "G2102/共享边界变形": {
+      "id": "E014-2",
+      "kind": "sample",
+      "files": [
+        {
+          "path": "library/samples/E014-2/assets/artifact_book.webp",
+          "sha": "08c34d51960605931d785d340ff0d100c7308076ca6bb52846be5114d6738654",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/assets/artifact_clock.webp",
+          "sha": "be10af197e7b9ef7e6db4a3f11ca8a80fa258fbccf80ab31bbd136204b8e78d9",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/assets/artifact_lamp.webp",
+          "sha": "f064884a1dabc9ce94722361e492fba69e85d527c221643ae5409b4e4b74b834",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/loop.json",
+          "sha": "41bb31ba2eccb89a981df0a32969746d00b9c7bd6ca5cf958ead765f41f8c6f6",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/loop.webm",
+          "sha": "57fdea41d49cb3b8e4f23a5139ac421014d50bb4fe1e058eee107244a6e2e0d4",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/manifest.json",
+          "sha": "5d5ff554b37767bfc5362630ed2202fe9b33926b7ea1be831083c4f30b59774e",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/poster.jpg",
+          "sha": "8546fa009d0dba1a74cf9bae3c56ae4a6a1b01c4d32b0eb81359b30bfc8696f5",
+          "before": ""
+        },
+        {
+          "path": "library/samples/E014-2/sample.js",
+          "sha": "5cb35d60b7398b52c4b8435c1ab521a297126059a6aa6168141f225f28581918",
+          "before": ""
+        }
+      ],
+      "saw": "断网Chromium实测 E014-2 美术馆三卡外框连续生长，移除sideCards动态blur后导出逐帧一致通过，2.18s旧文退场与标题重算字号无擦碰，横竖版零溢出",
+      "text": "b5993f14d0a32e0705c51eae3137011488efeb7181333305cc7ae4bbf702843d1eef292c149974767ef60152d9b4c16379e9c0bba9abb72085b5c48c8bd6dfd8",
+      "batch": 21,
+      "created": false,
+      "media": [],
+      "at": "2026-12-26T22:23:16"
     }
   }
 }

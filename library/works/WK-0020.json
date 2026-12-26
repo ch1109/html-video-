@@ -1,0 +1,104 @@
+{
+  "v": 1,
+  "id": "WK-0020",
+  "title": "无缝转场！这个广告满满的都是技术！",
+  "author": "广告圈poor猴",
+  "say": "一条 41 秒的快节奏早餐创意广告，用一连串生活日常动作（切片吐司、舀抹黄油、切煮蛋、撒胡椒等）把不同物品与空间无缝接在一起，字幕贯穿“今天，事情会变得更顺利”。",
+  "take": "第 15.5 秒到第 16.5 秒是典型的动作接剪：黄油盒特写中银色餐刀在画面中央偏左、右侧是未刮平面、左侧留出已刮凹槽，带横向运动模糊；切到白吐司特写时没有叠化，同样是银色餐刀占据画面中央、左侧已抹平黄油、右侧是干吐司，靠相近的主体占比与同侧留痕的推进关系直接接上。",
+  "limits": "1. B 站该版本为转载搬运（作者简介仅标注“youtube”），未标明原作者与原始品牌；2. 发布于 2022-12-17，早于近两年偏好范围；3. 因 YouTube/Vimeo 免登录遇防机器人/人机验证，未能追查原始发布页；4. 仅就所截 15.5 秒与 16.5 秒两帧对比，刀身倾角由右上→左下变为左上→右下，属于动作衔接后半程的自然倾角变化（受免登录抽帧所限，未逐帧锁定切点瞬间）。",
+  "tools": "没有说明",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jK411r7mm/",
+      "why": ""
+    }
+  ],
+  "published": "2022-12-17",
+  "kinds": [
+    "edit",
+    "faceless"
+  ],
+  "seconds": 41,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jK411r7mm/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 25108,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jK411r7mm/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 643,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jK411r7mm/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1013,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jK411r7mm/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 5,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1jK411r7mm/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 602,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 15.0,
+      "to": 17.0,
+      "title": "刮黄油硬切抹吐司",
+      "see": "第 15.5 秒，塑料盒装淡黄色黄油特写中，银色餐刀位于画面中央偏左、刀身自右上斜向左下并带运动模糊，刀左侧已刮出深色凹槽、右侧仍是平滑黄油面；第 16.5 秒没有叠化或黑场，画面硬切到白吐司近景，银色餐刀位于画面中央、刀身转为自左上斜向右下压在面包表面，左侧已抹上一层亮黄油，右侧是未涂抹的白吐司。",
+      "why": "两个镜头发生在完全不同的物体上（黄油盒→吐司），但因为餐刀主体都落在画面中央近景、景别占比近似，且都呈现“左侧已留痕、右侧待处理”的向右推进关系，观众的视线直接跟着刀身过渡过去，省掉了“拿起黄油走到面包前”的交代镜。",
+      "how": "1. 拍摄或生成两个同主体的连续动作镜头（A 取物，B 落位），尽量保证主体占画幅比例一致；2. 确认两个镜头主体运动推进方向一致（如均从左向右，已处理区域留在同侧）；3. 找到 A 镜头速度最快、带轻度模糊的一帧直接硬切进 B 镜头同样正在运动的画面，不加叠化。",
+      "refs": [
+        "E008"
+      ],
+      "dims": [
+        "motion",
+        "transition"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与4张按秒截帧核实 BV1jK411r7mm(15-17s动作接剪) 与 BV1ZwHXz7EAJ(27-29s共享边界变形)，转载与差异已如实写进不足"
+  },
+  "sourceKey": "G1801/无缝转场！这个广告满满的都是技术！",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:42"
+}

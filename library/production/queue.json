@@ -64,6 +64,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "31": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -1570,6 +1575,219 @@
           "target": "W0157",
           "name": "广告插画",
           "sub": "C02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3101",
+      "batch": 31,
+      "type": "term",
+      "lib": "",
+      "title": "商业插画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0158",
+          "name": "包装插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0159",
+          "name": "科技产品插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0160",
+          "name": "互联网产品插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0161",
+          "name": "企业形象插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0162",
+          "name": "IP 形象插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0163",
+          "name": "等距插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0164",
+          "name": "2.5D 插画",
+          "sub": "C02"
+        },
+        {
+          "target": "W0165",
+          "name": "三维商业插画",
+          "sub": "C02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3102",
+      "batch": 31,
+      "type": "term",
+      "lib": "",
+      "title": "编辑与出版插画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0166",
+          "name": "社论插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0167",
+          "name": "新闻插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0168",
+          "name": "杂志插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0169",
+          "name": "报刊插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0170",
+          "name": "书籍封面插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0171",
+          "name": "文学插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0172",
+          "name": "概念隐喻插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0173",
+          "name": "讽刺插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0174",
+          "name": "政治漫画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0175",
+          "name": "知识科普插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0176",
+          "name": "信息图插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0177",
+          "name": "学术插画",
+          "sub": "C03"
+        },
+        {
+          "target": "W0178",
+          "name": "手账插画",
+          "sub": "C03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3103",
+      "batch": 31,
+      "type": "term",
+      "lib": "",
+      "title": "专业与科学插画",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0179",
+          "name": "植物学插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0180",
+          "name": "动物学插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0181",
+          "name": "博物学插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0182",
+          "name": "医学插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0183",
+          "name": "解剖学插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0184",
+          "name": "天文插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0185",
+          "name": "地质插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0186",
+          "name": "考古复原插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0187",
+          "name": "历史复原插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0188",
+          "name": "机械结构插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0189",
+          "name": "工程技术插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0190",
+          "name": "建筑剖面插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0191",
+          "name": "爆炸分解图",
+          "sub": "C04"
+        },
+        {
+          "target": "W0192",
+          "name": "专利图纸插画",
+          "sub": "C04"
+        },
+        {
+          "target": "W0193",
+          "name": "科学图鉴插画",
+          "sub": "C04"
         }
       ],
       "who": "Antigravity"

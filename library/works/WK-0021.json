@@ -1,0 +1,104 @@
+{
+  "v": 1,
+  "id": "WK-0021",
+  "title": "谁懂？一条AI智能产品宣传片我居然看了800遍！音效+快闪字体+UI界面完美配合!60秒清晰传达产品功能亮点",
+  "author": "创意者动画制作公司",
+  "say": "为 WasteProtection 智慧垃圾清运管理平台制作的 68 秒产品 UI 宣传动画，依次展示总控仪表盘、紫色高亮框聚焦核心数据指标、多张子模块页面展开以及暗色地图车辆追踪动画。",
+  "take": "第 27 秒到第 29 秒展示了把一张扁平后台界面拆成可追踪的视觉层级：先用紫色选框拉出三项核心数字条，紧接着同一套白色边框界面展开为三张错落并排的子功能页面（Operators、Bins Pickup 等），让观众看懂多个模块仍属于同一个平台。",
+  "limits": "1. 本片中紫框聚焦→多页展开与 E014 最典型的“小卡单框连续变形为大页面、旧内容先淡走标题一路移动”并非 100% 相同（缺少单一容器圆角连续变大的完整过渡），仅作为最接近的真实产品 UI 宣传片参考；2. 标题含“AI智能产品”但作者简介未说明使用 AI 视频模型，主要表现为 MG/UI 动效制作；3. 疑似制作公司自发作品展示。",
+  "tools": "没有说明",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ZwHXz7EAJ/",
+      "why": ""
+    }
+  ],
+  "published": "2025-09-10",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 68,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ZwHXz7EAJ/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 34003,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ZwHXz7EAJ/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 355,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ZwHXz7EAJ/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1129,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ZwHXz7EAJ/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 19,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ZwHXz7EAJ/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 728,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 27.0,
+      "to": 29.0,
+      "title": "指标框展开成三张子页",
+      "see": "第 27.0 秒，浅紫白底上停着同一张后台总览页面，顶部紫字标题“Unified Platform”，画面正中用紫色细框横向框住“Bins Picked Up 25 Bins”“Bin Pickup Efficiency 99.0%”“Waste Collected 1,679 T”三项指标并虚化其余区域；到第 29.0 秒，同一套白色圆角侧边栏框架在紫底上展开成三张错落叠放的完整子页面，前景白页显示“Bins Pickup”状态列表，后两张依次退后呈现“Operators”等模块。",
+      "why": "先框住最关键的汇总数再展开成多张白底子页，侧边栏和字体配色始终统一，观众清楚知道列表详情就是刚才总览指标的下游页面，没有迷失在陌生的软件截图里。",
+      "how": "1. 把整个产品界面保持相同的侧边栏、字体和主色调；2. 介绍总览时压暗/虚化背景，用 1 根细色框单独圈出 2–3 个核心数字停 1.5–2 秒；3. 切向详情时保留相同的白底卡片外壳和左上品牌标识，把多张子页面沿水平方向错落展开。",
+      "refs": [
+        "E014"
+      ],
+      "dims": [
+        "layout",
+        "transition",
+        "motion"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与4张按秒截帧核实 BV1jK411r7mm(15-17s动作接剪) 与 BV1ZwHXz7EAJ(27-29s共享边界变形)，转载与差异已如实写进不足"
+  },
+  "sourceKey": "G1801/谁懂？一条AI智能产品宣传片我居然看了800遍！音效+快闪字体+UI界面完美配合!60秒清晰传达产品功能亮点",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:42"
+}

@@ -1,0 +1,104 @@
+{
+  "v": 1,
+  "id": "WK-0011",
+  "title": "【原创产品动画】你的一切经商所需，集结于此。",
+  "author": "Jona个thanthan",
+  "say": "为 Converge AI 产品制作的英文发布宣传动画，先用浅灰底上的点阵人物引出单人起步容易、团队协作难的痛点，再展示多个业务工具被连成统一平台及输入框粘贴网址自动生成应用，最后收回到紫底品牌主张。",
+  "take": "全片用同一套点阵颗粒画风和极简无衬线字把抽象的“多工具协同”变成具体画面：前 7 秒只靠一个点阵人变成围坐白圆桌的七个人，就把痛点演透，不需要真人讲解也能建立品牌专业感。",
+  "limits": "第 80 秒附近演示生成游戏时右下角插入了一块小画中画真人玩手机画面，并非 100% 零真人；全片为英文界面和文案，中文观众需配合理解。",
+  "tools": "作者简介未说明具体软件（仅写明由本人 solo 动态部分、另一位作者提供美术支持）",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1T5CtzSE7c/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-11",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 108,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1T5CtzSE7c/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 1332,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1T5CtzSE7c/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 112,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1T5CtzSE7c/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 118,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1T5CtzSE7c/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 27,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1T5CtzSE7c/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 10,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 4.0,
+      "to": 7.0,
+      "title": "单人点阵变圆桌团队",
+      "see": "第 4.0 秒，浅灰白底中央是一个黑红点阵拼成的单人坐姿剪影，左侧排两行黑字“AI made it easy to start anything”，右侧排单词“Alone.”且字母 o 被换成橙色圆点；到第 7.0 秒，画面向外拉出大面积白色椭圆会议桌，桌周出现七名不同颜色的点阵人影和彩色圆点，中央文案换成“But growing a business together?”与紫字“Still hard.”。",
+      "why": "3 秒内用一个人数对比直接完成“容易→困难”的转折，观众不用听旁白也立刻读懂产品要解决团队协同痛点；统一的点阵视觉与高对比色块（橙点/紫字）把重点钉死在句尾形容词上。",
+      "how": "1. 开篇确定一个极简背景和一个抽象视觉符号（如点阵人影或几何剪影）；2. 第一屏只放“旧状态+1个高亮词”，停留约 2–3 秒；3. 用拉远或扩展动画在原地生长出多人/多节点场景，把关键转折词换成品牌强调色，形成前后句对照。",
+      "refs": [
+        "E014"
+      ],
+      "dims": [
+        "type",
+        "layout",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字"
+  },
+  "sourceKey": "G1901/【原创产品动画】你的一切经商所需，集结于此。",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:37"
+}

@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "id": "WK-0018",
+  "title": "AI剧情营销短片《过期的牛奶》案例分享",
+  "author": "我是刘大健",
+  "say": "为“早一瓶鲜奶”订奶站制作的 3 分钟温情剧情营销片（视频上下分区同时公开了资产图和分镜提示词）：小女孩小满雪夜揣着三枚硬币买奶失败、摔倒在雪里抠硬币，店主老周心软帮了她；多年后小满成为儿科医生回到老奶站，每天订三十瓶鲜奶回馈。",
+  "take": "不仅画面把角色一致性保持得非常稳（从童年小满到长大后的儿科医生、老周、红色招牌奶站和玻璃奶瓶），更难得的是在下方同步透明展示了 GPT Image 2.0 资产图与 Seedance 2.5 分镜提示词，证明 AI 完全能承载克制、接地气的本土生活情感广告。",
+  "limits": "本次找到的公开版是竖屏“幕后拆解版”（上半部是成片，下半部是提示词与资产条），成片画面只占屏幕约三分之一高度，且属于教学/案例复盘展示形式。",
+  "tools": "画面明确标注：资产图 GPT Image 2.0，视频生成 Seedance 2.5",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gqkSzJEZi/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-07",
+  "kinds": [
+    "ai"
+  ],
+  "seconds": 183,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gqkSzJEZi/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 437,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gqkSzJEZi/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 18,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gqkSzJEZi/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 21,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gqkSzJEZi/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gqkSzJEZi/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 4,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 9.0,
+      "to": 12.0,
+      "title": "雪夜门前切抠硬币特写",
+      "see": "第 9.0 秒，冷蓝色雪天傍晚的街道边，红色招牌“早一瓶鲜奶 订奶站”亮着暖黄门灯，三轮车停在门前载着红筐奶瓶，小女孩站在门外低头道歉（字幕“对不起”）；到第 12.0 秒，切到雪地低机位特写，一只戴着破洞粉色毛线手套的小手伸进积雪里一枚一枚抠找硬币。",
+      "why": "没有炫技转场，靠“冷蓝雪景+红招牌暖门灯”对比把品牌店面立在镜头正中，下一秒紧接“粉手套抠硬币”微距，3 秒内同时完成“品牌露出+情绪钩子”。",
+      "how": "1. 先用图像模型锁定全部核心资产（角色三视图、场景门口、产品包装瓶）保证跨镜头不漂移；2. 把品牌主色放进暖光招牌里与冷色环境对撞；3. 情绪转折用“全景受挫→极近手部动作特写”接起来，减少 AI 正面大段口型穿帮。",
+      "refs": [],
+      "dims": [
+        "color",
+        "camera",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词"
+  },
+  "sourceKey": "G1902/AI剧情营销短片《过期的牛奶》案例分享",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:40"
+}

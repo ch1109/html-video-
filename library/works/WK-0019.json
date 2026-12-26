@@ -1,0 +1,104 @@
+{
+  "v": 1,
+  "id": "WK-0019",
+  "title": "AIGC香水广告《白露未晞》",
+  "author": "星璇Ai视效",
+  "say": "26 秒唯美粉雾风格 AI 香水短片，前 16 秒是浅粉裙女子走过百合花海、逆光轻触百合花蕊的氛围镜头，最后几秒才切到水花溅起时浮现的一只粉色球形香水瓶。",
+  "take": "水滴入水溅起透明水冠、花瓣漂浮在水面折射粉色柔光的 AI 流体微距镜头非常柔和好看，适合作为美妆日化氛围片参考。",
+  "limits": "产品出现太晚（约第 20 秒以后才现身），前 16 秒完全像古风/花艺 MV 而非产品广告；最关键的是结尾粉色球形瓶身没有任何品牌 Logo 或产品名称，看完记不住卖什么。",
+  "tools": "标题标明 AIGC，作者简介未说明具体软件或模型",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18143zvEGc/",
+      "why": ""
+    }
+  ],
+  "published": "2025-10-12",
+  "kinds": [
+    "ai"
+  ],
+  "seconds": 26,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18143zvEGc/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 266,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18143zvEGc/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 5,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18143zvEGc/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 3,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18143zvEGc/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 0,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18143zvEGc/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 19.0,
+      "to": 22.0,
+      "title": "水冠溅起浮现球形瓶",
+      "see": "第 19.0 秒，浅粉色逆光水面上漂浮几片花瓣，一滴水落下激起透明水柱和水冠；到第 22.0 秒，一只磨砂粉色圆球形香水瓶配虹彩玻璃球盖从水花中央浮现并稳住，瓶身通体空白没有任何文字或标志。",
+      "why": "水滴溅起过渡到圆球瓶身的形状衔接自然，色彩统一在柔粉与透亮水光里，在视觉审美上是加分项；但也恰恰暴露了“没有品牌标识收尾”的广告硬伤。",
+      "how": "若借用这段拍法做正式产品广告：1. 把花瓣/水滴过渡压短到前 6 秒内，避免观众划走；2. 瓶身正面必须用真实产品包装贴图或后期合成清晰 Logo 与品名；3. 结尾停留 2 秒补一句核心香调或使用场景文案。",
+      "refs": [
+        "E096"
+      ],
+      "dims": [
+        "material",
+        "color",
+        "transition"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词"
+  },
+  "sourceKey": "G1902/AIGC香水广告《白露未晞》",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:40"
+}

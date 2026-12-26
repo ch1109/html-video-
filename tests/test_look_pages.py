@@ -110,7 +110,10 @@ def test_sound_gain_comes_from_measured_loudness():
 
 def test_dots_and_boxes_are_only_the_principle():
     t = slots.table(REPO)
-    assert t["E008"]["have"]["applied"] == 0 and "高质量的实际应用" in t["E008"]["lack"] and "真实作品里用到它的片段" in t["E008"]["lack"]
+    # E008 已通过 G2101/G1801 补齐实际应用与真实作品片段；动态挑选仍仅有原理演示的动效验证缺口规则
+    assert t["E008"]["have"]["applied"] >= 1 and t["E008"]["have"]["film"] >= 1 and t["E008"]["lack"] == []
+    only_principle = next(k for k, v in sorted(t.items()) if k.startswith("E") and v["have"]["principle"] and not v["have"]["applied"] and not v["have"]["film"])
+    assert "高质量的实际应用" in t[only_principle]["lack"] and "真实作品里用到它的片段" in t[only_principle]["lack"]
     assert t["E061"]["have"]["applied"] == 1 and slots.check(REPO) == []
     assert "principle" not in t["N153"]["state"]  # 声音没有圆点演示这一格
     g = slots.gaps(REPO, "effect", "sample")

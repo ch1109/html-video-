@@ -1,0 +1,103 @@
+{
+  "v": 1,
+  "id": "WK-0010",
+  "title": "【大片级】TVC手表产品动画，AI造手表广告",
+  "author": "4KD",
+  "say": "为金银双色钢带白色多盘腕表制作的 46 秒 AI 商业广告短片，开篇用暗背景棕色荔枝纹皮革衬托腕表，接连展示表圈刻度、三眼小表盘、日历窗与表冠微距，中段穿插穿浅米色西装男模佩戴行走镜头，结尾定格产品正面与“PRECISION IS PERSONAL”标语。",
+  "take": "在同一帧里把高光硬朗的拉丝/抛光金银金属和粗颗粒哑光棕色皮革贴在一起放进暗场侧光里，第 1 秒到第 7 秒通过俯拍→表盘微距→表冠齿轮侧面微距，清晰区分出金属的镜面锐光、表冠凹槽的明暗齿纹、计时钮顶面的同心圆放射光和皮革的柔和漫反射。",
+  "limits": "1. 产品小字存在多处 AI 乱码，如第 3 秒右小表盘文字出现“AUN”“3OT”“120”、第 5 秒测速圈“230 000”、第 7 秒“n00”，第 42 秒表盘品牌字样变形，未达到 S158“产品细节准确”的最高要求；2. 画面正中全程叠加“AI创世像素”水印（疑似来源为课程/素材团队，非原品牌官方发布）；3. 主角非黑表盘皮带款，而是白盘金银钢带表垫在棕色皮革上；4. 中段有西装男模出镜。",
+  "tools": "作者简介未写；画面底部常驻标注“即梦AI / 字节跳动 / Comfy / Gemini”图标",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1o65A6kEsB/",
+      "why": ""
+    }
+  ],
+  "published": "2026-05-12",
+  "kinds": [
+    "ai"
+  ],
+  "seconds": 46,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1o65A6kEsB/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 3494,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1o65A6kEsB/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 51,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1o65A6kEsB/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 90,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1o65A6kEsB/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 13,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1o65A6kEsB/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 19,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 1.0,
+      "to": 7.0,
+      "title": "表盘皮革微距反差",
+      "see": "第 1.0 秒，金银双色钢带白色表盘腕表斜躺在暗棕至黑场背景里的褶皱棕色荔枝纹皮革上，表带中段金色链节出现锐利高光带，表圈右上侧有明显暖色反光，四周皮革只呈现粗颗粒阴影和柔和漫反射；随后切过表圈刻度、三眼小盘和日历窗，到第 7.0 秒切到表冠侧面微距，金色表冠坑纹逐齿明暗分明，左侧银色计时按钮顶面呈现放射状拉丝反光，右下角焦外棕色皮革保持哑光颗粒质感。",
+      "why": "在同一组连续微距里把金属亮面、拉丝放射纹和哑光粗皮革三种材质的受光反应并排摆出来，靠材质反差就能传达腕表的重量感和做工；同时也直观暴露了 AI 生成腕表小字易出错的典型痛点，值得当作正反两面教材。",
+      "how": "1. 把高反光金属产品放在深色粗颗粒哑光衬底（如深棕皮革、磨砂石材）上，四周收黑压暗环境光；2. 使用侧上方软硬适中的主光，让金属拉出硬边高光而衬底保持柔和颗粒阴影；3. 用“斜俯拍全貌→表圈/字样特写→侧边按键/齿纹微距”三镜递进拍法；4. 若为真实商业产品，表盘小字和刻度应使用实拍图或精确贴图后期合成，避免 AI 直接生成文字乱码。",
+      "refs": [
+        "S158"
+      ],
+      "dims": [
+        "material",
+        "camera"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与按秒截帧核实 BV1CiUWz1E7u 香水瓶切面棱光5.5s 与 BV1o65A6kEsB 表盘皮革反差1s，表盘疑似标与AI乱码已如实记入不足"
+  },
+  "sourceKey": "G2502/【大片级】TVC手表产品动画，AI造手表广告",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:26"
+}

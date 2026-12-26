@@ -1,0 +1,105 @@
+{
+  "v": 1,
+  "id": "WK-0012",
+  "title": "从百城房价看中国楼市这26年【2000-2026】【特效数据可视化】",
+  "author": "林云_official",
+  "say": "竖屏黑底数据可视化短片，用连续增长的折线/K线、顶部动态核心指数、右侧五城排名榜和左侧政策事件卡，带观众在 3 分 53 秒内走完 2000–2026 年中国楼市周期。",
+  "take": "没有主播出镜，可信度和追看欲全靠“同屏四区实时联动”：顶上大字报当前指数和涨跌幅（红涨绿跌），左边弹出带日期的政策事件卡片，右边五城榜单实时换位，底下折线一边推进一边用发光拐点标记情绪。",
+  "limits": "竖屏内容在横屏播放页两侧有宽黑边，且画面中央有较浅的频道水印“鲸龙猫猫酱”；单帧文字和数字较密，手机小屏上右侧五城成交额小字略显紧凑。",
+  "tools": "没有说明",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FEWX65EGS/",
+      "why": ""
+    }
+  ],
+  "published": "2026-11-12",
+  "kinds": [
+    "faceless"
+  ],
+  "seconds": 233,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FEWX65EGS/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 51327,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FEWX65EGS/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 2320,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FEWX65EGS/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 1242,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FEWX65EGS/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 364,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FEWX65EGS/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 515,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 92.0,
+      "to": 97.0,
+      "title": "政策卡与排名联动",
+      "see": "第 92.0 秒，纯黑网格底上方红色大字显示“2460.16（+12.85%）”、日期“2001.06.15”，左侧黄边事件卡写“住房全面货币化”，右侧榜单前五依次为深圳、上海、北京、温州、广州，下方折线随红绿竖柱向上推进；到第 97.0 秒，顶部大字变为绿色“28387.15（-7.98%）”、日期“2017.05.15”，左侧换成绿边卡片“首次提出‘房住不炒’”，右侧前五重排为深圳、北京、上海、厦门、杭州，折线在高点转绿下行。",
+      "why": "数字变化本身容易枯燥，把“颜色变盘（红→绿）+ 政策原因卡 + 榜单超车”锁在同一时间轴上，观众每几秒就能获得一条新因果关系，不用人脸也能持续维持紧张感。",
+      "how": "1. 把画布固定分为三到四个功能区：主读数区、因果事件卡区、排名对比区和主趋势曲线区；2. 每次趋势反转时同步切换主读数颜色和左侧事件卡，只写一句核心政策/原因；3. 在榜单区使用横条长度和名次交换表现竞争变化。",
+      "refs": [
+        "E122",
+        "S201"
+      ],
+      "dims": [
+        "layout",
+        "color",
+        "rhythm"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字"
+  },
+  "sourceKey": "G1901/从百城房价看中国楼市这26年【2000-2026】【特效数据可视化】",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:37"
+}

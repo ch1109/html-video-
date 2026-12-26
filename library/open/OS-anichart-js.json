@@ -1,0 +1,64 @@
+{
+  "name": "anichart.js",
+  "use": "国内知名动态数据可视化动画库（基于 TypeScript + D3 + HTML Canvas），专为数据排位竞速和时序图表视频设计，源码内含 BarChart（动态条形排名）、MultiColumnBarChart、LineChart、PieChart 与 MapChart（支持多种投影的世界地图扩散/聚焦），支持按秒 stage.render(sec) 逐帧精准定位。",
+  "value": "极轻量的 D3 + Canvas 逐帧渲染架构（stage.sec = t 即可任意跳转渲染该秒画面，不依赖浏览器录屏帧率）；MapChart.ts 实现了正交球面/自然地球投影、经纬网与 KalmanFilter 镜头平滑跟踪最大值地区的纪录片级地图叙事能力；CSV 直接驱动，换一份带 name/date/value 列的 CSV 就能换题材。",
+  "safety": "已查验 package.json、src/core/Stage.ts 与 BarChart.ts/LineChart.ts/MapChart.ts 核心源码：纯前端 D3 + Canvas 运算，无数据上报、无危险系统命令。仅 src/test/index.ts 示例代码中有一处向 raw.githubusercontent.com 拉取 world.json 地图数据的请求，本次未执行该请求。；package.json 的 scripts 中没有 postinstall/prepare/install 自动脚本（仅有 prepublishOnly: \"pnpm build\"，仅在 npm p",
+  "next": "1）由于作者已转向停更维护状态，不建议全量引入整个库，推荐只精准抽离两块高价值核心：一是 src/core/chart/BarChart.ts 的插值重排算法与 D3 scale/axis 自动缩放，重写成 Remotion React 组件（或修复 BarChart.ts 内 rank/label 基线对齐与 colorPicker 绑定 key 从名次改为 item[idField]）。二是复用 src/core/chart/MapChart.ts + src/core/utils/KalmanFilter.ts 的地球正交投影与镜头平滑跟踪算法，配合自备本地简化版 world.json/",
+  "deps": [
+    "Node.js >= 12.16.1（打包构建用）",
+    "d3-array / d3-color / d3-ease / d3-fetch / d3-format / d3-geo / d3-interpolate / d3-scale / d3-scale-chromatic / d3-selection / d3-shape / d3-time-format / d3-timer (^3–^4)",
+    "dayjs (^1.11.8)、lodash (^4.17.21)",
+    "开发打包：webpack 5、typescript 5、ts-loader"
+  ],
+  "limits": [
+    "作者在 README-CN.md 明确警告：“API正在重构中，仅有测试用例，没有项目文档。请谨慎使用。”且最后提交停留在 2023-09-20，处于半归档状态。",
+    "仓库自带 src/test/index.ts 依赖不存在的 ./data/test.csv（且地图 GeoJSON 需外网拉取），本次运行须自建本地 CSV 才能验证。",
+    "实测 v3.3.1 默认配置存在明显布局瑕疵：不显式设置 barFontSizeScale 与 barInfoFormat 时，柱内白字会从左侧截断、右下角日期会与末位数值重叠；同时即使传入 colorField: 'type'，排名交换后颜色仍随名次发生变动（Product E 从灰蓝变为蓝），需核查 BarChart 内部 colorPicker 绑定逻辑。",
+    "实测 LineChart 在同等本地 CSV + stage.render(7.5) 调用下（无报错、data.length=20）画布渲染为空白，尚未定位是 v3.3.1 重构缺陷还是 date 解析/findY 路径判定问题，暂不可直接开箱使用。",
+    "无内置音轨，且作者已计划移除 v2 的 ffmpeg.wasm 视频直出模块，推荐改为逐帧截图或嵌入 Remotion 渲染。"
+  ],
+  "checked": {
+    "at": "2026-12-26",
+    "how": "核对 free-remotion-templates(f648980e) 与 anichart.js(19f5bbb4) 远程raw LICENSE全文及Remotion 3人商用条款，实跑6张1280x720截图"
+  },
+  "sourceKey": "G2002/anichart.js",
+  "id": "OS-anichart-js",
+  "url": "https://github.com/Jannchie/anichart.js",
+  "commit": "19f5bbb42154b1cb4fa6c48e0d9cda5a4d022cdc",
+  "types": [
+    "E",
+    "G"
+  ],
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT License - Copyright (c) 2020 Jannchie - Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, me",
+      "from": "仓库全部源码（LICENSE）",
+      "at": "2026-12-26"
+    }
+  ],
+  "by": "Antigravity",
+  "parts": [
+    {
+      "name": "动态条形排名图 BarChart（初始排序，t=3.0s）",
+      "file": "src/core/chart/BarChart.ts",
+      "ran": {
+        "file": "OS-anichart-js/g2002-1.jpg",
+        "sha256": "97176f03792d1ee1dc95c9806d8ce139a0d8abebedd443f7b44caf6c2d020d86",
+        "at": "2026-12-26",
+        "saw": "深灰蓝底上 5 根彩色横条按 2021-11-25 数值降序排列：1 Product B (234 红)、2 Product A (201 蓝)、3 Product C (181 黄)、4 Product D (168 绿)、5 Product E (151 灰蓝)；顶部 X 轴刻度 100/150/200，右下角日期 2021-11-25。左侧灰色名次数字 1–5 基线略低于产品名称。"
+      }
+    },
+    {
+      "name": "动态条形排名图 BarChart（超车后排序，t=8.5s）",
+      "file": "src/core/chart/BarChart.ts",
+      "ran": {
+        "file": "OS-anichart-js/g2002-2.jpg",
+        "sha256": "c959bdd8f6f58de5a00231eafadbc7c412c9ba2501a9e9964748d22c814f7e69",
+        "at": "2026-12-26",
+        "saw": "时间推进至 2023-07-20，Product E 从第 5 名超车升至第 2 名（404），排名变为：1 Product B (525)、2 Product E (404)、3 Product A (308)、4 Product C (277)、5 Product D (222)；顶部 X 轴自动缩放到 100–500。注意 Product E 柱色从灰蓝变成了蓝色（颜色按名次位次漂移而非稳定绑定实体）。"
+      }
+    }
+  ]
+}

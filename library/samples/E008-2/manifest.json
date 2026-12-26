@@ -1,0 +1,88 @@
+{
+  "id": "E008-2",
+  "title": "推开锈门便是晨光",
+  "kind": "effect",
+  "effect": false,
+  "uses": [],
+  "vendor": [
+    "draw"
+  ],
+  "duration": 8,
+  "poster": 5.8,
+  "mode": "live",
+  "seekable": true,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Canvas 2D",
+    "DOM",
+    "clip-path"
+  ],
+  "grade": "applied",
+  "note": "厚重门扇从右侧加速推扫，在扫过中轴、速度达到峰值的那一帧硬切（零叠化），从冷锈铁门接续到晨光长廊，门扇以同向速度继续推开并停稳。",
+  "fit": "同一动作跨时空转场、建筑空间巡游、产品开合切换场景",
+  "unfit": "前后动作方向相反、画面主体全程静止的抒情空镜",
+  "params": [
+    {
+      "key": "from",
+      "label": "前场画面",
+      "type": "image",
+      "default": "",
+      "file": "library/samples/E008-2/assets/scene_from.webp",
+      "role": "media"
+    },
+    {
+      "key": "to",
+      "label": "后场画面",
+      "type": "image",
+      "default": "",
+      "file": "library/samples/E008-2/assets/scene_to.webp",
+      "role": "media"
+    },
+    {
+      "key": "locA",
+      "label": "前场地点与时间",
+      "type": "text",
+      "max": 16,
+      "default": "旧车间 · 06:40"
+    },
+    {
+      "key": "locB",
+      "label": "后场地点与时间",
+      "type": "text",
+      "max": 16,
+      "default": "临水长廊 · 07:15"
+    },
+    {
+      "key": "titleA",
+      "label": "前场主标题",
+      "type": "text",
+      "max": 14,
+      "default": "推开锈门"
+    },
+    {
+      "key": "titleB",
+      "label": "后场主标题",
+      "type": "text",
+      "max": 14,
+      "default": "便是晨光"
+    },
+    {
+      "key": "sub",
+      "label": "底部说明",
+      "type": "text",
+      "max": 36,
+      "default": "门扇扫至最快处硬切，方向与速度连续，两地自然接通。"
+    },
+    {
+      "key": "accent",
+      "label": "切点刻度色",
+      "type": "color",
+      "default": "#D94832"
+    }
+  ],
+  "by": "Antigravity",
+  "sourceKey": "G2101/动作接剪"
+}

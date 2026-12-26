@@ -1,0 +1,99 @@
+{
+  "name": "free-remotion-templates",
+  "use": "50 个零外部素材捆绑的 MIT 免费 Remotion 模板集合，其中 Data & Charts 分类包含 6 个纯代码逐帧驱动的数据可视化动画：动态条形竞赛图（racing-chart）、柱状图、折线图、8-bit 像素风 K 线蜡烛图（pixel-candlestick-ohlc）、手冲滴漏进度仪表（pourover-drip-fill-gauge）和 KPI 计数器。",
+  "value": "1）零字体/图片/音频捆绑并配有资产审计清单 ASSETS.md，每个模板都是单个独立 .tsx 文件，带完整 TypeScript props 与 SPDX 头，可直接复制进任意 Remotion 工程。2）pixel-candlestick-ohlc 与 pourover-drip-fill-gauge 展示了如何用确定性伪随机、CRT 扫描线、四色阶抖动与隐喻装置（咖啡滴滤壶液位）摆脱廉价默认柱状图。3）全部由 useCurrentFrame() 精确驱动，支持直接改数据/配色/帧数逐帧渲染 MP4。",
+  "safety": "已查验 package.json、ASSETS.md 与所渲染 4 个组件源码：零外部图片/字体/音频请求，零数据上报，所有图形与数据均在本地纯函数计算。ASSETS.md 已记录通过正则扫描排除 @font-face、url() 与 data: URI。；package.json 的 scripts 仅为 dev/render/lint，没有 postinstall/prepare/install 自动脚本。使用 npm install --ignore-scripts --no-audit --no-fund 安装（仅 297 个包，44 秒完成）。",
+  "next": "1）改造 src/components/racing-chart/RacingChart.tsx：第 144–153 行（rankMap 与 translateY）目前按当前帧整数名次跳变，改为对前后两帧或持续排名用弹簧/阻尼插值实现丝滑超车；第 30–32 行 TYPE_SCALE.LABEL 从 16 提升至 28–32，并新增 stepLabels: string[] props 在右下角显示当前年份/月份大字；补一个竖版 1080x1920 布局分支。2）改造 src/components/pixel-candlestick-ohlc/PixelCandlestickOhlc.tsx：",
+  "deps": [
+    "Node.js LTS",
+    "remotion 4.0.518 与 @remotion/cli 4.0.518",
+    "react / react-dom (^19.0.0)",
+    "本机 Chrome 或 Chromium（headless 渲染）"
+  ],
+  "limits": [
+    "依赖 Remotion 框架：本公司不超过 3 人符合 Remotion Free License 免费商用条款（a for-profit organization with up to 3 employees）；超过 3 人则须购买 Remotion Company License，且禁止把修改后的 Remotion 本身重新打包出售。",
+    "racing-chart.tsx 目前在排名交换时直接用 translateY(rank * ...) 硬跳位置，缺乏平滑的垂直插值补间动画；标签字号仅 16px，在 1080p 视频里偏小，也缺少当前年份/步骤标尺显示。",
+    "line-chart-anim.tsx 缺少 Y 轴刻度与每个数据点的实时数值标签。",
+    "pixel-candlestick-ohlc 与 pourover-drip-fill-gauge 内部使用确定性伪随机序列生成演示数据（并非真实 CSV 输入接口），要接入业务数据需改造 props。",
+    "6 个图表模板默认均为 1920x1080 横版（无现成 9:16 竖版版本）；完整 1000+ 模板需另行付费（免费仓库仅含这 50 个）。",
+    "依赖授权全文另存为交付/G2002-1-依赖授权_remotion.txt。"
+  ],
+  "checked": {
+    "at": "2026-12-26",
+    "how": "核对 free-remotion-templates(f648980e) 与 anichart.js(19f5bbb4) 远程raw LICENSE全文及Remotion 3人商用条款，实跑6张1280x720截图"
+  },
+  "sourceKey": "G2002/free-remotion-templates",
+  "id": "OS-free-remotion-templates",
+  "url": "https://github.com/RenderComp/free-remotion-templates",
+  "commit": "f648980e528defb7594e24c6447055f0540f340b",
+  "types": [
+    "C",
+    "E"
+  ],
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT License - Copyright (c) 2026 Trimora Inc. - Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify",
+      "from": "仓库全部 50 个模板代码与内联 SVG/CSS（LICENSE（及 README.md、ASSETS.md））",
+      "at": "2026-12-26"
+    },
+    {
+      "part": "code",
+      "state": "terms",
+      "what": "You are eligible to use Remotion for free if you are: - an individual; - a for-profit organization with up to 3 employees; - a non-profit or not-for-profit organization; - evaluating whether Remotion is a good fit, and are not yet using it in a commercial way. Disallowed use cases: It is not allowed",
+      "from": "运行依赖 remotion（@remotion/cli 等）（remotion-dev/remotion LICENSE.md（已附存 交付/G2002-1-依赖授权_remotion.txt））",
+      "at": "2026-12-26"
+    },
+    {
+      "part": "font",
+      "state": "clear",
+      "what": "Fonts: none (0 files), System font stacks only (\"SF Mono\", \"Menlo\", \"Consolas\", monospace; -apple-system, \"Segoe UI\", Roboto, sans-serif).",
+      "from": "仅声明系统字体栈，仓库 0 字体文件（ASSETS.md）",
+      "at": "2026-12-26"
+    }
+  ],
+  "by": "Antigravity",
+  "parts": [
+    {
+      "name": "排名竞速条形图（racing-chart）",
+      "file": "src/components/racing-chart/RacingChart.tsx",
+      "ran": {
+        "file": "OS-free-remotion-templates/g2002-1.jpg",
+        "sha256": "d2a06d7811b67956ad57e34a467f9dd473c341d35fc592d36165808941acbd8d",
+        "at": "2026-12-26",
+        "saw": "深藏蓝底左上大标题“Market Share Race”，五条圆角彩色条形已按当前插值排序：Aurora 40（金）、Beacon 35（蓝）、Cobalt 32（绿）、Echo 27（紫，已反超 Delta）、Delta 22（红）；左侧标签字号相对偏小，无当前期数/年份徽标。"
+      }
+    },
+    {
+      "name": "8-bit 像素风 K 线蜡烛图（pixel-candlestick-ohlc）",
+      "file": "src/components/pixel-candlestick-ohlc/PixelCandlestickOhlc.tsx",
+      "ran": {
+        "file": "OS-free-remotion-templates/g2002-2.jpg",
+        "sha256": "2315646ad20303ddb98297f0c5e6ee6ab9e89f28e0ba676c262f3d7bd0ae15ca",
+        "at": "2026-12-26",
+        "saw": "带 CRT 扫描线与暗角的深蓝像素网格画布，左上“BTC/USD OHLC”，右上亮绿“$59930 / UP +19.9%”，左侧 Y 轴 20k–80k，已从左向右逐列揭示约 19 根涨绿跌红蜡烛（含上下影线）及绿色虚线现价参考线。"
+      }
+    },
+    {
+      "name": "手冲滴漏进度仪表（pourover-drip-fill-gauge）",
+      "file": "src/components/pourover-drip-fill-gauge/PouroverDripFillGauge.tsx",
+      "ran": {
+        "file": "OS-free-remotion-templates/g2002-3.jpg",
+        "sha256": "038328fa11fe63723b960cb70460ac1770ad488d335ea42d9fbe4403ffd724cf",
+        "at": "2026-12-26",
+        "saw": "深褐琥珀四色阶复古像素风格，上方滤杯正有像素液滴滴入漏斗与下方玻璃分享壶，壶内液体填充至高位；左下角大号像素字“VOLUME 92%”，右下角横向进度条标有“FULL”。"
+      }
+    },
+    {
+      "name": "折线逐笔绘制图（line-chart-anim）",
+      "file": "src/components/line-chart-anim/LineChartAnim.tsx",
+      "ran": {
+        "file": "OS-free-remotion-templates/g2002-4.jpg",
+        "sha256": "e1c1b559ac4afa0de9095ed55fad8529993ab3f2052e3897994ee9c5e0c49a0f",
+        "at": "2026-12-26",
+        "saw": "深蓝背景居中标题“Monthly Active Users / Last six months (thousands)”，青色折线自左向右逐段绘出并穿过 Jan–May 圆点正画向第 6 个点，May 标签半透明渐入中，Jun 标签与圆点尚未出现；画面无 Y 轴刻度与数值标注。"
+      }
+    }
+  ]
+}

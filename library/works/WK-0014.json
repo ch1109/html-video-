@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "id": "WK-0014",
+  "title": "当我用AI动效模型，把记忆碎片拼成2026年终总结",
+  "author": "一只记录西",
+  "say": "作者无真人出镜，用瓦楞纸板、胶片边缘、旧票据和邮票拼贴成一本“2026 年终记忆手账”，依次展开年度读过的书、走过的地方和拍下的画面，再推进到某张插画或照片全屏展开，讲述自己用 AI 把文字记忆转成动画的想法。",
+  "take": "没有人脸和口播大头照，情绪与真实感来自触感强烈的实体拼贴介质（瓦楞纸撕边、邮票、手写体小标题）和“一本书放大成一整片世界”的尺度切换，让个人化叙述既有温度又像一个人就能用 AI 加剪辑做出来的轻量形态。",
+  "limits": "42 秒左右书脊小字和底部淡色“看了52本书”对比度偏低，阅读略吃力；全片节奏偏舒缓抒情，不如强钩子商业短片抓耳。",
+  "tools": "作者标题与简介写明使用“AI动效模型”，但未写明具体软件与模型名称",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gGU6zTEKu/",
+      "why": ""
+    }
+  ],
+  "published": "2026-12-22",
+  "kinds": [
+    "faceless",
+    "ai"
+  ],
+  "seconds": 206,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gGU6zTEKu/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 661,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gGU6zTEKu/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 26,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gGU6zTEKu/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 13,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gGU6zTEKu/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 1,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1gGU6zTEKu/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 2,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 42.0,
+      "to": 47.0,
+      "title": "拼贴书架推入满屏插画",
+      "see": "第 42.0 秒，画面底板由撕边瓦楞纸、红胶片齿孔、旧票据和花卉贴纸叠成，中间一块米白纸面上立着一排彩色书脊，顶部手写蓝字“Book”，中央立着一本蓝色封面书《活山》，底部隐约出现“看了52本书”；到第 47.0 秒，镜头直接推入蓝色公寓插画封面，展开成占满全屏的蓝色墙面公寓与电线杆小鸟手绘画面。",
+      "why": "先给“书架总览”（证明读过很多书），再在 5 秒内钻进其中一本书的插画世界，观众同时得到数量感与画面呼吸感；真实纸纹与邮票材质弥补了没有人脸出镜带来的情感距离。",
+      "how": "1. 先准备一套实体拼贴底板（牛皮纸、撕边纸、票据或胶片边框），固定放置章标题（如“Book”）；2. 用排成一行的小元素（书籍/卡片/产品）做 chapter 目录；3. 选中其中一个正面封面快速推镜至满屏，展开具体故事或产品详情。",
+      "refs": [
+        "E084",
+        "E119"
+      ],
+      "dims": [
+        "material",
+        "transition",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件2026年无真人作品全真，3条带反例规律与4问答清晰，零禁词错字"
+  },
+  "sourceKey": "G1901/当我用AI动效模型，把记忆碎片拼成2026年终总结",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:37"
+}

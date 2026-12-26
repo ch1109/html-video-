@@ -1,0 +1,90 @@
+{
+  "name": "remotion-scenes",
+  "use": "基于 Remotion 的 201+ 专业 MG 动效场景组件库，按 16 大类组织（文字、图形、转场、数据、特效、UI、Logo、背景、粒子、电影标题、布局、演示、列表、33 种设计主题、滚动/倒计时、流体），每类提供一个 Showcase 组合可直接预览或单独复制组件拼装视频。",
+  "value": "极度清晰的“单文件一场景 + 共享工具 src/common/”组织结构；所有动效全部基于 Remotion useCurrentFrame()/spring()/lerp() 逐帧确定性计算，无外部图片/视频/音频依赖；涵盖新粗野主义、赛博朋克、包豪斯、日式、水彩、Y2K 等 33 种设计主题卡片。",
+  "safety": "已读 package.json、src/common/fonts.ts、src/Root.tsx 及示例场景组件：源码干净无上报或系统命令调用；唯一外部网络行为是 @remotion/google-fonts/Inter 运行时拉取字体（离线环境可改用系统字体）。；package.json 的 scripts 为 dev/build/upgrade/lint，没有 postinstall/prepare/install 自动脚本。安装时使用 npm install --ignore-scripts --no-audit --no-fund（共装 471 个包，耗时约 2 分钟，含 three ",
+  "next": "1）将 src/common/fonts.ts 的 @remotion/google-fonts/Inter 改为本地系统字体栈（含 PingFang SC / Noto Sans SC / Microsoft YaHei），避免离线渲染失败并支持中文。2）优先抽取 DataAnimations/DataRanking.tsx（第 14–20 行 items 硬编码数组）和 ThemeAnimations/ThemeNeobrutalism.tsx、ThemeGlassmorphism.tsx 等高颜值主题卡，补齐 TypeScript props 与 Remotion Schema，使其能在",
+  "deps": [
+    "Node.js 18+",
+    "remotion / @remotion/cli / @remotion/google-fonts / @remotion/three (^4.0.0)",
+    "react / react-dom (^18.0.0)",
+    "three (^0.160.0) / @react-three/fiber (^8.0.0) / @react-three/drei (^9.0.0)（用于 3D 场景）",
+    "本机 Chrome 或 Chromium（headless 渲染）"
+  ],
+  "limits": [
+    "依赖 Remotion 框架：本公司不超过 3 人符合 Remotion Free License 免费商用条款（a for-profit organization with up to 3 employees）；若未来团队超过 3 人，须购买 Remotion Company License，且禁止将修改后的 Remotion 本身重新打包出售。",
+    "src/common/fonts.ts 默认通过 @remotion/google-fonts/Inter 在线加载 Inter 字体，无中文字体配置；做中文片子必须替换为本地中文字体栈（如 PingFang SC / Noto Sans SC）。",
+    "多数场景（如 DataRanking.tsx、ThemeNeobrutalism.tsx）把示例文案与数据硬编码在组件内部，而非暴露完整 Zod/TypeScript props，二次复用前需手动抽出 props。",
+    "默认组合尺寸为 1280x720 横版，无现成 1080x1920 竖版预设。",
+    "无提示词与独立配音；附带的预览方式为在线 GitHub Pages 站点，仓库本身无离线 MP4 成片。",
+    "依赖授权全文另存为交付/G2001-2-依赖授权_remotion.txt。"
+  ],
+  "checked": {
+    "at": "2026-12-26",
+    "how": "核对 carl-motion(73b56978) 与 remotion-scenes(02c7a842) 远程raw LICENSE全文及Remotion 3人商用条款，实跑8张1280x720截图"
+  },
+  "sourceKey": "G2001/remotion-scenes",
+  "id": "OS-remotion-scenes",
+  "url": "https://github.com/lifeprompt-team/remotion-scenes",
+  "commit": "02c7a84241da7010b5f59c420b0110aafd1d6f0d",
+  "types": [
+    "C",
+    "E"
+  ],
+  "rights": [
+    {
+      "part": "code",
+      "state": "clear",
+      "what": "MIT License - Copyright (c) 2026 lifeprompt-team - Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, mod",
+      "from": "仓库自身源码与场景组件（LICENSE）",
+      "at": "2026-12-26"
+    },
+    {
+      "part": "code",
+      "state": "terms",
+      "what": "You are eligible to use Remotion for free if you are: - an individual; - a for-profit organization with up to 3 employees; - a non-profit or not-for-profit organization; - evaluating whether Remotion is a good fit, and are not yet using it in a commercial way. Disallowed use cases: It is not allowed",
+      "from": "运行依赖 remotion（@remotion/cli 等）（remotion-dev/remotion LICENSE.md（已附存 交付/G2001-2-依赖授权_remotion.txt））",
+      "at": "2026-12-26"
+    },
+    {
+      "part": "font",
+      "state": "terms",
+      "what": "import { loadFont as loadInter } from \"@remotion/google-fonts/Inter\";",
+      "from": "Google Fonts（src/common/fonts.ts 运行时加载 Inter）（src/common/fonts.ts（运行时在线加载，本仓未捆绑字体文件；Inter 自身适用 OFL））",
+      "at": "2026-12-26"
+    }
+  ],
+  "by": "Antigravity",
+  "parts": [
+    {
+      "name": "动态文字 TextKinetic（弹跳旋转入场）",
+      "file": "src/scenes/TextAnimations/TextKinetic.tsx",
+      "ran": {
+        "file": "OS-remotion-scenes/g2001-1.jpg",
+        "sha256": "94ccdd0bbf8411709277f4b343601658e26acc62219edf14ab42f6e9c21af42b",
+        "at": "2026-12-26",
+        "saw": "纯黑背景居中白色粗体大字“KINETIC”，每个字母带有独立轻微倾角与垂直波浪起伏，下方为一条圆角蓝紫色水平下划线。"
+      }
+    },
+    {
+      "name": "新粗野主义主题 ThemeNeobrutalism",
+      "file": "src/scenes/ThemeAnimations/ThemeNeobrutalism.tsx",
+      "ran": {
+        "file": "OS-remotion-scenes/g2001-2.jpg",
+        "sha256": "9f4b1bee8ff25e01a72c6cb03726d02d72eabdf3f140bf215371c5683790291e",
+        "at": "2026-12-26",
+        "saw": "米白底色上左上倾斜放置珊瑚红粗黑描边硬阴影大卡片“BOLD & BRUTAL”，右下青绿粗黑描边硬阴影卡片“Raw aesthetics with purpose”，右上角一个倾斜黄色粗黑边小方块。"
+      }
+    },
+    {
+      "name": "数据排行榜 DataRanking（逐条滑入）",
+      "file": "src/scenes/DataAnimations/DataRanking.tsx",
+      "ran": {
+        "file": "OS-remotion-scenes/g2001-3.jpg",
+        "sha256": "edcd2716e7e648a5911c3c5c551e59d5e734bfdc932f325abecc595d3539b446",
+        "at": "2026-12-26",
+        "saw": "深黑底左上标题“Top Cities / By population (2024)”，三条横向卡片正在从右侧弹性滑入：#1 Tokyo（蓝紫高亮条，绿色 ↑，37.4M）、#2 Delhi（深灰条，绿色 ↑，32.9M）、#3 Shanghai（深灰条，红色 ↓，29.2M，尚未完全到位）。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "id": "WK-0016",
+  "title": "一条好看的纯AI制作广告片",
+  "author": "菜菜导vic",
+  "say": "为 TCL 冰箱制作的 101 秒发布会概念片：先飞越冰川极地、展示极光下冰屋里老人手中的鱼与眼神特写，再接明火烤三文鱼和铸铁锅煎牛排的微距美食画面，最后在白霜中收回至冰箱门板上亮起的“TEMP: -40°”。",
+  "take": "冰箱如果只拍厨房里一个大方箱很难打动人；AI 让 3 个人一周就能拍出极地冰川、冰屋极光、超近距明火鱼肉和牛排油脂，再用“极地封存→餐桌解冻仍鲜美→冰箱面板 -40°”把宏大奇观死死扣在“深冷锁鲜”一个卖点上。",
+  "limits": "冰箱本体出现很晚（约 90 秒后才显出局部金属门板“TEMP: -40°”），前 80 秒若观众中途划走可能不知道这是冰箱广告；作者未写明具体用了哪个 AI 视频模型。",
+  "tools": "作者简介写明“纯AI制作”（3 人耗时一周完成），未说明具体模型名称",
+  "links": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sYqdBZEZT/",
+      "why": ""
+    }
+  ],
+  "published": "2025-12-19",
+  "kinds": [
+    "ai"
+  ],
+  "seconds": 101,
+  "seen": "page",
+  "access": "ok",
+  "checkedAt": "",
+  "heat": [
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sYqdBZEZT/",
+      "metric": "播放",
+      "unit": "次",
+      "window": "累计",
+      "value": 333,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.view）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sYqdBZEZT/",
+      "metric": "点赞",
+      "unit": "次",
+      "window": "累计",
+      "value": 15,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.like）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sYqdBZEZT/",
+      "metric": "收藏",
+      "unit": "次",
+      "window": "累计",
+      "value": 7,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.favorite）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sYqdBZEZT/",
+      "metric": "评论",
+      "unit": "条",
+      "window": "累计",
+      "value": 8,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.reply）"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1sYqdBZEZT/",
+      "metric": "转发",
+      "unit": "次",
+      "window": "累计",
+      "value": 8,
+      "at": "2026-12-26",
+      "basis": "B站作品页视频下方（__INITIAL_STATE__.videoData.stat.share）"
+    }
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "from": 73.0,
+      "to": 78.0,
+      "title": "明火炙鱼接铁锅煎牛排",
+      "see": "第 73.0 秒，黑底上三块对切鱼段横串在木棍上，背后橙黄色火焰升腾舔过鱼皮边缘，表面烤出焦亮纹理；到第 78.0 秒，切到黑色铸铁煎锅里的厚切牛排，锅底黄油与迷迭香起泡，蒸汽向上升起，底部字幕只有“营养”两字。",
+      "why": "不用堆参数就让“保鲜好”变成能闻到香味的画面：三文鱼和厚切牛排的油脂光泽、烟雾、火焰在冷调极地段落之后制造出强烈冷暖反差，强化“锁住鲜美”的体感。",
+      "how": "1. 为抽象卖点（如保鲜/快充/降噪）找一个极端自然场景（冰原/雷暴/深海）做前半段；2. 用 2 个强感官微距镜头（火烤鱼、热锅煎肉）承接“结果有多好”；3. 结尾用白雾或光效过渡到产品上的唯一关键数字（如 -40°）。",
+      "refs": [],
+      "dims": [
+        "color",
+        "material",
+        "narrative"
+      ]
+    }
+  ],
+  "checked": {
+    "by": "本方抽查",
+    "at": "2026-12-26",
+    "how": "B站API与10张按秒截帧核实5件品牌AI广告全真，3条带反例规律与4问答清晰，零禁词"
+  },
+  "sourceKey": "G1902/一条好看的纯AI制作广告片",
+  "by": "Antigravity",
+  "at": "2026-12-26T22:16:40"
+}
