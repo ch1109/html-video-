@@ -85,7 +85,8 @@ body:has(.main-canvas > .lk) .toast.is-error { background: #7E2A1E; color: #fff;
 
 /* 墙 */
 .lk-wall.lk-cards-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-.lk-wall .lk-card { grid-column: span var(--span, 4); content-visibility: auto; contain-intrinsic-size: auto 280px; }
+/* 卡片高度要一直是真的，返回时才能停回原位 */
+.lk-wall .lk-card { grid-column: span var(--span, 4); content-visibility: visible; }
 .lk-wall .lk-pic { margin: 0; border-radius: 8px; }
 .lk-wall .lk-pic video { opacity: 0; }
 .lk-wall .lk-pic[data-on] video { opacity: 1; }

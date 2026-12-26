@@ -1,5 +1,5 @@
 /** 风格库详情页真实点击检查。
- * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,see,compare,cuts,taste,touch,find] [--shots=目录]
+ * 用法：node tests/e2e_looks.mjs --base=http://127.0.0.1:4199 [--only=detail,params,prompt,use,kinds,craft,layout,memory,browse,catalog,see,compare,cuts,taste,touch,find,room,like] [--shots=目录]
  * 只在隔离工作区跑：会保存变体、改提示词、建任务单、导出一段视频。 */
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -11,18 +11,24 @@ if (/:4173/.test(base)) throw new Error("4173 是正在使用的工作台，请�
 const browser = await puppeteer.launch({ executablePath: findChromeExecutable(), headless: true, args: ["--use-angle=metal", "--enable-gpu"] });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const fails = [];
+let fresh = null; // 新旧两版详情各用一份浏览器存储，同时跑也不互相改开关
 let count = 0;
 const ok = (name, pass, more = "") => { count++; if (!pass) fails.push(`${name} ${more}`); console.log(`${pass ? "通过" : "失败"}  ${name}${pass ? "" : `  ${more}`}`); };
 
-async function open(hash, w = 1440, h = 900) {
-  const page = await browser.newPage(), errors = [];
+/** 详情页有新旧两版。旧版还留着给用户切回，前面几组照旧检查它；room 和 like 检查新版。 */
+async function open(hash, w = 1440, h = 900, mode = "legacy") {
+  const page = await (mode === "legacy" ? browser : await (fresh ||= browser.createBrowserContext())).newPage(), errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", async (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()} ${(await r.text().catch(() => "")).slice(0, 200)}`); });
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.setViewport({ width: w, height: h });
   await page.evaluateOnNewDocument(() => { window.__copied = []; Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t) => { window.__copied.push(t); } } }); });
+  await page.evaluateOnNewDocument((m) => { try { localStorage.setItem("avs.look.detail.mode", m); } catch { /* 沙箱页没有存储 */ } }, mode);
   await page.goto(`${base}/${hash}`);
-  await page.waitForSelector(/[?&]id=/.test(hash) ? ".lk-page h1" : ".lk h1, .lk h2", { timeout: 15000 });
+  const head = await page.waitForSelector(/[?&]id=/.test(hash) ? (mode === "legacy" ? ".lk-page h1" : ".lk2-page h1") : ".lk h1, .lk h2", { timeout: 15000 });
+  await head.dispose(); // 句柄会把整页留在内存里
+  /** 效果墙是往下看才接着放的，要数全部时先放完。 */
+  page.all = async () => { for (let i = 0; i < 40; i++) { const more = await page.evaluate(() => { const b = [...document.querySelectorAll(".lk-more-wall")].find((x) => !x.hidden); b?.firstChild.click(); return Boolean(b); }); if (!more) return; await wait(60); } };
   page.errors = errors;
   page.tap = (s) => page.evaluate((q) => { const b = document.querySelector(q); if (!b) throw new Error("找不到 " + q); if (b.disabled) throw new Error("不可点 " + q); b.click(); }, s);
   page.val = (s) => page.$eval(s, (n) => n.value ?? n.textContent);
@@ -152,18 +158,29 @@ const suites = {
     const q = await browser.newPage(); await q.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]); await q.goto(`${base}/#looks?id=S207`); await q.waitForSelector(".lk-bar"); await wait(1200);
     ok("减少动态时不自动播放", (await now(q)) === 0); await q.close();
   },
+  /** 直接数内存里还留着几份条目清单：正常只有当前页这一份。看 MB 数不准，浏览器什么时候回收说不定。 */
   async memory() {
-    const p = await open("#looks?id=S207"), cdp = await p.createCDPSession(), list = ["S201", "S010", "E001", "S213", "T025", "S207"];
-    const heap = async () => { await cdp.send("HeapProfiler.collectGarbage"); return (await p.metrics()).JSHeapUsedSize / 1048576; };
-    const go = async (id) => { await p.evaluate((x) => { location.hash = `#looks?id=${x}`; }, id); await wait(700); };
-    for (const id of list) await go(id);
-    const a = await heap(); for (let i = 0; i < 3; i++) for (const id of list) await go(id); const b = await heap();
-    ok("反复进出内存不持续增长", b - a < 8, `${a.toFixed(1)} → ${b.toFixed(1)} MB`);
+    const p = await open("#looks?id=S207"), cdp = await p.createCDPSession(), list = ["S201", "S010", "E001", "S213", "T025", "S207"]; let parts = [];
+    cdp.on("HeapProfiler.addHeapSnapshotChunk", (e) => parts.push(e.chunk)); await cdp.send("HeapProfiler.enable");
+    const copies = async () => {
+      await wait(1500); parts = []; await cdp.send("HeapProfiler.takeHeapSnapshot", { reportProgress: false });
+      const { snapshot: { meta }, nodes, edges, strings } = JSON.parse(parts.join("")), N = meta.node_fields.length, E = meta.edge_fields.length, at = meta.node_fields.indexOf("edge_count"), prop = meta.edge_types[0].indexOf("property"), keys = ["taxonomy", "bindings", "samples"].map((x) => strings.indexOf(x)); let n = 0;
+      for (let i = 0, e = 0; i < nodes.length; i += N) { const own = new Set(); for (let k = nodes[i + at]; k--; e += E) if (edges[e] === prop) own.add(edges[e + 1]); n += keys.every((x) => own.has(x)); }
+      return n;
+    };
+    const go = async (id, ms) => { await p.evaluate((x) => { location.hash = `#looks?id=${x}`; }, id); await wait(ms); };
+    /** 只让条目清单晚到，别的请求照常。 */
+    const slow = (ms) => p.evaluate((t) => { window.__f ||= window.fetch; window.fetch = async (...x) => { if (/api\/looks\?/.test(String(x[0]))) await new Promise((r) => setTimeout(r, t)); return window.__f(...x); }; }, ms);
+    for (let i = 0; i < 3; i++) for (const id of list) await go(id, 700);
     ok("离开后不留多余画面", (await p.$$eval("iframe", (n) => n.length)) <= 1);
+    const a = await copies(); ok("反复进出，只留当前这一份数据", a === 1, `${a} 份`);
+    await p.evaluate(async () => { window.__keep = await (await fetch("/api/looks?")).json(); }); const kept = await copies(); ok("故意留住一份时，这个办法数得出来", kept === 2, `${kept} 份`); await p.evaluate(() => { delete window.__keep; });
+    await slow(2500); await go("S201", 900); await slow(0); await go("S010", 3500); const shown = await p.$eval(".lk-page .lk-id .mono", (n) => n.textContent); ok("先点的晚到，也不会盖住后点的", shown === "S010", shown);
+    await slow(500); for (let i = 0; i < 18; i++) await go(list[i % 6], 350); await go("S010", 1500); const b = await copies(); ok("没加载完就连着切走，也只留一份", b === 1, `${b} 份`);
     await p.close();
   },
   async browse() {
-    const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length > 200);
+    const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length >= 36);
     ok("五个去向", (await p.$$(".lk-domains button")).length === 5);
     for (const d of ["style", "craft", "front"]) { await p.tap(`.lk-domains [data-d="${d}"]`); ok(`${d} 有内容或有说明`, await p.until(() => { const t = document.querySelector(".lk-results").textContent.trim(); return t.length > 5 && !t.startsWith("正在打开"); })); }
     await p.evaluate(() => { const f = window.fetch; window.__fetch = f; window.fetch = async (...a) => { const r = await f(...a); if (!/\/api\/looks(\?|$)/.test(String(a[0]?.url || a[0]))) await new Promise((x) => setTimeout(x, 600)); return r; }; });
@@ -179,8 +196,9 @@ const suites = {
     await p.tap(".lk-card:last-child [data-open]"); await p.waitForSelector(".lk-page h1"); await p.tap("[data-a=back]"); await p.waitForSelector(".lk-domains");
     ok("返回后条件和焦点还在", await p.until((a, b) => document.querySelectorAll(".lk-card").length === a && document.activeElement.dataset.open === b, 5000, n, last));
     await p.tap('.lk-domains [data-d="discover"]'); await p.tap("[data-a=more]"); await p.tap('[data-on="ready:previewable"]'); await p.tap('[data-on="kind:style"]');
-    ok("多选条件叠加", await p.until(() => document.querySelectorAll(".lk-results .lk-card").length === 15)); await p.tap('[data-off="kind:style"]');
+    const both = await p.evaluate(async () => (await (await fetch("/api/looks")).json()).items.filter((i) => i.kind === "style" && i.states.previewable).length); ok("多选条件叠加", await p.until((x) => document.querySelectorAll(".lk-results .lk-card").length === x, 8000, both)); await p.tap('[data-off="kind:style"]'); await wait(300); await p.all();
     const films = await p.evaluate(async () => Object.keys((await (await fetch("/api/looks")).json()).samples).length); ok("逐项撤销", await p.until((x) => document.querySelectorAll(".lk-results .lk-card").length === x, 8000, films)); await p.tap('[data-off="ready:previewable"]');
+    await p.mouse.move(5, 5); await p.tap("[data-a=still]"); await wait(300); ok("停住以后都不播", (await p.$$(".lk-pic video")).length === 0);
     await p.hover('.lk-card [data-open="S056"]'); await wait(120); const early = (await p.$$(".lk-pic video")).length; await wait(600);
     ok("停一下才播，且只播一个", early === 0 && (await p.$$(".lk-pic video")).length === 1); await p.hover('.lk-card [data-open="S180"]'); await wait(700);
     ok("换一张时前一张停下", (await p.$$(".lk-pic video")).length === 1);
@@ -200,14 +218,14 @@ const suites = {
       ok(`旧链接 ${h}`, await q.until((x) => document.querySelector(x) && document.querySelector(".lk-results").textContent.trim(), 6000, want) && !q.errors.length, q.errors.join("|"));
       await q.close();
     }
-    const p = await open("#looks"); await p.until(() => document.querySelector("[data-task]"));
+    const p = await open("#looks?d=craft"); await p.until(() => document.querySelector("[data-task]"));
     await p.tap('[data-a="tasks"]'); ok("12 个任务都能展开", await p.until(() => document.querySelectorAll(".lk-taskbar [data-task]").length === 12));
     await p.tap('[data-task="K01"]'); await p.until(() => document.querySelector(".lk-task"));
     ok("任务里没有默认勾选，三种画法只能选一种", await p.evaluate(() => !document.querySelector(".lk-task input:checked") && document.querySelectorAll(".lk-task input[type=radio]").length === 3));
     await p.tap(".lk-task .btn-primary"); ok("没选就提示", await p.until(() => document.querySelector(".lk-task .lk-msg").textContent));
     await p.tap('.lk-task input[value="V01-02"]'); await p.tap('.lk-task input[value="V03-03"]'); await p.tap(".lk-task .btn-primary");
     ok("只有选中的进组合", await p.until(() => { const t = document.querySelector(".lk-tray"); return !t.hidden && t.textContent.includes("钢笔淡彩") && t.textContent.includes("负空间") && !t.textContent.includes("哑光水粉"); }));
-    await p.tap('.lk-domains [data-d="craft"]'); ok("技法页列出 26 个库", (await p.$$(".lk-dir button")).length === 26);
+    await p.tap('.lk-domains [data-d="craft"]'); await p.tap('[data-door="pro"]'); ok("技法页列出 26 个库", (await p.$$(".lk-dir button")).length === 26);
     await p.tap('.lk-dir [data-l="C02"]'); await p.tap('[data-v="ways"]'); await p.until(() => document.querySelectorAll(".lk-results .lk-way").length === 14);
     await p.select('[data-facet="0"]', "固定"); await p.until(() => document.querySelectorAll(".lk-results .lk-way").length < 14); await p.select('[data-facet="1"]', "焦点");
     ok("固定机位加焦点只剩移焦", await p.until(() => { const r = [...document.querySelectorAll(".lk-results .lk-way b")]; return r.length === 1 && r[0].textContent === "移焦"; }));
@@ -226,7 +244,7 @@ const suites = {
   },
   // 说不清喜欢什么：一直都不对、换一组、撤回，最后只选留白
   async see() {
-    const p = await open("#looks"), out = arg("shots");
+    const p = await open("#looks?d=craft"), out = arg("shots");
     const shot = async (n) => { if (out) await p.screenshot({ path: `${out}/${n}.png`, fullPage: true }); };
     const ids = () => p.$$eval(".lk-see-row [data-id]", (n) => n.map((x) => x.dataset.id));
     const picked = () => p.$$eval('.lk-want [data-drop^="pick"]', (n) => n.map((x) => x.dataset.drop).join());
@@ -320,7 +338,7 @@ const suites = {
     const lanes = await p.$$eval(".lk-lanes", (n) => n.map((x) => x.getAttribute("aria-label"))); ok("音轨写明声音比画面早或晚", /鸟叫从 1.7/.test(lanes[1]) && /炉火从 0 到 4.6/.test(lanes[2]), lanes.join("|"));
     for (const n of [0, 1, 2]) { await p.tap(`[data-hear="${n}"]`); await wait(300); ok(`听第 ${n + 1} 种，只有一路声音`, (await loud()) === 1); }
     if (out) await (await p.$(".lk-media")).screenshot({ path: `${out}/38-声音桥.png` });
-    await p.goto(`${base}/#looks`); await wait(300); ok("离开就停", (await loud()) === 0); ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
+    await p.goto(`${base}/#looks`); await wait(300); await p.until(() => !document.querySelector(".lk-page")); ok("离开就停", (await loud()) === 0, String(await loud())); ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
     const q = await open("#looks?id=N283", 390, 844); await q.waitForSelector(".lk-cuts"); await wait(500);
     ok("窄屏不溢出", await q.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)); if (out) await q.screenshot({ path: `${out}/39-剪点-390.png`, fullPage: true }); await q.close();
   },
@@ -332,20 +350,20 @@ const suites = {
     const id = await q.$eval(".lk-card [data-copy]", (n) => n.dataset.copy);
     await (await q.$(".lk-card [data-copy]")).tap(); ok("触屏能复制", await q.until(() => window.__copied.length === 1));
     await (await q.$(".lk-card [data-fav]")).tap(); ok("触屏能收藏", await q.until(() => document.querySelector(".lk-card [data-fav]").getAttribute("aria-pressed") === "true")); await (await q.$(".lk-card [data-fav]")).tap(); await wait(200);
-    await (await q.$(".lk-card [data-peek]")).tap(); ok("触屏能播放预览", await q.until(() => document.querySelector(".lk-pic video")));
+    ok("触屏上画面自己会动", await q.until(() => document.querySelector(".lk-pic video"))); await q.evaluate(() => document.querySelector("[data-a=still]").click()); await q.until(() => document.querySelector(".lk-card [data-peek]")); await (await q.$(".lk-card [data-peek]")).tap(); ok("停住以后，触屏能单独播一个", await q.until(() => document.querySelector(".lk-pic video")));
     await (await q.$(".lk-card-main")).tap(); await q.waitForSelector(".lk-page h1"); await q.goBack(); await q.waitForSelector(".lk-card");
     ok("触屏返回后条件和位置还在", await q.until((x) => /l=V02/.test(location.hash) && /ready=previewable/.test(location.hash) && document.activeElement?.dataset.open === x, 5000, id));
     await q.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("不许")); }); await (await q.$(".lk-card [data-copy]")).tap();
     ok("复制失败时给出选中的文字", await q.until(() => { const t = document.querySelector(".lk-copy"); return t && t.value.length > 50 && t.selectionEnd === t.value.length; }));
     ok("没有报错", !q.errors.length, q.errors.join("|")); await q.close();
-    const p = await open("#looks"); await p.fill(".lk-ask input", "杂志感政策动画，不翻页，要有薄荷味"); await p.tap(".lk-ask .btn-primary");
+    const p = await open("#looks"); await p.fill(".lk-ask input", "杂志感政策动画，不翻页，要有薄荷味"); await p.tap(".lk-ask button");
     ok("没听懂的话照原样显示", await p.until(() => /没把握听懂.*要有薄荷味/.test(document.querySelector(".lk-heard")?.textContent || "")), await p.evaluate(() => document.querySelector(".lk-heard")?.textContent)); await p.close();
   },
   async taste() {
     const shots = arg("shots"), post = (b) => fetch(`${base}/api/looks/taste`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then((r) => r.json());
     const first = (p, n = 30) => p.$$eval(".lk-card [data-open]", (x, m) => x.slice(0, m).map((y) => y.dataset.open), n);
     await post({ do: "clear", confirm: true }); await post({ do: "switch", on: true });
-    const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length > 40); const basic = await first(p, 600); ok("没记喜好时是基础排序", !(await p.$(".lk-lean")));
+    const p = await open("#looks"); await p.until(() => document.querySelectorAll(".lk-card").length >= 36); await p.all(); const basic = await first(p, 600); ok("没记喜好时是基础排序", !(await p.$(".lk-lean")));
     const fav = basic[7]; await p.tap(`[data-fav="${fav}"]`); await p.until(async (x) => (await (await fetch("/api/looks")).json()).user.favorites.includes(x), 8000, fav); const saved = await p.evaluate(async () => (await (await fetch("/api/looks")).json()).user.favorites.join());
     await p.goto(`${base}/#looks?see=1`); await p.waitForSelector("[data-part]"); await p.tap("[data-part]"); await p.tap(".lk-parts [data-want]"); await p.tap('[data-a="always"]');
     ok("看图选的，要点了才会记", await p.until(() => document.querySelector("#ta-keep [name=row]:checked")) && (await post({ do: "page" })).items.length === 0); await p.tap("#ta-keep .btn-primary"); await p.until(() => !document.querySelector("#ta-keep"));
@@ -356,9 +374,9 @@ const suites = {
     ok("和作品里的相反时，写明先按哪条", await p.until((t) => document.querySelectorAll(".ta-list li").length === 2 && document.querySelector(".ta-list").textContent.includes(`「${t}」里不按这条，那里记的是色调：偏冷`), 8000, pid.title)); if (shots) await p.screenshot({ path: `${shots}/40-我的审美.png` });
     const score = (b) => post({ do: "rank", ...b }).then((r) => r.scores), hues = await score({}), cold = await score({ projectId: pid.id });
     await p.tap('[data-d="discover"]'); await p.until(() => document.querySelector(".lk-lean")); const liked = await first(p, 20); ok("逛的时候，偏暖的排在前面，并写明原因", liked.every((i) => hues[i] === 1) && /按你的喜好排：色调：偏暖/.test(await p.val(".lk-lean")), liked.join()); if (shots) await p.screenshot({ path: `${shots}/41-按喜好排.png` });
-    const q = await open(`#looks?pick=1&pid=${pid.id}`); await q.until(() => document.querySelector(".lk-lean")); const here = await first(q, 20); ok("在这部作品里，换成偏冷的在前", here.every((i) => cold[i] === 1 && !hues[i]) && /偏冷/.test(await q.val(".lk-lean")), here.join()); await q.close();
+    const q = await open(`#looks?pick=1&pid=${pid.id}`); await q.until(() => document.querySelector(".lk-lean")); await q.all(); const here = await first(q, 600), n = here.filter((i) => cold[i] === 1).length; ok("在这部作品里，偏冷的一个不漏排在最前", n > 0 && n < here.length && here.slice(0, n).every((i) => cold[i] === 1) && /偏冷/.test(await q.val(".lk-lean")), `${n} 个偏冷：${here.slice(0, n + 4).join()}`); await q.close();
     await p.fill("#lk-q", "水墨"); await p.until(() => /q=/.test(location.hash) && !document.querySelector(".lk-lean")); ok("搜索听搜索的，不按喜好重排", !(await p.$(".lk-lean"))); await p.fill("#lk-q", ""); await p.until(() => document.querySelector(".lk-lean"));
-    await p.tap('.lk-lean [data-a="taste"]'); await p.until(() => document.querySelector("[name=on]")); await p.tap("[name=on]"); await p.until(() => /现在是基础排序/.test(document.querySelector(".ta").textContent)); await p.tap('[data-d="discover"]'); await p.until(() => document.querySelectorAll(".lk-card").length > 40);
+    await p.tap('.lk-lean [data-a="taste"]'); await p.until(() => document.querySelector("[name=on]")); await p.tap("[name=on]"); await p.until(() => /现在是基础排序/.test(document.querySelector(".ta").textContent)); await p.tap('[data-d="discover"]'); await p.until(() => document.querySelectorAll(".lk-card").length >= 36); await p.all();
     ok("关掉以后，顺序和一开始完全一样", (await first(p, 600)).join() === basic.join() && !(await p.$(".lk-lean")));
     ok("收藏还在", (await p.evaluate(async () => (await (await fetch("/api/looks")).json()).user.favorites.join())) === saved);
     await p.goto(`${base}/#looks?d=mine&l=taste`); await p.until(() => document.querySelector('[data-a="clear"]')); await p.tap('[data-a="clear"]'); await p.until(() => document.querySelector("#modal-backdrop [data-yes]")); await p.tap("#modal-backdrop [data-yes]");
@@ -366,9 +384,42 @@ const suites = {
     ok("没有报错", !p.errors.length, p.errors.join("|")); await p.close();
     const m = await open("#looks?d=mine&l=taste", 390, 844); await m.until(() => document.querySelector(".ta")); ok("390 宽不溢出", await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await m.close();
   },
+  /** S35 放映室：同时播放、停住、返回定位、三个入口、三个版本、分类检验。 */
+  async room() {
+    const p = await open("#looks?d=craft&v=see", 1440, 900, "v2"), playing = () => p.$$eval("video", (r) => r.filter((x) => !x.paused).length), top = () => p.evaluate(() => Math.round(Math.max(0, ...[...document.querySelectorAll("*")].map((x) => x.scrollTop))));
+    await p.until(() => document.querySelectorAll(".lk-card").length >= 36); let max = 0; await p.mouse.move(800, 500);
+    for (let i = 0; i < 8; i++) { await p.mouse.wheel({ deltaY: 700 }); await wait(350); max = Math.max(max, await playing()); }
+    ok("画面自己动起来，同时不超过 6 个", max > 0 && max <= 6, String(max)); ok("往下看会接着放", (await p.$$(".lk-card")).length > 36);
+    const y = await top(), id = await p.evaluate(() => { const c = [...document.querySelectorAll("[data-open]")].find((x) => { const r = x.getBoundingClientRect(); return r.top > 100 && r.bottom < 850; }); c.click(); return c.dataset.open; });
+    await p.waitForSelector(".lk2-page h1"); await p.goBack(); await p.until(() => document.querySelectorAll(".lk-card").length > 36); await wait(500); ok("从详情返回，停在原来的位置", Math.abs((await top()) - y) < 150, `${id} ${y} → ${await top()}`);
+    await p.mouse.move(5, 5); await p.tap("[data-a=still]"); await wait(400); ok("能全部停住", (await playing()) === 0); await p.tap("[data-a=still]");
+    await p.tap("[data-feel]"); ok("按看到的样子筛", await p.until(() => /f=/.test(location.hash) && document.querySelector('.lk-feel [aria-pressed="true"]')), await p.evaluate(() => location.hash));
+    await p.tap('[data-door="want"]'); await p.until(() => document.querySelector("[data-w]")); await p.tap('[data-w="join"]'); ok("按想要的效果找，先看画面再看做法", await p.until(() => document.querySelectorAll(".lk-want-wall .lk-card").length > 3 && document.querySelectorAll(".lk-ways .lk-way").length > 1));
+    await p.tap('[data-door="pro"]'); await p.until(() => document.querySelector(".lk-audit")); await p.tap(".lk-audit summary"); ok("分类检验照实写还没验证", await p.until(() => /建议 500 件.*还没有验证过/.test(document.querySelector(".lk-audit").textContent)));
+    ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
+    const q = await open("#looks?id=E014", 1440, 900, "v2"); await q.until(() => document.querySelector("[data-ver]"));
+    ok("技法有三个版本", (await q.$$eval("[data-ver]", (n) => n.map((x) => x.dataset.ver))).join() === "principle,applied,film");
+    await q.focus('[data-ver="film"]'); await q.keyboard.press("Enter"); ok("缺的写明缺什么，焦点不丢", await q.until(() => /还没找到/.test(document.querySelector("#lk2-primary-stage").textContent) && document.activeElement.dataset.ver === "film")); await q.close();
+    const s = await open("#looks?id=S056", 1440, 900, "v2"); ok("风格分三层", (await s.$$eval("[data-ver]", (n) => n.map((x) => x.dataset.ver))).join() === "watch,read,make"); ok("新详情没有报错", !s.errors.length, s.errors.join(" | ")); await s.close();
+    for (const [w, h] of [[1024, 768], [390, 844]]) for (const x of ["#looks", "#looks?d=craft&v=see", "#looks?d=front", "#looks?d=front&l=works", "#looks?id=S056"]) { const n = await open(x, w, h, "v2"); await wait(700); ok(`${x} ${w} 宽不溢出`, await n.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await n.close(); }
+  },
+  /** 从喜欢到用上：最多 4 步，能撤销；做不出来的记成缺口。 */
+  async like() {
+    const p = await open("#looks?id=E061", 1440, 900, "v2"), outside = []; p.on("request", (r) => /^https?:/.test(r.url()) && !r.url().startsWith(base) && outside.push(r.url()));
+    await p.until(() => document.querySelector("[data-act=like]")); await wait(800); await p.focus("[data-act=like]"); await p.keyboard.press("Enter"); await p.waitForSelector(".lk-like-ask");
+    let kept = true; for (let i = 0; i < 16; i++) { await p.keyboard.press("Tab"); kept &&= await p.evaluate(() => Boolean(document.activeElement.closest(".modal-dialog"))); } ok("键盘不会跑出弹层", kept);
+    await p.tap(".lk-like-ask .btn-primary"); ok("什么都没选就提示", await p.until(() => document.querySelector(".lk-like .lk-msg").textContent));
+    await p.tap('.lk-like-parts input[value="transition"]'); await p.tap(".lk-like-ask .btn-primary"); ok("列出能做出来的样片，自己排第一", await p.until(() => document.querySelectorAll(".lk-like-side li").length > 1 && document.querySelector(".lk-like-side input:checked").value === "E061"));
+    await p.fill(".lk-like [name=own]", "雨停之前，先别急着走"); await p.tap(".lk-like-side form .btn"); await p.tap(".lk-like [data-k=use]"); await p.waitForSelector("#lk-pid");
+    const pid = await p.$eval("#lk-pid", (n) => [...n.options].map((x) => x.value).find(Boolean)); await p.select("#lk-pid", pid); ok("写入前先看会改什么", await p.until(() => document.querySelector("#lk-diff")?.textContent.includes("甩镜横扫")));
+    await p.until(() => !document.querySelector(".lk-apply [data-a=go]").disabled); await p.tap(".lk-apply [data-a=go]"); ok("加进作品", await p.until(() => document.querySelector(".lk-state")?.textContent.includes("甩镜横扫"))); await p.tap(".lk-state [data-a=undo]"); ok("能撤销", await p.until(() => !document.querySelector(".lk-state")?.textContent.includes("甩镜横扫")));
+    ok("全程没有连外站", !outside.length, outside[0]); ok("没有报错", !p.errors.length, p.errors.join(" | ")); await p.close();
+    const q = await open("#looks?id=N008", 1440, 900, "v2"); await q.until(() => document.querySelector("[data-act=like]")); await q.tap("[data-act=like]"); await q.waitForSelector(".lk-like-ask"); await q.tap('.lk-like-parts input[value="sound"]'); await q.tap(".lk-like-ask .btn-primary");
+    ok("做不出来就照实说，并记下来", await q.until(() => /现在还做不出这个/.test(document.querySelector(".lk-like")?.textContent || ""))); await q.tap("[data-k=unwant]"); ok("可以不记", await q.until(() => !document.querySelector(".lk-like"))); await q.close();
+  },
   async find() {
     for (const [say, hit] of [["我想找一个镜头不断向前穿越的效果", "S207"], ["我需要适合产品功能介绍的高级转场", ""], ["我想让数据像比赛一样动态变化", "S201"], ["我只想借鉴某种镜头推进方式", ""]]) {
-      const p = await open("#looks"); await p.fill(".lk-ask textarea, .lk-ask input", say); await p.tap(".lk-ask .btn-primary, .lk-ask button");
+      const p = await open("#looks"); await p.fill(".lk-ask textarea, .lk-ask input", say); await p.tap(".lk-ask button");
       const got = await p.until(() => document.querySelectorAll(".lk-three [data-open]").length > 0); await wait(600);
       const ids = await p.$$eval(".lk-three [data-open], .lk-also [data-open]", (n) => [...new Set(n.map((x) => x.dataset.open))]);
       ok(`“${say}”有结果`, got && (!hit || ids.slice(0, 6).includes(hit)), ids.slice(0, 6).join(" "));

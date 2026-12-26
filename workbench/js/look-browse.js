@@ -183,7 +183,7 @@ export function discover(v, dialogs) {
     }
     const [main, side] = scope(), full = main.filter((i) => data.samples[i.id]).length, ai = main.filter((i) => i.cover?.ai).length;
     count.textContent = atHome() ? "" : [`${main.length} 条`, full && `${full} 条有完整样片`, ai && `${ai} 条有 AI 示例`, extra?.unknown && `${extra.unknown} 条没有标注，没有列出来`].filter(Boolean).join("，");
-    if (tasted() && main.length && !atHome()) count.insertAdjacentHTML("beforeend", `<span class="lk-lean">按你的喜好排：${data.taste.used.map(esc).join("、")} <button type="button" class="lk-link" data-a="taste">改</button></span>`);
+    if (tasted() && main.length) count.insertAdjacentHTML("beforeend", `<span class="lk-lean">按你的喜好排：${data.taste.used.map(esc).join("、")} <button type="button" class="lk-link" data-a="taste">改</button></span>`);
     m.order = [...main, ...side].map((i) => i.id);
     const [text, act] = main.length || side.length ? ["", ""] : none();
     if (m.d === "mine" && m.l === "own" && main.length) count.insertAdjacentHTML("beforeend", ` <button type="button" class="lk-link" data-a="asset">再写一条</button>`);
@@ -281,7 +281,7 @@ export function discover(v, dialogs) {
     if (a === "still") { setStill(!isStill()); draw(); return $("[data-a=still]")?.focus(); }
     if (a === "more") { m.more = !m.more; b.setAttribute("aria-expanded", m.more); return chrome(); }
     if (a === "clear") { FILTERS.forEach(([k]) => { m[k] = []; }); if (m.marks) { m.marks = ""; return lookup(); } return redraw(); }
-    if (a === "tasks") { m.allTasks = true; return drawTasks($(".lk-tasks"), v); }
+    if (a === "tasks") { m.allTasks = true; return drawTasks($(".lk-taskbar")?.parentElement || $(".lk-tasks"), v); }
     if (a === "nofacet") { m.f = ["", "", ""]; return redraw(); }
     if (a === "noq") { input.value = ""; return lookup(); }
     if (a === "retry") return draw();

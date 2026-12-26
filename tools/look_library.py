@@ -682,7 +682,8 @@ def tech_demos(root: Path, a: dict[str, Any]) -> list[dict[str, Any]]:
 def sample_sha(root: Path, sample_id: str) -> str:
     """样片代码摘要（含运行时与依赖的动效模块）；代码变了，旧的验证证据自动失效。"""
     folder = base(root) / "samples"
-    m = samples(root).get(sample_id) or shows(root).get(sample_id) or {}
+    # 只读这一个样片的清单：列表页一次要算上百个，每次都翻全部清单会慢
+    m = (read_json(folder / sample_id / "manifest.json", {}) or {}) if ID_RE.fullmatch(sample_id) or SHOW_RE.fullmatch(sample_id) else {}
     h = hashlib.sha256()
     own = [f"_runtime/{v}.js" for v in m.get("vendor") or [] if v in ("draw", "three", "gl")]  # 仓库自带的公用脚本也算样片代码
     for rel in ("_runtime/runtime.js", *own, *[f"{x}/effect.js" for x in m.get("uses") or []], f"{sample_id}/sample.js", f"{sample_id}/effect.js"):

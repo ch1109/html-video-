@@ -39,9 +39,11 @@ export async function mountLooks(host, ctx, env) {
   const guard = new MutationObserver(() => { if (!host.isConnected || !host.querySelector(".lk")) { host.lkCleanup?.(); } });
   cleanups.push(() => guard.disconnect());
   host.innerHTML = `<div class="lk"><div class="loading-state">正在打开…</div></div>`;
+  const shell = host.firstElementChild; // 切页时容器还是同一个，要看自己这块还在不在；晚到的旧页不能盖住新页
   const data = await looks.list({ pid: env.pid });
-  if (!host.isConnected) return;
+  if (!shell.isConnected) return;
   await adoptOldFavorites(data);
+  if (!shell.isConnected) return;
   const root = document.createElement("div");
   root.className = `lk${env.embedded ? " lk-embedded" : ""}`;
   root.innerHTML = `<div class="lk-body"></div><aside class="lk-tray" aria-label="当前组合" hidden></aside>`;

@@ -251,7 +251,7 @@ const suites = {
     const odd = p.errors.filter((x) => !/INCOMPLETE/.test(x)); ok("没有报错", !odd.length, odd.join(" | ")); await p.setViewport({ width: 390, height: 844 }); await wait(400); ok("手机宽度不溢出", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await p.shot("19-试做-390"); await p.close();
   },
   async front() {
-    const p = await open("#looks?d=front"); ok("前沿先看到三个专题", await p.until(() => document.querySelectorAll(".fr-topics [data-front^=FT]").length >= 3)); await p.shot("20-前沿");
+    const p = await open("#looks?d=front"); ok("十个专题都在，有作品的排前面，没作品的说明还在找", await p.until(() => document.querySelectorAll(".fr-topics [data-front^=FT]").length >= 1 && document.querySelectorAll("[data-front^=FT]").length === 10 && /作品还在找/.test(document.querySelector(".fr-soon")?.textContent || ""))); await p.shot("20-前沿");
     await p.tap("[data-front=FT-aifilm]"); ok("专题先回答哪里值得借、换成我的怎么做", await p.until(() => { const h = [...document.querySelectorAll(".fr-sec h2")].map((x) => x.textContent); return /值得借/.test(h[0]) && /我的题材/.test(h[1]); }));
     ok("没看过成片会写明", /没有看到成片/.test(await p.text(".fr"))); ok("配图写明不是原作画面", await p.evaluate(() => [...document.querySelectorAll(".fr-pic figcaption")].every((x) => /不是原作画面/.test(x.textContent))));
     const demo = await p.evaluate(async () => { const v = document.querySelector(".fr-yours video"); const idle = v.preload === "none" && v.paused; await v.play(); await new Promise((r) => setTimeout(r, 500)); const run = v.currentTime > 0.1 && v.videoWidth === 1280; v.pause(); return idle && run; }); ok("示意短片不自动播放，点了能放", demo);
