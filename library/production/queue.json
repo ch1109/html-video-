@@ -89,6 +89,11 @@
       "name": "词条考据",
       "priority": "高",
       "open": true
+    },
+    "36": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -2818,6 +2823,245 @@
           "target": "W0365",
           "name": "针孔摄影",
           "sub": "G02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3601",
+      "batch": 36,
+      "type": "term",
+      "lib": "",
+      "title": "数字影像美学",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0366",
+          "name": "CCD 数码相机",
+          "sub": "G03"
+        },
+        {
+          "target": "W0367",
+          "name": "早期数码摄影",
+          "sub": "G03"
+        },
+        {
+          "target": "W0368",
+          "name": "DV 影像",
+          "sub": "G03"
+        },
+        {
+          "target": "W0369",
+          "name": "VHS 录像带",
+          "sub": "G03"
+        },
+        {
+          "target": "W0370",
+          "name": "监控影像",
+          "sub": "G03"
+        },
+        {
+          "target": "W0371",
+          "name": "手机直拍",
+          "sub": "G03"
+        },
+        {
+          "target": "W0372",
+          "name": "数字直闪",
+          "sub": "G03"
+        },
+        {
+          "target": "W0373",
+          "name": "高动态范围影像",
+          "sub": "G03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3602",
+      "batch": 36,
+      "type": "term",
+      "lib": "",
+      "title": "数字影像美学",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0374",
+          "name": "低保真影像",
+          "sub": "G03"
+        },
+        {
+          "target": "W0375",
+          "name": "数字噪点",
+          "sub": "G03"
+        },
+        {
+          "target": "W0376",
+          "name": "热成像",
+          "sub": "G03"
+        },
+        {
+          "target": "W0377",
+          "name": "夜视影像",
+          "sub": "G03"
+        },
+        {
+          "target": "W0378",
+          "name": "鱼眼摄影",
+          "sub": "G03"
+        },
+        {
+          "target": "W0379",
+          "name": "移轴微缩",
+          "sub": "G03"
+        },
+        {
+          "target": "W0380",
+          "name": "多重曝光",
+          "sub": "G03"
+        },
+        {
+          "target": "W0381",
+          "name": "长曝光",
+          "sub": "G03"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3603",
+      "batch": 36,
+      "type": "term",
+      "lib": "",
+      "title": "写实与模拟渲染、风格化三维",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0382",
+          "name": "照片级写实渲染",
+          "sub": "H01"
+        },
+        {
+          "target": "W0383",
+          "name": "电影级写实渲染",
+          "sub": "H01"
+        },
+        {
+          "target": "W0384",
+          "name": "产品级渲染",
+          "sub": "H01"
+        },
+        {
+          "target": "W0385",
+          "name": "建筑可视化",
+          "sub": "H01"
+        },
+        {
+          "target": "W0386",
+          "name": "微距材质渲染",
+          "sub": "H01"
+        },
+        {
+          "target": "W0387",
+          "name": "微缩模型渲染",
+          "sub": "H01"
+        },
+        {
+          "target": "W0388",
+          "name": "棚拍模拟渲染",
+          "sub": "H01"
+        },
+        {
+          "target": "W0389",
+          "name": "卡通三维",
+          "sub": "H02"
+        },
+        {
+          "target": "W0390",
+          "name": "黏土三维",
+          "sub": "H02"
+        },
+        {
+          "target": "W0391",
+          "name": "软陶三维",
+          "sub": "H02"
+        },
+        {
+          "target": "W0392",
+          "name": "毛绒三维",
+          "sub": "H02"
+        },
+        {
+          "target": "W0393",
+          "name": "塑料玩具",
+          "sub": "H02"
+        },
+        {
+          "target": "W0394",
+          "name": "搪胶玩具",
+          "sub": "H02"
+        },
+        {
+          "target": "W0395",
+          "name": "树脂手办",
+          "sub": "H02"
+        },
+        {
+          "target": "W0396",
+          "name": "充气造型",
+          "sub": "H02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G3604",
+      "batch": 36,
+      "type": "term",
+      "lib": "",
+      "title": "风格化三维",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0397",
+          "name": "软糖质感",
+          "sub": "H02"
+        },
+        {
+          "target": "W0398",
+          "name": "玻璃质感",
+          "sub": "H02"
+        },
+        {
+          "target": "W0399",
+          "name": "金属质感",
+          "sub": "H02"
+        },
+        {
+          "target": "W0400",
+          "name": "体素艺术",
+          "sub": "H02"
+        },
+        {
+          "target": "W0401",
+          "name": "等距三维",
+          "sub": "H02"
+        },
+        {
+          "target": "W0402",
+          "name": "微缩景观",
+          "sub": "H02"
+        },
+        {
+          "target": "W0403",
+          "name": "白模渲染",
+          "sub": "H02"
+        },
+        {
+          "target": "W0404",
+          "name": "纸艺三维",
+          "sub": "H02"
         }
       ],
       "who": "Antigravity"
