@@ -234,6 +234,16 @@
       "state": "accepted",
       "kind": "research",
       "at": "2026-12-26T23:07:17"
+    },
+    "F04-2": {
+      "state": "accepted",
+      "kind": "terms",
+      "at": "2026-12-26T23:21:15"
+    },
+    "F14-2": {
+      "state": "accepted",
+      "kind": "terms",
+      "at": "2026-12-26T23:21:15"
     }
   },
   "items": {
@@ -1388,6 +1398,34 @@
         }
       ],
       "at": "2026-12-26T23:07:17"
+    },
+    "F04-2/04": {
+      "task": "F04-2",
+      "kind": "terms",
+      "field": "04",
+      "digest": "19796b2cebe7974ceafd8bded7e71362b0eaa1d9f0c6c7d288632e9ebb4d1211",
+      "files": [
+        {
+          "path": "library/atlas/04.json",
+          "sha": "78d5c581894327c4f1d795e148dc98239019c073ae7e3697adc607d8cdcd3858",
+          "before": "library/production/rolled-back/ft-F04-2-20261226232115/library/atlas/04.json"
+        }
+      ],
+      "at": "2026-12-26T23:21:15"
+    },
+    "F14-2/14": {
+      "task": "F14-2",
+      "kind": "terms",
+      "field": "14",
+      "digest": "a0a84f1c7850a58d62f4bf8b0e9b4fd214b79ad7453b15f8154a5f78c0c574d0",
+      "files": [
+        {
+          "path": "library/atlas/14.json",
+          "sha": "91826226519effcaf1255a205d83528c61d0b7b9b032189324fa96c3719b166f",
+          "before": "library/production/rolled-back/ft-F14-2-20261226232115/library/atlas/14.json"
+        }
+      ],
+      "at": "2026-12-26T23:21:15"
     }
   }
 }
