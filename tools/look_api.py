@@ -81,7 +81,7 @@ def tests(root: Path) -> list[dict[str, Any]]:
     return lib.read_json(lib.base(root) / "tests.json", []) or []
 
 
-def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
+def detail(root: Path, aid: str, revision: int | None = None, *, view: str = "", entry: str = "") -> dict[str, Any]:
     a = lib.get(root, aid, revision)
     every = lib.load_all(root)
     m = lib.samples(root).get(aid)
@@ -111,7 +111,7 @@ def detail(root: Path, aid: str, revision: int | None = None) -> dict[str, Any]:
     a["place"] = tax.place(root, a)
     a["entries"] = cat.for_asset(root, aid)
     from tools import look_pages
-    return {"page": look_pages.build(root, aid) if revision is None else None, "asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "codeFacts": look_web.facts(code) if code else None, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
+    return {"page": look_pages.build(root, aid, view=view, entry=entry) if revision is None else None, "asset": a, "place": tax.place(root, a), "files": media.view(root, aid), "cited": cited, "refs": label(list(dict.fromkeys(i for g in spec.get("segments") or [] for i in g["refs"]))), "codeFacts": look_web.facts(code) if code else None, "hasCode": bool(code), "states": lib.states(root, a), "stateNames": lib.STATE_NAMES, "facets": rec.facets(root).get(aid),
             "history": [{k: r.get(k) for k in ("revision", "at", "by", "basis", "note")} | {"fields": list(r["patch"])} for r in lib.revisions(root, aid)],
             "sample": _wall(root, m) if m else None,
             "live": {**_wall(root, live), "sketch": bool(live.get("sketch")), "sharp": live.get("scale", 3) > 1, "from": s["shown"], "vendor": live.get("tech") or []} if live and (live.get("sketch") or s["shown"] != aid) else None,

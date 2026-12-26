@@ -22,7 +22,9 @@ TEXTS = {"enName": 60, "definition": 200, "fitLimit": 120, "whyItWorks": 400, "g
 LISTS = {"fitTasks": (6, 40), "howToMake": (8, 200), "commonPitfalls": (8, 160)}
 CASE = {"title": 40, "shortTitle": 12, "topicTag": 12, "storyNote": 240, "highlights": 60, "variantLabel": 12, "diffSummary": 120}
 COMPARE = {"title": 20, "subtitle": 40, "fixedNote": 200, "commonPoint": 200}
-FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", *TEXTS, *LISTS}
+FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", "views", "camera", "story", *TEXTS, *LISTS}
+# 机位示意画哪一种。只说明谁在动，不代表实测轨迹
+CAMERAS = {"orbit": "机位绕着主体走", "push": "机位往前靠", "pull": "机位往后退", "truck": "机位平着移", "pan": "机位不动，镜头转向", "zoom": "机位不动，焦距在变", "focus": "机位不动，焦点在变", "static": "机位不动，动的是主体"}
 # 写了等于没写的定义
 HOLLOW = re.compile(r"通过.{0,12}(视觉语言|结构层次)|降低观众理解成本|商业科普与短片表达|可并排对比核心规律")
 _CACHE: dict[str, tuple[Any, dict[str, dict[str, Any]]]] = {}
@@ -71,12 +73,47 @@ def _case(root: Path, raw: Any, name: str) -> dict[str, Any]:
         if not all(isinstance(s.get(k), (int, float)) for k in ("start", "end")) or not 0 <= s["start"] <= s["end"]:
             raise _bad(f"{name}的关键段起止秒数不对")
         segs.append({"start": s["start"], "end": s["end"], "label": _str(s.get("label"), "关键段", 16)})
+    if c := raw.get("cut"):
+        nums = [c.get("at"), c.get("sound", c.get("at"))]
+        total = (_media(root, out["media"]) or {}).get("duration")
+        if not all(isinstance(x, (int, float)) and 0 < x < (total or 1e9) for x in nums):
+            raise _bad(f"{name}的切点要在片子里面，不能在开头或结尾")
+        out["cut"] = {"at": nums[0], "sound": nums[1], "note": _str(c.get("note"), "切点说明", 80)}
     traits = []
     for t in raw.get("traits") or []:
         if t.get("dim") not in lib.DIMS:
             raise _bad(f"{name}的特点维度只认：{'、'.join(lib.DIMS.values())}")
         traits.append({"dim": t["dim"], "label": _str(t.get("label"), "特点名", 20), "value": _str(t.get("value"), "特点说明", 160), "scope": _str(t.get("scope"), "适用范围", 30)})
     return {**out, "segments": segs, "traits": traits}
+
+
+def _story(raw: dict[str, Any]) -> dict[str, Any]:
+    """同一件事的几种讲法。事实只写一份，每种讲法只改先后，不许多出新事实。"""
+    facts = {str(f.get("id") or ""): _str(f.get("text"), "事实", 80) for f in raw.get("facts") or []}
+    rows = []
+    for v in raw.get("versions") or []:
+        beats = [{"fact": b.get("fact") or "", "role": _str(b.get("role"), "这一步的作用", 20), "say": _str(b.get("say"), "这一步怎么说", 100)} for b in v.get("beats") or []]
+        if odd := [b["fact"] for b in beats if b["fact"] and b["fact"] not in facts]:
+            raise _bad(f"讲法里有没列出的事实：{odd[0]}")
+        if {b["fact"] for b in beats} - {""} != set(facts):
+            raise _bad(f"讲法“{v.get('title')}”没有把同样的事实讲全，不能拿来比")
+        if not KEY.fullmatch(str(v.get("id") or "")) or not beats:
+            raise _bad("每种讲法要有英文小写编号和步骤")
+        rows.append({"id": v["id"], "title": _str(v.get("title"), "讲法名", 16), "line": _str(v.get("line"), "讲法说明", 80), "beats": beats})
+    if len(facts) < 2 or len(rows) < 2:
+        raise _bad("叙事对照至少要两件事实、两种讲法")
+    return {"topic": _str(raw.get("topic"), "题目", 40), "facts": [{"id": k, "text": t} for k, t in facts.items()], "versions": rows}
+
+
+def _views(raw: dict[str, Any], ids: list[str]) -> dict[str, Any]:
+    """另外能从哪些角度看，每个角度先看哪个画面、哪一段、注意什么。"""
+    from tools import look_views
+    out = {}
+    for k, x in raw.items():
+        if k not in look_views.TYPES or x.get("case") and x["case"] not in ids:
+            raise _bad(f"角度 {k} 写错了，或者指向的画面不存在")
+        out[k] = {"case": x.get("case") or "", **({"seg": int(x["seg"])} if x.get("seg") is not None else {}), "line": _str(x.get("line"), "这个角度看什么", 80)}
+    return out
 
 
 def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
@@ -114,6 +151,18 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
         out["soundLab"] = {"scenes": [str(x) for x in lab.get("scenes") or []], "tracks": [{"id": lib.get(root, t.get("id"))["id"], "note": _str(t.get("note"), "声音说明", 40)} for t in lab.get("tracks") or []]}
         if lost := [x for x in out["soundLab"]["scenes"] if not MEDIA.fullmatch(x) or not _media(root, x)]:
             raise _bad(f"配声音的画面不存在：{lost[0]}")
+        if hits := {k: v for k, v in (lab.get("hits") or {}).items()}:
+            if set(hits) - set(out["soundLab"]["scenes"]) or not all(isinstance(v, (int, float)) and v >= 0 for v in hits.values()):
+                raise _bad("动作点要写在配声音的画面上，用秒数")
+            out["soundLab"]["hits"] = hits
+    if x := raw.get("camera"):
+        if x.get("kind") not in CAMERAS:
+            raise _bad(f"机位只认：{'、'.join(CAMERAS)}")
+        out["camera"] = {"kind": x["kind"], "note": _str(x.get("note"), "机位说明", 120)}
+    if x := raw.get("story"):
+        out["story"] = _story(x)
+    if x := raw.get("views"):
+        out["views"] = _views(x, ids)
     return {**out, **{k: raw[k] for k in ("by", "at", "sourceKey") if raw.get(k)}}
 
 
@@ -275,7 +324,8 @@ def sound(root: Path, a: dict[str, Any], plan: dict[str, Any] | None) -> dict[st
     for ref in (plan or {}).get("scenes") or []:
         if m := _media(root, ref):
             sid = m["styleId"]
-            scenes.append({"id": sid, "name": every[sid]["name"], "url": m["videoUrl"], "poster": m["posterUrl"]})
+            hit = (plan.get("hits") or {}).get(ref)
+            scenes.append({"id": sid, "name": every[sid]["name"], "url": m["videoUrl"], "poster": m["posterUrl"], "duration": m["duration"], **({"hit": hit} if hit is not None else {})})
     return {"tracks": tracks, "scenes": scenes}
 
 
@@ -285,8 +335,8 @@ def words(a: dict[str, Any], spec: dict[str, Any], names: dict[str, str]) -> dic
             "detail": [[names.get(k, k), v] for k, v in (spec.get("detail") or {}).items()][:6]}
 
 
-def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
-    from tools import look_resolve, look_slots as slots, look_works as works
+def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None, *, view: str = "", entry: str = "") -> dict[str, Any]:
+    from tools import look_resolve, look_slots as slots, look_views as views, look_works as works
     a = (every or lib.load_all(root))[aid]
     spec = look_resolve.filled(root, a).get("spec") or {}
     p, place = load(root, aid), tax.place(root, a)
@@ -328,8 +378,9 @@ def build(root: Path, aid: str, every: dict[str, dict[str, Any]] | None = None) 
         "traits": [{"dim": d, "label": lib.DIMS[d], "value": x, "scope": ""} for d, x in (spec.get("dims") or {}).items()],
         "cases": cases, "variants": variants, "nearStyles": close, "comparisons": compare,
         "soundLab": lab, "text": None if cases else words(a, spec, (libs.get(place["lib"]) or {}).get("detail") or {}),
-        "slots": slots.of(root, aid),
+        "slots": slots.of(root, aid), "views": p.get("views") or {}, "story": p.get("story"), "camera": {**p["camera"], "name": CAMERAS[p["camera"]["kind"]]} if p.get("camera") else None,
     }
+    out["view"] = views.resolve(root, a, out, lib.samples(root).get(aid), view=view, entry=entry)
     need = {"definition": "一句话定义", "coreTraits": "看得出的特点", "whyItWorks": "为什么有效", "howToMake": "怎么做", "commonPitfalls": "常见失败"}
     out["blank"] = [n for k, n in need.items() if not out[k]]
     return out
