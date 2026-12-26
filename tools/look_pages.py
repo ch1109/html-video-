@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,7 @@ TEXTS = {"enName": 60, "definition": 200, "fitLimit": 120, "whyItWorks": 400, "g
 LISTS = {"fitTasks": (6, 40), "howToMake": (8, 200), "commonPitfalls": (8, 160)}
 CASE = {"title": 40, "shortTitle": 12, "topicTag": 12, "storyNote": 240, "highlights": 60, "variantLabel": 12, "diffSummary": 120}
 COMPARE = {"title": 20, "subtitle": 40, "fixedNote": 200, "commonPoint": 200}
+SYNC_MODES = ("independent", "same_start", "same_timeline", "anchor")
 FIELDS = {"v", "id", "by", "at", "sourceKey", "coreTraits", "cases", "variants", "nearStyles", "comparisons", "soundLab", "views", "camera", "story", *TEXTS, *LISTS}
 # 机位示意画哪一种。只说明谁在动，不代表实测轨迹
 CAMERAS = {"orbit": "机位绕着主体走", "push": "机位往前靠", "pull": "机位往后退", "truck": "机位平着移", "pan": "机位不动，镜头转向", "zoom": "机位不动，焦距在变", "focus": "机位不动，焦点在变", "static": "机位不动，动的是主体"}
@@ -155,6 +157,27 @@ def _views(raw: dict[str, Any], ids: list[str]) -> dict[str, Any]:
     return out
 
 
+def _finite_nonneg(v: Any) -> bool:
+    return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and v >= 0
+
+
+def _clean_anchors(raw: Any, cid: str, pic_a: dict[str, Any], pic_b: dict[str, Any]) -> dict[str, float]:
+    """校验对照台双路锚点秒数，排除 bool、负数与超出已知视频时长的值。"""
+    if not isinstance(raw, dict) or set(raw) != {"a", "b"}:
+        raise _bad(f"对照 {cid} 的 anchors 必须包含且仅包含 a、b 两个秒数字段")
+    out: dict[str, float] = {}
+    for key, pic in (("a", pic_a), ("b", pic_b)):
+        val = raw[key]
+        if not _finite_nonneg(val):
+            raise _bad(f"对照 {cid} 的锚点 {key} 必须是非负有效数字")
+        fval = float(val)
+        dur = (pic or {}).get("duration")
+        if not isinstance(dur, bool) and isinstance(dur, (int, float)) and math.isfinite(dur) and dur > 0 and fval > float(dur):
+            raise _bad(f"对照 {cid} 的锚点 {key}={fval:g} 超出视频时长 {float(dur):g} 秒")
+        out[key] = fval
+    return out
+
+
 def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
     a = lib.get(root, raw.get("id"))
     if odd := set(raw) - FIELDS:
@@ -182,8 +205,18 @@ def clean(root: Path, raw: dict[str, Any]) -> dict[str, Any]:
         size = {(pics[i].get("width"), pics[i].get("height")) for i in near}
         if c.get("aligned") and (len(size) != 1 or any(pics[i]["mediaType"] != "image" for i in near)):
             raise _bad(f"对照 {c['id']} 说是像素对齐，但几张图尺寸不同")
-        rows.append({"id": c["id"], **{k: _str(c.get(k), f"对照的 {k}", n) for k, n in COMPARE.items() if c.get(k)}, "defaultA": c["defaultA"], "defaultB": c["defaultB"], "aligned": bool(c.get("aligned")),
-                     "diffPoints": [_str(x, "差异", 120) for x in (c.get("diffPoints") or [])[:4]], "candidatesB": c.get("candidatesB") or [c["defaultB"]]})
+        row = {"id": c["id"], **{k: _str(c.get(k), f"对照的 {k}", n) for k, n in COMPARE.items() if c.get(k)}, "defaultA": c["defaultA"], "defaultB": c["defaultB"], "aligned": bool(c.get("aligned")),
+               "diffPoints": [_str(x, "差异", 120) for x in (c.get("diffPoints") or [])[:4]], "candidatesB": c.get("candidatesB") or [c["defaultB"]]}
+        if "syncMode" in c and c.get("syncMode") is not None:
+            mode = c.get("syncMode")
+            if mode not in SYNC_MODES:
+                raise _bad(f"对照 {c['id']} 的 syncMode 只认：{'、'.join(SYNC_MODES)}")
+            row["syncMode"] = mode
+        if "anchors" in c and c.get("anchors") is not None:
+            row["anchors"] = _clean_anchors(c.get("anchors"), c["id"], pics[c["defaultA"]], pics[c["defaultB"]])
+        if row.get("syncMode") == "anchor" and "anchors" not in row:
+            raise _bad(f"对照 {c['id']} 使用 anchor 模式，必须提供 anchors（a、b 秒数）")
+        rows.append(row)
     if rows:
         out["comparisons"] = rows
     if lab := raw.get("soundLab"):

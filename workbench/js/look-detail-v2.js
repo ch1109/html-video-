@@ -75,7 +75,10 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
   function selection() {
     const m = store.getSelectionMode(), adopted = state.adoptedCaseId ? findProfileCase(profile, state.adoptedCaseId) : null, x = (attr, name) => `<button type="button" ${attr} aria-label="去掉${esc(name)}">×</button>`, chips = [];
     if (state.includeWholeStyle) chips.push(`<span class="lk2-sel-chip is-whole">整套规律${adopted ? `，参考「${esc(adopted.shortTitle || adopted.title)}」` : ""}${x('data-sel="drop-whole"', "整套规律")}</span>`);
-    state.selectedTraits.forEach((t) => chips.push(`<span class="lk2-sel-chip is-trait">${esc(t.caseName)}的${esc(t.label || t.dimLabel)}${x(`data-rm-trait="${esc(t.id)}"`, t.label)}</span>`));
+    state.selectedTraits.forEach((t) => {
+      const rangeTxt = t.clipRange ? `（${t.clipRange[0]}–${t.clipRange[1]} 秒）` : "";
+      chips.push(`<span class="lk2-sel-chip is-trait">${esc(t.caseName)}的${esc(t.label || t.dimLabel)}${esc(rangeTxt)}${x(`data-rm-trait="${esc(t.id)}"`, t.label)}</span>`);
+    });
     state.locks.forEach((l) => chips.push(`<span class="lk2-sel-chip is-lock">锁住：${esc(l.label)}${x(`data-unlock="${esc(l.dim)}"`, `${l.label}的锁`)}</span>`));
     return `<div class="lk2-sel-box mode-${m}" data-testid="lk2-selection"><span class="lk2-eyebrow">${m === "partial" ? "已选用，只带走这几项" : "已选用"}</span>
       <div class="lk2-sel-chips">${chips.join("") || `<span class="lk2-meta-text">还没选</span>`}${state.includeWholeStyle ? "" : `<button type="button" class="lk2-link" data-sel="add-whole">加回整套规律</button>`}${state.undoStack.length ? `<button type="button" class="lk2-link" data-sel="undo">撤销</button>` : ""}</div></div>`;
@@ -199,7 +202,7 @@ export async function detailViewV2(v, id, { fallbackLegacy } = {}) {
     apply: use, copy: () => box.copyPrompt(), like, compare: (b) => { store.openCompare(profile.comparisons[0]?.id, null, null, b); top(); },
     try() { state.viewingCaseId = ownCase().id; state.stageMode = "live"; stage(); redo(); document.querySelector(".lk-params :is(input,textarea,select)")?.focus({ preventScroll: true }); const el = body.querySelector("#lk2-primary-stage"); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: smooth() }); },
     fav: () => store.toggleStyleFav(data), favcase: () => store.toggleCaseFav(store.getViewingCase().id),
-    adopt() { const c = store.getViewingCase(); store.adoptCase(c.id); toast(`已选用「${c.title}」`); }, extract: () => box.openExtractor(store.getViewingCase().id), all() { all = !all; redo(); },
+    adopt() { const c = store.getViewingCase(); store.adoptCase(c.id); toast(`已选用「${c.title}」`); }, extract: () => box.openExtractor(store.getViewingCase().id, { clipRange: seg }), all() { all = !all; redo(); },
     async "export-html"() {
       toast("正在打包离线网页…");
       const r = await looks.act("clone", { id: profile.id, params: state.params || {}, aspect: state.viewingAspect }), u = URL.createObjectURL(new Blob([r.html], { type: "text/html" }));

@@ -3,7 +3,7 @@
 import { esc } from "./look-api.js";
 import { paramPanel } from "./look-params.js";
 import { lookStage, transport } from "./look-stage.js";
-import { player } from "./look-views/kit.js";
+import { player, hush } from "./look-views/kit.js";
 import { VIEWS } from "./look-views/index.js";
 
 const prefersReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -182,8 +182,17 @@ function renderLive(host, store, toast, item, redraw, type) {
   }));
 }
 
-/** 渲染双栏对照舞台（并排独立原速播放 / 像素对齐滑杆分割） */
-export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sliderPos, onSliderChange }) {
+/** 严格解析有限数字（排除布尔与空串） */
+const toFinite = (x) => {
+  if (typeof x === "boolean" || x === null || x === undefined || x === "") return null;
+  const n = Number(x);
+  return Number.isFinite(n) ? n : null;
+};
+const isVidCase = (it) => Boolean(it && (it.mediaType === "live_video" || it.mediaType === "video"));
+const clampTo = (t, dur) => (dur > 0 ? Math.min(Math.max(0, t), dur) : Math.max(0, t));
+
+/** 渲染双栏对照舞台（锚点/同时间轴同步或独立原速播放，音频单路保位） */
+export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sliderPos, syncMode, anchors, onSliderChange }) {
   stopAllMedia(host);
   if (!itemA || !itemB) {
     host.innerHTML = `<div class="lk2-stage-fallback">请选择两个有效对象进行对照。</div>`;
@@ -210,14 +219,44 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
     return;
   }
 
+  const bothVideos = isVidCase(itemA) && isVidCase(itemB);
+  const rawA = toFinite(anchors?.a);
+  const rawB = toFinite(anchors?.b);
+  const hasAnchors = rawA !== null && rawB !== null && rawA >= 0 && rawB >= 0;
+  const initDurA = toFinite(itemA.duration) || 0;
+  const initDurB = toFinite(itemB.duration) || 0;
+  const diffLen = initDurA > 0 && initDurB > 0 && Math.abs(initDurA - initDurB) > 0.5;
+
+  let mode = "independent";
+  let anchorA = 0;
+  let anchorB = 0;
+  if (bothVideos) {
+    if (syncMode === "anchor" && hasAnchors) {
+      mode = "anchor";
+      anchorA = rawA;
+      anchorB = rawB;
+    } else if (syncMode === "same_timeline") {
+      if (hasAnchors) {
+        mode = "anchor";
+        anchorA = rawA;
+        anchorB = rawB;
+      } else if (!diffLen) {
+        mode = "same_timeline";
+      }
+    } else if (syncMode === "same_start") {
+      mode = "same_start";
+    }
+  }
+  const synced = mode === "anchor" || mode === "same_timeline";
+
   const pane = (item, tag) => {
-    const isVid = item.mediaType === "live_video" || item.mediaType === "video";
+    const isVid = isVidCase(item);
     return `
       <figure class="lk2-cmp-pane">
         <div class="lk2-cmp-media">
           ${
             isVid
-              ? `<video src="${esc(item.videoUrl)}" poster="${esc(item.posterUrl || "")}" muted loop playsinline ${prefersReduced() ? "" : "autoplay"} controls aria-label="${esc(item.title)}"></video>`
+              ? `<video data-cmp-side="${tag.toLowerCase()}" src="${esc(item.videoUrl)}" poster="${esc(item.posterUrl || "")}" muted ${synced ? "" : "loop"} playsinline ${prefersReduced() ? "" : "autoplay"} controls aria-label="${esc(item.title)}"></video>`
               : `<button type="button" class="lk2-img-zoom-btn" data-z-src="${esc(item.imageUrl)}" data-z-alt="${esc(item.title)}"><img src="${esc(item.imageUrl)}" alt="${esc(item.title)}"></button>`
           }
           <span class="lk2-cmp-tag">${tag} · ${esc(item.shortTitle || item.title)}</span>
@@ -227,18 +266,47 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
     `;
   };
 
-  const bothVideos = (itemA.mediaType === "live_video" || itemA.mediaType === "video") && (itemB.mediaType === "live_video" || itemB.mediaType === "video");
+  const audioGroupHtml = `
+    <div class="lk2-seg-group lk2-cmp-audio" role="group" aria-label="监听音频">
+      <button type="button" class="lk2-seg-btn" data-audio="a" aria-pressed="false">听 A</button>
+      <button type="button" class="lk2-seg-btn" data-audio="b" aria-pressed="false">听 B</button>
+      <button type="button" class="lk2-seg-btn" data-audio="mute" aria-pressed="true">静音</button>
+    </div>`;
+
+  const modeLabel =
+    mode === "anchor"
+      ? `锚点同步（A ${anchorA.toFixed(1)}s ↔ B ${anchorB.toFixed(1)}s）· 原速 1.0×`
+      : mode === "same_timeline"
+        ? "同时间轴同步 · 原速 1.0×"
+        : mode === "same_start"
+          ? "同起点独立播放 · 各按原速 1.0×"
+          : "独立播放 · 各按原速 1.0×";
+
   host.innerHTML = `
     <div class="lk2-cmp-grid">${pane(itemA, "A")}${pane(itemB, "B")}</div>
     ${
       bothVideos
-        ? `<div class="lk2-cmp-vidbar">
-            <span class="lk2-meta-text">各按原速播放</span>
-            <div class="lk2-btn-row">
-              <button type="button" class="lk2-btn lk2-btn-sm" data-cv="restart">同时从头开始</button>
-              <button type="button" class="lk2-btn lk2-btn-sm" data-cv="pause-all">全部暂停</button>
-            </div>
-          </div>`
+        ? synced
+          ? `<div class="lk2-cmp-vidbar is-synced" data-sync-mode="${esc(mode)}">
+              <div class="lk2-cmp-sync">
+                <button type="button" class="lk2-btn lk2-btn-sm" data-cv="toggle-sync">播放</button>
+                <button type="button" class="lk2-btn lk2-btn-sm" data-cv="from-anchor">从锚点开始</button>
+                <input type="range" class="lk2-cmp-scrub" data-cv="sync-scrub" min="0" max="${initDurA || 10}" step="0.01" value="0" aria-label="同步进度条">
+                <span class="lk2-cmp-time mono" data-cv="sync-time">A 0.0 / B 0.0</span>
+              </div>
+              <div class="lk2-btn-row lk2-cmp-right">
+                <span class="lk2-cmp-mode-badge">${esc(modeLabel)}</span>
+                ${audioGroupHtml}
+              </div>
+            </div>`
+          : `<div class="lk2-cmp-vidbar" data-sync-mode="${esc(mode)}">
+              <span class="lk2-cmp-mode-badge">${esc(modeLabel)}</span>
+              <div class="lk2-btn-row lk2-cmp-right">
+                <button type="button" class="lk2-btn lk2-btn-sm" data-cv="restart">同时从头开始</button>
+                <button type="button" class="lk2-btn lk2-btn-sm" data-cv="pause-all">全部暂停</button>
+                ${audioGroupHtml}
+              </div>
+            </div>`
         : ""
     }
   `;
@@ -246,22 +314,224 @@ export function renderV2CompareStage(host, { itemA, itemB, aligned, viewMode, sl
   host.querySelectorAll("[data-z-src]").forEach((b) =>
     b.addEventListener("click", () => openZoomDialog(b.dataset.zSrc, b.dataset.zAlt))
   );
-  const vids = [...host.querySelectorAll("video")];
-  // 严格保证播放速率为 1.0 且防串音
+  if (!bothVideos) return;
+
+  const vA = host.querySelector('video[data-cmp-side="a"]');
+  const vB = host.querySelector('video[data-cmp-side="b"]');
+  if (!vA || !vB) return;
+  const vids = [vA, vB];
+
+  // 严守双方 playbackRate === 1.0，绝不强行变速
   vids.forEach((v) => {
     v.playbackRate = 1.0;
+    v.addEventListener("ratechange", () => {
+      if (v.playbackRate !== 1.0) v.playbackRate = 1.0;
+    });
+  });
+
+  // 单路音频监听保位：切听不归零、不跳帧、不中断播放
+  const audioBtns = [...host.querySelectorAll("[data-audio]")];
+  const updateAudioBtns = (active) => {
+    audioBtns.forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.audio === active));
+  };
+  let audioGuard = false;
+  const setAudio = (target) => {
+    audioGuard = true;
+    try {
+      if (target === "a") {
+        hush(vA);
+        vA.muted = false;
+        vB.muted = true;
+        updateAudioBtns("a");
+      } else if (target === "b") {
+        hush(vB);
+        vB.muted = false;
+        vA.muted = true;
+        updateAudioBtns("b");
+      } else {
+        vA.muted = true;
+        vB.muted = true;
+        updateAudioBtns("mute");
+      }
+    } finally {
+      audioGuard = false;
+    }
+  };
+  audioBtns.forEach((btn) => btn.addEventListener("click", () => setAudio(btn.dataset.audio)));
+
+  vids.forEach((v) => {
     v.addEventListener("volumechange", () => {
-      if (!v.muted) vids.forEach((o) => { if (o !== v) o.muted = true; });
+      if (audioGuard) return;
+      audioGuard = true;
+      try {
+        if (!v.muted) {
+          hush(v);
+          vids.forEach((o) => { if (o !== v) o.muted = true; });
+          updateAudioBtns(v === vA ? "a" : "b");
+        } else {
+          updateAudioBtns(!vA.muted ? "a" : !vB.muted ? "b" : "mute");
+        }
+      } finally {
+        audioGuard = false;
+      }
+    });
+    v.addEventListener("avs-hush", () => {
+      if (audioGuard) return;
+      updateAudioBtns(!vA.muted ? "a" : !vB.muted ? "b" : "mute");
     });
   });
-  host.querySelector("[data-cv=restart]")?.addEventListener("click", () => {
-    vids.forEach((v) => {
-      v.playbackRate = 1.0;
-      v.currentTime = 0;
-      v.play().catch(() => {});
+
+  if (!synced) {
+    host.querySelector("[data-cv=restart]")?.addEventListener("click", () => {
+      vids.forEach((v) => {
+        v.playbackRate = 1.0;
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      });
     });
+    host.querySelector("[data-cv=pause-all]")?.addEventListener("click", () => {
+      vids.forEach((v) => v.pause());
+    });
+    return;
+  }
+
+  // 同步模式（same_timeline / anchor）：按 tB = tA - anchorA + anchorB 并钳位 [0, durationB]
+  const durA = () => (Number.isFinite(vA.duration) && vA.duration > 0 ? vA.duration : initDurA);
+  const durB = () => (Number.isFinite(vB.duration) && vB.duration > 0 ? vB.duration : initDurB);
+  const toggleBtn = host.querySelector("[data-cv=toggle-sync]");
+  const scrub = host.querySelector("[data-cv=sync-scrub]");
+  const timeEl = host.querySelector("[data-cv=sync-time]");
+  let raf = 0;
+  let dead = false;
+  let scrubbing = false;
+  let syncingB = false;
+
+  const paintTime = () => {
+    const dA = durA();
+    if (dA > 0) scrub.max = String(dA);
+    if (!scrubbing) scrub.value = String(vA.currentTime || 0);
+    timeEl.textContent = `A ${(vA.currentTime || 0).toFixed(1)} / B ${(vB.currentTime || 0).toFixed(1)}`;
+    toggleBtn.textContent = vA.paused ? "播放" : "暂停";
+  };
+
+  const alignB = (tA, keepPlayState = true) => {
+    const rawTarget = tA - anchorA + anchorB;
+    const dB = durB();
+    const clamped = clampTo(rawTarget, dB);
+    const inRange = rawTarget >= 0 && (dB <= 0 || rawTarget < dB - 0.02);
+    syncingB = true;
+    try {
+      vB.playbackRate = 1.0;
+      if (Math.abs((vB.currentTime || 0) - clamped) > 0.03) vB.currentTime = clamped;
+      if (keepPlayState) {
+        if (!vA.paused && inRange) {
+          if (vB.paused) vB.play().catch(() => {});
+        } else if (!vB.paused) {
+          vB.pause();
+        }
+      }
+    } finally {
+      syncingB = false;
+    }
+  };
+
+  const tick = () => {
+    if (dead || !host.isConnected) {
+      cancelAnimationFrame(raf);
+      return;
+    }
+    const rawTarget = (vA.currentTime || 0) - anchorA + anchorB;
+    const dB = durB();
+    const clamped = clampTo(rawTarget, dB);
+    const inRange = rawTarget >= 0 && (dB <= 0 || rawTarget < dB - 0.02);
+    if (!vA.paused) {
+      if (inRange) {
+        if (vB.paused) {
+          vB.currentTime = clamped;
+          vB.play().catch(() => {});
+        } else if (Math.abs(vB.currentTime - clamped) > 0.25) {
+          vB.currentTime = clamped;
+        }
+      } else if (!vB.paused) {
+        vB.pause();
+        vB.currentTime = clamped;
+      }
+    }
+    paintTime();
+    if (!vA.paused) raf = requestAnimationFrame(tick);
+  };
+
+  const playSync = () => {
+    vA.playbackRate = 1.0;
+    vB.playbackRate = 1.0;
+    if (durA() > 0 && vA.currentTime >= durA() - 0.02) vA.currentTime = 0;
+    alignB(vA.currentTime, false);
+    const rawTarget = vA.currentTime - anchorA + anchorB;
+    const dB = durB();
+    vA.play().catch(() => {});
+    if (rawTarget >= 0 && (dB <= 0 || rawTarget < dB - 0.02)) vB.play().catch(() => {});
+    else vB.pause();
+    paintTime();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tick);
+  };
+
+  const pauseSync = () => {
+    vA.pause();
+    vB.pause();
+    cancelAnimationFrame(raf);
+    paintTime();
+  };
+
+  toggleBtn.addEventListener("click", () => (vA.paused ? playSync() : pauseSync()));
+  host.querySelector("[data-cv=from-anchor]")?.addEventListener("click", () => {
+    vA.playbackRate = 1.0;
+    vB.playbackRate = 1.0;
+    vA.currentTime = clampTo(anchorA, durA());
+    vB.currentTime = clampTo(anchorB, durB());
+    playSync();
   });
-  host.querySelector("[data-cv=pause-all]")?.addEventListener("click", () => {
-    vids.forEach((v) => v.pause());
+
+  scrub.addEventListener("pointerdown", () => { scrubbing = true; });
+  scrub.addEventListener("pointerup", () => { scrubbing = false; });
+  scrub.addEventListener("input", () => {
+    const tA = clampTo(Number(scrub.value), durA());
+    vA.currentTime = tA;
+    alignB(tA, true);
+    paintTime();
   });
+
+  vA.addEventListener("loadedmetadata", () => {
+    alignB(vA.currentTime || 0, true);
+    paintTime();
+  });
+  vB.addEventListener("loadedmetadata", () => {
+    alignB(vA.currentTime || 0, true);
+    paintTime();
+  });
+  vA.addEventListener("play", () => {
+    alignB(vA.currentTime, true);
+    paintTime();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tick);
+  });
+  vA.addEventListener("pause", () => {
+    if (!syncingB && !vB.paused) vB.pause();
+    paintTime();
+  });
+  vA.addEventListener("seeked", () => {
+    if (!scrubbing) alignB(vA.currentTime, true);
+    paintTime();
+  });
+  vA.addEventListener("ended", () => {
+    vB.pause();
+    paintTime();
+  });
+
+  host.__lk2StageStop = () => {
+    dead = true;
+    cancelAnimationFrame(raf);
+  };
+  paintTime();
+  if (!vA.paused) raf = requestAnimationFrame(tick);
 }

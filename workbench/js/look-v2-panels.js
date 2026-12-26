@@ -7,9 +7,18 @@ import { renderV2CompareStage } from "./look-v2-stage.js";
 export function panels({ ctx, env, body, store, profile, DIMS, toast }) {
   const { state } = store;
 
-  function openExtractor(caseId) {
+  const round2 = (n) => Math.round(n * 100) / 100;
+  function openExtractor(caseId, opts = {}) {
     const item = findProfileCase(profile, caseId);
     if (!item?.traits?.length) return toast("该案例暂无可单独提取的结构化特点");
+    const isVideo = ["video", "live_video", "ab_video"].includes(item.mediaType);
+    const maxDur = isVideo && Number.isFinite(Number(item.duration)) && Number(item.duration) > 0 ? Number(item.duration) : 0;
+    const maxDurInput = maxDur > 0 ? Math.floor(maxDur * 100) / 100 : 0;
+    const rawPre = Array.isArray(opts.clipRange) && opts.clipRange.length === 2 ? opts.clipRange.map(Number) : null;
+    const prefill = maxDur > 0 && rawPre && Number.isFinite(rawPre[0]) && Number.isFinite(rawPre[1]) && rawPre[0] >= 0 && rawPre[0] < rawPre[1] && rawPre[1] <= maxDur + 1e-6
+      ? [round2(rawPre[0]), round2(Math.min(rawPre[1], maxDur))]
+      : null;
+
     ctx.openModal(
       `只用「${item.title}」的部分特点`,
       `<div class="lk2-ext">
@@ -32,6 +41,22 @@ export function panels({ ctx, env, body, store, profile, DIMS, toast }) {
             )
             .join("")}
         </div>
+        ${
+          maxDur > 0
+            ? `<div class="lk2-ext-clip">
+                <label class="lk2-check-inline">
+                  <input type="checkbox" id="lk2-clip-on"${prefill ? " checked" : ""}>
+                  <span>只借用其中一段（左闭右开 [起点, 终点)）</span>
+                </label>
+                <div class="lk2-ext-clip-row" id="lk2-clip-fields"${prefill ? "" : " hidden"}>
+                  <label>起点（秒）<input type="number" class="lk2-input" id="lk2-clip-start" min="0" max="${maxDurInput}" step="0.01" value="${prefill ? prefill[0] : 0}"></label>
+                  <span class="lk2-meta-text" aria-hidden="true">≤ t &lt;</span>
+                  <label>终点（秒）<input type="number" class="lk2-input" id="lk2-clip-end" min="0" max="${maxDurInput}" step="0.01" value="${prefill ? prefill[1] : maxDurInput}"></label>
+                </div>
+                <p class="lk2-ext-clip-hint">片长 ${maxDur.toFixed(2)} 秒，须满足 0 ≤ 起点 &lt; 终点 ≤ ${maxDur.toFixed(2)} 秒。</p>
+              </div>`
+            : ""
+        }
         <div class="lk2-ext-mode">
           <label><input type="radio" name="lk2-em" value="partial" checked> <strong>只用所选特点</strong>（移出整套风格，严格隔离）</label>
           <label><input type="radio" name="lk2-em" value="overlay"> <strong>叠加到当前选择</strong>（保留整套风格）</label>
@@ -44,17 +69,42 @@ export function panels({ ctx, env, body, store, profile, DIMS, toast }) {
     );
     document.getElementById("modal-dialog")?.classList.add("modal-wide");
     document.querySelector("[data-lk2-close]")?.addEventListener("click", () => ctx.closeModal());
+    const clipToggle = document.getElementById("lk2-clip-on");
+    const clipFields = document.getElementById("lk2-clip-fields");
+    clipToggle?.addEventListener("change", () => {
+      if (clipFields) clipFields.hidden = !clipToggle.checked;
+    });
     document.getElementById("lk2-ext-ok")?.addEventListener("click", () => {
       const picks = [...document.querySelectorAll("[data-ti]:checked")].map((el) => item.traits[Number(el.dataset.ti)]);
       if (!picks.length) return toast("请至少勾选一项", true);
+      let clipRange = null;
+      if (maxDur > 0 && clipToggle?.checked) {
+        const sRaw = document.getElementById("lk2-clip-start")?.value?.trim() ?? "";
+        const eRaw = document.getElementById("lk2-clip-end")?.value?.trim() ?? "";
+        const sNum = sRaw === "" ? NaN : Number(sRaw);
+        const eNum = eRaw === "" ? NaN : Number(eRaw);
+        if (!Number.isFinite(sNum) || !Number.isFinite(eNum)) {
+          return toast("请输入有效的起止秒数", true);
+        }
+        const start = round2(sNum);
+        const end = round2(eNum);
+        if (start < 0 || start >= end || end > maxDur + 1e-6) {
+          return toast(`片段范围须满足 0 ≤ 起点 < 终点 ≤ ${maxDur.toFixed(2)} 秒（左闭右开）`, true);
+        }
+        clipRange = [start, end];
+      }
       const onlyPartial = document.querySelector('input[name="lk2-em"]:checked')?.value === "partial";
       ctx.closeModal();
       let conflict = false;
       picks.forEach((t, idx) => {
-        const res = store.addTrait({ styleId: item.styleId, caseId: item.id, caseName: item.title, dim: t.dim, label: t.label, value: t.value, scope: t.scope }, { onlyPartial: onlyPartial && idx === 0 });
+        const res = store.addTrait(
+          { styleId: item.styleId, caseId: item.id, caseName: item.title, dim: t.dim, label: t.label, value: t.value, scope: t.scope, clipRange },
+          { onlyPartial: onlyPartial && idx === 0 }
+        );
         if (res.conflict) conflict = true;
       });
-      if (!conflict) toast(onlyPartial ? `仅使用「${item.title}」的 ${picks.map((x) => x.label).join("、")}` : `已叠加 ${picks.length} 项特点`);
+      const rangeMsg = clipRange ? `（${clipRange[0]}–${clipRange[1]} 秒）` : "";
+      if (!conflict) toast(onlyPartial ? `仅使用「${item.title}」的 ${picks.map((x) => x.label).join("、")}${rangeMsg}` : `已叠加 ${picks.length} 项特点${rangeMsg}`);
     });
   }
 
@@ -126,7 +176,7 @@ export function panels({ ctx, env, body, store, profile, DIMS, toast }) {
     const now = store.getActivePromptText();
     box.innerHTML = `
       ${p.previous ? `<div class="lk2-draft-bar"><span>你改过的那一版还留着</span><button type="button" class="lk2-link" data-pa="restore">找回</button><button type="button" class="lk2-link" data-pa="dismiss">不要了</button></div>` : ""}
-      ${p.error ? `<p class="lk2-warn-line" role="alert">${esc(p.error)}</p>` : `<textarea class="lk2-prompt-ta" id="lk2-ptext" rows="10" spellcheck="false" aria-label="提示词，可以直接改"${p.loading ? " aria-busy=\"true\"" : ""}>${esc(now)}</textarea>`}
+      ${p.error ? `<p class="lk2-warn-line" role="alert"><span>${esc(p.error)}</span>${p.lang === "en" ? ` <button type="button" class="lk2-link" data-pa="to-zh">切回中文</button>` : ""}</p>` : `<textarea class="lk2-prompt-ta" id="lk2-ptext" rows="10" spellcheck="false" aria-label="提示词，可以直接改"${p.loading ? " aria-busy=\"true\"" : ""}>${esc(now)}</textarea>`}
       <div class="lk2-prompt-foot">
         <span class="lk2-meta-text" data-pstat>${p.edited === null ? "改上面的选项会重新生成" : "已手动修改，只影响复制，不写进作品"}</span>
         <div class="lk2-btn-row"><button type="button" class="lk2-btn" data-pa="reset"${p.edited === null ? " hidden" : ""}>恢复自动生成</button><button type="button" class="lk2-btn" data-pa="copy"${p.error || p.loading ? " disabled" : ""}>复制提示词</button></div>
@@ -137,6 +187,14 @@ export function panels({ ctx, env, body, store, profile, DIMS, toast }) {
     on("dismiss", () => { p.previous = null; drawPrompt(); });
     on("reset", () => { p.edited = null; drawPrompt(); });
     on("copy", copyPrompt);
+    on("to-zh", () => {
+      store.setPrompt({ lang: "zh" });
+      const desk = body.querySelector("#lk2-prompt-host");
+      if (desk) {
+        renderPromptDesk(desk);
+        desk.querySelector('[data-set="lang:zh"]')?.focus();
+      }
+    });
   }
   function copyPrompt() {
     if (!store.getActivePromptText()) return toast("提示词还在生成，稍等一下再点", true);
@@ -198,6 +256,7 @@ export function panels({ ctx, env, body, store, profile, DIMS, toast }) {
     `;
     renderV2CompareStage(host.querySelector("#lk2-cmp-stage"), {
       itemA, itemB, aligned: preset.aligned, viewMode: state.compareViewMode, sliderPos: state.compareSliderPos,
+      syncMode: preset.syncMode, anchors: preset.anchors,
       onSliderChange: (val) => { state.compareSliderPos = val; },
     });
     host.querySelectorAll("[data-cp]").forEach((b) =>

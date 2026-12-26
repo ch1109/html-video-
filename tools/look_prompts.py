@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -201,19 +202,33 @@ def _ready(spec: dict[str, Any], kind: str) -> bool:
     return all(spec.get(k) for k in need)
 
 
+def _general_en(root: Path, aid: str) -> str:
+    """读取详情页手写英文通用提示词（与 generalPromptZh 对称）。"""
+    from tools import look_pages
+    return (look_pages.load(root, aid).get("generalPromptEn") or "").strip()
+
+
 def kinds(root: Path, s: dict[str, Any], lang: str = "zh") -> list[str]:
+    has_gpe = lang == "en" and bool(_general_en(root, s["asset"]["id"]))
     if s["asset"]["kind"] == "tech":
         t = s["spec"].get("tech") or {}
-        return [] if lang == "en" else [k for k in ("quick", "html", "negative") if t and (k != "negative" or t.get("pitfalls"))]
+        if lang == "en":
+            return ["general"] if has_gpe else []
+        return [k for k in ("quick", "html", "negative") if t and (k != "negative" or t.get("pitfalls"))]
     if s["asset"]["kind"] == "craft":
         p, z = s["asset"].get("prompt"), s["spec"]
-        return [] if lang == "en" else [k for k, on in (("general", p or z.get("core")), ("quick", p), ("borrow", z.get("dims")), ("negative", z.get("mistakes"))) if on]
+        if lang == "en":
+            return ["general"] if has_gpe else []
+        return [k for k, on in (("general", p or z.get("core")), ("quick", p), ("borrow", z.get("dims")), ("negative", z.get("mistakes"))) if on]
     if lang == "zh":
         from tools import look_taxonomy as tax
         still = tax.place(root, s["asset"])["lib"] in STILL
         return [k for k in KINDS if _ready(s["spec"], k) and (k != "image" or still)]
-    spec = s["spec"] if lang == "zh" else {**(s["spec"].get("en") or {})}
-    return [k for k in KINDS if k != "image" and _ready(spec, k)]
+    spec = s["spec"].get("en") or {}
+    out = [k for k in KINDS if k != "image" and _ready(spec, k)]
+    if has_gpe and "general" not in out:
+        out.insert(0, "general")
+    return out
 
 
 def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", params: dict[str, Any] | None = None, duration: float | None = None, aspect: str = "",
@@ -234,7 +249,7 @@ def make(root: Path, aid: str, kind: str = "replica", *, lang: str = "zh", param
     values = {k: v for k, v in (params or {}).items() if any(p["key"] == k for p in m.get("params") or [])}
     f = Fill(m.get("params") or [], values, sec / native, lang, {"template": "vars", "general": "plain", "borrow": "plain", "variant": "plain"}.get(kind, "value"))
     f.words = _words(m, values)
-    text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" else _craft(root, s, kind, dims or []) if s["asset"]["kind"] == "craft" and kind != "borrow" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
+    text = (_tech(root, s, kind, demo) if s["asset"]["kind"] == "tech" and lang == "zh" else _craft(root, s, kind, dims or []) if s["asset"]["kind"] == "craft" and lang == "zh" and kind != "borrow" else (_zh if lang == "zh" else _en)(root, s, kind, f, sec, aspect or (m.get("aspects") or ["16:9"])[0], dims or [], variant))
     if (aspect or "16:9") == "16:9" and kind in ("replica", "html", "template"):  # 横屏稿不夹带竖屏排法，避免两套尺寸打架
         text = re.sub(r"[；。]竖屏[^。；\n]*(?=[。；\n])", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
@@ -381,10 +396,18 @@ def _zh(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: s
 
 def _en(root: Path, s: dict[str, Any], kind: str, f: Fill, sec: float, aspect: str, dims: list[str], variant: int) -> str:
     a, z, fx, m = s["asset"], s["spec"], s["facts"], s["manifest"] or {}
-    e = z["en"]
+    e = z.get("en") or {}
     name = e.get("name") or a["name"]
     F = lambda k: [f(x) for x in e.get(k) or []]
     D = {d: f(x) for d, x in (e.get("dims") or {}).items()}
+    if kind == "general" and (said := _general_en(root, a["id"])):
+        L = [said]
+        if z.get("en"):
+            if core := F("core"):
+                L += ["", "## Must hold", *_list(core)]
+            if mistakes := F("mistakes")[:5]:
+                L += ["", "## Avoid", *_list(mistakes)]
+        return "\n".join(L)
     if kind == "quick":
         return f"Create a {_num(sec)}-second animation: {f(e['oneLine']).rstrip('.')}. Essentials: {'; '.join(x.rstrip('.') for x in F('core')[:3])}."
     if kind == "negative":
@@ -439,6 +462,52 @@ def _tech(root: Path, s: dict[str, Any], kind: str, demo: str) -> str:
 
 TARGETS = {"general": "通用", "video": "视频生成", "image": "图片生成", "code": "代码动画"}
 _SEP = re.compile(r"[、,，;；\n]+")
+_CJK = re.compile(r"[\u3400-\u9fff]")
+
+
+def _is_finite_num(v: Any) -> bool:
+    return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v)
+
+
+def _format_clip_range(raw: Any, duration: Any, lang: str) -> str:
+    """校验并格式化局部提取片段 [start, end)（左闭右开秒数）。"""
+    if raw is None:
+        return ""
+    if not isinstance(raw, (list, tuple)) or len(raw) != 2:
+        raise LookError("INVALID_PARAM", "片段范围必须是 [起点, 终点] 两个数字")
+    start, end = raw
+    if not (_is_finite_num(start) and _is_finite_num(end)):
+        raise LookError("INVALID_PARAM", "片段范围的起止秒数必须是有效数字")
+    start_f, end_f = float(start), float(end)
+    if start_f < 0 or start_f >= end_f:
+        raise LookError("INVALID_PARAM", "片段范围须满足左闭右开：0 ≤ 起点 < 终点")
+    if _is_finite_num(duration) and float(duration) > 0 and end_f > float(duration) + 0.05:
+        raise LookError("INVALID_PARAM", f"片段终点不能超过该视频时长 {_num(float(duration))} 秒")
+    s_txt, e_txt = _num(start_f), _num(end_f)
+    if s_txt == e_txt:
+        s_txt, e_txt = f"{start_f:g}", f"{end_f:g}"
+    return f"（片段 [{s_txt}, {e_txt}) 秒）" if lang == "zh" else f" (clip [{s_txt}, {e_txt}) s only)"
+
+
+def _trait_en(root: Path, aid: str, case_id: str, t: dict[str, Any], subjects: dict[str, dict[str, Any]]) -> str:
+    """为英文指令台解析特点文本：案例级只认 valueEn/en，资产级才可回退 spec['en']['dims']，严禁混入中文。"""
+    for k in ("valueEn", "en"):
+        val = t.get(k)
+        if isinstance(val, str) and val.strip() and not _CJK.search(val):
+            return val.strip()
+    if not case_id:
+        if aid not in subjects:
+            subjects[aid] = subject(root, aid)
+        owner_s = subjects[aid]
+        dim_val = ((owner_s.get("spec") or {}).get("en") or {}).get("dims", {}).get(t["dim"])
+        if isinstance(dim_val, str) and dim_val.strip():
+            m = owner_s.get("manifest") or {}
+            f = Fill(m.get("params") or [], {}, 1.0, "en", "plain")
+            f.words = _words(m, {})
+            resolved = f(dim_val).strip()
+            if resolved and not _CJK.search(resolved):
+                return resolved
+    raise LookError("PROMPT_NOT_READY", "选中的局部特点暂无英文版本，请切回中文", 409, details={"missing": True, "dim": t["dim"], "caseId": case_id})
 
 
 def desk(root: Path, b: dict[str, Any]) -> dict[str, Any]:
@@ -450,17 +519,23 @@ def desk(root: Path, b: dict[str, Any]) -> dict[str, Any]:
     aid, lang, target = lib._check_id(b.get("id")), b.get("lang") or "zh", b.get("target") or "general"
     if lang not in ("zh", "en") or target not in TARGETS:
         raise LookError("INVALID_PARAM", "没有这种提示词")
-    zh, aspect, sec = lang == "zh", b.get("aspect") or "16:9", b.get("duration") or 8
-    if aspect not in RATIO or not isinstance(sec, (int, float)) or not 1 <= sec <= 60:
+    zh, aspect = lang == "zh", b.get("aspect") or "16:9"
+    sec = 8 if b.get("duration") is None else b.get("duration")
+    if aspect not in RATIO or not _is_finite_num(sec) or not 1 <= sec <= 60:
         raise LookError("INVALID_PARAM", "画幅或时长不对")
     page = look_pages.build(root, aid)
-    rows = {(c["id"], t["dim"], t["label"]): t for k in ("cases", "variants", "nearStyles") for c in page[k] for t in c["traits"]} | {("", t["dim"], t["label"]): t for t in page["traits"]}
-    picks = []
+    cases_by_id = {c["id"]: c for k in ("cases", "variants", "nearStyles") for c in page[k]}
+    rows = {(c["id"], t["dim"], t["label"]): (t, c) for k in ("cases", "variants", "nearStyles") for c in page[k] for t in c["traits"]} | {("", t["dim"], t["label"]): (t, None) for t in page["traits"]}
+    picks: list[tuple[str, dict[str, Any], str]] = []
     for p in b.get("picks") or []:
-        key = (p.get("caseId") or "", p.get("dim"), p.get("label"))
+        cid = p.get("caseId") or ""
+        key = (cid, p.get("dim"), p.get("label"))
         if key not in rows:
             raise LookError("INVALID_PARAM", "选中的特点已经不在这一页，请刷新后重选")
-        picks.append(rows[key])
+        t, case = rows[key]
+        dur = (case or cases_by_id.get(cid) or {}).get("duration")
+        clip_txt = _format_clip_range(p.get("clipRange"), dur, lang)
+        picks.append((cid, t, clip_txt))
     whole, brief = bool(b.get("whole", True)), str(b.get("brief") or "").strip()[:2000]
     if not whole and not picks:
         raise LookError("INVALID_PARAM", "先选整套风格，或至少选一项特点")
@@ -470,17 +545,38 @@ def desk(root: Path, b: dict[str, Any]) -> dict[str, Any]:
     want = {"image": (f"输出：一张 {aspect} 的静态图，不加水印", f"Output: one still image, {aspect}, no watermark"),
             "video": (f"输出：{_num(sec)} 秒、{aspect} 的视频，重要信息要停够读完的时间", f"Output: a {_num(sec)}-second {aspect} video; hold key information long enough to read"),
             "code": (f"输出：{_num(sec)} 秒、{aspect} 的单文件 HTML，提供 window.seekTo(秒)，同一时间画面必须相同，首帧就绪后设 window.__ready = true", f"Output: one self-contained HTML file, {_num(sec)} s, {aspect}; expose window.seekTo(seconds), identical output for the same time, set window.__ready = true after the first frame")}.get(target)
-    L = [f"按以下要求创作：{brief}" if brief and zh else f'Create for this brief (keep quoted Chinese verbatim): "{brief}"' if brief else "为【主题】创作画面。" if zh else "Create visuals for [SUBJECT]."]
+    has_cjk = lambda items: any(_CJK.search(x) for x in items)
+    brief_cjk = bool(brief and _CJK.search(brief))
+    if zh:
+        head = f"按以下要求创作：{brief}" if brief else "为【主题】创作画面。"
+    elif brief:
+        head = f'Create for this brief (keep quoted Chinese verbatim): "{brief}"' if brief_cjk else f'Create for this brief: "{brief}"'
+    else:
+        head = "Create visuals for [SUBJECT]."
+    L = [head]
     if want:
         L.append(want[0 if zh else 1])
+    subjects: dict[str, dict[str, Any]] = {}
     if whole:
-        L += ["", make(root, aid, "general", lang=lang)["text"] if "general" in kinds(root, subject(root, aid), lang) else make(root, aid, "main", lang=lang)["text"]]
+        s = subject(root, aid)
+        subjects[aid] = s
+        have = kinds(root, s, lang)
+        if lang == "en" and not ({"general", "quick", "replica"} & set(have)):
+            raise LookError("PROMPT_NOT_READY", "这一条还没有英文提示词，请切回中文", 409, details={"missing": True})
+        pick_kind = "general" if "general" in have else "main"
+        L += ["", make(root, aid, pick_kind, lang=lang)["text"]]
     if picks:
-        L += ["", ("## 另外加上这几项，与上面冲突时以这几项为准" if whole else "## 只采用下面这几项") if zh else ("## Also apply these; they win over the rules above" if whole else "## Apply only these"), *[f"- {names[t['dim']]}：{t['value']}" if zh else f"- {names[t['dim']]}: {t['value']}" for t in picks]]
+        if zh:
+            lines = [f"- {names[t['dim']]}：{t['value']}{clip_txt}" for _, t, clip_txt in picks]
+        else:
+            lines = [f"- {names[t['dim']]}: {_trait_en(root, aid, cid, t, subjects)}{clip_txt}" for cid, t, clip_txt in picks]
+        L += ["", ("## 另外加上这几项，与上面冲突时以这几项为准" if whole else "## 只采用下面这几项") if zh else ("## Also apply these; they win over the rules above" if whole else "## Apply only these"), *lines]
     if keep:
-        L += ["", "## 必须保留" if zh else "## Must keep", *_list(keep)]
+        note_zh = " (keep quoted Chinese verbatim)" if not zh and not brief_cjk and has_cjk(keep) else ""
+        L += ["", "## 必须保留" if zh else f"## Must keep{note_zh}", *_list(keep)]
     if avoid:
-        L += ["", "## 不要出现" if zh else "## Avoid", *_list(avoid)]
+        note_zh = " (keep quoted Chinese verbatim)" if not zh and not brief_cjk and not has_cjk(keep) and has_cjk(avoid) else ""
+        L += ["", "## 不要出现" if zh else f"## Avoid{note_zh}", *_list(avoid)]
     if not whole:
         L += ["", "## 不要带入" if zh else "## Do not bring in", *_list(["没选的视角、版式、配色、字体和节奏，都沿用我现有作品的设定", KEEP_OUT[0]] if zh else ["Any perspective, layout, palette, type or rhythm not listed above; keep my project's own settings", KEEP_OUT[1]])]
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(L)).strip()
