@@ -39,6 +39,11 @@
       "name": "详情页样板补证据",
       "priority": "高",
       "open": true
+    },
+    "26": {
+      "name": "词条考据",
+      "priority": "高",
+      "open": true
     }
   },
   "tasks": [
@@ -612,6 +617,179 @@
           "name": "写实产品广告"
         }
       ]
+    },
+    {
+      "id": "G2601",
+      "batch": 26,
+      "type": "term",
+      "lib": "",
+      "title": "互联网与亚文化美学",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0480",
+          "name": "田园核",
+          "sub": "J02"
+        },
+        {
+          "target": "W0481",
+          "name": "森林核",
+          "sub": "J02"
+        },
+        {
+          "target": "W0482",
+          "name": "暗黑学院风",
+          "sub": "J02"
+        },
+        {
+          "target": "W0483",
+          "name": "浅色学院风",
+          "sub": "J02"
+        },
+        {
+          "target": "W0484",
+          "name": "麦田哥特",
+          "sub": "J02"
+        },
+        {
+          "target": "W0485",
+          "name": "网络粗野主义",
+          "sub": "J02"
+        },
+        {
+          "target": "W0486",
+          "name": "Webcore",
+          "sub": "J02"
+        },
+        {
+          "target": "W0487",
+          "name": "Glitchcore",
+          "sub": "J02"
+        },
+        {
+          "target": "W0488",
+          "name": "Cyber Y2K",
+          "sub": "J02"
+        },
+        {
+          "target": "W0489",
+          "name": "酸性设计",
+          "sub": "J02"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2602",
+      "batch": 26,
+      "type": "term",
+      "lib": "",
+      "title": "古典与传统艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0001",
+          "name": "古埃及艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0002",
+          "name": "古希腊艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0003",
+          "name": "古罗马艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0004",
+          "name": "拜占庭艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0005",
+          "name": "罗曼式艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0006",
+          "name": "哥特式艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0007",
+          "name": "文艺复兴",
+          "sub": "A01"
+        },
+        {
+          "target": "W0008",
+          "name": "北方文艺复兴",
+          "sub": "A01"
+        },
+        {
+          "target": "W0009",
+          "name": "风格主义",
+          "sub": "A01"
+        }
+      ],
+      "who": "Antigravity"
+    },
+    {
+      "id": "G2603",
+      "batch": 26,
+      "type": "term",
+      "lib": "",
+      "title": "古典与传统艺术",
+      "goal": "判断每个词站不站得住，写出看得见的特征、最像的是谁、差在哪，附上真的读过的来源",
+      "items": [
+        {
+          "target": "W0010",
+          "name": "巴洛克艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0011",
+          "name": "洛可可艺术",
+          "sub": "A01"
+        },
+        {
+          "target": "W0012",
+          "name": "新古典主义",
+          "sub": "A01"
+        },
+        {
+          "target": "W0013",
+          "name": "浪漫主义",
+          "sub": "A01"
+        },
+        {
+          "target": "W0014",
+          "name": "学院派",
+          "sub": "A01"
+        },
+        {
+          "target": "W0015",
+          "name": "拉斐尔前派",
+          "sub": "A01"
+        },
+        {
+          "target": "W0016",
+          "name": "现实主义",
+          "sub": "A01"
+        },
+        {
+          "target": "W0017",
+          "name": "自然主义",
+          "sub": "A01"
+        },
+        {
+          "target": "W0018",
+          "name": "象征主义",
+          "sub": "A01"
+        }
+      ],
+      "who": "Antigravity"
     }
   ]
 }

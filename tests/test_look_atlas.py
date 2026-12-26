@@ -214,11 +214,11 @@ def test_multi_field_atlas_views_and_check():
     v09 = api.act(ROOT, "atlas", {"field": "09"})
     v18 = api.act(ROOT, "atlas", {"field": "18"})
     assert v01["status"]["total"] == 567 and len(v01["combos"]) == 13
-    assert v09["field"] == "09" and len(v09["groups"]) == 6 and len(v09["subs"]) == 16 and len(v09["terms"]) == 16
-    assert v09["status"]["total"] == 16 and v09["combos"] == [] and v09["feel"]["dims"] == []
+    assert v09["field"] == "09" and len(v09["groups"]) == 6 and len(v09["subs"]) == 16 and len(v09["terms"]) >= 16
+    assert v09["status"]["total"] == len(v09["terms"]) and v09["combos"] == [] and v09["feel"]["dims"] == []
     assert "dim1" in v09["axes"] and v09["axes"]["dim1"]["one"] is True and len(v09["axes"]["dim1"]["values"]) >= 4
-    assert v18["field"] == "18" and len(v18["groups"]) == 6 and len(v18["subs"]) == 14 and len(v18["terms"]) == 20
-    assert v18["status"]["total"] == 20 and v18["combos"] == [] and v18["boundaries"]
+    assert v18["field"] == "18" and len(v18["groups"]) == 6 and len(v18["subs"]) == 14 and len(v18["terms"]) >= 20
+    assert v18["status"]["total"] == len(v18["terms"]) and v18["combos"] == [] and v18["boundaries"]
 
 
 def test_cross_field_dim1_does_not_collide_but_same_field_single_axis_blocks():
